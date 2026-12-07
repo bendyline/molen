@@ -97,7 +97,12 @@ Configure `idleVehicleModels`, `vehicleModelBytes`, and `vehicleLoads` on `Earth
 or `AmbientRenderBudget`. Zero idle retention is supported. Parking independently loads at most
 eight nearby detailed cars with two background requests. Both parking and traffic request full
 car models within 45 metres and retain selected models out to 65 metres, subject to their count
-and residency budgets. This hysteresis prevents repeated swaps at the approach threshold.
+and residency budgets. This hysteresis prevents repeated swaps at the approach threshold. Cars a
+tile offers only near the player (`userData.vehiclesNear`: a garage's stalls,
+[curbside cars](surface-rendering.md#curbside-parking)) load their models within 12 metres and
+keep them out to 18, until a player has used one. An authored car is dozens of meshes, each drawn
+again for every shadow cascade it falls in: along a street parked up on one side, eight models
+within 45 metres were 600 to 900 draws more at High.
 Driven cars retain simulation state but release their model outside the near set. The mounted car
 and explicitly host-owned cars are
 exceptions, owned until removal. Aircraft keep their existing budget.

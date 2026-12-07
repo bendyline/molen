@@ -95,6 +95,8 @@ export type { FarShadowInfo } from './three/far-shadow';
 export type { GpuFrameTimer, GpuFrameTimerOptions } from './three/gpu-frame-timer';
 export { createGpuFrameTimer } from './three/gpu-frame-timer';
 export type { GroupDrawListInfo } from './three/group-draw-lists';
+export type { HazeSettings } from './three/haze';
+export { HAZE_DEFAULTS } from './three/haze';
 export {
   INSTANCE_BATCH_COLOR,
   INSTANCE_BATCH_MATRIX_COLUMNS,
@@ -122,6 +124,8 @@ export {
   LAMP_FIELD_MAX_LAMPS,
   LampField,
 } from './three/lamp-field';
+export type { LensSettings } from './three/lens';
+export { LENS_DEFAULTS, resolveLens } from './three/lens';
 export type { DecoderConfig } from './three/loaders';
 export { createGltfLoader } from './three/loaders';
 export { MaterialResolver, materialFromBaked } from './three/materials';

@@ -11,6 +11,7 @@ import type { SceneAdmission } from '@bendyline/molen-client';
 import {
   expandRenderBounds,
   geometryBufferBytes,
+  LOD_FADE_MILLISECONDS,
   RENDER_BOUNDS,
   RENDER_BOUNDS_STALE,
   RENDER_MATRICES_STALE,
@@ -51,6 +52,7 @@ import { retireTerrainObjects } from './retire';
 import type { RoadEarthworksRequest } from './road-earthworks';
 import type { RoadSeparationRequest, RoadSeparationResult } from './road-separation';
 import type { TerrainQualityPreset, TerrainStreamStats, TerrainTileLayerCategory } from './stream';
+import { TerrainLayerFades } from './stream-fades';
 import {
   applySurfaceHeightMorph,
   prepareSurfaceHeightMorph,
@@ -248,6 +250,15 @@ export interface TerrainPyramidStreamOptions
     TerrainTileRetryOptions {
   /** Optional refinement height morph for bare surfaces. Grounded layers retain atomic handoff. */
   morphMilliseconds?: number;
+  /**
+   * How long tile layers dissolve in and out as detail changes hands or arrives, ms (default 400;
+   * 0 shows and hides them at once). A visibility pass's layers fade together, the leaving ones out
+   * and the arriving ones in, through complementary screen-door twins of their materials, and only
+   * where every material can fade without a mid-frame shader build: that needs a preparing
+   * renderer (`prepareObject`), which builds the twins ahead (see stream-fades.ts). Without one,
+   * or until a material's twin is built, layers change at once as before.
+   */
+  fadeMilliseconds?: number;
   /**
    * Layer categories built for ground outside the view as well (the peripheral band and the
    * surround) and shown as soon as each is ready, rather than together with the tile's other
@@ -1605,6 +1616,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   private replacementTiles = new Set<string>();
   /** Retain existing detail while newly enabled layers finish on a displayed tile. */
   private readonly displayedLayers = new Map<string, Set<string>>();
+  /** Layers dissolving in and out (see stream-fades.ts). */
+  private readonly layerFades: TerrainLayerFades;
   private queue: WantedTile[] = [];
   private selection: TerrainPyramidSelection;
   private view: TerrainPyramidView | undefined;
@@ -1755,6 +1768,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     };
     requireBudget(this.budget);
     this.independentCategories = new Set(options.independentLayers ?? ['hydrology']);
+    const fadeMs = options.fadeMilliseconds ?? LOD_FADE_MILLISECONDS;
+    if (!(fadeMs >= 0)) throw new RangeError('terrain fadeMilliseconds must be zero or positive');
+    // Fades need twins built ahead, which only a preparing renderer does.
+    this.layerFades = new TerrainLayerFades(options.prepareObject === undefined ? 0 : fadeMs);
     this.retryPolicy = resolveTerrainTileRetryPolicy(options);
     if (Number.isNaN(options.layerTimeoutMs) || (options.layerTimeoutMs ?? 0) < 0)
       throw new RangeError('terrain layerTimeoutMs must be zero, positive, or Infinity');
@@ -2246,6 +2263,16 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
 
   updateTransitions(nowMs = performance.now()): void {
     this.refreshStaleRenderBounds();
+    // Fades keep the clock their twins draw by.
+    const faded = this.layerFades.step();
+    if (faded.size > 0) {
+      for (const key of faded) {
+        const tile = this.resident.get(key);
+        if (tile !== undefined) this.settleTileDisplay(key, tile);
+      }
+      this.cutoutsDirty = true;
+      this.refreshDisplayedBytes();
+    }
     for (const [tile, start] of this.morphing) {
       const morph = tile.morph;
       if (!morph) {
@@ -2616,6 +2643,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     tile.emptyLayers.delete(id);
     const object = tile.layers.get(id);
     if (object === undefined) return;
+    this.layerFades.forget(object);
     this.groundCutouts.restore(object);
     tile.object.remove(object);
     tile.layers.delete(id);
@@ -2803,6 +2831,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     this.aheadQueue = [];
     this.ahead.clear();
     this.groundCutouts.dispose();
+    this.layerFades.dispose();
     for (const key of [...this.resident.keys()]) this.evict(key);
     this.evictedAt.clear();
     // Nothing is left to replace: refreshes in progress end here.
@@ -3688,30 +3717,17 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.displayedLayers.set(layer.id, this.withoutCoveredDescendants(candidates));
     }
 
-    for (const [key, tile] of this.resident) {
-      let covered = false;
-      for (const [id, object] of tile.layers) {
-        const visible = this.displayedLayers.get(id)?.has(key) === true;
-        if (object.visible !== visible) this.cutoutsDirty = true;
-        object.visible = visible;
-        if (visible && object.userData[TERRAIN_COVERS_GROUND] === true) covered = true;
-      }
-      // A displayed layer that drapes the whole tile (full landcover) hides the bare surface
-      // beneath it: skip drawing it rather than shading it under the cover. Render layers, not
-      // `visible`, so the stream's own display state stays untouched.
-      const surface = tile.surface;
-      surface.userData.terrainLayerMask ??= surface.layers.mask;
-      const mask = covered ? 0 : (surface.userData.terrainLayerMask as number);
-      // Covered ground is not cut (see TerrainGroundCutoutController.update); uncovered, it is.
-      if (surface.layers.mask !== mask) this.cutoutsDirty = true;
-      surface.layers.mask = mask;
-      // A warm tile can contain hundreds of LOD groups. Hide its root too, so renderer
-      // traversal and WebGPU command inspection stop before visiting that cached subtree.
-      const retained = this.visiblyRetains(key);
-      if (tile.object.visible !== retained) this.cutoutsDirty = true;
-      tile.object.visible = retained;
-      this.setAttached(tile, retained);
-    }
+    // Shown and hidden together, dissolving where they can (see stream-fades.ts).
+    for (const [key, tile] of this.resident)
+      for (const [id, object] of tile.layers)
+        this.layerFades.request(
+          object,
+          this.displayedLayers.get(id)?.has(key) === true,
+          key,
+          tile.object,
+        );
+    if (this.layerFades.commit()) this.cutoutsDirty = true;
+    for (const [key, tile] of this.resident) this.settleTileDisplay(key, tile);
     // What a refresh was replacing has left the screen with no replacement under way (the camera
     // moved on, or the layer was hidden): drop it, or it would come back from the warm cache as
     // it was. One whose replacement is building keeps it until that lands, hidden or not.
@@ -3725,6 +3741,35 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     }
     this.cutGround();
     this.refreshDisplayedBytes();
+  }
+
+  /** Mask a tile's bare surface under its cover, and show or hide its root, from its layers. */
+  private settleTileDisplay(key: string, tile: ResidentTile): void {
+    let covered = false;
+    for (const [id, object] of tile.layers) {
+      if (
+        object.userData[TERRAIN_COVERS_GROUND] === true &&
+        this.displayedLayers.get(id)?.has(key) === true &&
+        // Still dissolving in: the surface shows through it until it is whole.
+        !this.layerFades.fadingIn(object)
+      )
+        covered = true;
+    }
+    // A displayed layer that drapes the whole tile (full landcover) hides the bare surface
+    // beneath it: skip drawing it rather than shading it under the cover. Render layers, not
+    // `visible`, so the stream's own display state stays untouched.
+    const surface = tile.surface;
+    surface.userData.terrainLayerMask ??= surface.layers.mask;
+    const mask = covered ? 0 : (surface.userData.terrainLayerMask as number);
+    // Covered ground is not cut (see TerrainGroundCutoutController.update); uncovered, it is.
+    if (surface.layers.mask !== mask) this.cutoutsDirty = true;
+    surface.layers.mask = mask;
+    // A warm tile can contain hundreds of LOD groups. Hide its root too, so renderer
+    // traversal and WebGPU command inspection stop before visiting that cached subtree.
+    const retained = this.visiblyRetains(key);
+    if (tile.object.visible !== retained) this.cutoutsDirty = true;
+    tile.object.visible = retained;
+    this.setAttached(tile, retained);
   }
 
   private renewCutWindow(now: number): void {
@@ -3823,6 +3868,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
 
   private visiblyRetains(key: string): boolean {
     if (this.displayed.has(key)) return true;
+    // A layer still fading out keeps its tile on screen, and out of eviction, until it is gone.
+    if (this.layerFades.lingers(key)) return true;
     for (const layerTiles of this.displayedLayers.values()) {
       if (layerTiles.has(key)) return true;
     }
@@ -3918,7 +3965,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
             markShadows(object, this.options.shadowCasterHeight ?? 1.5);
           try {
             object.userData.admissionOrder = priority;
+            this.layerFades.prepare(object);
             if (!signal.aborted) await this.options.prepareObject?.(object, signal, tile.object);
+            if (!signal.aborted) this.layerFades.warm(object);
             if (signal.aborted) throw signal.reason;
           } catch (error) {
             layer.disposeTile?.(object);
@@ -3974,6 +4023,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
             // A replacement is on screen at once if what it replaces was: the visibility pass runs
             // after this task, and cover hidden until then would leave its tile's ground bare
             // (see TERRAIN_COVERS_GROUND).
+            if (replaced !== undefined) this.layerFades.forget(replaced);
             object.visible = replaced?.visible ?? false;
             current.emptyLayers.delete(layer.id);
             if (replaced !== undefined) {
@@ -4497,6 +4547,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         this.pendingLayers.delete(pendingKey);
       }
     }
+    this.layerFades.forgetTile(key);
     for (const [id, object] of tile.layers) {
       this.layerById.get(id)?.disposeTile?.(object);
     }

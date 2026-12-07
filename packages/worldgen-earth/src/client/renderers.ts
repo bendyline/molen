@@ -157,6 +157,13 @@ const BALANCED_TURF: TurfOptions = { full: 18, radius: 44, plain: 18, density: 0
 const LANDCOVER_LIFT = 0.18;
 /** Meters past a tunnel way's side within which plants ask whether a bore opened the ground. */
 const TUNNEL_OPENING_MARGIN = 3;
+/** Names of a tile's stand-in objects, by their box model (see worldgen's instanced-box.ts). */
+const STAND_IN_NAMES: Readonly<Record<string, string>> = {
+  'builtin:box': 'boxes',
+  'builtin:box.walls': 'box-walls',
+  'builtin:roof.gable': 'box-roofs',
+  'builtin:roof.flat': 'flat-roofs',
+};
 
 /**
  * Where a tile's tunnels may open the ground its plants stand on (`GroundOpenings`), in the frame
@@ -313,6 +320,11 @@ export interface WorldgenRendererOptions {
   distantBuildings?: boolean;
   /** Opt-in synthetic homes; seed/density are forwarded to either generation path and cache. */
   buildingInfill?: SemanticAdapterOptions['buildingInfill'];
+  /**
+   * Trees along built-up streets, species from the regional `environment` (worldgen-earth's
+   * street-trees.ts). Default true; false leaves them out (an A/B, or a host's own planting).
+   */
+  streetTrees?: boolean;
   atlas?: RegionAtlasDoc;
   regions?: RegionResolver;
   /** Must match a supplied worker's environment; content participates in tile cache keys. */
@@ -853,6 +865,7 @@ export function createWorldgenSemanticRenderers(
               tierOffset: request.tierOffset ?? 0,
               keep: request.keep ?? 1,
               interiors: request.features?.interiors ?? false,
+              ...(request.features?.streetTrees === false ? { streetTrees: false } : {}),
               buildingInfill: request.buildingInfill ?? false,
               buildingInfillExclusions:
                 request.buildingInfillExclusions === undefined
@@ -914,7 +927,11 @@ export function createWorldgenSemanticRenderers(
         }),
         ...options.budgets,
       },
-      features: { ...features, interiors: interiors !== undefined && features.buildings },
+      features: {
+        ...features,
+        interiors: interiors !== undefined && features.buildings,
+        ...(options.streetTrees === false ? { streetTrees: false } : {}),
+      },
       tierOffset: preset === 'economy' ? 1 : 0,
       ...(options.compact === true ? { keep: COMPACT_SCATTER_KEEP } : {}),
       ...(context.priority !== undefined ? { priority: context.priority } : {}),
@@ -1276,7 +1293,7 @@ export function createWorldgenSemanticRenderers(
         set,
         geometry,
         (flatMaterials ?? materials).materialFor('wall', 'palette:#ffffff'),
-        `${name}:${set.modelRef === 'builtin:box' ? 'boxes' : set.modelRef === 'builtin:roof.gable' ? 'box-roofs' : 'gable-boxes'}`,
+        `${name}:${STAND_IN_NAMES[set.modelRef] ?? 'gable-boxes'}`,
       );
       // Stand-ins scale a one-meter box to each building, so a host judging casters by the
       // shared shape's height (the terrain stream's shadowCasterHeight) dropped every one: an

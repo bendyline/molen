@@ -16,6 +16,7 @@ import type {
 } from './archstyle-types';
 import type { FacadeBands, FacadeWindows } from './facade';
 import type { FootprintAnalysis } from './footprint';
+import { glassTone } from './glass-tint';
 import { materialKey } from './mesh-buffers';
 import { type BuildingMetrics, matchesWhen } from './rules';
 import { parseColor, parseMaterialRef } from './schema-common';
@@ -121,6 +122,8 @@ export interface BuildingRecipe {
   maxWingSpan: number;
   minWingArea: number;
   secondaryHeightScale: number;
+  /** The style's `massing.setbacks`, lowest first (see tower-tops.ts). */
+  setbacks: Array<{ aboveHeight: number; inset: number }>;
   roof: RecipeRoof;
   bayWidth: number;
   cornerMargin: number;
@@ -231,6 +234,8 @@ function resolvePart(
   part: string,
   /** Whether a textured reference is drawn as its vertex color instead. */
   flat: (ref: string) => boolean,
+  /** The building's glass tone (`glassTone`), for the window part: else `WINDOW_GLASS`. */
+  glass: readonly [number, number, number] = WINDOW_GLASS,
 ): RecipePart {
   const materialSeed = aspectSeed(seed, `material:${part}`);
   const choice =
@@ -264,16 +269,11 @@ function resolvePart(
     finalRef = WHITE_REF;
     // Untinted glass gets its color from the texture; white would look like filled-in windows.
     if (part === 'window')
-      finalColor = [
-        WINDOW_GLASS[0] * color[0],
-        WINDOW_GLASS[1] * color[1],
-        WINDOW_GLASS[2] * color[2],
-      ];
+      finalColor = [glass[0] * color[0], glass[1] * color[1], glass[2] * color[2]];
   } else if (part === 'window' && spec.tint !== 'multiply') {
-    // Textured glass ignores vertex color (the window material draws its texture as is), so the
-    // vertex color is free to carry the glass tone for distant flat levels and the moment before
-    // the texture bakes, where white would read as filled-in windows.
-    finalColor = [...WINDOW_GLASS];
+    // Textured glass carries the glass tone in its vertex color: the flat levels draw it, and
+    // the client's building glass multiplies its texture by it over `WINDOW_GLASS` (the tint).
+    finalColor = [glass[0], glass[1], glass[2]];
   }
   return {
     ref: finalRef,
@@ -285,6 +285,38 @@ function resolvePart(
     offsetV: 0,
     mirror: spec.uvMirror && unit01(materialSeed, 2) < 0.5,
   };
+}
+
+/**
+ * One building's facade rhythm, from streams 5 and 6 of its facade seed (so no earlier draw
+ * moves). A grid facade is a curtain wall of thin mullions, or stands its panes between broad
+ * piers, or runs them in bands over deep spandrels; each keeps close to the curtain wall's share
+ * of glass, so a street's value holds while its rhythm changes. A ribbon's spandrel deepens by
+ * up to a seventh of its window height. Punched and other windows keep the style's own sizes.
+ */
+function facadeRhythm(
+  windows: FacadeWindows,
+  bayWidth: number,
+  floorHeight: number,
+  facadeSeed: number,
+): void {
+  const pick = unit01(facadeSeed, 5);
+  const amount = unit01(facadeSeed, 6);
+  if (windows.style === 'grid') {
+    const rhythm = pickWeighted(pick, [0.45, 0.3, 0.25]);
+    if (rhythm === 1) {
+      windows.pier = Math.min(bayWidth * 0.3, sampleRange({ min: 0.5, max: 0.68 }, amount));
+      windows.spandrel = Math.min(floorHeight * 0.35, 0.42);
+    } else if (rhythm === 2) {
+      windows.pier = Math.min(bayWidth * 0.3, 0.14);
+      windows.spandrel = Math.min(
+        floorHeight * 0.35,
+        sampleRange({ min: 0.85, max: 1.05 }, amount),
+      );
+    }
+  } else if (windows.style === 'ribbon') {
+    windows.height = Math.max(1.2, windows.height * (0.86 + 0.14 * amount));
+  }
 }
 
 function degreesToRise(degrees: number): number {
@@ -454,6 +486,7 @@ export function resolveBuildingRecipe(
           probabilityPerBay: windowSpec.probabilityPerBay,
           groundFloor: windowSpec.groundFloor,
         };
+  if (windows !== undefined) facadeRhythm(windows, bayWidth, floorHeight, facadeSeed);
   const bandSpec = style.facade.bands;
   const baseHeight = sampleRange(bandSpec.base.height, unit01(facadeSeed, 4));
   const corniceHeight = bandSpec.cornice?.height ?? 0;
@@ -481,8 +514,10 @@ export function resolveBuildingRecipe(
     (slot: MaterialSlot) =>
     (ref: string): boolean =>
       collapse && keep?.has(materialKey(slot, ref)) !== true;
+  const wall = resolvePart(style.materials.wall, style, seed, 'wall', flat('wall'));
+  const glass = glassTone(windowSpec.style, wall.color, aspectSeed(seed, 'glass'));
   const parts: BuildingRecipe['parts'] = {
-    wall: resolvePart(style.materials.wall, style, seed, 'wall', flat('wall')),
+    wall,
     roof:
       flatRoof !== undefined
         ? resolvePart(flatRoof, style, seed, 'flatRoof', flat('roof'))
@@ -497,8 +532,8 @@ export function resolveBuildingRecipe(
     ),
     window:
       style.materials.window !== undefined
-        ? resolvePart(style.materials.window, style, seed, 'window', flat('window'))
-        : DEFAULT_WINDOW_PART,
+        ? resolvePart(style.materials.window, style, seed, 'window', flat('window'), glass)
+        : { ...DEFAULT_WINDOW_PART, color: [glass[0], glass[1], glass[2]] },
   };
 
   for (const slot of ['wall', 'trim'] as const) {
@@ -562,6 +597,7 @@ export function resolveBuildingRecipe(
     maxWingSpan: style.massing.wings.maxWingSpan,
     minWingArea: style.massing.wings.minWingArea,
     secondaryHeightScale,
+    setbacks: style.massing.setbacks.map(({ aboveHeight, inset }) => ({ aboveHeight, inset })),
     roof,
     bayWidth,
     cornerMargin: style.facade.bays.cornerMargin,

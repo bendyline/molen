@@ -1186,6 +1186,7 @@ export function createLandcoverRasterData(
   const canopy = landcoverCanopyTint(
     options.landcoverRaster,
     context.pyramid.maxLevel - context.address.level,
+    context.tileSize / size,
   );
   const woods = options.forestClasses ?? DEFAULT_FOREST_CLASSES;
   const colors = landcover.map((feature) => {

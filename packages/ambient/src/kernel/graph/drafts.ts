@@ -7,6 +7,7 @@
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
+  curbParkingReserve,
   groupTransportationFeatures,
   inferLaneCount,
   isTransportLink,
@@ -39,6 +40,13 @@ export interface EdgeDraft {
   link: boolean;
   speed?: number;
   name?: string;
+  /**
+   * Metres along one curb kept for parked cars (molen-terrain's `curbParkingReserve`): the
+   * painter parks there, and the road's lanes keep to the rest of the carriageway.
+   */
+  parkingReserve?: number;
+  /** The curb `parkingReserve` runs along, relative to the points (documents give it). */
+  parkingSide?: 1 | -1;
   deckElevation?: number;
   bridgeConnections?: { point: Point2; elevation: number; radius: number }[];
   bridgeApproachProfile?: {
@@ -325,6 +333,7 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
             ? 3
             : transportWidth(feature, kind);
     const lanes = classified.class === 'road' ? roadLanes(feature, width).total : 2;
+    const parkingReserve = classified.class === 'road' ? curbParkingReserve(feature, width) : 0;
     const draft: Omit<EdgeDraft, 'points'> = {
       class: classified.class,
       kind: classified.kind,
@@ -337,6 +346,7 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
       tunnel: feature.tunnel === true,
       link: isTransportLink(feature),
       ...(feature.name !== undefined ? { name: feature.name } : {}),
+      ...(parkingReserve > 0 ? { parkingReserve } : {}),
       ...(feature.deckElevation !== undefined ? { deckElevation: feature.deckElevation } : {}),
     };
     if (feature.bridgeConnections !== undefined && feature.bridgeConnections.length > 0)

@@ -224,6 +224,7 @@ registerWorldgenComponents();
 
 export type { QueuedBuilding, WorldgenBatchInput, WorldgenBatchOutput } from './kernel/batch';
 export {
+  coveredParts,
   generateWorldgenBatch,
   generateWorldgenBatchSteps,
   hashWorldgenOutput,
@@ -251,6 +252,8 @@ export {
   SHARED_MATERIAL_MEANS,
 } from './kernel/distant-look';
 export type { FacadeBands, FacadeStats, FacadeWindows } from './kernel/facade';
+export type { GlassTintName } from './kernel/glass-tint';
+export { GLASS_TINTS, glassTone } from './kernel/glass-tint';
 export type { GlbMaterialMeta, GlbSharedSurface } from './kernel/glb';
 export { encodeGlb } from './kernel/glb';
 export type { HeightGrid } from './kernel/heights';
@@ -283,3 +286,5 @@ export {
   stylePackMaterialRefs,
   validateStylePackBundle,
 } from './kernel/stylepack';
+export type { TowerTopForm } from './kernel/tower-tops';
+export { TOWER_TOP_MIN_HEIGHT } from './kernel/tower-tops';

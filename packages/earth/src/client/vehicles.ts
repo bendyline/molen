@@ -111,6 +111,15 @@ const PARKED_ENTITY_HEIGHT = 100;
 /** Match ambient traffic's street-distance detail, with hysteresis to prevent boundary churn. */
 const PARKED_MODEL_NEAR = 45;
 const PARKED_MODEL_FAR = 65;
+/**
+ * The same for cars a crowd offers (`userData.vehiclesNear`: a garage's stalls, a street's curbs).
+ * An authored car is dozens of meshes, each drawn again for every shadow cascade it falls in: a
+ * street lined with parked cars held eight within 45 m of a walker, 600 to 900 draws more at High
+ * on any residential street, and two within 20 m were still 400. Within 12 m it is the car
+ * beside the walker; in a garage the nearest eight stalls are nearer than that.
+ */
+const CROWD_MODEL_NEAR = 12;
+const CROWD_MODEL_FAR = 18;
 /** Playback (see `present`): recorded vehicles within this many meters of the camera get models. */
 const PRESENT_RADIUS = 1500;
 /** Playback: at most this many recorded vehicle models, nearest first. */
@@ -841,6 +850,9 @@ export class EarthVehicles {
     if (observer !== undefined) this.observer = [observer[0], observer[1], observer[2]];
     this.water.sync();
     const resident = new Map<string, VehiclePlacement>();
+    // The resident cars a crowd offered (`vehiclesNear`), which take models from nearer unless a
+    // player has used them.
+    const crowded = new Set<string>();
     // A set: a tagged group can sit under another (a garage under its tile), and a batch seen
     // twice would hide its cars.
     const batches = new Set<THREE.Mesh>();
@@ -859,7 +871,11 @@ export class EarthVehicles {
         | ((position: readonly [number, number, number]) => readonly VehiclePlacement[])
         | undefined;
       if (crowd && subject)
-        for (const p of crowd(subject)) if (!resident.has(p.id)) resident.set(p.id, p);
+        for (const p of crowd(subject))
+          if (!resident.has(p.id)) {
+            resident.set(p.id, p);
+            crowded.add(p.id);
+          }
       group.traverseVisible((object) => {
         if ((object as THREE.Mesh).isMesh && object.userData.vehicleIds)
           batches.add(object as THREE.Mesh);
@@ -921,7 +937,14 @@ export class EarthVehicles {
             (resident.has(id) || this.retained.has(id)) &&
             id !== this.mountedId &&
             !this.owned.has(id) &&
-            distance < (this.active.has(id) ? PARKED_MODEL_FAR : PARKED_MODEL_NEAR),
+            distance <
+              (crowded.has(id) && !this.retained.has(id)
+                ? this.active.has(id)
+                  ? CROWD_MODEL_FAR
+                  : CROWD_MODEL_NEAR
+                : this.active.has(id)
+                  ? PARKED_MODEL_FAR
+                  : PARKED_MODEL_NEAR),
         )
         .sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id))
         .slice(0, 8);

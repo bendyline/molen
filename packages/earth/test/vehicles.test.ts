@@ -111,6 +111,31 @@ describe('earth vehicles', () => {
     }
   });
 
+  it('gives a crowd’s cars (a street’s curbs) their models from nearer, with the same hysteresis', async () => {
+    vi.useFakeTimers({ toFake: ['performance'] });
+    const { tile, placements, vehicles } = setup();
+    // The same car, offered only near the observer, as a surface tile's curbside cars are.
+    tile.userData.vehicles = [];
+    tile.userData.vehiclesNear = () => placements;
+    try {
+      // A lot car 35 m off has its model; this one does not.
+      vehicles.sync(300, [1000, 1.7, 2035]);
+      await Promise.resolve();
+      expect(vehicles.object.children).toHaveLength(0);
+      vehicles.sync(600, [1000, 1.7, 2010]);
+      await Promise.resolve();
+      const model = vehicles.object.children[0];
+      expect(model).toBeDefined();
+      vehicles.sync(900, [1000, 1.7, 2016]);
+      expect(vehicles.object.children[0]).toBe(model);
+      vehicles.sync(1200, [1000, 1.7, 2020]);
+      expect(vehicles.object.children).toHaveLength(0);
+    } finally {
+      vehicles.dispose();
+      vi.useRealTimers();
+    }
+  });
+
   it('refreshes parked support after streaming changes and aligns both axles to the road', async () => {
     vi.useFakeTimers({ toFake: ['performance'] });
     const root = new THREE.Group();

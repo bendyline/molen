@@ -59,7 +59,7 @@ export interface WorldgenWorkerGenerate {
   /** Tile ground as a plain grid (transferable). */
   ground: HeightGrid;
   budgets?: Partial<WorldgenBudgets>;
-  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean };
+  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean; streetTrees?: boolean };
   tierOffset?: number;
   keep?: number;
   focus?: readonly [number, number];

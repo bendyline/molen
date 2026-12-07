@@ -77,6 +77,12 @@ export interface TransportEdge {
   readonly lanes: string[];
   /** Source feature name, when mapped. */
   readonly name?: string;
+  /**
+   * Metres kept for parked cars along one curb of a residential street (molen-terrain's
+   * curb-parking.ts): positive along the curb right of the path, negative the left. The road
+   * lanes share the rest of the width.
+   */
+  readonly parking?: number;
 }
 
 /** A directed lane. `s` runs from 0 at the lane start to `length` at its end. */

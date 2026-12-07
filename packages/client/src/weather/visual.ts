@@ -167,9 +167,16 @@ export class WeatherVisual {
 
   /**
    * Combine weather visibility with an authored/streaming fog limit without mutating it. The
-   * clouds are fogged with the result (see CloudUniforms.setFog).
+   * clouds are fogged with the result (see CloudUniforms.setFog), and with the renderer's aerial
+   * perspective when `haze` is given (`HazeUniforms.molenHaze`'s value, three/haze.ts).
    */
-  fogFor(base: THREE.Fog | THREE.FogExp2 | null, sky?: SkyFrame): THREE.Fog | THREE.FogExp2 {
+  fogFor(
+    base: THREE.Fog | THREE.FogExp2 | null,
+    sky?: SkyFrame,
+    haze?: THREE.Vector4,
+  ): THREE.Fog | THREE.FogExp2 {
+    if (haze !== undefined) this.uniforms.haze.copy(haze);
+    else this.uniforms.haze.set(0, 0, 0, 0);
     const fog = this.limitFog(base, sky);
     this.veil?.material.color.copy(fog.color);
     this.uniforms.setFog(fog, 1 - smooth(0.5, 0.9, this.cloudAttenuation));

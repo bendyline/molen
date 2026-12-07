@@ -587,6 +587,24 @@ semantic layers use coverage-preserving atomic replacement and hysteresis instea
 one finishes any surface morph before layer publication. Coarsening does not height-morph.
 World Explorer uses 180 ms for bare terrain; deterministic `freeze` captures disable morphing.
 
+Layers and building levels that change hands dissolve over 400 ms by default (`fadeMilliseconds`
+on the stream and on `ScreenSpaceLodPolicy`; see [terrain](terrain.md) and
+[world generation](worldgen.md)). A fade costs nothing once it ends:
+
+- **Draws.** While a fade runs, both levels draw. A pass that swaps a parent's buildings for its
+  four children's draws five tiles' buildings for those frames instead of four.
+- **Shading.** The twins that draw a fade test a dither threshold first and discard. That turns
+  off early depth rejection and tile-based hidden-surface removal for the twins alone, for the
+  length of the fade. Settled meshes draw their own materials, which never discard.
+- **Builds.** Each material's twin is one more program, built in the background lane once per
+  material and mesh kind, however many meshes ask. Until it is built, a change is a cut.
+- **Shadows.** Shadow depth draws never discard, so a fade casts the union of both levels.
+
+On an aerial over Sammamish at High (2.5 km out, 38 degrees down, headless Chromium on an Apple M5
+Max), no twin stayed in use once the view settled. During a fly-in to a third of the distance,
+fades ran in 51 of 235 frames, with at most 20 meshes fading at once: land cover, water, distant
+massing, buildings, night windows, trees, airport pavement and signs.
+
 ## Collision neighborhoods
 
 `WalkCollision` from `@bendyline/molen-client/navigation` gives walkers, driven cars and piloted

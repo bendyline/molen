@@ -3,6 +3,10 @@
  * storefront glazing on the ground floor, and trim bands (base band, floor lines, cornice).
  * Glazing stays on the wall plane; near detail adds raised surrounds and projecting trim.
  * Texture repeats follow windows/bays, while trim uses metric UVs.
+ *
+ * A grid facade's pier and spandrel come from the recipe (`gridPane`), so one style can show
+ * more than one rhythm along a street. The upper stages of a stepped building are dressed by
+ * calling `buildFacade` again with `from`: their floors keep the grid counted from the wall base.
  */
 
 import type { ArchFacadeDetails } from './archstyle-types';
@@ -35,6 +39,32 @@ export interface FacadeWindows {
   sill: number;
   probabilityPerBay: number;
   groundFloor: 'same' | 'storefront' | 'none';
+  /**
+   * Grid windows: the solid between two panes of a bay row, meters (default 0.3). The recipe
+   * draws it per building, with `spandrel`, from the rhythms a grid facade allows.
+   */
+  pier?: number;
+  /** Grid windows: the solid between two floors' panes, meters (default 0.55). */
+  spandrel?: number;
+}
+
+/** A grid facade's pier and spandrel when the recipe names none, meters. */
+export const GRID_PIER = 0.3;
+export const GRID_SPANDREL = 0.55;
+
+/** Pane width, sill and height of a grid window in a bay and floor of these sizes. */
+export function gridPane(
+  windows: Pick<FacadeWindows, 'pier' | 'spandrel'>,
+  bayWidth: number,
+  floorHeight: number,
+): { width: number; sill: number; height: number } {
+  const spandrel = windows.spandrel ?? GRID_SPANDREL;
+  return {
+    width: bayWidth - (windows.pier ?? GRID_PIER),
+    // The default 0.55 m spandrel puts 0.3 m under the pane and 0.25 m over it.
+    sill: spandrel * (0.3 / 0.55),
+    height: floorHeight - spandrel,
+  };
 }
 
 export interface FacadeBands {
@@ -58,6 +88,12 @@ export interface FacadeInput {
   groundFloorHeight: number;
   /** Resolved storeys; prevents a leftover strip below the roof becoming another floor. */
   floorCount?: number;
+  /**
+   * Dress only floors from this height up (an upper stage of a stepped building): the storey
+   * grid still counts from `base`, so rows line up with the stage below, and no base band,
+   * ground floor or entrance is drawn.
+   */
+  from?: number;
   bayWidth: number;
   cornerMargin: number;
   /** Seed for per-bay draws. */
@@ -383,6 +419,7 @@ function buildWindows(
   const rows = input.windowStrips === true ? undefined : input.maxWindowRows;
   [...gridMembers(floors.length, rows)].forEach((floor) => {
     const [floorBase, floorHeight] = floors[floor] as [number, number];
+    if (input.from !== undefined && floorBase < input.from - 0.01) return;
     if (floor === 0 && input.openGroundEdges?.has(edge.key)) return;
     if (
       input.structuralOpenings?.some(
@@ -458,11 +495,10 @@ function buildWindows(
       return;
     }
     const grid = windows.style === 'grid';
-    const width = grid ? input.bayWidth - 0.3 : Math.min(windows.width, input.bayWidth - 0.4);
-    const sill = grid ? 0.3 : windows.sill;
-    const height = grid
-      ? floorHeight - 0.55
-      : Math.min(windows.height, floorHeight - windows.sill - 0.25);
+    const pane = grid ? gridPane(windows, input.bayWidth, floorHeight) : undefined;
+    const width = pane?.width ?? Math.min(windows.width, input.bayWidth - 0.4);
+    const sill = pane?.sill ?? windows.sill;
+    const height = pane?.height ?? Math.min(windows.height, floorHeight - windows.sill - 0.25);
     if (width < 0.4 || height < 0.4) return;
     if (input.windowStrips === true && bays > (input.maxWindowColumns ?? bays)) {
       const y0 = floorBase + sill;
@@ -532,8 +568,9 @@ function buildWindows(
 function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stats: FacadeStats) {
   const bands = input.bands;
   if (bands === undefined) return;
-  const y = input.base;
+  const y = input.from ?? input.base;
   if (
+    input.from === undefined &&
     !input.openGroundEdges?.has(edge.key) &&
     bands.baseHeight > 0 &&
     edge.top - y > bands.baseHeight + 0.5
@@ -544,7 +581,8 @@ function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stat
   if (bands.floorLines) {
     const floors = floorsUnder(edge, input);
     floors.forEach(([floorBase], floor) => {
-      if (floor === 0) return;
+      // An upper stage's lowest line is the ledge it stands on.
+      if (floor === 0 || floorBase < y + 0.01) return;
       const y0 = floorBase - FLOOR_LINE_HEIGHT / 2;
       moulding(edge, 0, edge.length, y0, y0 + FLOOR_LINE_HEIGHT, 0.12, input.trim, out);
       stats.bands++;

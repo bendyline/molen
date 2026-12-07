@@ -1,6 +1,6 @@
-// Free flight: WASD/stick translate along the view, Q/E (or up/down actions) change altitude,
-// drag or right stick looks. Speed scales with height above the ground so the same controls
-// work for street-level drifting and continental hops.
+// Free flight: WASD/stick translate along the view, Q/E or Z/C (up/down or ascend) change
+// altitude, drag or right stick looks. Speed scales with height above the ground so the same
+// controls work for street-level drifting and continental hops.
 
 import {
   applyCameraLookDelta,
@@ -77,7 +77,8 @@ export class FlyController {
         (this.position[axis] as number) +
         ((forward[axis] as number) * move.forward + (right[axis] as number) * move.right) * speed;
     }
-    this.position[1] += move.up * speed;
+    // Up/down (Q/E) and ascend (Z/C) both climb and sink straight up and down here.
+    this.position[1] += Math.max(-1, Math.min(1, move.up + (input.ascend ?? 0))) * speed;
     const floor = environment.groundHeight(this.position[0], this.position[2]);
     if (floor !== undefined && this.position[1] < floor + this.minClearance) {
       this.position[1] = floor + this.minClearance;

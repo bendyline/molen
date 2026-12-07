@@ -93,6 +93,7 @@ import type { AtlasRegion, RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
 import { residentialTreePolygons } from './residential-trees';
 import { roadsideBoards } from './roadside-boards';
+import { streetTreeRequests } from './street-trees';
 import {
   analyzeTileEdge,
   analyzeWholeFootprint,
@@ -128,7 +129,11 @@ export interface SemanticAdapterOptions {
   /** Independent ecological geography and composable regional channels. */
   environment?: RegionalEnvironment;
   budgets?: Partial<WorldgenBudgets>;
-  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean };
+  /**
+   * Which parts a request builds. `streetTrees` (default on, with scatter) plants trees along
+   * built-up streets from the region's ecology (street-trees.ts); false leaves them out.
+   */
+  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean; streetTrees?: boolean };
   /** Source clip buffer in tile units (default: the Protomaps basemap buffer). */
   buffer?: number;
   /** Extra keep multiplier on top of the scatter tiers (default 1). */
@@ -558,6 +563,8 @@ export function semanticTileToBatch(
 ): SemanticBatch {
   const agriculture = prepareAgricultureTile(tile, geom, options.environment);
   tile = prepareLandSites(agriculture.tile, geom);
+  // Street trees are planned from the mapped streets and buildings, as the surface sees them.
+  const mappedTile = tile;
   let inferred: InferredBuildingFeature[] = [];
   // The batch draws at most `maxBuildings`: every mapped building, then invented ones largest
   // first. Where the map alone fills that (a zoom-13 downtown tile holds 10,000 footprints
@@ -884,6 +891,18 @@ export function semanticTileToBatch(
       if (turf !== undefined) scatter.turf = turf;
     }
   }
+  // Trees along built-up streets, with the scatter (street-trees.ts); yard trees keep off them.
+  const streetTrees =
+    options.features?.scatter !== false && options.features?.streetTrees !== false
+      ? streetTreeRequests(mappedTile, geom, options.environment, {
+          ...(options.budgets?.maxInstances !== undefined
+            ? { maxInstances: options.budgets.maxInstances }
+            : {}),
+          inferred,
+        })
+      : undefined;
+  if (scatter !== undefined && streetTrees !== undefined)
+    scatter.exclusions.push(...streetTrees.exclusions);
   // Free-standing signs by the road, with the buildings, at the finest level; a host's own boards
   // (map overrides) whatever the region's signage, ahead of them.
   const roadside =
@@ -914,6 +933,7 @@ export function semanticTileToBatch(
         options.features?.buildings !== false ? options.places?.landmarks : undefined,
         options.environment,
       ),
+      ...(streetTrees?.props ?? []),
       // Stand-in boxes are drawn with the buildings, so that pass alone asks for them; so are the
       // models a host (a map override) places by ref.
       ...(options.features?.buildings !== false

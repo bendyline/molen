@@ -2,7 +2,8 @@
  * What streamed content is built from, without the rest of the client: instanced meshes that
  * share one WebGPU shader build per material (`InstanceBatch`), the bounds a render group
  * states so the renderer can leave it out of scene walks it cannot be seen in (`RENDER_BOUNDS`),
- * and the marks that let a renderer free vertex data once it is on the GPU (`markUploadOnly`).
+ * the marks that let a renderer free vertex data once it is on the GPU (`markUploadOnly`), and
+ * screen-door fades for levels of detail and streamed content changing hands (`LodFade`).
  */
 export {
   INSTANCE_BATCH_COLOR,
@@ -12,6 +13,20 @@ export {
   isInstanceBatch,
   isInstanceBatchGeometry,
 } from './three/instance-batch';
+export {
+  injectLodFade,
+  isLodFading,
+  LOD_FADE_DEFINE,
+  LOD_FADE_MILLISECONDS,
+  LOD_FADE_UNIFORM,
+  LodFade,
+  type LodFadeReadyOptions,
+  lodFadeOriginal,
+  lodFadeReady,
+  lodFadeValue,
+  markLodFadeVariants,
+  setLodFadeMaterial,
+} from './three/lod-fade';
 export {
   boxOutsideView,
   expandRenderBounds,

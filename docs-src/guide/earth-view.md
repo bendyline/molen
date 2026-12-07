@@ -111,6 +111,21 @@ style: {
 }
 ```
 
+`sky.model: 'dome'` draws molen's own sky dome (the [sky guide](sky.md)'s custom sky) in place of
+three's physical sky, lit by the same sun. `sky.palette` and `sky.lighting` take the sky guide's
+palette and lighting fields over the Earth rig's (`EARTH_SKY_PALETTE`, `EARTH_LIGHTING`), and
+`sky.domeBrightness` scales the drawn dome against them (default `EARTH_SKY_DOME.brightness`). The
+sunlight, the sky's light on the ground and its reflections then all come from that one sky, and
+the fog takes its horizon color. A host that keeps the rig and leans on it this way keeps the
+medium-fi guide's [signature](medium-fi.md#the-signature); see `earthDomeSky`.
+
+On WebGL, distance haze is aerial perspective: it builds with distance, thins with height and warms
+toward the sun, so a far ridge stands clear of the valley under it and an airliner's view of the
+ground is veiled far less than its distance alone would say. `style.haze` tunes it (`EARTH_HAZE`:
+`density` per meter at sea level, `scaleHeight` in meters, `warmth` 0 to 1), and `false` leaves only
+the linear fog. With haze on, that fog closes only the last 30% of what streams, to hide its edge.
+WebGPU draws the linear fog alone. `Renderer.setHaze` is the same for a custom host.
+
 Buildings, trees and landmarks cast sun shadows onto everything around what the camera frames:
 the orbit target (sized to the view), or a little ahead of the walker, car or aircraft. The
 shadow map follows that focus in whole texels anchored to world coordinates, including through
@@ -1098,6 +1113,41 @@ view.setWeather({ ...weatherProfile('overcast'), snowCover: { level: 800 } });
 ```
 
 See [Snow cover](snow.md) for the snow line, the depth and what each does to movement.
+
+## Camera lens
+
+`cameraLens` at mount, and `view.setCameraLens(settings | false)` afterwards, put a lens on the
+camera (WebGL): a shallow depth of field focused on what the Orbit camera looks at, a slight
+vignette and one gentle grade, so a city seen from above reads like a photograph of a model (the
+medium-fi guide's [signature](medium-fi.md#the-signature)). Depth of field and the vignette come in
+over 0.7 s once the Orbit camera has rested for 0.4 s, looking at a place from 200 m or more, and
+leave within 0.15 s when it moves, the mode changes or a flight begins. The grade stays in every
+mode, so colors do not change as the camera does. Markers are drawn after the lens, sharp, and
+still hide behind hills and buildings. The lens is drawn at the High and Ultra levels only, and
+not at all where the renderer fell back to logarithmic depth.
+
+`{}` takes `LENS_DEFAULTS`; every field can be set on its own:
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `blur` | 0.004 | The largest blur radius, as a fraction of the frame's height; 0 turns depth of field off |
+| `falloff` | 1.2 | How quickly blur grows away from the focus: blur × min(1, falloff × \|1 − focus / distance\|) |
+| `vignette` | 0.22 | How much the corners darken, 0 to 1 |
+| `saturation` | 1.06 | 1 for none |
+| `vibrance` | 0.22 | Extra saturation for muted colors only |
+| `contrast` | 1.08 | An S-curve, 1 for none |
+| `splitTone` | 0.5 | Warm light and cool shade, 0 to 1 |
+
+```ts
+view.setCameraLens({ blur: 0.006, vignette: 0.3 }); // stronger
+view.setCameraLens(false); // off
+```
+
+`view.cameraLens` reads the lens asked for, with the defaults filled in. A value out of range
+throws a RangeError and leaves the lens as it was. The lens runs after the world inside the
+frame's float depth target, so on a canvas whose own depth buffer is float (Apple GPUs,
+SwiftShader) it draws the frame's buffers a second time while it shows. A custom host has the
+same lens through `Renderer.setLens`, `Renderer.setLensFocus` and `Renderer.drawAfterLens`.
 
 ## Frames and long trips
 

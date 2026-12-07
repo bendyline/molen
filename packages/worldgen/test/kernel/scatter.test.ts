@@ -463,6 +463,31 @@ describe('scatter sampling', () => {
     expect(again.hash).toBe(output.hash);
   });
 
+  it('draws a point placement of a model the scatter plants in the scatter set', () => {
+    const scatter = request([0, 0, 200, 200]);
+    const budgets = { maxInstances: 1_000_000 };
+    const alone = generateWorldgenBatch({ buildings: [], scatter, pack, budgets });
+    const planted = alone.placements.find((set) => set.setId.startsWith('scatter:'));
+    expect(planted).toBeDefined();
+    const model = planted?.modelRef as string;
+    const props = [
+      { identity: 'tree:a', model, at: [10, 20] as Vec2 },
+      { identity: 'tree:b', model, at: [30, 40] as Vec2 },
+      { identity: 'post:a', model: 'builtin:box', at: [50, 60] as Vec2 },
+    ];
+    const output = generateWorldgenBatch({ buildings: [], scatter, props, pack, budgets });
+    const ids = output.placements.map((set) => set.setId);
+    expect(ids).not.toContain(`mapped:${model}`);
+    expect(ids).toContain('mapped:builtin:box');
+    const merged = output.placements.find((set) => set.setId === `scatter:${model}`);
+    expect(merged?.count).toBe((planted?.count ?? 0) + 2);
+    expect(merged?.data.length).toBe((merged?.count ?? 0) * PLACEMENT_STRIDE);
+    expect(positions(output.placements)).toEqual(
+      expect.arrayContaining([`${model}:10.000,20.000`, `${model}:30.000,40.000`]),
+    );
+    expect(output.stats.placementsByModel[model]).toBe(merged?.count);
+  });
+
   it('reserves brush independently and keeps multi-scale patches continuous across tile boundaries', () => {
     const brush: ScatterDoc = {
       ...doc,

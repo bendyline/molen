@@ -7,8 +7,11 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   createResolvedMaterialSet,
   createVertexColorMaterialSet,
+  GLASS_TINT_SCALE,
   TEXTURED_SURFACE_MEAN,
 } from '../../src/client/materials';
+import { WINDOW_GLASS } from '../../src/kernel/recipe';
+import { SRGB_TO_LINEAR_BYTE } from '../../src/kernel/schema-common';
 import { resolveStylePackDocuments, stylePackMaterialRefs } from '../../src/kernel/stylepack';
 import '../../src/kernel';
 
@@ -179,6 +182,49 @@ describe('resolved material set', () => {
     expect(pane.roughness).toBe(0.3);
     // Other slots sharing the ref keep their tint.
     expect((set.materialFor('wall', ref) as THREE.MeshStandardMaterial).vertexColors).toBe(true);
+    set.dispose();
+  });
+
+  it("tints generated buildings' glass by their vertex tone, leaving authored glass as it is", async () => {
+    let finish: ((material: THREE.MeshStandardMaterial) => void) | undefined;
+    const resolver = {
+      acquire: vi.fn(
+        () =>
+          new Promise<THREE.MeshStandardMaterial>((resolve) => {
+            finish = resolve;
+          }),
+      ),
+      release: vi.fn(),
+    };
+    const set = createResolvedMaterialSet(resolver as unknown as MaterialResolver, {
+      progressive: true,
+    });
+    const ref = 'matgraph:window_grid';
+    const building = set.generatedMaterialFor?.('window', ref) as THREE.MeshPhysicalMaterial;
+    const authored = set.materialFor('window', ref) as THREE.MeshPhysicalMaterial;
+    expect(building).not.toBe(authored);
+    // Before the bake both stand in with the flat glass tone, the vertex color.
+    expect(building.vertexColors).toBe(true);
+    expect(building.color.r).toBeCloseTo(TEXTURED_SURFACE_MEAN);
+    const preparation = set.prepare([ref]);
+    finish?.(new THREE.MeshStandardMaterial({ map: new THREE.Texture(), roughness: 0.3 }));
+    await preparation;
+    // After: the same objects. A building's pane is its texture times its vertex tone over
+    // `WINDOW_GLASS`, so the untinted tone draws the texture exactly as the authored glass does.
+    expect(set.generatedMaterialFor?.('window', ref)).toBe(building);
+    expect(building.map).not.toBeNull();
+    expect(building.vertexColors).toBe(true);
+    expect(authored.vertexColors).toBe(false);
+    const decoded = WINDOW_GLASS.map((c) => (SRGB_TO_LINEAR_BYTE[Math.round(c * 255)] ?? 0) / 255);
+    expect(building.color.r * (decoded[0] as number)).toBeCloseTo(authored.color.r, 5);
+    expect(building.color.g * (decoded[1] as number)).toBeCloseTo(authored.color.g, 5);
+    expect(building.color.b * (decoded[2] as number)).toBeCloseTo(authored.color.b, 5);
+    expect([building.color.r, building.color.g, building.color.b]).toEqual([...GLASS_TINT_SCALE]);
+    // Only glass differs: other slots are the same shared material either way.
+    expect(set.generatedMaterialFor?.('wall', ref)).toBe(set.materialFor('wall', ref));
+    expect(set.generatedMaterialFor?.('window', 'palette:#ffffff')).toBe(
+      set.materialFor('window', 'palette:#ffffff'),
+    );
     set.dispose();
   });
 

@@ -27,7 +27,17 @@ import {
   type GpuFrameTimerOptions,
 } from './gpu-frame-timer';
 import { type GroupDrawListInfo, GroupDrawLists } from './group-draw-lists';
+import {
+  createHazeUniforms,
+  type HazeSettings,
+  type HazeUniforms,
+  injectHaze,
+  resolveHaze,
+  writeHaze,
+} from './haze';
 import { injectLampField, LampField } from './lamp-field';
+import { type LensFrame, LensPass, type LensSettings, lensIsNeutral, resolveLens } from './lens';
+import { injectLodFade } from './lod-fade';
 import { centroidLogDepth } from './log-depth';
 import {
   ReflectionProbe,
@@ -511,6 +521,20 @@ export class Renderer {
   );
   /** The weather's lying snow, read by every material marked with `enableSnowCover`. */
   private readonly snowCover: SnowCoverUniforms = createSnowCoverUniforms();
+  /** Aerial perspective every fogged WebGL shader reads (three/haze.ts); off until `setHaze`. */
+  private readonly hazeUniforms: HazeUniforms = createHazeUniforms();
+  private hazeSettings: Required<HazeSettings> | undefined;
+  private readonly hazeSun = new THREE.Vector3();
+  /** The camera lens (lens.ts): its settings, this frame's focus, and its GL objects. */
+  private lensSettings: Required<LensSettings> | undefined;
+  private readonly lensFrame: LensFrame = { camera: new THREE.Camera(), focus: 1_000, amount: 0 };
+  private lensPass: LensPass | undefined;
+  /** A float depth target made for the lens on a canvas that needs none for its depth. */
+  private lensTarget: FloatDepthTarget | undefined;
+  private lensFailed = false;
+  /** Objects drawn after the lens, sharp over it (story pins); hidden from the world's pass. */
+  private readonly afterLens = new Set<THREE.Object3D>();
+  private readonly antialias: boolean;
   /**
    * Street lamps and car beams every lit shader reads (three/lamp-field.ts): a host's night
    * lighting writes them; dark until it does.
@@ -918,6 +942,79 @@ export class Renderer {
   }
 
   /**
+   * Aerial perspective (WebGL): haze that builds with distance, thins with height above 0 and
+   * warms toward the sun, applied wherever the scene's fog applies and combined with it (the
+   * stronger wins). Distances and heights are in scene units at the absolute world position, so
+   * a floating origin does not move it. `undefined` turns it off, leaving the scene's fog alone.
+   * WebGPU ignores it. See three/haze.ts.
+   */
+  setHaze(settings: HazeSettings | undefined): void {
+    this.hazeSettings = resolveHaze(settings);
+  }
+
+  /** The haze `setHaze` set, with its defaults; undefined when off. */
+  get haze(): Required<HazeSettings> | undefined {
+    return this.hazeSettings === undefined ? undefined : { ...this.hazeSettings };
+  }
+
+  /**
+   * The camera lens (WebGL with reversed depth): a shallow depth of field around the focus
+   * `setLensFocus` gives, a vignette, and a gentle colour grade, over the finished frame (see
+   * three/lens.ts). `{}` takes `LENS_DEFAULTS`; `undefined` turns it off. Objects registered with
+   * `drawAfterLens` are drawn after it, sharp. On a canvas with float depth of its own the frame is
+   * drawn through a float depth target while the lens shows, which costs the frame's buffers a
+   * second time. Where it cannot run (`lensAvailable` false: WebGPU, logarithmic depth), frames are
+   * drawn without it.
+   */
+  setLens(settings: LensSettings | undefined): void {
+    this.lensSettings = resolveLens(settings);
+    if (this.lensSettings === undefined) {
+      // Off: give back what only the lens needed.
+      this.lensTarget?.dispose();
+      this.lensTarget = undefined;
+      this.lensPass?.dispose();
+      this.lensPass = undefined;
+    }
+  }
+
+  /** The lens `setLens` set, with its defaults; undefined when off. */
+  get lens(): Required<LensSettings> | undefined {
+    return this.lensSettings === undefined ? undefined : { ...this.lensSettings };
+  }
+
+  /** Whether this renderer can draw a lens at all: WebGL with reversed depth, and a working pass. */
+  get lensAvailable(): boolean {
+    return (
+      this.backend === 'webgl' &&
+      !this.lensFailed &&
+      (this.three as THREE.WebGLRenderer).capabilities.reversedDepthBuffer === true
+    );
+  }
+
+  /**
+   * Where the lens is focused, in meters from the camera, and how far its depth of field and
+   * vignette have come in, 0–1 (0: none, though the grade still applies). Call each frame the
+   * focus moves; a host eases `amount` itself, as the camera settles or moves off.
+   */
+  setLensFocus(distance: number, amount: number): void {
+    if (Number.isFinite(distance) && distance > 0) this.lensFrame.focus = distance;
+    this.lensFrame.amount = Number.isFinite(amount) ? Math.min(1, Math.max(0, amount)) : 0;
+  }
+
+  /**
+   * Draw `object` (part of the scene) after the camera lens, so the lens leaves it sharp: pins,
+   * labels, markers. It is still hidden behind what the world drew in front of it, through the
+   * depth test, and drawn in the world's pass as usual while no lens shows. Returns a function
+   * that drops it from the list.
+   */
+  drawAfterLens(object: THREE.Object3D): () => void {
+    this.afterLens.add(object);
+    return () => {
+      this.afterLens.delete(object);
+    };
+  }
+
+  /**
    * Per-pixel cloud work, default 'medium': ray-march steps and light samples, erosion detail
    * from 'high', and from 'high' also cloud shadows on every lit surface. Takes effect on the
    * next frame without rebuilding any shader, so adaptive quality tiers may change it freely.
@@ -1096,6 +1193,7 @@ export class Renderer {
     this.viewportWidth = width;
     this.viewportHeight = height;
     this.pixelRatio = pixelRatio;
+    this.antialias = opts.antialias ?? false;
     this.backend = initialized?.backend ?? 'webgl';
     if (this.backend === 'webgpu') this.software = initialized?.softwareAdapter === true;
     this.optimizer = initialized?.optimizer;
@@ -1140,6 +1238,8 @@ export class Renderer {
           injectFarShadow(shader, far.uniforms);
           injectSnowCover(shader, this.snowCover, material);
           injectLampField(shader, this.lampField.uniforms);
+          injectHaze(shader, this.hazeUniforms);
+          injectLodFade(shader);
         },
       );
     }
@@ -2132,12 +2232,42 @@ export class Renderer {
       if (this.reflections.active) reflectedAmbient = sky?.ambientLight ?? ambient;
     }
     this.hideReflectedAmbient(reflectedAmbient);
+    // The haze for this frame: the camera's absolute height, and the sun it warms toward.
+    let hazeSun: THREE.Vector3 | undefined;
+    if (this.hazeSettings !== undefined) {
+      const frameSun = sky?.frame.sunDirection;
+      if (frameSun !== undefined) hazeSun = this.hazeSun.set(frameSun[0], frameSun[1], frameSun[2]);
+      else {
+        const rigSun = findEnvironmentRig(this.scene)?.children.find(
+          (light) => light.userData.molenSunDirection instanceof THREE.Vector3,
+        );
+        if (rigSun !== undefined) hazeSun = this.hazeSun.copy(rigSun.userData.molenSunDirection);
+      }
+    }
+    writeHaze(
+      this.hazeUniforms,
+      this.backend === 'webgl' ? this.hazeSettings : undefined,
+      this.camera.position.y + this.worldOrigin[1],
+      hazeSun,
+      1 - cloudAttenuation,
+    );
     const baseFog = this.scene.fog;
-    if (weather) this.scene.fog = weather.fogFor(baseFog, sky?.frame);
+    if (weather)
+      this.scene.fog = weather.fogFor(
+        baseFog,
+        sky?.frame,
+        this.hazeSettings !== undefined && this.backend === 'webgl'
+          ? this.hazeUniforms.molenHaze.value
+          : undefined,
+      );
     const occlusion = this.currentOcclusion();
     // A WebGL canvas without a float depth buffer: the frame is drawn into a target that has one.
-    const depthTarget = this.depthTarget;
+    // So is every frame the lens shows on, which runs inside that target.
+    const lens = this.frameLens();
+    const depthTarget =
+      lens !== undefined ? (this.depthTarget ?? this.lensTarget) : this.depthTarget;
     const offscreen = depthTarget?.begin() === true;
+    const hidden = lens !== undefined && offscreen ? this.hideAfterLens() : undefined;
     try {
       if (occlusion) {
         if (sky) {
@@ -2173,6 +2303,11 @@ export class Renderer {
         this.applyShadowFocus();
         this.renderScene();
       }
+      if (hidden !== undefined) {
+        for (const [object, visible] of hidden) object.visible = visible;
+        hidden.clear();
+        this.drawLensed(depthTarget as FloatDepthTarget, lens as Required<LensSettings>);
+      }
       // The copy to the canvas writes it opaque; a frame drawn there directly is made so.
       if (this.backend === 'webgl' && !(offscreen && depthTarget?.present() === true))
         opaqueDrawingBuffer(this.three as THREE.WebGLRenderer);
@@ -2183,6 +2318,7 @@ export class Renderer {
       this.lastRenderStats.triangles = info.triangles;
     } finally {
       this.scene.fog = baseFog;
+      if (hidden !== undefined) for (const [object, visible] of hidden) object.visible = visible;
       // A frame that threw part way: nothing later may draw into its target by mistake.
       if (offscreen) depthTarget?.cancel();
     }
@@ -2220,6 +2356,55 @@ export class Renderer {
     return () => {
       for (const group of hidden) group.visible = true;
     };
+  }
+
+  /**
+   * The lens this frame shows, or undefined: none set, nothing it would change, or no way to run
+   * it. Makes the float depth target a canvas with float depth of its own lacks, on first need.
+   */
+  private frameLens(): Required<LensSettings> | undefined {
+    const lens = this.lensSettings;
+    if (lens === undefined || !this.lensAvailable || lensIsNeutral(lens, this.lensFrame.amount))
+      return undefined;
+    if (this.depthTarget === undefined && this.lensTarget === undefined) {
+      this.lensTarget = FloatDepthTarget.create(this.three as THREE.WebGLRenderer, this.antialias);
+      if (this.lensTarget === undefined) {
+        this.lensFailed = true;
+        return undefined;
+      }
+    }
+    return lens;
+  }
+
+  /** Hide the after-lens objects from the world's pass; returns what each was. */
+  private hideAfterLens(): Map<THREE.Object3D, boolean> | undefined {
+    if (this.afterLens.size === 0) return new Map();
+    const hidden = new Map<THREE.Object3D, boolean>();
+    for (const object of this.afterLens) {
+      hidden.set(object, object.visible);
+      object.visible = false;
+    }
+    return hidden;
+  }
+
+  /** The lens over the world drawn so far, then the after-lens objects over it, into `target`. */
+  private drawLensed(target: FloatDepthTarget, lens: Required<LensSettings>): void {
+    const three = this.three as THREE.WebGLRenderer;
+    this.lensPass ??= new LensPass(three);
+    this.lensFrame.camera = this.camera;
+    if (!target.applyLens(this.lensPass, lens, this.lensFrame)) {
+      this.lensFailed = true;
+      return;
+    }
+    if (this.afterLens.size === 0) return;
+    const autoClear = three.autoClear;
+    three.autoClear = false;
+    try {
+      for (const object of this.afterLens)
+        if (object.visible && object.parent !== null) three.render(object, this.camera);
+    } finally {
+      three.autoClear = autoClear;
+    }
   }
 
   /**
@@ -2619,6 +2804,10 @@ export class Renderer {
     this.subjectShadow?.dispose();
     this.depthTarget?.dispose();
     this.depthTarget = undefined;
+    this.lensTarget?.dispose();
+    this.lensTarget = undefined;
+    this.lensPass?.dispose();
+    this.lensPass = undefined;
     this.drawLists?.dispose();
     this.drawLists = undefined;
     this.renderGroups.clear();

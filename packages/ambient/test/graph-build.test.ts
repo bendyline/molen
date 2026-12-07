@@ -245,7 +245,8 @@ describe('transport graph', () => {
       origin: [0, 0],
       tileSize: 100,
       heightAt: ground,
-      features: [streetFeature([0, 0.5], [1, 0.5])],
+      // Painted lanes, so no curb keeps a parking lane and the two lanes straddle the centreline.
+      features: [streetFeature([0, 0.5], [1, 0.5], { lanes: 2 })],
     });
     const out = laneSample();
     let lanes = 0,
@@ -586,6 +587,78 @@ describe('transport graph', () => {
     a.addDocument(gridDocument(3, 80));
     b.addDocument(gridDocument(3, 80));
     expect([...a.laneIds()]).toEqual([...b.laneIds()]);
+  });
+  it.each([
+    'right',
+    'left',
+  ] as const)('keeps the lanes off the curb the painter parks along (%s-hand traffic)', (drivingSide) => {
+    // A 6 m residential street running east, drawn either way: the painter parks along its
+    // south curb (molen-terrain's curb-parking.ts), whatever the line's direction.
+    for (const [from, to] of [
+      [
+        [0, 0.5],
+        [1, 0.5],
+      ],
+      [
+        [1, 0.5],
+        [0, 0.5],
+      ],
+    ] as [[number, number], [number, number]][]) {
+      const net = new TransportNetwork();
+      net.registerTile({
+        key: 'curb',
+        origin: [0, 0],
+        tileSize: 200,
+        drivingSide,
+        features: [streetFeature(from, to)],
+      });
+      const edges = [...net.edgeList()];
+      expect(edges).toHaveLength(1);
+      const edge = edges[0] as (typeof edges)[number];
+      expect(Math.abs(edge.parking ?? 0)).toBeCloseTo(2.1, 5);
+      const zs: number[] = [];
+      for (const id of edge.lanes) {
+        const lane = net.lane(id);
+        if (lane?.class !== 'road') continue;
+        const sample = net.sampleLane(id, lane.length / 2);
+        zs.push((sample?.z ?? 0) - 100);
+      }
+      // Two lanes sharing the 3.9 m north of the parking lane: z from -3 to +0.9.
+      expect(zs).toHaveLength(2);
+      zs.sort((a, b) => a - b);
+      expect(zs[0]).toBeCloseTo(-3 + 0.975, 3);
+      expect(zs[1]).toBeCloseTo(0.9 - 0.975, 3);
+      // A document of the network keeps the parking lane.
+      const restored = new TransportNetwork();
+      restored.addDocument(networkToDocument(net));
+      const back = [...restored.edgeList()][0];
+      expect(back?.parking).toBeCloseTo(edge.parking ?? 0, 5);
+      const again = (back?.lanes ?? [])
+        .filter((id) => restored.lane(id)?.class === 'road')
+        .map((id) => (restored.sampleLane(id, (restored.lane(id)?.length ?? 0) / 2)?.z ?? 0) - 100)
+        .sort((a, b) => a - b);
+      expect(again[0]).toBeCloseTo(zs[0] as number, 2);
+      expect(again[1]).toBeCloseTo(zs[1] as number, 2);
+    }
+  });
+  it('leaves the lanes centred where a street carries painted lanes or runs along the axis', () => {
+    for (const feature of [
+      streetFeature([0, 0.5], [1, 0.5], { lanes: 2 }),
+      // About 20 degrees south of east: neither curb leans toward the parking axis.
+      streetFeature([0, 0.3], [1, 0.3 + Math.tan((20 * Math.PI) / 180)]),
+    ]) {
+      const net = new TransportNetwork();
+      net.registerTile({ key: 'centred', origin: [0, 0], tileSize: 200, features: [feature] });
+      for (const edge of net.edgeList()) {
+        expect(edge.parking).toBeUndefined();
+        const offsets = edge.lanes
+          .map((id) => net.lane(id))
+          .filter((lane) => lane?.class === 'road')
+          .map((lane) => lane?.offset ?? 0);
+        expect(offsets).toHaveLength(2);
+        expect((offsets[0] ?? 0) - (offsets[1] ?? 0)).toBeCloseTo(0, 5);
+      }
+    }
   });
 });
 

@@ -88,6 +88,8 @@ export {
   createEarthFog,
   createEarthSky,
   type EarthSkyStyle,
+  earthDomeHorizon,
+  earthDomeSky,
   earthStreamDistance,
   updateEarthFog,
 } from './client/atmosphere';
@@ -252,6 +254,7 @@ export {
 } from './client/locator';
 export {
   EARTH_EXPOSURE,
+  EARTH_HAZE,
   EARTH_LIGHTING,
   EARTH_SHADOW_CASTER_HEIGHT,
   EARTH_SKY_DOME,

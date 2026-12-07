@@ -11,6 +11,7 @@
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
   bridgeDeckHeightFn,
+  curbParkingEdgeSide,
   gradeHighwayBridges,
   PATH_SURFACE_LIFT,
   ROAD_SURFACE_LIFT,
@@ -26,6 +27,7 @@ import {
   featureDrafts,
   KIND_SPEED,
   type Point2,
+  roadLanes,
   tilePois,
   type WorldPoi,
 } from './drafts';
@@ -125,6 +127,17 @@ interface TileRecord {
 
 const DOC_TILE = '*';
 const SIDEWALK_LIFT = 0.14;
+
+/**
+ * Signed metres an edge keeps along one curb for parked cars (TransportEdge.parking), or 0:
+ * the draft's reserve on the side a document names, else the side molen-terrain's
+ * `curbParkingEdgeSide` finds along the edge, as the painter's curb-parking.ts does.
+ */
+function edgeParking(draft: EdgeDraft, path: TerrainLinePath): number {
+  const reserve = draft.parkingReserve ?? 0;
+  if (draft.class !== 'road' || !(reserve > 0)) return 0;
+  return (draft.parkingSide ?? curbParkingEdgeSide(path.points, draft.name)) * reserve;
+}
 const SIDEWALK_KINDS: ReadonlySet<string> = new Set([
   'primary',
   'secondary',
@@ -566,6 +579,7 @@ export class TransportNetwork implements GraphStore {
       const base = `${key}#${shortHash(`${draft.class}:${draft.kind}:${q(first[0])},${q(first[1])}:${q(last[0])},${q(last[1])}:${q(path.length)}`)}`;
       let id = base;
       for (let i = 1; this.edges.has(id); i++) id = `${base}.${i}`;
+      const parking = edgeParking(draft, path);
       const edge: TransportEdge = {
         id,
         tile: key,
@@ -586,6 +600,7 @@ export class TransportNetwork implements GraphStore {
         drivingSide: draft.drivingSide ?? this.traffic,
         lanes: [],
         ...(draft.name !== undefined ? { name: draft.name } : {}),
+        ...(parking !== 0 ? { parking } : {}),
       };
       const inferSidewalks =
         walkSegments !== undefined &&
@@ -674,17 +689,30 @@ export class TransportNetwork implements GraphStore {
       counts[cls] = (counts[cls] ?? 0) + 1;
     };
     if (draft.class === 'road') {
-      const total = draft.lanes;
-      const width = draft.width / total;
+      // A residential street's parking curb (TransportEdge.parking), where the painter parks
+      // cars: the lanes keep to the rest of the carriageway. `curb` is 1 for the curb right of
+      // the path, -1 for the left one; `shift` moves the lanes away from it (+ is right).
+      const parking = edge.parking ?? 0;
+      const curb = dmath.sign(parking);
+      const reserve = dmath.abs(parking);
+      const carriage = draft.width - reserve;
+      const shift = -parking / 2;
+      const total =
+        curb === 0
+          ? draft.lanes
+          : dmath.min(draft.lanes, roadLanes({ oneway: draft.oneway }, carriage).total);
+      const width = carriage / total;
       if (draft.oneway) {
         for (let i = 0; i < total; i++)
-          make(`f${i}`, 'road', 1, i, side * (i - (total - 1) / 2) * width);
+          make(`f${i}`, 'road', 1, i, side * (i - (total - 1) / 2) * width + shift);
       } else {
         const forward = dmath.max(1, dmath.ceil(total / 2));
         const backward = dmath.max(1, total - forward);
-        const w = draft.width / (forward + backward);
-        for (let i = 0; i < forward; i++) make(`f${i}`, 'road', 1, i, side * (i + 0.5) * w);
-        for (let i = 0; i < backward; i++) make(`b${i}`, 'road', -1, i, side * (i + 0.5) * w);
+        const w = carriage / (forward + backward);
+        // A backward lane is drawn at minus its offset, so its shift is the other way.
+        for (let i = 0; i < forward; i++) make(`f${i}`, 'road', 1, i, side * (i + 0.5) * w + shift);
+        for (let i = 0; i < backward; i++)
+          make(`b${i}`, 'road', -1, i, side * (i + 0.5) * w - shift);
       }
       if (sidewalks) {
         const o = draft.width / 2 + 1.1;

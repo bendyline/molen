@@ -306,6 +306,11 @@ export class CloudUniforms {
   readonly fog: THREE.Vector4 = new THREE.Vector4();
   /** Fog color, and how far haze also fades a cloud out (see setFog). */
   readonly fogColor: THREE.Vector4 = new THREE.Vector4();
+  /**
+   * The renderer's aerial perspective (three/haze.ts) for the WebGL deck: density, 1 / scale
+   * height, the camera's height, and 1 when on. Combined with `fog` as ground is: the stronger wins.
+   */
+  readonly haze: THREE.Vector4 = new THREE.Vector4();
   /** Shadow opacity of a fully cloudy column: -ln of the sunlight it lets through. */
   shadowDepth = 0;
   private readonly sunWarm = new THREE.Color('#fff3e2');
@@ -483,6 +488,7 @@ uniform vec3 cloudAmbientBottom;
 uniform vec4 cloudPhase;
 uniform vec4 cloudFog;
 uniform vec4 cloudFogColor;
+uniform vec4 cloudHaze;
 
 // Cloud density 0–1 at a rendered position; h receives the height fraction in the slab. A
 // march step spanning many weather texels reads a blurred level (lod) and skips the billows,
@@ -608,9 +614,17 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
 // Haze lies near the ground: a ray climbing to a cloud crosses less of it than its length.
 float cloudFogFactor(float distance, vec3 rd) {
   float depth = distance * mix(1.0, 0.35, smoothstep(0.05, 0.5, abs(rd.y)));
-  if (cloudFog.w < 0.5) return 0.0;
-  if (cloudFog.w < 1.5) return smoothstep(cloudFog.x, cloudFog.y, depth);
-  return 1.0 - exp(-cloudFog.z * cloudFog.z * depth * depth);
+  float fogged = 0.0;
+  if (cloudFog.w > 1.5) fogged = 1.0 - exp(-cloudFog.z * cloudFog.z * depth * depth);
+  else if (cloudFog.w > 0.5) fogged = smoothstep(cloudFog.x, cloudFog.y, depth);
+  // The aerial perspective ground gets (three/haze.ts), along the ray to the cloud itself.
+  if (cloudHaze.w > 0.0) {
+    float a = max(cloudHaze.z, 0.0) * cloudHaze.y;
+    float b = max(cloudHaze.z + rd.y * distance, 0.0) * cloudHaze.y;
+    float column = abs(b - a) < 1e-4 ? exp(-a) : (exp(-a) - exp(-b)) / (b - a);
+    fogged = max(fogged, 1.0 - exp(-cloudHaze.x * distance * column));
+  }
+  return fogged;
 }
 `;
 
@@ -683,6 +697,7 @@ export function createWebGlCloudMaterial(
       cloudPhase: { value: uniforms.phase },
       cloudFog: { value: uniforms.fog },
       cloudFogColor: { value: uniforms.fogColor },
+      cloudHaze: { value: uniforms.haze },
     },
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,

@@ -247,9 +247,12 @@ describe('facades', () => {
       ].sort((a, b) => a - b);
     expect(levels(simple.buffers)).toEqual(levels(full.buffers));
     expect(simple.facade?.windows).toBeGreaterThan(4 * 3 * 2);
-    // The glass tone, not the white that would read as filled-in windows.
+    // The building's glass tone (a tint of `WINDOW_GLASS`'s value), not the white that would
+    // read as filled-in windows.
+    const tone = simple.recipe?.parts.window.color ?? [1, 1, 1];
+    expect(Math.abs(tone[0] - WINDOW_GLASS[0])).toBeLessThan(0.2);
     for (const vertex of windowVertices(simple.buffers)) {
-      expect(simple.buffers.colors[vertex * 3]).toBe(Math.round(WINDOW_GLASS[0] * 255));
+      expect(simple.buffers.colors[vertex * 3]).toBe(Math.round(tone[0] * 255));
     }
     const seamed = build(doc, {
       request: { ...request, clipped: true, seamEdges: [0, 1, 2, 3] },

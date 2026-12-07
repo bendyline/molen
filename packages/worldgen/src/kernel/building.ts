@@ -26,7 +26,7 @@ import {
   type FootprintOptions,
   toWorld,
 } from './footprint';
-import { distancePointToSegment, ringBounds } from './geometry2d';
+import { distancePointToSegment, ringBounds, ringSignedArea } from './geometry2d';
 import { resolveInteriorProfile } from './interior-catalog';
 import { createParkingSite, planParkingSite } from './interior-parking-site';
 import { createInteriorSite } from './interior-site';
@@ -49,6 +49,14 @@ import { aspectSeed, type PackIdentity, sampleRange, unit01 } from './seed';
 import type { SignPlacement } from './sign-mesh';
 import { buildStoopBlocks, STOOP_STONE } from './stoops';
 import { buildStorefronts } from './storefronts';
+import {
+  buildTowerTop,
+  planSetbacks,
+  planTowerTop,
+  type SetbackPlan,
+  setbackHeights,
+  type TowerTopPlan,
+} from './tower-tops';
 import type {
   BuildingRecord,
   BuildingRequest,
@@ -112,6 +120,11 @@ export interface BuildingGenerateInput {
    * glyph atlas, instead of as sign model props.
    */
   namedSigns?: boolean;
+  /**
+   * Another part stands on this building part's roof, so it gets no finished top (parapet
+   * plant, crown). The batch generator sets it from the parts it holds (`coveredParts`).
+   */
+  roofCovered?: boolean;
 }
 
 export interface BuildingResult {
@@ -546,6 +559,10 @@ export function generateBuilding(
   let dormerBudget = 16;
   let topAt: number | ((p: Vec2) => number) = eave;
   let deck: number | undefined;
+  // A stepped building's stages and the roof its top stands on (tower-tops.ts).
+  let stages: SetbackPlan | undefined;
+  let roofRing: readonly Vec2[] = outline;
+  let top: TowerTopPlan | undefined;
   if (decked) {
     // A mansard keeps its steep lower slope and low height; any other form rises at its pitch.
     const mansard = kind === 'mansard';
@@ -708,8 +725,35 @@ export function generateBuilding(
     }
   } else {
     const parapet = recipe.roof.type === 'flat' ? recipe.roof.parapet : undefined;
+    // A flat roof of a whole building ends in a finished top: a terrace row's, and a mapped
+    // part's unless another part stands on it. A cut piece, a courtyard block, a car park or a
+    // building with a mapped crown keeps its plain roof. Only a freestanding building of one
+    // piece steps back where its style says: a part's outline is already its stage.
+    const whole =
+      input.request.clipped !== true &&
+      seams === undefined &&
+      holes.length === 0 &&
+      garage === undefined &&
+      waterline === undefined &&
+      !(input.request.crown !== undefined && input.request.crown.length > 0);
+    const finishable = whole && input.roofCovered !== true;
+    const steppable =
+      whole &&
+      party === undefined &&
+      recipe.minHeight === 0 &&
+      input.request.groundOutline === undefined;
+    if (steppable)
+      stages = planSetbacks(
+        outline,
+        holes,
+        recipe.setbacks,
+        analysis.frame,
+        recipe.totalHeight,
+        recipe.floorHeight,
+      );
+    roofRing = stages?.rings[stages.rings.length - 1] ?? outline;
     const ok = buildFlatRoof(
-      outline,
+      roofRing,
       garage?.roofOpening ? [...holes, garage.roofOpening] : holes,
       eave,
       parapet,
@@ -719,6 +763,17 @@ export function generateBuilding(
     );
     if (!ok) return { analysis, recipe, record, skipped: 'roof' };
     record.roof = 'flat';
+    if (finishable)
+      top = planTowerTop({
+        roof: roofRing,
+        frame: analysis.frame,
+        height: recipe.minHeight + recipe.totalHeight,
+        floorHeight: recipe.floorHeight,
+        parapet: parapet?.thickness ?? 0,
+        salt: aspectSeed(recipe.seed, 'top'),
+        // A raised part keeps most of its own wall: its top takes at most a third of it.
+        ...(recipe.minHeight > 0 ? { bodyLimit: recipe.totalHeight * 0.35 } : {}),
+      });
   }
 
   if (input.request.height !== undefined) {
@@ -726,14 +781,18 @@ export function generateBuilding(
     // Reserve roof space within that envelope, limiting it so shallow parts retain walls.
     const oldEave = eave;
     const roofRise = Math.max(0, out.maxYSince(roofMark) - oldEave);
-    const reserve = Math.min(roofRise, recipe.totalHeight * MAPPED_ROOF_SHARE);
+    const roofReserve = Math.min(roofRise, recipe.totalHeight * MAPPED_ROOF_SHARE);
+    // A finished top's body stands inside the envelope too, at every tier: the top of its plant
+    // room is the mapped top (a spire may rise past it, as an antenna would).
+    const lift = top !== undefined ? Math.min(top.body, recipe.totalHeight * MAPPED_ROOF_SHARE) : 0;
+    const reserve = Math.max(roofReserve, lift);
     // Even when a budget tier omits the parapet, windows keep the full-detail floor grid.
     const facadeHeight =
       recipe.totalHeight -
       (record.roof === 'flat'
-        ? Math.min(recipe.roof.parapet?.height ?? 0, recipe.totalHeight * 0.4)
+        ? Math.max(Math.min(recipe.roof.parapet?.height ?? 0, recipe.totalHeight * 0.4), lift)
         : reserve);
-    const scale = roofRise > 0 ? reserve / roofRise : 1;
+    const scale = roofRise > 0 ? roofReserve / roofRise : 1;
     eave -= reserve;
     out.transformYSince(roofMark, oldEave, eave, scale);
     const oldTop = topAt;
@@ -774,6 +833,12 @@ export function generateBuilding(
       },
       out,
     );
+  // Each step lands on a floor line of the final storey grid.
+  const stageHeights =
+    stages !== undefined
+      ? setbackHeights(stages, wallBase, eave, recipe.groundFloorHeight, recipe.floorHeight)
+      : [];
+  const podiumTop: number | undefined = stageHeights[0];
   const interiorStoreys: InteriorStorey[] = [];
   const stacked =
     input.interiors !== undefined &&
@@ -795,6 +860,8 @@ export function generateBuilding(
           ? Math.min(top, eave)
           : floor + (i === 0 ? recipe.groundFloorHeight : recipe.floorHeight);
       if (next - floor - DECK_DEPTH < 2.35) break;
+      // Rooms stop at the first setback: the stages above stand on a smaller plan.
+      if (podiumTop !== undefined && next > podiumTop + 0.01) break;
       interiorStoreys.push({ floor: floor + 0.04, ceiling: next - DECK_DEPTH });
     }
   }
@@ -864,7 +931,7 @@ export function generateBuilding(
   buildWalls(
     [outline, ...holes],
     wallBase,
-    topAt,
+    podiumTop ?? topAt,
     wallUv,
     wallSurface,
     seams,
@@ -872,6 +939,55 @@ export function generateBuilding(
     wallBottom,
     site?.openings,
   );
+  if (stages !== undefined) {
+    // Each stage's walls rise from the ledge it stands on; the ledge is a flat roof, parapet and
+    // all, between the stage below's outline and this one's. Wall textures keep the base's anchor.
+    for (let stage = 1; stage < stages.rings.length; stage++) {
+      const ring = stages.rings[stage] as Vec2[];
+      const below = stages.rings[stage - 1] as Vec2[];
+      const y0 = stageHeights[stage - 1] as number;
+      const y1 = stageHeights[stage] ?? eave;
+      buildWalls([ring], wallBase, y1, wallUv, wallSurface, undefined, out, y0);
+      const ledge = buildFlatRoof(
+        below,
+        [ring],
+        y0,
+        recipe.roof.parapet,
+        surfaces,
+        geometryTier,
+        out,
+      );
+      if (!ledge)
+        out.addCap(
+          surfaces.roof.slot,
+          surfaces.roof.ref,
+          below,
+          [],
+          () => y0,
+          [0, 1, 0],
+          (p) => [p[0], p[1]],
+          surfaces.roof.color,
+        );
+    }
+  }
+  if (top !== undefined)
+    buildTowerTop(
+      top,
+      {
+        frame: analysis.frame,
+        eave,
+        uvBase: wallBase,
+        uv: wallUv,
+        surfaces: { wall: wallSurface, roof: surfaces.roof, trim: surfaces.trim },
+        positive: ringSignedArea(outline) > 0,
+        detail:
+          geometryTier === 0 &&
+          input.simplified !== true &&
+          recipe.lodKeep.includes('facade-bands'),
+        thin: geometryTier <= 1 && input.simplified !== true,
+      },
+      out,
+    );
   if (waterline !== undefined && recipe.minHeight === 0)
     buildFloat(
       analysis,
@@ -898,7 +1014,9 @@ export function generateBuilding(
     input.simplified !== true && recipe.lodKeep.includes('facade-bands'),
     out,
   );
-  const topFn: (p: Vec2) => number = typeof topAt === 'number' ? () => eave : topAt;
+  // A stepped building's outer walls, storefronts and signs end at its first setback.
+  const topFn: (p: Vec2) => number =
+    podiumTop !== undefined ? () => podiumTop : typeof topAt === 'number' ? () => eave : topAt;
   const keepWindows = recipe.lodKeep.includes('facade-texture');
   const keepBands = input.simplified !== true && recipe.lodKeep.includes('facade-bands');
   let facade: FacadeStats | undefined;
@@ -976,6 +1094,44 @@ export function generateBuilding(
       out,
     );
   }
+  if (stages !== undefined && (keepWindows || keepBands)) {
+    // Upper stages carry on the storey grid from the wall base: windows and floor lines only.
+    for (let stage = 1; stage < stages.rings.length; stage++) {
+      const y1 = stageHeights[stage] ?? eave;
+      const more = buildFacade(
+        {
+          rings: [stages.rings[stage] as Vec2[]],
+          base: wallBase,
+          from: stageHeights[stage - 1] as number,
+          topAt: () => y1,
+          floorHeight: recipe.floorHeight,
+          groundFloorHeight: recipe.groundFloorHeight,
+          floorCount: recipe.floors,
+          bayWidth: recipe.bayWidth,
+          cornerMargin: recipe.cornerMargin,
+          salt: aspectSeed(recipe.seed, 'facade'),
+          relief: keepBands,
+          ...(input.simplified === true
+            ? { maxWindowColumns: 3, maxWindowRows: 3, windowStrips: true }
+            : {}),
+          ...(keepWindows && recipe.facade.windows !== undefined
+            ? { windows: recipe.facade.windows }
+            : {}),
+          ...(keepBands && recipe.facade.bands !== undefined ? { bands: recipe.facade.bands } : {}),
+          window: {
+            slot: 'window',
+            ref: recipe.parts.window.ref,
+            color: recipe.parts.window.color,
+          },
+          trim: surfaces.trim,
+        },
+        out,
+      );
+      facade = facade ?? { windows: 0, storefronts: 0, bands: 0 };
+      facade.windows += more.windows;
+      facade.bands += more.bands;
+    }
+  }
   const signs: SignPlacement[] | undefined = input.namedSigns === true ? [] : undefined;
   const props: PropPlacement[] =
     input.tier <= 1 && input.request.storefronts !== undefined
@@ -1025,6 +1181,8 @@ export function generateBuilding(
       {
         outline,
         holes,
+        ...(roofRing !== outline ? { roof: roofRing } : {}),
+        ...(top !== undefined ? { keepOut: top.keepOut } : {}),
         eave,
         parapetHeight:
           record.roof === 'flat' && recipe.roof.parapet !== undefined && input.tier < 2

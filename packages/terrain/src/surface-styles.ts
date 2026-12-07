@@ -152,6 +152,20 @@ export interface TerrainSurfaceDetails {
   monorails?: 'bridge' | 'host';
   /** Fraction of valid parking bays occupied, [0,1], default 0.7. */
   parkingOccupancy?: number;
+  /**
+   * Cars parked along one curb of built-up residential streets (curb-parking.ts), where the
+   * style parks cars. Default true; false leaves the curbs empty.
+   */
+  curbParking?: boolean;
+  /** Fraction of curbside spaces taken, [0,1], default 0.45; block by block it varies about it. */
+  curbParkingOccupancy?: number;
+  /** Curbside car limit per tile, default 2 × maxFixturesPerTile. */
+  maxCurbCarsPerTile?: number;
+  /**
+   * Whether street trees stand beside these streets (molen-terrain's `planStreetTrees`, planted by
+   * worldgen): utility poles, mailboxes and bins keep clear of their sites. Default true.
+   */
+  streetTrees?: boolean;
   /** Fixture and car count limit per tile, default 160. */
   maxFixturesPerTile?: number;
   /** Separate lamp budget, default 1.5 × maxFixturesPerTile; lamps do not displace parked cars. */
@@ -246,6 +260,7 @@ export function resolveTerrainSurfaceStyle(
   for (const key of [
     'maxFixturesPerTile',
     'maxStreetlightsPerTile',
+    'maxCurbCarsPerTile',
     'maxDetailElements',
     'detailLevelsBelowMax',
   ] as const) {
@@ -261,6 +276,14 @@ export function resolveTerrainSurfaceStyle(
       details.parkingOccupancy > 1)
   ) {
     throw new Error('parkingOccupancy must be between 0 and 1');
+  }
+  if (
+    details.curbParkingOccupancy !== undefined &&
+    (!Number.isFinite(details.curbParkingOccupancy) ||
+      details.curbParkingOccupancy < 0 ||
+      details.curbParkingOccupancy > 1)
+  ) {
+    throw new Error('curbParkingOccupancy must be between 0 and 1');
   }
   return result;
 }

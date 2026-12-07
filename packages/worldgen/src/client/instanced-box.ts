@@ -7,6 +7,14 @@
  * `builtin:box.gable` is the older single shape, a box whose walls stop at `GABLE_BOX_EAVE` of
  * its height under a roof ridged along local x. Its roof is a fixed share of its height (a
  * two-storey house came out at 45 degrees), so it is kept for props only.
+ *
+ * A flat stand-in whose roof has a color of its own is `builtin:box.walls` (the box open at top
+ * and bottom) under a `builtin:roof.flat` cap in that color, so a dark membrane roof or a pale
+ * gravel one reads from above as its full roof does. On WebGL a stand-in's walls are drawn with a
+ * hint of their storeys (`standInWallMaterial`): a darker band where each floor's windows are and
+ * lighter wall between, in proportions that keep the facade's mean, faded out once a storey spans
+ * less than about a pixel, so a district of stand-ins does not read as blank blocks and keeps its
+ * brightness.
  */
 
 import { InstanceBatch } from '@bendyline/molen-client/instancing';
@@ -17,6 +25,8 @@ import { PLACEMENT_STRIDE, type PlacementSet } from '../kernel/types';
 let unitBox: THREE.BoxGeometry | undefined;
 let gableBox: THREE.BufferGeometry | undefined;
 let gableRoof: THREE.BufferGeometry | undefined;
+let boxWalls: THREE.BufferGeometry | undefined;
+let flatRoof: THREE.BufferGeometry | undefined;
 
 /** Roof shade under a stand-in's wall color: weathered shingle rather than painted wall. */
 const GABLE_ROOF_SHADE = 0.46;
@@ -104,12 +114,177 @@ export function gableRoofGeometry(): THREE.BufferGeometry {
   return geometry;
 }
 
+/**
+ * Shared unit box walls, a flat stand-in's under its own roof: the unit box's four sides (base at
+ * y = 0, top at 1) with no top or bottom, unshaded.
+ */
+export function boxWallsGeometry(): THREE.BufferGeometry {
+  if (boxWalls !== undefined) return boxWalls;
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const side = (corners: number[][], normal: number[]): void => {
+    const [a, b, c, d] = corners as [number[], number[], number[], number[]];
+    positions.push(...a, ...b, ...c, ...a, ...c, ...d);
+    for (let i = 0; i < 6; i++) normals.push(...normal);
+  };
+  // Counter-clockwise from outside.
+  side(
+    [
+      [-0.5, 0, 0.5],
+      [0.5, 0, 0.5],
+      [0.5, 1, 0.5],
+      [-0.5, 1, 0.5],
+    ],
+    [0, 0, 1],
+  );
+  side(
+    [
+      [0.5, 0, -0.5],
+      [-0.5, 0, -0.5],
+      [-0.5, 1, -0.5],
+      [0.5, 1, -0.5],
+    ],
+    [0, 0, -1],
+  );
+  side(
+    [
+      [0.5, 0, 0.5],
+      [0.5, 0, -0.5],
+      [0.5, 1, -0.5],
+      [0.5, 1, 0.5],
+    ],
+    [1, 0, 0],
+  );
+  side(
+    [
+      [-0.5, 0, -0.5],
+      [-0.5, 0, 0.5],
+      [-0.5, 1, 0.5],
+      [-0.5, 1, -0.5],
+    ],
+    [-1, 0, 0],
+  );
+  boxWalls = unitShape(positions, normals);
+  return boxWalls;
+}
+
+/**
+ * Shared unit flat roof: a square [-0.5, 0.5]² at y = 0 facing up, unshaded: it caps
+ * `builtin:box.walls` in the roof's color, the mean its full roof shows.
+ */
+export function flatRoofGeometry(): THREE.BufferGeometry {
+  if (flatRoof !== undefined) return flatRoof;
+  const positions = [
+    -0.5, 0, 0.5, 0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, -0.5, 0, -0.5,
+  ];
+  flatRoof = unitShape(
+    positions,
+    new Array<number>(18).fill(0).map((_, i) => (i % 3 === 1 ? 1 : 0)),
+  );
+  return flatRoof;
+}
+
+function unitShape(positions: number[], normals: number[]): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setAttribute(
+    'color',
+    new THREE.Float32BufferAttribute(new Float32Array(positions.length).fill(1), 3),
+  );
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
 /** The shared stand-in geometry for a box placement set's model, or undefined for other models. */
 export function buildingBoxGeometry(modelRef: string): THREE.BufferGeometry | undefined {
   if (modelRef === 'builtin:box') return unitBoxGeometry();
+  if (modelRef === 'builtin:box.walls') return boxWallsGeometry();
   if (modelRef === 'builtin:roof.gable') return gableRoofGeometry();
+  if (modelRef === 'builtin:roof.flat') return flatRoofGeometry();
   if (modelRef === 'builtin:box.gable') return gableBoxGeometry();
   return undefined;
+}
+
+/** Storey height and the share of each storey the window band takes, from its sill up. */
+const STOREY = 3.2;
+const BAND_FROM = 0.3;
+const BAND_TO = 0.72;
+/** The band's shade, and the wall's between bands, keeping the storey's mean at 1. */
+const BAND_SHADE = 0.62;
+const WALL_SHADE = (1 - (BAND_TO - BAND_FROM) * BAND_SHADE) / (1 - (BAND_TO - BAND_FROM));
+
+const STOREY_VERTEX = /* glsl */ `
+#ifdef USE_INSTANCING
+  vMolenStorey = vec2(position.y * length(instanceMatrix[1].xyz), 1.0 - abs(normal.y));
+#else
+  vMolenStorey = vec2(position.y, 1.0 - abs(normal.y));
+#endif
+`;
+
+const STOREY_FRAGMENT = /* glsl */ `
+  {
+    // Meters up the wall; a storey's window band, softened by the pixel and gone below one.
+    float storeyY = vMolenStorey.x;
+    float storeyAa = max(fwidth(storeyY), 1e-4);
+    float storeyF = fract(storeyY / ${STOREY.toFixed(2)});
+    float storeyW = 0.5 * storeyAa / ${STOREY.toFixed(2)};
+    float storeyBand = smoothstep(${BAND_FROM.toFixed(2)} - storeyW, ${BAND_FROM.toFixed(2)} + storeyW, storeyF) *
+      (1.0 - smoothstep(${BAND_TO.toFixed(2)} - storeyW, ${BAND_TO.toFixed(2)} + storeyW, storeyF));
+    float storeyShown = (1.0 - smoothstep(0.35, 0.8, storeyAa / ${STOREY.toFixed(2)})) * vMolenStorey.y;
+    diffuseColor.rgb *= mix(1.0, mix(${WALL_SHADE.toFixed(4)}, ${BAND_SHADE.toFixed(2)}, storeyBand), storeyShown);
+  }
+`;
+
+const storeyed = new WeakMap<THREE.Material, THREE.Material>();
+
+/**
+ * Whether `set` is building stand-in walls: a batch's `buildings:` sets or a lone building's
+ * (`building`), in the whole box or the walls-only model. Props, scatter and mapped models drawn
+ * as boxes are not.
+ */
+export function standsInForBuildings(set: PlacementSet): boolean {
+  return (
+    (set.modelRef === 'builtin:box' || set.modelRef === 'builtin:box.walls') &&
+    (set.setId === 'building' || set.setId.startsWith('buildings:'))
+  );
+}
+
+/**
+ * `base` (a stand-in's flat wall material) drawing its walls with a hint of storeys (see the
+ * header), one per base. WebGL only: a node material, or one whose shader lacks three's color
+ * chunk, is returned as it is.
+ */
+export function standInWallMaterial(base: THREE.Material): THREE.Material {
+  if ((base as { isNodeMaterial?: boolean }).isNodeMaterial === true) return base;
+  let material = storeyed.get(base);
+  if (material !== undefined) return material;
+  const own = base.clone();
+  const hook = base.onBeforeCompile;
+  own.onBeforeCompile = function (this: THREE.Material, shader, renderer): void {
+    hook.call(this, shader, renderer);
+    if (
+      !shader.vertexShader.includes('#include <begin_vertex>') ||
+      !shader.fragmentShader.includes('#include <color_fragment>')
+    )
+      return;
+    shader.vertexShader = `varying vec2 vMolenStorey;\n${shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>\n${STOREY_VERTEX}`,
+    )}`;
+    shader.fragmentShader = `varying vec2 vMolenStorey;\n${shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>\n${STOREY_FRAGMENT}`,
+    )}`;
+  };
+  const key = base.customProgramCacheKey.bind(base);
+  own.customProgramCacheKey = (): string => `${key()}|storeys`;
+  own.name = `${base.name}:storeys`;
+  base.addEventListener('dispose', () => own.dispose());
+  material = own;
+  storeyed.set(base, material);
+  return material;
 }
 
 /** Shared unit cube with its base at y = 0 and a darker top face baked into vertex colors. */
@@ -140,7 +315,10 @@ export function createInstancedPlacements(
   material: THREE.Material,
   name = `worldgen:${set.setId}`,
 ): InstanceBatch {
-  const mesh = new InstanceBatch(geometry, material, set.count);
+  // A building stand-in's walls show their storeys (see `standInWallMaterial`); a prop drawn as a
+  // box (hoarding, a crate) does not.
+  const drawn = standsInForBuildings(set) ? standInWallMaterial(material) : material;
+  const mesh = new InstanceBatch(geometry, drawn, set.count);
   const matrix = new THREE.Matrix4();
   const position = new THREE.Vector3();
   const quaternion = new THREE.Quaternion();

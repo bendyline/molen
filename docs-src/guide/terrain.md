@@ -463,6 +463,26 @@ host that updates only while the camera moves still gets full detail when it sto
 `cameraSpeed` and `speedLevel`, and counts ground in view that changed level: `refinedInView` as
 detail arrives, `coarsenedInView` as it is given up, which reads as popping.
 
+Layers that change hands between levels dissolve instead of popping. When a visibility pass shows
+some tiles' layers and hides others, the layers that are leaving keep drawing as they fade out and
+the layers that are arriving fade in, over `fadeMilliseconds` (default 400). Examples are a
+parent's buildings giving way to its four children's, and detail arriving on ground that is
+already shown. Both draw through screen-door twins of their materials: a fixed dither pattern
+gives each pixel to one level or the other, in complementary halves of the pattern, so no pixel
+shows both or neither. Nothing is sorted or blended, depth is written as usual, and while a fade
+runs both levels cast shadows.
+
+- A tile whose layer is fading out stays on screen until the fade ends.
+- A ground cover fading in does not hide the bare ground under it until it is whole.
+- A pass fades only when every layer it changes can fade. Otherwise all of its changes apply at
+  once, so one level never draws whole over the other half drawn.
+- A layer wanted back while it fades out shows whole again at once. A layer that fades in and is
+  then wanted hidden goes at once.
+
+Fades need `prepareObject`, the renderer's preparation, which builds each material's twin ahead
+of time. Until a twin is built, a change is a cut, and `fadeMilliseconds: 0` turns fades off. The
+twins are WebGL shaders, so under WebGPU every change is a cut.
+
 With `shadows: true` every tile surface and layer mesh receives sun shadows, and layer meshes
 taller than `shadowCasterHeight` (default 1.5 m: buildings, trees, landmarks) cast them. A layer
 marks draped parts with `userData.shadowCaster = false` (inherited by their children; landcover,
@@ -803,6 +823,26 @@ detail it was 1.9 of a view's 4.8 million triangles and 208 of its 671 MiB of vi
 and its slowest layer to build. With the texture on tiles from two levels down, the same view
 draws 2.5 million triangles and holds 276 MiB, and a flight that had filled its 2 GiB cache and
 evicted 79 tiles stayed at 1.2 GiB and evicted none. The worker bridge builds either form.
+
+The texture is painted to match the nearer ground it hands over to, so the change of form does
+not show as a change of color:
+
+- **Roofs.** Each footprint takes one color from a palette of distant roof colors,
+  `TERRAIN_FAR_ROOF_COLORS`, picked by the building's id (`landcoverRoofPick`), so a building
+  keeps its color in every tile and at every level that paints it. A footprint without an id is
+  picked by its place in the tile. The palette is the range of roof colors that building generation's stand-ins show from a
+  distance, in dark and light grays around a mean of about `#75736c`. Pass `roofColors` for a
+  palette of your own, or `roofColor` to paint every roof one color.
+- **Roads.** Roads take the modern street style's asphalt (`TERRAIN_SURFACE_STYLES.modern.road`),
+  the color the drawn roads average to once their lane paint is too thin to see. `roadColor`
+  overrides it.
+- **Woods.** `canopy` blends wooded classes toward the canopy color in clumps about 140 m and 45 m
+  across, with a gentle shade toward a fixed light over the clumps. The finer clumps fade out on
+  tiles whose texels are too coarse to show them. `canopy.cover` (default 0.6) sets how much of the
+  canopy color a wood takes on average.
+
+Footprints and roads are painted at twice the texture's resolution and averaged, so a building
+smaller than a texel tints it by its share instead of filling it.
 
 
 Runtime quality controllers can call `stream.setBudget(partialBudget)` with measured screen-space

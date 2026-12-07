@@ -6,6 +6,7 @@ import type { VehiclePlacement } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { AIRPORT_PAVEMENT_MESH, tagAirportPavement } from './airport-surfaces';
 import { compactAttribute, packSnorm8x4, packUnorm8x4 } from './compact-attributes';
+import { curbCarsNear } from './curb-parking';
 import {
   markTerrainGroundSurfaceKind,
   type TerrainGroundSurfaceKind,
@@ -96,6 +97,8 @@ interface Result {
   style?: string;
   inferredParkingAreas?: number;
   vehicles?: VehiclePlacement[];
+  /** Curbside cars: instanced with `vehicles`, offered as entities only near the player. */
+  curbVehicles?: VehiclePlacement[];
   signalHeads?: TerrainSignalHead[];
   streetLights?: TerrainStreetLight[];
   roadSigns?: SurfaceSign[];
@@ -192,6 +195,7 @@ export function installTerrainSurfaceWorker(
           style: object.userData.surfaceStyle as string,
           inferredParkingAreas: object.userData.inferredParkingAreas as number,
           vehicles: object.userData.vehicles as VehiclePlacement[],
+          curbVehicles: object.userData.curbVehicles as VehiclePlacement[],
           signalHeads: object.userData.trafficSignalHeads as TerrainSignalHead[],
           streetLights: object.userData.streetLights as TerrainStreetLight[],
           roadSigns: object.userData.roadSigns as SurfaceSign[],
@@ -345,7 +349,13 @@ export function createTerrainSurfaceWorkerBridge(
     group.userData.surfaceStyle = result.style;
     group.userData.inferredParkingAreas = result.inferredParkingAreas;
     group.userData.vehicles = result.vehicles ?? [];
-    if (result.vehicles?.length) tagTerrainObject('parked-vehicles', group);
+    // As surface-client builds it: curbside cars become entities only near the player.
+    const curbVehicles = result.curbVehicles ?? [];
+    group.userData.curbVehicles = curbVehicles;
+    if (curbVehicles.length)
+      group.userData.vehiclesNear = (position: readonly [number, number, number]) =>
+        curbCarsNear(curbVehicles, position);
+    if (result.vehicles?.length || curbVehicles.length) tagTerrainObject('parked-vehicles', group);
     for (const data of result.meshes ?? []) {
       const sphere = new THREE.Sphere(
         new THREE.Vector3(data.sphere[0], data.sphere[1], data.sphere[2]),
@@ -389,8 +399,10 @@ export function createTerrainSurfaceWorkerBridge(
       if (data.name === AIRPORT_PAVEMENT_MESH) tagAirportPavement(mesh);
       group.add(mesh);
     }
-    if (result.vehicles?.length)
-      group.add(createParkedVehicleBatch(result.vehicles, job.context.origin));
+    if (result.vehicles?.length || curbVehicles.length)
+      group.add(
+        createParkedVehicleBatch([...(result.vehicles ?? []), ...curbVehicles], job.context.origin),
+      );
     appendTerrainSignalLenses(group, result.signalHeads ?? []);
     appendTerrainStreetLights(group, result.streetLights ?? [], job.context);
     appendTerrainRailLamps(group, result.railLamps ?? []);

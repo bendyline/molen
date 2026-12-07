@@ -33,10 +33,12 @@ import {
   applyEnvironment,
   createViewer,
   type EnvironmentData,
+  type LensSettings,
   type MolenClient,
   observePageActivity,
   type ReflectionSubject,
   type RendererBackendPreference,
+  resolveLens,
 } from '@bendyline/molen-client';
 import {
   type AircraftCameraPose,
@@ -197,6 +199,8 @@ import {
   EARTH_SUN_AZIMUTH,
   EARTH_SUN_ELEVATION,
   type EarthSkyStyle,
+  earthDomeHorizon,
+  earthDomeSky,
   earthSunDirection,
   updateEarthFog,
 } from './atmosphere';
@@ -244,6 +248,7 @@ import {
 } from './locator';
 import {
   EARTH_EXPOSURE,
+  EARTH_HAZE,
   EARTH_LIGHTING,
   EARTH_SHADOW_CASTER_HEIGHT,
   EARTH_SKY_DOME,
@@ -493,7 +498,17 @@ export interface EarthViewStyle {
   background?: string;
   /** Haze color (default the sky's horizon). */
   fog?: string;
-  /** Physical sky parameters, or false for a flat background. */
+  /**
+   * Aerial perspective (WebGL): haze from a few hundred meters that thins with height and warms
+   * toward the sun, over `EARTH_HAZE`'s values, or false for the linear fog alone. Default on.
+   * Distances and heights are meters; weather still brings the haze closer. WebGPU keeps the
+   * linear fog.
+   */
+  haze?: Partial<typeof EARTH_HAZE> | false;
+  /**
+   * The sky: the sun's place, and the physical scattering sky (default) or molen's art-directed
+   * dome (`model: 'dome'`); false for a flat background.
+   */
   sky?: EarthSkyStyle | false;
   /** Light and tone-mapping overrides merged over the defaults. */
   environment?: Partial<EnvironmentData>;
@@ -772,6 +787,16 @@ export interface EarthViewOptions {
    * `setWeather`. Omitted, the sky is clear and the ground bare.
    */
   weather?: WeatherData;
+  /**
+   * The camera lens (WebGL): a shallow depth of field focused on what the Orbit camera looks
+   * at, a vignette, and a gentle colour grade, so the world reads like a photograph of a model
+   * (the medium-fi guide's "The signature"). Depth of field and the vignette come in once the
+   * camera has rested in Orbit for a moment, looking at a place from 200 m or more, and leave as
+   * soon as it moves or the mode changes; the grade stays in every mode. Markers are drawn after
+   * it, sharp. Drawn at the High and Ultra performance levels only. `{}` takes molen's
+   * `LENS_DEFAULTS`; omitted or `false`, no lens. Change it with `setCameraLens`.
+   */
+  cameraLens?: LensSettings | false;
   style?: EarthViewStyle;
   /** Keyboard target (default the canvas, which should have `tabindex="0"`). */
   keyTarget?: NavigationKeyTarget;
@@ -1597,6 +1622,13 @@ export interface EarthView {
   setWeather(weather: WeatherData | undefined): void;
   readonly weather: WeatherData | undefined;
   /**
+   * Set the camera lens (see the `cameraLens` option) or turn it off with `false`, at once.
+   * Throws a RangeError on a value out of range, and keeps the lens it had.
+   */
+  setCameraLens(lens: LensSettings | false): void;
+  /** The lens asked for, with molen's defaults filled in; undefined when off. */
+  readonly cameraLens: Required<LensSettings> | undefined;
+  /**
    * Stop rendering (e.g. while hidden); input and streaming pause with it. After 15 s paused (by
    * this call, or because the page is inactive) the view releases ground the camera has left and
    * generated buildings kept for returns; what is on screen stays, so resuming is instant.
@@ -1712,6 +1744,20 @@ const QUALITY_SETTLE_MS = 600;
 /** ...or has waited this long, ms. */
 const QUALITY_HOLD_MAX_MS = 4_000;
 /**
+ * The camera lens (`cameraLens`): how long the Orbit camera must rest before depth of field
+ * comes in, how long it takes to come in, and to leave once the camera moves, ms. Coming in
+ * slowly reads as a photograph being taken; leaving fast keeps a moving view clear.
+ */
+const LENS_REST_MS = 400;
+const LENS_IN_MS = 700;
+const LENS_OUT_MS = 150;
+/**
+ * Orbit ranges, m, over which depth of field comes in: none closer than the first (a street seen
+ * from a rooftop is a visit, not a model, and its signs should read), all of it from the second.
+ */
+const LENS_RANGE_FROM = 200;
+const LENS_RANGE_FULL = 700;
+/**
  * The longest a view settles, ms: from a new terrain stack or a jump until the stream first has
  * nothing left to load, frame time does not change the level (`AdaptiveQualitySample.settling`).
  * Arrival saturates the main thread (worker results, uploads, first shader builds), and a step
@@ -1797,7 +1843,10 @@ export function earthEnvironment(style: EarthViewStyle | undefined): Environment
       sky.sunAzimuth ?? EARTH_SUN_AZIMUTH,
     );
   }
-  return { ...DEFAULT_ENVIRONMENT, ...custom, sun };
+  const environment = { ...DEFAULT_ENVIRONMENT, ...custom, sun };
+  // The dome sky lights the scene itself, from the same sun (unless the host gave its own sky).
+  if (sky?.model !== 'dome' || custom?.sky !== undefined) return environment;
+  return { ...environment, sky: earthDomeSky(sky, sun.direction ?? [0, 1, 0]) };
 }
 
 interface EarthStack {
@@ -2083,9 +2132,32 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       renderer.setShadowQuality(lowMemory && renderer.backend === 'webgl' ? 'low' : 'high');
       renderer.setShadowQuality('off');
     }
-    const fog = createEarthFog(renderer.backend, options.style?.fog);
+    // The haze takes the dome's horizon as drawn, unless the host names a color of its own.
+    const skyStyle = options.style?.sky || undefined;
+    const domeSky = skyStyle?.model === 'dome' && options.style?.environment?.sky === undefined;
+    const fog = createEarthFog(
+      renderer.backend,
+      options.style?.fog ?? (domeSky ? earthDomeHorizon(skyStyle) : undefined),
+      lightingEnvironment.exposure,
+    );
     renderer.scene.fog = fog;
-    if (options.style?.sky !== false) {
+    // Aerial perspective over the linear fog, which then only closes the streamed edge.
+    const hazed = renderer.backend === 'webgl' && options.style?.haze !== false;
+    renderer.setHaze(hazed ? { ...EARTH_HAZE, ...(options.style?.haze || {}) } : undefined);
+    // The camera lens asked for (`cameraLens`), drawn while the level allows it; see the frame
+    // loop for its focus and how far it has come in.
+    let lensWanted: Required<LensSettings> | undefined;
+    let lensAmount = 0;
+    const applyCameraLens = (): void => {
+      renderer.setLens(
+        lensWanted !== undefined && earthPerformanceTier(level).lens ? lensWanted : undefined,
+      );
+    };
+    if (options.cameraLens !== undefined && options.cameraLens !== false) {
+      lensWanted = resolveLens(options.cameraLens);
+      applyCameraLens();
+    }
+    if (options.style?.sky !== false && !domeSky) {
       const sky = await createEarthSky(renderer.backend, options.style?.sky || {});
       renderer.scene.add(sky);
       disposers.push(() => {
@@ -3048,6 +3120,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       declutter: true,
     });
     disposers.push(() => markers.dispose());
+    // Pins stay sharp over the camera lens, and are still hidden behind what stands before them.
+    disposers.push(renderer.drawAfterLens(markers.object));
     let markerSpecs: EarthMarker[] = [];
     const placeMarkers = (): void => {
       markers.set(
@@ -5434,6 +5508,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         () => {
           if (live()) renderer.setCloudQuality(earthPerformanceTier(level).clouds);
         },
+        () => {
+          if (live()) applyCameraLens();
+        },
       ];
       tierSteps.length = 0;
       if (staged) tierSteps.push(...steps);
@@ -6298,7 +6375,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         factor: night,
         drivenVehicleId: current.vehicles?.mountedId,
       });
-      updateEarthFog(fog, current.viewDistance, view.position[1]);
+      updateEarthFog(fog, current.viewDistance, view.position[1], hazed);
     };
     /** Water on the world's clock, the ground's origin and snow line, then the frame itself. */
     const sceneryDraw = (current: EarthStack | undefined): void => {
@@ -6914,6 +6991,29 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if ((mode !== 'drive' && mode !== 'fly') || current === undefined || pending !== undefined)
         renderer.setShadowSubject(undefined);
       renderer.setReflectionSubject(reflectionSubject());
+      if (lensWanted !== undefined) {
+        // Depth of field comes in once the Orbit camera has rested, focused on what it looks at,
+        // and leaves at once when it moves (the grade stays: see `cameraLens`).
+        const resting =
+          mode === 'orbit' &&
+          pending === undefined &&
+          !orbit.flying &&
+          now - movedAt >= LENS_REST_MS;
+        lensAmount = resting
+          ? Math.min(1, lensAmount + frameMs / LENS_IN_MS)
+          : Math.max(0, lensAmount - frameMs / LENS_OUT_MS);
+        const focus = Math.hypot(
+          pose.lookAt[0] - pose.position[0],
+          pose.lookAt[1] - pose.position[1],
+          pose.lookAt[2] - pose.position[2],
+        );
+        const overview = Math.min(
+          1,
+          Math.max(0, (focus - LENS_RANGE_FROM) / (LENS_RANGE_FULL - LENS_RANGE_FROM)),
+        );
+        const eased = lensAmount * overview;
+        renderer.setLensFocus(focus, eased * eased * (3 - 2 * eased));
+      }
       // The renderer takes a look-at target before a rotation, so a rotated pose sends only that.
       viewer.setCamera(
         pose.rotation !== undefined
@@ -7623,6 +7723,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       playback: player,
       get weather() {
         return weather;
+      },
+      get cameraLens() {
+        return lensWanted === undefined ? undefined : { ...lensWanted };
+      },
+      setCameraLens(next) {
+        lensWanted = next === false ? undefined : resolveLens(next);
+        applyCameraLens();
       },
       setWeather(next) {
         weather = next;

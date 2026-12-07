@@ -73,6 +73,59 @@ describe('orbit navigation', () => {
     expect(Math.abs(keyed.state.target[2])).toBeLessThan(1e-6);
   });
 
+  it('rises and sinks straight up and down with ascend, keeping its place, heading and tilt', () => {
+    const orbit = new OrbitController(start, { smoothing: 0 });
+    const before = run(orbit, 0);
+    const risen = run(orbit, 1, { ascend: 1 });
+    // Three times as high after a second, over the same ground, looking the same way.
+    expect(risen.position[1] / before.position[1]).toBeCloseTo(3, 6);
+    expect(risen.position[0]).toBeCloseTo(before.position[0], 6);
+    expect(risen.position[2]).toBeCloseTo(before.position[2], 6);
+    expect(orbit.state.pitch).toBeCloseTo(start.pitch, 9);
+    expect(orbit.state.heading).toBeCloseTo(start.heading, 9);
+    for (let axis = 0; axis < 3; axis++)
+      expect(risen.direction[axis]).toBeCloseTo(before.direction[axis] as number, 9);
+    // Looking north, the target slid north (-Z) as the camera rose behind it.
+    expect(orbit.state.target[2]).toBeLessThan(-1000);
+    const sunk = run(orbit, 1, { ascend: -1 });
+    expect(sunk.position[1]).toBeCloseTo(before.position[1], 6);
+    expect(sunk.position[2]).toBeCloseTo(before.position[2], 6);
+    expect(orbit.state.target[2]).toBeCloseTo(0, 6);
+    // Shift climbs faster.
+    const sprinting = new OrbitController(start, { smoothing: 0 });
+    expect(run(sprinting, 1, { ascend: 1, sprint: true }).position[1]).toBeGreaterThan(
+      risen.position[1] * 2,
+    );
+  });
+
+  it('tilts down to keep rising at its farthest range, and stops looking straight down', () => {
+    const orbit = new OrbitController({ ...start, pitch: 0.2 }, { smoothing: 0, maxRange: 2000 });
+    const before = run(orbit, 0);
+    let pose = before;
+    for (let second = 0; second < 2; second++) {
+      const height = pose.position[1];
+      pose = run(orbit, 1, { ascend: 1 });
+      expect(pose.position[1]).toBeGreaterThan(height);
+      expect(pose.position[2]).toBeCloseTo(before.position[2], 6);
+    }
+    expect(orbit.state.range).toBeCloseTo(2000, 6);
+    expect(orbit.state.pitch).toBeGreaterThan(0.2);
+    pose = run(orbit, 5, { ascend: 1 });
+    // The ceiling: the farthest range, looking straight down.
+    expect(pose.position[1]).toBeCloseTo(2000 * Math.sin(Math.PI / 2 - 0.01), 3);
+    expect(run(orbit, 1, { ascend: 1 }).position[1]).toBeCloseTo(pose.position[1], 6);
+  });
+
+  it('flattens to keep sinking at its nearest range, down to the clearance', () => {
+    const orbit = new OrbitController({ ...start, range: 200, pitch: 1 }, { smoothing: 0 });
+    const before = run(orbit, 0);
+    const pose = run(orbit, 6, { ascend: -1 });
+    expect(orbit.state.range).toBeCloseTo(20, 9);
+    expect(orbit.state.pitch).toBeCloseTo(0.08, 6);
+    expect(pose.position[1]).toBe(3);
+    expect(pose.position[2]).toBeCloseTo(before.position[2], 6);
+  });
+
   it('rotates with drags and twists and eases toward the goal', () => {
     const orbit = new OrbitController(start);
     const first = orbit.update(1 / 60, input({ look: [200, 0] }), flat);
@@ -110,6 +163,11 @@ describe('orbit navigation', () => {
     expect(orbit.flying).toBe(false);
     run(orbit, 2);
     expect(orbit.state.target[0]).toBeLessThan(5000);
+    const rising = new OrbitController(start);
+    rising.flyTo({ target: [5000, 0, 0] }, { durationMs: 1000 });
+    rising.update(0.2, input(), flat);
+    rising.update(1 / 60, input({ ascend: 1 }), flat);
+    expect(rising.flying).toBe(false);
   });
 
   it('settles the target onto streamed ground and keeps the camera above it', () => {
@@ -135,6 +193,18 @@ describe('fly navigation', () => {
     for (let i = 0; i < 60; i++)
       diving.update(1 / 30, input({ move: { forward: 0, right: 0, up: -1 } }), flat);
     expect(diving.position[1]).toBe(4);
+  });
+
+  it('climbs with ascend as with up, and not faster with both held', () => {
+    const up = new FlyController([0, 100, 0], { yaw: 0, pitch: 0 });
+    const ascending = new FlyController([0, 100, 0], { yaw: 0, pitch: 0 });
+    const both = new FlyController([0, 100, 0], { yaw: 0, pitch: 0 });
+    up.update(0.1, input({ move: { forward: 0, right: 0, up: 1 } }), flat);
+    ascending.update(0.1, input({ ascend: 1 }), flat);
+    both.update(0.1, input({ move: { forward: 0, right: 0, up: 1 }, ascend: 1 }), flat);
+    expect(ascending.position[1]).toBeGreaterThan(100);
+    expect(ascending.position).toEqual(up.position);
+    expect(both.position).toEqual(up.position);
   });
 
   it('turns with look input and strafes along its right-hand side', () => {

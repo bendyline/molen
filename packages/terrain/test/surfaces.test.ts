@@ -382,7 +382,9 @@ describe('surface styles', () => {
     });
     expect(stats(object).parkingBays).toBeGreaterThan(30);
     expect(stats(object).parkedCars).toBeGreaterThan(0);
-    expect(stats(object).parkedCars).toBeLessThanOrEqual(26);
+    // Lot cars share the fixture budget; curbside cars on the residential street have their own.
+    expect(stats(object).parkedCars - stats(object).curbCars).toBeLessThanOrEqual(26);
+    expect(stats(object).curbCars).toBeLessThanOrEqual(60);
     const polygon = tile.landcover[0]?.polygons[0] as TerrainSemanticPolygon;
     const p = positions(object, 'surface:areas');
     let area = 0;

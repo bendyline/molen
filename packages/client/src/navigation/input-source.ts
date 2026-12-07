@@ -19,6 +19,8 @@ export const NAVIGATION_ACTIONS: {
   readonly right: 'nav-right';
   readonly up: 'nav-up';
   readonly down: 'nav-down';
+  readonly ascend: 'nav-ascend';
+  readonly descend: 'nav-descend';
   readonly lookLeft: 'nav-look-left';
   readonly lookRight: 'nav-look-right';
   readonly lookUp: 'nav-look-up';
@@ -67,6 +69,8 @@ export const NAVIGATION_ACTIONS: {
   right: 'nav-right',
   up: 'nav-up',
   down: 'nav-down',
+  ascend: 'nav-ascend',
+  descend: 'nav-descend',
   lookLeft: 'nav-look-left',
   lookRight: 'nav-look-right',
   lookUp: 'nav-look-up',
@@ -190,7 +194,9 @@ const STICKS: NonNullable<InputProfile['axes']> = [
 ];
 
 /**
- * Default key/gamepad bindings per navigation mode. Orbit and fly use Q/E for down/up. Walk and
+ * Default key/gamepad bindings per navigation mode. Orbit and fly use Q/E for down/up (orbit
+ * zooms along the view with them) and Z/C, or a gamepad's triggers, to sink and climb straight
+ * down and up (`NavigationInput.ascend`), as Z/C lower and raise power when flying. Walk and
  * drive use R to interact (board or leave a vehicle), Space to jump or brake, Shift to sprint
  * or pull the handbrake, and V to switch the vehicle view; on foot Q/E step sideways as A/D do
  * (and F interacts too), and in a vehicle Q/E lean the rider of a cycle and Backspace recovers
@@ -207,11 +213,21 @@ const STICKS: NonNullable<InputProfile['axes']> = [
  */
 export function navigationInputProfiles(): Record<NavigationProfileName, InputProfile> {
   const aerial: InputProfile = {
-    bindings: { ...MOVE_KEYS, KeyE: A.up, PageUp: A.up, KeyQ: A.down, PageDown: A.down },
+    bindings: {
+      ...MOVE_KEYS,
+      KeyE: A.up,
+      PageUp: A.up,
+      KeyQ: A.down,
+      PageDown: A.down,
+      KeyC: A.ascend,
+      KeyZ: A.descend,
+    },
     axes: STICKS,
     buttons: [
       { button: 5, action: A.up },
       { button: 4, action: A.down },
+      { button: 7, action: A.ascend },
+      { button: 6, action: A.descend },
       { button: 10, action: A.sprint },
     ],
   };
@@ -369,6 +385,13 @@ export interface NavigationInput {
   horn?: boolean;
   /** Movement intent, each -1..1 (forward, right, up). */
   move: { forward: number; right: number; up: number };
+  /**
+   * Held straight-up movement, -1..1 (up positive), present while held: C/Z and a gamepad's
+   * triggers in the `orbit` and `fly` profiles. Orbit raises and lowers the camera over the same
+   * ground, keeping its heading and tilt (where `move.up` zooms along the view); the free camera
+   * climbs and sinks as with `move.up`.
+   */
+  ascend?: number;
   /** Look delta in CSS-pixel equivalents (pointer drag plus scaled gamepad stick). */
   look: [number, number];
   /** Pan delta in CSS pixels (secondary-button, shift or two-finger drag). */
@@ -555,12 +578,14 @@ export class NavigationInputSource {
     const stickX = v(A.lookRight) - v(A.lookLeft);
     const stickY = v(A.lookDown) - v(A.lookUp);
     const lean = this.profile === 'drive' ? v(A.leanRight) - v(A.leanLeft) : 0;
+    const ascend = v(A.ascend) - v(A.descend);
     const input: NavigationInput = {
       move: {
         forward: v(A.forward) - v(A.back),
         right: v(A.right) - v(A.left),
         up: v(A.up) - v(A.down),
       },
+      ...(ascend !== 0 ? { ascend } : {}),
       look: [
         gestures.look[0] + stickX * this.lookSpeed * dt,
         gestures.look[1] + stickY * this.lookSpeed * dt,

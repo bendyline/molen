@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { InputMap } from '../src/input';
+import { type InputGamepad, InputMap } from '../src/input';
 import {
   NAVIGATION_ACTIONS as A,
   NavigationInputSource,
@@ -334,6 +334,57 @@ describe('navigation input source', () => {
       'drive',
       'pilot',
     ]);
+    source.dispose();
+  });
+
+  it('ascends and descends with C/Z and the triggers in the camera profiles, not when flying', () => {
+    const surface = new FakeSurface();
+    const pads: InputGamepad[] = [];
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'orbit',
+      getGamepads: () => pads,
+    });
+    expect(source.read(0).ascend).toBeUndefined();
+    surface.emit('keydown', { code: 'KeyC' });
+    const rising = source.read(0);
+    expect(rising.ascend).toBe(1);
+    // Q/E stay Orbit's zoom along the view.
+    expect(rising.move.up).toBe(0);
+    surface.emit('keyup', { code: 'KeyC' });
+    surface.emit('keydown', { code: 'KeyZ' });
+    expect(source.read(0).ascend).toBe(-1);
+    surface.emit('keyup', { code: 'KeyZ' });
+    // A profile change releases held keys.
+    source.setProfile('fly');
+    surface.emit('keydown', { code: 'KeyZ' });
+    expect(source.read(0).ascend).toBe(-1);
+    surface.emit('keyup', { code: 'KeyZ' });
+    expect(source.read(0).ascend).toBeUndefined();
+    // Flying an aircraft, C is more power.
+    source.setProfile('pilot');
+    surface.emit('keydown', { code: 'KeyC' });
+    const flying = source.read(0);
+    expect(flying.ascend).toBeUndefined();
+    expect(flying.pilot?.throttle).toBe(1);
+    surface.emit('keyup', { code: 'KeyC' });
+    source.setProfile('orbit');
+    const buttons = Array.from({ length: 12 }, () => ({ pressed: false, value: 0 }));
+    pads.push({
+      id: 'Xbox controller',
+      index: 0,
+      connected: true,
+      mapping: 'standard',
+      axes: [0, 0, 0, 0],
+      buttons,
+    });
+    expect(source.read(0).ascend).toBeUndefined();
+    // The right trigger climbs, the left sinks.
+    buttons[7] = { pressed: true, value: 1 };
+    expect(source.read(0).ascend).toBe(1);
+    buttons[7] = { pressed: false, value: 0 };
+    buttons[6] = { pressed: true, value: 1 };
+    expect(source.read(0).ascend).toBe(-1);
     source.dispose();
   });
 

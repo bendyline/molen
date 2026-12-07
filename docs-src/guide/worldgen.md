@@ -125,7 +125,8 @@ pinpoint errors with did-you-mean hints for palette names. The sections:
 - `massing`: floor heights, the `heightFallback` chain used only when a request carries neither
   `height` nor `levels` (ordered `when` rules, last one is a catch-all), how the platform follows
   the ground (`platform-average` keeps within 4 m of the mean, `platform-max` sits on the highest
-  point), the exposed foundation, wing decomposition limits, and tower setbacks.
+  point), the exposed foundation, wing decomposition limits, and tower setbacks (see
+  [Towers: setbacks, tops and glass](#towers-setbacks-tops-and-glass)).
 - `roof`: weighted `choices` among `flat | gable | hip | half-hip | gablet | pyramid | shed |
   mansard | gambrel`, each with a pitch range and optional eligibility
   (`when: { elongationMin: 1.15 }` keeps gables off square plans). A `half-hip` is a gable whose
@@ -184,8 +185,8 @@ membrane or gravel on its flat tops. Tile-edge cuts and dropped roof shapes keep
 clipped house still matches its neighbors from above.
 
 `facade.windows` places windows per bay and floor: `punched` (one window per bay, seeded
-`probabilityPerBay`), `ribbon` (one strip per floor), `grid` (glazing filling the bay), or
-`none`; `groundFloor: 'storefront'` adds ground-floor glazing even when upper windows are
+`probabilityPerBay`), `ribbon` (one strip per floor), `grid` (glazing filling the bay, in one of
+three rhythms per building, below), or `none`; `groundFloor: 'storefront'` adds ground-floor glazing even when upper windows are
 `none`. Window height caps the storefront glass below a solid wall band; window width controls
 its pane spacing. `facade.bands` adds a
 base band, floor lines, and a cornice from the trim material. Glazing uses surface quads, gated
@@ -231,6 +232,74 @@ and low-rise uses with no height or levels default to one or two storeys, indepe
 area; explicitly identified offices retain their taller fallback rules. Big-box retail defaults
 to one tall storey with storefront glazing and solid walls above. These are conservative visual
 defaults, not recovered building measurements. Source heights and levels take precedence.
+
+### Towers: setbacks, tops and glass
+
+```json
+"massing": {
+  "setbacks": [
+    { "aboveHeight": 40, "inset": 3 },
+    { "aboveHeight": 75, "inset": 2.5 }
+  ]
+}
+```
+
+`massing.setbacks` steps a tall building back as it rises, the way a zoning envelope or an Art
+Deco tower does. Each step insets the stage below by `inset` meters, starting at the first floor
+line at or above `aboveHeight`, so a step always lands between storeys. The building keeps its
+total height and its mapped footprint; only the upper stages narrow. A ledge with the roof's
+parapet runs round each step, and an upper stage counts its floors from the wall base, so its
+window rows line up with the stage below. A step is skipped when it would leave a stage narrower
+than 6 m or under a quarter of the plan, when fewer than two floors stand above it, or when the
+outline does not inset cleanly. Setbacks step a freestanding building of one piece: a cut piece at
+a tile edge, a block round a courtyard, a terrace building with party walls and a mapped building
+part keep straight walls, since a part's outline is already its stage.
+
+A flat roof 28 m or more above the ground (`TOWER_TOP_MIN_HEIGHT`) ends in a finished top inside
+its parapet, chosen per building from its seed and height:
+
+| Form | What stands on the roof | Offered from |
+|---|---|---|
+| `plant` | A louvred screen round the chillers and fans, 3.2 to 5.6 m tall | 28 m |
+| `penthouse` | A room clad like the walls, its plant screened on top | 45 m |
+| `stepped` | Two or three tiers of the roof's own outline, each inset, under a coping | 45 m |
+| `spire` | A smaller penthouse under a spire stub | 90 m |
+
+Above 120 m a stepped crown may end in a spire stub too. A top is sized from the roof it stands
+on, keeps at least 1.4 m in from the parapet, and moves to the thickest leg of an L or a notched
+plan; a roof with no room for it stays bare. Its body takes at most 22% of the building's
+height, and on a part standing on another at most 35% of that part's own wall. Under a mapped
+`height` the body stands inside the envelope: the top of the plant room is the mapped top, and
+only a spire rises past it, as an antenna would. `roof-flat` and `roof-edge` props keep to the top
+stage and off the top. The plan depends on the building's seed, footprint and height alone, so
+every detail tier draws the same top: the nearest tier adds louvres and copings when the style
+keeps `facade-bands`, the next draws the boxes and tiers plain with the spire stub, and coarser
+tiers drop the stub.
+
+Terrace buildings and mapped building parts get a top too, unless another part stands on the roof
+or rises through it, as a tower part rises through its podium. The batch finds those itself
+(`coveredParts`, passed to `generateBuilding` as `roofCovered`). A cut piece, a courtyard block,
+a car park and a building with a mapped `crown` keep a plain roof.
+
+Glazing takes one of four tints per building, `GLASS_TINTS`: blue-grey, green-grey, bronze and
+silver. `grid` and `ribbon` facades draw from all four, bronze more often on warm walls and the
+blue and green tints more often on cool ones. Punched windows stay blue-grey or silver. Each tint
+is jittered a little per building and held at the default glass's luminance, so the tint moves the
+hue and never the value. Textured glass multiplies its texture by the tone, the flat windows of a
+budget tier take the tone itself, and the distant look's flat levels carry it too, so a tower
+keeps its glass color from the street to the horizon. Glass in a structure model or a landmark
+keeps its authored color. A host with its own material set can tint generated glass the same way
+through `WorldgenMaterialSet.generatedMaterialFor`; without it, generated glass is untinted.
+
+A `grid` facade takes one of three rhythms per building, from its facade seed:
+
+- **Curtain wall** (the default): thin mullions and shallow spandrels.
+- **Piers**: solid piers of 0.5 to 0.68 m between the bays, capped at 30% of the bay.
+- **Bands**: thin mullions and deep spandrels of 0.85 to 1.05 m between floors.
+
+A `ribbon` facade varies its strip height by up to 14%. Bay width and floor height stay the
+style's, so windows line up with the storeys at every tier, and each rhythm keeps at least 80% of
+the curtain wall's glass.
 
 ## 4. Seeds and identity
 
@@ -654,6 +723,27 @@ uncovered areas of the original outline remain. Related pieces receive a shared 
 for fitting their platform to terrain, and raised parts retain their minimum-height clearance.
 Containment is a spatial inference because stock Protomaps does not publish parent relation IDs.
 
+### Street trees
+
+Built-up streets get a row of trees along each side, behind the sidewalk or in the planting strip
+beside a mapped one. The Earth adapter plants them with the scatter pass (`streetTreeRequests` in
+`@bendyline/molen-worldgen-earth/kernel`) on sites from molen-terrain's `planStreetTrees`, which
+the surface reads too, so its poles and curbside cars keep clear. Each site's species comes from
+the region's ecology: the broadleaves and palms at least 5 m tall that its `street_trees`, `park`
+or `home_canopy` rules grow there, with the planted street forms (`street_*`, `avenue_*`)
+favoured, one species to each finest tile. Where the ecology grows no such tree, or a view has no
+regional ecology, there are none.
+
+Street trees are prop requests placed ahead of the scatter: at most 25% of a finest tile's
+`maxInstances` and 15% one level coarser, where 40% of the sites are planted (the same trees, in
+the same species, as the finer tile). Coarser tiles have none. Like any point placement of a model
+the scatter also plants in the tile, they are drawn in the scatter's set for that model, so
+street trees of a species the yards grow add no batch of their own. The sites drop any that land on an
+[inferred home's](#inferred-buildings-where-outlines-are-missing) lot or driveway. Turn them off
+with `features.streetTrees: false` on the batch adapter, or `streetTrees: false` on
+`createWorldgenSemanticRenderers` and `createEarthWorldgen`. Spacing, setbacks and clearances are
+in [Surface rendering](surface-rendering.md#street-trees).
+
 ### Golf courses, cemeteries and sports pitches
 
 A map names these places but does not carry what makes them recognizable, so the Earth adapter
@@ -786,6 +876,22 @@ footprints against 6,000 buildings at High, and the 4,600 smallest were missing.
 buildings in a row have not fitted the vertex budget, the rest of a batch become stand-ins
 without their walls being built first and thrown away.
 
+A flat-roofed stand-in has its roof's color too. Its box is then `builtin:box.walls`, the box's
+four sides with no top or bottom (set `buildings:box.walls`), under a `builtin:roof.flat` cap in
+the roof's color (set `buildings:roof.flat`), so a dark membrane roof or a pale gravel one reads
+from above as the full building's does. `roofStandIn` and `standInPlacement` give such a box its
+`roofColor`; a box without one stays a single `builtin:box`. On WebGL, stand-in walls show their
+storeys (`standInWallMaterial`, applied by `createInstancedPlacements` to building stand-in sets,
+not to props drawn as boxes):
+
+- **The band.** A darker band where each 3.2 m storey's windows are, and lighter wall between
+  them, in proportions that keep the facade's mean color, so a district of stand-ins keeps its
+  brightness.
+- **The fade.** The band fades out once a storey spans less than about a pixel, so distant walls
+  draw their plain color instead of shimmering.
+
+The band is a few lines in the wall shader and costs no geometry or draw calls.
+
 A dense tile behind the finest level is mostly stand-ins: a 2.4 km tile there draws 3,800 of
 35,000 footprints as buildings at High. The Earth adapter therefore works up in full only as
 many footprints as the vertex budget could draw at all (`maxBuildingVertices / 24`, the largest
@@ -821,7 +927,9 @@ of a looser one) and `maxInstancesPerRule` caps one rule. The tile budgets shrin
 detail level: a tile one level below the finest covers four times the area with a fraction of
 the instances, two levels below keeps a sparse hint, and coarser tiles carry no props. Visible
 cells draw only their active LOD; keep `maxPropModels` small because each model needs a draw per
-visible cell. The per-tile placement budgets still bound the resident instance data. Balanced quality
+visible cell. For the same reason a point placement (`props` on the batch) of a model the scatter
+plants in the batch joins the scatter's `scatter:<model>` set rather than standing in a
+`mapped:<model>` set of its own. The per-tile placement budgets still bound the resident instance data. Balanced quality
 allows 6,000 nearby placements, 2,400 one level below, and 800 two levels below. Economy uses
 2,200 / 800 / 200; high uses 9,000 / 3,600 / 1,200. Ground cover has its own budget on the finest
 level only: 6,500 placements and 7 models at Balanced, 10,000 and 10 at High, none at Economy.
@@ -867,6 +975,16 @@ the height samples and returns indexed geometry, preserving the rendered terrain
 job runs at a time in this worker; cancelled queued jobs are skipped. Road/parking construction
 also uses a dedicated surface worker in the explorer. Archive decoding, scene assembly, and GPU
 uploads still happen on the main thread.
+
+A change of level in a `ScreenSpaceLod` dissolves over `fadeMilliseconds` (default 400, 0 for
+a cut). Buildings and other models a host builds at several levels use this class. Both levels
+draw for the length of the fade, the old one fading out and the new one fading in through
+screen-door twins of their materials. The twins draw complementary halves of a fixed dither
+pattern, so each pixel shows one level or the other, and nothing is sorted or blended. A level
+asks for its twins ahead, every half second until they are built, and a change before they are is
+a cut. A fade the camera turns back from ends at once on the level it wants. Instanced
+vegetation, which swaps its levels' geometry within one batch, still changes level at once, and
+under WebGPU every change is a cut.
 
 A shared `lodPolicy: ScreenSpaceLodPolicy` enables projected-screen-size LOD for vegetation and
 buildings. Instanced vegetation measures the camera's distance to each batch's bounds, not to its
@@ -955,9 +1073,12 @@ changes and disposing when the entity goes away.
   outline is still one building under one roof.
 - Crowns are five forms, placed by rule (a tower at one end, a dome over the middle), not where
   the real building has them.
-- Windows are surface quads, not openings; setbacks are declared in the format but not
-  built yet; the `wall-any` prop anchor places nothing yet. `ground-any` props do not know where
-  driveways and paths run, so on a lot that is paved to the wall one can stand on the paving.
+- Tower tops are four forms chosen by seed and height, not the real building's crown, and
+  setbacks follow the style, not the building's mapped stages. A cut piece at a tile edge gets
+  neither, so a tower split by a tile seam keeps a plain roof.
+- Windows are surface quads, not openings; the `wall-any` prop anchor places nothing yet.
+  `ground-any` props do not know where driveways and paths run, so on a lot that is paved to the
+  wall one can stand on the paving.
 - Builtin vegetation uses spatially batched distance or screen-space LOD. Custom GLBs retain their authored
   geometry; they need authored LOD assets or simplification before the same reduction is possible.
 - Baked assets hold the building mesh only; props and scatter stay instanced placements.

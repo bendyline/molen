@@ -1,5 +1,10 @@
+import {
+  injectLodFade,
+  isLodFading,
+  markLodFadeVariants,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ScreenSpaceLod, type ScreenSpaceLodPolicy } from '../../src/client/screen-space-lod';
 
 function fixture(
@@ -101,5 +106,113 @@ describe('projected screen-space detail', () => {
     expect(() => lod.addDetail(new THREE.Group(), 1)).toThrow();
     expect(() => lod.addDetail(new THREE.Group(), Number.NaN)).toThrow();
     expect(lod.levels).toHaveLength(2);
+  });
+});
+
+describe('dissolving between levels', () => {
+  /**
+   * A level's mesh as a preparing renderer leaves it: each material variant builds when asked,
+   * once `built()` says the renderer has got to it.
+   */
+  function preparedLevel(color: string, built: () => boolean): THREE.Mesh {
+    const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color }));
+    markLodFadeVariants(mesh);
+    mesh.userData.materialReady = (variant: THREE.Material): boolean => {
+      if (!built()) return false;
+      // The renderer's build: the variant's own hook, then the lit-shader hook.
+      const shader = {
+        uniforms: {},
+        vertexShader: 'void main() {}',
+        fragmentShader: 'void main() {\n}\n',
+      } as unknown as THREE.WebGLProgramParametersWithUniforms;
+      variant.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+      injectLodFade(shader);
+      return true;
+    };
+    return mesh;
+  }
+
+  function meshFixture(fadeMilliseconds?: number, built: () => boolean = () => true) {
+    const policy: ScreenSpaceLodPolicy = {
+      viewportHeight: 1_000,
+      maxPixelError: 1,
+      ...(fadeMilliseconds === undefined ? {} : { fadeMilliseconds }),
+    };
+    const lod = new ScreenSpaceLod(policy, 10);
+    const near = preparedLevel('#ff0000', built);
+    const far = preparedLevel('#0000ff', built);
+    lod.addDetail(near, 0);
+    lod.addDetail(far, 0.35);
+    const camera = new THREE.PerspectiveCamera(90, 1, 0.1, 10_000);
+    const at = (distance: number): boolean[] => {
+      lod.updateMatrixWorld(true);
+      camera.position.set(0, 0, distance);
+      camera.updateMatrixWorld(true);
+      lod.update(camera);
+      return lod.levels.map((level) => level.object.visible);
+    };
+    return { lod, near, far, at };
+  }
+
+  it("asks for its levels' twins ahead, so its first change dissolves", () => {
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    const { lod, near, far, at } = meshFixture();
+    const nearMaterial = near.material;
+    expect(at(100)).toEqual([true, false]);
+    expect(lod.fading).toBe(false);
+    // Both levels draw while the far one fades in and the near one out.
+    expect(at(400)).toEqual([true, true]);
+    expect(lod.fading).toBe(true);
+    expect(isLodFading(near)).toBe(true);
+    expect(isLodFading(far)).toBe(true);
+    expect(near.material).not.toBe(nearMaterial);
+    expect(lod.getCurrentLevel()).toBe(1);
+    now.mockReturnValue(200);
+    expect(at(400)).toEqual([true, true]);
+    now.mockReturnValue(400);
+    expect(at(400)).toEqual([false, true]);
+    expect(lod.fading).toBe(false);
+    expect(near.material).toBe(nearMaterial);
+    expect(isLodFading(far)).toBe(false);
+    now.mockRestore();
+  });
+
+  it('cuts while the twins are still being built, then dissolves once they are', () => {
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    let built = false;
+    const { lod, at } = meshFixture(undefined, () => built);
+    expect(at(100)).toEqual([true, false]);
+    expect(at(400)).toEqual([false, true]);
+    expect(lod.fading).toBe(false);
+    built = true;
+    now.mockReturnValue(1_000);
+    expect(at(100)).toEqual([true, true]);
+    expect(lod.fading).toBe(true);
+    now.mockRestore();
+  });
+
+  it('ends a fade at once when the camera turns back', () => {
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    const { lod, far, at } = meshFixture();
+    at(100);
+    expect(at(400)).toEqual([true, true]);
+    now.mockReturnValue(100);
+    expect(at(100)).toEqual([true, false]);
+    expect(lod.fading).toBe(false);
+    expect(isLodFading(far)).toBe(false);
+    now.mockRestore();
+  });
+
+  it('changes at once with no fade time, or while a renderer guards the levels', () => {
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    const off = meshFixture(0);
+    off.at(100);
+    expect(off.at(400)).toEqual([false, true]);
+    const guarded = meshFixture();
+    const update = guarded.lod.update.bind(guarded.lod);
+    guarded.lod.update = (camera: THREE.Camera): void => update(camera);
+    guarded.at(100);
+    expect(guarded.at(400)).toEqual([false, true]);
+    now.mockRestore();
   });
 });

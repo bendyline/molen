@@ -604,6 +604,8 @@ async function loadWorldgen(options: {
         : {
             seed: Number(params.get('infillSeed') ?? 0),
           },
+    // ?streetTrees=0 leaves out the trees planted along built-up streets.
+    ...(params.get('streetTrees') === '0' ? { streetTrees: false } : {}),
     // Freeze the host calendar for this mount; ?month=1..12 makes seasonal previews repeatable.
     // ?month=0 selects neutral leaf-on appearance.
     ...(params.get('month') !== '0'

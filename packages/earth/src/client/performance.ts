@@ -32,6 +32,12 @@ export interface EarthPerformanceTier {
    * main thread beside a P-51 on a busy airfield) fits; the shared sky map alone below.
    */
   reflections: 'sky' | 'surroundings';
+  /**
+   * Whether the camera lens a host asked for is drawn (`cameraLens`): High and Ultra only. Its
+   * finishing pass, and on a canvas with float depth the frame's buffers drawn a second time,
+   * cost more than the lower levels have to spare.
+   */
+  lens: boolean;
 }
 const MIB = 1024 * 1024;
 const SPECS = [
@@ -301,6 +307,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
     shadows: index >= 3 ? 'high' : index === 2 ? 'medium' : 'off',
     clouds: index >= 5 ? 'ultra' : index === 4 ? 'high' : index >= 2 ? 'medium' : 'low',
     reflections: index >= 3 ? 'surroundings' : 'sky',
+    lens: index >= 4,
   };
 }
 

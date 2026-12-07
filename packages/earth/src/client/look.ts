@@ -61,6 +61,18 @@ export const EARTH_LIGHTING: {
 };
 
 /**
+ * Aerial perspective on a clear day (molen-client's `Renderer.setHaze`, meters): 4% at 500 m, 15%
+ * at 2 km and about half at 8 km for ground at sea level, thinning with a 1.2 km scale height so a
+ * ridge stands clear of the valley under it, and a little warmer toward the sun. The medium-fi
+ * guide's "Air gives depth" rule; weather brings it closer through the fog it sets.
+ */
+export const EARTH_HAZE: { density: number; scaleHeight: number; warmth: number } = {
+  density: 8.1e-5,
+  scaleHeight: 1_200,
+  warmth: 0.5,
+};
+
+/**
  * Open water: a deep teal-blue that stays blue under the sky's reflection. Water absorbs most of
  * the light entering it, so seen from above it is far darker than land; the earlier, lighter teal
  * read as a bright painted sheet beside matched orthophotos.

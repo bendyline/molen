@@ -66,7 +66,7 @@ is the road surface height.
 
 | Field | What it holds |
 |---|---|
-| `ways[]` | `class` (`road`, `rail`, `path`, `air`, `water`), `subclass` (the OSM kind, for example `primary`, `residential`, `service`, `footway`, `tram`), `points`, and optionally `oneway`, `lanes`, `width`, `speed` (m/s), `layer`, `bridge`, `tunnel` |
+| `ways[]` | `class` (`road`, `rail`, `path`, `air`, `water`), `subclass` (the OSM kind, for example `primary`, `residential`, `service`, `footway`, `tram`), `points`, and optionally `oneway`, `lanes`, `width`, `speed` (m/s), `layer`, `bridge`, `tunnel`, `parking` |
 | `stations[]` | `id`, `at: [x, z]`, `kind` (`rail`, `bus` or `ferry`), `dwell` in seconds. Trains stop at the rail station nearest their track |
 | `signals[]` | `at: [x, z]` and `kind`. A `light` signalises the junction nearest the point. A `stop` or `yield` sign makes the arm it stands on give way |
 | `aerodromes[]` | `id`, `at: [x, z]`, `heading`, `length`. Some aircraft fly its approach and departure |
@@ -79,6 +79,13 @@ The network is built into a lane graph when it is added:
   Without `lanes`, the count follows the width. Lanes sit to the right of travel for right-hand
   traffic and to the left for left-hand traffic. One-way point order is unchanged; only lateral
   lane order and turn permissions mirror. Mixed-side networks retain each road's rule on export.
+- **Parked cars.** A road way's `parking` keeps that many metres of its width along one curb for
+  parked cars: positive the curb right of the points' direction, negative the left. The lanes
+  share the rest of the width, so they move off the parking curb and none drives through a parked
+  car. In map tiles, residential streets keep the 2.1 m lane along the curb where the terrain
+  surface parks cars ([Curbside parking](surface-rendering.md#curbside-parking)): each edge's
+  `parking` comes from molen-terrain's `curbParkingReserve` and `curbParkingEdgeSide`, and a
+  baked document keeps it. On a 6 m two-way street the two lanes share the 3.9 m beside it.
 - **Junctions.** Ways that share a point, cross, or end on another way at the same `layer` are
   joined. Different layers, and bridges over roads, never connect mid-way. Each lane gets a curved
   connector to every exit it may take, and movements that cross each other take turns.

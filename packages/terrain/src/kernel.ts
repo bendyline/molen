@@ -62,6 +62,15 @@ export {
   terrainClassifiedCoverFor,
   withTerrainClassifiedCover,
 } from './classified-cover';
+export {
+  CURB_PARKING_AXIS,
+  CURB_PARKING_LANE,
+  curbCarsNear,
+  curbParkingEdgeSide,
+  curbParkingLineSide,
+  curbParkingReserve,
+  curbParkingSide,
+} from './curb-parking';
 export type {
   TerrainDescriptor,
   TerrainLayer,
@@ -267,6 +276,18 @@ export {
   withTerrainStreetsFitted,
   withTerrainStreetsFittedSliced,
 } from './street-fit';
+export {
+  createStreetFrontage,
+  frontageThreshold,
+  type TerrainStreetFrontage,
+} from './street-frontage';
+export {
+  planStreetTrees,
+  type StreetTreeClass,
+  type StreetTreeFrame,
+  type StreetTreeOptions,
+  type StreetTreeSite,
+} from './street-trees';
 export {
   heightfieldSubtileFromPng,
   heightfieldTileFromPng,

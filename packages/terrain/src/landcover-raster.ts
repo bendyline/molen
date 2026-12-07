@@ -6,6 +6,13 @@
  * that can be seen, yet it was the largest share of a view's triangles and geometry memory and its
  * slowest layer to build. Here the same classes are painted into a small texture, with the tile's
  * mapped roads and building footprints over them, and drawn on one copy of the terrain grid.
+ *
+ * The far ground is drawn to match what the near ground shows at the handover: roads in the
+ * asphalt of the modern street style (lane paint is gone at that range), each footprint in one
+ * roof color of a palette (the spread of roofs the default building styles draw, so a town keeps
+ * its mix of dark and pale roofs rather than one neutral), and woods past the range of trees as a
+ * canopy: tinted toward the crowns by their cover, in clumps a few tens of meters across with
+ * gentle relief, lit from a fixed sun, so a forest reads as a mass of crowns and not flat paint.
  */
 import * as THREE from 'three';
 import { cloneTerrainGroundMaterial } from './ground-material';
@@ -18,6 +25,7 @@ import type {
   TerrainSemanticPolygon,
   TerrainTransportationFeature,
 } from './semantic-types';
+import { TERRAIN_SURFACE_STYLES } from './surface-styles';
 import { transportKind, transportWidth } from './transport-features';
 
 export interface TerrainLandcoverRasterOptions {
@@ -33,12 +41,20 @@ export interface TerrainLandcoverRasterOptions {
    * a town past the range of road and building geometry still reads as one.
    */
   features?: boolean;
-  /** Road and roof colors for `features` (defaults: asphalt gray and a neutral roof). */
+  /** Road color for `features` (default the modern street style's asphalt). */
   roadColor?: string;
+  /** One roof color for every footprint (default: `roofColors`'s palette). */
   roofColor?: string;
   /**
-   * Tint wooded classes toward `color` (default a dark canopy green) by `cover` (default 0.6),
-   * varied texel by texel, on tiles at least `minDepth` levels coarser than the finest. For the
+   * Roof colors for `features`, as they read from afar (sRGB): each footprint takes one, by its
+   * id or its position, so the same building keeps its color across tiles and levels. Default
+   * `TERRAIN_FAR_ROOF_COLORS`. A host whose buildings draw another palette passes its own.
+   */
+  roofColors?: readonly string[];
+  /**
+   * Tint wooded classes toward `color` (default a dark canopy green) by `cover` (default 0.6) on
+   * average, in clumps of crowns with a gentle relief shade (`landcoverCanopyTint`), on tiles at
+   * least `minDepth` levels coarser than the finest. For the
    * tiles past the range a host places trees in: a wood otherwise changed there from dark crowns
    * to its pale ground color, along the straight edge of a tile. Omitted, woods keep their color.
    */
@@ -61,10 +77,34 @@ export interface TerrainLandcoverRasterData {
 }
 
 const DEFAULT_SIZE = 256;
-const DEFAULT_ROAD = '#74767a';
-const DEFAULT_ROOF = '#8f8c86';
+/** Lane paint fades out below a pixel (ground-material.ts): asphalt is what the far road shows. */
+const DEFAULT_ROAD = TERRAIN_SURFACE_STYLES.modern.road;
+/**
+ * Roofs as the default building styles draw them from afar (their distant looks: the roof
+ * material's mean color times its tint), sampled over a neighbourhood's mix of houses, flats,
+ * shops and offices in Seattle, London, Rome, Paris, Tokyo and Phoenix (2026-12): mostly warm and
+ * cool grays, the mean about #75736c. The flat `#8f8c86` this replaced read a town as pale paint.
+ */
+export const TERRAIN_FAR_ROOF_COLORS: readonly string[] = Object.freeze([
+  '#726f69',
+  '#9d988b',
+  '#7c7972',
+  '#686c62',
+  '#6b6e67',
+  '#5f6162',
+  '#746f63',
+  '#84817a',
+  '#53575d',
+  '#949083',
+]);
 const DEFAULT_CANOPY = '#27452f';
 const DEFAULT_CANOPY_COVER = 0.6;
+/** Crown clumps, meters: two octaves of world-space noise, the finer one faded on coarse texels. */
+const CLUMP_COARSE = 140;
+const CLUMP_FINE = 45;
+/** How far relief lightens and darkens the canopy, and the fixed light it is shaded by (x, z). */
+const RELIEF = 0.22;
+const RELIEF_LIGHT: readonly [number, number] = [-0.6, -0.8];
 
 /**
  * The canopy tint for a tile `depth` levels coarser than the finest: a function blending a wooded
@@ -74,16 +114,49 @@ const DEFAULT_CANOPY_COVER = 0.6;
 export function landcoverCanopyTint(
   raster: TerrainLandcoverRasterOptions | undefined,
   depth: number,
+  texel = 0,
 ): ((color: THREE.Color, worldX: number, worldZ: number) => THREE.Color) | undefined {
   const canopy = raster?.canopy;
   if (canopy === undefined || depth < canopy.minDepth) return undefined;
   const crown = new THREE.Color(canopy.color ?? DEFAULT_CANOPY);
   const cover = Math.min(1, Math.max(0, canopy.cover ?? DEFAULT_CANOPY_COVER));
+  // The finer octave only where a texel resolves it; past that it would alias into speckle.
+  const fine = Math.min(1, Math.max(0, 2 - (2 * texel) / CLUMP_FINE));
+  const step = Math.max(1, texel * 0.5);
+  const height = (x: number, z: number): number =>
+    valueNoise(x / CLUMP_COARSE, z / CLUMP_COARSE) * 0.65 +
+    valueNoise(x / CLUMP_FINE + 17.3, z / CLUMP_FINE - 4.1) * 0.35 * fine;
   return (color, worldX, worldZ) => {
-    // Clumps of crowns and gaps: 0.7 to 1.3 of the cover, from a hash of the position.
-    const hash = Math.sin(worldX * 12.9898 + worldZ * 78.233) * 43758.5453;
-    return color.lerp(crown, Math.min(1, cover * (0.7 + 0.6 * (hash - Math.floor(hash)))));
+    // Clumps of crowns and gaps: 0.7 to 1.3 of the cover where the canopy stands higher.
+    const h = height(worldX, worldZ);
+    const tinted = color.lerp(crown, Math.min(1, cover * (0.7 + 0.6 * h)));
+    // Relief: the slope of the canopy toward a fixed light, a gentle shade over the clumps.
+    const dx = (height(worldX + step, worldZ) - height(worldX - step, worldZ)) / (2 * step);
+    const dz = (height(worldX, worldZ + step) - height(worldX, worldZ - step)) / (2 * step);
+    const slope = (dx * RELIEF_LIGHT[0] + dz * RELIEF_LIGHT[1]) * CLUMP_FINE;
+    return tinted.multiplyScalar(1 + RELIEF * Math.max(-1, Math.min(1, slope)) * cover);
   };
+}
+
+/** Smooth value noise in 0..1 over a unit lattice (deterministic, no state). */
+function valueNoise(x: number, z: number): number {
+  const x0 = Math.floor(x),
+    z0 = Math.floor(z);
+  const fx = x - x0,
+    fz = z - z0;
+  const u = fx * fx * (3 - 2 * fx),
+    v = fz * fz * (3 - 2 * fz);
+  const a = latticeHash(x0, z0),
+    b = latticeHash(x0 + 1, z0),
+    c = latticeHash(x0, z0 + 1),
+    d = latticeHash(x0 + 1, z0 + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+
+function latticeHash(x: number, z: number): number {
+  let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 /** Share of a fully covered texel a road or roof takes: some ground shows between at this scale. */
 const ROAD_SHARE = 0.9;
@@ -252,34 +325,77 @@ function roadCover(
   return any ? cover : undefined;
 }
 
-/** Footprints sampled twice a texel each way, so a house smaller than a texel still tints it. */
-function roofCover(
+/** Which of `count` roof colors a footprint takes: by its id, else by where it stands. */
+export function landcoverRoofPick(building: TerrainBuildingFeature, count: number): number {
+  let key: string;
+  if (building.id !== undefined) key = String(building.id);
+  else {
+    const ring = building.polygons[0]?.outer ?? [];
+    let x = 0,
+      z = 0;
+    for (const point of ring) {
+      x += point[0];
+      z += point[1];
+    }
+    // Normalized tile coordinates, rounded: neighbors in one tile differ, and no id is needed.
+    key = `${Math.round((x / Math.max(1, ring.length)) * 4096)},${Math.round((z / Math.max(1, ring.length)) * 4096)}`;
+  }
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  return ((h >>> 0) % Math.max(1, count)) as number;
+}
+
+/**
+ * Footprints sampled twice a texel each way, so a house smaller than a texel still tints it,
+ * each in its own roof color: a texel takes the mean of the roofs over it, by the share they
+ * cover (see `ROOF_SHARE`).
+ */
+function paintRoofs(
+  pixels: Uint8Array,
   buildings: readonly TerrainBuildingFeature[],
   size: number,
-): Uint8Array | undefined {
-  const polygons: TerrainSemanticPolygon[] = [];
+  colors: readonly string[],
+): void {
+  const groups: { polygons: TerrainSemanticPolygon[] }[] = colors.map(() => ({ polygons: [] }));
+  let any = false;
   for (const building of buildings) {
     if ((building.layer ?? 0) < 0) continue;
-    polygons.push(...building.polygons);
+    (
+      groups[landcoverRoofPick(building, colors.length)] as { polygons: TerrainSemanticPolygon[] }
+    ).polygons.push(...building.polygons);
+    any = true;
   }
-  if (polygons.length === 0) return undefined;
+  if (!any) return;
+  const palette = colors.map((color) => {
+    const c = new THREE.Color(color);
+    return [srgb(c.r), srgb(c.g), srgb(c.b)] as const;
+  });
   const fine = size * 2;
-  const cells = rasterizeLandcoverFeatures([{ polygons }], fine, 0);
-  const cover = new Uint8Array(size * size);
-  let any = false;
+  const cells = rasterizeLandcoverFeatures(groups, fine, 0);
   for (let row = 0; row < size; row++)
     for (let col = 0; col < size; col++) {
-      const at = row * 2 * fine + col * 2;
-      const hits =
-        ((cells[at] as number) >= 0 ? 1 : 0) +
-        ((cells[at + 1] as number) >= 0 ? 1 : 0) +
-        ((cells[at + fine] as number) >= 0 ? 1 : 0) +
-        ((cells[at + fine + 1] as number) >= 0 ? 1 : 0);
+      const at = (row * size + col) * 4;
+      if (pixels[at + 3] === 0) continue;
+      const base = row * 2 * fine + col * 2;
+      let hits = 0,
+        r = 0,
+        g = 0,
+        b = 0;
+      for (const cell of [base, base + 1, base + fine, base + fine + 1]) {
+        const pick = cells[cell] as number;
+        if (pick < 0) continue;
+        const roof = palette[pick] as readonly [number, number, number];
+        r += roof[0];
+        g += roof[1];
+        b += roof[2];
+        hits++;
+      }
       if (hits === 0) continue;
-      cover[row * size + col] = Math.round((hits / 4) * 255);
-      any = true;
+      const amount = (hits / 4) * ROOF_SHARE;
+      pixels[at] = Math.round((pixels[at] as number) * (1 - amount) + (r / hits) * amount);
+      pixels[at + 1] = Math.round((pixels[at + 1] as number) * (1 - amount) + (g / hits) * amount);
+      pixels[at + 2] = Math.round((pixels[at + 2] as number) * (1 - amount) + (b / hits) * amount);
     }
-  return any ? cover : undefined;
 }
 
 /** Paint a tile's roads, then its roofs, over `pixels` (see `TerrainLandcoverRasterOptions`). */
@@ -289,14 +405,18 @@ export function paintLandcoverFeatures(
   tileSize: number,
   roads: readonly TerrainTransportationFeature[],
   buildings: readonly TerrainBuildingFeature[],
-  options: Pick<TerrainLandcoverRasterOptions, 'roadColor' | 'roofColor'> = {},
+  options: Pick<TerrainLandcoverRasterOptions, 'roadColor' | 'roofColor' | 'roofColors'> = {},
 ): void {
   const road = roadCover(roads, size, tileSize);
   if (road !== undefined)
     composite(pixels, road, new THREE.Color(options.roadColor ?? DEFAULT_ROAD), ROAD_SHARE);
-  const roof = roofCover(buildings, size);
-  if (roof !== undefined)
-    composite(pixels, roof, new THREE.Color(options.roofColor ?? DEFAULT_ROOF), ROOF_SHARE);
+  const roofs =
+    options.roofColors !== undefined && options.roofColors.length > 0
+      ? options.roofColors
+      : options.roofColor !== undefined
+        ? [options.roofColor]
+        : TERRAIN_FAR_ROOF_COLORS;
+  paintRoofs(pixels, buildings, size, roofs);
 }
 
 /**

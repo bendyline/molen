@@ -11,7 +11,10 @@
  * The box is the outline's bounding rectangle along its longest edge, which is what a full
  * analysis gives a plain rectangle and close to it for the L and T shapes of houses. A pitched
  * look keeps a roof on its stand-in, ridge along the longer side, at the look's own slope and in
- * its roof's color, as `generateBuilding` draws its own.
+ * its roof's color, as `generateBuilding` draws its own. Any other stand-in (a flat look, a piece
+ * cut at the batch's edge, a raised part) carries its roof's color as `roofColor` with no `roof`:
+ * a batch draws it as walls under a flat cap of that color (see `BOX_WALLS_PLACEMENT_SET_ID`), so
+ * a dark membrane roof stays dark rather than taking its walls' color.
  *
  * Related files: building.ts (`boxPlacement`, the stand-in a generated building gets),
  * distant-look.ts (looks, and `roofStandIn`, which sizes the roof), batch.ts (`standIns`).
@@ -117,5 +120,6 @@ export function standInPlacement(
   };
   if (options.clipped !== true && minHeight === 0)
     roofStandIn(box, look, options.height, options.measured === true);
+  if (box.roof === undefined) box.roofColor = standInTint(look.roof);
   return box;
 }

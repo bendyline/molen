@@ -11,7 +11,7 @@ import { buildBoardMesh } from './boards';
 import { normalizeBudgets } from './budgets';
 import { type BoxPlacement, type BuildingResult, generateBuilding } from './building';
 import { analyzeFootprint, DEFAULT_FOOTPRINT_OPTIONS, type FootprintAnalysis } from './footprint';
-import { distancePointToRing, pointInRing } from './geometry2d';
+import { distancePointToRing, pointInRing, ringBounds, ringCentroid } from './geometry2d';
 import { MeshBufferBuilder, materialKey } from './mesh-buffers';
 import type { PropPlacement } from './props';
 import { buildingMetrics, resolveBuildingRecipe, WHITE_REF } from './recipe';
@@ -41,6 +41,7 @@ import {
   type PlacementSet,
   type ScatterRequest,
   type TurfCover,
+  type Vec2,
   type WorldgenBudgets,
   type WorldgenProgress,
   type WorldgenStats,
@@ -130,6 +131,69 @@ export interface QueuedBuilding {
   order: number;
   /** Distance from the batch's focus to the footprint, when within the focus radius. */
   near?: number;
+  /** Another part of the batch stands on this part's roof (see `coveredParts`). */
+  roofCovered?: boolean;
+}
+
+/** Meters a part must rise past another's roof, or may start above it, to count as on it. */
+const COVER_TOLERANCE = 1;
+const COVER_FLOAT = 3;
+/** How far inside another part's plan a point must lie to overlap it (shared edges do not). */
+const COVER_INSIDE = 0.5;
+
+/** A mapped part's top above the ground, meters, when the request says. */
+function partTop(request: BuildingRequest): number | undefined {
+  if (request.height !== undefined) return request.height;
+  return request.levels !== undefined ? (request.minHeight ?? 0) + request.levels * 3 : undefined;
+}
+
+function wellInside(point: Vec2, ring: readonly Vec2[]): boolean {
+  return pointInRing(point, ring) && distancePointToRing(point, ring) >= COVER_INSIDE;
+}
+
+/**
+ * Indices of building parts (requests with a `groundOutline`) whose roof another part covers:
+ * one that stands on it or rises through it (a tower part through its podium) and whose plan
+ * overlaps it. Their roofs get no finished top (tower-tops.ts), which would stand inside or
+ * under the other part; the part on top may have one. Parts sharing only an edge do not cover
+ * each other.
+ */
+export function coveredParts(buildings: readonly BuildingRequest[]): Set<number> {
+  const covered = new Set<number>();
+  const parts = buildings
+    .map((request, index) => ({
+      request,
+      index,
+      top: partTop(request),
+      bounds: ringBounds(request.outline),
+    }))
+    .filter(
+      ({ request, top }) =>
+        top !== undefined && (request.groundOutline !== undefined || (request.minHeight ?? 0) > 0),
+    );
+  if (parts.length < 2) return covered;
+  for (const part of parts) {
+    if (part.request.groundOutline === undefined) continue;
+    const top = part.top as number;
+    const [x0, z0, x1, z1] = part.bounds;
+    for (const other of parts) {
+      if (other.index === part.index) continue;
+      if ((other.top as number) <= top + COVER_TOLERANCE) continue;
+      if ((other.request.minHeight ?? 0) > top + COVER_FLOAT) continue;
+      const [a0, b0, a1, b1] = other.bounds;
+      if (a0 >= x1 - COVER_INSIDE || a1 <= x0 + COVER_INSIDE) continue;
+      if (b0 >= z1 - COVER_INSIDE || b1 <= z0 + COVER_INSIDE) continue;
+      const overlaps =
+        other.request.outline.some((point) => wellInside(point, part.request.outline)) ||
+        part.request.outline.some((point) => wellInside(point, other.request.outline)) ||
+        wellInside(ringCentroid(other.request.outline), part.request.outline);
+      if (overlaps) {
+        covered.add(part.index);
+        break;
+      }
+    }
+  }
+  return covered;
 }
 
 /** Named signs per batch when the budgets do not say: more than a dense downtown block holds. */
@@ -192,6 +256,15 @@ const FLAT_MATERIAL_KEYS: readonly string[] = (
 export const BOX_PLACEMENT_SET_ID: string = 'buildings:box';
 /** The roofs of pitched stand-ins: the `builtin:roof.gable` model, one on each one's walls. */
 export const GABLE_ROOF_PLACEMENT_SET_ID: string = 'buildings:roof.gable';
+/**
+ * The walls of flat-roofed stand-ins whose roof has a color of its own (`roofColor` without a
+ * `roof`): the `builtin:box.walls` model, open at top and bottom, under a `builtin:roof.flat`
+ * cap in the roof's color (`FLAT_ROOF_PLACEMENT_SET_ID`). A box without a roof color stays one
+ * `builtin:box`, its top in its walls' color.
+ */
+export const BOX_WALLS_PLACEMENT_SET_ID: string = 'buildings:box.walls';
+/** The roofs of flat stand-ins: one `builtin:roof.flat` cap on each one's walls. */
+export const FLAT_ROOF_PLACEMENT_SET_ID: string = 'buildings:roof.flat';
 
 /**
  * Hash every typed array of an output (positions, normals, uvs, colors, indices, placements,
@@ -302,23 +375,44 @@ export function placementSetsFromProps(
  * height: one shape scaled to the building cannot hold both.
  */
 function placementSetsFromBoxes(boxes: readonly BoxPlacement[]): PlacementSet[] {
+  const whole: BoxPlacement[] = [];
+  const walls: BoxPlacement[] = [];
   const roofs: BoxPlacement[] = [];
+  const caps: BoxPlacement[] = [];
   for (const box of boxes) {
-    if (box.roof !== 'gable' || !((box.roofHeight ?? 0) > 0)) continue;
-    roofs.push({
-      x: box.x,
-      y: box.y + box.sy,
-      z: box.z,
-      yaw: box.yaw,
-      sx: box.sx,
-      sy: box.roofHeight as number,
-      sz: box.sz,
-      color: box.roofColor ?? box.color,
-    });
+    const top = box.y + box.sy;
+    if (box.roof === 'gable' && (box.roofHeight ?? 0) > 0) {
+      whole.push(box);
+      roofs.push({
+        x: box.x,
+        y: top,
+        z: box.z,
+        yaw: box.yaw,
+        sx: box.sx,
+        sy: box.roofHeight as number,
+        sz: box.sz,
+        color: box.roofColor ?? box.color,
+      });
+    } else if (box.roof === undefined && box.roofColor !== undefined) {
+      // A flat roof in its own color: from above, roofs are what a district shows.
+      walls.push(box);
+      caps.push({
+        x: box.x,
+        y: top,
+        z: box.z,
+        yaw: box.yaw,
+        sx: box.sx,
+        sy: 1,
+        sz: box.sz,
+        color: box.roofColor,
+      });
+    } else whole.push(box);
   }
   return [
-    placementSetFromBoxes(boxes, BOX_PLACEMENT_SET_ID, 'builtin:box'),
+    placementSetFromBoxes(whole, BOX_PLACEMENT_SET_ID, 'builtin:box'),
+    placementSetFromBoxes(walls, BOX_WALLS_PLACEMENT_SET_ID, 'builtin:box.walls'),
     placementSetFromBoxes(roofs, GABLE_ROOF_PLACEMENT_SET_ID, 'builtin:roof.gable'),
+    placementSetFromBoxes(caps, FLAT_ROOF_PLACEMENT_SET_ID, 'builtin:roof.flat'),
   ].filter((set): set is PlacementSet => set !== undefined);
 }
 
@@ -351,6 +445,7 @@ export function queueBuildings(input: WorldgenBatchInput, stats: WorldgenStats):
   const rules = [...(input.rules ?? []), ...pack.root.defaults.rules];
   const fallback = input.fallbackStyle ?? pack.root.defaults.style;
   const queue: QueuedBuilding[] = [];
+  const covered = coveredParts(input.buildings);
   input.buildings.forEach((request, index) => {
     const analysis = analyzeFootprint(
       request.outline,
@@ -386,6 +481,7 @@ export function queueBuildings(input: WorldgenBatchInput, stats: WorldgenStats):
       styleId,
       order: index,
       ...(near !== undefined ? { near } : {}),
+      ...(covered.has(index) ? { roofCovered: true } : {}),
     });
   });
   queue.sort(
@@ -559,6 +655,7 @@ export function* generateWorldgenBatchSteps(
     const result = generateBuilding(
       {
         request: item.request,
+        ...(item.roofCovered === true ? { roofCovered: true } : {}),
         style,
         pack: identity,
         ...named,
@@ -586,6 +683,7 @@ export function* generateWorldgenBatchSteps(
     const result = generateBuilding(
       {
         request: item.request,
+        ...(item.roofCovered === true ? { roofCovered: true } : {}),
         style,
         pack: identity,
         ...named,
@@ -683,6 +781,7 @@ export function* generateWorldgenBatchSteps(
         let detail = generateBuilding(
           {
             request: item.request,
+            ...(item.roofCovered === true ? { roofCovered: true } : {}),
             style,
             pack: identity,
             ...named,
@@ -706,6 +805,7 @@ export function* generateWorldgenBatchSteps(
           detail = generateBuilding(
             {
               request: item.request,
+              ...(item.roofCovered === true ? { roofCovered: true } : {}),
               style,
               pack: identity,
               ...named,
@@ -747,6 +847,7 @@ export function* generateWorldgenBatchSteps(
       const texturedResult = generateBuilding(
         {
           request: item.request,
+          ...(item.roofCovered === true ? { roofCovered: true } : {}),
           style,
           pack: identity,
           ...named,
@@ -929,7 +1030,22 @@ export function* generateWorldgenBatchSteps(
       },
       tier: baseTier,
     });
-    placements.push(...scattered.placements);
+    // A point placement of a model the scatter also plants here (a mapped tree, a street tree of a
+    // species the yards grow) joins the scatter's set: each set is an instanced batch of its own,
+    // and within reach of its leaf cards a plant's batch divides into up to 64 draws.
+    for (const set of scattered.placements) {
+      const at = placements.findIndex((entry) => entry.setId === `mapped:${set.modelRef}`);
+      const mapped = placements[at];
+      if (mapped === undefined) {
+        placements.push(set);
+        continue;
+      }
+      const data = new Float32Array(set.data.length + mapped.data.length);
+      data.set(set.data);
+      data.set(mapped.data, set.data.length);
+      placements.splice(at, 1);
+      placements.push({ ...set, count: set.count + mapped.count, data });
+    }
     near = scattered.near;
     turf = scattered.turf;
   }

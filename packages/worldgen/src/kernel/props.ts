@@ -1,13 +1,14 @@
 /**
  * Attached props: instances of pack or builtin models placed on a building from the recipe's
  * prop list. Anchors: `roof-ridge` (along pitched ridges, dominant wing first), `roof-flat`
- * (jittered grid inside the outline, margin from every edge), `roof-edge` (along outer edges at
+ * (jittered grid inside the roof, margin from every edge and from a tower top's plant room or
+ * crown, `keepOut`), `roof-edge` (along outer edges at
  * the eave or parapet), `ground-any` (on the ground along the outer walls, set out to clear
  * them: foundation plantings). `wall-any` is reserved and places nothing yet.
  */
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
-import { distancePointToRing, pointInPolygon, ringBounds } from './geometry2d';
+import { distancePointToRing, pointInPolygon, pointInRing, ringBounds } from './geometry2d';
 import type { RecipeProp } from './recipe';
 import { hashCoord, unit01 } from './seed';
 import type { RGB, Vec2, Vec3 } from './types';
@@ -35,6 +36,13 @@ export interface RidgeLine {
 export interface PropContext {
   outline: readonly Vec2[];
   holes: readonly (readonly Vec2[])[];
+  /**
+   * The roof's outline when it is smaller than the footprint (a stepped building's top stage):
+   * `roof-flat` and `roof-edge` props stand on it, ground props still go round `outline`.
+   */
+  roof?: readonly Vec2[];
+  /** Rings on the roof that `roof-flat` props keep `margin` clear of (a tower's plant room). */
+  keepOut?: readonly (readonly Vec2[])[];
   /** Roof (eave) height. */
   eave: number;
   /** Parapet height above the eave, 0 without one. */
@@ -105,10 +113,14 @@ function placeOnRidges(
 }
 
 function clearOf(point: Vec2, context: PropContext, margin: number): boolean {
-  if (!pointInPolygon(point, context.outline, context.holes)) return false;
-  if (distancePointToRing(point, context.outline) < margin) return false;
+  const roof = context.roof ?? context.outline;
+  if (!pointInPolygon(point, roof, context.holes)) return false;
+  if (distancePointToRing(point, roof) < margin) return false;
   for (const hole of context.holes) {
     if (distancePointToRing(point, hole) < margin) return false;
+  }
+  for (const ring of context.keepOut ?? []) {
+    if (pointInRing(point, ring) || distancePointToRing(point, ring) < margin) return false;
   }
   return true;
 }
@@ -119,7 +131,7 @@ function placeOnFlatRoof(
   propIndex: number,
   out: PropPlacement[],
 ): number {
-  const bounds = ringBounds(context.outline);
+  const bounds = ringBounds(context.roof ?? context.outline);
   const cell = Math.max(prop.spacing, 1);
   const columns = Math.min(64, Math.ceil((bounds[2] - bounds[0]) / cell));
   const rows = Math.min(64, Math.ceil((bounds[3] - bounds[1]) / cell));
@@ -158,7 +170,7 @@ function placeOnEdges(
   out: PropPlacement[],
 ): number {
   const spots: Array<{ point: Vec2; yaw: number }> = [];
-  const ring = context.outline;
+  const ring = context.roof ?? context.outline;
   const spacing = Math.max(prop.spacing, 0.5);
   for (let index = 0; index < ring.length; index++) {
     const a = ring[index] as Vec2;

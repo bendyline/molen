@@ -116,6 +116,8 @@ export interface EarthWorldgen extends WorldgenSemanticRenderers {
 export interface CreateEarthWorldgenOptions {
   /** Seeded synthetic homes in streets with missing map coverage (default true). */
   buildingInfill?: boolean | BuildingInfillOptions;
+  /** Trees along built-up streets, from the regional ecology (default true). */
+  streetTrees?: boolean;
   /** Bounded, progressive landmark LODs by default; false opts into legacy full models. */
   landmarkStreaming?: StructureStreamingOptions | false;
   /** Explicit YYYY-MM-DD date for archival landmarks; omitted keeps them unloaded. */
@@ -488,6 +490,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   const renderers = createWorldgenSemanticRenderers(pack, {
     distantBuildings: true,
     buildingInfill: options.buildingInfill ?? true,
+    ...(options.streetTrees === false ? { streetTrees: false } : {}),
     places,
     structures,
     ...(options.viewingDate !== undefined ? { viewingDate: options.viewingDate } : {}),

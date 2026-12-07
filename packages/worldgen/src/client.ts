@@ -20,10 +20,14 @@ export {
   GroundOpeningsWatch,
 } from './client/ground-openings';
 export {
+  boxWallsGeometry,
   buildingBoxGeometry,
   createInstancedPlacements,
+  flatRoofGeometry,
   gableBoxGeometry,
   gableRoofGeometry,
+  standInWallMaterial,
+  standsInForBuildings,
   unitBoxGeometry,
 } from './client/instanced-box';
 export {

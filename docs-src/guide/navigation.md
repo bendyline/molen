@@ -45,6 +45,13 @@ tilt (the scene follows the pointer), use the wheel or a pinch to zoom, twist tw
 rotate, and pan with the secondary mouse button, shift-drag, two fingers, or WASD/arrow keys (Q/E
 zoom). Motion eases toward a goal, so every change feels smooth.
 
+Z/C (or a gamepad's triggers, `NavigationInput.ascend`) sink and rise straight down and up: the
+camera keeps its place over the ground, its heading and its tilt, and the target slides along the
+ground toward it or away. Height changes in proportion to itself, three times as high for each
+second held (nine with Shift). Where a range limit would stop the move at this tilt, the tilt gives
+instead: rising at `maxRange` tips the view down until it looks straight down, and sinking at
+`minRange` flattens it to `minPitch`.
+
 `flyTo({ target, range, heading, pitch }, { durationMs })` animates to a framing. It rises
 mid-flight on long hops so the camera clears the scenery, and any direct input cancels it.
 `set(state)` jumps immediately, and `state` reads the current framing. The target settles onto the
@@ -55,8 +62,8 @@ new limits eases back inside them. `rangeLimits` reads them.
 
 ## Fly
 
-`FlyController` moves along the view with WASD or the left stick, changes altitude with Q/E, and
-looks by dragging or with the right stick. Its speed scales with height above ground, from
+`FlyController` moves along the view with WASD or the left stick, changes altitude with Q/E or
+Z/C, and looks by dragging or with the right stick. Its speed scales with height above ground, from
 `minSpeed` near the surface to continental speeds high up, so one control scheme works at every
 scale. Shift sprints.
 
@@ -185,7 +192,7 @@ a cockpit seen through a long lens keeps its parts.
 
 `NavigationInputSource` combines an `InputMap` (keyboard, gamepad, software controls) with
 `NavigationPointer` gestures into one `NavigationInput` per frame: `move` (forward/right/up,
--1..1), `look`, `pan`, `zoom` (the wheel, a pinch and the held zoom keys), `twist`, `sprint`, `jump`, edge-triggered `interact`/`view` press
+-1..1), `ascend` (straight up, -1..1, present while held), `look`, `pan`, `zoom` (the wheel, a pinch and the held zoom keys), `twist`, `sprint`, `jump`, edge-triggered `interact`/`view` press
 counts, and element-relative `taps` for picking. You can also build a `NavigationInput` yourself,
 which is useful in tests, replays and agent-driven cameras (`idleNavigationInput()` is the neutral
 value).
@@ -194,7 +201,7 @@ Default profiles come from `navigationInputProfiles()`:
 
 | Profile | Keys | Gamepad (standard mapping) |
 |---|---|---|
-| `orbit`, `fly` | WASD/arrows move, Q/E down/up, Shift sprint | left stick move, right stick look, bumpers up/down |
+| `orbit`, `fly` | WASD/arrows move, Q/E down/up (orbit: zoom), Z/C straight down/up, Shift sprint | left stick move, right stick look, bumpers up/down, triggers straight down/up |
 | `walk`, `drive` | WASD/arrows move, Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do; in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
 | `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder, Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
 

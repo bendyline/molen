@@ -18,7 +18,9 @@ export function bindMaterialGroups(
   const opaque = new Map<THREE.Material, number>();
   for (const group of groups) {
     if (group.count === 0) continue;
-    const material = materials.materialFor(group.slot, group.materialRef);
+    const material =
+      materials.generatedMaterialFor?.(group.slot, group.materialRef) ??
+      materials.materialFor(group.slot, group.materialRef);
     // Transparent ordering is observable. Preserve its original groups and submission order.
     let index =
       !material.transparent && material.depthWrite && material.depthTest
