@@ -31,7 +31,11 @@ import {
   WalkCollision,
 } from '@bendyline/molen-client/navigation';
 import { findCockpitMapDisplay } from '@bendyline/molen-client/vehicles';
-import { EarthMapScreen, type EarthMovingMap } from '@bendyline/molen-earth/client';
+import {
+  EarthMapScreen,
+  type EarthMovingMap,
+  earthTypeSummary,
+} from '@bendyline/molen-earth/client';
 import {
   Aircraft,
   type AircraftCollisionProbe,
@@ -270,7 +274,11 @@ export class WorldAircraft {
     initial: [number, number, number],
     /** Load an aircraft's model by entity type id, e.g. from the entities content pack. */
     private readonly loadModel: (id: string) => Promise<THREE.Object3D>,
-    /** Entity types: aircraft specs, cockpit and spawn components. */
+    /**
+     * Entity types: aircraft specs, cockpit and spawn components. An Earth view's library holds
+     * an aircraft's definition back until `ensure` reads it (`readTypeLibrary`): names come from
+     * its catalog summary, and a type is ensured before its aircraft is built.
+     */
     private readonly types: TypeLibrary,
     /** Shader warm-up (`renderer.prepareObject`): a model joins the scene once it resolves. */
     private readonly prepare?: (object: THREE.Object3D) => Promise<void>,
@@ -306,8 +314,12 @@ export class WorldAircraft {
   private typeId(kind: string): string {
     return this.apron.get(kind)?.type ?? entityId(kind);
   }
+  /** An aircraft's name, loaded or not: its type's catalog summary has it. */
+  private typeLabel(id: string): string {
+    return earthTypeSummary(this.types, id).label ?? id;
+  }
   label(kind: string): string {
-    return this.aircraftData(this.typeId(kind)).spec.label;
+    return this.typeLabel(this.typeId(kind));
   }
   /** The type's livery recipe, showing the visitor's pick for this aircraft if they made one. */
   private liveryRecipe(kind: AircraftChoice, type: string): LiveryData | undefined {
@@ -361,9 +373,10 @@ export class WorldAircraft {
     const placement = { type, position: [x, height, z] as [number, number, number], yaw };
     this.apron.set(kind, placement);
     let visual: AircraftVisual | undefined;
-    const livery = this.liveryRecipe(kind, type);
     try {
-      const model = await this.loadModel(type);
+      // The type's definition is read with the model: its spec and livery build the visual.
+      const [model] = await Promise.all([this.loadModel(type), this.types.ensure([type])]);
+      const livery = this.liveryRecipe(kind, type);
       visual = createAircraftVisual(model, this.aircraftData(type).spec, livery);
       dropTinyShadowCasters(visual.object);
       visual.object.traverse(skipWhenHidden);
@@ -419,7 +432,7 @@ export class WorldAircraft {
     return this.types
       .idsWith('aircraft')
       .filter((id) => choiceForId(id) !== undefined)
-      .map((id) => ({ kind: choiceForId(id) as string, label: this.aircraftData(id).spec.label }));
+      .map((id) => ({ kind: choiceForId(id) as string, label: this.typeLabel(id) }));
   }
   has(kind: AircraftChoice): boolean {
     return this.visuals.has(kind);
@@ -454,7 +467,9 @@ export class WorldAircraft {
         });
     }
     const request = (async () => {
-      const model = await this.loadModel(this.typeId(kind));
+      const type = this.typeId(kind);
+      // The type's definition is read with the model: its spec and livery build the visual.
+      const [model] = await Promise.all([this.loadModel(type), this.types.ensure([type])]);
       const livery = this.liveryRecipe(kind, this.typeId(kind));
       const visual = createAircraftVisual(model, this.aircraftData(this.typeId(kind)).spec, livery);
       dropTinyShadowCasters(visual.object);
@@ -533,6 +548,34 @@ export class WorldAircraft {
     if (subject === undefined) {
       subject = measureShadowSubject(visual.object);
       this.shadowSubjects.set(visual, subject);
+    }
+    return subject;
+  }
+  /**
+   * The aircraft whose pilot's eye is nearest a point within `reach` meters, measured as
+   * `shadowSubject` is: for `Renderer.setReflectionSubject` while the walker looks one over.
+   */
+  subjectNear(
+    position: readonly [number, number, number],
+    reach: number,
+  ): ShadowSubject | undefined {
+    let nearest: AircraftVisual | undefined;
+    let distance = reach;
+    for (const [kind, visual] of this.visuals) {
+      const t = this.world.get(`aircraft-${kind}`, Transform);
+      if (!t) continue;
+      const eye = vehicleLocalPoint(t, this.aircraftData(this.typeId(kind)).spec.pilotEye);
+      const d = Math.hypot(eye[0] - position[0], eye[1] - position[1], eye[2] - position[2]);
+      if (d < distance) {
+        nearest = visual;
+        distance = d;
+      }
+    }
+    if (nearest === undefined) return undefined;
+    let subject = this.shadowSubjects.get(nearest);
+    if (subject === undefined) {
+      subject = measureShadowSubject(nearest.object);
+      this.shadowSubjects.set(nearest, subject);
     }
     return subject;
   }

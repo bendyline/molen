@@ -47,6 +47,7 @@ import {
 } from './roofs';
 import { aspectSeed, type PackIdentity, sampleRange, unit01 } from './seed';
 import type { SignPlacement } from './sign-mesh';
+import { buildStoopBlocks, STOOP_STONE } from './stoops';
 import { buildStorefronts } from './storefronts';
 import type {
   BuildingRecord,
@@ -856,6 +857,10 @@ export function generateBuilding(
         ))
       : undefined;
   if (site) record.interior = site;
+  // The steps down from a raised doorway stand with the building, at every distance its door is
+  // drawn; the interior's collision carries the smooth slope a walker climbs them by. Cast stone
+  // on the trim's material, as a porch's step is, so they add no material group to the batch.
+  if (site?.stoop) buildStoopBlocks(site.stoop, { ...surfaces.trim, color: STOOP_STONE }, out);
   buildWalls(
     [outline, ...holes],
     wallBase,
@@ -962,6 +967,11 @@ export function generateBuilding(
         ...(seams !== undefined ? { seamEdges: seams } : {}),
         ...(blind !== undefined ? { blindEdges: blind } : {}),
         ...(recipe.facade.paint !== undefined ? { paint: recipe.facade.paint } : {}),
+        // Walls on falling ground show the storeys the slope exposes, down toward the pavement.
+        ...(recipe.minHeight === 0
+          ? { groundAt: (x: number, z: number) => ground.sampleHeight(x, z) }
+          : {}),
+        ...(site?.stoop ? { stoops: [site.stoop] } : {}),
       },
       out,
     );
@@ -1024,13 +1034,18 @@ export function generateBuilding(
         frameYaw: -dmath.atan2(analysis.frame.s, analysis.frame.c),
         salt: aspectSeed(recipe.seed, 'props'),
         ground: (x, z) => ground.sampleHeight(x, z),
-        clear: entranceClearance(
-          outline,
-          site?.openings,
-          recipe.facade.details?.entrance?.width,
-          closed,
-          wallBase + recipe.groundFloorHeight,
-        ),
+        clear: [
+          ...entranceClearance(
+            outline,
+            site?.openings,
+            recipe.facade.details?.entrance?.width,
+            closed,
+            wallBase + recipe.groundFloorHeight,
+          ),
+          ...(site?.stoop
+            ? [{ edge: site.stoop.edge, start: site.stoop.start, end: site.stoop.end }]
+            : []),
+        ],
       },
       props,
     );

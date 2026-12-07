@@ -114,6 +114,20 @@ describe('earth device detail policy', () => {
     expect(earthInitialQualityLevel({ deviceMemory: 8, softwareRasterizer: true })).toBe(0);
   });
 
+  it('reflects the vehicle in hand off its surroundings from Balanced up, where shadows are high', () => {
+    const tiers = Array.from({ length: 6 }, (_, level) => earthPerformanceTier(level));
+    expect(tiers.map((tier) => [tier.name, tier.reflections])).toEqual([
+      ['Minimum', 'sky'],
+      ['Low', 'sky'],
+      ['Medium', 'sky'],
+      ['Balanced', 'surroundings'],
+      ['High', 'surroundings'],
+      ['Ultra', 'surroundings'],
+    ]);
+    for (const tier of tiers)
+      expect(tier.reflections === 'surroundings').toBe(tier.shadows === 'high');
+  });
+
   it('gives each tier its own wildlife count, apart from its pedestrians', () => {
     const tiers = Array.from({ length: 6 }, (_, level) => earthPerformanceTier(level));
     expect(tiers.map((tier) => [tier.name, tier.ambient.animals])).toEqual([

@@ -67,6 +67,9 @@ export interface LiveryZone extends JsonObject {
   color: string;
   roughness?: number;
   metalness?: number;
+  /** A clear lacquer over the zone's paint, 0..1; see LiveryPaint.clearcoat. */
+  clearcoat?: number;
+  clearcoatRoughness?: number;
   planes: LiveryPlane[];
 }
 
@@ -74,6 +77,14 @@ export interface LiveryPaint extends JsonObject {
   color: string;
   roughness?: number;
   metalness?: number;
+  /**
+   * A clear lacquer over the paint, 0..1: a second, glossy layer that reflects the sky, the sun
+   * and (for the subject of `Renderer.setReflectionSubject`) the surroundings over the paint's
+   * own color. Polished car paint and enamel take 0.6–1; leave it out for matt paint.
+   */
+  clearcoat?: number;
+  /** Roughness of that lacquer, 0..1 (default 0.1). */
+  clearcoatRoughness?: number;
   /** Deterministic, model-space camouflage, independent of authored UVs. */
   camouflage?: {
     colors: string[];
@@ -301,6 +312,14 @@ export const liverySchema: z.ZodType<LiveryData> = z
                 color: color.describe('Base paint color as an sRGB hex triplet.'),
                 roughness: fraction.optional().describe('Optional material roughness override.'),
                 metalness: fraction.optional().describe('Optional material metalness override.'),
+                clearcoat: fraction
+                  .optional()
+                  .describe(
+                    'Optional clear lacquer over the paint, 0–1: a glossy layer that reflects the sky and sun over its color.',
+                  ),
+                clearcoatRoughness: fraction
+                  .optional()
+                  .describe('Roughness of that clear lacquer, 0–1 (default 0.1).'),
                 camouflage: z
                   .strictObject({
                     colors: z
@@ -334,6 +353,12 @@ export const liverySchema: z.ZodType<LiveryData> = z
                       color: color.describe('Zone paint color as an sRGB hex triplet.'),
                       roughness: fraction.optional().describe('Optional zone roughness.'),
                       metalness: fraction.optional().describe('Optional zone metalness.'),
+                      clearcoat: fraction
+                        .optional()
+                        .describe('Optional clear lacquer over the zone paint, 0–1.'),
+                      clearcoatRoughness: fraction
+                        .optional()
+                        .describe('Roughness of that clear lacquer, 0–1 (default 0.1).'),
                       planes: z
                         .array(
                           z.strictObject({

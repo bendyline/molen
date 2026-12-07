@@ -15,6 +15,14 @@
  * parts fitted to the outline's ground (`groundPolygon`). Two buildings on one footprint would put
  * coincident walls and roofs in one place, which z-fight. Of two copies of one footprint, the one
  * that says more about itself (a height or floors, a use, a name) is the one kept.
+ *
+ * Parts overlap one another too. A stepped or lobed tower is often mapped as parts that all stand
+ * on the ground, each tier drawn whole inside the one below it (a terraced block in central Seattle
+ * is six parts, 0-23 m up to 0-38 m, each inside the last), and wherever two are flush their walls
+ * and window grids stand in one plane from the ground up and z-fight. A part or mapped outline
+ * whose heights lie within a part's (it starts no lower and ends no higher) leaves the ground they
+ * share to that part and keeps what lies outside it, as a `remainder` of its own
+ * (`cutCoveredPieces`).
  */
 import {
   pointInPolygon,
@@ -61,6 +69,12 @@ const SAMPLES = 5;
 const MIN_SAMPLES = 3;
 /** Share of a footprint's samples that must lie where a containment is claimed before clipping. */
 const GROUPING_SAMPLE_SHARE = 0.75;
+/**
+ * A piece left of a covered part narrower than this share of the part's own width is a sliver
+ * between nearly flush edges (vertices a tile quantum apart), not ground of its own: a wall a
+ * hand's breadth in front of the covering part's, which is dropped rather than built.
+ */
+const SLIVER_SHARE = 0.05;
 
 function coordinates(polygon: TerrainSemanticPolygon): Polygon {
   return [polygon.outer, ...(polygon.holes ?? [])];
@@ -213,6 +227,119 @@ function standsAsTall(inner: TerrainBuildingFeature, outer: TerrainBuildingFeatu
   const innerTop = mappedTop(inner);
   const outerTop = mappedTop(outer);
   return innerTop !== undefined && outerTop !== undefined && innerTop >= outerTop;
+}
+
+/**
+ * Whether the part `cover`'s volume holds `piece`'s wherever their footprints meet: both heights
+ * are mapped and `cover` starts no higher and ends no lower. Of two parts spanning the same
+ * heights, the one that outranks the other covers it, so exactly one of them keeps the ground they
+ * share, the same one in every tile; a part spanning an outline's heights always covers it.
+ */
+function covers(
+  cover: BuildingPiece,
+  piece: BuildingPiece,
+  order: ReadonlyMap<BuildingPiece, number>,
+): boolean {
+  const top = mappedTop(piece.feature);
+  const coverTop = mappedTop(cover.feature);
+  if (top === undefined || coverTop === undefined) return false;
+  const bottom = piece.feature.minHeight ?? 0;
+  const coverBottom = cover.feature.minHeight ?? 0;
+  if (coverBottom > bottom || coverTop < top) return false;
+  if (coverBottom < bottom || coverTop > top) return true;
+  return !isPart(piece) || outranks(cover, piece, order);
+}
+
+/** Twice the area over the perimeter: a strip's width, a square's half side. */
+function width(polygon: TerrainSemanticPolygon, area = polygonArea(polygon)): number {
+  let perimeter = 0;
+  for (const ring of [polygon.outer, ...(polygon.holes ?? [])])
+    for (let index = 0; index < ring.length; index++) {
+      const a = ring[index] as TerrainSemanticPoint;
+      const b = ring[(index + 1) % ring.length] as TerrainSemanticPoint;
+      perimeter += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    }
+  return perimeter > 0 ? (2 * area) / perimeter : 0;
+}
+
+/**
+ * Pieces drawn inside mapped parts (see the file comment): each covered by parts keeps only the
+ * ground outside them, as remainders fitted to the ground it was fitted to before. A piece they
+ * cover whole is dropped; one they only touch stays as mapped, identity and all. Parts cover other
+ * parts, and also a mapped outline on the ground that did not adopt them (a part reaching past it
+ * by more than `PART_SHARE` allows, as generalized footprints often do); an outline never cuts a
+ * part, whose footprint is the more exact of the two.
+ */
+function cutCoveredPieces(
+  pieces: BuildingPiece[],
+  order: ReadonlyMap<BuildingPiece, number>,
+): BuildingPiece[] {
+  const measured = (piece: BuildingPiece) =>
+    !isMapOverrideFeature(piece.feature) && mappedTop(piece.feature) !== undefined;
+  const parts = pieces.filter((piece) => isPart(piece) && measured(piece)).map(footprint);
+  if (parts.length === 0) return pieces;
+  // Remainders of an outline already cut round its own parts too: a part of the same height that
+  // reaches past it is not one of them, and it put a second roof on the remainder's.
+  const outlines = pieces
+    .filter(
+      (piece) =>
+        !isPart(piece) &&
+        measured(piece) &&
+        !isRaised(piece.feature) &&
+        piece.feature.tags?.['molen:inferred'] === undefined,
+    )
+    .map(footprint);
+  const near = boundsGrid(parts);
+  const left = new Map<BuildingPiece, TerrainSemanticPolygon[]>();
+  for (const item of [...parts, ...outlines]) {
+    const covering = near(item.bounds).filter(
+      (other) =>
+        other.piece !== item.piece &&
+        boundsOverlapArea(other.bounds, item.bounds) > 0 &&
+        covers(other.piece, item.piece, order),
+    );
+    if (covering.length === 0) continue;
+    // A malformed polygon must not discard the piece.
+    const outside = difference(
+      item.piece,
+      covering.map((other) => other.piece),
+    );
+    if (outside === undefined) continue;
+    const minWidth = width(item.piece.polygon, item.area) * SLIVER_SHARE;
+    const kept = outside.filter((polygon) => width(polygon) >= minWidth);
+    const keptArea = kept.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
+    if (keptArea >= item.area * PART_SHARE) continue;
+    left.set(item.piece, kept);
+  }
+  if (left.size === 0) return pieces;
+  // A remainder cut again: the remainders of its footprint (feature and polygon) are numbered
+  // afresh, so each keeps an identity of its own.
+  const renumber = new Map<TerrainBuildingFeature, Map<number, number>>();
+  const result = pieces.flatMap((piece): BuildingPiece[] => {
+    const outside = left.get(piece);
+    if (outside === undefined) return [piece];
+    if (piece.remainder !== undefined) {
+      const polygons = renumber.get(piece.feature) ?? new Map<number, number>();
+      polygons.set(piece.polygonIndex, 0);
+      renumber.set(piece.feature, polygons);
+    }
+    const ground = piece.groundPolygon ?? piece.polygon;
+    return outside.map((polygon, remainder) => ({
+      ...piece,
+      polygon,
+      remainder,
+      groundPolygon: ground,
+    }));
+  });
+  if (renumber.size === 0) return result;
+  return result.map((piece) => {
+    const next = renumber.get(piece.feature);
+    const remainder = next?.get(piece.polygonIndex);
+    if (next === undefined || remainder === undefined || piece.remainder === undefined)
+      return piece;
+    next.set(piece.polygonIndex, remainder + 1);
+    return remainder === piece.remainder ? piece : { ...piece, remainder };
+  });
 }
 
 function difference(
@@ -416,7 +543,7 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
       if (named !== undefined) child.labels = named.labels;
     }
   }
-  return pieces.flatMap((piece): BuildingPiece[] => {
+  const reconciled = pieces.flatMap((piece): BuildingPiece[] => {
     const left = remains.get(piece);
     if (left === undefined) return [piece];
     const ground = piece.groundPolygon ?? piece.polygon;
@@ -427,4 +554,6 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
       groundPolygon: ground,
     }));
   });
+  // Last, so each outline's remainder above was cut from its parts' whole footprints.
+  return cutCoveredPieces(reconciled, order);
 }

@@ -161,6 +161,7 @@ export {
   unit01,
   WORLDGEN_SEED_SCHEME,
 } from './kernel/seed';
+export type { Stoop } from './kernel/stoops';
 export { validateStylePack } from './kernel/stylepack-schema';
 export type {
   StylePackAttribution,

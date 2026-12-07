@@ -625,7 +625,21 @@ export class EarthAircraft {
    */
   get shadowSubject(): ShadowSubject | undefined {
     const id = this.mountedId;
-    const visual = id === undefined ? undefined : this.visuals.get(id);
+    return id === undefined ? undefined : this.subjectOf(id);
+  }
+
+  /**
+   * The aircraft whose pilot's eye is nearest a point within `reach` meters, measured as
+   * `shadowSubject` is: for `Renderer.setReflectionSubject` while the walker looks one over.
+   * `undefined` when none is that close, and while its model is loading.
+   */
+  subjectNear(position: [number, number, number], reach: number): ShadowSubject | undefined {
+    const id = this.nearest(position, reach);
+    return id === undefined ? undefined : this.subjectOf(id);
+  }
+
+  private subjectOf(id: string): ShadowSubject | undefined {
+    const visual = this.visuals.get(id);
     if (visual === undefined) return undefined;
     let subject = this.shadowSubjects.get(visual);
     if (subject === undefined) {

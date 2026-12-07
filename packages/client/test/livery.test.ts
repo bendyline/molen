@@ -560,3 +560,41 @@ it("projects a host's role markings over the selected variant, on its own anchor
   expect(mesh.children).toHaveLength(0);
   plain.dispose();
 });
+
+it('lays a clear lacquer over a paint as a physical clearcoat, and takes it off with the livery', () => {
+  const { root, mesh, material } = fixture();
+  const lacquered: LiveryData = {
+    ...data,
+    selected: 'gloss',
+    variants: [
+      {
+        id: 'gloss',
+        label: 'Gloss',
+        paints: {
+          body: { color: '#b81d18', roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.06 },
+        },
+        provenance: { kind: 'original', note: 'Test', references: [] },
+      },
+    ],
+  };
+  const visual = applyLivery(root, lacquered);
+  expect(visual.warnings).toEqual([]);
+  const painted = mesh.material as THREE.MeshPhysicalMaterial;
+  expect(painted.isMeshPhysicalMaterial).toBe(true);
+  expect(painted.name).toBe('paint');
+  expect(painted.clearcoat).toBe(0.8);
+  expect(painted.clearcoatRoughness).toBe(0.06);
+  expect(painted.roughness).toBe(0.38);
+  expect(painted.color.getHexString()).toBe('b81d18');
+  expect(painted.defines).toMatchObject({ STANDARD: '', PHYSICAL: '' });
+  visual.dispose();
+  expect(mesh.material).toBe(material);
+});
+
+it('keeps a paint without a lacquer standard', () => {
+  const { root, mesh } = fixture();
+  const visual = applyLivery(root, data);
+  expect((mesh.material as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial).toBeUndefined();
+  expect((mesh.material as THREE.MeshStandardMaterial).isMeshStandardMaterial).toBe(true);
+  visual.dispose();
+});

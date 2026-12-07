@@ -1691,6 +1691,9 @@ async function main(): Promise<void> {
   // Sun shadows follow the performance tier; `?shadows=0` turns them off for comparison. Applied
   // in the frame loop whenever the tier changes.
   let shadowQuality = 'off' as 'off' | 'medium' | 'high';
+  // The vehicle in hand reflects its surroundings from Balanced up (EarthPerformanceTier
+  // .reflections); `?vehicleReflections=0` keeps the shared sky map for comparison.
+  let surroundingReflections = false;
   let appliedShadowQuality: 'off' | 'medium' | 'high' | undefined;
   // Shadows on once, now that the sky's sun exists: lit shaders are then built for them from the
   // start, and a tier without shadows parks the map instead of rebuilding every shader in view.
@@ -1753,6 +1756,9 @@ async function main(): Promise<void> {
       },
       () => {
         shadowQuality = shadowsWanted ? earthPerformanceTier(level).shadows : 'off';
+        surroundingReflections =
+          earthPerformanceTier(level).reflections === 'surroundings' &&
+          params.get('vehicleReflections') !== '0';
         // `?treeShadows=all` has trees cast at their distant level too, so the ground past the
         // near trees carries tree shadows as well: 350 more draws and 0.85 million more
         // triangles a frame over a wooded town at High, and 1.9 ms more main thread.
@@ -2085,8 +2091,9 @@ async function main(): Promise<void> {
     sampleHeight,
     // The flown and parked aircraft's lamps as drawn, and traffic's, light the world around them.
     aircraftLights: (id) => flight.lightsOf(id),
+    // An aircraft's definition is read when one is built (`readTypeLibrary`): none until then.
     aircraftSpec: (type) =>
-      aircraftTypeIds.has(type)
+      aircraftTypeIds.has(type) && content.types.isLoaded(type)
         ? content.types.component<{ spec: AircraftSpec }>(type, 'aircraft').spec
         : undefined,
   });
@@ -2601,8 +2608,10 @@ async function main(): Promise<void> {
       if (flight.mountedKind) airportPopulation?.claim(flight.mountedKind);
       input.map.reset();
       vehicles.view = 'cockpit';
+      // Straight ahead from the seat: the cockpit's wide lens (`ViewZoom`) already takes in the
+      // panel below the windscreen.
       vehicles.lookYaw = 0;
-      vehicles.lookPitch = -0.18;
+      vehicles.lookPitch = 0;
       const trainHelp = flight.mountedKind ? undefined : explorerTrains.boarded();
       help.textContent = flight.mountedKind
         ? AIRCRAFT_HELP
@@ -2777,6 +2786,7 @@ async function main(): Promise<void> {
       tierReason: qualityController.getStats().reason,
       rendered: viewer.renderer.stats(),
       farShadow: viewer.renderer.farShadowInfo,
+      reflections: viewer.renderer.reflectionSubjectInfo,
       loading: pyramidEarth?.stream.loading(),
       pressure: pyramidEarth?.stream.pressure(),
       coverage: pyramidEarth?.stream.viewCoverage([2_000, 5_000, 10_000, 20_000]),
@@ -3045,7 +3055,7 @@ async function main(): Promise<void> {
         document.body.dataset.navigation = 'walk';
         vehicles.view = 'cockpit';
         vehicles.lookYaw = 0;
-        vehicles.lookPitch = boarded === 'driver' ? -0.12 : -0.05;
+        vehicles.lookPitch = 0;
         input.map.reset();
         help.textContent =
           boarded === 'driver' ? TRAIN_HELP : (explorerTrains.boarded() ?? TRAIN_RIDE_HELP);
@@ -3057,6 +3067,20 @@ async function main(): Promise<void> {
     // (WebGL). Without it, from the seat it leaves a map too coarse for its cabin: last frame's.
     const ownShadow = viewer.renderer.setShadowSubject(
       flight.shadowSubject ?? vehicles.shadowSubject,
+    );
+    // The same subject reflects its own surroundings on its metal, glass and gloss, as does an
+    // aircraft the walker stands beside.
+    viewer.renderer.setReflectionSubject(
+      !surroundingReflections
+        ? undefined
+        : (flight.shadowSubject ??
+            vehicles.shadowSubject ??
+            (navigation === 'walk' && walker.ready
+              ? flight.subjectNear(
+                  [walker.feet.x, walker.feet.y + WALK_EYE_HEIGHT, walker.feet.z],
+                  30,
+                )
+              : undefined)),
     );
     const shadowTexel = ownShadow ? undefined : viewer.renderer.shadowTexelSize;
     vehicles.shadowTexel = shadowTexel;

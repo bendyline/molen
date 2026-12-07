@@ -125,6 +125,8 @@ export {
 export type { DecoderConfig } from './three/loaders';
 export { createGltfLoader } from './three/loaders';
 export { MaterialResolver, materialFromBaked } from './three/materials';
+export type { ReflectionProbeInfo, ReflectionSubject } from './three/reflection-probe';
+export { reflectsSurroundings } from './three/reflection-probe';
 export {
   boxOutsideView,
   expandRenderBounds,

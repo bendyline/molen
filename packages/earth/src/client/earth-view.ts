@@ -35,6 +35,7 @@ import {
   type EnvironmentData,
   type MolenClient,
   observePageActivity,
+  type ReflectionSubject,
   type RendererBackendPreference,
 } from '@bendyline/molen-client';
 import {
@@ -569,6 +570,13 @@ export interface EarthViewOptions {
   sampleStructureTerrain?: StructureTerrainSampler;
   /** Shared sky/ground reflections for metal and glass. Defaults to true. */
   reflections?: boolean;
+  /**
+   * The car or aircraft in hand reflects its real surroundings on its metal, glass and glossy
+   * paint, as does the aircraft the walker stands beside (within 30 m): a small cube map drawn
+   * around it (`Renderer.setReflectionSubject`). Default true, with `reflections`; adaptive
+   * quality keeps it to Balanced and up.
+   */
+  vehicleReflections?: boolean;
   /**
    * Sun shadows from buildings, trees and landmarks around what the camera frames (default
    * true). Adaptive quality turns them off at its two lowest levels.
@@ -1734,6 +1742,11 @@ const REANCHOR_DEGREES = 1;
  * undrawn until the model arrives: a load slower than this is likelier stuck than coming.
  */
 const AIRCRAFT_MODEL_PATIENCE_MS = 45_000;
+/**
+ * On foot, the aircraft whose pilot's eye is within this of the walker's reflects its surroundings,
+ * meters: from beside a wingtip of a large one, or from a few paces back from a small one.
+ */
+const WALK_REFLECTION_REACH = 30;
 /** Owned aircraft within this many meters of the camera load their models before their ground. */
 const OWNED_AIRCRAFT_STAGE_RADIUS = 6_000;
 /** Recheck a host's regional source after roughly five kilometers of manual panning. */
@@ -1947,6 +1960,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
   // Sun shadows follow the performance tier (see EarthPerformanceTier.shadows).
   const shadowsOn = options.shadows ?? true;
+  // So do the surroundings the vehicle in hand reflects (EarthPerformanceTier.reflections).
+  const vehicleReflectionsOn =
+    (options.reflections ?? true) && (options.vehicleReflections ?? true);
   const shadowQuality = (): 'off' | 'medium' | 'high' =>
     !shadowsOn ? 'off' : earthPerformanceTier(level).shadows;
   const worldgenCacheBytes = (): number =>
@@ -3958,6 +3974,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       walker.feet.y + WALK_EYE_HEIGHT,
       walker.feet.z,
     ];
+
+    /**
+     * What reflects its own surroundings this frame (`Renderer.setReflectionSubject`): the car
+     * driven, the aircraft flown, or the aircraft the walker stands beside.
+     */
+    const reflectionSubject = (): ReflectionSubject | undefined => {
+      const current = stack;
+      if (!vehicleReflectionsOn || current === undefined || pending !== undefined) return undefined;
+      if (earthPerformanceTier(level).reflections !== 'surroundings') return undefined;
+      if (mode === 'drive') return current.vehicles?.shadowSubject;
+      if (mode === 'fly') return current.aircraft?.shadowSubject;
+      if (mode === 'walk' && walker.ready)
+        return current.aircraft?.subjectNear(walkerEye(), WALK_REFLECTION_REACH);
+      return undefined;
+    };
 
     /** `setMode(..., { board })`: step out of anything, then take an owned vehicle's seat. */
     const boardOwned = (
@@ -6435,6 +6466,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       sceneryLight(current, pose, tick / clip.tickRate);
       if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose));
       renderer.setShadowSubject(undefined);
+      renderer.setReflectionSubject(undefined);
       viewer.setCamera(
         pose.rotation !== undefined
           ? { position: pose.position, rotation: pose.rotation }
@@ -6881,6 +6913,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose));
       if ((mode !== 'drive' && mode !== 'fly') || current === undefined || pending !== undefined)
         renderer.setShadowSubject(undefined);
+      renderer.setReflectionSubject(reflectionSubject());
       // The renderer takes a look-at target before a rotation, so a rotated pose sends only that.
       viewer.setCamera(
         pose.rotation !== undefined

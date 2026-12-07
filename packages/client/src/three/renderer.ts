@@ -30,6 +30,12 @@ import { type GroupDrawListInfo, GroupDrawLists } from './group-draw-lists';
 import { injectLampField, LampField } from './lamp-field';
 import { centroidLogDepth } from './log-depth';
 import {
+  ReflectionProbe,
+  type ReflectionProbeDriver,
+  type ReflectionProbeInfo,
+  type ReflectionSubject,
+} from './reflection-probe';
+import {
   boxOutsideView,
   RENDER_BOUNDS,
   RENDER_BOUNDS_STALE,
@@ -46,6 +52,7 @@ import {
   shadowHoldMs,
 } from './shadow-focus';
 import {
+  createWebGlReflectionProbeDriver,
   createWebGlSkyReflectionFilter,
   reflectionStateFromLights,
   type SkyReflectionFilter,
@@ -82,6 +89,8 @@ interface InitializedRenderer {
   backend: RendererBackend;
   optimizer?: WebGpuSceneOptimizer;
   reflectionFilter?: SkyReflectionFilter;
+  /** Makes the reflection probe's backend half when a subject first needs it (WebGPU). */
+  reflectionProbe?: () => ReflectionProbeDriver;
   clouds?: CloudBackend;
   /** The WebGPU adapter is a fallback (software) adapter; see Renderer.softwareRasterizer. */
   softwareAdapter?: boolean;
@@ -478,6 +487,8 @@ export class Renderer {
   private readonly optimizer: WebGpuSceneOptimizer | undefined;
   private activeSky: SkyVisual | undefined;
   private readonly reflections: SkyReflections | undefined;
+  /** Reflections of one subject's surroundings (see setReflectionSubject); with `reflections`. */
+  private readonly reflectionProbe: ReflectionProbe | undefined;
   private occlusionOptions: AmbientOcclusionOptions | undefined;
   private occlusion: { camera: THREE.Camera; pass: WebGpuAmbientOcclusion } | undefined;
   private occlusionLoad: Promise<void> | undefined;
@@ -601,6 +612,35 @@ export class Renderer {
   /** The subject's shadow map as last drawn, or `undefined` while nothing casts from it. */
   get subjectShadowInfo(): SubjectShadowInfo | undefined {
     return this.subjectShadow?.info;
+  }
+
+  /**
+   * Reflect one subject's real surroundings on its metal, glass and glossy paint (clearcoat): a
+   * small cube map drawn around its middle after a visible frame, one face every fourth frame,
+   * and prefiltered as the sky map is. Everything else keeps reflecting the sky map. A still
+   * subject's map is drawn again every two seconds, a moving one's a quarter second after the
+   * last; it takes in what stands within 350 m, the sky map beyond. A face costs about what the
+   * frame's walk of the ground around the subject does. Measure the subject once with
+   * `measureShadowSubject` (the same measure as `setShadowSubject`), and call when it changes, or
+   * every frame; `undefined` hands its materials back the sky map.
+   *
+   * Returns whether the subject reflects its surroundings: false without `reflections`, or
+   * while a host's own environment map has replaced the sky map.
+   */
+  setReflectionSubject(subject: ReflectionSubject | undefined): boolean {
+    if (subject !== undefined && (!(subject.radius > 0) || !Number.isFinite(subject.radius)))
+      throw new RangeError('Reflection subject radius must be a positive number of meters');
+    this.reflectionProbe?.setSubject(subject);
+    return (
+      subject !== undefined &&
+      this.reflectionProbe !== undefined &&
+      this.reflections?.active === true
+    );
+  }
+
+  /** The reflection probe's counts, or `undefined` while it has no subject. */
+  get reflectionSubjectInfo(): ReflectionProbeInfo | undefined {
+    return this.reflectionProbe?.active === true ? { ...this.reflectionProbe.info } : undefined;
   }
 
   /**
@@ -1007,11 +1047,13 @@ export class Renderer {
           },
           ...(optimizer ? { optimizer } : {}),
           ...(opts.reflections === true
-            ? {
-                reflectionFilter: (
-                  await import('./webgpu-sky-reflections')
-                ).createWebGpuSkyReflectionFilter(three),
-              }
+            ? await (async () => {
+                const reflections = await import('./webgpu-sky-reflections');
+                return {
+                  reflectionFilter: reflections.createWebGpuSkyReflectionFilter(three),
+                  reflectionProbe: () => reflections.createWebGpuReflectionProbeDriver(three),
+                };
+              })()
             : {}),
         });
       } catch (error) {
@@ -1128,6 +1170,27 @@ export class Renderer {
               createWebGlSkyReflectionFilter(this.three as THREE.WebGLRenderer),
           )
         : undefined;
+    const skyMap = this.reflections;
+    this.reflectionProbe =
+      skyMap === undefined
+        ? undefined
+        : new ReflectionProbe(
+            this.three as unknown as ConstructorParameters<typeof ReflectionProbe>[0],
+            this.scene,
+            initialized?.reflectionProbe ??
+              (() => createWebGlReflectionProbeDriver(this.three as THREE.WebGLRenderer)),
+            {
+              background: () => (skyMap.active ? skyMap.texture : undefined),
+              shadowLights: () => {
+                const lights: THREE.Light[] = [];
+                findEnvironmentRig(this.scene)?.traverse((object) => {
+                  if (object instanceof THREE.Light && object.castShadow) lights.push(object);
+                });
+                return lights;
+              },
+              prune: (center, range) => this.pruneForReflections(center, range),
+            },
+          );
     this.worldRoot = new THREE.Group();
     this.worldRoot.name = 'molen:world-root';
     // Recomposing the root every frame marks every descendant's world matrix dirty, so a large
@@ -2123,6 +2186,40 @@ export class Renderer {
       // A frame that threw part way: nothing later may draw into its target by mistake.
       if (offscreen) depthTarget?.cancel();
     }
+    // After the visible frame, its stats taken and every world matrix current: a face of the
+    // subject's surroundings, used from the frame after next.
+    this.reflectionProbe?.capture(performance.now() / 1000, this.camera);
+  }
+
+  /**
+   * For a reflection capture: hide the render groups wholly beyond `range` of `center` from its
+   * walk, and bring up to date the world matrices of those it keeps, which the frame's walk may
+   * have skipped (see cullOutOfView). Returns what shows them again.
+   */
+  private pruneForReflections(center: THREE.Vector3, range: number): () => void {
+    const hidden: THREE.Object3D[] = [];
+    for (const group of this.renderGroups) {
+      const parent = group.parent;
+      if (parent === null || !group.visible) continue;
+      const bounds = group.userData[RENDER_BOUNDS] as THREE.Box3 | undefined;
+      if (bounds === undefined || bounds.isEmpty()) continue;
+      if (group.userData[RENDER_BOUNDS_STALE] === true) continue;
+      if (!groupInScene(group, this.scene)) continue;
+      // The frame's walk has just brought every parent up to date.
+      cullBox.copy(bounds).applyMatrix4(parent.matrixWorld);
+      if (cullBox.distanceToPoint(center) <= range) {
+        if (group.matrixWorldNeedsUpdate || group.userData[RENDER_MATRICES_STALE] === true) {
+          group.userData[RENDER_MATRICES_STALE] = false;
+          group.updateMatrixWorld();
+        }
+        continue;
+      }
+      group.visible = false;
+      hidden.push(group);
+    }
+    return () => {
+      for (const group of hidden) group.visible = true;
+    };
   }
 
   /**
@@ -2527,6 +2624,7 @@ export class Renderer {
     this.renderGroups.clear();
     this.cloudTextures.dispose();
     this.lampField.dispose();
+    this.reflectionProbe?.dispose();
     this.reflections?.dispose();
     this.hideReflectedAmbient(undefined);
     findEnvironmentRig(this.scene)?.traverse((object) => {

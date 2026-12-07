@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest';
 import type { ArchStyleDoc } from '../../src/kernel/archstyle-types';
 import { generateWorldgenBatch } from '../../src/kernel/batch';
 import { type BuildingGenerateInput, generateBuilding } from '../../src/kernel/building';
-import { buildOpeningFrames } from '../../src/kernel/facade';
+import { buildFacade, buildOpeningFrames, type FacadeInput } from '../../src/kernel/facade';
 import { distancePointToRing, pointInRing, ringBounds } from '../../src/kernel/geometry2d';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
 import { WHITE_REF, WINDOW_GLASS } from '../../src/kernel/recipe';
 import { resolveStylePackDocuments } from '../../src/kernel/stylepack';
 import { FLAT_GROUND, type MeshBuffers, type Vec2 } from '../../src/kernel/types';
 import '../../src/kernel';
+import { STOOP_STONE } from '../../src/kernel/stoops';
 import { TEST_PACK_DOCS, TEST_PACK_ROOT, testStyle } from '../helpers/pack';
 import { SHAPES } from '../helpers/shapes';
 
@@ -686,5 +687,97 @@ describe('facade scale', () => {
     const none = structuredClone(doc);
     none.facade.windows.groundFloor = 'none';
     expect(build(none).facade?.storefronts).toBe(0);
+  });
+});
+
+describe('facades on falling ground', () => {
+  // A 12 x 8 m block whose front wall (edge 0, z = 0) faces -Z, its floor 2 m up.
+  const ring: Vec2[] = [
+    [0, 0],
+    [12, 0],
+    [12, 8],
+    [0, 8],
+  ];
+  const facade = (groundAt?: FacadeInput['groundAt']) => {
+    const out = new MeshBufferBuilder();
+    const stats = buildFacade(
+      {
+        rings: [ring],
+        base: 2,
+        topAt: () => 8,
+        floorHeight: 3,
+        groundFloorHeight: 3.5,
+        bayWidth: 3,
+        cornerMargin: 0.5,
+        salt: 7,
+        relief: true,
+        windows: {
+          style: 'punched',
+          width: 1.2,
+          height: 1.3,
+          sill: 0.9,
+          probabilityPerBay: 1,
+          groundFloor: 'same',
+        },
+        window: { slot: 'window', ref: 'palette:#ffffff', color: [0.3, 0.4, 0.5] },
+        trim: { slot: 'trim', ref: 'palette:#ffffff', color: [0.9, 0.9, 0.9] },
+        details: { entrance: { width: 1.1, height: 2.1, style: 'single' } },
+        ...(groundAt ? { groundAt } : {}),
+      },
+      out,
+    );
+    const buffers = out.finalize();
+    const vertices = (slot: string, stone?: boolean): number[][] => {
+      const seen = new Set<number>();
+      for (const group of buffers.groups)
+        if (group.slot === slot)
+          for (let i = group.start; i < group.start + group.count; i++)
+            seen.add(buffers.indices[i] as number);
+      return [...seen]
+        .filter(
+          (i) =>
+            stone === undefined ||
+            (buffers.colors[i * 3] === Math.round(STOOP_STONE[0] * 255)) === stone,
+        )
+        .map((i) => [...buffers.positions.subarray(i * 3, i * 3 + 3)]);
+    };
+    // The door leaf: the trim panel set 6.5 cm proud of the front wall, its foot at the threshold.
+    const leaf = vertices('trim').filter(
+      ([, y, z]) =>
+        Math.abs((z as number) + 0.065) < 1e-5 && Math.abs((y as number) - 2.035) < 1e-4,
+    );
+    return { stats, vertices, leaf: leaf.map(([x]) => x as number) };
+  };
+
+  it('opens the storey the slope exposes and steps down from the door, nothing behind the steps', () => {
+    const level = facade();
+    const falling = facade((_, z) => 0.25 * z);
+    // The steps are cast stone on the trim's material, adding no material group.
+    expect(level.vertices('trim', true)).toEqual([]);
+    expect(falling.vertices('foundation')).toEqual([]);
+    const steps = falling.vertices('trim', true);
+    expect(steps.length).toBeGreaterThan(0);
+    expect(falling.stats.windows).toBeGreaterThan(level.stats.windows);
+    // The steps stand outside the wall, from the threshold down below the ground.
+    expect(Math.max(...steps.map(([, y]) => y as number))).toBeCloseTo(2.035, 4);
+    for (const [, , z] of steps) expect(z as number).toBeLessThanOrEqual(1e-5);
+    const [x0, x1] = [
+      Math.min(...steps.map(([x]) => x as number)),
+      Math.max(...steps.map(([x]) => x as number)),
+    ];
+    const lower = falling
+      .vertices('window')
+      .filter(([, y, z]) => (y as number) < 2 && Math.abs(z as number) < 0.1);
+    expect(lower.length).toBeGreaterThan(0);
+    for (const [x, y] of lower) {
+      expect((x as number) < x0 - 0.2 || (x as number) > x1 + 0.2).toBe(true);
+      expect(y as number).toBeGreaterThan(0.2);
+    }
+  });
+
+  it('moves the door along its wall to where the ground climbs to meet it', () => {
+    expect(Math.min(...facade().leaf)).toBeCloseTo(5.45, 4);
+    const climbing = facade((x, z) => (z < 0 ? 0.3 * x - 1.6 : 2));
+    expect(Math.min(...climbing.leaf)).toBeGreaterThan(9);
   });
 });

@@ -38,6 +38,8 @@ const viewerState = vi.hoisted(() => ({
   fov: 60,
   /** The latest lens shift the view set, CSS pixels right and down. */
   lensShift: [0, 0] as [number, number],
+  /** Every reflection subject the view handed the renderer, frame by frame. */
+  reflectionSubjects: [] as unknown[],
 }));
 
 vi.mock('@bendyline/molen-client', async (importOriginal) => {
@@ -91,6 +93,10 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
           viewerState.shadowRadius = focus?.radius;
         },
         setShadowSubject: () => false,
+        setReflectionSubject: (subject: unknown) => {
+          viewerState.reflectionSubjects.push(subject);
+          return false;
+        },
       };
       renderer.scene.add(renderer.worldRoot);
       viewerState.scene = new WeakRef(renderer.scene);
@@ -147,6 +153,7 @@ beforeEach(() => {
   clock = 0;
   viewerState.disposed = 0;
   viewerState.frames = 0;
+  viewerState.reflectionSubjects = [];
   vi.stubGlobal('window', Object.assign(new EventTarget(), { devicePixelRatio: 1 }));
   vi.stubGlobal(
     'document',
@@ -990,13 +997,14 @@ describe('mountEarthView', () => {
       expect(halfTan()).toBeLessThan(Math.tan(Math.PI / 6) / 2.1);
       await pressView(view);
       expect(flight(view).view).toBe('cockpit');
-      // Each view keeps a zoom of its own: the cockpit starts at 1x, and − widens it.
-      expect(viewerState.fov).toBe(60);
+      // Each view keeps a zoom of its own: the cockpit starts wide at 0.6x, and − widens it.
+      expect(halfTan()).toBeCloseTo(Math.tan(Math.PI / 6) / 0.6, 6);
+      const cockpit = viewerState.fov;
       view.input.map.setVirtual('test', 'nav-zoom-out', 1);
       await pump(10);
       view.input.map.setVirtual('test', 'nav-zoom-out', 0);
       await pump(1);
-      expect(viewerState.fov).toBeGreaterThan(60);
+      expect(viewerState.fov).toBeGreaterThan(cockpit);
       await pressView(view);
       expect(flight(view).view).toBe('chase');
       expect(viewerState.fov).toBe(60);

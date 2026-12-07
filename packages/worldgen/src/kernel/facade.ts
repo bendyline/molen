@@ -11,6 +11,17 @@ import { distancePointToSegment } from './geometry2d';
 import type { BuildingOpening } from './interior-types';
 import type { MeshBufferBuilder } from './mesh-buffers';
 import { hashCoord, unit01 } from './seed';
+import {
+  buildStoopBlocks,
+  doorSpot,
+  type GroundAt,
+  planStoop,
+  STOOP_STONE,
+  type Stoop,
+  type StoopWall,
+  stoopCovers,
+  stoopReach,
+} from './stoops';
 import type { Vec2, Vec3 } from './types';
 import type { WallSurface } from './walls';
 
@@ -94,6 +105,15 @@ export interface FacadeInput {
    * batch. A street of houses with windows and no way in reads as a row of sheds.
    */
   plainEntrance?: boolean;
+  /**
+   * Ground height beside the walls. With it, a wall whose ground falls away below `base` shows
+   * the storeys the slope exposes, windows reaching down toward the pavement; the fallback
+   * entrance moves along its wall toward where the ground meets it, with steps down to it.
+   */
+  groundAt?: GroundAt;
+  /** Steps already against the walls (an interior's): nothing opens behind them, and a porch
+   * over one stands on its landing. */
+  stoops?: readonly Stoop[];
 }
 
 export interface FacadeStats {
@@ -536,11 +556,262 @@ function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stat
   }
 }
 
+/** A facade edge as the frame its doors and steps are measured in. */
+function stoopWall(edge: Edge, margin: number): StoopWall {
+  return {
+    edge: edge.key,
+    a: edge.a,
+    along: edge.dir,
+    out: [edge.normal[0], edge.normal[2]],
+    length: edge.length,
+    margin,
+  };
+}
+
+/** Cast stone on the trim's material, as a porch's step: no material group of its own. */
+function stoneOf(input: FacadeInput): WallSurface {
+  return { ...input.trim, color: STOOP_STONE };
+}
+
+/**
+ * A door leaf on the wall between `start` and `end`, from `bottom` up `height`: a painted panel
+ * with a glass light (a pair for `double`), or a ribbed shutter (`service`). A `plain` door is
+ * the panel and its light alone.
+ */
+function drawEntrance(
+  edge: Edge,
+  input: FacadeInput,
+  start: number,
+  end: number,
+  bottom: number,
+  height: number,
+  style: 'single' | 'double' | 'service',
+  plain: boolean,
+  out: MeshBufferBuilder,
+): void {
+  const top = bottom + height,
+    width = end - start;
+  const panel: WallSurface = {
+    ...input.trim,
+    color: input.paint
+      ? [input.paint[0], input.paint[1], input.paint[2]]
+      : [input.trim.color[0] * 0.42, input.trim.color[1] * 0.42, input.trim.color[2] * 0.42],
+  };
+  wallQuad(edge, 0.065, start, end, bottom, top, UNIT_UV, panel, out);
+  if (!plain)
+    windowFrame(edge, start, end, bottom, top, input.trim, out, input.relief === true, true);
+  if (style === 'service') {
+    // Broad shutter panels read as a working loading entrance, with bounded horizontal ribs.
+    for (let i = 1; i < (plain ? 0 : 7); i++) {
+      const y = bottom + (height * i) / 7;
+      wallQuad(edge, 0.075, start + 0.04, end - 0.04, y, y + 0.025, UNIT_UV, input.trim, out);
+    }
+    return;
+  }
+  const panes = style === 'double' ? 2 : 1;
+  for (let pane = 0; pane < panes; pane++) {
+    const centre = start + ((pane + 0.5) * width) / panes;
+    const half = (width / panes) * 0.3;
+    wallQuad(
+      edge,
+      0.075,
+      centre - half,
+      centre + half,
+      bottom + height * 0.46,
+      top - 0.22,
+      UNIT_UV,
+      input.window,
+      out,
+    );
+    if (plain) continue;
+    wallQuad(
+      edge,
+      0.09,
+      centre + half - 0.03,
+      centre + half + 0.02,
+      bottom + 0.9,
+      bottom + 1.08,
+      UNIT_UV,
+      input.trim,
+      out,
+    );
+  }
+  if (panes === 2 && !plain)
+    wallQuad(
+      edge,
+      0.08,
+      (start + end) / 2 - 0.035,
+      (start + end) / 2 + 0.035,
+      bottom,
+      top,
+      UNIT_UV,
+      input.trim,
+      out,
+    );
+}
+
+/** Storeys a falling site exposes below the base, at most. */
+const MAX_LOWER_STOREYS = 3;
+/** A window below the base keeps this far above the highest ground under it. */
+const LOWER_CLEARANCE = 0.3;
+/** The shortest window, and storefront, worth opening in an exposed storey. */
+const MIN_LOWER_WINDOW = 0.6;
+const MIN_LOWER_STOREFRONT = 1;
+const LOWER_DOOR_HEIGHT = 2.15;
+
+/**
+ * Where the ground falls away below the base along a wall, the blank band under the ground floor
+ * becomes the storeys the slope exposes: windows on the floors' own bay grid, each set above the
+ * highest ground under its bay, and a storefront that steps down the street with the pavement,
+ * with a door in the bay that meets the pavement level. Nothing opens behind steps, where the
+ * band is too shallow, or on a raised part. A budget facade (window strips) spends nothing on a
+ * slope: its walls reach down to the ground bare, as they always have.
+ */
+function buildLowerStoreys(
+  edge: Edge,
+  input: FacadeInput,
+  out: MeshBufferBuilder,
+  stats: FacadeStats,
+): void {
+  const windows = input.windows,
+    groundAt = input.groundAt;
+  if (windows === undefined || groundAt === undefined || input.raised === true) return;
+  if (input.windowStrips === true) return;
+  const storefront = windows.groundFloor === 'storefront';
+  if (!storefront && (windows.style === 'none' || windows.groundFloor === 'none')) return;
+  const bayWidth = input.bayWidth;
+  const bays = Math.floor((edge.length - 2 * input.cornerMargin) / bayWidth);
+  if (bays <= 0) return;
+  const start = (edge.length - bays * bayWidth) / 2;
+  // Ground just outside the wall at each bay's ends and middle; the highest of them sets a bay.
+  const samples: number[] = [];
+  for (let k = 0; k <= 2 * bays; k++) {
+    const s = start + (k * bayWidth) / 2;
+    samples.push(
+      groundAt(
+        edge.a[0] + edge.dir[0] * s + edge.normal[0] * 0.3,
+        edge.a[1] + edge.dir[1] * s + edge.normal[2] * 0.3,
+      ),
+    );
+  }
+  const high = (bay: number): number =>
+    Math.max(
+      samples[2 * bay] as number,
+      samples[2 * bay + 1] as number,
+      samples[2 * bay + 2] as number,
+    );
+  const low = (bay: number): number =>
+    Math.min(
+      samples[2 * bay] as number,
+      samples[2 * bay + 1] as number,
+      samples[2 * bay + 2] as number,
+    );
+  let lowestHigh = Number.POSITIVE_INFINITY;
+  for (let bay = 0; bay < bays; bay++) lowestHigh = Math.min(lowestHigh, high(bay));
+  const height = storefront ? input.groundFloorHeight : input.floorHeight;
+  const grid = windows.style === 'grid',
+    ribbon = windows.style === 'ribbon';
+  const width = grid || ribbon ? bayWidth - 0.3 : Math.min(windows.width, bayWidth - 0.4);
+  const sill = storefront ? 0.25 : grid ? 0.3 : windows.sill;
+  const tall = storefront
+    ? height - 0.6
+    : grid
+      ? height - 0.55
+      : Math.min(windows.height, height - windows.sill - 0.25);
+  const shortest = storefront ? MIN_LOWER_STOREFRONT : MIN_LOWER_WINDOW;
+  if (width < 0.4 || tall < shortest) return;
+  const panes = storefront
+    ? Math.max(1, Math.round(bayWidth / Math.min(bayWidth, windows.width)))
+    : 1;
+  const glaze = (s0: number, s1: number, y0: number, y1: number, count: number): void => {
+    wallQuad(
+      edge,
+      WINDOW_PROUD,
+      s0,
+      s1,
+      y0,
+      y1,
+      [
+        [0, 0],
+        [count, 0],
+        [count, 1],
+        [0, 1],
+      ],
+      input.window,
+      out,
+    );
+    glazingFrame(edge, input, out, s0, s1, y0, y1, count);
+  };
+  for (let level = 1; level <= MAX_LOWER_STOREYS; level++) {
+    const top = input.base - (level - 1) * height,
+      floor = top - height;
+    // Deeper storeys are only more buried: stop at the first with no room for a window.
+    if (
+      Math.min(floor + sill + tall, top - 0.25) -
+        Math.max(floor + sill, lowestHigh + LOWER_CLEARANCE) <
+      shortest
+    )
+      break;
+    // A shop below the street's high end has its door where its floor meets the pavement.
+    let door: number | undefined;
+    if (storefront && input.relief === true) {
+      let best = Number.POSITIVE_INFINITY;
+      for (let bay = 0; bay < bays; bay++) {
+        const s0 = start + bay * bayWidth;
+        if (high(bay) > floor + 0.35 || low(bay) < floor - 0.1) continue;
+        if (stoopCovers(input.stoops, edge.key, s0, s0 + bayWidth)) continue;
+        const off = Math.abs(high(bay) - floor);
+        if (off < best) {
+          best = off;
+          door = bay;
+        }
+      }
+    }
+    for (const bay of gridMembers(bays, input.maxWindowColumns)) {
+      const s0 = start + bay * bayWidth,
+        centre = s0 + bayWidth / 2;
+      const w0 = storefront ? s0 + 0.06 : centre - width / 2,
+        w1 = storefront ? s0 + bayWidth - 0.06 : centre + width / 2;
+      const shown =
+        storefront ||
+        ribbon ||
+        unit01(hashCoord(edge.key, -level * 1024 + bay, input.salt), 0) < windows.probabilityPerBay;
+      const y0 = Math.max(floor + sill, high(bay) + LOWER_CLEARANCE),
+        y1 = Math.min(floor + sill + tall, top - 0.25);
+      if (!shown || y1 - y0 < shortest || stoopCovers(input.stoops, edge.key, w0, w1)) continue;
+      if (bay === door) {
+        const doorWidth = Math.min(1.05, bayWidth - 0.6),
+          bottom = Math.max(floor, high(bay)) + 0.035;
+        if (bottom + LOWER_DOOR_HEIGHT <= top - 0.3) {
+          drawEntrance(
+            edge,
+            input,
+            centre - doorWidth / 2,
+            centre + doorWidth / 2,
+            bottom,
+            LOWER_DOOR_HEIGHT,
+            'single',
+            false,
+            out,
+          );
+          // A transom of glass over the door, as the shopfront either side of it.
+          const t0 = bottom + LOWER_DOOR_HEIGHT + 0.15;
+          if (top - 0.35 - t0 >= 0.3) glaze(w0, w1, t0, top - 0.35, panes);
+          continue;
+        }
+      }
+      glaze(w0, w1, y0, y1, panes);
+      stats.windows++;
+    }
+  }
+}
+
 /** Emit windows and bands for every edge of the rings; returns what was placed. */
 export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeStats {
   const stats: FacadeStats = { windows: 0, storefronts: 0, bands: 0 };
   let entrance = input.details?.entrance;
   let entranceEdge: Edge | undefined;
+  let entranceStoop: Stoop | undefined;
   // Interior generation owns actual traversable openings. This fallback is facade appearance,
   // and must never paste an opaque panel across a door the walker can enter.
   if (
@@ -577,24 +848,36 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
           ...entrance,
           width: Math.min(entrance.width, entranceEdge.length - 2 * input.cornerMargin),
         };
-      const center = input.entranceAt
+      const target = input.entranceAt
+        ? (input.entranceAt[0] - entranceEdge.a[0]) * entranceEdge.dir[0] +
+          (input.entranceAt[1] - entranceEdge.a[1]) * entranceEdge.dir[1]
+        : entranceEdge.length / 2;
+      let center = input.entranceAt
         ? Math.max(
             entrance.width / 2 + input.cornerMargin,
-            Math.min(
-              entranceEdge.length - entrance.width / 2 - input.cornerMargin,
-              (input.entranceAt[0] - entranceEdge.a[0]) * entranceEdge.dir[0] +
-                (input.entranceAt[1] - entranceEdge.a[1]) * entranceEdge.dir[1],
-            ),
+            Math.min(entranceEdge.length - entrance.width / 2 - input.cornerMargin, target),
           )
-        : entranceEdge.length / 2;
-      input = {
-        ...input,
-        entranceReservation: {
-          edge: entranceEdge.key,
-          start: center - entrance.width / 2,
-          end: center + entrance.width / 2,
-        },
-      };
+        : target;
+      const wall = stoopWall(entranceEdge, input.cornerMargin);
+      // On a slope the door moves along its wall toward where the ground meets it, unless a path
+      // leads to it.
+      if (input.groundAt !== undefined)
+        center = doorSpot(
+          wall,
+          entrance.width,
+          target,
+          input.base,
+          input.groundAt,
+          input.entranceAt ? 20 : 0.5,
+        ).center;
+      const start = center - entrance.width / 2,
+        end = center + entrance.width / 2;
+      input = { ...input, entranceReservation: { edge: entranceEdge.key, start, end } };
+      if (input.groundAt !== undefined && input.plainEntrance !== true) {
+        entranceStoop = planStoop(wall, start, end, input.base + 0.035, input.groundAt);
+        if (entranceStoop !== undefined)
+          input = { ...input, stoops: [...(input.stoops ?? []), entranceStoop] };
+      }
     }
   }
   // One seeded draw per building decides whether its entrance has the style's porch.
@@ -614,19 +897,26 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
         opening.bottom < input.base + 0.5,
     );
     const ring = input.rings[0] ?? [];
-    if (door?.start !== undefined && door.end !== undefined && door.edge < ring.length)
+    if (door?.start !== undefined && door.end !== undefined && door.edge < ring.length) {
+      const { start, end } = door;
+      const stoop = input.stoops?.find(
+        (s) => s.edge === door.edge && s.start <= start && s.end >= end,
+      );
       buildPorch(
         edgeOf(ring, door.edge, 0, input),
         input,
         porch,
-        door.start,
-        door.end,
+        start,
+        end,
         input.base,
         door.top,
         out,
+        stoop === undefined ? undefined : stoopReach(stoop),
       );
+    }
   }
   const detailBudget = { remaining: 3600 };
+  const lower: Edge[] = [];
   let remainingEdges = input.rings.reduce((count, ring) => count + ring.length, 0);
   input.rings.forEach((ring, ringIndex) => {
     for (let index = 0; index < ring.length; index++) {
@@ -637,6 +927,7 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
       if (edge.length < 0.5 || edge.top - input.base < 1.2) continue;
       const layout: FacadeDetailWindow[] = [];
       buildWindows(edge, input, out, stats, layout);
+      if (input.groundAt !== undefined) lower.push(edge);
       buildBands(edge, input, out, stats);
       if (input.details) {
         // Share ornament across the whole perimeter, independent of which edge appears first.
@@ -648,6 +939,11 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
       }
     }
   });
+  // Only a facade that already glazes its floors opens the storeys below them: a building whose
+  // openings are all an interior's real ones has no window material to spend, and a batch counts
+  // every material group.
+  if (input.groundAt !== undefined && stats.windows + stats.storefronts > 0)
+    for (const edge of lower) buildLowerStoreys(edge, input, out, stats);
   if (
     entrance !== undefined &&
     entranceEdge !== undefined &&
@@ -657,66 +953,21 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
       { start, end } = input.entranceReservation;
     const bottom = input.base + 0.035,
       top = bottom + entrance.height;
-    const panel: WallSurface = {
-      ...input.trim,
-      color: input.paint
-        ? [input.paint[0], input.paint[1], input.paint[2]]
-        : [input.trim.color[0] * 0.42, input.trim.color[1] * 0.42, input.trim.color[2] * 0.42],
-    };
     const plain = input.plainEntrance === true;
+    if (entranceStoop !== undefined) buildStoopBlocks(entranceStoop, stoneOf(input), out);
     if (!plain && porch !== undefined)
-      buildPorch(edge, input, porch, start, end, input.base, top, out);
-    wallQuad(edge, 0.065, start, end, bottom, top, UNIT_UV, panel, out);
-    if (!plain)
-      windowFrame(edge, start, end, bottom, top, input.trim, out, input.relief === true, true);
-    if (entrance.style === 'service') {
-      // Broad shutter panels read as a working loading entrance, with bounded horizontal ribs.
-      for (let i = 1; i < (plain ? 0 : 7); i++) {
-        const y = bottom + (entrance.height * i) / 7;
-        wallQuad(edge, 0.075, start + 0.04, end - 0.04, y, y + 0.025, UNIT_UV, input.trim, out);
-      }
-    } else {
-      const panes = entrance.style === 'double' ? 2 : 1;
-      for (let pane = 0; pane < panes; pane++) {
-        const centre = start + ((pane + 0.5) * entrance.width) / panes;
-        const half = (entrance.width / panes) * 0.3;
-        wallQuad(
-          edge,
-          0.075,
-          centre - half,
-          centre + half,
-          bottom + entrance.height * 0.46,
-          top - 0.22,
-          UNIT_UV,
-          input.window,
-          out,
-        );
-        if (plain) continue;
-        wallQuad(
-          edge,
-          0.09,
-          centre + half - 0.03,
-          centre + half + 0.02,
-          bottom + 0.9,
-          bottom + 1.08,
-          UNIT_UV,
-          input.trim,
-          out,
-        );
-      }
-      if (panes === 2 && !plain)
-        wallQuad(
-          edge,
-          0.08,
-          (start + end) / 2 - 0.035,
-          (start + end) / 2 + 0.035,
-          bottom,
-          top,
-          UNIT_UV,
-          input.trim,
-          out,
-        );
-    }
+      buildPorch(
+        edge,
+        input,
+        porch,
+        start,
+        end,
+        input.base,
+        top,
+        out,
+        entranceStoop === undefined ? undefined : stoopReach(entranceStoop),
+      );
+    drawEntrance(edge, input, start, end, bottom, entrance.height, entrance.style, plain, out);
   }
   return stats;
 }

@@ -1,4 +1,5 @@
 import type { Bounds2 } from './geometry2d';
+import type { Stoop } from './stoops';
 import type { MeshBuffers, Vec2, Vec3 } from './types';
 
 export type InteriorAlgorithm =
@@ -228,8 +229,17 @@ export interface InteriorSite {
   openings: BuildingOpening[];
   entrance: Vec2;
   inward: Vec2;
-  /** Four ramp corners: threshold left/right, outside right/left. */
+  /**
+   * Four ramp corners (threshold left/right, outside right/left) where the ground outside the
+   * door stands above its threshold, and a car park's driveway apron; otherwise empty.
+   */
   access: Vec3[];
+  /**
+   * Steps from the door down to the ground where the threshold stands above it, as on the
+   * downhill side of a building on a slope. The exterior draws them; the interior's collision
+   * carries a smooth slope over them.
+   */
+  stoop?: Stoop;
   /** Car park drive layout; its presence selects the multi-storey generator. */
   parking?: ParkingLayout;
   /** Extra opaque quads standing in until the interior loads, such as a roof ramp opening. */

@@ -55,7 +55,8 @@ See `aircraft/f-14d.mjs` for a complete example (VF-103 and VF-84 Jolly Rogers, 
 
 - **Slots** bind paint to model materials, optionally restricted to a named node subtree. Every
   slot a variant paints must exist; slots a variant leaves out keep the authored color.
-- **Paint**: `{ color, roughness?, metalness?, camouflage?, zones? }`.
+- **Paint**: `{ color, roughness?, metalness?, clearcoat?, clearcoatRoughness?, camouflage?, zones? }`.
+  `clearcoat` (0–1) lays a clear gloss over enamel or car paint; leave it off matt paint.
   - `camouflage: { colors: [2–4], scale, seed, style: 'blotch' | 'splinter' | 'digital' }`
     projects a model-space pattern (equal area per color).
   - `zones: [{ color, planes }]` paints over part of a slot where every plane holds, cut

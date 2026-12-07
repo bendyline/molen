@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { ReflectionProbeDriver } from './reflection-probe';
 
 type RGB = readonly [number, number, number];
 
@@ -215,6 +216,35 @@ export function createWebGlSkyReflectionFilter(renderer: THREE.WebGLRenderer): S
     update(texture) {
       generator ??= new THREE.PMREMGenerator(renderer);
       target = generator.fromEquirectangular(texture, target);
+      return target.texture;
+    },
+    dispose() {
+      target?.dispose();
+      generator?.dispose();
+      target = undefined;
+      generator = undefined;
+    },
+  };
+}
+
+/** The reflection probe's half on WebGL: a half-float cube and its own PMREM filter. */
+export function createWebGlReflectionProbeDriver(
+  renderer: THREE.WebGLRenderer,
+): ReflectionProbeDriver {
+  let generator: THREE.PMREMGenerator | undefined;
+  let target: THREE.WebGLRenderTarget | undefined;
+  return {
+    cubeTarget(size) {
+      return new THREE.WebGLCubeRenderTarget(size, {
+        type: THREE.HalfFloatType,
+        generateMipmaps: false,
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+      });
+    },
+    filter(cube) {
+      generator ??= new THREE.PMREMGenerator(renderer);
+      target = generator.fromCubemap(cube as THREE.CubeTexture, target);
       return target.texture;
     },
     dispose() {

@@ -368,6 +368,14 @@ building inside a taller one with ground of its own (a kiosk under a canopy, a s
 left as mapped, since cutting it out would open a pit in the roof. Raised buildings (a minimum
 height above zero) and invented ones are never nested.
 
+Parts that overlap one another are reconciled too. A stepped or lobed tower is often mapped as
+parts that all start at the ground, each tier drawn whole inside the one below, so wherever two are
+flush their walls and window grids would stand in one plane. A part, or a mapped outline that did
+not take the part as its own, whose heights lie within an overlapping part's (it starts no lower and
+ends no higher) leaves the ground they share to that part and is generated as what remains outside
+it. Of two parts spanning the same heights, the same one keeps the shared ground in every tile.
+Parts and outlines without a mapped height are left as mapped.
+
 Stock Protomaps buildings should be extracted through zoom 15. At zoom 14 and below the
 basemap merges footprints and rounds heights; zoom 15 retains individual features and the
 available unrounded heights. The adapter consumes height, minimum height, and building parts.

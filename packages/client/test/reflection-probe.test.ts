@@ -1,0 +1,225 @@
+import * as THREE from 'three';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  ReflectionProbe,
+  type ReflectionProbeRenderer,
+  reflectsSurroundings,
+} from '../src/three/reflection-probe';
+
+/** A renderer double that records each face it is asked to draw and the scene's state then. */
+function fakeRenderer() {
+  const draws: {
+    face: number;
+    target: THREE.RenderTarget | null;
+    background: unknown;
+    subjectVisible: boolean;
+    autoUpdate: boolean;
+    mapAutoUpdate: boolean | undefined;
+    lightAutoUpdate: boolean;
+    pruned: boolean;
+    camera: THREE.Camera;
+  }[] = [];
+  let target: THREE.RenderTarget | null = null;
+  let face = 0;
+  const state = {
+    subject: undefined as THREE.Object3D | undefined,
+    light: undefined as THREE.DirectionalLight | undefined,
+    pruned: false,
+  };
+  const renderer: ReflectionProbeRenderer & { draws: typeof draws } = {
+    draws,
+    coordinateSystem: THREE.WebGLCoordinateSystem,
+    shadowMap: { autoUpdate: true, needsUpdate: false },
+    getRenderTarget: () => target,
+    getActiveCubeFace: () => face,
+    getActiveMipmapLevel: () => 0,
+    setRenderTarget(next, nextFace = 0) {
+      target = next;
+      face = nextFace;
+    },
+    render(scene, camera) {
+      draws.push({
+        face,
+        target,
+        background: (scene as THREE.Scene).background,
+        subjectVisible: state.subject?.visible ?? true,
+        autoUpdate: (scene as THREE.Scene).matrixWorldAutoUpdate,
+        mapAutoUpdate: renderer.shadowMap.autoUpdate,
+        lightAutoUpdate: state.light?.shadow.autoUpdate ?? true,
+        pruned: state.pruned,
+        camera,
+      });
+    },
+  };
+  return { renderer, state };
+}
+
+function setup() {
+  const { renderer, state } = fakeRenderer();
+  const scene = new THREE.Scene();
+  const light = new THREE.DirectionalLight();
+  light.castShadow = true;
+  scene.add(light);
+  const subject = new THREE.Group();
+  subject.position.set(10, 0, -4);
+  scene.add(subject);
+  const metal = new THREE.MeshStandardMaterial({ metalness: 0.95, roughness: 0.15 });
+  const paint = new THREE.MeshStandardMaterial({ metalness: 0.1, roughness: 0.5 });
+  const lacquer = new THREE.MeshPhysicalMaterial({ metalness: 0.1, roughness: 0.5, clearcoat: 1 });
+  const glass = new THREE.MeshStandardMaterial({
+    transparent: true,
+    opacity: 0.12,
+    roughness: 0.1,
+  });
+  const authored = new THREE.MeshStandardMaterial({ metalness: 1 });
+  const ownMap = new THREE.Texture();
+  authored.envMap = ownMap;
+  for (const material of [metal, paint, lacquer, glass, authored])
+    subject.add(new THREE.Mesh(new THREE.BoxGeometry(), material));
+  scene.updateMatrixWorld(true);
+  state.subject = subject;
+  state.light = light;
+  const background = new THREE.Texture();
+  const cube = new THREE.RenderTarget(4, 4);
+  const filtered = new THREE.Texture();
+  const driver = { cubeTarget: vi.fn(() => cube), filter: vi.fn(() => filtered), dispose: vi.fn() };
+  const prune = vi.fn(() => {
+    state.pruned = true;
+    return () => {
+      state.pruned = false;
+    };
+  });
+  const probe = new ReflectionProbe(renderer, scene, () => driver, {
+    background: () => background,
+    shadowLights: () => [light],
+    prune,
+  });
+  const view = new THREE.PerspectiveCamera();
+  return {
+    renderer,
+    scene,
+    subject,
+    probe,
+    view,
+    driver,
+    prune,
+    background,
+    cube,
+    filtered,
+    light,
+    materials: { metal, paint, lacquer, glass, authored, ownMap },
+  };
+}
+
+describe('reflection probe', () => {
+  it('picks metal, lacquer and clear glass, not matt paint', () => {
+    expect(reflectsSurroundings(new THREE.MeshStandardMaterial({ metalness: 0.72 }))).toBe(true);
+    expect(reflectsSurroundings(new THREE.MeshStandardMaterial({ metalness: 0.12 }))).toBe(false);
+    expect(reflectsSurroundings(new THREE.MeshPhysicalMaterial({ clearcoat: 0.6 }))).toBe(true);
+    expect(
+      reflectsSurroundings(
+        new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.12, roughness: 0.12 }),
+      ),
+    ).toBe(true);
+    expect(reflectsSurroundings(new THREE.MeshBasicMaterial())).toBe(false);
+  });
+
+  it('draws one face every fourth frame around the subject, then hands the map over', () => {
+    const { renderer, probe, subject, view, driver, background, cube, filtered, scene, materials } =
+      setup();
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    expect(renderer.draws.map((draw) => draw.face)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(driver.filter).toHaveBeenCalledTimes(1);
+    expect(driver.filter).toHaveBeenCalledWith(cube.texture);
+    for (const draw of renderer.draws) {
+      expect(draw.target).toBe(cube);
+      expect(draw.background).toBe(background);
+      expect(draw.subjectVisible).toBe(false);
+      expect(draw.autoUpdate).toBe(false);
+      expect(draw.mapAutoUpdate).toBe(false);
+      expect(draw.lightAutoUpdate).toBe(false);
+      expect(draw.pruned).toBe(true);
+      // From the subject's middle, with the near plane past whoever sits in it.
+      expect(draw.camera.position.toArray()).toEqual([10, 1, -4]);
+      expect((draw.camera as THREE.PerspectiveCamera).near).toBe(1.5);
+    }
+    // All put back after each face.
+    expect(renderer.getRenderTarget()).toBeNull();
+    expect(scene.background).toBeNull();
+    expect(subject.visible).toBe(true);
+    expect(scene.matrixWorldAutoUpdate).toBe(true);
+    expect(renderer.shadowMap.autoUpdate).toBe(true);
+    expect(materials.metal.envMap).toBe(filtered);
+    expect(materials.lacquer.envMap).toBe(filtered);
+    expect(materials.glass.envMap).toBe(filtered);
+    expect(materials.paint.envMap).toBeNull();
+    expect(materials.authored.envMap).toBe(materials.ownMap);
+    expect(probe.info).toMatchObject({ refreshes: 1, faces: 6, materials: 3 });
+  });
+
+  it('draws again when the subject moves, and every two seconds when it stands', () => {
+    const { renderer, probe, subject, view } = setup();
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    expect(renderer.draws).toHaveLength(6);
+    // Still: nothing more until two seconds after the map was finished.
+    for (let frame = 21; frame < 120; frame++) probe.capture(frame / 60, view);
+    expect(renderer.draws).toHaveLength(6);
+    probe.capture(2.5, view);
+    expect(renderer.draws).toHaveLength(7);
+    for (let frame = 0; frame < 20; frame++) probe.capture(2.5 + (frame + 1) / 60, view);
+    expect(renderer.draws).toHaveLength(12);
+    // Moving: the next map a quarter second after the last, not two seconds.
+    const finished = 2.5 + 20 / 60;
+    subject.position.x += 1;
+    subject.updateMatrixWorld(true);
+    probe.capture(finished + 0.1, view);
+    expect(renderer.draws).toHaveLength(12);
+    probe.capture(finished + 0.3, view);
+    expect(renderer.draws).toHaveLength(13);
+  });
+
+  it('hands the materials back when the subject changes or goes', () => {
+    const { probe, subject, view, materials } = setup();
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    expect(materials.metal.envMap).not.toBeNull();
+    probe.setSubject(undefined);
+    expect(materials.metal.envMap).toBeNull();
+    expect(materials.glass.envMap).toBeNull();
+    expect(materials.authored.envMap).toBe(materials.ownMap);
+    expect(probe.info.materials).toBe(0);
+  });
+
+  it('lets go of a material its subject no longer has', () => {
+    const { probe, subject, view, materials } = setup();
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    const mesh = subject.children.find(
+      (child) => (child as THREE.Mesh).material === materials.metal,
+    ) as THREE.Mesh;
+    const replaced = new THREE.MeshStandardMaterial({ metalness: 0.9 });
+    mesh.material = replaced;
+    probe.capture(3, view);
+    for (let frame = 0; frame < 20; frame++) probe.capture(3 + (frame + 1) / 60, view);
+    expect(materials.metal.envMap).toBeNull();
+    expect(replaced.envMap).not.toBeNull();
+  });
+
+  it('waits while there is no sky map to stand behind the surroundings', () => {
+    const { renderer } = fakeRenderer();
+    const scene = new THREE.Scene();
+    const subject = new THREE.Group();
+    scene.add(subject);
+    const driver = vi.fn();
+    const probe = new ReflectionProbe(renderer, scene, driver as never, {
+      background: () => undefined,
+      shadowLights: () => [],
+    });
+    probe.setSubject({ object: subject, center: [0, 0, 0], radius: 2 });
+    probe.capture(0, new THREE.Camera());
+    expect(renderer.draws).toHaveLength(0);
+    expect(driver).not.toHaveBeenCalled();
+  });
+});

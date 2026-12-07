@@ -21,6 +21,8 @@ const UP = [0, cG, -sG],
 export function slots(existing) {
   return {
     ...existing,
+    // The radiator exit flap is natural metal like the scoop, and carries stripes with it.
+    'body-radiator-flap': { materials: ['natural-metal'], node: 'radiator-flap' },
     antiglare: { materials: ['olive-drab'], node: 'anti-glare-panel' },
     // Marking-only regions spanning several meshes: fin + rudder, wing + aileron + flap.
     'tail-skin': { materials: ['signal-red-paint'] },
@@ -117,25 +119,42 @@ export default function design({ kit: k, space, bounds }) {
     FWD,
   );
   // Wing insignia, star point forward: upper left and lower right (USAAF); roundels on all four.
-  const wingAt = (x, top) =>
-    space.anchor('wing-skin', {
-      center: [x, top ? 1.56 : 1.45, -0.55],
-      facing: top ? UP : UP.map((v) => -v),
+  // Measured on Commons photographs of Cripes A'Mighty 3rd from directly behind (span 1080 px):
+  // a 36 in circle centred 1.45 m in from the tip, at span station 4.2 m, its aft edge on the
+  // aileron hinge line, so it sits at 48% chord. The first placement had the centre on the hinge
+  // line itself, so the circle ran off the trailing edge. Centres and normals are the generator's
+  // own wing surface (wingPoint) at that point, posed.
+  const WING_STAR = { s: 4.2, upper: [1.69, -0.1775], lower: [1.4967, -0.1329] };
+  const WING_ART = [1.96, 1.05];
+  const wingAt = (x, top) => {
+    const side = Math.sign(x);
+    const [y, z] = top ? WING_STAR.upper : WING_STAR.lower;
+    return space.anchor('wing-skin', {
+      center: [x, y, z],
+      facing: top ? [-side * 0.0624, 0.9639, -0.2587] : [side * 0.1061, -0.977, 0.1852],
       up: FWD,
-      width: 1.8,
-      height: 1.0,
-      depth: 0.45,
+      width: WING_ART[0],
+      height: WING_ART[1],
+      depth: 0.3,
     });
-  anchors['wing-upper-left'] = wingAt(4.3, true);
-  anchors['wing-lower-right'] = wingAt(-4.3, false);
-  anchors['wing-upper-right'] = wingAt(-4.3, true);
-  anchors['wing-lower-left'] = wingAt(4.3, false);
+  };
+  const S = WING_STAR.s;
+  anchors['wing-upper-left'] = wingAt(S, true);
+  anchors['wing-lower-right'] = wingAt(-S, false);
+  anchors['wing-upper-right'] = wingAt(-S, true);
+  anchors['wing-lower-left'] = wingAt(S, false);
 
   // ---------------------------------------------------------------- paint helpers ----
-  const NMF = { color: '#c4cacf', metalness: 0.72, roughness: 0.3 },
-    LACQUER = { color: '#c2c7cb', metalness: 0.5, roughness: 0.42 },
-    PANEL = { color: '#a9b0b6', metalness: 0.66, roughness: 0.4 };
+  // Bare aluminium skin, bright and smooth enough to mirror the runway and hangars it stands by
+  // (Renderer.setReflectionSubject); the doped, lacquered wings and the control surfaces' panels
+  // are duller. The colored enamel carries a clear gloss over it; the olive anti-glare panel is
+  // matt, as it was meant to be.
+  const NMF = { color: '#cfd3d7', metalness: 0.95, roughness: 0.16 },
+    LACQUER = { color: '#c2c7cb', metalness: 0.6, roughness: 0.32 },
+    PANEL = { color: '#b0b6bb', metalness: 0.85, roughness: 0.26 };
   const paint = (color, extra = {}) => ({ color, metalness: 0.06, roughness: 0.6, ...extra });
+  const enamel = (color, extra = {}) =>
+    paint(color, { roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.12, ...extra });
   const RED = '#b81d18',
     YELLOW = '#e7b52a',
     BLACK = '#17191b',
@@ -146,6 +165,7 @@ export default function design({ kit: k, space, bounds }) {
     'body-fuselage_1',
     'body-carburettor-intake',
     'body-ventral-radiator',
+    'body-radiator-flap',
   ];
   const wingSlots = ['body-wing-1', 'body-wing--1'];
   const panelSlots = [
@@ -173,7 +193,7 @@ export default function design({ kit: k, space, bounds }) {
   const metal = ({
     tail = NMF,
     cowl = NMF,
-    spinner = paint(RED),
+    spinner = enamel(RED),
     bands = LACQUER,
     glare = OD,
   } = {}) => ({
@@ -239,7 +259,7 @@ export default function design({ kit: k, space, bounds }) {
     return c.graphic('US star-and-bar (1943)');
   };
   g['us-fuselage'] = starBar(1.3, 0.66, 0.28);
-  g['us-wing'] = starBar(1.8, 1.0, 0.4);
+  g['us-wing'] = starBar(1.96, 1.05, 0.4572);
   const code = (label, color, h = 0.46) => art.lettering(k, label, 0.8, 0.52, color, { height: h });
   const serial = (label, color) => art.lettering(k, label, 1.0, 0.26, color, { height: 0.17 });
 
@@ -331,7 +351,7 @@ export default function design({ kit: k, space, bounds }) {
     .roundel(new k.Canvas(1.3, 0.66), 0.65, 0.33, 0.3, typeD)
     .graphic('RAAF roundel');
   g['raaf-roundel-wing'] = k
-    .roundel(new k.Canvas(1.8, 1.0), 0.9, 0.5, 0.42, typeD)
+    .roundel(new k.Canvas(1.96, 1.05), 0.98, 0.525, 0.42, typeD)
     .graphic('RAAF roundel');
   g['raaf-serial'] = art.lettering(k, 'A68-809', 0.8, 0.52, BLACK, { height: 0.15 });
   g['raaf-flash'] = (() => {
@@ -345,7 +365,7 @@ export default function design({ kit: k, space, bounds }) {
     .swedenRoundel(new k.Canvas(1.3, 0.66), 0.65, 0.33, 0.3)
     .graphic('Swedish roundel');
   g['se-roundel-wing'] = k
-    .swedenRoundel(new k.Canvas(1.8, 1.0), 0.9, 0.5, 0.45)
+    .swedenRoundel(new k.Canvas(1.96, 1.05), 0.98, 0.525, 0.45)
     .graphic('Swedish roundel');
   g['se-16'] = art.lettering(k, '16', 0.8, 0.52, '#e9b92a', { height: 0.3 });
   g['se-a'] = art.lettering(k, 'A', 1.2, 0.7, '#1f3f8a', { height: 0.62 });
@@ -364,9 +384,9 @@ export default function design({ kit: k, space, bounds }) {
           references: [ref.tuskegee, ref.bunnie],
         },
         paints: metal({
-          tail: paint(RED, { roughness: 0.38, metalness: 0.12 }),
-          cowl: paint(RED, { roughness: 0.38, metalness: 0.12 }),
-          bands: paint(YELLOW, { roughness: 0.42 }),
+          tail: enamel(RED, { metalness: 0.12 }),
+          cowl: enamel(RED, { metalness: 0.12 }),
+          bands: enamel(YELLOW, { roughness: 0.42 }),
         }),
         markings: [
           { anchor: 'fus-insignia-1', graphic: 'us-fuselage' },
@@ -393,8 +413,8 @@ export default function design({ kit: k, space, bounds }) {
         },
         paints: (() => {
           const p = metal({
-            cowl: paint(YELLOW),
-            spinner: paint(RED, { roughness: 0.38 }),
+            cowl: enamel(YELLOW),
+            spinner: enamel(RED),
           });
           for (const s of fuselageSlots)
             p[s] = { ...NMF, zones: fuselageStripes(s, -1.156, [lowerHalf(s)]) };
@@ -430,10 +450,10 @@ export default function design({ kit: k, space, bounds }) {
         },
         paints: (() => {
           const p = metal({
-            cowl: paint(RED, { roughness: 0.38 }),
-            spinner: paint(RED, { roughness: 0.38 }),
+            cowl: enamel(RED),
+            spinner: enamel(RED),
           });
-          p['accent-rudder-surface'] = paint(RED, { roughness: 0.38 });
+          p['accent-rudder-surface'] = enamel(RED);
           for (const s of fuselageSlots)
             p[s] = { ...NMF, zones: fuselageStripes(s, -1.156, [lowerHalf(s)]) };
           for (const s of [...wingSlots, ...panelSlots, ...bandSlots])
@@ -466,7 +486,7 @@ export default function design({ kit: k, space, bounds }) {
           note: 'P-51D A68-809 of No. 77 Squadron RAAF, Japan 1950: natural metal with the red, white and blue roundel on the fuselage and wings, the fin flash and the serial A68-809 on the rear fuselage, olive anti-glare panel and dark spinner. Colors approximate.',
           references: [ref.raaf],
         },
-        paints: metal({ spinner: paint('#2a2c2e', { roughness: 0.5 }) }),
+        paints: metal({ spinner: enamel('#2a2c2e', { roughness: 0.5 }) }),
         markings: [
           { anchor: 'fus-insignia-1', graphic: 'raaf-roundel' },
           { anchor: 'fus-insignia--1', graphic: 'raaf-roundel' },
@@ -487,7 +507,7 @@ export default function design({ kit: k, space, bounds }) {
           note: 'J 26 (P-51D) 26020 of Upplands flygflottilj F 16 as preserved at the Swedish Air Force Museum: natural metal with the three-crown roundels on the fuselage and wings, the yellow wing number 16 on the fuselage and the large blue individual letter A on the fin, yellow spinner. Colors approximate.',
           references: [ref.j26],
         },
-        paints: metal({ spinner: paint('#e9b92a', { roughness: 0.4 }) }),
+        paints: metal({ spinner: enamel('#e9b92a', { roughness: 0.4 }) }),
         markings: [
           { anchor: 'fus-insignia-1', graphic: 'se-roundel' },
           { anchor: 'fus-insignia--1', graphic: 'se-roundel' },

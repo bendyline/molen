@@ -138,9 +138,16 @@ schemes) or `digital` (square pixel blocks). Each color covers an equal share of
 renderer chooses a UV channel unused by the model's textures. If all four channels are
 occupied, it reports a warning and uses the base paint color to preserve those texture bindings.
 
+A paint or a zone can take a clear lacquer: `clearcoat` from 0 to 1 and `clearcoatRoughness`
+(default 0.1). The slot's material becomes three's physical material, with a second, glossy
+layer that reflects the sky and the sun over the paint's own color, and the surroundings too on the
+reflection subject (see the [sky guide](sky.md)). Polished car paint and enamel take 0.5 to 1;
+leave it out for matt paint and invasion stripes. A physical material costs more to shade than a
+standard one, so lacquer only the slots that show it.
+
 Paint `zones` repaint part of a slot: two-tone splits, cheatlines, belly colors, fin tip bands
-and anti-glare panels. A zone is a color, with optional roughness and metalness, and up to eight
-planes. A point is in the zone when `normal · u ≥ offset` holds for every plane, where `u` is
+and anti-glare panels. A zone is a color, with optional roughness, metalness and clear lacquer,
+and up to eight planes. A point is in the zone when `normal · u ≥ offset` holds for every plane, where `u` is
 its position in the slot's normalized bounds (0–1 per axis, like anchor positions). One plane
 makes a split, two make a band and several make a wedge or swoosh. The renderer cuts triangles exactly
 along each plane, so the edges are sharp at any distance and follow the real surface. Later

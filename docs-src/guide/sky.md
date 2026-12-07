@@ -186,7 +186,8 @@ The renderer shares one small procedural sky/ground environment across PBR mater
 and WebGPU. It follows the sky palette, solar direction and cloud cover, and refreshes only when
 lighting changes visibly; moving the camera does not rebuild it. It is enabled by default in
 `mountEarthView` and the world explorer. General viewers keep the legacy default (`false`).
-The approximation provides sky reflections, not reflections of nearby buildings or trees.
+The approximation provides sky reflections, not reflections of nearby buildings or trees (one
+reflection subject can have those, below).
 Without `environment.sky`, it uses the ambient/sun rig and background color. Its filtered map
 replaces the hemisphere light, which stays hidden (`visible` false, its intensity as authored)
 while the map is the scene environment so surfaces are not lit twice. The map carries the same
@@ -198,6 +199,22 @@ to the hemisphere's total. The map's ground half is brighter than the ground col
 alone, by the sunlight on the ground, so a wall under a high sun is lit from the street.
 A host-supplied `renderer.scene.environment` takes precedence; the host retains ownership of that
 texture and control of its light balance.
+
+One object can reflect its real surroundings instead: `renderer.setReflectionSubject({ object,
+center, radius })`, measured with `measureShadowSubject` as for its own sun shadow, on WebGL and
+WebGPU. After a visible frame the renderer draws one face of a 128-texel cube around the
+subject's middle, a face every fourth frame, and filters the finished cube as it does the sky map.
+The subject's metal, clear glass and clearcoated paint take it as their environment, while
+everything else keeps the sky map. What the cube shows is everything within 350 m, with the
+subject hidden, the sky map behind it and the frame's own shadow maps. Its near plane is a third
+of the subject's radius (0.4 to 2 m), past whoever sits in it. A still subject's cube is drawn
+again every two seconds, a moving one's a quarter second after the last. A face costs about what
+the frame's own walk of the ground around the subject does: 3 to 7 ms of main thread and 360 to
+470 draws beside a P-51 on a busy airfield. Pass `undefined` to hand the materials back the sky
+map; `renderer.reflectionSubjectInfo` counts the cubes, faces and materials. The call returns
+false without `reflections`, or while a host's environment has replaced the sky map. The Earth
+view and the world explorer hand it the car or aircraft in hand, and the aircraft the walker stands
+beside, from their Balanced tier up.
 Custom host meshes should use `MeshStandardMaterial` or `MeshPhysicalMaterial` for this mode;
 legacy Lambert/Phong materials do not receive the filtered sky's diffuse lighting. Unlit
 materials remain unlit. Molen's built-in world surfaces and interiors use the PBR path.

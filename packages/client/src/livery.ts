@@ -765,6 +765,32 @@ function projectPaint(
   return geometry;
 }
 
+/**
+ * A paint's clear lacquer: the slot's clone becomes a physical material with a clearcoat (three
+ * draws it as a second, glossy layer over the paint). Without one, the clone is returned as is.
+ */
+function lacquered(
+  material: THREE.Material,
+  clearcoat: number | undefined,
+  roughness: number | undefined,
+): THREE.Material {
+  if (clearcoat === undefined || !(clearcoat > 0)) return material;
+  const standard = material as THREE.MeshStandardMaterial;
+  if (standard.isMeshStandardMaterial !== true) return material;
+  let physical = material as THREE.MeshPhysicalMaterial;
+  if (physical.isMeshPhysicalMaterial !== true) {
+    physical = new THREE.MeshPhysicalMaterial();
+    // The standard half only: a physical copy would read clearcoat and sheen from the source.
+    THREE.MeshStandardMaterial.prototype.copy.call(physical, standard);
+    physical.defines = { STANDARD: '', PHYSICAL: '' };
+    standard.dispose();
+  }
+  physical.clearcoat = clearcoat;
+  physical.clearcoatRoughness = roughness ?? 0.1;
+  physical.needsUpdate = true;
+  return physical;
+}
+
 /** Apply to an instance, never a cache template. Does not mutate shared materials or geometry. */
 export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVisual {
   // A host's role markings (`markings`, placed by the type's `roles`) join the variant's own.
@@ -874,7 +900,7 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
       let clone = zoneClones.get(id);
       if (!clone) {
         const z = paint.zones?.[zone] as LiveryZone;
-        clone = source.clone();
+        clone = lacquered(source.clone(), z.clearcoat, z.clearcoatRoughness);
         materials.add(clone);
         if ('color' in clone) (clone as THREE.MeshStandardMaterial).color.set(z.color);
         if ('map' in clone) (clone as THREE.MeshStandardMaterial).map = null;
@@ -900,7 +926,7 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
         used.add(index);
         let clone = clones.get(source);
         if (!clone) {
-          clone = source.clone();
+          clone = lacquered(source.clone(), paint.clearcoat, paint.clearcoatRoughness);
           clones.set(source, clone);
           materials.add(clone);
           if ('color' in clone) (clone as THREE.MeshStandardMaterial).color.set(paint.color);

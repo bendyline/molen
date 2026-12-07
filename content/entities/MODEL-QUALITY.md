@@ -6,6 +6,40 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## The P-51D profile pass of 2026-12-07
+
+The owner saw the Mustang's radiator scoop end in a wide open tube and the wing star in the wrong
+place. The scoop was a short pod with a blunt, fully open 0.40 by 0.34 m exit. On the real aircraft
+the scoop's rear is a hinged exit flap, and the scoop fairs into the belly. The wing star's centre
+sat on the aileron hinge line, so the circle ran off the trailing edge.
+
+The side view was then overlaid on the public-domain NAA 3-view and compared station by station
+(`content/entities/source/aircraft/p-51/REFERENCES.md`).
+- **Scoop:** it now runs the drawing's length. The inlet moved 0.27 m forward. The rear 0.66 m is
+  an articulated exit flap behind fixed cheeks, with a dark duct and radiator face. The flap rests
+  9° open and closes with airspeed.
+- **Fuselage:** the spine behind the canopy is level, where it sagged 0.1 m, and the rear belly and
+  chin are deeper. The rear fuselage no longer reads as a thin boom.
+- **Exhausts:** the stacks were 10 cm drums. They are now clamped stubs in a dark slot.
+- **Wing star:** a 36 in disc, measured on photographs, centred 1.45 m in from the tip at 48% chord.
+- **Finish:** under every livery the bare skin is polished aluminium (metalness 0.95, roughness
+  0.16), and the colored enamel has a clear gloss (`clearcoat`).
+
+  Polishing alone changed little. The shared sky map has nothing in it for metal to mirror, and
+  its uniform ground half painted the fuselage's lower half beige. So the renderer now reflects
+  one subject's real surroundings (`Renderer.setReflectionSubject`). The Earth view and the
+  explorer hand it the vehicle in hand, and an aircraft the walker stands beside. Beside the P-51
+  the fuselage now mirrors the grass, the runway and the horizon.
+
+Left, because each is tied to the cockpit, the canopy slide or the gear solve:
+- the canopy, about 0.1 m taller than the drawing;
+- the fin's leading-edge sweep;
+- a 6 cm datum difference at the main wheel.
+
+An overlay pitfall: the drawing's slanted ground line passes the tail at the rudder's height, so a
+naive extreme-point scan reads it as the rudder trailing edge. Take the scale from the span or from
+the trailing edge above the ground line.
+
 ## The cockpit and cabin review of 2026-11-26
 
 The owner sat in the cockpits and cars and listed five faults. Then every cockpit and every road

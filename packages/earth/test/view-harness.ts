@@ -45,6 +45,7 @@ export function stubCreateViewer(actual: typeof Client) {
       setFarShadowCasters: () => {},
       setShadowFocus: () => {},
       setShadowSubject: () => false,
+      setReflectionSubject: () => false,
     };
     renderer.scene.add(renderer.worldRoot);
     return {

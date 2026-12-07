@@ -143,6 +143,12 @@ that travels with them (`renderer.setShadowSubject(vehicles.shadowSubject)`, and
 `aircraft.shadowSubject` in flight), so a shadow on the ground and in its own cabin holds still
 at any speed; see the [sky guide](sky.md).
 
+The same car or aircraft reflects its real surroundings on its metal, glass and clearcoated paint,
+as does the aircraft whose pilot's eye the walker is within 30 m of. A small cube map is drawn
+around it (`renderer.setReflectionSubject`; see the [sky guide](sky.md)) from Balanced up
+(`EarthPerformanceTier.reflections`). `vehicleReflections: false` keeps the shared sky map for
+everything, and `reflections: false` turns both off.
+
 Earth viewers reserve a 4096-pixel sun map before preparing materials. WebGPU retains that
 allocation across quality changes, so High really uses 4096 pixels even after starting at a
 lower tier; WebGL can resize it with the tier. A chase camera 10 m above ground covers an

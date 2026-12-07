@@ -2958,6 +2958,18 @@ Required: `selected`, `slots`, `variants`
                   "minimum": 0,
                   "maximum": 1
                 },
+                "clearcoat": {
+                  "description": "Optional clear lacquer over the paint, 0–1: a glossy layer that reflects the sky and sun over its color.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "clearcoatRoughness": {
+                  "description": "Roughness of that clear lacquer, 0–1 (default 0.1).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
                 "camouflage": {
                   "description": "Optional camouflage projected in model space without changing authored UVs.",
                   "type": "object",
@@ -3021,6 +3033,18 @@ Required: `selected`, `slots`, `variants`
                       },
                       "metalness": {
                         "description": "Optional zone metalness.",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "clearcoat": {
+                        "description": "Optional clear lacquer over the zone paint, 0–1.",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "clearcoatRoughness": {
+                        "description": "Roughness of that clear lacquer, 0–1 (default 0.1).",
                         "type": "number",
                         "minimum": 0,
                         "maximum": 1

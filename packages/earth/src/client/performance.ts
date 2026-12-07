@@ -26,6 +26,12 @@ export interface EarthPerformanceTier {
    * through Balanced, then high and ultra, which also cast cloud shadows on the ground.
    */
   clouds: CloudQuality;
+  /**
+   * What the vehicle in hand reflects (`Renderer.setReflectionSubject`): its own surroundings from
+   * Balanced up, where a face of a small cube map every fourth frame while it moves (3-7 ms of
+   * main thread beside a P-51 on a busy airfield) fits; the shared sky map alone below.
+   */
+  reflections: 'sky' | 'surroundings';
 }
 const MIB = 1024 * 1024;
 const SPECS = [
@@ -294,6 +300,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
     },
     shadows: index >= 3 ? 'high' : index === 2 ? 'medium' : 'off',
     clouds: index >= 5 ? 'ultra' : index === 4 ? 'high' : index >= 2 ? 'medium' : 'low',
+    reflections: index >= 3 ? 'surroundings' : 'sky',
   };
 }
 

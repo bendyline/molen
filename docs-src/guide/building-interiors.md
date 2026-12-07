@@ -28,13 +28,14 @@ the resolved pack carries it as `pack.interiors`. A pack without one generates n
 
 1. `generateBuilding({ ..., interiors: catalog }, builder)` cuts a real entrance and frontage
    windows into the exterior. Homes also have bounded side/rear and upper-storey apertures. Its `record.interior` is an `InteriorSite`:
-   canonical outline and courtyard holes, floor and ceiling, door/window apertures, access ramp,
-   available storey heights, labels and identity. This stage generates **no floor plan or furniture**.
+   canonical outline and courtyard holes, floor and ceiling, door/window apertures, available
+   storey heights, labels and identity, and a `stoop` where the threshold stands above the ground
+   outside. This stage generates **no floor plan or furniture**.
 2. `generateInteriorPlan(site, { catalog })` returns a data-only `InteriorPlan`: rooms, fixtures,
    storeys, stair runs, reserved circulation strips, seed and work statistics.
 3. `generateInteriorGeometry(plan, catalog)` produces structure, furniture, glass, visible
    stair-step and smooth stair-collision buffers. Structure includes floors, ceiling, interior-facing shell walls, room partitions
-   with doorways, and an entrance ramp. Furniture is a merged vertex-color batch of structured
+   with doorways, and the smooth collision slope over the entrance stoop. Furniture is a merged vertex-color batch of structured
    low-poly models: stocked shelving, racks, counters/registers, tables/chairs, beds, desks,
    sofas and benches, plus fitted kitchens, bathroom fixtures, wardrobes, dressers, bookcases,
    rugs, coffee tables and plants.
@@ -302,6 +303,23 @@ when they are published, or gives up if the viewer leaves first. A site whose ro
 be built is `locked` and stays shut. Shutting is refused while `from` stands in the doorway.
 When an interior is released, its door shuts with it.
 
+### Stoops on sloping ground
+
+A building stands level on the highest ground under it, so on the downhill side of a slope its
+threshold can be a meter or more above the pavement. The entrance therefore moves along its
+wall toward where the floor meets the ground, near the storefront or point it was meant for; a
+door a path leads to stays at the path. Whatever height is left is climbed by a stoop: cast
+stone steps (risers of at most 18 cm and 30 cm treads) from a landing at the threshold. The
+flight runs straight out from the door when it fits within 2.2 m of the wall, and otherwise turns
+to run along the wall. `site.stoop` describes it; the exterior draws the steps, and the interior's
+collision carries a smooth slope over them that a walker climbs as it climbs an interior stair.
+A porch over the door stands on the stoop's landing.
+
+The exterior answers the same slope. Where the ground falls away below the ground floor, a
+detailed facade that already has windows shows the storeys the slope exposes: windows on the
+floors' own bays, each set above the ground in front of it, and a shopfront that steps down the
+street, with a door where its floor meets the pavement. Budget tiers keep their bare walls.
+
 The Earth renderers expose the same `doorAt` and `setDoor`. World Explorer and the Earth view
 use the interact key for them: **R** opens or shuts the door the walker faces, and the explorer's
 status line says which it will do. In the Earth view a door is an interactable of kind `door` (see
@@ -331,7 +349,8 @@ its rooms. See [Earth view](earth-view.md#buildings-what-stands-here-and-where-t
 
 A building mapped as an outline with `building_part`s inside it is generated as its parts and what
 remains round them (`<identity>|remainder:<n>`), each a site of its own; so is a building mapped
-inside a grouping of buildings or a copy of its own footprint (see [Worldgen](worldgen.md)). The
+inside a grouping of buildings or a copy of its own footprint, and a part drawn partly inside a
+taller part keeps what lies outside it the same way (see [Worldgen](worldgen.md)). The
 Earth view's answers
 name the outline, with the use argued for any of its pieces and the rooms of the first that has
 them, and `inside` holds anywhere in their rooms.
@@ -352,9 +371,11 @@ budget-boxed and omitted buildings lack a site. Additional storeys, switchback s
 doors between rooms (their doorways are open), tenant subdivision and persistent object edits
 remain future extensions.
 
-Ground-floor platforms use the highest sampled perimeter height and an entrance ramp. Very
-steep sites, terrain protruding inside a large footprint, adjacent buildings obstructing a
-door, or missing street-access metadata can still need a site-specific access solution. Window
+Ground-floor platforms use the highest sampled perimeter height, with a stoop down to the
+ground at the entrance (see [Stoops on sloping ground](#stoops-on-sloping-ground)). The floor
+itself never steps: very steep sites, terrain protruding inside a large footprint, adjacent
+buildings obstructing a door or its stoop, or missing street-access metadata can still need a
+site-specific access solution. Window
 transparency applies to generated apertures; homes have upper windows where the envelope
 allows them. An aperture above an unused storey stays backed by an opaque surface. Interior objects are viewer-local geometry, not persistent ECS
 entities. Extend the plan contract with gameplay state before allowing movable furnishings.
