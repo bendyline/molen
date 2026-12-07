@@ -24,6 +24,11 @@ vi.mock('three', async (importOriginal) => ({
   ...(await importOriginal<typeof import('three')>()),
   WebGLRenderer: factories.webgl,
 }));
+// The real one wraps the renderer's methods, which these tests replace with spies.
+vi.mock('../src/three/renderer-listeners', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/three/renderer-listeners')>()),
+  installRendererListenerRelease: () => {},
+}));
 vi.mock('../src/three/canvas-depth', () => ({ canvasDepthIsFloat: factories.canvasDepthIsFloat }));
 vi.mock('../src/three/depth-target', () => ({
   FloatDepthTarget: { create: factories.depthTarget },

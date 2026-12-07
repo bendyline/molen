@@ -29,7 +29,6 @@ import {
 import { type GroupDrawListInfo, GroupDrawLists } from './group-draw-lists';
 import { injectLampField, LampField } from './lamp-field';
 import { centroidLogDepth } from './log-depth';
-import { armUploadRelease, releaseUploaded } from './upload-release';
 import {
   boxOutsideView,
   RENDER_BOUNDS,
@@ -38,6 +37,7 @@ import {
   type ViewDepth,
   viewProjection,
 } from './render-bounds';
+import { installRendererListenerRelease } from './renderer-listeners';
 import {
   focusDirectionalShadow,
   SHADOW_MAP_SIZE,
@@ -58,6 +58,7 @@ import {
   type SubjectShadowInfo,
   type SubjectShadowView,
 } from './subject-shadow';
+import { armUploadRelease, releaseUploaded } from './upload-release';
 import type { AmbientOcclusionOptions, WebGpuAmbientOcclusion } from './webgpu-ambient-occlusion';
 import { createWebGpuFrameTimer } from './webgpu-frame-timer';
 import type { WebGpuSceneOptimizer } from './webgpu-scene-optimizer';
@@ -2721,6 +2722,7 @@ function createWebGlRenderer(options: THREE.WebGLRendererParameters): {
 } {
   if (options.logarithmicDepthBuffer) centroidLogDepth();
   const renderer = new THREE.WebGLRenderer(options);
+  installRendererListenerRelease(renderer);
   if (!options.reversedDepthBuffer) return { renderer };
   const context = renderer.getContext();
   const reversed = renderer.capabilities.reversedDepthBuffer;
@@ -2741,15 +2743,15 @@ function createWebGlRenderer(options: THREE.WebGLRendererParameters): {
   const canvas = renderer.domElement;
   renderer.dispose();
   centroidLogDepth();
-  return {
-    renderer: new THREE.WebGLRenderer({
-      ...options,
-      canvas,
-      context,
-      reversedDepthBuffer: false,
-      logarithmicDepthBuffer: true,
-    }),
-  };
+  const replacement = new THREE.WebGLRenderer({
+    ...options,
+    canvas,
+    context,
+    reversedDepthBuffer: false,
+    logarithmicDepthBuffer: true,
+  });
+  installRendererListenerRelease(replacement);
+  return { renderer: replacement };
 }
 
 /**

@@ -4,6 +4,7 @@
 // post-processing; the parts' geometry and materials are shared with it all the same.
 
 import * as THREE from 'three';
+import { installRendererListenerRelease } from '../three/renderer-listeners';
 import type { ConsolePart } from './parts';
 
 /** A rectangle in CSS pixels from a canvas's or container's top-left corner. */
@@ -90,6 +91,7 @@ export function createConsoleStrip(
     if (renderer || !available || disposed) return renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      installRendererListenerRelease(renderer);
       renderer.setClearColor(0x000000, 0);
       renderer.autoClear = false;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;

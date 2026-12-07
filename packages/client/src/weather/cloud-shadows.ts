@@ -87,7 +87,33 @@ export function injectCloudShadows(
 
 type Inject = (shader: THREE.WebGLProgramParametersWithUniforms, material: THREE.Material) => void;
 const registered = new WeakMap<object, Inject>();
+/** Three's own Material.prototype.onBeforeCompile, once the hook below is in its place. */
 let original: THREE.Material['onBeforeCompile'] | undefined;
+
+// The hook and its `toString` are declared here, at module level, and only ever passed around by
+// name. They live as long as the page, and a function keeps the whole scope it was made in: made
+// inside `installWebGlCloudShadows`, the hook kept that call's renderer, and through it the
+// first view a page opened, for good (2026-12-06). A helper function of its own is not enough: a
+// minifier folds a function that is called once into its caller (Terser did), which puts
+// whatever it makes back inside that call. A function passed by name cannot be moved.
+
+/** In place of Material.prototype.onBeforeCompile: three's own, then the renderer's injection. */
+function litShaderHook(
+  this: THREE.Material,
+  shader: THREE.WebGLProgramParametersWithUniforms,
+  target: THREE.WebGLRenderer,
+): void {
+  original?.call(this, shader, target);
+  registered.get(target)?.(shader, this);
+}
+
+/**
+ * A material without its own program key is keyed by its hook's source. Report the original's,
+ * so installing the hook changes no material's key.
+ */
+function litShaderHookSource(): string {
+  return String(original);
+}
 
 /**
  * Give every lit shader `renderer` builds from now on the cloud shadow, and then whatever `also`
@@ -102,20 +128,9 @@ export function installWebGlCloudShadows(
   also?: Inject,
 ): () => void {
   if (original === undefined) {
-    const previous = THREE.Material.prototype.onBeforeCompile;
-    original = previous;
-    const hook = function (
-      this: THREE.Material,
-      shader: THREE.WebGLProgramParametersWithUniforms,
-      target: THREE.WebGLRenderer,
-    ): void {
-      previous.call(this, shader, target);
-      registered.get(target)?.(shader, this);
-    };
-    // A material without its own program key is keyed by this function's source. Report the
-    // original's, so installing the hook changes no material's key.
-    hook.toString = (): string => previous.toString();
-    THREE.Material.prototype.onBeforeCompile = hook;
+    original = THREE.Material.prototype.onBeforeCompile;
+    litShaderHook.toString = litShaderHookSource;
+    THREE.Material.prototype.onBeforeCompile = litShaderHook;
   }
   registered.set(renderer, (shader, material) => {
     injectCloudShadows(shader, uniforms);

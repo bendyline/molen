@@ -44,6 +44,7 @@
 
 import * as THREE from 'three';
 import { RENDER_BOUNDS_STALE, RENDER_MATRICES_STALE } from './render-bounds';
+import { listenForRenderer } from './renderer-listeners';
 
 /** Within this of the camera a group is walked every frame, meters. */
 const NEAR_METERS = 250;
@@ -568,8 +569,9 @@ export class GroupDrawLists {
     if (states === undefined) {
       states = new Set();
       this.watchers.set(target, states);
-      // Never taken off again: one function for every target, and a target outlives its lists.
-      target.addEventListener('dispose', this.onDispose as never);
+      // One function for every target, and a target outlives its lists: it stays on until the
+      // target is disposed or the renderer is, whichever is first.
+      listenForRenderer(this.renderer, target, this.onDispose as never);
     }
     states.add(state);
   }

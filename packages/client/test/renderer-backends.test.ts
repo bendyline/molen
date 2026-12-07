@@ -13,6 +13,7 @@ const factories = vi.hoisted(() => ({
   canvasDepthIsFloat: vi.fn(),
   centroidLogDepth: vi.fn(),
   depthTarget: vi.fn(),
+  listenerRelease: vi.fn(),
 }));
 
 vi.mock('three', async (importOriginal) => ({
@@ -26,6 +27,11 @@ vi.mock('../src/three/depth-target', () => ({
   FloatDepthTarget: { create: factories.depthTarget },
 }));
 vi.mock('../src/three/webgpu-driver', () => ({ createWebGpuDriver: factories.webgpu }));
+// The real one wraps the renderer's methods, which these tests replace with spies.
+vi.mock('../src/three/renderer-listeners', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/three/renderer-listeners')>()),
+  installRendererListenerRelease: factories.listenerRelease,
+}));
 vi.mock('../src/three/sky-reflections', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/three/sky-reflections')>()),
   createWebGlSkyReflectionFilter: factories.reflections,
@@ -88,6 +94,7 @@ describe('renderer backend selection', () => {
     factories.canvasDepthIsFloat.mockReset();
     factories.centroidLogDepth.mockReset();
     factories.depthTarget.mockReset();
+    factories.listenerRelease.mockReset();
     // SwiftShader's canvas depth: floating point, where reversed depth holds.
     factories.canvasDepthIsFloat.mockReturnValue(true);
     webgl = fakeDriver();
@@ -651,6 +658,8 @@ describe('renderer backend selection', () => {
     expect(renderer.three).toBe(webgl);
     expect(renderer.fallbackReason).toBeUndefined();
     expect(factories.webgpu).not.toHaveBeenCalled();
+    // A disposed renderer must not stay reachable from materials it shared with other views.
+    expect(factories.listenerRelease).toHaveBeenCalledExactlyOnceWith(webgl);
     expect(factories.webgl).toHaveBeenCalledWith(
       expect.objectContaining({ canvas, antialias: true }),
     );
@@ -829,6 +838,7 @@ describe('renderer backend selection', () => {
       }),
     );
     expect(factories.depthTarget).toHaveBeenCalledExactlyOnceWith(webgl, false);
+    expect(factories.listenerRelease.mock.calls).toEqual([[webgl], [replacement]]);
     // Reset before disposing: the reset returns clip control to three's default, which the
     // replacement on the same context assumes. Depth was reversed again for the target that
     // could not be built, so the reset that counts is the one after that.

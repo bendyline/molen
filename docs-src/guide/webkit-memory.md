@@ -14,6 +14,26 @@ remain: one page was still ended when a story with pictures played over a flight
 ground (the host now holds the view for that; see "What a host must do"), and ground sharpens
 slowly in flight (see "Limits and open work").
 
+**6 December 2026.** A sixteen-minute session on foot and by car in the middle of Seattle still
+ended. What came out of it: what the page gives WebGL and draws on canvases counts against its
+limit on an iPhone, which this guide had wrong (see "The constraint"); and a view at its lowest
+level has no answer to ground over its budget. An answer was tried the same day and taken out
+again (see "What did not work"): that gap is still open.
+
+The same day the phone flew a fixed route over Seattle by itself (the host's self-driving
+mode; see "Measuring"), at the lowest level with the worker in its own process. The page
+reached 1,150 MB within 40 seconds of arriving and then held between 1.0 and 1.3 GB for nine
+minutes, at 24 to 52 frames a second, and was not ended; iOS replaced the GPU process once,
+and the view lost and restored its graphics context without stopping. With the host's relief
+every minute it held 1.1 to 1.2 GB just the same. With the app in the background, which is a
+real release, the page stood at 891 MB: that is what it holds on the phone at an ordinary
+place, against 430 to 550 MB for the same route in the iOS Simulator, which leaves graphics
+memory out. In a `WKWebView` on a Mac the page held 1.45 to 1.5 GB of "WebKit Malloc" after
+arriving and 460 MB after a memory-pressure response. So the page floats up to where
+JavaScriptCore starts collecting hard (80% of the limit, about 1.2 GB) and is held there; what
+ends it is what it holds, graphics included, nearing that line in a dense place, and then one
+burst.
+
 Everything here that trades something for memory is confined to the **low-memory profile**
 (`EarthViewOptions.lowMemory`). Desktops and phones that report 8 GiB or more keep every copy and
 cache. That is deliberate: each trade costs something elsewhere, and only a device with a hard
@@ -27,9 +47,19 @@ limit should pay it.
   (`performance.memory` is Chromium's; Safari and web views report no `deviceMemory` either).
 - **What a host sees.** A Capacitor app reloads the dead page at the same URL. If that URL opens the
   Earth view, the app loops. A host needs a guard of its own (see "What a host must do").
-- **The limit counts the page process.** WebGL runs in WebKit's GPU process, so buffers and
-  textures on the GPU are not in the page's footprint; the page's own copies of them are. A kill
-  report from the phone showed the page at 1,539 MB and the GPU process at 159 MB (218 at most).
+- **The limit counts the page process, and that includes its graphics memory.** WebGL runs in
+  WebKit's GPU process, but Apple's WebKit charges what that process allocates for a page to the
+  page: vertex buffers, textures, and the pixels of 2D canvases. In a `WKWebView` (macOS 27.2,
+  the same WebKit generation as the phone's) a page that gave WebGL 512 MB of buffers grew from
+  24 to 536 MB while its GPU process stayed at 27 MB, and the same for 512 MB of textures;
+  `footprint` lists it on the page as "owned physical footprint (unmapped) (graphics)". 228 2D
+  canvases of 768 by 768 that had been drawn on and read (512 MB of pixels) cost the page
+  1,229 MB. So a vertex the page also keeps a copy of is paid for twice, and a map drawn on
+  canvases at a phone's pixel ratio is paid for at more than twice its pixels. This agrees with
+  the phone, whose GPU process stood at 100 to 160 MB (218 at most) while the page held over a
+  gigabyte, but it has not been read on a phone directly. Until 6 December 2026 this guide said
+  the opposite, from Playwright's WebKit and the iOS Simulator, neither of which charges the
+  page (see "Measuring").
 - **Before the limit, a warning.** Well short of the limit iOS warns the process, and WebKit
   answers with a full collection and sweep on the page's thread and discards compiled code. On the
   phone, frame gaps of 0.4 to 1.2 s came in the half minute before a kill, and one lock-up left no
@@ -264,7 +294,60 @@ A Galaxy S26 measured about 60 frames a second over Seattle before the first two
 after (single runs of two later builds, on a cool phone; the same phone read 39 when hot after two
 hours of use, so measure it cool).
 
+### A disposed view is freed
+
+Until 6 December 2026 it was not. After `dispose()` the page kept the view and its three.js
+renderer: its WebGL context, its canvas, and with the canvas whatever of the host's removed page
+tree has handlers that reach the view (WebKit keeps a removed tree alive as a whole). Views piled
+up: a page that had opened and closed three held all three. Two things held the renderer, on every
+device and in every browser:
+
+- **Three.js leaves a disposed renderer's `dispose` listeners in place.** A renderer listens for
+  the disposal of every material, geometry and texture it draws, and its own `dispose()` does not
+  take those listeners off. Each is a function inside the renderer, so an object that outlives
+  the renderer keeps all of it. The engine shares about 35 materials, geometries and textures
+  between views at module level (tunnel fittings, the instanced box, the default tree and
+  building materials). Each renderer the engine makes now keeps a ledger of the `dispose`
+  listeners added while it is at work and takes those still in place off when it is disposed
+  (`three/renderer-listeners.ts` in the client package). The ledger holds its objects weakly.
+- **The cloud-shadow hook kept the first renderer.** The hook on
+  `Material.prototype.onBeforeCompile` was made inside the first call that installed it, and a
+  function keeps the whole scope it is made in, so it kept that call's renderer for the life of
+  the page. It is now declared at module level.
+
+What it gave back, in Qualla, with the World closed and its 2D map on show:
+
+| Where | Before | After |
+| --- | --- | --- |
+| WebKit on a Mac (production build), one to three Worlds opened | 344 to 377 MB | 155 MB |
+| iOS Simulator app | 372 to 406 MB | 189 MB |
+| iPhone 14 Pro Max, after a flight over Seattle | 913 MB | 536 MB |
+
+On the phone the page also falls to 255 MB between one World and the next, where it fell to 409 MB
+after the first World and 466 MB after the second: each view left about 165 MB behind it for good,
+on top of what it held until the next one was built.
+
+Two things to know when changing this:
+
+- **A function that lives as long as the page must be declared at module level and passed by
+  name.** A helper function of its own is not enough: a minifier folds a function that is called
+  once into its caller, which puts the closures it makes back inside that call's scope. Terser
+  did exactly that to the first version of the cloud-shadow fix in a host's production build,
+  where unit tests on the unminified source passed. Check a change like this in a minified host
+  build: keep a `WeakRef` to the view, close it, collect (`Heap.gc` through the inspector), and
+  read the reference.
+- **It covers the renderers the engine makes**: the view's, the vehicle console strip's and the
+  aircraft instruments'. A three.js renderer a host makes for itself, and the figure designer's
+  preview (whose materials and geometry are its own, disposed with it), are not covered: a host
+  that draws the engine's shared materials with a renderer of its own keeps that renderer for as
+  long as those materials live.
+
 ## Memory WebKit holds and does not use
+
+> **6 December 2026.** The relief described below recovered little on the phone in a later
+> build: a page flying over Seattle held 1.1 to 1.2 GB with a relief every minute and 891 MB
+> only once the app had really gone to the background. Read the figures below as what a
+> release can give back, not as what a second and a half off screen reliably does.
 
 Most of a page's footprint after a few minutes is memory WebKit has freed and kept. In desktop
 WebKit over Seattle a heap snapshot showed 283 MiB live on the page, while `footprint -p` put
@@ -439,8 +522,32 @@ What to read:
   `com.apple.WebKit.WebContent` with `highwater` is the limit; a `cpu_resource` report gives the
   page's footprint and its maximum (one read 1,518 MB shortly before a kill).
 
+- **A `WKWebView` of your own, for anything Playwright's build and the Simulator cannot show.**
+  A dozen lines of Swift on a Mac (an `NSApplication`, a `WKWebView`, `callAsyncJavaScript`)
+  run a test page in Apple's own WebKit; the page's process id is the web view's
+  `_webProcessIdentifier`, and `footprint -p` reads it. That is how the graphics memory above was
+  measured.
+- **The app in the iOS Simulator.** The real app runs there with the worker in its own process,
+  and `footprint -p` and `heap -s` read each WebKit process by kind of memory. Qualla's notes
+  have the steps (`docs/world-in-apps.md`, "Measuring without a person").
+
 Pitfalls met:
 
+- **Playwright's WebKit and the iOS Simulator do not charge a page for its graphics memory.**
+  The same World that held 166 MiB of WebGL buffers and textures showed 35 MB of graphics on the
+  page in Playwright and 16 to 36 MB in the Simulator. A footprint read in either is short by
+  everything the page gave WebGL and by its canvases. Count those separately (wrap `bufferData`,
+  `texImage2D`, `texStorage2D` and the canvas constructors and add up what is alive).
+- **Playwright's WebKit never frees a `DecompressionStream`.** Each leaves about 39 KB of zlib
+  state in the system allocator for good: 5,000 left 200 MB after a full collection and a
+  memory-pressure response. The `pmtiles` library makes one for every tile it reads, so a view
+  travelling in Playwright's WebKit grows by about 100 MB a minute, which is not the app's
+  (`heap -s` shows it as tens of thousands of 32 KB and 7 KB blocks; the "18 MB in zlib" above
+  was this). Apple's WebKit frees them: 20,000 in a `WKWebView` left 34 MB. For a soak, serve
+  `pmtiles` on its other path (rewrite `typeof globalThis.DecompressionStream == "undefined"` to
+  `true` in the dev server, so it inflates with fflate).
+- **A heap snapshot leaves about a gigabyte in the page's process** when it is taken through
+  Playwright's session. Do not read a footprint after one.
 - **Chromium's sampling heap profiler counts boxed numbers** that WebKit never allocates. A
   function that only returns doubles topped its list at 1.4 GB. Read that profile as time spent,
   not bytes.
@@ -460,6 +567,7 @@ Pitfalls met:
 | Forcing a collection by allocating | It collects; the footprint does not fall |
 | Stopping frames | Nothing is released |
 | The low-memory profile on a phone with memory to spare (Galaxy S26) | The same memory (2.2 to 3.1 GB), and worse hitches (0.7 s against 0.27 s) |
+| Fewer selected tiles when a view at its lowest level is over the budget (three quarters a step: 16, 12, 9, 7) | In a car in the middle of Seattle, standing, one step took what was on show from 1.58 to 0.74 of the budget. Played on the phone it was worse than nothing: the tile count is how deep the ground refines where the viewer stands, so the walker's own tile lost its buildings and roads; every step rebuilt the view, bare for half a minute (4 tiles on show, 36 loading); and the page still stood at 1,363 MB in a car, at 12 to 19 frames a second. Taken out the same day. What a view gives up for memory has to be far ground, never the ground under the viewer, and must not be a rebuild |
 
 ## Limits and open work
 
@@ -479,6 +587,41 @@ Pitfalls met:
 - **Content documents are parsed on the page and again in the worker**: fonts, route shields,
   building styles. The worker also builds 12 MiB of schemas it barely uses.
 - **The aircraft's ground contacts allocate every step** (33 points a wheel, in fresh arrays).
+- **A view at its lowest level has no answer to ground over its budget.** The memory guard
+  lowers the level the world is built at, and at Minimum there is none left: a car in the middle
+  of Seattle had 1.6 times the profile's 128 MiB on show (166 MiB of it in WebGL buffers and
+  textures, which count against the page), and on foot there what is on show keeps touching the
+  budget. Selecting fewer tiles is not the answer (see "What did not work"). Candidates not yet
+  tried: detail the view cannot see from where it is (in Seattle about 20 MiB of tunnel fittings,
+  supports and lights are on show from the street), and layers kept off ground past a distance.
+- **What the page gives WebGL and draws on canvases is not budgeted as such.** `memoryBudget`
+  counts displayed geometry, which is most of it, but not textures, instanced models, markers
+  (146 small canvases stay alive over Seattle as marker images) or a host's own canvases. A map
+  of canvas tiles beside the view (Qualla's tablet) costs the page 60 to 150 MB while it is open
+  at a phone's pixel ratio.
+- **The WebGPU renderer's share of a disposed view is not checked.** The listener release is
+  installed on it too, but an asynchronous render adds listeners after an `await`, which the
+  ledger does not see, and the one-time patches the WebGPU path puts on three's node classes are
+  made inside per-renderer installs. No device that is short of memory uses that renderer.
+- **A flight's memory on the phone is not all accounted for.** Flown for five minutes with the
+  ground loaded before each reading, the page holds 200 to 400 MB more than the same view
+  standing still (0.9 to 1.1 GB against 0.69), and an app's release does not return it. What is
+  known (iPhone 14 Pro Max, 6 December 2026):
+  - It is not graphics memory. With the view's WebGL context destroyed after a flight the page
+    gave back 92 MB, which is what it had asked for by its own count (73 MB of buffers and
+    textures, and the drawing buffers). A context that is only lost (`WEBGL_lose_context`) gives
+    nothing back on a phone: WebKit keeps its storage, so losing a context is no test.
+  - It belongs to the view and goes with it. With its graphics gone, a view that had flown held
+    about 590 MB over the bare page; a new view with the same ground on show holds about 320.
+    Disposing the view returns all of it, so a host that builds the view again starts where a
+    first view does.
+  - It is not WebGL's buffers and textures, canvases, markers, data still held from the worker,
+    or the page's JavaScript objects as desktop WebKit counts them (the heap by class grew 62 MiB
+    over the same flight), and neither the iOS Simulator nor desktop WebKit reproduces it. What
+    it is needs a memory breakdown from the phone itself (Safari's Web Inspector on the page).
+- **The arrival is the highest moment.** A view loading its first ground peaked at 1,225 to
+  1,250 MB on the phone in every run, about 500 MB over where it settles a minute later, and a
+  view built again peaks as high.
 - **The page cannot read its limit or its footprint**, and cannot ask for a collection; an app
   can have WebKit release what it holds (see "Memory WebKit holds and does not use"). Whether
   the `com.apple.developer.kernel.increased-memory-limit` entitlement reaches the page process
