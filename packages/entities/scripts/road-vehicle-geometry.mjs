@@ -89,7 +89,7 @@ export const ROAD_FASCIA_STYLES = {
   ],
   intake: ['none', 'trapezoid', 'wide', 'triple', 'sides', 'slots', 'fangs'],
   form: {
-    grilleTrim: ['chrome', 'black', 'body', 'none'],
+    grilleTrim: ['chrome', 'black', 'body', 'none', 'bright'],
     grilleFill: ['mesh', 'fine', 'bars', 'slats', 'grid', 'hex', 'studs', 'blocks', 'none'],
     grilleMesh: ['black', 'chrome', 'body'],
     intakeFill: ['mesh', 'fine', 'bars', 'slats', 'grid', 'hex', 'studs', 'blocks', 'none'],
@@ -283,6 +283,11 @@ export function roadVehicleModel(s) {
   const wheelStyle = f.wheelStyle ?? 'alloy',
     alloyStyles = ['alloy', 'split', 'multi', 'mesh', 'dial', 'aero', 'propeller'],
     wheelFinish = f.wheelFinish ?? 'silver';
+  // rimRatio: the rim's radius as a fraction of the tire's (default 0.7, a car's low-profile
+  // tire; a truck's tall tire on a 16 or 17 inch rim about 0.52-0.56), the sidewall with it.
+  const rimRatio = f.rimRatio !== undefined ? Math.min(0.8, Math.max(0.45, f.rimRatio)) : undefined,
+    rimK = rimRatio ?? 0.7,
+    beadK = rimRatio !== undefined ? rimRatio + 0.01 : 0.71;
   const darkAlloy = wheelFinish === 'dark' ? mat('graphite-alloy', '#3b4247', 0.6, 0.4) : chrome;
   const roofPaint = f.roofColor ? lacquer('contrast-roof', f.roofColor) : paint;
   // accentColor (#hex): the painted accent trim of garnish 'accent' (Veloster's red lip line).
@@ -577,6 +582,16 @@ export function roadVehicleModel(s) {
       Math.max(...[axleFront, axleRear].map((a) => Math.max(0, 1 - ((z - a) / (arch * 2.2)) ** 2)))
     );
   };
+  // fenderDrop (m): a big-rig nose (pickups). The fender tops, and the side panel under them,
+  // fall that far below the hood from nothing at the cowl to all of it at the nose, while the
+  // hood inboard of hoodEdge (and the grille's top limit) keeps the fitted nose height: the hood
+  // stands over the dropped fenders on a near-vertical side wall at hoodEdge, the tall grille
+  // stands up between them and the headlamps sit low in the fender fronts (full-size pickups of
+  // the mid-1990s to 2000s).
+  const fenderDrop = Math.max(0, f.fenderDrop ?? 0),
+    dropWall = 0.025,
+    dropAt = (z) =>
+      fenderDrop > 0 && z > cowl ? fenderDrop * Math.min(1, (z - cowl) / (L / 2 - cowl)) : 0;
   // The hood rolls over toward its leading edge instead of falling in one straight plane.
   const hoodCurve = f.hoodCurve ?? (boxy ? 1.15 : 1.45);
   // beltDip (m) drops the window line under the door mirror at the front of the front door
@@ -670,7 +685,9 @@ export function roadVehicleModel(s) {
             (belt + beltRise - railAt(cabBack - 0.07)) *
               Math.max(0, Math.min(1, (z - cabBack) / cabRake))
           : railAt(z)
-        : beltLine(z)) + fenderRise(z);
+        : beltLine(z)) +
+    fenderRise(z) -
+    dropAt(z);
   // The hood's rear centre (and with it the windshield base) can stand above the belt line,
   // as on most trucks and many SUVs; the lift fades out toward the hood's leading edge.
   const cowlRise = f.cowlRise ?? 0;
@@ -688,11 +705,36 @@ export function roadVehicleModel(s) {
     crease = Math.min(0.9, Math.max(0.3, f.crease ?? (boxy ? 0.8 : 0.75))),
     rearShoulder =
       f.rearShoulder ?? (boxy || pickup ? 0 : sedanLike ? 0.03 : style === 'van' ? 0.04 : 0.06);
+  // haunch (0-1, or [front, rear]) cancels that share of the shoulder roll over a wheel, fading
+  // over haunchRun (m, default 1.8 arch radii; or [ahead, behind] the axle) either way, so the
+  // body stays full width up to the belt there and the sill ledge widens into a shelf beside the
+  // glass: hips over the rear wheels of a muscle car (Mustang, Camaro) standing out from a door
+  // rolled in by a larger shoulder. A run behind past the tail carries the hips to the lamps.
+  const [haunchFront, haunchRear] = Array.isArray(f.haunch) ? f.haunch : [0, f.haunch ?? 0],
+    [haunchAhead, haunchBehind] = (
+      Array.isArray(f.haunchRun)
+        ? f.haunchRun
+        : [f.haunchRun ?? arch * 1.8, f.haunchRun ?? arch * 1.8]
+    ).map((run) => Math.max(0.1, run)),
+    haunchAt = (z) =>
+      Math.min(
+        1,
+        Math.max(
+          ...[
+            [axleFront, haunchFront],
+            [axleRear, haunchRear],
+          ].map(
+            ([a, k]) =>
+              k * Math.max(0, 1 - ((z - a) / (z > a ? haunchAhead : haunchBehind)) ** 2) ** 2,
+          ),
+        ),
+      );
   const shoulderAt = (z) =>
-    shoulder +
-    (z < axleRear
-      ? rearShoulder * Math.pow(Math.min(1, (axleRear - z) / (axleRear + L / 2)), 1.5)
-      : 0);
+    (shoulder +
+      (z < axleRear
+        ? rearShoulder * Math.pow(Math.min(1, (axleRear - z) / (axleRear + L / 2)), 1.5)
+        : 0)) *
+    (haunchFront || haunchRear ? 1 - haunchAt(z) : 1);
   const sectionKnots = [
     [0, 1 - tuck],
     [0.1, 1 - tuck * 0.4],
@@ -832,12 +874,16 @@ export function roadVehicleModel(s) {
     hoodDome = f.hoodDome ?? 0,
     domeWidth = Math.min(hoodEdge - 0.08, f.hoodDomeWidth ?? 0.42),
     domeKnots = hoodDome > 0 ? [domeWidth, domeWidth + 0.06] : [],
-    deckFractions = [...deckKnots.map(([u]) => u), ...domeKnots]
+    // A dropped fender's wall runs from hoodEdge down to the fender top dropWall (u) outboard.
+    dropKnots = fenderDrop > 0 ? [hoodEdge + dropWall] : [],
+    deckFractions = [...deckKnots.map(([u]) => u), ...domeKnots, ...dropKnots]
       .sort((a, b) => a - b)
       .flatMap((u) => (u ? [-u, u] : [0]))
       .sort((a, b) => a - b),
     // The dome's columns run on the hood only, not across a rear deck or bed floor.
-    rearDeckFractions = deckFractions.filter((u) => !domeKnots.includes(Math.abs(u)));
+    rearDeckFractions = deckFractions.filter(
+      (u) => !domeKnots.includes(Math.abs(u)) && !dropKnots.includes(Math.abs(u)),
+    );
   // By default the ridge only just stands proud of the hood's edge and stays below its centre.
   const fenderPeak = f.fenderPeak ?? (boxy ? 0 : Math.min(0.012, 0.3 * (f.hoodSculpt ?? 0.045))),
     deckPeak = f.deckPeak ?? 0;
@@ -859,7 +905,10 @@ export function roadVehicleModel(s) {
     return (
       (c0 + (c1 - c0) * k) * ((f.hoodSculpt ?? 0.045) - fenderRise(z) + cowlLift(z)) +
       (p0 + (p1 - p0) * k) * peak +
-      domeAt(z, a)
+      domeAt(z, a) +
+      (fenderDrop > 0
+        ? dropAt(z) * Math.max(0, Math.min(1, (hoodEdge + dropWall - a) / dropWall))
+        : 0)
     );
   };
   const bottomAt = (z) =>
@@ -1193,6 +1242,21 @@ export function roadVehicleModel(s) {
         bumperMaterial(i),
         intake,
         bumperFinish[i] === 'chrome' ? 0.03 : 0,
+      );
+    // bumperPad (m, or [front, rear]): a black rubber strip that tall along the top of a chrome
+    // or body-colour bumper, standing a little proud of its face (trucks of the 1990s-2000s).
+    const pad = perEndRise(f.bumperPad)[i] ?? 0;
+    if (pad > 0 && bumperFinish[i] !== 'black' && intake < bumperTrim[i])
+      skin(
+        side,
+        from,
+        to,
+        bumperTop,
+        black,
+        typeof bumperTop === 'function'
+          ? (z) => Math.max(intake, bumperTop(z) - pad)
+          : Math.max(intake, bumperTop - pad),
+        bumperFinish[i] === 'chrome' ? 0.04 : 0.012,
       );
   };
   for (const side of [-1, 1]) {
@@ -3446,6 +3510,51 @@ export function roadVehicleModel(s) {
       );
     }
   }
+  // noseBrow [depth, height] (m; a number is the depth, 0.035 m tall): the hood's leading edge
+  // carried forward as a body-colour lip that far proud of the face, from the centre line round
+  // to the corners, closed along its top and underside, so a shadow line runs over the grille
+  // and lamps (Mustang's shark nose; with noseRake the face below leans back under it).
+  if (f.noseBrow) {
+    const [browDepth, browHeight] = Array.isArray(f.noseBrow) ? f.noseBrow : [f.noseBrow, 0.035],
+      y1 = H * f.nose - 0.004,
+      y0 = y1 - browHeight,
+      s1 = arcAt(1, endWidth(1) * 0.97, (y0 + y1) / 2),
+      columns = Math.max(6, Math.ceil(s1 / 0.06)),
+      at = (side, s, y, lift) => skinAt(1, side, s, y, lift).p;
+    for (const side of [-1, 1]) {
+      skinPatch(
+        front,
+        1,
+        side,
+        0,
+        s1,
+        () => y0,
+        () => y1,
+        browDepth,
+        paint,
+        columns,
+      );
+      for (const [y, up] of [
+        [y0, -1],
+        [y1, 1],
+      ])
+        quadMesh(
+          front,
+          Array.from({ length: columns }, (_, i) => {
+            const a = (s1 * i) / columns,
+              b = (s1 * (i + 1)) / columns;
+            return [
+              at(side, a, y, 0),
+              at(side, b, y, 0),
+              at(side, b, y, browDepth),
+              at(side, a, y, browDepth),
+            ];
+          }),
+          paint,
+          [0, up, 0],
+        );
+    }
+  }
   // Clip the line p + t d (d of unit length) to a convex outline: the [t0, t1] inside, if any.
   const chord = (outline, [px, py], [dx, dy]) => {
     let lo = Infinity,
@@ -3929,9 +4038,9 @@ export function roadVehicleModel(s) {
       grilleSplitBadgeY = sy;
     }
   }
-  // grilleTrim is the surround (chrome, black, body or none); grilleFill replaces the style's
-  // infill (mesh, fine, bars, slats, grid, hex, studs, blocks or none) in grilleMesh colour
-  // (black, chrome or body); grilleBars sets the number of bars, slats or rows.
+  // grilleTrim is the surround (chrome, bright, black, body or none); grilleFill replaces the
+  // style's infill (mesh, fine, bars, slats, grid, hex, studs, blocks or none) in grilleMesh
+  // colour (black, chrome or body); grilleBars sets the number of bars, slats or rows.
   const trim =
     f.grilleTrim ??
     (s.grille === 'band'
@@ -3939,6 +4048,10 @@ export function roadVehicleModel(s) {
       : ['mesh', 'hex', 'tall'].includes(s.grille)
         ? 'black'
         : 'chrome');
+  // 'bright' is the surround in polished plating, like a chrome bumper (it reads against
+  // silver paint, where the satin chrome does not).
+  const trimFinish =
+    trim === 'bright' ? polished : trim === 'chrome' ? chrome : trim === 'black' ? black : paint;
   const meshMaterial =
     f.grilleMesh === 'chrome' || (f.grilleMesh === undefined && s.make === 'GMC') ? chrome : black;
   const ports =
@@ -4019,14 +4132,13 @@ export function roadVehicleModel(s) {
   if (s.grille !== 'closed') {
     for (const port of ports) {
       if (s.grille !== 'band') fasciaFace(1, port, black);
-      if (f.grilleFrame > 0)
-        frame(port, f.grilleFrame, trim === 'chrome' ? chrome : trim === 'black' ? black : paint);
+      if (f.grilleFrame > 0) frame(port, f.grilleFrame, trimFinish);
       else if (trim !== 'none')
         path(
           front,
           [...port, port[0]].map(([x, y]) => [x, y, zf + 0.008]),
           trim === 'body' ? 0.02 : 0.012,
-          trim === 'chrome' ? chrome : trim === 'black' ? black : paint,
+          trimFinish,
         );
     }
     if (
@@ -4165,6 +4277,32 @@ export function roadVehicleModel(s) {
           trim === 'chrome' ? chrome : trim === 'body' ? paint : black,
         );
       }
+    // grilleCross [upright, rail, at] (m, m, 0..1): a generic crossbar over the opening in the
+    // grilleTrim finish (chrome for none), one upright `upright` wide down the centre
+    // line and one rail `rail` tall across it `at` (default 0.5) of its height up from the foot,
+    // each 3 cm deep and standing just proud of the surround and of any infill, so the opening
+    // reads as four panels (full-size pickups).
+    if (Array.isArray(f.grilleCross) && !['band', 'twin', 'three-port'].includes(s.grille)) {
+      const [upright = 0, rail = 0, at = 0.5] = f.grilleCross,
+        crossMaterial = trim === 'none' ? chrome : trimFinish,
+        footY = Math.min(...outline.map(([, py]) => py)),
+        topY = Math.max(...outline.map(([, py]) => py)),
+        railY = footY + (topY - footY) * Math.max(0.1, Math.min(0.9, at)),
+        rise = chord(outline, [0, gy], [0, 1]),
+        span = chord(outline, [0, railY], [1, 0]);
+      if (upright > 0 && rise)
+        front.box(
+          [upright, rise[1] - rise[0] + 0.01, 0.03],
+          [0, gy + (rise[0] + rise[1]) / 2, zf + 0.006],
+          crossMaterial,
+        );
+      if (rail > 0 && span)
+        front.box(
+          [span[1] - span[0] + 0.01, rail, 0.03],
+          [(span[0] + span[1]) / 2, railY, zf + 0.006],
+          crossMaterial,
+        );
+    }
     // grilleFlare [width, height, drop] (m): a dark wedge at each lower corner widening the
     // grille's foot into the bumper corners, from the side `height` above the foot out to a tip
     // `width` beyond the foot corner and `drop` below the foot.
@@ -5047,7 +5185,21 @@ export function roadVehicleModel(s) {
             : s.lamps === 'jewel-five' || twinLine
               ? 0
               : 2);
+      // lampBowl (m): the projectors as large round reflector bowls of that radius side by
+      // side (twin-bowl truck lamps of the 2000s): a polished bowl in a dark ring round a small
+      // lit bulb, set across the housing at their own pitch.
+      const bowl =
+        f.lampBowl > 0 && count > 0
+          ? Math.min(f.lampBowl, size(sc) * 0.46, span / (2.3 * count))
+          : 0;
       for (let i = 0; i < count; i++) {
+        if (bowl > 0) {
+          const sa = sc + (i - (count - 1) / 2) * bowl * 2.25;
+          front.ring(bowl, 0.008, fit(sa, mid(sa), 0.008), black);
+          front.add(new T.CircleGeometry(bowl, 16), polished, fit(sa, mid(sa), 0.005));
+          front.add(new T.CircleGeometry(bowl * 0.3, 10), light, fit(sa, mid(sa), 0.009));
+          continue;
+        }
         const sa = sc + (i - (count - 1) / 2) * Math.min(0.065, span * 0.28),
           r = Math.max(0.008, Math.min(drl === 'ring' ? 0.03 : 0.023, size(sa) * 0.3));
         front.add(new T.CircleGeometry(r, 12), clear ? light : chrome, fit(sa, mid(sa), 0.006));
@@ -6492,8 +6644,22 @@ export function roadVehicleModel(s) {
       stripeRise = f.sideStripeRise ?? 0,
       stripeBaseAt = (z) =>
         stripeBase + (stripeRise * (zFront - z)) / Math.max(0.1, zFront - zRear);
+    // sideStripeSpan [front, rear] (z/L): the band runs from `front` back to `rear` instead of
+    // between the arches, at the same height above the sill and cut by the wheel openings (a
+    // lower two-tone over the fenders, doors and bed sides).
+    const stripeSpan = Array.isArray(f.sideStripeSpan) ? f.sideStripeSpan : undefined;
     for (const side of [-1, 1]) {
-      skin(side, zRear, zFront, (z) => stripeBaseAt(z) + stripeTall, stripePaint, stripeBaseAt);
+      if (stripeSpan)
+        skin(
+          side,
+          L * stripeSpan[1],
+          L * stripeSpan[0],
+          (z) => Math.max(0, clearance + stripeBaseAt(z) + stripeTall - bottomAt(z)),
+          stripePaint,
+          (z) => Math.max(0, clearance + stripeBaseAt(z) - bottomAt(z)),
+        );
+      else
+        skin(side, zRear, zFront, (z) => stripeBaseAt(z) + stripeTall, stripePaint, stripeBaseAt);
       // sideStripePattern 'checker': two rows of black squares over the band (a cab's checks).
       if (f.sideStripePattern === 'checker') {
         const cell = stripeTall / 2,
@@ -6672,7 +6838,7 @@ export function roadVehicleModel(s) {
     const profile =
       tread === 'road'
         ? [
-            [-0.5, 0.71],
+            [-0.5, beadK],
             [-0.51, 0.82],
             [-0.47, 0.92],
             [-0.38, 0.975],
@@ -6681,17 +6847,17 @@ export function roadVehicleModel(s) {
             [0.38, 0.975],
             [0.47, 0.92],
             [0.51, 0.82],
-            [0.5, 0.71],
+            [0.5, beadK],
           ].map(([x, r]) => [tireW * x, R * r])
         : [
-            [-tireW * 0.5, R * 0.71],
+            [-tireW * 0.5, R * beadK],
             [-tireW * 0.5, R * 0.87],
             [-tireW * 0.38, R * 0.97],
             [-tireW * 0.26, R],
             [tireW * 0.26, R],
             [tireW * 0.38, R * 0.97],
             [tireW * 0.5, R * 0.87],
-            [tireW * 0.5, R * 0.71],
+            [tireW * 0.5, R * beadK],
           ];
     const tire = new T.LatheGeometry(
       profile.map(([x, r]) => new T.Vector2(r, x)),
@@ -6703,14 +6869,14 @@ export function roadVehicleModel(s) {
     // Rim, spokes, lugs and caliper face outboard. The inboard face is only seen from under the
     // car, so it is a dark disc that closes the tire rather than a second detailed wheel.
     const outboard = Math.sign(x) || 1;
-    d.add(new T.CircleGeometry(R * 0.71, 16).rotateY((-outboard * Math.PI) / 2), black, [
+    d.add(new T.CircleGeometry(R * beadK, 16).rotateY((-outboard * Math.PI) / 2), black, [
       -outboard * tireW * 0.5,
       0,
       0,
     ]);
     if (dual) {
       d.add(dual.translate(-outboard * tireW * 1.2, 0, 0), rubber);
-      d.add(new T.CircleGeometry(R * 0.71, 16).rotateY((-outboard * Math.PI) / 2), black, [
+      d.add(new T.CircleGeometry(R * beadK, 16).rotateY((-outboard * Math.PI) / 2), black, [
         -outboard * tireW * 1.7,
         0,
         0,
@@ -6726,7 +6892,7 @@ export function roadVehicleModel(s) {
     // (graphite) or 'machined' (bright faces on dark-painted spokes and lip).
     function alloyRim(side) {
       const xx = side * (tireW * 0.51),
-        rim = R * 0.7,
+        rim = R * rimK,
         hub = R * 0.18,
         design = f.aeroWheels && wheelStyle === 'alloy' ? 'aero' : wheelStyle,
         // wheelFinish 'chrome' is polished plating over the whole face (SSR, truck options).
@@ -6938,7 +7104,14 @@ export function roadVehicleModel(s) {
       }
       // caliper ('red', 'black', 'silver' or 'none'): a painted caliper block lying along the
       // disc's edge at the rear of its top, so it shows through open spokes (GTI).
-      if (f.caliper === undefined)
+      if (f.caliper === undefined && rimRatio !== undefined)
+        // Inside a smaller rim the caliper shrinks with it.
+        fixed.box(
+          [0.02, rim * 0.37, rim * 0.19],
+          [xx - side * 0.038, rim * 0.57, 0],
+          s.bodyStyle === 'coupe' ? red : chrome,
+        );
+      else if (f.caliper === undefined)
         fixed.box(
           [0.02, R * 0.26, R * 0.13],
           [xx - side * 0.038, R * 0.4, 0],
@@ -6965,7 +7138,7 @@ export function roadVehicleModel(s) {
     // hub, as that wheel is mounted.
     function commercialRim(side, outerDual) {
       const xx = side * (tireW * 0.51),
-        rim = R * 0.7,
+        rim = R * rimK,
         styledCover = wheelStyle === 'cover',
         cover = wheelStyle === 'hubcap' || styledCover,
         piloted = !!f.dually,
@@ -7084,7 +7257,13 @@ export function roadVehicleModel(s) {
           [xx - side * (dish - hub / 2), 0, 0],
         );
       }
-      fixed.box([0.025, R * 0.26, R * 0.13], [xx - side * (dish + 0.06), R * 0.35, 0], black);
+      if (rimRatio !== undefined)
+        fixed.box(
+          [0.025, rim * 0.37, rim * 0.19],
+          [xx - side * (dish + 0.06), rim * 0.5, 0],
+          black,
+        );
+      else fixed.box([0.025, R * 0.26, R * 0.13], [xx - side * (dish + 0.06), R * 0.35, 0], black);
     }
     // Tread blocks, merged with the tire material rather than individual draw calls: small
     // all-terrain blocks, or staggered mud-terrain lugs, each one bent prism from the crown over
@@ -7437,6 +7616,7 @@ export function roadVehicleModel(s) {
         top: H * f.nose,
         lean: f.noseSlope ?? (boxy ? 0.06 : sedanLike ? 0.2 : style === 'van' ? 0.13 : 0.15),
         chin: f.chin ?? (boxy ? 0.05 : 0.1),
+        rake: f.noseRake ?? 0,
       },
       {
         sign: -1,
@@ -7473,7 +7653,12 @@ export function roadVehicleModel(s) {
  * are only drawn toward the axles, never past each other, so no face folds.
  */
 function leanEnds(root, { L, clearance, ends }) {
-  const setback = (end, y) => {
+  const setback = (end, y) =>
+    lean(end, y) +
+    // A rake (m; noseRake) leans the whole face forward at the top, a shark nose: the setback
+    // grows evenly from nothing at the top edge to the rake at the sill, under the lean and chin.
+    (end.rake ? end.rake * Math.max(0, Math.min(1, (end.top - y) / (end.top - clearance))) : 0);
+  const lean = (end, y) => {
     // A rolled lip (quarter circle of radius end.lip) turns the top of the fascia into the deck.
     const lip = end.lip ?? 0,
       roll = Math.min(y, end.top) - (end.top - lip);

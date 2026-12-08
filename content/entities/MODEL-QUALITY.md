@@ -84,6 +84,45 @@ Left for later:
 - Several cabins (Trax, Monjaro, Scion xB, Element, PT Cruiser, most coupes and pickups) were not
   compared with a dashboard photograph, because no licensed one was found.
 
+### The Mustang refit and the requested models (same day)
+
+The owner then asked for a Mustang that reads as a Mustang, and for four new models: a small AMG
+convertible, a Dodge Charger and Dodge Ram trucks (see [MERCEDES-DODGE.md](MERCEDES-DODGE.md)).
+
+- **Mustang:** a side photo with a solved camera showed the cabin already in place within a few
+  centimetres. It read as a generic coupe because of a blunt plan, an upright face, a tall slab
+  tail, a deck 5 cm high, no hips and a squared quarter window. Fixed with a pointed plan, a
+  raked and tucked tail with a ducktail, the fastback quarter point, slanted tri-bar daytime
+  lamps, tri-bar tails at the corners and two new keys. Self-grade 60 to 76.
+- **New models:** each was scaffolded from the nearest model, then refitted from photographs:
+  - the SLC 43 from the MX-5;
+  - the Charger from the Chrysler 300, its LX platform-mate;
+  - both Rams from the 2025 Ram.
+
+  Self-grades: SLC 62, Charger 72, 1999 Ram 76, 2007 Ram 70.
+
+New opt-in builder keys:
+- `noseRake`: leans the face forward, as a term in `leanEnds`.
+- `noseBrow`: a lip carrying the hood edge over the lamps and grille.
+- `haunch` and `haunchRun`: hips over the wheels.
+- `fenderDrop`: fender tops falling below the hood toward the nose, the second-generation Ram's
+  big-rig face.
+- `grilleCross`: a plain crossbar over any grille fill.
+- `grilleTrim` `bright`: polished chrome.
+- `rimRatio`: rim size against the tyre.
+- `bumperPad`: a rubber strip along the top of a chrome bumper.
+- `sideStripeSpan`: a full-length lower two-tone.
+- `lampBowl`: round reflector bowls in a headlamp.
+
+Each new key was proved opt-in by building 14 and then 61 sampled recipes before and after and
+comparing every vertex.
+
+Still missing:
+- the SLC's twin hood domes and fender-top lamp wrap;
+- a racetrack lamp that thins toward the middle;
+- arched grille frames;
+- curved hood shoulders.
+
 ## The P-51D profile pass of 2026-12-07
 
 The owner saw the Mustang's radiator scoop end in a wide open tube and the wing star in the wrong

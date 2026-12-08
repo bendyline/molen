@@ -227,6 +227,10 @@ export const MOLEN_VEHICLE_ENTITY_IDS = [
   'molen.entities.vehicle.suzuki_swift_2024',
   'molen.entities.vehicle.auto_rickshaw',
   'molen.entities.vehicle.snowmobile',
+  'molen.entities.vehicle.mercedes_amg_slc_43_2020',
+  'molen.entities.vehicle.dodge_charger_2020',
+  'molen.entities.vehicle.dodge_ram_1500_1999',
+  'molen.entities.vehicle.dodge_ram_2500_2007',
   'molen.entities.transit.bus',
   'molen.entities.transit.lightrail',
 ] as const;
@@ -323,6 +327,10 @@ export const MOLEN_ENTITY_IDS = [
   'molen.entities.vehicle.suzuki_swift_2024',
   'molen.entities.vehicle.auto_rickshaw',
   'molen.entities.vehicle.snowmobile',
+  'molen.entities.vehicle.mercedes_amg_slc_43_2020',
+  'molen.entities.vehicle.dodge_charger_2020',
+  'molen.entities.vehicle.dodge_ram_1500_1999',
+  'molen.entities.vehicle.dodge_ram_2500_2007',
   'molen.entities.vehicle.mini_cooper_countryman_2012',
   'molen.entities.vehicle.acura_mdx_2019',
   'molen.entities.vehicle.winnebago_view_2022',
@@ -536,6 +544,14 @@ const MODEL_PATHS: Record<MolenEntityId, string> = {
   'molen.entities.vehicle.mini_cooper_countryman_2012':
     'assets/molen/entities/vehicle/mini_cooper_countryman_2012/model.glb',
   'molen.entities.vehicle.acura_mdx_2019': 'assets/molen/entities/vehicle/acura_mdx_2019/model.glb',
+  'molen.entities.vehicle.mercedes_amg_slc_43_2020':
+    'assets/molen/entities/vehicle/mercedes_amg_slc_43_2020/model.glb',
+  'molen.entities.vehicle.dodge_charger_2020':
+    'assets/molen/entities/vehicle/dodge_charger_2020/model.glb',
+  'molen.entities.vehicle.dodge_ram_1500_1999':
+    'assets/molen/entities/vehicle/dodge_ram_1500_1999/model.glb',
+  'molen.entities.vehicle.dodge_ram_2500_2007':
+    'assets/molen/entities/vehicle/dodge_ram_2500_2007/model.glb',
   ...(Object.fromEntries(
     MOLEN_RV_ENTITY_IDS.map((id) => [id, `assets/${id.replaceAll('.', '/')}/model.glb`]),
   ) as Record<MolenRvEntityId, string>),

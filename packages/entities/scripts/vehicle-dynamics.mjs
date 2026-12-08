@@ -91,12 +91,15 @@ const CURVES = {
 function engineSound(row, powertrain) {
   if (row.engine === 'electric') return undefined;
   const diesel = row.engine === 'diesel';
+  // Inferred from power unless the ledger names it (an older, low-output V8 such as the 1999
+  // Ram's 5.9 Magnum makes six-cylinder power).
   const cylinders =
-    row.powerKw > (row.engine === 'turbo' ? 300 : 260)
+    row.cylinders ??
+    (row.powerKw > (row.engine === 'turbo' ? 300 : 260)
       ? 8
       : row.powerKw > (row.engine === 'turbo' ? 200 : 150)
         ? 6
-        : 4;
+        : 4);
   const idle = powertrain.idle ?? 800;
   const redline = powertrain.redline;
   return {

@@ -226,18 +226,18 @@ initials. Tests repeat some source names and identifiers to verify this behavior
 
 ### 4b. Vehicle, motorhome and aircraft identities in the entities pack
 
-- **Paths:** `content/entities/source/vehicles/` (107 of its 123 bundles; the exceptions are
+- **Paths:** `content/entities/source/vehicles/` (111 of its 129 bundles; the exceptions are
   listed below), `content/entities/source/aircraft/p-51/` and `content/entities/source/aircraft/oh-6/`;
   the rosters `content/entities/source/us-vehicles.json`, `regional-vehicles.json`,
-  `variety-vehicles.json`, `rvs.json` and `mini-acura.json`; the fleet catalog
+  `variety-vehicles.json`, `rvs.json`, `mini-acura.json` and `mercedes-dodge.json`; the fleet catalog
   `content/entities/fleets/road.json`; the collection documents, review reports, contact sheets
   and scenes under `content/entities/`; and, in the built `molen.entities` pack, the `label`, `doc`
   and `spec.label` strings of `types/vehicle.types.json` and `types/aircraft.types.json`.
 - **Local notice:** [`content/entities/NOTICE.md`](content/entities/NOTICE.md), shipped inside the
   pack.
 
-106 road vehicles (the U.S., regional, variety and MINI/Acura collections), one motorhome (the 2022
-Winnebago View 24D) and two aircraft (P-51D Mustang; OH-6) are identified by manufacturer, model,
+110 road vehicles (the U.S., regional, variety, MINI/Acura and Mercedes-AMG/Dodge collections),
+one motorhome (the 2022 Winnebago View 24D) and two aircraft (P-51D Mustang; OH-6) are identified by manufacturer, model,
 model year and, for the road vehicles, a trim name. Those names appear as asset IDs and slugs
 (`molen.entities.vehicle.ford_f_150_2025`, `ford-f-150-2025`), as the `label`, `title` and `doc`
 strings of each bundle's `recipe.json`, `source.json` and `entity.types.json`, in the rosters and

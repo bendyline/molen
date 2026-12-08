@@ -157,6 +157,16 @@ those colors. They share the driving API and appear in the main vehicle/entity h
 2013 MINI Cooper (`molen.entities.vehicle.mini_cooper_2013`). See the
 [MINI and Acura roster](https://github.com/bendyline/molen/blob/main/content/entities/MINI-ACURA.md).
 
+Four more requested models are a small open-top **2020 Mercedes-AMG SLC 43**
+(`molen.entities.vehicle.mercedes_amg_slc_43_2020`), a **2020 Dodge Charger** R/T
+(`molen.entities.vehicle.dodge_charger_2020`) and two Dodge-badged Ram pickups from before Ram
+became its own brand, a second-generation **1999 Dodge Ram 1500**
+(`molen.entities.vehicle.dodge_ram_1500_1999`) and a third-generation heavy-duty **2007 Dodge Ram
+2500** (`molen.entities.vehicle.dodge_ram_2500_2007`). They share the driving API, appear in the
+main vehicle/entity helpers and join North American (Charger, both Rams) and European (SLC)
+ambient traffic. `content/entities/scenes/mercedes-dodge.scene.json` displays them. See the
+[Mercedes-AMG and Dodge roster](https://github.com/bendyline/molen/blob/main/content/entities/MERCEDES-DODGE.md).
+
 Six motorhomes add two Class Cs, three Class As and one Class B. The **2022 Winnebago View 24D**
 uses `molen.entities.vehicle.winnebago_view_2022`; the other five are Bendy designs.
 `MOLEN_RV_ENTITY_IDS` enumerates them, also included in the main vehicle/entity helpers.

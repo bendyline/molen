@@ -447,6 +447,31 @@ const variants = [
   [{ lampMount: 'fender' }],
   [{ lampShape: 'teardrop' }, {}, 'compact', { form: { lampMount: 'fender' } }],
   [{ lampRake: 62 }, {}, 'compact', { form: { lampMount: 'fender' } }],
+  // Muscle-car shapes (Mustang refit): shark-nose rake and brow, hips over the wheels.
+  [{ noseRake: 0.08 }],
+  [{ noseBrow: [0.035, 0.035] }],
+  [{ noseBrow: 0.03 }],
+  [{ haunch: 0.8 }],
+  [{ haunch: [0.4, 0.8] }],
+  [{ haunchRun: [0.7, 3] }, {}, 'compact', { form: { haunch: 0.8 } }],
+  // Big-rig pickup faces (Ram refits): dropped fenders, crossbar grilles, bright surrounds,
+  // tall-sidewall rims, bumper pads, full-length lower two-tone, twin-bowl lamps.
+  [{ fenderDrop: 0.15 }, {}, 'pickup'],
+  [{ grilleCross: [0.08, 0.035] }, {}, 'pickup'],
+  [{ grilleCross: [0.1, 0.04, 0.6] }, {}, 'pickup', { form: { grilleFill: 'bars' } }],
+  [{ grilleTrim: 'bright' }],
+  [{ grilleTrim: 'bright' }, {}, 'pickup', { form: { grilleCross: [0.08, 0.035] } }],
+  [{ rimRatio: 0.54 }],
+  [{ rimRatio: 0.53 }, {}, 'pickup', { form: { wheelStyle: 'steel' } }],
+  [{ bumperPad: 0.06 }, {}, 'pickup', { form: { bumperFinish: 'chrome' } }],
+  [{ bumperPad: [0.05, 0.04] }, {}, 'compact', { form: { bumperFinish: 'body' } }],
+  [
+    { sideStripeSpan: [0.46, -0.44] },
+    {},
+    'pickup',
+    { form: { sideStripe: '#b4b8ba', sideStripeY: 0, sideStripeHeight: 0.3 } },
+  ],
+  [{ lampBowl: 0.05 }],
   // [form option, recipe option, generic, context the option needs (in both builds)]
 ].map(([form, recipe = {}, slug = 'compact', given = {}]) => ({
   slug,

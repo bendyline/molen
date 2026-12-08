@@ -1,0 +1,1373 @@
+{
+  "format": "molen/types@1",
+  "namespace": "molen.entities",
+  "owner": "@bendyline/molen-entities",
+  "types": {
+    "molen.entities.vehicle.dodge_ram_1500_1999": {
+      "doc": "1999 Dodge Ram 1500 SLT Quad Cab 4x4 pickup (second generation). Polygonal reference interpretation; rounded proportions, simplified trim and gameplay handling.",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.entities.vehicle.dodge_ram_1500_1999",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        },
+        "vehicle": {
+          "kind": "molen.entities.vehicle.dodge_ram_1500_1999",
+          "color": "#2d4675",
+          "spec": {
+            "label": "1999 Dodge Ram 1500",
+            "bodyStyle": "pickup",
+            "genericLabel": "Full-size pickup",
+            "width": 2.2395,
+            "length": 5.692,
+            "height": 1.943,
+            "centerOfMass": [
+              0,
+              0.6701400000000001,
+              0.282
+            ],
+            "wheelbase": 3.523,
+            "wheelTrack": 1.7346,
+            "wheelRadius": 0.387,
+            "mass": 2275,
+            "engineForce": 22646,
+            "maxSpeed": 48.17,
+            "reverseSpeed": 7,
+            "brakeDeceleration": 9.1,
+            "maxSteer": 0.52,
+            "grip": 8.08,
+            "driverEye": [
+              0.464,
+              1.6275,
+              0.5483
+            ],
+            "drive": "rear",
+            "steeringRate": 1.8,
+            "steeringFadeSpeed": 18,
+            "rollingResistance": 0.15,
+            "aerodynamicResistance": 0.000417,
+            "terrainAlignRate": 1.8,
+            "supportTolerance": 0.08,
+            "maxStepHeight": 0.18,
+            "maxSlope": 0.61,
+            "actuators": {
+              "hood": {
+                "seconds": 1.8
+              },
+              "trunk": {
+                "seconds": 1.8
+              },
+              "headlights": {
+                "seconds": 0
+              },
+              "wipers": {
+                "seconds": 1.4,
+                "mode": "cycle"
+              },
+              "doorFrontRight": {
+                "seconds": 1.2
+              },
+              "doorRearRight": {
+                "seconds": 1.2
+              },
+              "doorFrontLeft": {
+                "seconds": 1.2
+              },
+              "doorRearLeft": {
+                "seconds": 1.2
+              }
+            },
+            "collisionParts": [
+              {
+                "id": "wheel-front-right",
+                "role": "frontWheel",
+                "center": [
+                  -0.873492,
+                  0.387,
+                  1.926
+                ],
+                "radius": 0.3483,
+                "massFraction": 0.02,
+                "breakSpeed": 12,
+                "nodes": [
+                  "wheel-front-right"
+                ],
+                "probes": [
+                  [
+                    -0.873492,
+                    0.387,
+                    1.926
+                  ]
+                ]
+              },
+              {
+                "id": "wheel-rear-right",
+                "role": "rearWheel",
+                "center": [
+                  -0.873492,
+                  0.387,
+                  -1.597
+                ],
+                "radius": 0.3483,
+                "massFraction": 0.02,
+                "breakSpeed": 12,
+                "nodes": [
+                  "wheel-rear-right"
+                ],
+                "probes": [
+                  [
+                    -0.873492,
+                    0.387,
+                    -1.597
+                  ]
+                ]
+              },
+              {
+                "id": "wheel-front-left",
+                "role": "frontWheel",
+                "center": [
+                  0.873492,
+                  0.387,
+                  1.926
+                ],
+                "radius": 0.3483,
+                "massFraction": 0.02,
+                "breakSpeed": 12,
+                "nodes": [
+                  "wheel-front-left"
+                ],
+                "probes": [
+                  [
+                    0.873492,
+                    0.387,
+                    1.926
+                  ]
+                ]
+              },
+              {
+                "id": "wheel-rear-left",
+                "role": "rearWheel",
+                "center": [
+                  0.873492,
+                  0.387,
+                  -1.597
+                ],
+                "radius": 0.3483,
+                "massFraction": 0.02,
+                "breakSpeed": 12,
+                "nodes": [
+                  "wheel-rear-left"
+                ],
+                "probes": [
+                  [
+                    0.873492,
+                    0.387,
+                    -1.597
+                  ]
+                ]
+              },
+              {
+                "id": "doorFrontRight",
+                "role": "panel",
+                "center": [
+                  -0.90765,
+                  1.292095,
+                  1.433536
+                ],
+                "radius": 0.22,
+                "massFraction": 0.01,
+                "breakSpeed": 9,
+                "nodes": [
+                  "doorFrontRight"
+                ],
+                "probes": [
+                  [
+                    -1.080491,
+                    0.64,
+                    0.213072
+                  ],
+                  [
+                    -1.080491,
+                    0.64,
+                    0.583227
+                  ],
+                  [
+                    -1.080491,
+                    0.64,
+                    0.953381
+                  ],
+                  [
+                    -1.080491,
+                    0.64,
+                    1.323536
+                  ],
+                  [
+                    -1.080491,
+                    0.999333,
+                    0.213072
+                  ],
+                  [
+                    -1.080491,
+                    0.999333,
+                    0.583227
+                  ],
+                  [
+                    -1.080491,
+                    0.999333,
+                    0.953381
+                  ],
+                  [
+                    -1.080491,
+                    0.999333,
+                    1.323536
+                  ],
+                  [
+                    -1.080491,
+                    1.358667,
+                    0.213072
+                  ],
+                  [
+                    -1.080491,
+                    1.358667,
+                    0.583227
+                  ],
+                  [
+                    -1.080491,
+                    1.358667,
+                    0.953381
+                  ],
+                  [
+                    -1.080491,
+                    1.358667,
+                    1.323536
+                  ],
+                  [
+                    -1.080491,
+                    1.718,
+                    0.213072
+                  ],
+                  [
+                    -1.080491,
+                    1.718,
+                    0.583227
+                  ],
+                  [
+                    -1.080491,
+                    1.718,
+                    0.953381
+                  ],
+                  [
+                    -1.080491,
+                    1.718,
+                    1.323536
+                  ],
+                  [
+                    -0.73527,
+                    0.64,
+                    0.213072
+                  ],
+                  [
+                    -0.73527,
+                    0.64,
+                    0.583227
+                  ],
+                  [
+                    -0.73527,
+                    0.64,
+                    0.953381
+                  ],
+                  [
+                    -0.73527,
+                    0.64,
+                    1.323536
+                  ],
+                  [
+                    -0.73527,
+                    0.999333,
+                    0.213072
+                  ],
+                  [
+                    -0.73527,
+                    0.999333,
+                    0.583227
+                  ],
+                  [
+                    -0.73527,
+                    0.999333,
+                    0.953381
+                  ],
+                  [
+                    -0.73527,
+                    0.999333,
+                    1.323536
+                  ],
+                  [
+                    -0.73527,
+                    1.358667,
+                    0.213072
+                  ],
+                  [
+                    -0.73527,
+                    1.358667,
+                    0.583227
+                  ],
+                  [
+                    -0.73527,
+                    1.358667,
+                    0.953381
+                  ],
+                  [
+                    -0.73527,
+                    1.358667,
+                    1.323536
+                  ],
+                  [
+                    -0.73527,
+                    1.718,
+                    0.213072
+                  ],
+                  [
+                    -0.73527,
+                    1.718,
+                    0.583227
+                  ],
+                  [
+                    -0.73527,
+                    1.718,
+                    0.953381
+                  ],
+                  [
+                    -0.73527,
+                    1.718,
+                    1.323536
+                  ]
+                ],
+                "hinge": {
+                  "pivot": [
+                    -0.90765,
+                    1.292095,
+                    1.433536
+                  ],
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "angle": 1.15,
+                  "actuator": "doorFrontRight"
+                }
+              },
+              {
+                "id": "doorRearRight",
+                "role": "panel",
+                "center": [
+                  -0.90765,
+                  1.292095,
+                  0.071072
+                ],
+                "radius": 0.22,
+                "massFraction": 0.01,
+                "breakSpeed": 9,
+                "nodes": [
+                  "doorRearRight"
+                ],
+                "probes": [
+                  [
+                    -0.8985,
+                    0.64,
+                    -0.398116
+                  ],
+                  [
+                    -0.8985,
+                    0.64,
+                    -0.038928
+                  ],
+                  [
+                    -0.8985,
+                    0.999333,
+                    -0.398116
+                  ],
+                  [
+                    -0.8985,
+                    0.999333,
+                    -0.038928
+                  ],
+                  [
+                    -0.8985,
+                    1.358667,
+                    -0.398116
+                  ],
+                  [
+                    -0.8985,
+                    1.358667,
+                    -0.038928
+                  ],
+                  [
+                    -0.8985,
+                    1.718,
+                    -0.398116
+                  ],
+                  [
+                    -0.8985,
+                    1.718,
+                    -0.038928
+                  ],
+                  [
+                    -0.73527,
+                    0.64,
+                    -0.398116
+                  ],
+                  [
+                    -0.73527,
+                    0.64,
+                    -0.038928
+                  ],
+                  [
+                    -0.73527,
+                    0.999333,
+                    -0.398116
+                  ],
+                  [
+                    -0.73527,
+                    0.999333,
+                    -0.038928
+                  ],
+                  [
+                    -0.73527,
+                    1.358667,
+                    -0.398116
+                  ],
+                  [
+                    -0.73527,
+                    1.358667,
+                    -0.038928
+                  ],
+                  [
+                    -0.73527,
+                    1.718,
+                    -0.398116
+                  ],
+                  [
+                    -0.73527,
+                    1.718,
+                    -0.038928
+                  ]
+                ],
+                "hinge": {
+                  "pivot": [
+                    -0.90765,
+                    1.292095,
+                    0.071072
+                  ],
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "angle": 1.15,
+                  "actuator": "doorRearRight"
+                }
+              },
+              {
+                "id": "doorFrontLeft",
+                "role": "panel",
+                "center": [
+                  0.90765,
+                  1.292095,
+                  1.433536
+                ],
+                "radius": 0.22,
+                "massFraction": 0.01,
+                "breakSpeed": 9,
+                "nodes": [
+                  "doorFrontLeft"
+                ],
+                "probes": [
+                  [
+                    0.73527,
+                    0.64,
+                    0.213072
+                  ],
+                  [
+                    0.73527,
+                    0.64,
+                    0.583227
+                  ],
+                  [
+                    0.73527,
+                    0.64,
+                    0.953381
+                  ],
+                  [
+                    0.73527,
+                    0.64,
+                    1.323536
+                  ],
+                  [
+                    0.73527,
+                    0.999333,
+                    0.213072
+                  ],
+                  [
+                    0.73527,
+                    0.999333,
+                    0.583227
+                  ],
+                  [
+                    0.73527,
+                    0.999333,
+                    0.953381
+                  ],
+                  [
+                    0.73527,
+                    0.999333,
+                    1.323536
+                  ],
+                  [
+                    0.73527,
+                    1.358667,
+                    0.213072
+                  ],
+                  [
+                    0.73527,
+                    1.358667,
+                    0.583227
+                  ],
+                  [
+                    0.73527,
+                    1.358667,
+                    0.953381
+                  ],
+                  [
+                    0.73527,
+                    1.358667,
+                    1.323536
+                  ],
+                  [
+                    0.73527,
+                    1.718,
+                    0.213072
+                  ],
+                  [
+                    0.73527,
+                    1.718,
+                    0.583227
+                  ],
+                  [
+                    0.73527,
+                    1.718,
+                    0.953381
+                  ],
+                  [
+                    0.73527,
+                    1.718,
+                    1.323536
+                  ],
+                  [
+                    1.080491,
+                    0.64,
+                    0.213072
+                  ],
+                  [
+                    1.080491,
+                    0.64,
+                    0.583227
+                  ],
+                  [
+                    1.080491,
+                    0.64,
+                    0.953381
+                  ],
+                  [
+                    1.080491,
+                    0.64,
+                    1.323536
+                  ],
+                  [
+                    1.080491,
+                    0.999333,
+                    0.213072
+                  ],
+                  [
+                    1.080491,
+                    0.999333,
+                    0.583227
+                  ],
+                  [
+                    1.080491,
+                    0.999333,
+                    0.953381
+                  ],
+                  [
+                    1.080491,
+                    0.999333,
+                    1.323536
+                  ],
+                  [
+                    1.080491,
+                    1.358667,
+                    0.213072
+                  ],
+                  [
+                    1.080491,
+                    1.358667,
+                    0.583227
+                  ],
+                  [
+                    1.080491,
+                    1.358667,
+                    0.953381
+                  ],
+                  [
+                    1.080491,
+                    1.358667,
+                    1.323536
+                  ],
+                  [
+                    1.080491,
+                    1.718,
+                    0.213072
+                  ],
+                  [
+                    1.080491,
+                    1.718,
+                    0.583227
+                  ],
+                  [
+                    1.080491,
+                    1.718,
+                    0.953381
+                  ],
+                  [
+                    1.080491,
+                    1.718,
+                    1.323536
+                  ]
+                ],
+                "hinge": {
+                  "pivot": [
+                    0.90765,
+                    1.292095,
+                    1.433536
+                  ],
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "angle": -1.15,
+                  "actuator": "doorFrontLeft"
+                }
+              },
+              {
+                "id": "doorRearLeft",
+                "role": "panel",
+                "center": [
+                  0.90765,
+                  1.292095,
+                  0.071072
+                ],
+                "radius": 0.22,
+                "massFraction": 0.01,
+                "breakSpeed": 9,
+                "nodes": [
+                  "doorRearLeft"
+                ],
+                "probes": [
+                  [
+                    0.73527,
+                    0.64,
+                    -0.398116
+                  ],
+                  [
+                    0.73527,
+                    0.64,
+                    -0.038928
+                  ],
+                  [
+                    0.73527,
+                    0.999333,
+                    -0.398116
+                  ],
+                  [
+                    0.73527,
+                    0.999333,
+                    -0.038928
+                  ],
+                  [
+                    0.73527,
+                    1.358667,
+                    -0.398116
+                  ],
+                  [
+                    0.73527,
+                    1.358667,
+                    -0.038928
+                  ],
+                  [
+                    0.73527,
+                    1.718,
+                    -0.398116
+                  ],
+                  [
+                    0.73527,
+                    1.718,
+                    -0.038928
+                  ],
+                  [
+                    0.8985,
+                    0.64,
+                    -0.398116
+                  ],
+                  [
+                    0.8985,
+                    0.64,
+                    -0.038928
+                  ],
+                  [
+                    0.8985,
+                    0.999333,
+                    -0.398116
+                  ],
+                  [
+                    0.8985,
+                    0.999333,
+                    -0.038928
+                  ],
+                  [
+                    0.8985,
+                    1.358667,
+                    -0.398116
+                  ],
+                  [
+                    0.8985,
+                    1.358667,
+                    -0.038928
+                  ],
+                  [
+                    0.8985,
+                    1.718,
+                    -0.398116
+                  ],
+                  [
+                    0.8985,
+                    1.718,
+                    -0.038928
+                  ]
+                ],
+                "hinge": {
+                  "pivot": [
+                    0.90765,
+                    1.292095,
+                    0.071072
+                  ],
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "angle": -1.15,
+                  "actuator": "doorRearLeft"
+                }
+              },
+              {
+                "id": "hood",
+                "role": "panel",
+                "center": [
+                  0,
+                  1.292095,
+                  1.493536
+                ],
+                "radius": 0.22,
+                "massFraction": 0.01,
+                "breakSpeed": 9,
+                "nodes": [
+                  "hood"
+                ],
+                "probes": [
+                  [
+                    -0.65646,
+                    0.96492,
+                    1.603536
+                  ],
+                  [
+                    -0.65646,
+                    0.96492,
+                    1.951024
+                  ],
+                  [
+                    -0.65646,
+                    0.96492,
+                    2.298512
+                  ],
+                  [
+                    -0.65646,
+                    0.96492,
+                    2.646
+                  ],
+                  [
+                    -0.65646,
+                    1.20688,
+                    1.603536
+                  ],
+                  [
+                    -0.65646,
+                    1.20688,
+                    1.951024
+                  ],
+                  [
+                    -0.65646,
+                    1.20688,
+                    2.298512
+                  ],
+                  [
+                    -0.65646,
+                    1.20688,
+                    2.646
+                  ],
+                  [
+                    -0.21882,
+                    0.96492,
+                    1.603536
+                  ],
+                  [
+                    -0.21882,
+                    0.96492,
+                    1.951024
+                  ],
+                  [
+                    -0.21882,
+                    0.96492,
+                    2.298512
+                  ],
+                  [
+                    -0.21882,
+                    0.96492,
+                    2.646
+                  ],
+                  [
+                    -0.21882,
+                    1.20688,
+                    1.603536
+                  ],
+                  [
+                    -0.21882,
+                    1.20688,
+                    1.951024
+                  ],
+                  [
+                    -0.21882,
+                    1.20688,
+                    2.298512
+                  ],
+                  [
+                    -0.21882,
+                    1.20688,
+                    2.646
+                  ],
+                  [
+                    0.21882,
+                    0.96492,
+                    1.603536
+                  ],
+                  [
+                    0.21882,
+                    0.96492,
+                    1.951024
+                  ],
+                  [
+                    0.21882,
+                    0.96492,
+                    2.298512
+                  ],
+                  [
+                    0.21882,
+                    0.96492,
+                    2.646
+                  ],
+                  [
+                    0.21882,
+                    1.20688,
+                    1.603536
+                  ],
+                  [
+                    0.21882,
+                    1.20688,
+                    1.951024
+                  ],
+                  [
+                    0.21882,
+                    1.20688,
+                    2.298512
+                  ],
+                  [
+                    0.21882,
+                    1.20688,
+                    2.646
+                  ],
+                  [
+                    0.65646,
+                    0.96492,
+                    1.603536
+                  ],
+                  [
+                    0.65646,
+                    0.96492,
+                    1.951024
+                  ],
+                  [
+                    0.65646,
+                    0.96492,
+                    2.298512
+                  ],
+                  [
+                    0.65646,
+                    0.96492,
+                    2.646
+                  ],
+                  [
+                    0.65646,
+                    1.20688,
+                    1.603536
+                  ],
+                  [
+                    0.65646,
+                    1.20688,
+                    1.951024
+                  ],
+                  [
+                    0.65646,
+                    1.20688,
+                    2.298512
+                  ],
+                  [
+                    0.65646,
+                    1.20688,
+                    2.646
+                  ]
+                ],
+                "hinge": {
+                  "pivot": [
+                    0,
+                    1.292095,
+                    1.493536
+                  ],
+                  "axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "angle": -1.05,
+                  "actuator": "hood"
+                }
+              },
+              {
+                "id": "trunk",
+                "role": "panel",
+                "center": [
+                  0,
+                  0.65,
+                  -2.786
+                ],
+                "radius": 0.22,
+                "massFraction": 0.01,
+                "breakSpeed": 9,
+                "nodes": [
+                  "trunk"
+                ],
+                "probes": [
+                  [
+                    -0.75731,
+                    0.76,
+                    -2.800098
+                  ],
+                  [
+                    -0.75731,
+                    1.188095,
+                    -2.800098
+                  ],
+                  [
+                    -0.252437,
+                    0.76,
+                    -2.800098
+                  ],
+                  [
+                    -0.252437,
+                    1.188095,
+                    -2.800098
+                  ],
+                  [
+                    0.252437,
+                    0.76,
+                    -2.800098
+                  ],
+                  [
+                    0.252437,
+                    1.188095,
+                    -2.800098
+                  ],
+                  [
+                    0.75731,
+                    0.76,
+                    -2.800098
+                  ],
+                  [
+                    0.75731,
+                    1.188095,
+                    -2.800098
+                  ]
+                ],
+                "hinge": {
+                  "pivot": [
+                    0,
+                    0.65,
+                    -2.786
+                  ],
+                  "axis": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "angle": -1.55,
+                  "actuator": "trunk"
+                }
+              }
+            ],
+            "corneringStiffness": 15.6,
+            "rollStiffness": 0.094,
+            "pitchStiffness": 0.048,
+            "suspensionFrequency": 1.41,
+            "suspensionDamping": 0.46,
+            "rollBalance": 0.56,
+            "brakeBias": 0.69,
+            "aerodynamicLift": 0.000067,
+            "looseSurfaceGrip": 0.3,
+            "powertrain": {
+              "power": 183000,
+              "peakPowerRpm": 4000,
+              "redline": 4800,
+              "curve": "gasoline",
+              "gears": [
+                17.164,
+                7.572,
+                3.927,
+                2.14
+              ],
+              "efficiency": 0.935
+            },
+            "wheels": {},
+            "stabilityControl": false,
+            "tractionControl": false
+          },
+          "visual": {
+            "wheelNodes": [
+              "wheel-front-left",
+              "wheel-front-right",
+              "wheel-rear-left",
+              "wheel-rear-right"
+            ],
+            "frontWheelNodes": [
+              "wheel-front-left",
+              "wheel-front-right"
+            ],
+            "paintMaterial": "vehicle-paint-and-trim",
+            "interior": {
+              "nodes": [
+                "cabin",
+                "steering-wheel"
+              ],
+              "bindings": [
+                {
+                  "node": "steering-wheel",
+                  "source": "steering",
+                  "property": "rotation",
+                  "axis": "z",
+                  "scale": 2.5
+                },
+                {
+                  "node": "speed-needle",
+                  "source": "speed",
+                  "property": "rotation",
+                  "axis": "z",
+                  "scale": 0.065,
+                  "min": 0,
+                  "max": 3.9
+                }
+              ]
+            },
+            "animation": {
+              "sources": {
+                "hood": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "hood"
+                  ]
+                },
+                "trunk": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "trunk"
+                  ]
+                },
+                "headlights": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "headlights"
+                  ]
+                },
+                "wipers": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "wipers"
+                  ]
+                },
+                "doorFrontRight": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "doorFrontRight"
+                  ]
+                },
+                "doorRearRight": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "doorRearRight"
+                  ]
+                },
+                "doorFrontLeft": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "doorFrontLeft"
+                  ]
+                },
+                "doorRearLeft": {
+                  "component": "vehicleState",
+                  "path": [
+                    "actuators",
+                    "doorRearLeft"
+                  ]
+                }
+              },
+              "bindings": [
+                {
+                  "node": "doorFrontRight",
+                  "source": "doorFrontRight",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": 1.15
+                },
+                {
+                  "node": "doorRearRight",
+                  "source": "doorRearRight",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": 1.15
+                },
+                {
+                  "node": "doorFrontLeft",
+                  "source": "doorFrontLeft",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": -1.15
+                },
+                {
+                  "node": "doorRearLeft",
+                  "source": "doorRearLeft",
+                  "property": "rotation",
+                  "axis": "y",
+                  "scale": -1.15
+                },
+                {
+                  "node": "hood",
+                  "source": "hood",
+                  "property": "rotation",
+                  "axis": "x",
+                  "scale": -1.05
+                },
+                {
+                  "node": "trunk",
+                  "source": "trunk",
+                  "property": "rotation",
+                  "axis": "x",
+                  "scale": -1.55
+                },
+                {
+                  "node": "wiper--1",
+                  "source": "wipers",
+                  "property": "rotation",
+                  "axis": "z",
+                  "keys": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.5,
+                      1.35
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "ease": "smooth"
+                },
+                {
+                  "node": "wiper-1",
+                  "source": "wipers",
+                  "property": "rotation",
+                  "axis": "z",
+                  "keys": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.5,
+                      1.35
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "ease": "smooth"
+                },
+                {
+                  "node": "headlights-lit",
+                  "source": "headlights",
+                  "property": "visible",
+                  "scale": 1
+                }
+              ]
+            }
+          }
+        },
+        "vehicleInput": {
+          "throttle": 0,
+          "steering": 0,
+          "brake": false
+        },
+        "mountable": {
+          "seats": [
+            {
+              "id": "driver",
+              "role": "driver",
+              "position": [
+                0.464,
+                1.6275,
+                0.5483
+              ]
+            }
+          ],
+          "entries": [
+            [
+              1.4247,
+              0,
+              0.5483
+            ]
+          ],
+          "exits": [
+            [
+              1.5247,
+              0,
+              0.5483
+            ],
+            [
+              -1.5247,
+              0,
+              0.5483
+            ]
+          ],
+          "reach": 2.5
+        },
+        "ambientRole": {
+          "role": "car",
+          "weight": 1,
+          "colors": [
+            "#2d4675"
+          ]
+        },
+        "vehicleState": {
+          "speed": 0,
+          "steer": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "vy": 0,
+          "wheelAngle": 0,
+          "grounded": true,
+          "waitingForTerrain": false
+        },
+        "audioSource": {
+          "sound": "vehicle.engine.car",
+          "loop": true,
+          "pitch": 0.86,
+          "gain": 1.1,
+          "when": {
+            "self.occupied": true
+          },
+          "pitchFrom": {
+            "signal": "vehicleState.rpm",
+            "curve": [
+              [
+                0,
+                0.7
+              ],
+              [
+                800,
+                0.8
+              ],
+              [
+                2880,
+                1.35
+              ],
+              [
+                4800,
+                1.9
+              ]
+            ]
+          },
+          "gainFrom": {
+            "signal": "vehicleState.engineLoad",
+            "curve": [
+              [
+                0,
+                0.6
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        }
+      },
+      "assets": [
+        "molen.entities.vehicle.dodge_ram_1500_1999"
+      ]
+    }
+  }
+}

@@ -45,7 +45,8 @@ schemes identify a period or operator for simulation only, and a host can replac
 
 ## Real road vehicle and motorhome identities
 
-106 road vehicles (the U.S., regional, 2005–2024 variety and MINI/Acura collections) and one
+110 road vehicles (the U.S., regional, 2005–2024 variety, MINI/Acura and Mercedes-AMG/Dodge
+collections) and one
 motorhome (the 2022 Winnebago View 24D, dimensioned from Winnebago's 2022 brochure) use
 manufacturer, model and model-year names — and, for the road vehicles, a trim name — to identify
 what each original polygonal interpretation depicts. The names live in asset IDs, labels and

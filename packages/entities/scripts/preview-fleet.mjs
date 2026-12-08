@@ -206,6 +206,11 @@ async function collections(all) {
       interiors: 'mini-acura-interiors',
       slugs: await roster('mini-acura.json'),
     },
+    {
+      name: 'mercedes-dodge',
+      interiors: 'mercedes-dodge-interiors',
+      slugs: await roster('mercedes-dodge.json'),
+    },
   ];
   const listed = new Set(sheets.flatMap((s) => s.slugs));
   const rest = (category) =>

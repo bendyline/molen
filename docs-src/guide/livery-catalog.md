@@ -6,7 +6,7 @@ Find each vehicle’s livery ids, photograph links and adaptation notes in this 
 
 ## Evidence and scope
 
-All 560 choices across 202 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
+All 575 choices across 206 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2 to 4. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
 
 Paint values are visual estimates, not measured paint codes. Camouflage uses approximate masks; complex emblems and small stencils may be omitted. Generic Bendy bodies adapt finishes from the photographed real vehicles. Each entry explains its scope. Source photos are linked for inspection and attribution; they are not shipped as textures.
 
@@ -1184,6 +1184,19 @@ Type: `molen.entities.aircraft.uh_60m`.
 
 ## Cars, trucks and RVs
 
+### 1999 Dodge Ram 1500
+
+Type: `molen.entities.vehicle.dodge_ram_1500_1999`.
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `patriot-blue` | Patriot Blue Pearl | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_RAM_2500_front_20071031.jpg) |
+| `bright-white` | Bright White | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_SLT_V8_Quad_Cab_4x4_1999_(14908406316).jpg) |
+| `light-driftwood` | Light Driftwood Satin Glow | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_V8_SLT_Laramie_Quad_Cab_1999_(16618133525).jpg) |
+| `flame-red` | Flame Red | [Photo](https://commons.wikimedia.org/wiki/File:1996_Dodge_Ram_1500_Side_view.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
 ### 2005 Chevrolet SSR
 
 Type: `molen.entities.vehicle.chevrolet_ssr_2005`.
@@ -1225,6 +1238,18 @@ Type: `molen.entities.vehicle.scion_xb_2006`.
 | --- | --- | --- |
 | `silver` | Silver | [Photo](https://commons.wikimedia.org/wiki/File:2006_Scion_xB_.jpg) |
 | `burgundy` | Burgundy | [Photo](https://commons.wikimedia.org/wiki/File:2006_Scion_xB_with_Toyota_bB_badge_and_Japanese_plate_(LHD).jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
+### 2007 Dodge Ram 2500
+
+Type: `molen.entities.vehicle.dodge_ram_2500_2007`.
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `bright-silver` | Bright Silver Metallic | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_SLT_2007_(50215770643).jpg) |
+| `flame-red` | Flame Red | [Photo](https://commons.wikimedia.org/wiki/File:06-07_Dodge_Ram_2500.jpg) |
+| `brilliant-black` | Brilliant Black Crystal Pearl | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_Quad_Cab_2008_(14859130376).jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -1538,6 +1563,19 @@ Type: `molen.entities.vehicle.mercedes_benz_sprinter_2019`.
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
+### 2020 Dodge Charger
+
+Type: `molen.entities.vehicle.dodge_charger_2020`.
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `go-mango` | Go Mango | [Photo](https://commons.wikimedia.org/wiki/File:19_Dodge_Charger_RT.jpg) |
+| `white-knuckle` | White Knuckle | [Photo](https://commons.wikimedia.org/wiki/File:21_Dodge_Charger_RT.jpg) |
+| `indigo-blue` | IndiGo Blue | [Photo](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_Scat_Pack,_rear_right_(Cruisin%27_the_River_Lowellville_Car_Show,_June_19th,_2023).jpg) |
+| `triple-nickel` | Triple Nickel | [Photo](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_in_Triple_Nickel_1of2.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
 ### 2020 Hyundai Veloster
 
 Type: `molen.entities.vehicle.hyundai_veloster_2020`.
@@ -1557,6 +1595,19 @@ Type: `molen.entities.vehicle.lincoln_continental_2020`.
 | --- | --- | --- |
 | `infinite-black` | Infinite Black | [Photo](https://commons.wikimedia.org/wiki/File:2020_Lincoln_Continental_Reserve_Luxury_Package_in_Infinite_Black,_Front_Left,_05-18-2023.jpg) |
 | `reserve-white` | Reserve white | [Photo](https://commons.wikimedia.org/wiki/File:2018_Lincoln_Continental_Reserve,_Rear_Right,_05-18-2020.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
+### 2020 Mercedes-AMG SLC 43
+
+Type: `molen.entities.vehicle.mercedes_amg_slc_43_2020`.
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `polar-white` | Polar White | [Photo](https://commons.wikimedia.org/wiki/File:Moscow,_Mercedes-Benz_SLC_43_AMG_white,_May_2026_01.jpg) |
+| `sun-yellow` | Sun Yellow | [Photo](https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_AMG_SLC_43.jpg) |
+| `selenite-grey` | Selenite Grey metallic | [Photo](https://commons.wikimedia.org/wiki/File:2016_Mercedes_SLC_43_AMG_Auto.jpg) |
+| `obsidian-black` | Obsidian Black metallic | [Photo](https://commons.wikimedia.org/wiki/File:Mercedes_AMG_SLC_43_Photo_2020_Free_image_(49646986578).jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3464,3 +3515,18 @@ Attribution and license labels below describe the linked source photographs. No 
 610. [OV-10As of VMO-4, 1990 (USMC, public domain)](https://commons.wikimedia.org/wiki/File:OV-10As_VMO-4_1990.JPEG)
 611. [OV-10B 99+18 in Luftwaffe target-tug colors (CC0)](https://commons.wikimedia.org/wiki/File:North_American_Rockwell_OV-10B_Bronco_Luftwaffe_99%2B18,_pic1.JPG)
 612. [OV-10A FAC 2223 of the Colombian Air Force (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:FAC2223_North_American_OV-10A_Bronco_Colombian_Air_Force_(7501643166).jpg)
+613. [19 Dodge Charger RT.jpg — HJUdall (CC0)](https://commons.wikimedia.org/wiki/File:19_Dodge_Charger_RT.jpg)
+614. [21 Dodge Charger RT.jpg — HJUdall (CC0)](https://commons.wikimedia.org/wiki/File:21_Dodge_Charger_RT.jpg)
+615. [2021 Dodge Charger Scat Pack, rear right (Cruisin' the River Lowellville Car Show, June 19th, 2023).jpg — MercurySable99 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_Scat_Pack,_rear_right_(Cruisin%27_the_River_Lowellville_Car_Show,_June_19th,_2023).jpg)
+616. [2021 Dodge Charger in Triple Nickel 1of2.jpg — CZmarlin (Christopher Ziemnowicz) (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_in_Triple_Nickel_1of2.jpg)
+617. [Moscow, Mercedes-Benz SLC 43 AMG white, May 2026 01.jpg — Retired electrician (CC0)](https://commons.wikimedia.org/wiki/File:Moscow,_Mercedes-Benz_SLC_43_AMG_white,_May_2026_01.jpg)
+618. [2020 Mercedes-Benz AMG SLC 43.jpg — Joost J. Bakker (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_AMG_SLC_43.jpg)
+619. [2016 Mercedes SLC 43 AMG Auto.jpg — Calreyn88 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2016_Mercedes_SLC_43_AMG_Auto.jpg)
+620. [Mercedes AMG SLC 43 Photo 2020 Free image (49646986578).jpg — Autobilder Gratis (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Mercedes_AMG_SLC_43_Photo_2020_Free_image_(49646986578).jpg)
+621. [Dodge RAM 2500 front 20071031.jpg — Rudolf Stricker (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Dodge_RAM_2500_front_20071031.jpg)
+622. [Dodge Ram 1500 SLT V8 Quad Cab 4x4 1999 (14908406316).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_SLT_V8_Quad_Cab_4x4_1999_(14908406316).jpg)
+623. [Dodge Ram 1500 V8 SLT Laramie Quad Cab 1999 (16618133525).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_V8_SLT_Laramie_Quad_Cab_1999_(16618133525).jpg)
+624. [1996 Dodge Ram 1500 Side view.jpg — NickWilson1964 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:1996_Dodge_Ram_1500_Side_view.jpg)
+625. [Dodge Ram 2500 SLT 2007 (50215770643).jpg — RL GNZLZ from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_SLT_2007_(50215770643).jpg)
+626. [06-07 Dodge Ram 2500.jpg — IFCAR (Public domain)](https://commons.wikimedia.org/wiki/File:06-07_Dodge_Ram_2500.jpg)
+627. [Dodge Ram 2500 Quad Cab 2008 (14859130376).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_Quad_Cab_2008_(14859130376).jpg)
