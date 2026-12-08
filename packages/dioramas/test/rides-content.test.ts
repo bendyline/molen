@@ -172,14 +172,15 @@ describe('park rides', () => {
   }, async () => {
     const balloon = await play('tethered-balloon');
     const [gondola] = balloon.mounts?.() ?? [];
-    expect(gondola?.title).toBe('Tethered balloon');
-    expect(gondola?.seats.filter((seat) => !seat.occupied).length).toBeGreaterThanOrEqual(5);
+    if (!gondola) throw new Error('the tethered balloon has no gondola');
+    expect(gondola.title).toBe('Tethered balloon');
+    expect(gondola.seats.filter((seat) => !seat.occupied).length).toBeGreaterThanOrEqual(5);
     let highest = 0;
     let lowestLater = Infinity;
     // A tenth of a second a step: the visual runs a few ticks a frame at most.
     for (let tick = 0; tick < 265 * 30; tick += 3) {
       balloon.update(3 / 30);
-      const y = balloon.pose?.(gondola!.entity)?.position[1] ?? 0;
+      const y = balloon.pose?.(gondola.entity)?.position[1] ?? 0;
       highest = Math.max(highest, y);
       if (tick > 200 * 30) lowestLater = Math.min(lowestLater, y);
     }
@@ -197,7 +198,10 @@ describe('park rides', () => {
         string,
         { pos?: Vec3; rot?: number[]; mode?: string }
       >;
-      const [x, y, z] = components.transform!.pos!;
+      const pos = components.transform?.pos;
+      const rot = components.transform?.rot;
+      if (!pos || !rot) throw new Error(`${person.id} has no placed transform`);
+      const [x, y, z] = pos;
       // attraction_amphitheater: rings round (0, -4), row k from radius 5 + k, its seat 0.4 (k + 1) m up.
       const r = Math.hypot(x, z + 4);
       const row = Math.floor(r - 5);
@@ -205,13 +209,17 @@ describe('park rides', () => {
       expect(row, person.id).toBeLessThanOrEqual(6);
       expect(y, person.id).toBeCloseTo(0.4 * (row + 1) + 0.05, 5);
       expect(components.figureIntent?.mode, person.id).toBe('sit');
-      for (let i = 0; i < 3; i++) {
-        expect([x, y, z][i]!).toBeGreaterThanOrEqual(bounds.min[i]!);
-        expect([x, y, z][i]!).toBeLessThanOrEqual(bounds.max[i]!);
+      for (const [value, low, high] of [
+        [x, bounds.min[0], bounds.max[0]],
+        [y, bounds.min[1], bounds.max[1]],
+        [z, bounds.min[2], bounds.max[2]],
+      ] as const) {
+        expect(value).toBeGreaterThanOrEqual(low);
+        expect(value).toBeLessThanOrEqual(high);
       }
       // Facing the stage (behind the focus, toward -Z).
       const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(
-        new THREE.Quaternion(...(components.transform!.rot as [number, number, number, number])),
+        new THREE.Quaternion(...(rot as [number, number, number, number])),
       );
       expect(forward.dot(new THREE.Vector3(-x, 0, -9 - z).normalize()), person.id).toBeGreaterThan(
         0.99,

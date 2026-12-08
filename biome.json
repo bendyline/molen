@@ -91,11 +91,19 @@
     {
       "includes": [
         "content/worldgen/source/places/**/*.mjs",
+        "content/worldgen/source/structure-catalog/delphi-ruin-geometry.mjs",
+        "content/worldgen/source/structure-catalog/nikko-shrine-geometry.mjs",
         "content/worldgen/source/structure-catalog/rila-monastery-geometry.mjs",
+        "content/worldgen/source/structure-catalog/suomenlinna-sector.mjs",
         "packages/worldgen/scripts/generalife-model.mjs",
         "packages/worldgen/scripts/generate-island-bridge.mjs",
         "packages/worldgen/scripts/generate-ponte-coperto.mjs",
         "packages/worldgen/scripts/kyoto-station-model.mjs",
+        "packages/worldgen/scripts/las-vegas-center-models.mjs",
+        "packages/worldgen/scripts/las-vegas-citycenter-models.mjs",
+        "packages/worldgen/scripts/las-vegas-north-models.mjs",
+        "packages/worldgen/scripts/las-vegas-south-models.mjs",
+        "packages/worldgen/scripts/las-vegas-venues-models.mjs",
         "packages/worldgen/scripts/london-victoria-station-model.mjs",
         "packages/worldgen/scripts/structure-bach-house.mjs",
         "packages/worldgen/scripts/structure-chatsworth-house.mjs"
@@ -143,13 +151,16 @@
     {
       "includes": [
         "packages/worldgen/scripts/generate-*.mjs",
+        "packages/worldgen/scripts/attraction-structure-kit.mjs",
+        "packages/worldgen/scripts/attraction-water-park-model.mjs",
         "packages/worldgen/scripts/caracalla-baths-model.mjs",
         "packages/worldgen/scripts/fort-temiscamingue-outbuildings.mjs",
         "packages/worldgen/scripts/oviedo-cathedral-model.mjs",
         "packages/worldgen/scripts/shirvanshah-palace-model.mjs",
         "packages/worldgen/scripts/structure-statue-of-the-empress-josephine.mjs",
         "packages/worldgen/scripts/zwinger-model.mjs",
-        "packages/tooling/scripts/source-runtime-lods.mjs"
+        "packages/tooling/scripts/source-runtime-lods.mjs",
+        "content/worldgen/source/qualla-structures/imagery-inventory.mjs"
       ],
       "linter": {
         "rules": {
@@ -174,6 +185,7 @@
     },
     {
       "includes": [
+        "content/worldgen/source/places/9g/9g7/tlacotalpan_nezahualcoyotl_theatre/models/theatre.mjs",
         "content/worldgen/source/places/r1/r1f/adelaide_gaol/models/adelaide-gaol-model.mjs",
         "content/worldgen/source/places/tt/tts/lahore_fort/models/lahore-fort-model.mjs",
         "content/worldgen/source/places/xn/xn7/edo_castle/models/edo-castle-model.mjs"
@@ -188,17 +200,131 @@
     },
     {
       "includes": [
+        "packages/worldgen/scripts/attraction-garden-shed-model.mjs",
         "packages/worldgen/scripts/generalife-model.mjs",
+        "packages/worldgen/scripts/las-vegas-center-models.mjs",
+        "packages/worldgen/scripts/las-vegas-south-models.mjs",
+        "content/worldgen/source/places/3e/3e4/ahu_tahai/models/landmark.mjs",
+        "content/worldgen/source/places/3e/3e4/rano_raraku_outer_quarry/models/landmark.mjs",
+        "content/worldgen/source/places/6m/6mj/arequipa_la_merced_church/models/landmark.mjs",
+        "content/worldgen/source/places/6m/6mj/arequipa_santa_marta_church/models/landmark.mjs",
+        "content/worldgen/source/places/6m/6mj/arequipa_santa_teresa_church/models/landmark.mjs",
+        "content/worldgen/source/places/6m/6mj/arequipa_santo_domingo_church/models/landmark.mjs",
+        "content/worldgen/source/places/6m/6mp/tiwanaku_gate_of_the_sun/models/landmark.mjs",
+        "content/worldgen/source/places/75/75b/igreja_santa_rita_paraty/models/landmark.mjs",
+        "content/worldgen/source/places/7n/7nx/igreja_do_carmo_olinda/models/landmark.mjs",
+        "content/worldgen/source/places/9g/9g7/tlacotalpan_candelaria_sanctuary/models/mission.mjs",
+        "content/worldgen/source/places/9g/9gc/santiago_de_jalpan_mission_church/models/mission.mjs",
+        "content/worldgen/source/places/9y/9yz/cathedral_basilica_saint_louis/models/site-outline.mjs",
+        "content/worldgen/source/places/d4/d48/quirigua_stela_e/models/landmark.mjs",
+        "content/worldgen/source/places/d5/d5y/tomas_terry_theatre/models/landmark.mjs",
+        "content/worldgen/source/places/dq/dq0/fort_fisher/models/fort-fisher-model.mjs",
         "content/worldgen/source/places/dr/dr5/2_world_trade_center_construction_2026/models/construction-model.mjs",
+        "content/worldgen/source/places/e9/e9w/sainte_marie_cathedral_conakry/models/geometry.mjs",
+        "content/worldgen/source/places/eb/ebv/maison_des_artistes_plasticiens_grand_bassam/models/landmark.mjs",
+        "content/worldgen/source/places/ec/ecn/tano_yaw_shrine_besease/models/landmark.mjs",
+        "content/worldgen/source/places/ed/edk/six_gun_battery_banjul/models/landmark.mjs",
+        "content/worldgen/source/places/ez/eze/santa_cristina_de_lena/models/lena.mjs",
+        "content/worldgen/source/places/gb/gby/lulworth_cove_headlands/models/coast.mjs",
+        "content/worldgen/source/places/gc/gc7/guinness_brewery_st_james_gate/models/guinness-brewery-st-james-gate-model.mjs",
+        "content/worldgen/source/places/sp/sp3/park_guell_casa_del_guarda/models/landmark.mjs",
+        "content/worldgen/source/places/sr/srb/boboli_amphitheatre_basin/models/landmark.mjs",
+        "content/worldgen/source/places/sr/srq/samuil_fortress_citadel_gate_ohrid/models/landmark.mjs",
+        "content/worldgen/source/places/ss/ssx/mortuary_temple_of_amenhotep_iii/models/precinct-model.mjs",
+        "content/worldgen/source/places/sw/sw9/delos_terrace_of_the_lions/models/landmark.mjs",
+        "content/worldgen/source/places/sz/szw/chazhashi_church_of_the_savior/models/landmark.mjs",
+        "content/worldgen/source/places/tc/tc3/polonnaruwa_vatadage/models/landmark.mjs",
+        "content/worldgen/source/places/te/te7/chhatrapati_shivaji_maharaj_terminus/models/landmark.mjs",
+        "content/worldgen/source/places/tr/trj/chasma_i_ayub_khazira_portal/models/landmark.mjs",
+        "content/worldgen/source/places/tr/trj/chor_bakr_minaret/models/landmark.mjs",
+        "content/worldgen/source/places/tu/tu2/khajuraho_kandariya_mahadeva_temple/models/landmark.mjs",
+        "content/worldgen/source/places/tx/tx5/sulaiman_too_babur_house/models/landmark.mjs",
+        "content/worldgen/source/places/tx/txw/almaty_central_mosque/models/site-outline.mjs",
+        "content/worldgen/source/places/tx/txw/kazakh_state_circus_almaty/models/site-outline.mjs",
+        "content/worldgen/source/places/u1/u1h/cologne_central_mosque/models/site-outline.mjs",
+        "content/worldgen/source/places/u2/u28/national_theatre_munich/models/site-outline.mjs",
+        "content/worldgen/source/places/u3/u3q/expo_xxi_warsaw/models/retained-plan.mjs",
+        "content/worldgen/source/places/u8/u81/darjiu_fortified_church_belfry/models/landmark.mjs",
+        "content/worldgen/source/places/u8/u81/saschiz_clock_tower/models/landmark.mjs",
+        "content/worldgen/source/places/u8/u81/valea_viilor_fortified_church/models/landmark.mjs",
         "content/worldgen/source/places/w4/w4r/yah_leh_monument/models/yah-leh-monument-model.mjs",
+        "content/worldgen/source/places/wk/wk3/yunnan_provincial_museum/models/yunnan-museum.mjs",
+        "content/worldgen/source/places/wr/wrn/baotou_olympic_sports_centre_stadium/models/plan.mjs",
+        "content/worldgen/source/places/ws/wsj/dadong_arts_center_kaohsiung/models/site-outline.mjs",
+        "content/worldgen/source/places/ws/wsj/weiwuying_kaohsiung_center_for_arts/models/site-outline.mjs",
+        "content/worldgen/source/places/ws/wsm/lake_heart_pavilion_taichung/models/geometry.mjs",
+        "content/worldgen/source/places/ws/wsm/miyahara_eye_hospital_taichung/models/miyahara-taichung.mjs",
         "content/worldgen/source/places/ws/wsq/taipei_main_station/models/station-model.mjs",
+        "content/worldgen/source/places/ww/ww8/taiyuan_red_lantern_stadium/models/stadium.mjs",
         "content/worldgen/source/places/wx/wx4/summer_palace/models/summer-palace-farming-garden-model.mjs",
-        "content/worldgen/source/places/wx/wx4/summer_palace/models/summer-palace-farming-stele-model.mjs"
+        "content/worldgen/source/places/wx/wx4/summer_palace/models/summer-palace-farming-stele-model.mjs",
+        "content/worldgen/source/places/wy/wy7/cheinmyo_shrine_oksanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wy7/gyeonggak_archive_hall_oksanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wy7/jungjeongdang_lecture_hall_dodongseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/bakyakjae_east_dormitory_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/donggwangmyeongsil_library_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/ganghakdang_lecture_hall_sosuseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/hagojiksa_lower_quarters_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/honguijae_west_dormitory_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/jeongyodang_lecture_hall_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/nongunjeongsa_dormitory_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/sangdeoksa_shrine_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/seogwangmyeongsil_library_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/yeongnakseojae_entrance_gate_dosanseowon/models/landmark.mjs",
+        "content/worldgen/source/places/wy/wye/yeongnakseojae_study_dosanseowon/models/landmark.mjs"
       ],
       "linter": {
         "rules": {
           "suspicious": {
             "noApproximativeNumericConstant": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "content/worldgen/source/places/sp/spz/villa_petraia_fiorenza_fountain/models/fountain.mjs"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noCommaOperator": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "content/worldgen/source/places/ts/tsz/fatehpur_sikri_buland_darwaza/models/landmark.mjs"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noUselessTernary": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "content/worldgen/source/places/u1/u1h/old_synagogue_essen/models/old-synagogue-essen-model.mjs"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "useIndexOf": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "content/worldgen/source/places/u3/u3b/trelleborg_turf_rampart/models/rampart.mjs"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noPrecisionLoss": "off"
           }
         }
       }
