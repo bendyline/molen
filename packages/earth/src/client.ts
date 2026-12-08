@@ -44,6 +44,7 @@ export {
   type EarthAircraftOptions,
   type EarthAircraftPlacement,
   type EarthAircraftStage,
+  type EarthFlightHold,
   type EarthFlightStatus,
   type EarthInstrument,
   type EarthPilotControls,

@@ -180,7 +180,12 @@ import {
   type EarthActors,
   type EarthActorViewer,
 } from './actors';
-import { EarthAircraft, type EarthFlightStatus, type EarthInstrument } from './aircraft';
+import {
+  EarthAircraft,
+  type EarthFlightHold,
+  type EarthFlightStatus,
+  type EarthInstrument,
+} from './aircraft';
 import { EarthAirfields, type EarthPlace } from './airfields';
 import { EarthAirportPopulation } from './airport-population';
 import { createAirportTerrainGrading } from './airport-terrain';
@@ -207,6 +212,7 @@ import {
 import { type EarthCredit, earthCredits, regionalEarthAttribution } from './attribution';
 import { createEarthAudio, type EarthAudio, type EarthAudioOptions } from './audio';
 import { EarthAudioTerrain, type EarthAudioTerrainSample } from './audio-terrain';
+import { WalkAutopilot } from './autopilot';
 import { type EarthAvatarFrame, figureSwimDepth } from './avatar';
 import { type EarthBuildingSearchSource, findEarthBuildings } from './building-search';
 import {
@@ -1228,6 +1234,8 @@ export interface EarthViewEvents {
   markerclick: { id: string };
   modechange: { mode: EarthViewMode };
   boostchange: { enabled: boolean };
+  /** The autopilot took over or let go ({@link EarthView.setAutopilot}). */
+  autopilotchange: { enabled: boolean };
   /** A short explanation for the user, e.g. why a vehicle could not be entered. */
   message: { text: string };
   /**
@@ -1446,6 +1454,30 @@ export interface EarthView {
   readonly boostMode: boolean;
   /** 4× travel speed; steering, flight controls and the world clock keep normal timing. */
   setBoostMode(enabled: boolean): void;
+  /** Whether the autopilot is walking or flying for the viewer ({@link setAutopilot}). */
+  readonly autopilot: boolean;
+  /**
+   * Hand the walking or the flying to the autopilot, or take it back. X toggles it, and an
+   * `autopilotchange` event follows every change.
+   *
+   * On foot it walks the viewer along the footways, as the people of the street walk them: on
+   * along a street and over its crossings, turning where it ends, for as long as it is left to.
+   * The viewer may look around meanwhile; left alone, the view comes round to the way they are
+   * going. It waits where no footway is in reach, hops and steps round what holds it, and turns
+   * back from a dead end or a wall it cannot pass.
+   *
+   * In an airplane it holds a compass heading and a height above the ground with the stick and
+   * rudder, following the ground as it rises and falls: the airplane's own at the moment it takes
+   * over, or `hold`'s. Power, gear and flaps stay the pilot's. It follows the ground, not what is
+   * built on it, so hold a height that clears the city.
+   *
+   * It lets go when the viewer walks or moves the stick themselves, when the airplane lands or
+   * is wrecked, and on any change of mode. Returns false, with a `message` event saying why,
+   * where there is nothing for it to do: in orbit, in a car or boat, in a helicopter, on the
+   * ground in an airplane, or on foot in a view without ambient life (it walks the ambient
+   * network's footways).
+   */
+  setAutopilot(enabled: boolean, hold?: Partial<EarthFlightHold>): boolean;
   /**
    * Switch navigation. Drive takes a parked car within reach, or adds one on the nearest road
    * with `{ vehicle: true }`; fly adds an aircraft (airborne by default) over the view once the
@@ -1788,6 +1820,14 @@ const REANCHOR_DEGREES = 1;
  * undrawn until the model arrives: a load slower than this is likelier stuck than coming.
  */
 const AIRCRAFT_MODEL_PATIENCE_MS = 45_000;
+/**
+ * The coarsest stand-in ground a flight is started above, as meters between its vertices
+ * (`surfaceSpacingAt`), and how long a start waits for the finer ground the view has selected
+ * before taking what there is (a tile that never loads). At a kilometer the planet's curve hides
+ * centimeters under a triangle; at the 150 km of a view's first tile it hides most of a kilometer.
+ */
+const FLIGHT_START_GROUND_SPACING = 1_000;
+const FLIGHT_START_GROUND_PATIENCE_MS = 8_000;
 /**
  * On foot, the aircraft whose pilot's eye is within this of the walker's reflects its surroundings,
  * meters: from beside a wingtip of a large one, or from a few paces back from a small one.
@@ -3143,6 +3183,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       markerclick: new Set(),
       modechange: new Set(),
       boostchange: new Set(),
+      autopilotchange: new Set(),
       message: new Set(),
       transit: new Set(),
       ridechange: new Set(),
@@ -3267,6 +3308,60 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       walker.boostMode = enabled;
       if (stack?.world.exists(PLAYER_ID)) setWorldBoostMode(stack.world, PLAYER_ID, enabled);
       emit('boostchange', { enabled });
+    };
+    // The autopilot (EarthView.setAutopilot): on foot the view walks the footways itself; in an
+    // airplane the aircraft holds a heading and a height (EarthAircraft.engageAutopilot).
+    let autopilot = false;
+    const walkAutopilot = new WalkAutopilot();
+    /** What the airplane was asked to hold, and by which stack's aircraft it is being held. */
+    let flightHold: { hold: EarthFlightHold; aircraft: EarthAircraft } | undefined;
+    /** The autopilot lets go: `why` is told to the viewer. */
+    const endAutopilot = (why?: string): void => {
+      if (!autopilot) return;
+      autopilot = false;
+      flightHold?.aircraft.disengageAutopilot();
+      flightHold = undefined;
+      walkAutopilot.reset();
+      emit('autopilotchange', { enabled: false });
+      if (why !== undefined) emit('message', { text: why });
+    };
+    const setAutopilot = (enabled: boolean, hold?: Partial<EarthFlightHold>): boolean => {
+      if (!enabled) {
+        endAutopilot();
+        return true;
+      }
+      const current = stack;
+      if (mode === 'fly') {
+        const aircraft = current?.aircraft;
+        if (aircraft === undefined || !aircraft.engageAutopilot(hold)) {
+          emit('message', {
+            text: aircraft?.message || 'The autopilot flies an airplane you are in',
+          });
+          return false;
+        }
+        flightHold = { hold: aircraft.autopilot as EarthFlightHold, aircraft };
+      } else if (mode === 'walk') {
+        if (current?.ambient === undefined) {
+          emit('message', { text: 'The autopilot walks where the streets have footways' });
+          return false;
+        }
+        walkAutopilot.reset();
+      } else {
+        emit('message', { text: 'The autopilot walks and flies airplanes' });
+        return false;
+      }
+      if (!autopilot) {
+        autopilot = true;
+        emit('autopilotchange', { enabled: true });
+      }
+      return true;
+    };
+    /** What the autopilot is doing, for the message that follows its key. */
+    const autopilotText = (): string => {
+      const hold = flightHold?.hold;
+      if (hold === undefined) return 'Autopilot on · walking the footways';
+      const degrees = Math.round((hold.heading * 180) / Math.PI) % 360;
+      return `Autopilot on · heading ${String(degrees).padStart(3, '0')}° at ${Math.round(hold.height)} m above the ground`;
     };
     // Scanning every visible mesh each frame is the walk mode's largest fixed cost; 5 Hz rescans
     // still catch streamed changes, and placement below forces a scan.
@@ -3982,6 +4077,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (next !== 'walk') leavePortals();
       // Off a ride, where it was boarded: the walker never left that spot.
       rides.abandon();
+      // The autopilot walked or flew in the mode being left.
+      endAutopilot();
       mode = next;
       // The flyby watched what was driven or flown; the next vehicle starts in its own view.
       endFlyby();
@@ -4226,6 +4323,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (waited > 20_000) giveUp('The ground here has not loaded yet');
         return;
       }
+      // The aircraft starts at a height above this ground, so the ground has to be the real one.
+      // In a view just built the first tile to answer is as wide as a continent, and a height read
+      // off it is hundreds of meters under the surface: an airplane placed above that was inside
+      // the hill when the real ground arrived half a second later, and began its flight a wreck.
+      // Coarse ground that is all the view will draw here (a terrain with nothing finer) is the
+      // ground: only a stand-in for finer ground on its way is waited out.
+      const spacing = current.stream.surfaceSpacingAt(entry.x, entry.z);
+      if (
+        spacing !== undefined &&
+        spacing > FLIGHT_START_GROUND_SPACING &&
+        current.stream.surfaceRefiningAt(entry.x, entry.z) &&
+        waited < FLIGHT_START_GROUND_PATIENCE_MS
+      )
+        return;
       if (model === 'loading' && waited < AIRCRAFT_MODEL_PATIENCE_MS) return;
       // `stage` reads the type's definition before its model; without it nothing can be built.
       if (!aircraft.typeReady(typeId)) {
@@ -5863,14 +5974,33 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         collision.invalidate();
         ride = undefined;
       }
+      // The autopilot walks until the viewer takes a step of their own.
+      let stride = {
+        forward: frameInput.move.forward,
+        right: frameInput.move.right,
+        jump: frameInput.jump,
+      };
+      if (autopilot) {
+        if (Math.abs(stride.forward) > 0.3 || Math.abs(stride.right) > 0.3) {
+          endAutopilot('Autopilot off · you are walking');
+        } else if (walker.ready) {
+          stride = walkAutopilot.step(
+            current.ambient?.handle.network,
+            walker.feet,
+            look,
+            dt,
+            frameInput.look[0] !== 0 || frameInput.look[1] !== 0,
+          );
+        }
+      }
       walker.update(
         dt,
         {
-          forward: frameInput.move.forward,
-          right: frameInput.move.right,
+          forward: stride.forward,
+          right: stride.right,
           yaw: look.yaw,
           sprint: frameInput.sprint,
-          jump: frameInput.jump,
+          jump: stride.jump,
         },
         collision,
         // Inside a bore, the hill above it is not the walker's support. Using the DEM here
@@ -6185,6 +6315,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             }
           : {}),
       });
+      if (autopilot && aircraft.autopilot === undefined) {
+        // A view rebuilt on a long flight has a new aircraft object: it takes up the same hold.
+        // Otherwise the airplane let go itself: the pilot moved the stick, or it is down.
+        if (flightHold !== undefined && flightHold.aircraft !== aircraft) {
+          if (aircraft.mountedId !== undefined) {
+            if (aircraft.engageAutopilot(flightHold.hold))
+              flightHold = { hold: flightHold.hold, aircraft };
+            else endAutopilot(`Autopilot off · ${aircraft.message}`);
+          }
+        } else {
+          endAutopilot('Autopilot off · you have the controls');
+        }
+      }
       // Cars hold still; the shared world step runs the flight model.
       current.vehicles?.update(dt, { throttle: 0, steering: 0, brake: true });
       current.stepWorld(dt);
@@ -6799,6 +6942,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         });
       }
       if (current?.world.exists(PLAYER_ID)) setWorldBoostMode(current.world, PLAYER_ID, boostMode);
+      if ((frameInput.autopilot ?? 0) % 2 === 1) {
+        if (autopilot) endAutopilot('Autopilot off');
+        else if (setAutopilot(true)) emit('message', { text: autopilotText() });
+      }
       if (frameInput.interact > 0 && current !== undefined && pending === undefined)
         handleInteract(current);
       // A parachute belongs to the stack it opened in; a rebuilt frame has none.
@@ -7289,6 +7436,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         return boostMode;
       },
       setBoostMode,
+      get autopilot() {
+        return autopilot;
+      },
+      setAutopilot,
       get pilotMotion() {
         return pilotMotion;
       },

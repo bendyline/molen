@@ -30,6 +30,7 @@ export const NAVIGATION_ACTIONS: {
   readonly interact: 'nav-interact';
   readonly view: 'nav-view';
   readonly boost: 'nav-boost';
+  readonly autopilot: 'nav-autopilot';
   readonly throttleUp: 'nav-throttle-up';
   readonly throttleDown: 'nav-throttle-down';
   readonly power: 'nav-power';
@@ -80,6 +81,7 @@ export const NAVIGATION_ACTIONS: {
   interact: 'nav-interact',
   view: 'nav-view',
   boost: 'nav-boost',
+  autopilot: 'nav-autopilot',
   throttleUp: 'nav-throttle-up',
   throttleDown: 'nav-throttle-down',
   power: 'nav-power',
@@ -208,7 +210,8 @@ const STICKS: NonNullable<InputProfile['axes']> = [
  * the gear, F the flaps, L the landing and taxi lights, M a helicopter's cyclic between assisted and direct, Backspace recovers after an
  * impact, Space brakes, V switches the view and R leaves. In a car L is the headlights. The
  * other light switches have actions (`nav-actuator-navLights`, ...) but no default key. T
- * toggles travel boost in walk, drive and pilot. Hosts may replace
+ * toggles travel boost in walk, drive and pilot, and X the autopilot on foot and in an aircraft
+ * (`NavigationInput.autopilot`: the host walks or flies for the player). Hosts may replace
  * any profile through `InputMap.defineProfile`.
  */
 export function navigationInputProfiles(): Record<NavigationProfileName, InputProfile> {
@@ -274,6 +277,7 @@ export function navigationInputProfiles(): Record<NavigationProfileName, InputPr
       KeyR: A.interact,
       KeyV: A.view,
       KeyT: A.boost,
+      KeyX: A.autopilot,
       KeyI: A.engine,
       KeyG: A.gear,
       KeyF: A.flaps,
@@ -296,7 +300,10 @@ export function navigationInputProfiles(): Record<NavigationProfileName, InputPr
   return {
     orbit: aerial,
     fly: aerial,
-    walk: { ...ground, bindings: { ...ground.bindings, KeyQ: A.left, KeyE: A.right } },
+    walk: {
+      ...ground,
+      bindings: { ...ground.bindings, KeyQ: A.left, KeyE: A.right, KeyX: A.autopilot },
+    },
     drive: {
       ...ground,
       bindings: {
@@ -409,6 +416,12 @@ export interface NavigationInput {
   view: number;
   /** Presses of the 4× travel boost toggle (T), edge-triggered. */
   boost?: number;
+  /**
+   * Presses of the autopilot toggle (X, in the `walk` and `pilot` profiles), edge-triggered. What
+   * an autopilot does is the host's: the Earth view walks the footways or holds an airplane's
+   * heading and height.
+   */
+  autopilot?: number;
   /** Clicks/taps in element-relative CSS pixels. */
   taps: Array<{ x: number; y: number }>;
   /** Flight controls, present while the `pilot` profile is active. */
@@ -463,6 +476,7 @@ export class NavigationInputSource {
   private interactPresses = 0;
   private viewPresses = 0;
   private boostPresses = 0;
+  private autopilotPresses = 0;
   private actuatorPresses: Record<string, number> = {};
   private profile: NavigationProfileName;
   private readonly pilotPresses = {
@@ -535,11 +549,15 @@ export class NavigationInputSource {
       this.map.onPress(A.boost, () => {
         this.boostPresses++;
       }),
+      this.map.onPress(A.autopilot, () => {
+        this.autopilotPresses++;
+      }),
       this.map.onReset(() => {
         this.pointer.reset();
         this.interactPresses = 0;
         this.viewPresses = 0;
         this.boostPresses = 0;
+        this.autopilotPresses = 0;
         this.actuatorPresses = {};
         this.pilotPresses.engine = 0;
         this.pilotPresses.gear = 0;
@@ -598,6 +616,7 @@ export class NavigationInputSource {
       interact: this.interactPresses,
       view: this.viewPresses,
       ...(this.boostPresses > 0 ? { boost: this.boostPresses } : {}),
+      ...(this.autopilotPresses > 0 ? { autopilot: this.autopilotPresses } : {}),
       taps: gestures.taps,
       ...(Object.keys(this.actuatorPresses).length
         ? { actuators: { ...this.actuatorPresses } }
@@ -615,6 +634,7 @@ export class NavigationInputSource {
     this.interactPresses = 0;
     this.viewPresses = 0;
     this.boostPresses = 0;
+    this.autopilotPresses = 0;
     this.pilotPresses.engine = 0;
     this.pilotPresses.gear = 0;
     this.pilotPresses.flaps = 0;

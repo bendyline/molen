@@ -5,6 +5,8 @@
  * through dmath.
  */
 
+export type { LaneFollowerOptions, LaneFollowerStep } from './kernel/agents/follow';
+export { LaneFollower } from './kernel/agents/follow';
 export { idmAcceleration, stoppingDistance } from './kernel/agents/idm';
 export type { SignalColor, SignalTiming } from './kernel/agents/signals';
 export { allRed, signalColor, signalTiming } from './kernel/agents/signals';

@@ -45,6 +45,7 @@ streaming and floating-origin changes. Reloading starts a fresh session.
 | J | Cycle powered-lift lever: forward, 22.5°, 45°, 67.5°, vertical; Osprey/Harrier only |
 | M | Assisted or direct controls. Helicopter: a cyclic that levels itself and feet that hold the heading, or the swashplate and tail rotor themselves. Airplane: the assist that holds the flight path, or the stick and pedals straight on the elevator, ailerons and rudder (not on fly-by-wire types) |
 | V | Cockpit, chase and flyby in turn (the Earth view's `flyby: false` keeps cockpit / chase; World Explorer's F5 toggles flyby directly) |
+| X | Earth view, in an airplane in the air: hand the stick and rudder to the [autopilot](autopilot.md), which holds the heading and the height above the ground; again, or a push on the stick, takes them back |
 | Mouse | Look around the cockpit |
 | Backspace | Recover at the airfield after an impact |
 
@@ -940,6 +941,8 @@ viewer in a P-51D already airborne over the current view, and `{ aircraft:
 'molen.entities.aircraft.oh6' }` picks the helicopter. `view.vehicleStatus()` reports airspeed,
 altitude, vertical speed, attitude, power and engine/gear/flap state for a HUD, and
 `view.recover()` restarts the flight above an impact. See [Earth view](earth-view.md#modes).
+`view.setAutopilot(true)` has an airplane hold its heading and its height above the ground; see
+[Autopilot](autopilot.md).
 Hosts composing their own view use `EarthAircraft` from `@bendyline/molen-earth/client`: it
 spawns any aircraft type into the vehicles' ECS world, on the ground or with
 `airborne: { speed, power }`, boards and releases the pilot, applies `EarthPilotControls` and

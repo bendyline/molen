@@ -21,6 +21,10 @@ traffic, pedestrians and other aircraft keep their normal pace: press **T**, or
 call `view.setBoostMode(true)`. Pass `boostMode: true` at mount to start enabled; read
 `view.boostMode` and listen for `boostchange` to keep a host's toggle in sync.
 
+The [autopilot](autopilot.md) travels for you: on foot it walks the footways, and in an airplane
+it holds a heading and a height above the ground. Press **X**, or call `view.setAutopilot(true)`;
+read `view.autopilot` and listen for `autopilotchange`.
+
 ```ts
 import {
   loadEarthContent,

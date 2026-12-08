@@ -417,6 +417,45 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('says how fine the ground it reads is', async () => {
+    const d = descriptor({ maxLevel: 1 });
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 10000,
+        viewDistance: 100,
+        morphMilliseconds: 0,
+        maxSelectedTiles: 8,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+      },
+    );
+    try {
+      // Nothing read yet, and the root tile selected: ground is on its way.
+      expect(stream.surfaceSpacingAt(2, 2)).toBeUndefined();
+      expect(stream.surfaceRefiningAt(2, 2)).toBe(true);
+      await stream.whenIdle();
+      // The root tile: 16 m over a grid of three vertices, and all that this view asks for.
+      expect(stream.surfaceSpacingAt(2, 2)).toBe(8);
+      expect(stream.surfaceRefiningAt(2, 2)).toBe(false);
+      // Finer ground selected: the root stands in for it until it arrives.
+      stream.setBudget({ maxScreenSpaceError: 1 });
+      expect(stream.surfaceSpacingAt(2, 2)).toBe(8);
+      expect(stream.surfaceRefiningAt(2, 2)).toBe(true);
+      await stream.whenIdle();
+      stream.updateTransitions(performance.now() + 1000);
+      expect(stream.surfaceSpacingAt(2, 2)).toBe(4);
+      expect(stream.surfaceRefiningAt(2, 2)).toBe(false);
+      // Outside the terrain there is no reading and none coming.
+      expect(stream.surfaceSpacingAt(999, 2000)).toBeUndefined();
+      expect(stream.surfaceRefiningAt(999, 2000)).toBe(false);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('keeps all four approaching families at the minimum render selection budget', async () => {
     const d = descriptor({ rootSize: 512, minLevel: 4, maxLevel: 4 });
     const stream = createTerrainPyramidStream(

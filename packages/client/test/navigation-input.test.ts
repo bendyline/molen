@@ -244,6 +244,28 @@ describe('navigation input source', () => {
     expect(source.read(0).boost ?? 0).toBe(0);
     source.dispose();
   });
+  it.each(['walk', 'pilot'] as const)('toggles the autopilot once per X press in %s', (profile) => {
+    const surface = new FakeSurface();
+    const source = new NavigationInputSource({ element: surface, profile });
+    surface.emit('keydown', { code: 'KeyX' });
+    surface.emit('keydown', { code: 'KeyX', repeat: true });
+    expect(source.read(0).autopilot).toBe(1);
+    expect(source.read(0).autopilot ?? 0).toBe(0);
+    surface.emit('keyup', { code: 'KeyX' });
+    surface.emit('keydown', { code: 'KeyX' });
+    surface.emit('blur', {});
+    expect(source.read(0).autopilot ?? 0).toBe(0);
+    source.dispose();
+  });
+  it('has no autopilot key in a car, in orbit or in the free camera', () => {
+    for (const profile of ['drive', 'orbit', 'fly'] as const) {
+      const surface = new FakeSurface();
+      const source = new NavigationInputSource({ element: surface, profile });
+      surface.emit('keydown', { code: 'KeyX' });
+      expect(source.read(0).autopilot ?? 0).toBe(0);
+      source.dispose();
+    }
+  });
   it('combines keys, gamepad sticks and gestures, and counts interact presses', () => {
     const surface = new FakeSurface();
     const pad = {

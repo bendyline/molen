@@ -333,6 +333,11 @@ a package's finest tiles as fine enough to read in the same way.
 the next agent id, walk on from there and leave like any other; with no `figure` their template
 dresses them for `type` and `seed`. It returns undefined off a walk lane or with pedestrians off.
 
+To take a body of your own along the network, such as a player's walker or a guided tour,
+`LaneFollower` from `@bendyline/molen-ambient/kernel` answers each step with the direction that
+keeps it on the route an ambient pedestrian would take from where it stands; see
+[Autopilot](autopilot.md#the-parts-for-your-own-hosts).
+
 `createAmbientRenderer` draws pedestrians with `AmbientFigures`, which a host can also use for its
 own characters: `update(walkers, camera, tick, tickRate)` takes `WalkerView`s (`id`, `figure`,
 `pos`, `rot`, `speed`, `since`, `hidden`), pools a skinned body per descriptor and poses it from

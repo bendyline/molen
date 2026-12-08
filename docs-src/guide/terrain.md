@@ -387,6 +387,18 @@ visible mesh between vertices. Both return `undefined` outside displayed terrain
 cover, bridges and model-owned openings still require collision against their visible geometry;
 the Earth view combines rendered terrain heights with those collision queries for walking and driving.
 
+A height is only as good as the tile it is read from. While a view streams in, the first tile to
+answer can be as wide as a continent: its triangles are chords under the planet's curve, and a
+height read between vertices 150 km apart is hundreds of meters under the surface.
+`stream.surfaceSpacingAt(x, z)` returns the meters between the vertices of the ground that
+`sampleSurfaceHeight` reads at a point (`undefined` where it reads none), and
+`stream.surfaceRefiningAt(x, z)` is true while the view has selected finer ground there than the
+reading comes from. Before placing something at a height above the ground, such as an aircraft at
+an altitude, wait while the spacing is wide and finer ground is coming, with a limit of your own
+for a tile that never loads. The Earth view starts a flight once the ground under it is a
+kilometer or finer or is all the view has selected there, or after eight seconds with what there
+is.
+
 For moving cameras, `stream.update(view, futureViews)` accepts optional predicted views, nearest
 in time first. It prepares a bounded set of future leaves, semantic layers and GPU resources in
 the hidden resident cache without changing the current selection. Omit the second argument to

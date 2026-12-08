@@ -202,8 +202,8 @@ Default profiles come from `navigationInputProfiles()`:
 | Profile | Keys | Gamepad (standard mapping) |
 |---|---|---|
 | `orbit`, `fly` | WASD/arrows move, Q/E down/up (orbit: zoom), Z/C straight down/up, Shift sprint | left stick move, right stick look, bumpers up/down, triggers straight down/up |
-| `walk`, `drive` | WASD/arrows move, Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do; in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
-| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder, Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
+| `walk`, `drive` | WASD/arrows move, Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do and X toggles the [autopilot](autopilot.md); in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
+| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder, Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, X [autopilot](autopilot.md), Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
 
 The left-stick bindings (axes 0 and 1) apply to any controller, so a flight stick moves and flies
 without setup. The right-stick look bindings (axes 2 and 3) carry `device: { mapping: 'standard' }`

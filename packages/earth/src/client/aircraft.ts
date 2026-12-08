@@ -39,10 +39,12 @@ import { WalkCollision } from '@bendyline/molen-client/navigation';
 import { findCockpitMapDisplay } from '@bendyline/molen-client/vehicles';
 import {
   Aircraft,
+  type AircraftAutopilotTarget,
   type AircraftCollisionProbe,
   type AircraftContact,
   AircraftInput,
   AircraftState,
+  aircraftAutopilot,
   aircraftCollisionProbes,
   aircraftTotalFuelFlow,
   flyAircraft,
@@ -248,7 +250,24 @@ export interface EarthFlightStatus {
    * type without lamps.
    */
   lights?: Partial<Record<AircraftLightGroup, boolean>>;
+  /** What the autopilot is holding, while it flies ({@link EarthAircraft.engageAutopilot}). */
+  autopilot?: EarthFlightHold;
 }
+
+/** What an airplane's autopilot holds. */
+export interface EarthFlightHold {
+  /** Compass heading of the nose, radians (0 north, PI/2 east), as `EarthFlightStatus.heading`. */
+  heading: number;
+  /** Height above the ground, meters, as `EarthFlightStatus.altitudeAGL`. */
+  height: number;
+}
+
+/** Stick travel, 0..1, that takes the airplane back from its autopilot. */
+const AUTOPILOT_OVERRIDE = 0.25;
+/** Seconds ahead along its path the autopilot reads the ground, to climb before a hillside. */
+const AUTOPILOT_LOOK_AHEAD = [1.5, 3, 4.5, 6] as const;
+/** The lowest height above the ground an autopilot will hold, meters. */
+const AUTOPILOT_FLOOR = 30;
 
 /** One frame of pilot intent. Axes are -1..1; switches are presses since the last frame. */
 export interface EarthPilotControls {
@@ -336,6 +355,8 @@ export class EarthAircraft {
   /** Spawned aircraft a host owns: they survive `release` until removed. */
   private readonly owned = new Set<string>();
   private controls: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
+  /** The autopilot's hold and the aircraft it flies: it ends when the pilot is in another. */
+  private hold: { id: string; target: AircraftAutopilotTarget } | undefined;
   /** Works the flown aircraft's light switches; see `EarthAircraftOptions.autoLights`. */
   private readonly lightCrew: AircraftLightCrew;
   /** Artificial-light factor, 0 by day to 1 at night (`setNightFactor`). */
@@ -527,6 +548,100 @@ export class EarthAircraft {
   get mountedId(): string | undefined {
     const id = this.world.get(PLAYER, Mounted)?.vehicle;
     return id !== undefined && this.world.has(id, Aircraft) ? id : undefined;
+  }
+
+  /** What the flown airplane's autopilot is holding, or undefined while the pilot flies. */
+  get autopilot(): EarthFlightHold | undefined {
+    const hold = this.hold;
+    if (hold === undefined || hold.id !== this.mountedId) return undefined;
+    const turn = 2 * Math.PI;
+    return {
+      heading: (((Math.PI - hold.target.heading) % turn) + turn) % turn,
+      height: hold.target.height,
+    };
+  }
+
+  /**
+   * Have the autopilot fly the airplane the pilot is in: it holds `hold.heading` and
+   * `hold.height` above the ground, each as the airplane has it now where it is not given, with
+   * the stick and rudder (`aircraftAutopilot` of `@bendyline/molen-kernel/aircraft`). Power, gear
+   * and flaps stay the pilot's. It follows the ground, reading it a few seconds ahead along its
+   * path so that it climbs before a hillside, and it knows nothing of what stands on the ground:
+   * hold a height that clears the buildings. It ends when the pilot moves the stick, on the
+   * ground, in a crash, and with the flight. False, with `message` saying why, on foot, in a
+   * helicopter, on the ground or in a wreck.
+   */
+  engageAutopilot(hold: Partial<EarthFlightHold> = {}): boolean {
+    const id = this.mountedId;
+    const state = id !== undefined ? this.world.get(id, AircraftState) : undefined;
+    const spec = id !== undefined ? this.world.get(id, Aircraft)?.spec : undefined;
+    if (id === undefined || state === undefined || spec === undefined) {
+      this.message = 'The autopilot flies an airplane you are in';
+      return false;
+    }
+    if (spec.model !== 'airplane') {
+      this.message = 'The autopilot flies airplanes, not helicopters';
+      return false;
+    }
+    if (state.crashed || state.grounded) {
+      this.message = state.crashed
+        ? 'The autopilot cannot fly a wreck'
+        : 'The autopilot takes over in the air';
+      return false;
+    }
+    this.hold = {
+      id,
+      target: {
+        heading: hold.heading !== undefined ? Math.PI - hold.heading : state.yaw,
+        height: Math.max(AUTOPILOT_FLOOR, hold.height ?? state.altitudeAGL),
+      },
+    };
+    this.message = '';
+    return true;
+  }
+
+  /** Give the airplane back to the pilot. */
+  disengageAutopilot(): void {
+    this.hold = undefined;
+  }
+
+  /**
+   * The autopilot's stick and rudder this frame, or undefined once it has let go: on the ground,
+   * in a wreck, in another aircraft, or with the pilot's hand on the stick.
+   */
+  private autopilotControls(
+    id: string,
+    state: AircraftStateData | undefined,
+    pitch: number,
+    roll: number,
+  ): { pitch: number; roll: number; yaw: number } | undefined {
+    const hold = this.hold;
+    if (hold === undefined) return undefined;
+    if (
+      hold.id !== id ||
+      state === undefined ||
+      state.grounded ||
+      state.crashed ||
+      Math.abs(pitch) > AUTOPILOT_OVERRIDE ||
+      Math.abs(roll) > AUTOPILOT_OVERRIDE
+    ) {
+      this.hold = undefined;
+      return undefined;
+    }
+    // The least clearance over the next seconds of the path: a ridge ahead reads as ground
+    // rising now, while there is still room to climb.
+    let clearance = state.altitudeAGL;
+    const t = this.world.get(id, Transform);
+    if (t) {
+      for (const seconds of AUTOPILOT_LOOK_AHEAD) {
+        const ground = this.sampleHeight(
+          t.pos[0] + state.velocity[0] * seconds,
+          t.pos[2] + state.velocity[2] * seconds,
+        );
+        if (ground !== undefined) clearance = Math.min(clearance, t.pos[1] - ground);
+      }
+    }
+    return aircraftAutopilot(state, hold.target, { clearance });
   }
 
   /**
@@ -1281,6 +1396,13 @@ export class EarthAircraft {
     next.pitch = controls.pitch || this.pointerAxes.pitch;
     next.roll = controls.roll || this.pointerAxes.roll;
     next.yaw = controls.yaw || this.pointerAxes.yaw;
+    // The autopilot has the stick until the pilot moves it; the pedals stay the pilot's to press.
+    const held = this.autopilotControls(id, state, next.pitch, next.roll);
+    if (held !== undefined) {
+      next.pitch = held.pitch;
+      next.roll = held.roll;
+      if (next.yaw === 0) next.yaw = held.yaw;
+    }
     next.brake = controls.brake || this.cockpitBrake;
     // The crew works the light switches the pilot has not taken over.
     if (flownSpec && state) {
@@ -1566,6 +1688,10 @@ export class EarthAircraft {
       instruments: (this.mountedInstruments() ?? []).map(({ kind, unit }) =>
         unit === undefined ? { kind } : { kind, unit },
       ),
+      ...(() => {
+        const autopilot = this.autopilot;
+        return autopilot !== undefined ? { autopilot } : {};
+      })(),
       ...(aircraft.spec.fuel
         ? {
             fuel: state.fuel ?? aircraft.spec.fuel.capacity,

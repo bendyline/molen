@@ -21,6 +21,12 @@ import {
   stepAircraftWreck,
 } from './aircraft-collision';
 
+export type {
+  AircraftAutopilotControls,
+  AircraftAutopilotOptions,
+  AircraftAutopilotTarget,
+} from './aircraft-autopilot';
+export { aircraftAutopilot } from './aircraft-autopilot';
 export type { AircraftCollisionProbe, AircraftContact } from './aircraft-collision';
 export {
   aircraftCollisionParts,

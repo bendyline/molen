@@ -106,6 +106,7 @@ const GUIDE_ORDER = [
   'figure-looks',
   'vehicles',
   'boost-mode',
+  'autopilot',
   'boats',
   'aircraft',
   'vehicle-interiors',

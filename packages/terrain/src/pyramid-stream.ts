@@ -528,6 +528,25 @@ export interface TerrainPyramidStream {
    */
   sampleSurfaceHeight(x: number, z: number): number | undefined;
   /**
+   * Meters between the vertices of the ground `sampleSurfaceHeight` reads at (x, z): how fine
+   * the ground known there is. Undefined where it reads none.
+   *
+   * A coarse tile's triangles are chords under the planet's curve, and its heights are means
+   * over wide ground: a height read between vertices 150 km apart is hundreds of meters under
+   * the surface. A host that places something by that height (an aircraft at an altitude above
+   * it) waits while the spacing is wide and {@link surfaceRefiningAt} says finer ground is
+   * coming, since that ground arriving later would bury what it placed.
+   */
+  surfaceSpacingAt(x: number, z: number): number | undefined;
+  /**
+   * True while the view has selected finer ground at (x, z) than `sampleSurfaceHeight` reads
+   * there (or reads none yet): the reading is a stand-in, and will change when that ground
+   * arrives. False once the reading is from the tile the view selected, and outside the view's
+   * selection, where nothing finer is on its way. A selected tile that cannot be loaded keeps
+   * this true, so a host waiting on it sets itself a limit.
+   */
+  surfaceRefiningAt(x: number, z: number): boolean;
+  /**
    * True when the view's terrain and enabled layers within `radius` of (x, z) are on screen:
    * every selected tile there is displayed with its layers published (a layer that failed for
    * good does not hold it back), none of them still showing what a `refreshLayers` call is
@@ -2408,19 +2427,22 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     return undefined;
   }
 
-  sampleSurfaceHeight(x: number, z: number): number | undefined {
+  /**
+   * The tile that answers for the ground at (x, z): the finest displayed one over the finest
+   * cell under the point, else the finest resident. Null where there is none.
+   */
+  private surfaceProbeTile(x: number, z: number): ResidentTile | null {
     this.settleVisibility();
-    if (!Number.isFinite(x) || !Number.isFinite(z)) return undefined;
-    // Which tile answers for the finest cell under the point: the finest displayed one, else
-    // the finest resident. Remembered by the cell's number until the cut or the cache changes
-    // (with `heightProbeTiles`): a flight asks for the ground under its wheels, its probes and
-    // its camera every frame, and each asking made a tile address and a key string per level.
+    if (!Number.isFinite(x) || !Number.isFinite(z)) return null;
+    // Remembered by the cell's number until the cut or the cache changes (with
+    // `heightProbeTiles`): a flight asks for the ground under its wheels, its probes and its
+    // camera every frame, and each asking made a tile address and a key string per level.
     const maxLevel = this.descriptor.maxLevel;
     const count = terrainPyramidTileCount(maxLevel);
     const cellSize = this.descriptor.rootSize / count;
     const cellX = Math.floor((x - this.descriptor.origin[0]) / cellSize);
     const cellZ = Math.floor((z - this.descriptor.origin[1]) / cellSize);
-    if (cellX < 0 || cellZ < 0 || cellX >= count || cellZ >= count) return undefined;
+    if (cellX < 0 || cellZ < 0 || cellX >= count || cellZ >= count) return null;
     const cell = cellX * count + cellZ;
     let tile = this.surfaceProbeTiles.get(cell);
     if (tile === undefined) {
@@ -2439,6 +2461,33 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (this.surfaceProbeTiles.size >= 256) this.surfaceProbeTiles.clear();
       this.surfaceProbeTiles.set(cell, tile);
     }
+    return tile;
+  }
+
+  surfaceSpacingAt(x: number, z: number): number | undefined {
+    const tile = this.surfaceProbeTile(x, z);
+    if (tile === null) return undefined;
+    return (
+      terrainPyramidTileSize(this.descriptor, tile.address.level) /
+      Math.max(1, tile.surfaceResolution - 1)
+    );
+  }
+
+  surfaceRefiningAt(x: number, z: number): boolean {
+    const tile = this.surfaceProbeTile(x, z);
+    const level = tile?.address.level ?? this.descriptor.minLevel - 1;
+    // The selection's leaves do not overlap: at most one covers the point.
+    for (const leaf of this.selected.values()) {
+      const size = terrainPyramidTileSize(this.descriptor, leaf.level);
+      const minX = this.descriptor.origin[0] + leaf.x * size;
+      const minZ = this.descriptor.origin[1] + leaf.z * size;
+      if (x >= minX && x < minX + size && z >= minZ && z < minZ + size) return leaf.level > level;
+    }
+    return false;
+  }
+
+  sampleSurfaceHeight(x: number, z: number): number | undefined {
+    const tile = this.surfaceProbeTile(x, z);
     if (tile === null) return undefined;
     // Read the live grid so queries follow both reduced resolution and in-progress morphs.
     // Cutouts replace its topology; the original grid remains the terrain anchoring surface.
