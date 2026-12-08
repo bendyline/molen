@@ -712,9 +712,10 @@ Rectangles of the mapped world to clear, with the buildings, models and props a 
                     "stand",
                     "posts",
                     "pole",
-                    "pylon"
+                    "pylon",
+                    "wall"
                   ],
-                  "description": "Default stand."
+                  "description": "Default stand. wall: a one-faced panel with no structure, flat on a wall."
                 },
                 "size": {
                   "type": "array",

@@ -40,7 +40,12 @@ it('renders the complete retail fixture at two scales, rotated, and at near/dist
       if (tier < 2) expect(output.buildings?.positions.every(Number.isFinite)).toBe(true);
       else {
         expect(output.stats.buildingsBoxed).toBe(41);
-        expect(output.placements.find((s) => s.modelRef === 'builtin:box')?.count).toBe(41);
+        // Every stand-in is one set of walls: a whole box, or walls under a roof of its own color.
+        expect(
+          output.placements
+            .filter((s) => s.modelRef === 'builtin:box' || s.modelRef === 'builtin:box.walls')
+            .reduce((n, s) => n + s.count, 0),
+        ).toBe(41);
       }
       expect(
         output.placements

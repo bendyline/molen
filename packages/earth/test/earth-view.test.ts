@@ -73,6 +73,10 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
         setLensShift: (x: number, y: number) => {
           viewerState.lensShift = [x, y];
         },
+        setHaze: () => {},
+        setLens: () => {},
+        setLensFocus: () => {},
+        drawAfterLens: () => () => {},
         setSize: (width: number, height: number) => {
           size = [width, height];
           camera.aspect = width / height;

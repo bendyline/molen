@@ -135,6 +135,12 @@ const Renderable = componentHandle('renderable');
  */
 const TRAFFIC_BOARDING_SPEED = 0.5;
 /**
+ * Meters a taken traffic car's footprint gives on each side when checked against other cars (see
+ * `canOccupy`): it stands where a car is already drawn, and a mirror's width beside a curbside
+ * car, or a queue that crept close, must not keep a walker out of it.
+ */
+const TAKEOVER_SLACK = 0.1;
+/**
  * The driven vehicle has stopped when it has moved no more than this far (m) over this long (s)
  * of driving frames, whatever speed its state reports: a wreck caught in a tree or a wall can
  * report speed it is not moving at, and getting out reads where it has actually been.
@@ -436,7 +442,10 @@ export interface EarthSpawnOptions {
   livery?: string;
   /** A host's artwork by role (the type's livery `roles`), over the livery it wears. */
   markings?: readonly import('@bendyline/molen-schema').LiveryRoleMarking[];
-  /** @internal The traffic car this one takes over, which is no obstacle to it. */
+  /**
+   * @internal The traffic car this one takes over, which is no obstacle to it. The car stands
+   * where that one is drawn, so only other cars can refuse it, not the scene.
+   */
   replaces?: string;
   /**
    * The position is on the rails (a train's car placed from the track network): skip the
@@ -1081,25 +1090,44 @@ export class EarthVehicles {
       new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationY(yaw)),
     );
   }
+  /**
+   * Whether a car of `spec` fits at `pos`, nose along `yaw`: clear of other cars (entities, and
+   * ambient traffic but `except`) and of every wall and underside in the scene between its sills
+   * and its roof. A `takeover` stands where a traffic car is already drawn, so it answers to
+   * other cars only, with {@link TAKEOVER_SLACK}: a street's lane can run a car's side over the
+   * curb or past a mailbox, and the scene check refused the very car the walker stood beside
+   * ("No room for a car here").
+   */
   private canOccupy(
     pos: [number, number, number],
     yaw: number,
     spec: Pick<VehicleSpec, 'height' | 'width' | 'length'>,
     id: string,
     except: string = id,
+    takeover = false,
   ): boolean {
-    const box = this.vehicleBox(pos, yaw, spec);
+    const footprint = takeover
+      ? {
+          height: spec.height,
+          width: Math.max(0.1, spec.width - 2 * TAKEOVER_SLACK),
+          length: Math.max(0.1, spec.length - 2 * TAKEOVER_SLACK),
+        }
+      : spec;
+    const box = this.vehicleBox(pos, yaw, footprint);
     if (this.intersectsObstacle(box, except)) return false;
-    const extent = Math.hypot(spec.length, spec.width) / 2;
+    const extent = Math.hypot(footprint.length, footprint.width) / 2;
     for (const [other, t, v, state] of this.bodiesNear(pos[0], pos[2], pos[0], pos[2], extent)) {
       if (
         other === id ||
         Math.hypot(t.pos[0] - pos[0], t.pos[2] - pos[2]) >
-          (Math.hypot(spec.length, spec.width) + Math.hypot(v.spec.length, v.spec.width)) / 2
+          (Math.hypot(footprint.length, footprint.width) +
+            Math.hypot(v.spec.length, v.spec.width)) /
+            2
       )
         continue;
       if (box.intersectsOBB(this.vehicleBox(t.pos, state.yaw, v.spec), 0.001)) return false;
     }
+    if (takeover) return true;
     const local = new THREE.Vector3(
       pos[0] - this.collision.origin.x,
       pos[1],
@@ -1604,7 +1632,14 @@ export class EarthVehicles {
     this.collision.update(this.root, position[0], position[2], position[1]);
     if (
       options.onTrack !== true &&
-      !this.canOccupy(position, yaw, vehicle.spec, id, options.replaces)
+      !this.canOccupy(
+        position,
+        yaw,
+        vehicle.spec,
+        id,
+        options.replaces,
+        options.replaces !== undefined,
+      )
     ) {
       this.message = components.boat ? 'No room for the boat here' : 'No room for a car here';
       return undefined;

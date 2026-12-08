@@ -457,13 +457,16 @@ one (see [Ambient life](ambient-life.md#the-transport-network)). Both read the r
 `curbParkingReserve` and `curbParkingSide` in `@bendyline/molen-terrain/kernel`.
 
 - **Which streets.** Paved residential streets on the ground (no bridge, tunnel or ramp) mapped
-  without a lane count, where `CURB_PARKING_LANE` (2.1 m) along one curb still leaves 3.8 m for a
-  two-way street or 2.75 m for a one-way one. The 6 m default residential street qualifies. Only
-  its built-up stretches get cars.
+  without a lane count, where `CURB_PARKING_LANE` (2.1 m) along one curb still leaves a lane of
+  `CURB_TRAFFIC_LANE` (2.5 m, room for a full-size pickup or van) each way on a two-way street, 5 m
+  in all, or 2.75 m on a one-way one. So a two-way street needs 7.1 m: one mapped without a width
+  (6 m, the residential default) parks only when it is one-way. Two lanes of 1.95 m beside the
+  parking lane ran a pickup's side over the far curb. Only built-up stretches get cars.
 - **Which curb.** One per street, fixed in the world rather than by the way its line was drawn:
   the curb that faces about east-southeast (`CURB_PARKING_AXIS`, 20° south of east). A street's
   name may swap it for the other curb, so neighboring streets differ. A street that changes curb
-  along its length, or runs within about 15° of the axis, parks on neither.
+  along its length, or runs within about 15° of the axis, parks on neither, and traffic keeps its
+  lanes centred there too (`curbParkingLineSide` over the whole joined line decides for both).
 - **The cars.** One space every 6.3 m, starting 8 m from each end. Cars only, from
   `details.parkedVehicles` (more than 1 m and at most 2 m wide, 5.6 m long and 2.3 m tall), in
   their regional colors, each with its outer side 0.2 m off the curb face. They face the way the

@@ -1195,7 +1195,8 @@ A serialized generation request: labeled building outlines, optional labeled pol
               "pole",
               "posts",
               "pylon",
-              "stand"
+              "stand",
+              "wall"
             ]
           },
           "width": {

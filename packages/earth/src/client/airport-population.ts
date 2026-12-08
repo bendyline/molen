@@ -324,6 +324,12 @@ export interface EarthAirportPopulationHost {
   spawn(stand: EarthAirportStand): boolean | Promise<boolean>;
   remove(id: string): void;
   pose(id: string): (EarthPlace & { occupied: boolean; speed: number }) | undefined;
+  /**
+   * Whether something else has taken a stand's ground (a map override stands there). Such a stand
+   * is left empty, and an aircraft parked on it is removed as one out of range is (a taken one
+   * stays its taker's).
+   */
+  blocked?(stand: EarthAirportStand): boolean;
 }
 
 /** A taken aircraft remains the same host-owned entity and its original stand stays empty. */
@@ -386,7 +392,12 @@ export class EarthAirportPopulation {
         if (this.disposed || generation !== this.generation) return;
         const desired = plans
           .flat()
-          .filter((s) => !this.claimed.has(s.id) && haversineDistance(observer, s) < 1800)
+          .filter(
+            (s) =>
+              !this.claimed.has(s.id) &&
+              haversineDistance(observer, s) < 1800 &&
+              this.host.blocked?.(s) !== true,
+          )
           .sort(
             (a, b) =>
               haversineDistance(observer, a) - haversineDistance(observer, b) ||

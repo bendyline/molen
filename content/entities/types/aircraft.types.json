@@ -47,14 +47,16 @@
               "maxThrust": 26860,
               "mixtureControl": true,
               "propellerControl": {
-                "minRpm": 0.6
+                "minRpm": 0.6,
+                "coarseWindmill": 0.01
               },
               "propellerDiameter": 3.4,
-              "windmillDrag": 0.001,
+              "windmillDrag": 0.15,
               "lowSpeedThrust": {
                 "atRest": 1,
                 "fullSpeed": 130.93
-              }
+              },
+              "windmillPower": 252800
             },
             "airplane": {
               "wingPosition": [0, 1.1555, -0.2429],
@@ -94,7 +96,7 @@
               "profileDrag": 0.01565164871004773,
               "inducedDrag": 0.06659962922100053,
               "gearDrag": 0.018,
-              "flapDrag": 0.035,
+              "flapDrag": 0.075,
               "gearTransitTime": 12,
               "flapTransitTime": 13,
               "stallDrag": 1.1,
@@ -321,10 +323,13 @@
                     "source": "airspeed",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.021904761904761903,
-                    "offset": -2.3,
-                    "min": -2.3,
-                    "max": 2.3
+                    "keys": [
+                      [22.352, -2.3],
+                      [67.056, -1.15],
+                      [111.76, 0],
+                      [178.816, 1.15],
+                      [268.224, 2.3]
+                    ]
                   },
                   {
                     "node": "needle-altimeter",
@@ -100696,7 +100701,8 @@
                   "atRest": 0.615,
                   "fullSpeed": 66.14
                 },
-                "windmillDrag": 0.183
+                "windmillDrag": 0.183,
+                "windmillPower": 51450
               }
             ],
             "fuel": {
@@ -108458,7 +108464,8 @@
                   "atRest": 0.864,
                   "fullSpeed": 80.28
                 },
-                "windmillDrag": 0.093
+                "windmillDrag": 0.093,
+                "windmillPower": 67110
               }
             ],
             "fuel": {
@@ -118512,7 +118519,8 @@
                   "atRest": 0.773,
                   "fullSpeed": 93.57
                 },
-                "windmillDrag": 0.04
+                "windmillDrag": 0.15,
+                "windmillPower": 67110
               },
               {
                 "id": "engine-2",
@@ -118537,7 +118545,8 @@
                   "atRest": 0.773,
                   "fullSpeed": 93.57
                 },
-                "windmillDrag": 0.04
+                "windmillDrag": 0.15,
+                "windmillPower": 67110
               }
             ],
             "fuel": {
@@ -140170,7 +140179,8 @@
                   "atRest": 0.573,
                   "fullSpeed": 73.39
                 },
-                "windmillDrag": 0.263
+                "windmillDrag": 0.263,
+                "windmillPower": 46980
               }
             ],
             "fuel": {
@@ -319604,7 +319614,8 @@
                   "atRest": 0.622,
                   "fullSpeed": 59.22
                 },
-                "windmillDrag": 0.04
+                "windmillDrag": 0.15,
+                "windmillPower": 100680
               }
             ],
             "fuel": {
@@ -326687,7 +326698,8 @@
                   "atRest": 0.85,
                   "fullSpeed": 81.79
                 },
-                "windmillDrag": 0.04
+                "windmillDrag": 0.15,
+                "windmillPower": 67120
               },
               {
                 "id": "engine-2",
@@ -326712,7 +326724,8 @@
                   "atRest": 0.85,
                   "fullSpeed": 81.79
                 },
-                "windmillDrag": 0.04
+                "windmillDrag": 0.15,
+                "windmillPower": 67120
               }
             ],
             "fuel": {
@@ -329938,7 +329951,8 @@
                   "atRest": 0.45,
                   "fullSpeed": 79.58
                 },
-                "windmillDrag": 0.04
+                "windmillDrag": 0.15,
+                "windmillPower": 179000
               },
               {
                 "id": "engine-2",
@@ -329963,7 +329977,8 @@
                   "atRest": 0.45,
                   "fullSpeed": 79.58
                 },
-                "windmillDrag": 0.04
+                "windmillDrag": 0.15,
+                "windmillPower": 179000
               }
             ],
             "fuel": {

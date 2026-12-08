@@ -987,7 +987,10 @@ What stands there:
   strip with its own lettering, one large pictogram (`art`), or a host's own picture: `graphic`,
   colored polygons in a unit box with its `aspect` (the shape of a livery graphic, so one logo
   serves a sign and a vehicle), fitted to the panel without stretching and drawn as colored
-  triangles, sharp up close. Boards stand on the finest tiles only, like roadside boards, and
+  triangles, sharp up close. `mount: 'wall'` is a sign flat on a wall: a thin panel with one
+  face and no structure, hung at its `clearance` (default 2.4 m). Place it a few centimeters out
+  from the wall of one of the override's buildings, its `heading` looking away from the wall
+  (`features.wallBoards`). Boards stand on the finest tiles only, like roadside boards, and
   need the view's sign lettering (the Earth pack's glyph atlas); a view without it draws none.
   At most 16. `features.boards` and `features.boardGraphics` say a view takes them.
 
@@ -1042,8 +1045,8 @@ the [schema](../schemas/map-overrides.md)).
 A host that composes overrides as data and must also run against an older view reads
 `view.overrides.features` (before mounting, `EARTH_OVERRIDE_FEATURES` from
 `@bendyline/molen-earth/client`, and `content.dioramaScenes` for the refs):
-`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics, groundWander,
-modelGroundCutout, modelWater, pitches, sceneGroundLift }`. A view
+`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics, wallBoards,
+groundWander, modelGroundCutout, modelWater, pitches, sceneGroundLift }`. A view
 without the property takes none of those: no scene by ref, ground patches, paths or model ground
 fit, and at most 256 props. Leave out what a view does not take, rather than have it refuse the
 override.
@@ -2299,6 +2302,9 @@ buildings, taxiways, runways, other aircraft and reserved diorama areas: the fle
 then the space left with the largest airframe that fits, by a clearance circle and then by the
 airframe's real footprint on the shared parked heading.
 The fleet and parking positions are simulated, not live aircraft tracking or exact stand assignments.
+A stand on ground a map override has taken (the override's bounds, grown by the aircraft's
+clearance) is left empty, and an unclaimed aircraft parked there is removed when the override is
+set; `EarthAirportPopulationHost.blocked` is the hook for a host composing its own loop.
 
 Walk to an aircraft's door and press **R** to board, **I** to start, and **Z/C** to adjust
 power. The same aircraft taxis and flies away; its original stand remains empty for the session.

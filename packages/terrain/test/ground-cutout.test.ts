@@ -405,6 +405,51 @@ describe('model-owned ground openings', () => {
     ]);
     expect(area(cut)).toBeCloseTo(79, 4);
   });
+  it('leaves a part of a triangle whole when an opening near it lies clear of it', () => {
+    // Coarse ground under two rows of short diagonal strips, as a city's bore segments lie under
+    // a far tile. The bounds of a strip overlap parts of the ground it never touches, and taking
+    // it from those parts anyway cut each of them along the strip's edge lines: 220 triangles
+    // here, and thousands of parts to a triangle under Rome, where 156 hold the same ground.
+    const size = 100;
+    const half = Math.SQRT1_2 * 7,
+      wide = Math.SQRT1_2 * 0.8;
+    const strips: [number, number][][] = [];
+    for (let i = 0; i < 24; i++) {
+      const x = 10 + Math.floor(i / 2) * (80 / 12),
+        z = 20 + (i % 2) * 45;
+      strips.push([
+        [x - half + wide, z - half - wide],
+        [x + half + wide, z + half - wide],
+        [x + half - wide, z + half + wide],
+        [x - half - wide, z - half + wide],
+      ]);
+    }
+    const cut = subtractTerrainGroundGeometry(plane(size), strips);
+    // Each strip is 14 by 1.6, and none touches another.
+    expect(area(cut)).toBeCloseTo(size * size - 24 * 14 * 1.6, 2);
+    expect((cut.index?.count ?? 0) / 3).toBeLessThanOrEqual(160);
+    const position = cut.getAttribute('position'),
+      color = cut.getAttribute('color');
+    for (let i = 0; i < position.count; i++) {
+      // Heights and colors on the cut edges are those of the slope they were cut from.
+      expect(position.getY(i)).toBeCloseTo(2 * position.getX(i) + 3 * position.getZ(i), 3);
+      expect(color.getX(i)).toBeCloseTo(position.getX(i) / size, 4);
+    }
+    // No ground is left inside a strip: no triangle's middle lies in one.
+    const inside = (x: number, z: number, strip: [number, number][]): boolean =>
+      strip.every((a, j) => {
+        const b = strip[(j + 1) % strip.length] as [number, number];
+        return (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]) > 1e-6;
+      });
+    const index = cut.index as THREE.BufferAttribute;
+    for (let i = 0; i < index.count; i += 3) {
+      const [a, b, c] = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
+      const x = (position.getX(a) + position.getX(b) + position.getX(c)) / 3,
+        z = (position.getZ(a) + position.getZ(b) + position.getZ(c)) / 3;
+      expect(strips.some((strip) => inside(x, z, strip))).toBe(false);
+    }
+    expect(cut.groups).toEqual([{ start: 0, count: index.count, materialIndex: 2 }]);
+  });
   it('retains original geometry, handles transformed owners and restores on hide, detach and external disposal', () => {
     const root = new THREE.Group(),
       ground = new THREE.Mesh(plane()),

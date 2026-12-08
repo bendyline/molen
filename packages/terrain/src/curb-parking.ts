@@ -4,13 +4,16 @@
  * The surface (surface-client.ts) stands parked cars along that curb, and ambient traffic
  * (molen-ambient's graph) narrows its lanes to the rest of the carriageway, so a simulated car
  * never drives through a parked one. Both read this module, which is why its answers depend only
- * on what both see: the mapped feature and the world direction of its line. The surface is
- * strict (`curbParkingLineSide` over the whole joined line), traffic lax (`curbParkingEdgeSide`
- * per edge, by length), so wherever cars are parked the lanes have moved.
+ * on what both see: the mapped feature and the world direction of its line. Both ask
+ * `curbParkingLineSide` of the whole joined line, and only where it parks does traffic vote each
+ * edge's side by length (`curbParkingEdgeSide`), so wherever cars are parked the lanes have moved,
+ * and they stay centred along a curb with none.
  *
  * Which streets: residential streets that are paved and on the ground (no bridge, tunnel or
  * ramp), mapped without a lane count (so with no painted lanes to move), and wide enough that
- * their lanes still fit beside a parking lane (`CURB_PARKING_LANE`).
+ * their lanes still fit beside a parking lane (`CURB_PARKING_LANE`): `CURB_TRAFFIC_LANE` each.
+ * Two-way, that takes 7.1 m, so a residential street mapped without a width (6 m) parks only
+ * when it is one-way.
  *
  * Which side: one side per line, fixed in the world rather than by the way a line was drawn
  * (a two-way street's line may run either way, and tiles join fragments as they please). The
@@ -36,8 +39,14 @@ import { isTransportLink, transportKind } from './transport-features';
 export const CURB_PARKING_LANE = 2.1;
 /** The world direction (+X east, +Z south) the parking curb's outward normal leans toward. */
 export const CURB_PARKING_AXIS: readonly [number, number] = [0.9396926, 0.3420201];
-/** Least carriageway left beside the parking lane: two-way, and one-way. */
-const TWO_WAY_LEFT = 3.8;
+/**
+ * Least width of a traffic lane beside a parking lane: a full-size pickup or van (about 2.3 m)
+ * with room either side. Traffic picks its cars by region, not by street, so every lane carries
+ * them. At 1.95 m (two lanes in what a 6 m street leaves) a pickup's side stood on the far curb.
+ */
+export const CURB_TRAFFIC_LANE = 2.5;
+/** Least carriageway left beside the parking lane: two-way (a lane each way), and one-way. */
+const TWO_WAY_LEFT = 2 * CURB_TRAFFIC_LANE;
 const ONE_WAY_LEFT = 2.75;
 /** Below this |normal . axis| a segment's side is ambiguous (about 15 degrees off the axis). */
 const AMBIGUOUS = 0.25;
@@ -58,7 +67,8 @@ export function curbParkingReserve(feature: TerrainTransportationFeature, width:
   if (feature.bridge === true || feature.tunnel === true || isTransportLink(feature)) return 0;
   if (/dirt|ground|gravel|sand|unpaved|earth|grass/.test(feature.surface ?? '')) return 0;
   const left = feature.oneway === true ? ONE_WAY_LEFT : TWO_WAY_LEFT;
-  return width - CURB_PARKING_LANE >= left ? CURB_PARKING_LANE : 0;
+  // A street mapped at exactly the width it needs parks (7.1 - 2.1 is a hair under 5).
+  return width - CURB_PARKING_LANE >= left - 1e-9 ? CURB_PARKING_LANE : 0;
 }
 
 /** A street name's swap: +1 keeps the axis curb, -1 parks on the other. */
@@ -108,9 +118,9 @@ export function curbParkingLineSide(
  * The parking side of a traffic edge cut from a line, relative to its point order, by length:
  * the side that at least half of its length agrees on, else 0. Laxer than `curbParkingLineSide`
  * on purpose: wherever the surface parks, the whole line agrees, and an edge cut from it still
- * agrees by length after a junction snaps its ends a little. Where an edge leans one way but the
- * surface parks no cars, its lanes still keep off the parking curb, which costs nothing on a
- * street without painted lanes.
+ * agrees by length after a junction snaps its ends a little. Ask it only of edges cut from a line
+ * `curbParkingLineSide` parks: alone it moved the lanes of a street that changes curbs on its
+ * way off a curb with no cars along it, pressing traffic against the other.
  */
 export function curbParkingEdgeSide(
   points: readonly (readonly [number, number] | TerrainSemanticPoint)[],

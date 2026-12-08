@@ -246,7 +246,11 @@ export interface MapOverrideBoard {
    * faces (default 0, toward +z in the frame).
    */
   heading?: number;
-  /** Default `'stand'`. */
+  /**
+   * Default `'stand'`. `'wall'` is a thin panel with one face and no structure, for a sign flat on
+   * a wall: place it a few centimeters out from the wall of one of the override's buildings, its
+   * heading looking away from the wall.
+   */
   mount?: BoardMount;
   /** The panel's width and height, meters: each 0.2 to 12. */
   size: [width: number, height: number];
@@ -394,6 +398,7 @@ const BOARD_CLEARANCE: Readonly<Record<BoardMount, number>> = {
   posts: 1.2,
   pole: 4,
   pylon: 0.8,
+  wall: 2.4,
 };
 const BOARD_FRAME = '#3a3f45';
 
@@ -931,7 +936,7 @@ export function resolveMapOverride(override: MapOverride): ResolvedMapOverride {
     grow(bounds, [point[0], point[1], point[0], point[1]]);
     const mount = board.mount ?? 'stand';
     if (!Object.hasOwn(BOARD_CLEARANCE, mount))
-      fail(`${what} mount must be stand, posts, pole or pylon`);
+      fail(`${what} mount must be stand, posts, pole, pylon or wall`);
     if (!isPair(board.size) || board.size.some((side) => side < 0.2 || side > 12))
       fail(`${what} size must be [width, height], each 0.2 to 12 m`);
     if (

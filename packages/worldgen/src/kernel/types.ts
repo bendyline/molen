@@ -274,9 +274,11 @@ export interface BuildingSignage {
 /**
  * How a free-standing sign stands: high on one mast (`pole`), on two legs (`posts`), as a tall
  * slab on a plinth listing the stores behind it (`pylon`), or low in a frame on two short feet
- * (`stand`).
+ * (`stand`). `wall` is no structure at all: a thin panel with one face, hung at its clearance for
+ * a caller that puts it flat against a wall it knows (the panel's back at the wall, its face
+ * looking away from it).
  */
-export type BoardMount = 'pole' | 'posts' | 'pylon' | 'stand';
+export type BoardMount = 'pole' | 'posts' | 'pylon' | 'stand' | 'wall';
 /**
  * A host's picture for a board face: filled polygons in a unit box (x and y 0..1, y up) whose
  * width over height is `aspect`, painted in order, each even-odd with its holes. The same shape as
@@ -327,7 +329,7 @@ export interface BoardRequest {
   clearance: number;
   /** The structure's color, `#rrggbb`. */
   frame: string;
-  /** The first face, and the second (the other way; default the first). */
+  /** The first face, and the second (the other way; default the first). A `wall` board shows only the first. */
   faces: [BoardFace] | [BoardFace, BoardFace];
   /** A pylon's tenant panels under the first face's, top to bottom, the same both ways. */
   rows?: BoardFace[];

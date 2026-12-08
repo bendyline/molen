@@ -5461,6 +5461,12 @@ Required: `kind`, `spec`
                   "minimum": 0.3,
                   "maximum": 0.95,
                   "description": "Minimum governed RPM as a fraction of rated propeller RPM."
+                },
+                "coarseWindmill": {
+                  "description": "Share of the idling propeller's drag (windmillDrag) left with the lever full back, its blades coarse. Default 1.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
                 }
               },
               "required": [
@@ -5626,6 +5632,11 @@ Required: `kind`, `spec`
               "minimum": 0,
               "maximum": 1
             },
+            "windmillPower": {
+              "description": "Governed propeller: the most power in watts the airflow can put into turning the idling engine. Past the speed where the fine-pitch disc would take more, the idling propeller's drag is this power over the airspeed. Omitted leaves windmillDrag growing with dynamic pressure at every speed.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
             "bypassRatio": {
               "description": "Turbofan bypass ratio. With it, thrust falls with Mach number as a fan does, faster for a higher ratio, in place of ramRise.",
               "type": "number",
@@ -5673,6 +5684,12 @@ Required: `kind`, `spec`
                     "minimum": 0.3,
                     "maximum": 0.95,
                     "description": "Minimum governed RPM as a fraction of rated propeller RPM."
+                  },
+                  "coarseWindmill": {
+                    "description": "Share of the idling propeller's drag (windmillDrag) left with the lever full back, its blades coarse. Default 1.",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
                   }
                 },
                 "required": [
@@ -5837,6 +5854,11 @@ Required: `kind`, `spec`
                 "type": "number",
                 "minimum": 0,
                 "maximum": 1
+              },
+              "windmillPower": {
+                "description": "Governed propeller: the most power in watts the airflow can put into turning the idling engine. Past the speed where the fine-pitch disc would take more, the idling propeller's drag is this power over the airspeed. Omitted leaves windmillDrag growing with dynamic pressure at every speed.",
+                "type": "number",
+                "exclusiveMinimum": 0
               },
               "bypassRatio": {
                 "description": "Turbofan bypass ratio. With it, thrust falls with Mach number as a fan does, faster for a higher ratio, in place of ramRise.",

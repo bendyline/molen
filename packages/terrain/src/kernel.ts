@@ -65,6 +65,7 @@ export {
 export {
   CURB_PARKING_AXIS,
   CURB_PARKING_LANE,
+  CURB_TRAFFIC_LANE,
   curbCarsNear,
   curbParkingEdgeSide,
   curbParkingLineSide,

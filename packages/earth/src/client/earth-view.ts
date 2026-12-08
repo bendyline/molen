@@ -5409,6 +5409,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               },
               remove: (id) => ownedApi.remove(id),
               pose: (id) => ownedApi.pose(id),
+              // A map override has taken the ground: its buildings and props stand there now.
+              blocked: (stand) => {
+                const reach = stand.radius / 111_195;
+                const across = reach / Math.max(0.05, Math.cos((stand.latitude * Math.PI) / 180));
+                return (
+                  overrideSet.query([
+                    stand.longitude - across,
+                    stand.latitude - reach,
+                    stand.longitude + across,
+                    stand.latitude + reach,
+                  ]).length > 0
+                );
+              },
             },
             (error) => emit('message', { text: `Airport aircraft: ${String(error)}` }),
           )

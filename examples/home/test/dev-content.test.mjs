@@ -3,6 +3,8 @@ import { mkdir, mkdtemp, readFile, rm, stat, utimes, writeFile } from 'node:fs/p
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { afterEach, test } from 'node:test';
+// By path: this example does not depend on molen-pack; the scripts under test bring it.
+import { buildPack, openFilePack } from '../../../packages/pack/dist/node.mjs';
 import { checkDevContent } from '../../../scripts/check-dev-content.mjs';
 import { refreshContentPacks } from '../../world-explorer/scripts/refresh-content-packs.mjs';
 
@@ -140,6 +142,73 @@ test('startup repackages a pack only when its files or settings changed', async 
     ['tiny'],
   );
   assert.deepEqual(await staged(), kept);
+});
+
+test('a pack of entity types keeps its type catalog across startups', async () => {
+  const content = await mkdtemp(join(tmpdir(), 'molen-dev-content-'));
+  const outDir = await mkdtemp(join(tmpdir(), 'molen-dev-content-'));
+  fixtures.push(content, outDir);
+  const source = join(content, 'fleet');
+  await mkdir(join(source, 'types'), { recursive: true });
+  await writeFile(
+    join(source, 'molen-pack.source.json'),
+    JSON.stringify({
+      format: 'molen/pack-source@1',
+      id: 'test.fleet',
+      version: '1',
+      provides: { types: 'types/vehicle.types.json' },
+    }),
+  );
+  const types = (label) =>
+    JSON.stringify({
+      format: 'molen/types@1',
+      namespace: 'test.fleet',
+      types: { 'test.fleet.bike': { components: { vehicle: { spec: { label } } } } },
+    });
+  await writeFile(join(source, 'types/vehicle.types.json'), types('Bike'));
+  await writeFile(
+    join(outDir, 'index.json'),
+    JSON.stringify({ format: 'molen/pack-index@1', packs: {} }),
+  );
+  const messages = [];
+  const refresh = () =>
+    refreshContentPacks({
+      contentRoot: content,
+      outDir,
+      packs: ['fleet'],
+      regional: false,
+      log: (message) => messages.push(message),
+    });
+  const staged = async () => {
+    const entry = JSON.parse(await readFile(join(outDir, 'index.json'), 'utf8')).packs[
+      'test.fleet'
+    ];
+    const pack = await openFilePack(join(outDir, entry.file));
+    try {
+      return { entry, provides: pack.manifest.provides, paths: Object.keys(pack.manifest.entries) };
+    } finally {
+      pack.close();
+    }
+  };
+
+  assert.deepEqual((await refresh()).rebuilt, ['fleet'], 'not packaged yet');
+  const first = await staged();
+  assert.deepEqual(first.provides['type-catalog'], ['types/catalog.json']);
+  assert.ok(first.paths.includes('types/catalog.json'));
+  assert.ok(first.paths.includes('types/grouped/vehicle.types.json'));
+  // The catalog's role and documents are the build's own: they are no change to content/.
+  assert.deepEqual((await refresh()).rebuilt, [], 'unchanged');
+  await writeFile(join(source, 'types/vehicle.types.json'), types('Trike'));
+  assert.deepEqual((await refresh()).rebuilt, ['fleet'], 'types changed');
+  assert.notEqual((await staged()).entry.contentHash, first.entry.contentHash);
+
+  // A pack staged without a catalog (an older build) gets one.
+  await buildPack(source, { outDir });
+  assert.equal((await staged()).provides['type-catalog'], undefined);
+  messages.length = 0;
+  assert.deepEqual((await refresh()).rebuilt, ['fleet'], 'no catalog');
+  assert.match(messages[0], /no type catalog/);
+  assert.deepEqual((await staged()).provides['type-catalog'], ['types/catalog.json']);
 });
 
 test('development hooks never fetch or generate models; production hooks still package content', async () => {

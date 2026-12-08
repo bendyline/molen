@@ -2,6 +2,7 @@ import type { VehiclePlacement } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
 import {
   CURB_PARKING_LANE,
+  CURB_TRAFFIC_LANE,
   curbCarsNear,
   curbParkingEdgeSide,
   curbParkingLineSide,
@@ -30,9 +31,15 @@ const residential = (extra: Partial<TerrainTransportationFeature> = {}) =>
 
 describe('curb parking rules', () => {
   it('reserves a lane on paved ground-level residential streets with room beside it', () => {
-    expect(curbParkingReserve(residential(), 6)).toBe(CURB_PARKING_LANE);
-    expect(curbParkingReserve(residential(), 5.5)).toBe(0);
+    // A lane of CURB_TRAFFIC_LANE each way beside it: 7.1 m, so a two-way street mapped without
+    // a width (6 m) parks nowhere, and a one-way one does.
+    const twoWay = CURB_PARKING_LANE + 2 * CURB_TRAFFIC_LANE;
+    expect(curbParkingReserve(residential(), twoWay)).toBe(CURB_PARKING_LANE);
+    expect(curbParkingReserve(residential(), twoWay - 0.1)).toBe(0);
+    expect(curbParkingReserve(residential(), 6)).toBe(0);
+    expect(curbParkingReserve(residential({ oneway: true }), 6)).toBe(CURB_PARKING_LANE);
     expect(curbParkingReserve(residential({ oneway: true }), 5)).toBe(CURB_PARKING_LANE);
+    expect(curbParkingReserve(residential({ oneway: true }), 4.8)).toBe(0);
     for (const extra of [
       { bridge: true },
       { tunnel: true },
@@ -123,7 +130,8 @@ describe('curb parking rules', () => {
 
 /**
  * A finest-level tile 200 m across: an east-west residential street at z = 100 with houses
- * along both sides, crossed by another at x = 150.
+ * along both sides, crossed by another at x = 150, both mapped 8 m wide (room for a parking lane
+ * beside two traffic lanes; mapped without a width, 6 m, they would park nowhere).
  */
 function context(): TerrainPyramidTileLayerContext {
   return {
@@ -153,6 +161,7 @@ function context(): TerrainPyramidTileLayerContext {
 
 const STREET_Z = 100;
 const CROSS_X = 150;
+const STREET_WIDTH = 8;
 
 function tile(
   extra: { pois?: TerrainPoiFeature[]; street?: Partial<TerrainTransportationFeature> } = {},
@@ -189,6 +198,7 @@ function tile(
             [1.1, STREET_Z / 200],
           ],
         ],
+        width: STREET_WIDTH,
         ...extra.street,
       },
       {
@@ -200,6 +210,7 @@ function tile(
             [CROSS_X / 200, 1.1],
           ],
         ],
+        width: STREET_WIDTH,
       },
     ],
     ...(extra.pois ? { pois: extra.pois } : {}),
@@ -231,10 +242,10 @@ describe('curbside parked cars', () => {
     expect(stats.curbCars).toBe(curb.length);
     expect(lots.some((car) => car.id.startsWith('parked-car:curb:'))).toBe(false);
     for (const car of along) {
-      // The south curb (right of eastbound travel), the car's outer side 0.2 m off the 6 m
+      // The south curb (right of eastbound travel), the car's outer side 0.2 m off the 8 m
       // street's curb face, facing east with the traffic beside it.
       const out = car.position[2] - 2000 - STREET_Z;
-      expect(out).toBeCloseTo(3 - 0.2 - car.spec.width / 2, 1);
+      expect(out).toBeCloseTo(STREET_WIDTH / 2 - 0.2 - car.spec.width / 2, 1);
       expect(car.yaw).toBeCloseTo(Math.PI / 2, 1);
       expect(car.spec.width).toBeLessThanOrEqual(2);
       expect(car.spec.width).toBeGreaterThan(1);
@@ -307,7 +318,8 @@ describe('curbside parked cars', () => {
         (car) => Math.abs(car.position[2] - 2000 - STREET_Z) < 4,
       );
     expect(along(tile({ street: { lanes: 2 } }))).toEqual([]);
-    expect(along(tile({ street: { width: 5 } }))).toEqual([]);
+    // Mapped without a width (6 m), two lanes no longer fit beside a parking lane.
+    expect(along(tile({ street: { width: 6 } }))).toEqual([]);
   });
 
   it('offers the vehicle system only the cars near the player', () => {

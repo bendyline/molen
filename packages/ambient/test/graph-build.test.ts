@@ -1,6 +1,8 @@
 import {
   bridgeDeckHeightFn,
+  curbParkingLineSide,
   gradeHighwayBridges,
+  type TerrainSemanticLine,
   terrainLinePath,
 } from '@bendyline/molen-terrain/kernel';
 import { describe, expect, it } from 'vitest';
@@ -592,7 +594,7 @@ describe('transport graph', () => {
     'right',
     'left',
   ] as const)('keeps the lanes off the curb the painter parks along (%s-hand traffic)', (drivingSide) => {
-    // A 6 m residential street running east, drawn either way: the painter parks along its
+    // An 8 m residential street running east, drawn either way: the painter parks along its
     // south curb (molen-terrain's curb-parking.ts), whatever the line's direction.
     for (const [from, to] of [
       [
@@ -610,7 +612,7 @@ describe('transport graph', () => {
         origin: [0, 0],
         tileSize: 200,
         drivingSide,
-        features: [streetFeature(from, to)],
+        features: [streetFeature(from, to, { width: 8 })],
       });
       const edges = [...net.edgeList()];
       expect(edges).toHaveLength(1);
@@ -623,11 +625,11 @@ describe('transport graph', () => {
         const sample = net.sampleLane(id, lane.length / 2);
         zs.push((sample?.z ?? 0) - 100);
       }
-      // Two lanes sharing the 3.9 m north of the parking lane: z from -3 to +0.9.
+      // Two lanes sharing the 5.9 m north of the parking lane: z from -4 to +1.9.
       expect(zs).toHaveLength(2);
       zs.sort((a, b) => a - b);
-      expect(zs[0]).toBeCloseTo(-3 + 0.975, 3);
-      expect(zs[1]).toBeCloseTo(0.9 - 0.975, 3);
+      expect(zs[0]).toBeCloseTo(-4 + 1.475, 3);
+      expect(zs[1]).toBeCloseTo(1.9 - 1.475, 3);
       // A document of the network keeps the parking lane.
       const restored = new TransportNetwork();
       restored.addDocument(networkToDocument(net));
@@ -640,6 +642,98 @@ describe('transport graph', () => {
       expect(again[0]).toBeCloseTo(zs[0] as number, 2);
       expect(again[1]).toBeCloseTo(zs[1] as number, 2);
     }
+  });
+  it('parks no 6 m two-way street mapped without a width: its lanes would not fit a pickup', () => {
+    const net = new TransportNetwork();
+    net.registerTile({
+      key: 'narrow',
+      origin: [0, 0],
+      tileSize: 200,
+      features: [streetFeature([0, 0.5], [1, 0.5])],
+    });
+    for (const edge of net.edgeList()) expect(edge.parking).toBeUndefined();
+  });
+  /**
+   * Edges of `features` registered as one tile, or in two parts split at x = 100: whether each
+   * keeps a parking lane, and its road lanes' offsets.
+   */
+  const curbEdges = (features: Parameters<typeof streetFeature>[2][], parts: boolean) => {
+    const net = new TransportNetwork();
+    const tile = {
+      origin: [0, 0] as const,
+      tileSize: 200,
+      features: features.map((extra) => streetFeature([0, 0], [0, 0], extra)),
+    };
+    if (!parts) net.registerTile({ ...tile, key: 'curb', origin: [0, 0] });
+    else
+      for (const i of [0, 1])
+        net.registerTile({
+          ...tile,
+          key: `curb:${i}`,
+          origin: [0, 0],
+          bounds: [i * 100, 0, i * 100 + 100, 200],
+        });
+    return [...net.edgeList()].map((edge) => ({
+      parking: edge.parking,
+      offsets: edge.lanes
+        .map((id) => net.lane(id))
+        .filter((lane) => lane?.class === 'road')
+        .map((lane) => lane?.offset ?? 0),
+    }));
+  };
+  it.each([
+    false,
+    true,
+  ])('keeps the lanes centred along a street the painter parks nowhere (in parts: %s)', (parts) => {
+    // 8 m wide, east for 160 m, then south for 40: the eastbound leg's south curb runs on as the
+    // southbound leg's west one, the other side of the line, so the painter parks neither. By
+    // length alone (curbParkingEdgeSide) the line leaned to its south curb, and its lanes kept
+    // 1 m off a curb with no cars along it. Mapped as two lines meeting at the bend: the part
+    // west of x = 100 holds only the first, which on its own would park.
+    const bent: TerrainSemanticLine[] = [
+      [
+        [0, 0.3],
+        [0.8, 0.3],
+      ],
+      [
+        [0.8, 0.3],
+        [0.8, 0.5],
+      ],
+    ];
+    const metres = (line: TerrainSemanticLine): [number, number][] =>
+      line.map((p) => [p[0] * 200, p[1] * 200]);
+    expect(curbParkingLineSide([...metres(bent[0] ?? []), ...metres(bent[1] ?? []).slice(1)])).toBe(
+      0,
+    );
+    expect(curbParkingLineSide(metres(bent[0] ?? []))).toBe(1);
+    const edges = curbEdges([{ width: 8, lines: bent }], parts);
+    expect(edges.length).toBeGreaterThan(0);
+    for (const edge of edges) {
+      expect(edge.parking).toBeUndefined();
+      expect(edge.offsets).toHaveLength(2);
+      expect((edge.offsets[0] ?? 0) - (edge.offsets[1] ?? 0)).toBeCloseTo(0, 5);
+    }
+    // A straight street mapped the same way, in two lines, still parks in every part.
+    const straight = curbEdges(
+      [
+        {
+          width: 8,
+          lines: [
+            [
+              [0, 0.3],
+              [0.4, 0.3],
+            ],
+            [
+              [0.4, 0.3],
+              [0.8, 0.3],
+            ],
+          ],
+        },
+      ],
+      parts,
+    );
+    expect(straight.length).toBeGreaterThan(0);
+    for (const edge of straight) expect(Math.abs(edge.parking ?? 0)).toBeCloseTo(2.1, 5);
   });
   it('leaves the lanes centred where a street carries painted lanes or runs along the axis', () => {
     for (const feature of [

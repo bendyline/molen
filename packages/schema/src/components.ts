@@ -3084,6 +3084,13 @@ const aircraftEngineSchema = z.strictObject(
           .min(0.3)
           .max(0.95)
           .describe('Minimum governed RPM as a fraction of rated propeller RPM.'),
+        coarseWindmill: num
+          .min(0)
+          .max(1)
+          .optional()
+          .describe(
+            "Share of the idling propeller's drag (windmillDrag) left with the lever full back, its blades coarse. Default 1.",
+          ),
       })
       .optional()
       .describe('Constant-speed propeller; the lever selects RPM and the governor varies pitch.'),
@@ -3206,6 +3213,12 @@ const aircraftEngineSchema = z.strictObject(
       .optional()
       .describe(
         'Drag of the idling propeller as a coefficient on its disc area, fading out by a quarter throttle. Default 0. Needs propellerDiameter.',
+      ),
+    windmillPower: num
+      .positive()
+      .optional()
+      .describe(
+        "Governed propeller: the most power in watts the airflow can put into turning the idling engine. Past the speed where the fine-pitch disc would take more, the idling propeller's drag is this power over the airspeed. Omitted leaves windmillDrag growing with dynamic pressure at every speed.",
       ),
     bypassRatio: num
       .nonnegative()

@@ -340,7 +340,17 @@ pulls less in the climb than in cruise and gives a finite thrust at rest (withou
 thrust is `propellerEfficiency × power / speed`). `lowSpeedThrust` adds what real blades lose
 when slow, most of all a fixed-pitch propeller, which also holds the engine below its rated
 speed; `windmillDrag` makes an idling propeller a brake, which is why a power-off glide is
-steeper than the airframe alone would manage. An unsupercharged piston engine loses power a
+steeper than the airframe alone would manage. Slow, the blades stand on their fine-pitch stop
+and that drag grows with dynamic pressure. A governed (constant-speed) propeller then reaches
+the speed its lever selects, and the governor coarsens the blades to hold it: the air can put
+in only the power it takes to turn the idling engine (`windmillPower`), so above that speed
+the drag is that power over the airspeed and falls as the airplane goes faster. A Mustang
+with its throttle closed and its gear down loses about 4 mph a second at 250 mph, and comes
+down at some 2,500 ft/min on a power-off approach with full flap. Pull the propeller lever
+back and the blades go coarse: `propellerControl.coarseWindmill` is the share of the drag
+left, which is how a pilot stretches a glide with a dead engine (the Mustang's handbook glide
+of 15 to 1 is flown that way). `propellerWindmillDrag` returns the drag for a host's own
+figures. An unsupercharged piston engine loses power a
 little faster than the air thins (`densityExponent` 1.17), and only gives its best with the
 mixture leaned as the airplane climbs: left full rich, it loses more than a quarter of its
 power by 18,000 ft. `'jet'` uses `dryThrust` in newtons and a density lapse. A turbofan with a

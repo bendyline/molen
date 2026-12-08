@@ -159,7 +159,7 @@ export const boardRequestSchema: z.ZodType<BoardRequest> = z.strictObject({
   identity: z.string().min(1),
   at: point.describe('Where the structure stands, local meters.'),
   yaw: z.number().finite().describe('The way the first face looks, radians (+Z at 0).'),
-  mount: z.enum(['pole', 'posts', 'pylon', 'stand']),
+  mount: z.enum(['pole', 'posts', 'pylon', 'stand', 'wall']),
   width: z.number().positive().max(40),
   height: z.number().positive().max(20),
   clearance: z.number().nonnegative().max(40).describe("The panel's lower edge above the ground."),

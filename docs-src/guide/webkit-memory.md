@@ -289,6 +289,9 @@ These have no cost and are not gated:
   (`resolveStylePackDocuments(…, { assets: 'listed' })`); see "The first load" below.
 - **Vehicle types are read as needed** (`withTypeCatalog()`): a flight reads its own aircraft's
   definition and an ambient one, not all 54. That was the 16 MB document above.
+- **Ground is cut for a city's openings without garbage, and patches stay off tiles too coarse
+  to show them.** Arriving in Rome made 25 GB of garbage on the page's thread in a minute and
+  ended a phone's page in 51 seconds; see "Arriving in a dense city" below.
 - **A vehicle's markings are painted without garbage** (`livery.ts` in the client package).
   Boarding an aircraft used to cost a phone's page 400 to 640 MB for a second or two; see "A
   vehicle built on the page's thread" below.
@@ -431,6 +434,57 @@ What to take from it:
   canvases) were small because none of it was any of those. How it was found is under
   "Measuring": a system trace on the phone for the kind of allocation, then Chromium's
   allocation profile for the function.
+
+### Arriving in a dense city
+
+On 7 December 2026 a page on foot in Rome (by Piazza Barberini, beside a road tunnel and a
+metro line) climbed from launch to 1,435 MB on an iPhone 14 Pro Max and was ended 51 seconds in,
+with 20 tiles still loading. The view's own count of what it had on show was small (0.6 of its
+budget, 78 MB given to WebGL). Chromium's allocation profile of the same minute on a desktop
+showed 25 GB allocated on the page's thread, in two places:
+
+- **The ground cutter, 16 GB** (`ground-cutout.ts` in the terrain package). It takes each
+  opening (a tunnel bore's segments, a river, a landmark's footprint) out of each ground
+  triangle near it, and keeps the triangle's remaining parts. Ground far from the viewer is
+  coarse: one tile of 512 triangles lay under 1,304 openings. Two things made that quadratic.
+  Every part was measured again for every opening, into a new list walked by an iterator. And
+  an opening whose bounds overlapped a part was taken from it edge by edge even when it lay
+  clear of the part, which cut the part along each of the opening's edge lines for nothing, so
+  parts multiplied into thousands, each of which every later opening had to consider. Only 76
+  cuts were made in that minute: about 200 MB of garbage a cut. The cutter now keeps each part's
+  bounds beside it, in lists that keep their room from one triangle to the next; leaves a part
+  whole when the opening lies clear of it (the test it already made for whole triangles);
+  and splits a part by a plane in one walk where it took two.
+- **Land-cover patches, 2.2 GB** (`landcover-patches.ts` in the earth package). The coarsest
+  ground tile covers the whole planet, so every patch in the catalog overlapped it, and each one
+  (tens of meters across, anywhere on Earth) was clipped out of that tile's thousand
+  world-scale cover polygons, one polygon at a time. This happened wherever a view arrived. A
+  patch narrower than a thousandth of a tile's side is now left off that tile.
+
+| Arriving in Rome on foot | Before | After |
+| --- | --- | --- |
+| Allocated on the page's thread in the first minute (Chromium, a desktop) | 25.3 GB | 8.3 GB, with twice the frames drawn |
+| Of that, the ground cutter | 16.1 GB | 0.35 GB |
+| Of that, land-cover patches | 2.2 GB | none |
+| Ground loaded (a desktop) | after about 38 s | after about 25 s |
+| iPhone 14 Pro Max, on foot | 1,435 MB and ended at 51 s, ground not loaded | loaded in 20 s; 1,233 MB at most, then 1,100 |
+| iPhone 14 Pro Max, then three minutes of flight | (ended before) | 1,200 to 1,327 MB |
+
+The phone figures are with the cutter's change alone; the patches' change was checked on the
+desktop. The cut ground is the same surface (compared with the earlier cutter at 30,000 points:
+the same coverage, heights and layers) in 5 to 28% fewer vertices.
+
+What to take from it:
+
+- **Work that is quadratic in a tile's content shows only where content is dense**, and Seattle,
+  where most of this guide was measured, did not show it. When a place fails, profile that
+  place.
+- **Coarse tiles are the dangerous ones.** A far tile is few triangles and looks cheap, but it
+  lies under everything its whole extent holds: every opening, every patch. Code that runs per
+  feature on a tile should ask whether the feature can show at that tile's scale.
+- **Garbage of this size is also time.** The page's thread was cutting for most of that minute;
+  with it gone the ground arrives twice as fast and frames run at 10 to 20 a second on the
+  phone where they were a second apart.
 
 ## Memory WebKit holds and does not use
 

@@ -292,6 +292,92 @@ describe('parts mapped over other parts', () => {
     const unknown = part(141, rect(0.2, 0.2, 0.3, 0.3), undefined);
     const pieces = buildingPieces([tower, unknown]);
     expect(pieces.map((piece) => piece.polygon)).toEqual([tower.polygons[0], unknown.polygons[0]]);
+    // Two copies of unknown height: neither is a section of the other.
+    const copy = part(142, rect(0.2, 0.2, 0.3, 0.3), undefined);
+    const copies = buildingPieces([unknown, copy]);
+    expect(copies.map((piece) => [piece.feature.id, piece.remainder])).toEqual([
+      [141, undefined],
+      [142, undefined],
+    ]);
+  });
+
+  it('draws a section of unknown height as the measured parts it holds', () => {
+    // Amsterdam Centraal: "Cuypersgebouw" is a part with a name and no height round the measured
+    // wings, one drawn a little past its edge. Whole, at a guessed height, it z-fought with them.
+    const station: TerrainBuildingFeature = {
+      id: 180,
+      class: 'building',
+      subclass: 'train_station',
+      height: 5,
+      polygons: [{ outer: rect(0.1, 0.1, 0.7, 0.4) }],
+    };
+    const section = part(181, rect(0.2, 0.2, 0.6, 0.3), undefined);
+    const west = part(182, rect(0.2, 0.2, 0.4, 0.3), 22);
+    const east = part(183, rect(0.4, 0.2, 0.61, 0.3), 29);
+    for (const order of [
+      [station, section, west, east],
+      [east, west, section, station],
+    ]) {
+      const pieces = buildingPieces(order);
+      expect(pieces.some((piece) => piece.feature.id === 181)).toBe(false);
+      expect(pieces.find((piece) => piece.feature.id === 182)?.polygon).toBe(west.polygons[0]);
+      expect(pieces.find((piece) => piece.feature.id === 183)?.polygon).toBe(east.polygons[0]);
+      // The station keeps its ground round them, less the strip the east wing reaches into.
+      expect(areaOf(pieces, 180)).toBeCloseTo(0.6 * 0.3 - 0.4 * 0.1 - 0.01 * 0.1, 9);
+      // The wings stand on the station's ground and take its use.
+      for (const id of [182, 183]) {
+        const wing = pieces.find((piece) => piece.feature.id === id);
+        expect(wing?.groundPolygon).toBe(station.polygons[0]);
+        expect(wing?.labels).toEqual(['train_station']);
+      }
+    }
+  });
+
+  it("keeps what a section's parts leave of it, without slivers", () => {
+    const section = part(190, rect(0.1, 0.1, 0.5, 0.3), undefined);
+    const west = part(191, rect(0.1, 0.1, 0.3, 0.3), 20);
+    // Drawn a hair short of the west wing: the strip between them is no ground of its own.
+    const middle = part(192, rect(0.3 + 1e-4, 0.1, 0.4, 0.3), 20);
+    const pieces = buildingPieces([section, west, middle]);
+    const left = pieces.filter((piece) => piece.feature.id === 190);
+    expect(left).toHaveLength(1);
+    expect(left[0]?.remainder).toBe(0);
+    const [u0, v0, u1, v1] = polygonBounds((left[0] as BuildingPiece).polygon);
+    expect([u0, v0, u1, v1].map((value) => Number(value.toFixed(9)))).toEqual([0.4, 0.1, 0.5, 0.3]);
+    expect(shared(pieces)).toBeCloseTo(0, 12);
+  });
+
+  it("cuts sections that overlap round each other's parts", () => {
+    // "Koningspaviljoen" lies partly in "Cuypersgebouw", and so do its parts: neither section holds
+    // the other, and each leaves the other's parts their ground.
+    const large = part(200, rect(0.1, 0.1, 0.5, 0.3), undefined);
+    const small = part(201, rect(0.4, 0.1, 0.6, 0.3), undefined);
+    const west = part(202, rect(0.1, 0.1, 0.4, 0.3), 20);
+    const pavilion = part(203, rect(0.41, 0.1, 0.6, 0.3), 25);
+    const pieces = buildingPieces([large, small, west, pavilion]);
+    // The pavilion leaves its section a twentieth: the section is all its part.
+    expect(pieces.some((piece) => piece.feature.id === 201)).toBe(false);
+    // The large one keeps the strip between its wing and the pavilion, which is ground of its own.
+    expect(areaOf(pieces, 200)).toBeCloseTo(0.01 * 0.2, 9);
+    expect(shared(pieces)).toBeCloseTo(0, 12);
+  });
+
+  it('cuts an outline of unknown height where a part rising from its ground reaches into it', () => {
+    const outline: TerrainBuildingFeature = {
+      id: 210,
+      class: 'building',
+      polygons: [{ outer: rect(0.1, 0.1, 0.4, 0.4) }],
+    };
+    const tower = part(211, rect(0.3, 0.1, 0.42, 0.4), 30);
+    const pieces = buildingPieces([outline, tower]);
+    expect(pieces.map((piece) => [piece.feature.id, piece.remainder])).toEqual([
+      [210, 0],
+      [211, undefined],
+    ]);
+    expect(areaOf(pieces, 210)).toBeCloseTo(0.2 * 0.3, 9);
+    // A raised part (a canopy, a bridge) leaves the ground under it to the outline.
+    const raised = buildingPieces([outline, part(212, rect(0.3, 0.1, 0.42, 0.4), 30, 6)]);
+    expect(raised.map((piece) => piece.remainder)).toEqual([undefined, undefined]);
   });
 
   it('drops the sliver a nearly flush covering part leaves', () => {

@@ -1,6 +1,7 @@
 /**
  * Free-standing signs (`BoardRequest`): a panel with a face each way on a mast, two legs, a
- * plinth or a low frame, standing on the ground. Built into a sign mesh of their own, solid faces
+ * plinth or a low frame, standing on the ground, or a thin one-faced panel with no structure for
+ * a wall (`wall`). Built into a sign mesh of their own, solid faces
  * first and letters after them, like the storefront signs, and drawn with the same material; a
  * mesh apart, so a far board keeps its letters where small storefront names have dropped theirs.
  */
@@ -27,12 +28,16 @@ import {
 import { triangulatePolygon } from './triangulate';
 import type { BoardFace, BoardGraphic, BoardRequest, HeightSampler } from './types';
 
-/** Panel depth by mount: a deep box on a mast, thinner on legs, a slab on a plinth, a frame. */
+/**
+ * Panel depth by mount: a deep box on a mast, thinner on legs, a slab on a plinth, a frame, a
+ * plate on a wall.
+ */
 const DEPTH: Record<BoardRequest['mount'], number> = {
   pole: 0.7,
   posts: 0.36,
   pylon: 0.5,
   stand: 0.12,
+  wall: 0.06,
 };
 /** Shares of the panel's height: the accent band over it, the strip at its foot, the margins. */
 const ACCENT = 0.12;
@@ -309,7 +314,7 @@ export function buildBoardMesh(
       rz = -dmath.sin(board.yaw);
     // Where the structure meets the ground: its feet, and the highest and lowest of them.
     const legs =
-      board.mount === 'pole'
+      board.mount === 'pole' || board.mount === 'wall'
         ? [0]
         : board.mount === 'pylon'
           ? [-w, 0, w]
@@ -332,8 +337,10 @@ export function buildBoardMesh(
       depth / 2,
       frameColor,
     );
-    // The structure under the panel.
-    if (board.mount === 'pole') {
+    // The structure under the panel; a wall board has none (the wall holds it).
+    if (board.mount === 'wall') {
+      // Nothing to stand on.
+    } else if (board.mount === 'pole') {
       const mast = Math.min(0.6, 0.18 + board.width * 0.025);
       prism(out, frame, -mast / 2, mast / 2, -0.4, bottom, -mast / 2, mast / 2, dark);
       // A walkway along the panel's foot.
@@ -367,7 +374,8 @@ export function buildBoardMesh(
         );
     }
     plateHeight = Math.min(plateHeight, board.height);
-    for (const side of [0, 1]) {
+    // A wall board's back is against the wall: only its first face is drawn.
+    for (const side of board.mount === 'wall' ? [0] : [0, 1]) {
       const content = board.faces[side] ?? board.faces[0];
       // Each face in its own frame, the second turned to look the other way.
       const facing = frameOf(board.at[0], foot, board.at[1], board.yaw + side * Math.PI);

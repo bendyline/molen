@@ -14,20 +14,20 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 |---|---:|---:|---:|---|---|---|
 | Maximum level speed (anchor) | 378 kt | 380 kt | -0% | fit | published-anchor-with-estimated-test-condition | pass |
 | Stall speed, clean at 4,082 kg | 88.3 kt | 87.8 kt | 1% | fit | published | pass |
-| Stall speed, landing configuration at 4,082 kg | 81.6 kt | 81.7 kt | -0% | fit | published | pass |
+| Stall speed, landing configuration at 4,082 kg | 81.3 kt | 81.7 kt | -0% | fit | published | pass |
 | Maximum level speed (0m) at 4,427 kg | 324 kt | 326 kt | -1% | check | published | pass |
 | Best rate of climb at 4,427 kg | 3,423 ft/min | 3,600 ft/min | -5% | fit | published | pass |
 | Service ceiling at 4,427 kg | 39,230 ft | 41,600 ft | -6% | check | published | pass |
-| Best glide ratio, power off | 15.3 ratio | 15.3 ratio | -0% | fit | published | pass |
+| Best glide ratio, power off | 15.3 ratio | 15.3 ratio | 0% | fit | published | pass |
 | Takeoff ground roll at 4,082 kg | 351 m | 305 m | 15% | check | published | fail |
 | Roll rate, full aileron (3048m-261kt) | 101 deg/s | 94 deg/s | 7% | fit | published-other-variant | pass |
 | Phugoid period, hands off (200kt) | 52 s | 48.9 s | 6% | check | theory | pass |
-| Phugoid damping ratio (standard) | 0.0597  | at least 0.04 | 0% | check | standard | pass |
+| Phugoid damping ratio (standard) | 0.0594  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.499  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.112  | at least 0.08 | 0% | check | standard | pass |
 | Dutch roll natural frequency (standard) | 1.97 rad/s | at least 0.4 rad/s | 0% | check | standard | pass |
 | Roll mode time constant (standard) | 0.408 s | at most 1.4 s | 0% | check | standard | pass |
-| Bank 20 s after release at 10°, hands off (standard) | 6.27 ° | at most 20 ° | 0% | check | standard | pass |
+| Bank 20 s after release at 10°, hands off (standard) | 6.23 ° | at most 20 ° | 0% | check | standard | pass |
 
 ## airliner
 
@@ -52,7 +52,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Maximum level speed (0m) at 1,089 kg | 128 kt | 132 kt | -3% | check | published | pass |
 | Best rate of climb at 1,089 kg | 762 ft/min | 725 ft/min | 5% | fit | published | pass |
 | Service ceiling at 1,089 kg | 14,320 ft | 13,000 ft | 10% | check | published | fail |
-| Takeoff ground roll at 1,089 kg | 313 m | 220 m | 43% | check | published | fail |
+| Takeoff ground roll at 1,089 kg | 315 m | 220 m | 43% | check | published | fail |
 | Phugoid damping ratio (standard) | 0.102  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.571  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.188  | at least 0.08 | 0% | check | standard | pass |
@@ -70,7 +70,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Maximum level speed (0m) at 1,157 kg | 128 kt | 126 kt | 1% | check | published | pass |
 | Best rate of climb at 1,157 kg | 771 ft/min | 730 ft/min | 6% | fit | published | pass |
 | Service ceiling at 1,157 kg | 16,750 ft | 14,000 ft | 20% | check | published | fail |
-| Takeoff ground roll at 1,157 kg | 304 m | 293 m | 4% | check | published | pass |
+| Takeoff ground roll at 1,157 kg | 306 m | 293 m | 5% | check | published | pass |
 | Best glide ratio, power off at 1,157 kg | 9.2 ratio | 9.1 ratio | 1% | fit | published-chart-reading | pass |
 | Phugoid period, hands off (100kt) | 30 s | 24.5 s | 22% | check | theory | pass |
 | Phugoid damping ratio (standard) | 0.0819  | at least 0.04 | 0% | check | standard | pass |
@@ -88,7 +88,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Stall speed, landing configuration at 3,856 kg | 60.8 kt | 61 kt | -0% | fit | published | pass |
 | Stall speed, clean at 3,969 kg | 78.4 kt | 78 kt | 1% | fit | published-other-variant | pass |
 | Best rate of climb at 3,995 kg | 1,287 ft/min | 1,275 ft/min | 1% | fit | published-unstated-condition | pass |
-| Takeoff ground roll at 3,995 kg | 383 m | 426 m | -10% | check | published | pass |
+| Takeoff ground roll at 3,995 kg | 385 m | 426 m | -10% | check | published | pass |
 | Phugoid damping ratio (standard) | 0.0978  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.553  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.175  | at least 0.08 | 0% | check | standard | pass |
@@ -106,7 +106,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Maximum level speed (0m) at 1,406 kg | 149 kt | 150 kt | -1% | check | published | pass |
 | Best rate of climb at 1,406 kg | 928 ft/min | 924 ft/min | 0% | fit | published | pass |
 | Service ceiling at 1,406 kg | 18,190 ft | 18,100 ft | 1% | check | published | pass |
-| Takeoff ground roll at 1,406 kg | 289 m | 242 m | 19% | check | published | fail |
+| Takeoff ground roll at 1,406 kg | 291 m | 242 m | 20% | check | published | fail |
 | Best glide ratio, power off at 1,406 kg | 8.8 ratio | 8.7 ratio | 1% | fit | published-chart-reading | pass |
 | Short-period natural frequency (1524m-121kt) at 1,197 kg | 5.26 rad/s | 5.98 rad/s | -12% | check | published-analysis | pass |
 | Short-period damping ratio (1524m-121kt) at 1,197 kg | 0.627  | 0.68 | -8% | check | published-analysis | pass |
@@ -128,7 +128,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Stall speed, landing configuration at 1,656 kg | 58.6 kt | 59 kt | -1% | fit | published | pass |
 | Best rate of climb at 1,656 kg | 1,236 ft/min | 1,230 ft/min | 1% | fit | published | pass |
 | Service ceiling at 1,656 kg | 20,030 ft | 18,500 ft | 8% | check | published | pass |
-| Takeoff ground roll at 1,656 kg | 386 m | 293 m | 32% | check | published | fail |
+| Takeoff ground roll at 1,656 kg | 390 m | 293 m | 33% | check | published | fail |
 | Best glide ratio, power off at 1,656 kg | 10.3 ratio | 10.3 ratio | 0% | fit | published-secondhand | pass |
 | Phugoid damping ratio (standard) | 0.0701  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.584  | 0.3 to 2 | 0% | check | standard | pass |
@@ -146,7 +146,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Stall speed, landing configuration at 2,495 kg | 72.5 kt | 73 kt | -1% | fit | published | pass |
 | Best rate of climb at 2,495 kg | 1,713 ft/min | 1,700 ft/min | 1% | fit | published | pass |
 | Service ceiling at 2,495 kg | 23,130 ft | 20,688 ft | 12% | check | published | fail |
-| Takeoff ground roll at 2,495 kg | 525 m | 418 m | 26% | check | published | fail |
+| Takeoff ground roll at 2,495 kg | 528 m | 418 m | 26% | check | published | fail |
 | Phugoid damping ratio (standard) | 0.0844  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.534  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.15  | at least 0.08 | 0% | check | standard | pass |
@@ -174,11 +174,11 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Card | Measured | Published | Error | Role | Evidence | |
 |---|---:|---:|---:|---|---|---|
 | Cruise speed at the stated power (anchor) | 212 kt | 213 kt | -0% | fit | published-anchor-with-estimated-test-condition | pass |
-| Stall speed, clean at 1,633 kg | 73.3 kt | 73 kt | 1% | fit | published | pass |
+| Stall speed, clean at 1,633 kg | 73.3 kt | 73 kt | 0% | fit | published | pass |
 | Stall speed, landing configuration at 1,633 kg | 60.8 kt | 61 kt | -0% | fit | published | pass |
 | Best rate of climb at 1,633 kg | 1,209 ft/min | 1,203 ft/min | 1% | fit | published | pass |
-| Takeoff ground roll at 1,633 kg | 434 m | 462 m | -6% | check | published | pass |
-| Best glide ratio, power off at 1,633 kg | 9 ratio | 8.6 ratio | 5% | fit | published | pass |
+| Takeoff ground roll at 1,633 kg | 436 m | 462 m | -6% | check | published | pass |
+| Best glide ratio, power off at 1,633 kg | 8.97 ratio | 8.6 ratio | 4% | fit | published | pass |
 | Phugoid damping ratio (standard) | 0.0704  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.495  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.15  | at least 0.08 | 0% | check | standard | pass |
@@ -194,7 +194,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Stall speed, clean at 1,900 kg | 69.4 kt | 69 kt | 1% | fit | published | pass |
 | Stall speed, landing configuration at 1,900 kg | 61.9 kt | 62 kt | -0% | fit | published | pass |
 | Best rate of climb at 1,900 kg | 1,193 ft/min | 1,180 ft/min | 1% | fit | published | pass |
-| Takeoff ground roll at 1,900 kg | 422 m | 458 m | -8% | check | published | pass |
+| Takeoff ground roll at 1,900 kg | 424 m | 458 m | -7% | check | published | pass |
 | Phugoid damping ratio (standard) | 0.0786  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.504  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.163  | at least 0.08 | 0% | check | standard | pass |
@@ -211,7 +211,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Stall speed, clean at 4,500 kg | 91.4 kt | 91 kt | 0% | fit | published-other-variant | pass |
 | Best rate of climb at 4,740 kg | 1,931 ft/min | 1,920 ft/min | 1% | fit | published | pass |
 | Best glide ratio, power off at 4,500 kg | 13.6 ratio | 16.4 ratio | -17% | check | derived | fail |
-| Takeoff distance over 15 m at 4,740 kg | 630 m | 758 m | -17% | check | published | fail |
+| Takeoff distance over 15 m at 4,740 kg | 635 m | 758 m | -16% | check | published | fail |
 | Phugoid damping ratio (standard) | 0.0778  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.528  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.163  | at least 0.08 | 0% | check | standard | pass |
@@ -398,7 +398,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 | Cruise speed at the stated power (anchor) | 182 kt | 182 kt | 0% | fit | published-anchor-with-estimated-test-condition | pass |
 | Stall speed, landing configuration at 5,579 kg | 56.6 kt | 56.9 kt | -1% | fit | derived | pass |
 | Best rate of climb at 5,670 kg | 1,604 ft/min | 1,600 ft/min | 0% | fit | published | pass |
-| Takeoff ground roll at 5,670 kg | 321 m | 244 m | 31% | check | published | fail |
+| Takeoff ground roll at 5,670 kg | 323 m | 244 m | 32% | check | published | fail |
 | Phugoid damping ratio (standard) | 0.139  | at least 0.04 | 0% | check | standard | pass |
 | Short-period damping ratio (standard) | 0.589  | 0.3 to 2 | 0% | check | standard | pass |
 | Dutch roll damping ratio (standard) | 0.204  | at least 0.08 | 0% | check | standard | pass |
@@ -457,7 +457,7 @@ Fitted figures (calibration may use them): 161 of 164. Checks (it may not): 202 
 |---|---:|---:|---:|---|---|---|
 | Cruise speed at the stated power (anchor) | 180 kt | 180 kt | -0% | fit | engineering-estimate | pass |
 | Stall speed, clean at 11,431 kg | 67 kt | 67 kt | 0% | fit | published | pass |
-| Stall speed, landing configuration at 11,431 kg | 61.4 kt | 62 kt | -1% | fit | published | pass |
+| Stall speed, landing configuration at 11,431 kg | 61.5 kt | 62 kt | -1% | fit | published | pass |
 | Best rate of climb at 11,431 kg | 1,191 ft/min | 1,140 ft/min | 5% | fit | published | pass |
 | Service ceiling at 11,431 kg | 28,230 ft | 23,200 ft | 22% | check | published | fail |
 | Takeoff ground roll at 11,431 kg | 524 m | 518 m | 1% | check | published | pass |

@@ -733,6 +733,89 @@ Left as found, each the owner's call:
 - The idle line is the F100's for every engine without a bypass ratio, and its quadratic drag
   overshoots the table past Mach 0.8 (-24 kN against -16 kN at Mach 1).
 
+### How fast speed bleeds off: the idling propeller (2026-12-07)
+
+Asked after a Mustang with its throttle closed and its gear down kept its speed on the way
+down to a runway, and was very hard to slow for a landing. Idle, level, the fleet's propeller
+types lost 2.4 to 6 kt/s clean at 2.2 times their stall speed. The Mustang lost 1.4, less than
+any other and about what an airliner does. Its airframe drag was not the cause (the polar
+matches its top speed and its handbook glide). Three things were:
+
+- **Its idling propeller had no drag.** `windmillDrag` is fitted to a published power-off
+  glide, and the Mustang's (15.3 to 1) is printed "propeller in high pitch": the dead-engine
+  drill, lever full back, blades coarse. Fitted as if the lever were forward, it gave the disc
+  a coefficient of 0.001, against 0.09 to 0.26 for the four types whose handbooks give a
+  windmilling glide. The row now carries `propeller: 0` and is flown that way; it fits the
+  share of the drag left with the blades coarse (`propellerControl.coarseWindmill`, 0.01), and
+  the lever forward takes the class estimate.
+- **The class estimate for a piston engine's constant-speed propeller was 0.04**, a quarter of
+  what the fitted types of the same class come to. It is 0.15 now (the Mustang, Baron, Beech
+  18, DC-3 and Beaver). Turbine and diesel propellers keep 0.04: their flight idle is not a
+  dead engine's windmill, and no figure here says what it is.
+- **A disc that grows with dynamic pressure is wrong for a governed propeller at speed.** At
+  0.15 the Mustang's would pull 10 kN at 250 mph. Past the speed where the propeller reaches
+  its selected speed the governor coarsens the blades, and the air can put in only what turns
+  the idling engine: `windmillPower`, estimated at 30% of rated power for an unsupercharged
+  engine and 20% for a supercharged one (about 2 bar of friction and pumping, through a
+  windmill some 70% efficient, against a rating near 10 or 20 bar). The drag is the lesser of
+  the two (`propellerWindmillDrag`, `flight-aerodynamics.ts`): 2.3 kN at 250 mph for the
+  Mustang, most at about 150 mph (3.7 kN), where it is nearly as much as the airframe and
+  gear together.
+
+The Mustang's `flapDrag` was also the schema's example value, 0.035, held over from before
+calibration; it takes the class 0.075.
+
+Steady force balance on the solver's own functions (`.artifacts/speed-bleed/idle-survey.mjs`;
+idle, level, 300 m; kt/s lost, then the power-off approach at 1.3 times the landing stall speed
+with gear and full flap):
+
+| Type | 2.2 Vs clean | 1.8 Vs gear down | 1.4 Vs gear and flap | Approach L/D | Sink, ft/min |
+| --- | --- | --- | --- | --- | --- |
+| P-51D, before | 1.4 | 2.0 | 2.7 | 7.4 | 1,480 |
+| P-51D | 2.5 | 3.4 | 5.2 | 4.3 | 2,550 |
+| Baron G58, before | 3.3 | 3.4 | 4.9 | 5.2 | 1,730 |
+| Baron G58 | 3.6 | 4.3 | 6.0 | 4.3 | 2,080 |
+| Beech 18, before | 2.5 | 3.0 | 4.2 | 5.1 | 1,610 |
+| Beech 18 | 2.9 | 3.8 | 4.8 | 4.5 | 1,820 |
+| DC-3, before | 2.4 | 2.7 | 3.7 | 6.0 | 1,210 |
+| DC-3 | 3.1 | 3.5 | 4.2 | 5.4 | 1,350 |
+| DHC-2, before | 4.3 | 3.1 | 4.1 | 6.1 | 1,030 |
+| DHC-2 | 5.4 | 4.1 | 4.7 | 5.4 | 1,150 |
+| SR22T, before | 6.1 | 4.2 | 4.9 | 5.5 | 1,390 |
+| SR22T | 3.0 | 2.6 | 4.6 | 5.5 | 1,390 |
+| Cessna 182T, before | 3.6 | 2.7 | 3.8 | 5.8 | 1,060 |
+| Cessna 182T | 3.2 | 2.7 | 3.8 | 5.8 | 1,060 |
+
+Flown on the solver, holding altitude at idle with the gear down, the Mustang goes from 250 to
+150 mph in 25 s (40 s before) and reaches 117 mph in 35 s (57 s). Its power-off approach with
+gear and full flap sinks at about 2,500 ft/min (1,500 before). No published figure here checks
+the Mustang with the lever forward: the disc coefficient and the engine's share are the class
+estimates. The three fitted constant-speed types lose less at speed than before, because their
+fitted disc no longer keeps growing once the propeller is governed; a clean SR22T losing
+6 kt/s at 150 kt was not a Cirrus. Every other type is unchanged to the last digit. Trials
+363/403, the same cards.
+
+Left as found:
+
+- **Turboprop flight idle** is still the generic 0.04 with no governor relief.
+- **An engine that is shut down or has failed has no propeller drag at all** (`aircraft.ts`
+  gives a stopped engine zero thrust), so switching the engine off glides better than idling.
+  A dead engine's windmilling propeller drags more than an idling one's, until it is feathered
+  or the lever is pulled back.
+- **Hands off, a slowing airplane noses down.** The assist's trim follows the angle of attack
+  that carries the weight about a second behind (`autoTrim` 1), and while the speed falls that
+  angle keeps rising, so the wing carries less than the weight: about 3% less for the Mustang
+  slowing through 200 mph, and more the faster the speed falls. Idle with the gear down from
+  250 mph it is sinking 1,000 ft/min after 15 s and 2,800 after 45 s, where its speed stops
+  falling near 165 mph and builds again; the idling propeller's torque also banks it some 10°
+  in that time. With the trim following at once (`autoTrim` 20) it sinks 350 ft/min after
+  15 s. A pilot holds a little back pressure, as with any airplane whose power is cut; whether
+  the trim should hold the path through a deceleration is a call about the assist.
+- **Hands off at full power the Mustang rolls left into a spiral** (55° of bank and 390 mph
+  in 30 s from 165 mph): its propeller's torque, held with aileron in flight.
+- **The Mustang's gear and flap limit speeds** are the class's (284 and 257 mph), not its own
+  (170 and 165): lowering full flap at 250 mph is not flagged, and is a large brake.
+
 ### Curbs at low speed (2026-11-28)
 
 Asked after a RAV4 that hit a curb at low speed flew off at 135 km/h, and because curbs stopped

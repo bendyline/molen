@@ -274,7 +274,10 @@ const board = z
     heading: heading
       .describe('Where the first face looks, added to the area heading, as a prop front faces.')
       .optional(),
-    mount: z.enum(['stand', 'posts', 'pole', 'pylon']).describe('Default stand.').optional(),
+    mount: z
+      .enum(['stand', 'posts', 'pole', 'pylon', 'wall'])
+      .describe('Default stand. wall: a one-faced panel with no structure, flat on a wall.')
+      .optional(),
     size: z
       .tuple([finite.min(0.2).max(12), finite.min(0.2).max(12)])
       .describe("The panel's [width, height], meters."),

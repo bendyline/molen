@@ -84,8 +84,11 @@ The network is built into a lane graph when it is added:
   share the rest of the width, so they move off the parking curb and none drives through a parked
   car. In map tiles, residential streets keep the 2.1 m lane along the curb where the terrain
   surface parks cars ([Curbside parking](surface-rendering.md#curbside-parking)): each edge's
-  `parking` comes from molen-terrain's `curbParkingReserve` and `curbParkingEdgeSide`, and a
-  baked document keeps it. On a 6 m two-way street the two lanes share the 3.9 m beside it.
+  `parking` comes from molen-terrain's `curbParkingReserve`, and its side from
+  `curbParkingEdgeSide` where the whole joined line parks (`curbParkingLineSide`, as the surface
+  asks), so a street that changes curb along its length keeps its lanes centred. A baked document
+  keeps it. Each lane keeps at least `CURB_TRAFFIC_LANE` (2.5 m), room for a full-size pickup: on
+  an 8 m two-way street the two lanes share the 5.9 m beside the parking lane.
 - **Junctions.** Ways that share a point, cross, or end on another way at the same `layer` are
   joined. Different layers, and bridges over roads, never connect mid-way. Each lane gets a curved
   connector to every exit it may take, and movements that cross each other take turns.
@@ -436,7 +439,9 @@ drawn at most 62% opaque (`occupantGlassOpacity`) so that they show through it.
 A walker can take over a traffic car that has stopped (slower than 0.5 m/s), such as one waiting
 for them at the kerb. `EarthVehicles` counts it as a car in reach: `openDoor` and `enter` take it
 out of traffic and stand a drivable car of the same type and paint at its pose, and the agent
-leaves in the frame that car's model shows. Pass `vehicles.trafficSolids()` to `ambient.sync`
+leaves in the frame that car's model shows. That car stands where one is already drawn, so only
+other cars can refuse it (with 0.1 m to spare on each side), never the scene: a lane can run a
+wide car's side over the kerb or past a mailbox, where a new car would not be placed. Pass `vehicles.trafficSolids()` to `ambient.sync`
 with your other solids, so the cars queued behind it keep their gap until it drives off. A taken
 car nobody drove away rejoins traffic where it stopped once its model unloads (65 m away); one
 driven elsewhere stays parked there. Moving traffic is never boardable.

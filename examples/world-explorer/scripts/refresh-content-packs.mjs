@@ -5,6 +5,11 @@
 // was added or removed, or its molen-pack.source.json settings changed, so switching branches
 // does not repackage 21 GB of unchanged models. Fetching or generating models (pnpm assets:fetch,
 // pnpm assets:build) and generating placement catalogs stay explicit: pnpm dev:content does all.
+//
+// A pack that provides entity types is built the way build-content-packs.mjs builds it, with a type
+// catalog (molen-earth's withTypeCatalog): a role and documents generated from its types documents,
+// found only in the pack. The check leaves them out when it compares a pack with content/, and a
+// staged pack without a catalog is repackaged with one.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -12,6 +17,7 @@ import { createReadStream, existsSync } from 'node:fs';
 import { readFile, stat, utimes } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TYPE_CATALOG_ROLE, withTypeCatalog } from '@bendyline/molen-earth/type-catalog';
 import { buildPack, listPackSource, openFilePack } from '@bendyline/molen-pack/node';
 import { readStructurePlacements } from '../../../packages/worldgen-earth/scripts/placement-sources.mjs';
 import { buildEntityPack } from './build-entity-pack.mjs';
@@ -77,7 +83,24 @@ function inside(directory, file) {
   return !!within && !isAbsolute(within) && within !== '..' && !within.startsWith(`..${sep}`);
 }
 
-/** A staged pack's manifest and when it was written, or undefined when it is not usable. */
+/**
+ * The files a pack's type catalog added to it (the catalog and every document it names), or
+ * undefined for a pack without one. `read` returns one of the pack's files as text.
+ */
+async function typeCatalogPaths(manifest, read) {
+  const catalogPath = manifest.provides?.[TYPE_CATALOG_ROLE]?.[0];
+  if (catalogPath === undefined) return undefined;
+  const catalog = JSON.parse(await read(catalogPath));
+  const paths = new Set([catalogPath]);
+  for (const type of Object.values(catalog.types ?? {}))
+    if (typeof type?.doc === 'string') paths.add(type.doc);
+  return paths;
+}
+
+/**
+ * A staged pack's manifest, when it was written and the files its type catalog generated, or
+ * undefined when it is not usable.
+ */
 async function readStaged(directory, entry) {
   if (typeof entry?.file !== 'string') return undefined;
   const path = resolve(directory, entry.file);
@@ -85,11 +108,17 @@ async function readStaged(directory, entry) {
   const info = await stat(path).catch(() => undefined);
   if (!info?.isFile() || info.size !== entry.size) return undefined;
   try {
-    if (entry.file.endsWith('molen-pack.json'))
-      return { path, builtMs: info.mtimeMs, manifest: JSON.parse(await readFile(path, 'utf8')) };
+    if (entry.file.endsWith('molen-pack.json')) {
+      const manifest = JSON.parse(await readFile(path, 'utf8'));
+      const generated = await typeCatalogPaths(manifest, (file) =>
+        readFile(join(dirname(path), file), 'utf8'),
+      );
+      return { path, builtMs: info.mtimeMs, manifest, generated };
+    }
     const pack = await openFilePack(path);
     try {
-      return { path, builtMs: info.mtimeMs, manifest: pack.manifest };
+      const generated = await typeCatalogPaths(pack.manifest, (file) => pack.readText(file));
+      return { path, builtMs: info.mtimeMs, manifest: pack.manifest, generated };
     } finally {
       pack.close();
     }
@@ -99,12 +128,14 @@ async function readStaged(directory, entry) {
 }
 
 /** The first pack setting that differs from the staged manifest, or undefined. */
-function changedSetting(config, manifest, regional) {
+function changedSetting(config, manifest, regional, catalogued) {
   for (const field of ['id', 'version', 'title', 'license', 'notice'])
     if (config[field] !== manifest[field]) return field;
   const want = Object.entries(config.provides).map(([role, paths]) => [role, [paths].flat()]);
   if (regional) want.push(['model-archives', [ROUTES]]);
-  const have = manifest.provides ?? {};
+  const have = { ...manifest.provides };
+  // The build adds the catalog's role; content/ never names it.
+  if (catalogued) delete have[TYPE_CATALOG_ROLE];
   if (want.length !== Object.keys(have).length) return 'provides';
   for (const [role, paths] of want)
     if (JSON.stringify(paths) !== JSON.stringify(have[role])) return 'provides';
@@ -139,13 +170,19 @@ export async function packStaleness(sourceDir, outDir, index, { regional = false
     staged.push(pack);
   }
   const core = staged[ids.indexOf(config.id)];
-  const setting = changedSetting(config, core.manifest, regional);
+  const catalogued = !regional && config.provides.types !== undefined;
+  if (catalogued && !core.generated) return 'it has no type catalog';
+  const setting = changedSetting(config, core.manifest, regional, catalogued);
   if (setting) return `its ${setting} setting changed`;
+  const present = new Set(source.paths);
   const entries = new Map();
   for (const pack of staged)
-    for (const [path, entry] of Object.entries(pack.manifest.entries))
-      if (!(regional && path === ROUTES)) entries.set(path, { ...entry, builtMs: pack.builtMs });
-  const present = new Set(source.paths);
+    for (const [path, entry] of Object.entries(pack.manifest.entries)) {
+      if (regional && path === ROUTES) continue;
+      // Generated from the types documents, which are compared themselves.
+      if (catalogued && pack.generated?.has(path) && !present.has(path)) continue;
+      entries.set(path, { ...entry, builtMs: pack.builtMs });
+    }
   const added = source.paths.filter((path) => !entries.has(path));
   const removed = [...entries.keys()].filter((path) => !present.has(path));
   const changed = [];
@@ -225,7 +262,7 @@ export async function refreshContentPacks({
         log(`  ${core.file} and its regional archives in ${seconds(Date.now() - buildStartedMs)}`);
       } else {
         const build = name === 'entities' ? buildEntityPack : buildPack;
-        const built = await build(sourceDir, { outDir, compression });
+        const built = await build(sourceDir, { outDir, compression, prepare: withTypeCatalog() });
         log(
           `  ${built.file} (${megabytes(built.size)}) in ${seconds(Date.now() - buildStartedMs)}`,
         );

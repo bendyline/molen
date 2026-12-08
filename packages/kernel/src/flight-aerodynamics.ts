@@ -130,6 +130,42 @@ export function propellerThrust(
 }
 
 /**
+ * Drag in newtons of a propeller the airflow is driving, with the throttle closed: the brake that
+ * makes a power-off glide steeper than the airframe's own. Slow, the blades stand on their
+ * fine-pitch stop and the disc's drag grows with dynamic pressure (`windmillDrag` on the disc
+ * area). A governed propeller then reaches its selected speed, and from there the governor
+ * coarsens the blades to hold it: the air can put no more into the propeller than it takes to
+ * turn the idling engine (`windmillPower`), so the drag stops growing and falls as power over
+ * speed. A fixed-pitch propeller has no such relief. With the propeller lever back the blades
+ * go coarse and only the share `propellerControl.coarseWindmill` of the drag is left, which is
+ * why a pilot gliding with a dead engine pulls it.
+ */
+export function propellerWindmillDrag(
+  engine: AircraftEngineSpec,
+  atmosphere: AtmosphereSample,
+  speed: number,
+  propeller = 1,
+): number {
+  const diameter = engine.propellerDiameter;
+  if (engine.propulsion === 'jet' || diameter === undefined || !engine.windmillDrag) return 0;
+  const arriving = m.max(0, speed);
+  const disc =
+    engine.windmillDrag *
+    0.5 *
+    atmosphere.densityKgM3 *
+    arriving ** 2 *
+    ((m.PI * diameter * diameter) / 4);
+  const governed =
+    engine.windmillPower !== undefined && arriving > 0
+      ? m.min(disc, engine.windmillPower / arriving)
+      : disc;
+  const coarse = engine.propellerControl?.coarseWindmill;
+  return coarse === undefined
+    ? governed
+    : governed * (coarse + (1 - coarse) * m.clamp(propeller, 0, 1));
+}
+
+/**
  * Share of static thrust a turbofan keeps at a Mach number: the fan's large, slow jet loses
  * thrust quickly as the airplane's own speed approaches it, faster for a higher bypass ratio
  * (Torenbeek's takeoff-thrust lapse). Held at its lowest value beyond the fit's range.
@@ -242,14 +278,10 @@ export function aircraftEngineThrust(
     cap,
     propellerThrust(thrustPower * lever * reached, speed, atmosphere.densityKgM3, diameter),
   );
-  // With the throttle closed the airflow drives the propeller instead: a brake.
+  // With the throttle closed the airflow drives the propeller instead: a brake, gone by a
+  // quarter throttle.
   const windmill =
-    (engine.windmillDrag ?? 0) *
-    0.5 *
-    atmosphere.densityKgM3 *
-    m.max(0, speed) ** 2 *
-    ((m.PI * diameter * diameter) / 4) *
-    m.max(0, 1 - 4 * lever);
+    propellerWindmillDrag(engine, atmosphere, speed, propeller) * m.max(0, 1 - 4 * lever);
   return thrust - windmill;
 }
 

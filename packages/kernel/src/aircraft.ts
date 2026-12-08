@@ -81,6 +81,7 @@ export {
   engineThrottle,
   jetIdleThrust,
   propellerThrust,
+  propellerWindmillDrag,
   turbofanLapse,
   waveDragCoefficient,
 } from './flight-aerodynamics';

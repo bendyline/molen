@@ -451,7 +451,7 @@ class InstancedDetailSwitch extends THREE.LOD {
     if (this.parts !== undefined) this.parts.visible = visible && divided;
     if (geometry !== undefined && (this.mesh.sourceGeometry ?? this.mesh.geometry) !== geometry)
       this.mesh.geometry = geometry;
-    // Through the fade the batch may be drawn by (a tile's layer dissolving in or out): its twin
+    // Through the fade the batch may be drawn by (a streamed layer dissolving in or out): its twin
     // of the level's material, and the level's own once the fade ends.
     const material = this.materials[level];
     if (material !== undefined && lodFadeOriginal(this.mesh) !== material)

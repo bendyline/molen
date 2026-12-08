@@ -196,6 +196,8 @@ export interface EarthOverrideFeatures {
   readonly boards: boolean;
   /** A board face's `graphic`: a host picture (colored polygons) filling the panel. */
   readonly boardGraphics: boolean;
+  /** A board's `mount: 'wall'`: a one-faced panel with no structure, flat on a wall. */
+  readonly wallBoards: boolean;
   /** An actor's `wander` may be `on: 'ground'`: strolling the open ground, not only footways. */
   readonly groundWander: boolean;
   /** A model's `groundCutout`: openings in the ground under it (a pool, a sunken bowl). */
@@ -221,6 +223,7 @@ export const EARTH_OVERRIDE_FEATURES: EarthOverrideFeatures = Object.freeze({
   boxProps: true,
   boards: true,
   boardGraphics: true,
+  wallBoards: true,
   groundWander: true,
   modelGroundCutout: true,
   modelWater: true,

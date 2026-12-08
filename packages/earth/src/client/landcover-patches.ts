@@ -47,6 +47,16 @@ export type EarthLandcoverPatches = {
 const label = /^[a-z][a-z0-9_-]*$/;
 const color = /^#[0-9a-f]{6}$/i;
 
+/**
+ * The smallest share of a tile's side a patch must span to be laid on it. A tile is drawn a few
+ * hundred pixels across before a finer one takes its place, so a patch under a thousandth of
+ * its side is less than a pixel there. The coarsest ground tile covers the whole planet: every
+ * patch in the catalog overlaps it, and each one, tens of meters across and anywhere on Earth,
+ * was clipped out of that tile's thousand world-scale cover polygons one by one. That was 2 GB
+ * of garbage on the page's thread whenever a view arrived, wherever it arrived.
+ */
+const SMALLEST_SHARE_OF_TILE = 1 / 1024;
+
 function validClippedPolygons(
   polygons: readonly TerrainSemanticPolygon[],
 ): TerrainSemanticPolygon[] {
@@ -260,6 +270,8 @@ export function withEarthLandcoverPatches(
         );
         if (filtered.length !== pois.length) pois = filtered;
       }
+      // Too small to show on a tile this coarse (see SMALLEST_SHARE_OF_TILE).
+      if (Math.max(right - left, bottom - top) < size * SMALLEST_SHARE_OF_TILE) continue;
       let polygons: TerrainSemanticPolygon[] = clipTerrainPolygonToTile({
         outer: ring.map(([px, pz]) => [(px - x) / size, (pz - z) / size]),
       });
