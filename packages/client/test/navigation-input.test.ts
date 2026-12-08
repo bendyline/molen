@@ -176,7 +176,11 @@ describe('navigation input source', () => {
         removeEventListener: documentTarget.removeEventListener.bind(documentTarget),
       },
     });
-    const source = new NavigationInputSource({ element: surface, profile: 'walk' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'walk',
+      progressiveKeys: false,
+    });
     surface.emit('keydown', { code: 'KeyW' });
     expect(source.read(0).move.forward).toBe(1);
     windowTarget.emit('blur', {});
@@ -278,6 +282,7 @@ describe('navigation input source', () => {
     };
     const source = new NavigationInputSource({
       element: surface,
+      progressiveKeys: false,
       profile: 'walk',
       getGamepads: () => [pad],
       gamepadLookSpeed: 100,
@@ -334,7 +339,11 @@ describe('navigation input source', () => {
 
   it('switches bindings per mode: E climbs in the free camera and sidesteps on foot, where R interacts', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'fly' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'fly',
+      progressiveKeys: false,
+    });
     surface.emit('keydown', { code: 'KeyE' });
     expect(source.read(0).move.up).toBe(1);
     surface.emit('keyup', { code: 'KeyE' });
@@ -412,7 +421,11 @@ describe('navigation input source', () => {
 
   it('leans a rider with Q/E in a vehicle only, apart from the steering', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'drive' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'drive',
+      progressiveKeys: false,
+    });
     expect(source.read(0).lean).toBeUndefined();
     surface.emit('keydown', { code: 'KeyE' });
     const riding = source.read(0);
@@ -430,7 +443,11 @@ describe('navigation input source', () => {
 
   it('reads flight controls only in the pilot profile, with edge-triggered switches', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'drive' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'drive',
+      progressiveKeys: false,
+    });
     surface.emit('keydown', { code: 'Backspace' });
     expect(source.read(0).recover).toBe(1);
     expect(source.read(0).recover).toBeUndefined();
@@ -566,7 +583,11 @@ describe('navigation input source', () => {
 
   it('sets pilot power with Z/C and leaves Ctrl chords to the browser and the host', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'pilot' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'pilot',
+      progressiveKeys: false,
+    });
     for (const [code, throttle] of [
       ['KeyC', 1],
       ['KeyZ', -1],

@@ -24,6 +24,41 @@ const context = (): TerrainPyramidTileLayerContext =>
     }),
   }) as TerrainPyramidTileLayerContext;
 
+/** Every triangle of `mesh` over plan point (x, z): its height there and color, top first. */
+function layersAt(mesh: THREE.Mesh, x: number, z: number): { y: number; color: THREE.Color }[] {
+  const position = mesh.geometry.getAttribute('position');
+  const color = mesh.geometry.getAttribute('color');
+  const index = mesh.geometry.index;
+  const count = (index?.count ?? position.count) / 3;
+  const layers: { y: number; color: THREE.Color }[] = [];
+  for (let t = 0; t < count; t++) {
+    const [a, b, c] = [0, 1, 2].map((k) => index?.getX(t * 3 + k) ?? t * 3 + k) as [
+      number,
+      number,
+      number,
+    ];
+    const ax = position.getX(a),
+      az = position.getZ(a),
+      bx = position.getX(b),
+      bz = position.getZ(b),
+      cx = position.getX(c),
+      cz = position.getZ(c);
+    const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+    if (Math.abs(d) < 1e-9) continue;
+    const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d;
+    const v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d;
+    if (u < 0 || v < 0 || u + v > 1) continue;
+    const y = u * position.getY(a) + v * position.getY(b) + (1 - u - v) * position.getY(c);
+    // A point on a shared edge lies in both triangles: one layer.
+    if (layers.some((l) => Math.abs(l.y - y) < 1e-6)) continue;
+    layers.push({
+      y,
+      color: new THREE.Color().fromBufferAttribute(color as THREE.BufferAttribute, a),
+    });
+  }
+  return layers.sort((p, q) => q.y - p.y);
+}
+
 describe('airport surfaces', () => {
   it('keeps threshold bars visible through the pavement shader distance fade', () => {
     const tile = createEmptyTerrainSemanticTile();
@@ -196,6 +231,93 @@ describe('airport surfaces', () => {
     // Hidden, nothing to stand on beside it either.
     group.visible = false;
     expect(sampleAirportSupport(root, 1531, 2500, 5, shoulder)).toBeUndefined();
+    disposeTerrainSurfaceObject(group);
+  });
+
+  it('stacks crossing runways apart, the longer on top, and stops the other runway markings', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    // As at Las Vegas, where 08L/26R (asphalt) crosses the concrete 01L/19R: the same width, and
+    // both drawn at one lift, the crossing broke into light and dark sawteeth.
+    tile.transportation.push(
+      {
+        id: 'airport:test:09/27',
+        class: 'aeroway',
+        subclass: 'runway',
+        ref: '09/27',
+        width: 45,
+        surface: 'ASP',
+        lines: [
+          [
+            [0.05, 0.5],
+            [0.95, 0.5],
+          ],
+        ],
+      },
+      {
+        id: 'airport:test:18/36',
+        class: 'aeroway',
+        subclass: 'runway',
+        ref: '18/36',
+        width: 45,
+        surface: 'CON',
+        lines: [
+          [
+            [0.5, 0.2],
+            [0.5, 0.8],
+          ],
+        ],
+      },
+    );
+    const group = createTerrainSurfaceObject(tile, context());
+    const pavement = group.getObjectByName('surfaces:airport-pavement') as THREE.Mesh;
+    const asphalt = new THREE.Color('#646766'),
+      concrete = new THREE.Color('#aaa79e');
+    // Every layer at the crossing: the longer runway's asphalt on top, the concrete a step under.
+    const crossing = layersAt(pavement, 500, 500);
+    expect(crossing).toHaveLength(2);
+    expect(crossing[0]?.y).toBeCloseTo(0.55, 5);
+    expect(crossing[0]?.color.getHex()).toBe(asphalt.getHex());
+    expect(crossing[1]?.y).toBeCloseTo(0.546, 5);
+    expect(crossing[1]?.color.getHex()).toBe(concrete.getHex());
+    // Clear of the crossing each runway is alone, at its own level.
+    expect(layersAt(pavement, 500, 300).map((l) => +l.y.toFixed(4))).toEqual([0.546]);
+    expect(layersAt(pavement, 200, 500).map((l) => +l.y.toFixed(4))).toEqual([0.55]);
+    // The concrete runway's markings stop at the asphalt runway's edges; its own run on.
+    const markings = group.getObjectByName('surfaces:airport-markings') as THREE.Mesh;
+    const position = markings.geometry.getAttribute('position');
+    let lower = 0;
+    for (let i = 0; i < position.count; i += 3) {
+      const y = (position.getY(i) + position.getY(i + 1) + position.getY(i + 2)) / 3;
+      const z = (position.getZ(i) + position.getZ(i + 1) + position.getZ(i + 2)) / 3;
+      if (Math.abs(y - 0.561) > 1e-4) continue;
+      lower++;
+      expect(Math.abs(z - 500)).toBeGreaterThan(22.5);
+    }
+    expect(lower).toBeGreaterThan(0);
+    // Where the two edge lines cross, only the top runway's; outside the crossing, the other's.
+    expect(layersAt(markings, 521.9, 478.1).map((l) => +l.y.toFixed(4))).toEqual([0.565]);
+    expect(layersAt(markings, 521.9, 470).map((l) => +l.y.toFixed(4))).toEqual([0.561]);
+    disposeTerrainSurfaceObject(group);
+  });
+
+  it('draws overlapping apron, taxiway and runway outlines at different heights', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    const square = (from: number, to: number) => ({
+      outer: [
+        [from, from],
+        [to, from],
+        [to, to],
+        [from, to],
+      ] as [number, number][],
+    });
+    tile.landcover.push(
+      { class: 'apron', polygons: [square(0.2, 0.6)] },
+      { class: 'taxiway', polygons: [square(0.4, 0.7)] },
+      { class: 'runway', polygons: [square(0.5, 0.8)] },
+    );
+    const group = createTerrainSurfaceObject(tile, context());
+    const pavement = group.getObjectByName('surfaces:airport-pavement') as THREE.Mesh;
+    expect(layersAt(pavement, 550, 550).map((l) => +l.y.toFixed(4))).toEqual([0.488, 0.484, 0.48]);
     disposeTerrainSurfaceObject(group);
   });
 

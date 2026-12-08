@@ -17,6 +17,9 @@ export const CONTROL_SETTINGS_TEXT: Readonly<Record<string, string>> = {
   'toolbar.confirmResetAll': 'Reset every key and controller to the defaults?',
   'modes.label': 'Mode',
   'modes.advanced': 'Advanced',
+  'keyboard.progressive': 'Progressive movement keys',
+  'keyboard.progressiveHint':
+    'Hold W A S D or Q/E to move the stick, wheel, pedals or walk a little at a time: it stays where you let go, and a quick tap eases it back to centre. Hold Shift or turn on Caps Lock to push all the way.',
   'search.label': 'Search actions',
   'search.empty': 'No action matches “{query}”.',
   'group.more': 'More',

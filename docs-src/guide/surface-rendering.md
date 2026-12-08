@@ -160,10 +160,14 @@ Roads overlap wherever they meet: at a junction, at the corners of their sidewal
 median. Their paving never shares a plane there, or which road drew on top would change pixel by
 pixel as the camera moved: the widest road keeps its nominal heights, and each road overlapping
 another sits one or more 2 mm steps lower, asphalt, sidewalks, curbs and paint alike
-(`SurfaceNetwork.stackRoads`). There are four levels; where a crowded road finds them all held, it
+(`SurfaceNetwork.stackRoads`). There are five levels; where a crowded road finds them all held, it
 shares the one whose roads lie beside the fewest meters of it, so a busway mapped down an avenue's
 median lane shares a level with a side street at one crossing, never with the avenue along its
-length. A mapped line that would lie on itself becomes separate roads: where
+length, and there its paving is cut away beneath the side street's rather than lying in its plane
+(`SurfaceNetwork.clipUnder`); tracks are stacked and cut with the roads they overlap. A road's own
+layers (shoulder, asphalt, tram rails, paint, junction markings) lie at least a centimeter apart,
+more than the stacking spans, so one road's never meets another's. A mapped line that would lie on
+itself becomes separate roads: where
 it doubles back more sharply than a band can miter, as two one-way carriageways joined where a
 divided road narrows do, and at the vertex its own end returns to, as a cul-de-sac mapped up the
 street and round a loop back to its middle does. A stall line two parking bays share is painted once.
@@ -323,7 +327,10 @@ await surfaces.setOptions({
   12 units of overlap and half the shorter run. This also fills wedges where access roads meet.
   Without this evidence, the fallback requires three parallel runs at least 28 units long,
   9–26 units apart, with at least 20 units of overlap and half the shorter run. Nearly straight
-  fragments are joined before measuring; aisle pairs across ordinary streets are rejected.
+  fragments are joined before measuring; aisle pairs across ordinary streets are rejected. Runs
+  are only compared with runs within reach, so an array of aisles is found wherever it lies in a
+  tile, however many other service roads the tile holds (a stadium's lots beside an industrial
+  district).
 - Bounded service-road loops also infer pavement when their connected courts have parking tags,
   a commercial site, or a nearby building of at least 240 square world units outside residential
   land use. This covers office loops and small entrance courts without paving an entire property.
@@ -333,7 +340,8 @@ await surfaces.setOptions({
   tunnels and other road layers do not supply inference geometry.
 - Inferred areas are clipped to the site or tile and cut around buildings, water, existing parking,
   and mapped vegetation, playgrounds and sports fields. New loop fills also exclude residential
-  land use. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
+  land use. Lots are clipped apart (one per group of touching strips), so a lot the polygon
+  clipper cannot resolve costs only itself. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
   use only mapped lots. Large unclassified buildings can still be mistaken for commercial premises,
   and repeated aisle patterns can occur in residential developments too.
 - `unpavedAlleys: true` on a style draws residential back alleys as dirt lanes, with wheel ruts
@@ -397,8 +405,8 @@ camera has moved 25 m or tiles have changed, and detail shows again as the camer
 
 ## Street trees
 
-Built-up streets get a row of trees along each side, where the region plants them. The sites
-come from `planStreetTrees(tile, frame, options)` in `@bendyline/molen-terrain/kernel`, a pure
+Built-up streets get trees beside them, where the region grows them: on some stretches a planted
+row along each side, and on most a few trees in the front yards. The sites come from `planStreetTrees(tile, frame, options)` in `@bendyline/molen-terrain/kernel`, a pure
 function the surface and the Earth worldgen both call: the worldgen plants the trees, and the
 surface keeps its utility poles, mailboxes, bins and curbside cars clear of them.
 
@@ -406,39 +414,51 @@ surface keeps its utility poles, mailboxes, bins and curbside cars clear of them
 import { planStreetTrees } from '@bendyline/molen-terrain/kernel';
 
 const sites = planStreetTrees(tile, { tileSize: 400, origin, metersPerUnit }, { sidewalkWidth: 1.8 });
-// [{ x, z, street: 'local', height: 10.4, crown: 6.1, identity: 'street-tree:…', species, seed }, …]
+// [{ x, z, street: 'local', planting: 'yard', height: 10.4, crown: 6.1, identity: 'street-tree:…', species, seed }, …]
 ```
 
 - **Which streets.** Paved residential and minor streets (`local`), tertiary, secondary and
   primary roads (`arterial`) and unclassified roads, along the stretches whose frontage is built
   up, by the same test as sidewalks. Motorways, trunks, service roads, paths, ramps, bridges and
   tunnels get none.
-- **Spacing.** About 9.5 m on arterials, 11 m on residential streets and 13 m on unclassified
-  roads. About one site in twelve stays empty, and `fill` (default 0.8) leaves whole 80 m patches
-  of frontage unplanted, so a row has gaps as a real one does.
-- **Setback.** Behind the curb and the sidewalk: the road's half width, the 0.18 m curb, the
-  sidewalk and 1.35 m more. Where the sidewalk is mapped as its own footway within 30° of
-  parallel, the tree stands in the middle of the planting strip between the curb and that
-  footway, and none stands where the strip is narrower than 0.8 m.
+- **Row or yards.** Most streets are not planted as rows: their trees stand in the front yards,
+  wherever each owner put one. Each stretch of a street (a 480 m cell anchored in the world, per
+  street name) is a planted row on both sides with chance `rows` (default 0.2) for residential
+  streets, twice that for arterials and half for unclassified roads; the rest are left to their
+  yards. `planting` says which.
+- **Spacing.** Sites lie about 9.5 m apart on arterials, 11 m on residential streets and 13 m on
+  unclassified roads. A row plants them, with about one site in twelve empty, and `fill` (default
+  0.8) leaves whole 80 m patches of frontage unplanted, so a row has gaps as a real one does. A
+  yard tree stands at about one site in five (`yards`, default 0.2), moved up to 40% of the
+  spacing along the street from it, so no two line up.
+- **Setback.** A row stands behind the curb and the sidewalk: the road's half width, the 0.18 m
+  curb, the sidewalk and 1.35 m more. Where the sidewalk is mapped as its own footway within 30°
+  of parallel, the row stands in the middle of the planting strip between the curb and that
+  footway, and none stands where the strip is narrower than 0.8 m. A yard tree stands as far
+  back as a row would, or behind a mapped footway, and up to 6 m further into the yard.
 - **Clearance.** Other streets by their half width plus 7.5 m (corners and sight lines),
   motorways 9 m, service roads and driveways 3.5 m, tracks 3 m. Mapped trees keep 5 m plus half a
   crown, lamps 2.5 m, signals 10 m, crossings 6 m and bus stops 7 m. No tree stands in water, on
   paved land (parking, plazas) or within 2 m of a wall, and near a wall its crown narrows.
-- **Size.** About 10 m tall on local streets and 12 m on arterials, 15% either way.
+- **Size.** About 10 m tall on local streets and 12 m on arterials: a row's trees 15% either way,
+  yard trees, of every age, from 30% shorter to 25% taller.
 - **Identity and seams.** Sites lie on a grid anchored in the world along each street's main
-  direction, and a site belongs to the tile it falls in, so neighboring tiles agree on the row
-  and the same tile cut differently plants the same trees. `identity` is `street-tree:` and the
+  direction (a yard tree moved from it by hashes of the grid site), and a site belongs to the
+  tile it falls in, so neighboring tiles agree on the trees and the same tile cut differently
+  plants the same trees. `identity` is `street-tree:` and the
   site's projected position in decimeters, stable when the metric frame changes.
 
 The Earth worldgen (`streetTreeRequests` in `@bendyline/molen-worldgen-earth/kernel`) gives each
 site a species from the regional ecology: the broadleaves and palms at least 5 m tall that its
-`street_trees`, `park` or `home_canopy` scatter rules grow there, in that order of preference,
-with the planted street forms (`street_*` and `avenue_*` presets) three times as likely, each in
-its own form (no spreading or slender variants). Each finest tile plants one species, read from
-the ecology at its middle, and a coarser tile gives each site its finest tile's species, so the
-tree is the same at every level. Every species is one more instanced batch in each tile, and
-near the camera a batch divides into many draws, so one species a tile keeps the cost to one
-batch; where the yards' scatter plants the same model, the street trees join its batch. A region
+scatter rules grow there, each in its own form (no spreading or slender variants). A row takes
+the `street_trees`, `park` or `home_canopy` rule's trees, in that order of preference, with the
+planted street forms (`street_*` and `avenue_*` presets) three times as likely; a yard tree takes
+the `home_canopy` rule's, else the `park` rule's. Each finest tile plants one species for its
+rows and one for its yards, read from the ecology at its middle, and a coarser tile gives each
+site its finest tile's species, so the tree is the same at every level. Every species is one more
+instanced batch in each tile, and near the camera a batch divides into many draws, so one species
+to a planting keeps the cost to two batches at most; where the yards' scatter plants the same
+model, the street trees join its batch. A region
 whose ecology grows no such tree plants none, and neither does a view without regional ecology.
 Street trees are placed ahead of the scatter,
 so they take at most a quarter of a finest tile's instance budget (`maxInstances`) and the

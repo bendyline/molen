@@ -63,7 +63,8 @@ beforeAll(async () => {
   builtStylePath = (await buildPack(styleDir, { outDir: join(dir, 'packs') })).path;
   process.env.MOLEN_PACKS = [styleDir, join(CONTENT, 'earth')].join(delimiter);
   process.env.MOLEN_CACHE_DIR = join(dir, 'cache');
-});
+  // Copying and packing thousands of files took about 30 s alone on Windows on 12-03. The limits
+  // below are 2-3x each test's time alone then, and they grow with the catalog.
 afterAll(async () => {
   if (dir) await rm(dir, { recursive: true, force: true });
   if (previousPacks === undefined) delete process.env.MOLEN_PACKS;
@@ -184,6 +185,7 @@ describe('worldgen bake', () => {
     const bad = await bakeWorldgen({ outDir: join(dir, 'x') });
     expect(bad.ok).toBe(false);
   }, 60_000);
+  }, 150_000); // 58 s alone.
 });
 
 describe('worldgen stats', () => {
@@ -207,5 +209,5 @@ describe('worldgen stats', () => {
     expect(fixed.hash).not.toBe(r.hash);
     const missing = await worldgenStats({ packagePath: SAMMAMISH, tile: '3/1/1' });
     expect(missing.ok).toBe(false);
-  }, 120_000);
+  }, 180_000); // 76 s alone.
 });

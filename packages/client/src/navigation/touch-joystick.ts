@@ -133,6 +133,11 @@ export interface TouchJoystick {
   setAppearance(appearance: 'circles' | 'none'): void;
   /** Turn running on or off (`run`), as the stick passes between a walker and a vehicle. */
   setRun(run: boolean): void;
+  /**
+   * Show the knob at a position no thumb holds, each -1..1 (forward up the screen): where
+   * progressive keys hold the walk. A thumb on the stick shows its own; undefined centres it.
+   */
+  setIndicator(position: { forward: number; right: number } | undefined): void;
   dispose(): void;
 }
 
@@ -193,6 +198,20 @@ export function createTouchJoystick(
   setAppearance(options.appearance ?? 'circles');
 
   let run = options.run === true;
+  let indicator: { forward: number; right: number } | undefined;
+  const showIndicator = (): void => {
+    if (stick.active) return;
+    if (indicator === undefined) {
+      knob.style.transform = '';
+      return;
+    }
+    // Inside the ring, as a thumb's knob is clamped to it.
+    const length = Math.hypot(indicator.right, indicator.forward);
+    const scale = length > 1 ? 1 / length : 1;
+    const x = indicator.right * scale * stick.radius;
+    const y = -indicator.forward * scale * stick.radius;
+    knob.style.transform = `translate(${x}px, ${y}px)`;
+  };
   const publish = (): void => {
     const { forward, right } = stick.axes({ run });
     input.setVirtual(source, ACTIONS.forward, Math.max(0, forward));
@@ -224,6 +243,7 @@ export function createTouchJoystick(
       stick.release();
       input.clearVirtual(source);
       knob.style.transform = '';
+      showIndicator();
     },
   });
 
@@ -240,6 +260,10 @@ export function createTouchJoystick(
       run = next;
       // A thumb already on the stick: re-scale its walk, and let go of sprint off foot.
       if (stick.active) publish();
+    },
+    setIndicator(position) {
+      indicator = position;
+      showIndicator();
     },
     dispose(): void {
       hold.dispose();

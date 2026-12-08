@@ -30,6 +30,10 @@ const view = await mountEarthView({
 view.console?.layout; // where everything went
 ```
 
+On a device without touch the same container gets a console that shows only while
+[progressive keys](navigation.md#progressive-keys) move something ([Without touch](#without-touch));
+pass `keys: false` to leave it out. `view.console` is the touch console only.
+
 Where the console shows, it takes the place of `touchJoystickContainer`'s plain stick. The flown
 aircraft's dials appear in the chase view only, since the cockpit view has its own; a driven
 vehicle's speedometer shows in every view, read in the view's `speedUnit` (`'km/h'` by default,
@@ -55,7 +59,9 @@ vehicleConsole.setSubject({
 });
 
 function frame(now: number) {
+  const frameInput = input.read(dt);
   // ...simulate, pose the visual, render
+  vehicleConsole.showKeys(frameInput.progressive); // a walk the keys hold shows on the knob
   vehicleConsole.update(now);
 }
 ```
@@ -198,6 +204,30 @@ around it:
 
 To keep clear of a phone's notch and home indicator, set `--molen-console-inset-left`, `-right`,
 `-top` and `-bottom` on the container, for example to `env(safe-area-inset-left)`.
+
+## Without touch
+
+With `display: 'keys'` the console is for a keyboard instead: nothing shows until
+[progressive keys](navigation.md#progressive-keys) move something, then only what they move, where
+the touch console would put it. An aircraft shows its stick for W A S D and its rudder pedals for
+Q/E; a car its wheel for A/D and its pedals for W/S (a cycle or boat with no pedals shows the
+handlebars or helm for both); on foot the two-circle stick, its knob where the keys hold the walk.
+A control shows solid while a key is on it and see-through while it stays off centre, and fades
+out `CONSOLE_KEYS_LINGER_MS` (2 seconds) after it is back at centre. Pass the keys' state each frame
+with `showKeys(frameInput.progressive)`, before `update`; `showing` lists the ids on show.
+
+```ts
+const touch = matchMedia('(any-pointer: coarse)').matches;
+const vehicleConsole = createVehicleConsole(stage, {
+  input: input.map,
+  focusTarget: canvas,
+  ...(touch ? {} : { display: 'keys' }),
+});
+```
+
+A keys console has no buttons, takes no pointer input (clicks and drags reach the view under it)
+and leaves the `--molen-console-*` layout variables at zero, since it comes and goes over the view.
+The Earth view makes one for `console` on a device without touch.
 
 ## Drawing and cost
 

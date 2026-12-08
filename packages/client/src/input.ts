@@ -33,6 +33,27 @@ type EventTargetLike = {
   removeEventListener(type: string, listener: (ev: unknown) => void): void;
 };
 
+/** One key going down or coming up, as `InputMap.onKey` reports it. */
+export interface InputKeyEvent {
+  /** The key or `Mouse<button>` code. */
+  code: string;
+  /** The action the active profile binds it to, if any. */
+  action: string | undefined;
+  down: boolean;
+  /**
+   * When, in milliseconds: the DOM event's `timeStamp`, or `performance.now()` for a press made
+   * through `press` / `release`.
+   */
+  time: number;
+}
+
+/** A keyboard event's timestamp, or now. */
+function eventTime(event: unknown): number {
+  const stamp = (event as { timeStamp?: unknown } | undefined)?.timeStamp;
+  if (typeof stamp === 'number' && Number.isFinite(stamp) && stamp > 0) return stamp;
+  return typeof performance !== 'undefined' ? performance.now() : Date.now();
+}
+
 export interface InputMapOptions extends InputProfile {
   profiles?: Record<string, InputProfile>;
   profile?: string;
@@ -126,7 +147,11 @@ export class InputMap {
   private seenPads = new Set<string>();
   private baselineButtons = false;
   private values = new Map<string, number>();
+  /** The keyboard's share of `values`, and every other device's. */
+  private keyValues = new Map<string, number>();
+  private otherValues = new Map<string, number>();
   private padValues = new Map<string, number>();
+  private capsLockOn = false;
   /** Software controls (touch joysticks, on-screen buttons): source → action → value. */
   private readonly virtualValues = new Map<string, Map<string, number>>();
   private pads: InputGamepad[] = [];
@@ -141,6 +166,7 @@ export class InputMap {
   private readonly resetHandlers = new Set<() => void>();
   private readonly profileHandlers = new Set<() => void>();
   private readonly deviceHandlers = new Set<() => void>();
+  private readonly keyHandlers = new Set<(event: InputKeyEvent) => void>();
   private deviceSignature = '';
   private readonly target: EventTargetLike | undefined;
   private readonly provider: () => readonly (InputGamepad | null)[];
@@ -383,6 +409,13 @@ export class InputMap {
       target.addEventListener(type, fn);
       this.listeners.push([type, fn]);
     };
+    // Caps Lock is a state, not a held key: every key event carries it.
+    const readCapsLock = (ev: unknown): void => {
+      const state = (ev as { getModifierState?(key: string): boolean }).getModifierState?.(
+        'CapsLock',
+      );
+      if (typeof state === 'boolean') this.capsLockOn = state;
+    };
     add('keydown', (ev) => {
       const event = ev as {
         code: string;
@@ -393,6 +426,7 @@ export class InputMap {
         altKey?: boolean;
         preventDefault?(): void;
       };
+      readCapsLock(ev);
       if (editable(ev, event.code) || event.defaultPrevented || event.isComposing) return;
       // Preserve browser/assistive shortcuts while allowing a modifier itself to be bound.
       if (
@@ -409,9 +443,12 @@ export class InputMap {
         return;
       if (this.accepting && resolveAction(this.profile.bindings, event.code) !== undefined)
         event.preventDefault?.();
-      this.press(event.code);
+      this.pressKey(event.code, eventTime(ev));
     });
-    add('keyup', (ev) => this.release((ev as { code: string }).code));
+    add('keyup', (ev) => {
+      readCapsLock(ev);
+      this.releaseKey((ev as { code: string }).code, eventTime(ev));
+    });
     add('mousedown', (ev) => {
       if (!editable(ev)) this.press(`Mouse${(ev as { button: number }).button}`);
     });
@@ -427,14 +464,42 @@ export class InputMap {
   }
 
   press(code: string): void {
+    this.pressKey(code, eventTime(undefined));
+  }
+  release(code: string): void {
+    this.releaseKey(code, eventTime(undefined));
+  }
+  private pressKey(code: string, time: number): void {
     if (this.disposed || !this.accepting || this.blockedKeys.has(code) || this.keys.has(code))
       return;
     this.keys.add(code);
     this.recompute();
+    this.emitKey(code, true, time);
   }
-  release(code: string): void {
+  private releaseKey(code: string, time: number): void {
     this.blockedKeys.delete(code);
-    if (this.keys.delete(code)) this.recompute();
+    if (!this.keys.delete(code)) return;
+    this.recompute();
+    this.emitKey(code, false, time);
+  }
+  private emitKey(code: string, down: boolean, time: number): void {
+    if (this.keyHandlers.size === 0) return;
+    const event: InputKeyEvent = {
+      code,
+      action: resolveAction(this.profile.bindings, code),
+      down,
+      time,
+    };
+    for (const fn of [...this.keyHandlers]) fn(event);
+  }
+
+  /** Whether a key (by code, such as `ShiftLeft`) is held and taken by the map. */
+  isKeyDown(code: string): boolean {
+    return this.accepting && this.keys.has(code);
+  }
+  /** Caps Lock as the latest key event reported it (false until a key is pressed). */
+  get capsLock(): boolean {
+    return this.capsLockOn;
   }
 
   /**
@@ -476,6 +541,14 @@ export class InputMap {
   value(action: string): number {
     return this.values.get(action) ?? 0;
   }
+  /** The keyboard's (and mouse buttons') share of `value`: 1 while a key bound to it is held. */
+  keyValue(action: string): number {
+    return this.keyValues.get(action) ?? 0;
+  }
+  /** Every other device's share of `value`: gamepads, joysticks and software controls. */
+  deviceValue(action: string): number {
+    return this.otherValues.get(action) ?? 0;
+  }
   /** Whether an enabled, connected axis supplies this action, including a zero reading. */
   hasAxis(action: string): boolean {
     return (
@@ -502,16 +575,21 @@ export class InputMap {
       values.set(action, value);
   }
   private recompute(): void {
-    const next = new Map<string, number>();
+    const keys = new Map<string, number>();
+    const others = new Map<string, number>();
     if (this.accepting) {
       for (const code of this.keys) {
         const action = resolveAction(this.profile.bindings, code);
-        if (action !== undefined) this.contribute(next, action, 1);
+        if (action !== undefined) this.contribute(keys, action, 1);
       }
-      for (const [action, value] of this.padValues) this.contribute(next, action, value);
+      for (const [action, value] of this.padValues) this.contribute(others, action, value);
       for (const values of this.virtualValues.values())
-        for (const [action, value] of values) this.contribute(next, action, value);
+        for (const [action, value] of values) this.contribute(others, action, value);
     }
+    const next = new Map(keys);
+    for (const [action, value] of others) this.contribute(next, action, value);
+    this.keyValues = keys;
+    this.otherValues = others;
     this.commit(next);
   }
   private commit(next: Map<string, number>): void {
@@ -549,6 +627,8 @@ export class InputMap {
     this.padValues.clear();
     this.virtualValues.clear();
     this.baselineButtons = true;
+    this.keyValues = new Map();
+    this.otherValues = new Map();
     this.commit(new Map());
     for (const fn of this.resetHandlers) fn();
   }
@@ -598,6 +678,18 @@ export class InputMap {
       this.deviceHandlers.delete(handler);
     };
   }
+  /**
+   * A key (or mouse button) the map takes went down or came up, with the action the active
+   * profile binds it to. Presses the map refuses (an unfocused page, a held key's repeat, a key
+   * still held from before a reset) are not reported, and a reset releases keys without a report:
+   * listen with `onReset` too.
+   */
+  onKey(handler: (event: InputKeyEvent) => void): Unsubscribe {
+    this.keyHandlers.add(handler);
+    return () => {
+      this.keyHandlers.delete(handler);
+    };
+  }
   /** Profile selection or definitions changed. */
   onProfilesChanged(handler: () => void): Unsubscribe {
     this.profileHandlers.add(handler);
@@ -619,6 +711,7 @@ export class InputMap {
     this.resetHandlers.clear();
     this.profileHandlers.clear();
     this.deviceHandlers.clear();
+    this.keyHandlers.clear();
     this.pads = [];
   }
 }

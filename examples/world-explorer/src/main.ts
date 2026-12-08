@@ -1866,10 +1866,22 @@ async function main(): Promise<void> {
       ? createVehicleConsole(document.body, { input: input.map, focusTarget: canvas })
       : undefined;
   if (touchConsole) document.body.dataset.console = '';
+  // Without touch, the stick, wheel or pedals progressive keys move shows while they move it: at
+  // the right (mirrored), since the panel and the location readout hold the left on a desktop.
+  const keysConsole =
+    touchConsole === undefined && params.get('hud') !== '0'
+      ? createVehicleConsole(document.body, { input: input.map, display: 'keys', handed: 'left' })
+      : undefined;
+  if (keysConsole) document.body.dataset.keysConsole = '';
+  // `?progressive=0` (or 1) overrides the saved choice: captures that drive by keys pin it off.
+  const progressiveParam = params.get('progressive');
   // Keys and controllers per mode, saved in this browser; the screen opens from "Controls".
   const controllerControls = createExplorerControls(input, {
     container: document.getElementById('navigation') as HTMLElement,
     focusTarget: canvas,
+    ...(progressiveParam === '0' || progressiveParam === '1'
+      ? { progressiveKeys: progressiveParam === '1' }
+      : {}),
     mode: () => {
       const profile = inputProfile();
       return profile === 'fly' ? 'camera' : profile;
@@ -3672,7 +3684,8 @@ async function main(): Promise<void> {
       recordedRig = rig;
     }
     viewer.renderFrame();
-    if (touchConsole) {
+    const shownConsole = touchConsole ?? keysConsole;
+    if (shownConsole) {
       // After the frame: the console's dials copy the cockpit's world matrices. Dials show in an
       // outside view (chase or flyby): an aircraft's airspeed and altitude, a driven vehicle's
       // (car, cycle, boat, train) speedometer.
@@ -3684,8 +3697,9 @@ async function main(): Promise<void> {
           : parachute.active
             ? undefined
             : { kind: navigation === 'walk' ? 'walk' : 'free' };
-      touchConsole.setSubject(subject);
-      touchConsole.update(now);
+      shownConsole.setSubject(subject);
+      shownConsole.showKeys(frameInput.progressive);
+      shownConsole.update(now);
     }
     if (firstFrame) {
       startupStage('first-frame');

@@ -57,9 +57,13 @@ function fakeDriver() {
     compile: vi.fn((_object: THREE.Object3D) => new Set<THREE.Material>()),
     properties: { get: vi.fn((_material: THREE.Material) => ({})) },
     render: vi.fn(),
+    // Three calls it for each draw inside `render`; a reflection face's hold wraps it.
+    renderBufferDirect: vi.fn(),
     info: { reset: vi.fn(), autoReset: true, render: { calls: 0, triangles: 0 } },
     autoClear: true,
     getRenderTarget: vi.fn(() => null),
+    getActiveCubeFace: vi.fn(() => 0),
+    getActiveMipmapLevel: vi.fn(() => 0),
     setRenderTarget: vi.fn(),
     getContext: vi.fn(() => gl),
     domElement: {} as HTMLCanvasElement,
@@ -339,6 +343,63 @@ describe('renderer backend selection', () => {
     expect(done).toBe(false);
     linked = true;
     await ready;
+    mesh.geometry.dispose();
+    material.dispose();
+    renderer.dispose();
+  });
+
+  it('leaves out of a reflection face what has no program linked for it, building it after', async () => {
+    const renderer = await Renderer.create({ backend: 'webgl' });
+    const hold = (renderer as unknown as { holdUnbuiltCaptures(): () => void }).holdUnbuiltCaptures;
+    const material = new THREE.MeshStandardMaterial();
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material);
+    renderer.scene.add(mesh);
+    const draw = webgl.renderBufferDirect;
+    let linked = false;
+    const program = { program: {}, isReady: () => linked };
+    const state: { currentProgram?: typeof program } = {};
+    webgl.properties.get.mockImplementation(() => state);
+    webgl.compile.mockImplementation(() => {
+      state.currentProgram = program;
+      return new Set<THREE.Material>([material]);
+    });
+    const face = (): void => {
+      const release = hold.call(renderer);
+      webgl.renderBufferDirect(
+        renderer.camera,
+        renderer.scene,
+        mesh.geometry,
+        material,
+        mesh,
+        null,
+      );
+      // A shadow pass draws without a scene: not the face's to hold back.
+      webgl.renderBufferDirect(renderer.camera, null, mesh.geometry, material, mesh, null);
+      release();
+    };
+
+    // Unbuilt: left out, then built once the face is drawn, for a plain target, put back after.
+    face();
+    expect(draw).toHaveBeenCalledOnce();
+    expect(draw.mock.calls[0]?.[1]).toBeNull();
+    expect(webgl.compile).toHaveBeenCalledOnce();
+    expect(webgl.compile.mock.calls[0]?.[0]).toBe(mesh);
+    const targets = webgl.setRenderTarget.mock.calls.map(([target]) => target);
+    expect(targets.at(-2)).toBeInstanceOf(THREE.WebGLRenderTarget);
+    expect(targets.at(-1)).toBeNull();
+    expect(webgl.renderBufferDirect).toBe(draw);
+
+    // Still linking: left out again, and not built twice.
+    face();
+    expect(draw).toHaveBeenCalledTimes(2);
+    expect(webgl.compile).toHaveBeenCalledOnce();
+
+    // Linked: drawn.
+    linked = true;
+    face();
+    expect(draw).toHaveBeenCalledTimes(4);
+    expect(draw.mock.calls[2]?.[4]).toBe(mesh);
+    expect(webgl.compile).toHaveBeenCalledOnce();
     mesh.geometry.dispose();
     material.dispose();
     renderer.dispose();

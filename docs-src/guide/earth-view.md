@@ -182,7 +182,11 @@ appears only on touch devices; pass `touchJoystick: 'always'` to show it everywh
 drawn as the vehicle's own, the flown aircraft's stick, rudder pedals, throttle, gear and flap
 handles and dials, or a car's wheel and pedals, in a see-through strip along the bottom. It shows
 on touch devices (`touch: 'always'` everywhere), follows the mode, and is `view.console`. A page
-lays out around it with the `--molen-console-height` CSS property it sets on the container.
+lays out around it with the `--molen-console-height` CSS property it sets on the container. On a
+device without touch, the same container shows the stick, wheel or pedals
+[progressive keys](navigation.md#progressive-keys) move, only while they move it and a couple of
+seconds after it is back at centre ([Without touch](vehicle-console.md#without-touch)); pass
+`keys: false` to leave that out. The player's progressive keys switch is part of `inputSettings`.
 
 `view.setViewInsets({ top, right, bottom, left })` tells the view which parts of the canvas the
 page's own interface covers, in CSS pixels from each edge: a toolbar along the top, the console
@@ -2268,7 +2272,10 @@ The `molen.earth` content pack supplies a lazy worldwide runway catalog and a de
 Field layout. Both Earth hosts use measured runway endpoints and widths, draw runway numbers,
 thresholds and centre lines, and keep airport pavement visible from flight altitude. Mapped
 taxiways and aprons have airport markings; airside areas do not become car parks or city streets.
-The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
+Where runways cross, the wider (or, as wide, the longer) runway's pavement and markings carry on
+through the crossing and the other's markings stop at its edges; overlapping runways, taxiways
+and mapped apron, taxiway and runway areas each lie a few millimetres apart, so no two share a
+plane. The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
 placing its own objects there reads that height with `sampleAirportPavement(root, x, z, ground)`
 from `@bendyline/molen-terrain/client`, which returns undefined off the pavement.
 

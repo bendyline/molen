@@ -110,6 +110,12 @@ interface InitializedRenderer {
 const SOFTWARE_RASTERIZER = /swiftshader|llvmpipe|softpipe|lavapipe|basic render driver/i;
 /** How long the lights gathered for warm-up builds stand, ms (see `sceneLights`). */
 const LIGHTS_REFRESH_MS = 250;
+/**
+ * Main-thread time, ms, a reflection face may spend after drawing on building what it held back
+ * (see `holdUnbuiltCaptures`). A material whose program three has is a fraction of a millisecond;
+ * a new program a few, its link then running in parallel.
+ */
+const CAPTURE_BUILD_MS = 3;
 /** How often a group seen only by a shadow map has its levels of detail chosen again, ms. */
 const SHADOW_LOD_MS = 500;
 /**
@@ -432,6 +438,15 @@ export class Renderer {
     Map<THREE.Material, Promise<unknown> | null>
   >();
   private readonly variantInterests = new WeakMap<THREE.Mesh, WarmupInterest>();
+  /**
+   * Per material, by `programKind` and program state, its programs for a reflection face's target
+   * while they link, and `true` once they have (see `holdUnbuiltCaptures`). Not by
+   * `material.version`: three bumps that twice a draw for a transparent double-sided material.
+   */
+  private readonly capturePrograms = new WeakMap<
+    THREE.Material,
+    Map<string, Set<WebGlProgramHandle> | true>
+  >();
   private readonly warmups = new WeakMap<Promise<unknown>, Warmup>();
   /** Deferred meshes whose preparation has not settled, with the interest that can promote it. */
   private readonly deferredMeshes = new WeakMap<THREE.Object3D, WarmupInterest>();
@@ -1289,6 +1304,7 @@ export class Renderer {
                 return lights;
               },
               prune: (center, range) => this.pruneForReflections(center, range),
+              holdUnbuilt: () => this.holdUnbuiltCaptures(),
             },
           );
     this.worldRoot = new THREE.Group();
@@ -1617,9 +1633,7 @@ export class Renderer {
       if (!lane.background) this.admission.promote(promise);
     };
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    // Everything of the mesh's own a program is built for: instancing and its colors, skinning,
-    // attributes and morph targets.
-    const key = `${Boolean((mesh as THREE.InstancedMesh).isInstancedMesh)}/${Boolean((mesh as THREE.InstancedMesh).instanceColor)}/${Boolean((mesh as THREE.SkinnedMesh).isSkinnedMesh)}/${Object.keys(mesh.geometry.attributes).sort().join(',')}/${Object.keys(mesh.geometry.morphAttributes).sort().join(',')}`;
+    const key = programKind(mesh);
     const variants: Array<{ map: Map<string, Promise<unknown>>; key: string }> = [];
     for (const material of materials) {
       for (const value of Object.values(material)) {
@@ -1994,6 +2008,15 @@ export class Renderer {
       this.occlusionOptions !== undefined && this.occlusion?.camera === this.camera
         ? this.occlusion.pass
         : undefined;
+    return this.compiling(mesh, material, () => {
+      if (occlusion !== undefined) return occlusion.compile(mesh);
+      if (this.backend === 'webgl') return this.compileWebGl(mesh);
+      return this.three.compileAsync(mesh, this.camera, this.scene);
+    });
+  }
+
+  /** Run a build of `mesh` (with `material` when given) for the scene's lights, seen and unculled. */
+  private compiling<T>(mesh: THREE.Mesh, material: THREE.Material | undefined, build: () => T): T {
     const visible = mesh.visible,
       culled = mesh.frustumCulled,
       shown = mesh.material;
@@ -2014,9 +2037,7 @@ export class Renderer {
           for (const light of lights) visit(light);
         };
       }
-      if (occlusion !== undefined) return occlusion.compile(mesh);
-      if (this.backend === 'webgl') return this.compileWebGl(mesh);
-      return this.three.compileAsync(mesh, this.camera, this.scene);
+      return build();
     } finally {
       if (ownTraverse) this.scene.traverseVisible = traverse;
       else delete (this.scene as Partial<THREE.Scene>).traverseVisible;
@@ -2034,18 +2055,7 @@ export class Renderer {
    * mid-frame (130 ms in flight).
    */
   private compileWebGl(mesh: THREE.Mesh): Promise<unknown> {
-    type Program = { program?: unknown; isReady(): boolean };
-    const renderer = this.three as THREE.WebGLRenderer;
-    const all = (): Program[] => (renderer.info.programs ?? []) as unknown as Program[];
-    const known = new Set(all());
-    const programs = new Set<Program>();
-    for (const material of renderer.compile(mesh, this.camera, this.scene)) {
-      const program = (renderer.properties.get(material) as { currentProgram?: Program })
-        .currentProgram;
-      if (program !== undefined) programs.add(program);
-    }
-    // A double-sided transparent material builds a back- and a front-face program.
-    for (const program of all()) if (!known.has(program)) programs.add(program);
+    const programs = this.webGlPrograms(mesh);
     return new Promise<void>((resolve) => {
       const check = (): void => {
         // A disposed program (its material released meanwhile) counts as done.
@@ -2056,6 +2066,27 @@ export class Renderer {
       };
       check();
     });
+  }
+
+  /**
+   * Have three build `mesh`'s programs for the draw target bound now, and return them: those its
+   * materials now use, and any it made besides. Linking goes on in parallel where the context can
+   * (KHR_parallel_shader_compile): ask each `isReady` before drawing with it.
+   */
+  private webGlPrograms(mesh: THREE.Mesh): Set<WebGlProgramHandle> {
+    const renderer = this.three as THREE.WebGLRenderer;
+    const all = (): WebGlProgramHandle[] =>
+      (renderer.info.programs ?? []) as unknown as WebGlProgramHandle[];
+    const known = new Set(all());
+    const programs = new Set<WebGlProgramHandle>();
+    for (const material of renderer.compile(mesh, this.camera, this.scene)) {
+      const program = (renderer.properties.get(material) as { currentProgram?: WebGlProgramHandle })
+        .currentProgram;
+      if (program !== undefined) programs.add(program);
+    }
+    // A double-sided transparent material builds a back- and a front-face program.
+    for (const program of all()) if (!known.has(program)) programs.add(program);
+    return programs;
   }
 
   /**
@@ -2356,6 +2387,114 @@ export class Renderer {
     return () => {
       for (const group of hidden) group.visible = true;
     };
+  }
+
+  /**
+   * While a reflection face draws (WebGL): draw only what has its programs linked for the face's
+   * target; returns what ends that, and then builds what was held back, for up to
+   * `CAPTURE_BUILD_MS`. The face's target is a plain render target, so three
+   * builds every program for it apart from the frame's own, which counts as the canvas (tone
+   * mapped, sRGB out). Warm-ups build the frame's alone, and each kind of material first met
+   * within the probe's range waited mid-frame for its program to link: flying a P-51 over Las
+   * Vegas at Balanced, 25 links a minute of 0.2-3 s each (2026-12-08). Built outside a draw, a
+   * program links in parallel (KHR_parallel_shader_compile); what waits for it is missing from a
+   * map or two. Most are drawn at the next face: tiles carry materials of their own whose programs
+   * three already has.
+   */
+  private holdUnbuiltCaptures(): () => void {
+    if (this.backend !== 'webgl') return () => {};
+    const renderer = this.three as THREE.WebGLRenderer;
+    const own = Object.hasOwn(renderer, 'renderBufferDirect');
+    const direct = renderer.renderBufferDirect;
+    const state = `${this.programState()}/capture`;
+    const unbuilt = new Map<THREE.Material, Map<string, THREE.Mesh>>();
+    const linking = new Set<WebGlProgramHandle>();
+    renderer.renderBufferDirect = (
+      camera,
+      scene: THREE.Scene | null,
+      geometry,
+      material,
+      object,
+      group,
+    ) => {
+      const mesh = object as THREE.Mesh;
+      // Shadow and blur passes draw without a scene, and three's background is its own.
+      if (
+        scene !== null &&
+        mesh.isMesh === true &&
+        mesh.parent !== null &&
+        !this.captureReady(mesh, material, state, unbuilt, linking)
+      )
+        return;
+      direct.call(renderer, camera, scene as THREE.Scene, geometry, material, object, group);
+    };
+    return () => {
+      if (own) renderer.renderBufferDirect = direct;
+      else delete (renderer as Partial<THREE.WebGLRenderer>).renderBufferDirect;
+      if (unbuilt.size === 0) return;
+      // Built for a plain target, as the face's is: three keys their programs alike.
+      this.warmupTarget ??= new THREE.WebGLRenderTarget(1, 1);
+      const target = renderer.getRenderTarget();
+      const face = renderer.getActiveCubeFace();
+      const level = renderer.getActiveMipmapLevel();
+      renderer.setRenderTarget(this.warmupTarget);
+      try {
+        const started = performance.now();
+        for (const [material, kinds] of unbuilt) {
+          const builds = this.capturePrograms.get(material);
+          for (const [key, mesh] of kinds) {
+            if (builds === undefined || performance.now() - started > CAPTURE_BUILD_MS) return;
+            builds.set(
+              key,
+              this.compiling(mesh, material, () => this.webGlPrograms(mesh)),
+            );
+          }
+        }
+      } finally {
+        renderer.setRenderTarget(target, face, level);
+      }
+    };
+  }
+
+  /**
+   * Whether `material`'s programs for `mesh` in a reflection face have linked. Not yet built, it is
+   * noted in `unbuilt` for the end of the face; `linking` holds this face's answer for programs
+   * still linking, so each is asked once a face.
+   */
+  private captureReady(
+    mesh: THREE.Mesh,
+    material: THREE.Material,
+    state: string,
+    unbuilt: Map<THREE.Material, Map<string, THREE.Mesh>>,
+    linking: Set<WebGlProgramHandle>,
+  ): boolean {
+    let builds = this.capturePrograms.get(material);
+    if (builds === undefined) {
+      builds = new Map();
+      this.capturePrograms.set(material, builds);
+    }
+    const key = `${programKind(mesh)}/${state}`;
+    const built = builds.get(key);
+    if (built === true) return true;
+    if (built === undefined) {
+      let kinds = unbuilt.get(material);
+      if (kinds === undefined) {
+        kinds = new Map();
+        unbuilt.set(material, kinds);
+      }
+      if (!kinds.has(key)) kinds.set(key, mesh);
+      return false;
+    }
+    for (const program of built) {
+      if (linking.has(program)) return false;
+      // A released program (its material disposed meanwhile) is never drawn: count it linked.
+      if (program.program !== undefined && !program.isReady()) {
+        linking.add(program);
+        return false;
+      }
+    }
+    builds.set(key, true);
+    return true;
   }
 
   /**
@@ -2896,6 +3035,20 @@ interface PreparationLane {
 
 function createLane(background: boolean, urgent = false): PreparationLane {
   return { background, urgent, jobs: new Set(), glAttributes: new Set(), glBatches: [] };
+}
+
+/** What the renderer reads of a three WebGL program: its GL program, gone once released, and link. */
+interface WebGlProgramHandle {
+  program?: unknown;
+  isReady(): boolean;
+}
+
+/**
+ * Everything of a mesh's own a program is built for: instancing and its colors, skinning,
+ * attributes and morph targets. Warm-ups are remembered per material under it.
+ */
+function programKind(mesh: THREE.Mesh): string {
+  return `${Boolean((mesh as THREE.InstancedMesh).isInstancedMesh)}/${Boolean((mesh as THREE.InstancedMesh).instanceColor)}/${Boolean((mesh as THREE.SkinnedMesh).isSkinnedMesh)}/${Object.keys(mesh.geometry.attributes).sort().join(',')}/${Object.keys(mesh.geometry.morphAttributes).sort().join(',')}`;
 }
 
 /** World matrices as if `root` were already a child of `parent`, without attaching it. */

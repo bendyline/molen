@@ -54,6 +54,7 @@ export function normalizeInputSettings(value: unknown): InputSettings {
 /** What caused a settings change. */
 export type ControlsChangeSource =
   | 'keys'
+  | 'keyboard'
   | 'bindings'
   | 'device'
   | 'calibration'
@@ -95,6 +96,11 @@ export interface ControlsModelOptions {
   defaults?: Readonly<Record<string, InputProfile>>;
   /** Every settings change; store `settings` when `change.committed`. */
   onChange?: (settings: InputSettings, change: ControlsChange) => void;
+  /**
+   * The navigation input the keyboard settings apply to (a `NavigationInputSource`): progressive
+   * keys go on or off with the settings, from the start.
+   */
+  navigation?: { setProgressiveKeys(enabled: boolean): void };
 }
 
 export interface EditOptions {
@@ -125,6 +131,10 @@ export interface ControlsModel {
   isCustomized(mode: string, device?: string): boolean;
   /** A device's bindings in a mode: the player's, recommended, or the defaults. */
   deviceBindings(mode: string, device: string): InputControlBinding[];
+  /** Whether progressive keys are on (the default; see `InputKeyboardSettings`). */
+  progressiveKeys(): boolean;
+  /** Turn progressive keys on or off, in every mode. */
+  setProgressiveKeys(enabled: boolean): void;
   /** Replace the keys of an action in a mode. */
   setKeys(mode: string, action: string, codes: readonly string[], options?: EditOptions): void;
   /** Give a key to an action, taking it from whatever action had it in this mode. */
@@ -234,6 +244,7 @@ export function createControlsModel(
 
   const apply = (): void => {
     if (disposed) return;
+    options.navigation?.setProgressiveKeys(settings.keyboard?.progressive !== false);
     const pads = input.devices();
     for (const pad of pads) seen.set(controllerDeviceKey(pad.id), pad);
     const profiles = compileInputSettings({
@@ -283,6 +294,7 @@ export function createControlsModel(
       if (Object.keys(mode).length === 0) delete draft.modes?.[id];
     }
     if (draft.modes && Object.keys(draft.modes).length === 0) delete draft.modes;
+    if (draft.keyboard && Object.keys(draft.keyboard).length === 0) delete draft.keyboard;
     if (draft.devices && Object.keys(draft.devices).length === 0) delete draft.devices;
     commitChange(draft, source, commit);
   };
@@ -388,6 +400,15 @@ export function createControlsModel(
     mode: modeOf,
     keys: codesFor,
     keyAction: (mode, code) => keysOf(mode)[code],
+    progressiveKeys: () => settings.keyboard?.progressive !== false,
+    setProgressiveKeys(enabled) {
+      if (enabled === (settings.keyboard?.progressive !== false)) return;
+      // Settings keep what differs from the defaults: on is the default.
+      edit('keyboard', (draft) => {
+        if (enabled) delete draft.keyboard?.progressive;
+        else draft.keyboard = { ...draft.keyboard, progressive: false };
+      });
+    },
     isCustomized(mode, device) {
       const saved = settings.modes?.[mode];
       if (saved === undefined) return false;
@@ -549,6 +570,7 @@ export function createControlsModel(
       edit('reset', (draft) => {
         delete draft.devices;
         delete draft.modes;
+        delete draft.keyboard;
       });
     },
     undo() {

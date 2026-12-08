@@ -261,6 +261,20 @@
   margin-top: 0.35rem;
   font-size: 0.85em;
 }
+/* The keyboard switch above the rows */
+:where([data-molen-controls]) :where([data-part="keyboard-option"]) {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+:where([data-molen-controls]) :where([data-part="keyboard-option"] input) {
+  margin-top: 0.2rem;
+}
+:where([data-molen-controls]) :where([data-part="keyboard-option"] > span) {
+  display: grid;
+  gap: 0.15rem;
+}
 /* Action rows */
 :where([data-molen-controls]) :where([data-part="actions"]) {
   display: grid;

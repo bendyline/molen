@@ -109,6 +109,11 @@ one source does not release an action while another source still holds it. For s
 axes, map two named actions and subtract them, as in the example or the scalar emit rule below.
 `isActive` means a nonzero value; `onPress` and `onRelease` detect zero/nonzero edges. Use numeric
 values for continuous steering/pitch rather than treating analog axes as one-shot buttons.
+`keyValue(action)` and `deviceValue(action)` split a value between the keyboard and everything
+else (gamepads, joysticks, software controls). `onKey` reports each key the map takes going down
+or up, with its bound action and time, even a tap between two `update` calls; `isKeyDown(code)`
+and `capsLock` read the modifiers. [Progressive keys](navigation.md#progressive-keys) are built on
+these.
 
 Axis modes are `signed` (-1..1), `positive` or `negative` (one half of travel, 0..1), and `unit`
 (full travel, 0..1 for throttles). Raw `min`, `center`, `max` calibrate travel; they must be ordered

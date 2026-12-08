@@ -7,6 +7,7 @@ import {
   capturedControl,
   controlBindingFromCapture,
   controlModeActions,
+  controlModeProgressive,
   evaluateInputProfile,
   findDeviceControl,
   keyLabel,
@@ -63,6 +64,7 @@ export function ActionList(): ReactElement {
   const [editing, setEditing] = useState<{ row: string; target: Editing } | undefined>();
   const [capture, setCapture] = useState<Capture | undefined>();
   const searchId = useId();
+  const keyboardMode = controlModeProgressive(mode);
 
   // Live values from the profile the mode runs, over raw readings (gameplay is suspended).
   const compiled = model.compiled(mode.id);
@@ -384,6 +386,19 @@ export function ActionList(): ReactElement {
 
   return (
     <div data-part="actions">
+      {!hidden('keyboard') && keyboardMode && (
+        <label data-part="keyboard-option">
+          <input
+            type="checkbox"
+            checked={model.progressiveKeys()}
+            onChange={(event) => model.setProgressiveKeys(event.target.checked)}
+          />
+          <span>
+            <span data-part="option-label">{text('keyboard.progressive')}</span>
+            <small data-part="row-hint">{text('keyboard.progressiveHint')}</small>
+          </span>
+        </label>
+      )}
       {!hidden('search') && (
         <div data-part="search">
           <label htmlFor={searchId}>{text('search.label')}</label>

@@ -698,8 +698,8 @@ describe('surface styles', () => {
 
   it('keeps a busway down an avenue median lane off the avenue level, however crowded its crossings', () => {
     // Belém's Avenida Almirante Barroso: a 12 m carriageway with the BRT mapped down its median
-    // lane, 5 m off its centerline, and side streets across both. Here three streets cross at one
-    // point, so they hold levels 1-3 by the time the narrower busway is placed: each level then
+    // lane, 5 m off its centerline, and side streets across both. Here four streets cross at one
+    // point, so they hold levels 1-4 by the time the narrower busway is placed: each level then
     // has one neighbor, and counting neighbors tied the busway onto the avenue's level 0, where
     // the shared lane fought the whole way along.
     const tile = createEmptyTerrainSemanticTile();
@@ -737,7 +737,7 @@ describe('surface styles', () => {
           ],
         ],
       },
-      ...[60, 90, 120].map((degrees) => ({
+      ...[50, 75, 100, 125].map((degrees) => ({
         class: 'major_road',
         subclass: 'secondary',
         name: `Travessa ${degrees}`,
@@ -751,10 +751,17 @@ describe('surface styles', () => {
     const busway = network.roads.find((road) => road.feature.name === 'BRT');
     const crossings = network.roads.filter((road) => road.feature.name?.startsWith('Travessa'));
     expect(avenue?.stack).toBeCloseTo(0, 6);
-    expect(new Set(crossings.map((road) => road.stack)).size).toBe(3);
+    expect(new Set(crossings.map((road) => road.stack)).size).toBe(4);
     expect(crossings.every((road) => road.stack !== 0)).toBe(true);
-    // Every level is held, so the busway shares one with a side street, at a crossing only.
+    // Every level is held, so the busway shares one with a side street, at a crossing only, and
+    // is cut away beneath that street there rather than lying in its plane.
     expect(busway?.stack).not.toBe(avenue?.stack);
+    expect(busway?.under).toHaveLength(1);
+    expect(busway?.under?.[0]?.stack).toBe(busway?.stack);
+    expect(busway?.under?.[0]?.feature.name).toMatch(/^Travessa/);
+    const object = createTerrainSurfaceObject(tile, context());
+    expect(coplanarOverlaps(object, 'semantic:transportation')).toBe(0);
+    disposeTerrainSurfaceObject(object);
   });
 
   it('splits roads that would lie on themselves: hairpin carriageways and a looped cul-de-sac', () => {

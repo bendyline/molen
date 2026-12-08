@@ -2,16 +2,18 @@
  * Street trees for an Earth tile: molen-terrain's `planStreetTrees` sites, given a species from the
  * region's ecology and kept within the tile's instance budget.
  *
- * Species: the planted broadleaves (and palms) the ecology already grows in parks and yards at the
- * site (`street_trees`, then `park`, then `home_canopy` scatter rules), with the planted street
- * forms (`street_*`, `avenue_*` presets) favoured, each in its own form only. Conifers and shrubs
- * are never street trees. A region whose ecology has no such tree (a desert without palms, the
- * tundra) plants none, and neither does a view without regional ecology. Each finest tile plants
- * one species, read from the ecology at its middle, and a coarser tile gives each site its finest
- * tile's: every species (and every spreading or slender variant) is one more instanced batch in
- * each tile it stands in, and near the camera a batch divides into up to 64 draws (worldgen's
- * detail cells), so a mix of species to a block cost a street view hundreds of draws. Where the
- * scatter plants the same model in the tile, worldgen draws both as one batch (batch.ts).
+ * Species: the broadleaves (and palms) the ecology already grows at the site, each in its own form
+ * only. A planted row takes a park's trees (`street_trees`, then `park`, then `home_canopy`
+ * scatter rules) with the planted street forms (`street_*`, `avenue_*` presets) favoured; a
+ * front-yard tree takes the yards' own (`home_canopy`, then `park`), which the yard scatter around
+ * it plants too. Conifers and shrubs are never street trees. A region whose ecology has no such
+ * tree (a desert without palms, the tundra) plants none, and neither does a view without regional
+ * ecology. Each finest tile plants one species for its rows and one for its yards, read from the
+ * ecology at its middle, and a coarser tile gives each site its finest tile's: every species (and
+ * every spreading or slender variant) is one more instanced batch in each tile it stands in, and
+ * near the camera a batch divides into up to 64 draws (worldgen's detail cells), so a mix of
+ * species to a block cost a street view hundreds of draws. Where the scatter plants the same model
+ * in the tile, worldgen draws both as one batch (batch.ts).
  *
  * Budget: street trees are placed ahead of scatter (they are `ModelPlacementRequest`s, as mapped
  * trees are), so they take at most `STREET_TREE_SHARE` of the tile's `maxInstances` and the
@@ -49,8 +51,11 @@ import type { TileGeometry } from './semantic-adapter';
 export const STREET_TREE_SHARE: readonly number[] = [0.25, 0.15];
 /** Share of a coarser tile's sites it plants before any budget thinning. */
 const COARSE_KEEP = 0.4;
-/** Ecology rule classes whose trees a town plants along its streets, in order of preference. */
-const SOURCE_CLASSES = ['street_trees', 'park', 'home_canopy'];
+/** Ecology rule classes whose trees a town plants, in order of preference, by planting. */
+const SOURCE_CLASSES = {
+  row: ['street_trees', 'park', 'home_canopy'],
+  yard: ['home_canopy', 'park'],
+} as const;
 /** Weight multiplier for the planted street forms. */
 const STREET_FORM = 3;
 const STREET_FORM_ID = /(^|\.)(street|avenue)_/;
@@ -68,7 +73,11 @@ export interface StreetTreeRequestOptions {
   maxInstances?: number;
   /** Sidewalk width the surface draws (meters), so trees stand behind it. */
   sidewalkWidth?: number;
-  /** Share of built-up frontage planted (0..1); see `StreetTreeOptions.fill`. */
+  /** Share of residential streets planted as rows (0..1); see `StreetTreeOptions.rows`. */
+  rows?: number;
+  /** Share of a yard-planted street's sites with a front-yard tree; see `StreetTreeOptions.yards`. */
+  yards?: number;
+  /** Share of a row's frontage planted (0..1); see `StreetTreeOptions.fill`. */
   fill?: number;
   /** Homes added by frontage infill after the plan: their lots keep their own trees. */
   inferred?: readonly InferredBuildingFeature[];
@@ -85,12 +94,17 @@ interface Candidate {
   weight: number;
 }
 
-/** The trees an ecology plants along a street at a world point, weighted; empty for none. */
-function streetSpecies(environment: RegionalEnvironment, x: number, z: number): Candidate[] {
+/** The trees an ecology plants beside a street at a world point, weighted; empty for none. */
+function streetSpecies(
+  environment: RegionalEnvironment,
+  x: number,
+  z: number,
+  planting: StreetTreeSite['planting'],
+): Candidate[] {
   const scatter = environment.scatterAt(x, z);
   if (scatter === undefined) return [];
   const byId = new Map<string, Candidate>();
-  for (const source of SOURCE_CLASSES) {
+  for (const source of SOURCE_CLASSES[planting]) {
     const rule = scatter.rules.find((entry) => entry.classes.includes(source));
     for (const population of rule?.populations ?? []) {
       // The population's own form, never its spreading or slender variants: a planted row is one
@@ -98,12 +112,14 @@ function streetSpecies(environment: RegionalEnvironment, x: number, z: number): 
       const plant = environment.library.plants[population.model];
       if (plant === undefined || plant.height < 5) continue;
       if (plant.family !== 'broadleaf' && plant.family !== 'palm') continue;
-      const weight = population.weight * (STREET_FORM_ID.test(plant.id) ? STREET_FORM : 1);
+      const weight =
+        population.weight * (planting === 'row' && STREET_FORM_ID.test(plant.id) ? STREET_FORM : 1);
       const entry = byId.get(plant.id);
       if (entry) entry.weight += weight;
       else byId.set(plant.id, { plant, weight });
     }
-    // The first class that names any street tree decides: a park's trees, not a yard's, where both.
+    // The first class that names any such tree decides: a row takes a park's trees, not a yard's,
+    // where both, and a yard tree the yard's.
     if (byId.size > 0) break;
   }
   return [...byId.values()].sort((a, b) =>
@@ -184,6 +200,8 @@ export function streetTreeRequests(
     },
     {
       ...(options.sidewalkWidth !== undefined ? { sidewalkWidth: options.sidewalkWidth } : {}),
+      ...(options.rows !== undefined ? { rows: options.rows } : {}),
+      ...(options.yards !== undefined ? { yards: options.yards } : {}),
       ...(options.fill !== undefined ? { fill: options.fill } : {}),
     },
   );
@@ -204,9 +222,10 @@ export function streetTreeRequests(
       .sort((a, b) => (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0));
   const props: ModelPlacementRequest[] = [];
   const exclusions: ScatterExclusion[] = [];
-  // One species to each finest tile, from the ecology at its middle: every species is a batch of
-  // its own (and up to 64 draws within reach of its leaf cards), so a finest tile adds one at
-  // most. A coarser tile gives each site its finest tile's species, the tree it shows up close.
+  // One species to each finest tile's rows and one to its yards, from the ecology at its middle:
+  // every species is a batch of its own (and up to 64 draws within reach of its leaf cards), so a
+  // finest tile adds two at most, and the yards' is often the yard scatter's own. A coarser tile
+  // gives each site its finest tile's species, the tree it shows up close.
   const across = 2 ** geom.levelBelowMax;
   const finest = geom.size / across;
   const species = new Map<string, PlantPreset | null>();
@@ -215,7 +234,7 @@ export function streetTreeRequests(
       wz = geom.originZ + site.z;
     const fx = Math.min(across - 1, Math.max(0, Math.floor(site.x / finest))),
       fz = Math.min(across - 1, Math.max(0, Math.floor(site.z / finest)));
-    const key = `${geom.level + geom.levelBelowMax}/${geom.x * across + fx}/${geom.z * across + fz}`;
+    const key = `${geom.level + geom.levelBelowMax}/${geom.x * across + fx}/${geom.z * across + fz}${site.planting === 'yard' ? '/yard' : ''}`;
     let plant = species.get(key);
     if (plant === undefined) {
       // The middle, or the first of its quarters' middles with an ecology (a tile half in water).
@@ -225,6 +244,7 @@ export function streetTreeRequests(
           environment,
           geom.originX + (fx + u) * finest,
           geom.originZ + (fz + v) * finest,
+          site.planting,
         );
         if (candidates.length > 0) break;
       }

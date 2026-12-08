@@ -27,14 +27,24 @@ import {
 /**
  * Meters between the stacked paving of overlapping roads: far above the depth error between
  * coplanar triangles at street distances, far below a visible step. The deepest level still
- * clears the layer under it by 4 mm (a plaza, under a footway's shoulder).
+ * clears the layer under it by 2 mm (a plaza, under a footway's shoulder), and a road's layers
+ * (shoulder, turning circle, asphalt, wheel tracks, tram rails, paint, junction marks) lie a
+ * centimeter or more apart, so one road's never meets another's however the two are stacked.
  */
 const STACK_STEP = 0.002;
 /**
  * Levels roads stack on. With more overlapping neighbors than this, a road shares the level whose
- * neighbors lie beside the least of its length (see `SurfaceNetwork.stackRoads`).
+ * neighbors lie beside the least of its length (see `SurfaceNetwork.stackRoads`). Four were too
+ * few where a link joins a road mapped in pieces (five overlapping at Myers Way, Seattle), or a
+ * long street crosses others at every level along its length: the last road placed shared a
+ * plane with one it crossed, and their wear and wheel tracks flickered across the junction.
  */
-const STACK_LEVELS = 4;
+const STACK_LEVELS = 5;
+/**
+ * Meters the deepest stacking level lies under a road's nominal heights: anything meant to lie
+ * under every overlapping road's paving (or rail's bed) must lie at least this much deeper.
+ */
+export const SURFACE_STACK_DEPTH: number = STACK_STEP * (STACK_LEVELS - 1);
 /**
  * Least angle, radians, between a way and a deck's edge for the way to join across it
  * (`SurfaceNetwork.joinsAcross`): a mapped sidewalk beside a bridge runs well inside it.
@@ -55,6 +65,11 @@ export interface SurfaceRoad {
   /** Meters (zero or less) all of this road's paving sits under its nominal heights; see
    * `SurfaceNetwork.stackRoads`. */
   stack: number;
+  /**
+   * Overlapping roads placed before this one on its own level, where every level was held: its
+   * paving is cut away beneath theirs (`SurfaceNetwork.clipUnder`) rather than sharing a plane.
+   */
+  under?: SurfaceRoad[];
 }
 interface Segment {
   road: SurfaceRoad;
@@ -592,7 +607,83 @@ export class SurfaceNetwork {
       const level = held.indexOf(Math.min(...held));
       levels.set(road, level);
       road.stack = -level * STACK_STEP;
+      // Every level held: the neighbors it now shares a plane with draw over it, and it is cut
+      // away beneath them. A boulevard mapped as two carriageways, each a lane wider than drawn,
+      // with a busway and two tram tracks down its median overlaps itself more times than there
+      // are levels (Amsterdam's Wibautstraat).
+      const under = [...(shared.get(road)?.keys() ?? [])].filter(
+        (other) => other !== road && levels.get(other) === level,
+      );
+      if (under.length > 0) road.under = under;
+      else delete road.under;
     }
+  }
+
+  /**
+   * Convex `points` of `road`'s paving less the carriageways of the roads it lies under on a
+   * shared level (`SurfaceRoad.under`), as convex pieces for the draper. Unchanged when it lies
+   * under none.
+   */
+  clipUnder(points: readonly TerrainSemanticPoint[], road: SurfaceRoad): TerrainSemanticPoint[][] {
+    const over = road.under;
+    if (over === undefined || over.length === 0) return [[...points]];
+    return this.subtractRoads([[...points]], (other) => over.includes(other));
+  }
+
+  /** `pieces` less the carriageway footprint of every nearby segment of a road `accept` takes. */
+  private subtractRoads(
+    pieces: TerrainSemanticPoint[][],
+    accept: (road: SurfaceRoad) => boolean,
+    bounds = polygonBounds({ outer: pieces.flat() }),
+  ): TerrainSemanticPoint[][] {
+    const candidates = new Set<Segment>();
+    // Two extra cells include the bounded miter extensions beyond the centerline index.
+    for (
+      let x = Math.floor(bounds[0] / this.cellSize) - 2;
+      x <= Math.floor(bounds[2] / this.cellSize) + 2;
+      x++
+    )
+      for (
+        let z = Math.floor(bounds[1] / this.cellSize) - 2;
+        z <= Math.floor(bounds[3] / this.cellSize) + 2;
+        z++
+      )
+        for (const segment of this.cells.get(`${x}/${z}`) ?? [])
+          if (accept(segment.road)) candidates.add(segment);
+    for (const segment of candidates) {
+      const footprint = this.footprint(segment);
+      const other = polygonBounds({ outer: footprint });
+      if (
+        other[0] >= bounds[2] ||
+        other[2] <= bounds[0] ||
+        other[1] >= bounds[3] ||
+        other[3] <= bounds[1]
+      )
+        continue;
+      pieces = pieces.flatMap((piece) => subtractFootprint(piece, footprint));
+      if (!pieces.length) break;
+    }
+    return pieces;
+  }
+
+  /** A segment's carriageway, as a quad (cached). */
+  private footprint(segment: Segment): TerrainSemanticPoint[] {
+    let footprint = this.footprints.get(segment);
+    if (!footprint) {
+      const road = segment.road;
+      const edge = (distance: number, side: number): TerrainSemanticPoint => {
+        const p = sampleTerrainLine(road.path, distance, (side * road.width) / 2);
+        return [p.x, p.z];
+      };
+      footprint = [
+        edge(segment.start, 1),
+        edge(segment.start + segment.length, 1),
+        edge(segment.start + segment.length, -1),
+        edge(segment.start, -1),
+      ];
+      this.footprints.set(segment, footprint);
+    }
+    return footprint;
   }
 
   /**
@@ -697,28 +788,6 @@ export class SurfaceNetwork {
     if (path.kind !== 'path') return [[...points]];
     let pieces: TerrainSemanticPoint[][] = [[...points]];
     const bounds = polygonBounds({ outer: [...points] });
-    const candidates = new Set<Segment>();
-    // Two extra cells include the bounded miter extensions beyond the centerline index.
-    for (
-      let x = Math.floor(bounds[0] / this.cellSize) - 2;
-      x <= Math.floor(bounds[2] / this.cellSize) + 2;
-      x++
-    )
-      for (
-        let z = Math.floor(bounds[1] / this.cellSize) - 2;
-        z <= Math.floor(bounds[3] / this.cellSize) + 2;
-        z++
-      )
-        for (const segment of this.cells.get(`${x}/${z}`) ?? []) {
-          const road = segment.road;
-          if (
-            road.kind !== 'path' &&
-            road.kind !== 'rail' &&
-            (road.feature.layer ?? 0) === (path.feature.layer ?? 0) &&
-            !!road.feature.bridge === !!path.feature.bridge
-          )
-            candidates.add(segment);
-        }
     for (const circle of this.turningCircles) {
       if (
         circle.center[0] - circle.radius >= bounds[2] ||
@@ -730,34 +799,15 @@ export class SurfaceNetwork {
       pieces = pieces.flatMap((piece) => subtractFootprint(piece, circle.outline));
       if (!pieces.length) return pieces;
     }
-    for (const segment of candidates) {
-      const road = segment.road;
-      let footprint = this.footprints.get(segment);
-      if (!footprint) {
-        const edge = (distance: number, side: number): TerrainSemanticPoint => {
-          const p = sampleTerrainLine(road.path, distance, (side * road.width) / 2);
-          return [p.x, p.z];
-        };
-        footprint = [
-          edge(segment.start, 1),
-          edge(segment.start + segment.length, 1),
-          edge(segment.start + segment.length, -1),
-          edge(segment.start, -1),
-        ];
-        this.footprints.set(segment, footprint);
-      }
-      const other = polygonBounds({ outer: footprint });
-      if (
-        other[0] >= bounds[2] ||
-        other[2] <= bounds[0] ||
-        other[1] >= bounds[3] ||
-        other[3] <= bounds[1]
-      )
-        continue;
-      pieces = pieces.flatMap((piece) => subtractFootprint(piece, footprint));
-      if (!pieces.length) break;
-    }
-    return pieces;
+    return this.subtractRoads(
+      pieces,
+      (road) =>
+        road.kind !== 'path' &&
+        road.kind !== 'rail' &&
+        (road.feature.layer ?? 0) === (path.feature.layer ?? 0) &&
+        !!road.feature.bridge === !!path.feature.bridge,
+      bounds,
+    );
   }
 
   findJunctions(maximum = 256): void {

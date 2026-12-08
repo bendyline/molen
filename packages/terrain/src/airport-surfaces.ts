@@ -13,7 +13,7 @@ import {
   terrainPaintBeneath,
 } from './linear-features';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
-import type { TerrainSemanticTile } from './semantic-types';
+import type { TerrainSemanticPoint, TerrainSemanticTile } from './semantic-types';
 import { resolveTerrainSurfaceStyle, type TerrainSurfaceOptions } from './surface-styles';
 import {
   taggedTerrainObjects,
@@ -27,6 +27,28 @@ import { isAeroway } from './transport-features';
 export const AIRPORT_PAVEMENT_MESH = 'surfaces:airport-pavement';
 // Pavement is draped 0.48-0.55 m above the terrain grid; a car's support ray starts as high.
 const PAVEMENT_REACH = 0.65;
+
+/**
+ * Lifts over the draped ground, bottom to top: mapped areas (aprons, then taxiway and runway
+ * outlines over them), taxiways, their centerlines, runways, their markings. Each class clears
+ * the one below it by more than the stacking below takes from it, so runways still cover
+ * taxiway centerlines and every runway's markings stay over its own pavement.
+ */
+const AREA_LIFT: Readonly<Record<string, number>> = { apron: 0.48, taxiway: 0.484, runway: 0.488 };
+const TAXIWAY_LIFT = 0.51;
+const TAXIWAY_PAINT_LIFT = 0.535;
+const RUNWAY_LIFT = 0.55;
+const RUNWAY_PAINT_LIFT = 0.565;
+/**
+ * Meters between the levels overlapping runways, or overlapping taxiways, are stacked on. Every
+ * runway was draped at one height over the one ground grid, so where two crossed their triangles
+ * were exactly coplanar and the depth test chose between them triangle by triangle: a concrete
+ * runway crossing an asphalt one (Las Vegas, 01L over 08L) broke into light and dark sawteeth.
+ * As `SurfaceNetwork.stackRoads` does for streets, the one on top is chosen once; the step is
+ * twice a street's, as airports are seen from farther away.
+ */
+const AIRSIDE_STACK_STEP = 0.004;
+const AIRSIDE_STACK_LEVELS = 4;
 // A mesh's plan grid has cells of about this many meters, 32 to 128 along a side: an aircraft's
 // probes ask hundreds of times a tick, and a coarse tile's 32 cells were 75 m wide, scores of
 // triangles each.
@@ -419,6 +441,156 @@ export function sampleAirportSupport(
   return best;
 }
 
+type Point = TerrainSemanticPoint;
+
+/** One mapped line of a runway, taxiway, taxilane or stand, with the level it is stacked on. */
+interface AirsideStrip {
+  feature: TerrainSemanticTile['transportation'][number];
+  kind: string;
+  path: TerrainLinePath;
+  width: number;
+  /** Plan bounds widened by half the width. */
+  bounds: [number, number, number, number];
+  /** 0 on top; each level lies {@link AIRSIDE_STACK_STEP} under the one above. */
+  level: number;
+  /** Overlapping strips of its own family drawn above it. */
+  under: AirsideStrip[];
+}
+
+/** Plan distance between segments ab and cd (zero where they cross). */
+function segmentGap(a: Point, b: Point, c: Point, d: Point): number {
+  const cross = (o: Point, p: Point, q: Point): number =>
+    (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+  const d1 = cross(a, b, c),
+    d2 = cross(a, b, d),
+    d3 = cross(c, d, a),
+    d4 = cross(c, d, b);
+  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0)))
+    return 0;
+  const toSegment = (p: Point, s: Point, e: Point): number => {
+    const dx = e[0] - s[0],
+      dz = e[1] - s[1];
+    const length = dx * dx + dz * dz;
+    const t =
+      length > 0 ? Math.max(0, Math.min(1, ((p[0] - s[0]) * dx + (p[1] - s[1]) * dz) / length)) : 0;
+    return Math.hypot(p[0] - s[0] - t * dx, p[1] - s[1] - t * dz);
+  };
+  return Math.min(toSegment(a, c, d), toSegment(b, c, d), toSegment(c, a, b), toSegment(d, a, b));
+}
+
+/** Whether two strips' pavement overlaps anywhere. */
+function stripsOverlap(s: AirsideStrip, t: AirsideStrip): boolean {
+  const [a, b] = [s.bounds, t.bounds];
+  if (a[0] > b[2] || b[0] > a[2] || a[1] > b[3] || b[1] > a[3]) return false;
+  const reach = (s.width + t.width) / 2;
+  const p = s.path.points,
+    q = t.path.points;
+  for (let i = 1; i < p.length; i++)
+    for (let j = 1; j < q.length; j++)
+      if (segmentGap(p[i - 1] as Point, p[i] as Point, q[j - 1] as Point, q[j] as Point) < reach)
+        return true;
+  return false;
+}
+
+/**
+ * Stack one family of strips (runways, or taxiways and taxilanes) so none shares a plane with
+ * another it overlaps: widest first, then longest (a runway's whole surveyed length), each on the
+ * highest level no overlapping strip holds, or with every level held the one fewest of them do.
+ */
+function stackAirside(strips: AirsideStrip[]): void {
+  const order = strips
+    .map((strip, i) => ({ strip, i }))
+    .sort(
+      (p, q) =>
+        q.strip.width - p.strip.width || q.strip.path.length - p.strip.path.length || p.i - q.i,
+    );
+  const placed: AirsideStrip[] = [];
+  for (const { strip } of order) {
+    const held = new Array<number>(AIRSIDE_STACK_LEVELS).fill(0);
+    const touching = placed.filter((other) => stripsOverlap(strip, other));
+    for (const other of touching) held[other.level] = (held[other.level] ?? 0) + 1;
+    strip.level = held.indexOf(Math.min(...held));
+    strip.under = touching.filter((other) => other.level < strip.level);
+    placed.push(strip);
+  }
+}
+
+/** Sutherland-Hodgman: the part of convex `points` where `side` is at least zero. */
+function keepSide(points: readonly Point[], side: (p: Point) => number): Point[] {
+  const kept: Point[] = [];
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i] as Point,
+      b = points[(i + 1) % points.length] as Point;
+    const da = side(a),
+      db = side(b);
+    if (da >= 0) kept.push(a);
+    if (da >= 0 !== db >= 0) {
+      const t = da / (da - db);
+      kept.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+    }
+  }
+  return kept;
+}
+
+function planArea(points: readonly Point[]): number {
+  let area = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i] as Point,
+      b = points[(i + 1) % points.length] as Point;
+    area += a[0] * b[1] - b[0] * a[1];
+  }
+  return Math.abs(area) / 2;
+}
+
+/**
+ * Convex `points` less the pavement of `over`, as convex pieces. Where runways cross, the
+ * markings of the one on top carry on through the crossing and the other's stop at its edges,
+ * as they are painted.
+ */
+function outsideStrips(points: readonly Point[], over: readonly AirsideStrip[]): Point[][] {
+  let pieces: Point[][] = [[...points]];
+  for (const strip of over) {
+    const half = strip.width / 2;
+    const line = strip.path.points;
+    for (let i = 1; i < line.length && pieces.length > 0; i++) {
+      const a = line[i - 1] as Point,
+        b = line[i] as Point;
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (length < 1e-6) continue;
+      const ux = (b[0] - a[0]) / length,
+        uz = (b[1] - a[1]) / length;
+      const along = (p: Point): number => (p[0] - a[0]) * ux + (p[1] - a[1]) * uz;
+      const across = (p: Point): number => (p[1] - a[1]) * ux - (p[0] - a[0]) * uz;
+      const next: Point[][] = [];
+      for (const piece of pieces) {
+        // Whole pieces clear of this stretch stay whole.
+        if (
+          piece.every((p) => across(p) <= -half) ||
+          piece.every((p) => across(p) >= half) ||
+          piece.every((p) => along(p) <= 0) ||
+          piece.every((p) => along(p) >= length)
+        ) {
+          next.push(piece);
+          continue;
+        }
+        const middle = keepSide(
+          keepSide(piece, (p) => across(p) + half),
+          (p) => half - across(p),
+        );
+        for (const part of [
+          keepSide(piece, (p) => -half - across(p)),
+          keepSide(piece, (p) => across(p) - half),
+          keepSide(middle, (p) => -along(p)),
+          keepSide(middle, (p) => along(p) - length),
+        ])
+          if (part.length >= 3 && planArea(part) > 1e-4) next.push(part);
+      }
+      pieces = next;
+    }
+  }
+  return pieces;
+}
+
 /** No road wheel tracks, gutters, curbs, street lamps or car bays on airport pavement. */
 export function appendAirportSurfaces(
   group: THREE.Group,
@@ -435,153 +607,219 @@ export function appendAirportSurfaces(
     yellow = '#e8bd57';
   const markings = resolveTerrainSurfaceStyle(options.style, options.details).markings;
   for (const feature of tile.landcover) {
-    if (!/^(apron|taxiway|runway)$/.test(feature.subclass ?? feature.class)) continue;
+    const kind = feature.subclass ?? feature.class;
+    const lift = AREA_LIFT[kind];
+    if (lift === undefined) continue;
     for (const polygon of feature.polygons) {
       const start = pavement.vertexCount;
       appendTerrainSurfaceArea(
         pavement,
         polygon,
         new THREE.Color(feature.class === 'apron' ? '#aaa79e' : '#686b69'),
-        0.48,
+        lift,
       );
       pavement.surfaceSince(start, TERRAIN_SURFACE_KIND.plain);
     }
   }
+  const strips: AirsideStrip[] = [];
+  for (const f of tile.transportation) {
+    if (!isAeroway(f)) continue;
+    const kind = f.subclass ?? f.tags?.aeroway ?? f.class;
+    if (!['runway', 'taxiway', 'taxilane', 'parking_position'].includes(kind)) continue;
+    const width = Math.max(2, Math.min(150, f.width ?? (kind === 'runway' ? 30 : 18)));
+    for (const line of f.lines) {
+      const path = terrainLinePath(line, context.tileSize);
+      if (path.length < 1) continue;
+      const xs = path.points.map((p) => p[0]),
+        zs = path.points.map((p) => p[1]);
+      strips.push({
+        feature: f,
+        kind,
+        path,
+        width,
+        bounds: [
+          Math.min(...xs) - width / 2,
+          Math.min(...zs) - width / 2,
+          Math.max(...xs) + width / 2,
+          Math.max(...zs) + width / 2,
+        ],
+        level: 0,
+        under: [],
+      });
+    }
+  }
+  stackAirside(strips.filter((s) => s.kind === 'runway'));
+  stackAirside(strips.filter((s) => s.kind === 'taxiway' || s.kind === 'taxilane'));
+  // A painted area (threshold bar, aiming point, a designation's glyph), less any runway above.
+  const paintArea = (
+    points: readonly Point[],
+    elevation: number,
+    width: number,
+    beneath: number,
+    over: readonly AirsideStrip[],
+  ): void => {
+    for (const piece of over.length ? outsideStrips(points, over) : [points]) {
+      const start = paint.vertexCount;
+      paint.polygon(piece, new THREE.Color(white), elevation);
+      // Stroke width drives the pavement shader's distance fade, just as for painted bands.
+      paint.surfaceSince(start, TERRAIN_SURFACE_KIND.paint, undefined, width, 0, beneath);
+    }
+  };
   const rect = (
     path: TerrainLinePath,
     distance: number,
     across: number,
     width: number,
     length: number,
+    elevation: number,
     beneath: number,
+    over: readonly AirsideStrip[],
   ): void => {
     const a = sampleTerrainLine(path, distance - length / 2, across - width / 2),
       b = sampleTerrainLine(path, distance + length / 2, across - width / 2);
     const c = sampleTerrainLine(path, distance + length / 2, across + width / 2),
       d = sampleTerrainLine(path, distance - length / 2, across + width / 2);
-    const start = paint.vertexCount;
-    paint.polygon(
+    paintArea(
       [
         [a.x, a.z],
         [b.x, b.z],
         [c.x, c.z],
         [d.x, d.z],
       ],
-      new THREE.Color(white),
-      0.565,
+      elevation,
+      width,
+      beneath,
+      over,
     );
-    paint.surfaceSince(start, TERRAIN_SURFACE_KIND.paint, undefined, width, 0, beneath);
   };
-  for (const f of tile.transportation) {
-    if (!isAeroway(f)) continue;
-    const kind = f.subclass ?? f.tags?.aeroway ?? f.class;
-    if (!['runway', 'taxiway', 'taxilane', 'parking_position'].includes(kind)) continue;
-    for (const line of f.lines) {
-      const path = terrainLinePath(line, context.tileSize);
-      if (path.length < 1) continue;
-      const runway = kind === 'runway',
-        stand = kind === 'parking_position';
-      const width = Math.max(2, Math.min(150, f.width ?? (runway ? 30 : 18)));
-      const unpaved = /^(GRS|TURF|GRE|GRAVEL|DIRT)|grass|gravel|ground|turf|sand/i.test(
-        f.surface ?? '',
+  for (const strip of strips) {
+    const { feature: f, kind, path, width } = strip;
+    const runway = kind === 'runway',
+      stand = kind === 'parking_position';
+    const sink = strip.level * AIRSIDE_STACK_STEP;
+    const unpaved = /^(GRS|TURF|GRE|GRAVEL|DIRT)|grass|gravel|ground|turf|sand/i.test(
+      f.surface ?? '',
+    );
+    const concrete = /^(CON)|concrete/i.test(f.surface ?? '');
+    // Markings fade into the pavement they are painted on as they narrow under a pixel.
+    const beneath = { color: concrete ? '#aaa79e' : '#646766' };
+    const beneathCode = terrainPaintBeneath(beneath);
+    if (!stand)
+      appendTerrainLineBand(
+        pavement,
+        path,
+        {
+          width,
+          elevation: (runway ? RUNWAY_LIFT : TAXIWAY_LIFT) - sink,
+          color: unpaved ? '#8b9570' : concrete ? '#aaa79e' : '#646766',
+          surface: TERRAIN_SURFACE_KIND.plain,
+        },
+        { spacing: 24, maxElements: 2500 },
       );
-      const concrete = /^(CON)|concrete/i.test(f.surface ?? '');
-      // Markings fade into the pavement they are painted on as they narrow under a pixel.
-      const beneath = { color: concrete ? '#aaa79e' : '#646766' };
-      const beneathCode = terrainPaintBeneath(beneath);
-      if (!stand)
-        appendTerrainLineBand(
-          pavement,
-          path,
-          {
-            width,
-            elevation: runway ? 0.55 : 0.51,
-            color: unpaved ? '#8b9570' : concrete ? '#aaa79e' : '#646766',
-            surface: TERRAIN_SURFACE_KIND.plain,
-          },
-          { spacing: 24, maxElements: 2500 },
-        );
-      if (!markings || unpaved) continue;
-      if (!runway) {
-        appendTerrainLineBand(
-          paint,
-          path,
-          {
-            width: 0.24,
-            color: yellow,
-            elevation: 0.535,
-            surface: TERRAIN_SURFACE_KIND.paint,
-            beneath,
-          },
-          { spacing: 12, maxElements: 1500 },
-        );
-        continue;
-      }
-      for (const sign of [-1, 1])
-        appendTerrainLineBand(
-          paint,
-          path,
-          {
-            width: 0.45,
-            offset: sign * (width / 2 - 0.6),
-            color: white,
-            elevation: 0.565,
-            surface: TERRAIN_SURFACE_KIND.paint,
-            beneath,
-          },
-          { spacing: 24, maxElements: 2500 },
-        );
+    if (!markings || unpaved) continue;
+    if (!runway) {
       appendTerrainLineBand(
         paint,
         path,
         {
-          width: Math.min(0.9, width / 40),
-          color: white,
-          elevation: 0.565,
+          width: 0.24,
+          color: yellow,
+          elevation: TAXIWAY_PAINT_LIFT - sink,
           surface: TERRAIN_SURFACE_KIND.paint,
           beneath,
-          dash: [30, 30],
-          phase: 0,
         },
-        { spacing: 30, maxElements: 1500 },
+        { spacing: 12, maxElements: 1500 },
       );
-      // Only a complete surveyed runway has end labels: clipped map fragments aren't thresholds.
-      if (!String(f.id).startsWith('airport:')) continue;
-      for (const end of [0, 1]) {
-        const fromEnd = (d: number): number => (end ? path.length - d : d);
-        const stripes = Math.min(8, Math.floor((width - 4) / 5));
-        for (let i = 0; i < stripes; i++)
-          rect(path, fromEnd(22), (i - (stripes - 1) / 2) * 4.5, 1.8, 30, beneathCode);
-        if (path.length > 1200)
-          for (const side of [-1, 1])
-            rect(path, fromEnd(300), side * width * 0.27, width * 0.12, 40, beneathCode);
-        const label = f.ref?.split('/')[end];
-        if (!label || !options.fonts) continue;
-        const text = buildTextMesh(label, options.fonts, {
-          font: options.fonts.roles?.highway ?? options.fonts.defaultFont,
-          align: 'center',
-          verticalAlign: 'center',
-          size: 20,
-          maxWidth: width * 0.64,
-          maxHeight: 20,
-          maxCharacters: 6,
+      continue;
+    }
+    const elevation = RUNWAY_PAINT_LIFT - sink;
+    const under = strip.under;
+    const clip = under.length
+      ? { clip: (points: readonly Point[]): Point[][] => outsideStrips(points, under) }
+      : {};
+    for (const sign of [-1, 1])
+      appendTerrainLineBand(
+        paint,
+        path,
+        {
+          width: 0.45,
+          offset: sign * (width / 2 - 0.6),
+          color: white,
+          elevation,
+          surface: TERRAIN_SURFACE_KIND.paint,
+          beneath,
+        },
+        { spacing: 24, maxElements: 2500, ...clip },
+      );
+    // Only a complete surveyed runway has end labels: clipped map fragments aren't thresholds.
+    const surveyed = String(f.id).startsWith('airport:');
+    // On a surveyed runway the centerline starts past each end's designation, as it is painted,
+    // rather than running under the numbers.
+    const clear = surveyed ? 100 : 0;
+    appendTerrainLineBand(
+      paint,
+      path,
+      {
+        width: Math.min(0.9, width / 40),
+        color: white,
+        elevation,
+        surface: TERRAIN_SURFACE_KIND.paint,
+        beneath,
+        dash: [30, 30],
+        phase: 0,
+      },
+      { spacing: 30, maxElements: 1500, start: clear, end: path.length - clear, ...clip },
+    );
+    if (!surveyed) continue;
+    for (const end of [0, 1]) {
+      const fromEnd = (d: number): number => (end ? path.length - d : d);
+      const stripes = Math.min(8, Math.floor((width - 4) / 5));
+      for (let i = 0; i < stripes; i++)
+        rect(
+          path,
+          fromEnd(22),
+          (i - (stripes - 1) / 2) * 4.5,
+          1.8,
+          30,
+          elevation,
+          beneathCode,
+          under,
+        );
+      if (path.length > 1200)
+        for (const side of [-1, 1])
+          rect(
+            path,
+            fromEnd(300),
+            side * width * 0.27,
+            width * 0.12,
+            40,
+            elevation,
+            beneathCode,
+            under,
+          );
+      const label = f.ref?.split('/')[end];
+      if (!label || !options.fonts) continue;
+      const text = buildTextMesh(label, options.fonts, {
+        font: options.fonts.roles?.highway ?? options.fonts.defaultFont,
+        align: 'center',
+        verticalAlign: 'center',
+        size: 20,
+        maxWidth: width * 0.64,
+        maxHeight: 20,
+        maxCharacters: 6,
+      });
+      const origin = sampleTerrainLine(path, fromEnd(75));
+      const toward = sampleTerrainLine(path, fromEnd(76));
+      const dx = toward.x - origin.x,
+        dz = toward.z - origin.z;
+      for (let i = 0; i < text.indices.length; i += 3) {
+        const points = [0, 1, 2].map((j): Point => {
+          const k = (text.indices[i + j] as number) * 3;
+          const x = text.positions[k] as number,
+            y = text.positions[k + 1] as number;
+          return [origin.x - dz * x + dx * y, origin.z + dx * x + dz * y];
         });
-        const origin = sampleTerrainLine(path, fromEnd(75));
-        const toward = sampleTerrainLine(path, fromEnd(76));
-        const dx = toward.x - origin.x,
-          dz = toward.z - origin.z;
-        for (let i = 0; i < text.indices.length; i += 3) {
-          const points = [0, 1, 2].map((j): [number, number] => {
-            const k = (text.indices[i + j] as number) * 3;
-            const x = text.positions[k] as number,
-              y = text.positions[k + 1] as number;
-            return [origin.x - dz * x + dx * y, origin.z + dx * x + dz * y];
-          });
-          const start = paint.vertexCount;
-          paint.polygon(points, new THREE.Color(white), 0.565);
-          // Stroke width drives the pavement shader's distance fade, just as for painted bands.
-          paint.surfaceSince(start, TERRAIN_SURFACE_KIND.paint, undefined, 2, 0, beneathCode);
-        }
+        paintArea(points, elevation, 2, beneathCode, under);
       }
     }
   }

@@ -54,6 +54,14 @@ export interface ReflectionProbeHooks {
    * to date what stays in; returns what puts it back. The renderer prunes its render groups.
    */
   prune?(center: THREE.Vector3, range: number): () => void;
+  /**
+   * Around a face's render, with its target bound: leave out whatever has no shader ready yet for
+   * drawing into that target; returns what ends that and starts building them. Three builds a
+   * face's programs apart from the frame's (no tone mapping, linear output), so without it every
+   * kind of material first met within range waited mid-frame for its program: 0.2-3 s frozen
+   * frames, again and again, flying a P-51 over Las Vegas (2026-12-08).
+   */
+  holdUnbuilt?(): () => void;
 }
 
 /** Texels on a cube face: a 90° face at 128 is 1.4 texels a degree, ahead of the blur it gets. */
@@ -263,6 +271,7 @@ export class ReflectionProbe {
     const mapNeedsUpdate = shadowMap.needsUpdate;
     const lights: { shadow: THREE.LightShadow; autoUpdate: boolean; needsUpdate: boolean }[] = [];
     let restore: (() => void) | undefined;
+    let release: (() => void) | undefined;
     try {
       // Drawn after the frame's own walk, with every world matrix current: pruned groups brought
       // back are updated by `prune`.
@@ -281,6 +290,7 @@ export class ReflectionProbe {
         shadow.needsUpdate = false;
       }
       renderer.setRenderTarget(this.target, face);
+      release = this.hooks.holdUnbuilt?.();
       const before = drawCalls(renderer);
       renderer.render(scene, camera);
       // A renderer that resets its counts at each render has counted this face alone.
@@ -298,6 +308,8 @@ export class ReflectionProbe {
       scene.background = previousBackground;
       scene.matrixWorldAutoUpdate = autoUpdate;
       restore?.();
+      // Last: it builds what the face held back, and the scene is the frame's again.
+      release?.();
     }
   }
 

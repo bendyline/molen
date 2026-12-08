@@ -669,7 +669,8 @@ describe('a helicopter on its rotors', () => {
       for (const power of [1, 0.3]) {
         let late = 0;
         let steepest = 0;
-        const flown = push(id, power, -1, (flight, time) => {
+        // Well forward, short of a push all the way.
+        const flown = push(id, power, -0.85, (flight, time) => {
           steepest = Math.min(steepest, flight.state.pitch);
           if (time > 50) late = Math.max(late, flight.state.airspeed);
         });
@@ -680,6 +681,85 @@ describe('a helicopter on its rotors', () => {
         expect(flown.swing).toBeLessThan(0.1);
         expect(flown.highest).toBeLessThan(0.1);
       }
+    });
+
+    it.each([
+      'oh6',
+      'uh_1h',
+      'bell_206b',
+      'bell_407',
+      'bell_412ep',
+      'robinson_r44',
+      'airbus_h125',
+      'uh_60m',
+      'aw139',
+    ])('%s pushed all the way goes on into the stall, and pulls out once let go', (id) => {
+      const spec = molenAircraft(`molen.entities.aircraft.${id}`).spec;
+      const limit = spec.helicopter?.retreatingBladeSpeed ?? 0;
+      let reached = 0;
+      let shook = 0;
+      let rolled = 0;
+      let under: number | undefined;
+      fly(
+        spec,
+        60,
+        (_state, time) => ({
+          ...running,
+          brake: false,
+          gear: false,
+          power: 1,
+          pitch: time < 2 ? 0 : time < 40 ? -1 : 0,
+        }),
+        hovering(100, 0.88 * limit),
+        ({ state }, time) => {
+          reached = Math.max(reached, state.airspeed);
+          shook = Math.max(shook, state.buffet ?? 0);
+          rolled = Math.max(rolled, Math.abs(state.roll));
+          if (time > 40 && under === undefined && state.airspeed < limit && state.pitch > -0.05)
+            under = time - 40;
+        },
+        { groundHeight: () => -10000 },
+        30,
+      );
+      // Past where the hands hold it short of the push, and held short of a dive it cannot leave.
+      expect(reached).toBeGreaterThan(1.05 * limit);
+      expect(reached).toBeLessThan(1.18 * limit);
+      expect(shook).toBeGreaterThan(0.1);
+      expect(rolled).toBeLessThan(0.3);
+      // Let go, the hands bring the nose up and the speed back under the limit.
+      expect(under).toBeLessThan(12);
+    });
+
+    it('the R44 pushed all the way at full lever keeps its nose lower than the hands hold it', () => {
+      // The nose came back up to 6 degrees down at 132 knots, whatever the stick asked.
+      const late = (pitch: number) => {
+        let sum = 0;
+        let count = 0;
+        fly(
+          raven,
+          40,
+          (_state, time) => ({
+            ...running,
+            brake: false,
+            gear: false,
+            power: 1,
+            pitch: time < 2 ? 0 : pitch,
+          }),
+          hovering(200, 114 * KNOT),
+          ({ state }, time) => {
+            if (time < 30) return;
+            sum += state.pitch;
+            count += 1;
+          },
+          { groundHeight: () => -10000 },
+          30,
+        );
+        return sum / count;
+      };
+      const held = late(-0.85);
+      const pushed = late(-1);
+      expect(pushed).toBeLessThan(held - 0.04);
+      expect(pushed).toBeLessThan(-0.14);
     });
 
     it('warns and shakes at the limit, and neither short of it', () => {
@@ -703,7 +783,7 @@ describe('a helicopter on its rotors', () => {
         fly(
           spec,
           60,
-          (_state, time) => ({ ...running, gear: false, power: 0.6, pitch: time < 2 ? 0 : -1 }),
+          (_state, time) => ({ ...running, gear: false, power: 0.6, pitch: time < 2 ? 0 : -0.85 }),
           hovering(altitude, 110 * KNOT),
           (flight) => {
             reached = Math.max(reached, flight.state.airspeed);

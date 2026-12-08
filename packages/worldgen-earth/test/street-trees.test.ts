@@ -87,11 +87,13 @@ function street(size = 400): TerrainSemanticTile {
 describe('street trees', () => {
   it('plants regional broadleaves on the planned sites, deterministically', () => {
     const tile = street();
-    const { props, exclusions } = streetTreeRequests(tile, geometry(), environment);
-    const sites = planStreetTrees(tile, {
-      tileSize: 400,
-      origin: [geometry().originX, geometry().originZ],
-    });
+    const rows = { rows: 1 };
+    const { props, exclusions } = streetTreeRequests(tile, geometry(), environment, rows);
+    const sites = planStreetTrees(
+      tile,
+      { tileSize: 400, origin: [geometry().originX, geometry().originZ] },
+      rows,
+    );
     expect(props.length).toBeGreaterThan(20);
     expect(props.map((prop) => prop.identity)).toEqual(sites.map((site) => site.identity));
     expect(exclusions).toHaveLength(props.length);
@@ -105,24 +107,48 @@ describe('street trees', () => {
       expect(prop.scale?.[1]).toBeGreaterThan(0);
       expect(prop.scale?.[0]).toBeGreaterThan(0);
     }
-    // One species to the finest tile: each species is a batch (and draws) of its own.
+    // One species to the finest tile's rows: each species is a batch (and draws) of its own.
     expect(new Set(props.map((prop) => prop.model)).size).toBe(1);
-    expect(streetTreeRequests(street(), geometry(), environment)).toEqual({ props, exclusions });
+    expect(streetTreeRequests(street(), geometry(), environment, rows)).toEqual({
+      props,
+      exclusions,
+    });
+  });
+
+  it("gives front-yard trees one species of the yards' own", () => {
+    const { props } = streetTreeRequests(street(), geometry(), environment, {
+      rows: 0,
+      yards: 1,
+    });
+    expect(props.length).toBeGreaterThan(10);
+    expect(new Set(props.map((prop) => prop.model)).size).toBe(1);
+    const scatter = environment.scatterAt(geometry().originX + 200, geometry().originZ + 200);
+    const yard = scatter?.rules.find((rule) => rule.classes.includes('home_canopy'));
+    const models = (yard?.populations ?? []).map((population) => population.model);
+    for (const prop of props)
+      expect(
+        models.some((model) => prop.model === model || prop.model.startsWith(`${model}.`)),
+        prop.model,
+      ).toBe(true);
   });
 
   it('keeps within its share of the budget and keeps the same trees a level coarser', () => {
-    const fine = streetTreeRequests(street(), geometry(), environment);
-    const budget = streetTreeRequests(street(), geometry(), environment, { maxInstances: 40 });
+    const rows = { rows: 1 };
+    const fine = streetTreeRequests(street(), geometry(), environment, rows);
+    const budget = streetTreeRequests(street(), geometry(), environment, {
+      ...rows,
+      maxInstances: 40,
+    });
     expect(budget.props.length).toBe(Math.floor(40 * (STREET_TREE_SHARE[0] as number)));
     // The coarser tile plants a subset of the same trees, each in its finest tile's species.
     // (The street runs 20 m into the next finest tile east, which the fine tile does not hold.)
-    const coarse = streetTreeRequests(street(800), geometry(1), environment).props.filter(
+    const coarse = streetTreeRequests(street(800), geometry(1), environment, rows).props.filter(
       (prop) => prop.at[0] < 400,
     );
     expect(coarse.length).toBeGreaterThan(0);
     expect(coarse.length).toBeLessThan(fine.props.length);
     for (const prop of coarse) expect(fine.props).toContainEqual(prop);
-    expect(streetTreeRequests(street(1600), geometry(2), environment).props).toEqual([]);
+    expect(streetTreeRequests(street(1600), geometry(2), environment, rows).props).toEqual([]);
   });
 
   it('varies the species from one finest tile to the next', () => {
@@ -141,7 +167,7 @@ describe('street trees', () => {
         environment,
         features: { buildings: false, ...features },
       }).props.filter((prop) => prop.identity.startsWith('street-tree:')).length;
-    expect(planted({ scatter: true })).toBeGreaterThan(20);
+    expect(planted({ scatter: true })).toBeGreaterThan(3);
     expect(planted({ scatter: true, streetTrees: false })).toBe(0);
     expect(planted({ scatter: false })).toBe(0);
   });

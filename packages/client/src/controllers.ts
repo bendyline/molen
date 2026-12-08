@@ -21,6 +21,7 @@ export {
   type ControlMode,
   controlActionNames,
   controlModeActions,
+  controlModeProgressive,
   findControlAction,
   type HostControlAction,
   type HostControlGroup,

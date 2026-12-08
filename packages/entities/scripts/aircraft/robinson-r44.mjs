@@ -2,6 +2,7 @@
  * Meter landmarks are tied to the dimension sheet. Panel pitch is an explicit estimate.
  */
 
+import { dialInstrument } from '../../../client/dist/instruments.mjs';
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
 import {
   bar,
@@ -16,6 +17,7 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
   beveledBox,
   cleanGeometry,
@@ -30,6 +32,13 @@ import {
   T,
   wing,
 } from './mesh-kit.mjs';
+
+// The later eight-hole panel as in the Dtom cockpit photograph (the ledger reference), from the
+// crew's left (+X): altimeter, attitude, airspeed and dual tach over VSI, DG, CDI and manifold
+// pressure. 3-1/8 in instruments on a 105 mm pitch.
+const R44_COLUMNS = [0.1575, 0.0525, -0.0525, -0.1575],
+  R44_ROWS = [1.22, 1.115],
+  R44_DIAL = 0.036;
 
 // ---------------------------------------------------------------------------------------------
 // Cockpit helpers shared by this family's builders (R44, H125, H145, AW139).
@@ -674,7 +683,13 @@ function cockpit(root, m, shell, apertures) {
     [-0.18, 0.955, z],
     [-0.23, 0.99, z],
   ];
-  sheet(d, panel, face, [0, 0, -1]);
+  // A true aperture for the attitude indicator: its card turns behind the panel face.
+  const attitudeHole = Array.from({ length: 40 }, (_, i) => [
+    R44_COLUMNS[1] + Math.cos((i * Math.PI) / 20) * R44_DIAL,
+    R44_ROWS[0] + Math.sin((i * Math.PI) / 20) * R44_DIAL,
+    z,
+  ]);
+  sheet(d, panel, face, [0, 0, -1], [attitudeHole]);
   sheet(
     d,
     panel.map((p) => [p[0], p[1], z + 0.1]),
@@ -711,56 +726,7 @@ function cockpit(root, m, shell, apertures) {
     }
     outline(d, lip, 0.007, m.trim, false);
   }
-  const gauges = [
-    ['VSI', 0.1575, 1.22, 'verticalSpeed'],
-    ['ATT', 0.0525, 1.22, 'roll'],
-    ['KTS', -0.0525, 1.22, 'airspeed'],
-    ['RPM', -0.1575, 1.22, 'rpm'],
-    ['VOR', 0.1575, 1.115, 'heading'],
-    ['HDG', 0.0525, 1.115, 'heading'],
-    ['ALT', -0.0525, 1.115, 'altitude'],
-    ['MAP', -0.1575, 1.115, 'power'],
-  ];
-  for (const [name, x, y, source] of gauges) {
-    tools.gauge(x, y, z - 0.006, 0.04, undefined, false);
-    d.text(name, [x, y - 0.018, z - 0.018], 0.006, Math.PI, d.ivory);
-    if (source === 'roll') {
-      d.add(
-        new T.CircleGeometry(0.031, 20, 0, Math.PI).rotateY(Math.PI),
-        mat('R44-horizon-sky', '#406b8d'),
-        [x, y, z - 0.015],
-      );
-      d.add(
-        new T.CircleGeometry(0.031, 20, Math.PI, Math.PI).rotateY(Math.PI),
-        mat('R44-horizon-earth', '#785238'),
-        [x, y, z - 0.015],
-      );
-    }
-    const g = group(cabin, `R44-${name}-needle`, [x, y, z - 0.025]),
-      gd = detailKit(g, 'needle');
-    if (source === 'roll') gd.box([0.048, 0.002, 0.001], [0, 0, 0], gd.amber);
-    else gd.rod([0, -0.006, 0], [0, 0.028, 0], 0.0013, gd.ivory);
-    gd.finish();
-    bindings.push({
-      node: g.name,
-      source,
-      property: 'rotation',
-      axis: 'z',
-      // +Z rotation is clockwise on these -Z faces: the horizon bar turns against the bank.
-      scale:
-        source === 'roll'
-          ? -1
-          : source === 'heading'
-            ? -1
-            : source === 'altitude'
-              ? 0.0206
-              : source === 'airspeed'
-                ? 0.045
-                : 3.6,
-      offset: ['roll', 'heading'].includes(source) ? 0 : -1.8,
-    });
-  }
-  tools.gauge(0.1575, 1.014, z - 0.006, 0.027);
+  const instruments = r44Panel(cabin, d, tools, z);
   for (let i = 0; i < 16; i++) {
     d.add(new T.CircleGeometry(0.005, 8).rotateY(Math.PI), i < 8 ? d.amber : d.red, [
       0.1875 - i * 0.025,
@@ -822,28 +788,18 @@ function cockpit(root, m, shell, apertures) {
     pt = panelTools(pd);
   // Ends on the floor: a full 0.64 m housing put its lower front corner through the belly.
   pd.box([0.28, 0.57, 0.12], [0, 0.035, 0.025], face);
-  for (let i = 0; i < 4; i++) {
-    const y = 0.24 - i * 0.145;
+  // The engine gauges' plate above the radios (r44EngineGauges draws its windows).
+  pd.box([0.25, 0.265, 0.012], [0, 0.1675, -0.042], m.trim);
+  r44EngineGauges(pedestal, pd, instruments);
+  for (const [y, radio] of [
+    [-0.05, 'COM'],
+    [-0.195, 'XPDR'],
+  ]) {
     pd.box([0.25, 0.12, 0.012], [0, y, -0.042], m.trim);
-    if (i < 2) {
-      for (let c = 0; c < 2; c++) {
-        const x = (c - 0.5) * 0.13;
-        pt.gauge(x, y, -0.054, 0.023, undefined, false);
-        pd.text(
-          i === 0 ? (c ? 'FUEL' : 'OIL') : c ? 'CHT' : 'MAP',
-          [x, y - 0.035, -0.065],
-          0.007,
-          Math.PI,
-          pd.ivory,
-        );
-        pd.rod([x, y, -0.069], [x + 0.014, y + 0.009, -0.069], 0.0012, pd.ivory);
-      }
-    } else {
-      pd.box([0.16, 0.045, 0.005], [0, y + 0.02, -0.052], pd.dark);
-      pd.text(i === 2 ? 'COM' : 'XPDR', [0, y + 0.02, -0.057], 0.013, Math.PI, pd.ivory);
-      pt.buttons(0, y - 0.027, -0.055, 6, 0.028);
-      for (const x of [-0.103, 0.103]) pt.knob(x, y + 0.018, -0.06, 0.012);
-    }
+    pd.box([0.16, 0.045, 0.005], [0, y + 0.02, -0.052], pd.dark);
+    pd.text(radio, [0, y + 0.02, -0.057], 0.013, Math.PI, pd.ivory);
+    pt.buttons(0, y - 0.027, -0.055, 6, 0.028);
+    for (const x of [-0.103, 0.103]) pt.knob(x, y + 0.018, -0.06, 0.012);
   }
   // The red mixture knob and the ignition key sit on the console face, as in the aircraft. As
   // authored controls they also replace the generic bolt-on engine/mixture box that hung beside
@@ -942,15 +898,556 @@ function cockpit(root, m, shell, apertures) {
     seat,
     [0, 0, 1],
   );
+  // Compass case; its live card and face are drawn with the panel (r44Panel).
   d.box([0.095, 0.07, 0.06], [0, 1.56, 1.46], m.trim);
-  tools.gauge(0, 1.56, 1.425, 0.026);
   d.rod([0, 1.6, 1.46], [0, 1.72, 1.4], 0.009, m.trim);
   for (const side of [-1, 1]) {
     d.rod([side * 0.52, 1.12, 0.1], [side * 0.52, 1.12, 0.22], 0.009, m.metal);
     d.box([0.025, 0.1, 0.08], [side * 0.53, 0.68, 0.55], m.trim);
   }
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  return {
+    nodes: ['cockpit'],
+    bindings: [...instruments.bindings, ...bindings],
+    derived: instruments.derived,
+    // Fuel is read from the world (hosts resolve interior sources); the rest is the
+    // renderer's built-in telemetry. No fuel reading yet means full tanks.
+    sources: {
+      'R44.fuelKg': { component: 'aircraftState', path: ['fuel'] },
+      'R44.fuelCapacity': { component: 'aircraft', path: ['spec', 'fuel', 'capacity'] },
+    },
+  };
+}
+
+/** Reading-to-angle table lookup, held at its ends (as model-signal keys are). */
+function keyed(keys, value) {
+  if (value <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++)
+    if (value <= keys[i][0]) {
+      const [x0, y0] = keys[i - 1],
+        [x1, y1] = keys[i];
+      return y0 + ((y1 - y0) * (value - x0)) / (x1 - x0);
+    }
+  return keys.at(-1)[1];
+}
+
+/**
+ * The eight panel instruments, faces and scales read from the Dtom cockpit photograph. Angles
+ * are clockwise from 12 o'clock as the crew sees them: these faces look along -Z, so a positive
+ * rotation.z turns a needle clockwise and a mark at angle a sits at (-sin a, cos a).
+ * Needles ride 2-4 mm over their faces, so they stay centred seen from either seat.
+ * Returns the panel's bindings and derived signals (built-in telemetry, no source map).
+ */
+function r44Panel(cabin, d, tools, z) {
+  const ii = instrumentGeometry(cabin, 'R44'),
+    { bindings, derived, ink, black, amber, red } = ii,
+    r = R44_DIAL,
+    fz = z - 0.004,
+    [left, midLeft, midRight, right] = R44_COLUMNS,
+    [top, low] = R44_ROWS,
+    deg = Math.PI / 180,
+    green = mat('R44-dial-green', '#3d9552'),
+    flag = mat('R44-dial-flag', '#c8372d');
+  const spin = (a) => new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), a);
+  Object.assign(derived, {
+    'R44.feet': { op: 'divide', args: ['altitude', 0.3048] },
+    // Indicated speed: true airspeed times the root of the density ratio the client assumes,
+    // exp(-h / 8,500 m), in its (1,1) Pade form (within 0.2% up to 5,000 m).
+    'R44.densityHeight': { op: 'max', args: ['altitude', 0] },
+    'R44.halfDecay': { op: 'divide', args: ['R44.densityHeight', 17000] },
+    'R44.padeTop': { op: 'subtract', args: [2, 'R44.halfDecay'] },
+    'R44.padeBottom': { op: 'add', args: [2, 'R44.halfDecay'] },
+    'R44.densityRoot': { op: 'divide', args: ['R44.padeTop', 'R44.padeBottom'] },
+    'R44.knots': { op: 'multiply', args: ['airspeed', 3600 / 1852, 'R44.densityRoot'] },
+    'R44.fpm': { op: 'multiply', args: ['verticalSpeed', 60 / 0.3048] },
+    'R44.rpmPercent': { op: 'multiply', args: ['rpm', 100] },
+    'R44.northYaw': { op: 'subtract', args: [Math.PI, 'heading'] },
+    'R44.trueHeading': { op: 'modulo', args: ['R44.northYaw', 2 * Math.PI] },
+    // Manifold pressure reads ambient with the engine stopped (about 1 inHg less per 1,000 ft)
+    // and is drawn down as the engine spools up, to a governed reading that follows the
+    // collective; never above ambient (normally aspirated). Idle (14) and full-collective (26)
+    // figures are estimates.
+    'R44.ambientLapse': { op: 'multiply', args: ['R44.feet', 0.00104] },
+    'R44.ambientRaw': { op: 'subtract', args: [29.92, 'R44.ambientLapse'] },
+    'R44.ambientMap': { op: 'max', args: ['R44.ambientRaw', 12] },
+    'R44.collectiveMap': { op: 'multiply', args: ['power', 12] },
+    'R44.loadMap': { op: 'add', args: [14, 'R44.collectiveMap'] },
+    'R44.governedMap': { op: 'min', args: ['R44.loadMap', 'R44.ambientMap'] },
+    'R44.spool': { op: 'clamp', args: ['rpm', 0, 1] },
+    'R44.mapDraw': { op: 'subtract', args: ['R44.ambientMap', 'R44.governedMap'] },
+    'R44.mapDrop': { op: 'multiply', args: ['R44.mapDraw', 'R44.spool'] },
+    'R44.manifold': { op: 'subtract', args: ['R44.ambientMap', 'R44.mapDrop'] },
+  });
+  // Black bezel lapping each face's edge; the instrument cans sit behind the panel.
+  const bezel = (x, y, plane = z, rr = r) => {
+    d.add(new T.RingGeometry(rr * 0.97, rr * 1.1, 40).rotateY(Math.PI), black, [
+      x,
+      y,
+      plane - 0.0062,
+    ]);
+    d.add(
+      new T.CylinderGeometry(rr * 1.1, rr * 1.1, 0.0062, 40, 1, true).rotateX(Math.PI / 2),
+      black,
+      [x, y, plane - 0.0031],
+    );
+  };
+  // A radial mark from inner to outer radius at angle a about [cx, cy] of kit k's frame.
+  const tick = (k, a, inner, outer, width, material = ink, [cx, cy, cz] = [0, 0, -0.002]) => {
+    const mid = (inner + outer) / 2;
+    k.add(new T.BoxGeometry(width, outer - inner, 0.0006).rotateZ(a), material, [
+      cx - Math.sin(a) * mid,
+      cy + Math.cos(a) * mid,
+      cz,
+    ]);
+  };
+  // Lettering upright to the crew; `radial` turns it with its angle, as on a compass card.
+  const label = (k, text, a, radius, height, radial = false) => {
+    const g = k.text(
+      text,
+      [-Math.sin(a) * radius, Math.cos(a) * radius, -0.002],
+      height,
+      Math.PI,
+      ink,
+      'dial',
+    );
+    if (radial) g.quaternion.premultiply(spin(a));
+    return g;
+  };
+  const caption = (k, text, x, y, height) =>
+    k.text(text, [x, y, -0.002], height, Math.PI, ink, 'dial');
+  // A face 5.5 mm proud of `plane` (where the panel is), in its bezel.
+  const face = (name, x, y, plane = z, rr = r) => {
+    const frame = group(cabin, `R44-${name}-face`, [x, y, plane - 0.004]),
+      k = detailKit(frame, frame.name);
+    k.add(new T.CylinderGeometry(rr, rr, 0.01, 40).rotateX(Math.PI / 2), black, [0, 0, 0.0035]);
+    bezel(x, y, plane, rr);
+    return k;
+  };
+  // A heading card turning under a fixed aircraft and lubber line, as on the DG and the
+  // vertical-card compass. Reads true heading (the simulation has no magnetic variation).
+  const headingCard = (name, x, y, plane = z, rr = r) => {
+    const k = face(name, x, y, plane, rr);
+    for (let a = 0; a < 360; a += 45)
+      tick(k, a * deg, rr * 0.88, rr * 0.96, rr * (a ? 0.03 : 0.05), a ? ink : amber);
+    k.finish();
+    const card = group(cabin, `R44-${name}-card`, [x, y, plane - 0.0045]),
+      c = detailKit(card, card.name);
+    for (let a = 0; a < 360; a += 5)
+      tick(c, a * deg, rr * (a % 10 ? 0.76 : 0.7), rr * 0.85, rr * 0.02);
+    for (let a = 0; a < 360; a += 30)
+      label(c, a % 90 ? String(a / 10) : 'NESW'[a / 90], a * deg, rr * 0.57, rr * 0.15, true);
+    c.finish();
+    bindings.push({
+      node: card.name,
+      source: 'R44.trueHeading',
+      property: 'rotation',
+      axis: 'z',
+      scale: -1,
+      period: 2 * Math.PI,
+      responseSeconds: 0.15,
+    });
+    ii.available(`${name}-card`, 'R44.trueHeading', card.name);
+    const symbol = group(cabin, `R44-${name}-aircraft`, [x, y, plane - 0.008]),
+      s = detailKit(symbol, symbol.name);
+    s.box([rr * 0.06, rr * 0.62, 0.0006], [0, 0, 0], ink);
+    s.box([rr * 0.6, rr * 0.07, 0.0006], [0, rr * 0.08, 0], ink);
+    s.box([rr * 0.24, rr * 0.05, 0.0006], [0, -rr * 0.25, 0], ink);
+    s.finish();
+  };
+  const marks = (name, x, y) => {
+    const frame = group(cabin, `R44-${name}-marks`, [x, y, fz]);
+    return detailKit(frame, frame.name);
+  };
+
+  // Altimeter: three hands, one turn per 1,000 ft. Geometric altitude, labelled as such.
+  ii.altimeter('ALT', [left, top, fz], r, 'R44.feet');
+  bezel(left, top);
+
+  // Attitude: the shared masked horizon behind the panel aperture, a bank scale on the case at
+  // 10, 20, 30 and 60 degrees, and the bank index on the turning card.
+  ii.horizon('ATT', [midLeft, top, z + 0.008], 2 * r, 2 * r, { round: true });
+  bezel(midLeft, top);
+  for (const b of [-60, -30, -20, -10, 10, 20, 30, 60])
+    tick(d, b * deg, r * (Math.abs(b) % 30 ? 0.83 : 0.78), r * 0.95, r * 0.035, ink, [
+      midLeft,
+      top,
+      z + 0.001,
+    ]);
+  d.add(new T.CircleGeometry(r * 0.07, 3, -Math.PI / 2).rotateY(Math.PI), ink, [
+    midLeft,
+    top + r * 0.9,
+    z + 0.001,
+  ]);
+  const bankIndex = detailKit(cabin.getObjectByName('R44-ATT-bank'), 'R44-ATT-index');
+  bankIndex.add(new T.CircleGeometry(r * 0.08, 3, Math.PI / 2).rotateY(Math.PI), amber, [
+    0,
+    r * 0.7,
+    -0.0065,
+  ]);
+  bankIndex.finish();
+
+  // Airspeed in knots: 20 at the top, a nonlinear scale to 150 near 11 o'clock, green to
+  // 110 KIAS and the 130 KIAS red line. Speeds under 20 kt sit just short of the 20 mark.
+  const airspeed = [
+    [0, -4],
+    [20, 3],
+    [30, 24],
+    [40, 48],
+    [50, 77],
+    [60, 108],
+    [70, 138],
+    [80, 164],
+    [90, 188],
+    [100, 210],
+    [110, 232],
+    [120, 255],
+    [130, 280],
+    [140, 305],
+    [150, 328],
+  ].map(([knots, a]) => [knots, a * deg]);
+  ii.dial(
+    'ASI',
+    [midRight, top, fz],
+    r,
+    'R44.knots',
+    airspeed,
+    [20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140],
+    'KNOTS',
+    {
+      responseSeconds: 0.2,
+      bands: [[20, 110, '#3d9552', 0.93]],
+      numeralHeight: 0.11,
+      numeralRadius: 0.66,
+    },
+  );
+  bezel(midRight, top);
+  {
+    const k = marks('ASI', midRight, top);
+    for (let knots = 25; knots <= 145; knots += 10)
+      tick(k, keyed(airspeed, knots), r * 0.85, r * 0.91, r * 0.02);
+    tick(k, keyed(airspeed, 130), r * 0.78, r * 0.97, r * 0.04, red, [0, 0, -0.0025]);
+    k.finish();
+  }
+
+  // Dual tachometer: engine (E, left) and rotor (R, right) needles pivot together near the
+  // bottom of the face and rise to meet at the top, joined at 101-102 % (the green cap).
+  // One simulated RPM drives both. Angles are each needle's lean from upright.
+  const lean = [
+    [0, 43],
+    [20, 38],
+    [40, 32],
+    [60, 25],
+    [80, 16],
+    [90, 10.5],
+    [100, 4],
+    [101, 2],
+    [102, 0],
+    [110, -6],
+  ].map(([percent, a]) => [percent, a * deg]);
+  {
+    const k = face('TACH', right, top),
+      pivot = [0, -r * 0.45, -0.002];
+    for (const side of [-1, 1]) {
+      // side -1 is the engine scale on the crew's left (counter-clockwise of upright).
+      for (const percent of [0, 20, 40, 60, 70, 80, 90, 100])
+        tick(
+          k,
+          side * keyed(lean, percent),
+          r * (percent % 20 ? 1.1 : 1.04),
+          r * 1.17,
+          r * 0.022,
+          ink,
+          pivot,
+        );
+      tick(k, side * keyed(lean, 101.5), r * 1.03, r * 1.17, r * 0.07, green, [
+        0,
+        pivot[1],
+        -0.0025,
+      ]);
+      for (const percent of [40, 80]) {
+        const a = side * keyed(lean, percent);
+        k.text(
+          String(percent),
+          [-Math.sin(a) * r * 0.86, pivot[1] + Math.cos(a) * r * 0.86, -0.002],
+          r * 0.11,
+          Math.PI,
+          ink,
+          'dial',
+        );
+      }
+    }
+    caption(k, 'E', r * 0.24, r * 0.8, r * 0.14);
+    caption(k, '100', 0, r * 0.82, r * 0.09);
+    caption(k, 'R', -r * 0.24, r * 0.8, r * 0.14);
+    caption(k, '% RPM', 0, -r * 0.78, r * 0.09);
+    // The dark hub cover over both pivots.
+    k.add(new T.CircleGeometry(r * 0.15, 20).rotateY(Math.PI), black, [0, pivot[1], -0.007]);
+    k.ring(r * 0.15, r * 0.012, [0, pivot[1], -0.007], k.metal);
+    k.finish();
+    for (const [side, name] of [
+      [-1, 'engine'],
+      [1, 'rotor'],
+    ]) {
+      const needle = group(cabin, `R44-TACH-${name}`, [
+          right,
+          top + pivot[1],
+          fz - (side < 0 ? 0.004 : 0.0048),
+        ]),
+        n = detailKit(needle, needle.name);
+      n.rod([0, -r * 0.05, 0], [0, r * 1.1, 0], r * 0.022, ink);
+      n.finish();
+      bindings.push(
+        dialInstrument({
+          node: needle.name,
+          source: 'R44.rpmPercent',
+          calibration: lean.map(([percent, a]) => [percent, side * a]),
+          responseSeconds: 0.1,
+        }),
+      );
+      ii.available(`TACH-${name}`, 'R44.rpmPercent', needle.name);
+    }
+  }
+
+  // Vertical speed: 0 at 9 o'clock, 500 ft/min per 45 degrees, up and down meeting at 2,000
+  // (3 o'clock), where the needle stops. The lag of a real instrument is about 0.6 s here.
+  const climb = [
+    [-2000, -1.5 * Math.PI],
+    [2000, 0.5 * Math.PI],
+  ];
+  ii.dial(
+    'VSI',
+    [left, low, fz],
+    r,
+    'R44.fpm',
+    climb,
+    [-1500, -1000, -500, 0, 500, 1000, 1500, 2000],
+    '',
+    {
+      responseSeconds: 0.6,
+      tickLabels: {
+        [-1500]: '15',
+        [-1000]: '10',
+        [-500]: '5',
+        0: '0',
+        500: '5',
+        1000: '10',
+        1500: '15',
+        2000: '20',
+      },
+    },
+  );
+  bezel(left, low);
+  {
+    const k = marks('VSI', left, low);
+    // Every 100 ft/min inside 1,000, every 250 beyond.
+    for (const fpm of [100, 200, 300, 400, 600, 700, 800, 900, 1250, 1750])
+      for (const s of [-1, 1]) tick(k, keyed(climb, s * fpm), r * 0.85, r * 0.91, r * 0.02);
+    caption(k, 'VERTICAL SPEED', -r * 0.1, r * 0.27, r * 0.1);
+    caption(k, '100 FT PER MIN', -r * 0.1, r * 0.14, r * 0.065);
+    caption(k, 'UP', r * 0.5, r * 0.2, r * 0.08);
+    caption(k, 'DOWN', r * 0.47, -r * 0.2, r * 0.08);
+    k.finish();
+  }
+
+  // Directional gyro.
+  headingCard('DG', midLeft, low);
+  tools.knob(midLeft + 0.034, low - 0.036, z - 0.0075, 0.008);
+  // The vertical-card compass in its case on the windscreen centre post (see cockpit()).
+  headingCard('compass', 0, 1.56, 1.43, 0.026);
+
+  // Course deviation indicator: VOR navigation is not simulated, so it shows what an untuned
+  // receiver shows: needles centred, NAV and GS flags in view, the course card at 0.
+  {
+    const k = face('CDI', midRight, low);
+    for (let a = 0; a < 360; a += 5)
+      tick(k, a * deg, r * (a % 10 ? 0.84 : 0.79), r * 0.92, r * 0.02);
+    for (let a = 0; a < 360; a += 30) label(k, String(a / 10), a * deg, r * 0.67, r * 0.13, true);
+    k.add(new T.CircleGeometry(r * 0.07, 3, -Math.PI / 2).rotateY(Math.PI), amber, [
+      0,
+      r * 0.95,
+      -0.0025,
+    ]);
+    k.ring(r * 0.08, r * 0.012, [0, 0, -0.002], ink);
+    for (let i = 1; i <= 4; i++)
+      for (const s of [-1, 1]) {
+        k.add(new T.CircleGeometry(r * 0.025, 8).rotateY(Math.PI), ink, [
+          s * i * r * 0.11,
+          0,
+          -0.002,
+        ]);
+        k.add(new T.CircleGeometry(r * 0.025, 8).rotateY(Math.PI), ink, [
+          0,
+          s * i * r * 0.11,
+          -0.002,
+        ]);
+      }
+    k.box([r * 0.24, r * 0.11, 0.0006], [-r * 0.27, r * 0.2, -0.0028], flag);
+    k.box([r * 0.11, r * 0.24, 0.0006], [r * 0.24, -r * 0.3, -0.0028], flag);
+    k.box([r * 0.03, r * 1.0, 0.0006], [0, 0, -0.0035], ink);
+    k.box([r * 1.0, r * 0.03, 0.0006], [0, 0, -0.0035], ink);
+    k.finish();
+    tools.knob(midRight + 0.034, low - 0.036, z - 0.0075, 0.008);
+  }
+
+  // Manifold pressure, inches of mercury: 5 to 35 at 8 degrees per inch, with the green,
+  // yellow and red markings of the photograph.
+  const manifold = [
+    [5, -125 * deg],
+    [35, 115 * deg],
+  ];
+  ii.dial('MAP', [right, low, fz], r, 'R44.manifold', manifold, [5, 10, 15, 20, 25, 30, 35], '', {
+    responseSeconds: 0.3,
+    bands: [
+      [15, 21, '#3d9552', 0.93],
+      [21, 25.2, '#d8bb37', 0.93],
+      [25.2, 26, '#d74437', 0.93],
+    ],
+  });
+  bezel(right, low);
+  {
+    const k = marks('MAP', right, low);
+    for (let inches = 6; inches < 35; inches++)
+      if (inches % 5) tick(k, keyed(manifold, inches), r * 0.85, r * 0.91, r * 0.02);
+    caption(k, 'MANIFOLD', r * 0.05, r * 0.3, r * 0.09);
+    caption(k, 'PRESSURE', r * 0.05, r * 0.18, r * 0.09);
+    caption(k, 'IN HG', 0, -r * 0.3, r * 0.08);
+    k.finish();
+  }
+
+  // Hour meter under the VSI: a HOURS face and its counter window, left blank (not simulated).
+  d.add(new T.CylinderGeometry(0.024, 0.024, 0.008, 28).rotateX(Math.PI / 2), black, [
+    left,
+    1.014,
+    z - 0.002,
+  ]);
+  d.ring(0.0236, 0.0011, [left, 1.014, z - 0.006], d.metal);
+  d.box([0.024, 0.0075, 0.001], [left, 1.0105, z - 0.0065], d.dark);
+  d.text('HOURS', [left, 1.0215, z - 0.0065], 0.0038, Math.PI, ink, 'dial');
+  return ii;
+}
+
+/**
+ * The engine gauges on the console face, as in the Dtom photograph: three slot windows, each
+ * holding two small sector gauges whose needles pivot at the lower left (crew's view). Fuel is
+ * simulated: one load in kg, split here so the higher aux tank, which drains into the main,
+ * empties first. Ammeter, oil pressure, oil temperature and CHT are not simulated, so, as on the
+ * fleet's other analog panels, their faces carry no needle and a "--" legend. Coloured arcs
+ * approximate the photograph. Adds to the panel kit `ii` (its bindings and derived signals).
+ */
+function r44EngineGauges(pedestal, pd, ii) {
+  const { ink, black, red, derived } = ii,
+    deg = Math.PI / 180,
+    sweep = [38 * deg, 95 * deg],
+    zf = -0.0495,
+    green = mat('R44-gauge-green', '#3d9552'),
+    yellow = mat('R44-gauge-yellow', '#d8bb37');
+  // Usable gallons on the tank placards: main 29.5, aux 18.3.
+  const mainShare = 29.5 / (29.5 + 18.3);
+  Object.assign(derived, {
+    'R44.fuelOnBoard': { op: 'coalesce', args: ['R44.fuelKg', 'R44.fuelCapacity'] },
+    'R44.mainCapacity': { op: 'multiply', args: ['R44.fuelCapacity', mainShare] },
+    'R44.auxCapacity': { op: 'subtract', args: ['R44.fuelCapacity', 'R44.mainCapacity'] },
+    'R44.mainRatio': { op: 'divide', args: ['R44.fuelOnBoard', 'R44.mainCapacity'] },
+    'R44.mainFuel': { op: 'clamp', args: ['R44.mainRatio', 0, 1] },
+    'R44.auxKg': { op: 'subtract', args: ['R44.fuelOnBoard', 'R44.mainCapacity'] },
+    'R44.auxRatio': { op: 'divide', args: ['R44.auxKg', 'R44.auxCapacity'] },
+    'R44.auxFuel': { op: 'clamp', args: ['R44.auxRatio', 0, 1] },
+  });
+  // Clock angle of a scale fraction; a point `radius` along it from the pivot.
+  const angle = (f) => sweep[0] + (sweep[1] - sweep[0]) * f;
+  const gauge = (gx, gy, legend, { labels = {}, bands = [], source } = {}) => {
+    const px = gx + 0.042,
+      py = gy - 0.02,
+      at = (f, radius, z = zf - 0.0004) => [
+        px - Math.sin(angle(f)) * radius,
+        py + Math.cos(angle(f)) * radius,
+        z,
+      ];
+    for (const f of [0, 0.25, 0.5, 0.75, 1])
+      pd.add(
+        new T.BoxGeometry(0.001, f % 0.5 ? 0.006 : 0.01, 0.0004).rotateZ(angle(f)),
+        ink,
+        at(f, f % 0.5 ? 0.055 : 0.053),
+      );
+    for (const [lo, hi, material] of bands)
+      for (let f = lo; f < hi - 1e-6; f += 0.05)
+        pd.rod(at(f, 0.0615), at(Math.min(hi, f + 0.05), 0.0615), 0.0015, material);
+    for (const [f, text] of Object.entries(labels))
+      pd.text(text, at(Number(f), 0.039), text.length > 1 ? 0.0045 : 0.0055, Math.PI, ink, 'dial');
+    pd.text(legend, [gx - 0.012, gy - 0.0295, zf - 0.0004], 0.0042, Math.PI, ink, 'dial');
+    pd.add(new T.CircleGeometry(0.0035, 12).rotateY(Math.PI), pd.metal, [px, py, zf - 0.003]);
+    if (!source) return;
+    const needle = group(pedestal, `R44-${source.replace('R44.', '')}-needle`, [
+        px,
+        py,
+        zf - 0.0025,
+      ]),
+      n = detailKit(needle, needle.name);
+    n.rod([0, -0.005, 0], [0, 0.054, 0], 0.0008, ink);
+    n.finish();
+    ii.bindings.push(
+      dialInstrument({
+        node: needle.name,
+        source,
+        calibration: [
+          [0, sweep[0]],
+          [1, sweep[1]],
+        ],
+        responseSeconds: 0.5,
+      }),
+    );
+    ii.available(needle.name.slice(4), source, needle.name);
+  };
+  const fuel = { labels: { 0: 'E', 0.5: '1/2', 1: 'F' } };
+  for (const [y, left, right] of [
+    [
+      0.262,
+      ['AMPS --', { labels: { 0: '-', 1: '+' } }],
+      [
+        'OIL PRESS --',
+        {
+          bands: [
+            [0.25, 0.55, yellow],
+            [0.55, 0.95, green],
+            [0.96, 1, red],
+          ],
+        },
+      ],
+    ],
+    [
+      0.176,
+      ['AUX 18.3 GAL', { ...fuel, source: 'R44.auxFuel' }],
+      [
+        'OIL TEMP --',
+        {
+          bands: [
+            [0.2, 0.85, green],
+            [0.86, 0.9, red],
+          ],
+        },
+      ],
+    ],
+    [
+      0.09,
+      ['MAIN 29.5 GAL', { ...fuel, source: 'R44.mainFuel' }],
+      [
+        'CHT --',
+        {
+          bands: [
+            [0.25, 0.85, green],
+            [0.86, 0.9, red],
+          ],
+        },
+      ],
+    ],
+  ]) {
+    // The slot window: a black face in a dark rim, proud of the plate.
+    pd.box([0.218, 0.074, 0.002], [0, y, zf + 0.0015], pd.dark);
+    pd.box([0.21, 0.066, 0.002], [0, y, zf + 0.001], black);
+    // The crew's left is +X.
+    gauge(0.055, y, ...left);
+    gauge(-0.055, y, ...right);
+  }
 }
 
 /** The R44 T-bar cyclic in its pivot frame (floor between the seats). */

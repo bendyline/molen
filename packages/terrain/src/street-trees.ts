@@ -1,12 +1,19 @@
 /**
  * Street tree sites: where a town plants trees along its streets.
  *
- * `planStreetTrees` reads one semantic tile and answers the places a street tree may stand: a row
- * on each side of every built-up residential street and arterial, just behind the sidewalk, at a
- * steady spacing by street class (about 9.5 m on arterials, 11 m on residential streets, 13 m on
- * unclassified ones). It answers where a tree may stand, not which tree: worldgen-earth's
- * `streetTreeRequests` picks the species from the region's ecology and keeps to its budgets, and
- * the surface (surface-client.ts) reads the same sites to keep its utility poles clear of them.
+ * `planStreetTrees` reads one semantic tile and answers the places a tree beside a street may
+ * stand. Most streets are not planted as rows: their trees grow in the front yards, a few to a
+ * block, wherever each owner put one. So a stretch of street (a world-anchored 480 m cell, per
+ * street name) is either a planted row on both sides, with chance `rows` (a fifth of residential
+ * streets, two fifths of arterials, a tenth of unclassified roads), or left to its yards:
+ * - A row stands just behind the sidewalk, at a steady spacing by street class (about 9.5 m on
+ *   arterials, 11 m on residential streets, 13 m on unclassified ones), or in the planting strip
+ *   where the sidewalk is mapped as its own way.
+ * - A yard tree is about one site in five (`yards`), strays up to 40% of the spacing along the
+ *   street from its site and stands up to 6 m further back, behind the walk, so no two line up.
+ * It answers where a tree may stand, not which tree: worldgen-earth's `streetTreeRequests` picks
+ * the species from the region's ecology and keeps to its budgets, and the surface
+ * (surface-client.ts) reads the same sites to keep its utility poles clear of them.
  *
  * Rules, in the order a site is tested:
  * - Only paved, built-up streets (street-frontage.ts, the same evidence as sidewalks); never a
@@ -15,16 +22,17 @@
  *   intersection or blocks its signals and sight lines), a driveway or alley, a footway or a rail.
  * - Never in or against a building (its crown narrows near one), on water, on paved land
  *   (parking, plazas, platforms), nor beside a mapped tree, street lamp, signal, crossing or stop.
- * - Planted in patches: a world-anchored 80 m cell keeps its trees (on one side of the street)
- *   with probability `fill`, and one tree in twelve is missing, so rows read as planted over the
- *   years rather than stamped.
+ * - Rows are planted in patches: a world-anchored 80 m cell keeps its trees (on one side of the
+ *   street) with probability `fill`, and one tree in twelve is missing, so rows read as planted
+ *   over the years rather than stamped.
  *
  * Determinism and tile seams: a site lies where a street crosses a world-anchored grid along its
- * dominant axis (spaced so trees stand `spacing` apart along the street), offset to each side, and
- * belongs to the tile it falls in. Neighbor tiles see the same street segments and the same grid,
- * so a row runs across a tile edge without a doubled or missing tree. The grid is in projected
- * units (world / `metersPerUnit`), so identities survive a change of the metric frame. No
- * randomness beyond integer hashes of positions and names.
+ * dominant axis (spaced so trees stand `spacing` apart along the street), offset to each side (a
+ * yard tree then moved by hashes of that grid site), and belongs to the tile it falls in. Neighbor
+ * tiles see the same street segments and the same grid, so a row runs across a tile edge without
+ * a doubled or missing tree. The grid is in projected units (world / `metersPerUnit`), so
+ * identities survive a change of the metric frame. No randomness beyond integer hashes of
+ * positions and names.
  *
  * Pure (no three.js): exported from `@bendyline/molen-terrain/kernel`.
  *
@@ -60,7 +68,15 @@ export interface StreetTreeOptions {
   sidewalkWidth?: number;
   /** The surface style's road width scale, so trees clear the street as it is drawn. Default 1. */
   roadWidthScale?: number;
-  /** Share of built-up frontage planted, 0..1: the chance an 80 m cell keeps its row. Default 0.8. */
+  /**
+   * Share of residential streets planted as rows, 0..1, chosen per street and 480 m stretch;
+   * arterials take twice it and unclassified roads half. The rest are left to their yards.
+   * Default 0.2.
+   */
+  rows?: number;
+  /** Share of a yard-planted stretch's sites with a tree in the front yard, 0..1. Default 0.2. */
+  yards?: number;
+  /** Share of a row's frontage planted, 0..1: the chance an 80 m cell keeps its row. Default 0.8. */
   fill?: number;
   /** Scales every spacing (1 = 9.5 / 11 / 13 m). Default 1. */
   spacing?: number;
@@ -77,6 +93,8 @@ export interface StreetTreeSite {
   dx: number;
   dz: number;
   street: StreetTreeClass;
+  /** A planted row along the walk, or a front-yard tree behind it. */
+  planting: 'row' | 'yard';
   /** Meters: the height to grow the tree to, and the widest crown the site has room for. */
   height: number;
   crown: number;
@@ -97,6 +115,14 @@ const CURB = 0.18;
 /** Projected meters of the patch cells, and of the blocks that share a species. */
 const PATCH_CELL = 80;
 const SPECIES_BLOCK = 240;
+/** Projected meters of the stretches that share a street's choice of a row or its yards. */
+const ROW_CELL = 480;
+/** A class's chance of a row, as a multiple of `rows`. */
+const ROW_CLASS = { arterial: 2, local: 1, minor: 0.5 } as const;
+/** A yard tree's stray along the street (share of the spacing, both ways together)... */
+const YARD_STRAY = 0.8;
+/** ...and how much further back than a row it may stand (meters). */
+const YARD_DEPTH = 6;
 /** One tree in this many is missing from a planted row. */
 const MISSING = 12;
 /** A fixed world axis: which side of a street a site is on, whichever way its line runs. */
@@ -212,8 +238,10 @@ export function planStreetTrees(
   const sidewalk = options.sidewalkWidth ?? 1.8;
   const widthScale = options.roadWidthScale ?? 1;
   const fill = Math.max(0, Math.min(1, options.fill ?? 0.8));
+  const rows = Math.max(0, Math.min(1, options.rows ?? 0.2));
+  const yards = Math.max(0, Math.min(1, options.yards ?? 0.2));
   const spacingScale = Math.max(0.25, options.spacing ?? 1);
-  if (fill === 0 || !(size > 0)) return [];
+  if (((fill === 0 || rows === 0) && yards === 0) || !(size > 0)) return [];
   const frontage = createStreetFrontage(tile, size);
 
   // Every way, binned: the planted streets' own segments and everything a tree keeps clear of.
@@ -365,9 +393,9 @@ export function planStreetTrees(
   const seen = new Set<string>();
   for (const street of streets) {
     const arterial = ARTERIAL.test(street.category);
-    const spacing =
-      (arterial ? SPACING.arterial : MINOR.test(street.category) ? SPACING.minor : SPACING.local) *
-      spacingScale;
+    const kind = arterial ? 'arterial' : MINOR.test(street.category) ? 'minor' : 'local';
+    const spacing = SPACING[kind] * spacingScale;
+    const rowChance = fill > 0 ? Math.min(1, rows * ROW_CLASS[kind]) : 0;
     const threshold = frontageThreshold(street.category);
     const back = street.width / 2 + CURB + sidewalk + VERGE;
     const nameHash = hashText(street.name);
@@ -395,16 +423,25 @@ export function planStreetTrees(
         const cx = a[0] + vx * t,
           cz = a[1] + vz * t;
         if (!frontage.builtUp(cx, cz, threshold)) continue;
+        // The stretch is a planted row on both sides, or left to its front yards.
+        const row =
+          hash01(
+            nameHash,
+            Math.floor((cx + originX) / perUnit / ROW_CELL),
+            Math.floor((cz + originZ) / perUnit / ROW_CELL),
+            29,
+          ) < rowChance;
+        if (!row && yards === 0) continue;
         for (const sign of [-1, 1]) {
           const nx = -uz * sign,
             nz = ux * sign;
-          // Where a sidewalk is mapped as its own way beside the street, the tree stands in the
+          // Where a sidewalk is mapped as its own way beside the street, a row stands in the
           // planting strip between it and the curb (or, when the surface draws its own sidewalk
-          // too, between the two); else behind the surface's sidewalk.
+          // too, between the two), and a yard tree behind it; else behind the surface's sidewalk.
           const walk = parallelWalk(cx, cz, ux, uz, nx, nz, street.width / 2 + 12);
           let offset = back;
           let strip = false;
-          if (walk !== undefined) {
+          if (walk !== undefined && row) {
             const inner = walk.distance - walk.half;
             const replaced = walk.distance < street.width / 2 + CURB + sidewalk + 1.3 + walk.half;
             const from = street.width / 2 + CURB + (replaced ? 0.15 : sidewalk + 0.3);
@@ -412,21 +449,31 @@ export function planStreetTrees(
             if (to - from < 0.8) continue;
             offset = (from + to) / 2;
             strip = true;
+          } else if (walk !== undefined) offset = Math.max(back, walk.distance + walk.half + VERGE);
+          // The grid site, which a row plants and a yard tree strays from.
+          const gx = Math.round(((cx + nx * offset + originX) / perUnit) * 10),
+            gz = Math.round(((cz + nz * offset + originZ) / perUnit) * 10);
+          const seed = hash01(gx, gz, 3);
+          if (seed * MISSING < 1) continue;
+          let along = 0;
+          if (row) {
+            // Planted in patches, each side of the street its own.
+            const side = nx * SIDE_AXIS[0] + nz * SIDE_AXIS[1] >= 0 ? 1 : 2;
+            const cellX = Math.floor((cx + nx * offset + originX) / perUnit / PATCH_CELL),
+              cellZ = Math.floor((cz + nz * offset + originZ) / perUnit / PATCH_CELL);
+            if (hash01(cellX, cellZ, side, nameHash) >= fill) continue;
+          } else {
+            if (hash01(gx, gz, 11) >= yards) continue;
+            along = (hash01(gx, gz, 13) - 0.5) * YARD_STRAY * spacing;
+            offset += hash01(gx, gz, 19) * YARD_DEPTH;
           }
-          const x = cx + nx * offset,
-            z = cz + nz * offset;
+          const x = cx + ux * along + nx * offset,
+            z = cz + uz * along + nz * offset;
           if (!(x >= 0 && x < size && z >= 0 && z < size)) continue;
           const px = Math.round(((x + originX) / perUnit) * 10),
             pz = Math.round(((z + originZ) / perUnit) * 10);
           const identity = `street-tree:${px}:${pz}`;
           if (seen.has(identity)) continue;
-          const seed = hash01(px, pz, 3);
-          if (seed * MISSING < 1) continue;
-          // Planted in patches, each side of the street its own.
-          const side = nx * SIDE_AXIS[0] + nz * SIDE_AXIS[1] >= 0 ? 1 : 2;
-          const cellX = Math.floor((x + originX) / perUnit / PATCH_CELL),
-            cellZ = Math.floor((z + originZ) / perUnit / PATCH_CELL);
-          if (hash01(cellX, cellZ, side, nameHash) >= fill) continue;
           // Room along the street itself, and from every other way.
           const blocked = segments.near(x, z, 24, (s) => {
             const distance = segmentDistance(x, z, s);
@@ -467,7 +514,8 @@ export function planStreetTrees(
               break;
             }
           if (indoors) continue;
-          const grow = 0.85 + seed * 0.3;
+          // A row's trees were planted together; yard trees are of every age.
+          const grow = row ? 0.85 + seed * 0.3 : 0.7 + hash01(gx, gz, 23) * 0.55;
           const fullCrown = arterial ? 8.5 : 7;
           seen.add(identity);
           sites.push({
@@ -476,6 +524,7 @@ export function planStreetTrees(
             dx: ux,
             dz: uz,
             street: arterial ? 'arterial' : 'local',
+            planting: row ? 'row' : 'yard',
             height: (arterial ? 12 : 10) * grow,
             crown: Math.max(3.5, Math.min(fullCrown * grow, 2 * (wall - 0.5))),
             identity,

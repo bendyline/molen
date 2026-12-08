@@ -1101,7 +1101,8 @@ export function createTerrainSurfaceObject(
     return clear.filter((_, i) => kept.has(i)).map(({ car }) => car);
   };
   // Turning circles: plain asphalt (no lanes, so no wheel tracks, covers or gutters), a hair
-  // under the street so the two never fight where the circle overlaps the street's end.
+  // under the street so the two never fight where the circle overlaps the street's end, and
+  // under a parking lot's 0.3 m too: at 2 cm under the street a circle lay in the lot's plane.
   for (const circle of network.turningCircles) {
     const start = roads.vertexCount;
     const color = new THREE.Color(style.road);
@@ -1114,7 +1115,7 @@ export function createTerrainSurfaceObject(
           ring[(i + 1) % ring.length] as TerrainSemanticPoint,
         ],
         color,
-        circle.road.elevation + circle.road.stack - 0.02,
+        circle.road.elevation + circle.road.stack - 0.025,
       );
     roads.surfaceSince(start, TERRAIN_SURFACE_KIND.road, () => [0, 60], 127);
   }
@@ -1131,11 +1132,17 @@ export function createTerrainSurfaceObject(
     const elevation = (bridgeProfiles.has(road) ? 0 : road.elevation) + road.stack;
     // Frayed edges show the ground beneath, so a deck keeps its edges whole.
     const grounded = !bridgeProfiles.has(road) && !road.feature.bridge;
+    // Footways are cut away under streets; any road sharing its stacking level with roads
+    // placed before it (`SurfaceRoad.under`) under those.
+    const path = road.kind === 'path' && !road.feature.bridge;
+    const under = road.under !== undefined;
     const clipPath =
-      road.kind === 'path' && !road.feature.bridge
+      path || under
         ? {
             clip: (points: readonly TerrainSemanticPoint[]): TerrainSemanticPoint[][] =>
-              network.clipPath(points, road),
+              (path ? network.clipPath(points, road) : [[...points]]).flatMap((piece) =>
+                under ? network.clipUnder(piece, road) : [piece],
+              ),
           }
         : {};
     const color = road.kind === 'path' ? style.path : road.unpaved ? style.dirt : style.road;
@@ -2129,6 +2136,12 @@ export function createTerrainSurfaceObject(
       // Pedestrian areas can overlap mapped or inferred parking. Distinct heights
       // keep those different-colored fills from competing in the depth buffer.
       const elevation = kind === 'parking' ? 0.3 : kind === 'plaza' ? 0.38 : 0.4;
+      // Each edge's fringe just over its area, and clear of whatever else lies at that height:
+      // 2 cm over the area put a lot's fringe in the plane of the streets and rail beds beside
+      // it (0.32 m) and a plaza's in a footway area's (0.4 m). A lot's sits under every stacked
+      // road and bed, a plaza's between a footway's shoulders and footway areas, a footway
+      // area's under every stacked footway.
+      const fringe = kind === 'parking' ? 0.31 : kind === 'plaza' ? 0.395 : 0.42;
       const start = pavement.vertexCount;
       appendTerrainSurfaceArea(pavement, polygon, new THREE.Color(color), elevation);
       const surface =
@@ -2139,7 +2152,7 @@ export function createTerrainSurfaceObject(
         appendAreaFringe(
           edges,
           polygon,
-          { color, elevation: elevation + 0.02, surface },
+          { color, elevation: fringe, surface },
           // Where a lot or plaza meets a road (within a curb-and-gutter's width), a footway,
           // another paved area or a building, the edge belongs to them and stays clean.
           (points) =>

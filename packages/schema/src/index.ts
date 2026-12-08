@@ -114,6 +114,7 @@ export type {
   InputControlBinding,
   InputControlCalibration,
   InputDeviceSettings,
+  InputKeyboardSettings,
   InputModeSettings,
   InputSettings,
 } from './controllers';

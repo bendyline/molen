@@ -83,6 +83,15 @@ const STALL_LOAD = 1.2;
 const HELD_PAST_LIMIT = 1.05;
 const LIMIT_TIME = 2.5;
 const LIMIT_TILT = 0.15;
+/**
+ * A stick pushed all the way forward is the pilot's own call: from PUSH_THROUGH of its travel the
+ * hands give way, as at a soft stop, and the nose goes down past the limit speed into the
+ * retreating blades' stall. They hold it at PUSHED_PAST_LIMIT, from where every type pulls out of
+ * the dive once the stick is let go: at 1.25 a Bell 407 tumbled at sea level, and at 1.2 the 407
+ * and 412 rolled past 20 degrees at 3,000 m. A key is always all the way.
+ */
+const PUSH_THROUGH = 0.9;
+const PUSHED_PAST_LIMIT = 1.15;
 /** Blade loading over the stall's that the assist's hand on the lever lets through. */
 const STALL_MARGIN = 1;
 
@@ -797,8 +806,11 @@ export function stepRotorcraft(c: RotorcraftInput): RotorcraftStep {
     const holdRoll =
       m.clamp(holding * aside, -HOVER_HOLD_TILT, HOVER_HOLD_TILT) * (1 - m.abs(stickRoll));
     // The hands do not push it past its limit speed, where the blades are close to stalling:
-    // the nose comes up to hold it there, whatever the stick asks.
-    const spare = (HELD_PAST_LIMIT * limitSpeed - edgewise * windAhead) / (G * LIMIT_TIME);
+    // the nose comes up to hold it there, whatever the stick asks. Pushed all the way, they let
+    // it go on into the stall, and hold it there.
+    const pushed = m.smoothstep((-stickPitch - PUSH_THROUGH) / (1 - PUSH_THROUGH));
+    const heldPast = HELD_PAST_LIMIT + (PUSHED_PAST_LIMIT - HELD_PAST_LIMIT) * pushed;
+    const spare = (heldPast * limitSpeed - edgewise * windAhead) / (G * LIMIT_TIME);
     const ask = m.max(
       stickPitch * helicopter.cyclicTilt + holdPitch,
       -LIMIT_TILT - m.max(-2 * LIMIT_TILT, spare),

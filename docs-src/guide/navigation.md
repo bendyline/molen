@@ -202,8 +202,8 @@ Default profiles come from `navigationInputProfiles()`:
 | Profile | Keys | Gamepad (standard mapping) |
 |---|---|---|
 | `orbit`, `fly` | WASD/arrows move, Q/E down/up (orbit: zoom), Z/C straight down/up, Shift sprint | left stick move, right stick look, bumpers up/down, triggers straight down/up |
-| `walk`, `drive` | WASD/arrows move, Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do and X toggles the [autopilot](autopilot.md); in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
-| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder, Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, X [autopilot](autopilot.md), Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
+| `walk`, `drive` | WASD/arrows move ([progressive](#progressive-keys)), Space jump/brake, R or F interact, V view, Shift sprint. On foot Q/E step sideways as A/D do and X toggles the [autopilot](autopilot.md); in a vehicle Q/E lean a cycle's rider, Backspace recovers and −/= zoom the view out/in | left stick move, right stick look, A jump, X interact, Y view |
+| `pilot` | W/S or ↑/↓ nose down/up, A/D or ←/→ bank, Q/E rudder (all [progressive](#progressive-keys)), Z/C (or numpad −/+, Page Down/Up) power, −/= zoom the view out/in, I engine, G gear, F flaps, X [autopilot](autopilot.md), Backspace recover, Space brake, V view, R exit | left stick pitch/bank, right stick look, triggers power, bumpers rudder, A brake, B engine, X exit, Y view |
 
 The left-stick bindings (axes 0 and 1) apply to any controller, so a flight stick moves and flies
 without setup. The right-stick look bindings (axes 2 and 3) carry `device: { mapping: 'standard' }`
@@ -235,6 +235,46 @@ for mouse-look, with drag-look as the fallback when pointer lock is declined. Re
 with `input.map.defineProfile(name, profile)`. The action names are exported as
 `NAVIGATION_ACTIONS`.
 
+### Progressive keys
+
+On foot, driving and flying, the movement keys work their control the way a hand does, not as
+switches to the stop. A held key moves its axis gradually (`PROGRESSIVE_KEY_RATE`, 0.8 of full
+travel a second) and the axis stays where the key lets go. A tap, a press shorter than
+`PROGRESSIVE_TAP_MS` (200 ms) on either key of an axis, eases it back to centre
+(`PROGRESSIVE_RECENTER_RATE`, 1 a second). With Shift held or Caps Lock on, keys work as they
+always did: a held key pushes its axis to the stop and lets it spring back to centre on release.
+
+| Profile | Progressive axes (`PROGRESSIVE_KEY_AXES`) |
+|---|---|
+| `walk` | the walk stick: W/S forward and back, A/D and Q/E sideways |
+| `drive` | gas and brake (W/S), the wheel or handlebars (A/D), a rider's lean (Q/E) |
+| `pilot` | the stick: W/S pitch and A/D roll; the rudder pedals (Q/E) |
+| `orbit`, `fly` | none: the cameras' keys are unchanged |
+
+Every axis latches. A car keeps its throttle once W lets go, like a cruise control, and a held
+brake stays on, then backs the car up once it stops, until a tap or the other key brings it back.
+A walker keeps walking until a tap. In a car Shift is also the handbrake and on foot it runs, so
+Caps Lock is the way to full-deflection steering without either. The keys are the arrows' and
+any other key bound to the same actions too, so a remapped key works the same way.
+
+Only keys are progressive. A gamepad, joystick or touch control that moves an axis takes it over:
+the keys' position on that axis returns to centre. Focus loss, a profile change and
+`InputMap.reset()` centre every axis, and so do the autopilot and recover keys (X, Backspace): the
+autopilot lets go of an aircraft whose stick is pushed past a quarter, so the keys let go of it
+first. `input.centreKeys()` does the same for a host. `NavigationInput.progressive` reports where the keys hold
+their axes (`axes`) and which a key is on (`held`), present while one is off centre, for a host
+that shows the stick or wheel they move (the [vehicle console](vehicle-console.md#without-touch)
+does).
+
+Progressive keys are on by default. Pass `progressiveKeys: false` (and `progressiveTuning` for
+other rates or tap length) to `NavigationInputSource`, or call `input.setProgressiveKeys(on)`; the
+player's choice is saved with their controls (`keyboard.progressive` in
+[`molen/input-settings@1`](../schemas/input-settings.md)), which a controls model applies when
+it is created with `navigation: input` (see [Controllers](controllers.md)). `ProgressiveKeys` is
+the DOM-free state machine, fed by `InputMap.onKey`, which reports each key going down or up with
+its action and time; `InputMap.keyValue` and `deviceValue` split an action's value between the
+keyboard and everything else.
+
 ### Touch
 
 One finger drags to look, two fingers pinch, twist and pan, and a quick tap is reported in `taps`.
@@ -256,7 +296,8 @@ under a stick you draw. A walker's stick also runs: with `run: true` (or `setRun
 player is on foot) a knob pushed past `runThreshold` of the way up the screen (default 0.7) holds
 `nav-sprint` too, and the walk reaches full speed at that line rather than at the rim. Leave it
 off where sprint means something else, such as a car's handbrake. The vehicle console turns it on
-for its `walk` subject.
+for its `walk` subject. `setIndicator({ forward, right })` sits the knob where no thumb holds it:
+the vehicle console shows a walk that [progressive keys](#progressive-keys) hold there.
 
 For levers, handles and switches, `createTouchLeverZone` and `createTouchButtonZone` put an
 invisible zone over a rectangle you draw: a lever follows the thumb's travel from where it landed

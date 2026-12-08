@@ -43,7 +43,7 @@ import {
 } from './rail-features';
 import type { TerrainRoadSignProfile } from './road-sign-styles';
 import type { TerrainSemanticPoint, TerrainSemanticTile } from './semantic-types';
-import type { SurfaceNetwork, SurfaceRoad } from './surface-network';
+import { SURFACE_STACK_DEPTH, type SurfaceNetwork, type SurfaceRoad } from './surface-network';
 import type { TerrainParkedVehicle, TerrainSurfaceStyle } from './surface-styles';
 import { transportKind } from './transport-features';
 
@@ -351,7 +351,9 @@ export function appendTerrainRailways(
     const elevation = (profile ? 0 : road.elevation) + road.stack;
     if (embedded[i]) {
       if (!detailed) continue;
-      // Grooved rails flush with the street.
+      // Grooved rails flush with the street: over its wheel tracks and under its paint, a
+      // centimeter from each. At 5 cm they lay within the few millimeters overlapping roads are
+      // stacked apart of the paint on the road the tram runs in, and the two flickered.
       for (const side of [-1, 1])
         appendTerrainLineBand(
           bed,
@@ -360,7 +362,7 @@ export function appendTerrainRailways(
             width: 0.11,
             offset: side * terrainRailOffset(track.gauge),
             color: '#5e5b56',
-            elevation: elevation + 0.05,
+            elevation: elevation + 0.035,
             surface: TERRAIN_SURFACE_KIND.plain,
           },
           { spacing: 6 },
@@ -391,6 +393,10 @@ export function appendTerrainRailways(
         followGrid: !road.feature.bridge,
         // Where a road crosses, its pavement and the crossing panel carry the rails.
         filter: (points) => !points.every((p) => network.occupied(p[0], p[1], 0)),
+        // Sharing a stacking level with a road or track placed before it, cut away beneath it.
+        ...(road.under !== undefined
+          ? { clip: (points: readonly TerrainSemanticPoint[]) => network.clipUnder(points, road) }
+          : {}),
       },
     );
     if (!detailed || !track.prism || !grounded) continue;
@@ -411,21 +417,25 @@ export function appendTerrainRailways(
         const probe = sampleTerrainLine(road.path, d, side * (half + 1));
         const paired = !free && nearestOther(probe.x, probe.z, i, 2.6) < 2.6;
         if (previous?.paired && paired && segmentBudget > 0) {
-          // A meter of ballast out from the bed's edge meets the neighbor's, a few millimeters
-          // under both beds' tops.
+          // A meter of ballast out from the bed's edge meets the neighbor's, under both beds'
+          // tops: under the deepest level either bed can be stacked to, or where it reached under
+          // a neighbor stacked lower than this track it lay in the neighbor's plane, and the
+          // neighbor's sleepers flickered through it. Draped on the ground grid like the beds,
+          // so it stays under them between stations too.
           const start = bed.vertexCount;
-          const corner = (distance: number, offset: number): [number, number, number] => {
+          const corner = (distance: number, offset: number): TerrainSemanticPoint => {
             const q = sampleTerrainLine(road.path, distance, side * offset);
-            return [q.x, ground(q.x, q.z) + elevation - 0.006, q.z];
+            return [q.x, q.z];
           };
-          bed.face(
-            upward([
+          bed.polygon(
+            [
               corner(previous.d, half - 0.05),
               corner(d, half - 0.05),
               corner(d, half + 1),
               corner(previous.d, half + 1),
-            ]),
+            ],
             fillColor,
+            road.elevation - SURFACE_STACK_DEPTH - 0.004,
           );
           bed.surfaceSince(start, TERRAIN_SURFACE_KIND.ballast);
           segmentBudget--;
@@ -1141,14 +1151,16 @@ export function appendTerrainRailways(
         continue;
       const track = near ? tracks[near.line] : undefined;
       const us = northAmerican(signProfile);
+      // Off the heights of what platforms overlap: a trackless one at the land cover's 0.18 m and
+      // a North American one at a footway area's 0.4 m fought them across their whole area.
       const height = !track
-        ? 0.18
+        ? 0.2
         : track.mode === 'light' || track.mode === 'tram'
           ? 0.36
           : track.mode === 'subway'
             ? 1.0
             : us
-              ? 0.4
+              ? 0.41
               : 0.9;
       const deck = near && bridgeProfiles.get(roads[near.line] as SurfaceRoad);
       if (deck) continue;

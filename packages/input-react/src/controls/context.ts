@@ -18,6 +18,7 @@ export type ControlSettingsPart =
   | 'report'
   | 'search'
   | 'keys'
+  | 'keyboard'
   | 'undo'
   | 'reset';
 

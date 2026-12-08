@@ -17,6 +17,7 @@ function fakeRenderer() {
     mapAutoUpdate: boolean | undefined;
     lightAutoUpdate: boolean;
     pruned: boolean;
+    held: boolean;
     camera: THREE.Camera;
   }[] = [];
   let target: THREE.RenderTarget | null = null;
@@ -25,6 +26,10 @@ function fakeRenderer() {
     subject: undefined as THREE.Object3D | undefined,
     light: undefined as THREE.DirectionalLight | undefined,
     pruned: false,
+    held: false,
+    releasedWith: undefined as
+      | { target: THREE.RenderTarget | null; subjectVisible: boolean; pruned: boolean }
+      | undefined,
   };
   const renderer: ReflectionProbeRenderer & { draws: typeof draws } = {
     draws,
@@ -47,6 +52,7 @@ function fakeRenderer() {
         mapAutoUpdate: renderer.shadowMap.autoUpdate,
         lightAutoUpdate: state.light?.shadow.autoUpdate ?? true,
         pruned: state.pruned,
+        held: state.held,
         camera,
       });
     },
@@ -89,20 +95,35 @@ function setup() {
       state.pruned = false;
     };
   });
+  const holdUnbuilt = vi.fn(() => {
+    state.held = true;
+    return () => {
+      // Released last, with the scene the frame's again.
+      state.releasedWith = {
+        target: renderer.getRenderTarget(),
+        subjectVisible: subject.visible,
+        pruned: state.pruned,
+      };
+      state.held = false;
+    };
+  });
   const probe = new ReflectionProbe(renderer, scene, () => driver, {
     background: () => background,
     shadowLights: () => [light],
     prune,
+    holdUnbuilt,
   });
   const view = new THREE.PerspectiveCamera();
   return {
     renderer,
+    state,
     scene,
     subject,
     probe,
     view,
     driver,
     prune,
+    holdUnbuilt,
     background,
     cube,
     filtered,
@@ -125,8 +146,20 @@ describe('reflection probe', () => {
   });
 
   it('draws one face every fourth frame around the subject, then hands the map over', () => {
-    const { renderer, probe, subject, view, driver, background, cube, filtered, scene, materials } =
-      setup();
+    const {
+      renderer,
+      state,
+      probe,
+      subject,
+      view,
+      driver,
+      holdUnbuilt,
+      background,
+      cube,
+      filtered,
+      scene,
+      materials,
+    } = setup();
     probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
     for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
     expect(renderer.draws.map((draw) => draw.face)).toEqual([0, 1, 2, 3, 4, 5]);
@@ -140,10 +173,15 @@ describe('reflection probe', () => {
       expect(draw.mapAutoUpdate).toBe(false);
       expect(draw.lightAutoUpdate).toBe(false);
       expect(draw.pruned).toBe(true);
+      // Nothing drawn mid-face waits for a program built for the face's target.
+      expect(draw.held).toBe(true);
       // From the subject's middle, with the near plane past whoever sits in it.
       expect(draw.camera.position.toArray()).toEqual([10, 1, -4]);
       expect((draw.camera as THREE.PerspectiveCamera).near).toBe(1.5);
     }
+    expect(holdUnbuilt).toHaveBeenCalledTimes(6);
+    expect(state.held).toBe(false);
+    expect(state.releasedWith).toEqual({ target: null, subjectVisible: true, pruned: false });
     // All put back after each face.
     expect(renderer.getRenderTarget()).toBeNull();
     expect(scene.background).toBeNull();

@@ -57,7 +57,7 @@ export type {
   SceneAdmission,
 } from './frame-admission';
 export { FrameAdmissionQueue } from './frame-admission';
-export type { InputBindings, InputGamepad, InputMapOptions } from './input';
+export type { InputBindings, InputGamepad, InputKeyEvent, InputMapOptions } from './input';
 export {
   InputMap,
   inputHatPoints,

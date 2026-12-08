@@ -1,12 +1,14 @@
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { chromium } from 'playwright';
+import { type Browser, chromium } from 'playwright';
 import { expect, it } from 'vitest';
 
 // The vehicle console's touch mechanics in a real browser: an aircraft laid out as the P-51's
 // cockpit (stick, one quadrant lever, a pair of pedals, the bolted-on module's gear plunger), its
-// controls worked by two touches at once, a slide, a throw and a hold. Pixels are not compared:
-// the parts' look is reviewed with the World Explorer's capture-vehicle-console.mjs.
+// controls worked by two touches at once, a slide, a throw and a hold; and the same console for a
+// device without touch, shown only while progressive keys move the stick or pedals. Pixels are
+// not compared: the parts' look is reviewed with the World Explorer's
+// capture-vehicle-console.mjs.
 const page = `
   import * as THREE from 'three';
   import { applyAircraftControl, createAircraftVisual } from '@bendyline/molen-client/aircraft';
@@ -67,6 +69,7 @@ const page = `
   const vehicleConsole = createVehicleConsole(document.querySelector('main'), {
     input: input.map,
     focusTarget: canvas,
+    display: window.CONSOLE_DISPLAY ?? 'touch',
   });
   vehicleConsole.setSubject({
     kind: 'aircraft',
@@ -94,15 +97,18 @@ const page = `
       brake: read.jump,
     };
     visual.update(air.state, air.input, 600);
+    vehicleConsole.showKeys(read.progressive);
     vehicleConsole.update(now);
     canvas.dataset.input = JSON.stringify(air.input);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
   window.consoleLayout = () => Object.fromEntries(vehicleConsole.layout?.rects ?? []);
+  window.consoleShowing = () => vehicleConsole.showing;
 `;
 
-it('works an aircraft console with two touches at once, a slide, a throw and a hold', async () => {
+/** Bundle the page and open it in a fresh browser with a console of the given display. */
+async function open(display: 'touch' | 'keys', options: Parameters<Browser['newContext']>[0]) {
   const bundle = await build({
     stdin: {
       contents: page,
@@ -118,22 +124,32 @@ it('works an aircraft console with two touches at once, a slide, a throw and a h
     headless: true,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
+  const context = await browser.newContext(options);
+  const tab = await context.newPage();
+  const errors: string[] = [];
+  tab.on('pageerror', (error) => errors.push(error.message));
+  await tab.setContent(`<!doctype html>
+    <html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+    <body style="margin:0"><main style="position:relative;width:100vw;height:100vh">
+      <canvas tabindex="0" aria-label="World view" style="display:block;width:100%;height:100%"></canvas>
+    </main></body></html>`);
+  await tab.evaluate((shown) => {
+    (window as unknown as { CONSOLE_DISPLAY: string }).CONSOLE_DISPLAY = shown;
+  }, display);
+  await tab.addScriptTag({ type: 'module', content: bundle.outputFiles[0]?.text ?? '' });
+  await tab.waitForFunction(() => document.querySelector('canvas')?.dataset.input);
+  const read = async () =>
+    JSON.parse((await tab.locator('canvas[tabindex]').getAttribute('data-input')) ?? '{}');
+  return { browser, context, tab, errors, read };
+}
+
+it('works an aircraft console with two touches at once, a slide, a throw and a hold', async () => {
+  const { browser, context, tab, errors, read } = await open('touch', {
+    viewport: { width: 852, height: 393 },
+    hasTouch: true,
+    isMobile: true,
+  });
   try {
-    const context = await browser.newContext({
-      viewport: { width: 852, height: 393 },
-      hasTouch: true,
-      isMobile: true,
-    });
-    const tab = await context.newPage();
-    const errors: string[] = [];
-    tab.on('pageerror', (error) => errors.push(error.message));
-    await tab.setContent(`<!doctype html>
-      <html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-      <body style="margin:0"><main style="position:relative;width:100vw;height:100vh">
-        <canvas tabindex="0" aria-label="World view" style="display:block;width:100%;height:100%"></canvas>
-      </main></body></html>`);
-    await tab.addScriptTag({ type: 'module', content: bundle.outputFiles[0]?.text ?? '' });
-    await tab.waitForFunction(() => document.querySelector('canvas')?.dataset.input);
     type Rect = { left: number; top: number; width: number; height: number };
     const rects = (await tab.evaluate('window.consoleLayout()')) as Record<string, Rect>;
     for (const id of ['stick', 'pedals', 'throttle', 'gear', 'brakes'])
@@ -142,8 +158,6 @@ it('works an aircraft console with two touches at once, a slide, a throw and a h
     const stick = await tab.locator('.molen-touch-joystick').boundingBox();
     // 144 px and a 2 px border, 24 px in from the corner.
     expect(stick).toMatchObject({ x: 24, y: 393 - 24 - 148, width: 148, height: 148 });
-    const read = async () =>
-      JSON.parse((await tab.locator('canvas[tabindex]').getAttribute('data-input')) ?? '{}');
     const touch = await context.newCDPSession(tab);
     const send = (type: string, touchPoints: { x: number; y: number; id: number }[]) =>
       touch.send('Input.dispatchTouchEvent', { type, touchPoints });
@@ -192,6 +206,63 @@ it('works an aircraft console with two touches at once, a slide, a throw and a h
     expect((await read()).power).toBe(power);
     // The page never scrolled or zoomed under the touches.
     expect(await tab.evaluate(() => scrollY)).toBe(0);
+    expect(errors).toEqual([]);
+  } finally {
+    await browser.close();
+  }
+});
+
+it('shows a console without touch only while progressive keys move the stick or pedals', async () => {
+  const { browser, tab, errors, read } = await open('keys', {
+    viewport: { width: 1280, height: 720 },
+  });
+  try {
+    const showing = async () =>
+      ((await tab.evaluate('window.consoleShowing()')) as string[]).slice().sort();
+    await tab.focus('canvas[tabindex]');
+    // Nothing on show, nothing to press, and the host's layout untouched.
+    expect(await showing()).toEqual([]);
+    expect(Object.keys((await tab.evaluate('window.consoleLayout()')) as object).sort()).toEqual([
+      'pedals',
+      'stick',
+    ]);
+    expect(await tab.locator('.molen-console-button').count()).toBe(0);
+    expect(
+      await tab.locator('.molen-touch-joystick').evaluate((e) => getComputedStyle(e).pointerEvents),
+    ).toBe('none');
+    const consoleHeight = () =>
+      tab.evaluate(() =>
+        document.querySelector('main')?.style.getPropertyValue('--molen-console-height'),
+      );
+    expect(await consoleHeight()).toBe('0px');
+
+    // D held banks the stick over gradually: it shows, and stays where D lets go.
+    await tab.keyboard.down('KeyD');
+    await expect.poll(async () => (await read()).roll).toBeGreaterThan(0.3);
+    expect(await showing()).toEqual(['stick']);
+    // It comes and goes over the view: the host's layout stays put.
+    expect(await consoleHeight()).toBe('0px');
+    await tab.keyboard.up('KeyD');
+    const banked = (await read()).roll;
+    expect(banked).toBeLessThan(1);
+    await tab.waitForTimeout(400);
+    expect((await read()).roll).toBe(banked);
+    expect(await showing()).toEqual(['stick']);
+
+    // A tap eases it back to centre; a couple of seconds later the stick fades away.
+    await tab.keyboard.press('KeyD');
+    await expect.poll(async () => (await read()).roll).toBe(0);
+    expect(await showing()).toEqual(['stick']);
+    await expect.poll(showing, { timeout: 8000 }).toEqual([]);
+
+    // Shift pushes the pedals to the stop and lets them spring back.
+    await tab.keyboard.down('Shift');
+    await tab.keyboard.down('KeyE');
+    await expect.poll(async () => (await read()).yaw).toBe(1);
+    expect(await showing()).toEqual(['pedals']);
+    await tab.keyboard.up('KeyE');
+    await tab.keyboard.up('Shift');
+    await expect.poll(async () => (await read()).yaw).toBe(0);
     expect(errors).toEqual([]);
   } finally {
     await browser.close();

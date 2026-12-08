@@ -450,6 +450,13 @@ export interface EarthConsoleOptions {
   /** When it shows: on touch devices (`'auto'`, the default) or on every device. */
   touch?: 'auto' | 'always';
   /**
+   * Where it does not show (a device without touch): show the stick, wheel, pedals or walking
+   * stick progressive keys move, while they move it and until a couple of seconds after it is
+   * back at centre (default true; see the Vehicle console guide). It takes no clicks and leaves
+   * the `--molen-console-*` layout variables at zero.
+   */
+  keys?: boolean;
+  /**
    * The flown aircraft's own airspeed and altitude dials in a chase view, and the driven
    * vehicle's speedometer in every view (default true).
    */
@@ -2281,6 +2288,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     const controls = createControlsModel(input.map, {
       ...(options.inputSettings !== undefined ? { settings: options.inputSettings } : {}),
       ...(options.inputActions !== undefined ? { groups: options.inputActions } : {}),
+      // The player's choice of progressive keys (Controls screen) goes to the keys.
+      navigation: input,
       onChange: (settings, change) => {
         if (change.committed) options.onInputSettingsChange?.(settings);
       },
@@ -2294,6 +2303,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
     let joystick: TouchJoystick | undefined;
     let vehicleConsole: VehicleConsole | undefined;
+    /** Without touch: the controls progressive keys move, shown while they move. */
+    let keysConsole: VehicleConsole | undefined;
     const touchDevice =
       typeof matchMedia === 'function' && matchMedia('(any-pointer: coarse)').matches;
     if (options.console !== undefined && (options.console.touch === 'always' || touchDevice)) {
@@ -2307,7 +2318,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       });
       vehicleConsole.setVisible(false);
       disposers.push(() => vehicleConsole?.dispose());
-    } else if (
+    } else if (options.console !== undefined && options.console.keys !== false) {
+      keysConsole = createVehicleConsole(options.console.container, {
+        input: input.map,
+        display: 'keys',
+        ...(options.console.handed !== undefined ? { handed: options.console.handed } : {}),
+      });
+      keysConsole.setVisible(false);
+      disposers.push(() => keysConsole?.dispose());
+    }
+    if (
+      vehicleConsole === undefined &&
       options.touchJoystickContainer !== undefined &&
       (options.touchJoystick === 'always' || touchDevice)
     ) {
@@ -3603,6 +3624,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // On foot the stick runs when pushed most of the way up; driving, sprint is the handbrake.
       joystick?.setRun(mode === 'walk');
       vehicleConsole?.setVisible(mode !== 'orbit');
+      keysConsole?.setVisible(mode !== 'orbit');
       renderer.setCameraClip(mode === 'orbit' ? 1 : 0.05, 500_000);
     };
     const enterWalk = (x: number, z: number, yaw: number): void => {
@@ -7289,9 +7311,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         now,
       );
       // After the frame: the console's dials copy the cockpit's world matrices.
-      if (vehicleConsole !== undefined) {
-        vehicleConsole.setSubject(consoleSubject(current));
-        vehicleConsole.update(now);
+      for (const shown of [vehicleConsole, keysConsole]) {
+        if (shown === undefined) continue;
+        shown.setSubject(consoleSubject(current));
+        shown.showKeys(frameInput.progressive);
+        shown.update(now);
       }
       frames++;
       workMs = performance.now() - workStart;

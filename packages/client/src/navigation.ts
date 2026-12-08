@@ -46,6 +46,7 @@ export {
   type NavigationProfileName,
   navigationInputProfiles,
   type PilotInput,
+  PROGRESSIVE_KEY_AXES,
 } from './navigation/input-source';
 export { preventTextSelection, type StyledSurface } from './navigation/no-select';
 export {
@@ -64,6 +65,17 @@ export {
   type NavigationPointerSurface,
   type NavigationWheelEvent,
 } from './navigation/pointer';
+export {
+  PROGRESSIVE_KEY_RATE,
+  PROGRESSIVE_RECENTER_RATE,
+  PROGRESSIVE_TAP_MS,
+  type ProgressiveAxis,
+  type ProgressiveAxisKeys,
+  type ProgressiveKeyState,
+  ProgressiveKeys,
+  type ProgressiveKeysTuning,
+  type ProgressiveStep,
+} from './navigation/progressive-keys';
 export {
   createTouchJoystick,
   type TouchJoystick,

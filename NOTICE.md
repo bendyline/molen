@@ -37,14 +37,17 @@ Two things need your attention in particular:
 ## §1 Geospatial data — regional terrain packages
 
 The World explorer also bundles packages under `examples/world-explorer/public/terrain/` for
-`seattle-bellevue-sammamish`, `sydney`, `kyoto`, `yuma`, `new-delhi`, and `oahu`. Each directory
-carries `LICENSES.md`, `SOURCES.json`, and a hashed `terrain-package.json`; those sidecars record
-its snapshot, bounds, files, and credits. The vector data terms below apply to all these packages.
-Sydney, Kyoto, Yuma, and New Delhi use the 2026-10-23 Protomaps build and Mapzen elevation
-accessed on 2026-10-23; Oʻahu uses the 2026-11-21 Protomaps build and Mapzen elevation accessed on
-2026-11-21. Elevation credits include the global USGS and NOAA ETOPO1 sources;
-Sydney also credits Geoscience Australia (CC BY 4.0), and Yuma's cross-border coverage credits
-INEGI Continental relief 2016 under its free-use terms. See the
+`seattle-bellevue-sammamish`, `sydney`, `kyoto`, `yuma`, `new-delhi`, `oahu`, `las-vegas`,
+`amsterdam`, and `rome`. Each directory carries `LICENSES.md`, `SOURCES.json`, and a hashed
+`terrain-package.json`; those sidecars record its snapshot, bounds, files, and credits. The vector
+data terms below apply to all these packages. Sydney, Kyoto, Yuma, and New Delhi use the
+2026-10-23 Protomaps build and Mapzen elevation accessed on 2026-10-23; Oʻahu uses the 2026-11-21
+Protomaps build and Mapzen elevation accessed on 2026-11-21; Las Vegas, Amsterdam, and Rome use the
+2026-12-08 Protomaps build and Mapzen elevation accessed on 2026-12-08. Elevation credits include
+the global USGS and NOAA ETOPO1 sources; Sydney also credits Geoscience Australia (CC BY 4.0),
+Yuma's cross-border coverage credits INEGI Continental relief 2016 under its free-use terms, and
+Amsterdam and Rome credit the European Union's EU-DEM (Copernicus free and open data policy). See
+the
 [upstream terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
 The detailed byte counts and historical source inspection below describe the original Sammamish

@@ -210,7 +210,11 @@ subject hidden, the sky map behind it and the frame's own shadow maps. Its near 
 of the subject's radius (0.4 to 2 m), past whoever sits in it. A still subject's cube is drawn
 again every two seconds, a moving one's a quarter second after the last. A face costs about what
 the frame's own walk of the ground around the subject does: 3 to 7 ms of main thread and 360 to
-470 draws beside a P-51 on a busy airfield. Pass `undefined` to hand the materials back the sky
+470 draws beside a P-51 on a busy airfield. Three builds a face's shaders apart from the frame's
+(the cube is linear, without tone mapping), so on WebGL a face leaves out whatever has no shader
+ready for it yet and builds those after the face, linking in parallel: a material first met within
+range shows in the next cube or so rather than holding the frame while its shader links (0.2 to
+3 s each, flying a P-51 over a city). Pass `undefined` to hand the materials back the sky
 map; `renderer.reflectionSubjectInfo` counts the cubes, faces and materials. The call returns
 false without `reflections`, or while a host's environment has replaced the sky map. The Earth
 view and the world explorer hand it the car or aircraft in hand, and the aircraft the walker stands

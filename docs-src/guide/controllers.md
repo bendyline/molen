@@ -32,6 +32,7 @@ import '@bendyline/molen-input-react/style.css'; // optional baseline, see Themi
 // `input` is your NavigationInputSource (an Earth view has one as `view.input`).
 const model = createControlsModel(input.map, {
   settings: JSON.parse(localStorage.getItem('my-app:controls') ?? 'null'),
+  navigation: input, // the player's choice of progressive keys reaches the keys
   onChange: (settings, change) => {
     // Every step of a slider drag is reported; store the committed ones.
     if (change.committed) localStorage.setItem('my-app:controls', JSON.stringify(settings));
@@ -78,7 +79,7 @@ The Earth view loads the engine's controller database in the background.
 | `mode` | The tab shown first: `walk`, `drive`, `pilot`, `camera` or a host mode |
 | `strings` | Your words for any text: a map or a lookup function (see Translating) |
 | `actions` | Extra toolbar content, such as your close button |
-| `hide` | Parts to leave out: `title`, `devices`, `advanced`, `setup`, `report`, `search`, `keys`, `undo`, `reset` |
+| `hide` | Parts to leave out: `title`, `devices`, `advanced`, `setup`, `report`, `search`, `keys`, `keyboard` (the progressive keys switch), `undo`, `reset` |
 | `filter` | `(row, mode) => boolean`: leave out rows, such as mixture while flying a jet |
 | `suspend` | Pause gameplay while mounted (default `true`) |
 | `pollMs` | Milliseconds between controller readings (default 50) |
@@ -86,7 +87,9 @@ The Earth view loads the engine's controller database in the background.
 
 The screen has five tabs: **On foot** (the `walk` profile), **Driving** (`drive`), **Flying**
 (`pilot`), **Camera** (`fly` and `orbit`) and **Advanced**, where an expert can edit a mode's raw
-profile by axis and button number with the original `InputRemapper`.
+profile by axis and button number with the original `InputRemapper`. On foot, driving and flying,
+a **Progressive movement keys** switch above the actions turns
+[progressive keys](navigation.md#progressive-keys) on or off for every mode at once.
 
 ### Theming
 
@@ -150,6 +153,10 @@ A player's settings are one JSON document. It keeps only what they changed:
   later Molen release that improves either reaches them.
 - **Device keys** are `usb-<vendor>-<product>` when the browser reports USB ids, else
   `name-<product name>`. Identical devices share a key.
+- **`keyboard.progressive: false`** turns [progressive keys](navigation.md#progressive-keys) off
+  (they are on unless it says so). A model created with `navigation: input` (a
+  `NavigationInputSource`) applies it from the first frame and whenever it changes; an Earth view
+  does this for you.
 
 `normalizeInputSettings` repairs anything stored: a damaged or unknown document starts empty
 rather than blocking play. The JSON Schema is
@@ -174,6 +181,7 @@ Settings saved by the retired "Joystick and controller settings" dialog convert 
 | `controlUses(mode, key, control)` | What a control already drives, to ask before replacing |
 | `setDeviceDescription`, `setRecommended`, `setCalibration` | Describe a device, choose its mapping, calibrate an axis |
 | `setRaw(mode, profile)` | An expert's raw profile for a mode (undefined to go back) |
+| `progressiveKeys()`, `setProgressiveKeys(on)` | Progressive keys, for every mode |
 | `resetMode`, `resetDevice`, `resetAll`, `undo`, `redo` | |
 | `subscribe(listener)` | Settings, device and database changes |
 

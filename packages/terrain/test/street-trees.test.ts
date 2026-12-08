@@ -43,7 +43,7 @@ function clipLine(
 function tileAt(
   origin: [number, number],
   size: number,
-  extra: { footway?: number; pois?: TerrainSemanticTile['pois'] } = {},
+  extra: { footway?: number; pois?: TerrainSemanticTile['pois']; name?: string } = {},
 ): TerrainSemanticTile {
   const buffer = 20;
   const inside = (x: number, z: number): boolean =>
@@ -58,7 +58,7 @@ function tileAt(
     {
       class: 'minor_road',
       subclass: 'residential',
-      name: 'Elm Street',
+      name: extra.name ?? 'Elm Street',
       lines: [clipLine(streetPoints, origin, size)],
     },
     {
@@ -127,7 +127,12 @@ function world(sites: StreetTreeSite[], origin: [number, number]): [number, numb
 describe('planStreetTrees', () => {
   it('plants a row on each side of a built-up residential street, behind the sidewalk', () => {
     const origin: [number, number] = [0, 0];
-    const sites = planStreetTrees(tileAt(origin, 400), { tileSize: 400, origin }, { fill: 1 });
+    const sites = planStreetTrees(
+      tileAt(origin, 400),
+      { tileSize: 400, origin },
+      { rows: 1, fill: 1 },
+    );
+    expect(sites.every((site) => site.planting === 'row')).toBe(true);
     expect(sites.length).toBeGreaterThan(30);
     const along = world(sites, origin).filter(([, z]) => Math.abs(z - STREET_Z) < 10);
     const north = along.filter(([, z]) => z < STREET_Z);
@@ -152,7 +157,7 @@ describe('planStreetTrees', () => {
     const sites = planStreetTrees(
       tileAt(origin, 400, { pois: [lamp] }),
       { tileSize: 400, origin },
-      { fill: 1 },
+      { rows: 1, fill: 1 },
     );
     for (const [x, z] of world(sites, origin)) {
       // Never within the other street's half width plus 7.5 m (its corner sight lines): Elm's
@@ -184,7 +189,8 @@ describe('planStreetTrees', () => {
         ],
       },
     ];
-    expect(planStreetTrees(tile, { tileSize: 400, origin }, { fill: 1 })).toEqual([]);
+    expect(planStreetTrees(tile, { tileSize: 400, origin }, { rows: 1, fill: 1 })).toEqual([]);
+    expect(planStreetTrees(tile, { tileSize: 400, origin }, { rows: 0, yards: 1 })).toEqual([]);
   });
 
   it('stands in the planting strip where the sidewalk is mapped as its own way', () => {
@@ -194,7 +200,7 @@ describe('planStreetTrees', () => {
     const sites = planStreetTrees(
       tileAt(origin, 400, { footway: 6 }),
       { tileSize: 400, origin },
-      { fill: 1 },
+      { rows: 1, fill: 1 },
     );
     const south = world(sites, origin).filter(([, z]) => z > STREET_Z && z < STREET_Z + 10);
     expect(south.length).toBeGreaterThan(10);
@@ -204,27 +210,87 @@ describe('planStreetTrees', () => {
     }
   });
 
-  it('is the same row whichever way the world is cut into tiles', () => {
-    const whole = planStreetTrees(
-      tileAt([0, 0], 400),
-      { tileSize: 400, origin: [0, 0] },
-      { fill: 0.7 },
-    );
-    const parts = [
-      [0, 0],
-      [200, 0],
-      [0, 200],
-      [200, 200],
-    ].flatMap(([x, z]) =>
-      planStreetTrees(
-        tileAt([x as number, z as number], 200),
-        { tileSize: 200, origin: [x as number, z as number] },
-        { fill: 0.7 },
+  it('leaves a street without a row to its front yards: a few trees, off the grid', () => {
+    const origin: [number, number] = [0, 0];
+    const frame = { tileSize: 400, origin };
+    const rows = planStreetTrees(tileAt(origin, 400), frame, { rows: 1 });
+    const yards = planStreetTrees(tileAt(origin, 400), frame, { rows: 0 });
+    expect(yards.every((site) => site.planting === 'yard')).toBe(true);
+    expect(yards.length).toBeGreaterThan(3);
+    expect(yards.length).toBeLessThan(rows.length / 3);
+    // Every site a yard plants, to see where they stand.
+    const elm = world(
+      planStreetTrees(tileAt(origin, 400), frame, { rows: 0, yards: 1 }).filter(
+        (site) => Math.abs(site.dx) > 0.9,
       ),
+      origin,
     );
-    const ids = (sites: StreetTreeSite[]) => sites.map((site) => site.identity).sort();
-    expect(whole.length).toBeGreaterThan(20);
-    expect(ids(parts)).toEqual(ids(whole));
+    expect(elm.length).toBeGreaterThan(20);
+    // Behind the sidewalk, as far as 6 m further back (between the houses, whose fronts are 13 m
+    // out, or short of them).
+    const back = elm.map(([, z]) => Math.abs(z - STREET_Z));
+    for (const distance of back) {
+      expect(distance).toBeGreaterThan(6.32);
+      expect(distance).toBeLessThan(12.34);
+    }
+    expect(Math.max(...back) - Math.min(...back)).toBeGreaterThan(3);
+    // Not a row: neither one setback nor one spacing.
+    const south = elm.filter(([, z]) => z > STREET_Z).map(([x]) => x);
+    south.sort((a, b) => a - b);
+    const gaps = south.slice(1).map((x, i) => x - (south[i] as number));
+    expect(gaps.filter((gap) => Math.abs(gap - 11) < 0.5).length).toBeLessThan(gaps.length / 3);
+  });
+
+  it('chooses a row or the yards for a stretch of street, on both sides', () => {
+    const origin: [number, number] = [0, 0];
+    let rowed = 0;
+    const names = Array.from({ length: 60 }, (_, i) => `Street ${i}`);
+    for (const name of names) {
+      const sites = planStreetTrees(
+        tileAt(origin, 400, { name }),
+        { tileSize: 400, origin },
+        { rows: 0.2, fill: 1 },
+      ).filter((site) => Math.abs(site.dx) > 0.9);
+      // The street lies in one 480 m stretch (x 0-400 at z 200): one choice, both sides.
+      const plantings = new Set(sites.map((site) => site.planting));
+      expect(plantings.size).toBe(1);
+      if (plantings.has('row')) {
+        rowed++;
+        expect(sites.some((site) => site.z < STREET_Z)).toBe(true);
+        expect(sites.some((site) => site.z > STREET_Z)).toBe(true);
+      }
+    }
+    // About a fifth of residential streets are planted as rows.
+    expect(rowed).toBeGreaterThan(names.length * 0.08);
+    expect(rowed).toBeLessThan(names.length * 0.35);
+    expect(
+      planStreetTrees(tileAt(origin, 400), { tileSize: 400, origin }, { rows: 0, yards: 0 }),
+    ).toEqual([]);
+  });
+
+  it('is the same planting whichever way the world is cut into tiles', () => {
+    for (const options of [{ rows: 1, fill: 0.7 }, { rows: 0, yards: 1 }, {}]) {
+      const whole = planStreetTrees(
+        tileAt([0, 0], 400),
+        { tileSize: 400, origin: [0, 0] },
+        options,
+      );
+      const parts = [
+        [0, 0],
+        [200, 0],
+        [0, 200],
+        [200, 200],
+      ].flatMap(([x, z]) =>
+        planStreetTrees(
+          tileAt([x as number, z as number], 200),
+          { tileSize: 200, origin: [x as number, z as number] },
+          options,
+        ),
+      );
+      const ids = (sites: StreetTreeSite[]) => sites.map((site) => site.identity).sort();
+      expect(whole.length).toBeGreaterThan(4);
+      expect(ids(parts)).toEqual(ids(whole));
+    }
   });
 
   it('is deterministic and keeps identities in projected units', () => {

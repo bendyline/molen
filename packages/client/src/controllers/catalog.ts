@@ -12,6 +12,7 @@ import {
   NAVIGATION_ACTIONS as A,
   NAVIGATION_ENGINE_LEVERS,
   navigationEngineAction,
+  PROGRESSIVE_KEY_AXES,
 } from '../navigation/input-source';
 
 /**
@@ -69,6 +70,18 @@ export interface ControlMode {
   /** The input profiles this mode's settings compile into. */
   profiles: readonly string[];
   groups: ControlGroup[];
+}
+
+/**
+ * Whether progressive keys work in a mode: one of its profiles is a navigation profile with
+ * progressive axes (on foot, driving, flying), so a screen offers the keyboard switch there.
+ */
+export function controlModeProgressive(mode: ControlMode): boolean {
+  return mode.profiles.some(
+    (profile) =>
+      Object.hasOwn(PROGRESSIVE_KEY_AXES, profile) &&
+      Object.keys(PROGRESSIVE_KEY_AXES[profile as keyof typeof PROGRESSIVE_KEY_AXES]).length > 0,
+  );
 }
 
 /** Every mode and its rows. */

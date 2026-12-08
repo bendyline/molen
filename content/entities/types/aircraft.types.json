@@ -22426,68 +22426,267 @@
                 "nodes": ["cockpit"],
                 "bindings": [
                   {
-                    "node": "R44-VSI-needle",
-                    "source": "verticalSpeed",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 3.6,
-                    "offset": -1.8
+                    "node": "R44-ALT-0",
+                    "source": "R44.ALT-0.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
-                    "node": "R44-ATT-needle",
+                    "node": "R44-ALT-1",
+                    "source": "R44.ALT-1.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-ALT-2",
+                    "source": "R44.ALT-2.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-ALT-0",
+                    "source": "R44.feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.006283185307179587,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "R44-ALT-1",
+                    "source": "R44.feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.0006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "R44-ALT-2",
+                    "source": "R44.feet",
+                    "property": "rotation",
+                    "axis": "z",
+                    "scale": 0.00006283185307179586,
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
+                  },
+                  {
+                    "node": "R44-ATT-bank",
                     "source": "roll",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "offset": 0
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.08
                   },
                   {
-                    "node": "R44-KTS-needle",
-                    "source": "airspeed",
+                    "node": "R44-ATT-pitch",
+                    "source": "pitch",
+                    "property": "position",
+                    "axis": "y",
+                    "scale": -0.0756,
+                    "min": -0.021599999999999998,
+                    "max": 0.021599999999999998,
+                    "responseSeconds": 0.08
+                  },
+                  {
+                    "node": "R44-ATT-bank",
+                    "source": "R44.ATT-bank.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-ATT-pitch",
+                    "source": "R44.ATT-pitch.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-ASI",
+                    "source": "R44.knots",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.045,
-                    "offset": -1.8
+                    "keys": [
+                      [0, -0.06981317007977318],
+                      [20, 0.05235987755982989],
+                      [30, 0.4188790204786391],
+                      [40, 0.8377580409572782],
+                      [50, 1.3439035240356338],
+                      [60, 1.8849555921538759],
+                      [70, 2.4085543677521746],
+                      [80, 2.8623399732707004],
+                      [90, 3.2812189937493397],
+                      [100, 3.6651914291880923],
+                      [110, 4.049163864626845],
+                      [120, 4.4505895925855405],
+                      [130, 4.886921905584122],
+                      [140, 5.323254218582705],
+                      [150, 5.724679946541401]
+                    ],
+                    "responseSeconds": 0.2,
+                    "missing": "hold"
                   },
                   {
-                    "node": "R44-RPM-needle",
-                    "source": "rpm",
+                    "node": "R44-ASI",
+                    "source": "R44.ASI.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-TACH-engine",
+                    "source": "R44.rpmPercent",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 3.6,
-                    "offset": -1.8
+                    "keys": [
+                      [0, -0.7504915783575618],
+                      [20, -0.6632251157578453],
+                      [40, -0.5585053606381855],
+                      [60, -0.4363323129985824],
+                      [80, -0.2792526803190927],
+                      [90, -0.1832595714594046],
+                      [100, -0.06981317007977318],
+                      [101, -0.03490658503988659],
+                      [102, 0],
+                      [110, 0.10471975511965978]
+                    ],
+                    "responseSeconds": 0.1,
+                    "missing": "hold"
                   },
                   {
-                    "node": "R44-VOR-needle",
-                    "source": "heading",
+                    "node": "R44-TACH-engine",
+                    "source": "R44.TACH-engine.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-TACH-rotor",
+                    "source": "R44.rpmPercent",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [
+                      [0, 0.7504915783575618],
+                      [20, 0.6632251157578453],
+                      [40, 0.5585053606381855],
+                      [60, 0.4363323129985824],
+                      [80, 0.2792526803190927],
+                      [90, 0.1832595714594046],
+                      [100, 0.06981317007977318],
+                      [101, 0.03490658503988659],
+                      [102, 0],
+                      [110, -0.10471975511965978]
+                    ],
+                    "responseSeconds": 0.1,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-TACH-rotor",
+                    "source": "R44.TACH-rotor.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-VSI",
+                    "source": "R44.fpm",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [[-2000, -4.71238898038469], [2000, 1.5707963267948966]],
+                    "responseSeconds": 0.6,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-VSI",
+                    "source": "R44.VSI.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-DG-card",
+                    "source": "R44.trueHeading",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "offset": 0
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "R44-HDG-needle",
-                    "source": "heading",
+                    "node": "R44-DG-card",
+                    "source": "R44.DG-card.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-compass-card",
+                    "source": "R44.trueHeading",
                     "property": "rotation",
                     "axis": "z",
                     "scale": -1,
-                    "offset": 0
+                    "period": 6.283185307179586,
+                    "responseSeconds": 0.15
                   },
                   {
-                    "node": "R44-ALT-needle",
-                    "source": "altitude",
-                    "property": "rotation",
-                    "axis": "z",
-                    "scale": 0.0206,
-                    "offset": -1.8
+                    "node": "R44-compass-card",
+                    "source": "R44.compass-card.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
-                    "node": "R44-MAP-needle",
-                    "source": "power",
+                    "node": "R44-MAP",
+                    "source": "R44.manifold",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 3.6,
-                    "offset": -1.8
+                    "keys": [[5, -2.181661564992912], [35, 2.007128639793479]],
+                    "responseSeconds": 0.3,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-MAP",
+                    "source": "R44.MAP.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-auxFuel-needle",
+                    "source": "R44.auxFuel",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [[0, 0.6632251157578453], [1, 1.6580627893946132]],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-auxFuel-needle",
+                    "source": "R44.auxFuel-needle.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
+                  },
+                  {
+                    "node": "R44-mainFuel-needle",
+                    "source": "R44.mainFuel",
+                    "property": "rotation",
+                    "axis": "z",
+                    "keys": [[0, 0.6632251157578453], [1, 1.6580627893946132]],
+                    "responseSeconds": 0.5,
+                    "missing": "hold"
+                  },
+                  {
+                    "node": "R44-mainFuel-needle",
+                    "source": "R44.mainFuel-needle.available",
+                    "property": "visible",
+                    "scale": 1,
+                    "missing": "hide"
                   },
                   {
                     "node": "R44-T-bar-cyclic",
@@ -22545,7 +22744,247 @@
                     "axis": "z",
                     "scale": -0.035
                   }
-                ]
+                ],
+                "derived": {
+                  "R44.feet": {
+                    "op": "divide",
+                    "args": ["altitude", 0.3048]
+                  },
+                  "R44.densityHeight": {
+                    "op": "max",
+                    "args": ["altitude", 0]
+                  },
+                  "R44.halfDecay": {
+                    "op": "divide",
+                    "args": ["R44.densityHeight", 17000]
+                  },
+                  "R44.padeTop": {
+                    "op": "subtract",
+                    "args": [2, "R44.halfDecay"]
+                  },
+                  "R44.padeBottom": {
+                    "op": "add",
+                    "args": [2, "R44.halfDecay"]
+                  },
+                  "R44.densityRoot": {
+                    "op": "divide",
+                    "args": ["R44.padeTop", "R44.padeBottom"]
+                  },
+                  "R44.knots": {
+                    "op": "multiply",
+                    "args": ["airspeed", 1.9438444924406046, "R44.densityRoot"]
+                  },
+                  "R44.fpm": {
+                    "op": "multiply",
+                    "args": ["verticalSpeed", 196.85039370078738]
+                  },
+                  "R44.rpmPercent": {
+                    "op": "multiply",
+                    "args": ["rpm", 100]
+                  },
+                  "R44.northYaw": {
+                    "op": "subtract",
+                    "args": [3.141592653589793, "heading"]
+                  },
+                  "R44.trueHeading": {
+                    "op": "modulo",
+                    "args": ["R44.northYaw", 6.283185307179586]
+                  },
+                  "R44.ambientLapse": {
+                    "op": "multiply",
+                    "args": ["R44.feet", 0.00104]
+                  },
+                  "R44.ambientRaw": {
+                    "op": "subtract",
+                    "args": [29.92, "R44.ambientLapse"]
+                  },
+                  "R44.ambientMap": {
+                    "op": "max",
+                    "args": ["R44.ambientRaw", 12]
+                  },
+                  "R44.collectiveMap": {
+                    "op": "multiply",
+                    "args": ["power", 12]
+                  },
+                  "R44.loadMap": {
+                    "op": "add",
+                    "args": [14, "R44.collectiveMap"]
+                  },
+                  "R44.governedMap": {
+                    "op": "min",
+                    "args": ["R44.loadMap", "R44.ambientMap"]
+                  },
+                  "R44.spool": {
+                    "op": "clamp",
+                    "args": ["rpm", 0, 1]
+                  },
+                  "R44.mapDraw": {
+                    "op": "subtract",
+                    "args": ["R44.ambientMap", "R44.governedMap"]
+                  },
+                  "R44.mapDrop": {
+                    "op": "multiply",
+                    "args": ["R44.mapDraw", "R44.spool"]
+                  },
+                  "R44.manifold": {
+                    "op": "subtract",
+                    "args": ["R44.ambientMap", "R44.mapDrop"]
+                  },
+                  "R44.ALT-0.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.feet", -100000000000000000000]
+                  },
+                  "R44.ALT-0.available": {
+                    "op": "greater",
+                    "args": ["R44.ALT-0.availableValue", -100000000000000000000]
+                  },
+                  "R44.ALT-1.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.feet", -100000000000000000000]
+                  },
+                  "R44.ALT-1.available": {
+                    "op": "greater",
+                    "args": ["R44.ALT-1.availableValue", -100000000000000000000]
+                  },
+                  "R44.ALT-2.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.feet", -100000000000000000000]
+                  },
+                  "R44.ALT-2.available": {
+                    "op": "greater",
+                    "args": ["R44.ALT-2.availableValue", -100000000000000000000]
+                  },
+                  "R44.ATT-bank.availableValue": {
+                    "op": "coalesce",
+                    "args": ["roll", -100000000000000000000]
+                  },
+                  "R44.ATT-bank.available": {
+                    "op": "greater",
+                    "args": ["R44.ATT-bank.availableValue", -100000000000000000000]
+                  },
+                  "R44.ATT-pitch.availableValue": {
+                    "op": "coalesce",
+                    "args": ["pitch", -100000000000000000000]
+                  },
+                  "R44.ATT-pitch.available": {
+                    "op": "greater",
+                    "args": ["R44.ATT-pitch.availableValue", -100000000000000000000]
+                  },
+                  "R44.ASI.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.knots", -100000000000000000000]
+                  },
+                  "R44.ASI.available": {
+                    "op": "greater",
+                    "args": ["R44.ASI.availableValue", -100000000000000000000]
+                  },
+                  "R44.TACH-engine.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.rpmPercent", -100000000000000000000]
+                  },
+                  "R44.TACH-engine.available": {
+                    "op": "greater",
+                    "args": ["R44.TACH-engine.availableValue", -100000000000000000000]
+                  },
+                  "R44.TACH-rotor.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.rpmPercent", -100000000000000000000]
+                  },
+                  "R44.TACH-rotor.available": {
+                    "op": "greater",
+                    "args": ["R44.TACH-rotor.availableValue", -100000000000000000000]
+                  },
+                  "R44.VSI.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.fpm", -100000000000000000000]
+                  },
+                  "R44.VSI.available": {
+                    "op": "greater",
+                    "args": ["R44.VSI.availableValue", -100000000000000000000]
+                  },
+                  "R44.DG-card.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.trueHeading", -100000000000000000000]
+                  },
+                  "R44.DG-card.available": {
+                    "op": "greater",
+                    "args": ["R44.DG-card.availableValue", -100000000000000000000]
+                  },
+                  "R44.compass-card.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.trueHeading", -100000000000000000000]
+                  },
+                  "R44.compass-card.available": {
+                    "op": "greater",
+                    "args": ["R44.compass-card.availableValue", -100000000000000000000]
+                  },
+                  "R44.MAP.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.manifold", -100000000000000000000]
+                  },
+                  "R44.MAP.available": {
+                    "op": "greater",
+                    "args": ["R44.MAP.availableValue", -100000000000000000000]
+                  },
+                  "R44.fuelOnBoard": {
+                    "op": "coalesce",
+                    "args": ["R44.fuelKg", "R44.fuelCapacity"]
+                  },
+                  "R44.mainCapacity": {
+                    "op": "multiply",
+                    "args": ["R44.fuelCapacity", 0.6171548117154813]
+                  },
+                  "R44.auxCapacity": {
+                    "op": "subtract",
+                    "args": ["R44.fuelCapacity", "R44.mainCapacity"]
+                  },
+                  "R44.mainRatio": {
+                    "op": "divide",
+                    "args": ["R44.fuelOnBoard", "R44.mainCapacity"]
+                  },
+                  "R44.mainFuel": {
+                    "op": "clamp",
+                    "args": ["R44.mainRatio", 0, 1]
+                  },
+                  "R44.auxKg": {
+                    "op": "subtract",
+                    "args": ["R44.fuelOnBoard", "R44.mainCapacity"]
+                  },
+                  "R44.auxRatio": {
+                    "op": "divide",
+                    "args": ["R44.auxKg", "R44.auxCapacity"]
+                  },
+                  "R44.auxFuel": {
+                    "op": "clamp",
+                    "args": ["R44.auxRatio", 0, 1]
+                  },
+                  "R44.auxFuel-needle.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.auxFuel", -100000000000000000000]
+                  },
+                  "R44.auxFuel-needle.available": {
+                    "op": "greater",
+                    "args": ["R44.auxFuel-needle.availableValue", -100000000000000000000]
+                  },
+                  "R44.mainFuel-needle.availableValue": {
+                    "op": "coalesce",
+                    "args": ["R44.mainFuel", -100000000000000000000]
+                  },
+                  "R44.mainFuel-needle.available": {
+                    "op": "greater",
+                    "args": ["R44.mainFuel-needle.availableValue", -100000000000000000000]
+                  }
+                },
+                "sources": {
+                  "R44.fuelKg": {
+                    "component": "aircraftState",
+                    "path": ["fuel"]
+                  },
+                  "R44.fuelCapacity": {
+                    "component": "aircraft",
+                    "path": ["spec", "fuel", "capacity"]
+                  }
+                }
               },
               "lights": [
                 {
