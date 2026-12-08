@@ -1250,9 +1250,13 @@ test('check --committed rejects sidecars a build changed and keeps them as a pat
 
 async function sourceBundleFixture(
   root,
-  { models = [{ path: 'models/source.glb' }], documents = ['reference.json'], textures = [] } = {},
+  {
+    models = [{ path: 'models/source.glb' }],
+    documents = ['reference.json'],
+    textures = [],
+    path = 'content/entities/source/test',
+  } = {},
 ) {
-  const path = 'content/entities/source/test';
   const bundle = {
     format: 'molen/source-bundle@1',
     id: 'molen.test',
@@ -1275,7 +1279,10 @@ async function sourceBundleFixture(
 test('source checks require every bundle to be complete', async () => {
   const root = await fixture();
   const path = await sourceBundleFixture(root);
-  await assert.rejects(checkSourceBundles({ root, log: quiet }), /ENOENT/);
+  await assert.rejects(
+    checkSourceBundles({ root, log: quiet }),
+    /listed source files do not exist: models\/source.glb, reference.json/,
+  );
   await asset(root, `${path}/models/source.glb`);
   await assert.rejects(checkSourceBundles({ root, log: quiet }), /reference.json/);
   await writeFile(join(root, path, 'reference.json'), '{}');
@@ -1288,6 +1295,25 @@ test('source checks require every bundle to be complete', async () => {
   const dataRoot = await fixture();
   await sourceBundleFixture(dataRoot, { models: [] });
   await assert.rejects(checkSourceBundles({ root: dataRoot, log: quiet }), /reference.json/);
+});
+
+test('source checks report every bad bundle in one run, not the first', async () => {
+  const root = await fixture();
+  const source = 'content/entities/source';
+  const unlisted = await sourceBundleFixture(root, { models: [], path: `${source}/a` });
+  await writeFile(join(root, unlisted, 'reference.json'), '{}');
+  await writeFile(join(root, unlisted, 'omitted.json'), '{}');
+  await sourceBundleFixture(root, { models: [], path: `${source}/b` });
+  // A manifest that fails its schema is reported, and the bundles after it are still checked.
+  await mkdir(join(root, source, 'c'), { recursive: true });
+  await writeFile(join(root, source, 'c/source.json'), '{"format":"molen/source-bundle@1"}');
+  await assert.rejects(checkSourceBundles({ root, log: quiet }), (error) => {
+    assert.match(error.message, /^3 source bundle problems \(0 of 3 bundles passed\):\n/);
+    assert.match(error.message, /a[\\/]source\.json: source files missing from manifest: omitted/);
+    assert.match(error.message, /b[\\/]source\.json: listed source files do not exist: reference/);
+    assert.match(error.message, /c[\\/]source\.json\n/);
+    return true;
+  });
 });
 
 test('a source checkout needs reports and previews but no bulk review images', async () => {
