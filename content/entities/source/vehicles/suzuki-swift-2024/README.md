@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/suzuki-swift-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.suzuki_swift_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Suzuki Swift (2024) hybrid DSC 7921](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_7921.jpg) — Alexander Migl, CC BY-SA 4.0 (front three-quarter)
+- [Suzuki Swift (2024) hybrid DSC 7922](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_7922.jpg) — Alexander Migl, CC BY-SA 4.0 (front three-quarter)
+- [Suzuki Swift (2024) hybrid DSC 7924](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_7924.jpg) — Alexander Migl, CC BY-SA 4.0 (rear three-quarter)
+- [Suzuki SWIFT HYBRID RS 2WD (DAA-ZC53S) left](https://commons.wikimedia.org/wiki/File:Suzuki_SWIFT_HYBRID_RS_2WD_(DAA-ZC53S)_left.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side profile, previous generation)
+- [Suzuki Swift HYBRID MX 5MT 2023 JAPAN Interior](https://commons.wikimedia.org/wiki/File:Suzuki_Swift_HYBRID_MX_5MT_2023_JAPAN_Interior.jpg) — Suzuki-Ham, CC0 (dashboard)

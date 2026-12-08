@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/volkswagen-polo-2024/models/source.gl
 Verify: molen asset inspect molen.entities.vehicle.volkswagen_polo_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [VW Polo MOVE (VI, Facelift) – f 18042025](https://commons.wikimedia.org/wiki/File:VW_Polo_MOVE_(VI,_Facelift)_%E2%80%93_f_18042025.jpg) — M 93, CC BY-SA 3.0 de (front three-quarter)
+- [VW Polo MOVE (VI, Facelift) – h 18042025](https://commons.wikimedia.org/wiki/File:VW_Polo_MOVE_(VI,_Facelift)_%E2%80%93_h_18042025.jpg) — M 93, CC BY-SA 3.0 de (rear three-quarter)
+- [2019 Volkswagen Polo SEL TSI, Side](https://commons.wikimedia.org/wiki/File:2019_Volkswagen_Polo_SEL_TSI_-_999cc_1.0_(115PS)_Petrol_-_Flash_Red_-_03-2024,_Side.jpg) — Harvey Bold, CC BY 4.0 (side profile, same AW body)
+- [2018 Volkswagen Polo SE TSi BlueMotion 1.0 Interior](https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_SE_TSi_BlueMotion_1.0_Interior.jpg) — Vauxford, CC BY-SA 4.0 (dashboard)

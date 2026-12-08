@@ -12,3 +12,13 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.hyundainews.com/releases/4182)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2025 Hyundai Tucson XRT (United States) front view.jpg](https://commons.wikimedia.org/wiki/File:2025_Hyundai_Tucson_XRT_(United_States)_front_view.jpg) — Charles, CC BY 2.0 (front three-quarter)
+- [File:2025 Hyundai Tucson XRT (United States) rear view.jpg](https://commons.wikimedia.org/wiki/File:2025_Hyundai_Tucson_XRT_(United_States)_rear_view.jpg) — Charles, CC BY 2.0 (rear three-quarter)
+- [File:Hyundai Tucson (NX4, SWB) Facelift IMG 2347.jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4,_SWB)_Facelift_IMG_2347.jpg) — Alexander-93, CC BY-SA 4.0 (rear three-quarter)
+- [File:Hyundai Tucson 1.6 T-GDI PHEV Trend (IV, Facelift) – h 15022025.jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_1.6_T-GDI_PHEV_Trend_(IV,_Facelift)_%E2%80%93_h_15022025.jpg) — © M 93, CC BY-SA 3.0 de (rear three-quarter)
+- [File:Hyundai Tucson (NX4) IMG 3675.jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4)_IMG_3675.jpg) — Alexander Migl, CC BY-SA 4.0 (side profile)
+- [File:Hyundai Tucson Inspiration NX4 PE Green Black Gray (2).jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_Inspiration_NX4_PE_Green_Black_Gray_(2).jpg) — Damian B Oh, CC BY 4.0 (dashboard)

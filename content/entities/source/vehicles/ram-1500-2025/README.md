@@ -12,3 +12,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.ramtrucks.com/content/dam/fca-brands/na/ramtrucks/en_us/towing/towing-capacity-guide/brochure/25MY_Ram_1500_Customer_PayTow_2.0.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2025 Ram 1500 front view](https://commons.wikimedia.org/wiki/File:2025_Ram_1500_front_view.jpg) — Deathpallie325, CC BY-SA 4.0 (front three-quarter, Laramie)
+- [2025 Ram 1500 rear view](https://commons.wikimedia.org/wiki/File:2025_Ram_1500_rear_view.jpg) — Deathpallie325, CC BY-SA 4.0 (rear three-quarter)
+- ['19 Ram 1500 Hemi Crew Cab](https://commons.wikimedia.org/wiki/File:%2719_Ram_1500_Hemi_Crew_Cab.jpg) — Bull-Doser, public domain (side profile, DT body)
+- [2022 Ram 1500 interior](https://commons.wikimedia.org/wiki/File:2022_Ram_1500_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

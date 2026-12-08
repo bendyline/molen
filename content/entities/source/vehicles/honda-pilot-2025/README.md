@@ -12,3 +12,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.hondainfocenter.com/2025/CR-V/Feature-Guide/Specifications/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 Honda Pilot EX-L in Modern Steel Metallic, Front Left, 04-07-2023](https://commons.wikimedia.org/wiki/File:2023_Honda_Pilot_EX-L_in_Modern_Steel_Metallic,_Front_Left,_04-07-2023.jpg) — Elise240SX, CC BY-SA 4.0 (front three-quarter, EX-L)
+- [2023 Honda Pilot EX-L in Modern Steel Metallic, Rear Left, 04-07-2023](https://commons.wikimedia.org/wiki/File:2023_Honda_Pilot_EX-L_in_Modern_Steel_Metallic,_Rear_Left,_04-07-2023.jpg) — Elise240SX, CC BY-SA 4.0 (rear three-quarter, EX-L)
+- [2023 Honda Pilot front view](https://commons.wikimedia.org/wiki/File:2023_Honda_Pilot_front_view.jpg) — deathpallie325, CC BY-SA 4.0 (front, TrailSport in Sonic Gray Pearl)
+- [Honda Pilot 3.5 Elite AWD 2024 (54210182186)](https://commons.wikimedia.org/wiki/File:Honda_Pilot_3.5_Elite_AWD_2024_(54210182186).jpg) — RL GNZLZ from Chile, CC BY-SA 2.0 (side profile)
+- [2023 Honda Pilot interior](https://commons.wikimedia.org/wiki/File:2023_Honda_Pilot_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

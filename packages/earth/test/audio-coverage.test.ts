@@ -1,6 +1,17 @@
 import { readFileSync } from 'node:fs';
-import { evalWhen, mergeSoundProfiles, type SignalContext } from '@bendyline/molen-client/audio';
-import { type SoundbankDoc, type SoundProfilesDoc, validate } from '@bendyline/molen-schema';
+import {
+  curve,
+  evalWhen,
+  mergeSoundProfiles,
+  resolveSignal,
+  type SignalContext,
+} from '@bendyline/molen-client/audio';
+import {
+  audioSignalBindings,
+  type SoundbankDoc,
+  type SoundProfilesDoc,
+  validate,
+} from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
 import { soundscapeEntryIssue } from '../src/client/soundscape-catalog';
 
@@ -17,6 +28,29 @@ const TYPE_FILES = [
   'transit.types.json',
   'watercraft.types.json',
 ];
+
+/** The signals of one entity with these components, heard from a listener at the origin. */
+function entityContext(id: string, components: Record<string, unknown>): SignalContext {
+  return {
+    listener: {
+      position: [0, 0, 0],
+      forward: [0, 0, -1],
+      up: [0, 1, 0],
+      speed: 0,
+      distance: 0,
+    },
+    signals: {},
+    source: {
+      tick: 0,
+      each: () => [],
+      get: (_: string, c: string) => components[c] as never,
+    },
+    entity: id,
+    motion: new Map(),
+    occupied: new Set(),
+    seconds: 0,
+  } as unknown as SignalContext;
+}
 
 /** The sounds a profile, the catalog or the Earth host may play, by where they are named. */
 function referencedSounds(): Map<string, string> {
@@ -78,26 +112,7 @@ describe('every vehicle has a voice', () => {
         `entities/types/${file}`,
       );
       for (const [id, type] of Object.entries(doc.types ?? doc)) {
-        const components = { ...type.components, renderable: { ref: id } };
-        const ctx = {
-          listener: {
-            position: [0, 0, 0],
-            forward: [0, 0, -1],
-            up: [0, 1, 0],
-            speed: 0,
-            distance: 0,
-          },
-          signals: {},
-          source: {
-            tick: 0,
-            each: () => [],
-            get: (_: string, c: string) => components[c] as never,
-          },
-          entity: id,
-          motion: new Map(),
-          occupied: new Set(),
-          seconds: 0,
-        } as unknown as SignalContext;
+        const ctx = entityContext(id, { ...type.components, renderable: { ref: id } });
         const rule = set.match.find((r) => evalWhen(r.when, ctx));
         // The explicit type lists come first; a type caught only by a generic fallback rule
         // means the generator has not seen it.
@@ -105,6 +120,35 @@ describe('every vehicle has a voice', () => {
       }
     }
     expect(unmatched).toEqual([]);
+  });
+
+  it('keeps every aircraft quiet when parked with its engine stopped', () => {
+    // Curves hold their end values, so a gain curve that starts above rpm 0 leaves an engine loop
+    // playing in a cold cockpit (the OH-6 thumped its rotor at a quarter, engine off).
+    const ctx = entityContext('parked', {
+      aircraftState: {
+        rpm: 0,
+        airspeed: 0,
+        grounded: true,
+        stalled: false,
+        engines: [{ rpm: 0, afterburner: 0 }],
+      },
+      aircraftInput: { power: 0 },
+    });
+    const heard: string[] = [];
+    for (const [id, profile] of Object.entries(profilesDoc.profiles)) {
+      if (!id.startsWith('aircraft.')) continue;
+      for (const layer of profile.layers ?? []) {
+        if (!evalWhen(layer.when, ctx)) continue;
+        let gain = layer.gain ?? 1;
+        for (const b of audioSignalBindings(layer.gainFrom)) {
+          const value = resolveSignal(b.signal, ctx);
+          gain *= curve(b.curve, typeof value === 'number' ? value : 0);
+        }
+        if (gain > 0) heard.push(`${id}/${layer.name} ${gain.toFixed(3)}`);
+      }
+    }
+    expect(heard).toEqual([]);
   });
 
   it('names only sounds the bank has', () => {

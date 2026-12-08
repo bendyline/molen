@@ -135,8 +135,9 @@ describe('landing gear', () => {
     expect(gentle.aloft).toBe(0);
     expect(gentle.lowest).toBeGreaterThan(firm.lowest);
     expect(gentle.end.state.crashed).toBe(false);
-    // Struts with little damping throw it back into the air.
-    const springy = touchdown({ ...nosewheel, gear: { damping: 0.08 } }, 3);
+    // Struts with little damping either way throw it back into the air (an oleo opens against
+    // three times what it closes against: this one, a little over a tenth of critical).
+    const springy = touchdown({ ...nosewheel, gear: { damping: 0.04 } }, 3);
     expect(springy.aloft).toBeGreaterThan(firm.aloft + 0.2);
     // Past the hard-landing speed the struts still take it: a hard landing, not a crash. The
     // engine runs on and nothing comes off.

@@ -13,3 +13,13 @@ Deterministic recipe-driven polygonal geometry via packages/entities/scripts/roa
 Generate: node packages/entities/scripts/generate-fleet.mjs --ids=mini-cooper-countryman-2012
 
 Import through molen asset import with --id molen.entities.vehicle.mini_cooper_countryman_2012 --project content/entities/project.json; verify with asset inspect --verify. The batch showroom and hash-bound render/validation evidence are in content/entities/MINI-ACURA.md and mini-acura-review.json.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [MINI R60 Countryman Cooper Cosmic Blue Metallic (1)](https://commons.wikimedia.org/wiki/File:MINI_R60_Countryman_Cooper_Cosmic_Blue_Metallic_(1).jpg) — Damian B Oh, CC BY-SA 4.0 (front three-quarter)
+- [BMW MINI COOPER CROSSOVER (R60) rear](https://commons.wikimedia.org/wiki/File:BMW_MINI_COOPER_CROSSOVER_(R60)_rear.JPG) — Tokumeigakarinoaoshima, CC0 (rear three-quarter)
+- [Moscow, Mini Countryman (R60) July 2026 01](https://commons.wikimedia.org/wiki/File:Moscow,_Mini_Countryman_(R60)_July_2026_01.jpg) — Retired electrician, CC0 (side profile)
+- [2011 Mini Countryman S -- 2011 DC](https://commons.wikimedia.org/wiki/File:2011_Mini_Countryman_S_--_2011_DC.jpg) — IFCAR, public domain (front three-quarter)
+- [Front Headlight - 2012 Mini Cooper Countryman (8025569678)](https://commons.wikimedia.org/wiki/File:Front_Headlight_-_2012_Mini_Cooper_Countryman_(8025569678).jpg) — Michael Sheehan, CC BY 2.0 (headlamp detail)
+- [Interior - 2012 Mini Cooper Countryman (8025569433)](https://commons.wikimedia.org/wiki/File:Interior_-_2012_Mini_Cooper_Countryman_(8025569433).jpg) — Michael Sheehan, CC BY 2.0 (dashboard)

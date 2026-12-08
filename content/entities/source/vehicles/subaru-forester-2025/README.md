@@ -12,3 +12,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.subaru.com/content/dam/subaru/downloads/pdf/brochures/2025/2025_Forester_Brochure_120424.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2025 Subaru Forester Hybrid Touring in Brilliant Bronze Metallic, front right.jpg](https://commons.wikimedia.org/wiki/File:2025_Subaru_Forester_Hybrid_Touring_in_Brilliant_Bronze_Metallic,_front_right.jpg) — Mr.choppers, CC BY-SA 4.0 (front three-quarter)
+- [File:2025 Subaru Forester Hybrid Touring in Brilliant Bronze Metallic, rear right.jpg](https://commons.wikimedia.org/wiki/File:2025_Subaru_Forester_Hybrid_Touring_in_Brilliant_Bronze_Metallic,_rear_right.jpg) — Mr.choppers, CC BY-SA 4.0 (rear three-quarter)
+- [File:2025 Subaru Forester Limited (United States) front view.jpg](https://commons.wikimedia.org/wiki/File:2025_Subaru_Forester_Limited_(United_States)_front_view.jpg) — Charles, CC BY 2.0 (front three-quarter, near profile)
+- [File:Subaru Forester (SL) e-BOXER DSC 8811.jpg](https://commons.wikimedia.org/wiki/File:Subaru_Forester_(SL)_e-BOXER_DSC_8811.jpg) — Alexander Migl, CC BY-SA 4.0 (front three-quarter)
+- [File:2025 Subaru Forester Sport (United States) interior.jpg](https://commons.wikimedia.org/wiki/File:2025_Subaru_Forester_Sport_(United_States)_interior.jpg) — Charles, CC BY 2.0 (dashboard)

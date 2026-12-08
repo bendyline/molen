@@ -15,3 +15,13 @@ Import: molen asset import source/vehicles/toyota-hiace-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.toyota_hiace_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [TOYOTA HIACE COMMUTER (H200) China](https://commons.wikimedia.org/wiki/File:TOYOTA_HIACE_COMMUTER_(H200)_China.jpg) — Dinkun Chen, CC BY-SA 4.0 (front three-quarter, earlier H200 face)
+- [TOYOTA HIACE COMMUTER (H200) China (2)](https://commons.wikimedia.org/wiki/File:TOYOTA_HIACE_COMMUTER_(H200)_China_(2).jpg) — Dinkun Chen, CC BY-SA 4.0 (rear three-quarter)
+- [TOYOTA HIACE COMMUTER (H200) China (3)](https://commons.wikimedia.org/wiki/File:TOYOTA_HIACE_COMMUTER_(H200)_China_(3).jpg) — Dinkun Chen, CC BY-SA 4.0 (front three-quarter and side)
+- [2017 Toyota HiAce (side), Batu City](https://commons.wikimedia.org/wiki/File:2017_Toyota_HiAce_(side),_Batu_City.jpg) — Alex Neman, CC BY-SA 4.0 (side profile)
+- [SouthAfricanMinibus](https://commons.wikimedia.org/wiki/File:SouthAfricanMinibus.jpg) — Martinvl, CC BY-SA 4.0 (rear three-quarter, Quantum Sesfikile)
+- [Toyota Hiace KDH202L 3.0 Commuter - interior view](https://commons.wikimedia.org/wiki/File:Toyota_Hiace_KDH202L_3.0_Commuter_-_interior_view.jpg) — Ethan Llamas, CC BY-SA 4.0 (dashboard)

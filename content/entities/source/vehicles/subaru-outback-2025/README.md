@@ -12,3 +12,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.subaru.com/content/dam/subaru/downloads/pdf/brochures/2025/2025_Forester_Brochure_120424.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 Subaru Outback Premium, front right, 09-09-2023](https://commons.wikimedia.org/wiki/File:2023_Subaru_Outback_Premium,_front_right,_09-09-2023.jpg) — MercurySable99, CC BY-SA 4.0 (front three-quarter)
+- [2023 Subaru Outback Premium, rear right, 09-09-2023](https://commons.wikimedia.org/wiki/File:2023_Subaru_Outback_Premium,_rear_right,_09-09-2023.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [SUBARU LEGACY OUTBACK, SUBARU OUTBACK (BT) China (3)](https://commons.wikimedia.org/wiki/File:SUBARU_LEGACY_OUTBACK,SUBARU_OUTBACK_(BT)_China_(3).jpg) — Dinkun Chen, CC BY-SA 4.0 (front three-quarter, same body)
+- [23 Subaru Outback Base](https://commons.wikimedia.org/wiki/File:23_Subaru_Outback_Base.jpg) — HJUdall, CC0 (shallow side three-quarter)
+- [2023 Subaru Outback Limited cockpit view](https://commons.wikimedia.org/wiki/File:2023_Subaru_Outback_Limited_cockpit_view.jpg) — Colin Venable, CC0 (dashboard)

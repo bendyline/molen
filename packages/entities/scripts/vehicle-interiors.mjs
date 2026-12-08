@@ -277,10 +277,15 @@ export function panelTools(d, palette = {}) {
  * triangles above the belt inside the cabin (between `zFront` and `zRear`, within `halfWidth`),
  * faces them inward and sets them 8 mm in: a headliner and pillar trim only seen from inside.
  */
-export function addCabinLiner(root, { paints, color, zFront, zRear, beltAt, halfWidth }) {
+export function addCabinLiner(
+  root,
+  { paints, meshes = [], color, zFront, zRear, beltAt, halfWidth },
+) {
   root.updateMatrixWorld(true);
   const inverse = root.matrixWorld.clone().invert();
   const targets = new Set(paints.map((m) => m.name));
+  // `meshes` names further meshes to line whatever their material (a black roof's shell).
+  const named = new Set(meshes);
   const middle = (zFront + zRear) / 2;
   const positions = [];
   const a = new T.Vector3(),
@@ -289,7 +294,12 @@ export function addCabinLiner(root, { paints, color, zFront, zRear, beltAt, half
     n = new T.Vector3(),
     e = new T.Vector3();
   root.traverse((mesh) => {
-    if (!mesh.isMesh || Array.isArray(mesh.material) || !targets.has(mesh.material.name)) return;
+    if (
+      !mesh.isMesh ||
+      Array.isArray(mesh.material) ||
+      !(targets.has(mesh.material.name) || named.has(mesh.name))
+    )
+      return;
     const matrix = inverse.clone().multiply(mesh.matrixWorld);
     const p = mesh.geometry.getAttribute('position'),
       index = mesh.geometry.index,
@@ -400,6 +410,28 @@ function roundedPod(width, height, depth) {
   return geometry.translate(0, 0, -depth / 2);
 }
 
+/**
+ * A flat stadium (an oval with straight sides) `w` × `h`, `depth` thick and centred on its face
+ * plane, with a band `t` wide round an open middle; `t` of half the height or more is solid.
+ */
+function stadiumRing(w, h, t, depth) {
+  const outline = (width, height, path) => {
+    const r = height / 2,
+      s = width / 2 - r;
+    path.moveTo(-s, -r);
+    path.lineTo(s, -r);
+    path.absarc(s, 0, r, -Math.PI / 2, Math.PI / 2, false);
+    path.lineTo(-s, r);
+    path.absarc(-s, 0, r, Math.PI / 2, (3 * Math.PI) / 2, false);
+    return path;
+  };
+  const shape = outline(w, h, new T.Shape());
+  if (t < h / 2) shape.holes.push(outline(w - 2 * t, h - 2 * t, new T.Path()));
+  const geometry = new T.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 5 });
+  geometry.deleteAttribute('uv');
+  return geometry.translate(0, 0, -depth / 2);
+}
+
 let blackSwitch;
 /** Switch caps, pads and adjuster tabs: blacker than the fascia they sit in. */
 const cabinBlack = () => (blackSwitch ??= material('cabin-switch-black', '#15181a', 0.04, 0.6));
@@ -428,7 +460,7 @@ function ventStyleFor(p, layout) {
     if (
       inSet(
         layout,
-        'ioniq kia-bridge hyundai-bridge byd byd-wave casper bendy-ev leaf i3 prius nissan-tablet mazda staria',
+        'ioniq kia-bridge hyundai-bridge byd byd-wave casper bendy-ev bendy-family leaf i3 prius nissan-tablet mazda staria',
       )
     )
       return 'slim';
@@ -518,6 +550,10 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   // the wheel, pedals and shifter keep their black hardware.
   const dark = p.dash ? material('cabin-dash', p.dash, 0.03, 0.82) : a.dark;
   const P = { dark, trim, metal, ink, black: cabinBlack() };
+  // `ventTrim` colours every vent's surround: a hex, or "metal" for bright rings (a Duster's
+  // copper Y surrounds, a Hummer EV's bronze bezels, a Jimny's chrome rings).
+  if (p.ventTrim)
+    P.bezel = p.ventTrim === 'metal' ? metal : material('cabin-vent-trim', p.ventTrim, 0.45, 0.4);
   // A profile's `stack` colors the center stack apart from the accent band (light band, black stack).
   // `stack` or `band` set to "body" take the paint colour (the SSR console, a Fiat 500 dash band).
   const bodyPanel = () => material('cabin-body-panel', s.color ?? p.trim, 0.3, 0.4);
@@ -531,6 +567,22 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   const bandTrim =
     p.band === 'body' ? bodyPanel() : p.band ? material('cabin-band', p.band, 0.08, 0.72) : trim;
   const hardware = { ...P, dark: a.dark };
+  // `console` colours the tunnel's sides between the seats and `consoleTop` its top, front tray
+  // and the selector's gate plate: a hex, "body" for the paint or "metal" for brushed alloy (an
+  // SSR's body-colour console under a grey top, a Ford GT's aluminium tunnel).
+  const consoleFinish = (value, fallback, name) =>
+    value === 'body'
+      ? bodyPanel()
+      : value === 'metal'
+        ? metal
+        : value
+          ? material(name, value, 0.08, 0.72)
+          : fallback;
+  const consoleSide = consoleFinish(p.console, dark, 'cabin-console'),
+    consoleTop =
+      p.consoleTop && p.consoleTop === p.console
+        ? consoleSide
+        : consoleFinish(p.consoleTop, trim, 'cabin-console-top');
   const ventStyle = ventStyleFor(p, layout);
   const vent = (vx, vy, vz, shape = 'rect', width = 0.13) => {
     const style = ventStyle(shape);
@@ -615,7 +667,16 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       (centerOnly ||
         floating ||
         (wide && layout !== 'wrangler') ||
-        inSet(layout, 'tt prius peugeot kei-high staria leaf volt corvette coach-digital supra')));
+        inSet(
+          layout,
+          'tt prius peugeot kei-high staria leaf volt corvette coach-digital supra bendy-family',
+        )));
+  // The Bendy house family dash: a level fascia crossed by one slim vent band, a free-standing
+  // landscape tablet over the centre, a small rounded cluster pod whose screen keeps a live
+  // speedometer needle, and a stub selector on a short console. No maker's signature.
+  const family = layout === 'bendy-family';
+  const centerVents = p.centerVents ?? (family ? 'rail' : undefined),
+    railWidth = p.railWidth ?? (family ? W * 0.62 : undefined);
   const cy = high ? eye[1] - 0.205 : Math.max(y + 0.055, eye[1] - 0.235);
   // A stepped shell gives the fascia depth; the rear edge stays below the driver's sightline.
   d.box(
@@ -776,18 +837,23 @@ export function addRoadDashboard(root, s, frame, makeKit) {
               : y - 0.07;
       // A profile's `centerVents: 'rail'` draws one slim vent rail across the stack instead;
       // 'flank' sets them beside the screen (drawn with it below); 'none' leaves the stack bare.
-      const besideScreen = p.centerVents === 'flank' || p.centerVents === 'none';
+      const besideScreen = centerVents === 'flank' || centerVents === 'none';
       // A rail wider than half a metre runs across the fascia (a Palisade's), not just the stack,
       // so it no longer sets the stack plate's width.
-      const fasciaRail = p.railWidth > 0.5;
+      const fasciaRail = railWidth > 0.5;
       if (!besideScreen)
         stackVents = {
           y: vy,
-          half: p.railWidth && !fasciaRail ? p.railWidth / 2 + 0.012 : 0.19,
+          half: railWidth && !fasciaRail ? railWidth / 2 + 0.012 : 0.19,
           height: 0.06,
         };
-      if (p.centerVents === 'rail') vent(0, vy, z - 0.025, 'slot', p.railWidth ?? 0.34);
-      else if (besideScreen) {
+      if (centerVents === 'rail') vent(0, vy, z - 0.025, 'slot', railWidth ?? 0.34);
+      else if (centerVents === 'pod') {
+        // 'pod': two short vents side by side in one oval bright frame (a Mini EV's).
+        d.add(stadiumRing(0.29, 0.095, 0.011, 0.016), metal, [0, vy, z - 0.02]);
+        d.add(stadiumRing(0.27, 0.075, 0.0375, 0.004), P.black, [0, vy, z - 0.014]);
+        for (const x of [-0.064, 0.064]) vent(x, vy, z - 0.028, 'slot', 0.1);
+      } else if (besideScreen) {
         // Nothing on the stack itself.
       } else
         for (const x of [-0.135, 0.135])
@@ -819,6 +885,8 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   };
   // Kei boxes, the Staria and the Prius stand a thin driver screen on the dash top, no hood.
   const thinCluster = inSet(layout, 'kei-high staria prius');
+  // The digital driver display's width once drawn (a curved panel's glass spans it).
+  let clusterWidth = 0.27;
   if (high) {
     // Raised kei/MPV and head-up clusters still need a physical pedestal above the cowl.
     const baseY = y + 0.045;
@@ -927,7 +995,10 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       const half = Math.max(0.105, 0.053 * 2.35) / 2;
       for (const side of [-1, 1])
         d.box([0.112, 0.12, 0.09], [dx + side * half, cy + 0.018, z + 0.045], dark);
-    } else if (!floating && !thinCluster && layout !== 'lucid')
+    } else if (family)
+      // A small rounded pod on the dash top, its screen set in its face.
+      d.add(roundedPod(0.29, 0.135, 0.085), dark, [dx, cy + 0.008, z + 0.036]);
+    else if (!floating && !thinCluster && layout !== 'lucid')
       d.box(
         [layout === 'porsche' ? 0.37 : 0.3, 0.11, 0.09],
         [dx, cy + 0.022, z + 0.045],
@@ -947,11 +1018,13 @@ export function addRoadDashboard(root, s, frame, makeKit) {
                 ? 0.22
                 : 0.27;
       const dh = high ? 0.078 : 0.115;
+      clusterWidth = dw;
       // A profile that states a digital cluster replaces an analog speedometer the model's
       // bindings still drive: its screen draws a virtual dial with a live needle.
-      const dial = p.cluster === 'digital';
-      // A joined panel brings the driver display forward to the centre screen's face.
-      const dz = p.panel === 'joined' ? z - 0.023 : z - 0.006;
+      const dial = p.cluster === 'digital' || family;
+      // A joined panel brings the driver display forward to the centre screen's face; a curved
+      // one sets it into the continuous glass (drawn with the centre screen), bezel and all.
+      const dz = p.panel === 'joined' ? z - 0.023 : p.panel === 'curved' ? z - 0.0235 : z - 0.006;
       a.display(
         dx,
         cy,
@@ -959,7 +1032,13 @@ export function addRoadDashboard(root, s, frame, makeKit) {
         dw,
         dh,
         dial ? 'driver-dial' : 'driver',
-        layout === 'ioniq' ? ink : p.screenBezel === 'black' ? P.black : dark,
+        p.panel === 'curved'
+          ? a.screen
+          : layout === 'ioniq'
+            ? ink
+            : p.screenBezel === 'black'
+              ? P.black
+              : dark,
       );
       if (dial) needle(dx + dw * 0.26, cy - dh * 0.02, dz - 0.0105, dh * 0.36);
       if (layout === 'leaf') a.display(dx, cy + 0.065, z + 0.07, 0.2, 0.04, 'driver');
@@ -1066,10 +1145,17 @@ export function addRoadDashboard(root, s, frame, makeKit) {
     sw = 0.22;
     sh = 0.125;
   }
+  if (family) {
+    // A 12-inch landscape tablet standing clear of the dash top on its neck.
+    sw = 0.29;
+    sh = 0.16;
+    sy = Math.min(eye[1] - 0.13, y + 0.142);
+  }
   if (layout === 'coach-digital') sw = 0.34;
   // A profile's `screen` (embedded|floating) overrides where the layout puts its center screen.
   const embedded =
     p.panel !== 'joined' &&
+    p.panel !== 'curved' &&
     (p.screen === 'embedded' ||
       (p.screen !== 'floating' && (radio || inSet(layout, embeddedLayouts))));
   if (embedded || strada) sy = y + 0.015;
@@ -1082,6 +1168,7 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   // (a 2025 Explorer's tablet on the dash top).
   const linked =
     p.panel === 'joined' ||
+    p.panel === 'curved' ||
     (p.panel !== 'separate' &&
       inSet(layout, 'mustang gm-linked gm-wide ford-wide hyundai-bridge kia-bridge ioniq'));
   if (linked) sy = cy;
@@ -1106,6 +1193,8 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   const flankStyle = ventStyle('vertical'),
     flankWidth = inSet(flankStyle, 'round turbine eyeball') ? 0.105 : 0.075;
   if (flank) stackVents = { y: sy, half: sw / 2 + flankWidth + 0.025, height: sh };
+  // The stack plate's top edge, when there is one (a dash-top clock stands clear of it).
+  let stackTop;
   // Screens, switches and vents belong to one molded center stack, not isolated boxes.
   if (
     !centerOnly &&
@@ -1121,6 +1210,7 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       stackVents ? stackVents.y + stackVents.height / 2 + 0.012 : -Infinity,
     );
     const bottom = y - 0.235;
+    stackTop = top;
     const plateWidth =
       p.stackWidth ?? Math.max(0.285, sw + 0.035, stackVents ? 2 * stackVents.half + 0.02 : 0);
     // `stackFrame` outlines the stack's upper section in a thin bright frame (a Saab 9-3's).
@@ -1185,7 +1275,43 @@ export function addRoadDashboard(root, s, frame, makeKit) {
     a.display(0, y - 0.09, z - 0.035, 0.235, 0.105, 'climate');
   } else {
     if (layout === 'volt') d.box([0.31, 0.33, 0.05], [0, y - 0.03, z + 0.01], ink);
-    if (linked) {
+    const curved = linked && p.panel === 'curved';
+    if (curved) {
+      // `panel: 'curved'`: one continuous glass across the driver display and the centre screen
+      // in a thin black frame, its centre half turned toward the driver about the seam between
+      // the two (a Sportage NQ5's, a facelifted Tucson's).
+      const side = Math.sign(dx) || 1,
+        seam = (side * (sw / 2 + Math.abs(dx) - clusterWidth / 2)) / 2,
+        far = side * (Math.abs(dx) + Math.max(0.15, clusterWidth / 2 + 0.012)),
+        near = -side * (sw / 2 + 0.018),
+        gh = Math.max(sh, 0.115) + 0.014,
+        pivotZ = z - 0.012;
+      const turn = new T.Group();
+      turn.position.set(seam, cy, pivotZ);
+      turn.rotation.y = (-side * 14 * Math.PI) / 180;
+      d.root.add(turn);
+      const centreKit = {
+        ...d,
+        add: (geometry, m, at) => d.add(geometry, m, at, turn),
+        box: (size, at, m) => d.box(size, at, m, turn),
+        rod: (p0, p1, r, m) => d.rod(p0, p1, r, m, turn),
+        ring: (r, t, at, m, axis) => d.ring(r, t, at, m, axis, turn),
+      };
+      // A half: its frame from the seam out to a 6 mm lip past the glass's outer end. Each half
+      // runs 5 mm past the seam so the bend reads as one sheet.
+      const half = (kit, from, to, at, zo) => {
+        const end = to + Math.sign(to - from) * 0.006;
+        kit.box(
+          [Math.abs(end - from), gh + 0.012, 0.026],
+          [(from + end) / 2, at, z - 0.01 - zo],
+          P.black,
+        );
+        kit.box([Math.abs(to - from), gh, 0.006], [(from + to) / 2, at, z - 0.026 - zo], a.screen);
+      };
+      half(d, seam - side * 0.005, far, cy, 0);
+      half(centreKit, side * 0.005, near - seam, 0, pivotZ);
+      panelTools(centreKit, frame).display(-seam, 0, z - 0.0235 - pivotZ, sw, sh, 'map', a.screen);
+    } else if (linked) {
       const left = Math.min(
         -sw / 2 - 0.018,
         dx - 0.15,
@@ -1207,15 +1333,16 @@ export function addRoadDashboard(root, s, frame, makeKit) {
               : dark,
       );
     }
-    a.display(
-      0,
-      sy,
-      z - 0.023,
-      sw,
-      sh,
-      radio && !touch ? 'radio' : 'map',
-      layout === 'ioniq' ? ink : p.screenBezel === 'black' ? P.black : dark,
-    );
+    if (!curved)
+      a.display(
+        0,
+        sy,
+        z - 0.023,
+        sw,
+        sh,
+        radio && !touch ? 'radio' : 'map',
+        layout === 'ioniq' ? ink : p.screenBezel === 'black' ? P.black : dark,
+      );
     if (inSet(layout, 'lucid genesis coach-mixed'))
       a.display(0, y - 0.16, z - 0.09, 0.19, layout === 'lucid' ? 0.15 : 0.07, 'climate');
     if (layout === 'triple-screen') a.display(-W * 0.235, sy, z - 0.02, 0.3, 0.135, 'media');
@@ -1267,6 +1394,19 @@ export function addRoadDashboard(root, s, frame, makeKit) {
     d.box([0.075, clockY - y + 0.03, 0.05], [0, (clockY + y) / 2 + 0.01, z + 0.035], stackTrim);
     a.gauge(0, clockY, z + 0.005, 0.025, ink);
   }
+  if (p.dashClock) {
+    // `dashClock`: a round stopwatch pod standing on the dash top's centre, faced at the driver
+    // (a 911's Sport Chrono clock), clear of a stack plate rising above the dash top.
+    const clockY = Math.min(Math.max(y + 0.09, (stackTop ?? y) + 0.036), eye[1] - 0.1),
+      clockZ = z + (frame.shallowDash ? 0.02 : 0.05);
+    d.add(new T.CylinderGeometry(0.043, 0.047, 0.06, 18).rotateX(Math.PI / 2), dark, [
+      0,
+      clockY,
+      clockZ,
+    ]);
+    d.box([0.07, clockY - y - 0.02, 0.05], [0, (clockY + y + 0.02) / 2, clockZ], dark);
+    a.gauge(0, clockY, clockZ - 0.024, 0.034, dark, false);
+  }
   if (inSet(layout, 'bronco defender jimny fj hummer-ev rugged-radio')) {
     // The passenger's grab handle across the fascia; `grabHandle: false` where the photographed
     // trim has a flat panel there instead (a Bronco's, a Hummer EV's).
@@ -1304,8 +1444,8 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       metal,
     );
   if (!open) {
-    d.box([0.235, 0.15, 0.55], [0, tunnelY, eye[2]], dark);
-    d.box([0.22, 0.017, 0.48], [0, tunnelY + 0.08, eye[2] + 0.01], trim);
+    d.box([0.235, 0.15, 0.55], [0, tunnelY, eye[2]], consoleSide);
+    d.box([0.22, 0.017, 0.48], [0, tunnelY + 0.08, eye[2] + 0.01], consoleTop);
     for (const cupZ of [eye[2] - 0.05, eye[2] + 0.085]) {
       d.add(new T.CircleGeometry(0.036, 16).rotateX(-Math.PI / 2), dark, [0, tunnelY + 0.09, cupZ]);
       d.add(new T.TorusGeometry(0.037, 0.003, 4, 16).rotateX(Math.PI / 2), metal, [
@@ -1314,7 +1454,7 @@ export function addRoadDashboard(root, s, frame, makeKit) {
         cupZ,
       ]);
     }
-    d.box([0.2, 0.05, 0.18], [0, tunnelY + 0.075, eye[2] - 0.23], trim);
+    d.box([0.2, 0.05, 0.18], [0, tunnelY + 0.075, eye[2] - 0.23], consoleTop);
   }
   const gz = p.selector === 'dash' ? z - 0.09 : eye[2] + 0.22;
   const gy = p.selector === 'dash' ? y - 0.2 : tunnelY + 0.12;
@@ -1328,13 +1468,18 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       ? 'tee'
       : inSet(layout, 'miata brz z34 gt jimny wrangler solstice')
         ? 'ball'
-        : inSet(layout, 'prius leaf volt')
+        : inSet(layout, 'prius leaf volt bendy-family')
           ? 'joystick'
           : 'sculpted';
-    shifterGeometry(d, hardware, [0, gy - 0.04, gz], {
-      style: p.shifter ?? shifter,
-      boot: p.selector !== 'dash',
-    });
+    shifterGeometry(
+      d,
+      p.consoleTop ? { ...hardware, trim: consoleTop } : hardware,
+      [0, gy - 0.04, gz],
+      {
+        style: p.shifter ?? shifter,
+        boot: p.selector !== 'dash',
+      },
+    );
   } else if (p.selector === 'buttons') {
     // A vertical P / R / N / D column on the lower stack face, Park in bright trim.
     const driverSide = p.selectorSide === 'driver';
@@ -1403,7 +1548,12 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   // dash as real columns do. The steering binding turns it about its own (raked) axis.
   const wheelStyle = wheelStyleFor(p, layout);
   wheelRoot.rotation.x = layout.startsWith('coach') ? 0.55 : 0.3;
-  steeringWheelGeometry(wheel, hardware, {
+  // `wheelColor` colours the rim, spokes and hub; switch pads stay black (a Leaf's light grey
+  // wheel, a Mini EV's taupe one).
+  const wheelPalette = p.wheelColor
+    ? { ...hardware, dark: material('cabin-wheel', p.wheelColor, 0.04, 0.6) }
+    : hardware;
+  steeringWheelGeometry(wheel, wheelPalette, {
     style: wheelStyle,
     radius: wheelStyle === 'bus' ? Math.max(radius, 0.2) : radius,
     accent: layout === 'alfa' ? (frame.red ?? wheel.red) : undefined,

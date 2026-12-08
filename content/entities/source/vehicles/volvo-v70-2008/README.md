@@ -9,3 +9,11 @@ Rounded authoring envelope: 4.823 × 1.861 × 1.547 m, excluding mirrors and rea
 [Reference context](https://www.media.volvocars.com/uk/en-gb/media/pressreleases/15088) — manufacturer material, including archived brochures where necessary. Sources establish generation/design context; not every authored dimension or trim detail is independently measured. No downloaded geometry or bitmap textures. Dashboard graphics and handling are simplified for play. 
 
 Generate: node packages/entities/scripts/generate-fleet.mjs --ids=volvo-v70-2008. Import the resulting GLB using the source manifest ID. Capture: node packages/entities/scripts/capture-fleet.mjs --ids=volvo-v70-2008. The shared generator is packages/entities/scripts/road-vehicle-geometry.mjs. Bulk renders stay in ignored shots/; see content/entities/VARIETY-VEHICLE-REVIEW.md for batch evidence.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2008 Volvo V70 front](https://commons.wikimedia.org/wiki/File:2008_Volvo_V70_front.jpg) — IFCAR, Public domain (front three-quarter)
+- [2008 Volvo V70 rear](https://commons.wikimedia.org/wiki/File:2008_Volvo_V70_rear.jpg) — IFCAR, Public domain (rear three-quarter)
+- [Groningen Kraneweg 9](https://commons.wikimedia.org/wiki/File:Groningen_Kraneweg_9.JPG) — CWKramer, CC BY-SA 3.0 nl (side profile)
+- [Volvo V70 T4 SE interior](https://commons.wikimedia.org/wiki/File:Volvo_V70_T4_SE_interior.jpg) — TTTNIS, Public domain (dashboard)

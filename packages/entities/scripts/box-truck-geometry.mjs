@@ -66,6 +66,8 @@ export function boxTruckModel(s) {
       cladding: true,
       spokes: 8,
       lite: true,
+      // Fleet white or a solid fleet color under clear, unless the recipe names a finish.
+      paint: 'solid',
       ...s.form,
     },
   });

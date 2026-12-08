@@ -13,3 +13,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://news.chevrolet.com/newsroom.detail.html/Pages/news/us/en/2024/jan/0123-equinox.html)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2024 Chevrolet Trax LS, front right, 05-26-2024](https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Trax_LS,_front_right,_05-26-2024.jpg) — MercurySable99, CC BY-SA 4.0 (front three-quarter)
+- [2024 Chevrolet Trax LS, rear right, 05-26-2024](https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Trax_LS,_rear_right,_05-26-2024.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [Chevrolet Trax LT (2023) (53488000235)](https://commons.wikimedia.org/wiki/File:Chevrolet_Trax_LT_(2023)_(53488000235).jpg) — Charles from Port Chester, New York, CC BY 2.0 (side, LT)
+- [2024 Chevrolet Trax ACTIV, rear left, 07-12-2023](https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Trax_ACTIV,_rear_left,_07-12-2023.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)

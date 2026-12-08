@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/dacia-duster-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.dacia_duster_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Dacia Duster 2025 Front 1 (cropped)](https://commons.wikimedia.org/wiki/File:Dacia_Duster_2025_Front_1_(cropped).jpg) — Mihnea Lazăr, CC BY-SA 4.0 (front three-quarter)
+- [Dacia Duster 2025 Rear 1 (cropped)](https://commons.wikimedia.org/wiki/File:Dacia_Duster_2025_Rear_1_(cropped).jpg) — Mihnea Lazăr, CC BY-SA 4.0 (rear three-quarter)
+- [Dacia Duster III IMG 8961](https://commons.wikimedia.org/wiki/File:Dacia_Duster_III_IMG_8961.jpg) — Alexander-93, CC BY-SA 4.0 (front three-quarter)
+- [Dacia Duster 162443](https://commons.wikimedia.org/wiki/File:Dacia_Duster_162443.jpg) — Trop86, CC0 (shallow-angle side, proportion fit)
+- [Dacia Duster III (P1310) 02](https://commons.wikimedia.org/wiki/File:Dacia_Duster_III_(P1310)_02.png) — La Revue Automobile (YouTube), CC BY 3.0 (dashboard)

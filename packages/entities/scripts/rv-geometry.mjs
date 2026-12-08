@@ -2,7 +2,7 @@
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import * as T from 'three';
 import { articulateMotorhome } from './road-articulation.mjs';
-import { roadVehicleModel } from './road-vehicle-geometry.mjs';
+import { PAINT_FINISHES, roadVehicleModel } from './road-vehicle-geometry.mjs';
 import { detailKit } from './vehicle-detail.mjs';
 
 export function recreationalVehicleModel(s) {
@@ -84,6 +84,8 @@ export function recreationalVehicleModel(s) {
       cargoVan: B,
       cladding: !A,
       spokes: A ? 8 : 6,
+      // Gelcoat or full-body paint under clear: a solid gloss, unless the recipe names one.
+      paint: 'solid',
       ...s.form,
     },
   });
@@ -121,7 +123,14 @@ export function recreationalVehicleModel(s) {
       flatShading: true,
       side: T.DoubleSide,
     });
-  const paint = material('vehicle-paint-and-trim', s.color, 0.28, 0.4);
+  // The coach is painted like the cab (road-vehicle-geometry.mjs PAINT_FINISHES).
+  const paint = new T.MeshPhysicalMaterial({
+    name: 'vehicle-paint-and-trim',
+    color: s.color,
+    ...PAINT_FINISHES[s.form?.paint ?? 'solid'],
+    flatShading: true,
+    side: T.DoubleSide,
+  });
   const dark = material('coach-trim', '#252c30', 0.1, 0.72),
     alloy = material('coach-alloy', '#a7b0b3', 0.7, 0.3);
   const stripe = material('coach-graphics', s.stripe, 0.22, 0.42),

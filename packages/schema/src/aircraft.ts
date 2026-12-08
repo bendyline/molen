@@ -483,7 +483,10 @@ export interface AircraftGearSpec extends JsonObject {
   frequency?: number;
   /** Damping ratio of the struts; default 0.65 (0.55 on skids). */
   damping?: number;
-  /** Strut travel from rest to its stop, m; default 0.6 of the static deflection. */
+  /**
+   * Strut travel from rest to its stop, m; default 0.6 of the static deflection, plus a quarter of
+   * the main wheel radius for the tire's give (skids have none).
+   */
   travel?: number;
   /** Main wheel radius, m; default from the length. */
   wheelRadius?: number;

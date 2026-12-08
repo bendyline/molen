@@ -13,3 +13,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://content.fordpro.com/content/dam/fordpro/us/en-us/pdf/fleet-vehicles/fleet-solutions/2025_FordPro_Solutions_Guide.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2024 Ford Ranger V6 Limited (Argentina), front side.jpg](https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_V6_Limited_(Argentina),_front_side.jpg) — Just a Man, CC BY 4.0 (front three-quarter)
+- [2024 Ford Ranger V6 Limited (Argentina), rear side.jpg](https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_V6_Limited_(Argentina),_rear_side.jpg) — Just a Man, CC BY 4.0 (rear three-quarter)
+- [2024 Ford Ranger V6 Limited (Argentina), side.jpg](https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_V6_Limited_(Argentina),_side.jpg) — Just a Man, CC BY 4.0 (side profile)
+- [2024 Ford Ranger interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_interior.jpg) — Deathpallie325, CC BY 4.0 (dashboard)

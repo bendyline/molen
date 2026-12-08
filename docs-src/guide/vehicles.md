@@ -210,10 +210,13 @@ own static deflection, where the wheel hangs clear. It is there in the air too (
 and through a landing. `wheelRoad` and `wheelRoadRate` are the road under each wheel against
 the plane and how fast it is rising there; both are absent on a level road.
 
-A strut closes to one and a half times `wheels.travel` and no further. From there the road
+A strut closes to one and a half times `wheels.travel` and no further, and past that its tire
+squashes by 9% of the wheel's radius more: about 3 cm on a car, 4 on a truck. From there the road
 carries that corner of the car directly, as it would a car with no springs, so the foot of a
-ramp met far too fast still lifts the car up the ramp. A strut that was closed solid has spent
-its travel: it opens again slowly, against several times its usual damping, instead of
+ramp met far too fast still lifts the car up the ramp. A 15 cm curb met square at 36 km/h
+closes the front struts solid and the tires take the rest: the car stays on its wheels, where
+without the tires' give it left the road for most of a second. A strut that was closed solid
+has spent its travel: it opens again slowly, against several times its usual damping, instead of
 throwing the car off the road it has just been carried up (`wheelSpent`, present only while
 one is opening). The edge that closed it pushes back as well as up, so the blow costs the car
 forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14.

@@ -13,3 +13,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://content.fordpro.com/content/dam/fordpro/us/en-us/pdf/fleet-vehicles/fleet-solutions/2025_FordPro_Solutions_Guide.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 Ford Escape front view (cropped)](https://commons.wikimedia.org/wiki/File:2023_Ford_Escape_front_view_(cropped).jpg) — deathpallie325, CC BY-SA 4.0 (front three-quarter, ST-Line in Vapor Blue)
+- [2023 Ford Escape rear view (cropped)](https://commons.wikimedia.org/wiki/File:2023_Ford_Escape_rear_view_(cropped).jpg) — deathpallie325, CC BY-SA 4.0 (rear three-quarter)
+- [Ford Escape ST-Line PHEV (2023) (53488853122)](https://commons.wikimedia.org/wiki/File:Ford_Escape_ST-Line_PHEV_(2023)_(53488853122).jpg) — Charles from Port Chester, New York, CC BY 2.0 (high rear three-quarter)
+- [2020-2022 Ford Escape OVI](https://commons.wikimedia.org/wiki/File:2020-2022_Ford_Escape_OVI.png) — Bull-Doser, public domain (side profile, same body before the facelift)
+- [2024 Ford Escape Plug-in Hybrid interior](https://commons.wikimedia.org/wiki/File:2024_Ford_Escape_Plug-in_Hybrid_interior.jpg) — Deathpallie325, CC BY-SA 4.0 (dashboard)

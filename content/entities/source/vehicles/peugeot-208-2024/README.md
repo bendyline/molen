@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/peugeot-208-2024/models/source.glb --
 Verify: molen asset inspect molen.entities.vehicle.peugeot_208_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Peugeot 208 Hybrid 145 e-DSC6 GT (II, Facelift) – f 25012026](https://commons.wikimedia.org/wiki/File:Peugeot_208_Hybrid_145_e-DSC6_GT_(II,_Facelift)_%E2%80%93_f_25012026.jpg) — M 93, CC BY-SA 3.0 de (front three-quarter)
+- [Peugeot 208 Hybrid 145 e-DSC6 GT (II, Facelift) – h 25012026](https://commons.wikimedia.org/wiki/File:Peugeot_208_Hybrid_145_e-DSC6_GT_(II,_Facelift)_%E2%80%93_h_25012026.jpg) — M 93, CC BY-SA 3.0 de (rear three-quarter)
+- [2020 Peugeot 208 B - 20-06-03 - 05](https://commons.wikimedia.org/wiki/File:2020_Peugeot_208_B_-_20-06-03_-_05.jpg) — BarnCas, CC BY-SA 4.0 (side profile, same body)
+- [Peugeot 208 GT (5BA-P21HN05) interior](https://commons.wikimedia.org/wiki/File:Peugeot_208_GT_(5BA-P21HN05)_interior.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)

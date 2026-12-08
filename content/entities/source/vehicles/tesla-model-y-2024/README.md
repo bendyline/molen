@@ -12,3 +12,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.tesla.com/ownersmanual/model3/en_lt/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2022 Tesla Model Y Long Range AWD Front](https://commons.wikimedia.org/wiki/File:2022_Tesla_Model_Y_Long_Range_AWD_Front.jpg) — Vauxford, CC BY-SA 4.0 (front three-quarter)
+- [2022 Tesla Model Y Long Range AWD Rear](https://commons.wikimedia.org/wiki/File:2022_Tesla_Model_Y_Long_Range_AWD_Rear.jpg) — Vauxford, CC BY-SA 4.0 (rear three-quarter)
+- [Moscow, Tesla white, Sept 2025 01](https://commons.wikimedia.org/wiki/File:Moscow,_Tesla_white,_Sept_2025_01.jpg) — Retired electrician, CC0 (side profile, Pearl White with aero covers)
+- [Tesla Model 3 DCA 08 2018 0269](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_DCA_08_2018_0269.jpg) — Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0 (dashboard shared with the 2020–24 Model Y)

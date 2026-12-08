@@ -47,8 +47,46 @@ const TAPER_MAX = 36;
 export const WATER_BEACH_CLASSES: ReadonlySet<string> = new Set(['beach', 'sand']);
 /** How far into the water a dry beach's face runs, per metre it stands above the water. */
 const BEACH_RUN = 7;
-/** Surf by shore: a sea beach breaks hardest, a lake's quay laps. */
-const SURF = { seaBeach: 1, sea: 0.5, beach: 0.4, shore: 0.22 } as const;
+/**
+ * Surf by shore: a sea beach breaks hardest, a lake's beach and quay only lap. Waves break only on
+ * shores with the open sea's surf or more (see water-surf.ts).
+ */
+export const WATER_SHORE_SURF = { seaBeach: 1, sea: 0.5, beach: 0.4, shore: 0.22 } as const;
+/**
+ * Water at the sea's level that is not the open sea, by its class or finer class: a coastal lake,
+ * pond or lagoon, a river's mouth, a harbor's basin or dock. Its shores lap like a lake's.
+ */
+const SHELTERED_WATER: ReadonlySet<string> = new Set([
+  'lake',
+  'pond',
+  'reservoir',
+  'lagoon',
+  'oxbow',
+  'river',
+  'riverbank',
+  'stream',
+  'canal',
+  'ditch',
+  'drain',
+  'basin',
+  'dock',
+  'lock',
+  'swimming_pool',
+  'fountain',
+  'reflecting_pool',
+  'wastewater',
+]);
+
+/** Whether a body's shores face the open sea's surf, not a lake's ripples. */
+export function waterShoreOpenSea(
+  body: Pick<WaterShoreBody, 'sea' | 'class' | 'subclass'>,
+): boolean {
+  return (
+    body.sea === true &&
+    !SHELTERED_WATER.has(body.class ?? '') &&
+    !SHELTERED_WATER.has(body.subclass ?? '')
+  );
+}
 /** Water past the tile's edge it keeps, so neighbouring tiles' surfaces overlap, not crack. */
 const EDGE = 0.25;
 /**
@@ -240,7 +278,12 @@ export class WaterShore {
       );
     const joined = coLevelWaterEdges(bodies);
     const outside = (value: number): boolean => value <= 1e-7 || value >= 1 - 1e-7;
-    this.edges = bodies.map(({ polygon, height, sea }, body) => {
+    this.edges = bodies.map((water, body) => {
+      const { polygon, height } = water;
+      // An open sea's shores break; every other water's lap (beaches a little more).
+      const surf = waterShoreOpenSea(water)
+        ? [WATER_SHORE_SURF.sea, WATER_SHORE_SURF.seaBeach]
+        : [WATER_SHORE_SURF.shore, WATER_SHORE_SURF.beach];
       const sameStage = joined.get(height);
       return [polygon.outer, ...(polygon.holes ?? [])].map((ring, ringIndex) => {
         const waterOnLeft = ringSignedArea(ring) > 0 === (ringIndex === 0);
@@ -285,7 +328,7 @@ export class WaterShore {
             mz1: miters[j * 2 + 1] as number,
             body,
             beach,
-            surf: sea ? (beach ? SURF.seaBeach : SURF.sea) : beach ? SURF.beach : SURF.shore,
+            surf: surf[beach ? 1 : 0] as number,
           });
           return this.segments.length - 1;
         });

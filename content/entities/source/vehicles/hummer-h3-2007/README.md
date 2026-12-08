@@ -9,3 +9,11 @@ Rounded authoring envelope: 4.49 × 1.897 × 1.872 m, excluding mirrors and rear
 [Reference context](https://files.directechs.com/directwirebrochures/brochure2262_0.pdf) — manufacturer material, including archived brochures where necessary. Sources establish generation/design context; not every authored dimension or trim detail is independently measured. No downloaded geometry or bitmap textures. Dashboard graphics and handling are simplified for play. 
 
 Generate: node packages/entities/scripts/generate-fleet.mjs --ids=hummer-h3-2007. Import the resulting GLB using the source manifest ID. Capture: node packages/entities/scripts/capture-fleet.mjs --ids=hummer-h3-2007. The shared generator is packages/entities/scripts/road-vehicle-geometry.mjs. Bulk renders stay in ignored shots/; see content/entities/VARIETY-VEHICLE-REVIEW.md for batch evidence.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:Hummer H3 front 20070518.jpg](https://commons.wikimedia.org/wiki/File:Hummer_H3_front_20070518.jpg) — Rudolf Stricker, CC BY-SA 3.0 (front three-quarter)
+- [File:Hummer H3 rear 20070518.jpg](https://commons.wikimedia.org/wiki/File:Hummer_H3_rear_20070518.jpg) — Rudolf Stricker, CC BY-SA 3.0 (rear three-quarter)
+- [File:Hummer H3, Bangladesh. (38362789992).jpg](https://commons.wikimedia.org/wiki/File:Hummer_H3,_Bangladesh._%2838362789992%29.jpg) — Shadman Samee from Dhaka, Bangladesh, CC BY-SA 2.0 (side)
+- [File:Hummer H3 Dash.jpg](https://commons.wikimedia.org/wiki/File:Hummer_H3_Dash.jpg) — Enrico Stirl (Germaneon), CC BY-SA 3.0 (dashboard)

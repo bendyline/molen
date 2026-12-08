@@ -15,3 +15,14 @@ Import: molen asset import source/vehicles/genesis-g80-2024/models/source.glb --
 Verify: molen asset inspect molen.entities.vehicle.genesis_g80_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:00 Genesis G80 (RG3) 1.jpg](https://commons.wikimedia.org/wiki/File:00_Genesis_G80_%28RG3%29_1.jpg) — Benespit, CC BY-SA 4.0 (front three-quarter)
+- [File:00 Genesis G80 (RG3) 2.jpg](https://commons.wikimedia.org/wiki/File:00_Genesis_G80_%28RG3%29_2.jpg) — Benespit, CC BY-SA 4.0 (rear three-quarter / side)
+- [File:Genesis G80 (RG3) Rear.jpg](https://commons.wikimedia.org/wiki/File:Genesis_G80_%28RG3%29_Rear.jpg) — Damian B Oh, CC BY-SA 4.0 (rear three-quarter)
+- [File:Genesis G80 RG3 Uyuni White (65).jpg](https://commons.wikimedia.org/wiki/File:Genesis_G80_RG3_Uyuni_White_%2865%29.jpg) — Damian B Oh, CC BY-SA 4.0 (side profile)
+- [File:GENESIS G80 (RG3) China (4).jpg](https://commons.wikimedia.org/wiki/File:GENESIS_G80_%28RG3%29_China_%284%29.jpg) — Dinkun Chen, CC BY-SA 4.0 (rear)
+- [File:Genesis G80 3.5T AWD RG3 PE Tasman Blue (10).jpg](https://commons.wikimedia.org/wiki/File:Genesis_G80_3.5T_AWD_RG3_PE_Tasman_Blue_%2810%29.jpg) — Damian B Oh, CC BY-SA 4.0 (straight front, paint)
+- [File:GENESIS G80 (RG3) CHINA VERSION INTERIOR.jpg](https://commons.wikimedia.org/wiki/File:GENESIS_G80_%28RG3%29_CHINA_VERSION_INTERIOR.jpg) — Dinkun Chen, CC BY-SA 4.0 (dashboard)

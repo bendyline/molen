@@ -12,3 +12,13 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.jeep.ca/en/grandcherokee/2025/models)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:26 Jeep Wrangler Sport S.jpg](https://commons.wikimedia.org/wiki/File:26_Jeep_Wrangler_Sport_S.jpg) — HJUdall, CC0 (front three-quarter, current face)
+- [File:23 Jeep Wrangler Sport S.jpg](https://commons.wikimedia.org/wiki/File:23_Jeep_Wrangler_Sport_S.jpg) — HJUdall, CC0 (front three-quarter)
+- [File:Jeep Wrangler Sahara Seite.JPG](https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Sahara_Seite.JPG) — KarleHorn, CC BY-SA 4.0 (side)
+- [File:2018 Jeep Wrangler Sport S 2-door, rear left, 09-30-2023.jpg](https://commons.wikimedia.org/wiki/File:2018_Jeep_Wrangler_Sport_S_2-door,_rear_left,_09-30-2023.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [File:Rücklicht Jeep Wrangler 2018.jpg](https://commons.wikimedia.org/wiki/File:R%C3%BCcklicht_Jeep_Wrangler_2018.jpg) — Peteratkins, CC BY-SA 4.0 (tail lamp detail)
+- [File:2024 Jeep Wrangler Unlimited interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Jeep_Wrangler_Unlimited_interior.jpg) — Deathpallie325, CC BY 4.0 (dashboard)

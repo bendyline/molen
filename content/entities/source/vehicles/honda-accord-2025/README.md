@@ -12,3 +12,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.hondainfocenter.com/2025/CR-V/Feature-Guide/Specifications/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2023 Honda Accord EX in Canyon River Blue Metallic, Front Left, 04-07-2023.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_Accord_EX_in_Canyon_River_Blue_Metallic,_Front_Left,_04-07-2023.jpg) — Elise240SX, CC BY-SA 4.0 (front three-quarter, side)
+- [File:2023 Honda Accord EX in Meteoroid Grey Metallic, Rear Left, 03-17-2023.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_Accord_EX_in_Meteoroid_Grey_Metallic,_Rear_Left,_03-17-2023.jpg) — Elise240SX, CC BY-SA 4.0 (rear three-quarter, side)
+- [File:2023 Honda Accord front view.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_Accord_front_view.jpg) — deathpallie325, CC BY-SA 4.0 (front three-quarter)
+- [File:2023 Honda Accord rear view.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_Accord_rear_view.jpg) — deathpallie325, CC BY-SA 4.0 (rear three-quarter)
+- [File:2023 Honda Accord interior.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_Accord_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

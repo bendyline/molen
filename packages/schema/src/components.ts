@@ -3292,7 +3292,7 @@ const aircraftSpecSchema = z
             .positive()
             .optional()
             .describe(
-              'Strut travel from rest to its stop in meters. Default 0.6 of the static deflection.',
+              'Strut travel from rest to its stop in meters. Default 0.6 of the static deflection, plus a quarter of the main wheel radius for the tire (skids: no tire).',
             ),
           wheelRadius: num
             .positive()

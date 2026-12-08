@@ -6,6 +6,84 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## The car likeness pass of 2026-12-07
+
+The owner found that the cars all looked much alike and less like their real counterparts than
+they should. Proportions had been fitted in the October reviews. The sameness came from the
+faces, tails, trim, wheels and colour: nearly every grille was the same diamond mesh, tails were
+tall blank panels with the plate low on the bumper, and most paints were muted greys. Every road
+vehicle (116) was reworked in two rounds.
+
+**Round 1, per car.** Each model was taken in a family batch, so like was judged against like
+(mainstream sedans, compact SUVs, full-size pickups and so on). The steps for every car:
+- Fix the exact year, market and trim, then gather licensed photographs: at least three
+  exterior views and one of the dashboard. They are cited in the "Likeness pass" section of the
+  model's README.
+- List the 5–8 features a car-spotter sees first.
+- Refit the recipe at matched cameras (`q3f` against the front three-quarter photo, and so on).
+- Set the real factory colour and finish.
+
+Cabin profiles were corrected to the cited trim: upholstery colour, gear selector and screens.
+
+**Round 2, the builder.** The round-1 refits reported 178 things the builder could not draw.
+These were grouped into nine areas, the features were built (all opt-in, see the key list
+below), and they were applied to the cars that asked for them:
+- **Grille and intake fills:** honeycomb, studs, blocks and egg-crate.
+- **Grille outlines:** taper, chamfer, radius, stepped and split.
+- **Front corners:** corner vents beside a lower intake.
+- **Rear plates:** on the trunk lid or tailgate, in a recess.
+- **Rear details:** a lid shut line, rear reflectors, shaped exhaust finishers and high stop lamps.
+- **Tail lamps:** clear reversing sections, lit graphics in smoked lenses, legs, fangs and pillar
+  lamps.
+- **Mirrors and side trim:** mirror and handle finishes, per-pillar finishes, belt mouldings.
+- **Lower body:** rising rocker cladding, rub strips, fender vents, door hinges.
+- **Hoods and lamps:** cowl vents, GM split lamps, corner markers, fender-set lamps.
+- **Special shapes and wheels:** the PT Cruiser's and SSR's pontoon fenders, a double-bubble
+  roof, coach doors, the smart's Tridion sweep, twisted spokes, cover wheels, calipers.
+- **Interiors:** seat insert and stitch colours, console and steering-wheel colours, vent trims,
+  a curved panoramic display.
+
+Fixes that changed cars without new keys:
+- The low rear valance on rounded tails was a comb of 22 stepped boxes; it is now one band.
+- Tall bumper and cladding skins dipped inside the body at section knots, which speckled them.
+- The engine-bay tray showed through hoods that sit below the wing crests (911).
+- A `c` tail ignored `tailHousing`.
+- A black roof left the headliner unlined.
+
+**Paint.** Car paint is now a lacquered `MeshPhysicalMaterial` (`clearcoat` 1), chosen by
+`form.paint`:
+
+| `form.paint` | Base coat | Cars |
+| --- | --- | ---: |
+| `metallic` (default) | Metallic or mica, part metal under the lacquer | 60 |
+| `pearl` | Pearl and tri-coat | 26 |
+| `solid` | Non-metallic solid colours | 29 |
+| `matte` | Factory matte (Hummer EV Moonshot Green), no gloss | 1 |
+
+The finishes are in `PAINT_FINISHES` in `road-vehicle-geometry.mjs`. Motorhome and box-truck
+cabs and coach bodies default to `solid`. 102 cars changed to a named factory colour. The new
+colour also went to `vehicle.color`, the ambient palette and the roster records. Ambient
+traffic still recolours the paint per car.
+
+**Grades.** The batch agents graded each car on a stricter scale than the look review below:
+100 means unmistakable at a glance next to the photograph. These are self-grades, not
+independent ones.
+- The fleet mean went from 56 to 69 after round 1, and to about 74 after round 2. Round-2
+  agents each graded only their own features, so that figure is a sum of their gains.
+- The highest are the Challenger, F-150, Ioniq 5, Alphard, Staria and Casper (about 81).
+- The lowest are the PT Cruiser, GR Supra, Veloster and Acura TL (61–64). Each is limited by its
+  body shell rather than its trim.
+
+Left for later:
+- The shared body shell still makes compact crossovers read alike in silhouette once their
+  faces differ.
+- Rear haunches and shoulder hips (V70) need a section knot in the shell.
+- A shark-nose rake (Mustang) needs a term in `leanEnds`.
+- Not built: a stepped roof (Element), a curved quarter window (370Z), the N-Box's perforated
+  panel and the TT's tail crease.
+- Several cabins (Trax, Monjaro, Scion xB, Element, PT Cruiser, most coupes and pickups) were not
+  compared with a dashboard photograph, because no licensed one was found.
+
 ## The P-51D profile pass of 2026-12-07
 
 The owner saw the Mustang's radiator scoop end in a wide open tube and the wing star in the wrong
@@ -990,6 +1068,71 @@ meanings are in the comments beside each key in `road-vehicle-geometry.mjs`):
 - Wheels: `wheelStyle` (`alloy`, `split`, `multi`, `mesh`, `dial`, `aero`, `steel`, `hubcap`),
   `wheelFinish`, `dually`, `tread` (`road` by default, `at` on off-roaders, `mt`), `ventWindow`.
 
+Keys added in the likeness pass of 2026-12-07. They are all opt-in, and a recipe without them
+builds as before. Each is described beside its code in `road-vehicle-geometry.mjs`, and every
+enumerated value is in `ROAD_FASCIA_STYLES`.
+- Paint: `paint` (`metallic`, `pearl`, `solid`, `matte`).
+- Grille and intake fill:
+  - `grilleFill` gains `hex`, `studs`, `blocks` and `grid`, tuned by `grilleCell`,
+    `grilleStagger` and `grilleSlats`.
+  - `grilleMesh` gains `body`.
+  - Intakes take `intakeFill`, `intakeBars`, `intakeCell` and `intakeMesh`.
+  - Slot grilles take `grillePanel` and `grilleSlotTrim`.
+  - Light bars take `grilleBarSegments` and `lightBarWidth`.
+- Grille outline and bars: `grilleTaper`, `grilleChamfer`, `grilleRadius`, `grilleLowerWidth`
+  with `grilleStepY`, `grilleSplit`, `grilleFlare`, `badgeY`. `grilleBarShape` gains `frame`,
+  `bracket` and `dip`; with them come `grilleBarReturn`, `grilleBarDip`, `grilleBarReach`,
+  `grilleBarRise` and `grilleBar` `red`.
+- Front corners and intakes: `cornerVent` (`slot`, `pocket`, `notch`) with its size, position,
+  slant, taper, fill, trim, fog and DRL keys, plus `intakeTrim` and `intakeTaper`.
+- Rear: `rearPlateY`, `frontPlateY`, `plateSize` (`us`, `eu`), `plateRecess`, `lidShut`,
+  `rearReflectors`, `exhaustShape` (`pipe`, `rect`, `trapezoid`) and `highStop`.
+- Tail lamps:
+  - `tailClear` and `tailClearFinish`;
+  - `tailGraphic` (`c`, `l`, `line`, `chevron`, `ring`);
+  - `tailPillar`, `tailLeg`, `tailHook`, `tailTaper`, `tailFang` and `tailBarLean`;
+  - `tailInner` and `tailRim`;
+  - `tailBezelFinish`, `tailTrim` and `tailCentre`.
+- Side trim:
+  - `mirrorFinish`, `mirrorShape` and `handleFinish`;
+  - `cPillar`, `dPillar`, `quarterApplique` and `dPillarFin`;
+  - `spoilerFinish`;
+  - `beltTrim`, `beltStep`, `beltDart` and `dloSabre`;
+  - `fuelDoor`;
+  - `stripes` `full`, `sideStripe` and `garnish` `accent`;
+  - `roofFrame`.
+- Lower body:
+  - `rockerRise`, `bumperRise` and `rubStrip`;
+  - `flareProfile` `trapezoid`;
+  - `fenderVent`, with shapes for `sideIntakes`;
+  - `hoodShut`;
+  - `doorHinges`, `hoodLatches`, `fenderTabs`, `towHooks` and `gearTunnel`.
+- Hood and lamps:
+  - `hoodVents` `cowl`, with `hoodVentZ`, `hoodVentX`, `hoodVentSize` and `hoodVentStyle`;
+  - `hoodFinish`;
+  - `lampLowSize`, `lampLowX`, `lampLowTrim` and `lampLowDrl` for GM split lamps;
+  - `cornerLamp`;
+  - `lampDrl` `bracket`, `slashes` and `zigzag`, plus `lampDropSide`;
+  - `lampMount` `fender` with `lampRake`, and `lampShape` `teardrop`;
+  - `fogLamps` `stack`;
+  - `noseLid`, `bandPixels` and `lampPixels`.
+- Body and wheels:
+  - `pontoon`, `pontoonSweep`, `runningBoard` and `pontoonTop`;
+  - `cowlHeight` and `roofBubble`;
+  - `deckFairings`;
+  - `wingHeight`, `wingWidth` and `wingZ`;
+  - `tridionShape` `sweep` and `coachDoors`;
+  - `spokeTwist`;
+  - `wheelStyle` `propeller` and `cover`, and `wheelFinish` `chrome`;
+  - `caliper`.
+- Cabin profiles (`interiors.json`):
+  - `seatInsert`, `seatAccent` and `seatStitch`;
+  - `console` and `consoleTop`;
+  - `ventTrim` and `wheelColor`;
+  - `panel` `curved`;
+  - the `bendy-family` layout;
+  - `centerVents` `pod` and `dashClock`.
+
 ## The review of 2026-10-26
 
 Every model was rendered from the same calibrated views (below), first family by family, then
@@ -1124,14 +1267,17 @@ Worth adding next:
   such a body would be rejected for. Model sheets bake the bind pose under their own lighting,
   which makes the dog's and cat's necks look flatter than they do posed in a scene; judge necks
   in a scene render.
-- Cars do not yet reach 96 on look (refit self-grades 82–94). The most common builder limits
-  the refits ran into: a hood-to-grille edge and per-corner fascia lean so noses stop reading as upright slabs under a
-  soft hood; a shoulder crease across tailgates and trunk lids with a plate recess and a rear
-  bumper shelf; the cabin interior showing through the tinted glass; free-form grille outlines
-  (Tacoma hexagon, Lincoln star, Jeep/Escape shapes); lamps on the bonnet or fender top (Mini,
-  Leaf); pontoon fenders (Chevrolet SSR, PT Cruiser); stepped roofs (Element, Defender);
-  roadster headrest fairings; a roof-edge radius on boxy bodies. Then refit the cars again and
-  have fresh graders grade them.
+- Cars do not yet reach 96 on look. The likeness pass of 2026-12-07 built plate recesses, shaped
+  grille outlines, fender-set lamps, pontoon fenders and roadster fairings. Still missing:
+  - a hood-to-grille edge and per-corner fascia lean, so noses stop reading as upright slabs
+    under a soft hood, including a shark-nose rake in `leanEnds`;
+  - a shoulder crease across tailgates, and rear haunches or hips in the body section;
+  - the cabin interior showing through the tinted glass;
+  - stepped roofs (Element, Defender);
+  - a roof-edge radius on boxy bodies;
+  - different body shells for crossovers whose faces now differ.
+
+  Then have fresh, independent graders grade the cars.
 - Aircraft that still fail an independent grade: A400M nose (pointed drooping ogive, larger
   windscreen), H145 nose cap, C-17A windscreen, CH-47F aft pylon and nose length, MV-22B
   nacelles, R44 fin sweep; re-grade the AV-8B and Bell 412EP (fixed after grading) and grade the

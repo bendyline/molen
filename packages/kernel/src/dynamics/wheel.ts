@@ -229,14 +229,29 @@ export interface StrutInput {
   damper: number;
   /** Compression at which the bump stop is met, m. */
   travel: number;
+  /**
+   * Damper rate while the strut extends fast, as a multiple of `damper`; default 1. An aircraft's
+   * oleo opens through a much smaller orifice than it closes through, so what a blow stored in it
+   * is not handed straight back as a bounce. Oil through an orifice resists by its speed: the
+   * extra damping builds up to `REBOUND_SPEED`, and a strut settling at a crawl opens as freely
+   * as it closes.
+   */
+  rebound?: number;
 }
+
+/** Speed at which a strut opening meets all of its `rebound` damping, m/s. */
+const REBOUND_SPEED = 0.3;
 
 /**
  * Load a strut carries to its wheel, N: spring, damper and, past its travel, a bump stop four
  * times as stiff. Never negative: an extended strut lets the wheel hang.
  */
 export function strutLoad(input: StrutInput): number {
-  const { compression, spring } = input;
+  const { compression, spring, rate } = input;
   const stop = compression > input.travel ? 4 * spring * (compression - input.travel) : 0;
-  return m.max(0, input.staticLoad + spring * compression + input.damper * input.rate + stop);
+  const rebound = rate < 0 ? ((input.rebound ?? 1) - 1) * m.min(1, -rate / REBOUND_SPEED) : 0;
+  return m.max(
+    0,
+    input.staticLoad + spring * compression + input.damper * (1 + rebound) * rate + stop,
+  );
 }

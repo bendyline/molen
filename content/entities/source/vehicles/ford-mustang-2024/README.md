@@ -13,3 +13,13 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://content.fordpro.com/content/dam/fordpro/us/en-us/pdf/fleet-vehicles/fleet-solutions/2025_FordPro_Solutions_Guide.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Ford Mustang S650 5.0 GT Race Red 01](https://commons.wikimedia.org/wiki/File:Ford_Mustang_S650_5.0_GT_Race_Red_01.jpg) — Ethan Llamas, CC BY-SA 4.0 (front three-quarter)
+- [2024 Ford Mustang 5.0 GT in Race Red, front left](https://commons.wikimedia.org/wiki/File:2024_Ford_Mustang_5.0_GT_in_Race_Red,_front_left.jpg) — Ethan Llamas, CC BY-SA 4.0 (front three-quarter)
+- [2024 Ford Mustang GT 5.0 v8](https://commons.wikimedia.org/wiki/File:2024_Ford_Mustang_GT_5.0_v8.jpg) — Fercavanha, CC0 (front three-quarter)
+- [Ford Mustang S650 5.0 GT Race Red 02](https://commons.wikimedia.org/wiki/File:Ford_Mustang_S650_5.0_GT_Race_Red_02.jpg) — Ethan Llamas, CC BY-SA 4.0 (rear three-quarter)
+- [Ford Mustang GT (S650) Washington DC Metro Area, USA](https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_(S650)_Washington_DC_Metro_Area,_USA.jpg) — OWS Photography, CC BY 4.0 (rear three-quarter, near profile)
+- [Ford Mustang S650 5.0 GT interior](https://commons.wikimedia.org/wiki/File:Ford_Mustang_S650_5.0_GT_interior.jpg) — Ethan Llamas, CC BY-SA 4.0 (dashboard)

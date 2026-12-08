@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/byd-seagull-2024/models/source.glb --
 Verify: molen asset inspect molen.entities.vehicle.byd_seagull_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [BYD Seagull EV Sprout Green - front](https://commons.wikimedia.org/wiki/File:BYD_Seagull_EV_Sprout_Green_-_front.jpg) — Ethan Llamas, CC BY-SA 4.0 (front three-quarter)
+- [2025 BYD Seagull EV in Sprout Green, front left](https://commons.wikimedia.org/wiki/File:2025_BYD_Seagull_EV_in_Sprout_Green,_front_left.jpg) — Ethan Llamas, CC BY-SA 4.0 (front)
+- [BYD Seagull 005](https://commons.wikimedia.org/wiki/File:BYD_Seagull_005.jpg) — JustAnotherCarDesigner, CC BY-SA 4.0 (rear three-quarter and side)
+- [BYD Seagull 011](https://commons.wikimedia.org/wiki/File:BYD_Seagull_011.jpg) — JustAnotherCarDesigner, CC0 (rear three-quarter)
+- [BYD Seagull interior](https://commons.wikimedia.org/wiki/File:BYD_Seagull_interior.jpg) — GZrex, CC BY-SA 4.0 (dashboard)

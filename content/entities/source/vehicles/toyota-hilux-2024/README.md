@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/toyota-hilux-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.toyota_hilux_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Toyota Hilux 4x2 G 2024.jpg](https://commons.wikimedia.org/wiki/File:Toyota_Hilux_4x2_G_2024.jpg) — Captainmorlypogi1959, CC BY-SA 4.0 (front three-quarter)
+- [Toyota Hilux 4x2 G 2024 (3).jpg](https://commons.wikimedia.org/wiki/File:Toyota_Hilux_4x2_G_2024_(3).jpg) — Captainmorlypogi1959, CC BY-SA 4.0 (front three-quarter)
+- [Toyota Hilux Rogue 2nd facelift 2020 rear.jpg](https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Rogue_2nd_facelift_2020_rear.jpg) — EurovisionNim, CC BY-SA 4.0 (rear three-quarter, side)
+- [Toyota Hilux GUN126 2.8 GR Sport - interior view.jpg](https://commons.wikimedia.org/wiki/File:Toyota_Hilux_GUN126_2.8_GR_Sport_-_interior_view.jpg) — Ethan Llamas, CC BY-SA 4.0 (dashboard)

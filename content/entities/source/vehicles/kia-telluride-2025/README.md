@@ -12,3 +12,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.kiamedia.com/us/en/models/telluride/2025/specifications)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 Kia Telluride front end (cropped)](https://commons.wikimedia.org/wiki/File:2023_Kia_Telluride_front_end_(cropped).jpg) — deathpallie325, CC BY-SA 4.0 (front three-quarter, facelift)
+- [2023 Kia Telluride rear end (cropped)](https://commons.wikimedia.org/wiki/File:2023_Kia_Telluride_rear_end_(cropped).jpg) — deathpallie325, CC BY-SA 4.0 (rear three-quarter, facelift)
+- [2022 Kia Telluride EX (facelift), front 4.16.23](https://commons.wikimedia.org/wiki/File:2022_Kia_Telluride_EX_(facelift),_front_4.16.23.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter and side, EX body)
+- [2023 Kia Telluride interior](https://commons.wikimedia.org/wiki/File:2023_Kia_Telluride_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

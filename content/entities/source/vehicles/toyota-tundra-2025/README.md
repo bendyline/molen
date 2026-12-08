@@ -13,3 +13,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://pressroom.toyota.com/whats-new-for-2025/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2022 Toyota Tundra CrewMax SR5, front 6.7.22](https://commons.wikimedia.org/wiki/File:2022_Toyota_Tundra_CrewMax_SR5,_front_6.7.22.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter)
+- [2022 Toyota Tundra CrewMax SR5, rear 6.7.22](https://commons.wikimedia.org/wiki/File:2022_Toyota_Tundra_CrewMax_SR5,_rear_6.7.22.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
+- [Toyota Tundra Las Vegas Fall 2024](https://commons.wikimedia.org/wiki/File:Toyota_Tundra_Las_Vegas_Fall_2024.jpg) — TaurusEmerald, CC BY-SA 4.0 (side profile)
+- [2023 Toyota Tundra interior](https://commons.wikimedia.org/wiki/File:2023_Toyota_Tundra_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard, 1794 trim)

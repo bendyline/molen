@@ -13,3 +13,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://pressroom.toyota.com/whats-new-for-2025/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2021 Toyota Sienna XLE Hybrid, front 12.21.21](https://commons.wikimedia.org/wiki/File:2021_Toyota_Sienna_XLE_Hybrid,_front_12.21.21.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter)
+- [2021 Toyota Sienna XLE Hybrid, rear 12.21.21](https://commons.wikimedia.org/wiki/File:2021_Toyota_Sienna_XLE_Hybrid,_rear_12.21.21.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
+- [TOYOTA SIENNA (XL40) China (63)](https://commons.wikimedia.org/wiki/File:TOYOTA_SIENNA_(XL40)_China_(63).jpg) — Dinkun Chen, CC BY-SA 4.0 (side profile)
+- [Toyota Sienna (XL40) DSC 2921](https://commons.wikimedia.org/wiki/File:Toyota_Sienna_(XL40)_DSC_2921.jpg) — Alexander Migl, CC BY-SA 4.0 (rear three-quarter)
+- [TOYOTA GRANVIA (XL40) (TOYOTA SIENNA (XL40)) INTERIOR](https://commons.wikimedia.org/wiki/File:TOYOTA_GRANVIA_(XL40)_(TOYOTA_SIENNA_(XL40))_INTERIOR.jpg) — Dinkun Chen, CC BY-SA 4.0 (dashboard)

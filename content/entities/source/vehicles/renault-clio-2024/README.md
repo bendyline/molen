@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/renault-clio-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.renault_clio_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Renault Clio (V, Facelift) – f 02092025](https://commons.wikimedia.org/wiki/File:Renault_Clio_(V,_Facelift)_%E2%80%93_f_02092025.jpg) — M 93, CC BY-SA 3.0 de (front three-quarter)
+- [Renault Clio Evolution (V, Facelift) – h 04042026](https://commons.wikimedia.org/wiki/File:Renault_Clio_Evolution_(V,_Facelift)_%E2%80%93_h_04042026.jpg) — M 93, CC BY-SA 3.0 de (rear three-quarter)
+- [Renault Clio TCe100 Techno BF Black Diamond (29)](https://commons.wikimedia.org/wiki/File:Renault_Clio_TCe100_Techno_BF_Black_Diamond_(29).jpg) — Damian B Oh, CC BY-SA 4.0 (side profile)
+- [Renault Clio Techno BF Black 3D Fabric and Velvet (5)](https://commons.wikimedia.org/wiki/File:Renault_Clio_Techno_BF_Black_3D_Fabric_and_Velvet_(5).jpg) — Damian B Oh, CC BY-SA 4.0 (dashboard)

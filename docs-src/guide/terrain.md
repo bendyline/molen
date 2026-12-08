@@ -585,8 +585,10 @@ classification render in separate layers; set it to `0` for a bare elevation sur
 Every water vertex carries a `waterShore` attribute: its distance from the waterline, how exposed
 that shore is (a sea beach most, a lake's quay least) and which way the shore lies. The water
 materials draw lighter shallows near the shore, foam at the water's edge that swells as each wave
-arrives, and on exposed shores lines of breaking surf that roll in parallel to the shore, all
-within 40 m of it. Geometry without the attribute reads as open water. Beaches also get a band of
+arrives, and on the open sea's shores lines of breaking surf that roll in parallel to the shore,
+all within 40 m of it. Lakes, ponds, rivers and harbor basins (even those at sea level, by their
+mapped class) only lap at their edges, with fainter foam. Geometry without the attribute reads as
+open water. Beaches also get a band of
 wet sand above the waterline.
 
 Map water has no bed (the ground under it is cut away, and the elevation there is the water's

@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/honda-n-box-2024/models/source.glb --
 Verify: molen asset inspect molen.entities.vehicle.honda_n_box_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Honda N-BOX (6BA-JF5) front](https://commons.wikimedia.org/wiki/File:Honda_N-BOX_(6BA-JF5)_front.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (front three-quarter)
+- [Honda N-BOX (6BA-JF5)](https://commons.wikimedia.org/wiki/File:Honda_N-BOX_(6BA-JF5).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (front three-quarter, Fjord Mist Pearl)
+- [Honda N-BOX (6BA-JF5) rear](https://commons.wikimedia.org/wiki/File:Honda_N-BOX_(6BA-JF5)_rear.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (rear three-quarter)
+- [3rd generation Honda N-BOX Custom](https://commons.wikimedia.org/wiki/File:3rd_generation_Honda_N-BOX_Custom.jpg) — TTTNIS, CC0 (side, shallow angle; proportion reference)
+- [Honda N-BOX (3rd generation)](https://commons.wikimedia.org/wiki/File:Honda_N-BOX_(3rd_generation).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)

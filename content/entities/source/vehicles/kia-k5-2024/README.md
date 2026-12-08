@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/kia-k5-2024/models/source.glb --id mo
 Verify: molen asset inspect molen.entities.vehicle.kia_k5_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2021 Kia K5 GT-Line in Glacial White Pearl, front left.jpg](https://commons.wikimedia.org/wiki/File:2021_Kia_K5_GT-Line_in_Glacial_White_Pearl,_front_left.jpg) — Mr.choppers, CC BY-SA 3.0 (front three-quarter, side)
+- [File:2021 Kia K5 GT-Line in Glacial White Pearl, rear left.jpg](https://commons.wikimedia.org/wiki/File:2021_Kia_K5_GT-Line_in_Glacial_White_Pearl,_rear_left.jpg) — Mr.choppers, CC BY-SA 3.0 (rear three-quarter, side)
+- [File:2021 Kia K5 white front.jpg](https://commons.wikimedia.org/wiki/File:2021_Kia_K5_white_front.jpg) — Throwawayacc222, CC0 (front three-quarter)
+- [File:2021 Kia K5 white side.jpg](https://commons.wikimedia.org/wiki/File:2021_Kia_K5_white_side.jpg) — Throwawayacc222, CC0 (side)
+- [File:2024 Kia K5 interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Kia_K5_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

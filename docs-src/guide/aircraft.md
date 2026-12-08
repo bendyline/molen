@@ -729,7 +729,10 @@ of mass by where they act, and what the gear does follows from that:
   as keeps the tail down, so it takes longer to stop.
 - **Touchdown.** A firm arrival strokes the struts: the airframe sinks on them and a main wheel
   carries three or four times its standing load for a moment. `gear.damping` sets how much
-  comes back. `airplane.tailwheel: true` puts the main wheels ahead of the center of mass, so
+  comes back. An airplane's struts are oleos, which open against three times the damping they
+  close against once they open faster than about 0.3 m/s: what a firm touchdown, or a step met
+  while taxiing, stores in a strut settles the airframe back onto it instead of throwing it into
+  the air. `airplane.tailwheel: true` puts the main wheels ahead of the center of mass, so
   touching down on them with the tail up pitches the nose up, into more lift and back into the
   air, where a nosewheel airplane pitches down onto its nose gear and stays. The Mustang,
   Beaver, Porter, Beech 18 and DC-3 are taildraggers. Landed banked, an airplane comes level
@@ -761,11 +764,16 @@ and `grip` override them. No shipped type authors its own yet, so a Mustang stan
 narrower track than the real one and an airliner on a wider one. `aircraftState.wheels` reports each wheel's spin,
 the load on it and its strut's `travel`: how far the ground holds the strut closed from where
 it rests, in meters. Standing, that is zero. In flight every leg hangs at its full reach (the
-spring's static deflection: 13 cm at 1.4 Hz), a touchdown closes the legs to their stops
-(`gear.travel`, 0.6 of the reach unless authored), braking closes the nose leg and opens the
-mains, and the nose leg runs out to its reach as the airplane rotates. `aircraftGearLayout(spec)`
-from `@bendyline/molen-schema` gives where each leg stands and its reach and travel, resolved
-from the `gear` block and the class rules above.
+spring's static deflection: 13 cm at 1.4 Hz), a firm touchdown closes the legs most of the way
+to their stops, braking closes the nose leg and opens the mains, and the nose leg runs out to
+its reach as the airplane rotates. Unless authored, `gear.travel` is 0.6 of the reach plus a
+quarter of the main wheel's radius, the give of the tire: 13 cm for a Cessna, 21 for an A320. So
+weight tells. Every airplane's struts bounce at the same frequency, so without the tires' give a
+step is the same blow per kilogram to any of them: met at 10 kt, a 25 cm step loaded a leg of a
+Cessna or an airliner alike to about nine times its standing load. With it an airliner's leg
+takes four or five times, a Cessna's nearly eight. `aircraftGearLayout(spec)` from
+`@bendyline/molen-schema` gives where each leg stands, its reach and travel and the wheel radius,
+resolved from the `gear` block and the class rules above.
 
 The aircraft visual draws that travel. `createAircraftVisual` looks in the model for its gear
 legs (the outermost nodes named as gear or wheels whose geometry stands on the ground the

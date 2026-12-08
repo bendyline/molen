@@ -13,3 +13,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://news.chevrolet.com/newsroom.detail.html/Pages/news/us/en/2024/jan/0123-equinox.html)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2022 Chevrolet Silverado 1500 LT in Summit White, Front Left, 06-26-2022](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Silverado_1500_LT_in_Summit_White,_Front_Left,_06-26-2022.jpg) — Elise240SX, CC BY-SA 4.0 (front three-quarter, LT)
+- [2022 Chevrolet Silverado LTZ front view](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Silverado_LTZ_front_view.jpg) — deathpallie325, CC BY-SA 4.0 (front three-quarter)
+- [2022 Chevrolet Silverado LTZ rear view](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Silverado_LTZ_rear_view.jpg) — deathpallie325, CC BY-SA 4.0 (rear three-quarter)
+- [Chevrolet Silverado High Country 2025](https://commons.wikimedia.org/wiki/File:Chevrolet_Silverado_High_Country_2025.jpg) — RL GNZLZ, CC BY-SA 4.0 (side profile)
+- [2022 Chevrolet Silverado facelift interior](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Silverado_facelift_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

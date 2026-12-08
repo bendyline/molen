@@ -695,7 +695,9 @@ A rain or snow frame is recognizable with its particles turned off.
   readable controls, fittings and interiors are part of the model. Ambient copies retain a
   simple silhouette and use the host's distance proxy where available.
 - **Vehicles are chunky but true.** Wheel arches, glasshouse and stance carry the type. Paint is
-  one shared material with per-instance color from a palette of real car colors. Glass is one
+  one shared material with per-instance color from a palette of real car colors. It is lacquered
+  like real paint: a clear coat over a metallic, pearl or solid base, matching the model's
+  factory finish (`form.paint`). Only a factory matte finish is left without gloss. Glass is one
   dark material.
 - **Trees are faceted, with leaf-card crowns.** Use conifers of 5–12 sides by detail level,
   with flat shading, a slightly darker base, and varied heights. Generated conifers stack

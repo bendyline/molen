@@ -13,3 +13,7 @@ Portable source bundle for `molen.entities.vehicle.pickup`. Its definition conta
 `models/detailed.glb` (the recipe's declared `output`), which is the imported runtime source. Its
 proportions follow a compact crew-cab pickup with a short bed (reference: Ford Maverick, 2022). The
 original boxy `models/source.glb` is kept only as the archived legacy master; nothing builds from it.
+
+## Likeness pass (2026-12-07)
+
+No photo references: an original house design; real compact crew-cab pickups were used only for proportion sanity.

@@ -14,3 +14,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.toyota.com/content/dam/toyota/brochures/pdf/2024/prius_ebrochure.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2024 Toyota Prius XLE AWD, front right, 06-01-2024](https://commons.wikimedia.org/wiki/File:2024_Toyota_Prius_XLE_AWD,_front_right,_06-01-2024.jpg) — MercurySable99, CC BY-SA 4.0 (front three-quarter)
+- [2024 Toyota Prius XLE AWD, rear left, 06-01-2024](https://commons.wikimedia.org/wiki/File:2024_Toyota_Prius_XLE_AWD,_rear_left,_06-01-2024.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [2024 Toyota Prius Excel PHEV - Silver Metallic - 10-2024, Side](https://commons.wikimedia.org/wiki/File:2024_Toyota_Prius_Excel_PHEV_-_1987cc_2.0_(225PS)_Plug-in_Hybrid_-_Silver_Metallic_-_10-2024,_Side.jpg) — Harvey Bold, CC0 (side profile)
+- [Toyota PRIUS HEV Z (6AA-MXWH60-AHXHB) rear](https://commons.wikimedia.org/wiki/File:Toyota_PRIUS_HEV_Z_(6AA-MXWH60-AHXHB)_rear.jpg) — Tokumeigakarinoaoshima, CC0 (straight rear)
+- [Toyota PRIUS Z 2WD (6AA-MXWH60-AHXHB) interior](https://commons.wikimedia.org/wiki/File:Toyota_PRIUS_Z_2WD_(6AA-MXWH60-AHXHB)_interior.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)

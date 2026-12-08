@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/renault-kwid-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.renault_kwid_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 Renault Kwid Iconic (Colombia) front view 01](https://commons.wikimedia.org/wiki/File:2023_Renault_Kwid_Iconic_(Colombia)_front_view_01.png) — Autosdeprimera, CC BY 3.0 (front three-quarter)
+- [2023 Renault Kwid Iconic (Colombia) rear view](https://commons.wikimedia.org/wiki/File:2023_Renault_Kwid_Iconic_(Colombia)_rear_view.png) — Autosdeprimera, CC BY 3.0 (rear three-quarter)
+- [Renault Kwid 1.0 Outsider 2024 (53459301692)](https://commons.wikimedia.org/wiki/File:Renault_Kwid_1.0_Outsider_2024_(53459301692).jpg) — RL GNZLZ from Chile, CC BY-SA 2.0 (side three-quarter)
+- [Empalme San Carlos Wikimania 2022- BugWarp 29](https://commons.wikimedia.org/wiki/File:Empalme_San_Carlos_Wikimania_2022-_BugWarp_29.jpg) — BugWarp, CC BY 4.0 (rear three-quarter, pre-facelift body)
+- [Renault Kwid catalogue, Brazil, January 2024](https://cdn.group.renault.com/ren/br/renault-new-cars/editorial/2024/catalogos/kwid/AF_RMA000724_Catalogo_Janeiro_Kwid.pdf.asset.pdf/15f0b3332e.pdf) — Renault do Brasil, manufacturer material, visual research only (dashboard and equipment)

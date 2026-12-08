@@ -12,3 +12,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.hondainfocenter.com/2025/CR-V/Feature-Guide/Specifications/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2023 Honda CR-V EX-L AWD, front right, 11-13-2022.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_CR-V_EX-L_AWD,_front_right,_11-13-2022.jpg) — MercurySable99, CC BY-SA 4.0 (front three-quarter)
+- [File:2023 Honda CR-V EX-L AWD, rear right, 11-13-2022.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_CR-V_EX-L_AWD,_rear_right,_11-13-2022.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [File:2023 Honda CR-V EX-L in Urban Grey Pearl, Rear Left, 10-27-2022.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_CR-V_EX-L_in_Urban_Grey_Pearl,_Rear_Left,_10-27-2022.jpg) — Elise240SX, CC BY-SA 4.0 (side, rear three-quarter)
+- [File:2023 Honda CR-V EX-L, rear 4.15.23.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_CR-V_EX-L,_rear_4.15.23.jpg) — Kevauto, CC BY-SA 4.0 (rear)
+- [File:2023 Honda CR-V interior.jpg](https://commons.wikimedia.org/wiki/File:2023_Honda_CR-V_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

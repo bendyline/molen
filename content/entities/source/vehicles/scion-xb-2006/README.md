@@ -9,3 +9,10 @@ Rounded authoring envelope: 3.945 × 1.69 × 1.64 m, excluding mirrors and rear 
 [Reference context](https://pressroom.toyota.com/scion-fact-sheet/) — manufacturer material, including archived brochures where necessary. Sources establish generation/design context; not every authored dimension or trim detail is independently measured. No downloaded geometry or bitmap textures. Dashboard graphics and handling are simplified for play. 
 
 Generate: node packages/entities/scripts/generate-fleet.mjs --ids=scion-xb-2006. Import the resulting GLB using the source manifest ID. Capture: node packages/entities/scripts/capture-fleet.mjs --ids=scion-xb-2006. The shared generator is packages/entities/scripts/road-vehicle-geometry.mjs. Bulk renders stay in ignored shots/; see content/entities/VARIETY-VEHICLE-REVIEW.md for batch evidence.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2004 Scion xB in Camouflage, front left, 09-20-2025.jpg](https://commons.wikimedia.org/wiki/File:2004_Scion_xB_in_Camouflage,_front_left,_09-20-2025.jpg) — Cutlass, CC0 (front three-quarter)
+- [File:2004 Scion xB in Camouflage, rear left, 09-20-2025.jpg](https://commons.wikimedia.org/wiki/File:2004_Scion_xB_in_Camouflage,_rear_left,_09-20-2025.jpg) — Cutlass, CC0 (rear three-quarter)
+- [File:XB.jpg](https://commons.wikimedia.org/wiki/File:XB.jpg) — Accord14, CC BY-SA 4.0 (side profile)

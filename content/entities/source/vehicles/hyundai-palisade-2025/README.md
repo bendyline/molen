@@ -12,3 +12,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.hyundainews.com/releases/4182)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [23 Hyundai Palisade Limited](https://commons.wikimedia.org/wiki/File:23_Hyundai_Palisade_Limited.jpg) — HJUdall, CC0 (front three-quarter, facelift)
+- [2024 Hyundai Palisade SEL Premium in Abyss Black Pearl, rear left](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Palisade_SEL_Premium_in_Abyss_Black_Pearl,_rear_left.jpg) — Mr.choppers, CC BY-SA 3.0 (rear three-quarter, SEL)
+- [Hyundai Palisade Calligraphy LX2 FL Abyss Black Pearl (1)](https://commons.wikimedia.org/wiki/File:Hyundai_Palisade_Calligraphy_LX2_FL_Abyss_Black_Pearl_(1).jpg) — Damian B Oh, CC BY-SA 4.0 (side profile)
+- [2023 Hyundai Palisade interior](https://commons.wikimedia.org/wiki/File:2023_Hyundai_Palisade_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard, from the 2026-11-27 interior review)

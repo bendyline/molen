@@ -420,6 +420,15 @@ const STALL_HORN = {
   perspective: 'interior',
   when: { 'aircraftState.stalled': true, 'aircraftState.grounded': false },
 };
+/**
+ * The engine heard from the seat: silent with the engine stopped (curves hold their end values,
+ * so without the first point a parked aircraft drones at a quarter), then up fast as it lights.
+ */
+const CABIN_GAIN = air([
+  [0, 0],
+  [0.05, 0.25],
+  [1, 1],
+]);
 
 /** An engine recording driven by the aircraft's normalized rpm, plus its traffic copy. */
 function engineLoop(
@@ -531,6 +540,7 @@ function jet({
           [1, 1.1],
         ]),
         gain: [
+          [0, 0],
           [0.2, 0.05],
           [0.7, 0.4],
           [1, 0.75],
@@ -570,10 +580,7 @@ function jet({
               name: 'cabin',
               sound: cabin,
               perspective: 'interior',
-              gainFrom: air([
-                [0.05, 0.25],
-                [1, 1],
-              ]),
+              gainFrom: CABIN_GAIN,
             },
           ]
         : [
@@ -677,10 +684,7 @@ function propeller({
             [1, 1.05],
           ]),
         ),
-        gainFrom: air([
-          [0.05, 0.25],
-          [1, 1],
-        ]),
+        gainFrom: CABIN_GAIN,
       },
       AIRFLOW(0.6),
       STALL_HORN,
@@ -761,10 +765,7 @@ function helicopter({
         name: 'cabin',
         sound: cabin,
         perspective: 'interior',
-        gainFrom: air([
-          [0.05, 0.25],
-          [1, 1],
-        ]),
+        gainFrom: CABIN_GAIN,
       },
       AIRFLOW(0.5),
     ],

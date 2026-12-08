@@ -6799,7 +6799,7 @@ Required: `kind`, `spec`
               "maximum": 2
             },
             "travel": {
-              "description": "Strut travel from rest to its stop in meters. Default 0.6 of the static deflection.",
+              "description": "Strut travel from rest to its stop in meters. Default 0.6 of the static deflection, plus a quarter of the main wheel radius for the tire (skids: no tire).",
               "type": "number",
               "exclusiveMinimum": 0
             },

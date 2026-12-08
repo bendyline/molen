@@ -90,36 +90,137 @@ export const ROAD_FASCIA_STYLES = {
   intake: ['none', 'trapezoid', 'wide', 'triple', 'sides', 'slots', 'fangs'],
   form: {
     grilleTrim: ['chrome', 'black', 'body', 'none'],
-    grilleFill: ['mesh', 'fine', 'bars', 'slats', 'none'],
-    grilleMesh: ['black', 'chrome'],
+    grilleFill: ['mesh', 'fine', 'bars', 'slats', 'grid', 'hex', 'studs', 'blocks', 'none'],
+    grilleMesh: ['black', 'chrome', 'body'],
+    intakeFill: ['mesh', 'fine', 'bars', 'slats', 'grid', 'hex', 'studs', 'blocks', 'none'],
+    intakeMesh: ['black', 'chrome'],
+    grillePanel: ['body', 'black', 'chrome'],
+    grilleSlotTrim: ['chrome', 'none'],
+    intakeTrim: ['chrome', 'black', 'none'],
+    cornerVent: ['slot', 'pocket', 'notch', 'none'],
+    cornerVentFill: ['mesh', 'bars', 'chrome-bars'],
+    cornerVentTrim: ['chrome', 'black'],
+    cornerVentFog: [true, false],
+    cornerVentDrl: ['edge', 'half-diamond'],
     exhaust: ['pair', 'single', 'quad', 'centre', 'centre-quad', 'none'],
+    exhaustShape: ['round', 'pipe', 'rect', 'trapezoid'],
+    plateSize: ['us', 'eu'],
+    plateRecess: ['body', 'black', 'none'],
+    rearReflectors: ['bar', 'vertical', 'none'],
     spoiler: [true, false, 'wing'],
     bumperFinish: ['black', 'chrome', 'body', 'grey'],
     rockerFinish: ['black', 'grey', 'chrome', 'body'],
     rockerStrip: ['chrome', 'black', 'none'],
-    grilleBar: ['chrome', 'body', 'black', 'light'],
-    grilleBarShape: ['straight', 'wing', 'v'],
-    fogLamps: ['duct', 'round', 'rect', 'bar', 'none'],
+    rubStripFinish: ['black', 'grey', 'chrome', 'body'],
+    hoodShut: ['clamshell', 'lamps', 'arc', 'none'],
+    flareProfile: ['round', 'trapezoid'],
+    doorHinges: ['black', 'body', 'none'],
+    towHooks: ['red', 'black', 'chrome', 'none'],
+    fenderVent: ['slot', 'louvre', 'gill', 'spear', 'slash', 'scuttle', 'panel', 'scoop', 'none'],
+    fenderVentFinish: ['chrome', 'black', 'body'],
+    sideIntakes: [
+      true,
+      false,
+      'slot',
+      'louvre',
+      'gill',
+      'spear',
+      'slash',
+      'scuttle',
+      'panel',
+      'scoop',
+      'none',
+    ],
+    sideIntakeFinish: ['chrome', 'black', 'body'],
+    grilleBar: ['chrome', 'body', 'black', 'light', 'red'],
+    grilleBarShape: ['straight', 'wing', 'v', 'dip', 'frame', 'bracket'],
+    fogLamps: ['duct', 'round', 'rect', 'bar', 'stack', 'none'],
     fogTrim: ['chrome', 'none'],
     skid: ['silver', 'black', 'none'],
-    garnish: ['chrome', 'black', 'none'],
+    garnish: ['chrome', 'black', 'accent', 'none'],
     diffuser: ['black', 'silver'],
-    hoodVents: [true, false, 'centre'],
+    hoodVents: [true, false, 'centre', 'cowl'],
+    hoodVentStyle: ['slats', 'recess', 'panel', 'scoop'],
     sideSteps: ['board', 'tube', 'none'],
     sideStepFinish: ['black', 'chrome'],
     railStyle: ['flush', 'raised', 'feet'],
+    mirrorFinish: ['body', 'black', 'chrome', 'roof'],
+    mirrorShape: ['round', 'square'],
+    handleFinish: ['body', 'black', 'chrome'],
+    cPillar: ['black', 'body', 'roof'],
+    dPillar: ['black', 'body', 'roof'],
+    spoilerFinish: ['body', 'black', 'roof'],
+    beltTrim: ['chrome', 'black', 'none'],
+    dloSabre: ['chrome', 'black', 'none'],
+    fuelDoor: ['rect', 'round', 'none'],
+    fuelDoorFinish: ['body', 'chrome', 'black'],
+    fuelDoorSide: ['left', 'right'],
+    stripes: [true, false, 'full'],
+    sideStripePattern: ['solid', 'checker'],
     spareCover: ['body', 'silver', 'black', 'ring'],
     rollBar: ['black', 'chrome'],
     tread: ['road', 'at', 'mt'],
-    wheelStyle: ['alloy', 'split', 'multi', 'mesh', 'dial', 'aero', 'steel', 'hubcap'],
-    wheelFinish: ['silver', 'dark', 'machined'],
+    wheelStyle: [
+      'alloy',
+      'split',
+      'multi',
+      'mesh',
+      'dial',
+      'aero',
+      'propeller',
+      'steel',
+      'hubcap',
+      'cover',
+    ],
+    wheelFinish: ['silver', 'dark', 'machined', 'chrome'],
+    caliper: ['red', 'black', 'silver', 'none'],
+    tridionShape: ['band', 'sweep'],
     ventWindow: [true, false, 'sail'],
     lampLens: ['dark', 'clear'],
-    lampShape: ['quad', 'rect', 'wedge', 'boomerang', 'oval', 'rounded'],
-    lampDrl: ['line', 'c', 'l', 'chevron', 'bars', 'frame', 'ring', 'none'],
+    lampShape: ['quad', 'rect', 'wedge', 'boomerang', 'oval', 'rounded', 'teardrop'],
+    lampMount: ['fascia', 'fender'],
+    lampDrl: [
+      'line',
+      'c',
+      'l',
+      'chevron',
+      'bars',
+      'frame',
+      'ring',
+      'bracket',
+      'slashes',
+      'zigzag',
+      'none',
+    ],
+    lampDropSide: ['inner', 'outer'],
+    cornerLamp: ['round', 'marker', 'wrap', 'flare', 'none'],
+    hoodFinish: ['body', 'black', 'roof'],
+    lampLowTrim: ['chrome', 'c', 'none'],
+    lampLowDrl: ['post', 'none'],
     tailHousing: ['red', 'smoked', 'clear'],
+    tailGraphic: ['c', 'l', 'line', 'chevron', 'ring', 'none'],
+    tailClearFinish: ['clear', 'smoked'],
+    tailBezelFinish: ['black', 'chrome'],
+    tailTrim: ['chrome', 'none'],
+    tailCentre: ['body', 'none'],
     tailBandFinish: ['black', 'chrome', 'body'],
+    paint: ['metallic', 'pearl', 'solid', 'matte'],
   },
+};
+
+/**
+ * Car paint: a base coat under a clear lacquer, as on every production car since the 1990s. The
+ * lacquer gives the sharp sky, sun and (for the car in hand) surroundings reflections, facet by
+ * facet on the chunky body. A metallic base coat carries flake (part metal, a little rough under
+ * the lacquer); solid colors are dielectric and pearl sits between; a matte or satin finish has
+ * no gloss. `form.paint` picks one (default metallic). The color stays the recipe's, and hosts
+ * may tint the material per instance.
+ */
+export const PAINT_FINISHES = {
+  metallic: { metalness: 0.5, roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.06 },
+  pearl: { metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 },
+  solid: { metalness: 0.05, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.06 },
+  matte: { metalness: 0.15, roughness: 0.7, clearcoat: 0, clearcoatRoughness: 0 },
 };
 
 export function roadVehicleModel(s) {
@@ -139,7 +240,11 @@ export function roadVehicleModel(s) {
       flatShading: true,
       side: T.DoubleSide,
     });
-  const paint = mat('vehicle-paint-and-trim', s.color, 0.32, 0.36);
+  const finish = PAINT_FINISHES[f.paint ?? 'metallic'];
+  if (finish === undefined) throw new Error(`${s.id}: unknown paint finish ${f.paint}`);
+  const lacquer = (name, color) =>
+    new T.MeshPhysicalMaterial({ name, color, ...finish, flatShading: true, side: T.DoubleSide });
+  const paint = lacquer('vehicle-paint-and-trim', s.color);
   const black = mat('rubber-and-trim', '#20272c', 0.03, 0.8);
   const rubber = mat('tire-rubber', '#24292b', 0, 0.95);
   const chrome = mat('satin-alloy', '#a4b0b6', 0.75, 0.3);
@@ -176,10 +281,12 @@ export function roadVehicleModel(s) {
   // Rim type: 'alloy' spoked car wheels, 'steel' commercial disc wheels or a 'hubcap' cover;
   // dually doubles the rear tires.
   const wheelStyle = f.wheelStyle ?? 'alloy',
-    alloyStyles = ['alloy', 'split', 'multi', 'mesh', 'dial', 'aero'],
+    alloyStyles = ['alloy', 'split', 'multi', 'mesh', 'dial', 'aero', 'propeller'],
     wheelFinish = f.wheelFinish ?? 'silver';
   const darkAlloy = wheelFinish === 'dark' ? mat('graphite-alloy', '#3b4247', 0.6, 0.4) : chrome;
-  const roofPaint = f.roofColor ? mat('contrast-roof', f.roofColor, 0.25, 0.4) : paint;
+  const roofPaint = f.roofColor ? lacquer('contrast-roof', f.roofColor) : paint;
+  // accentColor (#hex): the painted accent trim of garnish 'accent' (Veloster's red lip line).
+  const accentTrim = lacquer('accent-trim', f.accentColor ?? '#c8102e');
   const endWidth = (end) => (W / 2) * (end > 0 ? f.frontTaper : f.rearTaper);
   // Setback of the plan outline at lateral offset x (the rounded corner profile when present);
   // the fascia conform uses it without y. Given a height y, a rounded corner also follows the
@@ -492,11 +599,39 @@ export function roadVehicleModel(s) {
     const k = Math.max(0, Math.min(1, (kinkZ - z) / kinkRun));
     return (1 - beltKink) * lin + beltKink * k * k * (3 - 2 * k);
   };
+  // beltStep (m) drops the window line that far over beltStepRun (m) behind beltStepAt (z/L,
+  // default -0.22: the rear of a sliding door's glass), then climbs back to the rear glass's
+  // foot, so the quarter glass sits a step lower (the Odyssey's 'lightning bolt'). The side
+  // glass, sill ledge, shoulder and a beltTrim follow it.
+  const beltStep = Math.max(0, f.beltStep ?? 0),
+    beltStepRun = Math.max(0.02, f.beltStepRun ?? 0.12),
+    beltStepZ = L * (f.beltStepAt ?? -0.22),
+    beltStepBack = Math.max(rb + 0.05, beltStepZ - beltStepRun);
+  const beltStepAt = (z) => {
+    if (!(beltStep > 0) || z >= beltStepZ || z <= rb) return 0;
+    if (z >= beltStepBack) {
+      const k = (beltStepZ - z) / Math.max(0.01, beltStepZ - beltStepBack);
+      return beltStep * k * k * (3 - 2 * k);
+    }
+    return (beltStep * (z - rb)) / (beltStepBack - rb);
+  };
+  // cowlHeight (y/H) stands the windshield's foot and both A-pillar feet that high, above the
+  // belt across the full width (one-box vans, minivans): the hood climbs to it from the nose as
+  // one slope, and the window line climbs to the pillar foot over cowlRun (m) behind it.
+  const cowlStep = f.cowlHeight !== undefined ? Math.max(0, H * f.cowlHeight - belt) : 0,
+    cowlFoot = cowl - (f.windshieldWrap ?? (boxy ? 0.02 : 0.07)),
+    cowlRun = Math.max(0.05, f.cowlRun ?? 0.3),
+    cowlRamp = (z) => {
+      const k = Math.max(0, Math.min(1, (z - cowlFoot + cowlRun) / cowlRun));
+      return k * k * (3 - 2 * k);
+    };
   const beltLine = (z) =>
     (z > cowl ? belt : z < rb ? belt + beltRise : belt + beltRise * riseAt(z)) -
     (beltDip > 0 && z <= cowl
       ? beltDip * Math.max(0, Math.min(1, (z - dipEnd + dipRamp) / dipRamp))
-      : 0);
+      : 0) -
+    beltStepAt(z) +
+    (cowlStep > 0 && z <= cowl ? cowlStep * cowlRamp(z) : 0);
   // hoodDrop (m) sets the hood and fender tops that far below the belt at the cowl, stepping
   // down at the scuttle and rising to the fitted hood edge (a clamshell bonnet). ducktail (m)
   // dips a trunk lid or fastback deck that far ahead of its lip, so the lip kicks up to the
@@ -527,7 +662,8 @@ export function roadVehicleModel(s) {
     (z > cowl
       ? belt -
         hoodDrop +
-        (H * f.nose - belt + hoodDrop) * Math.pow((z - cowl) / (L / 2 - cowl), hoodCurve)
+        cowlStep +
+        (H * f.nose - belt + hoodDrop - cowlStep) * Math.pow((z - cowl) / (L / 2 - cowl), hoodCurve)
       : z < rb
         ? cabRake > 0 && z >= cabBack - 0.06
           ? railAt(cabBack - 0.07) +
@@ -606,7 +742,61 @@ export function roadVehicleModel(s) {
     }
     return 1 - shoulderAt(z);
   };
-  const sideX = (z, y) => widthAt(z) * sectionAt(z, y);
+  // pontoon (m) sets the doors that far inside separate front and rear fenders (PT Cruiser,
+  // SSR): between the fenders the side steps in from the running board (runningBoard, m above
+  // the sill, flush with the fenders) up to the crease, where the shoulder runs on at full width.
+  // The front fender's trailing edge falls from its top just behind the front arch and sweeps
+  // back into the running board over pontoonSweep (m); the rear fender's leading edge rises
+  // from the running board ahead of the rear arch and rolls back over it. Rows follow both
+  // edges (pontoonRows), so the steps stay crisp.
+  const pontoon = Math.max(0, f.pontoon ?? 0),
+    pontoonFront = axleFront - arch * 1.05,
+    pontoonFoot = pontoonFront - Math.max(0.05, f.pontoonSweep ?? 0.4),
+    pontoonRearFoot = axleRear + arch + 0.1,
+    pontoonRearTop = axleRear + arch * 0.2,
+    pontoonRamp = [0.05, 0.04],
+    // pontoonTop (fraction of the sill-to-belt height) lifts the band's top edge from the
+    // crease toward the belt, leaving only a rolled door top at full width (SSR).
+    pontoonHigh = Math.min(0.97, Math.max(crease, f.pontoonTop ?? crease));
+  // Lower and upper edge of the stepped-in band at z, as fractions of the sill-to-belt height.
+  const pontoonBand = (z) => {
+    const span = Math.max(0.2, beltAt(z) - clearance),
+      low = Math.min(pontoonHigh - 0.1, (f.runningBoard ?? 0.14) / span),
+      front =
+        z >= pontoonFront
+          ? 1
+          : z <= pontoonFoot
+            ? 0
+            : ((z - pontoonFoot) / (pontoonFront - pontoonFoot)) ** 2,
+      back =
+        z <= pontoonRearTop
+          ? 1
+          : z >= pontoonRearFoot
+            ? 0
+            : Math.sqrt((pontoonRearFoot - z) / (pontoonRearFoot - pontoonRearTop));
+    return [low + (pontoonHigh - low) * Math.max(front, back), pontoonHigh, span];
+  };
+  const pontoonInset = (z, y) => {
+    if (!(pontoon > 0) || z <= pontoonRearTop || z >= pontoonFront) return 0;
+    const [lo, hi, span] = pontoonBand(z),
+      t = (y - clearance) / span;
+    return (
+      pontoon *
+      Math.max(0, Math.min(1, (t - lo) / (pontoonRamp[0] / span))) *
+      Math.max(0, Math.min(1, (hi - t) / (pontoonRamp[1] / span)))
+    );
+  };
+  // Mesh rows at both ramps of the band (all at the crease where there is none).
+  const pontoonRows = (z) => {
+    const [lo, hi, span] = pontoonBand(z),
+      a = Math.min(lo, hi),
+      b = Math.min(lo + pontoonRamp[0] / span, hi);
+    // No band (inside a fender): every row exactly at its top, so the nose's deduplicated rows
+    // keep one count at every station.
+    if (lo > hi - 1e-6) return [hi, hi, hi, hi];
+    return [a, b, Math.max(b, hi - pontoonRamp[1] / span), hi];
+  };
+  const sideX = (z, y) => widthAt(z) * sectionAt(z, y) - (pontoon > 0 ? pontoonInset(z, y) : 0);
   // Half-width of the body's top edge (the shoulder line the hood, deck and sills start from).
   const topX = (z) => widthAt(z) * (1 - shoulderAt(z));
   // The side glass stands inboard of that shoulder: glassBase (/W) is the half-width of the
@@ -645,7 +835,9 @@ export function roadVehicleModel(s) {
     deckFractions = [...deckKnots.map(([u]) => u), ...domeKnots]
       .sort((a, b) => a - b)
       .flatMap((u) => (u ? [-u, u] : [0]))
-      .sort((a, b) => a - b);
+      .sort((a, b) => a - b),
+    // The dome's columns run on the hood only, not across a rear deck or bed floor.
+    rearDeckFractions = deckFractions.filter((u) => !domeKnots.includes(Math.abs(u)));
   // By default the ridge only just stands proud of the hood's edge and stays below its centre.
   const fenderPeak = f.fenderPeak ?? (boxy ? 0 : Math.min(0.012, 0.3 * (f.hoodSculpt ?? 0.045))),
     deckPeak = f.deckPeak ?? 0;
@@ -710,9 +902,13 @@ export function roadVehicleModel(s) {
   // A dropped hood or a window dip steps at the scuttle; the dip and a ducktail need their own
   // stations to keep their shape.
   if (hoodDrop || beltDip) stations.add(cowl + 0.0001);
+  // A raised cowl's window line climbs to the pillar foot over its own stations.
+  if (cowlStep > 0) for (const k of [0, 0.5, 1]) stations.add(cowlFoot - cowlRun * k);
   if (glassDrop) stations.add(rb - 0.0001);
   if (beltDip) for (const z of [dipEnd - dipRamp, dipEnd]) stations.add(z);
   if (beltKink) for (const k of [0, 0.25, 0.5, 0.75, 1]) stations.add(kinkZ - kinkRun * k);
+  if (beltStep > 0)
+    for (const k of [0, 0.5, 1]) stations.add(beltStepZ - (beltStepZ - beltStepBack) * k);
   if (ducktail)
     for (const s of [0.25, 0.5, 0.62, 0.75, 0.86, 0.94]) stations.add(rb - s * (rb + L / 2));
   // The tail is drawn with extra rows from where it starts to lean (behind the rear arch): its
@@ -723,6 +919,12 @@ export function roadVehicleModel(s) {
   // Likewise the nose ahead of the front arch carries extra rows for its lean and chin.
   const noseStart = axleFront + arch + 0.02;
   stations.add(noseStart);
+  // Pontoon fender edges: stations along both curves, so the band's rows follow them.
+  if (pontoon > 0)
+    for (const k of [0, 0.2, 0.35, 0.5, 0.63, 0.74, 0.84, 0.92, 0.97, 1]) {
+      stations.add(pontoonFoot + (pontoonFront - pontoonFoot) * k);
+      stations.add(pontoonRearFoot - (pontoonRearFoot - pontoonRearTop) * k * k);
+    }
   const zs = [...stations].filter((z) => z >= -L / 2 && z <= L / 2).sort((a, b) => a - b);
   // A pickup bed is about 0.55 m deep below its rails, not a well down to the sills.
   const bedFloor = Math.max(clearance + 0.3, belt - 0.56);
@@ -733,7 +935,10 @@ export function roadVehicleModel(s) {
   // not move.
   const rows = sectionKnots.map(([t]) => t);
   // Side rows at z: the knots there (a door crease's row moves with z).
-  const sideRows = (z) => knotsAt(z).map(([t]) => t);
+  const sideRows = (z) =>
+    pontoon > 0
+      ? [...knotsAt(z).map(([t]) => t), ...pontoonRows(z)].sort((a, b) => a - b)
+      : knotsAt(z).map(([t]) => t);
   const noseRows = (z) =>
     [...new Set([...sideRows(z), 0.2, 0.3, 0.4, 0.5, 0.6])].sort((a, b) => a - b);
   const rowsAt = (z) => {
@@ -791,7 +996,7 @@ export function roadVehicleModel(s) {
       ? f.bumperIntake
       : [f.bumperIntake ?? 0, f.bumperIntake ?? 0];
   // 'grey' is unpainted textured plastic (van and work-truck bumpers, rockers).
-  const greyTrim = [f.bumperFinish, f.rockerFinish].flat().includes('grey')
+  const greyTrim = [f.bumperFinish, f.rockerFinish, f.rubStripFinish].flat().includes('grey')
     ? mat('textured-trim', '#50575b', 0.04, 0.85)
     : black;
   const trimMaterial = (finish) =>
@@ -800,34 +1005,127 @@ export function roadVehicleModel(s) {
   // The skin spans heights base..height above the sill, in the given material; a proud skin
   // (m) stands off the panel as a separate bar with a rounded face (fullest at mid-height, so a
   // chrome bar catches sky above and ground below), closed along its top, foot and ends.
-  function skin(side, from, to, height, material = black, base = 0, proud = 0) {
+  // height and base may also be functions of z (a rising rocker or bumper corner); such a skin
+  // gets extra cuts at most 0.12 m apart so its edge curves smoothly. skinOptions.follow puts a
+  // flat skin on the body's own rows too; skinOptions.off (m) stands it further off the panel.
+  function skin(side, from, to, heightOf, material = black, baseOf = 0, proud = 0, skinOptions) {
+    const varying = typeof heightOf === 'function' || typeof baseOf === 'function',
+      skinAt = (v, z) => (typeof v === 'function' ? v(z) : v),
+      skinOff = skinOptions?.off ?? 0.004;
     const cuts = [from, ...zs.filter((z) => z > from && z < to), to];
+    if (varying)
+      for (let i = cuts.length - 1; i > 0; i--) {
+        const n = Math.ceil((cuts[i] - cuts[i - 1]) / 0.12 - 1e-9);
+        for (let j = n - 1; j > 0; j--)
+          cuts.splice(i, 0, cuts[i - 1] + ((cuts[i] - cuts[i - 1]) * j) / n);
+      }
+    const height = varying ? Math.max(...cuts.map((z) => skinAt(heightOf, z))) : heightOf,
+      base = varying ? Math.min(...cuts.map((z) => skinAt(baseOf, z))) : baseOf;
     const point = (
       z,
       k,
       off = proud ? 0.004 + proud * (0.5 + 0.5 * Math.sin(Math.PI * k)) : 0.004,
     ) => {
       const low = bottomAt(z),
-        top = Math.max(0, Math.min(height, beltAt(z) - low - 0.05)),
-        foot = Math.min(top, base),
-        y = low + (base > 0 ? foot + (top - foot) * k : top * k),
-        h = 0.002,
+        hz = skinAt(heightOf, z),
+        bz0 = skinAt(baseOf, z),
+        top = Math.max(0, Math.min(hz, beltAt(z) - low - 0.05)),
+        foot = Math.min(top, bz0),
+        y = low + (bz0 > 0 ? foot + (top - foot) * k : top * k);
+      return skinPoint(z, y, off);
+    };
+    // Offset along the outward plan normal, so the skin also clears the ends.
+    const skinPoint = (z, y, off) => {
+      const h = 0.002,
         slope = (sideX(z + h, y) - sideX(z - h, y)) / (2 * h),
         n = Math.hypot(1, slope);
-      // Offset along the outward plan normal, so the skin also clears the ends.
       return [side * (sideX(z, y) + off / n), y, z - (slope * off) / n];
+    };
+    // In the body-row path a cut between two body stations takes the panel's own chord there
+    // (lerped between the stations), so a waisted or curved side cannot swallow the skin.
+    const skinBracket = (z) => {
+      const hi = zs.findIndex((s) => s >= z - 1e-9);
+      return hi <= 0 || Math.abs(zs[hi] - z) < 1e-9
+        ? undefined
+        : [zs[hi - 1], zs[hi], (z - zs[hi - 1]) / (zs[hi] - zs[hi - 1])];
+    };
+    const bodyPoint = (z, y, off) => {
+      const span = skinBracket(z);
+      if (!span) return skinPoint(z, y, off);
+      const [za, zb, t] = span,
+        xa = sideX(za, y),
+        xb = sideX(zb, y),
+        slope = (xb - xa) / (zb - za),
+        n = Math.hypot(1, slope);
+      return [side * (xa + (xb - xa) * t + off / n), y, z - (slope * off) / n];
+    };
+    const bodyRowY = (z, row) => {
+      const span = skinBracket(z),
+        yOf = (s) => Math.max(bottomAt(s), clearance + (beltAt(s) - clearance) * row);
+      return span ? yOf(span[0]) + (yOf(span[1]) - yOf(span[0])) * span[2] : yOf(z);
     };
     // Rows at most 0.2 m apart, so a tall skin follows the leaning fascia instead of cutting
     // its chord under the body panel.
     const rows = Math.max(proud > 0 ? 4 : 2, Math.ceil((height - base) / 0.2 - 1e-9));
-    for (let i = 1; i < cuts.length; i++)
-      for (const [k0, k1] of Array.from({ length: rows }, (_, j) => [j / rows, (j + 1) / rows]))
-        face(
-          details,
-          [point(cuts[i - 1], k0), point(cuts[i], k0), point(cuts[i], k1), point(cuts[i - 1], k1)],
-          material,
-          [side, 0, 0],
-        );
+    if ((varying || skinOptions?.follow) && !(proud > 0))
+      // A varying skin takes the body's own rows (clamped to its foot and top), so its facets lie
+      // on the panel's and never chord under a section knot.
+      for (let i = 1; i < cuts.length; i++) {
+        const a = cuts[i - 1],
+          b = cuts[i],
+          rowSet = (z) =>
+            b <= tailStart + 1e-6 || a >= noseStart - 1e-6 ? rowsAt(z) : sideRows(z),
+          ys = [a, b].map((z) => {
+            const low = bottomAt(z),
+              top = Math.max(0, Math.min(skinAt(heightOf, z), beltAt(z) - low - 0.05)),
+              y0 = low + Math.min(top, skinAt(baseOf, z)),
+              y1 = low + top;
+            return [y0, ...rowSet(z).map((t) => Math.min(y1, Math.max(y0, bodyRowY(z, t)))), y1];
+          });
+        for (let j = 1; j < Math.min(ys[0].length, ys[1].length); j++)
+          face(
+            details,
+            [
+              bodyPoint(a, ys[0][j - 1], skinOff),
+              bodyPoint(b, ys[1][j - 1], skinOff),
+              bodyPoint(b, ys[1][j], skinOff),
+              bodyPoint(a, ys[0][j], skinOff),
+            ],
+            material,
+            [side, 0, 0],
+          );
+      }
+    else {
+      // A tall flat skin from the sill takes one more row at the section's tuck knot (t 0.1), so
+      // its lowest facet does not chord inside the tucked-under foot of the panel (flecks of
+      // body colour showed through at the lower bumper corners).
+      const tuckRow = !(proud > 0) && !(base > 0) && (height - base) / rows > 0.1;
+      const kRows = (z) => {
+        const ks = Array.from({ length: rows + 1 }, (_, j) => j / rows);
+        if (!tuckRow) return ks;
+        const low = bottomAt(z),
+          top = Math.max(1e-6, Math.min(skinAt(heightOf, z), beltAt(z) - low - 0.05)),
+          k = (clearance + 0.1 * (beltAt(z) - clearance) - low) / top;
+        ks.splice(1, 0, Math.min(ks[1] * 0.9, Math.max(ks[1] * 0.1, k)));
+        return ks;
+      };
+      for (let i = 1; i < cuts.length; i++) {
+        const ka = kRows(cuts[i - 1]),
+          kb = kRows(cuts[i]);
+        for (let j = 1; j < ka.length; j++)
+          face(
+            details,
+            [
+              point(cuts[i - 1], ka[j - 1]),
+              point(cuts[i], kb[j - 1]),
+              point(cuts[i], kb[j]),
+              point(cuts[i - 1], ka[j]),
+            ],
+            material,
+            [side, 0, 0],
+          );
+      }
+    }
     if (proud > 0) {
       for (let i = 1; i < cuts.length; i++)
         for (const [k, up] of [
@@ -862,6 +1160,7 @@ export function roadVehicleModel(s) {
   // far the bumper runs along the side past the plan corner (default: a chrome bar 0.12 m, so
   // it stops short of the arch as a step bumper does; others reach the arch).
   const bumperWrap = Array.isArray(f.bumperWrap) ? f.bumperWrap : [f.bumperWrap, f.bumperWrap];
+  const perEndRise = (value) => (Array.isArray(value) ? value : [value, value]);
   const bumper = (side, i, start, stop) => {
     const wrap = bumperWrap[i] ?? (bumperFinish[i] === 'chrome' ? 0.12 : undefined),
       corner = i === 0 ? noseRound + 1.3 * (f.noseCorner ?? 0) : tailRound + 1.3 * tailCorner,
@@ -869,12 +1168,28 @@ export function roadVehicleModel(s) {
       to = wrap !== undefined && i === 1 ? Math.min(stop, -L / 2 + corner + wrap) : stop;
     const intake = bumperFinish[i] === 'black' ? 0 : Math.min(bumperIntake[i], bumperTrim[i]);
     if (intake > 0) skin(side, from, to, intake);
+    // bumperRise (m, or [front, rear]) lifts the bumper's top edge toward the plan corners,
+    // eased in from bumperRiseFrom (fraction of the end's half-width; default 0.6) to that much
+    // extra height at the corner and along the side to the arch, so the cladding climbs round
+    // the fog lamps to the headlamps' foot (Outback) or wraps up beside a van's grille.
+    const riseBy = perEndRise(f.bumperRise)[i] ?? 0,
+      riseFrom = Math.min(0.95, perEndRise(f.bumperRiseFrom ?? 0.6)[i] ?? 0.6),
+      bumperTop =
+        riseBy > 0
+          ? (z) => {
+              const u = Math.max(
+                0,
+                Math.min(1, (widthAt(z) / endWidth(i === 0 ? 1 : -1) - riseFrom) / (1 - riseFrom)),
+              );
+              return bumperTrim[i] + riseBy * u * u * (3 - 2 * u);
+            }
+          : bumperTrim[i];
     if (intake < bumperTrim[i])
       skin(
         side,
         from,
         to,
-        bumperTrim[i],
+        bumperTop,
         bumperMaterial(i),
         intake,
         bumperFinish[i] === 'chrome' ? 0.03 : 0,
@@ -924,9 +1239,50 @@ export function roadVehicleModel(s) {
         // Broad flare: a black band around the opening, standing flareDepth proud at the lip
         // and meeting the panel flush at its outer edge, with legs down to the sill. It is
         // flare wide at the legs and flareTop over the crown; flareShape squares its outer edge.
+        // flareProfile 'trapezoid': the outer edge is straight legs leaning in by flareLean (m)
+        // to a flat top with flareChamfer (m) corners, the angular cladding of current
+        // crossovers (RAV4, Forester), met by the ray from the hub through each lip point.
+        const trapezoidFlare =
+          f.flareProfile === 'trapezoid'
+            ? (() => {
+                const wd = arch + flare,
+                  ht = arch + flareTop,
+                  lean = f.flareLean ?? 0.06,
+                  cut = f.flareChamfer ?? 0.1,
+                  poly = [
+                    [wd, 0],
+                    [wd - lean, ht - cut],
+                    [wd - lean - cut, ht],
+                    [lean + cut - wd, ht],
+                    [lean - wd, ht - cut],
+                    [-wd, 0],
+                  ];
+                return (theta) => {
+                  const dx = Math.cos(theta),
+                    dy = Math.sin(theta);
+                  for (let e = 1; e < poly.length; e++) {
+                    const [ax, ay] = poly[e - 1],
+                      ex = poly[e][0] - ax,
+                      ey = poly[e][1] - ay,
+                      den = dx * ey - dy * ex;
+                    if (Math.abs(den) < 1e-12) continue;
+                    const t = (ax * ey - ay * ex) / den,
+                      u = (ax * dy - ay * dx) / den;
+                    if (t > 0 && u >= -1e-9 && u <= 1 + 1e-9) return [t * dx, t * dy];
+                  }
+                  return [wd * dx, ht * dy];
+                };
+              })()
+            : undefined;
         const outer = arc.map((_, i) => {
-          const c = Math.cos((i * Math.PI) / 24),
-            z = a + Math.sign(c) * Math.pow(Math.abs(c), 2 / flareShape) * (arch + flare),
+          const c = Math.cos((i * Math.PI) / 24);
+          if (trapezoidFlare) {
+            const [dz, dy] = trapezoidFlare((i * Math.PI) / 24),
+              z = a + dz,
+              y = R + dy;
+            return [side * (sideX(z, y) + 0.004), y, z];
+          }
+          const z = a + Math.sign(c) * Math.pow(Math.abs(c), 2 / flareShape) * (arch + flare),
             y = R + (arch + flareTop) * Math.pow(Math.max(0, 1 - c * c), 1 / flareShape);
           return [side * (sideX(z, y) + 0.004), y, z];
         });
@@ -954,10 +1310,40 @@ export function roadVehicleModel(s) {
     // at the rocker's top edge (or 0.12 m above the sill without one).
     const doorFrom = axleRear + arch + flare * 0.5,
       doorTo = axleFront - arch - flare * 0.5;
-    if (rocker > 0) skin(side, doorFrom, doorTo, rocker, trimMaterial(f.rockerFinish));
+    // rockerRise (m, or [m, from]) lifts the rocker's top edge toward the rear: eased in from
+    // `from` (0-1 of the door run behind the front arch; default 0) to that much extra height
+    // at the rear arch, a wedge or swoosh of cladding (Trax, Seagull).
+    const [rockerLift, rockerLiftFrom] = Array.isArray(f.rockerRise)
+        ? f.rockerRise
+        : [f.rockerRise ?? 0, 0],
+      rockerTop =
+        rockerLift > 0
+          ? (z) => {
+              const u = Math.max(
+                0,
+                Math.min(
+                  1,
+                  ((doorTo - z) / (doorTo - doorFrom) - rockerLiftFrom) /
+                    Math.max(0.05, 1 - rockerLiftFrom),
+                ),
+              );
+              return rocker + rockerLift * u * u * (3 - 2 * u);
+            }
+          : rocker;
+    if (rocker > 0) skin(side, doorFrom, doorTo, rockerTop, trimMaterial(f.rockerFinish));
     if (f.rockerStrip && f.rockerStrip !== 'none') {
-      const y = rocker > 0 ? rocker : 0.12;
-      skin(side, doorFrom, doorTo, y + 0.013, trimMaterial(f.rockerStrip), y - 0.013, 0.006);
+      const y = rocker > 0 ? rockerTop : 0.12;
+      if (typeof y === 'function')
+        skin(
+          side,
+          doorFrom,
+          doorTo,
+          (z) => y(z) + 0.013,
+          trimMaterial(f.rockerStrip),
+          (z) => y(z) - 0.013,
+          0.006,
+        );
+      else skin(side, doorFrom, doorTo, y + 0.013, trimMaterial(f.rockerStrip), y - 0.013, 0.006);
     }
     // sideSteps: running boards ('board', a flat step on brackets) or tube steps ('tube', a
     // bent rail with step pads) between the arches below the sill, in sideStepFinish (black or
@@ -1013,9 +1399,19 @@ export function roadVehicleModel(s) {
     );
   }
   // Bonnet and deck skins: a crowned panel between crisp edges and the fender tops (deckLift).
+  // hoodFinish 'black' or 'roof' (the roof's colour) paints the bonnet between its shut lines
+  // (inboard of hoodEdge), so a two-tone band runs bonnet, pillars, roof (i3).
+  const bonnetMaterial =
+    f.hoodFinish === 'black'
+      ? black
+      : f.hoodFinish === 'roof'
+        ? f.blackRoof
+          ? black
+          : roofPaint
+        : undefined;
   function deck(a, b, isBed = false) {
     const cuts = [...new Set([a, ...zs.filter((z) => z > a && z < b), b])],
-      fractions = deckFractions;
+      fractions = a >= cowl ? deckFractions : rearDeckFractions;
     for (let j = 1; j < cuts.length; j++)
       for (let k = 1; k < fractions.length; k++) {
         const point = (z, x) => [
@@ -1029,7 +1425,18 @@ export function roadVehicleModel(s) {
           point(cuts[j], fractions[k]),
           point(cuts[j], fractions[k - 1]),
         ];
-        face(shell, quad, isBed || inRearPanel(quad) ? black : paint, [0, 1, 0]);
+        face(
+          shell,
+          quad,
+          isBed || inRearPanel(quad)
+            ? black
+            : bonnetMaterial &&
+                a >= cowl &&
+                Math.max(Math.abs(fractions[k - 1]), Math.abs(fractions[k])) <= hoodEdge + 1e-9
+              ? bonnetMaterial
+              : paint,
+          [0, 1, 0],
+        );
       }
   }
   deck(cowl, L / 2);
@@ -1039,31 +1446,15 @@ export function roadVehicleModel(s) {
     deck(-L / 2, cabBack, true);
   } else deck(-L / 2, rb, pickup);
   cabin.box([W * 0.87, 0.035, cowl - rb], [0, clearance + 0.02, (cowl + rb) / 2], black);
-  for (const end of [-1, 1]) {
-    const z = end * (L / 2 - 0.015),
-      w = endWidth(end),
-      y = clearance + 0.11,
-      b = end > 0 ? 0 : 1;
-    // The low strip takes a chrome or body-colour bumper's finish unless its intake band covers it.
-    const strip =
-      bumperFinish[b] !== 'black' && bumperTrim[b] > 0 && bumperIntake[b] < 0.16
-        ? bumperMaterial(b)
-        : f.cladding || pickup
-          ? black
-          : paint;
-    if (!endProfiles[end > 0 ? 1 : 0])
-      (end > 0 ? front : rear).box([w * 1.65, 0.1, 0.07], [0, y, z], strip);
-    // On a rounded corner the strip follows the tucked lower panel, not the full-width outline.
-    else
-      for (let i = 0; i < 22; i++) {
-        const x = w * 0.825 * ((i + 0.5) / 11 - 1);
-        (end > 0 ? front : rear).box(
-          [(w * 1.65) / 22, 0.1, 0.07],
-          [x, y, z + end * (endOffset(x, end) - endOffset(x, end, y))],
-          strip,
-        );
-      }
-  }
+  // The low valance strip (clearance + 0.06 to 0.16 m) across each end takes a chrome, grey or
+  // body-colour bumper's finish; a black bumper or a black intake band that covers it is black.
+  const lowStripMaterial = (b) =>
+    bumperFinish[b] !== 'black' && bumperTrim[b] > 0 && bumperIntake[b] < 0.16
+      ? bumperMaterial(b)
+      : f.cladding || pickup || bumperTrim[b] >= 0.16
+        ? black
+        : paint;
+  // (The strip follows the tucked lower skin; it is drawn with the fascia optics below.)
   if (clearance > 0.18) {
     // A raised body shows what it stands on: an undertray, and on body-on-frame trucks the rails,
     // crossmembers and the live rear axle with its differential, instead of sky under the sills.
@@ -1204,16 +1595,38 @@ export function roadVehicleModel(s) {
     .sort((a, b) => a - b);
   const across = [-1, -0.75, -0.4, 0, 0.4, 0.75, 1];
   const roofPoint = (z, u) => [u * roofWAt(z), roofEdge(z) + roofCrown * (1 - u * u), z];
+  // roofBubble (m) sinks a shallow valley roofBubbleWidth (/W, default 0.25) wide down the
+  // roof's centre between two crowns, a double-bubble roof; it fades out over 0.15 m at both
+  // headers so the glass still meets the roof (Supra, Zagato bodies).
+  const roofBubble = f.openTop ? 0 : Math.max(0, f.roofBubble ?? 0),
+    bubbleHalf = (W * (f.roofBubbleWidth ?? 0.25)) / 2,
+    roofAcross = roofBubble
+      ? [-1, -0.75, -0.55, -0.38, -0.22, -0.1, 0, 0.1, 0.22, 0.38, 0.55, 0.75, 1]
+      : across,
+    bubblePoint = (z, u) => {
+      const p = roofPoint(z, u),
+        k = Math.max(0, 1 - Math.abs(p[0]) / bubbleHalf),
+        fade = Math.max(0, Math.min(1, (rf - z) / 0.15, (z - rr) / 0.15));
+      p[1] -= roofBubble * fade * Math.sin((k * Math.PI) / 2) ** 2;
+      return p;
+    };
   for (let i = 1; !f.openTop && i < roofSections.length; i++) {
-    for (let j = 1; j < across.length; j++)
+    for (let j = 1; j < roofAcross.length; j++)
       face(
         shell,
-        [
-          roofPoint(roofSections[i - 1], across[j - 1]),
-          roofPoint(roofSections[i - 1], across[j]),
-          roofPoint(roofSections[i], across[j]),
-          roofPoint(roofSections[i], across[j - 1]),
-        ],
+        roofBubble
+          ? [
+              bubblePoint(roofSections[i - 1], roofAcross[j - 1]),
+              bubblePoint(roofSections[i - 1], roofAcross[j]),
+              bubblePoint(roofSections[i], roofAcross[j]),
+              bubblePoint(roofSections[i], roofAcross[j - 1]),
+            ]
+          : [
+              roofPoint(roofSections[i - 1], across[j - 1]),
+              roofPoint(roofSections[i - 1], across[j]),
+              roofPoint(roofSections[i], across[j]),
+              roofPoint(roofSections[i], across[j - 1]),
+            ],
         f.blackRoof ? black : f.roofGlass ? roofGlass : roofPaint,
         [0, 1, 0],
       );
@@ -1225,6 +1638,26 @@ export function roadVehicleModel(s) {
       0.024,
       f.blackRoof ? black : roofPaint,
     );
+  // roofFrame (m): over a glass roof, a rail that wide along each roof edge from header to
+  // header in the roof colour, so the canopy has a frame (Lucid Air's satin-silver frame; pair
+  // it with aPillar and dPillar 'roof').
+  if (f.roofFrame > 0 && f.roofGlass && !f.openTop)
+    for (const side of [-1, 1])
+      for (let i = 1; i < roofSections.length; i++) {
+        const a = roofSections[i - 1],
+          b = roofSections[i],
+          rail = (z, inner) => {
+            const u = side * (inner ? Math.max(0, 1 - f.roofFrame / roofWAt(z)) : 1),
+              p = roofPoint(z, u);
+            return [p[0], p[1] + 0.003, z];
+          };
+        face(
+          details,
+          [rail(a, false), rail(b, false), rail(b, true), rail(a, true)],
+          f.blackRoof ? black : roofPaint,
+          [0, 1, 0],
+        );
+      }
   // Bowed windshield and backlight: each pane bulges along its normal, so its foot stands
   // steeper and its head runs into the roof. Pillars and side glass share the same edge.
   const rearGlassWidth = f.rearGlassWidth ?? Math.min(sill, topX(rb) - 0.006) / W;
@@ -1238,7 +1671,7 @@ export function roadVehicleModel(s) {
     front: {
       zBase: cowl,
       zTop: rf,
-      baseY: belt,
+      baseY: belt + cowlStep,
       topY: frontGlassY,
       width: sill,
       topWidth: roofW,
@@ -1376,12 +1809,44 @@ export function roadVehicleModel(s) {
           edge = (p) => [p[0], deckBase(edgeZ) + deckLift(edgeZ, p[0] / topX(edgeZ)), edgeZ];
         face(shell, [edge(a), edge(b), b, a], material, normal);
       }
+  // deckFairings (m): two body-colour headrest fairings on an open car's rear deck, centred
+  // behind the seats, that high at the cockpit's rear edge and fading into the deck over
+  // deckFairingLength (fraction of the deck, default 0.6); they replace the folded-top cover
+  // and roll hoops (Solstice, Z4, Boxster).
+  const deckFairings = f.openTop && f.deckFairings > 0 ? f.deckFairings : 0;
+  if (deckFairings) {
+    const run = (rb + L / 2) * Math.min(0.95, f.deckFairingLength ?? 0.6),
+      half = 0.16,
+      deckY = (x, z) => deckBase(z) + deckLift(z, x / topX(z)),
+      across = [-1, -0.75, -0.4, 0, 0.4, 0.75, 1],
+      rise = (v) => Math.pow(Math.max(0, 1 - v * v), 0.7);
+    for (const xc of [-W * 0.24, W * 0.24]) {
+      const section = [0, 0.1, 0.22, 0.36, 0.5, 0.65, 0.8, 1].map((k) => {
+        const z = rb - 0.02 - run * k,
+          h = deckFairings * (1 - 3 * k * k + 2 * k * k * k),
+          w = half * (1 - 0.35 * k);
+        return across.map((v) => {
+          const x = xc + v * w;
+          return [x, deckY(x, z) + h * rise(v) - 0.004, z];
+        });
+      });
+      for (let i = 1; i < section.length; i++)
+        for (let j = 1; j < across.length; j++)
+          face(
+            details,
+            [section[i - 1][j - 1], section[i - 1][j], section[i][j], section[i][j - 1]],
+            paint,
+            [0, 1, 0],
+          );
+      face(details, section[0], paint, [0, 0, 1]);
+    }
+  }
   if (f.openTop) {
     // An actual open passenger cell: folded fabric, rear bulkhead and two roll hoops.
     const deckY = beltLine(rb);
     cabin.box([W * 0.84, 0.24, 0.05], [0, deckY - 0.1, rb + 0.04], black);
-    details.box([W * 0.7, 0.065, 0.2], [0, deckY + 0.035, rb - 0.12], black);
-    for (const x of [-W * 0.23, W * 0.23])
+    if (!deckFairings) details.box([W * 0.7, 0.065, 0.2], [0, deckY + 0.035, rb - 0.12], black);
+    for (const x of deckFairings ? [] : [-W * 0.23, W * 0.23])
       path(
         details,
         [
@@ -1435,6 +1900,14 @@ export function roadVehicleModel(s) {
   // gives the window surround a chrome or body-colour finish.
   const frameRadius = f.frameRadius ?? 0.028,
     frameMaterial = { chrome, body: paint }[f.frameFinish] ?? black;
+  // Pillars behind the B pillar, each 'black', 'body' or 'roof' (default black with blackPillar,
+  // else body): cPillar the post between the rear door glass and a quarter window (and any
+  // dloSplit pillar); dPillar the rearmost pillar between the side glass and the rear glass (a
+  // sedan's C pillar, the blind quarter of a dloEnd body), so a body-colour D pillar can stand
+  // behind black A to C pillars (Soul) or a gloss-black D pillar behind body-colour ones.
+  const pillarFinishes = { black, body: paint, roof: f.blackRoof ? black : roofPaint },
+    cPillarMaterial = pillarFinishes[f.cPillar] ?? (f.blackPillar ? black : paint),
+    dPillarMaterial = pillarFinishes[f.dPillar] ?? (f.blackPillar ? black : paint);
   for (const side of [-1, 1]) {
     const aPillar = screenSteps.map((t) => screenPoint(screens.front, t, side));
     const cPillar = screenSteps.map((t) => screenPoint(screens.rear, t, side));
@@ -1468,10 +1941,20 @@ export function roadVehicleModel(s) {
     // The glass's lower edge from the rear forward to the A pillar's foot: up a beltKink and
     // down a beltDip notch under the mirror.
     const glassEnd = blindQuarter ? blindQuarter.end : rb + screens.rear.wrap;
-    const sillPoints = [
+    const sillStations = [
       ...(beltKink > 0 ? [1, 0.75, 0.5, 0.25, 0].map((k) => kinkZ - kinkRun * k) : []),
       ...(beltDip > 0 ? [dipEnd - dipRamp, dipEnd, aPillar[0][2]] : []),
-    ]
+      ...(cowlStep > 0 ? [0, 0.5, 1].map((k) => cowlFoot - cowlRun * k) : []),
+    ];
+    if (beltStep > 0) {
+      sillStations.push(...[1, 0.5, 0].map((k) => beltStepZ - (beltStepZ - beltStepBack) * k));
+      sillStations.sort((a, b) => a - b);
+    }
+    if (cowlStep > 0) {
+      const sorted = [...new Set(sillStations)].sort((a, b) => a - b);
+      sillStations.splice(0, sillStations.length, ...sorted);
+    }
+    const sillPoints = sillStations
       .filter((z) => z > glassEnd + 0.005 && z <= aPillar[0][2])
       .map((z) => [side * glassX(z), beltLine(z), z]);
     const windowOutline = dropped
@@ -1537,7 +2020,7 @@ export function roadVehicleModel(s) {
             face(
               shell,
               pillar.map(([x, y, z]) => [x + side * 0.004, y, z]),
-              f.blackPillar ? black : paint,
+              cPillarMaterial,
               [side, 0, 0],
             );
         }
@@ -1671,9 +2154,10 @@ export function roadVehicleModel(s) {
             .map((z) => [side * roofWAt(z), roofEdge(z) - dropAt(z), z]),
           ...pillarTop.filter(Boolean).slice(0, -1),
         ],
-        f.blackPillar ? black : paint,
+        dPillarMaterial,
         [side, 0, 0],
       );
+      if (f.quarterApplique > 0) quarterAppliqueAt(edge[0], edge.at(-1));
     } else if (!f.openTop) {
       sideGlass(fullOutline);
     } else details.rod(points[0], points[3], 0.024, black);
@@ -1719,17 +2203,136 @@ export function roadVehicleModel(s) {
     function raggedQuarter() {
       return rugged ? 0.12 : s.bodyStyle === 'sedan' || s.bodyStyle === 'coupe' ? 0.25 : 0.18;
     }
-    if (!f.openTop && !blindQuarter)
+    if (!f.openTop && !blindQuarter) {
+      const quarterFoot = [points[3][0], beltLine(rb + quarterWidth), rb + quarterWidth],
+        quarterHead = [points[2][0], roofEdge(rr + quarterWidth * 0.45), rr + quarterWidth * 0.45];
+      face(shell, [quarterFoot, ...cPillar, quarterHead], dPillarMaterial, [side, 0, 0]);
+      if (f.quarterApplique > 0) quarterAppliqueAt(quarterFoot, quarterHead);
+      // dPillarFin (0-1): a body-colour fin over a black D pillar, from its front foot at the
+      // belt rising rearward to that share of the pillar's height at the rear glass edge
+      // (the Traverse's shark fin).
+      if (f.dPillarFin > 0) {
+        const finRise = Math.min(0.95, f.dPillarFin),
+          tip = screenPoint(screens.rear, finRise, side);
+        face(
+          details,
+          [quarterFoot, ...cPillar.filter((_, i) => screenSteps[i] < finRise), tip].map(
+            ([x, y, z]) => [x + side * 0.005, y, z],
+          ),
+          paint,
+          [side, 0, 0],
+        );
+      }
+    }
+    // quarterApplique (m): a black triangle at the front of the rear quarter, quarterApplique
+    // wide along the belt and running to a point at the glass's rear top corner (the Prius's
+    // C-pillar piece over the hidden rear door handle, the Onix's gloss kick).
+    function quarterAppliqueAt(low, top) {
+      const z = Math.max(rb + 0.02, low[2] - f.quarterApplique);
       face(
-        shell,
-        [
-          [points[3][0], beltLine(rb + quarterWidth), rb + quarterWidth],
-          ...cPillar,
-          [points[2][0], roofEdge(rr + quarterWidth * 0.45), rr + quarterWidth * 0.45],
-        ],
-        f.blackPillar ? black : paint,
+        details,
+        [low, [side * glassX(z), beltLine(z), z], top].map(([x, y, pz]) => [
+          x + side * 0.005,
+          y,
+          pz,
+        ]),
+        black,
         [side, 0, 0],
       );
+    }
+    // beltTrim ('chrome', 'black'): a slim moulding along the side glass's lower edge only, from
+    // the A pillar's foot back to the last glass (following beltKink, beltDip and beltStep),
+    // standing just proud of the window seal; beltTrimKick (m) carries it that far up the rear
+    // edge of the glass (the Altima's chrome kick into the C pillar).
+    if ((f.beltTrim === 'chrome' || f.beltTrim === 'black') && !f.openTop && !f.cargoVan) {
+      const trimEnd = blindQuarter ? blindQuarter.end : rb + quarterWidth,
+        trimTop = blindQuarter
+          ? [
+              side * roofWAt(blindQuarter.top),
+              roofEdge(blindQuarter.top) - dropAt(blindQuarter.top),
+              blindQuarter.top,
+            ]
+          : [points[2][0], roofEdge(rr + quarterWidth * 0.45), rr + quarterWidth * 0.45],
+        lowerEdge = [cPillar[0], ...sillPoints, aPillar[0]],
+        k = lowerEdge.findIndex((p) => p[2] > trimEnd);
+      if (k > 0) {
+        const a = lowerEdge[k - 1],
+          b = lowerEdge[k],
+          t = (trimEnd - a[2]) / (b[2] - a[2]),
+          foot = blindQuarter
+            ? [side * glassX(trimEnd), beltLine(trimEnd), trimEnd]
+            : a.map((v, i) => v + (b[i] - v) * t),
+          kick = Math.min(
+            1,
+            Math.max(0, f.beltTrimKick ?? 0) / Math.hypot(...trimTop.map((v, i) => v - foot[i])),
+          ),
+          out = frameRadius * 0.85;
+        const line = [
+          ...(kick > 0 ? [foot.map((v, i) => v + (trimTop[i] - v) * kick)] : []),
+          foot,
+          ...lowerEdge.slice(k),
+        ].map(([x, y, z]) => [x + side * out, y + 0.004, z]);
+        path(details, line, 0.009, f.beltTrim === 'chrome' ? polished : black);
+      }
+    }
+    // dloSabre ('chrome', 'black'): a bright strip up the A pillar and along the top of the side
+    // glass that, at the rear of the glass, leaves the window frame and sweeps down and back
+    // across the D pillar onto the body, meeting the belt at dloSabreEnd (z/L; default the rear
+    // glass's foot): Tucson's chrome line, Sportage's upswept one. dloSabreWidth (m, 0.02).
+    if ((f.dloSabre === 'chrome' || f.dloSabre === 'black') && !f.openTop && !f.cargoVan) {
+      const sabreTopZ = blindQuarter ? blindQuarter.top : rr + quarterWidth * 0.45,
+        sabreEndZ = Math.min(
+          sabreTopZ - 0.05,
+          f.dloSabreEnd !== undefined ? L * f.dloSabreEnd : rb + 0.02,
+        ),
+        windowTop = (z) => [side * roofWAt(z), roofEdge(z) - dropAt(z), z],
+        top = windowTop(sabreTopZ),
+        endY = beltLine(sabreEndZ),
+        sweep = [0.2, 0.4, 0.6, 0.8, 1].map((t) => {
+          const a = (t * Math.PI) / 2,
+            z = sabreTopZ + (sabreEndZ - sabreTopZ) * Math.sin(a),
+            y = top[1] + (endY - top[1]) * (1 - Math.cos(a)),
+            u = (top[1] - y) / Math.max(0.01, top[1] - endY);
+          return [side * (roofWAt(z) + (glassX(z) - roofWAt(z)) * u), y, z];
+        });
+      const sabre = [
+        ...(dropped ? [...frontClip.below, frontClip.cut].filter(Boolean) : aPillar.slice(0, -1)),
+        ...roofSections
+          .filter((z) => z > sabreTopZ + 0.02 && z <= rf)
+          .toReversed()
+          .map(windowTop),
+        top,
+        ...sweep,
+      ].map(([x, y, z]) => [x + side * (frameRadius * 0.7), y, z]);
+      path(
+        details,
+        sabre,
+        (f.dloSabreWidth ?? 0.02) / 2,
+        f.dloSabre === 'chrome' ? polished : black,
+      );
+    }
+    // beltDart [length m, height m]: a black trim dart on the front door just under the window
+    // line, from the A pillar's foot back that far, that tall at its front and tapering to a
+    // point under the mirror (Volt).
+    if (Array.isArray(f.beltDart) && f.beltDart[0] > 0 && f.beltDart[1] > 0 && !f.openTop) {
+      const [dartRun, dartTall] = f.beltDart,
+        dartFront = aPillar[0][2],
+        dartAt = (k, low) => {
+          const z = dartFront - dartRun * k,
+            y = beltLine(z) - 0.008 - (low ? dartTall * (1 - k) : 0);
+          return [side * (sideX(z, y) + 0.005), y, z];
+        };
+      for (let i = 0; i < 4; i++) {
+        const a = i / 4,
+          b = (i + 1) / 4;
+        face(
+          details,
+          [dartAt(a, false), dartAt(b, false), dartAt(b, true), dartAt(a, true)],
+          black,
+          [side, 0, 0],
+        );
+      }
+    }
     // Below a lowered tailgate glass the D pillar ends in a body-colour face at rb, from the
     // glass foot up to the belt, between the glass edge and the shoulder.
     if (glassDrop && !f.openTop && !f.cargoVan)
@@ -1741,7 +2344,7 @@ export function roadVehicleModel(s) {
           [side * topX(rb), beltLine(rb), rb + 0.002],
           [side * W * rearGlassWidth, beltLine(rb), rb + 0.002],
         ],
-        f.blackPillar ? black : paint,
+        dPillarMaterial,
         [0, 0, -1],
       );
     // Follow the waist at every body station, including the narrow centre of a sports car.
@@ -1788,7 +2391,9 @@ export function roadVehicleModel(s) {
         [side * glassX(bz), beltLine(bz), bz],
         [side * roofWAt(bz), f.cargoVan ? frontGlassY : roofEdge(bz) - dropAt(bz), bz],
         f.cargoVan ? 0.039 : 0.046,
-        f.safetyCell ? chrome : black,
+        // coachDoors: rear-hinged rear doors close on the front doors with no pillar between
+        // them, so the post is the two doors' painted window frames (Element, RX-8).
+        f.safetyCell ? chrome : f.coachDoors ? paint : black,
       );
     if (
       !f.openTop &&
@@ -1800,7 +2405,16 @@ export function roadVehicleModel(s) {
         [side * glassX(rr + 0.08), beltLine(rr + 0.08), rr + 0.08],
         [side * roofWAt(rr + 0.08), roofEdge(rr + 0.08) - dropAt(rr + 0.08), rr + 0.08],
         0.028,
-        f.blackPillar ? black : paint,
+        // With no post at the rear door shut this post is the one ending the door glass (the
+        // Soul's black C pillar), so it takes cPillar; behind a quarter window it is the D
+        // pillar's edge.
+        f.twoDoor ||
+          (f.asymmetricDoors && side > 0) ||
+          f.cargoVan ||
+          rearShut - rr <= 0.3 ||
+          (blindQuarter && rearShut < blindQuarter.end + 0.05)
+          ? cPillarMaterial
+          : dPillarMaterial,
       );
     const twoDoor = f.twoDoor || (f.asymmetricDoors && side > 0);
     if (
@@ -1814,47 +2428,160 @@ export function roadVehicleModel(s) {
         [side * glassX(rearShut), beltLine(rearShut), rearShut],
         [side * roofWAt(rearShut), roofEdge(rearShut) - dropAt(rearShut), rearShut],
         0.034,
-        f.blackPillar ? black : paint,
+        cPillarMaterial,
       );
     // tridion ('black', 'silver'; true = black): the safety cell's sweep behind the door, a
     // contrast band tridionWidth (m) wide from the sill up to the belt (smart; pair it with
     // blackRoof, blackPillar and a rocker for the roof frame and the sill).
+    // tridionShape 'sweep' rounds the band's foot forward into the sill over the door's lower
+    // rear corner (a quarter circle tridionSweep m in radius down to the rocker's top), so the
+    // cell reads as the smart's C; the door's rear shut follows the curve.
+    const tridionBack = (twoDoor ? coupeShut : rearShut) - 0.01,
+      tridionSweep =
+        f.tridion && f.tridionShape === 'sweep' ? Math.max(0.05, f.tridionSweep ?? 0.2) : 0,
+      tridionSill = clearance + Math.max(rocker, 0.05),
+      tridionArc = (z) =>
+        tridionSill +
+        tridionSweep -
+        Math.sqrt(Math.max(0, tridionSweep ** 2 - (tridionBack + tridionSweep - z) ** 2));
     if (f.tridion) {
       const back = (twoDoor ? coupeShut : rearShut) - 0.01;
       skin(side, back - (f.tridionWidth ?? 0.18), back, 2, f.tridion === 'silver' ? chrome : black);
+      if (tridionSweep) {
+        const columns = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1].map(
+            (k) => back + tridionSweep * k,
+          ),
+          point = (z, k) => {
+            const low = bottomAt(z),
+              high = Math.max(low, Math.min(tridionArc(z), beltAt(z) - 0.05)),
+              y = low + (high - low) * k;
+            return [side * (sideX(z, y) + 0.004), y, z];
+          };
+        for (let i = 1; i < columns.length; i++)
+          for (const [k0, k1] of [
+            [0, 0.5],
+            [0.5, 1],
+          ])
+            face(
+              details,
+              [
+                point(columns[i - 1], k0),
+                point(columns[i], k0),
+                point(columns[i], k1),
+                point(columns[i - 1], k1),
+              ],
+              f.tridion === 'silver' ? chrome : black,
+              [side, 0, 0],
+            );
+      }
     }
     // Door shuts follow the side skin; handles and fuel flap stand only millimetres proud.
     for (const z of twoDoor ? [coupeShut, cowl - 0.05] : [rearShut, bz, cowl - 0.05]) {
-      const low = Math.max(clearance + 0.13, bottomAt(z) + 0.035),
+      const swept = tridionSweep > 0 && z === tridionBack + 0.01,
+        low = swept
+          ? tridionArc(tridionBack) + 0.01
+          : Math.max(clearance + 0.13, bottomAt(z) + 0.035),
         top = beltAt(z) - 0.035;
-      path(
-        details,
-        rows.map((row) => {
-          const y = low + (top - low) * row;
-          return [side * (sideX(z, y) + 0.004), y, z];
-        }),
-        0.0035,
-        black,
-      );
+      // The swept shut runs on round the tridion's corner to the sill.
+      const corner = swept
+        ? [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1].map((k) => {
+            const a = (k * Math.PI) / 2,
+              cz = z + tridionSweep * (1 - Math.cos(a)) + 0.01 * Math.sin(a),
+              y = tridionSill + 0.01 + tridionSweep * (1 - Math.sin(a));
+            return [side * (sideX(cz, y) + 0.004), y, cz];
+          })
+        : [];
+      // A coach door's trailing shut slants forward down from the belt (coachDoorSlant, m).
+      const slant = f.coachDoors && !twoDoor && z === rearShut ? (f.coachDoorSlant ?? 0.16) : 0;
+      const shut = rows.map((row) => {
+        const y = low + (top - low) * row,
+          sz = z + slant * (1 - row);
+        return [side * (sideX(sz, y) + 0.004), y, sz];
+      });
+      path(details, swept ? [...shut.reverse(), ...corner] : shut, 0.0035, black);
+    }
+    // rubStrip [y0, y1] (m above the sill): a protection band along the doors between the
+    // arches, body colour below it, in rubStripFinish ('black' by default, 'grey', 'chrome' or
+    // 'body'); rubStripSplit breaks it at the door shuts and rubStripTail runs it on behind the
+    // rear arch to the tail corner (vans).
+    if (Array.isArray(f.rubStrip)) {
+      const [stripLow, stripHigh] = f.rubStrip,
+        stripSpans = [[axleRear + arch + flare * 0.5, axleFront - arch - flare * 0.5]],
+        stripShuts = !f.rubStripSplit
+          ? []
+          : twoDoor
+            ? [coupeShut, cowl - 0.05]
+            : [rearShut, bz, cowl - 0.05];
+      if (f.rubStripTail)
+        stripSpans.push([-L / 2 + tailRound + 1.3 * tailCorner, axleRear - arch - flare * 0.5]);
+      // rubStripTaper (0-1) lowers the strip's top edge toward the front by that share of its
+      // height, a blade narrowing forward (I-Pace).
+      const stripTaper = Math.min(0.95, Math.max(0, f.rubStripTaper ?? 0)),
+        [doorZ0, doorZ1] = stripSpans[0],
+        stripTop =
+          stripTaper > 0
+            ? (z) =>
+                stripHigh -
+                (stripHigh - stripLow) *
+                  stripTaper *
+                  Math.max(0, Math.min(1, (z - doorZ0) / (doorZ1 - doorZ0))) ** 1.5
+            : stripHigh;
+      for (const [z0, z1] of stripSpans) {
+        const edges = [
+          z0,
+          ...stripShuts.filter((z) => z > z0 + 0.05 && z < z1 - 0.05).sort((a, b) => a - b),
+          z1,
+        ];
+        for (let i = 1; i < edges.length; i++)
+          skin(
+            side,
+            edges[i - 1] + (i > 1 ? 0.012 : 0),
+            edges[i] - (i < edges.length - 1 ? 0.012 : 0),
+            stripTop,
+            trimMaterial(f.rubStripFinish),
+            stripLow,
+            0,
+            { follow: true, off: 0.007 },
+          );
+      }
     }
     for (const z of twoDoor
       ? [coupeShut + 0.12]
-      : f.cargoVan
+      : f.cargoVan || f.coachDoors
         ? [bz + 0.13]
         : [bz + 0.13, rearShut + 0.15]) {
       const y = beltAt(z) - 0.105,
         x = side * (sideX(z, y) + 0.006);
-      details.box([0.025, 0.028, 0.135], [x, y, z], f.flushHandles ? black : paint);
-      if (!f.flushHandles) details.box([0.008, 0.012, 0.08], [x + side * 0.017, y, z], chrome);
+      // handleFinish ('body', 'black', 'chrome') finishes the door handles apart from the paint.
+      details.box(
+        [0.025, 0.028, 0.135],
+        [x, y, z],
+        f.flushHandles
+          ? black
+          : ({ black, chrome: polished, body: paint }[f.handleFinish] ?? paint),
+      );
+      if (!f.flushHandles && f.handleFinish !== 'chrome')
+        details.box([0.008, 0.012, 0.08], [x + side * 0.017, y, z], chrome);
     }
     // Door mirror: a rounded housing, wider than it is deep, on a short arm from the sail at
     // the door's front upper corner, behind the A-pillar foot; glass to the rear, a repeater
     // on the leading face. mirrorScale sizes it (pickups 1.3 by default; vans about 1.5; 0
     // leaves it off where a cab draws its own); above 1.2 trucks get a taller rounded head and
-    // vans a tall black box with rectangular glass.
+    // vans a tall black box with rectangular glass. mirrorFinish ('body', 'black', 'chrome',
+    // 'roof') caps the housing in gloss black, bright chrome or the contrast-roof colour instead
+    // of paint; mirrorShape 'square' draws the boxy head of an off-roader or work truck.
     const mk = f.mirrorScale ?? (pickup ? 1.3 : 1),
       vanHead = mk > 1.2 && (style === 'van' || style === 'cargo-van'),
-      mt = vanHead ? 1.4 : mk > 1.2 && boxy ? 1.2 : 1;
+      squareMirror = vanHead || f.mirrorShape === 'square',
+      mt = vanHead ? 1.4 : mk > 1.2 && boxy ? 1.2 : 1,
+      mirrorCap =
+        f.mirrorFinish === undefined
+          ? vanHead
+            ? black
+            : paint
+          : ({ body: paint, black, chrome: polished, roof: f.blackRoof ? black : roofPaint }[
+              f.mirrorFinish
+            ] ?? paint);
     if (mk > 0) {
       const mz = cowl - (f.windshieldWrap ?? (boxy ? 0.02 : 0.07)) - 0.2,
         my = belt + 0.09 + 0.055 * (mk * mt - 1) * 0.8,
@@ -1866,15 +2593,15 @@ export function roadVehicleModel(s) {
         black,
       );
       const housing = details.add(
-        vanHead
+        squareMirror
           ? new T.BoxGeometry(2, 2, 1).translate(0, 0, 0.5)
           : new T.SphereGeometry(1, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2),
-        vanHead ? black : paint,
+        mirrorCap,
         [mx, my, mz],
       );
-      housing.scale.set(0.08 * mk, 0.055 * mk * mt, 0.065 * mk);
+      housing.scale.set(0.08 * mk, 0.055 * mk * mt, (vanHead || !squareMirror ? 0.065 : 0.05) * mk);
       const mirrorGlass = details.add(
-        (vanHead ? new T.PlaneGeometry(2, 2) : new T.CircleGeometry(1, 14)).rotateY(Math.PI),
+        (squareMirror ? new T.PlaneGeometry(2, 2) : new T.CircleGeometry(1, 14)).rotateY(Math.PI),
         chrome,
         [mx, my, mz - 0.002],
       );
@@ -1968,13 +2695,77 @@ export function roadVehicleModel(s) {
         black,
       );
     }
-    if (rugged)
+    // doorHinges ('black', 'body' or 'none'): exposed hinge blocks on each door's leading edge
+    // (removable-door off-roaders); unset, offroad bodies keep their painted hinge stubs.
+    if (f.doorHinges !== undefined) {
+      if (f.doorHinges !== 'none')
+        for (const z of twoDoor ? [cowl - 0.085] : [bz + 0.045, cowl - 0.085])
+          for (const y of [beltAt(z) - 0.12, (beltAt(z) + clearance) / 2 - 0.02])
+            details.box(
+              [0.03, 0.07, 0.05],
+              [side * (sideX(z, y) + 0.014), y, z],
+              f.doorHinges === 'black' ? black : paint,
+            );
+    } else if (rugged)
       for (const z of [bz + 0.06, cowl - 0.1])
         for (const y of [belt - 0.15, belt - 0.4])
           details.box([0.035, 0.04, 0.09], [side * (sideX(z, y) + 0.012), y, z], paint);
+    // hoodLatches: black rubber T-latches on the hood's side edges hoodLatchZ (m, default 0.3)
+    // behind the face, each an upright strap on the fender side and a cross bar over the edge.
+    if (f.hoodLatches) {
+      const z = L / 2 - noseRound - (f.hoodLatchZ ?? 0.3),
+        top = beltAt(z),
+        y = top - 0.05;
+      details.box([0.016, 0.085, 0.035], [side * (sideX(z, y) + 0.008), y, z], black);
+      details.box(
+        [0.05, 0.016, 0.07],
+        [side * (sideX(z, top - 0.005) - 0.01), top + 0.004, z],
+        black,
+      );
+    }
+    // fenderTabs: upright black tabs on the front corners of the fender tops just behind the
+    // face (Bronco's trail sights), 5 cm wide, 6 cm tall and 12 cm long.
+    if (f.fenderTabs) {
+      const z = L / 2 - noseRound - 0.1,
+        u = Math.min(0.97, hoodEdge + (1 - hoodEdge) * 0.45);
+      details.box(
+        [0.05, 0.06, 0.12],
+        [side * u * topX(z), beltAt(z) + deckLift(z, u) + 0.028, z],
+        black,
+      );
+    }
+    // gearTunnel (pickups): the outline of a pass-through storage door on each bed side, from
+    // just above the sill up to under the rail, behind the cab to ahead of the rear arch, with a
+    // small release button at its top rear (Rivian R1T).
+    if (f.gearTunnel && pickup) {
+      const z0 = axleRear + arch + flare + 0.08,
+        z1 = cabBack - 0.1,
+        y0 = clearance + 0.07,
+        y1 = (bedRail ?? beltAt(z0)) - 0.07,
+        tunnelAt = (z, y) => [side * (sideX(z, y) + 0.004), y, z];
+      if (z1 - z0 > 0.2) {
+        path(
+          details,
+          [
+            [z0 + 0.03, y0],
+            [z1 - 0.03, y0],
+            [z1, y0 + 0.03],
+            [z1, y1 - 0.03],
+            [z1 - 0.03, y1],
+            [z0 + 0.03, y1],
+            [z0, y1 - 0.03],
+            [z0, y0 + 0.03],
+            [z0 + 0.03, y0],
+          ].map(([z, y]) => tunnelAt(z, y)),
+          0.0035,
+          black,
+        );
+        details.box([0.01, 0.025, 0.04], tunnelAt(z0 + 0.07, y1 - 0.05), black);
+      }
+    }
     // Side intake: at sideIntakeZ (z/L; default just ahead of the rear glass base),
     // sideIntakeDrop (m) below the belt, e.g. a door scoop or a sail vent.
-    if (f.sideIntakes) {
+    if (f.sideIntakes && typeof f.sideIntakes !== 'string') {
       const z = f.sideIntakeZ !== undefined ? L * f.sideIntakeZ : rb - 0.1,
         y = beltAt(z) - (f.sideIntakeDrop ?? 0.16),
         x = side * (sideX(z, y) - 0.002);
@@ -1982,6 +2773,199 @@ export function roadVehicleModel(s) {
       for (let i = 0; i < 4; i++)
         details.box([0.024, 0.012, 0.3], [x + side * 0.01, y - 0.07 + i * 0.045, z], chrome);
     }
+    // fenderVent: a vent, garnish or badge on the side, by default just behind the front arch at
+    // about wheel-top height. 'slot' a dark slot in a bezel (CTS), 'louvre' a dark panel with
+    // bars across (Defender, F-150), 'gill' two bright lines converging rearward (G80), 'spear'
+    // a blade tapering rearward (Continental), 'slash' a slot tilted fenderVentAngle (deg,
+    // default 30) rising rearward (Corvette), 'scuttle' a rounded ring round an amber lens
+    // (MINI), 'panel' a plain plate (badge plates, garnishes) and 'scoop' a dark recess, straight
+    // along its leading edge and rounded behind (Ford GT). fenderVentFinish ('chrome', 'black', 'body')
+    // is its bezel, bars or plate; fenderVentSize [length, height] (m); fenderVentZ (z/L of its
+    // centre) and fenderVentY (/H) move it. sideIntakes takes the same shape names for a second
+    // vent at sideIntakeZ / sideIntakeDrop, with sideIntakeSize, sideIntakeFinish and
+    // sideIntakeAngle (a Corvette's quarter scoop).
+    const sideVent = (ventShape, ventSize, ventFinishOf, ventZOf, ventYOf, ventAngle) => {
+      const [ventL, ventH] = ventSize ??
+          {
+            slot: [0.18, 0.05],
+            louvre: [0.09, 0.28],
+            gill: [0.3, 0.07],
+            spear: [0.25, 0.03],
+            slash: [0.34, 0.07],
+            scuttle: [0.13, 0.07],
+            panel: [0.06, 0.15],
+            scoop: [0.3, 0.3],
+          }[ventShape] ?? [0.2, 0.06],
+        ventFinish = ventFinishOf ?? (['louvre', 'scoop'].includes(ventShape) ? 'black' : 'chrome'),
+        ventTrim = trimMaterial(ventFinish),
+        ventTilt = ((ventAngle ?? (ventShape === 'slash' ? 30 : 0)) * Math.PI) / 180,
+        // Its length in side view, tilted.
+        ventZ = ventZOf(
+          ventL * Math.abs(Math.cos(ventTilt)) + ventH * Math.abs(Math.sin(ventTilt)),
+        ),
+        ventY = ventYOf(ventZ, ventH);
+      // The panel's own chord at (z, y): sideX lerped between the body's stations.
+      const ventSurfaceX = (z, y) => {
+        const hi = zs.findIndex((s) => s >= z);
+        if (hi <= 0) return sideX(z, y);
+        const za = zs[hi - 1],
+          zb = zs[hi];
+        return sideX(za, y) + ((sideX(zb, y) - sideX(za, y)) * (z - za)) / (zb - za);
+      };
+      // (u along the vent, + forward; v up) to the skin, the rear end tilted up by ventTilt.
+      const ventPoint = ([u, v], off) => {
+        const z = ventZ + u * Math.cos(ventTilt) + v * Math.sin(ventTilt),
+          y = ventY - u * Math.sin(ventTilt) + v * Math.cos(ventTilt);
+        return [side * (ventSurfaceX(z, y) + off), y, z];
+      };
+      const ventRound = (l, h, r) =>
+        [
+          [l / 2 - r, h / 2 - r, 0],
+          [r - l / 2, h / 2 - r, 90],
+          [r - l / 2, r - h / 2, 180],
+          [l / 2 - r, r - h / 2, 270],
+        ].flatMap(([cu, cv, a0]) =>
+          [0, 30, 60, 90].map((k) => {
+            const a = ((a0 + k) * Math.PI) / 180;
+            return [cu + r * Math.cos(a), cv + r * Math.sin(a)];
+          }),
+        );
+      // A closed outline as a filled plate, or a band between it and a grown copy (a bezel).
+      const ventFill = (outline, material, off) =>
+        face(
+          details,
+          outline.map((p) => ventPoint(p, off)),
+          material,
+          [side, 0, 0],
+        );
+      const ventBand = (inner, outer, material, off) => {
+        for (let i = 0; i < inner.length; i++) {
+          const j = (i + 1) % inner.length;
+          face(
+            details,
+            [inner[i], inner[j], outer[j], outer[i]].map((p) => ventPoint(p, off)),
+            material,
+            [side, 0, 0],
+          );
+        }
+      };
+      // An open line as a flat ribbon `width` tall.
+      const ventRibbon = (line, width, material, off) => {
+        for (let i = 1; i < line.length; i++)
+          face(
+            details,
+            [
+              [line[i - 1][0], line[i - 1][1] - width / 2],
+              [line[i][0], line[i][1] - width / 2],
+              [line[i][0], line[i][1] + width / 2],
+              [line[i - 1][0], line[i - 1][1] + width / 2],
+            ].map((p) => ventPoint(p, off)),
+            material,
+            [side, 0, 0],
+          );
+      };
+      const bezel = 0.012;
+      if (ventShape === 'gill')
+        for (const s of [-1, 1])
+          ventRibbon(
+            [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => {
+              const u = ventL / 2 - (ventL * k) / 8;
+              return [u, (s * ventH * Math.sqrt((u + ventL / 2) / ventL)) / 2];
+            }),
+            0.012,
+            ventTrim,
+            0.007,
+          );
+      else if (ventShape === 'spear')
+        ventFill(
+          [
+            [ventL / 2, ventH / 2],
+            [ventL / 2 - ventH / 2, -ventH / 2],
+            [-ventL / 2, -ventH * 0.15],
+            [-ventL / 2, ventH * 0.05],
+          ],
+          ventTrim,
+          0.008,
+        );
+      else if (ventShape === 'panel')
+        ventFill(ventRound(ventL, ventH, Math.min(ventL, ventH) * 0.2), ventTrim, 0.008);
+      else if (ventShape === 'scoop') {
+        // Straight along its leading edge and rounded behind; a lip of the finish on its front.
+        const scoopR = Math.min(ventL, ventH) / 2,
+          scoop = [
+            [ventL / 2, -ventH / 2],
+            [ventL / 2, ventH / 2],
+            ...[90, 120, 150, 180, 210, 240, 270].map((d) => {
+              const a = (d * Math.PI) / 180;
+              return [-ventL / 2 + scoopR + scoopR * Math.cos(a), (ventH / 2) * Math.sin(a)];
+            }),
+          ];
+        ventFill(scoop, black, 0.005);
+        if (ventFinish !== 'black')
+          ventFill(
+            [
+              [ventL / 2 + 0.018, -ventH / 2],
+              [ventL / 2 + 0.018, ventH / 2],
+              [ventL / 2, ventH / 2],
+              [ventL / 2, -ventH / 2],
+            ],
+            ventTrim,
+            0.008,
+          );
+      } else {
+        // slot, slash, louvre, scuttle: a dark (or amber) fill in a bezel of the finish.
+        const r =
+            ventShape === 'scuttle' ? Math.min(ventL, ventH) * 0.45 : Math.min(ventL, ventH) * 0.2,
+          inner = ventRound(ventL, ventH, r),
+          outer = ventRound(ventL + 2 * bezel, ventH + 2 * bezel, r + bezel);
+        ventFill(inner, ventShape === 'scuttle' ? amber : black, 0.005);
+        if (ventShape !== 'louvre' || ventFinish !== 'black')
+          ventBand(inner, outer, ventTrim, 0.008);
+        if (ventShape === 'louvre') {
+          // Slats standing out of the panel about every 4 cm along its longer side, so their top
+          // faces catch the light even in black.
+          const upright = ventH > ventL,
+            count = Math.max(2, Math.round((upright ? ventH : ventL) / 0.04) - 1);
+          for (let i = 1; i <= count; i++) {
+            const t = i / (count + 1) - 0.5,
+              [u, v] = upright ? [0, t * ventH] : [t * ventL, 0],
+              [, y, z] = ventPoint([u, v], 0);
+            details.box(
+              upright ? [0.014, 0.009, ventL - 0.01] : [0.014, ventH - 0.01, 0.007],
+              [side * (ventSurfaceX(z, y) + 0.008), y, z],
+              ventTrim,
+            );
+          }
+        }
+      }
+    };
+    if (f.fenderVent && f.fenderVent !== 'none')
+      sideVent(
+        f.fenderVent,
+        f.fenderVentSize,
+        f.fenderVentFinish,
+        (ventL) =>
+          f.fenderVentZ !== undefined
+            ? L * f.fenderVentZ
+            : axleFront - arch - flare - 0.06 - ventL / 2,
+        (ventZ, ventH) =>
+          f.fenderVentY !== undefined
+            ? H * f.fenderVentY
+            : Math.max(
+                clearance + ventH / 2 + 0.06,
+                Math.min(beltAt(ventZ) - ventH / 2 - 0.1, R + arch * 0.75),
+              ),
+        f.fenderVentAngle,
+      );
+    if (typeof f.sideIntakes === 'string' && f.sideIntakes !== 'none')
+      sideVent(
+        f.sideIntakes,
+        f.sideIntakeSize,
+        f.sideIntakeFinish,
+        () => (f.sideIntakeZ !== undefined ? L * f.sideIntakeZ : rb - 0.1),
+        (ventZ) => beltAt(ventZ) - (f.sideIntakeDrop ?? 0.16),
+        f.sideIntakeAngle,
+      );
     if (f.sideCladding) {
       const z = (axleFront + axleRear) / 2,
         y = clearance + 0.16;
@@ -2026,10 +3010,44 @@ export function roadVehicleModel(s) {
     for (const side of [-1, 1])
       rear.box([0.1, 0.025, 0.03], [side * 0.12, belt * 0.8, -L / 2 - 0.035], black);
   }
-  {
+  // Fuel filler door, a small body-colour flap on the driver-side quarter. fuelDoor 'round' draws
+  // a round cap fuelDoorSize (m across, 0.13) instead, 'none' leaves it off; fuelDoorFinish
+  // ('body', 'chrome', 'black'), fuelDoorSide ('left' = +X driver side, 'right'), fuelDoorZ
+  // (z/L) and fuelDoorDrop (m below the belt) place and finish it (the TT's aluminium cap, the
+  // Challenger's black racing cap, the MX-5's round door).
+  if (
+    [f.fuelDoor, f.fuelDoorFinish, f.fuelDoorSide, f.fuelDoorZ, f.fuelDoorDrop].every(
+      (v) => v === undefined,
+    )
+  ) {
     const z = axleRear - 0.3,
       y = beltAt(z) - 0.22;
     details.box([0.012, 0.13, 0.16], [sideX(z, y) + 0.002, y, z], paint);
+  } else if (f.fuelDoor !== 'none') {
+    const z = f.fuelDoorZ !== undefined ? L * f.fuelDoorZ : axleRear - 0.3,
+      y = beltAt(z) - (f.fuelDoorDrop ?? 0.22),
+      fuelSide = f.fuelDoorSide === 'right' ? -1 : 1,
+      fuelMaterial = { chrome, black, body: paint }[f.fuelDoorFinish] ?? paint,
+      // Lean the flap with the side skin (tumblehome) so it lies on the panel.
+      lean = Math.atan2(sideX(z, y + 0.05) - sideX(z, y - 0.05), 0.1),
+      at = [fuelSide * (sideX(z, y) + 0.003), y, z];
+    if (f.fuelDoor === 'round') {
+      const d = f.fuelDoorSize ?? 0.13;
+      const cap = details.add(new T.CylinderGeometry(d / 2, d / 2, 0.012, 14), fuelMaterial, at);
+      cap.rotation.z = -fuelSide * (Math.PI / 2 + lean);
+      // A painted door shows by its dark shut line: a slightly larger black disc behind it.
+      if (fuelMaterial === paint) {
+        const seam = details.add(
+          new T.CylinderGeometry(d / 2 + 0.005, d / 2 + 0.005, 0.01, 14),
+          black,
+          [at[0] - fuelSide * 0.0015, y, z],
+        );
+        seam.rotation.z = cap.rotation.z;
+      }
+    } else {
+      const flap = details.add(new T.BoxGeometry(0.012, 0.13, 0.16), fuelMaterial, at);
+      flap.rotation.z = -fuelSide * lean;
+    }
   }
   // Windscreen wipers are attached to the sloping pane.
   for (const x of [-W * 0.21, W * 0.21]) {
@@ -2050,25 +3068,140 @@ export function roadVehicleModel(s) {
     wd.rod([W * 0.11, 0.025, 0.015], [W * 0.29, 0.025, 0.015], 0.009, black);
     wd.finish();
   }
-  // hoodVents: true a vent either side of the hood, 'centre' one wider vent on its crown.
-  if (f.hoodVents)
-    for (const x of f.hoodVents === 'centre' ? [0] : [-W * 0.22, W * 0.22]) {
-      const z = (cowl + L / 2) / 2,
-        y = x
-          ? beltAt(z) + 0.04
-          : beltAt(z) + (f.hoodSculpt ?? 0.045) - fenderRise(z) + cowlLift(z),
-        w = x ? 0.23 : 0.36;
-      details.box([w, 0.015, 0.3], [x, y, z], black);
-      for (let i = 0; i < 4; i++)
-        details.box([w - 0.02, 0.012, 0.016], [x, y + 0.012, z - 0.12 + i * 0.075], chrome);
+  // hoodVents: true a vent either side of the hood, 'centre' one wider vent on its crown,
+  // 'cowl' two flush slotted vents across the scuttle just ahead of the windscreen (vans).
+  // hoodVentZ (0 the cowl .. 1 the leading edge) places them along the hood, hoodVentX (/W)
+  // the pair either side of the centre, hoodVentSize [across, along, scoop height] (m) sizes
+  // each. hoodVentStyle: 'slats' bright slats on a black box (the default), 'recess' a black
+  // opening in the skin, 'panel' a flat dark grey insert, 'scoop' a raised body-colour scoop
+  // with a black mouth facing forward. All sit on the hood skin (crown, fender rise and dome).
+  if (f.hoodVents) {
+    const ventCowl = f.hoodVents === 'cowl',
+      ventCentre = f.hoodVents === 'centre',
+      ventStyle = f.hoodVentStyle ?? (ventCowl ? 'recess' : 'slats'),
+      [ventW, ventL, ventRise = 0.05] =
+        f.hoodVentSize ?? (ventCowl ? [0.32, 0.06] : ventCentre ? [0.36, 0.3] : [0.23, 0.3]),
+      ventRun = L / 2 - cowl,
+      ventZ =
+        cowl +
+        ventRun *
+          Math.min(
+            1 - (ventL / 2 + 0.03) / ventRun,
+            Math.max((ventL / 2 + 0.02) / ventRun, f.hoodVentZ ?? (ventCowl ? 0.1 / ventRun : 0.5)),
+          ),
+      hoodSkinY = (x, z) => deckBase(z) + deckLift(z, x / topX(z)),
+      // A grid on the hood skin, lift (m) above it at (x, z).
+      ventPatch = (x0, x1, z0, z1, lift, material) => {
+        const columns = Math.max(2, Math.ceil((x1 - x0) / 0.15)),
+          rows = Math.max(1, Math.ceil((z1 - z0) / 0.08)),
+          at = (i, j) => {
+            const x = x0 + ((x1 - x0) * i) / columns,
+              z = z0 + ((z1 - z0) * j) / rows;
+            return [x, hoodSkinY(x, z) + lift(x, z), z];
+          };
+        for (let i = 0; i < columns; i++)
+          for (let j = 0; j < rows; j++)
+            face(
+              details,
+              [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)],
+              material,
+              [0, 1, 0],
+            );
+        return at;
+      };
+    const ventGrey =
+      ventStyle === 'panel' && greyTrim === black
+        ? mat('textured-trim', '#50575b', 0.04, 0.85)
+        : greyTrim;
+    for (const x of ventCentre ? [0] : [-1, 1].map((k) => k * W * (f.hoodVentX ?? 0.22))) {
+      const z = ventZ,
+        x0 = x - ventW / 2,
+        x1 = x + ventW / 2,
+        z0 = z - ventL / 2,
+        z1 = z + ventL / 2;
+      if (ventStyle === 'slats') {
+        const slope = (hoodSkinY(x, z + 0.05) - hoodSkinY(x, z - 0.05)) / 0.1,
+          y = hoodSkinY(x, z) + (x ? 0.002 : 0);
+        details.box([ventW, 0.015, ventL], [x, y, z], black).rotation.x = -Math.atan(slope);
+        for (let i = 0; i < 4; i++) {
+          const dz = ventL * (-0.4 + i * 0.25);
+          details.box(
+            [ventW - 0.02, 0.012, 0.016],
+            [x, y + slope * dz + 0.012, z + dz],
+            ventCowl ? black : chrome,
+          ).rotation.x = -Math.atan(slope);
+        }
+      } else if (ventStyle === 'scoop') {
+        // Rising from flush at its rear to ventRise at its open front.
+        const lift = (_, zz) => 0.004 + ventRise * Math.max(0, Math.min(1, (zz - z0) / ventL)),
+          top = ventPatch(x0, x1, z0, z1, lift, paint),
+          columns = Math.max(2, Math.ceil(ventW / 0.15)),
+          rows = Math.max(1, Math.ceil(ventL / 0.08));
+        for (let i = 0; i < columns; i++) {
+          const a = top(i, rows),
+            b = top(i + 1, rows);
+          face(
+            details,
+            [
+              [a[0], hoodSkinY(a[0], z1), z1],
+              [b[0], hoodSkinY(b[0], z1), z1],
+              [b[0], b[1] - 0.006, z1 + 0.002],
+              [a[0], a[1] - 0.006, z1 + 0.002],
+            ],
+            black,
+            [0, 0, 1],
+          );
+        }
+        for (const [i, out] of [
+          [0, -1],
+          [columns, 1],
+        ])
+          for (let j = 0; j < rows; j++) {
+            const a = top(i, j),
+              b = top(i, j + 1);
+            face(
+              details,
+              [
+                a,
+                b,
+                [b[0], hoodSkinY(b[0], b[2]) - 0.004, b[2]],
+                [a[0], hoodSkinY(a[0], a[2]) - 0.004, a[2]],
+              ],
+              paint,
+              [out, 0, 0],
+            );
+          }
+      } else
+        ventPatch(
+          x0,
+          x1,
+          z0,
+          z1,
+          () => (ventStyle === 'panel' ? 0.006 : 0.004),
+          ventStyle === 'panel' ? ventGrey : black,
+        );
     }
+  }
   // spoiler: a lip on the trailing edge of a trunk lid or fastback deck, a deeper roof-edge
   // spoiler over the glass of a hatch or SUV; 'wing' stands a wing on two stalks.
+  // spoilerFinish ('body', 'black', 'roof') finishes it apart from the paint (gloss-black lips
+  // on sport trims); the default is paint, or black under a blackRoof for the roof spoiler.
+  const spoilerMaterial = (fallback) =>
+    ({ body: paint, black, roof: f.blackRoof ? black : roofPaint })[f.spoilerFinish] ?? fallback;
   if (f.spoiler === 'wing') {
-    const z = -L * 0.45,
-      y = beltAt(z) + 0.095;
-    details.box([W * 0.78, 0.045, 0.16], [0, y, z], paint);
-    for (const x of [-W * 0.27, W * 0.27]) details.box([0.03, 0.1, 0.07], [x, y - 0.06, z], black);
+    // wingZ (z/L), wingHeight (m above the deck line) and wingWidth (/W, kept inside the deck's
+    // plan) size it: a factory pedestal wing stands low and inside the lid (BRZ: 0.05, 0.62).
+    const z = f.wingZ !== undefined ? L * f.wingZ : -L * 0.45,
+      y = beltAt(z) + (f.wingHeight ?? 0.095),
+      span = f.wingWidth !== undefined ? Math.min(W * f.wingWidth, 2 * topX(z) - 0.06) : W * 0.78,
+      stalk = f.wingHeight !== undefined ? f.wingHeight + 0.005 : 0.1;
+    details.box([span, 0.045, 0.16], [0, y, z], spoilerMaterial(paint));
+    for (const x of f.wingWidth !== undefined ? [-span * 0.36, span * 0.36] : [-W * 0.27, W * 0.27])
+      details.box(
+        [0.03, stalk, 0.07],
+        [x, f.wingHeight !== undefined ? y - 0.01 - stalk / 2 : y - 0.06, z],
+        black,
+      );
   } else if (f.spoiler && sedanLike) {
     // A wedge across the deck's trailing edge that follows the lid's crown and plan taper.
     const deckPoint = (z, u, rise = 0) => [u * topX(z), beltAt(z) + deckLift(z, u) + rise, z];
@@ -2077,16 +3210,17 @@ export function roadVehicleModel(s) {
       deckPoint(-L / 2 + 0.035, u, 0.035),
       deckPoint(-L / 2 + 0.035, u),
     ]);
+    const lipMaterial = spoilerMaterial(paint);
     for (let i = 1; i < lip.length; i++) {
       const [a, b] = [lip[i - 1], lip[i]];
-      face(details, [a[0], b[0], b[1], a[1]], paint, [0, 1, -0.3]);
-      face(details, [a[1], b[1], b[2], a[2]], paint, [0, 0, -1]);
+      face(details, [a[0], b[0], b[1], a[1]], lipMaterial, [0, 1, -0.3]);
+      face(details, [a[1], b[1], b[2], a[2]], lipMaterial, [0, 0, -1]);
     }
     for (const [i, x] of [
       [0, -1],
       [lip.length - 1, 1],
     ])
-      face(details, lip[i], paint, [x, 0, 0]);
+      face(details, lip[i], lipMaterial, [x, 0, 0]);
   } else if (!f.openTop && (f.spoiler || (!pickup && s.bodyStyle !== 'sedan'))) {
     // Roof-edge spoiler over a hatch or SUV's glass: it carries the roof's width and crown on
     // past the rear header (narrowing a little) and ends in a thin trailing edge, so it never
@@ -2103,7 +3237,7 @@ export function roadVehicleModel(s) {
         const p = top(u, k);
         return [p[0], p[1] - 0.004 - thick * k, p[2]];
       },
-      material = f.blackRoof ? black : paint;
+      material = spoilerMaterial(f.blackRoof ? black : paint);
     for (let j = 1; j < across.length; j++) {
       const [a, b] = [across[j - 1], across[j]];
       face(details, [top(a, 0), top(b, 0), top(b, 1), top(a, 1)], material, [0, 1, 0]);
@@ -2112,6 +3246,13 @@ export function roadVehicleModel(s) {
     }
     for (const u of [-1, 1])
       face(details, [top(u, 0), top(u, 1), under(u, 1), under(u, 0)], material, [u, 0, 0]);
+    // highStop: the centre high-mounted stop lamp, a red bar 0.25 m wide in the spoiler's
+    // trailing edge over the rear glass or doors.
+    if (f.highStop) {
+      const [, ty0, tz] = top(0, 1),
+        tall = (0.004 + thick) * 0.7;
+      rear.box([0.25, tall, 0.006], [0, ty0 - (0.004 + thick) / 2, tz - 0.002], red);
+    }
   }
   // Fascia optics that turn a corner follow the skin itself: the plan outline of the body at
   // their height (sideX), by arc length s from the centre line across the end and on along the
@@ -2226,6 +3367,85 @@ export function roadVehicleModel(s) {
     geometry.computeVertexNormals();
     return d.add(geometry, material);
   }
+  // Quads of points ([a, b, c, d]) as one mesh, each triangle wound to face toward(quad) or a
+  // fixed direction; points as skinAt gives them (at the origin, untouched by the conform).
+  function quadMesh(d, quads, material, toward) {
+    const vertices = [],
+      ab = new T.Vector3(),
+      ac = new T.Vector3(),
+      want = new T.Vector3();
+    for (const q of quads) {
+      want.fromArray(typeof toward === 'function' ? toward(q) : toward);
+      for (const [a, b, c] of [
+        [q[0], q[1], q[2]],
+        [q[0], q[2], q[3]],
+      ]) {
+        ab.fromArray(b).sub(want.clone().set(...a));
+        ac.fromArray(c).sub(want.clone().set(...a));
+        const n = ab.clone().cross(ac);
+        if (n.lengthSq() < 1e-14) continue;
+        vertices.push(...a, ...(n.dot(want) < 0 ? [...c, ...b] : [...b, ...c]));
+      }
+    }
+    if (!vertices.length) return undefined;
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+    geometry.computeVertexNormals();
+    return d.add(geometry, material);
+  }
+  // The low valance strip across each end: one band 2 cm proud of the tucked lower skin from
+  // the centre line to 0.825 of the end's half-width, closed along its top, foot and outer ends,
+  // so no seams show across a body-colour or chrome bumper.
+  for (const end of [-1, 1]) {
+    const d = end > 0 ? front : rear,
+      material = lowStripMaterial(end > 0 ? 0 : 1),
+      y0 = clearance + 0.06,
+      y1 = clearance + 0.16,
+      s1 = arcAt(end, endWidth(end) * 0.825, clearance + 0.11),
+      columns = Math.max(6, Math.ceil(s1 / 0.06)),
+      at = (side, s, y, lift) => skinAt(end, side, s, y, lift).p;
+    for (const side of [-1, 1]) {
+      skinPatch(
+        d,
+        end,
+        side,
+        0,
+        s1,
+        () => y0,
+        () => y1,
+        0.02,
+        material,
+        columns,
+      );
+      for (const [y, up] of [
+        [y0, -1],
+        [y1, 1],
+      ])
+        quadMesh(
+          d,
+          Array.from({ length: columns }, (_, i) => {
+            const a = (s1 * i) / columns,
+              b = (s1 * (i + 1)) / columns;
+            return [
+              at(side, a, y, 0),
+              at(side, b, y, 0),
+              at(side, b, y, 0.02),
+              at(side, a, y, 0.02),
+            ];
+          }),
+          material,
+          [0, up, 0],
+        );
+      const tip = at(side, s1, y0, 0),
+        back = at(side, s1 - 0.01, y0, 0);
+      quadMesh(
+        d,
+        [[tip, at(side, s1, y0, 0.02), at(side, s1, y1, 0.02), at(side, s1, y1, 0)]],
+        material,
+        tip.map((v, k) => v - back[k]),
+      );
+    }
+  }
   // Clip the line p + t d (d of unit length) to a convex outline: the [t0, t1] inside, if any.
   const chord = (outline, [px, py], [dx, dy]) => {
     let lo = Infinity,
@@ -2285,7 +3505,12 @@ export function roadVehicleModel(s) {
   // Grille and intake infill as low ridges a few millimetres proud of the opening, clipped to
   // its outline and bent round the nose: a diamond mesh, horizontal bars or vertical slats.
   // Flat, so a mesh reads as texture rather than a field of studs at three-quarter views.
-  function infill(outline, fill, material, count, depth = 0) {
+  // Cell fills (`cells`: cell = width in m, slats = uprights, stagger = row shift / cell):
+  // 'grid' an egg-crate of bars crossed by slimmer uprights; 'hex' a honeycomb of ridges round
+  // pointy-topped hexagons; 'studs' a field of low hexagonal bosses (scales); 'blocks' rows of
+  // raised bevelled tiles laid brick-wise (stagger 0.5) or in columns (stagger 0). `count` is
+  // the number of bars or rows.
+  function infill(outline, fill, material, count, depth = 0, cells = {}) {
     const ys = outline.map(([, y]) => y),
       xs = outline.map(([x]) => x),
       height = Math.max(...ys) - Math.min(...ys),
@@ -2297,7 +3522,8 @@ export function roadVehicleModel(s) {
       const pitch = fill === 'fine' ? 0.032 : Math.max(0.045, Math.min(0.07, height / 4)),
         slope = 0.55,
         run = Math.hypot(1, slope),
-        k = Math.ceil((height / 2 + (slope * width) / 2) / pitch);
+        // cells.meshReach: the outline's farthest |x| when it is off-centre (a corner vent).
+        k = Math.ceil((height / 2 + slope * (cells.meshReach ?? width / 2)) / pitch);
       for (const dir of [-1, 1])
         for (let i = -k; i <= k; i++)
           lines.push([
@@ -2314,10 +3540,57 @@ export function roadVehicleModel(s) {
       const n = count ?? 17;
       for (let i = 0; i < n; i++)
         lines.push([[Math.min(...xs) + ((i + 0.5) * width) / n, mid], [0, 1], 0.014]);
+    } else if (fill === 'grid') {
+      const n = count ?? 4,
+        m = cells.slats ?? Math.max(3, Math.round(width / 0.065)),
+        bar = Math.max(0.008, Math.min(0.02, (height / n) * 0.22));
+      for (let i = 0; i < n; i++)
+        lines.push([[0, mid - height / 2 + ((i + 0.5) * height) / n], [1, 0], bar]);
+      for (let i = 0; i < m; i++)
+        lines.push([[Math.min(...xs) + ((i + 0.5) * width) / m, mid], [0, 1], 0.008]);
+    }
+    // Hexagonal lattice (cells cellW across the flats, rows cellRow apart) centred on x = 0, so
+    // mirrored ports get mirrored cells.
+    const cellW =
+        cells.cell ??
+        (count ? height / count / 0.866 : Math.max(0.045, Math.min(0.1, height / 3.2))),
+      cellEdge = cellW / Math.sqrt(3),
+      cellRow = cellEdge * 1.5,
+      lattice = [];
+    if (fill === 'hex' || fill === 'studs')
+      for (let r = -Math.ceil(height / 2 / cellRow) - 1; r <= height / 2 / cellRow + 1; r++)
+        for (
+          let c = Math.floor(Math.min(...xs) / cellW) - 1;
+          c <= Math.ceil(Math.max(...xs) / cellW) + 1;
+          c++
+        )
+          lattice.push([(c + (r & 1 ? 0.5 : 0)) * cellW, mid + r * cellRow]);
+    if (fill === 'hex') {
+      const a = cellEdge,
+        size = Math.max(0.007, Math.min(0.014, cellW * 0.13));
+      for (const [cx, cy] of lattice)
+        for (const [[x0, y0], [x1, y1]] of [
+          [
+            [cx - cellW / 2, cy - a / 2],
+            [cx - cellW / 2, cy + a / 2],
+          ],
+          [
+            [cx - cellW / 2, cy + a / 2],
+            [cx, cy + a],
+          ],
+          [
+            [cx, cy + a],
+            [cx + cellW / 2, cy + a / 2],
+          ],
+        ])
+          lines.push([[x0, y0], [(x1 - x0) / a, (y1 - y0) / a], size, [0, a]]);
     }
     const vertices = [];
-    for (const [p, d, size] of lines) {
-      const span = chord(outline, p, d);
+    for (const [p, d, size, range] of lines) {
+      let span = chord(outline, p, d);
+      // A ranged ridge (a honeycomb edge) keeps its own ends inside the outline.
+      if (span && range)
+        span = [Math.max(span[0], range[0] - 0.01), Math.min(span[1], range[1] + 0.01)];
       if (!span || span[1] - span[0] < 0.03) continue;
       const [t0, t1] = [span[0] + 0.01, span[1] - 0.01],
         pieces = Math.ceil((t1 - t0) / 0.1),
@@ -2340,6 +3613,98 @@ export function roadVehicleModel(s) {
           const n =
             (q[1][0] - q[0][0]) * (q[2][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[2][0] - q[0][0]);
           for (const k of n < 0 ? [0, 2, 1, 0, 3, 2] : [0, 1, 2, 0, 2, 3]) vertices.push(...q[k]);
+        }
+      }
+    }
+    // Raised cells: each face fanned and wound to face forward, set back like the ridges.
+    const cellPoint = ([x, y], lift) => [x, y, zf + depth + 0.004 + lift - endOffset(x, 1, y)];
+    const cellFace = (points) => {
+      let area = 0;
+      for (const [i, [x0, y0]] of points.entries()) {
+        const [x1, y1] = points[(i + 1) % points.length];
+        area += x0 * y1 - x1 * y0;
+      }
+      const order = area < 0 ? [...points].reverse() : points;
+      for (let i = 1; i + 1 < order.length; i++) {
+        // Skip slivers left where a clamped cell meets the outline.
+        const [a, b, c] = [order[0], order[i], order[i + 1]],
+          u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+          v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        if (
+          Math.hypot(
+            u[1] * v[2] - u[2] * v[1],
+            u[2] * v[0] - u[0] * v[2],
+            u[0] * v[1] - u[1] * v[0],
+          ) < 1e-7
+        )
+          continue;
+        vertices.push(...a, ...b, ...c);
+      }
+    };
+    if (fill === 'studs') {
+      // Low six-faceted bosses, a little smaller than their cells, clamped to the outline.
+      const bottom = Math.min(...ys) + 0.006,
+        top = Math.max(...ys) - 0.006,
+        rise = Math.max(0.006, Math.min(0.016, cellW * 0.2)),
+        clamp = ([x, y]) => {
+          const yy = Math.max(bottom, Math.min(top, y)),
+            span = chord(outline, [0, yy], [1, 0]);
+          return span && [Math.max(span[0] + 0.006, Math.min(span[1] - 0.006, x)), yy];
+        };
+      for (const [cx, cy] of lattice) {
+        const centre = clamp([cx, cy]);
+        if (!centre || Math.hypot(centre[0] - cx, centre[1] - cy) > cellW * 0.3) continue;
+        const ring = Array.from({ length: 6 }, (_, i) => {
+          const t = Math.PI / 6 + (i * Math.PI) / 3;
+          return clamp([cx + Math.cos(t) * cellEdge * 0.86, cy + Math.sin(t) * cellEdge * 0.86]);
+        });
+        if (ring.some((p) => !p)) continue;
+        const apex = cellPoint(centre, rise);
+        for (let i = 0; i < 6; i++)
+          cellFace([cellPoint(ring[i], 0), cellPoint(ring[(i + 1) % 6], 0), apex]);
+      }
+    } else if (fill === 'blocks') {
+      // Rows of tiles cells.cell apart, each row shifted by stagger of a tile; each tile a
+      // bevelled block whose face leans back to catch the sky.
+      const n = count ?? Math.max(2, Math.round(height / 0.075)),
+        row = height / n,
+        // Bright tiles stand further apart, so they read as separate pieces, not a keyboard.
+        gap =
+          material === black
+            ? Math.max(0.008, Math.min(0.022, row * 0.25))
+            : Math.max(0.01, Math.min(0.03, row * 0.4)),
+        pitch = cells.cell ?? Math.max(0.07, Math.min(0.14, row * 1.7)),
+        stagger = cells.stagger ?? 0.5,
+        rise = 0.012;
+      for (let r = 0; r < n; r++) {
+        const y0 = Math.min(...ys) + r * row + gap / 2,
+          y1 = y0 + row - gap,
+          s0 = chord(outline, [0, y0], [1, 0]),
+          s1 = chord(outline, [0, y1], [1, 0]);
+        if (!s0 || !s1) continue;
+        const lo = Math.max(s0[0], s1[0]) + 0.01,
+          hi = Math.min(s0[1], s1[1]) - 0.01,
+          shift = (((r * stagger) % 1) + 1) % 1;
+        for (let c = Math.floor(lo / pitch) - 2; c <= Math.ceil(hi / pitch) + 1; c++) {
+          const x0 = Math.max(lo, (c + shift) * pitch - (pitch - gap) / 2),
+            x1 = Math.min(hi, (c + shift) * pitch + (pitch - gap) / 2);
+          if (x1 - x0 < (pitch - gap) * 0.35) continue;
+          const b = Math.min(0.007, (x1 - x0) * 0.2, (y1 - y0) * 0.25),
+            base = [
+              [x0, y0],
+              [x1, y0],
+              [x1, y1],
+              [x0, y1],
+            ].map((p) => cellPoint(p, 0)),
+            tile = [
+              [x0 + b, y0 + b, rise * 0.55],
+              [x1 - b, y0 + b, rise * 0.55],
+              [x1 - b, y1 - b, rise],
+              [x0 + b, y1 - b, rise],
+            ].map(([x, y, lift]) => cellPoint([x, y], lift));
+          cellFace(tile);
+          for (let i = 0; i < 4; i++)
+            cellFace([base[i], base[(i + 1) % 4], tile[(i + 1) % 4], tile[i]]);
         }
       }
     }
@@ -2432,9 +3797,141 @@ export function roadVehicleModel(s) {
       [gw, gy - gh],
       [-gw, gy - gh],
     ];
+  // Grille outline control for the single-port styles (not band, closed, oval, twin,
+  // three-port or the panel styles slots, slots5 and split). grilleTaper [top, waist, foot]
+  // redraws the outline from its top and foot widths (fractions of the half-width, 0..1) and the
+  // height of its widest point (fraction of the half-height from the centre, -1 foot .. 1 top);
+  // a single number is the foot width under a full-width top. grilleLowerWidth (/W) with
+  // grilleStepY (/H) steps the opening out below that height into a wider lower grille running
+  // under the lamps. grilleChamfer (m, or [top, foot]) cuts the top and foot corners and
+  // grilleRadius (m) rounds every corner. A shaped outline carries its bars and slats clipped.
+  const grilleOutlineShaped =
+    !['band', 'closed', 'oval', 'twin', 'three-port', 'slots', 'slots5', 'split'].includes(
+      s.grille,
+    ) &&
+    (f.grilleTaper !== undefined ||
+      f.grilleLowerWidth !== undefined ||
+      f.grilleChamfer !== undefined ||
+      f.grilleRadius !== undefined ||
+      f.grilleSplit !== undefined);
+  const grilleStepHalf = (W * (f.grilleLowerWidth ?? 0)) / 2,
+    grilleStepAt =
+      f.grilleLowerWidth !== undefined
+        ? Math.min(gy + gh * 0.8, Math.max(gy - gh * 0.8, H * (f.grilleStepY ?? gy / H)))
+        : undefined;
+  // Corner cut (chamfer) or fillet (radius) at every vertex the test picks, clamped to 45 % of
+  // the adjacent edges; works on concave corners (a stepped outline's notch) as well.
+  const cutGrilleCorners = (points, amount, radius) => {
+    const out = [];
+    for (const [i, p] of points.entries()) {
+      const a = points[(i + points.length - 1) % points.length],
+        b = points[(i + 1) % points.length],
+        la = Math.hypot(a[0] - p[0], a[1] - p[1]),
+        lb = Math.hypot(b[0] - p[0], b[1] - p[1]),
+        u = [(a[0] - p[0]) / (la || 1), (a[1] - p[1]) / (la || 1)],
+        v = [(b[0] - p[0]) / (lb || 1), (b[1] - p[1]) / (lb || 1)],
+        angle = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))),
+        c = amount(p);
+      if (radius > 0 && angle < Math.PI * 0.97 && la > 1e-4 && lb > 1e-4) {
+        const t = Math.min(radius / Math.tan(angle / 2), la * 0.45, lb * 0.45),
+          r = t * Math.tan(angle / 2),
+          m = Math.hypot(u[0] + v[0], u[1] + v[1]) || 1,
+          k = t / Math.cos(angle / 2),
+          centre = [p[0] + ((u[0] + v[0]) / m) * k, p[1] + ((u[1] + v[1]) / m) * k],
+          a0 = Math.atan2(p[1] + u[1] * t - centre[1], p[0] + u[0] * t - centre[0]);
+        let sweep = Math.atan2(p[1] + v[1] * t - centre[1], p[0] + v[0] * t - centre[0]) - a0;
+        if (sweep > Math.PI) sweep -= Math.PI * 2;
+        if (sweep < -Math.PI) sweep += Math.PI * 2;
+        for (let j = 0; j <= 2; j++)
+          out.push([
+            centre[0] + r * Math.cos(a0 + (sweep * j) / 2),
+            centre[1] + r * Math.sin(a0 + (sweep * j) / 2),
+          ]);
+      } else if (c > 0 && la > 1e-4 && lb > 1e-4) {
+        const ca = Math.min(c, la * 0.45),
+          cb = Math.min(c, lb * 0.45);
+        out.push([p[0] + u[0] * ca, p[1] + u[1] * ca], [p[0] + v[0] * cb, p[1] + v[1] * cb]);
+      } else out.push(p);
+    }
+    return out.filter(
+      (p, i) =>
+        Math.hypot(p[0] - out[(i + 1) % out.length][0], p[1] - out[(i + 1) % out.length][1]) > 1e-4,
+    );
+  };
+  const shapeGrilleOutline = (points) => {
+    const [cutTop, cutFoot] = Array.isArray(f.grilleChamfer)
+      ? f.grilleChamfer
+      : [f.grilleChamfer ?? 0, f.grilleChamfer ?? 0];
+    const chamfered = cutGrilleCorners(
+      points,
+      (p) => (p[1] > gy + gh - 1e-6 ? cutTop : p[1] < gy - gh + 1e-6 ? cutFoot : 0),
+      0,
+    );
+    return f.grilleRadius > 0 ? cutGrilleCorners(chamfered, () => 0, f.grilleRadius) : chamfered;
+  };
+  // Convex pieces the infill is clipped to (the outline itself unless it is stepped or split).
+  let grilleInfillPorts, grilleSplitPorts, grilleSplitBadgeY;
+  if (grilleOutlineShaped) {
+    if (f.grilleTaper !== undefined) {
+      const [top, waist, foot] = (
+          Array.isArray(f.grilleTaper) ? f.grilleTaper : [1, 1, f.grilleTaper]
+        ).map((v, i) => (i === 1 ? Math.max(-1, Math.min(1, v)) : Math.max(0, Math.min(1, v)))),
+        wy = gy + waist * gh;
+      outline = [
+        [-gw * top, gy + gh],
+        [gw * top, gy + gh],
+        [gw, wy],
+        [gw * foot, gy - gh],
+        [-gw * foot, gy - gh],
+        [-gw, wy],
+      ].filter((p, i, all) => {
+        const q = all[(i + 1) % all.length];
+        return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-4;
+      });
+    }
+    if (grilleStepAt !== undefined) {
+      const lw = Math.max(gw, grilleStepHalf),
+        sy = grilleStepAt,
+        upper = [
+          [-gw, gy + gh],
+          [gw, gy + gh],
+          [gw, sy],
+          [-gw, sy],
+        ],
+        lower = [
+          [-lw, sy],
+          [lw, sy],
+          [lw, gy - gh],
+          [-lw, gy - gh],
+        ];
+      outline = [...upper.slice(0, 3), ...lower.slice(1, 3), ...lower.slice(3), lower[0], upper[3]];
+      grilleInfillPorts = [shapeGrilleOutline(upper), shapeGrilleOutline(lower)];
+    }
+    outline = shapeGrilleOutline(outline);
+    // grilleSplit [at, gap]: two ports one above the other, split by a body-colour bar gap (m)
+    // tall centred `at` (0..1) of the grille's height up from its foot, which carries the badge.
+    if (f.grilleSplit !== undefined && grilleStepAt === undefined) {
+      const [at, gap] = Array.isArray(f.grilleSplit) ? f.grilleSplit : [f.grilleSplit, 0.04],
+        sy = gy - gh + gh * 2 * Math.max(0.15, Math.min(0.85, at)),
+        clip = (points, c, above) => {
+          const out = [],
+            inside = (p) => (above ? p[1] >= c : p[1] <= c);
+          for (const [i, p] of points.entries()) {
+            const q = points[(i + 1) % points.length];
+            if (inside(p)) out.push(p);
+            if (inside(p) !== inside(q))
+              out.push([p[0] + ((q[0] - p[0]) * (c - p[1])) / (q[1] - p[1]), c]);
+          }
+          return out;
+        };
+      grilleSplitPorts = [clip(outline, sy + gap / 2, true), clip(outline, sy - gap / 2, false)];
+      grilleInfillPorts = grilleSplitPorts;
+      grilleSplitBadgeY = sy;
+    }
+  }
   // grilleTrim is the surround (chrome, black, body or none); grilleFill replaces the style's
-  // infill (mesh, bars, slats or none) in grilleMesh colour (black or chrome); grilleBars sets
-  // the number of bars or slats.
+  // infill (mesh, fine, bars, slats, grid, hex, studs, blocks or none) in grilleMesh colour
+  // (black, chrome or body); grilleBars sets the number of bars, slats or rows.
   const trim =
     f.grilleTrim ??
     (s.grille === 'band'
@@ -2479,17 +3976,22 @@ export function roadVehicleModel(s) {
               [side * gw * 0.43, gy - gh * 0.55],
             ]),
           ]
-        : [outline];
+        : (grilleSplitPorts ?? [outline]);
   // grilleFrame (m): a flat frame that wide round each opening in the grilleTrim finish
   // (body colour unless chrome or black), as on grilles with a painted surround.
   const frame = (port, t, material) => {
-    const cx = port.reduce((sum, p) => sum + p[0], 0) / port.length,
-      cy = port.reduce((sum, p) => sum + p[1], 0) / port.length,
+    // Outward by winding (the same as away from the centre on a convex port; a stepped
+    // grille's notch is not convex).
+    const winding = port.reduce(
+        (sum, a, i) =>
+          sum + a[0] * port[(i + 1) % port.length][1] - port[(i + 1) % port.length][0] * a[1],
+        0,
+      ),
       normals = port.map((a, i) => {
         const b = port[(i + 1) % port.length],
           length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1,
           n = [(b[1] - a[1]) / length, (a[0] - b[0]) / length];
-        return (a[0] - cx) * n[0] + (a[1] - cy) * n[1] < 0 ? [-n[0], -n[1]] : n;
+        return winding > 0 ? n : [-n[0], -n[1]];
       }),
       at = (p, n) => [p[0] + n[0] * t, p[1] + n[1] * t];
     for (const [i, a] of port.entries()) {
@@ -2530,20 +4032,27 @@ export function roadVehicleModel(s) {
     if (
       f.grilleFill !== undefined ||
       s.grille === 'twin' ||
-      s.grille === 'band' ||
+      (s.grille === 'band' && f.grillePanel === undefined) ||
       s.grille === 'three-port'
     ) {
       const fill = f.grilleFill ?? (s.grille === 'band' ? 'none' : 'mesh');
-      for (const port of ports)
+      // grilleCell (m) sizes hex, studs and blocks cells, grilleSlats counts a grid's uprights
+      // and grilleStagger shifts each row of blocks (0.5 brick-wise, 0 in columns);
+      // grilleMesh 'body' draws the infill in the paint.
+      for (const port of grilleInfillPorts ?? ports)
         infill(
           port,
           fill,
-          fill === 'mesh' || fill === 'fine'
-            ? meshMaterial
-            : f.grilleMesh === 'black'
-              ? black
-              : chrome,
+          f.grilleMesh === 'body'
+            ? paint
+            : ['mesh', 'fine', 'hex', 'studs'].includes(fill)
+              ? meshMaterial
+              : f.grilleMesh === 'black'
+                ? black
+                : chrome,
           f.grilleBars,
+          0,
+          { cell: f.grilleCell, slats: f.grilleSlats, stagger: f.grilleStagger },
         );
     } else if (s.grille === 'split') {
       front.box([0.035, gh * 2.15, 0.025], [0, gy, zf + 0.02], paint);
@@ -2555,20 +4064,62 @@ export function roadVehicleModel(s) {
             chrome,
           );
     } else if (s.grille === 'vertical-slats') {
-      for (let i = -8; i <= 8; i++)
-        front.box([0.014, gh * 1.8, 0.018], [i * gw * 0.105, gy, zf + 0.022], chrome);
-    } else if (s.grille === 'slots5') {
-      front.box([gw * 2, gh * 2, 0.012], [0, gy, zf + 0.01], paint);
-      for (let i = -2; i <= 2; i++)
-        front.box([gw * 0.21, gh * 1.65, 0.015], [i * gw * 0.36, gy, zf + 0.025], black);
-    } else if (s.grille === 'slots') {
-      // Six open slots: a generic slotted truck grille, deliberately not a seven-slot signature.
-      front.box([gw * 2, gh * 2, 0.012], [0, gy, zf + 0.01], paint);
-      for (let i = -2.5; i <= 2.5; i++)
-        front.box([gw * 0.17, gh * 1.75, 0.015], [i * gw * 0.3, gy, zf + 0.025], black);
+      if (grilleOutlineShaped)
+        for (const port of grilleInfillPorts ?? [outline]) infill(port, 'slats', chrome, 17);
+      else
+        for (let i = -8; i <= 8; i++)
+          front.box([0.014, gh * 1.8, 0.018], [i * gw * 0.105, gy, zf + 0.022], chrome);
+    } else if (s.grille === 'slots5' || s.grille === 'slots' || s.grille === 'band') {
+      // Five or six open slots ('slots' a generic slotted truck grille, deliberately not a
+      // seven-slot signature) in a body-colour panel. grillePanel 'black' or 'chrome' builds the
+      // panel as rails and bars round open slots, 3 cm deep so the slot walls catch the light
+      // (on a 'band' grille, five slots in the band); grilleSlotTrim 'chrome' rings each slot
+      // in bright trim over a fine dark mesh.
+      const five = s.grille !== 'slots',
+        slotW = gw * (five ? 0.21 : 0.17),
+        slotH = gh * (five ? 1.65 : 1.75),
+        slotCentres = (five ? [-2, -1, 0, 1, 2] : [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5]).map(
+          (i) => i * gw * (five ? 0.36 : 0.3),
+        ),
+        slotPanel = f.grillePanel ?? 'body';
+      if (slotPanel === 'body') {
+        front.box([gw * 2, gh * 2, 0.012], [0, gy, zf + 0.01], paint);
+        for (const x of slotCentres) front.box([slotW, slotH, 0.015], [x, gy, zf + 0.025], black);
+      } else {
+        const material = slotPanel === 'chrome' ? chrome : black,
+          rail = gh - slotH / 2,
+          edges = [-gw, ...slotCentres.flatMap((x) => [x - slotW / 2, x + slotW / 2]), gw];
+        for (const side of [-1, 1])
+          front.box([gw * 2, rail, 0.03], [0, gy + side * (gh - rail / 2), zf + 0.01], material);
+        for (let k = 0; k < edges.length; k += 2)
+          front.box(
+            [edges[k + 1] - edges[k], slotH, 0.03],
+            [(edges[k] + edges[k + 1]) / 2, gy, zf + 0.01],
+            material,
+          );
+      }
+      if (f.grilleSlotTrim === 'chrome')
+        for (const x of slotCentres) {
+          const slot = [
+            [x - slotW / 2, gy + slotH / 2],
+            [x + slotW / 2, gy + slotH / 2],
+            [x + slotW / 2, gy - slotH / 2],
+            [x - slotW / 2, gy - slotH / 2],
+          ];
+          infill(slot, 'fine', black, undefined, 0.03);
+          path(
+            front,
+            [...slot, slot[0]].map(([px, py]) => [px, py, zf + 0.036]),
+            0.007,
+            chrome,
+          );
+        }
     } else if (['bars', 'v', 'oval'].includes(s.grille)) {
-      for (let i = -2; i <= 2; i++)
-        front.box([gw * 1.77, 0.025, 0.015], [0, gy + i * gh * 0.32, zf + 0.015], chrome);
+      if (grilleOutlineShaped)
+        for (const port of grilleInfillPorts ?? [outline]) infill(port, 'bars', chrome, 5);
+      else
+        for (let i = -2; i <= 2; i++)
+          front.box([gw * 1.77, 0.025, 0.015], [0, gy + i * gh * 0.32, zf + 0.015], chrome);
       if (s.grille === 'v')
         path(
           front,
@@ -2600,7 +4151,8 @@ export function roadVehicleModel(s) {
             [0, 0, 1],
           );
         }
-    } else if (s.grille !== 'triangle') infill(outline, 'mesh', meshMaterial);
+    } else if (s.grille !== 'triangle')
+      for (const port of grilleInfillPorts ?? [outline]) infill(port, 'mesh', meshMaterial);
     // Two bars in the surround's finish split a tall grille into three rows.
     if (s.grille === 'tall')
       for (const k of [-0.3, 0.3]) {
@@ -2613,8 +4165,41 @@ export function roadVehicleModel(s) {
           trim === 'chrome' ? chrome : trim === 'body' ? paint : black,
         );
       }
+    // grilleFlare [width, height, drop] (m): a dark wedge at each lower corner widening the
+    // grille's foot into the bumper corners, from the side `height` above the foot out to a tip
+    // `width` beyond the foot corner and `drop` below the foot.
+    if (Array.isArray(f.grilleFlare) && !['band', 'twin', 'three-port'].includes(s.grille)) {
+      const [flareW, flareH, flareDrop = 0] = f.grilleFlare,
+        footY = Math.min(...outline.map(([, py]) => py)),
+        foot = chord(outline, [0, footY + 0.004], [1, 0]),
+        upper = chord(outline, [0, Math.min(gy + gh - 0.01, footY + flareH)], [1, 0]);
+      if (foot && upper)
+        for (const side of [-1, 1])
+          fasciaFace(
+            1,
+            [
+              [side * (upper[1] - 0.012), Math.min(gy + gh - 0.01, footY + flareH)],
+              [side * (foot[1] + flareW), footY - flareDrop],
+              [side * (foot[1] - 0.012), footY + 0.004],
+            ],
+            black,
+          );
+    }
   } else if ((s.intake ?? 'none') === 'none')
     front.box([W * 0.58, 0.07, 0.018], [0, clearance + 0.18, zf], black);
+  // A fascia polyline ([x, y] points) for front.path, split about every `step` m and set `lift`
+  // m proud of the skin at each point's own height, so a trim line follows the rounded nose.
+  const fasciaLine = (points, lift, step = 0.15) => {
+    const out = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const [a, b] = [points[i], points[i + 1]],
+        n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+      for (let k = 0; k < n; k++)
+        out.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+    }
+    out.push(points[points.length - 1]);
+    return out.map(([x, y]) => [x, y, L / 2 - endOffset(x, 1, y) + lift + endOffset(x, 1)]);
+  };
   // Lower intake (recipe intake: trapezoid, wide, triple or sides) below the grille, sized by
   // intakeWidth (/W) and intakeHeight (/H), centred at intakeY (/H). It replaces the default
   // duct pair (and the closed grille's strip) and carries a black mesh.
@@ -2623,7 +4208,10 @@ export function roadVehicleModel(s) {
     const iw = (W * (f.intakeWidth ?? 0.62)) / 2,
       ih = (H * (f.intakeHeight ?? 0.1)) / 2,
       iy = f.intakeY !== undefined ? H * f.intakeY : clearance + 0.07 + ih,
-      c = ih * 0.45;
+      c = ih * 0.45,
+      // intakeTaper [top, foot]: the trapezoid's and wide intake's top and foot widths as
+      // fractions of the half-width (defaults [0.78, 1] and [1, 1]); [1, 0.8] narrows the foot.
+      [intakeTopW, intakeFootW] = f.intakeTaper ?? (intake === 'trapezoid' ? [0.78, 1] : [1, 1]);
     const port = (side, inner, rise) => [
       [side * inner, iy + ih * rise],
       [side * iw, iy + ih],
@@ -2634,23 +4222,23 @@ export function roadVehicleModel(s) {
       intake === 'trapezoid'
         ? [
             [
-              [-iw * 0.78, iy + ih],
-              [iw * 0.78, iy + ih],
-              [iw, iy - ih],
-              [-iw, iy - ih],
+              [-iw * intakeTopW, iy + ih],
+              [iw * intakeTopW, iy + ih],
+              [iw * intakeFootW, iy - ih],
+              [-iw * intakeFootW, iy - ih],
             ],
           ]
         : intake === 'wide'
           ? [
               [
-                [-iw + c, iy + ih],
-                [iw - c, iy + ih],
-                [iw, iy + ih - c],
-                [iw, iy - ih + c],
-                [iw - c, iy - ih],
-                [-iw + c, iy - ih],
-                [-iw, iy - ih + c],
-                [-iw, iy + ih - c],
+                [-iw * intakeTopW + c, iy + ih],
+                [iw * intakeTopW - c, iy + ih],
+                [iw * intakeTopW, iy + ih - c],
+                [iw * intakeFootW, iy - ih + c],
+                [iw * intakeFootW - c, iy - ih],
+                [-iw * intakeFootW + c, iy - ih],
+                [-iw * intakeFootW, iy - ih + c],
+                [-iw * intakeTopW, iy + ih - c],
               ],
             ]
           : intake === 'triple'
@@ -2686,16 +4274,367 @@ export function roadVehicleModel(s) {
                 })
               : [port(-1, iw * 0.45, 0.55), port(1, iw * 0.45, 0.55)];
     // Proud of the lower valance strip, which stands to zf.
+    // intakeFill replaces the openings' black mesh (or the fangs' blades) with any grille fill
+    // or 'none', intakeBars its bar or row count, intakeCell its cell size (m) and intakeMesh
+    // 'chrome' brightens it.
     for (const opening of openings) {
       fasciaFace(1, opening, black, 0.026);
-      if (intake === 'fangs') infill(opening, 'bars', chrome, 3, 0.006);
+      if (f.intakeFill !== undefined)
+        infill(
+          opening,
+          f.intakeFill,
+          f.intakeMesh === 'chrome' ? chrome : black,
+          f.intakeBars,
+          intake === 'fangs' ? 0.006 : 0.003,
+          { cell: f.intakeCell },
+        );
+      else if (intake === 'fangs') infill(opening, 'bars', chrome, 3, 0.006);
       else if (intake !== 'slots') infill(opening, 'mesh', black, undefined, 0.003);
+      // intakeTrim: a chrome or black outline round each opening.
+      if (f.intakeTrim === 'chrome' || f.intakeTrim === 'black')
+        path(
+          front,
+          fasciaLine([...opening, opening[0]], 0.03),
+          0.008,
+          f.intakeTrim === 'chrome' ? chrome : black,
+        );
     }
   }
+  // cornerVent: an upright black recess at each front bumper corner, drawn as well as (not
+  // instead of) the lower intake. 'slot' is cornerVentWidth (m) wide at its top and
+  // cornerVentTaper times that at its foot; 'pocket' a rounded upright recess; 'notch' a half
+  // diamond, an upright outer edge with inner edges meeting at a point at mid-height. Each is
+  // cornerVentHeight (m) tall, its outer edge at cornerVentX (/W) and its centre cornerVentY (m
+  // above the sill), its foot moved cornerVentSlant (m) inboard. cornerVentFill 'mesh', 'bars'
+  // or 'chrome-bars' fills it; cornerVentTrim 'chrome' or 'black' runs a strip down its outer
+  // edge and along its foot; cornerVentFog sets a small lamp at its foot and cornerVentDrl lights
+  // its inner edge ('edge') or a half-diamond outline in its upper part ('half-diamond').
+  if (f.cornerVent && f.cornerVent !== 'none') {
+    const ventW = f.cornerVentWidth ?? 0.07,
+      ventH = f.cornerVentHeight ?? 0.2,
+      ventOuter = W * (f.cornerVentX ?? 0.44),
+      ventY = clearance + (f.cornerVentY ?? 0.25),
+      ventTop = ventY + ventH / 2,
+      ventFoot = ventY - ventH / 2,
+      ventSlant = f.cornerVentSlant ?? 0,
+      ventFootW = ventW * (f.cornerVentTaper ?? 1),
+      // x moved inboard toward the foot by the slant (outer edge at u = 0, inward positive).
+      ventAt = (side, u, y) => [side * (ventOuter - u - (ventSlant * (ventTop - y)) / ventH), y];
+    for (const side of [-1, 1]) {
+      const shape =
+        f.cornerVent === 'pocket'
+          ? Array.from({ length: 12 }, (_, i) => {
+              const a = ((i + 0.5) * Math.PI) / 6,
+                r = Math.min(ventW, ventH) * 0.4,
+                c = Math.cos(a),
+                sn = Math.sin(a);
+              return ventAt(
+                side,
+                ventW / 2 - (Math.sign(c) * (ventW / 2 - r) + c * r),
+                ventY + Math.sign(sn) * (ventH / 2 - r) + sn * r,
+              );
+            })
+          : f.cornerVent === 'notch'
+            ? [ventAt(side, 0, ventTop), ventAt(side, ventW, ventY), ventAt(side, 0, ventFoot)]
+            : [
+                ventAt(side, 0, ventTop),
+                ventAt(side, ventW, ventTop),
+                ventAt(side, ventFootW, ventFoot),
+                ventAt(side, 0, ventFoot),
+              ];
+      fasciaFace(1, shape, black, 0.025);
+      const fill = f.cornerVentFill;
+      if (fill === 'mesh')
+        infill(shape, 'mesh', black, undefined, 0.004, {
+          meshReach: Math.max(...shape.map(([px]) => Math.abs(px))),
+        });
+      else if (fill === 'bars' || fill === 'chrome-bars')
+        infill(shape, 'bars', fill === 'bars' ? black : chrome, 3, 0.006);
+      if (f.cornerVentTrim === 'chrome' || f.cornerVentTrim === 'black')
+        path(
+          front,
+          fasciaLine(
+            [
+              ventAt(side, -0.008, ventTop),
+              ventAt(side, -0.008, ventFoot - 0.008),
+              ventAt(side, Math.max(ventFootW, ventW * 0.5), ventFoot - 0.008),
+            ],
+            0.03,
+          ),
+          0.007,
+          f.cornerVentTrim === 'chrome' ? chrome : black,
+        );
+      if (f.cornerVentFog) {
+        const lampR = Math.min(0.03, ventW * 0.4),
+          [lx, ly] = ventAt(
+            side,
+            Math.max(ventFootW, ventW * 0.5) / 2 + 0.004,
+            ventFoot + lampR + 0.012,
+          );
+        fasciaFace(
+          1,
+          Array.from({ length: 8 }, (_, i) => [
+            lx + Math.cos((i * Math.PI) / 4) * lampR,
+            ly + Math.sin((i * Math.PI) / 4) * lampR,
+          ]),
+          light,
+          0.03,
+        );
+      }
+      if (f.cornerVentDrl === 'edge' || f.cornerVentDrl === 'half-diamond')
+        path(
+          front,
+          fasciaLine(
+            f.cornerVentDrl === 'half-diamond'
+              ? [
+                  ventAt(side, 0.012, ventTop - 0.012),
+                  ventAt(side, Math.min(ventW, ventFootW) * 0.8, ventTop - ventH * 0.3),
+                  ventAt(side, 0.012, ventTop - ventH * 0.6),
+                  ventAt(side, 0.012, ventTop - 0.012),
+                ]
+              : f.cornerVent === 'notch'
+                ? [
+                    ventAt(side, 0.012, ventTop - 0.02),
+                    ventAt(side, ventW - 0.012, ventY),
+                    ventAt(side, 0.012, ventFoot + 0.02),
+                  ]
+                : [
+                    ventAt(side, ventW - 0.012, ventTop - 0.012),
+                    ventAt(side, ventFootW - 0.012, ventFoot + 0.012),
+                  ],
+            0.032,
+          ),
+          0.006,
+          light,
+        );
+    }
+  }
+  // noseLid [width, height, foot width ratio] (m): a body-colour panel on a closed nose (a
+  // charge-port door or badge panel) outlined by a dark shut line, centred at noseLidY (/H;
+  // default just under the hood's leading edge).
+  if (f.noseLid) {
+    const [lidW, lidH, lidFoot = 1] = f.noseLid,
+      lidY = f.noseLidY !== undefined ? H * f.noseLidY : H * f.nose - 0.08 - lidH / 2,
+      lidR = Math.min(lidH, lidW) * 0.25,
+      lidOutline = [];
+    for (let i = 0; i < 4; i++) {
+      // Corners anticlockwise from the top outer one; the foot narrows by lidFoot.
+      const top = i < 2,
+        sx = i === 0 || i === 3 ? 1 : -1,
+        cx = sx * ((top ? lidW : lidW * lidFoot) / 2 - lidR),
+        cy = lidY + (top ? 1 : -1) * (lidH / 2 - lidR);
+      for (let k = 0; k <= 3; k++) {
+        const a = (i * Math.PI) / 2 + (k * Math.PI) / 6;
+        lidOutline.push([cx + lidR * Math.cos(a), cy + lidR * Math.sin(a)]);
+      }
+    }
+    fasciaFace(1, lidOutline, paint, 0.024);
+    const lidPoints = lidOutline.map(([px, py]) => onSkin(1, px, py, 0.026));
+    path(front, [...lidPoints, lidPoints[0]], 0.0045, black);
+  }
+  // hoodShut: the bonnet's shut line as a dark seam hoodShutDrop (m, default 0.045) below the
+  // fender top. 'clamshell' runs it from the windscreen's foot along each fender side, round
+  // the nose corner and across the face under the hood's leading edge (IONIQ 5, Swift);
+  // 'lamps' sweeps it down ahead of the front arch and carries it across the face below the
+  // headlamps, so the lamps sit in the bonnet (MINI); 'arc' draws only the face part, dipping
+  // hoodShutDip (m, default 0.05) between the lamps (Seagull's V nose).
+  if (f.hoodShut && f.hoodShut !== 'none') {
+    const shutDrop = f.hoodShutDrop ?? 0.045;
+    // The seam is a flat dark ribbon on the skin, 1 cm tall: [low, high] point pairs along it.
+    const shutRibbon = (pairs) => {
+      for (let i = 1; i < pairs.length; i++)
+        face(details, [pairs[i - 1][0], pairs[i][0], pairs[i][1], pairs[i - 1][1]], black, [
+          Math.sign(pairs[i][0][0] + pairs[i - 1][0][0]),
+          0,
+          0.3,
+        ]);
+    };
+    if (f.hoodShut === 'arc') {
+      const reach = endWidth(1) * 0.9,
+        dip = f.hoodShutDip ?? 0.05;
+      shutRibbon(
+        Array.from({ length: 21 }, (_, i) => {
+          const x = (reach * (i - 10)) / 10,
+            y = H * f.nose - shutDrop - dip * (1 - ((i - 10) / 10) ** 2);
+          return [y - 0.005, y + 0.005].map(
+            (yy) => skinAt(1, Math.sign(x) || 1, arcAt(1, x, yy), yy, 0.005).p,
+          );
+        }),
+      );
+    } else {
+      const capStart = L / 2 - noseRound - 1.3 * (f.noseCorner ?? 0),
+        shutLow = lampY - lampH / 2 - 0.03,
+        shutY = (z) => {
+          const top = beltAt(z) - shutDrop;
+          if (f.hoodShut !== 'lamps') return top;
+          const k = Math.max(0, Math.min(1, (z - capStart + 0.22) / 0.22));
+          return top + (Math.min(top, shutLow) - top) * k * k * (3 - 2 * k);
+        },
+        shutZs = [
+          ...new Set([
+            ...zs.filter((z) => z > cowl && z <= L / 2),
+            ...(f.hoodShut === 'lamps'
+              ? [0, 1, 2, 3, 4, 5].map((k) => capStart - 0.22 + (0.22 * k) / 5)
+              : []),
+          ]),
+        ]
+          .filter((z) => z > cowl && z <= L / 2)
+          .sort((a, b) => a - b);
+      for (const side of [-1, 1])
+        shutRibbon(
+          [cowl + 0.005, ...shutZs].map((z) =>
+            [shutY(z) - 0.005, shutY(z) + 0.005].map((y) => {
+              // Off the skin along its outward plan normal, so it also clears the face.
+              const slope = (sideX(Math.min(L / 2, z + 0.002), y) - sideX(z - 0.002, y)) / 0.004,
+                n = Math.hypot(1, slope);
+              return [side * (sideX(z, y) + 0.005 / n), y, z - (slope * 0.005) / n];
+            }),
+          ),
+        );
+    }
+  }
+  // towHooks ('red', 'black' or 'chrome'): a pair of tow hooks or D-ring shackles, upright loops
+  // about 8 cm across standing out of the lower front bumper at towHookX (/W, default 0.3) and
+  // towHookY (m above the sill, default 0.1).
+  if (f.towHooks && f.towHooks !== 'none') {
+    const hookMaterial = { red, chrome: polished }[f.towHooks] ?? black,
+      hookY = clearance + (f.towHookY ?? 0.1);
+    for (const side of [-1, 1]) {
+      const [hx, , hz] = onSkin(1, side * W * (f.towHookX ?? 0.3), hookY, 0.01);
+      front.box([0.06, 0.05, 0.03], [hx, hookY, hz - 0.005], black);
+      path(
+        front,
+        [
+          [hx, hookY + 0.035, hz],
+          [hx, hookY + 0.04, hz + 0.045],
+          [hx, hookY + 0.015, hz + 0.075],
+          [hx, hookY - 0.015, hz + 0.075],
+          [hx, hookY - 0.04, hz + 0.045],
+          [hx, hookY - 0.035, hz],
+        ],
+        0.011,
+        hookMaterial,
+      );
+    }
+  }
+  // bandPixels (count per side): a row of small lit squares (bandPixelSize, m) along the middle
+  // of a 'band' grille over the outer half of each side, a daytime-lamp graphic of its own.
+  if (f.bandPixels > 0)
+    for (const side of [-1, 1]) {
+      const count = Math.round(f.bandPixels),
+        q = f.bandPixelSize ?? 0.032;
+      for (let i = 0; i < count; i++) {
+        const px = side * gw * (0.45 + (0.4 * (i + 0.5)) / count);
+        front.box([q, q, 0.02], [px, gy, zf + 0.014], light);
+      }
+    }
+  // Height of the body's upper skin at plan point (x, z): the hood or deck inboard of the
+  // shoulder edge, the shoulder's roll outboard of it (undefined outside the body).
+  const fenderSkinY = (x, z) => {
+    const ax = Math.abs(x),
+      edge = topX(z);
+    if (ax <= edge) return deckBase(z) + deckLift(z, ax / edge);
+    if (ax >= widthAt(z) * 0.999) return undefined;
+    let lo = clearance + (beltAt(z) - clearance) * crease,
+      hi = beltAt(z);
+    for (let i = 0; i < 24; i++) {
+      const y = (lo + hi) / 2;
+      if (sideX(z, y) > ax) lo = y;
+      else hi = y;
+    }
+    return (lo + hi) / 2;
+  };
   for (const side of [-1, 1]) {
     const x = side * lampX;
     const sweep = f.lampSweep ?? 0;
-    if (f.lampOnHood) {
+    if (f.lampMount === 'fender') {
+      // lampMount 'fender': the headlamp stands in the front of a raised wing, above the hood's
+      // leading edge (911, Ford GT): a lens lampWidth across and lampHeight up its face, the
+      // face raked back lampRake (deg from upright) and turned with the nose's plan corner, its
+      // foot just under the hood's leading edge, in a body-colour pod that sweeps back into the
+      // wing. An oval, or with lampShape 'teardrop' round at the foot and drawn to a point up
+      // and inboard.
+      const lw = f.lampWidth ?? 0.2,
+        ll = f.lampHeight ?? 0.26,
+        teardrop = f.lampShape === 'teardrop',
+        rake = ((f.lampRake ?? 50) * Math.PI) / 180,
+        zLow = (() => {
+          // The foot sits at the front of the wing's upper skin, where it meets the nose.
+          let z = L / 2 - 0.004;
+          while (z > cowl && topX(z) < lampX) z -= 0.004;
+          return z - 0.01;
+        })(),
+        yLow = (fenderSkinY(lampX, zLow) ?? H * f.nose) - 0.012,
+        slope = (endOffset(lampX + 0.01, 1) - endOffset(lampX - 0.01, 1)) / 0.02,
+        span = Math.hypot(1, slope),
+        // across (outboard along the plan corner), out (forward and out), up the raked face.
+        across = [side / span, 0, -slope / span],
+        out = [(side * slope) / span, 0, 1 / span],
+        up = [-Math.sin(rake) * out[0], Math.cos(rake), -Math.sin(rake) * out[2]],
+        normal = [Math.cos(rake) * out[0], Math.sin(rake), Math.cos(rake) * out[2]],
+        centre = [0, 1, 2].map(
+          (k) => [side * lampX, yLow, zLow][k] + (ll / 2) * up[k] + normal[k] * 0.004,
+        ),
+        at = (s, t, lift = 0) =>
+          [0, 1, 2].map((k) => centre[k] + s * across[k] + t * up[k] + lift * normal[k]);
+      // Outline at angle a (0 = foot) scaled by k about the centre: [across, up].
+      const outline = (a, k) => {
+        const c = Math.cos(a),
+          sn = Math.sin(a),
+          // The teardrop's upper half narrows to a point that also slides inboard.
+          s = teardrop && c < 0 ? (lw / 2) * sn * (1 + c) - lw * 0.22 * c * c : (lw / 2) * sn;
+        return [k * s, -k * (ll / 2) * c];
+      };
+      const steps = 20,
+        ring = (k, lift, grow = 0) =>
+          Array.from({ length: steps }, (_, i) => {
+            const [s, t] = outline((i * 2 * Math.PI) / steps, k),
+              r = Math.hypot(s, t) || 1;
+            return at(s + (grow * s) / r, t + (grow * t) / r, lift);
+          }),
+        lens = ring(1, 0.006),
+        mid = ring(0.55, 0.006),
+        hub = at(0, 0, 0.006),
+        rim = ring(1, 0, 0.03);
+      // lampLens 'clear': a bright reflector under a clear cover instead of a dark housing.
+      const bowl = f.lampLens === 'clear' ? chrome : black;
+      for (let i = 0; i < steps; i++) {
+        const j = (i + 1) % steps;
+        face(details, [lens[i], lens[j], mid[j], mid[i]], bowl, normal);
+        face(details, [mid[i], mid[j], hub], bowl, normal);
+        face(details, [rim[i], rim[j], lens[j], lens[i]], paint, normal);
+      }
+      path(details, [...ring(0.82, 0.01), ring(0.82, 0.01)[0]], 0.007, light);
+      for (const k of teardrop ? [-0.2] : [-0.2, 0.18]) {
+        const r = lw * 0.15,
+          p = at(0, ll * k, 0.011),
+          disc = Array.from({ length: 10 }, (_, i) => {
+            const a = (i * 2 * Math.PI) / 10;
+            return at(Math.sin(a) * r, ll * k + Math.cos(a) * r, 0.011);
+          });
+        for (let i = 0; i < 10; i++)
+          face(details, [disc[i], disc[(i + 1) % 10], p], k < 0 ? chrome : light, normal);
+      }
+      // The pod: from the painted rim down to the wing, sweeping back behind the lamp.
+      const foot = rim.map((p, i) => {
+        const back = (1 - Math.cos((i * 2 * Math.PI) / steps)) / 2,
+          skin = fenderSkinY(p[0], p[2]);
+        if (skin === undefined) return [p[0], Math.min(p[1], yLow) - 0.03, p[2] - 0.02];
+        const run = Math.max(0, p[1] - skin) * back * 2.2,
+          z = p[2] - run,
+          y = fenderSkinY(p[0], z) ?? beltAt(z);
+        return [p[0], Math.min(p[1], y) - 0.004, z];
+      });
+      for (let i = 0; i < steps; i++) {
+        const j = (i + 1) % steps,
+          c = rim[i];
+        face(details, [rim[i], rim[j], foot[j], foot[i]], paint, [
+          c[0] - centre[0],
+          0.6,
+          c[2] - centre[2],
+        ]);
+      }
+    } else if (f.lampOnHood) {
       const z = axleFront + arch * 0.7,
         xx = side * W * 0.355;
       const y = beltAt(z) + 0.025;
@@ -2733,7 +4672,8 @@ export function roadVehicleModel(s) {
       front.add(new T.CircleGeometry(rad * 0.46, 16), chrome, [x, lampY, zf + 0.03]);
       if (s.lamps === 'round-bar')
         front.box([lampW, 0.022, 0.016], [x - side * 0.12, lampY, zf + 0.035], light);
-    } else if (s.lamps === 'twin-line') {
+    } else if (s.lamps === 'twin-line' && !(sweep > 0)) {
+      // (With lampSweep the two lines lie on the skin and run round the corner: see below.)
       const k = f.lampHeight !== undefined ? f.lampHeight / 0.114 : 1;
       for (const dy of [-0.038 * k, 0.038 * k]) {
         front.box([lampW, 0.038 * k, 0.025], [x, lampY + dy, zf + 0.021], black);
@@ -2830,7 +4770,12 @@ export function roadVehicleModel(s) {
         ({ c: 'c', hammer: 'c', boomerang: 'chevron', vertical: 'bars', 'oval-upright': 'frame' }[
           s.lamps
         ] ||
-          (['jewel-five', 'pixel-squares', 'pixels'].includes(s.lamps) ? 'none' : 'line'));
+          (['jewel-five', 'pixel-squares', 'pixels', 'twin-line'].includes(s.lamps)
+            ? 'none'
+            : 'line'));
+      // A swept 'twin-line' lamp: two slim housings, each with its lit line, the upper one
+      // rising toward the hood edge along the sweep (twinLine, below).
+      const twinLine = s.lamps === 'twin-line';
       // Upper (top) and lower (bottom) edges: by u across the face (fractions of h about lampY),
       // then from their values at s1 rising and tapering along the sweep; ovals and rounded
       // squares span s0..tip whole.
@@ -2894,9 +4839,17 @@ export function roadVehicleModel(s) {
           bands.push([sN, s1, (sa) => centre(sa) + n(sa), hiC]);
           bands.push([sN, s1, loC, (sa) => centre(sa) - n(sa)]);
         }
+      } else if (twinLine) {
+        const third = (sa) => (hiC(sa) - loC(sa)) * 0.36;
+        bands.push([s0, tip, (sa) => hiC(sa) - third(sa), hiC]);
+        bands.push([s0, s1 + (tip - s1) * 0.6, loC, (sa) => loC(sa) + third(sa)]);
       } else bands.push([s0, tip, loC, hiC]);
       const dw = Math.max(0.035, Math.min(0.07, w * 0.18));
-      if (drop > 0) bands.push([s0, s0 + dw, () => lampY - h / 2 - drop, (sa) => loC(sa) + 0.012]);
+      // lampDropSide 'outer' hangs the leg from the outer end instead (an inverted L).
+      const dropOuter = f.lampDropSide === 'outer',
+        dropAt = dropOuter ? s1 - dw : s0;
+      if (drop > 0)
+        bands.push([dropAt, dropAt + dw, () => lampY - h / 2 - drop, (sa) => loC(sa) + 0.012]);
       // Curved outlines take finer columns so their ends read round, not faceted.
       const curved = shape === 'oval' || shape === 'rounded';
       for (const [a, b, lo, hi] of bands)
@@ -2933,6 +4886,21 @@ export function roadVehicleModel(s) {
           ),
         post = (sa, y0 = (k) => loC(k) + m, y1 = (k) => hiC(k) - m) =>
           lit(sa - th / 2, sa + th / 2, y0, y1, 1);
+      if (twinLine) {
+        const third = (sa) => (hiC(sa) - loC(sa)) * 0.18;
+        lit(
+          s0 + m,
+          end,
+          (sa) => hiC(sa) - third(sa) - th / 2,
+          (sa) => hiC(sa) - third(sa) + th / 2,
+        );
+        lit(
+          s0 + m,
+          s1 + (tip - s1) * 0.6 - 0.015,
+          (sa) => loC(sa) + third(sa) - th / 2,
+          (sa) => loC(sa) + third(sa) + th / 2,
+        );
+      }
       if (drl === 'line') along(s0 + m, end, hiC, -1);
       else if (drl === 'c') {
         along(s0 + span * 0.12, end, hiC, -1);
@@ -2961,10 +4929,55 @@ export function roadVehicleModel(s) {
         along(s0 + m, tip > s1 ? end : s1 - m, loC, 1);
         post(s0 + m + th / 2);
         if (!(tip > s1)) post(s1 - m - th / 2);
+      } else if (drl === 'bracket') {
+        // Open outboard: an inner post with short returns along the top and the foot.
+        along(s0 + m, s0 + span * 0.32, hiC, -1);
+        post(s0 + m + th / 2);
+        along(s0 + m, s0 + span * 0.32, loC, 1);
+      } else if (drl === 'slashes') {
+        // lampDrlCount short lit strips slanted about 60 degrees across the housing.
+        const strokes = Math.max(1, Math.round(f.lampDrlCount ?? 3));
+        for (let i = 0; i < strokes; i++) {
+          const c = s0 + span * (strokes > 1 ? 0.25 + (0.5 * i) / (strokes - 1) : 0.5),
+            rise = Math.max(0.01, hiC(c) - loC(c) - 2 * m),
+            run = rise / 1.7,
+            line = (sa) => mid(c) + ((sa - c) / run) * rise;
+          lit(
+            c - run / 2 - th,
+            c + run / 2 + th,
+            (sa) => Math.max(loC(sa) + m, line(sa) - th),
+            (sa) => Math.min(hiC(sa) - m, line(sa) + th),
+            4,
+          );
+        }
+      } else if (drl === 'zigzag') {
+        // A lit line along the housing's foot that leaves its outer end and zig-zags outward
+        // and down round the bumper corner.
+        along(s0 + span * 0.15, s1 - m, loC, 1);
+        const y0 = loC(s1 - m) + m + th / 2,
+          zig = [
+            [s1 - m, y0],
+            [s1 + 0.03, y0 - 0.07],
+            [s1 + 0.065, y0 - 0.03],
+            [s1 + 0.14, y0 - 0.16],
+          ];
+        // A dark channel under the lit line, so it reads on light paint too.
+        path(
+          front,
+          zig.map(([sa, y]) => fit(sa, y, -0.02)),
+          0.012,
+          black,
+        );
+        path(
+          front,
+          zig.map(([sa, y]) => fit(sa, y, -0.012)),
+          0.0065,
+          light,
+        );
       }
       if (drop > 0 && drl !== 'none')
         post(
-          s0 + m + th / 2,
+          dropOuter ? s1 - m - th / 2 : s0 + m + th / 2,
           () => lampY - h / 2 - drop + m,
           (sa) => hiC(sa) - m,
         );
@@ -2977,6 +4990,21 @@ export function roadVehicleModel(s) {
           fit(sc, mid(sc), 0.012),
           light,
         );
+      // lampPixels [columns, rows]: a grid of small lit squares filling the housing (in place
+      // of the 'pixel-squares' outlines).
+      if (f.lampPixels) {
+        const [cols, rowsN] = f.lampPixels,
+          a0 = s0 + m,
+          a1 = s1 - m;
+        for (let i = 0; i < cols; i++)
+          for (let j = 0; j < rowsN; j++) {
+            const sa = a0 + ((a1 - a0) * (i + 0.5)) / cols,
+              lo = loC(sa) + m,
+              hi = hiC(sa) - m,
+              q = Math.min(0.028, 0.68 * Math.min((a1 - a0) / cols, (hi - lo) / rowsN));
+            front.box([q, q, 0.012], fit(sa, lo + ((hi - lo) * (j + 0.5)) / rowsN, 0.002), light);
+          }
+      }
       if (s.lamps === 'jewel-five') {
         for (let i = 0; i < 5; i++) {
           const sa = s0 + span * (0.5 + (i - 2) * 0.175),
@@ -2986,7 +5014,7 @@ export function roadVehicleModel(s) {
           front.box([bw * 0.73, bh * 0.72, 0.021], fit(sa, mid(sa), 0.01), light);
         }
         along(s0 + span * 0.05, s1 - span * 0.05, loC, 1);
-      } else if (s.lamps === 'pixel-squares') {
+      } else if (s.lamps === 'pixel-squares' && !f.lampPixels) {
         const q = Math.min(0.045, span * 0.2);
         for (const k of [-1, 1]) {
           const sa = sc + k * q * 1.45,
@@ -3016,7 +5044,7 @@ export function roadVehicleModel(s) {
           ? 1
           : s.lamps === 'triple'
             ? 3
-            : s.lamps === 'jewel-five'
+            : s.lamps === 'jewel-five' || twinLine
               ? 0
               : 2);
       for (let i = 0; i < count; i++) {
@@ -3025,32 +5053,154 @@ export function roadVehicleModel(s) {
         front.add(new T.CircleGeometry(r, 12), clear ? light : chrome, fit(sa, mid(sa), 0.006));
       }
       // A split lamp's main unit sits lower in the bumper (lampLowY, /H), under its DRL.
+      // lampLowSize [width, height] (m) and lampLowX (/W) size and place it (an upright pod
+      // stacks its projectors), lampLowTrim gives it a chrome surround ('chrome' all round,
+      // 'c' open inboard), lampLowDrl 'post' a lit strip down its outer edge from the DRL.
       if (s.lamps === 'split') {
         const y = f.lampLowY !== undefined ? H * f.lampLowY : lampY - 0.2,
-          a = arcAt(1, lampX - Math.min(0.1, w * 0.35), y),
-          b = arcAt(1, lampX + Math.min(0.1, w * 0.35), y);
+          [lowW, lowH] = f.lampLowSize ?? [2 * Math.min(0.1, w * 0.35), 0.084],
+          lowX = f.lampLowX !== undefined ? W * f.lampLowX : lampX,
+          a = arcAt(1, lowX - lowW / 2, y),
+          b = arcAt(1, lowX + lowW / 2, y);
         skinPatch(
           front,
           1,
           side,
           a,
           b,
-          () => y - 0.042,
-          () => y + 0.042,
+          () => y - lowH / 2,
+          () => y + lowH / 2,
           0.021,
           housing,
         );
-        for (const k of [0.3, 0.7]) {
-          const { p } = skinAt(1, side, a + (b - a) * k, y, 0.035);
-          front.add(new T.CircleGeometry(0.022, 12), clear ? light : chrome, [
+        const upright = f.lampLowSize !== undefined && lowH > lowW * 1.2,
+          lenses = f.lampLowSize === undefined ? 2 : upright ? (lowH > lowW * 1.9 ? 3 : 2) : 2;
+        for (let i = 0; i < lenses; i++) {
+          const k = lenses === 2 ? [0.3, 0.7][i] : (i + 0.5) / lenses,
+            sa = upright ? (a + b) / 2 : a + (b - a) * k,
+            yy = upright ? y + lowH / 2 - lowH * k : y,
+            r =
+              f.lampLowSize === undefined
+                ? 0.022
+                : Math.min(0.022, 0.32 * (upright ? Math.min(b - a, lowH / lenses) : lowH));
+          const { p } = skinAt(1, side, sa, yy, 0.035);
+          front.add(new T.CircleGeometry(r, 12), clear ? light : chrome, [
             p[0],
             p[1],
             p[2] + endOffset(p[0], 1),
           ]);
         }
+        if (f.lampLowTrim === 'chrome' || f.lampLowTrim === 'c') {
+          const corner = (sa, yy) => {
+              const { p } = skinAt(1, side, sa, yy, 0.026);
+              return [p[0], p[1], p[2] + endOffset(p[0], 1)];
+            },
+            top = y + lowH / 2 + 0.008,
+            foot = y - lowH / 2 - 0.008,
+            ring = [
+              corner(a - 0.008, top),
+              corner((a + b) / 2, top),
+              corner(b + 0.008, top),
+              corner(b + 0.008, y),
+              corner(b + 0.008, foot),
+              corner((a + b) / 2, foot),
+              corner(a - 0.008, foot),
+            ];
+          path(front, f.lampLowTrim === 'c' ? ring : [...ring, ring[0]], 0.008, polished);
+        }
+        if (f.lampLowDrl === 'post') {
+          const edge = b - 0.006,
+            reach = edge >= s0 && edge <= tip ? loC(edge) + 0.012 : y + lowH / 2;
+          skinPatch(
+            front,
+            1,
+            side,
+            edge - 0.014,
+            edge,
+            () => y - lowH / 2 + 0.006,
+            () => Math.max(y + lowH / 2, reach),
+            0.03,
+            light,
+            1,
+          );
+        }
       }
       const sm = s1 - 0.012;
       front.box([0.018, Math.min(0.032, size(sm) * 0.5), 0.015], fit(sm, mid(sm), 0), amber);
+    }
+    // cornerLamp: an amber turn lamp outboard of the headlamp, apart from its housing: 'round' a
+    // small round lamp beside it, 'marker' a slim upright marker, 'wrap' a horizontal lens
+    // wrapping round the front corner onto the fender, 'flare' a lens on the front of the wheel
+    // arch flare. cornerLampSize [width, height] (m; a 'wrap' lens's width runs along the
+    // skin), cornerLampY (/H, default the lamp centre; 'flare' its height on the flare, /H),
+    // cornerLampX (/W, the centre of 'round' and 'marker'; default just outboard of the lamp).
+    if (f.cornerLamp && f.cornerLamp !== 'none') {
+      const kind = f.cornerLamp,
+        [cw, ch] =
+          f.cornerLampSize ??
+          {
+            round: [0.06, 0.06],
+            marker: [0.025, 0.085],
+            wrap: [0.26, 0.075],
+            flare: [0.15, 0.045],
+          }[kind],
+        lampHalf =
+          (s.lamps.startsWith('round')
+            ? (f.lampWidth ?? H * 0.14)
+            : s.lamps === 'stadium'
+              ? (f.lampWidth ?? 0.144)
+              : s.lamps === 'quad-round'
+                ? (f.lampWidth ?? 0.38)
+                : s.lamps === 'vertical'
+                  ? (f.lampWidth ?? 0.12)
+                  : lampW) / 2,
+        cy = f.cornerLampY !== undefined ? H * f.cornerLampY : lampY,
+        cx = f.cornerLampX !== undefined ? W * f.cornerLampX : lampX + lampHalf + 0.02 + cw / 2;
+      if (kind === 'round') {
+        front.add(new T.CircleGeometry(cw / 2 + 0.009, 16), black, [side * cx, cy, zf + 0.02]);
+        front.add(new T.CircleGeometry(cw / 2, 16), amber, [side * cx, cy, zf + 0.027]);
+      } else if (kind === 'marker') {
+        front.box([cw + 0.014, ch + 0.014, 0.012], [side * cx, cy, zf + 0.014], black);
+        front.box([cw, ch, 0.016], [side * cx, cy, zf + 0.02], amber);
+      } else if (kind === 'wrap') {
+        const sa = arcAt(1, lampX + lampHalf + 0.015, cy),
+          columns = Math.max(4, Math.ceil(cw / 0.03));
+        skinPatch(
+          front,
+          1,
+          side,
+          sa,
+          sa + cw + 0.016,
+          () => cy - ch / 2 - 0.008,
+          () => cy + ch / 2 + 0.008,
+          0.02,
+          black,
+          columns,
+        );
+        skinPatch(
+          front,
+          1,
+          side,
+          sa + 0.008,
+          sa + cw + 0.008,
+          () => cy - ch / 2,
+          () => cy + ch / 2,
+          0.027,
+          amber,
+          columns,
+        );
+      } else if (kind === 'flare') {
+        // On the flare's leading quarter, facing forward and out.
+        const y = f.cornerLampY !== undefined ? H * f.cornerLampY : R + arch * 0.72,
+          z =
+            axleFront +
+            Math.sqrt(Math.max(0, 1 - ((y - R) / (arch + flareTop)) ** 2)) * (arch + flare * 0.5),
+          px = sideX(z, y) + flareDepth * 0.6 + 0.01;
+        details.box([0.016, ch + 0.012, cw + 0.012], [side * px, y, z], black).rotation.y =
+          -side * Math.PI * 0.3;
+        details.box([0.02, ch, cw], [side * (px + 0.003), y, z + 0.003], amber).rotation.y =
+          -side * Math.PI * 0.3;
+      }
     }
     // Low air ducts and separate foglight recesses, unless a lower intake replaces them; or fog
     // lamp pods (fogLamps round, rect or bar) at fogX (/W) and fogY (m above the sill) in a
@@ -3062,7 +5212,13 @@ export function roadVehicleModel(s) {
     } else if (fog !== 'none') {
       const fx = side * W * (f.fogX ?? 0.35),
         fy = clearance + (f.fogY ?? 0.18),
-        [pw, ph] = { round: [0.12, 0.11], rect: [0.15, 0.075], bar: [0.22, 0.045] }[fog],
+        // 'stack': an upright pod of three projector cubes (main lamps set low in the bumper).
+        [pw, ph] = {
+          round: [0.12, 0.11],
+          rect: [0.15, 0.075],
+          bar: [0.22, 0.045],
+          stack: [0.085, 0.2],
+        }[fog],
         pod = (w, h, r) =>
           Array.from({ length: 16 }, (_, i) => {
             const a = ((i + 0.5) * Math.PI) / 8,
@@ -3076,12 +5232,29 @@ export function roadVehicleModel(s) {
         onFace = ([x, y], lift) => [x, y, L / 2 - endOffset(x, 1, y) + lift + endOffset(x, 1)];
       const recess = pod(pw, ph, Math.min(pw, ph) * 0.4);
       fasciaFace(1, recess, black, 0.024);
-      fasciaFace(
-        1,
-        fog === 'round' ? pod(0.075, 0.075, 0.0375) : pod(pw * 0.78, ph * 0.5, ph * 0.2),
-        light,
-        0.03,
-      );
+      if (fog === 'stack')
+        for (const k of [-1, 0, 1]) {
+          const cube = 0.042,
+            cy = fy + k * ph * 0.3;
+          fasciaFace(
+            1,
+            [
+              [fx - cube / 2, cy - cube / 2],
+              [fx + cube / 2, cy - cube / 2],
+              [fx + cube / 2, cy + cube / 2],
+              [fx - cube / 2, cy + cube / 2],
+            ],
+            light,
+            0.03,
+          );
+        }
+      else
+        fasciaFace(
+          1,
+          fog === 'round' ? pod(0.075, 0.075, 0.0375) : pod(pw * 0.78, ph * 0.5, ph * 0.2),
+          light,
+          0.03,
+        );
       if (f.fogTrim === 'chrome')
         path(
           front,
@@ -3119,12 +5292,44 @@ export function roadVehicleModel(s) {
     // tailHousing 'smoked' leaves a red rim round a dark centre in every lens, 'clear' a bright
     // lens round a red centre (the lamp's red elements on a clear housing).
     const housingFinish = f.tailHousing ?? 'red';
+    // tailBezelFinish 'chrome' makes each lens's bezel a bright surround instead of black.
+    const tailBezelMaterial = f.tailBezelFinish === 'chrome' ? polished : black;
+    // tailGraphic is a lit red stroke inside the lamp's main lens, as lampDrl is for headlamps:
+    // c (open inboard), l (along the foot and up the outer end), line (through the middle, and
+    // along the bar of a 'bar' or 'claws' tail), chevron (pointing inboard) or ring (an inset
+    // outline). Every lens is then plain in the housing finish (smoked dark, clear bright, red a
+    // deeper red) so the stroke reads; 'none' only drops wrap-l's automatic lit stroke. A 'c'
+    // tail in a smoked or clear housing is such a lens with a lit C.
+    const tailGraphicStyle =
+        f.tailGraphic && f.tailGraphic !== 'none'
+          ? f.tailGraphic
+          : tail === 'c' && housingFinish !== 'red' && !f.tailGraphic
+            ? 'c'
+            : undefined,
+      tailGraphicLens = !tailGraphicStyle
+        ? undefined
+        : housingFinish === 'smoked'
+          ? black
+          : housingFinish === 'clear'
+            ? chrome
+            : mat('rear-optics-deep', '#8e1b22', 0.15, 0.3);
+    // The first lens drawn is the lamp's main lens (graphic and tailClear go in it).
+    let tailMainLens;
     const lens = (s0, s1, low, high, material = red, plain = false) => {
+      tailMainLens ??= [s0, s1, low, high];
+      if (tailGraphicLens && material === red && !plain) {
+        material = tailGraphicLens;
+        plain = true;
+      }
       const clamp = (sa) => Math.min(s1, Math.max(s0, sa));
       if (!plain && material === red && housingFinish !== 'red') {
+        // tailRim (m) sets the width of that rim.
         const e = (sa) =>
-          Math.min(housingFinish === 'clear' ? 0.05 : 0.016, (high(sa) - low(sa)) * 0.26);
-        const inset = Math.min(0.016, (s1 - s0) * 0.2);
+          Math.min(
+            f.tailRim ?? (housingFinish === 'clear' ? 0.05 : 0.016),
+            (high(sa) - low(sa)) * 0.26,
+          );
+        const inset = Math.min(f.tailRim ?? 0.016, (s1 - s0) * 0.2);
         lens(s0, s1, low, high, housingFinish === 'clear' ? chrome : red, true);
         skinPatch(
           rear,
@@ -3149,7 +5354,7 @@ export function roadVehicleModel(s) {
           (sa) => low(clamp(sa)) - rim,
           (sa) => high(clamp(sa)) + rim,
           0.006,
-          black,
+          tailBezelMaterial,
         );
       skinPatch(rear, -1, side, s0, s1, low, high, 0.012, material);
     };
@@ -3170,7 +5375,7 @@ export function roadVehicleModel(s) {
     };
     // A round lens with a dark ring inside it, read as the lamp's inner graphic.
     const roundLens = (sc, r, ry, yc = ty) => {
-      if (rim > 0) disc(sc, r + rim, ry + rim, 0.006, black, yc);
+      if (rim > 0) disc(sc, r + rim, ry + rim, 0.006, tailBezelMaterial, yc);
       disc(sc, r, ry, 0.012, red, yc);
       disc(sc, r * 0.62, ry * 0.62, 0.016, black, yc);
       disc(sc, r * 0.5, ry * 0.5, 0.02, red, yc);
@@ -3179,6 +5384,13 @@ export function roadVehicleModel(s) {
     const stack = !!f.tailStack;
     const u = (sa) => Math.min(1, Math.max(0, (sa - inner) / (edge - inner || 1))),
       v = (sa) => Math.max(0, (sa - edge) / (outer - edge || 1));
+    // tailTaper (0-1) raises the foot of a plain or 'c' lens toward its inner end, leaving that
+    // fraction of tailHeight there: a lamp deep on the quarter that slims into the tailgate.
+    const tailFoot =
+        f.tailTaper === undefined
+          ? () => ty - th / 2
+          : (sa) => ty - th / 2 + th * (1 - f.tailTaper) * (1 - u(sa)),
+      tailTop = () => ty + th / 2;
     if (tail === 'round')
       for (let k = 0; k < (f.tailCount ?? 1); k++)
         roundLens(
@@ -3204,8 +5416,23 @@ export function roadVehicleModel(s) {
       // A C open inboard: red along the top, round the outer end and along the foot of the
       // lamp, with a dark centre.
       const e = Math.min(0.03, th * 0.24, (outer - inner) * 0.2);
-      lens(inner, outer, ...band(ty - th / 2, ty + th / 2), red, true);
-      strip(inner, outer - e, ty - th / 2 + e, ty + th / 2 - e, 0.019, black);
+      // In a smoked or clear housing (or with a tailGraphic) the lens is plain and the graphic
+      // below draws the C.
+      if (tailGraphicLens) lens(inner, outer, tailFoot, tailTop);
+      else {
+        lens(inner, outer, tailFoot, tailTop, red, true);
+        skinPatch(
+          rear,
+          -1,
+          side,
+          inner,
+          outer - e,
+          (sa) => tailFoot(sa) + Math.min(e, (tailTop() - tailFoot(sa)) * 0.3),
+          (sa) => tailTop() - Math.min(e, (tailTop() - tailFoot(sa)) * 0.3),
+          0.019,
+          black,
+        );
+      }
     } else if (tail === 'slashes') {
       // Parallel slanted strips (claw marks), tailCount of them, stacked in a dark housing.
       const n = f.tailCount ?? 3,
@@ -3245,7 +5472,7 @@ export function roadVehicleModel(s) {
       );
       // The lit inner stroke only on a lamp large enough to hold it (on a small one it reads as
       // a numeral).
-      if (k >= 0.7 && kw >= 0.75)
+      if (k >= 0.7 && kw >= 0.75 && f.tailGraphic === undefined)
         path(
           rear,
           [
@@ -3277,7 +5504,14 @@ export function roadVehicleModel(s) {
         edge + (outer - edge) * (0.5 + 0.25 * notch),
         ...band(ty - th * 0.5, ty - th * (0.3 + 0.08 * notch)),
       );
-    } else if (tail === 'racetrack') lens(0, corner + wrap, ...band(ty - th / 2, ty + th / 2));
+    } else if (tail === 'racetrack')
+      // tailInner (/W) starts each half that far off the centre line, leaving a dark centre
+      // panel for the badge between two rings.
+      lens(
+        f.tailInner ? arcAt(-1, W * f.tailInner, ty) : 0,
+        corner + wrap,
+        ...band(ty - th / 2, ty + th / 2),
+      );
     else if (tail === 'twin-line') {
       // Two slim lines in one dark housing, wrapping the corner together.
       strip(inner, outer, ty - th / 2 - rim, ty + th / 2 + rim, 0.006, black);
@@ -3308,8 +5542,48 @@ export function roadVehicleModel(s) {
     } else if (tail === 'tri-bar') {
       // Three vertical bars in a dark housing.
       const bh = Math.max(th, 0.16);
-      strip(inner - rim, edge + rim, ty - bh / 2 - rim, ty + bh / 2 + rim, 0.006, black);
+      // tailBarLean (m) bends each bar into a chevron whose middle stands that far outboard of
+      // its ends, the bars then filling the housing (tailWidth / 4 wide, tailWidth / 12 apart).
+      const barLean = f.tailBarLean;
+      strip(
+        inner - rim,
+        edge + rim + Math.max(0, barLean ?? 0),
+        ty - bh / 2 - rim,
+        ty + bh / 2 + rim,
+        0.006,
+        black,
+      );
       for (let i = 0; i < 3; i++) {
+        if (barLean !== undefined) {
+          const sc = arcAt(-1, tx + ((i - 1) * tw) / 3, ty),
+            hw = tw / 8;
+          for (const [yEnd, yMid] of [
+            [ty + bh / 2, ty],
+            [ty - bh / 2, ty],
+          ]) {
+            const outline = [
+                [sc - hw, yEnd],
+                [sc + hw, yEnd],
+                [sc + hw + barLean, yMid],
+                [sc - hw + barLean, yMid],
+              ],
+              ends = outline.map(([sa]) => sa),
+              y = (sa, k) => chord(outline, [sa, 0], [0, 1])?.[k] ?? yMid;
+            skinPatch(
+              rear,
+              -1,
+              side,
+              Math.min(...ends) + 1e-4,
+              Math.max(...ends) - 1e-4,
+              (sa) => y(sa, 0),
+              (sa) => y(sa, 1),
+              0.012,
+              red,
+              6,
+            );
+          }
+          continue;
+        }
         const sc = arcAt(-1, tx + (i - 1) * Math.min(0.068, tw * 0.3), ty);
         strip(sc - 0.0185, sc + 0.0185, ty - bh / 2, ty + bh / 2, 0.012, red, 1);
       }
@@ -3319,7 +5593,7 @@ export function roadVehicleModel(s) {
       lens(inner, outer, ...band(ty - th / 2, ty + th / 2));
       lens(0, inner, ...band(ty + th / 2 - bar, ty + th / 2));
     } else {
-      lens(inner, outer, ...band(ty - th / 2, ty + th / 2));
+      lens(inner, outer, tailFoot, tailTop);
       // Further lamps inboard of the first (tailCount), as on twin-lamp tails, or below it.
       for (let k = 1; k < (f.tailCount ?? 1); k++) {
         const x = stack ? tx : tx - k * tw * 1.12,
@@ -3360,13 +5634,252 @@ export function roadVehicleModel(s) {
           black,
         );
     }
-    {
-      // Reversing lamp in the lens.
+    // tailLeg (m) drops a slim red leg from the main lens's outer end down the quarter (an
+    // inverted L); tailHook (m) runs a slim red arm inboard from the top of its inner end.
+    if (f.tailLeg > 0 || f.tailHook > 0) {
+      tailMainLens ??= [inner, outer, () => ty - th / 2, () => ty + th / 2];
+      const [m0, m1, low, high] = tailMainLens,
+        legW = Math.min(0.032, th * 0.3, (m1 - m0) * 0.3);
+      if (f.tailLeg > 0)
+        lens(
+          m1 - legW,
+          m1,
+          (sa) => low(sa) - f.tailLeg,
+          (sa) => low(sa) + 0.005,
+          red,
+          true,
+        );
+      if (f.tailHook > 0) {
+        const armH = Math.min(0.03, th * 0.22);
+        lens(
+          Math.max(0, m0 - f.tailHook),
+          m0 + legW,
+          () => high(m0) - armH,
+          () => high(m0),
+          red,
+          true,
+        );
+      }
+    }
+    // tailFang (m) hangs a dark blade from the lamp's foot at the body corner down the quarter,
+    // tailFangWidth (m, default 0.035) wide at the top, tapering to a point that leans
+    // tailFangRake (m, default 0.04) forward along the side.
+    if (f.tailFang > 0) {
+      const foot = tailMainLens ? tailMainLens[2] : () => ty - th / 2,
+        sc = Math.min(Math.max(inner, corner), tailMainLens ? tailMainLens[1] : outer),
+        half = (f.tailFangWidth ?? 0.035) / 2,
+        top = foot(sc) + 0.006,
+        blade = [
+          [sc - half, top],
+          [sc + half, top],
+          [sc + (f.tailFangRake ?? 0.04), top - f.tailFang],
+        ],
+        ends = blade.map(([sa]) => sa),
+        y = (sa, k) => chord(blade, [sa, 0], [0, 1])?.[k] ?? top;
+      skinPatch(
+        rear,
+        -1,
+        side,
+        Math.min(...ends) + 1e-4,
+        Math.max(...ends) - 1e-4,
+        (sa) => y(sa, 0),
+        (sa) => y(sa, 1),
+        0.008,
+        black,
+        4,
+      );
+    }
+    // tailTrim 'chrome' stands a bright strip along the main lens's inner edge, as tall as the
+    // lens; tailCentre 'body' paints the middle of the main lens (55 % of its width and
+    // height), leaving a red ring round it.
+    if (tailMainLens && f.tailTrim === 'chrome') {
+      const [t0, , low, high] = tailMainLens,
+        s1 = Math.max(0.003, t0 - rim - 0.006);
+      skinPatch(
+        rear,
+        -1,
+        side,
+        Math.max(0, s1 - 0.025),
+        s1,
+        () => low(t0),
+        () => high(t0),
+        0.012,
+        polished,
+        1,
+      );
+    }
+    if (tailMainLens && f.tailCentre === 'body') {
+      const [c0, c1, low, high] = tailMainLens,
+        k = 0.225;
+      skinPatch(
+        rear,
+        -1,
+        side,
+        c0 + (c1 - c0) * k,
+        c1 - (c1 - c0) * k,
+        (sa) => low(sa) + (high(sa) - low(sa)) * k,
+        (sa) => high(sa) - (high(sa) - low(sa)) * k,
+        0.017,
+        paint,
+      );
+    }
+    if (tailGraphicStyle && tailMainLens) {
+      // The lit graphic, inset from the main lens's own edges so it follows a wedge or a wrap.
+      const [g0, g1, low, high] = tailMainLens,
+        m = Math.min(0.01, (g1 - g0) * 0.06),
+        a = g0 + m,
+        b = g1 - m,
+        span = b - a,
+        gw = Math.min(0.014, Math.max(0.008, (high((a + b) / 2) - low((a + b) / 2)) * 0.22)),
+        top = (sa) => high(sa) - m,
+        foot = (sa) => low(sa) + m,
+        mid = (sa) => (high(sa) + low(sa)) / 2,
+        lit = (s0, s1, lo, hi, columns) =>
+          s1 > s0 + 0.004 && skinPatch(rear, -1, side, s0, s1, lo, hi, 0.019, red, columns),
+        alongTop = (s0, s1) => lit(s0, s1, (sa) => top(sa) - gw, top),
+        alongFoot = (s0, s1) => lit(s0, s1, foot, (sa) => foot(sa) + gw),
+        post = (s0) => lit(s0, s0 + gw, foot, top, 1);
+      if (tailGraphicStyle === 'c') {
+        alongTop(a + span * 0.1, b);
+        post(b - gw);
+        alongFoot(a + span * 0.35, b);
+      } else if (tailGraphicStyle === 'l') {
+        alongFoot(a, b);
+        post(b - gw);
+      } else if (tailGraphicStyle === 'line') {
+        lit(
+          a,
+          b,
+          (sa) => mid(sa) - gw / 2,
+          (sa) => mid(sa) + gw / 2,
+        );
+        if (tail === 'bar' || tail === 'claws')
+          lit(0, arcAt(-1, W * 0.37, barY), ...band(barY - gw / 2, barY + gw / 2));
+      } else if (tailGraphicStyle === 'chevron')
+        for (const edge of [(sa) => top(sa) - gw / 2, (sa) => foot(sa) + gw / 2]) {
+          const line = (sa) => mid(a) + ((edge(b) - mid(a)) * (sa - a)) / span;
+          lit(
+            a,
+            b,
+            (sa) => line(sa) - gw / 2,
+            (sa) => line(sa) + gw / 2,
+          );
+        }
+      else if (tailGraphicStyle === 'ring') {
+        alongTop(a, b);
+        alongFoot(a, b);
+        post(a);
+        post(b - gw);
+      }
+    }
+    // tailClear is the main lens's reversing section: a band across it from y0 to y1 (fractions
+    // of its height from the foot; a single number y1 starts it at the foot) in tailClearFinish
+    // 'clear' (a silver reflector) or 'smoked', parted from the red by a dark line, with the
+    // reversing lamp moved into it.
+    const tailClearSpan = f.tailClear === undefined ? undefined : [f.tailClear].flat();
+    if (tailClearSpan && tailMainLens) {
+      const [c0, c1, low, high] = tailMainLens,
+        [y0, y1] = tailClearSpan.length > 1 ? tailClearSpan : [0, tailClearSpan[0]],
+        at = (k) => (sa) => low(sa) + (high(sa) - low(sa)) * k,
+        smoked = f.tailClearFinish === 'smoked',
+        gap = 0.006;
+      skinPatch(rear, -1, side, c0, c1, at(y0), at(y1), 0.022, smoked ? black : chrome);
+      for (const k of [y0, y1])
+        if (k > 0 && k < 1)
+          skinPatch(
+            rear,
+            -1,
+            side,
+            c0,
+            c1,
+            (sa) => at(k)(sa) - gap / 2,
+            (sa) => at(k)(sa) + gap / 2,
+            0.025,
+            black,
+          );
+      {
+        const sc = (c0 + c1) / 2,
+          half = Math.min(0.025, (c1 - c0) * 0.25),
+          y = at((y0 + y1) / 2),
+          hh = Math.min(0.009, (at(y1)(sc) - at(y0)(sc)) * 0.3);
+        skinPatch(
+          rear,
+          -1,
+          side,
+          sc - half,
+          sc + half,
+          (sa) => y(sa) - hh,
+          (sa) => y(sa) + hh,
+          0.027,
+          light,
+          1,
+        );
+      }
+    } else if (f.tailCentre !== 'body') {
+      // Reversing lamp in the lens (a painted centre has it in the bumper).
       const sc = arcAt(-1, tx, ty),
         y = ty - Math.min(0.04, th * 0.3);
       strip(sc - 0.025, sc + 0.025, y - 0.009, y + 0.009, 0.023, light, 1);
     }
-    if (tail === 'high-l')
+    // tailPillar (0-1) carries the lamp up the D pillar beside the rear glass, that fraction of
+    // the glass's height: a flat lens over the glass's outer edge, tailPillarWidth (m, default
+    // 0.08) wide at its foot and tapering to tailPillarTaper (default 0.45) of that at its top,
+    // joined down to the main lens across the panel under the glass. It is red, bright in a
+    // clear housing or dark with a red core in a smoked one, and replaces high-l's rod.
+    const tailPillarReach = Math.min(1, f.tailPillar ?? 0);
+    if (tailPillarReach > 0 && !f.openTop && !f.cargoVan) {
+      const screen = screens.rear,
+        w0 = f.tailPillarWidth ?? 0.08,
+        taper = f.tailPillarTaper ?? 0.45,
+        steps = 6,
+        pillarHalfAt = (t) => screen.width * (1 - t) + screen.topWidth * t,
+        pillarWidthAt = (t) => w0 * (1 - ((1 - taper) * t) / tailPillarReach),
+        pillarAt = (t, inset, lift) => {
+          const u = side * Math.max(0, 1 - inset / pillarHalfAt(t)),
+            p = new T.Vector3(...screenPoint(screen, t, u)),
+            n = new T.Vector3(...screenPoint(screen, Math.min(1, t + 0.01), u))
+              .sub(p)
+              .cross(new T.Vector3(...screenPoint(screen, t, u - side * 0.01)).sub(p))
+              .normalize();
+          if (n.z > 0) n.negate();
+          return p.addScaledVector(n, lift).toArray();
+        },
+        pillarBand = (k0, k1, lift, material) => {
+          for (let i = 0; i < steps; i++) {
+            const t0 = (tailPillarReach * i) / steps,
+              t1 = (tailPillarReach * (i + 1)) / steps;
+            face(
+              details,
+              [
+                pillarAt(t0, pillarWidthAt(t0) * k0, lift),
+                pillarAt(t1, pillarWidthAt(t1) * k0, lift),
+                pillarAt(t1, pillarWidthAt(t1) * k1, lift),
+                pillarAt(t0, pillarWidthAt(t0) * k1, lift),
+              ],
+              material,
+              [0, 0.3, -1],
+            );
+          }
+        };
+      if (housingFinish === 'smoked') {
+        pillarBand(0, 1, 0.01, black);
+        pillarBand(0.3, 0.7, 0.014, red);
+      } else pillarBand(0, 1, 0.01, housingFinish === 'clear' ? light : red);
+      // Down from the glass foot to the top of the main lens across the panel under the glass.
+      const footY = screenPoint(screen, 0, side)[1],
+        lensTop = ty + th / 2 - 0.01,
+        xg = screen.width;
+      if (footY > lensTop + 0.01) {
+        const mid = (footY + lensTop) / 2,
+          s0 = arcAt(-1, xg - w0, mid),
+          s1 = arcAt(-1, xg, mid);
+        if (housingFinish === 'smoked') {
+          strip(s0, s1, lensTop, footY, 0.012, black);
+          strip(s0 + (s1 - s0) * 0.3, s1 - (s1 - s0) * 0.3, lensTop, footY, 0.016, red);
+        } else strip(s0, s1, lensTop, footY, 0.012, housingFinish === 'clear' ? light : red);
+      }
+    }
+    if (tail === 'high-l' && !(tailPillarReach > 0))
       details.rod(
         [side * roofWAt(rr - 0.02), roofY - 0.02, rr - 0.02],
         [side * W * 0.45, beltLine(rb), rb - 0.02],
@@ -3374,28 +5887,154 @@ export function roadVehicleModel(s) {
         housingFinish === 'clear' ? chrome : red,
       );
   }
+  // lidShut (y/H): the trunk lid or tailgate's lower shut line, which is also the rear bumper's
+  // top seam: a dark groove across the tail and on round the corners along the quarters to
+  // the rear arches.
+  if (f.lidShut !== undefined) {
+    const y = H * f.lidShut,
+      { points } = endOutline(-1, y),
+      archZ =
+        y >= R + arch
+          ? axleRear
+          : axleRear -
+            (y > R
+              ? arch * Math.pow(Math.max(0, 1 - Math.pow((y - R) / arch, archPower)), 1 / archPower)
+              : arch) -
+            0.02;
+    let stop = points.at(-1)[0];
+    for (let k = 1; k < points.length; k++)
+      if (points[k][2] >= archZ) {
+        const [a0, , z0] = points[k - 1],
+          [a1, , z1] = points[k];
+        stop = a0 + ((a1 - a0) * (archZ - z0)) / (z1 - z0 || 1);
+        break;
+      }
+    for (const side of [-1, 1])
+      skinPatch(
+        rear,
+        -1,
+        side,
+        0,
+        stop,
+        () => y - 0.004,
+        () => y + 0.004,
+        0.0025,
+        black,
+      );
+  }
+  // rearReflectors: red reflectors low in the rear bumper corners, centred reflectorY (m above
+  // the sill, default 0.2): 'bar' a slim horizontal bar 0.16 x 0.025 m at reflectorX (/W,
+  // default 0.39) on the rear face, 'vertical' an upright strip 0.03 x 0.12 m just round the
+  // corner on the quarter.
+  if (f.rearReflectors && f.rearReflectors !== 'none') {
+    const vertical = f.rearReflectors === 'vertical',
+      y = clearance + (f.reflectorY ?? 0.2),
+      [rw, rh] = vertical ? [0.03, 0.12] : [0.16, 0.025],
+      // Clear of the low strip and of a chrome bumper bar standing proud.
+      lift =
+        (y - rh / 2 < clearance + 0.165 && y + rh / 2 > clearance + 0.055 ? 0.024 : 0.007) +
+        (bumperFinish[1] === 'chrome' && bumperTrim[1] > 0 ? 0.034 : 0),
+      sc = vertical ? endOutline(-1, y).corner + 0.05 : arcAt(-1, W * (f.reflectorX ?? 0.39), y);
+    for (const side of [-1, 1])
+      skinPatch(
+        rear,
+        -1,
+        side,
+        sc - rw / 2,
+        sc + rw / 2,
+        () => y - rh / 2,
+        () => y + rh / 2,
+        lift,
+        red,
+        vertical ? 1 : 4,
+      );
+  }
   // Exhaust tips (form exhaust: pair at the corners, single, quad, centre, centre-quad or none;
   // exhaustX /W of the outermost tip, exhaustRadius m), standing just proud of the lower tail
-  // panel wherever its plan rounding and tuck put it.
+  // panel wherever its plan rounding and tuck put it. exhaustShape 'pipe' draws plain tailpipes
+  // (cheaper than the default 'round' rings); 'rect' or 'trapezoid' (wider at the top) sets
+  // flat outlets into the bumper instead: a chrome finisher
+  // exhaustSize ([width, height] m, default [0.16, 0.06]) round a dark mouth. exhaustY (m above
+  // the sill) is the tip centre (default 0.03 for rings, a little higher for outlets).
   {
     const style = f.exhaust ?? (f.electric || pickup ? 'none' : 'pair'),
+      exhaustShape = f.exhaustShape ?? 'round',
+      [ew, eh] = f.exhaustSize ?? [0.16, 0.06],
       r = f.exhaustRadius ?? 0.033,
+      k = exhaustShape === 'round' ? r : ew / 2.3,
       x = W * (f.exhaustX ?? 0.32),
-      y = clearance + 0.03;
+      y = clearance + (f.exhaustY ?? (exhaustShape === 'round' ? 0.03 : eh / 2 + 0.035));
     const tips = {
       pair: [-x, x],
       single: [-x],
-      quad: [-x, -x + r * 2.6, x - r * 2.6, x],
-      centre: [-r * 1.4, r * 1.4],
-      'centre-quad': [-r * 4.1, -r * 1.4, r * 1.4, r * 4.1],
+      quad: [-x, -x + k * 2.6, x - k * 2.6, x],
+      centre: [-k * 1.4, k * 1.4],
+      'centre-quad': [-k * 4.1, -k * 1.4, k * 1.4, k * 4.1],
       none: [],
     }[style];
+    // A convex outlet outline: top width w, foot width wb, h tall, corners rounded by rc.
+    const outlet = (cx, w, wb, h, rc) => {
+      const corners = [
+          [cx - wb / 2, y - h / 2],
+          [cx + wb / 2, y - h / 2],
+          [cx + w / 2, y + h / 2],
+          [cx - w / 2, y + h / 2],
+        ],
+        points = [];
+      for (let i = 0; i < 4; i++) {
+        const v = corners[i],
+          toward = (p) => {
+            const d = Math.hypot(p[0] - v[0], p[1] - v[1]);
+            return [v[0] + ((p[0] - v[0]) * rc) / d, v[1] + ((p[1] - v[1]) * rc) / d];
+          },
+          a = toward(corners[(i + 3) % 4]),
+          b = toward(corners[(i + 1) % 4]);
+        for (const t of [0, 0.5, 1])
+          points.push(
+            [0, 1].map((j) => (1 - t) ** 2 * a[j] + 2 * (1 - t) * t * v[j] + t * t * b[j]),
+          );
+      }
+      return points;
+    };
+    const outletLift =
+      (f.diffuser ? 0.036 : 0.024) + (bumperFinish[1] === 'chrome' && bumperTrim[1] > 0 ? 0.03 : 0);
     for (const tip of tips ?? [])
-      details.ring(r, r * 0.24, [tip, y, -L / 2 + endOffset(tip, -1, y) - 0.03], chrome);
+      if (exhaustShape === 'round')
+        details.ring(r, r * 0.24, [tip, y, -L / 2 + endOffset(tip, -1, y) - 0.03], chrome);
+      else if (exhaustShape === 'pipe') {
+        // A plain tailpipe (a tenth of a ring's triangles): an open ten-sided tube standing 3 cm
+        // proud of the panel with a dark mouth inside it.
+        const zs0 = -L / 2 + endOffset(tip, -1, y);
+        details.add(new T.CylinderGeometry(r, r, 0.06, 10, 1, true).rotateX(Math.PI / 2), chrome, [
+          tip,
+          y,
+          zs0,
+        ]);
+        details.add(new T.CircleGeometry(r * 0.9, 10).rotateY(Math.PI), black, [
+          tip,
+          y,
+          zs0 - 0.018,
+        ]);
+      } else {
+        const foot = exhaustShape === 'trapezoid' ? 0.78 : 1,
+          rc = Math.min(eh * 0.3, 0.02);
+        fasciaFace(-1, outlet(tip, ew, ew * foot, eh, rc), chrome, outletLift);
+        fasciaFace(
+          -1,
+          outlet(tip, ew - 0.036, (ew - 0.036) * foot, eh - 0.026, rc * 0.7),
+          black,
+          outletLift + 0.003,
+        );
+      }
   }
+  // highStop on a pickup: the stop lamp stands on the cab's rear roof edge over the back glass
+  // (bodies with a roof-edge spoiler carry it in the spoiler's trailing edge, above).
+  if (f.highStop && pickup)
+    rear.box([0.25, 0.035, 0.02], [0, rearY + roofCrown - 0.03, rr - 0.012], red);
+  // frontLightBar: a lit strip across the face, lightBarWidth (/W, default 0.82) wide.
   if (f.frontLightBar)
     front.box(
-      [W * 0.82, 0.024, 0.025],
+      [W * (f.lightBarWidth ?? 0.82), 0.024, 0.025],
       [0, f.lightBarY !== undefined ? H * f.lightBarY : lampY, zf + 0.035],
       light,
     );
@@ -3425,21 +6064,50 @@ export function roadVehicleModel(s) {
   };
   // grilleBar: a bar across the face joining the headlamps' inner ends (chrome, body, black, or
   // light: a lit strip), grilleBarHeight (m) tall at grilleBarY (/H, default the lamp centre).
-  // grilleBarShape 'wing' sweeps its ends up into the lamps' upper edges; 'v' runs two blades
-  // from the foot of the grille up into the lamps instead.
+  // grilleBarShape 'wing' sweeps its ends up into the lamps' upper edges (grilleBarRise m, default
+  // 0.45 lampHeight); 'v' runs two blades from the foot of the grille up into the lamps instead;
+  // 'dip' drops the bar into a shallow V (grilleBarDip m) at the badge; 'frame' follows the grille
+  // outline from the foot up its sides into the lamps; 'bracket' adds blades from the bar's ends
+  // to the grille's lower outer corners. grilleBarReach (/W) carries the bar's ends that far out
+  // (along the lamps' lower edges when grilleBarY sits below them); 'red' is a red pinstripe.
   if (f.grilleBar) {
     const finish = f.grilleBar,
       height = f.grilleBarHeight ?? (finish === 'light' ? 0.016 : 0.032),
       by = f.grilleBarY !== undefined ? H * f.grilleBarY : lampY,
-      reach = lampX - lampW / 2 + 0.035,
+      reach = f.grilleBarReach !== undefined ? W * f.grilleBarReach : lampX - lampW / 2 + 0.035,
       shape = f.grilleBarShape ?? 'straight',
       y = (x) =>
         shape === 'v'
           ? gy - gh * 0.85 + (by - gy + gh * 0.85) * (x / reach)
           : shape === 'wing'
-            ? by + lampH * 0.45 * Math.pow(Math.min(1, x / reach), 3)
-            : by;
-    if (finish === 'light')
+            ? by + (f.grilleBarRise ?? lampH * 0.45) * Math.pow(Math.min(1, x / reach), 3)
+            : shape === 'dip'
+              ? by - (f.grilleBarDip ?? 0.04) * Math.max(0, 1 - x / Math.min(reach, gw * 0.6))
+              : by;
+    // grilleBarSegments: a lit bar broken into that many segments by dark gaps about 1 cm wide.
+    if (finish === 'light' && f.grilleBarSegments > 1) {
+      const pitch = (reach * 2) / f.grilleBarSegments;
+      for (const side of [-1, 1])
+        for (let k = 0; k < f.grilleBarSegments; k++) {
+          const a = side * (-reach + k * pitch + 0.005),
+            b = side * (-reach + (k + 1) * pitch - 0.005),
+            lo = Math.max(0, Math.min(a, b)),
+            hi = Math.max(a, b);
+          if (hi - lo < 0.004) continue;
+          skinPatch(
+            front,
+            1,
+            side,
+            lo > 0 ? arcAt(1, lo, by) : 0,
+            arcAt(1, hi, by),
+            (sa) => y(sa) - height / 2,
+            (sa) => y(sa) + height / 2,
+            0.05,
+            light,
+            Math.max(1, Math.ceil((hi - lo) / 0.06)),
+          );
+        }
+    } else if (finish === 'light')
       for (const side of [-1, 1])
         skinPatch(
           front,
@@ -3452,7 +6120,95 @@ export function roadVehicleModel(s) {
           0.05,
           light,
         );
+    else if (shape === 'frame') {
+      // 'frame': the bar follows the grille outline outside the opening, from the foot (its
+      // inner grilleBarReturn share, default all of it) round the lower corners and up the
+      // sides, then on into the headlamps' inner lower corners.
+      const material = { body: paint, black, red }[finish] ?? polished,
+        winding = outline.reduce(
+          (sum, a, i) =>
+            sum +
+            a[0] * outline[(i + 1) % outline.length][1] -
+            outline[(i + 1) % outline.length][0] * a[1],
+          0,
+        ),
+        normal = (a, b) => {
+          const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1,
+            n = [(b[1] - a[1]) / length, (a[0] - b[0]) / length];
+          return winding > 0 ? n : [-n[0], -n[1]];
+        },
+        gap = height / 2 + 0.008,
+        top = Math.max(...outline.map(([, py]) => py)),
+        foot = Math.min(...outline.map(([, py]) => py));
+      for (const side of [-1, 1]) {
+        // This side's half of the outline, foot to top, each vertex pushed out along its
+        // edges' mean normal.
+        const n = outline.length,
+          pushed = outline.map((p, i) => {
+            const a = normal(outline[(i + n - 1) % n], p),
+              b = normal(p, outline[(i + 1) % n]),
+              m = [a[0] + b[0], a[1] + b[1]],
+              k = gap / Math.max(0.35, m[0] * a[0] + m[1] * a[1] || 1);
+            return [p[0] + m[0] * k, p[1] + m[1] * k, p];
+          }),
+          half = pushed
+            .filter(([, , p]) => p[0] * side > -1e-4 && p[1] < top - 1e-4)
+            .sort((p, q) => p[2][1] - q[2][1]),
+          lowest = half.filter(([, , p]) => p[1] < foot + 1e-4),
+          start = lowest.length
+            ? [side * Math.abs(lowest[0][0]) * (1 - (f.grilleBarReturn ?? 1)), lowest[0][1]]
+            : undefined,
+          topCorner = pushed
+            .filter(([, , p]) => p[0] * side > 1e-4 && p[1] > top - 1e-4)
+            .map(([px, py]) => [px, py])[0],
+          points = [
+            ...(start ? [start] : []),
+            ...half.map(([px, py]) => [px, py]),
+            ...(topCorner ? [topCorner] : []),
+          ];
+        const lampCorner = [side * (lampX - lampW / 2 + 0.02), lampY - lampH / 2 + 0.01];
+        if (points.length && Math.abs(lampCorner[0]) > Math.abs(points[points.length - 1][0]))
+          points.push(lampCorner);
+        const run = points.filter(
+          (p, i) => i === 0 || Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) > 1e-3,
+        );
+        if (run.length > 1) path(front, fasciaLine(run, 0.03, 0.1), height / 2, material);
+      }
+    } else if (f.grilleBarReach !== undefined || finish === 'red')
+      // A bar carried past the lamps' inner ends (along their lower edges) or a red pinstripe
+      // lies on the skin so it follows the corners.
+      for (const side of [-1, 1])
+        skinPatch(
+          front,
+          1,
+          side,
+          0,
+          arcAt(1, reach, by),
+          (sa) => y(sa) - height / 2,
+          (sa) => y(sa) + height / 2,
+          0.03,
+          { body: paint, black, red }[finish] ?? polished,
+        );
     else bevelBar(reach, y, height, 0.014, { body: paint, black }[finish] ?? polished);
+    // 'bracket': blades from the bar's ends down to the grille's lower outer corners as well.
+    if (shape === 'bracket') {
+      const footY = Math.min(...outline.map(([, py]) => py)),
+        [, footX] = chord(outline, [0, footY + 0.02], [1, 0]) ?? [0, gw];
+      for (const side of [-1, 1])
+        path(
+          front,
+          fasciaLine(
+            [
+              [side * (reach - height * 0.3), by - height * 0.3],
+              [side * (footX + 0.012), footY],
+            ],
+            0.03,
+            0.1,
+          ),
+          height * 0.4,
+          { body: paint, black, light, red }[finish] ?? polished,
+        );
+    }
   }
   // Lower bumper details, front and rear (each key takes one value for both ends or a
   // [front, rear] pair): skid ('silver' or 'black') a plate under the centre of the bumper
@@ -3500,7 +6256,7 @@ export function roadVehicleModel(s) {
           () => gyb - 0.012,
           () => gyb + 0.012,
           0.034 + proud,
-          garnish === 'black' ? black : polished,
+          garnish === 'black' ? black : garnish === 'accent' ? accentTrim : polished,
         );
     }
   }
@@ -3652,7 +6408,116 @@ export function roadVehicleModel(s) {
       0.018,
       chrome,
     );
-  if (f.stripes) {
+  // stripes 'full': over-the-top racing stripes, two stripeWidth (m, 0.25) bands either side of
+  // a stripeGap (m, 0.05), from the nose over the hood, the roof, the rear screen or engine
+  // cover and the deck to the tail, in stripeColor (#hex; default the light trim). sideStripe
+  // (#hex) paints a band sideStripeHeight (m, 0.07) tall sideStripeY (m, 0.22) above the sill
+  // along the doors between the arches, rising sideStripeRise (m) toward the rear (Ford GT;
+  // a cab's door band).
+  const stripePaint =
+    (f.stripes === 'full' && f.stripeColor) || f.sideStripe
+      ? lacquer('racing-stripe', f.stripeColor ?? f.sideStripe)
+      : light;
+  if (f.stripes === 'full') {
+    const half = (f.stripeGap ?? 0.05) / 2,
+      wide = f.stripeWidth ?? 0.25,
+      stripeMaterial = f.stripeColor ? stripePaint : light,
+      // Each band in two strips across, so it follows the crown.
+      edges = [half, half + wide / 2, half + wide].flatMap((x) => [x, -x]).sort((a, b) => a - b),
+      bands = [
+        [edges[0], edges[1], edges[2]],
+        [edges[3], edges[4], edges[5]],
+      ];
+    const lay = (point, from, to, count) => {
+      for (const band of bands)
+        for (let j = 1; j < band.length; j++)
+          for (let i = 0; i < count; i++) {
+            const a = from + ((to - from) * i) / count,
+              b = from + ((to - from) * (i + 1)) / count;
+            face(
+              details,
+              [point(band[j - 1], a), point(band[j], a), point(band[j], b), point(band[j - 1], b)],
+              stripeMaterial,
+              [0, 1, 0],
+            );
+          }
+    };
+    // Hood and nose: the hood skin's own crown, carried on to the nose.
+    lay(
+      (x, z) => [
+        x,
+        beltAt(z) +
+          (1 - (x / (widthAt(z) * 0.96)) ** 2) * ((f.hoodSculpt ?? 0.045) - fenderRise(z)) +
+          0.004,
+        z,
+      ],
+      cowl,
+      L / 2 - noseRound * 0.4,
+      16,
+    );
+    if (!f.openTop) {
+      lay(
+        (x, z) => [x, roofEdge(z) + roofCrown * (1 - (x / roofWAt(z)) ** 2) + 0.004, z],
+        rr,
+        rf,
+        8,
+      );
+      // Rear screen (or the engine cover over it), lifted off the pane along its normal.
+      const rearScreen = screens.rear,
+        screenAt = (x, t) => {
+          const w = rearScreen.width * (1 - t) + rearScreen.topWidth * t,
+            p = screenPoint(rearScreen, t, x / w),
+            q = screenPoint(rearScreen, Math.min(1, t + 0.01), x / w),
+            r = screenPoint(rearScreen, Math.max(0, t - 0.01), x / w),
+            dy = q[1] - r[1],
+            dz = q[2] - r[2],
+            n = Math.hypot(dy, dz) || 1;
+          return [p[0], p[1] + (Math.abs(dz) / n) * 0.006, p[2] - (dy / n) * 0.006];
+        };
+      if (!f.cargoVan) lay(screenAt, 0, 1, 6);
+    }
+    // Deck behind the rear screen to the tail.
+    lay(
+      (x, z) => [x, beltAt(z) + deckLift(z, x / topX(z)) + 0.004, z],
+      -L / 2 + tailRound * 0.4,
+      rb,
+      10,
+    );
+  }
+  if (f.sideStripe) {
+    const zFront = axleFront - arch - 0.06,
+      zRear = axleRear + arch + 0.06,
+      stripeBase = f.sideStripeY ?? 0.22,
+      stripeTall = f.sideStripeHeight ?? 0.07,
+      stripeRise = f.sideStripeRise ?? 0,
+      stripeBaseAt = (z) =>
+        stripeBase + (stripeRise * (zFront - z)) / Math.max(0.1, zFront - zRear);
+    for (const side of [-1, 1]) {
+      skin(side, zRear, zFront, (z) => stripeBaseAt(z) + stripeTall, stripePaint, stripeBaseAt);
+      // sideStripePattern 'checker': two rows of black squares over the band (a cab's checks).
+      if (f.sideStripePattern === 'checker') {
+        const cell = stripeTall / 2,
+          count = Math.floor((zFront - zRear) / cell);
+        for (let i = 0; i < count; i++)
+          for (const row of [0, 1])
+            if ((i + row) % 2 === 0) {
+              const z1 = zFront - i * cell,
+                z0 = z1 - cell;
+              skin(
+                side,
+                z0,
+                z1,
+                (z) => stripeBaseAt(z) + cell * (row + 1),
+                black,
+                (z) => stripeBaseAt(z) + cell * row,
+                0,
+                { off: 0.006 },
+              );
+            }
+      }
+    }
+  }
+  if (f.stripes && f.stripes !== 'full') {
     const stripeY = (x, z) =>
       beltAt(z) +
       (1 - (x / (widthAt(z) * 0.96)) ** 2) * ((f.hoodSculpt ?? 0.045) - fenderRise(z)) +
@@ -3680,13 +6545,42 @@ export function roadVehicleModel(s) {
   // entity doc and the README instead (see content/entities/NOTICE.md). The same plain chrome
   // ring and disc front and rear keep the badge positions without reproducing any mark.
   {
-    const y = s.grille === 'closed' ? H * f.nose + 0.016 : gy;
+    // badgeY (/H) moves the front badge (onto the nose above the grille, say); a split grille
+    // carries it on the bar between its ports.
+    const y =
+      f.badgeY !== undefined
+        ? H * f.badgeY
+        : (grilleSplitBadgeY ?? (s.grille === 'closed' ? H * f.nose + 0.016 : gy));
     front.ring(0.042, 0.006, [0, y, zf + 0.04], chrome);
     front.add(new T.CircleGeometry(0.024, 20), chrome, [0, y, zf + 0.042]);
-    rear.ring(0.03, 0.005, [0, belt * 0.78 + beltRise, -L / 2 - 0.043], chrome);
+    // A rear plate set up on the lid or tailgate (rearPlateY) moves the rear badge (and the
+    // house wordmark) to just above its recess.
+    const plateRear = f.rearPlateY,
+      plateHalf = (perEnd(f.plateSize)[1] === 'eu' ? 0.11 : 0.15) / 2 + 0.03,
+      badgeRear = belt * 0.78 + beltRise,
+      badgeLifted =
+        plateRear !== undefined &&
+        belt * 0.71 + beltRise < clearance + plateRear + plateHalf + 0.04 &&
+        badgeRear > clearance + plateRear - plateHalf - 0.04;
+    rear.ring(
+      0.03,
+      0.005,
+      [0, badgeLifted ? clearance + plateRear + plateHalf + 0.045 : badgeRear, -L / 2 - 0.043],
+      chrome,
+    );
     // The house brand is the one wordmark geometry may carry (medium-fi "Bendy house brand").
     if (s.make === 'Bendy')
-      rear.text('BENDY', [0, belt * 0.71 + beltRise, -L / 2 - 0.035], 0.04, Math.PI, chrome);
+      rear.text(
+        'BENDY',
+        [
+          badgeLifted ? -0.2 : 0,
+          badgeLifted ? clearance + plateRear + plateHalf + 0.045 : belt * 0.71 + beltRise,
+          -L / 2 - 0.035,
+        ],
+        0.04,
+        Math.PI,
+        chrome,
+      );
   }
   if (f.roofSign) {
     // Lit taxi roof sign on a low base, lettered both ways.
@@ -3702,10 +6596,56 @@ export function roadVehicleModel(s) {
         black,
       );
   }
+  // Number plates: plateSize 'us' (0.31 x 0.15 m, the default) or 'eu' (0.52 x 0.11; or
+  // [front, rear]), centred frontPlateY / rearPlateY (m above the sill; default 0.13, on the
+  // bumper). A plate given any of these keys lies on the skin itself (a centimetre proud above
+  // the low strip and bumper fittings); plateRecess ('body' or 'black') sets the rear plate in
+  // a lid or tailgate recess: a body-colour pocket read from its dark upper lip and sides, or a
+  // black panel round the plate.
+  const plateGiven = (end) =>
+    (end > 0 ? f.frontPlateY : f.rearPlateY) !== undefined ||
+    perEnd(f.plateSize)[end > 0 ? 0 : 1] !== undefined ||
+    (end < 0 && f.plateRecess !== undefined);
+  for (const end of [-1, 1]) {
+    const i = end > 0 ? 0 : 1,
+      plateY = end > 0 ? f.frontPlateY : f.rearPlateY,
+      plateSize = perEnd(f.plateSize)[i],
+      plateRecess = end > 0 ? undefined : f.plateRecess;
+    if (!plateGiven(end)) continue;
+    const d = end > 0 ? front : rear,
+      [pw, ph] = plateSize === 'eu' ? [0.52, 0.11] : [0.31, 0.15],
+      y = clearance + (plateY ?? 0.13),
+      lift = y - ph / 2 > clearance + 0.17 ? 0.01 : 0.045,
+      rect = (w, h, cy = y, cx = 0) => [
+        [cx - w / 2, cy - h / 2],
+        [cx + w / 2, cy - h / 2],
+        [cx + w / 2, cy + h / 2],
+        [cx - w / 2, cy + h / 2],
+      ];
+    if (plateRecess === 'black') fasciaFace(end, rect(pw + 0.08, ph + 0.06), black, lift - 0.006);
+    else if (plateRecess === 'body') {
+      const rw = pw + 0.08,
+        rh = ph + 0.06;
+      fasciaFace(end, rect(rw, 0.018, y + rh / 2 - 0.009), black, 0.003);
+      for (const x of [-1, 1])
+        fasciaFace(end, rect(0.006, rh - 0.018, y - 0.009, (x * (rw - 0.006)) / 2), black, 0.003);
+    }
+    fasciaFace(end, rect(pw, ph), black, lift);
+    fasciaFace(end, rect(pw - 0.025, ph - 0.025), light, lift + 0.003);
+    d.text(
+      s.plate ?? `MLN ${String(s.year).slice(2)}`,
+      [0, y, end * (L / 2 + lift + 0.009)],
+      plateSize === 'eu' ? 0.05 : 0.037,
+      end < 0 ? Math.PI : 0,
+      black,
+    );
+  }
   for (const end of [-1, 1]) {
     const d = end > 0 ? front : rear,
       z = end * (L / 2 + 0.045),
       y = clearance + 0.13;
+    // A plate placed by its height, size or recess is drawn above.
+    if (plateGiven(end)) continue;
     d.box([0.31, 0.15, 0.018], [0, y, z], black);
     d.box([0.285, 0.125, 0.02], [0, y, z + end * 0.01], light);
     d.text(
@@ -3789,11 +6729,29 @@ export function roadVehicleModel(s) {
         rim = R * 0.7,
         hub = R * 0.18,
         design = f.aeroWheels && wheelStyle === 'alloy' ? 'aero' : wheelStyle,
-        bright = wheelFinish === 'dark' ? darkAlloy : chrome,
-        flank = wheelFinish === 'silver' ? chrome : wheelFinish === 'dark' ? darkAlloy : black;
+        // wheelFinish 'chrome' is polished plating over the whole face (SSR, truck options).
+        bright = wheelFinish === 'dark' ? darkAlloy : wheelFinish === 'chrome' ? polished : chrome,
+        flank =
+          wheelFinish === 'silver'
+            ? chrome
+            : wheelFinish === 'dark'
+              ? darkAlloy
+              : wheelFinish === 'chrome'
+                ? polished
+                : black;
       // Rim point at radius r, angle a, inset behind the face (m).
       const at = (r, a, inset = 0) => [xx - side * inset, Math.cos(a) * r, Math.sin(a) * r];
-      d.ring(rim, 0.013, [xx, 0, 0], wheelFinish === 'machined' ? black : bright, 'x');
+      d.ring(
+        rim,
+        0.013,
+        [xx, 0, 0],
+        wheelFinish === 'machined'
+          ? black
+          : design === 'aero' && f.spokeTwist && wheelFinish === 'dark'
+            ? chrome
+            : bright,
+        'x',
+      );
       d.add(
         new T.LatheGeometry(
           [
@@ -3842,17 +6800,19 @@ export function roadVehicleModel(s) {
         f.spokes ??
         (design === 'multi'
           ? 15
-          : design === 'mesh'
-            ? 10
-            : f.aeroWheels
-              ? 5
-              : s.make === 'Toyota'
-                ? 6
-                : s.make === 'Honda'
-                  ? 10
-                  : 5);
+          : design === 'propeller'
+            ? 4
+            : design === 'mesh'
+              ? 10
+              : f.aeroWheels
+                ? 5
+                : s.make === 'Toyota'
+                  ? 6
+                  : s.make === 'Honda'
+                    ? 10
+                    : 5);
       const pitch = (Math.PI * 2) / count;
-      if (design === 'dial' || design === 'aero') {
+      if (design === 'dial' || (design === 'aero' && !f.spokeTwist)) {
         // A dished face (dial) or a flat cover (aero), pierced near the rim.
         const dish = design === 'dial' ? 0.026 : 0.008;
         const profile = [
@@ -3885,6 +6845,73 @@ export function roadVehicleModel(s) {
             at(r, a, inset),
           );
         }
+      } else if (
+        design === 'propeller' ||
+        (f.spokeTwist && ['alloy', 'split', 'multi', 'aero'].includes(design))
+      ) {
+        // Twisted spokes (spokeTwist: the rim end leads the hub end by that fraction of the
+        // pitch, the same way round on both sides, curving through a midpoint) for 'alloy',
+        // 'split' and 'multi'; 'propeller' is N (default 4) broad blades swept from a large hub.
+        // An 'aero' cover with spokeTwist is a turbine cover: low swept ribs on a flat disc (a
+        // dark one is a black disc under graphite ribs inside a bright lip, Model Y).
+        if (design === 'aero') {
+          d.add(
+            new T.LatheGeometry(
+              [
+                [rim * 0.97, 0.004],
+                [rim * 0.55, 0.012],
+                [hub, 0.008],
+              ].map(([r, inset]) => new T.Vector2(r, side * inset)),
+              Math.max(20, count * 4),
+            ).rotateZ(Math.PI / 2),
+            wheelFinish === 'dark' ? black : bright,
+            [xx, 0, 0],
+          );
+        }
+        const blades = design === 'propeller',
+          sweep = side * pitch * (f.spokeTwist ?? (blades ? 0.4 : 0)),
+          r0 = blades ? R * 0.26 : hub * 0.95,
+          r1 = rim * 0.96;
+        const swept = (a0, a1, wHub, wRim, depth = 0.022) => {
+          const knots = [0, 0.5, 1].map((k) => {
+            const r = r0 + (r1 - r0) * k,
+              a = a0 + (a1 - a0) * (k === 0.5 ? 0.3 : k),
+              h = (wHub + (wRim - wHub) * k) / 2 / r,
+              inset = design === 'aero' ? 0 : 0.012 * (1 - k);
+            return [
+              at(r, a - h, inset),
+              at(r, a + h, inset),
+              at(r, a - h, inset + depth),
+              at(r, a + h, inset + depth),
+            ];
+          });
+          for (let k = 1; k < 3; k++) {
+            const [p, q] = [knots[k - 1], knots[k]];
+            face(d, [p[0], q[0], q[1], p[1]], bright, [side, 0, 0]);
+            for (const [i, j] of [
+              [0, 2],
+              [1, 3],
+            ])
+              face(d, [p[i], q[i], q[j], p[j]], flank, [0, 0, 0]);
+          }
+        };
+        for (let i = 0; i < count; i++) {
+          const a = i * pitch,
+            wide = (rim * pitch * (count > 6 ? 0.3 : 0.36)) / (design === 'split' ? 1.9 : 1);
+          if (blades) swept(a, a + sweep, r0 * pitch * 0.72, rim * pitch * 0.5, 0.026);
+          else if (design === 'split')
+            for (const k of [-1, 1])
+              swept(a + k * pitch * 0.05, a + k * pitch * 0.13 + sweep, wide * 0.8, wide);
+          else if (design === 'aero')
+            swept(a, a + sweep, hub * pitch * 0.5, rim * pitch * 0.26, 0.012);
+          else swept(a, a + sweep, Math.min(wide, hub * pitch * 0.75), wide);
+        }
+        if (blades)
+          d.add(new T.CylinderGeometry(r0, r0 * 1.05, 0.02, 16).rotateZ(Math.PI / 2), bright, [
+            xx - side * 0.014,
+            0,
+            0,
+          ]);
       } else
         for (let i = 0; i < count; i++) {
           const a = i * pitch,
@@ -3909,11 +6936,27 @@ export function roadVehicleModel(s) {
           Math.sin(a) * R * 0.12,
         ]);
       }
-      fixed.box(
-        [0.02, R * 0.26, R * 0.13],
-        [xx - side * 0.038, R * 0.4, 0],
-        s.bodyStyle === 'coupe' ? red : chrome,
-      );
+      // caliper ('red', 'black', 'silver' or 'none'): a painted caliper block lying along the
+      // disc's edge at the rear of its top, so it shows through open spokes (GTI).
+      if (f.caliper === undefined)
+        fixed.box(
+          [0.02, R * 0.26, R * 0.13],
+          [xx - side * 0.038, R * 0.4, 0],
+          s.bodyStyle === 'coupe' ? red : chrome,
+        );
+      else if (f.caliper !== 'none') {
+        const caliperAngle = 0.6,
+          caliperR = rim * 0.56;
+        fixed.box(
+          [0.03, R * 0.16, R * 0.38],
+          [
+            xx - side * 0.038,
+            Math.cos(caliperAngle) * caliperR,
+            -Math.sin(caliperAngle) * caliperR,
+          ],
+          { red, black, silver: chrome }[f.caliper],
+        ).rotation.x = -caliperAngle;
+      }
     }
     // Commercial rims (wheelStyle): 'steel' is a pressed disc dished in from the rim to a raised
     // bolt flange, with hand holes round it, lug nuts and a hub (a dually's hub-piloted wheels:
@@ -3923,10 +6966,11 @@ export function roadVehicleModel(s) {
     function commercialRim(side, outerDual) {
       const xx = side * (tireW * 0.51),
         rim = R * 0.7,
-        cover = wheelStyle === 'hubcap',
+        styledCover = wheelStyle === 'cover',
+        cover = wheelStyle === 'hubcap' || styledCover,
         piloted = !!f.dually,
         dish = outerDual ? 0.075 : 0.02;
-      d.ring(rim, 0.013, [xx, 0, 0], chrome, 'x');
+      d.ring(rim, 0.013, [xx, 0, 0], wheelFinish === 'chrome' ? polished : chrome, 'x');
       // Disc profile as [radius, inset behind the tire face].
       const profile = cover
         ? [
@@ -3950,16 +6994,50 @@ export function roadVehicleModel(s) {
           [r1, a1] = profile[i];
         return a0 + ((a1 - a0) * (r0 - r)) / (r0 - r1);
       };
-      d.add(
-        new T.LatheGeometry(
-          profile.map(([r, inset]) => new T.Vector2(r, side * inset)),
-          24,
-        ).rotateZ(Math.PI / 2),
-        chrome,
-        [xx, 0, 0],
-      );
+      // wheelFinish on a commercial rim: 'dark' paints a steel disc graphite, or a hubcap cover
+      // graphite inside a bright outer ring (kei and van covers); 'chrome' plates either.
+      const discFinish =
+          wheelFinish === 'dark' ? darkAlloy : wheelFinish === 'chrome' ? polished : chrome,
+        discParts =
+          cover && wheelFinish === 'dark'
+            ? [
+                [0, 2, chrome],
+                [1, profile.length, discFinish],
+              ]
+            : [[0, profile.length, discFinish]];
+      for (const [from, to, material] of discParts)
+        d.add(
+          new T.LatheGeometry(
+            profile.slice(from, to).map(([r, inset]) => new T.Vector2(r, side * inset)),
+            24,
+          ).rotateZ(Math.PI / 2),
+          material,
+          [xx, 0, 0],
+        );
+      // wheelStyle 'cover' is a styled plastic cover over the steel wheel: N (spokes, default
+      // 10) spoke-like openings from the hub ring to near the rim, swept by spokeTwist, instead
+      // of a plain hubcap's vent slots (Corolla LE).
+      if (styledCover) {
+        const openings = f.spokes ?? 10,
+          pitch = (Math.PI * 2) / openings,
+          sweep = side * pitch * (f.spokeTwist ?? 0),
+          at = (r, a) => [xx - side * (insetAt(r) - 0.004), Math.cos(a) * r, Math.sin(a) * r];
+        for (let i = 0; i < openings; i++) {
+          const a = (i + 0.5) * pitch,
+            ring = [
+              [rim * 0.36, 0.12, 0],
+              [rim * 0.62, 0.22, 0.35],
+              [rim * 0.88, 0.3, 1],
+            ].map(([r, half, k]) => [
+              at(r, a + sweep * k - pitch * half),
+              at(r, a + sweep * k + pitch * half),
+            ]);
+          for (let k = 1; k < ring.length; k++)
+            face(d, [ring[k - 1][0], ring[k][0], ring[k][1], ring[k - 1][1]], black, [side, 0, 0]);
+        }
+      }
       // Hand holes (or the cover's vent slots), dark ovals lying on the disc.
-      const holes = cover ? 8 : piloted ? 5 : 6,
+      const holes = styledCover ? 0 : cover ? 8 : piloted ? 5 : 6,
         rh = rim * (cover ? 0.62 : 0.74),
         [along, across] = cover
           ? [R * 0.07, R * 0.025]
@@ -3978,11 +7056,11 @@ export function roadVehicleModel(s) {
         );
       }
       if (cover)
-        d.add(new T.CylinderGeometry(R * 0.12, R * 0.13, 0.016, 12).rotateZ(Math.PI / 2), chrome, [
-          xx + side * 0.024,
-          0,
-          0,
-        ]);
+        d.add(
+          new T.CylinderGeometry(R * 0.12, R * 0.13, 0.016, 12).rotateZ(Math.PI / 2),
+          wheelFinish === 'chrome' ? polished : chrome,
+          [xx + side * 0.024, 0, 0],
+        );
       else {
         // Lug nuts on the flange round a hub: hub-piloted hubs stand out past the tire face.
         const lugs = piloted ? (R > 0.47 ? 10 : 8) : 5,
@@ -4141,6 +7219,19 @@ export function roadVehicleModel(s) {
       belt + ((front ? frontGlassY : rearY) - belt) * t + roofCrown * (1 - (x / halfWidth) ** 2) * t
     );
   };
+  // Seat colours from the cabin profile (interiors.json): `seatInsert` the centre panels of the
+  // cushion and backrest, `seatAccent` the side bolsters (black without it), `seatStitch` contrast
+  // stitching down the panels' edges (a GTI's tartan centres, a Civic Sport's red stitching).
+  const seatProfile = interiorProfile(s.id);
+  const seatInsert = seatProfile.seatInsert
+    ? mat('upholstery-insert', seatProfile.seatInsert, 0, 0.92)
+    : undefined;
+  const seatAccent = seatProfile.seatAccent
+    ? mat('upholstery-accent', seatProfile.seatAccent, 0, 0.9)
+    : undefined;
+  const seatStitch = seatProfile.seatStitch
+    ? mat('upholstery-stitch', seatProfile.seatStitch, 0, 0.8)
+    : undefined;
   for (let row = 0; row < (f.rows ?? 2); row++)
     for (const x of [-W * 0.23, W * 0.23]) {
       const z = eye[2] - 0.14 - row * 0.77;
@@ -4163,7 +7254,33 @@ export function roadVehicleModel(s) {
       const back = upholstery.box([0.43, 0.48, 0.08], [x, 0.25, z - 0.2], seat);
       back.rotation.x = -0.13;
       for (const dx of [-0.17, 0.17])
-        upholstery.box([0.045, 0.4, 0.11], [x + dx, 0.25, z - 0.16], black);
+        upholstery.box([0.045, 0.4, 0.11], [x + dx, 0.25, z - 0.16], seatAccent ?? black);
+      if (seatAccent)
+        // Raised side rolls on the cushion in the bolsters' colour.
+        for (const dx of [-0.19, 0.19])
+          upholstery.box([0.05, 0.03, 0.4], [x + dx, 0.062, z + 0.005], seatAccent);
+      // The backrest's panels lie on its reclined face: centre 4.2 cm ahead of its middle.
+      const onBack = (size, dx, dy, m) => {
+        const panel = upholstery.box(
+          size,
+          [
+            x + dx,
+            0.25 + dy * Math.cos(0.13) + 0.0425 * Math.sin(0.13),
+            z - 0.2 + 0.0425 * Math.cos(0.13) - dy * Math.sin(0.13),
+          ],
+          m,
+        );
+        panel.rotation.x = -0.13;
+      };
+      if (seatInsert) {
+        upholstery.box([0.25, 0.004, 0.34], [x, 0.051, z + 0.01], seatInsert);
+        onBack([0.25, 0.34, 0.004], 0, -0.01, seatInsert);
+      }
+      if (seatStitch)
+        for (const dx of [-0.128, 0.128]) {
+          upholstery.box([0.004, 0.005, 0.34], [x + dx, 0.052, z + 0.01], seatStitch);
+          onBack([0.004, 0.34, 0.006], dx, -0.01, seatStitch);
+        }
       upholstery.box([0.25, 0.16, 0.09], [x, 0.59, z - 0.22], seat);
       for (const dx of [-0.075, 0.075])
         upholstery.rod([x + dx, 0.42, z - 0.22], [x + dx, 0.55, z - 0.22], 0.008, chrome);
@@ -4255,6 +7372,8 @@ export function roadVehicleModel(s) {
   angleCabinStack(root);
   addCabinLiner(root, {
     paints: [paint, roofPaint],
+    // A black roof is drawn in the shell's black trim: line it too, or the cabin ceiling is black.
+    meshes: f.blackRoof ? ['body-shell-rubber-and-trim'] : [],
     color: interiorProfile(s.id).headliner ?? '#b3b0a8',
     zFront: cowl + 0.05,
     zRear: rb - 0.05,
@@ -4266,7 +7385,10 @@ export function roadVehicleModel(s) {
   // lean so it leans with the nose and never shows through a rounded or low front.
   if (s.articulate !== false) {
     const bayFront = (hw, y) => L / 2 - endOffset(hw, 1, y) - 0.05;
-    const top = (z) => beltAt(z) - 0.035,
+    // A hood that dips between raised wings (hoodSculpt below the fender rise) lowers the
+    // tray with its centre, or the tray's top shows through as a black patch.
+    const top = (z) =>
+        beltAt(z) + Math.min(0, (f.hoodSculpt ?? 0.045) - fenderRise(z) + cowlLift(z)) - 0.035,
       bottom = (z) => Math.max(clearance + 0.06, top(z) - 0.12),
       half = (z) => Math.max(0.05, Math.min(W * 0.325, widthAt(z) * sectionAt(z, top(z)) - 0.05));
     const z0 = cowl + 0.08;

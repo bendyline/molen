@@ -13,3 +13,8 @@ Portable source bundle for `molen.entities.vehicle.sedan`. Its definition contai
 `models/detailed.glb` (the recipe's declared `output`), which is the imported runtime source. Its
 proportions follow a current C-segment three-box sedan (reference: Mazda3 sedan, 2019). The original
 boxy `models/source.glb` is kept only as the archived legacy master; nothing builds from it.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:Mazda3 SEDAN 20S L Package 2WD (5BA-BPFP) left.jpg](https://commons.wikimedia.org/wiki/File:Mazda3_SEDAN_20S_L_Package_2WD_(5BA-BPFP)_left.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side; class proportions only)
