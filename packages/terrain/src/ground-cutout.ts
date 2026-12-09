@@ -351,24 +351,74 @@ function planeDistance(plane: ClipPlane, p: readonly number[]): number {
 }
 
 /**
- * Split `polygon` by a plane in one walk: the part on its negative side is added to `outside`,
- * the part on its positive side to `inside`. Each part is what a walk of its own would give (the
- * same points in the same order, by the same arithmetic), so cuts are unchanged; a point made
- * where an edge crosses the plane is made once and stands in both. Two walks made every such
- * point twice, and they were a quarter of what a cut left behind for the collector.
+ * A fan triangle whose cross product, squared, is under this is not drawn: one of less than a
+ * thousandth of a square millimeter.
  */
-function splitByPlane(
-  polygon: number[][],
-  plane: ClipPlane,
-  outside: number[][],
-  inside: number[][],
-): void {
+const SLIVER = 1e-18;
+
+/** Whether any triangle of a polygon's fan would be drawn. A part without one is no ground. */
+function hasArea(polygon: number[][]): boolean {
+  const a = polygon[0] as number[];
+  for (let j = 1; j + 1 < polygon.length; j++) {
+    const b = polygon[j] as number[],
+      c = polygon[j + 1] as number[];
+    const ux = (b[0] as number) - (a[0] as number),
+      uy = (b[1] as number) - (a[1] as number),
+      uz = (b[2] as number) - (a[2] as number),
+      vx = (c[0] as number) - (a[0] as number),
+      vy = (c[1] as number) - (a[1] as number),
+      vz = (c[2] as number) - (a[2] as number);
+    const cx = uy * vz - uz * vy,
+      cy = uz * vx - ux * vz,
+      cz = ux * vy - uy * vx;
+    if (cx * cx + cy * cy + cz * cz >= SLIVER) return true;
+  }
+  return false;
+}
+
+/** Each point's distance from the plane `planeSide` last looked at, for `splitByPlane`. */
+let planeDistances = new Float64Array(32);
+
+/**
+ * Which side of a plane a polygon lies on: 1 with no point strictly on its negative side, -1 with
+ * none strictly on its positive side, 0 when it has points on both and the plane splits it.
+ *
+ * A polygon that only touches the plane is on one side of it, and splitting it would give the
+ * polygon back with a second piece of no area along the touching edge. Openings share edge lines
+ * (a bore's segments run end to end and side by side), so such pieces were split again by each
+ * opening they touched, into more pieces of no area: one triangle of a coarse tile under Rome's
+ * tunnels became 81,835 parts at once, and a cut that draws 4,000 triangles made 3 million parts.
+ * That was gigabytes of garbage in seconds, on the page's thread, and ended the page on a phone.
+ */
+function planeSide(polygon: number[][], plane: ClipPlane): -1 | 0 | 1 {
   const n = polygon.length;
-  let dp = planeDistance(plane, polygon[0] as number[]);
+  if (planeDistances.length < n) planeDistances = new Float64Array(n * 2);
+  let negative = false,
+    positive = false;
+  for (let i = 0; i < n; i++) {
+    const d = planeDistance(plane, polygon[i] as number[]);
+    planeDistances[i] = d;
+    if (d < 0) negative = true;
+    else if (d > 0) positive = true;
+  }
+  return !negative ? 1 : !positive ? -1 : 0;
+}
+
+/**
+ * Split `polygon` by the plane `planeSide` just found it to straddle, in one walk: the part on
+ * the plane's negative side is added to `outside`, the part on its positive side to `inside`.
+ * Each part is what a walk of its own would give (the same points in the same order, by the same
+ * arithmetic), so cuts are unchanged; a point made where an edge crosses the plane is made once
+ * and stands in both. Two walks made every such point twice, and they were a quarter of what a
+ * cut left behind for the collector.
+ */
+function splitByPlane(polygon: number[][], outside: number[][], inside: number[][]): void {
+  const n = polygon.length;
   for (let i = 0; i < n; i++) {
     const p = polygon[i] as number[],
       q = polygon[(i + 1) % n] as number[],
-      dq = planeDistance(plane, q);
+      dp = planeDistances[i] as number,
+      dq = planeDistances[(i + 1) % n] as number;
     // A point on the plane (a distance of zero, of either sign) is on both sides.
     const pIn = dp >= 0,
       pOut = dp <= 0,
@@ -387,7 +437,6 @@ function splitByPlane(
       if (crossesIn) inside.push(point);
       if (crossesOut) outside.push(point);
     }
-    dp = dq;
   }
 }
 
@@ -795,15 +844,17 @@ function* terrainGroundCutSteps(
   let nextParts: number[][][] = [];
   let nextBounds: number[] = [];
   let nextCount = 0;
-  // Whether an opening lies clear of a part: every point of the part strictly outside one of
-  // the opening's sides (an edge, its ceiling or its floor). What `misses` asks of a whole
+  // Whether an opening lies clear of a part: no point of the part inside one of the opening's
+  // sides (an edge, its ceiling or its floor), on it at most. What `misses` asks of a whole
   // triangle, asked of each part: taking the opening from it would only return it in pieces.
+  // A part that touches the side counts as clear: the parts beside a straight bore touch the
+  // side line of every segment of it, and each segment cut them across at its ends for nothing.
   const clearOf = (planes: readonly ClipPlane[], polygon: number[][]): boolean => {
     for (let n = 0; n < planes.length; n++) {
       const plane = planes[n] as ClipPlane;
       let outside = true;
       for (let k = 0; k < polygon.length && outside; k++)
-        outside = planeDistance(plane, polygon[k] as number[]) < 0;
+        outside = planeDistance(plane, polygon[k] as number[]) <= 0;
       if (outside) return true;
     }
     return false;
@@ -932,19 +983,34 @@ function* terrainGroundCutSteps(
             nextBounds[to + 3] = maxZ;
             continue;
           }
-          let remainder = polygon;
-          for (let n = 0; n < planes.length; n++) {
-            if (remainder.length < 3) break;
+          // What is left of the part inside the sides taken so far; nothing once a side has
+          // all of it outside.
+          let remainder: number[][] | undefined = polygon;
+          for (let n = 0; n < planes.length && remainder !== undefined; n++) {
+            const side = planeSide(remainder, planes[n] as ClipPlane);
+            // Wholly inside this side: it takes nothing off.
+            if (side === 1) continue;
+            if (side === -1) {
+              // Wholly outside it: all that is left stays ground, as it is.
+              const to = nextCount * 4;
+              nextBounds[to] = remainder === polygon ? minX : Number.NaN;
+              nextBounds[to + 1] = minZ;
+              nextBounds[to + 2] = maxX;
+              nextBounds[to + 3] = maxZ;
+              nextParts[nextCount++] = remainder;
+              remainder = undefined;
+              break;
+            }
             const fragment: number[][] = [],
               kept: number[][] = [];
-            splitByPlane(remainder, planes[n] as ClipPlane, fragment, kept);
-            if (fragment.length >= 3) {
+            splitByPlane(remainder, fragment, kept);
+            if (fragment.length >= 3 && hasArea(fragment)) {
               nextBounds[nextCount * 4] = Number.NaN;
               nextParts[nextCount++] = fragment;
             }
-            remainder = kept;
+            remainder = kept.length >= 3 && hasArea(kept) ? kept : undefined;
           }
-          if (cutter.minHeight !== undefined && remainder.length >= 3) {
+          if (cutter.minHeight !== undefined && remainder !== undefined) {
             const floor = cutter.minHeight;
             nextBounds[nextCount * 4] = Number.NaN;
             nextParts[nextCount++] = remainder.map((p) => {
@@ -980,7 +1046,7 @@ function* terrainGroundCutSteps(
           const cx = uy * vz - uz * vy,
             cy = uz * vx - ux * vz,
             cz = ux * vy - uy * vx;
-          if (cx * cx + cy * cy + cz * cz < 1e-18) continue;
+          if (cx * cx + cy * cy + cz * cz < SLIVER) continue;
           writeVertex(a);
           writeVertex(b);
           writeVertex(c);

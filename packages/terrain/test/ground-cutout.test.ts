@@ -450,6 +450,41 @@ describe('model-owned ground openings', () => {
     }
     expect(cut.groups).toEqual([{ start: 0, count: index.count, materialIndex: 2 }]);
   });
+  it('makes no parts without area under a bore whose segments line up exactly', () => {
+    // A straight bore as a city maps one: segments end to end, each side on the line of the side
+    // before it to the last bit (every coordinate here is a whole or half number). Ground that
+    // only touched a segment's side was split by it into itself and a piece of no area, and each
+    // segment after split every such piece again, so the parts doubled with each segment: 1.3
+    // million at once for 22 segments, seconds for 24, and 81,835 for one triangle of a coarse
+    // tile under Rome's Metro, where the garbage ended the page on a phone.
+    const size = 400;
+    const corner = (i: number, j: number): [number, number] => [
+      150 - 1.5 * i + 12 * j,
+      40 + 6 * i + 3 * j,
+    ];
+    const segments: [number, number][][] = [];
+    for (let i = 0; i < 24; i++)
+      segments.push([corner(i, 0), corner(i + 1, 0), corner(i + 1, 1), corner(i, 1)]);
+    const began = performance.now();
+    const cut = subtractTerrainGroundGeometry(plane(size), segments);
+    // Half a millisecond here; three seconds with the doubling.
+    expect(performance.now() - began).toBeLessThan(500);
+    // Each segment is 76.5 square meters of the ground, and they share only edges.
+    expect(area(cut)).toBeCloseTo(size * size - 24 * 76.5, 2);
+    const index = cut.index as THREE.BufferAttribute;
+    expect(index.count / 3).toBeLessThanOrEqual(80);
+    const position = cut.getAttribute('position');
+    for (let i = 0; i < position.count; i++)
+      expect(position.getY(i)).toBeCloseTo(2 * position.getX(i) + 3 * position.getZ(i), 2);
+    // The same bore with a ceiling that the sloping ground crosses: part of each segment stays.
+    const ceilings = segments.map((_, i) => 2 * (150 - 1.5 * i + 6) + 3 * (40 + 6 * i + 4.5));
+    const under = performance.now();
+    const roofed = subtractTerrainGroundGeometry(plane(size), segments, ceilings);
+    expect(performance.now() - under).toBeLessThan(500);
+    expect(area(roofed)).toBeGreaterThan(area(cut) + 24 * 20);
+    expect(area(roofed)).toBeLessThan(size * size - 24 * 20);
+    expect((roofed.index?.count ?? 0) / 3).toBeLessThanOrEqual(200);
+  });
   it('retains original geometry, handles transformed owners and restores on hide, detach and external disposal', () => {
     const root = new THREE.Group(),
       ground = new THREE.Mesh(plane()),
