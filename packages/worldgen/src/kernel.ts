@@ -267,6 +267,17 @@ export type {
 export { createWorldgenIndex } from './kernel/index-query';
 export type { WorldgenHandle } from './kernel/install';
 export { installWorldgen, worldgenIndexOf, worldgenScriptApi } from './kernel/install';
+export type {
+  PlateArt,
+  PlateBox,
+  PlateHolder,
+  PlateLayer,
+  PlateMesh,
+  PlatePlacement,
+  PlateSerialStyle,
+  PlateText,
+} from './kernel/plate-mesh';
+export { buildPlateMesh } from './kernel/plate-mesh';
 export type { PropPlacement } from './kernel/props';
 export type { BuildingRecipe, RecipePart, RecipeProp, RecipeRoof } from './kernel/recipe';
 export { buildingMetrics, MAX_PARAPET_HEIGHT } from './kernel/recipe';

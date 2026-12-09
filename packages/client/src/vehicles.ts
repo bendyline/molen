@@ -117,6 +117,13 @@ export interface VehicleVisual {
    * needs none of this: pass `undefined` for it too.
    */
   updateShadows(texel: number | undefined): void;
+  /**
+   * Add a host's own object to the model (number plates drawn with a material the host shares
+   * among many vehicles): it moves with the vehicle, and `dispose` takes it off without disposing
+   * its geometry or materials, then calls `release`. Returns a function that takes it off again
+   * (without calling `release`).
+   */
+  attach(object: THREE.Object3D, release?: () => void): () => void;
   dispose(): void;
 }
 
@@ -301,7 +308,17 @@ export function createVehicleVisual(
   // survives cloning: damage sections and debris cloned meanwhile cast again with the rest.
   let shadowsOut = false;
   let lastSignals: VehicleInteriorSignals = {};
+  // Host objects on the model (`attach`): never disposed here, only taken off and released.
+  const hosted = new Map<THREE.Object3D, (() => void) | undefined>();
   return {
+    attach(object, release) {
+      model.add(object);
+      hosted.set(object, release);
+      return () => {
+        if (!hosted.delete(object)) return;
+        object.removeFromParent();
+      };
+    },
     setLivery(data) {
       appearance?.dispose();
       damage.reset();
@@ -382,6 +399,11 @@ export function createVehicleVisual(
       });
     },
     dispose() {
+      for (const [object, release] of [...hosted]) {
+        hosted.delete(object);
+        object.removeFromParent();
+        release?.();
+      }
       damage.reset();
       glass?.dispose();
       appearance?.dispose();

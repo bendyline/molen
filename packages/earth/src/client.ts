@@ -350,6 +350,13 @@ export {
   earthWorldgenCacheBytes,
 } from './client/performance';
 export {
+  createEarthPlates,
+  type EarthPlateSubject,
+  type EarthPlates,
+  type EarthPlatesOptions,
+  type EarthPlatesStats,
+} from './client/plates';
+export {
   createPortalFloor,
   type EarthPortalFrame,
   type EarthPortalInfo,

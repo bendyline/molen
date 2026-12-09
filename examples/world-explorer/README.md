@@ -128,6 +128,10 @@ They spawn out of view ahead and disappear behind you as you move. Press L to hi
 (`?freeze=1`) leave them off unless `?ambient=1`. See
 [ambient life](https://molen.dev/guide/ambient-life).
 
+Cars near enough to show their full model carry the number plate of the region they are in, a
+Washington plate around Seattle, with a made-up serial. `?plates=off` leaves their plate holders
+blank. See [number plates](https://molen.dev/guide/regional-fleets#number-plates).
+
 `?aerialOrtho=1600` draws a north-up orthographic frame 1,600 m tall centered under the camera,
 for side-by-side comparison with orthophotos; pair it with `?pitch=-1.5` and an altitude near the
 frame height. [scripts/aerial-color](scripts/aerial-color/README.md) uses it to compare each

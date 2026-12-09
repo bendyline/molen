@@ -125,6 +125,20 @@ export {
   type PlacesContent,
   type PlacesContentDocs,
 } from './kernel/places';
+export type {
+  PlateDesignDoc,
+  PlateLibrary,
+  PlatePattern,
+  PlateRearDoc,
+  VehiclePlates,
+  VehiclePlatesDoc,
+} from './kernel/plates';
+export {
+  createPlateLibrary,
+  plateSerial,
+  registerVehiclePlatesSchema,
+  validateVehiclePlates,
+} from './kernel/plates';
 export { projectWgs84, unprojectMercator } from './kernel/projection';
 export type {
   ProjectedRegion,
@@ -294,6 +308,7 @@ export { worshipCrowns } from './kernel/worship';
 import { registerBusinessCatalogSchema } from './kernel/business-catalog-schema';
 import { registerEcologyAtlasSchema } from './kernel/ecology-atlas-schema';
 import { registerMapOverridesSchema } from './kernel/map-overrides-schema';
+import { registerVehiclePlatesSchema } from './kernel/plates';
 import { registerRegionAtlasSchema } from './kernel/region-atlas-schema';
 import { registerRegionalCatalogSchema } from './kernel/regional-content-schema';
 import { registerSignLooksSchema } from './kernel/sign-looks-schema';
@@ -311,6 +326,7 @@ registerSignLooksSchema();
 registerSignageSchemas();
 registerStructurePlacementsSchema();
 registerMapOverridesSchema();
+registerVehiclePlatesSchema();
 
 export type { StructureDirectory, StructureShard } from './kernel/structure-directory';
 export { parseStructureDirectory, structureRegionBounds } from './kernel/structure-directory';

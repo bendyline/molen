@@ -1,0 +1,298 @@
+{
+  "format": "molen/vehicle-plates@1",
+  "version": 1,
+  "notes": "Standard passenger plates by region, as flat shapes and letters from the shared glyph atlas. Designs are drawn from descriptions of each plate, never traced from official artwork; seals, stickers and slogans other than a plate's own legend are left out. Serials follow each format but are made up from a seed: any likeness to a real registration is chance. See README.md.",
+  "fallback": "generic",
+  "designs": {
+    "generic": {
+      "title": "Generic plate",
+      "notes": "Wherever no region names a design: a plain light plate between the common sizes, dark border and serial.",
+      "size": [0.34, 0.13],
+      "field": "#f2f3ef",
+      "border": {
+        "color": "#2a2f35",
+        "width": 0.04
+      },
+      "serial": {
+        "font": "condensed",
+        "ink": "#1d2128",
+        "box": [0.07, 0.16, 0.93, 0.84]
+      },
+      "patterns": [
+        {
+          "pattern": "AAA ####",
+          "weight": 2
+        },
+        {
+          "pattern": "AA ### AA"
+        },
+        {
+          "pattern": "### AAA"
+        }
+      ]
+    },
+    "generic-na": {
+      "title": "North American plate, generic",
+      "notes": "The 12 by 6 inch plate of the United States, Canada and Mexico, without a jurisdiction's legend or artwork.",
+      "sources": ["https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_States"],
+      "size": [0.305, 0.152],
+      "field": "#f2f3ef",
+      "border": {
+        "color": "#24304f",
+        "width": 0.035
+      },
+      "serial": {
+        "font": "condensed",
+        "ink": "#24304f",
+        "box": [0.08, 0.2, 0.92, 0.78]
+      },
+      "patterns": [
+        {
+          "pattern": "AAA ####",
+          "weight": 2
+        },
+        {
+          "pattern": "### AAA"
+        },
+        {
+          "pattern": "AAA ###"
+        }
+      ]
+    },
+    "us": {
+      "title": "United States, plain",
+      "notes": "A state without a design of its own: the generic plate with the formats most states issue.",
+      "extends": "generic-na",
+      "patterns": [
+        {
+          "pattern": "AAA####",
+          "weight": 2
+        },
+        {
+          "pattern": "#AAA###"
+        },
+        {
+          "pattern": "AAA-####"
+        }
+      ]
+    },
+    "us-wa": {
+      "title": "Washington, standard passenger plate",
+      "notes": "The Mount Rainier plate (1998 on, its artwork from the 1987 centennial design): white, a pale blue Mount Rainier across the middle, WASHINGTON in red at the top, EVERGREEN STATE in red at the foot, the serial in navy (embossed until October 2024, flat since). Serials ABC1234 since 2010, most beginning A to C; plates issued 1998 to 2009 (123-ABC, letters from J) are still on the road. Approximations: the mountain is a flat silhouette with a lighter cap, WASHINGTON is centered and set in the atlas's bold sans, the serial in its condensed face, and I, O and Q are left out of every letter position (Washington omits them from the third). Front and rear plates.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Washington_(state)",
+        "https://dol.wa.gov/vehicles-and-boats/vehicles/license-plates/personalized-plates"
+      ],
+      "extends": "us",
+      "field": "#f6f7f4",
+      "border": null,
+      "layers": [
+        {
+          "color": "#bcd0e6",
+          "polygon": [
+            [0, 0.16],
+            [1, 0.16],
+            [1, 0.31],
+            [0.92, 0.34],
+            [0.83, 0.38],
+            [0.74, 0.44],
+            [0.67, 0.51],
+            [0.61, 0.58],
+            [0.56, 0.62],
+            [0.5, 0.635],
+            [0.45, 0.615],
+            [0.4, 0.57],
+            [0.34, 0.5],
+            [0.27, 0.43],
+            [0.18, 0.37],
+            [0.08, 0.33],
+            [0, 0.3]
+          ]
+        },
+        {
+          "color": "#e6eef7",
+          "polygon": [
+            [0.42, 0.555],
+            [0.46, 0.575],
+            [0.5, 0.555],
+            [0.54, 0.575],
+            [0.585, 0.555],
+            [0.61, 0.58],
+            [0.56, 0.62],
+            [0.5, 0.635],
+            [0.45, 0.615],
+            [0.4, 0.57]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "text": "WASHINGTON",
+          "font": "bold",
+          "ink": "#c62a33",
+          "box": [0.2, 0.81, 0.8, 0.95],
+          "letterSpacing": 0.08
+        },
+        {
+          "text": "EVERGREEN STATE",
+          "font": "bold",
+          "ink": "#c62a33",
+          "box": [0.3, 0.045, 0.7, 0.14],
+          "letterSpacing": 0.06
+        }
+      ],
+      "serial": {
+        "font": "condensed",
+        "ink": "#1f2f63",
+        "box": [0.08, 0.2, 0.92, 0.77],
+        "letterSpacing": 0.04
+      },
+      "patterns": [
+        {
+          "pattern": "[ABC]AA####",
+          "weight": 8
+        },
+        {
+          "pattern": "###-[JKLMNPRSTUVWXYZ]AA",
+          "weight": 2
+        }
+      ]
+    },
+    "generic-eu": {
+      "title": "European plate, generic",
+      "notes": "The long 520 by 110 mm plate of most of Europe: white, a blue band at the left (its stars and country code left out) and a black serial.",
+      "sources": ["https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Europe"],
+      "size": [0.52, 0.11],
+      "field": "#f3f3ee",
+      "border": {
+        "color": "#1b1d20",
+        "width": 0.03
+      },
+      "layers": [
+        {
+          "color": "#22439a",
+          "box": [0, 0, 0.085, 1]
+        }
+      ],
+      "serial": {
+        "font": "condensed",
+        "ink": "#1b1d20",
+        "box": [0.12, 0.13, 0.96, 0.87],
+        "letterSpacing": 0.06
+      },
+      "patterns": [
+        {
+          "pattern": "AA-###-AA",
+          "weight": 2
+        },
+        {
+          "pattern": "AA ### AA"
+        },
+        {
+          "pattern": "A ### AAA"
+        }
+      ]
+    },
+    "generic-jp": {
+      "title": "Japanese plate, generic",
+      "notes": "The 330 by 165 mm private-car plate: white with a green border and serial. The region name, class number and kana are left out (the atlas sets them only where a pack adds Japanese pages).",
+      "sources": ["https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Japan"],
+      "size": [0.33, 0.165],
+      "field": "#f3f3ee",
+      "border": {
+        "color": "#1f6a3d",
+        "width": 0.04
+      },
+      "serial": {
+        "font": "condensed",
+        "ink": "#1f6a3d",
+        "box": [0.14, 0.14, 0.86, 0.7]
+      },
+      "patterns": [
+        {
+          "pattern": "##-##",
+          "weight": 3
+        },
+        {
+          "pattern": "#-##"
+        }
+      ]
+    }
+  },
+  "regions": {
+    "ad": "generic-eu",
+    "al": "generic-eu",
+    "at": "generic-eu",
+    "ba": "generic-eu",
+    "be": "generic-eu",
+    "bg": "generic-eu",
+    "by": "generic-eu",
+    "ca": "generic-na",
+    "ch": "generic-eu",
+    "cy": "generic-eu",
+    "cz": "generic-eu",
+    "de": "generic-eu",
+    "dk": "generic-eu",
+    "ee": "generic-eu",
+    "es": "generic-eu",
+    "fi": "generic-eu",
+    "fr": "generic-eu",
+    "gb": "generic-eu",
+    "gr": "generic-eu",
+    "hr": "generic-eu",
+    "hu": "generic-eu",
+    "ie": "generic-eu",
+    "is": "generic-eu",
+    "it": "generic-eu",
+    "jp": "generic-jp",
+    "li": "generic-eu",
+    "lt": "generic-eu",
+    "lu": "generic-eu",
+    "lv": "generic-eu",
+    "mc": "generic-eu",
+    "md": "generic-eu",
+    "me": "generic-eu",
+    "mk": "generic-eu",
+    "mt": "generic-eu",
+    "mx": "generic-na",
+    "nl": "generic-eu",
+    "no": "generic-eu",
+    "pl": "generic-eu",
+    "pt": "generic-eu",
+    "ro": "generic-eu",
+    "rs": "generic-eu",
+    "se": "generic-eu",
+    "si": "generic-eu",
+    "sk": "generic-eu",
+    "sm": "generic-eu",
+    "tr": "generic-eu",
+    "ua": "generic-eu",
+    "us": "us",
+    "us-wa": "us-wa",
+    "va": "generic-eu",
+    "xk": "generic-eu"
+  },
+  "banned": [
+    "ASS",
+    "CIA",
+    "DIE",
+    "FAG",
+    "FBI",
+    "FCK",
+    "FUC",
+    "FUK",
+    "GAY",
+    "GOD",
+    "JEW",
+    "KKK",
+    "KYS",
+    "NIG",
+    "POO",
+    "SEX",
+    "SHT",
+    "SOB",
+    "STD",
+    "WTF",
+    "XXX"
+  ]
+}

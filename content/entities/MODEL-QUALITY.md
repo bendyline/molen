@@ -6,6 +6,29 @@ people, animals and the animated diorama structures. It complements the
 this page records what a whole-fleet review found, the rules that came out of it, and the
 tools that make the next review fast.
 
+## Number plate holders (2026-12-08)
+
+Plates were baked into every model: a light face with fixed outline lettering (`MLN <yy>` on the
+real-identity cars, `BENDY` on the house designs), the same in every country. Models now carry
+blank dark holders only, and the Earth view draws the plate of the region a car is in (a
+Washington plate in Seattle) with a made-up serial; see the Earth pack's `plates/README.md`.
+
+- Every builder that drew a plate keeps its dark holder (and recess) and records a mount:
+  `{ end, at, pitch, size }` on the holder's outer face. `leanEnds` moves road-vehicle mounts
+  with the fascia, so a mount leans as its holder does: across the fleet from 27° tucked under a
+  bumper to 34° leaning back on a lid. Two-wheelers and the auto-rickshaw name their holder
+  boxes `plate`, `plate-front` or `plate-rear`; motorhome and box-truck cabs drop the mounts of
+  the parts they clip off. See `scripts/plate-mounts.mjs`.
+- `generate-fleet.mjs` locates each mount in the finished model and writes it to
+  `vehicle.visual.plates`; a holder that articulation moved into the tailgate (85 of 133) names
+  that node and is given in its frame. Model files carry no record of it.
+- Removing the face and lettering moved the `trunk` collision probes of 41 hatchbacks, vans and
+  SUVs by about 4 mm (two lost a probe row); nothing else in their types changed.
+- The front plate face had been part of every car's night headlight glow (`headlights-lit`
+  copies the front fascia's `led-optics`). For the 2024 HiAce it was the whole glow: its dark
+  rectangular lamps (`lampDrl: "none"`) had nothing lit. A dark lamp a recipe gives no lit
+  graphic now shows a small lit bulb in each projector (the HiAce and the Lucid Air).
+
 ## The car likeness pass of 2026-12-07
 
 The owner found that the cars all looked much alike and less like their real counterparts than
@@ -1255,6 +1278,8 @@ front axle; a long-hooded profile with the base at 0.25 L or more reads as a 198
   restructuring geometry.
 - Named pivots (`wheel-*`, `-spin`, `-brakes`, `handlebar`, pedals, steering wheel, needles)
   and the spec's driver eye, grips, footrests and seats must still match the geometry.
+- Number plates are blank dark holders with recorded mounts (`scripts/plate-mounts.mjs`); never
+  bake a plate face or lettering. `test/plate-mounts.test.mjs` checks every vehicle's mounts.
 - Generators stay byte-deterministic: `Math.pow` rather than `**`, no clocks, no randomness.
 
 ## Tools

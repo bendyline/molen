@@ -1559,7 +1559,8 @@ function buildAutoRickshaw(k) {
   }
   for (let i = 0; i < 6; i++)
     k.box(body, [0.3, 0.012, 0.012], [0, 0.42 + i * 0.03, tail - 0.004], dark);
-  k.box(body, [0.32, 0.12, 0.008], [0, 0.66, tail - 0.006], cream, 'plate-rear');
+  // Plate holders are blank dark mounts; a host draws the plate (plate-mounts.mjs).
+  k.box(body, [0.32, 0.12, 0.008], [0, 0.66, tail - 0.006], dark, 'plate-rear');
   // Engine and exhaust under the rear: crankcase, silencer and tail pipe low on the right.
   k.shell(
     body,
@@ -1613,7 +1614,7 @@ function buildAutoRickshaw(k) {
   );
   mopedBars(k, bars, 0.11);
   k.lamp(body, [0, 0.78, nose + 0.03], 0.075, 0.04, metal);
-  k.box(body, [0.36, 0.12, 0.008], [0, 0.57, nose + 0.025], cream, 'plate-front');
+  k.box(body, [0.36, 0.12, 0.008], [0, 0.57, nose + 0.025], dark, 'plate-front');
   // The lit lamp: an emissive lens over the headlamp, shown by the `headlights` actuator.
   const lit = new T.Group();
   lit.name = 'headlights-lit';
@@ -1642,7 +1643,7 @@ function buildAutoRickshaw(k) {
   wiper.finish();
 }
 
-/** Close detail for the auto-rickshaw: controls, mirrors, gauge, meter, indicators, plates. */
+/** Close detail for the auto-rickshaw: controls, mirrors, gauge, meter and indicators. */
 function autoRickshawDetail(root, s) {
   const G = s.cycleFrame;
   const frame = root.getObjectByName('handlebar-frame');
@@ -1678,7 +1679,7 @@ function autoRickshawDetail(root, s) {
   tilted(controls, [0, gy + 0.045, gz + 0.045], 0.9, (k, p) => p.gauge(0, 0, 0, 0.04, k.ivory));
   d.box([0.13, 0.09, 0.08], [0.3, 1.09, 0.72], d.dark);
   d.box([0.09, 0.03, 0.004], [0.3, 1.1, 0.678], d.red);
-  // Indicators at the cowl's shoulders and the tail; plate lettering front and rear.
+  // Indicators at the cowl's shoulders and the tail.
   for (const side of [-1, 1]) {
     const lens = d.add(new T.SphereGeometry(1, 10, 6), d.amber, [side * 0.3, 0.9, nose - 0.01]);
     lens.scale.set(0.035, 0.025, 0.02);
@@ -1689,8 +1690,6 @@ function autoRickshawDetail(root, s) {
     ]);
     back.scale.set(0.035, 0.025, 0.015);
   }
-  d.text('MLN 3W', [0, 0.57, nose + 0.03], 0.05, 0, d.dark);
-  d.text('MLN 3W', [0, 0.66, -s.length / 2 - 0.047], 0.05, Math.PI, d.dark);
   for (const side of [-1, 1])
     d.text('BENDY', [side * 0.668, 0.8, -0.62], 0.05, (side * Math.PI) / 2, d.ivory);
   controls.finish();

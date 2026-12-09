@@ -304,6 +304,7 @@ import {
   LOW_MEMORY_HEIGHT_TILES,
   LOW_MEMORY_TILE_CACHE,
 } from './performance';
+import { createEarthPlates } from './plates';
 import {
   type EarthPortalInfo,
   EarthPortals,
@@ -594,6 +595,13 @@ export interface EarthViewOptions {
    * change.
    */
   signNames?: 'real' | 'generic';
+  /**
+   * Number plates on cars drawn with full models: the plate of the region the car is in (a
+   * Washington plate in Seattle) with a made-up serial (`regional`, the default, when the content
+   * packs carry plate designs and a glyph atlas), or none, leaving the models' blank holders
+   * (`off`). Remount to change.
+   */
+  plates?: 'regional' | 'off';
   /** Fine/cross-tile landmark ground heights in the active terrain's vertical reference. */
   sampleStructureTerrain?: StructureTerrainSampler;
   /** Shared sky/ground reflections for metal and glass. Defaults to true. */
@@ -2251,11 +2259,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Trees, shrubs and props: leaf speckle and crown occlusion.
     const scatterMaterial = await createScatterMaterialAsync(renderer.backend);
     disposers.push(() => scatterMaterial.dispose());
-    // Storefront names: one atlas texture and one material for every sign the view draws.
+    // Storefront names and number plates: one atlas texture and one material for every sign and
+    // plate the view draws.
     let signMaterial: THREE.Material | undefined;
+    let plateMaterial: THREE.Material | undefined;
     const signAtlas = content?.worldgen?.signAtlas;
     const signGlyphs = content?.worldgen?.places.signs?.glyphs;
-    if (signAtlas !== undefined && signGlyphs !== undefined && options.signNames !== 'generic') {
+    const wantPlates = options.plates !== 'off' && content?.plates !== undefined;
+    if (
+      signAtlas !== undefined &&
+      signGlyphs !== undefined &&
+      (options.signNames !== 'generic' || wantPlates)
+    ) {
       try {
         const texture = createSignAtlasTexture(await signAtlas());
         const material = await createSignMaterialAsync(
@@ -2267,7 +2282,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           material.dispose();
           texture.dispose();
         });
-        signMaterial = material;
+        if (options.signNames !== 'generic') signMaterial = material;
+        if (wantPlates) plateMaterial = material;
       } catch (error) {
         report(error, 'storefront names');
       }
@@ -2935,6 +2951,19 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const sailingWind = (): readonly number[] =>
           weather?.atmosphere?.windVelocity ??
           earthPrevailingWind(frameLatitude, world.tick / world.tickRate);
+        // Regional number plates on the cars drawn with full models (traffic, parked and driven).
+        // Pushed before the vehicles: their visuals are disposed first, freeing their plates.
+        const plates =
+          plateMaterial !== undefined && signGlyphs !== undefined && content?.plates !== undefined
+            ? createEarthPlates({
+                library: content.plates,
+                glyphs: signGlyphs,
+                material: plateMaterial,
+                ...(roadSigns ? { regionAt: roadSigns.regionAt } : {}),
+                policy: lodPolicy,
+              })
+            : undefined;
+        if (plates !== undefined) parts.push(() => plates.dispose());
         const vehicles =
           content?.types !== undefined
             ? new EarthVehicles({
@@ -2959,6 +2988,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 wind: sailingWind,
                 // The people in a traffic car a walker takes step out onto the pavement.
                 occupants: () => ambient,
+                ...(plates !== undefined ? { plates } : {}),
               })
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());
@@ -3015,6 +3045,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             prepare: (object) => renderer.prepareObject(object),
             admission: renderer.admission,
             ground: (x, z) => stream.sampleSurfaceHeight(x, z),
+            ...(plates !== undefined ? { plates } : {}),
           });
           ambient = created;
           created.setBudget(ambientBudget());

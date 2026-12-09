@@ -2077,6 +2077,29 @@ function exclusiveAnimationChannels(
       });
   });
 }
+const vehiclePlateMountSchema = z.strictObject({
+  end: z
+    .enum(['front', 'rear'])
+    .describe('The end the holder is on: a front plate faces +Z, a rear plate -Z.'),
+  node: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      'The model node the holder moves with (a tailgate); at and pitch are then in its frame at rest. Absent: the model frame.',
+    ),
+  at: vec3.describe("Center of the holder's face, meters."),
+  pitch: num
+    .min(-1.2)
+    .max(1.2)
+    .describe(
+      "Radians the face's outward normal is turned up from horizontal; negative on a valance tucked under the bumper.",
+    ),
+  size: z
+    .array(num.positive().max(1))
+    .length(2)
+    .describe("The holder face's [width, height], meters."),
+});
 const vehicleVisualSchema = z
   .strictObject(
     describedFields({
@@ -2094,6 +2117,13 @@ const vehicleVisualSchema = z
       paintMaterial: z.string().min(1),
       interior: vehicleInteriorSchema.optional(),
       animation: animationSchema.optional(),
+      plates: z
+        .array(vehiclePlateMountSchema)
+        .max(4)
+        .optional()
+        .describe(
+          'Number plate holders: blank mounts a host draws its own plates on (the Earth view draws regional plates). Absent: the model carries none.',
+        ),
     }),
   )
   .superRefine((value, ctx) => exclusiveAnimationChannels(value, ctx, []));

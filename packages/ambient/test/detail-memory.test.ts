@@ -20,6 +20,35 @@ const candidate = (i: number) => ({
   distance: 1,
 });
 describe('vehicle detail residency', () => {
+  it('dresses each model as a car takes it and undresses every model it frees', async () => {
+    const dressed = new Map<unknown, string>();
+    const dress = vi.fn((visual: unknown, c: { id: string; seed?: number }) => {
+      dressed.set(visual, `${c.id}:${c.seed}`);
+    });
+    const undress = vi.fn((visual: unknown) => {
+      expect(dressed.has(visual)).toBe(true);
+      dressed.delete(visual);
+    });
+    const detail = new VehicleDetail({
+      parent: new THREE.Group(),
+      models: { vehicle: () => data, load: async () => model() },
+      dress,
+      undress,
+    });
+    detail.setMax(1);
+    detail.setCacheBudget({ idleModels: 1, modelBytes: 100000 });
+    for (let i = 0; i < 12; i++) {
+      // Two types taking turns: pooled models go back and forth between cars.
+      detail.select([{ ...candidate(i), type: `type${i % 2}`, seed: i, x: i, z: 0 }], () => true);
+      await flush();
+    }
+    expect(dress.mock.calls.length).toBe(12);
+    expect(dress.mock.calls.at(-1)?.[1]).toMatchObject({ id: 'car11', seed: 11, x: 11 });
+    detail.dispose();
+    // Everything dressed was undressed before the pool disposed it.
+    expect(dressed.size).toBe(0);
+    expect(undress.mock.calls.length).toBeGreaterThan(0);
+  });
   it('disposes a preparing model once when the pool closes', async () => {
     const disposed = vi.fn();
     let finish: () => void = () => {};

@@ -55,6 +55,11 @@ export interface DetailCandidate {
   type: string;
   color: string;
   distance: number;
+  /** The agent's seed, for what a host draws from it (`DetailOptions.dress`). */
+  seed?: number;
+  /** World position (meters), for the same. */
+  x?: number;
+  z?: number;
 }
 
 interface Active {
@@ -80,6 +85,13 @@ export interface DetailOptions {
    * (undefined: its tinted glass as it is). Read each time a car takes a model.
    */
   glassOpacity?: (type: string) => number | undefined;
+  /**
+   * Dress a car's model as it takes it (number plates): called with the model, the candidate it
+   * now draws and the type's vehicle data, each time a pooled model goes to another car.
+   */
+  dress?: (visual: VehicleVisual, candidate: DetailCandidate, data: VehicleData) => void;
+  /** Undo `dress` before a model is disposed. */
+  undress?: (visual: VehicleVisual) => void;
 }
 
 /** Buffer residency estimate; textures add their decoded base level plus mip overhead. */
@@ -182,6 +194,8 @@ export class VehicleDetail {
 
   private release(visual: VehicleVisual): void {
     if (!this.resident.delete(visual)) return;
+    // What a host dressed it with is the host's to free, before the pool frees what it owns.
+    this.options.undress?.(visual);
     // Fresh model ownership belongs to this pool, including texture objects.
     const textures = new Set<THREE.Texture>();
     visual.object.traverse((node) => {
@@ -314,6 +328,7 @@ export class VehicleDetail {
         clearGlass(material, glass);
       }
     });
+    this.options.dress?.(visual, candidate, data);
     visual.object.visible = true;
     this.active.set(candidate.id, {
       type: candidate.type,

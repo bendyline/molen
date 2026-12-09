@@ -44,12 +44,14 @@ import { createStructureStream } from '@bendyline/molen-worldgen-earth/client';
 import {
   checkEcologyAtlas,
   createPlacesContent,
+  createPlateLibrary,
   createRegionalLibrary,
   createStructureIndex,
   createWildlifeRangeResolver,
   type EcologyAtlasDoc,
   type PlacesContent,
   type PlacesContentDocs,
+  type PlateLibrary,
   type RegionAtlasDoc,
   type RegionalEnvironmentDocs,
   regionalCatalogSchema,
@@ -243,6 +245,11 @@ export interface EarthContent {
   fleet?: EarthFleetContent;
   /** Country sign appearances and dedicated country geometry, independent of worldgen. */
   roadSigns?: EarthRoadSignContent;
+  /**
+   * Number plate designs by region (`molen/vehicle-plates@1`, the Earth pack's `vehicle-plates`):
+   * what the plates of cars drawn with full models show. Absent, their holders stay blank.
+   */
+  plates?: PlateLibrary;
   /** Assets across every pack: entity models by id, style-pack materials and props by path. */
   assets: AssetProvider;
   /** Undefined when no style pack was requested or it failed to load. */
@@ -780,6 +787,11 @@ export async function loadEarthContent(
     earthPack && alignmentsPath
       ? earthPack.readJson(alignmentsPath).then(readEarthRoadAlignments)
       : Promise.resolve(undefined);
+  const platesPath = earthPack?.manifest.provides['vehicle-plates']?.[0];
+  const platesRead =
+    earthPack && platesPath
+      ? earthPack.readJson(platesPath).then(createPlateLibrary)
+      : Promise.resolve(undefined);
   // Never rejects: a scene that cannot be read is left out with a warning.
   const dioramaScenesRead: Promise<EarthDioramaSceneCatalog> = readEarthDioramaScenes(opened, warn);
   const [
@@ -793,6 +805,7 @@ export async function loadEarthContent(
     landcoverResult,
     siteGradesResult,
     roadAlignmentsResult,
+    platesResult,
   ] = await Promise.allSettled([
     typesRead,
     fontsRead,
@@ -804,6 +817,7 @@ export async function loadEarthContent(
     landcoverRead,
     siteGradesRead,
     roadAlignmentsRead,
+    platesRead,
   ]);
   const settled = [
     typesResult,
@@ -816,6 +830,7 @@ export async function loadEarthContent(
     landcoverResult,
     siteGradesResult,
     roadAlignmentsResult,
+    platesResult,
   ];
   const failed = settled.find((result) => result.status === 'rejected');
   if (failed !== undefined) {
@@ -838,6 +853,7 @@ export async function loadEarthContent(
   const landcoverPatches = value(landcoverResult);
   const siteGrades = value(siteGradesResult);
   const roadAlignments = value(roadAlignmentsResult);
+  const plates = value(platesResult);
   const styleIndex =
     worldgen === undefined ? {} : stylePackAssetIndex(worldgen.pack, `pack:${worldgen.styleId}/`);
   const closePacks = packs.close.bind(packs);
@@ -871,6 +887,7 @@ export async function loadEarthContent(
     ...(roadAlignments ? { roadAlignments } : {}),
     ...(fonts ? { fonts } : {}),
     ...(roadSigns ? { roadSigns } : {}),
+    ...(plates ? { plates } : {}),
     ...(types !== undefined ? { types } : {}),
     ...(fleetCatalogs.length
       ? { fleet: { catalogs: fleetCatalogs, ...(fleetAtlas ? { atlas: fleetAtlas } : {}) } }

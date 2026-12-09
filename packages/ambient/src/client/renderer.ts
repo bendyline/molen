@@ -16,7 +16,12 @@ import { type AmbientOccupant, type AmbientOccupantSeat, carOccupants } from '..
 import { DEFAULT_TEMPLATES } from '../kernel/templates';
 import { AmbientAircraft, type AmbientAircraftModels } from './aircraft';
 import { ProxyBatches } from './batches';
-import { type AmbientVehicleModels, type DetailCandidate, VehicleDetail } from './detail';
+import {
+  type AmbientVehicleModels,
+  type DetailCandidate,
+  type DetailOptions,
+  VehicleDetail,
+} from './detail';
 import { AmbientFigures, type WalkerView } from './figures';
 import { OccupantBatches } from './occupants';
 import { type ProxyShape, proxyHeight, proxyShapeFor } from './proxies';
@@ -78,6 +83,11 @@ export interface AmbientRendererOptions {
    * full model. Absent, or a type left out: nobody is drawn inside.
    */
   occupants?: Readonly<Record<string, readonly AmbientOccupantSeat[]>>;
+  /**
+   * Dress the cars near enough to hold their full model (number plates), and undo it before a
+   * model is freed (`DetailOptions.dress`, `undress`). The candidate carries the agent's seed.
+   */
+  dress?: Pick<DetailOptions, 'dress' | 'undress'>;
   budget?: Partial<AmbientRenderBudget>;
 }
 
@@ -171,6 +181,8 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
             options.occupants?.[type] !== undefined && occupantsPerCar() > 0
               ? (budget.occupantGlassOpacity ?? 0.62)
               : undefined,
+          ...(options.dress?.dress !== undefined ? { dress: options.dress.dress } : {}),
+          ...(options.dress?.undress !== undefined ? { undress: options.dress.undress } : {}),
         })
       : undefined;
   // People are drawn only in cars that hold a model, so without models there is nobody to draw.
@@ -415,7 +427,15 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
               agent.length / 2,
           );
           if (distance < 80)
-            candidates.push({ id, type: agent.type, color: agent.color ?? '#d8d8d4', distance });
+            candidates.push({
+              id,
+              type: agent.type,
+              color: agent.color ?? '#d8d8d4',
+              distance,
+              seed: agent.seed,
+              x: t.pos[0],
+              z: t.pos[2],
+            });
           if (detail?.has(id) === true) {
             detail.update(id, t.pos, rot, agent.speed, dt);
             const seats =

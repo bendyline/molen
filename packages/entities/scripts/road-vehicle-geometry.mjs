@@ -5203,6 +5203,11 @@ export function roadVehicleModel(s) {
         const sa = sc + (i - (count - 1) / 2) * Math.min(0.065, span * 0.28),
           r = Math.max(0.008, Math.min(drl === 'ring' ? 0.03 : 0.023, size(sa) * 0.3));
         front.add(new T.CircleGeometry(r, 12), clear ? light : chrome, fit(sa, mid(sa), 0.006));
+        // A dark lamp a recipe gives no lit graphic (lampDrl 'none') shows each projector's bulb,
+        // so the headlamp has something to light (headlights-lit copies the front's led-optics):
+        // the 2024 HiAce's glow had been its number plate alone.
+        if (!clear && f.lampDrl === 'none')
+          front.add(new T.CircleGeometry(r * 0.4, 10), light, fit(sa, mid(sa), 0.008));
       }
       // A split lamp's main unit sits lower in the bumper (lampLowY, /H), under its DRL.
       // lampLowSize [width, height] (m) and lampLowX (/W) size and place it (an upright pod
@@ -6762,12 +6767,16 @@ export function roadVehicleModel(s) {
         black,
       );
   }
-  // Number plates: plateSize 'us' (0.31 x 0.15 m, the default) or 'eu' (0.52 x 0.11; or
+  // Number plate holders: plateSize 'us' (0.31 x 0.15 m, the default) or 'eu' (0.52 x 0.11; or
   // [front, rear]), centred frontPlateY / rearPlateY (m above the sill; default 0.13, on the
-  // bumper). A plate given any of these keys lies on the skin itself (a centimetre proud above
-  // the low strip and bumper fittings); plateRecess ('body' or 'black') sets the rear plate in
+  // bumper). A holder given any of these keys lies on the skin itself (a centimetre proud above
+  // the low strip and bumper fittings); plateRecess ('body' or 'black') sets the rear holder in
   // a lid or tailgate recess: a body-colour pocket read from its dark upper lip and sides, or a
-  // black panel round the plate.
+  // black panel round it. A holder is a blank dark mount: the geometry carries no plate face or
+  // lettering, and a host draws its own plate on it (vehicle.visual.plates, from the mounts
+  // recorded here; see plate-mounts.mjs). Mounts are the holder face's centre before the ends
+  // lean (leanEnds moves them with the fascia).
+  const plateMounts = [];
   const plateGiven = (end) =>
     (end > 0 ? f.frontPlateY : f.rearPlateY) !== undefined ||
     perEnd(f.plateSize)[end > 0 ? 0 : 1] !== undefined ||
@@ -6778,8 +6787,7 @@ export function roadVehicleModel(s) {
       plateSize = perEnd(f.plateSize)[i],
       plateRecess = end > 0 ? undefined : f.plateRecess;
     if (!plateGiven(end)) continue;
-    const d = end > 0 ? front : rear,
-      [pw, ph] = plateSize === 'eu' ? [0.52, 0.11] : [0.31, 0.15],
+    const [pw, ph] = plateSize === 'eu' ? [0.52, 0.11] : [0.31, 0.15],
       y = clearance + (plateY ?? 0.13),
       lift = y - ph / 2 > clearance + 0.17 ? 0.01 : 0.045,
       rect = (w, h, cy = y, cx = 0) => [
@@ -6797,30 +6805,27 @@ export function roadVehicleModel(s) {
         fasciaFace(end, rect(0.006, rh - 0.018, y - 0.009, (x * (rw - 0.006)) / 2), black, 0.003);
     }
     fasciaFace(end, rect(pw, ph), black, lift);
-    fasciaFace(end, rect(pw - 0.025, ph - 0.025), light, lift + 0.003);
-    d.text(
-      s.plate ?? `MLN ${String(s.year).slice(2)}`,
-      [0, y, end * (L / 2 + lift + 0.009)],
-      plateSize === 'eu' ? 0.05 : 0.037,
-      end < 0 ? Math.PI : 0,
-      black,
-    );
+    // fasciaFace lays the face on the skin; the fascia conform then moves it by the plan setback
+    // at x = 0.
+    plateMounts.push({
+      end,
+      at: [0, y, end * (L / 2 - endOffset(0, end, y) + lift) - end * endOffset(0, end)],
+      size: [pw, ph],
+    });
   }
   for (const end of [-1, 1]) {
     const d = end > 0 ? front : rear,
       z = end * (L / 2 + 0.045),
       y = clearance + 0.13;
-    // A plate placed by its height, size or recess is drawn above.
+    // A holder placed by its height, size or recess is drawn above.
     if (plateGiven(end)) continue;
     d.box([0.31, 0.15, 0.018], [0, y, z], black);
-    d.box([0.285, 0.125, 0.02], [0, y, z + end * 0.01], light);
-    d.text(
-      s.plate ?? `MLN ${String(s.year).slice(2)}`,
-      [0, y, z + end * 0.023],
-      0.037,
-      end < 0 ? Math.PI : 0,
-      black,
-    );
+    // The box's outer face; its middle strip is conformed at x = 0.
+    plateMounts.push({
+      end,
+      at: [0, y, z + end * 0.009 - end * endOffset(0, end)],
+      size: [0.31, 0.15],
+    });
   }
   // Wheels have separate steering/spin/caliper transforms, bevelled tires and open alloy spokes.
   function wheel(name, x, z) {
@@ -7605,9 +7610,10 @@ export function roadVehicleModel(s) {
       root.add(bay);
     }
   }
-  leanEnds(root, {
+  root.userData.molenPlates = leanEnds(root, {
     L,
     clearance,
+    plates: plateMounts,
     ends: [
       {
         sign: 1,
@@ -7651,8 +7657,11 @@ export function roadVehicleModel(s) {
  * fascia leans back to the hood or deck edge, below it the valance tucks under. Every finished
  * surface but the wheels moves with it, so lamps, grille and plate stay on the fascia. Points
  * are only drawn toward the axles, never past each other, so no face folds.
+ *
+ * Returns the plate holder mounts (`plates`: { end, at, size } before the lean) as they stand
+ * after it: centred on the holder's leaned face, `pitch` its normal's angle up from level.
  */
-function leanEnds(root, { L, clearance, ends }) {
+function leanEnds(root, { L, clearance, ends, plates = [] }) {
   const setback = (end, y) =>
     lean(end, y) +
     // A rake (m; noseRake) leans the whole face forward at the top, a shark nose: the setback
@@ -7768,5 +7777,28 @@ function leanEnds(root, { L, clearance, ends }) {
     if (normal) normal.needsUpdate = true;
     geometry.computeBoundingBox();
     geometry.computeBoundingSphere();
+  });
+  // A holder's centre line, warped: the mount leans with its chord, and stands where no point of
+  // the line is ahead of it, so a flat plate laid on it never cuts into the leaned holder.
+  return plates.map(({ end, at, size }) => {
+    const [x, y, z] = at,
+      half = size[1] / 2,
+      line = [-1, -0.5, 0, 0.5, 1].map((k) => warp(x, y + k * half, z)),
+      bottom = line[0],
+      top = line[4],
+      pitch = Math.atan2(-end * (top[2] - bottom[2]), top[1] - bottom[1]),
+      ny = Math.sin(pitch),
+      nz = end * Math.cos(pitch),
+      centre = line[2];
+    let ahead = 0;
+    for (const q of line)
+      ahead = Math.max(ahead, (q[1] - centre[1]) * ny + (q[2] - centre[2]) * nz);
+    return {
+      end: end > 0 ? 'front' : 'rear',
+      at: [centre[0], centre[1] + ny * ahead, centre[2] + nz * ahead],
+      pitch,
+      size,
+      material: 'rubber-and-trim',
+    };
   });
 }

@@ -10,6 +10,7 @@ import {
   type AmbientRenderer,
   type AmbientRider,
   createAmbientRenderer,
+  type DetailOptions,
 } from '@bendyline/molen-ambient/client';
 import {
   type AmbientBox,
@@ -48,6 +49,25 @@ import type { OBB } from 'three/addons/math/OBB.js';
 import type { SemanticTileObserver } from './ambient-tiles';
 import { isFineTile } from './fine-tiles';
 import { type AuthoredSeat, occupantSeats } from './occupant-seats';
+import type { EarthPlates } from './plates';
+
+/**
+ * Traffic cars' plates (`EarthPlates`) as the hooks of the pool of full car models: a car takes
+ * its region's plate as it takes a model, its serial from its agent's seed.
+ */
+function plateDressing(plates: EarthPlates): Pick<DetailOptions, 'dress' | 'undress'> {
+  return {
+    dress: (visual, candidate, data) => {
+      if (candidate.x === undefined || candidate.z === undefined) return;
+      plates.dress(visual, data.visual.plates, {
+        seed: candidate.seed ?? candidate.id,
+        x: candidate.x,
+        z: candidate.z,
+      });
+    },
+    undress: (visual) => plates.undress(visual),
+  };
+}
 
 /** What `mountEarthView({ ambient })` accepts. */
 export interface EarthAmbientSettings {
@@ -146,6 +166,8 @@ export interface EarthAmbientOptions {
   admission?: SceneAdmission;
   /** Ground height for aircraft altitudes (the stream's finest displayed heights). */
   ground?: (x: number, z: number) => number | undefined;
+  /** Number plates for the cars near enough to hold their full model (`createEarthPlates`). */
+  plates?: EarthPlates;
 }
 
 interface Entry {
@@ -437,6 +459,7 @@ export class EarthAmbient implements SemanticTileObserver {
       parent: options.parent,
       ...(options.prepare !== undefined ? { prepare: options.prepare } : {}),
       ...(options.admission !== undefined ? { admission: options.admission } : {}),
+      ...(options.plates !== undefined ? { dress: plateDressing(options.plates) } : {}),
       ...(content !== undefined
         ? {
             heights: content.heights,

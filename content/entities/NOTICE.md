@@ -56,10 +56,13 @@ certified reproductions.
 
 **The geometry carries no manufacturer mark.** Where a badge would sit, the generators place a
 plain chrome ring and disc. They emit no maker emblem, wordmark, model lettering, logo-shaped
-grille signature, cab maker's star, coach name, livery or real registration; the only lettering on
-a real-identity model is the fictional plate `MLN <yy>`. Builds from an `asset-lock.json` older
-than 2026-10-21 predate this and carry earlier badge geometry that reproduced several makers'
-emblems and wordmarks; rebuild from source or re-fetch the pack.
+grille signature, cab maker's star, coach name, livery or registration, and no lettering at all.
+Number plates are blank dark holders (`vehicle.visual.plates`): a host may draw a plate on them,
+as the Earth view draws the standard plate of the region a car is in with a made-up serial (see
+the Earth pack's `plates/README.md`). Builds from an `asset-lock.json` older than 2026-10-21
+predate this and carry earlier badge geometry that reproduced several makers' emblems and
+wordmarks; rebuild from source or re-fetch the pack. Builds before 2026-12-08 carry a fixed
+`MLN <yy>` or `BENDY` plate.
 
 The generic vehicle collection (`compact`, `pickup`, `sedan`, `suv`, `van`, `box-truck`,
 `electric-hatchback`, `offroad`, `sports-coupe`, `station-wagon`, `taxi`), the five other

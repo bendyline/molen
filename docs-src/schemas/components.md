@@ -9549,6 +9549,62 @@ Required: `kind`, `spec`, `visual`
             "bindings"
           ],
           "additionalProperties": false
+        },
+        "plates": {
+          "description": "Number plate holders: blank mounts a host draws its own plates on (the Earth view draws regional plates). Absent: the model carries none.",
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "end": {
+                "type": "string",
+                "enum": [
+                  "front",
+                  "rear"
+                ],
+                "description": "The end the holder is on: a front plate faces +Z, a rear plate -Z."
+              },
+              "node": {
+                "description": "The model node the holder moves with (a tailgate); at and pitch are then in its frame at rest. Absent: the model frame.",
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "minItems": 3,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Center of the holder's face, meters."
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": -1.2,
+                "maximum": 1.2,
+                "description": "Radians the face's outward normal is turned up from horizontal; negative on a valance tucked under the bumper."
+              },
+              "size": {
+                "minItems": 2,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                },
+                "description": "The holder face's [width, height], meters."
+              }
+            },
+            "required": [
+              "end",
+              "at",
+              "pitch",
+              "size"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
@@ -14601,6 +14657,62 @@ Required: `kind`, `color`, `spec`, `visual`
             "bindings"
           ],
           "additionalProperties": false
+        },
+        "plates": {
+          "description": "Number plate holders: blank mounts a host draws its own plates on (the Earth view draws regional plates). Absent: the model carries none.",
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "end": {
+                "type": "string",
+                "enum": [
+                  "front",
+                  "rear"
+                ],
+                "description": "The end the holder is on: a front plate faces +Z, a rear plate -Z."
+              },
+              "node": {
+                "description": "The model node the holder moves with (a tailgate); at and pitch are then in its frame at rest. Absent: the model frame.",
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "minItems": 3,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Center of the holder's face, meters."
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": -1.2,
+                "maximum": 1.2,
+                "description": "Radians the face's outward normal is turned up from horizontal; negative on a valance tucked under the bumper."
+              },
+              "size": {
+                "minItems": 2,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                },
+                "description": "The holder face's [width, height], meters."
+              }
+            },
+            "required": [
+              "end",
+              "at",
+              "pitch",
+              "size"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [

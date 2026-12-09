@@ -344,6 +344,28 @@ export type RailVehicleProfile =
   | 'coach'
   | 'railcar';
 
+/**
+ * A number plate holder on a model: a blank dark mount a host draws its own plate on (see the
+ * Earth view's regional plates). A front plate faces +Z, a rear plate -Z.
+ */
+export interface VehiclePlateMount extends JsonObject {
+  end: 'front' | 'rear';
+  /**
+   * The model node the holder moves with (a tailgate); `at` and `pitch` are then in that node's
+   * frame at rest. Absent: the model's own frame.
+   */
+  node?: string;
+  /** Center of the holder's face, meters. */
+  at: [number, number, number];
+  /**
+   * Radians the face's outward normal is turned up from horizontal: positive where the body
+   * leans back above the bumper, negative on a valance tucked under it.
+   */
+  pitch: number;
+  /** The holder face's width and height, meters. */
+  size: [number, number];
+}
+
 /** Named-node bindings for a GLB-backed wheeled vehicle. */
 export interface VehicleVisualSpec extends JsonObject {
   wheelNodes: string[];
@@ -355,6 +377,8 @@ export interface VehicleVisualSpec extends JsonObject {
   interior?: VehicleInteriorSpec;
   /** Exterior moving parts posed from the same signals as the interior. */
   animation?: ModelSignalSpec;
+  /** Number plate holders. Absent: the model carries none. */
+  plates?: VehiclePlateMount[];
 }
 
 /** Complete external configuration consumed by the generic vehicle solver and client. */

@@ -322,6 +322,7 @@ export type {
   VehicleData,
   VehicleKind,
   VehiclePlacement,
+  VehiclePlateMount,
   VehiclePowertrainSpec,
   VehicleSpec,
   VehicleVisualSpec,

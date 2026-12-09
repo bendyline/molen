@@ -29,7 +29,6 @@ export function boxTruckModel(s) {
     make: 'Bendy',
     model: s.model,
     year: s.year,
-    plate: 'BENDY',
     bodyStyle: 'van',
     // A recipe's lamps, grille and form keys dress the cab face like a road-vehicle recipe.
     lamps: s.lamps ?? 'rect',
@@ -72,6 +71,8 @@ export function boxTruckModel(s) {
     },
   });
   clipBehind(root, cabRear, ['body-shell', 'glazing', 'exterior-fittings', 'rear-fascia', 'cabin']);
+  // The cab's rear plate holder went with its clipped rear fascia; the box carries its own.
+  const plates = (root.userData.molenPlates ?? []).filter((m) => m.at[2] >= cabRear);
   const material = (name, color, metalness = 0, roughness = 0.6) =>
     new T.MeshStandardMaterial({ name, color, metalness, roughness, flatShading: true });
   // Livery recolors one paint material by name, so the box livery shares the cab's instance.
@@ -162,8 +163,16 @@ export function boxTruckModel(s) {
       box.add(new T.CylinderGeometry(r, r, 0.01, 16).rotateX(Math.PI / 2), lens, at);
       box.ring(r + 0.008, 0.007, at, alloy);
     }
+  // A blank plate holder; a host draws the plate (plate-mounts.mjs).
   box.box([0.31, 0.15, 0.012], [0, lampY - 0.02, z1 - 0.09], dark);
-  box.text('BENDY', [0, lampY - 0.02, z1 - 0.0975], 0.06, Math.PI, white);
+  plates.push({
+    end: 'rear',
+    at: [0, lampY - 0.02, z1 - 0.096],
+    pitch: 0,
+    size: [0.31, 0.15],
+    material: dark.name,
+  });
+  root.userData.molenPlates = plates;
 
   // Ladder frame, crossmembers, fuel tank, battery box and steps under the cab doors.
   for (const x of [-0.42, 0.42])

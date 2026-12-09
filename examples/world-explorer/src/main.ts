@@ -31,6 +31,7 @@ import {
   createEarthAdmissionGovernor,
   createEarthFleet,
   createEarthFog,
+  createEarthPlates,
   createEarthRecorder,
   createEarthRoadAlignments,
   createEarthRoadSigns,
@@ -1077,17 +1078,21 @@ async function main(): Promise<void> {
   const buildingDecorator = groundMaterial
     ? await createBuildingWeatheringAsync(viewer.renderer.backend)
     : undefined;
-  // Storefront names: one glyph atlas texture and one material for every sign.
+  // Storefront names and number plates: one glyph atlas texture and one material for every sign
+  // and plate. `?signs=generic` shows sign descriptors; `?plates=off` leaves plate holders blank.
   const signAtlas = content.worldgen?.signAtlas;
   const signGlyphs = content.worldgen?.places.signs?.glyphs;
-  const signMaterial =
-    signAtlas !== undefined && signGlyphs !== undefined && params.get('signs') !== 'generic'
+  const wantNames = params.get('signs') !== 'generic';
+  const wantPlates = params.get('plates') !== 'off' && content.plates !== undefined;
+  const letteringMaterial =
+    signAtlas !== undefined && signGlyphs !== undefined && (wantNames || wantPlates)
       ? await createSignMaterialAsync(
           viewer.renderer.backend,
           createSignAtlasTexture(await signAtlas()),
           signGlyphs.distanceRange,
         )
       : undefined;
+  const signMaterial = wantNames ? letteringMaterial : undefined;
   performanceStatus.dataset.backend = viewer.renderer.backend;
   performanceStatus.dataset.fallbackReason = viewer.renderer.fallbackReason ?? '';
   const semanticDemo = loaded.synthetic;
@@ -1106,6 +1111,17 @@ async function main(): Promise<void> {
   const explorerOverrides = createExplorerOverrides({ params, metersPerUnit });
   if (content.roadSigns && space.kind === 'geospatial')
     roadSigns = createEarthRoadSigns(content.roadSigns, metersPerUnit);
+  // Regional number plates on the cars drawn with full models (traffic, parked and driven).
+  const plates =
+    wantPlates && letteringMaterial !== undefined && signGlyphs !== undefined && content.plates
+      ? createEarthPlates({
+          library: content.plates,
+          glyphs: signGlyphs,
+          material: letteringMaterial,
+          ...(roadSigns ? { regionAt: roadSigns.regionAt } : {}),
+          policy: lodPolicy,
+        })
+      : undefined;
   if (content.fleet)
     fleet = createEarthFleet(
       content.fleet,
@@ -1984,6 +2000,7 @@ async function main(): Promise<void> {
     wind: () => sailingWind(),
     // The people in a traffic car a walker takes step out onto the pavement.
     occupants: () => ambient,
+    ...(plates ? { plates } : {}),
     track: explorerTrains.rail.network,
     ...(movingMap !== undefined ? { map: movingMap } : {}),
     // Cars grip, drag and shake by the mapped road or land cover under them.
@@ -2193,6 +2210,7 @@ async function main(): Promise<void> {
       prepare: (object) => viewer.renderer.prepareObject(object),
       admission: viewer.renderer.admission,
       ground: (x, z) => stream.sampleHeight(x, z),
+      ...(plates ? { plates } : {}),
     });
     ambient.setBudget(
       earthPerformanceTier(automaticQuality ? performanceLevel : earthQualityLevel(quality))

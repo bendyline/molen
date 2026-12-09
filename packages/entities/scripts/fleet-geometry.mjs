@@ -4,6 +4,7 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { joinedPath } from '../../worldgen/scripts/joined-path.mjs';
 import { LIGHT_VEHICLES } from './light-vehicles.mjs';
+import { PLATE_BOX_NAMES, plateMountFromBox } from './plate-mounts.mjs';
 import { prepareSurface, smoothSurface } from './surface-normals.mjs';
 import { addBoatDetail, addCarDetail, addCycleDetail } from './vehicle-detail.mjs';
 
@@ -428,11 +429,19 @@ export function fleetModel(s) {
     g.add(o);
     return o;
   }
+  // Plate holders (boxes named `plate`, `plate-front`, `plate-rear`), placed as mounts before the
+  // boxes are merged by material (plate-mounts.mjs).
+  const plateBoxes = [];
   function box(g, size, pos, m, name) {
     const o = mesh(g, new T.BoxGeometry(...size), m, name);
     o.position.set(...pos);
+    if (PLATE_BOX_NAMES.test(name ?? '')) plateBoxes.push([o, size]);
     return o;
   }
+  const recordPlates = () => {
+    if (plateBoxes.length)
+      root.userData.molenPlates = plateBoxes.map(([o, size]) => plateMountFromBox(root, o, size));
+  };
   function rod(g, a, b, r, m, sides = 8) {
     const start = new T.Vector3(...a);
     const end = new T.Vector3(...b);
@@ -952,6 +961,7 @@ export function fleetModel(s) {
         cycleWheel,
         lamp,
       });
+      recordPlates();
       consolidate(root);
       builder.detail?.(root, s);
       return root;
@@ -4752,6 +4762,7 @@ export function fleetModel(s) {
       for (const geo of geometries) geo.dispose();
     }
   }
+  recordPlates();
   consolidate(root);
   if (s.family === 'car') addCarDetail(root, s);
   else if (s.family === 'bicycle' || s.family === 'motorcycle') addCycleDetail(root, s);

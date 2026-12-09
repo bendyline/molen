@@ -104,6 +104,10 @@ export function recreationalVehicleModel(s) {
   // keeps the whole high-roof van body (its roof rises from the windshield header in a raked cap
   // and rolls over rounded shoulders) and is fitted out on that skin.
   if (C) clipBehind(root, cabRear, ['body-shell', 'glazing', 'exterior-fittings', 'rear-fascia']);
+  // Plate holders: a Class B keeps the van's both; a Class C the cab's front one (its rear went
+  // with the clipped fascia); a Class A builds its own front and takes none. The coach adds its
+  // rear holder below.
+  const plates = A ? [] : (base.userData.molenPlates ?? []).filter((m) => !C || m.at[2] >= cabRear);
   root.updateMatrixWorld(true);
   const skin = [],
     caster = new T.Raycaster();
@@ -723,10 +727,17 @@ export function recreationalVehicleModel(s) {
   // Coach and cab names stay out of the View's geometry; the house wordmark is for Bendy designs.
   if (!B) {
     if (!s.view) fittings.text('BENDY', [0, roof - 0.4, back - 0.012], 0.14, Math.PI, dark);
+    // A blank plate holder; a host draws the plate (plate-mounts.mjs).
     const plateY = 0.51,
       plateZ = back - 0.12;
-    fittings.box([0.34, 0.16, 0.025], [0, plateY, plateZ], white);
-    fittings.text(s.view ? 'MLN 22' : 'BENDY', [0, plateY, plateZ - 0.017], 0.04, Math.PI, dark);
+    fittings.box([0.34, 0.16, 0.025], [0, plateY, plateZ], dark);
+    plates.push({
+      end: 'rear',
+      at: [0, plateY, plateZ - 0.0125],
+      pitch: 0,
+      size: [0.34, 0.16],
+      material: dark.name,
+    });
   }
   if (C) {
     // Overcab sleeper over the cab roof: a molded cap whose rounded bull nose ends above the
@@ -1310,6 +1321,7 @@ export function recreationalVehicleModel(s) {
       interior.box([0.47, 0.1, 0.28], [x, floor + 0.6, back + 0.72], counter);
   }
   for (const kit of [shell, fittings, windows, interior]) kit.finish();
+  root.userData.molenPlates = plates;
   return articulateMotorhome(root, s, { cab, cabRear, coachFront, doorZ });
 }
 

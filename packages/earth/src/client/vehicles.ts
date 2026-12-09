@@ -89,6 +89,7 @@ import type { EarthBerthState, EarthMooredBoat } from './harbors';
 import { Livery, markLivery, selectLivery, tintLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
+import type { EarthPlates } from './plates';
 import { type SailState, SailTrimmer, type SailTrimTarget, sailTrimTarget } from './sail-trim';
 import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater, shownUnder } from './water';
 
@@ -393,6 +394,11 @@ export interface EarthVehiclesOptions {
    * the traffic car's place. Without it a taken car's people vanish with it.
    */
   occupants?: () => EarthTrafficOccupants | undefined;
+  /**
+   * Number plates for the cars given full models (`createEarthPlates`): each takes its region's
+   * plate, a car taken from traffic keeping the one it had there. Without it holders stay blank.
+   */
+  plates?: EarthPlates;
   /** Load a vehicle model by entity type id, e.g. from the entities content pack. */
   loadModel: (kind: string, signal?: AbortSignal) => Promise<THREE.Object3D>;
   /** Entity types: the vehicle components a parked car becomes when it is driven. */
@@ -566,6 +572,7 @@ export class EarthVehicles {
   private readonly moorings: (() => EarthMooringSource | undefined) | undefined;
   private readonly windAt: (() => readonly number[] | undefined) | undefined;
   private readonly occupants: (() => EarthTrafficOccupants | undefined) | undefined;
+  private readonly plates: EarthPlates | undefined;
   /** Moored boats {@link nearest} has offered, by the id their stand-in would take. */
   private readonly offered = new Map<string, EarthMooredBoat>();
   /** Boat types moored boats are, by entity type: their hull and seats, or null when undrivable. */
@@ -593,6 +600,7 @@ export class EarthVehicles {
     this.moorings = options.moorings;
     this.windAt = options.wind;
     this.occupants = options.occupants;
+    this.plates = options.plates;
     this.mapScreen = options.map === undefined ? undefined : new EarthMapScreen(options.map);
     this.clusterUnit = options.speedUnit ?? 'km/h';
     const root = this.root;
@@ -2812,6 +2820,21 @@ export class EarthVehicles {
       ...(spec?.bodyStyle !== undefined ? { bodyStyle: spec.bodyStyle } : {}),
     };
   }
+  /**
+   * Put the car's number plates on its fresh model: its region's, with a serial drawn from the
+   * traffic agent it was taken from (so it keeps its plate) or else from its own id.
+   */
+  private dressPlates(id: string, visual: VehicleVisual, vehicle: VehicleData | BoatData): void {
+    if (this.plates === undefined || !('plates' in vehicle.visual)) return;
+    const t = this.world.get(id, Transform);
+    if (t === undefined) return;
+    const agent = this.promotions.get(id)?.components.ambientAgent as TrafficCar | undefined;
+    this.plates.dress(visual, vehicle.visual.plates, {
+      seed: agent?.seed ?? id,
+      x: t.pos[0],
+      z: t.pos[2],
+    });
+  }
   private async activate(id: string, vehicle: VehicleData | BoatData): Promise<void> {
     if (this.loading.has(id) || this.active.has(id)) return;
     // Explicit boarding/spawning takes priority; background parking never floods the network.
@@ -2835,6 +2858,7 @@ export class EarthVehicles {
         visual.dispose();
         return;
       }
+      this.dressPlates(id, visual, this.data(id) ?? vehicle);
       this.object.add(visual.object);
       this.active.set(id, visual);
       this.showPromoted(id);

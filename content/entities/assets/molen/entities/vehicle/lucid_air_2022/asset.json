@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:88224c8776afde612c4f108be1800bcfba99430a4d0374dc46a01c2e38515fda",
-  "sourceHash": "sha256:e3d8623f52cabe5f136fe802ea3e0fae39b46535c947ffcc4d3cb5a60b6fe28b",
+  "hash": "sha256:059780b77b422377fcfdbfeecee5fc07b7435a061c3154ba1dae83c0c125bb66",
+  "sourceHash": "sha256:06ef499277c2ef8863881105137e99780ef8d912d313cd844e8314b163404a80",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 21931,
-    "vertices": 36406,
+    "triangles": 21235,
+    "vertices": 35330,
     "meshes": 114,
     "primitives": 114,
     "materials": 22,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 802756
+    "sizeBytes": 781336
   },
   "nodes": [
     {
@@ -127,19 +127,19 @@
     },
     {
       "name": "front-fascia-rubber-and-trim",
-      "triangles": 626
+      "triangles": 220
     },
     {
       "name": "front-fascia-satin-alloy",
       "triangles": 404
     },
     {
-      "name": "front-fascia-amber-optics",
-      "triangles": 24
+      "name": "front-fascia-led-optics",
+      "triangles": 384
     },
     {
-      "name": "front-fascia-led-optics",
-      "triangles": 312
+      "name": "front-fascia-amber-optics",
+      "triangles": 24
     },
     {
       "name": "front-fascia-polished-chrome",
@@ -151,7 +151,7 @@
     },
     {
       "name": "rear-fascia-rubber-and-trim",
-      "triangles": 1166
+      "triangles": 764
     },
     {
       "name": "rear-fascia-rear-optics",
@@ -159,7 +159,7 @@
     },
     {
       "name": "rear-fascia-led-optics",
-      "triangles": 36
+      "triangles": 4
     },
     {
       "name": "rear-fascia-polished-chrome",
@@ -535,7 +535,7 @@
     },
     {
       "name": "headlight-glow-0",
-      "triangles": 312
+      "triangles": 384
     }
   ],
   "nodesTruncated": false,
@@ -670,7 +670,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "amber-optics",
+      "name": "led-optics",
       "slots": [
         "baseColor"
       ],
@@ -678,7 +678,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "led-optics",
+      "name": "amber-optics",
       "slots": [
         "baseColor"
       ],
@@ -1388,6 +1388,35 @@
         ]
       },
       {
+        "node": "front-fascia-led-optics",
+        "points": [
+          -0.8923,
+          0.662,
+          2.1853,
+          -0.8923,
+          0.662,
+          2.5372,
+          -0.8923,
+          0.686,
+          2.1853,
+          -0.8923,
+          0.686,
+          2.5372,
+          0.8923,
+          0.662,
+          2.1853,
+          0.8923,
+          0.662,
+          2.5372,
+          0.8923,
+          0.686,
+          2.1853,
+          0.8923,
+          0.686,
+          2.5372
+        ]
+      },
+      {
         "node": "front-fascia-amber-optics",
         "points": [
           -0.8792,
@@ -1414,35 +1443,6 @@
           0.8792,
           0.6791,
           2.2169
-        ]
-      },
-      {
-        "node": "front-fascia-led-optics",
-        "points": [
-          -0.7962,
-          0.2379,
-          2.3148,
-          -0.7962,
-          0.2379,
-          2.5372,
-          -0.7962,
-          0.686,
-          2.3148,
-          -0.7962,
-          0.686,
-          2.5372,
-          0.7962,
-          0.2379,
-          2.3148,
-          0.7962,
-          0.2379,
-          2.5372,
-          0.7962,
-          0.686,
-          2.3148,
-          0.7962,
-          0.686,
-          2.5372
         ]
       },
       {
@@ -1565,26 +1565,26 @@
         "node": "rear-fascia-led-optics",
         "points": [
           -0.8136,
-          0.6579,
-          -2.4838,
+          0.904,
+          -2.3893,
           -0.8136,
-          0.6579,
+          0.904,
           -2.2717,
           -0.8136,
           0.9221,
-          -2.4838,
+          -2.3893,
           -0.8136,
           0.9221,
           -2.2717,
           0.8136,
-          0.6579,
-          -2.4838,
+          0.904,
+          -2.3893,
           0.8136,
-          0.6579,
+          0.904,
           -2.2717,
           0.8136,
           0.9221,
-          -2.4838,
+          -2.3893,
           0.8136,
           0.9221,
           -2.2717
@@ -4290,28 +4290,28 @@
       {
         "node": "headlight-glow-0",
         "points": [
-          -0.7962,
-          0.2379,
-          2.3178,
-          -0.7962,
-          0.2379,
+          -0.8923,
+          0.662,
+          2.1883,
+          -0.8923,
+          0.662,
           2.5402,
-          -0.7962,
+          -0.8923,
           0.686,
-          2.3178,
-          -0.7962,
+          2.1883,
+          -0.8923,
           0.686,
           2.5402,
-          0.7962,
-          0.2379,
-          2.3178,
-          0.7962,
-          0.2379,
+          0.8923,
+          0.662,
+          2.1883,
+          0.8923,
+          0.662,
           2.5402,
-          0.7962,
+          0.8923,
           0.686,
-          2.3178,
-          0.7962,
+          2.1883,
+          0.8923,
           0.686,
           2.5402
         ]
