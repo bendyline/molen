@@ -93,6 +93,8 @@ const GLOW = new THREE.MeshBasicMaterial({
   side: THREE.DoubleSide,
   opacity: GLOW_DAY,
 });
+// Added light: the renderer's haze dims it rather than adding its fog color (molen-client haze).
+GLOW.defines = { MOLEN_FOG_DIMS: '' };
 
 /** The material every bore's lining shares. */
 export function terrainTunnelLiningMaterial(): THREE.Material {

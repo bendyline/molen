@@ -47,6 +47,7 @@ export {
   navigationInputProfiles,
   type PilotInput,
   PROGRESSIVE_KEY_AXES,
+  PROGRESSIVE_MODIFIER_KEYS,
 } from './navigation/input-source';
 export { preventTextSelection, type StyledSurface } from './navigation/no-select';
 export {

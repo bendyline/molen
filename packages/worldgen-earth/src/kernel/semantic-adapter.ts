@@ -49,6 +49,7 @@ import {
   applyDeclaredBuildingUse,
   associateBuildingUses,
   type BuildingUseEvidence,
+  buildingNightRow,
 } from './building-use';
 import { applyBusinessAppearance, associateBusinesses } from './businesses';
 import { distantBuildingLooks } from './distant-looks';
@@ -814,6 +815,7 @@ export function semanticTileToBatch(
                 areaM2,
               },
           signageAt?.profile.storefront,
+          signageAt?.profile.content?.language,
         );
       if (parkingStructure !== undefined)
         applyParkingStructure(request, parkingStructure, size, options.pack.archstyles);
@@ -832,6 +834,9 @@ export function semanticTileToBatch(
           if (crowns.length > 0) request.crown = crowns;
         }
       }
+      // Whose windows these are, for how many are lit by the hour.
+      const row = buildingNightRow(use?.use);
+      if (row !== 'home') request.night = { row };
       buildings.push(request);
     }
   }

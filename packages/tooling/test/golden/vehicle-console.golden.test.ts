@@ -6,8 +6,8 @@ import { expect, it } from 'vitest';
 // The vehicle console's touch mechanics in a real browser: an aircraft laid out as the P-51's
 // cockpit (stick, one quadrant lever, a pair of pedals, the bolted-on module's gear plunger), its
 // controls worked by two touches at once, a slide, a throw and a hold; and the same console for a
-// device without touch, shown only while progressive keys move the stick or pedals. Pixels are
-// not compared: the parts' look is reviewed with the World Explorer's
+// device without touch, shown only while progressive keys (Shift held) move the stick or pedals.
+// Pixels are not compared: the parts' look is reviewed with the World Explorer's
 // capture-vehicle-console.mjs.
 const page = `
   import * as THREE from 'three';
@@ -236,12 +236,23 @@ it('shows a console without touch only while progressive keys move the stick or 
       );
     expect(await consoleHeight()).toBe('0px');
 
-    // D held banks the stick over gradually: it shows, and stays where D lets go.
+    // A plain key pushes the pedals to the stop and lets them spring back, with nothing shown.
+    await tab.keyboard.down('KeyE');
+    await expect.poll(async () => (await read()).yaw).toBe(1);
+    await tab.waitForTimeout(200);
+    expect(await showing()).toEqual([]);
+    await tab.keyboard.up('KeyE');
+    await expect.poll(async () => (await read()).yaw).toBe(0);
+
+    // Shift+D held banks the stick over gradually: it shows, and stays where D lets go, whichever
+    // comes up first.
+    await tab.keyboard.down('Shift');
     await tab.keyboard.down('KeyD');
     await expect.poll(async () => (await read()).roll).toBeGreaterThan(0.3);
     expect(await showing()).toEqual(['stick']);
     // It comes and goes over the view: the host's layout stays put.
     expect(await consoleHeight()).toBe('0px');
+    await tab.keyboard.up('Shift');
     await tab.keyboard.up('KeyD');
     const banked = (await read()).roll;
     expect(banked).toBeLessThan(1);
@@ -249,20 +260,21 @@ it('shows a console without touch only while progressive keys move the stick or 
     expect((await read()).roll).toBe(banked);
     expect(await showing()).toEqual(['stick']);
 
-    // A tap eases it back to centre; a couple of seconds later the stick fades away.
+    // A Shift+D tap eases it back to centre; a couple of seconds later the stick fades away.
+    await tab.keyboard.down('Shift');
     await tab.keyboard.press('KeyD');
+    await tab.keyboard.up('Shift');
     await expect.poll(async () => (await read()).roll).toBe(0);
     expect(await showing()).toEqual(['stick']);
     await expect.poll(showing, { timeout: 8000 }).toEqual([]);
 
-    // Shift pushes the pedals to the stop and lets them spring back.
+    // Shift+E brings the pedals out the same way.
     await tab.keyboard.down('Shift');
     await tab.keyboard.down('KeyE');
-    await expect.poll(async () => (await read()).yaw).toBe(1);
+    await expect.poll(async () => (await read()).yaw).toBeGreaterThan(0.2);
     expect(await showing()).toEqual(['pedals']);
     await tab.keyboard.up('KeyE');
     await tab.keyboard.up('Shift');
-    await expect.poll(async () => (await read()).yaw).toBe(0);
     expect(errors).toEqual([]);
   } finally {
     await browser.close();

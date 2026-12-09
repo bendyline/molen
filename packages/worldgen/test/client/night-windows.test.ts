@@ -1,11 +1,22 @@
+import { NIGHT_SCHEDULE_CLASSES } from '@bendyline/molen-client';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { createBuildingDetailLod } from '../../src/client/building-lod';
 import { createVertexColorMaterialSet } from '../../src/client/materials';
-import { NightWindowLighting } from '../../src/client/night-windows';
+import {
+  NIGHT_CELL_ATTRIBUTE,
+  NIGHT_PANE_ATTRIBUTE,
+  NIGHT_TINT_ATTRIBUTE,
+  NightWindowLighting,
+  nightCellKey,
+  nightPaneSeed,
+  nightWindowHash,
+} from '../../src/client/night-windows';
 import { StructureModelLibrary } from '../../src/client/structure-models';
 import { buffersToObject3D, disposeWorldgenObject } from '../../src/client/upload';
+import { prepareBuildingCells } from '../../src/kernel/building-cells';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
+import { NIGHT_ROWS } from '../../src/kernel/types';
 
 function windows() {
   const builder = new MeshBufferBuilder();
@@ -100,8 +111,8 @@ describe('night window layers', () => {
     expect(layer.geometry.getAttribute('position').array).toEqual(
       repeat.geometry.getAttribute('position').array,
     );
-    expect(layer.geometry.getAttribute('color').array).toEqual(
-      repeat.geometry.getAttribute('color').array,
+    expect(layer.geometry.getAttribute(NIGHT_PANE_ATTRIBUTE).array).toEqual(
+      repeat.geometry.getAttribute(NIGHT_PANE_ATTRIBUTE).array,
     );
     expect(buffers.indices).toEqual(before);
     night.setNightFactor(1);
@@ -162,9 +173,10 @@ describe('night window layers', () => {
     night.dispose();
   });
 
-  it('lights the same panes, in the same order, as grouping them by position text did', () => {
-    // The first implementation: a Map per vertex and a string for each position. Kept here as
-    // the reference the faster one must match vertex for vertex.
+  it('groups panes as grouping them by position text did, and leaves out single dark windows', () => {
+    // The first implementation's panes: a Map per vertex and a string for each position. Kept
+    // here as the reference the faster one must match; a pane of one window is lit or dark by
+    // the shader's own hash of its seed, so the CPU keeps exactly the ones that can be lit.
     const reference = (
       source: THREE.BufferGeometry,
       ranges: ReadonlyArray<{
@@ -172,33 +184,22 @@ describe('night window layers', () => {
         count: number;
         light?: { kind: 'window' | 'lamp'; occupancy?: number; color?: string };
       }>,
-    ): { positions: number[]; colors: number[]; indices: number[] } => {
-      const colorsOf = ['#ffd28c', '#ffe4b0', '#fff0d0', '#dce8ff'].map((c) => new THREE.Color(c));
-      const hash = (value: number): number => {
-        let h = Math.imul(value ^ (value >>> 16), 0x45d9f3b);
-        h = Math.imul(h ^ (h >>> 16), 0x45d9f3b);
-        return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-      };
+    ): { positions: number[]; indices: number[]; seeds: number[] } => {
       const position = source.getAttribute('position');
       const indexAt = (i: number): number => source.index?.getX(i) ?? i;
       const positions: number[] = [],
-        colors: number[] = [],
-        indices: number[] = [];
+        indices: number[] = [],
+        seeds: number[] = [];
       for (const range of ranges) {
         const light = range.light;
         const occupancy = light?.occupancy ?? (light?.kind === 'lamp' ? 1 : 0.55);
         if (!Number.isFinite(occupancy) || occupancy <= 0) continue;
+        const share = Math.round(Math.min(1, occupancy) * 255);
         const parent = new Map<number, number>();
         const welded = new Map<string, number>();
         const root = (v: number): number => {
           let p = parent.get(v) ?? v;
           while (p !== (parent.get(p) ?? p)) p = parent.get(p) as number;
-          let next = v;
-          while (next !== p) {
-            const old = parent.get(next) ?? p;
-            parent.set(next, p);
-            next = old;
-          }
           return p;
         };
         const join = (a: number, b: number): void => {
@@ -218,35 +219,37 @@ describe('night window layers', () => {
             join(a, v);
           }
         }
-        const panes = new Map<number, number[]>();
+        const first = new Map<number, number>();
         for (const v of parent.keys()) {
           const r = root(v);
-          const vertices = panes.get(r) ?? [];
-          vertices.push(v);
-          panes.set(r, vertices);
+          first.set(r, Math.min(first.get(r) ?? Infinity, v));
         }
+        const seedOf = (r: number): number => {
+          const v = first.get(r) as number;
+          return nightPaneSeed(
+            v,
+            range.start,
+            position.getX(v),
+            position.getY(v),
+            position.getZ(v),
+          );
+        };
         const remap = new Map<number, number>();
-        for (const vertices of panes.values()) {
-          const seed = vertices.reduce((min, v) => Math.min(min, v), Infinity) + range.start * 31;
-          if (hash(seed + 17) >= Math.min(1, occupancy)) continue;
-          const color = light?.color
-            ? new THREE.Color(light.color)
-            : (colorsOf[Math.floor(hash(seed + 91) * colorsOf.length)] as THREE.Color);
-          const intensity = 0.6 + hash(seed + 197) * 0.65;
-          for (const v of vertices) {
-            remap.set(v, positions.length / 3);
-            positions.push(position.getX(v), position.getY(v), position.getZ(v));
-            colors.push(color.r * intensity, color.g * intensity, color.b * intensity);
+        for (let i = range.start; i < range.start + range.count; i += 3) {
+          const seed = seedOf(root(indexAt(i)));
+          if (nightWindowHash(nightCellKey(seed, 0, 0)) >= share / 255 + 1e-6) continue;
+          for (let j = 0; j < 3; j++) {
+            const v = indexAt(i + j);
+            if (!remap.has(v)) {
+              remap.set(v, positions.length / 3);
+              positions.push(position.getX(v), position.getY(v), position.getZ(v));
+              seeds.push(seed);
+            }
+            indices.push(remap.get(v) as number);
           }
         }
-        for (let i = range.start; i < range.start + range.count; i += 3) {
-          const a = remap.get(indexAt(i)),
-            b = remap.get(indexAt(i + 1)),
-            c = remap.get(indexAt(i + 2));
-          if (a !== undefined && b !== undefined && c !== undefined) indices.push(a, b, c);
-        }
       }
-      return { positions, colors, indices };
+      return { positions, indices, seeds };
     };
     // Panes on a jittered grid, some sharing an edge (joined by their vertices' positions) and
     // some standing on -0; drawn indexed, with every quad's own four vertices, and unindexed.
@@ -287,13 +290,203 @@ describe('night window layers', () => {
         expect([...(made?.getAttribute('position').array ?? [])]).toEqual([
           ...new Float32Array(expected.positions),
         ]);
-        expect([...(made?.getAttribute('color').array ?? [])]).toEqual([
-          ...new Float32Array(expected.colors),
-        ]);
         expect([...(made?.index?.array ?? [])]).toEqual(expected.indices);
+        const pane = made?.getAttribute(NIGHT_PANE_ATTRIBUTE).array as Uint8Array;
+        expect(
+          expected.seeds.map((_, v) => (pane[v * 4] as number) + (pane[v * 4 + 1] as number) * 256),
+        ).toEqual(expected.seeds);
+        // One window a pane: the whole pane is cell (0, 0), with no gradient to cut it.
+        expect(new Set(made?.getAttribute(NIGHT_CELL_ATTRIBUTE).array)).toEqual(new Set([0.5]));
         made?.dispose();
       }
     }
+    night.dispose();
+  });
+
+  it('keeps a ribbon of windows whole and lets its UVs cut it into bays', () => {
+    const builder = new MeshBufferBuilder();
+    // A generated ribbon: one quad a floor, its UVs running 0..8 across eight bays.
+    for (let floor = 0; floor < 6; floor++)
+      builder.addQuad(
+        'window',
+        'palette:#53657a',
+        [
+          [0, floor * 3.5 + 1, 0],
+          [24, floor * 3.5 + 1, 0],
+          [24, floor * 3.5 + 2.5, 0],
+          [0, floor * 3.5 + 2.5, 0],
+        ],
+        [0, 0, 1],
+        [
+          [0, 0],
+          [8, 0],
+          [8, 1],
+          [0, 1],
+        ],
+        [0.2, 0.3, 0.4],
+      );
+    const night = new NightWindowLighting();
+    const materials = createVertexColorMaterialSet();
+    materials.nightWindows = night;
+    const mesh = buffersToObject3D(builder.finalize(), materials);
+    const layer = mesh.children[0] as THREE.Mesh;
+    // Every floor stays: the shader lights its bays, not the CPU its whole band.
+    expect(layer.geometry.index?.count).toBe(6 * 6);
+    const cells = layer.geometry.getAttribute(NIGHT_CELL_ATTRIBUTE);
+    const us = new Set<number>();
+    for (let i = 0; i < cells.count; i++) us.add(cells.getX(i));
+    expect([...us].sort((a, b) => a - b)).toEqual([0, 8]);
+    // Each floor is its own pane, so its own seed; the bays of a floor differ by cell.
+    const pane = layer.geometry.getAttribute(NIGHT_PANE_ATTRIBUTE);
+    const seeds = new Set<number>();
+    for (let i = 0; i < pane.count; i++)
+      seeds.add(Math.round(pane.getX(i) * 255) + 256 * Math.round(pane.getY(i) * 255));
+    expect(seeds.size).toBe(6);
+    disposeWorldgenObject(mesh);
+    materials.dispose?.();
+    night.dispose();
+  });
+
+  it('cuts a welded curtain wall into bays and floors, lit near its occupancy', async () => {
+    // One glass skin, as landmark generators weld it: a 4-sided tower, 30 m a side and 108 m
+    // tall, each side a grid of quads whose corners are shared by position. The first pane of
+    // a model held vertex 0, so it was always lit, as one flat slab.
+    const positions: number[] = [];
+    const indices: number[] = [];
+    const sides: Array<[number, number, number, number]> = [
+      [0, 0, 30, 0],
+      [30, 0, 30, 30],
+      [30, 30, 0, 30],
+      [0, 30, 0, 0],
+    ];
+    for (const [x0, z0, x1, z1] of sides)
+      for (let row = 0; row < 3; row++)
+        for (let column = 0; column < 2; column++) {
+          const base = positions.length / 3;
+          const s0 = column / 2,
+            s1 = (column + 1) / 2;
+          const y0 = row * 36,
+            y1 = y0 + 36;
+          const at = (s: number, y: number): number[] => [
+            x0 + (x1 - x0) * s,
+            y,
+            z0 + (z1 - z0) * s,
+          ];
+          positions.push(...at(s0, y0), ...at(s1, y0), ...at(s1, y1), ...at(s0, y1));
+          indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setIndex(indices);
+    const glass = new THREE.MeshStandardMaterial();
+    glass.userData.molenSurface = { slot: 'window' };
+    const scene = new THREE.Group();
+    const mesh = new THREE.Mesh(geometry, glass);
+    // A quantized model: geometry in half meters, drawn at scale 2.
+    mesh.scale.setScalar(0.5);
+    geometry.scale(2, 2, 2);
+    scene.add(mesh);
+    const night = new NightWindowLighting();
+    const library = new StructureModelLibrary(async () => scene, { nightWindows: night });
+    await library.acquire('tower');
+    const layer = mesh.children[0] as THREE.Mesh;
+    expect(layer.name).toBe('worldgen:night-windows');
+    // Every triangle has its own three vertices, framed on its own face.
+    expect(layer.geometry.index?.count).toBe(indices.length);
+    expect(layer.geometry.getAttribute('position').count).toBe(indices.length);
+    const cells = layer.geometry.getAttribute(NIGHT_CELL_ATTRIBUTE);
+    let lowest = Infinity,
+      highest = -Infinity;
+    for (let i = 0; i < cells.count; i++) {
+      lowest = Math.min(lowest, cells.getY(i));
+      highest = Math.max(highest, cells.getY(i));
+    }
+    // 108 m of 3.6 m floors, measured in meters, not in the quantized units.
+    expect(highest - lowest).toBeCloseTo(30, 4);
+    // Lit the shader's way over the wall's ten bays by thirty floors a side: near occupancy,
+    // and no longer the same for every model's first pane.
+    const pane = layer.geometry.getAttribute(NIGHT_PANE_ATTRIBUTE);
+    const seed = Math.round(pane.getX(0) * 255) + 256 * Math.round(pane.getY(0) * 255);
+    let lit = 0;
+    const total = 4 * 10 * 30;
+    for (let x = 0; x < 40; x++)
+      for (let y = 0; y < 30; y++)
+        if (nightWindowHash(nightCellKey(seed, x, y)) < pane.getZ(0)) lit++;
+    expect(lit / total).toBeGreaterThan(0.5);
+    expect(lit / total).toBeLessThan(0.6);
+    expect(pane.getZ(0)).toBeCloseTo(0.55, 2);
+    // Untinted: the shader picks the whites.
+    expect(layer.geometry.getAttribute(NIGHT_TINT_ATTRIBUTE).getW(0)).toBe(0);
+    library.dispose();
+    night.dispose();
+  });
+
+  it('keeps each building’s night row from the builder to its windows’ schedule', () => {
+    // The kernel's rows are the renderer's schedule classes, in the same order.
+    expect([...NIGHT_ROWS]).toEqual([...NIGHT_SCHEDULE_CLASSES.slice(0, NIGHT_ROWS.length)]);
+    const builder = new MeshBufferBuilder();
+    const quad = (x: number) =>
+      builder.addQuad(
+        'window',
+        'palette:#53657a',
+        [
+          [x, 0, 0],
+          [x + 1, 0, 0],
+          [x + 1, 1, 0],
+          [x, 1, 0],
+        ],
+        [0, 0, 1],
+        [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+        ],
+        [0.2, 0.3, 0.4],
+      );
+    // Without rows a buffer carries none.
+    quad(0);
+    expect(builder.finalize().rows).toBeUndefined();
+    builder.setNightRow(NIGHT_ROWS.indexOf('late'));
+    for (let i = 1; i < 40; i++) quad(i * 2);
+    builder.setNightRow(0);
+    const buffers = builder.finalize();
+    expect(buffers.rows?.[0]).toBe(0);
+    expect(buffers.rows?.[4]).toBe(NIGHT_ROWS.indexOf('late'));
+    // Through a prepared cell's color pad, into each pane's schedule byte.
+    const [cell] = prepareBuildingCells(buffers);
+    if (cell === undefined) throw new Error('no cell');
+    const rows = new Set<number>();
+    for (let v = 0; v < cell.colors.length / 4; v++) rows.add(cell.colors[v * 4 + 3] as number);
+    expect(rows).toEqual(new Set([0, NIGHT_ROWS.indexOf('late')]));
+    const night = new NightWindowLighting();
+    const materials = createVertexColorMaterialSet();
+    materials.nightWindows = night;
+    const mesh = buffersToObject3D(buffers, materials);
+    const pane = (mesh.children[0] as THREE.Mesh).geometry.getAttribute(NIGHT_PANE_ATTRIBUTE);
+    const kinds = new Set<number>();
+    for (let v = 0; v < pane.count; v++) kinds.add(Math.round(pane.getW(v) * 255));
+    expect(kinds.has(NIGHT_ROWS.indexOf('late'))).toBe(true);
+    disposeWorldgenObject(mesh);
+    materials.dispose?.();
+    night.dispose();
+  });
+
+  it('builds a WebGL material that reads the night uniforms and dims in haze', () => {
+    const night = new NightWindowLighting();
+    const material = night.material as THREE.MeshBasicMaterial;
+    expect(material.defines).toEqual({ MOLEN_FOG_DIMS: '' });
+    expect(material.blending).toBe(THREE.AdditiveBlending);
+    expect(material.customProgramCacheKey()).toBe('worldgen-night-windows@2');
+    const shader = {
+      uniforms: {},
+      vertexShader: '#include <begin_vertex>',
+      fragmentShader: '#include <color_fragment>',
+    } as unknown as THREE.WebGLProgramParametersWithUniforms;
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(Object.keys(shader.uniforms)).toEqual(['molenNight', 'molenNightShare']);
+    expect(shader.fragmentShader).toContain('molenNightWindow()');
+    expect(shader.vertexShader).toContain(`vNightCell = ${NIGHT_CELL_ATTRIBUTE}`);
     night.dispose();
   });
 });

@@ -3,7 +3,7 @@
 // consume the resulting plain `NavigationInput`, so hosts, tests and agents can also synthesize it.
 
 import { AIRCRAFT_LIGHT_ACTUATORS, type InputProfile } from '@bendyline/molen-schema';
-import { type InputGamepad, InputMap } from '../input';
+import { type InputGamepad, InputMap, resolveAction } from '../input';
 import {
   type NavigationGestures,
   NavigationPointer,
@@ -336,7 +336,7 @@ const RIGHT_KEYS: ProgressiveAxisKeys = { negative: A.left, positive: A.right };
  * The axes progressive keys work in each profile: on foot the walk stick (W/S and A/D, with Q/E
  * stepping sideways as A/D do), in a vehicle the wheel or handlebars and the gas and brake (W/S)
  * and a rider's lean (Q/E), in an aircraft the stick (W/S pitch, A/D roll) and the rudder pedals
- * (Q/E). The free and orbit cameras keep keys as they were.
+ * (Q/E). The free and orbit cameras have none.
  */
 export const PROGRESSIVE_KEY_AXES: Readonly<
   Record<NavigationProfileName, Readonly<Partial<Record<ProgressiveAxis, ProgressiveAxisKeys>>>>
@@ -355,6 +355,12 @@ export const PROGRESSIVE_KEY_AXES: Readonly<
     yaw: { negative: A.yawLeft, positive: A.yawRight },
   },
 };
+
+/**
+ * Held with a movement key, these make the press progressive in a profile that binds them to
+ * nothing: Shift in an aircraft, not on foot (where it runs) or in a vehicle (the handbrake).
+ */
+export const PROGRESSIVE_MODIFIER_KEYS: readonly string[] = ['ShiftLeft', 'ShiftRight'];
 
 /** Flight controls beyond pitch (`-move.forward`) and roll (`move.right`), in the pilot profile. */
 export interface PilotInput {
@@ -461,10 +467,10 @@ export interface NavigationInput {
   /** Flight controls, present while the `pilot` profile is active. */
   pilot?: PilotInput;
   /**
-   * Where progressive keys hold their axes, present while one is off centre or a key is on one
-   * (see `NavigationInputSourceOptions.progressiveKeys`). The values are already in `move`,
-   * `lean` and `pilot.yaw`; this says which came from the keys, for a host that shows the stick
-   * or wheel they move.
+   * Where progressive keys hold their axes, present while a progressive press is moving one or
+   * has left one off centre (see `NavigationInputSourceOptions.progressiveKeys`). The values are
+   * already in `move`, `lean` and `pilot.yaw`; this says which came from progressive presses,
+   * for a host that shows the stick or wheel they move.
    */
   progressive?: ProgressiveKeyState;
 }
@@ -506,10 +512,12 @@ export interface NavigationInputSourceOptions extends NavigationPointerOptions {
   /** Gamepad source; injectable for tests. */
   getGamepads?: () => readonly (InputGamepad | null)[];
   /**
-   * Progressive keys (default true): on foot, driving and flying, a held movement key (W A S D,
-   * the arrows, Q/E) moves its stick, wheel, pedals or walk gradually, which stays where the key
-   * lets go, and a tap eases it back to centre. With Shift held or Caps Lock on, keys push to the
-   * stop and spring back, as with false. See `PROGRESSIVE_KEY_AXES` and `setProgressiveKeys`.
+   * Progressive keys (default true). Movement keys (W A S D, the arrows, Q/E) push to the stop
+   * and spring back. With Caps Lock on, or Shift held where the profile leaves Shift free (in an
+   * aircraft), a press on foot, driving or flying moves its stick, wheel, pedals or walk
+   * gradually instead, which stays where the key lets go, and such a tap eases it back to centre.
+   * False turns that off: Caps Lock and Shift change nothing. See `PROGRESSIVE_KEY_AXES`,
+   * `PROGRESSIVE_MODIFIER_KEYS` and `setProgressiveKeys`.
    */
   progressiveKeys?: boolean;
   /** Rates and the tap length of progressive keys. */
@@ -548,6 +556,8 @@ export class NavigationInputSource {
   private readonly unsubscribe: Array<() => void>;
   private readonly keyAxes: ProgressiveKeys;
   private progressiveOn: boolean;
+  /** The `PROGRESSIVE_MODIFIER_KEYS` the active profile binds to nothing. */
+  private modifierKeys: readonly string[] = [];
 
   constructor(options: NavigationInputSourceOptions) {
     const profiles = navigationInputProfiles();
@@ -564,10 +574,12 @@ export class NavigationInputSource {
     this.progressiveOn = options.progressiveKeys !== false;
     this.keyAxes = new ProgressiveKeys(options.progressiveTuning);
     this.configureKeyAxes();
+    this.readModifierKeys();
     this.unsubscribe = [
       this.map.onKey((event) => {
-        if (this.progressiveOn) this.keyAxes.key(event);
+        if (this.progressiveOn) this.keyAxes.key(event, event.down && this.progressivePress());
       }),
+      this.map.onProfilesChanged(() => this.readModifierKeys()),
       ...ACTUATOR_ACTIONS.map((name) =>
         this.map.onPress(`nav-actuator-${name}`, () => {
           this.actuatorPresses[name] = (this.actuatorPresses[name] ?? 0) + 1;
@@ -665,6 +677,18 @@ export class NavigationInputSource {
     this.keyAxes.configure(this.progressiveOn ? PROGRESSIVE_KEY_AXES[this.profile] : {});
   }
 
+  private readModifierKeys(): void {
+    const { bindings } = this.map.getProfile();
+    this.modifierKeys = PROGRESSIVE_MODIFIER_KEYS.filter(
+      (code) => resolveAction(bindings, code) === undefined,
+    );
+  }
+
+  /** Whether a key going down now is progressive: Caps Lock on, or a free modifier held. */
+  private progressivePress(): boolean {
+    return this.map.capsLock || this.modifierKeys.some((code) => this.map.isKeyDown(code));
+  }
+
   /**
    * Centre every axis progressive keys hold, as a hand let go of the stick. The source does this
    * itself when the autopilot or recover key is pressed.
@@ -682,11 +706,7 @@ export class NavigationInputSource {
     const gestures: NavigationGestures = this.pointer.consume();
     const stickX = v(A.lookRight) - v(A.lookLeft);
     const stickY = v(A.lookDown) - v(A.lookUp);
-    const keyed = this.keyAxes.step(dt, {
-      direct:
-        this.map.isKeyDown('ShiftLeft') || this.map.isKeyDown('ShiftRight') || this.map.capsLock,
-      device: (action) => this.map.deviceValue(action),
-    });
+    const keyed = this.keyAxes.step(dt, { device: (action) => this.map.deviceValue(action) });
     const keys = this.keyAxes.active ? this.keyAxes.state() : undefined;
     const lean = this.profile === 'drive' ? (keyed.lean ?? v(A.leanRight) - v(A.leanLeft)) : 0;
     const ascend = v(A.ascend) - v(A.descend);

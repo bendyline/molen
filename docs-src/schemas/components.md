@@ -1962,6 +1962,11 @@ Required: none
                   "description": "Moon surface and moonlight color, default #dae5f5.",
                   "type": "string",
                   "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "glow": {
+                  "description": "City sky glow at night (`SkyVisual.setSkyGlow`): the warm light lit streets throw on the horizon, haze and cloud bases, default #5f4c2c.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
                 }
               },
               "additionalProperties": false
@@ -1987,6 +1992,26 @@ Required: none
                 },
                 "nightAmbient": {
                   "description": "Nighttime hemisphere intensity, default 0.025.",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "nightFill": {
+                  "description": "Light a level surface gets from the night sky beside nightAmbient, at a moonless night, default 0. Added only while daylight is below 1, so a day frame is unchanged. Unlike nightAmbient it is not the dark dome color: it is enough that roofs, roads and water read as dark shapes.",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "nightFillColor": {
+                  "description": "Color of the night fill, normalized to unit luminance; default the palette nightHorizon.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "moonFill": {
+                  "description": "Extra night fill and night dome brightness under a full Moon high in the sky, as a multiple of nightFill (default 0); scaled by phase and altitude.",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "glowFill": {
+                  "description": "Light a level surface gets from a city sky glow of 1 (`SkyVisual.setSkyGlow`), in palette.glow, default 0; more under cloud, which reflects it back down.",
                   "type": "number",
                   "minimum": 0
                 },
@@ -2018,6 +2043,12 @@ Required: none
                   "type": "number",
                   "exclusiveMinimum": 0,
                   "maximum": 4
+                },
+                "nightBrightness": {
+                  "description": "Multiplier on the drawn night palette colors (nightZenith, nightHorizon), default brightness. Above it the night sky stays readable behind a skyline under filmic tone mapping.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 16
                 }
               },
               "additionalProperties": false
@@ -2202,6 +2233,11 @@ Required: none
                   "description": "Moon surface and moonlight color, default #dae5f5.",
                   "type": "string",
                   "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "glow": {
+                  "description": "City sky glow at night (`SkyVisual.setSkyGlow`): the warm light lit streets throw on the horizon, haze and cloud bases, default #5f4c2c.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
                 }
               },
               "additionalProperties": false
@@ -2227,6 +2263,26 @@ Required: none
                 },
                 "nightAmbient": {
                   "description": "Nighttime hemisphere intensity, default 0.025.",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "nightFill": {
+                  "description": "Light a level surface gets from the night sky beside nightAmbient, at a moonless night, default 0. Added only while daylight is below 1, so a day frame is unchanged. Unlike nightAmbient it is not the dark dome color: it is enough that roofs, roads and water read as dark shapes.",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "nightFillColor": {
+                  "description": "Color of the night fill, normalized to unit luminance; default the palette nightHorizon.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "moonFill": {
+                  "description": "Extra night fill and night dome brightness under a full Moon high in the sky, as a multiple of nightFill (default 0); scaled by phase and altitude.",
+                  "type": "number",
+                  "minimum": 0
+                },
+                "glowFill": {
+                  "description": "Light a level surface gets from a city sky glow of 1 (`SkyVisual.setSkyGlow`), in palette.glow, default 0; more under cloud, which reflects it back down.",
                   "type": "number",
                   "minimum": 0
                 },
@@ -2258,6 +2314,12 @@ Required: none
                   "type": "number",
                   "exclusiveMinimum": 0,
                   "maximum": 4
+                },
+                "nightBrightness": {
+                  "description": "Multiplier on the drawn night palette colors (nightZenith, nightHorizon), default brightness. Above it the night sky stays readable behind a skyline under filmic tone mapping.",
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 16
                 }
               },
               "additionalProperties": false
@@ -15422,8 +15484,12 @@ Required: none
       "type": "number",
       "exclusiveMinimum": 0
     },
+    "fogTop": {
+      "description": "Absolute world Y in meters where `visibility` ends: air below it has that visibility and air above it is clear, so fog fills valleys and lies on water while higher ground stands clear. Default: no top (visibility applies at every height).",
+      "type": "number"
+    },
     "clouds": {
-      "description": "World-anchored, wind-advected volumetric cloud layer of one type, plus an optional high cirrus layer. Does not imply precipitation.",
+      "description": "World-anchored, wind-advected clouds: a main volumetric layer of one type, and optional middle and high layers. Does not imply precipitation.",
       "type": "object",
       "properties": {
         "coverage": {
@@ -15453,24 +15519,140 @@ Required: none
           "exclusiveMinimum": 0
         },
         "type": {
-          "description": "Cloud type of the layer, default cumulus: separate heaps; stratocumulus a lumpy closed layer; stratus a flat sheet; cumulonimbus towering storm cells (give them a thick layer).",
+          "description": "Cloud type of the main layer, default cumulus: separate heaps; stratocumulus a lumpy closed layer; stratus a flat sheet; nimbostratus a deep, dark rain layer; cumulonimbus towering storm cells (give the last two a thick layer).",
           "type": "string",
           "enum": [
             "cumulus",
             "stratocumulus",
             "stratus",
+            "nimbostratus",
             "cumulonimbus"
           ]
         },
+        "virga": {
+          "description": "Fall streaks under the main layer, 0–1, default 0: rain or snow that evaporates before the ground (or reaches it, under cells while `precipitation` falls). Drawn only.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "caps": {
+          "description": "Lens-shaped cap clouds standing over the high peaks a host names, 0–1, default 0. They do not drift with the wind; without named peaks nothing is drawn.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
         "cirrus": {
-          "description": "Coverage 0–1 of a thin, wispy high cirrus layer, default 0. Independent of the main layer.",
+          "description": "Coverage 0–1 of a plain cirrus layer, default 0: the short form of `high` with type cirrus. Give one or the other.",
           "type": "number",
           "minimum": 0,
           "maximum": 1
         },
         "cirrusAltitude": {
-          "description": "Cirrus layer at absolute world Y in meters, default 9000.",
+          "description": "Base of the `cirrus` short form at absolute world Y in meters, default 9000.",
           "type": "number"
+        },
+        "middle": {
+          "description": "One middle-level layer, drawn as a shaded sheet. Independent of the main layer.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "altocumulus",
+                "altostratus"
+              ],
+              "description": "altocumulus: rows or fields of small white and grey puffs with sky between; altostratus: an even grey-blue sheet that shows the sun as through ground glass."
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of the sky the layer covers, 0–1."
+            },
+            "density": {
+              "description": "Optical density 0–1; default 0.6 (altocumulus, altostratus 0.7, high 0.5).",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "baseAltitude": {
+              "description": "Layer base at absolute world Y in meters, default 4000.",
+              "type": "number"
+            },
+            "thickness": {
+              "description": "Depth in meters; default 300 for altocumulus, 1500 for altostratus. Sets how much light the layer takes and how far one sees inside it.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "scale": {
+              "description": "Horizontal pattern repeat size in meters, default 16000.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "virga": {
+              "description": "Fall streaks under the layer, 0–1, default 0.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "type",
+            "coverage"
+          ],
+          "additionalProperties": false
+        },
+        "high": {
+          "description": "One high layer, drawn as a shaded sheet. `cirrus` and `cirrusAltitude` are its short form for plain cirrus: give one or the other.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "cirrus",
+                "cirrocumulus",
+                "cirrostratus"
+              ],
+              "description": "cirrus: detached wind-combed fibres; cirrocumulus: a field of fine ripples; cirrostratus: a thin veil that rings the sun with a halo."
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Share of the sky the layer covers, 0–1."
+            },
+            "density": {
+              "description": "Optical density 0–1; default 0.6 (altocumulus, altostratus 0.7, high 0.5).",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "baseAltitude": {
+              "description": "Layer base at absolute world Y in meters, default 9000.",
+              "type": "number"
+            },
+            "thickness": {
+              "description": "Depth in meters; default 1000 for cirrus, 200 for cirrocumulus, 1500 for cirrostratus.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "scale": {
+              "description": "Horizontal pattern repeat size in meters, default 25600.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "virga": {
+              "description": "Fall streaks under the layer, 0–1, default 0.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "type",
+            "coverage"
+          ],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -15526,6 +15708,12 @@ Required: none
         },
         "terrain": {
           "description": "Strength 0–1 of wind deflected by terrain slopes: ridge lift upwind, sink in the lee. Default 0.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "convection": {
+          "description": "Strength 0–1 of the air in and under cumulus and cumulonimbus: lift beneath each cloud, rough air inside it, gentle sink beside it. Default 0. 1 is the real air: about 2 m/s under a small cumulus, 8 m/s inside a towering one, 15 m/s and more in a storm cell.",
           "type": "number",
           "minimum": 0,
           "maximum": 1
@@ -16511,12 +16699,74 @@ Required: `style`, `outline`
                   }
                 },
                 "additionalProperties": false
+              },
+              "light": {
+                "description": "How it lights at night; default by its style and mount.",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "wash",
+                  "face",
+                  "letters",
+                  "neon"
+                ]
+              },
+              "hours": {
+                "description": "When its business is open; default whenever it is dark.",
+                "type": "string",
+                "enum": [
+                  "dark",
+                  "retail",
+                  "restaurant",
+                  "nightlife",
+                  "cafe",
+                  "grocery",
+                  "pharmacy",
+                  "fastFood",
+                  "allHours",
+                  "office"
+                ]
               }
             },
             "required": [
               "text",
               "plate",
               "ink"
+            ],
+            "additionalProperties": false
+          },
+          "open": {
+            "description": "A neon sign in the window beside the door, lit while the business is open.",
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12
+              },
+              "hours": {
+                "type": "string",
+                "enum": [
+                  "dark",
+                  "retail",
+                  "restaurant",
+                  "nightlife",
+                  "cafe",
+                  "grocery",
+                  "pharmacy",
+                  "fastFood",
+                  "allHours",
+                  "office"
+                ]
+              },
+              "ink": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [
+              "text",
+              "hours"
             ],
             "additionalProperties": false
           }

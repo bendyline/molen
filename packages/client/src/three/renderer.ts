@@ -3,12 +3,21 @@ import * as THREE from 'three';
 import type { WebGPURenderer } from 'three/webgpu';
 import { type FrameAdmissionOptions, FrameAdmissionQueue } from '../frame-admission';
 import { type SkyStar, SkyVisual } from '../sky/visual';
+import type { CloudPeak } from '../weather/cloud-formations';
 import {
   type CloudShadowUniforms,
   createCloudShadowUniforms,
   installWebGlCloudShadows,
 } from '../weather/cloud-shadows';
 import { type CloudQuality, CloudTextures, type CloudUniforms } from '../weather/clouds';
+import {
+  CLEAR_CLOUD_LIGHT,
+  type CloudLight,
+  type CloudLightGains,
+  cloudExposure,
+  cloudLight,
+  cloudLightGains,
+} from '../weather/light';
 import { cloudNoise } from '../weather/noise';
 import {
   createSnowCoverUniforms,
@@ -33,12 +42,19 @@ import {
   type HazeUniforms,
   injectHaze,
   resolveHaze,
+  writeFogTop,
   writeHaze,
 } from './haze';
 import { injectLampField, LampField } from './lamp-field';
 import { type LensFrame, LensPass, type LensSettings, lensIsNeutral, resolveLens } from './lens';
 import { injectLodFade } from './lod-fade';
 import { centroidLogDepth } from './log-depth';
+import {
+  createNightUniforms,
+  type NightState,
+  type NightUniforms,
+  writeNightUniforms,
+} from './night';
 import {
   ReflectionProbe,
   type ReflectionProbeDriver,
@@ -64,6 +80,7 @@ import {
 import {
   createWebGlReflectionProbeDriver,
   createWebGlSkyReflectionFilter,
+  luminance,
   reflectionStateFromLights,
   type SkyReflectionFilter,
   SkyReflections,
@@ -533,6 +550,7 @@ export class Renderer {
   private readonly cloudTextures = new CloudTextures(cloudNoise());
   private readonly cloudShadows: CloudShadowUniforms = createCloudShadowUniforms(
     this.cloudTextures.shadow,
+    this.cloudTextures.cells,
   );
   /** The weather's lying snow, read by every material marked with `enableSnowCover`. */
   private readonly snowCover: SnowCoverUniforms = createSnowCoverUniforms();
@@ -555,11 +573,18 @@ export class Renderer {
    * lighting writes them; dark until it does.
    */
   readonly lampField: LampField = new LampField();
+  /**
+   * How dark it is, the local hour and how full each kind of building is (three/night.ts), for
+   * every night-lit material to share. A host writes it once a frame with `setNight`.
+   */
+  readonly night: NightUniforms = createNightUniforms();
   private readonly cloudBackend: CloudBackend | undefined;
   private releaseCloudShadows: (() => void) | undefined;
   private cloudQualityLevel: CloudQuality = 'medium';
   private cloudShadowMapVersion = -1;
   private readonly weatherLightIntensities = new WeakMap<THREE.Light, number>();
+  private readonly rigDirection = new THREE.Vector3();
+  private cloudPeaks: readonly CloudPeak[] = [];
   /** The hemisphere the sky reflection map stands in for, and its authored visibility. */
   private hiddenAmbient: { light: THREE.HemisphereLight; visible: boolean } | undefined;
   private environmentSeconds = 0;
@@ -586,6 +611,23 @@ export class Renderer {
   get sky(): SkyVisual | undefined {
     return this.activeSky;
   }
+
+  /**
+   * This frame's night for every night-lit material (`night`): how dark it is (0 day, 1 night),
+   * the local solar hour (default the Earth sky's, else 21:00) and a clock in seconds for lights
+   * that move (0 holds them still).
+   */
+  setNight(state: NightState): void {
+    this.three.getDrawingBufferSize(this.nightBuffer);
+    writeNightUniforms(this.night, {
+      ...state,
+      ...(state.hour === undefined && this.activeSky?.solarHour !== undefined
+        ? { hour: this.activeSky.solarHour }
+        : {}),
+      halfHeight: state.halfHeight ?? this.nightBuffer.y / 2,
+    });
+  }
+  private readonly nightBuffer = new THREE.Vector2();
 
   /**
    * Aim the sun's shadow at a focus (absolute world coordinates) covering at least ±`radius` meters, or
@@ -1057,8 +1099,21 @@ export class Renderer {
         : undefined;
       this.activeWeather?.dispose();
       this.activeWeather = next;
-      if (next) this.scene.add(next.object);
+      if (next) {
+        next.setCloudPeaks(this.cloudPeaks);
+        this.scene.add(next.object);
+      }
     }
+  }
+
+  /**
+   * Peaks cap clouds may stand over, in absolute world coordinates (X, Z and the summit's
+   * height): drawn while the weather's `clouds.caps` is above 0. Kept across weather changes;
+   * an empty list removes them.
+   */
+  setCloudPeaks(peaks: readonly CloudPeak[]): void {
+    this.cloudPeaks = peaks.map((peak) => ({ ...peak }));
+    this.activeWeather?.setCloudPeaks(this.cloudPeaks);
   }
 
   /** Standalone weather preview clock. Undefined follows simulation time, independently of sky seeks. */
@@ -2198,15 +2253,22 @@ export class Renderer {
     this.lampField.prepare();
     const sky = this.activeSky;
     const weather = this.activeWeather;
-    const cloudAttenuation = weather?.cloudAttenuation ?? 0;
-    // Spatial cloud shadows replace the uniform dimming of direct light. Decided once for the
-    // frame, so the lights and the shadow uniforms always switch over in the same frame.
+    // Spatial cloud shadows take the main layer's share of the sun on the ground, so the lights
+    // keep it. Decided once for the frame, so the lights and the shadow uniforms always switch over
+    // in the same frame.
     const cloudShadowed = weather?.shadowsActive ?? false;
-    const directAttenuation = cloudShadowed ? 0 : cloudAttenuation;
-    sky?.setCloudAttenuation(cloudAttenuation, directAttenuation);
+    const cloudLayers = weather?.lightLayers(cloudShadowed);
+    sky?.setCloudLayers(cloudLayers);
     sky?.update(this.environmentTimeOverride ?? this.environmentSeconds);
+    const rig = findEnvironmentRig(this.scene);
+    const light = sky
+      ? sky.cloudLight
+      : cloudLayers
+        ? cloudLight(cloudLayers, this.rigSunElevation(rig))
+        : CLEAR_CLOUD_LIGHT;
     // Only the environment rig is weather-managed; authored lamps remain independent.
-    findEnvironmentRig(this.scene)?.traverse((object) => {
+    const rigGains = weather && rig ? this.rigCloudGains(rig, light) : undefined;
+    rig?.traverse((object) => {
       if (!(object instanceof THREE.Light)) return;
       let base = this.weatherLightIntensities.get(object);
       if (!weather) {
@@ -2223,9 +2285,11 @@ export class Renderer {
       object.intensity =
         base *
         (object instanceof THREE.DirectionalLight
-          ? 1 - directAttenuation * 0.92
-          : 1 - cloudAttenuation * 0.2);
+          ? (rigGains?.direct ?? 1)
+          : (rigGains?.diffuse ?? 1));
     });
+    weather?.setViewportHeight(this.viewportHeight * this.pixelRatio);
+    weather?.setLightExposure(cloudExposure(light));
     weather?.update(
       this.weatherTimeOverride ?? this.environmentSeconds,
       this.camera,
@@ -2257,7 +2321,7 @@ export class Renderer {
             ambient,
             sun,
             this.three.getClearColor(this.reflectionClearColor),
-            weather?.cloudAttenuation ?? 0,
+            light.cover,
           ),
       );
       if (this.reflections.active) reflectedAmbient = sky?.ambientLight ?? ambient;
@@ -2280,7 +2344,12 @@ export class Renderer {
       this.backend === 'webgl' ? this.hazeSettings : undefined,
       this.camera.position.y + this.worldOrigin[1],
       hazeSun,
-      1 - cloudAttenuation,
+      light.beam,
+    );
+    writeFogTop(
+      this.hazeUniforms,
+      this.backend === 'webgl' ? weather?.fogTop : undefined,
+      this.camera.position.y + this.worldOrigin[1],
     );
     const baseFog = this.scene.fog;
     if (weather)
@@ -2556,6 +2625,34 @@ export class Renderer {
    * Its intensity stays the authored value for weather and hosts; it shows again when a host
    * environment takes over or the renderer is disposed.
    */
+  /** Sine of the environment rig's sun elevation (1 without one), for the light budget. */
+  private rigSunElevation(rig: THREE.Object3D | undefined): number {
+    const sun = rig?.children.find(
+      (light) => light.userData.molenSunDirection instanceof THREE.Vector3,
+    );
+    return sun ? (sun.userData.molenSunDirection as THREE.Vector3).y : 1;
+  }
+
+  /** The light budget's gains for an authored rig, from its lights' unweathered intensities. */
+  private rigCloudGains(rig: THREE.Object3D, light: CloudLight): CloudLightGains {
+    let sun = 0;
+    let fill = 0;
+    for (const object of rig.children) {
+      if (!(object instanceof THREE.Light)) continue;
+      const base = this.weatherLightIntensities.get(object) ?? object.intensity;
+      if (object instanceof THREE.DirectionalLight) {
+        const direction = object.userData.molenSunDirection;
+        const y =
+          direction instanceof THREE.Vector3
+            ? direction.y
+            : this.rigDirection.subVectors(object.position, object.target.position).normalize().y;
+        sun += base * Math.max(0, y);
+      } else if (object instanceof THREE.HemisphereLight || object instanceof THREE.AmbientLight)
+        fill += base * luminance(object.color);
+    }
+    return cloudLightGains(light, sun, fill);
+  }
+
   private hideReflectedAmbient(light: THREE.HemisphereLight | undefined): void {
     const hidden = this.hiddenAmbient;
     if (hidden !== undefined && hidden.light !== light) {

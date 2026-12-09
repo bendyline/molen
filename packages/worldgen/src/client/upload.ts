@@ -32,9 +32,11 @@ export function buffersToObject3D(
   geometry.setAttribute('uv', new THREE.BufferAttribute(buffers.uvs, 2));
   geometry.setAttribute('color', packedColorAttribute(buffers.colors));
   geometry.setIndex(new THREE.BufferAttribute(buffers.indices, 1));
+  const rows = buffers.rows;
   const night = materials.nightWindows?.createGeometry(
     geometry,
     buffers.groups.filter((g) => g.slot === 'window'),
+    rows !== undefined ? { rowOf: (vertex) => rows[vertex] as number } : {},
   );
   const list = bindMaterialGroups(geometry, buffers.groups, materials);
   geometry.computeBoundingSphere();

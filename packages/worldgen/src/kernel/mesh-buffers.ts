@@ -24,6 +24,8 @@ interface Part {
   normals: number[];
   uvs: number[];
   colors: number[];
+  /** Each vertex's night row (`setNightRow`). */
+  rows: number[];
   indices: number[];
 }
 
@@ -60,6 +62,17 @@ export function normalize3(v: Vec3): Vec3 {
 
 export class MeshBufferBuilder {
   private readonly parts = new Map<string, Part>();
+  /** The night row every vertex emitted from now on carries (0 by default). */
+  private nightRow = 0;
+
+  /**
+   * Who lives behind the windows of what is emitted next, as a night row 0-15 (a renderer's
+   * occupancy schedule: homes, offices, shops, late hours). 0 by default; a buffer whose
+   * vertices are all 0 carries no rows at all.
+   */
+  setNightRow(row: number): void {
+    this.nightRow = Math.max(0, Math.min(15, Math.round(row)));
+  }
 
   private part(slot: MaterialSlot, ref: string): Part {
     const key = materialKey(slot, ref);
@@ -73,6 +86,7 @@ export class MeshBufferBuilder {
         normals: [],
         uvs: [],
         colors: [],
+        rows: [],
         indices: [],
       };
       this.parts.set(key, part);
@@ -88,6 +102,7 @@ export class MeshBufferBuilder {
     if (scale === undefined) part.uvs.push(uv[0], uv[1]);
     else part.uvs.push(uv[0] / scale[0], uv[1] / scale[1]);
     part.colors.push(toByte(color[0]), toByte(color[1]), toByte(color[2]));
+    part.rows.push(this.nightRow);
     return index;
   }
 
@@ -157,6 +172,7 @@ export class MeshBufferBuilder {
       part.normals.push(n[0], n[1], n[2]);
       part.uvs.push(0, 0);
       part.colors.push(r, g, b);
+      part.rows.push(this.nightRow);
     }
     for (let i = 0; i + 2 < indices.length; i += 3) {
       const ia = indices[i] as number;
@@ -247,6 +263,7 @@ export class MeshBufferBuilder {
       for (const value of sourcePart.normals) target.normals.push(value);
       for (const value of sourcePart.uvs) target.uvs.push(value);
       for (const value of sourcePart.colors) target.colors.push(value);
+      for (const value of sourcePart.rows) target.rows.push(value);
       for (const value of sourcePart.indices) target.indices.push(value + offset);
     }
   }
@@ -300,6 +317,7 @@ export class MeshBufferBuilder {
       part.normals.length = positions;
       part.uvs.length = (positions / 3) * 2;
       part.colors.length = positions;
+      part.rows.length = positions / 3;
       part.indices.length = indices;
     }
   }
@@ -352,6 +370,8 @@ export class MeshBufferBuilder {
     const normals = new Float32Array(vertexTotal * 3);
     const uvs = new Float32Array(vertexTotal * 2);
     const colors = new Uint8Array(vertexTotal * 3);
+    const rows = new Uint8Array(vertexTotal);
+    let anyRow = false;
     const indices = new Uint32Array(indexTotal);
     const groups: MeshGroup[] = [];
     let vertexOffset = 0;
@@ -361,6 +381,13 @@ export class MeshBufferBuilder {
       normals.set(part.normals, vertexOffset * 3);
       uvs.set(part.uvs, vertexOffset * 2);
       colors.set(part.colors, vertexOffset * 3);
+      for (let v = 0; v < part.rows.length; v++) {
+        const row = part.rows[v] as number;
+        if (row !== 0) {
+          rows[vertexOffset + v] = row;
+          anyRow = true;
+        }
+      }
       for (let index = 0; index < part.indices.length; index++) {
         indices[indexOffset + index] = (part.indices[index] as number) + vertexOffset;
       }
@@ -378,6 +405,7 @@ export class MeshBufferBuilder {
       normals,
       uvs,
       colors,
+      ...(anyRow ? { rows } : {}),
       indices,
       groups,
       vertexCount: vertexTotal,

@@ -5,14 +5,33 @@ Earth views light occupied windows and street fixtures as the Sun sets. World Ex
 −6°. Date, location and time-of-day changes use the sky's Sun position, so a city's lights follow
 its local night even when the controls display your own time zone.
 
+Away from any lamp a night is dark blue, not black: the Earth sky adds a night fill
+(`sky.lighting.nightFill`, see [sky](sky.md)) under which roofs, roads, water and the skyline
+read as dark shapes, brighter under a high full Moon. Lit windows, lamps and signs stay far
+brighter than it. Over a lit city the night sky itself glows, warm and low on the horizon and on
+the bases of any clouds (see [sky](sky.md), `setSkyGlow`). Glows added over the scene (window light, lamp pools, signal halos) fade into
+distance haze on WebGL rather than taking on its color; mark another additive material the same
+way with the `MOLEN_FOG_DIMS` define.
+
 ## Buildings and existing models
 
 Generated buildings already identify their glass as the `window` material slot. The client adds
-a compact emission layer on those actual panes. About 55% illuminate, with a deterministic mix
-of warm and neutral whites and brightness levels. Each whole pane stays either on or off;
-the pattern does not flicker with time, material loading or floating-origin shifts. The same
-layer follows all three resident building detail levels. Silhouette boxes without windows stay
-unlit.
+a compact emission layer on those actual panes, and its shader cuts the glass into windows: a
+punched pane is one window, and a ribbon or a strip of glass is a window a bay, by its UVs (one
+unit a bay). At the evening peak about 55% of windows are lit, in warm and neutral whites at
+several brightnesses that stay below white, framed by dark mullions. How many are lit follows
+the local solar hour: homes fill toward 20:00 and fall to under half by midnight and about a
+sixth before dawn. The pattern is stable: it does not flicker with time, material loading or
+floating-origin shifts. Where a window is smaller than a pixel, the facade shows the windows'
+average instead, so a distant tower does not sparkle. The same layer follows all three
+resident building detail levels. Silhouette boxes without windows stay unlit.
+
+The hour and the schedules come from the renderer's night uniforms, `Renderer.night`: call
+`renderer.setNight({ factor })` once a frame (it reads the Earth sky's `solarHour`, or takes
+`hour`). The window material is `createNightWindowMaterialAsync(backend, renderer.night)` from
+`@bendyline/molen-worldgen/client`; pass it to `createEarthWorldgen` as `nightWindowMaterial`,
+with `night: renderer.night`. Without it the layer uses the WebGL material over its own uniforms
+(21:00); a WebGPU host must pass the material for its backend.
 
 Authored static GLB structures opt in through material metadata. Existing
 `extras.molenSurface.slot: "window"` bindings are recognized automatically. For glass or lamp
@@ -29,15 +48,48 @@ faces with other materials, add this to the glTF **material's** extras:
 ```
 
 Use `kind: "lamp"` for a permanently occupied fixture (default occupancy 1). `color` is optional;
-omitting it gives the warm/neutral mix. An occupancy of 0 disables the layer. Model generators
-should emit separate, disconnected glass panes for independent room occupancy. Connected glass
-sheets illuminate as one surface. Mark only the emitting faces, not a combined wall-and-window
-material. These tags also work on source-derived runtime LODs when those LODs retain the extras.
+omitting it gives the warm/neutral mix. An occupancy of 0 disables the layer. A small pane
+(under 12 m²) is one window. Larger connected glass, such as a curtain wall welded into one
+sheet, is cut into windows on the glass itself: a window every `bay` meters along each face
+(default 3) and every `floor` meters up (default 3.6), set in the same extras. Mark only the
+emitting faces, not a combined wall-and-window material. These tags also work on source-derived
+runtime LODs when those LODs retain the extras.
 
 No window locations are guessed from a model's name, base colour or bounding box. Untagged
 landmarks need a generator change to identify the intended glass or fixture faces. The light
 layer follows the model's hierarchy, placement, clipping and lifetime; the original daytime
 materials are retained.
+
+## Storefront signs and boards
+
+Named storefront signs light up after dark as their style suggests. A cabinet or a capsule is a
+box lit from inside: its face glows, and the letters on it glow in their own color. Mounted
+letters are channel letters, each lit, with their shadows on the fascia left dark. A painted or
+framed board is lit by lamps on its fascia about half the time, a dim wash over board and name
+alike; the others stay dark. A roof sign is always lit, and a projecting sign lights with its
+storefront. Cases, edges, posts and arms stay dark.
+
+Free-standing boards light as `BoardRequest.light` says: `front` (lamps on a bulletin, a poster
+or a wall board), `back` (lit from inside: a pylon, a poster box, a shop's own pole sign) or
+`screen`. A screen shows its first face and up to two `slides` in turn, eight seconds each, on
+both sides. Without `light` a pylon or a stand is lit from inside and the rest from the front.
+In the Earth view a mapped `advertising=screen` and about one roadside bulletin in five are
+screens of three slides.
+
+About a third of mounted names are neon: lit tubes whose cores burn a little paler than their
+color, glowing round the letters after dark; one neon sign in ten blinks or pulses slowly. A
+named storefront knows its business's hours from its category and mapped class (a bar keeps
+evening hours past midnight, a café closes at six, a pharmacy at nine; `StorefrontSign.hours`),
+and the local solar hour decides: an OPEN sign in the window beside the door
+(`StorefrontRequest.open`, for about a third of small shops where the signage is in English) is
+lit only while its business is open, and about two in five name signs go dark at closing while
+the rest stay lit.
+
+The light costs no draw calls and no memory: it rides in bytes every sign vertex already
+carries (`SIGN_GLOW_MAX`, `signInkByte` and `signLight` in `@bendyline/molen-worldgen/kernel`).
+The sign material reads them against the renderer's night uniforms: pass `renderer.night` to
+`createSignMaterialAsync`, and give `renderer.setNight` a clock in `seconds` (0 holds every
+screen on its first slide).
 
 ## Roads and signals
 
@@ -51,7 +103,13 @@ Bridges, tunnels and unpaved roads do not receive inferred block lighting. Expli
 control whether fixtures are generated; historic and unlit styles keep their own choices.
 
 Each surface tile batches illuminated lamp heads and soft pavement pools. Pools follow terrain
-height, fade with dusk and share the fixtures' distance culling. In Earth hosts every lamp on
+height, fade with dusk and share the fixtures' distance culling. Past them each lamp stays a
+point of light: a soft warm glow never drawn under about two pixels, so from the air a lit
+street is a string of lights and a city its grid. `TerrainSurfaceRenderer.setNightGlow(material,
+reach)` turns these on with `createNightGlowMaterialAsync(backend, renderer.night)` from
+`@bendyline/molen-client` (one draw a tile, night only); the Earth hosts set `reach` from the
+quality tier's `nightLights` step (`earthNightBudget`: 3 km at Economy, 6 km at Balanced, 12 km at
+High). `createNightGlow` draws any other set of points the same way. In Earth hosts every lamp on
 show within about 300 m of the camera (or 250 m of the ground it looks toward) also lights the
 world around it: pavement, building walls, parked and moving cars and anything else with a lit
 material, with the warm light and 42 m reach a street lamp's point light had. Lamps fade out
@@ -81,6 +139,16 @@ draws its face mesh's own geometry, so it adds a draw call per tile, not memory;
 backs and edges are a separate `surface:sign-backs` mesh and stay dark. Mapped props that
 replace inferred fixtures still need their own model lighting metadata; arbitrary tagged model
 lamps currently glow without lighting their surroundings.
+
+## Airfields
+
+At night a lit runway (`EarthAirport.runways[].lighted` in the airport catalog) shows its lights
+as points: white edge lights every 60 m, amber on the last 600 m before each end, white
+centreline lights every 30 m on runways 45 m wide or more, a green threshold bar and a red end
+bar across each end, and an approach line of white lights 900 m out with a crossbar 300 m out.
+`EarthAirportLights` from `@bendyline/molen-earth/client` builds one glow batch an airport,
+around the camera, once the ground under it has loaded; both Earth hosts draw them with the
+night glow material.
 
 ## Cars
 

@@ -7,6 +7,7 @@
  */
 
 import type { InteriorSite } from './interior-types';
+import type { SignHours, SignLight } from './sign-night';
 
 export type Vec2 = [x: number, z: number];
 export type Vec3 = [x: number, y: number, z: number];
@@ -57,6 +58,11 @@ export interface MeshBuffers {
   uvs: Float32Array;
   /** 8-bit linear RGB triplets. */
   colors: Uint8Array;
+  /**
+   * Each vertex's night row (`MeshBufferBuilder.setNightRow`): who lives behind its windows, for a
+   * renderer's lit-window schedule. Absent when every vertex is 0.
+   */
+  rows?: Uint8Array;
   indices: Uint32Array;
   groups: MeshGroup[];
   vertexCount: number;
@@ -211,6 +217,13 @@ export interface StorefrontSign {
    * wall has a floor above the shop for it; elsewhere it falls back to the square one.
    */
   blade?: { icon?: string; text?: string; color?: string; form?: 'square' | 'vertical' };
+  /** How it lights at night (sign-night.ts); default by its style and mount. */
+  light?: SignLight;
+  /**
+   * When its business is open (sign-night.ts `SIGN_HOURS`); default whenever it is dark. A share
+   * of name signs go dark at closing; the rest stay lit.
+   */
+  hours?: SignHours;
 }
 /**
  * How a storefront sign is built. `plate` is a flat board; `framed` a board with a painted line
@@ -245,6 +258,11 @@ export interface StorefrontRequest {
    * lowest ranks take the bays and the rest stack up the wall (default 0, then by identity).
    */
   rank?: number;
+  /**
+   * A neon sign in the window beside the door (an OPEN sign): its text, lit while the business
+   * is open by `hours`, in `ink` (default red).
+   */
+  open?: { text: string; hours: SignHours; ink?: string };
 }
 /**
  * How a building carries the signs of its storefronts beyond one bay each, where the place it
@@ -333,6 +351,14 @@ export interface BoardRequest {
   faces: [BoardFace] | [BoardFace, BoardFace];
   /** A pylon's tenant panels under the first face's, top to bottom, the same both ways. */
   rows?: BoardFace[];
+  /**
+   * How the board is lit at night (sign-night.ts): by lamps on it (`front`: bulletins, posters,
+   * wall boards), from inside (`back`: pylons, poster boxes), or a `screen` that shows `slides` in
+   * turn. Default by mount: `pylon` and `stand` back, the rest front.
+   */
+  light?: 'none' | 'front' | 'back' | 'screen';
+  /** A screen's further faces (up to two), shown in turn after its first, the same both ways. */
+  slides?: BoardFace[];
 }
 export interface ModelPlacementRequest {
   identity: string;
@@ -438,7 +464,19 @@ export interface BuildingRequest {
   interiorLabels?: string[];
   /** Model decks, ramps and bays instead of rooms. */
   parking?: BuildingParkingRequest;
+  /**
+   * Who lives behind its windows, for how many are lit by the hour (`NIGHT_ROWS`): homes (the
+   * default), offices, shops, or places that keep late hours (hotels, casinos, hospitals).
+   */
+  night?: { row: NightRow };
 }
+
+/**
+ * Night rows, in a renderer's schedule order (molen-client `NIGHT_SCHEDULE_CLASSES`): append,
+ * never reorder.
+ */
+export const NIGHT_ROWS: readonly NightRow[] = ['home', 'work', 'shop', 'late', 'always'];
+export type NightRow = 'home' | 'work' | 'shop' | 'late' | 'always';
 
 export interface ScatterPolygon {
   label: string;

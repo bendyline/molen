@@ -237,12 +237,19 @@ with `input.map.defineProfile(name, profile)`. The action names are exported as
 
 ### Progressive keys
 
-On foot, driving and flying, the movement keys work their control the way a hand does, not as
-switches to the stop. A held key moves its axis gradually (`PROGRESSIVE_KEY_RATE`, 0.8 of full
-travel a second) and the axis stays where the key lets go. A tap, a press shorter than
-`PROGRESSIVE_TAP_MS` (200 ms) on either key of an axis, eases it back to centre
-(`PROGRESSIVE_RECENTER_RATE`, 1 a second). With Shift held or Caps Lock on, keys work as they
-always did: a held key pushes its axis to the stop and lets it spring back to centre on release.
+Movement keys push their axis to the stop and let it spring back to centre on release. With Caps
+Lock on, or Shift held in an aircraft, they work their control the way a hand does instead, on
+foot, driving and flying. Such a held key moves its axis gradually (`PROGRESSIVE_KEY_RATE`, 0.8
+of full travel a second) and the axis stays where the key lets go. Such a tap, a press shorter
+than `PROGRESSIVE_TAP_MS` (200 ms) on either key of an axis, eases it back to centre
+(`PROGRESSIVE_RECENTER_RATE`, 1 a second).
+
+Shift counts only where the profile binds it to nothing (`PROGRESSIVE_MODIFIER_KEYS`): in an
+aircraft, not on foot, where it runs, or in a vehicle, where it is the handbrake. A host or player
+that unbinds Shift in one of those gets it there too. Each press keeps its kind until it is let
+go, so Shift and the key can come up in either order, and Shift pressed after the key changes
+nothing until the next press. A plain press on an axis the keys have left off centre pushes it to
+the stop and then lets it go back to centre, so a plain tap also centres it, after a brief push.
 
 | Profile | Progressive axes (`PROGRESSIVE_KEY_AXES`) |
 |---|---|
@@ -253,27 +260,27 @@ always did: a held key pushes its axis to the stop and lets it spring back to ce
 
 Every axis latches. A car keeps its throttle once W lets go, like a cruise control, and a held
 brake stays on, then backs the car up once it stops, until a tap or the other key brings it back.
-A walker keeps walking until a tap. In a car Shift is also the handbrake and on foot it runs, so
-Caps Lock is the way to full-deflection steering without either. The keys are the arrows' and
-any other key bound to the same actions too, so a remapped key works the same way.
+A walker keeps walking until a tap. The keys are the arrows' and any other key bound to the same
+actions too, so a remapped key works the same way.
 
 Only keys are progressive. A gamepad, joystick or touch control that moves an axis takes it over:
 the keys' position on that axis returns to centre. Focus loss, a profile change and
 `InputMap.reset()` centre every axis, and so do the autopilot and recover keys (X, Backspace): the
 autopilot lets go of an aircraft whose stick is pushed past a quarter, so the keys let go of it
-first. `input.centreKeys()` does the same for a host. `NavigationInput.progressive` reports where the keys hold
-their axes (`axes`) and which a key is on (`held`), present while one is off centre, for a host
-that shows the stick or wheel they move (the [vehicle console](vehicle-console.md#without-touch)
-does).
+first. `input.centreKeys()` does the same for a host. `NavigationInput.progressive` reports where
+progressive presses hold their axes (`axes`) and which one is moving (`held`), present while one
+is off centre, for a host that shows the stick or wheel they move (the
+[vehicle console](vehicle-console.md#without-touch) does). A plain press is not in it.
 
-Progressive keys are on by default. Pass `progressiveKeys: false` (and `progressiveTuning` for
-other rates or tap length) to `NavigationInputSource`, or call `input.setProgressiveKeys(on)`; the
+Progressive keys are on by default. Pass `progressiveKeys: false`, so that Caps Lock and Shift
+change nothing (and `progressiveTuning` for other rates or tap length), to
+`NavigationInputSource`, or call `input.setProgressiveKeys(on)`; the
 player's choice is saved with their controls (`keyboard.progressive` in
 [`molen/input-settings@1`](../schemas/input-settings.md)), which a controls model applies when
 it is created with `navigation: input` (see [Controllers](controllers.md)). `ProgressiveKeys` is
 the DOM-free state machine, fed by `InputMap.onKey`, which reports each key going down or up with
-its action and time; `InputMap.keyValue` and `deviceValue` split an action's value between the
-keyboard and everything else.
+its action and time, and told whether each press is progressive; `InputMap.keyValue` and
+`deviceValue` split an action's value between the keyboard and everything else.
 
 ### Touch
 

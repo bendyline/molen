@@ -88,6 +88,25 @@ When enabled, sky lighting replaces `environment.ambient` and `environment.sun`.
 instead. `skyLightSaturation` (0–1, default 1) sets how saturated the light the sky casts is
 relative to the dome palette; below 1 it moves toward the palette's luminance, so a deep blue
 zenith does not tint every surface in shade blue. The Earth view uses 0.3. Sunlight fades around the horizon; moonlight depends on altitude, phase and darkness.
+
+`nightAmbient` is the dark dome palette's own light, and under filmic tone mapping it renders
+near black. `sky.lighting.nightFill` adds a night fill beside it, in `nightFillColor` (normalized
+to unit luminance; default the palette's `nightHorizon`), so roofs, roads and water read as dark
+shapes on a moonless night. `moonFill` raises it under a bright Moon high in the sky, as a multiple
+of `nightFill`, less behind cloud. The fill is added only while daylight is below 1, through the
+hemisphere light and the reflection map alike, so a day frame is unchanged. The Earth look uses
+0.2 of a deep blue (`EARTH_LIGHTING`): ground of albedo 0.3 renders about sRGB 8,20,45, under a
+street lamp's light. `dome.nightBrightness` draws the night palette brighter than the day's
+`dome.brightness`, so a skyline stands against the night sky; the Moon's `moonFill` lifts it too.
+`renderer.sky.horizonColor()` returns the horizon as the dome draws it for the current frame
+(before `dome.brightness`), for hosts that fog toward it.
+
+A lit city glows on its own night sky: `renderer.sky.setSkyGlow(value)` (0-1, in steps of 1/32)
+warms a low band over the horizon in `palette.glow`, the haze that takes the horizon's color, and
+the bases of clouds overhead, and adds `lighting.glowFill` of warm fill (more under cloud, which
+sends the glow back down). Only at night: a day frame is unchanged, and the stars are never
+redrawn for it. The Earth hosts set it from `EarthNightLighting.cityGlow`, the lamps each resident
+surface tile holds against a lit city's, eased over a few seconds.
 Only the Sun casts a sky shadow in phase 1. Shadows also require `environment.shadows` and
 scene geometry that casts/receives shadows; their local frustum follows the camera.
 `renderer.setShadowQuality('off' | 'low' | 'medium' | 'high')` turns sun shadows on or off at a

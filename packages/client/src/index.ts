@@ -129,6 +129,29 @@ export { LENS_DEFAULTS, resolveLens } from './three/lens';
 export type { DecoderConfig } from './three/loaders';
 export { createGltfLoader } from './three/loaders';
 export { MaterialResolver, materialFromBaked } from './three/materials';
+export type {
+  NightScheduleClass,
+  NightState,
+  NightUniforms,
+} from './three/night';
+export {
+  createNightUniforms,
+  NIGHT_SCHEDULE_CLASSES,
+  NIGHT_SCHEDULE_SLOTS,
+  NIGHT_SCHEDULES,
+  nightScheduleAt,
+  nightScheduleIndex,
+  writeNightUniforms,
+} from './three/night';
+export {
+  createNightGlow,
+  createNightGlowGeometry,
+  createNightGlowMaterial,
+  createNightGlowMaterialAsync,
+  NIGHT_GLOW_AT,
+  NIGHT_GLOW_STRIDE,
+  NIGHT_GLOW_TINT,
+} from './three/night-glow';
 export type { ReflectionProbeInfo, ReflectionSubject } from './three/reflection-probe';
 export { reflectsSurroundings } from './three/reflection-probe';
 export {
@@ -160,6 +183,16 @@ export {
 export type { StaticBatchOptions } from './three/static-batches';
 export type { ShadowSubject, SubjectShadowInfo } from './three/subject-shadow';
 export { measureShadowSubject } from './three/subject-shadow';
+export type { CloudPeak } from './weather/cloud-formations';
 export type { CloudQuality } from './weather/clouds';
+export {
+  CLEAR_CLOUD_LIGHT,
+  type CloudLight,
+  type CloudLightGains,
+  type CloudLightLayer,
+  cloudExposure,
+  cloudLight,
+  cloudLightGains,
+} from './weather/light';
 export type { WeatherVisualOptions } from './weather/visual';
 export { WeatherVisual } from './weather/visual';

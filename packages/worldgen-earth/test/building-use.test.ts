@@ -20,6 +20,7 @@ import { buildingPieces } from '../src/kernel/building-parts';
 import {
   applyBuildingUse,
   associateBuildingUses,
+  buildingNightRow,
   useOwnsExterior,
 } from '../src/kernel/building-use';
 import { semanticTileToBatch, type TileGeometry } from '../src/kernel/semantic-adapter';
@@ -299,6 +300,13 @@ describe('applying a use', () => {
     };
     const batch = semanticTileToBatch(tile, geom, { pack }, FLAT_GROUND);
     expect(batch.buildings[0]?.style).toBe('molen.worldgen.use.hotel');
+    // A hotel's rooms stay lit late: its windows keep a hotel's hours.
+    expect(batch.buildings[0]?.night).toEqual({ row: 'late' });
+    expect(buildingNightRow('office')).toBe('work');
+    expect(buildingNightRow('casino')).toBe('late');
+    expect(buildingNightRow('mall')).toBe('shop');
+    expect(buildingNightRow('apartments')).toBe('home');
+    expect(buildingNightRow(undefined)).toBe('home');
     const input: WorldgenBatchInput = { ...batch, ground: FLAT_GROUND, interiors: true };
     const site = generateWorldgenBatch(input).records[0]?.interior;
     expect(site?.storeys?.length).toBeGreaterThan(2);

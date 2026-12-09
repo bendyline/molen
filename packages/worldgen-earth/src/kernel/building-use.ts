@@ -12,7 +12,11 @@ import {
   type TerrainPoiFeature,
   type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
-import type { BuildingRequest, ResolvedStylePack } from '@bendyline/molen-worldgen/kernel';
+import type {
+  BuildingRequest,
+  NightRow,
+  ResolvedStylePack,
+} from '@bendyline/molen-worldgen/kernel';
 import type { BuildingPiece } from './building-parts';
 
 export type BuildingUse =
@@ -33,7 +37,9 @@ export type BuildingUse =
   | 'station'
   | 'terminal'
   | 'fire_station'
-  | 'library';
+  | 'library'
+  | 'casino'
+  | 'nightclub';
 
 /** POI kinds that name a whole building, when the POI is the footprint or sits alone inside it. */
 const USE_BY_POI: Readonly<Record<string, BuildingUse>> = {
@@ -79,6 +85,9 @@ const USE_BY_POI: Readonly<Record<string, BuildingUse>> = {
   train_station: 'station',
   fire_station: 'fire_station',
   library: 'library',
+  // Keep their own exteriors; named so their windows keep late hours.
+  casino: 'casino',
+  nightclub: 'nightclub',
 };
 
 /** A tenant, not the building: dozens of these under one roof is what a mall is. */
@@ -156,7 +165,42 @@ const BUILDING_USES: ReadonlySet<string> = new Set<BuildingUse>([
   'terminal',
   'fire_station',
   'library',
+  'casino',
+  'nightclub',
 ]);
+
+/**
+ * Who lives behind a building's windows (worldgen `NightRow`), for how many are lit by the hour:
+ * hotels, casinos, hospitals and stations keep late hours, offices and civic buildings empty after
+ * work, malls close, and the rest are homes.
+ */
+export function buildingNightRow(use: BuildingUse | undefined): NightRow {
+  switch (use) {
+    case 'hotel':
+    case 'casino':
+    case 'nightclub':
+    case 'hospital':
+    case 'station':
+    case 'terminal':
+    case 'theatre':
+    case 'cinema':
+      return 'late';
+    case 'office':
+    case 'skyscraper':
+    case 'school':
+    case 'civic':
+    case 'museum':
+    case 'library':
+    case 'fire_station':
+    case 'sports_hall':
+    case 'place_of_worship':
+      return 'work';
+    case 'mall':
+      return 'shop';
+    default:
+      return 'home';
+  }
+}
 
 /** Whether a label is one of the uses a building can be argued to have (`station`, `mall`, …). */
 export function isBuildingUse(label: string): label is BuildingUse {

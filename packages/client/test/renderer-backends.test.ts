@@ -228,6 +228,12 @@ describe('renderer backend selection', () => {
     renderer.setWeather({ visibility: 500 });
     expect(renderer.weather).toBe(effect);
     renderer.render();
+    // Fog with no cloud above it still takes the sun's beam: no sharp shadows in fog.
+    expect(sunlight.intensity).toBeLessThan(initialIntensity * 0.01);
+    webgl.render.mockImplementation((scene: THREE.Scene) => expect(scene.fog).toBe(fog));
+    renderer.setWeather({ visibility: 30000 });
+    expect(renderer.weather).toBe(effect);
+    renderer.render();
     expect(sunlight.intensity).toBe(initialIntensity);
     renderer.setWeather(undefined);
     webgl.render.mockImplementation((scene: THREE.Scene) => expect(scene.fog).toBe(fog));

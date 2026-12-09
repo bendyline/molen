@@ -2,7 +2,7 @@ import type { LampFieldBeam, LampFieldView } from '@bendyline/molen-client';
 import { Vehicle, VehicleState } from '@bendyline/molen-kernel/vehicles';
 import { Transform, World } from '@bendyline/molen-kernel/world';
 import * as THREE from 'three';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { type EarthLampField, EarthNightLighting } from '../src/client/night-lighting';
 
 const frame = { camera: [1000, 12, 2000], direction: [0, -0.2, 1], factor: 1 } as const;
@@ -416,5 +416,38 @@ it('lights a driven vehicle by its headlight switch, by day too, from its own la
   lighting.update(frame);
   expect(lenses.count).toBe(0);
   expect(record.beams).toHaveLength(0);
+  lighting.dispose();
+});
+
+it('measures a city’s glow from lamps a resident tile, and eases toward it', () => {
+  const now = vi.spyOn(performance, 'now');
+  let count = { lamps: 0, tiles: 10 };
+  const lighting = new EarthNightLighting({
+    root: new THREE.Group(),
+    world: new World(),
+    sampleHeight: () => 0,
+    surface: { visitStreetLights: () => {}, streetLightCount: () => count },
+  });
+  now.mockReturnValue(1_000);
+  lighting.update(frame);
+  // Countryside: no glow.
+  expect(lighting.cityGlow).toBe(0);
+  // Into town: lit tiles everywhere. The next measure, a second on, is eased toward.
+  count = { lamps: 2_400, tiles: 10 };
+  now.mockReturnValue(2_000);
+  lighting.update(frame);
+  expect(lighting.cityGlow).toBeGreaterThan(0.1);
+  expect(lighting.cityGlow).toBeLessThan(0.5);
+  for (let t = 3_000; t < 40_000; t += 1_000) {
+    now.mockReturnValue(t);
+    lighting.update(frame);
+  }
+  expect(lighting.cityGlow).toBeCloseTo(1, 2);
+  // Not measured by day.
+  count = { lamps: 0, tiles: 10 };
+  now.mockReturnValue(41_000);
+  lighting.update({ ...frame, factor: 0 });
+  expect(lighting.cityGlow).toBeCloseTo(1, 2);
+  now.mockRestore();
   lighting.dispose();
 });

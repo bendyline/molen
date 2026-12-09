@@ -504,9 +504,10 @@ export interface InputModeSettings {
 /** How the keyboard works, across every mode. */
 export interface InputKeyboardSettings {
   /**
-   * Progressive keys (default true): a held movement key moves its stick, wheel, pedals or walk
-   * gradually, which stays where the key lets go, and a tap eases it back to centre; Shift or
-   * Caps Lock pushes to the stop. false: keys push to the stop and spring back.
+   * Progressive keys (default true). Movement keys push to the stop and spring back; with Caps
+   * Lock on, or Shift held where a mode leaves Shift free (in an aircraft), a held movement key
+   * moves its stick, wheel, pedals or walk gradually instead, which stays where the key lets go,
+   * and a tap eases it back to centre. false: Caps Lock and Shift change nothing.
    */
   progressive?: boolean;
 }
@@ -577,7 +578,7 @@ export const inputSettingsSchema: z.ZodType<InputSettings> = z.strictObject({
       progressive: z
         .boolean()
         .describe(
-          'Progressive movement keys (default true): held keys move the stick gradually and it stays; a tap centres it.',
+          'Progressive movement keys (default true): with Caps Lock on, or Shift held in an aircraft, held keys move the stick gradually and it stays; a tap centres it.',
         )
         .optional(),
     })

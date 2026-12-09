@@ -102,6 +102,10 @@ const buildingRequest = z.strictObject({
   storefronts: z.array(storefrontSchema).max(12).optional(),
   signage: buildingSignageSchema.optional(),
   interiorLabels: z.array(z.string().min(1)).max(32).optional(),
+  night: z
+    .strictObject({ row: z.enum(['home', 'work', 'shop', 'late', 'always']) })
+    .optional()
+    .describe('Who lives behind its windows, for how many are lit by the hour.'),
   parking: z
     .strictObject({
       levels: z.int().min(1).max(16).describe('Storeys below the roof deck.'),

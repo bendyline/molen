@@ -33,6 +33,11 @@ const common = {
         .describe('Below-horizon dome and ground ambient color, default #18212c.'),
       sun: color.optional().describe('Sun disk and high-altitude sunlight color, default #fff4dc.'),
       moon: color.optional().describe('Moon surface and moonlight color, default #dae5f5.'),
+      glow: color
+        .optional()
+        .describe(
+          'City sky glow at night (`SkyVisual.setSkyGlow`): the warm light lit streets throw on the horizon, haze and cloud bases, default #5f4c2c.',
+        ),
     })
     .optional()
     .describe(
@@ -56,6 +61,29 @@ const common = {
         .nonnegative()
         .optional()
         .describe('Nighttime hemisphere intensity, default 0.025.'),
+      nightFill: number
+        .nonnegative()
+        .optional()
+        .describe(
+          'Light a level surface gets from the night sky beside nightAmbient, at a moonless night, default 0. Added only while daylight is below 1, so a day frame is unchanged. Unlike nightAmbient it is not the dark dome color: it is enough that roofs, roads and water read as dark shapes.',
+        ),
+      nightFillColor: color
+        .optional()
+        .describe(
+          'Color of the night fill, normalized to unit luminance; default the palette nightHorizon.',
+        ),
+      moonFill: number
+        .nonnegative()
+        .optional()
+        .describe(
+          'Extra night fill and night dome brightness under a full Moon high in the sky, as a multiple of nightFill (default 0); scaled by phase and altitude.',
+        ),
+      glowFill: number
+        .nonnegative()
+        .optional()
+        .describe(
+          'Light a level surface gets from a city sky glow of 1 (`SkyVisual.setSkyGlow`), in palette.glow, default 0; more under cloud, which reflects it back down.',
+        ),
       skyLightSaturation: number
         .min(0)
         .max(1)
@@ -87,6 +115,13 @@ const common = {
         .optional()
         .describe(
           'Multiplier on the drawn dome color, default 1. Lighting and reflections keep the palette.',
+        ),
+      nightBrightness: number
+        .positive()
+        .max(16)
+        .optional()
+        .describe(
+          'Multiplier on the drawn night palette colors (nightZenith, nightHorizon), default brightness. Above it the night sky stays readable behind a skyline under filmic tone mapping.',
         ),
     })
     .optional()
@@ -201,6 +236,7 @@ export interface SkyPalette {
   ground?: string;
   sun?: string;
   moon?: string;
+  glow?: string;
 }
 
 export interface SkyAppearance {
@@ -210,11 +246,15 @@ export interface SkyAppearance {
     moonIntensity?: number;
     dayAmbient?: number;
     nightAmbient?: number;
+    nightFill?: number;
+    nightFillColor?: string;
+    moonFill?: number;
+    glowFill?: number;
     skyLightSaturation?: number;
     referenceElevation?: number;
     castShadow?: boolean;
   };
-  dome?: { brightness?: number };
+  dome?: { brightness?: number; nightBrightness?: number };
   stars?: { enabled?: boolean; magnitudeLimit?: number; intensity?: number; size?: number };
   sun?: { visible?: boolean; size?: number };
   moon?: { visible?: boolean; size?: number; earthshine?: number };

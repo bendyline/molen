@@ -153,10 +153,10 @@ A player's settings are one JSON document. It keeps only what they changed:
   later Molen release that improves either reaches them.
 - **Device keys** are `usb-<vendor>-<product>` when the browser reports USB ids, else
   `name-<product name>`. Identical devices share a key.
-- **`keyboard.progressive: false`** turns [progressive keys](navigation.md#progressive-keys) off
-  (they are on unless it says so). A model created with `navigation: input` (a
-  `NavigationInputSource`) applies it from the first frame and whenever it changes; an Earth view
-  does this for you.
+- **`keyboard.progressive: false`** turns [progressive keys](navigation.md#progressive-keys) off,
+  so Caps Lock and Shift no longer make movement keys gradual (they are on unless it says so). A
+  model created with `navigation: input` (a `NavigationInputSource`) applies it from the first
+  frame and whenever it changes; an Earth view does this for you.
 
 `normalizeInputSettings` repairs anything stored: a damaged or unknown document starts empty
 rather than blocking play. The JSON Schema is

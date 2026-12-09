@@ -9,6 +9,7 @@ import {
   type WaterSettings,
   type WeatherData,
 } from '@bendyline/molen-schema';
+import { EarthAirportLights } from './airport-lights';
 import {
   CrashCam,
   type CrashCamSubject,
@@ -31,6 +32,7 @@ import {
   type AdaptiveQualityReason,
   type AssetProvider,
   applyEnvironment,
+  createNightGlowMaterialAsync,
   createViewer,
   type EnvironmentData,
   type LensSettings,
@@ -147,6 +149,7 @@ import {
   worldToWgs84,
 } from '@bendyline/molen-terrain/kernel';
 import {
+  createNightWindowMaterialAsync,
   createScatterMaterialAsync,
   createSignAtlasTexture,
   createSignMaterialAsync,
@@ -206,6 +209,7 @@ import {
   type EarthSkyStyle,
   earthDomeHorizon,
   earthDomeSky,
+  earthHazeHorizon,
   earthSunDirection,
   updateEarthFog,
 } from './atmosphere';
@@ -295,6 +299,7 @@ import {
   earthLowMemoryAdmission,
   earthLowMemoryDevice,
   earthMemoryBudget,
+  earthNightBudget,
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
@@ -1906,6 +1911,8 @@ export function earthEnvironment(style: EarthViewStyle | undefined): Environment
 
 interface EarthStack {
   nightLighting: EarthNightLighting;
+  /** Lit runways at night, where the content has airports. */
+  airportLights: EarthAirportLights | undefined;
   frameLatitude: number;
   metersPerUnit: number;
   /** The ECS world vehicles, aircraft and ambient life share; stepped once per frame. */
@@ -2259,6 +2266,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // Trees, shrubs and props: leaf speckle and crown occlusion.
     const scatterMaterial = await createScatterMaterialAsync(renderer.backend);
     disposers.push(() => scatterMaterial.dispose());
+    // Lit windows: one material over the renderer's night uniforms, so the hour sets how many.
+    const nightWindowMaterial = await createNightWindowMaterialAsync(
+      renderer.backend,
+      renderer.night,
+    );
+    disposers.push(() => nightWindowMaterial.dispose());
+    // Lamps far off as points of light: one material for every surface tile's glows.
+    const nightGlowMaterial = await createNightGlowMaterialAsync(renderer.backend, renderer.night);
+    disposers.push(() => nightGlowMaterial.dispose());
     // Storefront names and number plates: one atlas texture and one material for every sign and
     // plate the view draws.
     let signMaterial: THREE.Material | undefined;
@@ -2277,6 +2293,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           renderer.backend,
           texture,
           signGlyphs.distanceRange,
+          renderer.night,
         );
         disposers.push(() => {
           material.dispose();
@@ -2502,6 +2519,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           roadSigns?.profileAt,
         );
         surface.setMaterial(pavementMaterial);
+        surface.setNightGlow(nightGlowMaterial, earthNightBudget(tier.nightLights).glowReach);
         parts.push(() => surface.dispose());
         const worldgen =
           content !== undefined && worldgenContent !== undefined
@@ -2531,6 +2549,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   : {}),
                 modelMaterial: scatterMaterial,
                 ...(signMaterial !== undefined ? { signMaterial } : {}),
+                nightWindowMaterial,
+                night: renderer.night,
                 ...(options.signNames !== undefined ? { signNames: options.signNames } : {}),
                 ...(options.sampleStructureTerrain
                   ? { sampleStructureTerrain: options.sampleStructureTerrain }
@@ -3014,6 +3034,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           aircraftLights: (id) => aircraft?.lightsOf(id),
         });
         parts.push(() => nightLighting.dispose());
+        // Lit runways at night: edge, threshold, end, centreline and approach lights as points.
+        const airportLights =
+          content?.airports !== undefined
+            ? new EarthAirportLights({
+                airports: content.airports,
+                material: nightGlowMaterial,
+                project: (longitude, latitude) => wgs84ToWorld(metersPerUnit, longitude, latitude),
+                unproject: (x, z) => worldToWgs84(metersPerUnit, x, z),
+                sampleHeight: (x, z) => stream.sampleHeight(x, z),
+              })
+            : undefined;
+        if (airportLights !== undefined) {
+          stream.object.add(airportLights.object);
+          parts.push(() => airportLights.dispose());
+        }
         if (vehicles !== undefined && content?.types !== undefined) {
           const flyable = new EarthAircraft({
             world,
@@ -3116,6 +3151,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           world,
           stepWorld,
           nightLighting,
+          airportLights,
           stream,
           prefetcher,
           surface,
@@ -5688,6 +5724,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         () => {
           if (live()) applyCameraLens();
         },
+        () => {
+          // Lamps as points of light, as far as the tier's night budget reaches.
+          if (live())
+            current?.surface.setNightGlow(
+              nightGlowMaterial,
+              earthNightBudget(tier.nightLights).glowReach,
+            );
+        },
       ];
       tierSteps.length = 0;
       if (staged) tierSteps.push(...steps);
@@ -6573,6 +6617,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         sunY === undefined
           ? fixedNight
           : earthNightFactor((Math.asin(Math.max(-1, Math.min(1, sunY))) * 180) / Math.PI);
+      // Screens change slides on the signals' clock (which playback and frozen views hold).
+      renderer.setNight({ factor: night, seconds: signalSeconds });
       current.worldgen?.setNightFactor(night);
       current.surface.setNightFactor(night);
       // Read by the next frame's aircraft and traffic, posed before this point.
@@ -6584,6 +6630,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         factor: night,
         drivenVehicleId: current.vehicles?.mountedId,
       });
+      // A lit city's glow on its own horizon, haze and cloud bases.
+      renderer.sky?.setSkyGlow(current.nightLighting.cityGlow);
+      current.airportLights?.update(view.position, night);
       updateEarthFog(fog, current.viewDistance, view.position[1], hazed);
     };
     /** Water on the world's clock, the ground's origin and snow line, then the frame itself. */
@@ -6662,15 +6711,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // (the host's own did the same), and read this frame's sky now for the haze.
       renderer.setEnvironmentTimeOverride(environment.sky);
       const frame = renderer.sky?.update(environment.sky);
-      if (frame?.earth === undefined) return;
-      const horizon = new THREE.Color(EARTH_SKY_PALETTE.nightHorizon)
-        .lerp(new THREE.Color(EARTH_SKY_PALETTE.dayHorizon), frame.daylight)
-        .lerp(
-          new THREE.Color(EARTH_SKY_PALETTE.twilight),
-          Math.sin(Math.PI * frame.daylight) * 0.35,
-        )
-        .multiplyScalar(EARTH_SKY_DOME.brightness);
-      earthHazeColor(renderer.backend, horizon, fog.color);
+      if (frame?.earth === undefined || renderer.sky === undefined) return;
+      earthHazeColor(renderer.backend, earthHazeHorizon(renderer.sky), fog.color);
     };
     /**
      * What a playback's listener hears from: the camera, in the vehicle the player rode (inside

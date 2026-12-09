@@ -1,4 +1,10 @@
-import { resolveWeather, type WeatherData } from '@bendyline/molen-schema';
+import {
+  convectionAt,
+  convectionCells,
+  type ResolvedWeather,
+  resolveWeather,
+  type WeatherData,
+} from '@bendyline/molen-schema';
 import { dmath as m } from './dmath';
 import { createRng } from './rng';
 
@@ -131,9 +137,16 @@ export function windField(weather: WeatherData): WindField {
   if (cached) return cached;
   const resolved = resolveWeather(weather);
   const mean = resolved.atmosphere.windVelocity;
-  const { referenceHeight, shear, turbulence, gusts, terrain } = resolved.wind;
+  const { referenceHeight, shear, turbulence, gusts, terrain, convection } = resolved.wind;
   const { modes, norm, gusts: gustModes, patch } = modesFor(resolved.seed);
-  const structured = shear > 0 || turbulence > 0 || gusts > 0 || terrain > 0;
+  // Air under and in the cumulus the renderer draws (schema convectionAt): only with a convective
+  // main layer that has cover, so other weather keeps every operation it had.
+  const convective =
+    convection > 0 &&
+    convectionCells(resolved.clouds.type) > 0 &&
+    resolved.clouds.coverage > 0 &&
+    resolved.clouds.density > 0;
+  const structured = shear > 0 || turbulence > 0 || gusts > 0 || terrain > 0 || convective;
   const profileAt = (position: Vec3, ground?: number): number => {
     const agl = m.max(0, position[1] - (ground ?? 0));
     return shear > 0 ? m.pow(m.clamp(agl, 1, SHEAR_TOP) / referenceHeight, shear) : 1;
@@ -167,15 +180,22 @@ export function windField(weather: WeatherData): WindField {
         wy += terrain * upslope * fade;
         if (upslope < 0) rotor = terrain * m.min(1, -upslope / 3) * m.exp(-agl / 300);
       }
+      let cloudSigma = 0;
+      if (convective) {
+        const air = convectiveAir(resolved, convection, position, time, ground);
+        wy += air.lift;
+        cloudSigma = air.bumps;
+      }
       const out: Vec3 = [wx, wy, wz];
-      if (turbulence > 0) {
+      if (turbulence > 0 || cloudSigma > 0) {
         const aloft =
           agl <= BOUNDARY_LAYER
             ? 1
             : m.max(0.15, 1 / (1 + ((agl - BOUNDARY_LAYER) / BOUNDARY_LAYER) ** 2));
         const patchiness =
           0.55 + 0.45 * m.sin(patch.k[0] * x + patch.k[2] * z + patch.omega * time + patch.phase);
-        const sigma = turbulence * (2 + 0.15 * speed) * aloft * patchiness * (1 + rotor);
+        const sigma =
+          turbulence * (2 + 0.15 * speed) * aloft * patchiness * (1 + rotor) + cloudSigma;
         // The ground blocks vertical eddies and feeds horizontal ones.
         const sigmaW = sigma * m.clamp(agl / 60, 0.1, 1);
         const sigmaU = sigma * (1 + 0.4 * (1 - m.clamp(agl / 300, 0, 1)));
@@ -210,6 +230,50 @@ export function windField(weather: WeatherData): WindField {
   };
   fields.set(weather, field);
   return field;
+}
+
+const smoothstep = (a: number, b: number, x: number): number => {
+  const t = m.clamp((x - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * The air of convective cloud at a point: `lift` (m/s, upward) and `bumps` (turbulence intensity,
+ * m/s, added to the turbulence sigma). Under each cumulus the air rises, from nothing at the
+ * ground to most of its strength at the base, strongest a little above the base and gone at the
+ * top; beside each cloud it sinks gently; inside it is rough. The core updraft grows with the
+ * cloud's depth: about 2 m/s under a 450 m cumulus, 9 m/s in a 4 km tower, 20 m/s in a storm.
+ */
+function convectiveAir(
+  weather: ResolvedWeather,
+  strength: number,
+  position: Vec3,
+  time: number,
+  ground: number | undefined,
+): { lift: number; bumps: number } {
+  const column = convectionAt(weather, position[0], position[2], time);
+  if (!column) return { lift: 0, bumps: 0 };
+  const y = position[1];
+  if (y >= column.top) return { lift: 0, bumps: 0 };
+  const depth = column.top - column.base;
+  const core = 1.2 + 0.0019 * depth;
+  const floor = m.min(ground ?? 0, column.base - 1);
+  let vertical: number;
+  let inCloud = false;
+  if (y < column.base) vertical = 0.8 * m.clamp((y - floor) / (column.base - floor), 0, 1);
+  else {
+    const z = (y - column.base) / depth;
+    vertical = (0.8 + 0.8 * z * (1 - z)) * (1 - smoothstep(0.85, 1, z));
+    inCloud = column.inside > 0;
+  }
+  // Full strength 300 m in from the footprint's edge; gentle sink within 500 m outside it.
+  const inside = column.inside;
+  const shape =
+    inside > 0 ? m.clamp(inside / 300, 0, 1) : -0.3 * (1 - m.clamp(-inside / 500, 0, 1));
+  return {
+    lift: strength * core * vertical * shape,
+    bumps: inCloud ? strength * (0.5 + 0.12 * core) : 0,
+  };
 }
 
 /**

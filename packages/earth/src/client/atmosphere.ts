@@ -2,6 +2,7 @@
 // The sky attaches to the scene (outside the rebased world root) and is pinned to the far plane
 // under both depth conventions, so it can never cover terrain drawn before it.
 
+import type { SkyVisual } from '@bendyline/molen-client';
 import type { SkyData, SkyPalette } from '@bendyline/molen-schema';
 import { Color, Fog, type IUniform, MathUtils, Vector3 } from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
@@ -57,6 +58,24 @@ export function earthDomeHorizon(style: EarthSkyStyle, out: Color = new Color())
   return out
     .set(style.palette?.dayHorizon ?? EARTH_SKY_PALETTE.dayHorizon)
     .multiplyScalar(style.domeBrightness ?? EARTH_SKY_DOME.brightness);
+}
+
+const TWILIGHT = new Color(EARTH_SKY_PALETTE.twilight);
+
+/**
+ * The clocked Earth sky's horizon as the haze takes it through dusk and night (scene-linear; pass
+ * it to `earthHazeColor`): the dome's horizon for this frame, lifted at night as the dome draws it
+ * (`SkyVisual.horizonColor`), warmed through twilight, at the dome's drawn brightness. Distant
+ * ground then dissolves into the sky behind it at any hour.
+ */
+export function earthHazeHorizon(
+  sky: Pick<SkyVisual, 'horizonColor' | 'frame'>,
+  out: Color = new Color(),
+): Color {
+  return sky
+    .horizonColor(out)
+    .lerp(TWILIGHT, Math.sin(Math.PI * sky.frame.daylight) * 0.35)
+    .multiplyScalar(EARTH_SKY_DOME.brightness);
 }
 
 /**

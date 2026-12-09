@@ -188,6 +188,7 @@ export type {
   MeshGroup,
   ModelPlacementRequest,
   NearPlacements,
+  NightRow,
   PlacementSet,
   RGB,
   ScatterExclusion,
@@ -212,6 +213,7 @@ export {
   BUILDING_CROWNS,
   emptyWorldgenStats,
   FLAT_GROUND,
+  NIGHT_ROWS,
   PLACEMENT_STRIDE,
 } from './kernel/types';
 
@@ -283,6 +285,32 @@ export type { BuildingRecipe, RecipePart, RecipeProp, RecipeRoof } from './kerne
 export { buildingMetrics, MAX_PARAPET_HEIGHT } from './kernel/recipe';
 export type { SignMeshBuffers, SignPlacement } from './kernel/sign-mesh';
 export { buildSignMesh, signMeshTransferables } from './kernel/sign-mesh';
+export type {
+  BoardLight,
+  SignEffect,
+  SignHours,
+  SignLight,
+  SignNightBytes,
+} from './kernel/sign-night';
+export {
+  BOARD_GLOW,
+  boardLight,
+  SIGN_ANIMATED_SHARE,
+  SIGN_CLOSING_SHARE,
+  SIGN_GLOW,
+  SIGN_GLOW_MAX,
+  SIGN_HOURS,
+  SIGN_HOURS_ORDER,
+  SIGN_NEON_SHARE,
+  SIGN_SLIDE_DWELL,
+  SIGN_WASH_SHARE,
+  signEffect,
+  signEffectByte,
+  signGlowByte,
+  signInkByte,
+  signLight,
+  signOpenAt,
+} from './kernel/sign-night';
 export { type StandInOptions, standInPlacement } from './kernel/stand-in';
 export type {
   ResolvedStylePack,

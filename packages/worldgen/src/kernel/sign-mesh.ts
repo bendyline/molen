@@ -13,6 +13,7 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import type { AtlasTextLayout, GlyphAtlasSet } from '@bendyline/molen-materials/text';
 import type { PropPlacement } from './props';
 import { SRGB_TO_LINEAR_BYTE } from './schema-common';
+import { SIGN_DARK, type SignNightBytes, signLight, signNightBytes } from './sign-night';
 import type { StorefrontSign, StorefrontSignStyle } from './types';
 
 /** A named sign's place on a facade (from `buildStorefronts`), before its name is laid out. */
@@ -55,6 +56,8 @@ export interface SignPlacement {
   minor?: boolean;
   /** The descriptor model to place instead when the atlas cannot set the name; else nothing. */
   fallback?: PropPlacement;
+  /** An OPEN sign in a window: lit strictly while its business is open. */
+  open?: boolean;
 }
 
 /** A batch's named signs as one mesh (see the module comment). */
@@ -179,18 +182,39 @@ export class SignBuilder {
   readonly ink: number[] = [];
   readonly solid: number[] = [];
   readonly letters: number[] = [];
+  /** How what is built next lights at night (sign-night.ts); dark until a sign sets it. */
+  night: SignNightBytes = { ...SIGN_DARK };
 
-  private vertex(at: Point, normal: Point, plate: Rgb, ink: Rgb, u: number, v: number): void {
+  /** Build with faces dark: a board's edges, a cabinet's case, posts, arms and brackets. */
+  dark(draw: () => void): void {
+    const face = this.night.face;
+    this.night.face = 0;
+    try {
+      draw();
+    } finally {
+      this.night.face = face;
+    }
+  }
+
+  private vertex(
+    at: Point,
+    normal: Point,
+    plate: Rgb,
+    ink: Rgb,
+    u: number,
+    v: number,
+    letter = false,
+  ): void {
     this.positions.push(at[0] as number, at[1] as number, at[2] as number);
     this.normals.push(
       Math.round((normal[0] as number) * 127),
       Math.round((normal[1] as number) * 127),
       Math.round((normal[2] as number) * 127),
-      0,
+      this.night.seed,
     );
     this.uvs.push(u, v);
-    this.plate.push(...plate, 255);
-    this.ink.push(...ink, 255);
+    this.plate.push(...plate, letter ? this.night.letters : this.night.face);
+    this.ink.push(...ink, this.night.hours);
   }
 
   /**
@@ -209,9 +233,17 @@ export class SignBuilder {
     const base = this.positions.length / 3;
     corners.forEach((corner, i) => {
       // Corners run lower-left, lower-right, upper-right, upper-left.
-      if (uv === undefined) this.vertex(corner, normal, plate, ink, 0, 0);
+      if (uv === undefined) this.vertex(corner, normal, plate, ink, 0, 0, letter);
       else if (uv.length === 8)
-        this.vertex(corner, normal, plate, ink, uv[2 * i] as number, uv[2 * i + 1] as number);
+        this.vertex(
+          corner,
+          normal,
+          plate,
+          ink,
+          uv[2 * i] as number,
+          uv[2 * i + 1] as number,
+          letter,
+        );
       else
         this.vertex(
           corner,
@@ -220,6 +252,7 @@ export class SignBuilder {
           ink,
           uv[i === 0 || i === 3 ? 0 : 2] as number,
           uv[i < 2 ? 1 : 3] as number,
+          letter,
         );
     });
     (letter ? this.letters : this.solid).push(base, base + 1, base + 2, base, base + 2, base + 3);
@@ -757,56 +790,59 @@ function projectingBoard(
           [toWall * (width / 2), height / 2 - 0.12, 0.06],
           [toWall * (width / 2), -height / 2 + 0.18, 0.06],
         ];
-    for (const [from, top, thick] of spans)
-      face(
-        out,
-        board,
-        Math.min(wallSide, from),
-        top - thick,
-        Math.max(wallSide, from),
-        top,
-        thick / 2,
-        trim,
-      );
-    if (at.hang) {
-      const armTop = height / 2 + drop + arm;
-      for (const post of [-0.28 * width, 0.28 * width])
-        face(out, board, post - 0.02, height / 2, post + 0.02, armTop - arm, 0.02, trim);
-    }
-    if (facing === 1) {
-      // The board's edges, and its arms' tops and undersides, once.
-      boardSides(out, board, width / 2, height / 2, -half, half, trim);
-      for (const [from, top, thick] of spans) {
-        const x0 = Math.min(wallSide, from),
-          x1 = Math.max(wallSide, from);
-        out.quad(
-          [
-            board.at(x0, top, thick / 2),
-            board.at(x1, top, thick / 2),
-            board.at(x1, top, -thick / 2),
-            board.at(x0, top, -thick / 2),
-          ],
-          [0, 1, 0],
+    out.dark(() => {
+      for (const [from, top, thick] of spans)
+        face(
+          out,
+          board,
+          Math.min(wallSide, from),
+          top - thick,
+          Math.max(wallSide, from),
+          top,
+          thick / 2,
           trim,
-          trim,
-          undefined,
-          false,
         );
-        out.quad(
-          [
-            board.at(x0, top - thick, -thick / 2),
-            board.at(x1, top - thick, -thick / 2),
-            board.at(x1, top - thick, thick / 2),
-            board.at(x0, top - thick, thick / 2),
-          ],
-          [0, -1, 0],
-          trim,
-          trim,
-          undefined,
-          false,
-        );
+      if (at.hang) {
+        const armTop = height / 2 + drop + arm;
+        for (const post of [-0.28 * width, 0.28 * width])
+          face(out, board, post - 0.02, height / 2, post + 0.02, armTop - arm, 0.02, trim);
       }
-    }
+    });
+    if (facing === 1)
+      out.dark(() => {
+        // The board's edges, and its arms' tops and undersides, once.
+        boardSides(out, board, width / 2, height / 2, -half, half, trim);
+        for (const [from, top, thick] of spans) {
+          const x0 = Math.min(wallSide, from),
+            x1 = Math.max(wallSide, from);
+          out.quad(
+            [
+              board.at(x0, top, thick / 2),
+              board.at(x1, top, thick / 2),
+              board.at(x1, top, -thick / 2),
+              board.at(x0, top, -thick / 2),
+            ],
+            [0, 1, 0],
+            trim,
+            trim,
+            undefined,
+            false,
+          );
+          out.quad(
+            [
+              board.at(x0, top - thick, -thick / 2),
+              board.at(x1, top - thick, -thick / 2),
+              board.at(x1, top - thick, thick / 2),
+              board.at(x0, top - thick, thick / 2),
+            ],
+            [0, -1, 0],
+            trim,
+            trim,
+            undefined,
+            false,
+          );
+        }
+      });
     content(board, half + LETTER_PROUD);
   }
 }
@@ -1067,6 +1103,12 @@ export function buildSignMesh(
   for (const placement of placements) {
     if (count >= maxSigns) break;
     const { sign, height: h } = placement;
+    out.night = signNightBytes(
+      signLight(sign, placement.mount, placement.identity),
+      placement.identity,
+      sign.hours,
+      placement.open === true,
+    );
     if (placement.mount === 'projecting') {
       const cap = projectingSign(out, placement, glyphs);
       if (cap === undefined) {
@@ -1134,17 +1176,20 @@ export function buildSignMesh(
           ? ink
           : shade(plate, kind === 'cabinet' ? 0.3 : 0.4);
     const front = style.front;
-    if (roof) roofFrame(out, frame, w, half, placement.posts ?? 0, !style.board, trim);
+    if (roof)
+      out.dark(() => roofFrame(out, frame, w, half, placement.posts ?? 0, !style.board, trim));
     if (style.board) {
       if (kind === 'pill') pillBoard(out, frame, w, half, PLATE_BACK, front, plate);
       else if (kind === 'cabinet') {
         // A lit box: a dark case, its face set inside a rim.
-        face(out, frame, -w, -half, w, half, front, trim);
-        boardSides(out, frame, w, half, PLATE_BACK, front, trim);
+        out.dark(() => {
+          face(out, frame, -w, -half, w, half, front, trim);
+          boardSides(out, frame, w, half, PLATE_BACK, front, trim);
+        });
         face(out, frame, -w + rim, -half + rim, w - rim, half - rim, front + BAND_PROUD / 2, plate);
       } else {
         face(out, frame, -w, -half, w, half, front, plate);
-        boardSides(out, frame, w, half, PLATE_BACK, front, plate);
+        out.dark(() => boardSides(out, frame, w, half, PLATE_BACK, front, plate));
       }
       if (banded)
         face(
@@ -1189,7 +1234,10 @@ export function buildSignMesh(
           { dx: SHADOW * h, dy: -SHADOW * h, depth, tint: trim },
           { dx: 0, dy: 0, depth: depth + LAYER_PROUD },
         ];
+    const lit = out.night.letters;
     for (const pass of passes) {
+      // A mounted letter's shadow on the fascia stays dark under the lit letter.
+      out.night.letters = pass.tint !== undefined ? 0 : lit;
       for (const item of composed.icons)
         if (sign.icon !== undefined)
           iconQuad(
@@ -1216,8 +1264,10 @@ export function buildSignMesh(
           pass.tint ?? block.ink,
         );
     }
+    out.night.letters = lit;
     if (!roof) blade(out, placement, glyphs, plate, ink, trim);
   }
+  out.night = { ...SIGN_DARK };
   // A mesh of small boards alone switches on theirs.
   const mesh = finishSignMesh(
     out,

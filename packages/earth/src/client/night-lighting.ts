@@ -108,6 +108,13 @@ const STREET_LIGHT_AIR_REACH = 3;
  */
 const STREET_LIGHT_MS = 250;
 const STREET_LIGHT_MOVE = 8;
+/**
+ * The city glow: measured once a second, eased over this many seconds, and full where resident
+ * surface tiles hold this many lamps each on average (a lit city's; countryside holds few).
+ */
+const CITY_GLOW_MS = 1000;
+const CITY_GLOW_EASE = 4;
+const CITY_GLOW_LAMPS = 120;
 
 /** What the night lighting needs of the renderer's lamp field (`Renderer.lampField`). */
 export type EarthLampField = Pick<
@@ -119,7 +126,8 @@ export interface EarthNightLightingOptions {
   /** Parent in absolute simulation coordinates, normally the terrain stream object. */
   root: THREE.Object3D;
   world: World;
-  surface: Pick<TerrainSurfaceRenderer, 'visitStreetLights'>;
+  surface: Pick<TerrainSurfaceRenderer, 'visitStreetLights'> &
+    Partial<Pick<TerrainSurfaceRenderer, 'streetLightCount'>>;
   /**
    * The renderer's lamp field (`Renderer.lampField`), through which street lamps and car beams
    * light every lit surface near the camera. Without it they show only their own glow, pavement
@@ -237,10 +245,41 @@ export class EarthNightLighting {
     return this.streetCount;
   }
 
+  /**
+   * How lit the ground in view is, 0-1, for the sky's city glow (`SkyVisual.setSkyGlow`): lamps a
+   * resident surface tile, lit or not, against a lit city's, measured once a second and eased over
+   * a few seconds, so it follows the camera from countryside into town without a step.
+   */
+  get cityGlow(): number {
+    return this.glow;
+  }
+  private glow = 0;
+  private glowMeasuredAt = Number.NEGATIVE_INFINITY;
+  private glowTarget: number | undefined;
+
+  private measureGlow(now: number): void {
+    const count = this.options.surface.streetLightCount?.();
+    if (count === undefined) return;
+    if (now - this.glowMeasuredAt >= CITY_GLOW_MS) {
+      const mean = count.tiles > 0 ? count.lamps / count.tiles : 0;
+      const t = Math.min(1, mean / CITY_GLOW_LAMPS);
+      this.glowTarget = t * t * (3 - 2 * t);
+      // The first measure is taken as it is; later ones are eased toward.
+      if (!Number.isFinite(this.glowMeasuredAt)) this.glow = this.glowTarget;
+      this.glowMeasuredAt = now;
+    }
+    if (this.glowTarget === undefined) return;
+    const step = 1 - Math.exp(-Math.min(1, (now - this.glowEasedAt) / 1000) / CITY_GLOW_EASE);
+    this.glowEasedAt = now;
+    this.glow += (this.glowTarget - this.glow) * (Number.isFinite(step) ? step : 1);
+  }
+  private glowEasedAt = 0;
+
   update(frame: EarthNightLightingFrame): void {
     if (this.disposed) return;
     if (!Number.isFinite(frame.factor)) throw new Error('Night factor must be finite');
     const night = Math.max(0, Math.min(1, frame.factor));
+    if (night > 0) this.measureGlow(performance.now());
     const field = this.options.lampField;
     this.front.count = this.rear.count = 0;
     // By day the street lamps stay dark, and the next dusk chooses its lamps afresh.

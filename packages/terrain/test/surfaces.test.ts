@@ -1046,6 +1046,45 @@ describe('surface styles', () => {
     pavement.dispose();
   });
 
+  it('draws lamps as points of light far past their heads, in the host material, on and off', () => {
+    const controller = createTerrainSurfaceRenderer();
+    const options = {
+      surfaceRenderer: controller,
+      renderBuildings: false,
+      renderLandcover: false,
+      renderWater: false,
+    };
+    const first = createTerrainSemanticObject(builtUp(fixture()), context(), options);
+    expect(first.getObjectByName('surface:night-glow')).toBeUndefined();
+    const material = new THREE.MeshBasicMaterial({ name: 'glow' });
+    controller.setNightGlow(material, 5000);
+    const glow = first.getObjectByName('surface:night-glow') as THREE.Mesh;
+    const lights = glow.parent?.userData.streetLights as TerrainStreetLight[];
+    expect(glow.material).toBe(material);
+    expect((glow.geometry as THREE.InstancedBufferGeometry).instanceCount).toBe(lights.length);
+    // Lamp heads stop at 900 m; their glow goes on to the host's reach.
+    expect(glow.userData.detailDistance).toBe(5000);
+    // A tile built later takes it too, and the night factor lights it with the other layers.
+    const second = createTerrainSemanticObject(builtUp(fixture()), context(), options);
+    expect(second.getObjectByName('surface:night-glow')).toBeDefined();
+    // The lamps of the tiles in the scene, and the tiles, lit or not: how lit the ground is.
+    const scene = new THREE.Scene();
+    scene.add(first, second);
+    expect(controller.streetLightCount()).toEqual({ lamps: lights.length * 2, tiles: 2 });
+    second.visible = false;
+    expect(controller.streetLightCount()).toEqual({ lamps: lights.length, tiles: 1 });
+    controller.setNightFactor(1);
+    expect(material.visible).toBe(true);
+    expect(material.opacity).toBe(1);
+    controller.setNightGlow(undefined);
+    expect(first.getObjectByName('surface:night-glow')).toBeUndefined();
+    expect(() => controller.setNightGlow(material, 0)).toThrow();
+    disposeTerrainSemanticObject(first);
+    disposeTerrainSemanticObject(second);
+    controller.dispose();
+    material.dispose();
+  });
+
   it('validates budgets and road metadata at the public boundary', () => {
     expect(() => resolveTerrainSurfaceStyle('modern', { maxFixturesPerTile: Infinity })).toThrow();
     expect(() => resolveTerrainSurfaceStyle('modern', { parkingOccupancy: -1 })).toThrow();

@@ -744,6 +744,7 @@ export const AUDIO_SIGNALS: Readonly<Record<string, string>> = {
   'listener.vehicle': 'Host-reported entity the listener rides in, when any.',
   'listener.detached':
     'Host-reported: true when the camera does not travel with listener.vehicle (a flyby).',
+  'listener.inCloud': 'How deep in cloud or fog the listener is, 0–1 (from the renderer weather).',
   'weather.precipitation.kind': 'none | rain | snow.',
   'weather.precipitation.intensity': '0–1 precipitation intensity.',
   'weather.windSpeed': 'Wind speed (m/s), |atmosphere.windVelocity|.',

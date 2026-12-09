@@ -6,6 +6,7 @@ import {
 import { createGlyphAtlasSet, type StorefrontSign } from '@bendyline/molen-worldgen/kernel';
 import { describe, expect, it } from 'vitest';
 import { normalizeBusinessName } from '../src/kernel/business-names';
+import { businessHours, OPEN_SIGN_SHARE } from '../src/kernel/businesses';
 import { createPlacesContent } from '../src/kernel/places';
 import { projectWgs84 } from '../src/kernel/projection';
 import { roadsideBoards } from '../src/kernel/roadside-boards';
@@ -321,6 +322,27 @@ describe('roadside boards', () => {
           Math.hypot(board.at[0] - (mapped?.at[0] ?? 0), board.at[1] - (mapped?.at[1] ?? 0)),
         ).toBeGreaterThanOrEqual(60);
   });
+
+  it('makes a mapped screen a screen of three slides, and a shop’s pole sign lit from inside', () => {
+    const tile = strip();
+    tile.pois = [
+      ...(tile.pois ?? []),
+      { class: 'unknown', point: [0.2, 0.52], tags: { advertising: 'screen' } },
+    ];
+    const all = boards('north_american', tile);
+    const screen = all.find((board) => board.identity.startsWith('board:mapped:'));
+    expect(screen?.light).toBe('screen');
+    expect(screen?.slides).toHaveLength(2);
+    // Its slides are other faces than its first.
+    expect(
+      new Set([screen?.faces[0], ...(screen?.slides ?? [])].map((f) => JSON.stringify(f))).size,
+    ).toBeGreaterThan(1);
+    for (const board of all) {
+      if (board.identity.startsWith('pylon:')) expect(board.light).toBe('back');
+      // Only screens carry slides.
+      if (board.light !== 'screen') expect(board.slides).toBeUndefined();
+    }
+  });
 });
 
 describe('storefront signage by region', () => {
@@ -349,6 +371,23 @@ describe('storefront signage by region', () => {
     expect(
       namer.sign({ name: 'Fat Hen', class: 'restaurant' }, business, { projecting: 0 })?.sign.blade,
     ).toBeUndefined();
+  });
+
+  it('gives a named storefront its business hours, and OPEN signs only where they read', () => {
+    // The fixture's one restaurant keeps a restaurant's hours on its name sign.
+    for (const id of ['north_american', 'kyoto'])
+      for (const front of named(id))
+        if (front.sign !== undefined) expect(front.sign.hours).toBe('restaurant');
+    // OPEN signs are English words: none where the signage's copy is in another language.
+    expect(named('kyoto').some((front) => front.open !== undefined)).toBe(false);
+    expect(businessHours('restaurant', 'bar')).toBe('nightlife');
+    expect(businessHours('restaurant', 'fast_food')).toBe('fastFood');
+    expect(businessHours('cafe', 'cafe')).toBe('cafe');
+    expect(businessHours('mall', undefined)).toBe('retail');
+    expect(businessHours('shop', 'fuel')).toBe('allHours');
+    // About a third of small shops hang one, the same each time.
+    expect(OPEN_SIGN_SHARE).toBeGreaterThan(0.2);
+    expect(named('north_american')).toEqual(named('north_american'));
   });
 
   it('refuses a profile, binding or phone it does not know', () => {

@@ -12,14 +12,53 @@ import {
   hashString,
   type ResolvedStylePack,
   ringCentroid,
+  type SignHours,
   type StorefrontRequest,
   unit01,
   type Vec2,
 } from '@bendyline/molen-worldgen/kernel';
 import type { BuildingPiece } from './building-parts';
 import type { BusinessCatalog, ResolvedBusiness } from './business-catalog';
+import type { BusinessCategory } from './business-catalog-schema';
 import type { NamedSign, SignNamer } from './sign-names';
 import type { SignageStorefront } from './signage-schema';
+
+/** Places that keep evening hours by their mapped class, whatever their catalog category. */
+const NIGHTLIFE = new Set(['bar', 'pub', 'nightclub', 'biergarten', 'casino']);
+
+/**
+ * When a business is open (`SignHours`), by its mapped class and catalog category: a judgment of
+ * typical hours, as no opening hours are mapped here.
+ */
+export function businessHours(category: BusinessCategory, poiClass: string | undefined): SignHours {
+  if (poiClass !== undefined && NIGHTLIFE.has(poiClass)) return 'nightlife';
+  if (poiClass === 'fast_food') return 'fastFood';
+  if (poiClass === 'fuel') return 'allHours';
+  switch (category) {
+    case 'restaurant':
+      return 'restaurant';
+    case 'cafe':
+      return 'cafe';
+    case 'grocery':
+      return 'grocery';
+    case 'pharmacy':
+      return 'pharmacy';
+    default:
+      return 'retail';
+  }
+}
+
+/** Small shops that may hang an OPEN sign in the window, and the share that do. */
+const OPEN_CATEGORIES: ReadonlySet<BusinessCategory> = new Set([
+  'restaurant',
+  'cafe',
+  'grocery',
+  'pharmacy',
+  'shop',
+]);
+export const OPEN_SIGN_SHARE = 0.35;
+/** What an OPEN sign says, by the signage's copy language; a language not listed has none. */
+const OPEN_TEXT: Readonly<Record<string, string>> = { en: 'OPEN' };
 
 interface Occupant {
   poi: TerrainPoiFeature;
@@ -225,8 +264,11 @@ export function applyBusinessAppearance(
    * Without it, storefronts sign as before.
    */
   signage?: SignageStorefront,
+  /** The signage's copy language (`en` the default), for OPEN signs. */
+  language?: string,
 ): void {
   if (!occupants.length) return;
+  const openText = signage !== undefined ? OPEN_TEXT[language ?? 'en'] : undefined;
   request.interiorLabels = [
     ...new Set(
       [...occupants]
@@ -340,6 +382,12 @@ export function applyBusinessAppearance(
     .map((o): StorefrontRequest => {
       const p = frontagePoint(o.poi, piece, tile, size);
       const sign = named.get(o);
+      const hours = businessHours(o.business.category, o.poi.class);
+      const open =
+        sign !== undefined &&
+        openText !== undefined &&
+        OPEN_CATEGORIES.has(o.business.category) &&
+        unit01(hashString(`open:${identity(o.poi)}`) >>> 0, 0) < OPEN_SIGN_SHARE;
       return {
         identity: identity(o.poi),
         at: [p[0] * size, p[1] * size],
@@ -349,7 +397,8 @@ export function applyBusinessAppearance(
         // A chain's accent is its descriptor's.
         accent: sign?.accent ?? o.business.accent,
         width: standalone ? (o.business.width ?? 18) : (o.business.sharedWidth ?? 9),
-        ...(sign !== undefined ? { sign: sign.sign } : {}),
+        ...(sign !== undefined ? { sign: { ...sign.sign, hours } } : {}),
+        ...(open ? { open: { text: openText as string, hours } } : {}),
       };
     });
   if (signage !== undefined && named.size > 0) {

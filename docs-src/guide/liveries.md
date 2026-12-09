@@ -184,7 +184,10 @@ locate one.
 Custom three.js hosts call `applyLivery(modelInstance, data)` from `@bendyline/molen-client`.
 Read its `warnings`, then call the returned `dispose()` before selecting another recipe or
 disposing the model. It restores original materials and geometry and frees only its own
-resources. `createVehicleVisual` and `createAircraftVisual` accept the component as a third
+resources. It works on the calling thread: cutting an airliner's zones and projecting its
+markings take 10 to 35 ms on a laptop, so a host that paints many models, such as aircraft parked
+around an airport, paints them one at a time rather than all in one frame.
+`createVehicleVisual` and `createAircraftVisual` accept the component as a third
 argument and expose `setLivery(data)` to manage this lifetime for you.
 An explicit livery takes precedence over the legacy `vehicle.color`; put custom colors in its
 paint recipe. Earth handles that conversion for its `color` and `setColor` APIs and restores

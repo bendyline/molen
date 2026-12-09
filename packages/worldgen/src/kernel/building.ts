@@ -65,6 +65,7 @@ import type {
   RGB,
   Vec2,
 } from './types';
+import { NIGHT_ROWS } from './types';
 import { buildFoundationSkirt, buildWalls, groundFit, type WallUv } from './walls';
 
 export interface BoxPlacement {
@@ -343,6 +344,19 @@ function boxPlacement(
 }
 
 export function generateBuilding(
+  input: BuildingGenerateInput,
+  out: MeshBufferBuilder,
+): BuildingResult {
+  // Every vertex of the building carries who lives behind its windows (`BuildingRequest.night`).
+  out.setNightRow(NIGHT_ROWS.indexOf(input.request.night?.row ?? 'home'));
+  try {
+    return generateBuildingGeometry(input, out);
+  } finally {
+    out.setNightRow(0);
+  }
+}
+
+function generateBuildingGeometry(
   input: BuildingGenerateInput,
   out: MeshBufferBuilder,
 ): BuildingResult {

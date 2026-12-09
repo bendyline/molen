@@ -4,6 +4,8 @@
 // The whole set is about a quarter of a second of work, so it is built a slice at a time within
 // a per-frame budget (`CloudNoise.build`), never in one frame.
 
+import { convectionField } from '@bendyline/molen-schema';
+
 function hash(x: number, y: number, z: number, seed: number): number {
   let h = Math.imul(x ^ seed, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 2147483647);
   h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -248,21 +250,58 @@ function* weatherMap(out: Uint8Array): Generator<void> {
   }
   // Equalize each channel, so that a fraction c of the map lies above 1 - c: `clouds.coverage`
   // is then the share of the sky the layer covers, whatever shape each field has.
-  for (let channel = 0; channel < 4; channel++) {
-    const counts = new Float64Array(256);
-    for (let i = channel; i < out.length; i += 4) {
-      const v = out[i] as number;
-      counts[v] = (counts[v] as number) + 1;
-    }
-    const level = new Uint8Array(256);
-    let below = 0;
-    for (let v = 0; v < 256; v++) {
-      const count = counts[v] as number;
-      level[v] = Math.round(((below + count / 2) / (n * n)) * 255);
-      below += count;
-    }
-    for (let i = channel; i < out.length; i += 4) out[i] = level[out[i] as number] as number;
+  for (let channel = 0; channel < 4; channel++) equalize(out, channel, n * n);
+}
+
+/** Equalize one channel of an RGBA8 map in place (see weatherMap). */
+function equalize(out: Uint8Array, channel: number, texels: number): void {
+  const counts = new Float64Array(256);
+  for (let i = channel; i < out.length; i += 4) {
+    const v = out[i] as number;
+    counts[v] = (counts[v] as number) + 1;
   }
+  const level = new Uint8Array(256);
+  let below = 0;
+  for (let v = 0; v < 256; v++) {
+    const count = counts[v] as number;
+    level[v] = Math.round(((below + count / 2) / texels) * 255);
+    below += count;
+  }
+  for (let i = channel; i < out.length; i += 4) out[i] = level[out[i] as number] as number;
+}
+
+/** Texels per side of the middle and high layers' pattern. */
+export const CLOUD_SHEET_SIZE = 256;
+
+/**
+ * The pattern of the middle and high layers, RGBA, each channel equalized like the weather map:
+ * R wind-combed fibres (cirrus), G small rounded cells (altocumulus, cirrocumulus), B rolls lying
+ * across the wind that line the cells up, A a soft veil (altostratus, cirrostratus).
+ */
+function* sheetPattern(out: Uint8Array, fibres: Uint8Array): Generator<void> {
+  const n = CLOUD_SHEET_SIZE;
+  const cellField = cells(64, 131, true);
+  const cellBreak = octaves(8, 3, 137, true);
+  const rolls = [lattice(16, 2, 1, 139), lattice(32, 4, 1, 149)] as const;
+  const veil = octaves(3, 4, 151, true);
+  for (let y = 0; y < n; y++) {
+    const v = (y + 0.5) / n;
+    for (let x = 0; x < n; x++) {
+      const u = (x + 0.5) / n;
+      const i = (y * n + x) * 4;
+      out[i] = fibres[y * n + x] as number;
+      // Puffs: inverted Worley, broken up so cells come and go in patches.
+      out[i + 1] = Math.round(
+        remap(worley(cellField, u, v, 0) * 0.75 + fbm(cellBreak, u, v, 0) * 0.25, 0.1, 1) * 255,
+      );
+      out[i + 2] = Math.round(
+        (value(rolls[0], u * 16, v * 2, 0) * 0.65 + value(rolls[1], u * 32, v * 4, 0) * 0.35) * 255,
+      );
+      out[i + 3] = Math.round(fbm(veil, u, v, 0) * 255);
+    }
+    if (y % 16 === 15) yield;
+  }
+  for (let channel = 0; channel < 4; channel++) equalize(out, channel, n * n);
 }
 
 /** Wispy, wind-combed cirrus, one channel: fBm stretched eight to one along +X. */
@@ -288,19 +327,61 @@ function* cirrusNoise(out: Uint8Array): Generator<void> {
   }
 }
 
-type NoiseName = 'weather' | 'shape' | 'detail' | 'cirrus';
+/**
+ * The convective cell field (`convectionField` in the schema package) for `cells` cells across
+ * the tile, at the weather map's resolution, RGBA floats: R the signed distance into the
+ * footprints (cell widths), G how tall the column grows, B left for the stratiform field, A the
+ * cell's stage. Bilinear filtering of a distance is a distance.
+ */
+function* cellMap(cells: number, out: Float32Array): Generator<void> {
+  const n = CLOUD_WEATHER_SIZE;
+  for (let y = 0; y < n; y++) {
+    const v = ((y + 0.5) / n) * cells;
+    for (let x = 0; x < n; x++) {
+      const sample = convectionField(cells, ((x + 0.5) / n) * cells, v);
+      const i = (y * n + x) * 4;
+      out[i] = sample.distance;
+      out[i + 1] = sample.top;
+      out[i + 3] = sample.maturity;
+    }
+    if (y % 16 === 15) yield;
+  }
+}
+
+type NoiseName = 'weather' | 'shape' | 'detail' | 'cirrus' | 'sheets' | `cells:${number}`;
 
 /** The page's cloud noise, filled in as `build` is given time. */
 export class CloudNoise {
+  /** The v1 weather map: R cumulus cells, G column height, B stratocumulus, A storm cells. */
   readonly weather: Uint8Array = new Uint8Array(CLOUD_WEATHER_SIZE ** 2 * 4);
   readonly shape: Uint8Array = new Uint8Array(CLOUD_SHAPE_SIZE ** 3);
   readonly detail: Uint8Array = new Uint8Array(CLOUD_DETAIL_SIZE ** 3);
   readonly cirrus: Uint8Array = new Uint8Array(CIRRUS_SIZE ** 2);
+  /** The middle and high layers' pattern (see sheetPattern); built after `cirrus`. */
+  readonly sheets: Uint8Array = new Uint8Array(CLOUD_SHEET_SIZE ** 2 * 4);
+  private readonly cellMaps = new Map<number, Float32Array>();
   private readonly ready = new Set<NoiseName>();
   private readonly jobs = new Map<NoiseName, Generator<void>>();
 
   has(name: NoiseName): boolean {
     return this.ready.has(name);
+  }
+
+  /** The convective cell map for `count` cells per tile (see cellMap), once `cells:<count>` is built. */
+  cells(count: number): Float32Array | undefined {
+    return this.ready.has(`cells:${count}`) ? this.cellMaps.get(count) : undefined;
+  }
+
+  private job(name: NoiseName): Generator<void> {
+    if (name === 'weather') return weatherMap(this.weather);
+    if (name === 'shape') return shapeNoise(this.shape);
+    if (name === 'detail') return detailNoise(this.detail);
+    if (name === 'cirrus') return cirrusNoise(this.cirrus);
+    if (name === 'sheets') return sheetPattern(this.sheets, this.cirrus);
+    const count = Number(name.slice('cells:'.length));
+    const out = new Float32Array(CLOUD_WEATHER_SIZE ** 2 * 4);
+    this.cellMaps.set(count, out);
+    return cellMap(count, out);
   }
 
   /**
@@ -313,14 +394,7 @@ export class CloudNoise {
       if (this.ready.has(name)) continue;
       let job = this.jobs.get(name);
       if (!job) {
-        job =
-          name === 'weather'
-            ? weatherMap(this.weather)
-            : name === 'shape'
-              ? shapeNoise(this.shape)
-              : name === 'detail'
-                ? detailNoise(this.detail)
-                : cirrusNoise(this.cirrus);
+        job = this.job(name);
         this.jobs.set(name, job);
       }
       while (true) {

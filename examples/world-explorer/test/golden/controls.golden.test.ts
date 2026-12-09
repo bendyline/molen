@@ -122,7 +122,7 @@ it('offers a scrollable mobile control panel with keyboard dismissal and restore
       await loading;
       await route.abort();
     });
-    await page.goto(`${url}/?synthetic=1&worldgen=0&audio=0&backend=webgl`);
+    await page.goto(`${url}/?synthetic=1&worldgen=0&audio=0&weather=fair&backend=webgl`);
     const toggle = page.locator('#hud-toggle');
     await expect.poll(() => toggle.isVisible()).toBe(true);
     expect(await page.locator('#hud').isVisible()).toBe(false);
@@ -150,7 +150,9 @@ it('takes clicks on the world while the pointer is already locked', async () => 
   const lockedBy = (): Promise<string | undefined> =>
     page.evaluate(() => document.pointerLockElement?.id);
   try {
-    await page.goto(`${url}/?synthetic=1&worldgen=0&audio=0&backend=webgl&navigation=walk`);
+    await page.goto(
+      `${url}/?synthetic=1&worldgen=0&audio=0&weather=fair&backend=webgl&navigation=walk`,
+    );
     await expect
       .poll(
         async () => {

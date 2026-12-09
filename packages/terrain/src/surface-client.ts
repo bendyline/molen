@@ -46,6 +46,7 @@ import { incomingArm, surfaceJunctionControls } from './surface-controls';
 import {
   appendTerrainSignGlow,
   appendTerrainStreetLights,
+  createTerrainLampGlow,
   type TerrainStreetLight,
   updateTerrainStreetLights,
 } from './surface-lights';
@@ -2478,6 +2479,12 @@ export interface TerrainSurfaceRenderer {
   /** Fade streetlamp emission and pavement pools, 0 (day) to 1 (night). */
   setNightFactor(factor: number): void;
   /**
+   * Draw each tile's lamps as points of light (`surface:night-glow`) with `material`
+   * (`createNightGlowMaterialAsync` of molen-client, the host's) out to `reach` meters, past the
+   * lamp heads and pools; undefined removes them. Resident tiles and every later one.
+   */
+  setNightGlow(material: THREE.Material | undefined, reach?: number): void;
+  /**
    * Visit lamps on attached, visible tiles; positions are local to each source object. `wanted`,
    * when given, is asked once for each tile's lamps and may refuse them all: a city view holds
    * thousands of lamps, nearly all of them on tiles too far away to matter to the caller.
@@ -2486,6 +2493,11 @@ export interface TerrainSurfaceRenderer {
     visit: (light: TerrainStreetLight, source: THREE.Object3D) => void,
     wanted?: (lights: readonly TerrainStreetLight[], source: THREE.Object3D) => boolean,
   ): void;
+  /**
+   * Lamps on attached, visible tiles, and how many such tiles there are, lit or not: how much
+   * of the ground in view is lit streets (a city's sky glow).
+   */
+  streetLightCount(): { lamps: number; tiles: number };
   /**
    * Hide each tile's small street detail (signs, fixtures, signal lenses, lane markings, parked
    * cars) when the tile lies farther from `position` (the scene camera's world position) than
@@ -2516,6 +2528,8 @@ const FIXTURE_DISTANCE = 900;
  * pixels even on a mast panel, and a city tile's double-faced plates run to ~170k triangles.
  */
 const STREET_NAME_DISTANCE = 250;
+/** Lamps as points of light (`setNightGlow`), by default: well past their heads and pools. */
+export const NIGHT_GLOW_DISTANCE = 6000;
 const MARKING_DISTANCE = 1500;
 const PARKED_CAR_DISTANCE = 1500;
 /** Rails in 3D and catenary wires: centimeters across, so they hand over to the track shading
@@ -2543,13 +2557,15 @@ export function markTerrainSurfaceDetail(group: THREE.Object3D): void {
           ? PARKED_CAR_DISTANCE
           : child.name === 'surface:street-names' || child.name === 'surface:night-street-names'
             ? STREET_NAME_DISTANCE
-            : /^surface:(road-signs|sign-backs|street-fixtures|signal-|night-)/.test(child.name)
-              ? FIXTURE_DISTANCE
-              : child.name === TERRAIN_RAIL_MESHES.rails
-                ? RAIL_DISTANCE
-                : child.name === TERRAIN_RAIL_MESHES.wires
-                  ? WIRE_DISTANCE
-                  : undefined;
+            : child.name === 'surface:night-glow'
+              ? ((child.userData.detailDistance as number | undefined) ?? NIGHT_GLOW_DISTANCE)
+              : /^surface:(road-signs|sign-backs|street-fixtures|signal-|night-)/.test(child.name)
+                ? FIXTURE_DISTANCE
+                : child.name === TERRAIN_RAIL_MESHES.rails
+                  ? RAIL_DISTANCE
+                  : child.name === TERRAIN_RAIL_MESHES.wires
+                    ? WIRE_DISTANCE
+                    : undefined;
     if (distance !== undefined) child.userData.detailDistance = distance;
     // Cars stand in rail yards on tiles a level coarser than the finest too (see surface-rail.ts).
     if (child.name === 'surface:parked-cars') child.userData.detailCoarserLevels = 1;
@@ -2695,8 +2711,33 @@ export function createTerrainSurfaceRenderer(
     }
   };
   let pavement: THREE.Material | undefined;
+  let glowMaterial: THREE.Material | undefined;
+  let glowReach = NIGHT_GLOW_DISTANCE;
   const plain = new WeakMap<THREE.Mesh, THREE.Material | THREE.Material[]>();
+  /** A tile's lamps as glows: added, re-dressed or taken away as the renderer's glow is. */
+  const lampGlow = (object: THREE.Object3D): void => {
+    const source = object.userData.streetLights !== undefined ? object : object.children[0];
+    if (source === undefined) return;
+    const lights = source.userData.streetLights as TerrainStreetLight[] | undefined;
+    const existing = source.children.find((child) => child.name === 'surface:night-glow') as
+      | THREE.Mesh
+      | undefined;
+    if (glowMaterial === undefined || lights === undefined || lights.length === 0) {
+      if (existing === undefined) return;
+      source.remove(existing);
+      existing.geometry.dispose();
+      return;
+    }
+    const glow = existing ?? createTerrainLampGlow(lights, glowMaterial);
+    glow.material = glowMaterial;
+    glow.userData.detailDistance = glowReach;
+    if (existing === undefined) {
+      source.add(glow);
+      geometryRevision++;
+    }
+  };
   const dress = (object: THREE.Object3D): void => {
+    lampGlow(object);
     updateTerrainStreetLights(object, nightFactor);
     object.traverse((child) => {
       const mesh = child as THREE.Mesh;
@@ -2814,6 +2855,21 @@ export function createTerrainSurfaceRenderer(
       pavement = material;
       for (const root of tiles.keys()) dress(root);
     },
+    setNightGlow(material, reach) {
+      glowMaterial = material;
+      if (reach !== undefined) {
+        if (!(reach > 0)) throw new Error('Night glow reach must be positive');
+        glowReach = reach;
+      }
+      for (const root of tiles.keys()) {
+        const object = root.children[0];
+        if (object === undefined) continue;
+        lampGlow(object);
+        updateTerrainStreetLights(object, nightFactor);
+      }
+      // Detail is chosen again for the new reach.
+      geometryRevision++;
+    },
     setNightFactor(factor) {
       if (!Number.isFinite(factor)) throw new Error('Night factor must be finite');
       const next = Math.max(0, Math.min(1, factor));
@@ -2839,6 +2895,21 @@ export function createTerrainSurfaceRenderer(
         if (wanted !== undefined && !wanted(lights, source)) continue;
         for (const light of lights) visit(light, source);
       }
+    },
+    streetLightCount() {
+      let lamps = 0;
+      let count = 0;
+      for (const root of tiles.keys()) {
+        const source = root.children[0];
+        if (!source || !root.parent) continue;
+        let visible = true;
+        for (let parent: THREE.Object3D | null = source; parent && visible; parent = parent.parent)
+          visible = parent.visible;
+        if (!visible) continue;
+        count++;
+        lamps += (source.userData.streetLights as TerrainStreetLight[] | undefined)?.length ?? 0;
+      }
+      return { lamps, tiles: count };
     },
     updateDetail(position) {
       // A tile published since its detail was chosen: chosen again now, where it stands.

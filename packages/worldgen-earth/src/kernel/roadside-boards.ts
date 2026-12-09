@@ -141,7 +141,14 @@ interface Candidate {
   store?: { sign: StorefrontSign; rows: StorefrontSign[] };
   /** Mapped (OSM `advertising=*`): stands first, and seeded boards keep clear of it. */
   mapped?: boolean;
+  /** Mapped as a screen (`advertising=screen`). */
+  screen?: boolean;
 }
+
+/** The share of roadside bulletins (pole boards) that are screens. */
+const DIGITAL_BULLETINS = 0.2;
+/** A screen shows this many faces in turn. */
+const SCREEN_SLIDES = 3;
 
 /** What the planner needs to know about the tile and the region. */
 export interface RoadsideBoardsInput {
@@ -290,6 +297,7 @@ export function roadsideBoards(input: RoadsideBoardsInput): BoardRequest[] {
         frame: '#4a4f55',
       },
       mapped: true,
+      ...(poi.tags?.advertising === 'screen' ? { screen: true } : {}),
     });
   }
   // Billboards and poster boards at world-anchored stations along each road.
@@ -502,8 +510,26 @@ export function roadsideBoards(input: RoadsideBoardsInput): BoardRequest[] {
           ...(board.mount === 'pylon' && candidate.store.rows.length > 0
             ? { rows: candidate.store.rows.map(storeFace) }
             : {}),
+          // A shop's pole sign or pylon is a cabinet lit from inside.
+          light: 'back',
         };
       }
+      // A mapped screen, and a share of roadside bulletins, show their faces in turn.
+      const screen =
+        candidate.screen === true ||
+        (candidate.mapped !== true &&
+          board.mount === 'pole' &&
+          unit01(candidate.seed, 7) < DIGITAL_BULLETINS);
+      if (screen)
+        return {
+          identity,
+          at,
+          yaw,
+          ...board,
+          faces: [faces(candidate, 0), faces(candidate, 1)],
+          light: 'screen',
+          slides: Array.from({ length: SCREEN_SLIDES - 1 }, (_, i) => faces(candidate, 2 + i)),
+        };
       return {
         identity,
         at,
@@ -573,7 +599,7 @@ function boardContent(
   glyphs: GlyphAtlasSet,
   content: SignageContent,
   unit: number,
-): (candidate: Candidate, side: 0 | 1) => BoardFace {
+): (candidate: Candidate, side: number) => BoardFace {
   const size = geom.size;
   const language = content.language ?? 'en';
   const phone = content.phone !== undefined ? signage.doc.phones?.[content.phone] : undefined;

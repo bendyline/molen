@@ -62,9 +62,18 @@ export {
   nearPlacementReach,
 } from './client/near-placements';
 export {
+  createNightWindowMaterial,
+  createNightWindowMaterialAsync,
   type ModelNightLight,
+  NIGHT_CELL_ATTRIBUTE,
+  NIGHT_PANE_ATTRIBUTE,
+  NIGHT_TINT_ATTRIBUTE,
+  type NightWindowGeometryOptions,
   NightWindowLighting,
   type NightWindowRange,
+  nightCellKey,
+  nightPaneSeed,
+  nightWindowHash,
 } from './client/night-windows';
 export { createPlantGeometry, createPlantModel, type PlantModel } from './client/plant-geometry';
 export {

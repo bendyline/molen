@@ -454,6 +454,113 @@ it('paints zones over a slot with exact plane splits and restores the authored g
   expect(mesh.material).toBe(material);
 });
 
+/** Each material's triangle area in a non-indexed geometry, by the material's color. */
+function areaByColor(mesh: THREE.Mesh): Map<string, number> {
+  const p = mesh.geometry.getAttribute('position'),
+    materials = mesh.material as THREE.MeshStandardMaterial[];
+  const a = new THREE.Vector3(),
+    b = new THREE.Vector3(),
+    c = new THREE.Vector3();
+  const areas = new Map<string, number>();
+  for (const group of mesh.geometry.groups) {
+    const color = materials[group.materialIndex ?? 0]?.color.getHexString() ?? '';
+    for (let i = group.start; i < group.start + group.count; i += 3) {
+      a.fromBufferAttribute(p, i);
+      b.fromBufferAttribute(p, i + 1);
+      c.fromBufferAttribute(p, i + 2);
+      const area = b.sub(a).cross(c.sub(a)).length() / 2;
+      areas.set(color, (areas.get(color) ?? 0) + area);
+    }
+  }
+  return areas;
+}
+
+it('splits a triangle by the zone planes that cross it, whichever others leave it whole', () => {
+  // A unit square in nine cells: x >= 0.3 is dark gray, and x <= 0.7 with y >= 0.45 is lighter
+  // gray over it. Some cells no plane crosses, some one plane, some several.
+  const paint = new THREE.MeshStandardMaterial({ color: '#909090' });
+  paint.name = 'paint';
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 3, 3).translate(0.5, 0.5, 0), paint);
+  const root = new THREE.Group().add(mesh);
+  const visual = applyLivery(root, {
+    ...data,
+    selected: 'zones',
+    variants: [
+      {
+        id: 'zones',
+        label: 'Zones',
+        paints: {
+          body: {
+            color: '#eeeeee',
+            zones: [
+              { color: '#111111', planes: [{ normal: [1, 0, 0], offset: 0.3 }] },
+              {
+                color: '#222222',
+                planes: [
+                  { normal: [-1, 0, 0], offset: -0.7 },
+                  { normal: [0, 1, 0], offset: 0.45 },
+                ],
+              },
+            ],
+          },
+        },
+        provenance: { kind: 'original', note: 'Test', references: [] },
+      },
+    ],
+  });
+  expect(visual.warnings).toEqual([]);
+  const areas = areaByColor(mesh);
+  // Positions are stored at 32 bits.
+  expect(areas.get('eeeeee')).toBeCloseTo(0.3 * 0.45, 6);
+  expect(areas.get('111111')).toBeCloseTo(0.7 - 0.4 * 0.55, 6);
+  expect(areas.get('222222')).toBeCloseTo(0.7 * 0.55, 6);
+  visual.dispose();
+});
+
+it('projects a marking from just the triangles its box reaches, cutting those across its edge', () => {
+  // Two finely divided panels facing +x: one partly under the projector, one 30 m aft of it.
+  const paint = new THREE.MeshStandardMaterial({ color: '#909090' });
+  paint.name = 'paint';
+  const panel = (): THREE.BufferGeometry =>
+    new THREE.PlaneGeometry(4, 2, 40, 20).rotateY(Math.PI / 2).toNonIndexed();
+  const near = new THREE.Mesh(panel(), paint),
+    far = new THREE.Mesh(panel().translate(0, 0, -30), paint);
+  const root = new THREE.Group().add(near, far);
+  // The slot spans z -32..2 (34 m) and y -1..1, so the projector is 3.4 m square around
+  // z 0.98: its edge crosses the near panel at z -0.72.
+  const visual = applyLivery(root, {
+    ...data,
+    anchors: {
+      side: {
+        slot: 'body',
+        position: [0.5, 0.5, 0.97],
+        size: [0.1, 0.1, 0.1],
+        rotation: [0, Math.PI / 2, 0],
+      },
+    },
+  });
+  expect(visual.warnings).toEqual([]);
+  expect(far.children).toHaveLength(0);
+  const decal = near.children[0] as THREE.Mesh;
+  const p = decal.geometry.getAttribute('position');
+  const a = new THREE.Vector3(),
+    b = new THREE.Vector3(),
+    c = new THREE.Vector3();
+  let area = 0,
+    lowest = Infinity;
+  for (let i = 0; i < p.count; i += 3) {
+    a.fromBufferAttribute(p, i);
+    b.fromBufferAttribute(p, i + 1);
+    c.fromBufferAttribute(p, i + 2);
+    lowest = Math.min(lowest, a.z, b.z, c.z);
+    area += b.sub(a).cross(c.sub(a)).length() / 2;
+  }
+  // The panel's whole height from the projector's edge to the panel's own: 2.72 m by 2 m.
+  expect(lowest).toBeCloseTo(-0.72, 4);
+  expect(area).toBeCloseTo(2.72 * 2, 4);
+  visual.dispose();
+});
+
 it('shares one marking atlas among instances, flips shared art and frees it with the last user', () => {
   const shared: LiveryData = {
     ...data,

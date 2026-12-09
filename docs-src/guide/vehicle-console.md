@@ -208,7 +208,8 @@ To keep clear of a phone's notch and home indicator, set `--molen-console-inset-
 ## Without touch
 
 With `display: 'keys'` the console is for a keyboard instead: nothing shows until
-[progressive keys](navigation.md#progressive-keys) move something, then only what they move, where
+[progressive keys](navigation.md#progressive-keys) (Caps Lock, or Shift in an aircraft) move
+something, then only what they move, where
 the touch console would put it. An aircraft shows its stick for W A S D and its rudder pedals for
 Q/E; a car its wheel for A/D and its pedals for W/S (a cycle or boat with no pedals shows the
 handlebars or helm for both); on foot the two-circle stick, its knob where the keys hold the walk.

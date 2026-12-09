@@ -76,8 +76,9 @@ function rig(profile: NavigationProfileName, pads: InputGamepad[] = []) {
 }
 
 describe('progressive keys', () => {
-  it('moves the stick gradually while held and leaves it where the key lets go', () => {
+  it('moves the stick gradually under Shift and leaves it where the key lets go', () => {
     const { source, down, up, frame } = rig('pilot');
+    down('ShiftLeft');
     down('KeyD');
     expect(frame(0.5).move.right).toBeCloseTo(0.5 * PROGRESSIVE_KEY_RATE, 6);
     const held = frame(0.25);
@@ -103,6 +104,7 @@ describe('progressive keys', () => {
 
   it('works pitch on W/S and the pedals on Q/E in an aircraft', () => {
     const { down, up, frame } = rig('pilot');
+    down('ShiftRight');
     down('KeyS');
     down('KeyE');
     const input = frame(0.5);
@@ -113,8 +115,82 @@ describe('progressive keys', () => {
     expect(frame(1).pilot?.yaw).toBeCloseTo(0.4, 6);
   });
 
+  it('keeps plain keys at the stop and decides each press when it goes down', () => {
+    const { down, up, frame, capsLock } = rig('pilot');
+    down('KeyD');
+    const plain = frame(1 / 60);
+    expect(plain.move.right).toBe(1);
+    expect(plain.progressive).toBeUndefined();
+    up('KeyD');
+    expect(frame(1 / 60).move.right).toBe(0);
+    // Shift let go before the key: the press stays progressive and the stick stays put.
+    down('ShiftLeft');
+    down('KeyD');
+    frame(0.25);
+    up('ShiftLeft');
+    expect(frame(0.25).move.right).toBeCloseTo(0.4, 6);
+    up('KeyD');
+    expect(frame(1).move.right).toBeCloseTo(0.4, 6);
+    // A plain press pushes to the stop and lets go to centre: the latched bank is gone too.
+    down('KeyA');
+    expect(frame(1 / 60).move.right).toBe(-1);
+    up('KeyA');
+    const centred = frame(1 / 60);
+    expect(centred.move.right).toBe(0);
+    expect(centred.progressive).toBeUndefined();
+    // Shift pressed after the key changes nothing until the next press.
+    down('KeyW');
+    down('ShiftLeft');
+    expect(frame(0.5).move.forward).toBe(1);
+    up('KeyW');
+    up('ShiftLeft');
+    expect(frame(1 / 60).move.forward).toBe(0);
+    // Caps Lock on makes every press progressive.
+    capsLock(true);
+    down('KeyW');
+    expect(frame(0.5).move.forward).toBeCloseTo(0.4, 6);
+    up('KeyW');
+    expect(frame(1).move.forward).toBeCloseTo(0.4, 6);
+  });
+
+  it('leaves Shift to run and to the handbrake on foot and in a vehicle', () => {
+    const { source, down, up, frame, capsLock } = rig('walk');
+    down('ShiftLeft');
+    down('KeyW');
+    const running = frame(0.5);
+    expect(running.move.forward).toBe(1);
+    expect(running.sprint).toBe(true);
+    expect(running.progressive).toBeUndefined();
+    up('KeyW');
+    up('ShiftLeft');
+    expect(frame(1 / 60).move.forward).toBe(0);
+    source.setProfile('drive');
+    down('ShiftLeft');
+    down('KeyD');
+    const sliding = frame(0.5);
+    expect(sliding.move.right).toBe(1);
+    expect(sliding.sprint).toBe(true);
+    up('KeyD');
+    up('ShiftLeft');
+    // Caps Lock is the way to progressive there.
+    capsLock(true);
+    down('KeyD');
+    expect(frame(0.5).move.right).toBeCloseTo(0.4, 6);
+    up('KeyD');
+    capsLock(false);
+    // Bind Shift to nothing on foot and it makes presses progressive there too.
+    source.setProfile('walk');
+    const walk = source.map.getProfile('walk');
+    const { ShiftLeft: _run, ...bindings } = walk.bindings;
+    source.map.defineProfile('walk', { ...walk, bindings });
+    down('ShiftLeft');
+    down('KeyW');
+    expect(frame(0.5).move.forward).toBeCloseTo(0.4, 6);
+  });
+
   it('eases a tapped axis back to centre, whichever of its keys is tapped', () => {
     const { down, up, frame } = rig('pilot');
+    down('ShiftLeft');
     down('KeyD');
     frame(1);
     up('KeyD');
@@ -137,7 +213,8 @@ describe('progressive keys', () => {
   });
 
   it('counts a tap that comes and goes between two frames', () => {
-    const { down, up, frame } = rig('drive');
+    const { down, up, frame, capsLock } = rig('drive');
+    capsLock(true);
     down('KeyW');
     frame(1);
     up('KeyW');
@@ -149,6 +226,7 @@ describe('progressive keys', () => {
 
   it('does not take a long press for a tap, nor a tap during the other key for centre', () => {
     const { down, up, frame } = rig('pilot');
+    down('ShiftLeft');
     down('KeyD');
     frame(0.5);
     up('KeyD');
@@ -163,28 +241,6 @@ describe('progressive keys', () => {
     expect(frame(1).move.right).toBeCloseTo(0.4 - 0.25 * PROGRESSIVE_KEY_RATE, 6);
   });
 
-  it('pushes to the stop and springs back with Shift held or Caps Lock on', () => {
-    const { down, up, frame, capsLock } = rig('pilot');
-    down('KeyD');
-    frame(0.5);
-    up('KeyD');
-    down('ShiftLeft');
-    down('KeyA');
-    expect(frame(1 / 60).move.right).toBe(-1);
-    up('KeyA');
-    // Let go, it is back at centre: the latched bank is gone too.
-    expect(frame(1 / 60).move.right).toBe(0);
-    up('ShiftLeft');
-    capsLock(true);
-    down('KeyW');
-    expect(frame(1 / 60).move.forward).toBe(1);
-    up('KeyW');
-    expect(frame(1 / 60).move.forward).toBe(0);
-    capsLock(false);
-    down('KeyW');
-    expect(frame(0.5).move.forward).toBeCloseTo(0.4, 6);
-  });
-
   it('lets a gamepad or a touch control take an axis over from the keys', () => {
     const pad: InputGamepad = {
       id: 'Xbox controller',
@@ -195,6 +251,7 @@ describe('progressive keys', () => {
       buttons: [],
     };
     const { source, down, up, frame } = rig('pilot', [pad]);
+    down('ShiftLeft');
     down('KeyD');
     frame(0.5);
     up('KeyD');
@@ -217,7 +274,8 @@ describe('progressive keys', () => {
   });
 
   it('centres everything on focus loss and profile changes, and keeps the cameras direct', () => {
-    const { surface, source, down, up, frame } = rig('walk');
+    const { surface, source, down, up, frame, capsLock } = rig('walk');
+    capsLock(true);
     down('KeyW');
     frame(0.5);
     up('KeyW');
@@ -248,6 +306,7 @@ describe('progressive keys', () => {
 
   it('lets go of the stick when the autopilot takes it or the aircraft is recovered', () => {
     const { source, down, up, frame } = rig('pilot');
+    down('ShiftLeft');
     down('KeyD');
     down('KeyW');
     frame(0.5);
@@ -276,11 +335,13 @@ describe('progressive keys', () => {
   it('turns off and on, centring what the keys held', () => {
     const { source, down, up, frame } = rig('pilot');
     expect(source.progressiveKeys).toBe(true);
+    down('ShiftLeft');
     down('KeyD');
     frame(0.5);
     up('KeyD');
     source.setProgressiveKeys(false);
     expect(frame(0.1).move.right).toBe(0);
+    // Off, Shift changes nothing.
     down('KeyD');
     expect(frame(1 / 60).move.right).toBe(1);
     up('KeyD');
@@ -298,20 +359,26 @@ describe('progressive keys', () => {
     off.dispose();
   });
 
-  it('applies its tuning', () => {
+  it('applies its tuning, with plain presses as keys always were', () => {
     const keys = new ProgressiveKeys({ rate: 2, recenterRate: 4, tapMs: 50 });
     keys.configure({ right: { negative: 'left', positive: 'right' } });
-    const step = (dt: number) => keys.step(dt, { direct: false, device: () => 0 }).right;
-    keys.key({ code: 'KeyD', action: 'right', down: true, time: 0 });
+    const step = (dt: number) => keys.step(dt, { device: () => 0 }).right;
+    keys.key({ code: 'KeyD', action: 'right', down: true, time: 0 }, true);
     expect(step(0.25)).toBeCloseTo(0.5, 6);
     // 60 ms is past this tap length: a short hold, which stays.
     keys.key({ code: 'KeyD', action: 'right', down: false, time: 60 });
     expect(step(0.1)).toBeCloseTo(0.5, 6);
-    keys.key({ code: 'KeyA', action: 'left', down: true, time: 100 });
+    keys.key({ code: 'KeyA', action: 'left', down: true, time: 100 }, true);
     keys.key({ code: 'KeyA', action: 'left', down: false, time: 120 });
     expect(step(0.1)).toBeCloseTo(0.1, 6);
     expect(step(0.1)).toBe(0);
     expect(keys.active).toBe(false);
+    // A press is plain unless said otherwise.
+    keys.key({ code: 'KeyD', action: 'right', down: true, time: 200 });
+    expect(step(0.1)).toBe(1);
+    expect(keys.active).toBe(false);
+    keys.key({ code: 'KeyD', action: 'right', down: false, time: 210 });
+    expect(step(0.1)).toBe(0);
   });
 });
 

@@ -6,10 +6,17 @@ import {
   weatherProfile,
 } from '@bendyline/molen-client';
 import { Weather, type World } from '@bendyline/molen-kernel/world';
-import type { SnowCoverData } from '@bendyline/molen-schema';
+import {
+  type CloudSheetData,
+  cumulusBaseAltitude,
+  type HighCloudType,
+  type MiddleCloudType,
+  type SnowCoverData,
+} from '@bendyline/molen-schema';
 import { snowCoverChoice } from './snow-level.js';
 
 const profiles = [
+  'typical',
   'fair',
   'sunny',
   'partly-cloudy',
@@ -22,14 +29,50 @@ const profiles = [
 type ExplorerProfile = (typeof profiles)[number];
 
 /**
- * The explorer opens on a fair day: sunny conditions with scattered fair-weather cumulus, so a
- * street-level sky is not a bare gradient. Scattered cloud dims the sun only a little.
+ * The explorer opens on a fair day: sunny conditions with scattered fair-weather cumulus (two
+ * eighths of the sky, about as deep as they are wide, based at the sunny air's condensation
+ * level), so a street-level sky is not a bare gradient. Scattered cloud dims the sun only a little.
  */
-function explorerProfile(profile: ExplorerProfile): WeatherData {
+function explorerProfile(
+  profile: ExplorerProfile,
+  typical?: () => WeatherData | undefined,
+): WeatherData {
+  if (profile === 'typical') return typical?.() ?? explorerProfile('fair');
   if (profile !== 'fair') return weatherProfile(profile);
   const sunny = weatherProfile('sunny');
-  // Larger cells than the default deck: separate cumulus rather than streaks at the horizon.
-  return { ...sunny, clouds: { ...sunny.clouds, coverage: 0.3, density: 0.45, scale: 24000 } };
+  return {
+    ...sunny,
+    wind: { ...sunny.wind, convection: 0.6 },
+    clouds: {
+      type: 'cumulus',
+      coverage: 0.25,
+      density: 0.5,
+      baseAltitude: Math.round(cumulusBaseAltitude(sunny) / 50) * 50,
+      thickness: 450,
+      scale: 24000,
+    },
+  };
+}
+
+/** The high layer from the controls: its kind and cover, keeping the rest of the sky's. */
+function highLayer(
+  high: CloudSheetData<HighCloudType> | undefined,
+  type: HighCloudType,
+  coverage: number,
+): CloudSheetData<HighCloudType> | undefined {
+  if (coverage <= 0) return undefined;
+  return high?.type === type ? { ...high, coverage } : { type, coverage };
+}
+
+/** The middle layer from the controls; 'none' (or no cover) removes it. */
+function middleLayer(
+  middle: CloudSheetData<MiddleCloudType> | undefined,
+  type: string,
+  coverage: number,
+): CloudSheetData<MiddleCloudType> | undefined {
+  if (type === 'none' || coverage <= 0) return undefined;
+  const kind = type as MiddleCloudType;
+  return middle?.type === kind ? { ...middle, coverage } : { type: kind, coverage };
 }
 
 /** The UI authors the same weather component consumed by flight physics and rendering. */
@@ -40,6 +83,11 @@ export function createWeatherControls(
   options: {
     /** The region's own snow line in meters, used until `?snow=` or the control says otherwise. */
     snowLevel?: number;
+    /**
+     * The place's typical sky now (`earthTypicalWeather` from the Earth package), for the 'typical' profile, the default;
+     * undefined until the sky has a date. Asked again each minute of sky time.
+     */
+    typical?: () => WeatherData | undefined;
   } = {},
 ): {
   update(seconds: number): void;
@@ -56,6 +104,8 @@ export function createWeatherControls(
     document.getElementById(`weather-${id}`) as HTMLInputElement;
   const kind = document.getElementById('weather-precipitation') as HTMLSelectElement;
   const type = document.getElementById('weather-type') as HTMLSelectElement;
+  const middleType = document.getElementById('weather-middle-type') as HTMLSelectElement;
+  const highType = document.getElementById('weather-high-type') as HTMLSelectElement;
   let data: WeatherData = {};
   let first = true;
   const publish = (next: WeatherData): void => {
@@ -92,7 +142,10 @@ export function createWeatherControls(
     input('density').value = String(Math.round(w.clouds.density * 100));
     input('base').value = String(w.clouds.baseAltitude);
     input('thickness').value = String(w.clouds.thickness);
-    input('cirrus').value = String(Math.round(w.clouds.cirrus * 100));
+    input('cirrus').value = String(Math.round((w.clouds.high?.coverage ?? 0) * 100));
+    highType.value = w.clouds.high?.type ?? 'cirrus';
+    middleType.value = w.clouds.middle?.type ?? 'none';
+    input('middle-coverage').value = String(Math.round((w.clouds.middle?.coverage ?? 0) * 100));
     type.value = w.clouds.type;
     input('intensity').value = String(Math.round(w.precipitation.intensity * 100));
     input('visibility').value = String(w.visibility / 1000);
@@ -110,13 +163,14 @@ export function createWeatherControls(
     status.textContent = `${Math.round(w.clouds.coverage * 100)}% cloud · ${w.precipitation.kind === 'none' ? 'dry' : w.precipitation.kind} · ${(w.atmosphere.temperatureK - 273.15).toFixed(0)} °C · ${(w.atmosphere.pressurePa / 100).toFixed(0)} hPa · ${w.visibility / 1000} km visibility${lying}`;
     status.dataset.weather = JSON.stringify(w);
   };
-  const initial = params.get('weather') ?? 'fair';
-  profile.value = profiles.includes(initial as ExplorerProfile) ? initial : 'fair';
-  apply(withSnow(explorerProfile(profile.value as ExplorerProfile)));
+  const initial = params.get('weather') ?? 'typical';
+  profile.value = profiles.includes(initial as ExplorerProfile) ? initial : 'typical';
+  apply(withSnow(explorerProfile(profile.value as ExplorerProfile, options.typical)));
   root.disabled = false;
   profile.addEventListener('change', () => {
     if (profile.value === 'custom') return;
-    apply(withSnow(explorerProfile(profile.value as ExplorerProfile)));
+    typicalMinute = undefined;
+    apply(withSnow(explorerProfile(profile.value as ExplorerProfile, options.typical)));
     const url = new URL(location.href);
     url.searchParams.set('weather', profile.value);
     history.replaceState(null, '', url);
@@ -140,8 +194,17 @@ export function createWeatherControls(
         density: Number(input('density').value) / 100,
         baseAltitude: Number(input('base').value),
         thickness: Number(input('thickness').value),
-        cirrus: Number(input('cirrus').value) / 100,
         type: type.value as CloudType,
+        high: highLayer(
+          w.clouds.high,
+          highType.value as HighCloudType,
+          Number(input('cirrus').value) / 100,
+        ),
+        middle: middleLayer(
+          w.clouds.middle,
+          middleType.value,
+          Number(input('middle-coverage').value) / 100,
+        ),
       },
       precipitation: {
         kind: kind.value as 'none' | 'rain' | 'snow',
@@ -161,8 +224,18 @@ export function createWeatherControls(
   };
   root.querySelector('details')?.addEventListener('change', customize);
   let weatherSeconds = 0;
+  /** The sky minute the typical sky was last asked for. */
+  let typicalMinute: number | undefined;
   return {
     update(seconds) {
+      if (profile.value === 'typical' && options.typical) {
+        const minute = Math.floor((renderer.sky?.frame.earth?.utcMs ?? 0) / 60_000);
+        if (minute !== typicalMinute) {
+          typicalMinute = minute;
+          const next = options.typical();
+          if (next) apply(withSnow(next));
+        }
+      }
       weatherSeconds = params.has('freeze') ? 0 : seconds;
       renderer.setWeatherTimeOverride(weatherSeconds);
       status.dataset.effects = JSON.stringify(renderer.weather?.stats);

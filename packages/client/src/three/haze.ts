@@ -52,12 +52,18 @@ export interface HazeUniforms {
   molenHaze: { value: THREE.Vector4 };
   /** The sun's horizontal bearing as a unit (x, z) in world axes, in .x and .z, and warmth in .w. */
   molenHazeSun: { value: THREE.Vector4 };
+  /**
+   * Fog with a top (ogTop of the weather): the top's height and the camera's, in the same frame
+   * (absolute world Y), and 1 when on. Only the part of a view below the top is fogged.
+   */
+  molenFogTop: { value: THREE.Vector4 };
 }
 
 export function createHazeUniforms(): HazeUniforms {
   return {
     molenHaze: { value: new THREE.Vector4(0, 0, 0, 0) },
     molenHazeSun: { value: new THREE.Vector4(0, 0, 0, 0) },
+    molenFogTop: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
 }
 
@@ -107,6 +113,21 @@ export function writeHaze(
     bearing.set(sun.x / flat, 0, sun.z / flat, settings.warmth * Math.max(0, Math.min(1, clear)));
 }
 
+/**
+ * One frame's fog top (see HazeUniforms.molenFogTop): 	op and cameraHeight in absolute
+ * world Y; undefined turns it off, and fog applies at every height as before.
+ */
+export function writeFogTop(
+  uniforms: HazeUniforms,
+  top: number | undefined,
+  cameraHeight: number,
+): void {
+  const value = uniforms.molenFogTop.value;
+  if (top === undefined || !Number.isFinite(top) || !Number.isFinite(cameraHeight))
+    value.set(0, 0, 0, 0);
+  else value.set(top, cameraHeight, 1, 0);
+}
+
 const PARS_VERTEX = `
 #ifdef USE_FOG
 varying vec3 vMolenHazeView;
@@ -122,10 +143,24 @@ const PARS_FRAGMENT = `
 varying vec3 vMolenHazeView;
 uniform vec4 molenHaze;
 uniform vec4 molenHazeSun;
+uniform vec4 molenFogTop;
 #endif`;
 
 /** In place of three's final fog mix; `fogFactor` and `fogColor` are three's. */
 const MIX = `vec3 molenFogColor = fogColor;
+#ifndef FOG_EXP2
+	if ( molenFogTop.z > 0.0 ) {
+		// Fog with a top: only the stretch of the view below it is fogged, so valleys fill
+		// and ridges above it stand clear, and from above the fog is seen into, not through.
+		vec3 molenSpan = ( vec4( vMolenHazeView, 0.0 ) * viewMatrix ).xyz;
+		float molenFrom = molenFogTop.y;
+		float molenTo = molenFogTop.y + molenSpan.y;
+		float molenLow = min( molenFrom, molenTo );
+		float molenHigh = max( molenFrom, molenTo );
+		float molenBelow = molenHigh - molenLow < 1e-3 ? step( molenLow, molenFogTop.x ) : clamp( ( molenFogTop.x - molenLow ) / ( molenHigh - molenLow ), 0.0, 1.0 );
+		fogFactor = smoothstep( fogNear, fogFar, length( molenSpan ) * molenBelow );
+	}
+#endif
 	if ( molenHaze.w > 0.0 ) {
 		// The view-space offset turned into world axes (the view matrix's rotation is orthonormal).
 		vec3 molenRay = ( vec4( vMolenHazeView, 0.0 ) * viewMatrix ).xyz;
@@ -140,6 +175,11 @@ const MIX = `vec3 molenFogColor = fogColor;
 		molenFogColor = clamp( molenFogColor * vec3( 1.0 + 0.10 * molenWarm, 1.0 + 0.02 * molenWarm, 1.0 - 0.14 * molenWarm ), 0.0, 1.0 );
 		fogFactor = max( fogFactor, molenHazed );
 	}
+#ifdef MOLEN_FOG_DIMS
+	// Light added over the scene (additive glows): fog takes it away, and adds no fog of its own
+	// over what is already fogged behind it.
+	molenFogColor = vec3( 0.0 );
+#endif
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, molenFogColor, fogFactor );`;
 
 const THREE_MIX = 'gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );';

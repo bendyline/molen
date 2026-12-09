@@ -115,8 +115,10 @@ describe('weather profiles in the explorer', () => {
               },
             )
             .toEqual({
-              // The volumetric layer, plus cirrus in partly-cloudy and storm profiles.
-              cloudLayers: profile === 'partly-cloudy' || profile === 'storm' ? 2 : 1,
+              // The volumetric layer, plus cirrus in partly-cloudy and storm profiles. In fog
+              // (450 m visibility) the layer 1.4 km overhead cannot show, and is not drawn.
+              cloudLayers:
+                profile === 'partly-cloudy' || profile === 'storm' ? 2 : profile === 'fog' ? 0 : 1,
               precipitation,
               hasParticles: precipitation !== 'none',
             });

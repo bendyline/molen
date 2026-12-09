@@ -38,6 +38,26 @@ export interface EarthPerformanceTier {
    * cost more than the lower levels have to spare.
    */
   lens: boolean;
+  /**
+   * The forms night light takes (`earthNightBudget`): points of light at every tier, reaching
+   * farther from Balanced up and farthest at High and Ultra. Lights step down to a cheaper form;
+   * they never go out.
+   */
+  nightLights: EarthNightLights;
+}
+
+/** The steps of `EarthPerformanceTier.nightLights`, cheapest first. */
+export type EarthNightLights = 'glow' | 'spill' | 'full';
+
+/** What a `nightLights` step draws. */
+export interface EarthNightBudget {
+  /** How far lamps are drawn as points of light, meters (`setNightGlow`). */
+  glowReach: number;
+}
+
+/** The night light a `nightLights` step draws. */
+export function earthNightBudget(step: EarthNightLights): EarthNightBudget {
+  return { glowReach: step === 'full' ? 12_000 : step === 'spill' ? 6_000 : 3_000 };
 }
 const MIB = 1024 * 1024;
 const SPECS = [
@@ -308,6 +328,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
     clouds: index >= 5 ? 'ultra' : index === 4 ? 'high' : index >= 2 ? 'medium' : 'low',
     reflections: index >= 3 ? 'surroundings' : 'sky',
     lens: index >= 4,
+    nightLights: index >= 4 ? 'full' : index >= 2 ? 'spill' : 'glow',
   };
 }
 

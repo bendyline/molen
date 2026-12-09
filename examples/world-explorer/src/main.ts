@@ -2,8 +2,10 @@ import {
   type AssetProvider,
   applyEnvironment,
   createIndexedDbMaterialStore,
+  createNightGlowMaterialAsync,
   createViewer,
   type MolenClient,
+  type NightUniforms,
   observePageActivity,
 } from '@bendyline/molen-client';
 import { bindAircraftCockpitPointer } from '@bendyline/molen-client/aircraft';
@@ -46,6 +48,7 @@ import {
   EARTH_SHADOW_CASTER_HEIGHT,
   EARTH_WATER_COLOR,
   EARTH_WATER_CONDITIONS,
+  EarthAirportLights,
   EarthAirportPopulation,
   EarthAmbient,
   type EarthAudio,
@@ -68,6 +71,7 @@ import {
   earthDetailPackage,
   earthInitialQualityLevel,
   earthMemoryBudget,
+  earthNightBudget,
   earthNightFactor,
   earthPerformanceTier,
   earthPixelRatio,
@@ -77,6 +81,7 @@ import {
   earthStreamDistance,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTypicalWeather,
   earthWaterMeshOptions,
   earthWorldgenCacheBytes,
   mountEarthView,
@@ -130,6 +135,7 @@ import {
 import {
   type BuildingMaterialDecorator,
   createBuildingWeatheringAsync,
+  createNightWindowMaterialAsync,
   createScatterMaterialAsync,
   createSignAtlasTexture,
   createSignMaterialAsync,
@@ -590,6 +596,9 @@ async function loadWorldgen(options: {
   modelMaterial?: THREE.Material;
   /** Draws storefront signs that show mapped names; without it signs stay generic. */
   signMaterial?: THREE.Material;
+  /** Lit windows at night, over the renderer's night uniforms. */
+  nightWindowMaterial?: THREE.Material;
+  night?: NightUniforms;
   buildingDecorator?: BuildingMaterialDecorator;
 }): Promise<ExplorerWorldgen> {
   const params = new URLSearchParams(location.search);
@@ -664,6 +673,8 @@ async function loadWorldgen(options: {
     ...(options.modelMaterial ? { modelMaterial: options.modelMaterial } : {}),
     // Storefronts show mapped names; `?signs=generic` shows every sign's descriptor instead.
     ...(options.signMaterial ? { signMaterial: options.signMaterial } : {}),
+    ...(options.nightWindowMaterial ? { nightWindowMaterial: options.nightWindowMaterial } : {}),
+    ...(options.night ? { night: options.night } : {}),
     ...(params.get('signs') === 'generic' ? { signNames: 'generic' as const } : {}),
     ...(options.buildingDecorator ? { buildingDecorator: options.buildingDecorator } : {}),
     propLod: params.get('propLod') !== '0',
@@ -1070,6 +1081,15 @@ async function main(): Promise<void> {
     ? await createTerrainPavementMaterialAsync({}, viewer.renderer.backend)
     : undefined;
   surfaceRenderer.setMaterial(pavementMaterial);
+  // Lamps far off as points of light, as far as the quality's night budget reaches.
+  const nightGlowMaterial = await createNightGlowMaterialAsync(
+    viewer.renderer.backend,
+    viewer.renderer.night,
+  );
+  surfaceRenderer.setNightGlow(
+    nightGlowMaterial,
+    earthNightBudget(earthPerformanceTier(performanceLevel).nightLights).glowReach,
+  );
   // Trees, shrubs and props: leaf speckle and crown occlusion (also off with `?ground=flat`).
   const scatterMaterial = groundMaterial
     ? await createScatterMaterialAsync(viewer.renderer.backend)
@@ -1090,9 +1110,15 @@ async function main(): Promise<void> {
           viewer.renderer.backend,
           createSignAtlasTexture(await signAtlas()),
           signGlyphs.distanceRange,
+          viewer.renderer.night,
         )
       : undefined;
   const signMaterial = wantNames ? letteringMaterial : undefined;
+  // Lit windows: one material over the renderer's night uniforms, so the hour sets how many.
+  const nightWindowMaterial = await createNightWindowMaterialAsync(
+    viewer.renderer.backend,
+    viewer.renderer.night,
+  );
   performanceStatus.dataset.backend = viewer.renderer.backend;
   performanceStatus.dataset.fallbackReason = viewer.renderer.fallbackReason ?? '';
   const semanticDemo = loaded.synthetic;
@@ -1170,6 +1196,8 @@ async function main(): Promise<void> {
         ...(farGroundMaterial ? { farGroundMaterial } : {}),
         ...(scatterMaterial ? { modelMaterial: scatterMaterial } : {}),
         ...(signMaterial ? { signMaterial } : {}),
+        nightWindowMaterial,
+        night: viewer.renderer.night,
         ...(buildingDecorator ? { buildingDecorator } : {}),
         lodPolicy,
         surfaceRenderer,
@@ -1784,6 +1812,11 @@ async function main(): Promise<void> {
       },
       // Uniform-driven like shadow parking: switching rebuilds no shader.
       () => viewer.renderer.setCloudQuality(earthPerformanceTier(level).clouds),
+      () =>
+        surfaceRenderer.setNightGlow(
+          nightGlowMaterial,
+          earthNightBudget(earthPerformanceTier(level).nightLights).glowReach,
+        ),
     ];
     levelSteps.length = 0;
     if (staged) levelSteps.push(...steps);
@@ -2058,13 +2091,23 @@ async function main(): Promise<void> {
     boatAttemptAt = 0;
     boatSearchStarted = 0;
   };
-  const regionSnowLevel = selectedRegion(params)?.snowLevel;
-  const weatherControls = createWeatherControls(
-    viewer.renderer,
-    params,
-    vehicles.world,
-    regionSnowLevel === undefined ? {} : { snowLevel: regionSnowLevel },
-  );
+  const weatherRegion = selectedRegion(params);
+  const regionSnowLevel = weatherRegion?.snowLevel;
+  const weatherControls = createWeatherControls(viewer.renderer, params, vehicles.world, {
+    ...(regionSnowLevel === undefined ? {} : { snowLevel: regionSnowLevel }),
+    // The region's typical sky for the sky's date and hour (no live weather): its anchor
+    // airport's place, the sky's UTC time, and `?skySeed=` to try another run of days.
+    typical: () => {
+      const utcMs = viewer.renderer.sky?.frame.earth?.utcMs;
+      if (utcMs === undefined || !weatherRegion) return undefined;
+      return earthTypicalWeather({
+        latitude: weatherRegion.latitude,
+        longitude: weatherRegion.longitude,
+        utcMs,
+        seed: Number(params.get('skySeed') ?? 1) || 1,
+      });
+    },
+  });
   aircraft = new WorldAircraft(
     vehicles.world,
     stream.object,
@@ -2128,6 +2171,20 @@ async function main(): Promise<void> {
         ? content.types.component<{ spec: AircraftSpec }>(type, 'aircraft').spec
         : undefined,
   });
+  // Lit runways at night: edge, threshold, end, centreline and approach lights as points.
+  const airportLights = content.airports
+    ? new EarthAirportLights({
+        airports: content.airports,
+        material: nightGlowMaterial,
+        project: (longitude, latitude) => {
+          const [x, z] = wgs84ToWebMercator(longitude, latitude);
+          return [x * metersPerUnit, z * metersPerUnit];
+        },
+        unproject: (x, z) => webMercatorToWgs84(x / metersPerUnit, z / metersPerUnit),
+        sampleHeight,
+      })
+    : undefined;
+  if (airportLights) stream.object.add(airportLights.object);
   const airportPopulation =
     content.airports && params.get('airportTraffic') !== '0'
       ? new EarthAirportPopulation(content.airports, content.types, {
@@ -3521,6 +3578,11 @@ async function main(): Promise<void> {
       sunY === undefined
         ? 0
         : earthNightFactor((Math.asin(Math.max(-1, Math.min(1, sunY))) * 180) / Math.PI);
+    // Screens change slides on the world's clock; frozen captures hold them still.
+    viewer.renderer.setNight({
+      factor: night,
+      seconds: params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt,
+    });
     worldgen?.setNightFactor(night);
     surfaceRenderer.setNightFactor(night);
     // Read by the next frame's aircraft and traffic, posed before this point.
@@ -3532,6 +3594,9 @@ async function main(): Promise<void> {
       factor: night,
       drivenVehicleId: vehicles.mountedId,
     });
+    // A lit city's glow on its own horizon, haze and cloud bases.
+    viewer.renderer.sky?.setSkyGlow(nightLighting.cityGlow);
+    airportLights?.update(camera.pos, night);
     if (appliedShadowQuality !== shadowQuality) {
       viewer.renderer.setShadowQuality(shadowQuality);
       appliedShadowQuality = shadowQuality;
@@ -3657,7 +3722,9 @@ async function main(): Promise<void> {
       ...(viewer.renderer.weather ? { weather: viewer.renderer.weather.data } : {}),
     });
     gpuTimer?.begin();
-    weatherControls.update(now / 1000);
+    // Simulation time, the clock the flight model's air is sampled at: the lift a pilot feels is
+    // under the cloud drawn above them.
+    weatherControls.update(vehicles.world.tick * vehicles.world.dt);
     if (requestedRide !== undefined && navigation === 'walk' && walker.ready) {
       const kind = requestedRide;
       requestedRide = undefined;

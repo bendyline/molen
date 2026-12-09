@@ -7,6 +7,7 @@ import {
   EARTH_SKY_PALETTE,
   EARTH_TONE_MAPPING,
   earthHazeColor,
+  earthHazeHorizon,
 } from '@bendyline/molen-earth/client';
 import { Color, Fog } from 'three';
 import { localSkyDate, localSkyTime } from './sky-time.js';
@@ -70,9 +71,6 @@ export function createSkyControls(
 
   // Haze takes the sky dome's own horizon color through dusk and night, so distant ground always
   // dissolves into the sky behind it.
-  const dayHorizon = new Color(EARTH_SKY_PALETTE.dayHorizon);
-  const nightHorizon = new Color(EARTH_SKY_PALETTE.nightHorizon);
-  const twilight = new Color(EARTH_SKY_PALETTE.twilight);
   const horizon = new Color();
   return {
     update(observer) {
@@ -109,14 +107,11 @@ export function createSkyControls(
       if (status.dataset.utcMs !== stamp) status.dataset.utcMs = stamp;
       // Carry the explorer's existing distance fade through dusk and night; no weather simulation.
       const fog = renderer.scene.fog;
-      if (fog instanceof Fog) {
-        horizon.copy(nightHorizon).lerp(dayHorizon, frame.daylight);
-        horizon.lerp(twilight, Math.sin(Math.PI * frame.daylight) * 0.35);
+      if (fog instanceof Fog && renderer.sky) {
         // The dome is drawn at EARTH_SKY_DOME.brightness, horizon included. At the palette's
         // full brightness, hazed ground stood in front of a darker sky as a pale band, with
         // distant mountains as white cut-outs.
-        horizon.multiplyScalar(EARTH_SKY_DOME.brightness);
-        earthHazeColor(renderer.backend, horizon, fog.color);
+        earthHazeColor(renderer.backend, earthHazeHorizon(renderer.sky, horizon), fog.color);
       }
       const { sun, moon } = frame.earth;
       const altitude = (value: number): string =>

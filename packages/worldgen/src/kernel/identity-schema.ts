@@ -50,6 +50,18 @@ export const boardGraphicSchema: z.ZodType<BoardGraphic> = z
         message: `a board graphic carries at most ${BOARD_GRAPHIC_MAX_POINTS} points`,
       });
   });
+const signHours = z.enum([
+  'dark',
+  'retail',
+  'restaurant',
+  'nightlife',
+  'cafe',
+  'grocery',
+  'pharmacy',
+  'fastFood',
+  'allHours',
+  'office',
+]);
 const storefrontSignSchema: z.ZodType<StorefrontSign> = z.strictObject({
   text: z.string().min(1).max(64).describe('The name as shown; it may break over two lines.'),
   plate: z.string().regex(COLOR_RE),
@@ -99,6 +111,11 @@ const storefrontSignSchema: z.ZodType<StorefrontSign> = z.strictObject({
     })
     .optional()
     .describe('A projecting sign at the end of the bay: an icon, or text (default the name).'),
+  light: z
+    .enum(['none', 'wash', 'face', 'letters', 'neon'])
+    .optional()
+    .describe('How it lights at night; default by its style and mount.'),
+  hours: signHours.optional().describe('When its business is open; default whenever it is dark.'),
 });
 const signLine = z.strictObject({
   text: z.string().min(1).max(48),
@@ -166,6 +183,17 @@ export const boardRequestSchema: z.ZodType<BoardRequest> = z.strictObject({
   frame: z.string().regex(COLOR_RE).describe("The structure's color."),
   faces: z.union([z.tuple([boardFaceSchema]), z.tuple([boardFaceSchema, boardFaceSchema])]),
   rows: z.array(boardFaceSchema).max(8).optional().describe("A pylon's tenant panels."),
+  light: z
+    .enum(['none', 'front', 'back', 'screen'])
+    .optional()
+    .describe(
+      'How the board is lit at night: by lamps on it (front), from inside (back), or a screen; default by mount.',
+    ),
+  slides: z
+    .array(boardFaceSchema)
+    .max(2)
+    .optional()
+    .describe("A screen's further faces, shown in turn with its first on both sides."),
 }) as z.ZodType<BoardRequest>;
 export const storefrontSchema: z.ZodType<StorefrontRequest> = z.strictObject({
   identity: z.string().min(1),
@@ -186,6 +214,14 @@ export const storefrontSchema: z.ZodType<StorefrontRequest> = z.strictObject({
     .describe(
       'A name set from the batch glyph atlas in place of the sign model text; without an atlas holding every character the sign model shows.',
     ),
+  open: z
+    .strictObject({
+      text: z.string().min(1).max(12),
+      hours: signHours,
+      ink: z.string().regex(COLOR_RE).optional(),
+    })
+    .optional()
+    .describe('A neon sign in the window beside the door, lit while the business is open.'),
 });
 export const modelPlacementSchema: z.ZodType<ModelPlacementRequest> = z.strictObject({
   identity: z.string().min(1),

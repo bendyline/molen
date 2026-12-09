@@ -85,6 +85,17 @@ let current: Ledger | undefined;
 let subscribe: Subscribe | undefined;
 let unsubscribe: Subscribe | undefined;
 
+/** Whether `object[name] = value` can succeed: not an accessor without a setter. */
+function assignable(object: object, name: string): boolean {
+  for (let owner: object | null = object; owner !== null; owner = Object.getPrototypeOf(owner)) {
+    const descriptor = Object.getOwnPropertyDescriptor(owner, name);
+    if (descriptor === undefined) continue;
+    if ('value' in descriptor) return owner !== object || descriptor.writable === true;
+    return descriptor.set !== undefined;
+  }
+  return true;
+}
+
 /**
  * Have `renderer` (a three.js `WebGLRenderer` or `WebGPURenderer`) take back, when it is
  * disposed, the `dispose` listeners it left on objects that outlive it. Call it on every three
@@ -97,6 +108,9 @@ export function installRendererListenerRelease(renderer: object): void {
   ledgers.set(renderer, ledger);
   const methods = renderer as Record<string, unknown>;
   for (const name of WORK) {
+    // WebGPURenderer's `compile` is a getter for `compileAsync` (wrapped here already): assigning
+    // over it threw, and WebGPU failed to start.
+    if (!assignable(renderer, name)) continue;
     const method = methods[name];
     if (typeof method === 'function') methods[name] = atWork(method as Method, ledger);
   }

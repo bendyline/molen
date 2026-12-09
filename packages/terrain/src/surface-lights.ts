@@ -1,4 +1,5 @@
 /** Batched streetlamp emitters and terrain-draped light pools, shared by both backends. */
+import { createNightGlow, NIGHT_GLOW_STRIDE } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 
@@ -89,6 +90,8 @@ export function appendTerrainStreetLights(
     side: THREE.DoubleSide,
     opacity: 0,
   });
+  // Added light: the renderer's haze dims it rather than adding its fog color (molen-client haze).
+  poolMaterial.defines = { MOLEN_FOG_DIMS: '' };
   const pools = new THREE.Mesh(geometry, poolMaterial);
   pools.name = 'surface:night-pools';
   pools.userData.terrainOwnedGeometry = true;
@@ -99,6 +102,36 @@ export function appendTerrainStreetLights(
     mesh.material.visible = false;
     group.add(mesh);
   }
+}
+
+/**
+ * A lamp's glare as a point of light (`createNightGlow` of molen-client): a warm core about a
+ * meter across, never drawn under 1.6 pixels, so a lit street far off is a string of lights.
+ */
+const GLOW_RADIUS = 0.5;
+const GLOW_PIXELS = 1.6;
+const GLOW_GAIN = 2.2;
+
+/**
+ * A tile's lamps as glows (`surface:night-glow`), drawn with `material`, the surface renderer's
+ * (`createNightGlowMaterialAsync`), which the tile borrows. Built where the tile is shown, on the
+ * main thread, from `userData.streetLights` alike for direct and worker-built tiles.
+ */
+export function createTerrainLampGlow(
+  lights: readonly TerrainStreetLight[],
+  material: THREE.Material,
+): THREE.Mesh {
+  const tint = new THREE.Color(LIGHT_COLOR).multiplyScalar(GLOW_GAIN);
+  const data = new Float32Array(lights.length * NIGHT_GLOW_STRIDE);
+  lights.forEach((light, i) => {
+    data.set(
+      [light.x, light.y, light.z, GLOW_RADIUS, tint.r, tint.g, tint.b, GLOW_PIXELS],
+      i * NIGHT_GLOW_STRIDE,
+    );
+  });
+  const glow = createNightGlow(data, material, lights.length, 'surface:night-glow');
+  glow.userData.terrainOwnedGeometry = true;
+  return glow;
 }
 
 /**

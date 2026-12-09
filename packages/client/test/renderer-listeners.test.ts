@@ -156,6 +156,24 @@ describe('renderer listener release', () => {
     expect(FakeClassRenderer.prototype.render).toBe(render);
   });
 
+  it('leaves a getter-only method alone, as WebGPURenderer’s compile (compileAsync) is', () => {
+    class GetterRenderer {
+      readonly material = new MeshBasicMaterial();
+      async compileAsync(target: Target): Promise<void> {
+        target.addEventListener('dispose', () => {});
+      }
+      get compile(): (target: Target) => Promise<void> {
+        return this.compileAsync;
+      }
+      dispose(): void {}
+    }
+    const renderer = new GetterRenderer();
+    expect(() => installRendererListenerRelease(renderer)).not.toThrow();
+    // The alias reaches the wrapped compileAsync.
+    expect(renderer.compile).toBe(renderer.compileAsync);
+    expect(Object.hasOwn(renderer, 'compileAsync')).toBe(true);
+  });
+
   it('is at work again after a method throws', () => {
     const renderer = fakeWebGlRenderer();
     const material = new MeshBasicMaterial();

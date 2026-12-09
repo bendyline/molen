@@ -10,13 +10,25 @@
 // camera-centred shells, each marching its own range, so an aircraft a few metres away is only
 // hidden by the cloud actually in front of it.
 
-import type { CloudType, ResolvedWeather, Vec3 } from '@bendyline/molen-schema';
+import {
+  type CloudType,
+  CONVECTION_MODULATION,
+  CONVECTION_WAVES,
+  convectionCells,
+  convectionThreshold,
+  convectionThresholdSlope,
+  convectionTopMin,
+  type ResolvedWeather,
+  type Vec3,
+} from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import type { SkyFrame } from '../sky/visual';
+import { CLOUD_OPTICAL_DEPTH_PER_METER } from './light';
 import {
   CIRRUS_SIZE,
   CLOUD_DETAIL_SIZE,
   CLOUD_SHAPE_SIZE,
+  CLOUD_SHEET_SIZE,
   CLOUD_WEATHER_SIZE,
   type CloudNoise,
 } from './noise';
@@ -30,15 +42,29 @@ export type CloudQuality = 'low' | 'medium' | 'high' | 'ultra';
 interface QualitySettings {
   steps: number;
   lightSteps: number;
+  /** The v2 volume's iterations: it skips clear air by distance, so it needs fewer. */
+  volumeSteps: number;
+  /**
+   * The v2 volume's light toward the sun: 0 from the depth already read, 1 one probe toward the
+   * sun, 2 and up that many marched steps.
+   */
+  volumeLight: number;
   detail: boolean;
   shadows: boolean;
 }
 
 const QUALITY: Record<CloudQuality, QualitySettings> = {
-  low: { steps: 10, lightSteps: 2, detail: false, shadows: false },
-  medium: { steps: 20, lightSteps: 3, detail: false, shadows: false },
-  high: { steps: 28, lightSteps: 4, detail: true, shadows: true },
-  ultra: { steps: 44, lightSteps: 5, detail: true, shadows: true },
+  low: { steps: 10, lightSteps: 2, volumeSteps: 6, volumeLight: 0, detail: false, shadows: false },
+  medium: {
+    steps: 20,
+    lightSteps: 3,
+    volumeSteps: 14,
+    volumeLight: 1,
+    detail: false,
+    shadows: false,
+  },
+  high: { steps: 28, lightSteps: 4, volumeSteps: 22, volumeLight: 3, detail: true, shadows: true },
+  ultra: { steps: 44, lightSteps: 5, volumeSteps: 32, volumeLight: 4, detail: true, shadows: true },
 };
 
 /** Upper bounds of the shader loops; QUALITY, deepened for thick layers, may not exceed them. */
@@ -114,6 +140,20 @@ const TYPES: Record<CloudType, TypeShape> = {
     detailErosion: 0.1,
     shapeTile: 4500,
   },
+  // v1 (WebGPU until it is ported) draws nimbostratus as a deep, even stratus.
+  nimbostratus: {
+    mix: [0.5, 0, 0.5, 0],
+    frequency: 0.5,
+    topMin: 0.9,
+    baseRise: 0.15,
+    topSoft: 0.6,
+    anvil: 0,
+    relief: 0.2,
+    taper: 0.03,
+    shapeErosion: 0.25,
+    detailErosion: 0.08,
+    shapeTile: 6000,
+  },
   cumulonimbus: {
     mix: [0, 0, 0, 1],
     frequency: 1,
@@ -129,6 +169,98 @@ const TYPES: Record<CloudType, TypeShape> = {
   },
 };
 
+/**
+ * The v2 volume per type (WebGL): an undisplaced body over the footprints, a dome whose shoulder
+ * radius is `aspect` times the column's height, cut flat at the base, then displaced by the shape
+ * noise. See CLOUDS-V2.md, "Density".
+ */
+interface VolumeShape {
+  /** Footprints from the convective cell field (R), or from the layer field (B). */
+  convective: boolean;
+  /** Shortest column, as a fraction of the layer thickness. */
+  topMin: number;
+  /** Shoulder radius over column height: small for towers, large for sheets. */
+  aspect: number;
+  /** How sharply density sets in above the base, per meter (2: within a few tens of meters). */
+  baseSharpness: number;
+  /** Width over which a surface goes from clear to full density, meters. */
+  edge: number;
+  /** Displacement of the surface by the billow noise, as a fraction of the column height. */
+  displacement: number;
+  /** ...and at most this many meters. */
+  displacementCap: number;
+  /** Fine wisps worn from the surface at the qualities with detail, meters. */
+  detail: number;
+  /** Anvil spread at the top of the layer (cumulonimbus), 0–1. */
+  anvil: number;
+  /** Repeat of the billow noise, meters: its largest billows are a quarter of it. */
+  billowTile: number;
+}
+
+const VOLUME: Record<CloudType, VolumeShape> = {
+  cumulus: {
+    convective: true,
+    topMin: convectionTopMin('cumulus'),
+    aspect: 0.75,
+    baseSharpness: 2,
+    edge: 35,
+    displacement: 0.45,
+    displacementCap: 260,
+    detail: 30,
+    anvil: 0,
+    billowTile: 1100,
+  },
+  stratocumulus: {
+    convective: false,
+    topMin: 0.7,
+    aspect: 1.2,
+    baseSharpness: 1,
+    edge: 80,
+    displacement: 0.2,
+    displacementCap: 140,
+    detail: 25,
+    anvil: 0,
+    billowTile: 1600,
+  },
+  stratus: {
+    convective: false,
+    topMin: 0.85,
+    aspect: 2.5,
+    baseSharpness: 0.6,
+    edge: 150,
+    displacement: 0.06,
+    displacementCap: 60,
+    detail: 15,
+    anvil: 0,
+    billowTile: 3000,
+  },
+  // A deep rain layer: an even, soft base (ragged where the threshold dips), a broad top.
+  nimbostratus: {
+    convective: false,
+    topMin: 0.9,
+    aspect: 3,
+    baseSharpness: 0.4,
+    edge: 200,
+    displacement: 0.05,
+    displacementCap: 80,
+    detail: 15,
+    anvil: 0,
+    billowTile: 4000,
+  },
+  cumulonimbus: {
+    convective: true,
+    topMin: convectionTopMin('cumulonimbus'),
+    aspect: 0.5,
+    baseSharpness: 1,
+    edge: 60,
+    displacement: 0.25,
+    displacementCap: 450,
+    detail: 40,
+    anvil: 1,
+    billowTile: 3200,
+  },
+};
+
 /** Extinction per meter at full density and `clouds.density` 1. */
 const EXTINCTION = 0.08;
 /** Coverage edge width in weather-map units: how gradually a cloud thins out at its margin. */
@@ -140,7 +272,12 @@ const MAX_PATH = 30_000;
 /** Farthest drawn cloud, meters (also bounded by the camera's far plane). */
 const MAX_DISTANCE = 140_000;
 /** Shell radii for views inside the slab, meters; the last range ends at the draw distance. */
-export const CLOUD_SHELLS: readonly number[] = [3, 30, 250, 2000, 12000];
+export const CLOUD_SHELLS: readonly number[] = [2, 20, 200, 2500];
+/**
+ * Each shell's share of the step budget: the near ones are short, and the march skips what is
+ * clear; the last one reaches to the draw distance and gets a full march.
+ */
+const SHELL_STEPS: readonly number[] = [0.2, 0.2, 0.5, 1];
 
 const fract = (x: number): number => x - Math.floor(x);
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
@@ -169,6 +306,23 @@ export class CloudTextures {
   readonly detail: THREE.Data3DTexture;
   /** Cirrus RGBA; its alpha is rewritten for each coverage (see WeatherVisual). */
   readonly cirrus: THREE.DataTexture;
+  /**
+   * The v2 volume's map (WebGL): for convective types the cell field (R distance, G top, B the
+   * stratiform field, A stage; see noise.ts `cellMap`), for layer types the v1 weather map.
+   */
+  readonly cells: THREE.DataTexture;
+  /** Which cell count `cells` holds (0 for the layer map), once composed. */
+  private cellsHeld: number | undefined;
+  /** The middle and high layers' pattern (noise.ts sheetPattern), uploaded once built. */
+  readonly sheets: THREE.DataTexture;
+  private sheetsHeld = false;
+  /** Median of the shape noise, the level the displacement is measured from (0–1). */
+  shapeMedian = 0.6;
+  /**
+   * Median slope of the stratiform field: weather-map units per tile width. A field value above
+   * the threshold by `x` is about `x / slope` tiles inside the cloud's edge.
+   */
+  stratiformSlope = 24;
   private uploaded = new Set<string>();
 
   constructor(readonly noise: CloudNoise) {
@@ -211,6 +365,68 @@ export class CloudTextures {
     this.cirrus.generateMipmaps = true;
     this.cirrus.colorSpace = THREE.LinearSRGBColorSpace;
     this.cirrus.name = 'molen:cirrus';
+    // Half floats: 8-bit distances terraced the surfaces in steps of 1/255 of the range.
+    this.cells = new THREE.DataTexture(
+      new Uint16Array(CLOUD_WEATHER_SIZE ** 2 * 4),
+      CLOUD_WEATHER_SIZE,
+      CLOUD_WEATHER_SIZE,
+      THREE.RGBAFormat,
+      THREE.HalfFloatType,
+    );
+    this.cells.wrapS = this.cells.wrapT = THREE.RepeatWrapping;
+    this.cells.magFilter = THREE.LinearFilter;
+    // Bilinear in the nearest level: half the taps of trilinear, read every march iteration.
+    this.cells.minFilter = THREE.LinearMipmapNearestFilter;
+    this.cells.generateMipmaps = false;
+    this.cells.colorSpace = THREE.NoColorSpace;
+    this.cells.name = 'molen:cloud-cells';
+    this.sheets = new THREE.DataTexture(noise.sheets, CLOUD_SHEET_SIZE, CLOUD_SHEET_SIZE);
+    this.sheets.wrapS = this.sheets.wrapT = THREE.RepeatWrapping;
+    this.sheets.magFilter = THREE.LinearFilter;
+    this.sheets.minFilter = THREE.LinearMipmapLinearFilter;
+    // Seen edge-on toward the horizon.
+    this.sheets.anisotropy = 8;
+    this.sheets.generateMipmaps = true;
+    this.sheets.colorSpace = THREE.NoColorSpace;
+    this.sheets.name = 'molen:cloud-sheets';
+  }
+
+  /** Upload the sheets' pattern once its noise is built. Returns whether it is ready. */
+  syncSheets(): boolean {
+    if (!this.sheetsHeld && this.noise.has('sheets')) {
+      this.sheets.needsUpdate = true;
+      this.sheetsHeld = true;
+    }
+    return this.sheetsHeld;
+  }
+
+  /**
+   * Compose `cells` for a layer of `count` convective cells per tile (0: a layer cloud), once its
+   * noise is built. Returns whether it holds that layer's map.
+   */
+  syncCells(count: number): boolean {
+    if (this.cellsHeld === count) return true;
+    if (!this.noise.has('weather')) return false;
+    const raster = count > 0 ? this.noise.cells(count) : undefined;
+    if (count > 0 && raster === undefined) return false;
+    const weather = this.noise.weather;
+    const data = new Float32Array(weather.length);
+    for (let i = 0; i < data.length; i += 4) {
+      data[i] = raster ? (raster[i] as number) : (weather[i] as number) / 255;
+      data[i + 1] = raster ? (raster[i + 1] as number) : (weather[i + 1] as number) / 255;
+      data[i + 2] = (weather[i + 2] as number) / 255;
+      data[i + 3] = raster ? (raster[i + 3] as number) : (weather[i + 3] as number) / 255;
+    }
+    const levels = halfMipChain(data, CLOUD_WEATHER_SIZE);
+    this.cells.image = {
+      data: levels[0]?.data as Uint16Array,
+      width: CLOUD_WEATHER_SIZE,
+      height: CLOUD_WEATHER_SIZE,
+    };
+    this.cells.mipmaps = levels as unknown as THREE.CompressedTextureMipmap[];
+    this.cells.needsUpdate = true;
+    this.cellsHeld = count;
+    return true;
   }
 
   /** Upload each field once its noise is complete. Returns whether the deck can draw. */
@@ -226,7 +442,9 @@ export class CloudTextures {
           this.weather.mipmaps = levels as unknown as THREE.CompressedTextureMipmap[];
           (this.shadow.image.data as Uint8Array).set(levels[2]?.data as Uint8Array);
           this.shadow.needsUpdate = true;
+          this.stratiformSlope = medianSlope(this.noise.weather, CLOUD_WEATHER_SIZE, 2);
         }
+        if (texture === this.shape) this.shapeMedian = median(this.noise.shape) / 255;
         texture.needsUpdate = true;
         this.uploaded.add(name);
       }
@@ -236,9 +454,81 @@ export class CloudTextures {
   }
 
   dispose(): void {
-    for (const texture of [this.weather, this.shadow, this.shape, this.detail, this.cirrus])
+    for (const texture of [
+      this.weather,
+      this.shadow,
+      this.shape,
+      this.detail,
+      this.cirrus,
+      this.cells,
+      this.sheets,
+    ])
       texture.dispose();
   }
+}
+
+/** Every level of a square wrapping RGBA float map as half floats, each a 2x2 box filter. */
+function halfMipChain(
+  base: Float32Array,
+  size: number,
+): { data: Uint16Array; width: number; height: number }[] {
+  const half = (values: Float32Array): Uint16Array => {
+    const out = new Uint16Array(values.length);
+    for (let i = 0; i < values.length; i++)
+      out[i] = THREE.DataUtils.toHalfFloat(values[i] as number);
+    return out;
+  };
+  const levels = [{ data: half(base), width: size, height: size }];
+  for (let from = base, n = size; n > 1; n /= 2) {
+    const m = n / 2;
+    const data = new Float32Array(m * m * 4);
+    for (let y = 0; y < m; y++)
+      for (let x = 0; x < m; x++)
+        for (let c = 0; c < 4; c++) {
+          const at = (dx: number, dy: number): number =>
+            from[((2 * y + dy) * n + 2 * x + dx) * 4 + c] as number;
+          data[(y * m + x) * 4 + c] = (at(0, 0) + at(1, 0) + at(0, 1) + at(1, 1)) / 4;
+        }
+    levels.push({ data: half(data), width: m, height: m });
+    from = data;
+  }
+  return levels;
+}
+
+/** Median of a byte array (0–255). */
+function median(values: Uint8Array): number {
+  const counts = new Uint32Array(256);
+  for (const v of values) counts[v] = (counts[v] as number) + 1;
+  let below = 0;
+  for (let v = 0; v < 256; v++) {
+    below += counts[v] as number;
+    if (below * 2 >= values.length) return v;
+  }
+  return 255;
+}
+
+/**
+ * Median gradient magnitude of one channel of a square wrapping RGBA8 map, in channel units
+ * (0–1) per map width.
+ */
+function medianSlope(map: Uint8Array, size: number, channel: number): number {
+  const counts = new Uint32Array(1024);
+  const at = (x: number, y: number): number =>
+    map[(((y + size) % size) * size + ((x + size) % size)) * 4 + channel] as number;
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const gx = (at(x + 1, y) - at(x - 1, y)) / 2;
+      const gy = (at(x, y + 1) - at(x, y - 1)) / 2;
+      const bin = Math.min(1023, Math.round(Math.hypot(gx, gy) * 16));
+      counts[bin] = (counts[bin] as number) + 1;
+    }
+  let below = 0;
+  for (let v = 0; v < 1024; v++) {
+    below += counts[v] as number;
+    // Bytes per texel × texels per map, over 255 per unit.
+    if (below * 2 >= size * size) return ((v / 16) * size) / 255;
+  }
+  return (64 * size) / 255;
 }
 
 /** Every level of a square RGBA8 texture, each a wrapping 2x2 box filter of the last. */
@@ -311,6 +601,36 @@ export class CloudUniforms {
    * height, the camera's height, and 1 when on. Combined with `fog` as ground is: the stronger wins.
    */
   readonly haze: THREE.Vector4 = new THREE.Vector4();
+  // v2 volume (WebGL; see VOLUME and the march in cloud-volume.ts).
+  /** Map repeats per meter, wrapped map offset, and twice the angle of one pixel (radians). */
+  readonly map: THREE.Vector4 = new THREE.Vector4();
+  /**
+   * Convective (1) or layer (0) footprints, the channel's threshold, meters per channel unit, and
+   * how far the threshold moves per unit of the slow coverage variation.
+   */
+  readonly body: THREE.Vector4 = new THREE.Vector4();
+  /** Shortest column (fraction), shoulder aspect, base sharpness (1/m), edge width (m). */
+  readonly column: THREE.Vector4 = new THREE.Vector4();
+  /** Displacement (fraction of column height), its cap (m), the noise median, detail wear (m). */
+  readonly displace: THREE.Vector4 = new THREE.Vector4();
+  /** Billow noise repeats per meter and wrapped offset, in texture units (v2's own scale). */
+  readonly billow: THREE.Vector4 = new THREE.Vector4();
+  /** The v2 volume's iterations (x); the rest spare. */
+  readonly volumeMarch: THREE.Vector4 = new THREE.Vector4();
+  /** Phases (0–1) of the three slow coverage waves at the rendered origin. */
+  readonly waves: THREE.Vector4 = new THREE.Vector4();
+  /** Anvil: start height fraction, spread (m), downwind shift at full spread (m, X and Z). */
+  readonly anvil: THREE.Vector4 = new THREE.Vector4();
+  /** Crease shading floor, sun gain, liquid water at the base (fraction of the top's), ground light. */
+  readonly scatter: THREE.Vector4 = new THREE.Vector4(0.6, 1, 0.35, 0.8);
+  /**
+   * Exposure of the cloud's light (the light budget's adaptation, for a camera under the layer),
+   * weight of the sunlight diffused down through a column, the light's height (its sine), and
+   * how the light toward the sun is found (QualitySettings.volumeLight).
+   */
+  readonly lighting: THREE.Vector4 = new THREE.Vector4(1, 0.25, 1, 0);
+  /** Convective cells per tile for the current type (0 for layer clouds). */
+  cells = 0;
   /** Shadow opacity of a fully cloudy column: -ln of the sunlight it lets through. */
   shadowDepth = 0;
   private readonly sunWarm = new THREE.Color('#fff3e2');
@@ -323,6 +643,7 @@ export class CloudUniforms {
   private readonly groundDay = new THREE.Color().setRGB(0.22, 0.24, 0.27);
   private readonly groundNight = new THREE.Color().setRGB(0.002, 0.003, 0.006);
   private readonly scratch = new THREE.Color();
+  private readonly nightFill = new THREE.Color();
 
   /**
    * Fog the clouds as the scene's `fog` fogs everything else (thinner looking up). Haze also
@@ -337,7 +658,10 @@ export class CloudUniforms {
     if (fog) this.fogColor.set(fog.color.r, fog.color.g, fog.color.b, fade);
   }
 
-  /** Recompute for one frame. `far` bounds the draw distance. */
+  /**
+   * Recompute for one frame. `far` bounds the draw distance; `pixelAngle` is the angle one pixel
+   * spans at the centre of the view, radians (the v2 volume's level of detail).
+   */
   update(
     weather: ResolvedWeather,
     seconds: number,
@@ -345,6 +669,7 @@ export class CloudUniforms {
     far: number,
     quality: CloudQuality,
     sky: SkyFrame | undefined,
+    pixelAngle = 0.0015,
   ): void {
     const { clouds, atmosphere, seed } = weather;
     const type = TYPES[clouds.type];
@@ -360,6 +685,7 @@ export class CloudUniforms {
       az = origin[2] - wind[2] * seconds + sz;
     const perMeter = type.frequency / clouds.scale;
     this.field.set(perMeter, fract(ax * perMeter), fract(az * perMeter), clouds.coverage);
+    this.updateVolume(weather, ax, az, perMeter, pixelAngle, quality);
     this.mix.fromArray(type.mix);
     this.form.set(type.topMin, type.baseRise, type.topSoft, type.anvil);
     this.erode.set(type.shapeErosion, settings.detail ? type.detailErosion : 0, SOFTNESS, 0);
@@ -377,6 +703,13 @@ export class CloudUniforms {
       fract((origin[1] - rise * 1.6) * detail),
       fract(az * detail),
     );
+    const billow = 1 / VOLUME[clouds.type].billowTile;
+    this.billow.set(
+      billow,
+      fract(ax * billow),
+      fract((origin[1] - rise) * billow),
+      fract(az * billow),
+    );
     // A deep layer (towering cumulonimbus) needs more steps for the same detail, up to twice.
     const depth = Math.min(2, Math.max(1, Math.sqrt(clouds.thickness / 900)));
     this.march.set(
@@ -385,9 +718,6 @@ export class CloudUniforms {
       MAX_PATH,
       EXTINCTION * Math.max(0.05, clouds.density),
     );
-    // About a quarter of the sun under a fair-weather cumulus, a fifth under a closed deck: the
-    // same light a closed deck leaves without spatial shadows (see the renderer).
-    this.shadowDepth = Math.min(1.6, 0.4 + (clouds.density * clouds.thickness) / 400);
 
     // Light: the sun while it is near or above the horizon (low sun lights cloud bases from
     // below), then the moon, then only the night sky.
@@ -397,6 +727,14 @@ export class CloudUniforms {
     const lightReach = Math.max(200, Math.min(4000, clouds.thickness * 1.5));
     const sunUp = smooth(-0.1, 0.04, sun[1]);
     const cover = clouds.coverage * clouds.density;
+    this.lighting.z = Math.max(0.05, sunUp > 0 || !moon || moon[1] <= 0 ? sun[1] : moon[1]);
+    // A cloudy column takes the beam its optical depth takes along the slant path, as the light
+    // budget counts it (weather/light.ts), so the shadowed mean matches the unshadowed light.
+    this.shadowDepth = Math.min(
+      3,
+      (clouds.density * clouds.thickness * CLOUD_OPTICAL_DEPTH_PER_METER[clouds.type]) /
+        Math.max(0.1, this.lighting.z),
+    );
     if (sunUp > 0 || !moon || moon[1] <= 0) {
       this.sun.set(sun[0], sun[1], sun[2], lightReach);
       this.scratch.copy(this.sunLow).lerp(this.sunWarm, smooth(0.02, 0.35, sun[1]));
@@ -407,18 +745,94 @@ export class CloudUniforms {
       this.sunColor.set(this.moon.r, this.moon.g, this.moon.b).multiplyScalar(lit);
     }
     const dusk = (1 - smooth(0, 0.3, Math.abs(sun[1]))) * smooth(-0.15, 0.05, sun[1]);
-    this.scratch
-      .copy(this.skyNight)
-      .lerp(this.skyDay, daylight)
-      .lerp(this.skyDusk, dusk * 0.5);
+    // The sky's night fill (SkyFrame.nightSky) lights clouds as it lights the ground; without it
+    // a cloud stood black against the lifted night sky. The night ambient below is a quarter, so
+    // the fill's radiance comes through at its own level, and the ground under it sends back 0.3.
+    const nightSky = sky?.nightSky;
+    this.scratch.copy(this.skyNight);
+    if (nightSky) this.scratch.add(this.nightFill.fromArray(nightSky).multiplyScalar(4));
+    this.scratch.lerp(this.skyDay, daylight).lerp(this.skyDusk, dusk * 0.5);
     // A thick, closed deck darkens its own sky light: the light under an overcast is grey.
     const ambient = (0.25 + daylight * 0.85) * (1 - cover * 0.3);
     this.ambientTop.set(this.scratch.r, this.scratch.g, this.scratch.b).multiplyScalar(ambient);
-    this.scratch.copy(this.groundNight).lerp(this.groundDay, daylight);
+    this.scratch.copy(this.groundNight);
+    if (nightSky) this.scratch.add(this.nightFill.fromArray(nightSky).multiplyScalar(4 * 0.3));
+    // A lit city lights the bases of the clouds over it (SkyFrame.nightGlow): an overcast night
+    // over a town is its streets' color from below.
+    if (sky?.nightGlow)
+      this.scratch.add(this.nightFill.fromArray(sky.nightGlow).multiplyScalar(2.5));
+    this.scratch.lerp(this.groundDay, daylight);
     this.ambientBottom
       .set(this.scratch.r, this.scratch.g, this.scratch.b)
       .multiplyScalar(ambient * (1 - cover * 0.3));
   }
+
+  /**
+   * The v2 volume's uniforms. `ax`, `az` are the pattern position of the rendered origin (world
+   * origin plus the seed's offset less the wind's drift), in double precision.
+   */
+  private updateVolume(
+    weather: ResolvedWeather,
+    ax: number,
+    az: number,
+    perMeter: number,
+    pixelAngle: number,
+    quality: CloudQuality,
+  ): void {
+    const { clouds, atmosphere } = weather;
+    const shape = VOLUME[clouds.type];
+    this.map.set(perMeter, fract(ax * perMeter), fract(az * perMeter), 2 * pixelAngle);
+    const tile = 1 / perMeter;
+    const coverage = clouds.coverage;
+    if (shape.convective) {
+      const cells = convectionCells(clouds.type);
+      this.cells = cells;
+      this.body.set(
+        1,
+        convectionThreshold(cells, coverage),
+        tile / cells,
+        convectionThresholdSlope(cells, coverage) * CONVECTION_MODULATION,
+      );
+    } else {
+      this.cells = 0;
+      // The layer field is equalized: a share c of it lies above 1 - c. Toward full cover the
+      // threshold sinks below the field's floor, so a closed deck has no holes.
+      const threshold = 1 - coverage - 0.25 * clamp((coverage - 0.9) / 0.1);
+      this.body.set(0, threshold, tile / this.stratiformSlope, -CONVECTION_MODULATION);
+    }
+    this.column.set(shape.topMin, shape.aspect, shape.baseSharpness, shape.edge);
+    const settings = QUALITY[quality];
+    this.lighting.w = settings.volumeLight;
+    // A deep layer (towering cumulonimbus) needs somewhat more iterations, up to half again.
+    const deep = Math.min(1.5, Math.max(1, Math.sqrt(clouds.thickness / 1200)));
+    this.volumeMarch.x = Math.min(CLOUD_MAX_STEPS, Math.round(settings.volumeSteps * deep));
+    this.displace.set(
+      shape.displacement,
+      shape.displacementCap,
+      this.shapeMedian,
+      settings.detail ? shape.detail : 0,
+    );
+    const phase = (i: number): number => {
+      const [period, dx, dz] = CONVECTION_WAVES[i] as readonly [number, number, number];
+      return fract((ax * dx + az * dz) / period);
+    };
+    this.waves.set(phase(0), phase(1), phase(2), 0);
+    // A storm's anvil spreads over its top quarter and leans downwind.
+    const cellMeters = shape.convective ? tile / convectionCells(clouds.type) : tile;
+    const wind = atmosphere.windVelocity;
+    const speed = Math.hypot(wind[0], wind[2]);
+    const lean = speed > 0.1 ? (0.6 * cellMeters) / speed : 0;
+    this.anvil.set(
+      0.72,
+      shape.anvil * 0.5 * cellMeters,
+      wind[0] * lean * shape.anvil,
+      wind[2] * lean * shape.anvil,
+    );
+  }
+
+  /** Shape-noise median and layer-field slope, from the textures once their noise is built. */
+  shapeMedian = 0.6;
+  stratiformSlope = 24;
 }
 
 /** Range attribute: where each proxy's march ends (m) and its share of the step count. */
@@ -443,7 +857,8 @@ export function cloudShellGeometry(): THREE.BufferGeometry {
     const count = sphere.getAttribute('position').count;
     const range = new Float32Array(count * 2);
     const end = CLOUD_SHELLS[i + 1] ?? 1e9;
-    for (let j = 0; j < range.length; j += 2) range.set([end, 0.4], j);
+    const share = SHELL_STEPS[i] ?? 1;
+    for (let j = 0; j < range.length; j += 2) range.set([end, share], j);
     sphere.deleteAttribute('normal');
     sphere.deleteAttribute('uv');
     sphere.setAttribute(RANGE, new THREE.BufferAttribute(range, 2));

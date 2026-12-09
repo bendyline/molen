@@ -68,10 +68,15 @@ export function createBuildingCellLod(
   lod.matrixAutoUpdate = false;
   const nightSource = new THREE.BufferGeometry();
   nightSource.setAttribute('position', attributes.position);
+  // Facade glass UVs count bays and floors: the night layer's window cells.
+  nightSource.setAttribute('uv', attributes.uv);
   nightSource.setIndex(fullIndex);
+  // The colors' pad component is each vertex's night row (kernel building-cells.ts).
+  const colors = cell.colors;
   const night = materials.nightWindows?.createGeometry(
     nightSource,
     cell.groups.filter((g) => g.slot === 'window'),
+    { rowOf: (vertex) => colors[vertex * 4 + 3] as number },
   );
   for (let detail = 0; detail < 3; detail++) {
     const geometry = new THREE.BufferGeometry();

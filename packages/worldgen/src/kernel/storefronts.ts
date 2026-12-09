@@ -17,6 +17,10 @@ const BAY_MIN = 3.6;
 /** A tall board needs this much wall above the fascia, meters, and keeps this far below the top. */
 const TALL_WALL = 2.2;
 const TALL_HEADROOM = 0.4;
+/** An OPEN sign's size in the window, meters, and its tubes' color. */
+const OPEN_WIDTH = 0.62;
+const OPEN_HEIGHT = 0.3;
+const OPEN_INK = '#ff2a2a';
 
 /** What a building tells its storefronts beyond their bays: how they sign, and its floors. */
 export interface StorefrontLayout {
@@ -180,6 +184,34 @@ export function buildStorefronts(
         layout !== undefined && width < BLADE_FRONTAGE && tallTop - band / 2 >= TALL_WALL
           ? { side: width / 2 - 0.12, bottom: band / 2 + 0.15, top: tallTop }
           : undefined;
+      // An OPEN sign in the window beside the door, a small neon name of its own.
+      if (named !== undefined && request.open !== undefined && !simplified) {
+        const doorHalf = Math.min(2.0, width * 0.42) / 2;
+        const side = doorHalf + OPEN_WIDTH / 2 + 0.2;
+        if (side + OPEN_WIDTH / 2 < width / 2 - 0.3 && bottom - base > OPEN_HEIGHT + 1.8) {
+          const at = place(side, base + 1.75, 0);
+          named.push({
+            identity: `${request.identity}:open`,
+            sign: {
+              text: request.open.text,
+              plate: '#1a1a1a',
+              ink: request.open.ink ?? OPEN_INK,
+              font: 'bold',
+              style: 'letters',
+              light: 'neon',
+              hours: request.open.hours,
+            },
+            x: at[0],
+            y: at[1],
+            z: at[2],
+            yaw,
+            maxWidth: OPEN_WIDTH,
+            height: OPEN_HEIGHT,
+            minor: true,
+            open: true,
+          });
+        }
+      }
       if (named !== undefined && request.sign !== undefined)
         named.push({
           identity: request.identity,

@@ -12,9 +12,18 @@ import {
   type SkyReflectionState,
   skyFillRadiance,
 } from '../three/sky-reflections';
+import {
+  CLEAR_CLOUD_LIGHT,
+  type CloudLight,
+  type CloudLightLayer,
+  cloudLight,
+  cloudLightGains,
+} from '../weather/light';
 import { type EarthSkyState, evaluateEarthSky, skyDirection, skyTimeMs } from './astronomy';
 
 const RAD = Math.PI / 180;
+/** The sky fill's color under a closed deck. */
+const CLOUD_GREY = new THREE.Color('#b9c2cb');
 /** Sky motion (radians) before the dome and stars redraw: about half a pixel at 70 degrees. */
 const SKY_REDRAW_ANGLE = 4e-4;
 /** The dome's vertex grid, which `domeColor` samples. */
@@ -43,6 +52,7 @@ export const defaultSkyPalette: Required<SkyPalette> = {
   ground: '#18212c',
   sun: '#fff4dc',
   moon: '#dae5f5',
+  glow: '#5f4c2c',
 };
 
 export interface SkyFrame {
@@ -54,7 +64,23 @@ export interface SkyFrame {
   daylight: number;
   starVisibility: number;
   earth?: EarthSkyState;
+  /**
+   * The night fill's sky radiance (scene-linear), present only while a `lighting.nightFill` is
+   * adding light: what clouds take as the sky above them at night.
+   */
+  nightSky?: Vec3;
+  /**
+   * The city sky glow's radiance (scene-linear), present only while `setSkyGlow` lights a
+   * night: what cloud bases over a city take from below.
+   */
+  nightGlow?: Vec3;
 }
+
+/** The share of the night fill that level ground sends back up, onto walls and undersides. */
+const NIGHT_GROUND_ALBEDO = 0.3;
+/** How strongly a sky glow of 1 tints the drawn horizon, and how fast it fades upward. */
+const GLOW_DOME = 0.22;
+const GLOW_FALLOFF = 10;
 
 export interface SkyStar {
   /** Unit direction in the unrotated star sphere. Earth skies use J2000 equatorial XYZ. */
@@ -178,12 +204,29 @@ export class SkyVisual {
    * quarter of a degree a minute: rewriting the dome and every star each second cost a frame
    * 3-5 ms for changes far below a pixel, so they are rewritten once those changes could show.
    */
-  private drawnDome: { sun: THREE.Vector3; daylight: number } | undefined;
+  private drawnDome:
+    | { sun: THREE.Vector3; daylight: number; lift: number; glow: number }
+    | undefined;
+  /** This frame's night palette multiplier (see `nightLift`); exactly 1 by day. */
+  private lift = 1;
+  /** City sky glow, 0-1 in 32 steps (`setSkyGlow`), and whether it changed since `update`. */
+  private skyGlow = 0;
+  private glowChanged = false;
+  private readonly scratchColor = new THREE.Color();
+  /** This frame's glow on the drawn horizon (`skyGlow` at night, 0 by day). */
+  private nightGlow = 0;
+  /** `lighting.nightFillColor` (or the night horizon) at unit luminance. */
+  private readonly nightFillColor: THREE.Color;
+  /** `palette.glow` at unit luminance, the color of the glow's fill. */
+  private readonly glowFillColor: THREE.Color;
   private drawnStars:
     | { rotation: THREE.Matrix4; visibility: number; moon: THREE.Vector3 | undefined }
     | undefined;
   private cloudAttenuation = 0;
   private directCloudAttenuation = 0;
+  /** Set by `setCloudLayers`; replaces the attenuation above while present. */
+  private cloudLayers: readonly CloudLightLayer[] | undefined;
+  private currentCloudLight: CloudLight = CLEAR_CLOUD_LIGHT;
   private currentFrame!: SkyFrame;
   private currentReflections!: SkyReflectionState;
   private disposed = false;
@@ -200,6 +243,14 @@ export class SkyVisual {
         new THREE.Color(value),
       ]),
     ) as typeof this.palette;
+    this.nightFillColor = new THREE.Color(
+      data.lighting?.nightFillColor ?? data.palette?.nightHorizon ?? defaultSkyPalette.nightHorizon,
+    );
+    const fillLuminance = luminance(this.nightFillColor);
+    if (fillLuminance > 0) this.nightFillColor.multiplyScalar(1 / fillLuminance);
+    this.glowFillColor = this.palette.glow.clone();
+    const glowLuminance = luminance(this.glowFillColor);
+    if (glowLuminance > 0) this.glowFillColor.multiplyScalar(1 / glowLuminance);
     this.scene.name = 'molen:sky';
     this.lights.name = 'molen:sky-lights';
     this.dome.name = 'molen:sky-dome';
@@ -242,6 +293,52 @@ export class SkyVisual {
     return this.currentFrame;
   }
 
+  /**
+   * Local mean solar time at the observer, 0-24 hours: an Earth sky's clock plus its longitude,
+   * so night lights follow a place's own evening whatever the viewer's time zone. Undefined for
+   * an authored sky.
+   */
+  get solarHour(): number | undefined {
+    const earth = this.currentFrame.earth;
+    if (earth === undefined || this.data.mode !== 'earth') return undefined;
+    const hours = earth.utcMs / 3_600_000 + this.data.observer.longitude / 15;
+    return ((hours % 24) + 24) % 24;
+  }
+
+  /**
+   * This frame's horizon palette color before the dome's drawn brightness: the night horizon
+   * (lifted at night by `dome.nightBrightness` and the Moon) toward the day horizon by daylight.
+   * Hosts that fog toward the drawn horizon start from it, so hazed ground meets the sky at night.
+   */
+  horizonColor(out: THREE.Color = new THREE.Color()): THREE.Color {
+    out
+      .copy(this.palette.nightHorizon)
+      .multiplyScalar(this.lift)
+      .lerp(this.palette.dayHorizon, this.currentFrame.daylight);
+    // The city's glow, as the dome draws it on the horizon (before its brightness).
+    if (this.nightGlow > 0)
+      out.add(
+        this.scratchColor
+          .copy(this.palette.glow)
+          .multiplyScalar((this.nightGlow * GLOW_DOME) / this.domeBrightness()),
+      );
+    return out;
+  }
+
+  private domeBrightness(): number {
+    return this.data.dome?.brightness ?? 1;
+  }
+
+  /**
+   * How much brighter the night palette is drawn than the day's `dome.brightness`: by
+   * `dome.nightBrightness`, and more under a high bright Moon (`lighting.moonFill`).
+   */
+  private nightLift(moonUp: number): number {
+    const brightness = this.data.dome?.brightness ?? 1;
+    const night = this.data.dome?.nightBrightness ?? brightness;
+    return (night / brightness) * (1 + (this.data.lighting?.moonFill ?? 0) * moonUp);
+  }
+
   /** Sky radiance for the viewer's shared PBR environment, sampled with the celestial frame. */
   get reflectionState(): SkyReflectionState {
     return this.currentReflections;
@@ -255,10 +352,50 @@ export class SkyVisual {
   setCloudAttenuation(value: number, direct: number = value): void {
     const next = clamp(value);
     const nextDirect = clamp(direct);
-    if (next === this.cloudAttenuation && nextDirect === this.directCloudAttenuation) return;
+    if (
+      this.cloudLayers === undefined &&
+      next === this.cloudAttenuation &&
+      nextDirect === this.directCloudAttenuation
+    )
+      return;
+    this.cloudLayers = undefined;
     this.cloudAttenuation = next;
     this.directCloudAttenuation = nextDirect;
     this.lastTime = undefined;
+  }
+
+  /**
+   * The sky's cloud layers (see `cloudLight` in weather/light.ts), in place of
+   * `setCloudAttenuation`: the sun keeps the beam the clouds let through (less what spatial cloud
+   * shadows take on the ground), the sky fill carries the light they scatter on, and both are held
+   * near a clear day's brightness as the beam goes, as an eye adapts. `undefined` is a clear sky.
+   * Pass the same array again for the same sky: a new array is taken as a change.
+   */
+  setCloudLayers(layers: readonly CloudLightLayer[] | undefined): void {
+    if (layers === this.cloudLayers && this.cloudAttenuation === 0) return;
+    this.cloudLayers = layers;
+    this.cloudAttenuation = 0;
+    this.directCloudAttenuation = 0;
+    this.lastTime = undefined;
+  }
+
+  /**
+   * How much a city lights its own night sky, 0-1: a warm glow on the horizon (`palette.glow`),
+   * in the haze and on cloud bases, and a little fill (`lighting.glowFill`), at night only. A
+   * host measures it from lit streets around the camera; it changes in steps of 1/32, so a slowly
+   * moving value redraws the dome now and then, never the stars.
+   */
+  setSkyGlow(value: number): void {
+    if (!Number.isFinite(value)) throw new Error('Sky glow must be finite');
+    const next = Math.round(clamp(value) * 32) / 32;
+    if (next === this.skyGlow) return;
+    this.skyGlow = next;
+    this.glowChanged = true;
+  }
+
+  /** How this frame's clouds pass the light, at the sun's current height (clear without layers). */
+  get cloudLight(): CloudLight {
+    return this.currentCloudLight;
   }
 
   /** Move an Earth observer without rebuilding the dome, bodies or star catalog. */
@@ -277,7 +414,8 @@ export class SkyVisual {
     const data = this.data;
     const time =
       data.mode === 'earth' ? Math.floor(skyTimeMs(data.time, simulationSeconds) / 1000) * 1000 : 0;
-    if (time === this.lastTime) return this.currentFrame;
+    if (time === this.lastTime && !this.glowChanged) return this.currentFrame;
+    this.glowChanged = false;
     // A forced update (a new observer, star catalog or cloud cover) rewrites everything.
     if (this.lastTime === undefined) {
       this.drawnDome = undefined;
@@ -297,6 +435,10 @@ export class SkyVisual {
       earth?.moon.illuminatedFraction ?? (moonVector ? (1 - moonVector.dot(sunVector)) / 2 : 0);
     const altitude = Math.asin(sunDirection[1]) / RAD;
     const daylight = smooth(-12, 8, altitude);
+    // A bright Moon well up lifts the night sky and its fill (lighting.moonFill).
+    const moonUp = moonIllumination * smooth(0, 0.3, moonDirection?.[1] ?? -1);
+    this.lift = daylight < 1 ? this.nightLift(moonUp) : 1;
+    this.nightGlow = daylight < 1 ? this.skyGlow * (1 - daylight) : 0;
     const starVisibility =
       (1 - smooth(-18, -4, altitude)) *
       (1 - 0.65 * moonIllumination * smooth(0, 0.5, moonDirection?.[1] ?? -1));
@@ -378,13 +520,30 @@ export class SkyVisual {
       this.sunLight.intensity *= scale;
       this.ambientLight.intensity *= scale;
     }
-    this.sunLight.intensity *= 1 - this.directCloudAttenuation * 0.92;
-    this.moonLight.intensity *= 1 - this.directCloudAttenuation * 0.9;
-    this.ambientLight.intensity *= 1 - this.cloudAttenuation * 0.2;
-    this.ambientLight.color.lerp(
-      new THREE.Color('#b9c2cb'),
-      this.cloudAttenuation * daylight * 0.6,
-    );
+    let cover = this.cloudAttenuation;
+    this.currentCloudLight =
+      this.cloudLayers === undefined
+        ? CLEAR_CLOUD_LIGHT
+        : cloudLight(this.cloudLayers, Math.sin(altitude * RAD));
+    if (this.cloudLayers !== undefined) {
+      const light = this.currentCloudLight;
+      // Level ground under this clear rig: the sun's share and the sky fill's.
+      const fill = this.ambientLight.intensity * luminance(this.ambientLight.color);
+      const sun = this.sunLight.intensity * Math.max(0, Math.sin(altitude * RAD));
+      const gains = cloudLightGains(light, sun, fill);
+      this.sunLight.intensity *= gains.direct;
+      this.moonLight.intensity *= light.unshadowedBeam;
+      cover = light.cover;
+      // An overcast sky is grey: keep the fill's level-ground light as the color greys.
+      this.ambientLight.color.lerp(CLOUD_GREY, cover * daylight * 0.6);
+      const greyed = luminance(this.ambientLight.color);
+      this.ambientLight.intensity = greyed > 1e-6 ? (gains.diffuse * fill) / greyed : 0;
+    } else {
+      this.sunLight.intensity *= 1 - this.directCloudAttenuation * 0.92;
+      this.moonLight.intensity *= 1 - this.directCloudAttenuation * 0.9;
+      this.ambientLight.intensity *= 1 - this.cloudAttenuation * 0.2;
+      this.ambientLight.color.lerp(CLOUD_GREY, this.cloudAttenuation * daylight * 0.6);
+    }
     // While the filtered map is active it replaces the hemisphere's diffuse light (see the
     // renderer), so it must carry the same irradiance: the PBR shader integrates radiance over the
     // hemisphere (π), as in reflectionStateFromLights. Unscaled palette radiance made the sky
@@ -423,9 +582,69 @@ export class SkyVisual {
       sunDirection,
       sunColor: rgb(this.palette.sun.clone().multiplyScalar(radiance)),
       sunGlow: smooth(-2, 5, altitude) * 0.22,
-      clouds: this.cloudAttenuation,
+      clouds: cover,
     };
+    if (daylight < 1) this.addNightFill(daylight, moonUp * (1 - 0.85 * cover), cover);
     return this.currentFrame;
+  }
+
+  /**
+   * `lighting.nightFill` on top of the rig's own night light, in both of the forms the sky's
+   * light takes (the hemisphere light, and the reflection map that replaces it while active), so
+   * the two agree. Only below full daylight, so a day frame is untouched.
+   */
+  private addNightFill(daylight: number, moonUp: number, cover: number): void {
+    const light = this.data.lighting;
+    const fill = (light?.nightFill ?? 0) * (1 + (light?.moonFill ?? 0) * moonUp) * (1 - daylight);
+    // A city's glow lights the ground too, more under cloud, which sends it back down.
+    const glow = (light?.glowFill ?? 0) * this.nightGlow * (1 + 0.8 * cover);
+    if (this.nightGlow > 0) {
+      const g = this.palette.glow;
+      this.currentFrame.nightGlow = [
+        g.r * this.nightGlow,
+        g.g * this.nightGlow,
+        g.b * this.nightGlow,
+      ];
+    }
+    if (!(fill > 0) && !(glow > 0)) return;
+    // The fill and the glow as one color: each normalized to unit luminance, weighted.
+    const color = this.nightFillColor
+      .clone()
+      .multiplyScalar(fill)
+      .add(this.glowFillColor.clone().multiplyScalar(glow));
+    const total = fill + glow;
+    color.multiplyScalar(1 / total);
+    const ambient = this.ambientLight;
+    // Sky and ground irradiance, the rig's plus the fill's. The rig's ground dims as the map's
+    // does (it is the sunlit ground's color); the fill's ground sends back what it receives.
+    const sky = ambient.color.clone().multiplyScalar(ambient.intensity);
+    sky.add(color.clone().multiplyScalar(total));
+    const ground = this.palette.ground
+      .clone()
+      .multiplyScalar(ambient.intensity * (0.08 + daylight * 0.92));
+    ground.add(color.clone().multiplyScalar(total * NIGHT_GROUND_ALBEDO));
+    const intensity = ambient.intensity + total;
+    ambient.intensity = intensity;
+    ambient.color.copy(sky).multiplyScalar(1 / intensity);
+    ambient.groundColor.copy(ground).multiplyScalar(1 / intensity);
+    // The map: a uniform sky of the fill's radiance lights a level surface with exactly `total`.
+    const radiance = total / Math.PI;
+    const add = (
+      base: readonly [number, number, number],
+      scale: number,
+    ): [number, number, number] => [
+      base[0] + color.r * scale,
+      base[1] + color.g * scale,
+      base[2] + color.b * scale,
+    ];
+    const state = this.currentReflections;
+    this.currentReflections = {
+      ...state,
+      zenith: add(state.zenith, radiance),
+      horizon: add(state.horizon, radiance),
+      ground: add(state.ground, radiance * NIGHT_GROUND_ALBEDO),
+    };
+    this.currentFrame.nightSky = [color.r * radiance, color.g * radiance, color.b * radiance];
   }
 
   /** Copy view orientation/projection only; celestial bodies never translate with the camera. */
@@ -466,18 +685,29 @@ export class SkyVisual {
 
   private updateDome(altitude: number, sun: THREE.Vector3, daylight: number): void {
     const drawn = this.drawnDome;
+    const lift = this.lift;
+    const nightGlow = this.nightGlow;
     // About 0.02 degrees of sun, a few seconds of its travel.
     if (
       drawn !== undefined &&
       drawn.sun.distanceToSquared(sun) < SKY_REDRAW_ANGLE ** 2 &&
-      Math.abs(drawn.daylight - daylight) < 1e-3
+      Math.abs(drawn.daylight - daylight) < 1e-3 &&
+      Math.abs(drawn.lift - lift) < 1e-3 * lift &&
+      drawn.glow === nightGlow
     )
       return;
-    this.drawnDome = { sun: sun.clone(), daylight };
+    this.drawnDome = { sun: sun.clone(), daylight, lift, glow: nightGlow };
     const colors = this.dome.geometry.getAttribute('color');
     const positions = this.dome.geometry.getAttribute('position');
-    const horizon = this.palette.nightHorizon.clone().lerp(this.palette.dayHorizon, daylight);
-    const zenith = this.palette.nightZenith.clone().lerp(this.palette.dayZenith, daylight);
+    // `lift` is exactly 1 by day, so these are the palette's own lerps there.
+    const horizon = this.palette.nightHorizon
+      .clone()
+      .multiplyScalar(lift)
+      .lerp(this.palette.dayHorizon, daylight);
+    const zenith = this.palette.nightZenith
+      .clone()
+      .multiplyScalar(lift)
+      .lerp(this.palette.dayZenith, daylight);
     const twilight = smooth(-18, -4, altitude) * (1 - smooth(0, 16, altitude));
     // The drawn dome only: the sky light and reflections keep the palette's brightness.
     const brightness = this.data.dome?.brightness ?? 1;
@@ -499,6 +729,18 @@ export class SkyVisual {
       // Clear-sky forward glow. Distance haze and volumetric scattering are separate concerns.
       const glow = clamp(dir.dot(sun)) ** 96 * smooth(-2, 5, altitude) * 0.22;
       color.lerp(this.palette.sun, glow).multiplyScalar(brightness);
+      // A lit city's glow on the horizon, warm and low, fading below it into the ground.
+      if (nightGlow > 0 && dir.y > -0.2)
+        color.add(
+          this.scratchColor
+            .copy(this.palette.glow)
+            .multiplyScalar(
+              nightGlow *
+                GLOW_DOME *
+                Math.exp(-Math.abs(dir.y) * GLOW_FALLOFF) *
+                smooth(-0.2, 0, dir.y),
+            ),
+        );
       colors.setXYZW(i, color.r, color.g, color.b, 1);
     }
     colors.needsUpdate = true;

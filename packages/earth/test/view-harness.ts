@@ -44,6 +44,9 @@ export function stubCreateViewer(actual: typeof Client) {
       drawAfterLens: () => () => {},
       stats: () => ({ drawCalls: 0, triangles: 0 }),
       setStarCatalog: () => {},
+      // The renderer's night uniforms (Renderer.night, setNight), as night-lit materials read them.
+      night: actual.createNightUniforms(),
+      setNight: () => {},
       setShadowQuality: () => {},
       setCloudQuality: () => {},
       setFarShadowCasters: () => {},

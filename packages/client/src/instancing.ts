@@ -3,7 +3,8 @@
  * share one WebGPU shader build per material (`InstanceBatch`), the bounds a render group
  * states so the renderer can leave it out of scene walks it cannot be seen in (`RENDER_BOUNDS`),
  * the marks that let a renderer free vertex data once it is on the GPU (`markUploadOnly`), and
- * screen-door fades for levels of detail and streamed content changing hands (`LodFade`).
+ * screen-door fades for levels of detail and streamed content changing hands (`LodFade`), and
+ * points of light at night (`createNightGlow`).
  */
 export {
   INSTANCE_BATCH_COLOR,
@@ -27,6 +28,15 @@ export {
   markLodFadeVariants,
   setLodFadeMaterial,
 } from './three/lod-fade';
+export {
+  createNightGlow,
+  createNightGlowGeometry,
+  createNightGlowMaterial,
+  createNightGlowMaterialAsync,
+  NIGHT_GLOW_AT,
+  NIGHT_GLOW_STRIDE,
+  NIGHT_GLOW_TINT,
+} from './three/night-glow';
 export {
   boxOutsideView,
   expandRenderBounds,

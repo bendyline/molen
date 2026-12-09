@@ -60,6 +60,11 @@ export {
   type EarthRunwayPlacementOptions,
   type EarthWhenNearOptions,
 } from './client/airfields';
+export {
+  EarthAirportLights,
+  type EarthAirportLightsOptions,
+  runwayLights,
+} from './client/airport-lights';
 export type { EarthAirportPopulationHost, EarthAirportStand } from './client/airport-population';
 export { EarthAirportPopulation, planAirportApron } from './client/airport-population';
 export { createAirportTerrainGrading } from './client/airport-terrain';
@@ -91,6 +96,7 @@ export {
   type EarthSkyStyle,
   earthDomeHorizon,
   earthDomeSky,
+  earthHazeHorizon,
   earthStreamDistance,
   updateEarthFog,
 } from './client/atmosphere';
@@ -333,6 +339,8 @@ export {
   type EarthAdmissionLimits,
   type EarthDeviceMemory,
   type EarthFixedQuality,
+  type EarthNightBudget,
+  type EarthNightLights,
   type EarthPerformanceTier,
   earthAdmission,
   earthArrivalAdmission,
@@ -342,6 +350,7 @@ export {
   earthInitialQualityLevel,
   earthLowMemoryDevice,
   earthMemoryBudget,
+  earthNightBudget,
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
@@ -450,6 +459,15 @@ export {
   surveyWayKind,
   surveyWayWidth,
 } from './client/site-survey';
+// Typical skies by region, season and hour, from a built-in climate table (no live weather).
+export {
+  earthSkyClimate,
+  earthTypicalWeather,
+  type SkyClimateClass,
+  type SkyClimatePlace,
+  TYPICAL_MIDDLE,
+  type TypicalWeatherOptions,
+} from './client/sky-climate';
 export { createSnowPace } from './client/snow';
 export {
   loadSoundscapeCatalog,

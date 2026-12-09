@@ -20,6 +20,8 @@ export const EARTH_SKY_PALETTE: Required<SkyPalette> = {
   ground: '#9a8f70',
   sun: '#fff8f0',
   moon: '#dae5f5',
+  // A city's own night sky: the sodium and warm-white of its streets, scattered in the haze.
+  glow: '#5f4c2c',
 };
 
 /**
@@ -27,7 +29,16 @@ export const EARTH_SKY_PALETTE: Required<SkyPalette> = {
  * renders pale under ACES; a deeper blue reads as a clear day, and keeps white clouds bright
  * against it. Only the dome: sky light and reflections keep the palette.
  */
-export const EARTH_SKY_DOME: { brightness: number } = { brightness: 0.52 };
+export const EARTH_SKY_DOME: { brightness: number; nightBrightness: number } = {
+  brightness: 0.52,
+  /**
+   * The night palette drawn at 1.8: at the day's 0.52 ACES took the whole night sky to black but
+   * for a navy band at the horizon (sRGB 1,4,16), so no skyline stood against it. Now the horizon
+   * is about 8,22,55, a little brighter than night-filled ground, and the zenith stays near black
+   * for the stars.
+   */
+  nightBrightness: 1.8,
+};
 
 /**
  * A strong sun over a moderate sky fill: lit faces sit near their authored color, and level ground
@@ -45,17 +56,36 @@ export const EARTH_SKY_DOME: { brightness: number } = { brightness: 0.52 };
  * The balance is authored at the default 26° sun (EARTH_SUN_ELEVATION). A higher sun puts up to
  * 1.6 times the light on level ground, so above it the rig adapts as a camera's exposure would:
  * aerial comparisons with midday orthophotos found flat ground rendering half again too bright.
+ *
+ * Night keeps its shapes (the medium-fi guide). `nightAmbient` alone put level ground at 1/5000 of
+ * day, about 30 times under the darkest value ACES shows as anything but black, so a moonless
+ * street was black but for its lamps and windows. `nightFill` adds a deep blue fill under them:
+ * ground of albedo 0.3 renders about sRGB 8,20,45, pale paving 21,41,80, asphalt 1,3,11, all
+ * well under lamp-lit ground (about 62,57,44 between two lamps). A full Moon high in the sky
+ * brings the fill to 1.6 times that (`moonFill`) and its own directional light (`moonIntensity`):
+ * about twice the moonless light on level ground, still under a street lamp's.
  */
 export const EARTH_LIGHTING: {
   sunIntensity: number;
+  moonIntensity: number;
   dayAmbient: number;
   nightAmbient: number;
+  nightFill: number;
+  nightFillColor: string;
+  moonFill: number;
+  glowFill: number;
   skyLightSaturation: number;
   referenceElevation: number;
 } = {
   sunIntensity: 4.9,
+  moonIntensity: 0.25,
   dayAmbient: 1.4,
   nightAmbient: 0.05,
+  nightFill: 0.2,
+  nightFillColor: '#5a78b4',
+  moonFill: 0.6,
+  // Under a lit city's glow (SkyVisual.setSkyGlow 1), a warm fill a quarter of the night's own.
+  glowFill: 0.05,
   skyLightSaturation: 0.3,
   referenceElevation: 26,
 };

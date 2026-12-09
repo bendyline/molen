@@ -2,7 +2,12 @@
 // style pack, region atlas and places content, with optional worker offload. Building materials
 // are baked lazily after the first frame; geometry streams immediately and gains textures in place.
 
-import { AssetCache, type AssetProvider, MaterialResolver } from '@bendyline/molen-client';
+import {
+  AssetCache,
+  type AssetProvider,
+  MaterialResolver,
+  type NightUniforms,
+} from '@bendyline/molen-client';
 import {
   type BakedMaterialStore,
   bakeMatGraph,
@@ -210,6 +215,17 @@ export interface CreateEarthWorldgenOptions {
    */
   signMaterial?: THREE.Material;
   /**
+   * Material for lit windows at night, usually `createNightWindowMaterialAsync` from
+   * `@bendyline/molen-worldgen/client` over the renderer's `night` uniforms, for its backend.
+   * Caller-owned. Default: the WebGL material over `night`.
+   */
+  nightWindowMaterial?: THREE.Material;
+  /**
+   * The renderer's night uniforms (`Renderer.night`): the local hour sets how many windows are
+   * lit. Default: a set of the view's own, at 21:00.
+   */
+  night?: NightUniforms;
+  /**
    * `real` (the default) shows mapped place names on storefront signs when the content carries
    * sign looks and a glyph atlas; `generic` shows every sign's descriptor text instead.
    */
@@ -329,7 +345,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     maxTextureBytes:
       streamingOptions.budget?.maxTextureBytes ?? structureStreamingBudget(mobile).maxTextureBytes,
   });
-  const nightWindows = new NightWindowLighting();
+  const nightWindows = new NightWindowLighting({
+    ...(options.nightWindowMaterial !== undefined ? { material: options.nightWindowMaterial } : {}),
+    ...(options.night !== undefined ? { uniforms: options.night } : {}),
+  });
   materials.nightWindows = nightWindows;
   const sharedRefs = new Set(Object.entries(pack.materials).map(([ref, kind]) => `${kind}:${ref}`));
   const structureLoader = new GLTFLoader();

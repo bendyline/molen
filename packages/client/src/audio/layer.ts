@@ -33,7 +33,13 @@ export interface AudioRendererLike {
   readonly camera: AudioCameraLike;
   getWorldOrigin(): ArrayLike<number>;
   readonly sky?: { readonly frame?: AudioSkySignals } | undefined;
-  readonly weather?: { readonly data?: WeatherData } | undefined;
+  readonly weather?:
+    | {
+        readonly data?: WeatherData;
+        /** How deep in cloud or fog an absolute position is, 0–1 (WeatherVisual.cloudAt). */
+        cloudAt?(position: readonly [number, number, number]): number;
+      }
+    | undefined;
 }
 
 export interface AudioLayerOptions {
@@ -211,9 +217,11 @@ export function createAudioLayer(opts: AudioLayerOptions): AudioLayer {
         ...(opts.signals?.() ?? {}),
         ...(signals ?? {}),
       };
+      const inCloud =
+        fromCamera && r?.weather?.cloudAt ? r.weather.cloudAt(fromCamera.position) : undefined;
       const cmds = director.update({
         nowMs,
-        listener: { ...fromCamera, ...listener },
+        listener: { ...fromCamera, ...(inCloud ? { inCloud } : {}), ...listener },
         signals: merged,
         ...(source ? { source } : {}),
       });
