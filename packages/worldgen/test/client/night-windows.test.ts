@@ -477,7 +477,7 @@ describe('night window layers', () => {
     const material = night.material as THREE.MeshBasicMaterial;
     expect(material.defines).toEqual({ MOLEN_FOG_DIMS: '' });
     expect(material.blending).toBe(THREE.AdditiveBlending);
-    expect(material.customProgramCacheKey()).toBe('worldgen-night-windows@2');
+    expect(material.customProgramCacheKey()).toBe('worldgen-night-windows@4');
     const shader = {
       uniforms: {},
       vertexShader: '#include <begin_vertex>',
@@ -486,6 +486,7 @@ describe('night window layers', () => {
     material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
     expect(Object.keys(shader.uniforms)).toEqual(['molenNight', 'molenNightShare']);
     expect(shader.fragmentShader).toContain('molenNightWindow()');
+    expect(shader.fragmentShader).toContain('molenNightEffect(effect)');
     expect(shader.vertexShader).toContain(`vNightCell = ${NIGHT_CELL_ATTRIBUTE}`);
     night.dispose();
   });

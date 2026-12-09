@@ -22,8 +22,10 @@ unit a bay). At the evening peak about 55% of windows are lit, in warm and neutr
 several brightnesses that stay below white, framed by dark mullions. How many are lit follows
 the local solar hour: homes fill toward 20:00 and fall to under half by midnight and about a
 sixth before dawn. The pattern is stable: it does not flicker with time, material loading or
-floating-origin shifts. Where a window is smaller than a pixel, the facade shows the windows'
-average instead, so a distant tower does not sparkle. The same layer follows all three
+floating-origin shifts. Where a window is smaller than a pixel, the facade shows a little over
+half the windows' mean instead, so a distant tower does not sparkle, in patches of four windows
+and then of sixteen lit more or less (as whole floors and wings are) until those too are under a
+pixel: an even glow at the full mean read as a lit slab. The same layer follows all three
 resident building detail levels. Silhouette boxes without windows stay unlit.
 
 The hour and the schedules come from the renderer's night uniforms, `Renderer.night`: call
@@ -56,14 +58,72 @@ emitting faces, not a combined wall-and-window material. These tags also work on
 runtime LODs when those LODs retain the extras.
 
 No window locations are guessed from a model's name, base colour or bounding box. Untagged
-landmarks need a generator change to identify the intended glass or fixture faces. The light
-layer follows the model's hierarchy, placement, clipping and lifetime; the original daytime
-materials are retained.
+landmarks need a generator change or a night sheet (below) to identify the intended glass or
+fixture faces. The light layer follows the model's hierarchy, placement, clipping and lifetime;
+the original daytime materials are retained.
+
+## Landmark night sheets
+
+A placed landmark's look at night is authored beside its placement, not in its model: a night
+sheet at `content/earth/source/night/<gh2>/<gh3>/<placement id>.json`
+([`molen/landmark-night@1`](../schemas/landmark-night.md)), in the same geohash folders as the
+placement source. The placement compiler (`packages/worldgen-earth/scripts/build-placement-catalogs.mjs`)
+checks each sheet, then joins it, without its references, into the runtime placement as `night`.
+A sheet moves no model, detail level or placement review, and a source placement may not carry
+`night` itself.
+
+```json
+{
+  "format": "molen/landmark-night@1",
+  "id": "mgm-grand-las-vegas",
+  "windows": "late",
+  "surfaces": [
+    {
+      "select": { "materials": ["window_grid_emerald"] },
+      "color": "#1fd07a",
+      "strength": 0.2,
+      "rise": [12, 88]
+    }
+  ],
+  "sources": [
+    { "url": "https://en.wikipedia.org/wiki/MGM_Grand_Las_Vegas", "title": "MGM Grand Las Vegas", "accessed": "2026-12-09" }
+  ]
+}
+```
+
+Coordinates are the model's own (native metres, +Y up), before the placement turns and moves it.
+
+- **`windows`**: whose windows the model's glass is (`home`, `work`, `shop`, `late` for hotels
+  and casinos, `always`), for how many are lit by the hour. **`glass`** names source materials to
+  light as windows too, for glazing the model does not mark. **`glassTint`** colours the lit
+  windows as tinted glass does (Mandalay Bay's gold, MGM Grand's emerald), near and far: give a
+  tower its colour this way rather than with a wash over its glass, which glows between the
+  windows and from afar turns the tower into a lit slab.
+- **`surfaces`**: light laid over the model's own faces. `select` picks faces by a `box`, by
+  distance `around` an axis (a wheel's rim), by `facing` (`up`, `down`, `side` or a model X/Z
+  direction) and by source `materials`; give several selections to join their faces. `color`
+  and `strength` set the light, and `rise` with `base` grade it from below like a floodlight. An
+  `effect` moves it on the night clock: `wash` (steady), `cycle` (a hue that turns about once a
+  minute), `chase` (bands that run round the selection's axis) and `screen` (slow procedural
+  bands and gradients). Coarse detail levels often merge every material into one
+  (`source-skyline`, `local-architectural-surface`), so a surface that should show from afar
+  needs a second selection by box for that level.
+- **`glows`**: points, lines and rings of glow sprites (a mast beacon, lit corner edges). They
+  need the view's glow material: pass `createNightGlowMaterialAsync(backend, renderer.night)`
+  from `@bendyline/molen-client` to `createEarthWorldgen` as `nightGlowMaterial`.
+- **`beams`**: searchlight beams from a point up into the sky, fading toward the top.
+
+Surfaces and beams draw with the night window material: no material, light or draw call of
+their own. Glows and beams are added once, in the tile that holds the anchor. Every reference in
+`sources` says what it supports in `covers`; a choice no source supports is labelled invented
+there. Lighting stays the operator's: show the look, never a logo or a show's actual content.
 
 ## Storefront signs and boards
 
 Named storefront signs light up after dark as their style suggests. A cabinet or a capsule is a
-box lit from inside: its face glows, and the letters on it glow in their own color. Mounted
+box lit from inside: its face glows, and the letters on it glow in their own color. A marquee
+is a cabinet whose wide case carries bulbs; at night they blink in turn, each a tenth of a
+2.4-second cycle behind the one before, so a dark gap runs round the border. Mounted
 letters are channel letters, each lit, with their shadows on the fascia left dark. A painted or
 framed board is lit by lamps on its fascia about half the time, a dim wash over board and name
 alike; the others stay dark. A roof sign is always lit, and a projecting sign lights with its
@@ -78,7 +138,11 @@ screens of three slides.
 
 About a third of mounted names are neon: lit tubes whose cores burn a little paler than their
 color, glowing round the letters after dark; one neon sign in ten blinks or pulses slowly. A
-named storefront knows its business's hours from its category and mapped class (a bar keeps
+signage profile's `night` shares change these for its region (`StorefrontSign.light` and
+`.effect` carry the choice): on the Las Vegas Strip and downtown, 70% of mounted names are neon,
+half of them moving, and most roadside bulletins are screens. A casino or hotel keeps all hours;
+a club or theatre the evening. A named storefront knows its business's hours from its category
+and mapped class (a bar keeps
 evening hours past midnight, a café closes at six, a pharmacy at nine; `StorefrontSign.hours`),
 and the local solar hour decides: an OPEN sign in the window beside the door
 (`StorefrontRequest.open`, for about a third of small shops where the signage is in English) is
@@ -102,8 +166,10 @@ Bridges, tunnels and unpaved roads do not receive inferred block lighting. Expli
 `tags.lit: "no"` disables block lamps. The existing surface style and `details.streetlights`
 control whether fixtures are generated; historic and unlit styles keep their own choices.
 
-Each surface tile batches illuminated lamp heads and soft pavement pools. Pools follow terrain
-height, fade with dusk and share the fixtures' distance culling. Past them each lamp stays a
+Each surface tile batches illuminated lamp heads and soft pavement pools. A pool spreads 12 m
+round its lamp and falls off as (1 - r²)³ to nothing at its edge, so lamps light a street as soft
+spreads that run together rather than as lit circles. Pools follow terrain height, fade with
+dusk and share the fixtures' distance culling. Past them each lamp stays a
 point of light: a soft warm glow never drawn under about two pixels, so from the air a lit
 street is a string of lights and a city its grid. `TerrainSurfaceRenderer.setNightGlow(material,
 reach)` turns these on with `createNightGlowMaterialAsync(backend, renderer.night)` from
@@ -115,9 +181,21 @@ world around it: pavement, building walls, parked and moving cars and anything e
 material, with the warm light and 42 m reach a street lamp's point light had. Lamps fade out
 smoothly between 210 and 300 m, so none switches on as the camera approaches; past that they
 keep their batched glow and pavement pools. From the air the lit lamps reach farther: 300 m plus
-the camera's height above the ground, up to 900 m, fewer where a city has more than 1,024 lamps
-in that reach. The light is diffuse only and casts no shadows;
-walls do not occlude it.
+the camera's height above the ground, up to 900 m, fewer where a city has more lamps in that
+reach than the tier keeps (1,024, or 1,536 at High and Ultra). A mast arm's light is a near-white
+LED's, a post-top lantern's a warmer one. The light is diffuse only and casts no shadows; walls
+do not occlude it.
+
+Lit signs and boards light their surroundings too. Each lit sign carries one emitter
+(`SignMeshBuffers.emitters`: where its lit faces are, the way it faces, its lit area, colour and
+hours), and the nearest open ones join the lamp field as coloured accents: a red name tints the
+pavement and the wall round it red, a casino's bulb marquee gold. Each is matched to one of twelve
+hues (a pale sign to a warm or a cool white), stops brightening within 2 m, so its own facade
+takes no hot spot, and reaches 20 m; a sign's light grows with its lit area (a 4.5 m² name about a
+third of the street lamps' light a few metres out). A sign that closes at its hour stops lighting
+the street as its face goes dark. Medium and Balanced take the nearest 128 within 120 m, High and
+Ultra 384 within 250 m; the lowest tiers none. Accents take at most four of a grid cell's sixteen
+places, so street lamps are never crowded out of the light.
 
 The lamps do not become three lights. Three lights every lit pixel with every light in the scene,
 so sixteen street lamps and eight headlight beams as point and spot lights cost a 1440x900 view
@@ -125,9 +203,11 @@ of a residential street 14 ms of GPU time and 5 ms of the main thread a frame, t
 night. And as only the nearest sixteen could be lit, each lamp a driver approached switched on in
 its turn, with the walls around it. Instead the renderer keeps a lamp field
 (`Renderer.lampField`, [graphics performance](graphics-performance.md)): one small float texture
-holding up to 1,024 lamps and a 48x48 grid over them, each cell listing the lamps (up to 16, the
-nearest) whose reach touches it. A lit pixel reads its cell and adds those lamps' light, typically
-a handful. Every lit shader carries the field from the start, so nightfall compiles nothing.
+holding up to 2,048 lamps and a 48x48 grid over them, each cell listing the lamps (up to 16, the
+nearest) whose reach touches it. A lamp's kind names its colour and reach in a palette of sixteen
+(`LampField.setPalette`, `lampFieldStrength`): kind 0 the field's own, the others a host's, and
+from kind 4 on accents. A lit pixel reads its cell and adds those lamps' light, typically a
+handful. Every lit shader carries the field from the start, so nightfall compiles nothing.
 
 Traffic lenses remain self-lit in both daytime and nighttime and keep their simulation-driven
 signal phases. After dark each lit lens also gets a soft glow in its own color, about a meter
@@ -152,9 +232,22 @@ night glow material.
 
 ## Cars
 
-Active traffic and the driven car get white headlights and red tail lights, including when
-stopped at a signal. Lenses follow vehicle dimensions and the full chassis rotation, through
-proxy/model changes and floating-origin shifts. Braking brightens the rear lenses. Four nearby
+A car drawn as its model lights its own lamps where the model draws them. The road vehicles'
+headlamp lenses stand under a `headlights-lit` node that the `headlights` signal shows; their red
+lenses (`rear-optics`, `tail-lamps`, `coach-lens-red`, `box-lens-red`) at the rear quarter of the
+body carry a red glow (`createVehicleLampVisual`, `VehicleVisual.lamps`): dim with the headlights
+as tail lamps, and brighter, toward a lamp's near-white core, with the `brake` signal as brake
+lamps, by day too. The driven car takes both signals from its state (its headlight switch and
+brake pedal); traffic drawn in full takes its headlights at dusk and its brake lamps from its
+speed, as it slows by more than 0.8 m/s² or waits at a light, held 0.6 s so they do not flicker
+(`trafficBraking`). Every one of the 129 road vehicle types has both, found on its model with no
+position authored per vehicle; buses and trams keep the drawn lenses below.
+
+Farther traffic, drawn as stand-in bodies, gets small white headlights and red tail lights,
+including when stopped at a signal: across and up where its type's model has its lamps once one
+has loaded (`AmbientRenderer.lampsOf`), at the stand-in's ends. Lenses follow vehicle dimensions
+and the full chassis rotation, through proxy/model changes and floating-origin shifts. Braking
+brightens the rear lenses. Four nearby
 cars also cast a pair of forward, downward-aimed beams, with the driven car taking priority.
 They are a spot light's cone and falloff (60°, 55 m), evaluated beside the street lamps in the
 lamp field rather than as three spot lights.
@@ -220,8 +313,10 @@ Compose street lamp spill and traffic lighting with `EarthNightLighting` from
 coordinates (normally the terrain stream object) and `lampField` is the renderer's
 (`viewer.renderer.lampField`); without it, lamps and beams light nothing beyond their own glow,
 pools and lenses. Pass `vehicleHeights` from the ambient content catalog for matching traffic
-model heights. Call `update({ camera, direction, factor, drivenVehicleId })` each frame and
-dispose it before its root. `TerrainSurfaceRenderer.visitStreetLights` exposes only attached,
+model heights. Call `update({ camera, direction, factor, drivenVehicleId, hour })` each frame
+(`hour`, the local solar hour, as in `renderer.night.molenNight.value.y`) and dispose it before
+its root. Pass the worldgen layer as `emitters` for lit signs' spill, and set the tier's budget
+with `setBudget(earthNightBudget(tier.nightLights))`. `TerrainSurfaceRenderer.visitStreetLights` exposes only attached,
 visible source tiles. For aircraft light, also pass `aircraftLights` (an aircraft entity's
 `AircraftVisual.lights`, so the light its strobes throw flashes with their glow) and
 `aircraftSpec` (an ambient aircraft type's spec, for traffic's landing lights).

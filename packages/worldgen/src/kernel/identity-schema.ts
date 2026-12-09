@@ -70,10 +70,10 @@ const storefrontSignSchema: z.ZodType<StorefrontSign> = z.strictObject({
   font: signFont,
   letterSpacing: signSpacing,
   style: z
-    .enum(['plate', 'framed', 'cabinet', 'pill', 'letters'])
+    .enum(['plate', 'framed', 'cabinet', 'pill', 'letters', 'marquee'])
     .optional()
     .describe(
-      'A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, or letters mounted on the fascia with no board.',
+      'A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, letters mounted on the fascia with no board, or a marquee: a cabinet with a border of chasing bulbs.',
     ),
   trim: z
     .string()
@@ -115,6 +115,10 @@ const storefrontSignSchema: z.ZodType<StorefrontSign> = z.strictObject({
     .enum(['none', 'wash', 'face', 'letters', 'neon'])
     .optional()
     .describe('How it lights at night; default by its style and mount.'),
+  effect: z
+    .enum(['none', 'neon', 'blink', 'pulse'])
+    .optional()
+    .describe("How a neon sign moves; default a share of neon signs by the identity's hash."),
   hours: signHours.optional().describe('When its business is open; default whenever it is dark.'),
 });
 const signLine = z.strictObject({

@@ -53,6 +53,7 @@ import {
   createGroundOpeningGuard,
   createInstancedPlacementLod,
   createInstancedPlacements,
+  createModelNightExtras,
   createNearPlacements,
   createSignMeshObject,
   createTurf,
@@ -358,6 +359,13 @@ export interface WorldgenRendererOptions {
    * signs nothing draws: pass places built with `signNames: 'generic'` instead.
    */
   signMaterial?: THREE.Material;
+  /**
+   * Material for points of glow at night, usually `createNightGlowMaterialAsync` from
+   * `@bendyline/molen-client` over the renderer's `night` uniforms, for its backend. Caller-owned.
+   * Landmarks' authored glows (`StructurePlacement.night.glows`) need it; beams and lit surfaces
+   * draw with the material set's night windows.
+   */
+  nightGlowMaterial?: THREE.Material;
   /** Streamed geographic models; defaults to `models` when no separate library is supplied. */
   structureModels?: ModelLibrary;
   /** Full glTF hierarchy and PBR materials for authored structures; preferred over flattened props. */
@@ -564,6 +572,11 @@ export interface WorldgenSemanticRenderers {
    * `drawn: false`.
    */
   setStructureHidden(id: string, hidden: boolean): void;
+  /**
+   * Each shown tile's lit signs and boards as sources of light (`SignMeshBuffers.emitters`,
+   * `SIGN_EMITTER_STRIDE` floats each), with the object whose frame their positions are in.
+   */
+  visitNightEmitters(visit: (emitters: Float32Array, frame: THREE.Object3D) => void): void;
   /**
    * Mapped buildings and placed landmarks within `radius` world units of a point (default 30),
    * nearest first, from the detailed tiles in memory; `query` filters, orders and limits them.
@@ -1304,25 +1317,29 @@ export function createWorldgenSemanticRenderers(
     // Named storefront signs: one mesh for the tile, letters near and plates farther out.
     if (output.signs !== undefined && options.signMaterial !== undefined)
       group.add(
-        createSignMeshObject(
-          output.signs,
-          options.signMaterial,
-          options.lodPolicy,
-          `${name}:signs`,
+        emitting(
+          createSignMeshObject(
+            output.signs,
+            options.signMaterial,
+            options.lodPolicy,
+            `${name}:signs`,
+          ),
         ),
       );
     // Free-standing signs: a mesh of their own, so they keep their letters farther out; their
     // panels and structures cast shadows, as anything that size standing in the open does.
     if (output.boards !== undefined && options.signMaterial !== undefined)
       group.add(
-        createSignMeshObject(
-          output.boards,
-          options.signMaterial,
-          options.lodPolicy,
-          `${name}:boards`,
-          {
-            castShadow: true,
-          },
+        emitting(
+          createSignMeshObject(
+            output.boards,
+            options.signMaterial,
+            options.lodPolicy,
+            `${name}:boards`,
+            {
+              castShadow: true,
+            },
+          ),
         ),
       );
     // Street props and signs vanish below 1.5 px; plants do not, as a distant forest is their sum.
@@ -1629,6 +1646,17 @@ export function createWorldgenSemanticRenderers(
   // Landmarks a scene stands in for (`setStructureHidden`), and every object placed for each, held
   // weakly: a tile that goes takes its copies with it.
   const hiddenStructures = new Set<string>();
+  // Sign objects that light their surroundings at night (`visitNightEmitters`), with whether
+  // each has been seen in a scene and when it was made. A tile is built before it joins the
+  // scene: its signs leave the set once they have been in it and are gone, or if they never join
+  // within EMITTER_JOIN_MS (a tile built and dropped).
+  const emitters = new Map<THREE.Object3D, { seen: boolean; made: number }>();
+  const EMITTER_JOIN_MS = 60_000;
+  function emitting(object: THREE.Object3D): THREE.Object3D {
+    if (object.userData.nightEmitters !== undefined)
+      emitters.set(object, { seen: false, made: performance.now() });
+    return object;
+  }
   const placedObjects = new Map<string, Set<WeakRef<THREE.Object3D>>>();
   function registerPlaced(id: string, object: THREE.Object3D): void {
     let refs = placedObjects.get(id);
@@ -1714,6 +1742,7 @@ export function createWorldgenSemanticRenderers(
           const prepared = await structureObjects.acquire(entry.asset, {
             position,
             signal: context.signal,
+            ...(entry.night !== undefined ? { night: entry.night } : {}),
           });
           held = true;
           object = structureObjects.instantiate(prepared, {
@@ -1764,6 +1793,32 @@ export function createWorldgenSemanticRenderers(
             tagTerrainObject('water', part);
         });
         group.add(object);
+        // Beams and glows belong to the placement, once: in the tile that holds its anchor.
+        const local: [number, number] = [x - context.origin[0], z - context.origin[1]];
+        if (
+          entry.night !== undefined &&
+          (entry.bounds === undefined ||
+            entry.groundCutout !== undefined ||
+            (local[0] >= 0 &&
+              local[0] < context.tileSize &&
+              local[1] >= 0 &&
+              local[1] < context.tileSize))
+        ) {
+          const extras = createModelNightExtras(entry.night, {
+            ...(materials.nightWindows !== undefined
+              ? { windows: materials.nightWindows.material }
+              : {}),
+            ...(options.nightGlowMaterial !== undefined ? { glow: options.nightGlowMaterial } : {}),
+          });
+          if (extras !== undefined) {
+            extras.name = `structure-night:${entry.id}`;
+            extras.position.set(local[0], elevation, local[1]);
+            extras.rotation.y = entry.heading ?? 0;
+            if (entry.scale !== undefined) extras.scale.set(...entry.scale);
+            registerPlaced(entry.id, extras);
+            group.add(extras);
+          }
+        }
         let refs = group.userData.structureModelRefs as string[] | undefined;
         if (refs === undefined) {
           refs = [];
@@ -2590,6 +2645,25 @@ export function createWorldgenSemanticRenderers(
         const object = ref.deref();
         if (object === undefined) refs.delete(ref);
         else object.visible = !hidden;
+      }
+    },
+    visitNightEmitters(visit): void {
+      const now = performance.now();
+      for (const [object, state] of emitters) {
+        // Shown only: every ancestor visible, up to a scene.
+        let shown = object.visible;
+        let top: THREE.Object3D = object;
+        while (top.parent !== null) {
+          top = top.parent;
+          shown &&= top.visible;
+        }
+        if (!(top as THREE.Scene).isScene) {
+          if (state.seen || now - state.made > EMITTER_JOIN_MS) emitters.delete(object);
+          continue;
+        }
+        state.seen = true;
+        const data = object.userData.nightEmitters as Float32Array | undefined;
+        if (shown && data !== undefined && object.parent !== null) visit(data, object.parent);
       }
     },
     structureFrames(x, z, radius): WorldgenStructureFrame[] {

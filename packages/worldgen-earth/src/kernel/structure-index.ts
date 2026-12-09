@@ -1,6 +1,10 @@
 /** Indexed, geographic placements for authored structure assets. Coordinates are WGS84. */
 import { dmath } from '@bendyline/molen-kernel/determinism';
-import { type BuildingMetrics, matchesWhen } from '@bendyline/molen-worldgen/kernel';
+import {
+  type BuildingMetrics,
+  type ModelNight,
+  matchesWhen,
+} from '@bendyline/molen-worldgen/kernel';
 import { MAX_STRUCTURE_GROUND_OUTLINES, validGroundOutline } from './ground-cutout';
 import { projectWgs84 } from './projection';
 import { createRegionResolver, regionStyleRules } from './region';
@@ -144,6 +148,12 @@ export interface StructurePlacement {
    * before the structure's ground has streamed in.
    */
   guideways?: StructureGuideway[];
+  /**
+   * The night look (window row, lit surfaces, glows, beams), in the model's own frame. Runtime
+   * only: the placement compiler joins it from the placement's night sheet
+   * (`molen/landmark-night@1`); a source placement never carries it.
+   */
+  night?: ModelNight;
   source: string;
   note?: string;
 }

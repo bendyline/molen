@@ -7,7 +7,7 @@
  */
 
 import type { InteriorSite } from './interior-types';
-import type { SignHours, SignLight } from './sign-night';
+import type { SignEffect, SignHours, SignLight } from './sign-night';
 
 export type Vec2 = [x: number, z: number];
 export type Vec3 = [x: number, y: number, z: number];
@@ -220,6 +220,11 @@ export interface StorefrontSign {
   /** How it lights at night (sign-night.ts); default by its style and mount. */
   light?: SignLight;
   /**
+   * How a neon sign moves (sign-night.ts `SignEffect`): steady, blinking or pulsing; default a
+   * share of neon signs by the identity's hash. Signs that are not neon ignore it.
+   */
+  effect?: SignEffect;
+  /**
    * When its business is open (sign-night.ts `SIGN_HOURS`); default whenever it is dark. A share
    * of name signs go dark at closing; the rest stay lit.
    */
@@ -228,9 +233,10 @@ export interface StorefrontSign {
 /**
  * How a storefront sign is built. `plate` is a flat board; `framed` a board with a painted line
  * inside its edge; `cabinet` a deeper box with a dark case round its face; `pill` a board with
- * round ends; `letters` no board at all: the letters stand on the fascia over their own shadow.
+ * round ends; `letters` no board at all: the letters stand on the fascia over their own shadow;
+ * `marquee` a cabinet whose wide case carries a border of bulbs that chase round it at night.
  */
-export type StorefrontSignStyle = 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters';
+export type StorefrontSignStyle = 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters' | 'marquee';
 export interface StorefrontSignLine {
   text: string;
   /** Above the name rather than under it. */

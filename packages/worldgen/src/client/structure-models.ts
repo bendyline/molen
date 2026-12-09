@@ -1,6 +1,7 @@
 import { enableSnowCover, snowCoverAmount } from '@bendyline/molen-client/snow';
 import * as THREE from 'three';
 import type { GlbSharedSurface } from '../kernel/glb';
+import type { ModelNight } from '../kernel/model-night';
 import type { ModelLoader } from './instanced-models';
 import type { NightWindowLighting } from './night-windows';
 
@@ -32,6 +33,11 @@ function settleSnow(scene: THREE.Object3D): void {
 export interface StructureModelLibraryOptions {
   /** Night layers for tagged glass/lamp materials. Caller owns the controller. */
   nightWindows?: NightWindowLighting;
+  /**
+   * The night look a model loaded under `key` takes (its windows' row and its lit surfaces).
+   * Default: the `night` its first acquirer passed.
+   */
+  nightOf?: (key: string) => ModelNight | undefined;
   /** Borrow a shared material owned by the caller. Undefined preserves the GLB's fallback.
    * The returned material must outlive acquired models and may upgrade progressively. */
   resolveSurface?: (surface: GlbSharedSurface) => THREE.Material | undefined;
@@ -53,6 +59,11 @@ export interface StructureAcquireOptions {
   signal?: AbortSignal;
   /** Metric world coordinates, before renderer floating-origin adjustment. */
   position?: readonly [number, number, number];
+  /**
+   * The placement's authored night look, applied as the model loads (night-windows.ts
+   * `attachModel`). A model is loaded once for all its placements: the first acquirer's counts.
+   */
+  night?: ModelNight;
 }
 
 export interface StructureInstanceOptions {
@@ -157,6 +168,7 @@ export class StructureModelLibrary {
   private readonly imageOwners = new Map<ImageBitmap, Set<THREE.Object3D>>();
   private readonly externalImages = new WeakSet<ImageBitmap>();
   private readonly closedImages = new WeakSet<ImageBitmap>();
+  private readonly nights = new Map<string, ModelNight>();
 
   constructor(
     private readonly loadModel: ModelLoader,
@@ -259,9 +271,10 @@ export class StructureModelLibrary {
     this.releaseImages(scene, disposeMaterials(original, retained));
   }
 
-  async acquire(ref: string): Promise<StructureModel> {
+  async acquire(ref: string, options: StructureAcquireOptions = {}): Promise<StructureModel> {
     if (this.disposed) throw new Error('Structure model library is disposed');
     this.references.set(ref, (this.references.get(ref) ?? 0) + 1);
+    if (options.night !== undefined && !this.nights.has(ref)) this.nights.set(ref, options.night);
     try {
       const ready = this.ready.get(ref);
       if (ready) return ready;
@@ -299,7 +312,10 @@ export class StructureModelLibrary {
                 const borrowed = this.borrowed.get(scene) ?? new Set<THREE.Material>();
                 borrowed.add(this.options.nightWindows.material);
                 this.borrowed.set(scene, borrowed);
-                this.options.nightWindows.attachModel(scene);
+                this.options.nightWindows.attachModel(
+                  scene,
+                  this.options.nightOf ? this.options.nightOf(ref) : this.nights.get(ref),
+                );
               }
               this.bindSurfaces(scene);
               settleSnow(scene);
@@ -339,6 +355,7 @@ export class StructureModelLibrary {
       return;
     }
     this.references.delete(ref);
+    this.nights.delete(ref);
     const evict = (): void => {
       if (this.references.has(ref)) return;
       const model = this.ready.get(ref);

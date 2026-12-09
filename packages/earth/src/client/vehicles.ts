@@ -59,6 +59,7 @@ import {
   VehicleState,
   type VehicleStateData,
   type VehicleSurface,
+  vehicleBrakeApplied,
   vehicleLocalPoint,
   vehicleRotation,
   vehicleSurface,
@@ -2507,6 +2508,16 @@ export class EarthVehicles {
       visual.object.quaternion.fromArray(t.rot);
       visual.updateShadows(id === seated ? this.shadowTexel : undefined);
       const input = this.world.get(id, BoatInput) ?? this.world.get(id, VehicleInput);
+      // As the step brakes: the brake key, or the gas held against the way it rolls.
+      const driving = this.world.get(id, VehicleInput);
+      const braking =
+        driving !== undefined && !this.world.has(id, Boat)
+          ? vehicleBrakeApplied(
+              driving,
+              state.speed,
+              this.world.get(id, Vehicle)?.spec.cycle !== undefined,
+            )
+          : 0;
       visual.update(
         state.steer,
         typeof state.wheelAngle === 'number' ? state.wheelAngle : 0,
@@ -2516,7 +2527,7 @@ export class EarthVehicles {
           pitch: state.pitch,
           roll: state.roll,
           throttle: input?.throttle,
-          brake: Number(input?.brake ?? false),
+          brake: braking,
           bodyRoll: typeof state.bodyRoll === 'number' ? state.bodyRoll : 0,
           bodyPitch: typeof state.bodyPitch === 'number' ? state.bodyPitch : 0,
           bodyHeave: typeof state.bodyHeave === 'number' ? state.bodyHeave : 0,

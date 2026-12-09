@@ -13,7 +13,15 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import type { AtlasTextLayout, GlyphAtlasSet } from '@bendyline/molen-materials/text';
 import type { PropPlacement } from './props';
 import { SRGB_TO_LINEAR_BYTE } from './schema-common';
-import { SIGN_DARK, type SignNightBytes, signLight, signNightBytes } from './sign-night';
+import {
+  SIGN_DARK,
+  SIGN_GLOW_MAX,
+  type SignNightBytes,
+  signEffectByte,
+  signGlowByte,
+  signLight,
+  signNightBytes,
+} from './sign-night';
 import type { StorefrontSign, StorefrontSignStyle } from './types';
 
 /** A named sign's place on a facade (from `buildStorefronts`), before its name is laid out. */
@@ -81,7 +89,19 @@ export interface SignMeshBuffers {
   plateHeight: number;
   /** Signs in the mesh. */
   count: number;
+  /**
+   * Each lit sign as a source of light (`SIGN_EMITTER_STRIDE` floats; signs that never light
+   * have none): where its light comes from, a little in front of its lit faces; the way it
+   * faces (x, z); its lit area, m²; its mean lit colour times its glow (linear r, g, b); and its
+   * hours code plus 16 times its seed (0-127), for `signOpenAt`.
+   */
+  emitters?: Float32Array;
 }
+
+/** Floats a sign emitter takes (`SignMeshBuffers.emitters`). */
+export const SIGN_EMITTER_STRIDE = 10;
+/** How far in front of a sign's lit faces its light is placed, m. */
+const EMITTER_OUT = 1;
 
 /** The fascia band's face, and how far a board's back sits inside it, meters from the wall. */
 const FASCIA_FRONT = 0.24;
@@ -103,6 +123,17 @@ const FRAME_INSET = 0.07;
 const FRAME_LINE = 0.035;
 /** A cabinet's rim round its face. */
 const CABINET_RIM = 0.05;
+/**
+ * A marquee: its case is this wide (a share of the plate height) and carries bulbs this big,
+ * about this far apart, and this bright; each bulb's blink is this much of a cycle behind the one
+ * before, so a dark gap runs round the border (sign-night.ts `blink`, 2.4 s a cycle).
+ */
+const MARQUEE_RIM = 0.17;
+const MARQUEE_BULB = 0.075;
+const MARQUEE_SPACING = 0.22;
+const MARQUEE_GLOW = 1.8;
+const MARQUEE_STEP = 0.1;
+const MARQUEE_BULB_COLOR = '#ffe2a0';
 /** Segments in each round end of a capsule. */
 const PILL_SEGMENTS = 6;
 /** Mounted letters' shadow: its offset down and to the right. */
@@ -154,6 +185,7 @@ const STYLES: Record<StorefrontSignStyle, StyleSpec> = {
   cabinet: { board: true, front: 0.42, marginX: 0.28, marginY: 0.14 },
   pill: { board: true, front: 0.32, marginX: 0.46, marginY: 0.13 },
   letters: { board: false, front: FASCIA_FRONT, marginX: 0.1, marginY: 0.05 },
+  marquee: { board: true, front: 0.42, marginX: 0.36, marginY: 0.24 },
 };
 
 export type Rgb = [number, number, number];
@@ -184,6 +216,13 @@ export class SignBuilder {
   readonly letters: number[] = [];
   /** How what is built next lights at night (sign-night.ts); dark until a sign sets it. */
   night: SignNightBytes = { ...SIGN_DARK };
+  /** The first vertex of each sign, in the order built: where one sign's emitter ends. */
+  readonly marks: number[] = [];
+
+  /** Begin a sign: its light is measured apart from the one before (`emitters`). */
+  mark(): void {
+    this.marks.push(this.positions.length / 3);
+  }
 
   /** Build with faces dark: a board's edges, a cabinet's case, posts, arms and brackets. */
   dark(draw: () => void): void {
@@ -609,6 +648,45 @@ export function lineFrame(
     face(out, frame, x0, y0, x1, y1, depth, color);
 }
 
+/**
+ * A marquee's bulbs, round the rectangle (±x, ±y) on its case, a plate height `h` apart about
+ * `MARQUEE_SPACING`: each lit with its own seed a step on from the last, so at night they blink
+ * in turn and a dark gap runs round the border. The sign's hours still hold.
+ */
+export function marqueeBulbs(
+  out: SignBuilder,
+  frame: Frame,
+  x: number,
+  y: number,
+  h: number,
+  front: number,
+): void {
+  const size = (MARQUEE_BULB * h) / 2;
+  const across = Math.max(2, Math.round((2 * x) / (MARQUEE_SPACING * h)));
+  const up = Math.max(1, Math.round((2 * y) / (MARQUEE_SPACING * h)));
+  const points: [number, number][] = [];
+  // Clockwise from the top left: along the top, down the right, back along the bottom, up the left.
+  for (let i = 0; i < across; i++) points.push([-x + (2 * x * i) / across, y]);
+  for (let i = 0; i < up; i++) points.push([x, y - (2 * y * i) / up]);
+  for (let i = 0; i < across; i++) points.push([x - (2 * x * i) / across, -y]);
+  for (let i = 0; i < up; i++) points.push([-x, -y + (2 * y * i) / up]);
+  const saved = out.night;
+  const color = linear(MARQUEE_BULB_COLOR);
+  const glow = signGlowByte(MARQUEE_GLOW);
+  const hours = saved.hours & 15;
+  for (const [i, [px, py]] of points.entries()) {
+    const step = (i * MARQUEE_STEP) % 1;
+    out.night = {
+      face: glow,
+      letters: glow,
+      hours: signEffectByte(hours, 'blink'),
+      seed: (saved.seed + Math.round(step * 127)) & 0x7f,
+    };
+    face(out, frame, px - size, py - size, px + size, py + size, front + BAND_PROUD, color);
+  }
+  out.night = saved;
+}
+
 /** One letter's quad on a board: its corners' box, and each corner's texture coordinates. */
 export interface TurnedGlyph {
   box: [number, number, number, number];
@@ -966,6 +1044,7 @@ export function finishSignMesh(
       if (value > (bounds[axis + 3] as number)) bounds[axis + 3] = value;
     }
   const Index = vertices <= 65535 ? Uint16Array : Uint32Array;
+  const emitters = signEmitters(out);
   return {
     positions,
     normals: new Int8Array(out.normals),
@@ -978,7 +1057,81 @@ export function finishSignMesh(
     capHeight,
     plateHeight,
     count,
+    ...(emitters !== undefined ? { emitters } : {}),
   };
+}
+
+/**
+ * One emitter for each marked sign with a lit vertex: the box round its lit vertices, the mean
+ * of their outward normals, and their colour (a lit vertex's ink: a face's own colour, a
+ * letter's) weighted by glow. Undefined when nothing was marked or nothing lights.
+ */
+function signEmitters(out: SignBuilder): Float32Array | undefined {
+  if (out.marks.length === 0) return undefined;
+  const vertices = out.positions.length / 3;
+  const values: number[] = [];
+  for (let m = 0; m < out.marks.length; m++) {
+    const start = out.marks[m] as number;
+    const end = m + 1 < out.marks.length ? (out.marks[m + 1] as number) : vertices;
+    let lit = 0,
+      glows = 0,
+      r = 0,
+      g = 0,
+      b = 0,
+      nx = 0,
+      nz = 0,
+      code = -1;
+    let minX = Infinity,
+      minY = Infinity,
+      minZ = Infinity,
+      maxX = -Infinity,
+      maxY = -Infinity,
+      maxZ = -Infinity;
+    for (let v = start; v < end; v++) {
+      const byte = out.plate[v * 4 + 3] as number;
+      if (byte === 0) continue;
+      const glow = (byte / 255) * SIGN_GLOW_MAX;
+      lit++;
+      glows += glow;
+      r += ((out.ink[v * 4] as number) / 255) * glow;
+      g += ((out.ink[v * 4 + 1] as number) / 255) * glow;
+      b += ((out.ink[v * 4 + 2] as number) / 255) * glow;
+      nx += out.normals[v * 4] as number;
+      nz += out.normals[v * 4 + 2] as number;
+      if (code < 0)
+        code =
+          ((out.ink[v * 4 + 3] as number) & 15) + 16 * ((out.normals[v * 4 + 3] as number) & 0x7f);
+      const x = out.positions[v * 3] as number,
+        y = out.positions[v * 3 + 1] as number,
+        z = out.positions[v * 3 + 2] as number;
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+      minZ = Math.min(minZ, z);
+      maxZ = Math.max(maxZ, z);
+    }
+    if (lit === 0) continue;
+    const length = Math.hypot(nx, nz);
+    const ox = length > 0 ? nx / length : 0,
+      oz = length > 0 ? nz / length : 0;
+    const across = Math.hypot(maxX - minX, maxZ - minZ);
+    const area = Math.max(0.05, across * (maxY - minY));
+    const mean = glows / lit;
+    values.push(
+      (minX + maxX) / 2 + ox * EMITTER_OUT,
+      (minY + maxY) / 2,
+      (minZ + maxZ) / 2 + oz * EMITTER_OUT,
+      ox,
+      oz,
+      area,
+      (r / glows) * mean,
+      (g / glows) * mean,
+      (b / glows) * mean,
+      code,
+    );
+  }
+  return values.length > 0 ? new Float32Array(values) : undefined;
 }
 
 /** A stacked tenant's board, edge-on to the wall, its name set down it. */
@@ -1103,11 +1256,13 @@ export function buildSignMesh(
   for (const placement of placements) {
     if (count >= maxSigns) break;
     const { sign, height: h } = placement;
+    out.mark();
     out.night = signNightBytes(
       signLight(sign, placement.mount, placement.identity),
       placement.identity,
       sign.hours,
       placement.open === true,
+      sign.effect,
     );
     if (placement.mount === 'projecting') {
       const cap = projectingSign(out, placement, glyphs);
@@ -1123,7 +1278,7 @@ export function buildSignMesh(
     const style = STYLES[sign.style ?? 'plate'];
     const kind = sign.style ?? 'plate';
     const banded = sign.stripe !== undefined && (kind === 'plate' || kind === 'cabinet');
-    const rim = kind === 'cabinet' ? CABINET_RIM * h : 0;
+    const rim = kind === 'cabinet' ? CABINET_RIM * h : kind === 'marquee' ? MARQUEE_RIM * h : 0;
     const band = banded ? BAND * h : 0;
     // The letters' box: inside the margins, and above the band with room to spare.
     const bottom = -h / 2 + (band > 0 ? rim + band + BAND_CLEAR * h : style.marginY * h);
@@ -1174,19 +1329,20 @@ export function buildSignMesh(
         ? linear(sign.trim)
         : kind === 'framed'
           ? ink
-          : shade(plate, kind === 'cabinet' ? 0.3 : 0.4);
+          : shade(plate, kind === 'cabinet' || kind === 'marquee' ? 0.3 : 0.4);
     const front = style.front;
     if (roof)
       out.dark(() => roofFrame(out, frame, w, half, placement.posts ?? 0, !style.board, trim));
     if (style.board) {
       if (kind === 'pill') pillBoard(out, frame, w, half, PLATE_BACK, front, plate);
-      else if (kind === 'cabinet') {
+      else if (kind === 'cabinet' || kind === 'marquee') {
         // A lit box: a dark case, its face set inside a rim.
         out.dark(() => {
           face(out, frame, -w, -half, w, half, front, trim);
           boardSides(out, frame, w, half, PLATE_BACK, front, trim);
         });
         face(out, frame, -w + rim, -half + rim, w - rim, half - rim, front + BAND_PROUD / 2, plate);
+        if (kind === 'marquee') marqueeBulbs(out, frame, w - rim / 2, half - rim / 2, h, front);
       } else {
         face(out, frame, -w, -half, w, half, front, plate);
         out.dark(() => boardSides(out, frame, w, half, PLATE_BACK, front, plate));
@@ -1281,7 +1437,15 @@ export function buildSignMesh(
 /** The sign mesh's ArrayBuffers, for posting across a worker boundary. */
 export function signMeshTransferables(mesh: SignMeshBuffers | undefined): ArrayBuffer[] {
   if (mesh === undefined) return [];
-  return [mesh.positions, mesh.normals, mesh.uvs, mesh.plate, mesh.ink, mesh.indices]
+  return [
+    mesh.positions,
+    mesh.normals,
+    mesh.uvs,
+    mesh.plate,
+    mesh.ink,
+    mesh.indices,
+    ...(mesh.emitters !== undefined ? [mesh.emitters] : []),
+  ]
     .map((array) => array.buffer)
     .filter((buffer): buffer is ArrayBuffer => buffer instanceof ArrayBuffer);
 }

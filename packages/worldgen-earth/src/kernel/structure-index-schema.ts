@@ -7,6 +7,7 @@ import {
   isStructureViewingDateRange,
 } from './structure-date';
 import { STRUCTURE_GUIDEWAY_LIMITS, structureGuidewayProblems } from './structure-guideways';
+import { structureNightSchema } from './structure-night-schema';
 import {
   STRUCTURE_PORTAL_LIMITS,
   STRUCTURE_PORTAL_REACH,
@@ -428,6 +429,9 @@ const placementSchema = (runtime: boolean) =>
         .describe(
           "A scene that plays in the model's place near the viewer, in the model's frame; the model is not drawn meanwhile.",
         ),
+      // Runtime only: joined from the placement's night sheet (`molen/landmark-night@1`), so a
+      // night look never moves the placement's own review.
+      night: runtime ? structureNightSchema.optional() : z.never().optional(),
       source: z.string().url(),
       note: runtime ? z.never().optional() : z.string().optional(),
     })

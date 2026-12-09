@@ -519,7 +519,7 @@ export function roadsideBoards(input: RoadsideBoardsInput): BoardRequest[] {
         candidate.screen === true ||
         (candidate.mapped !== true &&
           board.mount === 'pole' &&
-          unit01(candidate.seed, 7) < DIGITAL_BULLETINS);
+          unit01(candidate.seed, 7) < (profile.night?.digital ?? DIGITAL_BULLETINS));
       if (screen)
         return {
           identity,

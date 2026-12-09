@@ -14,6 +14,7 @@ import {
   ringCentroid,
   type SignHours,
   type StorefrontRequest,
+  type StorefrontSign,
   unit01,
   type Vec2,
 } from '@bendyline/molen-worldgen/kernel';
@@ -21,7 +22,7 @@ import type { BuildingPiece } from './building-parts';
 import type { BusinessCatalog, ResolvedBusiness } from './business-catalog';
 import type { BusinessCategory } from './business-catalog-schema';
 import type { NamedSign, SignNamer } from './sign-names';
-import type { SignageStorefront } from './signage-schema';
+import type { SignageNight, SignageStorefront } from './signage-schema';
 
 /** Places that keep evening hours by their mapped class, whatever their catalog category. */
 const NIGHTLIFE = new Set(['bar', 'pub', 'nightclub', 'biergarten', 'casino']);
@@ -31,6 +32,9 @@ const NIGHTLIFE = new Set(['bar', 'pub', 'nightclub', 'biergarten', 'casino']);
  * typical hours, as no opening hours are mapped here.
  */
 export function businessHours(category: BusinessCategory, poiClass: string | undefined): SignHours {
+  // Casinos and hotels never close; theatres and clubs keep evening hours.
+  if (category === 'casino' || category === 'hotel') return 'allHours';
+  if (category === 'nightlife' || category === 'theatre') return 'nightlife';
   if (poiClass !== undefined && NIGHTLIFE.has(poiClass)) return 'nightlife';
   if (poiClass === 'fast_food') return 'fastFood';
   if (poiClass === 'fuel') return 'allHours';
@@ -46,6 +50,35 @@ export function businessHours(category: BusinessCategory, poiClass: string | und
     default:
       return 'retail';
   }
+}
+
+/**
+ * A named sign's light and movement by the signage's night shares: names in mounted letters
+ * are neon for its `neon` share, and neon for its `animated` share blinks or pulses. Without a
+ * share the engine chooses as everywhere (worldgen `signLight`, `signEffect`).
+ */
+export function signNightShares(
+  sign: Pick<StorefrontSign, 'style'>,
+  key: string,
+  night: SignageNight | undefined,
+): Pick<StorefrontSign, 'light' | 'effect'> {
+  if (night === undefined || (sign.style ?? 'plate') !== 'letters') return {};
+  const draw = (salt: string): number => unit01(hashString(`${salt}:${key}`) >>> 0, 0);
+  return {
+    ...(night.neon !== undefined
+      ? { light: draw('night-neon') < night.neon ? ('neon' as const) : ('letters' as const) }
+      : {}),
+    ...(night.animated !== undefined
+      ? {
+          effect:
+            draw('night-animated') >= night.animated
+              ? ('neon' as const)
+              : draw('night-effect') < 0.5
+                ? ('blink' as const)
+                : ('pulse' as const),
+        }
+      : {}),
+  };
 }
 
 /** Small shops that may hang an OPEN sign in the window, and the share that do. */
@@ -266,6 +299,8 @@ export function applyBusinessAppearance(
   signage?: SignageStorefront,
   /** The signage's copy language (`en` the default), for OPEN signs. */
   language?: string,
+  /** The signage's night shares; omitted ones keep the engine's defaults. */
+  night?: SignageNight,
 ): void {
   if (!occupants.length) return;
   const openText = signage !== undefined ? OPEN_TEXT[language ?? 'en'] : undefined;
@@ -397,7 +432,9 @@ export function applyBusinessAppearance(
         // A chain's accent is its descriptor's.
         accent: sign?.accent ?? o.business.accent,
         width: standalone ? (o.business.width ?? 18) : (o.business.sharedWidth ?? 9),
-        ...(sign !== undefined ? { sign: { ...sign.sign, hours } } : {}),
+        ...(sign !== undefined
+          ? { sign: { ...sign.sign, hours, ...signNightShares(sign.sign, identity(o.poi), night) } }
+          : {}),
         ...(open ? { open: { text: openText as string, hours } } : {}),
       };
     });

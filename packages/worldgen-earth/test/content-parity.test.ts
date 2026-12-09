@@ -7,7 +7,7 @@ import { PLACES } from './helpers/pack';
 describe('earth content parity', () => {
   it('keeps the business catalog hash', () => {
     expect(PLACES.businesses.hash).toBe(
-      'sha256:68e93df7a0e1b17030909c2b5d80cd91ea550639fc7cf81b89a8fe4e06d7a927',
+      'sha256:0e42d3eddfa8204b0272f8261154dbdd204c3473e845cf198d8e90129f7e3f95',
     );
   });
 });

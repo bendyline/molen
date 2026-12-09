@@ -112,6 +112,15 @@ export type { LotBuildingPlan, LotPlanChoice, LotPlanKind } from './kernel/lot-p
 export { createLotBuildingPlan, LOT_PLAN_KINDS } from './kernel/lot-plans';
 export type { BuilderMark } from './kernel/mesh-buffers';
 export { MeshBufferBuilder } from './kernel/mesh-buffers';
+export type {
+  ModelNight,
+  ModelNightBeam,
+  ModelNightEffect,
+  ModelNightGlow,
+  ModelNightSelect,
+  ModelNightSurface,
+} from './kernel/model-night';
+export { MODEL_NIGHT_EFFECTS, MODEL_NIGHT_LIMITS } from './kernel/model-night';
 export { type PlantSeason, seasonalPlantId, seasonalPlantPresets } from './kernel/plant-seasons';
 export type { PlantPreset } from './kernel/plant-types';
 export { isSoftPlant, plantPresetSchema } from './kernel/plant-types';
@@ -284,7 +293,7 @@ export type { PropPlacement } from './kernel/props';
 export type { BuildingRecipe, RecipePart, RecipeProp, RecipeRoof } from './kernel/recipe';
 export { buildingMetrics, MAX_PARAPET_HEIGHT } from './kernel/recipe';
 export type { SignMeshBuffers, SignPlacement } from './kernel/sign-mesh';
-export { buildSignMesh, signMeshTransferables } from './kernel/sign-mesh';
+export { buildSignMesh, SIGN_EMITTER_STRIDE, signMeshTransferables } from './kernel/sign-mesh';
 export type {
   BoardLight,
   SignEffect,

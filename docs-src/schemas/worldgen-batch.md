@@ -403,14 +403,15 @@ A serialized generation request: labeled building outlines, optional labeled pol
                       "maximum": 0.5
                     },
                     "style": {
-                      "description": "A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, or letters mounted on the fascia with no board.",
+                      "description": "A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, letters mounted on the fascia with no board, or a marquee: a cabinet with a border of chasing bulbs.",
                       "type": "string",
                       "enum": [
                         "plate",
                         "framed",
                         "cabinet",
                         "pill",
-                        "letters"
+                        "letters",
+                        "marquee"
                       ]
                     },
                     "trim": {
@@ -521,6 +522,16 @@ A serialized generation request: labeled building outlines, optional labeled pol
                         "neon"
                       ]
                     },
+                    "effect": {
+                      "description": "How a neon sign moves; default a share of neon signs by the identity's hash.",
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "neon",
+                        "blink",
+                        "pulse"
+                      ]
+                    },
                     "hours": {
                       "description": "When its business is open; default whenever it is dark.",
                       "type": "string",
@@ -623,6 +634,26 @@ A serialized generation request: labeled building outlines, optional labeled pol
               "type": "string",
               "minLength": 1
             }
+          },
+          "night": {
+            "description": "Who lives behind its windows, for how many are lit by the hour.",
+            "type": "object",
+            "properties": {
+              "row": {
+                "type": "string",
+                "enum": [
+                  "home",
+                  "work",
+                  "shop",
+                  "late",
+                  "always"
+                ]
+              }
+            },
+            "required": [
+              "row"
+            ],
+            "additionalProperties": false
           },
           "parking": {
             "type": "object",

@@ -92,10 +92,15 @@ export function createSignMeshObject(
   near.add(range(plates, signs.indices.length - plates, letters, 'letters'));
   near.updateMatrix();
   near.matrixAutoUpdate = false;
+  // Its lit signs as sources of light (`SignMeshBuffers.emitters`), in its parent's frame.
+  const lit = (object: THREE.Object3D): THREE.Object3D => {
+    if (signs.emitters !== undefined) object.userData.nightEmitters = signs.emitters;
+    return object;
+  };
   if (policy === undefined) {
     near.position.copy(center);
     near.updateMatrix();
-    return near;
+    return lit(near);
   }
   // Fixed pixel sizes rather than the policy's error budget: a sign is legible or it is not.
   const pixels: ScreenSpaceLodPolicy = {
@@ -115,5 +120,5 @@ export function createSignMeshObject(
   lod.addDetail(nothing, Math.max(lettered * 1.001, signs.plateHeight / SIGN_PLATE_PIXELS));
   lod.updateMatrix();
   lod.matrixAutoUpdate = false;
-  return lod;
+  return lit(lod);
 }

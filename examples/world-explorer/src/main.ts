@@ -1755,6 +1755,8 @@ async function main(): Promise<void> {
   // visibility pass, surface rebuilds, a shadow map) stacked into one long frame at every change;
   // the frame loop applies them a frame apart instead. Startup and the menu apply them at once.
   const levelSteps: Array<() => void> = [];
+  // The night lighting's lamp budget, once it exists (it is made after the first level applies).
+  let applyNightLampBudget: ((level: number) => void) | undefined;
   const applyPerformanceLevel = (staged = false): void => {
     const tier = earthPerformanceTier(performanceLevel);
     if (automaticQuality) quality = tier.quality;
@@ -1812,11 +1814,13 @@ async function main(): Promise<void> {
       },
       // Uniform-driven like shadow parking: switching rebuilds no shader.
       () => viewer.renderer.setCloudQuality(earthPerformanceTier(level).clouds),
-      () =>
+      () => {
         surfaceRenderer.setNightGlow(
           nightGlowMaterial,
           earthNightBudget(earthPerformanceTier(level).nightLights).glowReach,
-        ),
+        );
+        applyNightLampBudget?.(level);
+      },
     ];
     levelSteps.length = 0;
     if (staged) levelSteps.push(...steps);
@@ -2170,7 +2174,17 @@ async function main(): Promise<void> {
       aircraftTypeIds.has(type) && content.types.isLoaded(type)
         ? content.types.component<{ spec: AircraftSpec }>(type, 'aircraft').spec
         : undefined,
+    // Lit signs spill their colour on the street round them.
+    emitters: { visitNightEmitters: (visit) => worldgen?.visitNightEmitters(visit) },
+    // Traffic drawn in full lights its own lenses; its types' lamps place the rest.
+    traffic: {
+      modelled: (id) => ambient?.renderer.modelled(id) === true,
+      lampsOf: (type) => ambient?.renderer.lampsOf(type),
+    },
   });
+  applyNightLampBudget = (level) =>
+    nightLighting.setBudget(earthNightBudget(earthPerformanceTier(level).nightLights));
+  applyNightLampBudget(performanceLevel);
   // Lit runways at night: edge, threshold, end, centreline and approach lights as points.
   const airportLights = content.airports
     ? new EarthAirportLights({
@@ -3593,6 +3607,7 @@ async function main(): Promise<void> {
       direction: viewDirection,
       factor: night,
       drivenVehicleId: vehicles.mountedId,
+      hour: viewer.renderer.night.molenNight.value.y,
     });
     // A lit city's glow on its own horizon, haze and cloud bases.
     viewer.renderer.sky?.setSkyGlow(nightLighting.cityGlow);

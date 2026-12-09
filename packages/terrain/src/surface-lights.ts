@@ -19,6 +19,16 @@ const HEAD = new THREE.BoxGeometry(0.48, 0.12, 0.85);
 const POST_HEAD_SCALE = new THREE.Vector3(0.42 / 0.48, 0.46 / 0.12, 0.42 / 0.85);
 const UNIT_SCALE = new THREE.Vector3(1, 1, 1);
 const LIGHT_COLOR = '#ffe1a1';
+/**
+ * A lamp's pool of light on the ground: its radius, m, its rings (shares of the radius) and the
+ * sectors round each, and how strong its middle is at full night. The light falls off as
+ * (1 - r²)³, to nothing at the edge: a soft spread rather than a lit disc. (A 9 m pool of
+ * (1 - r²)² at 0.38 read from the air as a hard circle under every lamp.)
+ */
+const POOL_RADIUS = 12;
+const POOL_RINGS = [0, 0.25, 0.5, 0.75, 1] as const;
+const POOL_SECTORS = 12;
+const POOL_STRENGTH = 0.22;
 
 /** No point lights: two draws per tile, bounded by the surface fixture budget. */
 export function appendTerrainStreetLights(
@@ -56,12 +66,12 @@ export function appendTerrainStreetLights(
     );
     // Several rings, sampled separately, keep the pool soft and seated on sloping roads.
     const start = positions.length / 3;
-    for (const radius of [0, 0.3, 0.65, 1]) {
-      const strength = (1 - radius * radius) ** 2;
-      for (let sector = 0; sector < 16; sector++) {
-        const angle = (sector * Math.PI) / 8;
-        const x = light.x + Math.cos(angle) * radius * 9;
-        const z = light.z + Math.sin(angle) * radius * 9;
+    for (const radius of POOL_RINGS) {
+      const strength = (1 - radius * radius) ** 3;
+      for (let sector = 0; sector < POOL_SECTORS; sector++) {
+        const angle = (sector * 2 * Math.PI) / POOL_SECTORS;
+        const x = light.x + Math.cos(angle) * radius * POOL_RADIUS;
+        const z = light.z + Math.sin(angle) * radius * POOL_RADIUS;
         const y =
           context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z) +
           light.groundLift;
@@ -69,11 +79,11 @@ export function appendTerrainStreetLights(
         colors.push(tint.r * strength, tint.g * strength, tint.b * strength);
       }
     }
-    for (let ring = 0; ring < 3; ring++)
-      for (let sector = 0; sector < 16; sector++) {
-        const a = start + ring * 16 + sector;
-        const b = start + ring * 16 + ((sector + 1) % 16);
-        indices.push(a, b + 16, b, a, a + 16, b + 16);
+    for (let ring = 0; ring < POOL_RINGS.length - 1; ring++)
+      for (let sector = 0; sector < POOL_SECTORS; sector++) {
+        const a = start + ring * POOL_SECTORS + sector;
+        const b = start + ring * POOL_SECTORS + ((sector + 1) % POOL_SECTORS);
+        indices.push(a, b + POOL_SECTORS, b, a, a + POOL_SECTORS, b + POOL_SECTORS);
       }
   }
   heads.computeBoundingSphere();
@@ -184,7 +194,7 @@ export function updateTerrainStreetLights(object: THREE.Object3D, factor: number
     const material = (child as THREE.Mesh).material as THREE.MeshBasicMaterial;
     const strength =
       child.name === 'surface:night-pools'
-        ? 0.38
+        ? POOL_STRENGTH
         : ((child.userData.nightStrength as number | undefined) ?? 1);
     material.opacity = night * strength;
     material.visible = night > 0;

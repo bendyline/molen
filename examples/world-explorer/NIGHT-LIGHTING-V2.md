@@ -44,9 +44,9 @@ Rules every phase keeps:
 | 4. Points of light | Done 2026-12-09 (lamps; cars and pools open) |
 | 5. Neon, hours and OPEN | Done 2026-12-09 |
 | 6. City glow and the far grid | Done 2026-12-09 (glow; far-raster channel open) |
-| 7. Las Vegas I: buildings and landmarks | Partly done 2026-12-09: buildings by use; landmark night sheets, floods and shell tints open |
-| 8. Las Vegas II: signs and marquees | Waits on the owner (content format versions) |
-| 9. Colored light that lands | Not started |
+| 7. Las Vegas I: buildings and landmarks | Done 2026-12-09: buildings by use; night sheets for 13 Strip landmarks (generated-building floods and shell tints open) |
+| 8. Las Vegas II: signs and marquees | Done 2026-12-09 (formats bumped; resort marquees and the Kyoto charset open) |
+| 9. Colored light that lands | Done 2026-12-09 (signs; landmark fixtures and shop windows open) |
 | 10. Airfields | Done 2026-12-09 (runways; taxiways and beacons open) |
 
 **Phase 1.** The sky rig has a night fill. Measured in the explorer at the owner's two poses
@@ -177,8 +177,22 @@ glows-on/off difference is exactly the grid), on WebGL and WebGPU alike.
   aerial 25 batches, 7.0-7.7 vs 7.0-8.1 minimum. Within noise.
 - Tests: `client/test/night-glow.test.ts`, a renderer case in `terrain/test/surfaces.test.ts` (host
   material, reach, later tiles, night factor, removal) and the tier pins.
-- Open: car lenses past 150 m as glows, lamp pools with fewer vertices that hand over to the lamp
-  field, and lit-sign `emitters` (a far point for a sign whose plate is under 1.5 px). Two parked-car
+- Pools softened 2026-12-09 at the owner's word ("more diffuse and less lit circle"): 12 m and
+  (1 - r²)³ over five rings of 12 sectors at 0.22 (were 9 m, (1 - r²)² over four rings of 16 at
+  0.38): 60 vertices a lamp instead of 64, about a fifth less light, no visible edge.
+- Car lamps 2026-12-09 at the owner's word (screenshot: white and red boxes over a pickup and an
+  SUV): a car drawn as its model lights its own lenses. `createVehicleLampVisual` (client
+  `vehicle-lamps.ts`) finds the `headlights-lit` lenses and the red lenses at the rear quarter
+  (`rear-optics`, `tail-lamps`, `*-lens-red`) and lays a red glow over the latter, dim with the
+  `headlights` signal, brighter toward white with `brake`. The driven car takes both from its
+  state; traffic drawn in full (`VehicleDetail`) takes headlights at dusk and brakes from
+  `trafficBraking` (slowing past 0.8 m/s² or standing, held 0.6 s). Night lighting draws no
+  lenses for those (`AmbientRenderer.modelled`), and far stand-ins take their lamps' across and up
+  from the type's model (`lampsOf`) at the body's ends, lens-sized (0.24 by 0.09 m, were up to
+  0.48 by 0.16). A survey of the 131 road GLBs: all 129 car, truck, RV and small-vehicle types have
+  both pairs; the bus and light rail have none and keep drawn lenses.
+- Open: car lenses past 150 m as glows, lamp pools that hand over to the lamp field, and lit-sign
+  `emitters` (a far point for a sign whose plate is under 1.5 px). Two parked-car
   pins in `terrain/test/surfaces.test.ts` fail in this working tree; they hash placements driven by
   vehicle specs, which nothing here touches (the schema and kernel carry other sessions'
   uncommitted changes).
@@ -254,13 +268,124 @@ stay lit late, an office empties after work, a mall closes.
 - Tests: the row from builder to cell to pane (`night-windows.test.ts`), and a hotel tile's
   building and the use mapping (`building-use.test.ts`). worldgen 508 and worldgen-earth 754 tests
   pass.
-- Open, and the larger half: landmarks. Runtime placement entries carry no category, so landmark
-  hotels and casinos (most of the Strip) still keep home hours. The planned night sheets
-  (`content/earth/source/night/...`, `molen/landmark-night@1`, joined by
-  `build-placement-catalogs.mjs`) would carry a row and the lights each landmark is known for
-  (Sphere screen, Luxor beam, High Roller ring, floods); each needs a reference recorded before it
-  is authored. Facade floods for generated buildings and a night tint for distant shells are not
-  built either.
+- Landmarks take their row from night sheets (below). Facade floods for generated buildings and
+  a night tint for distant shells are not built.
+
+**Phase 7 (landmarks).** The Strip's landmarks light as they are known for. From 330 m over
+Tropicana Avenue at 21:00 the Sphere is an animated screen of slow colour bands, the High
+Roller's rim a ring of colour running round it, the Strat's pod turns its colours, the Eiffel
+tower is gold, MGM Grand green and Mandalay Bay gold, and the Luxor's beam stands over the city.
+
+- Night sheets: `content/earth/source/night/<gh2>/<gh3>/<placement id>.json`
+  (`molen/landmark-night@1`, registered in worldgen-earth `structure-night-schema.ts`). The
+  placement compiler checks each one against its placement and joins it, without its
+  references, as the runtime placement's `night` (`StructurePlacement.night`, runtime only; a
+  source placement that carries it is refused). No GLB, detail level or placement review moves.
+- A sheet has `windows` (a night row) and `glass` (source materials to light as windows),
+  `surfaces` (faces chosen by box, axis distance, facing and material, lit as `wash`, `cycle`,
+  `chase` or `screen`, graded from below by `rise`), `glows` (points, lines, rings) and `beams`.
+  Kernel types in worldgen `model-night.ts`; geometry in worldgen client `night-surfaces.ts`.
+- Surfaces are night-window overlay faces whose kind byte carries an effect code past the
+  schedule rows (`NIGHT_EFFECT_STRIDE`); the window shader (WebGL and TSL) draws them from the
+  tint and the night clock. They are built as the model loads (`attachModel(scene, night)`, the
+  first acquirer's sheet), so they follow every detail level and are clipped with the model per
+  tile. Beams are overlay cylinders, glows a night glow batch; both are added once, in the tile
+  that holds the anchor. `createEarthWorldgen` takes the view's glow material as
+  `nightGlowMaterial`.
+- 13 sheets: Sphere, Luxor, High Roller, Strat, Paris, Bellagio, Caesars, MGM Grand, Mandalay
+  Bay, Venetian, Wynn, Encore and Resorts World, from the references each lists; every choice no
+  source supports says so in its `covers`. The shard holding the Strip (`9qq.json`) grew from
+  152 to 158 KB (limit 192).
+- Tuned from captures: floods at 0.3-0.35 turned the Bellagio's far level (one merged material)
+  into a flat cream slab of luma 177; real floodlit walls are a small fraction of a screen's
+  brightness, so building floods are 0.1-0.2 and screens and rings 0.7-0.9.
+- Tests: `worldgen/test/client/night-surfaces.test.ts` (effect codes, selection by box, facing,
+  axis and material, rise, chase cells round the axis and across the seam, beams fade, glow
+  packing, the library applying a sheet's row and surfaces, `glass`) and the compiler's join in
+  `worldgen-earth/test/placement-compiler.test.mjs`.
+- Toned down 2026-12-09 at the owner's word ("too stark and luminescent, especially at lower
+  LODs"): from 3 km Mandalay Bay and MGM Grand were flat pastel slabs (sRGB 243,189,113 and
+  128,193,130). Their colour now comes from the glass the windows shine through (sheet
+  `glassTint`, a tint alpha of 128 that multiplies the whites; 255 still replaces them) with only
+  a faint wash (0.035); far off, every facade's window mean is dimmed to 0.55 and broken into
+  patches of four and sixteen windows (0.5-1.5 of the mean). The same view now reads amber
+  130,85,39 and dark green 8,75,42, patchy; the invented floods on Bellagio, Caesars and the
+  Venetian's front are halved (Bellagio's far slab 114,91,78 to 73,63,64).
+- Seen on the way: the Luxor's pyramid stands inside its mapped footprint's generated block
+  (`replaceFootprint: false`), so from the east the beam rises out of a box of windows. A placement
+  review question, left alone here.
+- Open: timed shows (the Eiffel's half-hourly show, Bellagio's fountains), the Welcome sign,
+  Fremont canopy and Neon Museum, and sheets for the rest of the Strip.
+
+**Phase 8.** Casinos, hotels, clubs and theatres sign their names, some under marquees, and the
+Strip and Fremont Street sign as Las Vegas does: on Fremont Street at 21:00 "D BAR" burns in
+neon beside its cocktail glass, blinking, over a red OPEN in the window.
+
+- Formats (approved 2026-12-09), each still reading the version before: `molen/business-catalog@2`
+  adds the `casino` (casino), `hotel` (hotel, motel), `nightlife` (nightclub, biergarten; bars and
+  pubs stay with restaurants so their interiors do not move) and `theatre` (theatre, cinema, arts
+  centre) categories, with four new descriptor signs (`sign.casino`, `sign.hotel`,
+  `sign.nightlife`, `sign.theatre`); `molen/sign-looks@3` adds the `marquee` style and a family for
+  each; `molen/signage@2` adds a profile's `night` shares (`neon`, `animated`, `digital`).
+- `marquee` (worldgen `sign-mesh.ts`): a cabinet in a wide case set with bulbs; each bulb blinks
+  (`blink`, 2.4 s a cycle) a tenth of the cycle behind the one before, so a dark gap runs round the
+  border. No shader change: the bulbs are faces with their own seed and effect bytes.
+- `StorefrontSign.effect` carries a neon sign's movement; worldgen-earth `signNightShares` sets
+  `light` and `effect` on names in mounted letters from the profile's shares, and the roadside
+  bulletins' screen share follows `night.digital`. Profiles without `night` sign exactly as before.
+- `las_vegas` profile (neon 0.7, animated 0.5, digital 0.6; more projecting, wall and roof signs;
+  a pylon for every free-standing shop on a main road), bound by the areas `us.nv.las_vegas_strip`
+  and `us.nv.las_vegas_downtown`. Casinos and hotels keep all hours, clubs and theatres the
+  evening. In the explorer over downtown about 1,200 marquee bulbs blink.
+- Pins moved: the business catalog and landmark catalog hashes, the landmark definition and sign
+  design digests and counts (79 and 57).
+- Tests: the marquee's stepped bulbs and the effect override (`sign-night.test.ts`), the Las Vegas
+  areas, hours of the new categories and the night shares (`worldgen-earth/test/signage.test.ts`).
+- Open: resort marquees. The Strip's resorts are cut out of the mapped buildings for their models,
+  so their casino and hotel points have no storefront to sign; a lit pylon naming each one needs
+  the cut-outs (or the points they hold) sent to the tile worker. The Kyoto glyph charset is
+  stale by 33 characters from hotel, theatre and cinema names (`node
+  scripts/build-glyph-charset.mjs kyoto ... --check`); until the Kyoto pack is rebuilt those names
+  fall back to their Latin name or descriptor.
+
+**Phase 9.** Lit signs throw their colour on the street. On Fremont Street at 21:20 "D BAR"
+warms the facade round it and the pavement in front, and the red plate under its letters takes
+the red of the OPEN sign beside the door; with the accents off the same frame's median luma falls
+from 33 to 28.
+
+- Lamp field (client `three/lamp-field.ts`, mirrored in `webgpu-lamp-field.ts`): 2,048 lamps (was
+  1,024); a lamp's fourth value is its kind times `LAMP_FIELD_KIND_STEP` (64) plus its strength
+  (`lampFieldStrength`); `setPalette` gives each of 16 kinds a colour and reach
+  (`molenLampPalette`, kind 0 the field's own). Kinds from `LAMP_FIELD_FIRST_ACCENT` (4) are
+  accents: at most `LAMP_FIELD_ACCENT_SLOTS` (4) of a cell's 16 places, and no brighter than at
+  `LAMP_FIELD_ACCENT_NEAR` (2 m), so a sign's own facade takes no hot spot. Still diffuse only.
+- Street lamps by type (`EARTH_LAMP_PALETTE`): a mast arm's light near-white (`#fff0d8`), a
+  post-top lantern's warmer (`#ffcf8c`); before, both were `#ffe1a1`.
+- Sign emitters: `buildSignMesh` and `buildBoardMesh` mark each sign (`SignBuilder.mark`) and
+  `finishSignMesh` adds `SignMeshBuffers.emitters` (`SIGN_EMITTER_STRIDE` 10 floats a lit sign:
+  1 m in front of its lit faces, its facing, lit area, glow-weighted lit colour, hours and seed).
+  The sign object carries them (`userData.nightEmitters`); the worldgen layer's
+  `visitNightEmitters` visits shown tiles' signs and boards.
+- `EarthNightLighting` takes them as `emitters`, keeps the nearest open ones (the shader's own
+  hours test on `frame.hour`) within the budget's reach, matches each to one of twelve accent hues
+  (`accentKind`) and gives it a strength of its brightest channel times its lit area times 0.012,
+  after the street lamps. `setBudget(earthNightBudget(step))`: Economy 1,024 lamps and no accents,
+  Balanced 1,024 and 128 within 120 m, High 1,536 and 384 within 250 m. Both hosts set it at
+  setup and on each tier change, and pass the hour.
+- Tuned from captures: at 0.08 and 0.6 m out the bar's name floodlit its own facade (median luma
+  28 to 53); at 0.012, 1 m out and a 2 m near distance it reads as a sign's glow.
+- Found on the way: the worldgen layer registered sign objects before their tile joined the
+  scene, and the first visit dropped them as gone; an object now leaves only once it has been in
+  the scene and is not, or after a minute if it never joins.
+- Cost (WebGL, High, 1440x900, interleaved four times in one page): Fremont Street at eye
+  height, GPU median 8.2-8.4 ms with accents and 7.8-8.2 without; the Strip from 240 m, 11.0-13.3
+  and 11.2-13.4 (no sign near enough to land).
+- Tests: kinds, palette and accent slots (`client/test/lamp-field.test.ts`), a sign's emitter and
+  a dark board's none (`worldgen/test/kernel/sign-night.test.ts`), the accents chosen by reach,
+  hour and budget with their hues and strengths (`earth/test/night-spill.test.ts`), the budget
+  pins (`look.test.ts`). The `night-lighting` golden passes.
+- Open: landmark fixtures (a night sheet's floods spilling on the plaza), shop windows' spill on
+  the pavement, and a far form for signs under a pixel (their glow points).
 
 **Phase 10.** Lit runways at night. From 1,100 m west of Las Vegas's airport (KLAS) its four
 runways read as an airfield: white edge lines, centrelines, green and red bars and approach lines
@@ -424,19 +549,26 @@ Decided 2026-12-08:
    earns it.
 4. **Order:** the phases in order, reporting at the end of each.
 
+Decided 2026-12-09:
+
+5. **Formats:** bump `molen/business-catalog` to @2, `molen/sign-looks` to @3 and
+   `molen/signage` to @2 for phase 8.
+6. **Landmark night sheets:** start them as a new content format, `molen/landmark-night@1`, with a
+   reference recorded for each landmark before it is authored.
+
 Assumed until changed:
 
-5. A full Moon gives about twice the moonless light, with no Moon shadows.
-6. Resort marquees show the name only, in a drawn family look, with no per-resort palette or logos.
-7. The Sphere shows procedural bands and gradients only.
-8. Lowering `minLevel` for the Sphere and High Roller (so they read from the air) needs a
-   placement re-review each; asked before it is done.
-9. Window schedule: homes peak at 20:00 and fall to about 45% by midnight; offices to 20% after
-   22:00; solar local time.
-10. New schema fields are public and off by default; `signage`, `sign-looks` and
-    `business-catalog` formats bump a version when they change (asked first).
-11. New Las Vegas landmarks, in order: Welcome sign, Fremont canopy, Neon Museum (invented signs).
-12. About one neon sign in ten animates outside Las Vegas, and every digital board cycles.
+7. A full Moon gives about twice the moonless light, with no Moon shadows.
+8. Resort marquees show the name only, in a drawn family look, with no per-resort palette or logos.
+9. The Sphere shows procedural bands and gradients only.
+10. Lowering `minLevel` for the Sphere and High Roller (so they read from the air) needs a
+    placement re-review each; asked before it is done.
+11. Window schedule: homes peak at 20:00 and fall to about 45% by midnight; offices to 20% after
+    22:00; solar local time.
+12. New schema fields are public and off by default; `signage`, `sign-looks` and
+    `business-catalog` formats bump a version when they change (asked and approved 2026-12-09).
+13. New Las Vegas landmarks, in order: Welcome sign, Fremont canopy, Neon Museum (invented signs).
+14. About one neon sign in ten animates outside Las Vegas, and every digital board cycles.
 
 ## References
 

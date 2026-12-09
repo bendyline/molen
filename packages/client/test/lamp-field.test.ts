@@ -2,13 +2,18 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import {
   injectLampField,
+  LAMP_FIELD_ACCENT_SLOTS,
   LAMP_FIELD_BEAM_VECTORS,
   LAMP_FIELD_CELL_TEXELS,
   LAMP_FIELD_CELLS,
+  LAMP_FIELD_FIRST_ACCENT,
+  LAMP_FIELD_GLSL,
+  LAMP_FIELD_KIND_STEP,
   LAMP_FIELD_MAX_BEAMS,
   LAMP_FIELD_SLOTS,
   LAMP_FIELD_WIDTH,
   LampField,
+  lampFieldStrength,
 } from '../src/three/lamp-field';
 
 /** three's point light falloff with a cutoff, decay 2 (getDistanceAttenuation). */
@@ -200,6 +205,52 @@ describe('lamp field', () => {
     const worstKept = Math.max(...listed.map(away));
     for (let i = 0; i < 30; i++)
       if (!listed.includes(i)) expect(away(i)).toBeGreaterThanOrEqual(worstKept);
+  });
+
+  it('gives the accents of a crowded cell at most their slots, and street lamps the rest', () => {
+    const field = new LampField();
+    field.setPalette([
+      undefined,
+      { color: '#ffb060' },
+      undefined,
+      undefined,
+      { color: '#ff2040', reach: 18 },
+    ]);
+    const accent = lampFieldStrength(LAMP_FIELD_FIRST_ACCENT, 2);
+    const lamps: number[] = [];
+    // Twenty street lamps and ten accents round the middle cell; a far lamp sizes the grid.
+    for (let i = 0; i < 20; i++)
+      lamps.push(Math.cos(i) * (1 + i * 0.05), 5, Math.sin(i) * (1 + i * 0.05), 1);
+    for (let i = 0; i < 10; i++)
+      lamps.push(Math.cos(i + 0.5) * (0.5 + i * 0.05), 3, Math.sin(i + 0.5) * 0.5, accent);
+    lamps.push(400, 5, 400, 1);
+    field.setLamps(lamps);
+    const data = field.uniforms.molenLampData.value.image.data as Float32Array;
+    const grid = field.uniforms.molenLampGrid.value;
+    const cx = Math.floor(-grid.x / grid.z),
+      cz = Math.floor(-grid.y / grid.z);
+    const listed: number[] = [];
+    for (let t = 0; t < LAMP_FIELD_CELL_TEXELS; t++)
+      for (let s = 0; s < 4; s++)
+        listed.push(
+          data[(cz * LAMP_FIELD_WIDTH + cx * LAMP_FIELD_CELL_TEXELS + t) * 4 + s] as number,
+        );
+    const accents = listed.filter((index) => index >= 20 && index < 30);
+    expect(accents).toHaveLength(LAMP_FIELD_ACCENT_SLOTS);
+    expect(listed.filter((index) => index >= 0 && index < 20)).toHaveLength(
+      LAMP_FIELD_SLOTS - LAMP_FIELD_ACCENT_SLOTS,
+    );
+    // The kind and strength travel in the lamp's fourth value; the palette holds the kind's light.
+    const at = (LAMP_FIELD_CELLS * LAMP_FIELD_WIDTH + 20) * 4;
+    expect(Math.floor((data[at + 3] as number) / LAMP_FIELD_KIND_STEP)).toBe(4);
+    expect((data[at + 3] as number) % LAMP_FIELD_KIND_STEP).toBeCloseTo(2);
+    const tone = field.uniforms.molenLampPalette.value[4] as THREE.Vector4;
+    expect(tone.w).toBe(18);
+    expect(tone.x).toBeGreaterThan(tone.y);
+    expect(field.uniforms.molenLampPalette.value[0]?.w).toBe(0);
+    expect(LAMP_FIELD_GLSL).toContain('molenLampPalette');
+    expect(() => lampFieldStrength(16, 1)).toThrow(RangeError);
+    expect(() => field.setPalette([undefined, { color: '#fff', reach: 1000 }])).toThrow(RangeError);
   });
 
   it('places the anchor from its frame when drawn, after a floating-origin shift', () => {

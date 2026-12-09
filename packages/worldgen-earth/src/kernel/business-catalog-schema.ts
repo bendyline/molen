@@ -11,9 +11,30 @@ export type BusinessCategory =
   | 'mall'
   | 'department_store'
   | 'outlet_mall'
-  | 'strip_mall';
+  | 'strip_mall'
+  | 'casino'
+  | 'hotel'
+  | 'nightlife'
+  | 'theatre';
+/** Every category, in the catalog schema's order. */
+export const BUSINESS_CATEGORIES: readonly BusinessCategory[] = [
+  'grocery',
+  'restaurant',
+  'cafe',
+  'pharmacy',
+  'shop',
+  'mall',
+  'department_store',
+  'outlet_mall',
+  'strip_mall',
+  'casino',
+  'hotel',
+  'nightlife',
+  'theatre',
+];
 export interface BusinessCatalogDoc {
-  format: 'molen/business-catalog@1';
+  /** @2 adds the casino, hotel, nightlife and theatre categories; @1 documents still read. */
+  format: 'molen/business-catalog@2' | 'molen/business-catalog@1';
   version: number;
   profiles: Array<{
     id: string;
@@ -27,7 +48,7 @@ export interface BusinessCatalogDoc {
 const word = z.string().min(1);
 const landmark = word.regex(/^sign\.[a-z][a-z0-9_.]*$/);
 const businessCatalogSchema: z.ZodType<BusinessCatalogDoc> = z.strictObject({
-  format: z.literal('molen/business-catalog@1'),
+  format: z.enum(['molen/business-catalog@2', 'molen/business-catalog@1']),
   version: z.int().positive(),
   profiles: z.array(
     z.strictObject({
@@ -40,17 +61,7 @@ const businessCatalogSchema: z.ZodType<BusinessCatalogDoc> = z.strictObject({
   ),
   categories: z.array(
     z.strictObject({
-      id: z.enum([
-        'grocery',
-        'restaurant',
-        'cafe',
-        'pharmacy',
-        'shop',
-        'mall',
-        'department_store',
-        'outlet_mall',
-        'strip_mall',
-      ]),
+      id: z.enum(BUSINESS_CATEGORIES as [BusinessCategory, ...BusinessCategory[]]),
       kinds: z.array(word).min(1),
       landmark,
     }),
@@ -93,7 +104,7 @@ export function validateBusinessCatalogDocuments(
 }
 // Documentation example only; the business catalog is content (the molen.earth pack).
 const EXAMPLE: BusinessCatalogDoc = {
-  format: 'molen/business-catalog@1',
+  format: 'molen/business-catalog@2',
   version: 1,
   profiles: [
     {
@@ -112,7 +123,7 @@ const EXAMPLE: BusinessCatalogDoc = {
 export function registerBusinessCatalogSchema(): void {
   if (getSchema('business-catalog')) return;
   registerSchema('business-catalog', businessCatalogSchema, {
-    id: 'molen/business-catalog@1',
+    id: 'molen/business-catalog@2',
     title: 'Business identity catalog',
     description:
       'Map source brand IDs, aliases and place categories onto reusable landmark manifests.',

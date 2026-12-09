@@ -115,14 +115,21 @@ export type {
 export type {
   LampFieldBeam,
   LampFieldOptions,
+  LampFieldTone,
   LampFieldUniforms,
   LampFieldView,
 } from './three/lamp-field';
 export {
+  LAMP_FIELD_ACCENT_NEAR,
+  LAMP_FIELD_ACCENT_SLOTS,
   LAMP_FIELD_BEAM_VECTORS,
+  LAMP_FIELD_FIRST_ACCENT,
+  LAMP_FIELD_KIND_STEP,
+  LAMP_FIELD_KINDS,
   LAMP_FIELD_MAX_BEAMS,
   LAMP_FIELD_MAX_LAMPS,
   LampField,
+  lampFieldStrength,
 } from './three/lamp-field';
 export type { LensSettings } from './three/lens';
 export { LENS_DEFAULTS, resolveLens } from './three/lens';

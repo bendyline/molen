@@ -144,15 +144,16 @@ export function signLight(
   if (sign.light !== undefined) return sign.light;
   const style = sign.style ?? 'plate';
   if (mount === 'projecting') return 'face';
-  if (style === 'cabinet' || style === 'pill') return 'face';
+  if (style === 'cabinet' || style === 'pill' || style === 'marquee') return 'face';
   if (style === 'letters') return draw(identity, 'neon') < SIGN_NEON_SHARE ? 'neon' : 'letters';
   if (mount === 'roof') return 'wash';
   return (signHash(identity) % 1000) / 1000 < SIGN_WASH_SHARE ? 'wash' : 'none';
 }
 
-/** A neon sign's effect: steady, or for a share blinking or pulsing. */
-export function signEffect(light: SignLight, identity: string): SignEffect {
+/** A neon sign's effect: as given, else steady or, for a share, blinking or pulsing. */
+export function signEffect(light: SignLight, identity: string, given?: SignEffect): SignEffect {
   if (light !== 'neon') return 'none';
+  if (given !== undefined) return given === 'none' ? 'neon' : given;
   if (draw(identity, 'animated') >= SIGN_ANIMATED_SHARE) return 'neon';
   return draw(identity, 'effect') < 0.5 ? 'blink' : 'pulse';
 }
@@ -166,6 +167,7 @@ export function signNightBytes(
   identity: string,
   hours: SignHours = 'dark',
   strict = false,
+  effect?: SignEffect,
 ): SignNightBytes {
   const glow = SIGN_GLOW[light];
   const kept = strict || draw(identity, 'closing') < SIGN_CLOSING_SHARE;
@@ -173,7 +175,7 @@ export function signNightBytes(
   return {
     face: signGlowByte(glow.face),
     letters: signGlowByte(glow.letters),
-    hours: signEffectByte(code, signEffect(light, identity)),
+    hours: signEffectByte(code, signEffect(light, identity, effect)),
     seed: (signHash(`${identity}:seed`) >>> 8) & 0x7f,
   };
 }

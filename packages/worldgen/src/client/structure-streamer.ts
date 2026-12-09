@@ -1,6 +1,7 @@
 import { markRenderBoundsChanged } from '@bendyline/molen-client/instancing';
 import type { AssetBounds, AssetRuntimeLod, AssetRuntimeLods } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import type { ModelNight } from '../kernel/model-night';
 import {
   type StructureAcquireOptions,
   type StructureInstanceOptions,
@@ -122,6 +123,8 @@ interface Slot {
   job?: Job;
   publication?: AbortController;
   hint?: readonly [number, number, number];
+  /** The first acquirer's night look, for every level it loads. */
+  night?: ModelNight;
 }
 interface Job {
   slot: Slot;
@@ -238,11 +241,14 @@ export class StructureLodStreamer implements StructureModelSource {
     if (!Number.isInteger(this.budget.concurrency))
       throw new Error('Landmark concurrency must be an integer');
     this.clock = options.clock ?? (() => performance.now());
-    this.library = new StructureModelLibrary(async (key) => {
-      const job = this.requests.get(key);
-      if (!job) throw new Error('Missing landmark load request');
-      return load(job.slot.ref, this.level(job.slot, job.level), job.controller.signal);
-    }, options);
+    this.library = new StructureModelLibrary(
+      async (key) => {
+        const job = this.requests.get(key);
+        if (!job) throw new Error('Missing landmark load request');
+        return load(job.slot.ref, this.level(job.slot, job.level), job.controller.signal);
+      },
+      { ...options, nightOf: (key) => this.requests.get(key)?.slot.night },
+    );
   }
 
   /** The finest level `slot` is pinned at, or 0. */
@@ -464,6 +470,7 @@ export class StructureLodStreamer implements StructureModelSource {
       };
       this.slots.set(ref, slot);
     }
+    if (options.night !== undefined) slot.night ??= options.night;
     const entry = slot;
     entry.refs++;
     entry.lastUsed = this.clock();

@@ -43,7 +43,7 @@ function namer(
     ...family,
   };
   const looks: SignLooksDoc = {
-    format: 'molen/sign-looks@2',
+    format: 'molen/sign-looks@3',
     version: 1,
     families: { restaurant: one, cafe: one, shop: one, pharmacy: one },
     icons: shipped?.looks.icons ?? [],

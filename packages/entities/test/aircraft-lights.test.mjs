@@ -28,6 +28,12 @@ const ASYMMETRIC = new Set(['molen.entities.aircraft.robinson_r44']);
 const OFF_SKIN = new Set(['cockpit']);
 /** How far a lamp may stand off the model's skin (a gear bay, a lens nudged ahead), m. */
 const SKIN_GAP = 0.4;
+/**
+ * Lamps that light the way sit on their fitting: a wing's or fairing's skin, a gear leg or door.
+ * A lowered retractable lamp hangs at most 10 cm below the skin it drops from, m.
+ */
+const BEAM_KINDS = new Set(['landing', 'taxi', 'turnoff', 'logo']);
+const BEAM_GAP = 0.12;
 
 it('places lamps on every aircraft type, and the catalog carries them with their switches', () => {
   expect(Object.keys(types).sort()).toEqual(bundles.map((b) => b.id).sort());
@@ -121,7 +127,9 @@ describe.each(bundles)('$slug lamps', ({ slug, id, spec }) => {
         if (Number.isFinite(distance)) gap = Math.min(gap, distance);
         if (gap < 0.01) break;
       }
-      expect(gap, `${light.id} stands ${gap.toFixed(2)} m off the skin`).toBeLessThan(SKIN_GAP);
+      expect(gap, `${light.id} stands ${gap.toFixed(2)} m off the skin`).toBeLessThan(
+        BEAM_KINDS.has(light.kind) ? BEAM_GAP : SKIN_GAP,
+      );
     }
   }, 60_000);
 });

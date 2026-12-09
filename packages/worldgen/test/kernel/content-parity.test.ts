@@ -22,22 +22,22 @@ function digest(value: unknown): string {
 describe('worldgen content parity', () => {
   it('keeps the landmark catalog hash', () => {
     expect(LANDMARKS.hash).toBe(
-      'sha256:2ad2d54ee7549e5b45477409f0ad7689c8479b4c3955a26dda9a79ef9e428427',
+      'sha256:2832c42f43f643cbcf53391ae225482b3ed6f4e6d25818de805fd733a0e10bfe',
     );
   });
 
   it('keeps the landmark definitions, sign designs and interior catalog', () => {
-    expect(Object.keys(LANDMARKS.definitions)).toHaveLength(75);
-    expect(Object.keys(LANDMARKS.signDesigns)).toHaveLength(53);
+    expect(Object.keys(LANDMARKS.definitions)).toHaveLength(79);
+    expect(Object.keys(LANDMARKS.signDesigns)).toHaveLength(57);
     expect({
       definitions: digest(LANDMARKS.definitions),
       signs: digest(LANDMARKS.signDesigns),
       interiors: digest(validateInteriorCatalog(INTERIORS)),
     }).toEqual({
-      // 75 since 2026-12-02: 14 park, market, sport, pool and farm props joined the 61, which
-      // alone still give the earlier catalog hash, sha256:09ccd62e….
-      definitions: '5d9f9642d267bf44',
-      signs: '9798f722883bfda5',
+      // 79 since 2026-12-09: casino, hotel, nightlife and theatre signs joined the 75 (75 since
+      // 2026-12-02, when 14 park, market, sport, pool and farm props joined the 61).
+      definitions: 'ecec85ad4339c845',
+      signs: 'c26da085edff959a',
       interiors: '34ea2d69750909d9',
     });
   });

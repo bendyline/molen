@@ -7,7 +7,9 @@ import {
   checkPlacementSources,
   compilePlacementCatalog,
   placementSourceIssues,
+  readNightSheets,
   runtimePlacement,
+  withNight,
 } from '../scripts/build-placement-catalogs.mjs';
 import {
   placementSourcePath,
@@ -222,9 +224,11 @@ describe('placement compiler', () => {
 
   it('emits deterministic files, subdivides dense regions, and matches built outputs', async () => {
     const source = await readStructurePlacements();
-    const built = compilePlacementCatalog(source);
+    const nights = readNightSheets(source);
+    const built = compilePlacementCatalog(source, { nights });
     expect([
-      ...compilePlacementCatalog({ ...source, entries: [...source.entries].reverse() }).files,
+      ...compilePlacementCatalog({ ...source, entries: [...source.entries].reverse() }, { nights })
+        .files,
     ]).toEqual([...built.files]);
     for (const [path, text] of built.files)
       expect(
@@ -238,6 +242,38 @@ describe('placement compiler', () => {
       Object.values(divided.directory.shards).reduce((sum, shard) => sum + shard.count, 0),
     ).toBe(source.entries.length);
   }, 120_000); // Reads every source record and compiles the full catalog three times: 10 s alone.
+
+  it('joins each night sheet into its runtime placement without its references', async () => {
+    const source = await readStructurePlacements();
+    const nights = readNightSheets(source);
+    for (const [id, sheet] of nights) {
+      const entry = source.entries.find((candidate) => candidate.id === id);
+      expect(entry, id).toBeDefined();
+      // A sheet never sits in the placement source, so the placement's review stands.
+      expect(entry.night).toBeUndefined();
+      const joined = withNight(runtimePlacement(entry), sheet);
+      expect(joined.night).toBeDefined();
+      expect(joined.night).not.toHaveProperty('sources');
+      expect(joined.night).not.toHaveProperty('format');
+      expect(joined.night).not.toHaveProperty('id');
+      const { format: _f, id: _i, sources: _s, ...look } = sheet;
+      expect(joined.night).toEqual(look);
+    }
+    const one = source.entries[0];
+    const sheet = {
+      format: 'molen/landmark-night@1',
+      id: one.id,
+      windows: 'late',
+      sources: [{ url: 'https://example.com', title: 'Example', accessed: '2026-12-09' }],
+    };
+    const built = compilePlacementCatalog(
+      { ...source, entries: [one] },
+      { nights: new Map([[one.id, sheet]]) },
+    );
+    expect(built.document.entries[0].night).toEqual({ windows: 'late' });
+    // A source record may not carry a night look.
+    expect(placementSourceIssues({ ...one, night: { windows: 'late' } }).length).toBeGreaterThan(0);
+  }, 120_000);
 
   it('indexes extended bounds and identity neighborhoods across boundaries and at the poles', async () => {
     const entry = (id, anchor) => ({

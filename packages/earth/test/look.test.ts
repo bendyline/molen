@@ -126,6 +126,18 @@ describe('the shared Earth look', () => {
     expect(
       (['glow', 'spill', 'full'] as const).map((step) => earthNightBudget(step).glowReach),
     ).toEqual([3_000, 6_000, 12_000]);
+    // Light that lands: street lamps in the lamp field, and lit signs' coloured spill from
+    // Medium up (none at the lowest tiers, where signs still glow).
+    expect(
+      (['glow', 'spill', 'full'] as const).map((step) => {
+        const { lamps, accents, accentReach } = earthNightBudget(step);
+        return [lamps, accents, accentReach];
+      }),
+    ).toEqual([
+      [1024, 0, 0],
+      [1024, 128, 120],
+      [1536, 384, 250],
+    ]);
     // Cloud shadows come with the two highest tiers' cloud quality.
     expect([0, 1, 2, 3, 4, 5].map((level) => earthPerformanceTier(level).clouds)).toEqual([
       'low',

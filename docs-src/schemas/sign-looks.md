@@ -1,4 +1,4 @@
-# Storefront sign looks (`molen/sign-looks@2`)
+# Storefront sign looks (`molen/sign-looks@3`)
 
 Palettes, lettering and styles for signs that show mapped place names, the icons their words call for, and the descriptor words a second line sets apart.
 
@@ -6,7 +6,7 @@ Palettes, lettering and styles for signs that show mapped place names, the icons
 
 ```json
 {
-  "format": "molen/sign-looks@2",
+  "format": "molen/sign-looks@3",
   "version": 1,
   "families": {
     "cafe": {
@@ -84,7 +84,10 @@ Palettes, lettering and styles for signs that show mapped place names, the icons
   "properties": {
     "format": {
       "type": "string",
-      "const": "molen/sign-looks@2"
+      "enum": [
+        "molen/sign-looks@3",
+        "molen/sign-looks@2"
+      ]
     },
     "version": {
       "type": "integer",
@@ -104,7 +107,11 @@ Palettes, lettering and styles for signs that show mapped place names, the icons
           "mall",
           "department_store",
           "outlet_mall",
-          "strip_mall"
+          "strip_mall",
+          "casino",
+          "hotel",
+          "nightlife",
+          "theatre"
         ]
       },
       "additionalProperties": {
@@ -220,7 +227,8 @@ Palettes, lettering and styles for signs that show mapped place names, the icons
                 "framed",
                 "cabinet",
                 "pill",
-                "letters"
+                "letters",
+                "marquee"
               ]
             }
           },
@@ -384,7 +392,8 @@ Palettes, lettering and styles for signs that show mapped place names, the icons
                   "framed",
                   "cabinet",
                   "pill",
-                  "letters"
+                  "letters",
+                  "marquee"
                 ]
               }
             },

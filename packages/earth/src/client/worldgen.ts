@@ -221,6 +221,12 @@ export interface CreateEarthWorldgenOptions {
    */
   nightWindowMaterial?: THREE.Material;
   /**
+   * Material for points of glow at night (landmarks' authored glows), usually
+   * `createNightGlowMaterialAsync` from `@bendyline/molen-client` over the renderer's `night`
+   * uniforms, for its backend. Caller-owned. Without it landmarks show no glows.
+   */
+  nightGlowMaterial?: THREE.Material;
+  /**
    * The renderer's night uniforms (`Renderer.night`): the local hour sets how many windows are
    * lit. Default: a set of the view's own, at 21:00.
    */
@@ -525,6 +531,9 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     ...(environment !== undefined ? { environment } : {}),
     models,
     ...(named ? { signMaterial: options.signMaterial } : {}),
+    ...(options.nightGlowMaterial !== undefined
+      ? { nightGlowMaterial: options.nightGlowMaterial }
+      : {}),
     structureObjects,
     materials,
     ...(options.buildingDecorator !== undefined

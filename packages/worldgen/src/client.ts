@@ -62,6 +62,15 @@ export {
   nearPlacementReach,
 } from './client/near-placements';
 export {
+  createModelNightExtras,
+  createNightBeamGeometry,
+  createNightSurfaceGeometry,
+  NIGHT_EFFECT_STRIDE,
+  type NightSurfaceSource,
+  nightEffectKind,
+  nightGlowLights,
+} from './client/night-surfaces';
+export {
   createNightWindowMaterial,
   createNightWindowMaterialAsync,
   type ModelNightLight,

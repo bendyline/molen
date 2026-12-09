@@ -76,7 +76,7 @@ const { layers } = await createProfiledTerrainPackageSemanticLayers(pkg, {
 
 | Entry point | For |
 | --- | --- |
-| `./kernel` | The terrain-semantics adapter (`semanticTileToBatch`, `generateWorldgenTile`, one `BuildingRecord` per rendered footprint), OSM label and business mapping (`landcoverLabel`, `buildingLabels`, `createBusinessCatalog`, `createPlacesContent`), the `molen/region-atlas@1` and `molen/business-catalog@1` formats, tile-edge ownership (`analyzeTileEdge`), and per-quality tile budgets. |
+| `./kernel` | The terrain-semantics adapter (`semanticTileToBatch`, `generateWorldgenTile`, one `BuildingRecord` per rendered footprint), OSM label and business mapping (`landcoverLabel`, `buildingLabels`, `createBusinessCatalog`, `createPlacesContent`), the `molen/region-atlas@1` and `molen/business-catalog@2` formats, tile-edge ownership (`analyzeTileEdge`), and per-quality tile budgets. |
 | `./client` | `TerrainSemanticTileRenderer` implementations for the classification and human-feature layers (`createWorldgenSemanticRenderers`), the atlas loader, the worker bridge, and the CPU tile cache. |
 | `./worker` | `installWorldgenWorker(self)`: bind tile generation to a worker scope. |
 

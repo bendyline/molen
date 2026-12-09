@@ -53,11 +53,18 @@ export type EarthNightLights = 'glow' | 'spill' | 'full';
 export interface EarthNightBudget {
   /** How far lamps are drawn as points of light, meters (`setNightGlow`). */
   glowReach: number;
+  /** Street lamps whose light lands, in the renderer's lamp field (`EarthNightLighting`). */
+  lamps: number;
+  /** Lit signs whose coloured light lands round them, and how far from the camera, m. */
+  accents: number;
+  accentReach: number;
 }
 
 /** The night light a `nightLights` step draws. */
 export function earthNightBudget(step: EarthNightLights): EarthNightBudget {
-  return { glowReach: step === 'full' ? 12_000 : step === 'spill' ? 6_000 : 3_000 };
+  if (step === 'full') return { glowReach: 12_000, lamps: 1536, accents: 384, accentReach: 250 };
+  if (step === 'spill') return { glowReach: 6_000, lamps: 1024, accents: 128, accentReach: 120 };
+  return { glowReach: 3_000, lamps: 1024, accents: 0, accentReach: 0 };
 }
 const MIB = 1024 * 1024;
 const SPECS = [

@@ -1242,6 +1242,9 @@ WGS84 anchors for authored models; draft entries are indexed but not rendered.
             ],
             "additionalProperties": false
           },
+          "night": {
+            "not": {}
+          },
           "source": {
             "type": "string",
             "format": "uri"

@@ -9,7 +9,8 @@ import { z } from 'zod';
  * against the profile's sources.
  */
 export interface SignageDoc {
-  format: 'molen/signage@1';
+  /** @2 adds each profile's `night`; @1 documents still read. */
+  format: 'molen/signage@2' | 'molen/signage@1';
   version: number;
   profiles: Record<string, SignageProfile>;
   /** Architectural region ids (the world atlas's) to profile ids. */
@@ -35,6 +36,20 @@ export interface SignageProfile {
   storefront?: SignageStorefront;
   roadside?: SignageRoadside;
   content?: SignageContent;
+  night?: SignageNight;
+}
+
+/**
+ * How a profile's signs light after dark, as shares; each omitted share keeps the engine's
+ * default (worldgen `sign-night.ts`, worldgen-earth `roadside-boards.ts`).
+ */
+export interface SignageNight {
+  /** Share of names in mounted letters that are neon tubes (default 0.35). */
+  neon?: number;
+  /** Share of neon signs that blink or pulse (default 0.1). */
+  animated?: number;
+  /** Share of roadside bulletins that are digital screens (default 0.2). */
+  digital?: number;
 }
 
 export interface SignageStorefront {
@@ -229,10 +244,17 @@ const profileSchema = z.strictObject({
       units: z.enum(['metric', 'imperial', 'yards']).optional(),
     })
     .optional(),
+  night: z
+    .strictObject({
+      neon: share.optional(),
+      animated: share.optional(),
+      digital: share.optional(),
+    })
+    .optional(),
 });
 
 const signageSchema: z.ZodType<SignageDoc> = z.strictObject({
-  format: z.literal('molen/signage@1'),
+  format: z.enum(['molen/signage@2', 'molen/signage@1']),
   version: z.int().positive(),
   profiles: z.record(z.string().regex(/^[a-z][a-z0-9_]*$/), profileSchema),
   bindings: z.record(z.string().min(1), z.string().min(1)),
@@ -324,7 +346,7 @@ export function validateAdvertisers(data: unknown): AdvertisersDoc {
 
 // Documentation examples only; the documents are content (the molen.earth pack).
 const EXAMPLE: SignageDoc = {
-  format: 'molen/signage@1',
+  format: 'molen/signage@2',
   version: 1,
   profiles: {
     neutral: {
@@ -372,7 +394,7 @@ const ADVERTISERS_EXAMPLE: AdvertisersDoc = {
 export function registerSignageSchemas(): void {
   if (getSchema('signage') === undefined)
     registerSchema('signage', signageSchema, {
-      id: 'molen/signage@1',
+      id: 'molen/signage@2',
       title: 'Regional signage',
       description:
         'Where signs go and what free-standing ones show, by region: storefront sign forms, roadside boards, board content, fictional telephone ranges.',

@@ -2550,6 +2550,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 modelMaterial: scatterMaterial,
                 ...(signMaterial !== undefined ? { signMaterial } : {}),
                 nightWindowMaterial,
+                nightGlowMaterial,
                 night: renderer.night,
                 ...(options.signNames !== undefined ? { signNames: options.signNames } : {}),
                 ...(options.sampleStructureTerrain
@@ -3032,7 +3033,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             : {}),
           sampleHeight: (x, z) => stream.sampleHeight(x, z),
           aircraftLights: (id) => aircraft?.lightsOf(id),
+          ...(worldgen !== undefined ? { emitters: worldgen } : {}),
+          // Traffic drawn in full lights its own lenses; its types' lamps place the rest.
+          traffic: {
+            modelled: (id) => ambient?.renderer.modelled(id) === true,
+            lampsOf: (type) => ambient?.renderer.lampsOf(type),
+          },
         });
+        nightLighting.setBudget(earthNightBudget(tier.nightLights));
         parts.push(() => nightLighting.dispose());
         // Lit runways at night: edge, threshold, end, centreline and approach lights as points.
         const airportLights =
@@ -5725,12 +5733,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           if (live()) applyCameraLens();
         },
         () => {
-          // Lamps as points of light, as far as the tier's night budget reaches.
-          if (live())
+          // Lamps as points of light, as far as the tier's night budget reaches, and the
+          // lamps and lit signs whose light lands.
+          if (live()) {
             current?.surface.setNightGlow(
               nightGlowMaterial,
               earthNightBudget(tier.nightLights).glowReach,
             );
+            current?.nightLighting.setBudget(earthNightBudget(tier.nightLights));
+          }
         },
       ];
       tierSteps.length = 0;
@@ -6629,6 +6640,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         direction: view.direction,
         factor: night,
         drivenVehicleId: current.vehicles?.mountedId,
+        hour: renderer.night.molenNight.value.y,
       });
       // A lit city's glow on its own horizon, haze and cloud bases.
       renderer.sky?.setSkyGlow(current.nightLighting.cityGlow);

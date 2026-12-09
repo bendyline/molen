@@ -816,6 +816,7 @@ export function semanticTileToBatch(
               },
           signageAt?.profile.storefront,
           signageAt?.profile.content?.language,
+          signageAt?.profile.night,
         );
       if (parkingStructure !== undefined)
         applyParkingStructure(request, parkingStructure, size, options.pack.archstyles);

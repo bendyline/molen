@@ -7,6 +7,7 @@ import type { RailVehicleProfile, VehicleData } from '@bendyline/molen-schema';
  */
 
 import type { SceneAdmission } from '@bendyline/molen-client';
+import type { VehicleLamps } from '@bendyline/molen-client/vehicles';
 import { cycleRiderPose, type FigureData } from '@bendyline/molen-figures/client';
 import type { SeatData, VehicleStateData } from '@bendyline/molen-kernel/vehicles';
 import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
@@ -134,6 +135,13 @@ export interface AmbientRenderer {
    * brighter, and crews turn on cabin and logo lights. Read by the next `update`.
    */
   setNightFactor(factor: number): void;
+  /**
+   * Whether a car is drawn with its full model now, and that model lights its own headlamps,
+   * tail and brake lamps (a host then draws no lamps of its own for it).
+   */
+  modelled(id: string): boolean;
+  /** A car type's lamps as its model draws them (lens centres, model frame), once one has loaded. */
+  lampsOf(type: string): VehicleLamps | undefined;
   setBudget(budget: Partial<AmbientRenderBudget>): void;
   setVisible(visible: boolean): void;
   stats(): AmbientRenderStats;
@@ -520,6 +528,13 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
     },
     setNightFactor(factor) {
       night = Number.isFinite(factor) ? Math.max(0, Math.min(1, factor)) : 0;
+      detail?.setNight(night);
+    },
+    modelled(id) {
+      return detail?.lightsOwn(id) === true;
+    },
+    lampsOf(type) {
+      return detail?.lampsOf(type);
     },
     setBudget(next) {
       const glass = `${occupantsPerCar()}:${budget.occupantGlassOpacity}`;

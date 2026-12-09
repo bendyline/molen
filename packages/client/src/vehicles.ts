@@ -18,6 +18,18 @@ import { createModelSignalVisual, type ModelSignalVisual } from './model-signals
 import { railVehicleProxyGeometry } from './rail-proxy';
 import { markUploadOnly } from './three/upload-release';
 import { drawGlassInOnePass } from './vehicle-glass';
+import { createVehicleLampVisual, type VehicleLamps } from './vehicle-lamps';
+
+export {
+  BRAKE_LAMP_GLOW,
+  createVehicleLampVisual,
+  HEADLIGHTS_LIT,
+  REAR_OPTICS,
+  TAIL_LAMP_GLOW,
+  type VehicleLamps,
+  type VehicleLampVisual,
+} from './vehicle-lamps';
+
 import {
   createVehicleInteriorVisual,
   type VehicleInteriorSignals,
@@ -100,6 +112,12 @@ export interface VehicleVisual {
    */
   readonly signals: VehicleInteriorSignals;
   glass?: GlassVisual;
+  /**
+   * The lamps found on its model (`vehicle-lamps.ts`): headlamp and tail lens centres in the
+   * model's frame. Its tail lamps glow with the `headlights` signal and its brake lamps with
+   * `brake` (0-1), from the signals `update` is given.
+   */
+  lamps?: VehicleLamps;
   update(
     steer: number,
     wheelAngle: number,
@@ -263,6 +281,7 @@ export function createVehicleVisual(
   });
   model.updateMatrixWorld(true);
   const toModel = new THREE.Matrix4().copy(model.matrixWorld).invert();
+  const lampVisual = createVehicleLampVisual(model, toModel);
   for (const name of vehicle.visual.wheelNodes) {
     for (const node of nodes.get(name) ?? []) {
       const parent = new THREE.Matrix4().multiplyMatrices(
@@ -331,6 +350,7 @@ export function createVehicleVisual(
     interior,
     animation,
     glass,
+    ...(lampVisual !== undefined ? { lamps: lampVisual.lamps } : {}),
     update(steer, angle, signals, timeSeconds, glassState, damageState) {
       const roll = signals?.bodyRoll ?? 0;
       const pitch = signals?.bodyPitch ?? 0;
@@ -376,6 +396,8 @@ export function createVehicleVisual(
         steeringWheel.rotation.z = steer * 2.5;
       const telemetry = { steering: steer, wheelAngle: angle, ...signals };
       lastSignals = telemetry;
+      // Tail lamps with the headlights, brake lamps with the pedal.
+      lampVisual?.set((signals?.headlights ?? 0) > 0.5, signals?.brake ?? 0);
       interior?.update(telemetry, timeSeconds);
       animation?.update(telemetry, timeSeconds);
       glass?.update(glassState, timeSeconds ?? 0);
@@ -399,6 +421,7 @@ export function createVehicleVisual(
       });
     },
     dispose() {
+      lampVisual?.dispose();
       for (const [object, release] of [...hosted]) {
         hosted.delete(object);
         object.removeFromParent();

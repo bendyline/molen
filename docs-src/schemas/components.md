@@ -16593,14 +16593,15 @@ Required: `style`, `outline`
                 "maximum": 0.5
               },
               "style": {
-                "description": "A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, or letters mounted on the fascia with no board.",
+                "description": "A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, letters mounted on the fascia with no board, or a marquee: a cabinet with a border of chasing bulbs.",
                 "type": "string",
                 "enum": [
                   "plate",
                   "framed",
                   "cabinet",
                   "pill",
-                  "letters"
+                  "letters",
+                  "marquee"
                 ]
               },
               "trim": {
@@ -16709,6 +16710,16 @@ Required: `style`, `outline`
                   "face",
                   "letters",
                   "neon"
+                ]
+              },
+              "effect": {
+                "description": "How a neon sign moves; default a share of neon signs by the identity's hash.",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "neon",
+                  "blink",
+                  "pulse"
                 ]
               },
               "hours": {

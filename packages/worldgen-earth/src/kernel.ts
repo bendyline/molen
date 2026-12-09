@@ -213,6 +213,7 @@ export type {
   SignageCopy,
   SignageDoc,
   SignageLine,
+  SignageNight,
   SignagePhone,
   SignageProfile,
   SignageRoad,
@@ -262,6 +263,12 @@ export {
   orientMappedStructure,
   orientMappedStructures,
 } from './kernel/structure-matching';
+export {
+  type LandmarkNightDoc,
+  landmarkNightOf,
+  registerLandmarkNightSchema,
+  structureNightSchema,
+} from './kernel/structure-night-schema';
 export {
   portalAreaContains,
   portalAreaRing,
@@ -314,6 +321,7 @@ import { registerRegionalCatalogSchema } from './kernel/regional-content-schema'
 import { registerSignLooksSchema } from './kernel/sign-looks-schema';
 import { registerSignageSchemas } from './kernel/signage-schema';
 import { registerStructurePlacementsSchema } from './kernel/structure-index-schema';
+import { registerLandmarkNightSchema } from './kernel/structure-night-schema';
 import { registerWildlifeRangesSchema } from './kernel/wildlife-ranges';
 
 // Register the atlas format on import so tooling can validate it.
@@ -325,6 +333,7 @@ registerBusinessCatalogSchema();
 registerSignLooksSchema();
 registerSignageSchemas();
 registerStructurePlacementsSchema();
+registerLandmarkNightSchema();
 registerMapOverridesSchema();
 registerVehiclePlatesSchema();
 

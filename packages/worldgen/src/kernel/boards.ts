@@ -314,6 +314,7 @@ export function buildBoardMesh(
     if (seen.has(board.identity) || !(board.width > 0) || !(board.height > 0)) continue;
     seen.add(board.identity);
     count++;
+    out.mark();
     // Its faces light as the board does; its edges and structure stay dark.
     const light = boardLight(board.mount, board.light);
     const glow = signGlowByte(BOARD_GLOW[light]);

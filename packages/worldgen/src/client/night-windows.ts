@@ -12,6 +12,8 @@ import {
 } from '@bendyline/molen-client';
 import * as THREE from 'three';
 import type { MeshBasicNodeMaterial, Node } from 'three/webgpu';
+import type { ModelNight } from '../kernel/model-night';
+import { createNightSurfaceGeometry, NIGHT_EFFECT_STRIDE } from './night-surfaces';
 
 /** glTF material extras.molenNightLight. Separate disconnected panes get independent occupancy. */
 export interface ModelNightLight {
@@ -47,6 +49,8 @@ export interface NightWindowGeometryOptions {
    * these are, for how many are lit by the hour. Default homes (lamps always).
    */
   rowOf?: (vertex: number) => number;
+  /** sRGB colour of glass the windows' light comes through (gold, emerald); default clear. */
+  glassTint?: string;
 }
 
 /** The overlay's per-vertex attributes. */
@@ -68,6 +72,17 @@ const MEAN = PALETTE.reduce(
 );
 /** What a far facade shows for each lit share: the mean window, its brightness and frame. */
 const FAR_SCALE = (INTENSITY.min + INTENSITY.span / 2) * 0.85;
+/**
+ * Far off, a facade shows this share of its windows' mean, in patches: blocks of four windows
+ * and then of sixteen, each lit between FAR_PATCH[0] and FAR_PATCH[0] + FAR_PATCH[1] times the
+ * mean (whole floors and wings are), until even a block of sixteen is under a pixel. At the full
+ * mean, evenly, a tower a few kilometres off read as a lit slab.
+ */
+const FAR_DIM = 0.55;
+const FAR_PATCH = [0.5, 1] as const;
+/** A tint's alpha: its own colour (lamps, lit surfaces), or glass the windows' light comes through. */
+export const NIGHT_TINT_OWN = 255;
+export const NIGHT_TINT_GLASS = 128;
 /** Glass smaller than this (m²) is one window: a punched pane, a shop door. */
 const SINGLE_PANE_AREA = 12;
 const DEFAULT_BAY = 3;
@@ -144,11 +159,19 @@ const GLSL_VERTEX = /* glsl */ `
   varying vec4 vNightTint;
 `;
 
+/** Seconds a `cycle` surface's hue takes to turn once. */
+const CYCLE_SECONDS = 60;
+/** Bands a second past a point of a `chase`, and seconds its hue takes to turn once. */
+const CHASE_RATE = 0.15;
+const CHASE_HUE_SECONDS = 40;
+const TAU = '6.2831853';
+
 const glslColor = (c: THREE.Color): string =>
   `vec3(${c.r.toFixed(6)}, ${c.g.toFixed(6)}, ${c.b.toFixed(6)})`;
 
 const GLSL_FRAGMENT = /* glsl */ `
   uniform float molenNightShare[8];
+  uniform vec4 molenNight;
   varying vec2 vNightCell;
   varying vec4 vNightPane;
   varying vec4 vNightTint;
@@ -159,31 +182,73 @@ const GLSL_FRAGMENT = /* glsl */ `
     return float((word >> 22u) ^ word) * (1.0 / 4294967296.0);
   }
 
+  // A cell's key: its pane's seed and its integer coordinates (nightCellKey).
+  uint molenNightKey(float seed, vec2 cell) {
+    return (uint(seed) * 73856093u) ^ (uint(int(cell.x) + 32768) * 19349663u)
+      ^ (uint(int(cell.y) + 32768) * 83492791u);
+  }
+
+  vec3 molenNightHue(float h) {
+    return clamp(abs(fract(h + vec3(0.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);
+  }
+
+  // A model's night surface on the night clock (effect 1-4: wash, cycle, chase, screen). The
+  // tint is its light; the effects keep only its brightness. Nothing changes faster than about
+  // a fifth of a second, and no surface flashes as a whole.
+  vec3 molenNightEffect(float effect) {
+    vec3 tint = vNightTint.rgb;
+    float level = max(max(tint.r, tint.g), tint.b);
+    float t = molenNight.z;
+    vec2 c = vNightCell;
+    vec3 color = effect < 1.5 ? tint : molenNightHue(t / ${CYCLE_SECONDS.toFixed(1)} + c.y / 48.0) * level;
+    if (effect > 2.5) {
+      float band = fract(c.x / 8.0 - t * ${CHASE_RATE.toFixed(3)});
+      float pulse = 0.3 + 0.7 * smoothstep(0.0, 0.2, band) * (1.0 - smoothstep(0.35, 0.7, band));
+      color = molenNightHue(t / ${CHASE_HUE_SECONDS.toFixed(1)} + 0.15 * sin(${TAU} * c.x / 16.0)) * level * pulse;
+    }
+    if (effect > 3.5) {
+      float swirl = sin(${TAU} * (c.x / 16.0 + 0.1 * sin(c.y / 6.0 + t * 0.2)));
+      float glow = 0.55 + 0.45 * sin(${TAU} * (c.y / 12.0 - t / 10.0) + swirl);
+      color = molenNightHue(t / 30.0 + c.y / 24.0 + 0.08 * swirl) * level * glow;
+    }
+    return color;
+  }
+
   // One window's light: lit by hour, in one of the whites (or the pane's own color), framed by
   // dark mullions; where a cell is under a pixel, the mean of many, so far facades don't sparkle.
   vec3 molenNightWindow() {
+    float code = floor(vNightPane.w * 255.0 + 0.5);
+    float effect = floor(code / ${NIGHT_EFFECT_STRIDE.toFixed(1)});
+    if (effect > 0.5) return molenNightEffect(effect);
     float seed = floor(vNightPane.x * 255.0 + 0.5) + 256.0 * floor(vNightPane.y * 255.0 + 0.5);
-    int kind = int(floor(vNightPane.w * 255.0 + 0.5));
+    int kind = int(code);
     float threshold = vNightPane.z * molenNightShare[kind];
     vec2 c = vNightCell * 0.9999 + 0.00005;
     vec2 cell = floor(c);
-    uint key = (uint(seed) * 73856093u) ^ (uint(int(cell.x) + 32768) * 19349663u)
-      ^ (uint(int(cell.y) + 32768) * 83492791u);
+    uint key = molenNightKey(seed, cell);
     float lit = 1.0 - step(threshold, molenNightPcg(key));
     float pick = molenNightPcg(key + 1u);
     vec3 white = pick < ${PICK[0]} ? ${glslColor(PALETTE[0] as THREE.Color)}
       : pick < ${PICK[1]} ? ${glslColor(PALETTE[1] as THREE.Color)}
       : pick < ${PICK[2]} ? ${glslColor(PALETTE[2] as THREE.Color)}
       : ${glslColor(PALETTE[3] as THREE.Color)};
-    vec3 tint = vNightTint.a > 0.5 ? vNightTint.rgb : white;
+    // A tint of its own replaces the whites; glass the light comes through colours them.
+    vec3 glass = vNightTint.a > 0.25 && vNightTint.a < 0.75 ? vNightTint.rgb : vec3(1.0);
+    vec3 tint = vNightTint.a > 0.75 ? vNightTint.rgb : white * glass;
     float intensity = ${INTENSITY.min.toFixed(3)} + molenNightPcg(key + 2u) * ${INTENSITY.span.toFixed(3)};
     vec2 fw = max(fwidth(vNightCell), vec2(1e-5));
     vec2 f = fract(c);
     vec2 edge = min(f, 1.0 - f);
     float frame = smoothstep(0.05, 0.05 + fw.x, edge.x) * smoothstep(0.06, 0.06 + fw.y, edge.y);
-    float far = smoothstep(0.35, 1.0, max(fw.x, fw.y));
+    float span = max(fw.x, fw.y);
+    float far = smoothstep(0.35, 1.0, span);
     vec3 near = tint * intensity * lit * frame;
-    vec3 mean = ${glslColor(MEAN)} * ${FAR_SCALE.toFixed(4)} * threshold;
+    // Far off: the windows' mean, dimmer, in patches of four windows, then of sixteen.
+    float patch4 = ${FAR_PATCH[0].toFixed(3)} + ${FAR_PATCH[1].toFixed(3)} * molenNightPcg(molenNightKey(seed, floor(c / 4.0)) + 3u);
+    float patch16 = ${FAR_PATCH[0].toFixed(3)} + ${FAR_PATCH[1].toFixed(3)} * molenNightPcg(molenNightKey(seed, floor(c / 16.0)) + 4u);
+    float patches = mix(mix(patch4, patch16, smoothstep(2.0, 4.0, span)), 1.0, smoothstep(10.0, 16.0, span));
+    vec3 meanColor = vNightTint.a > 0.75 ? vNightTint.rgb : ${glslColor(MEAN)} * glass;
+    vec3 mean = meanColor * (${(FAR_SCALE * FAR_DIM).toFixed(4)} * threshold * patches);
     return mix(near, mean, far);
   }
 `;
@@ -214,7 +279,7 @@ export function createNightWindowMaterial(
        diffuseColor.rgb *= molenNightWindow();`,
     );
   };
-  material.customProgramCacheKey = (): string => 'worldgen-night-windows@2';
+  material.customProgramCacheKey = (): string => 'worldgen-night-windows@4';
   return material;
 }
 
@@ -240,7 +305,9 @@ export async function createNightWindowMaterialAsync(
     import('three/tsl'),
   ]);
   const {
+    abs,
     attribute,
+    clamp,
     float,
     floor,
     fract,
@@ -252,8 +319,10 @@ export async function createNightWindowMaterialAsync(
     mix,
     renderGroup,
     select,
+    sin,
     smoothstep,
     uint,
+    uniform,
     uniformArray,
     vec2,
     vec3,
@@ -265,15 +334,21 @@ export async function createNightWindowMaterialAsync(
   const pane = attribute(NIGHT_PANE_ATTRIBUTE, 'vec4') as unknown as Node<'vec4'>;
   const tintIn = attribute(NIGHT_TINT_ATTRIBUTE, 'vec4') as unknown as Node<'vec4'>;
   const shares = uniformArray(uniforms.molenNightShare.value, 'float').setGroup(renderGroup);
+  const clock = uniform(uniforms.molenNight.value).setGroup(renderGroup) as unknown as Node<'vec4'>;
   const seed = floor(pane.x.mul(255).add(0.5)).add(floor(pane.y.mul(255).add(0.5)).mul(256));
-  const kind = int(floor(pane.w.mul(255).add(0.5)));
+  const code = floor(pane.w.mul(255).add(0.5)) as unknown as F;
+  const effect = floor(code.div(NIGHT_EFFECT_STRIDE)) as unknown as F;
+  // Plain windows only: an effect's code would index past the shares.
+  const kind = int(code.sub(effect.mul(NIGHT_EFFECT_STRIDE)));
   const threshold = pane.z.mul(shares.element(kind) as unknown as F) as unknown as F;
   const c = cells.mul(0.9999).add(0.00005);
   const cell = floor(c);
-  const key = uint(seed)
-    .mul(uint(73856093))
-    .bitXor(uint(int(cell.x).add(int(32768))).mul(uint(19349663)))
-    .bitXor(uint(int(cell.y).add(int(32768))).mul(uint(83492791)));
+  const keyOf = (at: Node<'vec2'>) =>
+    uint(seed)
+      .mul(uint(73856093))
+      .bitXor(uint(int(at.x).add(int(32768))).mul(uint(19349663)))
+      .bitXor(uint(int(at.y).add(int(32768))).mul(uint(83492791)));
+  const key = keyOf(cell as unknown as Node<'vec2'>);
   const lit = select(pcg(key).lessThan(threshold), float(1), float(0));
   const pick = pcg(key.add(uint(1)));
   const white = select(
@@ -289,7 +364,14 @@ export async function createNightWindowMaterialAsync(
       ),
     ),
   );
-  const tint = select(tintIn.w.greaterThan(0.5), tintIn.xyz, white);
+  // A tint of its own replaces the whites; glass the light comes through colours them.
+  const own = tintIn.w.greaterThan(0.75);
+  const glass = select(
+    tintIn.w.greaterThan(0.25).and(tintIn.w.lessThan(0.75)),
+    tintIn.xyz,
+    vec3(1, 1, 1),
+  ) as unknown as Node<'vec3'>;
+  const tint = select(own, tintIn.xyz, white.mul(glass));
   const intensity = pcg(key.add(uint(2)))
     .mul(INTENSITY.span)
     .add(INTENSITY.min);
@@ -299,12 +381,72 @@ export async function createNightWindowMaterialAsync(
   const frame = smoothstep(0.05, fw.x.add(0.05), edge.x).mul(
     smoothstep(0.06, fw.y.add(0.06), edge.y),
   );
-  const far = smoothstep(0.35, 1, max(fw.x, fw.y));
+  const span = max(fw.x, fw.y) as unknown as F;
+  const far = smoothstep(0.35, 1, span);
   const near = tint.mul(intensity).mul(lit).mul(frame);
-  const mean = constant(MEAN).mul(threshold.mul(FAR_SCALE));
+  // Far off: the windows' mean, dimmer, in patches of four windows, then of sixteen.
+  const patchAt = (size: number, salt: number): F =>
+    pcg(keyOf(floor(c.div(size)) as unknown as Node<'vec2'>).add(uint(salt)))
+      .mul(FAR_PATCH[1])
+      .add(FAR_PATCH[0]) as unknown as F;
+  const patches = mix(
+    mix(patchAt(4, 3), patchAt(16, 4), smoothstep(2, 4, span)),
+    float(1),
+    smoothstep(10, 16, span),
+  );
+  const meanColor = select(own, tintIn.xyz, constant(MEAN).mul(glass));
+  const mean = meanColor.mul(threshold.mul(FAR_SCALE * FAR_DIM).mul(patches));
+  // A model's night surface (molenNightEffect in the GLSL above).
+  const hue = (h: F): Node<'vec3'> =>
+    clamp(
+      abs(
+        fract(vec3(h, h, h).add(vec3(0, 2 / 3, 1 / 3)))
+          .mul(6)
+          .sub(3),
+      ).sub(1),
+      0,
+      1,
+    ) as unknown as Node<'vec3'>;
+  const tintRgb = tintIn.xyz as unknown as Node<'vec3'>;
+  const level = max(max(tintIn.x, tintIn.y), tintIn.z) as unknown as F;
+  const t = clock.z as unknown as F;
+  const cycled = hue(t.div(CYCLE_SECONDS).add(cells.y.div(48)) as unknown as F).mul(level);
+  const band = fract(cells.x.div(8).sub(t.mul(CHASE_RATE))) as unknown as F;
+  const pulse = smoothstep(0, 0.2, band)
+    .mul(float(1).sub(smoothstep(0.35, 0.7, band)))
+    .mul(0.7)
+    .add(0.3);
+  const chased = hue(
+    t.div(CHASE_HUE_SECONDS).add(sin(cells.x.mul(Math.PI / 8)).mul(0.15)) as unknown as F,
+  )
+    .mul(level)
+    .mul(pulse);
+  const swirl = sin(
+    cells.x
+      .div(16)
+      .add(sin(cells.y.div(6).add(t.mul(0.2))).mul(0.1))
+      .mul(Math.PI * 2),
+  ) as unknown as F;
+  const screenGlow = sin(
+    cells.y
+      .div(12)
+      .sub(t.div(10))
+      .mul(Math.PI * 2)
+      .add(swirl),
+  )
+    .mul(0.45)
+    .add(0.55);
+  const screened = hue(t.div(30).add(cells.y.div(24)).add(swirl.mul(0.08)) as unknown as F)
+    .mul(level)
+    .mul(screenGlow);
+  const surface = select(
+    effect.greaterThan(3.5),
+    screened,
+    select(effect.greaterThan(2.5), chased, select(effect.greaterThan(1.5), cycled, tintRgb)),
+  );
   const material = new MeshBasicNodeMaterial(MATERIAL_PARAMETERS);
   material.name = 'worldgen:night-windows';
-  material.colorNode = vec4(mix(near, mean, far), 1);
+  material.colorNode = vec4(select(effect.greaterThan(0.5), surface, mix(near, mean, far)), 1);
   return material;
 }
 
@@ -422,6 +564,12 @@ export class NightWindowLighting {
     /** The vertices of the range under way, in the order met. */
     const seen: number[] = [];
     const tint = new THREE.Color();
+    const glass = options.glassTint !== undefined ? new THREE.Color(options.glassTint) : undefined;
+    if (glass !== undefined) {
+      // The brightest channel passes whole: glass colours the light, it does not dim it.
+      const top = Math.max(glass.r, glass.g, glass.b) || 1;
+      glass.multiplyScalar(1 / top);
+    }
     const a3 = new THREE.Vector3(),
       b3 = new THREE.Vector3(),
       c3 = new THREE.Vector3(),
@@ -533,7 +681,14 @@ export class NightWindowLighting {
             Math.round(Math.min(1, tint.r) * 255),
             Math.round(Math.min(1, tint.g) * 255),
             Math.round(Math.min(1, tint.b) * 255),
-            255,
+            NIGHT_TINT_OWN,
+          );
+        else if (glass !== undefined && light?.kind !== 'lamp')
+          tints.push(
+            Math.round(glass.r * 255),
+            Math.round(glass.g * 255),
+            Math.round(glass.b * 255),
+            NIGHT_TINT_GLASS,
           );
         else tints.push(0, 0, 0, 0);
         return positions.length / 3 - 1;
@@ -604,8 +759,12 @@ export class NightWindowLighting {
     return mesh;
   }
 
-  /** Attach before replacing glTF shared surfaces, so source material extras are still present. */
-  attachModel(scene: THREE.Object3D): void {
+  /**
+   * Attach before replacing glTF shared surfaces, so source material extras and names are still
+   * present. `night`, a placement's authored night look: whose windows its glass is, and the
+   * surfaces laid over its faces (its beams and glows are the placement's, not the model's).
+   */
+  attachModel(scene: THREE.Object3D, night?: ModelNight): void {
     const meshes: THREE.Mesh[] = [];
     scene.updateWorldMatrix(true, true);
     scene.traverse((object) => {
@@ -614,8 +773,14 @@ export class NightWindowLighting {
     const inverse = scene.matrixWorld.clone().invert();
     const local = new THREE.Matrix4();
     const scale = new THREE.Vector3();
+    const row = night?.windows !== undefined ? nightScheduleIndex(night.windows) : undefined;
+    const rowOf = row !== undefined ? () => row : undefined;
     for (const mesh of meshes) {
-      if ((mesh as THREE.InstancedMesh).isInstancedMesh || mesh.name === 'worldgen:night-windows')
+      if (
+        (mesh as THREE.InstancedMesh).isInstancedMesh ||
+        mesh.name === 'worldgen:night-windows' ||
+        mesh.name === 'worldgen:night-surfaces'
+      )
         continue;
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       const groups = mesh.geometry.groups.length
@@ -634,16 +799,34 @@ export class NightWindowLighting {
         const shared = material?.userData.molenSurface as { slot?: string } | undefined;
         if (tag?.kind === 'window' || tag?.kind === 'lamp') ranges.push({ ...group, light: tag });
         else if (shared?.slot === 'window') ranges.push(group);
+        else if (material?.name && night?.glass?.includes(material.name)) ranges.push(group);
+      }
+      local.multiplyMatrices(inverse, mesh.matrixWorld);
+      if (night?.surfaces?.length) {
+        const overlay = createNightSurfaceGeometry(
+          {
+            geometry: mesh.geometry,
+            toModel: local,
+            materialName: (i) => materials[i]?.name || undefined,
+          },
+          night.surfaces,
+        );
+        if (overlay) {
+          const layer = this.mesh(overlay);
+          layer.name = 'worldgen:night-surfaces';
+          layer.userData.worldgenOwnedGeometry = false;
+          mesh.add(layer);
+        }
       }
       if (!ranges.length) continue;
       // A quantized model draws its geometry scaled: cells are measured in the model's meters.
-      local
-        .multiplyMatrices(inverse, mesh.matrixWorld)
-        .decompose(new THREE.Vector3(), new THREE.Quaternion(), scale);
+      local.decompose(new THREE.Vector3(), new THREE.Quaternion(), scale);
       const metersPerUnit = (Math.abs(scale.x) + Math.abs(scale.y) + Math.abs(scale.z)) / 3 || 1;
       const geometry = this.createGeometry(mesh.geometry, ranges, {
         cells: 'position',
         metersPerUnit,
+        ...(rowOf !== undefined ? { rowOf } : {}),
+        ...(night?.glassTint !== undefined ? { glassTint: night.glassTint } : {}),
       });
       if (geometry) {
         const layer = this.mesh(geometry);

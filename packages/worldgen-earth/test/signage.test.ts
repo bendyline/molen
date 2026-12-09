@@ -6,7 +6,7 @@ import {
 import { createGlyphAtlasSet, type StorefrontSign } from '@bendyline/molen-worldgen/kernel';
 import { describe, expect, it } from 'vitest';
 import { normalizeBusinessName } from '../src/kernel/business-names';
-import { businessHours, OPEN_SIGN_SHARE } from '../src/kernel/businesses';
+import { businessHours, OPEN_SIGN_SHARE, signNightShares } from '../src/kernel/businesses';
 import { createPlacesContent } from '../src/kernel/places';
 import { projectWgs84 } from '../src/kernel/projection';
 import { roadsideBoards } from '../src/kernel/roadside-boards';
@@ -63,6 +63,10 @@ describe('regional signage', () => {
     expect(at(77.21, 28.61, 'library.south_asia')).toBe('lutyens_delhi');
     expect(at(77.31, 28.67, 'library.south_asia')).toBe('south_asian');
     expect(at(-46.63, -23.55, 'library.brazil')).toBe('clean_city');
+    // The Strip and Fremont Street sign as Las Vegas does; the rest of the valley as the region.
+    expect(at(-115.172, 36.11, 'us.california')).toBe('las_vegas');
+    expect(at(-115.143, 36.17, 'us.california')).toBe('las_vegas');
+    expect(at(-115.28, 36.2, 'us.california')).toBe('north_american');
     expect(at(178.4, -18.1, 'library.fiji')).toBe('neutral');
     expect(at(0, 0)).toBe('neutral');
   });
@@ -373,6 +377,34 @@ describe('storefront signage by region', () => {
     ).toBeUndefined();
   });
 
+  it('lights mounted names by the night shares of a profile, and leaves them alone without', () => {
+    const letters = { style: 'letters' as const };
+    const keys = Array.from({ length: 200 }, (_, i) => `node/${i}`);
+    expect(signNightShares(letters, 'node/1', undefined)).toEqual({});
+    // Boards keep the engine's choice: only mounted letters take the shares.
+    expect(signNightShares({ style: 'cabinet' }, 'node/1', { neon: 1, animated: 1 })).toEqual({});
+    for (const key of keys) {
+      const all = signNightShares(letters, key, { neon: 1, animated: 1 });
+      expect(all.light).toBe('neon');
+      expect(['blink', 'pulse']).toContain(all.effect);
+      expect(signNightShares(letters, key, { neon: 0, animated: 0 })).toEqual({
+        light: 'letters',
+        effect: 'neon',
+      });
+    }
+    // A share is a share: about 70% neon at 0.7, the same each time.
+    const neon = keys.filter(
+      (key) => signNightShares(letters, key, { neon: 0.7 }).light === 'neon',
+    );
+    expect(neon.length / keys.length).toBeGreaterThan(0.6);
+    expect(neon.length / keys.length).toBeLessThan(0.8);
+    // Without signage night the storefronts carry no light or effect of their own.
+    const plain = semanticTileToBatch(strip(), geom, { pack, places })
+      .buildings.flatMap((building) => building.storefronts ?? [])
+      .flatMap((front) => (front.sign !== undefined ? [front.sign] : []));
+    expect(plain.some((sign) => sign.light !== undefined || sign.effect !== undefined)).toBe(false);
+  });
+
   it('gives a named storefront its business hours, and OPEN signs only where they read', () => {
     // The fixture's one restaurant keeps a restaurant's hours on its name sign.
     for (const id of ['north_american', 'kyoto'])
@@ -385,6 +417,11 @@ describe('storefront signage by region', () => {
     expect(businessHours('cafe', 'cafe')).toBe('cafe');
     expect(businessHours('mall', undefined)).toBe('retail');
     expect(businessHours('shop', 'fuel')).toBe('allHours');
+    // Casinos and hotels never close; clubs and theatres keep the evening.
+    expect(businessHours('casino', 'casino')).toBe('allHours');
+    expect(businessHours('hotel', 'motel')).toBe('allHours');
+    expect(businessHours('nightlife', 'nightclub')).toBe('nightlife');
+    expect(businessHours('theatre', 'cinema')).toBe('nightlife');
     // About a third of small shops hang one, the same each time.
     expect(OPEN_SIGN_SHARE).toBeGreaterThan(0.2);
     expect(named('north_american')).toEqual(named('north_american'));

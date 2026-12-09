@@ -34,7 +34,7 @@ import {
   AIRCRAFT_LIGHT_GROUPS,
   aircraftGearLayout,
 } from '@bendyline/molen-schema';
-import { Triangle, Vector3 } from 'three';
+import { Box3, Ray, Triangle, Vector3 } from 'three';
 
 /**
  * Give a type's components its lamps (an entry of aircraft-lights.json): `visual.lights`,
@@ -117,14 +117,17 @@ function survey(model, spec) {
   const triangles = [];
   const gear = [];
   const lenses = [];
+  const parts = [];
   const materials = new Set();
   const v = new Vector3();
   model.traverse((object) => {
     if (!object.isMesh) return;
     let undercarriage = false;
+    const path = [];
     for (let node = object; node; node = node.parent) {
       if (skip.has(name(node))) return;
       if (gearNodes.has(name(node)) || GEAR.test(name(node))) undercarriage = true;
+      path.unshift(name(node));
     }
     const material = [object.material].flat()[0]?.name ?? '';
     materials.add(material);
@@ -148,22 +151,115 @@ function survey(model, spec) {
       else if (undercarriage) gear.push(v.x, v.y, v.z);
       else skin.push(v.x, v.y, v.z);
     }
-    if (lens !== undefined || undercarriage) return;
     const index = object.geometry.index;
     const corners = index ? index.count : position.count;
+    const own = new Float64Array(Math.floor(corners / 3) * 9);
     for (let i = 0; i + 2 < corners; i += 3)
       for (let k = 0; k < 3; k++) {
         const at = index ? index.getX(i + k) : i + k;
-        triangles.push(world[at * 3], world[at * 3 + 1], world[at * 3 + 2]);
+        own.set([world[at * 3], world[at * 3 + 1], world[at * 3 + 2]], i * 3 + k * 3);
       }
+    parts.push({
+      path: path.join('/'),
+      gear: undercarriage,
+      lens: lens !== undefined,
+      triangles: own,
+      box: new Box3().setFromArray(world),
+    });
+    if (lens !== undefined || undercarriage) return;
+    for (const value of own) triangles.push(value);
   });
   return {
     skin: Float64Array.from(skin),
     triangles: Float64Array.from(triangles),
     gear: Float64Array.from(gear),
     lenses: clusters(lenses),
+    parts,
     materials,
   };
+}
+
+/** Parts of the skin: not the undercarriage (gear legs, wheels, doors) and not a lens. */
+const SKIN_PART = (part) => !part.gear && !part.lens;
+
+/**
+ * Where a ray from `from` along `toward` first meets a model part passing `keep` (by default
+ * the skin): that point drawn `back` metres back along the ray, off the surface, or undefined if
+ * the ray meets none. Placing a lamp by a ray puts it on the surface the model really has there.
+ */
+function strike(parts, from, toward, keep = SKIN_PART, back = 0.02) {
+  const ray = new Ray(new Vector3(...from), new Vector3(...toward).normalize());
+  const a = new Vector3();
+  const b = new Vector3();
+  const c = new Vector3();
+  const hit = new Vector3();
+  let best = Infinity;
+  const found = new Vector3();
+  for (const part of parts) {
+    if (!keep(part) || !ray.intersectsBox(part.box)) continue;
+    const t = part.triangles;
+    for (let o = 0; o < t.length; o += 9) {
+      a.set(t[o], t[o + 1], t[o + 2]);
+      b.set(t[o + 3], t[o + 4], t[o + 5]);
+      c.set(t[o + 6], t[o + 7], t[o + 8]);
+      if (ray.intersectTriangle(a, b, c, false, hit) === null) continue;
+      const distance = hit.distanceTo(ray.origin);
+      if (distance < best) {
+        best = distance;
+        found.copy(hit);
+      }
+    }
+  }
+  if (!Number.isFinite(best)) return undefined;
+  found.addScaledVector(ray.direction, -back);
+  return point(found.x, found.y, found.z);
+}
+
+/**
+ * Lamps placed by rays at the model's own surfaces (`strike`): on the face met from ahead at
+ * (x, y), the underside met from below at (x, z), or the side met from outboard at (y, z) on
+ * `side` (1 left, -1 right). `keep` picks the parts a ray may meet (the skin by default; `near`
+ * for part of the undercarriage), `back` how far off the surface the lamp stands.
+ */
+function placer(parts, probe) {
+  const far = 200;
+  return {
+    front: (x, y, keep, back) => strike(parts, [x, y, probe.maxZ + far], [0, 0, -1], keep, back),
+    under: (x, z, keep, back) => strike(parts, [x, probe.minY - far, z], [0, 1, 0], keep, back),
+    side: (side, y, z, keep, back) =>
+      strike(parts, [side * (probe.maxX + far), y, z], [-side, 0, 0], keep, back),
+    ray: (from, toward, keep, back) => strike(parts, from, toward, keep, back),
+  };
+}
+
+/**
+ * A part filter: undercarriage parts (or, with `gear` false, skin parts) whose bounds reach into
+ * the box [x0, x1] × [z0, z1]; with `pattern`, only parts whose node path it matches.
+ */
+function near(x0, x1, z0, z1, { gear = true, pattern } = {}) {
+  return (part) =>
+    (gear ? part.gear : SKIN_PART(part)) &&
+    (pattern === undefined || pattern.test(part.path)) &&
+    part.box.max.x >= x0 &&
+    part.box.min.x <= x1 &&
+    part.box.max.z >= z0 &&
+    part.box.min.z <= z1;
+}
+
+/** Bounds of the undercarriage's points inside the box [x0, x1] × [z0, z1], or undefined. */
+function gearBounds(gear, x0, x1, z0, z1) {
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < gear.length; i += 3) {
+    const x = gear[i];
+    const z = gear[i + 2];
+    if (x < x0 || x > x1 || z < z0 || z > z1) continue;
+    for (let k = 0; k < 3; k++) {
+      min[k] = Math.min(min[k], gear[i + k]);
+      max[k] = Math.max(max[k], gear[i + k]);
+    }
+  }
+  return Number.isFinite(min[0]) ? { min, max } : undefined;
 }
 
 /**
@@ -399,6 +495,30 @@ function leadingEdge(probe, x) {
   return best === undefined ? undefined : point(x, best.y, best.z + 0.02);
 }
 
+/**
+ * Logo lights on top of the horizontal stabilizer, aimed in and up at the fin: `share` of the way
+ * from the fuselage's side (`halfWidth`) to the stabilizer's tip. None without a low stabilizer.
+ */
+function logoLights(probe, halfWidth, share = 0.35) {
+  const tailZ = probe.minZ + (probe.maxZ - probe.minZ) * 0.2;
+  const aft = probe.where((x, _y, z) => z < tailZ && Math.abs(x) > halfWidth);
+  const stab = aft.reduce((most, p) => Math.max(most, Math.abs(p[0])), 0);
+  if (!(stab > halfWidth + 1)) return [];
+  const xs = halfWidth + (stab - halfWidth) * share;
+  const lights = [];
+  for (const side of [1, -1]) {
+    const section = wingSection(probe, side * xs, probe.minZ, tailZ);
+    if (section)
+      lights.push({
+        id: `logo-${side > 0 ? 'left' : 'right'}`,
+        kind: 'logo',
+        position: point(side * xs, section.top + 0.04, (section.front + section.back) / 2),
+        direction: [-side * 0.55, 0.84, 0],
+      });
+  }
+  return lights;
+}
+
 /** The highest (`sign` 1) or lowest centreline point between `fromZ` and `toZ`. */
 function centreline(probe, sign, fromZ, toZ, halfWidth = 0.3) {
   const at = probe.where((x, _y, z) => Math.abs(x) < halfWidth && z >= fromZ && z <= toZ);
@@ -534,54 +654,783 @@ function fromLenses(lenses, maxX) {
   };
 }
 
+/** Left (+X) and right, with the suffix of their lamps' ids. */
+const SIDES = [
+  [1, 'left'],
+  [-1, 'right'],
+];
+/** Undercarriage parts around the nose leg (`legs`, from `auxiliaryLeg`). */
+const noseGear = (legs) => near(legs.x - 0.6, legs.x + 0.6, legs.z - 1.5, legs.z + 1.5);
+/** Undercarriage parts within `reach` of (x, z): one main leg and its doors. */
+const legAt = (x, z, reach = 0.8) => near(x - reach, x + reach, z - reach, z + reach);
+/** Bounds of the model parts whose node path matches `pattern`, as { min, max }. */
+function partBounds(parts, pattern) {
+  const box = new Box3();
+  for (const part of parts) if (pattern.test(part.path)) box.union(part.box);
+  if (box.isEmpty()) throw Error(`no model part matches ${pattern}`);
+  return { min: box.min.toArray(), max: box.max.toArray() };
+}
+/** Skin parts whose node path matches `pattern`. */
+const skinNamed = (pattern) => (part) => SKIN_PART(part) && pattern.test(part.path);
+/** A helicopter's landing light or searchlight: forward and down, a narrow beam. */
+const HELI_BEAM = { direction: [0, -0.55, 1], halfAngle: 20 };
+
 /**
- * Hand-checked types: lamps a family's rules miss or place wrong. Each names its source.
- * `replace` drops the family's lamps of those kinds first.
+ * Hand-checked types: lamps a family's rules miss or place wrong, each from the real aircraft's
+ * fittings (the source is named) and set by rays onto the model's own skin or gear part there
+ * (`place`). Stations are model metres, measured on each model. `replace` drops the family's
+ * lamps of those kinds first; a lamp whose ray meets nothing fails the run (the model changed).
  */
 const TYPES = {
-  // Cessna 172S: landing and taxi lights side by side in the left wing's leading edge, the
-  // beacon on the fin tip, strobes in the wingtips (172S Information Manual, section 7, lighting).
+  // Cessna 172S: landing (inboard) and taxi (outboard) lamps behind one lens in the left wing's
+  // leading edge, about WS 104 and 114 of the 216 in semi-span; beacon on the fin tip, strobes in
+  // the wingtips (172S Information Manual, section 7, lighting).
   'molen.entities.aircraft.cessna_172s': ({ probe }) => ({
     replace: ['landing', 'taxi'],
     add: (add) => {
-      const landing = leadingEdge(probe, 2.45);
-      const taxi = leadingEdge(probe, 2.15);
-      if (landing) add({ id: 'landing', kind: 'landing', position: landing });
-      if (taxi) add({ id: 'taxi', kind: 'taxi', position: taxi });
+      add({ id: 'landing', kind: 'landing', position: leadingEdge(probe, probe.maxX * 0.48) });
+      add({ id: 'taxi', kind: 'taxi', position: leadingEdge(probe, probe.maxX * 0.525) });
     },
   }),
-  // Boeing 737-800: wingtip strobes flash singly (Boeing), the white aft position lights are on
-  // the wingtips' trailing edges, logo lights on the stabilizer tips light the fin (737 FCOM,
-  // exterior lighting).
-  'molen.entities.aircraft.boeing_737_800': () => ({ strobe: { period: 1.1, on: 0.06 } }),
-  'molen.entities.aircraft.c_17a': () => ({ strobe: { period: 1.1, on: 0.06 } }),
+  // Cessna 182T: the same landing and taxi lamps in the left wing's leading edge (182T Pilot's
+  // Information Manual, p. 7-57).
+  'molen.entities.aircraft.cessna_182t': ({ probe }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      add({ id: 'landing', kind: 'landing', position: leadingEdge(probe, probe.maxX * 0.48) });
+      add({ id: 'taxi', kind: 'taxi', position: leadingEdge(probe, probe.maxX * 0.525) });
+    },
+  }),
+  // Cessna 208B: a landing light (outboard) and a taxi light (inboard) in each wing's leading edge
+  // (Grand Caravan EX specification and description, exterior lighting).
+  'molen.entities.aircraft.cessna_208b': ({ probe }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      for (const [side, name] of SIDES) {
+        const landing = leadingEdge(probe, side * probe.maxX * 0.46);
+        add({ id: `landing-${name}`, kind: 'landing', position: landing });
+        add({
+          id: `taxi-${name}`,
+          kind: 'taxi',
+          position: leadingEdge(probe, side * probe.maxX * 0.4),
+        });
+      }
+    },
+  }),
+  // Cirrus SR22T G6: the landing light in the lower cowl below the spinner, and the landing and
+  // recognition LEDs across the front of each wingtip (SR22T POH section 7; AOPA on the G6).
+  'molen.entities.aircraft.cirrus_sr22t': ({ probe, place }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      add({ id: 'landing', kind: 'landing', position: place.front(0, 0.9) });
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-tip-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * (probe.maxX - 0.12)),
+          intensity: 0.6,
+        });
+    },
+  }),
+  // Beechcraft Bonanza G36: the landing light in the nose cowling below the propeller, the taxi
+  // light on the nose gear (G36 specification and description, 9.4).
+  'molen.entities.aircraft.bonanza_g36': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      add({ id: 'landing', kind: 'landing', position: place.front(0, 0.85) });
+      add({
+        id: 'taxi',
+        kind: 'taxi',
+        position: place.front(legs.x, 0.62, noseGear(legs)),
+        withGear: true,
+      });
+    },
+  }),
+  // Beechcraft Baron G58: a landing light in each wing's leading edge outboard of its nacelle and
+  // the taxi light on the nose gear (Baron 58 pilot's operating manual; Twin & Turbine; Beech's
+  // left and right wing landing light lenses).
+  'molen.entities.aircraft.baron_g58': ({ probe, spec, place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const nacelle = Math.max(...spec.engines.map((engine) => Math.abs(engine.position[0])));
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * (nacelle + 0.8)),
+        });
+      add({
+        id: 'taxi',
+        kind: 'taxi',
+        position: place.front(legs.x, 0.55, noseGear(legs)),
+        withGear: true,
+      });
+    },
+  }),
+  // Diamond DA42: landing and taxi lights behind flush windows under the fuselage, between the
+  // nose gear bay and the wing (DA42 NG maintenance manual, lighting).
+  'molen.entities.aircraft.diamond_da42': ({ place }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.under(0.1, 1.3, undefined, 0.01),
+        direction: [0, -0.15, 1],
+      });
+      add({
+        id: 'taxi',
+        kind: 'taxi',
+        position: place.under(-0.1, 1.3, undefined, 0.01),
+        direction: [0, -0.3, 1],
+      });
+    },
+  }),
+  // Beechcraft King Air 350: two landing lights and the taxi light on the nose gear, off with the
+  // gear up (TM 1-1510-224-10 / -225-10, exterior lighting; King Air 350 LED retrofit guide).
+  'molen.entities.aircraft.king_air_350i': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const strut = noseGear(legs);
+      const at = place.front(legs.x, 1.0, strut);
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: at && nudge(at, side * 0.06, 0, 0),
+          withGear: true,
+        });
+      add({ id: 'taxi', kind: 'taxi', position: place.front(legs.x, 0.75, strut), withGear: true });
+    },
+  }),
+  // Piper PA-28-180: one landing light in the nose cowl's air inlet below the spinner, no taxi
+  // light (FAA AD 98-22-08 for serials 28-1 to 28-1760: its seal could be drawn into the inlet).
+  'molen.entities.aircraft.pa_28_180': ({ place }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => add({ id: 'landing', kind: 'landing', position: place.front(0, 0.88) }),
+  }),
+  // Pilatus PC-12: a landing light on each main gear leg and the taxi light on the nose gear, all
+  // out with the gear (PC-12 MMEL; Whelen PC-12 lighting kit, "main gear landing light").
+  'molen.entities.aircraft.pilatus_pc12': ({ place, legs, parts }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      for (const [side, name] of SIDES) {
+        const leg = partBounds(parts, side > 0 ? /PC12-gear-1\// : /PC12-gear-2\//);
+        const x = (leg.min[0] + leg.max[0]) / 2;
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.front(x, 0.85, legAt(x, (leg.min[2] + leg.max[2]) / 2)),
+          withGear: true,
+        });
+      }
+      add({
+        id: 'taxi',
+        kind: 'taxi',
+        position: place.front(legs.x, 0.7, noseGear(legs)),
+        withGear: true,
+      });
+    },
+  }),
+  // DHC-6 Twin Otter: a landing light in each wing's leading edge outboard of its nacelle, the
+  // taxi light on the (fixed) nose gear, turning with it (Twin Otter operating manual, lighting).
+  'molen.entities.aircraft.dhc_6': ({ probe, spec, place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const nacelle = Math.max(...spec.engines.map((engine) => Math.abs(engine.position[0])));
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * (nacelle + 1.5)),
+        });
+      add({
+        id: 'taxi',
+        kind: 'taxi',
+        position: place.front(legs.x, 0.7, noseGear(legs)),
+        withGear: true,
+      });
+    },
+  }),
   // Douglas DC-3 as flown today: steady wingtip and tail lights, a rotating red beacon above and
-  // below, landing lights in the outer wings' leading edges, warm incandescent lamps, no strobes.
+  // below, a landing light behind a plexiglass cover in each outer wing's leading edge outboard
+  // of the nacelle (AOPA, "Flying the DC-3"), warm incandescent lamps, no strobes.
   'molen.entities.aircraft.dc_3': ({ probe }) => ({
     replace: ['landing', 'taxi'],
     warm: true,
     add: (add) => {
-      for (const side of [1, -1]) {
-        const at = leadingEdge(probe, side * probe.maxX * 0.55, 0.25);
-        if (at)
-          add({ id: `landing-${side > 0 ? 'left' : 'right'}`, kind: 'landing', position: at });
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * probe.maxX * 0.38),
+        });
+    },
+  }),
+  // Beechcraft 18 (E18S and later): a landing light in each wing's leading edge outboard of the
+  // nacelle (earlier ones lowered theirs from under the wing there); no taxi light.
+  'molen.entities.aircraft.beech_18': ({ probe, spec }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const nacelle = Math.max(...spec.engines.map((engine) => Math.abs(engine.position[0])));
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * (nacelle + 1.1)),
+        });
+    },
+  }),
+  // P-51D: a single landing light inside the left main wheel well, outboard by the gear leg; it
+  // swings down below the wing with the gear, and a switch keeps it dark retracted (P-51D pilot's
+  // flight operating instructions, lighting); no beacon or strobes. It leaves with the left wing.
+  'molen.entities.aircraft.p51d': ({ place }) => ({
+    replace: ['landing', 'taxi', 'beacon', 'strobe'],
+    add: (add) => {
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.under(1.45, 0.45, undefined, 0.06),
+        direction: [0, -0.12, 1],
+        withGear: true,
+        part: 'left-wing',
+      });
+    },
+  }),
+
+  // Boeing 737-800: fixed landing and turnoff lights in the wing roots' leading edges (the
+  // family's), the taxi light on the nose gear; wingtip strobes flash singly; the logo lights on
+  // top of the horizontal stabilizer's tips light the fin (737 FCOM, exterior lighting).
+  'molen.entities.aircraft.boeing_737_800': ({ probe, profile }) => ({
+    strobe: { period: 1.1, on: 0.06 },
+    replace: ['logo'],
+    add: (add) => {
+      for (const light of logoLights(probe, (profile.width ?? 1.2) / 2, 0.88)) add(light);
+    },
+  }),
+  // Airbus A320neo: a retractable landing light under each wing between the fuselage and the
+  // engine; taxi, take-off and the two runway turnoff lights on the nose gear (A320 ATA 33
+  // course notes, HAW Hamburg); logo lights on the stabilizer's top (the family's).
+  'molen.entities.aircraft.airbus_a320neo': ({ probe, place, legs }) => ({
+    replace: ['landing', 'turnoff'],
+    add: (add) => {
+      for (const [side, name] of SIDES) {
+        const x = side * 3.3;
+        const section = wingSection(probe, x);
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.under(
+            x,
+            section.front - (section.front - section.back) * 0.2,
+            undefined,
+            0.08,
+          ),
+        });
+      }
+      // Each side of the strut, above the taxi light.
+      const strut = noseGear(legs);
+      const face = place.front(legs.x, 1.55, strut);
+      for (const [side, name] of SIDES)
+        add({
+          id: `turnoff-${name}`,
+          kind: 'turnoff',
+          position: place.side(side, 1.55, face[2] - 0.08, strut),
+          withGear: true,
+        });
+    },
+  }),
+  // Embraer E175: landing lights in the wing roots' leading edges and a third on the nose gear,
+  // the taxi light on the nose gear below it, no turnoff lights (EMB-170/175 aircraft general).
+  'molen.entities.aircraft.embraer_e175': ({ place, legs }) => ({
+    replace: ['turnoff'],
+    add: (add) => {
+      add({
+        id: 'landing-nose',
+        kind: 'landing',
+        position: place.front(legs.x, 1.4, noseGear(legs)),
+        withGear: true,
+      });
+    },
+  }),
+  // Dash 8 Q400: a flare light (inboard, aimed lower) and an approach light in each wing's leading
+  // edge just outboard of the nacelle, the taxi light on the nose gear's steering collar, no
+  // turnoff lights (Q400 lighting system).
+  'molen.entities.aircraft.dash_8_q400': ({ probe, spec }) => ({
+    replace: ['landing', 'turnoff'],
+    add: (add) => {
+      const nacelle = Math.max(...spec.engines.map((engine) => Math.abs(engine.position[0])));
+      for (const [side, name] of SIDES) {
+        add({
+          id: `flare-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * (nacelle + 0.9)),
+          direction: [0, -0.2, 1],
+        });
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * (nacelle + 1.3)),
+          direction: [-side * 0.06, -0.06, 1],
+        });
       }
     },
   }),
-  // P-51D: a single landing light in the left main gear bay, out with the gear (T.O. 1F-51D-1),
-  // and no beacon or strobes.
-  'molen.entities.aircraft.p51d': ({ spec }) => ({
-    replace: ['landing', 'taxi', 'beacon', 'strobe'],
+  // Citation CJ4: two LED landing lights (dimmed for taxi, pulsing for recognition) in the
+  // wing-to-body fairing's front, ahead of the spar, no turnoff lights (CJ4 pilot training
+  // manual, lighting).
+  'molen.entities.aircraft.citation_cj4': ({ place }) => ({
+    replace: ['landing', 'turnoff'],
     add: (add) => {
-      const legs = auxiliaryLeg(spec);
-      const left = legs?.mains.find((leg) => leg.x > 0);
-      if (left)
+      for (const [side, name] of SIDES)
         add({
-          id: 'landing',
+          id: `landing-${name}`,
           kind: 'landing',
-          position: point(left.x, 0.9, left.z + 0.35),
-          direction: [0, -0.08, 1],
+          position: place.front(side * 0.55, 0.85, skinNamed(/wing-body-fairing/)),
+          direction: [0, -0.12, 1],
+        });
+    },
+  }),
+  // Gulfstream G650ER: pulsing landing lights in the wing roots' fairings and LED taxi lights on
+  // the nose gear; no turnoff lights (Precise Flight on the G650; G650 MMEL).
+  'molen.entities.aircraft.gulfstream_g650er': () => ({ replace: ['turnoff'] }),
+  // ATR 72-600: a landing light in the front of each main gear fairing, the taxi and take-off
+  // lights on the nose gear, no turnoff lights.
+  'molen.entities.aircraft.atr_72_600': ({ place }) => ({
+    replace: ['landing', 'turnoff'],
+    add: (add) => {
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.front(side * 1.4, 1.2, skinNamed(/sponson/)),
+        });
+    },
+  }),
+  // Airbus A400M: a pair of landing and a pair of taxi lenses in the front of the main gear
+  // fairings, lit with the gear up or down (Airframer; DefenceTalk on the A400M components).
+  'molen.entities.aircraft.a400m': ({ place }) => ({
+    replace: ['landing', 'turnoff', 'taxi'],
+    add: (add) => {
+      for (const [side, name] of SIDES) {
+        add({ id: `landing-${name}`, kind: 'landing', position: place.front(side * 3.15, 1.75) });
+        add({ id: `taxi-${name}`, kind: 'taxi', position: place.front(side * 2.85, 1.75) });
+      }
+    },
+  }),
+  // Lockheed Martin C-130J: a landing light lowered from under each wing midway between its
+  // engines, and taxi lights on the main gear doors at the front of each gear fairing; no
+  // turnoff or nose gear lights (C-130 flight manual; Honeywell's C-130 retractable landing light).
+  'molen.entities.aircraft.c_130j': ({ probe, spec, place }) => ({
+    replace: ['landing', 'turnoff', 'taxi'],
+    add: (add) => {
+      const engines = spec.engines.map((engine) => engine.position[0]);
+      for (const [side, name] of SIDES) {
+        const own = engines.filter((x) => Math.sign(x) === side);
+        const x = (Math.min(...own) + Math.max(...own)) / 2;
+        const section = wingSection(probe, x);
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.under(x, section.front - 0.6, undefined, 0.1),
+          direction: [0, -0.12, 1],
+        });
+        add({ id: `taxi-${name}`, kind: 'taxi', position: place.front(side * 2.3, 1.6) });
+      }
+    },
+  }),
+  // Boeing C-17A: landing and taxi lights lowered from the forward fuselage's underside ahead of
+  // the nose gear, left and right, and landing lights at the wingtips (AFMAN 11-2C-17 vol. 3,
+  // equipment list); no turnoff or logo lights. Wingtip strobes flash singly.
+  'molen.entities.aircraft.c_17a': ({ probe, place, legs, gear }) => ({
+    strobe: { period: 1.1, on: 0.06 },
+    replace: ['landing', 'turnoff', 'taxi'],
+    add: (add) => {
+      const ahead = gearBounds(gear, legs.x - 1, legs.x + 1, legs.z - 3, legs.z + 3).max[2];
+      for (const [side, name] of SIDES) {
+        add({
+          id: `landing-nose-${name}`,
+          kind: 'landing',
+          position: place.under(side * 1.1, ahead + 0.8, undefined, 0.1),
+        });
+        add({
+          id: `taxi-${name}`,
+          kind: 'taxi',
+          position: place.under(side * 0.7, ahead + 0.5, undefined, 0.1),
+        });
+        add({
+          id: `landing-tip-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * probe.maxX * 0.94),
+        });
+      }
+    },
+  }),
+  // Lockheed C-5M: landing lights at the wingtips and under the nose ahead of the nose gear, the
+  // taxi light on the nose gear (AFMAN 11-2C-5 vol. 3; Dover AFB photo captions); no turnoff
+  // lights.
+  'molen.entities.aircraft.c_5m': ({ probe, place, legs, gear }) => ({
+    replace: ['landing', 'turnoff'],
+    add: (add) => {
+      const ahead = gearBounds(gear, legs.x - 1.5, legs.x + 1.5, legs.z - 3, legs.z + 3).max[2];
+      for (const [side, name] of SIDES) {
+        add({
+          id: `landing-nose-${name}`,
+          kind: 'landing',
+          position: place.under(side * 1.2, ahead + 0.8, undefined, 0.1),
+        });
+        add({
+          id: `landing-tip-${name}`,
+          kind: 'landing',
+          position: leadingEdge(probe, side * probe.maxX * 0.95),
+        });
+      }
+    },
+  }),
+  // Antonov An-124: retractable PRF-4M landing and taxi lamps (unverified where: placed under the
+  // forward fuselage ahead of the nose gear, as on the Il-76) and taxi lights on its two nose
+  // legs; no turnoff lights.
+  'molen.entities.aircraft.an_124': ({ place, legs, gear }) => ({
+    replace: ['landing', 'turnoff', 'taxi'],
+    add: (add) => {
+      const nose = gearBounds(gear, legs.x - 2, legs.x + 2, legs.z - 3, legs.z + 3);
+      for (const [side, name] of SIDES) {
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.under(side * 1.6, nose.max[2] + 1, undefined, 0.1),
+        });
+        const leg = gearBounds(
+          gear,
+          side > 0 ? 0.1 : -2,
+          side > 0 ? 2 : -0.1,
+          legs.z - 3,
+          legs.z + 3,
+        );
+        const x = (leg.min[0] + leg.max[0]) / 2;
+        add({
+          id: `taxi-${name}`,
+          kind: 'taxi',
+          position: place.front(x, leg.min[1] + (leg.max[1] - leg.min[1]) * 0.6, noseGear(legs)),
           withGear: true,
+        });
+      }
+    },
+  }),
+
+  // Fighters: every lamp below is on the undercarriage, out (and lit) only with the gear down.
+  // Grumman F-14D: the taxi light (used for field landings too) on the front of the nose strut at
+  // its top, under the fuselage, above the approach lights (Heatblur F-14 manual after NATOPS).
+  'molen.entities.aircraft.f_14d': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const at = place.front(legs.x, 1.55, noseGear(legs));
+      add({ id: 'landing', kind: 'landing', position: at, withGear: true });
+      add({ id: 'taxi', kind: 'taxi', position: at, withGear: true });
+    },
+  }),
+  // F-15C: two lamps low on the nose strut's front above the wheel fork, the larger landing light
+  // below the taxi light (Wikimedia Commons close-ups of the F-15 nose gear).
+  'molen.entities.aircraft.f_15c': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const strut = noseGear(legs);
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.front(legs.x, 0.66, strut),
+        withGear: true,
+      });
+      add({ id: 'taxi', kind: 'taxi', position: place.front(legs.x, 0.8, strut), withGear: true });
+    },
+  }),
+  // F-16B (Block 15): the landing light on the left main gear strut and the taxi light on the
+  // right one (f-16.net; Cybermodeler F-16 versions: main gear lights through Block 30).
+  'molen.entities.aircraft.f_16b': ({ spec, place }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      for (const [side, kind] of [
+        [1, 'landing'],
+        [-1, 'taxi'],
+      ])
+        add({
+          id: kind,
+          kind,
+          // The oleo's front, outboard of its door, halfway up the slanted leg.
+          position: place.front(side * 1.0, 0.7, legAt(side * 1.0, spec.centerOfMass[2])),
+          withGear: true,
+        });
+    },
+  }),
+  // F-22A: two lamps side by side at the top of the nose strut, just below the gear well
+  // (Wikimedia Commons, F-22 front view).
+  'molen.entities.aircraft.f_22a': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      // Just below the belly at the well's front edge (y 1.09), where the beams clear it.
+      const at = place.front(legs.x, 1.0, noseGear(legs));
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: at && nudge(at, 0.045, 0, 0),
+        withGear: true,
+      });
+      add({ id: 'taxi', kind: 'taxi', position: at && nudge(at, -0.045, 0, 0), withGear: true });
+    },
+  }),
+  // F-35A: one taxi/landing light on the upper nose strut's front, below the well (Wikimedia
+  // Commons, A35-054 landing at Nellis, lit).
+  'molen.entities.aircraft.f_35a': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const at = place.front(legs.x, 1.1, noseGear(legs));
+      add({ id: 'landing', kind: 'landing', position: at, withGear: true });
+      add({ id: 'taxi', kind: 'taxi', position: at, withGear: true });
+    },
+  }),
+  // F/A-18C: one landing/taxi light at the top of the nose strut's front, the approach lights
+  // below it (Wikimedia Commons, Finnish F/A-18C nose gear).
+  'molen.entities.aircraft.fa_18c': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const at = place.front(legs.x, 1.3, noseGear(legs));
+      add({ id: 'landing', kind: 'landing', position: at, withGear: true });
+      add({ id: 'taxi', kind: 'taxi', position: at, withGear: true });
+    },
+  }),
+  // JAS 39C Gripen: one lamp high on the nose gear's front, on the aircraft's right (Wikimedia
+  // Commons, AirPower 2013 Gripen C).
+  'molen.entities.aircraft.gripen_c': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const face = place.front(legs.x, 1.0, noseGear(legs));
+      const at = face && nudge(face, -0.05, 0, 0);
+      add({ id: 'landing', kind: 'landing', position: at, withGear: true });
+      add({ id: 'taxi', kind: 'taxi', position: at, withGear: true });
+    },
+  }),
+  // MiG-29A: an FP-8 landing light on each main gear leg's door, facing forward, and the taxi
+  // light on the nose strut (airwar.ru, MiG-29; NMUSAF photograph).
+  'molen.entities.aircraft.mig_29a': ({ place, legs, parts }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      for (const [side, name] of SIDES) {
+        // The door is the leg's outboard face; the lamp near its front, level with the intakes'
+        // lower lips. (The intake doors move with the gear too, so the leg is found by name.)
+        const leg = partBounds(parts, new RegExp(`MiG29-gear-${name}/`));
+        const z = leg.max[2] - 0.2;
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.side(side, 1.4, z, legAt(side > 0 ? leg.max[0] : leg.min[0], z)),
+          direction: [0, -0.05, 1],
+          withGear: true,
+        });
+      }
+      add({
+        id: 'taxi',
+        kind: 'taxi',
+        position: place.front(legs.x, 0.95, noseGear(legs)),
+        withGear: true,
+      });
+    },
+  }),
+  // Dassault Rafale C: two rectangular lamps, one each side of the upper nose strut (Wikimedia
+  // Commons, Rafale B01 head-on and Normandie-Niemen, lit).
+  'molen.entities.aircraft.rafale_c': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const at = place.front(legs.x, 1.25, noseGear(legs));
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: at && nudge(at, 0.06, 0, 0),
+        withGear: true,
+      });
+      add({ id: 'taxi', kind: 'taxi', position: at && nudge(at, -0.06, 0, 0), withGear: true });
+    },
+  }),
+  // Eurofighter Typhoon: nothing on the nose gear; a two-lens lamp high on the front of each main
+  // leg, just below the wing root (Wikimedia Commons, Qatari Typhoon).
+  'molen.entities.aircraft.typhoon': ({ place, parts }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      for (const [, name] of SIDES) {
+        const leg = partBounds(parts, new RegExp(`Typhoon-gear-${name}/`));
+        const x = (leg.min[0] + leg.max[0]) / 2;
+        const strut = legAt(x, (leg.min[2] + leg.max[2]) / 2);
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.front(x, 1.3, strut),
+          withGear: true,
+        });
+        add({
+          id: `taxi-${name}`,
+          kind: 'taxi',
+          position: place.front(x, 1.18, strut),
+          withGear: true,
+        });
+      }
+    },
+  }),
+  // AV-8B Harrier II Plus: one landing/taxi lamp on the nose leg's front, mid to upper (a lit
+  // landing photograph, RIAT 2019; unverified otherwise).
+  'molen.entities.aircraft.av_8b': ({ place, legs }) => ({
+    replace: ['landing', 'taxi'],
+    add: (add) => {
+      const at = place.front(legs.x, 1.0, noseGear(legs));
+      add({ id: 'landing', kind: 'landing', position: at, withGear: true });
+      add({ id: 'taxi', kind: 'taxi', position: at, withGear: true });
+    },
+  }),
+
+  // Helicopters and the tiltrotor: under the nose, forward and down.
+  // Airbus H125: two fixed landing lights under the forward cabin floor, the larger right of the
+  // centreline, the smaller aft and left of it (AS350 B3 technical data; Commons, AS350 belly).
+  'molen.entities.aircraft.airbus_h125': ({ probe, place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.under(-0.25, probe.maxZ - 1.45),
+        ...HELI_BEAM,
+      });
+      add({
+        id: 'landing-aft',
+        kind: 'landing',
+        position: place.under(0.2, probe.maxZ - 1.9),
+        ...HELI_BEAM,
+        intensity: 0.6,
+      });
+    },
+  }),
+  // Bell 206B: two fixed landing lights in the nose's underside, one behind the other, the
+  // forward one aimed lower (OH-58 glare study, DTIC AD0875793; PPRuNe).
+  'molen.entities.aircraft.bell_206b': ({ place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.under(0, 1.38),
+        direction: [0, -0.27, 1],
+        halfAngle: 20,
+      });
+      add({
+        id: 'landing-down',
+        kind: 'landing',
+        position: place.under(0, 1.62),
+        direction: [0, -0.84, 1],
+        halfAngle: 20,
+      });
+    },
+  }),
+  // Bell 407: the landing lights in the lower nose's underside ahead of the front cross tube, one
+  // aimed ahead and one lower (Commons, Bell 407 in flight).
+  'molen.entities.aircraft.bell_407': ({ place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.under(0, 1.7),
+        direction: [0, -0.27, 1],
+        halfAngle: 20,
+      });
+      add({
+        id: 'landing-down',
+        kind: 'landing',
+        position: place.under(0, 1.95),
+        direction: [0, -0.84, 1],
+        halfAngle: 20,
+      });
+    },
+  }),
+  // Bell 412EP: as the UH-1 it grew from, a searchlight under the nose and a landing light under
+  // the cabin floor ahead of the front cross tube (unverified; UH-1H layout).
+  'molen.entities.aircraft.bell_412ep': ({ probe, place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      add({
+        id: 'searchlight',
+        kind: 'landing',
+        position: place.under(0, probe.maxZ - 0.55),
+        ...HELI_BEAM,
+      });
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.under(0, probe.maxZ - 2.1),
+        ...HELI_BEAM,
+      });
+    },
+  }),
+  // CH-47: two controllable searchlights under the cockpit, either side of the centreline at
+  // station 65, 1.1 m aft of the nose (TM 1-1520-240-10; TM 55-1520-240-23).
+  'molen.entities.aircraft.ch_47f': ({ place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      for (const [side, name] of SIDES)
+        add({
+          id: `searchlight-${name}`,
+          kind: 'landing',
+          position: place.under(side * 0.4, 6.5),
+          ...HELI_BEAM,
+        });
+    },
+  }),
+  // Robinson R44: two fixed landing lights side by side in the nose below the windshield, set at
+  // different angles (R44 maintenance manual, chapter 26; Commons, R44 Raven front).
+  'molen.entities.aircraft.robinson_r44': ({ place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      add({
+        id: 'landing',
+        kind: 'landing',
+        position: place.front(0.14, 0.78),
+        direction: [0, -0.1, 1],
+        halfAngle: 20,
+      });
+      add({
+        id: 'landing-down',
+        kind: 'landing',
+        position: place.front(-0.14, 0.78),
+        direction: [0, -0.35, 1],
+        halfAngle: 20,
+      });
+    },
+  }),
+  // UH-1H: the searchlight under the nose and the landing light under the cabin floor near the
+  // front cross tube, both on the centreline (TM 55-1520-210-10, 2-67 and 2-68, figure 2-1).
+  'molen.entities.aircraft.uh_1h': ({ place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      add({ id: 'searchlight', kind: 'landing', position: place.under(0, 3.06), ...HELI_BEAM });
+      add({ id: 'landing', kind: 'landing', position: place.under(0, 1.56), ...HELI_BEAM });
+    },
+  }),
+  // UH-60: the searchlight under the nose's right side, the landing light under its left
+  // (TM 1-1520-237-10, 2.73).
+  'molen.entities.aircraft.uh_60m': ({ place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      add({ id: 'landing', kind: 'landing', position: place.under(0.3, 3.67), ...HELI_BEAM });
+      add({ id: 'searchlight', kind: 'landing', position: place.under(-0.3, 3.67), ...HELI_BEAM });
+    },
+  }),
+  // MV-22B: two retractable search/landing lights under the fuselage, left and right (V-22
+  // survivability, GlobalSecurity; where under the cockpit is unverified).
+  'molen.entities.aircraft.mv_22b': ({ place }) => ({
+    replace: ['landing'],
+    add: (add) => {
+      for (const [side, name] of SIDES)
+        add({
+          id: `landing-${name}`,
+          kind: 'landing',
+          position: place.under(side * 0.6, 6.3),
+          ...HELI_BEAM,
         });
     },
   }),
@@ -595,8 +1444,9 @@ const TYPES = {
 export function planAircraftLights(model, spec, profile) {
   const family = FAMILY[profile.category];
   if (family === undefined) throw Error(`${profile.id}: no light family for ${profile.category}`);
-  const { skin, triangles, gear, lenses, materials } = survey(model, spec);
+  const { skin, triangles, gear, lenses, parts, materials } = survey(model, spec);
   const probe = probes(skin, triangles);
+  const place = placer(parts, probe);
   const lens = fromLenses(lenses, probe.maxX);
   const lights = [];
   const add = (light) => lights.push(light);
@@ -735,16 +1585,16 @@ export function planAircraftLights(model, spec, profile) {
 
   // Landing, taxi and turnoff lights.
   if (family === 'transport') {
+    // The landing lights in the wing roots' leading edges, a turnoff light just inboard of each
+    // on the edge's own line (a swept edge is farther forward there).
     const root = halfWidth + Math.max(0.6, probe.maxX * 0.06);
     for (const side of [1, -1]) {
-      const at = leadingEdge(probe, side * root, 0.2);
+      const at = leadingEdge(probe, side * root);
       if (at) {
         add({ id: `landing-${side > 0 ? 'left' : 'right'}`, kind: 'landing', position: at });
-        add({
-          id: `turnoff-${side > 0 ? 'left' : 'right'}`,
-          kind: 'turnoff',
-          position: nudge(at, -side * 0.35, -0.05, 0),
-        });
+        const turnoff = leadingEdge(probe, side * (root - 0.35));
+        if (turnoff)
+          add({ id: `turnoff-${side > 0 ? 'left' : 'right'}`, kind: 'turnoff', position: turnoff });
       }
     }
   } else if (family === 'light' || family === 'heritage') {
@@ -770,49 +1620,28 @@ export function planAircraftLights(model, spec, profile) {
       });
   }
   if ((family === 'transport' || family === 'fighter') && legs && !legs.tailwheel) {
-    // On the nose gear strut, two thirds of the way up the leg, out with the gear.
+    // On the nose gear strut's front, two thirds of the way up the leg, out with the gear.
     const bellyAtNose = centreline(probe, -1, legs.z - 0.6, legs.z + 0.6, 0.4);
     const y =
       legs.bottom !== undefined
         ? legs.bottom + (legs.top - legs.bottom) * 0.62
         : Math.max(0.5, (bellyAtNose?.[1] ?? 1.6) * 0.65);
+    const strut = near(legs.x - 0.5, legs.x + 0.5, legs.z - 1.5, legs.z + 1.5);
+    const onStrut = (height) =>
+      place.front(legs.x, height, strut) ?? point(legs.x, height, legs.z + 0.25);
     add({
       id: family === 'fighter' ? 'landing' : 'taxi',
       kind: family === 'fighter' ? 'landing' : 'taxi',
-      position: point(legs.x, y, legs.z + 0.25),
+      position: onStrut(y),
       withGear: true,
     });
     if (family === 'fighter')
-      add({
-        id: 'taxi',
-        kind: 'taxi',
-        position: point(legs.x, y - 0.12, legs.z + 0.25),
-        withGear: true,
-      });
+      add({ id: 'taxi', kind: 'taxi', position: onStrut(y - 0.12), withGear: true });
   }
 
   // Logo lights on the stabilizer's top, lighting the fin: airliners and regionals with a low tail.
-  if (
-    (profile.category === 'airliner' || profile.category === 'regional') &&
-    profile.tail !== 't'
-  ) {
-    const tailZ = probe.minZ + length * 0.2;
-    const aft = probe.where((x, _y, z) => z < tailZ && Math.abs(x) > halfWidth);
-    const stab = Math.max(0, ...aft.map((p) => Math.abs(p[0])));
-    if (stab > halfWidth + 1) {
-      const xs = halfWidth + (stab - halfWidth) * 0.35;
-      for (const side of [1, -1]) {
-        const section = wingSection(probe, side * xs, probe.minZ, tailZ);
-        if (section)
-          add({
-            id: `logo-${side > 0 ? 'left' : 'right'}`,
-            kind: 'logo',
-            position: point(side * xs, section.top + 0.04, (section.front + section.back) / 2),
-            direction: [-side * 0.55, 0.84, 0],
-          });
-      }
-    }
-  }
+  if ((profile.category === 'airliner' || profile.category === 'regional') && profile.tail !== 't')
+    for (const light of logoLights(probe, halfWidth)) add(light);
 
   // The cockpit flood, over the pilot's shoulder toward the panel.
   add({
@@ -822,12 +1651,17 @@ export function planAircraftLights(model, spec, profile) {
   });
 
   // Hand-checked types.
-  const type = TYPES[profile.id]?.({ probe, spec, lens });
+  const type = TYPES[profile.id]?.({ probe, spec, lens, place, legs, gear, parts, profile });
   let out = lights;
   if (type?.replace) out = out.filter((light) => !type.replace.includes(light.kind));
   if (type?.add) {
     const extra = [];
-    type.add((light) => extra.push(light));
+    type.add((light) => {
+      // A ray that met nothing: the model has changed under a hand-checked lamp.
+      if (light.position === undefined)
+        throw Error(`${profile.id}: lamp ${light.id} found no surface on the model`);
+      extra.push(light);
+    });
     out = [...out, ...extra];
   }
   if (type?.strobe)

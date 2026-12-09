@@ -252,6 +252,22 @@ export function boostedVehicles(world: World): Set<string> {
   return out;
 }
 
+/**
+ * How hard a vehicle's brakes are on (0-1) by the rule its step applies: the brake, as hard as
+ * its pedal is pressed; throttle held against the way it rolls (a driver holding the reverse key
+ * at speed); or a cycle's back-pedal. `speed` is its signed speed along its heading
+ * (`VehicleStateData.speed`). For what a renderer shows of it: brake lamps, a pedal pressed.
+ */
+export function vehicleBrakeApplied(
+  input: Pick<VehicleInputData, 'throttle' | 'brake' | 'brakePedal'>,
+  speed: number,
+  cycle = false,
+): number {
+  if (input.brake) return m.clamp(input.brakePedal ?? 1, 0, 1);
+  const throttle = m.clamp(input.throttle, -1, 1);
+  return throttle * speed < -0.1 || (cycle && throttle < 0) ? 1 : 0;
+}
+
 export function initialVehicleState(yaw = 0): VehicleStateData {
   return {
     speed: 0,

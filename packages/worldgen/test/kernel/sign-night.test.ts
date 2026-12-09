@@ -5,8 +5,10 @@ import { buildBoardMesh } from '../../src/kernel/boards';
 import { MeshBufferBuilder } from '../../src/kernel/mesh-buffers';
 import {
   buildSignMesh,
+  SIGN_EMITTER_STRIDE,
   type SignMeshBuffers,
   type SignPlacement,
+  signMeshTransferables,
 } from '../../src/kernel/sign-mesh';
 import {
   BOARD_GLOW,
@@ -85,6 +87,76 @@ describe('sign night bytes', () => {
     expect(signGlowByte(99)).toBe(255);
     expect(signInkByte(5, 2, 3)).toBe(5 | (2 << 4) | (2 << 6));
     expect(signInkByte(0)).toBe(0);
+  });
+
+  it('gives each lit sign one emitter in front of its face, and a dark board none', () => {
+    const cabinet: StorefrontSign = {
+      text: 'BENDY',
+      plate: '#c4392d',
+      ink: '#ffffff',
+      font: 'bold',
+      style: 'cabinet',
+      hours: 'retail',
+    };
+    const dark: StorefrontSign = {
+      text: 'DARK',
+      plate: '#2a2a2a',
+      ink: '#ffffff',
+      font: 'bold',
+      light: 'none',
+    };
+    const mesh = buildSignMesh(
+      [placement('lit', cabinet), { ...placement('dark', dark), x: 20 }],
+      glyphs,
+      10,
+    ).mesh;
+    const emitters = mesh?.emitters;
+    if (emitters === undefined) throw new Error('no emitters');
+    expect(emitters.length).toBe(SIGN_EMITTER_STRIDE);
+    const [x, y, z, nx, nz, area, r, g, b, code] = Array.from(emitters);
+    // In front of the wall it faces (+z), at the sign's height, over its plate's width.
+    expect(nz).toBeCloseTo(1, 3);
+    expect(nx).toBeCloseTo(0, 3);
+    expect(z).toBeGreaterThan(0.5);
+    expect(x).toBeCloseTo(0, 0);
+    expect(y).toBeCloseTo(4, 0);
+    expect(area).toBeGreaterThan(0.5);
+    // Red, mostly: its face is red and its white letters a smaller share.
+    expect(r as number).toBeGreaterThan(g as number);
+    expect(r as number).toBeGreaterThan(b as number);
+    // Its hours travel with it, and its seed above them.
+    expect((code as number) % 16).toBe(SIGN_HOURS_ORDER.indexOf('retail'));
+    expect(signMeshTransferables(mesh)).toContain(emitters.buffer);
+  });
+
+  it('rings a marquee with bulbs that blink in turn, a step of the cycle apart', () => {
+    const sign: StorefrontSign = {
+      text: 'ROYALE',
+      plate: '#5a1426',
+      ink: '#ffd86b',
+      font: 'bold',
+      style: 'marquee',
+    };
+    expect(signLight(sign, 'wall', 'marquee')).toBe('face');
+    const mesh = buildSignMesh([placement('marquee', sign)], glyphs, 10).mesh;
+    if (mesh === undefined) throw new Error('no sign');
+    // Bulbs are the faces whose ink byte says blink; their seeds step round the border.
+    const blink = signEffectByte(0, 'blink');
+    const seeds = new Set<number>();
+    for (let v = 0; v < mesh.positions.length / 3; v++)
+      if (mesh.ink[v * 4 + 3] === blink) seeds.add(mesh.normals[v * 4 + 3] as number);
+    expect(seeds.size).toBeGreaterThanOrEqual(8);
+    // The face and letters are lit and steady, as a cabinet's.
+    expect(glows(mesh).letters).toEqual(new Set([signGlowByte(SIGN_GLOW.face.letters)]));
+  });
+
+  it('moves a neon sign as given, and ignores the movement on a sign that is not neon', () => {
+    expect(signEffect('neon', 'any', 'blink')).toBe('blink');
+    expect(signEffect('neon', 'any', 'none')).toBe('neon');
+    expect(signEffect('letters', 'any', 'pulse')).toBe('none');
+    expect(signNightBytes('neon', 'any', 'dark', false, 'pulse').hours).toBe(
+      signEffectByte(0, 'pulse'),
+    );
   });
 
   it('lights a cabinet face and its letters, and leaves its case and edges dark', () => {
