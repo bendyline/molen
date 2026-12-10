@@ -30,6 +30,7 @@ const offset = new THREE.Vector3();
 const contactPoint = new THREE.Vector3();
 const carPosition = new THREE.Vector3();
 const carOrientation = new THREE.Quaternion();
+const carInverse = new THREE.Quaternion();
 const carLocal = new THREE.Vector3();
 const carBounds = new THREE.Box3();
 const carClamp = new THREE.Vector3();
