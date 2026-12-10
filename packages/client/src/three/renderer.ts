@@ -457,12 +457,15 @@ export class Renderer {
   private readonly variantInterests = new WeakMap<THREE.Mesh, WarmupInterest>();
   /**
    * Per material, by `programKind` and program state, its programs for a reflection face's target
-   * while they link, and `true` once they have (see `holdUnbuiltCaptures`). Not by
-   * `material.version`: three bumps that twice a draw for a transparent double-sided material.
+   * while they link, and `true` once they have (see `holdUnbuiltCaptures`), with the material's
+   * version they were built for: a texture arriving later changes the program (a streamed
+   * storefront's glass gained its map, and the next face linked it mid-draw, 214 ms). Except for
+   * a material three draws in two passes, whose version it bumps twice a draw (see
+   * `captureVersion`).
    */
   private readonly capturePrograms = new WeakMap<
     THREE.Material,
-    Map<string, Set<WebGlProgramHandle> | true>
+    Map<string, { version: number; programs: Set<WebGlProgramHandle> | true }>
   >();
   private readonly warmups = new WeakMap<Promise<unknown>, Warmup>();
   /** Deferred meshes whose preparation has not settled, with the interest that can promote it. */
@@ -2513,10 +2516,10 @@ export class Renderer {
           const builds = this.capturePrograms.get(material);
           for (const [key, mesh] of kinds) {
             if (builds === undefined || performance.now() - started > CAPTURE_BUILD_MS) return;
-            builds.set(
-              key,
-              this.compiling(mesh, material, () => this.webGlPrograms(mesh)),
-            );
+            builds.set(key, {
+              version: captureVersion(material),
+              programs: this.compiling(mesh, material, () => this.webGlPrograms(mesh)),
+            });
           }
         }
       } finally {
@@ -2543,7 +2546,9 @@ export class Renderer {
       this.capturePrograms.set(material, builds);
     }
     const key = `${programKind(mesh)}/${state}`;
-    const built = builds.get(key);
+    const entry = builds.get(key);
+    // Changed since (a map arrived, a define was set): built again, as if new.
+    const built = entry?.version === captureVersion(material) ? entry.programs : undefined;
     if (built === true) return true;
     if (built === undefined) {
       let kinds = unbuilt.get(material);
@@ -2562,7 +2567,7 @@ export class Renderer {
         return false;
       }
     }
-    builds.set(key, true);
+    builds.set(key, { version: captureVersion(material), programs: true });
     return true;
   }
 
@@ -3138,6 +3143,17 @@ function createLane(background: boolean, urgent = false): PreparationLane {
 interface WebGlProgramHandle {
   program?: unknown;
   isReady(): boolean;
+}
+
+/**
+ * The version of `material` a reflection face's programs are remembered under. Three draws a
+ * transparent double-sided material in two passes and bumps its version for each, every draw, so
+ * for those the version says nothing and counts as unchanged.
+ */
+function captureVersion(material: THREE.Material): number {
+  return material.transparent && material.side === THREE.DoubleSide && !material.forceSinglePass
+    ? -1
+    : material.version;
 }
 
 /**

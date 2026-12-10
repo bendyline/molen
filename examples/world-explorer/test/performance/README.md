@@ -534,14 +534,46 @@ time of each landmark clipped into a tile.
 | Before (two runs) | 11, 26 | 9, 22 | 267, 284 ms | 2.6, 6.3 s |
 | After (two runs) | 0, 1 | 0, 0 | 100, 133 ms | 0.10, 0.14 s |
 
-Still open, measured: allocation runs at about 320 MiB/s while driving (parked airliners at
-Harry Reid evaluate their model signals every frame, about 40 MiB/s; the car's obstacle contacts
-14 MiB/s; vehicle part probes about 16 MiB/s), and a major collection follows every 25-35 s,
-100-540 ms at worst. A material first met by the car's reflection cube still linked once
-mid-frame (214 ms, `storefront:tinted-glass`), past the capture guard. The probe is
-`.artifacts/probe/strip-drive.mjs` (`--profile=1`, `--alloc=1|old`, `--matcount=1`; it spawns
-the car on the named road's lane, keeps right, waits behind traffic, passes a car held for 4 s
-and backs off whatever it hits).
+Allocation was about 320 MiB/s while driving, and a major collection followed every 25-35 s,
+100-540 ms at worst. A second pass the same day took the three largest per-frame sources down
+without changing what is drawn or simulated (sampling heap profiles of the same drive, MiB/s):
+
+| Source | Before | After |
+|---|---|---|
+| Parked airliners' visual update | 49 | 2.6 |
+| Model signals (formulas, bindings) | 47 | 0.9 |
+| The car's obstacle contacts | 15 | 3.5 |
+| Vehicle part probes | 12 | 2.2 |
+| All allocation | 322 | 207 |
+
+- Model signals evaluated every derived formula into a fresh object a frame, each formula with
+  an array of its arguments, and every binding made two closures. Formulas are now read where
+  they are used (`compileModelSignalReader`), and a parked airliner's cockpit gauges wait while
+  its cabin is hidden (`updateView` hides it beyond `cabinRange`), posed when it shows. The old
+  evaluator and visual are kept in `client/test/model-signal-reference.test.ts`, which compares
+  them on random formulas and bindings, value for value.
+- The contact query made a sphere, a list and a vector per probe and per triangle; it now
+  reuses them, with the same arithmetic (`aircraft-collision-reference.test.ts`). Part probes
+  turn each part's hinge once and write their points directly; quaternion helpers read their
+  components by index (destructuring left an iterator object per call). Kernel determinism
+  pins are unchanged.
+- Old-generation growth, which sets how often a major collection comes, fell less: 7.5 to
+  6.3-6.8 MiB/s. Most of what lives long enough to be promoted is the streamed world itself
+  (new tiles' materials and geometry, kept draw lists).
+- The reflection cube's mid-face links had a second cause: the capture guard remembered a
+  material as linked for good, and a streamed texture arriving later changes the program. Under
+  load these stalled 370-514 ms (asphalt shingles, painted metal, limestone, window glass). The
+  guard now remembers the material version each build was made for, except for a material three
+  draws in two passes, whose version it bumps every draw. In interleaved runs of the old and new
+  builds, the old guard let 1 and 3 such links through; the new one none. Three's own background
+  still links once per face target (4-14 ms).
+- Frame times could not be compared cleanly: another session's headless browsers used most of
+  the machine during the runs (both builds 12-22 frames a second).
+
+The probe is `.artifacts/probe/strip-drive.mjs` (`--profile=1`, `--alloc=1|old`, `--matcount=1`;
+it spawns the car on the named road's lane, keeps right, waits behind traffic, passes a car held
+for 4 s and backs off whatever it hits, and logs every program linked inside a reflection face
+with what the guard had built). `alloc-sites.mjs` compares two heap profiles by source.
 
 # Landmark performance evaluation
 

@@ -12,32 +12,69 @@ import { quatFromAxisAngle, quatRotateVec3 } from './math3d';
 
 type Vec3 = [number, number, number];
 
+/**
+ * `v` turned by the unit quaternion `q`, written to `out`: quatRotateVec3's arithmetic,
+ * without the arrays (it runs for every probe of every vehicle each physics tick).
+ */
+function rotateInto(q: readonly number[], vx: number, vy: number, vz: number, out: number[]): void {
+  const qx = q[0] as number,
+    qy = q[1] as number,
+    qz = q[2] as number,
+    qw = q[3] as number;
+  const tx = 2 * (qy * vz - qz * vy);
+  const ty = 2 * (qz * vx - qx * vz);
+  const tz = 2 * (qx * vy - qy * vx);
+  out[0] = vx + qw * tx + qy * tz - qz * ty;
+  out[1] = vy + qw * ty + qz * tx - qx * tz;
+  out[2] = vz + qw * tz + qx * ty - qy * tx;
+}
+
+const hinged: number[] = [0, 0, 0];
+const turned: number[] = [0, 0, 0];
+
 export function vehiclePartProbes(
   t: TransformData,
   spec: VehicleSpec,
   state: VehicleDamageState & { actuators?: Record<string, number> },
 ): AircraftCollisionProbe[] {
-  return (spec.collisionParts ?? []).flatMap((part) =>
-    state.damage?.[part.id]?.detached
-      ? []
-      : part.probes.map((local) => {
-          let point = local;
-          if (part.hinge) {
-            const hinge = part.hinge;
-            const offset = local.map((v, i) => v - (hinge.pivot[i] ?? 0)) as Vec3;
-            point = quatRotateVec3(
-              quatFromAxisAngle(hinge.axis, hinge.angle * (state.actuators?.[hinge.actuator] ?? 0)),
-              offset,
-            ).map((v, i) => v + (hinge.pivot[i] ?? 0)) as Vec3;
-          }
-          const p = quatRotateVec3(t.rot, point);
-          return {
-            part: part.id,
-            center: p.map((v, i) => v + (t.pos[i] ?? 0)) as Vec3,
-            radius: part.radius,
-          };
-        }),
-  );
+  const probes: AircraftCollisionProbe[] = [];
+  for (const part of spec.collisionParts ?? []) {
+    if (state.damage?.[part.id]?.detached) continue;
+    const hinge = part.hinge;
+    // The same turn for every probe of the part.
+    const swing =
+      hinge === undefined
+        ? undefined
+        : quatFromAxisAngle(hinge.axis, hinge.angle * (state.actuators?.[hinge.actuator] ?? 0));
+    for (const local of part.probes) {
+      let x = local[0],
+        y = local[1],
+        z = local[2];
+      if (hinge !== undefined && swing !== undefined) {
+        rotateInto(
+          swing,
+          x - (hinge.pivot[0] ?? 0),
+          y - (hinge.pivot[1] ?? 0),
+          z - (hinge.pivot[2] ?? 0),
+          hinged,
+        );
+        x = (hinged[0] as number) + (hinge.pivot[0] ?? 0);
+        y = (hinged[1] as number) + (hinge.pivot[1] ?? 0);
+        z = (hinged[2] as number) + (hinge.pivot[2] ?? 0);
+      }
+      rotateInto(t.rot, x, y, z, turned);
+      probes.push({
+        part: part.id,
+        center: [
+          (turned[0] as number) + (t.pos[0] ?? 0),
+          (turned[1] as number) + (t.pos[1] ?? 0),
+          (turned[2] as number) + (t.pos[2] ?? 0),
+        ],
+        radius: part.radius,
+      });
+    }
+  }
+  return probes;
 }
 
 export function vehiclePartAuthority(

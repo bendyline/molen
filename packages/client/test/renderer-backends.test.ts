@@ -411,6 +411,57 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
+  it('builds a reflection face its program again once the material changed, not for a two-pass draw', async () => {
+    const renderer = await Renderer.create({ backend: 'webgl' });
+    const hold = (renderer as unknown as { holdUnbuiltCaptures(): () => void }).holdUnbuiltCaptures;
+    const glass = new THREE.MeshStandardMaterial();
+    const veil = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide });
+    const meshes = [glass, veil].map((material) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material);
+      renderer.scene.add(mesh);
+      return mesh;
+    });
+    const draw = webgl.renderBufferDirect;
+    const program = { program: {}, isReady: () => true };
+    webgl.properties.get.mockImplementation(() => ({ currentProgram: program }));
+    webgl.compile.mockImplementation((mesh: THREE.Mesh) => new Set([mesh.material]));
+    /** One face drawing both; what it drew. */
+    const face = (): THREE.Material[] => {
+      draw.mockClear();
+      const release = hold.call(renderer);
+      for (const mesh of meshes)
+        webgl.renderBufferDirect(
+          renderer.camera,
+          renderer.scene,
+          mesh.geometry,
+          mesh.material,
+          mesh,
+          null,
+        );
+      release();
+      return draw.mock.calls.map((call) => call[3] as THREE.Material);
+    };
+    expect(face()).toEqual([]);
+    expect(face()).toEqual([glass, veil]);
+    expect(webgl.compile).toHaveBeenCalledTimes(2);
+    // A streamed texture arrives: the glass's program for the face changes. Built off the draw.
+    glass.map = new THREE.Texture();
+    glass.needsUpdate = true;
+    expect(face()).toEqual([veil]);
+    expect(webgl.compile).toHaveBeenCalledTimes(3);
+    expect(face()).toEqual([glass, veil]);
+    // Three bumps a transparent double-sided material's version twice a draw: not a change.
+    veil.needsUpdate = true;
+    veil.needsUpdate = true;
+    expect(face()).toEqual([glass, veil]);
+    expect(webgl.compile).toHaveBeenCalledTimes(3);
+    for (const mesh of meshes) mesh.geometry.dispose();
+    glass.map?.dispose();
+    glass.dispose();
+    veil.dispose();
+    renderer.dispose();
+  });
+
   it('batches buffer initialization and restores shared geometry ranges and the render target', async () => {
     const renderer = await Renderer.create({ backend: 'webgl', admission: { schedule: () => {} } });
     const root = new THREE.Group(),

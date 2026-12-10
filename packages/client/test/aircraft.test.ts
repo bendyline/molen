@@ -276,6 +276,51 @@ it('leaves cabin parts too small to see out of chase frames without touching the
   visual.dispose();
 });
 
+it('poses cockpit gauges only while the cabin can be seen, and brings them to the readings when it shows', () => {
+  const input = {
+    power: 0.5,
+    pitch: 0,
+    roll: 0,
+    yaw: 0,
+    engine: true,
+    gear: true,
+    flaps: false,
+    brake: false,
+  };
+  const build = (needleInCabin: boolean) => {
+    const model = new THREE.Group(),
+      panel = new THREE.Group(),
+      needle = new THREE.Group();
+    panel.name = 'bespoke-panel';
+    needle.name = 'custom-tachometer';
+    if (needleInCabin) panel.add(needle);
+    else model.add(needle);
+    model.add(panel);
+    return { needle, visual: createAircraftVisual(model, SPEC) };
+  };
+  const state = (rpm: number) => ({ rpm, yaw: 0, roll: 0, pitch: 0 }) as AircraftStateData;
+  const far: [number, number, number] = [0, 0, 5000];
+  const near: [number, number, number] = [0, 1.7, 2];
+  // A parked airliner a kilometer off evaluated every gauge every frame for nothing.
+  const inside = build(true);
+  inside.visual.updateView(near);
+  inside.visual.update(state(0.8), input, 0);
+  expect(inside.needle.rotation.z).toBeCloseTo(-2.3 + 0.8 * 4.6);
+  inside.visual.updateView(far);
+  inside.visual.update(state(0.3), input, 0);
+  expect(inside.needle.rotation.z).toBeCloseTo(-2.3 + 0.8 * 4.6);
+  inside.visual.updateView(near);
+  inside.visual.update(state(0.3), input, 0);
+  expect(inside.needle.rotation.z).toBeCloseTo(-2.3 + 0.3 * 4.6);
+  inside.visual.dispose();
+  // A bound node outside the cabin stays in sight: its binding is posed every update.
+  const outside = build(false);
+  outside.visual.updateView(far);
+  outside.visual.update(state(0.3), input, 0);
+  expect(outside.needle.rotation.z).toBeCloseTo(-2.3 + 0.3 * 4.6);
+  outside.visual.dispose();
+});
+
 it('draws double-sided glass in one pass instead of rebuilding its program for each face', () => {
   const glass = new THREE.MeshStandardMaterial({
     transparent: true,

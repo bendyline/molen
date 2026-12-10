@@ -17,6 +17,57 @@ export interface AircraftObstacleScene {
   aircraft: ReadonlyArray<[number, number, number]>;
 }
 
+// Scratch for the queries below: physics asks for every probe of every vehicle each tick, and the
+// garbage of a fresh sphere, list and vector per probe and per triangle ran to 14 MiB a second
+// for one car on a city street. Nothing here is kept between calls or handed out.
+const querySphere = new THREE.Sphere();
+const queryTriangles: THREE.Triangle[] = [];
+const queryFaces: Array<{ normal: THREE.Vector3; depth: number }> = [];
+const faceNormal = new THREE.Vector3();
+const nearestPoint = new THREE.Vector3();
+const toCenter = new THREE.Vector3();
+const offset = new THREE.Vector3();
+const contactPoint = new THREE.Vector3();
+const carPosition = new THREE.Vector3();
+const carOrientation = new THREE.Quaternion();
+const carLocal = new THREE.Vector3();
+const carBounds = new THREE.Box3();
+const carClamp = new THREE.Vector3();
+const carNormal = new THREE.Vector3();
+const otherCenter = new THREE.Vector3();
+const away = new THREE.Vector3();
+
+/** A contact for `probe`: at `at`, or where the probe's surface meets the `normal`. */
+function addContact(
+  contacts: AircraftContact[],
+  probe: AircraftCollisionProbe,
+  normal: THREE.Vector3,
+  depth: number,
+  at?: THREE.Vector3,
+): void {
+  contacts.push({
+    part: probe.part,
+    point: (
+      at ?? contactPoint.fromArray(probe.center).addScaledVector(normal, -probe.radius)
+    ).toArray(),
+    normal: normal.toArray(),
+    depth,
+  });
+}
+
+/** Deepest first; ties by normal, so the order never depends on the tree's. */
+function deepestFace(
+  a: { normal: THREE.Vector3; depth: number },
+  b: { normal: THREE.Vector3; depth: number },
+): number {
+  return (
+    b.depth - a.depth ||
+    a.normal.x - b.normal.x ||
+    a.normal.y - b.normal.y ||
+    a.normal.z - b.normal.z
+  );
+}
+
 /** Contact normals from streamed geometry and nearby parked vehicles, in absolute coordinates. */
 export function aircraftObstacleContacts(
   probes: readonly AircraftCollisionProbe[],
@@ -48,22 +99,12 @@ export function aircraftObstacleContacts(
   const aircraft = scene.aircraft.filter((point) => near(point, 1.2));
   for (const probe of probes) {
     const point = probe.center;
-    const hit = (normal: THREE.Vector3, depth: number, at?: THREE.Vector3): void => {
-      contacts.push({
-        part: probe.part,
-        point: (
-          at ?? new THREE.Vector3().fromArray(point).addScaledVector(normal, -probe.radius)
-        ).toArray(),
-        normal: normal.toArray(),
-        depth,
-      });
-    };
-    const sphere = new THREE.Sphere(
-      new THREE.Vector3().fromArray(point).sub(scene.origin),
-      probe.disc ? Math.hypot(probe.radius, probe.disc.halfThickness) : probe.radius,
-    );
+    const sphere = querySphere;
+    sphere.center.fromArray(point).sub(scene.origin);
+    sphere.radius = probe.disc ? Math.hypot(probe.radius, probe.disc.halfThickness) : probe.radius;
     if (scene.octree.getSphereTriangles) {
-      const triangles: THREE.Triangle[] = [];
+      const triangles = queryTriangles;
+      triangles.length = 0;
       scene.octree.getSphereTriangles(sphere, triangles);
       if (probe.disc) {
         const localProbe = { ...probe, center: sphere.center.toArray() };
@@ -83,38 +124,46 @@ export function aircraftObstacleContacts(
               a.point.z - b.point.z,
           );
         const contact = hits[0];
-        if (contact) hit(contact.normal, contact.depth, contact.point.add(scene.origin));
+        if (contact)
+          addContact(
+            contacts,
+            probe,
+            contact.normal,
+            contact.depth,
+            contact.point.add(scene.origin),
+          );
       } else {
         // Octree.sphereIntersect accumulates corrections from both faces of a thin wall,
         // sometimes pushing a sphere through it. Keep the face approached from outside.
-        const faceNormal = new THREE.Vector3(),
-          nearest = new THREE.Vector3();
-        const faces: Array<{ normal: THREE.Vector3; depth: number }> = [];
-        for (const triangle of triangles) {
+        const faces = queryFaces;
+        faces.length = 0;
+        for (let i = 0; i < triangles.length; i++) {
+          const triangle = triangles[i] as THREE.Triangle;
           triangle.getNormal(faceNormal);
-          if (faceNormal.dot(sphere.center.clone().sub(triangle.a)) < -1e-7) continue;
-          triangle.closestPointToPoint(sphere.center, nearest);
-          const offset = sphere.center.clone().sub(nearest);
+          if (faceNormal.dot(toCenter.copy(sphere.center).sub(triangle.a)) < -1e-7) continue;
+          triangle.closestPointToPoint(sphere.center, nearestPoint);
+          offset.copy(sphere.center).sub(nearestPoint);
           const distance = offset.length();
           if (distance >= probe.radius) continue;
-          const normal = distance > 1e-7 ? offset.multiplyScalar(1 / distance) : faceNormal.clone();
+          const normal =
+            distance > 1e-7 ? offset.multiplyScalar(1 / distance) : offset.copy(faceNormal);
           const depth = probe.radius - distance;
-          const same = faces.find((face) => face.normal.dot(normal) > 0.9999);
+          let same: { normal: THREE.Vector3; depth: number } | undefined;
+          for (let j = 0; j < faces.length && same === undefined; j++) {
+            const face = faces[j] as { normal: THREE.Vector3; depth: number };
+            if (face.normal.dot(normal) > 0.9999) same = face;
+          }
           if (same) same.depth = Math.max(same.depth, depth);
-          else faces.push({ normal, depth });
+          else faces.push({ normal: normal.clone(), depth });
         }
         // Adjacent coplanar triangles also expose their shared diagonal as an edge contact.
         // The deepest face is the actual closest surface; extra edge impulses create snags.
-        faces.sort(
-          (a, b) =>
-            b.depth - a.depth ||
-            a.normal.x - b.normal.x ||
-            a.normal.y - b.normal.y ||
-            a.normal.z - b.normal.z,
-        );
+        faces.sort(deepestFace);
         const nearestFace = faces[0];
-        if (nearestFace) hit(nearestFace.normal, nearestFace.depth);
+        if (nearestFace) addContact(contacts, probe, nearestFace.normal, nearestFace.depth);
+        faces.length = 0;
       }
+      triangles.length = 0;
     } else {
       const obstacle = scene.octree.sphereIntersect(sphere);
       if (obstacle) {
@@ -129,14 +178,16 @@ export function aircraftObstacleContacts(
             Math.sqrt(Math.max(0, 1 - axial ** 2)) * probe.radius;
           const depth = obstacle.depth - sphere.radius + support;
           if (depth >= 0)
-            hit(
+            addContact(
+              contacts,
+              probe,
               obstacle.normal,
               depth,
               new THREE.Vector3()
                 .fromArray(point)
                 .addScaledVector(obstacle.normal, -(sphere.radius - obstacle.depth)),
             );
-        } else hit(obstacle.normal, obstacle.depth);
+        } else addContact(contacts, probe, obstacle.normal, obstacle.depth);
       }
     }
     for (const { transform, spec } of cars) {
@@ -145,15 +196,15 @@ export function aircraftObstacleContacts(
         Math.max(spec.width, spec.length) + sphere.radius
       )
         continue;
-      const orientation = new THREE.Quaternion().fromArray(transform.rot);
-      const local = new THREE.Vector3()
+      const orientation = carOrientation.fromArray(transform.rot);
+      const inverse = carInverse.copy(orientation).invert();
+      const local = carLocal
         .fromArray(point)
-        .sub(new THREE.Vector3().fromArray(transform.pos))
-        .applyQuaternion(orientation.clone().invert());
-      const bounds = new THREE.Box3(
-        new THREE.Vector3(-spec.width / 2, 0, -spec.length / 2),
-        new THREE.Vector3(spec.width / 2, spec.height, spec.length / 2),
-      );
+        .sub(carPosition.fromArray(transform.pos))
+        .applyQuaternion(inverse);
+      const bounds = carBounds;
+      bounds.min.set(-spec.width / 2, 0, -spec.length / 2);
+      bounds.max.set(spec.width / 2, spec.height, spec.length / 2);
       if (probe.disc) {
         const localProbe: AircraftCollisionProbe = {
           ...probe,
@@ -162,7 +213,7 @@ export function aircraftObstacleContacts(
             ...probe.disc,
             normal: new THREE.Vector3()
               .fromArray(probe.disc.normal)
-              .applyQuaternion(orientation.clone().invert())
+              .applyQuaternion(inverse)
               .toArray(),
           },
         };
@@ -176,29 +227,18 @@ export function aircraftObstacleContacts(
             ),
         );
         let contact: ReturnType<typeof discTriangleContact>;
-        for (const [a, b, c] of [
-          [0, 2, 3],
-          [0, 3, 1],
-          [4, 5, 7],
-          [4, 7, 6],
-          [0, 4, 6],
-          [0, 6, 2],
-          [1, 3, 7],
-          [1, 7, 5],
-          [0, 1, 5],
-          [0, 5, 4],
-          [2, 6, 7],
-          [2, 7, 3],
-        ]) {
-          const va = vertices[a ?? 0],
-            vb = vertices[b ?? 0],
-            vc = vertices[c ?? 0];
+        for (const [a, b, c] of BOX_TRIANGLES) {
+          const va = vertices[a],
+            vb = vertices[b],
+            vc = vertices[c];
           if (!va || !vb || !vc) continue;
           const candidate = discTriangleContact(localProbe, new THREE.Triangle(va, vb, vc));
           if (candidate && (!contact || candidate.depth > contact.depth)) contact = candidate;
         }
         if (contact)
-          hit(
+          addContact(
+            contacts,
+            probe,
             contact.normal.applyQuaternion(orientation),
             contact.depth,
             contact.point
@@ -207,14 +247,16 @@ export function aircraftObstacleContacts(
           );
         // Fully contained disc: no box surface crosses it, but it is still a collision.
         else if (bounds.containsPoint(local))
-          hit(
+          addContact(
+            contacts,
+            probe,
             new THREE.Vector3(0, 1, 0).applyQuaternion(orientation),
             bounds.max.y - local.y + probe.disc.halfThickness,
             new THREE.Vector3().fromArray(point),
           );
         continue;
       }
-      const normal = local.clone().sub(bounds.clampPoint(local, new THREE.Vector3()));
+      const normal = carNormal.copy(local).sub(bounds.clampPoint(local, carClamp));
       const distance = normal.length();
       if (distance >= probe.radius) continue;
       let depth = probe.radius - distance;
@@ -232,22 +274,40 @@ export function aircraftObstacleContacts(
         normal[face.axis] = face.sign;
         depth += face.distance;
       }
-      hit(normal.applyQuaternion(orientation), depth);
+      addContact(contacts, probe, normal.applyQuaternion(orientation), depth);
     }
     for (const other of aircraft) {
       if (probe.disc) {
         const contact = discSphereContact(probe, new THREE.Vector3().fromArray(other), 1.2);
-        if (contact) hit(contact.normal, contact.depth, contact.point);
+        if (contact) addContact(contacts, probe, contact.normal, contact.depth, contact.point);
         continue;
       }
-      const normal = new THREE.Vector3().fromArray(point).sub(new THREE.Vector3().fromArray(other));
+      const normal = away.fromArray(point).sub(otherCenter.fromArray(other));
       const distance = normal.length();
       if (distance < 1.2 + probe.radius)
-        hit(
-          distance > 0.0001 ? normal.multiplyScalar(1 / distance) : new THREE.Vector3(0, 1, 0),
+        addContact(
+          contacts,
+          probe,
+          distance > 0.0001 ? normal.multiplyScalar(1 / distance) : normal.set(0, 1, 0),
           1.2 + probe.radius - distance,
         );
     }
   }
   return contacts;
 }
+
+/** A box's twelve triangles, by corner (bit 0 x, bit 1 y, bit 2 z), wound outward. */
+const BOX_TRIANGLES: readonly (readonly [number, number, number])[] = [
+  [0, 2, 3],
+  [0, 3, 1],
+  [4, 5, 7],
+  [4, 7, 6],
+  [0, 4, 6],
+  [0, 6, 2],
+  [1, 3, 7],
+  [1, 7, 5],
+  [0, 1, 5],
+  [0, 5, 4],
+  [2, 6, 7],
+  [2, 7, 3],
+];
