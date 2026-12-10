@@ -36,6 +36,7 @@ import {
   type ModelSignalVisual,
 } from './model-signals';
 import { createRotorBlur, type RotorBlur } from './rotor-blur';
+import { composeOnlyWhenMoved } from './three/still-matrices';
 import type { VehicleCameraOptions, VehicleCameraPose } from './vehicle-camera';
 import { drawGlassInOnePass, isGlass } from './vehicle-glass';
 import { createVehicleInteriorVisual, type VehicleInteriorVisual } from './vehicle-interior';
@@ -287,6 +288,8 @@ export function createAircraftVisual(
       unshadowed.push(mesh);
     });
   };
+  // Parts that do not move are not recomposed every frame (a parked aircraft's, nearly all).
+  composeOnlyWhenMoved(model);
   return {
     setLivery(data) {
       // New propellers record each blade's own shadow flag, so restore the flags first.

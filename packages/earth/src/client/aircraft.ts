@@ -481,6 +481,8 @@ export class EarthAircraft {
         : new EarthMapScreen(options.map, { zoom: 'air', street: false });
     if (options.pilotMotion !== undefined) this.pilotMotion.configure(options.pilotMotion);
     this.object.name = 'earth:aircraft';
+    // It never moves: recomposed every frame, it marked every aircraft under it to be recomputed.
+    this.object.matrixAutoUpdate = false;
     this.root.add(this.object);
     installAircraft(this.world, {
       groundHeight: (x, z, y) => this.support(x, z, y),

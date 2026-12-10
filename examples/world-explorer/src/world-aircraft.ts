@@ -288,6 +288,8 @@ export class WorldAircraft {
     this.center =
       airfield && airfield !== 'practice' ? [...airfield.position] : [initial[0] + 500, initial[2]];
     this.object.name = 'world:airfield';
+    // It never moves: recomposed every frame, it marked every aircraft under it to be recomputed.
+    this.object.matrixAutoUpdate = false;
     root.add(this.object);
     installAircraft(world, {
       groundHeight: (x, z, y) => this.groundHeight(x, z, y),

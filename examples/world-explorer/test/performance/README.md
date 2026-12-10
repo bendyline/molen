@@ -557,9 +557,11 @@ without changing what is drawn or simulated (sampling heap profiles of the same 
   turn each part's hinge once and write their points directly; quaternion helpers read their
   components by index (destructuring left an iterator object per call). Kernel determinism
   pins are unchanged.
-- Old-generation growth, which sets how often a major collection comes, fell less: 7.5 to
-  6.3-6.8 MiB/s. Most of what lives long enough to be promoted is the streamed world itself
-  (new tiles' materials and geometry, kept draw lists).
+- Old-generation growth, which sets how often a major collection comes, did not change: about
+  6 MiB/s while driving on, 9-14 MiB/s as the drive starts, for both builds, and one major
+  collection a minute in each (interleaved runs of the old and new builds, read before and after
+  each collection). What was cut was short-lived garbage. What lives long enough to be promoted
+  is mostly the streamed world itself (new tiles' materials and geometry, kept draw lists).
 - The reflection cube's mid-face links had a second cause: the capture guard remembered a
   material as linked for good, and a streamed texture arriving later changes the program. Under
   load these stalled 370-514 ms (asphalt shingles, painted metal, limestone, window glass). The
@@ -567,8 +569,33 @@ without changing what is drawn or simulated (sampling heap profiles of the same 
   draws in two passes, whose version it bumps every draw. In interleaved runs of the old and new
   builds, the old guard let 1 and 3 such links through; the new one none. Three's own background
   still links once per face target (4-14 ms).
-- Frame times could not be compared cleanly: another session's headless browsers used most of
-  the machine during the runs (both builds 12-22 frames a second).
+- Frame times showed no change either way. Interleaved runs on a machine otherwise idle but
+  clocked down (17-22 frames a second for both builds): frames over 100 ms 30 and 28 for the
+  old build, 23 and 29 for the new; the longest 191 and 316 ms against 175 and 175. The old guard
+  let one more mid-face link through (271 ms); the new none.
+
+Collections on the same drive, read from the browser's own trace (`--gctrace=1`, two drives of
+120 s, laptop at about 77% clock):
+
+- Major collections came every 60-90 s and stopped the main thread for 57-81 ms each, not the
+  100-540 ms first read off frame times (those frames held other work, and runs under load).
+  Marking took about 25 ms of it, compaction 15, clearing weak references 13; all of them grow
+  with the number of live objects.
+- Minor collections cost more in all: 595-632 in 120 s, 2.4-2.5 s of the main thread, almost all
+  under 8 ms (the longest 21). A quarter of their time is old objects that point at new ones.
+- What is live (`--alloc=live`, sampled from page load, after a forced collection), about
+  255 MiB of objects: decoded semantic tiles, whose every line point is its own two-number array
+  (22 MiB); road grading's caches of clipped lines, separation and tunnel profiles (33 MiB, held
+  for 64-160 tiles); three's uniform copies, one per material and program (25 MiB, half made by
+  warm-up compiles); glTF node trees, mostly the parked airliners, each parsed for its own spawn
+  (18 MiB); the ambient lane network (14 MiB). A shorter major collection means fewer of these
+  objects: points as typed arrays, smaller grading caches, shared materials. Not done.
+
+Parked aircraft: each part of a model now recomposes its matrix only when it has moved
+(`composeOnlyWhenMoved`, three/still-matrices.ts), and the groups the aircraft hang from no
+longer recompose every frame. With twelve airliners at Harry Reid in reach (13,511 nodes),
+1,000-1,200 compositions and world-matrix products a frame fell to 0 and 2-3. The matrix update
+still takes 0.6-1 ms a frame: that is three walking every node, which this does not change.
 
 The probe is `.artifacts/probe/strip-drive.mjs` (`--profile=1`, `--alloc=1|old`, `--matcount=1`;
 it spawns the car on the named road's lane, keeps right, waits behind traffic, passes a car held
