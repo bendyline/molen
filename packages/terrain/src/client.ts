@@ -5,9 +5,11 @@ export {
   sampleAirportSupport,
 } from './airport-surfaces';
 export {
+  isTerrainGroundDrape,
   markTerrainGroundSurface,
   markTerrainGroundSurfaceKind,
   markTerrainPavementSurface,
+  markTerrainTileSurface,
   markTerrainWaterSurface,
   setTerrainGroundCutout,
   setTerrainGroundCutouts,

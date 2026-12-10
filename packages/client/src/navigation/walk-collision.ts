@@ -51,6 +51,13 @@ export interface WalkCollisionOptions {
    * crown over the road, stopped as at a wall; it still stops at the trunk.
    */
   ignoreBranches?: boolean;
+  /**
+   * Ground drawn over the ground the host stands its subject on (terrain's `isTerrainGroundDrape`:
+   * land cover, paving). Their triangles stay in the tree, where a camera ray still stops at them,
+   * and `isDrape` tells them apart, so the subject's own parts can pass over them as its wheels
+   * do: an aircraft stands on the terrain's heights, and land cover is drawn 0.18 m above them.
+   */
+  drapes?: (mesh: THREE.Mesh) => boolean;
 }
 
 interface CollisionMesh {
@@ -99,6 +106,9 @@ export class WalkCollision {
   private readonly instanceBounds: boolean;
   private readonly ignoreSoft: boolean;
   private readonly ignoreBranches: boolean;
+  private readonly drapes: ((mesh: THREE.Mesh) => boolean) | undefined;
+  /** The tree's triangles from meshes `drapes` picked, for `isDrape`. */
+  private drapeTriangles = new Set<THREE.Triangle>();
   private meshes: CollisionMesh[] = [];
   private initialized = false;
   /** Vertical center of the current neighborhood, or undefined when it spans the whole column. */
@@ -126,6 +136,12 @@ export class WalkCollision {
     this.instanceBounds = resolved.instanceBounds ?? false;
     this.ignoreSoft = resolved.ignoreSoft ?? false;
     this.ignoreBranches = resolved.ignoreBranches ?? false;
+    this.drapes = resolved.drapes;
+  }
+
+  /** Whether a triangle of the tree came from ground the `drapes` option picked. */
+  isDrape(triangle: THREE.Triangle): boolean {
+    return this.drapeTriangles.has(triangle);
   }
 
   /**
@@ -280,6 +296,7 @@ export class WalkCollision {
     this.scannedAt = Number.NEGATIVE_INFINITY;
     this.stale = true;
     this.octree.clear();
+    this.drapeTriangles = new Set();
   }
 
   private rebuild(
@@ -289,6 +306,8 @@ export class WalkCollision {
     centerY: number | undefined,
   ): void {
     this.octree.clear();
+    const drapes = new Set<THREE.Triangle>();
+    this.drapeTriangles = drapes;
     const radius = this.radius;
     const minY =
       centerY === undefined ? Number.NEGATIVE_INFINITY : centerY - (this.verticalRadius as number);
@@ -342,6 +361,7 @@ export class WalkCollision {
       const start = geometry.drawRange.start;
       const end = Math.min(index?.count ?? position.count, start + geometry.drawRange.count);
       const doubleSided = mesh.userData.walkDoubleSided === true;
+      const drape = this.drapes?.(mesh) === true;
       const boxes = this.instanceBounds && mesh instanceof THREE.InstancedMesh;
       const spatial = boxes ? undefined : triangleIndexFor(geometry);
       const visit = (vertex: number): void => {
@@ -364,9 +384,14 @@ export class WalkCollision {
           Math.max(a.y, b.y, c.y) < minY
         )
           return;
-        this.octree.addTriangle(new THREE.Triangle(a.clone(), b.clone(), c.clone()));
-        if (doubleSided)
-          this.octree.addTriangle(new THREE.Triangle(c.clone(), b.clone(), a.clone()));
+        const triangle = new THREE.Triangle(a.clone(), b.clone(), c.clone());
+        this.octree.addTriangle(triangle);
+        if (drape) drapes.add(triangle);
+        if (doubleSided) {
+          const back = new THREE.Triangle(c.clone(), b.clone(), a.clone());
+          this.octree.addTriangle(back);
+          if (drape) drapes.add(back);
+        }
       };
       for (let i = 0; i < count; i++) {
         if (mesh instanceof THREE.InstancedMesh) {

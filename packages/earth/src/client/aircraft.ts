@@ -86,6 +86,7 @@ import {
 import {
   AIRPORT_SHOULDER_GRADE,
   type AirportShoulder,
+  isTerrainGroundDrape,
   sampleAirportPavement,
   sampleAirportSupport,
 } from '@bendyline/molen-terrain/client';
@@ -445,6 +446,9 @@ export class EarthAircraft {
     verticalRadius: 40,
     rescanIntervalMs: 200,
     instanceBounds: true,
+    // An aircraft stands on the terrain's heights and its airport pavement (`support`); the land
+    // cover and paving drawn over them are no obstacle to its propeller (`contacts`).
+    drapes: isTerrainGroundDrape,
   });
 
   /** Entity type ids with an `aircraft` component, e.g. `molen.entities.aircraft.p51d`. */
@@ -1804,6 +1808,7 @@ export class EarthAircraft {
     return aircraftObstacleContacts(probes, {
       origin: this.collision.origin,
       octree: this.collision.octree,
+      passThrough: (triangle) => this.collision.isDrape(triangle),
       cars: nearbyCars,
       aircraft: others,
     });

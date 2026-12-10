@@ -2,8 +2,10 @@ import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import {
   cutTerrainGroundRequest,
+  isTerrainGroundDrape,
   markTerrainGroundSurface,
   markTerrainPavementSurface,
+  markTerrainTileSurface,
   markTerrainWaterSurface,
   setTerrainGroundCutout,
   setTerrainGroundCutouts,
@@ -979,6 +981,100 @@ describe('model-owned ground openings', () => {
       await settle();
       expect(total()).toBeCloseTo(240, 5);
       expect(total('semantic:landcover')).toBeCloseTo(240, 5);
+    } finally {
+      stream.dispose();
+    }
+  });
+});
+
+describe('ground drawn over the terrain', () => {
+  it('tells a tile surface from the land cover, paving and water drawn over it', () => {
+    const mesh = (): THREE.Mesh => new THREE.Mesh(plane(), new THREE.MeshBasicMaterial());
+    const tile = mesh();
+    markTerrainTileSurface(tile);
+    const landcover = mesh();
+    markTerrainGroundSurface(landcover);
+    const paving = mesh();
+    markTerrainPavementSurface(paving);
+    const water = mesh();
+    markTerrainWaterSurface(water);
+    const deck = mesh();
+    // The terrain grid itself is ground, but no drape: what stands on its heights meets it.
+    expect(isTerrainGroundDrape(tile)).toBe(false);
+    expect(isTerrainGroundDrape(landcover)).toBe(true);
+    expect(isTerrainGroundDrape(paving)).toBe(true);
+    expect(isTerrainGroundDrape(water)).toBe(true);
+    // A bridge deck, a sign or a building is never ground.
+    expect(isTerrainGroundDrape(deck)).toBe(false);
+  });
+
+  it('streams each tile surface as the terrain itself and its land cover as drawn over it', async () => {
+    const d: TerrainPyramidDescriptor = {
+      name: 'drapes',
+      origin: [0, 0],
+      rootSize: 16,
+      minLevel: 1,
+      maxLevel: 1,
+      tileResolution: 3,
+      height: { min: 0, max: 10 },
+      layers: [],
+      skirts: false,
+    };
+    const view: TerrainPyramidView = { position: [8, 20, 8], verticalFov: 1, viewportHeight: 500 };
+    const stream = createTerrainPyramidStream(
+      d,
+      {
+        load: async (a) =>
+          new Heightfield(new Float32Array(9), 3, 3, {
+            origin: terrainPyramidTileOrigin(d, a),
+            worldSize: [terrainPyramidTileSize(d, a.level), terrainPyramidTileSize(d, a.level)],
+            height: d.height,
+          }),
+      },
+      {
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 8,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+        initialView: view,
+        layers: [
+          {
+            id: 'cover',
+            category: 'classification',
+            createTile(context) {
+              const tile = createEmptyTerrainSemanticTile();
+              const square: [number, number][] = [
+                [0, 0],
+                [1, 0],
+                [1, 1],
+                [0, 1],
+              ];
+              tile.landcover = [{ id: 'grass', class: 'grass', polygons: [{ outer: square }] }];
+              return createTerrainSemanticObject(tile, context, {
+                renderTransportation: false,
+                renderBuildings: false,
+                renderWater: false,
+              });
+            },
+            disposeTile: disposeTerrainSemanticObject,
+          },
+        ],
+      },
+    );
+    try {
+      await stream.whenIdle();
+      stream.update(view);
+      const meshes: THREE.Mesh[] = [];
+      stream.object.traverse((o) => {
+        if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
+      });
+      const surfaces = meshes.filter((m) => m.name.startsWith('surface:'));
+      const cover = meshes.filter((m) => m.name === 'semantic:landcover');
+      expect(surfaces.length).toBeGreaterThan(0);
+      expect(cover.length).toBeGreaterThan(0);
+      for (const surface of surfaces) expect(isTerrainGroundDrape(surface)).toBe(false);
+      for (const landcover of cover) expect(isTerrainGroundDrape(landcover)).toBe(true);
     } finally {
       stream.dispose();
     }

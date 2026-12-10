@@ -20,7 +20,7 @@ import * as THREE from 'three';
 import type { TerrainDescriptor } from './descriptor-types';
 import {
   markTerrainGroundCutScope,
-  markTerrainGroundSurface,
+  markTerrainTileSurface,
   TerrainGroundCutoutController,
   type TerrainGroundCutter,
   terrainGroundSourceGeometry,
@@ -1585,7 +1585,7 @@ function createSurface(
   );
   buffer.boundingSphere = buffer.boundingBox.getBoundingSphere(new THREE.Sphere());
   const mesh = new THREE.Mesh(buffer, material);
-  markTerrainGroundSurface(mesh);
+  markTerrainTileSurface(mesh);
   mesh.name = `surface:${terrainPyramidTileKey(address)}`;
   mesh.renderOrder = address.level;
   const bytes =

@@ -120,6 +120,26 @@ export function terrainGroundSurfaceKind(mesh: THREE.Mesh): TerrainGroundSurface
   return shorelineSurfaces.has(mesh) ? 'shoreline' : 'ground';
 }
 
+const tileSurfaces = new WeakSet<THREE.Mesh>();
+
+/** Mark a streamed tile's own surface: the terrain grid `sampleSurfaceHeight` reads. */
+export function markTerrainTileSurface(mesh: THREE.Mesh): void {
+  markTerrainGroundSurface(mesh);
+  tileSurfaces.add(mesh);
+}
+
+/**
+ * Whether `mesh` is ground drawn over a tile's own surface: land cover, paving, painted bands,
+ * banks and water. Each is draped a little above the terrain's heights to stay clear of it in the
+ * depth buffer (land cover 0.18 m, airport pavement about half a metre), so a host that stands a
+ * vehicle on the terrain's heights (`sampleSurfaceHeight`) and collides its parts with the drawn
+ * scene meets these drapes above the ground its wheels roll on. Such a host collides with the
+ * tile's own surface and lets its drapes pass. Bridge decks, rails and signs are not ground.
+ */
+export function isTerrainGroundDrape(mesh: THREE.Mesh): boolean {
+  return surfaces.has(mesh) && !tileSurfaces.has(mesh);
+}
+
 /** Mark `mesh` as `terrainGroundSurfaceKind` found its counterpart marked. */
 export function markTerrainGroundSurfaceKind(
   mesh: THREE.Mesh,

@@ -150,6 +150,14 @@ An aircraft can pass `instanceBounds: true`, which collides with each instance o
 as its bounding box rather than its triangles. A missing terrain tile pauses movement until it
 arrives, rather than dropping the walker.
 
+A host that stands its subject on the terrain's heights rather than on what is drawn there passes
+`drapes`, a test for ground drawn over that ground (`isTerrainGroundDrape` from
+`@bendyline/molen-terrain/client`: land cover 0.18 m above the terrain, paving, painted bands).
+Those triangles stay in the tree, so a camera ray still stops at the drawn ground, and
+`collision.isDrape(triangle)` tells them apart. Earth view's aircraft stand on the terrain and their
+airport pavement, and hand `isDrape` to `aircraftObstacleContacts` as `passThrough`: a propeller
+passes over the drawn grass its wheels roll beneath, and still strikes a post standing on it.
+
 For tunnels, the `sampleHeight` callback passed to `walker.update` must return the bore floor
 when the walker's feet are inside it, and the terrain height otherwise. Earth view does this
 automatically. Returning the hill above a tunnel triggers streamed-ground recovery and lifts

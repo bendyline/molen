@@ -9,6 +9,13 @@ export interface AircraftObstacleScene {
     sphereIntersect(sphere: THREE.Sphere): false | { normal: THREE.Vector3; depth: number };
     getSphereTriangles?(sphere: THREE.Sphere, triangles: THREE.Triangle[]): unknown;
   };
+  /**
+   * Triangles of the tree the airframe passes through: ground drawn over the ground its wheels
+   * stand on (`WalkCollision.isDrape`), which the host's ground contacts already stand for. Land
+   * cover is drawn 0.18 m above the terrain's heights: a propeller 0.29 m over the runway grazed
+   * the drawn grass of the field beside it whenever the nose dipped. Needs `getSphereTriangles`.
+   */
+  passThrough?(triangle: THREE.Triangle): boolean;
   cars: ReadonlyArray<{
     transform: { pos: [number, number, number]; rot: [number, number, number, number] };
     spec: Pick<VehicleSpec, 'width' | 'height' | 'length'>;
@@ -107,6 +114,16 @@ export function aircraftObstacleContacts(
       const triangles = queryTriangles;
       triangles.length = 0;
       scene.octree.getSphereTriangles(sphere, triangles);
+      // Drop pass-through triangles in place: the scratch list stays allocation-free.
+      const passThrough = scene.passThrough;
+      if (passThrough) {
+        let kept = 0;
+        for (let i = 0; i < triangles.length; i++) {
+          const triangle = triangles[i] as THREE.Triangle;
+          if (!passThrough(triangle)) triangles[kept++] = triangle;
+        }
+        triangles.length = kept;
+      }
       if (probe.disc) {
         const localProbe = { ...probe, center: sphere.center.toArray() };
         const hits = triangles
