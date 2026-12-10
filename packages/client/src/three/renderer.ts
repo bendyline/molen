@@ -471,6 +471,8 @@ export class Renderer {
   /** Deferred meshes whose preparation has not settled, with the interest that can promote it. */
   private readonly deferredMeshes = new WeakMap<THREE.Object3D, WarmupInterest>();
   private readonly guardedLods = new WeakSet<THREE.LOD>();
+  /** Children of a geometry-switch LOD that the preparation guard hid, to show again when ready. */
+  private readonly heldLodChildren = new WeakSet<THREE.Object3D>();
   /** Shared by every interest, so none captures the scope (and object tree) that created it. */
   private readonly cancel = (warmup: Warmup): void => this.cancelWarmup(warmup);
   readonly three: ThreeRenderer;
@@ -1959,12 +1961,22 @@ export class Renderer {
     // Geometry-switch LODs have no `levels`: their update hides a mesh altogether beyond its
     // useful range (ground cover under an aircraft, for example). Publish the tile without
     // waiting for those invisible meshes, and prepare them before a later approach reveals them.
+    //
+    // Such an LOD shows again only what it hid itself (molen-worldgen's plant sets keep their own
+    // list), so a child hidden here is shown again here once its preparation is done: left hidden,
+    // a whole tile's trees stayed invisible for the session.
     if (lod.levels.length === 0) {
       let pending = false;
       for (const child of lod.children) {
-        if (!this.pendingWithin(child, child.visible)) continue;
-        pending = true;
-        child.visible = false;
+        if (this.pendingWithin(child, child.visible || this.heldLodChildren.has(child))) {
+          pending = true;
+          if (child.visible) {
+            this.heldLodChildren.add(child);
+            child.visible = false;
+          }
+          continue;
+        }
+        if (this.heldLodChildren.delete(child)) child.visible = true;
       }
       return pending;
     }

@@ -442,6 +442,11 @@ Composable ecological and architectural channels with explicit dependency versio
                   "minItems": 2,
                   "maxItems": 2
                 }
+              },
+              "water": {
+                "description": "Open water's color seen from above where this rule set applies, from matched orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host tints its water with the color of the region under its camera; absent, its own or the default.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
               }
             },
             "required": [

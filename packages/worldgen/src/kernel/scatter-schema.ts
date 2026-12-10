@@ -238,6 +238,13 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
       .describe(
         'Exact label to [brush, bare] ground detail, each 0..1: the share of dark shrub speckle the ground shows where single shrubs are too small or too many to place (from the air, scrubland is its sum), and how often lighter bare-soil patches (vacant lots, worn ground) break it up.',
       ),
+    water: z
+      .string()
+      .regex(COLOR_RE, "must be '#rrggbb'")
+      .optional()
+      .describe(
+        "Open water's color seen from above where this rule set applies, from matched orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host tints its water with the color of the region under its camera; absent, its own or the default.",
+      ),
   }),
   defaults: z.strictObject({
     avoid,

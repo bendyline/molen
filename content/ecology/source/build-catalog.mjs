@@ -1053,6 +1053,11 @@ Object.assign(pacificCoastal.colors, {
   residential: '#4a6150',
   wetland: '#38524a',
 });
+// Puget Sound, Lake Washington and the Cascade lakes read near-black navy in summer NAIP: deep,
+// cold water under a high sun shows almost none of the sky. Measured on the explorer's Seattle
+// frames (AERIAL-IMPLEMENTATION.md, "Aerial color calibration"), where the region's water tint
+// was a setting of the sample alone until hosts read it from here.
+pacificCoastal.water = '#071f2b';
 // Matched orthophotos (Yuma NAIP, Delhi Sentinel-2): dry soil, gravel yards and scrub read a
 // warm mid brown, not pale sand; daylight-balanced, the earlier palette rendered grey-cream.
 const dry = colors('#8e836a', '#56664a', '#968f6b');

@@ -327,6 +327,7 @@ import {
 } from './prefetch';
 import { createEarthTilePreloader } from './preload';
 import { createRegionalGroundColor } from './regional-ground';
+import { createRegionalWaterTint } from './regional-water';
 import {
   type EarthRideEnd,
   type EarthRideFrame,
@@ -531,7 +532,12 @@ export interface EarthViewStyle {
   sky?: EarthSkyStyle | false;
   /** Light and tone-mapping overrides merged over the defaults. */
   environment?: Partial<EnvironmentData>;
-  /** Water color (default a muted teal). */
+  /**
+   * Water color, everywhere. Omitted, water takes the color of the region under the camera
+   * (the regional catalog's `surface.water`, measured from orthophotos: Puget Sound near-black
+   * navy), easing across region boundaries, and `EARTH_WATER_COLOR`, a deep teal, where the
+   * region names none.
+   */
   water?: string;
   /**
    * Bare-ground colors by the terrain package's surface layer name (for example `soil`,
@@ -2239,6 +2245,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       renderer.backend,
     );
     disposers.push(() => water.dispose());
+    // Without a host color, water takes the region's under the camera (the regional catalog's
+    // `surface.water`): Puget Sound is near-black navy where the default teal reads as paint.
+    const waterTint =
+      options.style?.water === undefined
+        ? createRegionalWaterTint(water.color, EARTH_WATER_COLOR)
+        : undefined;
+    let waterTintAt = Number.NaN;
     // Both surfaces use world-space variation; only landcover carries crop-row attributes.
     const groundMaterial = await createTerrainGroundMaterialAsync({}, renderer.backend);
     disposers.push(() => groundMaterial.dispose());
@@ -6650,6 +6663,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     /** Water on the world's clock, the ground's origin and snow line, then the frame itself. */
     const sceneryDraw = (current: EarthStack | undefined): void => {
       const origin = renderer.getWorldOrigin();
+      if (waterTint !== undefined) {
+        const now = performance.now();
+        const seconds = Number.isNaN(waterTintAt) ? 0 : (now - waterTintAt) / 1000;
+        waterTintAt = now;
+        waterTint.update(
+          current?.worldgen?.environment,
+          pose.position[0],
+          pose.position[2],
+          seconds,
+        );
+      }
       setTerrainWaterTime(water, current ? current.world.tick * current.world.dt : 0, [
         origin[0],
         origin[2],

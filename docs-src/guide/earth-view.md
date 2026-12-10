@@ -98,7 +98,12 @@ models follow inside it.
 `style` sets the look: `sky.sunElevation` and `sky.sunAzimuth` (degrees; the azimuth is a
 compass bearing, 0 north and clockwise) place the sun, and unless `environment.sun.direction` is
 given the sunlight comes from the same point, so lit faces agree with the glow in the sky. `fog`,
-`water`, `background` and the rest of `environment` (ambient light, tone mapping, exposure) follow.
+`background` and the rest of `environment` (ambient light, tone mapping, exposure) follow.
+Without a `water` color, water takes the color of the region under the camera: the regional
+catalog's `surface.water`, measured from orthophotos (Puget Sound and the lakes of the Pacific
+Northwest read near-black navy), easing across a region boundary, and `EARTH_WATER_COLOR`, a deep
+teal, where the region names none. Water is one material, so all the water in view takes the
+camera's region. A `water` color applies everywhere instead.
 `ground` recolors the terrain package's bare-ground surface layers by name (for example
 `{ lowland: '#8b9e70' }`), and `landcover` sets landcover class colors (forest, grass, park,
 residential, commercial…) over the style pack's palette; an unlisted class falls back to a

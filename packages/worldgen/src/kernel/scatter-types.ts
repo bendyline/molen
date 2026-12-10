@@ -115,6 +115,12 @@ export interface ScatterDoc {
     colors: Record<string, string>;
     /** Exact label to [brush speckle, bare patches] ground detail, each 0..1. */
     detail?: Record<string, [number, number]>;
+    /**
+     * Open water seen from above where this rule set applies (`'#rrggbb'`), from matched
+     * orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host
+     * tints its water with the region's under its camera (molen-earth's Earth view does).
+     */
+    water?: string;
   };
   defaults: { avoid: ScatterAvoid; slopeMax: number; lod: ScatterLod };
   rules: ScatterRule[];

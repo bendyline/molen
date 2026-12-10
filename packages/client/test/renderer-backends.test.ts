@@ -694,6 +694,56 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
+  it('shows again a geometry-switch LOD child it held back once that child is prepared', async () => {
+    // Like molen-worldgen's plant groups (a PlacementSetGroup of InstancedSetSwitch sets): the
+    // LOD's own update shows or hides a child only when the child crosses its range, so it never
+    // shows again a child it did not hide itself. Left hidden by the guard, a tile's trees stayed
+    // invisible for the session.
+    const renderer = await Renderer.create({ admission: { schedule: () => {}, maxJobs: 1 } });
+    const mesh = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(),
+      new THREE.MeshStandardMaterial(),
+      2,
+    );
+    const lod = new THREE.LOD().add(mesh);
+    let inRange = false;
+    mesh.visible = false;
+    lod.update = (camera) => {
+      const near = camera.position.z < -500;
+      if (near === inRange) return;
+      inRange = near;
+      mesh.visible = near;
+    };
+    const tile = new THREE.Group();
+    tile.position.z = -1000;
+    renderer.worldRoot.add(tile);
+    await renderer.prepareObject(lod, new AbortController().signal, tile);
+    expect(webgpu.compileAsync).not.toHaveBeenCalled();
+    tile.add(lod);
+    // The camera comes into range before the mesh is prepared: held back, not drawn half-built.
+    renderer.camera.position.z = -1000;
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(false);
+    renderer.admission.flush();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    // Prepared: shown again by the guard, which then lets the LOD's own update run alone.
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(true);
+    expect(Object.hasOwn(lod, 'update')).toBe(true);
+    expect(webgpu.compileAsync).toHaveBeenCalledOnce();
+    // Out of range and back: the LOD's own logic decides again.
+    renderer.camera.position.z = 0;
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(false);
+    renderer.camera.position.z = -1000;
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(true);
+    mesh.dispose();
+    mesh.geometry.dispose();
+    (mesh.material as THREE.Material).dispose();
+    renderer.dispose();
+  });
+
   it('drops queued preparation once every caller waiting for it has aborted', async () => {
     const renderer = await Renderer.create({ admission: { schedule: () => {} } });
     const geometry = new THREE.BoxGeometry(),
