@@ -86,6 +86,10 @@ export function boxTruckModel(s) {
   const red = material('box-lens-red', '#a62a26', 0.1, 0.3);
   const amber = material('box-lens-amber', '#c98b32', 0.1, 0.35);
   const white = material('box-lens-white', '#e2e8e2', 0.08, 0.3);
+  // The reversing lenses, named apart so a renderer lights them in reverse: unlit, a clear lens
+  // over a silver reflector, greyer than the white ones so the lit lamp stands out (and apart from
+  // them: the asset import's dedup merges materials alike but for names).
+  const reversing = material('box-lens-reverse', '#bfc6c4', 0.5, 0.2);
   const box = detailKit(root, 'cargo-box');
   const chassis = detailKit(root, 'chassis');
 
@@ -157,7 +161,7 @@ export function boxTruckModel(s) {
   for (const side of [-1, 1])
     for (const [dx, r, lens] of [
       [0.2, 0.068, red],
-      [0.37, 0.058, white],
+      [0.37, 0.058, reversing],
     ]) {
       const at = [side * (W / 2 - dx), lampY, z1 - 0.093];
       box.add(new T.CylinderGeometry(r, r, 0.01, 16).rotateX(Math.PI / 2), lens, at);

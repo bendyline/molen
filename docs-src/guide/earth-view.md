@@ -618,6 +618,7 @@ walker. `actors.adopt(pedestrianId)` turns an ambient pedestrian into an actor (
 ```ts
 const view = await mountEarthView({ /* … */ interaction: { reach: 2.5, pedestrians: true } });
 view.setInteraction({ pedestrians: false }); // change it later, e.g. only while a game runs
+view.setInteraction({ pedestrianPresets: ['human.adult', 'human.elder'] }); // grown-ups only (null: everyone)
 view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'portal' | 'ride' | 'host' | 'none', id?, distance?, open?, title?, to?, riding? }
 view.on('interact', (interaction) => {
   if (interaction.kind === 'actor') {

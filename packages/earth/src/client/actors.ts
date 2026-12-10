@@ -581,11 +581,15 @@ export class EarthActorDirector {
     return best;
   }
 
-  /** The nearest visible ambient pedestrian within reach of an eye point, seen by `clear`. */
+  /**
+   * The nearest visible ambient pedestrian within reach of an eye point, seen by `clear`; with
+   * `presets`, only one whose figure preset is listed (`EarthInteractionSettings.pedestrianPresets`).
+   */
   nearestPedestrian(
     eye: readonly [number, number, number],
     reach: number,
     clear: (from: readonly [number, number, number], to: [number, number, number]) => boolean,
+    presets?: readonly string[],
   ): { id: string; distance: number } | undefined {
     const stack = this.stack;
     if (stack?.ambient === undefined) return undefined;
@@ -594,6 +598,10 @@ export class EarthActorDirector {
       const agent = stack.world.get(id, AmbientAgent) as { hidden?: boolean } | undefined;
       const t = stack.world.get(id, Transform);
       if (agent === undefined || agent.hidden === true || t === undefined) continue;
+      if (presets !== undefined) {
+        const figure = stack.world.get(id, FigureComponent) as FigureData | undefined;
+        if (figure === undefined || !presets.includes(figure.preset)) continue;
+      }
       const point: [number, number, number] = [t.pos[0], t.pos[1] + 1.1, t.pos[2]];
       const distance = Math.hypot(point[0] - eye[0], point[1] - eye[1], point[2] - eye[2]);
       if (distance > reach || distance >= (best?.distance ?? Number.POSITIVE_INFINITY)) continue;

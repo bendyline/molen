@@ -14029,6 +14029,27 @@ Required: `kind`, `color`, `spec`, `visual`
               ],
               "additionalProperties": false
             },
+            "paddle": {
+              "description": "Walked backward on the rider's feet: reverse brakes until the cycle stops, then the feet come down beside it and push it backward. Absent, reverse only brakes.",
+              "type": "object",
+              "properties": {
+                "speed": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 3,
+                  "description": "Fastest the rider walks it backward, meters per second (about 1)."
+                },
+                "force": {
+                  "description": "How hard the feet push, newtons. Default 300.",
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "speed"
+              ],
+              "additionalProperties": false
+            },
             "pedals": {
               "description": "Bicycle crank geometry and gearing; omitted on motor vehicles.",
               "type": "object",
@@ -15069,6 +15090,16 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
       "minimum": 0,
       "maximum": 1
     },
+    "paddle": {
+      "description": "Cycles with cycle.paddle: 0 with the rider's feet on the pedals or footrests to 1 with them on the ground walking it backward; eases between them.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "paddleAngle": {
+      "description": "Cycles with cycle.paddle: the phase of the rider's backward walk, radians.",
+      "type": "number"
+    },
     "lateralSpeed": {
       "description": "Sideways speed in meters per second, positive to the left: the slide.",
       "type": "number"
@@ -15325,6 +15356,11 @@ Required: `speed`, `steer`, `yaw`, `pitch`, `roll`, `vy`, `grounded`, `waitingFo
     "stuck": {
       "description": "Deep snow is holding the vehicle against its own drive: it cannot pull away from a stand.",
       "type": "boolean"
+    },
+    "held": {
+      "description": "How long the vehicle has been held by what it is pressed against (a wall, another car): seconds of refused moves, counting back down as it moves freely, at most 0.2. From a tenth of a second on it has no speed. Present only while above zero.",
+      "type": "number",
+      "minimum": 0
     },
     "track": {
       "description": "Track-guided vehicles (spec.rail with a host track guide): where the rails ran.",

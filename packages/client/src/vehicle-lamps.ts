@@ -1,7 +1,8 @@
 /**
  * A road vehicle's own lamps, found on its model: the headlamp lenses its `headlights-lit` node
- * lights, and the red rear lenses (`rear-optics`), over which a red glow is laid for the tail and
- * brake lamps. Nothing here is a three light; the lamp field (night-lighting) throws the beams.
+ * lights, the red rear lenses (`rear-optics`), over which a red glow is laid for the tail and
+ * brake lamps, and the reversing lenses (`reverse-optics`), over which a white glow is laid in
+ * reverse. Nothing here is a three light; the lamp field (night-lighting) throws the beams.
  *
  * The generated road vehicles all draw their lenses with these materials, so every type lights
  * where its lamps are drawn, without a position authored per vehicle.
@@ -23,6 +24,12 @@ export const HEADLIGHTS_LIT = 'headlights-lit';
  * `coach-lens-red`, box bodies' `box-lens-red`, small vehicles' `tail-lamps`.
  */
 export const REAR_OPTICS: RegExp = /^(rear-optics|tail-lamps|[a-z]+-lens-red)$/;
+/**
+ * The materials of a model's reversing lenses: road and small vehicles' `reverse-optics`, box
+ * bodies' `box-lens-reverse` (packages/entities). Models made before they had their own
+ * material draw them as white optics and show no reversing lamps.
+ */
+export const REVERSE_OPTICS: RegExp = /^(reverse-optics|[a-z]+-lens-reverse)$/;
 /** Red lenses this far into the body from its rear (a share of its length) are tail lamps. */
 const TAIL_ZONE = 0.25;
 /**
@@ -43,12 +50,21 @@ export const BRAKE_LAMP_GLOW = 2.2;
  */
 const TAIL_COLOR = new THREE.Color('#ff0800');
 const BRAKE_COLOR = new THREE.Color('#ff4028');
+/**
+ * The reversing glow: a warm white laid over the white lens, past its full white so the lit lamp
+ * reads flat and bright against the unlit lens's reflections, by day as well as at night.
+ */
+export const REVERSE_LAMP_GLOW = 1.6;
+const REVERSE_COLOR = new THREE.Color('#fff4e2');
 
-/** A model's lamps, and how to light its tail and brake lamps. */
+/** A model's lamps, and how to light its tail, brake and reversing lamps. */
 export interface VehicleLampVisual {
   lamps: VehicleLamps;
-  /** Light the tail lamps (with the headlights) and the brake lamps (`brake` 0-1). */
-  set(tail: boolean, brake: number): void;
+  /**
+   * Light the tail lamps (with the headlights), the brake lamps (`brake` 0-1) and the reversing
+   * lamps (`reverse`, in reverse gear).
+   */
+  set(tail: boolean, brake: number, reverse?: boolean): void;
   dispose(): void;
 }
 
@@ -91,8 +107,9 @@ function drawnWith(mesh: THREE.Mesh, names: RegExp): boolean {
 
 /**
  * Find `model`'s lamps (call once its world matrices are current, with `toModel` taking world
- * space into the model's frame) and lay the tail glow over its rear lenses. Undefined for a model
- * with neither headlamp nor tail lenses (a bicycle, a cart).
+ * space into the model's frame) and lay the tail glow over its rear lenses and the reversing glow
+ * over its reversing lenses. Undefined for a model with no headlamp, tail or reversing lenses (a
+ * bicycle, a cart).
  */
 export function createVehicleLampVisual(
   model: THREE.Object3D,
@@ -100,6 +117,7 @@ export function createVehicleLampVisual(
 ): VehicleLampVisual | undefined {
   const head: THREE.Mesh[] = [];
   const rear: THREE.Mesh[] = [];
+  const reversing: THREE.Mesh[] = [];
   model.traverse((object) => {
     const mesh = object as THREE.Mesh;
     if (!mesh.isMesh) return;
@@ -108,6 +126,7 @@ export function createVehicleLampVisual(
       lit = parent.name === HEADLIGHTS_LIT;
     if (lit) head.push(mesh);
     else if (drawnWith(mesh, REAR_OPTICS)) rear.push(mesh);
+    else if (drawnWith(mesh, REVERSE_OPTICS)) reversing.push(mesh);
   });
   // Red lenses at the rear end are the tail lamps; a red trim, reflector or marker farther
   // forward is not.
@@ -124,14 +143,14 @@ export function createVehicleLampVisual(
   // Each lens's triangles, as tail lamp or stop lamp, in its own frame for the glows and in the
   // model's for the tail lamps' centres.
   const split = lenses.map((lens) => splitLens(lens, toModel, stopAbove));
-  if (head.length === 0 && split.length === 0) return undefined;
+  if (head.length === 0 && split.length === 0 && reversing.length === 0) return undefined;
   const lamps: VehicleLamps = {
     head: sideCentres(head, toModel),
     tail: pointCentres(split.flatMap((part) => part.tailPoints)),
   };
-  const glowMaterial = (name: string): THREE.MeshBasicMaterial => {
+  const glowMaterial = (name: string, color = TAIL_COLOR): THREE.MeshBasicMaterial => {
     const material = new THREE.MeshBasicMaterial({
-      color: TAIL_COLOR,
+      color,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -143,13 +162,23 @@ export function createVehicleLampVisual(
     material.visible = false;
     return material;
   };
-  // One glow material for the tail lamps and one for the stop lamp, colours set as they change.
+  // One glow material for the tail lamps and one for the stop lamp, colours set as they change,
+  // and one for the reversing lamps, which is only shown or hidden.
   const tailMaterial = glowMaterial('vehicle-tail-glow');
   const stopMaterial = glowMaterial('vehicle-stop-glow');
+  const reverseMaterial = glowMaterial(
+    'vehicle-reverse-glow',
+    REVERSE_COLOR.clone().multiplyScalar(REVERSE_LAMP_GLOW),
+  );
   const glows: THREE.Mesh[] = [];
   const add = (lens: THREE.Mesh, geometry: THREE.BufferGeometry, material: THREE.Material) => {
     const glow = new THREE.Mesh(geometry, material);
-    glow.name = material === stopMaterial ? 'vehicle:stop-glow' : 'vehicle:tail-glow';
+    glow.name =
+      material === stopMaterial
+        ? 'vehicle:stop-glow'
+        : material === reverseMaterial
+          ? 'vehicle:reverse-glow'
+          : 'vehicle:tail-glow';
     glow.castShadow = false;
     glow.receiveShadow = false;
     glow.userData.walkIgnore = true;
@@ -163,16 +192,23 @@ export function createVehicleLampVisual(
     if (part.tail !== undefined) add(lens, part.tail, tailMaterial);
     if (part.stop !== undefined) add(lens, part.stop, stopMaterial);
   }
+  // The reversing glow is the whole lens, drawn again in its own frame.
+  for (const lens of reversing) {
+    const geometry = lensCopy(lens);
+    if (geometry !== undefined) add(lens, geometry, reverseMaterial);
+  }
   const hasTail = glows.some((glow) => glow.material === tailMaterial);
   const hasStop = glows.some((glow) => glow.material === stopMaterial);
+  const hasReverse = glows.some((glow) => glow.material === reverseMaterial);
   let state = '';
   return {
     lamps,
-    set(tailOn, brake) {
+    set(tailOn, brake, reverse = false) {
       const braking = Math.max(0, Math.min(1, brake)) * BRAKE_LAMP_GLOW;
-      const key = `${tailOn}:${braking}`;
+      const key = `${tailOn}:${braking}:${reverse}`;
       if (key === state) return;
       state = key;
+      reverseMaterial.visible = hasReverse && reverse;
       tailMaterial.visible = hasTail && (tailOn || braking > 0);
       tailMaterial.color
         .copy(TAIL_COLOR)
@@ -188,6 +224,7 @@ export function createVehicleLampVisual(
       }
       tailMaterial.dispose();
       stopMaterial.dispose();
+      reverseMaterial.dispose();
     },
   };
 }
@@ -250,6 +287,30 @@ function splitLens(
     ...(stopGeometry !== undefined ? { stop: stopGeometry } : {}),
     tailPoints,
   };
+}
+
+/**
+ * A lens's triangles copied into a geometry of their own (positions only, all a glow needs), so
+ * disposing the glow never frees the lens's buffers. Undefined for a lens with none.
+ */
+function lensCopy(lens: THREE.Mesh): THREE.BufferGeometry | undefined {
+  const position = lens.geometry.getAttribute('position');
+  if (position === undefined) return undefined;
+  const index = lens.geometry.index;
+  const count = index?.count ?? position.count;
+  if (count < 3) return undefined;
+  const values = new Float32Array(count * 3);
+  const corner = new THREE.Vector3();
+  for (let i = 0; i < count; i++) {
+    corner.fromBufferAttribute(position, index !== null ? index.getX(i) : i);
+    values[i * 3] = corner.x;
+    values[i * 3 + 1] = corner.y;
+    values[i * 3 + 2] = corner.z;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(values, 3));
+  geometry.computeBoundingSphere();
+  return geometry;
 }
 
 /** Centres of points on each side (x ≥ 0 left, x < 0 right), left first. */

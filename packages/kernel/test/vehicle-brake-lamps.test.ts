@@ -13,7 +13,9 @@ describe('brakes applied, as a renderer shows them', () => {
     expect(vehicleBrakeApplied({ throttle: 1, brake: false }, 20)).toBe(0);
     expect(vehicleBrakeApplied({ throttle: 0, brake: false }, 20)).toBe(0);
     expect(vehicleBrakeApplied({ throttle: -1, brake: false }, 0)).toBe(0);
-    // A cycle back-pedals to brake.
+    // A cycle back-pedals to brake, until its rider's feet come down to walk it backward.
     expect(vehicleBrakeApplied({ throttle: -0.5, brake: false }, 0, true)).toBe(1);
+    expect(vehicleBrakeApplied({ throttle: -0.5, brake: false }, 0, true, 0)).toBe(1);
+    expect(vehicleBrakeApplied({ throttle: -1, brake: false }, -0.8, true, 1)).toBe(0);
   });
 });

@@ -114,8 +114,9 @@ export interface VehicleVisual {
   glass?: GlassVisual;
   /**
    * The lamps found on its model (`vehicle-lamps.ts`): headlamp and tail lens centres in the
-   * model's frame. Its tail lamps glow with the `headlights` signal and its brake lamps with
-   * `brake` (0-1), from the signals `update` is given.
+   * model's frame. Its tail lamps glow with the `headlights` signal, its brake lamps with
+   * `brake` (0-1) and its reversing lamps with `reverse` (1 in reverse: the kernel's
+   * `vehicleReversing`), from the signals `update` is given.
    */
   lamps?: VehicleLamps;
   update(
@@ -396,8 +397,12 @@ export function createVehicleVisual(
         steeringWheel.rotation.z = steer * 2.5;
       const telemetry = { steering: steer, wheelAngle: angle, ...signals };
       lastSignals = telemetry;
-      // Tail lamps with the headlights, brake lamps with the pedal.
-      lampVisual?.set((signals?.headlights ?? 0) > 0.5, signals?.brake ?? 0);
+      // Tail lamps with the headlights, brake lamps with the pedal, reversing lamps in reverse.
+      lampVisual?.set(
+        (signals?.headlights ?? 0) > 0.5,
+        signals?.brake ?? 0,
+        (signals?.reverse ?? 0) > 0.5,
+      );
       interior?.update(telemetry, timeSeconds);
       animation?.update(telemetry, timeSeconds);
       glass?.update(glassState, timeSeconds ?? 0);

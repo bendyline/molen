@@ -174,13 +174,18 @@ const ROLLING = [
     ]),
   },
   {
+    // The squeal starts where the tires let go, not as they near it. `vehicleState.skid` is 0.5 at
+    // a tire's peak grip, and a car cornering with the wheel held over (every turn at speed on a
+    // keyboard) sits just under it, 0.4–0.47: the driver's hands stop short of the slide. Starting
+    // at 0.2 squealed through every one. Slides run 0.55–1: a full-lock plough at city speeds, a
+    // power slide, braking into a turn, the handbrake.
     name: 'skid',
     sound: 'vehicle.skid',
     gainFrom: [
       curve('vehicleState.skid', [
-        [0.2, 0],
-        [0.6, 0.8],
-        [1, 1],
+        [0.5, 0],
+        [0.7, 0.5],
+        [1, 0.8],
       ]),
       speed([
         [2, 0],

@@ -252,6 +252,11 @@ export function roadVehicleModel(s) {
   // is only exported where a recipe asks for chrome trim.
   const polished = mat('polished-chrome', '#dfe5e8', 0.9, 0.2);
   const light = mat('led-optics', '#e5f0ed', 0.15, 0.22);
+  // The reversing lamps, named apart so a renderer lights them in reverse (molen-client's
+  // vehicle-lamps.ts, REVERSE_OPTICS): unlit, a clear lens over a silver reflector, greyer than
+  // the other white optics so the lit lamp's white stands out by day. It must differ from them
+  // anyway: the asset import's dedup merges materials alike in everything but their names.
+  const reversing = mat('reverse-optics', '#bcc4c6', 0.55, 0.18);
   // Brighter and more saturated than any red paint, and set in dark bezels, so lamps read on it.
   const red = mat('rear-optics', '#d4202b', 0.15, 0.25);
   const amber = mat('amber-optics', '#c18429', 0.1, 0.35);
@@ -5955,10 +5960,11 @@ export function roadVehicleModel(s) {
             black,
           );
       {
+        // About 10 x 3 cm, as a lit reversing lamp reads from a car behind, within the band.
         const sc = (c0 + c1) / 2,
-          half = Math.min(0.025, (c1 - c0) * 0.25),
+          half = Math.min(0.05, (c1 - c0) * 0.3),
           y = at((y0 + y1) / 2),
-          hh = Math.min(0.009, (at(y1)(sc) - at(y0)(sc)) * 0.3);
+          hh = Math.min(0.015, (at(y1)(sc) - at(y0)(sc)) * 0.35);
         skinPatch(
           rear,
           -1,
@@ -5968,15 +5974,18 @@ export function roadVehicleModel(s) {
           (sa) => y(sa) - hh,
           (sa) => y(sa) + hh,
           0.027,
-          light,
+          reversing,
           1,
         );
       }
     } else if (f.tailCentre !== 'body') {
-      // Reversing lamp in the lens (a painted centre has it in the bumper).
+      // Reversing lamp in the lens (a painted centre has it in the bumper): about 10 x 3 cm, as a
+      // lit one reads from a car behind, kept within a slim or narrow lamp.
       const sc = arcAt(-1, tx, ty),
-        y = ty - Math.min(0.04, th * 0.3);
-      strip(sc - 0.025, sc + 0.025, y - 0.009, y + 0.009, 0.023, light, 1);
+        y = ty - Math.min(0.04, th * 0.3),
+        half = Math.min(0.05, tw * 0.3),
+        hh = Math.min(0.015, th * 0.2);
+      strip(sc - half, sc + half, y - hh, y + hh, 0.023, reversing, 1);
     }
     // tailPillar (0-1) carries the lamp up the D pillar beside the rear glass, that fraction of
     // the glass's height: a flat lens over the glass's outer edge, tailPillarWidth (m, default

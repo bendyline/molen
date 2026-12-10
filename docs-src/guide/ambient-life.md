@@ -408,7 +408,8 @@ view.on('interact', ({ kind, id, claim }) => {
 ```
 
 `interaction.pedestrians` makes the interact key offer the nearest pedestrian in reach
-(`kind: 'pedestrian'`), and `view.actors.adopt(id, { id?, behaviour?, interactable? })` keeps it
+(`kind: 'pedestrian'`); `interaction.pedestrianPresets` narrows that to bodies of the listed
+figure presets (`['human.adult', 'human.elder']` leaves children out of a game's strangers), and `view.actors.adopt(id, { id?, behaviour?, interactable? })` keeps it
 where it stands with the same body. The agent leaves ambient life for good: it stops, the spawner
 no longer counts or removes it, and the actors draw it from then on, looking at the viewer and
 interactable unless the spec says otherwise. `adopt` returns undefined when the pedestrian has

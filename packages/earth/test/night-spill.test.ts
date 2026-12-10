@@ -634,3 +634,51 @@ it('throws red on the road behind the driven car while it brakes, by key or by r
   expect(red()).toHaveLength(0);
   lighting.dispose();
 });
+
+it('throws white on the road behind the driven car while it is in reverse', () => {
+  const world = new World();
+  world.spawnRaw(
+    {
+      transform: { pos: [1000, 0, 2000], rot: [0, 0, 0, 1] },
+      vehicle: { spec: { length: 4.6, width: 1.8, height: 1.45 } },
+      vehicleState: { speed: 0, gear: 1 },
+      vehicleInput: { throttle: 0, steering: 0, brake: false },
+    },
+    'car',
+  );
+  const { field, record } = recordingField();
+  const lighting = new EarthNightLighting({
+    root: new THREE.Group(),
+    world,
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: { visitStreetLights: () => {} },
+  });
+  const white = () => record.beams.filter((beam) => (beam.color?.[2] ?? 0) > 0.8);
+  const red = () =>
+    record.beams.filter((beam) => (beam.color?.[0] ?? 0) > 0.9 && (beam.color?.[1] ?? 1) < 0.1);
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(0);
+  // Backing up in reverse gear: white behind the car, aimed back and down.
+  world.patch('car', VehicleState, { speed: -2, gear: -1 });
+  world.patch('car', VehicleInput, { throttle: -1 });
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(1);
+  expect(red()).toHaveLength(0);
+  const [glow] = white() as [LampFieldBeam];
+  expect(glow.position[2]).toBeLessThan(2000 - 2.3);
+  expect(glow.direction[2]).toBeLessThan(-0.5);
+  expect(glow.direction[1]).toBeLessThan(0);
+  // Standing on the brake in reverse: both.
+  world.patch('car', VehicleState, { speed: 0 });
+  world.patch('car', VehicleInput, { throttle: 0, brake: true });
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(1);
+  expect(red()).toHaveLength(1);
+  // Only the driven car; and none by day.
+  lighting.update({ ...frame });
+  expect(white()).toHaveLength(0);
+  lighting.update({ ...frame, factor: 0, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(0);
+  lighting.dispose();
+});

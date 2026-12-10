@@ -1210,6 +1210,11 @@ function buildAutoRickshaw(k) {
   const { R, F, axisAt } = G;
   const canopy = material('canopy-fabric', '#e2b33c', 0, 0.85);
   const floorMat = material('floor-rubber', '#2a2d30', 0, 0.9);
+  // The reversing lamps under the tail lamps, named apart so a renderer lights them in reverse
+  // (molen-client's vehicle-lamps.ts): unlit, a clear lens over a silver reflector, greyer than
+  // the headlamps so the lit lamp stands out (and apart from them: the asset import's dedup merges
+  // materials alike but for names).
+  const reversing = material('reverse-optics', '#c4c6c0', 0.5, 0.22);
   glass.transparent = true;
   glass.opacity = 0.28;
   glass.depthWrite = false;
@@ -1555,7 +1560,7 @@ function buildAutoRickshaw(k) {
   );
   for (const side of [-1, 1]) {
     k.box(body, [0.12, 0.08, 0.02], [side * 0.5, 0.82, tail - 0.002], red, 'tail-lamp');
-    k.box(body, [0.06, 0.05, 0.018], [side * 0.5, 0.72, tail - 0.002], materials.light);
+    k.box(body, [0.06, 0.05, 0.018], [side * 0.5, 0.72, tail - 0.002], reversing);
   }
   for (let i = 0; i < 6; i++)
     k.box(body, [0.3, 0.012, 0.012], [0, 0.42 + i * 0.03, tail - 0.004], dark);

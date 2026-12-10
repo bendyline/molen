@@ -26,6 +26,7 @@ import {
   VehicleInput,
   VehicleState,
   vehicleBrakeApplied,
+  vehicleReversing,
 } from '@bendyline/molen-kernel/vehicles';
 import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
 import {
@@ -194,6 +195,13 @@ const LENS_DEPTH = 0.05;
 const BRAKE_GLOW_CANDELA = 7;
 const BRAKE_GLOW_COLOR: [number, number, number] = [1, 0.04, 0.02];
 const BRAKE_GLOW_REACH = 9;
+/**
+ * The white the driven car's reversing lamps throw on the road behind it at night, to see by as
+ * it backs: farther than the brake glow and narrower, from the same place (dropped with it).
+ */
+const REVERSE_GLOW_CANDELA = 14;
+const REVERSE_GLOW_COLOR: [number, number, number] = [1, 0.96, 0.9];
+const REVERSE_GLOW_REACH = 14;
 
 /** A far car's lamp stands this far proud of its stand-in body's end, m. */
 const LENS_PROUD = 0.055;
@@ -304,6 +312,8 @@ interface Car {
   length: number;
   height: number;
   braking: boolean;
+  /** In reverse (the kernel's `vehicleReversing`): only the driven car is asked. */
+  reversing?: boolean;
   distance: number;
   /** Model-space lens centres from `spec.headlamps`; absent, a pair from the body size. */
   headlamps?: readonly (readonly [number, number, number])[];
@@ -557,7 +567,12 @@ export class EarthNightLighting {
       const input = world.get(id, VehicleInput);
       let braking =
         input !== undefined && state !== undefined
-          ? vehicleBrakeApplied(input, state.speed, vehicle?.spec.cycle !== undefined) > 0
+          ? vehicleBrakeApplied(
+              input,
+              state.speed,
+              vehicle?.spec.cycle !== undefined,
+              state.paddle ?? 0,
+            ) > 0
           : input?.brake === true;
       if (agent !== undefined) {
         const last = this.brakes.get(id);
@@ -576,6 +591,10 @@ export class EarthNightLighting {
           this.options.vehicleHeights?.[agent?.type ?? ''] ??
           (length > 7 ? 3 : 1.5),
         braking,
+        ...(id === frame.drivenVehicleId &&
+        vehicleReversing(input, state ?? { speed: 0 }, vehicle?.spec.cycle !== undefined)
+          ? { reversing: true }
+          : {}),
         distance: id === frame.drivenVehicleId ? -1 : d,
         // A cab coupled turned round at the rear of a train does not light the way behind it.
         ...(world.get(id, Coupled)?.turned
@@ -604,6 +623,7 @@ export class EarthNightLighting {
     let fronts = 0,
       rears = 0;
     let brakeGlow: LampFieldBeam | undefined;
+    let reverseGlow: LampFieldBeam | undefined;
     const beams: LampFieldBeam[] = [];
     // Aircraft lights first; cars take the beams they leave (a flown aircraft keeps its own
     // whether or not each lamp is lit this frame, so a strobe never takes a car's beam away).
@@ -657,6 +677,24 @@ export class EarthNightLighting {
           near: 0.6,
         };
       }
+      // Its reversing lamps light the way back.
+      if (night > 0 && car.distance === -1 && car.reversing === true) {
+        place(car, 0, height, -(car.length / 2 + 0.3));
+        this.aim.set(0, -0.32, -1).applyQuaternion(this.rotation).normalize();
+        reverseGlow = {
+          position: [
+            this.point.x + this.lensOrigin.x,
+            this.point.y + this.lensOrigin.y,
+            this.point.z + this.lensOrigin.z,
+          ],
+          direction: [this.aim.x, this.aim.y, this.aim.z],
+          intensity: REVERSE_GLOW_CANDELA * night,
+          color: REVERSE_GLOW_COLOR,
+          reach: REVERSE_GLOW_REACH,
+          cone: 0.3,
+          near: 0.6,
+        };
+      }
       // Headlamps: where the type says, else a pair guessed from the body. A switch, when the
       // driven vehicle has one, decides; otherwise they light at dusk.
       const lit = car.switched ?? night > 0;
@@ -698,7 +736,12 @@ export class EarthNightLighting {
         }
       }
     }
-    field?.setBeams([...aircraft.beams, ...beams, ...(brakeGlow !== undefined ? [brakeGlow] : [])]);
+    field?.setBeams([
+      ...aircraft.beams,
+      ...beams,
+      ...(reverseGlow !== undefined ? [reverseGlow] : []),
+      ...(brakeGlow !== undefined ? [brakeGlow] : []),
+    ]);
     for (const [mesh, count] of [
       [this.front, fronts],
       [this.rear, rears],

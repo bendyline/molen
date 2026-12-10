@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:d955f311d6ee25e7db4a4ed0c4d70b4407a9ece7aba056b7a41f411f7cdf8745",
-  "sourceHash": "sha256:14b9f33edc5388ddae73d698973a33f8b70f895525f84e29c0f780bd085384b5",
+  "hash": "sha256:307d98c801cfc61320774bf68c0b9a0b25eea23eeee72f475e12ef4e8b537ebc",
+  "sourceHash": "sha256:4e58d86f007ba5dd9f24586f9806074817f9eb54aebdbcb241aadc833aaf6d8e",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 22437,
-    "vertices": 37988,
-    "meshes": 100,
-    "primitives": 100,
-    "materials": 18,
+    "triangles": 22445,
+    "vertices": 38004,
+    "meshes": 101,
+    "primitives": 101,
+    "materials": 19,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 817368
+    "sizeBytes": 818656
   },
   "nodes": [
     {
@@ -130,8 +130,8 @@
       "triangles": 146
     },
     {
-      "name": "rear-fascia-led-optics",
-      "triangles": 4
+      "name": "rear-fascia-reverse-optics",
+      "triangles": 6
     },
     {
       "name": "wiper-skin--1-rubber-and-trim",
@@ -463,14 +463,18 @@
     },
     {
       "name": "trunk-6",
-      "triangles": 240
+      "triangles": 6
     },
     {
       "name": "trunk-7",
-      "triangles": 456
+      "triangles": 240
     },
     {
       "name": "trunk-8",
+      "triangles": 456
+    },
+    {
+      "name": "trunk-9",
       "triangles": 64
     },
     {
@@ -595,6 +599,14 @@
     },
     {
       "name": "amber-optics",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "reverse-optics",
       "slots": [
         "baseColor"
       ],
@@ -1267,32 +1279,32 @@
         ]
       },
       {
-        "node": "rear-fascia-led-optics",
+        "node": "rear-fascia-reverse-optics",
         "points": [
-          -1.0026,
-          1.1958,
-          -2.4726,
-          -1.0026,
-          1.1958,
-          -2.4474,
-          -1.0026,
-          1.2139,
-          -2.4726,
-          -1.0026,
-          1.2139,
-          -2.4474,
-          1.0026,
-          1.1958,
-          -2.4726,
-          1.0026,
-          1.1958,
-          -2.4474,
-          1.0026,
-          1.2139,
-          -2.4726,
-          1.0026,
-          1.2139,
-          -2.4474
+          -1.011,
+          1.1898,
+          -2.4721,
+          -1.011,
+          1.1898,
+          -2.4405,
+          -1.011,
+          1.2199,
+          -2.4721,
+          -1.011,
+          1.2199,
+          -2.4405,
+          1.011,
+          1.1898,
+          -2.4721,
+          1.011,
+          1.1898,
+          -2.4405,
+          1.011,
+          1.2199,
+          -2.4721,
+          1.011,
+          1.2199,
+          -2.4405
         ]
       },
       {
@@ -3676,6 +3688,35 @@
       {
         "node": "trunk-6",
         "points": [
+          -0.9443,
+          1.1899,
+          -2.4762,
+          -0.9443,
+          1.1899,
+          -2.4704,
+          -0.9443,
+          1.2199,
+          -2.4762,
+          -0.9443,
+          1.2199,
+          -2.4704,
+          0.9443,
+          1.1899,
+          -2.4762,
+          0.9443,
+          1.1899,
+          -2.4704,
+          0.9443,
+          1.2199,
+          -2.4762,
+          0.9443,
+          1.2199,
+          -2.4704
+        ]
+      },
+      {
+        "node": "trunk-7",
+        "points": [
           -0.035,
           1.0785,
           -2.5396,
@@ -3703,7 +3744,7 @@
         ]
       },
       {
-        "node": "trunk-7",
+        "node": "trunk-8",
         "points": [
           -0.4437,
           0.7152,
@@ -3732,7 +3773,7 @@
         ]
       },
       {
-        "node": "trunk-8",
+        "node": "trunk-9",
         "points": [
           -0.2306,
           0.9284,

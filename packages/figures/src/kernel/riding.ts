@@ -19,6 +19,21 @@ function pushFoot(phase: number, side: number, front: number, back: number): Vec
 }
 
 /**
+ * A foot walking a cycle backward, in model space, at walk phase `phase` (0–1): planted a little
+ * behind the hips and pushed forward along the ground at the ground's own pace (which sends the
+ * machine back) for 60% of the step, then lifted and set down behind the hips again. `x` is the
+ * foot's distance out to the side. The planted stretch, 0.35 m, is 60% of the kernel's
+ * `PADDLE_STRIDE`, so a planted foot keeps still on the ground.
+ */
+function paddleFoot(phase: number, x: number, hips: number): Vec3 {
+  const back = hips - 0.15,
+    front = hips + 0.2;
+  if (phase < 0.6) return [x, 0.085, back + (front - back) * (phase / 0.6)];
+  const t = (phase - 0.6) / 0.4;
+  return [x, 0.085 + 0.08 * m.sin(m.PI * t), front + (back - front) * m.smoothstep(t)];
+}
+
+/**
  * The rider's posture and hand/foot targets for the driver of a handlebar-steered vehicle: a
  * cycle (seated, standing or sideways, see `CycleSpec.stance`) or a non-leaning vehicle with
  * `spec.handlebar`. Undefined for every other vehicle and seat.
@@ -79,6 +94,35 @@ export function cycleRiderPose(
       deck[2] + (ground[2] - deck[2]) * push,
     ]);
   }
+  // Walking it backward (`cycle.paddle`): the feet leave the pedals or footrests for the ground
+  // out beside the machine and step it back, half a step apart. A seated rider walks with both
+  // feet; a standing or sideways rider keeps the front foot on the deck and walks with the rear
+  // one, a sideways rider turning forward to do it, as to push off.
+  const paddle = cycle?.paddle !== undefined ? m.clamp(state?.paddle ?? 0, 0, 1) : 0;
+  if (paddle > 0) {
+    const [left, right] = contacts.footrests;
+    const walkers = stance === 'seated' ? [0, 1] : [left[2] >= right[2] ? 1 : 0];
+    const phase = (state?.paddleAngle ?? 0) / m.TAU;
+    for (const [k, i] of walkers.entries()) {
+      const rest = contacts.footrests[i],
+        from = feet[i];
+      if (rest === undefined || from === undefined) continue;
+      const side = stance === 'sideways' ? -1 : i === 0 ? 1 : -1;
+      const out =
+        side *
+        m.max(
+          m.abs(rest[0]) + 0.08,
+          stance === 'seated' ? 0.24 : stance === 'sideways' ? 0.23 : 0.18,
+        );
+      const ground = relative(paddleFoot((phase + k * 0.5) % 1, out, seat.position[2]));
+      feet[i] = [
+        from[0] + (ground[0] - from[0]) * paddle,
+        from[1] + (ground[1] - from[1]) * paddle,
+        from[2] + (ground[2] - from[2]) * paddle,
+      ];
+    }
+  }
+  const turned = stance === 'sideways' ? m.max(push, paddle) : push;
   // Skis lie on the slope across them (the terrain roll); their rider stands plumb on it, one
   // knee bent more than the other, as on any traverse. Where the skis stay flat through a turn,
   // the rider alone leans into it.
@@ -118,8 +162,9 @@ export function cycleRiderPose(
     turn: steer,
     ik: { 'hand.l': hands[0], 'hand.r': hands[1], 'foot.l': feet[0], 'foot.r': feet[1] },
     ...(stance !== 'seated' ? { stance } : {}),
-    ...(push > 0 ? { push } : {}),
+    ...(turned > 0 ? { push: turned } : {}),
     ...(level !== 0 ? { level } : {}),
     ...(reach.length > 0 ? { reach } : {}),
+    ...(paddle > 0 && stance === 'seated' ? { afoot: paddle } : {}),
   };
 }

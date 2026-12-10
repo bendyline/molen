@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:72ef426e12282bdaeb5d4b6ab1767d7b0c473a4b0fb63c745a4b8b1b9ef61662",
-  "sourceHash": "sha256:7f3f1a2324d4bc2e618a8c4bec03be8cd7ef94d654e5040c86ef4e4f977e4e77",
+  "hash": "sha256:176b31a104b86107e1cb8c9be47f201693b64ecfcb196dd403a6936243e6aa8e",
+  "sourceHash": "sha256:1f7256c5ae0b8899d853896ae8c00724c9b733d6510f4409d2ce74e2216cfb24",
   "bounds": {
     "aabb": {
       "min": [
@@ -32,13 +32,13 @@
   },
   "stats": {
     "triangles": 5958,
-    "vertices": 5279,
-    "meshes": 30,
-    "primitives": 30,
-    "materials": 16,
+    "vertices": 5176,
+    "meshes": 31,
+    "primitives": 31,
+    "materials": 17,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 145452
+    "sizeBytes": 142472
   },
   "nodes": [
     {
@@ -70,8 +70,12 @@
       "triangles": 24
     },
     {
+      "name": "body-reverse-optics",
+      "triangles": 24
+    },
+    {
       "name": "body-headlamps",
-      "triangles": 200
+      "triangles": 176
     },
     {
       "name": "wheel-front-spin-rubber-and-trim",
@@ -239,6 +243,14 @@
     },
     {
       "name": "tail-lamps",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "reverse-optics",
       "slots": [
         "baseColor"
       ],
@@ -524,31 +536,60 @@
         ]
       },
       {
-        "node": "body-headlamps",
+        "node": "body-reverse-optics",
         "points": [
           -0.53,
-          0.6949,
+          0.695,
           -1.361,
           -0.53,
-          0.6949,
-          1.3017,
+          0.695,
+          -1.343,
           -0.53,
-          0.8396,
+          0.745,
           -1.361,
           -0.53,
-          0.8396,
-          1.3017,
+          0.745,
+          -1.343,
           0.53,
-          0.6949,
+          0.695,
           -1.361,
           0.53,
-          0.6949,
-          1.3017,
+          0.695,
+          -1.343,
           0.53,
-          0.8396,
+          0.745,
           -1.361,
           0.53,
-          0.8396,
+          0.745,
+          -1.343
+        ]
+      },
+      {
+        "node": "body-headlamps",
+        "points": [
+          -0.0595,
+          0.7205,
+          1.269,
+          -0.0595,
+          0.7205,
+          1.3017,
+          -0.0595,
+          0.8395,
+          1.269,
+          -0.0595,
+          0.8395,
+          1.3017,
+          0.0595,
+          0.7205,
+          1.269,
+          0.0595,
+          0.7205,
+          1.3017,
+          0.0595,
+          0.8395,
+          1.269,
+          0.0595,
+          0.8395,
           1.3017
         ]
       },

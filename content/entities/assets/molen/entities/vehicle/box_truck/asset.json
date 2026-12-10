@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:a62433bde99c96620825ba26b6304a7b2affdc1942113c55bccc359fbbad5d41",
-  "sourceHash": "sha256:36f7c594e4d5b5793794989a9ca81f622392240055db0b4a794b1141b26b8906",
+  "hash": "sha256:18ac4661641f59ba13b777b859d1bbc3c237bc8522ae425e175e3d71b0e97e7f",
+  "sourceHash": "sha256:e60608c4eef93956fce7c89f4533d9749996d06c649029a026c99f71af333f73",
   "bounds": {
     "aabb": {
       "min": [
@@ -33,12 +33,12 @@
   "stats": {
     "triangles": 23629,
     "vertices": 38023,
-    "meshes": 99,
-    "primitives": 99,
-    "materials": 24,
+    "meshes": 100,
+    "primitives": 100,
+    "materials": 25,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 799520
+    "sizeBytes": 800380
   },
   "nodes": [
     {
@@ -367,7 +367,11 @@
     },
     {
       "name": "cargo-box-box-lens-white",
-      "triangles": 188
+      "triangles": 60
+    },
+    {
+      "name": "cargo-box-box-lens-reverse",
+      "triangles": 128
     },
     {
       "name": "chassis-chassis-and-trim",
@@ -631,6 +635,14 @@
     },
     {
       "name": "box-lens-white",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "box-lens-reverse",
       "slots": [
         "baseColor"
       ],
@@ -2992,6 +3004,35 @@
       {
         "node": "cargo-box-box-lens-white",
         "points": [
+          -0.794,
+          0.9805,
+          -3.398,
+          -0.794,
+          0.9805,
+          -3.39,
+          -0.794,
+          1.0155,
+          -3.398,
+          -0.794,
+          1.0155,
+          -3.39,
+          0.994,
+          0.9805,
+          -3.398,
+          0.994,
+          0.9805,
+          -3.39,
+          0.994,
+          1.0155,
+          -3.398,
+          0.994,
+          1.0155,
+          -3.39
+        ]
+      },
+      {
+        "node": "cargo-box-box-lens-reverse",
+        "points": [
           -0.838,
           0.872,
           -3.398,
@@ -2999,22 +3040,22 @@
           0.872,
           -3.388,
           -0.838,
-          1.0155,
+          0.988,
           -3.398,
           -0.838,
-          1.0155,
+          0.988,
           -3.388,
-          0.994,
+          0.838,
           0.872,
           -3.398,
-          0.994,
+          0.838,
           0.872,
           -3.388,
-          0.994,
-          1.0155,
+          0.838,
+          0.988,
           -3.398,
-          0.994,
-          1.0155,
+          0.838,
+          0.988,
           -3.388
         ]
       },

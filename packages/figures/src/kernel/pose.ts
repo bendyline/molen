@@ -111,6 +111,12 @@ export interface PoseEvalOptions {
      * through a revolution; a rider who already reaches them does not move.
      */
     reach?: { effector: FigureIkEffector; point: Vec3 }[];
+    /**
+     * Seated riders with their feet on the ground walking the machine (0–1, eased in): they come
+     * down off the saddle by up to this share of what their legs need to reach the `ik` feet,
+     * and never rise above it. A tall saddle sets a short rider on tiptoe over the frame.
+     */
+    afoot?: number;
   };
 }
 
@@ -467,7 +473,18 @@ export function evaluatePose(
     const hips = rig.index.hips;
     const origin = hips === undefined ? [0, 0, 0] : readTransform(model, hips).pos;
     if (upright) drop = fitHips(rig, model, origin, riding.ik, stance, push);
-    else if (riding.reach !== undefined) slide = fitSeat(rig, model, origin, riding.reach);
+    else {
+      if (riding.reach !== undefined) slide = fitSeat(rig, model, origin, riding.reach);
+      const afoot = dmath.clamp(riding.afoot ?? 0, 0, 1);
+      if (afoot > 0) {
+        const slid = [
+          (origin[0] ?? 0) - slide[0],
+          (origin[1] ?? 0) - slide[1],
+          (origin[2] ?? 0) - slide[2],
+        ];
+        drop = afoot * dmath.max(0, fitHips(rig, model, slid, riding.ik, 'standing', 0));
+      }
+    }
     for (const effector of ['hand.l', 'hand.r', 'foot.l', 'foot.r'] as const) {
       const target = riding.ik[effector];
       if (target === undefined) continue;

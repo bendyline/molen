@@ -677,4 +677,66 @@ describe('EarthActorDirector with ambient life', () => {
     director.dispose();
     ambient.dispose();
   });
+
+  it('offers only pedestrians of the listed presets', () => {
+    const FigureComponent = componentHandle('figure');
+    const world = new World({ tickRate: 60, seed: 'presets' });
+    const root = new THREE.Group();
+    const ambient = new EarthAmbient({
+      world,
+      parent: root,
+      settings: { cars: false, rail: false, aircraft: false, density: 1 },
+    });
+    ambient.setBudget({
+      cars: 0,
+      pedestrians: 12,
+      trains: 0,
+      aircraft: 0,
+      detailedCars: 0,
+      skinnedFigures: 8,
+      figureRadius: 150,
+      activityRadius: 600,
+      posesPerFrame: 8,
+    });
+    ambient.handle.addDocument({
+      format: 'molen/transport-network@1',
+      ways: [
+        {
+          id: 'walk',
+          class: 'path',
+          subclass: 'footway',
+          points: [
+            [-160, 0],
+            [160, 0],
+          ],
+        },
+      ],
+    });
+    ambient.handle.setObserver({ pos: [0, 0, 0] });
+    world.stepN(300);
+    const director = new EarthActorDirector(
+      {
+        toWorld: (latitude, longitude) => [longitude * 1e5, -latitude * 1e5],
+        toGeo: (x, z) => ({ latitude: -z / 1e5, longitude: x / 1e5 }),
+        groundHeight: () => 0,
+        emit: () => {},
+      },
+      { maxActive: 0 },
+    );
+    director.attach({ world, root, ambient: ambient.handle });
+    const someone = ambient.handle.agentsNear(0, 0, 200, 'pedestrian')[0] as string;
+    expect(someone).toBeDefined();
+    const pos = world.get(someone, Transform)?.pos as [number, number, number];
+    const preset = (world.get(someone, FigureComponent) as { preset: string }).preset;
+    const eye: [number, number, number] = [pos[0], pos[1] + 1.6, pos[2]];
+    const clear = (): boolean => true;
+    expect(director.nearestPedestrian(eye, 2.5, clear)?.id).toBe(someone);
+    expect(director.nearestPedestrian(eye, 2.5, clear, [preset])?.id).toBe(someone);
+    // Not their preset: someone else in reach, or nobody, but never them.
+    expect(director.nearestPedestrian(eye, 2.5, clear, ['human.unlisted'])).toBeUndefined();
+    const others = ['human.adult', 'human.elder', 'human.child'].filter((p) => p !== preset);
+    expect(director.nearestPedestrian(eye, 2.5, clear, others)?.id).not.toBe(someone);
+    director.dispose();
+    ambient.dispose();
+  });
 });

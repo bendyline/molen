@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:e710e1f22a1d8da1e8a0a0fb0d4ff527e93d86c19cda8b5e72d098cd830ccdac",
-  "sourceHash": "sha256:aeef04598ecb58ad5157490342203d0a0ba73b080a316d39d4658ce721d0d369",
+  "hash": "sha256:06705b50acb72a8f304b691189c1496ffaf5e28bb367d7b224b5565ebe7e28f8",
+  "sourceHash": "sha256:2704128cb60a0f924bc80eac4ee666bbd598e950673e490eb2f2ae59cd7d8adb",
   "bounds": {
     "aabb": {
       "min": [
@@ -35,10 +35,10 @@
     "vertices": 36203,
     "meshes": 79,
     "primitives": 79,
-    "materials": 17,
+    "materials": 18,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 771316
+    "sizeBytes": 771516
   },
   "nodes": [
     {
@@ -138,7 +138,7 @@
       "triangles": 244
     },
     {
-      "name": "rear-fascia-led-optics",
+      "name": "rear-fascia-reverse-optics",
       "triangles": 4
     },
     {
@@ -507,6 +507,14 @@
     },
     {
       "name": "led-optics",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "reverse-optics",
       "slots": [
         "baseColor"
       ],
@@ -1237,32 +1245,32 @@
         ]
       },
       {
-        "node": "rear-fascia-led-optics",
+        "node": "rear-fascia-reverse-optics",
         "points": [
-          -0.707,
-          0.7512,
-          -2.0546,
-          -0.707,
-          0.7512,
-          -2.0263,
-          -0.707,
-          0.7692,
-          -2.0546,
-          -0.707,
-          0.7692,
-          -2.0263,
-          0.707,
-          0.7512,
-          -2.0546,
-          0.707,
-          0.7512,
-          -2.0263,
-          0.707,
-          0.7692,
-          -2.0546,
-          0.707,
-          0.7692,
-          -2.0263
+          -0.7301,
+          0.7452,
+          -2.064,
+          -0.7301,
+          0.7452,
+          -2.0109,
+          -0.7301,
+          0.7752,
+          -2.064,
+          -0.7301,
+          0.7752,
+          -2.0109,
+          0.7301,
+          0.7452,
+          -2.064,
+          0.7301,
+          0.7452,
+          -2.0109,
+          0.7301,
+          0.7752,
+          -2.064,
+          0.7301,
+          0.7752,
+          -2.0109
         ]
       },
       {

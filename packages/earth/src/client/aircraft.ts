@@ -108,6 +108,12 @@ const WRECK_EXIT_SPEED = 5;
 const POWER_RATE = 0.22;
 /** Height (m) above the terrain beyond which a wheel is flying, and pavement shoulders are not read. */
 const SHOULDER_CLEARANCE = 2;
+/**
+ * Meters between a parked aircraft's origin and the terrain or pavement under it within which it
+ * stands on that ground (and follows it as it streams in: `followGround`). At rest on its wheels
+ * or skids the origin is on the ground; a rooftop helipad or a deck is meters above it.
+ */
+const STANDING_TOLERANCE = 0.5;
 
 /** Height (m) above the ground beyond which no car can touch an airframe's collision probes. */
 const CAR_CLEARANCE = 8;
@@ -355,6 +361,11 @@ export class EarthAircraft {
   private readonly spawned = new Set<string>();
   /** Spawned aircraft a host owns: they survive `release` until removed. */
   private readonly owned = new Set<string>();
+  /**
+   * Aircraft at rest on the terrain or the airport pavement (airport stands aside): where each came
+   * to rest and the height of the ground under it then (`followGround`).
+   */
+  private readonly standing = new Map<string, { x: number; z: number; ground: number }>();
   private controls: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
   /** The autopilot's hold and the aircraft it flies: it ends when the pilot is in another. */
   private hold: { id: string; target: AircraftAutopilotTarget } | undefined;
@@ -1155,6 +1166,7 @@ export class EarthAircraft {
     this.visuals.delete(id);
     this.spawned.delete(id);
     this.owned.delete(id);
+    this.standing.delete(id);
     if (this.world.exists(id)) this.world.destroy(id);
   }
 
@@ -1436,6 +1448,51 @@ export class EarthAircraft {
   }
 
   /**
+   * Keep aircraft at rest on the ground they came to rest on, drawn or not. The flight model leaves
+   * an aircraft at rest alone (`installAircraft`), so one placed while only coarse terrain had
+   * streamed, or before the pavement under it, hovered over (or sank into) the finer ground that
+   * replaced it until someone flew it: an owned aircraft parked at an airfield came back off the
+   * ground after a reload. One at rest well above the terrain and pavement (a rooftop helipad, a
+   * deck) is not on that ground and stays where its own contacts put it. Airport stands are seated
+   * by `render` itself.
+   */
+  private followGround(): void {
+    for (const id of this.spawned) {
+      if (id.startsWith('apron:')) continue;
+      const t = this.world.get(id, Transform);
+      const state = this.world.get(id, AircraftState);
+      const input = this.world.get(id, AircraftInput);
+      // At rest as the flight model judges it: anything else it steps, ground and all.
+      const resting =
+        state?.grounded === true &&
+        !state.crashed &&
+        !input?.engine &&
+        state.rpm === 0 &&
+        Object.values(state.engines ?? {}).every((engine) => engine.rpm === 0) &&
+        Math.hypot(...state.velocity) === 0;
+      if (t === undefined || !resting) {
+        this.standing.delete(id);
+        continue;
+      }
+      const ground = this.support(t.pos[0], t.pos[2]);
+      if (ground === undefined) continue;
+      const stand = this.standing.get(id);
+      if (stand === undefined || stand.x !== t.pos[0] || stand.z !== t.pos[2]) {
+        // Come to rest (or set down somewhere else): on this ground, or above it on something else.
+        if (Math.abs(t.pos[1] - ground) <= STANDING_TOLERANCE)
+          this.standing.set(id, { x: t.pos[0], z: t.pos[2], ground });
+        else this.standing.delete(id);
+        continue;
+      }
+      if (Math.abs(ground - stand.ground) <= 0.001) continue;
+      // Moved with its ground, so it stands as it stood (on its struts, on a slope).
+      const pos: [number, number, number] = [t.pos[0], t.pos[1] + ground - stand.ground, t.pos[2]];
+      this.world.set(id, Transform, { ...t, pos });
+      stand.ground = ground;
+    }
+  }
+
+  /**
    * Move models to their simulated poses and animate controls, gear and propellers. `camera`
    * (in the same frame) keeps distant cockpits out of the frame, judged at its lens `zoom` (see
    * `AircraftVisual.updateView`). `shadowTexel`
@@ -1443,6 +1500,7 @@ export class EarthAircraft {
    * leave it `undefined` while the aircraft casts from a map of its own ({@link shadowSubject}).
    */
   render(camera?: readonly [number, number, number], shadowTexel?: number, zoom = 1): void {
+    if (!this.presenting) this.followGround();
     for (const [id, visual] of this.visuals) {
       let t = this.world.get(id, Transform);
       const state = this.world.get(id, AircraftState);

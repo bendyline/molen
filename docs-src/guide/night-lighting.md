@@ -241,10 +241,18 @@ lamps, by day too; a red lens high on the middle of the back (the centre high-mo
 lights only on the brake. The driven car takes both signals from its state: its headlight switch,
 and its brakes as the step applies them (`vehicleBrakeApplied`: the brake key, a pressed pedal, or
 the gas held against the way it rolls, as S at speed); braking at night it also throws red on the
-road behind it. Traffic drawn in full takes its headlights at dusk and its brake lamps from its
-speed, as it slows by more than 0.8 m/s² or waits at a light, held 0.6 s so they do not flicker
-(`trafficBraking`). Every one of the 129 road vehicle types has both, found on its model with no
-position authored per vehicle; buses and trams keep the drawn lenses below.
+road behind it. Its white reversing lenses (`reverse-optics`, `box-lens-reverse`) carry a white
+glow with the `reverse` signal, lit while someone at the wheel has reverse selected
+(`vehicleReversing`: a gearbox's reverse gear, taken at rest and held until the car is driven
+forward, so they stay lit as it stands on the brake; without a gearbox, the reverse key once it is
+not rolling forward); a car left in reverse shows none, and backing up at night the driven car
+also throws white on the road behind it. Traffic drawn in full takes its headlights at dusk and
+its brake lamps from its speed, as it slows by more than 0.8 m/s² or waits at a light, held 0.6 s
+so they do not flicker (`trafficBraking`). Every one of the 129 road vehicle types has both, found
+on its model with no position authored per vehicle; buses and trams keep the drawn lenses below.
+Reversing lamps are on the road vehicles whose tails draw one, the box trucks and the auto
+rickshaw; a model built before they had their own material draws them as white optics and shows
+none.
 
 Farther traffic, drawn as stand-in bodies, gets small white headlights and red tail lights,
 including when stopped at a signal: across and up where its type's model has its lamps once one

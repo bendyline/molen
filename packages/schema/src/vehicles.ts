@@ -115,6 +115,19 @@ export interface CycleSpec extends HandlebarSpec {
     /** Meters travelled per push. */
     stride: number;
   };
+  /**
+   * The rider can walk the machine backward on their feet, as a rider backs a bicycle, scooter
+   * or motorcycle out of a space. Reverse is the back-pedal brake until the cycle has stopped;
+   * held on, the brake lets go and the rider's feet come off the pedals or footrests to the
+   * ground beside it (both feet seated, the rear foot standing or sideways) and push it backward
+   * at up to `speed`. The feet stay down until it stops. Absent, reverse only brakes.
+   */
+  paddle?: {
+    /** Fastest the rider walks it backward, m/s: about 1 for a bicycle, less for a heavy motorcycle. */
+    speed: number;
+    /** How hard the feet push, newtons; default 300 (so a heavier machine is slower to get going). */
+    force?: number;
+  };
 }
 
 /**

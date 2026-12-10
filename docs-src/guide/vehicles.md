@@ -401,7 +401,11 @@ from `vehicle.spec` as before, and `yawInertia` defaults from the body size.
 Collision probes run at 120 Hz or finer through the host's `canOccupy` adapter. When it refuses a
 move, the solver finds which way is open by probing around the car, and answers with an impulse at
 the corner that struck: a bounce that grows with impact speed (none below walking pace, so a car
-can rest against a wall), scraping friction along the obstacle, and a spin. `installVehicles` emits
+can rest against a wall), scraping friction along the obstacle, and a spin. A car whose moves are
+refused for longer than a hit takes to bounce or scrape it away (`HELD_STILL`, a tenth of a second)
+is pressed against what refuses them, at an angle or into a corner, and keeps no speed, so its
+speedometer reads zero however hard it is driven at the wall; `vehicleState.held` counts that time,
+and back down as the car moves freely. `installVehicles` emits
 `vehicle-impact` (5 m/s or more) and `vehicle-bump` (1.5 m/s or more) with the car's `entity` and
 the closing `speed`; the Earth soundscape plays a metal impact for each. World explorer uses an
 oriented chassis against other cars and nearby triangles for walls, fixtures and buildings; the
@@ -752,6 +756,19 @@ lean, so more edge is a tighter turn, down to what the snow will hold at that sp
 runs straight. `cycle.pedals.ratio` specifies wheel revolutions
 per crank revolution; snapshot-safe `vehicleState.pedalAngle` advances under forward power and
 holds while coasting or braking. Wheel spin continues while coasting.
+
+A cycle has no reverse gear: reverse (negative throttle) is its back-pedal brake. With
+`cycle.paddle`, the rider can also walk it backward on their feet, as a rider backs a bicycle,
+scooter or motorcycle out of a space. Reverse brakes until the cycle has stopped; held on, the
+brake lets go, the feet come off the pedals or footrests to the ground beside it and push it
+backward at up to `paddle.speed` m/s (about 1 for a bicycle, 0.6 for a heavy cruiser), with
+`paddle.force` newtons (default 300, so a heavier machine takes longer to get going). An engine
+idles in first meanwhile. Let go, the planted feet stop it. `vehicleState.paddle` eases from 0
+(feet up) to 1 (feet down) and `vehicleState.paddleAngle` is the phase of the walk; brake lamps
+go out while the feet push. The rider pose walks a seated rider's two feet half a step apart
+beside the machine, coming down off a tall saddle as far as the legs need (`riding.afoot`), and a
+standing or sideways rider's rear foot, the front one keeping the deck. The stock bicycles,
+mopeds, scooters and motorcycles have it; boards, skis and the snowboard do not.
 
 The driver seat is a pelvis anchor. `cycle.riderLean`, `handlebarPivot`, `grips`, `footrests` and
 optional `pedals` describe metric contact points in model space. The figures capability and

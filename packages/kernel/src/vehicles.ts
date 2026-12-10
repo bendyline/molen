@@ -132,6 +132,13 @@ export interface VehicleStateData extends VehicleDamageState {
   pedalAngle?: number;
   /** Push-powered cycles: 0 riding sideways to 1 turned forward to push off. */
   kick?: number;
+  /**
+   * Cycles with `cycle.paddle`: 0 with the feet on the pedals or footrests to 1 with them down on
+   * the ground, walking the machine backward (see `CycleSpec.paddle`).
+   */
+  paddle?: number;
+  /** Cycles with `cycle.paddle`: the phase of the feet's backward walk, radians. */
+  paddleAngle?: number;
   /** Sideways speed in m/s, positive to the left: the slide. */
   lateralSpeed?: number;
   /** Yaw rate in rad/s, positive turning left. */
@@ -206,6 +213,12 @@ export interface VehicleStateData extends VehicleDamageState {
   snowDepth?: number;
   /** Deep snow is holding the vehicle against its own drive. */
   stuck?: boolean;
+  /**
+   * How long it has been held by what it is pressed against (a wall, another car): seconds of
+   * refused moves, counting back down as it moves freely, at most twice {@link HELD_STILL}. From
+   * `HELD_STILL` on it has no speed. Present only while above zero.
+   */
+  held?: number;
   /** Track-guided vehicles: the rails under it and the route chosen at the next switch. */
   track?: VehicleTrackState;
 }
@@ -255,17 +268,36 @@ export function boostedVehicles(world: World): Set<string> {
 /**
  * How hard a vehicle's brakes are on (0-1) by the rule its step applies: the brake, as hard as
  * its pedal is pressed; throttle held against the way it rolls (a driver holding the reverse key
- * at speed); or a cycle's back-pedal. `speed` is its signed speed along its heading
+ * at speed); or a cycle's back-pedal, which is off while the rider's feet walk it backward
+ * (`paddle`, `VehicleStateData.paddle`). `speed` is its signed speed along its heading
  * (`VehicleStateData.speed`). For what a renderer shows of it: brake lamps, a pedal pressed.
  */
 export function vehicleBrakeApplied(
   input: Pick<VehicleInputData, 'throttle' | 'brake' | 'brakePedal'>,
   speed: number,
   cycle = false,
+  paddle = 0,
 ): number {
   if (input.brake) return m.clamp(input.brakePedal ?? 1, 0, 1);
   const throttle = m.clamp(input.throttle, -1, 1);
-  return throttle * speed < -0.1 || (cycle && throttle < 0) ? 1 : 0;
+  return throttle * speed < -0.1 || (cycle && throttle < 0 && !(paddle > 0)) ? 1 : 0;
+}
+
+/**
+ * Whether a vehicle's reversing lamps are lit, for what a renderer shows of it: with a gearbox,
+ * while reverse is selected (`VehicleStateData.gear` -1: taken at rest, held until it is driven
+ * forward, so the lamps stay lit as it stands on the brake in reverse); without one, while the
+ * driver holds reverse and it is not still rolling forward (that is braking). Never on a cycle,
+ * which has no reverse gear. `input` undefined (nobody driving) leaves them off.
+ */
+export function vehicleReversing(
+  input: Pick<VehicleInputData, 'throttle'> | undefined,
+  state: Pick<VehicleStateData, 'speed' | 'gear'>,
+  cycle = false,
+): boolean {
+  if (cycle || input === undefined) return false;
+  if (state.gear !== undefined) return state.gear < 0;
+  return input.throttle < 0 && state.speed < 0.1;
 }
 
 export function initialVehicleState(yaw = 0): VehicleStateData {
@@ -594,6 +626,12 @@ function contactNormal(
  */
 const TIP_ANGLE = 0.08;
 /**
+ * Seconds a road vehicle may be held where it was, its moves refused, before it is taken to be
+ * pressed against what refuses it and keeps no speed (`VehicleStateData.held`): longer than a hit
+ * takes to bounce or scrape it away.
+ */
+export const HELD_STILL = 0.1;
+/**
  * How closely a wheel on its tire follows the road, rad/s: about 12 Hz, where a wheel hops on
  * its tire. A tire is a spring too, and rolls onto an edge over its own contact patch: the hub
  * meets a square step over a few hundredths of a second, not in an instant, and does not follow
@@ -618,6 +656,14 @@ function bodyOrigin(body: CarBody, spec: VehicleSpec): [number, number, number] 
   return [body.center[0] - offset[0], body.center[1] - offset[1], body.center[2] - offset[2]];
 }
 
+/** Newtons a rider's feet push a cycle backward with by default (`CycleSpec.paddle.force`). */
+export const PADDLE_FORCE = 300;
+/**
+ * Meters a rider walking a cycle backward goes per step of both feet: each foot is planted for
+ * 60% of it, over the 0.35 m the rider pose (molen-figures' riding.ts) pushes it along.
+ */
+const PADDLE_STRIDE = 0.6;
+
 /**
  * One car, substepped at 120 Hz or finer: a dynamic bicycle model. Each axle's tires turn slip
  * into side force up to the road's grip and then let go, sharing that grip with drive and brakes
@@ -631,7 +677,8 @@ function bodyOrigin(body: CarBody, spec: VehicleSpec): [number, number, number] 
  * A cycle is ridden: the rider leans it by steering (out of the turn first, then into it) and
  * holds it up by steering under the lean, and the lean is a real balance between gravity and
  * the tires' side force. Leaned tires push sideways by themselves (camber thrust). Runners
- * with a sidecut carve the turn their edge angle gives.
+ * with a sidecut carve the turn their edge angle gives. Reverse is the back-pedal brake; with
+ * `cycle.paddle`, held once stopped, the rider walks it backward on their feet.
  *
  * A car whose spec has `wheels` stands on four of them instead of two axles: see
  * vehicle-wheels.ts. Everything around the tires (steering, powertrain, air, terrain, snow,
@@ -730,6 +777,7 @@ export function stepVehicle(
   // on a steeper one. Tires roll, so their resistance fades toward a stand.
   const stiction = runners ? 0.05 : 0.5;
   let stuck = false;
+  let heldFor = state.held ?? 0;
   // A cycle balances on its tire line, so only the slope along it counts. Runners lie on the
   // snow: skis and a board also take the slope across them, measured over their own width.
   const tireLine = spec.cycle !== undefined && runners === undefined;
@@ -1070,7 +1118,16 @@ export function stepVehicle(
       );
     const delta = next.steer;
     const opposing = throttle * u < -0.1;
-    const braking = input.brake || opposing || (spec.cycle !== undefined && throttle < 0);
+    // A cycle's reverse is its back-pedal brake. With `cycle.paddle` its rider also walks it
+    // backward: held in reverse once it has stopped, the brake lets go and the feet come down
+    // (`next.paddle` eases to 1) and push off the ground, harder as they settle. With the feet
+    // down and the reverse let go, the rider stops it rolling back.
+    const paddleSpec = spec.cycle?.paddle;
+    const feet = paddleSpec === undefined ? 0 : (next.paddle ?? 0);
+    const paddling = paddleSpec !== undefined && throttle < 0 && !input.brake && u <= 0.05;
+    const planted = feet > 0 && throttle === 0 && u < -0.02;
+    const braking =
+      input.brake || opposing || planted || (spec.cycle !== undefined && throttle < 0 && !paddling);
     // The moving air around the body: drag, lift and crosswind are relative to it.
     const sx = m.sin(next.yaw);
     const cz = m.cos(next.yaw);
@@ -1090,8 +1147,19 @@ export function stepVehicle(
     let drive = 0;
     let drivelineInertia = 0;
     if (engine && powertrain) {
+      // A cycle has no reverse gear: held in reverse it brakes, or its rider's feet walk it.
       const direction =
-        throttle > 0 ? (u < -0.1 ? -1 : 1) : throttle < 0 ? (u > 0.1 ? 1 : -1) : engine.gear;
+        spec.cycle !== undefined && throttle !== 0
+          ? 1
+          : throttle > 0
+            ? u < -0.1
+              ? -1
+              : 1
+            : throttle < 0
+              ? u > 0.1
+                ? 1
+                : -1
+              : engine.gear;
       const governed =
         (direction > 0 && u >= spec.maxSpeed) || (direction < 0 && u <= -spec.reverseSpeed);
       const result = stepPowertrain(
@@ -1101,7 +1169,7 @@ export function stepVehicle(
         // On four wheels the engine is geared to the driven wheels, which may be spinning, and
         // its inertia is theirs to spin up.
         wheels ? drivenSpeed : u,
-        braking || governed ? 0 : m.abs(throttle),
+        braking || governed || paddling ? 0 : m.abs(throttle),
         direction,
         h,
         wheels ? 0 : mass,
@@ -1119,6 +1187,7 @@ export function stepVehicle(
         (powertrain.efficiency ?? 0.9);
     } else if (
       !braking &&
+      !paddling &&
       !(throttle > 0 && u >= (runners?.pushSpeed ?? spec.maxSpeed)) &&
       !(throttle < 0 && u <= -spec.reverseSpeed)
     )
@@ -1690,6 +1759,15 @@ export function stepVehicle(
     // wheels. The air's drag acts about as high as the mass sits and tips nothing.
     if (next.grounded && edgeDrag > 0) fx -= mass * edgeDrag * m.clamp(u / stiction, -1, 1);
     const tireForward = fx / mass;
+    // A rider walking a cycle backward pushes off the ground with their feet, not its tires,
+    // easing off toward the pace they can walk it at. Off the ground (a wheel up a curb for a
+    // moment) the feet push nothing, but the brake stays off.
+    if (paddling && paddleSpec !== undefined && next.grounded)
+      fx -=
+        (paddleSpec.force ?? PADDLE_FORCE) *
+        feet *
+        m.min(1, -throttle) *
+        m.clamp((paddleSpec.speed + u) / 0.25, 0, 1);
     fx -= mass * spec.aerodynamicResistance * air * airForward;
     fy -= sideForce;
     if (car) moment -= sideForce * 0.1 * wheelbase;
@@ -1745,7 +1823,14 @@ export function stepVehicle(
       r = 0;
       stuck = !braking && throttle !== 0;
     }
-    u = m.clamp(u, -spec.reverseSpeed, spec.maxSpeed);
+    // A cycle with no reverse runs backward only on its rider's feet.
+    u = m.clamp(
+      u,
+      -(feet > 0 && paddleSpec !== undefined
+        ? m.max(spec.reverseSpeed, paddleSpec.speed)
+        : spec.reverseSpeed),
+      spec.maxSpeed,
+    );
     // The sprung body leans against the acceleration it feels: it dives under braking, squats
     // under power and rolls out of a turn, then settles on its springs.
     // Rough ground works the springs: undulations five to fifteen meters long, which a car
@@ -2058,6 +2143,17 @@ export function stepVehicle(
           angularVelocity: [0, beforeR, 0],
           centerOfMass: spec.centerOfMass,
         });
+      // Held where it was. A hit is answered by the next step, which bounces or scrapes it
+      // away; refused for longer, it is pressed against what holds it (at an angle, into a
+      // corner, its spin blocked) and makes none of the speed it keeps, as at a step too high
+      // to climb. Kept, a car that had not moved for seconds read 20 m/s, its drive pushing
+      // that back up every step, and shot off at it the moment it was steered free.
+      heldFor = m.min(heldFor + h, 2 * HELD_STILL);
+      if (heldFor >= HELD_STILL) {
+        u = 0;
+        v = 0;
+        r = 0;
+      }
       continue;
     }
     const pitchPlane = approach(next.pitch, pitch, h * spec.terrainAlignRate);
@@ -2166,7 +2262,20 @@ export function stepVehicle(
       }
       next.kick = approach(next.kick ?? 0, pushing || next.pedalAngle !== 0 ? 1 : 0, h * 4);
     }
+    if (paddleSpec !== undefined) {
+      // The feet come down to walk it backward and stay down until it has stopped; the walk
+      // steps on with the ground going by, no slower than a step from rest takes.
+      next.paddle = approach(feet, paddling || (feet > 0 && u < -0.02) ? 1 : 0, h * 5);
+      if (paddling)
+        next.paddleAngle =
+          ((next.paddleAngle ?? 0) + m.max(-u / PADDLE_STRIDE, 0.6) * m.TAU * h) % m.TAU;
+      else if (next.paddle === 0) next.paddleAngle = 0;
+    }
     pos = candidate;
+    // Free to move, it counts down as it counted up: a pinned car the wall lets creep a
+    // fraction of a millimetre stays held, where starting over let its drive build half a meter
+    // a second again before each stop. One that drives away is clear of it in a fifth of a second.
+    heldFor = m.max(0, heldFor - h);
     if (wheels) {
       // In the air, or over onto one pair of wheels: no longer a car in the plane of its road.
       // A car the road has just thrown up by one axle (a strut closed solid at the foot of a
@@ -2272,6 +2381,9 @@ export function stepVehicle(
   else delete next.snowDepth;
   if (stuck) next.stuck = true;
   else delete next.stuck;
+  // Only a vehicle on the road's plane is held: a free body answers a refusal itself.
+  if (heldFor > 0 && !body) next.held = heldFor;
+  else delete next.held;
   return { transform: pose, state: next, impact: impact * travel, impacts };
 }
 /**

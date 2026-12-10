@@ -584,6 +584,12 @@ export interface EarthInteractionSettings {
   /** Offer ambient pedestrians too (`kind: 'pedestrian'`; default false). */
   pedestrians?: boolean;
   /**
+   * Offer only ambient pedestrians whose figure preset is one of these, e.g.
+   * `['human.adult', 'human.elder']` where only grown-ups should be spoken to (default, or
+   * `null`: every pedestrian). Actors are offered whatever their body.
+   */
+  pedestrianPresets?: readonly string[] | null;
+  /**
    * Something the host offers on the interact key while walking with nothing else in reach
    * (`kind: 'host'`, e.g. `{ id: 'departures', title: 'Departures' }` at an airport terminal):
    * the lowest priority, behind doors, lifts, portals, vehicles, actors and pedestrians. The
@@ -4560,7 +4566,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const actor = actorDirector.nearestActor(eye, reach, lineOfSight);
       if (actor !== undefined) candidates.push({ kind: 'actor', ...actor });
       if (interaction.pedestrians === true) {
-        const pedestrian = actorDirector.nearestPedestrian(eye, reach, lineOfSight);
+        const pedestrian = actorDirector.nearestPedestrian(
+          eye,
+          reach,
+          lineOfSight,
+          interaction.pedestrianPresets ?? undefined,
+        );
         if (pedestrian !== undefined) candidates.push({ kind: 'pedestrian', ...pedestrian });
       }
       let best: EarthInteractable = { kind: 'none' };
@@ -7894,6 +7905,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...interaction,
           ...(settings.reach !== undefined ? { reach: settings.reach } : {}),
           ...(settings.pedestrians !== undefined ? { pedestrians: settings.pedestrians } : {}),
+          ...(settings.pedestrianPresets !== undefined
+            ? {
+                pedestrianPresets:
+                  settings.pedestrianPresets === null ? null : [...settings.pedestrianPresets],
+              }
+            : {}),
           ...(settings.offer !== undefined
             ? { offer: settings.offer === null ? null : { ...settings.offer } }
             : {}),

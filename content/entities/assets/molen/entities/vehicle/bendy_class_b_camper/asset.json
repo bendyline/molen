@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:0fae59c87c5059a0dfbd5ec9c7310decbcfd8a713fc4a6a2a18ff8bed8baad24",
-  "sourceHash": "sha256:5e1be74a4f878f6e15f97cbc546a30bd458b1ac6365b4cebd1883f99b6c52163",
+  "hash": "sha256:4e43412929518f398a39f939bbd7c64d9ac8b9c767902594743c688474cd5296",
+  "sourceHash": "sha256:7b1ce4a875528573a421c859cf5bf936752d9b3b56de7f0a88aa2a75fe25461a",
   "bounds": {
     "aabb": {
       "min": [
@@ -35,10 +35,10 @@
     "vertices": 40784,
     "meshes": 90,
     "primitives": 90,
-    "materials": 27,
+    "materials": 28,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 873596
+    "sizeBytes": 873792
   },
   "nodes": [
     {
@@ -130,7 +130,7 @@
       "triangles": 224
     },
     {
-      "name": "rear-fascia-led-optics",
+      "name": "rear-fascia-reverse-optics",
       "triangles": 4
     },
     {
@@ -551,6 +551,14 @@
     },
     {
       "name": "amber-optics",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "reverse-optics",
       "slots": [
         "baseColor"
       ],
@@ -1303,32 +1311,32 @@
         ]
       },
       {
-        "node": "rear-fascia-led-optics",
+        "node": "rear-fascia-reverse-optics",
         "points": [
-          -0.9385,
-          1.0189,
-          -3.1549,
-          -0.9385,
-          1.0189,
-          -3.1279,
-          -0.9385,
-          1.0371,
-          -3.1549,
-          -0.9385,
-          1.0371,
-          -3.1279,
-          0.9385,
-          1.0189,
-          -3.1549,
-          0.9385,
-          1.0189,
-          -3.1279,
-          0.9385,
-          1.0371,
-          -3.1549,
-          0.9385,
-          1.0371,
-          -3.1279
+          -0.9539,
+          1.013,
+          -3.158,
+          -0.9539,
+          1.013,
+          -3.1135,
+          -0.9539,
+          1.043,
+          -3.158,
+          -0.9539,
+          1.043,
+          -3.1135,
+          0.9539,
+          1.013,
+          -3.158,
+          0.9539,
+          1.013,
+          -3.1135,
+          0.9539,
+          1.043,
+          -3.158,
+          0.9539,
+          1.043,
+          -3.1135
         ]
       },
       {

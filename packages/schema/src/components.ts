@@ -2016,6 +2016,21 @@ const vehicleSpecSchema = z
             .describe(
               'Push-powered (a skateboard): under power the rider turns forward and pushes off the ground with the rear foot.',
             ),
+          paddle: z
+            .strictObject({
+              speed: num
+                .positive()
+                .max(3)
+                .describe('Fastest the rider walks it backward, meters per second (about 1).'),
+              force: num
+                .positive()
+                .optional()
+                .describe('How hard the feet push, newtons. Default 300.'),
+            })
+            .optional()
+            .describe(
+              "Walked backward on the rider's feet: reverse brakes until the cycle stops, then the feet come down beside it and push it backward. Absent, reverse only brakes.",
+            ),
           pedals: z
             .strictObject({
               center: vec3.describe('Crank centre in model-local meters.'),
@@ -2367,6 +2382,16 @@ registerComponent(
       .describe(
         'Push-powered cycles: 0 riding sideways to 1 turned forward to push off; eases between them.',
       ),
+    paddle: num
+      .min(0)
+      .max(1)
+      .optional()
+      .describe(
+        "Cycles with cycle.paddle: 0 with the rider's feet on the pedals or footrests to 1 with them on the ground walking it backward; eases between them.",
+      ),
+    paddleAngle: num
+      .optional()
+      .describe("Cycles with cycle.paddle: the phase of the rider's backward walk, radians."),
     lateralSpeed: num
       .optional()
       .describe('Sideways speed in meters per second, positive to the left: the slide.'),
@@ -2482,6 +2507,12 @@ registerComponent(
       .optional()
       .describe(
         'Deep snow is holding the vehicle against its own drive: it cannot pull away from a stand.',
+      ),
+    held: num
+      .nonnegative()
+      .optional()
+      .describe(
+        'How long the vehicle has been held by what it is pressed against (a wall, another car): seconds of refused moves, counting back down as it moves freely, at most 0.2. From a tenth of a second on it has no speed. Present only while above zero.',
       ),
     track: z
       .strictObject({

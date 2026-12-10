@@ -61,6 +61,7 @@ import {
   type VehicleSurface,
   vehicleBrakeApplied,
   vehicleLocalPoint,
+  vehicleReversing,
   vehicleRotation,
   vehicleSurface,
 } from '@bendyline/molen-kernel/vehicles';
@@ -2500,6 +2501,16 @@ export class EarthVehicles {
 
   render(): void {
     const seated = this.view === 'cockpit' ? this.mountedId : undefined;
+    // Vehicles someone sits at the wheel of: only these show their reversing lamps (a car left
+    // in reverse keeps its gear, but its lamps go out when the driver gets out).
+    const driven = new Set<string>();
+    for (const [, mounted] of this.world.query(Mounted))
+      if (
+        this.world
+          .get(mounted.vehicle, Mountable)
+          ?.seats.some((seat) => seat.id === mounted.seat && seat.role === 'driver')
+      )
+        driven.add(mounted.vehicle);
     for (const [id, visual] of this.active) {
       const t = this.world.get(id, Transform),
         state = this.state(id);
@@ -2516,8 +2527,17 @@ export class EarthVehicles {
               driving,
               state.speed,
               this.world.get(id, Vehicle)?.spec.cycle !== undefined,
+              typeof state.paddle === 'number' ? state.paddle : 0,
             )
           : 0;
+      const reversing =
+        driving !== undefined &&
+        !this.world.has(id, Boat) &&
+        vehicleReversing(
+          driven.has(id) ? driving : undefined,
+          state as VehicleStateData,
+          this.world.get(id, Vehicle)?.spec.cycle !== undefined,
+        );
       visual.update(
         state.steer,
         typeof state.wheelAngle === 'number' ? state.wheelAngle : 0,
@@ -2528,6 +2548,7 @@ export class EarthVehicles {
           roll: state.roll,
           throttle: input?.throttle,
           brake: braking,
+          reverse: reversing ? 1 : 0,
           bodyRoll: typeof state.bodyRoll === 'number' ? state.bodyRoll : 0,
           bodyPitch: typeof state.bodyPitch === 'number' ? state.bodyPitch : 0,
           bodyHeave: typeof state.bodyHeave === 'number' ? state.bodyHeave : 0,
