@@ -995,8 +995,11 @@ pilot. `view.vehicleStatus().lights` reports each group on or off.
 The shipped types' lamps live in content/entities/lights/aircraft-lights.json, placed from each
 model by `packages/entities/scripts/update-aircraft-lights.mjs`: on the model's own lens parts
 where it has them, otherwise on its skin by family (transports, light aircraft, helicopters,
-fighters, heritage types), with a few types checked by hand. `generate-models.mjs` merges them
-into the catalog; no model or source bundle changes.
+fighters, heritage types). Most types' landing, taxi, turnoff and logo lights are checked by hand
+against where the real aircraft carries them (a wing root, a gear leg or door, the cowling, a gear
+fairing, under the nose), each set by a ray onto the model's own surface there; a lamp on the
+undercarriage is lit only with the gear down. `generate-models.mjs` merges them into the catalog;
+no model or source bundle changes.
 
 ## Engine sound
 

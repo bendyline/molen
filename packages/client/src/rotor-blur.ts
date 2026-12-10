@@ -102,6 +102,8 @@ export function createRotorBlur(
         transparent: true,
         opacity: 0,
         side: THREE.DoubleSide,
+        // A flat ring: one pass, as the propeller discs (aircraft-propellers.ts).
+        forceSinglePass: true,
         depthWrite: false,
       }),
     );

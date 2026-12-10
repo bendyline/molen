@@ -602,6 +602,8 @@ const DEFAULT_WET_SAND_MATERIAL = new THREE.MeshStandardMaterial({
   // Wet sand has a sheen dry sand lacks.
   roughness: 0.4,
   side: THREE.DoubleSide,
+  // A draped strip: one pass (three's two-pass draw re-checks the program twice a draw).
+  forceSinglePass: true,
 });
 const DEFAULT_FOREST_CLASSES = ['forest', 'wood', 'trees'];
 const DEFAULT_LANDCOVER_COLORS: Readonly<Record<string, string>> = {

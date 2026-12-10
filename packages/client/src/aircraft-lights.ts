@@ -245,6 +245,8 @@ export function createAircraftLights(
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
+    // Added light needs no back-to-front pass (three's would re-check the program twice a draw).
+    forceSinglePass: true,
     fog: false,
     // Light only adds: nothing behind a lamp is darkened.
     blending: THREE.CustomBlending,

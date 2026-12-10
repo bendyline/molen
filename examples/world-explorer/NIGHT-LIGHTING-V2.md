@@ -191,6 +191,14 @@ glows-on/off difference is exactly the grid), on WebGL and WebGPU alike.
   from the type's model (`lampsOf`) at the body's ends, lens-sized (0.24 by 0.09 m, were up to
   0.48 by 0.16). A survey of the 131 road GLBs: all 129 car, truck, RV and small-vehicle types have
   both pairs; the bus and light rail have none and keep drawn lenses.
+- Brake lamps fixed for the driven car at the owner's word ("I didn't really see them work"):
+  the visual read only the brake key, and S at speed brakes by holding the gas against the roll.
+  Kernel `vehicleBrakeApplied` gives the step's own rule (brake key or pedal, reverse held while
+  rolling forward, a cycle's back-pedal) and the Earth renderer and night lighting use it. Brake
+  glow 2.2 (was 1.4) in `#ff4028` over a dim tail red, the centre high stop lamp lit only on the
+  brake (split from the merged lens triangle by triangle), and a red beam on the road behind the
+  driven car while braking at night. Captured from the chase view: the Camry's lamps from red to
+  bright red-orange with Space held, the road behind it redder.
 - Open: car lenses past 150 m as glows, lamp pools that hand over to the lamp field, and lit-sign
   `emitters` (a far point for a sign whose plate is under 1.5 px). Two parked-car
   pins in `terrain/test/surfaces.test.ts` fail in this working tree; they hash placements driven by

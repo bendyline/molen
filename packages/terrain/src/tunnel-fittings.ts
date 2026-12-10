@@ -91,6 +91,8 @@ const GLOW = new THREE.MeshBasicMaterial({
   blending: THREE.AdditiveBlending,
   depthWrite: false,
   side: THREE.DoubleSide,
+  // Added light needs no back-to-front pass (three's would re-check the program twice a draw).
+  forceSinglePass: true,
   opacity: GLOW_DAY,
 });
 // Added light: the renderer's haze dims it rather than adding its fog color (molen-client haze).

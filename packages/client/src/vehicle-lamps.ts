@@ -42,7 +42,7 @@ export const BRAKE_LAMP_GLOW = 2.2;
  * (a deep red alone clipped at the tail lamps' brightness, and braking looked no brighter).
  */
 const TAIL_COLOR = new THREE.Color('#ff0800');
-const BRAKE_COLOR = new THREE.Color('#ff5030');
+const BRAKE_COLOR = new THREE.Color('#ff4028');
 
 /** A model's lamps, and how to light its tail and brake lamps. */
 export interface VehicleLampVisual {

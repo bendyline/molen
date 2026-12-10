@@ -237,8 +237,11 @@ headlamp lenses stand under a `headlights-lit` node that the `headlights` signal
 lenses (`rear-optics`, `tail-lamps`, `coach-lens-red`, `box-lens-red`) at the rear quarter of the
 body carry a red glow (`createVehicleLampVisual`, `VehicleVisual.lamps`): dim with the headlights
 as tail lamps, and brighter, toward a lamp's near-white core, with the `brake` signal as brake
-lamps, by day too. The driven car takes both signals from its state (its headlight switch and
-brake pedal); traffic drawn in full takes its headlights at dusk and its brake lamps from its
+lamps, by day too; a red lens high on the middle of the back (the centre high-mounted stop lamp)
+lights only on the brake. The driven car takes both signals from its state: its headlight switch,
+and its brakes as the step applies them (`vehicleBrakeApplied`: the brake key, a pressed pedal, or
+the gas held against the way it rolls, as S at speed); braking at night it also throws red on the
+road behind it. Traffic drawn in full takes its headlights at dusk and its brake lamps from its
 speed, as it slows by more than 0.8 m/s² or waits at a light, held 0.6 s so they do not flicker
 (`trafficBraking`). Every one of the 129 road vehicle types has both, found on its model with no
 position authored per vehicle; buses and trams keep the drawn lenses below.

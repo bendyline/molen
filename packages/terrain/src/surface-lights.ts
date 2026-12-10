@@ -98,6 +98,9 @@ export function appendTerrainStreetLights(
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
+    // One pass: added light is the same in any order, and three's two-pass draw of a transparent
+    // double-sided material marks it for a program check twice a draw, every frame.
+    forceSinglePass: true,
     opacity: 0,
   });
   // Added light: the renderer's haze dims it rather than adding its fog color (molen-client haze).
@@ -172,6 +175,9 @@ export function appendTerrainSignGlow(group: THREE.Object3D): void {
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -2,
       side: THREE.DoubleSide,
+      // A flat overlay draws each triangle once either way; three's two-pass draw of a
+      // transparent double-sided material would mark it for a program check twice a frame.
+      forceSinglePass: true,
     });
     material.visible = false;
     const glow = new THREE.Mesh(faces.geometry, material);

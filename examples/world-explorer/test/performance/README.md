@@ -499,6 +499,50 @@ buildings 21 s) while frames held 45-65 a second, and the first view never finis
 on mains power, look at what else the machine is doing first, and do not compare runs across
 either. `run-flight-streaming.mjs` now asks the browser not to treat its page as a background one.
 
+### Driving the Las Vegas Strip at night, 2026-12-09
+
+Driving north on Las Vegas Boulevard at 21:00 stuttered every few seconds. A car was driven up
+the boulevard's northbound lanes at 18 m/s from Mandalay Bay (headless Edge, WebGL, 1440 x 900,
+Auto, which chose Balanced), every frame interval recorded, with a main-thread profile and the
+time of each landmark clipped into a tile.
+
+- The stutter was the landmarks, placed again. Every Strip resort is a bounded placement, so it
+  is clipped to each tile it spans, on the main thread. A driver's buildings are chosen again
+  every few seconds of travel (`refocus`), and a tile whose buildings were rebuilt placed its
+  landmarks again too: fetched, clipped and cut into the ground anew. The tile holding Luxor,
+  Excalibur, Mandalay Bay, MGM Grand and New York-New York was rebuilt every 1.2-6 s; Luxor's
+  close-up alone clipped in 170-220 ms, so frames of 230-280 ms came every one to six seconds.
+  Over a minute's drive, 2.6-6.3 s of the main thread went to clipping.
+- A tile now keeps its landmarks through rebuilds of its buildings once all of them have
+  placed (`ResidentBuildings.landmarks`), since they depend on neither the quality preset nor
+  where the viewer is. And `clipStructureGeometry` no longer builds arrays for every corner of
+  every triangle: a triangle inside the tile is copied, one beyond a side skipped, only one that
+  crosses a side is cut, with the same arithmetic (bit-identical over the 47 Strip models'
+  close-up and street levels at six placements, and against the old version kept in
+  `structure-geometry.test.ts`). Luxor's close-up: 318 ms to 19 ms a tile; across the Strip's
+  models, 10x.
+- Transparent double-sided materials cost three's program check twice a draw, every frame:
+  `renderObject` draws them in two passes and sets `needsUpdate` for each. The night lamp pools,
+  the lit sign overlays, the tunnel glow and the aircraft lamps are additive or flat, so they
+  now draw in one pass (`forceSinglePass`), which draws the same pixels. Material version bumps
+  fell from about 32 a frame to 2.5 (the rest are the airliners' own fan discs).
+- Night lighting itself was not the cost. After the changes the same drive at noon was slower
+  than at 21:00 (41 against 51-53 frames a second): by night the sun's shadow map stands.
+
+| Drive, 60 s | Frames over 100 ms | Over 150 ms | Longest | Clipping |
+|---|---|---|---|---|
+| Before (two runs) | 11, 26 | 9, 22 | 267, 284 ms | 2.6, 6.3 s |
+| After (two runs) | 0, 1 | 0, 0 | 100, 133 ms | 0.10, 0.14 s |
+
+Still open, measured: allocation runs at about 320 MiB/s while driving (parked airliners at
+Harry Reid evaluate their model signals every frame, about 40 MiB/s; the car's obstacle contacts
+14 MiB/s; vehicle part probes about 16 MiB/s), and a major collection follows every 25-35 s,
+100-540 ms at worst. A material first met by the car's reflection cube still linked once
+mid-frame (214 ms, `storefront:tinted-glass`), past the capture guard. The probe is
+`.artifacts/probe/strip-drive.mjs` (`--profile=1`, `--alloc=1|old`, `--matcount=1`; it spawns
+the car on the named road's lane, keeps right, waits behind traffic, passes a car held for 4 s
+and backs off whatever it hits).
+
 # Landmark performance evaluation
 
 **Decision, 2026-10-03:** keep the high-detail source masters, but develop separately

@@ -755,11 +755,18 @@ export function createWorldgenSemanticRenderers(
     pending?: AbortController;
     /** The landmarks standing on it, for buildingsNear. */
     placed: readonly PlacedStructure[];
+    /**
+     * The group its landmarks were placed in, once every one settled (see placeStructures), and
+     * what placedStructures read from it: a rebuild of its buildings keeps these rather than
+     * placing them again. The group is under `architecture` while it has children.
+     */
+    landmarks?: { group: THREE.Group; placed: PlacedStructures };
     /** Its footprints for buildingsNear, indexed on the first query (building-index.ts). */
     index?: TileBuildingIndex;
     /** Each mapped building's generated records by its base identity (`f:<id>`). */
     uses?: ReadonlyMap<string, RecordedBuilding>;
   }
+  type PlacedStructures = ReturnType<typeof placedStructures>;
   interface PlacedStructure {
     entry: StructurePlacement;
     size: readonly [number, number];
@@ -1669,14 +1676,20 @@ export function createWorldgenSemanticRenderers(
     if (hiddenStructures.has(id)) object.visible = false;
   }
 
+  /**
+   * Place `structures` in `group`, each clipped to the tile when it is bounded. Resolves true when
+   * every one settled (placed, or bounded with nothing of it in this tile); false when one is
+   * missing because its ground or model failed, or the work was cancelled.
+   */
   async function placeStructures(
     group: THREE.Group,
     context: TerrainPyramidTileLayerContext,
     structures: readonly StructurePlacement[],
-  ): Promise<void> {
-    if (structureModels === undefined && structureObjects === undefined) return;
+  ): Promise<boolean> {
+    if (structureModels === undefined && structureObjects === undefined) return true;
+    let complete = true;
     for (const entry of structures) {
-      if (context.signal.aborted || disposed) return;
+      if (context.signal.aborted || disposed) return false;
       let held = false;
       try {
         const elevation = await resolveStructureElevation(
@@ -1685,7 +1698,10 @@ export function createWorldgenSemanticRenderers(
           metersPerUnit,
           options.sampleStructureTerrain,
         );
-        if (elevation === undefined || context.signal.aborted || disposed) continue;
+        if (elevation === undefined || context.signal.aborted || disposed) {
+          complete = false;
+          continue;
+        }
         const [x, z] = wgs84ToWorld(metersPerUnit, entry.anchor[0], entry.anchor[1]);
         const position: [number, number, number] = [x, elevation, z];
         const prepare = (instance: THREE.Object3D): THREE.Object3D => {
@@ -1768,7 +1784,7 @@ export function createWorldgenSemanticRenderers(
           disposeTerrainSemanticObject(object);
           disposeWorldgenObject(object);
           (structureObjects ?? structureModels)?.release(entry.asset);
-          return;
+          return false;
         }
         let hasGeometry = false;
         object.traverse((part) => {
@@ -1827,6 +1843,7 @@ export function createWorldgenSemanticRenderers(
         refs.push(entry.asset);
         held = false;
       } catch (error) {
+        complete = false;
         if (held) (structureObjects ?? structureModels)?.release(entry.asset);
         if (!warnedModels.has(entry.asset)) {
           warnedModels.add(entry.asset);
@@ -1834,6 +1851,7 @@ export function createWorldgenSemanticRenderers(
         }
       }
     }
+    return complete && !context.signal.aborted && !disposed;
   }
 
   function releaseStructureModels(root: THREE.Object3D): void {
@@ -2100,10 +2118,24 @@ export function createWorldgenSemanticRenderers(
           const tile = resident.tile();
           replacement = new THREE.Group();
           replacement.name = `${root.name}:architecture`;
-          const requested = structuresForTile(tile, context);
-          const structures = requested instanceof Promise ? await requested : requested;
-          if (structures.length) await placeStructures(replacement, context, structures);
-          const placed = placedStructures(replacement, context, structures);
+          // A tile's landmarks depend on neither the preset nor where the viewer is: once all of
+          // them placed, a rebuild keeps them, handed to the replacement as it publishes. Placed
+          // again, each was fetched, clipped to the tile and cut into its ground anew on the main
+          // thread (0.2-0.5 s for a tile on the Las Vegas Strip), at every refocus of a driver.
+          const kept = resident.landmarks;
+          let landmarks: ResidentBuildings['landmarks'];
+          let placed: PlacedStructures;
+          if (kept !== undefined) placed = kept.placed;
+          else {
+            const requested = structuresForTile(tile, context);
+            const structures = requested instanceof Promise ? await requested : requested;
+            const placing = new THREE.Group();
+            replacement.add(placing);
+            const complete =
+              structures.length === 0 || (await placeStructures(placing, context, structures));
+            placed = placedStructures(placing, context, structures);
+            if (complete) landmarks = { group: placing, placed };
+          }
           const mappedTile = withoutReplacedFootprints(
             tile,
             context,
@@ -2133,6 +2165,8 @@ export function createWorldgenSemanticRenderers(
               !replacement
             )
               return;
+            // The landmarks shown move across before the buildings they stood among go.
+            if (kept !== undefined && kept.group.children.length > 0) replacement.add(kept.group);
             interiors?.unregister(resident.architecture);
             releaseStructureModels(resident.architecture);
             disposeTerrainSemanticObject(resident.architecture);
@@ -2149,6 +2183,10 @@ export function createWorldgenSemanticRenderers(
             resident.architecture = replacement;
             resident.quality = preset;
             resident.placed = placed;
+            if (kept === undefined) {
+              if (landmarks !== undefined) resident.landmarks = landmarks;
+              else delete resident.landmarks;
+            }
             if (generated.focus !== undefined) resident.focus = generated.focus;
             else delete resident.focus;
             registerInteriors(replacement, generated.output, context);
@@ -2359,7 +2397,7 @@ export function createWorldgenSemanticRenderers(
         }
         const { output, focus: focusedOn } = generated.value;
         const architecture = await assembleBuildings(output, context, group.name);
-        await structureTask;
+        const landmarksComplete = await structureTask;
         if (structureGroup.children.length) architecture.add(structureGroup);
         else structureGroup.removeFromParent();
         group.add(architecture);
@@ -2374,6 +2412,9 @@ export function createWorldgenSemanticRenderers(
         const stale =
           current.length !== nearby.length ||
           current.some((footprint) => !nearby.includes(footprint));
+        // Landmarks that replace nothing were not gathered for the footprint pass above.
+        const standing =
+          placed.length > 0 ? placed : placedStructures(structureGroup, context, structures);
         residents.set(group, {
           tile: keepTerrainSemanticTile(tile),
           generalized: tile.buildingsGeneralized === true,
@@ -2383,9 +2424,8 @@ export function createWorldgenSemanticRenderers(
           // The viewer moved on while this tile generated: choose its buildings again.
           stale: stale || focusFor(context) !== focusedOn,
           ...(focusedOn !== undefined ? { focus: focusedOn } : {}),
-          // Landmarks that replace nothing were not gathered for the footprint pass above.
-          placed:
-            placed.length > 0 ? placed : placedStructures(structureGroup, context, structures),
+          placed: standing,
+          ...(landmarksComplete ? { landmarks: { group: structureGroup, placed: standing } } : {}),
           ...(() => {
             const uses = recordUses(output);
             return uses !== undefined ? { uses } : {};
