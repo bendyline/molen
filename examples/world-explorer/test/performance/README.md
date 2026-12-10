@@ -589,7 +589,39 @@ Collections on the same drive, read from the browser's own trace (`--gctrace=1`,
   for 64-160 tiles); three's uniform copies, one per material and program (25 MiB, half made by
   warm-up compiles); glTF node trees, mostly the parked airliners, each parsed for its own spawn
   (18 MiB); the ambient lane network (14 MiB). A shorter major collection means fewer of these
-  objects: points as typed arrays, smaller grading caches, shared materials. Not done.
+  objects: points as typed arrays, smaller grading caches, shared materials.
+
+Two of those were done next (2026-12-10), with nothing drawn or graded changed:
+
+- Road grading keeps its caches packed, at the same sizes. A cutting's road profiles file their
+  cells in sorted typed arrays (`CellLists`, road-earthworks.ts), not a map of arrays. A solve
+  keeps its profile samples as the grading sent them and its clipped pieces as one array of
+  points, made into objects only when its own tile is blended; it no longer holds its tile's
+  roads, which the pieces' shared points had kept alive too. The roads cache keeps each tile's
+  ways without their lines and the points in one array, answers with the source's own roads
+  while the source still holds the tile, and makes the lines again after (`KeptRoads`,
+  road-grading.ts).
+- The moving map keeps its tiles' roads, water and waterways as packed lines (moving-map.ts).
+
+Each was checked number for number against the code before it. In `packages/terrain/.artifacts`,
+`grading-ab.mjs` grades the 3x3 tiles around eight Las Vegas and Osaka places, collects, then
+grades the ring around them and the first tiles again, both ways (21.7 million numbers, every
+profile and leveled heightfield, 0 differ; the same with monorails hosted), and `profiles-ab.mjs`
+compares the road profiles (750,102 answers). What is live at the end of the 60 s drive
+(`--snapshot=1`, `heap-retainers.mjs`):
+
+| Strip drive, 60 s | Live objects | Held by road grading | Snapshot |
+|---|---|---|---|
+| Before | 21.8 M | 4.04 M | 1,419 MiB |
+| Cuttings packed, moving map | 18.7 M | 3.26 M | 1,253 MiB |
+| Solves and roads packed too | 15.5 M | 0.41 M | 1,082 MiB |
+
+Under the GC trace, two 120 s drives each way, the terrain dist swapped between them (old, new,
+old, new): after each major collection 45-55 MiB less was live (325-370 MiB against 379-424),
+and minor collections took 1.70-1.74 s against 1.96-2.28 s. The major pauses themselves did not
+separate from the noise: 20-36 ms against 24-42 ms. Both sides were well under the 57-81 ms of
+the night before; the machine's clock and the day's other changes differ, so that drop is not
+this work's.
 
 Parked aircraft: each part of a model now recomposes its matrix only when it has moved
 (`composeOnlyWhenMoved`, three/still-matrices.ts), and the groups the aircraft hang from no

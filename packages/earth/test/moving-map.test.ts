@@ -296,6 +296,89 @@ describe('EarthMovingMap.view', () => {
     view.dispose();
   });
 
+  it('traces every line, waterway, ring and hole point for point, in order', () => {
+    vi.stubGlobal('OffscreenCanvas', FakeCanvas);
+    const map = new EarthMovingMap();
+    const tile = empty();
+    const lane: [number, number][] = [
+      [0.1, 0.2],
+      [0.3, 0.25],
+      [0.55, 0.4],
+      [0.8, 0.45],
+    ];
+    tile.transportation = [road({ subclass: 'residential', name: 'Lane', lines: [lane] })];
+    const outer: [number, number][] = [
+      [0.6, 0.6],
+      [0.9, 0.6],
+      [0.9, 0.9],
+      [0.6, 0.9],
+    ];
+    const hole: [number, number][] = [
+      [0.7, 0.7],
+      [0.8, 0.7],
+      [0.75, 0.8],
+    ];
+    const brook: [number, number][] = [
+      [0.05, 0.9],
+      [0.3, 0.7],
+      [0.45, 0.65],
+    ];
+    tile.water = [
+      { class: 'lake', polygons: [{ outer, holes: [hole] }] },
+      { class: 'river', lines: [brook], width: 30 },
+    ];
+    map.observer.added(new THREE.Group(), tile, context([0, 0], 200));
+    const view = map.view(512, 297);
+    if (view === undefined) throw new Error('no view');
+    const screen = new FakeCanvas(512, 297);
+    for (let time = 0; time < 1000; time += 30)
+      view.draw(
+        screen.context as unknown as CanvasRenderingContext2D,
+        { x: 100, z: 100, yaw: NORTH, speed: 0 },
+        time,
+      );
+    // Every path on the bases, as the points traced between one moveTo and the next.
+    const paths: { points: number[][]; closed: boolean }[] = [];
+    for (const canvas of FakeCanvas.made) {
+      if (canvas === screen) continue;
+      for (const [name, args] of canvas.context.calls) {
+        if (name === 'moveTo') paths.push({ points: [args as number[]], closed: false });
+        else if (name === 'lineTo') paths.at(-1)?.points.push(args as number[]);
+        else if (name === 'closePath' && paths.length > 0)
+          (paths.at(-1) as { closed: boolean }).closed = true;
+      }
+    }
+    // The tile's own placement: from the lane's first two points, then every point follows it.
+    const first = paths.find((path) => !path.closed && path.points.length === lane.length);
+    if (first === undefined) throw new Error('lane not traced');
+    const [p0, p1] = first.points as [[number, number], [number, number]];
+    const [l0, l1] = lane as [[number, number], [number, number]];
+    const s = (p1[0] - p0[0]) / (l1[0] - l0[0]);
+    const ax = p0[0] - s * l0[0];
+    const az = p0[1] - s * l0[1];
+    const traced = (line: [number, number][], closed: boolean): boolean =>
+      paths.some(
+        (path) =>
+          path.closed === closed &&
+          path.points.length === line.length &&
+          path.points.every((point, i) => {
+            const [u, v] = line[i] as [number, number];
+            return (
+              Math.abs((point[0] as number) - (ax + s * u)) < 1e-6 &&
+              Math.abs((point[1] as number) - (az + s * v)) < 1e-6
+            );
+          }),
+      );
+    expect({
+      lane: traced(lane, false),
+      brook: traced(brook, false),
+      outer: traced(outer, true),
+      hole: traced(hole, true),
+    }).toEqual({ lane: true, brook: true, outer: true, hole: true });
+    expect(view.street).toBe('Lane');
+    view.dispose();
+  });
+
   it('leaves out a coarse tile where finer ones cover it', () => {
     vi.stubGlobal('OffscreenCanvas', FakeCanvas);
     const map = new EarthMovingMap();

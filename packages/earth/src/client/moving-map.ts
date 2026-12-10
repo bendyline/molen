@@ -48,7 +48,6 @@ import {
 import type {
   TerrainPyramidTileLayerContext,
   TerrainSemanticLine,
-  TerrainSemanticPolygon,
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from '@bendyline/molen-terrain/client';
@@ -114,6 +113,67 @@ const HIGHWAY = 4;
 const KINDS = 5;
 
 /** A rendered tile's features, by what the map draws them as. */
+/**
+ * Lines in tile units, packed: every point's u and v in turn, the point each line starts at (one
+ * entry more than lines: the last is the end), and each line's bounds u0, v0, u1, v1. A map tile
+ * keeps its lines so rather than as the decoded tile's own, an array a point: those kept the road
+ * network of every tile the stream held alive, nearly a million objects, for a screen.
+ */
+interface PackedLines {
+  points: Float64Array;
+  starts: Uint32Array;
+  bounds: Float64Array;
+}
+
+function packLines(lines: readonly TerrainSemanticLine[]): PackedLines {
+  let total = 0;
+  for (const line of lines) total += line.length;
+  const points = new Float64Array(total * 2);
+  const starts = new Uint32Array(lines.length + 1);
+  const bounds = new Float64Array(lines.length * 4);
+  let at = 0;
+  for (let l = 0; l < lines.length; l++) {
+    const line = lines[l] as TerrainSemanticLine;
+    starts[l] = at;
+    let u0 = Infinity,
+      v0 = Infinity,
+      u1 = -Infinity,
+      v1 = -Infinity;
+    for (const [u, v] of line) {
+      points[at * 2] = u;
+      points[at * 2 + 1] = v;
+      at++;
+      if (u < u0) u0 = u;
+      if (v < v0) v0 = v;
+      if (u > u1) u1 = u;
+      if (v > v1) v1 = v;
+    }
+    bounds[l * 4] = u0;
+    bounds[l * 4 + 1] = v0;
+    bounds[l * 4 + 2] = u1;
+    bounds[l * 4 + 3] = v1;
+  }
+  starts[lines.length] = at;
+  return { points, starts, bounds };
+}
+
+/** Lines in a packing. */
+function lineCount(lines: PackedLines): number {
+  return lines.starts.length - 1;
+}
+
+/** Points of line `l`. */
+function pointCount(lines: PackedLines, l: number): number {
+  return (lines.starts[l + 1] as number) - (lines.starts[l] as number);
+}
+
+/** A road a screen can name: what it prints, half its width, and its lines. */
+interface NamedRoad {
+  label: string;
+  half: number;
+  lines: PackedLines;
+}
+
 interface MapTile {
   level: number;
   /** Its column and row at its level: a finer tile's address halves into its parent's. */
@@ -121,10 +181,16 @@ interface MapTile {
   z: number;
   origin: readonly [number, number];
   size: number;
-  roads: TerrainSemanticLine[][];
-  water: TerrainSemanticPolygon[];
-  waterways: { line: TerrainSemanticLine; width: number }[];
-  named: TerrainTransportationFeature[];
+  /** By road kind. */
+  roads: PackedLines[];
+  /** Water's rings, each polygon's outer ring followed by its holes. */
+  water: PackedLines;
+  /** The ring each water polygon starts at; one entry more than polygons, the last the end. */
+  waterPolygons: Uint32Array;
+  waterways: PackedLines;
+  /** Each waterway's width, meters. */
+  waterwayWidths: Float64Array;
+  named: NamedRoad[];
 }
 
 /** Ways no car drives: tracks, paths, ferries, lifts, airfield pavement. */
@@ -150,20 +216,33 @@ export function movingMapRoadKind(road: TerrainTransportationFeature): number | 
 
 function mapTile(tile: TerrainSemanticTile, context: TerrainPyramidTileLayerContext): MapTile {
   const roads: TerrainSemanticLine[][] = Array.from({ length: KINDS }, () => []);
-  const named: TerrainTransportationFeature[] = [];
+  const named: NamedRoad[] = [];
   for (const road of tile.transportation) {
     const kind = movingMapRoadKind(road);
     if (kind === undefined) continue;
     for (const line of road.lines) if (line.length >= 2) roads[kind]?.push(line);
-    if (kind !== TUNNEL && (road.name !== undefined || road.ref !== undefined)) named.push(road);
+    if (kind !== TUNNEL && (road.name !== undefined || road.ref !== undefined))
+      named.push({
+        label: road.name ?? road.ref?.split(';')[0]?.trim() ?? '',
+        half: (road.width ?? roadWidth(road.class)) / 2,
+        lines: packLines(road.lines),
+      });
   }
-  const water: TerrainSemanticPolygon[] = [];
-  const waterways: { line: TerrainSemanticLine; width: number }[] = [];
+  const rings: TerrainSemanticLine[] = [];
+  const polygons: number[] = [0];
+  const waterways: TerrainSemanticLine[] = [];
+  const widths: number[] = [];
   for (const feature of tile.water) {
     for (const polygon of feature.polygons ?? [])
-      if (polygon.outer.length >= 3) water.push(polygon);
+      if (polygon.outer.length >= 3) {
+        rings.push(polygon.outer, ...(polygon.holes ?? []));
+        polygons.push(rings.length);
+      }
     for (const line of feature.lines ?? [])
-      if (line.length >= 2) waterways.push({ line, width: feature.width ?? 0 });
+      if (line.length >= 2) {
+        waterways.push(line);
+        widths.push(feature.width ?? 0);
+      }
   }
   return {
     level: context.address.level,
@@ -171,9 +250,11 @@ function mapTile(tile: TerrainSemanticTile, context: TerrainPyramidTileLayerCont
     z: context.address.z,
     origin: context.origin,
     size: context.tileSize,
-    roads,
-    water,
-    waterways,
+    roads: roads.map(packLines),
+    water: packLines(rings),
+    waterPolygons: Uint32Array.from(polygons),
+    waterways: packLines(waterways),
+    waterwayWidths: Float64Array.from(widths),
     named,
   };
 }
@@ -193,23 +274,6 @@ function overlaps(ox: number, oz: number, size: number, square: Square): boolean
 
 function addressKey(level: number, x: number, z: number): string {
   return `${level}/${x}/${z}`;
-}
-
-/** Each line's tile-unit bounds [u0, v0, u1, v1], measured once per (immutable) decoded line. */
-const lineBounds = new WeakMap<TerrainSemanticLine, [number, number, number, number]>();
-function boundsOf(line: TerrainSemanticLine): [number, number, number, number] {
-  let box = lineBounds.get(line);
-  if (box === undefined) {
-    box = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const [u, v] of line) {
-      if (u < box[0]) box[0] = u;
-      if (v < box[1]) box[1] = v;
-      if (u > box[2]) box[2] = u;
-      if (v > box[3]) box[3] = v;
-    }
-    lineBounds.set(line, box);
-  }
-  return box;
 }
 
 /** A map's colours. */
@@ -501,34 +565,35 @@ export class EarthMovingMap {
       const u = (x - ox) / tile.size;
       const v = (z - oz) / tile.size;
       for (const road of tile.named) {
-        const half = (road.width ?? roadWidth(road.class)) / 2;
-        for (const line of road.lines) {
-          const box = boundsOf(line);
+        const half = road.half;
+        const { points, starts, bounds } = road.lines;
+        for (let l = 0; l < lineCount(road.lines); l++) {
+          const b0 = bounds[l * 4] as number,
+            b1 = bounds[l * 4 + 1] as number,
+            b2 = bounds[l * 4 + 2] as number,
+            b3 = bounds[l * 4 + 3] as number;
           const outside =
-            Math.hypot(Math.max(box[0] - u, 0, u - box[2]), Math.max(box[1] - v, 0, v - box[3])) *
-              tile.size -
-            half;
+            Math.hypot(Math.max(b0 - u, 0, u - b2), Math.max(b1 - v, 0, v - b3)) * tile.size - half;
           if (outside > STREET_RADIUS || outside >= bestScore) continue;
-          for (let i = 1; i < line.length; i++) {
-            const a = line[i - 1] as [number, number];
-            const b = line[i] as [number, number];
-            const su = b[0] - a[0];
-            const sv = b[1] - a[1];
+          const first = starts[l] as number;
+          for (let i = first + 1; i < (starts[l + 1] as number); i++) {
+            const a0 = points[i * 2 - 2] as number,
+              a1 = points[i * 2 - 1] as number;
+            const su = (points[i * 2] as number) - a0;
+            const sv = (points[i * 2 + 1] as number) - a1;
             const length2 = su * su + sv * sv;
             const t =
-              length2 > 0
-                ? Math.max(0, Math.min(1, ((u - a[0]) * su + (v - a[1]) * sv) / length2))
-                : 0;
+              length2 > 0 ? Math.max(0, Math.min(1, ((u - a0) * su + (v - a1) * sv) / length2)) : 0;
             const distance = Math.max(
               0,
-              Math.hypot(u - a[0] - t * su, v - a[1] - t * sv) * tile.size - half,
+              Math.hypot(u - a0 - t * su, v - a1 - t * sv) * tile.size - half,
             );
             if (distance > STREET_RADIUS) continue;
             const across = length2 > 0 ? Math.abs(du * sv - dv * su) / Math.sqrt(length2) : 0;
             const score = distance + CROSSING_PENALTY * across;
             if (score < bestScore) {
               bestScore = score;
-              best = road.name ?? road.ref?.split(';')[0]?.trim() ?? '';
+              best = road.label;
             }
           }
         }
@@ -807,43 +872,47 @@ class MovingMapScreen implements EarthMovingMapView {
     } else if (pass.kind === 'water') {
       context.beginPath();
       let i = from;
-      for (; i < tile.water.length && (i === from || spent < budget); i++) {
-        const polygon = tile.water[i] as TerrainSemanticPolygon;
-        if (!inView(boundsOf(polygon.outer), place)) continue;
-        tracePath(context, polygon.outer, place, true);
-        spent += polygon.outer.length;
-        for (const hole of polygon.holes ?? []) {
-          tracePath(context, hole, place, true);
-          spent += hole.length;
+      const rings = tile.water;
+      const polygons = tile.waterPolygons;
+      const count = polygons.length - 1;
+      for (; i < count && (i === from || spent < budget); i++) {
+        const outer = polygons[i] as number;
+        if (!inView(rings, outer, place)) continue;
+        for (let r = outer; r < (polygons[i + 1] as number); r++) {
+          tracePath(context, rings, r, place, true);
+          spent += pointCount(rings, r);
         }
       }
       if (spent > 0) {
         context.fillStyle = this.look.water;
         context.fill('evenodd');
       }
-      if (i < tile.water.length) next = i;
+      if (i < count) next = i;
     } else if (pass.kind === 'waterways') {
       context.lineCap = 'round';
       context.lineJoin = 'round';
       context.strokeStyle = this.look.water;
       let i = from;
-      for (; i < tile.waterways.length && (i === from || spent < budget); i++) {
-        const { line, width } = tile.waterways[i] as (typeof tile.waterways)[number];
+      const ways = tile.waterways;
+      const count = lineCount(ways);
+      for (; i < count && (i === from || spent < budget); i++) {
+        const width = tile.waterwayWidths[i] as number;
         // As wide as it is, to 6 px; a stream thinner than a pixel at this zoom leaves no mark.
         const px = width * k;
-        if (px < 1 || !inView(boundsOf(line), place)) continue;
+        if (px < 1 || !inView(ways, i, place)) continue;
         context.lineWidth = Math.min(px, 6 * this.unit);
         context.beginPath();
-        tracePath(context, line, place);
+        tracePath(context, ways, i, place);
         context.stroke();
-        spent += line.length;
+        spent += pointCount(ways, i);
       }
-      if (i < tile.waterways.length) next = i;
+      if (i < count) next = i;
     } else if (
       Math.max(this.mapWidth, this.height) / base.scale <=
       (KIND_SPAN[pass.road] ?? Number.POSITIVE_INFINITY)
     ) {
-      const lines = tile.roads[pass.road] ?? [];
+      const lines = tile.roads[pass.road];
+      const count = lines === undefined ? 0 : lineCount(lines);
       const width = (STYLE.widths[pass.road] ?? 2) * this.unit;
       context.lineCap = 'round';
       context.lineJoin = 'round';
@@ -853,14 +922,13 @@ class MovingMapScreen implements EarthMovingMapView {
       context.lineWidth = pass.casing ? width + 2.5 * this.unit : width;
       context.beginPath();
       let i = from;
-      for (; i < lines.length && (i === from || spent < budget); i++) {
-        const line = lines[i] as TerrainSemanticLine;
-        if (!inView(boundsOf(line), place)) continue;
-        tracePath(context, line, place);
-        spent += line.length;
+      for (; lines !== undefined && i < count && (i === from || spent < budget); i++) {
+        if (!inView(lines, i, place)) continue;
+        tracePath(context, lines, i, place);
+        spent += pointCount(lines, i);
       }
       if (spent > 0) context.stroke();
-      if (i < lines.length) next = i;
+      if (i < count) next = i;
     }
     context.restore();
     return next === undefined ? { spent } : { next, spent };
@@ -1064,25 +1132,36 @@ interface Place {
   v1: number;
 }
 
-function inView(box: readonly [number, number, number, number], place: Place): boolean {
-  return box[2] >= place.u0 && box[3] >= place.v0 && box[0] <= place.u1 && box[1] <= place.v1;
+/** Whether line `l`'s bounds reach the base. */
+function inView(lines: PackedLines, l: number, place: Place): boolean {
+  const box = lines.bounds;
+  return (
+    (box[l * 4 + 2] as number) >= place.u0 &&
+    (box[l * 4 + 3] as number) >= place.v0 &&
+    (box[l * 4] as number) <= place.u1 &&
+    (box[l * 4 + 1] as number) <= place.v1
+  );
 }
 
-/** Add `line` (tile units) to the context's path in base pixels. */
+/** Add line `l` (tile units) to the context's path in base pixels. */
 function tracePath(
   context: Canvas2D,
-  line: TerrainSemanticLine,
+  lines: PackedLines,
+  l: number,
   place: Place,
   close = false,
 ): void {
   const { s, ax, az } = place;
-  const first = line[0];
-  if (first === undefined) return;
-  context.moveTo(ax + s * first[0], az + s * first[1]);
-  for (let i = 1; i < line.length; i++) {
-    const point = line[i] as [number, number];
-    context.lineTo(ax + s * point[0], az + s * point[1]);
-  }
+  const first = lines.starts[l] as number;
+  const end = lines.starts[l + 1] as number;
+  if (end <= first) return;
+  const points = lines.points;
+  context.moveTo(
+    ax + s * (points[first * 2] as number),
+    az + s * (points[first * 2 + 1] as number),
+  );
+  for (let i = first + 1; i < end; i++)
+    context.lineTo(ax + s * (points[i * 2] as number), az + s * (points[i * 2 + 1] as number));
   if (close) context.closePath();
 }
 
