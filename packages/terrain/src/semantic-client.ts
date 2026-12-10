@@ -8,9 +8,10 @@ import { agricultureFarColor, appendAgricultureAttributes } from './agriculture-
 import {
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
+  TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
   type TerrainBuildingCoverage,
-  terrainBuildingCoverage,
+  terrainUrbanGroundCoverage,
 } from './building-coverage';
 import {
   markTerrainGroundSurface,
@@ -649,11 +650,22 @@ export interface TerrainSemanticMeshMaterials {
 
 export interface TerrainUrbanGround {
   color?: string;
-  /** Land-cover appearances that pave over; default unmapped ground and broad urban uses. */
+  /**
+   * Land-cover appearances that pave over; default unmapped ground and broad urban uses.
+   * Classified woodland (`evidence: 'classified'`, `TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES`)
+   * paves over too, whatever this list says: it names ground nothing mapped names, from a
+   * kilometre-scale raster that calls a whole city forest when the woods around it outweigh it
+   * (the Protomaps zoom-7 cover over Seattle), and the tile's own footprints are the finer
+   * evidence there.
+   */
   classes?: readonly string[];
   from?: number;
   full?: number;
-  /** Precomputed coverage, for a tile whose buildings are not at hand (a landcover worker). */
+  /**
+   * Precomputed coverage, for a tile whose buildings are not at hand (a landcover worker).
+   * Default `terrainUrbanGroundCoverage`: the footprints' coverage, raised to the tile's
+   * built-up evidence (`builtUp`) where that says more of the ground is built.
+   */
   coverage?: TerrainBuildingCoverage;
 }
 
@@ -745,6 +757,8 @@ export interface TerrainSemanticMeshOptions {
   renderTransportation?: boolean;
   renderBuildings?: boolean;
 }
+
+const URBAN_CLASSIFIED = new Set(TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES);
 
 function hash01(seed: number): number {
   let value = seed | 0;
@@ -1092,7 +1106,7 @@ function landcoverPainter(
   options: TerrainSemanticMeshOptions,
 ): (feature: TerrainLandcoverFeature) => LandcoverPaint {
   const urban = options.urbanGround;
-  const coverage = urban ? (urban.coverage ?? terrainBuildingCoverage(tile)) : undefined;
+  const coverage = urban ? (urban.coverage ?? terrainUrbanGroundCoverage(tile)) : undefined;
   const urbanClasses = new Set(urban?.classes ?? TERRAIN_URBAN_GROUND_CLASSES);
   const urbanColor = new THREE.Color(
     urban?.color ??
@@ -1136,8 +1150,15 @@ function landcoverPainter(
     // Each feature paints into its own scratch color: both consumers copy it before the next
     // call for this feature, and the boundary blend reads two different features' colors.
     const paved = new THREE.Color();
+    // Classified woodland stands in for unmapped ground (see `TerrainUrbanGround.classes`):
+    // drawn unpaved, a downtown under a forest classification kept a forest-green margin
+    // between every sidewalk and building line, and green blocks wherever nothing was built
+    // or mapped.
+    const urbanEligible =
+      urbanClasses.has(appearance) ||
+      (feature.evidence === 'classified' && URBAN_CLASSIFIED.has(appearance));
     const pavedAt =
-      coverage === undefined || feature.cultivation !== undefined || !urbanClasses.has(appearance)
+      coverage === undefined || feature.cultivation !== undefined || !urbanEligible
         ? undefined
         : (x: number, z: number): number =>
             THREE.MathUtils.smoothstep(

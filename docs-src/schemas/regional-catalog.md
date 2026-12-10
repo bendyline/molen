@@ -447,6 +447,14 @@ Composable ecological and architectural channels with explicit dependency versio
                 "description": "Open water's color seen from above where this rule set applies, from matched orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host tints its water with the color of the region under its camera; absent, its own or the default.",
                 "type": "string",
                 "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "fixed": {
+                "description": "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare earth, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
               }
             },
             "required": [

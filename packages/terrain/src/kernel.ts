@@ -26,13 +26,16 @@ export {
 } from './bridge-outlines';
 export { type BridgeDeckOptions, bridgeDeckHeightFn } from './bridge-profile';
 export {
+  BUILT_UP_LAND_FLOOR,
   blurTerrainBuildingCoverage,
   sampleTerrainBuildingCoverage,
   TERRAIN_BUILDING_COVERAGE_SIZE,
   TERRAIN_URBAN_GROUND_CLASSES,
+  TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
   type TerrainBuildingCoverage,
   terrainBuildingCoverage,
+  terrainUrbanGroundCoverage,
   terrainUrbanGroundPaved,
 } from './building-coverage';
 export {

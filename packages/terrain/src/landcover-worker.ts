@@ -1,6 +1,6 @@
 /** Off-thread terrain-grid draping and vertex welding. No WebGL context is created in workers. */
 import * as THREE from 'three';
-import { terrainBuildingCoverage } from './building-coverage';
+import { terrainUrbanGroundCoverage } from './building-coverage';
 import { compactAttribute, packSnorm8x4, packUnorm8x4 } from './compact-attributes';
 import { markTerrainGroundSurface } from './ground-cutout';
 import { createTerrainGroundMaterial } from './ground-material';
@@ -118,7 +118,7 @@ export function installTerrainLandcoverWorker(
               ? {
                   urbanGround: {
                     ...urban,
-                    coverage: urban.coverage ?? terrainBuildingCoverage(whole),
+                    coverage: urban.coverage ?? terrainUrbanGroundCoverage(whole),
                   },
                 }
               : {}),
@@ -145,7 +145,7 @@ export function installTerrainLandcoverWorker(
             ? {
                 urbanGround: {
                   ...urban,
-                  coverage: urban.coverage ?? terrainBuildingCoverage(whole),
+                  coverage: urban.coverage ?? terrainUrbanGroundCoverage(whole),
                 },
               }
             : {}),
@@ -329,7 +329,7 @@ export function createTerrainLandcoverWorkerBridge(
                 urbanGround: {
                   ...options.urbanGround,
                   ...(packet === undefined
-                    ? { coverage: options.urbanGround.coverage ?? terrainBuildingCoverage(tile) }
+                    ? { coverage: options.urbanGround.coverage ?? terrainUrbanGroundCoverage(tile) }
                     : {}),
                 },
               }

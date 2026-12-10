@@ -120,6 +120,14 @@ style: {
 }
 ```
 
+A region can keep some of its classes from any host palette: the regional catalog's
+`surface.fixed` names the classes whose color there is what the ground is made of, not a shade of
+the usual material. A palette written for lawns paints a pitch, a cemetery and a yard as turf;
+in Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) unmapped ground and residential yards
+are paving, field-sized pitches are school grounds of bare earth (`sports_turf`, the class molen's
+pitch layout gives a field) and cemeteries are stone, so that region fixes `open_ground`,
+`residential`, `sports_turf` and `cemetery`. Every other class stays the host's to restyle.
+
 `sky.model: 'dome'` draws molen's own sky dome (the [sky guide](sky.md)'s custom sky) in place of
 three's physical sky, lit by the same sun. `sky.palette` and `sky.lighting` take the sky guide's
 palette and lighting fields over the Earth rig's (`EARTH_SKY_PALETTE`, `EARTH_LIGHTING`), and

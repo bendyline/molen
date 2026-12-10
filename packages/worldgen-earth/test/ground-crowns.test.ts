@@ -6,12 +6,15 @@ import {
 } from '@bendyline/molen-terrain/kernel';
 import { FLAT_GROUND, PLACEMENT_STRIDE, sampleScatter } from '@bendyline/molen-worldgen/kernel';
 import { describe, expect, it } from 'vitest';
-import { batchGroundCrowns } from '../src/kernel/ground-crowns';
+import { batchGroundCrowns, pavedOpenGroundGate } from '../src/kernel/ground-crowns';
 import { projectWgs84 } from '../src/kernel/projection';
+import { createRegionResolver } from '../src/kernel/region';
 import { regionalCatalogSchema } from '../src/kernel/regional-content-schema';
 import { createRegionalEnvironment } from '../src/kernel/regional-environment';
-import { scatterRequestFromTile } from '../src/kernel/semantic-adapter';
+import { residentialTreePolygons } from '../src/kernel/residential-trees';
+import { scatterRequestFromTile, semanticTileToBatch } from '../src/kernel/semantic-adapter';
 import { worldgenTileBudgetForQuality } from '../src/kernel/tile-budgets';
+import { loadDefaultAtlas, loadDefaultPack } from './helpers/pack';
 
 const json = async (name: string) =>
   JSON.parse(await readFile(new URL(`../../../content/ecology/${name}`, import.meta.url), 'utf8'));
@@ -175,5 +178,164 @@ describe('shrubs on the painted crowns', () => {
     expect(buena.painted).toBeGreaterThan(30_000);
     expect(buena.planted).toBe(buena.painted);
     expect(buena.layered).toBe(0);
+  });
+});
+
+/** Built-up evidence over a tile: one share per column, west to east. */
+function evidence(
+  ...columns: number[]
+): NonNullable<ReturnType<typeof createEmptyTerrainSemanticTile>['builtUp']> {
+  return {
+    source: 'fixture',
+    year: 2020,
+    columns: columns.length,
+    rows: 1,
+    box: [0, 0, 1, 1],
+    values: columns,
+  };
+}
+
+describe('wild plants on paved ground', () => {
+  const rule = (classes: string[], crowns?: Record<string, number>) =>
+    ({
+      id: `r/${classes.join('+')}${crowns ? '/crowns' : ''}`,
+      classes,
+      ...(crowns ? { crowns } : {}),
+    }) as Parameters<ReturnType<typeof pavedOpenGroundGate>>[0];
+  const accepted = (
+    gate: ReturnType<typeof pavedOpenGroundGate>,
+    r: ReturnType<typeof rule>,
+    x0: number,
+    x1: number,
+  ) => {
+    let kept = 0,
+      total = 0;
+    for (let x = x0 + 0.5; x < x1; x += 2.3)
+      for (let z = 0.5; z < 400; z += 2.3) {
+        total++;
+        if (gate(r, x, z)) kept++;
+      }
+    return kept / total;
+  };
+
+  it('thins rules of unmapped ground by the share the ground paves over, and only those', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    // A yard nobody mapped in the west (60% built, past the paving ramp), half paved in the
+    // middle (30%: the ramp's midpoint), open ground in the east.
+    tile.builtUp = evidence(0.6, 0.6, 0.3, 0.3, 0, 0);
+    const gate = pavedOpenGroundGate(tile, { originX: 1000, originZ: 2000, size: 600 });
+    const open = rule(['open_ground']);
+    expect(accepted(gate, open, 0, 150)).toBe(0);
+    const half = accepted(gate, open, 230, 370);
+    expect(half).toBeGreaterThan(0.3);
+    expect(half).toBeLessThan(0.7);
+    expect(accepted(gate, open, 450, 600)).toBe(1);
+    // A rule laid out for mapped ground, or standing on the painted crowns, is left alone.
+    expect(accepted(gate, rule(['residential']), 0, 150)).toBe(1);
+    expect(accepted(gate, rule(['open_ground', 'park']), 0, 150)).toBe(1);
+    expect(accepted(gate, rule(['open_ground'], { open_ground: 0.4 }), 0, 150)).toBe(1);
+    // No evidence and no footprints: nothing is paved.
+    const bare = pavedOpenGroundGate(createEmptyTerrainSemanticTile(), {
+      originX: 0,
+      originZ: 0,
+      size: 600,
+    });
+    expect(accepted(bare, open, 0, 600)).toBe(1);
+  });
+
+  it('decides each world position the same way whichever batch asks', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.builtUp = evidence(0.3);
+    const a = pavedOpenGroundGate(tile, { originX: 5000, originZ: 7000, size: 400 });
+    const b = pavedOpenGroundGate(tile, { originX: 4900, originZ: 6950, size: 400 });
+    const open = rule(['open_ground']);
+    let same = 0;
+    for (let k = 0; k < 200; k++) {
+      const x = 120 + (k % 20) * 3.1,
+        z = 80 + Math.floor(k / 20) * 2.9;
+      if (a(open, x, z) === b(open, x + 100, z + 50)) same++;
+    }
+    expect(same).toBe(200);
+  });
+
+  it("stands no wild trees on a Tokyo container yard's unmapped ground", async () => {
+    const pack = await loadDefaultPack();
+    // Shinagawa's container terminal: no land use mapped, 40-50% built by the settlement layer.
+    const [x, z] = projectWgs84(139.7585, 35.6235);
+    const size = 250;
+    const geom = {
+      level: 16,
+      x: 0,
+      z: 0,
+      originX: x,
+      originZ: z,
+      size,
+      metersPerUnit: 1,
+      levelBelowMax: 1,
+    };
+    const planted = (built: number | undefined): number => {
+      const tile = createEmptyTerrainSemanticTile();
+      if (built !== undefined) tile.builtUp = evidence(built);
+      const batch = semanticTileToBatch(tile, geom, { pack, environment });
+      if (!batch.scatter || !batch.scatterEnvironment) throw new Error('expected regional scatter');
+      const sample = sampleScatter({
+        ...batch.scatterEnvironment,
+        request: batch.scatter,
+        ground: FLAT_GROUND,
+        tier: 0,
+        budget: worldgenTileBudgetForQuality('high', 0),
+      });
+      return sample.placements.reduce((sum, set) => sum + set.count, 0) + (sample.near?.count ?? 0);
+    };
+    const lawn = planted(undefined);
+    expect(lawn).toBeGreaterThan(100);
+    expect(planted(0.1)).toBe(lawn);
+    expect(planted(0.45)).toBe(0);
+  });
+
+  it('guesses no garden round a shed on a paved yard nobody mapped', async () => {
+    const [pack, atlas] = await Promise.all([loadDefaultPack(), loadDefaultAtlas()]);
+    const regions = createRegionResolver(atlas, { metersPerUnit: 1 });
+    const [x, z] = projectWgs84(139.7585, 35.6235);
+    const geom = {
+      level: 16,
+      x: 0,
+      z: 0,
+      originX: x,
+      originZ: z,
+      size: 250,
+      metersPerUnit: 1,
+      levelBelowMax: 1,
+    };
+    const yards = (built: number | undefined, landcover: 'residential' | undefined) => {
+      const tile = createEmptyTerrainSemanticTile();
+      // A gatehouse of 100 square meters in the middle, on unmapped ground or a mapped estate.
+      tile.buildings = [
+        {
+          polygons: [
+            {
+              outer: [
+                [0.48, 0.48],
+                [0.52, 0.48],
+                [0.52, 0.52],
+                [0.48, 0.52],
+              ],
+            },
+          ],
+        },
+      ];
+      if (landcover !== undefined)
+        tile.landcover = [{ class: landcover, polygons: [{ outer: square }] }];
+      if (built !== undefined) tile.builtUp = evidence(built);
+      return residentialTreePolygons(tile, geom, { pack, atlas, regions, environment });
+    };
+    const garden = yards(undefined, undefined);
+    expect(garden.length).toBeGreaterThan(0);
+    expect(yards(0.6, undefined)).toHaveLength(0);
+    // Half paved, half the canopy.
+    const half = yards(0.3, undefined);
+    expect(half[0]?.density).toBeCloseTo((garden[0]?.density as number) / 2, 2);
+    // A mapped residential estate keeps its gardens whatever the evidence says.
+    expect(yards(0.6, 'residential')).toEqual(yards(undefined, 'residential'));
   });
 });

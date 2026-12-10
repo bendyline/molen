@@ -544,7 +544,11 @@ export interface EarthViewStyle {
    * `lowland`, `alpine`, `snow`), replacing the package's own.
    */
   ground?: Readonly<Record<string, string>>;
-  /** Landcover class colors (forest, grass, park, urban_area…) over the style pack's palette. */
+  /**
+   * Landcover class colors (forest, grass, park, urban_area…) over the style pack's palette,
+   * except the classes a region fixes (the regional catalog's `surface.fixed`: Japanese school
+   * grounds of bare earth, stone cemeteries, paved yards), which keep the region's color.
+   */
   landcover?: Readonly<Record<string, string>>;
   /**
    * `landcover` for ground in the listed RESOLVE biomes (the ecology atlas's `biome` numbers:

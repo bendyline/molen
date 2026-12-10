@@ -48,6 +48,7 @@ export {
   TERRAIN_BUILDING_COVERAGE_SIZE,
   type TerrainBuildingCoverage,
   terrainBuildingCoverage,
+  terrainUrbanGroundCoverage,
 } from './building-coverage';
 export {
   cloneTerrainGroundMaterial,

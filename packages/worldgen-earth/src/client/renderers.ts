@@ -85,6 +85,7 @@ import type {
   NearPlacements,
   PlacementSet,
   ResolvedStylePack,
+  ScatterDoc,
   TurfCover,
   WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
@@ -714,6 +715,27 @@ export function hostLandcoverColors(
       ? undefined
       : options.landcoverColorsByBiome?.find((candidate) => candidate.biomes.includes(biome));
   return entry?.colors ?? options.landcover?.landcoverColors;
+}
+
+/**
+ * A region's land colors with a host palette over them: the region's own (`surface.colors`, its
+ * `default` as unmapped ground, `open_ground`), each label the host names repainted, except the
+ * labels the region fixes (`surface.fixed`): what its ground is made of there, such as the bare
+ * earth of a Japanese school ground or a stone cemetery, which a palette written for lawns would
+ * paint as turf. Without a host palette, the region's colors.
+ */
+export function regionalLandColors(
+  surface: Pick<ScatterDoc['surface'], 'default' | 'colors' | 'fixed'>,
+  host: Readonly<Record<string, string>> | undefined,
+): Record<string, string> {
+  const own: Record<string, string> = { open_ground: surface.default, ...surface.colors };
+  if (host === undefined) return own;
+  const colors = { ...own, ...host };
+  for (const label of surface.fixed ?? []) {
+    const color = own[label];
+    if (color !== undefined) colors[label] = color;
+  }
+  return colors;
 }
 
 /** Renderers for the classification and human-feature layers of a terrain package. */
@@ -2481,14 +2503,10 @@ export function createWorldgenSemanticRenderers(
             const surface = environment.library.select(
               area.region !== undefined ? { ecoregion: area.region } : {},
             ).scatter?.surface;
+            const host = hostColorsFor(area.region?.biome);
             return {
               bounds: area.bounds,
-              colors: {
-                ...(surface !== undefined
-                  ? { open_ground: surface.default, ...surface.colors }
-                  : {}),
-                ...hostColorsFor(area.region?.biome),
-              },
+              colors: surface !== undefined ? regionalLandColors(surface, host) : { ...host },
               ...(surface?.detail !== undefined ? { detail: surface.detail } : {}),
             };
           });
@@ -2519,13 +2537,18 @@ export function createWorldgenSemanticRenderers(
             };
       // The land cover worker gets the tile's packet and this edit, not the tile cloned whole.
       deriveTerrainSemanticTilePacket(tile, surfaceTile);
-      // Host colors refine the style pack's palette class by class rather than replacing it.
-      // Classes the land-site layouts add keep their own colors under any palette that does not
-      // name them.
+      // Host colors refine the style pack's palette class by class rather than replacing it,
+      // except the classes the region fixes (`regionalLandColors`). Classes the land-site
+      // layouts add keep their own colors under any palette that does not name them.
       const colors =
         packColors === undefined && hostColors === undefined
           ? undefined
-          : { ...LAND_SITE_COLORS, ...packColors, ...hostColors };
+          : {
+              ...LAND_SITE_COLORS,
+              ...(regionalSurface !== undefined
+                ? regionalLandColors(regionalSurface, hostColors)
+                : { ...packColors, ...hostColors }),
+            };
       const meshOptions: TerrainSemanticMeshOptions = {
         ...(models !== undefined ? { maxTreesPerTile: 0 } : {}),
         // Unmapped ground between a dense block's buildings is paving, not the habitat's lawn.

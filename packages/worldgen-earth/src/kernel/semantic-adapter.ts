@@ -28,6 +28,7 @@ import {
   type ScatterExclusion,
   type ScatterPolygon,
   type ScatterRequest,
+  type ScatterRule,
   type StyleRule,
   selectStyle,
   standInPlacement,
@@ -65,7 +66,7 @@ import {
   FLOATING_HOME_STYLE,
   type FloatingHomeWater,
 } from './floating-homes';
-import { batchGroundCrowns } from './ground-crowns';
+import { batchGroundCrowns, pavedOpenGroundGate } from './ground-crowns';
 import { corridor } from './infill-geometry';
 import {
   contextLabelForPolygon,
@@ -848,11 +849,20 @@ export function semanticTileToBatch(
     options.environment?.scatter(tileBounds),
     agriculture.rules,
   );
-  // Regional vegetation stands its shrubs on the crowns the ground paints (`crowns` rules).
+  // Regional vegetation stands its shrubs on the crowns the ground paints (`crowns` rules), and
+  // its wild plants of unmapped ground thin where that ground is painted paving (a yard, a port).
+  const pavedGate = composedEnvironment === undefined ? undefined : pavedOpenGroundGate(tile, geom);
+  const regionalGate = composedEnvironment?.acceptsRule;
   const scatterEnvironment =
-    composedEnvironment === undefined
+    composedEnvironment === undefined || pavedGate === undefined
       ? undefined
-      : { ...composedEnvironment, crowns: batchGroundCrowns(tile, geom) };
+      : {
+          ...composedEnvironment,
+          crowns: batchGroundCrowns(tile, geom),
+          // The paving gate first: it is cheaper than the regional polygon lookup.
+          acceptsRule: (rule: ScatterRule, x: number, z: number) =>
+            pavedGate(rule, x, z) && (regionalGate?.(rule, x, z) ?? true),
+        };
   const ecologicalRegions = options.environment?.ecology?.intersecting(tileBounds);
   const profileAtCenter = options.environment?.at(
     geom.originX + size / 2,

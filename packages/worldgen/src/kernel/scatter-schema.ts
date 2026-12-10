@@ -245,6 +245,12 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
       .describe(
         "Open water's color seen from above where this rule set applies, from matched orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host tints its water with the color of the region under its camera; absent, its own or the default.",
       ),
+    fixed: z
+      .array(z.string().min(1))
+      .optional()
+      .describe(
+        "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare earth, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
+      ),
   }),
   defaults: z.strictObject({
     avoid,

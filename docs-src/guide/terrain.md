@@ -543,7 +543,12 @@ classes). Mapped outlines and retrieved agriculture cells win wherever they lie:
 and wildlife reads it only where nothing mapped names the ground. Classified farmland and urban
 areas stay at the coarse levels (fields would be ruled across villages from a kilometre-scale
 raster), and human-feature tiles never get the cover: building infill keeps clear of non-open land,
-and a kilometre-scale polygon over a village would stop its houses being invented.
+and a kilometre-scale polygon over a village would stop its houses being invented. Classified
+woodland (`TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES`: forest, wood) also paves over with building
+coverage, as unmapped ground does (`urbanGround`): the zoom-7 cover over a city in a wooded region
+says forest (all of Seattle, downtown included), and drawn as forest it left a green margin
+between every sidewalk and building line. Classified scrub and grassland keep their class, since
+scatter's shrub crowns and the turf mask read a polygon's class alone.
 
 A package whose features include `poi` also gets the map's place labels, in the tile's `places`
 (`TerrainPlaceFeature`): settlements (cities, towns, villages, hamlets) and their districts
@@ -743,6 +748,21 @@ Pick a level and a power-of-two resolution whose cells nest in the terrain tiles
 128 cells makes each cell a zoom-18 tile): a cell cut by a tile edge is compared with only part of
 its footprints. The grid is an observation, not a rendering recipe; worldgen's building infill is
 its reader (see [worldgen](worldgen.md)). Name the dataset's license in `attribution`.
+
+The ground reads it too. Urban ground (`urbanGround`: unmapped ground and the broad urban uses)
+paves over by `terrainUrbanGroundCoverage`, the footprints' coverage raised cell by cell to the
+evidence wherever that says more is built, on the same ramp (from 15% to 45% built). A port's or a
+freight yard's stacked containers, sheds and trailers are built in a settlement layer and missing
+from the map's footprints: a container terminal mapped with a few sheds and no land use
+(Shinagawa, Tokyo: 40-50% built, a tenth under footprints) was drawn as the region's lawn, and is
+now paving. A cell's share counts its water too, so each is read over its land, from the tile's
+mapped water polygons (a cell under a quarter land is read as a quarter: `BUILT_UP_LAND_FLOOR`);
+without that, a quayside cell a quarter water read 20-31% built against 41-51% behind it. Earth
+tiles' scatter agrees with the paint: the painted shrub crowns, the wild plants of unmapped ground
+(scatter rules naming only `open_ground`) and the yard canopy guessed round a small building on
+unmapped ground all thin by the share paved. Evidence says how much is built, not how tall, so
+height priors stay on the footprints (`terrainBuildingCoverage`). Paved ground is drawn in the
+palette's `urban_ground` color.
 
 The package elevation pyramid may be sparse. `createTerrainPackagePyramidHeightSource` walks to the
 nearest declared ancestor when an exact tile is absent, then crops and resamples that ancestor into

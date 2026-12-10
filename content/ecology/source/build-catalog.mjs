@@ -1058,6 +1058,34 @@ Object.assign(pacificCoastal.colors, {
 // frames (AERIAL-IMPLEMENTATION.md, "Aerial color calibration"), where the region's water tint
 // was a setting of the sample alone until hosts read it from here.
 pacificCoastal.water = '#071f2b';
+// Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) on GSI's seamless aerial photographs,
+// measured in Tokyo's area review (Qualla, xn76, December 2026: ground nothing maps, school
+// grounds, cemeteries and Tokyo Bay over 16 sites). There are almost no lawns in a Japanese
+// town: the ground a map leaves unnamed is paving, gravel and small built lots (a neutral mid
+// grey, chroma ~1); the wet habitat's grey-green drew it as lawn, a third of Tokyo's land green
+// against 8% in the photographs (and the "exposed green between mapped buildings" of molen's
+// Kyoto frame). Residential ground was already grey from Kyoto. A field-sized pitch is mostly a
+// school ground or ball field of compacted granite sand (masa-do), light grey-tan rather than
+// turf. Cemeteries are stone. Tokyo Bay reads a slate blue-grey (L* 37-57 from flight to flight,
+// chroma ~4, hue ~250), turbid and hazy, not the deep teal of open ocean; the tint is set a little
+// darker and bluer so that, lit and reflecting the sky, it draws at about L* 40. Rural ground keeps its classified
+// cover, fields and woods: open_ground is only what nothing else names. These labels are
+// `fixed`: a host palette written for lawns (Qualla's) would repaint them as turf; parks and
+// grass stay the host's to restyle.
+const eastAsianTowns = {
+  ...wet,
+  default: '#7e807f',
+  colors: {
+    ...wet.colors,
+    open_ground: '#7e807f',
+    residential: '#999b91',
+    garden: '#6f8059',
+    cemetery: '#878884',
+    sports_turf: '#a2a29e',
+  },
+  water: '#42515f',
+  fixed: ['open_ground', 'residential', 'cemetery', 'sports_turf'],
+};
 // Matched orthophotos (Yuma NAIP, Delhi Sentinel-2): dry soil, gravel yards and scrub read a
 // warm mid brown, not pale sand; daylight-balanced, the earlier palette rendered grey-cream.
 const dry = colors('#8e836a', '#56664a', '#968f6b');
@@ -1640,7 +1668,7 @@ habitat(
   ['fern'],
   {
     priority: 40,
-    surface: { ...wet, colors: { ...wet.colors, residential: '#999b91', garden: '#6f8059' } },
+    surface: eastAsianTowns,
     forestDensity: 155,
     parkTrees: [
       ['warm_evergreen', 3],

@@ -121,6 +121,13 @@ export interface ScatterDoc {
      * tints its water with the region's under its camera (molen-earth's Earth view does).
      */
     water?: string;
+    /**
+     * Labels of `colors` a host's land palette does not repaint where this rule set applies: what
+     * the ground is made of in the region rather than a shade of the usual material (a school
+     * ground of bare earth, a stone cemetery, paved yards where most regions have lawn). A host
+     * palette (molen-earth's `style.landcover`) still restyles every other label.
+     */
+    fixed?: string[];
   };
   defaults: { avoid: ScatterAvoid; slopeMax: number; lod: ScatterLod };
   rules: ScatterRule[];
