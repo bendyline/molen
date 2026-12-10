@@ -15,10 +15,14 @@ import { planStreetTrees, type StreetTreeSite } from '../src/street-trees';
 const STREET_Z = 200;
 const CROSS_X = 300;
 
-function worldHouses(): [number, number][] {
+/**
+ * Houses 10 m square every 16 m, their fronts `front` m from Elm's centerline (13 m: set back
+ * behind front yards). A town centre's terrace stands at the back of the sidewalk instead.
+ */
+function worldHouses(front = 13): [number, number][] {
   const houses: [number, number][] = [];
   for (let x = 10; x < 400; x += 16)
-    for (const z of [STREET_Z - 18, STREET_Z + 18])
+    for (const z of [STREET_Z - front - 5, STREET_Z + front + 5])
       if (Math.abs(x - CROSS_X) > 14) houses.push([x, z]);
   return houses;
 }
@@ -43,7 +47,15 @@ function clipLine(
 function tileAt(
   origin: [number, number],
   size: number,
-  extra: { footway?: number; pois?: TerrainSemanticTile['pois']; name?: string } = {},
+  extra: {
+    footway?: number;
+    pois?: TerrainSemanticTile['pois'];
+    name?: string;
+    /** Meters from Elm's centerline to the house fronts (default 13). */
+    front?: number;
+    /** Half the houses' width along the street (default 5; 7.5 is a terrace). */
+    half?: number;
+  } = {},
 ): TerrainSemanticTile {
   const buffer = 20;
   const inside = (x: number, z: number): boolean =>
@@ -92,17 +104,18 @@ function tileAt(
         ),
       ],
     });
-  const buildings: TerrainBuildingFeature[] = worldHouses()
+  const half = extra.half ?? 5;
+  const buildings: TerrainBuildingFeature[] = worldHouses(extra.front)
     .filter(([x, z]) => inside(x, z))
     .map(([x, z]) => ({
       class: 'building',
       polygons: [
         {
           outer: [
-            [x - 5, z - 5],
-            [x + 5, z - 5],
-            [x + 5, z + 5],
-            [x - 5, z + 5],
+            [x - half, z - 5],
+            [x + half, z - 5],
+            [x + half, z + 5],
+            [x - half, z + 5],
           ].map(([px, pz]) => [
             ((px as number) - origin[0]) / size,
             ((pz as number) - origin[1]) / size,
@@ -210,6 +223,64 @@ describe('planStreetTrees', () => {
     }
   });
 
+  it('stands in a pit at the curb where buildings meet the sidewalk', () => {
+    const origin: [number, number] = [0, 0];
+    const frame = { tileSize: 400, origin };
+    // A town centre: a terrace (1 m gaps) whose fronts stand 6.5 m out, 1.5 m behind the 1.8 m
+    // sidewalk, so the verge a row takes (6.33 m) is within 2 m of the wall.
+    const core = tileAt(origin, 400, { front: 6.5, half: 7.5 });
+    const rows = planStreetTrees(core, frame, { rows: 1, fill: 1 }).filter(
+      (site) => Math.abs(site.dx) > 0.9,
+    );
+    expect(rows.length).toBeGreaterThan(20);
+    expect(rows.every((site) => site.planting === 'pit')).toBe(true);
+    // 1 m behind the 0.18 m curb of a 6 m street, on both sides, at the row's spacing.
+    for (const site of rows)
+      expect(Math.abs(Math.abs(site.z - STREET_Z) - 4.18)).toBeLessThan(0.01);
+    expect(rows.some((site) => site.z < STREET_Z)).toBe(true);
+    expect(rows.some((site) => site.z > STREET_Z)).toBe(true);
+    // The wall, 2.3 m behind the trunk, leaves a pit tree a narrower crown than a row's 6-8 m
+    // (away from the open corner lots by Oak Avenue, where the terrace stops).
+    for (const site of rows)
+      if (Math.abs(site.x - CROSS_X) > 25) expect(site.crown).toBeLessThan(4);
+    // A stretch left to its yards has none there: its owners' trees stand in pits too, at a
+    // yard's share and stray, so the street keeps the trees it would have had, not more.
+    const yards = planStreetTrees(core, frame, { rows: 0 }).filter(
+      (site) => Math.abs(site.dx) > 0.9,
+    );
+    expect(yards.length).toBeGreaterThan(3);
+    expect(yards.length).toBeLessThan(rows.length / 2);
+    expect(yards.every((site) => site.planting === 'pit')).toBe(true);
+    for (const site of yards)
+      expect(Math.abs(Math.abs(site.z - STREET_Z) - 4.18)).toBeLessThan(0.01);
+  });
+
+  it('plants no pit where the sidewalk is too narrow for one, nor in a suburb', () => {
+    const origin: [number, number] = [0, 0];
+    const frame = { tileSize: 400, origin };
+    // Fronts 4.5 m out: a pit 4.18 m out would stand against the wall. (The open corner lots by
+    // Oak Avenue, where the terrace stops, still take a yard tree.)
+    const narrow = tileAt(origin, 400, { front: 4.5, half: 7.5 });
+    for (const options of [
+      { rows: 1, fill: 1 },
+      { rows: 0, yards: 1 },
+    ])
+      for (const site of planStreetTrees(narrow, frame, options).filter(
+        (entry) => Math.abs(entry.dx) > 0.9,
+      )) {
+        expect(site.planting).not.toBe('pit');
+        expect(Math.abs(site.x - CROSS_X)).toBeLessThan(25);
+      }
+    // Houses behind front yards: rows on the verge and trees in the yards, never a pit, even
+    // where a yard tree meets a house (its verge was free: that tree is the owner's, and lost).
+    for (const options of [{ rows: 1, fill: 1 }, { rows: 0, yards: 1 }, {}])
+      expect(
+        planStreetTrees(tileAt(origin, 400), frame, options).some(
+          (site) => site.planting === 'pit',
+        ),
+      ).toBe(false);
+  });
+
   it('leaves a street without a row to its front yards: a few trees, off the grid', () => {
     const origin: [number, number] = [0, 0];
     const frame = { tileSize: 400, origin };
@@ -269,9 +340,14 @@ describe('planStreetTrees', () => {
   });
 
   it('is the same planting whichever way the world is cut into tiles', () => {
-    for (const options of [{ rows: 1, fill: 0.7 }, { rows: 0, yards: 1 }, {}]) {
+    const cases = [{ rows: 1, fill: 0.7 }, { rows: 0, yards: 1 }, {}].flatMap((options) => [
+      { options, extra: {} },
+      // A town centre, where trees stand in pits.
+      { options, extra: { front: 6.5, half: 7.5 } },
+    ]);
+    for (const { options, extra } of cases) {
       const whole = planStreetTrees(
-        tileAt([0, 0], 400),
+        tileAt([0, 0], 400, extra),
         { tileSize: 400, origin: [0, 0] },
         options,
       );
@@ -282,7 +358,7 @@ describe('planStreetTrees', () => {
         [200, 200],
       ].flatMap(([x, z]) =>
         planStreetTrees(
-          tileAt([x as number, z as number], 200),
+          tileAt([x as number, z as number], 200, extra),
           { tileSize: 200, origin: [x as number, z as number] },
           options,
         ),

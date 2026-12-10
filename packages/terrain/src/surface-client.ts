@@ -20,6 +20,7 @@ import {
   terrainLinePath,
   terrainPaintBeneath,
 } from './linear-features';
+import { TERRAIN_PAVING_TONE, terrainPavingAreaTone, terrainPavingTone } from './paving-tone';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { isTerrainMonorail } from './rail-features';
@@ -308,6 +309,11 @@ export function createTerrainSurfaceObject(
     color: style.parking,
     surface: TERRAIN_SURFACE_KIND.parking,
   };
+  // Paving is resurfaced a stretch and a lot at a time: each stretch of paved road and each lot
+  // takes a tone of its own about the style's color (paving-tone.ts), from tile-local X/Z.
+  const pavingStops = style.pavingTone ?? TERRAIN_PAVING_TONE;
+  const roadTone = (x: number, z: number): number =>
+    terrainPavingTone(context.origin[0] + x, context.origin[1] + z, pavingStops);
   const group = new THREE.Group();
   group.name = 'semantic:surfaces';
   // Draped over the ground: receives sun shadows, never casts them onto itself.
@@ -854,6 +860,10 @@ export function createTerrainSurfaceObject(
       maxElements: Math.max(0, remaining - parkingReserve),
       spacing: 3,
       filter,
+      // Markings fade into the stretch of road they lie on, at its tone.
+      ...(spec.surface === TERRAIN_SURFACE_KIND.paint && spec.beneath === roadBeneath
+        ? { tone: roadTone }
+        : {}),
       ...(bridgeProfiles.has(road)
         ? { heightAt: bridgeProfiles.get(road), followGrid: !road.feature.bridge }
         : {}),
@@ -1106,7 +1116,9 @@ export function createTerrainSurfaceObject(
   // under a parking lot's 0.3 m too: at 2 cm under the street a circle lay in the lot's plane.
   for (const circle of network.turningCircles) {
     const start = roads.vertexCount;
-    const color = new THREE.Color(style.road);
+    const color = new THREE.Color(style.road).multiplyScalar(
+      roadTone(circle.center[0], circle.center[1]),
+    );
     const ring = circle.outline;
     for (let i = 0; i < ring.length; i++)
       roads.polygon(
@@ -1176,6 +1188,7 @@ export function createTerrainSurfaceObject(
         ...clipPath,
         heightAt: bridgeProfiles.get(road),
         followGrid: !road.feature.bridge,
+        ...(surface === TERRAIN_SURFACE_KIND.road ? { tone: roadTone } : {}),
       },
     );
     // Draw only the exposed shoulder edges, avoiding a second sheet beneath the asphalt. They
@@ -1200,6 +1213,8 @@ export function createTerrainSurfaceObject(
             ...clipPath,
             heightAt: bridgeProfiles.get(road),
             followGrid: !road.feature.bridge,
+            // A freeway's paved shoulder is resurfaced with its lanes.
+            ...(road.kind === 'motorway' && !road.unpaved ? { tone: roadTone } : {}),
           },
         );
     if (!detailed) continue;
@@ -1698,16 +1713,31 @@ export function createTerrainSurfaceObject(
   ];
 
   const white = new THREE.Color(style.white);
-  const roadPaint = terrainPaintBeneath(roadBeneath);
-  /** A road mark's `stroke` is its narrowest dimension, meters: what fades it with distance. */
+  /**
+   * A road mark's `stroke` is its narrowest dimension, meters: what fades it with distance, into
+   * the road at the tone of the stretch it lies on.
+   */
   const paintPolygon = (
     points: readonly TerrainSemanticPoint[],
     lift: number,
     stroke: number,
   ): void => {
     const start = marks.vertexCount;
+    let cx = 0,
+      cz = 0;
+    for (const p of points) {
+      cx += p[0] / points.length;
+      cz += p[1] / points.length;
+    }
     marks.polygon(points, white, lift);
-    marks.surfaceSince(start, TERRAIN_SURFACE_KIND.paint, undefined, stroke, 0, roadPaint);
+    marks.surfaceSince(
+      start,
+      TERRAIN_SURFACE_KIND.paint,
+      undefined,
+      stroke,
+      0,
+      terrainPaintBeneath(roadBeneath, roadTone(cx, cz)),
+    );
   };
   /**
    * A lane arrow centered at (x, z), pointing along (fx, fz): straight (`turn` 0) or turning to
@@ -2132,8 +2162,20 @@ export function createTerrainSurfaceObject(
     const kind = areaKind(feature.class, feature.subclass);
     if (!kind) continue;
     for (const polygon of feature.polygons) {
-      const color =
-        kind === 'parking' ? style.parking : kind === 'plaza' ? style.plaza : style.path;
+      // A lot takes one tone, from where its middle lies; its fringe and its bays' lines fade
+      // into that tone.
+      let lotBeneath = parkingBeneath;
+      let color = kind === 'parking' ? style.parking : kind === 'plaza' ? style.plaza : style.path;
+      if (kind === 'parking' && pavingStops > 0) {
+        const [minU, minV, maxU, maxV] = polygonBounds(polygon);
+        const tone = terrainPavingAreaTone(
+          context.origin[0] + ((minU + maxU) / 2) * context.tileSize,
+          context.origin[1] + ((minV + maxV) / 2) * context.tileSize,
+          pavingStops,
+        );
+        color = `#${new THREE.Color(style.parking).multiplyScalar(tone).getHexString()}`;
+        lotBeneath = { ...parkingBeneath, color };
+      }
       // Pedestrian areas can overlap mapped or inferred parking. Distinct heights
       // keep those different-colored fills from competing in the depth buffer.
       const elevation = kind === 'parking' ? 0.3 : kind === 'plaza' ? 0.38 : 0.4;
@@ -2329,7 +2371,7 @@ export function createTerrainSurfaceObject(
                   color: style.white,
                   elevation: 0.345,
                   surface: TERRAIN_SURFACE_KIND.paint,
-                  beneath: parkingBeneath,
+                  beneath: lotBeneath,
                 });
               }
             }

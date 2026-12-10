@@ -609,6 +609,14 @@ gets variation from cheap sources rather than from per-polygon textures:
   The same noise raises a few centimeters of relief that catches the sun. Finer layers fade out
   before they fall below a pixel. It costs no geometry, texture or upload. The Earth view uses
   it by default; the World Explorer's `?ground=flat` turns it off for comparison.
+  Near-neutral grey ground (paved land cover: yards, works, aprons, the paving between a dense
+  block's buildings) is also cut into lots about 32 m across, the cells of a grid whose edges
+  wander a few meters, and each lot takes one tone, up to 0.7 stops lighter or darker, uniform
+  in stops so the median stays the palette's color: paving is laid and sealed lot by lot, and one
+  flat grey drew a single peak of lightness where aerial photographs spread from near-black fresh
+  asphalt to pale concrete. Lot edges are crisp: soft plateaus of value noise read as cloud
+  shadows or camouflage from the air. Warm greys, sand, soil and green ground keep their tone;
+  it is two noise lookups and a hash, skipped elsewhere.
 - **Soft class boundaries.** Neighboring land classes interpenetrate over about 9 m along a
   ragged, noise-driven edge instead of meeting along a straight polygon edge, broken into
   half-meter tufts and then blade-scale specks close to the camera; within the last few meters
@@ -633,6 +641,8 @@ instead of ending on a ruled line: grass blades and tufts of lawn over cast pavi
 
 Variation is felt, not seen. Patch edges are gradual and patch contrast stays within about ±6%,
 so ground detail never reads as camouflage, craters or stripes from a few hundred meters up.
+Paving's tone is the exception: one lot or stretch of road differs from the next as much as real
+paving does, as one roof differs from its neighbor.
 
 ## Streets, lots and yards
 
@@ -648,7 +658,11 @@ they carry the trainset as much as any model.
   ([street trees and curbside parking](surface-rendering.md#street-trees)).
 - **Paving is quiet.** Sidewalks sit at 62–70% lightness and curbs no higher than 75%, so roofs,
   not paving, are the lightest things from the air. Markings appear at the size they are painted
-  and fade before they fall under a pixel. Distant streets stay asphalt grey.
+  and fade before they fall under a pixel. Distant streets stay asphalt grey, but never one grey:
+  each stretch of road and each lot was resurfaced at its own time, so it is drawn up to about a
+  stop lighter or darker than its neighbor, from fresh near-black asphalt to weathered, patched
+  grey, with the median at the style's color
+  ([paving tone](surface-rendering.md#paving-tone)).
 - **A lot is used.** Stall paint, cars at an occupancy that fits the use and the hour, end
   islands with a tree, and lamp standards. Beyond a few hundred meters cars become color
   patches, never nothing.

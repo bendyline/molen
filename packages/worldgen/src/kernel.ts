@@ -155,6 +155,7 @@ export type {
   ScatterLod,
   ScatterPopulation,
   ScatterRule,
+  ScatterSurfaceSeason,
   ScatterTint,
 } from './kernel/scatter-types';
 export { registerWorldgenSchemas } from './kernel/schema';
@@ -178,6 +179,7 @@ export type {
   StylePackDoc,
   StylePackImport,
 } from './kernel/stylepack-types';
+export { hemisphereMonth, surfaceInMonth, surfaceSeason } from './kernel/surface-seasons';
 export { readTurfRow, sampleTurfCover, turfCoverArea } from './kernel/turf';
 export type {
   BoardFace,

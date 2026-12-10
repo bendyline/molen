@@ -1,3 +1,4 @@
+import { surfaceInMonth } from '@bendyline/molen-worldgen/kernel';
 import { describe, expect, it } from 'vitest';
 import { hostLandcoverColors, regionalLandColors } from '../src/client/renderers';
 
@@ -59,6 +60,25 @@ describe('regional land colors under a host palette', () => {
       ...plain.colors,
       ...host,
     });
+  });
+
+  it("keeps a season's colors over the host palette while it lasts", () => {
+    const pacific = {
+      default: '#344947',
+      colors: { grass: '#2f5440', park: '#2f5440', residential: '#4a6150' },
+      seasons: [{ title: 'dry summer', months: [7, 8, 9], colors: { grass: '#9a8a62' } }],
+    };
+    const lawns = { grass: '#647e5a', park: '#647e5a', residential: '#506353' };
+    expect(regionalLandColors(surfaceInMonth(pacific, 8, false), lawns)).toMatchObject({
+      grass: '#9a8a62',
+      park: '#647e5a',
+      residential: '#506353',
+    });
+    // Outside it, and with no month, the host restyles the grass as before.
+    expect(regionalLandColors(surfaceInMonth(pacific, 10, false), lawns).grass).toBe('#647e5a');
+    expect(regionalLandColors(surfaceInMonth(pacific, undefined, false), lawns).grass).toBe(
+      '#647e5a',
+    );
   });
 
   it('ignores a fixed label the region gives no color', () => {

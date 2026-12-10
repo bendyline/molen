@@ -351,6 +351,34 @@ Composable ecological and architectural channels with explicit dependency versio
               },
               "tropical": {
                 "type": "boolean"
+              },
+              "soil": {
+                "description": "The region's soil between rows and on bare ground, in place of each crop's own.",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "plots": {
+                "description": "Smallholdings: on the finest tiles each field is divided into plots about this size, laid along the field's edges, each with its own crop from the mixture. A visual prior, not surveyed parcels.",
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "minimum": 4,
+                    "maximum": 500,
+                    "description": "Plot width across its rows, in meters."
+                  },
+                  "length": {
+                    "type": "number",
+                    "minimum": 4,
+                    "maximum": 1000,
+                    "description": "Plot length along its rows, in meters."
+                  }
+                },
+                "required": [
+                  "width",
+                  "length"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -454,6 +482,49 @@ Composable ecological and architectural channels with explicit dependency versio
                 "items": {
                   "type": "string",
                   "minLength": 1
+                }
+              },
+              "seasons": {
+                "description": "Colors some labels take for part of the year here, such as the straw of unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn only when the host names a month (molen-earth's vegetationMonth); without one the ground keeps `colors`. A season is what the ground is made of in those months, so like `fixed` a host's land palette does not repaint its labels while it lasts. Seasons may not share a month.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "What the season is, for people: 'dry summer'."
+                    },
+                    "months": {
+                      "minItems": 1,
+                      "maxItems": 11,
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 12
+                      },
+                      "description": "Calendar months 1..12 north of the equator; south of it the same season falls six months later."
+                    },
+                    "colors": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "pattern": "^#[0-9a-fA-F]{6}$"
+                      },
+                      "description": "Label to '#rrggbb' while the season lasts; open_ground is also the surface's default."
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "months",
+                    "colors"
+                  ],
+                  "additionalProperties": false
                 }
               }
             },
@@ -1221,6 +1292,10 @@ Composable ecological and architectural channels with explicit dependency versio
             "type": "integer",
             "minimum": 2,
             "maximum": 11
+          },
+          "continuous": {
+            "description": "Grown in succession the year round (market-garden vegetables): each field or plot is at its own stage, whatever the month.",
+            "type": "boolean"
           }
         },
         "required": [

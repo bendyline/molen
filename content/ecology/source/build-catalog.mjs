@@ -1058,6 +1058,26 @@ Object.assign(pacificCoastal.colors, {
 // frames (AERIAL-IMPLEMENTATION.md, "Aerial color calibration"), where the region's water tint
 // was a setting of the sample alone until hosts read it from here.
 pacificCoastal.water = '#071f2b';
+// The Puget, Willamette and northern California lowlands have dry summers (Koppen Csb): mapped
+// grass nobody waters (verges, airfield infields, rough parkland) cures to straw from July and
+// greens again with the September and October rains. NAIP of August 2017, a record dry Seattle
+// summer, shows Boeing Field's infield 93% tan at a mean reflectance of #9f8a63 (August 2015
+// agrees; October 2019 shows it green), and the open ground of Seattle's parks half tan (#948d76),
+// as many of their lawns go unwatered (Qualla's area review of c23n, December 2026). A season, so
+// it is drawn only when the host names a month; without one the grass keeps the growing season's
+// green. Natural meadow and grassland are left green: in these ecoregions most of them stand in
+// the Cascades' subalpine, where August is the meadows' flowering, not their curing. The
+// hypermaritime north (southeast Alaska, Haida Gwaii) has wet summers and no such season.
+const pacificDrySummer = {
+  ...pacificCoastal,
+  seasons: [
+    {
+      title: 'dry summer',
+      months: [7, 8, 9],
+      colors: { grass: '#968661' },
+    },
+  ],
+};
 // Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) on GSI's seamless aerial photographs,
 // measured in Tokyo's area review (Qualla, xn76, December 2026: ground nothing maps, school
 // grounds, cemeteries and Tokyo Bay over 16 sites). There are almost no lawns in a Japanese
@@ -1142,6 +1162,16 @@ dry.detail = {
   barren: [0.2, 0.3],
   residential: [0.1, 0.35],
   industrial: [0.04, 0.4],
+};
+// Mediterranean climates (Koppen Csa/Csb: California, the Mediterranean basin, central Chile, the
+// Cape, southwest Australia) have long dry summers: mapped grass nobody waters (verges, roundabouts,
+// rough parkland) cures from June to September, to the straw the habitat's wild grassland already
+// wears. Parks, pitches and gardens keep the watered green above. Natural meadow and grassland are
+// that straw all year in this palette. Months are the northern calendar's; south of the equator
+// the season falls in December to March.
+const drySummer = {
+  ...dry,
+  seasons: [{ title: 'dry summer', months: [6, 7, 8, 9], colors: { grass: dry.colors.grassland } }],
 };
 // Delhi under Sentinel-2: dusty dark-brown ground and olive lawns between dense canopy.
 // Surface reflectance there is low (about 0.08 across the Central Vista frame): dust, smog-dulled
@@ -1289,7 +1319,7 @@ habitat(
   ['cork_oak', 'pine'],
   ['chaparral'],
   ['dry_grass'],
-  { surface: dry, forestDensity: 90, orchard: ['olive'] },
+  { surface: dry, surfacePalette: drySummer, forestDensity: 90, orchard: ['olive'] },
 );
 habitat(
   'desert',
@@ -1452,7 +1482,7 @@ habitat(
   {
     priority: 40,
     surface: wet,
-    surfacePalette: pacificCoastal,
+    surfacePalette: pacificDrySummer,
     forestDensity: 175,
     // Eastside yards and greenbelts keep their retained Douglas-fir and cedar; planted maples
     // are the minority that colours in October.
@@ -1524,7 +1554,7 @@ habitat(
   ['eucalyptus', 'mallee'],
   ['chaparral'],
   ['dry_grass'],
-  { priority: 20, surface: dry, forestDensity: 80 },
+  { priority: 20, surface: dry, surfacePalette: drySummer, forestDensity: 80 },
 );
 habitat(
   'fynbos',
@@ -1533,7 +1563,7 @@ habitat(
   ['dry_tropical'],
   ['heath', 'chaparral'],
   ['dry_grass'],
-  { priority: 20, surface: dry, forestDensity: 30, scrubDensity: 100 },
+  { priority: 20, surface: dry, surfacePalette: drySummer, forestDensity: 30, scrubDensity: 100 },
 );
 habitat(
   'american_desert',
@@ -1606,7 +1636,7 @@ habitat(
   ['oak', 'pine'],
   ['chaparral'],
   ['dry_grass'],
-  { priority: 40, surface: dry, forestDensity: 80 },
+  { priority: 40, surface: dry, surfacePalette: drySummer, forestDensity: 80 },
 );
 habitat(
   'mediterranean_basin',
@@ -1618,6 +1648,7 @@ habitat(
   {
     priority: 20,
     surface: dry,
+    surfacePalette: drySummer,
     forestDensity: 90,
     parkTrees: ['olive', 'stone_pine', 'cypress'],
     orchard: ['olive'],

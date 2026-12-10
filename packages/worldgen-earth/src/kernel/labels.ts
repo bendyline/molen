@@ -39,7 +39,7 @@ export function landcoverLabel(feature: TerrainLandcoverFeature): string {
     feature.trees ? `trees:${feature.trees}` : '',
     feature.irrigated === true ? 'irrigated' : '',
     feature.cultivation
-      ? `agricultural_field ${agricultureFieldLabel(feature.cultivation.fieldId)}`
+      ? `agricultural_field ${agricultureFieldLabel(feature.cultivation.planting ?? feature.cultivation.fieldId)}`
       : '',
   ]
     .filter(Boolean)

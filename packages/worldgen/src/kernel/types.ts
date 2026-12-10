@@ -374,6 +374,12 @@ export interface ModelPlacementRequest {
   scale?: Vec3;
   /** Instance tint as sRGB-encoded red, green and blue in 0..1; default white (the model's own). */
   color?: Vec3;
+  /**
+   * World units the model's base stands above the ground sampled at `at` (default 0): a beam of
+   * a crane or a gantry drawn as a `builtin:box`, a sign on a pole. The ground is sampled at `at`
+   * alone, so a lifted part spanning a slope or a shore keeps one height.
+   */
+  lift?: number;
 }
 export type YardFenceKind = 'timber' | 'masonry' | 'rail';
 export interface BuildingApproach {

@@ -726,12 +726,12 @@ Containment is a spatial inference because stock Protomaps does not publish pare
 ### Street trees
 
 Built-up streets get a row of trees along each side, behind the sidewalk or in the planting strip
-beside a mapped one. The Earth adapter plants them with the scatter pass (`streetTreeRequests` in
+beside a mapped one, or in pits in the sidewalk where buildings stand at the back of the walk. The Earth adapter plants them with the scatter pass (`streetTreeRequests` in
 `@bendyline/molen-worldgen-earth/kernel`) on sites from molen-terrain's `planStreetTrees`, which
 the surface reads too, so its poles and curbside cars keep clear. Each site's species comes from
 the region's ecology: the broadleaves and palms at least 5 m tall that its `street_trees`, `park`
 or `home_canopy` rules grow there, with the planted street forms (`street_*`, `avenue_*`)
-favoured, one species to each finest tile. Where the ecology grows no such tree, or a view has no
+favoured, one species to each finest tile (a pit takes its tile's row species). Where the ecology grows no such tree, or a view has no
 regional ecology, there are none.
 
 Street trees are prop requests placed ahead of the scatter: at most 25% of a finest tile's
@@ -801,6 +801,38 @@ Palettes name the added classes like any other land cover. `LAND_SITE_COLORS` su
 under the pack's and the host's colors: irrigated turf keeps one green in every habitat, so a
 desert course is green fairways in tan rough. Added ground has crisp edges, and no vegetation rule
 plants on it unless a pack names its class.
+
+### Container terminals
+
+A port's container yard is rarely mapped as more than an outline, and a basemap's land use often
+carries no port at all, so `containerYards(tile, geometry)` from
+`@bendyline/molen-worldgen-earth/kernel` lays one out from what a tile does say. It returns
+container stacks and quay cranes as tinted `builtin:box` placements (`props`), and the blocks as
+rings (`exclusions`) that plants keep off. The batch adapter calls it at the finest level, on the
+mapped tile, so a building request and a scatter-only one agree; stacks take at most two fifths of
+the tile's instances (`maxStacks`, never more than `MOST_STACKS`, 4,000), and past that whole
+regions of a yard stay bare. `tileQuays(tile, geometry)` returns the quays it found.
+
+| Step | Rule |
+| --- | --- |
+| Quay | A straight edge of a water polygon of 3 ha or more: 150 m of shore within 4° and 3 m of a line, with water 100 m out from it (a basin or the sea; a canal is no berth) |
+| Yard | Within 420 m of a quay on its land side: ground the tile names a port (`port`, `harbour` or `container_terminal`, as class or subclass), or unmapped or `industrial` ground whose built-up evidence (`TerrainSemanticTile.builtUp`, read over land) is 30% or more and 18 points above the mapped footprints' coverage. Never ground under another mapped use, nor within 45 m of a residential street |
+| Rows | Containers end-on to the quay, 2.75 m apart, 30 rows to a block and a 10 m lane between blocks. Each row is laid inland from a 34 m apron slot by slot: a mapped way or building is a lane, four boxes without one are followed by a 15 m lane, and the row ends at a public road (motorway, trunk, primary, secondary, tertiary) or past 30 m that is not yard. A block with fewer than 12 slots of yard in all its rows (a lot by the shore) stays bare |
+| Stacks | One box per stack: 2.44 m wide, 12.19 m long (or a pair of 6.06 m), 2.59 m a tier. A region of a yard about a block across is 80–100% full (one in twelve empty) and stands 2–4 high, three stacks in ten one higher or lower. A dozen weathered line colors, white and grey commonest |
+| Cranes | Every 85 m along a quay where the tile's own ground behind is yard, three in five stations: legs 30 m apart across the apron and 17 m along it, a boom 40 m up reaching 52 m over the water and 26 m behind, an apex, a machinery house and a trolley, in one of four liveries per 1.5 km of quay. Beams stand on `ModelPlacementRequest.lift`: world units above the ground sampled at `at`, so a beam keeps one height over a shore |
+
+Rows and crane stations sit on a lattice along the quay, at a fixed projected pitch from a world
+origin and turned to the quay's direction rounded to 2°; each block measures inland from the quay
+line at its middle. Two tiles of one terminal draw the same rows, and every stack, crane and beam
+belongs to the tile its base is in. A third argument `{ seed }` re-rolls fill, heights, colors and
+liveries.
+
+What it reads as: from the air a terminal's colored stripes, its lanes and its row of cranes, and
+from a truck lane walls of boxes and gantries against the sky (Shinagawa, Tokyo, mapped with no
+land use; Harbor Island, Seattle, mapped `industrial`). Limits: boxes are drawn, not solid, so a
+walker passes through stacks and crane legs; one box per stack shows no seams between tiers; a quay
+is found in the tile's own water, so ground beyond its tile from a quay (more than the source's
+clip buffer away) stays paved; coarser tiles draw no containers.
 
 ## 8. Budgets and quality
 

@@ -31,6 +31,14 @@ export {
   normalizeBusinessName,
 } from './kernel/business-names';
 export { associateBusinesses } from './kernel/businesses';
+export {
+  type ContainerQuay,
+  type ContainerYardOptions,
+  type ContainerYards,
+  containerYards,
+  PORT_LAND_CLASSES,
+  tileQuays,
+} from './kernel/container-yards';
 export type {
   EcologyArea,
   EcologyAtlasDoc,

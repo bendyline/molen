@@ -103,6 +103,24 @@ export interface ScatterRule {
   layer?: 'canopy' | 'understory' | 'groundcover' | 'agriculture' | 'garden';
 }
 
+/**
+ * A season of a region's ground (`ScatterDoc.surface.seasons`): the months it lasts and the
+ * colors labels take meanwhile. A season is what the ground is made of in those months (cured
+ * grass is straw, not a pale shade of turf), so, like `surface.fixed`, a host's land palette does
+ * not repaint its labels while it lasts.
+ */
+export interface ScatterSurfaceSeason {
+  /** What the season is, for people: `dry summer`. */
+  title: string;
+  /**
+   * Calendar months 1..12 north of the equator. South of it the same season falls six months
+   * later (a Chilean or Cape dry summer is December to March), as molen's plant calendar has it.
+   */
+  months: number[];
+  /** Label to `'#rrggbb'` while the season lasts (`open_ground` is also the surface's default). */
+  colors: Record<string, string>;
+}
+
 export interface ScatterDoc {
   format: 'molen/scatter@1';
   id: string;
@@ -128,6 +146,14 @@ export interface ScatterDoc {
      * palette (molen-earth's `style.landcover`) still restyles every other label.
      */
     fixed?: string[];
+    /**
+     * Colors some labels take for part of the year where this rule set applies: the straw of
+     * unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn
+     * only when the host names a month (molen-earth's `vegetationMonth`); without one the ground
+     * keeps `colors`, the green of the growing season. See `ScatterSurfaceSeason` and
+     * `surfaceInMonth`.
+     */
+    seasons?: ScatterSurfaceSeason[];
   };
   defaults: { avoid: ScatterAvoid; slopeMax: number; lod: ScatterLod };
   rules: ScatterRule[];

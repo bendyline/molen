@@ -4,9 +4,12 @@ import {
   type TerrainLandcoverFeature,
 } from '@bendyline/molen-terrain/kernel';
 import { FLAT_GROUND, samplePlacements } from '@bendyline/molen-worldgen/kernel';
+import polygonClipping from 'polygon-clipping';
 import { describe, expect, it } from 'vitest';
 import {
   agricultureStage,
+  continuousStage,
+  fieldOrientation,
   prepareAgricultureTile,
   withAgricultureRules,
 } from '../src/kernel/agriculture';
@@ -223,5 +226,182 @@ describe('agricultural regions', () => {
     for (const model of corn.variants)
       for (const stage of ['sown', 'growing', 'ripe', 'stubble'])
         expect(environment.library.plants[`${model}.${stage}`]).toBeDefined();
+  });
+});
+
+describe('smallholdings', () => {
+  // Tokyo's western fringe, where GSI's photographs show plots of a few hundred square meters.
+  const [tx, tz] = projectWgs84(139.47, 35.53);
+  const tokyo = { ...geom, originX: tx, originZ: tz, size: 800 };
+  type Point = [number, number];
+  /** Meters about the tile's middle, turned `degrees` from east towards south, as tile [0, 1]. */
+  const turned = (points: Point[], degrees = 30, size = 800): Point[] => {
+    const r = (degrees * Math.PI) / 180;
+    return points.map(([u, v]) => [
+      0.5 + (u * Math.cos(r) - v * Math.sin(r)) / size,
+      0.5 + (u * Math.sin(r) + v * Math.cos(r)) / size,
+    ]);
+  };
+  // A 200 × 120 m field with a notch out of one corner.
+  const notched: Point[] = [
+    [-100, -60],
+    [100, -60],
+    [100, 60],
+    [0, 60],
+    [0, 0],
+    [-100, 0],
+  ];
+  const area = (ring: readonly Point[]) =>
+    Math.abs(
+      ring.reduce((sum, a, i) => {
+        const b = ring[(i + 1) % ring.length] as Point;
+        return sum + a[0] * b[1] - b[0] * a[1];
+      }, 0),
+    ) / 2;
+  const landArea = (features: readonly TerrainLandcoverFeature[]) =>
+    features.reduce(
+      (sum, feature) =>
+        sum +
+        feature.polygons.reduce(
+          (inner, p) =>
+            inner +
+            area(p.outer as Point[]) -
+            (p.holes ?? []).reduce((h, hole) => h + area(hole as Point[]), 0),
+          0,
+        ),
+      0,
+    );
+
+  it("finds a field's main direction from its own edges, not the tile's", () => {
+    expect(fieldOrientation([{ outer: turned(notched) }])).toBe(30);
+    expect(fieldOrientation([{ outer: turned(notched, 117) }])).toBe(27);
+    // A strip at 20 degrees clipped by the tile's left edge: that edge says nothing of the field.
+    const [cos, sin, tan] = [Math.cos(Math.PI / 9), Math.sin(Math.PI / 9), Math.tan(Math.PI / 9)];
+    const corner: Point = [0.3 - 0.1 * sin, 0.2 + 0.3 * tan + 0.1 * cos];
+    expect(
+      fieldOrientation([
+        { outer: [[0, 0.2], [0.3, 0.2 + 0.3 * tan], corner, [0, corner[1] - corner[0] * tan]] },
+      ]),
+    ).toBe(20);
+    expect(fieldOrientation([])).toBeUndefined();
+  });
+
+  it('divides a Japanese field into plots along its edges, each with its own crop', () => {
+    const outer = turned(notched);
+    const prepared = prepareAgricultureTile(
+      tileWith({ polygons: [{ outer }] }),
+      tokyo,
+      environment,
+    );
+    const plots = prepared.tile.landcover;
+    expect(plots.length).toBeGreaterThan(10);
+    // The plots cover the field exactly, no more and no less.
+    expect(landArea(plots)).toBeCloseTo(area(outer), 9);
+    for (const plot of plots) {
+      const cultivation = plot.cultivation;
+      if (!cultivation) throw new Error('A plot without cultivation');
+      expect(cultivation.source).toBe('molen.ecology.agriculture.japanese_smallholding');
+      expect(cultivation.fieldId.startsWith('map:field-17/plot:')).toBe(true);
+      expect(cultivation.planting).toBeDefined();
+      // The region's dark andosol, not the crops' generic loam.
+      expect(cultivation.soil).toBe('#565350');
+      expect(cultivation.rowAngle % 90).toBe(30);
+    }
+    expect(new Set(plots.map((plot) => plot.cultivation?.crop)).size).toBeGreaterThan(1);
+    expect(new Set(plots.map((plot) => plot.cultivation?.stage)).size).toBeGreaterThan(1);
+    // Plots sown alike share one scatter rule.
+    expect(prepared.rules.length).toBeLessThan(plots.length);
+    // Prepared again, the plots come back as they are.
+    expect(prepareAgricultureTile(prepared.tile, tokyo, environment)).toEqual(prepared);
+  });
+
+  it('divides a field crossing a tile edge the same way on both sides', () => {
+    // A 300 × 140 m field turned 30 degrees, centered on the edge between two tiles.
+    const field = turned(
+      [
+        [-150, -70],
+        [150, -70],
+        [150, 70],
+        [-150, 70],
+      ],
+      30,
+    ).map(([u, v]): Point => [tx + 400 + (u - 0.5) * 800, tz + 400 + (v - 0.5) * 800]);
+    const pieces = [0, 800].map((dx) => {
+      const left = tx + 400 + dx - 800;
+      const box: Point[] = [
+        [left, tz],
+        [left + 800, tz],
+        [left + 800, tz + 800],
+        [left, tz + 800],
+      ];
+      const [outer] = polygonClipping.intersection([field], [box])[0] ?? [];
+      if (!outer) throw new Error('The field misses a tile');
+      const tileGeom = { ...tokyo, originX: left };
+      const local = outer.slice(0, -1).map(([x, z]): Point => [(x - left) / 800, (z - tz) / 800]);
+      return prepareAgricultureTile(
+        tileWith({ polygons: [{ outer: local }] }),
+        tileGeom,
+        environment,
+      ).tile.landcover;
+    });
+    const [west = [], east = []] = pieces;
+    const eastById = new Map(east.map((plot) => [plot.cultivation?.fieldId, plot.cultivation]));
+    const shared = west.filter((plot) => eastById.has(plot.cultivation?.fieldId));
+    expect(shared.length).toBeGreaterThan(2);
+    for (const plot of shared) {
+      const other = eastById.get(plot.cultivation?.fieldId);
+      expect({ ...other, fieldId: '' }).toEqual({ ...plot.cultivation, fieldId: '' });
+    }
+    expect(landArea(west) + landArea(east)).toBeCloseTo((300 * 140) / (800 * 800), 9);
+  });
+
+  it('keeps coarser tiles and other regions whole', () => {
+    const outer = turned(notched);
+    const coarse = prepareAgricultureTile(
+      tileWith({ polygons: [{ outer }] }),
+      { ...tokyo, level: 13 },
+      environment,
+    );
+    expect(coarse.tile.landcover).toHaveLength(1);
+    expect(coarse.tile.landcover[0]?.cultivation?.planting).toBeUndefined();
+    // Iowa farms whole fields.
+    const iowa = prepareAgricultureTile(tileWith({ polygons: [{ outer }] }), geom, environment);
+    expect(iowa.tile.landcover).toHaveLength(1);
+    expect(iowa.tile.landcover[0]?.cultivation?.soil).toBe('#b0a07d');
+  });
+
+  it("keeps a continuous crop's plots at their own stages whatever the month", async () => {
+    const vegetables = environment.library.crops.get('molen.ecology.crop.vegetables');
+    expect(vegetables?.continuous).toBe(true);
+    const stages = new Set(
+      Array.from({ length: 40 }, (_, index) => continuousStage(`map:1/plot:${index}`)),
+    );
+    expect([...stages].sort()).toEqual(['growing', 'mature', 'sown', 'stubble']);
+    const inMonth = async (vegetationMonth: number) => {
+      const seasonal = createRegionalEnvironment(
+        {
+          atlas: await json('ecoregions.json'),
+          catalogs: [catalog],
+          vegetationMonth,
+        },
+        1,
+      );
+      return prepareAgricultureTile(
+        tileWith({ polygons: [{ outer: turned(notched) }] }),
+        tokyo,
+        seasonal,
+      ).tile.landcover.map((plot) => plot.cultivation);
+    };
+    const [january, july] = [await inMonth(1), await inMonth(7)];
+    january.forEach((winter, index) => {
+      const summer = july[index];
+      if (winter?.crop === 'molen.ecology.crop.vegetables')
+        expect(summer?.stage).toBe(winter.stage);
+      // Paddy follows its calendar: cleared in January, growing in July.
+      if (winter?.crop === 'molen.ecology.crop.rice') {
+        expect(winter.stage).toBe('stubble');
+        expect(summer?.stage).toBe('growing');
+      }
+    });
   });
 });

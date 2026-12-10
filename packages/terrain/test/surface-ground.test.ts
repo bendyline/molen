@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { expect, it } from 'vitest';
 import { Heightfield } from '../src/heightfield';
 import { sampleTerrainLine } from '../src/linear-features';
+import { TERRAIN_PAVING_TONE } from '../src/paving-tone';
 import { pointInPolygon } from '../src/polygon';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import {
@@ -68,6 +69,15 @@ function color(hit: THREE.Intersection): THREE.Color {
 function distance(a: THREE.Color, b: THREE.Color): number {
   return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
 }
+/** Asphalt of `base`'s color at some stretch's paving tone (one factor over every channel). */
+function paved(a: THREE.Color, base: THREE.Color): boolean {
+  const factor = a.r / base.r;
+  return (
+    factor >= 2 ** -TERRAIN_PAVING_TONE - 1e-6 &&
+    factor <= 2 ** TERRAIN_PAVING_TONE + 1e-6 &&
+    distance(a, base.clone().multiplyScalar(factor)) < 1e-6
+  );
+}
 it.each([
   false,
   true,
@@ -80,9 +90,7 @@ it.each([
     for (const z of [45.01, 46.8, 49.3, 52.7, 54.99]) {
       const road = hits(object, 'semantic:transportation', x, z);
       expect(road.length).toBeGreaterThan(0);
-      expect(road.every((h) => distance(color(h), new THREE.Color(palette.road)) < 1e-6)).toBe(
-        true,
-      );
+      expect(road.every((h) => paved(color(h), new THREE.Color(palette.road)))).toBe(true);
       expect(hits(object, 'surface:edges', x, z)).toHaveLength(0);
     }
   for (const z of [10.3, 44.99, 55.01, 89.7]) {
@@ -141,7 +149,7 @@ it('trims paths against curved road edges without deleting their approach', () =
   const roadColor = new THREE.Color(resolveTerrainSurfaceStyle().road);
   const along = hits(object, 'semantic:transportation', 55.07, 50.03);
   expect(along.length).toBeGreaterThan(0);
-  expect(along.every((h) => distance(color(h), roadColor) < 1e-6)).toBe(true);
+  expect(along.every((h) => paved(color(h), roadColor))).toBe(true);
   expect(hits(object, 'semantic:transportation', 55.07, 20.03).length).toBeGreaterThan(0);
   disposeTerrainSurfaceObject(object);
 });

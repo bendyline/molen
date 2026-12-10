@@ -55,6 +55,13 @@ export interface TerrainSurfaceStyle {
    * Shinkansen stay standard gauge.
    */
   railGauge?: number;
+  /**
+   * How far a stretch of paved road or a parking lot may be drawn lighter or darker than `road`
+   * or `parking`, in stops either way (0–2): fresh asphalt near black, weathered and patched
+   * paving pale. Symmetric in stops, so the median stays the style's color (see
+   * `terrainPavingTone`). Default `TERRAIN_PAVING_TONE` (1); 0 draws every stretch one tone.
+   */
+  pavingTone?: number;
 }
 
 const MODERN: Readonly<TerrainSurfaceStyle> = Object.freeze({
@@ -99,6 +106,7 @@ export const TERRAIN_SURFACE_STYLES: Readonly<
     shoulder: '#8c8866',
     roadWidthScale: 0.8,
     unpavedRoads: true,
+    pavingTone: 0,
     markings: false,
     sidewalks: false,
     crossings: false,
@@ -237,6 +245,11 @@ export function resolveTerrainSurfaceStyle(
   if (details.railElectrification !== undefined)
     result.railElectrification = details.railElectrification;
   if (details.railGauge !== undefined) result.railGauge = details.railGauge;
+  if (
+    result.pavingTone !== undefined &&
+    (!Number.isFinite(result.pavingTone) || result.pavingTone < 0 || result.pavingTone > 2)
+  )
+    throw new Error('pavingTone must be between 0 and 2 stops');
   if (
     result.railGauge !== undefined &&
     (!Number.isFinite(result.railGauge) || result.railGauge < 0.5 || result.railGauge > 2)

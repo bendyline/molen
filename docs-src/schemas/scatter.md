@@ -212,6 +212,49 @@ Label-keyed deterministic prop placement (density, clustering, slope and clearan
             "type": "string",
             "minLength": 1
           }
+        },
+        "seasons": {
+          "description": "Colors some labels take for part of the year here, such as the straw of unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn only when the host names a month (molen-earth's vegetationMonth); without one the ground keeps `colors`. A season is what the ground is made of in those months, so like `fixed` a host's land palette does not repaint its labels while it lasts. Seasons may not share a month.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What the season is, for people: 'dry summer'."
+              },
+              "months": {
+                "minItems": 1,
+                "maxItems": 11,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 12
+                },
+                "description": "Calendar months 1..12 north of the equator; south of it the same season falls six months later."
+              },
+              "colors": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "description": "Label to '#rrggbb' while the season lasts; open_ground is also the surface's default."
+              }
+            },
+            "required": [
+              "title",
+              "months",
+              "colors"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [

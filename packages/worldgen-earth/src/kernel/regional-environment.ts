@@ -4,6 +4,7 @@ import {
   type ScatterDoc,
   seasonalPlantId,
   seasonalPlantPresets,
+  surfaceInMonth,
   type WorldgenBatchInput,
 } from '@bendyline/molen-worldgen/kernel';
 import { agriculturalPlantPresets } from './agriculture';
@@ -28,7 +29,10 @@ import {
 export interface RegionalEnvironmentDocs {
   atlas?: EcologyAtlasDoc;
   catalogs: RegionalCatalogDoc[];
-  /** Explicit 1..12 calendar month; omission retains neutral leaf-on appearance. */
+  /**
+   * Explicit 1..12 calendar month; omission retains neutral leaf-on appearance. It also chooses
+   * the ground's season (`surface.seasons`): the straw of a dry summer is drawn only in its months.
+   */
   vegetationMonth?: number;
   wildlifeRanges?: WildlifeRangesDoc;
 }
@@ -41,8 +45,17 @@ export interface RegionalEnvironment {
   readonly library: RegionalLibrary;
   readonly wildlifeRanges: WildlifeRangeResolver | undefined;
   at(x: number, z: number): RegionalSelection;
-  /** Vegetation/ground channel only; avoids unrelated architectural polygon lookups. */
+  /**
+   * Vegetation/ground channel only; avoids unrelated architectural polygon lookups. With a
+   * `vegetationMonth` its `surface` is the ground in that month (`ground`), as from `at`.
+   */
   scatterAt(x: number, z: number): ScatterDoc | undefined;
+  /**
+   * A rule set's ground at `z` in this environment's month: its season's colors when one holds
+   * there (`surfaceInMonth`, the hemisphere from `z`), else `surface` itself. For callers that
+   * select rule sets themselves (`library.select`); `at` and `scatterAt` already apply it.
+   */
+  ground(surface: ScatterDoc['surface'], z: number): ScatterDoc['surface'];
   agricultureAt(x: number, z: number): RegionalSelection;
   modelAt(model: string, x: number, z: number): string;
   seasonAt(z: number): PlantSeason;
@@ -76,6 +89,24 @@ export function createRegionalEnvironment(
     ),
   };
   const seasonAt = plantCalendar(docs.vegetationMonth, metersPerUnit);
+  const month = docs.vegetationMonth;
+  // South of the equator: the plant calendar's convention (Web Mercator z grows southward).
+  const southern = (z: number): boolean => z > 0;
+  const ground = (surface: ScatterDoc['surface'], z: number): ScatterDoc['surface'] =>
+    surfaceInMonth(surface, month, southern(z));
+  // One document per rule set and hemisphere, so a selection's identity holds from call to call.
+  const seasonal = new Map<string, ScatterDoc>();
+  const inSeason = (doc: ScatterDoc | undefined, z: number): ScatterDoc | undefined => {
+    if (doc === undefined || month === undefined || doc.surface.seasons === undefined) return doc;
+    const key = `${doc.id}:${southern(z) ? 's' : 'n'}`;
+    let found = seasonal.get(key);
+    if (found === undefined) {
+      const surface = ground(doc.surface, z);
+      found = surface === doc.surface ? doc : { ...doc, surface };
+      seasonal.set(key, found);
+    }
+    return found;
+  };
   const treelineAt = alpineTreeline(metersPerUnit);
   const modelAt = (model: string, _x: number, z: number): string => {
     const plant = source.plants[model];
@@ -100,13 +131,18 @@ export function createRegionalEnvironment(
   const selectAt = (x: number, z: number, architectural: boolean): RegionalSelection => {
     const ecoregion = ecology?.resolve(x, z);
     const regionId = architectural ? regions?.resolve(x, z)?.id : undefined;
-    const key = `${ecoregion?.id ?? '-'}:${regionId ?? '-'}`;
+    // With a month the ground differs by hemisphere (a season's months fall six later south).
+    const half = month === undefined ? '' : southern(z) ? ':s' : ':n';
+    const key = `${ecoregion?.id ?? '-'}:${regionId ?? '-'}${half}`;
     let selected = cache.get(key);
     if (selected === undefined) {
       selected = library.select({
         ...(ecoregion !== undefined ? { ecoregion } : {}),
         ...(regionId !== undefined ? { regionId } : {}),
       });
+      const scatter = inSeason(selected.scatter, z);
+      if (scatter !== undefined && scatter !== selected.scatter)
+        selected = { ...selected, scatter };
       cache.set(key, selected);
     }
     return selected;
@@ -136,6 +172,7 @@ export function createRegionalEnvironment(
     agricultureAt: (x, z) => selectAt(x, z, agricultureUsesRegions),
     modelAt,
     seasonAt,
+    ground,
     wildlife(x, z, context = {}) {
       const population = at(x, z).wildlife;
       const ecoregion = ecology?.resolve(x, z);
@@ -200,7 +237,11 @@ export function createRegionalEnvironment(
         id: 'molen.regional.scatter',
         version: 1,
         title: 'Spatially composed regional vegetation',
-        surface: first?.surface ?? { default: '#929183', colors: {} },
+        // The ground in the environment's month, at the batch's middle (one hemisphere).
+        surface:
+          first !== undefined
+            ? ground(first.surface, (bounds[1] + bounds[3]) / 2)
+            : { default: '#929183', colors: {} },
         defaults: first?.defaults ?? {
           avoid: { roads: 5, buildings: 3, water: 1.5 },
           slopeMax: 0.75,

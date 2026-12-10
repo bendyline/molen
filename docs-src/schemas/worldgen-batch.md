@@ -1243,6 +1243,10 @@ A serialized generation request: labeled building outlines, optional labeled pol
             "items": false,
             "minItems": 3,
             "maxItems": 3
+          },
+          "lift": {
+            "description": "World units the base stands above the ground sampled at `at`; default 0.",
+            "type": "number"
           }
         },
         "required": [

@@ -608,7 +608,11 @@ export interface EarthViewOptions {
   viewingDate?: string;
   /** Placement ID of a proposal to show at its planned location. Remount to change it. */
   structureProposal?: string;
-  /** Explicit month (1..12) for regional foliage; remount to change. Omitted means leaf-on. */
+  /**
+   * Explicit month (1..12) for regional foliage and the ground's seasons (the straw of unwatered
+   * grass in a dry summer, the regional catalog's `surface.seasons`); remount to change. Omitted
+   * means leaf-on, with the ground in its growing-season colors.
+   */
   vegetationMonth?: number;
   /**
    * Storefront signs show mapped place names (`real`, the default, when the content packs carry

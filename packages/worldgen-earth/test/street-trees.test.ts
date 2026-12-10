@@ -48,9 +48,10 @@ function geometry(levelBelowMax = 0): TileGeometry {
 
 /**
  * An east-west residential street at z = 200 m with houses along both sides, from x = -20 to
- * 420 m, in the coordinates of a tile `size` across with the same corner.
+ * 420 m, in the coordinates of a tile `size` across with the same corner. `centre` puts a terrace
+ * at the back of the sidewalk instead (fronts 6.5 m out, 15 m wide): a town centre's frontage.
  */
-function street(size = 400): TerrainSemanticTile {
+function street(size = 400, centre = false): TerrainSemanticTile {
   const tile = createEmptyTerrainSemanticTile();
   tile.transportation = [
     {
@@ -65,18 +66,19 @@ function street(size = 400): TerrainSemanticTile {
       ],
     },
   ];
+  const half = centre ? 7.5 : 5;
   for (let x = 10; x < 400; x += 16)
-    for (const z of [182, 218])
+    for (const z of centre ? [188.5, 211.5] : [182, 218])
       tile.buildings.push({
         id: `${x}:${z}`,
         class: 'house',
         polygons: [
           {
             outer: [
-              [(x - 5) / size, (z - 5) / size],
-              [(x + 5) / size, (z - 5) / size],
-              [(x + 5) / size, (z + 5) / size],
-              [(x - 5) / size, (z + 5) / size],
+              [(x - half) / size, (z - 5) / size],
+              [(x + half) / size, (z - 5) / size],
+              [(x + half) / size, (z + 5) / size],
+              [(x - half) / size, (z + 5) / size],
             ],
           },
         ],
@@ -130,6 +132,23 @@ describe('street trees', () => {
         models.some((model) => prop.model === model || prop.model.startsWith(`${model}.`)),
         prop.model,
       ).toBe(true);
+  });
+
+  it("plants a town centre's pits with the row's species", () => {
+    const rows = streetTreeRequests(street(), geometry(), environment, { rows: 1 }).props;
+    const centre = street(400, true);
+    const frame = { tileSize: 400, origin: [geometry().originX, geometry().originZ] as const };
+    for (const options of [{ rows: 1 }, { rows: 0, yards: 1 }]) {
+      const sites = planStreetTrees(centre, { ...frame, origin: [...frame.origin] }, options);
+      expect(sites.length).toBeGreaterThan(5);
+      expect(sites.every((site) => site.planting === 'pit')).toBe(true);
+      const { props } = streetTreeRequests(centre, geometry(), environment, options);
+      expect(props.map((prop) => prop.identity)).toEqual(sites.map((site) => site.identity));
+      // A pit is a street tree: the finest tile's one row species (one batch with its rows).
+      expect(new Set(props.map((prop) => prop.model))).toEqual(
+        new Set([(rows[0] as { model: string }).model]),
+      );
+    }
   });
 
   it('keeps within its share of the budget and keeps the same trees a level coarser', () => {

@@ -321,4 +321,44 @@ describe('composable regional content', () => {
     doc.scatters = doc.scatters.filter((s) => s.id !== 'test.a_wet_shore');
     expect(() => createRegionalLibrary([doc])).toThrow(/Missing regional shore scatter/);
   });
+
+  it("draws a habitat's ground season only in its months, and six months later south", () => {
+    const doc = catalog();
+    const trees = doc.scatters.find((entry) => entry.id === 'test.trees') as ScatterDoc;
+    trees.surface = {
+      default: '#344947',
+      colors: { grass: '#2f5440', meadow: '#3f5448' },
+      seasons: [
+        { title: 'dry summer', months: [7, 8, 9], colors: { grass: '#9a8a62', meadow: '#9a8a62' } },
+      ],
+    };
+    const north = projectWgs84(0, 45)[1];
+    const leafOn = createRegionalEnvironment({ atlas: ECOLOGY_ATLAS_EXAMPLE, catalogs: [doc] }, 1);
+    // No month: the growing season's green, the catalog's own document.
+    expect(leafOn.scatterAt(0, north)).toBe(trees);
+    expect(leafOn.ground(trees.surface, north)).toBe(trees.surface);
+    const at = (month: number) =>
+      createRegionalEnvironment(
+        { atlas: ECOLOGY_ATLAS_EXAMPLE, catalogs: [doc], vegetationMonth: month },
+        1,
+      );
+    expect(at(3).scatterAt(0, north)?.surface.colors.grass).toBe('#2f5440');
+    const august = at(8);
+    const dry = august.scatterAt(0, north);
+    expect(dry?.id).toBe('test.trees');
+    expect(dry?.rules).toBe(trees.rules);
+    expect(dry?.surface.colors).toEqual({ grass: '#9a8a62', meadow: '#9a8a62' });
+    expect(dry?.surface.fixed).toEqual(['grass', 'meadow']);
+    // The same document from call to call and from every channel.
+    expect(august.scatterAt(10, north)).toBe(dry);
+    expect(august.at(0, north).scatter).toBe(dry);
+    expect(august.scatter([-500, north, 500, north + 1000])?.doc.surface.colors.grass).toBe(
+      '#9a8a62',
+    );
+    // South of the equator a dry summer falls in February, not August.
+    const south = -north;
+    expect(august.ground(trees.surface, south)).toBe(trees.surface);
+    expect(at(2).ground(trees.surface, south).colors.grass).toBe('#9a8a62');
+    expect(trees.surface.colors.grass).toBe('#2f5440');
+  });
 });

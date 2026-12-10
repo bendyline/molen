@@ -237,4 +237,9 @@ export const modelPlacementSchema: z.ZodType<ModelPlacementRequest> = z.strictOb
     .tuple([z.number().min(0).max(1), z.number().min(0).max(1), z.number().min(0).max(1)])
     .optional()
     .describe('Instance tint, sRGB-encoded red, green and blue in 0..1; default white.'),
+  lift: z
+    .number()
+    .finite()
+    .optional()
+    .describe('World units the base stands above the ground sampled at `at`; default 0.'),
 });

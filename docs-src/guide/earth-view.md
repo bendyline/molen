@@ -6,6 +6,7 @@ composes:
 - streamed terrain from a `molen/terrain-package@1`;
 - worldgen buildings, seeded infill for streets with missing outlines, street surfaces, trees and parked cars from content packs;
 - laid-out golf courses, cemetery headstones and marked sports pitches where the map names them (see [worldgen](worldgen.md#golf-courses-cemeteries-and-sports-pitches));
+- container stacks and quay cranes on a port's yard, named by the map or read from built-up evidence by deep water (see [worldgen](worldgen.md#container-terminals));
 - traffic, pedestrians, trains and aircraft that come and go around the viewer;
 - orbit, walk, drive and fly navigation, with cars and aircraft the host can put the viewer in;
 - markers placed by latitude/longitude;
@@ -127,6 +128,9 @@ in Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) unmapped ground and res
 are paving, field-sized pitches are school grounds of bare earth (`sports_turf`, the class molen's
 pitch layout gives a field) and cemeteries are stone, so that region fixes `open_ground`,
 `residential`, `sports_turf` and `cemetery`. Every other class stays the host's to restyle.
+A region's ground seasons (`surface.seasons`, such as the straw of unwatered grass in a dry
+summer) hold the same way in their months, when the view is mounted with a `vegetationMonth`
+([Seasonal appearance](regional-world.md#seasonal-appearance)).
 
 `sky.model: 'dome'` draws molen's own sky dome (the [sky guide](sky.md)'s custom sky) in place of
 three's physical sky, lit by the same sun. `sky.palette` and `sky.lighting` take the sky guide's

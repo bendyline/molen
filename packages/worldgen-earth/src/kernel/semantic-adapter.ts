@@ -53,6 +53,7 @@ import {
   buildingNightRow,
 } from './building-use';
 import { applyBusinessAppearance, associateBusinesses } from './businesses';
+import { containerYards } from './container-yards';
 import { distantBuildingLooks } from './distant-looks';
 import {
   DEFAULT_GUESS_STOREYS,
@@ -871,9 +872,18 @@ export function semanticTileToBatch(
   const scatterDoc =
     scatterEnvironment?.doc ??
     (scatterId !== undefined ? options.pack.scatters[scatterId] : undefined);
+  // Container stacks and quay cranes where a port's yard is (container-yards.ts): laid out from
+  // the mapped tile alone, so a building request and a scatter-only one agree on the blocks the
+  // plants keep off. Stacks take at most two fifths of the tile's instances, ahead of its plants.
+  const yards = containerYards(mappedTile, geom, {
+    ...(options.budgets?.maxInstances !== undefined
+      ? { maxStacks: Math.floor(options.budgets.maxInstances * 0.4) }
+      : {}),
+  });
   let scatter: ScatterRequest | undefined;
   if (options.features?.scatter !== false && scatterDoc !== undefined) {
     scatter = scatterRequestFromTile(tile, geom, scatterDoc.defaults.avoid, options.keep ?? 1);
+    scatter.exclusions.push(...yards.exclusions);
     for (const feature of inferred) {
       const access = feature.infill.access;
       scatter.exclusions.push({
@@ -953,7 +963,7 @@ export function semanticTileToBatch(
       // Stand-in boxes are drawn with the buildings, so that pass alone asks for them; so are the
       // models a host (a map override) places by ref.
       ...(options.features?.buildings !== false
-        ? [...landSiteProps(tile, geom), ...overridePropRequests(tile, geom)]
+        ? [...landSiteProps(tile, geom), ...yards.props, ...overridePropRequests(tile, geom)]
         : []),
     ],
     ...(scatter !== undefined ? { scatter } : {}),

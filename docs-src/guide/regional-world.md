@@ -364,7 +364,19 @@ bare winter branching keep the same mature dimensions, instance positions, indiv
 and placement seeds. The coarse calendar reverses the southern hemisphere and extends dormancy
 at high latitudes. Tropical locations stay leaf-on; evergreen plants do not become bare. This
 does not infer local weather, snow, tropical wet/dry seasons, crop harvest dates, or climate change.
-Remount with another month to change appearance. Snow on the ground is the weather's `snowCover`,
+Remount with another month to change appearance.
+
+The month also chooses the ground's season. A scatter rule set's `surface.seasons` lists colors
+some classes take for part of the year: `{ title, months, colors }`, months in the northern
+calendar (south of the equator the same season falls six months later). The catalog gives the
+dry-summer habitats one (Koppen Cs: the Pacific coastal conifer lowlands from July to September,
+California, the Mediterranean basin, central Chile, the Cape and southwest Australia from June to
+September): mapped `grass` nobody waters, the verges and airfield infields, cures to straw, as
+summer aerial photographs show it. Watered parks, pitches and gardens stay green, and so do
+natural meadows, which in the Pacific ecoregions stand mostly in the subalpine. A season's colors
+are what the ground is made of in those months, so a host palette (`style.landcover`) does not
+repaint them, as with `surface.fixed`. Without a month the ground keeps its growing-season
+colors. Snow on the ground is the weather's `snowCover`,
 set and changed without a remount and independent of the month; it dusts every plant above its
 snow line, leafless or not ([Snow cover](snow.md)).
 
@@ -470,15 +482,16 @@ also include high windows and larger service doors.
 
 ## Agricultural land use
 
-All 39 habitat profiles supply an independent `agriculture` channel, refined by ten worldwide
-agricultural overrides (including the Corn Belt, Cerrado/Pampas and Indus/Gangetic plains). It activates only on
+All 39 habitat profiles supply an independent `agriculture` channel, refined by eleven worldwide
+agricultural overrides (including the Corn Belt, Cerrado/Pampas, Indus/Gangetic plains and Japan's
+smallholdings). It activates only on
 mapped or retrieved farmland, cropland, orchards, vineyards, plantations and pasture. Climate
 alone never turns natural habitat into a farm. Ordinary farmland receives agricultural
 appearance from the ecology pack without another download.
 
-The 22 crop recipes cover maize, soybean, small cereals, rice, cotton, sugarcane, sunflower,
-rapeseed, root vegetables, sorghum; olive, fruit, date, coconut, oil-palm, coffee, tea, banana,
-rubber and grape cultivation; and pasture/fallow surfaces. Ten annual forms each have three
+The 23 crop recipes cover maize, soybean, small cereals, rice, cotton, sugarcane, sunflower,
+rapeseed, root vegetables, sorghum, market-garden vegetables; olive, fruit, date, coconut,
+oil-palm, coffee, tea, banana, rubber and grape cultivation; and pasture/fallow surfaces. Ten annual forms each have three
 procedural variants. The complete catalog now has 567 plant recipes and 858 appearances with
 crop stages and deciduous seasons. Several source tags share a visual recipe: wheat, barley
 and rye use the small-cereal model. Preserve the source `crop` tag when presenting observations;
@@ -500,6 +513,18 @@ a supplied full-field anchor also stabilizes regional selection. Unnamed polygon
 on a fixed projected grid, clipped to agricultural land. These visual divisions are not surveyed
 parcels. Derived `cultivation` metadata records recipe, `mapped`/`classified`/`inferred` evidence,
 source, observation year where known, growth stage and row angle.
+
+A profile may also say how a region farms. `soil` is the region's soil color, between the rows
+and on bare ground, in place of each crop's generic light loam. `plots` (`{ width, length }` in
+meters) marks smallholdings: on the finest tiles (zoom 14 and finer) each field is divided into
+plots about that size, laid along the field's own edges on a world-anchored lattice, and each plot
+takes its own crop from the mixture, so a mapped block of fields draws as a patchwork rather than
+one crop. Coarser tiles draw the field whole. Plots sown alike share a `cultivation.planting` and
+one scatter rule. A crop marked `continuous` (market-garden vegetables) is grown in succession the
+year round: each field or plot is at its own stage, sown, growing, mature or cleared, whatever the
+month. The Japanese profile (the Taiheiyo and Nihonkai ecoregions; Hokkaido keeps the temperate
+prior) uses all three: vegetables, paddy and orchards in plots of about 20 × 50 m on dark
+andosol. Like the mixtures, plots are a visual prior, not surveyed parcels.
 
 Near views instance bounded plant patches and orchard trees. Distant views retain soil/crop
 bands through an antialiased procedural shader without downloading textures or drawing each

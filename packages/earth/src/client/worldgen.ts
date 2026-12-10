@@ -129,7 +129,10 @@ export interface CreateEarthWorldgenOptions {
   viewingDate?: string;
   /** Placement ID of the proposal to display at its planned location. */
   structureProposal?: string;
-  /** Explicit month (1..12) for regional deciduous foliage. Omitted means neutral leaf-on. */
+  /**
+   * Explicit month (1..12) for regional deciduous foliage and ground seasons (`surface.seasons`).
+   * Omitted means neutral leaf-on, with the ground in its growing-season colors.
+   */
   vegetationMonth?: number;
   /** Ground heights in this terrain's vertical reference; may retrieve neighboring tiles. */
   sampleStructureTerrain?: StructureTerrainSampler;

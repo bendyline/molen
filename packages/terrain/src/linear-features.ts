@@ -8,6 +8,7 @@ import {
   type TerrainLinePath,
   terrainLinePath,
 } from './line-path';
+import { TERRAIN_PAVING_FRESH } from './paving-tone';
 import { normalizeRing } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { renderedGroundSampler } from './rendered-ground';
@@ -103,14 +104,21 @@ export const TERRAIN_PAINT_ON_PARKING = 262_144;
 const DEFAULT_PAINT_BENEATH: TerrainPaintBeneath = { color: '#646766' };
 let defaultPaintBeneath: number | undefined;
 
-/** Pack the surface beneath paint for `surfaceDetail.w` (see `TERRAIN_PAINT_ON_PARKING`). */
-export function terrainPaintBeneath(beneath?: TerrainPaintBeneath): number {
+/**
+ * Pack the surface beneath paint for `surfaceDetail.w` (see `TERRAIN_PAINT_ON_PARKING`). `tone`
+ * scales that surface's color in linear light, for paint on a stretch or lot drawn lighter or
+ * darker than its style's color (see `paving-tone.ts`), so the paint fades into what it lies on.
+ */
+export function terrainPaintBeneath(beneath?: TerrainPaintBeneath, tone = 1): number {
   if (beneath === undefined) {
+    if (tone !== 1) return terrainPaintBeneath(DEFAULT_PAINT_BENEATH, tone);
     defaultPaintBeneath ??= terrainPaintBeneath(DEFAULT_PAINT_BENEATH);
     return defaultPaintBeneath;
   }
   // getHex reads the color back in sRGB, the space its 6 bits are spent evenly in.
-  const hex = new THREE.Color(beneath.color).getHex();
+  const color = new THREE.Color(beneath.color);
+  if (tone !== 1 && Number.isFinite(tone) && tone > 0) color.multiplyScalar(tone);
+  const hex = color.getHex();
   const channel = (shift: number): number => Math.round((((hex >> shift) & 255) * 63) / 255);
   return (
     channel(16) * 4096 +
@@ -731,6 +739,13 @@ export function appendTerrainLineBand(
      * leaves it off and stays straight between its samples over whatever lies beneath.
      */
     followGrid?: boolean;
+    /**
+     * Tone of the paving under each quad, a linear-light factor read at the line's centre (offset
+     * 0, tile-local X/Z) halfway along the quad (see `terrainPavingTone`): it scales the band's
+     * color, or for paint the color of the surface beneath it. A road quad toned at or under
+     * `TERRAIN_PAVING_FRESH` is fresh asphalt, one wear grade better kept.
+     */
+    tone?: (x: number, z: number) => number;
   } = {},
 ): number {
   if (!Number.isFinite(band.width) || band.width <= 0 || path.length <= 0) return 0;
@@ -740,7 +755,8 @@ export function appendTerrainLineBand(
     throw new Error('Line dash length must be positive and gap nonnegative');
   }
   const period = dash ? dash[0] + dash[1] : 0;
-  const color = new THREE.Color(band.color);
+  const baseColor = new THREE.Color(band.color);
+  const toned = new THREE.Color();
   // surfaceDetail.w: paint's surface beneath, else the fray mask and variant (below).
   const packed =
     band.surface === TERRAIN_SURFACE_KIND.paint ? terrainPaintBeneath(band.beneath) : undefined;
@@ -791,6 +807,14 @@ export function appendTerrainLineBand(
     ];
     if (painted && (!options.filter || options.filter(points, (distance + next) / 2))) {
       const start = builder.vertexCount;
+      let tone = 1;
+      if (options.tone) {
+        const middle = sampleTerrainLine(path, (distance + next) / 2, 0);
+        tone = options.tone(middle.x, middle.z);
+        if (!(tone > 0) || !Number.isFinite(tone)) tone = 1;
+      }
+      const color =
+        tone === 1 || packed !== undefined ? baseColor : toned.copy(baseColor).multiplyScalar(tone);
       for (const piece of options.clip ? options.clip(points) : [points]) {
         const heightAt = options.heightAt;
         if (heightAt && options.followGrid)
@@ -841,9 +865,15 @@ export function appendTerrainLineBand(
           },
           band.width,
           band.lanes !== undefined && band.lanes > 0
-            ? Math.min(12, band.width / band.lanes) + TERRAIN_ROAD_WEAR_STEP * (band.wear ?? 0)
+            ? Math.min(12, band.width / band.lanes) +
+                TERRAIN_ROAD_WEAR_STEP *
+                  Math.max(0, (band.wear ?? 0) - (tone <= TERRAIN_PAVING_FRESH ? 1 : 0))
             : 0,
-          packed ?? fray + 4 * Math.max(0, Math.min(63, Math.round(band.variant ?? 0))),
+          packed === undefined
+            ? fray + 4 * Math.max(0, Math.min(63, Math.round(band.variant ?? 0)))
+            : tone === 1
+              ? packed
+              : terrainPaintBeneath(band.beneath, tone),
         );
       }
       if (builder.vertexCount > start) count++;

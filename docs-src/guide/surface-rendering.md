@@ -148,6 +148,39 @@ it also closes up within the last few meters of the camera, where its cells woul
 pixels and read as torn paper. A band opts in with `fray: 'outer' | 'inner' | 'both'` on its
 `TerrainLineBand` (outer is the edge away from the line); bridge decks keep their edges whole.
 
+### Paving tone
+
+Real paving is never one tone: a street is resurfaced a stretch at a time and every lot was laid
+and sealed at its own time, so from the air roads run from near-black fresh asphalt to pale,
+patched grey (aerial photographs of Tokyo and Seattle spread their roads over L* 25–70 and 0–80,
+where one flat road color drew a single peak at L* 40–50). Each stretch of paved road therefore
+takes a tone of its own, a linear-light factor `2^(s × pavingTone)` with `s` uniform in −1…1
+(`terrainPavingTone`): symmetric in stops, so the median stays the style's `road` color. A
+stretch is the part of the street inside one cell of a lattice of `TERRAIN_PAVING_STRETCH` (80 m)
+squares in world space, turned `TERRAIN_PAVING_TURN` (about 23°) off north so grids running
+north–south or east–west still cross its lines: a street changes tone at a quad joint every 60–110
+m, and the same street in the neighboring tile or at a coarser level takes the same tones. A
+stretch toned at or under `TERRAIN_PAVING_FRESH` (0.7) is fresh asphalt, drawn one wear grade
+better kept. Turning circles, a freeway's paved shoulders, lane paint and junction markings take
+the tone of the stretch they lie on (a marking fading under a pixel fades into that tone:
+`terrainPaintBeneath(beneath, tone)`). Each parking lot takes one tone, from the lattice cell its
+middle lies in with tones of its own (`terrainPavingAreaTone`), and its fringe and bay lines fade
+into it; a lot a tile edge cuts may change tone there.
+
+The tone is `pavingTone` on the surface style, in stops either way (0–2): 1
+(`TERRAIN_PAVING_TONE`) when unset, 0 for the 1910 style's dirt. It is computed while a tile's
+surfaces are built, into the vertex colors and a marking's `beneath`, so it costs nothing per frame
+on either backend. Your own bands take it with `appendTerrainLineBand(builder, path, band, { tone })`,
+a function of tile-local X/Z read at the line's centre halfway along each quad. Paved land cover
+drawn by the ground material (near-neutral grey ground) takes a lot-scale tone in the shader
+instead (see [medium-fi](medium-fi.md)).
+
+Measured against aerial photographs of six dense sites each in Tokyo and Seattle (December
+2026), the distance between the World's and the photographs' color classes on land fell from
+0.183 to 0.154 in Tokyo and from 0.261 to 0.241 in Seattle with roads at 1.2 stops, where one flat
+tone had moved pixels only between grey classes; at 1.2 Seattle's downtown drew too much light
+grey, so the default is 1.
+
 Maps often stop a cul-de-sac street at the bulb's near edge, or simply stop it, and trace only
 the sidewalk wrapping round the end. Where a street dead-ends and a mapped footway rings most of a
 circle about its end (rays from candidate centers meet the footway's inner edge at similar
@@ -425,7 +458,10 @@ const sites = planStreetTrees(tile, { tileSize: 400, origin, metersPerUnit }, { 
   wherever each owner put one. Each stretch of a street (a 480 m cell anchored in the world, per
   street name) is a planted row on both sides with chance `rows` (default 0.2) for residential
   streets, twice that for arterials and half for unclassified roads; the rest are left to their
-  yards. `planting` says which.
+  yards. `planting` says which (`pit` for either, in a town centre: below). The shares are a prior,
+  the same everywhere: the map does not say which streets a town planted (Protomaps' tiles carry
+  no `natural=tree`), so a centre whose streets are all planted and one whose streets are bare
+  draw the same share.
 - **Spacing.** Sites lie about 9.5 m apart on arterials, 11 m on residential streets and 13 m on
   unclassified roads. A row plants them, with about one site in twelve empty, and `fill` (default
   0.8) leaves whole 80 m patches of frontage unplanted, so a row has gaps as a real one does. A
@@ -436,6 +472,16 @@ const sites = planStreetTrees(tile, { tileSize: 400, origin, metersPerUnit }, { 
   of parallel, the row stands in the middle of the planting strip between the curb and that
   footway, and none stands where the strip is narrower than 0.8 m. A yard tree stands as far
   back as a row would, or behind a mapped footway, and up to 6 m further into the yard.
+- **Pits in a town centre.** Where a building stands at the back of the walk, a row's verge and
+  the yard are under it, and the sidewalk is the only ground a street's trees can grow in. A row
+  tree whose verge is within 2 m of a wall, or a yard tree whose stretch has no yard (its verge
+  built over too), stands instead in a pit 1 m behind the curb (`planting: 'pit'`), if the
+  building line leaves 2 m beside the trunk and no mapped footway runs at the curb. A pit keeps
+  the share its stretch chose (a row's patches, a yard's one site in five), so a centre keeps the
+  trees its streets would have had, not more; before pits it lost the yards' share entirely
+  (downtown Seattle: 12 trees from about 1,600 yard sites, December 2026). A yard tree that meets
+  a house deeper in a yard whose verge is free is lost, as before: that is the owner's tree. The
+  Earth worldgen gives a pit the row's species.
 - **Clearance.** Other streets by their half width plus 7.5 m (corners and sight lines),
   motorways 9 m, service roads and driveways 3.5 m, tracks 3 m. Mapped trees keep 5 m plus half a
   crown, lamps 2.5 m, signals 10 m, crossings 6 m and bus stops 7 m. No tree stands in water, on

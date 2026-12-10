@@ -11,6 +11,14 @@
  *   where the sidewalk is mapped as its own way.
  * - A yard tree is about one site in five (`yards`), strays up to 40% of the spacing along the
  *   street from its site and stands up to 6 m further back, behind the walk, so no two line up.
+ * - In a town centre, where buildings stand at the back of the walk, there is no verge and no
+ *   yard: a row tree, or a yard tree on a stretch whose verge is built over too, stands in a pit
+ *   1 m behind the curb instead (`planting: 'pit'`), if the wall leaves it 2 m and no mapped
+ *   footway runs at the curb. It keeps its stretch's share, so a centre keeps the trees its
+ *   streets would have had: the yard share used to vanish there.
+ * The shares are a prior, the same everywhere: the map says where a tree has room, not which
+ * streets a town planted. Where a centre's streets are all planted (downtown Seattle) or bare
+ * (Tokyo's side streets), only an observation of the canopy can tell.
  * It answers where a tree may stand, not which tree: worldgen-earth's `streetTreeRequests` picks
  * the species from the region's ecology and keeps to its budgets, and the surface
  * (surface-client.ts) reads the same sites to keep its utility poles clear of them.
@@ -93,8 +101,11 @@ export interface StreetTreeSite {
   dx: number;
   dz: number;
   street: StreetTreeClass;
-  /** A planted row along the walk, or a front-yard tree behind it. */
-  planting: 'row' | 'yard';
+  /**
+   * A planted row along the walk, a front-yard tree behind it, or a tree in a pit in the sidewalk
+   * at the curb, where a building at the back of the walk leaves a row or a yard no room.
+   */
+  planting: 'row' | 'yard' | 'pit';
   /** Meters: the height to grow the tree to, and the widest crown the site has room for. */
   height: number;
   crown: number;
@@ -112,6 +123,10 @@ const SPACING = { arterial: 9.5, local: 11, minor: 13 } as const;
 const VERGE = 1.35;
 /** The curb band between the road's edge and the sidewalk (surface-client.ts draws 0.18 m). */
 const CURB = 0.18;
+/** Meters from the curb's back to a pit tree's trunk: a pit about 1.2 m across, 0.4 m in. */
+const PIT = 1;
+/** The nearest wall a tree may stand to (meters); a pit's leaves a clear walk beside it. */
+const WALL_CLEARANCE = 2;
 /** Projected meters of the patch cells, and of the blocks that share a species. */
 const PATCH_CELL = 80;
 const SPECIES_BLOCK = 240;
@@ -450,12 +465,76 @@ export function planStreetTrees(
             offset = (from + to) / 2;
             strip = true;
           } else if (walk !== undefined) offset = Math.max(back, walk.distance + walk.half + VERGE);
+          const pitOffset = street.width / 2 + CURB + PIT;
+          /**
+           * The tree `along` the street and `out` from its centerline, if it may stand there; else
+           * why not. `building` means a wall within reach or a footprint around it: the frontage
+           * has no room there, which a pit at the curb may still have.
+           */
+          const standing = (
+            out: number,
+            along: number,
+            inStrip: boolean,
+          ):
+            | { x: number; z: number; wall: number; identity: string; offset: number }
+            | 'outside'
+            | 'taken'
+            | 'clear'
+            | 'building' => {
+            const x = cx + ux * along + nx * out,
+              z = cz + uz * along + nz * out;
+            if (!(x >= 0 && x < size && z >= 0 && z < size)) return 'outside';
+            const px = Math.round(((x + originX) / perUnit) * 10),
+              pz = Math.round(((z + originZ) / perUnit) * 10);
+            const identity = `street-tree:${px}:${pz}`;
+            if (seen.has(identity)) return 'taken';
+            // Room along the street itself, and from every other way.
+            const blocked = segments.near(x, z, 24, (s) => {
+              const distance = segmentDistance(x, z, s);
+              if (s.path === street.id) return distance < out - 0.4;
+              return distance < s.half + (inStrip && s.kind === 'path' ? 0.15 : CLEARANCE[s.kind]);
+            });
+            if (blocked) return 'clear';
+            if (
+              points.near(
+                x,
+                z,
+                14,
+                (p) => (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z) < p.clear * p.clear,
+              )
+            )
+              return 'clear';
+            if (waterways.near(x, z, 12, (s) => segmentDistance(x, z, s) < s.half + 1.5))
+              return 'clear';
+            const u = x / size,
+              v = z / size;
+            if (waterAreas.some((polygon) => pointInPolygon([u, v], polygon))) return 'clear';
+            if (paved.some((polygon) => pointInPolygon([u, v], polygon))) return 'clear';
+            // The nearest wall, and whether the site is inside a footprint: the street lies
+            // outside every building, so one around the site has a wall between them, within `out`.
+            let wall = Number.POSITIVE_INFINITY;
+            const nearby = new Set<number>();
+            buildings.near(x, z, out + 2, (s) => {
+              wall = Math.min(wall, segmentDistance(x, z, s));
+              nearby.add(s.path);
+              return false;
+            });
+            if (wall < WALL_CLEARANCE) return 'building';
+            for (const index of nearby)
+              if (
+                pointInPolygon([u, v], (footprints[index] as (typeof footprints)[number]).polygon)
+              )
+                return 'building';
+            return { x, z, wall, identity, offset: out };
+          };
           // The grid site, which a row plants and a yard tree strays from.
           const gx = Math.round(((cx + nx * offset + originX) / perUnit) * 10),
             gz = Math.round(((cz + nz * offset + originZ) / perUnit) * 10);
           const seed = hash01(gx, gz, 3);
           if (seed * MISSING < 1) continue;
           let along = 0;
+          /** Where the verge (a row's place, a yard's front edge) is, before a yard's depth. */
+          const verge = offset;
           if (row) {
             // Planted in patches, each side of the street its own.
             const side = nx * SIDE_AXIS[0] + nz * SIDE_AXIS[1] >= 0 ? 1 : 2;
@@ -467,53 +546,23 @@ export function planStreetTrees(
             along = (hash01(gx, gz, 13) - 0.5) * YARD_STRAY * spacing;
             offset += hash01(gx, gz, 19) * YARD_DEPTH;
           }
-          const x = cx + ux * along + nx * offset,
-            z = cz + uz * along + nz * offset;
-          if (!(x >= 0 && x < size && z >= 0 && z < size)) continue;
-          const px = Math.round(((x + originX) / perUnit) * 10),
-            pz = Math.round(((z + originZ) / perUnit) * 10);
-          const identity = `street-tree:${px}:${pz}`;
-          if (seen.has(identity)) continue;
-          // Room along the street itself, and from every other way.
-          const blocked = segments.near(x, z, 24, (s) => {
-            const distance = segmentDistance(x, z, s);
-            if (s.path === street.id) return distance < offset - 0.4;
-            return distance < s.half + (strip && s.kind === 'path' ? 0.15 : CLEARANCE[s.kind]);
-          });
-          if (blocked) continue;
-          if (
-            points.near(
-              x,
-              z,
-              14,
-              (p) => (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z) < p.clear * p.clear,
-            )
-          )
-            continue;
-          if (waterways.near(x, z, 12, (s) => segmentDistance(x, z, s) < s.half + 1.5)) continue;
-          const u = x / size,
-            v = z / size;
-          if (waterAreas.some((polygon) => pointInPolygon([u, v], polygon))) continue;
-          if (paved.some((polygon) => pointInPolygon([u, v], polygon))) continue;
-          // The nearest wall, and whether the site is inside a footprint: the street lies outside
-          // every building, so one around the site has a wall between them, within `offset`.
-          let wall = Number.POSITIVE_INFINITY;
-          const nearby = new Set<number>();
-          buildings.near(x, z, offset + 2, (s) => {
-            wall = Math.min(wall, segmentDistance(x, z, s));
-            nearby.add(s.path);
-            return false;
-          });
-          if (wall < 2) continue;
-          let indoors = false;
-          for (const index of nearby)
-            if (
-              pointInPolygon([u, v], (footprints[index] as (typeof footprints)[number]).polygon)
-            ) {
-              indoors = true;
-              break;
-            }
-          if (indoors) continue;
+          // Where a building stands at the back of the walk (a town centre's frontage), the row's
+          // verge and the yard are under it, and the only ground left is the sidewalk: the tree
+          // stands in a pit there, 1 m behind the curb, if the walk leaves room beside it. A yard
+          // tree that met a house deeper in a yard with a free verge is lost, as before: that
+          // frontage has a yard, so its owner's tree is not a street tree.
+          let placed = standing(offset, along, strip);
+          const noYard =
+            placed === 'building' &&
+            !strip &&
+            (verge === offset || standing(verge, along, false) === 'building');
+          let pit = false;
+          if (noYard) {
+            placed = standing(pitOffset, along, false);
+            pit = true;
+          }
+          if (typeof placed === 'string') continue;
+          const { x, z, wall, identity } = placed;
           // A row's trees were planted together; yard trees are of every age.
           const grow = row ? 0.85 + seed * 0.3 : 0.7 + hash01(gx, gz, 23) * 0.55;
           const fullCrown = arterial ? 8.5 : 7;
@@ -524,7 +573,7 @@ export function planStreetTrees(
             dx: ux,
             dz: uz,
             street: arterial ? 'arterial' : 'local',
-            planting: row ? 'row' : 'yard',
+            planting: pit ? 'pit' : row ? 'row' : 'yard',
             height: (arterial ? 12 : 10) * grow,
             crown: Math.max(3.5, Math.min(fullCrown * grow, 2 * (wall - 0.5))),
             identity,

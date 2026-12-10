@@ -64,6 +64,25 @@ describe('worldgen formats', () => {
     expect(issuesOf('scatter', scatter).map((issue) => issue.path)).toContain('/surface/fixed');
   });
 
+  it("takes a rule set's ground seasons and refuses two seasons in one month", () => {
+    const scatter = structuredClone(SCATTER_EXAMPLE) as { surface: Record<string, unknown> };
+    scatter.surface.seasons = [
+      { title: 'dry summer', months: [7, 8, 9], colors: { grass: '#9a8a62' } },
+    ];
+    expect(validate('scatter', scatter).ok).toBe(true);
+    scatter.surface.seasons = [{ title: 'dry summer', months: [13], colors: { grass: '#9a8a62' } }];
+    expect(issuesOf('scatter', scatter).map((issue) => issue.path)).toContain(
+      '/surface/seasons/0/months/0',
+    );
+    scatter.surface.seasons = [
+      { title: 'dry summer', months: [7, 8, 9], colors: { grass: '#9a8a62' } },
+      { title: 'late summer', months: [9], colors: { meadow: '#a08d65' } },
+    ];
+    expect(issuesOf('scatter', scatter)).toContainEqual(
+      expect.objectContaining({ code: 'season_overlap', path: '/surface/seasons/1/months' }),
+    );
+  });
+
   it('reports archstyle cross-field problems with did-you-mean hints', () => {
     const doc = structuredClone(ARCHSTYLE_EXAMPLE) as Record<string, unknown> & {
       massing: { floorHeight: { min: number; max: number }; heightFallback: unknown[] };

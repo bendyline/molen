@@ -122,6 +122,26 @@ const MUTE = 0.16;
 const TURF: [number, number, number] = [0.82, 0.95, 0.8];
 /** Linear color of bare soil showing through turf. */
 const SOIL: [number, number, number] = [0.2, 0.15, 0.09];
+/**
+ * Paved ground (grey land cover: yards, lots, works, aprons, the paving between a dense block's
+ * buildings) was laid, sealed and patched lot by lot, from near-black fresh asphalt to pale
+ * concrete; one flat palette grey drew it as a single peak of lightness. It is cut into lots, the
+ * cells of a `PAVED_LOT` m grid warped by up to `PAVED_WARP` m (irregular plots with crisp,
+ * wandering edges), and each lot takes one tone, uniform in
+ * stops up to `PAVED_TONE` either way, so its median stays the palette's color (as
+ * `terrainPavingTone` does for roads and parking). Soft value-noise plateaus read as cloud
+ * shadows or camouflage from the air; flat lots read as paving. Only near-neutral ground takes
+ * it: saturation (in linear light) under `PAVED_CHROMA[0]` fully, none from `PAVED_CHROMA[1]`
+ * (sand, soil, tan rock and warm urban greiges keep their tone).
+ */
+const PAVED_TONE = 0.7;
+const PAVED_LOT = 32;
+const PAVED_CHROMA: [number, number] = [0.12, 0.2];
+/** Lot cells per pattern period: lots repeat with the ground's noise (`PERIOD`). */
+const PERIOD_CELLS_PAVED = PERIOD / PAVED_LOT;
+/** How far lot edges wander (meters, peak to peak), and the noise cell they wander on. */
+const PAVED_WARP = 12;
+const PAVED_WARP_CELL = 16;
 /** Relief amplitude in meters per noise layer (clumps, tufts, close grain). */
 const RELIEF: [number, number, number] = [0.08, 0.04, 0.016];
 /**
@@ -459,6 +479,17 @@ const GLSL = /* glsl */ `
     return mix(weight, organic, 1.0 - smoothstep(200.0, 700.0, distance));
   }
 
+  // The tone pick, in [0, 1), of the paved lot holding p (see PAVED_TONE): its cell of a
+  // ${PAVED_LOT} m grid, the grid warped by up to ${(PAVED_WARP / 2).toFixed(0)} m so lot edges stay crisp but never run as
+  // ruled lines. Two lookups and a hash, no loop: a nine-cell nearest-center search cost about
+  // 3 ms a frame on WebGL even where its branch was skipped.
+  float terrainPavedLot(vec2 p) {
+    vec2 warp = vec2(terrainGroundNoise(p + vec2(97.0, 389.0), ${PAVED_WARP_CELL.toFixed(1)}),
+      terrainGroundNoise(p + vec2(311.0, 59.0), ${PAVED_WARP_CELL.toFixed(1)})) - 0.5;
+    return terrainGroundHash(floor((p + warp * ${PAVED_WARP.toFixed(1)}) / ${PAVED_LOT.toFixed(1)}),
+      ${PERIOD_CELLS_PAVED.toFixed(1)});
+  }
+
   vec3 terrainGroundFactor(vec3 base, float distance, out float relief) {
     vec2 p = vTerrainGround;
     // Each layer fades as its cells shrink toward two pixels (the ground's own footprint,
@@ -554,7 +585,15 @@ const GLSL = /* glsl */ `
       (nGrain - 0.5) * ${RELIEF[1].toFixed(3)} * grain +
       (nMicro - 0.5) * ${RELIEF[2].toFixed(3)} * micro +
       (nNano - 0.5) * ${(RELIEF[2] * 0.5).toFixed(3)} * nano) * terrainGroundStrength * (0.4 + 0.6 * green);
-    return lum * tint;
+    // Paved ground's lot-scale tone (PAVED_TONE): near-neutral ground only, faded out before its
+    // plateaus shrink to a few pixels; one lookup, skipped on green and warm ground.
+    float hi = max(base.r, max(base.g, base.b));
+    float sat = (hi - min(base.r, min(base.g, base.b))) / max(hi, 0.001);
+    float paved = (1.0 - green) *
+      (1.0 - smoothstep(${PAVED_CHROMA[0].toFixed(2)}, ${PAVED_CHROMA[1].toFixed(2)}, sat)) *
+      (1.0 - smoothstep(0.25, 0.6, footprint / ${PAVED_LOT.toFixed(1)}));
+    if (paved > 0.0) paved *= terrainPavedLot(p) * 2.0 - 1.0;
+    return lum * tint * exp2(paved * ${PAVED_TONE.toFixed(2)} * terrainGroundStrength);
   }
 
   // Unparametrized bump mapping (Mikkelsen), with unnormalized screen derivatives so the relief
@@ -730,7 +769,7 @@ export function createTerrainGroundMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-ground@37:${options.agriculture === true}`;
+    `terrain-ground@38:${options.agriculture === true}`;
   states.set(material, state);
   return material;
 }
@@ -762,6 +801,7 @@ async function createTerrainGroundNodeMaterial(
   const {
     clamp,
     dot,
+    exp2,
     floor,
     Fn,
     fract,
@@ -798,7 +838,7 @@ async function createTerrainGroundNodeMaterial(
   type F = Node<'float'>;
   type V2 = Node<'vec2'>;
   type V3 = Node<'vec3'>;
-  const { noise, cell } = tslNoise(tsl);
+  const { hash, noise, cell } = tslNoise(tsl);
   const origin = uniform(new THREE.Vector2()).setName('terrainGroundOrigin');
   const amount = uniform(strength(options)).setName('terrainGroundStrength');
   const snow = uniform(noSnow()).setName('terrainGroundSnow');
@@ -1131,7 +1171,32 @@ async function createTerrainGroundNodeMaterial(
     .mul(bare)
     .mul(mix(vec3(1), cast, abs(shade).mul(green).mul(0.6).mul(amount)))
     .mul(mix(vec3(1), muted, clamp(green.mul(amount), 0, 1)));
-  factor = factor.mul(tint.mul(lum)) as unknown as V3;
+  // Paved ground's lot-scale tone, as in the GLSL path (PAVED_TONE).
+  const hi = max(base.r, max(base.g, base.b));
+  const sat = hi.sub(min(base.r, min(base.g, base.b))).div(max(hi, 0.001));
+  const pavedShare = green
+    .oneMinus()
+    .mul(smoothstep(PAVED_CHROMA[0], PAVED_CHROMA[1], sat).oneMinus())
+    .mul(smoothstep(0.25, 0.6, footprint.div(PAVED_LOT)).oneMinus())
+    .toVar();
+  const paved = Fn(() => {
+    const result = float(0).toVar();
+    If(pavedShare.greaterThan(0), () => {
+      // The lot holding p (terrainPavedLot in the GLSL path): its cell of the warped grid.
+      const warp = vec2(
+        noise(p.add(vec2(97, 389)) as unknown as V2, PAVED_WARP_CELL),
+        noise(p.add(vec2(311, 59)) as unknown as V2, PAVED_WARP_CELL),
+      ).sub(0.5);
+      const pick = hash(
+        floor(p.add(warp.mul(PAVED_WARP)).div(PAVED_LOT)) as unknown as V2,
+        PERIOD_CELLS_PAVED,
+      );
+      result.assign(pick.mul(2).sub(1).mul(pavedShare));
+    });
+    return result;
+  })() as unknown as F;
+  const pavedTone = exp2(paved.mul(PAVED_TONE).mul(amount));
+  factor = factor.mul(tint.mul(lum).mul(pavedTone)) as unknown as V3;
   // Lying snow, as terrainGroundSnowCover in the GLSL path: a factor too, so it divides the
   // vertex color back out.
   const snowCover = Fn(([lying]: [Node<'vec4'>]) => {

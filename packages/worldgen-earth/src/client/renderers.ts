@@ -2500,9 +2500,14 @@ export function createWorldgenSemanticRenderers(
             context.origin[1] + context.tileSize,
           ])
           ?.map((area) => {
-            const surface = environment.library.select(
+            const selected = environment.library.select(
               area.region !== undefined ? { ecoregion: area.region } : {},
             ).scatter?.surface;
+            // The area's ground in the environment's month (a dry summer's straw grass).
+            const surface =
+              selected !== undefined
+                ? environment.ground(selected, (area.bounds[1] + area.bounds[3]) / 2)
+                : undefined;
             const host = hostColorsFor(area.region?.biome);
             return {
               bounds: area.bounds,

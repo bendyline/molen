@@ -970,7 +970,7 @@ export function* generateWorldgenBatchSteps(
     const list = fixed.get(prop.model) ?? [];
     list.push(
       prop.at[0],
-      ground.sampleHeight(...prop.at),
+      ground.sampleHeight(...prop.at) + (prop.lift ?? 0),
       prop.at[1],
       prop.yaw ?? 0,
       ...(prop.scale ?? [1, 1, 1]),

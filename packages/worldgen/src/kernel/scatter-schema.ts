@@ -251,6 +251,28 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
       .describe(
         "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare earth, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
       ),
+    seasons: z
+      .array(
+        z.strictObject({
+          title: z.string().min(1).describe("What the season is, for people: 'dry summer'."),
+          months: z
+            .array(z.int().min(1).max(12))
+            .min(1)
+            .max(11)
+            .describe(
+              'Calendar months 1..12 north of the equator; south of it the same season falls six months later.',
+            ),
+          colors: z
+            .record(z.string().min(1), z.string().regex(COLOR_RE, "must be '#rrggbb'"))
+            .describe(
+              "Label to '#rrggbb' while the season lasts; open_ground is also the surface's default.",
+            ),
+        }),
+      )
+      .optional()
+      .describe(
+        "Colors some labels take for part of the year here, such as the straw of unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn only when the host names a month (molen-earth's vegetationMonth); without one the ground keeps `colors`. A season is what the ground is made of in those months, so like `fixed` a host's land palette does not repaint its labels while it lasts. Seasons may not share a month.",
+      ),
   }),
   defaults: z.strictObject({
     avoid,
@@ -393,6 +415,20 @@ export function validateScatter(data: unknown): ValidationIssue[] {
     }
     seen.set(normalized, key);
   }
+  const monthOwner = new Map<number, number>();
+  doc.surface.seasons?.forEach((season, index) => {
+    for (const month of season.months) {
+      const other = monthOwner.get(month);
+      if (other !== undefined && other !== index) {
+        issues.push({
+          path: `/surface/seasons/${index}/months`,
+          code: 'season_overlap',
+          message: `month ${month} is already in season ${other} ("${doc.surface.seasons?.[other]?.title}")`,
+        });
+      }
+      monthOwner.set(month, index);
+    }
+  });
   return issues;
 }
 

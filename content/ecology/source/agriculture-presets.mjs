@@ -53,6 +53,24 @@ export function agricultureCrops() {
     sowingMonth: name === 'wheat' ? 10 : name === 'rice' ? 5 : 4,
     growingMonths: name === 'wheat' ? 9 : name === 'sugarcane' ? 10 : 6,
   }));
+  // Market-garden vegetables (cabbage, daikon, leeks, greens): sown and cleared in succession the
+  // year round, so each plot is at its own stage (`continuous`). They share the root-crop bed
+  // models, and so their ripe color, which those models' stage appearances carry.
+  result.push({
+    id: cropId('vegetables'),
+    aliases: ['market_garden', 'horticulture'],
+    model: plantId('root_crop'),
+    variants: ['', '.spreading', '.slender'].map((suffix) => plantId('root_crop') + suffix),
+    kind: 'annual',
+    spacing: 0.9,
+    interval: 3.2,
+    color: '#5f6e62',
+    soil: '#b0a07d',
+    ripe: '#a79d64',
+    sowingMonth: 4,
+    growingMonths: 4,
+    continuous: true,
+  });
   for (const [name, model, cropAliases, kind, spacing, interval, color] of [
     ['olive', 'olive', ['olives', 'olive', 'olive_trees'], 'orchard', 8, 7, '#a2ae7a'],
     [
@@ -151,20 +169,29 @@ export function agricultureForHabitat(name) {
 // Natural vegetation is not a crop calendar. These independent authored priors refine the
 // generic habitat channel, using the already-shipped atlas rather than another download.
 export function agricultureOverrides(regions) {
-  const profile = (name, title, match, crops, orchards, tropical = false, priority = 80) => ({
+  const profile = (
+    name,
+    title,
+    match,
+    crops,
+    orchards,
+    tropical = false,
+    priority = 80,
+    farming = {},
+  ) => ({
     id: `molen.ecology.agriculture.${name}`,
     title,
     match,
     priority,
-    agriculture: { crops: mix(...crops), orchards: mix(...orchards), tropical },
+    agriculture: { crops: mix(...crops), orchards: mix(...orchards), tropical, ...farming },
   });
-  const zone = (name, title, names, crops, orchards, tropical = false) => {
+  const zone = (name, title, names, crops, orchards, tropical = false, farming = {}) => {
     const ecoregions = names.map((name) => {
       const region = regions.find((region) => region.name === name);
       if (!region) throw new Error(`Unknown agricultural ecoregion: ${name}`);
       return region.id;
     });
-    return profile(name, title, { ecoregions }, crops, orchards, tropical, 100);
+    return profile(name, title, { ecoregions }, crops, orchards, tropical, 100, farming);
   };
   return [
     profile(
@@ -284,6 +311,34 @@ export function agricultureOverrides(regions) {
         ['fruit', 3],
         ['tea', 1],
       ],
+    ),
+    // Japan's farmland outside Hokkaido is smallholdings: plots of a few hundred square meters,
+    // vegetables grown in succession on dark volcanic andosol (kuroboku) round the cities, paddy
+    // in the valleys, orchards and tree nurseries between. GSI's aerial photographs of Tokyo's
+    // western fringe (area review xn76, December 2026) show plots 15-30 m wide and farmland that
+    // is mostly dark, near-neutral ground (L* 41, chroma 6), the crops on it grey-green: cabbage
+    // and leeks are glaucous from above. Without this Japan took the Palearctic temperate prior:
+    // whole blocks of pale wheat and rapeseed (L* 68, chroma 26 in the same captures).
+    zone(
+      'japanese_smallholding',
+      'Japanese smallholding and market-garden agricultural prior',
+      [
+        'Taiheiyo evergreen forests',
+        'Taiheiyo montane deciduous forests',
+        'Nihonkai evergreen forests',
+        'Nihonkai montane deciduous forests',
+      ],
+      [
+        ['vegetables', 6],
+        ['rice', 1],
+        ['fruit', 1],
+      ],
+      [
+        ['fruit', 3],
+        ['tea', 1],
+      ],
+      false,
+      { soil: '#565350', plots: { width: 20, length: 50 } },
     ),
     zone(
       'east_african_highland',

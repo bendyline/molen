@@ -166,6 +166,15 @@ export type {
   TerrainTileArchive,
 } from './package-types';
 export {
+  TERRAIN_PAVING_FRESH,
+  TERRAIN_PAVING_STRETCH,
+  TERRAIN_PAVING_TONE,
+  TERRAIN_PAVING_TURN,
+  terrainPavingAreaTone,
+  terrainPavingFactor,
+  terrainPavingTone,
+} from './paving-tone';
+export {
   createTerrainPyramidStream,
   selectTerrainPyramidTiles,
   TERRAIN_COVERS_GROUND,

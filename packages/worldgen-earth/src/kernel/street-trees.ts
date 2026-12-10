@@ -3,10 +3,10 @@
  * region's ecology and kept within the tile's instance budget.
  *
  * Species: the broadleaves (and palms) the ecology already grows at the site, each in its own form
- * only. A planted row takes a park's trees (`street_trees`, then `park`, then `home_canopy`
- * scatter rules) with the planted street forms (`street_*`, `avenue_*` presets) favoured; a
- * front-yard tree takes the yards' own (`home_canopy`, then `park`), which the yard scatter around
- * it plants too. Conifers and shrubs are never street trees. A region whose ecology has no such
+ * only. A planted row, and a tree in a sidewalk pit, takes a park's trees (`street_trees`, then
+ * `park`, then `home_canopy` scatter rules) with the planted street forms (`street_*`, `avenue_*`
+ * presets) favoured; a front-yard tree takes the yards' own (`home_canopy`, then `park`), which the
+ * yard scatter around it plants too. Pits share their tile's row species (one batch). Conifers and shrubs are never street trees. A region whose ecology has no such
  * tree (a desert without palms, the tundra) plants none, and neither does a view without regional
  * ecology. Each finest tile plants one species for its rows and one for its yards, read from the
  * ecology at its middle, and a coarser tile gives each site its finest tile's: every species (and
@@ -51,9 +51,13 @@ import type { TileGeometry } from './semantic-adapter';
 export const STREET_TREE_SHARE: readonly number[] = [0.25, 0.15];
 /** Share of a coarser tile's sites it plants before any budget thinning. */
 const COARSE_KEEP = 0.4;
-/** Ecology rule classes whose trees a town plants, in order of preference, by planting. */
+/**
+ * Ecology rule classes whose trees a town plants, in order of preference, by planting. A pit in
+ * the sidewalk (a town centre's frontage, where a row or a yard had no room) is a street tree.
+ */
 const SOURCE_CLASSES = {
   row: ['street_trees', 'park', 'home_canopy'],
+  pit: ['street_trees', 'park', 'home_canopy'],
   yard: ['home_canopy', 'park'],
 } as const;
 /** Weight multiplier for the planted street forms. */
@@ -113,7 +117,8 @@ function streetSpecies(
       if (plant === undefined || plant.height < 5) continue;
       if (plant.family !== 'broadleaf' && plant.family !== 'palm') continue;
       const weight =
-        population.weight * (planting === 'row' && STREET_FORM_ID.test(plant.id) ? STREET_FORM : 1);
+        population.weight *
+        (planting !== 'yard' && STREET_FORM_ID.test(plant.id) ? STREET_FORM : 1);
       const entry = byId.get(plant.id);
       if (entry) entry.weight += weight;
       else byId.set(plant.id, { plant, weight });
