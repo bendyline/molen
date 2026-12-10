@@ -84,7 +84,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert.ok(min[1] < -3 && min[1] > -4, `${id}: embedded foundations`);
+assert.ok(Math.abs(max[1] - 70.15) < 0.01, `${id}: surveyed water tower`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -102,7 +103,10 @@ await outputJson('spec.json', {
   category,
   collectionName: 'Top 100 urban areas',
   quality: 'medium-fi',
-  referenceCoordinate: { longitude: geographic.anchor[0], latitude: geographic.anchor[1] },
+  referenceCoordinate: {
+    longitude: geographic.anchor[0],
+    latitude: geographic.anchor[1],
+  },
   visualBrief,
   size: assetSize,
   actualBounds: { min, max },
@@ -112,7 +116,7 @@ await outputJson('spec.json', {
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: geographic,
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -121,7 +125,9 @@ await outputJson('spec.json', {
     export: 'buildSkyline',
     errorMeters: 5,
     surfaces,
-    authoredLevels: { district: { export: 'buildDistrict', errorMeters: 2, surfaces } },
+    authoredLevels: {
+      district: { export: 'buildDistrict', errorMeters: 2, surfaces },
+    },
   },
   importOptions: { optimize: false },
   mesh: {
@@ -142,13 +148,21 @@ await outputJson('scene.json', {
       id: 'structure',
       components: {
         transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
-        renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
+        renderable: {
+          kind: 'gltf',
+          ref: assetId,
+          shadows: { cast: true, receive: true },
+        },
       },
     },
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.14, 0], rot: [0, 0, 0, 1], scale: [380, 0.2, 380] },
+        transform: {
+          pos: [0, -0.14, 0],
+          rot: [0, 0, 0, 1],
+          scale: [380, 0.2, 380],
+        },
         renderable: {
           kind: 'primitive',
           ref: 'box',
@@ -162,7 +176,12 @@ await outputJson('scene.json', {
       components: {
         environment: {
           ambient: { sky: '#c4dcec', ground: '#8d8580', intensity: 1.4 },
-          sun: { direction: [-8, 14, 9], color: '#fff6e7', intensity: 3, castShadow: true },
+          sun: {
+            direction: [-8, 14, 9],
+            color: '#fff6e7',
+            intensity: 3,
+            castShadow: true,
+          },
           background: '#c4dcec',
           toneMapping: 'neutral',
           exposure: 1.03,
@@ -180,7 +199,7 @@ await outputJson('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['authoring.json', 'spec.json', 'scene.json'],
+    definitions: ['authoring.json', 'model-controls.json', 'spec.json', 'scene.json'],
     models: [
       {
         path: 'models/source.glb',

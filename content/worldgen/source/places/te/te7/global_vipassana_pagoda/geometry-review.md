@@ -1,14 +1,14 @@
 # Global Vipassana Pagoda geometry review
 
-Inspected the whole exterior, south entrance, octagonal plan, bell and crown. The gold bell, stepped collars and tapered umbrella read from all six views. Lower portal roofs and dark door panels distinguish the entrances in the master and district. Two flanking pagodas retain a separate silhouette at skyline. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+The exterior follows the operator's golden lower terraces, smooth bowl and banded crown. The octagonal canopy projects over the ochre podium and uses gold crest silhouettes and a red fascia. The western stair follows the photographed route between the bell and gong pavilions. The wider principal door faces east-southeast. [Operator plan and photographs](https://www.globalpagoda.org/sites/default/files/3.%20Main%20GVP%20VRI%20CSR%20Doctrine.pdf#page=18) · [Engineering plan and section](https://www.mdpi.com/2075-5309/15/5/653#fig_body_buildings-15-00653-f002)
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 9,964 triangles. Model extents 98.94 × 96.12 × 155.59 m in X × Y × Z. Deterministic rebuild verified SHA-256 `74f524c2a8a794c91d8e8e1a104760e4ac7009c4953681c3e1c3041fd994aff5`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `cf6a2190801254e6c26d922e48e277afbc4ad800befce13d1e42cad1775840d7`. |
-| Authored skyline and district | 832 and 3,668 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 9,964 triangles at 6 draws. SHA-256 `8f935b12ec1f92894c7e7594b23de65fffa1fb600c82d52958d6311457dca2af`. Closeup has 9,964 triangles at 6 draws. SHA-256 `8f935b12ec1f92894c7e7594b23de65fffa1fb600c82d52958d6311457dca2af`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `b838b1ccc45a7d78561e218ef33297e7ea623ae49164dd10f3070f812519e584`. |
+The mapped center of the main shrine was already within 0.33 m of the earlier draft point. The revised orientation aligns the eight facades with the apron and moves the modeled companion pagodas 15.8 m and 19.7 m to their mapped positions. The two pagodas have separate 22.68 m and 14.60 m floor elevations. The model's main reference elevation is 22.5 m. The exact mask covers the three production map footprints and has zero intersection with other mapped buildings. [Aerial and retained terrain controls](map-frame.json) · [Signed placement review](native-placement-review.json)
 
-OSM-derived main shrine point with the visitor gallery on the southern side of the operator plan. The eight-fold roof footprint reduces sensitivity to yaw. Companion offsets and shared grade are approximate pending native Earth review. The viewer terrain tile at 15/23010/14599 is absent from the local cache, and the matched native polygon still needs review.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 832 |
+| District | 3,632 |
+| Street | 10,928 |
+| Closeup | 10,928 |
+
+Three native World Explorer views show the stairs, paved courtyard and both separately grounded companions. The corrected paving clears false vegetation on the photographed terrace while retaining the outer gardens and tree cover. Ground probe heights were preserved. The model and placement are approved for preview with the four reviewed pavement polygons. The neighboring pavilions remain generic map structures. Model regeneration, import hashes and placement validation passed. [Import report](import-report.json)

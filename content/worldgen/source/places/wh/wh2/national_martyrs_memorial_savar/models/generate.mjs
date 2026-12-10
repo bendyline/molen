@@ -17,7 +17,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildMemorial, heightMeters, surfaces } from './savar-memorial.mjs';
+import { buildMemorial, foundationDepthMeters, heightMeters, surfaces } from './savar-memorial.mjs';
 
 const id = 'national_martyrs_memorial_savar';
 const title = 'National Martyrs’ Memorial';
@@ -28,6 +28,8 @@ const check = process.argv.includes('--check');
 const masterPath = 'models/source.glb';
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
+const frame = await readOptionalJson(resolve(dir, 'draft-placement-evidence.json'));
+const nativeReview = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
 
 async function readOptionalFile(path) {
   return readFile(resolve(dir, path)).catch((error) => {
@@ -78,14 +80,20 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'The lower brick terrace meets grade');
+assert(Math.abs(min[1] + foundationDepthMeters) < 1e-5, 'The lower brick terrace is embedded');
 assert(Math.abs(max[1] - heightMeters) < 0.00001, 'Published height must control scale');
 
-const anchor = [90.25469, 23.91131];
+const { anchor, heading, elevation } = frame;
+const reviewed =
+  nativeReview?.status === 'approved-preview' &&
+  nativeReview.asset === assetId &&
+  nativeReview.sourceHash === sourceHash;
 const defaultCamera = { position: [86, 65, 155], lookAt: [0, 13, 25], fov: 40 };
 const limitations = [
   'The published 150 ft (45.72 m) overall height is the scale control. Wall spans, folds, crest positions and plinth dimensions are inferred from photos.',
-  'The geographic position is an approximate site point. Footprint, facing and native terrain contact still need Earth review.',
+  reviewed
+    ? 'The brick foundation and centered first tread meet sampled native terrain. The park outside the terrace uses native water, landscaping and standard paving.'
+    : 'The footprint and reflecting-pool axis establish the trial pose. The approach datum and the embedded brick foundation need native visual confirmation.',
   'The model is the folded monument and immediate brick plinth. The preview represents the pool and lawn separately at approximate dimensions.',
 ];
 
@@ -115,11 +123,13 @@ await emit('spec.json', {
   sharedSurfaces,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor,
+    heading,
+    elevationMeters: elevation,
     groundModelY: 0,
-    source: 'https://www.wikidata.org/wiki/Q3351595',
-    note: 'WGS84 reference point for geographic organization. It does not establish a fitted footprint or surveyed heading.',
+    source: frame.source,
+    note: frame.note,
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -128,7 +138,7 @@ await emit('spec.json', {
     errorMeters: 0,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations,
   qaCameras: [
     { name: 'axial-approach', position: [0, 7.5, 126], lookAt: [0, 16, 13], fov: 36 },
@@ -228,6 +238,7 @@ await emit('source.json', {
         'preview.png',
         'reference-rights/sources.json',
         ...(prior?.files.documents ?? []),
+        ...(nativeReview ? ['native-placement-review.json'] : []),
       ]),
     ],
   },

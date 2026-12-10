@@ -1,0 +1,363 @@
+{
+  "id": "lyon_loge_du_change",
+  "planId": "lyon_loge_du_change",
+  "assetId": "molen.worldgen.structure.lyon_loge_du_change",
+  "title": "Loge du Change / Temple du Change, Lyon",
+  "category": "historic-exchange-church",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/125782865",
+  "referenceCoordinate": {
+    "longitude": 4.82792392373085,
+    "latitude": 45.76447496736904
+  },
+  "visualBrief": "The independently mapped Loge du Change, now Temple du Change, within the Historic Site of Lyon: five arched pale blue-gray double doors, rose-beige lower stone storey, pale Ionic upper order with tall windows and balustrades, pierced roof parapet, paired ordinary/calendar clock crowns, simplified central heraldic shield, red tile roof and attached raised perron with central steps. Surrounding streets, plaza, neighboring buildings and municipal lamp standards remain independent stock context.",
+  "referencePages": [
+    "https://whc.unesco.org/en/list/872/",
+    "https://www.lyon.fr/lieu/eglises-protestantes-reformees/eglise-reformee-lyon-ouest-temple-du-change",
+    "https://www.openstreetmap.org/way/125782865",
+    "https://commons.wikimedia.org/wiki/File:La_loge_ou_%C2%AB_temple_%C2%BB_du_Change,_Place_du_Change_(Lyon_5e)_en_2015.jpg",
+    "https://commons.wikimedia.org/wiki/File:Temple_Change_Lyon_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lyon_5e_TempleduChange.jpg",
+    "https://www.fetedeslumieres.lyon.fr/en/lieu/place-du-change"
+  ],
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u05/lyon_loge_du_change/models/loge.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "lyon-loge-du-change",
+    "title": "Loge du Change, Lyon",
+    "asset": "molen.worldgen.structure.lyon_loge_du_change",
+    "anchor": [
+      4.82792392373085,
+      45.76447496736904
+    ],
+    "heading": 1.6450397562332295,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 181.09871044726708,
+    "bounds": [
+      4.827700921249391,
+      45.76432392609955,
+      4.828146926212311,
+      45.76462975087885
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          10.343946060908989,
+          -12.70267397848863
+        ],
+        [
+          10.301029044755014,
+          1.9149721666178867
+        ],
+        [
+          10.92418882996394,
+          1.9613228805243592
+        ],
+        [
+          10.846937640305475,
+          2.999922520043205
+        ],
+        [
+          11.054657567315317,
+          3.0153727579084073
+        ],
+        [
+          10.759386479157174,
+          12.6013899188474
+        ],
+        [
+          -10.759368001528264,
+          12.671774835159509
+        ],
+        [
+          -10.894987005788463,
+          3.262577126394166
+        ],
+        [
+          -10.610015890504659,
+          2.239427724520807
+        ],
+        [
+          -10.40229596024417,
+          2.254877962627793
+        ],
+        [
+          -10.34392870615591,
+          -12.57048811041732
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact named Loge du Change way/125782865, archive35184497871697; adjacent buildings, plaza paths and roads are preserved."
+    },
+    "source": "https://www.openstreetmap.org/way/125782865",
+    "note": "Independent named Loge du Change with its attached perron and central steps. East facade faces mapped Place du Change. Heights and trim are photo-derived; rear wall foot is buried in the unchanged native hill. Neighboring buildings, plaza routes, water and vegetation are preserved.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7e168fb2f3a300d2544f6a5826ce5aa538a76c80ce949eb047fb7a6b0a4aa58b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.86
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.9
+      }
+    },
+    "errorMeters": 0.3,
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u0/u05/lyon_loge_du_change/models/loge.mjs",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.9
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "five-bay-front",
+      "position": [
+        -12,
+        8,
+        42
+      ],
+      "lookAt": [
+        0,
+        8.5,
+        9
+      ],
+      "fov": 48
+    },
+    {
+      "name": "perron-doors",
+      "position": [
+        6,
+        3,
+        24
+      ],
+      "lookAt": [
+        0,
+        3.7,
+        12
+      ],
+      "fov": 50
+    },
+    {
+      "name": "clocks-parapet",
+      "position": [
+        10,
+        20,
+        29
+      ],
+      "lookAt": [
+        0,
+        15.4,
+        11
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rear-roof",
+      "position": [
+        -24,
+        24,
+        -30
+      ],
+      "lookAt": [
+        0,
+        9,
+        -2
+      ],
+      "fov": 48
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.8,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8.5,
+        1
+      ]
+    }
+  },
+  "reviewStatus": "See hash-bound qa.json after installed review.",
+  "limitations": [
+    "Mapped footprint and east-facing facade are exact to the named stock owner and surrounding streets. Heights, roof slope, cornice profiles and individual ornament are reconstructed from ordinary daylight images, not measured elevations.",
+    "The principal daylight comparison uses Jean Housen’s2015 plaza view and Chabe01’s2017 front view; the current municipal description confirms the restored facade, two returns and perron. Fine heraldry, carved foliage, inscriptions and exact clock/calendar numerals are reduced to medium-fi geometry. No reference-photo textures or full interior are embedded.",
+    "The high roof photo confirms a reddish tiled mass behind the screen; the roof profile, unseen rear hall detail and high side-window locations are approximate. Rear wall feet are buried in the unchanged native hill; the full internal floor and rear access are not represented.",
+    "Stock Terrarium climbs about6m from front to rear and about1m across the front. The attached central steps are fitted to the rendered plaza without terrain or road edits. This is local visual contact, not an absolute surveyed height claim.",
+    "Surrounding Vieux Lyon facades, municipal lamps, businesses, plaza furniture, paving pattern and vegetation remain stock and are not attested as photographic reproductions."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -10.930000305175781,
+      -0.800000011920929,
+      -12.70630931854248
+    ],
+    "max": [
+      10.930000305175781,
+      18.850000381469727,
+      16.540000915527344
+    ]
+  },
+  "size": [
+    21.860000610351562,
+    19.650000393390656,
+    29.246310234069824
+  ],
+  "mesh": {
+    "triangles": 10917,
+    "vertices": 21795,
+    "materials": 5,
+    "bytes": 918984,
+    "sha256": "sha256:576ca9d68d6f4b507f42837b35ed08c6f9cde0897860b06712efe93c98a50aa5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

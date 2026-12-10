@@ -11,20 +11,20 @@
   },
   "visualBrief": "A long pale castle entrance with clustered slate-blue spires stands in front of an enormous low hall. Seven raised blue-glass skylights cover the public indoor streets.",
   "size": [
-    600,
-    72,
-    453
+    425.47999572753906,
+    80.5,
+    574.2599792480469
   ],
   "actualBounds": {
     "min": [
-      -300,
-      0,
-      -222
+      -313.8399963378906,
+      -5.5,
+      -269.4599914550781
     ],
     "max": [
-      300,
-      72,
-      231
+      111.63999938964844,
+      75,
+      304.79998779296875
     ]
   },
   "nativeAxes": {
@@ -53,6 +53,11 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -158,7 +163,7 @@
       "hall": {
         "slot": "wall",
         "graph": "concrete_panel",
-        "roughness": 0.83,
+        "roughness": 0.85,
         "metallic": 0
       },
       "roof": {
@@ -169,17 +174,16 @@
       },
       "glaze": {
         "slot": "window",
-        "localRef": "palette:#7fa7b5",
-        "name": "blue atrium skylight glass",
-        "roughness": 0.24,
-        "metallic": 0.18
-      },
-      "blue": {
-        "slot": "roof",
-        "localRef": "palette:#4f668f",
-        "name": "slate-blue turret roofs",
-        "roughness": 0.61,
+        "localRef": "palette:#85a8ba",
+        "name": "blue promenade skylight glass",
+        "roughness": 0.25,
         "metallic": 0.16
+      },
+      "tiles": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.11
       },
       "trim": {
         "slot": "trim",
@@ -187,12 +191,12 @@
         "roughness": 0.65,
         "metallic": 0.13
       },
-      "dark": {
+      "glass": {
         "slot": "window",
-        "localRef": "palette:#4e626a",
-        "name": "shadowed entrance panes",
-        "roughness": 0.42,
-        "metallic": 0.09
+        "localRef": "palette:#ffffff",
+        "name": "vestibule and colored entrance glass",
+        "roughness": 0.37,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -215,7 +219,7 @@
           "hall": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.83,
+            "roughness": 0.85,
             "metallic": 0
           },
           "roof": {
@@ -226,17 +230,16 @@
           },
           "glaze": {
             "slot": "window",
-            "localRef": "palette:#7fa7b5",
-            "name": "blue atrium skylight glass",
-            "roughness": 0.24,
-            "metallic": 0.18
-          },
-          "blue": {
-            "slot": "roof",
-            "localRef": "palette:#4f668f",
-            "name": "slate-blue turret roofs",
-            "roughness": 0.61,
+            "localRef": "palette:#85a8ba",
+            "name": "blue promenade skylight glass",
+            "roughness": 0.25,
             "metallic": 0.16
+          },
+          "tiles": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.11
           },
           "trim": {
             "slot": "trim",
@@ -244,12 +247,12 @@
             "roughness": 0.65,
             "metallic": 0.13
           },
-          "dark": {
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#4e626a",
-            "name": "shadowed entrance panes",
-            "roughness": 0.42,
-            "metallic": 0.09
+            "localRef": "palette:#ffffff",
+            "name": "vestibule and colored entrance glass",
+            "roughness": 0.37,
+            "metallic": 0.15
           }
         }
       }
@@ -259,10 +262,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15681,
-    "vertices": 31219,
+    "triangles": 8011,
+    "vertices": 16313,
     "materials": 8,
-    "bytes": 1316440,
-    "sha256": "sha256:873392584695f67a754601439fe96b6650f3c9600e4abe119b360418a5d2db9b"
+    "bytes": 687956,
+    "sha256": "sha256:0600009b81fbbae244bb345d15bc21510aa607078e9da8ab8e248ff1b93351a2"
   }
 }

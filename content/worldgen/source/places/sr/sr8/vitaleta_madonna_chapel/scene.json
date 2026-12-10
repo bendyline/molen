@@ -1,0 +1,109 @@
+{
+  "format": "molen/scene@3",
+  "name": "Cappella della Madonna di Vitaleta",
+  "seed": "vitaleta_madonna_chapel",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      14,
+      10,
+      22
+    ],
+    "lookAt": [
+      0,
+      4.8,
+      0
+    ],
+    "fov": 45
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.vitaleta_madonna_chapel",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#888888",
+            "intensity": 1.15
+          },
+          "sun": {
+            "direction": [
+              4,
+              7,
+              5
+            ],
+            "color": "#ffffff",
+            "intensity": 2.2,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1,
+          "shadows": "high"
+        }
+      }
+    },
+    {
+      "id": "ground",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.5,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            195,
+            0.06,
+            195
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#aaa79a",
+          "shadows": {
+            "cast": false,
+            "receive": true
+          }
+        }
+      }
+    }
+  ]
+}

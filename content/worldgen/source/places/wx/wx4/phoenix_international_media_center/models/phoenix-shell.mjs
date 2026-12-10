@@ -4,6 +4,7 @@ import {
   profile,
   quad,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from '../site-reference.json' with { type: 'json' };
 
 export const surfaces = {
   glass: {
@@ -21,26 +22,37 @@ export const surfaces = {
 };
 
 const pale = [0.86, 0.89, 0.89];
-const steel = [0.68, 0.74, 0.76];
+const steel = [0.48, 0.55, 0.57];
 const glass = [0.31, 0.48, 0.53];
 const interior = [0.16, 0.26, 0.29];
 const concrete = [0.51, 0.5, 0.47];
 const roof = [0.59, 0.61, 0.59];
 const tau = Math.PI * 2;
 const tint = (color, amount) => color.map((v) => v * amount);
+const shellRadii = site.layout.shellRadii;
+
+function radiusAt(theta, phi, offset) {
+  const index = (((theta % tau) + tau) % tau) * shellRadii.length / tau;
+  const i = Math.floor(index);
+  const [outerA, innerA] = shellRadii[i % shellRadii.length];
+  const [outerB, innerB] = shellRadii[(i + 1) % shellRadii.length];
+  const outer = outerA + (outerB - outerA) * (index - i);
+  const inner = innerA + (innerB - innerA) * (index - i);
+  const middle = (outer + inner) / 2;
+  return middle + ((outer - inner) / 2 + offset) * Math.cos(phi);
+}
 
 // +Z faces the public road. Its high southern shell encloses the office block.
 function shellPoint(theta, phi, offset = 0) {
   const high = (1 + Math.sin(theta)) / 2;
   const lift = Math.pow(Math.cos(theta), 4);
-  const lower = 2.8 + 7.8 * lift + high * 0.6;
+  const lower = 0.15 + (Math.cos(theta) > 0 ? 8.9 : 6.6) * lift + high * 0.35;
   const upper = 27 + high * 27;
-  const radial = (17.6 + high * 3.8 + offset) * Math.cos(phi);
-  const lean = 3.8 * Math.sin(phi) * Math.cos(theta - 0.35);
+  const radial = radiusAt(theta, phi, offset);
   return [
-    (43 + radial + lean) * Math.cos(theta) + 3.7 * high,
+    radial * Math.cos(theta),
     (upper + lower) / 2 + ((upper - lower) / 2 + offset) * Math.sin(phi),
-    (30.2 + radial - lean * 0.39) * Math.sin(theta),
+    radial * Math.sin(theta),
   ];
 }
 
@@ -71,7 +83,7 @@ function glazing(out, count, sides, ribs) {
         glassColor,
       );
       if (i % ribs === 0) {
-        const half = 0.011;
+        const half = count >= 72 ? 0.0059 : count >= 44 ? 0.008 : 0.012;
         panel(
           out,
           'lattice',
@@ -103,7 +115,7 @@ function glazing(out, count, sides, ribs) {
 
 function internalVolume(out, center, rx, rz, floors, floorHeight, sides) {
   const shape = [
-    [0, rx, rz, 'foundation', concrete],
+    [-4.75, rx, rz, 'foundation', concrete],
     [1.13, rx, rz, 'foundation', concrete],
   ];
   for (let floor = 1; floor <= floors; floor++) {
@@ -126,21 +138,21 @@ function internalVolume(out, center, rx, rz, floors, floorHeight, sides) {
 function center(out, tier) {
   const master = tier === 'master';
   const district = tier === 'district';
-  glazing(out, master ? 72 : district ? 48 : 24, master ? 16 : district ? 12 : 8, master ? 1 : 2);
+  glazing(out, master ? 72 : district ? 48 : 24, master ? 24 : district ? 12 : 8, master ? 1 : 2);
   internalVolume(
     out,
-    [1, 27],
-    28.8,
-    15.25,
+    [1, 33.4],
+    27.8,
+    9.45,
     master ? 9 : district ? 5 : 2,
     master ? 4.46 : district ? 8.03 : 20.07,
     master ? 28 : district ? 20 : 12,
   );
   internalVolume(
     out,
-    [0, -28.3],
+    [0, -40.0],
     31.6,
-    13.5,
+    15.4,
     master ? 5 : district ? 4 : 2,
     master ? 4.34 : district ? 5.43 : 10.85,
     master ? 24 : district ? 18 : 12,

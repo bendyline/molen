@@ -17,7 +17,7 @@ export const surfaces = {
 };
 const ref = 'palette:#ffffff';
 const tones = {
-  pearl: rgb('cec9b9'),
+  pearl: rgb('e3e0d7'),
   stone: rgb('a6a69c'),
   paving: rgb('b5b0a3'),
   reeds: rgb('758353'),
@@ -56,41 +56,104 @@ function profile(out, surface, rings, color, cap = true) {
 const bump = (x, z, cx, cz, size) =>
   Math.exp(-((x - cx) * (x - cx) + (z - cz) * (z - cz)) / (size * size));
 function height(x, z) {
-  return (
+  const terrain =
     5.7 +
-    12.3 * bump(x, z, 33, -38, 23) +
-    10.5 * bump(x, z, -38, -36, 19) +
+    10.5 * bump(x, z, 43, -42, 14) +
+    12.3 * bump(x, z, -38, -36, 19) +
     5.4 * bump(x, z, 37, 23, 21) +
-    3.2 * bump(x, z, -17, -11, 28)
-  );
+    3.2 * bump(x, z, -17, -11, 28);
+  const northGate = bump(x, z, 47.5, 8.35, 10);
+  const southGate = bump(x, z, -17.3, 48.4, 11);
+  return terrain + northGate * (4.98 - terrain) + southGate * (4.42 - terrain);
 }
+
+// Registered path centerlines and 2022 NYC photogrammetric bridge deck points.
+export const northAccess = [
+  [43.7, height(43.7, 8.35) + 0.08, 8.35],
+  [47.472, 4.983, 8.35],
+  [73.091, 4.48, 8.459],
+  [73.236, 3.237, 48.146],
+  [72.626, 2.508, 81.778],
+];
+export const southAccess = [
+  [-17.3, height(-17.3, 46.8) + 0.08, 46.8],
+  [-17.284, 4.37, 50.678],
+  [-16.96, 3.309, 76.857],
+  [-17.591, 2.47, 107.387],
+];
+export const accessWidth = { north: 7.468, south: 8.433 };
+
+function sideOffsets(points, width) {
+  const sides = points.slice(1).map((p, i) => {
+    const [x, , z] = points[i];
+    const [dx, dz] = [p[0] - x, p[2] - z];
+    const length = Math.hypot(dx, dz);
+    return [dz / length, -dx / length];
+  });
+  return points.map((p, i) => {
+    const a = sides[Math.max(0, i - 1)];
+    const b = sides[Math.min(i, sides.length - 1)];
+    const scale = width / (2 * (1 + a[0] * b[0] + a[1] * b[1]));
+    return [(a[0] + b[0]) * scale, (a[1] + b[1]) * scale];
+  });
+}
+
 function walk(out, points, width, detail) {
+  const offsets = sideOffsets(points, width);
+  const edge = (i, s, lift = 0) => [points[i][0] + s * offsets[i][0], points[i][1] + lift, points[i][2] + s * offsets[i][1]];
   for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1],
-      b = points[i];
-    const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
-    const dx = ((b[2] - a[2]) * width) / (2 * len),
-      dz = (-(b[0] - a[0]) * width) / (2 * len);
-    const p = (v, s, d = 0) => [v[0] + s * dx, v[1] + d, v[2] + s * dz];
-    face(out, 'paving', [p(a, -1), p(b, -1), p(b, 1), p(a, 1)], tones.paving);
+    face(out, 'paving', [edge(i - 1, -1), edge(i, -1), edge(i, 1), edge(i - 1, 1)], tones.paving);
     if (!detail) continue;
     for (const side of [-1, 1]) {
       face(
         out,
         'concrete',
-        [p(a, side, -0.35), p(b, side, -0.35), p(b, side), p(a, side)],
+        [edge(i - 1, side, -0.35), edge(i, side, -0.35), edge(i, side), edge(i - 1, side)],
         tones.stone,
       );
-      beam(out, 'rail', p(a, side, 0.93), p(b, side, 0.93), 0.1, 0.1, tones.rail);
+      beam(out, 'rail', edge(i - 1, side, 0.93), edge(i, side, 0.93), 0.1, 0.1, tones.rail);
     }
+  }
+}
+
+function bridge(out, points, width, pilePairs, detail) {
+  walk(out, points, width, detail);
+  if (!detail) return;
+  if (detail === 2) {
+    const offsets = sideOffsets(points, width);
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = [points[i - 1], points[i]];
+      const posts = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 3.1);
+      for (let j = 0; j < posts; j++) {
+        const t = j / posts;
+        const [x, y, z] = a.map((p, axis) => p + t * (b[axis] - p));
+        const [dx, dz] = offsets[i - 1].map((p, axis) => p + t * (offsets[i][axis] - p));
+        for (const side of [-1, 1])
+          B(out, 'rail', x + side * dx, y - 0.03, z + side * dz, 0.07, 0.99, 0.07, tones.rail);
+      }
+    }
+  }
+  const segmentLengths = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[2] - points[i][2]));
+  const length = segmentLengths.reduce((sum, run) => sum + run, 0);
+  for (let index = 0; index < pilePairs; index++) {
+    let d = (length * (index + 0.56)) / (pilePairs + 0.2);
+    let i = 0;
+    while (d > segmentLengths[i] && i < segmentLengths.length - 1) d -= segmentLengths[i++];
+    const [a, b] = [points[i], points[i + 1]];
+    const t = d / segmentLengths[i];
+    const [x, y, z] = a.map((v, axis) => v + (b[axis] - v) * t);
+    const across = (width * 0.28) / segmentLengths[i];
+    const [dx, dz] = [(b[2] - a[2]) * across, (a[0] - b[0]) * across];
+    for (const side of [-1, 1])
+      B(out, 'piles', x + dx * side, -0.7, z + dz * side, 0.61, y + 0.7, 0.61, tones.pearl);
   }
 }
 function amphitheater(out, detail) {
   const rows = detail === 2 ? 8 : detail === 1 ? 5 : 3;
   const parts = detail === 2 ? 14 : detail === 1 ? 8 : 6;
-  const point = (r, a, y) => [-8 + Math.cos(a) * r, y, -36 + Math.sin(a) * r * 0.7];
-  const floor = 8.6;
-  B(out, 'wood', -9, floor, -38, 12, 0.45, 5.2, tones.wood);
+  const point = (r, a, y) => [21.2 + Math.cos(a) * r, y, -38.2 + Math.sin(a) * r * 0.83];
+  const floor = 6.27;
+  B(out, 'wood', 21.2, floor, -39.1, 15, 0.45, 7.5, tones.wood);
   for (let row = 0; row < rows; row++) {
     const radius = 7 + (row * 12) / rows;
     const next = radius + 12 / rows;
@@ -137,8 +200,8 @@ function parkSurface(out, detail) {
   const columns = detail ? 12 : 5;
   const rows = detail ? 11 : 5;
   const point = (col, row) => {
-    const x = -45 + (90 * col) / columns;
-    const z = -42 + (84 * row) / rows;
+    const x = -47.5 + (95 * col) / columns;
+    const z = -46.5 + (93 * row) / rows;
     return [x, height(x, z) + 0.08, z];
   };
   for (let row = 0; row < rows; row++) {
@@ -149,8 +212,9 @@ function parkSurface(out, detail) {
         point(col + 1, row + 1),
         point(col + 1, row),
       ];
-      const [x, , z] = points[0];
-      if (Math.abs(x + 8) < 17 && z < -20 && z > -42) continue;
+      const x = (points[0][0] + points[2][0]) / 2;
+      const z = (points[0][2] + points[2][2]) / 2;
+      if (Math.abs(x - 21.2) < 18 && z < -22 && z > -43) continue;
       const paved = z > 25 || (x < -33 && z > 6);
       const color = paved ? tones.paving : (row + col) % 3 === 0 ? tones.grass : tones.lawn;
       const surface = paved ? 'paving' : 'lawn';
@@ -166,18 +230,21 @@ function build(out, detail) {
       if (!detail && !(edge || (row % 3 === 0 && col % 4 === 0))) continue;
       const x = (col - 5.5) * 8.27 + (row % 2 ? 0.55 : -0.55);
       const z = (row - 5) * 8.85;
-      const y = height(x, z);
+      const amph = Math.abs(x - 21.2) < 18 && z < -22 && z > -43;
+      const y = amph ? Math.min(height(x, z), 5.96 + (z + 43) * 0.16) : height(x, z);
       const sides = detail === 2 ? 8 : detail === 1 ? 5 : 5;
       const angle = ((col % 2) + (row % 3)) * 0.17;
       const mouth = detail === 2 ? 5.36 : 5.29;
-      const rings = [ring(x - 0.31, -5.8, z, 0.68, sides, angle)];
-      if (detail === 2) rings.push(ring(x - 0.12, 1.25, z, 1.27, sides, angle));
-      if (detail) rings.push(ring(x, y * 0.68, z, 3.18, sides, angle));
+      const stemTop = Math.max(0.4, y - 4.55);
+      const rings = [ring(x, -5.8, z, 0.46, sides, angle)];
+      if (detail === 2) rings.push(ring(x, stemTop, z, 0.46, sides, angle));
+      if (detail === 2 || (detail === 1 && edge))
+        rings.push(ring(x, stemTop + (y - stemTop) * 0.58, z, 2.7, sides, angle));
       rings.push(ring(x, y - 0.26, z, mouth, sides, angle));
       profile(out, 'concrete', rings, tones.pearl, false);
       const ground = ring(x, y, z, mouth, sides, angle);
       const top = [x, y + 0.03, z];
-      const paved = z > 28 || (Math.abs(x + 9) < 14 && z < -17);
+      const paved = z > 28 || amph;
       for (let i = 0; i < sides; i++) {
         if (detail === 1 || detail === 2 || edge) {
           face(
@@ -190,26 +257,8 @@ function build(out, detail) {
       }
     }
   parkSurface(out, detail);
-  walk(
-    out,
-    [
-      [-34, height(-34, 45) + 0.3, 45],
-      [-37, 6.4, 59],
-      [-30, 5.9, 84],
-    ],
-    4.1,
-    detail,
-  );
-  walk(
-    out,
-    [
-      [32, height(32, 44) + 0.3, 44],
-      [35, 6.15, 63],
-      [28, 5.5, 89],
-    ],
-    4.5,
-    detail,
-  );
+  bridge(out, southAccess, accessWidth.south, 10, detail);
+  bridge(out, northAccess, accessWidth.north, 13, detail);
   if (detail)
     walk(
       out,
@@ -225,22 +274,14 @@ function build(out, detail) {
   amphitheater(out, detail);
   if (detail === 2) {
     for (const [x, z, h] of [
-      [-41, -33, 6],
-      [-29, -41, 5],
-      [-42, -20, 4.8],
-      [24, -42, 6.2],
-      [35, -37, 6.4],
-      [43, -25, 4.8],
-      [19, -24, 5.9],
-      [37, 17, 4.5],
-      [42, 27, 4.8],
-      [-22, 18, 4.3],
-      [-38, 28, 4.7],
-      [4, 5, 5.2],
-      [21, 10, 5.6],
-      [26, -4, 5.1],
-      [-42, -5, 4.8],
-      [-30, 7, 5.4],
+      [-38, -37, 6], [-28, -45, 5], [-42, -22, 4.8], [-14, -43, 5.8],
+      [-30, -22, 5.4], [-11, -32, 4.9], [-45, -9, 6.2], [-35, -6, 4.8],
+      [43, -43, 6.4], [45, -26, 4.8], [43, -15, 5.9], [45, -4, 4.5],
+      [45, 15, 5.8], [42, 27, 4.8], [45, 44, 4.1], [34, 42, 4.1],
+      [18, 45, 4.6], [6, 39, 4.85], [-4, 41, 5.3], [-15, 37, 4.4],
+      [-28, 43, 5.8], [-39, 41, 4.75], [-35, 29, 4.55], [-45, 28, 4.55],
+      [-23, 18, 4.3], [-31, 11, 5.4], [-43, 9, 4.8], [-9, 24, 5.2],
+      [11, -14, 4.4], [25, -13, 4.7], [36, -16, 5.6], [12, 36, 4.5],
     ])
       tree(out, x, z, h);
   }

@@ -9,7 +9,7 @@ import {
 export const surfaces = {
   plaster: { graph: 'concrete_panel', slot: 'wall', metallic: 0, roughness: 0.81 },
   limestone: { graph: 'stone_limestone', slot: 'foundation', metallic: 0, roughness: 0.87 },
-  canopy: { graph: 'metal_stainless_beadblasted', slot: 'roof', metallic: 0.35, roughness: 0.54 },
+  canopy: { graph: 'metal_stainless', slot: 'roof', metallic: 0.35, roughness: 0.54 },
   frame: { graph: 'metal_bronze_cast', slot: 'trim', metallic: 0.53, roughness: 0.57 },
   glass: {
     localRef: 'palette:#ffffff',
@@ -26,24 +26,31 @@ const warm = [0.78, 0.74, 0.63];
 const bronze = [0.44, 0.33, 0.19];
 const glass = [0.22, 0.35, 0.39];
 const ribbon = [0.32, 0.4, 0.41];
+// Simplified roof control from the named Protomaps/OSM outline in the local site frame.
+// Heights follow the photographed rise from the broad stern to the narrower glazed bow.
 const edge = [
-  [-16.5, -53, 15.4],
-  [12.5, -53, 14.7],
-  [22.5, -38, 15.9],
-  [25.5, -15, 19.0],
-  [25.2, 10, 24.6],
-  [19.8, 25, 27.5],
-  [10.8, 36.4, 30.5],
-  [0, 45.6, 34.2],
-  [-9.9, 34.2, 30.3],
-  [-21.4, 21.2, 25.2],
-  [-24.8, 3, 21.8],
-  [-24.2, -17, 19.7],
-  [-21.4, -37.6, 17.6],
+  [-29.8, -59.1, 15.4],
+  [-12.8, -63.5, 15.1],
+  [13.3, -64.7, 14.7],
+  [30.4, -61.8, 15.2],
+  [37.4, -33.5, 16.7],
+  [38, -11.3, 19.6],
+  [36, 11, 24.2],
+  [30.5, 33, 28.1],
+  [21.2, 56.6, 31.9],
+  [15.7, 62.6, 33.4],
+  [8.6, 64.9, 34.2],
+  [1.3, 62.8, 33.6],
+  [-8.5, 53.4, 30.9],
+  [-20.4, 36.9, 27.2],
+  [-29.8, 19, 24.3],
+  [-35.9, 1.5, 22.0],
+  [-38.2, -23.7, 19.5],
+  [-36.5, -40.8, 17.4],
 ];
-const low = ([x, z]) => [x * 0.85, 1.55, z * 0.89];
-const high = ([x, z, h]) => [x, h, z];
-const overhang = ([x, z, h]) => [x * 1.102, h + 0.28, z * 1.053];
+const low = ([x, z]) => [x * 0.91, 1.55, z * 0.94];
+const high = ([x, z, h]) => [x * 0.97, h, z * 0.98];
+const overhang = ([x, z, h]) => [x, h + 0.28, z];
 const blend = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t);
 
 function panel(out, slot, points, outward, color) {
@@ -74,7 +81,8 @@ function opera(out, detail) {
       const [x, , z] = low(point);
       return [x, z];
     }),
-    0,
+    // Carry the plinth down to the rendered waterfront grade while keeping its visible rim.
+    -4.5,
     1.55,
     stone,
   );
@@ -88,8 +96,22 @@ function opera(out, detail) {
     const r = high(a);
     const s = high(b);
     const outward = [a[0] + b[0], 0, a[1] + b[1]];
-    const bow = i > 3 && i < 10;
-    panel(out, bow ? 'glass' : 'plaster', [p, q, s, r], outward, bow ? glass : plaster);
+    const bow = a[1] >= 10 && b[1] >= 10;
+    if (bow || !detail) {
+      panel(out, bow ? 'glass' : 'plaster', [p, q, s, r], outward, bow ? glass : plaster);
+    } else {
+      // Split the wall around its ribbon windows so nearby views never blend overlapping faces.
+      const bands = [
+        [0, 0.37, 'plaster', plaster],
+        [0.37, 0.425, 'glass', ribbon],
+        [0.425, 0.58, 'plaster', plaster],
+        [0.58, 0.635, 'glass', ribbon],
+        [0.635, 1, 'plaster', plaster],
+      ];
+      for (const [base, top, slot, color] of bands) {
+        panel(out, slot, [blend(p, r, base), blend(q, s, base), blend(q, s, top), blend(p, r, top)], outward, color);
+      }
+    }
     panel(out, 'canopy', [c, d, [0, 24.2, 2]], [0, 1, 0], warm);
     panel(out, 'canopy', [c, r, s, d], [0, -1, 0], stone);
     if (detail && bow) {
@@ -101,26 +123,9 @@ function opera(out, detail) {
       for (const band of [0.28, 0.56, 0.81])
         tube(out, 'frame', blend(p, r, band), blend(q, s, band), 0.115, bronze, 4);
     }
-    if (detail && !bow) {
-      const offset = (v) => [v[0] + outward[0] * 0.0009, v[1], v[2] + outward[2] * 0.0009];
-      for (const y of [0.37, 0.58]) {
-        panel(
-          out,
-          'glass',
-          [
-            offset(blend(p, r, y)),
-            offset(blend(q, s, y)),
-            offset(blend(q, s, y + 0.055)),
-            offset(blend(p, r, y + 0.055)),
-          ],
-          outward,
-          ribbon,
-        );
-      }
-    }
   }
-  box(out, 'plaster', [-13, 10.6, -50], [12, 13.5, -29.3], stone);
-  box(out, 'canopy', [-14.5, 13.45, -50.8], [14, 14, -27.6], warm);
+  box(out, 'plaster', [-19, 10.6, -60], [20, 13.5, -33], stone);
+  box(out, 'canopy', [-20, 13.45, -60.8], [21, 14, -31.5], warm);
 }
 
 export const buildSkyline = (out) => opera(out, 0);

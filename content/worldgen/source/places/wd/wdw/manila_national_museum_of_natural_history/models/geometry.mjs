@@ -7,11 +7,12 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import mapFrame from '../map-frame.json' with { type: 'json' };
 
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.82 },
+  wall: { slot: 'wall', graph: 'stone_limestone', roughness: 0.88 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.83 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.88 },
+  roof: { slot: 'roof', localRef: 'palette:#ffffff', name: 'Pale roof deck', roughness: 0.88 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.25 },
   glass: {
     slot: 'window',
@@ -20,13 +21,17 @@ export const surfaces = {
     roughness: 0.35,
   },
 };
-const stone = rgb('d9d8cf');
-const white = rgb('e9e5d9');
+const stone = rgb('e4e3dd');
+const white = rgb('edece4');
 const plinth = rgb('b7b6aa');
-const roof = rgb('656a68');
+const roof = rgb('dddcd3');
+const annexRoof = rgb('9f8c74');
+const paving = rgb('c1bcb3');
+// Keep the thin stone surface above the viewer's 0.18 m landcover mesh.
+const pavingLift = 0.24;
 const shade = rgb('4f6268');
 const glint = rgb('98aeb0');
-const glass = [rgb('8aabad'), rgb('b5c4bc'), rgb('759ca2'), rgb('a7b9b2')];
+const glass = [rgb('4e646d'), rgb('d0d5d0'), rgb('74878a'), rgb('bfc7c4')];
 
 function face(out, slot, points, tint) {
   for (const [a, b, c] of [
@@ -49,20 +54,33 @@ function face(out, slot, points, tint) {
   }
 }
 
-const width = 52;
-const frontZ = (x) => 18.0 + 12.6 * Math.pow(x / width, 2);
-const shell = (div, inset) => {
-  const front = Array.from({ length: div + 1 }, (_, k) => {
-    const x = ((2 * k) / div - 1) * width;
-    return [x * (1 - inset), frontZ(x) - inset * 25];
-  });
-  return [
-    ...front,
-    [47 - 32 * inset, -21 + inset * 24],
-    [29 - 25 * inset, -35 + inset * 33],
-    [-43 + 30 * inset, -37 + inset * 37],
-  ];
-};
+const { measuredOutline, courtyardOpening, core, frontApronStations } = mapFrame.geometry;
+const [frontLeft, frontRight] = [measuredOutline[12], measuredOutline[9]];
+const middleX = (frontLeft[0] + frontRight[0]) / 2;
+const halfSpan = (frontRight[0] - frontLeft[0]) / 2;
+const frontZ = (x) => 34.08 + 1.64 * Math.pow((x - middleX) / halfSpan, 2);
+const shell = (div) => [
+  ...Array.from({ length: div + 1 }, (_, k) => {
+    const x = frontLeft[0] + ((frontRight[0] - frontLeft[0]) * k) / div;
+    return [x, frontZ(x)];
+  }),
+  ...core,
+];
+
+function innerProfile([x, z]) {
+  for (let i = 0; i < courtyardOpening.length; i++) {
+    const [sx, sz] = courtyardOpening[i];
+    const [ex, ez] = courtyardOpening[(i + 1) % courtyardOpening.length];
+    const dx = ex - sx,
+      dz = ez - sz;
+    const determinant = x * dz - z * dx;
+    if (Math.abs(determinant) < 0.0001) continue;
+    const t = (sx * dz - sz * dx) / determinant;
+    const u = (sx * z - sz * x) / determinant;
+    if (t > 0 && u >= 0 && u <= 1) return [t * x, t * z];
+  }
+  throw new Error('Museum perimeter ray missed the courtyard opening');
+}
 
 function masonry(out, outside, inside, y0, y1, slot, tint) {
   for (let i = 0; i < outside.length; i++) {
@@ -140,13 +158,20 @@ function column(out, x, z, detail) {
 }
 
 function canopy(out, detail) {
-  const divisions = [8, 12, 20, 24][detail];
-  const rim = [
-    radialRing(21.85, 21, 18, divisions, [0, -7]),
-    radialRing(24.9, 17, 14.7, divisions, [0, -7], Math.PI / divisions),
-    radialRing(28.25, 11.1, 9.5, divisions, [0, -7]),
-    radialRing(29.4, 4.1, 3.0, divisions, [0, -7], Math.PI / divisions),
+  const divisions = [8, 14, 24, 32][detail];
+  const profile = [
+    [24.06, 21.05],
+    [25.04, 20.02],
+    [26.22, 18.35],
+    [27.38, 15.8],
+    [28.33, 12.55],
+    [29.02, 8.4],
+    [29.4, 4.1],
   ];
+  const levels = detail > 1 ? profile : profile.filter((_, i) => i % 2 === 0);
+  const rim = levels.map(([y, r], i) =>
+    radialRing(y, r, r, divisions, [0, 0], i % 2 ? Math.PI / divisions : 0),
+  );
   const tri = (pts, color) =>
     out.addTriangle(
       'glass',
@@ -165,8 +190,8 @@ function canopy(out, detail) {
       b = rim[j + 1];
     for (let k = 0; k < divisions; k++) {
       const next = (k + 1) % divisions;
-      tri([a[k], a[next], b[k]], glass[(k + 2 * j) % 4]);
-      tri([b[k], a[next], b[next]], glass[(k + 2 * j + 1) % 4]);
+      tri([a[k], a[next], b[k]], glass[(j % 2) * 2]);
+      tri([b[k], a[next], b[next]], glass[(j % 2) * 2 + 1]);
       if (detail >= 2) {
         beam(out, 'metal', a[k], b[k], 0.17, 0.15, white);
         beam(out, 'metal', a[next], b[k], 0.17, 0.15, white);
@@ -183,12 +208,121 @@ function canopy(out, detail) {
   );
 }
 
+function roofedAnnex(out, outline, height, tint) {
+  const ring = (y) => outline.map(([x, z]) => [x, y, z]);
+  const points = ring(height);
+  if (normalFor(points[0], points[1], points[2])[1] < 0) outline.reverse();
+  loft(out, 'wall', [ring(-4.8), ring(height - 0.55)], plinth);
+  loft(out, 'roof', [ring(height - 0.57), ring(height)], tint);
+}
+
+function frontApron(out) {
+  const edge = ({ station, lateralEdges, modelHeight }) =>
+    lateralEdges.map((x) => [x, modelHeight + pavingLift, station]);
+  let [left, right] = edge(frontApronStations[0]);
+  for (const row of frontApronStations.slice(1)) {
+    const [nextLeft, nextRight] = edge(row);
+    face(out, 'concrete', [left, nextLeft, nextRight, right], paving);
+    left = nextLeft;
+    right = nextRight;
+  }
+}
+
+function guestEntrance(out, detail) {
+  const outline = [16, 18, 20, 21].map((i) => measuredOutline[i]);
+  const [, [ax, az], [bx, bz]] = outline;
+  const length = Math.hypot(bx - ax, bz - az);
+  const dx = (bx - ax) / length;
+  const dz = (bz - az) / length;
+  const [cx, cz] = [(ax + bx) / 2, (az + bz) / 2];
+  const point = (u, y, offset = 0) => [
+    cx + u * dx + offset * dz,
+    y,
+    cz + u * dz - offset * dx,
+  ];
+  const wallRing = (y) => outline.map(([x, z]) => [x, y, z]);
+  const points = wallRing(19.32);
+  if (normalFor(points[0], points[1], points[2])[1] < 0) outline.reverse();
+  const pediment = [point(-5.17, 19.32, 0.36), point(0, 21.63, 0.36), point(5.17, 19.32, 0.36)];
+  out.addTriangle(
+    'wall', 'palette:#ffffff', pediment, normalFor(...pediment), [[0, 0], [0.5, 1], [1, 0]], stone,
+  );
+  if (detail === 0) {
+    loft(out, 'wall', [wallRing(-4.8), wallRing(19.32)], stone);
+    return;
+  }
+  loft(out, 'concrete', [wallRing(-4.8), wallRing(6.72)], plinth);
+  loft(out, 'wall', [wallRing(6.72), wallRing(19.32)], stone);
+  const panel = (u0, u1, y0, y1, offset) => {
+    face(out, 'glass', [
+      point(u0, y0, offset), point(u0, y1, offset), point(u1, y1, offset), point(u1, y0, offset),
+    ], shade);
+  };
+  const arch = (halfWidth, bottom, spring, offset) => {
+    panel(-halfWidth, halfWidth, bottom, spring, offset);
+    const steps = detail >= 2 ? 9 : 5;
+    const center = point(0, spring, offset);
+    const edge = (j) => {
+      const angle = (j * Math.PI) / steps;
+      return point(halfWidth * Math.cos(angle), spring + halfWidth * Math.sin(angle), offset);
+    };
+    for (let i = 0; i < steps; i++) {
+      const triangle = [center, edge(i + 1), edge(i)];
+      out.addTriangle(
+        'glass', 'palette:#ffffff', triangle, normalFor(...triangle), [[0, 0], [0, 1], [1, 0]], shade,
+      );
+    }
+  };
+  arch(1.7, 2.35, 4.5, 0.085);
+  arch(1.5, 8.63, 12.1, 0.12);
+  face(out, 'concrete', [
+    point(-2.15, 2.58 + pavingLift, -0.28), point(2.15, 2.58 + pavingLift, -0.28),
+    point(2.4, 2.51 + pavingLift, 3), point(-2.4, 2.51 + pavingLift, 3),
+  ], paving);
+  panel(-0.83, 0.83, 14.78, 16.84, 0.085);
+  for (const u of [-3.9, -2.23, 2.23, 3.9]) {
+    beam(out, 'wall', point(u, 7.28, 0.26), point(u, 17.82, 0.26), 0.58, 0.64, white);
+    beam(out, 'wall', point(u, 17.71, 0.28), point(u, 18.15, 0.28), 0.78, 0.75, white);
+  }
+  const cornices = [
+    [6.9, 0.4, 0.43], [7.42, 0.34, 0.56], [18.28, 0.48, 0.56], [19.18, 0.32, 0.68],
+  ];
+  for (const [y, thickness, depth] of cornices) {
+    beam(out, 'wall', point(-5.17, y, depth), point(5.17, y, depth), thickness, 0.49, white);
+  }
+  for (const foot of [pediment[0], pediment[2]]) {
+    beam(out, 'wall', foot, pediment[1], 0.32, 0.47, white);
+  }
+  if (detail >= 2) {
+    for (const u of [-3.04, 3.04]) {
+      panel(u - 0.24, u + 0.24, 8.75, 10.0, 0.11);
+      panel(u - 0.24, u + 0.24, 12.7, 14.2, 0.11);
+    }
+  }
+}
+
+function rearAccess(out, detail) {
+  guestEntrance(out, detail);
+  if (detail > 0) {
+    roofedAnnex(out, [2, 3, 4, 5].map((i) => measuredOutline[i]), 6.55, annexRoof);
+  }
+}
+
 function buildMuseum(out, detail) {
-  const div = [6, 10, 14, 20][detail];
-  const outer = shell(div, 0),
-    inner = shell(div, 0.52);
-  masonry(out, outer, inner, -0.55, 4.48, 'concrete', plinth);
-  masonry(out, outer, inner, 4.47, 20.1, 'wall', stone);
+  const div = [4, 10, 14, 20][detail];
+  const outer = shell(div),
+    inner = outer.map(innerProfile);
+  const courtFloor = courtyardOpening.map(([x, z]) => [x, 0.18, z]).reverse();
+  out.addConvexPolygon(
+    'concrete',
+    'palette:#ffffff',
+    courtFloor,
+    [0, 1, 0],
+    ([x, , z]) => [x, z],
+    white,
+  );
+  masonry(out, outer, inner, -5.05, 4.48, 'concrete', plinth);
+  masonry(out, outer, inner, 4.47, 21.33, 'wall', stone);
   masonry(
     out,
     outer.map(([x, z]) => [x * 1.014, z * 1.021]),
@@ -202,51 +336,62 @@ function buildMuseum(out, detail) {
     out,
     outer.map(([x, z]) => [x * 1.008, z * 1.012]),
     inner,
-    20.1,
-    21.22,
+    21.15,
+    21.56,
     'wall',
     white,
   );
   masonry(
     out,
-    outer.map(([x, z]) => [x * 0.976, z * 0.97]),
+    outer.map(([x, z]) => [x * 0.949, z * 0.949]),
     inner,
-    21.15,
-    22.06,
+    21.55,
+    23.94,
+    'glass',
+    shade,
+  );
+  masonry(
+    out,
+    outer.map(([x, z]) => [x * 0.956, z * 0.956]),
+    inner,
+    23.92,
+    24.3,
     'roof',
     roof,
   );
-  const steps = [3, 7, 13, 16][detail];
+  const steps = [3, 9, 18, 24][detail];
   for (let k = 0; k < steps; k++) {
-    const z = 34.1 - k * (13.3 / steps);
-    const half = 42.2 - k * 0.07;
+    const z = 51.6 - k * (15.8 / steps);
+    const half = 15.15 - k * 0.042;
     box(
       out,
       'concrete',
-      [-half, -0.31, 17.6],
+      [-half, -5.05, 33.9],
       [half, (k + 1) * (4.44 / steps), z],
       k % 4 ? stone : white,
     );
   }
-  for (const x of [-24, -14.4, -4.8, 4.8, 14.4, 24]) {
-    column(out, x, frontZ(x) + 2.6, detail);
+  for (const x of [-12.55, -7.53, -2.51, 2.51, 7.53, 12.55]) {
+    column(out, x, frontZ(x) + 1.95, detail);
   }
+  box(out, 'wall', [-15.75, 18.31, 33.65], [15.75, 19.48, 37.49], white);
   const bays = detail ? 7 : 5;
   for (let i = 0; i < bays; i++) {
-    const x = ((2 * i) / (bays - 1) - 1) * 38;
+    const x = ((2 * i) / (bays - 1) - 1) * 16.5;
     const z = frontZ(x) + 0.3;
     opening(out, x, 4.48, z, 3.6, 6.9, i % 2 === 0, detail);
     opening(out, x, 12.88, z, 3.21, 3.46, false, detail);
+    if (detail) opening(out, x, 19.65, z, 1.26, 1.56, false, detail);
   }
   if (detail) {
+    frontApron(out);
     for (const side of [-1, 1]) {
-      const edge = (z) => {
-        if (side < 0) return -43 - ((z + 37) * 9) / 67.6;
-        return z > -21 ? 47 + ((z + 21) * 5) / 51.6 : 29 + ((z + 35) * 18) / 14;
-      };
-      const length = side < 0 ? 7 : 6;
+      const [frontX, frontZ] = side < 0 ? frontLeft : frontRight;
+      const [rearX, rearZ] = side < 0 ? core[3] : core[0];
+      const edge = (z) => frontX + ((rearX - frontX) * (z - frontZ)) / (rearZ - frontZ);
+      const length = 7;
       for (let index = 0; index < length; index++) {
-        const z = 22 - index * 7.9;
+        const z = frontZ - 3.8 - (index * (frontZ - rearZ - 9.7)) / length;
         const x = edge(z);
         box(out, 'wall', [x - 0.51, 4.48, z - 0.67], [x + 0.51, 18.66, z + 0.67], white);
         const interval = detail === 3 ? 3 : 2;
@@ -260,9 +405,30 @@ function buildMuseum(out, detail) {
         }
       }
     }
-    for (const x of [26, 32, 38])
-      box(out, 'glass', [x - 1.71, 1.18, -31.95], [x + 1.71, 4.6, -30.73], shade);
+    const [left, right] = [core[1], core[0]];
+    const normal = [right[1] - left[1], left[0] - right[0]];
+    const magnitude = Math.hypot(...normal);
+    const point = (t, y, offset) => [
+      left[0] + (right[0] - left[0]) * t + (normal[0] / magnitude) * offset,
+      y,
+      left[1] + (right[1] - left[1]) * t + (normal[1] / magnitude) * offset,
+    ];
+    for (let i = 0; i < 9; i++) {
+      const center = (i + 0.6) / 9.8;
+      const [x, , z] = point(center, 0, 0.24);
+      box(out, 'wall', [x - 0.4, 4.48, z - 0.41], [x + 0.4, 18.3, z + 0.41], white);
+      for (const y of [6.1, 10.35, 14.6]) {
+        const facePoints = [
+          point(center - 0.022, y, 0.13),
+          point(center + 0.014, y, 0.13),
+          point(center + 0.014, y + 2.55, 0.13),
+          point(center - 0.022, y + 2.55, 0.13),
+        ];
+        face(out, 'glass', facePoints.reverse(), shade);
+      }
+    }
   }
+  rearAccess(out, detail);
   canopy(out, detail);
 }
 

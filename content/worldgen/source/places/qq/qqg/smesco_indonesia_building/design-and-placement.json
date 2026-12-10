@@ -2,33 +2,44 @@
   "title": "SMESCO Indonesia Exhibition Hall",
   "wikidataId": "Q66003871",
   "module": "smesco.mjs",
-  "anchor": [106.835578, -6.24182],
-  "heading": 3.141592653589793,
-  "headingBasis": "The APEC and Indonesian ministry photos put the dome west of the office tower along the public Gatot Subroto frontage. The dated 2024 photograph records its camera position northeast of the hall. Local +Z faces the road approximately north, so the draft heading is pi radians.",
-  "brief": "A shallow pale geodesic shell over a broad arched blue curtain wall, round podium and road-facing columned entrance.",
+  "anchor": [106.83560103178024, -6.241798918544379],
+  "heading": 2.705260340591211,
+  "headingBasis": "The anchor follows the visible center of the round podium in georeferenced imagery. The heading puts local +Z between the two mapped hall entrances on the Gatot Subroto forecourt. The 2010 and 2024 photographs show the public façade from east and northeast.",
+  "brief": "A rounded silver diamond-paneled dome above a curved blue façade, stacked louvers, and slender columns supporting the swept entrance canopy.",
   "facts": {
     "heightMeters": 31,
-    "roofWidthMeters": 57,
-    "roofDepthMeters": 46,
+    "roofWidthMeters": 50.6,
+    "roofDepthMeters": 49.2,
+    "foundationSkirtMeters": 8,
     "conventionHallSquareMetersPublished": 1797,
     "conventionCeilingMetersPublished": 15,
     "lowerExhibitionHallSquareMetersPublished": 1408
   },
   "limits": [
-    "Exterior spans and apex height are estimated from the dome geometry, the venue's area and inside clear heights, and the built photographs.",
-    "The model covers the domed hall and its immediate podium entry. The independently identifiable office tower and campus circulation remain outside the recipe.",
-    "The convention venue point is provisional. The exact shell centre, rotated alignment and foundation clearances require native map data."
+    "Exterior spans are estimated from imagery, the published hall plan and the actual façade. The 31 m crown height is an architectural estimate.",
+    "The model covers the domed hall and its immediate podium entry. The adjoining promenade and office tower retain native map geometry.",
+    "The foundation extends below model grade to meet the descending terrain behind the hall. Its depth and the near-level forecourt are visual reconstructions."
   ],
   "cameras": [
-    { "name": "gatot-subroto-approach", "position": [-42, 24, 68], "lookAt": [0, 12, 2], "fov": 45 },
-    { "name": "roof-shell", "position": [45, 75, -49], "lookAt": [0, 13, -2], "fov": 48 },
-    { "name": "blue-glazed-arch", "position": [3, 11, 77], "lookAt": [0, 13, 3], "fov": 46 },
-    { "name": "front-colonnade", "position": [17, 5, 43], "lookAt": [1, 8, 22], "fov": 62 }
+    {
+      "name": "gatot-subroto-approach",
+      "position": [-32, 17, 72],
+      "lookAt": [3, 13, 1],
+      "fov": 45
+    },
+    { "name": "roof-shell", "position": [42, 75, -41], "lookAt": [4, 13, -2], "fov": 48 },
+    { "name": "blue-glazed-front", "position": [3, 11, 77], "lookAt": [0, 13, 3], "fov": 46 },
+    {
+      "name": "forecourt-step-and-canopy",
+      "position": [-32, 2.3, 47],
+      "lookAt": [-10, 7, 17],
+      "fov": 62
+    }
   ],
   "terrain": {
     "source": "Standard Terrarium z15/26108/16953",
-    "limit": "The exact terrain tile and vector footprint are absent from the local cache."
+    "limit": "The standard terrain field samples an entrance rise and a lower rear terrain shelf. The forecourt grade uses a local fit to photographed steps and perimeter heights, with the absolute level estimated from Mapzen."
   },
-  "mapSource": "https://id.near-place.com/brp-smesco-nareswara-ballroom-gedung-smeco-convention-hall-jl-gatot-subroto-kav-94-rt11rw3-pancoran-rt11rw3-pancoran",
-  "state": "draft"
+  "mapSource": "https://www.openstreetmap.org/way/484855155",
+  "state": "preview"
 }

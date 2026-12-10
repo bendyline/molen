@@ -9,7 +9,10 @@ import {
   MeshBufferBuilder,
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
-import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  smoothMeshNormals,
+  validateAuthoredMesh,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -22,6 +25,7 @@ import {
   buildDistrict,
   buildSkyline,
   buildStreet,
+  footingDepth,
   surfaces,
 } from './science-museum.mjs';
 
@@ -44,6 +48,9 @@ const {
   mapSource,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
+const controls = JSON.parse(await readFile(resolve(dir, 'site-controls.json')));
+assert.deepEqual(controls.anchor, anchor);
+assert.equal(controls.heading, heading);
 const levels = [
   { name: 'skyline', fn: buildSkyline, export: 'buildSkyline', cap: 1000, errorMeters: 2.8 },
   { name: 'district', fn: buildDistrict, export: 'buildDistrict', cap: 4000, errorMeters: 0.9 },
@@ -63,6 +70,7 @@ const authoring = createArchitecturalSurfaceAuthoring(surfaces);
 const builder = new MeshBufferBuilder();
 buildCloseup(authoring.wrap(builder));
 const mesh = builder.finalize();
+smoothMeshNormals(mesh, ['wall', 'window'], 25);
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
@@ -79,7 +87,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert.equal(min[1], -footingDepth);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -119,11 +127,11 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    front: '+Z faces the park terraces and glazed atrium',
+    origin: 'Mapzen terrain datum at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior based on the architect dimensions and credited views.',
+    'Original deterministic exterior constrained by the mapped shell and architect photographs.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
@@ -192,7 +200,7 @@ await json('scene.json', {
       components: {
         environment: {
           ambient: { sky: '#c4dcec', ground: '#7a7258', intensity: 2 },
-          sun: { direction: [-8, 14, 9], color: '#fff1d8', intensity: 3.5, castShadow: true },
+          sun: { direction: [-8, 14, 9], color: '#ffffff', intensity: 3.5, castShadow: true },
           background: '#c4dcec',
           toneMapping: 'neutral',
           exposure: 1,
@@ -210,7 +218,7 @@ await json('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json', 'design-and-placement.json'],
+    definitions: ['spec.json', 'scene.json', 'design-and-placement.json', 'site-controls.json'],
     models: [
       {
         path: master,

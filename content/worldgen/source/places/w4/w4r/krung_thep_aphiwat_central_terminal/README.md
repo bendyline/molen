@@ -1,5 +1,5 @@
 # Krung Thep Aphiwat Central Terminal
 
-Bangkok's Bang Sue terminal runs nearly 600 metres along the rail alignment. The model covers the long parallel train-shed roofs and the arched east passenger entrance, including the span of its glazed front and large clock.
+The 545 m enclosed station sits within the nearly 600 m Bang Sue terminal works. The model follows seven parallel train sheds, the southeast notch and the arched east passenger entrance with its clock.
 
-The deterministic exterior includes four authored detail levels, source notes, preview views and a signed geographic draft.
+The deterministic exterior includes four authored detail levels. The [review](review.md) documents the measured footprint, references and placement evidence.

@@ -49,6 +49,8 @@ const district = meshFor(buildDistrict, 'district', 4000);
 const street = meshFor(buildStreet, 'street', 16000);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const nativeReview = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
+const reviewed = nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sha256;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const min = [Infinity, Infinity, Infinity];
@@ -98,16 +100,17 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
+    elevationMeters: frame.terrainEvidence?.elevationMeters,
     groundModelY: 0,
     source: frame.sourceUrl,
     orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -196,6 +199,7 @@ await emit('source.json', {
         'reference-rights/sources.json',
         'geometry-review.md',
         'preview.png',
+        ...(nativeReview ? ['native-placement-review.json'] : []),
         ...(source?.files.documents ?? []),
       ]),
     ],

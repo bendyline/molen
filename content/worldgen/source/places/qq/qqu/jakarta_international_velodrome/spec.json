@@ -7,34 +7,34 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 106.890078,
-    "latitude": -6.190972
+    "longitude": 106.89008387330263,
+    "latitude": -6.190968406738864
   },
   "visualBrief": "Paired pale half-oval membrane shells with transverse seams over a luminous ribbed facade, red terracotta podium and raised concourse between planted earth berms.",
   "sourceFacts": {
     "heightMeters": 23,
-    "roofLengthMeters": 160,
-    "roofWidthMeters": 87,
+    "roofLengthMeters": 122.2,
+    "roofWidthMeters": 107.2,
     "roofPanelsPublished": 20,
     "membraneAreaSquareMetersPublished": 10000,
     "cyclingTrackMetersPublished": 250
   },
   "actualBounds": {
     "min": [
-      -80.17337799072266,
-      0,
-      -43.669986724853516
+      -61.23241424560547,
+      -2.200000047683716,
+      -53.809452056884766
     ],
     "max": [
-      80.17337799072266,
+      61.23241424560547,
       23.03248405456543,
-      64
+      71.04499816894531
     ]
   },
   "size": [
-    160.3467559814453,
-    23.03248405456543,
-    107.66998672485352
+    122.46482849121094,
+    25.232484102249146,
+    124.85445022583008
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -47,11 +47,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.brick_stack",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -72,6 +67,8 @@
     "https://poiesis.id/project/j-i-velodrome",
     "https://sinar.big.go.id/Pencarian/Detail/129256",
     "https://mapcarta.com/W29483769",
+    "https://www.openstreetmap.org/way/29483769",
+    "https://registry.opendata.aws/copernicus-dem/",
     "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2019PERGUB003194.pdf#page=7",
     "https://wamsb-indonesia.org/wp-content/uploads/2024/12/INVITATION-2025-WAMSB-WORLD-CHAMPIONSHIPS-V03.pdf#page=5",
     "https://whc.unesco.org/en/statesparties/id/",
@@ -80,13 +77,13 @@
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      106.890078,
-      -6.190972
+      106.89008387330263,
+      -6.190968406738864
     ],
-    "heading": 0,
+    "heading": 0.648,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/29483769",
-    "note": "The Jakarta land plan's north arrow and the event site plan's Jalan Pemuda entrance place the public approach south of the velodrome. Local +Z faces approximately south and +X follows the roof's roughly east–west long axis."
+    "note": "The exact W29483769 sports hall outline and its southeast entrance fix the signed roof axis. Local +Z faces the lower forecourt and twin stairs toward Jalan Pemuda."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -100,7 +97,8 @@
         "surfaces": {
           "membrane": {
             "slot": "roof",
-            "graph": "fabric_canvas",
+            "localRef": "palette:#ffffff",
+            "name": "matte PVC membrane",
             "roughness": 0.87,
             "metallic": 0
           },
@@ -156,7 +154,8 @@
         "surfaces": {
           "membrane": {
             "slot": "roof",
-            "graph": "fabric_canvas",
+            "localRef": "palette:#ffffff",
+            "name": "matte PVC membrane",
             "roughness": 0.87,
             "metallic": 0
           },
@@ -212,7 +211,8 @@
         "surfaces": {
           "membrane": {
             "slot": "roof",
-            "graph": "fabric_canvas",
+            "localRef": "palette:#ffffff",
+            "name": "matte PVC membrane",
             "roughness": 0.87,
             "metallic": 0
           },
@@ -267,8 +267,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The 160 by 87 by 23 m modeled envelope is estimated from the roof supplier's panel count, typical panel width and roof area together with credited aerial and approach photos.",
-    "The site plan and mapped point establish the approximate approach. The exact roof bearing, computed footprint overlap and terrain height require native map data.",
+    "The measured footprint fits a 122.2 by 107.2 m oval. The 23 m model height is an exterior estimate informed by the roof supplier's photographs.",
+    "The retained Mapzen grade and comparison Copernicus elevations establish relative approach slopes. The exterior uses representative thresholds tied to those terrain samples.",
     "The exterior includes the immediate raised approach. The track and spectator seating, site signage and the wider sports compound are outside the model."
   ],
   "qaCameras": [
@@ -333,10 +333,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 10676,
-    "vertices": 23340,
+    "triangles": 11166,
+    "vertices": 24390,
     "materials": 7,
-    "bytes": 972332,
-    "sha256": "sha256:3f42c06881b3598e5c7d2eae7f56dc4c5904a32ff0ae7affb4e9c8541e0da98d"
+    "bytes": 1015940,
+    "sha256": "sha256:a710a92290af3d5ba9f87af8c3a978c6f6b87c8837b456cf1bc2adadb68bce45"
   }
 }

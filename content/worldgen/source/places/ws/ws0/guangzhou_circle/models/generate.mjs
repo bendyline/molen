@@ -1,4 +1,4 @@
-/** Rebuild the original Guangzhou Circle master and preview metadata. */
+/** Rebuild the Guangzhou Circle exterior and its preview metadata. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -25,7 +25,7 @@ const id = 'guangzhou_circle';
 const title = 'Guangzhou Circle';
 const assetId = `molen.worldgen.structure.${id}`;
 const check = process.argv.includes('--check');
-const coordinate = { longitude: 113.25361, latitude: 23.0525 };
+const coordinate = { longitude: 113.253959, latitude: 23.052860351 };
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const authoring = createArchitecturalSurfaceAuthoring(surfaces);
 const builder = new MeshBufferBuilder();
@@ -46,7 +46,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, `${id}: base datum must meet ground`);
+assert(Math.abs(min[1] + 1.45) < 0.001, `${id}: podium footing must extend below the exterior datum`);
 assert(Math.abs(max[1] - 138) < 0.1, `${id}: roof height differs from published height`);
 const masterPath = 'models/source.glb';
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
@@ -81,13 +81,13 @@ await emit('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: coordinate,
   visualBrief:
-    'Paired bronze-gold circular facades, a 48 m through-opening, stepped orthogonal floor blocks and a glazed low podium.',
+    'Paired gold lattice discs over gray-green glazing, a 48 m through-opening, stepped office blocks and a gold entrance arch.',
   size: max.map((value, axis) => value - min[axis]),
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z toward the river in the preview frame',
-    origin: 'Ground level at the center of the tower',
+    front: '+Z toward the Pearl River',
+    origin: 'Terrain datum at the center of the tower',
   },
   sourceFacts: { heightMeters: 138, openingDiameterMeters: 48, floors: 33, completionYear: 2013 },
   referencePages: references.references.map(({ url }) => url),
@@ -95,10 +95,11 @@ await emit('spec.json', {
     material.sharedSurface ? [material.sharedSurface] : [],
   ),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor: [coordinate.longitude, coordinate.latitude],
+    heading: 0.541314548062,
     groundModelY: 0,
-    note: 'Approximate reference coordinate. Native heading, footprint and terrain fit await review.',
+    note: 'The center and river-facing heading come from OSM way 520960738. The Earth placement and its review record govern runtime status.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -110,7 +111,7 @@ await emit('spec.json', {
     },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations: [
     'Overall height and aperture diameter follow the architect. Depth, panel layout, entrance canopy and tier profiles are simplified from the published sections and views.',
     'Exterior only. Interior floors, surrounding roads and grounds, signs and corporate marks are omitted.',
@@ -195,7 +196,13 @@ await emit('source.json', {
     textures: [],
     sounds: [],
     documents: [
-      ...new Set(['README.md', 'reference-rights/sources.json', ...(prior?.files.documents ?? [])]),
+      ...new Set([
+        'README.md',
+        'reference-rights/sources.json',
+        'geometry-review.md',
+        'native-placement-review.json',
+        ...(prior?.files.documents ?? []),
+      ]),
     ],
   },
 });

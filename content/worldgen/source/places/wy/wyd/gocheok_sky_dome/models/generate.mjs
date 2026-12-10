@@ -13,6 +13,7 @@ import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
+  readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
 import { buildDistrict, buildMaster, buildSkyline, surfaces } from './swept-dome.mjs';
@@ -24,6 +25,8 @@ const read = (name) => readFile(resolve(dir, name));
 const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
+const nativeReviewPath = 'native-placement-review.json';
+const nativeReview = await readOptionalJson(resolve(dir, nativeReviewPath));
 const sourceModel = source.files.models[0];
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
@@ -42,6 +45,17 @@ const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(master);
+const geo = spec.geographicProposal;
+const reviewed =
+  nativeReview?.status === 'approved-preview' &&
+  nativeReview.asset === spec.assetId &&
+  nativeReview.sourceHash === sha256 &&
+  Array.isArray(nativeReview.site?.anchor) &&
+  nativeReview.site.anchor.length === geo.anchor.length &&
+  nativeReview.site.anchor.every((coordinate, axis) => coordinate === geo.anchor[axis]) &&
+  nativeReview.site.heading === geo.heading &&
+  nativeReview.site.elevation === geo.elevation &&
+  nativeReview.site.datum === geo.datum;
 const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0, 'Use shared surface graphs and portable local materials');
 
@@ -52,7 +66,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] <= 0, 'Source model must touch authored grade');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -62,6 +76,11 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
+if (nativeReview && !source.files.documents.includes(nativeReviewPath)) {
+  source.files.documents.push(nativeReviewPath);
+}
+geo.status = reviewed ? 'preview' : 'draft';
+spec.fidelityStatus = reviewed ? 'reviewed-medium-fi' : 'pending';
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

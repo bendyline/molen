@@ -41,6 +41,8 @@ Inspected the 47 structures in WebGL from the front and rear using the Molen lan
 
 All 47 structures in the dedicated Strip scene now have active geographic preview placements in World Explorer.
 
+Luxor’s bounded replacement covers the pyramid, hotel wings, Sphinx and obelisk. The revised footings reach the retained sloping terrain at those structures while the Sphinx underpass stays open. The placed views also show the independent Strip approaches and tram. [Luxor placement review](luxor_resort_casino/placement-report.json)
+
 The retained standard map extracts cover the authored footprints of Vdara and the Cosmopolitan. Three settled World Explorer views confirm the Cosmopolitan foundation, street glazing and bounded replacement of the mapped podium and tower shapes. Vdara’s revised podium keeps the mapped pedestrian connector clear. The north connector and south canopy passed native placement review. [Cosmopolitan placement review](cosmopolitan_of_las_vegas/native-placement-review.json) · [Vdara placement review](vdara_hotel_spa/native-placement-review.json)
 
 Veer Towers keeps the two mapped pedestrian passages open. The bounded cutout follows the tower envelopes and preserves the surrounding Crystals podium. [Veer Towers placement review](veer_towers/native-placement-review.json)

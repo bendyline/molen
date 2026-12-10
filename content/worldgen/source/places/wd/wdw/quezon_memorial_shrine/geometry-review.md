@@ -1,16 +1,16 @@
 # Quezon Memorial Shrine geometry review
 
-Reviewed December 1, 2026. The oblique, plaza and crown views preserve all three shafts and show the wings, wreaths, circular stair terraces and triangular chamber. The skyline retains the three distinct pylons and wing silhouettes. The near model adds simple sculptural folds and the relief-panel surrounds.
+The city’s daylight photographs show three pale shafts joined by an observation level, above the rotunda and a triangular base with inset relief panels. The main north stair is divided by the lower museum entrance. Aerial imagery also shows the southeast stair. The current daytime geometry preview checks the revised silhouette, carved entrance positions and contrast between gray marble and the warmer angel sculptures.
 
 | Runtime level | Triangles |
 | --- | ---: |
 | Skyline | 958 |
-| District | 2,358 |
-| Street | 4,030 |
-| Closeup | 6,322 |
+| District | 1,810 |
+| Street | 2,458 |
+| Closeup | 2,914 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Deterministic generation, import, authored LOD checks and scene validation passed. The [daylight geometry preview](preview.png) uses source colors over a neutral ground plane. Its SHA-256 is `2fbd7bb45c94039a20c43b955a9dec97c812f50d03884c1944b7cdea545cd1a0`.
 
-The published monument-center coordinate and geotagged north-side view establish a draft pose. Native footprint correspondence, geographic terrain contact and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+The approved pose aligns the 51.1 m north edge and 43.6 m base depth to the retained named footprint. The clip covers eight mapped shrine elements, including both attached doors, with zero overlap on any independent building. The final World Explorer views show the stairs seated on the two paved approaches, with the white marble walls and warmer sculpture tones visible against the park. [Native review](native-placement-review.json) · [Map frame](map-frame.json)
 
-Master hash `sha256:9afb5eaa1868ed58a9dbc4f9f3a9cece21d578525d27db8e7e580103596ef786`.
+Master hash `sha256:37199b5181b3e82048a17a4166156b26632eedc9c81b4a4be02a690260377cce`. Runtime hash `sha256:293accd6bf7bffe690ac3e8012856e4debe4a7216ef35e8e36197bf2c29da3a6`.

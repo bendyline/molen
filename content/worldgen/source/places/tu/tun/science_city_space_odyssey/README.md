@@ -1,9 +1,9 @@
 # Science City Space Odyssey
 
-The sandy theater dome rises above its terracotta drum, with red diagonal braces and a low radial glazed entrance ring.
+Space Theatre’s buff dome has two oblique terracotta bands. An open orange frame rises above the north garden beside the low cream pavilion.
 
-The 23 m dimension describes the internal projection surface. Exterior dome diameter, wall heights, support positions and entrance ring dimensions were estimated from published site images.
+The map gives an exterior dome diameter of approximately 31 m. The published 23 m measurement is for the internal screen. Exterior wall heights and canopy geometry follow the aerial and contractor photographs.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The standalone scene uses shared Molen surfaces. The placement is scoped to the theatre and northern pavilion, beside the Dynamotion Hall. See the [site reference](site-reference.json) and [geometry review](geometry-review.md).
 
 `node content/worldgen/source/places/tu/tun/science_city_space_odyssey/models/generate.mjs`

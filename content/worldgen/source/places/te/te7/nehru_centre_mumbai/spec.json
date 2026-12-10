@@ -6,38 +6,40 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 72.815497,
-    "latitude": 18.988368
+    "longitude": 72.815488,
+    "latitude": 18.988344
   },
   "visualBrief": "A pale drum wrapped in projecting rose-patterned jaali fins rises from the stepped podium and its long sloping garden roof.",
   "size": [
-    70.20000076293945,
-    58.75,
-    84.39999771118164
+    35.13000011444092,
+    82.25000143051147,
+    92.79999732971191
   ],
   "actualBounds": {
     "min": [
-      -34,
-      0,
-      -26.299999237060547
+      -15.050000190734863,
+      -4.849999904632568,
+      -25.600000381469727
     ],
     "max": [
-      36.20000076293945,
-      58.75,
-      58.099998474121094
+      20.079999923706055,
+      77.4000015258789,
+      67.19999694824219
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X north along the frontage",
-    "front": "+Z west toward Dr. Annie Besant Road",
+    "longitudinal": "+X south-southeast along the frontage",
+    "front": "+Z west-southwest toward Dr. Annie Besant Road",
     "origin": "Ground beneath the cylindrical tower"
   },
   "sourceFacts": {
     "completedYear": 1985,
     "publishedCenterAreaSquareMeters": 29910,
-    "modelHeightMetersApprox": 58.75,
-    "modelDrumDiameterMetersApprox": 38.2,
+    "publishedApproximateTowerHeightFeet": 260,
+    "publishedGardenRiseFeet": 42,
+    "modelHeightMetersApprox": 77.4,
+    "modelDrumDiameterMetersApprox": 29.5,
     "façade": "projecting rose-inspired jaali",
     "podium": "sloping auditorium roof garden"
   },
@@ -50,6 +52,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -71,25 +78,30 @@
     "https://vesit.ves.ac.in/storage/naac_files/2022-23/6.3.3_Dept_Reports_Proofs_2022-23_compressed.pdf#page=132",
     "https://lowerparel.in/item/nehru-centre-library/",
     "https://iocl.com/aboutus/AnnualReports/IOC%20Annual%20Report%202013-14.pdf#page=18",
+    "https://www.openstreetmap.org/way/42441497",
+    "https://www.openstreetmap.org/way/42441357",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
     "https://whc.unesco.org/en/statesparties/in/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      72.815497,
-      18.988368
+      72.815488,
+      18.988344
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.2883981375110825,
+    "datum": "sea-level",
+    "elevation": 11.9,
     "groundModelY": 0,
-    "source": "https://vesit.ves.ac.in/storage/naac_files/2022-23/6.3.3_Dept_Reports_Proofs_2022-23_compressed.pdf#page=132",
-    "note": "The anchor is a geotagged position on floor 11 of the Discovery of India building, corroborated by the onsite library pin. The approach fronts west toward Dr. Annie Besant Road on the dated venue map. The exact tower centerline, podium limits and footing remain pending native review."
+    "source": "https://www.openstreetmap.org/way/42441497",
+    "note": "The named podium edges control the west-southwest approach bearing. The floor-11 location and orthophoto constrain the working tower center and the roof garden extent. The native placement review verifies the approach and independent apartments."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The published project area applies to the cultural center. Tower height, exterior diameter, individual jaali dimensions and auditorium wing plan are proportions reconstructed from photos.",
+    "The published project area applies to the cultural center. The tower diameter, individual jaali dimensions and auditorium wing detail are approximate, based on the mapped podium and reference images.",
     "The tower and sloped auditorium garden are in scope. The separately located planetarium, mature trees, interior and artwork are outside this exterior model.",
-    "Standard-viewer terrain tile 15/23011/14623 is absent from the local cache."
+    "The 11.9 m working datum and approach heights use the retained native terrain."
   ],
   "qaCameras": [
     {
@@ -174,9 +186,15 @@
       },
       "garden": {
         "slot": "roof",
-        "localRef": "palette:#838b59",
+        "localRef": "palette:#627b3e",
         "name": "garden roof",
         "roughness": 0.97,
+        "metallic": 0
+      },
+      "stair": {
+        "slot": "trim",
+        "graph": "concrete_panel",
+        "roughness": 0.89,
         "metallic": 0
       }
     },
@@ -218,9 +236,15 @@
           },
           "garden": {
             "slot": "roof",
-            "localRef": "palette:#838b59",
+            "localRef": "palette:#627b3e",
             "name": "garden roof",
             "roughness": 0.97,
+            "metallic": 0
+          },
+          "stair": {
+            "slot": "trim",
+            "graph": "concrete_panel",
+            "roughness": 0.89,
             "metallic": 0
           }
         }
@@ -231,10 +255,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6410,
-    "vertices": 12356,
-    "materials": 6,
-    "bytes": 525328,
-    "sha256": "sha256:348d8443fcc43c7ecdf9ca0fc2d4fa106a5382175f3eb7c1a7d834442dcc097f"
+    "triangles": 6746,
+    "vertices": 13028,
+    "materials": 7,
+    "bytes": 554060,
+    "sha256": "sha256:53dfb77a406a8e371c78fb24f9dd1dff30b9b859f68b90921655ac4c69e7b11f"
   }
 }

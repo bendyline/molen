@@ -13,7 +13,7 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +X points east and +Z points south. Tower 1 sits east, Tower 2 northwest, and the tallest tower lies south.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "origin": "Shared exterior baseline of 40.5 m in the native site fit"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 200,
@@ -38,19 +38,24 @@
     "https://mapcarta.com/W327007845",
     "https://mapcarta.com/W327007846",
     "https://mapcarta.com/W327007847",
-    "https://whc.unesco.org/en/list/1714/maps"
+    "https://whc.unesco.org/en/list/1714/maps",
+    "https://inhabitgroup.com/project/wangjing-soho-beijing-prc/",
+    "https://www.openstreetmap.org/way/461446738",
+    "https://www.openstreetmap.org/way/691614969"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       116.47475,
       39.99544
     ],
     "heading": 0,
+    "datum": "sea-level",
+    "elevation": 40.5,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1145074158",
+    "source": "https://www.openstreetmap.org/way/1145074158",
     "sourceDocument": "site-reference.json",
-    "note": "The draft anchor lies between the three named OpenStreetMap building centers. The relative center positions use the three published points and the official site plan places the 200 m tower south of the other two. Terrain and individual facade footprints remain to be fitted."
+    "note": "The three office towers match the native outlines of their named mapped features. Their foundations follow the retained grade and native modeling preserves the separate pavilions and site routes."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -91,10 +96,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model uses approximate orientations and tower facade footprints drawn from the developer’s plans and photographs. The ground-level parks, independent low retail pavilions and interior circulation are outside the model.",
-    "The bands represent the principal horizontal facade divisions. Glazing assemblies and mechanical floors are simplified."
+    "The three principal tower footprints follow the native map. Public landscaping and detached retail pavilions use the surrounding native site.",
+    "The roof tapers, aluminum strips and glass follow published references. Glazing units, mechanical floors and interior circulation are simplified."
   ],
   "qaCameras": [
     {
@@ -158,20 +163,20 @@
     "optimize": false
   },
   "size": [
-    250.85299682617188,
-    200,
-    228.27186584472656
+    268.5300064086914,
+    207,
+    275.8000030517578
   ],
   "actualBounds": {
     "min": [
-      -126.44038391113281,
-      0,
-      -125.3409194946289
+      -100.95999908447266,
+      -7,
+      -155.88999938964844
     ],
     "max": [
-      124.41261291503906,
+      167.57000732421875,
       200,
-      102.93094635009766
+      119.91000366210938
     ]
   },
   "sharedSurfaces": [
@@ -192,10 +197,10 @@
     }
   ],
   "mesh": {
-    "triangles": 14004,
-    "vertices": 28116,
+    "triangles": 10020,
+    "vertices": 20120,
     "materials": 4,
-    "bytes": 1183000,
-    "sha256": "sha256:57fc806d3d03ddd06ed3beeaeeb93adf00473be7207b9c1265b4147e38cfe66d"
+    "bytes": 847332,
+    "sha256": "sha256:1b06d41e8540159ad4e199fb56a9e845cdbc33e2bff3165231e47cab33a6a02c"
   }
 }

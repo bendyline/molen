@@ -1,8 +1,8 @@
 # Tokyo Big Sight Conference Tower
 
-The 58 m Conference Tower at the Tokyo International Exhibition Center is the first Tokyo-area model in the top 100 urban areas backlog. Four hollow-looking titanium pyramids cantilever above glazed shafts. Dark recessed connectors preserve the gaps at the crown, and the entrance podium includes its raised plaza, entrance canopy and steps.
+Four inverted titanium pyramids rise to 58 m above the entrance podium of the Tokyo International Exhibition Center. Glazed shafts support the crowns, and a raised landing pad sits in the center of the roof. The model includes the entrance canopy and steps.
 
-The height follows the operator’s published figure. Exterior photographs inform the other proportions, panel spacing and glass. The tower covers the immediate entrance podium. The exhibition halls, public art, interiors and logos are outside the asset’s scope. The venue coordinate and bearing toward the station-side plaza are approximate. Native footprint and live terrain review are pending.
+The height follows the operator’s published figure. The named footprint and aerial imagery guide the position, orientation and roof dimensions. The exterior model passed review in World Explorer. The Earth placement remains draft while the entrance connection to the mapped second-floor pedestrian deck is unresolved. [Model review](geometry-review.md) · [Placement diagnostic](native-placement-diagnostic.json)
 
 Generate the original master with `node content/worldgen/source/places/xn/xn7/tokyo_big_sight_conference_tower/models/generate.mjs`. Pass `--check` to verify reproducibility. Import and LOD selection use `--ids=tokyo_big_sight_conference_tower`. Research observations and their sources are recorded in [sources.json](reference-rights/sources.json).
 

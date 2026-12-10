@@ -6,39 +6,40 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -46.6946911,
-    "latitude": -23.5614712
+    "longitude": -46.69423391300624,
+    "latitude": -23.560931976716063
   },
-  "visualBrief": "Sculptural purple and red contours frame a dark arched museum entrance below a taller rounded blue-glass tower and a lighter backward-tapered office wing.",
+  "visualBrief": "Wine-red and teal office glazing rises above curved blue and purple cultural volumes, a low gray entrance wave and a pale inverted office wing.",
   "size": [
-    87,
-    85.5,
-    64
+    101.15420722961426,
+    114.65399932861328,
+    90.1432991027832
   ],
   "actualBounds": {
     "min": [
-      -44,
-      0,
-      -34
+      -73.5469970703125,
+      -4.5,
+      -65.00137329101562
     ],
     "max": [
-      43,
-      85.5,
-      30
+      27.607210159301758,
+      110.15399932861328,
+      25.141925811767578
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X toward the lower office wing",
-    "front": "+Z toward the Rua Coropés visitor entrance",
-    "origin": "Provisional public entrance zone under the coauthored exterior complex"
+    "front": "+Z toward the Rua Coropé visitor entrance",
+    "origin": "Interior of the composed complex, 24 m inward from the mapped Rua Coropé entrance point"
   },
   "sourceFacts": {
     "openedYear": 2001,
     "publishedSiteAreaSquareMeters": 7653,
     "mainTowerFloors": 22,
     "secondaryTowerFloors": 6,
-    "instituteAreaSquareMeters": 4400
+    "instituteAreaSquareMeters": 4400,
+    "mappedMainTowerHeightMeters": 110.154
   },
   "sharedSurfaces": [
     {
@@ -74,25 +75,30 @@
     "https://www.institutotomieohtake.org.br/visite/",
     "https://visite.museus.gov.br/instituicoes/instituto-tomie-ohtake/",
     "https://guiamapa.com/sp/sao-paulo/pinheiros/rua-dos-coropes",
+    "https://ohtake.com.br/en/arquitetura/ohtake-cultural/",
+    "https://www.openstreetmap.org/way/202976538",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
     "https://whc.unesco.org/en/statesparties/br/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -46.6946911,
-      -23.5614712
+      -46.69423391300624,
+      -23.560931976716063
     ],
-    "heading": 1.91,
+    "heading": 0.4088813963442828,
     "groundModelY": 0,
-    "source": "https://visite.museus.gov.br/instituicoes/instituto-tomie-ohtake/",
-    "note": "Public museum position with approximate east-northeast frontage toward Rua Coropés, supported by the published Coropés street reference and museum address. Footprint, signed yard alignment and grade remain provisional."
+    "source": "https://www.openstreetmap.org/way/202976538",
+    "note": "Rua Coropé sets the outward normal. The city-sourced footprints and aerial and architect references locate the four contiguous masses and the entrance wave.",
+    "datum": "sea-level",
+    "elevation": 743.7
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The architect's 22- and 6-floor count guides the tower masses. Façade radius, tower heights, panel divisions and the ribbon curvature are exterior approximations.",
-    "The composed entrance, cultural base and two office masses are represented. Exhibition artwork, interiors, named signs and other tenant fit-outs are outside the model.",
-    "Standard-viewer terrain tile 15/12133/18591 is absent from the local cache."
+    "The architect’s 22- and 6-floor counts and municipal map heights establish the masses. Glazing panels, rooftop details, concrete curves and supports are original exterior approximations.",
+    "The model covers publicly visible architecture and visitor approaches. Artwork, building interiors and tenant signs are outside the scope.",
+    "Native review confirmed the tower, the four connected masses and the wave entrance. The settled thresholds place the paved approach at 743.74 to 744.08 m."
   ],
   "qaCameras": [
     {
@@ -147,20 +153,17 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.9,
-        "metallic": 0
+        "roughness": 0.9
       },
       "concrete": {
         "slot": "wall",
         "graph": "concrete_boardformed",
-        "roughness": 0.82,
-        "metallic": 0
+        "roughness": 0.82
       },
       "panel": {
         "slot": "wall",
         "graph": "concrete_panel",
-        "roughness": 0.62,
-        "metallic": 0
+        "roughness": 0.62
       },
       "steel": {
         "slot": "trim",
@@ -171,36 +174,18 @@
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.85,
-        "metallic": 0
+        "roughness": 0.85
       },
-      "blue": {
+      "glass": {
         "slot": "window",
-        "localRef": "palette:#587aab",
-        "name": "blue curtain glazing",
-        "roughness": 0.21,
-        "metallic": 0.22
+        "localRef": "palette:#ffffff",
+        "roughness": 0.24,
+        "metallic": 0.24
       },
-      "smoky": {
-        "slot": "window",
-        "localRef": "palette:#52666c",
-        "name": "dark exhibition lobby windows",
-        "roughness": 0.27,
-        "metallic": 0.17
-      },
-      "lavender": {
-        "slot": "trim",
-        "localRef": "palette:#8f55a2",
-        "name": "sweeping purple entrance ribbon",
-        "roughness": 0.56,
-        "metallic": 0.04
-      },
-      "red": {
+      "colored": {
         "slot": "wall",
-        "localRef": "palette:#a44647",
-        "name": "wine-red crown and theatre accents",
-        "roughness": 0.64,
-        "metallic": 0.03
+        "localRef": "palette:#ffffff",
+        "roughness": 0.68
       }
     },
     "authoredLevels": {
@@ -211,20 +196,17 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9,
-            "metallic": 0
+            "roughness": 0.9
           },
           "concrete": {
             "slot": "wall",
             "graph": "concrete_boardformed",
-            "roughness": 0.82,
-            "metallic": 0
+            "roughness": 0.82
           },
           "panel": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.62,
-            "metallic": 0
+            "roughness": 0.62
           },
           "steel": {
             "slot": "trim",
@@ -235,36 +217,18 @@
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.85,
-            "metallic": 0
+            "roughness": 0.85
           },
-          "blue": {
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#587aab",
-            "name": "blue curtain glazing",
-            "roughness": 0.21,
-            "metallic": 0.22
+            "localRef": "palette:#ffffff",
+            "roughness": 0.24,
+            "metallic": 0.24
           },
-          "smoky": {
-            "slot": "window",
-            "localRef": "palette:#52666c",
-            "name": "dark exhibition lobby windows",
-            "roughness": 0.27,
-            "metallic": 0.17
-          },
-          "lavender": {
-            "slot": "trim",
-            "localRef": "palette:#8f55a2",
-            "name": "sweeping purple entrance ribbon",
-            "roughness": 0.56,
-            "metallic": 0.04
-          },
-          "red": {
+          "colored": {
             "slot": "wall",
-            "localRef": "palette:#a44647",
-            "name": "wine-red crown and theatre accents",
-            "roughness": 0.64,
-            "metallic": 0.03
+            "localRef": "palette:#ffffff",
+            "roughness": 0.68
           }
         }
       }
@@ -274,10 +238,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4548,
-    "vertices": 8816,
-    "materials": 9,
-    "bytes": 376704,
-    "sha256": "sha256:bb9f07f8bc4a7deed48ce543b92c4475705e82ebb3616d8ab422ab3a922a4528"
+    "triangles": 3444,
+    "vertices": 7110,
+    "materials": 7,
+    "bytes": 301372,
+    "sha256": "sha256:508e75d759f5304d7bfdaa40de5f6e48cdfa93e7c766f72cb311fbc1088d0268"
   }
 }

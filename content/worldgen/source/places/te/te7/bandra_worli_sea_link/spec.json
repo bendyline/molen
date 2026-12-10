@@ -10,28 +10,28 @@
     "longitude": 72.81554,
     "latitude": 19.03084
   },
-  "visualBrief": "Twin concrete viaducts across Mahim Bay with a tall paired inverted-Y crossing in the north and a shorter paired cable crossing in the south.",
+  "visualBrief": "Twin concrete box-girder crossings with tall diamond-arranged Bandra pylons and four shorter Worli pylons around the southern navigation span.",
   "size": [
-    4731.820068359375,
-    140,
-    1516.0899658203125
+    3375.208251953125,
+    131.5,
+    1233.0313720703125
   ],
   "actualBounds": {
     "min": [
-      -2279.2099609375,
-      -14,
-      -1340.0899658203125
+      -1350.013671875,
+      -4,
+      -828.8026733398438
     ],
     "max": [
-      2452.610107421875,
-      126,
-      176
+      2025.194580078125,
+      127.5,
+      404.22869873046875
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X south toward Worli, +Z west toward the Arabian Sea",
-    "origin": "Published GeoNames bridge point in Mahim Bay, referenced to approximate sea level"
+    "front": "+X heads south toward Worli and +Z heads west over the bay",
+    "origin": "The existing Mahim Bay bridge anchor in the retained projected map frame and nominal sea level"
   },
   "sourceFacts": {
     "nominalLengthMeters": 5600,
@@ -43,9 +43,25 @@
     ],
     "worliSectionAssemblyLengthMeters": 350,
     "bandraTowerAbovePileCapMeters": 128,
-    "worliTowerAbovePileCapMeters": 55
+    "worliTowerAbovePileCapMeters": 55,
+    "originalSouthboundInRetainedMapMeters": 4013,
+    "originalNorthboundInRetainedMapMeters": 3381,
+    "typicalBoxGirderWidthMeters": 18.1,
+    "stayedGirderWidthMeters": 22.7,
+    "typicalBoxGirderDepthMeters": 3,
+    "measuredWorliMainSpansMeters": [
+      150.6058,
+      150.2663
+    ]
   },
   "referencePages": [
+    "https://www.tylin.com/work/projects/bandra-worli-sea-link",
+    "https://structurae.net/en/literature/conference-paper/rajiv-gandhi-sealink-mumbai-design-and-construction-of-the-bandra-and-worli-twin-cable-stayed-bridges/preview-download",
+    "https://www.scribd.com/document/327315671/01Bandra-Worli-Sea-Link-Project-Santoshrai",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://portal.mcgm.gov.in/irj/go/km/docs/documents/HomePage%20Data/BMC%20Diary/BMC_English%20Diary_2025_Website.pdf#page=122",
+    "https://www.openstreetmap.org/way/56683663",
+    "https://www.openstreetmap.org/way/289540744",
     "https://www.mageba-group.com/ch/data/docs/en_DE/2533/Refsheet-Bandra-Worli-Sea-Link-ch-en.pdf?v=1.0#page=1",
     "https://vssd-iitd.vlabs.ac.in/exp/sea-link-brigde/theory.html",
     "https://proceeding.conferenceworld.in/IIMT_April_2019/9Ncm7uDbSJN210.pdf#page=2",
@@ -61,12 +77,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -82,99 +93,86 @@
     }
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       72.81554,
       19.03084
     ],
     "heading": -1.5707963267948966,
     "elevationMeters": 0,
-    "source": "https://mapcarta.com/35900548",
-    "note": "Named bridge point and northern crossing control inform the drafted route curve. The full approach centerline, Worli tower station and deck clearances are visual approximations pending a retained standard map and native review."
+    "source": "https://www.tylin.com/work/projects/bandra-worli-sea-link",
+    "note": "The two original deck axes follow the retained z15 road lines. The old Worli ramp ends at its shore approach and the parallel deck ends at the independently mapped Coastal Road merge. Bandra and Worli pylon stations follow the aerial attachment points. Offshore deck grades use engineering height constraints and visible local approaches."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The toll approach, endpoints and Worli channel position are approximate. The nominal 5.6 km describes the entire infrastructure crossing.",
-    "Stay spacing and pier shapes are simplified. The draft uses a flat sea-level datum while exact bathymetry and native junction fit are pending."
+    "The 5.6 km name describes the crossing with its land approaches. The modeled scope follows only the standing original viaducts and shore approach.",
+    "The construction paper gives tower heights above pile-cap datum and relative deck dimensions. Offshore grade is a visual reconstruction and the retained surface sets approximate heights at the shore ends.",
+    "The current map retains the Mumbai Coastal Road arch connectors and the adjacent Bandra works."
   ],
   "qaCameras": [
     {
-      "name": "bandra-three-quarter",
+      "name": "bandra-twin-four-legged-pylons",
       "position": [
-        -1050,
-        165,
-        315
+        -825,
+        122,
+        48
       ],
       "lookAt": [
-        -612,
-        61,
-        -150
+        -535,
+        65,
+        -151
+      ],
+      "fov": 49
+    },
+    {
+      "name": "worli-four-pylons-and-open-span",
+      "position": [
+        277,
+        83,
+        266
+      ],
+      "lookAt": [
+        137,
+        34,
+        9
       ],
       "fov": 52
     },
     {
-      "name": "mahim-bay-crossing",
+      "name": "worli-old-ramp-and-new-coastal-connector",
       "position": [
-        -150,
-        1420,
-        3080
+        1770,
+        96,
+        530
       ],
       "lookAt": [
-        0,
-        30,
-        -270
+        1542,
+        16,
+        347
       ],
-      "fov": 58
+      "fov": 50
     },
     {
-      "name": "bandra-channel-towers",
+      "name": "bandra-original-abutment",
       "position": [
-        -825,
-        152,
-        420
+        -1295,
+        57,
+        -765
       ],
       "lookAt": [
-        -620,
-        51,
-        -162
+        -1341,
+        7,
+        -828
       ],
-      "fov": 53
-    },
-    {
-      "name": "worli-channel-towers",
-      "position": [
-        1030,
-        88,
-        437
-      ],
-      "lookAt": [
-        1200,
-        25,
-        139
-      ],
-      "fov": 59
-    },
-    {
-      "name": "along-the-deck",
-      "position": [
-        -1170,
-        64,
-        -290
-      ],
-      "lookAt": [
-        -618,
-        59,
-        -176
-      ],
-      "fov": 53
+      "fov": 51
     }
   ],
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/te/te7/bandra_worli_sea_link/models/bridge.mjs",
     "export": "buildSkyline",
-    "errorMeters": 118,
+    "errorMeters": 18,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
@@ -193,9 +191,8 @@
           },
           "deck": {
             "slot": "trim",
-            "graph": "concrete_panel",
-            "roughness": 0.98,
-            "metallic": 0
+            "graph": "concrete_plain",
+            "roughness": 0.97
           },
           "steel": {
             "slot": "wall",
@@ -220,9 +217,15 @@
             "graph": "metal_painted",
             "roughness": 0.76,
             "metallic": 0.1
+          },
+          "marking": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Weathered lane paint",
+            "roughness": 0.97
           }
         },
-        "errorMeters": 42
+        "errorMeters": 3.5
       }
     }
   },
@@ -230,10 +233,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8096,
-    "vertices": 16192,
+    "triangles": 15216,
+    "vertices": 36840,
     "materials": 5,
-    "bytes": 683416,
-    "sha256": "sha256:f231490d3c6e9fea6cde4a9e7d981ee3a42b596db6f05eb46e358e8e0ba76251"
+    "bytes": 1512100,
+    "sha256": "sha256:75022abce60b0baa96f10a28b828568a5cf70a3d65df719fcee42840bc9bbb05"
   }
 }

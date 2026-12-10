@@ -9,11 +9,11 @@
     "longitude": 127.00947,
     "latitude": 37.56744
   },
-  "visualBrief": "Connected silver-clad exhibition halls with three rounded roof folds, a broad open passage and a low rising park edge.",
+  "visualBrief": "One silver shell covers three exhibition buildings and the low Oullim Square crossing. Planted roof panels trace the scalloped southern return and the long tapered Art Hall.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
+    "origin": "32 m sea-level reference for the model's section profile",
     "note": "Local +Z faces the Jangchungdan-ro and Oullim Square approach on the west side. +X extends toward the south."
   },
   "sourceFacts": {
@@ -21,7 +21,7 @@
     "facadePanels": 45133,
     "opened": 2014
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model constructed from the retained roof outline, public architectural sections and exterior references.",
   "referencePages": [
     "https://english.seoul.go.kr/seoul-policy-archive/dongdaemun-design-plaza/",
     "https://www.samoo.com/home/works/view.do?cntntsSn=38",
@@ -32,7 +32,7 @@
     "https://whc.unesco.org/en/statesparties/kr/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       127.00947,
       37.56744
@@ -41,7 +41,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/relation/10647068",
     "sourceDocument": "site-reference.json",
-    "note": "The OSM relation label fixes the site reference. Seoul’s visitor plan shows the west approach to Oullim Square and the park behind the halls. The draft points +Z west. The constituent roofs and road fit still need native map and terrain review."
+    "note": "The retained roof outline, public plan and architectural sections set the fixed site frame. A 32 m sea-level datum and a localized Oullim Square grade reconcile the exterior model with both public approaches. The rendered ground approximates the visible landings."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,10 +54,10 @@
         "errorMeters": 2,
         "surfaces": {
           "aluminum": {
-            "graph": "metal_painted",
+            "graph": "metal_stainless",
             "slot": "wall",
-            "metallic": 0.38,
-            "roughness": 0.55
+            "metallic": 0.76,
+            "roughness": 0.6
           },
           "paving": {
             "graph": "concrete_plain",
@@ -66,34 +66,109 @@
             "roughness": 0.89
           },
           "soffit": {
-            "graph": "metal_painted",
+            "localRef": "palette:#ffffff",
+            "name": "satin aluminum soffit",
             "slot": "trim",
-            "metallic": 0.18,
+            "metallic": 0.28,
             "roughness": 0.67
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "recessed glass",
+            "name": "recessed glazing",
             "slot": "window",
-            "metallic": 0.17,
-            "roughness": 0.21
+            "metallic": 0.16,
+            "roughness": 0.25
           },
           "park": {
             "localRef": "palette:#ffffff",
-            "name": "rising grass terrace",
+            "name": "roof meadow",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.97
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "aluminum": {
+            "graph": "metal_stainless",
+            "slot": "wall",
+            "metallic": 0.76,
+            "roughness": 0.6
+          },
+          "paving": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.89
+          },
+          "soffit": {
+            "localRef": "palette:#ffffff",
+            "name": "satin aluminum soffit",
+            "slot": "trim",
+            "metallic": 0.28,
+            "roughness": 0.67
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed glazing",
+            "slot": "window",
+            "metallic": 0.16,
+            "roughness": 0.25
+          },
+          "park": {
+            "localRef": "palette:#ffffff",
+            "name": "roof meadow",
             "slot": "roof",
             "metallic": 0,
             "roughness": 0.97
           }
         }
       }
+    },
+    "surfaces": {
+      "aluminum": {
+        "graph": "metal_stainless",
+        "slot": "wall",
+        "metallic": 0.76,
+        "roughness": 0.6
+      },
+      "paving": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "soffit": {
+        "localRef": "palette:#ffffff",
+        "name": "satin aluminum soffit",
+        "slot": "trim",
+        "metallic": 0.28,
+        "roughness": 0.67
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "recessed glazing",
+        "slot": "window",
+        "metallic": 0.16,
+        "roughness": 0.25
+      },
+      "park": {
+        "localRef": "palette:#ffffff",
+        "name": "roof meadow",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.97
+      }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-geometry-review.md",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Visible roof and approach geometry follows the mapped plan with medium-fi paneling, retaining walls and levels. The terrain and plaza grades approximate the documented public routes.",
+    "The exterior scope covers the above-grade halls, roof gardens and the Oullim Square crossing. Underground rooms, subway connections and separate heritage buildings are outside the model."
   ],
   "qaCameras": [
     {
@@ -143,31 +218,26 @@
     "optimize": false
   },
   "size": [
-    276,
-    29,
-    174
+    275.718994140625,
+    35.19209384918213,
+    185.5479965209961
   ],
   "actualBounds": {
     "min": [
-      -137,
-      0,
-      -100
+      -96.2969970703125,
+      -6.199999809265137,
+      -110.64399719238281
     ],
     "max": [
-      139,
-      29,
-      74
+      179.4219970703125,
+      28.992094039916992,
+      74.90399932861328
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -177,10 +247,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2854,
-    "vertices": 5764,
+    "triangles": 14078,
+    "vertices": 37286,
     "materials": 5,
-    "bytes": 244816,
-    "sha256": "sha256:250ec7d0bc3de0fb65c0a3c3c2c047ccc9b578fc17f1659b82d1f4a0762e3d64"
+    "bytes": 1514300,
+    "sha256": "sha256:4da9a8b678cd249077fbdfe4b1c00788b7926555ac5dad6d1289261bc4b26275"
   }
 }

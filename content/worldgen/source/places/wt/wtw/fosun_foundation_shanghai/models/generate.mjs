@@ -17,7 +17,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildFosunFoundation, surfaces } from './curtain-center.mjs';
+import { buildFosunFoundation, plinthBottom, surfaces } from './curtain-center.mjs';
 
 const id = 'fosun_foundation_shanghai';
 const title = 'Fosun Foundation Shanghai';
@@ -61,7 +61,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(mesh.positions[i], min[i % 3]);
   max[i % 3] = Math.max(mesh.positions[i], max[i % 3]);
 }
-assert.equal(min[1], 0, 'Fosun Foundation ground contact');
+assert.equal(min[1], plinthBottom, 'Fosun Foundation plinth depth');
 assert(Math.abs(max[1] - 22.85) < 0.01, 'Fosun Foundation modeled roof envelope');
 const size = max.map((value, i) => value - min[i]);
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -78,12 +78,12 @@ if (previous && oldMaster)
 const entranceCamera = { position: [47, 27, 53], lookAt: [0, 10.8, 0], fov: 37 };
 const landmarkCamera = { position: [17, 3.2, 49], lookAt: [0, 9.8, 2], fov: 44 };
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
-const anchor = [121.49357, 31.22887];
+const anchor = [121.49355949465564, 31.22887];
 const limits = [
   'The venue and construction references inform scale. Roof height, plan dimensions, floor setbacks and sleeve positions are approximate exterior reconstruction.',
   'The three curtains are held in an illustrative phase. The source geometry has 675 sleeves and does not simulate the live mechanisms.',
   'Scope is the four-storey arts venue and its immediate plinth. Its neighbor buildings, roof installations, interiors and logos are outside scope.',
-  'The reference coordinate follows the mapped building. Heading, footprint and ground contact await Earth placement review.',
+  'The reviewed exterior follows the cultural centre footprint and the west plaza axis. The entry elevation and immediate grade follow the rendered terrain and photographic references.',
 ];
 
 await emit('models/source.glb', master);
@@ -121,11 +121,14 @@ await json('spec.json', {
   ),
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
+    heading: -2.351117825261066,
+    datum: 'sea-level',
+    elevation: 9.55,
     groundModelY: 0,
     source: 'https://www.openstreetmap.org/way/520214798',
-    note: 'Anchor from the mapped Shanghai arts centre. Native heading and fit are draft.',
+    note: 'The west-facing gallery aligns to the named Shanghai arts centre. The Earth placement and its signed review record govern runtime status.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -137,7 +140,7 @@ await json('spec.json', {
     },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations: limits,
   qaCameras: [
     { name: 'plaza-height', ...landmarkCamera },
@@ -222,6 +225,7 @@ await json('source.json', {
       ...new Set([
         'README.md',
         'reference-rights/sources.json',
+        'native-placement-review.json',
         ...(previous?.files.documents ?? []),
       ]),
     ],

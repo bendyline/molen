@@ -62,7 +62,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(mesh.positions[i], min[i % 3]);
   max[i % 3] = Math.max(mesh.positions[i], max[i % 3]);
 }
-assert.equal(min[1], 0, 'Museum of Art Pudong ground contact');
+assert(Math.abs(min[1] + 2.95) <= 0.001, 'Museum of Art Pudong waterfront footing');
 assert.equal(max[1], 30, 'Museum of Art Pudong published height');
 const size = max.map((value, i) => value - min[i]);
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -82,8 +82,8 @@ const references = await readOptionalJson(resolve(dir, 'reference-rights/sources
 const { anchor, heading } = site;
 const limits = [
   'The published 30 m roof height and mapped plan set scale. The rooftop geometry, entrance threshold, wall joints and window arrangement are approximate exterior reconstruction.',
-  'Main museum building only. The separate signal tower, pedestrian bridge, artworks, interior galleries, signage and night installations are excluded.',
-  'Draft footprint and bearing are derived from the archived standard basemap. Site fit and ground elevations await Earth review.',
+  'The waterfront footbridge and its landing follow the published plan and elevation at medium-fi. The separate signal tower, artworks, interior galleries, signage and night installations are excluded.',
+  'The occupied plan follows the retained named map footprint. The local terrace grades are exterior estimates calibrated to the published site section and retained waterfront heights.',
 ];
 
 await emit('models/source.glb', master);
@@ -96,7 +96,7 @@ await json('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: anchor[0], latitude: anchor[1] },
   visualBrief:
-    'Two recessed river-facing mirror galleries, a pale stone mass, angular plaza-side returns and rooftop terraces.',
+    'Two recessed river-facing mirror galleries, a pale stone mass, angular plaza-side returns, rooftop terraces and a diagonal waterfront footbridge.',
   size,
   actualBounds: { min, max },
   nativeAxes: {
@@ -104,7 +104,12 @@ await json('spec.json', {
     front: '+Z toward the west and the Huangpu River',
     origin: 'Approximate ground beneath the mapped museum center',
   },
-  sourceFacts: { architecturalHeightMeters: 30, mirrorHallsMeters: [6, 11], opened: 2021 },
+  sourceFacts: {
+    architecturalHeightMeters: 30,
+    mirrorHallsMeters: [6, 11],
+    footbridgeMeters: 53,
+    opened: 2021,
+  },
   geometrySource:
     'Original deterministic reconstruction from the attributed map outline, published venue dimensions and exterior photographs.',
   materialMethod:
@@ -114,13 +119,13 @@ await json('spec.json', {
   ),
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
     groundModelY: 0,
     source: site.way,
     sourceDocument: 'site-outline.json',
-    note: 'Archived PMTiles polygon and west frontage guide this draft. Terrain and absolute grade remain unverified.',
+    note: 'Retained PMTiles polygon and west frontage fix alignment. The native placement review records the local terrain and bridge landing checks.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -132,7 +137,7 @@ await json('spec.json', {
     },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations: limits,
   qaCameras: [
     { name: 'mirror-galleries', ...landmarkCamera },
@@ -218,6 +223,7 @@ await json('source.json', {
         'README.md',
         'reference-rights/sources.json',
         'geometry-review.md',
+        'native-placement-review.json',
         'preview.png',
         ...(previous?.files.documents ?? []),
       ]),

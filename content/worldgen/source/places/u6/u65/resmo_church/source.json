@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.resmo_church",
+  "kind": "static-structure",
+  "title": "Resmo Church, Southern Öland",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "native-map.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.resmo_church",
+        "output": "assets/places/u6/u65/resmo_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:49eab237af99dcdd443238e529685246c9061666e6078d01764d4f60f91c82d5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "resmo_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "church",
+        "path": "models/church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-fit-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

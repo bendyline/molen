@@ -1,94 +1,653 @@
 {
-  "reviewedOn": "2026-12-01",
-  "status": "draft-hold",
-  "app": "World Explorer WebGL with original on-site elevation",
+  "reviewedOn": "2026-12-10",
+  "status": "placement-diagnostic",
+  "scope": "Medium-fi exterior",
   "asset": "molen.worldgen.structure.tokyo_international_forum",
-  "sourceHash": "sha256:10ea28a9d04a52ca7d3d79509a0cc0c6b67595b8b6333a6fd8e6c49c538ad2b8",
-  "runtimeHash": "sha256:30cf1b0721887fe373e212ae23d2ba85a2b9f0597c9bff4b99d208b0e8e871fe",
-  "placementHash": "sha256:3fa780c60a3598e491297251a6d74ac16978854ba61755e702b084f67e04a2af",
-  "runtimeLevels": [
-    {
-      "name": "skyline",
-      "hash": "sha256:62d680318d8efea62aab0d2690ee9d8594b541bffebc06096c4d659c83188b5c",
-      "triangles": 998
-    },
-    {
-      "name": "district",
-      "hash": "sha256:04028261a55a698adbfa817c50ac485639bef9728da4c089bc886449143cfefc",
-      "triangles": 3570
-    },
-    {
-      "name": "street",
-      "hash": "sha256:8bbbcbcf7ddac6a0aed8414832d3e872f338c42072300602941711e547b66595",
-      "triangles": 15248
-    },
-    {
-      "name": "closeup",
-      "hash": "sha256:8bbbcbcf7ddac6a0aed8414832d3e872f338c42072300602941711e547b66595",
-      "triangles": 15248
-    }
-  ],
+  "sourceHash": "sha256:fb6426ec5fa92bce76cb9b4311208b360af6218c1ef972d16947c6950bf1aa52",
+  "runtimeHash": "sha256:04d56ea55ae113c84ce9df11c312dcc7ab70bf3ff3fff98b013c3a330e7a7e9c",
   "placement": "content/earth/source/placements/xn/xn7/tokyo.international.forum.glass.hall.json",
-  "terrain": {
-    "originalTile": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29105/12903.png",
-    "tileHash": "sha256:c8aaffda887ce250555a1fbe39469f4f68752ba1eece337437324dce681cab9d",
-    "footprintGradeRangeMeters": [
-      13.859483200197591,
-      41.514632887156566
-    ],
-    "bestUniformHeightResidualMeters": 13.827574843479487,
-    "nativeFootingClearanceRangeMeters": [
-      -0.7458748178618748,
-      26.617187725085728
-    ],
-    "note": "Terrain-only rendering exposes the north plinth float. The available provider surface does not establish the grade of the plaza, railway, or structural footings."
-  },
+  "placementHash": "sha256:5ead623e6b92a80753a4f77d8fcb6f064953b16028327a92bc9bb31388daca7f",
   "map": {
-    "sourceOutlineRetained": false,
-    "candidate": {
-      "candidate": "https://mapcarta.com/W144508545",
-      "listedCenter": [
-        139.76363,
-        35.67681
-      ],
-      "listedHeightMeters": 36,
-      "report": "The indexed way is labeled Tokyo International Forum and differs from the 60 m Glass Building identity. It cannot establish a mask for the Glass Hall."
-    },
-    "requiredInputs": [
-      "https://api.openstreetmap.org/api/0.6/map.json?bbox=139.76215,35.67582,139.7664,35.67845",
-      "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/29105/12903.png"
+    "outlineWay": "way/144508541",
+    "atriumWay": "way/287732855",
+    "preservedAuditorium": "way/144508545",
+    "auditoriumOverlapSquareMeters": 0,
+    "minimumRails": [
+      {
+        "id": 203301405,
+        "name": "Keihin-Tohoku Line",
+        "minimum": 17.35914460828977
+      },
+      {
+        "id": 203301390,
+        "name": "Keihin-Tohoku Line",
+        "minimum": 20.625764503899713
+      },
+      {
+        "id": 203301441,
+        "name": "Yamanote Line",
+        "minimum": 20.742686793193794
+      },
+      {
+        "id": 203301436,
+        "name": "Yamanote Line",
+        "minimum": 24.62686778094416
+      }
+    ],
+    "sourceMapHash": "sha256:3c52fd244cf6c7598da6480e4c7b2a8f00ef576842d49731c1738465ce95fcc6",
+    "vectorArchive": "sha256:8102bcefb88e5966d5a8c1ead34fa79eecea8dd678836176bf727da7666884f2",
+    "vectorTiles": [
+      {
+        "address": [
+          15,
+          29104,
+          12902
+        ],
+        "hash": "sha256:e21771178d405817d1f8202d5d706a5429bcf3b889d1f9d587aed0be23ff7aff"
+      },
+      {
+        "address": [
+          15,
+          29104,
+          12903
+        ],
+        "hash": "sha256:a4415a12d97ea57c864cbcba91c64c7403c229ef8c1396120725c23471a3cc2b"
+      },
+      {
+        "address": [
+          15,
+          29104,
+          12904
+        ],
+        "hash": "sha256:0a16e18f4227a4c6935da9417fd0c3157c2ad506575806e08d65cafa7bdc7b94"
+      },
+      {
+        "address": [
+          15,
+          29105,
+          12902
+        ],
+        "hash": "sha256:b8d457c6fa386e1f803f5390eaa8f26e136ad59a6ffe07bab7b4dfa6008456ec"
+      },
+      {
+        "address": [
+          15,
+          29105,
+          12903
+        ],
+        "hash": "sha256:e227c9ffdb560ba1c1db0776f2173f12dbcb708ca9a1d260f039374ae3ffec38"
+      },
+      {
+        "address": [
+          15,
+          29105,
+          12904
+        ],
+        "hash": "sha256:b03b868975085f3ac542853d9756dbe88a87a022f337dc71b48b0d83cc153245"
+      },
+      {
+        "address": [
+          15,
+          29106,
+          12902
+        ],
+        "hash": "sha256:b5725db6a3d0410a0967ff8eb909c6b2d274a0097161bd1356f54858117f1c1b"
+      },
+      {
+        "address": [
+          15,
+          29106,
+          12903
+        ],
+        "hash": "sha256:41f6ff3061ec6ed74d200bdccfae56afd5a87431590b215e34d93e65c0ba2841"
+      },
+      {
+        "address": [
+          15,
+          29106,
+          12904
+        ],
+        "hash": "sha256:5eb75f79d828e27a2a746aa4e48f0e598bb1d7362361fa644a92d270bf3da5f5"
+      }
+    ],
+    "coverage": [
+      {
+        "tile": [
+          15,
+          29105,
+          12903
+        ],
+        "id": 35184516597373,
+        "properties": {
+          "sort_rank": 400,
+          "kind": "building",
+          "height": 37
+        },
+        "area": 7036.616787498875,
+        "coverage": 0.9991368757952737
+      },
+      {
+        "tile": [
+          15,
+          29105,
+          12903
+        ],
+        "id": 35184659821687,
+        "properties": {
+          "kind_detail": "yes",
+          "sort_rank": 400,
+          "kind": "building_part",
+          "height": 60
+        },
+        "area": 4500.701580877065,
+        "coverage": 0.9998376904789857
+      }
     ]
   },
-  "sourceReferences": [
-    "https://www.rvapc.com/works/tokyo-international-forum/",
-    "https://www.t-i-forum.co.jp/en/mt_images/access/floorguide_eng_map.pdf",
-    "https://www.t-i-forum.co.jp/en/mt_images/company/Annual%20Report%202022.pdf#page=14"
-  ],
-  "outstanding": "Need a verified Glass Building polygon distinct from the Hall A and other auditorium polygons, exact plaza and railway geometry, and bare-earth or surveyed site levels. The existing retained tile alone cannot establish those controls.",
-  "captures": [
-    {
-      "name": "plaza-north",
-      "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/plaza-north.png",
-      "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/plaza-north.json",
-      "frameHash": "sha256:3339aa449bca9d9649df5466e45e12c5393ec8bb502a3a5d201a5ad5fe7a3a4f",
-      "lod": "street",
-      "observation": "The plaza and opposite-side street-tier views show the steel roof ribs and frame, transparent glass and inner granite wing clearly. The fixture indicates no material binding or geometry load failure."
+  "grade": {
+    "gisSource": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/29105/12903.png",
+    "gisSha256": "sha256:48af4e4e57525cadb3fa1be2123419024d8be58965e7bd44d0acd295474baa2f",
+    "curtainWay": 287732855,
+    "outlineWay": 144508541,
+    "auditoriumWay": 144508545,
+    "partLongitudinalBounds": [
+      -101.97903110012082,
+      108.30308789621935
+    ],
+    "partWidthBounds": [
+      -9.763591952020537,
+      22.844189963146434
+    ],
+    "center": 2.601,
+    "oldCenter": 2.72,
+    "curtainPerimeterGrade": [
+      2.521,
+      2.781
+    ],
+    "occupiedPerimeterGrade": [
+      2.472,
+      2.767
+    ],
+    "plazaGrade": [
+      2.7,
+      2.7,
+      2.7,
+      2.74,
+      2.747,
+      2.715,
+      2.695,
+      2.731,
+      2.736,
+      2.731,
+      2.7,
+      2.752,
+      2.718,
+      2.69,
+      2.7
+    ],
+    "eastGrade": [
+      3.223,
+      3.483,
+      3.621,
+      3.692,
+      3.594,
+      3.463,
+      3.485,
+      3.294,
+      3.162,
+      3.423,
+      3.44,
+      3.393,
+      3.245,
+      3.046,
+      2.962
+    ],
+    "entryControls": [
+      {
+        "id": 4736332674,
+        "position": [
+          139.7636781,
+          35.6760235
+        ],
+        "gsiGround": 2.706,
+        "local": [
+          86.48492312355047,
+          12.971231605345118
+        ]
+      },
+      {
+        "id": 1580648065,
+        "position": [
+          139.76469,
+          35.67727
+        ],
+        "gsiGround": 2.7,
+        "local": [
+          -79.72453725553463,
+          11.758595118543386
+        ]
+      }
+    ],
+    "crossSections": [
+      [
+        -114,
+        [
+          -0.983,
+          5.511
+        ],
+        []
+      ],
+      [
+        -110,
+        [
+          -3.312,
+          8.786
+        ],
+        []
+      ],
+      [
+        -100,
+        [
+          -7.675,
+          5.971
+        ],
+        [
+          4.753,
+          5.971
+        ]
+      ],
+      [
+        -90,
+        [
+          -10.409,
+          8.676
+        ],
+        [
+          1.616,
+          8.676
+        ]
+      ],
+      [
+        -80,
+        [
+          -12.758,
+          11.676
+        ],
+        [
+          -0.859,
+          11.676
+        ]
+      ],
+      [
+        -70,
+        [
+          -14.897,
+          13.914
+        ],
+        [
+          -3.334,
+          13.914
+        ]
+      ],
+      [
+        -60,
+        [
+          -16.777,
+          16.131
+        ],
+        [
+          -5.177,
+          16.131
+        ]
+      ],
+      [
+        -50,
+        [
+          -18.657,
+          18.243
+        ],
+        [
+          -6.541,
+          18.243
+        ]
+      ],
+      [
+        -40,
+        [
+          -19.52,
+          19.466
+        ],
+        [
+          -7.82,
+          19.466
+        ]
+      ],
+      [
+        -30,
+        [
+          -19.939,
+          20.689
+        ],
+        [
+          -8.196,
+          20.689
+        ]
+      ],
+      [
+        -20,
+        [
+          -20.151,
+          21.912
+        ],
+        [
+          -8.571,
+          21.912
+        ]
+      ],
+      [
+        -10,
+        [
+          -20.336,
+          22.403
+        ],
+        [
+          -8.946,
+          22.403
+        ]
+      ],
+      [
+        0,
+        [
+          -20.338,
+          22.592
+        ],
+        [
+          -9.322,
+          22.592
+        ]
+      ],
+      [
+        10,
+        [
+          -19.978,
+          22.781
+        ],
+        [
+          -9.697,
+          22.781
+        ]
+      ],
+      [
+        20,
+        [
+          -19.618,
+          22.396
+        ],
+        [
+          -8.855,
+          22.396
+        ]
+      ],
+      [
+        30,
+        [
+          -19.256,
+          21.725
+        ],
+        [
+          -7.751,
+          21.725
+        ]
+      ],
+      [
+        40,
+        [
+          -18.082,
+          21.054
+        ],
+        [
+          -6.646,
+          21.054
+        ]
+      ],
+      [
+        50,
+        [
+          -16.908,
+          20.383
+        ],
+        [
+          -5.542,
+          20.383
+        ]
+      ],
+      [
+        60,
+        [
+          -14.62,
+          19.552
+        ],
+        [
+          -3.718,
+          19.552
+        ]
+      ],
+      [
+        70,
+        [
+          -12.136,
+          17.067
+        ],
+        [
+          -1.384,
+          17.067
+        ]
+      ],
+      [
+        80,
+        [
+          -9.653,
+          14.582
+        ],
+        [
+          0.949,
+          14.582
+        ]
+      ],
+      [
+        90,
+        [
+          -7.189,
+          12.098
+        ],
+        [
+          3.283,
+          12.098
+        ]
+      ],
+      [
+        100,
+        [
+          -4.726,
+          9.615
+        ],
+        [
+          5.616,
+          9.615
+        ]
+      ],
+      [
+        106,
+        [
+          -3.065,
+          8.126
+        ],
+        [
+          7.016,
+          8.126
+        ]
+      ],
+      [
+        110,
+        [
+          -1.799,
+          5.818
+        ],
+        []
+      ],
+      [
+        114,
+        [
+          -0.534,
+          1.728
+        ],
+        []
+      ]
+    ],
+    "mapzenArchiveHash": "sha256:40906e1ce183b8d6e1fd38c77fd3ac2b2c7fbe8eb7a1049d1175e0905622564f",
+    "mapzenTileHash": "sha256:c6734342bc13164922056bf82f70a3eff5771f6439be39252a911b0a0c887ace",
+    "mapzenCenter": 35.33496418510717,
+    "mapzenOldCenter": 40.813978869352056,
+    "mapzenEntry": [
+      34.315746230413595,
+      28.121045772625347
+    ],
+    "mapzenNewOutlineSamples": 176,
+    "mapzenNewOutlineRange": [
+      16.810018689449386,
+      41.52870802355553
+    ],
+    "mapzenPlaza": [
+      18.5182370385166,
+      29.887997202770645,
+      40.98434473572071,
+      36.32746376898687,
+      34.621056184212684,
+      39.107333906221314,
+      39.868981873200205
+    ],
+    "gridRange": [
+      -1.939,
+      3.726
+    ],
+    "localGradeGridHash": "sha256:11144b26de71c751ae578723873a39fc2977f26ac1e76e61cfa5a26980390b55",
+    "footingElevation": 1.9000000000000001,
+    "minimumEmbedding": 0.5719999999999998
+  },
+  "geometry": {
+    "oldAreaOverlap": {
+      "intersection": 800.1792578637132,
+      "targetShare": 0.11359018540722494,
+      "modelShare": 0.15074678688982263,
+      "iou": 0.0692654219144464
     },
-    {
-      "name": "rail-south",
-      "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/rail-south.png",
-      "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/rail-south.json",
-      "frameHash": "sha256:a5ff3eef439133d4a5d459ab41d54a7300eca2ff7695fb1fd1ebe94f31f0725f",
-      "lod": "street",
-      "observation": "The plaza and opposite-side street-tier views show the steel roof ribs and frame, transparent glass and inner granite wing clearly. The fixture indicates no material binding or geometry load failure."
+    "target": {
+      "anchor": [
+        139.7643191,
+        35.67661175
+      ],
+      "heading": -2.146479506390957,
+      "elevation": 2.6
     },
-    {
-      "name": "north-footing-low",
-      "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/north-footing-low.png",
-      "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/north-footing-low.json",
-      "frameHash": "sha256:f452674ae71750bf3fed54b0b626871cdfc4af5a27bd068adfe2345440302c0f",
-      "lod": "street",
-      "observation": "The low north footing view isolates the open space below the authored plinth on the retained elevation surface. The elevation-only environment cannot resolve an alternative footprint, rail clearance or pedestrian approaches."
-    }
-  ]
+    "assetBounds": {
+      "min": [
+        -114,
+        -0.7,
+        -20.2222
+      ],
+      "max": [
+        114,
+        60,
+        22.9872
+      ]
+    },
+    "sourceHash": "sha256:fb6426ec5fa92bce76cb9b4311208b360af6218c1ef972d16947c6950bf1aa52",
+    "runtimeHash": "sha256:04d56ea55ae113c84ce9df11c312dcc7ab70bf3ff3fff98b013c3a330e7a7e9c",
+    "levels": [
+      {
+        "name": "skyline",
+        "hash": "sha256:a8d09eab6fdd0870fc91f146bf63b33c9ee22a6834bebccd4c0970010e2c4fcf",
+        "triangles": 998
+      },
+      {
+        "name": "district",
+        "hash": "sha256:9ffec2a2f67d0268f57ba221e492fab8d17fa91711e6d8fe7bec3ae901b61c3a",
+        "triangles": 3616
+      },
+      {
+        "name": "street",
+        "hash": "sha256:bf51aca28d51d853af088dc4fb129060459a31fa45d5e95b3db38db04dc3c18b",
+        "triangles": 15198
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:bf51aca28d51d853af088dc4fb129060459a31fa45d5e95b3db38db04dc3c18b",
+        "triangles": 15198
+      }
+    ]
+  },
+  "visibleComparison": {
+    "photos": [
+      "https://www.zenitaka.co.jp/works/images/02-62_img01.jpg",
+      "https://www.zenitaka.co.jp/works/images/02-62_img02.jpg",
+      "https://vinoly.com/works/tokyo-international-forum/"
+    ],
+    "currentModel": [
+      ".artifacts/structure-final-reviews/tokyo-glass-hall/preview.png",
+      ".artifacts/structure-final-reviews/tokyo-glass-hall/preview-rail.png"
+    ],
+    "observations": "The model now has a curved opaque light gray railway wing distinct from the translucent glazed lens. Plaza-side views retain the two steel columns and truss ribs through the cool glazing. The wing and lens follow their own mapped plan edges and the two shaded entries align to the mapped thresholds."
+  },
+  "review": "native-placement-review.json",
+  "preparedTrial": {
+    "capture": ".artifacts/structure-final-reviews/tokyo-glass-hall/capture.json",
+    "siteGrade": ".artifacts/structure-final-reviews/tokyo-glass-hall/site-grade-trial.json"
+  },
+  "baseline": {
+    "status": "draft-hold",
+    "date": "2026-12-01",
+    "sourceHash": "sha256:10ea28a9d04a52ca7d3d79509a0cc0c6b67595b8b6333a6fd8e6c49c538ad2b8",
+    "runtimeHash": "sha256:30cf1b0721887fe373e212ae23d2ba85a2b9f0597c9bff4b99d208b0e8e871fe",
+    "placementHash": "sha256:3fa780c60a3598e491297251a6d74ac16978854ba61755e702b084f67e04a2af",
+    "terrain": {
+      "originalTile": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/29105/12903.png",
+      "tileHash": "sha256:c8aaffda887ce250555a1fbe39469f4f68752ba1eece337437324dce681cab9d",
+      "footprintGradeRangeMeters": [
+        13.859483200197591,
+        41.514632887156566
+      ],
+      "bestUniformHeightResidualMeters": 13.827574843479487,
+      "nativeFootingClearanceRangeMeters": [
+        -0.7458748178618748,
+        26.617187725085728
+      ],
+      "note": "Terrain-only rendering exposes the north plinth float. The available provider surface does not establish the grade of the plaza, railway, or structural footings."
+    },
+    "captures": [
+      {
+        "name": "plaza-north",
+        "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/plaza-north.png",
+        "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/plaza-north.json",
+        "frameHash": "sha256:3339aa449bca9d9649df5466e45e12c5393ec8bb502a3a5d201a5ad5fe7a3a4f",
+        "lod": "street",
+        "observation": "The plaza and opposite-side street-tier views show the steel roof ribs and frame, transparent glass and inner granite wing clearly. The fixture indicates no material binding or geometry load failure."
+      },
+      {
+        "name": "rail-south",
+        "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/rail-south.png",
+        "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/rail-south.json",
+        "frameHash": "sha256:a5ff3eef439133d4a5d459ab41d54a7300eca2ff7695fb1fd1ebe94f31f0725f",
+        "lod": "street",
+        "observation": "The plaza and opposite-side street-tier views show the steel roof ribs and frame, transparent glass and inner granite wing clearly. The fixture indicates no material binding or geometry load failure."
+      },
+      {
+        "name": "north-footing-low",
+        "screenshot": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/north-footing-low.png",
+        "receipt": ".artifacts/top-100-landmarks/tokyo-international-forum-native-next/native-views/tokyo_international_forum/north-footing-low.json",
+        "frameHash": "sha256:f452674ae71750bf3fed54b0b626871cdfc4af5a27bd068adfe2345440302c0f",
+        "lod": "street",
+        "observation": "The low north footing view isolates the open space below the authored plinth on the retained elevation surface. The elevation-only environment cannot resolve an alternative footprint, rail clearance or pedestrian approaches."
+      }
+    ]
+  }
 }

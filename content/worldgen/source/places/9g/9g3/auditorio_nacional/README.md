@@ -1,7 +1,5 @@
 # Auditorio Nacional
 
-Monumental warm concrete portal with a deep glazed lobby, two round columns and broad stairs climbing from Paseo de la Reforma.
+Straight beige concrete portal with two cylindrical piers, glazed foyer, pale fan roof and two broad stair flights from Paseo de la Reforma.
 
-The architectural circuit gives a 100 m portico and UNAM describes approximately 5 m between the sidewalk and entry landing. Remaining perimeter and roof dims are estimated.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The public landing is approximately five metres above the lower forecourt. The original roof and foyer form follow mapped and photographic evidence. See [geometry review](geometry-review.md) and [site reference](site-reference.json).

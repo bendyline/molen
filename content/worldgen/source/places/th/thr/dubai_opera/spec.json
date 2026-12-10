@@ -13,8 +13,8 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z is the tall glazed bow front. In-ground extent, facade bearing and sight lines await native map validation."
+    "origin": "Center of the named mapped Opera roof outline",
+    "note": "Local +Z points toward the fountain-facing glazed bow. The rear theater entrance streets and promenade remain mapped context."
   },
   "sourceFacts": {
     "theatreSeats": 2000,
@@ -28,16 +28,16 @@
     "https://en.wikipedia.org/wiki/Dubai_Opera"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      55.271889,
-      25.195611
+      55.27198485843528,
+      25.195610250486148
     ],
-    "heading": 0.57,
+    "heading": 1.263,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Dubai_Opera",
+    "source": "https://www.openstreetmap.org/way/475848632",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z is the tall glazed bow front. In-ground extent, facade bearing and sight lines await native map validation. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The named Opera roof outline frames the fountain-facing glazed bow. The shared terrain reference holds both clipped tile pieces at one height. The extended plinth seats in the retained terrain while adjacent pedestrian routes and water remain separate."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -58,7 +58,7 @@
         "roughness": 0.87
       },
       "canopy": {
-        "graph": "metal_stainless_beadblasted",
+        "graph": "metal_stainless",
         "slot": "roof",
         "metallic": 0.35,
         "roughness": 0.54
@@ -95,7 +95,7 @@
             "roughness": 0.87
           },
           "canopy": {
-            "graph": "metal_stainless_beadblasted",
+            "graph": "metal_stainless",
             "slot": "roof",
             "metallic": 0.35,
             "roughness": 0.54
@@ -168,20 +168,20 @@
     }
   ],
   "size": [
-    55.430599212646484,
-    34.47999954223633,
-    103.82579803466797
+    76.20000076293945,
+    38.97999954223633,
+    129.5999984741211
   ],
   "actualBounds": {
     "min": [
-      -27.329599380493164,
-      0,
-      -55.808998107910156
+      -38.20000076293945,
+      -4.5,
+      -64.69999694824219
     ],
     "max": [
-      28.10099983215332,
+      38,
       34.47999954223633,
-      48.01679992675781
+      64.9000015258789
     ]
   },
   "sharedSurfaces": [
@@ -191,7 +191,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -207,10 +207,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1029,
-    "vertices": 2053,
+    "triangles": 1414,
+    "vertices": 2818,
     "materials": 5,
-    "bytes": 89528,
-    "sha256": "sha256:3fe831db61e8aefdaf1b6e220d8d9c6f8d5f733e7f2cce6ee92d081a2c068f88"
+    "bytes": 121652,
+    "sha256": "sha256:66be8e5f58d467886850baa7898d89d8c3896344414cd90f59b07a9a4aa5f805"
   }
 }

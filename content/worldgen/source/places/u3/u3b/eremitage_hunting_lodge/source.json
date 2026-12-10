@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.eremitage_hunting_lodge",
+  "kind": "static-structure",
+  "title": "Eremitage Hunting Lodge / Eremitageslottet",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.eremitage_hunting_lodge",
+        "output": "assets/places/u3/u3b/eremitage_hunting_lodge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2c1bba4477be5cd378a69d3e1060b1296a6c7619655e8b1650b7b58ad3294406"
+      }
+    ],
+    "generators": [
+      {
+        "id": "eremitage_hunting_lodge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "loge",
+        "path": "models/lodge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-owner.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

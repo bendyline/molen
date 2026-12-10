@@ -1,5 +1,5 @@
 /** The two membrane half-ovals, ribbed upper enclosure and Rawamangun public approach. */
-import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, normalize } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   rgb,
@@ -7,7 +7,13 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  membrane: { slot: 'roof', graph: 'fabric_canvas', roughness: 0.87, metallic: 0 },
+  membrane: {
+    slot: 'roof',
+    localRef: 'palette:#ffffff',
+    name: 'matte PVC membrane',
+    roughness: 0.87,
+    metallic: 0,
+  },
   edge: { slot: 'trim', graph: 'metal_painted', roughness: 0.72, metallic: 0.08 },
   brick: { slot: 'wall', graph: 'brick_stack', roughness: 0.91, metallic: 0 },
   podium: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
@@ -27,15 +33,17 @@ export const surfaces = {
 const white = ['e2e3db', 'dddfda', 'e5e6df', 'e0e2de'].map(rgb);
 const ribColor = rgb('c8cbc3');
 const eaveColor = rgb('788583');
-const translucent = ['a2b4b7', 'b1bdba', 'a8b9b8', 'b3c0c1'].map(rgb);
+const translucent = ['d7e0dd', 'e0e3dc', 'dce3e0', 'd9e4e4'].map(rgb);
 const redBrick = ['9b5245', 'a15846', '905145', 'a55e49'].map(rgb);
-const darkBrick = rgb('833f34');
 const mutedGreen = [rgb('6d8253'), rgb('879163')];
 const concrete = rgb('a5a298');
+const whiteConcrete = rgb('d8d7ca');
 const glassColor = rgb('50666b');
 const ridgeColor = rgb('b4baba');
 const plinthHeight = 3.4;
 const roofRadius = 80;
+const foot = -2.2;
+const planScale = [61.1 / roofRadius, 53.6 / 43.5];
 const stationSets = {
   skyline: [-80, -73, -59, -40, -20, 0, 20, 40, 59, 73, 80],
   district: [-80, -78, -72, -64, -48, -36, -24, -12, 0, 12, 24, 36, 48, 64, 72, 78, 80],
@@ -58,6 +66,23 @@ const atY = (p, y) => [p[0], y, p[2]];
 function face(out, slot, a, b, c, d, color) {
   if (b.some((value, axis) => value !== c[axis])) tri(out, slot, a, b, c, color);
   if (a.some((value, axis) => value !== d[axis])) tri(out, slot, a, c, d, color);
+}
+
+function surveyedShell(out) {
+  const [width, depth] = planScale;
+  const fit = ([x, y, z]) => [x * width, y, z * depth];
+  const normal = ([x, y, z]) => normalize([x / width, y, z / depth]);
+  return {
+    addTriangle(slot, ref, points, n, uv, color) {
+      out.addTriangle(slot, ref, points.map(fit), normal(n), uv, color);
+    },
+    addQuad(slot, ref, points, n, uv, color) {
+      out.addQuad(slot, ref, points.map(fit), normal(n), uv, color);
+    },
+    addConvexPolygon(slot, ref, points, n, uv, color) {
+      out.addConvexPolygon(slot, ref, points.map(fit), normal(n), uv, color);
+    },
+  };
 }
 
 function roofPoint(x, side, q) {
@@ -123,15 +148,12 @@ function elevation(out, a, b, entry, level, index) {
       color,
     );
 
-  panel('podium', 0, 1, 0, 0.35, concrete);
-  panel(
-    entry ? 'glass' : 'brick',
-    0,
-    1,
-    0.35,
-    plinthHeight,
-    entry ? glassColor : tint(redBrick, index),
-  );
+  panel('podium', 0, 1, foot, 0.35, concrete);
+  if (entry) panel('glass', 0, 1, 0.35, plinthHeight, glassColor);
+  else {
+    panel('brick', 0, 1, 0.35, 1.9, tint(redBrick, index));
+    panel('podium', 0, 1, 1.9, plinthHeight, whiteConcrete);
+  }
   panel('edge', 0, 1, plinthHeight, plinthHeight + 0.34, eaveColor, 0.065);
   const soffit = plinthHeight + 0.34;
   const sill = entry ? 6.6 : soffit;
@@ -163,10 +185,10 @@ function elevation(out, a, b, entry, level, index) {
         tri(
           out,
           'brick',
-          p(left, 0.85, 0.025),
-          p(right, 0.85, 0.025),
-          p(center, 2.25, 0.025),
-          darkBrick,
+          p(left, 1.89, 0.025),
+          p(right, 1.89, 0.025),
+          p(center, 3.34, 0.025),
+          tint(redBrick, index + i),
         );
       }
     }
@@ -184,74 +206,63 @@ function shellWalls(out, stations, level) {
 }
 
 function approach(out, level) {
-  const steps = { skyline: 4, district: 8, street: 16, closeup: 20 }[level];
-  abox(out, 'podium', [-27, 0, 37], [27, plinthHeight, 45], concrete);
-  for (let i = 0; i < steps; i++) {
-    const front = 56 - (i / steps) * 11.1;
-    abox(
-      out,
-      'podium',
-      [-15, 0, front - 11.1 / steps],
-      [15, (plinthHeight * (i + 1)) / steps, front],
-      concrete,
-    );
+  const steps = { skyline: 4, district: 8, street: 15, closeup: 18 }[level];
+  const near = 54.4;
+  const far = 71;
+  abox(out, 'podium', [-26, 2.97, 49.2], [26, plinthHeight, 56], whiteConcrete);
+  for (const x of [-14, -4.7, 4.7, 14]) {
+    abox(out, 'podium', [x - 0.24, foot, 54], [x + 0.24, 3.0, 54.55], whiteConcrete);
   }
-  const rings = [
-    [
-      [17, 3.4, 44],
-      [25, 3.4, 44],
-      [36, 2.55, 36],
-      [39, 0.18, 52],
-      [25, 0.12, 61],
-      [17, 0.18, 57],
-    ],
-    [
-      [17, 3.4, 44],
-      [25, 3.4, 44],
-      [39, 2.9, 38],
-      [44, 0.15, 54],
-      [27, 0.12, 63],
-      [17, 0.18, 57],
-    ],
-  ];
-  for (let i = 0; i < rings.length; i++) {
-    const ring = i === 0 ? rings[i].map(([x, y, z]) => [-x, y, z]) : [...rings[i]].reverse();
-    const center = [i === 0 ? -28 : 30, 1.75, 50.5];
-    for (let j = 0; j < ring.length; j++) {
-      const a = ring[j];
-      const b = ring[(j + 1) % ring.length];
-      tri(out, 'lawn', center, a, b, tint(mutedGreen, j + i));
-      face(out, 'podium', atY(a, 0), atY(b, 0), b, a, concrete);
+
+  // The two elevated stairs flank the lower central forecourt. The lower ends
+  // follow separate positions on the retained sloping terrain.
+  const fine = level === 'street' || level === 'closeup';
+  for (const [side, lower] of [[-1, 0.43], [1, 1.59]]) {
+    const left = side < 0 ? -22.2 : 12.6;
+    const right = side < 0 ? -12.6 : 22.2;
+    const along = t => far + (near - far) * t;
+    const rise = t => lower + (plinthHeight - lower) * t;
+    for (let i = 0; i < steps; i++) {
+      const back = (i + 1) / steps;
+      abox(out, 'podium', [left, foot, along(back)], [right, rise(back), along(i / steps)], concrete);
     }
-  }
-  abox(out, 'podium', [-18, 0, 55.8], [18, 0.12, 64], concrete);
-  if (level === 'street' || level === 'closeup') {
-    for (const x of [-14.4, 14.4]) {
-      beam(out, 'edge', [x, 1.18, 55.95], [x, 4.57, 44.6], 0.09, 0.09, eaveColor);
-      for (let i = 0; i < 5; i++) {
-        const z = 55.95 - i * 2.8;
-        const y = 0.18 + (i / 4) * 3.15;
-        beam(out, 'edge', [x, y, z], [x, y + 1.02, z], 0.1, 0.1, eaveColor);
+    const slopedEdge = (x, toe) => [x, toe ? lower : plinthHeight, toe ? far : near];
+    const retainer = [slopedEdge(side * 10.8, true), slopedEdge(side * 10.8, false)];
+    const bottom = retainer.map(p => atY(p, foot));
+    const inner = side < 0
+      ? [bottom[1], bottom[0], retainer[0], retainer[1]]
+      : [bottom[0], bottom[1], retainer[1], retainer[0]];
+    face(out, 'podium', ...inner, whiteConcrete);
+    const lawn = [
+      slopedEdge(side * 22.2, true),
+      slopedEdge(side * 38.5, true),
+      [side * 35, 2.42, 52.8],
+      slopedEdge(side * 22.2, false),
+    ];
+    if (side < 0) lawn.reverse();
+    for (let k = 0; k < lawn.length; k++) {
+      const a = lawn[k];
+      const b = lawn[(k + 1) % lawn.length];
+      tri(out, 'lawn', [side * 28, rise(0.45) - 0.2, 62.5], a, b, tint(mutedGreen, k));
+      face(out, 'podium', atY(a, foot), atY(b, foot), b, a, concrete);
+    }
+    if (fine) {
+      for (const x of [left + 0.3, right - 0.3]) {
+        beam(out, 'edge', [x, rise(0) + 1.02, far], [x, rise(1) + 1.02, near], 0.09, 0.09, whiteConcrete);
+        for (let i = 0; i <= 5; i++) {
+          const t = i / 5;
+          beam(out, 'edge', [x, rise(t), along(t)], [x, rise(t) + 1.02, along(t)], 0.09, 0.09, whiteConcrete);
+        }
       }
-    }
-    for (let i = 0; i < 6; i++) {
-      const x = -17.7 + i * 6;
-      tri(
-        out,
-        'podium',
-        [x, 0.128, 63.85],
-        [x + 5.7, 0.128, 63.85],
-        [x + 1.2, 0.128, 56.35],
-        eaveColor,
-      );
     }
   }
 }
 
 function build(out, level) {
   const stations = stationSets[level];
-  roof(out, stations, profileSets[level], level);
-  shellWalls(out, stations, level);
+  const shell = surveyedShell(out);
+  roof(shell, stations, profileSets[level], level);
+  shellWalls(shell, stations, level);
   approach(out, level);
 }
 

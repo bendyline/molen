@@ -6,25 +6,25 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.355872,
-    "latitude": 55.696569
+    "longitude": 37.355913519859314,
+    "latitude": 55.69657279094803
   },
-  "visualBrief": "A seven-storey cube of glass and concrete inside a fine outer media veil. The exposed staircase and softly iridescent entrance panels distinguish the public level.",
+  "visualBrief": "A seven-storey concrete and smoke-blue glass cube inside a replaceable stainless-steel media veil. The south solar bank, visible circulation and multicolored dichroic entry glazing give each layer a distinct role.",
   "size": [
-    31.799999237060547,
-    28.799999237060547,
-    31.799999237060547
+    30.797000885009766,
+    33.35193580389023,
+    31.298999786376953
   ],
   "actualBounds": {
     "min": [
-      -15.899999618530273,
-      0,
-      -15.899999618530273
+      -15.398500442504883,
+      -0.5919374823570251,
+      -15.649499893188477
     ],
     "max": [
-      15.899999618530273,
-      28.799999237060547,
-      15.899999618530273
+      15.398500442504883,
+      32.7599983215332,
+      15.649499893188477
     ]
   },
   "nativeAxes": {
@@ -38,7 +38,13 @@
     "supplierBuildingAreaSquareMeters": 6630,
     "meshAreaSquareMetersApprox": 3200,
     "mediaAreaSquareMeters": 415,
-    "completionYear": 2012
+    "completionYear": 2012,
+    "mappedOuterEnvelopeMeters": [
+      30.797,
+      31.299
+    ],
+    "buildingHeightMeters": 31.57,
+    "stairHeadHeightMeters": 32.76
   },
   "sharedSurfaces": [
     {
@@ -68,68 +74,76 @@
     "https://archi.ru/tech/99829/giperkub",
     "https://www.worldconstructionnetwork.com/contractors/data//pressreleases/pressmedia-facade-hypercube-moscow/",
     "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
-    "https://whc.unesco.org/en/statesparties/RU/"
+    "https://whc.unesco.org/en/statesparties/RU/",
+    "https://i.archi.ru/i/752_1053/122963.jpg",
+    "https://old.sk.ru/news/b/press/archive/2012/12/06/anatoliy-shostak-giperkub-skolkovo---.aspx",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_43.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_47.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skolkovo_Hypercube_MatRex.jpg",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      37.355872,
-      55.696569
+      37.355913519859314,
+      55.69657279094803
     ],
-    "heading": 0,
+    "heading": 0.005464426535387949,
+    "elevation": 178.85,
+    "datum": "sea-level",
     "groundModelY": 0,
     "source": "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
-    "note": "Architecture project pin identifies the cube. Provisional south-facing entrance and square outer frame are for visual fitting; measured courtyard orientation remains pending."
+    "note": "The retained exterior ring and current published site imagery fix the placement. The south facade faces the pond and its solar bank. The documented paved surrounds register to the retained west entrance."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Floor count and material hierarchy follow the supplier and architect references. Width, height, stair flights, external bay sizes and hardware are exterior approximations.",
-    "Model uses blended surface plus patterned frame for metal mesh. Animated screen content, furniture, interior offices and neighboring pavilions are outside the model.",
-    "The standard-viewer terrain tile 15/19784/10252 is absent from the local cache. Native footprint, facing and grade remain pending."
+    "The replaceable stainless veil uses transparent fields and fine modelled outer bars. Screen content, interior galleries and live angle-dependent dichroic behavior are simplified.",
+    "Building and roof-stairhead heights follow the published technical board. Relative threshold levels follow the observed shallow paved approach and use a local viewer datum."
   ],
   "qaCameras": [
     {
-      "name": "open-stair",
+      "name": "south-pond-and-solar-bank",
       "position": [
-        -14,
-        4,
-        35
-      ],
-      "lookAt": [
-        -2,
-        10,
-        3
-      ],
-      "fov": 51
-    },
-    {
-      "name": "mesh-and-roof",
-      "position": [
-        36,
-        53,
-        -31
+        29,
+        6,
+        67
       ],
       "lookAt": [
         0,
-        13,
+        15,
         0
       ],
-      "fov": 42
+      "fov": 44
     },
     {
-      "name": "dichroic-entry",
+      "name": "west-dichroic-entry",
       "position": [
-        21,
-        5,
-        35
+        -31,
+        2.15,
+        6
       ],
       "lookAt": [
         1,
-        8,
-        11
+        6,
+        6
       ],
-      "fov": 45
+      "fov": 52
+    },
+    {
+      "name": "roof-and-mesh",
+      "position": [
+        -43,
+        62,
+        -53
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -169,6 +183,13 @@
         "roughness": 0.25,
         "metallic": 0.16
       },
+      "photovoltaic": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "blue-black photovoltaic panels",
+        "roughness": 0.38,
+        "metallic": 0.25
+      },
       "veiling": {
         "slot": "window",
         "localRef": "palette:#bbc8c5",
@@ -186,8 +207,8 @@
       },
       "dichroic": {
         "slot": "window",
-        "localRef": "palette:#8fb09f",
-        "name": "muted dichroic entry glass",
+        "localRef": "palette:#ffffff",
+        "name": "dichroic entry glass",
         "roughness": 0.25,
         "metallic": 0.21,
         "alphaMode": "BLEND",
@@ -195,7 +216,7 @@
           1,
           1,
           1,
-          0.7
+          0.86
         ],
         "doubleSided": true
       }
@@ -236,6 +257,13 @@
             "roughness": 0.25,
             "metallic": 0.16
           },
+          "photovoltaic": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "blue-black photovoltaic panels",
+            "roughness": 0.38,
+            "metallic": 0.25
+          },
           "veiling": {
             "slot": "window",
             "localRef": "palette:#bbc8c5",
@@ -253,8 +281,8 @@
           },
           "dichroic": {
             "slot": "window",
-            "localRef": "palette:#8fb09f",
-            "name": "muted dichroic entry glass",
+            "localRef": "palette:#ffffff",
+            "name": "dichroic entry glass",
             "roughness": 0.25,
             "metallic": 0.21,
             "alphaMode": "BLEND",
@@ -262,7 +290,7 @@
               1,
               1,
               1,
-              0.7
+              0.86
             ],
             "doubleSided": true
           }
@@ -274,10 +302,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2538,
-    "vertices": 5076,
-    "materials": 7,
-    "bytes": 217192,
-    "sha256": "sha256:d15d819a13f765a304b8df64a5b32577842accb2b562f820a438effaf1025f42"
+    "triangles": 2782,
+    "vertices": 5564,
+    "materials": 8,
+    "bytes": 238068,
+    "sha256": "sha256:ef4d53a3ad7223aa1c9d41cf12ee084b501977cb9178ae49cb963371409a4d4e"
   }
 }

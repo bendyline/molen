@@ -1,0 +1,224 @@
+{
+  "id": "joggins_fossil_cliffs_access_reach",
+  "planId": "joggins_fossil_cliffs_access_reach",
+  "assetId": "molen.worldgen.structure.joggins_fossil_cliffs_access_reach",
+  "title": "Joggins Fossil Cliffs south of the beach steps",
+  "category": "landscape",
+  "unescoId": "1285",
+  "componentId": "1285-south-beach-access-face",
+  "mapFeatureIds": [
+    "water/1@15/10517/11697"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": -64.45096,
+    "latitude": 45.69242
+  },
+  "visualBrief": "The bounded exposed sandstone and shale face south of the existing Joggins beach stair. The stock coast determines the crest, toe and orientation, and the exposed rock color and bedding follow daylight references.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/f8/f84/joggins_fossil_cliffs_access_reach/models/rock-face.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1285/maps/",
+    "https://commons.wikimedia.org/wiki/File:Joggins_Fossil_Cliffs,_Joggins,_Nova_Scotia_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Joggins_beach_access.jpg",
+    "https://build.protomaps.com/20261205.pmtiles",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10517/11697.png"
+  ],
+  "geographicProposal": {
+    "id": "joggins-fossil-cliffs-access-reach",
+    "title": "Joggins Fossil Cliffs south of the beach steps",
+    "asset": "molen.worldgen.structure.joggins_fossil_cliffs_access_reach",
+    "anchor": [
+      -64.45096,
+      45.69242
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 0,
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "bounds": [
+      -64.4512,
+      45.69139,
+      -64.45075,
+      45.69348
+    ],
+    "source": "https://whc.unesco.org/en/list/1285/maps/",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f1cd5562369518ec2e0ce6e44a5ea99ad5454e570dba727b0836ff7583e4b7eb"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/f8/f84/joggins_fossil_cliffs_access_reach/models/rock-face.mjs",
+    "export": "buildSkyline",
+    "level": "skyline",
+    "surfaces": {
+      "sandstone": {
+        "slot": "wall",
+        "graph": "stone_sandstone_raw",
+        "roughness": 1
+      },
+      "shale": {
+        "slot": "trim",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.94
+      }
+    },
+    "errorMeters": 1.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 1
+          },
+          "shale": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.58
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 1
+          },
+          "shale": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.26
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "sandstone": {
+            "slot": "wall",
+            "graph": "stone_sandstone_raw",
+            "roughness": 1
+          },
+          "shale": {
+            "slot": "trim",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.94
+          }
+        },
+        "errorMeters": 0.08
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "exposed-face",
+      "position": [
+        -128,
+        34,
+        65
+      ],
+      "lookAt": [
+        0,
+        8,
+        22
+      ],
+      "fov": 50
+    },
+    {
+      "name": "inclined-bedding",
+      "position": [
+        -39,
+        12,
+        52
+      ],
+      "lookAt": [
+        0,
+        7,
+        34
+      ],
+      "fov": 47
+    },
+    {
+      "name": "north-end",
+      "position": [
+        -52,
+        18,
+        -111
+      ],
+      "lookAt": [
+        0,
+        6,
+        -83
+      ],
+      "fov": 48
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 2.03,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        8,
+        0
+      ]
+    }
+  },
+  "scale": 1,
+  "importOptions": {
+    "optimize": false
+  },
+  "limitations": [
+    "The asset represents a 230 m stretch of exposed face. The wider World Heritage coastline and study sites have separate scopes.",
+    "The stock elevation provider supplies the crest and the existing water supplies the toe context. Low-tide flats and the tide cycle require separate terrain work.",
+    "Fractures and inclined beds are photo-proportioned. Detailed strata positions and individual fossils require independent data.",
+    "The beach stair, Fossil Centre and nearby woodland use their existing map representations."
+  ],
+  "actualBounds": {
+    "min": [
+      -10.016745567321777,
+      2.0299999713897705,
+      -116.75475311279297
+    ],
+    "max": [
+      11.102744102478027,
+      13.91590404510498,
+      113.41889953613281
+    ]
+  },
+  "size": [
+    21.119489669799805,
+    11.88590407371521,
+    230.17365264892578
+  ],
+  "mesh": {
+    "triangles": 9180,
+    "vertices": 27540,
+    "materials": 2,
+    "bytes": 1103600,
+    "sha256": "sha256:be47b184a064a00ce52599625e26dbe81226ea77a6986114f0d54acd541abd97"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

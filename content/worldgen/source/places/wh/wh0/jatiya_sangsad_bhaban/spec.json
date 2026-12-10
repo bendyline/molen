@@ -7,10 +7,10 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 90.378439,
-    "latitude": 23.762474
+    "longitude": 90.37855384112986,
+    "latitude": 23.76235452123405
   },
-  "visualBrief": "Nine monumental concrete blocks surround a tall octagonal chamber. Circular, triangular and rectangular openings are set deeply into the peripheral façades, which are traced by thin horizontal marble bands.",
+  "visualBrief": "Nine monumental concrete blocks surround a tall octagonal chamber. Thin marble bands and deep geometric openings articulate the peripheral façades. The assembly rises out of the lake between the brick South Plaza and the marble-edged Presidential Plaza.",
   "sourceFacts": {
     "heightMeters": 47.244,
     "centralBlockFeet": 155,
@@ -21,27 +21,27 @@
   },
   "actualBounds": {
     "min": [
-      -57.29999923706055,
-      0,
-      -70.5
+      -83.78299713134766,
+      -11.800000190734863,
+      -156.2209930419922
     ],
     "max": [
-      56.900001525878906,
+      83.23699951171875,
       47.27399826049805,
-      84.80000305175781
+      233.13099670410156
     ]
   },
   "size": [
-    114.20000076293945,
-    47.27399826049805,
-    155.3000030517578
+    167.0199966430664,
+    59.07399845123291,
+    389.35198974609375
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z faces the South Plaza",
+    "origin": "Water-relative main building datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior based on parliamentary dimensions, archival views and the retained site footprints.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -60,6 +60,11 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
@@ -73,18 +78,23 @@
     "https://imp-art.org/articles/national-assembly-dhaka/",
     "https://www.re-thinkingthefuture.com/case-studies/a2433-national-parliament-house-dhaka-bangladesh-by-louis-kahn-one-of-the-largest-legislative-complexes/",
     "https://www.beautifulbangladesh.gov.bd/frontend/assets/pdf/IABs_List_of_Modern_Heritage_Sites_123837360278634060.pdf#page=4",
-    "https://www.openstreetmap.org/way/24448328"
+    "https://www.openstreetmap.org/way/24448328",
+    "https://www.archnet.org/publications/153",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://en.bonikbarta.com/bangladesh/dFogIIsbcbhwaHzx",
+    "https://commons.wikimedia.org/wiki/File:Sangshad_3.jpg",
+    "https://dome.mit.edu/handle/1721.3/62750"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      90.378439,
-      23.762474
+      90.37855384112986,
+      23.76235452123405
     ],
-    "heading": 0,
+    "heading": 0.0841248699461267,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/24448328",
-    "note": "The Institute of Architects Bangladesh publishes the main assembly coordinate. The documented South Plaza fixes the approximately south-facing ceremonial +Z axis. +X points east."
+    "note": "The chamber and eight wings center the model in the retained building footprint. The axes of the mapped South and Presidential Plazas put +Z 4.82 degrees east of south."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -109,6 +119,12 @@
         "graph": "stone_granite",
         "metallic": 0,
         "roughness": 0.88
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "brick_longformat",
+        "metallic": 0,
+        "roughness": 0.89
       },
       "roof": {
         "slot": "roof",
@@ -146,6 +162,12 @@
             "metallic": 0,
             "roughness": 0.88
           },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick_longformat",
+            "metallic": 0,
+            "roughness": 0.89
+          },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
@@ -181,6 +203,12 @@
             "graph": "stone_granite",
             "metallic": 0,
             "roughness": 0.88
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick_longformat",
+            "metallic": 0,
+            "roughness": 0.89
           },
           "roof": {
             "slot": "roof",
@@ -218,6 +246,12 @@
             "metallic": 0,
             "roughness": 0.88
           },
+          "paving": {
+            "slot": "foundation",
+            "graph": "brick_longformat",
+            "metallic": 0,
+            "roughness": 0.89
+          },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
@@ -235,11 +269,11 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-review.md",
   "limitations": [
-    "Assembly and peripheral block heights follow the parliamentary brochure. Plan offsets, void sizes, roof margins and steps are reconstructed from credited views.",
-    "Geometry covers the main assembly and immediate steps. The artificial lake, broader site, separate offices, flags, interiors and landscaping belong to context.",
-    "The Institute coordinate and signed South Plaza direction guide the draft. Local terrain and polygon fit are pending."
+    "Assembly and peripheral block heights follow the parliamentary brochure. Void sizes, roof margins, modeled terrace grades and step profiles are approximated from credited exterior views, retained terrain and plan evidence.",
+    "The model covers the main assembly, the south prayer hall and immediate water-edge links, both raised plazas and their ceremonial steps. The lake and separately mapped campus buildings and roads remain native terrain context.",
+    "Plaza grades are tied to the retained terrain and rendered water. The placement scope covers the exterior and visible level changes. Slab engineering, individual openings and interiors exceed that scope."
   ],
   "qaCameras": [
     {
@@ -303,10 +337,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3964,
-    "vertices": 7772,
-    "materials": 5,
-    "bytes": 330612,
-    "sha256": "sha256:5f2c075cdfeb642585bac2499dbc9dd4ecb95c5df3b71ee488df1e7ffb7b7362"
+    "triangles": 5269,
+    "vertices": 10429,
+    "materials": 6,
+    "bytes": 442436,
+    "sha256": "sha256:55a1af948e1e2dbd0ddf47d9dce367b732d033562757cb6dfcb6d09b3dc24b08"
   }
 }

@@ -29,6 +29,7 @@ const modelPath = 'models/source.glb';
 const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
+const reviewed = frame.terrainEvidence.status === 'verified';
 const check = process.argv.includes('--check');
 
 function meshFor(build, label, cap) {
@@ -90,24 +91,26 @@ await emit('spec.json', {
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z toward the reference-facing facade',
-    origin: 'Building center at assumed grade',
+    front: '+Z toward I. I. Chundrigar Road',
+    origin: 'Centroid of the named tower footprint at the settled entrance grade',
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    orientationPolicy: 'fixed',
+    datum: frame.terrainEvidence.datum,
+    elevation: frame.terrainEvidence.elevation,
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

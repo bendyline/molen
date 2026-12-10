@@ -1,11 +1,65 @@
 {
- "id":"sesc_pompeia","title":"SESC Pompeia","category":"cultural and sports center","wikidataId":"Q645190",
- "visualBrief":"Two raw concrete sports towers separated by eight diagonal bridges, with irregular red-lined window punches, low brick factory sheds and a seventy-metre water tower.",
- "axes":{"up":"+Y up","longitudinal":"+X toward the larger sports block across the bridges","front":"+Z toward the retained sheds and Rua Clélia approach","origin":"Ground near the sporting circulation gap"},
- "facts":{"openedYear":1982,"siteAreaSquareMeters":16573,"bridgeCount":8,"publishedLongestBridgeMetersApprox":25,"publishedWaterTowerMetersApprox":70,"designer":"Lina Bo Bardi with André Vainer and Marcelo Ferraz"},
- "geographic":{"status":"draft","anchor":[-46.68321,-23.52604],"heading":-1.15,"groundModelY":0,"source":"https://mapcarta.com/W128025157","featureId":"way/128025157","note":"Mapped SESC complex point used as the provisional anchor. Orientation approximates the relation of the sport volumes to the retained sheds and Clélia approach on the published site plan. Exact tower centers, separate warehouse footprints and yard grade remain pending."},
- "limitations":["The eight varied bridges, taller water tower and reused low sheds follow documented identities. Bridge parapets, shed extent, shaft heights, individual punched windows and ground levels are visual approximations.","Reconstruction includes the sports group and representative adjacent sheds. Interior courts, other venue buildings and plantings are outside the model.","Standard-viewer terrain tile 15/12134/18588 is absent from the local cache."],
- "documents":["geometry-review.md","preview.png"],
- "preview":{"position":[118,103,143],"lookAt":[0,24,18],"fov":41},
- "cameras":[{"name":"shed-lane","position":[3,5.5,76],"lookAt":[1,29,-1],"fov":49},{"name":"bridge-gap","position":[2,36,-67],"lookAt":[-1,22,1],"fov":57},{"name":"sports-facade","position":[80,31,-45],"lookAt":[22,22,0],"fov":49}]
+  "id": "sesc_pompeia",
+  "title": "SESC Pompeia",
+  "category": "cultural and sports center",
+  "wikidataId": "Q645190",
+  "visualBrief": "The reused brick factory halls, two board-formed concrete sports towers, eight diagonal bridges and a banded concrete water silo surrounding the central cobbled lane and wooden solarium.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X west across the sports bridge gap",
+    "front": "+Z north toward Rua Clélia",
+    "origin": "Surveyed 728 m reference plane near the sports group"
+  },
+  "facts": {
+    "openedYear": 1982,
+    "siteAreaSquareMeters": 16573,
+    "bridgeCount": 8,
+    "publishedLongestBridgeMetersApprox": 25,
+    "publishedWaterTowerMetersApprox": 70,
+    "designer": "Lina Bo Bardi with André Vainer and Marcelo Ferraz",
+    "classifiedGroundSource": "GeoSampa MDS_color blocks 3312-311 and 3312-313",
+    "mainSportsHeightFromFoundationMetersApprox": 42.1,
+    "utilityRoofHeightAboveReferenceMetersApprox": 49
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [-46.68283671140671, -23.526597087269455],
+    "heading": 3.141592653589793,
+    "elevation": 737.65,
+    "datum": "sea-level",
+    "groundModelY": 0,
+    "source": "https://mapcarta.com/W128025157",
+    "featureId": "way/128025157",
+    "note": "The eight mapped building and canopy features, published 1984 plan and GeoSampa survey align the entire venue. The native Rua Clélia approach registers the survey above the viewer terrain datum."
+  },
+  "limitations": [
+    "Individual timber planks, brick profiles and painted metal openings are medium-fi exterior interpretations. Interiors, inaccessible roof service details and loose street furniture remain schematic.",
+    "The displayed site elevation uses measured relative GeoSampa levels and a local registration to the retained Rua Clélia road surface. The surrounding provider elevation is preserved."
+  ],
+  "documents": ["geometry-review.md", "preview.png", "native-placement-review.json"],
+  "preview": {
+    "position": [190, 154, -111],
+    "lookAt": [46, 18, 63],
+    "fov": 42
+  },
+  "cameras": [
+    {
+      "name": "covered-central-lane",
+      "position": [50.95, 5.27, 122],
+      "lookAt": [50.8, 2.2, 62],
+      "fov": 51
+    },
+    {
+      "name": "wooden-solarium",
+      "position": [68, 2.28, -4],
+      "lookAt": [-4, 25, -2],
+      "fov": 55
+    },
+    {
+      "name": "sport-group-and-sheds",
+      "position": [190, 154, -111],
+      "lookAt": [46, 18, 63],
+      "fov": 42
+    }
+  ]
 }

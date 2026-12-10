@@ -1,13 +1,12 @@
 # Museum of Art Pudong geometry review
 
-The full-exterior, mirror-gallery, plaza-return and roof-terrace cameras were inspected with the offline CPU triangle renderer. The west elevation reads as two glass bands inside a warm, pale envelope. The receding plaza elevations, stair and roof clerestories stay visible in the authored skyline and district variants. The offline renderer displays vertex colors and geometric shading. Material textures, real sky reflections and site fit still need a live Earth view.
+The two west-facing mirror halls use muted blue-gray glazing inside a warm white granite frame. The architect's second-floor plan locates the waterfront bridge beside the southeast return of the mirror hall. The revised model follows the diagonal alignment to the river platform and retains the pale stone deck and landing shown in the west elevation. A darker blue-gray tint distinguishes the glass from the granite in daylight. [Architect's plan and west elevation](https://www.gooood.cn/museum-of-art-pudong-map-by-ateliers-jean-nouvel.htm) · [Published bridge length](https://www.meet-in-shanghai.net/en/news/new-museum-of-art-pudong-opens-on-july-8-955580/)
 
 | Check | Result |
 | --- | --- |
-| Source master | 972 triangles. Rebuild and exact-byte check passed. SHA-256 `076b3c119d6d0cc1f1545289fec8d78d9336b531997aa5c2048b99064a38f9c7`. |
-| Imported master | Molen CLI import and file hash verification passed. SHA-256 `2c00957c3700dc190278c7874b2a0484c8eaeb5a6585552cc192b8e0931bd121`. |
-| Authored variants | Skyline 472 triangles, district 608. Both inspected in the full-exterior camera. |
-| Portable scene | Scene validation passed and 30 headless ticks completed. |
-| [Offline preview](preview.png) | SHA-256 `3c7691c83e096f2dbae878b138db5367b6e59ca2a26f6551068cfd3d407e6d00`. |
+| Source master | 1,060 triangles. Exact-byte rebuild passed. SHA-256 `ee0abfbdaf9021a73ef3a1eb59447b1adb649360f61c2f8b799db90621adfe34`. |
+| Imported master | SHA-256 `261845d0c02654ee0aac6c88ee561e3077704041aad02351adffc6312475420f`. Four runtime levels passed Khronos validation and the strict medium-fi audit. |
+| Bridge surface | Eleven downward probes per runtime level found the upward-facing deck or landing treads at the intended height. The deck's projected enclosure clears all 37 nearby mapped building fragments and the mapped water. |
+| Browser views | Four portable turntable angles, three initial graded native views and two final native views were inspected. From the Huangpu the two recessed glass bands remain distinct. The bridge surface and its side door are visible from the approach. |
 
-The archived PMTiles exterior has 16 distinct corners and anchors the main museum. The 30 m published building height sets the upper roof scale. The on-site grade, stairs, roof, granite joints and mirror hall construction retain reference-based approximations. No source photography, exhibition contents or signage appears in the asset.
+The archived PMTiles exterior has 16 distinct corners and anchors the 30 m museum. Bridge support, thresholds, roof and glazing details are exterior approximations. Local grading clears the terrain from the lower south facade and allows the bridge stairs to meet the waterfront path. See the [native placement review](native-placement-review.json).

@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.lyon_loge_du_change",
+  "kind": "static-structure",
+  "title": "Loge du Change / Temple du Change, Lyon",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.lyon_loge_du_change",
+        "output": "assets/places/u0/u05/lyon_loge_du_change/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:576ca9d68d6f4b507f42837b35ed08c6f9cde0897860b06712efe93c98a50aa5"
+      }
+    ],
+    "generators": [
+      {
+        "id": "lyon_loge_du_change",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "loge",
+        "path": "models/loge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-owner.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

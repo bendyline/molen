@@ -1,6 +1,7 @@
 /** Incheon's three joined, upward-flaring reverse shells and their approach over water. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { readFileSync } from 'node:fs';
+import { loft, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { box, prism, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.88, metallic: 0 },
@@ -23,12 +24,9 @@ export const surfaces = {
   },
 };
 
-const bowls = [
-  { x: -18, z: -1, rx: 25, rz: 22.5, shiftX: 2.8, shiftZ: 1.8 },
-  { x: 15.5, z: -13.5, rx: 18.5, rz: 16, shiftX: -2.6, shiftZ: 2.5 },
-  { x: 15, z: 13.5, rx: 17, rz: 15.7, shiftX: -1.8, shiftZ: -2.7 },
-];
+const plan = JSON.parse(readFileSync(new URL('../site-plan.json', import.meta.url), 'utf8'));
 const roofY = 20;
+export const skylightY = 21.12;
 const profile = [
   [0.45, 0.26],
   [2.1, 0.32],
@@ -81,7 +79,7 @@ function shell(out, bowl, levels, detail) {
   for (let n = 1; n < levels.length; n++) {
     const lower = levels[n - 1];
     const upper = levels[n];
-    const cladding = lower[0][1] >= 9.1;
+    const cladding = lower[0][1] >= 4.6;
     for (let i = 0; i < sides; i++) {
       const j = (i + 1) % sides;
       const muted = 1 - 0.025 * ((i + 2 * n) % 3);
@@ -184,16 +182,20 @@ function deck(out, a, b, width, y, slot, tint) {
 }
 
 function basin(out) {
-  box(out, 'stone', [-53, 0, -38], [47, 0.2, 46], stone);
-  box(out, 'water', [-52.4, 0.2, -37.4], [46.4, 0.46, 45.4], water);
-  for (const x of [-53, 46.4]) box(out, 'stone', [x, 0.2, -38], [x + 0.6, 0.66, 46], stone);
-  for (const z of [-38, 45.4]) box(out, 'stone', [-52.4, 0.2, z], [46.4, 0.66, z + 0.6], stone);
+  const perimeter = plan.basin;
+  const inside = inset(perimeter, 0.977);
+  prism(out, 'stone', perimeter, 0, 0.24, stone);
+  prism(out, 'water', inside, 0.25, 0.45, water);
+  for (let i = 0; i < perimeter.length; i++) {
+    const next = (i + 1) % perimeter.length;
+    prism(out, 'stone', [perimeter[i], perimeter[next], inside[next], inside[i]], 0.24, 0.59, stone);
+  }
 }
 
 function approach(out, detail) {
-  const start = [42, 45.4];
-  const entry = [-15.3, 4];
-  box(out, 'stone', [39.6, 0.26, 44.3], [44.8, 1.18, 47], paving);
+  const [start, entry] = plan.footbridge;
+  const [x, z] = entry;
+  box(out, 'stone', [start[0] - 2.55, 0.22, start[1] - 0.2], [start[0] + 2.55, 1.21, start[1] + 4.4], paving);
   const [dx, dz] = deck(out, start, entry, 4.2, 1.22, 'stone', paving);
   if (detail) {
     for (const sign of [-1, 1]) {
@@ -208,11 +210,38 @@ function approach(out, detail) {
       }
     }
   }
-  box(out, 'concrete', [-19.4, 0.45, 2.9], [-10.9, 3.8, 8.7], concrete);
-  box(out, 'glass', [-18.3, 1.22, 8.69], [-12.0, 3.36, 8.83], glass);
+  box(out, 'concrete', [x - 4.1, 0.45, z - 5.8], [x + 4.1, 3.8, z + 0.14], concrete);
+  box(out, 'glass', [x - 3.1, 1.22, z + 0.13], [x + 3.1, 3.36, z + 0.27], glass);
   if (detail) {
-    for (const x of [-18.35, -16.3, -14.25, -12.02]) {
-      box(out, 'silver', [x, 1.22, 8.8], [x + 0.08, 3.41, 8.88], silverSeam);
+    for (const offset of [-3.12, -1.05, 1.05, 3.12]) {
+      box(out, 'silver', [x + offset, 1.22, z + 0.23], [x + offset + 0.08, 3.41, z + 0.31], silverSeam);
+    }
+  }
+}
+
+function inset(outline, scale) {
+  const center = [0, 1].map(axis => outline.reduce((sum, point) => sum + point[axis], 0) / outline.length);
+  return outline.map(point => point.map((value, i) => center[i] + (value - center[i]) * scale));
+}
+
+function shellLink(out) {
+  const link = plan.roofLink;
+  const at = (shape, y) => shape.map(([x, z]) => [x, y, z]);
+  const lower = at(inset(link, 0.45), 9.2);
+  const shoulder = at(inset(link, 0.74), 14.4);
+  const top = at(link, roofY);
+  loft(out, 'silver', [lower, shoulder, top], silver, { cap: false });
+  face(out, 'concrete', [...lower].reverse(), concrete);
+  return top;
+}
+
+function skylights(out) {
+  for (const [x, z] of plan.skylights) {
+    const base = [[x - 1.3, roofY, z + 0.9], [x + 1.3, roofY, z + 0.9], [x + 0.2, roofY, z - 1.25]];
+    const top = [x - 0.12, skylightY, z + 0.33];
+    for (let i = 0; i < base.length; i++) {
+      const triangle = [base[i], base[(i + 1) % base.length], top];
+      out.addTriangle('silver', 'palette:#ffffff', triangle, normalFor(...triangle), uv, silver);
     }
   }
 }
@@ -220,12 +249,14 @@ function approach(out, detail) {
 function build(out, sides, shape, detail) {
   basin(out);
   approach(out, detail);
-  const caps = bowls.map((bowl) => {
+  const caps = plan.bowls.map((bowl) => {
     const levels = rings(bowl, shape, sides);
     shell(out, bowl, levels, detail);
     return levels.at(-1);
   });
+  caps.push(shellLink(out));
   roofCaps(out, caps);
+  if (sides > 16) skylights(out);
 }
 
 export const buildTriBowl = (out) => build(out, 48, profile, true);

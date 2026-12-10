@@ -14,30 +14,32 @@ export const surfaces = {
   frame: { graph: 'metal_painted', slot: 'trim', metallic: 0.28, roughness: 0.55 },
   base: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.83 },
 };
-const facade = [0.11, 0.36, 0.38];
-const soft = [0.22, 0.48, 0.47];
-const trim = [0.39, 0.53, 0.51];
+const facade = [0.071, 0.215, 0.198];
+const soft = [0.136, 0.30, 0.27];
+const trim = [0.21, 0.30, 0.28];
 const dark = [0.23, 0.31, 0.31];
 const pale = [0.55, 0.58, 0.55];
 const stone = [0.48, 0.49, 0.46];
 const lerp = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
 const tint = (color, f) => color.map((x) => x * f);
 const nudge = ([x, y, z], n) => [x, y, z + n];
-const crestY = (u) => 38 + 23.5 * Math.max(0, Math.cos((u + 0.13) * 1.54)) + 1.7 * u;
+const crestY = (u) => 46.4 + 1.3 * u * u - 1.4 * u;
+const frontAtGrade = (u) => 10.8 + 7.3 * Math.exp(-((u - 0.26) ** 2) / 0.23) - 1.8 * u;
+const portalGlass = [0.12, 0.20, 0.19];
+const silver = [0.56, 0.58, 0.55];
 
 function curtain(u, t) {
-  const width = 42 + 7.2 * t;
-  const offset = 3.9 * t;
-  const bulb = Math.pow(t, 2.28);
-  const lateralBend = 9.5 * u * u + 2.2 * u;
+  const width = 48.8 + 3.4 * t;
+  const bulb = Math.pow(t, 3.1);
+  const ground = frontAtGrade(u);
   return [
-    u * width + offset,
-    0.5 + (crestY(u) - 0.5) * t,
-    14.5 + lateralBend + 38 * bulb - 9.6 * t,
+    u * width,
+    0.16 + (crestY(u) - 0.16) * t,
+    ground + (24.1 - ground) * bulb - 2.6 * t * (1 - t),
   ];
 }
 function rearRidge(u) {
-  return [u * 41, 45 + 8.5 * Math.max(0, 1 - u * u) - 1.7 * u, -24];
+  return [u * 52.4, 45.3 + 0.8 * (1 - u * u), -24.05];
 }
 function panel(out, surface, points, direction, color) {
   const n = normalFor(points[0], points[1], points[2]);
@@ -45,12 +47,44 @@ function panel(out, surface, points, direction, color) {
   const vertices = forward ? points : [...points].reverse();
   quad(out, surface, vertices, normalFor(...vertices.slice(0, 3)), color);
 }
+
+function doors(out) {
+  // Plaza arrival on the low south forecourt and the higher west sidewalk.
+  box(out, 'base', [5.15, 0, 15.1], [12.63, 0.38, 25.05], stone);
+  box(out, 'glass', [5.43, 0.38, 16.3], [12.35, 3.62, 19.05], portalGlass);
+  box(out, 'frame', [5.29, 3.60, 16.3], [12.49, 3.8, 19.18], silver);
+  for (const x of [5.43, 7.72, 10.04, 12.35])
+    box(out, 'frame', [x - 0.045, 0.38, 19.08], [x + 0.045, 3.61, 19.15], silver);
+  box(out, 'base', [-53.2, 0, -2.16], [-47.72, 7.32, 4.1], stone);
+  box(out, 'glass', [-52.88, 7.32, -1.99], [-47.86, 10.42, 3.96], portalGlass);
+  box(out, 'frame', [-53.12, 10.39, -2.06], [-47.91, 10.58, 4.03], silver);
+  for (const z of [-1.99, -0.02, 1.97, 3.96])
+    box(out, 'frame', [-52.98, 7.32, z - 0.046], [-52.86, 10.42, z + 0.046], silver);
+}
+
+function roofPenthouses(out, edge) {
+  for (const [left, right, front, height] of [
+    [-48.8, -31.3, -3.0, 50.8],
+    [-29.3, -10.8, 12.6, 51.15],
+    [-8.0, 17.8, 14.9, 50.65],
+    [22.4, 47.8, 14.1, 49.9],
+  ]) {
+    box(out, 'zinc', [left, 44.8, -22.55], [right, height, front], pale);
+    if (!edge) continue;
+    box(out, 'frame', [left + 0.45, height - 0.60, front], [right - 0.45, height - 0.18, front + 0.12], dark);
+    const x = left + (right - left) * 0.62;
+    box(out, 'glass', [x - 2.5, height - 0.006, -21.7], [x + 2.5, height, front - 1.6], facade);
+  }
+}
+
 function build(out, columns, floors, mode) {
   const edge = mode !== 'skyline';
   const face = (a, b, c, d) => [a, b, c, d];
   const crest = Array.from({ length: columns + 1 }, (_, i) => curtain((i * 2) / columns - 1, 1));
   const rear = Array.from({ length: columns + 1 }, (_, i) => rearRidge((i * 2) / columns - 1));
-  box(out, 'base', [-43, 0, -31], [43, 0.78, 25.4], stone);
+  box(out, 'base', [-52.39, 0, -24.05], [52.39, 0.16, 6.9], stone);
+  roofPenthouses(out, edge);
+  doors(out);
   for (let i = 0; i < columns; i++) {
     const u0 = (i * 2) / columns - 1;
     const u1 = ((i + 1) * 2) / columns - 1;
@@ -67,6 +101,19 @@ function build(out, columns, floors, mode) {
         tint(color, 0.84 + 0.03 * ((i * 11 + j * 7) % 10)),
       );
       if (edge) {
+        const diagonal = (i + j) % 2 === 0 ? [a, b, c, d] : [b, a, d, c];
+        panel(
+          out,
+          'frame',
+          [
+            nudge(diagonal[0], 0.09),
+            nudge(lerp(diagonal[0], diagonal[1], 0.035), 0.09),
+            nudge(diagonal[2], 0.09),
+            nudge(lerp(diagonal[2], diagonal[3], 0.035), 0.09),
+          ],
+          [0, 0, 1],
+          dark,
+        );
         panel(
           out,
           'frame',
@@ -97,8 +144,8 @@ function build(out, columns, floors, mode) {
       b = crest[i + 1],
       c = rear[i + 1],
       d = rear[i];
-    const midA = lerp(a, d, 0.48);
-    const midB = lerp(b, c, 0.48);
+    const midA = lerp(a, d, 0.57);
+    const midB = lerp(b, c, 0.57);
     panel(out, 'glass', face(a, b, midB, midA), [0, 1, 0], tint(soft, 0.84 + (i % 3) * 0.04));
     panel(out, 'zinc', face(midA, midB, c, d), [0, 1, 0], pale);
     if (edge)
@@ -163,5 +210,5 @@ function build(out, columns, floors, mode) {
   }
 }
 export const buildSkyline = (out) => build(out, 12, 7, 'skyline');
-export const buildDistrict = (out) => build(out, 22, 11, 'district');
+export const buildDistrict = (out) => build(out, 19, 10, 'district');
 export const buildMaster = (out) => build(out, 36, 13, 'master');

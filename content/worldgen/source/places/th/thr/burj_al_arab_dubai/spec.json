@@ -6,15 +6,15 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 55.18528,
-    "latitude": 25.14139
+    "longitude": 55.18524367846935,
+    "latitude": 25.141376619593604
   },
   "visualBrief": "Offshore tapered sail hotel with white fabric atrium membrane, two blue-glazed accommodation flanks, white diagonal bracing, a projecting helipad, rear restaurant and slender mast.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z points approximately seawards, facing the main white sail. Entrance, causeway and helipad plan fit need native verification."
+    "origin": "Ground in the retained hotel plan, 56 m forward of the apex.",
+    "note": "Local +Z points southeast toward the curved approach-side sail. The mast and restaurant sit opposite the independently mapped helipad."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 321,
@@ -29,16 +29,16 @@
     "https://ourairports.com/airports/AE-0002/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      55.18528,
-      25.14139
+      55.18524367846935,
+      25.141376619593604
     ],
-    "heading": -2.12,
+    "heading": 0.9139509138952461,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
+    "source": "https://www.openstreetmap.org/way/12700546",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z points approximately seawards, facing the main white sail. Entrance, causeway and helipad plan fit need native verification. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The fitted triangular hotel plan replaces the named mapped shell. The sail faces the mainland causeway, and the island, approach road and terrace paths stay in the base map. Three settled World Explorer views confirmed the cutout and exterior fit at the retained Mapzen sea-level datum."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -47,7 +47,8 @@
     "errorMeters": 5,
     "surfaces": {
       "membrane": {
-        "graph": "membrane",
+        "localRef": "palette:#ffffff",
+        "name": "white PTFE sail",
         "slot": "wall",
         "roughness": 0.83,
         "metallic": 0
@@ -84,7 +85,8 @@
         "errorMeters": 2,
         "surfaces": {
           "membrane": {
-            "graph": "membrane",
+            "localRef": "palette:#ffffff",
+            "name": "white PTFE sail",
             "slot": "wall",
             "roughness": 0.83,
             "metallic": 0
@@ -169,28 +171,23 @@
     }
   ],
   "size": [
-    88.89122009277344,
+    77,
     321,
-    70.4000015258789
+    107.5
   ],
   "actualBounds": {
     "min": [
-      -44.44561004638672,
+      -38.5,
       0,
-      -42.400001525878906
+      -55.5
     ],
     "max": [
-      44.44561004638672,
+      38.5,
       321,
-      28
+      52
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
@@ -208,10 +205,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2768,
-    "vertices": 5336,
+    "triangles": 2164,
+    "vertices": 4174,
     "materials": 5,
-    "bytes": 228508,
-    "sha256": "sha256:5614d964615c94f9782593d3760fa8adf797238c9317058767ec6e41c8ff7d8b"
+    "bytes": 179288,
+    "sha256": "sha256:7555832c71b16b5a7ec5edd685e98b6e1dd940f4fdee2507df25edd830bf91f9"
   }
 }

@@ -1,247 +1,580 @@
-/** Lina Bo Bardi's sports towers, crossed walkways and retained Pompeia factory sheds. */
-import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
+/** Lina Bo Bardi's retained sheds, concrete sports block and elevated crossings. */
 import {
   beam,
-  loft,
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { prism } from '../../../../../../../../packages/worldgen/scripts/attraction-structure-kit.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import plan from '../model-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
-  wall: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.92, metallic: 0 },
+  base: {
+    slot: 'foundation',
+    graph: 'stone_basalt_raw',
+    roughness: 0.92,
+    metallic: 0,
+  },
+  wall: {
+    slot: 'wall',
+    graph: 'concrete_boardformed',
+    roughness: 0.92,
+    metallic: 0,
+  },
   brick: { slot: 'wall', graph: 'brick', roughness: 0.91, metallic: 0 },
   roof: { slot: 'roof', graph: 'tile_ceramic', roughness: 0.87, metallic: 0 },
-  steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.56, metallic: 0.12 },
+  wood: {
+    slot: 'foundation',
+    graph: 'wood_plain',
+    roughness: 0.82,
+    metallic: 0,
+  },
+  metal: {
+    slot: 'trim',
+    localRef: 'palette:#ffffff',
+    name: 'vermillion screens and railings',
+    roughness: 0.68,
+    metallic: 0.1,
+  },
   window: {
     slot: 'window',
-    localRef: 'palette:#45423c',
-    name: 'deep irregular window shade',
-    roughness: 0.61,
+    localRef: 'palette:#ffffff',
+    name: 'recessed factory glazing',
+    roughness: 0.62,
     metallic: 0,
   },
 };
-const concrete = [0.57, 0.54, 0.49];
-const sides = [0.46, 0.44, 0.4];
-const red = [0.59, 0.18, 0.14];
-const dark = [0.11, 0.1, 0.095];
-const brick = [0.52, 0.31, 0.22];
-const roofing = [0.48, 0.27, 0.2];
+const concrete = [0.66, 0.625, 0.57],
+  darker = [0.47, 0.445, 0.405],
+  red = [0.53, 0.116, 0.09],
+  glass = [0.119, 0.147, 0.145];
+const brick = [0.56, 0.342, 0.241],
+  clay = [0.68, 0.375, 0.237],
+  wood = [0.43, 0.345, 0.25],
+  basalt = [0.54, 0.53, 0.5];
+const mix = (a, b, t) => a + (b - a) * t;
+const at = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+const scale = (rgb, n) => rgb.map((v) => v * n);
+const edge = (ring) => ring.map((p, i) => [p, ring[(i + 1) % ring.length]]);
+const loop = (ring) =>
+  edge(ring).reduce((sum, [[x, z], [u, v]]) => sum + x * v - z * u, 0) < 0
+    ? [...ring].reverse()
+    : ring;
+const yAt = ([x, z], y) => [x, y, z];
 const uv = [
   [0, 0],
   [1, 0],
   [0.5, 1],
 ];
+const area = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
-function panel(out, slot, p, tint) {
-  quad(out, slot, p, normalFor(...p.slice(0, 3)), tint);
+export const baseElevation = 737.65;
+// GeoSampa classified ground, relative to the surveyed 728 m sports group datum.
+export const laneLevels = [3.66, 3.57, 3.505, 3.165, 1.96, 0.96, -0.53, -0.46];
+const roofFooting = (z) => {
+  const stations = plan.streetApproach.map((p) => p[1]);
+  const j = stations.findIndex((value) => value < z);
+  if (j === 0) return laneLevels[0];
+  if (j === -1) return laneLevels.at(-1);
+  return mix(
+    laneLevels[j - 1],
+    laneLevels[j],
+    (z - stations[j - 1]) / (stations[j] - stations[j - 1]),
+  );
+};
+
+function face(out, slot, points, col, normal) {
+  const n = normal ?? normalFor(...points.slice(0, 3));
+  if (points.length === 3) out.addTriangle(slot, 'palette:#ffffff', points, n, uv, col);
+  else quad(out, slot, points, n, col);
 }
 
-function outlinePanel(out, place, w, h, twist) {
-  const perimeter = [
-    [0, 0],
-    [w / 2, 0],
-    [w, 0],
-    [w, h / 2],
-    [w, h],
-    [w / 2, h],
-    [0, h],
-    [0, h / 2],
-  ];
-  const center = [w * (0.47 + twist * 0.035), h * (0.53 - twist * 0.064)];
-  const offsets = [
-    [-0.25, -0.19],
-    [-0.035, -0.23],
-    [0.24, -0.15],
-    [0.25, 0.045],
-    [0.205, 0.21],
-    [0.02, 0.255],
-    [-0.205, 0.17],
-    [-0.27, -0.015],
-  ];
-  const cut = offsets.map(([x, y], i) => [
-    center[0] + w * (x + (i % 2) * twist * 0.029),
-    center[1] + h * (y + ((i % 3) - 1) * twist * 0.024),
-  ]);
-  for (let k = 0; k < perimeter.length; k++) {
-    const next = (k + 1) % perimeter.length;
-    const outer = place(...cut[k], 0.005);
-    const nextOuter = place(...cut[next], 0.005);
-    const rim = place(...cut[k], -0.72);
-    const nextRim = place(...cut[next], -0.72);
-    panel(
+function frame(a, b) {
+  const width = area(a, b),
+    nx = (b[1] - a[1]) / width,
+    nz = (a[0] - b[0]) / width;
+  return {
+    width,
+    normal: [nx, 0, nz],
+    station: (p) => ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / width,
+    map: (u, y, d = 0) => [
+      mix(a[0], b[0], u / width) + nx * d,
+      y,
+      mix(a[1], b[1], u / width) + nz * d,
+    ],
+  };
+}
+
+function opening(out, view, bounds, hole, accent) {
+  const { map, normal } = view;
+  const [left, bottom, right, top] = bounds;
+  const perimeter =
+    hole.length === 4
+      ? [
+          [left, bottom],
+          [right, bottom],
+          [right, top],
+          [left, top],
+        ]
+      : [
+          [left, bottom],
+          [(left + right) / 2, bottom],
+          [right, bottom],
+          [right, (bottom + top) / 2],
+          [right, top],
+          [(left + right) / 2, top],
+          [left, top],
+          [left, (bottom + top) / 2],
+        ];
+  const centre = hole[0].map((_, j) => hole.reduce((sum, p) => sum + p[j] / hole.length, 0));
+  for (let i = 0; i < hole.length; i++) {
+    const j = (i + 1) % hole.length;
+    const a = map(...hole[i]),
+      b = map(...hole[j]),
+      c = map(...hole[j], -0.65),
+      d = map(...hole[i], -0.65);
+    face(out, 'wall', [map(...perimeter[i]), map(...perimeter[j]), b, a], concrete, normal);
+    face(out, 'wall', [a, b, c, d], darker);
+    face(
+      out,
+      accent ? 'metal' : 'window',
+      [map(...centre, -0.66), d, c],
+      accent ? scale(red, i % 3 === 0 ? 0.86 : 1) : glass,
+      normal,
+    );
+  }
+  return centre;
+}
+
+function wallBand(out, view, left, right, low, high, col = concrete, depth = 0) {
+  const { map, normal } = view;
+  if (right - left > 0.02 && high - low > 0.02)
+    face(
       out,
       'wall',
-      [place(...perimeter[k], 0), place(...perimeter[next], 0), nextOuter, outer],
-      concrete,
+      [
+        map(left, low, depth),
+        map(right, low, depth),
+        map(right, high, depth),
+        map(left, high, depth),
+      ],
+      col,
+      normal,
     );
-    panel(out, 'wall', [outer, nextOuter, nextRim, rim], sides);
-    const smaller = cut[k].map((v, j) => center[j] + (v - center[j]) * 0.78);
-    const nextSmaller = cut[next].map((v, j) => center[j] + (v - center[j]) * 0.78);
-    const inner = place(...smaller, -0.79);
-    const nextInner = place(...nextSmaller, -0.79);
-    panel(out, 'steel', [rim, nextRim, nextInner, inner], red);
-    const triangle = [place(...center, -0.795), inner, nextInner];
-    out.addTriangle('window', '', triangle, normalFor(...triangle), uv, dark);
-  }
 }
 
-function block(out, extents, detail, service = false) {
-  const [x0, x1, z0, z1, top] = extents;
-  if (detail === 'skyline') {
-    box(out, 'wall', [x0, 0, z0], [x1, top, z1], concrete);
-    return;
-  }
-  box(out, 'base', [x0, 0, z0], [x1, 9, z1], concrete);
-  box(out, 'wall', [x0, top - 4, z0], [x1, top, z1], concrete);
-  const floors = service ? 5 : 4;
-  const h = (top - 13) / floors;
-  const faceFrames = [
-    { w: x1 - x0, point: (u, y, d) => [x0 + u, y, z1 + d] },
-    { w: z1 - z0, point: (u, y, d) => [x1 + d, y, z1 - u] },
-    { w: x1 - x0, point: (u, y, d) => [x1 - u, y, z0 - d] },
-    { w: z1 - z0, point: (u, y, d) => [x0 - d, y, z0 + u] },
+function sportFacade(out, view, side, detail) {
+  const rows = [12.7, 20.85, 29, 37.1];
+  const bayCount = 4;
+  const bay = view.width / bayCount;
+  wallBand(out, view, 0, view.width, -3.2, 8.6);
+  wallBand(out, view, 0, view.width, 41, plan.towers.sports.height);
+  const silhouette = [
+    [-0.44, -0.32],
+    [-0.11, -0.5],
+    [0.43, -0.31],
+    [0.48, 0.05],
+    [0.38, 0.44],
+    [0.02, 0.49],
+    [-0.45, 0.32],
+    [-0.5, 0.03],
   ];
-  for (const [side, frame] of faceFrames.entries()) {
-    const count = service ? 2 : detail === 'master' ? 4 : 3;
-    const w = frame.w / count;
-    for (let j = 0; j < floors; j++)
-      for (let i = 0; i < count; i++) {
-        const place = (u, v, d) => frame.point(u + i * w, 9 + j * h + v, d);
-        const hasWindow = service
-          ? (side === 0 || side === 2) && i === j % 2
-          : (i + 2 * j + side) % 4 !== 3;
-        if (hasWindow) outlinePanel(out, place, w, h, (((i * 7 + j * 3 + side) % 5) - 2) / 2);
-        else
-          panel(
-            out,
-            'wall',
-            [place(0, 0, 0), place(w, 0, 0), place(w, h, 0), place(0, h, 0)],
-            concrete,
-          );
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const low = i === 0 ? 8.6 : (rows[i - 1] + row) / 2;
+    const high = i === rows.length - 1 ? 41 : (row + rows[i + 1]) / 2;
+    for (let j = 0; j < bayCount; j++) {
+      const x = (j + 0.5) * bay;
+      const notch = side % 2 === 1 && j === 1 && i === 0;
+      if (notch) {
+        wallBand(out, view, j * bay, (j + 1) * bay, low, high);
+        continue;
       }
+      const width = 2.1 + ((i * 3 + j * 5 + side) % 7) * 0.175;
+      const height = 2.08 + ((i * 7 + j * 2 + side) % 5) * 0.145;
+      const variation = (((i * 5 + j * 3) % 7) - 3) / 6;
+      const contour = silhouette.map(([u, v], k) => [
+        x + (u + ((k % 3) - 1) * variation * 0.18) * width,
+        row + (v + ((k % 2) - 0.5) * variation * 0.08) * height,
+      ]);
+      const shape = detail === 1 ? contour.filter((_, k) => k % 2 === 0) : contour;
+      const accent = (i + j * 2 + side) % 3 !== 1;
+      opening(out, view, [j * bay, low, (j + 1) * bay, high], shape, accent);
+    }
+  }
+  if (detail > 1 && side % 2 === 0) {
+    for (let i = 0; i <= 4; i++) {
+      const x = 0.2 + ((view.width - 0.4) * i) / 4;
+      beam(out, 'wall', view.map(x, 41.2, -0.04), view.map(x, 41.0, 1.33), 0.34, 0.39, concrete);
+    }
   }
 }
 
-function walkways(out, detail) {
-  for (let floor = 0; floor < 4; floor++)
-    for (const side of [-1, 1]) {
-      const y = 13.15 + floor * 8.55;
-      const za = side * (4.2 + floor * 0.55);
-      const zb = side * (7.4 - floor * 0.71) + ((floor + 1) % 2) * 2.2;
-      const a = [-11.9, y + 0.35, za],
-        b = [10.0, y, zb];
-      beam(out, 'wall', a, b, 3.1, 0.76, concrete);
-      if (detail === 'skyline') continue;
-      for (const edge of [-1, 1]) {
-        const z = edge * 1.46;
-        beam(
-          out,
-          'wall',
-          [a[0], a[1] + 0.77, a[2] + z],
-          [b[0], b[1] + 0.77, b[2] + z],
-          0.22,
-          1.05,
-          concrete,
-        );
-        if (detail === 'master')
-          beam(
-            out,
-            'steel',
-            [a[0], a[1] + 1.35, a[2] + z],
-            [b[0], b[1] + 1.35, b[2] + z],
-            0.09,
-            0.085,
-            red,
-          );
+function sportsBridgeFacade(out, view) {
+  const levels = plan.bridges;
+  wallBand(out, view, 0, view.width, -3.2, levels[0].height - 0.32);
+  for (let i = 0; i < levels.length; i++) {
+    const { height, endpoints } = levels[i];
+    const doors = endpoints.map((pair) => view.station(pair[0])).sort((a, b) => a - b);
+    const limits = [0, (doors[0] + doors[1]) / 2, view.width];
+    const ceiling = i < levels.length - 1 ? levels[i + 1].height - 0.32 : plan.towers.sports.height;
+    for (const [j, u] of doors.entries()) {
+      const x = Math.max(limits[j] + 1.38, Math.min(limits[j + 1] - 1.38, u));
+      opening(
+        out,
+        view,
+        [limits[j], height - 0.32, limits[j + 1], ceiling],
+        [
+          [x - 1.19, height + 0.37],
+          [x + 1.19, height + 0.37],
+          [x + 1.19, height + 3.17],
+          [x - 1.19, height + 3.17],
+        ],
+        true,
+      );
+    }
+  }
+}
+
+function serviceFacade(out, view, side, detail) {
+  const count = Math.max(1, Math.round(view.width / (detail === 1 ? 6.4 : 5.2)));
+  const width = view.width / count;
+  for (let floor = 0; floor < 11; floor++) {
+    const low = -2.3 + floor * 4.7,
+      high = Math.min(plan.towers.utility.height, low + 4.7);
+    for (let col = 0; col < count; col++) {
+      const a = width * col,
+        b = a + width;
+      if (
+        view.width < 2.2 ||
+        floor < 1 ||
+        floor === 10 ||
+        (floor + side + col * 4) % 5 === 0 ||
+        (detail === 1 && (floor + side) % 2 === 0)
+      ) {
+        wallBand(out, view, a, b, low, high);
+        continue;
+      }
+      const x = (a + b) / 2 + (((col + floor) % 3) - 1) * 0.14,
+        y = (low + high) / 2;
+      const half = detail === 1 ? 0.6 : 0.67;
+      const centre = opening(
+        out,
+        view,
+        [a, low, b, high],
+        [
+          [x - half, y - 0.53],
+          [x + half, y - 0.53],
+          [x + half, y + 0.53],
+          [x - half, y + 0.53],
+        ],
+        (floor + side) % 3 !== 1,
+      );
+      if (detail > 1 && (floor + side) % 3 !== 1) {
+        const [u, v] = centre;
+        const p = view.map(u - half + 0.075, v, -0.63),
+          q = view.map(u + half - 0.075, v, -0.63);
+        beam(out, 'window', p, q, 0.04, 0.05, glass);
       }
     }
+  }
 }
 
-function tank(out, detail) {
-  const count = detail === 'master' ? 32 : detail === 'district' ? 22 : 12;
-  const c = [-34, -18];
-  const profile = [
-    [0, 3.4],
-    [1.3, 3.4],
-    [1.75, 2.51],
-    [55.3, 2.51],
-    [55.6, 3.07],
-    [68.4, 3.07],
-    [69.2, 3.24],
-    [70, 3.11],
-  ];
-  loft(
+function shellRoof(out, outline, y, tint) {
+  for (const triangle of triangulate(outline))
+    face(
+      out,
+      'wall',
+      triangle.map((p) => yAt(p, y)),
+      tint,
+      [0, 1, 0],
+    );
+}
+
+function triangulate(ring) {
+  const triangles = earcut(ring.flat());
+  return Array.from({ length: triangles.length / 3 }, (_, i) =>
+    triangles.slice(3 * i, 3 * i + 3).map((index) => ring[index]),
+  );
+}
+
+function towerShell(out, tower, detail, service = false) {
+  const outline = loop(tower.outline);
+  if (detail === 0) {
+    prism(out, 'wall', outline, -3.2, tower.height, concrete, {
+      bottom: false,
+    });
+    return;
+  }
+  shellRoof(out, outline, tower.height, scale(concrete, 1.08));
+  for (const [[a, b], side] of edge(outline).map((pair, index) => [pair, index])) {
+    const view = frame(a, b);
+    if (service) serviceFacade(out, view, side, detail);
+    else if (view.normal[2] < -0.8) sportsBridgeFacade(out, view);
+    else sportFacade(out, view, side, detail);
+  }
+}
+
+function towers(out, detail) {
+  const { sports, utility, water } = plan.towers;
+  towerShell(out, sports, detail);
+  towerShell(out, utility, detail, true);
+  const x = plan.footprints[0].outline.map((p) => p[0]);
+  const z = plan.footprints[0].outline.map((p) => p[1]);
+  box(
     out,
     'wall',
-    profile.map(([y, r]) => radialRing(y, r, r, count, c)),
+    [Math.min(...x) + 6.15, 3.6, Math.max(...z) - 4.7],
+    [Math.min(...x) + 16.85, 44.9, Math.max(...z) - 0.32],
     concrete,
   );
-  if (detail === 'master')
-    for (const y of [56.9, 59.4, 61.9, 64.4, 66.9])
-      loft(
-        out,
-        'wall',
-        [radialRing(y, 3.095, 3.095, count, c), radialRing(y + 0.11, 3.095, 3.095, count, c)],
-        sides,
-        { cap: false },
-      );
-}
-
-function shed(out, x, z, width, length, detail) {
-  const x1 = x + width,
-    z1 = z + length,
-    mid = x + width * 0.5;
-  box(out, 'brick', [x, 0, z], [x1, 5.75, z1], brick);
-  const left = [
-    [x - 0.27, 5.5, z - 0.17],
-    [x - 0.27, 5.5, z1 + 0.17],
-    [mid, 8.12, z1 + 0.17],
-    [mid, 8.12, z - 0.17],
-  ];
-  const right = [
-    [mid, 8.12, z - 0.17],
-    [mid, 8.12, z1 + 0.17],
-    [x1 + 0.27, 5.5, z1 + 0.17],
-    [x1 + 0.27, 5.5, z - 0.17],
-  ];
-  panel(out, 'roof', left, roofing);
-  panel(out, 'roof', right, roofing);
-  const gable = [
-    [x, 5.72, z1],
-    [x1, 5.72, z1],
-    [mid, 8.1, z1],
-  ];
-  const back = [
-    [x1, 5.72, z],
-    [x, 5.72, z],
-    [mid, 8.1, z],
-  ];
-  for (const p of [gable, back]) out.addTriangle('brick', '', p, normalFor(...p), uv, brick);
-  if (detail === 'skyline') return;
-  const repeats = detail === 'master' ? 8 : 5;
-  for (let i = 0; i < repeats; i++) {
-    const start = z + 2 + (i * (length - 4)) / repeats;
-    box(out, 'window', [x1 + 0.016, 1.24, start], [x1 + 0.06, 4.43, start + 1.62], dark);
-    if (detail === 'master')
-      box(out, 'steel', [x1 + 0.061, 2.9, start], [x1 + 0.09, 3.01, start + 1.62], red);
+  const [tankX, tankZ] = water.center;
+  const segments = detail === 0 ? 12 : detail === 1 ? 18 : 26;
+  const top = 0.07 + water.height;
+  const ring = (y, r) => radialRing(y, r, r, segments, water.center, Math.PI / segments);
+  const bands = detail === 0 ? 7 : detail === 1 ? 12 : 34;
+  for (let i = 0; i < bands; i++) {
+    const y = mix(-3, top, i / bands),
+      high = mix(-3, top, (i + 1) / bands);
+    const lowRing = ring(y, water.radius + 0.023),
+      topRing = ring(high, water.radius - 0.018);
+    for (let j = 0; j < segments; j++) {
+      const k = (j + 1) % segments;
+      const a = lowRing[j],
+        b = lowRing[k],
+        c = topRing[k],
+        d = topRing[j];
+      face(out, 'wall', [a, b, c, d], scale(concrete, i % 4 === 1 ? 0.965 : 1));
+    }
   }
-  box(out, 'window', [mid - 1.6, 0, z1], [mid + 1.6, 4.17, z1 + 0.047], dark);
+  const outside = ring(top, water.radius - 0.018),
+    inside = ring(top, water.radius - 0.31),
+    innerLow = ring(top - 1.1, water.radius - 0.31);
+  for (let i = 0; i < segments; i++) {
+    const j = (i + 1) % segments;
+    face(out, 'wall', [outside[i], outside[j], inside[j], inside[i]], concrete, [0, 1, 0]);
+    face(out, 'wall', [inside[i], inside[j], innerLow[j], innerLow[i]], darker);
+  }
+  shellRoof(
+    out,
+    innerLow.map(([x, , z]) => [x, z]),
+    top - 1.1,
+    darker,
+  );
+  if (detail > 1) {
+    for (const offset of [-0.34, 0.34])
+      beam(
+        out,
+        'metal',
+        [tankX + offset, 1.15, tankZ - water.radius - 0.1],
+        [tankX + offset, top + 0.08, tankZ - water.radius - 0.1],
+        0.045,
+        0.045,
+        red,
+      );
+    for (let y = 3; y < top; y += 0.72)
+      beam(
+        out,
+        'metal',
+        [tankX - 0.34, y, tankZ - water.radius - 0.1],
+        [tankX + 0.34, y, tankZ - water.radius - 0.1],
+        0.038,
+        0.04,
+        red,
+      );
+  }
 }
 
-function campus(out, detail) {
-  box(out, 'base', [-39, 0, -26], [38, 0.27, 72], [0.49, 0.46, 0.42]);
-  block(out, [9.8, 35.3, -15.3, 16.7, 47.2], detail);
-  block(out, [-26, -11.8, -13.3, 13.9, 43.5], detail, true);
-  walkways(out, detail);
-  tank(out, detail);
-  shed(out, -29, 19.2, 12.4, 48, detail);
-  shed(out, -14, 25, 13.5, 43, detail);
-  shed(out, 3.5, 20.5, 13.5, 47, detail);
-  shed(out, 19.2, 23.4, 12.9, 42, detail);
+function bridges(out, detail) {
+  for (const { height, endpoints } of plan.bridges) {
+    for (const [i, [start, finish]] of endpoints.entries()) {
+      const width = i === 0 ? 2.68 : 2.9;
+      const a = yAt(at(start, finish, -0.072), height),
+        b = yAt(at(start, finish, 1.05), height + 0.1);
+      beam(out, 'wall', a, b, width, 0.74, concrete);
+      if (detail === 0) continue;
+      const [dx, dz] = [a[0] - b[0], a[2] - b[2]];
+      const d = Math.hypot(dx, dz);
+      for (const edge of [-1, 1]) {
+        const offset = edge * (width / 2 - 0.12);
+        const shift = ([x, y, z], up) => [x - (dz / d) * offset, y + up, z + (dx / d) * offset];
+        beam(out, 'wall', shift(a, 0.91), shift(b, 0.91), 0.26, 1.08, concrete);
+        if (detail > 1) beam(out, 'metal', shift(a, 1.46), shift(b, 1.46), 0.045, 0.045, red);
+      }
+    }
+  }
+  if (detail === 0) return;
+  const outboard = loop(plan.towers.utility.outline)
+    .filter((p) => p[1] < -15)
+    .sort((a, b) => a[0] - b[0]);
+  const faceStart = outboard[0],
+    faceEnd = outboard.at(-1);
+  for (let i = 0; i < 10; i++) {
+    const a = yAt(at(faceStart, faceEnd, 0.2), 2.8 + i * 4.25),
+      b = yAt(at(faceStart, faceEnd, 0.83), 2.8 + i * 4.25);
+    beam(out, 'wall', [a[0], a[1], a[2] - 0.93], [b[0], b[1], b[2] - 0.93], 2.1, 0.53, concrete);
+    beam(
+      out,
+      'wall',
+      [a[0], a[1] + 0.7, a[2] - 1.72],
+      [b[0], b[1] + 0.7, b[2] - 1.72],
+      0.21,
+      0.9,
+      concrete,
+    );
+  }
 }
 
-export const buildModel = (out) => campus(out, 'master');
-export const buildDistrict = (out) => campus(out, 'district');
-export const buildSkyline = (out) => campus(out, 'skyline');
+function factory(out, detail) {
+  for (const { id, outline, height } of plan.footprints.slice(2)) {
+    if (id === 35184891876261) continue;
+    const body = loop(id === 35184891872885 ? clipFactorySpur(outline) : outline);
+    const upper = id === 35184891872883 || id === 35184891872884 ? height : 5.9;
+    for (const [a, b] of edge(body)) {
+      const ya = roofFooting(a[1]),
+        yb = roofFooting(b[1]);
+      const view = frame(a, b);
+      face(
+        out,
+        'brick',
+        [yAt(a, ya - 3), yAt(b, yb - 3), yAt(b, yb + upper), yAt(a, ya + upper)],
+        brick,
+        view.normal,
+      );
+      if (detail === 0 || view.width < 9) continue;
+      const panes = Math.max(2, Math.min(detail === 1 ? 9 : 17, Math.floor(view.width / 4.8)));
+      for (let n = 0; n < panes; n++) {
+        const u = ((n + 0.65) * view.width) / panes,
+          v = Math.min(view.width - 0.25, u + Math.min(2.18, (view.width / panes) * 0.63));
+        const floor = mix(ya, yb, u / view.width),
+          sill = upper > 7 ? 2.72 : 2.19;
+        face(
+          out,
+          'window',
+          [
+            view.map(u, floor + sill, 0.024),
+            view.map(v, floor + sill, 0.024),
+            view.map(v, floor + sill + 1.43, 0.024),
+            view.map(u, floor + sill + 1.43, 0.024),
+          ],
+          glass,
+          view.normal,
+        );
+      }
+    }
+    for (const tri of triangulate(body))
+      face(
+        out,
+        'roof',
+        tri.map((p) => yAt(p, roofFooting(p[1]) + upper)),
+        scale(clay, 0.9),
+        [0, 1, 0],
+      );
+  }
+  for (const [
+    i,
+    {
+      rect: [[a, z0], [b, z1]],
+      eave,
+      ridge,
+    },
+  ] of plan.factorySheds.entries()) {
+    const start = Math.min(a, b),
+      end = Math.max(a, b),
+      mid = mix(z0, z1, 0.43);
+    const p = (x, z, h) => [x, roofFooting(z) + h, z];
+    const shade = i === 5 ? 0.72 : i % 3 === 0 ? 0.94 : 1;
+    face(
+      out,
+      'roof',
+      [p(start, z0, eave), p(end, z0, eave), p(end, mid, ridge), p(start, mid, ridge)],
+      scale(clay, shade),
+    );
+    face(
+      out,
+      'roof',
+      [p(start, mid, ridge), p(end, mid, ridge), p(end, z1, eave), p(start, z1, eave)],
+      scale(clay, shade * 0.92),
+    );
+    face(
+      out,
+      'brick',
+      [p(start, z0, eave), p(start, z1, eave), p(start, mid, ridge)],
+      brick,
+      [-1, 0, 0],
+    );
+    face(out, 'brick', [p(end, z1, eave), p(end, z0, eave), p(end, mid, ridge)], brick, [1, 0, 0]);
+  }
+  for (const { outline, roofAboveLane } of plan.coveredLane) {
+    const ring = loop(outline);
+    const canopyTop = ([x, z]) => [x, roofFooting(z) + roofAboveLane, z];
+    const below = ([x, y, z]) => [x, y - 0.36, z];
+    for (const triangle of triangulate(ring)) {
+      const points = triangle.map(canopyTop);
+      face(out, 'wall', points, concrete, [0, 1, 0]);
+      face(out, 'wall', points.map(below), darker, [0, -1, 0]);
+    }
+    for (const [a, b] of edge(ring)) {
+      const p = canopyTop(a),
+        q = canopyTop(b);
+      face(out, 'wall', [p, q, below(q), below(p)], concrete, frame(a, b).normal);
+    }
+  }
+}
+
+function clipFactorySpur(outline) {
+  const west = 47.12;
+  return edge(outline).flatMap(([a, b]) => {
+    const result = a[0] <= west ? [a] : [];
+    if (a[0] <= west !== b[0] <= west)
+      result.push([west, mix(a[1], b[1], (west - a[0]) / (b[0] - a[0]))]);
+    return result;
+  });
+}
+
+function court(out) {
+  const stations = plan.streetApproach;
+  for (let i = 1; i < stations.length; i++) {
+    const [a, b] = stations.slice(i - 1, i + 1);
+    const atWidth = ([x, z], side) => [x + side * 3.55, roofFooting(z) + 0.1, z];
+    face(
+      out,
+      'base',
+      [atWidth(a, 1), atWidth(a, -1), atWidth(b, -1), atWidth(b, 1)],
+      basalt,
+      [0, 1, 0],
+    );
+  }
+  const deckFloor = ([x, z]) => 0.28 - Math.max(0, x + 14) * 0.0056 + Math.max(0, z) * 0.014;
+  const deck = loop(plan.deck);
+  for (const triangle of triangulate(deck))
+    face(
+      out,
+      'wood',
+      triangle.map((p) => yAt(p, deckFloor(p))),
+      wood,
+      [0, 1, 0],
+    );
+  for (const [a, b] of edge(deck)) {
+    const p = deckFloor(a),
+      q = deckFloor(b);
+    face(
+      out,
+      'wood',
+      [yAt(a, p), yAt(b, q), yAt(b, q - 0.34), yAt(a, p - 0.34)],
+      wood,
+      frame(a, b).normal,
+    );
+  }
+}
+
+function build(out, detail) {
+  towers(out, detail);
+  bridges(out, detail);
+  factory(out, detail);
+  court(out);
+}
+export const buildSkyline = (out) => build(out, 0);
+export const buildDistrict = (out) => build(out, 1);
+export const buildModel = (out) => build(out, 2);

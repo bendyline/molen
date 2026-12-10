@@ -6,30 +6,30 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 106.82,
-    "latitude": -6.20361
+    "longitude": 106.82005913817743,
+    "latitude": -6.2037572446808555
   },
-  "visualBrief": "A tall pale office slab with punched windows and bow-front blue glazing, topped by a tapering glazed shoulder and silver fountain-pen spire.",
+  "visualBrief": "A pale office shaft with a westward curve in the blue glazing, a glazed shoulder, a silver fountain-pen spire and an attached parking wing.",
   "size": [
-    74,
-    261.8999938964844,
-    60.20000076293945
+    89.49999809265137,
+    265.6499938964844,
+    122.9000015258789
   ],
   "actualBounds": {
     "min": [
-      -37,
-      0,
-      -27.5
+      -26.399999618530273,
+      -3.75,
+      -32
     ],
     "max": [
-      37,
+      63.099998474121094,
       261.8999938964844,
-      32.70000076293945
+      90.9000015258789
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the modeled public approach",
+    "front": "+Z toward the east face, with the public drop-off on the model’s southern side",
     "origin": "Ground level below the center of the main tower"
   },
   "sourceFacts": {
@@ -41,7 +41,7 @@
     ],
     "completed": 1996
   },
-  "geometrySource": "Original procedural exterior from architectural height, published typical floor area and exterior photographs.",
+  "geometrySource": "Original procedural exterior from the published architectural height, mapped shaft volumes and podium footprint, and daylight photographs.",
   "materialMethod": "Shared plain concrete, stainless steel, painted metal and granite with metric UVs. Locally tinted blue-gray glazing.",
   "sharedSurfaces": [
     {
@@ -73,17 +73,23 @@
     "https://www.leads-property.com/wisma-46",
     "https://en.wikipedia.org/wiki/Wisma_46",
     "https://www.openstreetmap.org/way/334982528",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://setiapgedung.id/2020/01/wisma-46.html",
+    "https://www.sewakantorcbd.com/id/building/134-wisma-46-tanah-abang-jakarta-pusat",
     "https://commons.wikimedia.org/wiki/File:Wisma_46_(Januari_2025).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      106.82,
-      -6.20361
+      106.82005913817743,
+      -6.2037572446808555
     ],
+    "heading": 1.6186022585791293,
+    "datum": "sea-level",
+    "elevation": 9,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Wisma_46",
-    "note": "Published tower-center approximation. Named OSM way 334982528 appears to describe the broader site. Ground fit and footprint orientation need native review."
+    "source": "https://www.openstreetmap.org/way/334982528",
+    "note": "The named footprint and mapped shaft parts define the tower’s position and orientation. The Earth placement and its signed native placement review govern runtime status."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -234,11 +240,11 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The architectural tip is 261.9 m. Podium and shaft section, window spacing, crown breadth and spire offsets are reconstructed from photographs and published typical office floor area.",
-    "The model represents the tower and its immediate podium. Logos, interiors, adjacent offices and garden details are outside scope.",
-    "The registered feature identity, draft tower coordinate and photographed approach inform the placement proposal. Geographic review remains open."
+    "The architectural tip is 261.9 m. The mapped shaft parts fix the lower and upper plates. Podium heights, window spacing and the finer crown details remain visual approximations.",
+    "The model covers the Wisma 46 tower, podium and attached parking wing. Independent BNI buildings and landscaped grounds use the map.",
+    "Aerial imagery and the documented South Lobby informed the placement and entrance geometry."
   ],
   "qaCameras": [
     {
@@ -302,10 +308,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3644,
-    "vertices": 7240,
+    "triangles": 3588,
+    "vertices": 7136,
     "materials": 5,
-    "bytes": 307568,
-    "sha256": "sha256:f5a6d05cd0b9b6061b9040ee08d40a072274a7c325fd4d433e808ebe1546332a"
+    "bytes": 303188,
+    "sha256": "sha256:5b6d8047ca446dede81dea86796c024fab81791fefd117c1f37e030bf7e41502"
   }
 }

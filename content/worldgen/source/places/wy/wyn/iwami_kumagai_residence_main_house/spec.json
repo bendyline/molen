@@ -1,0 +1,362 @@
+{
+  "id": "iwami_kumagai_residence_main_house",
+  "planId": "iwami_kumagai_residence_main_house",
+  "assetId": "molen.worldgen.structure.iwami_kumagai_residence_main_house",
+  "title": "Kumagai Residence, Ōmori",
+  "category": "historic-residence",
+  "unescoId": "1246",
+  "componentId": "1246-kumagai-residence-main-house",
+  "mapFeatureIds": [
+    "way/612469821"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 132.4474517,
+    "latitude": 35.1208856
+  },
+  "visualBrief": "Connected mapped main residence with its photographed street frontage and rear roof joint. Separate storehouses, neighbouring houses and interiors stay outside the proposed model.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wyn/iwami_kumagai_residence_main_house/models/residence.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1246/",
+    "https://www.kankou-shimane.com/en/destinations/9353",
+    "https://www.tabi-samurai-japan.com/travel-castle/009/005.html",
+    "https://4travel.jp/dm_shisetsu/10005374",
+    "https://build.protomaps.com/20261205.pmtiles",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/28439/12965.png"
+  ],
+  "geographicProposal": {
+    "id": "iwami-kumagai-residence-main-house",
+    "title": "Kumagai Residence, Ōmori",
+    "asset": "molen.worldgen.structure.iwami_kumagai_residence_main_house",
+    "anchor": [
+      132.4474517,
+      35.1208856
+    ],
+    "heading": -2.066107557912267,
+    "datum": "sea-level",
+    "orientation": "fixed",
+    "elevation": 117.68,
+    "bounds": [
+      132.4473022228546,
+      35.120757967942644,
+      132.44777274071504,
+      35.121042458696714
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          10.49007421631528,
+          7.939520298127187
+        ],
+        [
+          -13.659547084415248,
+          7.939520298127195
+        ],
+        [
+          -13.471842929959756,
+          -24.08379630573774
+        ],
+        [
+          -5.284484103113245,
+          -24.34312441558621
+        ],
+        [
+          -5.407973677965915,
+          -17.8920290151609
+        ],
+        [
+          4.9972579172488825,
+          -17.12886343856614
+        ],
+        [
+          5.567779755576719,
+          0.8833259790184487
+        ],
+        [
+          10.282611730809927,
+          1.3896332379082685
+        ]
+      ],
+      "minimumCoverage": 0.88,
+      "basis": "The containing house polygon on the official Kumagai marker and west-front street, Protomaps 15/28439/12965 owner 35184984558653."
+    },
+    "source": "https://www.openstreetmap.org/way/612469821",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:841e6a2c6f757bd885360fd1937193cd5c63dd4c93cbcd08e677cce03d7fa653"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/wy/wyn/iwami_kumagai_residence_main_house/models/residence.mjs",
+    "export": "buildSkyline",
+    "level": "skyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "board": {
+        "slot": "trim",
+        "graph": "wood_weatherboard",
+        "roughness": 0.92
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.84
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.72
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "roughness": 1
+      },
+      "screen": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.91
+      }
+    },
+    "errorMeters": 0.7,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "board": {
+            "slot": "trim",
+            "graph": "wood_weatherboard",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "board": {
+            "slot": "trim",
+            "graph": "wood_weatherboard",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.13
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "board": {
+            "slot": "trim",
+            "graph": "wood_weatherboard",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.84
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.72
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "roughness": 1
+          },
+          "screen": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.91
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "front-eaves-and-lattice",
+      "position": [
+        19,
+        5.3,
+        28
+      ],
+      "lookAt": [
+        -1,
+        1.7,
+        2.4
+      ],
+      "fov": 48
+    },
+    {
+      "name": "front-sill-and-curtain",
+      "position": [
+        7,
+        1.75,
+        15
+      ],
+      "lookAt": [
+        1.8,
+        1.1,
+        7.9
+      ],
+      "fov": 47
+    },
+    {
+      "name": "roof-junctions",
+      "position": [
+        -28,
+        19,
+        -25
+      ],
+      "lookAt": [
+        -2,
+        1.8,
+        -7
+      ],
+      "fov": 46
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.17,
+    "scale": 0.75,
+    "focus": {
+      "center": [
+        -1,
+        2,
+        -5
+      ]
+    }
+  },
+  "scale": 1,
+  "importOptions": {
+    "optimize": false
+  },
+  "limitations": [
+    "The stock footprint is unnamed. The official marker, mapped frontage and daylight photos establish the building association.",
+    "The lower end of the north-facing foundation follows the steeper stock slope. Rear roof joins are proportioned to the map and available exterior views.",
+    "The separate storehouses, other houses, interior and wider mining town retain independent scopes."
+  ],
+  "actualBounds": {
+    "min": [
+      -14.106547355651855,
+      -8.899999618530273,
+      -24.37810707092285
+    ],
+    "max": [
+      10.980073928833008,
+      6.550000190734863,
+      8.61952018737793
+    ]
+  },
+  "size": [
+    25.086621284484863,
+    15.449999809265137,
+    32.99762725830078
+  ],
+  "mesh": {
+    "triangles": 1972,
+    "vertices": 3952,
+    "materials": 6,
+    "bytes": 169744,
+    "sha256": "sha256:2e90651ce8eaabcca57b1c065ab381c560bade576c041ef8e7c78f67a06fa729"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_weatherboard",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

@@ -7,10 +7,10 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 113.93856,
-    "latitude": 22.77509
+    "longitude": 113.9390273,
+    "latitude": 22.7748564
   },
-  "visualBrief": "Rounded dark silver east shell opening into west-facing stepped terraces and a recessed glazed atrium.",
+  "visualBrief": "A sweeping silver and blue-gray shell opens into deep stepped terraces, a dark glazed atrium and a recessed roof skylight.",
   "sourceFacts": {
     "heightMeters": 57,
     "widthMeters": 112,
@@ -19,27 +19,27 @@
   },
   "actualBounds": {
     "min": [
-      -56.38486862182617,
-      0,
-      -99.9073486328125
+      -56.61201858520508,
+      -5.5,
+      -88.93399810791016
     ],
     "max": [
-      56.383358001708984,
+      63.109275817871094,
       57,
-      100
+      104.89851379394531
     ]
   },
   "size": [
-    112.76822662353516,
-    57,
-    199.9073486328125
+    119.72129440307617,
+    62.5,
+    193.83251190185547
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z faces the park terraces and glazed atrium",
+    "origin": "Mapzen terrain datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior constrained by the mapped shell and architect photographs.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -50,11 +50,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -71,18 +66,19 @@
     "https://mapcarta.com/W1455699525",
     "https://whc.unesco.org/en/statesparties/cn/",
     "https://whc.unesco.org/en/list/1112/maps/",
-    "https://whc.unesco.org/en/list/1335/maps/"
+    "https://whc.unesco.org/en/list/1335/maps/",
+    "https://www.openstreetmap.org/relation/19390442"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      113.93856,
-      22.77509
+      113.9390273,
+      22.7748564
     ],
-    "heading": -1.5707963267948966,
+    "heading": -2.145,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1455699525",
-    "note": "Zaha Hadid Architects identifies the rounded eastern city side and the stepped west-facing park terraces. +Z faces west and +X faces south in the draft."
+    "source": "https://www.openstreetmap.org/relation/19390442",
+    "note": "The long shell axis and park-facing aperture use the aligned base relation and five upper building parts. Local +Z faces west-northwest toward the park and local +X faces southwest."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -97,32 +93,32 @@
           "panel": {
             "slot": "wall",
             "graph": "metal_stainless_beadblasted",
-            "roughness": 0.43,
-            "metallic": 0.41
+            "roughness": 0.42,
+            "metallic": 0.49
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.54,
-            "metallic": 0.32
+            "roughness": 0.56,
+            "metallic": 0.3
           },
-          "soffit": {
+          "grade": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83,
+            "roughness": 0.82,
             "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.58,
-            "metallic": 0.22
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.26,
-            "metallic": 0.2
+            "metallic": 0.18
+          },
+          "planter": {
+            "slot": "trim",
+            "localRef": "palette:#5c693d",
+            "roughness": 0.91,
+            "metallic": 0
           }
         }
       },
@@ -133,32 +129,32 @@
           "panel": {
             "slot": "wall",
             "graph": "metal_stainless_beadblasted",
-            "roughness": 0.43,
-            "metallic": 0.41
+            "roughness": 0.42,
+            "metallic": 0.49
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.54,
-            "metallic": 0.32
+            "roughness": 0.56,
+            "metallic": 0.3
           },
-          "soffit": {
+          "grade": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83,
+            "roughness": 0.82,
             "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.58,
-            "metallic": 0.22
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.26,
-            "metallic": 0.2
+            "metallic": 0.18
+          },
+          "planter": {
+            "slot": "trim",
+            "localRef": "palette:#5c693d",
+            "roughness": 0.91,
+            "metallic": 0
           }
         }
       },
@@ -169,32 +165,32 @@
           "panel": {
             "slot": "wall",
             "graph": "metal_stainless_beadblasted",
-            "roughness": 0.43,
-            "metallic": 0.41
+            "roughness": 0.42,
+            "metallic": 0.49
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.54,
-            "metallic": 0.32
+            "roughness": 0.56,
+            "metallic": 0.3
           },
-          "soffit": {
+          "grade": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.83,
+            "roughness": 0.82,
             "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.58,
-            "metallic": 0.22
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "roughness": 0.26,
-            "metallic": 0.2
+            "metallic": 0.18
+          },
+          "planter": {
+            "slot": "trim",
+            "localRef": "palette:#5c693d",
+            "roughness": 0.91,
+            "metallic": 0
           }
         }
       }
@@ -203,8 +199,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The curved courses, glazing, terrace depths and spectral metal tones are architectural approximations. The flattened access ramp is limited to the museum approach.",
-    "Native vector footprint and elevation for Guangming Science Park were unavailable in the local archive."
+    "Exact mapped upper contours, with reconstructed lower tiers inside the base outline. West deck depths, band spacing and ground entrances are approximate.",
+    "The named grounds, independently mapped park annex, station and viaduct retain their base geometry. Only the occupied museum shell is in the proposed cutout."
   ],
   "qaCameras": [
     {
@@ -268,10 +264,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7713,
-    "vertices": 19479,
+    "triangles": 7394,
+    "vertices": 14888,
     "materials": 5,
-    "bytes": 797092,
-    "sha256": "sha256:c571da8f4c48eafd516e2d7644a40e15dd3797a5f550907b79d3568c7011fd1f"
+    "bytes": 627908,
+    "sha256": "sha256:bf03e0569d5946d410e8a2f944acfdb46dc957b67267965991405cc197016fe9"
   }
 }

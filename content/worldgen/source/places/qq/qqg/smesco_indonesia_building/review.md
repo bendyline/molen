@@ -1,14 +1,16 @@
 # SMESCO Indonesia Exhibition Hall exterior review
 
-Reviewed 2026-12-01 against the two official photos, the geolocated 2024 entrance photo and the venue plans. The roadside view shows the continuous blue arched curtain wall, broad pale frame and projecting columned entry. The overhead view shows the domed back, diagonal shell seams and round podium. The straight-on and low entry views confirm the glazing and columns remain legible. The four authored detail levels retain the major outline and colors. The fine levels carry the diagonal lattice and regular glazing frame.
+The native World Explorer review on 10 December 2026 verified the west convention and exhibition hall in four views. The road and forecourt views show the pale rounded crown, diagonal panel seams, dark blue curved glazing, stacked silver louvers and swept cable-supported canopy. The camera at the entrance shows the shallow steps meeting the paving beneath the canopy. The west view shows the raking roof support and the service-wing foundation meeting the descending ground. [2024 entrance photograph](https://commons.wikimedia.org/wiki/File:SMESCO_Gatot_Subroto_(Juni_2024).png), [2010 approach photograph](https://commons.wikimedia.org/wiki/File:Gedung_SMESCO,_UKM_Gallery_-_panoramio.jpg), [SMESCO convention hall plan](https://alexandra.bridestory.com/raw/upload/assets/smesco-event-fact-sheet_0k-X_dAR0-d2.pdf#page=4).
 
-| Authored level | Triangles |
+The crown uses cool pale metal tones with subdued gray-blue seams. The vertical and continuous bands across the blue façade use soft silver so the louvers and column rhythm remain visible at district distance. The almost-black glass in the reference is lifted slightly in the model to keep the entry discernible in shade. The skyline tier keeps the curved crown, façade bands, canopy silhouette and western roof member. The shared painted-metal, concrete-panel and concrete foundation bindings remain visible in the runtime model.
+
+| Runtime level | Triangles |
 |---|---:|
-| Skyline | 404 |
-| District | 1,084 |
-| Street | 9,486 |
-| Closeup | 14,724 |
+| Skyline | 969 |
+| District | 1,633 |
+| Street | 13,867 |
+| Closeup | 25,859 |
 
-Source regeneration reproduced SHA-256 `35591bba911c50ff3fe5733ab64e8bd23c9bcf684dfe5923af1e79be55713322`. The staged CLI import verified SHA-256 `5709e71cab1f4b83820cb80502de4ab2852c26bc68c1284af050aa3cdea7e78e`. The scene validated and completed 30 ticks. The imported master retains the shared painted-metal, concrete-panel and concrete foundation graph bindings. The offline views use embedded vertex tints. Runtime graph appearance, reflection and map lighting remain open for Molen browser review.
+The curved façade faces 25° east of north between the two mapped entrance nodes. The explicit cutout removes the hall slice of mapped way 484855155 and preserves the adjoining promenade and office complex as native massing. The site grade brings five sampled stair toes into 19.09–19.12 m against the 19.12 m model datum. The datum is a Mapzen estimate and the exact crown height, lower foundation depth and paving limits are visual reconstructions. [OpenStreetMap compound outline](https://www.openstreetmap.org/way/484855155), [SMESCO building description](https://smesco.indonesia-product.com/smesco-building/), [Mapzen source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
-The provisional location follows the hall-specific venue index. Roadside photographs place the dome west of the companion tower, with the blue face toward Gatot Subroto. The 2024 entrance photo's camera position is northeast of the proposed building anchor. Native vector and terrain were absent locally. Exact bearing, footprint and grade require a later map pass. The estimated outside dimensions use the published convention hall size as a constraint. The Pancoran venue sits outside Indonesia's inscribed World Heritage properties.
+Source SHA-256 `c9ae18852f49807b2b9c608effe94a45c4a7f05e7c5c34a98bfceffbb312d737` reproduced on regeneration. Runtime SHA-256 `eea76d7c593d2ae6b1ccb883ac8a4dba79e61e607b18daaf26d939f8ad986c9b` and all four tiers verified in the staged import. The scene validated and completed 30 ticks. Capture details, exact terrain archives, controls and image hashes are in the [native placement review](native-placement-review.json).

@@ -6,25 +6,25 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.98361,
-    "latitude": 14.53194
+    "longitude": 120.98373993943702,
+    "latitude": 14.532247268228826
   },
-  "visualBrief": "A white structural eye wraps broad blue faceted glass above a wide entrance canopy, with a low slanted podium and massive silver sports shell behind.",
+  "visualBrief": "Silver barrel vault, paired glazed eyes with pale frames, and slanted podium with three canopied exterior approaches.",
   "size": [
-    136,
-    38.72999846935272,
-    136.10000228881836
+    125,
+    40.386624813079834,
+    181.1999969482422
   ],
   "actualBounds": {
     "min": [
-      -68,
-      -0.6299999952316284,
-      -60.79999923706055
+      -69,
+      -2.0999999046325684,
+      -93.5999984741211
     ],
     "max": [
-      68,
-      38.099998474121094,
-      75.30000305175781
+      56,
+      38.286624908447266,
+      87.5999984741211
     ]
   },
   "nativeAxes": {
@@ -46,7 +46,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_stainless",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -60,70 +60,73 @@
     "https://arquitectonica.com/architecture/project/manila-arena-smx-convention-center/",
     "https://www.sm-arena.com/MOA/big-eye-designed-arena-wows-visitors/",
     "https://www.arquitectonica.com/brochures/134202153-Arquitectonica-General-Brochure.pdf#page=53",
-    "https://commons.wikimedia.org/wiki/File:Mall_of_Asia_Arena_2023_FIBA_World_Cup.jpg",
     "https://en.wikipedia.org/wiki/SM_Mall_of_Asia_Arena",
-    "https://whc.unesco.org/en/list/677/maps/"
+    "https://whc.unesco.org/en/list/677/maps/",
+    "https://www.smprime.com/latest_news/more-than-meets-the-eye/",
+    "https://www.sm-arena.com/MOA/a-z-guide/",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://arquitectonica.com/architecture/wp-content/uploads/sites/2/2016/10/Manila_Arena_and_Convention_Center_2-1920x1080.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.98361,
-      14.53194
+      120.98373993943702,
+      14.532247268228826
     ],
-    "heading": -0.40618,
+    "heading": -3.102846344195519,
     "groundModelY": 0,
     "source": "https://arquitectonica.com/architecture/project/manila-arena-smx-convention-center/",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The published arena center and Coral Way side exterior support an approximate southerly pose. Native footprint correspondence, terrain contact and live appearance remain pending."
+    "orientationPolicy": "retained-plan-and-operator",
+    "note": "The Marina eye points toward the documented LED and north entrance. The Coral eye and southern entry face MAAX across Coral Way. Arena stairs and door clearances follow the tested model and local rendered grade. The independently mapped neighboring buildings and bridgeways remain in context."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-geometry-review.md",
   "limitations": [
-    "The exterior dimensions are photographic approximations checked against the published site area. Interior seating, commercial signs and surrounding mall buildings are outside the scope.",
-    "Glass patterns and metal panel spacing use original deterministic geometry."
+    "The vault, glazed exterior, canopy footprints and public stair positions use retained mapping and exterior photographs. The grade of the stairs and portal floors is a medium-fi reconstruction.",
+    "IKEA, MAAX and their mapped links stay in the surrounding World Explorer scene. Interior seating, event screens and commercial signs are outside the exterior model scope."
   ],
   "qaCameras": [
     {
-      "name": "arena-oblique",
+      "name": "marina-way-stair-toe",
       "position": [
-        108,
-        62,
-        158
+        -20,
+        4.6,
+        108
       ],
       "lookAt": [
         0,
-        17,
-        10
-      ],
-      "fov": 47
-    },
-    {
-      "name": "eye-arrival",
-      "position": [
-        2,
-        10,
-        128
-      ],
-      "lookAt": [
-        0,
-        19,
-        46
+        9,
+        77
       ],
       "fov": 60
     },
     {
-      "name": "vault-and-rear",
+      "name": "coral-way-eye-and-arrival",
       "position": [
-        98,
-        78,
-        -103
+        -29,
+        21,
+        -129
       ],
       "lookAt": [
         0,
-        15,
-        0
+        16,
+        -76
       ],
-      "fov": 51
+      "fov": 53
+    },
+    {
+      "name": "diokno-roof-and-south-entrance",
+      "position": [
+        -129,
+        70,
+        -143
+      ],
+      "lookAt": [
+        -7,
+        15,
+        -14
+      ],
+      "fov": 49
     }
   ],
   "runtimeLodOverlay": {
@@ -145,8 +148,9 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.85
+        "graph": "metal_stainless",
+        "roughness": 0.7,
+        "metallic": 0.18
       },
       "glass": {
         "slot": "window",
@@ -173,8 +177,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.85
+            "graph": "metal_stainless",
+            "roughness": 0.7,
+            "metallic": 0.18
           },
           "glass": {
             "slot": "window",
@@ -202,8 +207,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.85
+            "graph": "metal_stainless",
+            "roughness": 0.7,
+            "metallic": 0.18
           },
           "glass": {
             "slot": "window",
@@ -221,10 +227,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5006,
-    "vertices": 11498,
+    "triangles": 6936,
+    "vertices": 17876,
     "materials": 4,
-    "bytes": 476772,
-    "sha256": "sha256:fc37037aa7012a67190f31ea4a446fc669c49f213d901bc14f3f3ab8b967dbf3"
+    "bytes": 729556,
+    "sha256": "sha256:20e616f65ceed6f992dfa7f794a316c17ff728e3c32bb1ae2659a4db38479dde"
   }
 }

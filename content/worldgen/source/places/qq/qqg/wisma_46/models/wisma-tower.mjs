@@ -16,6 +16,13 @@ export const surfaces = {
 };
 
 export const heightMeters = 261.9;
+export const footingBottom = -2.25;
+export const parkingFootingBottom = -3.75;
+export const wismaSite = {
+  anchor: [106.82005913817743, -6.2037572446808555],
+  heading: 1.6186022585791293,
+  elevation: 9,
+};
 const pale = rgb('d9d9d3');
 const stone = rgb('b8b4aa');
 const steel = rgb('d8e2e7');
@@ -25,11 +32,23 @@ const terrace = rgb('bab7ae');
 const glass = [rgb('527c92'), rgb('507b97'), rgb('466e87'), rgb('5e879b')];
 const shadowGlass = rgb('36546a');
 const pane = rgb('647d83');
-const layout = [-1, -0.84, -0.66, -0.46, -0.23, 0, 0.23, 0.46, 0.66, 0.84, 1];
+// Stations give northing and the west and east edges of each mapped shaft plate.
+const lowerPlate = [
+  [-20.82, 3.68, 22.6], [-17.48, -12.15, 30.08], [-13.72, -21.58, 30.1],
+  [-9.54, -21.53, 30.12], [-4.73, -24.8, 30.15], [0.07, -25.77, 30.17],
+  [4.88, -24.61, 30.2], [9.69, -21.33, 30.22], [13.86, -21.29, 30.25],
+  [17.63, -16.29, 30.27], [20.97, -1.53, 21.76],
+];
+const upperPlate = [
+  [-20.82, 12.25, 18.15], [-17.48, -2.36, 18.15], [-13.72, -11.94, 18.15],
+  [-9.54, -19.56, 18.15], [-4.73, -24.8, 18.15], [0.07, -25.77, 18.15],
+  [4.88, -24.61, 18.15], [9.69, -19.14, 18.15], [13.86, -11.51, 18.15],
+  [17.63, -1.85, 18.15], [20.97, 12.84, 18.15],
+];
 
-function tierAt(y, width, depth, bow, drift = 0) {
-  const front = layout.map((x) => [drift + (x * width) / 2, y, depth / 2 + bow * (1 - x * x)]);
-  const rear = [...front].reverse().map(([x, u, z]) => [x, u, -z]);
+function plateRing(y, plate, widthFactor = 1, depthFactor = 1, drift = 0) {
+  const front = plate.map(([x, , z]) => [x * widthFactor + drift, y, z * depthFactor]);
+  const rear = [...plate].reverse().map(([x, z]) => [x * widthFactor + drift, y, z * depthFactor]);
   return [...front, ...rear];
 }
 
@@ -55,60 +74,65 @@ function panel(out, slot, bottom, top, edge, u0, u1, v0, v1, color, offset = 0) 
 }
 
 function edgeType(i) {
-  const segment = i % layout.length;
-  if (segment === layout.length - 1) return 'side';
-  if (segment === 0 || segment === layout.length - 2) return 'pier';
-  return segment < 3 || segment > layout.length - 5 ? 'masonry' : 'curtain';
+  const segment = i % upperPlate.length;
+  if (segment === upperPlate.length - 1) return 'side';
+  if (segment === 0 || segment === upperPlate.length - 2) return 'pier';
+  return segment < 3 || segment > upperPlate.length - 5 ? 'masonry' : 'curtain';
 }
 
-function podium(out, tier) {
+function podium(out) {
+  const at = (points, y) => points.map(([x, z]) => [x, y, z]);
+  const mainBase = [
+    [-20.5, 29.5], [21, 29.5], [20.5, -2.4], [13, -31.5], [-10.4, -32], [-19.6, -5],
+  ];
   loft(
     out,
     'base',
-    [chamferedRectangle(0, 0, 2.5, 74, 60, 5.5), chamferedRectangle(0, 1.15, 2.5, 74, 60, 5.5)],
+    [at(mainBase, footingBottom), at(mainBase, 1.15)],
     terrace,
   );
-  for (const x of [-22, 20]) {
-    loft(
-      out,
-      'concrete',
-      [chamferedRectangle(x, 1.15, 1, 24, 47, 3), chamferedRectangle(x, 13.04, 1, 24, 47, 3)],
-      pale,
-    );
-    box(out, 'aluminum', [x - 11.7, 12.86, -21.8], [x + 11.7, 13.28, 24], roof);
-    box(out, 'sky', [x - 8.95, 2.4, 23.9], [x + 8.95, 8.75, 24.57], shadowGlass);
-    if (tier !== 'skyline') {
-      for (let i = -3; i <= 3; i++) {
-        const xi = x + i * 2.65;
-        box(out, 'steel', [xi - 0.075, 2.4, 24.54], [xi + 0.075, 8.76, 24.63], seamColor);
-      }
-    }
+  loft(out, 'concrete', [plateRing(footingBottom, lowerPlate), plateRing(13.04, lowerPlate)], pale, {
+    cap: false,
+  });
+  const annex = [
+    [-20.5, 30], [-21.75, 52], [-14, 70.4], [-3, 74.4], [12.3, 77.2], [20.7, 44], [20.7, 30],
+  ];
+  loft(out, 'concrete', [at(annex, footingBottom), at(annex, 12.6)], stone);
+  loft(out, 'concrete', [at(annex, 12.6), at(annex, 13.05)], terrace);
+  const podiumLink = [[17.55, 54], [24.1, 54], [17.55, 75], [12.1, 75]];
+  loft(out, 'concrete', [at(podiumLink, parkingFootingBottom), at(podiumLink, 11.2)], stone);
+  const parking = [[15.65, 80.6], [55.65, 90.9], [63.1, 60.6], [23.3, 50.1]];
+  const parkingWalls = parking.map(([x, z]) => [39.4 + (x - 39.4) * 0.965, 70.55 + (z - 70.55) * 0.965]);
+  loft(
+    out,
+    'concrete',
+    [at(parkingWalls, parkingFootingBottom), at(parkingWalls, 31.55)],
+    [0.23, 0.22, 0.2],
+  );
+  for (let floor = 0; floor < 9; floor++) {
+    const y = floor * 3.5;
+    loft(out, 'concrete', [at(parking, y), at(parking, y + 0.54)], pale, { cap: false });
   }
-  box(out, 'sky', [-13.9, 1.14, -18.3], [13.9, 15.55, 23.87], pane);
-  box(out, 'aluminum', [-11, 5.7, 23.42], [11, 6.04, 30.85], steel);
-  for (const x of [-9.6, 9.6])
-    box(out, 'base', [x - 0.34, 1.15, 29.4], [x + 0.34, 5.7, 30.12], pale);
-  for (let step = 0; step < 3; step++) {
-    box(
-      out,
-      'base',
-      [-10.7 + 0.26 * step, 1.15, 28.5],
-      [10.7 - 0.26 * step, 1.31 + 0.16 * step, 32.7 - step * 0.72],
-      stone,
-    );
-  }
+  loft(out, 'concrete', [at(parking, 31.55), at(parking, 32.15)], terrace);
+  box(out, 'sky', [-21.25, 1.15, 8.2], [-20.48, 5.34, 25.4], pane);
+  box(out, 'aluminum', [-26.4, 5.35, 7.8], [-20.4, 5.69, 25.8], steel);
+  for (const z of [9.2, 24.4])
+    box(out, 'base', [-25.55, footingBottom, z - 0.32], [-24.91, 5.35, z + 0.32], pale);
 }
 
 function shaft(out, tier) {
-  const foot = tierAt(13.0, 48, 33.2, 5.8);
-  const roof = tierAt(188.4, 47, 32, 5.7);
+  shaftBand(out, tier, plateRing(13.0, lowerPlate), plateRing(169.6, lowerPlate), 0.88);
+  shaftBand(out, tier, plateRing(169.6, lowerPlate), plateRing(188.4, upperPlate), 0.12);
+}
+
+function shaftBand(out, tier, foot, roof, share) {
   for (let edge = 0; edge < foot.length; edge++) {
     const type = edgeType(edge);
     const slot = type === 'curtain' ? 'sky' : type === 'pier' ? 'steel' : 'concrete';
     const tint = type === 'curtain' ? glass[edge % glass.length] : type === 'side' ? stone : pale;
     panel(out, slot, foot, roof, edge, 0, 1, 0, 1, tint);
     if (tier === 'skyline') continue;
-    const rows = { district: 22, street: 33 }[tier] ?? 44;
+    const rows = Math.round(({ district: 22, street: 33 }[tier] ?? 44) * share);
     for (let row = 0; row < rows; row++) {
       const bottom = (row + 0.12) / rows;
       const top = (row + 0.82) / rows;
@@ -162,7 +186,9 @@ function crown(out, tier) {
     tier === 'skyline'
       ? stations.filter((_, i) => i % 2 === 0 || i === stations.length - 1)
       : stations;
-  const rings = selected.map((band) => tierAt(...band));
+  const rings = selected.map(([y, width, depth, bow, drift]) =>
+    plateRing(y, upperPlate, width / 47, (depth + 2 * bow) / 43.4, drift),
+  );
   for (let row = 0; row < rings.length - 1; row++) {
     const [bottom, top] = [rings[row], rings[row + 1]];
     for (let edge = 0; edge < bottom.length; edge++) {
@@ -206,7 +232,7 @@ function crown(out, tier) {
 }
 
 export function buildWisma46(out, tier = 'master') {
-  podium(out, tier);
+  podium(out);
   shaft(out, tier);
   crown(out, tier);
 }

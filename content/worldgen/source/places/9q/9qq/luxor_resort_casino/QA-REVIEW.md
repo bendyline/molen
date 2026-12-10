@@ -1,5 +1,24 @@
 # luxor_resort_casino — Luxor Resort & Casino: complete
 
+## December 10 foundation follow-up
+
+The shared terrain reference resolves to 655.678 m from the retained Las Vegas Mapzen DEM, source tile 14/2950/6428 at 7.72 m grid spacing. The earlier placed east-plaza frame showed a gap below the Sphinx. A review of the imported geometry against source terrain also found gaps along the northeast pyramid corner, canopy posts, obelisk and hotel podium. The revised model extends only the matching granite and concrete foundations, the lowest Sphinx contours and toe supports. The placement, reference origin, building roofs and transverse passage stay at their original positions.
+
+| Contact checked | Largest gap before | Shallowest footing depth after |
+| --- | ---: | ---: |
+| Pyramid perimeter | 1.37 m | 0.17 m |
+| Sphinx body | 1.73 m | 0.35 m |
+| Sphinx paws | 1.97 m | 0.44 m |
+| Canopy posts | 0.92 m | 0.20 m |
+| Obelisk | 1.93 m | 0.15 m |
+| Hotel podium perimeter | 2.42 m | 0.19 m |
+
+The corrected support depths describe the retained viewer terrain at the site. Four settled World Explorer views confirm the current cutout, the footings and the clear east approach. The shadowed glass reads charcoal, the stepped hotel keeps pale horizontal bands, and the Sphinx retains its warm stone color and blue-and-gold accents. The tram, plaza paths and adjacent buildings remain in the base map. [Placement review](placement-report.json)
+
+Current source hash `sha256:2f5c6288de0ea08c221c5c7d28238f48c5e9f747ebca54b11cff0f9f0e30033d`. Current runtime master hash `sha256:da4679182ebca16c97f4a4b9f5fcd7372540d065e5663542f92beffc944506b6`. The before-and-after source-terrain probe reports are `.artifacts/structure-final-reviews/luxor-grade-before.json` and `.artifacts/structure-final-reviews/luxor-grade-after.json`.
+
+## October review
+
 Reviewed2026-10-10.
 
 ## Actual visual inspection

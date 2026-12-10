@@ -7,32 +7,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 72.80595,
-    "latitude": 19.22819
+    "longitude": 72.80595107300921,
+    "latitude": 19.228192712220494
   },
-  "visualBrief": "Gorai's broad golden bell rises from a dark octagonal plinth above eight entrances, through layered collars to a small umbrella and finial. Two lower stupas stand to either side of the main precinct.",
+  "visualBrief": "Gorai's stepped golden terraces meet the smooth bell and tapering crown above a gold and red octagonal canopy. A broad western stair reaches the entrance level, with the two smaller pagodas on independently grounded mounts.",
   "size": [
-    98.93865203857422,
-    96.12000274658203,
-    155.58624267578125
+    136.74678421020508,
+    106.62000274658203,
+    141.20572662353516
   ],
   "actualBounds": {
     "min": [
-      -49.46932601928711,
-      0,
-      -76.79312133789062
+      -72.81339263916016,
+      -10.5,
+      -71.7713394165039
     ],
     "max": [
-      49.46932601928711,
+      63.93339157104492,
       96.12000274658203,
-      78.79312133789062
+      69.43438720703125
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X east along the approach",
-    "front": "+Z south toward the visitor gallery",
-    "origin": "Ground under the midpoint of the octagonal shrine"
+    "longitudinal": "+X east-northeast",
+    "front": "+Z south-southeast",
+    "origin": "Entrance-level datum below the main pagoda's mapped center"
   },
   "sourceFacts": {
     "mainInteriorSpanMeters": 85.15,
@@ -49,7 +49,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_basalt",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -61,39 +61,40 @@
     "https://www.globalpagoda.org/construction-and-development",
     "https://www.globalpagoda.org/sites/default/files/3.%20Main%20GVP%20VRI%20CSR%20Doctrine.pdf#page=30",
     "https://commons.wikimedia.org/wiki/File:Global_Vipassana_Pagoda_(64784).jpg",
-    "https://mapcarta.com/W44444571",
+    "https://www.openstreetmap.org/way/44444571",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://mthetraveljunkie.wordpress.com/2014/11/01/global-vipassana-pagoda/",
     "https://whc.unesco.org/en/statesparties/in/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      72.80595,
-      19.22819
+      72.80595107300921,
+      19.228192712220494
     ],
-    "heading": 0,
+    "heading": 0.39269908169872414,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W44444571",
+    "source": "https://www.openstreetmap.org/way/44444571",
     "featureId": "way/44444571",
-    "note": "OSM-derived main shrine point with the visitor gallery on the southern side of the operator plan. The eight-fold roof footprint reduces sensitivity to yaw. Companion offsets and shared grade are approximate pending native Earth review."
+    "note": "The facade axes follow the georeferenced aerial. The paired shrines use their own mapped positions and approximate site levels. The canonical Earth record governs placement status."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Gold finish, portal trim, companion offsets and subsidiary spire proportions are reference-based approximations.",
-    "The portable model represents the central pagoda and two flanking pagodas. The building interior, outer visitor landscape and ancillary campus buildings are outside its scope.",
-    "The viewer terrain tile at 15/23010/14599 is absent from the local cache, and the matched native polygon still needs review."
+    "Portal ornament is simplified and local platform and stair elevations are estimated from Mapzen and photographs.",
+    "The model covers the main shrine and two flanking pagodas. Interior, visitor wings, ceremonial pavilions and the surrounding grounds remain outside its scope."
   ],
   "qaCameras": [
     {
-      "name": "south-entrance",
+      "name": "western-stair-and-canopy",
       "position": [
-        37,
+        -102,
         7,
-        115
+        -102
       ],
       "lookAt": [
         0,
-        26,
+        36,
         0
       ],
       "fov": 50
@@ -135,7 +136,7 @@
     "surfaces": {
       "footing": {
         "slot": "foundation",
-        "graph": "stone_basalt",
+        "graph": "concrete_plain",
         "roughness": 0.91,
         "metallic": 0
       },
@@ -181,7 +182,7 @@
         "surfaces": {
           "footing": {
             "slot": "foundation",
-            "graph": "stone_basalt",
+            "graph": "concrete_plain",
             "roughness": 0.91,
             "metallic": 0
           },
@@ -227,10 +228,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9964,
-    "vertices": 18320,
+    "triangles": 10928,
+    "vertices": 21304,
     "materials": 6,
-    "bytes": 782488,
-    "sha256": "sha256:74f524c2a8a794c91d8e8e1a104760e4ac7009c4953681c3e1c3041fd994aff5"
+    "bytes": 901488,
+    "sha256": "sha256:66fdea9fd707669a5c18c1f1da68f9c57dce88fcb9d2caeed6c5ed690a40f647"
   }
 }

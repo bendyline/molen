@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(Math.abs(min[1] + 3.2) < 1e-5, `${id}: embedded foundation`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -93,6 +93,8 @@ if (prior && oldMaster)
 const references = JSON.parse(
   await readFile(resolve(dir, 'reference-rights/sources.json'), 'utf8'),
 );
+const nativeReview = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
+const reviewed = nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sha256;
 
 await outputJson('spec.json', {
   id,
@@ -110,9 +112,9 @@ await outputJson('spec.json', {
   sourceFacts: facts,
   sharedSurfaces,
   referencePages: references.references.map(({ url }) => url),
-  geographicProposal: geographic,
+  geographicProposal: reviewed ? { ...geographic, status: 'preview' } : geographic,
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -202,6 +204,7 @@ await outputJson('source.json', {
         'README.md',
         'reference-rights/sources.json',
         ...documents,
+        ...(nativeReview ? ['native-placement-review.json'] : []),
         ...(prior?.files.documents ?? []),
       ]),
     ],

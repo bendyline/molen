@@ -1,8 +1,10 @@
 /** Pleated riverfront glass, folded gold upper roof, terraces and public pavilion. */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   abox,
   extrude,
+  fbox,
   rgb,
   tri,
   wallFace,
@@ -17,7 +19,7 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.23, metallic: 0.17 },
   rail: {
     slot: 'window',
-    localRef: 'palette:#ffffff',
+    localRef: 'palette:#fefefe',
     roughness: 0.26,
     metallic: 0.1,
     alphaMode: 'BLEND',
@@ -37,48 +39,42 @@ const metal = rgb('a99266');
 const fin = rgb('9aa5a4');
 const guard = rgb('8aa6ac');
 const green = rgb('788965');
+const doorGlass = rgb('3e595f');
 
+// Trace of the mapped mall, with the recessed boundary kept beside the residential tower.
 const building = [
-  [-97, 37],
-  [-81, 73],
-  [-48, 73],
-  [17, 72],
-  [62, 65],
-  [90, 49],
-  [82, -107],
-  [52, -132],
-  [-46, -123],
-  [-91, -103],
-];
+  [-124.53, -75.87], [-98.2, -83.23], [56.54, -130.31], [65.07, -132.02],
+  [98.2, -51.11], [96.33, -42.75], [17.92, -7.46], [31.63, 54.87], [45, 59.58],
+  [57.98, 69.69], [67.04, 83.85], [70.93, 101.71], [52.22, 107.24],
+  [43.4, 107.54], [34.01, 106.47], [22.97, 100.1], [15.12, 97.84],
+  [-7.06, 100.82], [-28.16, 109.2], [-37.38, 107.5], [-44.04, 103.81],
+  [-48.01, 107.57], [-45.9, 115.13], [-64.1, 118.79], [-75.08, 114.19],
+  [-80.27, 107.54], [-83.29, 96.91], [-72.49, 91.78], [-77.29, 69.37],
+  [-83.44, 59.37], [-92.04, 51.92],
+].reverse();
+const upperBuilding = building.map(([x, z]) => [x, z > 61 ? 61 + (z - 61) * 0.34 : z]);
 const pleats = [
-  { x: -99, z: 41, y: 20.5 },
-  { x: -87, z: 72, y: 23.4 },
-  { x: -67, z: 96, y: 25.2 },
-  { x: -43, z: 103, y: 24.5 },
-  { x: -21, z: 99, y: 23.5 },
-  { x: 2, z: 109, y: 25.2 },
-  { x: 24, z: 104, y: 23.9 },
-  { x: 45, z: 111, y: 24.7 },
-  { x: 65, z: 92, y: 24.1 },
-  { x: 82, z: 74, y: 22.4 },
-  { x: 91, z: 50, y: 20.5 },
+  { x: -83.44, z: 59.37, y: 21.0 },
+  { x: -77.29, z: 69.37, y: 23.4 },
+  { x: -72.49, z: 91.78, y: 25.2 },
+  { x: -83.29, z: 96.91, y: 25.2 },
+  { x: -75.08, z: 114.19, y: 24.6 },
+  { x: -64.10, z: 118.79, y: 24.6 },
+  { x: -45.90, z: 115.13, y: 24.5 },
+  { x: -44.04, z: 103.81, y: 24.5 },
+  { x: -28.16, z: 109.20, y: 25.2 },
+  { x: -7.06, z: 100.82, y: 24.7 },
+  { x: 15.12, z: 97.84, y: 25.2 },
+  { x: 34.01, z: 106.47, y: 24.4 },
+  { x: 43.4, z: 107.54, y: 24.7 },
+  { x: 70.93, z: 101.71, y: 24.0 },
+  { x: 67.04, z: 83.85, y: 23.7 },
+  { x: 57.98, z: 69.7, y: 22.4 },
+  { x: 45, z: 59.58, y: 20.5 },
 ];
-const crowns = [
-  { x: -91, front: 46, peak: 39.2, crest: 17 },
-  { x: -73, front: 59, peak: 45.1, crest: 11 },
-  { x: -53, front: 57, peak: 41.6, crest: 17 },
-  { x: -34, front: 66, peak: 51.5, crest: 21 },
-  { x: -16, front: 59, peak: 45.5, crest: 21 },
-  { x: 2, front: 68, peak: 58.5, crest: 21 },
-  { x: 21, front: 58, peak: 46.6, crest: 17 },
-  { x: 41, front: 62, peak: 51.9, crest: 8 },
-  { x: 57, front: 53, peak: 42.8, crest: 5 },
-  { x: 73, front: 53, peak: 47.6, crest: 1 },
-  { x: 87, front: 39, peak: 38.7, crest: 1 },
-];
-
+const entrances = new Set([1, 4, 7, 8, 10, 13]);
 const detail = {
-  skyline: { subdivisions: 2, stories: 2, stairs: 3, rear: 3 },
+  skyline: { subdivisions: 1, stories: 2, stairs: 3, rear: 2 },
   district: { subdivisions: 5, stories: 3, stairs: 6, rear: 6 },
   street: { subdivisions: 15, stories: 3, stairs: 11, rear: 12 },
   closeup: { subdivisions: 27, stories: 3, stairs: 15, rear: 19 },
@@ -88,6 +84,17 @@ const mix = (a, b, f) => a + (b - a) * f;
 function quad(out, slot, a, b, c, d, color) {
   tri(out, slot, a, b, c, color);
   tri(out, slot, a, c, d, color);
+}
+
+function cap(out, slot, ring, height, color) {
+  const triangles = triangulate(ring.flat());
+  for (let i = 0; i < triangles.length; i += 3) {
+    const [a, b, c] = triangles.slice(i, i + 3).map((index) => ring[index]);
+    const area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const ordered = area > 0 ? [a, c, b] : [a, b, c];
+    const [p, q, r] = ordered.map(([x, z]) => [x, height, z]);
+    tri(out, slot, p, q, r, color);
+  }
 }
 
 function lowerGlass(out, options, fine) {
@@ -137,24 +144,41 @@ function lowerGlass(out, options, fine) {
         beam(out, 'trim', low, high, 0.08, 0.09, fin);
       }
     }
-    if (i % 2 === 0 || i === 9) {
-      const t = (a.z + b.z) * 0.5 + 1.2;
-      const x = (a.x + b.x) / 2;
-      const front = 4.3;
-      abox(out, 'bronze', [x - front, 1.2, t - 1.6], [x - front + 0.56, 7.35, t], metal);
-      abox(out, 'bronze', [x + front - 0.56, 1.2, t - 1.6], [x + front, 7.35, t], metal);
-      abox(out, 'bronze', [x - front, 7.35, t - 1.6], [x + front, 7.72, t], metal);
+    if (entrances.has(i)) {
+      const F = wallFace([a.x, a.z], [b.x, b.z]);
+      const left = F.length / 2 - 4.3;
+      const right = F.length / 2 + 4.3;
+      const jamb = 0.56;
+      const lintel = 7.35;
+      fbox(out, 'bronze', F, left, left + jamb, 1.2, lintel, 0.15, 1.42, metal);
+      fbox(out, 'bronze', F, right - jamb, right, 1.2, lintel, 0.15, 1.42, metal);
+      fbox(out, 'bronze', F, left, right, lintel, 7.72, 0.15, 1.42, metal, {
+        bottom: true,
+      });
+      quad(
+        out,
+        'glass',
+        F.P(left + jamb, 1.2, 0.74),
+        F.P(right - jamb, 1.2, 0.74),
+        F.P(right - jamb, lintel, 0.74),
+        F.P(left + jamb, lintel, 0.74),
+        doorGlass,
+      );
     }
   }
 }
 
 function concreteBlock(out, options, fine) {
-  extrude(out, 'ground', building, 0, 1.2, stone, { top: false });
-  extrude(out, 'concrete', building, 1.2, 33.8, cream[0], { top: false });
+  extrude(out, 'ground', building, -2.35, 1.2, stone, { top: false });
+  extrude(out, 'concrete', upperBuilding, 1.19, 33.8, cream[0], { top: false });
+  cap(out, 'roof', upperBuilding, 33.8, roof[0]);
   // The upper concourse steps back behind the lower glazed river arcade.
-  for (let i = 0; i < 5; i++) {
-    const F = wallFace(building[i], building[i + 1]);
-    const count = options.rear;
+  for (let i = 0; i < upperBuilding.length; i++) {
+    const a = upperBuilding[i];
+    const b = upperBuilding[(i + 1) % upperBuilding.length];
+    const F = wallFace(a, b);
+    if (F.length < 7 || F.normal[1] < 0.4 || Math.min(a[1], b[1]) < 42) continue;
+    const count = Math.max(1, Math.round((F.length * options.rear) / 95));
     for (let j = 0; j < count; j++) {
       const x0 = (F.length * j) / count + 0.16;
       const x1 = (F.length * (j + 1)) / count - 0.16;
@@ -168,11 +192,22 @@ function concreteBlock(out, options, fine) {
         tint(blue, j + i),
       );
     }
-    beam(out, 'bronze', F.P(0, 32.0, 0.12), F.P(F.length, 32.0, 0.12), 0.24, 0.32, metal);
+    quad(
+      out,
+      'bronze',
+      F.P(0, 31.84, 0.12),
+      F.P(F.length, 31.84, 0.12),
+      F.P(F.length, 32.16, 0.12),
+      F.P(0, 32.16, 0.12),
+      metal,
+    );
   }
   // Rear service and transit side retain long, shaded horizontal openings.
-  for (let i = 5; i < building.length; i++) {
-    const F = wallFace(building[i], building[(i + 1) % building.length]);
+  for (let i = 0; i < upperBuilding.length; i++) {
+    const a = upperBuilding[i];
+    const b = upperBuilding[(i + 1) % upperBuilding.length];
+    const F = wallFace(a, b);
+    if (F.length < 19 || Math.max(a[1], b[1]) > -49) continue;
     const columns = Math.max(2, Math.round((F.length / 135) * options.rear));
     for (const y of [4.75, 12.4, 20.15, 27.1]) {
       for (let j = 0; j < columns; j++) {
@@ -188,51 +223,77 @@ function concreteBlock(out, options, fine) {
           tint(blue, j + i),
         );
       }
-      if (fine) beam(out, 'trim', F.P(0, y, 0.12), F.P(F.length, y, 0.12), 0.12, 0.18, fin);
+      if (fine)
+        quad(
+          out,
+          'trim',
+          F.P(0, y - 0.09, 0.11),
+          F.P(F.length, y - 0.09, 0.11),
+          F.P(F.length, y + 0.09, 0.11),
+          F.P(0, y + 0.09, 0.11),
+          fin,
+        );
     }
-  }
-  for (let i = 0; i < building.length; i++) {
-    const a = building[i];
-    const b = building[(i + 1) % building.length];
-    tri(out, 'roof', [0, 33.81, -32], [a[0], 33.81, a[1]], [b[0], 33.81, b[1]], roof[0]);
   }
 }
 
 function foldedRoof(out, fine) {
-  const wall = (p, x) => [p.x, 28, p.front - x];
-  const tip = (p) => [p.x, p.peak - 3.3, p.front];
-  const apex = (p) => [p.x, p.peak, p.crest];
-  const rear = (p) => [p.x, 35, -80 + 0.05 * Math.abs(p.x)];
-  const rowTint = (i) => tint(amber, i);
-  for (let i = 0; i < crowns.length - 1; i++) {
-    const a = crowns[i];
-    const b = crowns[i + 1];
-    const p = wall(a, 5.6);
-    const q = wall(b, 5.6);
-    const left = tip(a);
-    const right = tip(b);
-    quad(
-      out,
-      i === 4 || i === 5 ? 'glass' : 'bronze',
-      p,
-      q,
-      right,
-      left,
-      i === 4 || i === 5 ? blue[1] : rowTint(i),
-    );
-    tri(out, 'gold', left, right, apex(b), rowTint(i + 1));
-    tri(out, 'gold', left, apex(b), apex(a), rowTint(i));
-    quad(out, 'roof', apex(a), apex(b), rear(b), rear(a), tint(roof, i));
-    if (fine) {
-      beam(out, 'bronze', left, apex(a), 0.25, 0.17, metal);
-      beam(out, 'bronze', left, right, 0.23, 0.2, metal);
-    }
+  const sections = fine ? 16 : 8;
+  const leafPoint = (across, along, height) => [
+    -37.4 + 0.971 * across + 0.239 * along,
+    height,
+    20.4 - 0.239 * across + 0.971 * along,
+  ];
+  const edge = Array.from({ length: sections + 1 }, (_, index) => {
+    const u = (index * 2) / sections - 1;
+    const span = Math.sqrt(1 - u * u);
+    const peak = 41.8 + 16.7 * Math.pow(1 - Math.abs(u), 0.82);
+    return {
+      front: leafPoint(28 * u, 57.5 * span, peak),
+      frontSill: leafPoint(28 * u, 57.5 * span, 40.7),
+      frontRim: leafPoint(28 * u, 57.5 * span + 0.13, peak - 0.85 - 1.8 * span),
+      upper: leafPoint(28 * u, 12 * span, 41.8 + 11 * span),
+      rear: leafPoint(28 * u, -57.5 * span, 41.8 + 4.6 * span),
+      rearSill: leafPoint(28 * u, -57.5 * span, 33.85),
+    };
+  });
+
+  const westernRoof = [[-85,-82], [-12,-104], [38,-114], [51,-74], [32,-47], [-72,-39]];
+  extrude(out, 'concrete', westernRoof, 33.8, 37.45, cream[0], { top: false });
+  cap(out, 'roof', westernRoof, 37.45, roof[1]);
+  abox(out, 'concrete', [-72, 33.8, -19], [-9, 36.9, 47], cream[1]);
+  abox(out, 'glass', [-66, 36.9, -12], [-10, 40.7, 48], blue[2]);
+  abox(out, 'trim', [-70, 40.7, -17], [-8, 41.3, 51], roof[0]);
+  abox(out, 'glass', [8, 33.8, 6], [23, 38.8, 35], blue[3]);
+  abox(out, 'roof', [6, 38.8, 4], [25, 39.35, 37], roof[2]);
+
+  for (let i = 0; i < edge.length - 1; i++) {
+    const a = edge[i];
+    const b = edge[i + 1];
+    quad(out, 'glass', a.frontSill, b.frontSill, b.frontRim, a.frontRim, blue[2]);
+    quad(out, 'gold', a.frontRim, b.frontRim, b.front, a.front, amber[1]);
+    const roofStrip = (front, back, color) => {
+      if (i !== sections - 1) tri(out, 'gold', a[front], b[front], b[back], color);
+      if (i !== 0) tri(out, 'gold', a[front], b[back], a[back], color);
+    };
+    roofStrip('front', 'upper', tint(amber, i));
+    roofStrip('upper', 'rear', tint(amber, i + 1));
+    quad(out, 'concrete', a.rear, b.rear, b.rearSill, a.rearSill, cream[2]);
+    const lowA = [a.frontSill[0], 33.8, a.frontSill[2]];
+    const lowB = [b.frontSill[0], 33.8, b.frontSill[2]];
+    quad(out, 'concrete', lowA, lowB, b.frontSill, a.frontSill, cream[1]);
+    if (fine) beam(out, 'trim', a.frontSill, a.frontRim, 0.11, 0.12, fin);
   }
 }
 
 function publicDeck(out, options, fine) {
   // The ground-level river park stays clear in front of the structural glass.
-  abox(out, 'ground', [-71, 0, 103], [65, 0.38, 126], stone);
+  const promenade = [
+    [-75, 103], [-52, 110], [-21, 108], [24, 105], [65, 108], [63, 127],
+    [39, 127], [34, 123], [13, 123], [7, 127.5], [-70, 128],
+  ];
+  extrude(out, 'ground', promenade, -0.3, 0.38, stone, { top: false });
+  cap(out, 'ground', promenade, 0.38, stone);
   abox(out, 'ground', [-55, 0.38, 95], [43, 1.2, 115], cream[1]);
   const n = options.stairs;
   for (let i = 0; i < n; i++) {
@@ -245,15 +306,15 @@ function publicDeck(out, options, fine) {
       stone,
     );
   }
-  abox(out, 'ground', [-36, 19.12, 57], [51, 20.9, 91], cream[0]);
-  abox(out, 'lawn', [-33.5, 20.91, 79], [-8, 21.27, 89.7], green);
-  abox(out, 'lawn', [19, 20.91, 80.5], [49.6, 21.27, 90.4], green);
+  abox(out, 'ground', [-66, 19.12, 64], [20, 20.9, 101], cream[0]);
+  abox(out, 'lawn', [-63.5, 20.91, 90], [-38, 21.27, 99.7], green);
+  abox(out, 'lawn', [-11, 20.91, 90.5], [18.6, 21.27, 100.4], green);
   // The unbranded upper pavilion is visible above the lower glazed façade.
-  abox(out, 'glass', [-10.4, 20.91, 62.8], [18.6, 31.51, 79], blue[3]);
-  abox(out, 'bronze', [-11.5, 31.51, 61.9], [19.7, 32.22, 80], amber[1]);
+  abox(out, 'glass', [-40.4, 20.91, 74.8], [-11.4, 31.51, 91], blue[3]);
+  abox(out, 'bronze', [-41.5, 31.51, 73.9], [-10.3, 32.22, 92], amber[1]);
   if (fine) {
-    for (let x = -10.25; x < 18.4; x += 2.4) {
-      beam(out, 'trim', [x, 20.91, 79.08], [x, 31.53, 79.08], 0.072, 0.085, fin);
+    for (let x = -40.25; x < -11.6; x += 2.4) {
+      beam(out, 'trim', [x, 20.91, 91.08], [x, 31.53, 91.08], 0.072, 0.085, fin);
     }
   }
 }

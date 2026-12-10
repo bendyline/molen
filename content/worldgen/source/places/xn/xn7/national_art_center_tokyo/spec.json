@@ -6,25 +6,25 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 139.7265,
+    "longitude": 139.7264405,
     "latitude": 35.66502
   },
-  "visualBrief": "A narrow green-gray glass wall snakes along a taller rectilinear gallery block. The entrance lantern and two inverted concrete lobby cones stay visible through the glazing.",
+  "visualBrief": "A green-gray glass curtain and silver louvers follow the southern waves. A slender glazed entrance cone rises above a wide silver canopy. Two inverted concrete lobby cones remain visible through the glass.",
   "size": [
-    130.60000610351562,
-    31.600000381469727,
-    90.86976623535156
+    156,
+    39.60000038146973,
+    124.16000366210938
   ],
   "actualBounds": {
     "min": [
-      -65.30000305175781,
-      0,
-      -52.720001220703125
+      -86,
+      -8,
+      -80.80000305175781
     ],
     "max": [
-      65.30000305175781,
+      70,
       31.600000381469727,
-      38.14976501464844
+      43.36000061035156
     ]
   },
   "nativeAxes": {
@@ -71,27 +71,29 @@
     "https://www.jisf.or.jp/business/tech/sctt/docs/no17.pdf",
     "https://www.shimz.co.jp/works/jp_edu_200605_tnactokyo.html",
     "https://mapcarta.com/W103425086",
+    "https://www.openstreetmap.org/way/136048451",
+    "https://maps.gsi.go.jp/development/ichiran.html#dem5a",
     "https://www.nact.jp/english/pr/media/PRESSRELEASEPV_En.pdf",
     "https://whc.unesco.org/en/list/1321/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      139.7265,
+      139.7264405,
       35.66502
     ],
-    "heading": 0,
+    "heading": -0.006955258,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W103425086",
-    "featureId": "way/103425086",
-    "note": "The published OSM-derived museum position and the venue’s documented south-facing curtain establish a route draft. The precise azimuth, polygon and terrain contact remain pending."
+    "source": "https://www.openstreetmap.org/way/136048451",
+    "featureId": "way/136048451",
+    "note": "The occupied building outline fixes the south wave, lantern and rear wall. GSI DEM5A sets the east entrance grade and the descending west grounds. The World Explorer exterior placement is reviewed."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "Gallery wing area and lobby wall height follow source facts. The wave curvature, pane sizes, lantern profile, interior cone sizes and stepped service volumes are exterior approximations.",
     "Exhibition interiors, gallery inventory, artwork, logos and neighboring grounds are outside this reconstruction.",
-    "The exact standard-viewer terrain tile for this building is absent from the local cache. The museum position and southern facade direction support a draft only."
+    "Rear open-air courts and the west retaining structure follow the building outline and floor plan at medium-fi detail. The GSI site surface is a localized terrain reconstruction."
   ],
   "qaCameras": [
     {
@@ -169,7 +171,7 @@
       },
       "waveGlass": {
         "slot": "window",
-        "localRef": "palette:#b8d7c8",
+        "localRef": "palette:#688c91",
         "name": "green-gray lobby curtain",
         "roughness": 0.22,
         "metallic": 0.1,
@@ -178,13 +180,13 @@
           1,
           1,
           1,
-          0.38
+          0.81
         ],
         "doubleSided": true
       },
       "coneGlass": {
         "slot": "window",
-        "localRef": "palette:#cae1da",
+        "localRef": "palette:#91aeb7",
         "name": "entrance lantern glazing",
         "roughness": 0.23,
         "metallic": 0.08,
@@ -193,7 +195,22 @@
           1,
           1,
           1,
-          0.26
+          0.58
+        ],
+        "doubleSided": true
+      },
+      "vestibuleGlass": {
+        "slot": "window",
+        "localRef": "palette:#395558",
+        "name": "shaded entrance vestibule glazing",
+        "roughness": 0.28,
+        "metallic": 0.08,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.86
         ],
         "doubleSided": true
       },
@@ -236,7 +253,7 @@
           },
           "waveGlass": {
             "slot": "window",
-            "localRef": "palette:#b8d7c8",
+            "localRef": "palette:#688c91",
             "name": "green-gray lobby curtain",
             "roughness": 0.22,
             "metallic": 0.1,
@@ -245,13 +262,13 @@
               1,
               1,
               1,
-              0.38
+              0.81
             ],
             "doubleSided": true
           },
           "coneGlass": {
             "slot": "window",
-            "localRef": "palette:#cae1da",
+            "localRef": "palette:#91aeb7",
             "name": "entrance lantern glazing",
             "roughness": 0.23,
             "metallic": 0.08,
@@ -260,7 +277,22 @@
               1,
               1,
               1,
-              0.26
+              0.58
+            ],
+            "doubleSided": true
+          },
+          "vestibuleGlass": {
+            "slot": "window",
+            "localRef": "palette:#395558",
+            "name": "shaded entrance vestibule glazing",
+            "roughness": 0.28,
+            "metallic": 0.08,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.86
             ],
             "doubleSided": true
           },
@@ -279,10 +311,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5248,
-    "vertices": 12640,
-    "materials": 7,
-    "bytes": 522000,
-    "sha256": "sha256:1b72483ed9172414ff7879f1c413d943d25a5293895ac0989aba7fd033086ff0"
+    "triangles": 12588,
+    "vertices": 29728,
+    "materials": 8,
+    "bytes": 1225600,
+    "sha256": "sha256:70a102040ec2d011aa61c05faea1ce05cd6113930f629afec5aa2edd315627cb"
   }
 }

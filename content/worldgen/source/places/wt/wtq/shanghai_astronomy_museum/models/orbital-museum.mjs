@@ -4,6 +4,7 @@ import {
   sphere,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/node_modules/earcut/src/earcut.js';
 
 export const surfaces = {
   shell: { graph: 'metal_painted', slot: 'wall', roughness: 0.61, metallic: 0.17 },
@@ -27,6 +28,158 @@ const ring = (count, point) => Array.from({ length: count }, (_, i) => point((-t
 const rxz = (cx, cz, rx, rz, theta) => [cx + rx * Math.cos(theta), cz + rz * Math.sin(theta)];
 const atHeight = (ringPoints, y) => ringPoints.map(([x, , z]) => [x, y, z]);
 const recolor = (c, factor) => c.map((component) => component * factor);
+const dishCenter = [-31, -11];
+const sphereCenter = [48, -11];
+const oculusCenter = [18, 37];
+
+const upperOutline = [
+  [-79, -9],
+  [-70, -34],
+  [-51, -48],
+  [-25, -53],
+  [-4, -46],
+  [13, -31],
+  [27, -9],
+  [36, 18],
+  [32, 40],
+  [19, 54],
+  [3, 63],
+  [-15, 69],
+  [-38, 66],
+  [-59, 49],
+  [-73, 26],
+].reverse();
+const lowerOutline = [
+  [-71, -30],
+  [-58, -49],
+  [-36, -65],
+  [-12, -70],
+  [14, -69],
+  [38, -62],
+  [58, -52],
+  [73, -39],
+  [80, -24],
+  [79, -8],
+  [71, 6],
+  [59, 13],
+  [44, 16],
+  [27, 6],
+  [5, 6],
+  [-20, 14],
+  [-43, 18],
+  [-64, 2],
+].reverse();
+
+function curvedLoop(controls, count) {
+  const length = controls.length;
+  return Array.from({ length: count }, (_, i) => {
+    const time = (i * length) / count;
+    const index = Math.floor(time);
+    const t = time - index;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    const a = controls[(index + length - 1) % length];
+    const b = controls[index];
+    const c = controls[(index + 1) % length];
+    const d = controls[(index + 2) % length];
+    return b.map(
+      (value, axis) =>
+        0.5 *
+        (2 * value +
+          (-a[axis] + c[axis]) * t +
+          (2 * a[axis] - 5 * value + 4 * c[axis] - d[axis]) * t2 +
+          (-a[axis] + 3 * value - 3 * c[axis] + d[axis]) * t3),
+    );
+  });
+}
+
+function roofFace(out, slot, outside, holes, tint, upward) {
+  const rings = [outside, ...holes];
+  const points = rings.flat();
+  const starts = rings
+    .slice(0, -1)
+    .map((_, i) => rings.slice(0, i + 1).reduce((total, row) => total + row.length, 0));
+  const indices = earcut(
+    points.flatMap(([x, , z]) => [x, z]),
+    starts,
+  );
+  for (let i = 0; i < indices.length; i += 3) {
+    const triangle = indices.slice(i, i + 3).map((index) => points[index]);
+    const normal = normalFor(...triangle);
+    if (normal[1] > 0 !== upward) triangle.reverse();
+    out.addTriangle(
+      slot,
+      'palette:#ffffff',
+      triangle,
+      normalFor(...triangle),
+      triangle.map(([x, , z]) => [x, z]),
+      tint,
+    );
+  }
+}
+
+function upperWing(out, count, detailed) {
+  const rim = curvedLoop(upperOutline, count);
+  const high = (x, z) => 19.8 + (x + 20) * 0.018 - z * 0.016;
+  const low = (x, z) => 10.6 + (x + 20) * 0.013 - z * 0.025;
+  const at = (outline, altitude) => outline.map(([x, z]) => [x, altitude(x, z), z]);
+  const crown = at(rim, high);
+  const fascia = at(rim, (x, z) => high(x, z) - 0.48);
+  const undersideOutline = rim.map(([x, z]) => [
+    x + (dishCenter[0] - x) * 0.065,
+    z + (dishCenter[1] - z) * 0.11,
+  ]);
+  const underside = at(undersideOutline, low);
+  const windowOutline = undersideOutline.map(([x, z]) => {
+    const taper = Math.max(0, z - 9) * 0.69;
+    return [x + (dishCenter[0] - x) * 0.1, z + (dishCenter[1] - z) * 0.1 - taper];
+  });
+  const plinth = at(windowOutline, () => 0);
+  const sill = at(windowOutline, () => 1.1);
+  const lintel = at(windowOutline, () => 5.8);
+  const enclosedRoof = at(windowOutline, low);
+  const holes = count >= 40 ? 36 : 16;
+  const dishOpening = ring(holes, (theta) => {
+    const [x, z] = rxz(...dishCenter, 21.4, 21.4, theta);
+    return [x, high(x, z), z];
+  });
+  const oculusOpening = ring(holes, (theta) => {
+    const [x, z] = rxz(...oculusCenter, 4.25, 4.8, theta);
+    return [x, high(x, z), z];
+  });
+  const oculusSpring = ring(holes, (theta) => {
+    const [x, z] = rxz(...oculusCenter, 7.2, 8.3, theta);
+    return [x, low(x, z), z];
+  });
+  const litOpening = ring(holes, (theta) => {
+    const [x, z] = rxz(...dishCenter, 20.7, 20.7, theta);
+    return [x, 19.62, z];
+  });
+
+  connect(out, 'footing', plinth, sill, concrete);
+  connect(out, 'glass', sill, lintel, shade);
+  connect(out, 'shell', lintel, enclosedRoof, silver);
+  for (let i = 0; i < count; i++) {
+    const j = (i + 1) % count;
+    const isEntrance = (rim[i][1] + rim[j][1]) * 0.5 > 19;
+    panel(
+      out,
+      isEntrance ? 'soffit' : 'shell',
+      [underside[i], underside[j], fascia[j], fascia[i]],
+      isEntrance ? ceiling : silver,
+    );
+    if (detailed && i % 2 === 0) {
+      const a = [sill[i][0] * 1.001, sill[i][1], sill[i][2] * 1.001];
+      const b = a.map((value, axis) => value + (sill[j][axis] - sill[i][axis]) * 0.05);
+      panel(out, 'frame', [a, b, [b[0], 5.8, b[2]], [a[0], 5.8, a[2]]], pale);
+    }
+  }
+  connect(out, 'glass', fascia, crown, roofGlass);
+  roofFace(out, 'roof', crown, [dishOpening, oculusOpening], light, true);
+  roofFace(out, 'soffit', underside, [oculusSpring], ceiling, false);
+  connect(out, 'soffit', oculusSpring, oculusOpening, recolor(ceiling, 0.78), true);
+  connect(out, 'frame', litOpening, dishOpening, silver, true);
+}
 
 function panel(out, slot, points, tint, reverse = false) {
   const face = reverse ? [...points].reverse() : points;
@@ -40,14 +193,17 @@ function connect(out, slot, a, b, color, reverse = false) {
   }
 }
 
-function eyeVolume(out, count, [cx, cz, rx, rz], [cutX, cutZ, cutR, cutY], spec, detailed) {
-  const { rise, band, perturb, shellTint } = spec;
+function planetariumWing(out, count, detailed) {
+  const rise = 14.4;
+  const band = 5.1;
+  const shellTint = [0.72, 0.74, 0.74];
+  const outline = curvedLoop(lowerOutline, count);
   const outer = (inset, y) =>
-    ring(count, (theta) => {
-      const stretch = 1 + perturb * Math.sin(theta * 2 - 0.4) + 0.035 * Math.cos(theta * 3);
-      const [x, z] = rxz(cx, cz, (rx - inset) * stretch, (rz - inset) * stretch, theta);
-      return [x, y(theta), z];
-    });
+    outline.map(([x, z], i) => [
+      x * (1 - inset / 75),
+      y((-tau * i) / count),
+      -17 + (z + 17) * (1 - inset / 54),
+    ]);
   const basement = outer(5.2, () => 0);
   const groundBand = outer(5.2, () => 1.05);
   const windowHead = outer(4.6, (a) => band + 0.8 * Math.sin(a));
@@ -84,46 +240,15 @@ function eyeVolume(out, count, [cx, cz, rx, rz], [cutX, cutZ, cutR, cutY], spec,
   connect(out, 'shell', windowHead, upperEdge, shellTint);
   connect(out, 'shell', upperEdge, top, light);
   const cut = ring(count, (theta) => {
-    const [x, z] = rxz(cutX, cutZ, cutR, cutR, theta);
-    return [x, cutY, z];
+    const [x, z] = rxz(...sphereCenter, 14.7, 14.7, theta);
+    return [x, 16.45, z];
   });
-  connect(out, 'roof', top, cut, pale);
-  connect(out, 'shell', cut, atHeight(cut, cutY - 1.6), silver);
-}
-
-function vestibule(out, count, detailed) {
-  const centerX = -20;
-  const centerZ = 47;
-  const topY = (x, z) => 15.6 + (z - centerZ) * 0.063 - x * 0.014;
-  const ringAt = (inner, top) =>
-    ring(count, (theta) => {
-      const scale = 1 + 0.102 * Math.sin(theta - 0.3);
-      const [x, z] = inner
-        ? rxz(centerX - 4.5, centerZ + 10, 9.6, 9.6, theta)
-        : rxz(centerX, centerZ, 30.5 * scale, 32.2 * scale, theta);
-      const y = topY(x, z) - (top ? 0 : 2.45 + (inner ? 0.2 : 0));
-      return [x, y, z];
-    });
-  const crown = ringAt(false, true);
-  const opening = ringAt(true, true);
-  const underside = ringAt(false, false);
-  const throat = ringAt(true, false);
-  connect(out, 'roof', crown, opening, light);
-  connect(out, 'shell', underside, crown, pale);
-  connect(out, 'soffit', throat, underside, ceiling);
-  connect(out, 'soffit', opening, throat, recolor(ceiling, 0.76));
-  if (detailed) {
-    const line = underside.map(([x, y, z]) => [
-      x + (centerX - x) * 0.015,
-      y - 0.11,
-      z + (centerZ - z) * 0.015,
-    ]);
-    connect(out, 'soffit', underside, line, recolor(ceiling, 1.1));
-  }
+  roofFace(out, 'roof', top, [cut], pale, true);
+  connect(out, 'shell', cut, atHeight(cut, 15.1), silver);
 }
 
 function dish(out, rings, count, detailed) {
-  const center = [-28, -9];
+  const center = dishCenter;
   const rim = 19.3;
   const height = (r) => rim - 4.2 * (1 - (r / 20) ** 2);
   const profile = rings.map((radius) =>
@@ -177,28 +302,13 @@ function dish(out, rings, count, detailed) {
 function museum(out, tier) {
   const detailed = tier === 'master';
   const count = detailed ? 72 : tier === 'district' ? 40 : 18;
-  eyeVolume(
-    out,
-    count,
-    [-30, -7, 49, 53],
-    [-28, -9, 19.6, 18.7],
-    { rise: 16.6, band: 6.5, perturb: 0.11, shellTint: pale },
-    detailed,
-  );
-  eyeVolume(
-    out,
-    count,
-    [42, -16, 44, 39],
-    [53, -14, 13.9, 16.7],
-    { rise: 14.4, band: 5.1, perturb: -0.105, shellTint: [0.68, 0.7, 0.71] },
-    detailed,
-  );
-  vestibule(out, count, detailed);
+  upperWing(out, count, detailed);
+  planetariumWing(out, count, detailed);
   dish(out, detailed ? [0.95, 4.7, 8.2, 11.6, 14.8, 17.8, 20] : [1.8, 11.5, 20], count, detailed);
   sphere(
     out,
     'shell',
-    [53, 15.25, -14],
+    [sphereCenter[0], 15.25, sphereCenter[1]],
     [15, 15, 15],
     silver,
     detailed ? 56 : tier === 'district' ? 30 : 14,

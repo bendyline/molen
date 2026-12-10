@@ -7,19 +7,19 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -46.6784,
-    "latitude": -23.5276
+    "longitude": -46.67852573,
+    "latitude": -23.52750147
   },
   "visualBrief": "A low elongated bowl wrapped in stainless steel strips and perforated mesh, with overlapping roof bands around the open green pitch and tiered seating.",
   "size": [
     222.28436279296875,
-    42.099998474121094,
+    44.599998474121094,
     163.70848083496094
   ],
   "actualBounds": {
     "min": [
       -111.14218139648438,
-      0,
+      -2.5,
       -81.85424041748047
     ],
     "max": [
@@ -39,7 +39,9 @@
     "fieldLengthMeters": 105,
     "fieldWidthMeters": 68,
     "homeClub": "Sociedade Esportiva Palmeiras",
-    "facade": "woven and perforated stainless-steel enclosure"
+    "facade": "woven and perforated stainless-steel enclosure",
+    "currentVenueName": "Nubank Parque",
+    "renamedYear": 2026
   },
   "sharedSurfaces": [
     {
@@ -48,7 +50,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_perforated_round_open",
+      "ref": "matgraph:molen.worldgen.material.metal_perforated_round",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -69,6 +71,9 @@
     }
   ],
   "referencePages": [
+    "https://www.palmeiras.com.br/nubank-parque/",
+    "https://edorocha.com.br/edo-rocha-arquiteturas-allianz-parque/",
+    "https://www.jornalcruzeiro.com.br/geral/brasil/2023/07/718005-vendas-de-bebidas-alcoolicas-no-allianz-parque-em-dias-de-eventos-e-proibida.html",
     "https://worldstainless.org/wp-content/uploads/2025/02/Allianz_Parque.pdf#page=1",
     "https://www.palmeiras.com.br/wp-content/uploads/2026/06/Relatorio-Palmeiras-2025-v8.pdf#page=74",
     "https://www.maubertec.com.br/wp-content/uploads/2025/11/Revista-Estrutura-Edicao-5-2018-Concepcao-e-execucao-de-um-projeto-ousado.pdf#page=14",
@@ -78,22 +83,23 @@
     "https://whc.unesco.org/en/statesparties/br/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -46.6784,
-      -23.5276
+      -46.67852573,
+      -23.52750147
     ],
-    "heading": 1.34,
+    "heading": 1.967452,
+    "datum": "sea-level",
+    "elevation": 734.95,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q4788902",
-    "note": "Published stadium point approximates the pitch center. Signed axis follows the north and south goal sectors and the eastern stand on competition venue maps. Pitch bearing, exact roof footprint and exterior ground contact still require native confirmation."
+    "source": "https://www.palmeiras.com.br/nubank-parque/",
+    "note": "The native pitch bounds fix the center and signed axis; the north goal is along local +X. The stadium shell and foundation are fitted against the retained site geometry and ground."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The marked football pitch uses its published 105 by 68 m dimensions. Roof form, overall dimensions, panel density, viewing terraces and concourse are visual approximations from project references.",
-    "The original exterior includes roof ring, open pitch and the seating visible through it. Branding, other event configurations and stadium interiors are outside the scope.",
-    "Standard-viewer terrain tile 15/12135/18588 is absent from the local cache."
+    "The marked football pitch uses its published 105 by 68 m dimensions. Roof profiles, panel density, seating and the concourse are simplified from project references.",
+    "The stadium phase modeled is its permanent exterior with open pitch and visible seating. Branding, temporary event configurations and interior circulation are outside the model."
   ],
   "qaCameras": [
     {
@@ -159,7 +165,7 @@
       },
       "mesh": {
         "slot": "wall",
-        "graph": "metal_perforated_round_open",
+        "graph": "metal_perforated_round",
         "roughness": 0.52,
         "metallic": 0.33
       },
@@ -230,7 +236,7 @@
           },
           "mesh": {
             "slot": "wall",
-            "graph": "metal_perforated_round_open",
+            "graph": "metal_perforated_round",
             "roughness": 0.52,
             "metallic": 0.33
           },
@@ -289,10 +295,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 12248,
-    "vertices": 24496,
+    "triangles": 12920,
+    "vertices": 25840,
     "materials": 10,
-    "bytes": 1034060,
-    "sha256": "sha256:c86a26e464252168171af4c3b1e32ea3f18d44ed2a49b1ec7e6f6da69cc17d2b"
+    "bytes": 1090500,
+    "sha256": "sha256:df51476fa14eca8c9cc525c6e46723975e719e96c509fb6f384ef247fc7ec155"
   }
 }

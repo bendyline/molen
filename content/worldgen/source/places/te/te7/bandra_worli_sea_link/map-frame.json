@@ -7,12 +7,13 @@
   ],
   "heading": -1.5707963267948966,
   "elevation": 0,
-  "origin": "Published GeoNames bridge point in Mahim Bay, referenced to approximate sea level",
-  "axis": "+X south toward Worli, +Z west toward the Arabian Sea",
-  "source": "https://mapcarta.com/35900548",
+  "nativeReview": true,
+  "origin": "The existing Mahim Bay bridge anchor in the retained projected map frame and nominal sea level",
+  "axis": "+X heads south toward Worli and +Z heads west over the bay",
+  "source": "https://www.tylin.com/work/projects/bandra-worli-sea-link",
   "wikidataId": "Q314572",
-  "note": "Named bridge point and northern crossing control inform the drafted route curve. The full approach centerline, Worli tower station and deck clearances are visual approximations pending a retained standard map and native review.",
-  "visualBrief": "Twin concrete viaducts across Mahim Bay with a tall paired inverted-Y crossing in the north and a shorter paired cable crossing in the south.",
+  "note": "The two original deck axes follow the retained z15 road lines. The old Worli ramp ends at its shore approach and the parallel deck ends at the independently mapped Coastal Road merge. Bandra and Worli pylon stations follow the aerial attachment points. Offshore deck grades use engineering height constraints and visible local approaches.",
+  "visualBrief": "Twin concrete box-girder crossings with tall diamond-arranged Bandra pylons and four shorter Worli pylons around the southern navigation span.",
   "facts": {
     "nominalLengthMeters": 5600,
     "totalDeckWidthMeters": 40,
@@ -23,177 +24,694 @@
     ],
     "worliSectionAssemblyLengthMeters": 350,
     "bandraTowerAbovePileCapMeters": 128,
-    "worliTowerAbovePileCapMeters": 55
+    "worliTowerAbovePileCapMeters": 55,
+    "originalSouthboundInRetainedMapMeters": 4013,
+    "originalNorthboundInRetainedMapMeters": 3381,
+    "typicalBoxGirderWidthMeters": 18.1,
+    "stayedGirderWidthMeters": 22.7,
+    "typicalBoxGirderDepthMeters": 3,
+    "measuredWorliMainSpansMeters": [
+      150.6058,
+      150.2663
+    ]
   },
   "limits": [
-    "The toll approach, endpoints and Worli channel position are approximate. The nominal 5.6 km describes the entire infrastructure crossing.",
-    "Stay spacing and pier shapes are simplified. The draft uses a flat sea-level datum while exact bathymetry and native junction fit are pending."
-  ],
-  "controls": [
-    [
-      -2279.21,
-      -1320.09,
-      12.6
-    ],
-    [
-      -1810,
-      -1110,
-      14
-    ],
-    [
-      -1468,
-      -922,
-      15
-    ],
-    [
-      -1100,
-      -435,
-      20
-    ],
-    [
-      -840,
-      -287,
-      22
-    ],
-    [
-      -619,
-      -175,
-      22
-    ],
-    [
-      -360,
-      -44,
-      20
-    ],
-    [
-      -90,
-      -18,
-      17
-    ],
-    [
-      390,
-      78,
-      15
-    ],
-    [
-      780,
-      156,
-      14
-    ],
-    [
-      1200,
-      139,
-      14
-    ],
-    [
-      1675,
-      -63,
-      14
-    ],
-    [
-      2020,
-      -375,
-      13
-    ],
-    [
-      2360,
-      -735,
-      11
-    ],
-    [
-      2452.61,
-      -904.02,
-      9.15
-    ]
+    "The 5.6 km name describes the crossing with its land approaches. The modeled scope follows only the standing original viaducts and shore approach.",
+    "The construction paper gives tower heights above pile-cap datum and relative deck dimensions. Offshore grade is a visual reconstruction and the retained surface sets approximate heights at the shore ends.",
+    "The current map retains the Mumbai Coastal Road arch connectors and the adjacent Bandra works."
   ],
   "geoControls": {
-    "referenceCenter": [
-      72.81554,
-      19.03084
+    "basis": "Retained z15 2026-12-08 named bridge ways and current aerial attachment locations",
+    "sourceTileFeatureIds": [
+      [
+        35184428772490,
+        35184661629576,
+        35184661629575
+      ],
+      [
+        35184428772490
+      ]
     ],
-    "northBridgeVicinity": [
-      72.8172,
-      19.0364
-    ],
-    "tollVicinity": [
-      72.824286,
-      19.044058
-    ],
-    "scope": "The reference point locates the sea link. The route and shore connections need the full standard map extract.",
-    "approximatePathMeters": 5600
+    "reservedConnectorFeatureIds": [
+      35184661629578,
+      35184997744020,
+      35184997744027,
+      35184997744010
+    ]
   },
-  "skylineErrorMeters": 118,
-  "districtErrorMeters": 42,
+  "skylineErrorMeters": 18,
+  "districtErrorMeters": 3.5,
   "cameras": [
     {
-      "name": "bandra-three-quarter",
+      "name": "bandra-twin-four-legged-pylons",
       "position": [
-        -1050,
-        165,
-        315
+        -825,
+        122,
+        48
       ],
       "lookAt": [
-        -612,
-        61,
-        -150
+        -535,
+        65,
+        -151
+      ],
+      "fov": 49
+    },
+    {
+      "name": "worli-four-pylons-and-open-span",
+      "position": [
+        277,
+        83,
+        266
+      ],
+      "lookAt": [
+        137,
+        34,
+        9
       ],
       "fov": 52
     },
     {
-      "name": "mahim-bay-crossing",
+      "name": "worli-old-ramp-and-new-coastal-connector",
       "position": [
-        -150,
-        1420,
-        3080
+        1770,
+        96,
+        530
       ],
       "lookAt": [
-        0,
-        30,
-        -270
+        1542,
+        16,
+        347
       ],
-      "fov": 58
+      "fov": 50
     },
     {
-      "name": "bandra-channel-towers",
+      "name": "bandra-original-abutment",
       "position": [
-        -825,
-        152,
-        420
+        -1295,
+        57,
+        -765
       ],
       "lookAt": [
-        -620,
-        51,
-        -162
+        -1341,
+        7,
+        -828
       ],
-      "fov": 53
+      "fov": 51
+    }
+  ],
+  "roads": [
+    {
+      "name": "southbound-old-worli",
+      "sourceIds": [
+        35184428772490,
+        35184661629576,
+        35184661629575
+      ],
+      "points": [
+        [
+          -1318.0773,
+          -825.0793897930124,
+          0
+        ],
+        [
+          -1211.9451,
+          -589.9513345454615,
+          257.9714058599041
+        ],
+        [
+          -1187.9524,
+          -543.9418831585333,
+          309.86089680186757
+        ],
+        [
+          -1171.581,
+          -512.6102935644561,
+          345.2118691286889
+        ],
+        [
+          -1152.3868,
+          -479.02057138598303,
+          383.8989050666747
+        ],
+        [
+          -1151.8223,
+          -478.1737716667245,
+          384.91661328347175
+        ],
+        [
+          -1132.6282,
+          -450.51164752041996,
+          418.58568792319954
+        ],
+        [
+          -1100.4498,
+          -411.5588604565376,
+          469.11062282275344
+        ],
+        [
+          -1071.6586,
+          -383.6144697377338,
+          509.2332120971905
+        ],
+        [
+          -1045.6901,
+          -360.7508773300791,
+          543.8324440255637
+        ],
+        [
+          -1013.794,
+          -335.0646191939104,
+          584.7854054843874
+        ],
+        [
+          -985.8496,
+          -314.17689279727205,
+          619.6736070055439
+        ],
+        [
+          -953.1066,
+          -293.85369954563214,
+          658.2110723210457
+        ],
+        [
+          -871.5316,
+          -256.87677849364655,
+          747.7754252494556
+        ],
+        [
+          -826.9335,
+          -242.1989167007955,
+          794.7267846591685
+        ],
+        [
+          -706.6879,
+          -211.99639339847613,
+          918.7074151350099
+        ],
+        [
+          -562.732,
+          -175.86627206398825,
+          1067.1280565985705
+        ],
+        [
+          -31.7886,
+          -42.354183070234804,
+          1614.6007699926136
+        ],
+        [
+          4.3416,
+          -33.603919309552275,
+          1651.7754719809484
+        ],
+        [
+          694.7656,
+          137.16735731132727,
+          2363.005483084758
+        ],
+        [
+          1124.3753,
+          240.47692300276137,
+          2804.8622027320243
+        ],
+        [
+          1160.5054,
+          249.2271867634439,
+          2842.0368075300785
+        ],
+        [
+          1421.8843,
+          311.89036595159814,
+          3110.82223010946
+        ],
+        [
+          1527.1697,
+          337.57662408952774,
+          3219.195655405002
+        ],
+        [
+          1564.1466,
+          337.85889066202697,
+          3256.1736327432495
+        ],
+        [
+          1585.3166,
+          337.2943575152676,
+          3277.35115851171
+        ],
+        [
+          1606.2044,
+          338.42342380790586,
+          3298.269451451937
+        ],
+        [
+          1621.729,
+          339.8347566730433,
+          3313.858071198926
+        ],
+        [
+          1661.5286,
+          348.867287006225,
+          3354.669770065548
+        ],
+        [
+          1697.0942,
+          351.68995273473905,
+          3390.347204743155
+        ],
+        [
+          1714.0302,
+          351.9722193072383,
+          3407.285556800482
+        ],
+        [
+          1730.1194,
+          351.12541958974055,
+          3423.397025585219
+        ],
+        [
+          1748.1845,
+          348.02048728608605,
+          3441.727013108954
+        ],
+        [
+          1780.9274,
+          339.2702235262839,
+          3475.6189681466335
+        ],
+        [
+          1807.1782,
+          328.5440937545851,
+          3503.976583711404
+        ],
+        [
+          1822.4206,
+          320.0760965672822,
+          3521.4132615522135
+        ],
+        [
+          1845.8487,
+          304.5514350569335,
+          3549.5182608338523
+        ],
+        [
+          1863.6315,
+          290.72037298246056,
+          3572.046604180577
+        ],
+        [
+          1874.6399,
+          280.8410429309007,
+          3586.838021720071
+        ],
+        [
+          1886.2128,
+          268.42131372244563,
+          3603.813936659224
+        ],
+        [
+          1896.6567,
+          255.7193179406109,
+          3620.258259206892
+        ],
+        [
+          1905.4069,
+          243.01732215877615,
+          3635.6824835595703
+        ],
+        [
+          1922.6252,
+          211.1211994179397,
+          3671.929311017825
+        ],
+        [
+          1929.9641,
+          195.31427133333088,
+          3689.3568303100824
+        ],
+        [
+          2020.0072,
+          -116.02575860258713,
+          4013.456157828836
+        ]
+      ],
+      "totalMeters": 4013.456157828836,
+      "bandra": {
+        "x": -536,
+        "z": -169.14418989293006,
+        "station": 1094.6922763900766
+      },
+      "worli": [
+        {
+          "x": 65.6,
+          "z": -18.452106551373987,
+          "station": 1714.8799013058294
+        },
+        {
+          "x": 211.8,
+          "z": 17.709383550320908,
+          "station": 1865.4856560643211
+        }
+      ],
+      "worliSpanMeters": 150.60575475849168,
+      "endpoints": [
+        {
+          "local": [
+            -1318.0773,
+            -825.0793897930124
+          ],
+          "geo": [
+            72.8233802318573,
+            19.042679900988382
+          ]
+        },
+        {
+          "local": [
+            2020.0072,
+            -116.02575860258713
+          ],
+          "geo": [
+            72.81664252281189,
+            19.0126932313301
+          ]
+        }
+      ],
+      "deckGrade": [
+        [
+          -1318.0773,
+          5.891
+        ],
+        [
+          -1215,
+          13
+        ],
+        [
+          -970,
+          18
+        ],
+        [
+          -775,
+          22.5
+        ],
+        [
+          -541,
+          24.5
+        ],
+        [
+          -350,
+          22.5
+        ],
+        [
+          -200,
+          19
+        ],
+        [
+          -90,
+          18.5
+        ],
+        [
+          62,
+          19.5
+        ],
+        [
+          210,
+          19.5
+        ],
+        [
+          350,
+          17
+        ],
+        [
+          725,
+          14.6
+        ],
+        [
+          1250,
+          14.2
+        ],
+        [
+          1422,
+          14.2
+        ],
+        [
+          1527,
+          13.7
+        ],
+        [
+          1653,
+          12.8
+        ],
+        [
+          1760,
+          10.5
+        ],
+        [
+          1910,
+          7.5
+        ],
+        [
+          2020.0072,
+          7.15
+        ]
+      ]
     },
     {
-      "name": "worli-channel-towers",
-      "position": [
-        1030,
-        88,
-        437
+      "name": "northbound-to-bandra",
+      "sourceIds": [
+        35184428772490
       ],
-      "lookAt": [
-        1200,
-        25,
-        139
+      "points": [
+        [
+          -1341.7877,
+          -818.0227254708469,
+          0
+        ],
+        [
+          -1216.4614,
+          -544.7886828777919,
+          300.60526193570445
+        ],
+        [
+          -1193.88,
+          -502.7309635120159,
+          348.34174048419356
+        ],
+        [
+          -1187.9524,
+          -493.416166604574,
+          359.3826590685728
+        ],
+        [
+          -1173.2746,
+          -469.98804105192085,
+          387.028904378757
+        ],
+        [
+          -1151.8223,
+          -438.93871803034295,
+          424.76829540972466
+        ],
+        [
+          -1150.6933,
+          -437.52738516520554,
+          426.57564193328267
+        ],
+        [
+          -1126.9829,
+          -406.47806214362765,
+          465.6428088162073
+        ],
+        [
+          -1097.6271,
+          -374.29967283029197,
+          509.1998028865125
+        ],
+        [
+          -1069.1182,
+          -346.91981525648663,
+          548.7271855467882
+        ],
+        [
+          -1031.5768,
+          -317.84635824592505,
+          596.2100521041577
+        ],
+        [
+          -997.7048,
+          -294.7004992657711,
+          637.2349612683372
+        ],
+        [
+          -959.5988,
+          -272.11917343149605,
+          681.5292443354972
+        ],
+        [
+          -922.6219,
+          -252.92504647249436,
+          723.1910451046464
+        ],
+        [
+          -881.1287,
+          -235.14225237863008,
+          768.3342994404247
+        ],
+        [
+          -833.1434,
+          -218.77079114814237,
+          819.0355199278189
+        ],
+        [
+          -808.5862,
+          -211.99639339847613,
+          844.5099882581037
+        ],
+        [
+          -793.3438,
+          -207.7623948048247,
+          860.3295173867169
+        ],
+        [
+          -663.5011,
+          -175.86627206398825,
+          994.0325068416596
+        ],
+        [
+          -31.7886,
+          -20.055123808458994,
+          1644.6766465808541
+        ],
+        [
+          4.3416,
+          -11.304860047776467,
+          1681.851348569189
+        ],
+        [
+          1124.3753,
+          264.75184827379263,
+          2835.4035993775474
+        ],
+        [
+          1160.5054,
+          273.78437860697437,
+          2872.6456553120665
+        ],
+        [
+          1654.472,
+          395.4412715390321,
+          3381.3728921624656
+        ]
       ],
-      "fov": 59
-    },
-    {
-      "name": "along-the-deck",
-      "position": [
-        -1170,
-        64,
-        -290
+      "totalMeters": 3381.3728921624656,
+      "bandra": {
+        "x": -541,
+        "z": -145.65151922378735,
+        "station": 1120.204812798254
+      },
+      "worli": [
+        {
+          "x": 60,
+          "z": 2.4133653006619085,
+          "station": 1739.1754028332632
+        },
+        {
+          "x": 205.9,
+          "z": 38.37359912587354,
+          "station": 1889.4416612440054
+        }
       ],
-      "lookAt": [
-        -618,
-        59,
-        -176
+      "worliSpanMeters": 150.26625841074224,
+      "endpoints": [
+        {
+          "local": [
+            -1341.7877,
+            -818.0227254708469
+          ],
+          "geo": [
+            72.82331317663193,
+            19.04289287681246
+          ]
+        },
+        {
+          "local": [
+            1654.472,
+            395.4412715390321
+          ],
+          "geo": [
+            72.8117823600769,
+            19.015977169774445
+          ]
+        }
       ],
-      "fov": 53
+      "deckGrade": [
+        [
+          -1341.7877,
+          6.122
+        ],
+        [
+          -1215,
+          13
+        ],
+        [
+          -970,
+          18
+        ],
+        [
+          -775,
+          22.5
+        ],
+        [
+          -541,
+          24.5
+        ],
+        [
+          -350,
+          22.5
+        ],
+        [
+          -200,
+          19
+        ],
+        [
+          -90,
+          18.5
+        ],
+        [
+          62,
+          19.5
+        ],
+        [
+          210,
+          19.5
+        ],
+        [
+          350,
+          17
+        ],
+        [
+          725,
+          14.6
+        ],
+        [
+          1250,
+          14.2
+        ],
+        [
+          1422,
+          14.2
+        ],
+        [
+          1527,
+          13.7
+        ],
+        [
+          1653,
+          12.8
+        ],
+        [
+          1654.472,
+          12.8
+        ]
+      ]
     }
   ]
 }

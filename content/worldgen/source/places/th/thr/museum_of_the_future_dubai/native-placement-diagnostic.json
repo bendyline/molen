@@ -1,0 +1,145 @@
+{
+  "reviewedOn": "2026-12-10",
+  "status": "draft-review",
+  "asset": "molen.worldgen.structure.museum_of_the_future_dubai",
+  "sourceHash": "sha256:0b991d215bba26efda0167880cd8e1bc09bf8e5c9bf84719e8780481bc32e5b8",
+  "runtimeHash": "sha256:ecdd3c2fb568edd6c11461842901a8087813f1477324e1b0b72fe4dc0580b013",
+  "placement": "content/earth/source/placements/th/thr/museum.of.the.future.dubai.json",
+  "placementHash": "sha256:706328aaeb1513f7137cab1fc5a18246a8855c63a86498f689bfb3b11f748267",
+  "site": {
+    "anchor": [
+      55.2818039,
+      25.21907627
+    ],
+    "heading": -2.251,
+    "datum": "terrain"
+  },
+  "model": {
+    "shellWidthMeters": 137,
+    "heightAboveTerrainDatumMeters": 77,
+    "footingDepthMeters": 2,
+    "detailLevels": [
+      {
+        "name": "skyline",
+        "hash": "sha256:08ddf562780bf67f63129bdef1bc42b3c4b14f9b73e25184eb8322b43b3e3301",
+        "triangles": 764
+      },
+      {
+        "name": "district",
+        "hash": "sha256:813cb4c35cb215535d641924875328bdb31e3d1ee3efaf7982f7fdfafd56d28c",
+        "triangles": 3148
+      },
+      {
+        "name": "street",
+        "hash": "sha256:88bc36f40cb50cc6a4e578fa31843790acbf6508bf202ab8307c7f4dafc85585",
+        "triangles": 7388
+      },
+      {
+        "name": "closeup",
+        "hash": "sha256:88bc36f40cb50cc6a4e578fa31843790acbf6508bf202ab8307c7f4dafc85585",
+        "triangles": 7388
+      }
+    ],
+    "preview": {
+      "path": "preview.png",
+      "hash": "sha256:216aa74ad89da45a0adbe4125175c3135646855ada96692be44a412e5cf643d3",
+      "view": "Neutral-tone-mapped portable Molen scene, oblique northwest model face."
+    }
+  },
+  "map": {
+    "release": "Protomaps 2026-12-08",
+    "source": "https://build.protomaps.com/20261208.pmtiles",
+    "archiveHash": "sha256:18d1b9d2fb409378019552d5fcbba8fb4c764a5e012ef6f79df628e937b441d3",
+    "tiles": [
+      {
+        "address": [
+          13,
+          5353,
+          3502
+        ],
+        "hash": "sha256:d185510fcfb16babecbacf3c2bb795868d9420b51a3bdcdcb246e345f72c9d5f"
+      },
+      {
+        "address": [
+          14,
+          10707,
+          7005
+        ],
+        "hash": "sha256:2293ea79b6e17503e003c96d515c469adf851eae73f0b863a1faf0378336f7b0"
+      },
+      {
+        "address": [
+          15,
+          21415,
+          14010
+        ],
+        "hash": "sha256:88b25ba10f9f4a7c76e4c2c0708f8929e79be459a2da396bc82cd85103fe1720"
+      }
+    ],
+    "sourceWay": {
+      "id": 1054289435,
+      "version": 12,
+      "hash": "sha256:8922e13819e4253189ca4339990d49637edc63f5f98af7a774b3e98c58cbec43",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1054289435/full.json"
+    },
+    "frontage": [
+      "way/1054289435",
+      "way/1054289437",
+      "way/1346576978"
+    ],
+    "cutoutCoverage": {
+      "museumShell": 0.9999990306626106,
+      "containedAuditorium": 1,
+      "pedestrianConnector": 0
+    },
+    "routes": [
+      {
+        "id": 35184405964130,
+        "kind": "steps",
+        "clearanceToFootingPerimeterMeters": 0.4,
+        "sampledCenterlinePointsInsideFooting": 5
+      },
+      {
+        "id": 35184400793390,
+        "kind": "service",
+        "clearanceToFootingPerimeterMeters": 1.35,
+        "sampledCenterlinePointsInsideFooting": 0
+      },
+      {
+        "id": 35185018367270,
+        "kind": "corridor",
+        "clearanceToFootingPerimeterMeters": 1.96,
+        "sampledCenterlinePointsInsideFooting": 6
+      },
+      {
+        "id": 35184396592540,
+        "kind": "footway",
+        "clearanceToFootingPerimeterMeters": 5.55,
+        "sampledCenterlinePointsInsideFooting": 0
+      }
+    ],
+    "projectedShell": {
+      "sampleSpacingMeters": 0.2,
+      "modelAreaMeters2": 4439.24,
+      "mapAreaMeters2": 4636.8,
+      "intersectedAreaMeters2": 4289.96,
+      "modelAreaInsideMap": 0.96637,
+      "mappedAreaCoveredByModel": 0.9252
+    }
+  },
+  "terrain": {
+    "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/10707/7005.png",
+    "archiveHash": "sha256:86101bd301e063132deb08f893d0e334bf1e10b8924d90fdddcb09f9ee909ae8",
+    "elevationTiles": {
+      "14/10707/7005": "sha256:ce53fda4eb993e36303403944a6654df941b357cd24bb630205c7b5fc404e070"
+    },
+    "centerMeters": 6.4155,
+    "footingPerimeterSampleCount": 97,
+    "footingPerimeterTerrainMeters": [
+      5.09,
+      9.39
+    ]
+  },
+  "findings": "The corrected shell follows the northeast-to-southwest plan. Its larger northeast lobe and offset void agree with the architect’s elevations. The cutout candidate clears the exact museum shell polygon and the enclosed mapped auditorium. The auditorium lies within the modeled podium scope. The cutout excludes the independently mapped bridge. The service centerline and standalone walkway clear the fitted podium toe. The mapped bridge and stair meet the modeled podium zone.",
+  "pending": "Inspect the final occupied cutout, podium ground contact and elevated bridge and stair approaches in settled native World Explorer views before enabling the placement. Podium landscaping, interior rooms and legible calligraphy are outside this exterior model."
+}

@@ -19,6 +19,8 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'membrane', roughness: 0.84, metallic: 0 },
 };
 
+export const plinthBottom = -1.25;
+
 const tau = 2 * Math.PI;
 const granite = [0.46, 0.41, 0.36];
 const lightStone = [0.55, 0.49, 0.41];
@@ -74,7 +76,7 @@ function lintel(out, slot, centerX, centerZ, width, depth, lo, hi, cut, color) {
 }
 
 function core(out, detailed, cornerSteps) {
-  lintel(out, 'paving', 0, -0.7, 27.3, 19.4, 0, 0.2, 0.4, lightStone);
+  lintel(out, 'paving', 0, -0.7, 27.3, 19.4, plinthBottom, 0.2, 0.4, lightStone);
   box(out, 'glass', [-9.5, 0.2, -9.05], [9.5, 4.65, 6.05], clearGlass);
   for (const x of [-10.85, 10.85]) {
     lintel(out, 'granite', x, -0.1, 3.35, 18.35, 0.2, 4.7, 0.28, granite);

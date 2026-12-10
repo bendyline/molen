@@ -233,7 +233,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | telekom_tower | [Telekom Tower](../places/w2/w28/telekom_tower/README.md) | 62786 | Passed | Passed | Passed | Passed | Yes |
 | cayan_tower | [Cayan Tower](../places/th/thr/cayan_tower/README.md) | 49408 | Passed | Passed | Passed | Passed | Yes |
 | torre_moeve | [Torre Moeve](../places/ez/ezj/torre_moeve/README.md) | 27802 | Passed | Passed | Passed | Passed | Yes |
-| luxor_resort_casino | [Luxor Resort & Casino](../places/9q/9qq/luxor_resort_casino/README.md) | 39207 | Passed | Passed | Passed | Passed | Yes |
+| luxor_resort_casino | [Luxor Resort & Casino](../places/9q/9qq/luxor_resort_casino/README.md) | 39431 | Passed | Passed | Passed | Passed | Yes |
 | seagram_building | [Seagram Building](../places/dr/dr5/seagram_building/README.md) | 286644 | Passed | Passed | Passed | Passed | Yes |
 | the_center | [The Center](../places/we/wec/the_center/README.md) | 39734 | Passed | Passed | Passed | Passed | Yes |
 | bank_of_america_plaza | [Bank of America Plaza](../places/dn/dn5/bank_of_america_plaza/README.md) | 60897 | Passed | Passed | Passed | Passed | Yes |

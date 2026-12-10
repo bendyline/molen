@@ -6,32 +6,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -46.6766937,
-    "latitude": -23.5733142
+    "longitude": -46.676689800000005,
+    "latitude": -23.573298925143305
   },
-  "visualBrief": "Paulo Mendes da Rocha's long exposed concrete portico hovers above open terraced sculpture courts and a low gallery entrance. Broad paved steps and a shallow basin follow the split levels.",
+  "visualBrief": "Paulo Mendes da Rocha’s board-formed concrete portico spans split-level sculpture courts, an open-air theater, recessed gallery arrival and two reflecting basins.",
   "size": [
-    80,
-    8.699999809265137,
-    52
+    65.9069995880127,
+    17.97800064086914,
+    102.81546401977539
   ],
   "actualBounds": {
     "min": [
-      -41,
+      -30.4064998626709,
       0,
-      -22
+      -60.903465270996094
     ],
     "max": [
-      39,
-      8.699999809265137,
-      30
+      35.5004997253418,
+      17.97800064086914,
+      41.9119987487793
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X approximately southeast along the concrete beam",
-    "front": "+Z toward the west-southwest open court",
-    "origin": "Draft point beneath the center of the portico"
+    "front": "+Z toward the Rua Alemanha side of the museum",
+    "origin": "Centerline of the portico at the buried foundation datum"
   },
   "sourceFacts": {
     "openedYear": 1995,
@@ -58,7 +58,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -69,68 +74,73 @@
     "https://www.leonardofinotti.com/projects/mube",
     "https://commons.wikimedia.org/wiki/File:Museu_Brasileiro_da_Escultura,_MuBE.jpg",
     "https://cadastro.museus.gov.br/museus/museu-brasileiro-da-escultura-e-da-ecologia-mube/",
-    "https://whc.unesco.org/en/statesparties/br/"
+    "https://whc.unesco.org/en/statesparties/br/",
+    "https://arquimuseus.arq.br/w/wp-content/uploads/2020/11/2020-11-15-paula-zasnicoff-duarte-cardoso-da-silva.pdf#page=86",
+    "https://www.mube.space/copy-of-exposi%C3%A7%C3%B5es-recentes",
+    "https://www.openstreetmap.org/way/202867565",
+    "https://revista5.arquitetonica.com/ojs/index.php/revista5/article/download/119/159#page=8"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -46.6766937,
-      -23.5733142
+      -46.676689800000005,
+      -23.573298925143305
     ],
-    "heading": -1.3,
+    "heading": -0.7698086485422647,
     "groundModelY": 0,
     "source": "https://cadastro.museus.gov.br/museus/museu-brasileiro-da-escultura-e-da-ecologia-mube/",
-    "note": "Brazil museum registry point used as the provisional portico center. The published site plan and west-to-east photo indicate an approximately north-northwest to south-southeast canopy axis. Entrance, canopy center and surrounding grades require native fit."
+    "note": "The mapped roof fixes the southeast beam axis and center. The published plaza plan controls the open-air theater, upper sculpture court, lowered Rua Alemanha arrival and two reflecting basins.",
+    "datum": "sea-level",
+    "elevationMeters": 740.3
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The documented 60 by 12 by 2 m beam sets scale. Pier offsets, terraces, paving, planted zones and the low gallery entry are exterior interpretation.",
-    "The cultural landscape is represented without the changing sculptures, signs or the underground galleries themselves. Model Y=0 is the lowest visible base; in-engine adjacent terrain still needs native fitting.",
-    "Standard-viewer terrain tile 15/12135/18592 is absent from the local cache."
+    "The documented 60 m beam and registered museum plan establish principal dimensions. Exterior seating and thresholds use native terrain and architectural section estimates.",
+    "The underground exhibition rooms, rotating sculptures and individual garden plantings fall outside the exterior scope."
   ],
   "qaCameras": [
     {
-      "name": "under-portico",
+      "name": "lower-entrance",
       "position": [
-        21,
-        3.4,
-        42
+        -27,
+        3.2,
+        32
       ],
       "lookAt": [
-        -4,
-        4,
-        0
+        -7,
+        3,
+        -1
       ],
-      "fov": 62
+      "fov": 65
     },
     {
-      "name": "gallery-terraces",
+      "name": "europa-stairs",
       "position": [
-        -47,
-        31,
-        49
+        38,
+        11.1,
+        -23
       ],
       "lookAt": [
-        0,
-        2,
-        -2
+        4,
+        9,
+        -9
       ],
-      "fov": 61
+      "fov": 63
     },
     {
       "name": "beam-section",
       "position": [
-        72,
-        13,
-        -19
+        -58,
+        15,
+        -30
       ],
       "lookAt": [
         0,
-        5,
+        8,
         0
       ],
-      "fov": 42
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -139,50 +149,55 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "footing": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.95,
-        "metallic": 0
-      },
       "boardform": {
         "slot": "wall",
         "graph": "concrete_boardformed",
-        "roughness": 0.88,
+        "roughness": 0.87,
         "metallic": 0
       },
       "paving": {
         "slot": "foundation",
         "graph": "concrete_panel",
-        "roughness": 0.92,
+        "roughness": 0.94,
         "metallic": 0
       },
-      "planting": {
+      "mosaic": {
         "slot": "foundation",
-        "localRef": "palette:#66704c",
-        "name": "low planting courts",
-        "roughness": 0.98,
+        "graph": "stone_limestone",
+        "roughness": 0.91,
         "metallic": 0
       },
       "water": {
         "slot": "foundation",
-        "localRef": "palette:#557478",
-        "name": "still basin surface",
-        "roughness": 0.19,
-        "metallic": 0.15
+        "localRef": "palette:#384b4a",
+        "name": "dark reflecting basins",
+        "roughness": 0.2,
+        "metallic": 0.12
       },
       "shadow": {
         "slot": "window",
-        "localRef": "palette:#3a4c4b",
-        "name": "shaded gallery glazing and doors",
-        "roughness": 0.32,
-        "metallic": 0.17
+        "localRef": "palette:#35423f",
+        "name": "recessed gallery entrance",
+        "roughness": 0.42,
+        "metallic": 0.12
       },
       "rail": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.54,
-        "metallic": 0.13
+        "roughness": 0.55,
+        "metallic": 0.16
+      },
+      "trunk": {
+        "slot": "foundation",
+        "graph": "wood_plain",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "foliage": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.97,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -190,50 +205,55 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "footing": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.95,
-            "metallic": 0
-          },
           "boardform": {
             "slot": "wall",
             "graph": "concrete_boardformed",
-            "roughness": 0.88,
+            "roughness": 0.87,
             "metallic": 0
           },
           "paving": {
             "slot": "foundation",
             "graph": "concrete_panel",
-            "roughness": 0.92,
+            "roughness": 0.94,
             "metallic": 0
           },
-          "planting": {
+          "mosaic": {
             "slot": "foundation",
-            "localRef": "palette:#66704c",
-            "name": "low planting courts",
-            "roughness": 0.98,
+            "graph": "stone_limestone",
+            "roughness": 0.91,
             "metallic": 0
           },
           "water": {
             "slot": "foundation",
-            "localRef": "palette:#557478",
-            "name": "still basin surface",
-            "roughness": 0.19,
-            "metallic": 0.15
+            "localRef": "palette:#384b4a",
+            "name": "dark reflecting basins",
+            "roughness": 0.2,
+            "metallic": 0.12
           },
           "shadow": {
             "slot": "window",
-            "localRef": "palette:#3a4c4b",
-            "name": "shaded gallery glazing and doors",
-            "roughness": 0.32,
-            "metallic": 0.17
+            "localRef": "palette:#35423f",
+            "name": "recessed gallery entrance",
+            "roughness": 0.42,
+            "metallic": 0.12
           },
           "rail": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.54,
-            "metallic": 0.13
+            "roughness": 0.55,
+            "metallic": 0.16
+          },
+          "trunk": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "foliage": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.97,
+            "metallic": 0
           }
         }
       }
@@ -243,10 +263,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 492,
-    "vertices": 984,
-    "materials": 7,
-    "bytes": 45260,
-    "sha256": "sha256:8a87e1b8a6b2caf0da7c4c48abfba8a6c8a8362240ddf6dce752ebc225d22a94"
+    "triangles": 1084,
+    "vertices": 2320,
+    "materials": 8,
+    "bytes": 100996,
+    "sha256": "sha256:96e25bcb9406657b1b6209f4530486d1a30230aba28ac598904d5559cdac2bb0"
   }
 }

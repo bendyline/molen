@@ -1,5 +1,8 @@
 /** Train sheds, bowed glass concourse and the clock arch of the east entrance. */
+import { pointInPolygon } from '../../../../../../../../packages/terrain/dist/kernel.mjs';
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { prism } from '../../../../../../../../packages/worldgen/scripts/attraction-structure-kit.mjs';
+import design from '../design-and-placement.json' with { type: 'json' };
 import {
   abox,
   rgb,
@@ -17,18 +20,24 @@ export const surfaces = {
 };
 
 const silver = ['cacbc4', 'c5c7c2', 'd3d4cd', 'c8cac6'].map(rgb);
-const skylight = ['7d96a0', '8a9da5', '829aa3', '899da6'].map(rgb);
+const skylight = ['5c767e', '708790', '657e86', '779099'].map(rgb);
 const glass = ['4e6f75', '587578', '55797c', '628586'].map(rgb);
 const foundation = rgb('aaa89f');
 const support = rgb('a1a39b');
 const dark = rgb('59666a');
 const clock = rgb('e7e1cd');
 const ink = rgb('464a4a');
-const halfLength = 298.3;
-const shedEdges = [-122, -93, -64, -35, -6, 23, 52, 81, 106];
+const halfLength = 272.74;
+const shedWest = -73.74;
+const shedEast = 73.74;
+const southConcourseEnd = -113.97;
+const concourseFront = 121.86;
+const archStart = -113.97;
+const archEnd = 57.5;
+const shedEdges = Array.from({ length: 8 }, (_, i) => shedWest + (shedEast - shedWest) * i / 7);
 
 const detail = {
-  skyline: { axis: 2, crown: 4, arch: 10, flank: 6, levels: 2, clock: 12 },
+  skyline: { axis: 2, crown: 4, arch: 9, flank: 5, levels: 2, clock: 12 },
   district: { axis: 5, crown: 8, arch: 16, flank: 14, levels: 3, clock: 24 },
   street: { axis: 15, crown: 12, arch: 32, flank: 27, levels: 5, clock: 36 },
   closeup: { axis: 23, crown: 16, arch: 44, flank: 42, levels: 6, clock: 48 },
@@ -64,7 +73,7 @@ function sheds(out, options, fine) {
       for (let j = 0; j < options.crown; j++) {
         const lowV = j / options.crown;
         const highV = (j + 1) / options.crown;
-        const band = Math.abs((lowV + highV) * 0.5 - 0.51) < 0.17;
+        const band = bay > 0 && Math.abs((lowV + highV) * 0.5 - 0.51) < 0.28;
         const a = point(leftU, highV);
         const b = point(rightU, highV);
         const c = point(rightU, lowV);
@@ -98,51 +107,63 @@ function sheds(out, options, fine) {
   }
 }
 
-function straightFacade(out, front, start, end, options, fine) {
-  const z = front ? 106.02 : -122.02;
+function straightFacade(out, front, start, end, z, top, options, fine) {
   const count = Math.max(1, Math.round(((end - start) / (2 * halfLength)) * options.flank));
   for (let i = 0; i < count; i++) {
     const x0 = mix(start, end, i / count);
     const x1 = mix(start, end, (i + 1) / count);
     const a = [x0, 0.62, z];
     const b = [x1, 0.62, z];
-    const c = [x1, 27.9, z];
-    const d = [x0, 27.9, z];
+    const c = [x1, top, z];
+    const d = [x0, top, z];
     if (front) quad(out, 'glass', a, b, c, d, tone(glass, i));
     else quad(out, 'glass', b, a, d, c, tone(glass, i));
     if (fine) beam(out, 'trim', a, d, 0.16, 0.21, support);
   }
-  for (const y of [7.7, 13.35, 22.5, 27.91]) {
+  for (const y of [7.7, 13.35, 22.5, top]) {
     abox(out, 'concrete', [start, y, z - 0.41], [end, y + 0.5, z + 0.41], support);
   }
 }
 
 function body(out, options, fine) {
   const t = halfLength;
-  abox(out, 'paving', [-t, 0, -122], [t, 0.64, 106], foundation);
-  abox(out, 'roof', [-t, 27.9, -122], [t, 29, 106], silver[1]);
-  straightFacade(out, true, -t, -112, options, fine);
-  straightFacade(out, true, 112, t, options, fine);
-  straightFacade(out, false, -t, t, options, fine);
+  const portals = options.axis === 2 ? [[10.35, 24.3]] : [[10.35, 16.25], [17.35, 24.3]];
+  abox(out, 'paving', [-t, -2.6, shedWest], [t, 0.64, shedEast], foundation);
+  abox(out, 'paving', [southConcourseEnd, -2.6, shedEast], [t, 0.64, concourseFront], foundation);
+  abox(out, 'roof', [-t, 27.9, shedWest], [t, 29, shedEast], silver[1]);
+  straightFacade(out, true, -t, southConcourseEnd, shedEast + 0.035, 27.9, options, fine);
+  straightFacade(out, true, archEnd, t, concourseFront, 23.5, options, fine);
+  straightFacade(out, false, -t, t, shedWest - 0.025, 27.9, options, fine);
+  const [l, r] = [shedEast, concourseFront];
+  endFace(out, -1, [southConcourseEnd, 0.64, r], [southConcourseEnd, 0.64, l],
+    [southConcourseEnd, 20.5, l], [southConcourseEnd, 20.5, r], glass[0]);
+  endFace(out, 1, [t, 0.64, r], [t, 0.64, l], [t, 23.5, l], [t, 23.5, r], glass[1]);
+  abox(out, 'canopy', [archEnd, 23.5, shedEast], [t, 24.15, concourseFront], silver[2]);
+  for (const x of [76, 110, 146, 181, 216, 248]) {
+    tri(out, 'glass', [x, 24.13, concourseFront - 4], [x + 10, 26.95, shedEast + 4],
+      [x + 9.5, 24.13, concourseFront - 4], skylight[0]);
+    tri(out, 'canopy', [x, 24.13, concourseFront - 4], [x + 15, 24.13, shedEast + 4],
+      [x + 10, 26.95, shedEast + 4], silver[3]);
+  }
   for (const side of [-1, 1]) {
     const x = side * t;
     for (let bay = 0; bay < shedEdges.length - 1; bay++) {
       const z0 = shedEdges[bay];
       const z1 = shedEdges[bay + 1];
-      endFace(
-        out,
-        side,
-        [x, 0.64, z1],
-        [x, 0.64, z0],
-        [x, 25.9, z0],
-        [x, 25.9, z1],
-        tone(glass, bay),
-      );
+      const panel = (depth, lo, hi, left, right, color) =>
+        endFace(out, side, [depth, lo, right], [depth, lo, left], [depth, hi, left], [depth, hi, right], color);
+      panel(x, 0.64, 10.35, z0, z1, tone(glass, bay));
+      for (const [lo, hi] of portals) {
+        panel(x, lo, hi, z0, z0 + 2.2, glass[0]);
+        panel(x, lo, hi, z1 - 2.2, z1, glass[0]);
+        panel(x - side * 4.6, lo, hi, z0 + 2.17, z1 - 2.17, dark);
+      }
+      panel(x, 24.3, 25.9, z0, z1, tone(glass, bay));
       if (fine && bay > 0) beam(out, 'trim', [x, 0.64, z0], [x, 25.9, z0], 0.57, 0.53, support);
     }
-    for (const y of [8.7, 17.5, 25.7]) {
+    for (const y of [9.8, 16.25, 24.3]) {
       const inner = side > 0 ? x - 0.64 : x;
-      abox(out, 'concrete', [inner, y, -121.75], [inner + 0.64, y + 0.55, 105.8], support);
+      abox(out, 'concrete', [inner, y, shedWest], [inner + 0.64, y + 1.1, shedEast], support);
     }
   }
 }
@@ -151,11 +172,11 @@ function passengerArch(out, options, fine) {
   const n = options.arch;
   const edge = (u) => {
     const bow = Math.sin(Math.PI * u);
-    return [mix(-112, 112, u), 21.9 + 21.1 * bow, 111 + 11 * bow];
+    return [mix(archStart, archEnd, u), 20.9 + 22.1 * bow, concourseFront + 10.6 * bow];
   };
   const wall = (u, k) => {
-    const [x, top, z] = edge(u);
-    return [x, mix(0.64, top - 2.8, k), z - 7.0 - k * 1.9];
+    const [x, top] = edge(u);
+    return [x, mix(0.64, top - 2.8, k), concourseFront - 1.4 * k];
   };
   const down = ([x, y, z], amt) => [x, y - amt, z];
   for (let i = 0; i < n; i++) {
@@ -163,7 +184,7 @@ function passengerArch(out, options, fine) {
     const v = (i + 1) / n;
     const a = edge(u);
     const b = edge(v);
-    const back = ([x, y]) => [x, mix(29, y, 0.54), 69.5];
+    const back = ([x, y]) => [x, mix(29, y, 0.54), shedEast - 5];
     quad(out, 'canopy', a, b, back(b), back(a), tone(silver, i));
     quad(out, 'canopy', down(a, 2.25), down(b, 2.25), b, a, silver[2]);
     quad(out, 'trim', down(b, 2.25), down(a, 2.25), down(back(a), 2), down(back(b), 2), support);
@@ -182,15 +203,19 @@ function passengerArch(out, options, fine) {
     }
     if (fine) beam(out, 'trim', wall(u, 0), wall(u, 1), 0.17, 0.26, support);
   }
-  abox(out, 'paving', [-115, 0, 102.6], [115, 0.42, 150], foundation);
-  abox(out, 'paving', [-64, 0.42, 117], [65, 0.68, 132], foundation);
-  for (const x of [-69, -38, -10, 20, 51, 79]) {
-    abox(out, 'concrete', [x - 0.83, 0.64, 115.8], [x + 0.83, 8.9, 117.5], support);
+  abox(out, 'paving', [-89, -0.8, 121.8], [31, 0.42, 136], foundation);
+  abox(out, 'paving', [-70, 0.42, 121.8], [10, 0.68, 133], foundation);
+  if (fine) {
+    for (const x of [-73, -47, -10, 16]) {
+      const u = (x - archStart) / (archEnd - archStart);
+      const [, top, z] = edge(u);
+      beam(out, 'trim', [x, 0.66, 124.95], [x - 4.4, top - 2.2, z - 1.4], 0.29, 0.27, support);
+      beam(out, 'trim', [x, 0.66, 124.95], [x + 4.4, top - 2.2, z - 1.4], 0.29, 0.27, support);
+    }
   }
-  abox(out, 'canopy', [-82, 8.85, 112.4], [87, 9.57, 121.5], silver[0]);
-  for (const centre of [-63, -41, -18, 9, 33, 57]) {
-    const u0 = (centre + 112 - 6.6) / 224;
-    const u1 = (centre + 112 + 6.6) / 224;
+  for (const centre of [-83, -60, -37, -14, 9, 34]) {
+    const u0 = (centre - archStart - 6.4) / (archEnd - archStart);
+    const u1 = (centre - archStart + 6.4) / (archEnd - archStart);
     const raised = (u, y) => {
       const [x, , z] = wall(u, 0);
       return [x, y, z + 0.13];
@@ -205,9 +230,26 @@ function passengerArch(out, options, fine) {
   stationClock(out, options.clock, fine);
 }
 
+function eastShelters(out, options) {
+  for (const { outline } of design.shelters) {
+    const y = 5.22;
+    prism(out, 'canopy', outline, y, y + 0.32, silver[0], { bottom: options.axis > 2 });
+    if (options.axis === 2) continue;
+    const start = Math.min(...outline.map(([x]) => x));
+    const end = Math.max(...outline.map(([x]) => x));
+    const polygon = { outer: outline };
+    for (let x = start + 4; x < end - 2; x += 15) {
+      for (const z of [123.7, 132.8, 146.7, 158.1]) {
+        if (!pointInPolygon([x, z], polygon)) continue;
+        abox(out, 'concrete', [x - 0.19, -2.6, z - 0.19], [x + 0.19, y + 0.016, z + 0.19], support);
+      }
+    }
+  }
+}
+
 function stationClock(out, n, fine) {
-  const [x, y, z] = [-2.6, 30.4, 114.85];
-  const at = (angle, r, depth) => [x + r * Math.cos(angle), y + r * Math.sin(angle), z + depth];
+  const [x, y, z] = [-29, 30.4, concourseFront - 0.22];
+  const at = (angle, r, depth) => [x + 0.78 * r * Math.cos(angle), y + 0.78 * r * Math.sin(angle), z + depth];
   for (let i = 0; i < n; i++) {
     const a = (i * Math.PI * 2) / n;
     const b = ((i + 1) * Math.PI * 2) / n;
@@ -232,6 +274,7 @@ function build(out, tier) {
   body(out, options, fine);
   sheds(out, options, fine);
   passengerArch(out, options, fine);
+  eastShelters(out, options);
 }
 
 export const buildSkyline = (out) => build(out, 'skyline');

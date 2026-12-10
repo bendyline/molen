@@ -6,48 +6,46 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.982194,
-    "latitude": 14.583306
+    "longitude": 120.98220772105263,
+    "latitude": 14.583291342105264
   },
-  "visualBrief": "Concave cream-colored neoclassical façade and six colossal Corinthian columns above broad stairs, with a steel-and-glass Tree of Life canopy rising over the trapezoidal courtyard.",
+  "visualBrief": "Concave cream-colored neoclassical façade and six colossal Corinthian columns above broad stairs. A steel-and-glass Tree of Life canopy rises over the trapezoidal courtyard. The Kalaw guest entrance has two central arches and a raised pediment.",
   "size": [
-    105.45600128173828,
-    30.02413445711136,
-    71.87699890136719
+    89.28894424438477,
+    34.52471446990967,
+    104.68300247192383
   ],
   "actualBounds": {
     "min": [
-      -52.72800064086914,
-      -0.550000011920929,
-      -37.777000427246094
+      -50.31483840942383,
+      -5.050000190734863,
+      -44.233001708984375
     ],
     "max": [
-      52.72800064086914,
-      29.47413444519043,
-      34.099998474121094
+      38.97410583496094,
+      29.474714279174805,
+      60.45000076293945
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "origin": "Mapped Tree of Life canopy center at the Agrifina approach grade"
   },
   "sourceFacts": {
     "architect": "Antonio Toledo",
     "completionYear": 1940,
     "entranceColumns": 6,
+    "frontStairWidthMeters": 30.3,
+    "publishedFrontElevationMeters": 24.3,
+    "publishedSideEntranceWidthMeters": 10,
     "rehabilitationArchitect": "Dominic Galicia"
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -67,22 +65,26 @@
     "https://craft-group.com/project/tree-of-life-national-museum-of-natural-history/",
     "https://commons.wikimedia.org/wiki/File:Front_view_of_National_Museum_of_Natural_History.jpg",
     "https://en.wikipedia.org/wiki/National_Museum_of_Natural_History_(Manila)",
+    "https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2024/08/14130015/Bidding-Documents.pdf#page=36",
+    "https://commons.wikimedia.org/wiki/File:National_Museum_of_Natural_History_as_seen_from_Agrifina_Circle_(Ermita,_Manila,_Philippines)(06-12-2024).jpg",
+    "https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2025/04/07141728/Bidding-Documents-NMNH.pdf#page=29",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
     "https://whc.unesco.org/en/list/677/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.982194,
-      14.583306
+      120.98220772105263,
+      14.583291342105264
     ],
-    "heading": -2.220486,
+    "heading": -2.4971891472193097,
     "groundModelY": 0,
     "source": "https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The published center and straight-on Agrifina Circle photograph establish an approximate northwest pose. Native footprint correspondence, terrain contact and live appearance remain pending."
+    "orientationPolicy": "mapped-frontage-and-aerial",
+    "note": "Set from the retained Agrifina Circle frontage chord and georeferenced glazed courtyard canopy. The visual review checks the broad front stairs and lower rear entrance against the retained Mapzen terrain."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "Building dimensions, pilaster positions and glazing detail are reconstructed from public references.",
     "Gallery interiors and the modern central helix below the roof canopy are outside the scope."
@@ -139,8 +141,8 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone",
-        "roughness": 0.82
+        "graph": "stone_limestone",
+        "roughness": 0.88
       },
       "concrete": {
         "slot": "foundation",
@@ -149,7 +151,8 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
+        "localRef": "palette:#ffffff",
+        "name": "Pale roof deck",
         "roughness": 0.88
       },
       "metal": {
@@ -171,8 +174,8 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.82
+            "graph": "stone_limestone",
+            "roughness": 0.88
           },
           "concrete": {
             "slot": "foundation",
@@ -181,7 +184,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
+            "localRef": "palette:#ffffff",
+            "name": "Pale roof deck",
             "roughness": 0.88
           },
           "metal": {
@@ -204,8 +208,8 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.82
+            "graph": "stone_limestone",
+            "roughness": 0.88
           },
           "concrete": {
             "slot": "foundation",
@@ -214,7 +218,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
+            "localRef": "palette:#ffffff",
+            "name": "Pale roof deck",
             "roughness": 0.88
           },
           "metal": {
@@ -238,10 +243,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5100,
-    "vertices": 11034,
+    "triangles": 9178,
+    "vertices": 19708,
     "materials": 5,
-    "bytes": 461708,
-    "sha256": "sha256:d55d0767790c75410734cbaaedbda5120e35a33f31679cfb4e0b7f58fc1e592a"
+    "bytes": 822812,
+    "sha256": "sha256:c7d220882d3f99d0493fa9f688064e144e20033415f1cd41538f8923055acf09"
   }
 }

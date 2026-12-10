@@ -1,11 +1,62 @@
 {
- "id":"skolkovo_hypercube","title":"Skolkovo Hypercube","category":"office",
- "visualBrief":"A seven-storey cube of glass and concrete inside a fine outer media veil. The exposed staircase and softly iridescent entrance panels distinguish the public level.",
- "axes":{"up":"+Y up","longitudinal":"+X along the entrance face","front":"+Z toward the modeled entrance and visible staircase","origin":"Ground at center of the broad cubic frame"},
- "facts":{"floors":7,"supplierBuildingAreaSquareMeters":6630,"meshAreaSquareMetersApprox":3200,"mediaAreaSquareMeters":415,"completionYear":2012},
- "geographic":{"status":"draft","anchor":[37.355872,55.696569],"heading":0,"groundModelY":0,"source":"https://archi.ru/projects/russia/9137/giperkub-skolkovo","note":"Architecture project pin identifies the cube. Provisional south-facing entrance and square outer frame are for visual fitting; measured courtyard orientation remains pending."},
- "limitations":["Floor count and material hierarchy follow the supplier and architect references. Width, height, stair flights, external bay sizes and hardware are exterior approximations.","Model uses blended surface plus patterned frame for metal mesh. Animated screen content, furniture, interior offices and neighboring pavilions are outside the model.","The standard-viewer terrain tile 15/19784/10252 is absent from the local cache. Native footprint, facing and grade remain pending."],
- "documents":["geometry-review.md","preview.png"],
- "preview":{"position":[41,37,54],"lookAt":[0,13,1],"fov":37},
- "cameras":[{"name":"open-stair","position":[-14,4,35],"lookAt":[-2,10,3],"fov":51},{"name":"mesh-and-roof","position":[36,53,-31],"lookAt":[0,13,0],"fov":42},{"name":"dichroic-entry","position":[21,5,35],"lookAt":[1,8,11],"fov":45}]
+  "id": "skolkovo_hypercube",
+  "title": "Skolkovo Hypercube",
+  "category": "office",
+  "visualBrief": "A seven-storey concrete and smoke-blue glass cube inside a replaceable stainless-steel media veil. The south solar bank, visible circulation and multicolored dichroic entry glazing give each layer a distinct role.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X along the entrance face",
+    "front": "+Z toward the modeled entrance and visible staircase",
+    "origin": "Ground at center of the broad cubic frame"
+  },
+  "facts": {
+    "floors": 7,
+    "supplierBuildingAreaSquareMeters": 6630,
+    "meshAreaSquareMetersApprox": 3200,
+    "mediaAreaSquareMeters": 415,
+    "completionYear": 2012,
+    "mappedOuterEnvelopeMeters": [30.797, 31.299],
+    "buildingHeightMeters": 31.57,
+    "stairHeadHeightMeters": 32.76
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [37.355913519859314, 55.69657279094803],
+    "heading": 0.005464426535387949,
+    "elevation": 178.85,
+    "datum": "sea-level",
+    "groundModelY": 0,
+    "source": "https://archi.ru/projects/russia/9137/giperkub-skolkovo",
+    "note": "The retained exterior ring and current published site imagery fix the placement. The south facade faces the pond and its solar bank. The documented paved surrounds register to the retained west entrance."
+  },
+  "limitations": [
+    "The replaceable stainless veil uses transparent fields and fine modelled outer bars. Screen content, interior galleries and live angle-dependent dichroic behavior are simplified.",
+    "Building and roof-stairhead heights follow the published technical board. Relative threshold levels follow the observed shallow paved approach and use a local viewer datum."
+  ],
+  "documents": ["geometry-review.md", "preview.png", "native-placement-review.json"],
+  "preview": {
+    "position": [43, 34, 58],
+    "lookAt": [0, 15, 1],
+    "fov": 37
+  },
+  "cameras": [
+    {
+      "name": "south-pond-and-solar-bank",
+      "position": [29, 6, 67],
+      "lookAt": [0, 15, 0],
+      "fov": 44
+    },
+    {
+      "name": "west-dichroic-entry",
+      "position": [-31, 2.15, 6],
+      "lookAt": [1, 6, 6],
+      "fov": 52
+    },
+    {
+      "name": "roof-and-mesh",
+      "position": [-43, 62, -53],
+      "lookAt": [0, 16, 0],
+      "fov": 48
+    }
+  ]
 }

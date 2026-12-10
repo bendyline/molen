@@ -6,19 +6,20 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 126.97842,
-    "latitude": 37.56669
+    "longitude": 126.97842182500001,
+    "latitude": 37.56668960032673
   },
-  "visualBrief": "Civic offices under an asymmetrical turquoise glass wave with a broad curved curtain wall and an overhanging eave facing the historic City Hall and Seoul Plaza.",
+  "visualBrief": "Civic offices under a shallow silver eave and green-gray diagonal curtain wall facing the former City Hall and plaza.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the plaza-side elevation about 14 degrees west of south toward Seoul Plaza and the former City Hall."
+    "origin": "Low south public forecourt grade at the hall outline center",
+    "note": "Local +X follows the mapped long axis east. Local +Z faces south toward Seoul Plaza."
   },
   "sourceFacts": {
     "aboveGroundStories": 13,
-    "reopened": 2012
+    "reopened": 2012,
+    "architecturalHeightMeters": 51.15
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -27,19 +28,24 @@
     "https://english.seoul.go.kr/wp-content/uploads/2023/05/Captivated_by_Seoul.pdf#page=59",
     "https://en.wikipedia.org/wiki/Seoul_Plaza",
     "https://mapcarta.com/29663874",
-    "https://whc.unesco.org/en/statesparties/kr/"
+    "https://whc.unesco.org/en/statesparties/kr/",
+    "https://m.ancbook.com/contents/anc/2008/03/09.htm",
+    "https://www.archdaily.com/457570/seoul-new-city-hall-iarc-architects",
+    "https://www.openstreetmap.org/way/198561926",
+    "https://www.openstreetmap.org/way/768398467"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      126.97842,
-      37.56669
+      126.97842182500001,
+      37.56668960032673
     ],
-    "heading": -0.248,
+    "heading": 0.012280908821268565,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/198561926",
     "sourceDocument": "site-reference.json",
-    "note": "The named contemporary hall way provides the label point. Seoul’s public visitor account places Seoul Plaza and the former City Hall in front. The bearing to the published plaza center [126.97806, 37.56556] is about 194 degrees. The historic library is a separate site asset or basemap feature."
+    "note": "The 106 by 49 m contemporary hall is registered to the four long-edge control nodes of the named OpenStreetMap outline. Its low south approach and higher west approach are separate thresholds. The nearby Seoul Metropolitan Library remains an independent map feature.",
+    "elevationMeters": 35.65
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -81,10 +87,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The library bridge and interiors fall outside the modeled hall.",
+    "Two street thresholds are fitted to the rendered terrain. Height follows the architect’s published design dimension."
   ],
   "qaCameras": [
     {
@@ -134,20 +140,20 @@
     "optimize": false
   },
   "size": [
-    98.39999771118164,
-    61.301170349121094,
-    85.70000076293945
+    105.69000244140625,
+    51.150001525878906,
+    49.15999984741211
   ],
   "actualBounds": {
     "min": [
-      -45.29999923706055,
+      -53.20000076293945,
       0,
-      -31
+      -24.110000610351562
     ],
     "max": [
-      53.099998474121094,
-      61.301170349121094,
-      54.70000076293945
+      52.4900016784668,
+      51.150001525878906,
+      25.049999237060547
     ]
   },
   "sharedSurfaces": [
@@ -168,10 +174,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5012,
-    "vertices": 10024,
+    "triangles": 6260,
+    "vertices": 12520,
     "materials": 4,
-    "bytes": 423792,
-    "sha256": "sha256:07c8b246c1105690616c5f1f077e9a81041378cdbce9d0ed31dcfdf4dfc1bf73"
+    "bytes": 528644,
+    "sha256": "sha256:6cdb60d974ab7deeca159853011b591539206a34b1f1ef82b24f8059aeba13b0"
   }
 }

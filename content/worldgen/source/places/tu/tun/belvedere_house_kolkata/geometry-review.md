@@ -1,22 +1,14 @@
-# Belvedere House geometry review
+# Belvedere House geometry and placement review
 
-The south view shows the wide sandstone stair leading to the columned portico. The lower camera resolves the arch rows and the repeated upper columns. The north and roof views show the opposite stair and the low balustraded roofline.
+Reviewed December 10, 2026. The retained Kolkata map and rectified imagery locate the historic house, its connected wings, and both stair alignments. The original single oblong was refitted as a stepped Italianate house with a distinct raised central portico and east range. The south approach reproduces the two rows of six classical columns, five lower arched doors, warm timber shutters, cornice bands and broad grey-brown stair. Pale plaster, ashlar joints and green shutters distinguish the attached ranges. [CPWD restoration report](https://cpwd-qa.cpwdcld.net/documents/126193/620b23c9-2531-f363-dd8c-d84fb9ebd0de#page=31) · [South entrance photograph](https://www.telegraphindia.com/my-kolkata/news/yesterdate-this-day-from-kolkatas-past-march-21-1836/cid/2008243) · [Historic wing photograph](https://www.thestatesman.com/opinion/oddity-at-belvedere-1502724829.html)
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The north and south stair toes register to unaltered retained elevations near 12.2 m. The north stair meets the lower terrace behind its own colonnade. A small authored-stone surface under the south steps removes a generated tree from a location that is clear in imagery. The adjacent drive and landscaped parts of the estate remain. The two native tiles replace only the original connected building and preserve 51 distinct adjacent mapped buildings, including separate library buildings. [2025 lawn and stair photograph](https://indianexpress.com/article/research/capturing-history-thats-off-limits-for-public-anirban-mitra-on-his-latest-photo-collection-of-bengals-colonial-mansions-9960283/) · [Municipal conservation records](https://www.kmcgov.in/KMCPortal/downloads/HCC89_27_08_2022.pdf#page=1)
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 8,912 triangles. Byte-exact regeneration passed. `sha256:10dff09ea07ca744b4353b47fbe7e34ce98fb09c2a971b4f7eea0e67383cd9d2`. |
-| Imported model | Molen hash verification passed. `sha256:a1a85ad50056656465fd053798adfde218dc7e9aed36ff95695c715c187b2704`. |
-| Skyline | 586 triangles. File hash and budget verified. `sha256:4a59413d3bedb6bc2a3735b18b23e5475f425a32277ba2f4530c33a055713f55`. |
-| District | 2,936 triangles. File hash and budget verified. `sha256:484ab29bafdbb4af3c1ddf892bc4bb84c8847ada0328276f6e490996d63fa8e7`. |
-| Street | 8,912 triangles. File hash and budget verified. `sha256:3e99cb51b396013e8d25964fcb02e1e3f67861cf425a9df91868cd126e3a96e9`. |
-| Closeup | 8,912 triangles. File hash and budget verified. `sha256:3e99cb51b396013e8d25964fcb02e1e3f67861cf425a9df91868cd126e3a96e9`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:5f9b54e20c4e552668b303b97aa8f8c645711be52c6075216be0efde4c8f7d72`. |
+The north stair, side openings and lesser wing heights are medium-fi estimates. Fine carved features and the exhibition rooms are simplified. The digital map’s campus landscaping away from the stair remains generic. The placement report records three matched final angles, with the roof-context angle tied to its earlier model and placement hashes. [Native placement review](native-placement-review.json)
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
-
-INTACH documents the historic National Library building at 1A Belvedere Road. The anchor is its reported decimal coordinate. CPWD documents north and south approaches, and restoration photographs identify the southern staircase. The original mansion footprint remains to be fitted at the quoted site.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+| Runtime detail level | Triangles |
+| --- | ---: |
+| Skyline | 700 |
+| District | 3,902 |
+| Street | 13,026 |
+| Closeup | 13,026 |

@@ -17,7 +17,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildModel, buildSkyline, surfaces } from './geometry.mjs';
+import { buildDistrict, buildModel, buildSkyline, footingY, heightMeters, surfaces } from './geometry.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const profile = JSON.parse(await readFile(resolve(dir, 'authoring.json'), 'utf8'));
@@ -84,7 +84,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(Math.abs(min[1] - footingY) < 0.001, `${id}: footing depth`);
+assert(Math.abs(max[1] - heightMeters) < 0.01, `${id}: architectural height`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -112,7 +113,7 @@ await outputJson('spec.json', {
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: geographic,
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

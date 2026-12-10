@@ -11,7 +11,6 @@ import { box } from '../../../../../../../../packages/worldgen/scripts/structure
 export const surfaces = {
   stone: { slot: 'wall', graph: 'concrete_plain', roughness: 0.73 },
   frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.5, metallic: 0.35 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.78 },
   glass: {
     slot: 'window',
     localRef: 'palette:#ffffff',
@@ -20,13 +19,15 @@ export const surfaces = {
     roughness: 0.3,
   },
 };
-const deep = rgb('2f4e60');
-const shadow = rgb('344451');
+const deep = rgb('233744');
+const shadow = rgb('324550');
 const blue = rgb('588390');
 const bright = rgb('c4c7bd');
 const steel = rgb('a8b3b1');
-const roof = rgb('686e6a');
-const glazing = ['517280', '73919b', '658492', '436878', '5a8692', '86a0a1'].map(rgb);
+const upperGlass = rgb('515c5d');
+const glazing = ['344954', '435763', '3e5360', '2e4350', '3a515e', '4b606a'].map(rgb);
+const shaftFace = 23.1;
+const shaftShoulder = 219.2;
 
 function course(out, slot, profiles, tint) {
   loft(
@@ -58,17 +59,17 @@ function towerCurtain(out, detail) {
   for (const sign of [-1, 1]) {
     const face = (u, y, z) => [sign * u, y, sign * z];
     for (let floor = 0; floor < n; floor++) {
-      const bottom = 19.4 + (229 * floor) / n;
-      const top = 19.4 + (229 * (floor + 1)) / n;
+      const bottom = 22.4 + ((shaftShoulder - 22.4) * floor) / n;
+      const top = 22.4 + ((shaftShoulder - 22.4) * (floor + 1)) / n;
       for (let bay = 0; bay < bays; bay++) {
         const left = -22 + (44 * bay) / bays;
         const right = -22 + (44 * (bay + 1)) / bays;
-        const d = 20.04;
+        const d = shaftFace + 0.04;
         const a = face(left, bottom, d),
           b = face(right, bottom, d),
           c = face(right, top, d),
           e = face(left, top, d);
-        const tint = glazing[(floor * 5 + bay * 3 + Math.floor(floor / 6)) % glazing.length];
+        const tint = glazing[(floor * 2 + Math.floor(bay / 4) + Math.floor(floor / 6)) % glazing.length];
         panel(out, [a, b, c], tint);
         panel(out, [a, c, e], tint);
       }
@@ -76,11 +77,11 @@ function towerCurtain(out, detail) {
         beam(
           out,
           'frame',
-          face(-22.3, bottom, 20.14),
-          face(22.3, bottom, 20.14),
+          face(-22.3, bottom, shaftFace + 0.14),
+          face(22.3, bottom, shaftFace + 0.14),
           0.36,
           0.36,
-          steel,
+          shadow,
         );
       if (detail >= 2 && floor % 2 === 0) {
         for (const x of [-1, 1]) {
@@ -89,20 +90,20 @@ function towerCurtain(out, detail) {
         }
       }
     }
-    for (const u of [-21.5, -16.9, 14.7, 21.7]) {
+    for (const u of [-21.5, 21.7]) {
       beam(
         out,
         'frame',
-        face(u, 16.1, 20.29),
-        face(u, 250.45, 20.29),
-        u === -21.5 ? 1.96 : 1.08,
+        face(u, 21.1, shaftFace + 0.23),
+        face(u, shaftShoulder, shaftFace + 0.23),
+        0.84,
         0.61,
-        bright,
+        steel,
       );
     }
     if (detail)
       for (const u of [-12, -8, -4, 0, 4, 8, 12])
-        beam(out, 'frame', face(u, 17.5, 20.11), face(u, 247.3, 20.11), 0.11, 0.1, steel);
+        beam(out, 'frame', face(u, 22.4, shaftFace + 0.11), face(u, shaftShoulder, shaftFace + 0.11), 0.11, 0.1, shadow);
   }
 }
 
@@ -111,9 +112,9 @@ function buildIcon(out, detail) {
     out,
     'stone',
     [
-      [0, -0.8, 0, 83, 70],
-      [0, 2.1, 0, 86, 72],
-      [0, 7.6, 0, 82, 70],
+      [0, -5, 4, 65, 61],
+      [0, 2.1, 4.5, 68, 63],
+      [0, 7.6, 4.5, 64, 61],
     ],
     bright,
   );
@@ -121,8 +122,8 @@ function buildIcon(out, detail) {
     out,
     'glass',
     [
-      [0, 4.4, 0, 79, 67],
-      [0, 13.5, 0, 77, 62],
+      [0, 4.4, 4, 63, 58],
+      [0, 13.5, 4, 61, 56],
     ],
     shadow,
   );
@@ -130,8 +131,8 @@ function buildIcon(out, detail) {
     out,
     'frame',
     [
-      [0, 13.32, 0, 78, 63],
-      [0, 15.55, 0, 74, 60],
+      [0, 13.32, 4, 62, 57],
+      [0, 15.55, 3, 59, 55],
     ],
     steel,
   );
@@ -139,8 +140,8 @@ function buildIcon(out, detail) {
     out,
     'stone',
     [
-      [0, 14.9, 0, 60, 51],
-      [0, 21.0, 0, 53, 43],
+      [0, 13.9, 2.5, 57, 53],
+      [0, 24.0, 1.0, 53, 47],
     ],
     bright,
   );
@@ -148,71 +149,48 @@ function buildIcon(out, detail) {
     out,
     'glass',
     [
-      [0, 18.2, 0, 50, 40],
-      [0, 247.85, 0, 50, 40],
-      [0, 258.65, 0, 44, 35],
+      [0, 21.7, 0, 50, shaftFace * 2],
+      [0, shaftShoulder, 0, 50, shaftFace * 2],
+      [0, 221.0, 0, 47, 43],
     ],
     deep,
   );
   towerCurtain(out, detail);
-  box(out, 'stone', [-25.4, 17.1, -9.8], [-23.4, 252.1, 13.4], bright);
-  box(out, 'frame', [23.4, 17.1, -9.7], [25.5, 255.5, 10.1], steel);
+  box(out, 'stone', [-25.1, 20.1, -9.8], [-23.4, shaftShoulder, 13.4], steel);
+  box(out, 'frame', [23.4, 20.1, -9.7], [25.2, shaftShoulder, 10.1], steel);
   course(
     out,
     'frame',
     [
-      [0, 248.85, 0, 50.4, 40.3],
-      [0, 252.2, 0, 47.5, 39],
-    ],
-    bright,
-  );
-  course(
-    out,
-    'glass',
-    [
-      [-1.4, 252.01, -2, 44.5, 35],
-      [-2.1, 263.2, -2, 39.4, 31.3],
+      [0, shaftShoulder, 0, 50, 45.5],
+      [0, 221.4, 0, 47, 43],
     ],
     shadow,
   );
   course(
     out,
-    'stone',
+    'glass',
     [
-      [-6.2, 262.72, -3.15, 30.1, 32.6],
-      [-10.4, 269.02, -3.2, 22.7, 31.4],
-      [-12.4, 273, -2.85, 13.9, 28.4],
+      [-14.4, 220, -1.2, 17.5, 38],
+      [-14.4, 239.5, -1.6, 17, 37],
     ],
-    bright,
+    shadow,
   );
   course(
     out,
-    'roof',
+    'glass',
     [
-      [6.9, 258.31, -4, 18.6, 27],
-      [6.9, 261.2, -4, 16.9, 24.4],
+      [12.3, 220, -2.2, 22, 40],
+      [13.3, 253.1, -2.5, 19.6, 36.2],
     ],
-    roof,
+    upperGlass,
   );
-  for (const side of [-1, 1]) {
-    beam(
-      out,
-      'frame',
-      [-20.9, 238, side * 20.05],
-      [-17.75, 259.8, side * 15.85 - 2.0],
-      1.65,
-      0.91,
-      bright,
-    );
-    beam(
-      out,
-      'frame',
-      [-17.74, 259.7, side * 15.85 - 2.0],
-      [-16.65, 271.5, side * 13.88 - 2.85],
-      1.77,
-      0.82,
-      bright,
-    );
+  const sail = chamferedRectangle(-5.6, 220, -0.2, 19, 27, 0.8);
+  const slopedCrown = sail.map(([x, , z]) => [x, 273 - ((x + 15.1) * 22.5) / 19, z]);
+  loft(out, 'stone', [sail, slopedCrown], bright);
+  for (const y of [227.5, 234.5, 241.5, 248.5]) {
+    if (y < 239.5) box(out, 'frame', [-23.15, y, -19.6], [-5.65, y + 1.08, 17.8], steel);
+    box(out, 'frame', [2.3, y, -21.9], [23.75, y + 1.08, 17.55], steel);
   }
   for (let j = 0; j < (detail ? 10 : 6); j++) {
     const x = -27 + j * (54 / (detail ? 9 : 5));

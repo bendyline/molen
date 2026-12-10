@@ -30,6 +30,7 @@ const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const check = process.argv.includes('--check');
+const nativeReviewed = frame.terrainEvidence.status === 'native-preview-checked';
 
 function meshFor(build, label, cap) {
   const builder = new MeshBufferBuilder();
@@ -91,23 +92,23 @@ await emit('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z toward the reference-facing facade',
-    origin: 'Building center at assumed grade',
+    origin: 'Mapped Tree of Life canopy center at the Agrifina approach grade',
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: nativeReviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    orientationPolicy: 'mapped-frontage-and-aerial',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: nativeReviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

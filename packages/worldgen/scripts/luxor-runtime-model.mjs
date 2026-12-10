@@ -28,6 +28,17 @@ const bronze = [0.095, 0.108, 0.115],
 const half = 91.44,
   height = 106.68,
   datum = 0.4;
+// Site-relative bottoms, below the retained Mapzen grade under each support.
+// The common entrance datum and all above-grade building elevations stay at their original heights.
+const footing = {
+  pyramid: -1.55,
+  hotel: -2.6,
+  canopyPost: -1.04,
+  sphinxBody: -1.58,
+  sphinxPaw: -1.95,
+  statue: -1.58,
+  obelisk: -2.08,
+};
 const rect = (a, b, c, d) =>
   clockwise([
     [a, b],
@@ -36,8 +47,22 @@ const rect = (a, b, c, d) =>
     [a, d],
   ]);
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+/** Openings and upper sculpture are above this localized extension of the underside. */
+function seatSculpture(y, existingBottom, fittedBottom) {
+  const join = 2.7;
+  if (y >= join) return y;
+  return y + ((join - y) * (fittedBottom - existingBottom)) / (join - existingBottom);
+}
+
 function pyramid(out) {
-  mappedSolid(out, 'stone', rect(-half, -half, half, half), 0, datum, [0.34, 0.34, 0.32]);
+  mappedSolid(
+    out,
+    'stone',
+    rect(-half, -half, half, half),
+    footing.pyramid,
+    datum,
+    [0.34, 0.34, 0.32],
+  );
   const span = (y) => (half * (height - y)) / (height - datum),
     d = out.detail;
   for (let side = 0; side < 4; side++) {
@@ -157,7 +182,7 @@ function northernTowers(out, m) {
     plan = out.detail.level === 'skyline' ? coarsePlan(partPlan(m, base)) : partPlan(m, base),
     baseHeight = 7.2,
     d = out.detail;
-  mappedSolid(out, 'concrete', plan, 0, baseHeight, pale);
+  mappedSolid(out, 'concrete', plan, footing.hotel, baseHeight, pale);
   if (!d.skyline)
     for (const { len, at } of edges(plan)) {
       grid(
@@ -620,7 +645,8 @@ function sphinx(out) {
       rings.push(
         Array.from({ length: out.detail.bodySides }, (_, i) => {
           const a = (-i * Math.PI * 2) / out.detail.bodySides;
-          return [x, b + (t - b) * (0.5 + 0.5 * Math.sin(a)), -0.9 + w * Math.cos(a)];
+          const y = b + (t - b) * (0.5 + 0.5 * Math.sin(a));
+          return [x, seatSculpture(y, 0.1, footing.sphinxBody), -0.9 + w * Math.cos(a)];
         }),
       );
     }
@@ -628,7 +654,8 @@ function sphinx(out) {
   rings.push(
     Array.from({ length: out.detail.bodySides }, (_, i) => {
       const a = (-i * Math.PI * 2) / out.detail.bodySides;
-      return [x, b + (t - b) * (0.5 + 0.5 * Math.sin(a)), -0.9 + w * Math.cos(a)];
+      const y = b + (t - b) * (0.5 + 0.5 * Math.sin(a));
+      return [x, seatSculpture(y, 0.1, footing.sphinxBody), -0.9 + w * Math.cos(a)];
     }),
   );
   loft(out, 'concrete', rings, sand);
@@ -644,13 +671,22 @@ function sphinx(out) {
       r.push(
         Array.from({ length: out.detail.pawSides }, (_, i) => {
           const a = (-i * Math.PI * 2) / out.detail.pawSides;
-          return [x, 0.2 + wy + wy * Math.sin(a), z + wz * Math.cos(a)];
+          const y = 0.2 + wy + wy * Math.sin(a);
+          return [x, seatSculpture(y, 0.2, footing.sphinxPaw), z + wz * Math.cos(a)];
         }),
       );
     }
     loft(out, 'concrete', r, sand);
-    for (let j = 0; j < 4; j++)
-      sphere(out, 'concrete', [176.3, 1.9, z - 3 + j * 2], [2.05, 1.7, 0.98], sand, 48, 24);
+    for (let j = 0; j < 4; j++) {
+      const toe = [176.3, z - 3 + j * 2];
+      sphere(out, 'concrete', [toe[0], 1.9, toe[1]], [2.05, 1.7, 0.98], sand);
+      loft(
+        out,
+        'concrete',
+        [radialRing(footing.sphinxPaw, 1.5, 0.68, 8, toe), radialRing(0.85, 1.5, 0.68, 8, toe)],
+        sand,
+      );
+    }
     for (let j = 1; j < 4; j++)
       tubePath(
         out,
@@ -669,7 +705,7 @@ function sphinx(out) {
   const small = Object.assign(rotatedBuilder(out, Math.PI / 2, [157, 0, -0.9]), {
     detail: out.detail,
   });
-  box(small, 'concrete', [-1.1, 0, -0.8], [1.1, 1.1, 1.0], sand);
+  box(small, 'concrete', [-1.1, footing.statue, -0.8], [1.1, 1.1, 1.0], sand);
   loft(
     small,
     'concrete',
@@ -683,7 +719,13 @@ function sphinx(out) {
   mappedSolid(out, 'concrete', rect(86.2, -17.7, 99, 16.5), 6.3, 7.0, pale);
   for (const z of [-15.5, 13.8])
     for (const x of [91.8, 98])
-      box(out, 'concrete', [x - 0.25, 0, z - 0.25], [x + 0.25, 6.3, z + 0.25], pale);
+      box(
+        out,
+        'concrete',
+        [x - 0.25, footing.canopyPost, z - 0.25],
+        [x + 0.25, 6.3, z + 0.25],
+        pale,
+      );
   grid(
     out,
     [
@@ -703,7 +745,12 @@ function obelisk(out) {
   const center = [223.7, -1.45];
   const ring = (y, w) =>
     rect(center[0] - w, center[1] - w, center[0] + w, center[1] + w).map(([x, z]) => [x, y, z]);
-  loft(out, 'concrete', [ring(0, 5.25), ring(2.5, 5.25), ring(3.2, 4.6), ring(38, 2.8)], sand);
+  loft(
+    out,
+    'concrete',
+    [ring(footing.obelisk, 5.25), ring(2.5, 5.25), ring(3.2, 4.6), ring(38, 2.8)],
+    sand,
+  );
   const base = ring(38, 2.8),
     tip = [center[0], 42.67, center[1]];
   for (let i = 0; i < 4; i++)
@@ -962,17 +1009,18 @@ function farSphinx(out) {
     sections.map(([x, w, b, t]) =>
       Array.from({ length: n }, (_, i) => {
         const a = (-i * Math.PI * 2) / n;
-        return [x, b + (t - b) * (0.5 + 0.5 * Math.sin(a)), -0.9 + w * Math.cos(a)];
+        const y = b + (t - b) * (0.5 + 0.5 * Math.sin(a));
+        return [x, seatSculpture(y, 0.1, footing.sphinxBody), -0.9 + w * Math.cos(a)];
       }),
     ),
     sand,
   );
   for (const side of [-1, 1]) {
     const z = -0.9 + side * 8.25;
-    box(out, 'concrete', [139, 0.2, z - 4], [178.35, 6.8, z + 4], sand);
+    box(out, 'concrete', [139, footing.sphinxPaw, z - 4], [178.35, 6.8, z + 4], sand);
   }
   const local = Object.assign(rotatedBuilder(out, Math.PI / 2, [142, 0, -0.9]), { detail: d }),
-    hn = d.level === 'skyline' ? 8 : 12;
+    hn = d.level === 'skyline' ? 7 : 12;
   loft(
     local,
     'concrete',
@@ -1012,8 +1060,8 @@ function farSphinx(out) {
   // Canopy and two coarse supports remain attached to the pyramid entrance.
   mappedSolid(out, 'concrete', rect(86.2, -17.7, 99, 16.5), 6.3, 7, pale);
   for (const z of [-15.5, 13.8])
-    box(out, 'concrete', [97.75, 0, z - 0.25], [98.25, 6.3, z + 0.25], pale);
-  box(out, 'concrete', [155.9, 0, -2], [158.1, 8.4, 0.1], sand);
+    box(out, 'concrete', [97.75, footing.canopyPost, z - 0.25], [98.25, 6.3, z + 0.25], pale);
+  box(out, 'concrete', [155.9, footing.statue, -2], [158.1, 8.4, 0.1], sand);
   if (d.level === 'district') {
     for (const side of [-1, 1]) {
       const p = (x, y) => [x, y, 4.43],

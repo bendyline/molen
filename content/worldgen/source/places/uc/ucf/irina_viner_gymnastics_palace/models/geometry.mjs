@@ -15,12 +15,12 @@ export const surfaces = {
     roughness: 0.43,
     metallic: 0.4,
   },
-  underside: {
-    slot: 'wall',
-    localRef: 'palette:#9d8050',
-    name: 'muted warm eave soffit',
-    roughness: 0.68,
-    metallic: 0.13,
+  mirrored: {
+    slot: 'window',
+    localRef: 'palette:#688492',
+    name: 'mirrored upper curtain wall',
+    roughness: 0.29,
+    metallic: 0.23,
   },
   glazing: {
     slot: 'window',
@@ -33,141 +33,166 @@ export const surfaces = {
     doubleSided: true,
   },
 };
-const gold = [0.76, 0.59, 0.27];
-const silver = [0.61, 0.66, 0.65];
-const goldShadow = [0.44, 0.32, 0.16];
-const gray = [0.51, 0.51, 0.48];
-const grayDark = [0.31, 0.33, 0.32];
+const gold = [0.75, 0.57, 0.28];
+const silver = [0.68, 0.71, 0.72];
+const shadow = [0.40, 0.42, 0.40];
+const concrete = [0.62, 0.61, 0.57];
 const glass = [
-  [0.32, 0.45, 0.48],
-  [0.36, 0.49, 0.53],
-  [0.39, 0.52, 0.53],
+  [0.29, 0.42, 0.48],
+  [0.32, 0.45, 0.50],
+  [0.36, 0.48, 0.54],
 ];
-const crest = [19.8, 28.1, 38.9, 34.3, 22.1, 18.2, 28.7, 32.8, 26.4, 19.8];
 
-function interpolated(list, t) {
-  const u = t * (list.length - 1);
-  const i = Math.floor(u);
-  const f = u - i;
-  const a = list[i],
-    b = list[Math.min(i + 1, list.length - 1)];
-  const m0 = (b - list[Math.max(0, i - 1)]) / 2;
-  const m1 = (list[Math.min(list.length - 1, i + 2)] - a) / 2;
-  return ((2 * (a - b) + m0 + m1) * f + (3 * (b - a) - 2 * m0 - m1)) * f * f + m0 * f + a;
+const halfLength = 69.25;
+const halfWidth = 45.56;
+const wallLength = 65.46;
+const wallWidth = 43.73;
+const roofStations = [
+  [0.000, 26.2], [0.040, 24.7], [0.126, 28.2], [0.218, 25.1],
+  [0.320, 28.5], [0.410, 24.8], [0.515, 30.2], [0.614, 25.1],
+  [0.709, 33.5], [0.805, 25.5], [0.902, 37.0], [0.945, 34.9],
+];
+
+const ease = (t) => t * t * (3 - 2 * t);
+const mix = (a, b, t) => a + (b - a) * t;
+
+function crestAt(t) {
+  const end = roofStations.findIndex(([station]) => station >= t);
+  if (end === 0) return roofStations[0][1];
+  if (end < 0) return roofStations.at(-1)[1];
+  const [a, y0] = roofStations[end - 1];
+  const [b, y1] = roofStations[end];
+  return mix(y0, y1, ease((t - a) / (b - a)));
+}
+
+function endArch(v) {
+  return 0.28 + 10.8 * Math.pow(Math.sin(Math.PI * v), 0.87);
 }
 
 function roofPoint(t, v) {
-  const x = (t - 0.5) * 113;
-  const z = -46 + 94 * v + Math.sin(t * Math.PI) * 5 * v * v;
-  const wave = interpolated(crest, t) - 23.4;
-  const y =
-    23.4 +
-    wave * (0.13 + 0.87 * Math.pow(v, 2.5)) +
-    3.6 * Math.sin(v * Math.PI) +
-    1.15 * Math.sin(t * 2 * Math.PI) * Math.sin(v * Math.PI);
-  return [x, y, z];
+  const across = 2 * v - 1;
+  const edge = Math.abs(across);
+  const roll = ease(Math.max(0, (t - 0.945) / 0.055));
+  const outerY = crestAt(t);
+  const bodyY = 23.2 + (outerY - 23.2) * (0.72 + 0.28 * edge) + 1.25 * (1 - edge);
+  const z = across * (halfWidth + (1.6 + (outerY - 24) * 0.13) * (1 - roll));
+  return [(t * 2 - 1) * halfLength, mix(bodyY, endArch(v), roll), z];
 }
 
-function surface(out, slot, p, color, reverse = false) {
-  const ordered = reverse ? [...p].reverse() : p;
+function surface(out, slot, points, color, reverse = false) {
+  const ordered = reverse ? [...points].reverse() : points;
   quad(out, slot, ordered, normalFor(...ordered.slice(0, 3)), color);
 }
 
+function eave(t, front) {
+  const [x, y] = roofPoint(t, front ? 1 : 0);
+  const drop = Math.min(y - 0.14, 5.4 + Math.max(0, (y - 25) * 0.16));
+  return [x, y - drop, front ? wallWidth - 0.14 : -wallWidth + 0.14];
+}
+
 function ribbon(out, detail) {
-  const sections = { master: 68, district: 34, skyline: 17 }[detail];
-  const cross = { master: 10, district: 6, skyline: 4 }[detail];
-  const drop = ([x, y, z]) => [x, y - 1.94, z];
-  for (let i = 0; i < sections; i++) {
-    const a = i / sections,
-      b = (i + 1) / sections;
-    for (let j = 0; j < cross; j++) {
-      const v = j / cross,
-        w = (j + 1) / cross;
-      const strip = [roofPoint(a, v), roofPoint(a, w), roofPoint(b, w), roofPoint(b, v)];
-      const isGold = j >= cross - 2 || tintedSide(a, j, cross);
-      surface(out, isGold ? 'gold' : 'silver', strip, isGold ? gold : silver);
-      if (j >= cross - 2) surface(out, 'underside', strip.map(drop), goldShadow, true);
+  const divisions = { master: 68, district: 33, skyline: 17 }[detail];
+  const bands = { master: 9, district: 5, skyline: 4 }[detail];
+  const stations = [...new Set([
+    ...roofStations.map(([station]) => station),
+    ...Array.from({ length: divisions + 1 }, (_, i) => i / divisions),
+  ])].sort((a, b) => a - b);
+  for (let i = 1; i < stations.length; i++) {
+    const a = stations[i - 1];
+    const b = stations[i];
+    for (let j = 0; j < bands; j++) {
+      const v = j / bands;
+      const w = (j + 1) / bands;
+      surface(out, 'silver', [roofPoint(a, v), roofPoint(a, w), roofPoint(b, w), roofPoint(b, v)], silver);
     }
-    const p = roofPoint(a, 1),
-      q = roofPoint(b, 1);
-    const behind = (point) => [point[0], point[1] - 2.65, point[2] - 1.15];
-    surface(out, 'gold', [behind(p), behind(q), q, p], gold);
-    if (detail === 'master') {
-      const upper = p.map((v, n) => (n === 1 ? v + 0.034 : v));
-      const end = roofPoint(a, 0.81).map((v, n) => (n === 1 ? v + 0.034 : v));
-      surface(
-        out,
-        'gold',
-        [end, upper, [upper[0] + 0.041, upper[1], upper[2]], [end[0] + 0.041, end[1], end[2]]],
-        [0.67, 0.49, 0.2],
-      );
+    for (const front of [false, true]) {
+      const v = front ? 1 : 0;
+      const p = roofPoint(a, v);
+      const q = roofPoint(b, v);
+      surface(out, 'gold', [p, q, eave(b, front), eave(a, front)], gold, front);
     }
-  }
-  for (const t of [0, 1]) {
-    const p = roofPoint(t, 0),
-      q = roofPoint(t, 1);
-    surface(out, 'silver', [drop(p), drop(q), q, p], silver, t === 0);
   }
 }
 
-function tintedSide(t, j, count) {
-  return t > 0.69 && j > count * 0.49;
-}
-
-function court(out, detail) {
-  box(out, 'base', [-57.1, 0, -47], [57.2, 0.45, 49], gray);
-  box(out, 'panel', [-53.1, 0.45, -43.4], [53.1, 14.4, 28], grayDark);
-  box(out, 'panel', [-52.8, 14.35, -43.3], [52.8, 19.9, 20], gray);
-  box(out, 'panel', [-53.9, 0.45, 29.4], [53.9, 2.5, 42.5], grayDark);
-  const count = { master: 56, district: 25, skyline: 15 }[detail];
-  const rows = detail === 'master' ? 6 : detail === 'district' ? 4 : 2;
-  const wall = (t, h) => {
-    const [x, y, z] = roofPoint(t, 0.94);
-    return [x, 0.55 + h * (y - 2.63), z - 0.7];
+function longFacade(out, detail, front) {
+  const count = { master: 56, district: 32, skyline: 18 }[detail];
+  const rows = detail === 'master' ? 5 : detail === 'district' ? 3 : 2;
+  const typicalHeight = { master: 3.85, district: 6.1, skyline: 8.1 }[detail];
+  const z = front ? wallWidth : -wallWidth;
+  const outward = front ? 1 : -1;
+  const facade = (t, row, depth = 0) => {
+    const x = (2 * t - 1) * wallLength;
+    const top = eave((x / halfLength + 1) / 2, front)[1] + 0.18;
+    const rowHeight = Math.min(typicalHeight, (top - 0.48) / (rows - 0.44));
+    const y = row === rows ? top : 0.48 + row * rowHeight;
+    return [x, y, z + outward * depth];
   };
   for (let i = 0; i < count; i++) {
-    const t = i / count,
-      u = (i + 1) / count;
+    const a = i / count;
+    const b = (i + 1) / count;
     for (let j = 0; j < rows; j++) {
-      const lo = j / rows,
-        hi = (j + 1) / rows;
-      const p = wall(t, lo),
-        q = wall(u, lo),
-        r = wall(u, hi),
-        s = wall(t, hi);
-      surface(out, 'glazing', [p, q, r, s], glass[(i + 2 * j) % glass.length]);
-      const edge = ([x, y, z]) => [x, y, z + 0.066];
-      const cap = ([x, y, z]) => [x, y + 0.065, z + 0.066];
-      surface(out, 'trim', [edge(p), edge(q), cap(q), cap(p)], silver);
+      const opaque = !front && j > 0 && i % 7 >= 4 && i < count * 0.56;
+      const slot = opaque ? 'panel' : j > 0 ? 'mirrored' : 'glazing';
+      surface(out, slot, [facade(a,j),facade(b,j),facade(b,j+1),facade(a,j+1)],
+        opaque ? shadow : glass[(i + 2*j) % glass.length], !front);
+      if (detail !== 'skyline' && j > 0) {
+        const p = facade(a,j,0.055);
+        const q = facade(b,j,0.055);
+        const raised = ([x,y,z]) => [x,y+0.054,z];
+        surface(out, 'trim', [p,q,raised(q),raised(p)], silver, !front);
+      }
     }
-    if (detail === 'skyline') continue;
-    const p = wall(t, 0),
-      q = wall(t, 1);
-    const fixed = ([x, y, z]) => [x + 0.081, y, z + 0.11];
-    surface(
-      out,
-      'trim',
-      [[p[0], p[1], p[2] + 0.11], fixed(p), fixed(q), [q[0], q[1], q[2] + 0.11]],
-      silver,
-    );
+    if (detail !== 'skyline') {
+      const p = facade(a,0,0.096);
+      const q = facade(a,rows,0.096);
+      const widened = ([x,y,z]) => [x+0.068,y,z];
+      surface(out, 'trim', [p,widened(p),widened(q),q], silver, !front);
+    }
   }
-  for (const sign of [-1, 1]) {
-    const x = sign * 54.3;
-    box(out, 'glazing', [x - 0.04, 0.54, -43.7], [x + 0.05, 21.6, 32.8], glass[0]);
-    if (detail === 'skyline') continue;
-    for (let z = -42; z <= 31; z += 4)
-      box(out, 'trim', [x - 0.09, 0.53, z], [x + 0.11, 21.62, z + 0.065], silver);
+}
+
+function shortFacade(out, detail, tallEnd) {
+  const count = detail === 'master' ? 29 : detail === 'district' ? 14 : 8;
+  const x = tallEnd ? halfLength - 0.21 : -wallLength;
+  const top = (v) => tallEnd ? endArch(v) : roofPoint(0,v)[1] - 2.35;
+  const point = (v, y) => [x,y,-halfWidth + v * 2 * halfWidth];
+  for (let i = 0; i < count; i++) {
+    const a = i / count;
+    const b = (i + 1) / count;
+    const p = roofPoint(0,a);
+    const q = roofPoint(0,b);
+    const low = 0.12;
+    surface(out, 'glazing', [point(a,low),point(b,low),point(b,top(b)),point(a,top(a))], glass[i%glass.length], tallEnd);
+    if (!tallEnd) surface(out, 'silver', [p,point(a,top(a)),point(b,top(b)),q], silver);
+    if (detail !== 'skyline' && i > 0) {
+      const z = -halfWidth + a * 2 * halfWidth;
+      box(out, 'trim', [x-0.09,low,z],[x+0.09,top(a),z+0.061], silver);
+    }
   }
-  if (detail === 'skyline') return;
-  for (let i = 0; i < 4; i++) {
-    const x = -5 + i * 5.1;
-    box(out, 'base', [x, 0.46, 48], [x + 4.24, 1.02, 52.4], gray);
+}
+
+function concourse(out, detail) {
+  box(out, 'base', [-69.3,0,-45.8],[69.3,0.47,45.8], concrete);
+  box(out, 'panel', [-60.1,0.47,-38.4],[61.5,18.05,33.2], shadow);
+  box(out, 'panel', [-63,0.47,34.9],[65.9,16.0,39.1], shadow);
+  for (const x of [11.5,27.0,42.5]) {
+    box(out, 'base',[x-5.2,0.22,45.75],[x+5.2,0.48,46.6],concrete);
+    box(out, 'glazing',[x-5,0.48,43.81],[x+5,4.02,43.88],glass[0]);
+    if (detail !== 'skyline') {
+      for (let bay = 0; bay <= 5; bay++) {
+        const jamb = x-5+bay*2;
+        box(out, 'trim',[jamb,0.48,43.88],[jamb+0.075,4.04,43.95],silver);
+      }
+      box(out, 'trim',[x-5,4.01,43.88],[x+5,4.09,43.95],silver);
+    }
   }
 }
 
 function palace(out, detail) {
-  court(out, detail);
+  concourse(out, detail);
   ribbon(out, detail);
+  for (const front of [false,true]) longFacade(out, detail, front);
+  for (const tallEnd of [false,true]) shortFacade(out, detail, tallEnd);
 }
 export const buildModel = (out) => palace(out, 'master');
 export const buildDistrict = (out) => palace(out, 'district');

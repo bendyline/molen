@@ -32,28 +32,30 @@ const rust = ['965e4e', '9a705e', 'a57964', '865954'].map(rgb);
 const glazing = ['465a60', '576d72', '607986', '53686c'].map(rgb);
 const green = rgb('82916d');
 const slabY = 41.75;
+export const footingY = -2.75;
 const plan = [
-  [-68, 34],
-  [-59, 44],
-  [-29, 47],
-  [25, 47],
-  [47, 42],
-  [64, 38],
-  [68, -55],
-  [52, -67],
-  [-54, -67],
-  [-68, -54],
+  [-84, 43],
+  [-80, 46],
+  [-55, 46],
+  [61, 46],
+  [82, 43],
+  [85, 37],
+  [85, -42],
+  [82, -44],
+  [-82, -44],
+  [-85, -41],
 ];
 
 const folds = [
-  { x: -73, tipZ: 46, tipY: 40.6, foldZ: 17, foldY: 42.24 },
-  { x: -61, tipZ: 64, tipY: 44.5, foldZ: 21, foldY: 43.9 },
-  { x: -40, tipZ: 75, tipY: 47.4, foldZ: 23, foldY: 44.3 },
-  { x: -20, tipZ: 65, tipY: 42.7, foldZ: 18, foldY: 42.25 },
-  { x: 4, tipZ: 72, tipY: 45.9, foldZ: 22, foldY: 44.7 },
-  { x: 24, tipZ: 62, tipY: 43.7, foldZ: 20, foldY: 42.4 },
-  { x: 49, tipZ: 70, tipY: 46.4, foldZ: 14, foldY: 43.55 },
-  { x: 70, tipZ: 51, tipY: 41.4, foldZ: 13, foldY: 42.15 },
+  { x: -88, tipZ: 52, tipY: 40.6, foldZ: 20, foldY: 42.24 },
+  { x: -62, tipZ: 75, tipY: 47.4, foldZ: 23, foldY: 44.3 },
+  { x: -43, tipZ: 61, tipY: 42.7, foldZ: 19, foldY: 42.25 },
+  { x: -22, tipZ: 72, tipY: 45.9, foldZ: 22, foldY: 44.7 },
+  { x: -2, tipZ: 61, tipY: 43.7, foldZ: 20, foldY: 42.4 },
+  { x: 22, tipZ: 71, tipY: 46.4, foldZ: 17, foldY: 43.55 },
+  { x: 43, tipZ: 60, tipY: 42.6, foldZ: 19, foldY: 42.3 },
+  { x: 64, tipZ: 69, tipY: 44.5, foldZ: 18, foldY: 43.9 },
+  { x: 88, tipZ: 53, tipY: 41.4, foldZ: 17, foldY: 42.15 },
 ];
 
 const levels = {
@@ -161,7 +163,7 @@ function starScreen(out, F, options, index, front) {
 
 function hall(out, options, tier) {
   const fine = tier === 'street' || tier === 'closeup';
-  extrude(out, 'ground', plan, 0, 1.68, stone, { top: false });
+  extrude(out, 'ground', plan, footingY, 1.68, stone, { top: false });
   extrude(out, 'wall', plan, 16.4, slabY - 0.64, plaster, { top: false });
   extrude(out, 'edge', plan, slabY - 0.64, slabY, gray, { top: false });
   fan(
@@ -204,8 +206,8 @@ function canopy(out, options, tier) {
     const frontB = [b.x, b.tipY, b.tipZ];
     const midA = [a.x, a.foldY, a.foldZ];
     const midB = [b.x, b.foldY, b.foldZ];
-    const rearA = [a.x, 41.86, -27];
-    const rearB = [b.x, 41.86, -27];
+    const rearA = [a.x, 41.86, -34];
+    const rearB = [b.x, 41.86, -34];
     const faceColor = i < 5 ? cobalt : rust;
     const slot = i < 5 ? 'cobalt' : 'bronze';
     for (let j = 0; j < options.roofPanels; j++) {
@@ -242,21 +244,23 @@ function canopy(out, options, tier) {
 
 function plaza(out, options, tier) {
   const steps = options.steps;
-  abox(out, 'ground', [-51.7, 0, 43.2], [44.4, 0.19, 82], stone);
-  abox(out, 'ground', [-57, 0, 38.8], [46, 1.68, 51.8], stone);
+  abox(out, 'ground', [-83, -1.65, 43.2], [83, 0.19, 81], stone);
+  abox(out, 'ground', [-82, -1.65, 41.5], [82, 1.68, 55.5], stone);
+  const run = 15.3;
+  const toe = 70.8;
   for (let i = 0; i < steps; i++) {
-    const front = 61.1 - (9.3 * i) / steps;
+    const front = toe - (run * i) / steps;
     const height = 0.19 + (1.49 * (i + 1)) / steps;
-    abox(out, 'ground', [-37.2, 0.16, front - 9.3 / steps], [37.2, height, front], stone);
+    abox(out, 'ground', [-81, 0.16, front - run / steps], [81, height, front], stone);
   }
-  abox(out, 'lawn', [-64.6, 0, 49], [-52, 0.17, 77], green);
-  abox(out, 'lawn', [47, 0, 46.7], [58.4, 0.17, 70], green);
+  abox(out, 'lawn', [-83, -0.24, 71.6], [-68, 0.24, 79], green);
+  abox(out, 'lawn', [69, -0.24, 71.6], [83, 0.24, 79], green);
   if (tier === 'street' || tier === 'closeup') {
-    for (const x of [-37, -24.7, 24.7, 37]) {
-      beam(out, 'edge', [x, 1.25, 61], [x, 2.73, 51.7], 0.08, 0.08, gray);
-      for (let i = 0; i < 4; i++) {
-        const z = 61 - 3.1 * i;
-        const y = 0.18 + 0.49 * i;
+    for (const x of [-79, -47, -16, 16, 47, 79]) {
+      beam(out, 'edge', [x, 1.25, toe], [x, 2.73, toe - run], 0.08, 0.08, gray);
+      for (let i = 0; i < 5; i++) {
+        const z = toe - (run * i) / 4;
+        const y = 0.19 + (1.49 * i) / 4;
         beam(out, 'edge', [x, y, z], [x, y + 1.05, z], 0.08, 0.08, gray);
       }
     }

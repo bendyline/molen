@@ -1,5 +1,5 @@
 # Dubai Frame
 
-Two tall gold-clad rhomboidal piers, a wide empty center, a glazed skybridge, low gallery podium and bronze ring ornament on the bright panels.
+Two gold-clad rhomboidal piers, a clear central opening, a glazed skybridge and a low gallery podium with a centered northeast vestibule. The gallery follows the mapped Zabeel Park plan. The +Z face looks southwest toward modern Dubai.
 
-Local +X runs approximately southeast along the width and +Z faces southwest toward New Dubai. The draft bearing follows the published opposing viewpoints and awaits a mapped footprint bearing. Pending native viewer footprint, terrain contact and overlap review.
+[Model review](geometry-review.md) · [Map controls](site-reference.json) · [Native placement review](native-placement-review.json) · [Reference rights](reference-rights/sources.json)

@@ -1,0 +1,333 @@
+{
+  "id": "eremitage_hunting_lodge",
+  "planId": "eremitage_hunting_lodge",
+  "assetId": "molen.worldgen.structure.eremitage_hunting_lodge",
+  "title": "Eremitage Hunting Lodge / Eremitageslottet",
+  "category": "historic-hunting-lodge",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/25594687",
+  "referenceCoordinate": {
+    "longitude": 12.571470737457275,
+    "latitude": 55.79521740721541
+  },
+  "visualBrief": "Independently mapped Eremitage Hunting Lodge within UNESCO1469-003: pale warm sandstone, rusticated lower floor, white multi-pane frames, paired upper columns, recessed western central doors/niches, supported balcony, two curved pediments, three copper dormers, green patinated mansard slopes, weathered brown upper hip, paired masonry chimneys and directly attached west entrance flight. Sculpture and carved relief are compact medium-fi silhouettes. Larger terrace retaining walls, lower formal stair, park roads, trees and lakes are separate stock context.",
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1469/",
+    "https://denkongeligesamling.dk/eremitageslottet/",
+    "https://www.openstreetmap.org/way/25594687",
+    "https://commons.wikimedia.org/wiki/File:Eremitageslottet_(vestansigt),_J%C3%A6gersborg_Dyrehave,_2020-06-23,_yj.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eremitage_Hunting_Lodge_Dyrehaven.jpg",
+    "https://slks.dk/omraader/slotte-og-ejendomme/slotte-og-anlaeg/eremitageslottet"
+  ],
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3b/eremitage_hunting_lodge/models/lodge.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "eremitage-hunting-lodge",
+    "title": "Eremitage Hunting Lodge",
+    "asset": "molen.worldgen.structure.eremitage_hunting_lodge",
+    "anchor": [
+      12.571470737457275,
+      55.79521740721541
+    ],
+    "heading": -1.394087476483317,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 39.01037591069471,
+    "bounds": [
+      12.571294673633576,
+      55.79507203819407,
+      12.571641436862945,
+      55.79536202229022
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -9.63084235804185,
+          -5.982388960586662
+        ],
+        [
+          9.630821438010713,
+          -5.952882845896481
+        ],
+        [
+          9.71343893236511,
+          5.997138348367877
+        ],
+        [
+          3.422711725801037,
+          5.896817219121373
+        ],
+        [
+          3.481724174221073,
+          5.566347496972576
+        ],
+        [
+          -3.6646835624980203,
+          5.483730107648056
+        ],
+        [
+          -3.7059922717982876,
+          6.669880359808622
+        ],
+        [
+          -8.120123557780135,
+          6.563657974784911
+        ],
+        [
+          -8.00209866087867,
+          5.9027185301435106
+        ],
+        [
+          -9.713459718438253,
+          5.938126010478635
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact named Eremitageslottet way/25594687, archive35184397683519; adjacent formal terraces, park paths and roads are preserved."
+    },
+    "source": "https://www.openstreetmap.org/way/25594687",
+    "note": "Independent named Eremitage Hunting Lodge and directly attached western entrance flight. West facade signed by explicitly labeled daylight photo. Heights, roof and reduced ornamental sculpture are photo-derived; full formal terrace and lower staircase remain separate. All park paths, water, vegetation and terrain are preserved.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:73adcb71aed70576c18159ebc23a4d884a7ed350b1011403611fe09a2553f3f9"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.88
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.8
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.72
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 0.3,
+    "level": "skyline",
+    "module": "content/worldgen/source/places/u3/u3b/eremitage_hunting_lodge/models/lodge.mjs",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.88
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.72
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "western-front",
+      "position": [
+        -14,
+        7,
+        32
+      ],
+      "lookAt": [
+        0,
+        7,
+        2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "stair-and-balcony",
+      "position": [
+        4,
+        3,
+        18
+      ],
+      "lookAt": [
+        0,
+        4.5,
+        5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "copper-roof",
+      "position": [
+        16,
+        19,
+        24
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "side-and-rear",
+      "position": [
+        24,
+        14,
+        -24
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 48
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.55,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7,
+        0
+      ]
+    }
+  },
+  "reviewStatus": "See hash-bound qa.json after installed review.",
+  "limitations": [
+    "Exact named stock owner signs the building position and footprint; the explicit western-facade photograph resolves orientation. Heights, floor datums, roof profile and molding sizes are ordinary-photo reconstruction, not measured survey.",
+    "Both saved daylight views depict the western front and one short return. Five regular rear window axes and the unseen rear dormer are conservative reconstruction; rear sculptural program and interior are not claimed.",
+    "The principal reference shows restored pale warm sandstone, white timber and copper patina. Roof sculpture, niche figures, crowns, garlands and heraldic relief are reduced to medium-fi geometric motifs; fine iconography and inscriptions are not reproduced.",
+    "Only the lodge and directly attached entrance flight are modeled. The much larger lower formal terrace, curved retaining walls, lion/ball statues and lower stair remain independent and unreviewed; their missing stock detail is not replaced by a fabricated broad pad.",
+    "Stock terrain varies about0.48m across the owner. The small continuous foundation overlaps unchanged grade and the west flight meets the current native approach; no terrain, path, water or vegetation data are edited. Absolute elevation is a stock visual-contact datum, not a surveyed palace level."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.985995292663574,
+      -0.550000011920929,
+      -6.36604118347168
+    ],
+    "max": [
+      9.985995292663574,
+      16.139999389648438,
+      9.270000457763672
+    ]
+  },
+  "size": [
+    19.97199058532715,
+    16.689999401569366,
+    15.636041641235352
+  ],
+  "mesh": {
+    "triangles": 7693,
+    "vertices": 15399,
+    "materials": 4,
+    "bytes": 649588,
+    "sha256": "sha256:2c1bba4477be5cd378a69d3e1060b1296a6c7619655e8b1650b7b58ad3294406"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

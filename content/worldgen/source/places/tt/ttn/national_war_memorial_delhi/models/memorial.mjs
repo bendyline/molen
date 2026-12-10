@@ -24,8 +24,8 @@ const darkerClay = rgb('a8624b');
 const plinth = rgb('b28770');
 const path = rgb('c7b19a');
 const joint = rgb('b4a08d');
-const roof = rgb('b9aa91');
 const lawn = rgb('8a985f');
+const plantedRoof = rgb('697749');
 const bronze = rgb('806047');
 const leaf = [rgb('68844b'), rgb('749151'), rgb('788f59')];
 const bark = rgb('a38a6c');
@@ -145,18 +145,20 @@ function obelisk(out, segments, close) {
 }
 
 function galleries(out, arcSteps, detail) {
-  const width = TAU / 6;
+  const westOpening = 0.24;
+  const from = Math.PI / 2 + westOpening;
+  const width = (TAU - 2 * westOpening) / 6;
   for (let i = 0; i < 6; i++) {
-    const a = i * width + 0.08;
-    const b = (i + 1) * width - 0.08;
-    curvedWall(out, 'stone', 26.6, 0.65, court, -0.22, a, b, arcSteps, darkerClay);
-    band(out, 'paving', [22.7, 27.28], [-0.23, -0.22], a, b, arcSteps, roof);
+    const a = from + i * width + 0.035;
+    const b = from + (i + 1) * width - 0.035;
+    curvedWall(out, 'stone', 39.48, 0.52, court, -0.22, a, b, arcSteps, darkerClay);
+    band(out, 'lawn', [33.25, 40], [-0.25, -0.19], a, b, arcSteps, plantedRoof);
     if (!detail) continue;
     const midpoint = (a + b) / 2;
     curvedWall(
       out,
       'bronze',
-      26.49,
+      39.38,
       0.1,
       court + 0.52,
       court + 2.18,
@@ -166,7 +168,7 @@ function galleries(out, arcSteps, detail) {
       bronze,
     );
     for (const angle of [a + 0.06, midpoint, b - 0.06]) {
-      const [x, , z] = point(23, angle, 0);
+      const [x, , z] = point(33.65, angle, 0);
       box(out, 'stone', [x - 0.22, court, z - 0.22], [x + 0.22, -0.23, z + 0.22], clay);
     }
   }
@@ -174,11 +176,11 @@ function galleries(out, arcSteps, detail) {
 
 function sacrifice(out, steps, detail) {
   for (let sector = 0; sector < 8; sector++) {
-    const a = (sector * TAU) / 8 + 0.045;
-    const b = ((sector + 1) * TAU) / 8 - 0.045;
+    const a = (sector * TAU) / 8 + (sector === 2 ? 0.25 : 0.045);
+    const b = ((sector + 1) * TAU) / 8 - (sector === 1 ? 0.25 : 0.045);
     for (const [r, bottom, top] of [
-      [42.5, -2.52, -0.83],
-      [52.5, -1.54, 0.24],
+      [48.4, -2.08, -0.33],
+      [58.5, -1.36, 0.29],
     ]) {
       curvedWall(out, 'granite', r, 0.87, bottom, top, a, b, steps, clay);
       if (!detail) continue;
@@ -230,28 +232,44 @@ function sentinelTrees(out, detail) {
   }
 }
 
+function westApproach(out) {
+  const stations = [[86.9, 0.025, 8.3], [104, 0.02, 7.9], [126, -0.19, 5.9], [139.25, -0.32, 5.7]];
+  for (let i = 1; i < stations.length; i++) {
+    const [from, low, a] = stations[i - 1];
+    const [to, high, b] = stations[i];
+    quad4(out, 'paving', [-a, low, from], [-b, high, to], [b, high, to], [a, low, from], path);
+  }
+}
+
 export function buildMemorial(out, detail = 'street') {
   const close = detail === 'street';
   const skyline = detail === 'skyline';
-  const segments = skyline ? 16 : close ? 48 : 32;
-  const a = Math.PI / 2 + 0.1;
-  const b = a + TAU - 0.2;
+  const segments = skyline ? 15 : close ? 48 : 32;
   profile(
     out,
     [
-      [court - 0.19, 22.65, 22.65],
-      [court, 22.65, 22.65, 'paving', path],
+      [court - 0.19, 19.5, 19.5],
+      [court, 19.5, 19.5, 'paving', path],
     ],
     segments,
   );
-  band(out, 'paving', [22.65, 41.8], [court, -2.52], 0, TAU, segments, joint);
-  band(out, 'lawn', [41.8, 52.2], [-2.52, -1.5], a, b, segments, lawn);
-  band(out, 'lawn', [52.2, 71.2], [-1.5, -0.04], a, b, segments, lawn);
-  band(out, 'paving', [71.2, 77.6], [-0.04, -0.01], 0, TAU, segments, path);
-  band(out, 'lawn', [77.6, 105], [-0.01, -0.04], 0, TAU, segments, lawn);
-  band(out, 'paving', [41.8, 52.2], [-2.52, -1.5], b, a + TAU, 2, path);
-  band(out, 'paving', [52.2, 71.2], [-1.5, -0.04], b, a + TAU, 2, path);
-  box(out, 'paving', [-6.1, -0.16, 77.5], [6.1, 0.025, 108], joint);
+  band(out, 'paving', [19.5, 33.25], [court, court], 0, TAU, segments, clay);
+  band(out, 'paving', [33.25, 40], [court, -2.82], 0, TAU, segments, joint);
+  band(out, 'paving', [40, 49.25], [-2.82, -2.03], 0, TAU, segments, path);
+  band(out, 'paving', [49.25, 59.4], [-2.03, -1.30], 0, TAU, segments, joint);
+  band(out, 'paving', [59.4, 69.5], [-1.30, -0.065], 0, TAU, segments, path);
+  const quarter = Math.PI / 2;
+  for (let i = 0; i < 4; i++) {
+    const direction = i * quarter;
+    const gap = i === 1 ? 0.11 : 0.036;
+    const nextGap = (i+1) % 4 === 1 ? 0.11 : 0.036;
+    band(out, 'lawn', [69.5, 83.5], [-0.065, -0.04], direction+gap,
+      direction+quarter-nextGap, Math.ceil(segments/4), lawn);
+    band(out, 'paving', [69.5, 83.5], [-0.065, -0.04], direction-gap, direction+gap, 2, path);
+  }
+  band(out, 'paving', [83.5, 87], [-0.04, -0.01], 0, TAU, segments, path);
+  band(out, 'lawn', [87, 105], [-0.01, -0.04], 0, TAU, segments, lawn);
+  westApproach(out);
   obelisk(out, segments, close);
   galleries(out, skyline ? 3 : close ? 9 : 5, close);
   sacrifice(out, skyline ? 2 : close ? 8 : 5, close);

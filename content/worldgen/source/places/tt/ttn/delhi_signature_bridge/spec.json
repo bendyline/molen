@@ -11,13 +11,13 @@
   },
   "visualBrief": "Low dual carriageways on concrete piers, a bent two-leg steel pylon, a westward harp of stays, backstays and a blue observation crown.",
   "size": [
-    587.5,
+    643.322998046875,
     164,
     45.400001525878906
   ],
   "actualBounds": {
     "min": [
-      -509.25,
+      -565.072998046875,
       -10,
       -22.700000762939453
     ],
@@ -47,9 +47,10 @@
     "https://delhitourism.gov.in/dttdc/pdf/Invitation%20for%20Creative%20Agencies-Signature%20Bridge.pdf#page=3",
     "https://irc.nic.in/admnis/admin/showimg.aspx?ID=594#page=22",
     "https://www.sbp.de/en/project/yamuna-bridge-at-wazirabad/",
-    "https://mapcarta.com/W1162564498"
+    "https://mapcarta.com/W1162564498",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
-  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "materialMethod": "Metric shared concrete and metal, fine gray roadway surfacing and modeled painted four-lane carriageways. The observation glazing is local color.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
@@ -57,7 +58,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -78,7 +79,7 @@
     }
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       77.235900299,
       28.704720554
@@ -86,12 +87,12 @@
     "heading": -0.333473089,
     "elevationMeters": 205,
     "source": "https://mapcarta.com/W1162564498",
-    "note": "The signed centerline uses the retained New Delhi Protomaps carriageways. The pylon location and 205 m base are provisional. Review native road junctions, river datum and pier contact before activation."
+    "note": "The registered Protomaps carriageways set the axis. The 205 m terrain datum seats the supports. The western transition follows the mapped ramp split and is limited to the photographed roadway."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model covers the 575 m landmark crossing. The separate west extension and interchange ramps are represented by the surrounding map.",
+    "The surveyed span schedule describes the 575 m crossing. A 62 m modeled transition joins the first mapped ramp split west of the crossing. Map terrain and the retained centerlines provide a fitted grade for that short transition.",
     "The information sources use different pylon datums and extents. The reconstruction follows the 154 m tourism fact file and the technical paper’s 575 m span schedule.",
     "Exact bridge deck levels, reinforcement, bolt plates and railing dimensions are estimated. The tilt, fork and crown are based on the documented silhouette."
   ],
@@ -162,7 +163,7 @@
           },
           "deck": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.98,
             "metallic": 0
           },
@@ -189,6 +190,13 @@
             "graph": "metal_painted",
             "roughness": 0.76,
             "metallic": 0.1
+          },
+          "marking": {
+            "slot": "trim",
+            "localRef": "palette:#f3f2e8",
+            "name": "carriageway paint",
+            "roughness": 0.87,
+            "metallic": 0
           }
         },
         "errorMeters": 2.6
@@ -199,10 +207,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1692,
-    "vertices": 3384,
-    "materials": 6,
-    "bytes": 145824,
-    "sha256": "sha256:aa777c5204310c726f4711bba7cf3fb78fa15f3902d165fbe16105b270506d02"
+    "triangles": 2782,
+    "vertices": 5564,
+    "materials": 7,
+    "bytes": 237748,
+    "sha256": "sha256:78090a089d32f17a3a1201bd1f6024f028a50a888659e78edb48ad37dd6b667d"
   }
 }

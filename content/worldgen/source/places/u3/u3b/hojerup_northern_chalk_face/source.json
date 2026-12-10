@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.hojerup_northern_chalk_face",
+  "kind": "static-structure",
+  "title": "Højerup northern chalk face",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "face-profile.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.hojerup_northern_chalk_face",
+        "output": "assets/places/u3/u3b/hojerup_northern_chalk_face/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f595bfd92f84a0b0760313eafe7bdf13a2fec8f1c6c250113c9bea3da13d76a"
+      }
+    ],
+    "generators": [
+      {
+        "id": "hojerup_northern_chalk_face",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chalk-face",
+        "path": "models/chalk-face.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-placement-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png"
+    ]
+  }
+}

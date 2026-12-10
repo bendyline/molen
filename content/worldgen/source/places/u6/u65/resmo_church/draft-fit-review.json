@@ -1,0 +1,125 @@
+{
+  "format": "molen/isolated-model-checkpoint@1",
+  "status": "frozen-source-and-native-fit-ready-for-parent-review",
+  "id": "resmo_church",
+  "assetId": "molen.worldgen.structure.resmo_church",
+  "unescoId": "968",
+  "title": "Resmo Church, Southern Öland",
+  "scope": "Standing church exterior: western masonry tower and green lantern, nave and choir with red tiled shared gable roof, eastern faceted apse and attached north sacristy.",
+  "excluded": "Cemetery, graves, hedges, walls, village lanes and separate parish house; no interior.",
+  "sourceHash": "sha256:49eab237af99dcdd443238e529685246c9061666e6078d01764d4f60f91c82d5",
+  "runtimeHash": "sha256:31348ae3d5b62bc29b7e090ebce6fdfc29310c562cb8e2be054fce7702ec7485",
+  "placementHash": "sha256:37b7d71db3d1583161a973cb93122712a2445c77c2cd1087ba71a5e2388a29fb",
+  "anchor": [
+    16.44388049840927,
+    56.54135974833912
+  ],
+  "heading": 0.03865476917943923,
+  "datum": "sea-level",
+  "elevation": 50.3,
+  "map": {
+    "archive": "https://build.protomaps.com/20261205.pmtiles",
+    "tile": "15/17880/10114",
+    "neighbor": "15/17880/10115",
+    "owner": "way/303189882",
+    "archiveId": 35184675278714
+  },
+  "levels": [
+    {
+      "name": "Skyline",
+      "triangles": 364,
+      "bytes": 41728,
+      "hash": "sha256:02c563f0f3417ad1d57a4486c9393e1100361c836f1acfabbafbdb0d9da0ccd8"
+    },
+    {
+      "name": "District",
+      "triangles": 2356,
+      "bytes": 209996,
+      "hash": "sha256:f5e3830d531413b6c5f4911ef7fb2442ac8eac804f1b25f7deec64c0ad70acc2"
+    },
+    {
+      "name": "Street",
+      "triangles": 4270,
+      "bytes": 370780,
+      "hash": "sha256:70c55b8737be0cf881ead2935fdf2edd683e593c91e4d10cd8073b3cbd8080a8"
+    },
+    {
+      "name": "Closeup",
+      "triangles": 4774,
+      "bytes": 413116,
+      "hash": "sha256:49eab237af99dcdd443238e529685246c9061666e6078d01764d4f60f91c82d5"
+    }
+  ],
+  "proof": {
+    "report": "native-audit.json",
+    "reportHash": "sha256:0d05db002ee294ba8988581bf26f82be616470cf8e3a61f033b435388dac719d",
+    "frames": [
+      {
+        "path": "viewer-candidate-entry.png",
+        "hash": "sha256:e2d5f60089c3ca196af637c940b3308d5d5869c15b57f3f09dc443e41a5fc16a"
+      },
+      {
+        "path": "viewer-candidate-context.png",
+        "hash": "sha256:f9401e3f337bb81b3e64d2d1b970000ba5bbb3c7336ab052f96272739d09c1ea"
+      }
+    ],
+    "retainedSamplesPerView": 146,
+    "groundRouteMaxDelta": 0,
+    "entrances": [
+      {
+        "x": -15.05,
+        "z": 0,
+        "nativeGround": 50.24174762221167,
+        "threshold": 50.44,
+        "thresholdRiseM": 0.19825237778832872
+      },
+      {
+        "x": -7.8,
+        "z": 4.7,
+        "nativeGround": 50.38010827122431,
+        "threshold": 50.44,
+        "thresholdRiseM": 0.059891728775689046
+      }
+    ],
+    "exactOwnerOnlyRemoved": true,
+    "terrainOverride": false
+  },
+  "visualReview": {
+    "status": "passed-for-bounded-medium-fi-exterior",
+    "inspectedFrames": [
+      "viewer-candidate-entry.png",
+      "viewer-candidate-context.png"
+    ],
+    "references": [
+      "daylight-0.jpg",
+      "daylight-1.jpg",
+      "secondary-1.jpg"
+    ],
+    "observations": [
+      "Whitewashed limestone/plaster, muted red-orange clay roof, dark gray metal apse roof and green timber lantern agree with the2016 southern and2005 apse photographs.",
+      "Two tall pointed south nave windows alternate with two smaller high round-headed openings; the low south door, raised choir eave, faceted apse and attached north sacristy remain legible.",
+      "Native entry and east context show seated walls and no visible generic church duplicate. Exact owner alone is retired in both neighboring stock tiles.",
+      "Shared plaster is smoother and slightly creamier than the rough whitewashed reference; small weathering, lantern ornament and the finial are medium-fi approximations."
+    ]
+  },
+  "limitations": [
+    "Fixed origin50.30m is fitted to the unchanged current native ground, not a surveyed datum.",
+    "Stock map contains no short cemetery entrance path; threshold rise is measured to grass at the doors, not a verified paved route. No new path is invented.",
+    "Cemetery graves, fences, hedges and separate village buildings remain stock and are not represented by this church-only review.",
+    "The stock six-corner owner is a coarse enclosing footprint. Photographic tower/nave/apse subdivisions and heights are reconstructed within its practical envelope.",
+    "The photograph-based vertical proportions, approximately25.75m finial height and small roof/lantern details are estimates, not measured elevations.",
+    "References date from2005 and2016; the2025 operator description supports the same main exterior form, without providing a new photographic survey.",
+    "The west doorway faces an unmapped lawn approach in stock data; its19.8cm threshold rise is retained, while the south doorway has6.0cm rise. The actual cemetery paths, hedges, grave markers and gates are not reconstructed.",
+    "The white plaster is smoother and more uniform than the reference weathering. Small lantern decoration and north/west facade details are simplified; unseen interiors are excluded."
+  ],
+  "commands": {
+    "sourceCheck": "node .artifacts/unesco-resmo-church/generate.mjs --check",
+    "candidate": "node .artifacts/unesco-resmo-church/capture.mjs --candidate",
+    "audit": "node .artifacts/unesco-resmo-church/audit-native.mjs"
+  },
+  "cleanup": {
+    "browserCaptures": "closed",
+    "canonicalWrites": false,
+    "sharedRegistryWrites": false
+  }
+}

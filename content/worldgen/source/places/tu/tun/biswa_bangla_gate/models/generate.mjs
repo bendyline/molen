@@ -61,7 +61,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(mesh.positions[i], min[i % 3]);
   max[i % 3] = Math.max(mesh.positions[i], max[i % 3]);
 }
-assert.equal(min[1], 0, 'Biswa Bangla Gate ground contact');
+assert.equal(min[1], Math.fround(-2.4), 'Biswa Bangla Gate foundation depth');
 assert.equal(max[1], 55, 'Biswa Bangla Gate published height');
 const size = max.map((value, i) => value - min[i]);
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -78,12 +78,26 @@ if (previous && oldMaster)
 const entranceCamera = { position: [73, 62, 103], lookAt: [0, 23, 0], fov: 40 };
 const landmarkCamera = { position: [14, 8, 101], lookAt: [0, 24, 0], fov: 43 };
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
-const anchor = [88.4716628, 22.5788545];
-const heading = 0;
+const anchor = [88.4718103, 22.57863512];
+const heading = -0.231599;
+const elevation = 0.6;
+const datum = 'sea-level';
+const nativeReviewPath = 'native-placement-review.json';
+const nativeReview = await readOptionalJson(resolve(dir, nativeReviewPath));
+const reviewed =
+  nativeReview?.status === 'approved-preview' &&
+  nativeReview.asset === assetId &&
+  nativeReview.sourceHash === sourceHash &&
+  Array.isArray(nativeReview.site?.anchor) &&
+  nativeReview.site.anchor.length === anchor.length &&
+  nativeReview.site.anchor.every((coordinate, axis) => coordinate === anchor[axis]) &&
+  nativeReview.site.heading === heading &&
+  nativeReview.site.elevation === elevation &&
+  nativeReview.site.datum === datum;
 const limits = [
   'The published 55 m arch height, 60 m gallery diameter and 25 m walkway height set scale. Arch profile, section widths, foundations, access and finish details are exterior approximations.',
   'The gate, ring and visible access cores are included. The intersection, interiors and lettering are outside the model scope.',
-  'The reference point is approximate. Heading, street clearance and terrain fit await native placement review.',
+  'The four visible foundations follow separately mapped traffic islands. Retained road and terrain provide the public junction context.',
 ];
 
 await emit('models/source.glb', master);
@@ -101,7 +115,7 @@ await json('spec.json', {
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z along an approximate street axis for preview',
+    front: '+Z toward the south-southwest road approach',
     origin: 'Intersection center at ground level',
   },
   sourceFacts: { archHeightMeters: 55, galleryDiameterMeters: 60, walkwayHeightMeters: 25 },
@@ -114,12 +128,14 @@ await json('spec.json', {
   ),
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor,
     heading,
+    elevation,
+    datum,
     groundModelY: 0,
-    source: 'https://www.coordinatesfinder.com/coordinates/2044719-biswa-bangla-gate-kolkata',
-    note: 'Approximate venue point. Heading and the four traffic-island positions need native verification.',
+    source: 'https://www.openstreetmap.org/relation/17304258',
+    note: 'The mapped ring defines the center and four individually fitted arch legs rest on the traffic islands. The paired stairs follow the northeast and southwest arches.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -131,7 +147,7 @@ await json('spec.json', {
     },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: [
     { name: 'street-approach', ...landmarkCamera },
@@ -219,6 +235,7 @@ await json('source.json', {
         'geometry-review.md',
         'preview.png',
         ...(previous?.files.documents ?? []),
+        ...(nativeReview ? [nativeReviewPath] : []),
       ]),
     ],
   },

@@ -1,14 +1,14 @@
-# Skolkovo Hypercube geometry review
+# Skolkovo Hypercube geometry and placement review
 
-Inspected the complete cube, open stair, translucent frame and rooftop, and public entrance from oblique eye height. The mesh veil remains separated from the recessed glass and the exposed circulation still reads through it. Pale entry panels retain subdued pink, green and blue tints. The simplified skyline keeps the detached exterior framework. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+Reviewed December 10, 2026. The retained map ring sets the 30.80 × 31.30 m outer envelope and aligns the building with the Skolkovo pond and paths. The existing seven-storey core, wire enclosure and external circulation remain the basis of the model. The published exhibition board sets the 31.57 m building height and the 32.76 m roof stairhead. The roof and pond views distinguish the stairhead, photovoltaic equipment and detachable outer steel frame. [Architectural publication](https://archi.ru/tech/99829/giperkub) · [Published technical board](https://i.archi.ru/i/752_1053/122963.jpg)
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 2,538 triangles. Model extents 31.80 × 28.80 × 31.80 m in X × Y × Z. Deterministic rebuild verified SHA-256 `d15d819a13f765a304b8df64a5b32577842accb2b562f820a438effaf1025f42`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `9a94adb9e39a8a39db5ef1522cdf2db4cd6cf23212614c91afa686fe9a8bd418`. |
-| Authored skyline and district | 800 and 1,698 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 2,538 triangles at 7 draws. SHA-256 `07e87d5adaeb4c2452601282dc7c09a15c79b2a78499226d838ad6605465d4b4`. Closeup has 2,538 triangles at 7 draws. SHA-256 `07e87d5adaeb4c2452601282dc7c09a15c79b2a78499226d838ad6605465d4b4`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `b858feddfd65128ee0cffd9e5e95088ddfff1c80db9c6229921c757a0f269612`. |
+The matched daylight views separate smoke-blue glazing, pale steel grille, dark south photovoltaic grid and the colored strip at the public level. The tints follow photographs of the installed glazing in teal, blue, warm orange and yellow-green. The static model approximates the way the glass shifts with viewing angle. The LED display and interior remain schematic. [Mesh supplier](https://oh.haverboecker.com/portfolio/hypercube-moscow/) · [Pond view](https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_43.jpg) · [Door and glazing photo](https://commons.wikimedia.org/wiki/File:Skolkovo_Innovation_Center_47.jpg)
 
-Architecture project pin identifies the cube. Provisional south-facing entrance and square outer frame are for visual fitting; measured courtyard orientation remains pending. The standard-viewer terrain tile 15/19784/10252 is absent from the local cache. Native footprint, facing and grade remain pending.
+The west and south doors meet the immediate paved apron. The nearby west path registers the approximate viewer datum. The grade patch stays within the immediate apron and its shoulder, changing nearby road samples by at most 0.012 m across 389 points. The replacement covers one original building. Sixteen adjacent buildings, the campus drives and the pond remain in the native scene. [Native placement review](native-placement-review.json)
+
+| Runtime detail level | Triangles |
+| --- | ---: |
+| Skyline | 814 |
+| District | 1,912 |
+| Street | 2,782 |
+| Closeup | 2,782 |

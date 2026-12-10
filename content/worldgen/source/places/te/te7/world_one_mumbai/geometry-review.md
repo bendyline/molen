@@ -1,14 +1,12 @@
 # World One geometry review
 
-Inspected the whole exterior, court-side entry canopy, balcony and muntin grid, and upper setbacks from above. The three-tier height progression reads at skyline. The district retains the floor rhythm. Added visible balcony undersides after the first close review so the slab edges connect back to the glazing from below. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+The architect’s floor plans and completed photographs show a cloverleaf lower shaft and a taller two-lobed shaft that continues to the curved crown. The model follows the current mapped outlines and carries the balcony bands over both volumes. In the daylight photographs, the bands read pale gray and the recessed glazing reads gray-blue. The current front and rear CPU views show the broader lobe at the lower tier and the continuous thinner silhouette above.
 
 | Model or evidence | Review result |
 | --- | --- |
-| Master | 14,954 triangles. Model extents 62.10 × 280.20 × 64.55 m in X × Y × Z. Deterministic rebuild verified SHA-256 `689dc0dd3b76821a3fbf60651d7115cee61c01b177af59edade1d23ba3f34f08`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `f6b8fd901fc64b91ac5d947caaa35aae7473ffd5dd98659d637b358ed9772a54`. |
-| Authored skyline and district | 280 and 3,724 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 14,954 triangles at 7 draws. SHA-256 `87c1da40b4149e8f85b1540ef11858926a1ff056548989b72e1cfee8d1b2d2de`. Closeup has 14,954 triangles at 7 draws. SHA-256 `87c1da40b4149e8f85b1540ef11858926a1ff056548989b72e1cfee8d1b2d2de`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `e6101119dbb2e857c1a5a975aca960e74c9c1fa8208984a20e0c6b16e4b9d825`. |
+| Master | 15,262 triangles. The entrance datum is 0 m, the foundation extends to −3.2 m, and the crown reaches 280.2 m. Deterministic source SHA-256 `ef077091b8ed7c9eccda71c014be32c9fd30ee94150ae1487e344459b6836a29`. |
+| Imported model | Import and targeted medium-fi checks passed. Runtime SHA-256 `aa53d2be404e17563e7004ee62e67fda37c1fe86fd616905bc1f1a047c579e0f`. |
+| Runtime tiers | 306 skyline, 3,832 district, 15,262 street and 15,262 closeup triangles. |
+| [Geometry preview](preview.png) | Daylight CPU view, SHA-256 `d4718a2eb7f1ae326bea6d1aacbd15f1db25bf7bca5d19ab0c6e6c258df2936d`. |
 
-Building-specific coordinate in the Mumbai tower inventory, cross-checked against the separate World View pin. +Z is aimed approximately toward the shared court described by the architect. The older World One article pin lies about 70 m away and is shared by an unrelated development entry, so the native footprint, court bearing and ground contact need confirmation. Standard-viewer terrain tile 15/23012/14621 is absent from the local cache.
+The approved placement moves the tower about 70 m south to the registered footprint and turns the canopy toward the circular courtyard. The renderer removes three fully covered World One polygons. It retains the shared podium and World View. The 10.2 m entrance datum and lowered landing ramp seat the door and canopy against the paved court. Three final World Explorer views cover skyline, entry and west podium. [Native review](native-placement-review.json) · [Reference record](reference-rights/sources.json)
