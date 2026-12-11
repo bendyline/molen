@@ -237,7 +237,8 @@ function ringDistance2(ring, x, y, scale) {
     const dx = bx - ax;
     const dy = by - ay;
     const length2 = dx * dx + dy * dy;
-    const t = length2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (y - ay) * dy) / length2));
+    const t =
+      length2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (y - ay) * dy) / length2));
     const ex = ax + t * dx - px;
     const ey = ay + t * dy - y;
     best = Math.min(best, ex * ex + ey * ey);
@@ -274,7 +275,10 @@ export function createCountryLocator(countries, { maxDegrees = 1 } = {}) {
     for (const entry of rings) {
       const [minX, minY, maxX, maxY] = entry.box;
       if (longitude < minX || longitude > maxX || latitude < minY || latitude > maxY) continue;
-      if ((found === undefined || entry.area < found.area) && insideRing(entry.ring, longitude, latitude))
+      if (
+        (found === undefined || entry.area < found.area) &&
+        insideRing(entry.ring, longitude, latitude)
+      )
         found = entry;
     }
     if (found !== undefined) return found.code;
@@ -350,8 +354,7 @@ export function readmeSummary(markdown) {
   return undefined;
 }
 
-const round = (value) =>
-  Math.abs(value) >= 100 ? Math.round(value) : Math.round(value * 10) / 10;
+const round = (value) => (Math.abs(value) >= 100 ? Math.round(value) : Math.round(value * 10) / 10);
 
 /** Width (x), depth (z) and height (y) in meters, from a sidecar's axis-aligned bounds. */
 export function sidecarSize(sidecar) {
@@ -496,11 +499,10 @@ export async function collectModels({
   entitiesZip,
   commit,
 }) {
-  const tracked = trackedFiles(repoRoot, [
-    'content/worldgen/source',
-    'content/entities/source',
-  ]);
-  const countries = await readJson(join(repoRoot, 'content/earth/source/architecture-countries.json'));
+  const tracked = trackedFiles(repoRoot, ['content/worldgen/source', 'content/entities/source']);
+  const countries = await readJson(
+    join(repoRoot, 'content/earth/source/architecture-countries.json'),
+  );
   const locate = createCountryLocator(countries.countries);
   const registry = await readJson(join(repoRoot, 'content/worldgen/source/structure-index.json'));
   const candidates = await readOptionalJson(
@@ -585,11 +587,13 @@ export async function collectModels({
         readOptionalJson(join(repoRoot, 'content/entities', ...model.output.split('/'))),
       ]);
       const [typeId, type] =
-        Object.entries(types?.types ?? {}).find(([, value]) => value.components?.renderable?.ref === asset) ??
+        Object.entries(types?.types ?? {}).find(
+          ([, value]) => value.components?.renderable?.ref === asset,
+        ) ??
         Object.entries(types?.types ?? {})[0] ??
         [];
       const components = type?.components ?? {};
-      const spec = (components.vehicle ?? components.aircraft ?? components.boat ?? {}).spec ?? {};
+      const spec = (components.vehicle ?? components.aircraft ?? components.boat)?.spec ?? {};
       const preview = previewOf(repoRoot, sourcePath, tracked);
       if (preview === undefined) skipped.noPreview++;
       models.push({
@@ -659,11 +663,29 @@ function modelFacts(sidecar) {
   };
 }
 
-function countryTable(countries) {
+/** The names people look for, where Natural Earth's is the formal one. */
+const COUNTRY_NAMES = {
+  US: 'United States',
+  CN: 'China',
+  CZ: 'Czechia',
+  CD: 'DR Congo',
+  CG: 'Congo',
+  FM: 'Micronesia',
+};
+
+/**
+ * Country names and continents by code. Natural Earth gives a few territories their sovereign's
+ * code (Ashmore and Cartier Islands are `AU`); the code names the largest country that has it.
+ */
+export function countryTable(countries) {
   const table = {};
+  const areas = {};
   for (const country of countries) {
+    const area = (country.polygons ?? []).reduce((sum, ring) => sum + ringArea(ring), 0);
+    if (areas[country.code] !== undefined && areas[country.code] >= area) continue;
+    areas[country.code] = area;
     table[country.code] = {
-      name: country.name,
+      name: COUNTRY_NAMES[country.code] ?? country.name,
       region: country.subregion,
       continent: CONTINENTS[country.subregion] ?? 'Oceans',
     };
@@ -744,11 +766,11 @@ export async function writeThumbnails(repoRoot, models, outDir, cacheDir) {
   let reused = 0;
   const written = new Set();
   await eachLimit(
-    models.filter((model) => model.preview),
+    models.filter((model) => model.detail.preview),
     Math.max(2, Math.min(8, availableParallelism())),
     async (model) => {
       const mode = model.kind === 'landmark' || model.kind === 'structure' ? 'landmark' : 'entity';
-      const input = await readFile(join(repoRoot, ...model.preview.split('/')));
+      const input = await readFile(join(repoRoot, ...model.detail.preview.split('/')));
       const key = createHash('sha256')
         .update(JSON.stringify({ ...THUMB, mode }))
         .update(input)
@@ -794,7 +816,9 @@ export async function stageModelLibrary({
     const routesPath = style.manifest.provides['model-archives']?.[0];
     if (routesPath === undefined) throw new Error(`${STYLE_PACK} has no model-archives routes`);
     routes = await style.pack.readJson(routesPath);
-    styleRoot = await style.pack.readJson(style.manifest.provides.stylepack?.[0] ?? 'stylepack.json');
+    styleRoot = await style.pack.readJson(
+      style.manifest.provides.stylepack?.[0] ?? 'stylepack.json',
+    );
   } finally {
     style.pack?.close();
   }
@@ -817,7 +841,7 @@ export async function stageModelLibrary({
   }
 
   const commit = git(repoRoot, ['rev-parse', 'HEAD'])?.trim() || 'main';
-  const { models, skipped, countries } = await collectModels({
+  const { models, archives, skipped, countries } = await collectModels({
     repoRoot,
     routes,
     styleRoot,
@@ -835,7 +859,14 @@ export async function stageModelLibrary({
   await cp(fonts, join(outDir, 'fonts'), { recursive: true });
   const thumbs = await writeThumbnails(repoRoot, models, join(outDir, 't'), cacheDir);
 
+  // The grid needs only the index; summaries, paths and source links load after it, for search
+  // and the detail view.
   const used = new Set(models.map((model) => model.country).filter(Boolean));
+  const details = {};
+  const index = models.map(({ detail, ...model }) => {
+    details[model.id] = detail;
+    return model;
+  });
   const catalog = {
     format: 'molen/model-library@1',
     commit,
@@ -845,9 +876,11 @@ export async function stageModelLibrary({
     landmarkTypes: landmarkTypes(),
     continents: CONTINENT_ORDER,
     countries: Object.fromEntries(Object.entries(countries).filter(([code]) => used.has(code))),
-    models,
+    archives,
+    models: index,
   };
   await writeFile(join(outDir, 'catalog.json'), `${JSON.stringify(catalog)}\n`);
+  await writeFile(join(outDir, 'details.json'), `${JSON.stringify(details)}\n`);
   const located = models.filter((model) => model.country).length;
   log(
     `model-library: /models/ (${models.length} models, ${located} located in ${used.size} ` +

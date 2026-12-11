@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse Molen's landmark, vehicle and aircraft models: preview them, open them in 3D, and download their GLBs or content packs."
+    />
+    <title>Molen models</title>
+    <link rel="preload" href="./fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/pt-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./catalog.json" as="fetch" type="application/json" crossorigin />
+    <link rel="stylesheet" href="./models.css" />
+    <script type="module" src="./models.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to models</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Molen documentation home">Molen</a>
+        <span class="header-section">Models</span>
+        <nav class="header-links" aria-label="Site">
+          <a href="/guide/quickstart">Guides</a>
+          <a href="/play/">Play</a>
+          <a href="https://github.com/bendyline/molen">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="page-heading">
+        <div>
+          <h1>Models</h1>
+          <p id="lede">Landmarks, vehicles and aircraft from Molen's content packs.</p>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <span class="visually-hidden">Search models</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search by name, place or ID…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-controls="results"
+          />
+        </label>
+      </div>
+
+      <fieldset class="kinds" id="kinds">
+        <legend class="visually-hidden">Filter by kind</legend>
+      </fieldset>
+
+      <div class="toolbar">
+        <div class="selects">
+          <label class="select">
+            <span>Type</span>
+            <select id="type" aria-controls="results"></select>
+          </label>
+          <label class="select">
+            <span>Region</span>
+            <select id="region" aria-controls="results"></select>
+          </label>
+          <label class="select">
+            <span>Sort</span>
+            <select id="sort" aria-controls="results">
+              <option value="region">By region</option>
+              <option value="name">By name</option>
+              <option value="tallest">Tallest first</option>
+              <option value="footprint">Largest footprint</option>
+              <option value="detail">Most detailed</option>
+              <option value="light">Smallest file</option>
+            </select>
+          </label>
+        </div>
+        <span id="count" role="status" aria-atomic="true"></span>
+      </div>
+
+      <p id="loading" class="notice">Loading the catalog…</p>
+      <ul id="results" class="grid" aria-label="Models" aria-busy="true"></ul>
+      <div id="more" class="more" aria-hidden="true"></div>
+      <p id="empty" class="notice" hidden>No models match. Clear the search or choose another region.</p>
+    </main>
+
+    <footer>
+      <p>
+        Every model is MIT-licensed; attribution and reference credits are in each pack's NOTICE.
+        Previews and source bundles live in the
+        <a href="https://github.com/bendyline/molen/tree/main/content">engine repository</a>.
+        <span id="built"></span>
+      </p>
+    </footer>
+
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="detail">
+        <div class="media">
+          <div class="media-tabs" role="tablist" aria-label="View">
+            <button type="button" role="tab" id="tab-preview" aria-selected="true" aria-controls="panel-preview">Preview</button>
+            <button type="button" role="tab" id="tab-3d" aria-selected="false" aria-controls="panel-3d">3D view</button>
+          </div>
+          <div class="media-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+            <img id="detail-image" alt="" />
+            <p id="detail-noimage" class="media-note" hidden>No preview image yet. Open the 3D view to look at the model.</p>
+          </div>
+          <div class="media-panel" id="panel-3d" role="tabpanel" aria-labelledby="tab-3d" hidden></div>
+        </div>
+        <div class="info">
+          <div class="info-nav">
+            <button type="button" id="prev" aria-label="Previous model">←</button>
+            <button type="button" id="next" aria-label="Next model">→</button>
+            <button type="button" id="close" aria-label="Close">×</button>
+          </div>
+          <p class="eyebrow" id="detail-eyebrow"></p>
+          <h2 id="detail-title"></h2>
+          <p class="place" id="detail-place"></p>
+          <p class="summary" id="detail-summary"></p>
+          <div class="actions" id="detail-actions"></div>
+          <dl class="facts" id="detail-facts"></dl>
+          <div class="use">
+            <h3>Use it in a project</h3>
+            <p id="detail-use"></p>
+            <div class="command">
+              <code id="detail-command"></code>
+              <button type="button" class="copy" data-copy="detail-command">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
