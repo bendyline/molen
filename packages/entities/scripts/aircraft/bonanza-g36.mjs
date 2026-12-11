@@ -1030,8 +1030,9 @@ function cockpit(root, m) {
   for (const u of [391, 992]) {
     // Dual Beech control wheels: the M-shaped wheel (horns rising from a dipped cross arm, a
     // trim/PTT switch head on each) in satin gray round the black Beechcraft hub plate, on a
-    // black column (G36 factory and Flying 2013 panel photographs).
-    const g = group(cabin, `Bonanza-yoke-${u}`, at(u, 777, -0.17)),
+    // black column (G36 factory and Flying 2013 panel photographs). The hub stands 14 cm out of
+    // the panel and the column runs 12 cm on into it, past the wheel's 5.5 cm of aft travel.
+    const g = group(cabin, `Bonanza-yoke-${u}`, at(u, 777, -0.06)),
       dd = detailKit(g, g.name);
     beechYoke(placedKit(dd, [0, 0, -0.078]), { width: 0.25, material: yokeShell });
     dd.add(bar([0, 0, -0.063], [0, 0, 0.18], 0.0125, 16), black);

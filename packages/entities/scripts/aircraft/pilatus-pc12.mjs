@@ -1409,9 +1409,10 @@ function pc12Cockpit(root, m) {
     scale: 0.7,
   });
   // The PC-12's U yokes (pc12Yoke) with the silver checklist plate. Positive roll is right-bank,
-  // toward local -X.
+  // toward local -X. The hub stands 8 cm out of the panel, about 14 cm of column showing ahead of
+  // the plate, and the column runs 13 cm on into the panel, past the wheel's 6 cm of aft travel.
   for (const u of [375, 997]) {
-    const g = group(cabin, `PC12-yoke-${u}`, at(u, 414, -0.2)),
+    const g = group(cabin, `PC12-yoke-${u}`, at(u, 414, -0.08)),
       dd = detailKit(g, g.name);
     pc12Yoke(dd, P, { plate: m.metal });
     dd.text('PILATUS', [0, 0.045, -0.0875], 0.0065, Math.PI, black);

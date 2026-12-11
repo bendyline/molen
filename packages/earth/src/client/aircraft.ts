@@ -45,6 +45,7 @@ import {
   AircraftInput,
   AircraftState,
   aircraftAutopilot,
+  aircraftCollisionParts,
   aircraftCollisionProbes,
   aircraftTotalFuelFlow,
   flyAircraft,
@@ -76,6 +77,7 @@ import {
   type AircraftData,
   type AircraftInputData,
   type AircraftLightGroup,
+  type AircraftPartDamage,
   type AircraftSpec,
   type AircraftStateData,
   aircraftLightGroupOn,
@@ -1287,6 +1289,56 @@ export class EarthAircraft {
     let broken = 0;
     for (const part of Object.values(state.damage ?? {})) if (part.detached === true) broken++;
     return { broken, crashed: state.crashed };
+  }
+
+  /**
+   * What is wrong with an aircraft, part by part, in the form {@link restoreDamage} takes back:
+   * each damaged part's integrity and whether it broke off, and whether it has come down.
+   * Undefined for no such aircraft, and for one that is whole.
+   */
+  damageState(
+    id: string,
+  ): { parts: Record<string, AircraftPartDamage>; crashed: boolean } | undefined {
+    const state = this.world.get(id, AircraftState);
+    if (state === undefined) return undefined;
+    const parts: Record<string, AircraftPartDamage> = {};
+    for (const [part, damage] of Object.entries(state.damage ?? {}))
+      parts[part] = { integrity: damage.integrity, detached: damage.detached };
+    if (Object.keys(parts).length === 0 && !state.crashed) return undefined;
+    return { parts, crashed: state.crashed };
+  }
+
+  /**
+   * Put damage a host saved ({@link damageState}) back on an aircraft, as it was when the host
+   * last saw it: each named part its integrity, those that broke off left off (no debris falls),
+   * and `crashed` an aircraft that has come down, which cannot fly until it is recovered or
+   * repaired. Parts its type does not have are ignored. False for no such aircraft.
+   */
+  restoreDamage(
+    id: string,
+    saved: { parts?: Readonly<Record<string, AircraftPartDamage>>; crashed?: boolean },
+  ): boolean {
+    const state = this.world.get(id, AircraftState);
+    const spec = this.world.get(id, Aircraft)?.spec;
+    if (state === undefined || spec === undefined) return false;
+    const known = new Set(aircraftCollisionParts(spec).map((part) => part.id));
+    const damage: Record<string, AircraftPartDamage> = {};
+    for (const [part, value] of Object.entries(saved.parts ?? {})) {
+      if (!known.has(part) || !Number.isFinite(value.integrity)) continue;
+      damage[part] = {
+        integrity: Math.min(1, Math.max(0, value.integrity)),
+        detached: value.detached === true,
+      };
+    }
+    const damaged = Object.keys(damage).length > 0;
+    if (!damaged && saved.crashed !== true) return true;
+    this.world.set(id, AircraftState, {
+      ...state,
+      ...(damaged ? { damage: { ...state.damage, ...damage } } : {}),
+      ...(saved.crashed === true ? { crashed: true } : {}),
+    });
+    this.render();
+    return true;
   }
 
   /**

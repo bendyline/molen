@@ -997,9 +997,11 @@ function cockpit(root, m) {
   d.text('182T', at(915, 666, -0.012), 0.012, Math.PI, ink);
   for (const u of [206, 975]) pt.vent(px(u), py(645), z - 0.008, 'round', 0.04);
   // Ram's-horn yokes on black column tubes; the Skylane hub cover is a padded leather shield
-  // that reaches below the arms, with the oval Skylane emblem (T182T photograph).
+  // that reaches below the arms, with the oval Skylane emblem (T182T photograph). The hub stands
+  // 13.5 cm out of the panel, about the 10 cm of tube that photograph shows ahead of it, and the
+  // column runs 13 cm on into the panel so full back stick never draws its end out.
   for (const u of [397, 805]) {
-    const g = group(cabin, `Skylane-yoke-${u}`, at(u, 701, -0.17)),
+    const g = group(cabin, `Skylane-yoke-${u}`, at(u, 701, -0.05)),
       dd = detailKit(g, g.name);
     yokeGeometry(placedKit(dd, [0, 0, -0.085]), {
       style: 'cessna',

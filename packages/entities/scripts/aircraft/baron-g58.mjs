@@ -1124,8 +1124,11 @@ function cockpit(root, m) {
   });
   for (const u of [365, 998]) {
     // Dual Beech control wheels (M-shaped, a switch head on each horn) in satin gray round the
-    // black Beechcraft hub plate, on black columns (Textron G58 panel photographs).
-    const g = group(cabin, `Baron-yoke-${u}`, at(u, 1290, -0.17)),
+    // black Beechcraft hub plate, on black columns (Textron G58 panel photographs). The hub stands
+    // 16 cm out of the panel (any closer and full forward stick brings the outboard horn against
+    // the rubber trim beside the panel) and the column runs 9.5 cm on into it, past the 5.5 cm of
+    // aft travel.
+    const g = group(cabin, `Baron-yoke-${u}`, at(u, 1290, -0.085)),
       dd = detailKit(g, g.name);
     beechYoke(placedKit(dd, [0, 0, -0.078]), { width: 0.26, material: yokeShell });
     dd.add(bar([0, 0, -0.063], [0, 0, 0.18], 0.0125, 16), black);

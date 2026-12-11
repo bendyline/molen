@@ -1115,6 +1115,26 @@ export interface EarthVehicleSpec {
   markings?: readonly LiveryRoleMarking[];
   /** Aircraft: start flying at `altitude` meters above the ground (default 300) and `speed` m/s. */
   airborne?: boolean | { altitude?: number; speed?: number };
+  /**
+   * Start as damaged as it was: what {@link EarthVehicleDamage.parts} (and an aircraft's
+   * `crashed`) said when a host saved it, so a vehicle put back after a reload is not mended by
+   * it. Applied once, when it is first placed; a re-anchor places it again whole.
+   */
+  damage?: EarthVehicleDamageState;
+}
+
+/** One part's damage, as molen keeps it: how whole it is (0–1) and whether it broke off. */
+export interface EarthVehiclePartDamage {
+  integrity: number;
+  detached: boolean;
+}
+
+/** Damage to put on an owned vehicle as it is placed ({@link EarthVehicleSpec.damage}). */
+export interface EarthVehicleDamageState {
+  /** Damaged parts by the type's collision part id; ids the type does not have are ignored. */
+  parts?: Readonly<Record<string, EarthVehiclePartDamage>>;
+  /** An aircraft that had come down: it cannot fly until recovered or repaired. */
+  crashed?: boolean;
 }
 
 /** Where an owned vehicle is, from its entity while placed or from its last known place. */
@@ -1148,6 +1168,11 @@ export interface EarthVehicleDamage {
   crashed: boolean;
   /** A car at rest (or tumbling) off its wheels: on its side or its roof. */
   overturned: boolean;
+  /**
+   * Its damaged parts by collision part id, for a host to keep and hand back to
+   * {@link EarthVehicleSpec.damage} (with `crashed`) when it places the vehicle again.
+   */
+  parts?: Readonly<Record<string, EarthVehiclePartDamage>>;
 }
 
 /**
@@ -4050,6 +4075,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       livery: string | undefined;
       markings: readonly LiveryRoleMarking[] | undefined;
       airborne: EarthVehicleSpec['airborne'];
+      /** Damage to put on it when it is next placed (a host's saved vehicle); cleared once applied. */
+      damage: EarthVehicleDamageState | undefined;
       placed: boolean;
       blocked: boolean;
       /** Frame clock of the first placement attempt in this frame anchor. */
@@ -4167,6 +4194,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             blockOwned(entry, now, vehicles.message || 'no room');
             continue;
           }
+          if (entry.damage !== undefined) vehicles.restoreDamage(entry.id, entry.damage);
         } else {
           const aircraft = current.aircraft;
           if (aircraft === undefined) {
@@ -4198,9 +4226,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               ...(entry.markings !== undefined ? { markings: entry.markings } : {}),
             },
           );
+          if (entry.damage !== undefined) aircraft.restoreDamage(entry.id, entry.damage);
           // A flight placed once is parked after that: nobody flies it while the host is away.
           entry.airborne = undefined;
         }
+        // Damage a host saved is put on once; a re-anchor places the vehicle again whole.
+        entry.damage = undefined;
         entry.placed = true;
         entry.blocked = false;
         settleOwned(entry);
@@ -5521,14 +5552,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): EarthVehicleDamage | undefined => {
       if (entry.kind === 'aircraft') {
         const found = current.aircraft?.damage(entry.id);
-        return found !== undefined && (found.broken > 0 || found.crashed)
-          ? { ...found, overturned: false }
-          : undefined;
+        if (found === undefined || (found.broken === 0 && !found.crashed)) return undefined;
+        const parts = current.aircraft?.damageState(entry.id)?.parts;
+        return { ...found, overturned: false, ...(parts !== undefined ? { parts } : {}) };
       }
       const found = current.vehicles?.damage(entry.id);
-      return found !== undefined && (found.broken > 0 || found.overturned)
-        ? { ...found, crashed: false }
-        : undefined;
+      if (found === undefined || (found.broken === 0 && !found.overturned)) return undefined;
+      const parts = current.vehicles?.damageState(entry.id)?.parts;
+      return { ...found, crashed: false, ...(parts !== undefined ? { parts } : {}) };
     };
 
     /**
@@ -5578,6 +5609,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               ? [...spec.markings]
               : undefined,
           airborne: spec.airborne,
+          damage: spec.damage,
           placed: false,
           blocked: false,
           since: last,

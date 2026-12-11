@@ -1154,6 +1154,51 @@ describe('getting out of a crashed car', () => {
   });
 });
 
+it('hands back a car\'s part damage and puts it on a new car, on its wheels', () => {
+  const vehicles = new EarthVehicles({
+    root: new THREE.Group(),
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group(),
+    types: ENTITY_TYPES,
+  });
+  try {
+    const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+    // Whole: nothing to keep.
+    expect(vehicles.damageState(id)).toBeUndefined();
+    vehicles.world.set(id, VehicleState, {
+      ...(vehicles.world.get(id, VehicleState) as VehicleStateData),
+      damage: {
+        'wheel-front-right': { integrity: 0, detached: true },
+        'wheel-rear-left': { integrity: 0.4, detached: false },
+      },
+    });
+    const saved = vehicles.damageState(id);
+    expect(saved).toEqual({
+      parts: {
+        'wheel-front-right': { integrity: 0, detached: true },
+        'wheel-rear-left': { integrity: 0.4, detached: false },
+      },
+    });
+    // A new car (a reload) takes it back; a part the sedan does not have is ignored.
+    const again = vehicles.spawn(SEDAN, [10, 0, 0], 0) as string;
+    expect(
+      vehicles.restoreDamage(again, {
+        parts: { ...saved?.parts, 'no-such-part': { integrity: 0, detached: true } },
+      }),
+    ).toBe(true);
+    expect(vehicles.damage(again)).toEqual({ broken: 1, overturned: false });
+    expect(vehicles.damageState(again)).toEqual(saved);
+    // Integrity is kept to 0..1, and nothing to put back leaves the car whole.
+    const third = vehicles.spawn(SEDAN, [20, 0, 0], 0) as string;
+    vehicles.restoreDamage(third, { parts: { 'wheel-rear-left': { integrity: 3, detached: false } } });
+    expect(vehicles.damageState(third)?.parts['wheel-rear-left']?.integrity).toBe(1);
+    expect(vehicles.restoreDamage(third, {})).toBe(true);
+    expect(vehicles.restoreDamage('no-such-car', saved ?? {})).toBe(false);
+  } finally {
+    vehicles.dispose();
+  }
+});
+
 it('reports what is wrong with a car nobody is in, and repairs it where it lies', () => {
   const vehicles = new EarthVehicles({
     root: new THREE.Group(),

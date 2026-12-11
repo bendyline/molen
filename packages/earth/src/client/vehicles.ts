@@ -73,6 +73,7 @@ import {
 } from '@bendyline/molen-kernel/world';
 import {
   type AircraftCollisionProbe,
+  type AircraftPartDamage,
   type BoatData,
   type BoatSpec,
   type BoatStateData,
@@ -2231,6 +2232,41 @@ export class EarthVehicles {
     let broken = 0;
     for (const part of Object.values(state.damage ?? {})) if (part.detached === true) broken++;
     return { broken, overturned: state.freeBody !== undefined };
+  }
+  /**
+   * What is wrong with a road vehicle, part by part, in the form {@link restoreDamage} takes
+   * back: each damaged part's integrity and whether it broke off. Undefined for no such car, and
+   * for one with no damaged part.
+   */
+  damageState(id: string): { parts: Record<string, AircraftPartDamage> } | undefined {
+    const state = this.world.get(id, VehicleState);
+    if (state?.damage === undefined) return undefined;
+    const parts: Record<string, AircraftPartDamage> = {};
+    for (const [part, damage] of Object.entries(state.damage))
+      parts[part] = { integrity: damage.integrity, detached: damage.detached };
+    return Object.keys(parts).length > 0 ? { parts } : undefined;
+  }
+  /**
+   * Put part damage a host saved ({@link damageState}) back on a road vehicle: each named part
+   * its integrity, those that broke off left off (no debris falls). It stands on its wheels:
+   * being off them is not kept. Parts its type does not have are ignored. False for no such car.
+   */
+  restoreDamage(id: string, saved: { parts?: Readonly<Record<string, AircraftPartDamage>> }): boolean {
+    const state = this.world.get(id, VehicleState);
+    const spec = this.world.get(id, Vehicle)?.spec;
+    if (state === undefined || spec === undefined) return false;
+    const known = new Set((spec.collisionParts ?? []).map((part) => part.id));
+    const damage: Record<string, AircraftPartDamage> = {};
+    for (const [part, value] of Object.entries(saved.parts ?? {})) {
+      if (!known.has(part) || !Number.isFinite(value.integrity)) continue;
+      damage[part] = {
+        integrity: Math.min(1, Math.max(0, value.integrity)),
+        detached: value.detached === true,
+      };
+    }
+    if (Object.keys(damage).length === 0) return true;
+    this.world.set(id, VehicleState, { ...state, damage: { ...state.damage, ...damage } });
+    return true;
   }
   /**
    * Set a stopped road vehicle back on its wheels if it has come to rest off them, and restore

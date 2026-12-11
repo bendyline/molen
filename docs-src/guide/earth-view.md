@@ -593,6 +593,21 @@ from `repair()` and from the recover key (Backspace) or `recover()` on a car, wh
 repairs it, and `recovered` from the recover key or `recover()` on an aircraft. A re-anchor places
 every owned vehicle again whole.
 
+A host that keeps its vehicles between visits keeps their damage too: `damage.parts` names each
+damaged part (the type's collision part id) with its `integrity` (0–1) and whether it is `detached`.
+Hand it back, with an aircraft's `crashed`, as `spawn`'s `damage` and the vehicle is placed as it
+was: parts that broke off are left off (no debris falls), the rest keep their integrity, and a
+crashed aircraft cannot fly until it is recovered or repaired. A car is placed on its wheels. Part
+ids the type does not have are ignored, and the damage is put on once, when the vehicle is first
+placed.
+
+```ts
+const saved = view.vehicles.pose(plane)?.damage;   // { broken, crashed, overturned, parts }
+// … a reload later
+view.vehicles.spawn({ id: plane, type, latitude, longitude, heading,
+  damage: saved && { parts: saved.parts, crashed: saved.crashed } });
+```
+
 Owned vehicles differ from the car `setMode('drive', { vehicle: true })` adds: they survive
 stepping out, forced exits and re-anchors, and they are never removed by the view. The registry
 is geographic: a vehicle whose ground has not streamed (parked out of view) is placed when the

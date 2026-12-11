@@ -215,6 +215,8 @@ export {
   type EarthRiding,
   type EarthTerrainSource,
   type EarthVehicleDamage,
+  type EarthVehicleDamageState,
+  type EarthVehiclePartDamage,
   type EarthVehiclePose,
   type EarthVehicleSpec,
   type EarthVehicleStatus,
