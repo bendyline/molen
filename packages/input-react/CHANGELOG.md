@@ -1,3 +1,17 @@
+## @bendyline/molen-input-react [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.20...@bendyline/molen-input-react@0.0.21) (2026-12-11)
+
+### Bug Fixes
+
+* Add street trees, curb parking, and visual fades ([ae76074](https://github.com/bendyline/molen/commit/ae76074e1e745ca750dbdfe5f0681558cae8385b))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-client:** upgraded to 0.0.22
+
 ## @bendyline/molen-input-react [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-input-react@0.0.19...@bendyline/molen-input-react@0.0.20) (2026-12-04)
 
 ### Bug Fixes

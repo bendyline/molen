@@ -1,3 +1,32 @@
+## @bendyline/molen-worldgen [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.21...@bendyline/molen-worldgen@0.0.22) (2026-12-11)
+
+### Bug Fixes
+
+* Add and verify models ([c26e7d0](https://github.com/bendyline/molen/commit/c26e7d0594b6bb7d2093ed88e7bc641b9911a2f8))
+* Add street trees, curb parking, and visual fades ([ae76074](https://github.com/bendyline/molen/commit/ae76074e1e745ca750dbdfe5f0681558cae8385b))
+* Appearance updates ([4bf69ba](https://github.com/bendyline/molen/commit/4bf69babf8e76a36f956257e28a8dce7e18ff71e))
+* Defer stylepack sidecar reads and validate lazily ([077834c](https://github.com/bendyline/molen/commit/077834c5cf48d5c441e9808ae626ace7c92dbe23))
+* Earth fixes ([0a5d84d](https://github.com/bendyline/molen/commit/0a5d84d2d9463ccc263940231ca41c5543e24209))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* License plates ([86ff09e](https://github.com/bendyline/molen/commit/86ff09eb70c58de708c6be8888640ca9b3114a58))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* Optimize Earth memory and type loading ([e15b031](https://github.com/bendyline/molen/commit/e15b031297694ab6623277eee636be10ea6f368d))
+* Perf and record work ([6493fe0](https://github.com/bendyline/molen/commit/6493fe06273e47cdcb330090944624cf24e44b1a))
+* Refine P-51D and add subject reflections ([e244f41](https://github.com/bendyline/molen/commit/e244f412a1ccae68e7bf29b83975e766cc19bcae))
+* Small building updates ([f98ea25](https://github.com/bendyline/molen/commit/f98ea25185eac2609ee3f3cecee5c5404901483d))
+* Update rendering visuals ([7de5ee5](https://github.com/bendyline/molen/commit/7de5ee52f722cc1cb059a8557a4b508605ca1912))
+* Update worldgen metadata and test stability ([0133315](https://github.com/bendyline/molen/commit/013331595925aef82bb481a3fc6e5bdd3faaf5f6))
+* Updates and docs ([8ab9eef](https://github.com/bendyline/molen/commit/8ab9eef8a29ae32476d76021d8e26e1ad9a6e915))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-materials:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-client:** upgraded to 0.0.22
+
 ## @bendyline/molen-worldgen [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.20...@bendyline/molen-worldgen@0.0.21) (2026-12-04)
 
 ### Bug Fixes

@@ -1,3 +1,17 @@
+## @bendyline/molen-figures [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.21...@bendyline/molen-figures@0.0.22) (2026-12-11)
+
+### Bug Fixes
+
+* Add GPU engine and WebKit safeguards ([99d0536](https://github.com/bendyline/molen/commit/99d053604d8911f368ff8ef202e50ec2482b8bb3))
+* Improve vehicle lighting and reverse handling ([1fa62f0](https://github.com/bendyline/molen/commit/1fa62f0e581391e61f7b203d768fd1c77aa022ef))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-client:** upgraded to 0.0.22
+
 ## @bendyline/molen-figures [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.20...@bendyline/molen-figures@0.0.21) (2026-12-04)
 
 ### Bug Fixes

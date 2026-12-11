@@ -1,3 +1,10 @@
+## @bendyline/molen-figures-react [0.0.5](https://github.com/bendyline/molen/compare/@bendyline/molen-figures-react@0.0.4...@bendyline/molen-figures-react@0.0.5) (2026-12-11)
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.22
+
 ## @bendyline/molen-figures-react [0.0.4](https://github.com/bendyline/molen/compare/@bendyline/molen-figures-react@0.0.3...@bendyline/molen-figures-react@0.0.4) (2026-12-04)
 
 

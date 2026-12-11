@@ -1,3 +1,23 @@
+## @bendyline/molen-ambient [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.23...@bendyline/molen-ambient@0.0.24) (2026-12-11)
+
+### Bug Fixes
+
+* Add street trees, curb parking, and visual fades ([ae76074](https://github.com/bendyline/molen/commit/ae76074e1e745ca750dbdfe5f0681558cae8385b))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* License plates ([86ff09e](https://github.com/bendyline/molen/commit/86ff09eb70c58de708c6be8888640ca9b3114a58))
+* More perf and autopilot work ([5be1a63](https://github.com/bendyline/molen/commit/5be1a6301cc64504afa91c3abde96f068739a9f7))
+* Optimize Earth memory and type loading ([e15b031](https://github.com/bendyline/molen/commit/e15b031297694ab6623277eee636be10ea6f368d))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.22
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-terrain:** upgraded to 0.0.23
+* **@bendyline/molen-client:** upgraded to 0.0.22
+
 ## @bendyline/molen-ambient [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.22...@bendyline/molen-ambient@0.0.23) (2026-12-04)
 
 ### Bug Fixes

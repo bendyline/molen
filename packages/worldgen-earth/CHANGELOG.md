@@ -1,3 +1,28 @@
+## @bendyline/molen-worldgen-earth [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.22...@bendyline/molen-worldgen-earth@0.0.23) (2026-12-11)
+
+### Bug Fixes
+
+* Add street trees, curb parking, and visual fades ([ae76074](https://github.com/bendyline/molen/commit/ae76074e1e745ca750dbdfe5f0681558cae8385b))
+* Appearance updates ([4bf69ba](https://github.com/bendyline/molen/commit/4bf69babf8e76a36f956257e28a8dce7e18ff71e))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* License plates ([86ff09e](https://github.com/bendyline/molen/commit/86ff09eb70c58de708c6be8888640ca9b3114a58))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Perf ([2d727d8](https://github.com/bendyline/molen/commit/2d727d8213a35f402265ad91aeec07e6c483f4ba))
+* Refine P-51D and add subject reflections ([e244f41](https://github.com/bendyline/molen/commit/e244f412a1ccae68e7bf29b83975e766cc19bcae))
+* Update rendering visuals ([7de5ee5](https://github.com/bendyline/molen/commit/7de5ee52f722cc1cb059a8557a4b508605ca1912))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.24
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-terrain:** upgraded to 0.0.23
+* **@bendyline/molen-worldgen:** upgraded to 0.0.22
+* **@bendyline/molen-client:** upgraded to 0.0.22
+
 ## @bendyline/molen-worldgen-earth [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.21...@bendyline/molen-worldgen-earth@0.0.22) (2026-12-04)
 
 ### Bug Fixes

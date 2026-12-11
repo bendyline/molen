@@ -1,3 +1,11 @@
+## @bendyline/molen-physics-rapier [0.0.16](https://github.com/bendyline/molen/compare/@bendyline/molen-physics-rapier@0.0.15...@bendyline/molen-physics-rapier@0.0.16) (2026-12-11)
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+
 ## @bendyline/molen-physics-rapier [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-physics-rapier@0.0.14...@bendyline/molen-physics-rapier@0.0.15) (2026-12-04)
 
 

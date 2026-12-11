@@ -1,3 +1,27 @@
+## @bendyline/molen-entities [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.20...@bendyline/molen-entities@0.0.21) (2026-12-11)
+
+### Bug Fixes
+
+* Add GPU engine and WebKit safeguards ([99d0536](https://github.com/bendyline/molen/commit/99d053604d8911f368ff8ef202e50ec2482b8bb3))
+* Asset updates ([41b46e3](https://github.com/bendyline/molen/commit/41b46e3c36e0813599e57b9590c5fdadd8cd22f8))
+* Content updates ([da18c72](https://github.com/bendyline/molen/commit/da18c7204cdd2a66a637733aa3372ff606cb2dd1))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* Improve vehicle lighting and reverse handling ([1fa62f0](https://github.com/bendyline/molen/commit/1fa62f0e581391e61f7b203d768fd1c77aa022ef))
+* License plates ([86ff09e](https://github.com/bendyline/molen/commit/86ff09eb70c58de708c6be8888640ca9b3114a58))
+* More vehicles ([543ba65](https://github.com/bendyline/molen/commit/543ba65a03528f4b4cd8546f6beec16a0cceb97f))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Perf and record work ([6493fe0](https://github.com/bendyline/molen/commit/6493fe06273e47cdcb330090944624cf24e44b1a))
+* Refine P-51D and add subject reflections ([e244f41](https://github.com/bendyline/molen/commit/e244f412a1ccae68e7bf29b83975e766cc19bcae))
+* Update worldgen metadata and test stability ([0133315](https://github.com/bendyline/molen/commit/013331595925aef82bb481a3fc6e5bdd3faaf5f6))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-pack:** upgraded to 0.0.16
+
 ## @bendyline/molen-entities [0.0.20](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.19...@bendyline/molen-entities@0.0.20) (2026-12-04)
 
 ### Bug Fixes
