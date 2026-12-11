@@ -191,9 +191,16 @@ interface VolumeShape {
   displacementCap: number;
   /** Fine wisps worn from the surface at the qualities with detail, meters. */
   detail: number;
+  /**
+   * How far the base curves up at the edge of the footprint, as a fraction of the column height:
+   * 0 is a base cut flat to the margin, more a rounder underside.
+   */
+  baseLift: number;
+  /** Displacement at the base, as a share of the displacement higher up. */
+  baseRipple: number;
   /** Anvil spread at the top of the layer (cumulonimbus), 0–1. */
   anvil: number;
-  /** Repeat of the billow noise, meters: its largest billows are a quarter of it. */
+  /** Repeat of the billow noise (the puffs), meters: its largest puffs are a third of it. */
   billowTile: number;
 }
 
@@ -207,8 +214,10 @@ const VOLUME: Record<CloudType, VolumeShape> = {
     displacement: 0.45,
     displacementCap: 260,
     detail: 30,
+    baseLift: 0.22,
+    baseRipple: 0.4,
     anvil: 0,
-    billowTile: 1100,
+    billowTile: 1500,
   },
   stratocumulus: {
     convective: false,
@@ -219,6 +228,8 @@ const VOLUME: Record<CloudType, VolumeShape> = {
     displacement: 0.2,
     displacementCap: 140,
     detail: 25,
+    baseLift: 0.15,
+    baseRipple: 0.5,
     anvil: 0,
     billowTile: 1600,
   },
@@ -231,8 +242,10 @@ const VOLUME: Record<CloudType, VolumeShape> = {
     displacement: 0.06,
     displacementCap: 60,
     detail: 15,
+    baseLift: 0.08,
+    baseRipple: 0.6,
     anvil: 0,
-    billowTile: 3000,
+    billowTile: 2200,
   },
   // A deep rain layer: an even, soft base (ragged where the threshold dips), a broad top.
   nimbostratus: {
@@ -244,8 +257,10 @@ const VOLUME: Record<CloudType, VolumeShape> = {
     displacement: 0.05,
     displacementCap: 80,
     detail: 15,
+    baseLift: 0.08,
+    baseRipple: 0.6,
     anvil: 0,
-    billowTile: 4000,
+    billowTile: 2600,
   },
   cumulonimbus: {
     convective: true,
@@ -256,10 +271,45 @@ const VOLUME: Record<CloudType, VolumeShape> = {
     displacement: 0.25,
     displacementCap: 450,
     detail: 40,
+    baseLift: 0.12,
+    baseRipple: 0.35,
     anvil: 1,
     billowTile: 3200,
   },
 };
+
+/**
+ * What a layer cloud (stratocumulus, stratus, nimbostratus) becomes as it breaks up: a closed deck
+ * is soft-edged, smooth and as deep as the layer, but its last scattered pieces are crisp-edged,
+ * billowed, dense-based heaps a fraction of that depth, as fractus and broken stratocumulus are.
+ * Drawn with the closed deck's own settings, a few percent of a deep rain layer stood as hollow
+ * looking smooth domes kilometers tall. See `brokenLayer`.
+ */
+const BROKEN: Pick<
+  VolumeShape,
+  'baseSharpness' | 'edge' | 'displacement' | 'displacementCap' | 'baseLift' | 'baseRipple'
+> & { depth: number } = {
+  baseSharpness: 2,
+  edge: 45,
+  displacement: 0.4,
+  displacementCap: 300,
+  baseLift: 0.2,
+  baseRipple: 0.45,
+  /** Column height as a share of the closed deck's. */
+  depth: 0.4,
+};
+
+/** How far a layer cloud of this coverage is broken up: 1 scattered pieces, 0 a closed deck. */
+function brokenLayer(coverage: number): number {
+  return 1 - smooth(0.3, 0.85, coverage);
+}
+
+/**
+ * How deep the creases between the v2 volume's puffs cut into a cloud, as a share of how far the
+ * puffs bulge out of it: less than 1, so that where every scale of puff is low at once the
+ * surface is creased rather than holed.
+ */
+export const CLOUD_CREASE_DEPTH = 0.5;
 
 /** Extinction per meter at full density and `clouds.density` 1. */
 const EXTINCTION = 0.08;
@@ -275,9 +325,11 @@ const MAX_DISTANCE = 140_000;
 export const CLOUD_SHELLS: readonly number[] = [2, 20, 200, 2500];
 /**
  * Each shell's share of the step budget: the near ones are short, and the march skips what is
- * clear; the last one reaches to the draw distance and gets a full march.
+ * clear. The third holds the nearest clouds seen from inside a layer, often grazed along their
+ * tops; on half a march Balanced ran out of iterations there and its widened edges stippled. The
+ * last reaches to the draw distance. Both get a full march.
  */
-const SHELL_STEPS: readonly number[] = [0.2, 0.2, 0.5, 1];
+const SHELL_STEPS: readonly number[] = [0.2, 0.2, 1, 1];
 
 const fract = (x: number): number => x - Math.floor(x);
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
@@ -316,8 +368,12 @@ export class CloudTextures {
   /** The middle and high layers' pattern (noise.ts sheetPattern), uploaded once built. */
   readonly sheets: THREE.DataTexture;
   private sheetsHeld = false;
-  /** Median of the shape noise, the level the displacement is measured from (0–1). */
-  shapeMedian = 0.6;
+  /**
+   * Level of the shape noise's puffs (G) the v2 displacement is measured from (0–1): where the
+   * bulges above it balance the creases below it, cut in by CLOUD_CREASE_DEPTH, so that on average
+   * a displaced surface stays where its body is and a cloud keeps the size its coverage gives it.
+   */
+  shapeLevel = 0.6;
   /**
    * Median slope of the stratiform field: weather-map units per tile width. A field value above
    * the threshold by `x` is about `x / slope` tiles inside the cloud's edge.
@@ -350,7 +406,7 @@ export class CloudTextures {
     // WebGPU backend never rebinds a static material's texture that was unloaded when bound.
     // Later data is written into the same GPU texture (see the renderer's render()).
     this.shadow.needsUpdate = true;
-    this.shape = volume(noise.shape, CLOUD_SHAPE_SIZE, 'molen:cloud-shape');
+    this.shape = volume(noise.shape, CLOUD_SHAPE_SIZE, 'molen:cloud-shape', THREE.RGFormat);
     this.detail = volume(noise.detail, CLOUD_DETAIL_SIZE, 'molen:cloud-detail');
     this.cirrus = new THREE.DataTexture(
       new Uint8Array(CIRRUS_SIZE ** 2 * 4),
@@ -444,7 +500,8 @@ export class CloudTextures {
           this.shadow.needsUpdate = true;
           this.stratiformSlope = medianSlope(this.noise.weather, CLOUD_WEATHER_SIZE, 2);
         }
-        if (texture === this.shape) this.shapeMedian = median(this.noise.shape) / 255;
+        if (texture === this.shape)
+          this.shapeLevel = balance(this.noise.shape, 1, 2, CLOUD_CREASE_DEPTH) / 255;
         texture.needsUpdate = true;
         this.uploaded.add(name);
       }
@@ -495,16 +552,33 @@ function halfMipChain(
   return levels;
 }
 
-/** Median of a byte array (0–255). */
-function median(values: Uint8Array): number {
-  const counts = new Uint32Array(256);
-  for (const v of values) counts[v] = (counts[v] as number) + 1;
-  let below = 0;
-  for (let v = 0; v < 256; v++) {
-    below += counts[v] as number;
-    if (below * 2 >= values.length) return v;
+/**
+ * The level (0–255) of one channel of an interleaved byte array of `stride` channels where what
+ * lies above it balances `inward` times what lies below it.
+ */
+function balance(values: Uint8Array, channel: number, stride: number, inward: number): number {
+  const counts = new Float64Array(256);
+  for (let i = channel; i < values.length; i += stride) {
+    const v = values[i] as number;
+    counts[v] = (counts[v] as number) + 1;
   }
-  return 255;
+  // Above minus inward times below falls as the level rises: bisect for its zero.
+  const excess = (level: number): number => {
+    let sum = 0;
+    for (let v = 0; v < 256; v++) {
+      const d = v - level;
+      sum += (counts[v] as number) * (d > 0 ? d : inward * d);
+    }
+    return sum;
+  };
+  let lo = 0;
+  let hi = 255;
+  for (let k = 0; k < 24; k++) {
+    const mid = (lo + hi) / 2;
+    if (excess(mid) > 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
 }
 
 /**
@@ -550,9 +624,14 @@ function mipChain(base: Uint8Array, size: number): { data: Uint8Array }[] {
   return levels;
 }
 
-function volume(data: Uint8Array, size: number, name: string): THREE.Data3DTexture {
+function volume(
+  data: Uint8Array,
+  size: number,
+  name: string,
+  format: THREE.PixelFormat = THREE.RedFormat,
+): THREE.Data3DTexture {
   const texture = new THREE.Data3DTexture(data, size, size, size);
-  texture.format = THREE.RedFormat;
+  texture.format = format;
   texture.type = THREE.UnsignedByteType;
   texture.wrapS = texture.wrapT = texture.wrapR = THREE.RepeatWrapping;
   texture.magFilter = texture.minFilter = THREE.LinearFilter;
@@ -611,8 +690,16 @@ export class CloudUniforms {
   readonly body: THREE.Vector4 = new THREE.Vector4();
   /** Shortest column (fraction), shoulder aspect, base sharpness (1/m), edge width (m). */
   readonly column: THREE.Vector4 = new THREE.Vector4();
-  /** Displacement (fraction of column height), its cap (m), the noise median, detail wear (m). */
+  /**
+   * Displacement (fraction of column height), its cap (m), the puffs' level (shapeLevel), detail
+   * wear (m).
+   */
   readonly displace: THREE.Vector4 = new THREE.Vector4();
+  /**
+   * Base lift at the footprint's edge (fraction of the column), displacement share at the base,
+   * and the column height's share of the layer's (below 1 for a broken layer cloud).
+   */
+  readonly round: THREE.Vector4 = new THREE.Vector4(0, 1, 1, 0);
   /** Billow noise repeats per meter and wrapped offset, in texture units (v2's own scale). */
   readonly billow: THREE.Vector4 = new THREE.Vector4();
   /** The v2 volume's iterations (x); the rest spare. */
@@ -800,17 +887,31 @@ export class CloudUniforms {
       const threshold = 1 - coverage - 0.25 * clamp((coverage - 0.9) / 0.1);
       this.body.set(0, threshold, tile / this.stratiformSlope, -CONVECTION_MODULATION);
     }
-    this.column.set(shape.topMin, shape.aspect, shape.baseSharpness, shape.edge);
+    // Layer clouds take on BROKEN's look as they break up; convective clouds are always pieces.
+    const broken = shape.convective ? 0 : brokenLayer(coverage);
+    const blend = (closed: number, pieces: number): number => closed + (pieces - closed) * broken;
+    this.column.set(
+      shape.topMin,
+      shape.aspect,
+      blend(shape.baseSharpness, BROKEN.baseSharpness),
+      blend(shape.edge, BROKEN.edge),
+    );
     const settings = QUALITY[quality];
     this.lighting.w = settings.volumeLight;
     // A deep layer (towering cumulonimbus) needs somewhat more iterations, up to half again.
     const deep = Math.min(1.5, Math.max(1, Math.sqrt(clouds.thickness / 1200)));
     this.volumeMarch.x = Math.min(CLOUD_MAX_STEPS, Math.round(settings.volumeSteps * deep));
     this.displace.set(
-      shape.displacement,
-      shape.displacementCap,
-      this.shapeMedian,
+      blend(shape.displacement, BROKEN.displacement),
+      blend(shape.displacementCap, BROKEN.displacementCap),
+      this.shapeLevel,
       settings.detail ? shape.detail : 0,
+    );
+    this.round.set(
+      blend(shape.baseLift, BROKEN.baseLift),
+      blend(shape.baseRipple, BROKEN.baseRipple),
+      blend(1, BROKEN.depth),
+      0,
     );
     const phase = (i: number): number => {
       const [period, dx, dz] = CONVECTION_WAVES[i] as readonly [number, number, number];
@@ -830,8 +931,8 @@ export class CloudUniforms {
     );
   }
 
-  /** Shape-noise median and layer-field slope, from the textures once their noise is built. */
-  shapeMedian = 0.6;
+  /** Shape-noise level and layer-field slope, from the textures once their noise is built. */
+  shapeLevel = 0.6;
   stratiformSlope = 24;
 }
 

@@ -93,6 +93,7 @@ import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
 import type { EarthPlates } from './plates';
 import { type SailState, SailTrimmer, type SailTrimTarget, sailTrimTarget } from './sail-trim';
+import type { StrikeOutline } from './strikes';
 import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater, shownUnder } from './water';
 
 const PLAYER = 'world-player';
@@ -508,6 +509,11 @@ export class EarthVehicles {
   private blockedAt = -Infinity;
   private active = new Map<string, VehicleVisual>();
   private loading = new Map<string, AbortController>();
+  /**
+   * Models a playback built ahead of the moment their vehicle appears (`preloadPresent`), by
+   * entity id: `visual` once built (kept out of the scene until `present` takes it).
+   */
+  private preloaded = new Map<string, { kind: string; visual?: VehicleVisual; done: boolean }>();
   private retained = new Set<string>();
   private nearby = new Set<string>();
   private disposed = false;
@@ -603,7 +609,13 @@ export class EarthVehicles {
     this.windAt = options.wind;
     this.occupants = options.occupants;
     this.plates = options.plates;
-    this.mapScreen = options.map === undefined ? undefined : new EarthMapScreen(options.map);
+    // A destination's distance in the road units the cluster reads (a boat's plotter: nautical).
+    this.mapScreen =
+      options.map === undefined
+        ? undefined
+        : new EarthMapScreen(options.map, {
+            distanceUnit: options.speedUnit === 'mph' ? 'mi' : 'km',
+          });
     this.clusterUnit = options.speedUnit ?? 'km/h';
     const root = this.root;
     this.object.name = 'earth:vehicles';
@@ -1547,25 +1559,54 @@ export class EarthVehicles {
    */
   trafficSolids(): { x: number; z: number; radius: number }[] {
     const solids: { x: number; z: number; radius: number }[] = [];
-    for (const id of this.retained) {
-      const t = this.world.get(id, Transform),
-        spec = this.world.get(id, Vehicle)?.spec;
-      if (id === this.mountedId || t === undefined || spec === undefined) continue;
-      // A row of circles the car's width, nose to tail: one round the whole car would also stop
-      // traffic in the next lane.
-      const radius = spec.width / 2;
-      const count = Math.max(1, Math.ceil(spec.length / spec.width));
-      const along = spec.length / 2 - radius;
-      for (let i = 0; i < count; i++) {
-        const [x, , z] = vehicleLocalPoint(t, [
-          0,
-          0,
-          count === 1 ? 0 : -along + (2 * along * i) / (count - 1),
-        ]);
-        solids.push({ x, z, radius });
-      }
-    }
+    for (const id of this.retained) if (id !== this.mountedId) solids.push(...this.footprint(id));
     return solids;
+  }
+  /**
+   * A vehicle's ground footprint in the view's frame, for traffic to yield to (`trafficSolids`): a
+   * row of circles the vehicle's width, nose to tail (one round the whole car would also cover the
+   * next lane). Empty for a vehicle that is not in the world.
+   */
+  footprint(id: string): { x: number; z: number; radius: number }[] {
+    const t = this.world.get(id, Transform),
+      spec = this.world.get(id, Vehicle)?.spec;
+    if (t === undefined || spec === undefined) return [];
+    const circles: { x: number; z: number; radius: number }[] = [];
+    const radius = spec.width / 2;
+    const count = Math.max(1, Math.ceil(spec.length / spec.width));
+    const along = spec.length / 2 - radius;
+    for (let i = 0; i < count; i++) {
+      const [x, , z] = vehicleLocalPoint(t, [
+        0,
+        0,
+        count === 1 ? 0 : -along + (2 * along * i) / (count - 1),
+      ]);
+      circles.push({ x, z, radius });
+    }
+    return circles;
+  }
+  /**
+   * A vehicle's body on the ground in the view's frame: the rectangle of its length and width round
+   * its middle, along its nose. Undefined for a vehicle that is not in the world. The view's strike
+   * watch (strikes.ts) measures people on foot against the driven one.
+   */
+  outline(id: string): StrikeOutline | undefined {
+    const t = this.world.get(id, Transform),
+      spec = this.world.get(id, Vehicle)?.spec;
+    if (t === undefined || spec === undefined) return undefined;
+    const [nx, , nz] = vehicleLocalPoint(t, [0, 0, 1]);
+    const fx = nx - t.pos[0];
+    const fz = nz - t.pos[2];
+    const span = Math.hypot(fx, fz);
+    if (span < 1e-6) return undefined;
+    return {
+      x: t.pos[0],
+      z: t.pos[2],
+      dx: fx / span,
+      dz: fz / span,
+      halfLength: spec.length / 2,
+      halfWidth: spec.width / 2,
+    };
   }
   private closeOpenedDoor(id: string): void {
     const door = this.openedDoors.get(id);
@@ -2496,7 +2537,52 @@ export class EarthVehicles {
 
   /** Vehicle models still loading (a playback waits for them before a frame is final). */
   get presentPending(): number {
-    return this.loading.size;
+    let ahead = 0;
+    for (const entry of this.preloaded.values()) if (!entry.done) ahead++;
+    return this.loading.size + ahead;
+  }
+
+  /**
+   * Build vehicle or boat `id`'s model before a playback reaches the moment it appears, so it is
+   * drawn from its first frame (see `EarthAircraft.preloadPresent`): `vehicle`, `livery` and
+   * `glass` as the recording holds them. Kept out of the scene until `present` takes it; counted in
+   * `presentPending` meanwhile. Once per id.
+   */
+  preloadPresent(
+    id: string,
+    vehicle: VehicleData | BoatData,
+    livery?: Parameters<typeof createVehicleVisual>[2],
+    glass?: Parameters<typeof createVehicleVisual>[3],
+  ): void {
+    if (this.disposed || this.preloaded.has(id) || this.active.has(id) || this.loading.has(id))
+      return;
+    const entry: { kind: string; visual?: VehicleVisual; done: boolean } = {
+      kind: vehicle.kind,
+      done: false,
+    };
+    this.preloaded.set(id, entry);
+    const wanted = (): boolean => !this.disposed && this.preloaded.get(id) === entry;
+    void this.loadModel(vehicle.kind)
+      .then(
+        (model) => {
+          if (wanted()) entry.visual = createVehicleVisual(model, vehicle, livery, glass);
+        },
+        (error: unknown) => {
+          this.message = `Vehicle model could not load: ${String(error)}`;
+        },
+      )
+      .finally(() => {
+        entry.done = true;
+        if (!wanted() && entry.visual !== undefined) {
+          entry.visual.dispose();
+          entry.visual = undefined;
+        }
+      });
+  }
+
+  /** Whether vehicle or boat `id`'s model is drawn now (a playback seats its riders only then). */
+  drawsModel(id: string): boolean {
+    return this.active.has(id);
   }
 
   render(): void {
@@ -2688,7 +2774,12 @@ export class EarthVehicles {
             }
           : undefined,
         this.view === 'cockpit',
-        { zoom: 'sea', street: false, chart: { maxSpeed: boat.spec.maxSpeed } },
+        {
+          zoom: 'sea',
+          street: false,
+          chart: { maxSpeed: boat.spec.maxSpeed },
+          distanceUnit: 'nm',
+        },
       );
       return;
     }
@@ -2869,6 +2960,24 @@ export class EarthVehicles {
   }
   private async activate(id: string, vehicle: VehicleData | BoatData): Promise<void> {
     if (this.loading.has(id) || this.active.has(id)) return;
+    // Built ahead for a playback (`preloadPresent`): taken as it appears; still building, waited for.
+    const ahead = this.preloaded.get(id);
+    if (ahead !== undefined && ahead.kind === vehicle.kind) {
+      if (!ahead.done) return;
+      this.preloaded.delete(id);
+      if (ahead.visual !== undefined) {
+        if (
+          this.disposed ||
+          !this.world.exists(id) ||
+          (!this.retained.has(id) && !this.nearby.has(id))
+        ) {
+          ahead.visual.dispose();
+          return;
+        }
+        this.install(id, ahead.visual, vehicle);
+        return;
+      }
+    }
     // Explicit boarding/spawning takes priority; background parking never floods the network.
     if (id !== this.mountedId && !this.owned.has(id) && this.loading.size >= 2) return;
     const controller = new AbortController();
@@ -2890,18 +2999,7 @@ export class EarthVehicles {
         visual.dispose();
         return;
       }
-      this.dressPlates(id, visual, this.data(id) ?? vehicle);
-      this.object.add(visual.object);
-      this.active.set(id, visual);
-      this.showPromoted(id);
-      // A taken moored boat's model shows: nothing is drawn at its berth from now on.
-      const berth = this.berths.get(id);
-      if (berth !== undefined) this.moorings?.()?.setBerth(berth, 'away');
-      if (!this.presenting) {
-        this.lastSync = -Infinity;
-        this.sync(performance.now(), this.observer);
-      }
-      this.render();
+      this.install(id, visual, vehicle);
     } catch (error) {
       if (controller.signal.aborted) return;
       this.message = `Vehicle model could not load: ${String(error)}`;
@@ -2917,9 +3015,27 @@ export class EarthVehicles {
       this.loading.delete(id);
     }
   }
+  /** Put a loaded model in the scene for vehicle `id`. */
+  private install(id: string, visual: VehicleVisual, vehicle: VehicleData | BoatData): void {
+    this.dressPlates(id, visual, this.data(id) ?? vehicle);
+    this.object.add(visual.object);
+    this.active.set(id, visual);
+    this.showPromoted(id);
+    // A taken moored boat's model shows: nothing is drawn at its berth from now on.
+    const berth = this.berths.get(id);
+    if (berth !== undefined) this.moorings?.()?.setBerth(berth, 'away');
+    if (!this.presenting) {
+      this.lastSync = -Infinity;
+      this.sync(performance.now(), this.observer);
+    }
+    this.render();
+  }
+
   dispose(): void {
     this.disposed = true;
     for (const controller of this.loading.values()) controller.abort();
+    for (const entry of this.preloaded.values()) entry.visual?.dispose();
+    this.preloaded.clear();
     // The screen and gauges first: they are children of a model disposed next.
     this.mapScreen?.dispose();
     this.cluster?.gauges?.dispose();

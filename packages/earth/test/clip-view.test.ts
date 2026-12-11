@@ -127,6 +127,11 @@ it('records a ride through the public Earth view and replays it into a passive w
     expect(
       Math.hypot(end.position[0] - start.position[0], end.position[2] - start.position[2]),
     ).toBeGreaterThan(0.5);
+    // The weather clock ran with the frames and is on the tape, so rain falls in the replay too.
+    const weatherStart = clip.environment(clip.duration - 1).weather;
+    const weatherEnd = clip.environment(clip.duration).weather;
+    if (weatherStart === undefined || weatherEnd === undefined) throw new Error('no weather clock');
+    expect(weatherEnd - weatherStart).toBeCloseTo(1, 0);
     // The world it applied into is a plain passive one: nothing there steps.
     expect(passive.describeSystems()).toEqual([]);
   } finally {
@@ -150,12 +155,13 @@ it('plays a recording back in a second view, from the recorded camera or a chase
     expect(playback.time).toBe(0);
     await pump(10);
     expect(playback.time).toBe(0);
-    // The view's camera is the one the player saw, at any time sought.
+    // The view's camera is the one the player saw, at any time sought: at the sample in force,
+    // as the world is (it holds no state between samples).
     const camera = view.viewer.renderer.camera.position;
     for (const t of [0, clip.duration / 2, clip.duration]) {
       playback.seek(t);
       await pump(1);
-      const recorded = clip.camera(t);
+      const recorded = clip.camera(Math.floor(t * clip.sampleRate + 1e-6) / clip.sampleRate);
       expect(camera.x).toBeCloseTo(recorded?.position[0] ?? Number.NaN, 6);
       expect(camera.y).toBeCloseTo(recorded?.position[1] ?? Number.NaN, 6);
       expect(camera.z).toBeCloseTo(recorded?.position[2] ?? Number.NaN, 6);
@@ -278,6 +284,183 @@ it('draws a playback frame by frame at a fixed size, each once its ground has lo
     await pump(10);
     expect(view.playback?.playing).toBe(true);
     expect(view.playback?.time).not.toBe(before);
+  } finally {
+    view.dispose();
+  }
+});
+
+it('films a span at an export quality with an overlay, then hands the view back', async () => {
+  const clip = await recordRide();
+  const view = await mount(false, { clip, autoplay: false, camera: 'chase' });
+  const overlays: { index: number; time: number }[] = [];
+  vi.stubGlobal('document', {
+    hidden: false,
+    visibilityState: 'visible',
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    createElement: () => ({
+      width: 0,
+      height: 0,
+      getContext: () => ({
+        imageSmoothingEnabled: false,
+        imageSmoothingQuality: 'low',
+        clearRect: () => {},
+        drawImage: () => {},
+      }),
+    }),
+  });
+  try {
+    await pump(5);
+    const quality = view.quality;
+    const { createClipVideoSource } = await import('../src/client/clip-export');
+    const from = 0.5;
+    const to = 1.5;
+    const source = createClipVideoSource(view, {
+      width: 320,
+      height: 180,
+      from,
+      to,
+      quality: 'ultra',
+      preloadStep: 0,
+      prerollSeconds: 0.5,
+      audio: false,
+      overlay: (_context, frame) => overlays.push({ index: frame.index, time: frame.time }),
+    });
+    // A second at the clip's 30 samples a second, both ends drawn.
+    expect(source.fps).toBe(30);
+    expect(source.frameCount).toBe(31);
+    expect(view.quality).toBe('ultra');
+    expect(view.playback?.range).toEqual({ from, to });
+    await pumping(source.prepare?.(new AbortController().signal, () => {}) as Promise<void>);
+    const signal = new AbortController().signal;
+    for (let k = 0; k < source.frameCount; k++) await pumping(source.frame(k, signal));
+    expect(overlays.map((o) => o.index)).toEqual([...Array(31).keys()]);
+    expect(overlays[0]?.time).toBeCloseTo(from, 9);
+    expect(overlays.at(-1)?.time).toBeCloseTo(to, 9);
+    expect(source.incomplete).toEqual([]);
+    source.dispose();
+    expect(view.quality).toBe(quality);
+    expect(view.playback?.range).toEqual({ from: 0, to: clip.duration });
+    expect(view.playback?.camera).toBe('chase');
+  } finally {
+    view.dispose();
+  }
+});
+
+it('drives a replay through a controller: camera, drag, span and steps', async () => {
+  const clip = await recordRide();
+  const { createEarthReplayController } = await import('../src/client/replay-controller');
+  let mounted: Awaited<ReturnType<typeof mount>> | undefined;
+  const controller = createEarthReplayController({
+    clip,
+    camera: 'chase',
+    autoplay: false,
+    mount: async ({ clip: asked, camera }) => {
+      mounted = await mount(false, { clip: asked, camera, autoplay: false, interactive: true });
+      return mounted;
+    },
+  });
+  const heard: string[] = [];
+  controller.subscribe(() => heard.push(controller.getState().phase));
+  await controller.open();
+  try {
+    await pump(3);
+    const state = controller.getState();
+    expect(state.phase).toBe('ready');
+    expect(state.camera).toBe('chase');
+    expect(state.profiles).toContain('cinematic');
+    // On the cycle at the end (the recording starts before getting on).
+    controller.seek(clip.duration);
+    expect(controller.getState().subject?.kind).toBe('cycle');
+    expect(heard).toContain('ready');
+    controller.drag(30, 10, 2);
+    expect(controller.getState().cameraSpec.adjust).toMatchObject({ yaw: 30, pitch: 10, zoom: 2 });
+    controller.setCamera('front');
+    expect(controller.getState().cameraSpec.adjust).toBeUndefined();
+    controller.setRange({ from: 1, to: 2 });
+    expect(controller.getState().range).toEqual({ from: 1, to: 2 });
+    controller.seek(1);
+    controller.step(3);
+    expect(controller.getState().time).toBeCloseTo(1.1, 6);
+    expect(controller.getState().playing).toBe(false);
+    const estimate = await controller.estimate({
+      width: 1280,
+      height: 720,
+      videoQuality: 'normal',
+    });
+    expect(estimate.frames).toBe(31);
+    expect(estimate.bytes).toBeGreaterThan(0);
+    // The view's own pointer turns an interactive camera.
+    mounted?.playback?.setCamera('chase');
+  } finally {
+    controller.close();
+  }
+  expect(controller.getState().phase).toBe('closed');
+  expect(mounted?.playback).toBeDefined();
+});
+
+it('holds a replay at the start of its span until the view has settled, then plays it', async () => {
+  const clip = await recordRide();
+  const { createEarthReplayController } = await import('../src/client/replay-controller');
+  const controller = createEarthReplayController({
+    clip,
+    range: { from: 1, to: 2 },
+    mount: async ({ clip: asked, camera }) =>
+      mount(false, { clip: asked, camera, autoplay: false }),
+  });
+  await controller.open();
+  try {
+    // Mounted, not yet settled: held at the span's start.
+    expect(controller.getState().settled).toBe(false);
+    expect(controller.getState().playing).toBe(false);
+    expect(controller.getState().time).toBeCloseTo(1, 6);
+    await until(() => controller.getState().settled, 600);
+    expect(controller.getState().settled).toBe(true);
+    expect(controller.getState().playing).toBe(true);
+    // A seek before settling would have left the start to the viewer; after, play runs on.
+    await pump(5);
+    expect(controller.getState().time).toBeGreaterThan(1);
+  } finally {
+    controller.close();
+  }
+});
+
+/** Pump frames until `done` holds (or `limit` frames pass). */
+async function until(done: () => boolean, limit: number): Promise<void> {
+  for (let i = 0; i < limit && !done(); i++) await pump(1);
+}
+
+it('builds the model of what the player rides before the playback reaches the boarding', async () => {
+  const clip = await recordRide();
+  const ridden = clip
+    .entitiesAt(clip.duration)
+    .find((id) => clip.get(id, 'vehicle', clip.duration) !== undefined) as string;
+  const type = (clip.get(ridden, 'vehicle', clip.duration) as unknown as { kind: string }).kind;
+  // The recording starts before the player got on: at its start the cycle is not there yet.
+  expect(clip.get('world-player', 'mounted', 0)).toBeUndefined();
+  expect(clip.get(ridden, 'transform', 0)).toBeUndefined();
+  const asked: string[] = [];
+  const content = cycleContent();
+  (content.packs as { readBytes: (id: string) => Promise<Uint8Array> }).readBytes = async (id) => {
+    asked.push(id);
+    throw new Error('No GLBs needed for the headless recorder test');
+  };
+  const view = await mountEarthView({
+    canvas: fakeCanvas() as unknown as HTMLCanvasElement,
+    terrain: FLAT_EARTH,
+    archives: { elevation: FLAT_ARCHIVE },
+    content,
+    ambient: false,
+    audio: false,
+    style: { sky: false },
+    camera: { latitude: 47.6, longitude: -122.33, range: 500 },
+    playback: { clip, autoplay: false },
+  });
+  try {
+    await pump(3);
+    // Held at the start, the ride's model was asked for already.
+    expect(view.playback?.time).toBe(0);
+    expect(asked).toContain(type);
   } finally {
     view.dispose();
   }

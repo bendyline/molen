@@ -17,6 +17,7 @@
 import * as THREE from 'three';
 import { cloneTerrainGroundMaterial } from './ground-material';
 import type { Heightfield } from './heightfield';
+import { hypot2 } from './hypot';
 import { rasterizeLandcoverFeatures } from './landcover-blend';
 import { chunkNormalAt, terrainSurfaceTopology } from './mesh';
 import type {
@@ -310,7 +311,7 @@ function roadCover(
               length > 0
                 ? Math.max(0, Math.min(1, ((col - ax) * dx + (row - ay) * dy) / length))
                 : 0;
-            const distance = Math.hypot(col - ax - t * dx, row - ay - t * dy);
+            const distance = hypot2(col - ax - t * dx, row - ay - t * dy);
             const amount = Math.min(most, Math.max(0, half + 0.5 - distance));
             if (amount <= 0) continue;
             const index = row * size + col;

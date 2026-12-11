@@ -15,7 +15,11 @@
  * failure stops the recording and is reported once.
  *
  * Re-anchoring the view builds a new world in a new frame, so attaching a different world starts
- * the recording again: a clip never spans two frames.
+ * the recording again: a clip never spans two frames. What was held is kept as `last` (a frozen
+ * clip) until the new recording is as long, and `restarts` counts the restarts.
+ *
+ * A paused view steps no world and draws no frame, so it records nothing: pausing the recorder
+ * as well is only needed while the view keeps running.
  *
  * Related: clip.ts (the clip), clip-ambient.ts (the ambient lane), packages/kernel/src/tape.ts.
  */
@@ -84,6 +88,17 @@ export interface EarthRecorder {
   readonly recording: boolean;
   /** Seconds held now. */
   readonly seconds: number;
+  /**
+   * How many times recording started again on another world (a re-anchor). Hosts compare it to
+   * know that what was held before is now `last`.
+   */
+  readonly restarts: number;
+  /**
+   * What was recorded before the last restart, frozen as a clip: the end of play in the previous
+   * frame, so a replay opened just after a re-anchor still has something to show. It is dropped
+   * once the new recording is as long, and by `detach`.
+   */
+  readonly last: EarthClip | undefined;
   /** An estimate of the heap held now, bytes. */
   readonly bytes: number;
   /** The window asked for, seconds. */
@@ -101,6 +116,11 @@ export interface EarthRecorder {
 const DEFAULT_SECONDS = 30;
 const MAX_SECONDS = 120;
 const DEFAULT_MAX_BYTES = 96 * 1024 * 1024;
+/**
+ * The byte cap a view in the low-memory profile records under unless told otherwise (about half a
+ * minute over a city): a phone's page has no room for a recorder's desktop share.
+ */
+export const EARTH_LOW_MEMORY_RECORDING_BYTES: number = 24 * 1024 * 1024;
 const SYSTEM = 'earth-recorder';
 /** A frame entry and its camera arrays. */
 const FRAME_BYTES = 200;
@@ -119,6 +139,8 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
   let lastAt: number | undefined;
   let paused = false;
   let failed = false;
+  let restarts = 0;
+  let previous: EarthClip | undefined;
 
   const fail = (error: unknown): void => {
     if (failed) return;
@@ -174,6 +196,11 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
       tape.capture(tick);
       ambient.capture(w, tick);
       trim();
+      // The previous frame's clip goes once this one is as long (or holds the whole window).
+      if (previous !== undefined) {
+        const held = recorder.seconds;
+        if (held >= previous.duration || held >= window) previous = undefined;
+      }
     } catch (error) {
       fail(error);
     }
@@ -191,7 +218,12 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
   const recorder: EarthRecorder = {
     attach(next, frame) {
       if (next === world && !failed) return;
+      // A re-anchor: what was held becomes `last`, and recording starts again in the new frame.
+      const before = world !== undefined && !failed ? recorder.snapshot() : undefined;
+      const restarted = world !== undefined;
       recorder.detach();
+      if (restarted) restarts++;
+      previous = before;
       world = next;
       frameOfReference = { ...frame };
       failed = false;
@@ -203,6 +235,7 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
       if (world !== undefined) world.removeSystem(SYSTEM);
       world = undefined;
       frameOfReference = undefined;
+      previous = undefined;
       reset();
     },
 
@@ -255,8 +288,14 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
       if (world === undefined || tape?.first === undefined || tape.last === undefined) return 0;
       return (tape.last - tape.first) / world.tickRate;
     },
+    get restarts() {
+      return restarts;
+    },
+    get last() {
+      return previous;
+    },
     get bytes() {
-      return heldBytes();
+      return heldBytes() + (previous?.bytes ?? 0);
     },
     get window() {
       return window;
@@ -296,6 +335,7 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
       return recordedClip({
         frame: frameOfReference,
         tickRate: world.tickRate,
+        stride,
         first: from,
         last,
         tape: tape.slice(from, last),

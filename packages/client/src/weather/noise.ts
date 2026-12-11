@@ -160,6 +160,80 @@ function worley(c: Cells, u: number, v: number, w: number): number {
   return 1 - Math.min(1, Math.sqrt(best));
 }
 
+/** Feature points with a sphere about each, for `puffs`: the same jittered grid as `Cells`. */
+interface Puffs {
+  cells: Cells;
+  /** Radius of each point's sphere, cells: 0.8–1.25, so that neighbours always overlap. */
+  radii: Float32Array;
+  /** Candidate spheres around the current cell, x, y, z (cell units) and radius. */
+  near: Float32Array;
+  key: number;
+}
+
+function puffCells(count: number, seed: number): Puffs {
+  const c = cells(count, seed, false);
+  const radii = new Float32Array(count ** 3);
+  for (let i = 0; i < radii.length; i++) radii[i] = 0.8 + 0.45 * hash(i, 0, 0, seed + 3);
+  return { cells: c, radii, near: new Float32Array(27 * 4), key: -1 };
+}
+
+/**
+ * Rounded puffs at (u, v, w) in 0–1 texture units: the union of spheres around the feature points,
+ * as the height of the highest sphere cap over the point, smoothly joined to the next highest so
+ * the creases between them are rounded (0–1). Used as a displacement, it raises round bulges with
+ * creases between them, as cumulus billows are. Candidates are cached per cell, as in `worley`.
+ */
+function puffs(p: Puffs, u: number, v: number, w: number): number {
+  const c = p.cells;
+  const n = c.cells;
+  const px = u * n,
+    py = v * n,
+    pz = w * n;
+  const cx = Math.floor(px),
+    cy = Math.floor(py),
+    cz = Math.floor(pz);
+  const key = (cz * n + cy) * n + cx;
+  const near = p.near;
+  if (key !== p.key) {
+    p.key = key;
+    let k = 0;
+    for (let dz = -1; dz <= 1; dz++)
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = cx + dx,
+            ny = cy + dy,
+            nz = cz + dz;
+          const wx = wrap(nx, n),
+            wy = wrap(ny, n),
+            wz = wrap(nz, n);
+          const cell = (wz * n + wy) * n + wx;
+          near[k++] = (c.points[cell * 3] as number) + (nx - wx);
+          near[k++] = (c.points[cell * 3 + 1] as number) + (ny - wy);
+          near[k++] = (c.points[cell * 3 + 2] as number) + (nz - wz);
+          near[k++] = p.radii[cell] as number;
+        }
+  }
+  let best = 0;
+  let second = 0;
+  for (let k = 0; k < 27 * 4; k += 4) {
+    const ox = (near[k] as number) - px,
+      oy = (near[k + 1] as number) - py,
+      oz = (near[k + 2] as number) - pz,
+      r = near[k + 3] as number;
+    const square = r * r - (ox * ox + oy * oy + oz * oz);
+    if (square <= second * second) continue;
+    const cap = Math.sqrt(square);
+    if (cap > best) {
+      second = best;
+      best = cap;
+    } else second = cap;
+  }
+  // Polynomial smooth maximum of the two highest caps: a crease rounded over a fifth of a cell.
+  const k = 0.2;
+  const h = Math.max(k - (best - second), 0) / k;
+  return Math.min(1, (best + (h * h * k) / 4) / 1.25);
+}
+
 /** Texels per side of the 3D shape noise. */
 export const CLOUD_SHAPE_SIZE = 64;
 /** Texels per side of the 3D erosion noise. */
@@ -170,13 +244,16 @@ export const CLOUD_WEATHER_SIZE = 256;
 export const CIRRUS_SIZE = 256;
 
 /**
- * Cloud body noise, one channel: value-noise fBm eroded by inverted Worley cells, the
- * "Perlin-Worley" shape that gives cumulus their rounded, cauliflower billows.
+ * Cloud body noise, two channels. R: value-noise fBm eroded by inverted Worley cells, the
+ * "Perlin-Worley" shape the v1 deck carves its billows from. G: rounded puffs at three scales,
+ * each scale's caps sitting on the larger ones (see `puffs`), that the v2 volume displaces its
+ * surface by: a cauliflower of round bulges with creases between them.
  */
 function* shapeNoise(out: Uint8Array): Generator<void> {
   const n = CLOUD_SHAPE_SIZE;
   const base = octaves(4, 3, 11, false);
   const w = [cells(4, 23, false), cells(8, 29, false), cells(16, 31, false)] as const;
+  const p = [puffCells(3, 163), puffCells(6, 167), puffCells(12, 173)] as const;
   for (let z = 0; z < n; z++) {
     const sw = (z + 0.5) / n;
     for (let y = 0; y < n; y++) {
@@ -187,12 +264,18 @@ function* shapeNoise(out: Uint8Array): Generator<void> {
           worley(w[0], su, sv, sw) * 0.625 +
           worley(w[1], su, sv, sw) * 0.25 +
           worley(w[2], su, sv, sw) * 0.125;
-        out[(z * n + y) * n + x] = Math.round(
-          remap(fbm(base, su, sv, sw), cellular - 1, 1) ** 1.2 * 255,
-        );
+        const i = ((z * n + y) * n + x) * 2;
+        out[i] = Math.round(remap(fbm(base, su, sv, sw), cellular - 1, 1) ** 1.2 * 255);
+        const puff =
+          puffs(p[0], su, sv, sw) * 0.58 +
+          puffs(p[1], su, sv, sw) * 0.28 +
+          puffs(p[2], su, sv, sw) * 0.14;
+        // Overlapping spheres never leave the field low: stretch what it spans to 0–1.
+        out[i + 1] = Math.round(remap(puff, 0.56, 0.9) * 255);
       }
+      // A slice is several milliseconds of work: yield within it, so a frame's budget holds.
+      if (y % 16 === 15) yield;
     }
-    yield;
   }
 }
 
@@ -354,7 +437,8 @@ type NoiseName = 'weather' | 'shape' | 'detail' | 'cirrus' | 'sheets' | `cells:$
 export class CloudNoise {
   /** The v1 weather map: R cumulus cells, G column height, B stratocumulus, A storm cells. */
   readonly weather: Uint8Array = new Uint8Array(CLOUD_WEATHER_SIZE ** 2 * 4);
-  readonly shape: Uint8Array = new Uint8Array(CLOUD_SHAPE_SIZE ** 3);
+  /** RG: the v1 body noise and the v2 puffs (see shapeNoise). */
+  readonly shape: Uint8Array = new Uint8Array(CLOUD_SHAPE_SIZE ** 3 * 2);
   readonly detail: Uint8Array = new Uint8Array(CLOUD_DETAIL_SIZE ** 3);
   readonly cirrus: Uint8Array = new Uint8Array(CIRRUS_SIZE ** 2);
   /** The middle and high layers' pattern (see sheetPattern); built after `cirrus`. */

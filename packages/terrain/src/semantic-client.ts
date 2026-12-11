@@ -24,6 +24,7 @@ import {
   createTerrainGroundTextureMaterial,
   terrainGroundFarDetail,
 } from './ground-material';
+import { hypot2, hypot3 } from './hypot';
 import { landcoverAppearance, orderLandcover } from './landcover-appearance';
 import { applyLandcoverBlend, type LandcoverBlendRange } from './landcover-blend';
 import {
@@ -970,7 +971,7 @@ function appendRibbonLine(
   for (let index = 1; index < line.length; index++) {
     const from = line[index - 1] as TerrainSemanticPoint;
     const to = line[index] as TerrainSemanticPoint;
-    const distance = Math.hypot(to[0] - from[0], to[1] - from[1]) * context.tileSize;
+    const distance = hypot2(to[0] - from[0], to[1] - from[1]) * context.tileSize;
     const steps = Math.min(48, Math.max(1, Math.ceil(distance / maxSegmentLength)));
     for (let step = 1; step <= steps; step++) {
       const t = step / steps;
@@ -984,7 +985,7 @@ function appendRibbonLine(
     const point = sampled[index] as TerrainSemanticPoint;
     const dx = (next[0] - previous[0]) * context.tileSize;
     const dz = (next[1] - previous[1]) * context.tileSize;
-    const length = Math.hypot(dx, dz) || 1;
+    const length = hypot2(dx, dz) || 1;
     const sideX = (-dz / length) * (width / 2);
     const sideZ = (dx / length) * (width / 2);
     const x = point[0] * context.tileSize;
@@ -1013,7 +1014,7 @@ function appendRibbonLine(
       ny = -ny;
       nz = -nz;
     }
-    const n = Math.hypot(nx, ny, nz) || 1;
+    const n = hypot3(nx, ny, nz) || 1;
     normals.push(nx / n, ny / n, nz / n, nx / n, ny / n, nz / n);
     if (index < sampled.length - 1) {
       const left = firstVertex + index * 2;
@@ -1092,7 +1093,10 @@ function shapeFromPolygon(
 interface LandcoverPaint {
   /** One color, or the color at a point (a scratch value: copy it before the next call). */
   colorAt: THREE.Color | ((x: number, z: number) => THREE.Color);
-  /** [brush, bare] ground detail (see `landcoverDetail`), none over paving. */
+  /**
+   * [brush, bare] ground detail (see `landcoverDetail`), none over paving: a scratch pair, read it
+   * before the next call for this feature.
+   */
   detailAt(x: number, z: number): [number, number];
 }
 
@@ -1134,12 +1138,17 @@ function landcoverPainter(
       }));
     const palettes = paint(options.landcoverPaletteAreas, options.landcoverDetail);
     const nativePalettes = paint(feature.landcoverPaletteAreas);
+    // Asked for every vertex: a loop, where `find` made a closure each time.
     const areaAt = (areas: ReturnType<typeof paint>, x: number, z: number) => {
+      if (areas === undefined) return undefined;
       const worldX = context.origin[0] + x;
       const worldZ = context.origin[1] + z;
-      return areas?.find(
-        ({ bounds: b }) => worldX >= b[0] && worldX < b[2] && worldZ >= b[1] && worldZ < b[3],
-      );
+      for (let i = 0; i < areas.length; i++) {
+        const area = areas[i] as NonNullable<ReturnType<typeof paint>>[number];
+        const b = area.bounds;
+        if (worldX >= b[0] && worldX < b[2] && worldZ >= b[1] && worldZ < b[3]) return area;
+      }
+      return undefined;
     };
     const ownDetail = feature.cultivation ? undefined : options.landcoverDetail?.[appearance];
     const natural =
@@ -1174,14 +1183,22 @@ function landcoverPainter(
             const t = pavedAt(x, z);
             return t > 0 ? paved.copy(base).lerp(urbanColor, t) : base;
           };
+    // The feature's one detail pair, refilled on each call (see LandcoverPaint.detailAt).
+    const pair: [number, number] = [0, 0];
     return {
       colorAt,
       detailAt(x, z) {
         const detail =
           areaAt(nativePalettes, x, z)?.detail ?? areaAt(palettes, x, z)?.detail ?? ownDetail;
-        if (detail === undefined) return [0, 0];
+        if (detail === undefined) {
+          pair[0] = 0;
+          pair[1] = 0;
+          return pair;
+        }
         const open = 1 - (pavedAt?.(x, z) ?? 0);
-        return [detail[0] * open, detail[1] * open];
+        pair[0] = detail[0] * open;
+        pair[1] = detail[1] * open;
+        return pair;
       },
     };
   };
@@ -1574,7 +1591,7 @@ function* buildingMeshSteps(
           const b = ring[(i + 1) % ring.length] as THREE.Vector2;
           const dx = b.x - a.x;
           const dz = b.y - a.y;
-          const length = Math.hypot(dx, dz);
+          const length = hypot2(dx, dz);
           if (length === 0) continue;
           const nx = (sign * dz) / length;
           const nz = (sign * -dx) / length;

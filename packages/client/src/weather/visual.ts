@@ -387,7 +387,7 @@ export class WeatherVisual {
     ];
     if (wanted.length > 0) this.textures.noise.build(wanted, this.noiseBudgetMs);
     this.deckReady = this.textures.sync() && this.textures.syncCells(cells);
-    this.uniforms.shapeMedian = this.textures.shapeMedian;
+    this.uniforms.shapeLevel = this.textures.shapeLevel;
     this.uniforms.stratiformSlope = this.textures.stratiformSlope;
     const far =
       camera instanceof THREE.PerspectiveCamera || camera instanceof THREE.OrthographicCamera

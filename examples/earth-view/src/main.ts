@@ -514,9 +514,12 @@ const CONTROL_SETTINGS_KEY = 'molen:input-settings:v1';
 /** How the replay dialog names its cameras. */
 const REPLAY_CAMERAS: Record<EarthPlaybackCamera, string> = {
   recorded: 'As played',
+  cockpit: 'Cockpit',
   chase: 'Chase',
+  front: 'Front',
   flyby: 'Fly-by',
   orbit: 'Orbit',
+  cinematic: 'Cinematic',
 };
 
 /** Stored controls, converting the retired controller dialog's save the first time. */

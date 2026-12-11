@@ -1024,15 +1024,15 @@ export function clipRoadLine(
   let current: TerrainSemanticLine | undefined;
   const keep = (a: TerrainSemanticPoint, b: TerrainSemanticPoint, from: number, to: number) => {
     if (to - from <= 1e-12) return;
-    const at = (t: number): TerrainSemanticPoint =>
-      t === 0 ? a : t === 1 ? b : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     if (!current || from > 0) {
-      current = [at(from)];
+      current = [clippedPoint(a, b, from)];
       pieces.push(current);
     }
-    current.push(at(to));
+    current.push(clippedPoint(a, b, to));
     if (to < 1) current = undefined;
   };
+  // The four edges written out rather than as a list of [p, q] pairs: the main thread clips every
+  // road of nine tiles per graded tile, and those pairs were a twentieth of all it allocated.
   for (let i = 0; i + 1 < line.length; i++) {
     const a = line[i] as TerrainSemanticPoint,
       b = line[i + 1] as TerrainSemanticPoint;
@@ -1041,17 +1041,30 @@ export function clipRoadLine(
     let t0 = 0,
       t1 = 1,
       inside = true;
-    for (const [p, q] of [
-      [-dx, a[0] - box[0]],
-      [dx, box[2] - a[0]],
-      [-dz, a[1] - box[1]],
-      [dz, box[3] - a[1]],
-    ] as const) {
-      if (p === 0) {
-        if (q < 0) inside = false;
-      } else if (p < 0) t0 = Math.max(t0, q / p);
-      else t1 = Math.min(t1, q / p);
-    }
+    let p = -dx,
+      q = a[0] - box[0];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
+    p = dx;
+    q = box[2] - a[0];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
+    p = -dz;
+    q = a[1] - box[1];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
+    p = dz;
+    q = box[3] - a[1];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
     if (!inside || t0 > t1) {
       if (outside) keep(a, b, 0, 1);
       else current = undefined;
@@ -1067,6 +1080,15 @@ export function clipRoadLine(
     keep(a, b, t1, 1);
   }
   return pieces;
+}
+
+/** The point `t` of the way from `a` to `b`: `a` or `b` themselves at the ends. */
+function clippedPoint(
+  a: TerrainSemanticPoint,
+  b: TerrainSemanticPoint,
+  t: number,
+): TerrainSemanticPoint {
+  return t === 0 ? a : t === 1 ? b : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
 
 /**

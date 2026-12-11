@@ -19,13 +19,18 @@ export {
 } from './video/encoder';
 export { VideoEncodingInterruptedError } from './video/encoding-interruption';
 export {
+  estimateVideoBytes,
   exportVideo,
+  VIDEO_EXPORT_FEATURES,
   type VideoAudioSource,
+  type VideoExportFeatures,
   type VideoExportOptions,
   type VideoExportPhase,
   type VideoExportProgress,
   type VideoExportResult,
   type VideoFrameSource,
+  type VideoOutputSink,
+  type VideoSinkExportResult,
 } from './video/export';
 export {
   createMp4Muxer,

@@ -150,6 +150,8 @@ export {
 } from './client/clip';
 export {
   createClipVideoSource,
+  type EarthClipFrameContext,
+  type EarthClipIncompleteFrame,
   type EarthClipVideoOptions,
   type EarthClipVideoSource,
 } from './client/clip-export';
@@ -163,6 +165,7 @@ export {
 } from './client/clip-playback';
 export {
   createEarthRecorder,
+  EARTH_LOW_MEMORY_RECORDING_BYTES,
   type EarthRecorder,
   type EarthRecorderFrame,
   type EarthRecorderOptions,
@@ -206,6 +209,7 @@ export {
   type EarthInteractionSettings,
   type EarthMarker,
   type EarthModeOptions,
+  type EarthObserver,
   type EarthOwnedVehicles,
   type EarthRiding,
   type EarthTerrainSource,
@@ -279,8 +283,11 @@ export {
   withModelArchives,
 } from './client/model-archives';
 export {
+  type EarthMapDestination,
+  type EarthMapDistanceUnit,
   EarthMapScreen,
   EarthMovingMap,
+  type EarthMovingMapOptions,
   type EarthMovingMapPose,
   type EarthMovingMapView,
   type EarthMovingMapViewOptions,
@@ -291,6 +298,13 @@ export {
   type EarthNightLightingFrame,
   type EarthNightLightingOptions,
 } from './client/night-lighting';
+export {
+  type EarthObserverPose,
+  OBSERVER_CLEARANCE_M,
+  OBSERVER_CUT_M,
+  OBSERVER_EXTRAPOLATE_S,
+  OBSERVER_SETTLE_S,
+} from './client/observer';
 export {
   type EarthOverridePreviewFrame,
   type EarthOverridePreviewHost,
@@ -408,6 +422,54 @@ export {
   isRunningTrack,
 } from './client/rail';
 export { createRegionalGroundColor } from './client/regional-ground';
+// Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
+export {
+  EARTH_REPLAY_FOV,
+  EARTH_REPLAY_PROFILES,
+  type EarthCinematicOptions,
+  type EarthClipRange,
+  type EarthReplayAdjust,
+  EarthReplayCamera,
+  type EarthReplayCameraSpec,
+  type EarthReplayChaseShot,
+  type EarthReplayOrbitShot,
+  type EarthReplayPlan,
+  type EarthReplayPose,
+  type EarthReplayProfile,
+  type EarthReplayRecordedShot,
+  type EarthReplayScene,
+  type EarthReplaySeatShot,
+  type EarthReplayShot,
+  earthClipProfiles,
+  earthReplayShotAt,
+  earthReplaySpec,
+  planEarthReplay,
+} from './client/replay-camera';
+export {
+  createEarthReplayController,
+  EARTH_REPLAY_FEATURES,
+  type EarthReplayController,
+  type EarthReplayControllerOptions,
+  type EarthReplayExportOptions,
+  type EarthReplayExportResult,
+  type EarthReplayExportState,
+  type EarthReplayFeatures,
+  type EarthReplayMountRequest,
+  type EarthReplayState,
+  type EarthReplayView,
+} from './client/replay-controller';
+export {
+  analyzeEarthClip,
+  directEarthReplay,
+  type EarthClipBeat,
+} from './client/replay-director';
+export {
+  describeEarthClipSubject,
+  EARTH_CLIP_PLAYER,
+  type EarthClipSubjectInfo,
+  type EarthClipSubjectKind,
+  earthClipSubject,
+} from './client/replay-subject';
 export {
   type EarthRideEnd,
   type EarthRideFrame,
@@ -461,13 +523,26 @@ export {
 } from './client/site-survey';
 // Typical skies by region, season and hour, from a built-in climate table (no live weather).
 export {
+  EARTH_DAY_KINDS,
+  type EarthDayKind,
+  type EarthSkySeason,
+  type EarthTypicalDay,
   earthSkyClimate,
+  earthSkySeason,
   earthTypicalWeather,
   type SkyClimateClass,
   type SkyClimatePlace,
   TYPICAL_MIDDLE,
   type TypicalWeatherOptions,
 } from './client/sky-climate';
+// A host's clock for the sky (EarthView.setSkyClock): its instant and rate.
+export {
+  type EarthSkyClock,
+  type EarthSkyClockState,
+  SKY_CLOCK_MAX_MS,
+  SKY_CLOCK_MAX_RATE,
+  SKY_CLOCK_MIN_MS,
+} from './client/sky-clock';
 export { createSnowPace } from './client/snow';
 export {
   loadSoundscapeCatalog,
@@ -550,6 +625,19 @@ export {
   trafficByHour,
   trafficCulture,
 } from './client/street-life';
+export {
+  type EarthStrike,
+  STRIKE_CLEAR_MARGIN,
+  STRIKE_CONTACT_SLOP,
+  STRIKE_HEIGHT_REACH,
+  STRIKE_MIN_SPEED,
+  STRIKE_PERSON_RADIUS,
+  type StrikeOutline,
+  type StrikePerson,
+  type StrikeVehicle,
+  StrikeWatch,
+  strikeSearchRadius,
+} from './client/strikes';
 export {
   type EarthTrain,
   type EarthTrainCar,

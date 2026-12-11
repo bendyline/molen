@@ -42,6 +42,11 @@ export interface EncoderConfig {
    */
   spillOutputToBlob?: boolean;
   /**
+   * Hand the MP4's bytes to this as they are written (see `Mp4MuxerOptions.sink`) instead of
+   * keeping them; finish with {@link MainThreadEncoder.finalizeToSink}.
+   */
+  sink?: (data: Uint8Array, position: number) => void;
+  /**
    * H.264 profile to encode with. Defaults to `'high'`. Pass the profile
    * {@link probeWebCodecsH264} chose: WebKit's High-profile encoder stalls.
    */
@@ -88,6 +93,8 @@ export interface MainThreadEncoder {
   finalize(): Promise<ArrayBuffer>;
   /** Finalize directly into a Blob, avoiding a second full-file allocation. */
   finalizeBlob?(): Promise<Blob>;
+  /** Finalize an encoder made with a `sink`; resolves with the file's size in bytes. */
+  finalizeToSink?(): Promise<number>;
   /** Close the encoder without producing output (e.g., on cancel). */
   close(): void;
 }
@@ -300,7 +307,8 @@ export function createEncoder(config: EncoderConfig): MainThreadEncoder {
     height: config.height,
     fps: config.fps,
     ...(config.audio ? { audio: config.audio } : {}),
-    ...(config.spillOutputToBlob
+    ...(config.sink !== undefined ? { sink: config.sink } : {}),
+    ...(config.spillOutputToBlob && config.sink === undefined
       ? { spillToBlobThresholdBytes: DEFAULT_MP4_SPILL_THRESHOLD_BYTES }
       : {}),
   });
@@ -587,6 +595,11 @@ export function createEncoder(config: EncoderConfig): MainThreadEncoder {
     async finalizeBlob(): Promise<Blob> {
       await finishVideoEncoding();
       return muxer.finalizeBlob();
+    },
+
+    async finalizeToSink(): Promise<number> {
+      await finishVideoEncoding();
+      return muxer.finalizeToSink();
     },
 
     close() {

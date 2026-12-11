@@ -544,6 +544,15 @@ export function* generateWorldgenBatchSteps(
     reservedVertices += sign * baseline.mesh.vertexCount();
     hold(baseline.mesh.materialKeys(), sign);
   };
+  /**
+   * Hold `baseline` as building `index`'s form until the last pass, in typed arrays: every
+   * building's is held at once, and as plain arrays a dense batch's outlived the young generation
+   * to become old-generation garbage (see MeshBufferBuilder.compact).
+   */
+  const keep = (index: number, baseline: Baseline): void => {
+    baseline.mesh.compact();
+    baselines[index] = baseline;
+  };
   /** The material groups reserved so far, without those only `remove` holds. */
   const groupsWithout = (remove?: Baseline): Set<string> => {
     const keys = new Set(remainingMaterials.keys());
@@ -707,7 +716,7 @@ export function* generateWorldgenBatchSteps(
       simplifiedTiers[index] = 99;
       const baseline = standIn(item, style);
       reserve(baseline, 1);
-      baselines[index] = baseline;
+      keep(index, baseline);
     } else {
       const structuralTier = Math.max(baseTier, style.lod.tiers.at(-1)?.minTier ?? 0);
       simplifiedTiers[index] = structuralTier;
@@ -724,7 +733,7 @@ export function* generateWorldgenBatchSteps(
         baseline = standIn(item, style);
       }
       reserve(baseline, 1);
-      baselines[index] = baseline;
+      keep(index, baseline);
     }
     if ((index + 1) % step === 0) yield { done: index + 1, total };
   }
@@ -748,7 +757,7 @@ export function* generateWorldgenBatchSteps(
       ) {
         reserve(baseline, -1);
         reserve(facade, 1);
-        baselines[index] = facade;
+        keep(index, facade);
       }
     }
     if ((index + 1) % step === 0) yield { done: queue.length + index + 1, total };

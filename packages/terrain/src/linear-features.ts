@@ -2,9 +2,11 @@
 import { InstanceBatch } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { markTerrainGroundSurface, markTerrainPavementSurface } from './ground-cutout';
+import { hypot2, hypot3 } from './hypot';
 import {
   joinTerrainLines,
   sampleTerrainLine,
+  sampleTerrainLinePoint,
   type TerrainLinePath,
   terrainLinePath,
 } from './line-path';
@@ -319,8 +321,9 @@ export class TerrainSurfaceMeshBuilder {
     };
     entry.values.padTo(start * 4);
     for (let i = start; i < this.vertexCount; i++) {
-      const [along, across] = sample(this.positions.get(i * 3), this.positions.get(i * 3 + 2));
-      entry.values.push4(along, across, code, w);
+      // Read by index: destructuring made an iterator for every vertex before code optimized.
+      const at = sample(this.positions.get(i * 3), this.positions.get(i * 3 + 2));
+      entry.values.push4(at[0], at[1], code, w);
     }
     this.attributes.set('surfaceDetail', entry);
   }
@@ -357,6 +360,19 @@ export class TerrainSurfaceMeshBuilder {
     }
     this.attributes.set(name, entry);
   }
+
+  /**
+   * `attributeSince` with the same `values` at every vertex, without a call for each: most land
+   * cover is not a field, and asked per vertex, its crop rows and soil were the same numbers each
+   * time, through a call that boxed both coordinates.
+   */
+  fillAttributeSince(name: string, size: number, start: number, values: readonly number[]): void {
+    const entry = this.attributes.get(name) ?? { size, values: new GrowableFloats() };
+    entry.values.padTo(start * size);
+    for (let i = start; i < this.vertexCount; i++)
+      for (let k = 0; k < values.length; k++) entry.values.push(values[k] as number);
+    this.attributes.set(name, entry);
+  }
   constructor(readonly context: TerrainPyramidTileLayerContext) {}
 
   /** Height of the rendered ground (the grid draped bands follow) at a tile-local point. */
@@ -371,7 +387,11 @@ export class TerrainSurfaceMeshBuilder {
     // Most faces lie inside the tile: append them as they are. Clipping copied every corner of
     // every face (a bridge's barriers, piers and signs are thousands of them a tile).
     const size = this.context.tileSize;
-    const inside = points.every((p) => p[0] >= 0 && p[0] <= size && p[2] >= 0 && p[2] <= size);
+    let inside = true;
+    for (let i = 0; i < points.length && inside; i++) {
+      const p = points[i] as readonly [number, number, number];
+      inside = p[0] >= 0 && p[0] <= size && p[2] >= 0 && p[2] <= size;
+    }
     if (inside) {
       this.appendFan(points, color);
       return;
@@ -406,35 +426,189 @@ export class TerrainSurfaceMeshBuilder {
     this.appendFan(clipped, color);
   }
 
+  /**
+   * `face` of the triangle (a, b, c), from its coordinates: a sign's lettering is thousands of
+   * triangles a tile, and each was arrays of corners made only to be read here.
+   */
+  triangle(
+    ax: number,
+    ay: number,
+    az: number,
+    bx: number,
+    by: number,
+    bz: number,
+    cx: number,
+    cy: number,
+    cz: number,
+    color: THREE.Color,
+  ): void {
+    const size = this.context.tileSize;
+    if (
+      ax >= 0 &&
+      ax <= size &&
+      az >= 0 &&
+      az <= size &&
+      bx >= 0 &&
+      bx <= size &&
+      bz >= 0 &&
+      bz <= size &&
+      cx >= 0 &&
+      cx <= size &&
+      cz >= 0 &&
+      cz <= size
+    )
+      this.appendTriangle(ax, ay, az, bx, by, bz, cx, cy, cz, color);
+    else
+      this.face(
+        [
+          [ax, ay, az],
+          [bx, by, bz],
+          [cx, cy, cz],
+        ],
+        color,
+      );
+  }
+
+  /** `face` of the quad (a, b, c, d), from its coordinates: see `triangle`. */
+  quad(
+    ax: number,
+    ay: number,
+    az: number,
+    bx: number,
+    by: number,
+    bz: number,
+    cx: number,
+    cy: number,
+    cz: number,
+    dx: number,
+    dy: number,
+    dz: number,
+    color: THREE.Color,
+  ): void {
+    const size = this.context.tileSize;
+    if (
+      ax >= 0 &&
+      ax <= size &&
+      az >= 0 &&
+      az <= size &&
+      bx >= 0 &&
+      bx <= size &&
+      bz >= 0 &&
+      bz <= size &&
+      cx >= 0 &&
+      cx <= size &&
+      cz >= 0 &&
+      cz <= size &&
+      dx >= 0 &&
+      dx <= size &&
+      dz >= 0 &&
+      dz <= size
+    ) {
+      this.appendTriangle(ax, ay, az, bx, by, bz, cx, cy, cz, color);
+      this.appendTriangle(ax, ay, az, cx, cy, cz, dx, dy, dz, color);
+    } else
+      this.face(
+        [
+          [ax, ay, az],
+          [bx, by, bz],
+          [cx, cy, cz],
+          [dx, dy, dz],
+        ],
+        color,
+      );
+  }
+
   /** Triangulate a convex polygon as a fan from its first corner, with one flat normal each. */
   private appendFan(
     points: readonly (readonly [number, number, number])[],
     color: THREE.Color,
   ): void {
+    const a = points[0] as readonly [number, number, number];
     for (let i = 1; i + 1 < points.length; i++) {
-      const a = points[0] as readonly [number, number, number],
-        b = points[i] as readonly [number, number, number],
+      const b = points[i] as readonly [number, number, number],
         c = points[i + 1] as readonly [number, number, number];
-      // (b - a) x (c - a), normalized (a degenerate triangle keeps a zero normal).
-      const ux = b[0] - a[0],
-        uy = b[1] - a[1],
-        uz = b[2] - a[2];
-      const vx = c[0] - a[0],
-        vy = c[1] - a[1],
-        vz = c[2] - a[2];
-      let nx = uy * vz - uz * vy,
-        ny = uz * vx - ux * vz,
-        nz = ux * vy - uy * vx;
-      const length = Math.hypot(nx, ny, nz) || 1;
-      nx /= length;
-      ny /= length;
-      nz /= length;
-      for (const p of [a, b, c]) {
-        this.positions.push3(p[0], p[1], p[2]);
-        this.normals.push3(nx, ny, nz);
-        this.colors.push3(color.r, color.g, color.b);
-      }
+      this.appendTriangle(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], color);
     }
+  }
+
+  /** One triangle with its flat normal. */
+  private appendTriangle(
+    ax: number,
+    ay: number,
+    az: number,
+    bx: number,
+    by: number,
+    bz: number,
+    cx: number,
+    cy: number,
+    cz: number,
+    color: THREE.Color,
+  ): void {
+    // (b - a) x (c - a), normalized (a degenerate triangle keeps a zero normal).
+    const ux = bx - ax,
+      uy = by - ay,
+      uz = bz - az;
+    const vx = cx - ax,
+      vy = cy - ay,
+      vz = cz - az;
+    let nx = uy * vz - uz * vy,
+      ny = uz * vx - ux * vz,
+      nz = ux * vy - uy * vx;
+    const length = hypot3(nx, ny, nz) || 1;
+    nx /= length;
+    ny /= length;
+    nz /= length;
+    this.positions.push3(ax, ay, az);
+    this.normals.push3(nx, ny, nz);
+    this.colors.push3(color.r, color.g, color.b);
+    this.positions.push3(bx, by, bz);
+    this.normals.push3(nx, ny, nz);
+    this.colors.push3(color.r, color.g, color.b);
+    this.positions.push3(cx, cy, cz);
+    this.normals.push3(nx, ny, nz);
+    this.colors.push3(color.r, color.g, color.b);
+  }
+
+  /**
+   * A profiled corner at `at` of the draper's `vertices`, at height `y`: the ground's normal
+   * tilted by the profile's slope (px, pz) less the ground's own (gx, gz).
+   */
+  private profiledCorner(
+    vertices: Float64Array,
+    at: number,
+    y: number,
+    px: number,
+    pz: number,
+    gx: number,
+    gz: number,
+    color: THREE.Color,
+  ): void {
+    this.positions.push3(vertices[at] as number, y, vertices[at + 2] as number);
+    const ny = vertices[at + 4] as number;
+    const sx = -(vertices[at + 3] as number) / ny + px - gx,
+      sz = -(vertices[at + 5] as number) / ny + pz - gz;
+    const length = hypot3(sx, 1, sz);
+    this.normals.push3(-sx / length, 1 / length, -sz / length);
+    this.colors.push3(color.r, color.g, color.b);
+  }
+
+  /** A draped corner at `at` of the draper's `vertices`, lifted by `elevation`. */
+  private drapedCorner(
+    vertices: Float64Array,
+    at: number,
+    elevation: number,
+    color: THREE.Color | ((x: number, z: number) => THREE.Color),
+  ): void {
+    const x = vertices[at] as number,
+      z = vertices[at + 2] as number;
+    this.positions.push3(x, (vertices[at + 1] as number) + elevation, z);
+    this.normals.push3(
+      vertices[at + 3] as number,
+      vertices[at + 4] as number,
+      vertices[at + 5] as number,
+    );
+    const tint = typeof color === 'function' ? color(x, z) : color;
+    this.colors.push3(tint.r, tint.g, tint.b);
   }
 
   polygon(
@@ -444,13 +618,10 @@ export class TerrainSurfaceMeshBuilder {
     absolute = false,
   ): void {
     if (!absolute) {
-      terrainSurfaceDraper(this.context).polygon(points, (a, b, c) => {
-        for (const p of [a, b, c]) {
-          this.positions.push3(p[0], p[1] + elevation, p[2]);
-          this.normals.push3(p[3], p[4], p[5]);
-          const tint = typeof color === 'function' ? color(p[0], p[2]) : color;
-          this.colors.push3(tint.r, tint.g, tint.b);
-        }
+      terrainSurfaceDraper(this.context).polygon(points, (vertices, a, b, c) => {
+        this.drapedCorner(vertices, a, elevation, color);
+        this.drapedCorner(vertices, b, elevation, color);
+        this.drapedCorner(vertices, c, elevation, color);
       });
       return;
     }
@@ -487,38 +658,46 @@ export class TerrainSurfaceMeshBuilder {
       }
       return y;
     };
-    terrainSurfaceDraper(this.context).polygon(points, (a, b, c) => {
-      const ya = height(a[0], a[2]),
-        yb = height(b[0], b[2]),
-        yc = height(c[0], c[2]);
+    terrainSurfaceDraper(this.context).polygon(points, (v, a, b, c) => {
+      const a0 = v[a] as number,
+        a1 = v[a + 1] as number,
+        a2 = v[a + 2] as number;
+      const b0 = v[b] as number,
+        b1 = v[b + 1] as number,
+        b2 = v[b + 2] as number;
+      const c0 = v[c] as number,
+        c1 = v[c + 1] as number,
+        c2 = v[c + 2] as number;
+      const ya = height(a0, a2),
+        yb = height(b0, b2),
+        yc = height(c0, c2);
       // A plane's slope from the cross product (b - a) x (c - a); its Y term is the same for the
       // ground and the profile, which share X/Z, and positive in the draper's winding.
-      const ux = b[0] - a[0],
-        uz = b[2] - a[2],
-        vx = c[0] - a[0],
-        vz = c[2] - a[2];
+      const ux = b0 - a0,
+        uz = b2 - a2,
+        vx = c0 - a0,
+        vz = c2 - a2;
       const ny = uz * vx - ux * vz;
-      const slope = (da: number, db: number, dc: number): [number, number] => {
-        const uy = db - da,
-          vy = dc - da;
-        return [-(uy * vz - uz * vy) / ny, -(ux * vy - uy * vx) / ny];
-      };
       // A sliver's slope is rounding noise; it keeps the ground's normals.
       const sliver = Math.abs(ny) < 1e-4 * (ux * ux + uz * uz + vx * vx + vz * vz);
-      const [px, pz] = sliver ? [0, 0] : slope(ya, yb, yc);
-      const [gx, gz] = sliver ? [0, 0] : slope(a[1], b[1], c[1]);
-      for (const [p, y] of [
-        [a, ya],
-        [b, yb],
-        [c, yc],
-      ] as const) {
-        this.positions.push3(p[0], y, p[2]);
-        const sx = -p[3] / p[4] + px - gx,
-          sz = -p[5] / p[4] + pz - gz;
-        const length = Math.hypot(sx, 1, sz);
-        this.normals.push3(-sx / length, 1 / length, -sz / length);
-        this.colors.push3(color.r, color.g, color.b);
+      let px = 0,
+        pz = 0,
+        gx = 0,
+        gz = 0;
+      if (!sliver) {
+        // The slope of heights (da, db, dc) at the corners: -(uy vz - uz vy) / ny, -(ux vy - uy vx) / ny.
+        let uy = yb - ya,
+          vy = yc - ya;
+        px = -(uy * vz - uz * vy) / ny;
+        pz = -(ux * vy - uy * vx) / ny;
+        uy = b1 - a1;
+        vy = c1 - a1;
+        gx = -(uy * vz - uz * vy) / ny;
+        gz = -(ux * vy - uy * vx) / ny;
       }
+      this.profiledCorner(v, a, ya, px, pz, gx, gz, color);
+      this.profiledCorner(v, b, yb, px, pz, gx, gz, color);
+      this.profiledCorner(v, c, yc, px, pz, gx, gz, color);
     });
   }
 
@@ -694,23 +873,50 @@ function appendRiser(
   }
 }
 
-/** Distance from the line through `a` and `b`, positive toward the middle of `quad`. */
-function insideDistance(
+/** Offsets of a band quad's four lines in its `lines` array (six numbers each, `insideLine`). */
+const FROM_MINUS = 0;
+const FROM_PLUS = 6;
+const FROM_START = 12;
+const FROM_END = 18;
+
+/**
+ * The line through `a` and `b`, oriented positive toward the middle of `quad`, into `lines` at
+ * `at`: a's x and z, the direction, the orientation and the length.
+ */
+function insideLine(
+  lines: Float64Array,
+  at: number,
   a: TerrainSemanticPoint,
   b: TerrainSemanticPoint,
   quad: readonly TerrainSemanticPoint[],
-): (x: number, z: number) => number {
+): void {
   const dx = b[0] - a[0],
     dz = b[1] - a[1];
-  const length = Math.hypot(dx, dz) || 1;
+  const length = hypot2(dx, dz) || 1;
   let cx = 0,
     cz = 0;
-  for (const point of quad) {
+  for (let i = 0; i < quad.length; i++) {
+    const point = quad[i] as TerrainSemanticPoint;
     cx += point[0] / quad.length;
     cz += point[1] / quad.length;
   }
   const sign = Math.sign((cx - a[0]) * dz - (cz - a[1]) * dx) || 1;
-  return (x, z) => (sign * ((x - a[0]) * dz - (z - a[1]) * dx)) / length;
+  lines[at] = a[0];
+  lines[at + 1] = a[1];
+  lines[at + 2] = dx;
+  lines[at + 3] = dz;
+  lines[at + 4] = sign;
+  lines[at + 5] = length;
+}
+
+/** Distance of (x, z) from the line at `at` of `lines`, positive toward its quad's middle. */
+function insideAt(lines: Float64Array, at: number, x: number, z: number): number {
+  return (
+    ((lines[at + 4] as number) *
+      ((x - (lines[at] as number)) * (lines[at + 3] as number) -
+        (z - (lines[at + 1] as number)) * (lines[at + 2] as number))) /
+    (lines[at + 5] as number)
+  );
 }
 
 /**
@@ -783,6 +989,22 @@ export function appendTerrainLineBand(
   let count = 0;
   let distance = Math.max(0, options.start ?? 0);
   const end = Math.min(path.length, options.end ?? path.length);
+  // The quad being tagged, and the four lines its band coordinates are measured from (see
+  // `insideLine`): one array and one sampler for the band, refilled for each quad.
+  const lines = new Float64Array(24);
+  let quadStart = 0,
+    quadEnd = 0;
+  const at: [number, number] = [0, 0];
+  const coordinates = (x: number, z: number): readonly [number, number] => {
+    const a = insideAt(lines, FROM_MINUS, x, z),
+      b = insideAt(lines, FROM_PLUS, x, z),
+      s = insideAt(lines, FROM_START, x, z),
+      e = insideAt(lines, FROM_END, x, z);
+    // One pair for the band, refilled for each vertex: surfaceSince reads it at once.
+    at[0] = quadStart + ((quadEnd - quadStart) * s) / Math.max(1e-9, s + e);
+    at[1] = (band.width * a) / Math.max(1e-9, a + b);
+    return at;
+  };
   let vertex = 1;
   while (distance < end - 0.0001 && count < (options.maxElements ?? 20_000)) {
     while ((path.distances[vertex] ?? Infinity) <= distance + 0.0001) vertex++;
@@ -795,15 +1017,11 @@ export function appendTerrainLineBand(
       path.distances[vertex] ?? end,
       Math.max(distance + 0.0001, dashEnd),
     );
-    const edge = (d: number, side: number): TerrainSemanticPoint => {
-      const p = sampleTerrainLine(path, d, (band.offset ?? 0) + (side * band.width) / 2);
-      return [p.x, p.z];
-    };
     const points: TerrainSemanticPoint[] = [
-      edge(distance, 1),
-      edge(next, 1),
-      edge(next, -1),
-      edge(distance, -1),
+      sampleTerrainLinePoint(path, distance, (band.offset ?? 0) + (1 * band.width) / 2),
+      sampleTerrainLinePoint(path, next, (band.offset ?? 0) + (1 * band.width) / 2),
+      sampleTerrainLinePoint(path, next, (band.offset ?? 0) + (-1 * band.width) / 2),
+      sampleTerrainLinePoint(path, distance, (band.offset ?? 0) + (-1 * band.width) / 2),
     ];
     if (painted && (!options.filter || options.filter(points, (distance + next) / 2))) {
       const start = builder.vertexCount;
@@ -840,29 +1058,20 @@ export function appendTerrainLineBand(
         // its end rung. Both are exact on the quad's sides, which its neighbors share, so the
         // coordinates (and the joints and frayed edges drawn from them) run on through a bend
         // instead of stepping at every quad.
-        const [plus0, plus1, minus1, minus0] = points as [
-          TerrainSemanticPoint,
-          TerrainSemanticPoint,
-          TerrainSemanticPoint,
-          TerrainSemanticPoint,
-        ];
-        const fromMinus = insideDistance(minus0, minus1, points),
-          fromPlus = insideDistance(plus0, plus1, points),
-          fromStart = insideDistance(minus0, plus0, points),
-          fromEnd = insideDistance(minus1, plus1, points);
+        const plus0 = points[0] as TerrainSemanticPoint,
+          plus1 = points[1] as TerrainSemanticPoint,
+          minus1 = points[2] as TerrainSemanticPoint,
+          minus0 = points[3] as TerrainSemanticPoint;
+        insideLine(lines, FROM_MINUS, minus0, minus1, points);
+        insideLine(lines, FROM_PLUS, plus0, plus1, points);
+        insideLine(lines, FROM_START, minus0, plus0, points);
+        insideLine(lines, FROM_END, minus1, plus1, points);
+        quadStart = distance;
+        quadEnd = next;
         builder.surfaceSince(
           start,
           band.surface,
-          (x, z) => {
-            const a = fromMinus(x, z),
-              b = fromPlus(x, z),
-              s = fromStart(x, z),
-              e = fromEnd(x, z);
-            return [
-              distance + ((next - distance) * s) / Math.max(1e-9, s + e),
-              (band.width * a) / Math.max(1e-9, a + b),
-            ];
-          },
+          coordinates,
           band.width,
           band.lanes !== undefined && band.lanes > 0
             ? Math.min(12, band.width / band.lanes) +

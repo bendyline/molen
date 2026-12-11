@@ -43,6 +43,18 @@ function smooth(a: number, b: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
+/** Add `weight` of the dome's color at `vertex` to `target` (see SkyVisual.domeColor). */
+function addDomeCorner(
+  target: THREE.Color,
+  colors: THREE.BufferAttribute | THREE.InterleavedBufferAttribute,
+  vertex: number,
+  weight: number,
+): void {
+  target.r += colors.getX(vertex) * weight;
+  target.g += colors.getY(vertex) * weight;
+  target.b += colors.getZ(vertex) * weight;
+}
+
 export const defaultSkyPalette: Required<SkyPalette> = {
   dayZenith: '#2374c5',
   dayHorizon: '#b8d7eb',
@@ -814,17 +826,12 @@ export class SkyVisual {
     const right = across - column;
     const lower = down - row;
     target.setRGB(0, 0, 0);
-    for (const [dx, dy, weight] of [
-      [0, 0, (1 - right) * (1 - lower)],
-      [1, 0, right * (1 - lower)],
-      [0, 1, (1 - right) * lower],
-      [1, 1, right * lower],
-    ] as const) {
-      const vertex = (row + dy) * (DOME_COLUMNS + 1) + column + dx;
-      target.r += colors.getX(vertex) * weight;
-      target.g += colors.getY(vertex) * weight;
-      target.b += colors.getZ(vertex) * weight;
-    }
+    // The four corners in turn, without a list of them: asked for every vertex of the moon each
+    // frame, those lists were among the main thread's largest per-frame garbage.
+    addDomeCorner(target, colors, row * (DOME_COLUMNS + 1) + column, (1 - right) * (1 - lower));
+    addDomeCorner(target, colors, row * (DOME_COLUMNS + 1) + column + 1, right * (1 - lower));
+    addDomeCorner(target, colors, (row + 1) * (DOME_COLUMNS + 1) + column, (1 - right) * lower);
+    addDomeCorner(target, colors, (row + 1) * (DOME_COLUMNS + 1) + column + 1, right * lower);
   }
 
   /**

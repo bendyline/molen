@@ -6,6 +6,7 @@
  * A positive `offset` in {@link sampleTerrainLine} lies on the right-hand side of travel in the
  * +X east / +Z south frame (the offset normal is `[-dz, dx]`).
  */
+import { hypot2 } from './hypot';
 import type { TerrainSemanticLine, TerrainSemanticPoint } from './semantic-types';
 
 export interface TerrainLinePath {
@@ -57,7 +58,7 @@ export function terrainLinePath(line: TerrainSemanticLine, tileSize: number): Te
       throw new Error('Line coordinates and tile size must be finite; size positive');
     const p: TerrainSemanticPoint = [point[0] * tileSize, point[1] * tileSize];
     const previous = points.at(-1);
-    const distance = previous ? Math.hypot(p[0] - previous[0], p[1] - previous[1]) : 0;
+    const distance = previous ? hypot2(p[0] - previous[0], p[1] - previous[1]) : 0;
     if (previous && distance < 0.0001) continue;
     length += distance;
     points.push(p);
@@ -118,7 +119,7 @@ function lineJoins(path: TerrainLinePath): TerrainSemanticPoint[] {
   const last = points.length - 1;
   const closed =
     last > 1 &&
-    Math.hypot(
+    hypot2(
       (points[0]?.[0] ?? 0) - (points[last]?.[0] ?? 0),
       (points[0]?.[1] ?? 0) - (points[last]?.[1] ?? 0),
     ) < 0.0001;
@@ -128,7 +129,7 @@ function lineJoins(path: TerrainLinePath): TerrainSemanticPoint[] {
     const previous = points[i - 1] ?? (closed ? points[last - 1] : undefined);
     const next = points[i + 1] ?? (closed ? points[1] : undefined);
     const direction = (a: TerrainSemanticPoint, b: TerrainSemanticPoint): TerrainSemanticPoint => {
-      const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const length = hypot2(b[0] - a[0], b[1] - a[1]) || 1;
       return [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
     };
     const incoming = previous ? direction(previous, p) : direction(p, next ?? p);
@@ -139,13 +140,11 @@ function lineJoins(path: TerrainLinePath): TerrainSemanticPoint[] {
   return joins;
 }
 
-/** Sample a path by arc length; offset edges interpolate shared, bounded miter joins.
- * Closed paths use the same join at both ends, avoiding a wedge at the closure. */
-export function sampleTerrainLine(
-  path: TerrainLinePath,
-  distance: number,
-  offset = 0,
-): TerrainLineSample {
+/** The last sample `sampleInto` took: x, z, dx, dz (no object, no boxed numbers). */
+const sampled = new Float64Array(4);
+
+/** `sampleTerrainLine`'s arithmetic, into `sampled`. */
+function sampleInto(path: TerrainLinePath, distance: number, offset: number): void {
   let low = 0;
   let high = path.distances.length - 1;
   while (low + 1 < high) {
@@ -155,7 +154,7 @@ export function sampleTerrainLine(
   }
   const a = path.points[low] ?? [0, 0];
   const b = path.points[low + 1] ?? a;
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const length = hypot2(b[0] - a[0], b[1] - a[1]) || 1;
   const dx = (b[0] - a[0]) / length;
   const dz = (b[1] - a[1]) / length;
   const t = Math.max(0, Math.min(1, (distance - (path.distances[low] ?? 0)) / length));
@@ -164,12 +163,39 @@ export function sampleTerrainLine(
   const finish = joins[low + 1] ?? start;
   const nx = start[0] + (finish[0] - start[0]) * t;
   const nz = start[1] + (finish[1] - start[1]) * t;
+  sampled[0] = a[0] + (b[0] - a[0]) * t + nx * offset;
+  sampled[1] = a[1] + (b[1] - a[1]) * t + nz * offset;
+  sampled[2] = dx;
+  sampled[3] = dz;
+}
+
+/** Sample a path by arc length; offset edges interpolate shared, bounded miter joins.
+ * Closed paths use the same join at both ends, avoiding a wedge at the closure. */
+export function sampleTerrainLine(
+  path: TerrainLinePath,
+  distance: number,
+  offset = 0,
+): TerrainLineSample {
+  sampleInto(path, distance, offset);
   return {
-    x: a[0] + (b[0] - a[0]) * t + nx * offset,
-    z: a[1] + (b[1] - a[1]) * t + nz * offset,
-    dx,
-    dz,
+    x: sampled[0] as number,
+    z: sampled[1] as number,
+    dx: sampled[2] as number,
+    dz: sampled[3] as number,
   };
+}
+
+/**
+ * `sampleTerrainLine`'s point alone, as `[x, z]`: for a band's corners, which made a sample
+ * object only to copy its point out (four for every quad of every band).
+ */
+export function sampleTerrainLinePoint(
+  path: TerrainLinePath,
+  distance: number,
+  offset = 0,
+): TerrainSemanticPoint {
+  sampleInto(path, distance, offset);
+  return [sampled[0] as number, sampled[1] as number];
 }
 
 /** Index of the segment `[i, i + 1]` containing `distance` (clamped to the path). */

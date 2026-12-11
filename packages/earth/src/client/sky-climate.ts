@@ -12,6 +12,12 @@
 //
 // The figures are drafts from general climatology, to be checked against climate normals before
 // they are relied on; see CLOUDS-V2.md.
+//
+// A host that keeps its own run of days (a game's calendar, where each day follows the one before)
+// reads the season's shares with `earthSkySeason`, picks each day's kind itself, and hands it to
+// `earthTypicalWeather` as `day`: the hours of that kind still come from here (the cumulus, the
+// afternoon storm, the morning fog), and the sky changes over in the small hours when the day
+// either side is of another kind.
 
 import {
   type CloudType,
@@ -230,6 +236,28 @@ function blendSeasons(climate: SkyClimateClass, weights: readonly number[]): Sea
   };
 }
 
+/** The kinds of day a season shares out, from the clearest to the stormiest. */
+export type EarthDayKind = 'clear' | 'fair' | 'broken' | 'overcast' | 'rain' | 'storm';
+
+/** The kinds of day, in the order of a season's mix. */
+const KINDS = ['clear', 'fair', 'broken', 'overcast', 'rain', 'storm'] as const;
+
+/** Every kind of day, from the clearest to the stormiest (the order of a season's shares). */
+export const EARTH_DAY_KINDS: readonly EarthDayKind[] = KINDS;
+
+/** A host's own kind of day for `earthTypicalWeather` (`day`). */
+export interface EarthTypicalDay {
+  /** The kind of the local day the sky's time falls in. */
+  kind: EarthDayKind;
+  /**
+   * The kind of the day before. When it differs, this day's cloud grows from a clear sky over the
+   * first two hours after local midnight.
+   */
+  previous?: EarthDayKind;
+  /** The kind of the day after. When it differs, this day's cloud goes over the last two hours. */
+  next?: EarthDayKind;
+}
+
 /** Options for a typical sky. */
 export interface TypicalWeatherOptions extends SkyClimatePlace {
   /** The sky's time, UTC milliseconds. */
@@ -238,10 +266,37 @@ export interface TypicalWeatherOptions extends SkyClimatePlace {
   seed?: number;
   /** Overrides the class `earthSkyClimate` would pick. */
   climate?: SkyClimateClass;
+  /**
+   * The host's kind of day in place of the climate's own run of days. The local day is the one
+   * `Math.floor(utcMs / 86_400_000 + longitude / 360)` numbers (local mean solar time).
+   */
+  day?: EarthTypicalDay;
 }
 
-/** The kinds of day, in the order of a season's mix. */
-const KINDS = ['clear', 'fair', 'broken', 'overcast', 'rain', 'storm'] as const;
+/** A place's season: its climate class and the share of each kind of day there now. */
+export interface EarthSkySeason {
+  climate: SkyClimateClass;
+  /** Shares of each kind of day, summing to 1, blended across the seasons either side. */
+  days: Readonly<Record<EarthDayKind, number>>;
+}
+
+/**
+ * The season at a place and time as shares of the six kinds of day: Seattle's winter is mostly
+ * overcast and rain, a desert's mostly clear. For a host that picks its own run of days (each
+ * following the last) and hands each to `earthTypicalWeather` as `day`.
+ */
+export function earthSkySeason(
+  options: SkyClimatePlace & { utcMs: number; climate?: SkyClimateClass },
+): EarthSkySeason {
+  const climate = options.climate ?? earthSkyClimate(options);
+  const season = blendSeasons(climate, seasonWeights(options.utcMs, options.latitude));
+  const total = season.mix.reduce((sum, share) => sum + share, 0) || 1;
+  const days = {} as Record<EarthDayKind, number>;
+  KINDS.forEach((kind, k) => {
+    days[kind] = (season.mix[k] as number) / total;
+  });
+  return { climate, days };
+}
 
 /**
  * A typical sky for a place and time: deterministic in place, time and seed, and smooth in time.
@@ -262,21 +317,32 @@ export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData
 
   // The kind of day: where the sky index falls in the season's mix. Near a boundary the cover
   // fades to nothing, so the next kind's cloud grows from a clear sky.
-  const index = skyIndex(days, cellX, cellY, seed, 0);
-  let below = 0;
-  let kind: (typeof KINDS)[number] = 'clear';
-  let edge = 1;
-  for (let k = 0; k < KINDS.length; k++) {
-    const share = season.mix[k] as number;
-    if (index < below + share || k === KINDS.length - 1) {
-      kind = KINDS[k] as (typeof KINDS)[number];
-      edge = Math.min(index - below, below + share - index);
-      break;
+  let kind: EarthDayKind = 'clear';
+  let fade = 1;
+  if (options.day !== undefined) {
+    // The host's day: its cloud grows after midnight from a day of another kind, and goes before
+    // midnight into one.
+    kind = options.day.kind;
+    const { previous, next } = options.day;
+    const into = previous !== undefined && previous !== kind ? smooth(0, 2, hour) : 1;
+    const out = next !== undefined && next !== kind ? 1 - smooth(22, 24, hour) : 1;
+    fade = Math.min(into, out);
+  } else {
+    const index = skyIndex(days, cellX, cellY, seed, 0);
+    let below = 0;
+    let edge = 1;
+    for (let k = 0; k < KINDS.length; k++) {
+      const share = season.mix[k] as number;
+      if (index < below + share || k === KINDS.length - 1) {
+        kind = KINDS[k] as EarthDayKind;
+        edge = Math.min(index - below, below + share - index);
+        break;
+      }
+      below += share;
     }
-    below += share;
+    // About an hour or two to clear or form, as the index crosses the zone.
+    fade = smooth(0, 0.1, edge);
   }
-  // About an hour or two to clear or form, as the index crosses the zone.
-  const fade = smooth(0, 0.1, edge);
 
   // The air: temperature by season and hour, humidity highest before dawn.
   const temperatureC = climateTemperatureC({

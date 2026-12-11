@@ -40,9 +40,10 @@ export async function generateCityBridge(bundleUrl, geometry) {
   const { mesh, materials } = levels[2];
   const bytes = Buffer.from(encodeGlb(mesh, materials, title));
   const sha256 = hashBytes(bytes);
-  const nativeReview = plan.nativeReview &&
-    (await readOptionalJson(resolve(folder, 'native-placement-review.json')));
-  const reviewed = nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sha256;
+  const nativeReview =
+    plan.nativeReview && (await readOptionalJson(resolve(folder, 'native-placement-review.json')));
+  const reviewed =
+    nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sha256;
   const min = [Infinity, Infinity, Infinity];
   const max = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < mesh.positions.length; i++) {

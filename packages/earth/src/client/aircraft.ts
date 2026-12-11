@@ -445,6 +445,14 @@ export class EarthAircraft {
   /** Playback models loading, and the type of each model shown, by entity id. */
   private readonly presentLoads = new Map<string, string>();
   private readonly presentTypes = new Map<string, string>();
+  /**
+   * Models a playback built ahead of the moment their aircraft appears (`preloadPresent`), by
+   * entity id: `visual` once built (kept out of the scene until `present` takes it).
+   */
+  private readonly preloaded = new Map<
+    string,
+    { type: string; visual?: AircraftVisual; done: boolean }
+  >();
   // An airframe moves tens of meters a second: a wide neighborhood rebuilt every 24 m, bounded
   // vertically so the ground far below never enters the tree, rescanned at 5 Hz. Plants collide
   // as their instances' boxes: a forest's leaves made each rebuild a long frame. Shrubs, hedges
@@ -1585,6 +1593,18 @@ export class EarthAircraft {
     }
     for (const { id, type } of wanted) {
       if (this.visuals.has(id) || this.presentLoads.has(id)) continue;
+      // Built ahead (`preloadPresent`): taken as it appears; still building, waited for.
+      const ahead = this.preloaded.get(id);
+      if (ahead !== undefined && ahead.type === type) {
+        if (!ahead.done) continue;
+        this.preloaded.delete(id);
+        if (ahead.visual !== undefined) {
+          this.visuals.set(id, ahead.visual);
+          this.presentTypes.set(id, type);
+          this.object.add(ahead.visual.object);
+          continue;
+        }
+      }
       this.presentLoads.set(id, type);
       const current = (): boolean =>
         !this.disposed &&
@@ -1614,7 +1634,48 @@ export class EarthAircraft {
 
   /** Aircraft models a playback is still loading (it waits for them before a frame is final). */
   get presentPending(): number {
-    return this.presentLoads.size;
+    let ahead = 0;
+    for (const entry of this.preloaded.values()) if (!entry.done) ahead++;
+    return this.presentLoads.size + ahead;
+  }
+
+  /**
+   * Build aircraft `id`'s model (type `type`, painted `livery`) before a playback reaches the
+   * moment it appears, so it is drawn from its first frame: a recording that starts before the
+   * player boarded otherwise showed the seconds after boarding without the aircraft while its
+   * model loaded. Kept out of the scene until `present` takes it; counted in `presentPending`
+   * meanwhile. Once per id.
+   */
+  preloadPresent(id: string, type: string, livery?: LiveryData): void {
+    if (this.disposed || this.preloaded.has(id) || this.visuals.has(id)) return;
+    if (this.presentLoads.has(id)) return;
+    const entry: { type: string; visual?: AircraftVisual; done: boolean } = { type, done: false };
+    this.preloaded.set(id, entry);
+    const wanted = (): boolean => !this.disposed && this.preloaded.get(id) === entry;
+    void this.types
+      .ensure([type])
+      .then(() => this.buildVisual(type, () => livery, wanted, false))
+      .then(
+        (visual) => {
+          if (visual !== undefined) entry.visual = visual;
+        },
+        (error: unknown) => {
+          this.message = `Aircraft model could not load: ${String(error)}`;
+        },
+      )
+      .finally(() => {
+        entry.done = true;
+        // Gone meanwhile (disposed, or taken over): nothing to keep.
+        if (!wanted() && entry.visual !== undefined) {
+          entry.visual.dispose();
+          entry.visual = undefined;
+        }
+      });
+  }
+
+  /** Whether aircraft `id`'s model is drawn now (a playback seats its pilot only then). */
+  drawsModel(id: string): boolean {
+    return this.visuals.has(id);
   }
 
   /** Keep the moving map on the flown aircraft's map display, and paint it from the seat. */
@@ -1884,6 +1945,8 @@ export class EarthAircraft {
     // Ready models nobody took; those still loading dispose themselves (`buildVisual`).
     for (const entry of this.staged.values()) entry.visual?.dispose();
     this.staged.clear();
+    for (const entry of this.preloaded.values()) entry.visual?.dispose();
+    this.preloaded.clear();
     this.object.removeFromParent();
     this.collision.clear();
   }

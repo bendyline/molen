@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { appendAirportSurfaces } from './airport-surfaces';
 import { curbCarsNear, curbParkingLineSide, curbParkingReserve } from './curb-parking';
 import { gradeHighwayBridges } from './highway-grading';
+import { hypot2 } from './hypot';
 import { joinTerrainLines, sampleTerrainLine } from './line-path';
 import {
   appendTerrainLineBand,
@@ -88,7 +89,7 @@ import {
   type TerrainSurfaceOptions,
 } from './surface-styles';
 import { tagTerrainObject } from './tagged-objects';
-import { inferLaneCount, isArterialRoad } from './transport-features';
+import { inferLaneCount, isArterialRoad, isTrackTransport } from './transport-features';
 import { setTerrainTunnelNight } from './tunnel-fittings';
 
 export interface TerrainSurfaceStats {
@@ -1158,7 +1159,14 @@ export function createTerrainSurfaceObject(
               ),
           }
         : {};
-    const color = road.kind === 'path' ? style.path : road.unpaved ? style.dirt : style.road;
+    // A dirt track is earth-coloured and rutted (below); a dirt footpath keeps the path's colour.
+    const track = isTrackTransport(road.feature);
+    const color =
+      road.unpaved && (track || road.kind !== 'path')
+        ? style.dirt
+        : road.kind === 'path'
+          ? style.path
+          : style.road;
     // Mapped footways are mostly poured concrete: slabs along the path, like a sidewalk.
     const surface = road.unpaved
       ? TERRAIN_SURFACE_KIND.dirt
@@ -1195,7 +1203,8 @@ export function createTerrainSurfaceObject(
     // are a few decimeters wide: below a pixel on coarser tiles, which are kilometers away, yet
     // draped segment by segment they were most of those tiles' memory.
     const shoulderWidth = shoulder(road);
-    if (detailed)
+    // A dirt track has none: its verges are the field or forest floor its frayed edges meet.
+    if (detailed && !(track && road.unpaved))
       for (const sign of [-1, 1])
         appendTerrainLineBand(
           edges,
@@ -1247,10 +1256,8 @@ export function createTerrainSurfaceObject(
           (tile.pois ?? []).some(
             (poi) =>
               poi.class === 'street_lamp' &&
-              Math.hypot(
-                poi.point[0] * context.tileSize - p.x,
-                poi.point[1] * context.tileSize - p.z,
-              ) < 18,
+              hypot2(poi.point[0] * context.tileSize - p.x, poi.point[1] * context.tileSize - p.z) <
+                18,
           )
         )
           continue;
@@ -1345,7 +1352,7 @@ export function createTerrainSurfaceObject(
               building.polygons.some((polygon) => {
                 const bounds = polygonBounds(polygon);
                 return (
-                  Math.hypot(
+                  hypot2(
                     ((bounds[0] + bounds[2]) * context.tileSize) / 2 - first[0],
                     ((bounds[1] + bounds[3]) * context.tileSize) / 2 - first[1],
                   ) < 120
@@ -1380,7 +1387,7 @@ export function createTerrainSurfaceObject(
           }
           if (previous !== undefined) {
             const from = previous;
-            const steps = Math.ceil(Math.hypot(p.x - from.x, p.z - from.z) / 4);
+            const steps = Math.ceil(hypot2(p.x - from.x, p.z - from.z) / 4);
             const sag = (top + from.top) / 2 - 0.75;
             for (let k = 1; k < steps && previous !== undefined; k++)
               if (
@@ -1409,7 +1416,7 @@ export function createTerrainSurfaceObject(
           furniture += 2;
           stats.streetFurniture++;
           if (previous !== undefined) {
-            const length = Math.hypot(p.x - previous.x, p.z - previous.z);
+            const length = hypot2(p.x - previous.x, p.z - previous.z);
             const yaw = Math.atan2(p.x - previous.x, p.z - previous.z);
             for (const lateral of [-0.65, 0.65]) {
               fixtures.push({
@@ -1561,7 +1568,8 @@ export function createTerrainSurfaceObject(
       }
     }
     if (curbParked && maxCurbCars > 0) parkAlongCurb(road);
-    if (road.unpaved && style.id !== 'minimal' && road.kind !== 'path') {
+    // Wheel ruts down dirt roads and tracks, never a footpath.
+    if (road.unpaved && style.id !== 'minimal' && (road.kind !== 'path' || track)) {
       for (const offset of [-road.width * 0.24, road.width * 0.24]) {
         band(marks, road, {
           width: 0.48,
@@ -1583,29 +1591,42 @@ export function createTerrainSurfaceObject(
     const minor = /^(residential|living_street)$/.test(category);
     const urban = urbanRoad(road);
     const ends = lineEnds.get(road);
-    const clearJunction = (points: readonly TerrainSemanticPoint[], distance: number): boolean =>
-      road.feature.bridge === true ||
-      !network.junctions.some((node) => {
-        if (node.layer !== (road.feature.layer ?? 0)) return false;
+    // The junctions on this road's layer, once per road: the others never hold its paint back.
+    // Every paint quad asked every junction in the tile, through closures made for each of them.
+    const layer = road.feature.layer ?? 0;
+    const layerJunctions = network.junctions.filter((node) => node.layer === layer);
+    const clearJunction = (points: readonly TerrainSemanticPoint[], distance: number): boolean => {
+      if (road.feature.bridge === true) return true;
+      for (let n = 0; n < layerJunctions.length; n++) {
+        const node = layerJunctions[n] as SurfaceJunction;
         const end = ends?.get(node);
-        if (end?.through) return false;
+        if (end?.through) continue;
         // A junction this road only passes near keeps clear of its whole core.
         const clear = end?.clear;
-        if (
-          node.cores.some((core) =>
-            points.some(
-              (p) => Math.hypot(p[0] - core.x, p[1] - core.z) < (clear ?? core.radius + 0.5),
-            ),
-          )
-        )
-          return true;
-        return (end?.held ?? []).some((arm) => {
+        for (let c = 0; c < node.cores.length; c++) {
+          const core = node.cores[c] as SurfaceJunction['cores'][number];
+          for (let i = 0; i < points.length; i++) {
+            const p = points[i] as TerrainSemanticPoint;
+            if (hypot2(p[0] - core.x, p[1] - core.z) < (clear ?? core.radius + 0.5)) return false;
+          }
+        }
+        const held = end?.held;
+        if (held === undefined) continue;
+        for (let h = 0; h < held.length; h++) {
+          const arm = held[h] as (typeof held)[number];
           const out = (distance - arm.distance) * arm.outward;
-          return out > -arm.inside && out < arm.reach;
-        });
-      });
-    const unmerged = (points: readonly TerrainSemanticPoint[]): boolean =>
-      points.every((p) => !covered(road, p[0], p[1]));
+          if (out > -arm.inside && out < arm.reach) return false;
+        }
+      }
+      return true;
+    };
+    const unmerged = (points: readonly TerrainSemanticPoint[]): boolean => {
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i] as TerrainSemanticPoint;
+        if (covered(road, p[0], p[1])) return false;
+      }
+      return true;
+    };
     const paint = (
       line: Pick<TerrainLineBand, 'width' | 'offset' | 'color' | 'dash'>,
       filter: (points: readonly TerrainSemanticPoint[], distance: number) => boolean,
@@ -1939,7 +1960,7 @@ export function createTerrainSurfaceObject(
         (tile.pois ?? []).some(
           (p) =>
             p.class === 'street_lamp' &&
-            Math.hypot(p.point[0] * context.tileSize - x, p.point[1] * context.tileSize - z) < 18,
+            hypot2(p.point[0] * context.tileSize - x, p.point[1] * context.tileSize - z) < 18,
         );
       if (
         style.streetlights &&
@@ -2259,7 +2280,7 @@ export function createTerrainSurfaceObject(
         const a = ring[i],
           b = ring[(i + 1) % ring.length];
         if (!a || !b) continue;
-        const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const length = hypot2(b[0] - a[0], b[1] - a[1]);
         if (length > longest) {
           longest = length;
           angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
@@ -2294,7 +2315,7 @@ export function createTerrainSurfaceObject(
         for (let i = 1; i < road.path.points.length && rows.length < 256; i++) {
           const a = road.path.points[i - 1] as TerrainSemanticPoint;
           const b = road.path.points[i] as TerrainSemanticPoint;
-          const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          const length = hypot2(b[0] - a[0], b[1] - a[1]);
           if (length < 10 || Math.abs((b[0] - a[0]) * dx + (b[1] - a[1]) * dz) / length < 0.97)
             continue;
           if (
@@ -2695,7 +2716,7 @@ export function createTerrainSurfaceRenderer(
       0,
       position.z - Math.max(detailMin.z, detailMax.z),
     );
-    return Math.hypot(dx, dz);
+    return hypot2(dx, dz);
   };
   const chooseDetail = (root: THREE.Object3D, entry: Entry, position: THREE.Vector3): void => {
     const top = topOf(root);
@@ -2748,7 +2769,7 @@ export function createTerrainSurfaceRenderer(
             entry.context.origin[0] + Math.max(0, Math.min(size, position.x - originX)),
             entry.context.origin[1] + Math.max(0, Math.min(size, position.z - originZ)),
           );
-        child.visible = Math.hypot(reach, Math.max(0, above)) <= limit;
+        child.visible = hypot2(reach, Math.max(0, above)) <= limit;
       } else child.visible = reach <= limit;
     }
   };

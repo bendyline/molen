@@ -26,6 +26,7 @@ import {
   terrainGroundSourceGeometry,
 } from './ground-cutout';
 import type { Heightfield } from './heightfield';
+import { hypot2, hypot3 } from './hypot';
 import {
   buildChunkGeometry,
   type ChunkEdge,
@@ -829,7 +830,7 @@ function distanceToBounds(
   const dx = Math.max(bounds[0] - position[0], 0, position[0] - bounds[2]);
   const dz = Math.max(bounds[1] - position[2], 0, position[2] - bounds[3]);
   const dy = Math.max(height.min - position[1], 0, position[1] - height.max);
-  return Math.hypot(dx, dy, dz);
+  return hypot3(dx, dy, dz);
 }
 
 /**
@@ -902,14 +903,14 @@ function intersectsHorizontalView(
   const centerZ = (bounds[1] + bounds[3]) / 2;
   const toX = centerX - view.position[0];
   const toZ = centerZ - view.position[2];
-  const distance = Math.hypot(toX, toZ);
+  const distance = hypot2(toX, toZ);
   if (distance === 0) return true;
   const cone = horizontalCone(view);
   if (cone === undefined) return true;
   const { forwardLength, horizontalFov } = cone;
   const dot = (toX * view.direction[0] + toZ * view.direction[2]) / (distance * forwardLength);
   const angle = Math.acos(Math.max(-1, Math.min(1, dot)));
-  const radius = Math.hypot(bounds[2] - bounds[0], bounds[3] - bounds[1]) / 2;
+  const radius = hypot2(bounds[2] - bounds[0], bounds[3] - bounds[1]) / 2;
   const angularRadius = Math.asin(Math.min(1, radius / distance));
   // A small guard band avoids request churn just outside the camera edge while turning.
   return angle <= horizontalFov / 2 + angularRadius + guardRadians;
@@ -1059,10 +1060,8 @@ export function selectTerrainPyramidTiles(
         };
   // 1 inside the view (with its guard band), `peripheralDetail` in the peripheral band, then
   // `surroundDetail` for the rest of the circle within its distance, else 0.
-  const weight = (tile: TerrainPyramidTileAddress): number => {
-    const bounds = tileBounds(descriptor, tile);
+  const weightAt = (bounds: [number, number, number, number], distance: number): number => {
     if (descriptor.coverage !== undefined && !boxesIntersect(bounds, descriptor.coverage)) return 0;
-    const distance = distanceToBounds(view.position, bounds, heightOf(tile));
     if (distance > options.viewDistance) return 0;
     if (intersectsHorizontalView(view, bounds)) return 1;
     if (
@@ -1072,10 +1071,24 @@ export function selectTerrainPyramidTiles(
       return peripheralDetail;
     return distance <= surroundDistance ? surroundDetail : 0;
   };
-  const projected = (tile: TerrainPyramidTileAddress): number =>
-    (((terrainPyramidTileSize(descriptor, tile.level) / (descriptor.tileResolution - 1)) * focal) /
-      Math.max(1, distanceToBounds(view.position, tileBounds(descriptor, tile), heightOf(tile)))) *
-    weight(tile);
+  const weight = (tile: TerrainPyramidTileAddress): number => {
+    const bounds = tileBounds(descriptor, tile);
+    // Outside the coverage before its height is asked for, as ever.
+    if (descriptor.coverage !== undefined && !boxesIntersect(bounds, descriptor.coverage)) return 0;
+    return weightAt(bounds, distanceToBounds(view.position, bounds, heightOf(tile)));
+  };
+  // A tile's bounds and distance found once for its error and its weight alike: the main thread
+  // selects several times a frame in flight, and each was worked out twice per tile.
+  const projected = (tile: TerrainPyramidTileAddress): number => {
+    const bounds = tileBounds(descriptor, tile);
+    const distance = distanceToBounds(view.position, bounds, heightOf(tile));
+    return (
+      (((terrainPyramidTileSize(descriptor, tile.level) / (descriptor.tileResolution - 1)) *
+        focal) /
+        Math.max(1, distance)) *
+      weightAt(bounds, distance)
+    );
+  };
   const visible = (tile: TerrainPyramidTileAddress): boolean => weight(tile) > 0;
   const refineScale = options.refineScale;
   // Error measured against what refining into the next level needs, so the heap still spends a

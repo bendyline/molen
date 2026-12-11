@@ -395,6 +395,8 @@ export class EarthActorDirector {
   private avatarVisible = false;
   /** The viewer sits on a scene's seat (`EarthAvatarFrame.seat`): drawn seated by its pelvis. */
   private avatarRiding = false;
+  /** The avatar's transform is where the viewer is this frame (see `updateAvatar`). */
+  private avatarPlaced = false;
   private readonly avatarMotion = new AvatarMotion();
   /** The figures the last frame drew, for a recorder (see `drawn`). */
   private lastDrawn: readonly WalkerView[] = [];
@@ -467,7 +469,11 @@ export class EarthActorDirector {
 
   // --- Avatar ---------------------------------------------------------------------------------
 
-  /** The figures the last frame drew (actors and the avatar), as a recorder keeps them. */
+  /**
+   * The figures the last frame drew (actors and the avatar), as a recorder keeps them. While the
+   * avatar is not drawn (first person, a cockpit view) it is listed `hidden`, where it is: a
+   * replay's outside cameras have the player's body to watch, and the figure drawers skip it.
+   */
   drawn(): readonly WalkerView[] {
     return this.lastDrawn;
   }
@@ -560,6 +566,15 @@ export class EarthActorDirector {
     return out;
   }
 
+  /** Actors standing or walking in the current frame, by id with their feet (the strike watch). */
+  onFoot(): { id: string; x: number; y: number; z: number }[] {
+    const out: { id: string; x: number; y: number; z: number }[] = [];
+    for (const actor of this.actors.values())
+      if (actor.placed && actor.seat === undefined && actor.ride === undefined)
+        out.push({ id: actor.id, x: actor.pos[0], y: actor.pos[1], z: actor.pos[2] });
+    return out;
+  }
+
   /** The nearest interactable actor within reach of an eye point, seen by `clear`. */
   nearestActor(
     eye: readonly [number, number, number],
@@ -579,6 +594,24 @@ export class EarthActorDirector {
       best = { id: actor.id, distance };
     }
     return best;
+  }
+
+  /** Visible ambient pedestrians within `radius` meters of X/Z, with their feet (the strike watch). */
+  pedestriansNear(
+    x: number,
+    z: number,
+    radius: number,
+  ): { id: string; x: number; y: number; z: number }[] {
+    const stack = this.stack;
+    if (stack?.ambient === undefined) return [];
+    const out: { id: string; x: number; y: number; z: number }[] = [];
+    for (const id of stack.ambient.agentsNear(x, z, radius, 'pedestrian')) {
+      const agent = stack.world.get(id, AmbientAgent) as { hidden?: boolean } | undefined;
+      const t = stack.world.get(id, Transform);
+      if (agent === undefined || agent.hidden === true || t === undefined) continue;
+      out.push({ id, x: t.pos[0], y: t.pos[1], z: t.pos[2] });
+    }
+    return out;
   }
 
   /**
@@ -1550,18 +1583,25 @@ export class EarthActorDirector {
   private updateAvatar(world: World, frame: EarthAvatarFrame, dt: number): void {
     this.avatarVisible = frame.visible && this.avatar !== undefined;
     this.avatarRiding = frame.seat !== undefined;
+    this.avatarPlaced = false;
     if (this.avatar === undefined || !world.exists(PLAYER)) return;
-    const at = this.avatarMotion.update(frame, world.has(PLAYER, Mounted), world.tick, dt);
+    const mounted = world.has(PLAYER, Mounted);
+    const at = this.avatarMotion.update(frame, mounted, world.tick, dt);
     if (at !== undefined) world.patch(PLAYER, Transform, at);
+    // Where the body is this frame: on its feet or a ride's seat (just placed), or in a vehicle's
+    // seat (the kernel carries a mounted entity). Before the walker lands it stands at its spawn.
+    this.avatarPlaced = at !== undefined || mounted;
   }
 
   /** Draw every figure in the world that ambient life does not draw: actors and the avatar. */
   private render(world: World, camera: readonly [number, number, number]): void {
     const figures = this.figures;
     if (figures === undefined) return;
-    // Nobody to draw (the common case): skip walking the world's figures every frame.
+    // Nobody to draw (the common case): skip walking the world's figures every frame. The
+    // avatar out of sight is still listed for a recorder, hidden.
     if (this.actors.size === 0 && !this.avatarVisible) {
-      this.lastDrawn = [];
+      const unseen = this.unseenAvatar(world);
+      this.lastDrawn = unseen !== undefined ? [unseen] : [];
       if (figures.count > 0) figures.update([], camera, world.tick, world.tickRate);
       return;
     }
@@ -1571,15 +1611,16 @@ export class EarthActorDirector {
       const seated =
         mounted !== undefined ? seatedPose(world, mounted, this.host.cockpitFloor) : undefined;
       if (id === PLAYER) {
-        if (this.avatarVisible)
-          walkers.push(
-            this.avatarMotion.walker(
-              id,
-              figure as FigureData,
-              t,
-              seated ?? (this.avatarRiding ? RIDE_SEATED : undefined),
-            ),
-          );
+        const walker = this.avatarMotion.walker(
+          id,
+          figure as FigureData,
+          t,
+          seated ?? (this.avatarRiding ? RIDE_SEATED : undefined),
+        );
+        // Out of sight it is listed hidden (see `drawn`), once it is somewhere; the figure drawer
+        // skips it.
+        if (this.avatarVisible) walkers.push(walker);
+        else if (this.avatarPlaced) walkers.push({ ...walker, hidden: true });
         continue;
       }
       const actor = this.actors.get(id);
@@ -1606,5 +1647,28 @@ export class EarthActorDirector {
     }
     this.lastDrawn = walkers;
     figures.update(walkers, camera, world.tick, world.tickRate);
+  }
+
+  /**
+   * The avatar as it stands or sits while the view does not draw it, listed hidden: only once it
+   * is placed, never at its spawn point before the walker has landed (a replay's cameras would
+   * watch the frame's origin).
+   */
+  private unseenAvatar(world: World): WalkerView | undefined {
+    if (this.avatar === undefined || !this.avatarPlaced) return undefined;
+    const t = world.get(PLAYER, Transform);
+    if (t === undefined) return undefined;
+    const mounted = world.get(PLAYER, Mounted);
+    const seated =
+      mounted !== undefined ? seatedPose(world, mounted, this.host.cockpitFloor) : undefined;
+    return {
+      ...this.avatarMotion.walker(
+        PLAYER,
+        this.avatar,
+        t,
+        seated ?? (this.avatarRiding ? RIDE_SEATED : undefined),
+      ),
+      hidden: true,
+    };
   }
 }

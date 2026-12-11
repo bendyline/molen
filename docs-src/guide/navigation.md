@@ -188,7 +188,8 @@ or its subject changes. The [Earth view](earth-view.md)'s V cycle uses it.
 ## View zoom
 
 `ViewZoom` keeps a lens zoom for each view from a vehicle or an aircraft: `cockpit`, `chase` and
-`flyby`. The flyby starts at 2× (`VIEW_ZOOM_DEFAULTS`), the others at 1×, and each stays between
+`flyby`. The flyby starts at 2× (`VIEW_ZOOM_DEFAULTS`), the chase at 1×, the cockpit at 0.75× (about
+75°, the panel and the sky over it), and each stays between
 `VIEW_ZOOM_MIN` (0.5×) and `VIEW_ZOOM_MAX` (8×). Each frame, call
 `update(subjectId, view, input.zoom)` and draw with `zoomedFov(60, zoom)`. A zoom narrows the field
 of view rather than moving the camera, so at 2× everything looks twice as large. Pass no view (a

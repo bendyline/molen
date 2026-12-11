@@ -29,6 +29,13 @@ export interface Mp4MuxerOptions {
    * {@link Mp4MuxerHandle.finalize} throws once bytes have spilled.
    */
   spillToBlobThresholdBytes?: number;
+  /**
+   * Hand every write to this instead of keeping the file: `data` (the muxer's own copy) belongs
+   * at byte `position`. Writes mostly follow one another; finalization rewrites a few bytes near
+   * the start (the `mdat` size). With a sink, finish through
+   * {@link Mp4MuxerHandle.finalizeToSink}: `finalize` and `finalizeBlob` have no bytes to give.
+   */
+  sink?: (data: Uint8Array, position: number) => void;
 }
 
 export interface Mp4MuxerHandle {
@@ -67,6 +74,8 @@ export interface Mp4MuxerHandle {
    * Prefer this for browser downloads; byte consumers can still use finalize().
    */
   finalizeBlob(): Blob;
+  /** Finalize a muxer made with a `sink`, its last writes handed over; the file's size in bytes. */
+  finalizeToSink(): number;
 }
 
 interface BufferedWrite {
@@ -292,9 +301,21 @@ export function withUsableAacDescription(
  * Create an MP4 muxer configured for H.264 video, plus an optional AAC track.
  */
 export function createMp4Muxer(options: Mp4MuxerOptions): Mp4MuxerHandle {
-  const output = new ChunkedMp4Output(options.spillToBlobThresholdBytes ?? null);
+  const sink = options.sink;
+  const output = new ChunkedMp4Output(
+    sink === undefined ? (options.spillToBlobThresholdBytes ?? null) : null,
+  );
+  /** The file's length so far, with a sink (the output keeps its own without one). */
+  let sunk = 0;
   const target = new StreamTarget({
-    onData: (data, position) => output.write(data, position),
+    onData: (data, position) => {
+      if (sink === undefined) {
+        output.write(data, position);
+        return;
+      }
+      sunk = Math.max(sunk, position + data.byteLength);
+      sink(new Uint8Array(data), position);
+    },
   });
 
   const muxer = new Muxer({
@@ -390,6 +411,12 @@ export function createMp4Muxer(options: Mp4MuxerOptions): Mp4MuxerHandle {
     finalizeBlob(): Blob {
       finalizeMuxer();
       return output.toBlob();
+    },
+
+    finalizeToSink(): number {
+      if (sink === undefined) throw new Error('This MP4 muxer has no sink');
+      finalizeMuxer();
+      return sunk;
     },
   };
 }

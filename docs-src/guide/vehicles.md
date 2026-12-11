@@ -911,6 +911,15 @@ takes the view options for each model it fits (`{ zoom: 'sea', street: false, ch
 for a boat). `mountEarthView` does all this unless
 `movingMap: false`; World Explorer takes `?gps=0`.
 
+A map made with `new EarthMovingMap({ destination, frame })` draws the way to a place on every
+screen: `destination()` is asked at each painting (a `{ latitude, longitude, label? }`, or undefined
+for none), and `frame` places it in the view's metric frame (`toWorld`, and `toGeo` for its
+great-circle distance). The screens draw a magenta line from the vehicle straight to it, a
+waypoint where it lies on the map, else an arrowhead at the map's edge, and in the top left its
+label, distance and, at the `'air'` and `'sea'` zooms, bearing. The view option `distanceUnit`
+(`'km'`, `'mi'`, `'nm'`) sets the units: nautical miles at the air and sea zooms by default,
+kilometres on the road. `mountEarthView` wires this to `view.setMapDestination`.
+
 ### The instrument cluster
 
 A dashboard's dials have tick bars but no numerals. One of them, the speedometer, has a live

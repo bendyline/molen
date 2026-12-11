@@ -252,6 +252,45 @@ view.setViewInsets({ top: 70, bottom: Math.round(canvas.clientHeight * 0.6) });
   through the cockpit, chase and flyby views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
   has landed, stopped and shut down, or after a crash (see below). Ctrl+R ejects (see **Ejecting**).
   See [aircraft](aircraft.md) for the flight model.
+- **observe**: a camera the host moves from outside the view, for a connected flight or driving
+  simulator, a phone's location or a recorded track. See **Observer** below.
+
+### Observer
+
+`setMode('observe', { observe: pose })` turns the view into a camera with no walker, avatar,
+vehicle, touch stick or console; `view.observer.set(pose)` moves it, as often as the source reports
+(a few times a second or less). A pose is a place and an attitude, angles in radians:
+
+```ts
+view.setMode('observe', {
+  observe: { latitude: 47.53, longitude: -122.3, altitude: 450, datum: 'ground', heading: 0 },
+});
+// Each time the simulator reports:
+view.observer.set({
+  latitude, longitude,
+  altitude: 2_400, datum: 'sea', // or meters above the ground under the point ('ground', the default)
+  heading,                       // compass bearing: 0 north, PI/2 east
+  pitch, roll,                   // nose up and right side down positive (default 0)
+  speed, verticalSpeed,          // m/s along the heading and up (default 0)
+});
+```
+
+Between poses the camera is carried on along `speed` and `verticalSpeed` (for at most 2 s past the
+last one), a new pose's difference from where it was carried is eased out over a fraction of a
+second, and a pose more than 1.5 km from the camera is a cut (an `observercut` event), as is the first
+one. The camera never goes below 1.5 m over the view's ground: give `altitude` above the ground
+(`datum: 'ground'`) near the ground, where a simulator's terrain and the view's differ, and above sea
+level high up. A pose outside the view's metric frame (a new place, or a long trip carrying it past
+a degree of latitude) re-anchors the frame there first, the orbit camera holding over the place
+meanwhile; the observer cuts to it once the frame is up. `readiness().viewer` is true once the
+camera has a pose.
+
+A drag turns the viewer's head away from the fed heading and pitch (the scene follows the pointer,
+as in a street-level photo viewer: the observer takes the orbit camera's input bindings, and keys do
+nothing); `view.observer.look` says how far, `view.observer.looking` whether at all, and
+`view.observer.recenter()` faces the fed view again. Without a pose fed, entering observe starts
+where the camera is. `view.observer.clear()` forgets the fed pose (the camera stays where it is).
+Leaving observe for walk or orbit starts from the ground under the camera.
 
 Drive and fly take `livery: '<variant id>'` to dress the car, boat or aircraft they add in one of
 its type's [liveries](liveries.md) (an id the type does not carry is ignored).
@@ -335,6 +374,16 @@ cuts (`{ active }`), for a HUD that names the shot or holds its own impact card 
 are exported for hosts with their own vehicles: `CrashCam` takes the vehicle each frame and
 returns the camera.
 
+**Strikes.** Nothing in the scene answers a car that runs into someone: an ambient pedestrian
+has no body a vehicle's physics meets, so the car passes through them and they walk on, and an
+actor walking with collision is a solid the car stops against. While a handler listens, the
+`strike` event reports each person the car being driven runs into (`{ vehicle, kind: 'pedestrian'
+| 'actor', id, speed }`): the car's body on the ground (its length and width round its middle)
+reaching their feet at 1.5 m/s or more, on their level. Each contact counts once, and the same
+person again only after the vehicle has drawn a meter clear of them. Nothing happens to the person;
+what a strike costs or scores is the host's to decide. Only in drive mode (cars, buses, cycles).
+`StrikeWatch` is exported for hosts with their own vehicles.
+
 `view.vehicleStatus()` describes the car or aircraft the viewer is in for a HUD: speed and
 heading for a car, with its gear, engine rev/min, traction or stability control at work
 (`assist`) and the grip of the surface under it (`surfaceGrip`); airspeed, altitude and height
@@ -378,6 +427,15 @@ chart plotter shows the map as a chart, with the boat's speed over the ground on
 and its course over the ground beside it. Cars with only a radio or a driver's cluster, and
 cockpits of round gauges, show none. `mountEarthView({ movingMap: false })`
 keeps the printed displays; see [Vehicles](vehicles.md#screens-and-a-moving-map) for the pieces.
+
+`view.setMapDestination({ latitude, longitude, label })` points every one of those screens at a
+place, as a GPS's direct-to: a magenta line from the vehicle straight to it (as the crow flies, not
+a route along the roads), a waypoint mark where it lies on the map or an arrowhead at the map's edge
+when it lies beyond, and in the top left the label, the distance and, in the air and at sea, the
+bearing. A car reads the distance in the view's `speedUnit` road units (miles with `'mph'`), an
+aircraft or boat in nautical miles. It holds across vehicles and re-anchored frames until changed;
+`view.setMapDestination(undefined)` clears it, and `view.mapDestination()` reads it. A game sets
+it to its current objective.
 
 ```ts
 const view = await mountEarthView({ canvas, speedUnit: 'mph' /* ...content, workers */ });
@@ -1136,12 +1194,44 @@ and haze; vehicles feel its wind and its wet or snowy grip; and its `snowCover` 
 snow line (in meters above sea level): the ground, roofs and trees whiten, the walker and the
 host's actors wade more slowly, cars bog down, and skis glide. `view.weather` reads it back, and
 `setWeather(undefined)` clears it. Nothing is rebuilt, so a host can change it every frame.
+Clouds drift and rain and snow fall on the view's own weather clock, which runs at real time
+(whatever rate the [sky clock](#sky-clock-time-of-day) runs at), holds while the view is paused,
+and is recorded in clips, so a replay shows the same clouds and the same fall.
 
 ```ts
 view.setWeather({ ...weatherProfile('overcast'), snowCover: { level: 800 } });
 ```
 
 See [Snow cover](snow.md) for the snow line, the depth and what each does to movement.
+
+## Sky clock: time of day
+
+Without a clock the sky is the style's, with its fixed sun. `skyClock` at mount, and
+`view.setSkyClock(clock)` afterwards, show the sky at a host's instant instead: the sun, the
+moon with its phase and the stars where they stood over the camera at `utcMs`, in the style's
+dome palette and light. The haze takes the sky's horizon through dusk and night, and the street
+lamps, lit windows, runway lights and night sounds come on as the sun goes down. The sky is
+computed for the camera's place, in steps of about 100 m, so a long flight carries its own sunset
+with it.
+
+From then the view moves the sky on at `rate` sky seconds per second of its frame clock (default
+1; 0 holds it): it holds while the view is paused or the page hidden. A host that keeps its own
+time, a game day for example, calls `setSkyClock` again whenever its clock jumps or its rate
+changes, and reads the view's back with `view.skyClock()` (`utcMs`, `rate`, and the sun's
+altitude in degrees once the sky has been drawn). `setSkyClock(undefined)` goes back to the fixed
+sun.
+
+```ts
+// A game day: four times real time from 6 pm in Seattle, held on the pause screen.
+view.setSkyClock({ utcMs: Date.parse('2026-06-21T18:00:00-07:00'), rate: 4 });
+pauseScreen.onOpen = () => view.setSkyClock({ utcMs: view.skyClock()!.utcMs, rate: 0 });
+```
+
+An instant outside 1901–2099 (`SKY_CLOCK_MIN_MS`, `SKY_CLOCK_MAX_MS`) or a rate below 0 or above
+a day a second (`SKY_CLOCK_MAX_RATE`) throws a RangeError and keeps the clock as it was. Turning
+the clock on or off swaps the sky's lights once (shadows come back at the current level), so a
+host that knows at mount passes `skyClock` instead. A playback's clip carries its own sky and
+ignores the clock while it plays.
 
 ## Camera lens
 

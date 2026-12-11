@@ -869,9 +869,12 @@ declare global {
 /** How the replay dialog names its cameras. */
 const REPLAY_CAMERAS: Record<EarthPlaybackCamera, string> = {
   recorded: 'As played',
+  cockpit: 'Cockpit',
   chase: 'Chase',
+  front: 'Front',
   flyby: 'Fly-by',
   orbit: 'Orbit',
+  cinematic: 'Cinematic',
 };
 
 async function main(): Promise<void> {

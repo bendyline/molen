@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createMp4Muxer,
+  estimateVideoBytes,
   exportVideo,
   h264Codec,
   type VideoExportProgress,
@@ -230,5 +231,91 @@ describe('exportVideo', () => {
   it('says so when the browser cannot encode H.264', async () => {
     stubWebCodecs({ supported: false });
     await expect(exportVideo(testSource(3, []))).rejects.toThrow(/cannot encode H\.264/);
+  });
+
+  it('writes the file to a sink as it is made, the same bytes a Blob would hold', async () => {
+    stubWebCodecs();
+    const blobbed = await exportVideo(testSource(20, []));
+    const expected = new Uint8Array(await blobbed.blob.arrayBuffer());
+    stubWebCodecs();
+    // A file in memory that takes writes anywhere, slowly.
+    let file = new Uint8Array(0);
+    const writes: { at: number; size: number }[] = [];
+    let closedAt: number | undefined;
+    const result = await exportVideo(testSource(20, []), {
+      sink: {
+        async write(data, position) {
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          writes.push({ at: position, size: data.byteLength });
+          if (position + data.byteLength > file.byteLength) {
+            const grown = new Uint8Array(position + data.byteLength);
+            grown.set(file);
+            file = grown;
+          }
+          file.set(data, position);
+        },
+        close(size) {
+          closedAt = size;
+        },
+      },
+    });
+    expect('blob' in result).toBe(false);
+    expect(result.bytes).toBe(expected.byteLength);
+    expect(closedAt).toBe(expected.byteLength);
+    expect(file).toEqual(expected);
+    // Writes are joined while they follow one another; finishing the file goes back to patch
+    // a size inside what was already written.
+    let end = 0;
+    let patched = false;
+    for (const write of writes) {
+      if (write.at < end) patched = true;
+      end = Math.max(end, write.at + write.size);
+    }
+    expect(patched).toBe(true);
+  });
+
+  it('tells the sink when the export fails', async () => {
+    stubWebCodecs();
+    const controller = new AbortController();
+    const source = testSource(30, []);
+    const frame = source.frame.bind(source);
+    source.frame = async (index, signal) => {
+      if (index === 3) controller.abort(new Error('cancelled'));
+      return frame(index, signal);
+    };
+    let aborted: unknown;
+    await expect(
+      exportVideo(source, {
+        signal: controller.signal,
+        sink: {
+          write: () => {},
+          abort: (reason) => {
+            aborted = reason;
+          },
+        },
+      }),
+    ).rejects.toThrow('cancelled');
+    expect(String(aborted)).toMatch(/cancelled/);
+  });
+
+  it('estimates a video by its bitrates', () => {
+    // 1080p at 4 bits a pixel and 128 kbit/s of AAC, for a minute.
+    const bytes = estimateVideoBytes({
+      width: 1920,
+      height: 1080,
+      seconds: 60,
+      quality: 'normal',
+    });
+    expect(bytes / 1e6).toBeGreaterThan(62);
+    expect(bytes / 1e6).toBeLessThan(65);
+    expect(
+      estimateVideoBytes({
+        width: 1920,
+        height: 1080,
+        seconds: 60,
+        quality: 'normal',
+        audio: false,
+      }),
+    ).toBeLessThan(bytes);
   });
 });

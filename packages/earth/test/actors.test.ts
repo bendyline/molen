@@ -115,6 +115,40 @@ function drawnFigures(view: EarthView): number {
 }
 
 describe('Earth view actors', () => {
+  it("records the viewer's body for a replay: hidden out of sight, and only once it is placed", () => {
+    const world = new World({ tickRate: 60, seed: 'replay-body' });
+    const director = new EarthActorDirector({
+      toWorld: (latitude, longitude) => [longitude, latitude],
+      toGeo: (x, z) => ({ latitude: z, longitude: x }),
+      groundHeight: () => 100,
+      emit: () => {},
+    });
+    director.setAvatar(PERSON);
+    director.attach({ world, root: new THREE.Group(), isAreaReady: () => true });
+    const viewer = {
+      position: [0, 100, 0] as [number, number, number],
+      heading: 0,
+      vehicle: undefined,
+      eye: [0, 101.7, 0] as [number, number, number],
+    };
+    const frame = (avatar: Parameters<typeof director.update>[4]) =>
+      director.update(1 / 60, 0, [0, 102, 0], viewer, avatar);
+    // Before the walker has landed there is nowhere to stand it: nothing is listed (its
+    // transform is still the spawn point at the frame's origin).
+    frame({ visible: false });
+    expect(director.drawn()).toEqual([]);
+    // First person: placed at its feet but not drawn, so listed hidden where it stands.
+    frame({ visible: false, feet: [12, 100, -30], velocity: [0, 0], heading: 0 });
+    const unseen = director.drawn();
+    expect(unseen).toHaveLength(1);
+    expect(unseen[0]).toMatchObject({ id: 'world-player', hidden: true });
+    expect(unseen[0]?.pos).toEqual([12, 100, -30]);
+    // Third person: drawn, and listed as drawn.
+    frame({ visible: true, feet: [13, 100, -30], velocity: [1, 0], heading: 0 });
+    expect(director.drawn()[0]).toMatchObject({ id: 'world-player', hidden: false });
+    director.dispose();
+  });
+
   it('waits for streamed collision support and appears grounded beside parked cars', () => {
     const world = new World({ tickRate: 60, seed: 'startup-grounding' });
     const root = new THREE.Group();

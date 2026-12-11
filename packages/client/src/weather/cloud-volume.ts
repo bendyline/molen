@@ -4,8 +4,9 @@
 // shader is ever rebuilt. WebGPU keeps the v1 model (three/webgpu-clouds.ts) until it is ported.
 //
 // Each march iteration reads the cell map once. The map gives the distance into an undisplaced
-// body, a dome over each footprint cut flat at the base; where even the noise's largest bulge
-// cannot reach, the ray skips by that distance. On entering a cloud a secant between the last
+// body, a dome over each footprint whose base is level in the middle and curves up toward its
+// edge; rounded puffs at three scales (G of the shape noise) bulge out of it. Where even the
+// largest bulge cannot reach, the ray skips by that distance. On entering a cloud a secant between the last
 // outside and the first inside sample places the surface, then lit steps grow slowly through it.
 // A floor on the step, rising as iterations run out, guarantees the ray reaches the end of its
 // range, so far clouds are never dropped, only seen through wider edges.
@@ -13,6 +14,7 @@
 import { CONVECTION_WAVES } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import {
+  CLOUD_CREASE_DEPTH,
   CLOUD_MAX_LIGHT_STEPS,
   CLOUD_MAX_STEPS,
   type CloudTextures,
@@ -31,6 +33,8 @@ const LIT_GROWTH = 1.5;
  * is caught by the bisection that follows; creeping (0.28 at first) used every iteration up.
  */
 const NEAR_MISS_STEP = 0.6;
+/** Deepest shade, in optical depth, a billow casts on itself and its neighbours' creases. */
+const PUFF_SHADE = 2.5;
 
 const waves = CONVECTION_WAVES.map(
   ([period, dx, dz]) =>
@@ -46,6 +50,7 @@ uniform vec4 cloudMap;
 uniform vec4 cloudBody;
 uniform vec4 cloudColumn;
 uniform vec4 cloudDisplace;
+uniform vec4 cloudRound;
 uniform vec4 cloudWaves;
 uniform vec4 cloudAnvil;
 uniform vec4 cloudScatter;
@@ -86,17 +91,20 @@ vec4 cloudMacroAt(vec3 p, float lod, float threshold) {
   vec4 w = textureLod(cloudCells, xz * cloudMap.x + cloudMap.yz, lod);
   float channel = mix(w.b, w.r, cloudBody.x);
   float m = (channel - threshold) * cloudBody.z + cloudAnvil.y * spread;
-  float height = max(1.0, (cloudSlab.y - cloudSlab.x) * mix(cloudColumn.x, 1.0, w.g));
+  float height = max(1.0, (cloudSlab.y - cloudSlab.x) * mix(cloudColumn.x, 1.0, w.g) * cloudRound.z);
   float shoulder = cloudColumn.y * height;
   float hy = hm / height;
   // An ellipse quadrant: steep sides near the base, rounding over to the top.
-  float d = (1.0 - length(vec2(1.0 - min(m / shoulder, 1.0), max(hy, 0.0)))) *
-    min(shoulder, height);
-  // A flat base, and nothing above the layer.
-  d = min(d, min(hm * cloudColumn.z, cloudSlab.y - p.y));
-  // Billows grow toward the top; the base is only rippled.
+  float edge = 1.0 - min(m / shoulder, 1.0);
+  float d = (1.0 - length(vec2(edge, max(hy, 0.0)))) * min(shoulder, height);
+  // The base: level under the middle of the cloud, curving up into the sides toward the edge of
+  // the footprint, so from below it is a rounded pad rather than a plate cut off at the margin.
+  // Nothing above the layer.
+  float lift = cloudRound.x * height * edge * edge;
+  d = min(d, min((hm - lift) * cloudColumn.z, cloudSlab.y - p.y));
+  // Billows grow toward the top; the base is rippled less.
   float amp = min(max(cloudDisplace.x * height, 20.0), cloudDisplace.y) *
-    mix(0.25, 1.0, smoothstep(0.0, 0.35, hy));
+    mix(cloudRound.y, 1.0, smoothstep(0.0, 0.35, hy));
   return vec4(d, amp, m, hy);
 }
 
@@ -116,18 +124,22 @@ vec4 cloudMacro(vec3 p, float lod, float t) {
 }
 
 float cloudBillow(vec3 p) {
-  return textureLod(cloudShape, p * cloudBillowUv.x + cloudBillowUv.yzw, 0.0).r;
+  return textureLod(cloudShape, p * cloudBillowUv.x + cloudBillowUv.yzw, 0.0).g;
 }
 
-// Meters inside the displaced surface at p (q its body), widened by soften; n the billow sample.
-// Deeper than the deepest crease the billows cannot matter, and are not read.
-float cloudSurface(vec3 p, vec4 q, float wide, float soften, float t, out float n) {
+// Meters inside the displaced surface at p (q its body), widened by soften; n the billow sample
+// (the puffs, G of the shape noise). Deeper than the deepest crease the billows cannot matter, and
+// are not read. wisps: wear the detail noise from the surface (the march), or not (light probes).
+float cloudSurface(vec3 p, vec4 q, float wide, float soften, float t, bool wisps, out float n) {
   float near = 1.0 - smoothstep(40000.0, 100000.0, t);
   float amp = q.y * near;
-  bool shallow = q.x + soften - amp * cloudDisplace.z < wide;
+  bool shallow = q.x + soften - ${CLOUD_CREASE_DEPTH.toFixed(2)} * amp * cloudDisplace.z < wide;
   n = amp > 0.35 * wide && shallow ? cloudBillow(p) : cloudDisplace.z;
-  float surface = q.x + soften + amp * (n - cloudDisplace.z);
-  if (cloudDisplace.w > 0.0 && surface > 0.0 && t < 12000.0) {
+  // Billows bulge out by the whole amplitude; the creases between them cut in less (see
+  // CLOUD_CREASE_DEPTH), from the level where the two balance.
+  float lift = n - cloudDisplace.z;
+  float surface = q.x + soften + amp * lift * (lift > 0.0 ? 1.0 : ${CLOUD_CREASE_DEPTH.toFixed(2)});
+  if (wisps && cloudDisplace.w > 0.0 && surface > 0.0 && t < 12000.0) {
     float wisp = textureLod(cloudDetail, p * cloudDetailUv.x + cloudDetailUv.yzw, 0.0).r;
     surface -= cloudDisplace.w * (1.0 - wisp) * mix(1.0, 0.5, clamp(q.w, 0.0, 1.0));
   }
@@ -241,7 +253,7 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
       continue;
     }
     float n;
-    float surface = cloudSurface(p, q, wide, soften, t, n);
+    float surface = cloudSurface(p, q, wide, soften, t, true, n);
     if (surface <= 0.0) {
       prevT = t;
       prevD = surface;
@@ -264,7 +276,7 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
           float mid = 0.5 * (lo + hi);
           vec3 pm = ro + rd * mid;
           float nm;
-          float vm = cloudSurface(pm, cloudMacro(pm, lod, mid), wide, soften, mid, nm);
+          float vm = cloudSurface(pm, cloudMacro(pm, lod, mid), wide, soften, mid, true, nm);
           if (vm > 0.0) {
             hi = mid;
             vhi = vm;
@@ -283,14 +295,14 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
         t = crossing + 0.5 * ds;
         p = ro + rd * t;
         q = cloudMacro(p, lod, t);
-        surface = cloudSurface(p, q, wide, soften, t, n);
+        surface = cloudSurface(p, q, wide, soften, t, true, n);
         // Strong billows bend the surface between samples; where the secant misses it, start
         // from the end of the bracket known to be inside rather than spend iterations searching.
         if (surface <= 0.0) {
           t = hi;
           p = ro + rd * t;
           q = cloudMacro(p, lod, t);
-          surface = max(cloudSurface(p, q, wide, soften, t, n), 0.25 * wide);
+          surface = max(cloudSurface(p, q, wide, soften, t, true, n), 0.25 * wide);
         }
       } else if (!hit) {
         entry = t;
@@ -298,12 +310,15 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
       }
     }
     ds = max(ds, floorStep);
-    float segment = ds;
+    // Ends at the end of the range: the next shell out marches on from there, and a last step
+    // reaching past it counted a band of cloud twice where a cloud crossed a shell.
+    float segment = clamp(b - t, 0.0, ds);
     float d = clamp(surface / wide, 0.0, 1.0) * cloudWater(q.w);
     // Toward the sun. High and ultra march through the bodies (cloudLighting.w steps). Medium
-    // reads the body once a little way toward the sun: how fast the depth falls that way says
-    // how far the light came in through this cloud (short on the sunward side, long on the far
-    // side). Low takes the depth below this cloud's surface over the sun's height.
+    // reads the cloud once a little way toward the sun, billows included: how fast the depth
+    // falls that way says how far the light came in through this cloud (short on the sunward
+    // side of the cloud and of each billow, long on their far sides). Low takes the depth below
+    // this cloud's surface over the sun's height.
     float threshold = mix(cloudRayThreshold0, cloudRayThreshold1,
       clamp((t - cloudRayStart) / cloudRaySpan, 0.0, 1.0));
     // Depth inside the displaced surface: a billow standing out from the body is shallow here,
@@ -312,11 +327,29 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
     float depth;
     if (cloudLighting.w > 1.5) {
       depth = cloudLightDepth(p, lod, jitter, threshold);
+      // Each billow shades itself; the march above sees only the undisplaced bodies. Read the
+      // billows once more a little way toward the sun: on a billow's sunward side the light has
+      // only just come in, on its far side and in the creases under its neighbours it came
+      // through the billow.
+      if (q.y > 0.35 * wide) {
+        float reach = clamp(0.4 * q.y, 30.0, 160.0);
+        vec3 ps = p + cloudSun.xyz * reach;
+        float ns;
+        float ss = cloudSurface(ps, cloudMacroAt(ps, lod, threshold), wide, soften, t, false, ns);
+        float fall = (surface - ss) / reach;
+        float local = min(surface / max(fall, 1e-4), reach + surface + 3.0 * max(ss, 0.0));
+        // Light scattered around a billow fills its shade: at most a few mean free paths of it.
+        depth = max(depth, min(density * cloudWater(q.w) * local, ${PUFF_SHADE.toFixed(1)}));
+      }
     } else if (cloudLighting.w > 0.5) {
       float probe = clamp(2.0 * max(q.x, inner), 60.0, 400.0);
-      float ahead = cloudMacroAt(p + cloudSun.xyz * probe, lod, threshold).x;
-      float slope = (q.x - ahead) / probe;
-      float path = slope > 0.05 ? inner / slope : cloudSun.w;
+      vec3 pa = p + cloudSun.xyz * probe;
+      float na;
+      float ahead = cloudSurface(pa, cloudMacroAt(pa, lod, threshold), wide, soften, t, false, na);
+      float slope = (inner - (ahead - soften)) / probe;
+      // Continuous in the slope: a cut-off (lit above it, the whole reach below) flipped from
+      // pixel to pixel with the jittered samples and stippled the tops under a low sun.
+      float path = inner / max(slope, 0.1) + cloudSun.w * smoothstep(0.0, 0.5, -slope);
       depth = density * cloudWater(q.w) * min(path, cloudSun.w) * 0.8;
     } else {
       depth = density * cloudWater(q.w) * max(q.x, inner) / max(cloudSun.y, 0.25);
@@ -327,10 +360,15 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
     // more than a few times the depth inside the surface, or the sides would go dark.
     float hm = max(p.y - cloudSlab.x, 0.0);
     float inside = 3.0 * max(surface, 0.0);
-    // A tenth of the whole column above counts too: under a tall tower even a billow standing
-    // out from its side sees little sky.
-    float overhead = max(hm / max(q.w, 1e-3) - hm, 0.0);
-    float above = min(0.75 * overhead, inside + 0.1 * overhead);
+    // Which way the body faces here: 1 up on its top, 0 out on its sides, -1 down on its base.
+    float column = hm / max(q.w, 1e-3);
+    float rim = 1.0 - min(q.z / max(cloudColumn.y * column, 1.0), 1.0);
+    float up = q.w / max(length(vec2(rim / cloudColumn.y, q.w)), 1e-3);
+    up = mix(-1.0, up, smoothstep(0.0, 0.15, q.w - cloudRound.x * rim * rim));
+    // Where it faces down, a tenth of the whole column above counts too: under a tall tower even
+    // a billow standing out from its base sees little sky. Its sides see the sky beside it.
+    float overhead = max(column - hm, 0.0);
+    float above = min(0.75 * overhead, inside + 0.1 * overhead * smoothstep(0.3, -0.8, up));
     float below = min(0.75 * hm, inside);
     float h = clamp(q.w, 0.0, 1.0);
     float sky = exp(-0.35 * density * above) * (0.45 + 0.55 * h);
@@ -430,6 +468,7 @@ export function createWebGlCloudVolumeMaterial(
       cloudBody: { value: uniforms.body },
       cloudColumn: { value: uniforms.column },
       cloudDisplace: { value: uniforms.displace },
+      cloudRound: { value: uniforms.round },
       cloudWaves: { value: uniforms.waves },
       cloudAnvil: { value: uniforms.anvil },
       cloudScatter: { value: uniforms.scatter },

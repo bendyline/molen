@@ -1,4 +1,5 @@
 /** Spatially indexed road corridors and same-grade junctions, in tile-local world units. */
+import { hypot2 } from './hypot';
 import { terrainLineMiter } from './line-path';
 import {
   joinTerrainLines,
@@ -6,7 +7,7 @@ import {
   type TerrainLinePath,
   terrainLinePath,
 } from './linear-features';
-import { polygonBounds, ringSignedArea } from './polygon';
+import { polygonBounds, ringSignedArea, type TerrainSemanticBounds } from './polygon';
 import type {
   TerrainSemanticPoint,
   TerrainSemanticTile,
@@ -18,6 +19,7 @@ import {
   groupTransportationFeatures,
   isPaintedTransport,
   isTransportLink,
+  isUnpavedTransport,
   type TransportKind,
   transportKind,
   transportSurfaceLift,
@@ -77,6 +79,8 @@ interface Segment {
   b: TerrainSemanticPoint;
   start: number;
   length: number;
+  /** The last `subtractRoads` scan that met this segment (see `SurfaceNetwork.visit`). */
+  seen?: number;
 }
 export interface SurfaceJunction {
   x: number;
@@ -170,7 +174,7 @@ export function surfaceJunctionCorners(
       x = ax + a.dx * along;
       z = az + a.dz * along;
     }
-    if (Math.hypot(x - node.x, z - node.z) > node.radius + 15) continue;
+    if (hypot2(x - node.x, z - node.z) > node.radius + 15) continue;
     corners.push({ a, index: i, b, x, z, direction });
   }
   return corners;
@@ -212,13 +216,52 @@ function subtractFootprint(
   return result;
 }
 
+/**
+ * A grid cell's key, from its integer coordinates: unique while |z| < 2^14 cells (hundreds of
+ * kilometers at 16 m), and a small integer (no heap number) while |x| < 2^15. The index was keyed
+ * by "x/z" strings, and every lookup made its key again: the network's queries made more garbage
+ * than anything else a surface tile does.
+ */
+function cellKey(x: number, z: number): number {
+  return x * 32_768 + z;
+}
+
+/** `polygonBounds` of every point of `pieces` in turn, without first copying them into one list. */
+function piecesBounds(pieces: readonly (readonly TerrainSemanticPoint[])[]): TerrainSemanticBounds {
+  let minU = Number.POSITIVE_INFINITY;
+  let minV = Number.POSITIVE_INFINITY;
+  let maxU = Number.NEGATIVE_INFINITY;
+  let maxV = Number.NEGATIVE_INFINITY;
+  for (let i = 0; i < pieces.length; i++) {
+    const piece = pieces[i] as readonly TerrainSemanticPoint[];
+    for (let j = 0; j < piece.length; j++) {
+      const point = piece[j] as TerrainSemanticPoint;
+      minU = Math.min(minU, point[0]);
+      minV = Math.min(minV, point[1]);
+      maxU = Math.max(maxU, point[0]);
+      maxV = Math.max(maxV, point[1]);
+    }
+  }
+  return [minU, minV, maxU, maxV];
+}
+
+/** A cell with no segments, for lookups that only read (a `[]` each miss was one more array). */
+const NO_SEGMENTS: readonly Segment[] = [];
+
 export class SurfaceNetwork {
   readonly roads: SurfaceRoad[] = [];
   readonly junctions: SurfaceJunction[] = [];
   readonly turningCircles: SurfaceTurningCircle[] = [];
-  private readonly cells = new Map<string, Segment[]>();
+  private readonly cells = new Map<number, Segment[]>();
   private readonly cellSize = 32;
-  private readonly footprints = new WeakMap<Segment, TerrainSemanticPoint[]>();
+  private readonly footprints = new WeakMap<
+    Segment,
+    { points: TerrainSemanticPoint[]; bounds: TerrainSemanticBounds }
+  >();
+  /** `subtractRoads`' scan count, stamped on the segments it meets (`Segment.seen`). */
+  private visit = 0;
+  /** `subtractRoads`' candidates, emptied and refilled on each call. */
+  private readonly candidates: Segment[] = [];
   private readonly tileSize: number;
 
   constructor(tile: TerrainSemanticTile, tileSize: number, style: TerrainSurfaceStyle) {
@@ -237,9 +280,8 @@ export class SurfaceNetwork {
           path,
           width: transportWidth(feature, kind, style.roadWidthScale),
           kind,
-          unpaved:
-            style.unpavedRoads ||
-            /dirt|ground|gravel|sand|unpaved|earth/.test(feature.surface ?? ''),
+          // Tagged dirt, gravel and the like, and tracks unless tagged paved.
+          unpaved: style.unpavedRoads || isUnpavedTransport(feature),
           // Parking sits at 0.30 and pedestrian polygons at 0.38–0.40. Keep mapped
           // paths (and their shoulders, 0.04 lower) clear of the parking sheet.
           elevation: transportSurfaceLift(kind, feature.bridge === true),
@@ -277,6 +319,11 @@ export class SurfaceNetwork {
     this.joinContinuations();
   }
 
+  /** The segments indexed in the cell under (x, z). */
+  private cellAt(x: number, z: number): readonly Segment[] | undefined {
+    return this.cells.get(cellKey(Math.floor(x / this.cellSize), Math.floor(z / this.cellSize)));
+  }
+
   /** Add a road and index its segments in the cells around them. */
   private add(road: SurfaceRoad): void {
     this.roads.push(road);
@@ -290,6 +337,7 @@ export class SurfaceNetwork {
         b,
         start: path.distances[i - 1] ?? 0,
         length: (path.distances[i] ?? 0) - (path.distances[i - 1] ?? 0),
+        seen: 0,
       };
       // Ignore remote buffered segments and cap indexing to the tile neighborhood.
       const pad = road.width / 2 + 4;
@@ -309,7 +357,7 @@ export class SurfaceNetwork {
             this.cellSize * 0.72 + pad
           )
             continue;
-          const key = `${x}/${z}`;
+          const key = cellKey(x, z);
           const cell = this.cells.get(key) ?? [];
           cell.push(segment);
           this.cells.set(key, cell);
@@ -344,7 +392,7 @@ export class SurfaceNetwork {
       const points = road.path.points;
       const [ax, az] = (start ? points[1] : points.at(-2)) as TerrainSemanticPoint;
       const [bx, bz] = at(road, start);
-      const length = Math.hypot(bx - ax, bz - az) || 1;
+      const length = hypot2(bx - ax, bz - az) || 1;
       return [(bx - ax) / length, (bz - az) / length];
     };
     for (const list of ends.values()) {
@@ -352,9 +400,7 @@ export class SurfaceNetwork {
       const [a, b] = list as [(typeof list)[number], (typeof list)[number]];
       if (a.road === b.road) continue;
       const [x, z] = at(a.road, a.start);
-      const through = (
-        this.cells.get(`${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`) ?? []
-      ).some(
+      const through = (this.cellAt(x, z) ?? NO_SEGMENTS).some(
         (s) =>
           s.road !== a.road &&
           s.road !== b.road &&
@@ -381,22 +427,19 @@ export class SurfaceNetwork {
 
   /** Whether a road's paving reaches within `padding` of a point; mapped paths only if `paths`. */
   occupied(x: number, z: number, padding = 0, except?: SurfaceRoad, paths = false): boolean {
-    return (
-      (
-        this.cells.get(`${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`) ?? []
-      ).some(
-        (s) =>
-          s.road !== except &&
-          (paths || s.road.kind !== 'path') &&
-          s.road.kind !== 'rail' &&
-          !s.road.feature.bridge &&
-          distanceToSegment(x, z, s) < s.road.width / 2 + padding,
-      ) ||
-      this.turningCircles.some(
-        (c) =>
-          c.road !== except && Math.hypot(x - c.center[0], z - c.center[1]) < c.radius + padding,
+    for (const s of this.cellAt(x, z) ?? NO_SEGMENTS)
+      if (
+        s.road !== except &&
+        (paths || s.road.kind !== 'path') &&
+        s.road.kind !== 'rail' &&
+        !s.road.feature.bridge &&
+        distanceToSegment(x, z, s) < s.road.width / 2 + padding
       )
-    );
+        return true;
+    for (const c of this.turningCircles)
+      if (c.road !== except && hypot2(x - c.center[0], z - c.center[1]) < c.radius + padding)
+        return true;
+    return false;
   }
 
   /**
@@ -409,7 +452,7 @@ export class SurfaceNetwork {
       cz = Math.floor(z / this.cellSize);
     for (let i = -1; i <= 1; i++)
       for (let j = -1; j <= 1; j++)
-        for (const s of this.cells.get(`${cx + i}/${cz + j}`) ?? []) {
+        for (const s of this.cells.get(cellKey(cx + i, cz + j)) ?? NO_SEGMENTS) {
           if (s.road.kind !== 'path' || s.road.feature.bridge || s.length < 0.5) continue;
           const along = Math.abs(((s.b[0] - s.a[0]) * dx + (s.b[1] - s.a[1]) * dz) / s.length);
           if (along > 0.86 && distanceToSegment(x, z, s) < radius + s.road.width / 2) return true;
@@ -424,16 +467,16 @@ export class SurfaceNetwork {
     road: SurfaceRoad,
     heightAt: (road: SurfaceRoad, x: number, z: number) => number,
   ): boolean {
-    const candidates =
-      this.cells.get(`${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`) ?? [];
-    return candidates.some(
-      (s) =>
+    for (const s of this.cellAt(x, z) ?? NO_SEGMENTS)
+      if (
         s.road !== road &&
         s.road.kind !== 'path' &&
         s.road.kind !== 'rail' &&
         distanceToSegment(x, z, s) < s.road.width / 2 + 0.15 &&
-        Math.abs(heightAt(s.road, x, z) - heightAt(road, x, z)) < 0.35,
-    );
+        Math.abs(heightAt(s.road, x, z) - heightAt(road, x, z)) < 0.35
+      )
+        return true;
+    return false;
   }
 
   /**
@@ -453,8 +496,7 @@ export class SurfaceNetwork {
     dz: number,
     heightAt: (road: SurfaceRoad, x: number, z: number) => number,
   ): boolean {
-    const candidates =
-      this.cells.get(`${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`) ?? [];
+    const candidates = this.cellAt(x, z) ?? NO_SEGMENTS;
     let here: number | undefined;
     return candidates.some((s) => {
       if (s.road === road || s.road.kind === 'rail') return false;
@@ -480,9 +522,7 @@ export class SurfaceNetwork {
    */
   roadsWithin(x: number, z: number, reach: (road: SurfaceRoad) => number): Set<SurfaceRoad> {
     const found = new Set<SurfaceRoad>();
-    for (const s of this.cells.get(
-      `${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`,
-    ) ?? [])
+    for (const s of this.cellAt(x, z) ?? NO_SEGMENTS)
       if (!found.has(s.road) && distanceToSegment(x, z, s) < reach(s.road)) found.add(s.road);
     return found;
   }
@@ -494,14 +534,14 @@ export class SurfaceNetwork {
     road: SurfaceRoad,
     heightAt: (road: SurfaceRoad, x: number, z: number) => number,
   ): boolean {
-    const candidates =
-      this.cells.get(`${Math.floor(x / this.cellSize)}/${Math.floor(z / this.cellSize)}`) ?? [];
-    return candidates.some(
-      (s) =>
+    for (const s of this.cellAt(x, z) ?? NO_SEGMENTS)
+      if (
         s.road !== road &&
         distanceToSegment(x, z, s) < s.road.width / 2 + 2 &&
-        heightAt(s.road, x, z) < heightAt(road, x, z) - 2,
-    );
+        heightAt(s.road, x, z) < heightAt(road, x, z) - 2
+      )
+        return true;
+    return false;
   }
 
   /**
@@ -523,10 +563,10 @@ export class SurfaceNetwork {
   stackRoads(reach: (road: SurfaceRoad) => number): void {
     // Paths draw a separate set of heights from streets, rails and their sidewalks, and decks
     // follow their own profiles, so only roads in the same family can share a plane.
-    const family = (road: SurfaceRoad): string =>
-      `${road.kind === 'path'}/${road.feature.bridge === true}`;
+    const family = (road: SurfaceRoad): number =>
+      (road.kind === 'path' ? 2 : 0) + (road.feature.bridge === true ? 1 : 0);
     const cellSize = 16;
-    const cells = new Map<string, { segment: Segment; extent: number; id: number }[]>();
+    const cells = new Map<number, { segment: Segment; extent: number; id: number }[]>();
     let segments = 0;
     for (const road of this.roads) {
       road.stack = 0;
@@ -546,11 +586,12 @@ export class SurfaceNetwork {
           b,
           start: road.path.distances[i - 1] ?? 0,
           length: (road.path.distances[i] ?? 0) - (road.path.distances[i - 1] ?? 0),
+          seen: 0,
         };
         const id = segments++;
         for (let x = Math.floor(minX / cellSize); x <= Math.floor(maxX / cellSize); x++)
           for (let z = Math.floor(minZ / cellSize); z <= Math.floor(maxZ / cellSize); z++) {
-            const key = `${x}/${z}`;
+            const key = cellKey(x, z);
             const cell = cells.get(key) ?? [];
             cell.push({ segment, extent, id });
             cells.set(key, cell);
@@ -634,9 +675,14 @@ export class SurfaceNetwork {
   private subtractRoads(
     pieces: TerrainSemanticPoint[][],
     accept: (road: SurfaceRoad) => boolean,
-    bounds = polygonBounds({ outer: pieces.flat() }),
+    bounds = piecesBounds(pieces),
   ): TerrainSemanticPoint[][] {
-    const candidates = new Set<Segment>();
+    // Each nearby segment once, in the order the cells first list it (as a set kept them). The
+    // paths and sidewalks of a tile ask this for every quad: a set of a few hundred segments
+    // made and dropped each time was the largest garbage a surface tile made.
+    const stamp = ++this.visit;
+    const candidates = this.candidates;
+    candidates.length = 0;
     // Two extra cells include the bounded miter extensions beyond the centerline index.
     for (
       let x = Math.floor(bounds[0] / this.cellSize) - 2;
@@ -647,12 +693,19 @@ export class SurfaceNetwork {
         let z = Math.floor(bounds[1] / this.cellSize) - 2;
         z <= Math.floor(bounds[3] / this.cellSize) + 2;
         z++
-      )
-        for (const segment of this.cells.get(`${x}/${z}`) ?? [])
-          if (accept(segment.road)) candidates.add(segment);
-    for (const segment of candidates) {
-      const footprint = this.footprint(segment);
-      const other = polygonBounds({ outer: footprint });
+      ) {
+        const cell = this.cells.get(cellKey(x, z));
+        if (cell === undefined) continue;
+        for (let i = 0; i < cell.length; i++) {
+          const segment = cell[i] as Segment;
+          if (segment.seen === stamp) continue;
+          segment.seen = stamp;
+          if (accept(segment.road)) candidates.push(segment);
+        }
+      }
+    for (let i = 0; i < candidates.length; i++) {
+      const segment = candidates[i] as Segment;
+      const { points: footprint, bounds: other } = this.footprint(segment);
       if (
         other[0] >= bounds[2] ||
         other[2] <= bounds[0] ||
@@ -666,8 +719,11 @@ export class SurfaceNetwork {
     return pieces;
   }
 
-  /** A segment's carriageway, as a quad (cached). */
-  private footprint(segment: Segment): TerrainSemanticPoint[] {
+  /** A segment's carriageway, as a quad, and its bounds (cached). */
+  private footprint(segment: Segment): {
+    points: TerrainSemanticPoint[];
+    bounds: TerrainSemanticBounds;
+  } {
     let footprint = this.footprints.get(segment);
     if (!footprint) {
       const road = segment.road;
@@ -675,12 +731,13 @@ export class SurfaceNetwork {
         const p = sampleTerrainLine(road.path, distance, (side * road.width) / 2);
         return [p.x, p.z];
       };
-      footprint = [
+      const points = [
         edge(segment.start, 1),
         edge(segment.start + segment.length, 1),
         edge(segment.start + segment.length, -1),
         edge(segment.start, -1),
       ];
+      footprint = { points, bounds: polygonBounds({ outer: points }) };
       this.footprints.set(segment, footprint);
     }
     return footprint;
@@ -707,7 +764,7 @@ export class SurfaceNetwork {
           cz <= Math.floor((z + reach) / this.cellSize);
           cz++
         )
-          for (const s of this.cells.get(`${cx}/${cz}`) ?? [])
+          for (const s of this.cells.get(cellKey(cx, cz)) ?? NO_SEGMENTS)
             if (test(s) && (reach <= 0 || distanceToSegment(x, z, s) < reach)) return true;
       return false;
     };
@@ -721,7 +778,7 @@ export class SurfaceNetwork {
         [points.at(-1), points.at(-2)],
       ] as [TerrainSemanticPoint, TerrainSemanticPoint][]) {
         const [ex, ez] = end;
-        const length = Math.hypot(ex - previous[0], ez - previous[1]) || 1;
+        const length = hypot2(ex - previous[0], ez - previous[1]) || 1;
         const dx = (ex - previous[0]) / length;
         const dz = (ez - previous[1]) / length;
         // A dead end: no other carriageway within a few meters of the end.
@@ -751,13 +808,13 @@ export class SurfaceNetwork {
             rays++;
             for (let t = 1; t <= 16; t += 0.5)
               if (
-                near(center[0] + ux * t, center[1] + uz * t, 0, (s) => {
-                  // Footways that reach the street's end connect to it; they are not the ring.
-                  if (s.road.kind !== 'path' || distanceToSegment(ex, ez, s) < road.width / 2 + 0.5)
-                    return false;
-                  const d = distanceToSegment(center[0] + ux * t, center[1] + uz * t, s);
-                  return d < s.road.width / 2;
-                })
+                this.ringFootwayAt(
+                  center[0] + ux * t,
+                  center[1] + uz * t,
+                  ex,
+                  ez,
+                  road.width / 2 + 0.5,
+                )
               ) {
                 hits.push(t);
                 break;
@@ -782,12 +839,31 @@ export class SurfaceNetwork {
     }
   }
 
+  /**
+   * Whether a footway's paving covers (x, z), leaving out footways that come within `connect` of
+   * the street end (ex, ez): those connect to the street, and are not a turning circle's ring.
+   * The ray probes of `findTurningCircles` (thousands for each dead end), without a closure for
+   * each step.
+   */
+  private ringFootwayAt(x: number, z: number, ex: number, ez: number, connect: number): boolean {
+    const segments = this.cells.get(
+      cellKey(Math.floor(x / this.cellSize), Math.floor(z / this.cellSize)),
+    );
+    if (segments === undefined) return false;
+    for (let i = 0; i < segments.length; i++) {
+      const s = segments[i] as Segment;
+      if (s.road.kind !== 'path' || distanceToSegment(ex, ez, s) < connect) continue;
+      if (distanceToSegment(x, z, s) < s.road.width / 2) return true;
+    }
+    return false;
+  }
+
   /** Mapped paths stop at the exact carriageway edge, including mitered curves.
    * Coplanar path/asphalt triangles otherwise fight even with a high-precision depth buffer. */
   clipPath(points: readonly TerrainSemanticPoint[], path: SurfaceRoad): TerrainSemanticPoint[][] {
     if (path.kind !== 'path') return [[...points]];
     let pieces: TerrainSemanticPoint[][] = [[...points]];
-    const bounds = polygonBounds({ outer: [...points] });
+    const bounds = polygonBounds({ outer: points as TerrainSemanticPoint[] });
     for (const circle of this.turningCircles) {
       if (
         circle.center[0] - circle.radius >= bounds[2] ||
@@ -879,10 +955,10 @@ export class SurfaceNetwork {
     for (const node of nodes.values()) {
       const cluster = clusters.find(
         (c) =>
-          c.every((n) => n.layer === node.layer && Math.hypot(n.x - node.x, n.z - node.z) < 32) &&
+          c.every((n) => n.layer === node.layer && hypot2(n.x - node.x, n.z - node.z) < 32) &&
           c.some(
             (n) =>
-              Math.hypot(n.x - node.x, n.z - node.z) < Math.min(28, n.radius + node.radius + 5) &&
+              hypot2(n.x - node.x, n.z - node.z) < Math.min(28, n.radius + node.radius + 5) &&
               [...node.refs.keys()].some((road) => n.refs.has(road)),
           ),
       );
@@ -897,12 +973,12 @@ export class SurfaceNetwork {
         x,
         z,
         layer: cluster[0]?.layer ?? 0,
-        radius: Math.max(...cluster.map((n) => Math.hypot(n.x - x, n.z - z) + n.radius)),
+        radius: Math.max(...cluster.map((n) => hypot2(n.x - x, n.z - z) + n.radius)),
         cores: cluster.map((n) => ({ x: n.x, z: n.z, radius: n.radius })),
         arms: [],
       };
       const inside = (px: number, pz: number): boolean =>
-        cluster.some((n) => Math.hypot(px - n.x, pz - n.z) < n.radius + 3);
+        cluster.some((n) => hypot2(px - n.x, pz - n.z) < n.radius + 3);
       for (const node of cluster)
         for (const [road, distances] of node.refs) {
           for (const distance of distances)
@@ -918,7 +994,7 @@ export class SurfaceNetwork {
               if (d < 4 || d > road.path.length - 4 || inside(p.x, p.z)) continue;
               const beyond = sampleTerrainLine(road.path, d + sign * 4);
               if (inside(beyond.x, beyond.z)) continue;
-              const length = Math.hypot(beyond.x - p.x, beyond.z - p.z);
+              const length = hypot2(beyond.x - p.x, beyond.z - p.z);
               if (length < 1) continue;
               const dx = (beyond.x - p.x) / length,
                 dz = (beyond.z - p.z) / length;
@@ -928,7 +1004,7 @@ export class SurfaceNetwork {
                   (arm) =>
                     arm.road === road &&
                     arm.dx * dx + arm.dz * dz > 0.95 &&
-                    Math.hypot(arm.x - p.x, arm.z - p.z) < 8,
+                    hypot2(arm.x - p.x, arm.z - p.z) < 8,
                 )
               )
                 continue;
@@ -980,7 +1056,7 @@ function roadPieces(path: TerrainLinePath): TerrainLinePath[] {
       [cx, cz] = points[i + 1] as TerrainSemanticPoint;
     const turn =
       ((bx - ax) * (cx - bx) + (bz - az) * (cz - bz)) /
-      (Math.hypot(bx - ax, bz - az) * Math.hypot(cx - bx, cz - bz));
+      (hypot2(bx - ax, bz - az) * hypot2(cx - bx, cz - bz));
     if (turn < -0.5) cuts.add(i);
   }
   for (const [end, at] of [
@@ -989,7 +1065,7 @@ function roadPieces(path: TerrainLinePath): TerrainLinePath[] {
   ] as [TerrainSemanticPoint, number][])
     for (let i = 1; i + 1 < points.length; i++) {
       const [x, z] = points[i] as TerrainSemanticPoint;
-      if (Math.abs((distances[i] ?? 0) - at) > 10 && Math.hypot(x - end[0], z - end[1]) < 0.5) {
+      if (Math.abs((distances[i] ?? 0) - at) > 10 && hypot2(x - end[0], z - end[1]) < 0.5) {
         cuts.add(i);
         break;
       }
@@ -1034,7 +1110,7 @@ function segmentGap(s: Segment, t: Segment): number {
 function stretchBeside(s: Segment, t: Segment, within: number): [number, number] | undefined {
   const sx = s.b[0] - s.a[0],
     sz = s.b[1] - s.a[1];
-  const length = Math.hypot(sx, sz);
+  const length = hypot2(sx, sz);
   if (length <= 0) return undefined;
   const dx = sx / length,
     dz = sz / length;
@@ -1054,7 +1130,7 @@ function stretchBeside(s: Segment, t: Segment, within: number): [number, number]
   }
   const tx = t.b[0] - t.a[0],
     tz = t.b[1] - t.a[1];
-  const span = Math.hypot(tx, tz);
+  const span = hypot2(tx, tz);
   if (span > 0) {
     const ex = tx / span,
       ez = tz / span;
@@ -1110,5 +1186,5 @@ function distanceToSegment(x: number, z: number, s: Segment): number {
     0,
     Math.min(1, ((x - s.a[0]) * dx + (z - s.a[1]) * dz) / (s.length * s.length || 1)),
   );
-  return Math.hypot(x - s.a[0] - dx * t, z - s.a[1] - dz * t);
+  return hypot2(x - s.a[0] - dx * t, z - s.a[1] - dz * t);
 }

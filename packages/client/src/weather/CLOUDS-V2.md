@@ -164,6 +164,53 @@ opens on "Typical here" (its region's airport, the sky's date and hour, `?skySee
 each minute of sky time; `?weather=` and the menu override it. The sky-slider and controls goldens
 pin `weather=fair`.
 
+**Look pass (2026-12-10), WebGL.** Asked for: puffier clouds, natural from below, not flat
+underneath. The explorer's typical sky in Rome on a December evening showed the worst of it: a
+rain day fading in (nimbostratus at 15% cover, base 550 m, 2.8 km deep). A few percent of a layer
+cloud drew as smooth isolated domes up to 2.6 km tall, whose 200 m soft edge and 500 m soft base
+were see-through (hollow-looking, with lit inner walls); Balanced's light toward the sun switched
+between lit and the whole reach at a slope cut-off, which stippled tops under a low sun; and fair
+cumulus were smooth cupcakes on flat plates. Changes (v1 on WebGPU reads the same R channel and
+uniforms as before):
+
+- Puffs: a G channel in the shape noise (`noise.ts` `puffs`), the union of spheres 0.8 to 1.25
+  cells across at 3, 6 and 12 cells per tile, the two highest caps smoothly joined. The surface is
+  displaced by it: bulges by the whole amplitude, creases by half (`CLOUD_CREASE_DEPTH`), from the
+  level where the two balance (`shapeLevel`), so a cloud keeps the size its coverage gives it.
+  Billow tiles: cumulus 1100 to 1500 m, stratus 3000 to 2200, nimbostratus 4000 to 2600.
+- Base: level in the middle, rising toward the footprint's edge by `baseLift` of the column
+  (cumulus 0.22), so it curves up into the sides; displaced there by `baseRipple` of the
+  amplitude (0.25 before; cumulus 0.4).
+- Broken layer clouds: stratocumulus, stratus and nimbostratus blend toward `BROKEN` as coverage
+  falls from 0.85 to 0.3: a 45 m edge, a dense base, displacement 0.4 of the column (at most
+  300 m), 0.4 of the layer's depth. A closed deck is unchanged.
+- Light: High and Ultra read the billows once more a little way toward the sun, so each billow has
+  a lit and a shaded side (at most optical depth 2.5 of shade); Balanced reads the billows at its
+  existing probe instead. Balanced's path toward the sun is continuous in the slope. A cloud's
+  sides see the sky beside them: the tenth of the column above now dims only where the body faces
+  down, which had left the shaded side of a tall cloud near black at dusk.
+- March: the 200 to 2500 m shell gets the full step count (half before; inside a layer Balanced
+  ran out of iterations, and the widened edges showed as stipple and ghost shapes), and a lit step
+  no longer reaches past the end of its range (a band was counted twice where a cloud crossed a
+  shell).
+- The shape noise builds in 285 ms rather than 189, and yields every 16 rows (about 1 ms).
+
+GPU time of the clouds, before and after, at 3840x2160 on an RTX 5070 Ti laptop GPU (ANGLE D3D11):
+one timer query around every frame, the 20th percentile of 400 to 1800 frames, less the same view
+with no cloud. Fair is the explorer's fair cumulus at noon; rain is the Rome evening above, from
+the ground. About a ninth of these at 1280x720.
+
+| Quality | Fair, ground | Fair, horizon | Fair, inside | Rain, ground |
+|---|---|---|---|---|
+| low | 1.46 → 1.61 | 0.98 → 1.15 | 2.09 → 2.57 | 2.12 → 1.95 |
+| medium | 2.39 → 2.85 | 1.67 → 2.00 | 2.95 → 3.60 | 3.51 → 3.52 |
+| high | 3.72 → 4.45 | 2.78 → 3.12 | 3.76 → 4.65 | 5.24 → 5.08 |
+
+This is over the phase 3 rule for low and medium (hold their cost): 11 to 24% more for fair
+cumulus. Of it, Balanced's billow read toward the sun is about 5%, the full march in the third
+shell is the extra inside a layer, and the rest follows the bumpier surfaces. Fewer low and medium
+iterations, or no billow read at medium, would win it back at some cost to the look; not done.
+
 ## Where v1 stands
 
 Measured on a CPU twin of the v1 shader over the real noise arrays, for the explorer's fair sky

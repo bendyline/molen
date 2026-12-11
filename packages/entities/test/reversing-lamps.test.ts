@@ -8,7 +8,9 @@ import { describe, expect, it } from 'vitest';
 // read the committed runtime sidecars, which list the materials the imported models kept.
 const assets = new URL('../../../content/entities/assets/molen/entities/vehicle/', import.meta.url);
 const materialsOf = async (id: string): Promise<string[]> => {
-  const sidecar = JSON.parse(await readFile(fileURLToPath(new URL(`${id}/asset.json`, assets)), 'utf8'));
+  const sidecar = JSON.parse(
+    await readFile(fileURLToPath(new URL(`${id}/asset.json`, assets)), 'utf8'),
+  );
   return (sidecar.materials as { name: string }[]).map((material) => material.name);
 };
 

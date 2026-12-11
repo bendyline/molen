@@ -242,6 +242,22 @@ graphics quality; High casts cloud shadows. Temperature and pressure controls
 refer to sea level, displayed in °C and hPa and stored in kelvin and pascals. The same component
 is installed in the explorer's vehicle/aircraft simulation.
 
+A host that keeps its own calendar, where each day's weather follows the day before, picks the
+kinds of day itself and lets molen draw their hours. `earthSkySeason({ latitude, longitude, utcMs })`
+gives the place's climate class and the season's share of each kind of day (`EARTH_DAY_KINDS`:
+clear, fair, broken, overcast, rain, storm; a Seattle winter is mostly overcast and rain, a desert
+mostly clear), and `earthTypicalWeather({ ..., day: { kind, previous, next } })` draws that kind for
+the local day `utcMs` falls in (numbered `Math.floor(utcMs / 86_400_000 + longitude / 360)`, local
+mean solar time): the afternoon cumulus or storm, a morning's fog, rain or snow by the air's
+temperature. When the day before or after is of another kind the sky changes over in the small
+hours, so midnight never pops.
+
+```ts
+const { days } = earthSkySeason({ latitude, longitude, utcMs });
+const today = pickToday(days, yesterday); // the host's own run of days
+view.setWeather(earthTypicalWeather({ latitude, longitude, utcMs, day: { kind: today, previous: yesterday } }));
+```
+
 The Snow level list lays snow on the ground: everywhere, or above a line from sea level to
 4,000 m (`?snow=1500`, `?snow=all`, `?snow=off`); see [Snow cover](snow.md#world-explorer).
 

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { VIEW_ZOOM_MAX, VIEW_ZOOM_MIN, ViewZoom, zoomedFov } from '../src/navigation/view-zoom';
 
 describe('ViewZoom', () => {
-  it('starts the cockpit wide at 0.6x, the chase at 1x and the flyby at 2x', () => {
+  it('starts the cockpit wide at 0.75x, the chase at 1x and the flyby at 2x', () => {
     const zoom = new ViewZoom();
-    expect(zoom.update('car', 'cockpit')).toBe(0.6);
+    expect(zoom.update('car', 'cockpit')).toBe(0.75);
     expect(zoom.update('car', 'chase')).toBe(1);
     expect(zoom.update('car', 'flyby')).toBe(2);
     expect(zoom.zoom).toBe(2);
@@ -13,7 +13,7 @@ describe('ViewZoom', () => {
   it('keeps a zoom per view until the subject changes', () => {
     const zoom = new ViewZoom();
     expect(zoom.update('plane', 'flyby', Math.log(2))).toBeCloseTo(4, 9);
-    expect(zoom.update('plane', 'cockpit', Math.log(1.5))).toBeCloseTo(0.9, 9);
+    expect(zoom.update('plane', 'cockpit', Math.log(1.5))).toBeCloseTo(1.125, 9);
     expect(zoom.update('plane', 'flyby')).toBeCloseTo(4, 9);
     // No view (a crash camera, on foot) draws at 1x and keeps what was set.
     expect(zoom.update('plane', undefined, 3)).toBe(1);
@@ -23,7 +23,7 @@ describe('ViewZoom', () => {
     expect(zoom.update('other', 'flyby')).toBe(2);
     zoom.update('other', 'cockpit', 1);
     expect(zoom.update(undefined, 'cockpit', 1)).toBe(1);
-    expect(zoom.update('other', 'cockpit')).toBe(0.6);
+    expect(zoom.update('other', 'cockpit')).toBe(0.75);
   });
 
   it('stays between the widest and the narrowest lens', () => {

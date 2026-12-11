@@ -308,17 +308,26 @@ export class StructureLodStreamer implements StructureModelSource {
     this.measured = structureGeometryBytes(this.roots());
   }
 
+  /**
+   * The nearest of `slot`'s placements to the view (its hint without any), 0 without either.
+   * Asked of every landmark each frame and of two per comparison when sorting them: it builds no
+   * arrays, as the copies it made were the main thread's largest per-frame garbage.
+   */
   private distance(slot: Slot): number {
     let distance = Infinity;
-    const points = [...slot.instances].map((instance) => instance.options.position ?? slot.hint);
-    if (!points.length) points.push(slot.hint);
-    for (const point of points)
-      if (point)
-        distance = Math.min(
-          distance,
-          Math.hypot(...point.map((value, axis) => value - (this.view.position[axis] ?? 0))),
-        );
+    if (slot.instances.size === 0) {
+      if (slot.hint) distance = this.reach(slot.hint);
+    } else
+      for (const instance of slot.instances) {
+        const point = instance.options.position ?? slot.hint;
+        if (point) distance = Math.min(distance, this.reach(point));
+      }
     return distance === Infinity ? 0 : distance;
+  }
+
+  private reach(point: readonly [number, number, number]): number {
+    const at = this.view.position;
+    return Math.hypot(point[0] - at[0], point[1] - at[1], point[2] - at[2]);
   }
 
   private reservations(): { cpuBytes: number; gpuBytes: number; skylineBytes: number } {
@@ -694,28 +703,34 @@ export class StructureLodStreamer implements StructureModelSource {
       }
     const focal =
       Math.max(1, view.viewportHeight) / (2 * Math.tan((view.verticalFov * Math.PI) / 360));
-    const waitingForSkyline =
-      [...this.slots.values()].some((slot) => slot.refs > 0 && !slot.handle) ||
-      now - this.lastSkylineReady < this.budget.upgradeDelayMs;
+    let waitingForSkyline = now - this.lastSkylineReady < this.budget.upgradeDelayMs;
+    const placed: Slot[] = [];
+    // Each landmark's pin and distance, read once: the sort below asked for both per comparison.
+    const floors = new Map<Slot, number>();
+    const distances = new Map<Slot, number>();
+    for (const slot of this.slots.values()) {
+      if (slot.refs > 0 && !slot.handle) waitingForSkyline = true;
+      if (!(slot.refs && slot.manifest && slot.handle)) continue;
+      placed.push(slot);
+      floors.set(slot, this.pinned(slot));
+      distances.set(slot, this.distance(slot));
+    }
     // Pinned landmarks spend the detail budget first: someone is standing on one.
-    for (const slot of [...this.slots.values()]
-      .filter((slot) => slot.refs && slot.manifest && slot.handle)
-      .sort(
-        (a, b) =>
-          Number(this.pinned(b) > 0) - Number(this.pinned(a) > 0) ||
-          this.distance(a) - this.distance(b),
-      )) {
+    placed.sort(
+      (a, b) =>
+        Number((floors.get(b) as number) > 0) - Number((floors.get(a) as number) > 0) ||
+        (distances.get(a) as number) - (distances.get(b) as number),
+    );
+    for (const slot of placed) {
       const count = counts.get(slot) ?? 1;
-      const floor = this.pinned(slot);
+      const floor = floors.get(slot) as number;
       triangles -= this.level(slot, 0).triangles * 2 * count;
       calls -= this.level(slot, 0).drawCalls * 2 * count;
-      const scale = Math.max(
-        1,
-        ...[...slot.instances].map((instance) => instance.options.scale ?? 1),
-      );
+      let scale = 1;
+      for (const instance of slot.instances) scale = Math.max(scale, instance.options.scale ?? 1);
       const distance = Math.max(
         1,
-        this.distance(slot) - (slot.manifest?.bounds.sphere.radius ?? 0) * scale,
+        (distances.get(slot) as number) - (slot.manifest?.bounds.sphere.radius ?? 0) * scale,
       );
       let desired = 0;
       while (

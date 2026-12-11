@@ -377,6 +377,13 @@ await surfaces.setOptions({
   clipper cannot resolve costs only itself. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
   use only mapped lots. Large unclassified buildings can still be mistaken for commercial premises,
   and repeated aisle patterns can occur in residential developments too.
+- Farm and forest tracks (OpenStreetMap `highway=track`) are dirt lanes 3 m wide with wheel ruts
+  and no shoulders: their frayed edges meet the field or forest floor. The Protomaps basemap files
+  them with footpaths (`kind: path`, `kind_detail: track`), OpenMapTiles as class `track`; both
+  are paths to the painter and the transport graphs (`transportKind`; `isTrackTransport`). Tiles
+  rarely carry `surface`, so an untagged track is unpaved; one tagged paved (`concrete:plates`,
+  `asphalt`, …) keeps a path's paving (`isUnpavedTransport`). A footpath is unpaved only when
+  tagged so, and never rutted.
 - `unpavedAlleys: true` on a style draws residential back alleys as dirt lanes, with wheel ruts
   and ragged edges, for regions where most alleys are unpaved (the world explorer sets it for
   Yuma). Few tiles say which service road is an alley: the Protomaps basemap keeps OpenStreetMap's

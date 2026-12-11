@@ -24,11 +24,41 @@ export function isAeroway(feature: TerrainTransportationFeature): boolean {
   );
 }
 
-/** Classify a feature from its class, subclass and service tags. */
+/**
+ * A farm or forest track (OSM `highway=track`): a single-lane way for tractors and forestry
+ * vehicles, drawn as dirt with wheel ruts. Protomaps files it with footpaths (`kind: path`,
+ * `kind_detail: track`); OpenMapTiles gives it a class of its own.
+ */
+export function isTrackTransport(feature: TerrainTransportationFeature): boolean {
+  return (
+    feature.class === 'track' || feature.subclass === 'track' || feature.tags?.highway === 'track'
+  );
+}
+
+/** Width in metres of a track without a mapped width: one vehicle, its ruts and verges. */
+export const TRACK_WIDTH = 3;
+
+/** Surfaces a track can be paved with (grade1 concrete plates, an asphalted farm lane). */
+const PAVED_SURFACE =
+  /^(paved|asphalt|chipseal|concrete|paving_stones|sett|cobblestone|unhewn_cobblestone|bricks|metal|wood)/;
+
+/**
+ * Whether a way is drawn unpaved: its `surface` tag says dirt, gravel or the like, or it is a track
+ * whose surface is not tagged paved. Tiles rarely carry `surface` (Protomaps never does), so an
+ * untagged track is dirt.
+ */
+export function isUnpavedTransport(feature: TerrainTransportationFeature): boolean {
+  const surface = feature.surface ?? '';
+  if (/dirt|ground|gravel|sand|unpaved|earth/.test(surface)) return true;
+  return isTrackTransport(feature) && !PAVED_SURFACE.test(surface);
+}
+
+/** Classify a feature from its class, subclass and service tags. Tracks are paths, in any schema. */
 export function transportKind(feature: TerrainTransportationFeature): TransportKind {
   const tag = `${feature.class} ${feature.subclass ?? ''} ${feature.service ?? ''}`.toLowerCase();
   if (/rail|tram|train/.test(tag)) return 'rail';
-  if (/path|foot|cycle|pedestrian|steps|trail|bridle/.test(tag)) return 'path';
+  if (/path|foot|cycle|pedestrian|steps|trail|bridle/.test(tag) || isTrackTransport(feature))
+    return 'path';
   if (/service|parking|driveway|alley/.test(tag)) return 'service';
   if (/motorway|freeway|highway/.test(tag)) return 'motorway';
   return 'street';
@@ -73,7 +103,9 @@ export function transportWidth(
   const width =
     feature.width ??
     (kind === 'path'
-      ? 2.4
+      ? isTrackTransport(feature)
+        ? TRACK_WIDTH
+        : 2.4
       : kind === 'service'
         ? 4.5
         : feature.lanes
