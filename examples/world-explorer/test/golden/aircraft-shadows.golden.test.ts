@@ -25,6 +25,10 @@ it('keeps centimeter-scale High shadows after boarding an aircraft in the explor
       const width = channel ? 1600 : 800;
       const height = channel ? 1100 : 550;
       const page = await browser.newPage({ viewport: { width, height } });
+      // Capturing a frame of the explorer with a 4096 shadow map took SwiftShader on CI more than
+      // Playwright's default 30s (as the weather test found for cloudy frames): a wedged
+      // threshold, not an expected duration.
+      page.setDefaultTimeout(120_000);
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
       try {

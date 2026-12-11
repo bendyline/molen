@@ -67,7 +67,10 @@ wordmarks; rebuild from source or re-fetch the pack. Builds before 2026-12-08 ca
 The generic vehicle collection (`compact`, `pickup`, `sedan`, `suv`, `van`, `box-truck`,
 `electric-hatchback`, `offroad`, `sports-coupe`, `station-wagon`, `taxi`), the five other
 motorhomes and every cycle, transit and watercraft model are original Bendy designs and carry
-Molen's own `BENDY` house lettering.
+Molen's own `BENDY` house lettering. Their liveries take colors studied from photographs of real
+vehicles and vessels, but each livery's id and label name only its colors ("Red", "White and
+navy"); the photographed make, model, operator or ship is named only in its provenance, to
+identify the reference photograph.
 
 ## Real rail rolling-stock identities
 

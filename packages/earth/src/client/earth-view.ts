@@ -145,10 +145,12 @@ import {
   type TerrainSurfaceRenderer,
   type TerrainTileArchive,
   type TerrainWaterMaterial,
+  type TerrainWaterStages,
   terrainPyramidBudgetForQuality,
 } from '@bendyline/molen-terrain/client';
 import {
   type TerrainPackageDescriptor,
+  type TerrainWaterFeature,
   terrainPackageMetersPerUnit,
   terrainPyramidTileKey,
   wgs84ToWorld,
@@ -2804,6 +2806,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (worldgen !== undefined) parts.push(() => worldgen.dispose());
         let layers: TerrainPyramidTileLayer[] = [];
         let roadGrading: TerrainRoadGrading | undefined;
+        let waterStages: TerrainWaterStages | undefined;
         const siteGrading = createEarthSiteGradingStages(
           content?.siteGrades,
           pkg,
@@ -2911,6 +2914,22 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                     },
                   }
                 : {}),
+              // One level for each lake in every tile, the ground under it leveled to it: much
+              // elevation is not flat under water (water-stages.ts). Authored stages stay theirs.
+              waterStages: {
+                heights: {
+                  load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
+                },
+                ...(pkg.coordinateSpace.kind === 'geospatial' || pkg.surface?.seaLevel !== undefined
+                  ? { seaLevel: pkg.surface?.seaLevel ?? 0 }
+                  : {}),
+                ...(waterFeatures?.size
+                  ? {
+                      exclude: (feature: TerrainWaterFeature) =>
+                        feature.id !== undefined && waterFeatures.has(String(feature.id)),
+                    }
+                  : {}),
+              },
               ...(options.streetFit === false ? { streetFit: false } : {}),
               ...(selected.baseUrl !== undefined ? { baseUrl: selected.baseUrl } : {}),
               ...(cacheTransport !== undefined
@@ -3014,6 +3033,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             });
             layers = semantic.layers;
             roadGrading = semantic.roadGrading;
+            waterStages = semantic.waterStages;
             const { landcover, features, buildingDetail } = semantic.semantics;
             if (buildingDetail !== undefined)
               buildingSearch = {
@@ -3072,10 +3092,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           content?.airports ? createAirportTerrainGrading(content.airports) : undefined,
           siteGrading.afterRoads,
           siteGrading.beforeRoads,
+          waterStages?.transformHeightfield,
         );
         if (roadGrading !== undefined) {
           const grading = roadGrading;
           parts.push(() => grading.dispose());
+        }
+        if (waterStages !== undefined) {
+          const staging = waterStages;
+          parts.push(() => staging.dispose());
         }
         const opened = await createTerrainPackagePyramidStream(
           withGroundColors(pkg, options.style?.ground),

@@ -8,6 +8,7 @@ import {
   weatherSchema,
 } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import { SLOW_FRAMES, slowFrameBudget } from '../frame-admission';
 import type { SkyFrame } from '../sky/visual';
 import { CloudFormations, type CloudPeak } from './cloud-formations';
 import type { CloudShadowUniforms } from './cloud-shadows';
@@ -57,6 +58,9 @@ export interface WeatherVisualOptions {
   /**
    * Milliseconds of cloud noise generation per `update` until it is complete (default 3); the
    * clouds appear once it is. Infinity builds it all in the first update. Built once per page.
+   * Sustained software-rendering frames build the same share of theirs (see slowFrameBudget):
+   * at least one slice runs per update, and with only that the volume's ~300 slices took 291
+   * frames, 100 s at 350 ms a frame.
    */
   noiseBudgetMs?: number;
   /**
@@ -79,6 +83,11 @@ export class WeatherVisual {
   private readonly ownsTextures: boolean;
   private readonly createCloudMaterial: WeatherVisualOptions['createCloudMaterial'];
   private readonly noiseBudgetMs: number;
+  /** This update's noise budget: `noiseBudgetMs`, grown for slow frames. */
+  private frameNoiseBudgetMs: number;
+  /** Lengths of the last few frames (the time between updates), newest last, ms. */
+  private readonly frameLengths: number[] = [];
+  private lastUpdateAt: number | undefined;
   private readonly uniforms = new CloudUniforms();
   private quality: CloudQuality;
   private cloudMaterial: THREE.Material | undefined;
@@ -128,6 +137,7 @@ export class WeatherVisual {
     this.createCloudMaterial = options.createCloudMaterial;
     this.quality = options.quality ?? 'medium';
     this.noiseBudgetMs = options.noiseBudgetMs ?? 3;
+    this.frameNoiseBudgetMs = this.noiseBudgetMs;
     this.backend = options.backend ?? 'webgl';
   }
 
@@ -275,6 +285,14 @@ export class WeatherVisual {
     if (this.disposed) throw new Error('WeatherVisual has been disposed');
     if (!Number.isFinite(seconds)) throw new Error('Weather time must be finite');
     this.lastSeconds = seconds;
+    // A renderer updates once a frame. Wall time, not `seconds`: frozen weather time still draws.
+    const now = performance.now();
+    if (this.lastUpdateAt !== undefined) {
+      this.frameLengths.push(now - this.lastUpdateAt);
+      if (this.frameLengths.length > SLOW_FRAMES) this.frameLengths.shift();
+    }
+    this.lastUpdateAt = now;
+    this.frameNoiseBudgetMs = slowFrameBudget(this.frameLengths, this.noiseBudgetMs);
     camera.updateWorldMatrix(true, false);
     camera.getWorldPosition(this.cameraPosition);
     this.right.setFromMatrixColumn(camera.matrixWorld, 0).normalize();
@@ -385,7 +403,7 @@ export class WeatherVisual {
       ...(deck ? (['weather', 'shape', 'detail'] as const) : []),
       ...(deck && cells > 0 ? ([`cells:${cells}`] as const) : []),
     ];
-    if (wanted.length > 0) this.textures.noise.build(wanted, this.noiseBudgetMs);
+    if (wanted.length > 0) this.textures.noise.build(wanted, this.frameNoiseBudgetMs);
     this.deckReady = this.textures.sync() && this.textures.syncCells(cells);
     this.uniforms.shapeLevel = this.textures.shapeLevel;
     this.uniforms.stratiformSlope = this.textures.stratiformSlope;
@@ -462,7 +480,7 @@ export class WeatherVisual {
       for (const sheet of this.sheets) if (sheet) sheet.mesh.visible = false;
       return;
     }
-    this.textures.noise.build(['cirrus', 'sheets'], this.noiseBudgetMs);
+    this.textures.noise.build(['cirrus', 'sheets'], this.frameNoiseBudgetMs);
     this.textures.syncSheets();
     const main = this.deckVisible() ? this.deckCover() : 0;
     const closed =

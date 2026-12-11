@@ -45,7 +45,8 @@ steering angle, and their wheels spin inside them.
 Source GLBs are 3,800–9,200 imported triangles each, with flat PBR materials and no textures.
 Each type has two liveries whose paints were studied from linked Wikimedia Commons photographs
 ([source/liveries.json](source/liveries.json); the auto-rickshaw's canopy is its own paint slot):
-Delhi CNG green and Mumbai black for the auto-rickshaw, privately owned black and graphite
+green and yellow (studied from a Delhi CNG auto-rickshaw) and black and yellow (from a Mumbai one)
+for the auto-rickshaw, privately owned black and graphite
 scooters for the kick scooter, so it carries no sharing operator's colours.
 
 ## Riding

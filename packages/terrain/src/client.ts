@@ -484,3 +484,13 @@ export {
   terrainWaterShoreDepth,
   terrainWaterShores,
 } from './water-depth';
+export {
+  createTerrainWaterStages,
+  isTerrainStandingWater,
+  type TerrainWaterStage,
+  type TerrainWaterStageSamples,
+  type TerrainWaterStages,
+  type TerrainWaterStagesOptions,
+  terrainWaterStageFromSamples,
+  terrainWaterStageOf,
+} from './water-stages';

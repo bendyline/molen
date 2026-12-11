@@ -640,6 +640,36 @@ river, and draws at one level 1.5 m above sea level in every tile. Coastal eleva
 around zero and bathymetry differs from tile to tile, so a sampled level would let the ground poke
 through and step at tile seams.
 
+Read tile by tile, that level holds only where the elevation is hydro-flattened, flat under every
+lake. Global elevation often is not: where a radar survey had no return from calm water the hole
+was filled from the hills around it, and coastal lagoons take the sea's bathymetry. One such
+lagoon read -30 m in half of it and +96 m in the other, its tiles drew it at four different
+levels walled off from each other, and the ground drawn up to its shore climbed the fill in
+cliffs. Pass `waterStages` to `createTerrainPackageSemanticLayers` (the Earth view does) to give
+standing water (lakes, ponds, reservoirs, lagoons; not the sea, rivers or pools) one level for
+the whole body:
+
+- The body is read from the finest feature tiles the package has, from the tile holding it and
+  each tile across an edge it reaches, so every tile of a lake reads the same outline at the same
+  points. A body wider than nine tiles is read a level up, at most three; one wider still, and
+  every body in tiles more than two levels coarser than the finest, takes the tile's own reading.
+- Where the inside is level (its quartiles within 2 m) the level is its lower quartile. Where it
+  is not, the water stands no higher than the lowest tenth of the dry ground around it, read four
+  elevation cells out.
+- Water at or below `seaLevel` is the sea's, unless its shores lie below sea level too: a basin
+  such as the Dead Sea keeps its own level.
+
+The returned `waterStages.transformHeightfield` goes on the stream before road grading: in tiles
+from the feature tiles' finest level on, it brings the ground under staged water down to its
+level. A fill spills past the mapped shore (one ran 85 m past it in a corner), so around a body
+whose inside is not level the ground within six elevation cells of the shore stands no higher
+than its `bank` (the lower quartile of its shore), then no higher than a slope that steepens to
+the vertical over six more cells, so it meets the hills behind without a step. Road grading and
+tunnels read that same ground (`waterStages.correctReferenceGround`, composed for you), or the
+shore road would climb the fill again. `terrainWaterStageOf(polygon)` returns the level staged for
+a polygon of a staged tile, and `terrainWaterSurfaceHeight` draws it. `exclude` leaves water a host
+stages itself as it is, as the Earth view does for the `water-features` document's entries.
+
 The opposite split works too: when the terrain refines past a sidecar's last level (a zoom-13 vector
 archive under zoom-14 elevation), the finer tiles overzoom the sidecar's finest tiles by default.
 `overzoomTerrainSemanticTile` rescales an ancestor's normalized geometry onto the descendant, clips

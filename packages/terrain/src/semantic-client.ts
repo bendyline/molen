@@ -90,6 +90,7 @@ import {
   WaterShoreSurfaceBuilder,
 } from './water-shore';
 import { buildTerrainWaterBanks } from './water-shoreline';
+import { terrainWaterStageOf } from './water-stages';
 import {
   updateWaterSurf,
   WATER_SURF_GLSL,
@@ -1377,7 +1378,11 @@ function averageGroundHeight(
   return sum / polygon.outer.length;
 }
 
-/** Shared rendered water datum for water-bound ambient objects and the surface mesh. */
+/**
+ * Shared rendered water datum for water-bound ambient objects and the surface mesh: an authored
+ * `elevation`, else the sea's datum for the sea, else the level staged for the polygon's whole
+ * body (`terrainWaterStageOf`, water-stages.ts), else a level read from the tile's own piece.
+ */
 export function terrainWaterSurfaceHeight(
   polygon: TerrainSemanticPolygon,
   context: TerrainPyramidTileLayerContext,
@@ -1390,6 +1395,12 @@ export function terrainWaterSurfaceHeight(
   // Coastal DEM artifacts can raise the entire floor of a mapped ocean tile above the sea band.
   if (seaLevel !== undefined && (waterClass === 'ocean' || waterClass === 'sea'))
     return seaLevel + SEA_MARGIN + offset;
+  // A body staged whole (water-stages.ts): one level in every tile that draws it.
+  const stage = terrainWaterStageOf(polygon);
+  if (stage !== undefined)
+    return stage.sea && seaLevel !== undefined
+      ? seaLevel + SEA_MARGIN + offset
+      : stage.level + offset;
   // Shoreline vertices often sample the bank, especially on coarse DEM tiles. Taking
   // their median can lift a whole lake above its bridges. Prefer interior water samples;
   // a lower quartile rejects bridge/shore contamination without trusting one low outlier.

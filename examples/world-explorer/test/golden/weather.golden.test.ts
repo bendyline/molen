@@ -95,8 +95,11 @@ describe('weather profiles in the explorer', () => {
               : profile === 'rain' || profile === 'storm'
                 ? 'rain'
                 : 'none';
-          // The first cloudy profile builds noise in 3 ms slices across rendered frames. On
-          // CI's software renderer that can exceed Playwright's default 30-second wait.
+          // The first cloudy profile builds the clouds' noise across rendered frames: 3 ms of a
+          // frame at 60 a second, the same share of sustained software-rendering frames (see
+          // WeatherVisual's noiseBudgetMs). With 3 ms only, the volume took 291 frames (100 s)
+          // under a 4x CPU throttle locally and outran 180 s on CI; with the share, 120-150
+          // frames (40-60 s). Later profiles reuse the noise.
           await expect
             .poll(
               () =>
@@ -110,7 +113,7 @@ describe('weather profiles in the explorer', () => {
                   };
                 }),
               {
-                timeout: weatherTimeout,
+                timeout: profile === 'partly-cloudy' ? 600_000 : weatherTimeout,
                 message: `${backend}: ${profile} weather effects should be ready`,
               },
             )

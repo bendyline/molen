@@ -49,11 +49,12 @@ import {
 import { createOverzoomTerrainSemanticSource } from './semantic-overzoom';
 import { composeTerrainSemanticTile } from './semantic-packet';
 import { createRoadDetailTerrainSemanticSource } from './semantic-road-detail';
-import type { TerrainSemanticTile } from './semantic-types';
+import type { TerrainSemanticTile, TerrainWaterFeature } from './semantic-types';
 import { withTerrainStreetsFittedSliced } from './street-fit';
 import type { TerrainTunnelPortalResolver } from './tunnel-portal';
 import { withTerrainTunnels } from './tunnels';
 import { withTerrainUnderpasses } from './underpasses';
+import { createTerrainWaterStages, type TerrainWaterStages } from './water-stages';
 
 export interface TerrainPackageSemanticLayerStyle {
   id?: string;
@@ -103,6 +104,19 @@ export interface CreateTerrainPackageSemanticLayersOptions
     maxSpacing?: number;
     /** `host` when the host draws monorail guideways itself (see `TerrainRoadGradingOptions`). */
     monorails?: 'bridge' | 'host';
+  };
+  /**
+   * Stage standing water: each lake, pond and lagoon at one level in every tile that draws it,
+   * read from the whole body rather than each tile's piece, and with the returned
+   * `waterStages.transformHeightfield` on the stream, the ground under it brought down to that
+   * level (see water-stages.ts). Road grading and tunnels then read that ground too: the staging's
+   * `correctReferenceGround` goes before theirs. `heights` is the stream's elevation source;
+   * `exclude` names water the host stages itself. Off by default.
+   */
+  waterStages?: {
+    heights?: TerrainPyramidHeightSource;
+    seaLevel?: number;
+    exclude?: (feature: TerrainWaterFeature) => boolean;
   };
   /**
    * Serve terrain levels finer than a sidecar's last level from that level's tiles, rescaled and
@@ -157,6 +171,12 @@ export interface TerrainPackageSemanticLayers {
    * `transformHeightfield` to the terrain stream to level the ground for them.
    */
   roadGrading?: TerrainRoadGrading;
+  /**
+   * Present when `waterStages` was asked for and the package has water: pass its
+   * `transformHeightfield` to the terrain stream, before road grading, to level the ground under
+   * staged water.
+   */
+  waterStages?: TerrainWaterStages;
 }
 
 export type CreateProfiledTerrainPackageSemanticLayersOptions = Omit<
@@ -193,6 +213,23 @@ function withTerrainStreetFit(
   };
 }
 
+/**
+ * One ground correction from two: `first`'s answer, then `then`'s over it. Water staging goes
+ * first (it only lowers the ground), so a host's authoritative grades stand over it.
+ */
+function composeGroundCorrections(
+  first: TerrainRoadGroundCorrection | undefined,
+  then: TerrainRoadGroundCorrection | undefined,
+): TerrainRoadGroundCorrection | undefined {
+  if (!first || !then) return first ?? then;
+  return (pyramid, bounds) => {
+    const a = first(pyramid, bounds);
+    const b = then(pyramid, bounds);
+    if (!a || !b) return a ?? b;
+    return (x, z, elevation) => b(x, z, a(x, z, elevation));
+  };
+}
+
 function defaultMinimumLevel(minLevel: number, maxLevel: number, detailLevels: number): number {
   return Math.max(minLevel, maxLevel - detailLevels + 1);
 }
@@ -218,6 +255,7 @@ export async function createTerrainPackageSemanticLayers(
     transformFeatures,
     tunnels,
     roadGrading,
+    waterStages,
     overzoom = true,
     buildingDetail,
     roadDetail = true,
@@ -305,6 +343,8 @@ export async function createTerrainPackageSemanticLayers(
       },
     };
   }
+  // The feature tiles at their own levels: water staging reads a body's outline from them.
+  const nativeFeatures = featuresSource;
   // Layers may reach past a sidecar's last level; those tiles overzoom its finest tiles.
   const packageMaxLevel = pkg.tileMatrix.maxLevel;
   const reach = (sidecarMax: number): number => (overzoom ? packageMaxLevel : sidecarMax);
@@ -322,6 +362,9 @@ export async function createTerrainPackageSemanticLayers(
       { cacheSize: scaledTileCache(32, decodedTileCache) },
     );
   }
+  // The feature tiles before the detail streets join the finest of them: water staging levels a
+  // terrain tile's ground from these, which never wait for the streets' own archive.
+  const groundFeatures = featuresSource;
   // Tiles at the building-detail level or finer take their roads from it (the streets a basemap
   // keeps only at its last zoom), for every reader of the plain road tiles alike: grading, tunnels,
   // building detail and the layers. See semantic-road-detail.ts.
@@ -340,6 +383,32 @@ export async function createTerrainPackageSemanticLayers(
       tileSize: terrainPyramidTileSize(terrainPyramidDescriptorFromPackage(pkg), level),
       cacheSize: scaledTileCache(48, decodedTileCache),
     });
+  }
+  // Standing water is staged on the tiles the water and feature layers read (and the harbors and
+  // wildlife that observe them), so they draw one level; road grading and tunnels read the
+  // unstaged tiles and never wait for it.
+  const unstagedFeatures = featuresSource;
+  let staging: TerrainWaterStages | undefined;
+  if (
+    waterStages !== undefined &&
+    featuresSource !== undefined &&
+    nativeFeatures !== undefined &&
+    semantics.features !== undefined &&
+    pkg.features?.layers.includes('water') === true
+  ) {
+    staging = createTerrainWaterStages({
+      // Whole feature tiles, decoded once for every reader that holds them: a separate decode of
+      // their water alone was work the decoder worker, a city's bottleneck, did twice.
+      native: nativeFeatures,
+      tiles: featuresSource,
+      ...(groundFeatures !== undefined ? { ground: groundFeatures } : {}),
+      pyramid: terrainPyramidDescriptorFromPackage(pkg),
+      sourceMinLevel: semantics.features.minLevel,
+      sourceMaxLevel: semantics.features.maxLevel,
+      ...(decodedTileCache !== undefined ? { cacheScale: decodedTileCache } : {}),
+      ...waterStages,
+    });
+    featuresSource = staging.source;
   }
   // Share the detail reader across vegetation and buildings. Classification needs complete
   // homes for yard canopy and footprint exclusions, even if its coarse tile already has POIs.
@@ -521,26 +590,34 @@ export async function createTerrainPackageSemanticLayers(
       reach(semantics.features.maxLevel),
       2,
     );
+    // Roads and bores beside a filled lake read the ground its staging leveled, not the fill.
+    const roadGround = composeGroundCorrections(
+      staging?.correctReferenceGround,
+      roadGrading?.correctReferenceGround,
+    );
     if (roadGrading && pkg.features?.layers.includes('transportation') === true)
       grading = createTerrainRoadGrading({
         ...(decodedTileCache !== undefined ? { cacheScale: decodedTileCache } : {}),
         ...roadGrading,
+        ...(roadGround ? { correctReferenceGround: roadGround } : {}),
         // The plain road tiles, shared with every other reader of this sidecar.
-        features: featuresSource as TerrainPackageSemanticSource,
+        features: unstagedFeatures as TerrainPackageSemanticSource,
         minLevel: detailLevel,
       });
+    const boreGround = composeGroundCorrections(
+      staging?.correctReferenceGround,
+      tunnels?.correctReferenceGround,
+    );
     // Bores begin at the floors of the cuttings the grading dug down to their portals.
     const bored = tunnels
       ? withTerrainTunnels(
           inner,
-          featuresSource as TerrainPackageSemanticSource,
+          unstagedFeatures as TerrainPackageSemanticSource,
           tunnels.heights,
           tunnels.minLevel ?? semantics.features.maxLevel,
           {
             ...(grading ? { portals: grading } : {}),
-            ...(tunnels.correctReferenceGround
-              ? { correctReferenceGround: tunnels.correctReferenceGround }
-              : {}),
+            ...(boreGround ? { correctReferenceGround: boreGround } : {}),
             ...(tunnels.portalAt ? { portalAt: tunnels.portalAt } : {}),
           },
         )
@@ -565,7 +642,13 @@ export async function createTerrainPackageSemanticLayers(
       }),
     );
   }
-  return { package: pkg, semantics, layers, ...(grading ? { roadGrading: grading } : {}) };
+  return {
+    package: pkg,
+    semantics,
+    layers,
+    ...(grading ? { roadGrading: grading } : {}),
+    ...(staging ? { waterStages: staging } : {}),
+  };
 }
 
 /** Select a built-in decoder only from an explicit package profile declaration. */

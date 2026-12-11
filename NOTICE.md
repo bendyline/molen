@@ -251,7 +251,11 @@ rounded authoring envelopes, trim is simplified, and handling is game tuning.
 The remaining bundles are Molen's own Bendy designs and carry no third-party identity: `compact`,
 `pickup`, `sedan`, `suv`, `van`, `box-truck`, `electric-hatchback`, `offroad`, `sports-coupe`,
 `station-wagon`, `taxi` and the five `bendy-class-*` motorhomes, as are every cycle, transit,
-watercraft and nature model and the generic `airliner`.
+watercraft and nature model and the generic `airliner`. Their liveries' colors are studied from
+photographs of real vehicles and vessels, but as with civil aircraft (4c) a livery's id and label
+name only its colors ("Red", "White and navy"); the photographed make, model, operator or ship is
+named only in its provenance note and reference, to identify the photograph
+(`packages/entities/test/liveries.test.mjs` checks the names against the references).
 
 **The geometry carries no mark.** Every model is an original low-poly interpretation that a
 committed script builds from three.js primitives and committed parameters

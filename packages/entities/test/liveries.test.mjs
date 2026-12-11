@@ -23,6 +23,8 @@ const catalog = (await read('source/liveries.json')).models;
 const roles = (await read('liveries/livery-roles.json')).types;
 const project = await read('project.json');
 const painted = new Map();
+// Molen's own designs ("Bendy Scooter. …"), which carry no third-party identity (NOTICE.md §4b).
+const bendy = new Set();
 for (const path of project.types) {
   for (const [id, definition] of Object.entries((await read(path)).types)) {
     const components = definition.components;
@@ -31,11 +33,42 @@ for (const path of project.types) {
     // studied from photographs of real units would reproduce railroad trade dress.
     if (id.startsWith('molen.entities.rail.')) continue;
     painted.set(id, components);
+    if (definition.doc?.startsWith('Bendy ')) bendy.add(id);
   }
 }
 
 it('catalogs a livery for every painted vehicle and for nothing else', () => {
   expect([...painted.keys()].sort()).toEqual(Object.keys(catalog).sort());
+});
+
+// A Bendy design's liveries are named by their colors, like a civil aircraft scheme (NOTICE.md
+// §4c): "Red", not "Vespa red". Only the provenance names the make, model, operator or ship the
+// reference photograph shows. A word of the id or label that also appears in a reference's title
+// or link is that photograph's subject unless it is a color or finish word.
+const COLOR_WORDS = new Set(
+  'and black blue brown burgundy cab charcoal cream dark deck frame gloss graphite gray grey green hull ivory light lime matte metallic navy olive orange pale pearl red silver teal turquoise white yacht yellow'.split(
+    ' ',
+  ),
+);
+const words = (text) =>
+  text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length > 2);
+it.each(
+  [...bendy].sort(),
+)('%s names its liveries by color, not after the photographed vehicle', (id) => {
+  for (const variant of catalog[id].variants) {
+    const subject = new Set(
+      variant.provenance.references.flatMap((ref) =>
+        words(`${ref.title} ${decodeURIComponent(ref.url)}`),
+      ),
+    );
+    const borrowed = words(`${variant.id} ${variant.label}`).filter(
+      (word) => subject.has(word) && !COLOR_WORDS.has(word),
+    );
+    expect(borrowed, `${id}/${variant.id} "${variant.label}"`).toEqual([]);
+  }
 });
 
 // One case per vehicle: applying every scheme to every model is ~30 s of CPU in total, more than

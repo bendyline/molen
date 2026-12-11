@@ -238,6 +238,12 @@ every choice and records its scope, while the [catalog](livery-catalog.md#source
 source attribution. They use `inspired` provenance because paint values, model variants,
 camouflage masks and simplified artwork are adaptations rather than exact replicas.
 
+Name a variant by what it looks like. A civil aircraft scheme and every livery of a Bendy design
+(the generic cars, motorhomes, cycles, transit and watercraft) take their id and label from their
+colors ("White over navy belly", "Red", "Turquoise hull"); the make, model, operator or ship in the
+photograph is named only in the provenance note and reference. The entities package's livery test
+fails a Bendy livery whose id or label borrows any word but a color or finish from its reference.
+
 Aircraft liveries are authored as design modules, one per aircraft, in
 `packages/entities/scripts/liveries/aircraft/`. They use a small kit for lettering, insignia and
 model-space placement, and `build-aircraft-liveries.mjs --ids=<slug>` builds them into the

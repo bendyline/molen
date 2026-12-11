@@ -79,7 +79,21 @@ const NOMINAL_FRAME_MS = 1000 / 60;
  * under half a percent of the time, and a town's layers spent their two-minute deadline queued.
  */
 const SLOW_FRAME_MS = 100;
-const SLOW_FRAMES = 3;
+/** How many frames in a row must be that slow; also how many frame lengths `slowFrameBudget` reads. */
+export const SLOW_FRAMES = 3;
+/**
+ * A per-frame budget set for 60 frames a second, for the frames just drawn (`recentFrames`, their
+ * lengths in ms, newest last): as it is, or for sustained software rendering (the last
+ * SLOW_FRAMES each at least SLOW_FRAME_MS) the same share of the shortest of them. One long frame
+ * (a hitch) changes nothing, and neither do fewer than SLOW_FRAMES lengths.
+ */
+export function slowFrameBudget(recentFrames: readonly number[], budget: number): number {
+  if (recentFrames.length < SLOW_FRAMES) return budget;
+  const shortest = Math.min(...recentFrames.slice(-SLOW_FRAMES));
+  return shortest >= SLOW_FRAME_MS
+    ? Math.max(budget, (shortest * budget) / NOMINAL_FRAME_MS)
+    : budget;
+}
 export class FrameAdmissionQueue implements SceneAdmission {
   private jobs: Job[] = [];
   private background: Job[] = [];
@@ -389,11 +403,7 @@ export class FrameAdmissionQueue implements SceneAdmission {
       this.recentFrames.push(sinceLast);
       if (this.recentFrames.length > SLOW_FRAMES) this.recentFrames.shift();
     }
-    if (this.recentFrames.length < SLOW_FRAMES) return maxMs;
-    const shortest = Math.min(...this.recentFrames);
-    return shortest >= SLOW_FRAME_MS
-      ? Math.max(maxMs, (shortest * maxMs) / NOMINAL_FRAME_MS)
-      : maxMs;
+    return slowFrameBudget(this.recentFrames, maxMs);
   }
   dispose(): void {
     this.disposed = true;

@@ -828,7 +828,7 @@ describe('mountEarthView', () => {
     try {
       await pump(10);
       // Nothing aboard: nothing to repaint.
-      expect(view.setVehicleLivery('camry-white')).toBe(false);
+      expect(view.setVehicleLivery('white')).toBe(false);
       expect(
         view.setMode('fly', {
           aircraft: 'molen.entities.aircraft.p51d',
@@ -842,14 +842,12 @@ describe('mountEarthView', () => {
       expect(view.setVehicleLivery('missing')).toBe(false);
       expect(view.vehicleStatus()?.livery).toBe('swedish-air-force-j26');
 
-      expect(view.setMode('drive', { vehicle: true, livery: 'camry-white', force: true })).toBe(
-        true,
-      );
+      expect(view.setMode('drive', { vehicle: true, livery: 'white', force: true })).toBe(true);
       await pump(60);
       expect(view.vehicleStatus()?.kind).toBe('car');
-      expect(view.vehicleStatus()?.livery).toBe('camry-white');
-      expect(view.setVehicleLivery('camry-black')).toBe(true);
-      expect(view.vehicleStatus()?.livery).toBe('camry-black');
+      expect(view.vehicleStatus()?.livery).toBe('white');
+      expect(view.setVehicleLivery('black')).toBe(true);
+      expect(view.vehicleStatus()?.livery).toBe('black');
 
       // A variant the type does not carry is ignored: the aircraft wears its type's own.
       expect(

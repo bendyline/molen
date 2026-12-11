@@ -1,6 +1,6 @@
 import { weatherProfile } from '@bendyline/molen-schema';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SkyVisual } from '../src/sky/visual';
 import {
   createCloudShadowUniforms,
@@ -8,6 +8,7 @@ import {
   injectCloudShadows,
   installWebGlCloudShadows,
 } from '../src/weather/cloud-shadows';
+import { CloudTextures } from '../src/weather/clouds';
 import { CloudNoise } from '../src/weather/noise';
 import { WeatherVisual } from '../src/weather/visual';
 
@@ -102,6 +103,44 @@ describe('weather rendering', () => {
     expect(deckOf(weather).visible).toBe(true);
     expect(deckOf(weather).position.y).toBe(2400 - 3000);
     weather.dispose();
+  });
+  it('builds cloud noise in the same share of sustained software-rendering frames', () => {
+    const noise = new CloudNoise();
+    const budgets: number[] = [];
+    const build = vi.spyOn(noise, 'build').mockImplementation((_wanted, budget) => {
+      budgets.push(budget);
+      return false;
+    });
+    let time = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => time);
+    const weather = new WeatherVisual(weatherProfile('partly-cloudy'), {
+      textures: new CloudTextures(noise),
+    });
+    const camera = new THREE.PerspectiveCamera(60, 1, 1, 80000);
+    // The volume's noise, then the high sheet's, each frame.
+    const frame = (ms: number): number[] => {
+      time += ms;
+      budgets.length = 0;
+      weather.update(0, camera, [0, 0, 0]);
+      return [...budgets];
+    };
+    try {
+      // 60 frames a second, one 500 ms hitch among them: 3 ms each throughout.
+      for (const ms of [16, 16, 500, 16]) expect(frame(ms)).toEqual([3, 3]);
+      // 350 ms frames: from the third in a row, 3 ms of every 16.7 is 63 ms.
+      const slow = [frame(350), frame(350), frame(350)];
+      expect(slow.slice(0, 2)).toEqual([
+        [3, 3],
+        [3, 3],
+      ]);
+      for (const budget of slow[2] as number[]) expect(budget).toBeCloseTo(63);
+      // Back at an interactive rate, the fixed budget at once.
+      expect(frame(16)).toEqual([3, 3]);
+    } finally {
+      clock.mockRestore();
+      build.mockRestore();
+      weather.dispose();
+    }
   });
   it('changes cloud work and shadows by quality without rebuilding the material', () => {
     const weather = new WeatherVisual(weatherProfile('partly-cloudy'), {
