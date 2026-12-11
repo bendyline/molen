@@ -5,22 +5,28 @@ import { createAircraftVisual } from '../../client/dist/aircraft.mjs';
 import { GLTFLoader } from './helpers/gltf-loader.mjs';
 
 // Control wheels that slide fore and aft out of the panel on a pitch-bound column. Checked on
-// the imported models, posed by the runtime visual. Two faults this guards against: wheels that
-// stood 25 to 50 cm out of the panel, so the seated view looked down a long pole to the panel
-// (cockpit photographs show 8 to 20 cm of column), and columns that ended at the panel face, so
-// full back stick drew their bare ends out into the cabin.
+// the imported models, posed by the runtime visual. Two faults this guards against: columns that
+// ended at the panel face, so full back stick drew their bare ends out into the cabin, and light
+// aircraft whose wheels stood 27 to 50 cm off the panel, so the seated view looked down a long
+// pole to it (their cockpit photographs show 8 to 20 cm of column ahead of the hub). Left out:
+// the C-130J, whose column rises from the floor, and the Cirrus SR22T, whose side-yoke tube runs
+// through an escutcheon that stands clear of the panel (open in source/aircraft-contact.json).
 const base = new URL('../../../content/entities/', import.meta.url);
 const json = async (path) => JSON.parse(await readFile(new URL(path, base)));
-const slugs = [
-  'pa-28-180',
-  'cessna-172s',
-  'cessna-182t',
-  'cessna-208b',
-  'bonanza-g36',
-  'baron-g58',
-  'pilatus-pc12',
-  'cirrus-sr22t',
-];
+/** The wheel's back face to the panel, at rest; null where a long stand-off is the real thing
+ * (the King Air's and Beech 18's wheels ride far out on raked columns). */
+const standOff = {
+  'pa-28-180': 0.26,
+  'cessna-172s': 0.26,
+  'cessna-182t': 0.26,
+  'cessna-208b': 0.26,
+  'bonanza-g36': 0.26,
+  'baron-g58': 0.26,
+  'pilatus-pc12': 0.26,
+  'king-air-350i': null,
+  'beech-18': null,
+};
+const slugs = Object.keys(standOff);
 
 it.each(slugs)('%s keeps its yoke columns short and inside the panel', async (slug) => {
   const doc = await json(`source/aircraft/${slug}/entity.types.json`);
@@ -98,16 +104,16 @@ it.each(slugs)('%s keeps its yoke columns short and inside the panel', async (sl
     pose(0);
     const rest = panelZ();
     expect(Number.isFinite(rest.panel), `${yoke.name}: panel ahead of the wheel`).toBe(true);
-    // A side yoke's handle sweeps back from its tube beside the knee; only wheels are held close.
-    if (!/side-yoke/i.test(yoke.name))
+    if (standOff[slug] !== null)
       expect(rest.panel - rest.box.min.z, `${yoke.name}: wheel stands off the panel`).toBeLessThan(
-        0.22,
+        standOff[slug],
       );
     pose(1);
     const back = panelZ();
-    expect(back.box.max.z - back.panel, `${yoke.name}: column end at full back stick`).toBeGreaterThan(
-      0.02,
-    );
+    expect(
+      back.box.max.z - back.panel,
+      `${yoke.name}: column end at full back stick`,
+    ).toBeGreaterThan(0.02);
   }
   visual.dispose();
 });

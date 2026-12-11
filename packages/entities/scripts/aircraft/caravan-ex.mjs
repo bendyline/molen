@@ -1442,14 +1442,14 @@ function cockpit(root, m) {
   ])
     td.text(label, [0.035, y, -0.0465], label === 'ELEV TRIM' ? 0.006 : 0.005, Math.PI, ink);
   td.finish();
-  // The wheels ride about 11 cm aft of their rubber boots, the tube running 14 cm on into the
-  // panel so full back stick never draws its end out (FedEx 208B cockpit photograph: 10 to 20 cm
-  // of tube between boot and hub).
+  // The wheels ride about 19 cm aft of their rubber boots (FedEx 208B cockpit photograph: 10 to
+  // 20 cm of tube between boot and hub): any closer and the pilot's left horn hides the starter
+  // from the seat. The tube runs 14 cm on into the panel so full back stick never draws it out.
   for (const u of [480, 1230]) {
     const x = px(u),
-      g = group(cabin, `Caravan-yoke-${u}`, [x, 2.11, 2.53]),
+      g = group(cabin, `Caravan-yoke-${u}`, [x, 2.11, 2.42]),
       dd = detailKit(g, g.name);
-    caravanYoke(dd, { ...P, red: dd.red }, -0.23, 0.06);
+    caravanYoke(dd, { ...P, red: dd.red }, -0.23, 0.17);
     // The rubber boot where the control tube leaves the panel.
     d.add(
       place(

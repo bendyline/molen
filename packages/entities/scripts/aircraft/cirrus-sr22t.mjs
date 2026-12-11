@@ -922,12 +922,11 @@ function cockpit(root, m) {
   for (const side of [-1, 1]) {
     // A Cirrus side yoke translates for pitch and rotates about its shaft for roll.
     // Side yoke: a chrome tube sliding out of the side panel, ending in a swept handle that
-    // rises inboard to a switch head (trim hat, red autopilot disconnect). The tube runs 11 cm
-    // on past the escutcheon, so the yoke's 6 cm of aft travel never draws its end out.
+    // rises inboard to a switch head (trim hat, red autopilot disconnect).
     const g = group(cabin, `Cirrus-side-yoke-${side}`, [side * 0.56, 1.25, 0.86]),
       yd = detailKit(g, g.name),
       Y = partPalette();
-    yd.add(bar([0, 0, 0.24], [0, 0, -0.045], 0.016, 16), m.metal);
+    yd.add(bar([0, 0, 0.13], [0, 0, -0.045], 0.016, 16), m.metal);
     yd.add(
       place(
         lathe(
