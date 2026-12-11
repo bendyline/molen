@@ -5,8 +5,11 @@ export interface WorldRegion {
   label: string;
   longitude: number;
   latitude: number;
-  /** Catalog airport/runway used for aircraft selection; coordinates locate its geographic cell. */
-  airport: { id: string; runway: string };
+  /**
+   * Catalog airport/runway used for aircraft selection; coordinates locate its geographic cell.
+   * The aircraft starts at the runway's first-named end unless `from` names the other one.
+   */
+  airport: { id: string; runway: string; from?: string };
   /** West, south, east, north; street detail and wider coarse elevation coverage. */
   detailBounds: [number, number, number, number];
   coverageBounds: [number, number, number, number];
@@ -165,6 +168,51 @@ export const WORLD_REGIONS: readonly WorldRegion[] = [
     // Molokaʻi, Lānaʻi, Kahoʻolawe and Maui, with Haleakalā, on the southeastern horizon. Most
     // of it is open sea, which costs next to nothing in the elevation archive.
     coverageBounds: [-158.9, 20.45, -155.9, 22.1],
+  },
+  {
+    id: 'las-vegas',
+    label: 'Las Vegas, Nevada',
+    // The south end of Harry Reid's runway 1L, looking north-northeast: the Strip runs up the
+    // left of the view from Mandalay Bay to the Strat, with downtown beyond it.
+    longitude: -115.169998,
+    latitude: 36.075298,
+    airport: { id: 'KLAS', runway: '01L/19R' },
+    // The Strip, the airport, the Sphere and UNLV, Chinatown, and downtown's Fremont Street.
+    detailBounds: [-115.26, 36.04, -115.1, 36.2],
+    // The Spring Mountains and Red Rock Canyon to the west, Frenchman Mountain, Lake Mead and
+    // Hoover Dam to the east.
+    coverageBounds: [-115.9, 35.6, -114.5, 36.6],
+  },
+  {
+    id: 'amsterdam',
+    label: 'Amsterdam, Netherlands',
+    // The southwest end of Schiphol's runway 04, which points straight at the old city center.
+    longitude: 4.78348,
+    latitude: 52.3004,
+    airport: { id: 'EHAM', runway: '04/22' },
+    // The canal ring and the IJ waterfront with the south of Noord, Oost, Zuid and Amstelveen,
+    // and all of Schiphol, the Polderbaan included.
+    detailBounds: [4.7, 52.28, 4.96, 52.4],
+    // Flat polder from the North Sea dunes at Zandvoort to the Markermeer and Almere.
+    coverageBounds: [4.35, 52.05, 5.35, 52.65],
+    // Dutch main lines run under overhead catenary (1,500 V DC).
+    surfaces: { railElectrification: 'all' },
+  },
+  {
+    id: 'rome',
+    label: 'Rome, Italy',
+    // The south end of Ciampino's runway, taking off on 33 toward the city: the Colosseum is a
+    // little left of the nose 14 km out, with St Peter's beyond it.
+    longitude: 12.601,
+    latitude: 41.790401,
+    airport: { id: 'LIRA', runway: '15/33', from: '33' },
+    // The Vatican and the historic center, Trastevere, the Aventine and the Appian Way, EUR,
+    // Stadio Olimpico, and the suburbs southeast along the Via Tuscolana to Ciampino.
+    detailBounds: [12.42, 41.785, 12.61, 41.94],
+    // The Alban Hills, the Tiburtini and Prenestini ranges, Lake Bracciano and the coast at Ostia.
+    coverageBounds: [11.95, 41.5, 13.05, 42.25],
+    // Italian main lines run under overhead catenary (3 kV DC).
+    surfaces: { railElectrification: 'all' },
   },
 ];
 

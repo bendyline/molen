@@ -57,7 +57,11 @@ export interface PoseEvalOptions {
   seed?: number;
   /** Ticks to blend from `state.prevMode` (default 12). */
   blendTicks?: number;
-  /** Figure-local point the head aims at. */
+  /**
+   * Figure-local point the head aims at: relative to the figure origin, which is the anchor point
+   * when `anchor` is set (a seated passenger's target is measured from their eye). Turning the head
+   * never moves an anchored body.
+   */
   lookTarget?: Vec3;
   /** 0..1 weight of the look-at (default 1). */
   lookWeight?: number;
@@ -107,6 +111,12 @@ export interface PoseEvalOptions {
      * through a revolution; a rider who already reaches them does not move.
      */
     reach?: { effector: FigureIkEffector; point: Vec3 }[];
+    /**
+     * Seated riders with their feet on the ground walking the machine (0–1, eased in): they come
+     * down off the saddle by up to this share of what their legs need to reach the `ik` feet,
+     * and never rise above it. A tall saddle sets a short rider on tiptoe over the frame.
+     */
+    afoot?: number;
   };
 }
 
@@ -463,7 +473,18 @@ export function evaluatePose(
     const hips = rig.index.hips;
     const origin = hips === undefined ? [0, 0, 0] : readTransform(model, hips).pos;
     if (upright) drop = fitHips(rig, model, origin, riding.ik, stance, push);
-    else if (riding.reach !== undefined) slide = fitSeat(rig, model, origin, riding.reach);
+    else {
+      if (riding.reach !== undefined) slide = fitSeat(rig, model, origin, riding.reach);
+      const afoot = dmath.clamp(riding.afoot ?? 0, 0, 1);
+      if (afoot > 0) {
+        const slid = [
+          (origin[0] ?? 0) - slide[0],
+          (origin[1] ?? 0) - slide[1],
+          (origin[2] ?? 0) - slide[2],
+        ];
+        drop = afoot * dmath.max(0, fitHips(rig, model, slid, riding.ik, 'standing', 0));
+      }
+    }
     for (const effector of ['hand.l', 'hand.r', 'foot.l', 'foot.r'] as const) {
       const target = riding.ik[effector];
       if (target === undefined) continue;
@@ -512,39 +533,59 @@ export function evaluatePose(
     }
     writeLocals(rig, cur, pose.local);
   }
-  if (opts.lookTarget !== undefined && (opts.lookWeight ?? 1) > 0) {
-    poseModelSpace(pose, model);
-    applyLookAt(rig, cur, model, opts.lookTarget, opts.lookWeight ?? 1);
-    writeLocals(rig, cur, pose.local);
-  }
+  // The anchor point is measured before the head turns: a look turns the head, it does not move
+  // the body. Measured after, an eye-anchored passenger turning to the driver slid the other way
+  // by as far as the eye swung, out through the door beside them.
+  const pelvis = opts.anchor === 'pelvis';
+  let p: Vec3 | undefined;
   if (opts.anchor !== undefined && opts.anchor !== 'origin') {
     poseModelSpace(pose, model);
-    let p: Vec3 | undefined;
-    if (opts.anchor === 'pelvis') {
+    if (pelvis) {
       const hips = rig.index.hips;
       if (hips !== undefined) p = readTransform(model, hips).pos;
     } else {
       p = socketTransform(rig, pose, 'eye', model)?.pos;
     }
-    if (p !== undefined) {
-      // The limbs move neither the eye nor the pelvis, so the anchor point holds.
-      if (
-        opts.floor !== undefined &&
-        mode === 'sit' &&
-        riding === undefined &&
-        rig.archetype === 'biped' &&
-        restFeet(rig, cur, model, p[1] - opts.floor)
-      ) {
-        // The hands lay on hanging thighs: follow them up.
-        restHandsOnThighs(rig, cur);
-        writeLocals(rig, cur, pose.local);
-      }
-      const pelvis = opts.anchor === 'pelvis';
-      pose.local[0] = (pose.local[0] as number) - p[0] + (pelvis ? slide[0] : 0);
-      pose.local[1] =
-        (pose.local[1] as number) - p[1] - (pelvis ? drop : 0) + (pelvis ? slide[1] : 0);
-      pose.local[2] = (pose.local[2] as number) - p[2] + (pelvis ? slide[2] : 0);
+  }
+  // Where the root goes, model space: the anchor point, less a small rider's slide and plus an
+  // upright rider's drop. Figure-local points (the look target) are relative to it.
+  const origin: Vec3 | undefined =
+    p === undefined
+      ? undefined
+      : pelvis
+        ? [p[0] - slide[0], p[1] + drop - slide[1], p[2] - slide[2]]
+        : [p[0], p[1], p[2]];
+  if (opts.lookTarget !== undefined && (opts.lookWeight ?? 1) > 0) {
+    poseModelSpace(pose, model);
+    const target = opts.lookTarget;
+    applyLookAt(
+      rig,
+      cur,
+      model,
+      origin === undefined
+        ? target
+        : [target[0] + origin[0], target[1] + origin[1], target[2] + origin[2]],
+      opts.lookWeight ?? 1,
+    );
+    writeLocals(rig, cur, pose.local);
+  }
+  if (p !== undefined && origin !== undefined) {
+    // The limbs move neither the eye nor the pelvis, so the anchor point holds. `model` is the
+    // pose before any look, which moved only the neck and head: the legs read from it are current.
+    if (
+      opts.floor !== undefined &&
+      mode === 'sit' &&
+      riding === undefined &&
+      rig.archetype === 'biped' &&
+      restFeet(rig, cur, model, p[1] - opts.floor)
+    ) {
+      // The hands lay on hanging thighs: follow them up.
+      restHandsOnThighs(rig, cur);
+      writeLocals(rig, cur, pose.local);
     }
+    pose.local[0] = (pose.local[0] as number) - origin[0];
+    pose.local[1] = (pose.local[1] as number) - origin[1];
+    pose.local[2] = (pose.local[2] as number) - origin[2];
   }
   return pose;
 }

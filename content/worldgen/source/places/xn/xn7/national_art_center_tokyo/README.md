@@ -4,4 +4,4 @@ The National Art Center combines a rectilinear exhibition wing with an undulatin
 
 Use `node content/worldgen/source/places/xn/xn7/national_art_center_tokyo/models/generate.mjs` to rebuild the model. `--check` verifies exact reproduction.
 
-[Geometry review](geometry-review.md) · [preview.png](preview.png) · [Research sources](reference-rights/sources.json)
+[Geometry review](geometry-review.md) · [Native placement review](native-placement-review.json) · [Preview](preview.png) · [Research sources](reference-rights/sources.json)

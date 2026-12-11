@@ -1,6 +1,7 @@
 import type { AircraftContact } from '@bendyline/molen-schema';
 import { expect, it } from 'vitest';
 import { Transform, type TransformData } from '../src/component';
+import { quatFromAxisAngle, quatNormalize, quatRotateVec3 } from '../src/math3d';
 import { applyKeyframeTo, stateHash, takeKeyframe } from '../src/snapshot';
 import { vehiclePartProbes } from '../src/vehicle-damage';
 import {
@@ -254,4 +255,72 @@ it('keeps detached debris moving after the driver leaves a stopped car', () => {
   world.stepN(1201);
   expect(world.get('car', VehicleState)?.debris).toHaveLength(0);
   expect(world.get('car', VehicleState)?.damage?.['wheel-front-left']?.detached).toBe(true);
+});
+
+it('places part probes exactly as the per-probe array version did', () => {
+  // vehiclePartProbes as written first (3db8fff304): arrays per probe, the hinge turn made per
+  // probe. The engine's version must give the same numbers, to the bit.
+  const reference = (
+    t: TransformData,
+    car: typeof spec,
+    state: Parameters<typeof vehiclePartProbes>[2],
+  ) =>
+    (car.collisionParts ?? []).flatMap((part) =>
+      state.damage?.[part.id]?.detached
+        ? []
+        : part.probes.map((local) => {
+            let point = local;
+            if (part.hinge) {
+              const hinge = part.hinge;
+              const offset = local.map((v, i) => v - (hinge.pivot[i] ?? 0)) as [
+                number,
+                number,
+                number,
+              ];
+              point = quatRotateVec3(
+                quatFromAxisAngle(
+                  hinge.axis,
+                  hinge.angle * (state.actuators?.[hinge.actuator] ?? 0),
+                ),
+                offset,
+              ).map((v, i) => v + (hinge.pivot[i] ?? 0)) as [number, number, number];
+            }
+            const p = quatRotateVec3(t.rot, point);
+            return {
+              part: part.id,
+              center: p.map((v, i) => v + (t.pos[i] ?? 0)) as [number, number, number],
+              radius: part.radius,
+            };
+          }),
+    );
+  const hinged = (spec.collisionParts ?? []).filter((part) => part.hinge !== undefined);
+  expect(hinged.length).toBeGreaterThan(0);
+  let seed = 3;
+  const random = (): number => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+  for (let i = 0; i < 200; i++) {
+    const half = (random() - 0.5) * Math.PI;
+    const tilt = (random() - 0.5) * 0.4;
+    const t: TransformData = {
+      pos: [(random() - 0.5) * 2e6, random() * 400, (random() - 0.5) * 2e6],
+      rot: quatNormalize([tilt, Math.sin(half), tilt / 2, Math.cos(half)]),
+    };
+    const state = {
+      ...initialVehicleState(0),
+      actuators: Object.fromEntries(hinged.map((part) => [part.hinge?.actuator, random()])),
+      damage: i % 3 === 0 ? { [hinged[0]?.id ?? '']: { detached: true, health: 0 } } : undefined,
+    } as Parameters<typeof vehiclePartProbes>[2];
+    const got = vehiclePartProbes(t, spec, state);
+    const want = reference(t, spec, state);
+    expect(got.length).toBe(want.length);
+    got.forEach((probe, k) => {
+      const other = want[k];
+      expect(probe.part).toBe(other?.part);
+      expect(probe.radius).toBe(other?.radius);
+      for (const [axis, v] of probe.center.entries())
+        expect(Object.is(v, other?.center[axis])).toBe(true);
+    });
+  }
 });

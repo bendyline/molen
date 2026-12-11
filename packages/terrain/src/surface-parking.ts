@@ -1,5 +1,5 @@
 /** Recover parking pavement when a basemap retains aisles but omits parking polygons. */
-import polygonClipping, { type Polygon } from 'polygon-clipping';
+import polygonClipping, { type MultiPolygon, type Polygon } from 'polygon-clipping';
 import { pointInPolygon, polygonBounds } from './polygon';
 import type {
   TerrainLandcoverFeature,
@@ -21,6 +21,98 @@ const coordinates = (polygon: TerrainSemanticPolygon): Polygon => [
   ...(polygon.holes ?? []),
 ];
 
+/**
+ * Strip corners go on a binary lattice (about 1.5 cm in a z15 tile), as source vertices already are
+ * (1/4096): polygon-clipping's sweep can lose a segment between near-coincident corners of
+ * overlapping strips, or overflow its stack. A lot it still fails on is tried again on a coarser
+ * lattice (about 12 cm), then with each cut subtracted on its own.
+ */
+const ATTEMPTS = [
+  { lattice: 65_536, oneByOne: false },
+  { lattice: 8_192, oneByOne: false },
+  { lattice: 8_192, oneByOne: true },
+];
+const onLattice = (polygon: Polygon, lattice: number): Polygon =>
+  polygon.map((ring) =>
+    ring.map(([x, z]): [number, number] => [
+      Math.round(x * lattice) / lattice,
+      Math.round(z * lattice) / lattice,
+    ]),
+  );
+
+type Bounds = [number, number, number, number];
+const ringBounds = (polygon: Polygon): Bounds => {
+  const b: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, z] of polygon[0] ?? []) {
+    b[0] = Math.min(b[0], x);
+    b[1] = Math.min(b[1], z);
+    b[2] = Math.max(b[2], x);
+    b[3] = Math.max(b[3], z);
+  }
+  return b;
+};
+
+/** Polygons grouped by touching bounds (sweep on x, union-find), in first-member order. */
+function clusters(polygons: Polygon[]): { members: Polygon[]; bounds: Bounds }[] {
+  const bounds = polygons.map(ringBounds);
+  const parent = polygons.map((_, i) => i);
+  const root = (i: number): number => {
+    let r = i;
+    while (parent[r] !== r) {
+      const up = parent[parent[r] as number] as number;
+      parent[r] = up;
+      r = up;
+    }
+    return r;
+  };
+  const order = polygons
+    .map((_, i) => i)
+    .sort((a, b) => (bounds[a]?.[0] ?? 0) - (bounds[b]?.[0] ?? 0));
+  for (const [k, i] of order.entries()) {
+    const a = bounds[i] as Bounds;
+    for (let m = k + 1; m < order.length; m++) {
+      const j = order[m] as number,
+        b = bounds[j] as Bounds;
+      if (b[0] > a[2]) break;
+      if (b[1] <= a[3] && b[3] >= a[1]) parent[root(j)] = root(i);
+    }
+  }
+  const groups = new Map<number, { members: Polygon[]; bounds: Bounds }>();
+  for (const [i, polygon] of polygons.entries()) {
+    const b = bounds[i] as Bounds,
+      key = root(i);
+    const group = groups.get(key);
+    if (!group) groups.set(key, { members: [polygon], bounds: [...b] });
+    else {
+      group.members.push(polygon);
+      group.bounds = [
+        Math.min(group.bounds[0], b[0]),
+        Math.min(group.bounds[1], b[1]),
+        Math.max(group.bounds[2], b[2]),
+        Math.max(group.bounds[3], b[3]),
+      ];
+    }
+  }
+  return [...groups.values()];
+}
+
+/** One union, or member by member when the sweep fails: a member it cannot add is left out. */
+function unite(members: Polygon[]): MultiPolygon {
+  try {
+    return polygonClipping.union(members[0] as Polygon, ...members.slice(1));
+  } catch {
+    let union: MultiPolygon = [];
+    for (const member of members) {
+      try {
+        union = union.length ? polygonClipping.union(union, member) : [member];
+      } catch {
+        // Left out: the rest of the lot is still paved.
+      }
+    }
+    return union;
+  }
+}
+
 interface Aisle {
   a: TerrainSemanticPoint;
   b: TerrainSemanticPoint;
@@ -33,7 +125,15 @@ interface Strip {
   b: number;
   polygon: Polygon;
   supported: boolean;
+  /** Offset of run `b` across run `a`, and the overlap along `a`, in metres. */
+  separation: number;
+  start: number;
+  end: number;
 }
+
+/** Pairings per tile, and strips per site: bounds for pathological source, far above real lots. */
+const MAX_PAIRINGS = 50_000;
+const MAX_STRIPS = 1_024;
 
 /** Collapse almost-straight source vertices into aisle runs; curves remain separate runs. */
 function aisleRuns(network: SurfaceNetwork): Aisle[] {
@@ -69,6 +169,38 @@ function aisleRuns(network: SurfaceNetwork): Aisle[] {
     emit(points.length - 1);
   }
   return runs;
+}
+
+/** Runs whose bounds come within `reach` metres of run `i`'s bounds, later runs only, ascending. */
+function nearbyRuns(runs: Aisle[], reach: number): (i: number) => number[] {
+  const size = 64;
+  const cells = new Map<string, number[]>();
+  const visit = (run: Aisle, pad: number, each: (key: string) => void): void => {
+    for (
+      let x = Math.floor((Math.min(run.a[0], run.b[0]) - pad) / size);
+      x <= Math.floor((Math.max(run.a[0], run.b[0]) + pad) / size);
+      x++
+    )
+      for (
+        let z = Math.floor((Math.min(run.a[1], run.b[1]) - pad) / size);
+        z <= Math.floor((Math.max(run.a[1], run.b[1]) + pad) / size);
+        z++
+      )
+        each(`${x}/${z}`);
+  };
+  for (const [i, run] of runs.entries())
+    visit(run, 0, (key) => {
+      const cell = cells.get(key);
+      if (cell) cell.push(i);
+      else cells.set(key, [i]);
+    });
+  return (i) => {
+    const found = new Set<number>();
+    visit(runs[i] as Aisle, reach, (key) => {
+      for (const j of cells.get(key) ?? []) if (j > i) found.add(j);
+    });
+    return [...found].sort((a, b) => a - b);
+  };
 }
 
 /** Recover aisle strips and bounded service-road courts with local parking/building evidence. */
@@ -135,32 +267,42 @@ export function inferTerrainParkingAreas(
     boundary: TerrainSemanticPolygon,
     extraCuts: TerrainSemanticPolygon[] = [],
   ): void => {
-    if (!polygons.length) return;
-    try {
-      const union = polygonClipping.union(polygons[0] as Polygon, ...polygons.slice(1));
-      const inside = polygonClipping.intersection(union, coordinates(boundary));
-      const bounds = polygonBounds(boundary);
-      const cuts = [...exclusions, ...extraCuts, ...result.flatMap((f) => f.polygons)].filter(
-        (p) => {
-          const b = polygonBounds(p);
-          return b[0] < bounds[2] && b[2] > bounds[0] && b[1] < bounds[3] && b[3] > bounds[1];
-        },
-      );
-      const clipped = cuts.length
-        ? polygonClipping.difference(inside, ...cuts.map(coordinates))
-        : inside;
-      if (clipped.length)
-        result.push({
-          class: 'parking',
-          subclass: 'inferred',
-          polygons: clipped.map((p) => ({
-            outer: p[0] as TerrainSemanticPoint[],
-            holes: p.slice(1) as TerrainSemanticPoint[][],
-          })),
-        });
-    } catch {
-      // Malformed source topology must never invent a fallback rectangle outside the site.
+    const site = coordinates(boundary);
+    const others = [...exclusions, ...extraCuts, ...result.flatMap((f) => f.polygons)].map(
+      (polygon) => ({ polygon, bounds: polygonBounds(polygon) }),
+    );
+    const lots: TerrainSemanticPolygon[] = [];
+    // Lots whose bounds never touch are clipped apart: one lot the sweep cannot resolve costs
+    // only itself, not every other lot in the tile.
+    for (const { members, bounds } of clusters(polygons)) {
+      const cuts = others
+        .filter(
+          ({ bounds: b }) =>
+            b[0] < bounds[2] && b[2] > bounds[0] && b[1] < bounds[3] && b[3] > bounds[1],
+        )
+        .map((c) => coordinates(c.polygon));
+      for (const { lattice, oneByOne } of ATTEMPTS) {
+        try {
+          let clipped = polygonClipping.intersection(
+            unite(members.map((m) => onLattice(m, lattice))),
+            site,
+          );
+          if (oneByOne)
+            for (const cut of cuts)
+              if (clipped.length) clipped = polygonClipping.difference(clipped, cut);
+          if (!oneByOne && cuts.length) clipped = polygonClipping.difference(clipped, ...cuts);
+          for (const p of clipped)
+            lots.push({
+              outer: p[0] as TerrainSemanticPoint[],
+              holes: p.slice(1) as TerrainSemanticPoint[][],
+            });
+          break;
+        } catch {
+          // Malformed source topology must never invent a fallback rectangle outside the site.
+        }
+      }
     }
+    if (lots.length) result.push({ class: 'parking', subclass: 'inferred', polygons: lots });
   };
   const allSegments = aisleRuns(network);
   let comparisons = 0;
@@ -178,13 +320,14 @@ export function inferTerrainParkingAreas(
     );
     const strips: Strip[] = [];
     const neighbors = new Map<number, Set<number>>();
-    for (let i = 0; i < segments.length && strips.length < 256; i++) {
+    const near = nearbyRuns(segments, 65);
+    for (let i = 0; i < segments.length && strips.length < MAX_STRIPS; i++) {
       const a = segments[i];
       if (!a) continue;
       const dx = (a.b[0] - a.a[0]) / a.length,
         dz = (a.b[1] - a.a[1]) / a.length;
-      for (let j = i + 1; j < segments.length && strips.length < 256; j++) {
-        if (++comparisons > 50_000) break;
+      for (const j of near(i)) {
+        if (++comparisons > MAX_PAIRINGS || strips.length >= MAX_STRIPS) break;
         const b = segments[j];
         const alignment = b
           ? Math.abs(dx * (b.b[0] - b.a[0]) + dz * (b.b[1] - b.a[1])) / b.length
@@ -231,6 +374,9 @@ export function inferTerrainParkingAreas(
           a: i,
           b: j,
           supported,
+          separation,
+          start,
+          end,
           polygon: [
             [
               point(start - 1, Math.min(0, v0) - margin),
@@ -255,8 +401,36 @@ export function inferTerrainParkingAreas(
       (s) =>
         s.supported || (neighbors.get(s.a)?.size ?? 0) >= 2 || (neighbors.get(s.b)?.size ?? 0) >= 2,
     );
+    // A strip across a nearer aisle paired with both its runs repeats the two strips either side
+    // of that aisle: a dense array (stadium lots, ferry holding lanes) unions one strip per gap,
+    // not every pair within reach, whose overlaps made the union slow.
+    const spanned = (s: Strip): boolean => {
+      const a = segments[s.a] as Aisle;
+      const dx = (a.b[0] - a.a[0]) / a.length,
+        dz = (a.b[1] - a.a[1]) / a.length;
+      for (const j of neighbors.get(s.a) ?? []) {
+        if (j === s.b || !neighbors.get(s.b)?.has(j)) continue;
+        const m = segments[j] as Aisle;
+        const u0 = (m.a[0] - a.a[0]) * dx + (m.a[1] - a.a[1]) * dz,
+          u1 = (m.b[0] - a.a[0]) * dx + (m.b[1] - a.a[1]) * dz;
+        const v =
+          (-(m.a[0] - a.a[0]) * dz +
+            (m.a[1] - a.a[1]) * dx -
+            (m.b[0] - a.a[0]) * dz +
+            (m.b[1] - a.a[1]) * dx) /
+          2;
+        if (
+          v * Math.sign(s.separation) > 0 &&
+          Math.abs(v) < Math.abs(s.separation) &&
+          Math.min(u0, u1) <= s.start + 2 &&
+          Math.max(u0, u1) >= s.end - 2
+        )
+          return true;
+      }
+      return false;
+    };
     append(
-      accepted.map((s) => s.polygon),
+      accepted.filter((s) => !spanned(s)).map((s) => s.polygon),
       polygon,
     );
   }

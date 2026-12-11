@@ -1,0 +1,390 @@
+{
+  "id": "falun_creutz_headframe",
+  "planId": "falun_creutz_headframe",
+  "title": "Falun Creutz Headframe",
+  "assetId": "molen.worldgen.structure.falun_creutz_headframe",
+  "category": "timber-mine-headframe",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/45806453",
+  "referenceCoordinate": {
+    "longitude": 15.616708025336266,
+    "latitude": 60.59895494649045
+  },
+  "visualBrief": "The Creutz shafthead at Falun: three diminishing red timber tiers, dark arched shutters, shallow weathered plank roofs, an open upper lantern and small loading platform. The surrounding mine landscape and separate machinery remain stock.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6g/falun_creutz_headframe/models/headframe.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1027/",
+    "https://www.openstreetmap.org/way/45806453",
+    "https://www.falugruva.se/en/see-and-do/historical-buildings/",
+    "https://www.falugruva.se/wp-content/uploads/2024/09/Omradet-karta-A3-240827_web-6.pdf",
+    "https://www.bebyggelseregistret.raa.se/bbr2/anlaggning/visaHelaHistoriken.raa?anlaggningId=21300000014370&historikId=21000001974868"
+  ],
+  "geographicProposal": {
+    "id": "falun-creutz-headframe",
+    "title": "Falun Creutz Headframe",
+    "asset": "molen.worldgen.structure.falun_creutz_headframe",
+    "anchor": [
+      15.616708025336266,
+      60.59895494649045
+    ],
+    "heading": 3.1075149419843466,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 132.32464611322212,
+    "bounds": [
+      15.616558025336266,
+      60.598874946490454,
+      15.616858025336265,
+      60.59903494649045
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          6.491132016167238,
+          -6.417878588664612
+        ],
+        [
+          6.491132016167235,
+          6.488640604212993
+        ],
+        [
+          -6.561881914998339,
+          6.493634742555034
+        ],
+        [
+          -6.420381317953171,
+          -6.564373326620729
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Exact Creutz shafthead roof envelope way/45806453, including its two nested upper roof parts way/592199107 and way/592199108. Other buildings are independent and remain stock."
+    },
+    "mapIdentity": {
+      "names": [
+        "Creutz lave",
+        "Shafthead building"
+      ],
+      "maxDistance": 15
+    },
+    "source": "https://www.openstreetmap.org/way/45806453",
+    "note": "The stock way/45806453 roof envelope and its two nested building parts identify the three-tier shafthead; current OSM names the same owner Creutz lave. Native +Z follows the near-north axis of the western outline edge and +X faces west. Ordinary 2024 views from the mine visitor area north of the building identify the facade with the short loading platform. The official 11 by 11 metre timber plan is smaller than the approximately 13 metre mapped roof envelope, consistent with projecting eaves. Only the three records belonging to this connected shafthead are retired; mine paths and terrain remain stock.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:40d428f86626ef43b1ba569b01b41c08bfd6dc270749e9613868fdbbc2ac7ec5"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "wood_board_batten",
+        "roughness": 0.96
+      },
+      "shutter": {
+        "slot": "door",
+        "graph": "wood_vertical",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "wood_plain",
+        "roughness": 0.98
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.98
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.82,
+        "metallic": 0.45
+      }
+    },
+    "errorMeters": 0.5,
+    "module": "content/worldgen/source/places/u6/u6g/falun_creutz_headframe/models/headframe.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.96
+          },
+          "shutter": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.98
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.98
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.96
+          },
+          "shutter": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.98
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.98
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 0.07
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "wood_board_batten",
+            "roughness": 0.96
+          },
+          "shutter": {
+            "slot": "door",
+            "graph": "wood_vertical",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.98
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.98
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0.45
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-loading-platform",
+      "position": [
+        24,
+        12,
+        40
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "east-side-and-open-lantern",
+      "position": [
+        -28,
+        15,
+        36
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "south-side",
+      "position": [
+        27,
+        15,
+        -35
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "timber-shutters-and-platform",
+      "position": [
+        4,
+        3.7,
+        16
+      ],
+      "lookAt": [
+        0,
+        3,
+        5.5
+      ],
+      "fov": 48
+    },
+    {
+      "name": "plank-roofs-and-lantern",
+      "position": [
+        13,
+        13,
+        20
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "The stock way/45806453 roof envelope and its two nested building parts identify the three-tier shafthead; current OSM names the same owner Creutz lave. Native +Z follows the near-north axis of the western outline edge and +X faces west. Ordinary 2024 views from the mine visitor area north of the building identify the facade with the short loading platform. The official 11 by 11 metre timber plan is smaller than the approximately 13 metre mapped roof envelope, consistent with projecting eaves.",
+    "The Swedish heritage register gives an 11 by 11 metre timber plan and construction in 1852. The stock nested roof outlines support the three stepped tiers; map height tags of 4, 8 and 12 metres are approximate part heights. Authored wall and roof levels follow the ordinary photographs, with roof apex at 13.15 metres and finial at 16.8 metres. No measured overall height is claimed.",
+    "The model represents the surviving three-tier timber shafthead, dark arched shutters, open upper lantern, plank hip roofs, finial and short northern loading platform. The separate hoist house, wheelhouse, long reconstructed pump-rod system, statue, public paths and mine pit are excluded.",
+    "Current map way/45806453 names the same stock owner Creutz lave. Its nested upper parts way/592199107 and way/592199108 belong to this one connected structure and are retired with it; no independent neighboring building is replaced.",
+    "The September 2024 front/context and July 2021 close daylight photographs establish muted red vertical timber, dark weathered shutters, brown-gray plank roofs and open round-headed lantern arches. Fine board damage, lettering on the tiny weathervane and individual historic fasteners are not copied.",
+    "Shared metric board-and-batten timber, vertical wood, plain wood, raw basalt and painted metal provide surface response. All model surfaces use canonical shared graphs and portable PBR fallbacks. No reference photograph is embedded or distributed.",
+    "The native foundation continues to Y=-0.65 beneath the ordinary Terrarium surface; six control points span approximately 0.33 metre of ground variation. No grade, cutout or road mask is added. The nearby Great Pit is not resolved faithfully by this stock elevation crop and is outside this structure’s placement claim.",
+    "The native proof uses current production semantic renderers and StructureModelLibrary over a bounded standard map and Terrarium crop, with plain muted review ground. It verifies this shafthead, its immediate contact and nearby path retention; it is not a full streamed landscape or a reviewed reconstruction of the mine excavation.",
+    "The skyline and district meshes simplify plank edges, shutter subdivisions and interior bracing while keeping the three stepped roofs and open top arches. Close levels retain explicit roof battens, shutter seams, timber braces, a small alarm bell and platform hardware."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.554999828338623,
+      -0.6499999761581421,
+      -6.554999828338623
+    ],
+    "max": [
+      6.554999828338623,
+      16.799999237060547,
+      6.619999885559082
+    ]
+  },
+  "size": [
+    13.109999656677246,
+    17.44999921321869,
+    13.174999713897705
+  ],
+  "mesh": {
+    "triangles": 10424,
+    "vertices": 20624,
+    "materials": 6,
+    "bytes": 871404,
+    "sha256": "sha256:ae0b74f4d32a0517b96ca6e80d11b08efe26e9901166384643d27409f5b6e167"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_board_batten",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

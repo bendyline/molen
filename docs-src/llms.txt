@@ -24,6 +24,7 @@ downloads them into a project and pins them in project.json.
 - [Browser experience playback](guide/experience-playback.md): host any built sample, drive real keyboard/pointer navigation, and capture screenshots plus diagnostics.
 - [Projects & types](guide/project.md): project.json, the namespaced entity type registry, reservations, and typed TS authoring (`defineExperience` + `molen types gen`).
 - [Projects & content packs](guide/project.md): content (entity types and models, style packs, catalogs, stars) ships as `molen/pack@1` zip packs, never in npm packages; list them in project.json `packs` or open them with `@bendyline/molen-pack`.
+- [Content overview](guide/content-overview.md): which content is a baked GLB (landmarks, vehicles, showpieces) and which the engine generates at runtime (ordinary buildings, interiors, plants, figures, roads), the pack or package that carries each, and how a landmark takes over a generated building's footprint.
 - [Reusable entities](guide/entities.md): the `molen.entities` content pack (trees, rocks, aircraft, vehicles) and how to bind it through a pack's asset provider.
 - [Vehicle liveries](guide/liveries.md): selectable paint slots, camouflage and projected markings shared by aircraft, cars, RVs and boats; model-independent recipes and reference provenance.
 - [Livery gallery](guide/livery-gallery.md): rendered aircraft, RV and car comparisons, with an explicit audit of reference-inspired and original designs.
@@ -49,6 +50,7 @@ downloads them into a project and pins them in project.json.
 - [Snow cover](guide/snow.md): `weather.snowCover` lays snow above a snow line (level, transition, depth); ground, roofs and foliage whiten, walkers slow, cars lose grip and get stuck, and `vehicle.spec.runners` slides skis, a snowboard and a snowmobile under gravity; `enableSnowCover`, `setTerrainGroundSnow`, `EarthView.setWeather`, the alpine tree line.
 - [Sound and music](guide/audio.md): sound banks, `audioEnvironment`/`audioSource`/`audioZone` rules driven by weather, sky, listener and entity signals, `molen.audio.*` in scripts, `molen audio plan` to hear a scene headlessly, and the CC0 `molen.sounds` pack.
 - [Graphics performance](guide/graphics-performance.md): sparse transforms, static instancing, worker preparation, staged uploads, animation/light policy and terrain transitions.
+- [The Earth view in WebKit](guide/webkit-memory.md): iPhones, Safari and app web views; the page's hard memory limit, how WebKit's heap differs from Chromium's, the low-memory profile and what each part costs, what a host must do, how to measure, and what did not work.
 - [Terrain and world explorer](guide/terrain.md): fixed-grid and screen-space pyramid streaming,
   projected Earth coordinates, optional semantic tile layers, the installable tiled-world package
   contract, and sample app.
@@ -57,7 +59,7 @@ downloads them into a project and pins them in project.json.
   (footprint analysis, roofs, walls), labeled polygons → deterministic props, style packs, and the
   Earth binding (region atlas, terrain-semantics adapter, tile renderers).
 - [Regional world content](guide/regional-world.md): compact ecology and native-range geography, composable packs, procedural plants and wildlife, ordinary buildings, mapped crops, seasons, and habitat sound.
-- [Default structure library](guide/structure-library.md): 120 resizable buildings in 13 taxonomies, 51 shared construction materials, regional placement and the interactive model sheet.
+- [Default structure library](guide/structure-library.md): 120 resizable buildings in 13 taxonomies, 80 shared material graphs, regional placement and the interactive model sheet.
 - [Recognizable places](guide/recognizable-places.md): store identity matching, reusable signs, tenant facades and mapped outdoor props.
 - [Building interiors](guide/building-interiors.md): deterministic layouts by use, real entrances and frontage windows, lazy rendering and walk collision.
 - [3D art guidelines](guide/3d-art-guidelines.md): shared polygonal fidelity, scale, material library, LOD and visual review for static and procedural models.
@@ -70,6 +72,7 @@ downloads them into a project and pins them in project.json.
 - [Mountable vehicles](guide/vehicles.md): stable parking entities, driver seats, deterministic vehicle physics, safe exits, and cockpit/chase views.
 - [Glass surfaces](guide/glass.md): physics-driven fracture, laminated windshield retention, tempered granules, independent frame failure, persistent state and render bindings.
 - [Boost mode](guide/boost-mode.md): optional 4× travel for the player and what they drive (everything else keeps normal speed); Earth T toggle, host API and snapshot-safe per-entity kernel setting.
+- [Autopilot](guide/autopilot.md): hands-off travel in Earth view (X, `setAutopilot`): walking the footways, or an airplane holding a heading and a height above the ground; the `LaneFollower` and `aircraftAutopilot` parts for other hosts.
 - [Boats and water](guide/boats.md): powered hulls, helm controls, passengers, boarding points, swells, currents and Earth-view water coverage.
 - [Aircraft](guide/aircraft.md): P-51D and OH-6 assets, flight physics, cockpit instruments, practice airfield and controls.
 - [Vehicle interiors and model signals](guide/vehicle-interiors.md): model-owned cabins, declarative simulation-to-GLB bindings, keyframed exterior animation (landing gear, doors, control surfaces), script-owned telemetry, and nearby detail loading.

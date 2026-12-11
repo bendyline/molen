@@ -115,6 +115,40 @@ function drawnFigures(view: EarthView): number {
 }
 
 describe('Earth view actors', () => {
+  it("records the viewer's body for a replay: hidden out of sight, and only once it is placed", () => {
+    const world = new World({ tickRate: 60, seed: 'replay-body' });
+    const director = new EarthActorDirector({
+      toWorld: (latitude, longitude) => [longitude, latitude],
+      toGeo: (x, z) => ({ latitude: z, longitude: x }),
+      groundHeight: () => 100,
+      emit: () => {},
+    });
+    director.setAvatar(PERSON);
+    director.attach({ world, root: new THREE.Group(), isAreaReady: () => true });
+    const viewer = {
+      position: [0, 100, 0] as [number, number, number],
+      heading: 0,
+      vehicle: undefined,
+      eye: [0, 101.7, 0] as [number, number, number],
+    };
+    const frame = (avatar: Parameters<typeof director.update>[4]) =>
+      director.update(1 / 60, 0, [0, 102, 0], viewer, avatar);
+    // Before the walker has landed there is nowhere to stand it: nothing is listed (its
+    // transform is still the spawn point at the frame's origin).
+    frame({ visible: false });
+    expect(director.drawn()).toEqual([]);
+    // First person: placed at its feet but not drawn, so listed hidden where it stands.
+    frame({ visible: false, feet: [12, 100, -30], velocity: [0, 0], heading: 0 });
+    const unseen = director.drawn();
+    expect(unseen).toHaveLength(1);
+    expect(unseen[0]).toMatchObject({ id: 'world-player', hidden: true });
+    expect(unseen[0]?.pos).toEqual([12, 100, -30]);
+    // Third person: drawn, and listed as drawn.
+    frame({ visible: true, feet: [13, 100, -30], velocity: [1, 0], heading: 0 });
+    expect(director.drawn()[0]).toMatchObject({ id: 'world-player', hidden: false });
+    director.dispose();
+  });
+
   it('waits for streamed collision support and appears grounded beside parked cars', () => {
     const world = new World({ tickRate: 60, seed: 'startup-grounding' });
     const root = new THREE.Group();
@@ -674,6 +708,68 @@ describe('EarthActorDirector with ambient life', () => {
     // A pedestrian that is gone (or never was) cannot be adopted.
     expect(director.api.adopt('ambient:pedestrian:nobody')).toBeUndefined();
     expect(director.api.adopt('stroller')).toBeUndefined();
+    director.dispose();
+    ambient.dispose();
+  });
+
+  it('offers only pedestrians of the listed presets', () => {
+    const FigureComponent = componentHandle('figure');
+    const world = new World({ tickRate: 60, seed: 'presets' });
+    const root = new THREE.Group();
+    const ambient = new EarthAmbient({
+      world,
+      parent: root,
+      settings: { cars: false, rail: false, aircraft: false, density: 1 },
+    });
+    ambient.setBudget({
+      cars: 0,
+      pedestrians: 12,
+      trains: 0,
+      aircraft: 0,
+      detailedCars: 0,
+      skinnedFigures: 8,
+      figureRadius: 150,
+      activityRadius: 600,
+      posesPerFrame: 8,
+    });
+    ambient.handle.addDocument({
+      format: 'molen/transport-network@1',
+      ways: [
+        {
+          id: 'walk',
+          class: 'path',
+          subclass: 'footway',
+          points: [
+            [-160, 0],
+            [160, 0],
+          ],
+        },
+      ],
+    });
+    ambient.handle.setObserver({ pos: [0, 0, 0] });
+    world.stepN(300);
+    const director = new EarthActorDirector(
+      {
+        toWorld: (latitude, longitude) => [longitude * 1e5, -latitude * 1e5],
+        toGeo: (x, z) => ({ latitude: -z / 1e5, longitude: x / 1e5 }),
+        groundHeight: () => 0,
+        emit: () => {},
+      },
+      { maxActive: 0 },
+    );
+    director.attach({ world, root, ambient: ambient.handle });
+    const someone = ambient.handle.agentsNear(0, 0, 200, 'pedestrian')[0] as string;
+    expect(someone).toBeDefined();
+    const pos = world.get(someone, Transform)?.pos as [number, number, number];
+    const preset = (world.get(someone, FigureComponent) as { preset: string }).preset;
+    const eye: [number, number, number] = [pos[0], pos[1] + 1.6, pos[2]];
+    const clear = (): boolean => true;
+    expect(director.nearestPedestrian(eye, 2.5, clear)?.id).toBe(someone);
+    expect(director.nearestPedestrian(eye, 2.5, clear, [preset])?.id).toBe(someone);
+    // Not their preset: someone else in reach, or nobody, but never them.
+    expect(director.nearestPedestrian(eye, 2.5, clear, ['human.unlisted'])).toBeUndefined();
+    const others = ['human.adult', 'human.elder', 'human.child'].filter((p) => p !== preset);
+    expect(director.nearestPedestrian(eye, 2.5, clear, others)?.id).not.toBe(someone);
     director.dispose();
     ambient.dispose();
   });

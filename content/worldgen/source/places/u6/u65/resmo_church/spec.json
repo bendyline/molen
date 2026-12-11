@@ -1,0 +1,480 @@
+{
+  "id": "resmo_church",
+  "planId": "resmo_church",
+  "title": "Resmo Church, Southern Öland",
+  "assetId": "molen.worldgen.structure.resmo_church",
+  "category": "church",
+  "wikidataId": "Q1742937",
+  "unescoId": "968",
+  "mapFeatureIds": [
+    "way/303189882"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.44388049840927,
+    "latitude": 56.54135974833912
+  },
+  "visualBrief": "Whitewashed medieval limestone church: western square tower with green timber lantern, red tile nave/choir, two tall pointed south windows with high small round-headed openings, low south door, dark metal faceted eastern apse and attached north sacristy.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u65/resmo_church/models/church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Resmo%20kyrka%20001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Resmo%20kyrka%20Exteri%C3%B6r%2001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Resmo%20Apse.jpg",
+    "https://whc.unesco.org/en/list/968/",
+    "https://whc.unesco.org/uploads/nominations/968.pdf#page=22",
+    "https://www.svenskakyrkan.se/sodraoland/resmokyrka"
+  ],
+  "geographicProposal": {
+    "id": "resmo-church",
+    "title": "Resmo Church, Southern Öland",
+    "asset": "molen.worldgen.structure.resmo_church",
+    "anchor": [
+      16.44388049840927,
+      56.54135974833912
+    ],
+    "heading": 0.03865476917943923,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 50.3,
+    "bounds": [
+      16.443626417388916,
+      56.54130242685638,
+      16.44413726163864,
+      56.54146586991883
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          14.97456901656025,
+          4.697672346608587
+        ],
+        [
+          -14.843699445176288,
+          4.697672346608588
+        ],
+        [
+          -14.810073234804525,
+          -4.691310633142548
+        ],
+        [
+          6.941540217149763,
+          -4.838538899738342
+        ],
+        [
+          6.980619326180406,
+          -10.108765626140073
+        ],
+        [
+          14.889140269340771,
+          -10.132394849691943
+        ]
+      ],
+      "minimumCoverage": 0.5,
+      "basis": "Exact independent church owner envelope; replace its main and buffered records while preserving cemetery and neighboring buildings."
+    },
+    "source": "https://www.openstreetmap.org/way/303189882",
+    "note": "Initial stock fit datum50.30; native rays determine threshold and foundation contact. No terrain, route, water, hedge, grave or cemetery edits.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1725a5a32e14bfa4a7327ab1bebcb4e94b8ec23ba728e6fd4387bf8d8af328a1"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u6/u65/resmo_church/models/church.mjs",
+    "export": "buildSkyline",
+    "level": "skyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.25
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.78
+      },
+      "green": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.81
+      },
+      "door": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.82
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "local:resmo-dark-glass",
+        "roughness": 0.32
+      }
+    },
+    "errorMeters": 0.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.25
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.78
+          },
+          "green": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.81
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "local:resmo-dark-glass",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.25
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.78
+          },
+          "green": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.81
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "local:resmo-dark-glass",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.25
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.78
+          },
+          "green": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.81
+          },
+          "door": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.82
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "local:resmo-dark-glass",
+            "roughness": 0.32
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        10,
+        0
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-entry",
+      "position": [
+        -36,
+        12,
+        30
+      ],
+      "lookAt": [
+        -5,
+        10,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "apse-sacristy",
+      "position": [
+        34,
+        17,
+        30
+      ],
+      "lookAt": [
+        5,
+        8,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-sacristy",
+      "position": [
+        24,
+        15,
+        -32
+      ],
+      "lookAt": [
+        5,
+        9,
+        -2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "west-tower",
+      "position": [
+        -38,
+        14,
+        -17
+      ],
+      "lookAt": [
+        -10,
+        12,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "lantern-detail",
+      "position": [
+        -25,
+        23,
+        17
+      ],
+      "lookAt": [
+        -12,
+        21,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-windows",
+      "position": [
+        0,
+        7,
+        23
+      ],
+      "lookAt": [
+        -2,
+        5,
+        4.5
+      ],
+      "fov": 46
+    },
+    {
+      "name": "apse-detail",
+      "position": [
+        24,
+        8,
+        11
+      ],
+      "lookAt": [
+        13,
+        5,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "district",
+      "position": [
+        -68,
+        36,
+        78
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Fixed origin50.30m is fitted to the unchanged current native ground, not a surveyed datum.",
+    "Stock map contains no short cemetery entrance path; threshold rise is measured to grass at the doors, not a verified paved route. No new path is invented.",
+    "Cemetery graves, fences, hedges and separate village buildings remain stock and are not represented by this church-only review.",
+    "The stock six-corner owner is a coarse enclosing footprint. Photographic tower/nave/apse subdivisions and heights are reconstructed within its practical envelope.",
+    "The photograph-based vertical proportions, approximately25.75m finial height and small roof/lantern details are estimates, not measured elevations.",
+    "References date from2005 and2016; the2025 operator description supports the same main exterior form, without providing a new photographic survey.",
+    "The west doorway faces an unmapped lawn approach in stock data; its19.8cm threshold rise is retained, while the south doorway has6.0cm rise. The actual cemetery paths, hedges, grave markers and gates are not reconstructed.",
+    "The white plaster is smoother and more uniform than the reference weathering. Small lantern decoration and north/west facade details are simplified; unseen interiors are excluded."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "groundContactReviewed": true,
+  "groundContactBasis": "Fixed origin50.30m; threshold50.44m rises0.198m above current native west-door ground and0.060m at south door. Foundationbottom49.65m lies below all sampled owner ground50.189–50.453m. All146 retained ground/route probes unchanged per view; no terrain grade or invented cemetery path.",
+  "actualBounds": {
+    "min": [
+      -15.361802101135254,
+      -0.6499999761581421,
+      -10.359999656677246
+    ],
+    "max": [
+      14.9399995803833,
+      25.75,
+      5.028570652008057
+    ]
+  },
+  "size": [
+    30.301801681518555,
+    26.399999976158142,
+    15.388570308685303
+  ],
+  "mesh": {
+    "triangles": 4774,
+    "vertices": 9756,
+    "materials": 8,
+    "bytes": 413116,
+    "sha256": "sha256:49eab237af99dcdd443238e529685246c9061666e6078d01764d4f60f91c82d5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

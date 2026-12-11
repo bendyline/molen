@@ -60,6 +60,8 @@ export interface WheelsGeometry {
   /** Height of the center of mass above the road, m. */
   height: number;
   travel: number;
+  /** How far a tire squashes past its strut's solid stop before its rim takes the blow, m. */
+  tireGive: number;
   pitchInertia: number;
   rollInertia: number;
   /** Rotating inertia of one wheel, kg m². */
@@ -110,6 +112,7 @@ export function wheelsGeometry(spec: VehicleSpec, mass: number): WheelsGeometry 
     pitchBar: m.max(0, pitchStiffness - ownPitch) / (spec.wheelbase * spec.wheelbase),
     height,
     travel: wheels.travel ?? 0.09,
+    tireGive: TIRE_GIVE * spec.wheelRadius,
     pitchInertia: inertia[0],
     rollInertia: inertia[2],
     // A wheel and tire are a little under a hundredth of the car, most of it near the rim.
@@ -132,6 +135,13 @@ export function strutReach(spec: VehicleSpec): number {
  * rubber being squashed (`strutLoad`), and here it is solid.
  */
 const SOLID_STOP = 1.5;
+/**
+ * And past that the tire: its sidewall squashes this share of the wheel's radius more before the
+ * rim takes the blow. A curb met at 30 km/h closes a strut solid; without the tire's give the
+ * corner rose at the curb's full rate and the car left the road for most of a second. A bigger
+ * wheel gives more, so a heavy truck takes the same curb more easily than a small car.
+ */
+const TIRE_GIVE = 0.09;
 /**
  * A strut that was closed solid opens against this many times its usual damping, until it is
  * within this share of its travel of the ride height again. The energy of a blow that used up
@@ -164,7 +174,7 @@ export function restOnStops(
   roadRate?: Readonly<Four>,
   slope?: Readonly<Four>,
 ): number | undefined {
-  const limit = SOLID_STOP * geometry.travel;
+  const limit = SOLID_STOP * geometry.travel + geometry.tireGive;
   let solid = false;
   let back = 0;
   // Two struts usually close together (an axle at the foot of a ramp). Answered one after
@@ -547,6 +557,12 @@ export function stepWheels(state: WheelsState, input: WheelsInput): WheelsOutput
         (input.bump?.[i] ?? 0);
       rate[i] = -state.heaveRate + state.pitchRate * (z[i] ?? 0) - state.rollRate * (x[i] ?? 0);
       if (input.roadRate) rate[i] = (rate[i] ?? 0) + (input.roadRate[i] ?? 0);
+      // Closed solid, its tire squashing: spent, though the tire still keeps the road from
+      // carrying that corner (`restOnStops`).
+      if ((compression[i] ?? 0) > SOLID_STOP * geometry.travel) {
+        state.spent ??= [false, false, false, false];
+        state.spent[i] = true;
+      }
     }
     if (state.spent) {
       // A strut that was closed solid opens slowly, until it is nearly at its ride height.

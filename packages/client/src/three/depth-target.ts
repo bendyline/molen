@@ -29,10 +29,14 @@
 // (`getTargetPixelRatio`), so on a platform that draws wide lines at all, a line is one device
 // pixel wide here.
 //
+// The camera lens (lens.ts) runs inside the target between the world and `present`, which is why
+// a canvas that has float depth of its own still draws through one while a lens is on.
+//
 // Related: renderer.ts (`createWebGlRenderer` decides, `Renderer.render` begins and presents),
-// canvas-depth.ts (which canvases need this), docs-src/guide/terrain.md.
+// canvas-depth.ts (which canvases need this), lens.ts, docs-src/guide/terrain.md.
 
 import * as THREE from 'three';
+import type { LensFrame, LensPass, LensSettings } from './lens';
 
 const COPY_VERTEX = `#version 300 es
 void main() {
@@ -214,6 +218,20 @@ export class FloatDepthTarget {
     // Three keeps the default vertex array bound between its renders.
     gl.bindVertexArray(null);
     return true;
+  }
+
+  /**
+   * Run the camera lens over the frame drawn so far (lens.ts), leaving its depth as the world
+   * wrote it for whatever is drawn after. False when no frame is being drawn or the pass cannot
+   * run; the frame is then as it was.
+   */
+  applyLens(pass: LensPass, lens: Required<LensSettings>, frame: LensFrame): boolean {
+    if (!this.drawing || this.framebuffer === null) return false;
+    return pass.run(
+      { framebuffer: this.framebuffer, width: this.width, height: this.height },
+      lens,
+      frame,
+    );
   }
 
   /** Leave a frame that will not be presented: three draws into the canvas again. */

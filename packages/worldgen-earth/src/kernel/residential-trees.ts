@@ -20,6 +20,7 @@ import {
 } from '@bendyline/molen-worldgen/kernel';
 import polygonClipping, { type Polygon } from 'polygon-clipping';
 import { identityFor } from './building-identity';
+import { urbanGroundPaved } from './ground-crowns';
 import { buildingLabels, contextLabelForPolygon, isPlaceOutline, landcoverLabel } from './labels';
 import { isMapOverrideFeature } from './map-override-tags';
 import { regionScatterId, regionStyleRules } from './region';
@@ -71,6 +72,11 @@ export function residentialTreePolygons(
     );
   const patches: Array<{ identity: string; polygons: ScatterPolygon[] }> = [];
   const seen = new Set<string>();
+  // On ground no map polygon covers, a guessed yard is as open as that ground is painted: where
+  // the land cover paves it over (a dense block, or a port's or freight yard's ground that
+  // built-up evidence sees built), the yard's canopy thins with it. A container terminal's
+  // gatehouses and offices otherwise stood in garden trees. Mapped land use keeps its yards.
+  const paved = urbanGroundPaved(tile, geom);
   const buffer = buildingClipBuffer(tile, geom.level, options.buffer ?? PROTOMAPS_TILE_BUFFER);
   for (const feature of tile.buildings) {
     if (
@@ -154,6 +160,8 @@ export function residentialTreePolygons(
       const [minX, minZ, maxX, maxZ] = polygonBounds({ outer: outline });
       const cx = center[0] * geom.size,
         cz = center[1] * geom.size;
+      const open = context === undefined ? 1 - paved(cx, cz) : 1;
+      if (open <= 0) continue;
       // A bounded, irregular patch reaches roughly 18–26 m beyond the home, not its whole block.
       const reach = 18 + unit01(seed, 0) * 8;
       const rx = Math.min(40, (maxX - minX) / 2 + reach);
@@ -180,7 +188,7 @@ export function residentialTreePolygons(
               ground: false,
               ring: shape[0] as Vec2[],
               holes: shape.slice(1),
-              density: fill * (0.7 + 0.3 * unit01(seed, 1)),
+              density: fill * (0.7 + 0.3 * unit01(seed, 1)) * open,
               seed,
             }),
           ),

@@ -11,6 +11,7 @@ import {
 import { Heightfield } from '@bendyline/molen-terrain/kernel';
 import {
   createBuildingDetailLod,
+  createNightWindowMaterialAsync,
   createVertexColorMaterialSet,
   NightWindowLighting,
 } from '@bendyline/molen-worldgen/client';
@@ -126,7 +127,9 @@ for (const [i, [x, z, w, d, levels]] of (
     builder,
   );
 }
-const night = new NightWindowLighting();
+const night = new NightWindowLighting({
+  material: await createNightWindowMaterialAsync(renderer.backend, renderer.night),
+});
 const materials = createVertexColorMaterialSet();
 materials.nightWindows = night;
 const buildings = createBuildingDetailLod(
@@ -203,6 +206,7 @@ const api = {
     sun.intensity = altitude > 2 ? 3 : 0;
     renderer.scene.background = new THREE.Color(altitude > 2 ? '#a6bfd9' : '#050a14');
     night.setNightFactor(enabled ? factor : 0);
+    renderer.setNight({ factor: enabled ? factor : 0, hour: 21 });
     surfaces.setNightFactor(enabled ? factor : 0);
     const camera: { position: THREE.Vector3Tuple; lookAt: THREE.Vector3Tuple } = close
       ? { position: [104, 4, 156], lookAt: [97, 1, 143] }

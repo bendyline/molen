@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kazan_city_astronomical_observatory",
+  "kind": "static-structure",
+  "title": "Kazan City Astronomical Observatory",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kazan_city_astronomical_observatory",
+        "output": "assets/places/v1/v1f/kazan_city_astronomical_observatory/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1517d0f04583abebc24133ee36ea7d7acca7d215c4b7c9be4856ef82405107ca"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kazan_city_astronomical_observatory",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "observatory",
+        "path": "models/observatory.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

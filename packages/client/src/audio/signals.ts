@@ -92,6 +92,8 @@ export function resolveSignal(path: string, ctx: SignalContext): SignalValue {
           return l.vehicle;
         case 'detached':
           return l.detached ?? false;
+        case 'inCloud':
+          return l.inCloud ?? 0;
         default:
           return undefined;
       }

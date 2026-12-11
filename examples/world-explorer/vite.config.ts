@@ -17,6 +17,7 @@ export default defineConfig({
         structures: 'structures.html',
         sky: 'sky.html',
         signs: 'road-signs.html',
+        model: 'model.html',
       },
     },
   },

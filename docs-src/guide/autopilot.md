@@ -1,0 +1,122 @@
+# Autopilot
+
+The autopilot travels for you. On foot it walks the footways; in an airplane it holds a heading
+and a height above the ground. It is for watching the world go by, and for tests and measuring
+runs that need a long, steady journey nobody has to steer.
+
+In Earth view, press **X** on foot or in an airplane to hand over, and again to take back. The
+host API does the same:
+
+```ts
+view.setAutopilot(true);
+view.on('autopilotchange', ({ enabled }) => updateAutopilotButton(enabled));
+console.log(view.autopilot);
+
+// In an airplane: turn to due east and hold 300 m above the ground.
+view.setAutopilot(true, { heading: Math.PI / 2, height: 300 });
+```
+
+`setAutopilot(true)` returns `false`, with a `message` event saying why, where there is nothing
+for it to do: in orbit, in a car or a boat, in a helicopter, in an airplane on the ground, or on
+foot in a view mounted without ambient life. A software control can fire the same toggle with the
+`nav-autopilot` navigation action (`NAVIGATION_ACTIONS.autopilot`), which arrives as the
+edge-triggered `autopilot` press count of a `NavigationInput`.
+
+## On foot
+
+The walker follows the ambient network's walk lanes, the ones the street's own pedestrians use.
+It keeps to the street it is on, over the crossings, for as long as the street goes straight on,
+and takes a turn where it does not. Where a lane ends with no way on, it turns back.
+
+- Feet, collision and pace stay the walker's. The autopilot only chooses the direction, so the
+  walker still stops at a wall, and sprint and [boost](boost-mode.md) still set its pace.
+- You can look around while it walks. Left alone for a few seconds, the view comes round to the
+  direction of travel.
+- Footways are mapped beside streets, and the line does not always miss what stands there. Held
+  for a second, the walker hops and tries a way round, to the right and then to the left, which
+  gets it past a tree, a post or the corner of a building. Still held after five seconds (in an
+  old town a mapped footway can run straight through a wall), it turns back, and it takes another
+  turn the next time that lane is the way on.
+- With no footway within 60 m (open country, or streets that have not streamed in), it stands and
+  waits for one.
+- It lets go when you take a step yourself.
+
+## In an airplane
+
+The autopilot flies with the stick and rudder, as a pilot does, so it works for any airplane and
+in both assisted and direct control. Power, gear and flaps stay yours.
+
+- It holds the compass heading and the height above the ground the airplane has when it takes
+  over, or the ones you pass. `heading` is in radians (0 north, π/2 east) and `height` in meters,
+  as `vehicleStatus()` reports `heading` and `altitudeAGL`. While it flies, `vehicleStatus()`
+  carries what it is holding as `autopilot`.
+- It follows the ground, reading it up to six seconds ahead along its path so that it starts
+  climbing before a hillside. It knows nothing of buildings: hold a height that clears the city.
+  It will not hold less than 30 m.
+- It banks up to 25° and climbs or descends at up to 12%. It does not touch the throttle, so a
+  climb costs speed as it would for you, and it gives up climbing before the wing stalls. Short of
+  power, it climbs as far as the power carries it.
+- It lets go when you move the stick more than a quarter of its travel, when the airplane lands
+  or is wrecked, and on any change of mode. The rudder pedals stay yours without ending it.
+- It carries on through the view's re-anchoring on a long flight.
+
+There is no autopilot for helicopters, cars or boats.
+
+## The parts, for your own hosts
+
+The Earth view's autopilot is two small, pure pieces that you can use without it.
+
+`LaneFollower`, from `@bendyline/molen-ambient/kernel`, follows a transport network's lanes from
+wherever a body stands. It keeps no position of its own. Each step you give it the body's
+position, and it answers with the direction to move in to stay on the route, so it suits a body
+that something else moves and that can be pushed off its line.
+
+```ts
+import { LaneFollower } from '@bendyline/molen-ambient/kernel';
+
+const follower = new LaneFollower(network, { class: 'walk', prefer: 'right', seed: 7 });
+const step = follower.step(body.x, body.z, dt, [facing.x, facing.z]);
+if (step !== undefined) {
+  body.x += step.dx * speed * dt;
+  body.z += step.dz * speed * dt;
+}
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `class` | `'walk'` | The lanes to follow |
+| `reach` | 60 | How far from the body, in meters, a lane is looked for |
+| `lookAhead` | 3 | How far ahead along the route the body is aimed, in meters |
+| `prefer` | none | The turn to take wherever one is on offer: `'straight'`, `'left'` or `'right'` |
+| `seed` | 1 | Seeds the choice where lanes part; the same seed walks the same route |
+
+`step` returns `undefined` while no lane is in reach. Otherwise it returns the unit direction
+(`dx`, `dz`), the point aimed at (`x`, `z`), the `lane` and distance `s` along it, and two flags
+for a body that is being held. `blocked` is true once it has made no headway for over a second,
+which is the moment to hop a kerb. `around` is true while the direction is a way round whatever
+holds it and not the route's own, so a host that turns the body to face its travel can keep it
+facing the route. Headway means getting closer to where the route leads, so a body sliding along
+a wall across its way counts as held. After five seconds the follower turns the body back and
+remembers the lane, and takes another way wherever that lane is the way on.
+
+`aircraftAutopilot`, from `@bendyline/molen-kernel/aircraft`, returns the stick and rudder that
+take an airplane to a heading and a height. Call it every tick and put the result in the
+airplane's input:
+
+```ts
+import { aircraftAutopilot } from '@bendyline/molen-kernel/aircraft';
+
+const { pitch, roll, yaw } = aircraftAutopilot(state, { heading: state.yaw, height: 300 });
+input = { ...input, pitch, roll, yaw };
+```
+
+Here `heading` is a yaw as `AircraftStateData.yaw` has it (it grows as the nose swings left), not
+a compass heading. Options are `maxBank` (radians, default 0.44), `maxGrade` (rise over run,
+default 0.12) and `clearance`: the height above the ground to steer by where you know better than
+the ground directly below, such as the least clearance along the next few seconds of the path. It
+is deterministic, and it flies a [boosted](boost-mode.md) airplane by the speed its wing feels.
+
+In a host built on `EarthAircraft`, `engageAutopilot({ heading?, height? })` and
+`disengageAutopilot()` do what the view does for the airplane the pilot is in, with the look
+ahead over the streamed ground included. `engageAutopilot` returns `false` and sets `message`
+when it cannot take over.

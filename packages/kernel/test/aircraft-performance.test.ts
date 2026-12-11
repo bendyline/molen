@@ -122,7 +122,7 @@ describe('aircraft performance and recovery envelope', () => {
       expect(result.state.stalled).toBe(false);
       expect(result.state.crashed).toBe(false);
     }
-  });
+  }, 30_000); // Three two-minute flights: 1.6 s alone, near 6 s on a loaded machine.
 
   it('delivers proportional steady throttle power while retaining engine spool-up', () => {
     const run = (power: number, rpm: number) => {
@@ -130,17 +130,23 @@ describe('aircraft performance and recovery envelope', () => {
       return stepAircraft(start.transform, start.state, { ...clean, power }, mustang, 1 / 120, flat)
         .state;
     };
-    const advance = (power: number, rpm: number) => run(power, rpm).velocity[2];
-    const idle = advance(0, mustangEngine.idleRpm);
+    const thrust = (power: number, rpm: number) => run(power, rpm).engines?.main?.thrust ?? 0;
     // The governed propeller can already be at full RPM when the throttle is reduced.
-    const half = advance(0.5, 1);
-    const full = advance(1, 1);
+    const half = thrust(0.5, 1);
+    const full = thrust(1, 1);
     const shaft = (power: number) => run(power, 1).engines?.main?.shaftPower ?? 0;
     expect(shaft(0.5) / shaft(1)).toBeCloseTo(0.5, 6);
     // Half the power makes a little more than half the thrust: a slower slipstream wastes less.
-    expect((half - idle) / (full - idle)).toBeGreaterThan(0.5);
-    expect((half - idle) / (full - idle)).toBeLessThan(0.6);
-    expect(advance(1, 0) - idle).toBeLessThan((full - idle) * 0.01);
+    expect(half / full).toBeGreaterThan(0.5);
+    expect(half / full).toBeLessThan(0.6);
+    // Thrust follows the engine, not the lever: opened from a standstill it has made almost none
+    // a step later.
+    expect(thrust(1, 0)).toBeGreaterThanOrEqual(0);
+    expect(thrust(1, 0)).toBeLessThan(full * 0.01);
+    // Closed, the idling propeller brakes: the airflow drives it.
+    const idle = thrust(0, mustangEngine.idleRpm);
+    expect(idle).toBeLessThan(0);
+    expect(idle).toBeGreaterThan(-0.3 * full);
   });
 
   it('crosses the stall angle without a drag discontinuity and does not stall solely on low airspeed', () => {

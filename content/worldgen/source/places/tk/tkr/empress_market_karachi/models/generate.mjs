@@ -84,7 +84,10 @@ await emit('spec.json', {
   category: meta.category,
   collectionName: 'Top 100 urban areas',
   quality: 'medium-fi',
-  referenceCoordinate: { longitude: frame.anchor[0], latitude: frame.anchor[1] },
+  referenceCoordinate: {
+    longitude: frame.anchor[0],
+    latitude: frame.anchor[1],
+  },
   visualBrief: meta.visualBrief,
   size: max.map((n, i) => n - min[i]),
   actualBounds: { min, max },
@@ -98,16 +101,16 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status,
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    orientationPolicy: 'fixed',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -140,7 +143,11 @@ await emit('scene.json', {
       id: 'structure',
       components: {
         transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
-        renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
+        renderable: {
+          kind: 'gltf',
+          ref: assetId,
+          shadows: { cast: true, receive: true },
+        },
       },
     },
     {
@@ -148,7 +155,12 @@ await emit('scene.json', {
       components: {
         environment: {
           ambient: { sky: '#c4dcec', ground: '#7a7258', intensity: 2 },
-          sun: { direction: [-8, 14, 9], color: '#fff1d8', intensity: 3.5, castShadow: true },
+          sun: {
+            direction: [-8, 14, 9],
+            color: '#fff1d8',
+            intensity: 3.5,
+            castShadow: true,
+          },
           background: '#c4dcec',
           toneMapping: 'neutral',
           exposure: 1,
@@ -195,6 +207,7 @@ await emit('source.json', {
         'design.json',
         'reference-rights/sources.json',
         'geometry-review.md',
+        'native-placement-review.json',
         'preview.png',
         ...(source?.files.documents ?? []),
       ]),

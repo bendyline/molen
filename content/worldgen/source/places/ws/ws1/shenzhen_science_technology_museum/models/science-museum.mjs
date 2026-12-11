@@ -1,189 +1,178 @@
-/** An east-facing rounded shell closes around the west terraces of this U-plan museum. */
+/** Guangming museum exterior. Mapped section rings control the west opening and east shell. */
 import {
-  beam,
   normalFor,
+  normalize,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {
-  abox,
-  rgb,
-  tri,
-} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import controls from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  panel: { slot: 'wall', graph: 'metal_stainless_beadblasted', roughness: 0.43, metallic: 0.41 },
-  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.54, metallic: 0.32 },
-  soffit: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.83, metallic: 0 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.58, metallic: 0.22 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.26, metallic: 0.2 },
+  panel: { slot: 'wall', graph: 'metal_stainless_beadblasted', roughness: 0.42, metallic: 0.49 },
+  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.56, metallic: 0.3 },
+  grade: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.82, metallic: 0 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.26, metallic: 0.18 },
+  planter: { slot: 'trim', localRef: 'palette:#5c693d', roughness: 0.91, metallic: 0 },
 };
 
-const steel = ['69777b', '72868d', '778a88', '899b9c', '8c929a', '929c9d'].map(rgb);
-const seam = rgb('606c70');
-const shadow = rgb('465c66');
-const atrium = ['547482', '5d7d8a', '668994', '729298'].map(rgb);
-const floor = rgb('aeb2a9');
-const bright = rgb('9faeb0');
-const structures = [
-  { y: 0, cross: 38, length: 76, bias: -12, opening: 0.4 },
-  { y: 4, cross: 47, length: 88, bias: -8, opening: 0.44 },
-  { y: 12, cross: 54, length: 97, bias: -3, opening: 0.5 },
-  { y: 20, cross: 56, length: 100, bias: 0, opening: 0.59 },
-  { y: 29, cross: 55, length: 98, bias: -1, opening: 0.73 },
-  { y: 38, cross: 49, length: 92, bias: -6, opening: 0.9 },
-  { y: 46, cross: 41, length: 77, bias: -15, opening: 1.16 },
-  { y: 53, cross: 30, length: 57, bias: -27, opening: 1.35 },
-  { y: 57, cross: 16, length: 33, bias: -43, opening: 1.51 },
-];
-const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-const mixStructure = (a, b, t) =>
-  Object.fromEntries(Object.keys(a).map((k) => [k, a[k] + (b[k] - a[k]) * t]));
+const steelLight = rgb('a0a8b1');
+const steelShade = rgb('7e8998');
+const steelBlue = rgb('436778');
+const glass = rgb('223842');
+const concrete = rgb('9b978b');
+const deck = rgb('a8aaa4');
+const planter = rgb('667a46');
+export const footingDepth = 5.5;
 
-function vertex(layer, u, inner = false) {
-  const angle = layer.opening + u * (2 * Math.PI - 2 * layer.opening);
-  const northSouth = 1 + 0.055 * Math.sin(angle * 2.0);
-  const x = layer.cross * Math.sin(angle) * northSouth;
-  const z = layer.bias + layer.length * Math.cos(angle);
-  return inner ? [x * 0.77, layer.y, (z - layer.bias) * 0.81 + layer.bias + 5] : [x, layer.y, z];
+const lower = [
+  [-footingDepth, 0.925],
+  [0, 0.925],
+  [7, 0.955],
+  [11, 0.972],
+  [14, 0.979],
+  [21, 0.991],
+  [27, 0.997],
+];
+const sections = [
+  ...lower.map(([height, scale]) => ({ height, scale, outline: controls.sectionRings[0].outline })),
+  ...controls.sectionRings.map(({ height, outline }) => ({ height, outline, scale: 1 })),
+];
+const blend = (a, b, factor) => a + (b - a) * factor;
+const mixColor = (a, b, factor) => a.map((channel, index) => blend(channel, b[index], factor));
+const cross = (a, b) => a[0] * b[1] - b[0] * a[1];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+const [passageStart, passageEnd] = controls.passage.centerline;
+const passageAxis = [passageStart[1] - passageEnd[1], passageEnd[0] - passageStart[0]];
+const passageLength = Math.hypot(...passageAxis);
+const passageSide = passageAxis.map((component) => component / passageLength);
+const passageClearance = dot(passageSide, passageStart) - controls.passage.bufferMeters;
+
+// All section rings are star-shaped about the placement anchor. Rays align their corners across
+// heights, so terrace strips never bridge the open side between the two wings.
+function radius(outline, direction) {
+  let nearest = Infinity;
+  for (let index = 0; index < outline.length; index++) {
+    const start = outline[index];
+    const end = outline[(index + 1) % outline.length];
+    const side = [end[0] - start[0], end[1] - start[1]];
+    const denominator = cross(direction, side);
+    if (Math.abs(denominator) < 1e-9) continue;
+    const edgeRatio = cross(start, direction) / denominator;
+    const distance = cross(start, side) / denominator;
+    if (edgeRatio >= 0 && edgeRatio <= 1 && distance > 0) nearest = Math.min(nearest, distance);
+  }
+  if (!Number.isFinite(nearest)) throw new Error('Museum section ring must contain the anchor');
+  return nearest;
+}
+
+function point([x, z], distance, height) {
+  return [x * distance, height, z * distance];
+}
+
+function footprintAt(section, outline, ray) {
+  const planRadius = radius(outline, ray);
+  const towardPassage = dot(ray, passageSide);
+  return section.height <= 7 && towardPassage > 0
+    ? Math.min(planRadius, passageClearance / towardPassage)
+    : planRadius;
 }
 
 function face(out, slot, a, b, c, d, color) {
-  tri(out, slot, a, b, c, color);
-  tri(out, slot, a, c, d, color);
+  const first = normalFor(a, b, c);
+  const second = normalFor(a, c, d);
+  const normal = normalize(first.map((value, axis) => value + second[axis]));
+  out.addQuad(slot, 'palette:#ffffff', [a, b, c, d], normal, [[0, 0], [1, 0], [1, 1], [0, 1]], color);
 }
 
-function shell(out, detail) {
-  const fine = detail === 'street' || detail === 'closeup';
-  const columns = detail === 'skyline' ? 16 : detail === 'district' ? 34 : 47;
-  for (let course = 0; course < structures.length - 1; course++) {
-    const a = structures[course];
-    const b = structures[course + 1];
-    const slot = course >= 6 ? 'roof' : 'panel';
-    const sub = fine ? 3 : 1;
-    for (let i = 0; i < columns; i++) {
-      for (let j = 0; j < sub; j++) {
-        const rowA = mixStructure(a, b, j / sub);
-        const rowB = mixStructure(a, b, (j + 1) / sub);
-        const params = [i / columns, (i + 1) / columns];
-        const points = [
-          vertex(rowA, params[0]),
-          vertex(rowA, params[1]),
-          vertex(rowB, params[1]),
-          vertex(rowB, params[0]),
-        ];
-        const wave = Math.round(
-          (0.55 + 0.45 * Math.sin((i / columns) * Math.PI * 2 + course * 0.5)) * 4,
-        );
-        const variation = j === 1 && (i + course * 2) % 11 < 3 ? 1 : 0;
-        const color = steel[Math.min(wave + variation, steel.length - 1)];
-        face(out, slot, ...points, color);
-        if (fine && j === 0 && course > 0 && course < 6) {
-          const [p0, p1, p2, p3] = points;
-          const n = normalFor(p0, p1, p2);
-          const offset = (p) => p.map((v, axis) => v + 0.055 * n[axis]);
-          face(
-            out,
-            'trim',
-            offset(p0),
-            offset(p1),
-            offset(mix(p1, p2, 0.055)),
-            offset(mix(p0, p3, 0.055)),
-            seam,
-          );
-        }
-      }
+function loft(out, a, b, rays, course, highDetail) {
+  const base = a.outline.map(([x, z]) => [x * a.scale, z * a.scale]);
+  const top = b.outline.map(([x, z]) => [x * b.scale, z * b.scale]);
+  const edges = rays.map((ray) => {
+    const toe = footprintAt(a, base, ray);
+    const cap = footprintAt(b, top, ray);
+    const approach = Math.max(0, ray[1]);
+    const wing = Math.max(0, 1 - Math.abs(approach - 0.68) / 0.24);
+    const terrace = 0.12 + Math.max(0, toe - cap) * (0.10 + wing * 0.76);
+    return { toe, wall: toe - terrace, cap };
+  });
+  for (let index = 0; index < rays.length; index++) {
+    const j = (index + 1) % rays.length;
+    const r = rays[index];
+    const s = rays[j];
+    const first = edges[index];
+    const next = edges[j];
+    const facingPark = (r[1] + s[1]) / 2;
+    const y0 = a.height;
+    const y1 = b.height;
+    if (y1 === 0) {
+      face(out, 'grade', point(r, first.toe, y0), point(s, next.toe, y0),
+        point(s, next.cap, y1), point(r, first.cap, y1), concrete);
+      continue;
     }
-    for (const [u, reverse] of [
-      [0, false],
-      [1, true],
-    ]) {
-      const edge = [vertex(a, u, true), vertex(a, u), vertex(b, u), vertex(b, u, true)];
-      if (reverse) edge.reverse();
-      face(out, 'panel', ...edge, steel[2]);
+    const centralAtrium = facingPark > 0.957;
+    const onTerrace = first.toe - first.wall > 0.95 && next.toe - next.wall > 0.95;
+    const deckColor = centralAtrium ? glass : onTerrace ? deck : steelShade;
+    const deckSlot = centralAtrium ? 'glass' : onTerrace ? 'grade' : 'panel';
+    face(out, deckSlot, point(r, first.toe, y0), point(s, next.toe, y0),
+      point(s, next.wall, y0), point(r, first.wall, y0), deckColor);
+    if (highDetail && facingPark > 0.4 && first.toe - first.wall > 1.55 && next.toe - next.wall > 1.55) {
+      face(out, 'planter', point(r, first.toe - 0.45, y0 + 0.09), point(s, next.toe - 0.45, y0 + 0.09),
+        point(s, next.toe - 1.18, y0 + 0.09), point(r, first.toe - 1.18, y0 + 0.09), planter);
     }
-  }
 
-  const crown = structures.at(-1);
-  const summit = [0, 57, -51];
-  for (let i = 0; i < columns; i++) {
-    tri(
-      out,
-      'roof',
-      vertex(crown, i / columns),
-      vertex(crown, (i + 1) / columns),
-      summit,
-      steel[3],
-    );
-  }
-}
-
-const terraceRows = [
-  { elevation: 0.35, reach: 97, glassDepth: 68 },
-  { elevation: 9, reach: 94, glassDepth: 53 },
-  { elevation: 18, reach: 92, glassDepth: 42 },
-  { elevation: 27, reach: 83, glassDepth: 30 },
-  { elevation: 36, reach: 68, glassDepth: 16 },
-  { elevation: 44, reach: 45, glassDepth: -2 },
-  { elevation: 50, reach: 22, glassDepth: -15 },
-  { elevation: 55, reach: -13, glassDepth: -26 },
-];
-
-function sectionAt(elevation) {
-  const after = structures.findIndex(({ y }) => y > elevation);
-  if (after < 1) return structures.at(-1);
-  const a = structures[after - 1];
-  const b = structures[after];
-  return mixStructure(a, b, (elevation - a.y) / (b.y - a.y));
-}
-
-function terraces(out, detail) {
-  const fine = detail === 'street' || detail === 'closeup';
-  const columns = detail === 'skyline' ? 5 : detail === 'district' ? 10 : 19;
-  for (let i = 0; i < terraceRows.length; i++) {
-    const { elevation, reach, glassDepth } = terraceRows[i];
-    const upper = terraceRows[i + 1]?.elevation ?? 57;
-    const height = upper - elevation - 0.45;
-    const layer = sectionAt(elevation);
-    const upperLayer = sectionAt(upper - 0.45);
-    const point = (u, z, setback, level = layer) => {
-      const left = vertex(level, 1);
-      const right = vertex(level, 0);
-      const x = left[0] + (right[0] - left[0]) * ((u + 1) / 2) + 0.9 * u;
-      const edge = right[2] + setback;
-      return [x, level.y, z + (edge - z) * u ** 2];
-    };
-    for (let j = 0; j < columns; j++) {
-      const u0 = -1 + (2 * j) / columns;
-      const u1 = -1 + (2 * (j + 1)) / columns;
-      const a = point(u0, reach, 1.8);
-      const b = point(u1, reach, 1.8);
-      const c = point(u1, glassDepth - 2, -16);
-      const d = point(u0, glassDepth - 2, -16);
-      const lower = (p) => [p[0], Math.max(0, p[1] - 0.9), p[2]];
-      face(out, 'soffit', a, b, c, d, floor);
-      face(out, 'soffit', lower(a), lower(b), b, a, bright);
-      face(out, 'soffit', lower(d), lower(c), lower(b), lower(a), shadow);
-      const sillL = point(u0, glassDepth, -15);
-      const sillR = point(u1, glassDepth, -15);
-      const header = (u) => point(u, glassDepth - 3, -15, upperLayer);
-      const glass = atrium[(j + i * 2) % atrium.length];
-      face(out, 'glass', sillL, sillR, header(u1), header(u0), glass);
-      if (fine) {
-        beam(out, 'trim', sillL, header(u0), Math.min(0.17, height), 0.24, seam);
-        const rail = (p) => [p[0], p[1] + 1.05, p[2] - 0.4];
-        beam(out, 'trim', rail(a), rail(b), 0.09, 0.17, seam);
-      }
-      if (j === 0) face(out, 'soffit', lower(d), lower(a), a, d, floor);
-      if (j === columns - 1) face(out, 'soffit', lower(b), lower(c), c, b, floor);
+    const tierShade = 0.16 + 0.10 * Math.cos(course * 0.4 + r[0] * 1.7);
+    const steel = mixColor(steelLight, steelShade, tierShade + Math.max(0, -facingPark) * 0.23);
+    const glazing = centralAtrium || (y1 < 38 && facingPark < -0.18 && (r[0] > 0.32 || r[0] < -0.7));
+    const blueBand = y1 > 8 && y1 < 36 && Math.abs(r[0]) > 0.55 ? 0.60 : 0.25;
+    const lowColor = glazing ? glass : mixColor(steel, steelBlue, blueBand);
+    const darkSlot = glazing ? 'glass' : 'panel';
+    const topA = point(r, first.cap, y1);
+    const topB = point(s, next.cap, y1);
+    if (highDetail) {
+      const shoulder = 0.21;
+      const lipA = point(r, blend(first.wall, first.cap, shoulder), blend(y0, y1, shoulder));
+      const lipB = point(s, blend(next.wall, next.cap, shoulder), blend(y0, y1, shoulder));
+      face(out, darkSlot, point(r, first.wall, y0), point(s, next.wall, y0), lipB, lipA, lowColor);
+      face(out, centralAtrium ? 'glass' : 'panel', lipA, lipB, topB, topA, centralAtrium ? glass : steel);
+    } else {
+      face(out, centralAtrium ? 'glass' : 'panel',
+        point(r, first.wall, y0), point(s, next.wall, y0), topB, topA,
+        centralAtrium ? glass : steel);
     }
   }
-  abox(out, 'soffit', [-17, 0, 52], [17, 0.35, 100], floor);
 }
 
-function build(out, detail) {
-  shell(out, detail);
-  terraces(out, detail);
+function cap(out, rays) {
+  const perimeter = sections.at(-1).outline;
+  const outer = rays.map((ray) => radius(perimeter, ray));
+  const aperture = rays.map((ray) => radius(controls.skylight, ray));
+  for (let i = 0; i < rays.length; i++) {
+    const j = (i + 1) % rays.length;
+    const a = rays[i];
+    const b = rays[j];
+    const lipA = point(a, aperture[i], 57);
+    const lipB = point(b, aperture[j], 57);
+    const recessA = point(a, aperture[i], 54.3);
+    const recessB = point(b, aperture[j], 54.3);
+    face(out, 'roof', point(a, outer[i], 55), point(b, outer[j], 55), lipB, lipA, steelLight);
+    face(out, 'glass', recessB, recessA, lipA, lipB, glass);
+    tri(out, 'glass', recessA, recessB, [0, 54.3, 0], glass);
+  }
 }
-export const buildSkyline = (out) => build(out, 'skyline');
-export const buildDistrict = (out) => build(out, 'district');
-export const buildStreet = (out) => build(out, 'street');
-export const buildCloseup = (out) => build(out, 'closeup');
+
+function build(out, sides, highDetail) {
+  const rays = Array.from({ length: sides }, (_, index) => {
+    const angle = (index * 2 * Math.PI) / sides;
+    return [Math.sin(angle), Math.cos(angle)];
+  });
+  for (let index = 1; index < sections.length; index++) {
+    const lowerSection = sections[index - 1];
+    const upperSection = sections[index];
+    loft(out, lowerSection, upperSection, rays, index, highDetail);
+  }
+  cap(out, rays);
+}
+
+export const buildSkyline = (out) => build(out, 18, false);
+export const buildDistrict = (out) => build(out, 44, true);
+export const buildStreet = (out) => build(out, 86, true);
+export const buildCloseup = (out) => build(out, 100, true);

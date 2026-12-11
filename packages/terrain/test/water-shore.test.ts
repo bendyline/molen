@@ -7,6 +7,7 @@ import {
   WATER_SHORE_ATTRIBUTE,
   WATER_SHORE_DETAIL,
   WATER_SHORE_RANGE,
+  WATER_SHORE_SURF,
   WaterShore,
   type WaterShoreBody,
   WaterShoreSurfaceBuilder,
@@ -171,6 +172,29 @@ describe('water that meets its shore', () => {
     expect(surfAtShore([], true)).toBeLessThan(1);
     expect(surfAtShore([BEACH], false)).toBeLessThan(surfAtShore([BEACH], true));
     expect(surfAtShore([], false)).toBeLessThan(surfAtShore([BEACH], false));
+  });
+
+  it('breaks waves only on the open sea: a lake or river at its level laps like a lake', () => {
+    const surfAtShore = (water: Omit<WaterShoreBody, 'polygon' | 'height'>): number => {
+      const { geometry } = surface(tile(1), [{ polygon: SEA, height: 2.15, ...water }], [BEACH]);
+      const p = geometry.getAttribute('position');
+      const s = geometry.getAttribute(WATER_SHORE_ATTRIBUTE);
+      for (let i = 0; i < p.count; i++) if (Math.abs(p.getZ(i) - 200) < 1e-6) return s.getY(i);
+      throw new Error('no shore vertex');
+    };
+    expect(surfAtShore({ sea: true })).toBeCloseTo(WATER_SHORE_SURF.seaBeach);
+    expect(surfAtShore({ sea: true, class: 'ocean' })).toBeCloseTo(WATER_SHORE_SURF.seaBeach);
+    for (const subclass of ['lake', 'pond', 'river', 'basin'])
+      expect(surfAtShore({ sea: true, class: 'water', subclass })).toBeCloseTo(
+        WATER_SHORE_SURF.beach,
+      );
+    expect(surfAtShore({ sea: true, class: 'lake' })).toBeCloseTo(WATER_SHORE_SURF.beach);
+    expect(surfAtShore({ sea: false, class: 'water', subclass: 'lake' })).toBeCloseTo(
+      WATER_SHORE_SURF.beach,
+    );
+    // The surf shader breaks waves only from a lake beach's surf up to the sea's.
+    expect(WATER_SHORE_SURF.shore).toBeLessThan(WATER_SHORE_SURF.beach);
+    expect(WATER_SHORE_SURF.beach).toBeLessThan(WATER_SHORE_SURF.sea);
   });
 
   it('slopes a dry beach into the water and starts the surf at its waterline', () => {

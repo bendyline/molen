@@ -51,10 +51,14 @@ external data with `weatherSchema.parse` before using it in typed code.
 | `atmosphere.windVelocity` | World XYZ velocity in m/s; +X east and -Z north in Earth worlds. A velocity toward a direction, not a meteorological "from" bearing. |
 | `atmosphere.referenceAltitude` | Absolute world Y where temperature/pressure apply, default 0 m. |
 | `atmosphere.gasConstant` | Specific gas constant, default 287.05 J/(kg·K) for dry air; configurable for other worlds. |
-| `clouds.type` | `cumulus` (default): separate fair-weather heaps; `stratocumulus`: a lumpy, closed layer; `stratus`: a flat grey sheet; `cumulonimbus`: towering storm cells with anvil tops (give them a deep layer). |
+| `clouds.type` | The main layer, drawn as a volume. `cumulus` (default): separate fair-weather heaps; `stratocumulus`: a lumpy, closed layer; `stratus`: a flat grey sheet; `nimbostratus`: a deep, dark rain layer; `cumulonimbus`: towering storm cells with anvil tops (give the last two a deep layer). |
 | `clouds.coverage`, `density` | Independent 0–1 controls: the share of the sky the layer covers (1 closes it) and its optical density. |
 | `clouds.baseAltitude`, `thickness`, `scale` | Absolute base Y and depth of the layer, and the horizontal pattern repeat size, in meters. |
-| `clouds.cirrus`, `cirrusAltitude` | Coverage 0–1 of a thin, wispy high cirrus layer (default 0) and its absolute Y (default 9000 m). Independent of the main layer. |
+| `clouds.middle` | One middle layer, drawn as a shaded sheet: `type` `altocumulus` (rows or fields of small puffs) or `altostratus` (an even grey sheet the sun shows through as through ground glass), `coverage`, and optional `density`, `baseAltitude` (default 4000 m), `thickness`, `scale`, `virga`. |
+| `clouds.high` | One high layer, drawn as a shaded sheet: `type` `cirrus` (wind-combed fibres), `cirrocumulus` (fine ripples) or `cirrostratus` (a milky veil), `coverage`, and optional `density`, `baseAltitude` (default 9000 m), `thickness`, `scale`. |
+| `clouds.cirrus`, `cirrusAltitude` | The short form of a plain cirrus `high` layer: its coverage 0–1 (default 0) and base Y (default 9000 m). Give one or the other. Resolved weather holds it as `high`, with `cirrus` 0. |
+| `clouds.virga`, `caps` | 0–1 strengths of fall streaks under the main layer and of cap clouds over peaks a host names; drawn only, default 0. |
+| `fogTop` | Absolute Y where `visibility` ends: air below it has that visibility, air above it is clear, so fog fills valleys and lies on water while higher ground stands clear. Default: no top. |
 | `precipitation.kind`, `intensity` | Explicit none/rain/snow and 0–1 visual intensity; not calibrated mm/hour. |
 | `snowCover.level`, `transition`, `depth`, `depthGain`, `maxDepth` | Snow lying on the ground above a snow line at absolute world Y `level`, building over `transition` meters to `depth` and deepening with height. Absent: bare ground. Independent of falling snow; see [Snow cover](snow.md). |
 | `visibility` | Approximate visual fade distance in meters, independent of clouds and precipitation. |
@@ -63,10 +67,15 @@ external data with `weatherSchema.parse` before using it in typed code.
 | `wind.turbulence` | 0–1 intensity; default 0. About 0.15 light chop, 0.4 moderate, 0.8 severe. |
 | `wind.gusts` | 0–1 along-wind gust swing as a fraction of the mean wind; default 0. |
 | `wind.terrain` | 0–1 strength of slope flow: lift up windward hillsides, sink and rougher air in the lee; default 0. |
+| `wind.convection` | 0–1 strength of the air in and under cumulus and cumulonimbus: lift beneath each cloud, gentle sink beside it, rough air inside it; default 0. At 1, about 2 m/s under a small cumulus and 9 m/s in a 4 km tower. |
 
 Presets are starting points, not classifications that constrain these independent parameters.
-Partly cloudy is cumulus under some cirrus, overcast a closed stratocumulus deck, rain and snow
-stratus, and storm scattered cumulonimbus 7 km deep with heavy rain.
+Each follows the WMO cloud atlas: partly cloudy is cumulus 1250-2150 m under cirrus, overcast a
+closed stratocumulus deck 800-1200 m, rain nimbostratus 600-3600 m under altostratus, snow lower
+nimbostratus, storm scattered cumulonimbus from 750 m to the tropopause under cirrostratus, and fog
+has no cloud above it. cumulusBaseAltitude(weather, ground) gives the base cumulus form at in a
+weather's air: the lifting condensation level, about 125 m for each kelvin the dew point lies below
+the temperature. Partly cloudy and storm set wind.convection.
 Every preset includes a `wind` block: light chop and gusts for sunny skies, rougher air in rain,
 and nearly still, strongly sheared air in fog.
 
@@ -144,35 +153,57 @@ viewer.renderer.setWeatherTimeOverride(undefined); // resume simulation time
 viewer.renderer.setWeather(undefined); // remove weather effects
 ```
 
-The cloud layer is a volume, ray-marched between `baseAltitude` and the top of the layer on
-both backends: a weather map decides where clouds stand, a 3D billow noise carves them, and each
-sample is lit by marching toward the sun (or moon), so cumulus have flat grey bases and bright,
-rounded tops, a closed deck is lumpy underneath, and a low sun lights cloud bases from below.
-You can fly over, under and into it; inside a cloud the view whites out. Cirrus are a flat sheet
-of wind-combed streaks at `cirrusAltitude`. Clouds drift with the mean wind, cumulus slowly boil,
-cirrus ride faster, and all of them occlude celestial bodies, tint through dusk and night, take
-the scene's haze (less of it looking up, since haze lies near the ground) and reduce direct
-lighting. Rain and snow share a bounded camera-local particle batch with wind drift. Seed/time
-sampling is deterministic; floating-origin changes preserve world alignment. No simulation
-random numbers are consumed.
+The main layer is a volume, ray-marched between `baseAltitude` and the top of the layer. Cumulus
+and cumulonimbus stand on a field of convective cells with real sizes (`convectionAt` in
+`@bendyline/molen-schema`, the same footprints the flight model feels); layer clouds on a noise
+field. Each cloud is a dome over its footprint, cut flat at the base, with its surface pushed in and
+out by 3D billow noise and its water rising with height, so cumulus have flat grey bases, steep
+billowed sides and bright, crisp tops; a closed deck is lumpy underneath and grey from below; a
+storm tower spreads an anvil downwind. The march skips clear air by the distance to the nearest
+cloud and finds each surface by bisection, so the steps go into the clouds. Light comes from
+several orders of scattering toward the sun (or moon), the sky above a point and the ground below
+it, each dimmed by the cloud in the way. You can fly over, under and into it; inside a cloud the
+view whites out.
+
+The middle and high layers are shaded sheets that follow the Earth's curve: altocumulus as puff
+fields in rows, altostratus as a grey sheet with the sun a blurred glow, cirrus as fibres combed
+along the wind, cirrocumulus as fine ripples, cirrostratus as a milky veil. Clouds drift with the
+mean wind, cumulus slowly boil, high layers ride faster, and all of them occlude celestial bodies,
+tint through dusk and night and take the scene's haze (less of it looking up). Fog with a `fogTop`
+fogs only the stretch of each view below the top (WebGL). Under mature convective cells with
+precipitation, or with `clouds.virga`, soft curtains of rain or virga hang from the base, leaning
+downwind; `viewer.renderer.setCloudPeaks([{ x, z, height }])` names summits (absolute world
+coordinates) that cap clouds stand over while `clouds.caps` is above 0. Rain and snow share a
+bounded camera-local
+particle batch with wind drift. Seed/time sampling is deterministic; floating-origin changes
+preserve world alignment. No simulation random numbers are consumed.
+
+Clouds and murk pass light as a light budget (`cloudLight` in the client): the sun keeps the beam
+the layers let through, the sky fill carries what they scatter on, and both are held near a clear
+day's brightness as the beam goes, as an eye adapts. An overcast noon is soft and shadowless
+rather than dim, and fog casts no shadows. Hosts that drive a sky themselves can still use
+`SkyVisual.setCloudAttenuation`.
 
 `viewer.renderer.setCloudQuality('low' | 'medium' | 'high' | 'ultra')` (default `'medium'`) sets
-the work per pixel: ray-march steps and light samples, edge erosion from `'high'`, and from
-`'high'` cloud shadows. Cloud shadows project the cloud field along the sun onto every lit
-surface, terrain, buildings and vehicles alike, and replace the even dimming of direct light that
-cloud cover applies at lower qualities. The quality is uniform-driven, so changing it, even every
-frame, rebuilds no shader. `mountEarthView` sets it from its performance tier: low at the two
-lowest levels, medium up to Balanced, high and ultra above (with cloud shadows). Measured on a
-1280x720 partly cloudy view, clouds cost about 0.5-0.7 ms of GPU time at low and 1.0-1.7 ms at
-medium to ultra on an integrated laptop GPU, and 0.15-0.65 ms on a discrete one; looking out
-from inside a cloud costs about twice that.
+the work per pixel: ray-march iterations, how the light toward the sun is found (from the depth
+already known at low, one probe at medium, a short march at high and ultra), fine wisps and finer
+high layers from `'high'`, and from `'high'` cloud shadows. Cloud shadows project the cloud field
+along the sun onto every lit surface, terrain, buildings and vehicles alike, and replace the even
+dimming of direct light at lower qualities. The quality is uniform-driven, so changing it, even
+every frame, rebuilds no shader. `mountEarthView` sets it from its performance tier: low at the
+two lowest levels, medium up to Balanced, high and ultra above (with cloud shadows). Measured on a
+1280x720 view on a laptop GPU, the main layer costs about 0.3-0.5 ms at low, 0.5-0.8 ms at medium
+and 0.8-1.3 ms at high for fair or overcast skies, and up to about twice that for storms seen from
+an airliner.
 
-The deck is one draw (a camera-centred plane where view rays enter the layer, or nested shells
-around a camera inside it, so nearer geometry hides it through the ordinary depth test), cirrus
-one more and precipitation one. The noise is generated once per page, a few milliseconds per
-frame, and the clouds appear when it is ready (about a second); sunny startup generates no cloud
-noise and allocates no particle batch. Animation follows simulation time independently of a
-sky-time preview override, so pauses and captures remain repeatable.
+The main layer is one draw (a camera-centred plane where view rays enter the layer, or nested
+shells around a camera inside it, so nearer geometry hides it through the ordinary depth test),
+each middle or high layer one more, and precipitation one. The noise is generated once per page, a
+few milliseconds per frame, and the clouds appear when it is ready (about a second); sunny startup
+generates no cloud noise and allocates no particle batch. Animation follows simulation time
+independently of a sky-time preview override, so pauses and captures remain repeatable. On
+WebGPU the main layer, middle and high layers and shadows are drawn by the earlier model: a cloud
+volume shaped by the weather map alone, and baked sheets.
 
 On WebGL, cloud shadows reach a lit material through three's lighting chunks. A material that
 installs its own `onBeforeCompile` keeps them by calling the prototype's first:
@@ -197,16 +228,35 @@ trees above its snow line ([Snow cover](snow.md)).
 
 ## World explorer
 
-The Weather dropdown includes Fair, Sunny / clear, Partly cloudy, Overcast, Rain, Thunderstorms,
-Snow and Fog.
-The explorer opens on Fair, its own preset: Sunny with scattered fair-weather cumulus (30%
-coverage at 45% density, in 24 km cells rather than the default 16 km), so a street-level sky is
-not a bare gradient and the layer breaks into separate clouds toward the horizon. Weather
-details mixes cloud type, coverage, density, base, depth and cirrus, precipitation, intensity,
+The Weather dropdown includes Typical here, Fair, Sunny / clear, Partly cloudy, Overcast, Rain,
+Thunderstorms, Snow and Fog.
+The explorer opens on Typical here: the region's typical sky for the sky's date and hour, from a
+built-in climate table (`earthTypicalWeather` in `@bendyline/molen-earth/client`; no forecast
+service), asked again each minute of sky time, so the day moves through a marine layer burning off,
+afternoon cumulus or a storm building. `?skySeed=2` tries another run of days. Fair is the
+explorer's own preset: Sunny with two eighths of fair-weather cumulus based at the sunny air's
+condensation level. Weather details mixes cloud type, coverage, density, base, depth, a middle
+and a high layer, precipitation, intensity,
 visibility, temperature, pressure and wind, marking the profile Custom. Cloud quality follows the
 graphics quality; High casts cloud shadows. Temperature and pressure controls
 refer to sea level, displayed in °C and hPa and stored in kelvin and pascals. The same component
 is installed in the explorer's vehicle/aircraft simulation.
+
+A host that keeps its own calendar, where each day's weather follows the day before, picks the
+kinds of day itself and lets molen draw their hours. `earthSkySeason({ latitude, longitude, utcMs })`
+gives the place's climate class and the season's share of each kind of day (`EARTH_DAY_KINDS`:
+clear, fair, broken, overcast, rain, storm; a Seattle winter is mostly overcast and rain, a desert
+mostly clear), and `earthTypicalWeather({ ..., day: { kind, previous, next } })` draws that kind for
+the local day `utcMs` falls in (numbered `Math.floor(utcMs / 86_400_000 + longitude / 360)`, local
+mean solar time): the afternoon cumulus or storm, a morning's fog, rain or snow by the air's
+temperature. When the day before or after is of another kind the sky changes over in the small
+hours, so midnight never pops.
+
+```ts
+const { days } = earthSkySeason({ latitude, longitude, utcMs });
+const today = pickToday(days, yesterday); // the host's own run of days
+view.setWeather(earthTypicalWeather({ latitude, longitude, utcMs, day: { kind: today, previous: yesterday } }));
+```
 
 The Snow level list lays snow on the ground: everywhere, or above a line from sea level to
 4,000 m (`?snow=1500`, `?snow=all`, `?snow=off`); see [Snow cover](snow.md#world-explorer).

@@ -55,6 +55,13 @@ export interface TerrainSurfaceStyle {
    * Shinkansen stay standard gauge.
    */
   railGauge?: number;
+  /**
+   * How far a stretch of paved road or a parking lot may be drawn lighter or darker than `road`
+   * or `parking`, in stops either way (0–2): fresh asphalt near black, weathered and patched
+   * paving pale. Symmetric in stops, so the median stays the style's color (see
+   * `terrainPavingTone`). Default `TERRAIN_PAVING_TONE` (1); 0 draws every stretch one tone.
+   */
+  pavingTone?: number;
 }
 
 const MODERN: Readonly<TerrainSurfaceStyle> = Object.freeze({
@@ -99,6 +106,7 @@ export const TERRAIN_SURFACE_STYLES: Readonly<
     shoulder: '#8c8866',
     roadWidthScale: 0.8,
     unpavedRoads: true,
+    pavingTone: 0,
     markings: false,
     sidewalks: false,
     crossings: false,
@@ -152,6 +160,20 @@ export interface TerrainSurfaceDetails {
   monorails?: 'bridge' | 'host';
   /** Fraction of valid parking bays occupied, [0,1], default 0.7. */
   parkingOccupancy?: number;
+  /**
+   * Cars parked along one curb of built-up residential streets (curb-parking.ts), where the
+   * style parks cars. Default true; false leaves the curbs empty.
+   */
+  curbParking?: boolean;
+  /** Fraction of curbside spaces taken, [0,1], default 0.45; block by block it varies about it. */
+  curbParkingOccupancy?: number;
+  /** Curbside car limit per tile, default 2 × maxFixturesPerTile. */
+  maxCurbCarsPerTile?: number;
+  /**
+   * Whether street trees stand beside these streets (molen-terrain's `planStreetTrees`, planted by
+   * worldgen): utility poles, mailboxes and bins keep clear of their sites. Default true.
+   */
+  streetTrees?: boolean;
   /** Fixture and car count limit per tile, default 160. */
   maxFixturesPerTile?: number;
   /** Separate lamp budget, default 1.5 × maxFixturesPerTile; lamps do not displace parked cars. */
@@ -224,6 +246,11 @@ export function resolveTerrainSurfaceStyle(
     result.railElectrification = details.railElectrification;
   if (details.railGauge !== undefined) result.railGauge = details.railGauge;
   if (
+    result.pavingTone !== undefined &&
+    (!Number.isFinite(result.pavingTone) || result.pavingTone < 0 || result.pavingTone > 2)
+  )
+    throw new Error('pavingTone must be between 0 and 2 stops');
+  if (
     result.railGauge !== undefined &&
     (!Number.isFinite(result.railGauge) || result.railGauge < 0.5 || result.railGauge > 2)
   )
@@ -246,6 +273,7 @@ export function resolveTerrainSurfaceStyle(
   for (const key of [
     'maxFixturesPerTile',
     'maxStreetlightsPerTile',
+    'maxCurbCarsPerTile',
     'maxDetailElements',
     'detailLevelsBelowMax',
   ] as const) {
@@ -261,6 +289,14 @@ export function resolveTerrainSurfaceStyle(
       details.parkingOccupancy > 1)
   ) {
     throw new Error('parkingOccupancy must be between 0 and 1');
+  }
+  if (
+    details.curbParkingOccupancy !== undefined &&
+    (!Number.isFinite(details.curbParkingOccupancy) ||
+      details.curbParkingOccupancy < 0 ||
+      details.curbParkingOccupancy > 1)
+  ) {
+    throw new Error('curbParkingOccupancy must be between 0 and 1');
   }
   return result;
 }

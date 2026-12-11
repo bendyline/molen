@@ -1,11 +1,12 @@
 import {
-  chamferedRectangle,
+  beam,
   loft,
   normalFor,
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { prism } from '../../../../../../../../packages/worldgen/scripts/attraction-structure-kit.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { quad, tube } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.82 },
@@ -15,21 +16,21 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'membrane', metallic: 0, roughness: 0.8 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.19, roughness: 0.32 },
 };
-const limestone = rgb('d6d3c6');
-const pale = rgb('e2dfd3');
+const limestone = rgb('dce1df');
+const pale = rgb('ecede6');
 const granite = rgb('bab3a4');
-const dark = rgb('48616b');
+const dark = rgb('394f5d');
 const trim = rgb('929d9b');
 const mullion = rgb('9ebcc4');
-const roof = rgb('b0b7b5');
-const panes = ['47788f', '548ba1', '6297b0', '467f97', '588da7', '5788a0'].map(rgb);
+const roof = rgb('968f7d');
+const panes = ['6c98b7', '729bb7', '82a6c4', '6894b5', '739cb9', '779fb8'].map(rgb);
 
 function dome(out, detail) {
   const { domeSides: sides, domeRows: rows } = detail;
-  const base = 8.9;
-  const radius = 15.5;
-  const height = 15.5;
-  const center = [-3, base, -2];
+  const base = 7.75;
+  const radius = 16.65;
+  const height = 16.65;
+  const center = [0, base, 0];
   const at = (row, col) => {
     if (row === rows) return [center[0], base + height, center[2]];
     const p = ((row / rows) * Math.PI) / 2;
@@ -73,9 +74,9 @@ function dome(out, detail) {
     out,
     'concrete',
     [
-      radialRing(0, 16.2, 16.2, sides, [-3, -2]),
-      radialRing(base - 0.35, 16.2, 16.2, sides, [-3, -2]),
-      radialRing(base, 15.7, 15.7, sides, [-3, -2]),
+      radialRing(-2.8, 17.0, 17.0, sides),
+      radialRing(base - 0.35, 17.0, 17.0, sides),
+      radialRing(base, 16.75, 16.75, sides),
     ],
     limestone,
   );
@@ -102,130 +103,103 @@ function dome(out, detail) {
   }
 }
 
-function wing(out, side, detail) {
-  const x = side === -1 ? -33.8 : 28.7;
-  const width = side === -1 ? 31.7 : 26.1;
-  const depth = side === -1 ? 33 : 30.5;
-  const z = side === -1 ? 0.2 : -0.1;
-  const spring = side === -1 ? 7.9 : 9.1;
-  loft(
-    out,
-    'concrete',
-    [
-      chamferedRectangle(x, 0, z, width, depth, 3.6),
-      chamferedRectangle(x, spring, z, width, depth, 3.6),
-    ],
-    limestone,
-  );
-  loft(
-    out,
-    'roof',
-    [
-      chamferedRectangle(x, spring - 0.08, z + 0.6, width + 2.6, depth + 3.0, 3.6),
-      chamferedRectangle(x, spring + 0.55, z + 0.6, width + 2.6, depth + 3.0, 3.6),
-    ],
-    roof,
-  );
-  const front = z + depth / 2;
-  const left = x - width * 0.37;
-  const right = x + width * 0.37;
-  box(out, 'glass', [left, 0.8, front], [right, spring - 0.9, front + 0.15], dark);
-  box(
-    out,
-    'concrete',
-    [x - width * 0.46, spring * 0.53, front - 0.05],
-    [x + width * 0.46, spring * 0.53 + 0.27, front + 0.38],
-    pale,
-  );
-  for (let i = 0; i < detail.panes; i++) {
-    const xi = left + ((right - left) * i) / (detail.panes - 1);
-    box(
-      out,
-      'frame',
-      [xi - 0.068, 0.8, front + 0.14],
-      [xi + 0.068, spring - 0.9, front + 0.22],
-      trim,
-    );
+// Exterior wall runs in the dome-centered map frame. The two roof wings angle toward the plaza.
+const body = [
+  [-38.02, 23.75], [-19.51, 5.27], [-16.0, 2.72], [16.24, 2.38], [20.19, 5.13],
+  [39.75, 23.62], [40.0, -29.46], [34.96, -33.34], [18.0, -32.66], [34.45, -49.02],
+  [24.68, -58.13], [-23.48, -58.13], [-32.7, -49.7], [-16.26, -33.1],
+  [-33.47, -32.97], [-38.12, -29.45],
+];
+const sideRoofs = [
+  [[-38.43, 34.02], [-38.26, 24.1], [-19.68, 5.94], [-16.08, 11.68]],
+  [[39.42, 33.7], [39.66, 24.18], [20.24, 5.53], [15.94, 10.53]],
+];
+
+function mainBuilding(out, detail) {
+  prism(out, 'concrete', body, -3.1, 9.95, limestone, { top: false });
+  prism(out, 'roof', body, 9.95, 10.34, roof, { bottom: false });
+  for (const x of [-37.6, 39.15]) {
+    const z = x < 0 ? -3.2 : -3.9;
+    const sides = Math.max(8, detail.columnSides + 2);
+    const ring = (y, rx, rz) => radialRing(y, rx, rz, sides, [x, z]);
+    loft(out, 'concrete', [ring(-2.8, 4.0, 4.4), ring(12.6, 4.0, 4.4), ring(13.94, 4.2, 4.5)], pale);
+  }
+  for (const [a, b, direction] of [[body[0], body[1], 1], [body[5], body[4], -1]]) {
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const len = Math.hypot(dx, dz);
+    const n = [(-dz * direction) / len, 0, (dx * direction) / len];
+    const at = (t, y, offset) => [a[0] + t * dx + offset * n[0], y, a[1] + t * dz + offset * n[2]];
+    const row = (slot, y0, y1, start, end, tint, offset) => {
+      const quadPoints = [at(start, y0, offset), at(end, y0, offset), at(end, y1, offset), at(start, y1, offset)];
+      quad(out, slot, quadPoints, n, tint);
+    };
+    row('glass', 1.55, 8.96, 0.06, 0.97, dark, 0.08);
+    row('concrete', 4.62, 4.91, 0.03, 1, pale, 0.155);
+    for (let i = 1; i < detail.panes; i++) {
+      const t = i / detail.panes;
+      row('frame', 1.62, 8.97, t - 0.003, t + 0.003, trim, 0.12);
+    }
   }
 }
 
-function entry(out, detail) {
-  const platform = [
-    [-35, 0, 14],
-    [-34, 0, 39],
-    [-27, 0, 45],
-    [38, 0, 45],
-    [45, 0, 39],
-    [45, 0, 14],
-  ];
-  loft(out, 'granite', [platform, platform.map(([x, , z]) => [x, 0.26, z])], granite);
+function plazaSteps(out, detail) {
+  const arc = Math.PI / 5.65;
+  const radial = (r, t) => [r * Math.sin(t), r * Math.cos(t)];
+  const arcPoints = (r, count) => Array.from({ length: count + 1 }, (_, i) => radial(r, -arc + (2 * arc * i) / count));
+  const count = detail.stairs > 4 ? 12 : 6;
+  // The white stair spans the fan between the two outer walls and the brick forecourt.
+  const stairToe = 41.9;
+  const stairHead = 28.2;
+  const stairRun = stairToe - stairHead;
   for (let i = 0; i < detail.stairs; i++) {
-    const run = (4.3 * i) / detail.stairs;
-    const rise = (1.48 * (i + 1)) / detail.stairs;
-    box(
-      out,
-      'granite',
-      [-20.8, 0.245, 17],
-      [24.7, 0.26 + rise, 36.7 - run],
-      i % 2 ? granite : limestone,
-    );
+    const outerRadius = stairToe - (i * stairRun) / detail.stairs;
+    const innerRadius = stairToe - ((i + 1) * stairRun) / detail.stairs;
+    const perimeter = [...arcPoints(outerRadius, count), ...arcPoints(innerRadius, count).reverse()];
+    const y = 0.13 + (i * 1.88) / (detail.stairs - 1);
+    prism(out, 'granite', perimeter, -0.42, y, granite, { bottom: false });
   }
-  box(out, 'glass', [-18.8, 1.73, 11.6], [14.4, 7.45, 18.65], dark);
-  box(out, 'concrete', [-19.5, 7.31, 11.3], [15.2, 7.92, 19.2], limestone);
-  const canopy = [
-    [-14, 16.25, 9],
-    [-21.6, 16.25, 30.9],
-    [1.8, 16.25, 33.6],
-    [24.6, 16.25, 24.9],
-    [22.4, 16.25, 12.5],
-  ];
-  loft(out, 'concrete', [canopy, canopy.map(([x, y, z]) => [x, y + 0.54, z])], pale);
-  loft(
-    out,
-    'roof',
-    [
-      canopy.map(([x, y, z]) => [x * 0.985, y + 0.545, z * 0.985 + 0.24]),
-      canopy.map(([x, y, z]) => [x * 0.985, y + 0.66, z * 0.985 + 0.24]),
-    ],
-    roof,
-  );
-  for (const x of [-13, -8.3, 10.6, 15.1]) {
-    const z = x < 0 ? 24.9 : 24.0;
-    tube(
-      out,
-      'concrete',
-      [x, 1.74, z],
-      [x, 16.3, z],
-      x === -13 || x === 15.1 ? 0.58 : 0.45,
-      pale,
-      detail.columnSides,
-    );
+  const landing = [...arcPoints(stairHead, count), ...arcPoints(16.35, count).reverse()];
+  prism(out, 'granite', landing, -0.42, 2.01, granite, { bottom: false });
+  for (let i = 0; i < 5; i++) {
+    const t = (i - 2) * 0.149;
+    const p = radial(17.09, t - 0.065);
+    const q = radial(17.09, t + 0.065);
+    quad(out, 'glass', [[p[0], 2.02, p[1]], [q[0], 2.02, q[1]], [q[0], 6, q[1]], [p[0], 6, p[1]]], [Math.sin(t), 0, Math.cos(t)], dark);
   }
-  loft(
-    out,
-    'concrete',
-    [
-      chamferedRectangle(20.9, 0, 10.9, 10.1, 14.7, 0.85),
-      chamferedRectangle(21.4, 12.5, 10.3, 10.9, 14.2, 0.82),
-      chamferedRectangle(23.6, 23.15, 7.7, 9.3, 12.3, 0.68),
-    ],
-    limestone,
-  );
-  loft(
-    out,
-    'glass',
-    [
-      chamferedRectangle(21.1, 9.1, 17.1, 5.05, 1.22, 0.24),
-      chamferedRectangle(23.6, 22.7, 13.85, 4.55, 0.87, 0.2),
-    ],
-    dark,
-  );
+}
+
+function frontWings(out, detail) {
+  for (const plan of sideRoofs) {
+    const [outer, , , inside] = plan;
+    prism(out, 'concrete', plan, 11.95, 12.48, pale);
+    for (let i = 0; i < 7; i++) {
+      const t = (i + 0.52) / 7;
+      const x = outer[0] * (1 - t) + inside[0] * t;
+      const z = outer[1] * (1 - t) + inside[1] * t;
+      tube(out, 'concrete', [x, -1.55, z], [x, 12.10, z], 0.43, pale, detail.columnSides);
+    }
+  }
+  // The center threshold carries an open truss in front of the dome.
+  const poleCount = detail.stairs >= 6 ? 5 : 3;
+  const truss = (i, y, z) => [-11.75 + (i * 23.5) / (poleCount - 1), y, z];
+  for (let i = 0; i < poleCount - 1; i++) {
+    const a = truss(i, 11.45, 20.35);
+    const b = truss(i + 1, 11.45, 20.35);
+    const c = truss(i, 12.7, 18.66);
+    const d = truss(i + 1, 12.7, 18.66);
+    beam(out, 'frame', a, b, 0.18, 0.16, trim);
+    beam(out, 'frame', c, d, 0.18, 0.16, trim);
+    beam(out, 'frame', a, d, 0.12, 0.115, trim);
+  }
+  for (const x of [-11.75, 11.75])
+    tube(out, 'concrete', [x, 1.8, 20.35], [x, 11.6, 20.35], 0.4, pale, detail.columnSides);
 }
 
 function build(out, detail) {
-  wing(out, -1, detail);
-  wing(out, 1, detail);
-  entry(out, detail);
+  mainBuilding(out, detail);
+  plazaSteps(out, detail);
+  frontWings(out, detail);
   dome(out, detail);
 }
 
@@ -241,7 +215,7 @@ export function buildStreet(out) {
   build(out, {
     domeSides: 22,
     domeRows: 7,
-    domeFrame: 0.065,
+    domeFrame: 0.055,
     columnSides: 8,
     stairs: 6,
     panes: 12,
@@ -252,9 +226,9 @@ export function buildCloseup(out) {
   build(out, {
     domeSides: 28,
     domeRows: 9,
-    domeFrame: 0.055,
+    domeFrame: 0.045,
     columnSides: 12,
-    stairs: 8,
+    stairs: 12,
     panes: 17,
   });
 }

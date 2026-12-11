@@ -13,3 +13,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://news.chevrolet.com/newsroom.detail.html/Pages/news/us/en/2024/jan/0123-equinox.html)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 Chevrolet Colorado LT, front 1.7.24.jpg](https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Colorado_LT,_front_1.7.24.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter)
+- [23 Chevrolet Colorado LT.jpg](https://commons.wikimedia.org/wiki/File:23_Chevrolet_Colorado_LT.jpg) — HJUdall, CC0 (front three-quarter, side)
+- [2023 Chevrolet Colorado ZR2.jpg](https://commons.wikimedia.org/wiki/File:2023_Chevrolet_Colorado_ZR2.jpg) — 42-BRT, CC BY-SA 4.0 (front three-quarter, side)
+- [2024 Chevrolet Colorado ZR2, rear right, 07-18-2024.jpg](https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Colorado_ZR2,_rear_right,_07-18-2024.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [2024 Chevrolet Colorado interior.jpg](https://commons.wikimedia.org/wiki/File:2024_Chevrolet_Colorado_interior.jpg) — Deathpallie325, CC BY-SA 4.0 (dashboard)

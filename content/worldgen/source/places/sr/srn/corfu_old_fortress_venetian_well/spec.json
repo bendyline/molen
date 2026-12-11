@@ -1,0 +1,247 @@
+{
+  "id": "corfu_old_fortress_venetian_well",
+  "planId": "corfu_old_fortress_venetian_well",
+  "title": "Venetian Well of Corfu Old Fortress",
+  "assetId": "molen.worldgen.structure.corfu_old_fortress_venetian_well",
+  "category": "historic-well",
+  "unescoId": "978",
+  "mapFeatureId": "way/1149449399",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 19.928078055381775,
+    "latitude": 39.623422743235295
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Venetian_well_-_Corfu_fort.jpg",
+    "https://www.odap.gr/wp-content/uploads/demo_products/154_PALAIO_FROURIO_KERKYRAS.pdf#page=3",
+    "https://www.openstreetmap.org/way/1149449399",
+    "https://whc.unesco.org/en/list/978/"
+  ],
+  "visualBrief": "Separate low Venetian polygonal well in pale weathered stone, eight framed faces, simplified heraldic reliefs, two shallow plinths and dark protective lid. No surrounding terrain or architecture replacement.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/srn/corfu_old_fortress_venetian_well/models/landmark.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "corfu-old-fortress-venetian-well",
+    "title": "Venetian Well of Corfu Old Fortress",
+    "asset": "molen.worldgen.structure.corfu_old_fortress_venetian_well",
+    "anchor": [
+      19.928078055381775,
+      39.623422743235295
+    ],
+    "heading": 2.474,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 16.02,
+    "bounds": [
+      19.92804306793087,
+      39.623395794055135,
+      19.928113042832674,
+      39.623449692404975
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Venetian_well_-_Corfu_fort.jpg",
+    "note": "Exact named stock PMTiles point for way/1149449399. Small polygonal well and two low plinths only. Scale and NE-facing relief-panel phase are reconstructed from the geotagged daylight photograph; no survey claim. Inset foundation extends below unchanged stock ground. No terrain, paving, building or water replacement.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:53d7a86e598cdef3f0e2fb5ba9b6cec657d84a99713612dddc0d796a2774dfcd"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sr/srn/corfu_old_fortress_venetian_well/models/landmark.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.85
+      }
+    },
+    "errorMeters": 0.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.015
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.85
+          }
+        },
+        "errorMeters": 0.005
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "relief-panels",
+      "position": [
+        0,
+        1.5,
+        3.6
+      ],
+      "lookAt": [
+        0,
+        1,
+        0.8
+      ],
+      "fov": 42
+    },
+    {
+      "name": "plinth-and-contact",
+      "position": [
+        3,
+        0.8,
+        3
+      ],
+      "lookAt": [
+        0,
+        0.2,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "protected-top",
+      "position": [
+        2.5,
+        3.3,
+        3.3
+      ],
+      "lookAt": [
+        0,
+        1.1,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.15,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        0.9,
+        0
+      ]
+    }
+  },
+  "limitations": [
+    "Well dimensions (4 m maximum plinth diameter, 2.96 m curb diameter, 1.57 m above the model datum) are photo-proportioned, not surveyed. The small octagonal outline is authored, not a recovered OSM way ring.",
+    "The map anchor is exact for the archived named feature. Heading 2.474 rad signs the visible plain face toward the geotagged northeast camera; precise heraldic orientation remains a photographic inference.",
+    "Relief cartouches, the winged-lion mass, crown/scroll forms and one visible crack are simplified geometry. Individual heraldic details, lettering, eroded masonry chips and orange lichen are not copied or claimed as exact.",
+    "The lower inset footing is buried into unchanged stock Terrarium. The low outer step has uneven exposure across the coarse 0.55 m local slope; upper step and curb remain clear. Absolute elevation is stock-derived, not a survey datum.",
+    "Surrounding bastion terraces, retaining walls, clock tower, routes and vegetation are separate. The failed Saint George church/apron trial is not enabled."
+  ],
+  "reviewStatus": "See model-local QA; isolated draft pending canonical replay.",
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -1.8477590084075928,
+      -0.699999988079071,
+      -1.8477590084075928
+    ],
+    "max": [
+      1.8477590084075928,
+      1.5700000524520874,
+      1.8477590084075928
+    ]
+  },
+  "size": [
+    3.6955180168151855,
+    2.2700000405311584,
+    3.6955180168151855
+  ],
+  "mesh": {
+    "triangles": 1484,
+    "vertices": 3024,
+    "materials": 3,
+    "bytes": 129148,
+    "sha256": "sha256:f66125035ee524e9909c295769525cffe83aecda23d09aadbd6e3ae80fe4f441"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

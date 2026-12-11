@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.iwami_kumagai_residence_main_house",
+  "kind": "static-structure",
+  "title": "Kumagai Residence, Ōmori",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint-inputs.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.iwami_kumagai_residence_main_house",
+        "output": "assets/places/wy/wyn/iwami_kumagai_residence_main_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:2e90651ce8eaabcca57b1c065ab381c560bade576c041ef8e7c78f67a06fa729"
+      }
+    ],
+    "generators": [
+      {
+        "id": "iwami_kumagai_residence_main_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "residence",
+        "path": "models/residence.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-placement-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

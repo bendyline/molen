@@ -211,7 +211,8 @@ describe('land-cover worker', () => {
     expect(pixel(0.5, 0.1)[0]).toBeGreaterThan(0x33 + 40);
     expect(pixel(0.5, 0.25)).toEqual([0x33, 0x66, 0x33, 255]);
     expect(pixel(0.8, 0.8)[0]).toBeGreaterThan(0x33 + 40);
-    // Past the range trees are placed in, a wood takes a darker, uneven canopy tint.
+    // Past the range trees are placed in, a wood takes a darker canopy tint, uneven in clumps of
+    // crowns a few tens of meters across (with relief), across this 100 m tile.
     const deep = { ...context, pyramid: { ...context.pyramid, maxLevel: 3 } };
     const wooded = createLandcoverSurface(tile, deep, {
       ...options,
@@ -220,7 +221,11 @@ describe('land-cover worker', () => {
     const canopy = ((wooded.material as THREE.MeshStandardMaterial).map as THREE.DataTexture).image
       .data as Uint8Array;
     const greens = new Set<number>();
-    for (let col = 0; col < 8; col++) greens.add(canopy[(16 * 32 + col) * 4 + 1] as number);
+    for (let row = 0; row < 32; row += 4)
+      for (let col = 0; col < 32; col++) {
+        const at = (row * 32 + col) * 4;
+        if (canopy[at + 3] !== 0) greens.add(canopy[at + 1] as number);
+      }
     expect(Math.max(...greens)).toBeLessThan(0x66);
     expect(greens.size).toBeGreaterThan(3);
     disposeTerrainSurfaceObject(wooded);

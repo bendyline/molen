@@ -305,7 +305,11 @@ export class EarthAvatar {
     return this.figures.count > 0;
   }
 
-  /** The figure the last frame drew (none, or the viewer's), as a recorder keeps it. */
+  /**
+   * The figure the last frame drew (none, or the viewer's), as a recorder keeps it. Not drawn (a
+   * first-person or cockpit view), the viewer's is listed `hidden`, where it is: a replay's
+   * outside cameras then have a body to watch.
+   */
   drawn(): readonly WalkerView[] {
     return this.lastDrawn;
   }
@@ -315,22 +319,22 @@ export class EarthAvatar {
     const mounted = world.get(PLAYER, Mounted);
     const standing = this.motion.update(frame, mounted !== undefined, world.tick, dt);
     const at = mounted === undefined ? standing : world.get(PLAYER, Transform);
-    const walkers =
-      frame.visible && this.current !== undefined && at !== undefined
-        ? [
-            this.motion.walker(
-              PLAYER,
-              this.current,
-              at,
-              mounted
-                ? seatedPose(world, mounted, this.options.cockpitFloor)
-                : frame.seat !== undefined
-                  ? RIDE_SEATED
-                  : undefined,
-            ),
-          ]
-        : [];
-    this.lastDrawn = walkers;
+    const walker =
+      this.current !== undefined && at !== undefined
+        ? this.motion.walker(
+            PLAYER,
+            this.current,
+            at,
+            mounted
+              ? seatedPose(world, mounted, this.options.cockpitFloor)
+              : frame.seat !== undefined
+                ? RIDE_SEATED
+                : undefined,
+          )
+        : undefined;
+    const walkers = frame.visible && walker !== undefined ? [walker] : [];
+    this.lastDrawn =
+      walker === undefined ? [] : frame.visible ? walkers : [{ ...walker, hidden: true }];
     // Nothing drawn and nothing to draw: the common case in a cockpit.
     if (walkers.length === 0 && this.figures.count === 0) return;
     this.figures.update(walkers, camera, world.tick, world.tickRate);

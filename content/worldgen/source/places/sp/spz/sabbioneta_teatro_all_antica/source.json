@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sabbioneta_teatro_all_antica",
+  "kind": "static-structure",
+  "title": "Teatro all’Antica, Sabbioneta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sabbioneta_teatro_all_antica",
+        "output": "assets/places/sp/spz/sabbioneta_teatro_all_antica/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:e5babc824b4769f36f0d84f76faae2272af6d79c7c66d330908ac6cf05575c9c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sabbioneta_teatro_all_antica",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "theatre",
+        "path": "models/theatre.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-owner.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

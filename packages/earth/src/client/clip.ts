@@ -78,6 +78,11 @@ export interface EarthClip {
   readonly duration: number;
   /** Ticks a second of the recorded world. */
   readonly tickRate: number;
+  /**
+   * Recorded states a second (30 from a 60 Hz world sampled every second tick). Entities are not
+   * interpolated between states, so a video at this rate shows each state once.
+   */
+  readonly sampleRate: number;
   readonly frame: EarthClipFrame;
   /** Clip times where the camera cut (a view change): playback does not blend across them. */
   readonly cuts: readonly number[];
@@ -122,6 +127,8 @@ export interface RecordedFrame {
 export interface RecordedSpan {
   frame: EarthClipFrame;
   tickRate: number;
+  /** World ticks between samples. */
+  stride: number;
   /** The first and last tick of the span. */
   first: number;
   last: number;
@@ -189,6 +196,7 @@ export function recordedClip(span: RecordedSpan): EarthClip {
     kind: 'recording',
     duration,
     tickRate,
+    sampleRate: tickRate / Math.max(1, span.stride),
     frame: { ...span.frame },
     cuts: Object.freeze(cuts),
     bytes: tape.bytes + span.ambientBytes + frameBytes,

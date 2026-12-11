@@ -1,9 +1,9 @@
 /** Deterministic apron parking and bounded residency; aircraft belong to the host's flight world. */
 import type { TypeLibrary } from '@bendyline/molen-kernel/content';
-import type { AircraftData } from '@bendyline/molen-schema';
 import { pointInPolygon, type TerrainSemanticPoint } from '@bendyline/molen-terrain/kernel';
 import { compassBearing, type EarthPlace, haversineDistance } from './airfields';
 import type { EarthAirport, EarthAirportLayout, EarthAirports } from './airports';
+import { earthTypeSummary } from './type-catalog';
 
 export interface EarthAirportStand extends EarthPlace {
   id: string;
@@ -114,8 +114,10 @@ export function planAirportApron(
   const available = new Set(types.idsWith('aircraft'));
   const choices = fleets[profile].flatMap((kind) => {
     const type = `molen.entities.aircraft.${kind}`;
-    if (!available.has(type) || !types.components(type).mountable) return [];
-    const { spec } = types.component<AircraftData>(type, 'aircraft');
+    if (!available.has(type) || !types.hasComponent(type, 'mountable')) return [];
+    // Sizes from the summary: the type itself is read when one is parked (`EarthAircraft.stage`).
+    const spec = earthTypeSummary(types, type);
+    if (spec.length === undefined || spec.span === undefined) return [];
     // Fleet category alone does not guarantee a usable runway.
     if (length < Math.max(450, spec.length * 45)) return [];
     return [
@@ -322,6 +324,12 @@ export interface EarthAirportPopulationHost {
   spawn(stand: EarthAirportStand): boolean | Promise<boolean>;
   remove(id: string): void;
   pose(id: string): (EarthPlace & { occupied: boolean; speed: number }) | undefined;
+  /**
+   * Whether something else has taken a stand's ground (a map override stands there). Such a stand
+   * is left empty, and an aircraft parked on it is removed as one out of range is (a taken one
+   * stays its taker's).
+   */
+  blocked?(stand: EarthAirportStand): boolean;
 }
 
 /** A taken aircraft remains the same host-owned entity and its original stand stays empty. */
@@ -384,7 +392,12 @@ export class EarthAirportPopulation {
         if (this.disposed || generation !== this.generation) return;
         const desired = plans
           .flat()
-          .filter((s) => !this.claimed.has(s.id) && haversineDistance(observer, s) < 1800)
+          .filter(
+            (s) =>
+              !this.claimed.has(s.id) &&
+              haversineDistance(observer, s) < 1800 &&
+              this.host.blocked?.(s) !== true,
+          )
           .sort(
             (a, b) =>
               haversineDistance(observer, a) - haversineDistance(observer, b) ||

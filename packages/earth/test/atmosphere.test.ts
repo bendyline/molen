@@ -4,11 +4,14 @@ import { describe, expect, it } from 'vitest';
 import {
   createEarthFog,
   createEarthSky,
+  earthDomeHorizon,
+  earthDomeSky,
   earthStreamDistance,
   earthSunDirection,
   updateEarthFog,
 } from '../src/client/atmosphere';
 import { earthEnvironment } from '../src/client/earth-view';
+import { EARTH_LIGHTING, EARTH_SKY_DOME, EARTH_SKY_PALETTE } from '../src/client/look';
 import { earthPerformanceTier } from '../src/client/performance';
 
 describe('earth horizon visibility', () => {
@@ -102,6 +105,43 @@ describe('sun placement', () => {
     expect(aimed.sun?.direction).toEqual([1, 2, 3]);
     // Unplaced skies keep the stock rig.
     expect(earthEnvironment(undefined).sun?.direction).toEqual([-6, 10, 4]);
+  });
+
+  it('with aerial perspective, closes only the last stretch of what streams', () => {
+    const fog = createEarthFog('webgl');
+    updateEarthFog(fog, 60_000, 150, true);
+    // The haze shapes the middle distance; the linear fog only hides the streamed edge.
+    expect(fog.far).toBe(20_000);
+    expect(MathUtils.smoothstep(10_000, fog.near, fog.far)).toBe(0);
+    expect(MathUtils.smoothstep(20_000, fog.near, fog.far)).toBe(1);
+    updateEarthFog(fog, 60_000, 8_000, true);
+    expect(fog.far).toBe(48_000);
+    expect(fog.near).toBeCloseTo(48_000 * 0.7);
+  });
+
+  it('draws the dome sky from the same sun, with the shared rig under the style', () => {
+    const dome = earthEnvironment({
+      sky: { model: 'dome', sunElevation: 38, sunAzimuth: 225, palette: { sun: '#ffeccf' } },
+    });
+    expect(dome.sky?.mode).toBe('custom');
+    if (dome.sky?.mode !== 'custom') throw new Error('expected a custom sky');
+    expect(dome.sky.sunBody.direction).toEqual(earthSunDirection(38, 225));
+    expect(dome.sky.palette?.sun).toBe('#ffeccf');
+    expect(dome.sky.palette?.dayZenith).toBe(EARTH_SKY_PALETTE.dayZenith);
+    expect(dome.sky.lighting?.sunIntensity).toBe(EARTH_LIGHTING.sunIntensity);
+    expect(dome.sky.dome?.brightness).toBe(EARTH_SKY_DOME.brightness);
+    // The fixed sun's direction stays readable for night and shadow decisions.
+    expect(dome.sun?.direction).toEqual(earthSunDirection(38, 225));
+    // A host's own sky wins; the physical model adds none.
+    const own = {
+      mode: 'custom' as const,
+      sunBody: { direction: [0, 1, 0] as [number, number, number] },
+    };
+    expect(earthEnvironment({ sky: { model: 'dome' }, environment: { sky: own } }).sky).toBe(own);
+    expect(earthEnvironment({ sky: { sunElevation: 30 } }).sky).toBeUndefined();
+    expect(earthDomeSky({ domeBrightness: 0.6 }, [0, 1, 0]).dome?.brightness).toBe(0.6);
+    const horizon = earthDomeHorizon({ palette: { dayHorizon: '#ffffff' }, domeBrightness: 0.5 });
+    expect(horizon.r).toBeCloseTo(0.5);
   });
 
   it('streams terrain to where the haze completes in the frame corners, within the tier', () => {

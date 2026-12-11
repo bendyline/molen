@@ -7,34 +7,35 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 106.835578,
-    "latitude": -6.24182
+    "longitude": 106.83560103178024,
+    "latitude": -6.241798918544379
   },
-  "visualBrief": "A shallow pale geodesic shell over a broad arched blue curtain wall, round podium and road-facing columned entrance.",
+  "visualBrief": "A rounded silver diamond-paneled dome above a curved blue façade, stacked louvers, and slender columns supporting the swept entrance canopy.",
   "sourceFacts": {
     "heightMeters": 31,
-    "roofWidthMeters": 57,
-    "roofDepthMeters": 46,
+    "roofWidthMeters": 50.6,
+    "roofDepthMeters": 49.2,
+    "foundationSkirtMeters": 8,
     "conventionHallSquareMetersPublished": 1797,
     "conventionCeilingMetersPublished": 15,
     "lowerExhibitionHallSquareMetersPublished": 1408
   },
   "actualBounds": {
     "min": [
-      -30.899999618530273,
-      0,
-      -29.100000381469727
+      -33.14714813232422,
+      -8,
+      -34
     ],
     "max": [
-      30.899999618530273,
+      45,
       31,
-      36
+      33.199214935302734
     ]
   },
   "size": [
-    61.79999923706055,
-    31,
-    65.10000038146973
+    78.14714813232422,
+    39,
+    67.19921493530273
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -69,7 +70,13 @@
     "https://mddb.apec.org/Documents/2019/SMEWG/WKSP1/19_smewg_wksp_007.pdf#page=8",
     "https://kop.go.id/uploads/laporan/1727019332_Buku_7_Reformasi_BLU_LPDB-KUMKM_dan_SMESCO_Modal_Lancar__Jualan_Gencar.pdf#page=125",
     "https://commons.wikimedia.org/wiki/File:SMESCO_Gatot_Subroto_(Juni_2024).png",
+    "https://commons.wikimedia.org/wiki/File:Gedung_SMESCO,_UKM_Gallery_-_panoramio.jpg",
     "https://alexandra.bridestory.com/raw/upload/assets/smesco-event-fact-sheet_0k-X_dAR0-d2.pdf#page=4",
+    "https://alexandra.bridestory.com/raw/upload/assets/smesco-event-fact-sheet_0k-X_dAR0-d2.pdf#page=35",
+    "https://smesco.indonesia-product.com/smesco-building/",
+    "https://www.openstreetmap.org/way/484855155",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
     "https://alexandra.bridestory.com/raw/upload/assets/smesco-event-fact-sheet_0k-X_dAR0-d2.pdf#page=21",
     "https://www.wikidata.org/wiki/Q66003871",
     "https://id.near-place.com/brp-smesco-nareswara-ballroom-gedung-smeco-convention-hall-jl-gatot-subroto-kav-94-rt11rw3-pancoran-rt11rw3-pancoran",
@@ -77,15 +84,15 @@
     "https://whc.unesco.org/en/statesparties/id/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      106.835578,
-      -6.24182
+      106.83560103178024,
+      -6.241798918544379
     ],
-    "heading": 3.141592653589793,
+    "heading": 2.705260340591211,
     "groundModelY": 0,
-    "source": "https://id.near-place.com/brp-smesco-nareswara-ballroom-gedung-smeco-convention-hall-jl-gatot-subroto-kav-94-rt11rw3-pancoran-rt11rw3-pancoran",
-    "note": "The APEC and Indonesian ministry photos put the dome west of the office tower along the public Gatot Subroto frontage. The dated 2024 photograph records its camera position northeast of the hall. Local +Z faces the road approximately north, so the draft heading is pi radians."
+    "source": "https://www.openstreetmap.org/way/484855155",
+    "note": "The anchor follows the visible center of the round podium in georeferenced imagery. The heading puts local +Z between the two mapped hall entrances on the Gatot Subroto forecourt. The 2010 and 2024 photographs show the public façade from east and northeast."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -120,8 +127,8 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.21,
-        "metallic": 0.21
+        "roughness": 0.31,
+        "metallic": 0.16
       }
     },
     "authoredLevels": {
@@ -156,8 +163,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.21,
-            "metallic": 0.21
+            "roughness": 0.31,
+            "metallic": 0.16
           }
         }
       },
@@ -192,8 +199,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.21,
-            "metallic": 0.21
+            "roughness": 0.31,
+            "metallic": 0.16
           }
         }
       },
@@ -228,51 +235,51 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.21,
-            "metallic": 0.21
+            "roughness": 0.31,
+            "metallic": 0.16
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior spans and apex height are estimated from the dome geometry, the venue's area and inside clear heights, and the built photographs.",
-    "The model covers the domed hall and its immediate podium entry. The independently identifiable office tower and campus circulation remain outside the recipe.",
-    "The convention venue point is provisional. The exact shell centre, rotated alignment and foundation clearances require native map data."
+    "Exterior spans are estimated from imagery, the published hall plan and the actual façade. The 31 m crown height is an architectural estimate.",
+    "The model covers the domed hall and its immediate podium entry. The adjoining promenade and office tower retain native map geometry.",
+    "The foundation extends below model grade to meet the descending terrain behind the hall. Its depth and the near-level forecourt are visual reconstructions."
   ],
   "qaCameras": [
     {
       "name": "gatot-subroto-approach",
       "position": [
-        -42,
-        24,
-        68
+        -32,
+        17,
+        72
       ],
       "lookAt": [
-        0,
-        12,
-        2
+        3,
+        13,
+        1
       ],
       "fov": 45
     },
     {
       "name": "roof-shell",
       "position": [
-        45,
+        42,
         75,
-        -49
+        -41
       ],
       "lookAt": [
-        0,
+        4,
         13,
         -2
       ],
       "fov": 48
     },
     {
-      "name": "blue-glazed-arch",
+      "name": "blue-glazed-front",
       "position": [
         3,
         11,
@@ -286,16 +293,16 @@
       "fov": 46
     },
     {
-      "name": "front-colonnade",
+      "name": "forecourt-step-and-canopy",
       "position": [
-        17,
-        5,
-        43
+        -32,
+        2.3,
+        47
       ],
       "lookAt": [
-        1,
-        8,
-        22
+        -10,
+        7,
+        17
       ],
       "fov": 62
     }
@@ -304,10 +311,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 14724,
-    "vertices": 31560,
+    "triangles": 25859,
+    "vertices": 54517,
     "materials": 5,
-    "bytes": 1316104,
-    "sha256": "sha256:35591bba911c50ff3fe5733ab64e8bd23c9bcf684dfe5923af1e79be55713322"
+    "bytes": 2276160,
+    "sha256": "sha256:c9ae18852f49807b2b9c608effe94a45c4a7f05e7c5c34a98bfceffbb312d737"
   }
 }

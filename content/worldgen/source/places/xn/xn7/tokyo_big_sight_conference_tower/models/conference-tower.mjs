@@ -6,6 +6,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { pedestrianDeck } from './station-deck.mjs';
 
 export const towerSurfaces = {
   shell: { slot: 'wall', graph: 'metal_stainless', roughness: 0.43, metallic: 0.52 },
@@ -27,10 +28,15 @@ const titaniumSeam = [0.43, 0.37, 0.3];
 const rim = [0.58, 0.53, 0.46];
 const concrete = [0.55, 0.53, 0.48];
 const paving = [0.65, 0.62, 0.55];
-const roof = [0.3, 0.35, 0.34];
+const roof = [0.38, 0.4, 0.37];
 const glass = [0.16, 0.25, 0.28];
 const frame = [0.31, 0.35, 0.34];
 const brightFrame = [0.53, 0.56, 0.53];
+const padPaint = [0.8, 0.82, 0.76];
+const pierOffset = 24.5;
+const crownHalfWidth = 23.9;
+const crownHeight = 53;
+export const footingBottom = -0.75;
 
 function square(x, z, half, y) {
   return [
@@ -48,7 +54,7 @@ function face(out, slot, points, color) {
 /** Fine inset titanium panels over a continuous slope. The seam stays legible in closer views. */
 function skin(out, x, z, sides, detailed) {
   const neck = square(x, z, 4.7, 30.6);
-  const edge = square(x, z, 19.45, 57.52);
+  const edge = square(x, z, crownHalfWidth, crownHeight - 0.48);
   for (let side = 0; side < 4; side++) {
     const next = (side + 1) % 4;
     const a = neck[side];
@@ -83,20 +89,23 @@ function skin(out, x, z, sides, detailed) {
     }
   }
   // A continuous narrow coping leaves the flat square profile intact through every LOD.
-  loft(out, 'frame', [edge, square(x, z, 19.45, 58)], rim, { cap: false });
-  box(out, 'roof', [x - 19.4, 57.65, z - 19.4], [x + 19.4, 57.94, z + 19.4], roof);
-  box(out, 'roof', [x - 13.5, 57.94, z - 13.5], [x + 13.5, 58, z + 13.5], [0.4, 0.47, 0.45]);
+  loft(out, 'frame', [edge, square(x, z, crownHalfWidth, crownHeight)], rim, { cap: false });
+  const roofHalfWidth = crownHalfWidth - 0.05;
+  box(out, 'roof', [x - roofHalfWidth, 52.65, z - roofHalfWidth],
+    [x + roofHalfWidth, 52.94, z + roofHalfWidth], roof);
+  box(out, 'paving', [x - 4.7, 52.94, z - 4.7], [x + 4.7, 57.7, z + 4.7], concrete);
+  box(out, 'frame', [x - 4.9, 57.7, z - 4.9], [x + 4.9, 58, z + 4.9], brightFrame);
   if (!detailed) return;
   for (const side of [-1, 1]) {
-    const ridge = side * 16.9;
-    box(out, 'frame', [x + ridge - 0.11, 57.94, z - 18], [x + ridge + 0.11, 58, z + 18], rim);
-    box(out, 'frame', [x - 17.9, 57.94, z + ridge - 0.11], [x + 17.9, 58, z + ridge + 0.11], rim);
+    const ridge = side * 21.25;
+    box(out, 'frame', [x + ridge - 0.11, 52.94, z - 23], [x + ridge + 0.11, 53, z + 23], rim);
+    box(out, 'frame', [x - 22.9, 52.94, z + ridge - 0.11], [x + 22.9, 53, z + ridge + 0.11], rim);
   }
 }
 
 function pier(out, x, z, segments, detailed) {
   const ring = (y, rx, rz) => radialRing(y, rx, rz, segments, [x, z], Math.PI / segments);
-  loft(out, 'concrete', [ring(0, 5.7, 6.3), ring(7.1, 5.7, 6.3)], concrete);
+  loft(out, 'concrete', [ring(footingBottom, 5.7, 6.3), ring(7.1, 5.7, 6.3)], concrete);
   loft(out, 'frame', [ring(7.1, 5.25, 6), ring(9.1, 5.25, 6)], brightFrame);
   loft(out, 'glass', [ring(9.1, 5.15, 5.85), ring(27.3, 5.15, 5.85)], glass);
   loft(out, 'frame', [ring(27.3, 5.25, 6), ring(30.7, 5.15, 5.15)], brightFrame);
@@ -187,9 +196,9 @@ function glazedBox(out, x0, x1, y0, y1, z0, z1, detailed) {
 
 function podium(out, detail) {
   // Two plazas wrap the columns. The entrance and escalator canopy leave the tall bays open.
-  box(out, 'concrete', [-43.5, 0, -40.5], [43.5, 5.65, 35], concrete);
+  box(out, 'concrete', [-43.5, footingBottom, -40.5], [43.5, 5.65, 35], concrete);
   box(out, 'paving', [-44.5, 5.65, -41], [44.5, 6.05, 35.5], paving);
-  box(out, 'concrete', [-16, 0, 35], [16, 2.6, 41], concrete);
+  box(out, 'concrete', [-16, footingBottom, 35], [16, 2.6, 41], concrete);
   glazedBox(out, -23.7, 23.7, 6.05, 13.7, -15.7, 14.3, detail === 'master');
   glazedBox(out, -26.1, 25.1, 0.2, 5.2, -41.1, -40.6, detail === 'master');
   box(out, 'frame', [-24.5, 13.7, -16.1], [24.5, 14.25, 15.1], brightFrame);
@@ -197,27 +206,29 @@ function podium(out, detail) {
   for (const x of [-13.45, 13.45])
     box(out, 'frame', [x - 0.21, 6.05, 33.65], [x + 0.21, 11.7, 34.08], frame);
 
-  // An exterior access stair belongs to the podium. Distant tiers use fewer geometric treads.
-  const steps = detail === 'master' ? 24 : detail === 'district' ? 8 : 3;
-  for (let i = 0; i < steps; i++) {
-    const z = 35.5 + (14 * i) / steps;
-    box(out, 'paving', [-13.1, 0, z], [13.1, (6.05 * (steps - i)) / steps, z + 14 / steps], paving);
-  }
+  pedestrianDeck(out, detail);
 }
 
 function tower(out, detail) {
   const segments = detail === 'master' ? 20 : detail === 'district' ? 12 : 8;
-  for (const x of [-21.8, 21.8]) {
-    for (const z of [-21.8, 21.8]) {
+  for (const x of [-pierOffset, pierOffset]) {
+    for (const z of [-pierOffset, pierOffset]) {
       pier(out, x, z, segments, detail === 'master');
       skin(out, x, z, 11, detail === 'master');
     }
   }
   // Recess the inter-pyramid connectors below the four roof edges.
   const details = detail === 'master';
-  for (const z of [-21.8, 21.8]) glazedBox(out, -7.3, 7.3, 43.5, 54.4, z - 12, z + 12, details);
-  for (const x of [-21.8, 21.8]) glazedBox(out, x - 10, x + 10, 43.5, 54.4, -7.3, 7.3, details);
+  for (const z of [-pierOffset, pierOffset])
+    glazedBox(out, -7.3, 7.3, 43.5, 52.5, z - 12, z + 12, details);
+  for (const x of [-pierOffset, pierOffset])
+    glazedBox(out, x - 10, x + 10, 43.5, 52.5, -7.3, 7.3, details);
   box(out, 'roof', [-12.5, 43.1, -12.5], [12.5, 54.25, 12.5], roof);
+  box(out, 'paving', [-14.7, 53.25, -14.7], [14.7, 55, 14.7], concrete);
+  box(out, 'roof', [-11.2, 55, -11.2], [11.2, 55.04, 11.2], [0.29, 0.48, 0.4]);
+  for (const x of [-3.4, 3.4])
+    box(out, 'paving', [x - 0.42, 55.04, -4.8], [x + 0.42, 55.055, 4.8], padPaint);
+  box(out, 'paving', [-3.4, 55.04, -0.42], [3.4, 55.055, 0.42], padPaint);
   podium(out, detail);
 }
 

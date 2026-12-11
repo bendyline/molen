@@ -379,7 +379,7 @@ export function* gradeRoadSeparationSteps(
 
 /** The profile samples of the `index`th profiled way of a result, as the grading made them. */
 export function roadSeparationProfile(
-  result: RoadSeparationResult,
+  result: Pick<RoadSeparationResult, 'profileEnds' | 'profiles'>,
   index: number,
 ): TerrainBridgeProfileSample[] {
   const from = index === 0 ? 0 : (result.profileEnds[index - 1] as number);

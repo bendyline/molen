@@ -9,3 +9,8 @@ Editable recipe: models/recipe.json. Shared engine authoring capability: package
 Dimensions: 4.1 m long × 1.8 m wide × 1.55 m nominal height. +Y up, +Z forward; tires contact Y=0. Bright polygonal medium-fi style, flat PBR colors, no image textures or image-generation prompts. Static pieces merge by material; wheel groups preserve named spin pivots. Convex collision is derived by the importer. Geometry is a stylized generic design, not a licensed make.
 
 Uses the existing driving solver.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Chevrolet Bolt EV SIDE](https://commons.wikimedia.org/wiki/File:Chevrolet_Bolt_EV_SIDE.jpg) — Benespit, CC BY-SA 4.0 (side profile; class proportions only, from the 2026-10-29 fit)

@@ -1,9 +1,7 @@
 # Shanghai Astronomy Museum
 
-Two low overlapping orbital sweeps, a cantilevered bronze-soffit oculus, a concave glazed dish and a partially embedded metal planetarium sphere.
+Two overlapping orbital sweeps, a southwest bronze-soffit oculus, a northern glass dish and a southern planetarium sphere. The museum previews at the named main building footprint in Lingang on the retained ground.
 
-The planetarium sphere is 30 m in outside diameter. The glass dish spans 40 m. Shanghai’s published construction account gives the entry cantilever as 36 m long and up to 61 m wide. The canopy position and circular bore, roof heights and skirt outlines are reconstructed from the architect’s plan and photographs.
+Shanghai’s published construction account gives the sphere an outside diameter of 30 m, the dish a 40 m span, and the entry cantilever a 36 m span and up to 61 m width. The architect’s plans and photographs guide the canopy, roof and enclosure profiles.
 
-The model has its own portable scene and uses shared Molen surface graphs. Its geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/wt/wtq/shanghai_astronomy_museum/models/generate.mjs`
+[Model review](geometry-review.md) · [Native placement review](native-placement-review.json) · [Map controls](site-reference.json) · [Reference rights](reference-rights/sources.json)

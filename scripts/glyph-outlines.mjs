@@ -152,10 +152,10 @@ function shapesOf(contours) {
   const outerSign = Math.sign(areas[largest]) || 1;
   const outers = [];
   const holes = [];
-  contours.forEach((contour, i) => {
-    if (areas[i] === 0) return;
-    (Math.sign(areas[i]) === outerSign ? outers : holes).push(i);
-  });
+  for (const [i, signed] of areas.entries()) {
+    if (signed === 0) continue;
+    (Math.sign(signed) === outerSign ? outers : holes).push(i);
+  }
   const shapes = outers.map((i) => ({ outer: i, holes: [] }));
   for (const h of holes) {
     const probe = flat[h].slice(0, 3);

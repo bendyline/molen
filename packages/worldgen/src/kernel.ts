@@ -112,6 +112,15 @@ export type { LotBuildingPlan, LotPlanChoice, LotPlanKind } from './kernel/lot-p
 export { createLotBuildingPlan, LOT_PLAN_KINDS } from './kernel/lot-plans';
 export type { BuilderMark } from './kernel/mesh-buffers';
 export { MeshBufferBuilder } from './kernel/mesh-buffers';
+export type {
+  ModelNight,
+  ModelNightBeam,
+  ModelNightEffect,
+  ModelNightGlow,
+  ModelNightSelect,
+  ModelNightSurface,
+} from './kernel/model-night';
+export { MODEL_NIGHT_EFFECTS, MODEL_NIGHT_LIMITS } from './kernel/model-night';
 export { type PlantSeason, seasonalPlantId, seasonalPlantPresets } from './kernel/plant-seasons';
 export type { PlantPreset } from './kernel/plant-types';
 export { isSoftPlant, plantPresetSchema } from './kernel/plant-types';
@@ -146,6 +155,7 @@ export type {
   ScatterLod,
   ScatterPopulation,
   ScatterRule,
+  ScatterSurfaceSeason,
   ScatterTint,
 } from './kernel/scatter-types';
 export { registerWorldgenSchemas } from './kernel/schema';
@@ -161,6 +171,7 @@ export {
   unit01,
   WORLDGEN_SEED_SCHEME,
 } from './kernel/seed';
+export type { Stoop } from './kernel/stoops';
 export { validateStylePack } from './kernel/stylepack-schema';
 export type {
   StylePackAttribution,
@@ -168,6 +179,7 @@ export type {
   StylePackDoc,
   StylePackImport,
 } from './kernel/stylepack-types';
+export { hemisphereMonth, surfaceInMonth, surfaceSeason } from './kernel/surface-seasons';
 export { readTurfRow, sampleTurfCover, turfCoverArea } from './kernel/turf';
 export type {
   BoardFace,
@@ -187,6 +199,7 @@ export type {
   MeshGroup,
   ModelPlacementRequest,
   NearPlacements,
+  NightRow,
   PlacementSet,
   RGB,
   ScatterExclusion,
@@ -211,6 +224,7 @@ export {
   BUILDING_CROWNS,
   emptyWorldgenStats,
   FLAT_GROUND,
+  NIGHT_ROWS,
   PLACEMENT_STRIDE,
 } from './kernel/types';
 
@@ -223,6 +237,7 @@ registerWorldgenComponents();
 
 export type { QueuedBuilding, WorldgenBatchInput, WorldgenBatchOutput } from './kernel/batch';
 export {
+  coveredParts,
   generateWorldgenBatch,
   generateWorldgenBatchSteps,
   hashWorldgenOutput,
@@ -250,6 +265,8 @@ export {
   SHARED_MATERIAL_MEANS,
 } from './kernel/distant-look';
 export type { FacadeBands, FacadeStats, FacadeWindows } from './kernel/facade';
+export type { GlassTintName } from './kernel/glass-tint';
+export { GLASS_TINTS, glassTone } from './kernel/glass-tint';
 export type { GlbMaterialMeta, GlbSharedSurface } from './kernel/glb';
 export { encodeGlb } from './kernel/glb';
 export type { HeightGrid } from './kernel/heights';
@@ -263,17 +280,61 @@ export type {
 export { createWorldgenIndex } from './kernel/index-query';
 export type { WorldgenHandle } from './kernel/install';
 export { installWorldgen, worldgenIndexOf, worldgenScriptApi } from './kernel/install';
+export type {
+  PlateArt,
+  PlateBox,
+  PlateHolder,
+  PlateLayer,
+  PlateMesh,
+  PlatePlacement,
+  PlateSerialStyle,
+  PlateText,
+} from './kernel/plate-mesh';
+export { buildPlateMesh } from './kernel/plate-mesh';
 export type { PropPlacement } from './kernel/props';
 export type { BuildingRecipe, RecipePart, RecipeProp, RecipeRoof } from './kernel/recipe';
 export { buildingMetrics, MAX_PARAPET_HEIGHT } from './kernel/recipe';
 export type { SignMeshBuffers, SignPlacement } from './kernel/sign-mesh';
-export { buildSignMesh, signMeshTransferables } from './kernel/sign-mesh';
-export { type StandInOptions, standInPlacement } from './kernel/stand-in';
-export type { ResolvedStylePack, StylePackDocumentReader } from './kernel/stylepack';
+export { buildSignMesh, SIGN_EMITTER_STRIDE, signMeshTransferables } from './kernel/sign-mesh';
+export type {
+  BoardLight,
+  SignEffect,
+  SignHours,
+  SignLight,
+  SignNightBytes,
+} from './kernel/sign-night';
 export {
+  BOARD_GLOW,
+  boardLight,
+  SIGN_ANIMATED_SHARE,
+  SIGN_CLOSING_SHARE,
+  SIGN_GLOW,
+  SIGN_GLOW_MAX,
+  SIGN_HOURS,
+  SIGN_HOURS_ORDER,
+  SIGN_NEON_SHARE,
+  SIGN_SLIDE_DWELL,
+  SIGN_WASH_SHARE,
+  signEffect,
+  signEffectByte,
+  signGlowByte,
+  signInkByte,
+  signLight,
+  signOpenAt,
+} from './kernel/sign-night';
+export { type StandInOptions, standInPlacement } from './kernel/stand-in';
+export type {
+  ResolvedStylePack,
+  ResolveStylePackOptions,
+  StylePackDocumentReader,
+} from './kernel/stylepack';
+export {
+  checkAssetSidecar,
   packIdentity,
   resolveStylePackDocuments,
   stylePackAssetIndex,
   stylePackMaterialRefs,
   validateStylePackBundle,
 } from './kernel/stylepack';
+export type { TowerTopForm } from './kernel/tower-tops';
+export { TOWER_TOP_MIN_HEIGHT } from './kernel/tower-tops';

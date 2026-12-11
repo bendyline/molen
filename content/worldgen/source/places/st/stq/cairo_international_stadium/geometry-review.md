@@ -1,16 +1,18 @@
 # Cairo International Stadium geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The high and inside views show an open seating bowl, pale perimeter, blue oval track and football markings. The low view checks the uncovered outer stands and localized canopy. Detailed spectator fixtures and surrounding grounds are outside scope.
+Reviewed December 10, 2026. The current track is brick red. The upper seating is blue, with muted warm seating below. The stadium's western entrance wing and localized canopy correspond to the recent documented exterior. Field lines and the outer ring guide the measured pose. The public exterior and athletics bowl use medium-fi detail.
 
-The Cairo portal identifies a 75,000-seat Olympic stadium. Track, seating, field scale and canopy geometry are approximate from archival aerial views.
+The field center shifts 9.24 m from the original map label, and its north-northwest to south-southeast axis follows the painted pitch, about 20.87° from the north-south map axis. The mask covers Protomaps native bowl `52776558464451` including its field opening and the attached west entrance `35185606369161`. Geometry and mask clear the independent surrounding buildings at all four runtime levels.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 812 | 1000 | 1 |
-| district | 3072 | 4000 | 6 |
-| street | 8452 | 16000 | 6 |
-| closeup | 8452 | 64000 | 6 |
+Historical design research puts the pitch 13.25 m below the surrounding grounds. The retained z15 terrain spans 29.16–57.06 m within the visibly flat field. A tapered grade reconstructs the recess beneath the model and preserves the native terrain outside the stadium. Matching final shots show the full seating tiers, uninterrupted striped turf and red running track. The 42.55 m modeled turf covers the recessed ground underneath it. [Native placement evidence](native-placement-review.json).
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:493e01f262d0f6f2587c9c1b132ce215aab3a8e17c897499d956b2b6efd14788. Canonical runtime sha256:eccff73ec373a2eb3cec9b276aa57435256493af53464c0ce79244b45c34cf77.
+| Level | Triangles |
+| --- | ---: |
+| Skyline | 724 |
+| District | 2,504 |
+| Street | 8,668 |
+| Closeup | 8,668 |
 
-The named stadium way is the draft anchor. An adjoining stadium way label [31.31212,30.06906] falls about 7 m west. Footprint and signed field axis need native confirmation. Native placement remains a draft pending footprint, elevation, overlap and live visual review. [Map feature](https://mapcarta.com/28168648/Map)
+Targeted generator, asset import and scene checks validate the current source and all four runtime variants.
+
+Master hash `sha256:fc272f28deefa779a17f02e0c722bb43c644b39f9467b302cb397e09c209484e`.

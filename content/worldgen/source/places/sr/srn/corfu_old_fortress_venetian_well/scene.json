@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Venetian Well of Corfu Old Fortress",
+  "seed": "corfu_old_fortress_venetian_well",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      3.8,
+      2.6,
+      5
+    ],
+    "lookAt": [
+      0,
+      0.9,
+      0
+    ],
+    "fov": 44
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.corfu_old_fortress_venetian_well",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e8f1f9",
+            "ground": "#abb1b4",
+            "intensity": 2.2
+          },
+          "sun": {
+            "direction": [
+              60,
+              80,
+              50
+            ],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

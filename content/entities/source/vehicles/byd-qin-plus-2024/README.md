@@ -15,3 +15,13 @@ Import: molen asset import source/vehicles/byd-qin-plus-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.byd_qin_plus_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [BYD Qin Plus DM-i 2021061901](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_2021061901.jpg) — Evnerd, CC BY-SA 4.0 (front three-quarter)
+- [BYD Qin Plus DM-i 2021061902](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_2021061902.jpg) — Evnerd, CC BY-SA 4.0 (shallow side)
+- [BYD Qin Plus DM-i 2021061903](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_2021061903.jpg) — Evnerd, CC BY-SA 4.0 (front three-quarter)
+- [BYD Qin Plus DM-i 2021061904](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_2021061904.jpg) — Evnerd, CC BY-SA 4.0 (rear three-quarter)
+- [BYD Qin Plus DM-i 2021061905](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_2021061905.jpg) — Evnerd, CC BY-SA 4.0 (rear)
+- [BYD Qin Plus DM-i facelift 003](https://commons.wikimedia.org/wiki/File:BYD_Qin_Plus_DM-i_facelift_003.jpg) — JustAnotherCarDesigner, CC0 (dashboard, later facelift)

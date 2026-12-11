@@ -148,6 +148,39 @@ it also closes up within the last few meters of the camera, where its cells woul
 pixels and read as torn paper. A band opts in with `fray: 'outer' | 'inner' | 'both'` on its
 `TerrainLineBand` (outer is the edge away from the line); bridge decks keep their edges whole.
 
+### Paving tone
+
+Real paving is never one tone: a street is resurfaced a stretch at a time and every lot was laid
+and sealed at its own time, so from the air roads run from near-black fresh asphalt to pale,
+patched grey (aerial photographs of Tokyo and Seattle spread their roads over L* 25–70 and 0–80,
+where one flat road color drew a single peak at L* 40–50). Each stretch of paved road therefore
+takes a tone of its own, a linear-light factor `2^(s × pavingTone)` with `s` uniform in −1…1
+(`terrainPavingTone`): symmetric in stops, so the median stays the style's `road` color. A
+stretch is the part of the street inside one cell of a lattice of `TERRAIN_PAVING_STRETCH` (80 m)
+squares in world space, turned `TERRAIN_PAVING_TURN` (about 23°) off north so grids running
+north–south or east–west still cross its lines: a street changes tone at a quad joint every 60–110
+m, and the same street in the neighboring tile or at a coarser level takes the same tones. A
+stretch toned at or under `TERRAIN_PAVING_FRESH` (0.7) is fresh asphalt, drawn one wear grade
+better kept. Turning circles, a freeway's paved shoulders, lane paint and junction markings take
+the tone of the stretch they lie on (a marking fading under a pixel fades into that tone:
+`terrainPaintBeneath(beneath, tone)`). Each parking lot takes one tone, from the lattice cell its
+middle lies in with tones of its own (`terrainPavingAreaTone`), and its fringe and bay lines fade
+into it; a lot a tile edge cuts may change tone there.
+
+The tone is `pavingTone` on the surface style, in stops either way (0–2): 1
+(`TERRAIN_PAVING_TONE`) when unset, 0 for the 1910 style's dirt. It is computed while a tile's
+surfaces are built, into the vertex colors and a marking's `beneath`, so it costs nothing per frame
+on either backend. Your own bands take it with `appendTerrainLineBand(builder, path, band, { tone })`,
+a function of tile-local X/Z read at the line's centre halfway along each quad. Paved land cover
+drawn by the ground material (near-neutral grey ground) takes a lot-scale tone in the shader
+instead (see [medium-fi](medium-fi.md)).
+
+Measured against aerial photographs of six dense sites each in Tokyo and Seattle (December
+2026), the distance between the World's and the photographs' color classes on land fell from
+0.183 to 0.154 in Tokyo and from 0.261 to 0.241 in Seattle with roads at 1.2 stops, where one flat
+tone had moved pixels only between grey classes; at 1.2 Seattle's downtown drew too much light
+grey, so the default is 1.
+
 Maps often stop a cul-de-sac street at the bulb's near edge, or simply stop it, and trace only
 the sidewalk wrapping round the end. Where a street dead-ends and a mapped footway rings most of a
 circle about its end (rays from candidate centers meet the footway's inner edge at similar
@@ -160,10 +193,14 @@ Roads overlap wherever they meet: at a junction, at the corners of their sidewal
 median. Their paving never shares a plane there, or which road drew on top would change pixel by
 pixel as the camera moved: the widest road keeps its nominal heights, and each road overlapping
 another sits one or more 2 mm steps lower, asphalt, sidewalks, curbs and paint alike
-(`SurfaceNetwork.stackRoads`). There are four levels; where a crowded road finds them all held, it
+(`SurfaceNetwork.stackRoads`). There are five levels; where a crowded road finds them all held, it
 shares the one whose roads lie beside the fewest meters of it, so a busway mapped down an avenue's
 median lane shares a level with a side street at one crossing, never with the avenue along its
-length. A mapped line that would lie on itself becomes separate roads: where
+length, and there its paving is cut away beneath the side street's rather than lying in its plane
+(`SurfaceNetwork.clipUnder`); tracks are stacked and cut with the roads they overlap. A road's own
+layers (shoulder, asphalt, tram rails, paint, junction markings) lie at least a centimeter apart,
+more than the stacking spans, so one road's never meets another's. A mapped line that would lie on
+itself becomes separate roads: where
 it doubles back more sharply than a band can miter, as two one-way carriageways joined where a
 divided road narrows do, and at the vertex its own end returns to, as a cul-de-sac mapped up the
 street and round a loop back to its middle does. A stall line two parking bays share is painted once.
@@ -220,7 +257,9 @@ curb and a red flag), about a third of them with a pair of wheeled bins beside i
 hydrants (1,200 boxes) and mailboxes and bins (4,800) have
 per-tile budgets of their own, enough to furnish every street of a dense suburban tile.
 Placement is fixed per road, skips junctions, buildings and other roads, and draws in the same
-instanced box batch as the lights (`streetFurniture` in the surface stats).
+instanced box batch as the lights (`streetFurniture` in the surface stats). A pole slides along
+the street, up to 4.5 m, to clear a [street tree](#street-trees), and a mailbox or bin within
+about a meter and a half of a tree's trunk is left out.
 
 Lamps and utility poles stand on the ground, so none is placed where a deck would pass through
 it: under a bridge's slab lower than the lamp's head (a mast arm stands about 7.5 m, a post-top
@@ -306,6 +345,7 @@ await surfaces.setOptions({
   layout checks keep bays out of mapped aisles, holes, buildings and water. Cars are drawn from
   `details.parkedVehicles`, a list of `{ id, spec }` a host builds from loaded vehicle types (the
   world explorer uses the `molen.entities` pack's, in type order); without it no cars are parked.
+  Residential streets park cars along one curb too (see [Curbside parking](#curbside-parking)).
 - A bridge's mapped outline is not paved land. OpenStreetMap outlines many bridges
   (`man_made=bridge`), and the Protomaps basemap files that outline as a `pedestrian` land-use
   area, so it was once paved at ground level under the deck: a pale strip across the road or
@@ -320,7 +360,10 @@ await surfaces.setOptions({
   12 units of overlap and half the shorter run. This also fills wedges where access roads meet.
   Without this evidence, the fallback requires three parallel runs at least 28 units long,
   9–26 units apart, with at least 20 units of overlap and half the shorter run. Nearly straight
-  fragments are joined before measuring; aisle pairs across ordinary streets are rejected.
+  fragments are joined before measuring; aisle pairs across ordinary streets are rejected. Runs
+  are only compared with runs within reach, so an array of aisles is found wherever it lies in a
+  tile, however many other service roads the tile holds (a stadium's lots beside an industrial
+  district).
 - Bounded service-road loops also infer pavement when their connected courts have parking tags,
   a commercial site, or a nearby building of at least 240 square world units outside residential
   land use. This covers office loops and small entrance courts without paving an entire property.
@@ -330,9 +373,17 @@ await surfaces.setOptions({
   tunnels and other road layers do not supply inference geometry.
 - Inferred areas are clipped to the site or tile and cut around buildings, water, existing parking,
   and mapped vegetation, playgrounds and sports fields. New loop fills also exclude residential
-  land use. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
+  land use. Lots are clipped apart (one per group of touching strips), so a lot the polygon
+  clipper cannot resolve costs only itself. This is a visual inference, not surveyed parking geometry; disable `inferParking` to
   use only mapped lots. Large unclassified buildings can still be mistaken for commercial premises,
   and repeated aisle patterns can occur in residential developments too.
+- Farm and forest tracks (OpenStreetMap `highway=track`) are dirt lanes 3 m wide with wheel ruts
+  and no shoulders: their frayed edges meet the field or forest floor. The Protomaps basemap files
+  them with footpaths (`kind: path`, `kind_detail: track`), OpenMapTiles as class `track`; both
+  are paths to the painter and the transport graphs (`transportKind`; `isTrackTransport`). Tiles
+  rarely carry `surface`, so an untagged track is unpaved; one tagged paved (`concrete:plates`,
+  `asphalt`, …) keeps a path's paving (`isUnpavedTransport`). A footpath is unpaved only when
+  tagged so, and never rutted.
 - `unpavedAlleys: true` on a style draws residential back alleys as dirt lanes, with wheel ruts
   and ragged edges, for regions where most alleys are unpaved (the world explorer sets it for
   Yuma). Few tiles say which service road is an alley: the Protomaps basemap keeps OpenStreetMap's
@@ -391,6 +442,132 @@ fixtures and signal lenses beyond 900 m, lane markings and parked cars beyond 1.
 span a pixel or less, yet from a jet a view held a few hundred such draws for tiles kilometers
 away. Each mesh carries its distance as `userData.detailDistance`; the call does nothing until the
 camera has moved 25 m or tiles have changed, and detail shows again as the camera nears.
+
+## Street trees
+
+Built-up streets get trees beside them, where the region grows them: on some stretches a planted
+row along each side, and on most a few trees in the front yards. The sites come from `planStreetTrees(tile, frame, options)` in `@bendyline/molen-terrain/kernel`, a pure
+function the surface and the Earth worldgen both call: the worldgen plants the trees, and the
+surface keeps its utility poles, mailboxes, bins and curbside cars clear of them.
+
+```ts
+import { planStreetTrees } from '@bendyline/molen-terrain/kernel';
+
+const sites = planStreetTrees(tile, { tileSize: 400, origin, metersPerUnit }, { sidewalkWidth: 1.8 });
+// [{ x, z, street: 'local', planting: 'yard', height: 10.4, crown: 6.1, identity: 'street-tree:…', species, seed }, …]
+```
+
+- **Which streets.** Paved residential and minor streets (`local`), tertiary, secondary and
+  primary roads (`arterial`) and unclassified roads, along the stretches whose frontage is built
+  up, by the same test as sidewalks. Motorways, trunks, service roads, paths, ramps, bridges and
+  tunnels get none.
+- **Row or yards.** Most streets are not planted as rows: their trees stand in the front yards,
+  wherever each owner put one. Each stretch of a street (a 480 m cell anchored in the world, per
+  street name) is a planted row on both sides with chance `rows` (default 0.2) for residential
+  streets, twice that for arterials and half for unclassified roads; the rest are left to their
+  yards. `planting` says which (`pit` for either, in a town centre: below). The shares are a prior,
+  the same everywhere: the map does not say which streets a town planted (Protomaps' tiles carry
+  no `natural=tree`), so a centre whose streets are all planted and one whose streets are bare
+  draw the same share.
+- **Spacing.** Sites lie about 9.5 m apart on arterials, 11 m on residential streets and 13 m on
+  unclassified roads. A row plants them, with about one site in twelve empty, and `fill` (default
+  0.8) leaves whole 80 m patches of frontage unplanted, so a row has gaps as a real one does. A
+  yard tree stands at about one site in five (`yards`, default 0.2), moved up to 40% of the
+  spacing along the street from it, so no two line up.
+- **Setback.** A row stands behind the curb and the sidewalk: the road's half width, the 0.18 m
+  curb, the sidewalk and 1.35 m more. Where the sidewalk is mapped as its own footway within 30°
+  of parallel, the row stands in the middle of the planting strip between the curb and that
+  footway, and none stands where the strip is narrower than 0.8 m. A yard tree stands as far
+  back as a row would, or behind a mapped footway, and up to 6 m further into the yard.
+- **Pits in a town centre.** Where a building stands at the back of the walk, a row's verge and
+  the yard are under it, and the sidewalk is the only ground a street's trees can grow in. A row
+  tree whose verge is within 2 m of a wall, or a yard tree whose stretch has no yard (its verge
+  built over too), stands instead in a pit 1 m behind the curb (`planting: 'pit'`), if the
+  building line leaves 2 m beside the trunk and no mapped footway runs at the curb. A pit keeps
+  the share its stretch chose (a row's patches, a yard's one site in five), so a centre keeps the
+  trees its streets would have had, not more; before pits it lost the yards' share entirely
+  (downtown Seattle: 12 trees from about 1,600 yard sites, December 2026). A yard tree that meets
+  a house deeper in a yard whose verge is free is lost, as before: that is the owner's tree. The
+  Earth worldgen gives a pit the row's species.
+- **Clearance.** Other streets by their half width plus 7.5 m (corners and sight lines),
+  motorways 9 m, service roads and driveways 3.5 m, tracks 3 m. Mapped trees keep 5 m plus half a
+  crown, lamps 2.5 m, signals 10 m, crossings 6 m and bus stops 7 m. No tree stands in water, on
+  paved land (parking, plazas) or within 2 m of a wall, and near a wall its crown narrows.
+- **Size.** About 10 m tall on local streets and 12 m on arterials: a row's trees 15% either way,
+  yard trees, of every age, from 30% shorter to 25% taller.
+- **Identity and seams.** Sites lie on a grid anchored in the world along each street's main
+  direction (a yard tree moved from it by hashes of the grid site), and a site belongs to the
+  tile it falls in, so neighboring tiles agree on the trees and the same tile cut differently
+  plants the same trees. `identity` is `street-tree:` and the
+  site's projected position in decimeters, stable when the metric frame changes.
+
+The Earth worldgen (`streetTreeRequests` in `@bendyline/molen-worldgen-earth/kernel`) gives each
+site a species from the regional ecology: the broadleaves and palms at least 5 m tall that its
+scatter rules grow there, each in its own form (no spreading or slender variants). A row takes
+the `street_trees`, `park` or `home_canopy` rule's trees, in that order of preference, with the
+planted street forms (`street_*` and `avenue_*` presets) three times as likely; a yard tree takes
+the `home_canopy` rule's, else the `park` rule's. Each finest tile plants one species for its
+rows and one for its yards, read from the ecology at its middle, and a coarser tile gives each
+site its finest tile's species, so the tree is the same at every level. Every species is one more
+instanced batch in each tile, and near the camera a batch divides into many draws, so one species
+to a planting keeps the cost to two batches at most; where the yards' scatter plants the same
+model, the street trees join its batch. A region
+whose ecology grows no such tree plants none, and neither does a view without regional ecology.
+Street trees are placed ahead of the scatter,
+so they take at most a quarter of a finest tile's instance budget (`maxInstances`) and the
+forests and yards keep the rest; one level coarser they take at most 15% and plant 40% of the
+sites, the same trees the finer tile plants. Yard trees and shrubs keep off their trunks.
+
+Turn them off with `createEarthWorldgen({ streetTrees: false })` (or `streetTrees: false` on
+`createWorldgenSemanticRenderers`, `features.streetTrees` on the batch adapter). On the surface,
+`details.streetTrees: false` lets the furniture stand where trees would have.
+
+## Curbside parking
+
+Residential streets keep a parking lane along one curb, and the surface parks cars in it. Ambient
+traffic narrows its lanes to the rest of the street, so no simulated car drives through a parked
+one (see [Ambient life](ambient-life.md#the-transport-network)). Both read the rules from
+`curbParkingReserve` and `curbParkingSide` in `@bendyline/molen-terrain/kernel`.
+
+- **Which streets.** Paved residential streets on the ground (no bridge, tunnel or ramp) mapped
+  without a lane count, where `CURB_PARKING_LANE` (2.1 m) along one curb still leaves a lane of
+  `CURB_TRAFFIC_LANE` (2.5 m, room for a full-size pickup or van) each way on a two-way street, 5 m
+  in all, or 2.75 m on a one-way one. So a two-way street needs 7.1 m: one mapped without a width
+  (6 m, the residential default) parks only when it is one-way. Two lanes of 1.95 m beside the
+  parking lane ran a pickup's side over the far curb. Only built-up stretches get cars.
+- **Which curb.** One per street, fixed in the world rather than by the way its line was drawn:
+  the curb that faces about east-southeast (`CURB_PARKING_AXIS`, 20° south of east). A street's
+  name may swap it for the other curb, so neighboring streets differ. A street that changes curb
+  along its length, or runs within about 15° of the axis, parks on neither, and traffic keeps its
+  lanes centred there too (`curbParkingLineSide` over the whole joined line decides for both).
+- **The cars.** One space every 6.3 m, starting 8 m from each end. Cars only, from
+  `details.parkedVehicles` (more than 1 m and at most 2 m wide, 5.6 m long and 2.3 m tall), in
+  their regional colors, each with its outer side 0.2 m off the curb face. They face the way the
+  traffic beside them runs: along the line of a one-way street; on a two-way street, with the
+  traffic at the curb of the region's driving side and against the line at the other.
+- **Gaps.** None within 12 m of a junction, at a driveway, alley or side street, where a footway
+  crosses, within 5 m of a hydrant, 15 m of a bus stop or 9 m of a crossing or signal, or beside
+  a street tree.
+- **Occupancy.** `details.curbParkingOccupancy` (default 0.45) is the share of spaces taken. It
+  varies block by block (60 m) from about half to one and a half times that.
+
+Curbside cars draw in the same merged mesh as the lot cars, one draw a tile, and count in the
+surface stats as `curbCars` (and in `parkedCars`). Their budget is `details.maxCurbCarsPerTile`, by default twice
+`maxFixturesPerTile`: 120 a tile at Economy in an Earth view, 320 at Balanced and 600 at High.
+Where a tile parks more, it thins them evenly across all its streets, as a lower occupancy
+would, so a lower quality shows some of the cars a higher one does and none elsewhere. A
+tile's curbs hold hundreds of cars, so they are offered to the vehicle system only near the
+player: the tile group's `userData.vehiclesNear(position)` (`curbCarsNear`) returns the nearest
+48 within 60 m, which become vehicle entities a player can bump or board. The Earth view draws
+those within 12 m with their full models, where lot cars get them within 45 m (see
+[Regional fleets](regional-fleets.md)). Lot cars in `userData.vehicles` all become entities
+within 300 m. `userData.curbVehicles` lists the curbside
+placements, and `details.curbParking: false` leaves the curbs empty.
+
+> [!NOTE]
+> The vector tiles the decoder reads carry no street-parking tags (OpenStreetMap's
+> `parking:left`, `parking:right` and `parking:both`), so which streets park, and on which side,
+> is inferred.
 
 ## Signage data in PMTiles
 

@@ -22,7 +22,7 @@ describe('createLandmarkLibrary', () => {
   it('builds the default library from its documents', async () => {
     const lib = createLandmarkLibrary(await docsFromDisk());
     expect(lib.version).toBe(3);
-    expect(Object.keys(lib.signDesigns)).toHaveLength(53);
+    expect(Object.keys(lib.signDesigns)).toHaveLength(57);
     expect(lib.signDesigns.grocery).toEqual(lib.get('sign.grocery')?.sign);
     expect(lib.get('sign.grocery')?.generator).toBe('sign');
     expect(lib.get('nope')).toBeUndefined();

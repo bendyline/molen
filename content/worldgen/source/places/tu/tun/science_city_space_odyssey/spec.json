@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 88.3969,
-    "latitude": 22.54044
+    "longitude": 88.3968959748745,
+    "latitude": 22.540446879981545
   },
-  "visualBrief": "The sandy theater dome rises above its terracotta drum, with red diagonal braces and a low radial glazed entrance ring.",
+  "visualBrief": "A smooth buff theatre dome with tilted terracotta bands, a low angular pavilion and an open orange canopy rising above the north garden.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the oval entrance projection and the visitor approach.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the open orange canopy and north garden. +Y is up.",
+    "origin": "Model datum beneath the mapped dome centre"
   },
   "sourceFacts": {
     "scienceCentreOpened": 1997,
@@ -21,26 +21,32 @@
     "interiorProjectionDomeTiltDegrees": 23,
     "projectionSystemRenewed": 2019
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original, meter-scale exterior based on the mapped roof, aerial outline and contractor’s daylight photograph.",
   "referencePages": [
     "https://sciencecitykolkata.org.in/about-us/timeline/",
     "https://ncsm.gov.in/media/press-release/fulldome-3d-digital-theatre-inaugurated-at-science-city-kolkata",
     "https://commons.wikimedia.org/wiki/File:Science_City_Kolkata_19970610-036.jpg",
-    "https://www.mouthshut.com/product-reviews/Science-City-Kolkata-Photos-925642372",
     "https://mapcarta.com/N13020902787",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://cosmosengg.in/projects/civil",
+    "https://sciencecitykolkata.org.in/attractions/space-odyssey/",
+    "https://sciencecitykolkata.org.in/wp-content/uploads/2025/09/Tendernotice_1-4.pdf#page=42",
+    "https://www.openstreetmap.org/way/581572126",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      88.3969,
-      22.54044
+      88.3968959748745,
+      22.540446879981545
     ],
-    "heading": 0.38,
+    "heading": -3.133165898932372,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N13020902787",
+    "datum": "sea-level",
+    "elevation": 6.85,
+    "source": "https://www.openstreetmap.org/way/581572126",
     "sourceDocument": "site-reference.json",
-    "note": "The named OpenStreetMap Space Theatre node supplies the draft anchor within the Science City precinct. The adjacent southeast approach informs the approximate heading. The radial footprint and the angle of the entrance apron require native verification."
+    "note": "The Space Theatre POI and dome ring locate the centre. The northern pavilion is cropped at the low roof break seen in aerial imagery. The linked Dynamotion Hall remains to the south."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -81,10 +87,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The 23 m dimension describes the internal projection surface. Exterior dome diameter, wall heights, support positions and entrance ring dimensions were estimated from published site images.",
-    "The model represents the Space Theatre mass and its immediate entrance. The other exhibition halls, lawns and separate Convention Centre are outside the model."
+    "The 23 m dimension describes the internal projection surface. The outer dome follows the approximately 31 m mapped ring. The exterior band widths and canopy height are estimated from photographs.",
+    "The authored model covers the Space Theatre and north pavilion. The shared footprint south of the roof break remains native."
   ],
   "qaCameras": [
     {
@@ -148,20 +154,20 @@
     "optimize": false
   },
   "size": [
-    45.959999084472656,
-    22.846820831298828,
-    49.869998931884766
+    42.410430908203125,
+    25.42935299873352,
+    84.52575302124023
   ],
   "actualBounds": {
     "min": [
-      -22.979999542236328,
-      0,
-      -21.739999771118164
+      -19.350431442260742,
+      -1.4500000476837158,
+      -36.5
     ],
     "max": [
-      22.979999542236328,
-      22.846820831298828,
-      28.1299991607666
+      23.059999465942383,
+      23.979352951049805,
+      48.025753021240234
     ]
   },
   "sharedSurfaces": [
@@ -182,10 +188,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4938,
-    "vertices": 9576,
+    "triangles": 2962,
+    "vertices": 8192,
     "materials": 4,
-    "bytes": 406780,
-    "sha256": "sha256:43e4fd45f08601bb823e575b3deec501e7f9f0cb622198da5cb0ec47ebaffe99"
+    "bytes": 333244,
+    "sha256": "sha256:3f5424946226f3092075e5e9fb98391392c78e0df8c7f1a5d5568186040bb218"
   }
 }

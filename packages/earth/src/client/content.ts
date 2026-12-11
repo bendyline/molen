@@ -7,11 +7,7 @@
 import { fleetCatalogSchema } from '@bendyline/molen-ambient/kernel';
 import { type AssetProvider, decodeStarCatalog, type SkyStar } from '@bendyline/molen-client';
 import type { DioramaDefinition } from '@bendyline/molen-dioramas/client';
-import {
-  createTypeLibrary,
-  type TypeChecks,
-  type TypeLibrary,
-} from '@bendyline/molen-kernel/content';
+import type { TypeChecks, TypeLibrary } from '@bendyline/molen-kernel/content';
 import {
   assembleGlyphAtlasPixels,
   type FontLibrary,
@@ -48,12 +44,14 @@ import { createStructureStream } from '@bendyline/molen-worldgen-earth/client';
 import {
   checkEcologyAtlas,
   createPlacesContent,
+  createPlateLibrary,
   createRegionalLibrary,
   createStructureIndex,
   createWildlifeRangeResolver,
   type EcologyAtlasDoc,
   type PlacesContent,
   type PlacesContentDocs,
+  type PlateLibrary,
   type RegionAtlasDoc,
   type RegionalEnvironmentDocs,
   regionalCatalogSchema,
@@ -72,6 +70,7 @@ import {
 import type { EarthFleetContent } from './fleet';
 import { type EarthLandcoverPatches, readEarthLandcoverPatches } from './landcover-patches';
 import { withModelArchives } from './model-archives';
+import { earthLowMemoryDevice } from './performance';
 import {
   type EarthRoadAlignmentDocument,
   type EarthRoadAlignments,
@@ -79,6 +78,7 @@ import {
 } from './road-alignments';
 import type { EarthRoadSignContent } from './road-signs';
 import { type EarthSiteGrades, readEarthSiteGrades } from './site-grades';
+import { readTypeLibrary } from './type-catalog';
 import { type EarthWaterFeatures, readEarthWaterFeatures } from './water-features';
 
 /** Content-pack ids an Earth view looks for. */
@@ -117,6 +117,8 @@ export function earthRailCars(types: TypeLibrary): TerrainParkedVehicle[] {
   const weights = new Map<string, number>();
   const colors = new Map<string, Set<string>>();
   for (const id of types.idsWith('ambientRole')) {
+    // Only types ready with the content: a heavy type (an aircraft) leads no consist.
+    if (!types.isLoaded(id)) continue;
     const consist = (
       types.components(id).ambientRole as
         | { consist?: { cars?: { type: string; weight?: number; colors?: string[] }[] } }
@@ -131,6 +133,7 @@ export function earthRailCars(types: TypeLibrary): TerrainParkedVehicle[] {
   }
   const cars: TerrainParkedVehicle[] = [];
   for (const id of types.idsWith('vehicle')) {
+    if (!types.isLoaded(id)) continue;
     const spec = types.component<VehicleData>(id, 'vehicle').spec;
     if (spec.rail === undefined) continue;
     const style = spec.bodyStyle;
@@ -161,6 +164,9 @@ export function earthRailCars(types: TypeLibrary): TerrainParkedVehicle[] {
 export function earthParkedVehicles(types: TypeLibrary, regional: boolean): TerrainParkedVehicle[] {
   const parked: TerrainParkedVehicle[] = [];
   for (const id of types.idsWith('vehicle')) {
+    // Stand-ins are drawn from the spec, so only types ready with the content park
+    // (`EARTH_HEAVY_TYPE_BYTES`; every stock road vehicle is).
+    if (!types.isLoaded(id)) continue;
     const spec = types.component<VehicleData>(id, 'vehicle').spec;
     if (spec.rail !== undefined) continue;
     const role = types.components(id).ambientRole as
@@ -239,6 +245,11 @@ export interface EarthContent {
   fleet?: EarthFleetContent;
   /** Country sign appearances and dedicated country geometry, independent of worldgen. */
   roadSigns?: EarthRoadSignContent;
+  /**
+   * Number plate designs by region (`molen/vehicle-plates@1`, the Earth pack's `vehicle-plates`):
+   * what the plates of cars drawn with full models show. Absent, their holders stay blank.
+   */
+  plates?: PlateLibrary;
   /** Assets across every pack: entity models by id, style-pack materials and props by path. */
   assets: AssetProvider;
   /** Undefined when no style pack was requested or it failed to load. */
@@ -286,47 +297,6 @@ export interface LoadEarthContentOptions {
 }
 
 /** A pack's `provides.types` documents, read in declaration order (none when it provides none). */
-async function readTypeDocs(pack: Pack): Promise<{ label: string; docs: unknown[] }> {
-  const docs = await Promise.all(
-    (pack.manifest.provides.types ?? []).map((path) => pack.readJson(path)),
-  );
-  return { label: `${pack.manifest.id}@${pack.manifest.version}`, docs };
-}
-
-/**
- * One type library over the types documents of every pack in `packs`, in that order. A type id
- * declared by two different packs is an error naming both; anything else that fails the
- * library's checks is left out and reported through `onSkip`. Undefined when no pack provides
- * types.
- */
-async function readTypes(
-  packs: readonly Pack[],
-  checks: TypeChecks,
-  onSkip: (message: string) => void,
-): Promise<TypeLibrary | undefined> {
-  const read = await Promise.all(packs.map(readTypeDocs));
-  const owners = new Map<string, string>();
-  const docs: unknown[] = [];
-  const labels: string[] = [];
-  for (const { label, docs: packDocs } of read) {
-    if (packDocs.length === 0) continue;
-    for (const doc of packDocs) {
-      const types = (doc as { types?: unknown } | null)?.types;
-      if (types === null || typeof types !== 'object') continue; // validation reports the shape
-      for (const id of Object.keys(types as Record<string, unknown>)) {
-        const owner = owners.get(id);
-        if (owner !== undefined && owner !== label)
-          throw new Error(`entity type "${id}" is declared by both ${owner} and ${label}`);
-        owners.set(id, label);
-      }
-    }
-    docs.push(...packDocs);
-    labels.push(label);
-  }
-  if (docs.length === 0) return undefined;
-  return createTypeLibrary(docs, { label: labels.join(' + '), checks, onSkip });
-}
-
 /** A glyph atlas document and where it came from, so its pages can be read beside it. */
 interface GlyphAtlasSource {
   pack: Pack;
@@ -397,7 +367,11 @@ async function readWorldgen(
   const [pack, atlas, catalog, businesses, structures, signs] = await Promise.all([
     styles
       .readJson(stylepackPath)
-      .then((root) => resolveStylePackDocuments(root, (path) => styles.readJson(path))),
+      // Sidecars stay unread: the landmark streamer reads and checks one when it first draws its
+      // landmark (worldgen.ts). Read here, ~5,900 of them were most of a first visit's requests.
+      .then((root) =>
+        resolveStylePackDocuments(root, (path) => styles.readJson(path), { assets: 'listed' }),
+      ),
     earth.readJson<RegionAtlasDoc>(earth.manifest.provides.atlas?.[0] ?? 'world.atlas.json'),
     styles.readJson<{ models: Record<string, string> }>(landmarkPath),
     earth.readJson(earth.manifest.provides.businesses?.[0] ?? 'businesses/catalog.json'),
@@ -582,6 +556,9 @@ async function readRoadSigns(earthPack: Pack): Promise<EarthRoadSignContent | un
   };
 }
 
+/** A core pack's decoded-bytes cache on a low-memory device (`OpenPacksFromIndexOptions`). */
+const LOW_MEMORY_PACK_CACHE_BYTES = 2 * 1024 * 1024;
+
 export interface OpenPacksFromIndexOptions {
   /**
    * Keep pack bytes in this cache (`createBlockCache` from `@bendyline/molen-pack/cache`): the
@@ -591,6 +568,13 @@ export interface OpenPacksFromIndexOptions {
   byteCache?: BlockCache;
   /** With `byteCache`: packs at most this size are fetched whole on first use (default 4 MiB). */
   wholeBelow?: number;
+  /**
+   * Decoded bytes each core pack keeps for repeated reads (molen-pack's `maxCacheBytes`; default
+   * 16 MiB, or 2 MiB on a low-memory device, `earthLowMemoryDevice()`). The content is parsed once
+   * at load, so on a phone those bytes (tens of megabytes across the core packs) mostly duplicated
+   * documents already read. Model archives keep their own 4 MiB.
+   */
+  maxCacheBytes?: number;
 }
 
 /**
@@ -671,11 +655,16 @@ export async function openPacksFromIndex(
       { label: fileUrl, ...extra },
     );
   };
+  const coreCacheBytes =
+    options.maxCacheBytes ?? (earthLowMemoryDevice() ? LOW_MEMORY_PACK_CACHE_BYTES : undefined);
   const opened = await Promise.allSettled(
     ids.map(async (id) => {
       const entry = index.packs[id];
       if (entry === undefined) return undefined;
-      const core = await open(entry, { expect: { contentHash: entry.contentHash } });
+      const core = await open(entry, {
+        expect: { contentHash: entry.contentHash },
+        ...(coreCacheBytes !== undefined ? { maxCacheBytes: coreCacheBytes } : {}),
+      });
       try {
         return await withModelArchives(core, (archiveId, contentHash, signal) => {
           const archive = index.packs[archiveId];
@@ -719,7 +708,7 @@ export async function loadEarthContent(
   // Entity types come from every pack: the entities pack first, so the stock cars and aircraft
   // keep their document order, then host packs in the order they were opened.
   const entities = byId.get(EARTH_PACK_IDS.entities);
-  const typesRead = readTypes(
+  const typesRead = readTypeLibrary(
     [
       ...(entities === undefined ? [] : [entities]),
       ...opened.filter((pack) => pack.manifest.id !== EARTH_PACK_IDS.entities),
@@ -798,6 +787,11 @@ export async function loadEarthContent(
     earthPack && alignmentsPath
       ? earthPack.readJson(alignmentsPath).then(readEarthRoadAlignments)
       : Promise.resolve(undefined);
+  const platesPath = earthPack?.manifest.provides['vehicle-plates']?.[0];
+  const platesRead =
+    earthPack && platesPath
+      ? earthPack.readJson(platesPath).then(createPlateLibrary)
+      : Promise.resolve(undefined);
   // Never rejects: a scene that cannot be read is left out with a warning.
   const dioramaScenesRead: Promise<EarthDioramaSceneCatalog> = readEarthDioramaScenes(opened, warn);
   const [
@@ -811,6 +805,7 @@ export async function loadEarthContent(
     landcoverResult,
     siteGradesResult,
     roadAlignmentsResult,
+    platesResult,
   ] = await Promise.allSettled([
     typesRead,
     fontsRead,
@@ -822,6 +817,7 @@ export async function loadEarthContent(
     landcoverRead,
     siteGradesRead,
     roadAlignmentsRead,
+    platesRead,
   ]);
   const settled = [
     typesResult,
@@ -834,6 +830,7 @@ export async function loadEarthContent(
     landcoverResult,
     siteGradesResult,
     roadAlignmentsResult,
+    platesResult,
   ];
   const failed = settled.find((result) => result.status === 'rejected');
   if (failed !== undefined) {
@@ -856,6 +853,7 @@ export async function loadEarthContent(
   const landcoverPatches = value(landcoverResult);
   const siteGrades = value(siteGradesResult);
   const roadAlignments = value(roadAlignmentsResult);
+  const plates = value(platesResult);
   const styleIndex =
     worldgen === undefined ? {} : stylePackAssetIndex(worldgen.pack, `pack:${worldgen.styleId}/`);
   const closePacks = packs.close.bind(packs);
@@ -889,6 +887,7 @@ export async function loadEarthContent(
     ...(roadAlignments ? { roadAlignments } : {}),
     ...(fonts ? { fonts } : {}),
     ...(roadSigns ? { roadSigns } : {}),
+    ...(plates ? { plates } : {}),
     ...(types !== undefined ? { types } : {}),
     ...(fleetCatalogs.length
       ? { fleet: { catalogs: fleetCatalogs, ...(fleetAtlas ? { atlas: fleetAtlas } : {}) } }

@@ -1,3 +1,3 @@
 # Global Vipassana Pagoda
 
-The Gorai monument is reconstructed as an original meter-scale exterior. `models/generate.mjs` writes the master and source inventory. The model includes the three distinct exterior roof profiles, octagonal base and twin satellite pagodas. The signed geographic placement remains a draft. [Geometry review](geometry-review.md) and [reference record](reference-rights/sources.json).
+The Gorai monument is reconstructed as an original meter-scale exterior with stepped octagonal terraces, an ornamented canopy, and two independently grounded companion pagodas. `models/generate.mjs` writes and verifies the master and source inventory. The placement review records the mapped outlines and terrain controls. [Geometry review](geometry-review.md) · [Reference record](reference-rights/sources.json)

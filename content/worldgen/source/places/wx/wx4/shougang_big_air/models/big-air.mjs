@@ -4,6 +4,7 @@ import {
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import site from '../site-reference.json' with { type: 'json' };
 
 export const surfaces = {
   deck: { graph: 'membrane', slot: 'roof', roughness: 0.78, metallic: 0 },
@@ -14,11 +15,11 @@ export const surfaces = {
 };
 
 const pale = [0.84, 0.87, 0.87];
-const steel = [0.18, 0.23, 0.25];
-const blue = [0.11, 0.36, 0.57];
-const red = [0.64, 0.25, 0.12];
-const redOrange = [0.73, 0.36, 0.16];
-const yellow = [0.84, 0.62, 0.23];
+const steel = [0.43, 0.48, 0.50];
+const blue = [0.31, 0.48, 0.65];
+const aqua = [0.43, 0.67, 0.67];
+const green = [0.48, 0.62, 0.46];
+const yellow = [0.62, 0.54, 0.32];
 const gray = [0.5, 0.51, 0.48];
 const coolingConcrete = [0.54, 0.48, 0.41];
 const glass = [0.12, 0.28, 0.35];
@@ -48,6 +49,12 @@ const landing = [
   [49, 3.2, 17],
   [60, 1.17, 16.8],
   [82, 0.34, 16.4],
+  [102, 0.32, 17.5],
+  [122, 0.31, 18.5],
+];
+const lowerRibbon = [
+  [-65, 47.9, 7.2], [-57, 38.4, 8.3], [-47, 28.7, 8.8],
+  [-38, 20.2, 9.2], [-28, 13.45, 9.5], [-20, 11.2, 9.6],
 ];
 
 function panel(out, slot, points, color) {
@@ -82,17 +89,20 @@ function run(out, stations, detail) {
         panel(out, slot, outward ? vertices : vertices.reverse(), tint);
       };
       face(0, 0.8, 'steel', steel);
-      face(-0.76, 0.04, 'steel', blue, 0.07);
-      face(0.8, 1.65, 'steel', i < 4 ? red : redOrange, 0.2);
-      if (detail) face(1.56, 1.93, 'steel', yellow, 0.3);
+      if (a[0] < 61) {
+        const color = a[0] < -69 ? blue : a[0] < -30 ? aqua : a[0] < 38 ? green : yellow;
+        face(-3.15, 0.03, 'glass', color, 0.07);
+        face(0.82, 1.7, 'glass', color, 0.26);
+        if (detail) face(-3.28, -3.09, 'steel', pale, 0.09);
+      }
     }
   }
 }
 
 function spanBracing(out, a, b, detailed) {
   for (const side of [-1, 1]) {
-    const lowA = [a[0], 0.62, side * a[3]];
-    const lowB = [b[0], 0.62, side * b[3]];
+    const lowA = [a[0], a[4], side * a[3]];
+    const lowB = [b[0], b[4], side * b[3]];
     const highA = [a[0], a[1], side * a[2]];
     const highB = [b[0], b[1], side * b[2]];
     beam(out, 'steel', lowA, highA, 0.72, 0.72, steel);
@@ -102,11 +112,22 @@ function spanBracing(out, a, b, detailed) {
   }
 }
 
+function supportingRibbon(out) {
+  const point = ([x, y, z], side, lower) => [x, y - lower, side * z];
+  for (let i = 1; i < lowerRibbon.length; i++) {
+    const a = lowerRibbon[i - 1], b = lowerRibbon[i];
+    for (const side of [-1, 1]) {
+      const p = [point(a, side, 2.1), point(b, side, 2.1), point(b, side, 0), point(a, side, 0)];
+      panel(out, 'glass', side > 0 ? p : p.reverse(), i < 3 ? aqua : green);
+    }
+  }
+}
+
 function startTower(out, detailed) {
   for (const x of [-81.7, -74.3])
     for (const z of [-4.22, 4.22]) {
-      box(out, 'apron', [x - 0.9, 0, z - 0.85], [x + 0.9, 0.59, z + 0.85], gray);
-      box(out, 'steel', [x - 0.34, 0.59, z - 0.34], [x + 0.34, 59.7, z + 0.34], steel);
+      box(out, 'apron', [x - 0.9, -3.1, z - 0.85], [x + 0.9, 0.4, z + 0.85], gray);
+      box(out, 'steel', [x - 0.34, 0.39, z - 0.34], [x + 0.34, 59.7, z + 0.34], steel);
     }
   if (!detailed) return;
   for (let y = 5; y < 57; y += 6.6) {
@@ -118,13 +139,13 @@ function startTower(out, detailed) {
   box(out, 'glass', [-80.8, 0.6, -1.9], [-77.5, 54.7, 1.55], glass);
 }
 
-function coolingTower(out, x, z, radius, height, count, rows) {
+function coolingTower(out, { center: [x, z], radius, height, base }, count, rows) {
   const radiusAt = (t) => radius * (0.53 + 0.47 * Math.pow(Math.abs((t - 0.74) / 0.74), 1.64));
   const ring = (t, inset) =>
     Array.from({ length: count }, (_, i) => {
       const theta = (-i / count) * tau;
       const r = radiusAt(t) - inset;
-      return [x + r * Math.cos(theta), height * t, z + r * Math.sin(theta)];
+      return [x + r * Math.cos(theta), base + height * t, z + r * Math.sin(theta)];
     });
   for (let step = 1; step <= rows; step++) {
     const a = ring((step - 1) / rows, 0);
@@ -141,47 +162,61 @@ function coolingTower(out, x, z, radius, height, count, rows) {
   }
   const top = ring(1, 0);
   const internal = ring(1, 0.92);
-  const below = internal.map(([px, y, pz]) => [px, y - 2.7, pz]);
+  const below = ring((height - 19) / height, 0.92);
+  const foundation = ring(0, 0);
+  const foundationBelow = foundation.map(([px, y, pz]) => [px, y - 3.25, pz]);
   for (let i = 0; i < count; i++) {
     const j = (i + 1) % count;
     panel(out, 'concrete', [top[i], top[j], internal[j], internal[i]], gray);
     panel(out, 'concrete', [internal[i], internal[j], below[j], below[i]], gray);
+    panel(out, 'concrete', [foundationBelow[i], foundationBelow[j], foundation[j], foundation[i]], coolingConcrete);
   }
   out.addConvexPolygon('concrete', 'palette:#ffffff', below, [0, 1, 0], (p) => [p[0], p[2]], steel);
+}
+
+function stands(out, tiers) {
+  const sections = site.layout.stands;
+  const point = ([inside, outside], t, y) => [
+    inside[0] + (outside[0] - inside[0]) * t,
+    y,
+    inside[1] + (outside[1] - inside[1]) * t,
+  ];
+  for (let i = 1; i < sections.length; i++) {
+    const a = sections[i - 1], b = sections[i];
+    for (let step = 0; step < tiers; step++) {
+      const t0 = step / tiers, t1 = (step + 1) / tiers;
+      const floor = 0.3 + t0 * 6.5;
+      const top = 0.3 + t1 * 6.5;
+      panel(out, 'apron', [point(a, t0, top), point(b, t0, top), point(b, t1, top), point(a, t1, top)], gray);
+      panel(out, 'apron', [point(a, t0, floor), point(b, t0, floor), point(b, t0, top), point(a, t0, top)], pale);
+    }
+    panel(out, 'apron', [point(a, 1, -2), point(b, 1, -2), point(b, 1, 6.8), point(a, 1, 6.8)], gray);
+  }
+}
+
+function lighting(out) {
+  for (const [x, y, width] of approach.filter((_, index) => index % 2 === 1)) {
+    for (const side of [-1, 1]) {
+      const z = side * (width + 0.29);
+      beam(out, 'steel', [x, y, z], [x + 0.5, y + 7, z], 0.13, 0.13, steel);
+      beam(out, 'steel', [x - 0.6, y + 7, z], [x + 1.6, y + 7, z], 0.15, 0.18, pale);
+    }
+  }
 }
 
 function venue(out, tier) {
   const master = tier === 'master';
   const sky = tier === 'skyline';
   run(out, sky ? approach.filter((_, i) => [0, 1, 4, 7, 9, 11].includes(i)) : approach, master);
-  run(out, sky ? landing.filter((_, i) => [0, 2, 4, 6, 7].includes(i)) : landing, master);
+  run(out, sky ? landing.filter((_, i) => [0, 2, 4, 6, 9].includes(i)) : landing, master);
   startTower(out, !sky);
-  spanBracing(out, [-65, 54.7, 5.1, 3.25], [-45, 31.0, 5.8, 11.5], master);
-  if (!sky) spanBracing(out, [-37, 20.9, 6.1, 5.15], [-17, 12.1, 7.05, 10.75], master);
-  box(out, 'apron', [12, 0, 20], [29.8, 1.23, 31.2], gray);
-  box(out, 'concrete', [15.25, 1.23, 22.45], [27.4, 12.0, 29.05], coolingConcrete);
-  box(out, 'glass', [14.7, 12.0, 21.9], [28.1, 15.32, 29.92], glass);
-  box(out, 'deck', [14.4, 15.32, 21.6], [28.4, 15.78, 30.15], gray);
-  if (!sky) {
-    for (let i = 0; i < (master ? 8 : 3); i++) {
-      const step = master ? 0.88 : 2.33;
-      box(
-        out,
-        'apron',
-        [-7.8, 0, 38 + i * step],
-        [55.8, (i + 1) * step * 0.48, 38 + (i + 1) * step],
-        gray,
-      );
-    }
-  }
-  for (const [x, z, rx, height] of [
-    [-104, -52, 19.1, 69.7],
-    [-59, -65, 20.1, 70],
-    [-12.5, -57, 21.6, 69.3],
-    [35.1, -59, 20.4, 69.6],
-  ]) {
-    coolingTower(out, x, z, rx, height, master ? 32 : sky ? 12 : 20, master ? 13 : sky ? 3 : 7);
-  }
+  supportingRibbon(out);
+  spanBracing(out, [-65, 54.7, 5.1, 3.25, -2.1], [-45, 31.0, 5.8, 11.5, -8.5], master);
+  if (!sky) spanBracing(out, [-37, 20.9, 6.1, 5.15, -9.7], [-17, 12.1, 7.05, 10.75, -9.7], master);
+  stands(out, master ? 8 : sky ? 1 : 3);
+  if (!sky) lighting(out);
+  for (const tower of site.layout.coolingTowers)
+    coolingTower(out, tower, master ? 32 : sky ? 12 : 20, master ? 13 : sky ? 3 : 7);
 }
 
 export const buildMaster = (out) => venue(out, 'master');

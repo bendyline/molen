@@ -1,16 +1,14 @@
-# Empress Market geometry review
+# Empress Market model and placement review
 
-Reviewed December 1, 2026. I inspected the Saddar oblique, the clock-side approach, the open court and all runtime detail levels. The four clock faces, pointed arcades, pale stone pier edges and continuous pitched market galleries remain legible. The federal and historic documents supplied the gallery, courtyard and tower dimensions.
+Reviewed December 10, 2026. The existing model was refitted to the retained building and courtyard rings. The new position is approximately 22 m northeast of the federal inventory point, with the clock entrance facing southeast. The preserved site includes four single-story galleries and separate hipped corner pavilions around the open square. Open masonry arches now carry each approach through to the interior court. The southeast arch continues beneath a covered passage and the 42.67 m four-faced clock tower. [Measured plan and section](https://journals.umt.edu.pk/index.php/JAABE/article/download/551/451#page=15) · [June 2026 reopening](https://www.dawn.com/news/2007432)
 
-| Runtime level | Triangles |
+The daylight comparison follows warm honey sandstone, light and grey cornice bands, dusty terracotta roofing and muted green shutters. The redesigned spire uses the proportions in the published elevation and the stronger vertical silhouette seen in photographs. Individual stone profiles, carved relief and the restored gallery interiors are simplified. [Southeast elevation](https://jrap.neduet.edu.pk/arch-journal/JRAP_2017%28SecondIssue%29/JRAP%202017%20Second%20Issue.pdf#page=53) · [2021 exterior photograph](https://amps-research.com/wp-content/uploads/2024/04/Amps-Proceedings-Series-35.1_2024.pdf#page=147)
+
+The model uses the retained terrain and a local 16.55 m reference plane with grade patches restricted to the building and its western approach. The documented low risers and photographs control relative grade. The absolute reference is fitted to viewer terrain. The final matched western view shows the path connecting to four shallow steps. The courtyard is stone-paved. Its narrow joins can show some generic paving or vegetation at the edge. Exactly one mapped building is replaced. The adjacent parking plaza and 306 other mapped building features remain, and the correction changed none of the 357 nearby road samples. [Native placement review](native-placement-review.json) · [Reference record](reference-rights/sources.json)
+
+| Detail level | Triangles |
 | --- | ---: |
-| Skyline | 872 |
-| District | 1,542 |
-| Street | 4,350 |
-| Closeup | 4,374 |
-
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-A retained original Terrarium tile covers the federal inventory anchor. The two-metre probe found 13.0–18.972 m under the currently modeled foundation and up to 0.834 m of clearance below its underside. The heritage trust map point is approximately 22 m from the draft. The mapped market amenity node is approximately 39 m away. The exact building outline, south entry grade and live surrounding-map review remain open. The map-frame record retains the raster hash and measurements. The south-front photograph supports the approximate heading. The draft disables footprint replacement.
-
-Master hash `sha256:8a04c970a3d3dd5fa44778f5c030ad7456bf54803d2eec5f363093ca9754f936`.
+| Skyline | 660 |
+| District | 3,689 |
+| Street | 9,801 |
+| Closeup | 9,833 |

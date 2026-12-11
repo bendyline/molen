@@ -397,6 +397,7 @@ async function main(): Promise<void> {
       drive:
         'W/S or ↑/↓ accelerate / brake · A/D or ←/→ steer · Q/E lean a cycle · Space brake · R exit · V change view',
       fly: 'W/S pitch · A/D bank · Q/E rudder · Z/C power · I engine · G gear · F flaps · R exit · V view',
+      observe: 'The camera follows its feed · drag to look around',
     }[mode];
     if (mode === 'drive' && view.vehicleStatus()?.kind === 'boat')
       help.textContent =
@@ -514,9 +515,12 @@ const CONTROL_SETTINGS_KEY = 'molen:input-settings:v1';
 /** How the replay dialog names its cameras. */
 const REPLAY_CAMERAS: Record<EarthPlaybackCamera, string> = {
   recorded: 'As played',
+  cockpit: 'Cockpit',
   chase: 'Chase',
+  front: 'Front',
   flyby: 'Fly-by',
   orbit: 'Orbit',
+  cinematic: 'Cinematic',
 };
 
 /** Stored controls, converting the retired controller dialog's save the first time. */

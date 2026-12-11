@@ -1,7 +1,7 @@
 # Cineteca Nacional Xoco
 
-An open cinema court framed by a rising folded white canopy with constructed triangular openings and contrasting screening wings.
+The Xoco cinema court sits beneath a folded white canopy with triangular perforations and translucent weather glazing. The model covers the canopy, public court and two attached screening halls.
 
-Architectural Record describes a 120 ft long canopy. The continuous roof edge and openings follow the architect’s design and project views. Site limits and individual cinema blocks are reduced estimates.
+The open east edge faces the lawn. The southern route climbs between the screening halls alongside the small wall-mounted balcony.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See the [native placement review](native-placement-review.json), [geometry review](geometry-review.md) and [summary preview](preview.png).

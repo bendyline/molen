@@ -2,7 +2,12 @@
 // style pack, region atlas and places content, with optional worker offload. Building materials
 // are baked lazily after the first frame; geometry streams immediately and gains textures in place.
 
-import { AssetCache, type AssetProvider, MaterialResolver } from '@bendyline/molen-client';
+import {
+  AssetCache,
+  type AssetProvider,
+  MaterialResolver,
+  type NightUniforms,
+} from '@bendyline/molen-client';
 import {
   type BakedMaterialStore,
   bakeMatGraph,
@@ -40,6 +45,7 @@ import {
   structureStreamingMobile,
   type TurfOptions,
 } from '@bendyline/molen-worldgen/client';
+import { checkAssetSidecar } from '@bendyline/molen-worldgen/kernel';
 import {
   createRegionResolver,
   createWorldgenSemanticRenderers,
@@ -76,6 +82,20 @@ export interface EarthViewWorkers {
   material?: () => Worker;
   /** A worker importing `@bendyline/molen-earth/workers/semantic`: map tiles decode there. */
   semantic?: () => Worker;
+  /**
+   * A worker importing `@bendyline/molen-earth/workers/shared`: every role above in one worker.
+   * The view uses it in its low-memory profile (`EarthViewOptions.lowMemory`) in place of the
+   * role factories: in WebKit each worker is its own heap, compiled code and garbage, and a
+   * worker per role took a phone's page past its memory limit (see `sharedEarthWorkers`).
+   *
+   * It may return a `SharedWorker` made from the same file
+   * (`new SharedWorker(url, { type: 'module', name })`, with the `name` it is called with). An
+   * iOS web view on a custom-scheme origin (a Capacitor app) runs a `SharedWorker` in a process
+   * of its own, so the worker's heap no longer counts against the page's limit there. If the
+   * worker fails to start, throws or stops answering, the view says so through `onError` with
+   * the context `shared worker`, and the host should mount a new view with a `Worker`.
+   */
+  shared?: (name: string) => Worker | SharedWorker;
 }
 
 export interface EarthWorldgen extends WorldgenSemanticRenderers {
@@ -101,13 +121,18 @@ export interface EarthWorldgen extends WorldgenSemanticRenderers {
 export interface CreateEarthWorldgenOptions {
   /** Seeded synthetic homes in streets with missing map coverage (default true). */
   buildingInfill?: boolean | BuildingInfillOptions;
+  /** Trees along built-up streets, from the regional ecology (default true). */
+  streetTrees?: boolean;
   /** Bounded, progressive landmark LODs by default; false opts into legacy full models. */
   landmarkStreaming?: StructureStreamingOptions | false;
   /** Explicit YYYY-MM-DD date for archival landmarks; omitted keeps them unloaded. */
   viewingDate?: string;
   /** Placement ID of the proposal to display at its planned location. */
   structureProposal?: string;
-  /** Explicit month (1..12) for regional deciduous foliage. Omitted means neutral leaf-on. */
+  /**
+   * Explicit month (1..12) for regional deciduous foliage and ground seasons (`surface.seasons`).
+   * Omitted means neutral leaf-on, with the ground in its growing-season colors.
+   */
   vegetationMonth?: number;
   /** Ground heights in this terrain's vertical reference; may retrieve neighboring tiles. */
   sampleStructureTerrain?: StructureTerrainSampler;
@@ -132,6 +157,11 @@ export interface CreateEarthWorldgenOptions {
   compact?: boolean;
   lodPolicy: ScreenSpaceLodPolicy;
   workers?: EarthViewWorkers;
+  /**
+   * `workers` all run in one shared worker (`sharedEarthWorkers`): one of each role is started,
+   * since more would only take turns on its thread.
+   */
+  sharedWorkers?: boolean;
   prepareObject?: (
     object: THREE.Object3D,
     signal: AbortSignal,
@@ -187,6 +217,23 @@ export interface CreateEarthWorldgenOptions {
    * Caller-owned. Without it every sign keeps its generic descriptor text.
    */
   signMaterial?: THREE.Material;
+  /**
+   * Material for lit windows at night, usually `createNightWindowMaterialAsync` from
+   * `@bendyline/molen-worldgen/client` over the renderer's `night` uniforms, for its backend.
+   * Caller-owned. Default: the WebGL material over `night`.
+   */
+  nightWindowMaterial?: THREE.Material;
+  /**
+   * Material for points of glow at night (landmarks' authored glows), usually
+   * `createNightGlowMaterialAsync` from `@bendyline/molen-client` over the renderer's `night`
+   * uniforms, for its backend. Caller-owned. Without it landmarks show no glows.
+   */
+  nightGlowMaterial?: THREE.Material;
+  /**
+   * The renderer's night uniforms (`Renderer.night`): the local hour sets how many windows are
+   * lit. Default: a set of the view's own, at 21:00.
+   */
+  night?: NightUniforms;
   /**
    * `real` (the default) shows mapped place names on storefront signs when the content carries
    * sign looks and a glyph atlas; `generic` shows every sign's descriptor text instead.
@@ -280,7 +327,11 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   const pool =
     workers.material !== undefined
       ? createMaterialBakeWorkerPool(
-          Array.from({ length: 2 }, () => (workers.material as () => Worker)()),
+          // Two bake in parallel; one where every role shares a worker (a second handler there
+          // would only take turns with the first).
+          Array.from({ length: options.sharedWorkers === true ? 1 : 2 }, () =>
+            (workers.material as () => Worker)(),
+          ),
           options.onMaterialBakeTiming !== undefined
             ? { onTiming: options.onMaterialBakeTiming }
             : {},
@@ -303,7 +354,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     maxTextureBytes:
       streamingOptions.budget?.maxTextureBytes ?? structureStreamingBudget(mobile).maxTextureBytes,
   });
-  const nightWindows = new NightWindowLighting();
+  const nightWindows = new NightWindowLighting({
+    ...(options.nightWindowMaterial !== undefined ? { material: options.nightWindowMaterial } : {}),
+    ...(options.night !== undefined ? { uniforms: options.night } : {}),
+  });
   materials.nightWindows = nightWindows;
   const sharedRefs = new Set(Object.entries(pack.materials).map(([ref, kind]) => `${kind}:${ref}`));
   const structureLoader = new GLTFLoader();
@@ -366,9 +420,13 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
           async (ref) => {
             const path = pack.assets[ref];
             if (!path) throw new Error(`Unknown landmark asset: ${ref}`);
-            const sidecar = JSON.parse(
-              await options.assets.loadText(`pack:${options.content.styleId}/${path}`),
-            ) as AssetSidecar;
+            // The style pack resolved with `assets: 'listed'` (content.ts): this is the sidecar's
+            // first read, so it is checked here.
+            const sidecar = checkAssetSidecar(
+              JSON.parse(await options.assets.loadText(`pack:${options.content.styleId}/${path}`)),
+              ref,
+              path,
+            );
             if (!sidecar.runtimeLods || sidecar.runtimeLods.masterHash !== sidecar.hash)
               throw new Error(`Landmark ${ref} needs current source-derived runtime LODs`);
             structureManifests.set(ref, sidecar);
@@ -434,19 +492,25 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   };
   const generator =
     workers.worldgen !== undefined
-      ? createWorldgenWorkerPool(Array.from({ length: generationWorkers() }, workers.worldgen), {
-          pack,
-          atlas,
-          metersPerUnit: options.metersPerUnit,
-          places: placesDocs,
-          ...(environment !== undefined ? { environment: environment.docs } : {}),
-        })
+      ? createWorldgenWorkerPool(
+          Array.from(
+            { length: options.sharedWorkers === true ? 1 : generationWorkers() },
+            workers.worldgen,
+          ),
+          {
+            pack,
+            atlas,
+            metersPerUnit: options.metersPerUnit,
+            places: placesDocs,
+            ...(environment !== undefined ? { environment: environment.docs } : {}),
+          },
+        )
       : undefined;
   // The renderers leave the landcover generator's lifetime to us: its workers end with the view.
   const landcoverGenerator =
     workers.landcover !== undefined
       ? landcoverPool(
-          Array.from({ length: surfaceWorkers() }, () =>
+          Array.from({ length: options.sharedWorkers === true ? 1 : surfaceWorkers() }, () =>
             createTerrainLandcoverWorkerBridge((workers.landcover as () => Worker)()),
           ),
         )
@@ -454,6 +518,7 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   const renderers = createWorldgenSemanticRenderers(pack, {
     distantBuildings: true,
     buildingInfill: options.buildingInfill ?? true,
+    ...(options.streetTrees === false ? { streetTrees: false } : {}),
     places,
     structures,
     ...(options.viewingDate !== undefined ? { viewingDate: options.viewingDate } : {}),
@@ -469,6 +534,9 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     ...(environment !== undefined ? { environment } : {}),
     models,
     ...(named ? { signMaterial: options.signMaterial } : {}),
+    ...(options.nightGlowMaterial !== undefined
+      ? { nightGlowMaterial: options.nightGlowMaterial }
+      : {}),
     structureObjects,
     materials,
     ...(options.buildingDecorator !== undefined

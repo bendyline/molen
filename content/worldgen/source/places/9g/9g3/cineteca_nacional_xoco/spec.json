@@ -6,15 +6,15 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -99.16461,
-    "latitude": 19.36115
+    "longitude": -99.16474678,
+    "latitude": 19.36070626
   },
   "visualBrief": "An open cinema court framed by a rising folded white canopy with constructed triangular openings and contrasting screening wings.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces toward the east entrance and the open lawn side of the canopy."
+    "note": "Local +Z faces the open eastern lawn at approximately 75.4 degrees compass. Local -X follows the southern public passage between the attached screening halls."
   },
   "sourceFacts": {
     "renovation": 2012,
@@ -30,16 +30,18 @@
     "https://whc.unesco.org/en/statesparties/mx/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -99.16461,
-      19.36115
+      -99.16474678,
+      19.36070626
     ],
-    "heading": 1.5707963267948966,
+    "heading": 1.3165340068491707,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/1156051110",
     "sourceDocument": "site-reference.json",
-    "note": "The named Xoco campus cinema node anchors this draft. Architecture coverage identifies the roof trade between the original and new cinemas and the lawn toward the east entrance. The canopy center and polygon need independent map checks."
+    "note": "The four main corners of the mapped elevated roof locate the canopy over the court about 52 m from the venue POI. The mapped straight west edge establishes the signed axis. The author’s daylight views identify the perforated pale screen and open lawn side.",
+    "elevation": 2248.2,
+    "datum": "sea-level"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -82,22 +84,30 @@
             "metallic": 0.17,
             "roughness": 0.27
           },
-          "lawn": {
-            "localRef": "palette:#ffffff",
-            "name": "court planting",
-            "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.99
+          "skylight": {
+            "localRef": "palette:#fefefe",
+            "name": "clear weather glazing above the aluminum panels",
+            "slot": "window",
+            "metallic": 0.04,
+            "roughness": 0.18,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.21
+            ],
+            "doubleSided": true
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The graded court, canopy elevation and balcony details are fitted to published imagery and the native map. The adjacent northern cinemas use native map-driven geometry."
   ],
   "qaCameras": [
     {
@@ -147,20 +157,20 @@
     "optimize": false
   },
   "size": [
-    88,
-    18.36111068725586,
-    62
+    88.15999984741211,
+    20.196066856384277,
+    61.39000129699707
   ],
   "actualBounds": {
     "min": [
-      -46,
-      0,
-      -26
+      -63,
+      -6,
+      -30.690000534057617
     ],
     "max": [
-      42,
-      18.36111068725586,
-      36
+      25.15999984741211,
+      14.196066856384277,
+      30.700000762939453
     ]
   },
   "sharedSurfaces": [
@@ -186,10 +196,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9668,
-    "vertices": 19330,
+    "triangles": 9543,
+    "vertices": 19095,
     "materials": 6,
-    "bytes": 815444,
-    "sha256": "sha256:c057524a909478db47983944c4ad09767ed59ea18cf4f585e337fb0680064ce0"
+    "bytes": 805568,
+    "sha256": "sha256:3d4a81fd1b547194f6ddedc5a5601b3997fc471e4b1d308c03a5f206e1bc610a"
   }
 }

@@ -1,7 +1,7 @@
 # Seoul City Hall (new building)
 
-Civic offices under an asymmetrical turquoise glass wave with a broad curved curtain wall and an overhanging eave facing the historic City Hall and Seoul Plaza.
+Civic offices beneath a broad green-gray glazed eave facing the former City Hall and Seoul Plaza. The exterior model includes the deep curved curtain wall, raised metal roof wells and stepped street entries.
 
-The municipal brochure lists the main building as 13 aboveground floors. The model height, site plan, mullion density and glazing shape are estimates from its plaza-facing and aerial exterior views.
+The municipal brochure lists 13 aboveground floors. The architect's published 51.15 m design height sets the roof profile. The main exterior and west entry register to the named map outline and the architect's completed exterior photographs and floor plan.
 
 See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).

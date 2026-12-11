@@ -1,0 +1,25 @@
+# The molen GPU engine: a retained scene renderer on wgpu, fed by a binary scene stream, for
+# native hosts (Metal, Vulkan, Direct3D 12).
+[workspace]
+resolver = "3"
+members = ["molen-gpu", "molen-gpu-shot"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/bendyline/molen"
+publish = false
+
+[workspace.dependencies]
+bytemuck = { version = "1.25", features = ["derive"] }
+glam = { version = "0.34", features = ["bytemuck"] }
+png = "0.18"
+pollster = "1"
+wgpu = "31"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+lto = "thin"

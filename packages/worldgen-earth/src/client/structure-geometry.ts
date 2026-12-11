@@ -18,93 +18,223 @@ import * as THREE from 'three';
 import type { StructurePlacement } from '../kernel/structure-index';
 import { gradeStructureApproaches } from './structure-approaches';
 
+/**
+ * Vertices a clipped polygon can hold: each of the four planes at most doubles a triangle's
+ * corners (a convex one gains one a plane; rounding can leave a sliver that is not convex).
+ */
+const CLIP_POLYGON_MAX = 48;
+
 /** Clip static triangles in tile space while retaining UV sets, vertex colors, tangents and
- * material groups. The source geometry remains shared and untouched. */
+ * material groups. The source geometry remains shared and untouched.
+ *
+ * Runs on the main thread whenever a bounded landmark's level of detail is shown in a tile, for
+ * each tile it spans, so it allocates nothing per vertex: a triangle wholly inside the tile is
+ * copied, one wholly beyond a side is passed over, and only those that cross a side are cut,
+ * with the same arithmetic as always (`packages/worldgen-earth/test/structure-geometry.test.ts`
+ * holds the per-vertex reference and compares the two bit for bit). */
 export function clipStructureGeometry(
   source: THREE.BufferGeometry,
   matrix: THREE.Matrix4,
   size: number,
 ): THREE.BufferGeometry {
-  const geometry = source.clone();
-  // glTF quantization uses normalized integer attributes: expand before a world transform
-  // so a kilometer-long bridge does not get clamped to the integer's normalized range.
+  // Only what the placement moves is copied and transformed, as float32: glTF quantization uses
+  // normalized integer attributes, expanded before a world transform so a kilometer-long bridge
+  // does not get clamped to the integer's normalized range. The rest is read from the source.
+  const moved = new THREE.BufferGeometry();
   for (const name of ['position', 'normal', 'tangent']) {
-    const attribute = geometry.getAttribute(name);
-    if (!attribute || (attribute.array instanceof Float32Array && !attribute.normalized)) continue;
+    const attribute = source.getAttribute(name);
+    if (!attribute) continue;
     const data = new Float32Array(attribute.count * attribute.itemSize);
-    for (let i = 0; i < attribute.count; i++)
-      for (let k = 0; k < attribute.itemSize; k++)
-        data[i * attribute.itemSize + k] = attribute.getComponent(i, k);
-    geometry.setAttribute(name, new THREE.BufferAttribute(data, attribute.itemSize));
+    if (
+      !(attribute as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute &&
+      !attribute.normalized
+    )
+      data.set((attribute.array as Float32Array).subarray(0, data.length));
+    else
+      for (let i = 0; i < attribute.count; i++)
+        for (let k = 0; k < attribute.itemSize; k++)
+          data[i * attribute.itemSize + k] = attribute.getComponent(i, k);
+    moved.setAttribute(name, new THREE.BufferAttribute(data, attribute.itemSize));
   }
-  geometry.applyMatrix4(matrix);
+  moved.applyMatrix4(matrix);
   const names = [
     'position',
-    ...Object.keys(geometry.attributes).filter((name) => name !== 'position'),
+    ...Object.keys(source.attributes).filter((name) => name !== 'position'),
   ];
-  const attributes = names.map((name) => geometry.getAttribute(name));
-  const arrays = names.map(() => [] as number[]);
-  const index = geometry.index;
-  const count = index?.count ?? geometry.getAttribute('position').count;
+  const attributes = names.map(
+    (name) => moved.getAttribute(name) ?? (source.getAttribute(name) as THREE.BufferAttribute),
+  );
+  const itemSizes = attributes.map((attribute) => attribute.itemSize);
+  // Each corner is its attributes' components in a row, `stride` numbers.
+  const offsets: number[] = [];
+  let stride = 0;
+  for (const itemSize of itemSizes) {
+    offsets.push(stride);
+    stride += itemSize;
+  }
+  // Plain arrays are read directly (what getComponent does for them); quantized or interleaved
+  // attributes through getComponent.
+  const direct = attributes.map((attribute) =>
+    (attribute as THREE.InterleavedBufferAttribute).isInterleavedBufferAttribute ||
+    attribute.normalized
+      ? undefined
+      : (attribute.array as ArrayLike<number>),
+  );
+  const index = source.index;
+  const indices = index?.array;
+  const count = index?.count ?? source.getAttribute('position').count;
   const mirrored = matrix.determinant() < 0;
+  const order = mirrored ? [0, 2, 1] : [0, 1, 2];
   const result = new THREE.BufferGeometry();
-  const groups = geometry.groups.length ? geometry.groups : [{ start: 0, count, materialIndex: 0 }];
+  const groups = source.groups.length ? source.groups : [{ start: 0, count, materialIndex: 0 }];
+
+  let capacity = Math.max(3, count);
+  let outputs = itemSizes.map((itemSize) => new Float32Array(capacity * itemSize));
+  let vertices = 0;
+  const emit = (buffer: Float64Array, at: number): void => {
+    if (vertices === capacity) {
+      capacity *= 2;
+      outputs = outputs.map((output, k) => {
+        const grown = new Float32Array(capacity * (itemSizes[k] as number));
+        grown.set(output);
+        return grown;
+      });
+    }
+    for (let k = 0; k < itemSizes.length; k++) {
+      const output = outputs[k] as Float32Array;
+      const itemSize = itemSizes[k] as number;
+      const from = at + (offsets[k] as number);
+      const to = vertices * itemSize;
+      for (let c = 0; c < itemSize; c++) output[to + c] = buffer[from + c] as number;
+    }
+    vertices++;
+  };
+  const read = (v: number, buffer: Float64Array, at: number): void => {
+    for (let k = 0; k < attributes.length; k++) {
+      const itemSize = itemSizes[k] as number;
+      const to = at + (offsets[k] as number);
+      const array = direct[k];
+      if (array !== undefined) {
+        const from = v * itemSize;
+        for (let c = 0; c < itemSize; c++) buffer[to + c] = array[from + c] as number;
+      } else {
+        const attribute = attributes[k] as THREE.BufferAttribute;
+        for (let c = 0; c < itemSize; c++) buffer[to + c] = attribute.getComponent(v, c);
+      }
+    }
+  };
+  const corners = new Float64Array(3 * stride);
+  let polygon = new Float64Array(CLIP_POLYGON_MAX * stride);
+  let next = new Float64Array(CLIP_POLYGON_MAX * stride);
+  // Each corner's x and z.
+  const x0 = 0,
+    z0 = 2,
+    x1 = stride,
+    z1 = stride + 2,
+    x2 = 2 * stride,
+    z2 = 2 * stride + 2;
   for (const group of groups) {
-    const start = (arrays[0] as number[]).length / 3;
-    const first = Math.max(group.start, geometry.drawRange.start);
+    const start = vertices;
+    const first = Math.max(group.start, source.drawRange.start);
     const end = Math.min(
       group.start + group.count,
       count,
-      geometry.drawRange.start + geometry.drawRange.count,
+      source.drawRange.start + source.drawRange.count,
     );
     for (let i = first; i + 2 < end; i += 3) {
-      let polygon = (mirrored ? [0, 2, 1] : [0, 1, 2]).map((j) => {
-        const v = index ? index.getX(i + j) : i + j;
-        return attributes.flatMap((attribute) =>
-          Array.from({ length: attribute.itemSize }, (_, k) => attribute.getComponent(v, k)),
-        );
-      });
-      for (const [axis, edge, sign] of [
-        [0, 0, 1],
-        [0, size, -1],
-        [2, 0, 1],
-        [2, size, -1],
-      ] as const) {
-        const input = polygon;
-        polygon = [];
-        for (let j = 0; j < input.length; j++) {
-          const a = input[j] as number[],
-            b = input[(j + 1) % input.length] as number[];
-          const da = ((a[axis] as number) - edge) * sign,
-            db = ((b[axis] as number) - edge) * sign;
-          if (da >= 0) polygon.push(a);
+      for (let j = 0; j < 3; j++) {
+        const at = i + (order[j] as number);
+        read(indices !== undefined ? (indices[at] as number) : at, corners, j * stride);
+      }
+      // The four planes in turn, as the cut below takes them (each side's test written as the
+      // cut writes it). While every corner is inside the planes so far the triangle is
+      // unchanged: all outside the next one leaves nothing, all inside every one leaves the
+      // triangle itself. Anything else is cut.
+      let a = ((corners[x0] as number) - 0) * 1 >= 0,
+        b = ((corners[x1] as number) - 0) * 1 >= 0,
+        c = ((corners[x2] as number) - 0) * 1 >= 0;
+      if (!a && !b && !c) continue;
+      let whole = a && b && c;
+      if (whole) {
+        a = ((corners[x0] as number) - size) * -1 >= 0;
+        b = ((corners[x1] as number) - size) * -1 >= 0;
+        c = ((corners[x2] as number) - size) * -1 >= 0;
+        if (!a && !b && !c) continue;
+        whole = a && b && c;
+      }
+      if (whole) {
+        a = ((corners[z0] as number) - 0) * 1 >= 0;
+        b = ((corners[z1] as number) - 0) * 1 >= 0;
+        c = ((corners[z2] as number) - 0) * 1 >= 0;
+        if (!a && !b && !c) continue;
+        whole = a && b && c;
+      }
+      if (whole) {
+        a = ((corners[z0] as number) - size) * -1 >= 0;
+        b = ((corners[z1] as number) - size) * -1 >= 0;
+        c = ((corners[z2] as number) - size) * -1 >= 0;
+        if (!a && !b && !c) continue;
+        whole = a && b && c;
+      }
+      if (whole) {
+        emit(corners, 0);
+        emit(corners, stride);
+        emit(corners, 2 * stride);
+        continue;
+      }
+      // Sutherland-Hodgman against x = 0, x = size, z = 0, z = size: the corners kept on the
+      // inside, and a corner where each edge crosses (every attribute interpolated, the cut axis
+      // set exactly on the side).
+      polygon.set(corners);
+      let n = 3;
+      for (let plane = 0; plane < 4 && n > 0; plane++) {
+        const axis = plane < 2 ? 0 : 2;
+        const edge = plane % 2 === 0 ? 0 : size;
+        const sign = plane % 2 === 0 ? 1 : -1;
+        let m = 0;
+        for (let j = 0; j < n; j++) {
+          const pa = j * stride,
+            pb = ((j + 1) % n) * stride;
+          const da = ((polygon[pa + axis] as number) - edge) * sign,
+            db = ((polygon[pb + axis] as number) - edge) * sign;
+          if (da >= 0) {
+            const to = m * stride;
+            for (let k = 0; k < stride; k++) next[to + k] = polygon[pa + k] as number;
+            m++;
+          }
           if (da >= 0 !== db >= 0) {
             const t = da / (da - db);
-            const cut = a.map((v, k) => v + ((b[k] as number) - v) * t);
-            cut[axis] = edge;
-            polygon.push(cut);
+            const to = m * stride;
+            for (let k = 0; k < stride; k++) {
+              const v = polygon[pa + k] as number;
+              next[to + k] = v + ((polygon[pb + k] as number) - v) * t;
+            }
+            next[to + axis] = edge;
+            m++;
           }
         }
+        const swap = polygon;
+        polygon = next;
+        next = swap;
+        n = m;
       }
-      for (let j = 1; j + 1 < polygon.length; j++)
-        for (const p of [polygon[0], polygon[j], polygon[j + 1]] as number[][]) {
-          let offset = 0;
-          attributes.forEach((attribute, k) => {
-            (arrays[k] as number[]).push(...p.slice(offset, offset + attribute.itemSize));
-            offset += attribute.itemSize;
-          });
-        }
+      for (let j = 1; j + 1 < n; j++) {
+        emit(polygon, 0);
+        emit(polygon, j * stride);
+        emit(polygon, (j + 1) * stride);
+      }
     }
-    const emitted = (arrays[0] as number[]).length / 3 - start;
+    const emitted = vertices - start;
     if (emitted > 0) result.addGroup(start, emitted, group.materialIndex);
   }
-  geometry.dispose();
-  names.forEach((name, i) => {
+  names.forEach((name, k) => {
+    const itemSize = itemSizes[k] as number;
+    const output = outputs[k] as Float32Array;
     result.setAttribute(
       name,
-      new THREE.Float32BufferAttribute(
-        arrays[i] as number[],
-        (attributes[i] as THREE.BufferAttribute).itemSize,
+      new THREE.BufferAttribute(
+        output.length === vertices * itemSize ? output : output.slice(0, vertices * itemSize),
+        itemSize,
       ),
     );
   });

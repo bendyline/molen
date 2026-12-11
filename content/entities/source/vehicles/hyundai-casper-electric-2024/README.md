@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/hyundai-casper-electric-2024/models/s
 Verify: molen asset inspect molen.entities.vehicle.hyundai_casper_electric_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Hyundai Inster DSC 7945](https://commons.wikimedia.org/wiki/File:Hyundai_Inster_DSC_7945.jpg) — Alexander Migl, CC BY-SA 4.0 (front three-quarter; Inster is the export Casper Electric)
+- [Hyundai Inster DSC 8775](https://commons.wikimedia.org/wiki/File:Hyundai_Inster_DSC_8775.jpg) — Alexander Migl, CC BY-SA 4.0 (rear three-quarter)
+- [Hyundai Casper Electric Inspiration AX1 EV (1)](https://commons.wikimedia.org/wiki/File:Hyundai_Casper_Electric_Inspiration_AX1_EV_(1).jpg) — Damian B Oh, CC BY-SA 4.0 (side three-quarter, Korean market)
+- [Hyundai Casper Inspiration AX1 PE Tomboy Khaki (2)](https://commons.wikimedia.org/wiki/File:Hyundai_Casper_Inspiration_AX1_PE_Tomboy_Khaki_(2).jpg) — Damian B Oh, CC BY-SA 4.0 (front; colour reference)
+- [2024 Hyundai Casper Electric interior](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Casper_Electric_interior.png) — jasonryudotnet, CC BY 3.0 (dashboard)

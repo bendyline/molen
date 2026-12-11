@@ -1,0 +1,344 @@
+{
+  "id": "reichenau_kindlebild_chapel",
+  "planId": "reichenau_kindlebild_chapel",
+  "title": "Kindlebildkapelle, Reichenau",
+  "assetId": "molen.worldgen.structure.reichenau_kindlebild_chapel",
+  "category": "chapel",
+  "mapFeatureId": "way/241909504",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.11960855126381,
+    "latitude": 47.68809195361398
+  },
+  "visualBrief": "The early Baroque wayside chapel has chalk-white plaster, a recessed limestone arch, dark wrought iron gate, a projecting timber canopy and a steep weathered brown tiled hip roof.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_kindlebild_chapel/models/chapel.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/974/maps/",
+    "https://whc.unesco.org/uploads/nominations/974.pdf#page=3",
+    "https://www.openstreetmap.org/way/241909504",
+    "https://kirchen-online.org/kirchen--kapellen-rund-um-den-bodensee-d-a-ch/reichenau-1-kindlebildkapelle.php",
+    "https://www.suedkurier.de/kreis-konstanz/kindlebildkapelle-vor-dem-inseldamm-zur-insel-reichenau-name-der-kapelle-bleibt-experten-ein-raetsel-114943000"
+  ],
+  "geographicProposal": {
+    "id": "reichenau-kindlebild-chapel",
+    "title": "Kindlebildkapelle, Reichenau",
+    "asset": "molen.worldgen.structure.reichenau_kindlebild_chapel",
+    "anchor": [
+      9.11960855126381,
+      47.68809195361398
+    ],
+    "heading": 0.286051441781878,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 400.57894896806135,
+    "bounds": [
+      9.119558528478235,
+      47.688049742659395,
+      9.11965951540055,
+      47.688132010004374
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Kindlebildkapelle",
+        "Kindlebild Chapel"
+      ],
+      "maxDistance": 8
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -1.7864951138128151,
+          -2.8300360359303904
+        ],
+        [
+          1.7751526554254455,
+          -2.830036035930391
+        ],
+        [
+          1.7864954830297686,
+          2.8300347805927486
+        ],
+        [
+          -1.7751522860376796,
+          2.830034779186833
+        ]
+      ],
+      "minimumCoverage": 0.87,
+      "basis": "Replace only the exact named Kindlebildkapelle footprint, OpenStreetMap way 241909504."
+    },
+    "source": "https://www.openstreetmap.org/way/241909504",
+    "note": "The covered south gateway follows the mapped chapel and public forecourt. Its stock height field and approach remain in place.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:a544334a22b7d0a8c8cc30e9d5ba0c876f33751248992a5cdbb77a3f8bd0ed70"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        2.2,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "arched-entry-and-south-forecourt",
+      "position": [
+        -3.2,
+        2.3,
+        10
+      ],
+      "lookAt": [
+        0,
+        2.15,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "plaster-return-and-timber-posts",
+      "position": [
+        7.4,
+        3.3,
+        6.8
+      ],
+      "lookAt": [
+        0,
+        2.3,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "hip-roof-and-clay-tile",
+      "position": [
+        -6.8,
+        7,
+        6.4
+      ],
+      "lookAt": [
+        0,
+        3.45,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "recess-and-iron-gate",
+      "position": [
+        0.21,
+        1.55,
+        6.5
+      ],
+      "lookAt": [
+        0,
+        1.45,
+        2.11
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "Photo-proportioned chapel walls, arch and hip roof on the mapped footprint.",
+    "The model covers the standing exterior and the visible gated reveal. Carved figures and detailed altar reconstruction remain outside its scope. The separate forecourt steps and approach roads are retained."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.95
+      },
+      "limestone": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.94
+      },
+      "clay": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.95
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78,
+        "metallic": 0.22
+      }
+    },
+    "errorMeters": 0.42,
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_kindlebild_chapel/models/chapel.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.95
+          },
+          "limestone": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.94
+          },
+          "clay": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.95
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.22
+          }
+        },
+        "errorMeters": 0.02
+      }
+    }
+  },
+  "actualBounds": {
+    "min": [
+      -2.070823907852173,
+      -0.38999998569488525,
+      -3.0900354385375977
+    ],
+    "max": [
+      2.070823907852173,
+      4.539999961853027,
+      3.691035509109497
+    ]
+  },
+  "size": [
+    4.141647815704346,
+    4.929999947547913,
+    6.781070947647095
+  ],
+  "mesh": {
+    "triangles": 1124,
+    "vertices": 2248,
+    "materials": 5,
+    "bytes": 97756,
+    "sha256": "sha256:2dce36a309f22fe9273bcc525422fcf05fce96b0b1d311bb4022b52baea2989e"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

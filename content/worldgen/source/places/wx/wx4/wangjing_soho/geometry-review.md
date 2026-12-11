@@ -1,22 +1,14 @@
 # Wangjing SOHO geometry review
 
-The overview shows three sloped peaks with separate silhouettes, continuous pale spandrels and darker lower glazing. The aerial view separates the broad northwestern and eastern towers and the taller southern tower around the central opening. Each runtime tier retains the three peaks and the crown leans.
+Reviewed December 10, 2026. The 118 m east tower and 127 m northwest tower flank the 200 m southern tower. Each uses its own mapped plan. The final northeast view shows the three rounded crowns, cool blue-gray glass and projecting pale aluminum bands. The glazing reads darker in shade, consistent with the architect’s daylight views. [Zaha Hadid Architects](https://www.zha.com/projects/architecture/wangjing-soho?disclaimer=true) · [Facade consultant](https://inhabitgroup.com/project/wangjing-soho-beijing-prc/).
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The three independent native tower cutouts leave both retail pavilions and the paths between them visible. Native grade varies nearly 5 m along individual tower outlines. A buried perimeter skirt seats each tower without regrading the shared plaza. The native footing and plaza views confirm seated bases, open paths and distinct surroundings. [Native placement evidence](native-placement-review.json).
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 14,004 triangles. Byte-exact regeneration passed. `sha256:57fc806d3d03ddd06ed3beeaeeb93adf00473be7207b9c1265b4147e38cfe66d`. |
-| Imported model | Molen hash verification passed. `sha256:48cb687e10cf0bcf9d5b100303ec75e9ff69b65882ee00b5e7c44a50c8e8080e`. |
-| Skyline | 912 triangles. File hash and budget verified. `sha256:1ec1e5290904298d9e2db02b05c6abf5f49da14f145ca497108f7fddcd62883e`. |
-| District | 3,384 triangles. File hash and budget verified. `sha256:3a9f52898fe49023399018d402ff5082a34058b715988b41d01f3efac7b49212`. |
-| Street | 14,004 triangles. File hash and budget verified. `sha256:eb34197bc414b17d67cfe3b7cb3791690dafeee6d75bd674d562cb690e99abfb`. |
-| Closeup | 14,004 triangles. File hash and budget verified. `sha256:eb34197bc414b17d67cfe3b7cb3791690dafeee6d75bd674d562cb690e99abfb`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:cf928ca047d6231c803bf7b3e7351e49b3b90ab5b250567f3fbb657d7486f1c6`. |
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 988 |
+| District | 2,364 |
+| Street | 10,020 |
+| Closeup | 10,020 |
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
-
-The draft anchor lies between the three named OpenStreetMap building centers. The relative center positions use the three published points and the official site plan places the 200 m tower south of the other two. Terrain and individual facade footprints remain to be fitted.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+Deterministic source regeneration, targeted import, scene validation and all four runtime file hashes passed. Source master `sha256:1b06d41e8540159ad4e199fb56a9e845cdbc33e2bff3165231e47cab33a6a02c`. Imported model `sha256:9157e02d76f95b661440ca9b2663574ab369cd84ea03d26d2cd09e7530951197`. [Preview](preview.png).

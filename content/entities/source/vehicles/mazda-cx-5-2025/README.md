@@ -12,3 +12,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://filecache.mediaroom.com/mr5mr_mazdausa2/226401/download/2025%20Mazda%20CX-5%20Specifications%20and%20Features.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2024 Mazda CX-5 2.5 S Select in Platinum Quartz Metallic, front right.jpg](https://commons.wikimedia.org/wiki/File:2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic,_front_right.jpg) — Mr.choppers, CC BY-SA 3.0 (front three-quarter)
+- [File:2022 Mazda CX-5 Preferred (facelift), rear 6.21.22.jpg](https://commons.wikimedia.org/wiki/File:2022_Mazda_CX-5_Preferred_(facelift),_rear_6.21.22.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
+- [File:Mazda CX-5 XD Field Journey (3DA-KF2P) (3).jpg](https://commons.wikimedia.org/wiki/File:Mazda_CX-5_XD_Field_Journey_(3DA-KF2P)_(3).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side profile)
+- [File:2025 Mazda CX-5 2.5 AWD Turbo interior.jpg](https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-5_2.5_AWD_Turbo_interior.jpg) — Ethan Llamas, CC BY-SA 4.0 (dashboard)

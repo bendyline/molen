@@ -8,6 +8,8 @@
 //                                            `molen pack fetch https://molen.dev/packs/index.json`
 //                                            resolves them relative to the index URL. The landmark
 //                                            model archives are left out (see below).
+//   /models/             content/*/source/       the model catalog: every model the packs ship,
+//                                            with thumbnails, cut by model-library.mjs
 //
 // The samples that load content packs (dist/packs/) are staged without them: their pages get
 // `<meta name="molen-packs" content="…">` naming ASSETS_INDEX, every pack including the landmark
@@ -27,12 +29,14 @@
 // fails the step instead of publishing a partial gallery.
 import { access, cp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
+import { stageModelLibrary } from './model-library.mjs';
 import { repoRoot, siteDir } from './packages.mjs';
 import { stageContentPacks } from './stage-content-packs.mjs';
 
 const outDir = join(siteDir, '.vitepress', 'dist');
 const playDir = join(outDir, 'play');
 const packsDir = join(outDir, 'packs');
+const modelsDir = join(outDir, 'models');
 const examplesDir = join(repoRoot, 'examples');
 const contentDir = join(repoRoot, 'content');
 const GALLERY = 'home';
@@ -72,8 +76,8 @@ async function main() {
   if (!(await exists(join(outDir, 'index.html')))) {
     errors.push(`${rel(outDir)}/index.html is missing — run \`vitepress build\` first.`);
   }
-  // A page or public file at /play or /packs would be overwritten by the staged copy.
-  for (const name of ['play', 'packs']) {
+  // A page or public file at /play, /packs or /models would be overwritten by the staged copy.
+  for (const name of ['play', 'packs', 'models']) {
     for (const source of [name, `${name}.md`, join('public', name)]) {
       if (await exists(join(siteDir, source))) {
         errors.push(`docs-site/${source} collides with the staged /${name}/ directory.`);
@@ -204,10 +208,21 @@ async function main() {
     hosted.push(id);
   }
 
+  // The model catalog names the archive each model is in, so it is read from the packs just staged
+  // and from the index the Site workflow publishes as the `packs` release.
+  await stageModelLibrary({
+    repoRoot,
+    siteDir,
+    outDir: modelsDir,
+    packsDir,
+    releaseIndexPath: join(examplesDir, 'world-explorer/public/packs/index.json'),
+  });
+
   console.log(
     `stage-hosted: /play/ (gallery + ${ids.length} samples, ${mb(await directorySize(playDir))}` +
       `${hosted.length > 0 ? `; ${hosted.join(', ')} read ${ASSETS_INDEX}` : ''}), ` +
-      `/packs/ (${packs.join(', ')}, ${mb(await directorySize(packsDir))})`,
+      `/packs/ (${packs.join(', ')}, ${mb(await directorySize(packsDir))}), ` +
+      `/models/ (${mb(await directorySize(modelsDir))}); the site is ${mb(await directorySize(outDir))}`,
   );
 }
 

@@ -124,7 +124,7 @@ export interface BusinessCatalog {
   resolve(poi: PoiIdentity): ResolvedBusiness | undefined;
 }
 
-/** Validate a molen/business-catalog@1 document against a landmark library. */
+/** Validate a molen/business-catalog@2 (or @1) document against a landmark library. */
 export function createBusinessCatalog(doc: unknown, landmarks: LandmarkLibrary): BusinessCatalog {
   const validated = validateBusinessCatalogDocuments(doc, landmarks.definitions);
   const profiles = profilesOf(validated, landmarks.definitions);

@@ -2,7 +2,12 @@
  * Spatially reconcile stock Protomaps buildings that stand on the same ground. The basemap carries
  * no parent relation IDs, so what belongs to what is read from the footprints:
  *
- * - A `building_part` belongs to the smallest outline that holds all of it.
+ * - A `building_part` belongs to the smallest outline that holds all of it. A part of unknown height
+ *   on the ground is an outline too, of the smaller parts lying mostly in it: maps name sections of
+ *   a building this way round their measured wings (Amsterdam Centraal's "Cuypersgebouw", "De Oost"
+ *   and "Koningspaviljoen", each a `building:part` with a name and no height, and some wings drawn
+ *   a little past the section's edge). Drawn whole at a guessed height, such a section stood in the
+ *   plane of its parts' walls and z-fought along them.
  * - A mapped building lying almost wholly inside a larger one belongs to it the same way when the
  *   larger one is only a grouping of such buildings or a second copy of the same footprint (Miami
  *   International's "North Terminal" relation is drawn on the same ways as "Concourse D", and
@@ -15,6 +20,15 @@
  * parts fitted to the outline's ground (`groundPolygon`). Two buildings on one footprint would put
  * coincident walls and roofs in one place, which z-fight. Of two copies of one footprint, the one
  * that says more about itself (a height or floors, a use, a name) is the one kept.
+ *
+ * Parts overlap one another too. A stepped or lobed tower is often mapped as parts that all stand
+ * on the ground, each tier drawn whole inside the one below it (a terraced block in central Seattle
+ * is six parts, 0-23 m up to 0-38 m, each inside the last), and wherever two are flush their walls
+ * and window grids stand in one plane from the ground up and z-fight. A part or mapped outline
+ * whose heights lie within a part's (it starts no lower and ends no higher) leaves the ground they
+ * share to that part and keeps what lies outside it, as a `remainder` of its own
+ * (`cutCoveredPieces`). So does an outline of unknown height, which would otherwise be drawn to a
+ * guessed height through a part rising from its ground.
  */
 import {
   pointInPolygon,
@@ -61,6 +75,12 @@ const SAMPLES = 5;
 const MIN_SAMPLES = 3;
 /** Share of a footprint's samples that must lie where a containment is claimed before clipping. */
 const GROUPING_SAMPLE_SHARE = 0.75;
+/**
+ * A piece left of a covered part narrower than this share of the part's own width is a sliver
+ * between nearly flush edges (vertices a tile quantum apart), not ground of its own: a wall a
+ * hand's breadth in front of the covering part's, which is dropped rather than built.
+ */
+const SLIVER_SHARE = 0.05;
 
 function coordinates(polygon: TerrainSemanticPolygon): Polygon {
   return [polygon.outer, ...(polygon.holes ?? [])];
@@ -215,6 +235,126 @@ function standsAsTall(inner: TerrainBuildingFeature, outer: TerrainBuildingFeatu
   return innerTop !== undefined && outerTop !== undefined && innerTop >= outerTop;
 }
 
+/**
+ * Whether the part `cover`'s volume holds `piece`'s wherever their footprints meet: both heights
+ * are mapped and `cover` starts no higher and ends no lower. Of two parts spanning the same
+ * heights, the one that outranks the other covers it, so exactly one of them keeps the ground they
+ * share, the same one in every tile; a part spanning an outline's heights always covers it. An
+ * outline of unknown height (a section among them) is covered by any part rising from its ground.
+ */
+function covers(
+  cover: BuildingPiece,
+  piece: BuildingPiece,
+  order: ReadonlyMap<BuildingPiece, number>,
+  sections: ReadonlySet<TerrainBuildingFeature>,
+): boolean {
+  const top = mappedTop(piece.feature);
+  const coverTop = mappedTop(cover.feature);
+  if (coverTop === undefined) return false;
+  const bottom = piece.feature.minHeight ?? 0;
+  const coverBottom = cover.feature.minHeight ?? 0;
+  // An outline of unknown height would be drawn to a guessed one: a part rising from its ground
+  // says what stands there. A part of unknown height that is no section is left as mapped.
+  if (top === undefined)
+    return (!isPart(piece) || sections.has(piece.feature)) && coverBottom <= bottom;
+  if (coverBottom > bottom || coverTop < top) return false;
+  if (coverBottom < bottom || coverTop > top) return true;
+  return !isPart(piece) || outranks(cover, piece, order);
+}
+
+/** Twice the area over the perimeter: a strip's width, a square's half side. */
+function width(polygon: TerrainSemanticPolygon, area = polygonArea(polygon)): number {
+  let perimeter = 0;
+  for (const ring of [polygon.outer, ...(polygon.holes ?? [])])
+    for (let index = 0; index < ring.length; index++) {
+      const a = ring[index] as TerrainSemanticPoint;
+      const b = ring[(index + 1) % ring.length] as TerrainSemanticPoint;
+      perimeter += Math.hypot(b[0] - a[0], b[1] - a[1]);
+    }
+  return perimeter > 0 ? (2 * area) / perimeter : 0;
+}
+
+/**
+ * Pieces drawn inside mapped parts (see the file comment): each covered by parts keeps only the
+ * ground outside them, as remainders fitted to the ground it was fitted to before. A piece they
+ * cover whole is dropped; one they only touch stays as mapped, identity and all. Parts cover other
+ * parts, and also a mapped outline on the ground that did not adopt them (a part reaching past it
+ * by more than `PART_SHARE` allows, as generalized footprints often do), whether or not its height
+ * is mapped; an outline never cuts a part, whose footprint is the more exact of the two.
+ */
+function cutCoveredPieces(
+  pieces: BuildingPiece[],
+  order: ReadonlyMap<BuildingPiece, number>,
+  sections: ReadonlySet<TerrainBuildingFeature>,
+): BuildingPiece[] {
+  const measured = (piece: BuildingPiece) =>
+    !isMapOverrideFeature(piece.feature) && mappedTop(piece.feature) !== undefined;
+  const parts = pieces.filter((piece) => isPart(piece) && measured(piece)).map(footprint);
+  if (parts.length === 0) return pieces;
+  // Remainders of an outline already cut round its own parts too: a part of the same height that
+  // reaches past it is not one of them, and it put a second roof on the remainder's.
+  const outlines = pieces
+    .filter(
+      (piece) =>
+        (!isPart(piece) || sections.has(piece.feature)) &&
+        !isMapOverrideFeature(piece.feature) &&
+        !isRaised(piece.feature) &&
+        piece.feature.tags?.['molen:inferred'] === undefined,
+    )
+    .map(footprint);
+  const near = boundsGrid(parts);
+  const left = new Map<BuildingPiece, TerrainSemanticPolygon[]>();
+  for (const item of [...parts, ...outlines]) {
+    const covering = near(item.bounds).filter(
+      (other) =>
+        other.piece !== item.piece &&
+        boundsOverlapArea(other.bounds, item.bounds) > 0 &&
+        covers(other.piece, item.piece, order, sections),
+    );
+    if (covering.length === 0) continue;
+    // A malformed polygon must not discard the piece.
+    const outside = difference(
+      item.piece,
+      covering.map((other) => other.piece),
+    );
+    if (outside === undefined) continue;
+    const minWidth = width(item.piece.polygon, item.area) * SLIVER_SHARE;
+    const kept = outside.filter((polygon) => width(polygon) >= minWidth);
+    const keptArea = kept.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
+    if (keptArea >= item.area * PART_SHARE) continue;
+    left.set(item.piece, kept);
+  }
+  if (left.size === 0) return pieces;
+  // A remainder cut again: the remainders of its footprint (feature and polygon) are numbered
+  // afresh, so each keeps an identity of its own.
+  const renumber = new Map<TerrainBuildingFeature, Map<number, number>>();
+  const result = pieces.flatMap((piece): BuildingPiece[] => {
+    const outside = left.get(piece);
+    if (outside === undefined) return [piece];
+    if (piece.remainder !== undefined) {
+      const polygons = renumber.get(piece.feature) ?? new Map<number, number>();
+      polygons.set(piece.polygonIndex, 0);
+      renumber.set(piece.feature, polygons);
+    }
+    const ground = piece.groundPolygon ?? piece.polygon;
+    return outside.map((polygon, remainder) => ({
+      ...piece,
+      polygon,
+      remainder,
+      groundPolygon: ground,
+    }));
+  });
+  if (renumber.size === 0) return result;
+  return result.map((piece) => {
+    const next = renumber.get(piece.feature);
+    const remainder = next?.get(piece.polygonIndex);
+    if (next === undefined || remainder === undefined || piece.remainder === undefined)
+      return piece;
+    next.set(piece.polygonIndex, remainder + 1);
+    return remainder === piece.remainder ? piece : { ...piece, remainder };
+  });
+}
+
 function difference(
   piece: BuildingPiece,
   children: readonly BuildingPiece[],
@@ -259,6 +399,16 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
   const footprintOf = new Map(outlineFootprints.map((item) => [item.piece, item]));
   const partFootprints = parts.map(footprint);
   const near = boundsGrid(outlineFootprints);
+  // A part of unknown height on the ground says nothing of its own volume: the parts lying in it
+  // are its parts, and it is their outline (see the file comment).
+  const groupingParts = partFootprints.filter(
+    (item) =>
+      !isMapOverrideFeature(item.piece.feature) &&
+      !isRaised(item.piece.feature) &&
+      mappedTop(item.piece.feature) === undefined,
+  );
+  const groupingAreas = new Map(groupingParts.map((item) => [item.piece, item.area]));
+  const nearGrouping = groupingParts.length > 0 ? boundsGrid(groupingParts) : () => [];
 
   // Bounds alone first: an outline can be a grouping or a copy only where the footprints that may
   // lie in it add up to most of its area. Against any other, only a building known to stand as
@@ -290,15 +440,16 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
     mayGroup.add(outer.piece);
   }
 
-  /** The smallest outline holding `share` of a footprint and accepted by `accepts`. */
+  /** The smallest outline (of `among`) holding `share` of a footprint and accepted by `accepts`. */
   const smallestHolder = (
     inner: Footprint,
     share: number,
     worth: (outer: Footprint) => boolean,
     accepts: (outer: Footprint, overlap: number) => boolean,
+    among: (bounds: Bounds) => Footprint[] = near,
   ): BuildingPiece | undefined => {
     let holder: Footprint | undefined;
-    for (const outer of near(inner.bounds)) {
+    for (const outer of among(inner.bounds)) {
       if (outer.piece === inner.piece) continue;
       if (outer.area < inner.area * share || outer.area >= (holder?.area ?? Infinity)) continue;
       if (boundsOverlapArea(inner.bounds, outer.bounds) < inner.area * share) continue;
@@ -342,6 +493,8 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
     );
     if (holder !== undefined) add(nestedIn, holder, piece);
   }
+  const areaOf = (piece: BuildingPiece) =>
+    footprintOf.get(piece)?.area ?? groupingAreas.get(piece) ?? polygonArea(piece.polygon);
   for (const inner of partFootprints) {
     const part = inner.piece;
     let holder = smallestHolder(
@@ -350,6 +503,20 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
       () => true,
       () => true,
     );
+    // A section's parts are often drawn a little past its edge: most of a part is enough. A part
+    // holds only parts smaller than itself, so of two copies neither holds the other.
+    const section =
+      groupingParts.length === 0
+        ? undefined
+        : smallestHolder(
+            inner,
+            NESTED_SHARE,
+            (outer) => outer.area > inner.area,
+            () => true,
+            nearGrouping,
+          );
+    if (section !== undefined && (holder === undefined || areaOf(section) < areaOf(holder)))
+      holder = section;
     // A part of a footprint mapped twice belongs to the copy that is kept, the one nested inside.
     for (let steps = 0; holder !== undefined && steps < 8; steps++) {
       const deeper: BuildingPiece | undefined = nestedIn.get(holder)?.find((nested) => {
@@ -393,6 +560,18 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
     // A malformed polygon must not discard the source outline.
     left ??= difference(outline, taken);
     if (left === undefined) continue;
+    // What a section's parts leave of it would stand to a guessed height. When they leave it next
+    // to nothing (strips between wings drawn on slightly different nodes) it is all its parts;
+    // otherwise its slivers go, as `cutCoveredPieces` drops a covered part's.
+    if (isPart(outline)) {
+      const area = groupingAreas.get(outline) ?? polygonArea(outline.polygon);
+      const leftArea = left.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
+      const minWidth = width(outline.polygon, area) * SLIVER_SHARE;
+      left =
+        leftArea <= area * GROUPING_REMAINDER
+          ? []
+          : left.filter((polygon) => width(polygon) >= minWidth);
+    }
     for (const child of taken) parentOf.set(child, outline);
     remains.set(outline, left);
   }
@@ -416,7 +595,7 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
       if (named !== undefined) child.labels = named.labels;
     }
   }
-  return pieces.flatMap((piece): BuildingPiece[] => {
+  const reconciled = pieces.flatMap((piece): BuildingPiece[] => {
     const left = remains.get(piece);
     if (left === undefined) return [piece];
     const ground = piece.groundPolygon ?? piece.polygon;
@@ -427,4 +606,10 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
       groundPolygon: ground,
     }));
   });
+  // Last, so each outline's remainder above was cut from its parts' whole footprints.
+  // The parts of unknown height that hold parts: sections, cut like outlines.
+  const sections = new Set(
+    [...partsOf.keys()].filter((holder) => isPart(holder)).map((holder) => holder.feature),
+  );
+  return cutCoveredPieces(reconciled, order, sections);
 }

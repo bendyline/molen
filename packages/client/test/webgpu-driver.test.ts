@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   timestampGuard: vi.fn(),
   sharedInstancing: vi.fn(),
   instanceBatches: vi.fn(),
+  listenerRelease: vi.fn(),
 }));
 
 vi.mock('three/webgpu', () => ({
@@ -22,6 +23,11 @@ vi.mock('three/webgpu', () => ({
     constructor(readonly domElement: HTMLCanvasElement) {}
     dispose = vi.fn();
   },
+}));
+// The real one wraps the renderer's methods, which these tests replace with spies.
+vi.mock('../src/three/renderer-listeners', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/three/renderer-listeners')>()),
+  installRendererListenerRelease: mocks.listenerRelease,
 }));
 vi.mock('../src/three/webgpu-frame-timer', () => ({
   installWebGpuTimestampGuard: mocks.timestampGuard,
@@ -52,6 +58,7 @@ describe('WebGPU driver initialization transaction', () => {
     mocks.timestampGuard.mockReset();
     mocks.sharedInstancing.mockReset();
     mocks.instanceBatches.mockReset();
+    mocks.listenerRelease.mockReset();
     const { WebGPUBackend } = await import('three/webgpu');
     driver = fakeDriver(new WebGPUBackend());
     canvas = { width: 640, height: 480 } as HTMLCanvasElement;
@@ -67,6 +74,7 @@ describe('WebGPU driver initialization transaction', () => {
     const stagingTarget = driver.target;
     const result = await createWebGpuDriver({ canvas, antialias: true });
     expect(result).toBe(driver);
+    expect(mocks.listenerRelease).toHaveBeenCalledExactlyOnceWith(driver);
     expect(mocks.construct).toHaveBeenCalledWith(
       expect.objectContaining({ canvas: expect.not.objectContaining({ width: 640 }) }),
     );

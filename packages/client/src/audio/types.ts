@@ -44,6 +44,11 @@ export interface AudioListenerState {
   /** true when the listener is inside a building. */
   indoors?: boolean;
   /**
+   * How deep in cloud or fog the listener is, 0–1 (the `listener.inCloud` signal); a renderer's
+   * weather fills it in. Muffles outside sound a little in the open.
+   */
+  inCloud?: number;
+  /**
    * The space around the ears: open air, a vehicle's cabin, a building or a tunnel. It decides how
    * much everything outside is muffled and which reverberation plays. Default open (or building
    * when `indoors`).

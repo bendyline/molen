@@ -6,19 +6,21 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 31.31219,
-    "latitude": 30.06906
+    "longitude": 31.31227165,
+    "latitude": 30.06910349
   },
-  "visualBrief": "Broad open oval of long tiered stands around a grass pitch and running track, with concrete rim and localized cover at the main stand.",
+  "visualBrief": "Open sunken football and athletics bowl, brick-red running track, blue and warm seats, western entrance and a localized west canopy.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "The model uses +Z along the long field axis. Its surveyed bearing and which end is +Z remain open."
+    "front": "+Z along the field axis toward the south-southeast",
+    "origin": "Painted field center at the proposed pitch elevation"
   },
   "sourceFacts": {
     "capacity": 75000,
-    "completed": 1960
+    "completed": 1960,
+    "fieldBelowSurroundingsMeters": 13.25,
+    "mainRimAboveSurroundingsMeters": 9,
+    "westRoofAboveSurroundingsMeters": 23
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -28,18 +30,25 @@
     "https://dailytrackpic.wordpress.com/2014/06/29/cairo-international-stadium-cairo-egypt/",
     "https://mapcarta.com/W763170942",
     "https://mapcarta.com/28168648/Map",
-    "https://whc.unesco.org/en/list/89/maps/"
+    "https://whc.unesco.org/en/list/89/maps/",
+    "https://www.th-owl.de/elsa/download/1101/1105/Conference-Proceedings_final_komprimiert.pdf#page=51",
+    "https://www.elbalad.news/6714433",
+    "https://www.elbotola.com/article/2020-03-08-13-39-117.html",
+    "https://www.openstreetmap.org/relation/331203"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      31.31219,
-      30.06906
+      31.31227165,
+      30.06910349
     ],
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/24959847",
     "sourceDocument": "site-reference.json",
-    "note": "The named stadium way is the draft anchor. An adjoining stadium way label [31.31212,30.06906] falls about 7 m west. Footprint and signed field axis need native confirmation."
+    "note": "Aerial pitch lines fix the center and signed field axis. OpenStreetMap building relation 331203 marks the open stadium bowl. Adjoining way 1234280329 is the documented west entrance volume; unrelated stadium facilities are outside the trial replacement.",
+    "heading": 0.364289,
+    "datum": "sea-level",
+    "elevation": 42.45
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -85,7 +94,7 @@
           },
           "track": {
             "localRef": "palette:#ffffff",
-            "name": "blue running track",
+            "name": "red running track",
             "slot": "trim",
             "metallic": 0,
             "roughness": 0.9
@@ -95,10 +104,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Medium-fi exterior and public athletics bowl. The tilt, blue and warm seating bands, pitch and red track follow public imagery. Lighting masts, panel details and vertical transitions are approximations.",
+    "The recessed field and terrain grid use the published architectural section and the topographic surface. The wider sports complex remains native."
   ],
   "qaCameras": [
     {
@@ -148,20 +157,20 @@
     "optimize": false
   },
   "size": [
-    216.8000030517578,
-    45.45000076293945,
-    301.6000061035156
+    242.39766693115234,
+    48.099998474121094,
+    268.0631561279297
   ],
   "actualBounds": {
     "min": [
-      -111,
+      -139.77000427246094,
       0,
-      -150.8000030517578
+      -131.33877563476562
     ],
     "max": [
-      105.80000305175781,
-      45.45000076293945,
-      150.8000030517578
+      102.6276626586914,
+      48.099998474121094,
+      136.72438049316406
     ]
   },
   "sharedSurfaces": [
@@ -182,10 +191,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8452,
-    "vertices": 16718,
+    "triangles": 8668,
+    "vertices": 17228,
     "materials": 6,
-    "bytes": 706764,
-    "sha256": "sha256:493e01f262d0f6f2587c9c1b132ce215aab3a8e17c897499d956b2b6efd14788"
+    "bytes": 727732,
+    "sha256": "sha256:fc272f28deefa779a17f02e0c722bb43c644b39f9467b302cb397e09c209484e"
   }
 }

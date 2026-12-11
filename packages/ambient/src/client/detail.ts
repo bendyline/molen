@@ -4,7 +4,11 @@
  * GPU objects once the pool is warm. Farther cars stay instanced proxies.
  */
 
-import { createVehicleVisual, type VehicleVisual } from '@bendyline/molen-client/vehicles';
+import {
+  createVehicleVisual,
+  type VehicleLamps,
+  type VehicleVisual,
+} from '@bendyline/molen-client/vehicles';
 import type { VehicleData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 
@@ -55,6 +59,11 @@ export interface DetailCandidate {
   type: string;
   color: string;
   distance: number;
+  /** The agent's seed, for what a host draws from it (`DetailOptions.dress`). */
+  seed?: number;
+  /** World position (meters), for the same. */
+  x?: number;
+  z?: number;
 }
 
 interface Active {
@@ -65,6 +74,30 @@ interface Active {
   steer: number;
   wheelRadius: number;
   wheelbase: number;
+  /** Speed last frame (m/s), and seconds its brake lamps stay lit. */
+  speed: number;
+  braking: number;
+}
+
+/**
+ * A car's brake lamps light when it slows by more than BRAKE_DECEL (m/s²) or stands nearly still
+ * (held on the brake at a light), and stay lit BRAKE_HOLD seconds after, so a car easing through
+ * traffic does not flicker them.
+ */
+const BRAKE_DECEL = 0.8;
+const BRAKE_STOPPED = 0.3;
+const BRAKE_HOLD = 0.6;
+
+/** Whether a car's brake lamps are lit, from its speed now and last frame. */
+export function trafficBraking(
+  speed: number,
+  last: number,
+  dt: number,
+  held: number,
+): { lit: boolean; held: number } {
+  const slowing = dt > 0 && Number.isFinite(last) && (last - speed) / dt > BRAKE_DECEL;
+  const next = slowing || Math.abs(speed) < BRAKE_STOPPED ? BRAKE_HOLD : Math.max(0, held - dt);
+  return { lit: next > 0, held: next };
 }
 
 export interface DetailOptions {
@@ -80,6 +113,13 @@ export interface DetailOptions {
    * (undefined: its tinted glass as it is). Read each time a car takes a model.
    */
   glassOpacity?: (type: string) => number | undefined;
+  /**
+   * Dress a car's model as it takes it (number plates): called with the model, the candidate it
+   * now draws and the type's vehicle data, each time a pooled model goes to another car.
+   */
+  dress?: (visual: VehicleVisual, candidate: DetailCandidate, data: VehicleData) => void;
+  /** Undo `dress` before a model is disposed. */
+  undress?: (visual: VehicleVisual) => void;
 }
 
 /** Buffer residency estimate; textures add their decoded base level plus mip overhead. */
@@ -138,6 +178,9 @@ export class VehicleDetail {
   private readonly missing = new Set<string>();
   private max = 8;
   private disposed = false;
+  private night = 0;
+  /** Each type's lamps, from the first of its models to load. */
+  private readonly lamps = new Map<string, VehicleLamps>();
 
   constructor(private readonly options: DetailOptions) {
     this.group.name = 'ambient:detail';
@@ -182,6 +225,8 @@ export class VehicleDetail {
 
   private release(visual: VehicleVisual): void {
     if (!this.resident.delete(visual)) return;
+    // What a host dressed it with is the host's to free, before the pool frees what it owns.
+    this.options.undress?.(visual);
     // Fresh model ownership belongs to this pool, including texture objects.
     const textures = new Set<THREE.Texture>();
     visual.object.traverse((node) => {
@@ -217,6 +262,21 @@ export class VehicleDetail {
 
   has(id: string): boolean {
     return this.active.has(id);
+  }
+
+  /** How dark it is (0 day, 1 night): cars drawn in full light their headlamps and tail lamps. */
+  setNight(factor: number): void {
+    this.night = Number.isFinite(factor) ? Math.max(0, Math.min(1, factor)) : 0;
+  }
+
+  /** Whether a car is drawn with a model that lights headlamps of its own. */
+  lightsOwn(id: string): boolean {
+    return (this.active.get(id)?.visual.lamps?.head.length ?? 0) > 0;
+  }
+
+  /** A type's lamps as its model draws them, once one has loaded. */
+  lampsOf(type: string): VehicleLamps | undefined {
+    return this.lamps.get(type);
   }
 
   /**
@@ -314,6 +374,7 @@ export class VehicleDetail {
         clearGlass(material, glass);
       }
     });
+    this.options.dress?.(visual, candidate, data);
     visual.object.visible = true;
     this.active.set(candidate.id, {
       type: candidate.type,
@@ -323,6 +384,8 @@ export class VehicleDetail {
       steer: 0,
       wheelRadius: data.spec.wheelRadius,
       wheelbase: data.spec.wheelbase,
+      speed: Number.NaN,
+      braking: 0,
     });
   }
 
@@ -361,6 +424,7 @@ export class VehicleDetail {
       });
       const visual = createVehicleVisual(model, data);
       bound = visual;
+      if (visual.lamps !== undefined && !this.lamps.has(type)) this.lamps.set(type, visual.lamps);
       for (const material of originalMaterials) material.dispose();
       this.resident.set(visual, { bytes, used: ++this.clock });
       visual.object.visible = false;
@@ -438,7 +502,14 @@ export class VehicleDetail {
     entry.yaw = yaw;
     entry.wheelAngle =
       (entry.wheelAngle + (speed * dt) / Math.max(0.2, entry.wheelRadius)) % (Math.PI * 2);
-    entry.visual.update(entry.steer, entry.wheelAngle);
+    const brake = trafficBraking(speed, entry.speed, dt, entry.braking);
+    entry.speed = speed;
+    entry.braking = brake.held;
+    // Its own lenses: headlamps and tail lamps after dark, brake lamps as it slows or waits.
+    entry.visual.update(entry.steer, entry.wheelAngle, {
+      headlights: this.night > 0 ? 1 : 0,
+      brake: brake.lit ? 1 : 0,
+    });
   }
 
   dispose(): void {

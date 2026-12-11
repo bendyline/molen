@@ -1,0 +1,396 @@
+{
+  "id": "reichenau_st_georg_oberzell",
+  "planId": "reichenau_st_georg_oberzell",
+  "title": "St. Georg, Reichenau-Oberzell",
+  "assetId": "molen.worldgen.structure.reichenau_st_georg_oberzell",
+  "category": "religious",
+  "mapFeatureId": "way/107186367",
+  "wikidataId": "Q878986",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.08200979232788,
+    "latitude": 47.689278351624864
+  },
+  "visualBrief": "St. Georg preserves the pale plastered basilica, brown tiled aisle and nave roofs, round west apse, lower west range, buttresses and the tall square crossing tower with its dark pyramidal roof and small clock.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_st_georg_oberzell/models/church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/974/",
+    "https://www.reichenau-tourismus.de/attraktion/kirche-st.-georg-18671a5f6f",
+    "https://www.openstreetmap.org/way/107186367"
+  ],
+  "geographicProposal": {
+    "id": "reichenau-st-georg-oberzell",
+    "title": "St. Georg, Reichenau-Oberzell",
+    "asset": "molen.worldgen.structure.reichenau_st_georg_oberzell",
+    "anchor": [
+      9.08200979232788,
+      47.689278351624864
+    ],
+    "heading": -0.493,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 400.4407757030276,
+    "bounds": [
+      9.081629944944313,
+      47.68910496091799,
+      9.082335101461478,
+      47.68945324712811
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q878986",
+      "names": [
+        "St. Georg, Reichenau-Oberzell",
+        "St. Georg",
+        "St. Georg Oberzell",
+        "Georgskirche",
+        "Church of Saint George Reichenau"
+      ],
+      "maxDistance": 15
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.828214350217166,
+          -10.42929904974841
+        ],
+        [
+          14.778592651528577,
+          -10.430536499320814
+        ],
+        [
+          14.799385303886853,
+          -3.5968795839196037
+        ],
+        [
+          23.429984574393007,
+          -3.6704319429638623
+        ],
+        [
+          23.326480683920284,
+          5.0552904146472635
+        ],
+        [
+          16.492823768281795,
+          5.076083067793781
+        ],
+        [
+          16.392113478744918,
+          10.83421255650658
+        ],
+        [
+          -13.283815216399118,
+          10.806276550193692
+        ],
+        [
+          -13.249054560330427,
+          2.801969120037932
+        ],
+        [
+          -28.536254494272054,
+          2.801191047909544
+        ],
+        [
+          -28.393180824796772,
+          -4.576824546793791
+        ],
+        [
+          -12.928924638975062,
+          -4.671169559339678
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Replace only the exact individually mapped St. Georg church envelope and its contained bell tower part while the authored exterior is resident."
+    },
+    "source": "https://www.openstreetmap.org/way/107186367",
+    "note": "Replace the independently mapped church only. The model follows the signed nave orientation and a seated footing from stock terrain.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f3a18299bd09ca6d9f434f36417f2602326ec26ce0675c4aa72a7201cae986b5"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.86,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 0.56,
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_st_georg_oberzell/models/church.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.23
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.085
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.76,
+    "focus": {
+      "center": [
+        -3,
+        10.2,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "tower-and-south-aisle",
+      "position": [
+        -29,
+        17,
+        66
+      ],
+      "lookAt": [
+        -4,
+        12.2,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "west-apse-and-porch-roof",
+      "position": [
+        -49,
+        31,
+        -34
+      ],
+      "lookAt": [
+        -7,
+        9.8,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "south-clerestory-and-buttress-caps",
+      "position": [
+        -7.4,
+        6.2,
+        25.5
+      ],
+      "lookAt": [
+        -2.5,
+        7.1,
+        5.5
+      ],
+      "fov": 47
+    },
+    {
+      "name": "pyramidal-roof-clock-and-belfry",
+      "position": [
+        27,
+        22,
+        25
+      ],
+      "lookAt": [
+        15.7,
+        18.55,
+        1
+      ],
+      "fov": 38
+    }
+  ],
+  "limitations": [
+    "The exterior perimeter and signed nave orientation follow the archived footprint. Roof heights, window positions, buttress profiles and details are medium-fi reconstructions from ordinary daylight photographs.",
+    "The model represents the exterior only. Interior wall paintings, the crypt, the surrounding cultivated island and the two other inscribed churches remain distinct scopes.",
+    "The footing meets the stock Terrarium slope. Nearby mapped roads, cemetery and other buildings keep their standard representation."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -28.670000076293945,
+      -1.4990500211715698,
+      -10.656499862670898
+    ],
+    "max": [
+      23.559999465942383,
+      28.299999237060547,
+      12.15999984741211
+    ]
+  },
+  "size": [
+    52.22999954223633,
+    29.799049258232117,
+    22.816499710083008
+  ],
+  "mesh": {
+    "triangles": 2923,
+    "vertices": 5343,
+    "materials": 5,
+    "bytes": 230800,
+    "sha256": "sha256:b99c2cc7481358de9b3c7b5ac1204b7a090d99c1af233dd25ec973c1542569e3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

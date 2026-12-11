@@ -1,10 +1,20 @@
 /** Seven-storey concrete core inside a translucent, demountable media lattice. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
-  beam,
+  beam as drawBeam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import {
+  box as drawBox,
+  quad,
+} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+
+const horizontalScale = [30.797 / 31.8, 31.299 / 31.8];
+const heightScale = 31.57 / 28.8;
+const posed = ([x, y, z]) => [x * horizontalScale[0], y * heightScale, z * horizontalScale[1]];
+const box = (out, slot, low, high, tint) => drawBox(out, slot, posed(low), posed(high), tint);
+const beam = (out, slot, a, b, width, height, tint) =>
+  drawBeam(out, slot, posed(a), posed(b), width, height, tint);
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
@@ -18,6 +28,13 @@ export const surfaces = {
     roughness: 0.25,
     metallic: 0.16,
   },
+  photovoltaic: {
+    slot: 'trim',
+    localRef: 'palette:#ffffff',
+    name: 'blue-black photovoltaic panels',
+    roughness: 0.38,
+    metallic: 0.25,
+  },
   veiling: {
     slot: 'window',
     localRef: 'palette:#bbc8c5',
@@ -30,22 +47,31 @@ export const surfaces = {
   },
   dichroic: {
     slot: 'window',
-    localRef: 'palette:#8fb09f',
-    name: 'muted dichroic entry glass',
+    localRef: 'palette:#ffffff',
+    name: 'dichroic entry glass',
     roughness: 0.25,
     metallic: 0.21,
     alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.7],
+    baseColorFactor: [1, 1, 1, 0.86],
     doubleSided: true,
   },
 };
-const slab = [0.57, 0.57, 0.53];
-const steel = [0.6, 0.65, 0.64];
-const shadow = [0.23, 0.28, 0.29];
+const slab = [0.36, 0.375, 0.361];
+const steel = [0.32, 0.355, 0.36];
+const shadow = [0.104, 0.128, 0.138];
+const blueBlack = [0.014, 0.028, 0.058];
+const dichroicTint = [
+  [0.18, 0.52, 0.53],
+  [0.29, 0.47, 0.73],
+  [0.68, 0.72, 0.31],
+  [0.46, 0.61, 0.23],
+  [0.68, 0.4, 0.25],
+  [0.3, 0.64, 0.66],
+];
 const shades = [
-  [0.42, 0.46, 0.45],
-  [0.52, 0.56, 0.56],
-  [0.55, 0.58, 0.56],
+  [0.12, 0.164, 0.177],
+  [0.154, 0.198, 0.209],
+  [0.181, 0.218, 0.223],
 ];
 const axis = [
   (x, y, d) => [x, y, d],
@@ -55,15 +81,16 @@ const axis = [
 ];
 
 function front(out, slot, map, x0, y0, x1, y1, d, tint) {
-  const q = [map(x0, y0, d), map(x1, y0, d), map(x1, y1, d), map(x0, y1, d)];
+  const q = [map(x0, y0, d), map(x1, y0, d), map(x1, y1, d), map(x0, y1, d)].map(posed);
   quad(out, slot, q, normalFor(...q.slice(0, 3)), tint);
 }
 
 function core(out, detail) {
-  box(out, 'base', [-15.9, 0, -15.9], [15.9, 0.45, 15.9], slab);
+  box(out, 'base', [-15.9, -0.54, -15.9], [15.9, 0.18, 15.9], slab);
   box(out, 'glazing', [-12.45, 0.45, -12.45], [12.45, 26.85, 12.45], shadow);
   box(out, 'roof', [-12.55, 26.7, -12.55], [12.55, 27.24, 12.55], slab);
   box(out, 'concrete', [-8.5, 27.2, -6.1], [6.3, 28.4, 4.5], slab);
+  box(out, 'concrete', [7.8, 27.19, -9.7], [11.4, 32.76 / heightScale, -6.1], slab);
   for (let floor = 0; floor < 7; floor++) {
     const y = 1.05 + floor * 3.64;
     box(out, 'concrete', [-13.04, y, -13.04], [13.04, y + 0.26, 13.04], slab);
@@ -83,19 +110,59 @@ function core(out, detail) {
     [0.6, -9],
     [5.4, -9],
   ]) {
-    box(out, 'glazing', [x0, 27.34, z0], [x0 + 4.2, 27.51, z0 + 3.2], shadow);
+    box(out, 'photovoltaic', [x0, 27.34, z0], [x0 + 4.2, 27.51, z0 + 3.2], blueBlack);
   }
-  for (const [i, tint] of [
-    [0, [0.44, 0.61, 0.49]],
-    [1, [0.69, 0.53, 0.55]],
-    [2, [0.6, 0.61, 0.4]],
-    [3, [0.44, 0.55, 0.59]],
-    [4, [0.55, 0.63, 0.5]],
-  ]) {
-    const x = -7.6 + i * 3.0;
-    front(out, 'dichroic', axis[0], x, 0.46, x + 2.92, 4.07, 13.95, tint);
+  for (const [side, map] of axis.entries()) {
+    const bays = [-13.65, -9.72, -5.8, -1.89, 2.03, 5.94, 9.86, 13.78];
+    for (let i = 1; i < bays.length; i++) {
+      const left = bays[i - 1],
+        right = bays[i] - 0.065;
+      const entrance = i === 6 && (side === 0 || side === 3);
+      const tint = dichroicTint[(i + side * 2) % dichroicTint.length];
+      front(
+        out,
+        entrance ? 'glazing' : 'dichroic',
+        map,
+        left,
+        0.18,
+        right,
+        3.92,
+        13.82,
+        entrance ? shades[0] : tint,
+      );
+      if (!entrance) continue;
+      const mid = (left + right) * 0.5;
+      for (const x of [left + 0.22, mid, right - 0.22])
+        beam(out, 'frame', map(x, 0.18, 13.9), map(x, 2.52, 13.9), 0.09, 0.081, steel);
+      beam(
+        out,
+        'frame',
+        map(left + 0.19, 2.53, 13.9),
+        map(right - 0.19, 2.53, 13.9),
+        0.1,
+        0.08,
+        steel,
+      );
+    }
   }
   box(out, 'frame', [-8.1, 4.06, 13.2], [8.08, 4.27, 14.0], steel);
+}
+
+function southPhotovoltaics(out, detail) {
+  const map = axis[0];
+  if (detail === 'skyline') {
+    front(out, 'photovoltaic', map, -14.9, 24.94, 14.9, 28.22, 15.24, blueBlack);
+    return;
+  }
+  const bays = detail === 'master' ? 15 : 10;
+  for (let row = 0; row < 3; row++) {
+    const y = 24.88 + row * 1.14;
+    for (let i = 0; i < bays; i++) {
+      const x = -14.9 + (i * 29.8) / bays;
+      const tint = (i + row) % 3 === 1 ? [0.021, 0.041, 0.074] : blueBlack;
+      front(out, 'photovoltaic', map, x, y, x + 29.8 / bays - 0.12, y + 1.02, 15.24, tint);
+    }
+  }
 }
 
 function cage(out, detail) {
@@ -175,6 +242,7 @@ function externalStairs(out, detail) {
 function hypercube(out, detail) {
   core(out, detail);
   cage(out, detail);
+  southPhotovoltaics(out, detail);
   externalStairs(out, detail);
 }
 export const buildModel = (out) => hypercube(out, 'master');

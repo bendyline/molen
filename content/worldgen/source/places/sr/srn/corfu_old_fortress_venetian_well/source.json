@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.corfu_old_fortress_venetian_well",
+  "kind": "static-structure",
+  "title": "Venetian Well of Corfu Old Fortress",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.corfu_old_fortress_venetian_well",
+        "output": "assets/places/sr/srn/corfu_old_fortress_venetian_well/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f66125035ee524e9909c295769525cffe83aecda23d09aadbd6e3ae80fe4f441"
+      }
+    ],
+    "generators": [
+      {
+        "id": "corfu_old_fortress_venetian_well",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

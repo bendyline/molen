@@ -234,9 +234,20 @@ export async function recordInPackIndex(
  */
 export async function buildPack(
   dir: string,
-  options: { outDir: string; solid?: boolean; compression?: PackOptions['compression'] },
+  options: {
+    outDir: string;
+    solid?: boolean;
+    compression?: PackOptions['compression'];
+    /**
+     * Change the source before it is packed: add generated files and the roles that provide
+     * them (molen-earth's `withTypeCatalog` adds a type catalog and one document per type). It
+     * gets the source as read and returns the source to pack.
+     */
+    prepare?: (source: PackSource) => PackSource | Promise<PackSource>;
+  },
 ): Promise<BuiltPackFile> {
-  const source = await readPackSource(dir);
+  const read = await readPackSource(dir);
+  const source = options.prepare !== undefined ? await options.prepare(read) : read;
   const built = await createPack(source.files, {
     ...optionsOf(source.config),
     ...(options.solid !== undefined ? { solid: options.solid } : {}),
@@ -351,6 +362,17 @@ export interface HostPacksOptions {
    * `HOSTED_ZIP_BELOW`); larger packs are published unzipped. 0 unzips every pack.
    */
   zipBelow?: number;
+  /**
+   * Also publish a pack larger than `zipBelow` as its zip when at least this share (0–1) of its
+   * files sit in solid blocks, small text documents packed together. A reader fetches a zip that
+   * large by range, a block at a time, so a pack of thousands of small documents (a style pack)
+   * costs a few requests, where unzipped every document read is its own request. Packs of large
+   * files (models, sounds) still unzip, so readers fetch only the files they use. Off by default.
+   *
+   * Range reads after a zip's first carry `If-Range`: a host serving other origins must allow that
+   * header in its CORS policy, or those reads fail there.
+   */
+  zipSolidShare?: number;
   log?(line: string): void;
 }
 
@@ -364,6 +386,18 @@ export interface HostedPacks {
   reused: string[];
   /** Pack ids published as their zip rather than unzipped. */
   zipped: string[];
+}
+
+/** The share of a built zip's files that sit in solid blocks (0 for an empty pack). */
+async function solidShare(file: string, contentHash: string): Promise<number> {
+  const pack = await openFilePack(file, { expect: { contentHash } });
+  try {
+    const entries = Object.values(pack.manifest.entries);
+    if (entries.length === 0) return 0;
+    return entries.filter((entry) => entry.block !== undefined).length / entries.length;
+  } finally {
+    pack.close();
+  }
 }
 
 /** A pack version's directory: the first 12 hex digits of its contentHash. */
@@ -405,7 +439,12 @@ export async function hostPacks(
     const version = hostedVersionDir(entry.contentHash);
     const dir = join(outDir, id, version);
     const sourceFile = join(dirname(source), ...entry.file.split('/'));
-    if (!isDirectoryPackUrl(entry.file) && (await stat(sourceFile)).size <= zipBelow) {
+    if (
+      !isDirectoryPackUrl(entry.file) &&
+      ((await stat(sourceFile)).size <= zipBelow ||
+        (options.zipSolidShare !== undefined &&
+          (await solidShare(sourceFile, entry.contentHash)) >= options.zipSolidShare))
+    ) {
       // The zip itself, under its own name (a hash of its bytes), beside any earlier unzipped copy.
       const name = basename(sourceFile);
       const target = join(dir, name);

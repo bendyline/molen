@@ -1,0 +1,504 @@
+{
+  "id": "karlskrona_admiralty_church",
+  "planId": "karlskrona_admiralty_church",
+  "title": "Karlskrona Admiralty Church",
+  "assetId": "molen.worldgen.structure.karlskrona_admiralty_church",
+  "category": "timber-church",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "wikidata": "Q359217",
+  "mapFeatureId": "way/68528107",
+  "referenceCoordinate": {
+    "longitude": 15.590976923704147,
+    "latitude": 56.15677541928557
+  },
+  "visualBrief": "Karlskrona’s red cruciform Admiralty Church: a raised copper hip roof and octagonal lantern above four lower arms, with white arched windows, red pilasters, pale doors and foundation, and immediate stone stairs. The separate bell tower and Rosenbom figure are excluded.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3g/karlskrona_admiralty_church/models/church.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/871/",
+    "https://www.openstreetmap.org/way/68528107",
+    "https://www.karlskrona.se/varldsarvet-orlogsstaden-karlskrona/karta/karta-over-varldsarvet/amiralitetskyrkan",
+    "https://www.svenskakyrkan.se/amiralitetkarlskrona",
+    "https://www.kyrkoguiderlundsstift.se/resources/Amiralitetskyrkan-Karlskrona-1_02_001.pdf"
+  ],
+  "geographicProposal": {
+    "id": "karlskrona-admiralty-church",
+    "title": "Karlskrona Admiralty Church",
+    "asset": "molen.worldgen.structure.karlskrona_admiralty_church",
+    "anchor": [
+      15.590976923704147,
+      56.15677541928557
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 7.22179987472191,
+    "bounds": [
+      15.590606923704147,
+      56.15654541928557,
+      15.591346923704148,
+      56.157005419285575
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.404329820186831,
+          -19.123055960051715
+        ],
+        [
+          5.903191033867188,
+          -18.956768889911473
+        ],
+        [
+          5.736903962562792,
+          -11.640137748792768
+        ],
+        [
+          12.554673889186233,
+          -11.640137748792768
+        ],
+        [
+          12.554673889186233,
+          -5.820090250112116
+        ],
+        [
+          18.87358260154724,
+          -5.820090250112116
+        ],
+        [
+          18.87358260154724,
+          3.159411602653563
+        ],
+        [
+          12.887248031795025,
+          2.9931245278567076
+        ],
+        [
+          12.720960960607044,
+          10.143468601629138
+        ],
+        [
+          5.570616891258396,
+          9.97718152962625
+        ],
+        [
+          5.40432981972117,
+          19.122970454394817
+        ],
+        [
+          -4.739181534270756,
+          18.956683383323252
+        ],
+        [
+          -4.5728944630827755,
+          8.813172031193972
+        ],
+        [
+          -11.723238532547839,
+          8.813172031193972
+        ],
+        [
+          -11.723238532547839,
+          1.330253817141056
+        ],
+        [
+          -18.873582601780072,
+          1.330253817141056
+        ],
+        [
+          -18.707295530475676,
+          -6.485238534398377
+        ],
+        [
+          -11.723238532547839,
+          -6.3189514661207795
+        ],
+        [
+          -11.556951461010613,
+          -12.804147249087691
+        ],
+        [
+          -5.5706168913748115,
+          -12.804147249087691
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Exact named church way/68528107 envelope. The separate bell tower, statue and all other buildings remain stock."
+    },
+    "mapIdentity": {
+      "wikidata": "Q359217",
+      "names": [
+        "Amiralitetskyrkan",
+        "Ulrica Pia",
+        "Admiralty Church"
+      ],
+      "maxDistance": 25
+    },
+    "source": "https://www.openstreetmap.org/way/68528107",
+    "note": "The exact named stock footprint fixes the cruciform plan in east/south axes. Native +Z points south and +X east. The named north daylight photograph and stock Rosenbom point north of the church identify the main stair entrance; the named east photograph identifies the blind east-arm end and small south-side vestibule. Side dimensions and slight wall irregularity follow the stock polygon; heights and details are photo-proportioned. Only the exact named church footprint is retired. All stock paths and terrain remain unchanged.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:1838f115d25d43d79983af30765fc0a289634c3654c272ef492627fbe38bec43"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "timber": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.89
+      },
+      "white": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.8
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.66,
+        "metallic": 0.3
+      },
+      "foundation": {
+        "slot": "foundation",
+        "graph": "plaster_lime",
+        "roughness": 0.97
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:church-glazing",
+        "roughness": 0.29,
+        "metallic": 0.18
+      },
+      "iron": {
+        "slot": "door",
+        "graph": "metal_painted",
+        "roughness": 0.78,
+        "metallic": 0.4
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/u3/u3g/karlskrona_admiralty_church/models/church.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.66,
+            "metallic": 0.3
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:church-glazing",
+            "roughness": 0.29,
+            "metallic": 0.18
+          },
+          "iron": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.4
+          }
+        },
+        "errorMeters": 0.25
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.66,
+            "metallic": 0.3
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:church-glazing",
+            "roughness": 0.29,
+            "metallic": 0.18
+          },
+          "iron": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.4
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "timber": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.89
+          },
+          "white": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.8
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.66,
+            "metallic": 0.3
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "plaster_lime",
+            "roughness": 0.97
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:church-glazing",
+            "roughness": 0.29,
+            "metallic": 0.18
+          },
+          "iron": {
+            "slot": "door",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.4
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        11,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-entrance",
+      "position": [
+        -5,
+        12,
+        -65
+      ],
+      "lookAt": [
+        0,
+        11,
+        -2
+      ],
+      "fov": 43
+    },
+    {
+      "name": "east-arm-and-roofs",
+      "position": [
+        60,
+        27,
+        -48
+      ],
+      "lookAt": [
+        0,
+        11,
+        -1
+      ],
+      "fov": 43
+    },
+    {
+      "name": "southwest-entrances",
+      "position": [
+        -49,
+        25,
+        56
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "north-door-and-stairs",
+      "position": [
+        1,
+        5,
+        -30
+      ],
+      "lookAt": [
+        0,
+        5,
+        -18
+      ],
+      "fov": 48
+    },
+    {
+      "name": "cupola-and-timber-details",
+      "position": [
+        35,
+        20,
+        17
+      ],
+      "lookAt": [
+        5,
+        12,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "The exact named stock footprint fixes the cruciform plan in east/south axes. Native +Z points south and +X east. The named north daylight photograph and stock Rosenbom point north of the church identify the main stair entrance; the named east photograph identifies the blind east-arm end and small south-side vestibule. Side dimensions and slight wall irregularity follow the stock polygon; heights and details are photo-proportioned.",
+    "The stock plan is approximately 37.74 by 38.25 metres. The main eaves at 13.6 metres, central roof at 18.02 metres, lantern and 26.2 metre finial are photo-proportioned against this plan; no measured height is claimed. Doors, windows, pilasters and cornice details are original exterior approximations.",
+    "The model represents the standing red timber Admiralty Church, including four projecting arms, raised curved copper hip roof, octagonal lantern, arched white windows, doors, immediate stairs and foundation. The separate bell tower, Rosenbom statue, public square and naval buildings remain stock.",
+    "The north entry is located from the named north daylight photo and the stock Rosenbom point. The east photo fixes the blind east end and small side vestibule. The southwest photo provides the south and west entrances and detailed timber trim. The 2017 front photograph confirms the red exterior and green copper.",
+    "Shared metric vertical timber, wood trim, copper sheet, lime plaster, granite and painted metal provide surface response. The glazing uses an explicit local opaque PBR fallback. No source photograph is embedded or distributed, and no invented text appears on the model.",
+    "The foundation continues to native Y=-2 beneath stock Terrarium. Visible contact follows the ordinary 1.7 metre north–south terrain variation. Immediate stairs are photo-proportioned and kept clear of the mapped circumferential path. This is a practical exterior fit, not a foundation or accessibility survey. No grade, terrain cutout or road mask is added.",
+    "The native proof uses production semantic renderers and StructureModelLibrary on a bounded stock map and Terrarium crop. Plain muted review ground exposes contact and paths; it is not a full streamed World Explorer landscape screenshot.",
+    "The skyline and district levels simplify cornices, window divisions and copper curvature. Close levels retain pilasters, arch frames, small upper windows, louvres, downpipes and iron stair rails. Individual repair stains, church interiors and independent site furniture remain outside this asset."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -22.12372589111328,
+      -2,
+      -22.192516326904297
+    ],
+    "max": [
+      19.299999237060547,
+      26.200000762939453,
+      23.566267013549805
+    ]
+  },
+  "size": [
+    41.42372512817383,
+    28.200000762939453,
+    45.7587833404541
+  ],
+  "mesh": {
+    "triangles": 10481,
+    "vertices": 20523,
+    "materials": 7,
+    "bytes": 868804,
+    "sha256": "sha256:724c9ae9eb14af514e06d52aaa521d69aac364242fd2d41ce72a81a812fbd499"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

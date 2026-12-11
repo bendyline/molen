@@ -59,7 +59,9 @@ import {
   VehicleState,
   type VehicleStateData,
   type VehicleSurface,
+  vehicleBrakeApplied,
   vehicleLocalPoint,
+  vehicleReversing,
   vehicleRotation,
   vehicleSurface,
 } from '@bendyline/molen-kernel/vehicles';
@@ -89,7 +91,9 @@ import type { EarthBerthState, EarthMooredBoat } from './harbors';
 import { Livery, markLivery, selectLivery, tintLivery } from './liveries';
 import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
+import type { EarthPlates } from './plates';
 import { type SailState, SailTrimmer, type SailTrimTarget, sailTrimTarget } from './sail-trim';
+import type { StrikeOutline } from './strikes';
 import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater, shownUnder } from './water';
 
 const PLAYER = 'world-player';
@@ -111,6 +115,15 @@ const PARKED_ENTITY_HEIGHT = 100;
 /** Match ambient traffic's street-distance detail, with hysteresis to prevent boundary churn. */
 const PARKED_MODEL_NEAR = 45;
 const PARKED_MODEL_FAR = 65;
+/**
+ * The same for cars a crowd offers (`userData.vehiclesNear`: a garage's stalls, a street's curbs).
+ * An authored car is dozens of meshes, each drawn again for every shadow cascade it falls in: a
+ * street lined with parked cars held eight within 45 m of a walker, 600 to 900 draws more at High
+ * on any residential street, and two within 20 m were still 400. Within 12 m it is the car
+ * beside the walker; in a garage the nearest eight stalls are nearer than that.
+ */
+const CROWD_MODEL_NEAR = 12;
+const CROWD_MODEL_FAR = 18;
 /** Playback (see `present`): recorded vehicles within this many meters of the camera get models. */
 const PRESENT_RADIUS = 1500;
 /** Playback: at most this many recorded vehicle models, nearest first. */
@@ -125,6 +138,12 @@ const Renderable = componentHandle('renderable');
  * door and take it over. Moving traffic is never boardable.
  */
 const TRAFFIC_BOARDING_SPEED = 0.5;
+/**
+ * Meters a taken traffic car's footprint gives on each side when checked against other cars (see
+ * `canOccupy`): it stands where a car is already drawn, and a mirror's width beside a curbside
+ * car, or a queue that crept close, must not keep a walker out of it.
+ */
+const TAKEOVER_SLACK = 0.1;
 /**
  * The driven vehicle has stopped when it has moved no more than this far (m) over this long (s)
  * of driving frames, whatever speed its state reports: a wreck caught in a tree or a wall can
@@ -378,6 +397,11 @@ export interface EarthVehiclesOptions {
    * the traffic car's place. Without it a taken car's people vanish with it.
    */
   occupants?: () => EarthTrafficOccupants | undefined;
+  /**
+   * Number plates for the cars given full models (`createEarthPlates`): each takes its region's
+   * plate, a car taken from traffic keeping the one it had there. Without it holders stay blank.
+   */
+  plates?: EarthPlates;
   /** Load a vehicle model by entity type id, e.g. from the entities content pack. */
   loadModel: (kind: string, signal?: AbortSignal) => Promise<THREE.Object3D>;
   /** Entity types: the vehicle components a parked car becomes when it is driven. */
@@ -427,7 +451,10 @@ export interface EarthSpawnOptions {
   livery?: string;
   /** A host's artwork by role (the type's livery `roles`), over the livery it wears. */
   markings?: readonly import('@bendyline/molen-schema').LiveryRoleMarking[];
-  /** @internal The traffic car this one takes over, which is no obstacle to it. */
+  /**
+   * @internal The traffic car this one takes over, which is no obstacle to it. The car stands
+   * where that one is drawn, so only other cars can refuse it, not the scene.
+   */
   replaces?: string;
   /**
    * The position is on the rails (a train's car placed from the track network): skip the
@@ -482,6 +509,11 @@ export class EarthVehicles {
   private blockedAt = -Infinity;
   private active = new Map<string, VehicleVisual>();
   private loading = new Map<string, AbortController>();
+  /**
+   * Models a playback built ahead of the moment their vehicle appears (`preloadPresent`), by
+   * entity id: `visual` once built (kept out of the scene until `present` takes it).
+   */
+  private preloaded = new Map<string, { kind: string; visual?: VehicleVisual; done: boolean }>();
   private retained = new Set<string>();
   private nearby = new Set<string>();
   private disposed = false;
@@ -548,6 +580,7 @@ export class EarthVehicles {
   private readonly moorings: (() => EarthMooringSource | undefined) | undefined;
   private readonly windAt: (() => readonly number[] | undefined) | undefined;
   private readonly occupants: (() => EarthTrafficOccupants | undefined) | undefined;
+  private readonly plates: EarthPlates | undefined;
   /** Moored boats {@link nearest} has offered, by the id their stand-in would take. */
   private readonly offered = new Map<string, EarthMooredBoat>();
   /** Boat types moored boats are, by entity type: their hull and seats, or null when undrivable. */
@@ -575,7 +608,14 @@ export class EarthVehicles {
     this.moorings = options.moorings;
     this.windAt = options.wind;
     this.occupants = options.occupants;
-    this.mapScreen = options.map === undefined ? undefined : new EarthMapScreen(options.map);
+    this.plates = options.plates;
+    // A destination's distance in the road units the cluster reads (a boat's plotter: nautical).
+    this.mapScreen =
+      options.map === undefined
+        ? undefined
+        : new EarthMapScreen(options.map, {
+            distanceUnit: options.speedUnit === 'mph' ? 'mi' : 'km',
+          });
     this.clusterUnit = options.speedUnit ?? 'km/h';
     const root = this.root;
     this.object.name = 'earth:vehicles';
@@ -841,6 +881,9 @@ export class EarthVehicles {
     if (observer !== undefined) this.observer = [observer[0], observer[1], observer[2]];
     this.water.sync();
     const resident = new Map<string, VehiclePlacement>();
+    // The resident cars a crowd offered (`vehiclesNear`), which take models from nearer unless a
+    // player has used them.
+    const crowded = new Set<string>();
     // A set: a tagged group can sit under another (a garage under its tile), and a batch seen
     // twice would hide its cars.
     const batches = new Set<THREE.Mesh>();
@@ -859,7 +902,11 @@ export class EarthVehicles {
         | ((position: readonly [number, number, number]) => readonly VehiclePlacement[])
         | undefined;
       if (crowd && subject)
-        for (const p of crowd(subject)) if (!resident.has(p.id)) resident.set(p.id, p);
+        for (const p of crowd(subject))
+          if (!resident.has(p.id)) {
+            resident.set(p.id, p);
+            crowded.add(p.id);
+          }
       group.traverseVisible((object) => {
         if ((object as THREE.Mesh).isMesh && object.userData.vehicleIds)
           batches.add(object as THREE.Mesh);
@@ -921,7 +968,14 @@ export class EarthVehicles {
             (resident.has(id) || this.retained.has(id)) &&
             id !== this.mountedId &&
             !this.owned.has(id) &&
-            distance < (this.active.has(id) ? PARKED_MODEL_FAR : PARKED_MODEL_NEAR),
+            distance <
+              (crowded.has(id) && !this.retained.has(id)
+                ? this.active.has(id)
+                  ? CROWD_MODEL_FAR
+                  : CROWD_MODEL_NEAR
+                : this.active.has(id)
+                  ? PARKED_MODEL_FAR
+                  : PARKED_MODEL_NEAR),
         )
         .sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id))
         .slice(0, 8);
@@ -1058,25 +1112,44 @@ export class EarthVehicles {
       new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationY(yaw)),
     );
   }
+  /**
+   * Whether a car of `spec` fits at `pos`, nose along `yaw`: clear of other cars (entities, and
+   * ambient traffic but `except`) and of every wall and underside in the scene between its sills
+   * and its roof. A `takeover` stands where a traffic car is already drawn, so it answers to
+   * other cars only, with {@link TAKEOVER_SLACK}: a street's lane can run a car's side over the
+   * curb or past a mailbox, and the scene check refused the very car the walker stood beside
+   * ("No room for a car here").
+   */
   private canOccupy(
     pos: [number, number, number],
     yaw: number,
     spec: Pick<VehicleSpec, 'height' | 'width' | 'length'>,
     id: string,
     except: string = id,
+    takeover = false,
   ): boolean {
-    const box = this.vehicleBox(pos, yaw, spec);
+    const footprint = takeover
+      ? {
+          height: spec.height,
+          width: Math.max(0.1, spec.width - 2 * TAKEOVER_SLACK),
+          length: Math.max(0.1, spec.length - 2 * TAKEOVER_SLACK),
+        }
+      : spec;
+    const box = this.vehicleBox(pos, yaw, footprint);
     if (this.intersectsObstacle(box, except)) return false;
-    const extent = Math.hypot(spec.length, spec.width) / 2;
+    const extent = Math.hypot(footprint.length, footprint.width) / 2;
     for (const [other, t, v, state] of this.bodiesNear(pos[0], pos[2], pos[0], pos[2], extent)) {
       if (
         other === id ||
         Math.hypot(t.pos[0] - pos[0], t.pos[2] - pos[2]) >
-          (Math.hypot(spec.length, spec.width) + Math.hypot(v.spec.length, v.spec.width)) / 2
+          (Math.hypot(footprint.length, footprint.width) +
+            Math.hypot(v.spec.length, v.spec.width)) /
+            2
       )
         continue;
       if (box.intersectsOBB(this.vehicleBox(t.pos, state.yaw, v.spec), 0.001)) return false;
     }
+    if (takeover) return true;
     const local = new THREE.Vector3(
       pos[0] - this.collision.origin.x,
       pos[1],
@@ -1486,25 +1559,54 @@ export class EarthVehicles {
    */
   trafficSolids(): { x: number; z: number; radius: number }[] {
     const solids: { x: number; z: number; radius: number }[] = [];
-    for (const id of this.retained) {
-      const t = this.world.get(id, Transform),
-        spec = this.world.get(id, Vehicle)?.spec;
-      if (id === this.mountedId || t === undefined || spec === undefined) continue;
-      // A row of circles the car's width, nose to tail: one round the whole car would also stop
-      // traffic in the next lane.
-      const radius = spec.width / 2;
-      const count = Math.max(1, Math.ceil(spec.length / spec.width));
-      const along = spec.length / 2 - radius;
-      for (let i = 0; i < count; i++) {
-        const [x, , z] = vehicleLocalPoint(t, [
-          0,
-          0,
-          count === 1 ? 0 : -along + (2 * along * i) / (count - 1),
-        ]);
-        solids.push({ x, z, radius });
-      }
-    }
+    for (const id of this.retained) if (id !== this.mountedId) solids.push(...this.footprint(id));
     return solids;
+  }
+  /**
+   * A vehicle's ground footprint in the view's frame, for traffic to yield to (`trafficSolids`): a
+   * row of circles the vehicle's width, nose to tail (one round the whole car would also cover the
+   * next lane). Empty for a vehicle that is not in the world.
+   */
+  footprint(id: string): { x: number; z: number; radius: number }[] {
+    const t = this.world.get(id, Transform),
+      spec = this.world.get(id, Vehicle)?.spec;
+    if (t === undefined || spec === undefined) return [];
+    const circles: { x: number; z: number; radius: number }[] = [];
+    const radius = spec.width / 2;
+    const count = Math.max(1, Math.ceil(spec.length / spec.width));
+    const along = spec.length / 2 - radius;
+    for (let i = 0; i < count; i++) {
+      const [x, , z] = vehicleLocalPoint(t, [
+        0,
+        0,
+        count === 1 ? 0 : -along + (2 * along * i) / (count - 1),
+      ]);
+      circles.push({ x, z, radius });
+    }
+    return circles;
+  }
+  /**
+   * A vehicle's body on the ground in the view's frame: the rectangle of its length and width round
+   * its middle, along its nose. Undefined for a vehicle that is not in the world. The view's strike
+   * watch (strikes.ts) measures people on foot against the driven one.
+   */
+  outline(id: string): StrikeOutline | undefined {
+    const t = this.world.get(id, Transform),
+      spec = this.world.get(id, Vehicle)?.spec;
+    if (t === undefined || spec === undefined) return undefined;
+    const [nx, , nz] = vehicleLocalPoint(t, [0, 0, 1]);
+    const fx = nx - t.pos[0];
+    const fz = nz - t.pos[2];
+    const span = Math.hypot(fx, fz);
+    if (span < 1e-6) return undefined;
+    return {
+      x: t.pos[0],
+      z: t.pos[2],
+      dx: fx / span,
+      dz: fz / span,
+      halfLength: spec.length / 2,
+      halfWidth: spec.width / 2,
+    };
   }
   private closeOpenedDoor(id: string): void {
     const door = this.openedDoors.get(id);
@@ -1581,7 +1683,14 @@ export class EarthVehicles {
     this.collision.update(this.root, position[0], position[2], position[1]);
     if (
       options.onTrack !== true &&
-      !this.canOccupy(position, yaw, vehicle.spec, id, options.replaces)
+      !this.canOccupy(
+        position,
+        yaw,
+        vehicle.spec,
+        id,
+        options.replaces,
+        options.replaces !== undefined,
+      )
     ) {
       this.message = components.boat ? 'No room for the boat here' : 'No room for a car here';
       return undefined;
@@ -2428,11 +2537,66 @@ export class EarthVehicles {
 
   /** Vehicle models still loading (a playback waits for them before a frame is final). */
   get presentPending(): number {
-    return this.loading.size;
+    let ahead = 0;
+    for (const entry of this.preloaded.values()) if (!entry.done) ahead++;
+    return this.loading.size + ahead;
+  }
+
+  /**
+   * Build vehicle or boat `id`'s model before a playback reaches the moment it appears, so it is
+   * drawn from its first frame (see `EarthAircraft.preloadPresent`): `vehicle`, `livery` and
+   * `glass` as the recording holds them. Kept out of the scene until `present` takes it; counted in
+   * `presentPending` meanwhile. Once per id.
+   */
+  preloadPresent(
+    id: string,
+    vehicle: VehicleData | BoatData,
+    livery?: Parameters<typeof createVehicleVisual>[2],
+    glass?: Parameters<typeof createVehicleVisual>[3],
+  ): void {
+    if (this.disposed || this.preloaded.has(id) || this.active.has(id) || this.loading.has(id))
+      return;
+    const entry: { kind: string; visual?: VehicleVisual; done: boolean } = {
+      kind: vehicle.kind,
+      done: false,
+    };
+    this.preloaded.set(id, entry);
+    const wanted = (): boolean => !this.disposed && this.preloaded.get(id) === entry;
+    void this.loadModel(vehicle.kind)
+      .then(
+        (model) => {
+          if (wanted()) entry.visual = createVehicleVisual(model, vehicle, livery, glass);
+        },
+        (error: unknown) => {
+          this.message = `Vehicle model could not load: ${String(error)}`;
+        },
+      )
+      .finally(() => {
+        entry.done = true;
+        if (!wanted() && entry.visual !== undefined) {
+          entry.visual.dispose();
+          entry.visual = undefined;
+        }
+      });
+  }
+
+  /** Whether vehicle or boat `id`'s model is drawn now (a playback seats its riders only then). */
+  drawsModel(id: string): boolean {
+    return this.active.has(id);
   }
 
   render(): void {
     const seated = this.view === 'cockpit' ? this.mountedId : undefined;
+    // Vehicles someone sits at the wheel of: only these show their reversing lamps (a car left
+    // in reverse keeps its gear, but its lamps go out when the driver gets out).
+    const driven = new Set<string>();
+    for (const [, mounted] of this.world.query(Mounted))
+      if (
+        this.world
+          .get(mounted.vehicle, Mountable)
+          ?.seats.some((seat) => seat.id === mounted.seat && seat.role === 'driver')
+      )
+        driven.add(mounted.vehicle);
     for (const [id, visual] of this.active) {
       const t = this.world.get(id, Transform),
         state = this.state(id);
@@ -2441,6 +2605,25 @@ export class EarthVehicles {
       visual.object.quaternion.fromArray(t.rot);
       visual.updateShadows(id === seated ? this.shadowTexel : undefined);
       const input = this.world.get(id, BoatInput) ?? this.world.get(id, VehicleInput);
+      // As the step brakes: the brake key, or the gas held against the way it rolls.
+      const driving = this.world.get(id, VehicleInput);
+      const braking =
+        driving !== undefined && !this.world.has(id, Boat)
+          ? vehicleBrakeApplied(
+              driving,
+              state.speed,
+              this.world.get(id, Vehicle)?.spec.cycle !== undefined,
+              typeof state.paddle === 'number' ? state.paddle : 0,
+            )
+          : 0;
+      const reversing =
+        driving !== undefined &&
+        !this.world.has(id, Boat) &&
+        vehicleReversing(
+          driven.has(id) ? driving : undefined,
+          state as VehicleStateData,
+          this.world.get(id, Vehicle)?.spec.cycle !== undefined,
+        );
       visual.update(
         state.steer,
         typeof state.wheelAngle === 'number' ? state.wheelAngle : 0,
@@ -2450,7 +2633,8 @@ export class EarthVehicles {
           pitch: state.pitch,
           roll: state.roll,
           throttle: input?.throttle,
-          brake: Number(input?.brake ?? false),
+          brake: braking,
+          reverse: reversing ? 1 : 0,
           bodyRoll: typeof state.bodyRoll === 'number' ? state.bodyRoll : 0,
           bodyPitch: typeof state.bodyPitch === 'number' ? state.bodyPitch : 0,
           bodyHeave: typeof state.bodyHeave === 'number' ? state.bodyHeave : 0,
@@ -2590,7 +2774,12 @@ export class EarthVehicles {
             }
           : undefined,
         this.view === 'cockpit',
-        { zoom: 'sea', street: false, chart: { maxSpeed: boat.spec.maxSpeed } },
+        {
+          zoom: 'sea',
+          street: false,
+          chart: { maxSpeed: boat.spec.maxSpeed },
+          distanceUnit: 'nm',
+        },
       );
       return;
     }
@@ -2754,8 +2943,41 @@ export class EarthVehicles {
       ...(spec?.bodyStyle !== undefined ? { bodyStyle: spec.bodyStyle } : {}),
     };
   }
+  /**
+   * Put the car's number plates on its fresh model: its region's, with a serial drawn from the
+   * traffic agent it was taken from (so it keeps its plate) or else from its own id.
+   */
+  private dressPlates(id: string, visual: VehicleVisual, vehicle: VehicleData | BoatData): void {
+    if (this.plates === undefined || !('plates' in vehicle.visual)) return;
+    const t = this.world.get(id, Transform);
+    if (t === undefined) return;
+    const agent = this.promotions.get(id)?.components.ambientAgent as TrafficCar | undefined;
+    this.plates.dress(visual, vehicle.visual.plates, {
+      seed: agent?.seed ?? id,
+      x: t.pos[0],
+      z: t.pos[2],
+    });
+  }
   private async activate(id: string, vehicle: VehicleData | BoatData): Promise<void> {
     if (this.loading.has(id) || this.active.has(id)) return;
+    // Built ahead for a playback (`preloadPresent`): taken as it appears; still building, waited for.
+    const ahead = this.preloaded.get(id);
+    if (ahead !== undefined && ahead.kind === vehicle.kind) {
+      if (!ahead.done) return;
+      this.preloaded.delete(id);
+      if (ahead.visual !== undefined) {
+        if (
+          this.disposed ||
+          !this.world.exists(id) ||
+          (!this.retained.has(id) && !this.nearby.has(id))
+        ) {
+          ahead.visual.dispose();
+          return;
+        }
+        this.install(id, ahead.visual, vehicle);
+        return;
+      }
+    }
     // Explicit boarding/spawning takes priority; background parking never floods the network.
     if (id !== this.mountedId && !this.owned.has(id) && this.loading.size >= 2) return;
     const controller = new AbortController();
@@ -2777,17 +2999,7 @@ export class EarthVehicles {
         visual.dispose();
         return;
       }
-      this.object.add(visual.object);
-      this.active.set(id, visual);
-      this.showPromoted(id);
-      // A taken moored boat's model shows: nothing is drawn at its berth from now on.
-      const berth = this.berths.get(id);
-      if (berth !== undefined) this.moorings?.()?.setBerth(berth, 'away');
-      if (!this.presenting) {
-        this.lastSync = -Infinity;
-        this.sync(performance.now(), this.observer);
-      }
-      this.render();
+      this.install(id, visual, vehicle);
     } catch (error) {
       if (controller.signal.aborted) return;
       this.message = `Vehicle model could not load: ${String(error)}`;
@@ -2803,9 +3015,27 @@ export class EarthVehicles {
       this.loading.delete(id);
     }
   }
+  /** Put a loaded model in the scene for vehicle `id`. */
+  private install(id: string, visual: VehicleVisual, vehicle: VehicleData | BoatData): void {
+    this.dressPlates(id, visual, this.data(id) ?? vehicle);
+    this.object.add(visual.object);
+    this.active.set(id, visual);
+    this.showPromoted(id);
+    // A taken moored boat's model shows: nothing is drawn at its berth from now on.
+    const berth = this.berths.get(id);
+    if (berth !== undefined) this.moorings?.()?.setBerth(berth, 'away');
+    if (!this.presenting) {
+      this.lastSync = -Infinity;
+      this.sync(performance.now(), this.observer);
+    }
+    this.render();
+  }
+
   dispose(): void {
     this.disposed = true;
     for (const controller of this.loading.values()) controller.abort();
+    for (const entry of this.preloaded.values()) entry.visual?.dispose();
+    this.preloaded.clear();
     // The screen and gauges first: they are children of a model disposed next.
     this.mapScreen?.dispose();
     this.cluster?.gauges?.dispose();

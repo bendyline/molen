@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.joggins_fossil_cliffs_access_reach",
+  "kind": "static-structure",
+  "title": "Joggins Fossil Cliffs south of the beach steps",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "face-profile.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.joggins_fossil_cliffs_access_reach",
+        "output": "assets/places/f8/f84/joggins_fossil_cliffs_access_reach/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:be47b184a064a00ce52599625e26dbe81226ea77a6986114f0d54acd541abd97"
+      }
+    ],
+    "generators": [
+      {
+        "id": "joggins_fossil_cliffs_access_reach",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "rock-face",
+        "path": "models/rock-face.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-placement-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

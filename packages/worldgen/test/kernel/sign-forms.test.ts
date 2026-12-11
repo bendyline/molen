@@ -453,6 +453,22 @@ describe('free-standing boards', () => {
       return out;
     };
 
+    it('a wall board is one thin face with no structure under it', () => {
+      const onWall: BoardRequest = { ...board(true), mount: 'wall', clearance: 2.6 };
+      const standing = buildBoardMesh([board(true)], glyphs, flat, 1);
+      const wall = buildBoardMesh([onWall], glyphs, flat, 1);
+      expect(wall?.count).toBe(1);
+      // Nothing reaches the ground: the panel hangs at its clearance.
+      expect(wall?.bounds[1]).toBeCloseTo(2.6, 5);
+      expect(wall?.bounds[4]).toBeCloseTo(2.6 + 1.2, 2);
+      // A plate 6 cm deep, the picture standing a little proud of its front only.
+      expect(wall?.bounds[2]).toBeCloseTo(-0.03, 5);
+      expect(wall?.bounds[5]).toBeLessThan(0.08);
+      // One face's picture, where the stand draws it both ways.
+      expect(verticesOf(wall as never, teal).length).toBeGreaterThan(0);
+      expect(wall?.plateIndexCount ?? 0).toBeLessThan(standing?.plateIndexCount ?? 0);
+    });
+
     it('draws its shapes as solid triangles on both faces, leaving out a ring that crosses itself', () => {
       const plain = buildBoardMesh([board(false)], glyphs, flat, 1);
       const pictured = buildBoardMesh([board(true)], glyphs, flat, 1);

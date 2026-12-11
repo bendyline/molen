@@ -1,9 +1,20 @@
-import type { LampFieldBeam, LampFieldView } from '@bendyline/molen-client';
-import { Vehicle, VehicleState } from '@bendyline/molen-kernel/vehicles';
+import {
+  LAMP_FIELD_FIRST_ACCENT,
+  LAMP_FIELD_KIND_STEP,
+  type LampFieldBeam,
+  type LampFieldView,
+} from '@bendyline/molen-client';
+import { Vehicle, VehicleInput, VehicleState } from '@bendyline/molen-kernel/vehicles';
 import { Transform, World } from '@bendyline/molen-kernel/world';
+import { SIGN_HOURS_ORDER } from '@bendyline/molen-worldgen/kernel';
 import * as THREE from 'three';
-import { expect, it } from 'vitest';
-import { type EarthLampField, EarthNightLighting } from '../src/client/night-lighting';
+import { expect, it, vi } from 'vitest';
+import {
+  accentKind,
+  EARTH_LAMP_PALETTE,
+  type EarthLampField,
+  EarthNightLighting,
+} from '../src/client/night-lighting';
 
 const frame = { camera: [1000, 12, 2000], direction: [0, -0.2, 1], factor: 1 } as const;
 
@@ -416,5 +427,258 @@ it('lights a driven vehicle by its headlight switch, by day too, from its own la
   lighting.update(frame);
   expect(lenses.count).toBe(0);
   expect(record.beams).toHaveLength(0);
+  lighting.dispose();
+});
+
+it('measures a city’s glow from lamps a resident tile, and eases toward it', () => {
+  const now = vi.spyOn(performance, 'now');
+  let count = { lamps: 0, tiles: 10 };
+  const lighting = new EarthNightLighting({
+    root: new THREE.Group(),
+    world: new World(),
+    sampleHeight: () => 0,
+    surface: { visitStreetLights: () => {}, streetLightCount: () => count },
+  });
+  now.mockReturnValue(1_000);
+  lighting.update(frame);
+  // Countryside: no glow.
+  expect(lighting.cityGlow).toBe(0);
+  // Into town: lit tiles everywhere. The next measure, a second on, is eased toward.
+  count = { lamps: 2_400, tiles: 10 };
+  now.mockReturnValue(2_000);
+  lighting.update(frame);
+  expect(lighting.cityGlow).toBeGreaterThan(0.1);
+  expect(lighting.cityGlow).toBeLessThan(0.5);
+  for (let t = 3_000; t < 40_000; t += 1_000) {
+    now.mockReturnValue(t);
+    lighting.update(frame);
+  }
+  expect(lighting.cityGlow).toBeCloseTo(1, 2);
+  // Not measured by day.
+  count = { lamps: 0, tiles: 10 };
+  now.mockReturnValue(41_000);
+  lighting.update({ ...frame, factor: 0 });
+  expect(lighting.cityGlow).toBeCloseTo(1, 2);
+  now.mockRestore();
+  lighting.dispose();
+});
+
+it('adds the open lit signs in reach as coloured accents, nearest first, within the budget', () => {
+  const root = new THREE.Group();
+  const tile = new THREE.Group();
+  root.add(tile);
+  const { field, record } = recordingField();
+  const palettes: unknown[] = [];
+  field.setPalette = (tones) => {
+    palettes.push(tones);
+  };
+  const retail = SIGN_HOURS_ORDER.indexOf('retail');
+  // x, y, z, facing x, z, lit area, colour times glow, hours code plus 16 times the seed.
+  const sign = (x: number, rgb: [number, number, number], area: number, code: number) => [
+    x,
+    4,
+    2010,
+    0,
+    1,
+    area,
+    ...rgb,
+    code,
+  ];
+  const data = new Float32Array([
+    ...sign(1030, [0.1, 0.2, 1.2], 30, 0),
+    ...sign(1010, [1.1, 0.1, 0.1], 3, 0),
+    ...sign(1020, [1, 1, 1], 3, retail),
+    ...sign(1500, [1, 0.5, 0], 3, 0),
+  ]);
+  const lighting = new EarthNightLighting({
+    root,
+    world: new World(),
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: {
+      visitStreetLights: (visit) => {
+        visit({ x: 1000, y: 8, z: 2000, yaw: 0, groundLift: 0.5, post: true }, tile);
+        visit({ x: 1005, y: 8, z: 2000, yaw: 0, groundLift: 0.5 }, tile);
+      },
+    },
+    emitters: { visitNightEmitters: (visit) => visit(data, tile) },
+  });
+  // The palette is set once, with the street kinds and the accent hues.
+  expect(palettes).toEqual([EARTH_LAMP_PALETTE]);
+  const kinds = () =>
+    record.lamps.map((lamp) => Math.floor((lamp[3] as number) / LAMP_FIELD_KIND_STEP));
+  const strengths = () => record.lamps.map((lamp) => (lamp[3] as number) % LAMP_FIELD_KIND_STEP);
+  // At 23:00 the shop sign is dark; the far sign is past the accents' reach.
+  lighting.update({ ...frame, hour: 23 });
+  expect(lighting.streetLamps).toBe(2);
+  expect(lighting.signLights).toBe(2);
+  const red = accentKind(1.1, 0.1, 0.1);
+  const blue = accentKind(0.1, 0.2, 1.2);
+  expect(red).toBe(LAMP_FIELD_FIRST_ACCENT);
+  expect(blue).not.toBe(red);
+  // A post-top lantern and a mast arm, then the nearer sign first.
+  expect(kinds()).toEqual([1, 2, red, blue]);
+  expect(strengths()[2]).toBeCloseTo(1.1 * 3 * 0.012, 4);
+  expect(strengths()[3]).toBeCloseTo(1.2 * 30 * 0.012, 4);
+  expect(lighting.signLights).toBe(2);
+  // At two in the afternoon (a dark storm) the shop is open.
+  lighting.setBudget({ lamps: 1024, accents: 8, accentReach: 120 });
+  lighting.update({ ...frame, hour: 14 });
+  expect(lighting.signLights).toBe(3);
+  // A pale sign lights white.
+  expect(kinds()).toContain(accentKind(1, 1, 1));
+  // The budget caps them, nearest kept; none at the lowest tiers.
+  lighting.setBudget({ lamps: 1024, accents: 1, accentReach: 120 });
+  lighting.update({ ...frame, hour: 14 });
+  expect(kinds()).toEqual([1, 2, red]);
+  lighting.setBudget({ lamps: 1, accents: 0, accentReach: 0 });
+  lighting.update({ ...frame, hour: 14 });
+  expect(lighting.signLights).toBe(0);
+  expect(lighting.streetLamps).toBe(1);
+  lighting.dispose();
+});
+
+it('draws no lamps for traffic drawn in full, and lamps where its model has them on far cars', () => {
+  const root = new THREE.Group(),
+    world = new World();
+  for (const [i, x] of [1010, 1060].entries())
+    world.spawnRaw(
+      {
+        transform: { pos: [x, 0, 2000], rot: [0, 0, 0, 1] },
+        ambientAgent: { kind: 'car', type: 'sedan', width: 1.8, length: 4.6, speed: 8 },
+      },
+      `car-${i}`,
+    );
+  const { field, record } = recordingField();
+  const lighting = new EarthNightLighting({
+    root,
+    world,
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: { visitStreetLights: () => {} },
+    traffic: {
+      modelled: (id) => id === 'car-0',
+      lampsOf: () => ({
+        head: [
+          [0.62, 0.68, 2.2],
+          [-0.62, 0.68, 2.2],
+        ],
+        tail: [
+          [0.7, 0.92, -2.25],
+          [-0.7, 0.92, -2.25],
+        ],
+      }),
+    },
+  });
+  lighting.update(frame);
+  const front = lighting.object.getObjectByName('earth:headlights') as THREE.InstancedMesh;
+  const rear = lighting.object.getObjectByName('earth:tail-lights') as THREE.InstancedMesh;
+  // The car drawn in full lights its own lenses; only the far one has lamps drawn here.
+  expect(front.count).toBe(2);
+  expect(rear.count).toBe(2);
+  const matrix = new THREE.Matrix4();
+  front.updateWorldMatrix(true, false);
+  rear.updateWorldMatrix(true, false);
+  const at = (mesh: THREE.InstancedMesh, i: number) => {
+    mesh.getMatrixAt(i, matrix);
+    return new THREE.Vector3().setFromMatrixPosition(matrix).applyMatrix4(mesh.matrixWorld);
+  };
+  // Across and up where the model has them; at the stand-in body's ends.
+  expect(at(front, 0).x).toBeCloseTo(1060.62, 3);
+  expect(at(front, 0).y).toBeCloseTo(0.68, 3);
+  expect(at(front, 0).z).toBeCloseTo(2000 + 2.3 + 0.055, 3);
+  expect(at(rear, 0).y).toBeCloseTo(0.92, 3);
+  expect(at(rear, 0).z).toBeCloseTo(2000 - 2.3 - 0.055, 3);
+  // Both cars still light the road: the one drawn in full from where its lamps are.
+  expect(record.beams).toHaveLength(4);
+  lighting.dispose();
+});
+
+it('throws red on the road behind the driven car while it brakes, by key or by reverse held', () => {
+  const world = new World();
+  world.spawnRaw(
+    {
+      transform: { pos: [1000, 0, 2000], rot: [0, 0, 0, 1] },
+      vehicle: { spec: { length: 4.6, width: 1.8, height: 1.45 } },
+      vehicleState: { speed: 12 },
+      vehicleInput: { throttle: 1, steering: 0, brake: false },
+    },
+    'car',
+  );
+  const { field, record } = recordingField();
+  const lighting = new EarthNightLighting({
+    root: new THREE.Group(),
+    world,
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: { visitStreetLights: () => {} },
+  });
+  const red = () =>
+    record.beams.filter((beam) => (beam.color?.[0] ?? 0) > 0.9 && (beam.color?.[1] ?? 1) < 0.1);
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(red()).toHaveLength(0);
+  // Reverse held while rolling forward brakes (the S key at speed).
+  world.patch('car', VehicleInput, { throttle: -1 });
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(red()).toHaveLength(1);
+  const [glow] = red() as [LampFieldBeam];
+  // Behind the car, aimed back and down.
+  expect(glow.position[2]).toBeLessThan(2000 - 2.3);
+  expect(glow.direction[2]).toBeLessThan(-0.5);
+  expect(glow.direction[1]).toBeLessThan(0);
+  // The brake key too; and none by day.
+  world.patch('car', VehicleInput, { throttle: 0, brake: true });
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(red()).toHaveLength(1);
+  lighting.update({ ...frame, factor: 0, drivenVehicleId: 'car' });
+  expect(red()).toHaveLength(0);
+  lighting.dispose();
+});
+
+it('throws white on the road behind the driven car while it is in reverse', () => {
+  const world = new World();
+  world.spawnRaw(
+    {
+      transform: { pos: [1000, 0, 2000], rot: [0, 0, 0, 1] },
+      vehicle: { spec: { length: 4.6, width: 1.8, height: 1.45 } },
+      vehicleState: { speed: 0, gear: 1 },
+      vehicleInput: { throttle: 0, steering: 0, brake: false },
+    },
+    'car',
+  );
+  const { field, record } = recordingField();
+  const lighting = new EarthNightLighting({
+    root: new THREE.Group(),
+    world,
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: { visitStreetLights: () => {} },
+  });
+  const white = () => record.beams.filter((beam) => (beam.color?.[2] ?? 0) > 0.8);
+  const red = () =>
+    record.beams.filter((beam) => (beam.color?.[0] ?? 0) > 0.9 && (beam.color?.[1] ?? 1) < 0.1);
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(0);
+  // Backing up in reverse gear: white behind the car, aimed back and down.
+  world.patch('car', VehicleState, { speed: -2, gear: -1 });
+  world.patch('car', VehicleInput, { throttle: -1 });
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(1);
+  expect(red()).toHaveLength(0);
+  const [glow] = white() as [LampFieldBeam];
+  expect(glow.position[2]).toBeLessThan(2000 - 2.3);
+  expect(glow.direction[2]).toBeLessThan(-0.5);
+  expect(glow.direction[1]).toBeLessThan(0);
+  // Standing on the brake in reverse: both.
+  world.patch('car', VehicleState, { speed: 0 });
+  world.patch('car', VehicleInput, { throttle: 0, brake: true });
+  lighting.update({ ...frame, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(1);
+  expect(red()).toHaveLength(1);
+  // Only the driven car; and none by day.
+  lighting.update({ ...frame });
+  expect(white()).toHaveLength(0);
+  lighting.update({ ...frame, factor: 0, drivenVehicleId: 'car' });
+  expect(white()).toHaveLength(0);
   lighting.dispose();
 });

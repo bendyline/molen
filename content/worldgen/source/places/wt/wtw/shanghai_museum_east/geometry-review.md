@@ -1,20 +1,16 @@
 # Shanghai Museum East geometry review
 
-The street views show the projecting white marble hem above recessed panes. The overhead view shows the court and its rising curved walk. The west and east corners close along the same skirt lines and stay closed in the authored district and skyline tiers.
+The retained museum outline measures approximately 186 by 112 m. The corrected plan gives the building its full width and orients the marble frontage toward Century Avenue. The narrower east facade faces Dingxiang Road. The north ribbon, muted blue-gray glazing and pale stone follow the daylight reference. The reconstructed roof includes the central court and follows the builder’s reported 45 m height. [Site reference](site-reference.json) · [Century Avenue photograph](https://commons.wikimedia.org/wiki/File:Shanghai_Museum_East_20241201.jpg) · [Contractor record](https://www.scg.com.cn/scg_jtyw/2022-11-15/Detail_230441.htm)
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometric shading. Molen browser lighting and native Earth grade remain pending.
+The museum replaces its own surveyed footprint in both retained map tiles. Each occupied feature fragment is covered by at least 99.82%, and both tested neighboring buildings have zero overlap. The common 4.8 m datum fits the three separately mapped approaches. The foundation reaches at least 1.34 m beneath the retained DEM at all 96 measured perimeter points. [Map and terrain evidence](native-placement-review.json)
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 7,152 triangles. Byte-exact regeneration passed. `sha256:ad72136b8759f3434d1654a61ef6e90fba6f8fe086fd59dfeed49979ee61893d`. |
-| Imported model | Molen hash verification passed. `sha256:dc931dac85479be53ec3804b60a1f82068406560ec32bc02bf0086b52cea3472`. |
-| Skyline | 960 triangles. File hash and triangle budget verified. `sha256:fb2e8112db66635c8f5c5cdf3d5e5dde2ef30354da6997e9cc39a4ac64b9f495`. |
-| District | 2,086 triangles. File hash and triangle budget verified. `sha256:832f5db9162037ed05de33203a5ccc371677749cf81839ccb054fe6e7bf967a2`. |
-| Street | 7,152 triangles. File hash and triangle budget verified. `sha256:92c3099d7e46288461af2a2fb8c3545e0b4f31780387a0b161b742e49a3c8291`. |
-| Closeup | 7,152 triangles. File hash and triangle budget verified. `sha256:92c3099d7e46288461af2a2fb8c3545e0b4f31780387a0b161b742e49a3c8291`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:b8da9ec9483e44f1001b72c0d22bbe17d83d0cf1e8439ab68c5347cea1522c63`. |
+Approved for medium-fi exterior preview. The first World Explorer pass showed the rooftop court, the district position and open seams behind the upper marble overhang. Final Century Avenue and Dingxiang Road views show the continuous projecting ivory stone, cool recessed glazing and solid aprons. Both final views place the streamed fragments at the same datum. The report records the first-pass and final model hashes with their respective captures. [World Explorer review evidence](native-placement-review.json)
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 996 |
+| District | 2,136 |
+| Street | 7,284 |
+| Closeup | 7,284 |
 
-The draft geographic record uses the named OpenStreetMap way and documents the source of its approximate heading. This session has no retained standard basemap tiles or terrain grid over this footprint. The placement awaits a standard-map footprint and grade review.
+The target generator and runtime import were verified by hash. The portable scene validated and ran 30 headless ticks. The current source model overview rendered with neutral lighting and authored colors. [Import report](import-report.json) · [Model overview](preview.png)

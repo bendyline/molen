@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { access, readdir, readFile } from 'node:fs/promises';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -57,7 +57,7 @@ const requiredPaths = (manifest) => {
  * GLBs are exempt: they are build outputs that `pnpm assets:fetch` restores. So is reference
  * material, which is scratch a machine may or may not have.
  */
-function checkIgnoredSources(root, bundles) {
+function ignoredSources(root, bundles) {
   const fromRoot = (path) => relative(root, path).split(sep).join('/');
   const owners = new Map();
   for (const { manifestPath, directory, manifest, outputRoot } of bundles) {
@@ -69,7 +69,7 @@ function checkIgnoredSources(root, bundles) {
       if (!path.endsWith('.glb') && !isReferenceMaterial(fromRoot(path)))
         owners.set(fromRoot(path), fromRoot(manifestPath));
   }
-  if (owners.size === 0) return;
+  if (owners.size === 0) return undefined;
   const result = spawnSync('git', ['check-ignore', '--verbose', '-z', '--stdin'], {
     cwd: root,
     input: [...owners.keys()].join('\0'),
@@ -88,10 +88,20 @@ function checkIgnoredSources(root, bundles) {
     if (!pattern.startsWith('!'))
       ignored.push(`${owners.get(path)}: ${path} (${source}:${line} ${pattern})`);
   }
-  if (ignored.length > 0)
-    throw new Error(
-      `Required source files are ignored by Git and not committed, so a checkout lacks them (${ignored.length}):\n${ignored.join('\n')}\nForce-add them (git add -f) or remove them from the manifest.`,
-    );
+  if (ignored.length === 0) return undefined;
+  return `Required source files are ignored by Git and not committed, so a checkout lacks them (${ignored.length}):\n${ignored.join('\n')}\nForce-add them (git add -f) or remove them from the manifest.`;
+}
+
+const MISSING = Symbol('missing');
+/** What `operation` resolves to, or MISSING for a file that does not exist. */
+async function orMissing(operation) {
+  try {
+    return await operation;
+  } catch (error) {
+    // Anything but absence (permissions, a broken disk) is not a bundle's fault: stop there.
+    if (error.code === 'ENOENT') return MISSING;
+    throw error;
+  }
 }
 
 async function ownedFiles(directory, relativeDirectory = '') {
@@ -136,6 +146,11 @@ async function projectRoot(root, directory) {
   return packageRoot ?? directory;
 }
 
+/**
+ * Checks every source bundle and reports every problem in one error, so a run (CI's included)
+ * shows all of them rather than the first. A manifest that fails its schema is reported and its
+ * bundle skipped: its file lists cannot be trusted for the checks after it.
+ */
 export async function checkSourceBundles({ root = ROOT, log = console.log } = {}) {
   checkTrackedReviewCaptures({ root, log });
   checkTrackedReferenceMaterial({ root, log });
@@ -143,12 +158,16 @@ export async function checkSourceBundles({ root = ROOT, log = console.log } = {}
   for (const base of ['assets', 'content', 'examples', 'packages'])
     await discover(resolve(root, base), sourceManifests);
 
+  const problems = [];
   const bundles = [];
   for (const manifestPath of sourceManifests.sort()) {
     const directory = dirname(manifestPath);
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
     const checked = validate('source-bundle', manifest);
-    if (!checked.ok) throw new Error(`${manifestPath}\n${checked.formatted}`);
+    if (!checked.ok) {
+      problems.push(`${manifestPath}\n${checked.formatted}`);
+      continue;
+    }
     bundles.push({
       manifestPath,
       directory,
@@ -156,36 +175,45 @@ export async function checkSourceBundles({ root = ROOT, log = console.log } = {}
       outputRoot: await projectRoot(root, directory),
     });
   }
-  checkIgnoredSources(root, bundles);
+  const ignored = ignoredSources(root, bundles);
+  if (ignored) problems.push(ignored);
 
   let verified = 0;
   for (const { manifestPath, directory, manifest, outputRoot } of bundles) {
+    const found = problems.length;
     const listed = new Set(listedPaths(manifest));
+    const missing = [];
     for (const owned of requiredPaths(manifest)) {
       const path = resolve(directory, owned);
       const fromRoot = relative(root, path).split(sep).join('/');
       // A manifest may name the references it was made from; no checkout has to hold them.
-      if (!isReferenceMaterial(fromRoot)) await access(path);
+      if (!isReferenceMaterial(fromRoot) && (await orMissing(access(path))) === MISSING)
+        missing.push(owned);
     }
+    if (missing.length > 0)
+      problems.push(`${manifestPath}: listed source files do not exist: ${missing.join(', ')}`);
     const local = relative(root, directory).split(sep).join('/');
     const omitted = (await ownedFiles(directory)).filter(
       (path) => !listed.has(path) && !isReferenceMaterial(`${local}/${path}`),
     );
-    if (omitted.length > 0) {
-      throw new Error(`${manifestPath}: source files missing from manifest: ${omitted.join(', ')}`);
-    }
+    if (omitted.length > 0)
+      problems.push(`${manifestPath}: source files missing from manifest: ${omitted.join(', ')}`);
     // Model bytes are build outputs (their floats print differently across Node, Python and
     // library versions), so bundles are checked for presence and pairing, not committed hashes.
     for (const model of manifest.files.models) {
       if (model.output === undefined || model.assetId === undefined) continue;
       const sidecarPath = resolve(outputRoot, model.output);
-      const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
-      if (sidecar.id !== model.assetId) {
-        throw new Error(`${sidecarPath}: expected asset id ${model.assetId}`);
-      }
+      const text = await orMissing(readFile(sidecarPath, 'utf8'));
+      if (text === MISSING) problems.push(`${sidecarPath}: no sidecar for ${model.assetId}`);
+      else if (JSON.parse(text).id !== model.assetId)
+        problems.push(`${sidecarPath}: expected asset id ${model.assetId}`);
     }
-    verified++;
+    if (problems.length === found) verified++;
   }
+  if (problems.length > 0)
+    throw new Error(
+      `${problems.length} source bundle problem${problems.length === 1 ? '' : 's'} (${verified} of ${sourceManifests.length} bundles passed):\n${problems.join('\n')}`,
+    );
   log(`Verified ${verified} logical source bundles.`);
   return { verified };
 }
@@ -195,16 +223,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     options: { root: { type: 'string' } },
   });
   const root = resolve(values.root ?? ROOT);
-  checkSourceBundles({ root })
-    .then(() => {
-      execFileSync(
-        process.execPath,
-        [resolve(root, 'packages/worldgen/scripts/index-structure-authoring.mjs'), '--check'],
-        { cwd: root, stdio: 'inherit' },
-      );
-    })
-    .catch((error) => {
-      console.error(error.message);
-      process.exitCode = 1;
-    });
+  try {
+    await checkSourceBundles({ root });
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+  // The authoring index is checked whatever the bundles showed, so one run reports both.
+  const index = spawnSync(
+    process.execPath,
+    [resolve(root, 'packages/worldgen/scripts/index-structure-authoring.mjs'), '--check'],
+    { cwd: root, stdio: 'inherit' },
+  );
+  if (index.error) console.error(index.error.message);
+  if (index.error || index.status !== 0) process.exitCode = 1;
 }

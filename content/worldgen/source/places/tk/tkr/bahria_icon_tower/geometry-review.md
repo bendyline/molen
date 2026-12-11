@@ -1,16 +1,16 @@
 # Bahria Icon Tower geometry review
 
-Reviewed December 1, 2026. I inspected the main shaft, the podium arrival, the crown and every runtime variant. The model keeps the tall glazed shaft, pale outer frame and angled setbacks. The entrance has a folded glass canopy. A second pass seated the sloping crown trim against the upper tower envelope. The asset covers the principal tower only.
+Reviewed December 10, 2026. The current model uses dark, nearly continuous glazing and a larger pale crown sail with lower glazed flanks. Dated photographs and the facade consultant’s close-up show the glass bands, high crown and lower stone podium. The folded entrance stays on the northwest side. [Facade consultant](https://hsfacade.com/projects/commercial/bahria-icon-karachi/) · [Daylight photograph](https://commons.wikimedia.org/wiki/File:Bahria_Icon_Tower.jpg).
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 770 |
-| District | 1,762 |
-| Street | 3,554 |
-| Closeup | 5,210 |
+| Skyline | 730 |
+| District | 1,722 |
+| Street | 3,514 |
+| Closeup | 5,170 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+Deterministic source, runtime file hashes, geometry checks, scene validation and a 30-tick simulation passed.
 
-The published camera and object locations support an approximate northwest orientation. A retained Mapzen elevation tile places the draft center at 20.794 m and shows 16.394–20.959 m across the modeled podium underside and its eight corners. With the underside at −0.8 m from the draft center, the lowest sampled corner leaves about 3.6 m of clearance. The raster cannot establish the surveyed podium elevation. The retained Mohatta Palace extract lacks the Icon Tower outline. The surrounding construction, courtyard and actual podium grade still need World Explorer review. The placement remains a draft with footprint replacement disabled.
+The primary mapped footprint sets the center and northwest orientation. The model moves 24.48 m from the original geotag and leaves the adjacent mapped tower and road approaches in place. At 128 samples on the current footing, z15 terrain ranges from 15.34 to 20.38 m. The podium foundation reaches 13.80 m. Six exact World Explorer views show the dark shaft, angled crown, grade contact and a compact paved apron at the northwest pavilion. [Native placement evidence](native-placement-review.json).
 
-Master hash `sha256:46de8d7a88b0d10e7f39d3690f5af2b9ef35b60e960d2d7184af90519099bafb`.
+Master hash `sha256:06a38c680901c74d6dcf67d8df18fb34c49fc9a7abb93926d69bc3fbde8f0a80`. Runtime hash `sha256:6878cb5cf3abb03c6cc306b85f634785d3a33539309a73b169eb250aedc7f971`.

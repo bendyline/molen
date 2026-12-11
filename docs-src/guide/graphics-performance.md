@@ -215,7 +215,10 @@ every lamp within 300 m, and the beams, in one float texture and a short uniform
 lit shader reads: a fragment adds only the few lamps its grid cell lists, diffuse only. In one
 page, the same view measured 33 ms of GPU with the old lights and 27 ms with the field (minimums
 30 and 23), and 21 ms at noon; the field's own cost was under the noise of a shared machine.
-Nightfall compiles nothing, since every shader carries the field from the start. Its 12 beams
+Nightfall compiles nothing, since every shader carries the field from the start. Lit signs'
+coloured spill rides in the same field as accents (at most four of a cell's sixteen places): on
+Fremont Street at High it cost about 0.2 ms of GPU a frame (median 8.2-8.4 ms with it, 7.8-8.2
+without), and nothing measurable from the air, where none is near enough to land. Its 12 beams
 (car headlights, and a flown aircraft's landing, taxi and logo lights and strobe flashes) cost a
 few instructions in each fragment within their reach and nothing past the first empty slot.
 Aircraft lamps themselves are one additive mesh per aircraft, a draw each, rewritten on the CPU
@@ -586,6 +589,24 @@ triangles and finish at their exact target positions with fixed horizontal coord
 semantic layers use coverage-preserving atomic replacement and hysteresis instead. Enabling
 one finishes any surface morph before layer publication. Coarsening does not height-morph.
 World Explorer uses 180 ms for bare terrain; deterministic `freeze` captures disable morphing.
+
+Layers and building levels that change hands dissolve over 400 ms by default (`fadeMilliseconds`
+on the stream and on `ScreenSpaceLodPolicy`; see [terrain](terrain.md) and
+[world generation](worldgen.md)). A fade costs nothing once it ends:
+
+- **Draws.** While a fade runs, both levels draw. A pass that swaps a parent's buildings for its
+  four children's draws five tiles' buildings for those frames instead of four.
+- **Shading.** The twins that draw a fade test a dither threshold first and discard. That turns
+  off early depth rejection and tile-based hidden-surface removal for the twins alone, for the
+  length of the fade. Settled meshes draw their own materials, which never discard.
+- **Builds.** Each material's twin is one more program, built in the background lane once per
+  material and mesh kind, however many meshes ask. Until it is built, a change is a cut.
+- **Shadows.** Shadow depth draws never discard, so a fade casts the union of both levels.
+
+On an aerial over Sammamish at High (2.5 km out, 38 degrees down, headless Chromium on an Apple M5
+Max), no twin stayed in use once the view settled. During a fly-in to a third of the distance,
+fades ran in 51 of 235 frames, with at most 20 meshes fading at once: land cover, water, distant
+massing, buildings, night windows, trees, airport pavement and signs.
 
 ## Collision neighborhoods
 

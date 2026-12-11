@@ -13,3 +13,8 @@ Portable source bundle for `molen.entities.vehicle.van`. Its definition contains
 `models/detailed.glb` (the recipe's declared `output`), which is the imported runtime source. Its
 proportions follow a short-wheelbase passenger van (reference: Volkswagen Transporter T6 Multivan).
 The original boxy `models/source.glb` is kept only as the archived legacy master; nothing builds from it.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Moscow, VW T6 Multivan two-tone, Sept 2025 02](https://commons.wikimedia.org/wiki/File:Moscow,_VW_T6_Multivan_two-tone,_Sept_2025_02.jpg) — Retired electrician, CC0 (profile; proportions and ergonomics only, no styling taken)

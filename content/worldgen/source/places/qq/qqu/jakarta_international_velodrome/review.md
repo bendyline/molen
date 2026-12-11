@@ -1,14 +1,16 @@
 # Jakarta International Velodrome exterior review
 
-Reviewed 2026-12-01 against the architect’s and roof supplier’s photographs and project notes. The approach view shows the oval roof, raised stair, planted berms and recessed-looking glass strip between the terracotta podium and translucent upper enclosure. The high oblique view shows the two half-shells, central joint and transverse membrane courses. The opposite side retains the oval silhouette and continuous brick base. The concourse view shows the handrails, glazed entry and geometric paving. The four authored detail levels preserve the paired roof and the three main material bands.
+The fitted oval is 122.2 by 107.2 m, with paired pale membrane shells and the ribbed upper enclosure shown in the architect’s and roof supplier’s photographs. The lower brick remains visible as a terracotta band with chevrons. The modeled approach has the two stairs and planted berms seen in the drone views. They flank the lower central forecourt and reach the raised glass concourse. [Architect’s photographs](https://www.coxarchitecture.com.au/project/jakarta-international-velodrome/) · [Roof supplier’s photographs](https://www.architen.com/projects/international-velodrome/) · [Model preview](preview.png)
 
-| Authored level | Triangles |
-|---|---:|
-| Skyline | 402 |
-| District | 758 |
-| Street | 8,984 |
-| Closeup | 10,676 |
+The signed 0.648 radian fit aligns the long roof axis and southeast entry to the mapped hall. Modeled footprint overlap increased from 67.54% to 93.57% by intersection over union. The exact occupied cutout covers 99.89% of the hall’s retained map polygon and has zero overlap with the neighboring building polygons. The sports compound, public road and mapped railway remain visible around the building. [Footprint and grade evidence](native-placement-review.json)
 
-The source regeneration check reproduced SHA-256 `3f42c06881b3598e5c7d2eae7f56dc4c5904a32ff0ae7affb4e9c8541e0da98d`. The staged CLI import verified runtime SHA-256 `95295023225cdc6a646531862441ae5f877146249329a4ca4246c531f1e511a0`. The scene validated and completed 30 deterministic ticks. The GLB binds shared fabric, painted metal, brick and concrete materials. Offline views use embedded fallback vertex colors. Material graph appearance, glazing transparency and map lighting still need browser review.
+The native grades at the two stair toes are 9.07 and 10.27 m after the local correction. The authored toes are within three centimeters of those live samples. A common model datum of 8.65 m gives at least 0.61 m of footing embedment at the 100 perimeter checks against the retained elevation source. Copernicus independently shows rising ground toward the north and east sides of the forecourt. Its coarse surface elevations serve as a secondary check. [Footprint and grade evidence](native-placement-review.json)
 
-The location follows the Indonesian national place-name inventory and OpenStreetMap way 29483769. The approximate south-facing entrance aligns with the signed land plan and the public gate on Jalan Pemuda. The exact Terrarium tile and native vector footprint were absent from the local cache. Terrain clearance, calibrated bearing and building replacement await an Earth pass. The model dimensions are visual estimates constrained by the supplier’s reported membrane area and panel modules. The UNESCO list and Jakarta Old Town’s tentative entry confirm the venue is outside an inscribed property.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 514 |
+| District | 938 |
+| Street | 9,450 |
+| Closeup | 11,166 |
+
+Three final World Explorer views confirmed the neutral white PVC halves, gray-blue enclosure above terracotta, and both stair flights meeting the restored forecourt paving. The grade and paving records are active for the approved preview. The nearest mapped building partially obscures the north podium from the final review angle. The exterior uses representative exit grades and enclosure panel details. The individual generator, runtime hashes, placement schema, and 30-tick portable scene passed. [Native review](native-placement-review.json) · [Import report](import-report.json)

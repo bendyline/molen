@@ -448,8 +448,8 @@ describe('strut travel', () => {
 
   it('hangs its legs at their full reach in flight and closes them at touchdown', () => {
     const layout = aircraftGearLayout(cessna);
-    // Let go half a meter up: the struts hang, meet the runway, close to their stops and
-    // come back to rest.
+    // Let go half a meter up: the struts hang, meet the runway, close most of the way to their
+    // stops (the tires' give is the last of it) and come back to rest.
     let hanging = false;
     const closed = [0, 0, 0];
     const dropped = fly(
@@ -473,7 +473,7 @@ describe('strut travel', () => {
     );
     expect(hanging).toBe(true);
     for (const leg of closed) {
-      expect(leg).toBeGreaterThan(0.6 * layout.travel);
+      expect(leg).toBeGreaterThan(0.5 * layout.travel);
       expect(leg).toBeLessThan(2 * layout.travel);
     }
     expect(dropped.state.crashed).toBe(false);
@@ -578,10 +578,43 @@ describe('off the pavement and back', () => {
       }
   });
 
-  it('is thrown into the air by the same edge met as a ledge', () => {
-    // What an airliner at 10 kt did at every taxiway edge before the host graded them.
+  it('is jolted off its wheels by the same edge met as a ledge, but not onto its tail', () => {
+    // What an airliner at 10 kt meets at a taxiway edge the host has not graded. On struts with
+    // a light airplane's travel that gave its blow straight back, the edge threw it up at 5 m/s
+    // and pitched it 15 degrees, onto its tail. An airliner's tires give more than a light
+    // airplane's, and its oleos open slowly: a hard jolt, felt far harder than the graded edge.
     const run = taxi(a320, 5.1, edges(undefined));
-    expect(run.airborne).toBeGreaterThan(20);
-    expect(run.climb).toBeGreaterThan(3);
+    expect(run.airborne).toBeGreaterThan(10);
+    expect(run.climb).toBeGreaterThan(1.5);
+    expect(run.end.state.crashed).toBe(false);
+  });
+
+  it('takes a step taller than its tires give in proportion to its size', () => {
+    // A 25 cm step, met square at 10 kt. Every airplane's struts ride at the same frequency, so
+    // without the tires' give a step is the same blow per kilogram to a Cessna as to an
+    // airliner; with it, the airliner's big tires take what closes a light airplane's struts.
+    const step: AircraftEnvironment = { groundHeight: (_x, z) => (z > 20 ? 0.25 : 0) };
+    const peak = (spec: AircraftSpec): number => {
+      const legs = aircraftGear(spec).legs;
+      let most = 0;
+      fly(
+        spec,
+        6,
+        (state) => ({ ...running, power: state.velocity[2] < 5.1 ? 0.35 : 0 }),
+        onRunway(5.1),
+        step,
+        (flight) => {
+          for (const [i, load] of loads(flight).entries())
+            most = Math.max(most, load / (legs[i]?.staticLoad ?? 1));
+        },
+      );
+      return most;
+    };
+    const light = peak(cessna);
+    const heavy = peak(a320);
+    expect(aircraftGearLayout(a320).travel).toBeGreaterThan(
+      1.5 * aircraftGearLayout(cessna).travel,
+    );
+    expect(heavy).toBeLessThan(0.8 * light);
   });
 });

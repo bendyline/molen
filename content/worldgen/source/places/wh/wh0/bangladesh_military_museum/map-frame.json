@@ -1,34 +1,36 @@
 {
-  "status": "draft",
+  "status": "preview",
   "origin": {
-    "anchor": [90.3858, 23.76385],
-    "basis": "Rounded public museum location. Origin is near the front of the gallery complex and is unsuitable as a polygon survey.",
-    "source": "https://en.wikipedia.org/wiki/Bangladesh_Military_Museum"
+    "anchor": [90.38498242199421, 23.763999189148066],
+    "basis": "Center of the western dome in georeferenced aerial imagery.",
+    "source": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   },
   "mapIdentity": {
     "osm": "node/5289773621",
-    "source": "https://mapcarta.com/N5289773621",
-    "mappedPoint": [90.38614, 23.7637],
-    "relationToOrigin": "About 38 m southeast of the draft coordinate. The named node establishes site identity."
+    "source": "https://www.openstreetmap.org/node/5289773621",
+    "featureIds": ["way/1317835190", "relation/18084981", "way/1317835191", "way/1317835192", "way/1317835193"],
+    "relationToOrigin": "The named node identifies the museum. The main gallery and three integral western components establish the replacement extent."
   },
   "heading": {
-    "radians": 3.141592653589793,
-    "modelForward": "North on +Z",
+    "radians": 2.97997129840678,
+    "modelForward": "Toward Bijoy Sarani on +Z",
     "modelRight": "West on +X",
-    "basis": "Architect and museum identify a formal arrival via Bijoy Sarani on the north side. The perpendicular estimate is approximate.",
-    "uncertaintyDegrees": 30,
+    "basis": "Long axis of the formal reflecting pool beside the dome.",
     "sources": [
-      "https://nakshabid.com/projects/bangabandhu-military-museum/",
-      "https://bangladeshmilitarymuseum.org/visit",
-      "https://en.wikipedia.org/wiki/Bijoy_Sarani"
+      "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://nakshabid.com/projects/bangabandhu-military-museum/"
     ]
   },
   "nativeCoverage": {
-    "terrainDatum": "terrain",
-    "searchedTerrariumZXY": [[13, 6152, 3539], [14, 12305, 7078], [15, 24611, 14156]],
-    "standardLocalTerrainAvailable": false,
-    "standardLocalFootprintAvailable": false
+    "vectorRelease": "2026-12-08",
+    "vectorTile": [15, 24611, 14156],
+    "terrainDatum": "sea-level",
+    "elevation": 12.05,
+    "elevationBasis": "Mapzen z15 sample near the public entrance.",
+    "terrainTileHash": "sha256:1bb392e1e92f92f4fa43ee1cb3ca41683d2aa89eedb2c9291caa186f66116fd3",
+    "standardLocalTerrainAvailable": true,
+    "standardLocalFootprintAvailable": true
   },
-  "review": "Museum exterior assessed offline. Native footprint, ground attachment and duplicate coverage review remain open.",
-  "replaceFootprint": false
+  "review": "Three World Explorer views confirmed the two retained ponds, corrected entry stair grade and exposed western annex. The signed review is native-placement-review.json.",
+  "replaceFootprint": true
 }

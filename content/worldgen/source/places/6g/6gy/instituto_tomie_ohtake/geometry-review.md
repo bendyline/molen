@@ -1,14 +1,14 @@
 # Instituto Tomie Ohtake geometry review
 
-Inspected the whole exterior, arched entrance at eye level, glazing from the curve side, and rear view of the two office masses. A dark roof fold connects the revised purple ribbon to the art base. The blue tower and lighter inverted trapezoid remain distinct at skyline. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+The revised model follows the architect's exterior photographs and city-sourced map. The 22-storey tower uses wine-red and cool dark glazing with a separate roof platform. The lower office has a pale inverted profile and the blue-violet cultural volumes carry horizontal colored bands. A curved concrete entrance faces the Rua Coropé square. [Architect’s project](https://ohtake.com.br/en/arquitetura/ohtake-cultural/) · [Municipal footprint](https://www.openstreetmap.org/way/202976538)
 
 | Model or evidence | Review result |
 | --- | --- |
-| Master | 4,548 triangles. Model extents 87.00 × 85.50 × 64.00 m in X × Y × Z. Deterministic rebuild verified SHA-256 `bb9f07f8bc4a7deed48ce543b92c4475705e82ebb3616d8ab422ab3a922a4528`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `7aa9e9b3bafba51f226b65738ea42aa2d1722acf5874fe6a16b8451f7bfde2f7`. |
-| Authored skyline and district | 760 and 2,186 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 4,548 triangles at 9 draws. SHA-256 `2d6a569bf204be0da1e51f2b4164a60be9525a9b1c7098c7ebc121f2eca6f1b0`. Closeup has 4,548 triangles at 9 draws. SHA-256 `2d6a569bf204be0da1e51f2b4164a60be9525a9b1c7098c7ebc121f2eca6f1b0`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `b4667349c3a62f3b22ad907e5300ce1e77e21f4a742b0c609635a0663065082e`. |
+| Master | 3,444 triangles. Deterministic source hash `sha256:508e75d759f5304d7bfdaa40de5f6e48cdfa93e7c766f72cb311fbc1088d0268`. |
+| Imported model | Verified runtime hash `sha256:fc3dac9f606b8c0c33430d50c1797c12350b4bed6226c3cd8a06b754a20d8078`. |
+| Authored skyline and district | 606 and 1,618 triangles. |
+| Street and closeup | 3,444 triangles each. |
+| Portable scene | Scene validation and a 30-tick headless run passed. |
+| [Geometry preview](preview.png) | Whole exterior with the tower, taller cultural base and inverted office wing. |
 
-Public museum position with approximate east-northeast frontage toward Rua Coropés, supported by the published Coropés street reference and museum address. Footprint, signed yard alignment and grade remain provisional. Standard-viewer terrain tile 15/12133/18591 is absent from the local cache.
+The Rua Coropé alignment sets the frontage at 23.43° east of south. The native placement replaces the four connected masses and the low entrance footprint. The neighboring Anglican church remains a distinct mapped building outside the paving. The model uses a 743.7 m sea-level datum. Settled grade readings along the paved approach range from 743.74 m at the inner edge to 744.08 m near the street. The matched World Explorer pass shows the concrete wave, unobstructed stone square and glazed vestibule. Native skyline and district views retain the tower’s proportions and the muted wine-red, teal and blue-violet material families. Glazing reflections and rooftop planting are represented at medium fidelity. [Native placement review](native-placement-review.json)

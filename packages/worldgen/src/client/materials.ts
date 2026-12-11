@@ -4,6 +4,8 @@ import type { MaterialResolver } from '@bendyline/molen-client';
 import { enableSnowCover } from '@bendyline/molen-client/snow';
 import * as THREE from 'three';
 import { TEXTURED_SURFACE_MEAN } from '../kernel/distant-look';
+import { WINDOW_GLASS } from '../kernel/recipe';
+import { SRGB_TO_LINEAR_BYTE } from '../kernel/schema-common';
 import type { MaterialSlot } from '../kernel/types';
 import type { BuildingMaterialDecorator } from './building-weathering';
 import type { WorldgenMaterialSet } from './upload';
@@ -25,6 +27,16 @@ const SLOT_ROUGHNESS: Readonly<Record<MaterialSlot, number>> = {
  * glazed tower its dark base color: a black slab whenever it was seen against the sun.
  */
 const GLASS_IOR = 2.333;
+
+/**
+ * Generated glass's color factor: one over `WINDOW_GLASS` as its vertex color reaches the GPU
+ * (an sRGB byte decoded to a linear one, see `SRGB_TO_LINEAR_BYTE`). A pane whose vertex color
+ * is its building's glass tone then draws its texture times the tone over `WINDOW_GLASS`: the
+ * untinted tone leaves the texture as is, a bronze one warms it (glass-tint.ts).
+ */
+export const GLASS_TINT_SCALE: readonly [number, number, number] = [0, 1, 2].map(
+  (i) => 255 / Math.max(1, SRGB_TO_LINEAR_BYTE[Math.round((WINDOW_GLASS[i] as number) * 255)] ?? 1),
+) as [number, number, number];
 
 /**
  * Four-ish shared vertex-colored materials (one per slot). Every material reference collapses
@@ -128,6 +140,9 @@ export function createResolvedMaterialSet(
   // Textured glass draws its texture untinted: the vertex color of a window carries the glass
   // tone for flat levels instead (see the recipe), so the window slot gets its own variant.
   const glass = new Map<string, THREE.MeshPhysicalMaterial>();
+  // Generated buildings' glass multiplies its texture by its tint (`generatedMaterialFor`);
+  // authored models keep the untinted variant above, their vertex colors meaning something else.
+  const tintedGlass = new Map<string, THREE.MeshPhysicalMaterial>();
   // Upgrades built ahead of their placeholders: they hold the shared programs (see prepareChange).
   const upgrades = new Set<THREE.Material>();
   const rejected = new Set<string>();
@@ -151,6 +166,12 @@ export function createResolvedMaterialSet(
   const untinted = (target: THREE.MeshPhysicalMaterial, from: THREE.Material): void => {
     target.copy(glazed(from));
     target.vertexColors = false;
+    target.needsUpdate = true;
+  };
+  const tinted = (target: THREE.MeshPhysicalMaterial, from: THREE.Material): void => {
+    target.copy(glazed(from));
+    target.vertexColors = true;
+    target.color.multiply(new THREE.Color(...GLASS_TINT_SCALE));
     target.needsUpdate = true;
   };
 
@@ -224,7 +245,11 @@ export function createResolvedMaterialSet(
       };
       const placeholder = placeholders.get(ref);
       const window = glass.get(ref);
-      if (options.prepareChange !== undefined && (placeholder !== undefined || window)) {
+      const tint = tintedGlass.get(ref);
+      if (
+        options.prepareChange !== undefined &&
+        (placeholder !== undefined || window !== undefined || tint !== undefined)
+      ) {
         // Placeholders already on screen change in place: build the upgrade's shaders first.
         const upgrade = new THREE.MeshStandardMaterial();
         textured(upgrade);
@@ -236,6 +261,12 @@ export function createResolvedMaterialSet(
           untinted(glassUpgrade, upgrade);
           upgrades.add(glassUpgrade);
           builds.push(options.prepareChange(window, glassUpgrade));
+        }
+        if (tint !== undefined) {
+          const tintUpgrade = new THREE.MeshPhysicalMaterial();
+          tinted(tintUpgrade, upgrade);
+          upgrades.add(tintUpgrade);
+          builds.push(options.prepareChange(tint, tintUpgrade));
         }
         await Promise.all(builds);
         if (disposed) {
@@ -252,6 +283,11 @@ export function createResolvedMaterialSet(
       if (windowGlass !== undefined) {
         untinted(windowGlass, material);
         windowGlass.name = `worldgen:${ref}:glass`;
+      }
+      const buildingGlass = tintedGlass.get(ref);
+      if (buildingGlass !== undefined) {
+        tinted(buildingGlass, material);
+        buildingGlass.name = `worldgen:${ref}:tinted-glass`;
       }
     } catch (error) {
       if (!disposed) failures.set(ref, (error as Error).message);
@@ -278,7 +314,7 @@ export function createResolvedMaterialSet(
     return Promise.all(waits).then(() => undefined);
   }
 
-  return {
+  const set: ResolvedMaterialSet = {
     failures,
     get textureBytes() {
       return textureBytes;
@@ -314,6 +350,27 @@ export function createResolvedMaterialSet(
       }
       return placeholder;
     },
+    generatedMaterialFor(slot: MaterialSlot, ref: string): THREE.Material {
+      if (slot !== 'window' || ref.startsWith('palette:') || disposed)
+        return set.materialFor(slot, ref);
+      if (options.prepareOnUse) void prepare([ref]);
+      let window = tintedGlass.get(ref);
+      if (window === undefined) {
+        const material = prepared.get(ref);
+        if (material === undefined && !options.progressive) return flat.materialFor(slot, ref);
+        if (material !== undefined) {
+          window = new THREE.MeshPhysicalMaterial();
+          tinted(window, material);
+        } else {
+          // Until the texture bakes, the flat glass tone (vertex color) stands in, as it does
+          // for the untinted variant.
+          window = glazed(flat.materialFor(slot, ref));
+        }
+        window.name = `worldgen:${ref}:tinted-glass`;
+        tintedGlass.set(ref, window);
+      }
+      return window;
+    },
     dispose(): void {
       if (disposed) return;
       disposed = true;
@@ -321,6 +378,7 @@ export function createResolvedMaterialSet(
         ...prepared.values(),
         ...placeholders.values(),
         ...glass.values(),
+        ...tintedGlass.values(),
         ...upgrades,
       ]))
         material.dispose();
@@ -328,6 +386,7 @@ export function createResolvedMaterialSet(
       prepared.clear();
       placeholders.clear();
       glass.clear();
+      tintedGlass.clear();
       for (const source of sources.values()) resolver.release(source);
       sources.clear();
       textures.clear();
@@ -335,4 +394,5 @@ export function createResolvedMaterialSet(
       flat.dispose?.();
     },
   };
+  return set;
 }

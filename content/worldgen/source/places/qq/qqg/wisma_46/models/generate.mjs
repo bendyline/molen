@@ -17,7 +17,13 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildWisma46, heightMeters, surfaces } from './wisma-tower.mjs';
+import {
+  buildWisma46,
+  heightMeters,
+  parkingFootingBottom,
+  surfaces,
+  wismaSite,
+} from './wisma-tower.mjs';
 
 const id = 'wisma_46';
 const title = 'Wisma 46';
@@ -61,7 +67,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(mesh.positions[i], min[i % 3]);
   max[i % 3] = Math.max(mesh.positions[i], max[i % 3]);
 }
-assert.equal(min[1], 0, 'Wisma 46 local grade');
+assert.equal(min[1], parkingFootingBottom, 'Wisma 46 parking footing depth');
 assert(Math.abs(max[1] - heightMeters) < 0.01, 'Wisma 46 architectural height');
 const size = max.map((value, i) => value - min[i]);
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -82,7 +88,7 @@ const cameras = [
   { name: 'crown', position: [61, 222, 142], lookAt: [2, 222, 0], fov: 34 },
 ];
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
-const anchor = [106.82, -6.20361];
+const { anchor, heading, elevation } = wismaSite;
 
 await emit('models/source.glb', master);
 await json('spec.json', {
@@ -94,12 +100,12 @@ await json('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: anchor[0], latitude: anchor[1] },
   visualBrief:
-    'A tall pale office slab with punched windows and bow-front blue glazing, topped by a tapering glazed shoulder and silver fountain-pen spire.',
+    'A pale office shaft with a westward curve in the blue glazing, a glazed shoulder, a silver fountain-pen spire and an attached parking wing.',
   size,
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z toward the modeled public approach',
+    front: '+Z toward the east face, with the public drop-off on the model’s southern side',
     origin: 'Ground level below the center of the main tower',
   },
   sourceFacts: {
@@ -109,7 +115,7 @@ await json('spec.json', {
     completed: 1996,
   },
   geometrySource:
-    'Original procedural exterior from architectural height, published typical floor area and exterior photographs.',
+    'Original procedural exterior from the published architectural height, mapped shaft volumes and podium footprint, and daylight photographs.',
   materialMethod:
     'Shared plain concrete, stainless steel, painted metal and granite with metric UVs. Locally tinted blue-gray glazing.',
   sharedSurfaces: materialList.flatMap((material) =>
@@ -117,11 +123,14 @@ await json('spec.json', {
   ),
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
+    heading,
+    datum: 'sea-level',
+    elevation,
     groundModelY: 0,
-    source: 'https://en.wikipedia.org/wiki/Wisma_46',
-    note: 'Published tower-center approximation. Named OSM way 334982528 appears to describe the broader site. Ground fit and footprint orientation need native review.',
+    source: 'https://www.openstreetmap.org/way/334982528',
+    note: 'The named footprint and mapped shaft parts define the tower’s position and orientation. The Earth placement and its signed native placement review govern runtime status.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -136,11 +145,11 @@ await json('spec.json', {
     },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations: [
-    'The architectural tip is 261.9 m. Podium and shaft section, window spacing, crown breadth and spire offsets are reconstructed from photographs and published typical office floor area.',
-    'The model represents the tower and its immediate podium. Logos, interiors, adjacent offices and garden details are outside scope.',
-    'The registered feature identity, draft tower coordinate and photographed approach inform the placement proposal. Geographic review remains open.',
+    'The architectural tip is 261.9 m. The mapped shaft parts fix the lower and upper plates. Podium heights, window spacing and the finer crown details remain visual approximations.',
+    'The model covers the Wisma 46 tower, podium and attached parking wing. Independent BNI buildings and landscaped grounds use the map.',
+    'Aerial imagery and the documented South Lobby informed the placement and entrance geometry.',
   ],
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -227,6 +236,7 @@ await json('source.json', {
         'README.md',
         'reference-rights/sources.json',
         'geometry-review.md',
+        'native-placement-review.json',
         'preview.png',
         ...(previous?.files.documents ?? []),
       ]),

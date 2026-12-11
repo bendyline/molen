@@ -535,6 +535,12 @@ export class AudioDirector {
       const own = l.vehicle !== undefined ? this.matchProfile(l.vehicle, ctx) : undefined;
       base = { ...(own?.cabin ?? DEFAULT_CABIN) };
     } else if (space === 'building') base = { isolationDb: 26, cutoffHz: 500 };
+    else if ((l.inCloud ?? 0) >= 0.05) {
+      // In cloud or fog the world beyond sounds a little damped: a feel, kept subtle. Stepped
+      // in tenths so the enclosure is not resent every frame.
+      const depth = Math.round(Math.min(1, l.inCloud ?? 0) * 10) / 10;
+      base = { isolationDb: 3 * depth, cutoffHz: Math.round(20000 - 17500 * depth) };
+    }
     if (space === 'building') return { ...base, reverb: 'room', wet: 0.3 };
     // Inside a cabin the tunnel is heard through the body, so less of it.
     return reverb ? { ...base, reverb, wet: space === 'cabin' ? wet * 0.4 : wet } : base;

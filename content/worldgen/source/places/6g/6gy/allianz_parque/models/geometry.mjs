@@ -11,7 +11,7 @@ import { box, quad } from '../../../../../../../../packages/worldgen/scripts/str
 export const surfaces = {
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
   structure: { slot: 'wall', graph: 'concrete_panel', roughness: 0.82, metallic: 0 },
-  mesh: { slot: 'wall', graph: 'metal_perforated_round_open', roughness: 0.52, metallic: 0.33 },
+  mesh: { slot: 'wall', graph: 'metal_perforated_round', roughness: 0.52, metallic: 0.33 },
   woven: { slot: 'trim', graph: 'metal_stainless_beadblasted', roughness: 0.43, metallic: 0.28 },
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.54, metallic: 0.25 },
   glazing: {
@@ -84,7 +84,7 @@ const ring = (y, rx, rz, sides, corner) =>
 function facade(out, detail) {
   const sides = { master: 88, district: 40, skyline: 20 }[detail];
   const r = (y, x, z) => ring(y, x, z, sides);
-  const plinth = [r(0, 106.2, 77.4), r(1.18, 106.2, 77.4), r(1.18, 97.4, 69.7)];
+  const plinth = [r(-2.5, 106.2, 77.4), r(1.18, 106.2, 77.4), r(1.18, 97.4, 69.7)];
   loft(out, 'foundation', plinth, concrete, { cap: false });
   box(out, 'foundation', [-59, 0, -40.7], [59, 0.22, 40.7], concrete);
   loft(out, 'structure', [r(1.16, 101.3, 74.7), r(8.8, 102.3, 75.3)], concrete, { cap: false });
@@ -140,24 +140,27 @@ function facade(out, detail) {
 
 function canopy(out, detail) {
   const sides = { master: 88, district: 40, skyline: 20 }[detail];
+  const openingX = 56.8;
+  const openingZ = 49.4;
+  const openingCenter = -2.8;
   const form = [
     [36.45, 109.5, 80.3],
     [39.38, 104.8, 77.9],
     [42.1, 98, 72.1],
-    [40.2, 75.4, 58.5],
-    [38.8, 67.3, 49.4],
+    [40.2, 69, 58.5, openingCenter / 2],
+    [38.8, openingX, openingZ, openingCenter],
   ];
-  const make = ([y, x, z]) => ring(y, x, z, sides);
+  const make = ([y, x, z, offset = 0]) => ring(y, x, z, sides).map(([a, b, c]) => [a + offset, b, c]);
   loft(out, 'roof', form.slice(0, -1).map(make), silver, { cap: false });
   loft(out, 'liner', form.slice(-2).map(make), pale, { cap: false });
   loft(
     out,
     'woven',
-    [ring(37.9, 67.2, 49.3, sides), ring(38.81, 67.25, 49.37, sides)],
+    [make([37.9, openingX - 0.1, openingZ - 0.1, openingCenter]), make([38.81, openingX - 0.05, openingZ - 0.03, openingCenter])],
     silverShade,
     { cap: false },
   );
-  const underside = form.map(([y, x, z]) => [y - 0.69, x, z]);
+  const underside = form.map(([y, x, z, offset]) => [y - 0.69, x, z, offset]);
   loft(out, 'structure', underside.map(make).reverse(), concrete, { cap: false });
   if (detail === 'skyline') return;
   const ribs = detail === 'master' ? 44 : 16;
@@ -166,23 +169,39 @@ function canopy(out, detail) {
     beam(
       out,
       'woven',
-      point(a, 38.14, 67.5, 49.8),
-      point(a, 39.66, 75.9, 59.0),
+      offsetPoint(a, 38.14, openingX + 0.2, 49.8, openingCenter),
+      offsetPoint(a, 39.66, 69.5, 59.0, openingCenter / 2),
       0.24,
       0.31,
       silverShade,
     );
-    if (detail === 'master')
+    if (detail === 'master') {
       beam(
         out,
         'structure',
-        point(a, 39.62, 75.9, 59.0),
+        offsetPoint(a, 39.62, 69.5, 59.0, openingCenter / 2),
         point(a, 40.66, 98, 72.1),
         0.3,
         0.4,
         silverShade,
       );
+      const ahead = a - Math.PI / ribs;
+      beam(
+        out,
+        'woven',
+        offsetPoint(a, 36.7, openingX + 0.75, openingZ + 0.45, openingCenter),
+        offsetPoint(ahead, 38.75, openingX + 0.75, openingZ + 0.45, openingCenter),
+        0.18,
+        0.18,
+        silver,
+      );
+    }
   }
+}
+
+function offsetPoint(angle, y, width, depth, offset) {
+  const [x, height, z] = point(angle, y, width, depth);
+  return [x + offset, height, z];
 }
 
 function terrace(out, detail) {
@@ -212,6 +231,13 @@ function terrace(out, detail) {
   });
   loft(out, 'glazing', [radius(18.1, 83.0, 62.3), radius(15, 82.2, 61.6)], glass, { cap: false });
   stands([18.1, 83, 62.3], [10.9, 16.2, 10.1], 1);
+  loft(
+    out,
+    'woven',
+    [ring(37.4, 108.2, 79.05, sides), radius(28.9, 99.2, 72.4)],
+    silverShade,
+    { cap: false },
+  );
 }
 
 function pitch(out, detail) {
@@ -223,7 +249,7 @@ function pitch(out, detail) {
       'turf',
       [x, 0.22, -40.3],
       [x + 117.2 / stripes, 0.41, 40.3],
-      i % 2 === 0 ? [0.29, 0.48, 0.24] : [0.36, 0.53, 0.26],
+      i % 2 === 0 ? [0.19, 0.36, 0.15] : [0.27, 0.43, 0.19],
     );
   }
   const line = (x0, z0, x1, z1) => box(out, 'paint', [x0, 0.413, z0], [x1, 0.433, z1], white);

@@ -1,0 +1,290 @@
+{
+  "id": "paestum_temple_of_neptune",
+  "planId": "paestum_temple_of_neptune",
+  "title": "Paestum Temple of Neptune (Hera II)",
+  "assetId": "molen.worldgen.structure.paestum_temple_of_neptune",
+  "category": "temple",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/255691054",
+  "referenceCoordinate": {
+    "longitude": 15.005400404334068,
+    "latitude": 40.419910279537774
+  },
+  "visualBrief": "Paestum’s standing Temple of Neptune retains its fluted six by fourteen outer colonnade, broad Doric capitals, triglyph frieze and two pediments. The roof remains open above the surviving two-level inner colonnades and low wall beds.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr4/paestum_temple_of_neptune/models/temple.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/842/",
+    "https://parchipaestumvelia.cultura.gov.it/scopri-i-parchi/area-archeologica-di-paestum/",
+    "https://comune.capaccio.sa.it/vivere-il-comune/luoghi/il-tempio-di-nettuno/",
+    "https://museopaestum.cultura.gov.it/wp-content/uploads/2019/09/brochure-tempio-di-nettuno.pdf",
+    "https://commons.wikimedia.org/wiki/File:Capaccio_Paestum_-_Tempio_di_Nettuno_-_2024-09-26_13-56-57_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Interior_Poseid%C3%B3n_Paestum_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Temple_of_Poseidon_(Paestum)_-_Interior.jpg"
+  ],
+  "geographicProposal": {
+    "id": "paestum-temple-of-neptune",
+    "title": "Paestum Temple of Neptune (Hera II)",
+    "asset": "molen.worldgen.structure.paestum_temple_of_neptune",
+    "anchor": [
+      15.005400404334068,
+      40.419910279537774
+    ],
+    "heading": 1.5157050704906576,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 18.85,
+    "bounds": [
+      15.004920404334069,
+      40.419690279537775,
+      15.005880404334068,
+      40.42013027953777
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q453634",
+      "names": [
+        "Tempio di Hera II - di Nettuno",
+        "Temple of Neptune",
+        "Second Temple of Hera"
+      ],
+      "maxDistance": 45
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          13.091443467899358,
+          -30.94380231698911
+        ],
+        [
+          13.091443467899353,
+          30.97968226226325
+        ],
+        [
+          -13.110195361717551,
+          30.60334662350303
+        ],
+        [
+          -13.072645241850163,
+          -30.63922912479618
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact single Temple of Neptune perimeter way255691054, plus contained building-part columns, beams and platform from the same stock archive. Adjacent Basilica and all other archaeological buildings remain independent."
+    },
+    "source": "https://www.openstreetmap.org/way/255691054",
+    "note": "Native +Z follows the exact mapped long side eastward toward the named eastern altars; native +X points approximately north. Both ends retain pediments; pronaos faces east. The 18.85 metre datum is rounded from the east end of the unmodified stock Terrarium. Stepped foundation extends below the local grade; the broad central DEM rise remains under the modeled platform. No terrain grade, ground cutout or path replacement.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:c05fef14e16cf355d7366fd043fc139e1b03ab23e4d8e6802576d3d715859d8c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/sr/sr4/paestum_temple_of_neptune/models/temple.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.045
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        7,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-pediment-and-colonnade",
+      "position": [
+        -32,
+        12,
+        60
+      ],
+      "lookAt": [
+        0,
+        7,
+        12
+      ],
+      "fov": 48
+    },
+    {
+      "name": "long-colonnade",
+      "position": [
+        -47,
+        17,
+        51
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "west-pediment",
+      "position": [
+        42,
+        14,
+        -57
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "open-inner-nave",
+      "position": [
+        -0.65,
+        3.5,
+        19
+      ],
+      "lookAt": [
+        -0.65,
+        5,
+        -15
+      ],
+      "fov": 55
+    },
+    {
+      "name": "flutes-capitals-and-triglyphs",
+      "position": [
+        -17,
+        6,
+        29
+      ],
+      "lookAt": [
+        -10.65,
+        6,
+        25
+      ],
+      "fov": 54
+    }
+  ],
+  "limitations": [
+    "Standing Temple of Neptune only: stepped platform, 6 by 14 Doric peristyle, complete entablature, two surviving pediments and open inner colonnades. Adjacent Basilica, Athena temple, altars and paths remain stock.",
+    "Official park and museum references identify the six by fourteen Doric peristyle, approximately 24 by 60 metre stylobate, roughly nine metre outer columns, twenty-four flutes and a two-level inner colonnade. The name Neptune is traditional; the ancient dedication is uncertain. This model does not assert that Neptune was the original dedicatee.",
+    "The source uses the mapped perimeter for its frame and official dimensions for the main proportions. Drum profiles, capitals, cornices, surviving inner upper columns and low wall fragments are reconstructed from ordinary daylight images. Individual damaged blocks, fine chips, vegetation and temporary visitor rope barriers are simplified.",
+    "Native +Z follows the exact mapped long side eastward toward the named eastern altars; native +X points approximately north. Both ends retain pediments; pronaos faces east.",
+    "The archive contains 45 building and building-part records inside the exact perimeter, including nine multipolygon groups. The bounded footprint replacement retires these records only; the adjacent Basilica and all other temples, altars and site structures remain stock.",
+    "The stock Terrarium varies by 1.66 metres across the sampled platform. The authored datum is 18.85 metres, rounded from the eastern entry samples; the support extends one metre below that datum. The central DEM bulge covers part of the lowest step, while the upper stylobate remains visible. This is a practical stock-raster fit, not a surveyed archaeological elevation.",
+    "The public path feature way/90538828 includes a visitor segment inside the peristyle. Its route and external connections remain unchanged; inside the temple the visible stone platform is the walking surface. Native passage checks sample that surface before testing head clearance. No road, terrain grade or ground cutout is authored.",
+    "Existing limestone and sandstone raw shared graphs provide fine material response. Warm beige stone and cooler pale support courses are compared with daylight photographs; no photograph pixels are embedded. Coarse damage, erosion and natural discoloration are simplified in the medium-fi style.",
+    "The native proof uses production semantic renderers and StructureModelLibrary over a bounded cached map and Terrarium crop. Its plain review ground is not a complete site landscape or a full streamed World Explorer screenshot."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.008999824523926,
+      -1,
+      -30.80900001525879
+    ],
+    "max": [
+      13.008999824523926,
+      15.933412551879883,
+      30.80900001525879
+    ]
+  },
+  "size": [
+    26.01799964904785,
+    16.933412551879883,
+    61.61800003051758
+  ],
+  "mesh": {
+    "triangles": 55804,
+    "vertices": 111612,
+    "materials": 2,
+    "bytes": 4689692,
+    "sha256": "sha256:fa211057c5c4e505f0847aaa25eb33fb7b9daae40f52b8675a1d5099d990bda3"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

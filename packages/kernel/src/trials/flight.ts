@@ -40,6 +40,11 @@ export interface FlightConfig {
   gear?: boolean;
   /** Flap position 0–1, or down/up. */
   flaps?: boolean | number;
+  /**
+   * Propeller lever, 0 (lowest governed speed, blades coarse) to 1 (full fine); default 1. A
+   * dead-engine glide published "propeller in high pitch" is flown at 0.
+   */
+  propeller?: number;
   weather?: WeatherData;
   /** Load factor the wing carries; default 1 (level flight). A level turn at 60° of bank is 2. */
   loadFactor?: number;
@@ -87,7 +92,14 @@ export function steadyFlightPoint(
   spec: AircraftSpec,
   speed: number,
   altitude: number,
-  { power = 1, gear = false, flaps = 0, weather = {}, loadFactor = 1 }: FlightConfig = {},
+  {
+    power = 1,
+    gear = false,
+    flaps = 0,
+    propeller = 1,
+    weather = {},
+    loadFactor = 1,
+  }: FlightConfig = {},
 ): SteadyFlightPoint | null {
   const atmosphere = sampleAtmosphere(weather, altitude);
   const wing = spec.airplane;
@@ -107,6 +119,7 @@ export function steadyFlightPoint(
           undefined,
           // Leaned for best power, as a pilot would.
           bestPowerMixture(engine, atmosphere),
+          propeller,
         ),
       0,
     );
@@ -419,6 +432,7 @@ export function flyLevel(
     power = 1,
     gear = false,
     flaps = 0,
+    propeller = 1,
     weather = {},
     wind = [0, 0, 0],
   }: FlightConfig & {
@@ -444,6 +458,7 @@ export function flyLevel(
         gear,
         flaps,
         mixture,
+        propeller,
         ...holdLevel(state, transform, altitude),
       }),
       watch: (pose) => {
@@ -496,6 +511,7 @@ export function levelRun(
     power = 1,
     gear = false,
     flaps = 0,
+    propeller = 1,
     weather = {},
     hz = 60,
     engine = true,
@@ -533,6 +549,7 @@ export function levelRun(
         gear,
         flaps,
         mixture,
+        propeller,
         ...holdLevel(state, transform, altitude),
       }),
       watch: ({ state, transform }, elapsed) => {

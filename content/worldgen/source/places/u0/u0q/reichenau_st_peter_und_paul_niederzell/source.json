@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.reichenau_st_peter_und_paul_niederzell",
+  "kind": "static-structure",
+  "title": "St. Peter und Paul, Reichenau-Niederzell",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.reichenau_st_peter_und_paul_niederzell",
+        "output": "assets/places/u0/u0q/reichenau_st_peter_und_paul_niederzell/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0c085f43c432d5f4012b541d67060e05fbd2f3017969b097f64593931ce17f41"
+      }
+    ],
+    "generators": [
+      {
+        "id": "reichenau_st_peter_und_paul_niederzell",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "church",
+        "path": "models/church.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "review-heightfield",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

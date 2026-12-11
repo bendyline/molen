@@ -21,8 +21,8 @@ const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/tu/tun/science_city_space_odyssey';
 const check = process.argv.includes('--check');
 const read = (name) => readFile(resolve(dir, name));
-const [spec, source] = await Promise.all(
-  ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
+const [spec, source, site, rights] = await Promise.all(
+  ['spec.json', 'source.json', 'site-reference.json', 'reference-rights/sources.json'].map(async (name) => JSON.parse(await read(name))),
 );
 const sourceModel = source.files.models[0];
 const meshFor = (build, maxTriangles) => {
@@ -52,7 +52,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] < 0 && min[1] >= -2 && max[1] >= 19, 'Source model must span the pavilion and grade');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -64,6 +64,21 @@ if (oldMaster && sourceModel.sha256) {
 sourceModel.sha256 = sha256;
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
+spec.referenceCoordinate = { longitude: site.anchor[0], latitude: site.anchor[1] };
+spec.referencePages = rights.references.map(({ url }) => url);
+spec.visualBrief = 'A smooth buff theatre dome with tilted terracotta bands, a low angular pavilion and an open orange canopy rising above the north garden.';
+spec.geometrySource = 'Original, meter-scale exterior based on the mapped roof, aerial outline and contractor’s daylight photograph.';
+spec.nativeAxes = { up: '+Y', front: site.axes, origin: 'Model datum beneath the mapped dome centre' };
+spec.geographicProposal = {
+  status: site.reviewState, anchor: site.anchor, heading: site.heading, groundModelY: 0,
+  datum: site.placementDatum, elevation: site.targetElevation,
+  source: site.source, sourceDocument: 'site-reference.json', note: site.basis,
+};
+spec.fidelityStatus = site.reviewState === 'preview' ? 'reviewed-medium-fi' : 'pending';
+spec.limitations = [
+  'The 23 m dimension describes the internal projection surface. The outer dome follows the approximately 31 m mapped ring. The exterior band widths and canopy height are estimated from photographs.',
+  'The authored model covers the Space Theatre and north pavilion. The shared footprint south of the roof break remains native.',
+];
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );

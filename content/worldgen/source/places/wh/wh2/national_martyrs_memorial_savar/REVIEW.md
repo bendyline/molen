@@ -2,10 +2,10 @@
 
 The axial, three-quarter, side, rear and aerial views were inspected using the local offline geometry renderer. The seven pairs each keep two concrete wings joined at a central fold. The side view shows all seven crests, and the axial view shows the progression from the wide low pair to the narrow high peak. The close geometry keeps six brick tread courses. The standalone scene uses a simplified pool and lawn to frame the monument.
 
-The master and authored skyline contain 252 triangles. A scratch import verified both shared surfaces, exposed concrete and brick, and no embedded textures. The district, street and closeup geometry checks retained the 252 triangles and both material bindings. The Molen scene validated and ran for 30 ticks.
+All four runtime levels contain 252 triangles with shared exposed concrete and brick. The current revision extends the base 2.8 m below the approach datum to meet the lower rear and side terrain. It preserves the seven pairs and the 45.72 m published architectural height. Import, strict medium-fi checks and scene validation passed.
 
-- Source SHA-256: `2cbc084f1f1476c1f949b33d20ee49e84b782fb0fd1ddd71b59fd1e0f5fd3635`
-- Imported master SHA-256: `1c5687bfd3e8da93304ab09097fa053a91aa3eaf85cad7fbbee5e59dac3187fc`
+- Source SHA-256 `28733f586a6936fe5e17f01db0edae32abdf0dfa6bb887ddef40e08277b5b523`
+- Imported master SHA-256 `f9ded0880440c45ed1b0395986131c29c4b1eed9b4f8326739f0766003560500`
 - Preview camera: `three-quarter-folds` in [spec.json](spec.json)
 
-The render establishes a geometry draft. Molen browser lighting, live detail transitions, native placement and terrain contact remain pending.
+The geographic pose follows the named OSM footprint and the reflecting-pool axis. Three settled World Explorer views verify the warm-gray concrete, russet brick, and central stair contact. The retained DEM gives approximately 25.99 m at the first tread toe and 23.82 m at the rear wall. The base embeds to 23.2 m. The surrounding plaza retains its standard native rendering, including the separate pool and planted areas. [Native placement review](native-placement-review.json)

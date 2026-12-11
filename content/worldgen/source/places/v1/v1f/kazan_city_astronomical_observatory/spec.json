@@ -1,0 +1,430 @@
+{
+  "id": "kazan_city_astronomical_observatory",
+  "planId": "kazan_city_astronomical_observatory",
+  "assetId": "molen.worldgen.structure.kazan_city_astronomical_observatory",
+  "title": "Kazan City Astronomical Observatory",
+  "category": "observatory",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/91856512",
+  "referenceCoordinate": {
+    "longitude": 49.11904374137521,
+    "latitude": 55.79086364445691
+  },
+  "visualBrief": "The historic university observatory exterior with its southwest concave plaster facade, timber observation drums, small copper-colored dome, connected rear wing, and short attached entrance stoop.",
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1678/maps/",
+    "https://whc.unesco.org/en/list/1678/gallery/",
+    "https://www.openstreetmap.org/way/91856512",
+    "https://kpfu.ru/eng/news-eng/observatories-added-to-tentative-unesco-lists.html",
+    "https://kpfu.ru/physics/struktura/kafedry/otdelenie-astrofiziki-i-kosmicheskoj-geodezii/astronomicheskie-observatorii-kfu-v-junesko-439011.html"
+  ],
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/v1/v1f/kazan_city_astronomical_observatory/models/observatory.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "kazan-city-astronomical-observatory",
+    "title": "Kazan City Astronomical Observatory",
+    "asset": "molen.worldgen.structure.kazan_city_astronomical_observatory",
+    "anchor": [
+      49.11904374137521,
+      55.79086364445691
+    ],
+    "heading": -0.6110319196342393,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 76.94,
+    "bounds": [
+      49.11872065896987,
+      55.79069008431611,
+      49.11952339773178,
+      55.791200253699216
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          9.306000917382548,
+          -33.58495638952139
+        ],
+        [
+          9.394640552707266,
+          -13.561726733253565
+        ],
+        [
+          16.09248835997966,
+          -11.899755323729924
+        ],
+        [
+          22.641413609205728,
+          -2.5502379800117687
+        ],
+        [
+          13.8291843609903,
+          7.106528395117687
+        ],
+        [
+          7.172521731122753,
+          5.210756359914034
+        ],
+        [
+          0.969522984029962,
+          2.792260522401985
+        ],
+        [
+          -2.0147626111089036,
+          2.6281467396062115
+        ],
+        [
+          -13.99183631710222,
+          6.303658413295284
+        ],
+        [
+          -23.05744590758847,
+          -3.1276023556248767
+        ],
+        [
+          -18.053205813363782,
+          -8.27246999014236
+        ],
+        [
+          -17.311872612221663,
+          -12.48088126470699
+        ],
+        [
+          -7.836918952997079,
+          -13.583959120240937
+        ],
+        [
+          -7.691757960771692,
+          -33.56600359643409
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "The exact observatory owner and its mapped contained observation towers and ancillary ranges."
+    },
+    "source": "https://www.openstreetmap.org/way/91856512",
+    "note": "Scope is the attached observatory exterior only. The mapped long exterior steps and campus pathways retain their topology and rendering.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:f4ae7181285fad129753b9e5dda4620973b3b82501341cb035afd01cc7ad7bc6"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "walls": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.94
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.91
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.86
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.74,
+        "metallic": 0.2
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.89
+      },
+      "glass": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.38
+      }
+    },
+    "errorMeters": 0.45,
+    "level": "skyline",
+    "module": "content/worldgen/source/places/v1/v1f/kazan_city_astronomical_observatory/models/observatory.mjs",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "walls": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.2
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 0.19
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "walls": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.2
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 0.08
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "walls": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.94
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.91
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.86
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.74,
+            "metallic": 0.2
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.89
+          },
+          "glass": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.38
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "crescent-court-front",
+      "position": [
+        -7,
+        8.2,
+        24
+      ],
+      "lookAt": [
+        0,
+        7.8,
+        0.5
+      ],
+      "fov": 57
+    },
+    {
+      "name": "observation-drums",
+      "position": [
+        -21,
+        18,
+        18
+      ],
+      "lookAt": [
+        -2,
+        10.4,
+        -1
+      ],
+      "fov": 49
+    },
+    {
+      "name": "roof-and-east-wing",
+      "position": [
+        30,
+        21,
+        -19
+      ],
+      "lookAt": [
+        3,
+        6,
+        -7
+      ],
+      "fov": 44
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.13,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.5,
+        5
+      ]
+    }
+  },
+  "limitations": [
+    "The owner and three tower centers use the exact mapped building geometry. The crescent profile and parapet, instrument tower heights and decorative details are approximated from photographs.",
+    "The long approach staircase, forecourt paving and retaining landscape remain separate scopes. The stock pedestrian cross-route and building precinct elevations are preserved. The entrance stoop ties to stock grade near the building.",
+    "The interiors, instruments, roof mechanisms and distant campus buildings retain independent scopes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -23.208845138549805,
+      -1.7599999904632568,
+      -33.79495620727539
+    ],
+    "max": [
+      22.81341552734375,
+      14.46500015258789,
+      7.267396926879883
+    ]
+  },
+  "size": [
+    46.022260665893555,
+    16.225000143051147,
+    41.06235313415527
+  ],
+  "mesh": {
+    "triangles": 11233,
+    "vertices": 22253,
+    "materials": 8,
+    "bytes": 940584,
+    "sha256": "sha256:1517d0f04583abebc24133ee36ea7d7acca7d215c4b7c9be4856ef82405107ca"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

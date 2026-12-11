@@ -1,7 +1,7 @@
 import { getSchema, type JsonValue, registerSchema } from '@bendyline/molen-schema';
 import type { StorefrontSignStyle } from '@bendyline/molen-worldgen/kernel';
 import { z } from 'zod';
-import type { BusinessCategory } from './business-catalog-schema';
+import { BUSINESS_CATEGORIES, type BusinessCategory } from './business-catalog-schema';
 
 /**
  * `upper` capitalizes a name; `title` sets a name mapped all in capitals with only its initials
@@ -94,7 +94,8 @@ export interface SignIconRule {
 }
 
 export interface SignLooksDoc {
-  format: 'molen/sign-looks@2';
+  /** @3 adds the `marquee` style and the casino, hotel, nightlife and theatre families. */
+  format: 'molen/sign-looks@3' | 'molen/sign-looks@2';
   version: number;
   /** Looks for named places by category. */
   families: Partial<Record<BusinessCategory, SignFamily>>;
@@ -122,6 +123,7 @@ const STYLES = [
   'cabinet',
   'pill',
   'letters',
+  'marquee',
 ] as const satisfies readonly StorefrontSignStyle[];
 const paletteFields = {
   plate: color,
@@ -158,20 +160,10 @@ const word = z
     (value) => value === value.toLowerCase().normalize('NFC') && value.trim() === value,
     'words are lower case, without spaces at either end',
   );
-const CATEGORIES = [
-  'grocery',
-  'restaurant',
-  'cafe',
-  'pharmacy',
-  'shop',
-  'mall',
-  'department_store',
-  'outlet_mall',
-  'strip_mall',
-] as const satisfies readonly BusinessCategory[];
+const CATEGORIES = BUSINESS_CATEGORIES as [BusinessCategory, ...BusinessCategory[]];
 
 const signLooksSchema: z.ZodType<SignLooksDoc> = z.strictObject({
-  format: z.literal('molen/sign-looks@2'),
+  format: z.enum(['molen/sign-looks@3', 'molen/sign-looks@2']),
   version: z.int().positive(),
   families: z.partialRecord(z.enum(CATEGORIES), familySchema),
   icons: z
@@ -209,7 +201,7 @@ export function validateSignLooks(data: unknown, profiles: ReadonlySet<string>):
 
 // Documentation example only; the looks are content (the molen.earth pack).
 const EXAMPLE: SignLooksDoc = {
-  format: 'molen/sign-looks@2',
+  format: 'molen/sign-looks@3',
   version: 1,
   families: {
     cafe: {
@@ -238,7 +230,7 @@ const EXAMPLE: SignLooksDoc = {
 export function registerSignLooksSchema(): void {
   if (getSchema('sign-looks')) return;
   registerSchema('sign-looks', signLooksSchema, {
-    id: 'molen/sign-looks@2',
+    id: 'molen/sign-looks@3',
     title: 'Storefront sign looks',
     description:
       'Palettes, lettering and styles for signs that show mapped place names, the icons their words call for, and the descriptor words a second line sets apart.',

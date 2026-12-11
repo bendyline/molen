@@ -1,5 +1,5 @@
 {
-  "format": "molen/sign-looks@2",
+  "format": "molen/sign-looks@3",
   "version": 2,
   "families": {
     "grocery": {
@@ -329,6 +329,65 @@
       ],
       "styles": ["plate", "cabinet"],
       "icons": 0
+    },
+    "casino": {
+      "palettes": [
+        { "plate": "#5a1426", "ink": "#ffd86b", "trim": "#2a0a12" },
+        { "plate": "#14141c", "ink": "#ffcf4a", "secondInk": "#ff5a5a" },
+        { "plate": "#0e2a4a", "ink": "#ffe9a8" },
+        { "plate": "#2b0b3a", "ink": "#ff7ad9" }
+      ],
+      "lettering": [
+        { "font": "serif", "case": "upper", "letterSpacing": 0.08 },
+        { "font": "script", "case": "title" },
+        { "font": "sans", "case": "upper", "letterSpacing": 0.12 }
+      ],
+      "styles": ["marquee", "marquee", "marquee", "letters", "letters", "cabinet"],
+      "icons": 0.5,
+      "blades": 0.2
+    },
+    "hotel": {
+      "palettes": [
+        { "plate": "#1f3550", "ink": "#f4ecd8" },
+        { "plate": "#f2ece0", "ink": "#1f3550" },
+        { "plate": "#2a2a2a", "ink": "#e8c27a" }
+      ],
+      "lettering": [
+        { "font": "serif", "case": "upper", "letterSpacing": 0.1 },
+        { "font": "sans", "case": "upper", "letterSpacing": 0.14 },
+        { "font": "serif" }
+      ],
+      "styles": ["letters", "letters", "letters", "cabinet", "cabinet", "plate"],
+      "icons": 0.2,
+      "blades": 0.4
+    },
+    "nightlife": {
+      "palettes": [
+        { "plate": "#1c1630", "ink": "#ff5fc8" },
+        { "plate": "#101418", "ink": "#5fe0ff" },
+        { "plate": "#1a1010", "ink": "#ffb347" }
+      ],
+      "lettering": [
+        { "font": "script", "case": "title" },
+        { "font": "sans", "case": "upper", "letterSpacing": 0.16 }
+      ],
+      "styles": ["letters", "letters", "letters", "pill", "cabinet"],
+      "icons": 0.6,
+      "blades": 0.3
+    },
+    "theatre": {
+      "palettes": [
+        { "plate": "#6a1a1a", "ink": "#fff0c8" },
+        { "plate": "#111111", "ink": "#ffd27a" },
+        { "plate": "#f4e8cc", "ink": "#6a1a1a" }
+      ],
+      "lettering": [
+        { "font": "serif", "case": "upper", "letterSpacing": 0.12 },
+        { "font": "sans", "case": "upper", "letterSpacing": 0.1 }
+      ],
+      "styles": ["marquee", "marquee", "marquee", "cabinet", "letters"],
+      "icons": 0.3,
+      "blades": 0.5
     }
   },
   "icons": [
@@ -586,7 +645,7 @@
         "ビール",
         "酒場"
       ],
-      "classes": ["pub"]
+      "classes": ["pub", "biergarten"]
     },
     {
       "icon": "wine",
@@ -609,7 +668,7 @@
     {
       "icon": "cocktail",
       "words": ["cocktail", "cocktails", "lounge", "martini", "カクテル"],
-      "classes": ["bar"]
+      "classes": ["bar", "nightclub"]
     },
     {
       "icon": "bottle",
@@ -1252,7 +1311,8 @@
     },
     {
       "icon": "star",
-      "words": ["star", "stars", "estrella", "etoile", "stern", "stella"]
+      "words": ["star", "stars", "estrella", "etoile", "stern", "stella"],
+      "classes": ["casino", "theatre"]
     },
     {
       "icon": "heart",

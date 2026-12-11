@@ -145,8 +145,15 @@ export const FLIGHT_CARDS = {
     title: 'Best glide ratio, power off',
     unit: 'ratio',
     tolerance: 0.1,
-    measure: (spec, _card, memo) =>
-      once(memo, 'decel-clean', () => measureStallAndGlide(spec, { altitude: 0 })).glideRatio,
+    // A handbook's dead-engine glide may be flown with the propeller lever back ("propeller in
+    // high pitch"): the row's `propeller` is the lever position, full fine when it has none.
+    measure: (spec, card, memo) =>
+      (card.propeller === undefined
+        ? once(memo, 'decel-clean', () => measureStallAndGlide(spec, { altitude: 0 }))
+        : once(memo, `decel-clean-propeller-${card.propeller}`, () =>
+            measureStallAndGlide(spec, { altitude: 0, propeller: card.propeller }),
+          )
+      ).glideRatio,
   },
   'climb-rate': {
     title: 'Best rate of climb',

@@ -38,6 +38,13 @@ const globalElevationCredit = {
   license: 'US public domain',
   licenseUrl: 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md#etopo1',
 };
+// Mapzen's European tiles draw on EU-DEM, which covers the EEA member countries.
+const euDemCredit = {
+  text: 'EU-DEM; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers',
+  license: 'Copernicus free, full and open data policy (Regulation (EU) No 1159/2013)',
+  licenseUrl:
+    'https://github.com/tilezen/joerd/blob/master/docs/attribution.md#digital-terrain-model-over-europe-eu-dem',
+};
 const regionalElevationCredits = {
   sydney: {
     text: 'Geoscience Australia; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017',
@@ -49,6 +56,8 @@ const regionalElevationCredits = {
     license: 'INEGI free use of information',
     licenseUrl: 'https://www.inegi.org.mx/inegi/terminos.html',
   },
+  amsterdam: euDemCredit,
+  rome: euDemCredit,
 };
 
 for (const region of regions) {

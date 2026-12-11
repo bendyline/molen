@@ -50,7 +50,7 @@ export interface WorldgenGenerateRequest {
    */
   surfaceResolution?: number;
   budgets?: Partial<WorldgenBudgets>;
-  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean };
+  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean; streetTrees?: boolean };
   tierOffset?: number;
   /** Extra keep multiplier on the plant scatter (default 1). */
   keep?: number;

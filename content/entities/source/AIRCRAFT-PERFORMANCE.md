@@ -55,7 +55,19 @@ in one quantity is not absorbed by another:
    loses thrust with Mach number by its bypass ratio, and its anchor fixes how much is left at
    altitude. A fighter's sea-level Mach number fixes its altitude lapse, as before.
 4. **The idling propeller.** A published power-off glide is steeper than the airframe's own by
-   the windmilling propellers' drag: that difference sets `windmillDrag`.
+   the windmilling propellers' drag: that difference sets `windmillDrag`, the drag of the disc
+   with its blades on the fine-pitch stop. Without a glide figure a piston engine's
+   constant-speed propeller takes 0.15 (the four types with a windmilling glide in their
+   handbooks fit 0.09 to 0.26), a fixed-pitch one 0.1 and a turbine's or diesel's 0.04. A
+   piston engine's constant-speed propeller is also governed: above the speed where it reaches
+   its selected speed the air can put in only what turns the idling engine (`windmillPower`),
+   estimated at 30% of rated power for an unsupercharged engine and 20% for a supercharged one
+   (about 3 bar of mean effective pressure at the propeller, against a rating near 10 or 20),
+   and raised where that relief would make a faster glide better than the published one. A
+   glide published with the propeller lever back (the P-51's "propeller in high pitch", the
+   row's `propeller: 0`) is flown that way and fits `propellerControl.coarseWindmill`, the
+   share of the drag left with the blades coarse; it says nothing about the lever forward,
+   which keeps the class estimate.
 5. **Roll.** A published roll rate sets the ailerons where there is one (the P-51 and F-16);
    otherwise the type holds the helix angle of its class at full aileron (0.08 light, 0.05
    transport, 0.09 fighter), which makes a long wing roll slowly. Roll damping is the wing's own

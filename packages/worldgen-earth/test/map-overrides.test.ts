@@ -329,6 +329,16 @@ describe('map override declarations', () => {
       clearance: 5,
       frame: '#aabbcc',
     });
+    // A sign flat on a wall: its own default clearance, above a door.
+    const onWall = resolveMapOverride(
+      warehouse({
+        boards: [{ id: 'name', position: [0, -3], mount: 'wall', size: [4, 1.2], faces: [face] }],
+      }),
+    );
+    expect(JSON.parse(onWall.boards[0]?.spec ?? '{}')).toMatchObject({
+      mount: 'wall',
+      clearance: 2.4,
+    });
     const board = (extra: object) =>
       warehouse({
         boards: [{ id: 'b', position: [0, 0], size: [2, 1], faces: [face], ...extra }] as never,

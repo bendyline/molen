@@ -344,6 +344,32 @@ describe('marker occlusion', () => {
     expect(log.at(-1)).toBe('delete 1');
   });
 
+  it('starts no query in WebKit, where ending one can freeze the page', () => {
+    // Only WebKit defines GestureEvent (three/webgl-queries.ts).
+    vi.stubGlobal('GestureEvent', class {});
+    try {
+      const view = host();
+      view.look([0, 0, 100], [0, 0, 0]);
+      const layer = createMarkerLayer(view, { fadeMs: 0 });
+      layer.set([marker('pin', 0, 0, { y: 0, size: 60 })]);
+      layer.update([0, 0, 100]);
+      const sprite = layer.object.children[0] as THREE.Sprite;
+      const { renderer, log } = webgl2Renderer();
+      draw(sprite, renderer, view.camera);
+      draw(sprite, renderer, view.camera);
+      layer.update([0, 0, 100]);
+      expect(log).toEqual([]);
+      // Drawn and on screen, its occlusion unknown: a tap there is still the marker's.
+      expect(layer.screenPosition('pin')).toMatchObject({ visible: true });
+      expect(layer.screenPosition('pin')?.occluded).toBeUndefined();
+      expect(layer.pick(400, 280)).toBe('pin');
+      layer.dispose();
+      expect(log).toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('reads a WebGPU renderer’s own occlusion queries, and none when the layer does not occlude', () => {
     const view = host();
     view.look([0, 0, 100], [0, 0, 0]);

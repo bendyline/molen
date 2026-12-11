@@ -27,15 +27,24 @@
  * a dial in knots (molen-client's `paintDialFace`, numbered as the console's speedometer is) and its course
  * over ground in degrees.
  *
+ * A destination (`EarthMovingMapOptions.destination`, the view's `setMapDestination`) adds the
+ * way to it on every screen, a GPS's direct-to leg: a magenta line from the vehicle straight to
+ * it (as the crow flies, not along the roads), a waypoint mark where it lies on the map, else an
+ * arrowhead where the line leaves the map, and in the top left its name, its distance and, in the
+ * air and at sea, its bearing.
+ *
  * Related: `locator.ts` (the same street search, for `EarthView.locate`), `vehicles.ts` (which
- * screen it paints and when), molen-client's `vehicle-screen.ts` (the screen itself).
+ * screen it paints and when), molen-client's `vehicle-screen.ts` (the screen itself),
+ * `airfields.ts` (the great-circle distance a destination reads).
  *
  * Gotchas: world +X is east and +Z south; a vehicle's `yaw` 0 faces +Z, so it travels along
  * (sin yaw, cos yaw) and the screen turns the north-up base by `yaw - π`. Line widths are screen
  * pixels at the base's scale: between redraws they grow and shrink with the zoom by up to a
  * quarter. Point counts, not time, pace the redraw, so the same frames draw the same map. Finer
  * tiles cover a coarse one by address (a child of `level/x/z` is `level+1/2x+i/2z+j`).
- * Without a 2D canvas (Node) `view` returns undefined.
+ * Without a 2D canvas (Node) `view` returns undefined. The world is Web Mercator, so the line to
+ * a destination is a rhumb line, straight on the map and steered by holding the bearing shown;
+ * its distance is the great circle's.
  */
 import {
   createVehicleScreen,
@@ -48,12 +57,12 @@ import {
 import type {
   TerrainPyramidTileLayerContext,
   TerrainSemanticLine,
-  TerrainSemanticPolygon,
   TerrainSemanticTile,
   TerrainTransportationFeature,
 } from '@bendyline/molen-terrain/client';
 import { isAeroway, roadWidth, transportKind } from '@bendyline/molen-terrain/kernel';
 import type * as THREE from 'three';
+import { haversineDistance } from './airfields';
 import type { SemanticTileObserver } from './ambient-tiles';
 
 type Canvas2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
@@ -92,6 +101,36 @@ export interface EarthMovingMapViewOptions {
    * `maxSpeed` (m/s, the boat's top speed), and its course over ground.
    */
   chart?: { maxSpeed: number };
+  /**
+   * Units of a destination's distance: kilometres, statute miles or nautical miles. Default
+   * nautical miles at the `'air'` and `'sea'` zooms, else kilometres.
+   */
+  distanceUnit?: EarthMapDistanceUnit;
+}
+
+/** Units a moving map reads a destination's distance in. */
+export type EarthMapDistanceUnit = 'km' | 'mi' | 'nm';
+
+/** A place the moving maps point the way to; see {@link EarthMovingMapOptions.destination}. */
+export interface EarthMapDestination {
+  latitude: number;
+  longitude: number;
+  /** What the screens call it, before its distance ("Iolani Palace"); none for the distance alone. */
+  label?: string;
+}
+
+/** What a map needs besides the tiles; see {@link EarthMovingMap}. */
+export interface EarthMovingMapOptions {
+  /**
+   * The place every screen points the way to (see the module comment), asked at each painting:
+   * undefined for none. Needs `frame`.
+   */
+  destination?: () => EarthMapDestination | undefined;
+  /** The view's metric frame: world X/Z of a place, and the place at world X/Z. */
+  frame?: {
+    toWorld(latitude: number, longitude: number): [x: number, z: number];
+    toGeo(x: number, z: number): { latitude: number; longitude: number };
+  };
 }
 
 /** One screen's drawing of the map; see {@link EarthMovingMap.view}. */
@@ -114,6 +153,67 @@ const HIGHWAY = 4;
 const KINDS = 5;
 
 /** A rendered tile's features, by what the map draws them as. */
+/**
+ * Lines in tile units, packed: every point's u and v in turn, the point each line starts at (one
+ * entry more than lines: the last is the end), and each line's bounds u0, v0, u1, v1. A map tile
+ * keeps its lines so rather than as the decoded tile's own, an array a point: those kept the road
+ * network of every tile the stream held alive, nearly a million objects, for a screen.
+ */
+interface PackedLines {
+  points: Float64Array;
+  starts: Uint32Array;
+  bounds: Float64Array;
+}
+
+function packLines(lines: readonly TerrainSemanticLine[]): PackedLines {
+  let total = 0;
+  for (const line of lines) total += line.length;
+  const points = new Float64Array(total * 2);
+  const starts = new Uint32Array(lines.length + 1);
+  const bounds = new Float64Array(lines.length * 4);
+  let at = 0;
+  for (let l = 0; l < lines.length; l++) {
+    const line = lines[l] as TerrainSemanticLine;
+    starts[l] = at;
+    let u0 = Infinity,
+      v0 = Infinity,
+      u1 = -Infinity,
+      v1 = -Infinity;
+    for (const [u, v] of line) {
+      points[at * 2] = u;
+      points[at * 2 + 1] = v;
+      at++;
+      if (u < u0) u0 = u;
+      if (v < v0) v0 = v;
+      if (u > u1) u1 = u;
+      if (v > v1) v1 = v;
+    }
+    bounds[l * 4] = u0;
+    bounds[l * 4 + 1] = v0;
+    bounds[l * 4 + 2] = u1;
+    bounds[l * 4 + 3] = v1;
+  }
+  starts[lines.length] = at;
+  return { points, starts, bounds };
+}
+
+/** Lines in a packing. */
+function lineCount(lines: PackedLines): number {
+  return lines.starts.length - 1;
+}
+
+/** Points of line `l`. */
+function pointCount(lines: PackedLines, l: number): number {
+  return (lines.starts[l + 1] as number) - (lines.starts[l] as number);
+}
+
+/** A road a screen can name: what it prints, half its width, and its lines. */
+interface NamedRoad {
+  label: string;
+  half: number;
+  lines: PackedLines;
+}
+
 interface MapTile {
   level: number;
   /** Its column and row at its level: a finer tile's address halves into its parent's. */
@@ -121,10 +221,16 @@ interface MapTile {
   z: number;
   origin: readonly [number, number];
   size: number;
-  roads: TerrainSemanticLine[][];
-  water: TerrainSemanticPolygon[];
-  waterways: { line: TerrainSemanticLine; width: number }[];
-  named: TerrainTransportationFeature[];
+  /** By road kind. */
+  roads: PackedLines[];
+  /** Water's rings, each polygon's outer ring followed by its holes. */
+  water: PackedLines;
+  /** The ring each water polygon starts at; one entry more than polygons, the last the end. */
+  waterPolygons: Uint32Array;
+  waterways: PackedLines;
+  /** Each waterway's width, meters. */
+  waterwayWidths: Float64Array;
+  named: NamedRoad[];
 }
 
 /** Ways no car drives: tracks, paths, ferries, lifts, airfield pavement. */
@@ -150,20 +256,33 @@ export function movingMapRoadKind(road: TerrainTransportationFeature): number | 
 
 function mapTile(tile: TerrainSemanticTile, context: TerrainPyramidTileLayerContext): MapTile {
   const roads: TerrainSemanticLine[][] = Array.from({ length: KINDS }, () => []);
-  const named: TerrainTransportationFeature[] = [];
+  const named: NamedRoad[] = [];
   for (const road of tile.transportation) {
     const kind = movingMapRoadKind(road);
     if (kind === undefined) continue;
     for (const line of road.lines) if (line.length >= 2) roads[kind]?.push(line);
-    if (kind !== TUNNEL && (road.name !== undefined || road.ref !== undefined)) named.push(road);
+    if (kind !== TUNNEL && (road.name !== undefined || road.ref !== undefined))
+      named.push({
+        label: road.name ?? road.ref?.split(';')[0]?.trim() ?? '',
+        half: (road.width ?? roadWidth(road.class)) / 2,
+        lines: packLines(road.lines),
+      });
   }
-  const water: TerrainSemanticPolygon[] = [];
-  const waterways: { line: TerrainSemanticLine; width: number }[] = [];
+  const rings: TerrainSemanticLine[] = [];
+  const polygons: number[] = [0];
+  const waterways: TerrainSemanticLine[] = [];
+  const widths: number[] = [];
   for (const feature of tile.water) {
     for (const polygon of feature.polygons ?? [])
-      if (polygon.outer.length >= 3) water.push(polygon);
+      if (polygon.outer.length >= 3) {
+        rings.push(polygon.outer, ...(polygon.holes ?? []));
+        polygons.push(rings.length);
+      }
     for (const line of feature.lines ?? [])
-      if (line.length >= 2) waterways.push({ line, width: feature.width ?? 0 });
+      if (line.length >= 2) {
+        waterways.push(line);
+        widths.push(feature.width ?? 0);
+      }
   }
   return {
     level: context.address.level,
@@ -171,9 +290,11 @@ function mapTile(tile: TerrainSemanticTile, context: TerrainPyramidTileLayerCont
     z: context.address.z,
     origin: context.origin,
     size: context.tileSize,
-    roads,
-    water,
-    waterways,
+    roads: roads.map(packLines),
+    water: packLines(rings),
+    waterPolygons: Uint32Array.from(polygons),
+    waterways: packLines(waterways),
+    waterwayWidths: Float64Array.from(widths),
     named,
   };
 }
@@ -195,23 +316,6 @@ function addressKey(level: number, x: number, z: number): string {
   return `${level}/${x}/${z}`;
 }
 
-/** Each line's tile-unit bounds [u0, v0, u1, v1], measured once per (immutable) decoded line. */
-const lineBounds = new WeakMap<TerrainSemanticLine, [number, number, number, number]>();
-function boundsOf(line: TerrainSemanticLine): [number, number, number, number] {
-  let box = lineBounds.get(line);
-  if (box === undefined) {
-    box = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const [u, v] of line) {
-      if (u < box[0]) box[0] = u;
-      if (v < box[1]) box[1] = v;
-      if (u > box[2]) box[2] = u;
-      if (v > box[3]) box[3] = v;
-    }
-    lineBounds.set(line, box);
-  }
-  return box;
-}
-
 /** A map's colours. */
 interface Look {
   ground: string;
@@ -224,6 +328,9 @@ interface Look {
   label: string;
   panel: string;
   north: string;
+  /** The line to a destination and its mark, and the edge they are drawn with. */
+  route: string;
+  routeEdge: string;
 }
 /** The look of the map: a dark screen, light streets, warm main roads. */
 const STYLE = {
@@ -239,6 +346,9 @@ const STYLE = {
   label: '#f2f5f6',
   panel: 'rgba(9, 15, 18, 0.84)',
   north: '#ff6250',
+  // A GPS's magenta active leg, edged dark against the streets.
+  route: '#ff52e5',
+  routeEdge: '#0d1519',
 } as const;
 /**
  * A chart plotter's day chart: buff land, blue water, roads pale and thin on the land, the boat
@@ -254,6 +364,9 @@ const CHART: Look = {
   label: '#f2f5f6',
   panel: 'rgba(9, 15, 18, 0.84)',
   north: '#ff6250',
+  // A plotter's magenta route, deeper on the buff land, edged white.
+  route: '#d0169f',
+  routeEdge: '#ffffff',
 };
 /** The chart plotter's speed column: the console speedometer's colours (speedometer.ts). */
 const GAUGE = {
@@ -264,10 +377,20 @@ const GAUGE = {
 } as const;
 /** Knots in one meter per second. */
 const KNOTS = 1.9438444924406046;
+/** Meters in a nautical mile and a statute mile; feet in a meter. */
+const METERS_PER_NM = 1852;
+const METERS_PER_MILE = 1609.344;
+const FEET_PER_METER = 3.280839895013123;
 /** Share of a chart plotter's width the chart takes; the speed column has the rest. */
 const CHART_SHARE = 0.68;
 /** Slowest speed over the ground (m/s, half a knot) that has a course to show. */
 const COURSE_SPEED = 0.26;
+/**
+ * The line to a destination's width, and how far in from the map's edge its arrowhead stands
+ * when the destination lies beyond the map: pixels at 512 across the long side.
+ */
+const ROUTE_WIDTH = 3.4;
+const ARROW_INSET = 11;
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
 /**
@@ -374,6 +497,10 @@ export class EarthMovingMap {
    * car moves, mostly far from it.
    */
   private readonly changes: { revision: number; square: Square }[] = [];
+  /** The destination last placed in the frame, kept while it stays put. */
+  private placed: { latitude: number; longitude: number; x: number; z: number } | undefined;
+
+  constructor(private readonly options: EarthMovingMapOptions = {}) {}
 
   readonly observer: SemanticTileObserver = {
     added: (object, tile, context) => {
@@ -501,34 +628,35 @@ export class EarthMovingMap {
       const u = (x - ox) / tile.size;
       const v = (z - oz) / tile.size;
       for (const road of tile.named) {
-        const half = (road.width ?? roadWidth(road.class)) / 2;
-        for (const line of road.lines) {
-          const box = boundsOf(line);
+        const half = road.half;
+        const { points, starts, bounds } = road.lines;
+        for (let l = 0; l < lineCount(road.lines); l++) {
+          const b0 = bounds[l * 4] as number,
+            b1 = bounds[l * 4 + 1] as number,
+            b2 = bounds[l * 4 + 2] as number,
+            b3 = bounds[l * 4 + 3] as number;
           const outside =
-            Math.hypot(Math.max(box[0] - u, 0, u - box[2]), Math.max(box[1] - v, 0, v - box[3])) *
-              tile.size -
-            half;
+            Math.hypot(Math.max(b0 - u, 0, u - b2), Math.max(b1 - v, 0, v - b3)) * tile.size - half;
           if (outside > STREET_RADIUS || outside >= bestScore) continue;
-          for (let i = 1; i < line.length; i++) {
-            const a = line[i - 1] as [number, number];
-            const b = line[i] as [number, number];
-            const su = b[0] - a[0];
-            const sv = b[1] - a[1];
+          const first = starts[l] as number;
+          for (let i = first + 1; i < (starts[l + 1] as number); i++) {
+            const a0 = points[i * 2 - 2] as number,
+              a1 = points[i * 2 - 1] as number;
+            const su = (points[i * 2] as number) - a0;
+            const sv = (points[i * 2 + 1] as number) - a1;
             const length2 = su * su + sv * sv;
             const t =
-              length2 > 0
-                ? Math.max(0, Math.min(1, ((u - a[0]) * su + (v - a[1]) * sv) / length2))
-                : 0;
+              length2 > 0 ? Math.max(0, Math.min(1, ((u - a0) * su + (v - a1) * sv) / length2)) : 0;
             const distance = Math.max(
               0,
-              Math.hypot(u - a[0] - t * su, v - a[1] - t * sv) * tile.size - half,
+              Math.hypot(u - a0 - t * su, v - a1 - t * sv) * tile.size - half,
             );
             if (distance > STREET_RADIUS) continue;
             const across = length2 > 0 ? Math.abs(du * sv - dv * su) / Math.sqrt(length2) : 0;
             const score = distance + CROSSING_PENALTY * across;
             if (score < bestScore) {
               bestScore = score;
-              best = road.name ?? road.ref?.split(';')[0]?.trim() ?? '';
+              best = road.label;
             }
           }
         }
@@ -550,8 +678,30 @@ export class EarthMovingMap {
       changedSince: (revision, square) => this.changedSince(revision, square),
       tilesIn: (x0, z0, side) => this.tilesIn(x0, z0, side),
       streetAt: (x, z, yaw) => this.streetAt(x, z, yaw),
+      destination: (x, z) => this.destinationFrom(x, z),
     };
     return MovingMapScreen.create(source, width, height, options);
+  }
+
+  /**
+   * The destination seen from world (x, z): where it is in the frame, its great-circle distance
+   * (meters) and its label; undefined without one or without a frame to place it in.
+   */
+  private destinationFrom(x: number, z: number): MapTarget | undefined {
+    const { frame } = this.options;
+    const place = this.options.destination?.();
+    if (place === undefined || frame === undefined) return undefined;
+    const { latitude, longitude } = place;
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return undefined;
+    let placed = this.placed;
+    if (placed === undefined || placed.latitude !== latitude || placed.longitude !== longitude) {
+      const [px, pz] = frame.toWorld(latitude, longitude);
+      placed = { latitude, longitude, x: px, z: pz };
+      this.placed = placed;
+    }
+    const meters = haversineDistance(frame.toGeo(x, z), place);
+    if (!Number.isFinite(meters)) return undefined;
+    return { x: placed.x, z: placed.z, meters, label: place.label?.trim() ?? '' };
   }
 
   clear(): void {
@@ -568,6 +718,16 @@ interface MapSource {
   changedSince(revision: number, square: Square): boolean;
   tilesIn(x0: number, z0: number, side: number): MapTile[];
   streetAt(x: number, z: number, yaw: number): string;
+  /** The destination seen from world (x, z), if there is one. */
+  destination(x: number, z: number): MapTarget | undefined;
+}
+
+/** A destination as a screen draws it: its world place, distance (meters) and label ('' none). */
+interface MapTarget {
+  x: number;
+  z: number;
+  meters: number;
+  label: string;
 }
 
 /** A north-up drawing of the tiles around a point, at `scale` pixels per meter. */
@@ -807,43 +967,47 @@ class MovingMapScreen implements EarthMovingMapView {
     } else if (pass.kind === 'water') {
       context.beginPath();
       let i = from;
-      for (; i < tile.water.length && (i === from || spent < budget); i++) {
-        const polygon = tile.water[i] as TerrainSemanticPolygon;
-        if (!inView(boundsOf(polygon.outer), place)) continue;
-        tracePath(context, polygon.outer, place, true);
-        spent += polygon.outer.length;
-        for (const hole of polygon.holes ?? []) {
-          tracePath(context, hole, place, true);
-          spent += hole.length;
+      const rings = tile.water;
+      const polygons = tile.waterPolygons;
+      const count = polygons.length - 1;
+      for (; i < count && (i === from || spent < budget); i++) {
+        const outer = polygons[i] as number;
+        if (!inView(rings, outer, place)) continue;
+        for (let r = outer; r < (polygons[i + 1] as number); r++) {
+          tracePath(context, rings, r, place, true);
+          spent += pointCount(rings, r);
         }
       }
       if (spent > 0) {
         context.fillStyle = this.look.water;
         context.fill('evenodd');
       }
-      if (i < tile.water.length) next = i;
+      if (i < count) next = i;
     } else if (pass.kind === 'waterways') {
       context.lineCap = 'round';
       context.lineJoin = 'round';
       context.strokeStyle = this.look.water;
       let i = from;
-      for (; i < tile.waterways.length && (i === from || spent < budget); i++) {
-        const { line, width } = tile.waterways[i] as (typeof tile.waterways)[number];
+      const ways = tile.waterways;
+      const count = lineCount(ways);
+      for (; i < count && (i === from || spent < budget); i++) {
+        const width = tile.waterwayWidths[i] as number;
         // As wide as it is, to 6 px; a stream thinner than a pixel at this zoom leaves no mark.
         const px = width * k;
-        if (px < 1 || !inView(boundsOf(line), place)) continue;
+        if (px < 1 || !inView(ways, i, place)) continue;
         context.lineWidth = Math.min(px, 6 * this.unit);
         context.beginPath();
-        tracePath(context, line, place);
+        tracePath(context, ways, i, place);
         context.stroke();
-        spent += line.length;
+        spent += pointCount(ways, i);
       }
-      if (i < tile.waterways.length) next = i;
+      if (i < count) next = i;
     } else if (
       Math.max(this.mapWidth, this.height) / base.scale <=
       (KIND_SPAN[pass.road] ?? Number.POSITIVE_INFINITY)
     ) {
-      const lines = tile.roads[pass.road] ?? [];
+      const lines = tile.roads[pass.road];
+      const count = lines === undefined ? 0 : lineCount(lines);
       const width = (STYLE.widths[pass.road] ?? 2) * this.unit;
       context.lineCap = 'round';
       context.lineJoin = 'round';
@@ -853,14 +1017,13 @@ class MovingMapScreen implements EarthMovingMapView {
       context.lineWidth = pass.casing ? width + 2.5 * this.unit : width;
       context.beginPath();
       let i = from;
-      for (; i < lines.length && (i === from || spent < budget); i++) {
-        const line = lines[i] as TerrainSemanticLine;
-        if (!inView(boundsOf(line), place)) continue;
-        tracePath(context, line, place);
-        spent += line.length;
+      for (; lines !== undefined && i < count && (i === from || spent < budget); i++) {
+        if (!inView(lines, i, place)) continue;
+        tracePath(context, lines, i, place);
+        spent += pointCount(lines, i);
       }
       if (spent > 0) context.stroke();
-      if (i < lines.length) next = i;
+      if (i < count) next = i;
     }
     context.restore();
     return next === undefined ? { spent } : { next, spent };
@@ -892,6 +1055,9 @@ class MovingMapScreen implements EarthMovingMapView {
       context.drawImage(base.canvas, base.x - meters / 2, base.z - meters / 2, meters, meters);
       context.restore();
     }
+    // The way to a destination, under the chevron.
+    const target = this.source.destination(pose.x, pose.z);
+    if (target !== undefined) this.drawWay(context, pose, target);
     // Over the ground: the way it moves and how fast (a boat can slide off its heading).
     const [east, south] = pose.ground ?? [
       Math.sin(pose.yaw) * pose.speed,
@@ -987,9 +1153,138 @@ class MovingMapScreen implements EarthMovingMapView {
       context.textBaseline = 'middle';
       context.fillText(text, mapWidth / 2, top + panelHeight / 2 + font * 0.04);
     }
+    if (target !== undefined) this.drawTarget(context, pose, target);
     // The bearing of the course, degrees clockwise from north (world -Z).
     if (chart)
       this.drawSpeed(context, overGround, (((Math.PI - course) * 180) / Math.PI + 360) % 360);
+  }
+
+  /**
+   * The way to `target`, over the map: a line from the vehicle straight to it, then its waypoint
+   * mark where it lies on the map, else an arrowhead where the line leaves the map.
+   */
+  private drawWay(context: Canvas2D, pose: EarthMovingMapPose, target: MapTarget): void {
+    const { unit, mapWidth, height, look } = this;
+    const carX = mapWidth * CAR_AT[0];
+    const carY = height * CAR_AT[1];
+    // Placed as the base is: turned by yaw - π about the car, and scaled (see `compose`).
+    const turn = pose.yaw - Math.PI;
+    const cos = Math.cos(turn);
+    const sin = Math.sin(turn);
+    const dx = (target.x - pose.x) * this.scale;
+    const dz = (target.z - pose.z) * this.scale;
+    const sx = dx * cos - dz * sin;
+    const sy = dx * sin + dz * cos;
+    const length = Math.hypot(sx, sy);
+    if (!Number.isFinite(length)) return;
+    const ux = length > 0 ? sx / length : 0;
+    const uy = length > 0 ? sy / length : -1;
+    const markX = carX + sx;
+    const markY = carY + sy;
+    const onMap = markX >= 0 && markX <= mapWidth && markY >= 0 && markY <= height;
+    // Beyond the map the line ends a little in from its edge, at the arrowhead.
+    const reach = onMap
+      ? length
+      : edgeDistance(carX, carY, ux, uy, ARROW_INSET * unit, mapWidth, height);
+    const endX = carX + ux * reach;
+    const endY = carY + uy * reach;
+    context.save();
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.beginPath();
+    context.rect(0, 0, mapWidth, height);
+    context.clip();
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    if (reach >= 1) {
+      const width = ROUTE_WIDTH * unit;
+      for (const casing of [true, false]) {
+        context.beginPath();
+        context.moveTo(carX, carY);
+        context.lineTo(endX, endY);
+        context.lineWidth = casing ? width + 2.5 * unit : width;
+        context.strokeStyle = casing ? look.routeEdge : look.route;
+        context.stroke();
+      }
+    }
+    context.beginPath();
+    if (onMap) {
+      // A waypoint: a disc of the route's colour, edged light, with a light middle.
+      context.arc(endX, endY, 7 * unit, 0, Math.PI * 2);
+    } else {
+      // An arrowhead pointing on along the line.
+      const a = 8 * unit;
+      const nx = -uy;
+      const ny = ux;
+      context.moveTo(endX + ux * a, endY + uy * a);
+      context.lineTo(endX - ux * a * 0.6 + nx * a * 0.8, endY - uy * a * 0.6 + ny * a * 0.8);
+      context.lineTo(endX - ux * a * 0.6 - nx * a * 0.8, endY - uy * a * 0.6 - ny * a * 0.8);
+      context.closePath();
+    }
+    context.fillStyle = look.route;
+    context.fill();
+    context.lineWidth = 2 * unit;
+    context.strokeStyle = look.carEdge;
+    context.stroke();
+    if (onMap) {
+      context.beginPath();
+      context.arc(endX, endY, 2.6 * unit, 0, Math.PI * 2);
+      context.fillStyle = look.carEdge;
+      context.fill();
+    }
+    context.restore();
+  }
+
+  /**
+   * The destination in the top left corner, level with the north arrow: a dot of the route's
+   * colour, its name where there is room, its distance, and in the air and at sea its bearing
+   * (degrees clockwise from north, the way the line runs).
+   */
+  private drawTarget(context: Canvas2D, pose: EarthMovingMapPose, target: MapTarget): void {
+    const { unit, mapWidth, look, options } = this;
+    const zoom = options.zoom ?? 'road';
+    let reading = formatDistance(
+      target.meters,
+      options.distanceUnit ?? (zoom === 'road' ? 'km' : 'nm'),
+    );
+    if (zoom !== 'road') {
+      const bearing = (Math.atan2(target.x - pose.x, pose.z - target.z) * 180) / Math.PI;
+      reading += ` ${String(Math.round((bearing + 360) % 360) % 360).padStart(3, '0')}°`;
+    }
+    const font = Math.round(16 * unit);
+    const pad = 9 * unit;
+    const dot = 4.5 * unit;
+    const gap = 7 * unit;
+    const left = 8 * unit;
+    // The north arrow takes the top right corner: 15 units round, 8 in, and a gap.
+    const room = mapWidth - left - 46 * unit - 2 * pad - 2 * dot - gap;
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.font = `700 ${font}px ${FONT}`;
+    const readingWidth = context.measureText(reading).width;
+    context.font = `500 ${font}px ${FONT}`;
+    const nameRoom = room - readingWidth - gap;
+    const name =
+      target.label !== '' && nameRoom >= 3 * font ? fitText(context, target.label, nameRoom) : '';
+    const nameWidth = name === '' ? 0 : context.measureText(name).width + gap;
+    const panelWidth = 2 * pad + 2 * dot + gap + nameWidth + readingWidth;
+    const panelHeight = font * 1.6;
+    const middle = 23 * unit;
+    context.fillStyle = look.panel;
+    roundRect(context, left, middle - panelHeight / 2, panelWidth, panelHeight, panelHeight / 2);
+    context.fill();
+    context.beginPath();
+    context.arc(left + pad + dot, middle, dot, 0, Math.PI * 2);
+    context.fillStyle = look.route;
+    context.fill();
+    context.textAlign = 'left';
+    context.textBaseline = 'middle';
+    context.fillStyle = look.label;
+    let x = left + pad + 2 * dot + gap;
+    if (name !== '') {
+      context.fillText(name, x, middle + font * 0.04);
+      x += nameWidth;
+    }
+    context.font = `700 ${font}px ${FONT}`;
+    context.fillText(reading, x, middle + font * 0.04);
   }
 
   /**
@@ -1064,26 +1359,78 @@ interface Place {
   v1: number;
 }
 
-function inView(box: readonly [number, number, number, number], place: Place): boolean {
-  return box[2] >= place.u0 && box[3] >= place.v0 && box[0] <= place.u1 && box[1] <= place.v1;
+/** Whether line `l`'s bounds reach the base. */
+function inView(lines: PackedLines, l: number, place: Place): boolean {
+  const box = lines.bounds;
+  return (
+    (box[l * 4 + 2] as number) >= place.u0 &&
+    (box[l * 4 + 3] as number) >= place.v0 &&
+    (box[l * 4] as number) <= place.u1 &&
+    (box[l * 4 + 1] as number) <= place.v1
+  );
 }
 
-/** Add `line` (tile units) to the context's path in base pixels. */
+/** Add line `l` (tile units) to the context's path in base pixels. */
 function tracePath(
   context: Canvas2D,
-  line: TerrainSemanticLine,
+  lines: PackedLines,
+  l: number,
   place: Place,
   close = false,
 ): void {
   const { s, ax, az } = place;
-  const first = line[0];
-  if (first === undefined) return;
-  context.moveTo(ax + s * first[0], az + s * first[1]);
-  for (let i = 1; i < line.length; i++) {
-    const point = line[i] as [number, number];
-    context.lineTo(ax + s * point[0], az + s * point[1]);
-  }
+  const first = lines.starts[l] as number;
+  const end = lines.starts[l + 1] as number;
+  if (end <= first) return;
+  const points = lines.points;
+  context.moveTo(
+    ax + s * (points[first * 2] as number),
+    az + s * (points[first * 2 + 1] as number),
+  );
+  for (let i = first + 1; i < end; i++)
+    context.lineTo(ax + s * (points[i * 2] as number), az + s * (points[i * 2 + 1] as number));
   if (close) context.closePath();
+}
+
+/**
+ * How far a ray from (x, y), inside the rectangle, runs along the unit direction (ux, uy) before
+ * it comes within `inset` of the edge of a `width` × `height` rectangle at the origin.
+ */
+function edgeDistance(
+  x: number,
+  y: number,
+  ux: number,
+  uy: number,
+  inset: number,
+  width: number,
+  height: number,
+): number {
+  let reach = Infinity;
+  if (ux > 0) reach = Math.min(reach, (width - inset - x) / ux);
+  else if (ux < 0) reach = Math.min(reach, (inset - x) / ux);
+  if (uy > 0) reach = Math.min(reach, (height - inset - y) / uy);
+  else if (uy < 0) reach = Math.min(reach, (inset - y) / uy);
+  return Number.isFinite(reach) ? Math.max(0, reach) : 0;
+}
+
+/**
+ * A destination's distance as a screen reads it: nautical miles to a tenth below ten; statute
+ * miles likewise, in feet (to 50) under a tenth of a mile; kilometres likewise, in meters (to 10)
+ * under one.
+ */
+function formatDistance(meters: number, unit: EarthMapDistanceUnit): string {
+  if (unit === 'nm') {
+    const nm = meters / METERS_PER_NM;
+    return nm < 9.95 ? `${nm.toFixed(1)} NM` : `${Math.round(nm)} NM`;
+  }
+  if (unit === 'mi') {
+    const miles = meters / METERS_PER_MILE;
+    if (miles < 0.1) return `${Math.round((meters * FEET_PER_METER) / 50) * 50} ft`;
+    return miles < 9.95 ? `${miles.toFixed(1)} mi` : `${Math.round(miles)} mi`;
+  }
+  if (meters < 995) return `${Math.round(meters / 10) * 10} m`;
+  const km = meters / 1000;
+  return km < 9.95 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`;
 }
 
 /** `text`, cut short with an ellipsis to fit `width` pixels in the context's font. */

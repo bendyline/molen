@@ -22,10 +22,11 @@ export async function generateCityBridge(bundleUrl, geometry) {
   const cell = encodeSourceGeohash(...anchor);
   const prefix = `content/worldgen/source/places/${cell.slice(0, 2)}/${cell}/${id}`;
   const check = process.argv.includes('--check');
+  const surfaces = geometry.surfaces ?? bridgeSurfaces;
   const levels = [geometry.buildSkyline, geometry.buildDistrict, geometry.buildMaster].map(
     (build, i) => {
       const builder = new MeshBufferBuilder();
-      const authoring = createArchitecturalSurfaceAuthoring(bridgeSurfaces);
+      const authoring = createArchitecturalSurfaceAuthoring(surfaces);
       build(authoring.wrap(builder));
       const mesh = builder.finalize();
       validateAuthoredMesh(mesh, `${id}/${i}`);
@@ -39,6 +40,10 @@ export async function generateCityBridge(bundleUrl, geometry) {
   const { mesh, materials } = levels[2];
   const bytes = Buffer.from(encodeGlb(mesh, materials, title));
   const sha256 = hashBytes(bytes);
+  const nativeReview =
+    plan.nativeReview && (await readOptionalJson(resolve(folder, 'native-placement-review.json')));
+  const reviewed =
+    nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sha256;
   const min = [Infinity, Infinity, Infinity];
   const max = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < mesh.positions.length; i++) {
@@ -73,12 +78,13 @@ export async function generateCityBridge(bundleUrl, geometry) {
     sourceFacts: plan.facts,
     referencePages: references.references.map(({ url }) => url),
     materialMethod:
+      plan.materialMethod ??
       'Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.',
     sharedSurfaces: materials.flatMap((material) =>
       material.sharedSurface ? [material.sharedSurface] : [],
     ),
     geographicProposal: {
-      status: 'draft',
+      status: reviewed ? 'preview' : 'draft',
       anchor,
       heading,
       elevationMeters: elevation,
@@ -86,7 +92,7 @@ export async function generateCityBridge(bundleUrl, geometry) {
       note: plan.note,
     },
     fidelityTarget: 'medium-fi',
-    fidelityStatus: 'pending',
+    fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
     limitations: plan.limits,
     qaCameras: cameras,
     runtimeLodOverlay: {
@@ -97,7 +103,7 @@ export async function generateCityBridge(bundleUrl, geometry) {
       authoredLevels: {
         district: {
           export: 'buildDistrict',
-          surfaces: bridgeSurfaces,
+          surfaces,
           errorMeters: plan.districtErrorMeters,
         },
       },
@@ -166,6 +172,7 @@ export async function generateCityBridge(bundleUrl, geometry) {
       generators: [
         { id: 'bundle', path: 'models/generate.mjs' },
         { id: 'geometry', path: 'models/bridge.mjs' },
+        ...(plan.sourceGenerators ?? []),
       ],
       scripts: [],
       textures: [],
@@ -175,6 +182,7 @@ export async function generateCityBridge(bundleUrl, geometry) {
           'README.md',
           'map-frame.json',
           'reference-rights/sources.json',
+          ...(nativeReview ? ['native-placement-review.json'] : []),
           ...(existing?.files.documents ?? []),
         ]),
       ],

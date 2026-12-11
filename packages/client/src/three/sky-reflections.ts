@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { ReflectionProbeDriver } from './reflection-probe';
 
 type RGB = readonly [number, number, number];
 
@@ -108,6 +109,35 @@ export function sampleSkyReflection(
   return out.setRGB(channel(0), channel(1), channel(2));
 }
 
+/** A radiance's step in the key: 1/128 as before, and below 1/64 a sixteenth of an octave. */
+function radianceStep(v: number): string {
+  if (v >= 1 / 64) return String(Math.round(v * 128));
+  return v > 0 ? `~${Math.round(Math.log2(v) * 16)}` : '0';
+}
+
+/**
+ * What the map is rebuilt for. Night radiance is far below 1/128, where a linear step would
+ * leave a whole night in one key and a change of night light unseen, so dark values step by
+ * octaves. The sun's direction matters only through its glow and the twilight band; without
+ * either it is left out, so the sun's travel under the horizon rebuilds nothing.
+ */
+export function skyReflectionKey(state: SkyReflectionState): string {
+  const radiance = [
+    ...state.zenith,
+    ...state.horizon,
+    ...state.ground,
+    ...state.twilight,
+    ...state.sunColor,
+  ].map(radianceStep);
+  const shape = [
+    state.twilightStrength,
+    ...(state.sunGlow > 0 || state.twilightStrength > 0 ? state.sunDirection : []),
+    state.sunGlow,
+    state.clouds,
+  ].map((v) => Math.round(v * 128));
+  return `${radiance.join(',')}|${shape.join(',')}`;
+}
+
 /**
  * One small half-float panorama and filtered target per viewer; no model-specific textures or
  * network fetches. Quantization suppresses imperceptible ephemeris changes and camera motion
@@ -159,19 +189,7 @@ export class SkyReflections {
   update(state: SkyReflectionState): boolean {
     if (this.disposed) return false;
     if (this.scene.environment !== null && this.scene.environment !== this.result) return false;
-    const key = [
-      ...state.zenith,
-      ...state.horizon,
-      ...state.ground,
-      ...state.twilight,
-      state.twilightStrength,
-      ...state.sunDirection,
-      ...state.sunColor,
-      state.sunGlow,
-      state.clouds,
-    ]
-      .map((v) => Math.round(v * 128))
-      .join(',');
+    const key = skyReflectionKey(state);
     if (key === this.key) {
       if (this.result) this.scene.environment = this.result;
       return false;
@@ -215,6 +233,35 @@ export function createWebGlSkyReflectionFilter(renderer: THREE.WebGLRenderer): S
     update(texture) {
       generator ??= new THREE.PMREMGenerator(renderer);
       target = generator.fromEquirectangular(texture, target);
+      return target.texture;
+    },
+    dispose() {
+      target?.dispose();
+      generator?.dispose();
+      target = undefined;
+      generator = undefined;
+    },
+  };
+}
+
+/** The reflection probe's half on WebGL: a half-float cube and its own PMREM filter. */
+export function createWebGlReflectionProbeDriver(
+  renderer: THREE.WebGLRenderer,
+): ReflectionProbeDriver {
+  let generator: THREE.PMREMGenerator | undefined;
+  let target: THREE.WebGLRenderTarget | undefined;
+  return {
+    cubeTarget(size) {
+      return new THREE.WebGLCubeRenderTarget(size, {
+        type: THREE.HalfFloatType,
+        generateMipmaps: false,
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+      });
+    },
+    filter(cube) {
+      generator ??= new THREE.PMREMGenerator(renderer);
+      target = generator.fromCubemap(cube as THREE.CubeTexture, target);
       return target.texture;
     },
     dispose() {

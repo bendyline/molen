@@ -12,6 +12,11 @@ vi.mock('three', async (importOriginal) => ({
   ...(await importOriginal<typeof import('three')>()),
   WebGLRenderer: constructors.webgl,
 }));
+// The real one wraps the renderer's methods, which these tests replace with spies.
+vi.mock('../src/three/renderer-listeners', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/three/renderer-listeners')>()),
+  installRendererListenerRelease: () => {},
+}));
 
 /** Listeners are kept per type, like a real Worker: the client subscribes `message` for state and
  *  `error`/`messageerror` so a crashed worker is not invisible. */

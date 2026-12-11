@@ -7,6 +7,7 @@ import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { boxTruckModel } from './box-truck-geometry.mjs';
 import { fleetModel } from './fleet-geometry.mjs';
+import { locatePlateMounts } from './plate-mounts.mjs';
 import { roadVehicleModel } from './road-vehicle-geometry.mjs';
 import { recreationalVehicleModel } from './rv-geometry.mjs';
 import { completeVehicleCollisionParts } from './vehicle-collision-parts.mjs';
@@ -91,6 +92,18 @@ for (const category of ['vehicles', 'cycles', 'watercraft']) {
         components.vehicle.visual.animation = node.userData.molenAnimation;
       });
     if (components.vehicle) completeVehicleCollisionParts(model, components.vehicle);
+    // Plate holders the builder recorded (plate-mounts.mjs), located in the finished model; the
+    // record itself stays out of the exported file.
+    const plates = model.userData.molenPlates;
+    delete model.userData.molenPlates;
+    if (components.vehicle) {
+      const movable = new Set(
+        (components.vehicle.visual.animation?.bindings ?? []).map((binding) => binding.node),
+      );
+      if (plates?.length)
+        components.vehicle.visual.plates = locatePlateMounts(model, plates, movable);
+      else delete components.vehicle.visual.plates;
+    }
     const bytes = Buffer.from(
       await new GLTFExporter().parseAsync(model, { binary: true, onlyVisible: false }),
     );

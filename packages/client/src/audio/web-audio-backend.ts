@@ -43,11 +43,21 @@ interface Voice {
   toneHz?: number;
   airHz?: number;
   tone?: { pulse: GainNode; oscillator: OscillatorNode; depth: GainNode };
+  /** The panner's latest world position, to place it again when the origin moves. */
+  position?: AudioVec3;
 }
 
 /** Buses that never reverberate or pass through the listener's enclosure. */
 const DRY_BUSES = new Set(['music', 'ui']);
 const OPEN_HZ = 20000;
+/**
+ * Web Audio keeps positions as 32-bit floats. At world coordinates in the millions (Web Mercator
+ * metres) those hold only every half or whole metre, and a source a metre from the ears (an
+ * engine heard from its own cockpit) leapt from ear to ear as it and the listener rounded apart.
+ * Positions go to Web Audio relative to an origin near the listener, moved when the listener
+ * strays farther than this.
+ */
+const REBASE_M = 1000;
 
 /** A deterministic, generated impulse response: no recording, so nothing to license. */
 function impulse(ctx: BaseAudioContext, preset: AudioReverb): AudioBuffer {
@@ -113,6 +123,8 @@ export class WebAudioBackend implements AudioBackend {
   private readonly maxDecodedBytes: number;
   private decodedBytes = 0;
   private readonly voices = new Map<string, Voice>();
+  /** World position Web Audio's coordinates are measured from (see `REBASE_M`). */
+  private origin: AudioVec3 | undefined;
   private decoded = 0;
   private pending = 0;
   private hostSuspended = false;
@@ -355,15 +367,16 @@ export class WebAudioBackend implements AudioBackend {
     let panner: PannerNode | undefined;
     if (cmd.spatial) {
       const s = cmd.spatial;
+      const [x, y, z] = this.local(s.position);
       panner = new PannerNode(ctx, {
         panningModel: 'equalpower',
         distanceModel: s.model,
         refDistance: s.refDistance,
         maxDistance: s.maxDistance,
         rolloffFactor: s.rolloff,
-        positionX: s.position[0],
-        positionY: s.position[1],
-        positionZ: s.position[2],
+        positionX: x,
+        positionY: y,
+        positionZ: z,
       });
       gain.connect(panner);
       panner.connect(cmd.outside ? this.outsideBus(cmd.bus) : this.bus(cmd.bus));
@@ -379,6 +392,7 @@ export class WebAudioBackend implements AudioBackend {
       requestedAt: ctx.currentTime,
       targetGain: cmd.gain,
       pitch: cmd.pitch,
+      ...(cmd.spatial ? { position: cmd.spatial.position } : {}),
     };
     this.voices.set(cmd.voice, voice);
     if (cmd.tone) this.setTone(voice, cmd.tone, 0.01);
@@ -428,7 +442,8 @@ export class WebAudioBackend implements AudioBackend {
       v.src?.playbackRate.setTargetAtTime(cmd.pitch, now, tau);
     }
     if (cmd.position && v.panner) {
-      const [x, y, z] = cmd.position;
+      v.position = cmd.position;
+      const [x, y, z] = this.local(cmd.position);
       v.panner.positionX.setTargetAtTime(x, now, 0.02);
       v.panner.positionY.setTargetAtTime(y, now, 0.02);
       v.panner.positionZ.setTargetAtTime(z, now, 0.02);
@@ -534,7 +549,45 @@ export class WebAudioBackend implements AudioBackend {
     this.trimBuffers();
   }
 
-  private setListener(p: AudioVec3, f: AudioVec3, u: AudioVec3): void {
+  /** A world position as Web Audio sees it: from the origin, small enough for 32-bit floats. */
+  private local(p: AudioVec3): AudioVec3 {
+    this.origin ??= [p[0], p[1], p[2]];
+    const o = this.origin;
+    return [p[0] - o[0], p[1] - o[1], p[2] - o[2]];
+  }
+
+  /**
+   * Measure from the listener's position from now on. The listener and every panner jump at the
+   * same instant, so what is heard does not change.
+   */
+  private rebase(p: AudioVec3): void {
+    this.origin = [p[0], p[1], p[2]];
+    const now = this.context.currentTime;
+    const place = (param: AudioParam, value: number): void => {
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(value, now);
+    };
+    const l = this.context.listener;
+    if (l.positionX) {
+      place(l.positionX, 0);
+      place(l.positionY, 0);
+      place(l.positionZ, 0);
+    }
+    // Voices fading out are still heard, so they move too.
+    for (const v of this.voices.values()) {
+      if (!v.panner || !v.position) continue;
+      const [x, y, z] = this.local(v.position);
+      place(v.panner.positionX, x);
+      place(v.panner.positionY, y);
+      place(v.panner.positionZ, z);
+    }
+  }
+
+  private setListener(world: AudioVec3, f: AudioVec3, u: AudioVec3): void {
+    const o = this.origin;
+    if (!o || Math.hypot(world[0] - o[0], world[1] - o[1], world[2] - o[2]) > REBASE_M)
+      this.rebase(world);
+    const p = this.local(world);
     const l = this.context.listener;
     const now = this.context.currentTime;
     if (l.positionX) {

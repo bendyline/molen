@@ -17,6 +17,7 @@ import { MeshBufferBuilder } from './mesh-buffers';
 import { modelBox } from './model-primitives';
 import { parseColor } from './schema-common';
 import { hashString, unit01 } from './seed';
+import { buildStoopRamp } from './stoops';
 import type { Vec2, Vec3 } from './types';
 import { buildWalls } from './walls';
 
@@ -103,7 +104,9 @@ export function* generateInteriorGeometrySteps(
       site.openings,
       true,
     );
-  if (site.access.length === 4)
+  // A walker climbs a stoop on a smooth slope over its steps, as up an interior stair.
+  if (site.stoop) buildStoopRamp(site.stoop, collision);
+  else if (site.access.length === 4)
     structure.addQuad(
       'wall',
       'palette:#ffffff',

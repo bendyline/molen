@@ -265,6 +265,9 @@ export function createNavigationControls(
       [A.jump, pilot || profile.value === 'drive' ? 'Brake' : 'Jump'],
       [A.interact, 'Enter / exit vehicle'],
       [A.view, 'Change view'],
+      ...(pilot || profile.value === 'walk'
+        ? ([[A.autopilot, 'Autopilot']] as Array<[string, string]>)
+        : []),
       ...(pilot
         ? ([
             [A.throttleUp, 'Increase throttle'],

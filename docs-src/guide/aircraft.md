@@ -45,6 +45,7 @@ streaming and floating-origin changes. Reloading starts a fresh session.
 | J | Cycle powered-lift lever: forward, 22.5°, 45°, 67.5°, vertical; Osprey/Harrier only |
 | M | Assisted or direct controls. Helicopter: a cyclic that levels itself and feet that hold the heading, or the swashplate and tail rotor themselves. Airplane: the assist that holds the flight path, or the stick and pedals straight on the elevator, ailerons and rudder (not on fly-by-wire types) |
 | V | Cockpit, chase and flyby in turn (the Earth view's `flyby: false` keeps cockpit / chase; World Explorer's F5 toggles flyby directly) |
+| X | Earth view, in an airplane in the air: hand the stick and rudder to the [autopilot](autopilot.md), which holds the heading and the height above the ground; again, or a push on the stick, takes them back |
 | Mouse | Look around the cockpit |
 | Backspace | Recover at the airfield after an impact |
 
@@ -340,7 +341,17 @@ pulls less in the climb than in cruise and gives a finite thrust at rest (withou
 thrust is `propellerEfficiency × power / speed`). `lowSpeedThrust` adds what real blades lose
 when slow, most of all a fixed-pitch propeller, which also holds the engine below its rated
 speed; `windmillDrag` makes an idling propeller a brake, which is why a power-off glide is
-steeper than the airframe alone would manage. An unsupercharged piston engine loses power a
+steeper than the airframe alone would manage. Slow, the blades stand on their fine-pitch stop
+and that drag grows with dynamic pressure. A governed (constant-speed) propeller then reaches
+the speed its lever selects, and the governor coarsens the blades to hold it: the air can put
+in only the power it takes to turn the idling engine (`windmillPower`), so above that speed
+the drag is that power over the airspeed and falls as the airplane goes faster. A Mustang
+with its throttle closed and its gear down loses about 4 mph a second at 250 mph, and comes
+down at some 2,500 ft/min on a power-off approach with full flap. Pull the propeller lever
+back and the blades go coarse: `propellerControl.coarseWindmill` is the share of the drag
+left, which is how a pilot stretches a glide with a dead engine (the Mustang's handbook glide
+of 15 to 1 is flown that way). `propellerWindmillDrag` returns the drag for a host's own
+figures. An unsupercharged piston engine loses power a
 little faster than the air thins (`densityExponent` 1.17), and only gives its best with the
 mixture leaned as the airplane climbs: left full rich, it loses more than a quarter of its
 power by 18,000 ft. `'jet'` uses `dryThrust` in newtons and a density lapse. A turbofan with a
@@ -729,7 +740,10 @@ of mass by where they act, and what the gear does follows from that:
   as keeps the tail down, so it takes longer to stop.
 - **Touchdown.** A firm arrival strokes the struts: the airframe sinks on them and a main wheel
   carries three or four times its standing load for a moment. `gear.damping` sets how much
-  comes back. `airplane.tailwheel: true` puts the main wheels ahead of the center of mass, so
+  comes back. An airplane's struts are oleos, which open against three times the damping they
+  close against once they open faster than about 0.3 m/s: what a firm touchdown, or a step met
+  while taxiing, stores in a strut settles the airframe back onto it instead of throwing it into
+  the air. `airplane.tailwheel: true` puts the main wheels ahead of the center of mass, so
   touching down on them with the tail up pitches the nose up, into more lift and back into the
   air, where a nosewheel airplane pitches down onto its nose gear and stays. The Mustang,
   Beaver, Porter, Beech 18 and DC-3 are taildraggers. Landed banked, an airplane comes level
@@ -761,11 +775,16 @@ and `grip` override them. No shipped type authors its own yet, so a Mustang stan
 narrower track than the real one and an airliner on a wider one. `aircraftState.wheels` reports each wheel's spin,
 the load on it and its strut's `travel`: how far the ground holds the strut closed from where
 it rests, in meters. Standing, that is zero. In flight every leg hangs at its full reach (the
-spring's static deflection: 13 cm at 1.4 Hz), a touchdown closes the legs to their stops
-(`gear.travel`, 0.6 of the reach unless authored), braking closes the nose leg and opens the
-mains, and the nose leg runs out to its reach as the airplane rotates. `aircraftGearLayout(spec)`
-from `@bendyline/molen-schema` gives where each leg stands and its reach and travel, resolved
-from the `gear` block and the class rules above.
+spring's static deflection: 13 cm at 1.4 Hz), a firm touchdown closes the legs most of the way
+to their stops, braking closes the nose leg and opens the mains, and the nose leg runs out to
+its reach as the airplane rotates. Unless authored, `gear.travel` is 0.6 of the reach plus a
+quarter of the main wheel's radius, the give of the tire: 13 cm for a Cessna, 21 for an A320. So
+weight tells. Every airplane's struts bounce at the same frequency, so without the tires' give a
+step is the same blow per kilogram to any of them: met at 10 kt, a 25 cm step loaded a leg of a
+Cessna or an airliner alike to about nine times its standing load. With it an airliner's leg
+takes four or five times, a Cessna's nearly eight. `aircraftGearLayout(spec)` from
+`@bendyline/molen-schema` gives where each leg stands, its reach and travel and the wheel radius,
+resolved from the `gear` block and the class rules above.
 
 The aircraft visual draws that travel. `createAircraftVisual` looks in the model for its gear
 legs (the outermost nodes named as gear or wheels whose geometry stands on the ground the
@@ -922,6 +941,8 @@ viewer in a P-51D already airborne over the current view, and `{ aircraft:
 'molen.entities.aircraft.oh6' }` picks the helicopter. `view.vehicleStatus()` reports airspeed,
 altitude, vertical speed, attitude, power and engine/gear/flap state for a HUD, and
 `view.recover()` restarts the flight above an impact. See [Earth view](earth-view.md#modes).
+`view.setAutopilot(true)` has an airplane hold its heading and its height above the ground; see
+[Autopilot](autopilot.md).
 Hosts composing their own view use `EarthAircraft` from `@bendyline/molen-earth/client`: it
 spawns any aircraft type into the vehicles' ECS world, on the ground or with
 `airborne: { speed, power }`, boards and releases the pilot, applies `EarthPilotControls` and
@@ -974,8 +995,11 @@ pilot. `view.vehicleStatus().lights` reports each group on or off.
 The shipped types' lamps live in content/entities/lights/aircraft-lights.json, placed from each
 model by `packages/entities/scripts/update-aircraft-lights.mjs`: on the model's own lens parts
 where it has them, otherwise on its skin by family (transports, light aircraft, helicopters,
-fighters, heritage types), with a few types checked by hand. `generate-models.mjs` merges them
-into the catalog; no model or source bundle changes.
+fighters, heritage types). Most types' landing, taxi, turnoff and logo lights are checked by hand
+against where the real aircraft carries them (a wing root, a gear leg or door, the cowling, a gear
+fairing, under the nose), each set by a ray onto the model's own surface there; a lamp on the
+undercarriage is lit only with the gear down. `generate-models.mjs` merges them into the catalog;
+no model or source bundle changes.
 
 ## Engine sound
 

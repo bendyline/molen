@@ -1,0 +1,440 @@
+{
+  "id": "yazd_jameh_mosque",
+  "planId": "yazd_jameh_mosque",
+  "title": "Jameh Mosque of Yazd",
+  "assetId": "molen.worldgen.structure.yazd_jameh_mosque",
+  "category": "religious",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "wikidata": "Q1454816",
+  "mapFeatureId": "relation/5705856",
+  "referenceCoordinate": {
+    "longitude": 54.36852005,
+    "latitude": 31.901486849999998
+  },
+  "visualBrief": "The connected exterior of Yazd’s Jameh Mosque, including its eastern twin-minaret entrance, deep vaulted portal, pale brick courtyard arcades, southwest dome and attached low prayer-hall roofs. The mapped courtyard stays open and neighboring structures remain independent.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/tj/tjw/yazd_jameh_mosque/models/mosque.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1544/",
+    "https://www.openstreetmap.org/relation/5705856",
+    "https://www.archnet.org/sites/1691",
+    "https://commons.wikimedia.org/wiki/File:Jameh_Mosque_-_Yazd,_Iran.jpg",
+    "https://commons.wikimedia.org/wiki/File:General_view_of_the_main_portal,_dome,_iwan,_minarets,_and_buttress.jpg",
+    "https://commons.wikimedia.org/wiki/File:Looking_from_the_rooftop_of_the_mosque_to_the_courtyard.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jameh_Mosque_Of_Yazd.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jameh_Mosque_of_Yazd,_March_2017.jpg"
+  ],
+  "geographicProposal": {
+    "id": "yazd-jameh-mosque",
+    "title": "Jameh Mosque of Yazd",
+    "asset": "molen.worldgen.structure.yazd_jameh_mosque",
+    "anchor": [
+      54.36852005,
+      31.901486849999998
+    ],
+    "heading": -0.6792302639239189,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 1214.9045653869978,
+    "bounds": [
+      54.3679,
+      31.90088,
+      54.36916,
+      31.90198
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1454816",
+      "names": [
+        "Jameh Mosque",
+        "مسجد جامع یزد"
+      ],
+      "maxDistance": 100
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -43.07404507826874,
+          -25.134772177884756
+        ],
+        [
+          -42.10845617488134,
+          16.364051126734562
+        ],
+        [
+          -40.14247241651342,
+          16.422087998533193
+        ],
+        [
+          -23.945657566413445,
+          16.865439211539268
+        ],
+        [
+          -24.351052633810568,
+          57.553812452103955
+        ],
+        [
+          28.52173004917001,
+          58.23037473544532
+        ],
+        [
+          27.874642709284988,
+          21.940115673933274
+        ],
+        [
+          27.70523141549755,
+          13.907408168968502
+        ],
+        [
+          27.494652061925866,
+          3.1609230585280876
+        ],
+        [
+          58.64747873169126,
+          3.804600436133903
+        ],
+        [
+          57.923066465689246,
+          -0.718232443664963
+        ],
+        [
+          51.540356246971484,
+          -28.571951101113605
+        ],
+        [
+          21.48793293040346,
+          -30.004005034819276
+        ],
+        [
+          19.93098425553367,
+          -45.18614614338924
+        ],
+        [
+          1.1621095584569616,
+          -40.6913869327694
+        ],
+        [
+          -36.43702293562153,
+          -37.1034721396742
+        ],
+        [
+          -34.94697266309621,
+          -27.389941705884876
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Exact connected building relation5705856 from the current standard PMTiles archive. The mapped courtyard stays open; separate houses, shrines and roads remain stock."
+    },
+    "source": "https://www.openstreetmap.org/relation/5705856",
+    "note": "Native +X points southeast through the eastern entrance; +Z follows the mapped courtyard toward the southwest prayer hall. Stock Terrarium entrance datum; buried perimeter foundations, no site grading.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:7a0b95e33af589a51f4c2dadc5bbf043d4122cfab936388252c66a697459628f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.93
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "earth_rammed",
+        "roughness": 0.96
+      },
+      "tile": {
+        "slot": "trim",
+        "graph": "tile_mosaic",
+        "roughness": 0.47
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.87
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.64,
+        "metallic": 0.35
+      }
+    },
+    "errorMeters": 1,
+    "module": "content/worldgen/source/places/tj/tjw/yazd_jameh_mosque/models/mosque.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.47
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.45
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.47
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.93
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "earth_rammed",
+            "roughness": 0.96
+          },
+          "tile": {
+            "slot": "trim",
+            "graph": "tile_mosaic",
+            "roughness": 0.47
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.87
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.64,
+            "metallic": 0.35
+          }
+        },
+        "errorMeters": 0.04
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        4,
+        18,
+        7
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "eastern-portal-and-minarets",
+      "position": [
+        115,
+        34,
+        26
+      ],
+      "lookAt": [
+        22,
+        24,
+        14
+      ],
+      "fov": 44
+    },
+    {
+      "name": "southwest-dome-and-connected-roofs",
+      "position": [
+        95,
+        64,
+        110
+      ],
+      "lookAt": [
+        3,
+        15,
+        20
+      ],
+      "fov": 48
+    },
+    {
+      "name": "entrance-vault-and-ceramic-panels",
+      "position": [
+        63,
+        15,
+        16
+      ],
+      "lookAt": [
+        25,
+        15,
+        14.5
+      ],
+      "fov": 43
+    },
+    {
+      "name": "courtyard-arcades-and-main-iwan",
+      "position": [
+        5,
+        9,
+        -20
+      ],
+      "lookAt": [
+        0,
+        10,
+        32
+      ],
+      "fov": 48
+    },
+    {
+      "name": "northern-wings-and-roofscape",
+      "position": [
+        -100,
+        62,
+        -115
+      ],
+      "lookAt": [
+        0,
+        10,
+        6
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The 52 m minaret and approximately 26 m main dome provide published height controls; remaining exterior heights are proportioned from ordinary daylight photographs. No measured interior or survey-grade elevation is claimed.",
+    "The connected mapped mosque includes the eastern entrance, twin minarets, southwest dome, courtyard arcades and low attached wings. Separate surrounding houses and shrine domes are excluded. The current mapped courtyard measures about 21.4 by 53.6 m; published courtyard descriptions use different boundaries, so current map dimensions control placement.",
+    "Ceramic ornament uses original simplified geometry and the shared tile_mosaic graph. Pale cream, turquoise, blue and ochre relationships follow the daylight photographs. Calligraphic texts and individual mosaic motifs are not reproduced.",
+    "The entrance crown has a continuous faceted vault and a narrow central upper aperture. Its original muqarnas and small side niches are represented at medium-fi scale rather than as exact sculptural units. The main iwan stays recessed; detailed prayer-hall interiors are outside this exterior scope.",
+    "Roof vents, shallow vault crowns, parapets and hidden rear elevations are proportioned from ordinary roof and courtyard views. Unseen service openings, exact restoration changes and the qanat interior are not reconstructed.",
+    "Stock Terrarium varies by about 3.6 m across the footprint. The entrance datum and buried perimeter masonry are used without altering the surrounding ground or streets. A bounded native renderer replay checks contact and public path clearance; it does not establish surveyed floor elevations.",
+    "Only archive owner52776563839104 retires. The existing surrounding procedural buildings, roads and land remain unchanged. The plain review-ground color is an isolated fixture backdrop, not an installed Yazd terrain palette."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -43.07404327392578,
+      -4.199999809265137,
+      -45.1861457824707
+    ],
+    "max": [
+      58.656776428222656,
+      52,
+      58.23839569091797
+    ]
+  },
+  "size": [
+    101.73081970214844,
+    56.19999980926514,
+    103.42454147338867
+  ],
+  "mesh": {
+    "triangles": 18779,
+    "vertices": 37593,
+    "materials": 5,
+    "bytes": 1582060,
+    "sha256": "sha256:2ab6c41f441dbb224e2f01880fcd5da3917f1a6c6fa4d72823f90d4761f029e2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.earth_rammed",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

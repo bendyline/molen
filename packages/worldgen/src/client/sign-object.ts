@@ -1,9 +1,13 @@
 /** A batch's named signs (`SignMeshBuffers`) as one object: letters near, plates farther, then nothing. */
 import * as THREE from 'three';
 import type { SignMeshBuffers } from '../kernel/sign-mesh';
-import { paddedVec3Attribute } from './color-attribute';
 import { ScreenSpaceLod, type ScreenSpaceLodPolicy } from './screen-space-lod';
-import { SIGN_INK_ATTRIBUTE, SIGN_PLATE_ATTRIBUTE, signLettersMaterial } from './sign-material';
+import {
+  SIGN_INK_ATTRIBUTE,
+  SIGN_NORMAL_ATTRIBUTE,
+  SIGN_PLATE_ATTRIBUTE,
+  signLettersMaterial,
+} from './sign-material';
 
 /** Letters are drawn while a cap height spans this many pixels; plates while they span this many. */
 export const SIGN_LETTER_PIXELS = 3;
@@ -25,9 +29,12 @@ export function createSignMeshObject(
   name = 'worldgen:signs',
   options: { castShadow?: boolean } = {},
 ): THREE.Object3D {
+  // The normals' pad byte is the sign's seed: the same bytes, read again as a fourth component.
+  const normals = new THREE.InterleavedBuffer(signs.normals, 4);
   const attributes: Record<string, THREE.BufferAttribute | THREE.InterleavedBufferAttribute> = {
     position: new THREE.BufferAttribute(signs.positions, 3),
-    normal: paddedVec3Attribute(signs.normals),
+    normal: new THREE.InterleavedBufferAttribute(normals, 3, 0, true),
+    [SIGN_NORMAL_ATTRIBUTE]: new THREE.InterleavedBufferAttribute(normals, 4, 0, true),
     uv: new THREE.BufferAttribute(signs.uvs, 2),
     [SIGN_PLATE_ATTRIBUTE]: new THREE.InterleavedBufferAttribute(
       new THREE.InterleavedBuffer(signs.plate, 4),
@@ -85,10 +92,15 @@ export function createSignMeshObject(
   near.add(range(plates, signs.indices.length - plates, letters, 'letters'));
   near.updateMatrix();
   near.matrixAutoUpdate = false;
+  // Its lit signs as sources of light (`SignMeshBuffers.emitters`), in its parent's frame.
+  const lit = (object: THREE.Object3D): THREE.Object3D => {
+    if (signs.emitters !== undefined) object.userData.nightEmitters = signs.emitters;
+    return object;
+  };
   if (policy === undefined) {
     near.position.copy(center);
     near.updateMatrix();
-    return near;
+    return lit(near);
   }
   // Fixed pixel sizes rather than the policy's error budget: a sign is legible or it is not.
   const pixels: ScreenSpaceLodPolicy = {
@@ -108,5 +120,5 @@ export function createSignMeshObject(
   lod.addDetail(nothing, Math.max(lettered * 1.001, signs.plateHeight / SIGN_PLATE_PIXELS));
   lod.updateMatrix();
   lod.matrixAutoUpdate = false;
-  return lod;
+  return lit(lod);
 }

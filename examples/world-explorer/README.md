@@ -8,10 +8,11 @@ it, clone the engine repository and run `pnpm install && pnpm dev:prepare` once,
 from the root. Setup may generate models if the current asset bundle has not been published.
 
 The **Region** dropdown switches between Seattle/Bellevue/Sammamish, Sydney (Australia), Kyoto
-(Japan), Yuma (Arizona), New Delhi (India), and Oʻahu (Hawaii). Each region bundles its own vector
-and elevation PMTiles. Selecting a region reloads at its starting location while retaining rendering
-preferences. Direct links use `?region=sydney`, `?region=kyoto`, `?region=yuma`, `?region=new-delhi`,
-or `?region=oahu`.
+(Japan), Yuma (Arizona), New Delhi (India), Oʻahu (Hawaii), Las Vegas (Nevada), Amsterdam
+(Netherlands), and Rome (Italy). Each region bundles its own vector and elevation PMTiles. Selecting
+a region reloads at its starting location while retaining rendering preferences. Direct links use
+`?region=sydney`, `?region=kyoto`, `?region=yuma`, `?region=new-delhi`, `?region=oahu`,
+`?region=las-vegas`, `?region=amsterdam`, or `?region=rome`.
 Explicit `?package=...` and `?synthetic=1` overrides remain available.
 
 **Controllers (N)** shows detected joysticks and gamepads. Open it to inspect raw axes/buttons,
@@ -127,6 +128,10 @@ They spawn out of view ahead and disappear behind you as you move. Press L to hi
 (`?freeze=1`) leave them off unless `?ambient=1`. See
 [ambient life](https://molen.dev/guide/ambient-life).
 
+Cars near enough to show their full model carry the number plate of the region they are in, a
+Washington plate around Seattle, with a made-up serial. `?plates=off` leaves their plate holders
+blank. See [number plates](https://molen.dev/guide/regional-fleets#number-plates).
+
 `?aerialOrtho=1600` draws a north-up orthographic frame 1,600 m tall centered under the camera,
 for side-by-side comparison with orthophotos; pair it with `?pitch=-1.5` and an altitude near the
 frame height. [scripts/aerial-color](scripts/aerial-color/README.md) uses it to compare each
@@ -213,8 +218,11 @@ therefore share actual coordinates without exposing a hard regional edge at flyo
 
 Starter regions open at real airports: Boeing Field for Seattle–Bellevue–Sammamish, Sydney
 Kingsford Smith, Osaka Itami within the wider Kyoto area, Yuma International, Indira Gandhi
-International for New Delhi, and Daniel K. Inouye International (Honolulu) for Oʻahu. Aircraft selection places one aircraft on the mapped runway,
-aligned for takeoff at terrain height. The raised practice airfield belongs only to the
+International for New Delhi, Daniel K. Inouye International (Honolulu) for Oʻahu, Harry Reid
+International for Las Vegas, Schiphol for Amsterdam, and Ciampino for Rome. Aircraft selection
+places one aircraft on the mapped runway, aligned for takeoff at terrain height, at the end its
+region names: the first-named end unless `airport.from` names the other (Rome takes off on
+Ciampino's runway 33, toward the city). The raised practice airfield belongs only to the
 synthetic fixture. Seattle's detail window extends south to 47.49° N, covering Boeing Field
 and its surrounding neighborhoods. Kyoto's street detail reaches southwest to Itami and south to
 central Osaka (135.40–135.88° E, 34.66–35.09° N), so streets and buildings run unbroken from the
@@ -225,6 +233,16 @@ Kaʻena Point to Makapuʻu and Barbers Point to Kahuku (158.29–157.64° W, 21.
 2026-11-21 Protomaps build; its coarse elevation reaches Molokaʻi, Lānaʻi, Kahoʻolawe and Maui on
 the southeastern horizon. Open sea is flattened to the water datum and costs almost nothing, so the
 whole package is about 47 MB (11.5 MB vector, 35.4 MB elevation).
+
+Las Vegas, Amsterdam, and Rome are city cores from the 2026-12-08 Protomaps build, sized so the
+three together add about 76 MB to the hosted sample. Las Vegas (115.26–115.10° W, 36.04–36.20° N)
+holds the Strip, the airport, UNLV and downtown, with the Spring Mountains, Lake Mead and Hoover Dam
+in its coarse elevation; it is 18.4 MB (10.6 MB vector, 7.8 MB elevation). Amsterdam (4.70–4.96° E,
+52.28–52.40° N) runs from all of Schiphol to the canal ring and the IJ, over flat polder that
+reaches the North Sea dunes; it is 30.6 MB (28.0 MB vector, 2.6 MB elevation). Rome (12.42–12.61°
+E, 41.785–41.94° N) spans the Vatican, the historic center, EUR and the suburbs out to Ciampino,
+with the Alban Hills, the Tiburtini and Prenestini ranges and Lake Bracciano around it; it is
+26.9 MB (16.2 MB vector, 10.7 MB elevation).
 
 Pass `?synthetic=1` to use the deterministic in-memory fixture instead. That path keeps adaptive
 coverage and semantic-layer transitions testable without network-derived data; its trees, roads,
@@ -287,7 +305,7 @@ The builder downloads only the declared bounding box, adds a shared east/south b
 each elevation tile, emits source and license sidecars, and hashes every package file. It is a
 small real-data fixture; the size-preset production pipeline lives outside this repository.
 
-In the engine repository, rebuild the five additional regions (or one with `--region kyoto`):
+In the engine repository, rebuild the eight additional regions (or one with `--region kyoto`):
 
 ```sh
 pnpm --filter @bendyline/molen-examples-world-explorer data:regions -- \
@@ -301,6 +319,19 @@ pnpm --filter @bendyline/molen-examples-world-explorer data:regions -- \
   --pmtiles-cli /path/to/pmtiles --region oahu --version 2026-11-21 \
   --elevation-release "AWS open-data snapshot accessed 2026-11-21"
 ```
+
+Las Vegas, Amsterdam, and Rome came from the 2026-12-08 archive, one `--region` at a time:
+
+```sh
+pnpm --filter @bendyline/molen-examples-world-explorer data:regions -- \
+  --pmtiles-cli /path/to/pmtiles --region las-vegas --version 2026-12-08 \
+  --elevation-release "AWS open-data snapshot accessed 2026-12-08"
+```
+
+Each new region costs every hosted copy of the sample its full package size, and GitHub Pages
+publishes at most 1 GB, so measure a region before building it: sum the remote PMTiles directory's
+entry lengths for zooms 0-15 inside `detailBounds`, which predicts `world.pmtiles` to within a few
+percent without downloading a tile.
 
 The region catalog in `src/regions.ts` defines the starting locations and extraction bounds,
 with each region's further detail windows (`detailWindows`) and its snow line (`snowLevel`). A

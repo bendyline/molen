@@ -1,13 +1,12 @@
 {
-  "reviewedOn": "2026-12-01",
-  "app": "World Explorer native WebGL Human mode",
+  "reviewedOn": "2026-12-10",
+  "app": "World Explorer WebGL",
   "status": "draft-review",
   "asset": "molen.worldgen.structure.delhi_signature_bridge",
-  "sourceHash": "sha256:aa777c5204310c726f4711bba7cf3fb78fa15f3902d165fbe16105b270506d02",
-  "runtimeHash": "sha256:eef0f0e4991b443036e3c412677784e8b4faf1cc087d428aa72480765a1beeb0",
-  "frameHash": "sha256:8eac5c8b1f4c3dd5a3c8055e6156ac5dfe790e198b78502122356e01cb00c7d1",
-  "terrainMap": "new-delhi",
-  "terrainData": "Retained New Delhi terrain package with the Yamuna channel and standard Protomaps carriageways.",
+  "modelReview": "passed-medium-fi",
+  "sourceHash": "sha256:23b67066e9bec56423d9e205da7f97ecbc6ebf7fe4a475b559560d1b00e56c13",
+  "runtimeHash": "sha256:2894484e313a831b4882787ccb1e25dfa91c6bec75ab9b7d3c321a2e44528db2",
+  "frameHash": "sha256:635792b2e90ed73f13173f981e694dc46af1ccd464f66d76a55ac3379cc9fdae",
   "trialPlacement": {
     "id": "delhi.signature.bridge",
     "title": "Delhi Signature Bridge",
@@ -28,91 +27,217 @@
     "replaceFootprint": false,
     "status": "preview",
     "source": "https://mapcarta.com/W1162564498",
-    "minLevel": 13
-  },
-  "nativeFrame": {
-    "modelOrigin": [
-      7541240.6711500995,
-      205,
-      -2927884.429108062
+    "note": "The signed centerline uses the retained New Delhi Protomaps carriageways. The pylon location and 205 m base are provisional. Review native road junctions, river datum and pier contact before activation.",
+    "minLevel": 13,
+    "bounds": [
+      77.23088426790298,
+      28.704284541559886,
+      77.23674528693911,
+      28.706423890168672
     ],
-    "lod": "street",
-    "drawn": true
+    "replaceRoads": {
+      "length": 575,
+      "width": 35.2,
+      "outline": [
+        [
+          -503,
+          -17.6
+        ],
+        [
+          72,
+          -17.6
+        ],
+        [
+          72,
+          17.6
+        ],
+        [
+          -503,
+          17.6
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -503,
+          0
+        ],
+        [
+          72,
+          0
+        ]
+      ],
+      "deckHeights": [
+        8.46,
+        13.08
+      ],
+      "deckProfile": [
+        [
+          -503,
+          8.46,
+          0
+        ],
+        [
+          -350,
+          14.48,
+          0
+        ],
+        [
+          -251,
+          16.08,
+          0
+        ],
+        [
+          -80,
+          16.68,
+          0
+        ],
+        [
+          0,
+          16.279999999999998,
+          0
+        ],
+        [
+          36,
+          15.08,
+          0
+        ],
+        [
+          72,
+          13.08,
+          0
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35185014800780
+      ],
+      "approachFeatureIds": [
+        35184547892740
+      ]
+    }
   },
-  "sampledContacts": [
+  "placementHash": "sha256:d8133b1d529124caeb870aed59a33be2b31169021b48c27a65fb0252f73a9116",
+  "scope": "Published 575 m crossing exterior, road surface and support contact",
+  "evidence": {
+    "featureId": 35185014800780,
+    "mappedRoadWestTailMeters": [
+      31.31,
+      26.81
+    ],
+    "appliedModelDeckEndsMeters": [
+      213.46,
+      218.08
+    ],
+    "baseMeters": 205,
+    "pylonTopMeters": 359,
+    "westBranches": [
+      35184561699140,
+      35184662205320,
+      35185553476862
+    ],
+    "eastApproach": 35184547892740,
+    "vectorTiles": [
+      {
+        "x": 23413,
+        "y": 13654,
+        "hash": "sha256:a162f12a430f14e74631771dd7cb937360149279afa40c9848a32180e8ec272c"
+      },
+      {
+        "x": 23414,
+        "y": 13654,
+        "hash": "sha256:1f31b4190a6085f024f10beb1acb19f1590801ed63b263a7d676eea358cc086c"
+      }
+    ],
+    "vegetationTrialHash": "sha256:fb52e8f7ccfb3833dd7f81166ea24cd14db7f9a593c495cc0086441b5bc98cc1",
+    "terrainHash": "sha256:e4595936875d6893f99c6269f47cedb787af4c4a5aba926f2cb0b911b31312a5"
+  },
+  "renderEvidence": [
     {
-      "model": [
-        0,
-        -10,
-        0
-      ],
-      "sample": [
-        7541240.6711500995,
-        195,
-        -2927884.429108062
-      ],
-      "ground": 205.94147945106573,
-      "clearance": -10.941479451065732
+      "name": "yamuna-overview",
+      "params": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-08T06%3A00%3A00Z&warmup=0&renderScale=0.78&shadows=0&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Fstructure-final-reviews%2Fdelhi-signature-terrain%2Fterrain-package-tight.json&lon=77.23106780551407&lat=28.701815689300044&alt=385&yaw=-0.9025864004780819&pitch=-0.24544635100828713",
+      "imageHash": "sha256:621d816beccfe6202cb20bf263a3d7b7856edd567651b4bb36d7e40ffdfa0c4a",
+      "settled": true
     },
     {
-      "model": [
-        -40,
-        -10,
-        0
-      ],
-      "sample": [
-        7541202.874701709,
-        195,
-        -2927897.5221783295
-      ],
-      "ground": 205.48354896421122,
-      "clearance": -10.483548964211224
+      "name": "west-viaduct-ramp-join-above",
+      "params": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-08T06%3A00%3A00Z&warmup=0&renderScale=0.78&shadows=0&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Fstructure-final-reviews%2Fdelhi-signature-terrain%2Fterrain-package-tight.json&lon=77.23011600588048&lat=28.706211852764273&alt=275&yaw=-0.07327398272597097&pitch=-0.7194098630634792",
+      "imageHash": "sha256:c571d3eed3921a46b05f0cf83be7575620257a3c97c09f9b1f3f9f2c08a3ca73",
+      "settled": true,
+      "terrainProbes": [
+        {
+          "lon": 77.23106331127829,
+          "lat": 28.706277680613763,
+          "height": 206.34625128106566
+        },
+        {
+          "lon": 77.2310016268218,
+          "lat": 28.7061214962283,
+          "height": 206.41298590242684
+        },
+        {
+          "lon": 77.23662792802028,
+          "lat": 28.70458693550026,
+          "height": 206.67941626105576
+        },
+        {
+          "lon": 77.23656624356379,
+          "lat": 28.704430751114796,
+          "height": 206.65135347125982
+        },
+        {
+          "lon": 77.2307565812654,
+          "lat": 28.706360314879625,
+          "height": 207.51316216756942
+        },
+        {
+          "lon": 77.2307458496368,
+          "lat": 28.706209754323222,
+          "height": 207.4130441210256
+        },
+        {
+          "lon": 77.23664403444555,
+          "lat": 28.70458177555477,
+          "height": 206.6651115284947
+        },
+        {
+          "lon": 77.23655015016853,
+          "lat": 28.70443591660814,
+          "height": 206.62258293818022
+        },
+        {
+          "lon": 77.23207764923811,
+          "lat": 28.70588202238232,
+          "height": 203.9592025305078
+        },
+        {
+          "lon": 77.23454543579325,
+          "lat": 28.70513221367981,
+          "height": 205.98764935179693
+        },
+        {
+          "lon": 77.23593496212315,
+          "lat": 28.704890652633413,
+          "height": 205.29576126765642
+        },
+        {
+          "lon": 77.23580757031083,
+          "lat": 28.704568097924298,
+          "height": 207.26770210320683
+        }
+      ]
     },
     {
-      "model": [
-        -230,
-        -10,
-        0
-      ],
-      "sample": [
-        7541023.341571852,
-        195,
-        -2927959.7142621
-      ],
-      "ground": 205.6194200182013,
-      "clearance": -10.61942001820131
+      "name": "east-carriageway-join-above",
+      "params": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-08T06%3A00%3A00Z&warmup=0&renderScale=0.78&shadows=0&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Fstructure-final-reviews%2Fdelhi-signature-terrain%2Fterrain-package-tight.json&lon=77.23724320668836&lat=28.704141403116033&alt=267&yaw=-2.6169351049927787&pitch=-0.47737731574616726",
+      "imageHash": "sha256:010960a8beb691ff4655789f5bccf62b26134985532d63fda137db7645c0839f",
+      "settled": true
     },
     {
-      "model": [
-        -500,
-        0,
-        0
-      ],
-      "sample": [
-        7540768.215545213,
-        205,
-        -2928048.092486406
-      ],
-      "ground": 206.21899487612401,
-      "clearance": -1.2189948761240146
-    },
-    {
-      "model": [
-        72,
-        0,
-        0
-      ],
-      "sample": [
-        7541308.704757203,
-        205,
-        -2927860.8615815802
-      ],
-      "ground": 206.86092766854563,
-      "clearance": -1.860927668545628
+      "name": "deck-cable-stayed-span",
+      "params": "backend=webgl&quality=balanced&mode=human&freeze=1&ambient=0&record=0&gps=0&hud=0&date=2026-12-08T06%3A00%3A00Z&warmup=0&renderScale=0.78&shadows=0&package=%2F%40fs%2FD%3A%2Fgh%2Fmolen%2F.artifacts%2Fstructure-final-reviews%2Fdelhi-signature-terrain%2Fterrain-package-tight.json&lon=77.23413850835243&lat=28.705172193424897&alt=227&yaw=0.32975217593979134&pitch=-0.009301992884530843",
+      "imageHash": "sha256:30fa499c9f711e38e7ae6ed74f7151478f26ba529eebb5283c8d18a216042768",
+      "settled": true
     }
   ],
-  "findings": [
-    "The viewer reports an authored frame and requests all three exterior variants. The captured view shows the ordinary crossing without a visible cable-stayed pylon.",
-    "Confirm the authored pylon and deck in a fully settled view before testing road junctions, navigation, river datum and pier seating."
-  ]
+  "findings": "The modeled crossing reads properly in the Yamuna overview and from the deck. The eastern carriageways meet the generated approach and the piers and pylon feet sit within the terrain. The western interchange still has a visible break where generic ramp widths and inferred elevation meet the retained west carriageway tails. The mapped ramp split and lane tapers need a bounded transition before placement activation."
 }

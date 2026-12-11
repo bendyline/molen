@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.genoa_palazzo_rosso",
+  "kind": "static-structure",
+  "title": "Palazzo Rosso, Genoa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.genoa_palazzo_rosso",
+        "output": "assets/places/sp/spy/genoa_palazzo_rosso/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:269addde810f2d57827ca9376793a78014c2791cfed54875ce8ec017419bff54"
+      }
+    ],
+    "generators": [
+      {
+        "id": "genoa_palazzo_rosso",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "palazzo",
+        "path": "models/palazzo.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

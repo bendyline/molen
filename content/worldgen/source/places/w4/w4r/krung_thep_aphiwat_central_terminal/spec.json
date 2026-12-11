@@ -7,40 +7,43 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 100.54182,
-    "latitude": 13.80394
+    "longitude": 100.541614195948,
+    "latitude": 13.803941425696506
   },
-  "visualBrief": "A long glazed rail terminal under parallel pale train-shed roofs, with a prominent arched east canopy and round clock above the passenger doors.",
+  "visualBrief": "Seven blue-gray train-shed bays, a recessed passenger hall with a bowed silver east canopy and clock, and an asymmetrical south notch at the flyover.",
   "sourceFacts": {
     "heightMeters": 43,
     "publishedLengthMeters": 596.6,
     "publishedWidthMeters": 244,
     "publishedAboveGroundLevels": 3,
-    "openingYear": 2021
+    "openingYear": 2021,
+    "mappedEnclosedLengthMeters": 545.49,
+    "mappedShedWidthMeters": 147.46,
+    "mappedEnclosedWidthMeters": 195.77
   },
   "actualBounds": {
     "min": [
-      -298.56500244140625,
-      0,
-      -122.43000030517578
+      -273.0050048828125,
+      -2.5999999046325684,
+      -74.17500305175781
     ],
     "max": [
-      298.56500244140625,
+      273.0050048828125,
       43,
-      150
+      160.4586639404297
     ]
   },
   "size": [
-    597.1300048828125,
-    43,
-    272.4300003051758
+    546.010009765625,
+    45.59999990463257,
+    234.6336669921875
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
     "origin": "Ground datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the rail authority section drawings and built station views.",
+  "geometrySource": "Original exterior based on the mapped roof and fascia, rail authority sections and as-built station photographs.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for train-shed roof, glazing and concrete.",
   "sharedSurfaces": [
     {
@@ -78,18 +81,23 @@
     "https://readthecloud.com/travel/along-the-railroad/inside-bang-sue-grand-station/",
     "https://commons.wikimedia.org/wiki/File:Krung_Thep_Aphiwat_Central_Terminal_(I).jpg",
     "https://www.openstreetmap.org/way/539144057",
-    "https://whc.unesco.org/en/statesparties/TH/"
+    "https://whc.unesco.org/en/statesparties/TH/",
+    "https://aciexcellence.secure-platform.com/a/gallery/rounds/79/details/5096",
+    "https://www.pattayamail.com/thailandnews/bangkok-central-train-station-undergoes-final-inspection-before-jan-19-launch-421041",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      100.54182,
-      13.80394
+      100.541614195948,
+      13.803941425696506
     ],
     "heading": 1.196040299528164,
     "groundModelY": 0,
+    "datum": "sea-level",
+    "elevation": 4.2,
     "source": "https://www.openstreetmap.org/way/539144057",
-    "note": "The east-side public elevation is identified by the built central arch and station clock. OSM facade nodes 12179537349 and 12179537347 set the north-northeast long axis; local +Z faces east-southeast at approximately 111.5 degrees compass."
+    "note": "Surveyed east entrances establish the north-northeast longitudinal axis. The enclosed roof follows way 539144057, and the three east forecourt shelters follow the distinct mapped open roof outlines."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -288,11 +296,11 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The 43 m height and 596.6 by 244 m overall envelope follow rail reports and public station dimensions. Individual roof bays and glazing positions are approximated.",
-    "The asset covers the main station envelope, its immediate passenger apron and end portal details. The complete rail network, rolling stock and bus terminals lie beyond the model.",
-    "The proposed deck orientation follows the mapped east gates. Platform datum, road clearances and replacement need an Earth pass."
+    "Rail reports give 596.6 m by 244 m for the station project. The enclosed model follows the measured 545.49 m by 195.77 m footprint and preserves the published architectural height of 43 m.",
+    "The glazed fascia, train portal recesses and roof details follow the exterior photographs. Platform furniture, interiors, rolling stock and complete rail infrastructure are outside the authored structure.",
+    "The east forecourt covers three measured open shelters. The west shelter and surrounding highways and rail approaches remain native."
   ],
   "qaCameras": [
     {
@@ -356,10 +364,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 29308,
-    "vertices": 66132,
+    "triangles": 27238,
+    "vertices": 61450,
     "materials": 7,
-    "bytes": 2736548,
-    "sha256": "sha256:c06061c5d4e6e88dddfd3268406e9ab495dc8607f0f2ee19d535f5682312055f"
+    "bytes": 2543184,
+    "sha256": "sha256:3e1a2cdbf672d0c51e4328a2c15ab8795a821f6aefb5dfd2814f5e63b414b443"
   }
 }

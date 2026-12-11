@@ -39,10 +39,12 @@ import { WalkCollision } from '@bendyline/molen-client/navigation';
 import { findCockpitMapDisplay } from '@bendyline/molen-client/vehicles';
 import {
   Aircraft,
+  type AircraftAutopilotTarget,
   type AircraftCollisionProbe,
   type AircraftContact,
   AircraftInput,
   AircraftState,
+  aircraftAutopilot,
   aircraftCollisionProbes,
   aircraftTotalFuelFlow,
   flyAircraft,
@@ -84,6 +86,7 @@ import {
 import {
   AIRPORT_SHOULDER_GRADE,
   type AirportShoulder,
+  isTerrainGroundDrape,
   sampleAirportPavement,
   sampleAirportSupport,
 } from '@bendyline/molen-terrain/client';
@@ -105,6 +108,12 @@ const WRECK_EXIT_SPEED = 5;
 const POWER_RATE = 0.22;
 /** Height (m) above the terrain beyond which a wheel is flying, and pavement shoulders are not read. */
 const SHOULDER_CLEARANCE = 2;
+/**
+ * Meters between a parked aircraft's origin and the terrain or pavement under it within which it
+ * stands on that ground (and follows it as it streams in: `followGround`). At rest on its wheels
+ * or skids the origin is on the ground; a rooftop helipad or a deck is meters above it.
+ */
+const STANDING_TOLERANCE = 0.5;
 
 /** Height (m) above the ground beyond which no car can touch an airframe's collision probes. */
 const CAR_CLEARANCE = 8;
@@ -248,7 +257,24 @@ export interface EarthFlightStatus {
    * type without lamps.
    */
   lights?: Partial<Record<AircraftLightGroup, boolean>>;
+  /** What the autopilot is holding, while it flies ({@link EarthAircraft.engageAutopilot}). */
+  autopilot?: EarthFlightHold;
 }
+
+/** What an airplane's autopilot holds. */
+export interface EarthFlightHold {
+  /** Compass heading of the nose, radians (0 north, PI/2 east), as `EarthFlightStatus.heading`. */
+  heading: number;
+  /** Height above the ground, meters, as `EarthFlightStatus.altitudeAGL`. */
+  height: number;
+}
+
+/** Stick travel, 0..1, that takes the airplane back from its autopilot. */
+const AUTOPILOT_OVERRIDE = 0.25;
+/** Seconds ahead along its path the autopilot reads the ground, to climb before a hillside. */
+const AUTOPILOT_LOOK_AHEAD = [1.5, 3, 4.5, 6] as const;
+/** The lowest height above the ground an autopilot will hold, meters. */
+const AUTOPILOT_FLOOR = 30;
 
 /** One frame of pilot intent. Axes are -1..1; switches are presses since the last frame. */
 export interface EarthPilotControls {
@@ -335,7 +361,14 @@ export class EarthAircraft {
   private readonly spawned = new Set<string>();
   /** Spawned aircraft a host owns: they survive `release` until removed. */
   private readonly owned = new Set<string>();
+  /**
+   * Aircraft at rest on the terrain or the airport pavement (airport stands aside): where each came
+   * to rest and the height of the ground under it then (`followGround`).
+   */
+  private readonly standing = new Map<string, { x: number; z: number; ground: number }>();
   private controls: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
+  /** The autopilot's hold and the aircraft it flies: it ends when the pilot is in another. */
+  private hold: { id: string; target: AircraftAutopilotTarget } | undefined;
   /** Works the flown aircraft's light switches; see `EarthAircraftOptions.autoLights`. */
   private readonly lightCrew: AircraftLightCrew;
   /** Artificial-light factor, 0 by day to 1 at night (`setNightFactor`). */
@@ -412,6 +445,14 @@ export class EarthAircraft {
   /** Playback models loading, and the type of each model shown, by entity id. */
   private readonly presentLoads = new Map<string, string>();
   private readonly presentTypes = new Map<string, string>();
+  /**
+   * Models a playback built ahead of the moment their aircraft appears (`preloadPresent`), by
+   * entity id: `visual` once built (kept out of the scene until `present` takes it).
+   */
+  private readonly preloaded = new Map<
+    string,
+    { type: string; visual?: AircraftVisual; done: boolean }
+  >();
   // An airframe moves tens of meters a second: a wide neighborhood rebuilt every 24 m, bounded
   // vertically so the ground far below never enters the tree, rescanned at 5 Hz. Plants collide
   // as their instances' boxes: a forest's leaves made each rebuild a long frame. Shrubs, hedges
@@ -424,11 +465,22 @@ export class EarthAircraft {
     verticalRadius: 40,
     rescanIntervalMs: 200,
     instanceBounds: true,
+    // An aircraft stands on the terrain's heights and its airport pavement (`support`); the land
+    // cover and paving drawn over them are no obstacle to its propeller (`contacts`).
+    drapes: isTerrainGroundDrape,
   });
 
   /** Entity type ids with an `aircraft` component, e.g. `molen.entities.aircraft.p51d`. */
   static typeIds(types: TypeLibrary): string[] {
-    return types.idsWith('aircraft').filter((id) => types.components(id).mountable !== undefined);
+    return types.idsWith('aircraft').filter((id) => types.hasComponent(id, 'mountable'));
+  }
+
+  /** Types whose definitions are being read (`stage`), so each is read once. */
+  private readonly typeLoads = new Map<string, Promise<void>>();
+
+  /** Whether `typeId`'s definition is loaded: `spawn` needs it (`stage` loads it). */
+  typeReady(typeId: string): boolean {
+    return this.types.isLoaded(typeId);
   }
 
   private readonly prepare: ((object: THREE.Object3D) => Promise<void>) | undefined;
@@ -448,6 +500,8 @@ export class EarthAircraft {
         : new EarthMapScreen(options.map, { zoom: 'air', street: false });
     if (options.pilotMotion !== undefined) this.pilotMotion.configure(options.pilotMotion);
     this.object.name = 'earth:aircraft';
+    // It never moves: recomposed every frame, it marked every aircraft under it to be recomputed.
+    this.object.matrixAutoUpdate = false;
     this.root.add(this.object);
     installAircraft(this.world, {
       groundHeight: (x, z, y) => this.support(x, z, y),
@@ -521,6 +575,100 @@ export class EarthAircraft {
     return id !== undefined && this.world.has(id, Aircraft) ? id : undefined;
   }
 
+  /** What the flown airplane's autopilot is holding, or undefined while the pilot flies. */
+  get autopilot(): EarthFlightHold | undefined {
+    const hold = this.hold;
+    if (hold === undefined || hold.id !== this.mountedId) return undefined;
+    const turn = 2 * Math.PI;
+    return {
+      heading: (((Math.PI - hold.target.heading) % turn) + turn) % turn,
+      height: hold.target.height,
+    };
+  }
+
+  /**
+   * Have the autopilot fly the airplane the pilot is in: it holds `hold.heading` and
+   * `hold.height` above the ground, each as the airplane has it now where it is not given, with
+   * the stick and rudder (`aircraftAutopilot` of `@bendyline/molen-kernel/aircraft`). Power, gear
+   * and flaps stay the pilot's. It follows the ground, reading it a few seconds ahead along its
+   * path so that it climbs before a hillside, and it knows nothing of what stands on the ground:
+   * hold a height that clears the buildings. It ends when the pilot moves the stick, on the
+   * ground, in a crash, and with the flight. False, with `message` saying why, on foot, in a
+   * helicopter, on the ground or in a wreck.
+   */
+  engageAutopilot(hold: Partial<EarthFlightHold> = {}): boolean {
+    const id = this.mountedId;
+    const state = id !== undefined ? this.world.get(id, AircraftState) : undefined;
+    const spec = id !== undefined ? this.world.get(id, Aircraft)?.spec : undefined;
+    if (id === undefined || state === undefined || spec === undefined) {
+      this.message = 'The autopilot flies an airplane you are in';
+      return false;
+    }
+    if (spec.model !== 'airplane') {
+      this.message = 'The autopilot flies airplanes, not helicopters';
+      return false;
+    }
+    if (state.crashed || state.grounded) {
+      this.message = state.crashed
+        ? 'The autopilot cannot fly a wreck'
+        : 'The autopilot takes over in the air';
+      return false;
+    }
+    this.hold = {
+      id,
+      target: {
+        heading: hold.heading !== undefined ? Math.PI - hold.heading : state.yaw,
+        height: Math.max(AUTOPILOT_FLOOR, hold.height ?? state.altitudeAGL),
+      },
+    };
+    this.message = '';
+    return true;
+  }
+
+  /** Give the airplane back to the pilot. */
+  disengageAutopilot(): void {
+    this.hold = undefined;
+  }
+
+  /**
+   * The autopilot's stick and rudder this frame, or undefined once it has let go: on the ground,
+   * in a wreck, in another aircraft, or with the pilot's hand on the stick.
+   */
+  private autopilotControls(
+    id: string,
+    state: AircraftStateData | undefined,
+    pitch: number,
+    roll: number,
+  ): { pitch: number; roll: number; yaw: number } | undefined {
+    const hold = this.hold;
+    if (hold === undefined) return undefined;
+    if (
+      hold.id !== id ||
+      state === undefined ||
+      state.grounded ||
+      state.crashed ||
+      Math.abs(pitch) > AUTOPILOT_OVERRIDE ||
+      Math.abs(roll) > AUTOPILOT_OVERRIDE
+    ) {
+      this.hold = undefined;
+      return undefined;
+    }
+    // The least clearance over the next seconds of the path: a ridge ahead reads as ground
+    // rising now, while there is still room to climb.
+    let clearance = state.altitudeAGL;
+    const t = this.world.get(id, Transform);
+    if (t) {
+      for (const seconds of AUTOPILOT_LOOK_AHEAD) {
+        const ground = this.sampleHeight(
+          t.pos[0] + state.velocity[0] * seconds,
+          t.pos[2] + state.velocity[2] * seconds,
+        );
+        if (ground !== undefined) clearance = Math.min(clearance, t.pos[1] - ground);
+      }
+    }
+    return aircraftAutopilot(state, hold.target, { clearance });
+  }
+
   /**
    * Whether the aircraft the pilot is in is drawn: false on foot, and while its model is still
    * loading or failed to load. A view draws its pilot in the chase view only then.
@@ -536,10 +684,25 @@ export class EarthAircraft {
    * each frame while waiting (it starts one load per type and then only reports): `'loading'`, then
    * `'ready'`, or `'failed'` when the model could not load. The next
    * `spawn(typeId, …, { staged: true })` takes it, ready or not; until then it stays ready here.
+   *
+   * The type's own definition is read first when the library has not loaded it (an aircraft's is
+   * read when one is first wanted, see `readTypeLibrary`): `'loading'` until it has, and a failed
+   * read is tried again on the next call. `spawn` needs it loaded (`typeReady`).
    */
   stage(typeId: string): EarthAircraftStage {
     const known = this.staged.get(typeId);
     if (known !== undefined) return known.status;
+    if (!this.types.isLoaded(typeId)) {
+      if (!this.typeLoads.has(typeId)) {
+        const load = this.types.ensure([typeId]).then(
+          () => undefined,
+          () => undefined,
+        );
+        this.typeLoads.set(typeId, load);
+        void load.then(() => this.typeLoads.delete(typeId));
+      }
+      return 'loading';
+    }
     const livery = this.types.components(typeId).livery as LiveryData | undefined;
     const entry: StagedAircraft = {
       status: 'loading',
@@ -602,7 +765,21 @@ export class EarthAircraft {
    */
   get shadowSubject(): ShadowSubject | undefined {
     const id = this.mountedId;
-    const visual = id === undefined ? undefined : this.visuals.get(id);
+    return id === undefined ? undefined : this.subjectOf(id);
+  }
+
+  /**
+   * The aircraft whose pilot's eye is nearest a point within `reach` meters, measured as
+   * `shadowSubject` is: for `Renderer.setReflectionSubject` while the walker looks one over.
+   * `undefined` when none is that close, and while its model is loading.
+   */
+  subjectNear(position: [number, number, number], reach: number): ShadowSubject | undefined {
+    const id = this.nearest(position, reach);
+    return id === undefined ? undefined : this.subjectOf(id);
+  }
+
+  private subjectOf(id: string): ShadowSubject | undefined {
+    const visual = this.visuals.get(id);
     if (visual === undefined) return undefined;
     let subject = this.shadowSubjects.get(visual);
     if (subject === undefined) {
@@ -997,6 +1174,7 @@ export class EarthAircraft {
     this.visuals.delete(id);
     this.spawned.delete(id);
     this.owned.delete(id);
+    this.standing.delete(id);
     if (this.world.exists(id)) this.world.destroy(id);
   }
 
@@ -1244,6 +1422,13 @@ export class EarthAircraft {
     next.pitch = controls.pitch || this.pointerAxes.pitch;
     next.roll = controls.roll || this.pointerAxes.roll;
     next.yaw = controls.yaw || this.pointerAxes.yaw;
+    // The autopilot has the stick until the pilot moves it; the pedals stay the pilot's to press.
+    const held = this.autopilotControls(id, state, next.pitch, next.roll);
+    if (held !== undefined) {
+      next.pitch = held.pitch;
+      next.roll = held.roll;
+      if (next.yaw === 0) next.yaw = held.yaw;
+    }
     next.brake = controls.brake || this.cockpitBrake;
     // The crew works the light switches the pilot has not taken over.
     if (flownSpec && state) {
@@ -1271,6 +1456,51 @@ export class EarthAircraft {
   }
 
   /**
+   * Keep aircraft at rest on the ground they came to rest on, drawn or not. The flight model leaves
+   * an aircraft at rest alone (`installAircraft`), so one placed while only coarse terrain had
+   * streamed, or before the pavement under it, hovered over (or sank into) the finer ground that
+   * replaced it until someone flew it: an owned aircraft parked at an airfield came back off the
+   * ground after a reload. One at rest well above the terrain and pavement (a rooftop helipad, a
+   * deck) is not on that ground and stays where its own contacts put it. Airport stands are seated
+   * by `render` itself.
+   */
+  private followGround(): void {
+    for (const id of this.spawned) {
+      if (id.startsWith('apron:')) continue;
+      const t = this.world.get(id, Transform);
+      const state = this.world.get(id, AircraftState);
+      const input = this.world.get(id, AircraftInput);
+      // At rest as the flight model judges it: anything else it steps, ground and all.
+      const resting =
+        state?.grounded === true &&
+        !state.crashed &&
+        !input?.engine &&
+        state.rpm === 0 &&
+        Object.values(state.engines ?? {}).every((engine) => engine.rpm === 0) &&
+        Math.hypot(...state.velocity) === 0;
+      if (t === undefined || !resting) {
+        this.standing.delete(id);
+        continue;
+      }
+      const ground = this.support(t.pos[0], t.pos[2]);
+      if (ground === undefined) continue;
+      const stand = this.standing.get(id);
+      if (stand === undefined || stand.x !== t.pos[0] || stand.z !== t.pos[2]) {
+        // Come to rest (or set down somewhere else): on this ground, or above it on something else.
+        if (Math.abs(t.pos[1] - ground) <= STANDING_TOLERANCE)
+          this.standing.set(id, { x: t.pos[0], z: t.pos[2], ground });
+        else this.standing.delete(id);
+        continue;
+      }
+      if (Math.abs(ground - stand.ground) <= 0.001) continue;
+      // Moved with its ground, so it stands as it stood (on its struts, on a slope).
+      const pos: [number, number, number] = [t.pos[0], t.pos[1] + ground - stand.ground, t.pos[2]];
+      this.world.set(id, Transform, { ...t, pos });
+      stand.ground = ground;
+    }
+  }
+
+  /**
    * Move models to their simulated poses and animate controls, gear and propellers. `camera`
    * (in the same frame) keeps distant cockpits out of the frame, judged at its lens `zoom` (see
    * `AircraftVisual.updateView`). `shadowTexel`
@@ -1278,6 +1508,7 @@ export class EarthAircraft {
    * leave it `undefined` while the aircraft casts from a map of its own ({@link shadowSubject}).
    */
   render(camera?: readonly [number, number, number], shadowTexel?: number, zoom = 1): void {
+    if (!this.presenting) this.followGround();
     for (const [id, visual] of this.visuals) {
       let t = this.world.get(id, Transform);
       const state = this.world.get(id, AircraftState);
@@ -1362,6 +1593,18 @@ export class EarthAircraft {
     }
     for (const { id, type } of wanted) {
       if (this.visuals.has(id) || this.presentLoads.has(id)) continue;
+      // Built ahead (`preloadPresent`): taken as it appears; still building, waited for.
+      const ahead = this.preloaded.get(id);
+      if (ahead !== undefined && ahead.type === type) {
+        if (!ahead.done) continue;
+        this.preloaded.delete(id);
+        if (ahead.visual !== undefined) {
+          this.visuals.set(id, ahead.visual);
+          this.presentTypes.set(id, type);
+          this.object.add(ahead.visual.object);
+          continue;
+        }
+      }
       this.presentLoads.set(id, type);
       const current = (): boolean =>
         !this.disposed &&
@@ -1391,7 +1634,48 @@ export class EarthAircraft {
 
   /** Aircraft models a playback is still loading (it waits for them before a frame is final). */
   get presentPending(): number {
-    return this.presentLoads.size;
+    let ahead = 0;
+    for (const entry of this.preloaded.values()) if (!entry.done) ahead++;
+    return this.presentLoads.size + ahead;
+  }
+
+  /**
+   * Build aircraft `id`'s model (type `type`, painted `livery`) before a playback reaches the
+   * moment it appears, so it is drawn from its first frame: a recording that starts before the
+   * player boarded otherwise showed the seconds after boarding without the aircraft while its
+   * model loaded. Kept out of the scene until `present` takes it; counted in `presentPending`
+   * meanwhile. Once per id.
+   */
+  preloadPresent(id: string, type: string, livery?: LiveryData): void {
+    if (this.disposed || this.preloaded.has(id) || this.visuals.has(id)) return;
+    if (this.presentLoads.has(id)) return;
+    const entry: { type: string; visual?: AircraftVisual; done: boolean } = { type, done: false };
+    this.preloaded.set(id, entry);
+    const wanted = (): boolean => !this.disposed && this.preloaded.get(id) === entry;
+    void this.types
+      .ensure([type])
+      .then(() => this.buildVisual(type, () => livery, wanted, false))
+      .then(
+        (visual) => {
+          if (visual !== undefined) entry.visual = visual;
+        },
+        (error: unknown) => {
+          this.message = `Aircraft model could not load: ${String(error)}`;
+        },
+      )
+      .finally(() => {
+        entry.done = true;
+        // Gone meanwhile (disposed, or taken over): nothing to keep.
+        if (!wanted() && entry.visual !== undefined) {
+          entry.visual.dispose();
+          entry.visual = undefined;
+        }
+      });
+  }
+
+  /** Whether aircraft `id`'s model is drawn now (a playback seats its pilot only then). */
+  drawsModel(id: string): boolean {
+    return this.visuals.has(id);
   }
 
   /** Keep the moving map on the flown aircraft's map display, and paint it from the seat. */
@@ -1529,6 +1813,10 @@ export class EarthAircraft {
       instruments: (this.mountedInstruments() ?? []).map(({ kind, unit }) =>
         unit === undefined ? { kind } : { kind, unit },
       ),
+      ...(() => {
+        const autopilot = this.autopilot;
+        return autopilot !== undefined ? { autopilot } : {};
+      })(),
       ...(aircraft.spec.fuel
         ? {
             fuel: state.fuel ?? aircraft.spec.fuel.capacity,
@@ -1641,6 +1929,7 @@ export class EarthAircraft {
     return aircraftObstacleContacts(probes, {
       origin: this.collision.origin,
       octree: this.collision.octree,
+      passThrough: (triangle) => this.collision.isDrape(triangle),
       cars: nearbyCars,
       aircraft: others,
     });
@@ -1656,6 +1945,8 @@ export class EarthAircraft {
     // Ready models nobody took; those still loading dispose themselves (`buildVisual`).
     for (const entry of this.staged.values()) entry.visual?.dispose();
     this.staged.clear();
+    for (const entry of this.preloaded.values()) entry.visual?.dispose();
+    this.preloaded.clear();
     this.object.removeFromParent();
     this.collision.clear();
   }

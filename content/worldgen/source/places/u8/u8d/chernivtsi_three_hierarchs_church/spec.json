@@ -1,0 +1,411 @@
+{
+  "id": "chernivtsi_three_hierarchs_church",
+  "planId": "chernivtsi_three_hierarchs_church",
+  "title": "Chernivtsi Three Hierarchs Seminary Church",
+  "assetId": "molen.worldgen.structure.chernivtsi_three_hierarchs_church",
+  "category": "seminary-church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 25.924421846866608,
+    "latitude": 48.296351077968126
+  },
+  "visualBrief": "The model represents the standing exterior of the Three Hierarchs Seminary Church, not the surrounding seminary or entire UNESCO residence ensemble. It retains the central high drum and four smaller domes, semicircular apses, courtyard portal, brick parapet and narrow circular-pane windows.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u8/u8d/chernivtsi_three_hierarchs_church/models/building.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1330/",
+    "https://whc.unesco.org/document/152392",
+    "https://www.openstreetmap.org/node/3933719980",
+    "https://commons.wikimedia.org/wiki/File:Three_Hierarchs_Church_in_Chernivtsi,_Ukraine.jpg",
+    "https://commons.wikimedia.org/wiki/File:Three_Hierarchs_Church_in_Chernivtsi_P1860892.jpg"
+  ],
+  "geographicProposal": {
+    "id": "chernivtsi-three-hierarchs-church",
+    "title": "Chernivtsi Three Hierarchs Seminary Church",
+    "asset": "molen.worldgen.structure.chernivtsi_three_hierarchs_church",
+    "anchor": [
+      25.924421846866608,
+      48.296351077968126
+    ],
+    "heading": 2.21,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 248.21592712378947,
+    "status": "preview",
+    "minLevel": 14,
+    "bounds": [
+      25.923121846866607,
+      48.295251077968125,
+      25.925721846866608,
+      48.29745107796813
+    ],
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          10.22690900550182,
+          3.889160569123104
+        ],
+        [
+          10.20732726638715,
+          8.577194400520122
+        ],
+        [
+          4.248179255216437,
+          8.6028036127224
+        ],
+        [
+          4.142483813138131,
+          11.741800415206022
+        ],
+        [
+          3.353906227498247,
+          13.135682846382323
+        ],
+        [
+          2.2055602970387085,
+          14.014642336294912
+        ],
+        [
+          0.6974460200297807,
+          14.378678883367952
+        ],
+        [
+          -0.892513756184484,
+          14.186869740712268
+        ],
+        [
+          -2.1678961408656097,
+          13.238869356341976
+        ],
+        [
+          -3.0877783789654143,
+          11.812600579894395
+        ],
+        [
+          -2.9820829371219384,
+          8.673603776946116
+        ],
+        [
+          -9.100653747310856,
+          8.58071294069866
+        ],
+        [
+          -9.081072007726526,
+          3.8926791102309557
+        ],
+        [
+          -9.222672337060308,
+          -10.56784527481452
+        ],
+        [
+          -4.416138459019212,
+          -10.707686332288834
+        ],
+        [
+          -4.31044301526414,
+          -13.84668313468653
+        ],
+        [
+          4.350356153757671,
+          -13.844174204795223
+        ],
+        [
+          4.404083508647078,
+          -10.586677354225587
+        ],
+        [
+          10.085308675890245,
+          -10.571363815548644
+        ],
+        [
+          10.225149735185225,
+          -5.764829936444341
+        ]
+      ],
+      "basis": "Only the church portion of seminary multipolygon 52776558156894, bounded by native outer and courtyard vertices; the U-shaped seminary and its connector galleries remain stock."
+    },
+    "source": "https://www.openstreetmap.org/node/3933719980",
+    "note": "Standing exterior of the Three Hierarchs Seminary Church within UNESCO1330. The exact named POI3933719980 identifies the cruciform church embedded in seminary multipolygon52776558156894. Only its mapped apse, central body and courtyard entrance are authored; bounded building subtraction retains the attached seminary wings and connector galleries. Five ribbed domes, warm brick, pale trim and dark green-gray ceramic apsidal roofs follow ordinary2010/2021 daylight. Heights and facade details are photo-proportioned. No interiors, icons, seminary wings, paths or landscape are claimed.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:19520d36a22819488127e3d983b242870e728674d524a9524c232dc45b1484c8"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "roof",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.7,
+        "metallic": 0.65
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4,
+        "metallic": 0.1
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 1.1,
+    "module": "content/worldgen/source/places/u8/u8d/chernivtsi_three_hierarchs_church/models/building.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.7,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.1
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.5
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.7,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.1
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "roof",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.7,
+            "metallic": 0.65
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4,
+            "metallic": 0.1
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northeast-apse-and-domes",
+      "position": [
+        32,
+        23,
+        66
+      ],
+      "lookAt": [
+        0,
+        16,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "apse-windows-and-brick",
+      "position": [
+        5,
+        6,
+        29
+      ],
+      "lookAt": [
+        0.5,
+        7,
+        10
+      ],
+      "fov": 52
+    },
+    {
+      "name": "drum-and-ribbed-dome",
+      "position": [
+        21,
+        29,
+        25
+      ],
+      "lookAt": [
+        0,
+        25,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "courtyard-entry",
+      "position": [
+        -18,
+        8,
+        -39
+      ],
+      "lookAt": [
+        0,
+        9,
+        -7
+      ],
+      "fov": 48
+    }
+  ],
+  "limitations": [
+    "The model represents the standing exterior of the Three Hierarchs Seminary Church, not the surrounding seminary or entire UNESCO residence ensemble. It retains the central high drum and four smaller domes, semicircular apses, courtyard portal, brick parapet and narrow circular-pane windows.",
+    "Plan and signed axis use the exact stock seminary polygon plus independently named church POI. The whole connected parent owner is not removed: buildingCutout clips only the church section and retains the adjoining academic wings and galleries.",
+    "Heights, dome profiles, parapet spacing, circular-pane counts and concealed southwest facade are photo-proportioned medium-fi interpretation. There is no claim of measured construction dimensions, complete sculptural detail or interior reconstruction.",
+    "Warm red-buff brick, pale limestone trim, dark patinated ribbed metal and subdued green-gray ceramic roofs follow the2010 and2021 daylight photographs. Shared metric surfaces are retained at every tier; the patterned seminary roof is outside this church scope.",
+    "Stock Terrarium varies247.43–249.93m around the bounded church outline. A buried foundation provides continuous contact while a raised courtyard doorway remains above the uphill ground. No terrain grade, ground cutout, road replacement or vegetation modification is proposed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.479999542236328,
+      -1.25,
+      -14.229999542236328
+    ],
+    "max": [
+      10.449999809265137,
+      31.920000076293945,
+      14.65999984741211
+    ]
+  },
+  "size": [
+    19.929999351501465,
+    33.170000076293945,
+    28.889999389648438
+  ],
+  "mesh": {
+    "triangles": 26979,
+    "vertices": 53117,
+    "materials": 6,
+    "bytes": 2239692,
+    "sha256": "sha256:6f7a93b32e898bacf2f89bac7b8a64d0abe1b6ffe82c4449009a5edbbe44c91b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

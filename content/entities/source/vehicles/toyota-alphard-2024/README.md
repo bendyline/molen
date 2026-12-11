@@ -15,3 +15,12 @@ Import: molen asset import source/vehicles/toyota-alphard-2024/models/source.glb
 Verify: molen asset inspect molen.entities.vehicle.toyota_alphard_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 Toyota Alphard Hybrid Z](https://commons.wikimedia.org/wiki/File:2023_Toyota_Alphard_Hybrid_Z.jpg) — TTTNIS, CC0 (front three-quarter, paint)
+- [Toyota ALPHARD Z 2WD (3BA-AGH40W-PFXLK) front](https://commons.wikimedia.org/wiki/File:Toyota_ALPHARD_Z_2WD_(3BA-AGH40W-PFXLK)_front.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (front three-quarter, grille outline)
+- [Toyota ALPHARD Z 2WD (3BA-AGH40W-PFXLK) rear](https://commons.wikimedia.org/wiki/File:Toyota_ALPHARD_Z_2WD_(3BA-AGH40W-PFXLK)_rear.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (rear three-quarter)
+- [TOYOTA ALPHARD HYBRID (AH40) China (3)](https://commons.wikimedia.org/wiki/File:TOYOTA_ALPHARD_HYBRID_(AH40)_China_(3).jpg) — Dinkun Chen, CC BY-SA 4.0 (side profile)
+- [Toyota ALPHARD Z 2WD (3BA-AGH40W-PFXLK) interior](https://commons.wikimedia.org/wiki/File:Toyota_ALPHARD_Z_2WD_(3BA-AGH40W-PFXLK)_interior.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)

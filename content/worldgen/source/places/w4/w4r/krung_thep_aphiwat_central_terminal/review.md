@@ -1,14 +1,14 @@
 # Krung Thep Aphiwat Central Terminal exterior review
 
-Reviewed 2026-12-01 against the JICA rail section, department aerial and built entrance photographs. The east overview shows the nearly 600 m layered terminal, long pale roof bays and main arched façade. The aerial view shows the repeated shed skylights and projecting canopy. The west view retains the long glazed platform-side enclosure. The close entry view shows the distinct clock, blue-green glass and darkened passenger gates. All four authored detail levels preserve the long station outline and clock arch. The closest two add ribs, mullions and clock ticks.
+The revised terminal uses the measured 545.49 m main enclosure and 195.77 m overall mapped roof width. The train-shed zone is 147.46 m wide. Its seven bays, southeast notch and offset entrance arch follow the current mapped roof and aerial photograph. Rail reports give 596.6 m by 244 m for the station project. The model retains the reported 43 m height and the pale silver roof, blue-gray bands, dark glazing and round clock seen in the daylight references. [Built aerial](https://www.pattayamail.com/thailandnews/bangkok-central-train-station-undergoes-final-inspection-before-jan-19-launch-421041) · [Mapped terminal](https://www.openstreetmap.org/way/539144057)
 
 | Authored level | Triangles |
-|---|---:|
-| Skyline | 840 |
-| District | 1,632 |
-| Street | 15,426 |
-| Closeup | 29,308 |
+| --- | ---: |
+| Skyline | 936 |
+| District | 2,252 |
+| Street | 14,852 |
+| Closeup | 27,238 |
 
-Source regeneration reproduced SHA-256 `c06061c5d4e6e88dddfd3268406e9ab495dc8607f0f2ee19d535f5682312055f`. The staged CLI import verified SHA-256 `484a754b611c5bc40e8f886c6090a7d6e4a9d71eb85f83bb7646403286350a6f`. The scene validated and completed 30 ticks. The imported master retains shared concrete and painted and standing-seam metal graphs. Eight offline renders were visually inspected using embedded fallback colors. Runtime surface response and live Earth lighting remain to be checked.
+The source regenerated at `sha256:3e1a2cdbf672d0c51e4328a2c15ab8795a821f6aefb5dfd2814f5e63b414b443`. The verified runtime hash is `sha256:2341a72e198ec514ec173efdbb4ea2bc71fa873c53fe48261639376963842985`. The portable scene validated and completed 30 simulation ticks. The source includes shared metal and concrete graphs, the east gate and recessed rail portal faces. [Geometry preview](preview.png)
 
-The placement uses OSM station way 539144057 and the direction from east gates 1 to 2. The portal and clock face compass 111.5 degrees. The measured railway reports constrain the outer envelope. Site grade, actual overlap and clearances are still unverified because the relevant standard map raster and native vector tile are absent locally. The terminal is outside Thailand's World Heritage properties.
+The native context and north railway view show the aligned terminal and its intact approaches. The three surveyed east shelter footprints use open canopies with slender columns. The final matched gate and walk-under views show the clear apron and glazed passenger entrance. The settled east gate readings are 4.294 to 4.344 m against the 4.2 m model datum. The western shelter, flyover and rail approaches remain native. Platform interiors and track entry heights are simplified. [Native placement review](native-placement-review.json)

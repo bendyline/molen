@@ -1,52 +1,68 @@
 /**
  * Playing a clip back in an Earth view (`mountEarthView({ playback: { clip } })`): the clock that
- * moves through it, and the cameras that watch it. The view poses its own passive world from the
- * clip each frame and draws it with its own visuals (see earth-view.ts); this module decides the
- * time and the camera.
+ * moves through it, the span it keeps to, and the camera that watches it. The view poses its own
+ * passive world from the clip each frame and draws it with its own visuals (see earth-view.ts);
+ * this module decides the time and the camera.
  *
- * Cameras:
- * - `recorded`: the camera the player saw, blended between frames except across a cut.
- * - `chase`: behind the player's vehicle (or the walker), turning with it: the stage's `follow`.
- * - `flyby`: beside the way ahead, watching the subject come and go: the stage's `flyby`.
- * - `orbit`: circling the subject slowly, a full turn a half minute.
+ * The camera is a replay camera (replay-camera.ts): a profile (`recorded`, `cockpit`, `chase`,
+ * `front`, `flyby`, `orbit`, `cinematic`) or a host's own shot list, with the viewer's `adjust`
+ * (a drag round the subject, a look from the seat, a zoom). With `interactive` the view's own
+ * pointer moves it: a drag turns it, the wheel or a pinch zooms. Every camera is a function of
+ * clip time, so a frame after a seek is the frame playing would have reached, and an export
+ * (`createClipVideoSource`) films what the preview showed.
  *
- * The subject is what the player was in (the vehicle the `world-player` entity was mounted in),
- * or the walker's own figure. Every camera but `recorded` reads it from the clip, so it works for
- * any clip with a player in it. All of them are functions of clip time and the frames before it:
- * seeking resets the eased ones, so a camera after a seek starts where it would from a cut.
+ * The `range` is the span played and exported: a looping playback starts again at its `from`,
+ * and `play` from outside it starts there. Seeking is free of it, so a host can scrub the whole
+ * clip while it moves the ends.
  *
- * Related: clip.ts (the clip), stage-shots.ts (follow and fly-by cameras), earth-view.ts.
+ * Posing happens at sample times: the clip's world holds a state every 1/`sampleRate` seconds
+ * and is not interpolated, so the camera, the figures and the clocks are taken at the same
+ * instant as the entities (a cockpit no longer runs half a sample ahead of its aircraft).
+ *
+ * Related: clip.ts (the clip), replay-camera.ts (cameras), replay-subject.ts (what is watched),
+ * replay-director.ts (the cinematic cut), earth-view.ts (the view's side), clip-export.ts.
  */
 
+import type { WalkerView } from '@bendyline/molen-ambient/client';
 import type { AssetProvider } from '@bendyline/molen-client';
 import type { AudioTimelineBatch } from '@bendyline/molen-client/audio';
-import { Aircraft } from '@bendyline/molen-kernel/aircraft';
-import { Mounted } from '@bendyline/molen-kernel/vehicles';
-import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
 import { worldToWgs84 } from '@bendyline/molen-terrain/kernel';
-import type { EarthClip, EarthClipCamera } from './clip';
-import { StageShotCamera, type StageShotScene, type StageShotSubject } from './stage-shots';
+import type { EarthClip } from './clip';
+import {
+  EARTH_REPLAY_PROFILES,
+  type EarthClipRange,
+  type EarthReplayAdjust,
+  EarthReplayCamera,
+  type EarthReplayCameraSpec,
+  type EarthReplayPlan,
+  type EarthReplayProfile,
+  type EarthReplayScene,
+  earthReplayShotAt,
+  earthReplaySpec,
+  planEarthReplay,
+} from './replay-camera';
+import { directEarthReplay } from './replay-director';
+import { EARTH_CLIP_PLAYER } from './replay-subject';
 
-/** How a playback is watched (see the module comment). */
-export type EarthPlaybackCamera = 'recorded' | 'chase' | 'flyby' | 'orbit';
+/** How a playback is watched: a replay profile (see replay-camera.ts). */
+export type EarthPlaybackCamera = EarthReplayProfile;
 
 /** The playback cameras, in the order a host offers them. */
-export const EARTH_PLAYBACK_CAMERAS: readonly EarthPlaybackCamera[] = [
-  'recorded',
-  'chase',
-  'flyby',
-  'orbit',
-];
+export const EARTH_PLAYBACK_CAMERAS: readonly EarthPlaybackCamera[] = EARTH_REPLAY_PROFILES;
 
 /** `mountEarthView`'s `playback` option. */
 export interface EarthPlaybackOptions {
   clip: EarthClip;
-  /** The camera to start with (default `recorded`). */
-  camera?: EarthPlaybackCamera;
+  /** The camera to start with: a profile or a spec (default `recorded`). */
+  camera?: EarthPlaybackCamera | EarthReplayCameraSpec;
   /** Start playing at once (default true). */
   autoplay?: boolean;
-  /** Start again from the beginning at the end (default true). */
+  /** Start again from the range's start at its end (default true). */
   loop?: boolean;
+  /** The span to play (default the whole clip). */
+  range?: Partial<EarthClipRange>;
+  /** The view's pointer moves the camera: a drag turns it, the wheel zooms (default false). */
+  interactive?: boolean;
 }
 
 /** A clip playing in a view: `view.playback`. */
@@ -60,7 +76,16 @@ export interface EarthPlayback {
   readonly loop: boolean;
   /** Playback speed: 1 is as recorded. */
   readonly rate: number;
+  /** The profile in use (`cinematic` for a director's cut; `recorded` for a host's shot list). */
   readonly camera: EarthPlaybackCamera;
+  /** The camera in full: profile or shots, and the viewer's adjust. */
+  readonly cameraSpec: EarthReplayCameraSpec;
+  /** The camera's shots and cuts over this clip. */
+  readonly plan: EarthReplayPlan;
+  /** The span played and exported. */
+  readonly range: EarthClipRange;
+  /** Whether the view's pointer moves the camera. */
+  readonly interactive: boolean;
   play(): void;
   pause(): void;
   /** Go to `time` seconds (clamped to the clip): a cut, so eased cameras start afresh. */
@@ -70,21 +95,39 @@ export interface EarthPlayback {
    * were. For stepping a playback frame by frame (an export, a scripted sequence).
    */
   setTime(time: number): void;
-  setCamera(camera: EarthPlaybackCamera): void;
+  /** A profile (the adjust is cleared) or a spec (its own adjust, if any, is kept). */
+  setCamera(camera: EarthPlaybackCamera | EarthReplayCameraSpec): void;
+  /** Replace the viewer's adjust (undefined: as the shot frames it). */
+  setAdjust(adjust: EarthReplayAdjust | undefined): void;
+  /** Add to the adjust: degrees round and up, zoom and distance as factors. */
+  adjustBy(delta: EarthReplayAdjust): void;
+  /**
+   * A viewer's drag, as the view's own pointer moves an interactive camera: `right` and `down`
+   * degrees of drag, and a zoom factor. Round a subject the camera goes the way of the drag
+   * (down raises it); from a seat the look turns with it, as a mouse look does.
+   */
+  drag(right: number, down: number, zoom?: number): void;
+  setInteractive(interactive: boolean): void;
+  /** Set the span; a part left out stays. Undefined plays the whole clip again. */
+  setRange(range: Partial<EarthClipRange> | undefined): void;
   setLoop(loop: boolean): void;
   setRate(rate: number): void;
 }
 
 /**
- * Where a playback view of `clip` should first stream its ground: the place of the clip's first
- * camera, as `mountEarthView`'s `camera` takes it (the view's frame comes from the clip).
+ * Where a playback view of `clip` should first stream its ground: the place of the clip's camera
+ * at `time` (default its start), as `mountEarthView`'s `camera` takes it (the view's frame comes
+ * from the clip).
  */
-export function earthClipStart(clip: EarthClip): {
+export function earthClipStart(
+  clip: EarthClip,
+  time = 0,
+): {
   latitude: number;
   longitude: number;
   range: number;
 } {
-  const [x, , z] = clip.camera(0)?.position ?? [0, 0, 0];
+  const [x, , z] = clip.camera(time)?.position ?? [0, 0, 0];
   const [longitude, latitude] = worldToWgs84(clip.frame.metersPerUnit, x, z);
   return { latitude, longitude, range: 200 };
 }
@@ -114,9 +157,12 @@ export interface PlaybackReadiness {
 export interface PlaybackOffline {
   /** The view's canvas, drawn at the size `begin` set. */
   readonly canvas: HTMLCanvasElement;
-  /** Stop the view's own frame loop and draw at `width` × `height` CSS pixels. */
-  begin(size: { width: number; height: number }): void;
-  /** Give the view its frame loop and its canvas size back. */
+  /**
+   * Stop the view's own frame loop and draw at `width` × `height` CSS pixels, at `quality` (the
+   * view's own when absent) and with the renderer's work admitted as at an arrival.
+   */
+  begin(size: { width: number; height: number; quality?: string }): void;
+  /** Give the view its frame loop, its canvas size and its quality back. */
   end(): void;
   /** Pose everything for the playback's current time, `dt` seconds after the previous frame. */
   pose(dt: number): void;
@@ -128,13 +174,15 @@ export interface PlaybackOffline {
   /** Finish one-time work a first frame starts (building material bakes). */
   settle(): Promise<void>;
   /**
-   * Hear the clip frame by frame at `fps` (the clip's world posed, its events heard again, the
-   * listener at the camera) and return what the view's sound would have played, with the clips'
-   * loader; undefined without content packs' sound banks. Resets the eased cameras.
+   * Hear the clip frame by frame at `fps` from `from` to `to` seconds (the clip's world posed, its
+   * events heard again, the listener at the camera) and return what the view's sound would have
+   * played, with the clips' loader; undefined without content packs' sound banks. The timeline's
+   * clock starts at `from`. Resets the eased cameras.
    */
   recordAudio(
     fps: number,
     signal: AbortSignal,
+    span?: { from: number; to: number },
   ): Promise<{ batches: readonly AudioTimelineBatch[]; provider: AssetProvider } | undefined>;
 }
 
@@ -144,38 +192,21 @@ export interface PlaybackPose {
   lookAt: [number, number, number];
   direction: [number, number, number];
   rotation?: [number, number, number, number];
-  /** Vertical field of view, degrees, when the recorded view was zoomed. */
+  /** Vertical field of view, degrees. */
   fov?: number;
 }
 
-const PLAYER = 'world-player';
-const Vehicle = componentHandle('vehicle');
-const Boat = componentHandle('boat');
-/** Seconds of the clip a velocity is measured over. */
-const VELOCITY_SPAN = 0.1;
-/** Radians a second the orbit camera turns. */
-const ORBIT_RATE = (2 * Math.PI) / 30;
-
-interface Spec {
-  length?: number;
-  width?: number;
-  span?: number;
-  beam?: number;
-  height?: number;
-}
-
-/** The clock and camera choice of one playback, with the cameras' eased state. */
+/** The clock, span and camera of one playback. */
 export class ClipPlayer implements EarthPlayback {
   readonly clip: EarthClip;
   private t = 0;
   private isPlaying: boolean;
   private looping: boolean;
   private speed = 1;
-  private kind: EarthPlaybackCamera;
-  private shot: StageShotCamera | undefined;
-  private shotFor: EarthPlaybackCamera | undefined;
-  private lastPoseTime: number | undefined;
-  private orbitStart: number | undefined;
+  private spec: EarthReplayCameraSpec;
+  private span: EarthClipRange;
+  private isInteractive: boolean;
+  private replay: EarthReplayCamera | undefined;
   /** Bound by the view that plays this clip, for exporters. @internal */
   offline: PlaybackOffline | undefined;
 
@@ -183,7 +214,11 @@ export class ClipPlayer implements EarthPlayback {
     this.clip = options.clip;
     this.isPlaying = options.autoplay !== false;
     this.looping = options.loop !== false;
-    this.kind = options.camera ?? 'recorded';
+    this.spec = earthReplaySpec(options.camera);
+    this.isInteractive = options.interactive === true;
+    this.span = { from: 0, to: this.clip.duration };
+    if (options.range !== undefined) this.setRange(options.range);
+    this.t = this.span.from;
   }
 
   get duration(): number {
@@ -202,33 +237,103 @@ export class ClipPlayer implements EarthPlayback {
     return this.speed;
   }
   get camera(): EarthPlaybackCamera {
-    return this.kind;
+    return this.spec.shots !== undefined && this.spec.shots.length > 0
+      ? 'recorded'
+      : (this.spec.profile ?? 'recorded');
+  }
+  get cameraSpec(): EarthReplayCameraSpec {
+    return earthReplaySpec(this.spec);
+  }
+  get plan(): EarthReplayPlan {
+    return this.camera_().plan;
+  }
+  get range(): EarthClipRange {
+    return { ...this.span };
+  }
+  get interactive(): boolean {
+    return this.isInteractive;
+  }
+
+  /** The time things are posed at: the sample in force (entities are not interpolated). */
+  get poseTime(): number {
+    const rate = this.clip.sampleRate ?? 30;
+    return Math.min(this.clip.duration, Math.floor(this.t * rate + 1e-6) / rate);
   }
 
   play(): void {
-    // Playing from the end starts again.
-    if (this.t >= this.clip.duration) this.seek(0);
+    // Playing from the end of the span, or from outside it, starts at its beginning.
+    if (this.t >= this.span.to - 1e-9 || this.t < this.span.from - 1e-9) this.seek(this.span.from);
     this.isPlaying = true;
   }
   pause(): void {
     this.isPlaying = false;
   }
   seek(time: number): void {
-    const next = Math.max(0, Math.min(this.clip.duration, Number.isFinite(time) ? time : 0));
-    if (next !== this.t) this.resetCameras();
+    const next = this.clamp(time);
+    if (next !== this.t) this.replay?.reset();
     this.t = next;
   }
-  /**
-   * Move to `time` without resetting the eased cameras, as playing would: an exporter stepping
-   * frame by frame. (`seek` is a cut.)
-   */
   setTime(time: number): void {
-    this.t = Math.max(0, Math.min(this.clip.duration, Number.isFinite(time) ? time : 0));
+    this.t = this.clamp(time);
   }
-  setCamera(camera: EarthPlaybackCamera): void {
-    if (camera === this.kind) return;
-    this.kind = camera;
-    this.resetCameras();
+  setCamera(camera: EarthPlaybackCamera | EarthReplayCameraSpec): void {
+    const next = earthReplaySpec(camera);
+    const sameShots = next.shots === undefined && this.spec.shots === undefined;
+    const sameCut =
+      next.profile !== 'cinematic' ||
+      JSON.stringify(next.cinematic ?? {}) === JSON.stringify(this.spec.cinematic ?? {});
+    if (sameShots && sameCut && next.profile === this.spec.profile) {
+      // The same camera: only the adjust may change, which needs no new plan.
+      this.spec = next;
+      return;
+    }
+    this.spec = next;
+    this.replay = undefined;
+  }
+  setAdjust(adjust: EarthReplayAdjust | undefined): void {
+    const next: EarthReplayCameraSpec = { ...this.spec };
+    delete next.adjust;
+    if (adjust !== undefined) next.adjust = { ...adjust };
+    this.spec = next;
+  }
+  adjustBy(delta: EarthReplayAdjust): void {
+    const now = this.spec.adjust ?? {};
+    const pitch = (now.pitch ?? 0) + (delta.pitch ?? 0);
+    this.setAdjust({
+      yaw: wrapDegrees((now.yaw ?? 0) + (delta.yaw ?? 0)),
+      pitch: Math.max(-80, Math.min(80, pitch)),
+      zoom: Math.max(0.5, Math.min(8, (now.zoom ?? 1) * (delta.zoom ?? 1))),
+      distance: Math.max(0.4, Math.min(4, (now.distance ?? 1) * (delta.distance ?? 1))),
+    });
+  }
+  drag(right: number, down: number, zoom = 1): void {
+    const shot = earthReplayShotAt(this.plan.shots, this.poseTime)?.shot;
+    const seat = shot?.kind === 'seat';
+    this.adjustBy({
+      yaw: Number.isFinite(right) ? right : 0,
+      // Round a subject, down raises the camera; from a seat, down looks down.
+      pitch: (Number.isFinite(down) ? down : 0) * (seat ? -1 : 1),
+      zoom: Number.isFinite(zoom) && zoom > 0 ? zoom : 1,
+    });
+  }
+  setInteractive(interactive: boolean): void {
+    this.isInteractive = interactive;
+  }
+  setRange(range: Partial<EarthClipRange> | undefined): void {
+    const duration = this.clip.duration;
+    const rate = this.clip.sampleRate ?? 30;
+    const snap = (t: number): number => Math.round(t * rate) / rate;
+    const from = snap(Math.max(0, Math.min(duration, range?.from ?? (range ? this.span.from : 0))));
+    const to = snap(
+      Math.max(0, Math.min(duration, range?.to ?? (range ? this.span.to : duration))),
+    );
+    const next = from < to ? { from, to } : { from: Math.min(from, to), to: Math.max(from, to) };
+    if (next.to - next.from < 1 / rate) next.to = Math.min(duration, next.from + 1 / rate);
+    const changed = next.from !== this.span.from || next.to !== this.span.to;
+    this.span = next;
+    // The director keeps its cuts clear of the range's ends: a new range is a new plan.
+    if (changed && this.spec.profile === 'cinematic' && this.spec.shots === undefined)
+      this.replay = undefined;
   }
   setLoop(loop: boolean): void {
     this.looping = loop;
@@ -241,206 +346,78 @@ export class ClipPlayer implements EarthPlayback {
   advance(dt: number): void {
     if (!this.isPlaying || !(dt > 0)) return;
     let t = this.t + dt * this.speed;
-    const duration = this.clip.duration;
-    if (t >= duration) {
-      if (this.looping && duration > 0) {
-        t %= duration;
-        this.resetCameras();
+    const { from, to } = this.span;
+    // Inside the span it wraps or stops at its end; scrubbed past it, at the clip's.
+    const end = this.t <= to + 1e-9 ? to : this.clip.duration;
+    if (t >= end) {
+      if (this.looping && end - from > 0) {
+        t = from + ((t - from) % (end - from));
+        this.replay?.reset();
       } else {
-        t = duration;
+        t = end;
         this.isPlaying = false;
       }
     }
     this.t = t;
   }
 
-  /**
-   * The camera at the current time, for a view whose world the clip was just applied to. Falls
-   * back to the recorded camera while the chosen one has no subject.
-   */
-  pose(world: World, scene: Omit<StageShotScene, 'subject'>): PlaybackPose | undefined {
-    const t = this.t;
-    const dt = this.lastPoseTime === undefined ? 0 : Math.max(0, t - this.lastPoseTime);
-    this.lastPoseTime = t;
-    if (this.kind !== 'recorded') {
-      const subject = clipSubject(this.clip, t, world);
-      if (subject !== undefined) {
-        const pose = this.subjectPose(t, dt, subject, scene);
-        if (pose !== undefined) return pose;
-      }
-    }
-    const recorded = this.clip.camera(t);
-    return recorded === undefined ? undefined : cameraPose(recorded);
+  /** The camera at the pose time, from the view's projection and ground. */
+  pose(scene: EarthReplayScene): PlaybackPose | undefined {
+    return this.camera_().pose(this.poseTime, scene, this.spec.adjust);
   }
 
-  private subjectPose(
-    t: number,
-    dt: number,
-    subject: StageShotSubject,
-    scene: Omit<StageShotScene, 'subject'>,
-  ): PlaybackPose | undefined {
-    if (this.kind === 'orbit') {
-      this.orbitStart ??= t;
-      const distance = Math.max(15, 3 * subject.size.length);
-      const angle = subject.heading + Math.PI + (t - this.orbitStart) * ORBIT_RATE;
-      const ground = scene.groundHeight(subject.center[0], subject.center[2]);
-      const position: [number, number, number] = [
-        subject.center[0] + Math.sin(angle) * distance,
-        Math.max(subject.center[1] + distance * 0.35, (ground ?? -Infinity) + 1.5),
-        subject.center[2] - Math.cos(angle) * distance,
-      ];
-      return lookPose(position, [...subject.center]);
+  /** The replay camera for the current spec, planned on first use. */
+  private camera_(): EarthReplayCamera {
+    if (this.replay === undefined) {
+      const plan = planEarthReplay(this.clip, this.spec, this.span, directEarthReplay);
+      this.replay = new EarthReplayCamera(this.clip, this.spec, plan);
     }
-    if (this.shot === undefined || this.shotFor !== this.kind) {
-      this.shot = new StageShotCamera(
-        this.kind === 'chase'
-          ? { kind: 'follow', on: PLAYER, at: 0 }
-          : { kind: 'flyby', on: PLAYER, at: 0 },
-      );
-      this.shotFor = this.kind;
-    }
-    const pose = this.shot.pose(t, dt, {
-      ...scene,
-      subject: (id) => (id === PLAYER ? subject : undefined),
-    });
-    return pose === undefined ? undefined : lookPose(pose.position, pose.lookAt);
+    return this.replay;
   }
 
-  private resetCameras(): void {
-    this.shot = undefined;
-    this.shotFor = undefined;
-    this.lastPoseTime = undefined;
-    this.orbitStart = undefined;
+  private clamp(time: number): number {
+    return Math.max(0, Math.min(this.clip.duration, Number.isFinite(time) ? time : 0));
   }
 }
+
+function wrapDegrees(degrees: number): number {
+  const wrapped = ((degrees % 360) + 540) % 360;
+  return wrapped - 180;
+}
+
+/** Eye height of a figure anchored at its feet, and over its pelvis (a rider), meters. */
+const FIGURE_EYE = 1.6;
+const PELVIS_EYE = 0.75;
+/** Nearer than this to a hidden figure's eye, the camera is in its head: it stays hidden. */
+const IN_THE_HEAD = 0.9;
 
 /**
- * What the player was at `t`, as a shot sees it: the vehicle or aircraft they rode, else their
- * figure on foot. Read from `world`, which the clip was applied to at `t`, and from the clip for
- * velocity. Undefined when the clip has neither.
+ * The figures to draw from `camera`: the player's body, listed hidden where the view did not
+ * draw it (first person, a cockpit), shown again unless the camera is in its head. Figures in
+ * `keepHidden` stay hidden (someone seated in a vehicle whose model is not drawn yet).
  */
-export function clipSubject(
-  clip: EarthClip,
-  t: number,
-  world: World,
-): StageShotSubject | undefined {
-  const vehicle = world.get(PLAYER, Mounted)?.vehicle;
-  const transform = vehicle !== undefined ? world.get(vehicle, Transform) : undefined;
-  if (vehicle !== undefined && transform !== undefined) {
-    const spec = (
-      (world.get(vehicle, Aircraft) ?? world.get(vehicle, Vehicle) ?? world.get(vehicle, Boat)) as
-        | { spec?: Spec }
-        | undefined
-    )?.spec;
-    const size = {
-      length: spec?.length ?? 4.5,
-      span: spec?.span ?? spec?.width ?? spec?.beam ?? 2,
-      height: spec?.height ?? 1.5,
-    };
-    const earlier = clip.get(vehicle, 'transform', Math.max(0, t - VELOCITY_SPAN)) as
-      | { pos: readonly number[] }
-      | undefined;
-    return subjectFrom(
-      transform.pos,
-      transform.rot,
-      earlier?.pos,
-      Math.min(t, VELOCITY_SPAN),
-      size,
-      world.has(vehicle, Aircraft),
+export function playbackFigureViews(
+  figures: readonly WalkerView[],
+  camera: readonly [number, number, number],
+  keepHidden?: ReadonlySet<string>,
+): readonly WalkerView[] {
+  let changed = false;
+  const out = figures.map((view) => {
+    if (keepHidden?.has(view.id)) {
+      if (view.hidden) return view;
+      changed = true;
+      return { ...view, hidden: true };
+    }
+    if (!view.hidden || view.id !== EARTH_CLIP_PLAYER) return view;
+    const lift = view.anchor === 'eye' ? 0 : view.anchor === 'pelvis' ? PELVIS_EYE : FIGURE_EYE;
+    const distance = Math.hypot(
+      camera[0] - view.pos[0],
+      camera[1] - (view.pos[1] + lift),
+      camera[2] - view.pos[2],
     );
-  }
-  const figure = clip.figures(t).find((view) => view.id === PLAYER);
-  if (figure === undefined) return undefined;
-  const earlier = clip.figures(Math.max(0, t - VELOCITY_SPAN)).find((view) => view.id === PLAYER);
-  return subjectFrom(
-    figure.pos,
-    figure.rot,
-    earlier?.pos,
-    Math.min(t, VELOCITY_SPAN),
-    { length: 0.6, span: 0.6, height: 1.8 },
-    false,
-  );
-}
-
-function subjectFrom(
-  pos: readonly number[],
-  rot: readonly number[],
-  earlier: readonly number[] | undefined,
-  span: number,
-  size: StageShotSubject['size'],
-  aircraft: boolean,
-): StageShotSubject {
-  const position: [number, number, number] = [pos[0] ?? 0, pos[1] ?? 0, pos[2] ?? 0];
-  const rotation: [number, number, number, number] = [
-    rot[0] ?? 0,
-    rot[1] ?? 0,
-    rot[2] ?? 0,
-    rot[3] ?? 1,
-  ];
-  const forward = rotateZ(rotation);
-  const up = rotateY(rotation);
-  const half = size.height / 2;
-  const velocity: [number, number, number] =
-    earlier !== undefined && span > 0
-      ? [
-          (position[0] - (earlier[0] ?? position[0])) / span,
-          (position[1] - (earlier[1] ?? position[1])) / span,
-          (position[2] - (earlier[2] ?? position[2])) / span,
-        ]
-      : [0, 0, 0];
-  return {
-    position,
-    center: [position[0] + up[0] * half, position[1] + up[1] * half, position[2] + up[2] * half],
-    // Compass: clockwise from north (-Z) toward east (+X).
-    heading: Math.atan2(forward[0], -forward[2]),
-    rotation,
-    velocity,
-    size,
-    aircraft,
-  };
-}
-
-/** Local +Z turned by a unit quaternion. */
-function rotateZ(q: readonly [number, number, number, number]): [number, number, number] {
-  const [x, y, z, w] = q;
-  return [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)];
-}
-
-/** Local +Y turned by a unit quaternion. */
-function rotateY(q: readonly [number, number, number, number]): [number, number, number] {
-  const [x, y, z, w] = q;
-  return [2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)];
-}
-
-/** A recorded camera as a view pose (a rotation keeps its own up; a look point takes world up). */
-export function cameraPose(camera: EarthClipCamera): PlaybackPose {
-  const position: [number, number, number] = [...camera.position];
-  const lens = camera.fov !== undefined ? { fov: camera.fov } : {};
-  if (camera.rotation !== undefined) {
-    // Cameras look down their local -Z.
-    const back = rotateZ(camera.rotation);
-    const direction: [number, number, number] = [-back[0], -back[1], -back[2]];
-    return {
-      position,
-      lookAt: [position[0] + direction[0], position[1] + direction[1], position[2] + direction[2]],
-      direction,
-      rotation: [...camera.rotation],
-      ...lens,
-    };
-  }
-  return {
-    ...lookPose(position, camera.lookAt ?? [position[0], position[1], position[2] - 1]),
-    ...lens,
-  };
-}
-
-function lookPose(
-  position: [number, number, number],
-  lookAt: [number, number, number],
-): PlaybackPose {
-  const dx = lookAt[0] - position[0];
-  const dy = lookAt[1] - position[1];
-  const dz = lookAt[2] - position[2];
-  const span = Math.hypot(dx, dy, dz) || 1;
-  return { position, lookAt, direction: [dx / span, dy / span, dz / span] };
+    if (distance < IN_THE_HEAD) return view;
+    changed = true;
+    return { ...view, hidden: false };
+  });
+  return changed ? out : figures;
 }

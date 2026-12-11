@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { InputMap } from '../src/input';
+import { type InputGamepad, InputMap } from '../src/input';
 import {
   NAVIGATION_ACTIONS as A,
   NavigationInputSource,
@@ -7,6 +7,7 @@ import {
 } from '../src/navigation/input-source';
 import { NavigationPointer } from '../src/navigation/pointer';
 import { createTouchJoystick, TouchStick } from '../src/navigation/touch-joystick';
+import { createTouchButtonZone } from '../src/navigation/touch-lever';
 
 type Listener = (event: never) => void;
 
@@ -64,6 +65,16 @@ const pointer = (pointerId: number, clientX: number, clientY: number, extra = {}
 });
 
 describe('navigation pointer gestures', () => {
+  it('keeps presses and drags on its surface from selecting it', () => {
+    const surface = Object.assign(new FakeSurface(), { style: { touchAction: 'none' } });
+    new NavigationPointer(surface);
+    expect(surface.style).toEqual({
+      touchAction: 'none',
+      webkitUserSelect: 'none',
+      userSelect: 'none',
+      webkitTouchCallout: 'none',
+    });
+  });
   it('does not select markers with a secondary click or a two-finger gesture', () => {
     const surface = new FakeSurface();
     const gestures = new NavigationPointer(surface, { now: () => 0 });
@@ -165,7 +176,11 @@ describe('navigation input source', () => {
         removeEventListener: documentTarget.removeEventListener.bind(documentTarget),
       },
     });
-    const source = new NavigationInputSource({ element: surface, profile: 'walk' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'walk',
+      progressiveKeys: false,
+    });
     surface.emit('keydown', { code: 'KeyW' });
     expect(source.read(0).move.forward).toBe(1);
     windowTarget.emit('blur', {});
@@ -233,6 +248,28 @@ describe('navigation input source', () => {
     expect(source.read(0).boost ?? 0).toBe(0);
     source.dispose();
   });
+  it.each(['walk', 'pilot'] as const)('toggles the autopilot once per X press in %s', (profile) => {
+    const surface = new FakeSurface();
+    const source = new NavigationInputSource({ element: surface, profile });
+    surface.emit('keydown', { code: 'KeyX' });
+    surface.emit('keydown', { code: 'KeyX', repeat: true });
+    expect(source.read(0).autopilot).toBe(1);
+    expect(source.read(0).autopilot ?? 0).toBe(0);
+    surface.emit('keyup', { code: 'KeyX' });
+    surface.emit('keydown', { code: 'KeyX' });
+    surface.emit('blur', {});
+    expect(source.read(0).autopilot ?? 0).toBe(0);
+    source.dispose();
+  });
+  it('has no autopilot key in a car, in orbit or in the free camera', () => {
+    for (const profile of ['drive', 'orbit', 'fly'] as const) {
+      const surface = new FakeSurface();
+      const source = new NavigationInputSource({ element: surface, profile });
+      surface.emit('keydown', { code: 'KeyX' });
+      expect(source.read(0).autopilot ?? 0).toBe(0);
+      source.dispose();
+    }
+  });
   it('combines keys, gamepad sticks and gestures, and counts interact presses', () => {
     const surface = new FakeSurface();
     const pad = {
@@ -245,6 +282,7 @@ describe('navigation input source', () => {
     };
     const source = new NavigationInputSource({
       element: surface,
+      progressiveKeys: false,
       profile: 'walk',
       getGamepads: () => [pad],
       gamepadLookSpeed: 100,
@@ -301,7 +339,11 @@ describe('navigation input source', () => {
 
   it('switches bindings per mode: E climbs in the free camera and sidesteps on foot, where R interacts', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'fly' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'fly',
+      progressiveKeys: false,
+    });
     surface.emit('keydown', { code: 'KeyE' });
     expect(source.read(0).move.up).toBe(1);
     surface.emit('keyup', { code: 'KeyE' });
@@ -326,9 +368,64 @@ describe('navigation input source', () => {
     source.dispose();
   });
 
+  it('ascends and descends with C/Z and the triggers in the camera profiles, not when flying', () => {
+    const surface = new FakeSurface();
+    const pads: InputGamepad[] = [];
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'orbit',
+      getGamepads: () => pads,
+    });
+    expect(source.read(0).ascend).toBeUndefined();
+    surface.emit('keydown', { code: 'KeyC' });
+    const rising = source.read(0);
+    expect(rising.ascend).toBe(1);
+    // Q/E stay Orbit's zoom along the view.
+    expect(rising.move.up).toBe(0);
+    surface.emit('keyup', { code: 'KeyC' });
+    surface.emit('keydown', { code: 'KeyZ' });
+    expect(source.read(0).ascend).toBe(-1);
+    surface.emit('keyup', { code: 'KeyZ' });
+    // A profile change releases held keys.
+    source.setProfile('fly');
+    surface.emit('keydown', { code: 'KeyZ' });
+    expect(source.read(0).ascend).toBe(-1);
+    surface.emit('keyup', { code: 'KeyZ' });
+    expect(source.read(0).ascend).toBeUndefined();
+    // Flying an aircraft, C is more power.
+    source.setProfile('pilot');
+    surface.emit('keydown', { code: 'KeyC' });
+    const flying = source.read(0);
+    expect(flying.ascend).toBeUndefined();
+    expect(flying.pilot?.throttle).toBe(1);
+    surface.emit('keyup', { code: 'KeyC' });
+    source.setProfile('orbit');
+    const buttons = Array.from({ length: 12 }, () => ({ pressed: false, value: 0 }));
+    pads.push({
+      id: 'Xbox controller',
+      index: 0,
+      connected: true,
+      mapping: 'standard',
+      axes: [0, 0, 0, 0],
+      buttons,
+    });
+    expect(source.read(0).ascend).toBeUndefined();
+    // The right trigger climbs, the left sinks.
+    buttons[7] = { pressed: true, value: 1 };
+    expect(source.read(0).ascend).toBe(1);
+    buttons[7] = { pressed: false, value: 0 };
+    buttons[6] = { pressed: true, value: 1 };
+    expect(source.read(0).ascend).toBe(-1);
+    source.dispose();
+  });
+
   it('leans a rider with Q/E in a vehicle only, apart from the steering', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'drive' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'drive',
+      progressiveKeys: false,
+    });
     expect(source.read(0).lean).toBeUndefined();
     surface.emit('keydown', { code: 'KeyE' });
     const riding = source.read(0);
@@ -346,7 +443,11 @@ describe('navigation input source', () => {
 
   it('reads flight controls only in the pilot profile, with edge-triggered switches', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'drive' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'drive',
+      progressiveKeys: false,
+    });
     surface.emit('keydown', { code: 'Backspace' });
     expect(source.read(0).recover).toBe(1);
     expect(source.read(0).recover).toBeUndefined();
@@ -482,7 +583,11 @@ describe('navigation input source', () => {
 
   it('sets pilot power with Z/C and leaves Ctrl chords to the browser and the host', () => {
     const surface = new FakeSurface();
-    const source = new NavigationInputSource({ element: surface, profile: 'pilot' });
+    const source = new NavigationInputSource({
+      element: surface,
+      profile: 'pilot',
+      progressiveKeys: false,
+    });
     for (const [code, throttle] of [
       ['KeyC', 1],
       ['KeyZ', -1],
@@ -621,6 +726,7 @@ describe('virtual inputs and the touch stick', () => {
     const map = new InputMap({ bindings: {} });
     const joystick = createTouchJoystick(root.container as never, map);
     const element = root.created[0] as FakeElement;
+    expect(element.style).toMatchObject({ webkitUserSelect: 'none', webkitTouchCallout: 'none' });
     const thumb = (type: string, up: number): void =>
       element.emit(
         type,
@@ -652,6 +758,113 @@ describe('virtual inputs and the touch stick', () => {
     expect(map.value(A.forward)).toBe(0);
     joystick.dispose();
   });
+
+  it('lets go of a thumb whose lift the page never hears, and never refuses a new press', () => {
+    const { container, created, document } = joystickHarness();
+    const map = new InputMap({ bindings: {} });
+    const joystick = createTouchJoystick(container as never, map);
+    const [element, knob] = created as [FakeElement, FakeElement];
+    const thumb = (type: string, id: number, up: number, pointerType = 'touch'): void =>
+      element.emit(
+        type,
+        pointer(id, 72, 72 - up, {
+          pointerType,
+          preventDefault: () => {},
+          stopPropagation: () => {},
+        }),
+      );
+    const walking = (): boolean => map.value(A.forward) > 0;
+    const elsewhere = new FakeElement();
+
+    // The thumb came up while the page was not listening: pressing again takes the stick.
+    thumb('pointerdown', 1, 0);
+    thumb('pointermove', 1, 40);
+    expect(walking()).toBe(true);
+    thumb('pointerdown', 2, 0);
+    expect(walking()).toBe(false);
+    expect(joystick.stick.active).toBe(true);
+    thumb('pointermove', 2, 40);
+    expect(walking()).toBe(true);
+    // The old thumb's events no longer count.
+    thumb('pointerup', 1, 0);
+    thumb('pointermove', 1, 0);
+    expect(walking()).toBe(true);
+
+    // Another finger looking around: the thumb on the stick is still on the screen.
+    document.emit('touchstart', onScreen(element, elsewhere));
+    document.emit('touchend', onScreen(element));
+    expect(walking()).toBe(true);
+    // A touch event without it: it lifted unheard, and any touch anywhere frees the stick.
+    document.emit('touchstart', onScreen(elsewhere));
+    expect(walking()).toBe(false);
+    expect(joystick.stick.active).toBe(false);
+    expect(knob.style.transform).toBe('');
+
+    // The page hidden under a held thumb (an app taking its web view off screen for a moment).
+    thumb('pointerdown', 3, 0);
+    thumb('pointermove', 3, 40);
+    expect(knob.style.transform).not.toBe('');
+    document.visibilityState = 'hidden';
+    document.emit('visibilitychange', {});
+    expect(walking()).toBe(false);
+    expect(knob.style.transform).toBe('');
+    document.visibilityState = 'visible';
+    document.emit('visibilitychange', {});
+
+    // The window losing focus under a held thumb.
+    thumb('pointerdown', 4, 0);
+    thumb('pointermove', 4, 40);
+    document.defaultView.emit('blur', {});
+    expect(walking()).toBe(false);
+
+    // A mouse is not in touch events' lists, so they never end its drag.
+    thumb('pointerdown', 5, 0, 'mouse');
+    thumb('pointermove', 5, 40, 'mouse');
+    document.emit('touchstart', onScreen(elsewhere));
+    expect(walking()).toBe(true);
+    thumb('pointerup', 5, 40, 'mouse');
+    expect(walking()).toBe(false);
+
+    // The page and window are watched only while a thumb is down.
+    expect(document.count()).toBe(0);
+    expect(document.defaultView.count()).toBe(0);
+    joystick.dispose();
+    expect(element.count()).toBe(0);
+  });
+
+  it('frees a console pedal held when the page was hidden, and takes a new press over', () => {
+    const { container, created, document } = joystickHarness();
+    const events: string[] = [];
+    const zone = createTouchButtonZone(container as never, {
+      press: () => events.push('press'),
+      release: () => events.push('release'),
+    });
+    const element = created[0] as FakeElement;
+    const thumb = (type: string, id: number): void =>
+      element.emit(
+        type,
+        pointer(id, 10, 10, {
+          pointerType: 'touch',
+          preventDefault: () => {},
+          stopPropagation: () => {},
+        }),
+      );
+    thumb('pointerdown', 1);
+    document.visibilityState = 'hidden';
+    document.emit('visibilitychange', {});
+    expect(events).toEqual(['press', 'release']);
+    document.visibilityState = 'visible';
+    thumb('pointerdown', 2);
+    thumb('pointerdown', 3);
+    expect(events).toEqual(['press', 'release', 'press', 'release', 'press']);
+    thumb('pointerup', 2);
+    expect(events.at(-1)).toBe('press');
+    thumb('pointerup', 3);
+    expect(events.at(-1)).toBe('release');
+    zone.dispose();
+    expect(element.count()).toBe(0);
+    expect(document.count()).toBe(0);
+  });
 });
 
 /** A DOM element just big enough for `createTouchJoystick`. */
@@ -663,22 +876,39 @@ class FakeElement extends FakeSurface {
   append(...children: FakeElement[]): void {
     this.children.push(...children);
   }
+  contains(node: unknown): boolean {
+    return node === this || this.children.some((child) => child.contains(node));
+  }
   remove(): void {}
   override getBoundingClientRect() {
     return { left: 0, top: 0, width: 144, height: 144 };
   }
 }
 
-/** A container whose document makes `FakeElement`s, listing them in `created`. */
-function joystickHarness(): { container: FakeElement; created: FakeElement[] } {
-  const created: FakeElement[] = [];
-  const container = new FakeElement();
-  container.ownerDocument = {
-    createElement: () => {
-      const element = new FakeElement();
-      created.push(element);
-      return element;
-    },
-  } as never;
-  return { container, created };
+/** A document that makes `FakeElement`s (listed in `created`), can be hidden, and has a window. */
+class FakeDocument extends FakeSurface {
+  visibilityState: 'visible' | 'hidden' = 'visible';
+  readonly defaultView = new FakeSurface();
+  readonly created: FakeElement[] = [];
+  createElement(): FakeElement {
+    const element = new FakeElement();
+    element.ownerDocument = this as never;
+    this.created.push(element);
+    return element;
+  }
 }
+
+/** A container in a `FakeDocument`, whose elements are listed in `created`. */
+function joystickHarness(): {
+  container: FakeElement;
+  created: FakeElement[];
+  document: FakeDocument;
+} {
+  const document = new FakeDocument();
+  const container = new FakeElement();
+  container.ownerDocument = document as never;
+  return { container, created: document.created, document };
+}
+
+/** A touch event's list of the touches on the screen, by the element each landed on. */
+const onScreen = (...targets: unknown[]) => ({ touches: targets.map((target) => ({ target })) });

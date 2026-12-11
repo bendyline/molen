@@ -15,7 +15,7 @@
 import { encodeAacTrack, supportsWebCodecsAac } from './aac';
 import { createEncoder, probeWebCodecsH264, type WebCodecsH264Profile } from './encoder';
 import { VideoEncodingInterruptedError } from './encoding-interruption';
-import { VIDEO_AUDIO_BITRATE, type VideoQuality } from './options';
+import { bitrateForQuality, VIDEO_AUDIO_BITRATE, type VideoQuality } from './options';
 import { holdScreenWakeLock, watchBackgroundInterruptions } from './settle';
 
 /** A video's sound: rendered once, before its frames, and muxed as AAC. */
@@ -65,6 +65,21 @@ export interface VideoExportProgress {
   secondsLeft?: number;
 }
 
+/**
+ * Where an export's bytes go as they are made, instead of a Blob: a file being written (a File
+ * System Access stream, an app's file through its bridge). Writes come in order, mostly one after
+ * another, coalesced up to 4 MiB; finishing the file rewrites a few bytes near its start, so the
+ * target must take a write at any position. The export waits on `write` promises when more than
+ * 16 MiB are outstanding.
+ */
+export interface VideoOutputSink {
+  write(data: Uint8Array, position: number): void | Promise<void>;
+  /** Every byte is written: the file is `size` bytes long. */
+  close?(size: number): void | Promise<void>;
+  /** The export failed or was cancelled: what was written is not a video. */
+  abort?(reason: unknown): void | Promise<void>;
+}
+
 /** `exportVideo` options. */
 export interface VideoExportOptions {
   /** Bits a pixel (see options.ts); default `high`. */
@@ -81,11 +96,14 @@ export interface VideoExportOptions {
   /** Every `previewEvery`th frame (default 15), after it is encoded: for a preview. */
   onPreview?(canvas: HTMLCanvasElement | OffscreenCanvas, index: number): void;
   previewEvery?: number;
+  /** Write the MP4 here as it is made (see {@link VideoOutputSink}); the result has no Blob. */
+  sink?: VideoOutputSink;
 }
 
-/** A finished export. */
-export interface VideoExportResult {
-  blob: Blob;
+/** A finished export written to a sink: everything a Blob export reports but the Blob. */
+export interface VideoSinkExportResult {
+  /** The file's size, bytes. */
+  bytes: number;
   width: number;
   height: number;
   fps: number;
@@ -100,17 +118,140 @@ export interface VideoExportResult {
   audioSkipped?: string;
 }
 
+/** A finished export. */
+export interface VideoExportResult extends VideoSinkExportResult {
+  blob: Blob;
+}
+
+/** What this `exportVideo` can do, for a host built against an older one. */
+export interface VideoExportFeatures {
+  /** `sink`: the file written as it is made. */
+  readonly sink: boolean;
+  /** `estimateVideoBytes`. */
+  readonly estimate: boolean;
+}
+export const VIDEO_EXPORT_FEATURES: VideoExportFeatures = { sink: true, estimate: true };
+
 /** Frame boundaries the rolling frame rate is measured over. */
 const RATE_WINDOW = 30;
+/** Contiguous writes joined before a sink sees them, bytes. */
+const SINK_COALESCE = 4 * 1024 * 1024;
+/** Outstanding sink bytes past which the export waits for the sink. */
+const SINK_BACKLOG = 16 * 1024 * 1024;
 
 /**
- * Encode `source` into an MP4. Rejects when this browser cannot encode H.264 with WebCodecs, when
- * the source or encoder fails, or with the abort reason when `signal` aborts.
+ * About how big a video will be, bytes: its bitrate (see `bitrateForQuality`) and its sound's, over
+ * its length. A target, not a promise: a calm picture encodes smaller.
  */
+export function estimateVideoBytes(options: {
+  width: number;
+  height: number;
+  seconds: number;
+  quality?: VideoQuality;
+  audio?: boolean;
+}): number {
+  const quality = options.quality ?? 'high';
+  const bits =
+    bitrateForQuality(quality, options.width, options.height) +
+    (options.audio === false ? 0 : VIDEO_AUDIO_BITRATE[quality]);
+  return Math.round(((bits * Math.max(0, options.seconds)) / 8) * 1.01 + 4096);
+}
+
+/** A sink's writes, coalesced, in order, with what is still outstanding. */
+function sinkQueue(sink: VideoOutputSink): {
+  write(data: Uint8Array, position: number): void;
+  readonly pending: number;
+  drain(): Promise<void>;
+} {
+  let chain: Promise<void> = Promise.resolve();
+  let pending = 0;
+  let failure: unknown;
+  let buffer: { position: number; parts: Uint8Array[]; bytes: number } | undefined;
+  const flush = (): void => {
+    if (buffer === undefined) return;
+    const { position, parts, bytes } = buffer;
+    buffer = undefined;
+    let data = parts[0] as Uint8Array;
+    if (parts.length > 1) {
+      data = new Uint8Array(bytes);
+      let at = 0;
+      for (const part of parts) {
+        data.set(part, at);
+        at += part.byteLength;
+      }
+    }
+    pending += bytes;
+    chain = chain.then(async () => {
+      try {
+        if (failure === undefined) await sink.write(data, position);
+      } catch (error) {
+        failure ??= error;
+      } finally {
+        pending -= bytes;
+      }
+    });
+  };
+  return {
+    write(data, position) {
+      if (
+        buffer !== undefined &&
+        position === buffer.position + buffer.bytes &&
+        buffer.bytes + data.byteLength <= SINK_COALESCE
+      ) {
+        buffer.parts.push(data);
+        buffer.bytes += data.byteLength;
+      } else {
+        flush();
+        buffer = { position, parts: [data], bytes: data.byteLength };
+      }
+      if (buffer.bytes >= SINK_COALESCE) flush();
+    },
+    get pending() {
+      return pending + (buffer?.bytes ?? 0);
+    },
+    async drain() {
+      flush();
+      await chain;
+      if (failure !== undefined) throw failure;
+    },
+  };
+}
+
+/**
+ * Encode `source` into an MP4: a Blob, or with `sink` the sink's file. Rejects when this browser
+ * cannot encode H.264 with WebCodecs, when the source, encoder or sink fails, or with the abort
+ * reason when `signal` aborts (a sink then hears `abort`).
+ */
+export function exportVideo(
+  source: VideoFrameSource,
+  options: VideoExportOptions & { sink: VideoOutputSink },
+): Promise<VideoSinkExportResult>;
+export function exportVideo(
+  source: VideoFrameSource,
+  options?: VideoExportOptions,
+): Promise<VideoExportResult>;
 export async function exportVideo(
   source: VideoFrameSource,
   options: VideoExportOptions = {},
-): Promise<VideoExportResult> {
+): Promise<VideoExportResult | VideoSinkExportResult> {
+  try {
+    return await encodeVideo(source, options);
+  } catch (error) {
+    if (options.sink?.abort !== undefined) {
+      try {
+        await options.sink.abort(error);
+      } catch {
+        // The export's own failure is the one to report.
+      }
+    }
+    throw error;
+  }
+}
+
+async function encodeVideo(
+  source: VideoFrameSource,
+  options: VideoExportOptions,
+): Promise<VideoExportResult | VideoSinkExportResult> {
   const signal = options.signal ?? new AbortController().signal;
   const quality = options.quality ?? 'high';
   const { width, height, fps, frameCount } = source;
@@ -167,14 +308,17 @@ export async function exportVideo(
     }
     signal.throwIfAborted();
 
+    const queue = options.sink !== undefined ? sinkQueue(options.sink) : undefined;
     const encoder = createEncoder({
       ...config,
       h264Profile: support.profile,
       spillOutputToBlob: true,
+      ...(queue !== undefined ? { sink: (data, position) => queue.write(data, position) } : {}),
       ...(sound !== undefined
         ? { audio: { numberOfChannels: sound.numberOfChannels, sampleRate: sound.sampleRate } }
         : {}),
     });
+    const hasSound = sound !== undefined;
     try {
       if (sound !== undefined) {
         await encodeAacTrack(
@@ -183,6 +327,8 @@ export async function exportVideo(
           bitrate,
           signal,
         );
+        // The mixed sound is in the file: let it go (a third of a megabyte a second).
+        sound = undefined;
       }
       const previewEvery = Math.max(1, Math.floor(options.previewEvery ?? 15));
       const boundaries: number[] = [];
@@ -208,6 +354,8 @@ export async function exportVideo(
             continue;
           }
           if (index % previewEvery === 0) options.onPreview?.(canvas, index);
+          // A sink that falls behind holds the frames back (its bytes are in memory meanwhile).
+          if (queue !== undefined && queue.pending > SINK_BACKLOG) await queue.drain();
           index++;
           boundaries.push(performance.now());
           if (boundaries.length > RATE_WINDOW + 1) boundaries.shift();
@@ -233,21 +381,28 @@ export async function exportVideo(
         }
       }
       signal.throwIfAborted();
-      const blob = encoder.finalizeBlob
-        ? await encoder.finalizeBlob()
-        : new Blob([await encoder.finalize()], { type: 'video/mp4' });
-      report({ phase: 'finishing', frame: frames, frames, fraction: 1 });
-      return {
-        blob,
+      const summary = {
         width,
         height,
         fps,
         frames,
         duration: frames / fps,
         profile: support.profile,
-        audio: sound !== undefined,
+        audio: hasSound,
         ...(audioSkipped !== undefined ? { audioSkipped } : {}),
       };
+      if (queue !== undefined && options.sink !== undefined && encoder.finalizeToSink) {
+        const bytes = await encoder.finalizeToSink();
+        await queue.drain();
+        await options.sink.close?.(bytes);
+        report({ phase: 'finishing', frame: frames, frames, fraction: 1 });
+        return { ...summary, bytes };
+      }
+      const blob = encoder.finalizeBlob
+        ? await encoder.finalizeBlob()
+        : new Blob([await encoder.finalize()], { type: 'video/mp4' });
+      report({ phase: 'finishing', frame: frames, frames, fraction: 1 });
+      return { ...summary, blob, bytes: blob.size };
     } finally {
       encoder.close();
     }

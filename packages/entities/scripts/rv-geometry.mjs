@@ -2,7 +2,7 @@
 import '../../worldgen/scripts/install-deterministic-math.mjs';
 import * as T from 'three';
 import { articulateMotorhome } from './road-articulation.mjs';
-import { roadVehicleModel } from './road-vehicle-geometry.mjs';
+import { PAINT_FINISHES, roadVehicleModel } from './road-vehicle-geometry.mjs';
 import { detailKit } from './vehicle-detail.mjs';
 
 export function recreationalVehicleModel(s) {
@@ -84,6 +84,8 @@ export function recreationalVehicleModel(s) {
       cargoVan: B,
       cladding: !A,
       spokes: A ? 8 : 6,
+      // Gelcoat or full-body paint under clear: a solid gloss, unless the recipe names one.
+      paint: 'solid',
       ...s.form,
     },
   });
@@ -102,6 +104,10 @@ export function recreationalVehicleModel(s) {
   // keeps the whole high-roof van body (its roof rises from the windshield header in a raked cap
   // and rolls over rounded shoulders) and is fitted out on that skin.
   if (C) clipBehind(root, cabRear, ['body-shell', 'glazing', 'exterior-fittings', 'rear-fascia']);
+  // Plate holders: a Class B keeps the van's both; a Class C the cab's front one (its rear went
+  // with the clipped fascia); a Class A builds its own front and takes none. The coach adds its
+  // rear holder below.
+  const plates = A ? [] : (base.userData.molenPlates ?? []).filter((m) => !C || m.at[2] >= cabRear);
   root.updateMatrixWorld(true);
   const skin = [],
     caster = new T.Raycaster();
@@ -121,7 +127,14 @@ export function recreationalVehicleModel(s) {
       flatShading: true,
       side: T.DoubleSide,
     });
-  const paint = material('vehicle-paint-and-trim', s.color, 0.28, 0.4);
+  // The coach is painted like the cab (road-vehicle-geometry.mjs PAINT_FINISHES).
+  const paint = new T.MeshPhysicalMaterial({
+    name: 'vehicle-paint-and-trim',
+    color: s.color,
+    ...PAINT_FINISHES[s.form?.paint ?? 'solid'],
+    flatShading: true,
+    side: T.DoubleSide,
+  });
   const dark = material('coach-trim', '#252c30', 0.1, 0.72),
     alloy = material('coach-alloy', '#a7b0b3', 0.7, 0.3);
   const stripe = material('coach-graphics', s.stripe, 0.22, 0.42),
@@ -714,10 +727,17 @@ export function recreationalVehicleModel(s) {
   // Coach and cab names stay out of the View's geometry; the house wordmark is for Bendy designs.
   if (!B) {
     if (!s.view) fittings.text('BENDY', [0, roof - 0.4, back - 0.012], 0.14, Math.PI, dark);
+    // A blank plate holder; a host draws the plate (plate-mounts.mjs).
     const plateY = 0.51,
       plateZ = back - 0.12;
-    fittings.box([0.34, 0.16, 0.025], [0, plateY, plateZ], white);
-    fittings.text(s.view ? 'MLN 22' : 'BENDY', [0, plateY, plateZ - 0.017], 0.04, Math.PI, dark);
+    fittings.box([0.34, 0.16, 0.025], [0, plateY, plateZ], dark);
+    plates.push({
+      end: 'rear',
+      at: [0, plateY, plateZ - 0.0125],
+      pitch: 0,
+      size: [0.34, 0.16],
+      material: dark.name,
+    });
   }
   if (C) {
     // Overcab sleeper over the cab roof: a molded cap whose rounded bull nose ends above the
@@ -1301,6 +1321,7 @@ export function recreationalVehicleModel(s) {
       interior.box([0.47, 0.1, 0.28], [x, floor + 0.6, back + 0.72], counter);
   }
   for (const kit of [shell, fittings, windows, interior]) kit.finish();
+  root.userData.molenPlates = plates;
   return articulateMotorhome(root, s, { cab, cabRear, coachFront, doorZ });
 }
 

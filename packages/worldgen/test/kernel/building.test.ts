@@ -219,11 +219,11 @@ describe('building generation', () => {
     expect(flat.groups.some((group) => group.slot === 'foundation')).toBe(false);
   });
 
+  // Cheap tiers ground their walls structurally, spending nothing on a slope.
   it.each([
     { tier: 0, simplified: true, exposeOnSlope: true },
     { tier: 1, simplified: true, exposeOnSlope: true },
     { tier: 2, simplified: false, exposeOnSlope: true },
-    { tier: 0, simplified: false, exposeOnSlope: false },
   ])('grounds walls without extra geometry or shifted facades: %j', (options) => {
     const style = structuredClone(house);
     style.massing.foundation.exposeOnSlope = options.exposeOnSlope;
@@ -251,6 +251,27 @@ describe('building generation', () => {
       expect(ys.length).toBeGreaterThan(0);
       expect(Math.min(...ys)).toBeLessThanOrEqual(SLOPE.sampleHeight(x, z));
     }
+  });
+
+  it('opens the storeys a slope exposes below a detailed facade, keeping walls and roof', () => {
+    const style = structuredClone(house);
+    style.massing.foundation.exposeOnSlope = false;
+    const result = build({ style, ground: SLOPE });
+    const base = result.record?.base as number;
+    const level = build({ style, ground: { ...FLAT_GROUND, sampleHeight: () => base } });
+    const sloped = result.out.finalize();
+    const flat = level.out.finalize();
+    expect(result.record).toEqual(level.record);
+    expect(slotVertices(sloped, 'roof')).toEqual(slotVertices(flat, 'roof'));
+    const above = (v: number[]): boolean => (v[1] as number) >= base - 1e-5;
+    const windows = slotVertices(sloped, 'window');
+    // Above the base the facade is the level building's, window for window.
+    expect(windows.filter(above)).toEqual(slotVertices(flat, 'window').filter(above));
+    // Below it, the downhill walls open windows toward the ground, each clear of the ground.
+    const lower = windows.filter((v) => !above(v));
+    expect(lower.length).toBeGreaterThan(0);
+    for (const [x, y, z] of lower)
+      expect(y as number).toBeGreaterThan(SLOPE.sampleHeight(x as number, z as number) + 0.25);
   });
 
   it('supports dips between footprint corners and preserves platform-min elevations', () => {

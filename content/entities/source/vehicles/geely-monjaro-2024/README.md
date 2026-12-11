@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/geely-monjaro-2024/models/source.glb 
 Verify: molen asset inspect molen.entities.vehicle.geely_monjaro_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Geely Monjaro](https://commons.wikimedia.org/wiki/File:Geely_Monjaro.jpg) — Milhouse35, CC BY-SA 4.0 (front three-quarter, Russian-market car)
+- [Moscow, Geely Monjaro, June 2025 11](https://commons.wikimedia.org/wiki/File:Moscow,_Geely_Monjaro,_June_2025_11.jpg) — Retired electrician, CC0 (side profile)
+- [2021 Geely Xingyue L (front)](https://commons.wikimedia.org/wiki/File:2021_Geely_Xingyue_L_(front).jpg) — User3204, CC BY-SA 4.0 (front three-quarter, same body sold in China)
+- [2021 Geely Xingyue L (rear)](https://commons.wikimedia.org/wiki/File:2021_Geely_Xingyue_L_(rear).jpg) — User3204, CC BY-SA 4.0 (rear three-quarter)

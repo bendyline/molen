@@ -25,7 +25,9 @@ export const MODEL_REF_RE: RegExp =
 export const BUILTIN_MODELS: readonly string[] = [
   'builtin:box',
   'builtin:box.gable',
+  'builtin:box.walls',
   'builtin:roof.gable',
+  'builtin:roof.flat',
   'builtin:tree.mapped.broadleaf',
   'builtin:tree.mapped.needleleaf',
   'builtin:tree.conifer',

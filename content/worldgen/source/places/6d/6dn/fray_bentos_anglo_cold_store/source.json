@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.fray_bentos_anglo_cold_store",
+  "kind": "static-structure",
+  "title": "Anglo Cold Store, Fray Bentos",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.fray_bentos_anglo_cold_store",
+        "output": "assets/places/6d/6dn/fray_bentos_anglo_cold_store/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:07512effa0be8b8b01c11f037d63e2fb817a33390673d18d335bfa3227c004e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "fray_bentos_anglo_cold_store",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "store",
+        "path": "models/store.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

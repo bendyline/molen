@@ -1,5 +1,7 @@
-/** Low Azcapotzalco arena envelope, metal folds and exterior screen. */
+/** Azcapotzalco arena with a lifted metal shell above its glazed public base. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { rgb, wallFace } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -22,44 +24,35 @@ export const surfaces = {
     roughness: 0.57,
   },
 };
-const tau = 2 * Math.PI;
-const pale = [0.7, 0.73, 0.72],
-  gray = [0.52, 0.57, 0.57],
-  concrete = [0.49, 0.48, 0.45],
-  trim = [0.44, 0.5, 0.51];
-const bronze = [0.37, 0.3, 0.23];
-const window = [0.15, 0.31, 0.35],
-  screen = [0.07, 0.095, 0.11];
-const tint = (color, f) => color.map((v) => v * f);
-const loftPoints = [
-  [89, 0],
-  [84, 35],
-  [62, 64],
-  [34, 77],
-  [0, 81],
-  [-37, 78],
-  [-66, 62],
-  [-87, 32],
-  [-93, -2],
-  [-88, -35],
-  [-68, -63],
-  [-38, -76],
-  [0, -81],
-  [39, -77],
-  [69, -61],
-  [85, -33],
+const concrete = rgb('92908a');
+const trim = rgb('6e7677');
+const darkTrim = rgb('4e4e49');
+const roof = rgb('c1c3bf');
+const silver = ['979c9e', 'a6abad', 'adb1b1', '8e969a', '6f797d', 'bdc0be'].map(rgb);
+const windows = ['3e5b63', '567179', '71868a', '4a676f', '334e58'].map(rgb);
+const screen = ['444c51', '40494e', '485055', '3c464b'].map(rgb);
+const tint = (colors, i) => colors[i % colors.length];
+const mix = (a, b, t) => a + (b - a) * t;
+
+// The numbered roof corners follow the mapped long sides and their shallow returns.
+const eave = [
+  [-73.80, 91.87],
+  [74.82, 91.87],
+  [74.83, -54.70],
+  [70.60, -54.70],
+  [70.60, -86.97],
+  [68.71, -86.97],
+  [68.71, -91.88],
+  [-69.74, -91.88],
+  [-69.74, -54.29],
+  [-73.79, -54.29],
 ];
-function shape(s) {
-  const k = Math.min(loftPoints.length - 1, Math.floor(s)),
-    t = s - k;
-  const a = loftPoints[k],
-    b = loftPoints[(k + 1) % loftPoints.length];
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-}
-function point(steps, i, height, scale) {
-  const [x, z] = shape((i * loftPoints.length) / steps);
-  return [x * scale, height, z * scale];
-}
+const lobby = [[-58,79],[60,79],[65,-78],[-66,-78]];
+const height = (x, z) => 43.1 + 1.4 * (z + 91.88) / 183.75 + 0.5 * (74.82 - x) / 148.62;
+const aboveLobby = (z) => 13.65 + 3.2 * (z + 91.88) / 183.75;
+const rosarioHeight = (x) => 6.25 - 0.075 * Math.max(-15, x);
+const foundation = -4.8;
+
 function face(out, key, points, want, color) {
   const n = normalFor(...points.slice(0, 3));
   const p = n.reduce((sum, v, j) => sum + v * want[j], 0) >= 0 ? points : [...points].reverse();
@@ -78,99 +71,113 @@ function face(out, key, points, want, color) {
     );
   else quad(out, key, p, normalFor(...p.slice(0, 3)), color);
 }
-function shell(out, steps, detail) {
-  const apex = [3.8, 45, -8.2];
-  for (let i = 0; i < steps; i++) {
-    const a = (i * tau) / steps,
-      b = ((i + 1) * tau) / steps,
-      m = (a + b) / 2;
-    const facing = [Math.cos(m), 0, Math.sin(m)];
-    const front = Math.sin(m) > 0.34;
-    const renderScreen = Math.sin(m) > -0.24 && Math.cos(m) > -0.57;
-    const q = (j, h, r) => point(steps, j, h, r);
-    const ring = (key, y0, r0, y1, r1, color) =>
-      face(
-        out,
-        key,
-        [q(i, y0, r0), q(i + 1, y0, r0), q(i + 1, y1, r1), q(i, y1, r1)],
-        facing,
-        color,
-      );
-    const cap = (key, a0, b0, a1, b1, color) => face(out, key, [a0, b0, b1, a1], [0, 1, 0], color);
-    ring('apron', 0, 1.075, 2.08, 1.075, concrete);
-    cap(
-      'apron',
-      q(i, 2.08, 1.075),
-      q(i + 1, 2.08, 1.075),
-      q(i, 2.08, 0.95),
-      q(i + 1, 2.08, 0.95),
-      tint(concrete, 1.06),
-    );
-    ring(
-      front ? 'glazing' : 'sheets',
-      2.08,
-      0.948,
-      11.65,
-      0.962,
-      front ? tint(window, 0.86 + 0.052 * (i % 6)) : tint(gray, 0.85 + 0.035 * (i % 5)),
-    );
-    ring('sheets', 11.65, 0.962, 15.55, 1.013, gray);
-    ring(
-      renderScreen ? 'led' : 'sheets',
-      15.55,
-      1.013,
-      26.25,
-      1.025,
-      renderScreen ? tint(screen, 0.88 + 0.052 * (i % 5)) : tint(pale, 0.86 + 0.043 * (i % 4)),
-    );
-    ring('fins', 26.25, 1.025, 27.95, 1.014, tint(pale, 0.91));
-    const eaveA = 30.7 + 4.7 * Math.sin(a) + 0.9 * Math.sin(2 * a);
-    const eaveB = 30.7 + 4.7 * Math.sin(b) + 0.9 * Math.sin(2 * b);
-    const flare = (t) => 1.046 + Math.max(0, Math.sin(t)) * 0.066;
-    const lipA = q(i, eaveA, flare(a)),
-      lipB = q(i + 1, eaveB, flare(b));
-    const midA = q(i, 39.1 + 1.65 * Math.sin(a), 0.82),
-      midB = q(i + 1, 39.1 + 1.65 * Math.sin(b), 0.82);
-    const deckA = q(i, 43.1 + 0.7 * Math.sin(a), 0.59),
-      deckB = q(i + 1, 43.1 + 0.7 * Math.sin(b), 0.59);
-    face(
-      out,
-      'sheets',
-      [q(i, 27.95, 1.014), q(i + 1, 27.95, 1.014), lipB, lipA],
-      facing,
-      tint(front ? bronze : gray, 0.93 + 0.036 * (i % 4)),
-    );
-    cap(
-      front ? 'sheets' : 'roof',
-      lipA,
-      lipB,
-      midA,
-      midB,
-      tint(front ? bronze : pale, 0.87 + 0.047 * (i % 4)),
-    );
-    cap('roof', midA, midB, deckA, deckB, tint(pale, 0.99 + 0.024 * (i % 3)));
-    face(out, 'roof', [apex, deckA, deckB], [0, 1, 0], tint(pale, 0.96 + 0.02 * (i % 4)));
-    if (detail) {
-      const seamA = q(i, 26.43, 1.027),
-        seamB = q(i + 1, 26.43, 1.027);
-      const raised = (p) => [p[0], p[1] + 0.12, p[2]];
-      face(out, 'fins', [seamA, seamB, raised(seamB), raised(seamA)], facing, trim);
-      if (front) {
-        const j = i + 0.026;
-        face(
-          out,
-          'fins',
-          [q(i, 2.08, 0.95), q(j, 2.08, 0.95), q(j, 11.65, 0.964), q(i, 11.65, 0.964)],
-          facing,
-          trim,
-        );
+
+function cap(out, key, ring, edgeHeight, normal, color) {
+  const triangles = triangulate(ring.flat());
+  for (let i = 0; i < triangles.length; i += 3) {
+    const points = triangles.slice(i, i + 3).map((index) => {
+      const [x, z] = ring[index];
+      return [x, edgeHeight(x, z), z];
+    });
+    face(out, key, points, normal, color);
+  }
+}
+
+function facadePanel(out, key, frame, u0, u1, low, high, color, depth = 0) {
+  const vertices = [
+    frame.P(u0, low(u0), depth), frame.P(u1, low(u1), depth),
+    frame.P(u1, high(u1), depth), frame.P(u0, high(u0), depth),
+  ];
+  face(out, key, vertices, [frame.normal[0], 0, frame.normal[1]], color);
+}
+
+function upperShell(out, panelWidth, detail) {
+  for (let i = 0; i < eave.length; i++) {
+    const a = eave[i];
+    const b = eave[(i + 1) % eave.length];
+    const frame = wallFace(a, b);
+    const led = i === 0 || i === 9;
+    const count = Math.max(1, Math.round(frame.length / panelWidth));
+    const y0 = (u) => aboveLobby(frame.P(u, 0)[2]);
+    const eaveY = (u) => {
+      const [x, , z] = frame.P(u, 0);
+      return height(x, z);
+    };
+    const y1 = (u) => eaveY(u) - 0.45;
+    for (let j = 0; j < count; j++) {
+      const u0 = frame.length * j / count;
+      const u1 = frame.length * (j + 1) / count;
+      const colored = (y) => (u) => mix(y0(u), y1(u), y);
+      if (led) facadePanel(out, 'led', frame, u0, u1, y0, y1, tint(screen, 3 * i + j));
+      else {
+        const lowSeam = 0.2 + 0.11 * ((j + i) % 4);
+        const highSeam = 0.69 + 0.07 * ((j * 2 + i) % 3);
+        facadePanel(out, 'sheets', frame, u0, u1, y0, colored(lowSeam), tint(silver, j + i));
+        facadePanel(out, 'sheets', frame, u0, u1, colored(lowSeam), colored(highSeam), tint(silver, j + i + 2));
+        facadePanel(out, 'sheets', frame, u0, u1, colored(highSeam), y1, tint(silver, j + i + 1));
+      }
+      if (detail && !led && frame.length > 8) {
+        const seam = (u) => colored(0.65 + 0.08 * ((j * 2 + i) % 3))(u);
+        facadePanel(out, 'fins', frame, u0 + 0.23, u1 - 0.23, seam, (u) => seam(u) + 0.31, darkTrim, 0.055);
       }
     }
+    facadePanel(out, 'sheets', frame, 0, frame.length, y1, eaveY, trim);
   }
-  box(out, 'apron', [-64, 0, 65], [61, 0.72, 100], concrete);
-  box(out, 'apron', [-61, 0.72, 80], [59, 1.36, 96], tint(concrete, 1.06));
-  box(out, 'apron', [-58, 1.36, 79], [56, 2.08, 91.5], tint(concrete, 1.13));
+  cap(out, 'roof', eave, height, [0, 1, 0], roof);
+  cap(out, 'sheets', eave, (x, z) => aboveLobby(z), [0, -1, 0], darkTrim);
 }
-export const buildSkyline = (out) => shell(out, 24, false);
-export const buildDistrict = (out) => shell(out, 56, true);
-export const buildMaster = (out) => shell(out, 112, true);
+
+function glazedBase(out, panelWidth, stairCount, detail) {
+  const terrace = 1.65;
+  const levels = [0, 0.25, 0.49, 0.74, 1];
+  for (let i = 0; i < lobby.length; i++) {
+    const frame = wallFace(lobby[i], lobby[(i + 1) % lobby.length]);
+    const base = (u) => {
+      const [x, , z] = frame.P(u, 0);
+      return mix(rosarioHeight(x), terrace, (z + 78) / 157);
+    };
+    facadePanel(out, 'apron', frame, 0, frame.length, () => foundation, base, concrete);
+    const top = (u) => aboveLobby(frame.P(u, 0)[2]) + 0.25;
+    const count = Math.max(1, Math.round(frame.length / panelWidth));
+    for (let j = 0; j < count; j++) {
+      const u = frame.length * j / count;
+      const v = frame.length * (j + 1) / count;
+      const frontDoor = (i === 0 || i === 2) && (j >= count * 0.29 && j <= count * 0.68);
+      for (let k = 0; k < levels.length - 1; k++) {
+        const low = (u) => mix(base(u), top(u), levels[k]);
+        const high = (u) => mix(base(u), top(u), levels[k + 1]);
+        const color = frontDoor && k === 0 ? windows[4] : tint(windows, j + k * 2 + i);
+        facadePanel(out, 'glazing', frame, u, v, low, high, color);
+        if (detail && k !== 0)
+          facadePanel(out, 'fins', frame, u, v, low, (u) => low(u) + 0.10, trim, 0.05);
+      }
+      if (detail) facadePanel(out, 'fins', frame, u + 0.05, u + 0.15, base, top, trim, 0.07);
+    }
+  }
+  // The glazed doors sit above a broad apron and a central public stair at Granjas.
+  box(out, 'apron', [-60, -1.2, 77], [63, terrace, 93], concrete);
+  const tread = 7.07 / stairCount;
+  for (let i = 0; i < stairCount; i++) {
+    const front = 100 - i * tread;
+    box(out, 'apron', [-52, -1.2, front - tread], [53, terrace * (i + 1) / stairCount, front], concrete);
+  }
+  box(out, 'fins', [-50, 8, 78.9], [48, 8.46, 84.4], trim);
+  // The smaller Rosario landing follows the west-side grade beside the retained annex.
+  for (const [left, right, rear, rise] of [[-15, 47, -98, -0.54], [-13, 45, -94.5, -0.27], [-11, 43, -91.5, 0]]) {
+    const ring = [[left, -76], [right, -76], [right, rear], [left, rear]];
+    const high = (x) => rosarioHeight(x) + rise;
+    cap(out, 'apron', ring, high, [0, 1, 0], concrete);
+    for (let i = 0; i < ring.length; i++) {
+      const frame = wallFace(ring[i], ring[(i + 1) % ring.length]);
+      facadePanel(out, 'apron', frame, 0, frame.length, () => 1.4, (u) => high(frame.P(u, 0)[0]), concrete);
+    }
+  }
+}
+
+function shell(out, cladding, glazing, stairCount, detail) {
+  upperShell(out, cladding, detail);
+  glazedBase(out, glazing, stairCount, detail);
+}
+export const buildSkyline = (out) => shell(out, 27, 22, 6, false);
+export const buildDistrict = (out) => shell(out, 13, 8, 8, true);
+export const buildMaster = (out) => shell(out, 7, 3.2, 11, true);

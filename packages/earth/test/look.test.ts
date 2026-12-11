@@ -1,14 +1,16 @@
-import { Color } from 'three';
+import { SkyVisual } from '@bendyline/molen-client';
+import { Color, SRGBColorSpace } from 'three';
 import { describe, expect, it } from 'vitest';
-import { createEarthFog } from '../src/client/atmosphere';
+import { createEarthFog, earthHazeHorizon } from '../src/client/atmosphere';
 import { earthEnvironment } from '../src/client/earth-view';
 import {
   EARTH_LIGHTING,
+  EARTH_SKY_DOME,
   EARTH_SKY_PALETTE,
   earthHazeColor,
   earthShadowFocus,
 } from '../src/client/look';
-import { earthPerformanceTier } from '../src/client/performance';
+import { earthNightBudget, earthPerformanceTier } from '../src/client/performance';
 
 describe('the shared Earth look', () => {
   it('hazes toward the sky dome horizon on each backend', () => {
@@ -54,6 +56,54 @@ describe('the shared Earth look', () => {
     expect(fill / (fill + sun)).toBeLessThan(0.32);
   });
 
+  it('keeps a moonless night readable, dark blue and under the street lamps', () => {
+    const night = (moon?: [number, number, number]): SkyVisual =>
+      new SkyVisual({
+        mode: 'custom',
+        sunBody: { direction: [0, -0.6, 0.8] },
+        ...(moon ? { moonBody: { direction: moon } } : {}),
+        palette: EARTH_SKY_PALETTE,
+        lighting: EARTH_LIGHTING,
+        dome: EARTH_SKY_DOME,
+      });
+    /** Light on level ground from the sky (the hemisphere and the map agree; see the client). */
+    const level = (sky: SkyVisual): Color =>
+      sky.ambientLight.color.clone().multiplyScalar(sky.ambientLight.intensity);
+    /** sRGB 0-255 of a surface of `albedo` under `light`, through ACES at the Earth exposure. */
+    const shown = (light: Color, albedo: number): number[] => {
+      const out = earthHazeColor('webgl', light.clone().multiplyScalar(albedo / Math.PI));
+      const rgb = out.getRGB({ r: 0, g: 0, b: 0 }, SRGBColorSpace);
+      return [rgb.r, rgb.g, rgb.b].map((v) => Math.round(v * 255));
+    };
+    const moonless = night();
+    // Ground of albedo 0.3 is a dark blue shape (about 8,20,45), not black.
+    const [r, g, b] = shown(level(moonless), 0.3) as [number, number, number];
+    expect(r).toBeGreaterThanOrEqual(4);
+    expect(r).toBeLessThanOrEqual(14);
+    expect(g).toBeGreaterThanOrEqual(14);
+    expect(g).toBeLessThanOrEqual(28);
+    expect(b).toBeGreaterThanOrEqual(35);
+    expect(b).toBeLessThanOrEqual(60);
+    // Asphalt stays darkest but is not lost; before the fill every channel here was 0.
+    expect(shown(level(moonless), 0.08)[2]).toBeGreaterThanOrEqual(6);
+    // A full Moon 60 degrees up: the fill rises by moonFill and the Moon adds its own light,
+    // together at least 1.6 times the moonless light and still below ground midway between two
+    // street lamps (about 0.66).
+    const full = night([0, Math.sin(Math.PI / 3), -Math.cos(Math.PI / 3)]);
+    const lum = (c: Color): number => c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722;
+    const moonlit = lum(level(full)) + full.moonLight.intensity * Math.sin(Math.PI / 3);
+    expect(moonlit).toBeGreaterThan(1.6 * lum(level(moonless)));
+    expect(moonlit).toBeLessThan(0.66);
+    // The night sky behind a skyline is brighter than the ground under it.
+    const horizon = shown(
+      earthHazeHorizon(moonless).multiplyScalar(Math.PI / 0.3),
+      0.3,
+    )[2] as number;
+    expect(horizon).toBeGreaterThan(b);
+    moonless.dispose();
+    full.dispose();
+  });
+
   it('turns sun shadows on from the Medium tier and aims them ahead of the camera', () => {
     expect([0, 1, 2, 3, 4, 5].map((level) => earthPerformanceTier(level).shadows)).toEqual([
       'off',
@@ -62,6 +112,31 @@ describe('the shared Earth look', () => {
       'high',
       'high',
       'high',
+    ]);
+    // Night lights step down to cheaper forms, and never go out: lamps reach as points of light
+    // 3 km at the lowest tiers, 6 km from Medium, 12 km at High and Ultra.
+    expect([0, 1, 2, 3, 4, 5].map((level) => earthPerformanceTier(level).nightLights)).toEqual([
+      'glow',
+      'glow',
+      'spill',
+      'spill',
+      'full',
+      'full',
+    ]);
+    expect(
+      (['glow', 'spill', 'full'] as const).map((step) => earthNightBudget(step).glowReach),
+    ).toEqual([3_000, 6_000, 12_000]);
+    // Light that lands: street lamps in the lamp field, and lit signs' coloured spill from
+    // Medium up (none at the lowest tiers, where signs still glow).
+    expect(
+      (['glow', 'spill', 'full'] as const).map((step) => {
+        const { lamps, accents, accentReach } = earthNightBudget(step);
+        return [lamps, accents, accentReach];
+      }),
+    ).toEqual([
+      [1024, 0, 0],
+      [1024, 128, 120],
+      [1536, 384, 250],
     ]);
     // Cloud shadows come with the two highest tiers' cloud quality.
     expect([0, 1, 2, 3, 4, 5].map((level) => earthPerformanceTier(level).clouds)).toEqual([

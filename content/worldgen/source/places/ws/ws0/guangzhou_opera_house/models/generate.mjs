@@ -17,14 +17,14 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildOperaHouse, buildSkyline, surfaces } from './opera-house.mjs';
+import { buildDistrict, buildOperaHouse, buildSkyline, operaHouseSite, surfaces } from './opera-house.mjs';
 
 const dir = fileURLToPath(new URL('../', import.meta.url));
 const id = 'guangzhou_opera_house';
 const sourcePath = `content/worldgen/source/places/ws/ws0/${id}`;
 const title = 'Guangzhou Opera House';
 const assetId = `molen.worldgen.structure.${id}`;
-const anchor = [113.317, 23.1175];
+const { anchor, heading, elevation, footingBottom } = operaHouseSite;
 const check = process.argv.includes('--check');
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const authoring = createArchitecturalSurfaceAuthoring(surfaces);
@@ -64,7 +64,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, `${id}: base datum must meet ground`);
+assert.equal(min[1], Math.fround(footingBottom), `${id}: footing bottom must match the site fit`);
 assert.equal(max[1], 40, `${id}: expected published envelope height`);
 const masterPath = 'models/source.glb';
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -103,8 +103,8 @@ await json('spec.json', {
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z toward the river in the preview frame',
-    origin: 'Ground level at the center of the two-hall composition',
+    front: '+Z south toward the Pearl River',
+    origin: 'Approximate apron datum within the mapped two-hall composition',
   },
   sourceFacts: {
     architecturalHeightMeters: 40,
@@ -120,10 +120,13 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
+    heading,
+    datum: 'sea-level',
+    elevation,
     groundModelY: 0,
-    note: 'Approximate district reference. Native heading, footprint and terrain fit await review.',
+    note: 'Two envelopes follow the named OSM complex and aerial reference. The Earth placement and its signed review record govern runtime status.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -133,10 +136,10 @@ await json('spec.json', {
     authoredLevels: { district: { export: 'buildDistrict', errorMeters: 0.7, surfaces } },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations: [
-    'The 40 m main envelope and separate faceted shells guide the dimensions. Fold edges, smaller hall height, window layout and entrance slopes are visual approximations.',
-    'The model covers the exterior shells and two bounded entrance approaches. It omits the underground halls, plaza water and adjacent landscape.',
+    'The 40 m main envelope and separate faceted shells guide the dimensions. Fold edges, smaller hall height and window layout are visual approximations.',
+    'The model covers the exterior shells and fitted footings. The intervening passage and surrounding plaza use native terrain and mapped features.',
   ],
   qaCameras: [
     { name: 'riverfront-overview', ...overview },
@@ -181,8 +184,8 @@ await json('scene.json', {
       id: 'environment',
       components: {
         environment: {
-          ambient: { sky: '#c4dcec', ground: '#81796b', intensity: 2 },
-          sun: { direction: [-8, 14, 9], color: '#fff1d8', intensity: 3.5, castShadow: true },
+          ambient: { sky: '#c4dcec', ground: '#888888', intensity: 2 },
+          sun: { direction: [-8, 14, 9], color: '#ffffff', intensity: 3.5, castShadow: true },
           background: '#c4dcec',
           toneMapping: 'neutral',
           exposure: 1,
@@ -221,6 +224,7 @@ await json('source.json', {
       ...new Set([
         'README.md',
         'reference-rights/sources.json',
+        'native-placement-review.json',
         ...(previous?.files.documents ?? []),
       ]),
     ],

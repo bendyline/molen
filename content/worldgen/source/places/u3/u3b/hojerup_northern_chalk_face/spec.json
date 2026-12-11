@@ -1,0 +1,253 @@
+{
+  "id": "hojerup_northern_chalk_face",
+  "planId": "hojerup_northern_chalk_face",
+  "title": "Højerup northern chalk face",
+  "assetId": "molen.worldgen.structure.hojerup_northern_chalk_face",
+  "category": "landscape",
+  "unescoId": "1416",
+  "componentId": "1416-hojerup-northern-face",
+  "mapFeatureIds": [
+    "water/1@15/17516/10319"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 12.446634024381634,
+    "latitude": 55.280208159724026
+  },
+  "visualBrief": "168.237 m existing native shoreline cut north of Højerup Old Church. Shared material face only; no landcover patch, terrain grade, water staging or road replacement.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3b/hojerup_northern_chalk_face/models/chalk-face.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Stevns_Klint_chalk_cliffs_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Stevns_Klint_stairs.jpg",
+    "https://whc.unesco.org/en/list/1416/",
+    "https://build.protomaps.com/20261205.pmtiles",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+  ],
+  "geographicProposal": {
+    "id": "hojerup-northern-chalk-face",
+    "title": "Højerup northern chalk face",
+    "asset": "molen.worldgen.structure.hojerup_northern_chalk_face",
+    "anchor": [
+      12.44576632976532,
+      55.27909848697806
+    ],
+    "heading": 0,
+    "datum": "sea-level",
+    "elevation": 0,
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "bounds": [
+      12.446298050548636,
+      55.27946856262466,
+      12.447212366641121,
+      55.28091304238635
+    ],
+    "source": "https://whc.unesco.org/en/list/1416/",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:e7750795e5d5073ac8d751fd1d0ebcba95d0022eb87767221ecb998843466299"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u3b/hojerup_northern_chalk_face/models/chalk-face.mjs",
+    "export": "buildSkyline",
+    "level": "skyline",
+    "surfaces": {
+      "chalk": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 1
+      },
+      "flint": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 1
+      }
+    },
+    "errorMeters": 0.4,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 1
+          },
+          "flint": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 1
+          },
+          "flint": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.1
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "chalk": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 1
+          },
+          "flint": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 1
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        60,
+        11,
+        -120
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-face",
+      "position": [
+        190,
+        48,
+        -175
+      ],
+      "lookAt": [
+        50,
+        13,
+        -110
+      ],
+      "fov": 46
+    },
+    {
+      "name": "south-end",
+      "position": [
+        110,
+        30,
+        15
+      ],
+      "lookAt": [
+        43,
+        11,
+        -67
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-end",
+      "position": [
+        145,
+        28,
+        -240
+      ],
+      "lookAt": [
+        78,
+        11,
+        -180
+      ],
+      "fov": 46
+    },
+    {
+      "name": "chalk-contact",
+      "position": [
+        85,
+        14,
+        -90
+      ],
+      "lookAt": [
+        45,
+        9,
+        -90
+      ],
+      "fov": 46
+    },
+    {
+      "name": "far-silhouette",
+      "position": [
+        350,
+        125,
+        -60
+      ],
+      "lookAt": [
+        58,
+        10,
+        -120
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The bounded skin improves chalk/flint appearance on the existing coarse stock cliff shape, not a surveyed cliff reconstruction.",
+    "The original broad woodland distribution, synthetic path finish, generic church and missing shingle beach remain separate context.",
+    "Broken nonuniform thin strata and shallow fractured chalk are photo-based approximations, not geological survey or a claimed K–Pg boundary.",
+    "The fixed absolute profile is bound to this reviewed stock fixture; changes to a host terrain or ocean provider require renewed contact review.",
+    "The exposure tint and shallow relief taper within the final 5 m at either end. These are review scope limits, not a claimed natural geological boundary."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "groundContactReviewed": true,
+  "groundContactBasis": "Fixed absolute skin on the reviewed existing stock ocean cut. 90 current native ground edge samples, top 14.229–21.938 m, lower skin Y0 submerged under retained native water Y2.150 m. Horizontal projection at most 0.587 m seaward at mid-face (0.075 m at the toe) and 0.25 m inland; no terrain grade or ground cutout.",
+  "actualBounds": {
+    "min": [
+      35.46788787841797,
+      0,
+      -200.11428833007812
+    ],
+    "max": [
+      89.75308990478516,
+      21.970745086669922,
+      -43.08702087402344
+    ]
+  },
+  "size": [
+    54.28520202636719,
+    21.970745086669922,
+    157.0272674560547
+  ],
+  "mesh": {
+    "triangles": 17184,
+    "vertices": 51552,
+    "materials": 2,
+    "bytes": 2064068,
+    "sha256": "sha256:1f595bfd92f84a0b0760313eafe7bdf13a2fec8f1c6c250113c9bea3da13d76a"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

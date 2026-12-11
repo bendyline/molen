@@ -53,6 +53,7 @@ import {
   createGroundOpeningGuard,
   createInstancedPlacementLod,
   createInstancedPlacements,
+  createModelNightExtras,
   createNearPlacements,
   createSignMeshObject,
   createTurf,
@@ -84,6 +85,7 @@ import type {
   NearPlacements,
   PlacementSet,
   ResolvedStylePack,
+  ScatterDoc,
   TurfCover,
   WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
@@ -157,6 +159,13 @@ const BALANCED_TURF: TurfOptions = { full: 18, radius: 44, plain: 18, density: 0
 const LANDCOVER_LIFT = 0.18;
 /** Meters past a tunnel way's side within which plants ask whether a bore opened the ground. */
 const TUNNEL_OPENING_MARGIN = 3;
+/** Names of a tile's stand-in objects, by their box model (see worldgen's instanced-box.ts). */
+const STAND_IN_NAMES: Readonly<Record<string, string>> = {
+  'builtin:box': 'boxes',
+  'builtin:box.walls': 'box-walls',
+  'builtin:roof.gable': 'box-roofs',
+  'builtin:roof.flat': 'flat-roofs',
+};
 
 /**
  * Where a tile's tunnels may open the ground its plants stand on (`GroundOpenings`), in the frame
@@ -313,6 +322,11 @@ export interface WorldgenRendererOptions {
   distantBuildings?: boolean;
   /** Opt-in synthetic homes; seed/density are forwarded to either generation path and cache. */
   buildingInfill?: SemanticAdapterOptions['buildingInfill'];
+  /**
+   * Trees along built-up streets, species from the regional `environment` (worldgen-earth's
+   * street-trees.ts). Default true; false leaves them out (an A/B, or a host's own planting).
+   */
+  streetTrees?: boolean;
   atlas?: RegionAtlasDoc;
   regions?: RegionResolver;
   /** Must match a supplied worker's environment; content participates in tile cache keys. */
@@ -346,6 +360,13 @@ export interface WorldgenRendererOptions {
    * signs nothing draws: pass places built with `signNames: 'generic'` instead.
    */
   signMaterial?: THREE.Material;
+  /**
+   * Material for points of glow at night, usually `createNightGlowMaterialAsync` from
+   * `@bendyline/molen-client` over the renderer's `night` uniforms, for its backend. Caller-owned.
+   * Landmarks' authored glows (`StructurePlacement.night.glows`) need it; beams and lit surfaces
+   * draw with the material set's night windows.
+   */
+  nightGlowMaterial?: THREE.Material;
   /** Streamed geographic models; defaults to `models` when no separate library is supplied. */
   structureModels?: ModelLibrary;
   /** Full glTF hierarchy and PBR materials for authored structures; preferred over flattened props. */
@@ -553,6 +574,11 @@ export interface WorldgenSemanticRenderers {
    */
   setStructureHidden(id: string, hidden: boolean): void;
   /**
+   * Each shown tile's lit signs and boards as sources of light (`SignMeshBuffers.emitters`,
+   * `SIGN_EMITTER_STRIDE` floats each), with the object whose frame their positions are in.
+   */
+  visitNightEmitters(visit: (emitters: Float32Array, frame: THREE.Object3D) => void): void;
+  /**
    * Mapped buildings and placed landmarks within `radius` world units of a point (default 30),
    * nearest first, from the detailed tiles in memory; `query` filters, orders and limits them.
    * Each tile's footprints are indexed the first time it is asked about (the index goes with the
@@ -691,6 +717,27 @@ export function hostLandcoverColors(
   return entry?.colors ?? options.landcover?.landcoverColors;
 }
 
+/**
+ * A region's land colors with a host palette over them: the region's own (`surface.colors`, its
+ * `default` as unmapped ground, `open_ground`), each label the host names repainted, except the
+ * labels the region fixes (`surface.fixed`): what its ground is made of there, such as the bare
+ * earth of a Japanese school ground or a stone cemetery, which a palette written for lawns would
+ * paint as turf. Without a host palette, the region's colors.
+ */
+export function regionalLandColors(
+  surface: Pick<ScatterDoc['surface'], 'default' | 'colors' | 'fixed'>,
+  host: Readonly<Record<string, string>> | undefined,
+): Record<string, string> {
+  const own: Record<string, string> = { open_ground: surface.default, ...surface.colors };
+  if (host === undefined) return own;
+  const colors = { ...own, ...host };
+  for (const label of surface.fixed ?? []) {
+    const color = own[label];
+    if (color !== undefined) colors[label] = color;
+  }
+  return colors;
+}
+
 /** Renderers for the classification and human-feature layers of a terrain package. */
 export function createWorldgenSemanticRenderers(
   pack: ResolvedStylePack,
@@ -730,11 +777,18 @@ export function createWorldgenSemanticRenderers(
     pending?: AbortController;
     /** The landmarks standing on it, for buildingsNear. */
     placed: readonly PlacedStructure[];
+    /**
+     * The group its landmarks were placed in, once every one settled (see placeStructures), and
+     * what placedStructures read from it: a rebuild of its buildings keeps these rather than
+     * placing them again. The group is under `architecture` while it has children.
+     */
+    landmarks?: { group: THREE.Group; placed: PlacedStructures };
     /** Its footprints for buildingsNear, indexed on the first query (building-index.ts). */
     index?: TileBuildingIndex;
     /** Each mapped building's generated records by its base identity (`f:<id>`). */
     uses?: ReadonlyMap<string, RecordedBuilding>;
   }
+  type PlacedStructures = ReturnType<typeof placedStructures>;
   interface PlacedStructure {
     entry: StructurePlacement;
     size: readonly [number, number];
@@ -853,6 +907,7 @@ export function createWorldgenSemanticRenderers(
               tierOffset: request.tierOffset ?? 0,
               keep: request.keep ?? 1,
               interiors: request.features?.interiors ?? false,
+              ...(request.features?.streetTrees === false ? { streetTrees: false } : {}),
               buildingInfill: request.buildingInfill ?? false,
               buildingInfillExclusions:
                 request.buildingInfillExclusions === undefined
@@ -914,7 +969,11 @@ export function createWorldgenSemanticRenderers(
         }),
         ...options.budgets,
       },
-      features: { ...features, interiors: interiors !== undefined && features.buildings },
+      features: {
+        ...features,
+        interiors: interiors !== undefined && features.buildings,
+        ...(options.streetTrees === false ? { streetTrees: false } : {}),
+      },
       tierOffset: preset === 'economy' ? 1 : 0,
       ...(options.compact === true ? { keep: COMPACT_SCATTER_KEEP } : {}),
       ...(context.priority !== undefined ? { priority: context.priority } : {}),
@@ -1276,7 +1335,7 @@ export function createWorldgenSemanticRenderers(
         set,
         geometry,
         (flatMaterials ?? materials).materialFor('wall', 'palette:#ffffff'),
-        `${name}:${set.modelRef === 'builtin:box' ? 'boxes' : set.modelRef === 'builtin:roof.gable' ? 'box-roofs' : 'gable-boxes'}`,
+        `${name}:${STAND_IN_NAMES[set.modelRef] ?? 'gable-boxes'}`,
       );
       // Stand-ins scale a one-meter box to each building, so a host judging casters by the
       // shared shape's height (the terrain stream's shadowCasterHeight) dropped every one: an
@@ -1287,25 +1346,29 @@ export function createWorldgenSemanticRenderers(
     // Named storefront signs: one mesh for the tile, letters near and plates farther out.
     if (output.signs !== undefined && options.signMaterial !== undefined)
       group.add(
-        createSignMeshObject(
-          output.signs,
-          options.signMaterial,
-          options.lodPolicy,
-          `${name}:signs`,
+        emitting(
+          createSignMeshObject(
+            output.signs,
+            options.signMaterial,
+            options.lodPolicy,
+            `${name}:signs`,
+          ),
         ),
       );
     // Free-standing signs: a mesh of their own, so they keep their letters farther out; their
     // panels and structures cast shadows, as anything that size standing in the open does.
     if (output.boards !== undefined && options.signMaterial !== undefined)
       group.add(
-        createSignMeshObject(
-          output.boards,
-          options.signMaterial,
-          options.lodPolicy,
-          `${name}:boards`,
-          {
-            castShadow: true,
-          },
+        emitting(
+          createSignMeshObject(
+            output.boards,
+            options.signMaterial,
+            options.lodPolicy,
+            `${name}:boards`,
+            {
+              castShadow: true,
+            },
+          ),
         ),
       );
     // Street props and signs vanish below 1.5 px; plants do not, as a distant forest is their sum.
@@ -1612,6 +1675,17 @@ export function createWorldgenSemanticRenderers(
   // Landmarks a scene stands in for (`setStructureHidden`), and every object placed for each, held
   // weakly: a tile that goes takes its copies with it.
   const hiddenStructures = new Set<string>();
+  // Sign objects that light their surroundings at night (`visitNightEmitters`), with whether
+  // each has been seen in a scene and when it was made. A tile is built before it joins the
+  // scene: its signs leave the set once they have been in it and are gone, or if they never join
+  // within EMITTER_JOIN_MS (a tile built and dropped).
+  const emitters = new Map<THREE.Object3D, { seen: boolean; made: number }>();
+  const EMITTER_JOIN_MS = 60_000;
+  function emitting(object: THREE.Object3D): THREE.Object3D {
+    if (object.userData.nightEmitters !== undefined)
+      emitters.set(object, { seen: false, made: performance.now() });
+    return object;
+  }
   const placedObjects = new Map<string, Set<WeakRef<THREE.Object3D>>>();
   function registerPlaced(id: string, object: THREE.Object3D): void {
     let refs = placedObjects.get(id);
@@ -1624,14 +1698,20 @@ export function createWorldgenSemanticRenderers(
     if (hiddenStructures.has(id)) object.visible = false;
   }
 
+  /**
+   * Place `structures` in `group`, each clipped to the tile when it is bounded. Resolves true when
+   * every one settled (placed, or bounded with nothing of it in this tile); false when one is
+   * missing because its ground or model failed, or the work was cancelled.
+   */
   async function placeStructures(
     group: THREE.Group,
     context: TerrainPyramidTileLayerContext,
     structures: readonly StructurePlacement[],
-  ): Promise<void> {
-    if (structureModels === undefined && structureObjects === undefined) return;
+  ): Promise<boolean> {
+    if (structureModels === undefined && structureObjects === undefined) return true;
+    let complete = true;
     for (const entry of structures) {
-      if (context.signal.aborted || disposed) return;
+      if (context.signal.aborted || disposed) return false;
       let held = false;
       try {
         const elevation = await resolveStructureElevation(
@@ -1640,7 +1720,10 @@ export function createWorldgenSemanticRenderers(
           metersPerUnit,
           options.sampleStructureTerrain,
         );
-        if (elevation === undefined || context.signal.aborted || disposed) continue;
+        if (elevation === undefined || context.signal.aborted || disposed) {
+          complete = false;
+          continue;
+        }
         const [x, z] = wgs84ToWorld(metersPerUnit, entry.anchor[0], entry.anchor[1]);
         const position: [number, number, number] = [x, elevation, z];
         const prepare = (instance: THREE.Object3D): THREE.Object3D => {
@@ -1697,6 +1780,7 @@ export function createWorldgenSemanticRenderers(
           const prepared = await structureObjects.acquire(entry.asset, {
             position,
             signal: context.signal,
+            ...(entry.night !== undefined ? { night: entry.night } : {}),
           });
           held = true;
           object = structureObjects.instantiate(prepared, {
@@ -1722,7 +1806,7 @@ export function createWorldgenSemanticRenderers(
           disposeTerrainSemanticObject(object);
           disposeWorldgenObject(object);
           (structureObjects ?? structureModels)?.release(entry.asset);
-          return;
+          return false;
         }
         let hasGeometry = false;
         object.traverse((part) => {
@@ -1747,6 +1831,32 @@ export function createWorldgenSemanticRenderers(
             tagTerrainObject('water', part);
         });
         group.add(object);
+        // Beams and glows belong to the placement, once: in the tile that holds its anchor.
+        const local: [number, number] = [x - context.origin[0], z - context.origin[1]];
+        if (
+          entry.night !== undefined &&
+          (entry.bounds === undefined ||
+            entry.groundCutout !== undefined ||
+            (local[0] >= 0 &&
+              local[0] < context.tileSize &&
+              local[1] >= 0 &&
+              local[1] < context.tileSize))
+        ) {
+          const extras = createModelNightExtras(entry.night, {
+            ...(materials.nightWindows !== undefined
+              ? { windows: materials.nightWindows.material }
+              : {}),
+            ...(options.nightGlowMaterial !== undefined ? { glow: options.nightGlowMaterial } : {}),
+          });
+          if (extras !== undefined) {
+            extras.name = `structure-night:${entry.id}`;
+            extras.position.set(local[0], elevation, local[1]);
+            extras.rotation.y = entry.heading ?? 0;
+            if (entry.scale !== undefined) extras.scale.set(...entry.scale);
+            registerPlaced(entry.id, extras);
+            group.add(extras);
+          }
+        }
         let refs = group.userData.structureModelRefs as string[] | undefined;
         if (refs === undefined) {
           refs = [];
@@ -1755,6 +1865,7 @@ export function createWorldgenSemanticRenderers(
         refs.push(entry.asset);
         held = false;
       } catch (error) {
+        complete = false;
         if (held) (structureObjects ?? structureModels)?.release(entry.asset);
         if (!warnedModels.has(entry.asset)) {
           warnedModels.add(entry.asset);
@@ -1762,6 +1873,7 @@ export function createWorldgenSemanticRenderers(
         }
       }
     }
+    return complete && !context.signal.aborted && !disposed;
   }
 
   function releaseStructureModels(root: THREE.Object3D): void {
@@ -2028,10 +2140,24 @@ export function createWorldgenSemanticRenderers(
           const tile = resident.tile();
           replacement = new THREE.Group();
           replacement.name = `${root.name}:architecture`;
-          const requested = structuresForTile(tile, context);
-          const structures = requested instanceof Promise ? await requested : requested;
-          if (structures.length) await placeStructures(replacement, context, structures);
-          const placed = placedStructures(replacement, context, structures);
+          // A tile's landmarks depend on neither the preset nor where the viewer is: once all of
+          // them placed, a rebuild keeps them, handed to the replacement as it publishes. Placed
+          // again, each was fetched, clipped to the tile and cut into its ground anew on the main
+          // thread (0.2-0.5 s for a tile on the Las Vegas Strip), at every refocus of a driver.
+          const kept = resident.landmarks;
+          let landmarks: ResidentBuildings['landmarks'];
+          let placed: PlacedStructures;
+          if (kept !== undefined) placed = kept.placed;
+          else {
+            const requested = structuresForTile(tile, context);
+            const structures = requested instanceof Promise ? await requested : requested;
+            const placing = new THREE.Group();
+            replacement.add(placing);
+            const complete =
+              structures.length === 0 || (await placeStructures(placing, context, structures));
+            placed = placedStructures(placing, context, structures);
+            if (complete) landmarks = { group: placing, placed };
+          }
           const mappedTile = withoutReplacedFootprints(
             tile,
             context,
@@ -2061,6 +2187,8 @@ export function createWorldgenSemanticRenderers(
               !replacement
             )
               return;
+            // The landmarks shown move across before the buildings they stood among go.
+            if (kept !== undefined && kept.group.children.length > 0) replacement.add(kept.group);
             interiors?.unregister(resident.architecture);
             releaseStructureModels(resident.architecture);
             disposeTerrainSemanticObject(resident.architecture);
@@ -2077,6 +2205,10 @@ export function createWorldgenSemanticRenderers(
             resident.architecture = replacement;
             resident.quality = preset;
             resident.placed = placed;
+            if (kept === undefined) {
+              if (landmarks !== undefined) resident.landmarks = landmarks;
+              else delete resident.landmarks;
+            }
             if (generated.focus !== undefined) resident.focus = generated.focus;
             else delete resident.focus;
             registerInteriors(replacement, generated.output, context);
@@ -2287,7 +2419,7 @@ export function createWorldgenSemanticRenderers(
         }
         const { output, focus: focusedOn } = generated.value;
         const architecture = await assembleBuildings(output, context, group.name);
-        await structureTask;
+        const landmarksComplete = await structureTask;
         if (structureGroup.children.length) architecture.add(structureGroup);
         else structureGroup.removeFromParent();
         group.add(architecture);
@@ -2302,6 +2434,9 @@ export function createWorldgenSemanticRenderers(
         const stale =
           current.length !== nearby.length ||
           current.some((footprint) => !nearby.includes(footprint));
+        // Landmarks that replace nothing were not gathered for the footprint pass above.
+        const standing =
+          placed.length > 0 ? placed : placedStructures(structureGroup, context, structures);
         residents.set(group, {
           tile: keepTerrainSemanticTile(tile),
           generalized: tile.buildingsGeneralized === true,
@@ -2311,9 +2446,8 @@ export function createWorldgenSemanticRenderers(
           // The viewer moved on while this tile generated: choose its buildings again.
           stale: stale || focusFor(context) !== focusedOn,
           ...(focusedOn !== undefined ? { focus: focusedOn } : {}),
-          // Landmarks that replace nothing were not gathered for the footprint pass above.
-          placed:
-            placed.length > 0 ? placed : placedStructures(structureGroup, context, structures),
+          placed: standing,
+          ...(landmarksComplete ? { landmarks: { group: structureGroup, placed: standing } } : {}),
           ...(() => {
             const uses = recordUses(output);
             return uses !== undefined ? { uses } : {};
@@ -2366,17 +2500,18 @@ export function createWorldgenSemanticRenderers(
             context.origin[1] + context.tileSize,
           ])
           ?.map((area) => {
-            const surface = environment.library.select(
+            const selected = environment.library.select(
               area.region !== undefined ? { ecoregion: area.region } : {},
             ).scatter?.surface;
+            // The area's ground in the environment's month (a dry summer's straw grass).
+            const surface =
+              selected !== undefined
+                ? environment.ground(selected, (area.bounds[1] + area.bounds[3]) / 2)
+                : undefined;
+            const host = hostColorsFor(area.region?.biome);
             return {
               bounds: area.bounds,
-              colors: {
-                ...(surface !== undefined
-                  ? { open_ground: surface.default, ...surface.colors }
-                  : {}),
-                ...hostColorsFor(area.region?.biome),
-              },
+              colors: surface !== undefined ? regionalLandColors(surface, host) : { ...host },
               ...(surface?.detail !== undefined ? { detail: surface.detail } : {}),
             };
           });
@@ -2407,13 +2542,18 @@ export function createWorldgenSemanticRenderers(
             };
       // The land cover worker gets the tile's packet and this edit, not the tile cloned whole.
       deriveTerrainSemanticTilePacket(tile, surfaceTile);
-      // Host colors refine the style pack's palette class by class rather than replacing it.
-      // Classes the land-site layouts add keep their own colors under any palette that does not
-      // name them.
+      // Host colors refine the style pack's palette class by class rather than replacing it,
+      // except the classes the region fixes (`regionalLandColors`). Classes the land-site
+      // layouts add keep their own colors under any palette that does not name them.
       const colors =
         packColors === undefined && hostColors === undefined
           ? undefined
-          : { ...LAND_SITE_COLORS, ...packColors, ...hostColors };
+          : {
+              ...LAND_SITE_COLORS,
+              ...(regionalSurface !== undefined
+                ? regionalLandColors(regionalSurface, hostColors)
+                : { ...packColors, ...hostColors }),
+            };
       const meshOptions: TerrainSemanticMeshOptions = {
         ...(models !== undefined ? { maxTreesPerTile: 0 } : {}),
         // Unmapped ground between a dense block's buildings is paving, not the habitat's lawn.
@@ -2573,6 +2713,25 @@ export function createWorldgenSemanticRenderers(
         const object = ref.deref();
         if (object === undefined) refs.delete(ref);
         else object.visible = !hidden;
+      }
+    },
+    visitNightEmitters(visit): void {
+      const now = performance.now();
+      for (const [object, state] of emitters) {
+        // Shown only: every ancestor visible, up to a scene.
+        let shown = object.visible;
+        let top: THREE.Object3D = object;
+        while (top.parent !== null) {
+          top = top.parent;
+          shown &&= top.visible;
+        }
+        if (!(top as THREE.Scene).isScene) {
+          if (state.seen || now - state.made > EMITTER_JOIN_MS) emitters.delete(object);
+          continue;
+        }
+        state.seen = true;
+        const data = object.userData.nightEmitters as Float32Array | undefined;
+        if (shown && data !== undefined && object.parent !== null) visit(data, object.parent);
       }
     },
     structureFrames(x, z, radius): WorldgenStructureFrame[] {

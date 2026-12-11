@@ -2016,6 +2016,21 @@ const vehicleSpecSchema = z
             .describe(
               'Push-powered (a skateboard): under power the rider turns forward and pushes off the ground with the rear foot.',
             ),
+          paddle: z
+            .strictObject({
+              speed: num
+                .positive()
+                .max(3)
+                .describe('Fastest the rider walks it backward, meters per second (about 1).'),
+              force: num
+                .positive()
+                .optional()
+                .describe('How hard the feet push, newtons. Default 300.'),
+            })
+            .optional()
+            .describe(
+              "Walked backward on the rider's feet: reverse brakes until the cycle stops, then the feet come down beside it and push it backward. Absent, reverse only brakes.",
+            ),
           pedals: z
             .strictObject({
               center: vec3.describe('Crank centre in model-local meters.'),
@@ -2077,6 +2092,29 @@ function exclusiveAnimationChannels(
       });
   });
 }
+const vehiclePlateMountSchema = z.strictObject({
+  end: z
+    .enum(['front', 'rear'])
+    .describe('The end the holder is on: a front plate faces +Z, a rear plate -Z.'),
+  node: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      'The model node the holder moves with (a tailgate); at and pitch are then in its frame at rest. Absent: the model frame.',
+    ),
+  at: vec3.describe("Center of the holder's face, meters."),
+  pitch: num
+    .min(-1.2)
+    .max(1.2)
+    .describe(
+      "Radians the face's outward normal is turned up from horizontal; negative on a valance tucked under the bumper.",
+    ),
+  size: z
+    .array(num.positive().max(1))
+    .length(2)
+    .describe("The holder face's [width, height], meters."),
+});
 const vehicleVisualSchema = z
   .strictObject(
     describedFields({
@@ -2094,6 +2132,13 @@ const vehicleVisualSchema = z
       paintMaterial: z.string().min(1),
       interior: vehicleInteriorSchema.optional(),
       animation: animationSchema.optional(),
+      plates: z
+        .array(vehiclePlateMountSchema)
+        .max(4)
+        .optional()
+        .describe(
+          'Number plate holders: blank mounts a host draws its own plates on (the Earth view draws regional plates). Absent: the model carries none.',
+        ),
     }),
   )
   .superRefine((value, ctx) => exclusiveAnimationChannels(value, ctx, []));
@@ -2337,6 +2382,16 @@ registerComponent(
       .describe(
         'Push-powered cycles: 0 riding sideways to 1 turned forward to push off; eases between them.',
       ),
+    paddle: num
+      .min(0)
+      .max(1)
+      .optional()
+      .describe(
+        "Cycles with cycle.paddle: 0 with the rider's feet on the pedals or footrests to 1 with them on the ground walking it backward; eases between them.",
+      ),
+    paddleAngle: num
+      .optional()
+      .describe("Cycles with cycle.paddle: the phase of the rider's backward walk, radians."),
     lateralSpeed: num
       .optional()
       .describe('Sideways speed in meters per second, positive to the left: the slide.'),
@@ -2452,6 +2507,12 @@ registerComponent(
       .optional()
       .describe(
         'Deep snow is holding the vehicle against its own drive: it cannot pull away from a stand.',
+      ),
+    held: num
+      .nonnegative()
+      .optional()
+      .describe(
+        'How long the vehicle has been held by what it is pressed against (a wall, another car): seconds of refused moves, counting back down as it moves freely, at most 0.2. From a tenth of a second on it has no speed. Present only while above zero.',
       ),
     track: z
       .strictObject({
@@ -3084,6 +3145,13 @@ const aircraftEngineSchema = z.strictObject(
           .min(0.3)
           .max(0.95)
           .describe('Minimum governed RPM as a fraction of rated propeller RPM.'),
+        coarseWindmill: num
+          .min(0)
+          .max(1)
+          .optional()
+          .describe(
+            "Share of the idling propeller's drag (windmillDrag) left with the lever full back, its blades coarse. Default 1.",
+          ),
       })
       .optional()
       .describe('Constant-speed propeller; the lever selects RPM and the governor varies pitch.'),
@@ -3207,6 +3275,12 @@ const aircraftEngineSchema = z.strictObject(
       .describe(
         'Drag of the idling propeller as a coefficient on its disc area, fading out by a quarter throttle. Default 0. Needs propellerDiameter.',
       ),
+    windmillPower: num
+      .positive()
+      .optional()
+      .describe(
+        "Governed propeller: the most power in watts the airflow can put into turning the idling engine. Past the speed where the fine-pitch disc would take more, the idling propeller's drag is this power over the airspeed. Omitted leaves windmillDrag growing with dynamic pressure at every speed.",
+      ),
     bypassRatio: num
       .nonnegative()
       .max(15)
@@ -3292,7 +3366,7 @@ const aircraftSpecSchema = z
             .positive()
             .optional()
             .describe(
-              'Strut travel from rest to its stop in meters. Default 0.6 of the static deflection.',
+              'Strut travel from rest to its stop in meters. Default 0.6 of the static deflection, plus a quarter of the main wheel radius for the tire (skids: no tire).',
             ),
           wheelRadius: num
             .positive()

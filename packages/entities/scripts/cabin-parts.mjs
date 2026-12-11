@@ -96,7 +96,8 @@ export function carVent(d, P, at, { style = 'slat', width = 0.12, height, aim = 
   const b = batch();
   const throat = throatMaterial();
   const chrome = style === 'chrome-slat' || style === 'turbine';
-  const bezel = chrome ? P.metal : P.dark,
+  // `P.bezel` colours the surround of every style (a Duster's copper, a Jimny's chrome rings).
+  const bezel = P.bezel ?? (chrome ? P.metal : P.dark),
     vane = P.vane ?? P.dark;
   if (style === 'round' || style === 'turbine' || style === 'eyeball') {
     const R = width / 2;

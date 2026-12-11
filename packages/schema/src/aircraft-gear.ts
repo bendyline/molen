@@ -36,11 +36,22 @@ export interface AircraftGearLayout {
    * deflection, the same for every leg since each rides at the one frequency.
    */
   reach: number;
-  /** How far a strut closes above where it rests before its stop, m. */
+  /**
+   * How far a strut closes above where it rests before its stop, m: what is left of the oleo's
+   * stroke, and the tire's give, which grows with the wheel.
+   */
   travel: number;
+  /** Main wheel radius, m: `spec.gear.wheelRadius`, or one from the airframe's length. */
+  wheelRadius: number;
 }
 
 const G = 9.81;
+/**
+ * How much more a tire squashes past its standing load before it bottoms, as a share of the
+ * wheel's radius. A heavy airplane stands on big tires and long struts: it takes a step or a
+ * rough patch the struts of a light one would close solid on.
+ */
+const TIRE_GIVE = 0.25;
 
 /**
  * Where an aircraft's legs stand and how far their struts move. An airplane stands on two main
@@ -59,7 +70,10 @@ export function aircraftGearLayout(spec: AircraftSpec): AircraftGearLayout {
   const damping = gear.damping ?? (helicopter ? 0.55 : 0.65);
   const omega = Math.PI * 2 * frequency;
   const reach = G / (omega * omega);
-  const travel = gear.travel ?? (0.6 * G) / (omega * omega);
+  const wheelRadius = gear.wheelRadius ?? Math.min(0.65, Math.max(0.15, 0.012 * spec.length + 0.1));
+  // Skids have no tire to give.
+  const travel =
+    gear.travel ?? (0.6 * G) / (omega * omega) + (helicopter ? 0 : TIRE_GIVE * wheelRadius);
   if (helicopter) {
     const rotor = spec.helicopter?.rotorRadius ?? spec.span / 2;
     const track = gear.track ?? 0.44 * rotor;
@@ -77,6 +91,7 @@ export function aircraftGearLayout(spec: AircraftSpec): AircraftGearLayout {
       damping,
       reach,
       travel,
+      wheelRadius,
     };
   }
   const tailwheel = spec.airplane?.tailwheel === true;
@@ -99,5 +114,6 @@ export function aircraftGearLayout(spec: AircraftSpec): AircraftGearLayout {
     damping,
     reach,
     travel,
+    wheelRadius,
   };
 }

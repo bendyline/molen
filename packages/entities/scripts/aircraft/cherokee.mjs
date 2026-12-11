@@ -18,6 +18,7 @@ import {
 import { cabinHeadliner, cabinLiner, frameTrim, gaPedal } from './ga-cabin.mjs';
 import { instrumentGeometry } from './instrument-geometry.mjs';
 import {
+  airfoil,
   beveledBox,
   cleanGeometry,
   detailKit,
@@ -25,9 +26,11 @@ import {
   group,
   loft,
   mat,
+  NACA_65_415,
   outline,
   quad,
   sheet,
+  skin,
   T,
   wing,
 } from './mesh-kit.mjs';
@@ -260,137 +263,193 @@ export function buildCherokee(s) {
         );
     }
   }
+  // Hershey-bar wing: full-span constant 63-inch chord on a NACA 65(2)-415, 5.5-degree dihedral.
+  // One section runs from the leading edge to the trailing edge of the flaps and ailerons: the
+  // structure stops at a flat rear spar on each hinge line and the surface behind it carries a
+  // rounded nose into that spar, so the skin runs on across the hinge. (Both used to close to a
+  // knife edge there, which read as a groove along the whole trailing edge.)
+  // Each half is laid out in its own frame, raised by the dihedral about the centreline at the
+  // chord line's height, so ribs and end faces stand square to the spar and a flap or aileron
+  // turns in the plane of its ends without swinging into its neighbour.
+  const foil = airfoil(),
+    dihedral = Math.atan(0.096),
+    cos = Math.cos(dihedral),
+    sin = Math.sin(dihedral),
+    FRONT = 0.72,
+    BACK = -0.9,
+    CHORD = FRONT - BACK,
+    // Span station where the structure's rear spar steps aft from the flap's hinge line to the
+    // aileron's.
+    JOIN = 2.705,
+    hingeZ = (x) => (Math.abs(x) < JOIN ? -0.48 : -0.57),
+    cut = (x) => (FRONT - hingeZ(x)) / CHORD,
+    // A station x metres out along the chord line (as seen from the front), in the wing frame.
+    station = (side, x, shape = {}) => ({
+      x: (side * x) / cos,
+      y: 0,
+      front: FRONT,
+      back: BACK,
+      ...shape,
+    }),
+    toModel =
+      (side) =>
+      ([x, h, z]) => [x * cos - h * side * sin, 0.75 + x * side * sin + h * cos, z],
+    // Upper skin point at body x and chord position z, raised `lift` off it: the main span's
+    // section does not change along it, so the frame's x for a body x follows directly.
+    onSkin = (side, x, z, lift = 0) => {
+      const h = foil.point(station(1, 1), (FRONT - z) / CHORD, 1)[1] + lift;
+      return toModel(side)([side * ((x + h * sin) / cos), h, z]);
+    },
+    // Chord positions from z0 aft to z1 through every section point between, so a line laid on
+    // the skin follows its facets instead of cutting under them.
+    chordwise = (z0, z1) => [
+      z0,
+      ...NACA_65_415.u.map((u) => FRONT - CHORD * u).filter((z) => z < z0 - 1e-6 && z > z1 + 1e-6),
+      z1,
+    ];
+  // Flap 0.58 to 2.702 m out, aileron 2.708 to 4.295 m, fixed structure from 4.3 m: gaps of 3 to
+  // 6 mm (they were 2 and 4 cm, open to the sky behind the hinge line).
+  const FLAP = [0.58, 2.702],
+    AILERON = [2.708, 4.295],
+    TIP = 4.3,
+    SPAN = 4.572;
+  // Hershey-bar tip: past a short straight run the leading edge rounds back 28 cm and the section
+  // closes to its camber line over the last 24 cm, the lower skin sweeping up faster than the
+  // upper. It used to end in a flat cap the full depth of the wing, with a zero-thickness wedge
+  // behind the aileron line that read as a sheet of metal.
+  const tipStation = (side, degrees) => {
+    const a = (degrees * Math.PI) / 180,
+      c = Math.cos(a);
+    return station(side, 4.33 + (SPAN - 4.33) * Math.sin(a), {
+      front: FRONT - 0.28 * (1 - c),
+      back: BACK + 0.03 * (1 - c),
+      upper: Math.pow(c, 0.6),
+      lower: c,
+    });
+  };
+  // Root and the fixed trailing edge inboard of the flap end on the fuselage skin, so nothing
+  // shows through it in the cabin.
+  const onBody = (side) => (ring) =>
+    ring.map(([, py, pz]) => [side * (halfWidth(pz, py) - 0.004), py, pz]);
   for (const side of [-1, 1]) {
-    // Hershey-bar wing: full-span constant 63-inch chord, 5.5-degree dihedral.
-    const y = (x) => 0.75 + Math.abs(x) * 0.096;
-    wing(
+    const model = (ring) => ring.map(toModel(side));
+    skin(
       d,
       [
-        [side * 0.45, y(0.45), 0.72, -0.48, 0.135],
-        [side * 2.7, y(2.7), 0.72, -0.48, 0.135],
-        [side * 2.72, y(2.72), 0.72, -0.57, 0.135],
-        [side * 4.33, y(4.33), 0.72, -0.57, 0.135],
-        [side * 4.572, y(4.572), 0.65, -0.83, 0.11],
+        onBody(side)(model(foil.structure(station(side, 0.53), cut(0.53)))),
+        model(foil.structure(station(side, JOIN), cut(0.53))),
       ],
-      // White like its flaps and ailerons; the blue belongs to the fuselage belt and tail.
       paint,
-      0.065,
+      { caps: [false, false] },
     );
-    const upper = (x, z) => {
-      const back = x < 2.71 ? -0.48 : -0.57,
-        chord = 0.72 - back;
-      const u = (0.72 - z) / chord;
-      return u < 0.25
-        ? u * 0.54
-        : u < 0.75
-          ? 0.135 - (u - 0.25) * 0.1296
-          : u < 1
-            ? (1 - u) * 0.2808
-            : 0.008;
-    };
+    skin(
+      d,
+      [JOIN, TIP].map((x) => model(foil.structure(station(side, x), cut(TIP)))),
+      paint,
+      { caps: [true, false] },
+    );
+    skin(
+      d,
+      [
+        station(side, TIP),
+        ...[0, 25, 45, 60, 72, 82, 90].map((degrees) => tipStation(side, degrees)),
+      ].map((s) => model(foil.structure(s))),
+      paint,
+      { caps: [true, false] },
+    );
+    // Fixed trailing edge between the cabin side and the flap's end rib: the flap starts 6 to 12
+    // cm out from the body, which narrows aft.
+    skin(
+      d,
+      [
+        onBody(side)(model(foil.trailing(station(side, 0.53), cut(0.53), false))),
+        model(foil.trailing(station(side, 0.575), cut(0.53), false)),
+      ],
+      paint,
+      { caps: [false, true] },
+    );
     for (let x = 0.75; x < 4.3; x += 0.39) {
       outline(
         d,
-        [0.42, 0.2, -0.18, -0.48, -0.84].map((z) => [side * x, y(x) + upper(x, z) + 0.003, z]),
+        chordwise(0.42, hingeZ(x) + 0.012).map((z) => onSkin(side, x, z, 0.003)),
         0.0015,
         metal,
         false,
       );
       for (let z = -0.78; z < 0.42; z += 0.12)
-        d.add(new T.SphereGeometry(0.0025, 5, 3), metal, [side * x, y(x) + upper(x, z) + 0.003, z]);
+        if (z > hingeZ(x) + 0.012)
+          d.add(new T.SphereGeometry(0.0025, 5, 3), metal, onSkin(side, x, z, 0.003));
     }
-    // Spanwise lap line on the upper skin ahead of the spar, in two runs because the skin steps
-    // where the chord lengthens at the aileron (one line at the old, thinner section's height lay
-    // buried 3 cm inside the wing).
-    for (const [a, b] of [
-      [0.6, 2.7],
-      [2.72, 4.27],
-    ])
-      d.rod(
-        [side * a, y(a) + upper(a, 0.48) + 0.002, 0.48],
-        [side * b, y(b) + upper(b, 0.48) + 0.002, 0.48],
-        0.003,
+    // Spanwise lap line on the upper skin ahead of the spar.
+    d.rod(onSkin(side, 0.6, 0.48, 0.002), onSkin(side, 4.27, 0.48, 0.002), 0.003, paint);
+    d.add(new T.CylinderGeometry(0.045, 0.045, 0.012, 16), metal, onSkin(side, 1.2, 0.36, 0.006));
+    // Flaps and ailerons turn about their hinge lines: a pivot on the line carries the dihedral
+    // and the named node turns about its own x axis. (Turning about the body's x axis swung the
+    // flap's outboard end 13 cm aft and 5 cm down at full flap.)
+    for (const [name, span, list, multiplier] of [
+      ['flap', FLAP, flaps, (-40 * Math.PI) / 180],
+      ['aileron', AILERON, ailerons, -side * 0.35],
+    ]) {
+      const ends = span.map((x) => station(side, x)),
+        u = cut(span[0]),
+        pivot = group(
+          root,
+          `Cherokee-${name}-${side}-hinge`,
+          toModel(side)(foil.hinge(ends[0], u).at),
+        );
+      pivot.rotation.z = side * dihedral;
+      pivot.updateMatrix();
+      const toLocal = pivot.matrix.clone().invert(),
+        local = (p) => new T.Vector3(...p).applyMatrix4(toLocal).toArray(),
+        node = group(pivot, `Cherokee-${name}-${side}`),
+        kit = detailKit(node, name);
+      skin(
+        kit,
+        ends.map((s) => model(foil.trailing(s, u)).map(local)),
         paint,
       );
-    d.add(new T.CylinderGeometry(0.045, 0.045, 0.012, 16), metal, [
-      side * 1.2,
-      y(1.2) + upper(1.2, 0.36) + 0.006,
-      0.36,
-    ]);
-    // Fixed trailing edge between the cabin side and the flap's end rib, in the flap's section:
-    // the flap starts 6 to 12 cm out from the body and the sky showed between the two behind
-    // the wing root. The body narrows aft, so a flat plate carries the panel's inboard rib on to
-    // the skin line and stops on it (anything through the skin would show in the cabin).
-    wing(
-      d,
-      [0.53, 0.57].map((x) => [side * x, y(x), -0.48, -0.9]),
-      paint,
-      0.045,
-    );
-    sheet(
-      d,
-      [
-        [0.53, -0.48],
-        [0.53, -0.9],
-        [halfWidth(-0.9, y(0.53)) + 0.004, -0.9],
-        [halfWidth(-0.48, y(0.53)) + 0.004, -0.48],
-      ].map(([x, z]) => [side * x, y(0.53), z]),
-      paint,
-      [0, 1, 0],
-    );
-    const fg = group(root, `Cherokee-flap-${side}`, [side * 0.58, y(0.58), -0.48]),
-      fd = detailKit(fg, 'flap');
-    wing(
-      fd,
-      [
-        [0, 0, 0, -0.42],
-        [side * 2.12, 0.2035, 0, -0.42],
-      ],
-      paint,
-      0.045,
-    );
-    fd.finish();
-    flaps.push({ node: fg.name, axis: 'x', multiplier: (-40 * Math.PI) / 180 });
-    const ag = group(root, `Cherokee-aileron-${side}`, [side * 2.72, y(2.72), -0.57]),
-      ad = detailKit(ag, 'aileron');
-    wing(
-      ad,
-      [
-        [0, 0, 0, -0.33],
-        [side * 1.57, 0.151, 0, -0.33],
-      ],
-      paint,
-      0.045,
-    );
-    ad.finish();
-    ailerons.push({ node: ag.name, axis: 'x', multiplier: -side * 0.35 });
-    for (let x = 0.75; x < 2.6; x += 0.18)
-      d.rod([side * x, y(x) + 0.014, -0.56], [side * x, y(x) + 0.008, -0.86], 0.002, trim);
-    d.add(new T.SphereGeometry(0.037, 10, 6), side > 0 ? d.red : d.green, [
-      side * 4.55,
-      y(4.55),
-      0.29,
-    ]);
+      // Rib rivet lines on the upper skin, moving with the surface.
+      for (let x = span[0] + 0.17; x < span[1] - 0.08; x += 0.18)
+        outline(
+          kit,
+          chordwise(hingeZ(x) - 0.02, BACK + 0.02).map((z) => local(onSkin(side, x, z, 0.002))),
+          0.0015,
+          metal,
+          false,
+        );
+      kit.finish();
+      list.push({ node: node.name, axis: 'x', multiplier });
+    }
+    // Navigation light lens at the tip's outboard edge, behind its leading edge.
+    {
+      const s = { ...tipStation(side, 82), x: (side * (SPAN - 0.012)) / cos },
+        u = (s.front - 0.4) / (s.front - s.back),
+        [top, bottom] = [foil.point(s, u, 1), foil.point(s, u, -1)];
+      d.add(
+        new T.SphereGeometry(0.032, 10, 6),
+        side > 0 ? d.red : d.green,
+        toModel(side)([s.x, (top[1] + bottom[1]) / 2, 0.4]),
+      );
+    }
     if (side < 0) {
-      // Wing walk on the right root, laid on the upper skin's two aft facets from the 25 % ridge
-      // to just short of the flap hinge. It was a flat plate at the old, thinner section's
-      // height: buried in the thickened wing on top, and through the lower skin as a black
-      // wedge near the trailing edge.
-      for (const [z0, z1] of [
-        [0.42, -0.18],
-        [-0.18, -0.46],
-      ])
+      // Wing walk on the right root, laid on the upper skin from the 25 % ridge to just short of
+      // the flap hinge, one strip per skin facet so it follows the section's curve.
+      const zs = chordwise(0.42, -0.46),
+        inner = (z) => halfWidth(z, onSkin(-1, 0.55, z)[1]) + 0.004;
+      for (let i = 0; i < zs.length - 1; i++) {
+        const [z0, z1] = [zs[i], zs[i + 1]];
         quad(
           d,
           ...[
-            [0.535, z0],
+            [inner(z0), z0],
             [0.845, z0],
             [0.845, z1],
-            [0.535, z1],
-          ].map(([x, z]) => [-x, y(x) + upper(x, z) + 0.004, z]),
+            [inner(z1), z1],
+          ].map(([x, z]) => onSkin(-1, x, z, 0.004)),
           trim,
           [0, 1, 0],
         );
+      }
       d.rod([-halfWidth(-0.96, 0.64), 0.64, -0.96], [-0.92, 0.34, -1.05], 0.015, metal);
       d.rod([-0.92, 0.34, -1.05], [-1.11, 0.34, -1.05], 0.015, metal);
     }
@@ -531,7 +590,8 @@ export function buildCherokee(s) {
     [-1.524, 0, 0.23],
   ]) {
     // A main leg and its fairing run on up their own lines into the wing, whose lower skin is
-    // at y 0.84 here (they stopped 9 and 13 cm under it); the nose leg ends inside the cowl.
+    // at y 0.81 to 0.83 here (they stopped 9 and 13 cm under it); the nose leg ends inside the
+    // cowl.
     d.rod(x ? [x, 0.88, z - 0.075] : [x, 0.75, z - 0.06], [x, r, z], 0.028, metal);
     d.rod(x ? [x, 0.88, z - 0.251] : [x, 0.72, z - 0.18], [x, 0.36, z - 0.02], 0.024, paint);
     d.add(new T.CylinderGeometry(r, r, 0.14, 24).rotateZ(Math.PI / 2), rubber, [x, r, z]);

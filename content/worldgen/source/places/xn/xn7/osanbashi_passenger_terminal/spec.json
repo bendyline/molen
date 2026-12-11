@@ -6,15 +6,15 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 139.64778,
-    "latitude": 35.45171
+    "longitude": 139.64775975,
+    "latitude": 35.45167862097353
   },
-  "visualBrief": "Long horizontal passenger terminal on a fixed pier, with connected folded timber promenades, two asymmetrical grass terraces, low dark glazing and a seaward event deck.",
+  "visualBrief": "Long passenger terminal on a fixed pier, with a recessed landside traffic plaza, folded timber promenades, four grass banks and a stepped outdoor event plaza.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Nominal quay grade near the mapped terminal center",
-    "note": "Local +Z points along the deck toward the seaward end, local +X toward the Shinko side and -Z to the city road. Local Y=0 is the nominal quay envelope base."
+    "origin": "Nominal waterline at the mapped pier center",
+    "note": "Local +Z points toward the seaward end, local +X toward the Shinko side and -Z to the city road. The public apron is 2.62 m above the modeled waterline."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 15,
@@ -36,16 +36,16 @@
     "https://whc.unesco.org/en/statesparties/jp/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      139.64778,
-      35.45171
+      139.64775975,
+      35.45167862097353
     ],
-    "heading": 2.600540585471551,
-    "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/84830302",
+    "heading": 2.5607650713509478,
+    "groundModelY": 2.62,
+    "source": "https://www.openstreetmap.org/relation/22416624",
     "sourceDocument": "site-reference.json",
-    "note": "The named terminal way provides its label point. The municipal map and rooftop photo control put the seaward end northeast at an approximate bearing of 31 degrees. The fixed pier and shoreline fit, neighboring map footprints and grade remain to be checked in the native viewer."
+    "note": "The fixed wharf and public roof are reviewed in native World Explorer. The approach follows the source road and the matched shore. The model uses the observed GSI public-apron datum."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -94,13 +94,20 @@
             "slot": "window",
             "roughness": 0.25,
             "metallic": 0.13
+          },
+          "hallGlass": {
+            "localRef": "palette:#eef0ef",
+            "name": "event hall dark glass",
+            "slot": "window",
+            "roughness": 0.65,
+            "metallic": 0.04
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-geometry-review.md",
   "limitations": [
     "Exterior only. The fold profiles, footprint cutbacks, roof lawn outline and window modules are estimates within the published dimensions. The quay apron is included.",
     "Ship berths appear as part of the fixed pier. Vessels, gangways, parked vehicles and the interior are excluded.",
@@ -168,20 +175,20 @@
     "optimize": false
   },
   "size": [
-    100,
-    15,
-    430
+    100.29999923706055,
+    17.6200008392334,
+    489.47999572753906
   ],
   "actualBounds": {
     "min": [
-      -50,
+      -50.15999984741211,
       0,
-      -215
+      -247.1999969482422
     ],
     "max": [
-      50,
-      15,
-      215
+      50.13999938964844,
+      17.6200008392334,
+      242.27999877929688
     ]
   },
   "sharedSurfaces": [
@@ -207,10 +214,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2656,
-    "vertices": 7198,
-    "materials": 6,
-    "bytes": 294548,
-    "sha256": "sha256:f0de7208b075795859fa22d1a05a536339bdb3f7c5f0c32fb5df7619af666dc4"
+    "triangles": 3506,
+    "vertices": 9750,
+    "materials": 7,
+    "bytes": 397060,
+    "sha256": "sha256:22beda39cc6692fdb814843abef44d64a39e931ca00cee61dba3824b70ed7134"
   }
 }

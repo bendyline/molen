@@ -1,0 +1,330 @@
+{
+  "id": "reichenau_schopflen_ruin",
+  "planId": "reichenau_schopflen_ruin",
+  "title": "Schopflen Castle Ruin",
+  "assetId": "molen.worldgen.structure.reichenau_schopflen_ruin",
+  "category": "ruin",
+  "mapFeatureId": "way/23868094",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.100369065999985,
+    "latitude": 47.68641003565985
+  },
+  "visualBrief": "Roofless rectangular rubble-stone enclosure beside Reichenau’s causeway, with an uneven higher western crest, a low west entry and a contained metal observation deck and stairs. The mapped approach and adjacent buildings remain separate.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_schopflen_ruin/models/ruin.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/uploads/nominations/974.pdf#page=3",
+    "https://www.openstreetmap.org/way/23868094",
+    "https://www.reichenau-tourismus.de/attraktion/ruine-schopflen-mit-beobachtungsplattform-451f3cd00c"
+  ],
+  "geographicProposal": {
+    "id": "reichenau-schopflen-ruin",
+    "title": "Schopflen Castle Ruin",
+    "asset": "molen.worldgen.structure.reichenau_schopflen_ruin",
+    "anchor": [
+      9.100369065999985,
+      47.68641003565985
+    ],
+    "heading": 0.00781234113666465,
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [
+        9.100369065999985,
+        47.68641003565985
+      ],
+      "modelHeight": 0,
+      "basis": "Exact mapped enclosure center on stock Terrarium; no terrain correction."
+    },
+    "elevation": 0,
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "orientation": "fixed",
+    "bounds": [
+      9.100186063518523,
+      47.68632329635262,
+      9.100552068481447,
+      47.686496774964475
+    ],
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -12.899059835307769,
+          -8.44261316905696
+        ],
+        [
+          12.829967640339177,
+          -8.44261316905696
+        ],
+        [
+          12.899059931292912,
+          8.442600897860446
+        ],
+        [
+          -12.829967544201244,
+          8.442600893204885
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Exact roofless castle enclosure only, excluding neighboring buildings and every mapped road/path."
+    },
+    "mapIdentity": {
+      "names": [
+        "Schopflen",
+        "Burgruine Schopflen"
+      ],
+      "maxDistance": 12
+    },
+    "source": "https://www.openstreetmap.org/way/23868094",
+    "note": "Roofless enclosure with west entry; wall crest and visitor deck are ordinary-photo reconstructions. The deck/stair dimensions remain inferred, not surveyed.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:311a9e59f53f7398da526f0daa86a4217af46416fdf5e79e62010dbe634b2b63"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.98
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "railing": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.76,
+        "metallic": 0.18
+      }
+    },
+    "errorMeters": 0.8,
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_schopflen_ruin/models/ruin.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.3
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.12
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.98
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "railing": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.76,
+            "metallic": 0.18
+          }
+        },
+        "errorMeters": 0.05
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": -0.55,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        3.5,
+        0
+      ]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "northwall",
+      "position": [
+        -27,
+        2.2,
+        -29
+      ],
+      "lookAt": [
+        1,
+        4.2,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "west-entry",
+      "position": [
+        -24,
+        2,
+        -2
+      ],
+      "lookAt": [
+        -10,
+        1.6,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "roofless-plan",
+      "position": [
+        28,
+        34,
+        31
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "platform-and-stairs",
+      "position": [
+        9,
+        13,
+        12
+      ],
+      "lookAt": [
+        -3,
+        3.7,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rubble-and-jamb",
+      "position": [
+        -19,
+        4,
+        -5
+      ],
+      "lookAt": [
+        -12.9,
+        3,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "far-silhouette",
+      "position": [
+        53,
+        23,
+        -60
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Working wall thickness is 2.15 m; the tourism maximum of 2.5 m is not a measured uniform wall section.",
+    "The 6.2 by 5.5 m visitor deck, Y7.04 height and two 24-step flights are a functional ordinary-photo reconstruction. No published 48-step claim was found.",
+    "Rubble arrangement, individual stones and detailed crest are original medium-fi approximations.",
+    "Terrain contact applies to the unchanged stock terrain and ordinary World Explorer high-quality grading used in the recorded replay; coarse raster heights are not a site survey.",
+    "The lower flight starts at native Y−0.48 after the ordinary World Explorer rendered-ground check. The first tread is Y−0.31625; its measured rise is0.186m. Raw Terrarium and road-graded visible ground are distinct and are preserved in the native proof.",
+    "Portable and medium-fi staging uses a neutral ground plane at Y−0.55 for model inspection; geographic fit is established separately by the stock-PMTiles native replay."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "groundContactReviewed": true,
+  "groundContactBasis": "Negative foundations meet unchanged stock rendered landcover at all four corners; native replay records the corrected first tread and west portal. See draft-native-placement-review.json.",
+  "actualBounds": {
+    "min": [
+      -12.935989379882812,
+      -1.3302793502807617,
+      -8.479583740234375
+    ],
+    "max": [
+      12.935989379882812,
+      8.264923095703125,
+      8.479571342468262
+    ]
+  },
+  "size": [
+    25.871978759765625,
+    9.595202445983887,
+    16.959155082702637
+  ],
+  "mesh": {
+    "triangles": 57232,
+    "vertices": 109282,
+    "materials": 3,
+    "bytes": 4623424,
+    "sha256": "sha256:59a8138579ea76bf15c47efc4d69996c9c49e614645fbf188ab609a17c0b4ac8"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

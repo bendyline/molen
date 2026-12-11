@@ -1,28 +1,59 @@
 {
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-10",
   "id": "incheon.tri.bowl",
   "asset": "molen.worldgen.structure.incheon_tri_bowl",
-  "sourceModelSha256": "sha256:212303ce51fcca265aa6954b84d8759bb69e93f9993a347946acf67ff593a086",
-  "sources": [
-    "https://mapcarta.com/W313555557",
-    "https://www.ito.or.kr/foreign/img/stopover_destination_2022.pdf#page=4",
-    "https://www.archdaily.com/190720/incheon-tri-bowl-iarc-architects",
-    "https://www.tribowl.kr/en/"
+  "sourceModelSha256": "sha256:be698d9ff9150d76029faf49d4ff18cd064b9d739850b00088a33abfced999e8",
+  "runtimeHash": "sha256:ceadbcb2438367b4f89b1d8d78a622da4aa060ad72fba4778afff07753f867c9",
+  "status": "draft",
+  "anchor": [
+    126.63485640673888,
+    37.39423715358704
   ],
-  "missing": [
-    "Standard vector tile 15/27910/12709 and any adjacent fragments for building, reflecting pool and bridge",
-    "Signed entrance direction, ground elevation and pool datum"
-  ],
-  "sourcePoint": [
-    126.63486,
-    37.39425
-  ],
-  "draftHeading": null,
-  "alternatePoint": [
-    126.634968,
-    37.394151
-  ],
-  "offsetMeters": 14.58,
-  "alternatePointBasis": "Incheon Tourism Organization visitor point. The building-mapped label is the draft origin.",
-  "review": "Draft. Map identity and reference imagery reviewed. Live terrain contact and footprint fit are pending."
+  "heading": -0.06601937302118055,
+  "elevation": 2.57,
+  "datum": "sea-level",
+  "footprint": "https://www.openstreetmap.org/way/313555557",
+  "nativeFeatureId": 35184685644389,
+  "geometry": {
+    "roofCoverage": [
+      {
+        "id": 35184685644389,
+        "total": 3472.9966141120076,
+        "overlap": 3472.9966141120094,
+        "fraction": 1.0000000000000004
+      }
+    ],
+    "planarIntersectionOverUnion": 0.9255492994083766,
+    "roofComponentCount": 1,
+    "basinAreaSquareMeters": 4836.684241999999,
+    "basinNativeOverlap": [
+      {
+        "id": 181422890,
+        "overlap": 4836.658341443379
+      }
+    ],
+    "footbridgeLocal": [
+      [
+        5.215,
+        49.976
+      ],
+      [
+        5.215,
+        11.439
+      ]
+    ]
+  },
+  "terrain": {
+    "nativeSource": "Mapzen retained z15 gives 0 m at all eight site probes.",
+    "alternateSource": "Copernicus GLO-30 2021 public DSM with approximate bridge-toe evidence at 3.79 m. GLO-90 confirms nonzero reclaimed ground, with the larger pixels reading the surrounding site.",
+    "alternateDOI": "https://doi.org/10.5270/ESA-c5d3d65",
+    "publicDeckToeSampleMeters": 3.793,
+    "footprintTrialGradeHash": "sha256:a58d653f16b0d25de52d851759580d9bd7bde09923816a34ec530c617453d81f"
+  },
+  "referenceImages": {
+    "architect": "https://www.archdaily.com/190720/incheon-tri-bowl-iarc-architects",
+    "operator": "https://www.tribowl.kr/_NBoard/page.php?hid=sub_0102",
+    "aerial": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+  },
+  "review": "Exact native render is queued. Fit to the public bridge toe and the paired basin and canal features will determine whether the preliminary bounded elevation repair is sufficient."
 }

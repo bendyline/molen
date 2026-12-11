@@ -1,10 +1,12 @@
 /** Compile independent authoring records to compact, independently loadable geographic regions. */
+import { readdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile, unlink } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getSchema } from '../../schema/dist/index.mjs';
 import {
   createStructureIndex,
+  landmarkNightOf,
   parseStructureDirectory,
   structurePlacementBounds,
   structureRegionBounds,
@@ -63,14 +65,75 @@ export function checkPlacementSources(entries, describe = (entry) => entry.id) {
     throw new Error(`Invalid placement sources (${failures.length}):\n${failures.join('\n')}`);
 }
 
-export function compilePlacementCatalog(catalog, { maxShardBytes = 192 * 1024 } = {}) {
+/** Night sheets live beside placements: `source/night/<gh2>/<gh3>/<placement id>.json`. */
+export const nightSourceRoot = resolve(earthRoot, 'source/night');
+
+export function nightSourcePath(entry, root = nightSourceRoot) {
+  const cell = placementCell(entry.anchor);
+  return resolve(root, cell.slice(0, 2), cell, `${entry.id}.json`);
+}
+
+function* jsonFiles(dir) {
+  let items;
+  try {
+    items = readdirSync(dir, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
+  for (const item of items.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+    const path = resolve(dir, item.name);
+    if (item.isDirectory()) yield* jsonFiles(path);
+    else if (item.isFile() && item.name.endsWith('.json')) yield path;
+  }
+}
+
+/**
+ * Every night sheet, checked against `molen/landmark-night@1` and its placement (which must
+ * exist and sit in the same cell), by placement id.
+ */
+export function readNightSheets(catalog, root = nightSourceRoot) {
+  const byId = new Map(catalog.entries.map((entry) => [entry.id, entry]));
+  const sheets = new Map();
+  const schema = getSchema('landmark-night').zod;
+  const failures = [];
+  const named = (path) => relative(resolve(root, '..'), path).replaceAll('\\', '/');
+  for (const path of jsonFiles(root)) {
+    const name = named(path);
+    const result = schema.safeParse(JSON.parse(readFileSync(path, 'utf8')));
+    if (!result.success) {
+      for (const issue of result.error.issues)
+        failures.push(`${name}: ${issue.path.join('.') || '(sheet)'}: ${issue.message}`);
+      continue;
+    }
+    const sheet = result.data;
+    const entry = byId.get(sheet.id);
+    if (!entry) failures.push(`${name}: no placement ${sheet.id}`);
+    else if (nightSourcePath(entry, root) !== path)
+      failures.push(`${name}: belongs at ${named(nightSourcePath(entry, root))}`);
+    else sheets.set(sheet.id, sheet);
+  }
+  if (failures.length)
+    throw new Error(`Invalid night sheets (${failures.length}):\n${failures.join('\n')}`);
+  return sheets;
+}
+
+/** A runtime placement with its night sheet's look joined in (sources stay in the sheet). */
+export function withNight(entry, sheet) {
+  return sheet === undefined ? entry : { ...entry, night: landmarkNightOf(sheet) };
+}
+
+export function compilePlacementCatalog(
+  catalog,
+  { maxShardBytes = 192 * 1024, nights = new Map() } = {},
+) {
   // Retain authoring evidence requirements; the compact schema checks every emitted numeric field.
   createStructureIndex(catalog);
   const document = {
     ...catalog,
     format: 'molen/structure-placement-data@1',
     entries: catalog.entries
-      .map(runtimePlacement)
+      .map((entry) => withNight(runtimePlacement(entry), nights.get(entry.id)))
       .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
   };
   getSchema('structure-placement-data').zod.parse(document);
@@ -148,7 +211,8 @@ export async function buildPlacementCatalogs({ check = false } = {}) {
     if (entry.hiddenByProposal && !proposals.has(entry.hiddenByProposal))
       throw new Error(`${entry.id}: unknown proposal ${entry.hiddenByProposal}`);
   }
-  const { files, directory } = compilePlacementCatalog(catalog);
+  const nights = readNightSheets(catalog);
+  const { files, directory } = compilePlacementCatalog(catalog, { nights });
   const cellsRoot = resolve(earthRoot, 'structures/placements/cells');
   const oldFiles = await readdir(cellsRoot).catch((error) => {
     if (error.code === 'ENOENT') return [];
@@ -167,7 +231,7 @@ export async function buildPlacementCatalogs({ check = false } = {}) {
   }
   if (!check) await writePlacementPreview();
   console.log(
-    `placements: ${catalog.entries.length} sources, ${Object.keys(directory.shards).length} runtime regions`,
+    `placements: ${catalog.entries.length} sources, ${nights.size} night sheets, ${Object.keys(directory.shards).length} runtime regions`,
   );
   return directory;
 }

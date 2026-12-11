@@ -39,7 +39,9 @@ Inspected the 47 structures in WebGL from the front and rear using the Molen lan
 
 ## Earth placement status
 
-The Strip scene contains all 47 structures at their reference coordinates. Bellagio, Luxor, the STRAT, the Cosmopolitan, W Las Vegas, Vdara, Veer Towers, T-Mobile Arena, Waldorf Astoria, Park MGM, The Shops at Crystals, Allegiant Stadium, ARIA, Elara, Sky Las Vegas, Excalibur, the High Roller, Trump International Hotel, Westgate, the Convention Center West Hall, the Signature at MGM Grand, Polo Towers, Marriott’s Grand Chateau, the Sphere, Encore, the Vanderpump Hotel, the Palazzo, Wynn, the LINQ, Harrah’s Carnaval Tower, SAHARA’s Alexandria Tower, Horseshoe’s Resort Tower, Resorts World, the Paris Las Vegas Eiffel Tower replica, Flamingo’s L-shaped guestroom wing, New York–New York’s Empire Tower, Circus Circus’s Adventuredome, Fashion Show Las Vegas, Planet Hollywood, Treasure Island, Hilton Grand Vacations on the Boulevard, Fontainebleau and the Hard Rock Guitar Hotel construction study have active World Explorer preview placements. The other 1 geographic records remain drafts.
+All 47 structures in the dedicated Strip scene now have active geographic preview placements in World Explorer.
+
+Luxor’s bounded replacement covers the pyramid, hotel wings, Sphinx and obelisk. The revised footings reach the retained sloping terrain at those structures while the Sphinx underpass stays open. The placed views also show the independent Strip approaches and tram. [Luxor placement review](luxor_resort_casino/placement-report.json)
 
 The retained standard map extracts cover the authored footprints of Vdara and the Cosmopolitan. Three settled World Explorer views confirm the Cosmopolitan foundation, street glazing and bounded replacement of the mapped podium and tower shapes. Vdara’s revised podium keeps the mapped pedestrian connector clear. The north connector and south canopy passed native placement review. [Cosmopolitan placement review](cosmopolitan_of_las_vegas/native-placement-review.json) · [Vdara placement review](vdara_hotel_spa/native-placement-review.json)
 
@@ -119,4 +121,4 @@ Fontainebleau follows the mapped resort podium, hotel tower and separate operato
 
 The Hard Rock Guitar Hotel shows the November 2026 construction stage. The new tower rests on its podium at the documented construction coordinate. The former Mirage follows its separately mapped Y plan, and the existing low casino and public sidewalk stay clear. [Hard Rock placement review](hard_rock_guitar_hotel_las_vegas/native-placement-review.json)
 
-At Caesars Palace, the Augustus and Octavius shafts now follow their retained mapped outlines. The full complex still needs a site review of the remaining towers, Forum Shops, and surrounding approaches before activation.
+Caesars Palace’s fitted casino, Forum Shops, hotel towers, convention center and Colosseum follow the reviewed resort envelopes. Six placed views show the retained fountain and surrounding approaches. All 809 foundation checks meet the rendered grade, and the lowest of 205 clearance checks across eight mapped approaches measured 6.59 m. [Caesars Palace placement review](caesars_palace_las_vegas/native-placement-review.json)

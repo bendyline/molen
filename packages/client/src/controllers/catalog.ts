@@ -12,6 +12,7 @@ import {
   NAVIGATION_ACTIONS as A,
   NAVIGATION_ENGINE_LEVERS,
   navigationEngineAction,
+  PROGRESSIVE_KEY_AXES,
 } from '../navigation/input-source';
 
 /**
@@ -69,6 +70,18 @@ export interface ControlMode {
   /** The input profiles this mode's settings compile into. */
   profiles: readonly string[];
   groups: ControlGroup[];
+}
+
+/**
+ * Whether progressive keys work in a mode: one of its profiles is a navigation profile with
+ * progressive axes (on foot, driving, flying), so a screen offers the keyboard switch there.
+ */
+export function controlModeProgressive(mode: ControlMode): boolean {
+  return mode.profiles.some(
+    (profile) =>
+      Object.hasOwn(PROGRESSIVE_KEY_AXES, profile) &&
+      Object.keys(PROGRESSIVE_KEY_AXES[profile as keyof typeof PROGRESSIVE_KEY_AXES]).length > 0,
+  );
 }
 
 /** Every mode and its rows. */
@@ -232,6 +245,7 @@ function walkMode(): ControlMode {
           button(A.interact, 'Board, open or use', ['interact']),
           button(A.view, 'Change view', ['view']),
           button(A.boost, 'Travel boost', ['boost']),
+          button(A.autopilot, 'Autopilot: walk the footways'),
         ],
       },
     ],
@@ -446,6 +460,7 @@ function pilotMode(): ControlMode {
           button(A.interact, 'Leave the aircraft', ['interact']),
           button(A.recover, 'Recover after a crash', ['recover']),
           button(A.boost, 'Travel boost', ['boost']),
+          button(A.autopilot, 'Autopilot: hold heading and height'),
         ],
       },
     ],
@@ -484,6 +499,15 @@ function cameraMode(): ControlMode {
             kind: 'axis',
             negative: side(A.down, 'Down'),
             positive: side(A.up, 'Up'),
+            hint: 'The orbit camera zooms in and out along the view.',
+          },
+          {
+            id: 'ascend',
+            label: 'Straight down / up',
+            kind: 'axis',
+            negative: side(A.descend, 'Straight down'),
+            positive: side(A.ascend, 'Straight up'),
+            hint: 'The orbit camera sinks or rises over the same ground, keeping its view.',
           },
           LOOK_X,
           LOOK_Y,

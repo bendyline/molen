@@ -27,8 +27,12 @@ export interface AircraftContact {
 export interface AircraftEngineSpec extends JsonObject {
   /** Manually metered piston fuel mixture; omitted/false leaves fuel scheduling automatic. */
   mixtureControl?: boolean;
-  /** Constant-speed propeller governor. Lever selects normalized RPM, not blade angle directly. */
-  propellerControl?: { minRpm: number };
+  /**
+   * Constant-speed propeller governor. Lever selects normalized RPM, not blade angle directly.
+   * `coarseWindmill` is the share of the idling propeller's drag (`windmillDrag`) left with the
+   * lever full back, its blades coarse; default 1 (the lever does not change it).
+   */
+  propellerControl?: { minRpm: number; coarseWindmill?: number };
   /** Omitted retains legacy constant-power propulsion. Jets produce thrust, not shaft power. */
   propulsion?: 'propeller' | 'jet';
   /** Sea-level static dry jet thrust, N. */
@@ -81,6 +85,14 @@ export interface AircraftEngineSpec extends JsonObject {
    * Needs `propellerDiameter`.
    */
   windmillDrag?: number;
+  /**
+   * For a governed (constant-speed) propeller: the most power, W, the airflow can put into
+   * turning the idling engine. Past the speed where the fine-pitch disc would take more, the
+   * governor coarsens the blades to hold the propeller's speed, and the idling propeller's drag
+   * is this power over the airspeed instead of growing with dynamic pressure. Omitted (a
+   * fixed-pitch propeller) leaves `windmillDrag` growing at every speed.
+   */
+  windmillPower?: number;
   /**
    * Turbofan bypass ratio. With it, thrust falls with Mach number as a fan's does (faster for a
    * higher ratio) in place of `ramRise`.
@@ -483,7 +495,10 @@ export interface AircraftGearSpec extends JsonObject {
   frequency?: number;
   /** Damping ratio of the struts; default 0.65 (0.55 on skids). */
   damping?: number;
-  /** Strut travel from rest to its stop, m; default 0.6 of the static deflection. */
+  /**
+   * Strut travel from rest to its stop, m; default 0.6 of the static deflection, plus a quarter of
+   * the main wheel radius for the tire's give (skids have none).
+   */
   travel?: number;
   /** Main wheel radius, m; default from the length. */
   wheelRadius?: number;

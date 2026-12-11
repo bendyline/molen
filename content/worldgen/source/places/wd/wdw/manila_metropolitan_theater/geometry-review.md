@@ -1,16 +1,16 @@
 # Manila Metropolitan Theater geometry review
 
-Reviewed December 1, 2026. I inspected the Plaza Lawton approach, the stained-glass front, the auditorium roof and every runtime variant. The front and oblique views show the central glass arch, geometric tile motifs, paired side entrances and auditorium massing. A backing face sits immediately behind the glazing and exterior trim.
+Reviewed December 10, 2026. The restored street elevation has pale mosaic walls, muted terracotta skirting, a rectangular colored-glass mural, a row of parapet fins and three separate canopies over the central doors. The revised geometry uses tinted limewash and burnished trim for the restored surface, original simplified glass panels and three reduced stair rises at the threshold. Separate auditorium and stage-house roofs sit between and behind the two open landscaped courts. The envelope heights remain estimates from public daylight photographs.
+
+The 11.68 m center shift and 26.62° rotation fit the named OpenStreetMap relation `6184605` and two retained December 8 Protomaps fragments `52776564317853`. The trial mask covers that native building and its architectural parts, preserves both courtyard holes, and has zero overlap with the separate Park and Ride building `35184399879461`. Every runtime envelope has less than 0.25 m² of projected overlap with either of the two approximately 540 m² mapped courtyards. The native World Explorer inspection also verifies three seated entrance treads, with the first tread 0.17–0.23 m above the sampled approach.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 798 |
-| District | 1,143 |
-| Street | 1,757 |
-| Closeup | 1,887 |
+| Skyline | 892 |
+| District | 1,356 |
+| Street | 1,400 |
+| Closeup | 1,440 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The targeted generator and import checks pass for the master and all four runtime detail levels. The scene validates and completes 30 headless ticks.
 
-NHCP location, published coordinate and the northwest-side geotag support an approximate theater pose. Native footprint correspondence, terrain contact and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:f7bc9f9992e795803da9829efcb1e14b98f550f06cf90cd01bb9b77a0bee9c47`.
+Master hash `sha256:c5d2be2f43cf7fc12d53f7f2e84650c68ca04c4a64585fab354a3e419e590e18`.

@@ -18,15 +18,41 @@ export interface AgricultureCrop {
   /** Sowing month in the northern hemisphere; shifted six months in the south. */
   sowingMonth: number;
   growingMonths: number;
+  /**
+   * Grown in succession the year round, as a market garden's vegetables are: each field or plot
+   * is at its own stage (just sown, growing, ready, cleared), whatever the month, instead of
+   * following the crop's calendar.
+   */
+  continuous?: boolean;
+}
+
+/** Smallholdings: fields divided into plots, each with its own crop (see `AgricultureProfile`). */
+export interface AgriculturePlots {
+  /** Plot width across its rows, in meters. */
+  width: number;
+  /** Plot length along its rows, in meters. */
+  length: number;
 }
 
 export interface AgricultureProfile {
-  /** One crop is selected per field, not independently for each plant. */
+  /** One crop is selected per field (or per plot), not independently for each plant. */
   crops: Array<{ crop: string; weight: number }>;
   /** Optional mixture for explicitly mapped permanent plantings. */
   orchards?: Array<{ crop: string; weight: number }>;
   /** Near-equatorial cultivation remains mature without an explicit source calendar. */
   tropical?: boolean;
+  /**
+   * The region's soil, between the rows and on bare ground, in place of each crop's own (a
+   * generic light loam): dark volcanic andosols, red tropical clays.
+   */
+  soil?: string;
+  /**
+   * Fields here are farmed as smallholdings: on the finest tiles each field is divided into plots
+   * about this size, laid along the field's own edges, and each plot takes its own crop from
+   * `crops` (and its own stage, for a `continuous` crop). The plots are a visual prior, never
+   * surveyed parcels: the field's outline stays the map's.
+   */
+  plots?: AgriculturePlots;
 }
 
 const id = z.string().regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/);
@@ -36,6 +62,20 @@ export const agricultureProfileSchema: z.ZodType<AgricultureProfile> = z.strictO
   crops: mixture,
   orchards: mixture.optional(),
   tropical: z.boolean().optional(),
+  soil: color
+    .optional()
+    .describe("The region's soil between rows and on bare ground, in place of each crop's own."),
+  plots: z
+    .strictObject({
+      width: z.number().min(4).max(500).describe('Plot width across its rows, in meters.'),
+      length: z.number().min(4).max(1000).describe('Plot length along its rows, in meters.'),
+    })
+    .optional()
+    .describe(
+      'Smallholdings: on the finest tiles each field is divided into plots about this size, laid ' +
+        "along the field's edges, each with its own crop from the mixture. A visual prior, not " +
+        'surveyed parcels.',
+    ),
 });
 export const agricultureCropSchema: z.ZodType<AgricultureCrop> = z.strictObject({
   id,
@@ -50,4 +90,11 @@ export const agricultureCropSchema: z.ZodType<AgricultureCrop> = z.strictObject(
   ripe: color,
   sowingMonth: z.int().min(1).max(12),
   growingMonths: z.int().min(2).max(11),
+  continuous: z
+    .boolean()
+    .optional()
+    .describe(
+      'Grown in succession the year round (market-garden vegetables): each field or plot is at ' +
+        'its own stage, whatever the month.',
+    ),
 });

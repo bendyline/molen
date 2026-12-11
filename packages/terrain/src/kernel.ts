@@ -26,13 +26,16 @@ export {
 } from './bridge-outlines';
 export { type BridgeDeckOptions, bridgeDeckHeightFn } from './bridge-profile';
 export {
+  BUILT_UP_LAND_FLOOR,
   blurTerrainBuildingCoverage,
   sampleTerrainBuildingCoverage,
   TERRAIN_BUILDING_COVERAGE_SIZE,
   TERRAIN_URBAN_GROUND_CLASSES,
+  TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
   type TerrainBuildingCoverage,
   terrainBuildingCoverage,
+  terrainUrbanGroundCoverage,
   terrainUrbanGroundPaved,
 } from './building-coverage';
 export {
@@ -62,6 +65,16 @@ export {
   terrainClassifiedCoverFor,
   withTerrainClassifiedCover,
 } from './classified-cover';
+export {
+  CURB_PARKING_AXIS,
+  CURB_PARKING_LANE,
+  CURB_TRAFFIC_LANE,
+  curbCarsNear,
+  curbParkingEdgeSide,
+  curbParkingLineSide,
+  curbParkingReserve,
+  curbParkingSide,
+} from './curb-parking';
 export type {
   TerrainDescriptor,
   TerrainLayer,
@@ -268,6 +281,18 @@ export {
   withTerrainStreetsFittedSliced,
 } from './street-fit';
 export {
+  createStreetFrontage,
+  frontageThreshold,
+  type TerrainStreetFrontage,
+} from './street-frontage';
+export {
+  planStreetTrees,
+  type StreetTreeClass,
+  type StreetTreeFrame,
+  type StreetTreeOptions,
+  type StreetTreeSite,
+} from './street-trees';
+export {
   heightfieldSubtileFromPng,
   heightfieldTileFromPng,
   type TerrainTileAddress,
@@ -281,9 +306,12 @@ export {
   isAeroway,
   isArterialRoad,
   isPaintedTransport,
+  isTrackTransport,
   isTransportLink,
+  isUnpavedTransport,
   PATH_SURFACE_LIFT,
   ROAD_SURFACE_LIFT,
+  TRACK_WIDTH,
   type TransportKind,
   transportKind,
   transportSurfaceLift,

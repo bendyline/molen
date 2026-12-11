@@ -138,9 +138,16 @@ schemes) or `digital` (square pixel blocks). Each color covers an equal share of
 renderer chooses a UV channel unused by the model's textures. If all four channels are
 occupied, it reports a warning and uses the base paint color to preserve those texture bindings.
 
+A paint or a zone can take a clear lacquer: `clearcoat` from 0 to 1 and `clearcoatRoughness`
+(default 0.1). The slot's material becomes three's physical material, with a second, glossy
+layer that reflects the sky and the sun over the paint's own color, and the surroundings too on the
+reflection subject (see the [sky guide](sky.md)). Polished car paint and enamel take 0.5 to 1;
+leave it out for matt paint and invasion stripes. A physical material costs more to shade than a
+standard one, so lacquer only the slots that show it.
+
 Paint `zones` repaint part of a slot: two-tone splits, cheatlines, belly colors, fin tip bands
-and anti-glare panels. A zone is a color, with optional roughness and metalness, and up to eight
-planes. A point is in the zone when `normal · u ≥ offset` holds for every plane, where `u` is
+and anti-glare panels. A zone is a color, with optional roughness, metalness and clear lacquer,
+and up to eight planes. A point is in the zone when `normal · u ≥ offset` holds for every plane, where `u` is
 its position in the slot's normalized bounds (0–1 per axis, like anchor positions). One plane
 makes a split, two make a band and several make a wedge or swoosh. The renderer cuts triangles exactly
 along each plane, so the edges are sharp at any distance and follow the real surface. Later
@@ -177,7 +184,10 @@ locate one.
 Custom three.js hosts call `applyLivery(modelInstance, data)` from `@bendyline/molen-client`.
 Read its `warnings`, then call the returned `dispose()` before selecting another recipe or
 disposing the model. It restores original materials and geometry and frees only its own
-resources. `createVehicleVisual` and `createAircraftVisual` accept the component as a third
+resources. It works on the calling thread: cutting an airliner's zones and projecting its
+markings take 10 to 35 ms on a laptop, so a host that paints many models, such as aircraft parked
+around an airport, paints them one at a time rather than all in one frame.
+`createVehicleVisual` and `createAircraftVisual` accept the component as a third
 argument and expose `setLivery(data)` to manage this lifetime for you.
 An explicit livery takes precedence over the legacy `vehicle.color`; put custom colors in its
 paint recipe. Earth handles that conversion for its `color` and `setColor` APIs and restores
@@ -227,6 +237,12 @@ All 560 fleet choices link real-world photographs. The [gallery](livery-gallery.
 every choice and records its scope, while the [catalog](livery-catalog.md#source-index) lists
 source attribution. They use `inspired` provenance because paint values, model variants,
 camouflage masks and simplified artwork are adaptations rather than exact replicas.
+
+Name a variant by what it looks like. A civil aircraft scheme and every livery of a Bendy design
+(the generic cars, motorhomes, cycles, transit and watercraft) take their id and label from their
+colors ("White over navy belly", "Red", "Turquoise hull"); the make, model, operator or ship in the
+photograph is named only in the provenance note and reference. The entities package's livery test
+fails a Bendy livery whose id or label borrows any word but a color or finish from its reference.
 
 Aircraft liveries are authored as design modules, one per aircraft, in
 `packages/entities/scripts/liveries/aircraft/`. They use a small kit for lettering, insignia and

@@ -1,20 +1,20 @@
 {
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-10",
   "asset": "molen.worldgen.structure.national_martyrs_memorial_savar",
-  "sourceModelSha256": "sha256:2cbc084f1f1476c1f949b33d20ee49e84b782fb0fd1ddd71b59fd1e0f5fd3635",
+  "sourceModelSha256": "sha256:28733f586a6936fe5e17f01db0edae32abdf0dfa6bb887ddef40e08277b5b523",
   "id": "national.martyrs.memorial.savar",
   "title": "National Martyrs’ Memorial",
   "anchor": [
-    90.2548,
-    23.91128
+    90.25470118531877,
+    23.911197878310443
   ],
-  "heading": 2.477203178427473,
+  "heading": 2.4336647053709553,
   "source": "https://www.openstreetmap.org/way/174845812",
-  "note": "Approximate mapped monument centroid. The +Z ceremonial frontage faces northeast from geotagged exterior views. Standard footprint, plinth fit and terrain remain pending.",
+  "note": "The model axis follows the mapped concrete footprint and reflecting pool. The first step sets the sea-level datum, and deeper brick foundation geometry seats the lower rear terrain.",
   "map": {
     "mappedFeature": "way/174845812",
     "wikidata": "Q3351595",
-    "positionBasis": "Mapcarta OpenStreetMap feature locator, rounded coordinates. The Institute of Architects Bangladesh coordinates corroborate the site.",
+    "positionBasis": "OpenStreetMap W174845812 and the registered Esri aerial. The 2026-12-08 Protomaps record is fully within the sole cutout.",
     "referencePages": [
       "https://mapcarta.com/W174845812",
       "https://beautifulbangladesh.gov.bd/frontend/assets/pdf/IABs_List_of_Modern_Heritage_Sites_123837360278634060.pdf#page=29",
@@ -22,7 +22,7 @@
     ]
   },
   "orientation": {
-    "status": "draft photograph approximation",
+    "status": "mapped-and-aerial",
     "axis": "Model +Z north-east toward the ceremonial frontage and reflecting pool, +X north-west across the plinth.",
     "controls": [
       {
@@ -50,9 +50,91 @@
         "azimuthDegrees": 40.1
       }
     ],
-    "nominalAzimuthDegrees": 38.07,
-    "uncertaintyDegrees": 25,
-    "basis": "Mean camera bearing from the mapped monument point for three exterior views from the ceremonial forecourt. Viewpoint side offsets and coarse point registration affect the estimate."
+    "nominalAzimuthDegrees": 40.56,
+    "basis": "Normal to the longest mapped concrete edge. Independently agrees with the georeferenced axis of the reflecting pool."
   },
-  "status": "draft"
+  "status": "draft",
+  "elevation": 26,
+  "terrain": {
+    "source": "Retained z15 Mapzen samples",
+    "samples": {
+      "base": {
+        "p": [
+          0,
+          0
+        ],
+        "geo": [
+          90.25470118531877,
+          23.911197878310443
+        ],
+        "height": 26.26240319245251
+      },
+      "front": {
+        "p": [
+          0,
+          21
+        ],
+        "geo": [
+          90.25483537112238,
+          23.911341194888468
+        ],
+        "height": 25.994007605970037
+      },
+      "east": {
+        "p": [
+          -20,
+          12
+        ],
+        "geo": [
+          90.25492716914268,
+          23.911162945617495
+        ],
+        "height": 26.732231495513815
+      },
+      "west": {
+        "p": [
+          20,
+          12
+        ],
+        "geo": [
+          90.25462855669899,
+          23.911396601378275
+        ],
+        "height": 24.458908177606936
+      },
+      "rear": {
+        "p": [
+          0,
+          -18
+        ],
+        "geo": [
+          90.25458616891567,
+          23.91107503552928
+        ],
+        "height": 23.817199083513444
+      },
+      "court": {
+        "p": [
+          0,
+          33
+        ],
+        "geo": [
+          90.25491204872445,
+          23.91142309007591
+        ],
+        "height": 25.18858640890815
+      },
+      "pool": {
+        "p": [
+          0,
+          72
+        ],
+        "geo": [
+          90.25516125093117,
+          23.911689249435096
+        ],
+        "height": 20.52471198210009
+      }
+    }
+  }
 }

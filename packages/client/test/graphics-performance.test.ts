@@ -8,6 +8,12 @@ import type { Renderer } from '../src/three/renderer';
 import { StaticMeshBatches } from '../src/three/static-batches';
 
 const transform = (x: number): InterpTransform => ({ pos: [x, 0, 0], rot: [0, 0, 0, 1] });
+/**
+ * A clock that never moves, for admission tests about order rather than time. On the real one a
+ * job the OS preempts past the 2 ms default budget makes the next flush repay the overrun instead
+ * of running a job, and a busy machine failed the exact orders these tests expect.
+ */
+const frozen = () => 0;
 
 describe('sparse graphics work', () => {
   it('a 99%-static scene samples only the moving 1%, including its final pose', () => {
@@ -135,7 +141,7 @@ describe('sparse graphics work', () => {
   });
 
   it('admits urgent work ahead of normal work, in its own order, within limits set later', () => {
-    const queue = new FrameAdmissionQueue({ maxJobs: 1, schedule: () => {} });
+    const queue = new FrameAdmissionQueue({ maxJobs: 1, now: frozen, schedule: () => {} });
     const order: string[] = [];
     for (const name of ['n1', 'n2']) void queue.run(() => order.push(name));
     for (const name of ['u1', 'u2']) void queue.run(() => order.push(name), { priority: 'urgent' });
@@ -181,7 +187,7 @@ describe('sparse graphics work', () => {
   });
 
   it('reorders queued tile work with the camera while shared work keeps a FIFO turn', async () => {
-    const queue = new FrameAdmissionQueue({ maxJobs: 1, schedule: () => {} });
+    const queue = new FrameAdmissionQueue({ maxJobs: 1, now: frozen, schedule: () => {} });
     let near = 'east';
     const order: string[] = [];
     const jobs = [queue.run(() => order.push('shared-decode'))];
@@ -400,7 +406,7 @@ describe('sparse graphics work', () => {
   });
 
   it('promotes a background job ahead of queued normal work on request', async () => {
-    const queue = new FrameAdmissionQueue({ maxJobs: 1, schedule: () => {} });
+    const queue = new FrameAdmissionQueue({ maxJobs: 1, now: frozen, schedule: () => {} });
     const order: string[] = [];
     const urgent = queue.run(() => order.push('b'), { priority: 'background' });
     for (const name of ['n1', 'n2']) void queue.run(() => order.push(name));
@@ -418,6 +424,7 @@ describe('sparse graphics work', () => {
     const samples: AdmissionSample[] = [];
     const queue = new FrameAdmissionQueue({
       maxJobs: 2,
+      now: frozen,
       schedule: () => {},
       onSample: (sample) => samples.push(sample),
     });

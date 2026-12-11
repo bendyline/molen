@@ -13,3 +13,13 @@ Deterministic recipe-driven polygonal geometry via packages/entities/scripts/roa
 Generate: node packages/entities/scripts/generate-fleet.mjs --ids=acura-mdx-2019
 
 Import through molen asset import with --id molen.entities.vehicle.acura_mdx_2019 --project content/entities/project.json; verify with asset inspect --verify. The batch showroom and hash-bound render/validation evidence are in content/entities/MINI-ACURA.md and mini-acura-review.json.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2019 Acura MDX SH-AWD front in white NYIAS 2019](https://commons.wikimedia.org/wiki/File:2019_Acura_MDX_SH-AWD_front_in_white_NYIAS_2019.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter)
+- [2018 Acura MDX front three-quarter (pair)](https://hips.hearstapps.com/mtg-prod/65a4018305e4530008b6cae2/2018-acura-mdx-front-three-quarter-03.jpg) — MotorTrend, press photo, visual research only (front and rear three-quarter, same 2017-2020 facelift body)
+- [2019 Acura MDX SH-AWD rear in white NYIAS 2019](https://commons.wikimedia.org/wiki/File:2019_Acura_MDX_SH-AWD_rear_in_white_NYIAS_2019.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
+- [2018 Acura MDX rear three-quarter in motion](https://hips.hearstapps.com/mtg-prod/65a4018305e4530008b6cae0/2018-acura-mdx-rear-three-quarter-in-motion-02.jpg) — MotorTrend, press photo, visual research only (rear three-quarter)
+- [Former Lloyd's Antiques; Eastport, NY](https://commons.wikimedia.org/wiki/File:Former_Lloyd%27s_Antiques;_Eastport,_NY.jpg) — DanTD, CC BY-SA 4.0 (side)
+- [2018 Acura MDX dashboard](https://hips.hearstapps.com/mtg-prod/65a4017159ad1f00089d7bc8/2018-acura-mdx-dashboard.jpg) — MotorTrend, press photo, visual research only (dashboard)

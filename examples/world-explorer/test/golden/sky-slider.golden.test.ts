@@ -75,7 +75,7 @@ describe('browser: sky time slider', () => {
           return;
         }
         await page.goto(
-          `${url}/index.html?synthetic=1&level=8&quality=economy&nostyles=1&freeze=1&backend=${backend}&date=2024-03-24T19:00:00Z&yaw=0.59&pitch=0.44`,
+          `${url}/index.html?synthetic=1&level=8&quality=economy&nostyles=1&freeze=1&weather=fair&backend=${backend}&date=2024-03-24T19:00:00Z&yaw=0.59&pitch=0.44`,
         );
         await page.waitForFunction(
           () => document.querySelector('#sky-status')?.textContent?.includes('Moon'),

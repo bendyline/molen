@@ -2,8 +2,10 @@ import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import {
   cutTerrainGroundRequest,
+  isTerrainGroundDrape,
   markTerrainGroundSurface,
   markTerrainPavementSurface,
+  markTerrainTileSurface,
   markTerrainWaterSurface,
   setTerrainGroundCutout,
   setTerrainGroundCutouts,
@@ -404,6 +406,86 @@ describe('model-owned ground openings', () => {
       ],
     ]);
     expect(area(cut)).toBeCloseTo(79, 4);
+  });
+  it('leaves a part of a triangle whole when an opening near it lies clear of it', () => {
+    // Coarse ground under two rows of short diagonal strips, as a city's bore segments lie under
+    // a far tile. The bounds of a strip overlap parts of the ground it never touches, and taking
+    // it from those parts anyway cut each of them along the strip's edge lines: 220 triangles
+    // here, and thousands of parts to a triangle under Rome, where 156 hold the same ground.
+    const size = 100;
+    const half = Math.SQRT1_2 * 7,
+      wide = Math.SQRT1_2 * 0.8;
+    const strips: [number, number][][] = [];
+    for (let i = 0; i < 24; i++) {
+      const x = 10 + Math.floor(i / 2) * (80 / 12),
+        z = 20 + (i % 2) * 45;
+      strips.push([
+        [x - half + wide, z - half - wide],
+        [x + half + wide, z + half - wide],
+        [x + half - wide, z + half + wide],
+        [x - half - wide, z - half + wide],
+      ]);
+    }
+    const cut = subtractTerrainGroundGeometry(plane(size), strips);
+    // Each strip is 14 by 1.6, and none touches another.
+    expect(area(cut)).toBeCloseTo(size * size - 24 * 14 * 1.6, 2);
+    expect((cut.index?.count ?? 0) / 3).toBeLessThanOrEqual(160);
+    const position = cut.getAttribute('position'),
+      color = cut.getAttribute('color');
+    for (let i = 0; i < position.count; i++) {
+      // Heights and colors on the cut edges are those of the slope they were cut from.
+      expect(position.getY(i)).toBeCloseTo(2 * position.getX(i) + 3 * position.getZ(i), 3);
+      expect(color.getX(i)).toBeCloseTo(position.getX(i) / size, 4);
+    }
+    // No ground is left inside a strip: no triangle's middle lies in one.
+    const inside = (x: number, z: number, strip: [number, number][]): boolean =>
+      strip.every((a, j) => {
+        const b = strip[(j + 1) % strip.length] as [number, number];
+        return (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]) > 1e-6;
+      });
+    const index = cut.index as THREE.BufferAttribute;
+    for (let i = 0; i < index.count; i += 3) {
+      const [a, b, c] = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
+      const x = (position.getX(a) + position.getX(b) + position.getX(c)) / 3,
+        z = (position.getZ(a) + position.getZ(b) + position.getZ(c)) / 3;
+      expect(strips.some((strip) => inside(x, z, strip))).toBe(false);
+    }
+    expect(cut.groups).toEqual([{ start: 0, count: index.count, materialIndex: 2 }]);
+  });
+  it('makes no parts without area under a bore whose segments line up exactly', () => {
+    // A straight bore as a city maps one: segments end to end, each side on the line of the side
+    // before it to the last bit (every coordinate here is a whole or half number). Ground that
+    // only touched a segment's side was split by it into itself and a piece of no area, and each
+    // segment after split every such piece again, so the parts doubled with each segment: 1.3
+    // million at once for 22 segments, seconds for 24, and 81,835 for one triangle of a coarse
+    // tile under Rome's Metro, where the garbage ended the page on a phone.
+    const size = 400;
+    const corner = (i: number, j: number): [number, number] => [
+      150 - 1.5 * i + 12 * j,
+      40 + 6 * i + 3 * j,
+    ];
+    const segments: [number, number][][] = [];
+    for (let i = 0; i < 24; i++)
+      segments.push([corner(i, 0), corner(i + 1, 0), corner(i + 1, 1), corner(i, 1)]);
+    const began = performance.now();
+    const cut = subtractTerrainGroundGeometry(plane(size), segments);
+    // Half a millisecond here; three seconds with the doubling.
+    expect(performance.now() - began).toBeLessThan(500);
+    // Each segment is 76.5 square meters of the ground, and they share only edges.
+    expect(area(cut)).toBeCloseTo(size * size - 24 * 76.5, 2);
+    const index = cut.index as THREE.BufferAttribute;
+    expect(index.count / 3).toBeLessThanOrEqual(80);
+    const position = cut.getAttribute('position');
+    for (let i = 0; i < position.count; i++)
+      expect(position.getY(i)).toBeCloseTo(2 * position.getX(i) + 3 * position.getZ(i), 2);
+    // The same bore with a ceiling that the sloping ground crosses: part of each segment stays.
+    const ceilings = segments.map((_, i) => 2 * (150 - 1.5 * i + 6) + 3 * (40 + 6 * i + 4.5));
+    const under = performance.now();
+    const roofed = subtractTerrainGroundGeometry(plane(size), segments, ceilings);
+    expect(performance.now() - under).toBeLessThan(500);
+    expect(area(roofed)).toBeGreaterThan(area(cut) + 24 * 20);
+    expect(area(roofed)).toBeLessThan(size * size - 24 * 20);
+    expect((roofed.index?.count ?? 0) / 3).toBeLessThanOrEqual(200);
   });
   it('retains original geometry, handles transformed owners and restores on hide, detach and external disposal', () => {
     const root = new THREE.Group(),
@@ -899,6 +981,100 @@ describe('model-owned ground openings', () => {
       await settle();
       expect(total()).toBeCloseTo(240, 5);
       expect(total('semantic:landcover')).toBeCloseTo(240, 5);
+    } finally {
+      stream.dispose();
+    }
+  });
+});
+
+describe('ground drawn over the terrain', () => {
+  it('tells a tile surface from the land cover, paving and water drawn over it', () => {
+    const mesh = (): THREE.Mesh => new THREE.Mesh(plane(), new THREE.MeshBasicMaterial());
+    const tile = mesh();
+    markTerrainTileSurface(tile);
+    const landcover = mesh();
+    markTerrainGroundSurface(landcover);
+    const paving = mesh();
+    markTerrainPavementSurface(paving);
+    const water = mesh();
+    markTerrainWaterSurface(water);
+    const deck = mesh();
+    // The terrain grid itself is ground, but no drape: what stands on its heights meets it.
+    expect(isTerrainGroundDrape(tile)).toBe(false);
+    expect(isTerrainGroundDrape(landcover)).toBe(true);
+    expect(isTerrainGroundDrape(paving)).toBe(true);
+    expect(isTerrainGroundDrape(water)).toBe(true);
+    // A bridge deck, a sign or a building is never ground.
+    expect(isTerrainGroundDrape(deck)).toBe(false);
+  });
+
+  it('streams each tile surface as the terrain itself and its land cover as drawn over it', async () => {
+    const d: TerrainPyramidDescriptor = {
+      name: 'drapes',
+      origin: [0, 0],
+      rootSize: 16,
+      minLevel: 1,
+      maxLevel: 1,
+      tileResolution: 3,
+      height: { min: 0, max: 10 },
+      layers: [],
+      skirts: false,
+    };
+    const view: TerrainPyramidView = { position: [8, 20, 8], verticalFov: 1, viewportHeight: 500 };
+    const stream = createTerrainPyramidStream(
+      d,
+      {
+        load: async (a) =>
+          new Heightfield(new Float32Array(9), 3, 3, {
+            origin: terrainPyramidTileOrigin(d, a),
+            worldSize: [terrainPyramidTileSize(d, a.level), terrainPyramidTileSize(d, a.level)],
+            height: d.height,
+          }),
+      },
+      {
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 8,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+        initialView: view,
+        layers: [
+          {
+            id: 'cover',
+            category: 'classification',
+            createTile(context) {
+              const tile = createEmptyTerrainSemanticTile();
+              const square: [number, number][] = [
+                [0, 0],
+                [1, 0],
+                [1, 1],
+                [0, 1],
+              ];
+              tile.landcover = [{ id: 'grass', class: 'grass', polygons: [{ outer: square }] }];
+              return createTerrainSemanticObject(tile, context, {
+                renderTransportation: false,
+                renderBuildings: false,
+                renderWater: false,
+              });
+            },
+            disposeTile: disposeTerrainSemanticObject,
+          },
+        ],
+      },
+    );
+    try {
+      await stream.whenIdle();
+      stream.update(view);
+      const meshes: THREE.Mesh[] = [];
+      stream.object.traverse((o) => {
+        if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
+      });
+      const surfaces = meshes.filter((m) => m.name.startsWith('surface:'));
+      const cover = meshes.filter((m) => m.name === 'semantic:landcover');
+      expect(surfaces.length).toBeGreaterThan(0);
+      expect(cover.length).toBeGreaterThan(0);
+      for (const surface of surfaces) expect(isTerrainGroundDrape(surface)).toBe(false);
+      for (const landcover of cover) expect(isTerrainGroundDrape(landcover)).toBe(true);
     } finally {
       stream.dispose();
     }

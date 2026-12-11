@@ -1,14 +1,9 @@
 # Irina Viner-Usmanova Gymnastics Palace geometry review
 
-Inspected the whole exterior, public entry, oblique ribbon front and rear roof view. Both crests and alternating gold and silver roof fields read in all reviewed tiers. The detail fascia retains a readable double edge and the glazed lobby lands under the deep overhangs. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+The mapped footprint measures 138.523 × 91.121 m. The public elevation faces southwest toward the patterned Luzhniki forecourt. The enclosed model covers 11,450.26 m², close to the project engineer's 11,450 m² build-up area. The two exact buffered copies of the mapped building are both fully replaced, with the adjacent native footprints outside the mask.
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 3,940 triangles. Model extents 114.30 × 39.14 × 100.00 m in X × Y × Z. Deterministic rebuild verified SHA-256 `c7c223fa8d065ffac98dae0c19676580063920f088b234c8e564c6a879891e41`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `e68a080c97a9441353da84d814b07a51dcab88e87a3134eeec0570dccccfdedd`. |
-| Authored skyline and district | 434 and 1,642 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 3,940 triangles at 7 draws. SHA-256 `6e0cab1d15a8aa2982817bb5f47a8c83179d76e5c0ab446dd85b0b41f168e22b`. Closeup has 3,940 triangles at 7 draws. SHA-256 `6e0cab1d15a8aa2982817bb5f47a8c83179d76e5c0ab446dd85b0b41f168e22b`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `9ca7be49f879b66fc2ad84a57f55bf37fccf40b17384839f0235ae59530e50ac`. |
+The architect elevations and aerial show five waves that rise toward the southeast. The silver roof turns down to the low glazed arch at that end and reaches the engineer's published 37 m peak. The public elevation uses a gold soffit above blue-gray upper glazing and the recessed entrance doors. The close native view confirms the revised mirrored glazing and horizontal divisions above the transparent entrance layer.
 
-Mapped arena center and documented southeast public entry support a signed draft. Roof ends, main atrium line and ground-contact apron still need native survey alignment. Standard-viewer terrain tile 15/19803/10249 is absent from the local cache.
+The opening connects to the paved southwest forecourt. Its settled grade measured 121.962–121.966 m beside the 122.23 m threshold. The main approach, two side crossings and planted strips are distinguishable from the native roads and surrounding grounds.
+
+The 5,184-triangle master and street, 2,140-triangle district and 636-triangle skyline meshes passed deterministic generation and verified LOD import. The scene validates and passed 30 headless ticks. See the [native placement review](native-placement-review.json) for the exact model and map hashes and the [source record](reference-rights/sources.json) for the exterior evidence.

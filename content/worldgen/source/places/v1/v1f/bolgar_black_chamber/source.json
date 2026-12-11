@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bolgar_black_chamber",
+  "kind": "static-structure",
+  "title": "Black Chamber, Bolgar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "native-map.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bolgar_black_chamber",
+        "output": "assets/places/v1/v1f/bolgar_black_chamber/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:55bada2e17b9a0f4d809f26f80a0f838211403c93120c53a6020e582ca0c4ae8"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bolgar_black_chamber",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chamber",
+        "path": "models/chamber.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "medium-fi-report.json",
+      "shared-capture-report.json",
+      "capture-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

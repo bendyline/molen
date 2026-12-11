@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kortrijk_beguinage_saint_matthew_chapel",
+  "kind": "static-structure",
+  "title": "Saint Matthew Chapel, Kortrijk Beguinage",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kortrijk_beguinage_saint_matthew_chapel",
+        "output": "assets/places/u1/u14/kortrijk_beguinage_saint_matthew_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8d84feaa979d1f424c8d96f415e4d7282e03eda14bf8e74738e572849aa4e741"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kortrijk_beguinage_saint_matthew_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel",
+        "path": "models/chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -68,5 +68,9 @@ export async function loadExplorerContent(
   });
   if (content.types === undefined)
     throw new Error('public/packs/index.json lists no entities pack');
+  // Heavy aircraft wait for `ensure` (molen-earth's type catalog), and the explorer's aircraft and
+  // apron read their types as they build them: read every aircraft here, once, on this desktop
+  // sample.
+  await content.types.ensure(content.types.idsWith('aircraft'));
   return { ...content, types: content.types };
 }

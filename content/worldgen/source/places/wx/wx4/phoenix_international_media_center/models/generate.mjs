@@ -21,8 +21,9 @@ const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/wx/wx4/phoenix_international_media_center';
 const check = process.argv.includes('--check');
 const read = (name) => readFile(resolve(dir, name));
-const [spec, source] = await Promise.all(
-  ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
+const [spec, source, site, references] = await Promise.all(
+  ['spec.json', 'source.json', 'site-reference.json', 'reference-rights/sources.json']
+    .map(async (name) => JSON.parse(await read(name))),
 );
 const sourceModel = source.files.models[0];
 const meshFor = (build, maxTriangles) => {
@@ -52,7 +53,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] <= 0, 'Source model must meet the site grade');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -62,6 +63,15 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
+spec.referenceCoordinate = { longitude: site.anchor[0], latitude: site.anchor[1] };
+spec.nativeAxes.front = site.axes;
+spec.nativeAxes.origin = 'Mapped courtyard center at the model’s sea-level datum';
+spec.referencePages = references.references.map(reference => reference.url);
+Object.assign(spec.geographicProposal, { anchor: site.anchor, heading: site.heading, source: site.source, note: site.basis });
+if (site.reviewState === 'native-preview-checked') {
+  spec.geographicProposal.status = 'preview';
+  spec.fidelityStatus = 'reviewed-medium-fi';
+}
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

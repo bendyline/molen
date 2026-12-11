@@ -30,7 +30,9 @@ export interface FacadeDetailBudget {
 
 /**
  * A step in front of a doorway under a small canopy on two posts: what makes a door in a flat
- * wall an entrance. About sixty vertices, so a style gives it to a share of its buildings.
+ * wall an entrance. About sixty vertices, so a style gives it to a share of its buildings. Over a
+ * stoop, whose landing reaches `landing` out from the wall, the stoop is the step: the porch
+ * draws none and keeps its posts on the landing.
  */
 export function buildPorch(
   edge: FacadeDetailEdge,
@@ -41,11 +43,12 @@ export function buildPorch(
   floor: number,
   doorTop: number,
   out: MeshBufferBuilder,
+  landing?: number,
 ): void {
   const side = 0.38;
   const s0 = Math.max(0.05, doorStart - side);
   const s1 = Math.min(edge.length - 0.05, doorEnd + side);
-  const depth = Math.min(porch.depth, Math.max(0.4, (s1 - s0) * 0.8));
+  const depth = Math.min(porch.depth, landing ?? porch.depth, Math.max(0.4, (s1 - s0) * 0.8));
   if (s1 - s0 < 0.9) return;
   const point = (s: number, y: number, d: number): Vec3 => [
     edge.a[0] + edge.dir[0] * s + edge.normal[0] * d,
@@ -76,31 +79,38 @@ export function buildPorch(
   const stone = { ...input.trim, color: [0.62, 0.61, 0.58] as RGB };
   const top = floor + 0.02;
   const sunk = floor - 0.6;
-  face(
-    [point(s0, top, 0), point(s1, top, 0), point(s1, top, depth), point(s0, top, depth)],
-    [0, 1, 0],
-    s1 - s0,
-    depth,
-    stone,
-  );
-  face(
-    [point(s0, sunk, depth), point(s1, sunk, depth), point(s1, top, depth), point(s0, top, depth)],
-    edge.normal,
-    s1 - s0,
-    top - sunk,
-    stone,
-  );
-  for (const [s, sign] of [
-    [s0, -1],
-    [s1, 1],
-  ] as const)
+  if (landing === undefined) {
     face(
-      [point(s, sunk, 0), point(s, sunk, depth), point(s, top, depth), point(s, top, 0)],
-      [edge.dir[0] * sign, 0, edge.dir[1] * sign],
+      [point(s0, top, 0), point(s1, top, 0), point(s1, top, depth), point(s0, top, depth)],
+      [0, 1, 0],
+      s1 - s0,
       depth,
+      stone,
+    );
+    face(
+      [
+        point(s0, sunk, depth),
+        point(s1, sunk, depth),
+        point(s1, top, depth),
+        point(s0, top, depth),
+      ],
+      edge.normal,
+      s1 - s0,
       top - sunk,
       stone,
     );
+    for (const [s, sign] of [
+      [s0, -1],
+      [s1, 1],
+    ] as const)
+      face(
+        [point(s, sunk, 0), point(s, sunk, depth), point(s, top, depth), point(s, top, 0)],
+        [edge.dir[0] * sign, 0, edge.dir[1] * sign],
+        depth,
+        top - sunk,
+        stone,
+      );
+  }
   if (porch.canopy === 'none') return;
   const roof = porch.canopy === 'pitched' ? (input.roof ?? input.trim) : input.trim;
   const high = Math.min(edge.top - 0.1, doorTop + 0.42);

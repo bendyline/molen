@@ -1,0 +1,50 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.birka_ansgar_cross",
+  "kind": "static-structure",
+  "title": "Ansgar Cross, Birka",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "native-owner.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.birka_ansgar_cross",
+        "output": "assets/places/u6/u6s/birka_ansgar_cross/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31454cc1dcefa116ce5956beb11e8e2fa8d63d760d1be3b670efd0b4bb0d005b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "birka_ansgar_cross",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "cross",
+        "path": "models/cross.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-native-placement-review.json",
+      "import-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "capture-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -78,7 +78,8 @@ export function outputBytes(output: WorldgenTileOutput): number {
           signs.uvs.byteLength +
           signs.plate.byteLength +
           signs.ink.byteLength +
-          signs.indices.byteLength,
+          signs.indices.byteLength +
+          (signs.emitters?.byteLength ?? 0),
     0,
   );
   return (

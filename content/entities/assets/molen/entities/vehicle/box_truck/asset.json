@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:c57b676c4c84f60b3495135b69536a10b96a953c8d81af7db65c4bb175d7281a",
-  "sourceHash": "sha256:2e98c3243e4acb9980d46b844e8611ed07a2b0c8a2b747cff94ffe41218aeb07",
+  "hash": "sha256:18ac4661641f59ba13b777b859d1bbc3c237bc8522ae425e175e3d71b0e97e7f",
+  "sourceHash": "sha256:e60608c4eef93956fce7c89f4533d9749996d06c649029a026c99f71af333f73",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 24433,
-    "vertices": 39090,
-    "meshes": 99,
-    "primitives": 99,
-    "materials": 24,
+    "triangles": 23629,
+    "vertices": 38023,
+    "meshes": 100,
+    "primitives": 100,
+    "materials": 25,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 821300
+    "sizeBytes": 800380
   },
   "nodes": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "name": "exterior-fittings-rubber-and-trim",
-      "triangles": 1376
+      "triangles": 1412
     },
     {
       "name": "exterior-fittings-polished-chrome",
@@ -107,7 +107,7 @@
     },
     {
       "name": "front-fascia-rubber-and-trim",
-      "triangles": 942
+      "triangles": 552
     },
     {
       "name": "front-fascia-satin-alloy",
@@ -115,7 +115,7 @@
     },
     {
       "name": "front-fascia-led-optics",
-      "triangles": 152
+      "triangles": 104
     },
     {
       "name": "front-fascia-amber-optics",
@@ -339,7 +339,7 @@
     },
     {
       "name": "headlight-glow-0",
-      "triangles": 152
+      "triangles": 104
     },
     {
       "name": "cargo-box-vehicle-paint-and-trim",
@@ -367,7 +367,11 @@
     },
     {
       "name": "cargo-box-box-lens-white",
-      "triangles": 542
+      "triangles": 60
+    },
+    {
+      "name": "cargo-box-box-lens-reverse",
+      "triangles": 128
     },
     {
       "name": "chassis-chassis-and-trim",
@@ -631,6 +635,14 @@
     },
     {
       "name": "box-lens-white",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "box-lens-reverse",
       "slots": [
         "baseColor"
       ],
@@ -1107,30 +1119,30 @@
       {
         "node": "front-fascia-rubber-and-trim",
         "points": [
-          -0.8193,
+          -0.819,
           0.2662,
-          3.2625,
-          -0.8193,
+          3.2968,
+          -0.819,
           0.2662,
-          3.4179,
-          -0.8193,
+          3.418,
+          -0.819,
           1.1327,
-          3.2625,
-          -0.8193,
+          3.2968,
+          -0.819,
           1.1327,
-          3.4179,
-          0.8193,
+          3.418,
+          0.819,
           0.2662,
-          3.2625,
-          0.8193,
+          3.2968,
+          0.819,
           0.2662,
-          3.4179,
-          0.8193,
+          3.418,
+          0.819,
           1.1327,
-          3.2625,
-          0.8193,
+          3.2968,
+          0.819,
           1.1327,
-          3.4179
+          3.418
         ]
       },
       {
@@ -1166,29 +1178,29 @@
         "node": "front-fascia-led-optics",
         "points": [
           -0.8132,
-          0.2787,
+          0.3802,
           3.3523,
           -0.8132,
-          0.2787,
-          3.4172,
+          0.3802,
+          3.3946,
           -0.8132,
           1.118,
           3.3523,
           -0.8132,
           1.118,
-          3.4172,
+          3.3946,
           0.8132,
-          0.2787,
+          0.3802,
           3.3523,
           0.8132,
-          0.2787,
-          3.4172,
+          0.3802,
+          3.3946,
           0.8132,
           1.118,
           3.3523,
           0.8132,
           1.118,
-          3.4172
+          3.3946
         ]
       },
       {
@@ -2790,29 +2802,29 @@
         "node": "headlight-glow-0",
         "points": [
           -0.8132,
-          0.2787,
+          0.3802,
           3.3553,
           -0.8132,
-          0.2787,
-          3.4202,
+          0.3802,
+          3.3976,
           -0.8132,
           1.118,
           3.3553,
           -0.8132,
           1.118,
-          3.4202,
+          3.3976,
           0.8132,
-          0.2787,
+          0.3802,
           3.3553,
           0.8132,
-          0.2787,
-          3.4202,
+          0.3802,
+          3.3976,
           0.8132,
           1.118,
           3.3553,
           0.8132,
           1.118,
-          3.4202
+          3.3976
         ]
       },
       {
@@ -2992,6 +3004,35 @@
       {
         "node": "cargo-box-box-lens-white",
         "points": [
+          -0.794,
+          0.9805,
+          -3.398,
+          -0.794,
+          0.9805,
+          -3.39,
+          -0.794,
+          1.0155,
+          -3.398,
+          -0.794,
+          1.0155,
+          -3.39,
+          0.994,
+          0.9805,
+          -3.398,
+          0.994,
+          0.9805,
+          -3.39,
+          0.994,
+          1.0155,
+          -3.398,
+          0.994,
+          1.0155,
+          -3.39
+        ]
+      },
+      {
+        "node": "cargo-box-box-lens-reverse",
+        "points": [
           -0.838,
           0.872,
           -3.398,
@@ -2999,22 +3040,22 @@
           0.872,
           -3.388,
           -0.838,
-          1.0155,
+          0.988,
           -3.398,
           -0.838,
-          1.0155,
+          0.988,
           -3.388,
-          0.994,
+          0.838,
           0.872,
           -3.398,
-          0.994,
+          0.838,
           0.872,
           -3.388,
-          0.994,
-          1.0155,
+          0.838,
+          0.988,
           -3.398,
-          0.994,
-          1.0155,
+          0.838,
+          0.988,
           -3.388
         ]
       },
@@ -3543,6 +3584,7 @@
     ]
   },
   "extensionsUsed": [
+    "KHR_materials_clearcoat",
     "KHR_materials_emissive_strength",
     "KHR_mesh_quantization"
   ]

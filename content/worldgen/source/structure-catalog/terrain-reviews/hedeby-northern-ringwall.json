@@ -1,0 +1,232 @@
+{
+  "format": "molen/world-heritage-terrain-review@1",
+  "targetId": "hedeby_northern_ringwall",
+  "unescoId": "1553",
+  "status": "reviewed",
+  "coverage": "partial",
+  "reviewedOn": "2026-12-07",
+  "scope": "Only the independently mapped surviving northern Ringwall way90201399: a rounded turf bank, native crest path and the existing two mapped end-step connections. The separately installed western bank is retained unchanged; southeast owner, North Gate road geometry, lake/water stage, reconstructed houses, museum, Connection Rampart and wider UNESCO1553 are outside this positive scope.",
+  "owner": {
+    "type": "way",
+    "id": 90201399,
+    "archiveId": 35184462290231
+  },
+  "referencePosition": [
+    9.565,
+    54.4915
+  ],
+  "references": [
+    "https://www.openstreetmap.org/way/90201399",
+    "https://haithabu-danewerk.de/en/being-world-heritage/sections-and-places/semicircular-rampart/",
+    "https://www.kuladig.de/Objektansicht/KLD-271240",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7666324/"
+  ],
+  "referenceObservations": [
+    {
+      "url": "https://www.openstreetmap.org/way/90201399",
+      "basis": "Exact separately mapped archaeological strip and open ends."
+    },
+    {
+      "url": "https://haithabu-danewerk.de/en/being-world-heritage/sections-and-places/semicircular-rampart/",
+      "image": "https://haithabu-danewerk.de/wp-content/uploads/2021/01/02-11_Haithabu_Halbkreiswall.jpg",
+      "date": "Undated operator page;2021 upload path",
+      "license": "Operator image, local research only",
+      "hash": "sha256:fa4423342a15a744d669c03967dea94103d9122a217c29cbe60cdbc3810552c2",
+      "basis": "Raised grassy shoulder, narrow gravel crest path and retained trees."
+    },
+    {
+      "url": "https://www.kuladig.de/Objektansicht/KLD-271240",
+      "date": "2009 winter aerial",
+      "author": "Konrad Rappaport / Archäologisches Landesamt Schleswig-Holstein",
+      "license": "Copyright retained; local comparison only",
+      "hash": "sha256:95407e3721a67e19e667ae024476f09a0cd990b86dfbec03fc885c40907c7a27",
+      "basis": "Northern surviving curved bank and interrupted west access are consistent. Winter photograph does not establish an exact6m section."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7666324/",
+      "basis": "Published surviving maximum approximately10m, not a uniform crest datum."
+    }
+  ],
+  "grade": {
+    "source": "content/earth/terrain/site-grades.json",
+    "name": "Haithabu northern Ringwall (way90201399)",
+    "sha256": "sha256:be3237b5813c8c5911be5643fd304ceee09a6a977f319d4dadbb1ac621c1b6d5",
+    "hashMethod": "SHA256 of UTF-8 JSON.stringify(selected row)",
+    "grid": [
+      129,
+      65
+    ],
+    "bounds": [
+      -130,
+      -345,
+      150,
+      -245
+    ],
+    "blend": 12,
+    "beforeRoads": true,
+    "maximumEstimatedLift": 6,
+    "derivation": "At each grid node inside exact way90201399, add6*sin(min(distanceToOwnerBoundary/12,1)*pi/2)^2 m to bilinearly sampled standard Terrarium. Outside the exact owner nodes retain stock height. Absolute grid interpolation and rectangular12m blend remain qualified below.",
+    "uncertainty": "Estimated surviving grassy bank below the operator/research maximum 10 m, matching existing western reconstruction method. No surveyed crest or archaeological section claimed.",
+    "schemaReader": "packages/earth/src/client/site-grades.ts:readEarthSiteGrades",
+    "schemaPassed": true
+  },
+  "landcover": {
+    "source": "content/earth/terrain/landcover-patches.json",
+    "id": "hedeby-northern-ringwall-turf-90201399",
+    "sha256": "sha256:486e481248ba4d9497fd1b5e3974532898dafdb799176132f1588fd858212141",
+    "colorName": "hedeby_rampart_turf",
+    "color": "#8a986a",
+    "colorBindingHash": "sha256:2cc0f5fa67c49998a185580298e4ff83ff5e012ea2db44d5a1d57f439927aeed",
+    "outlinePoints": 22,
+    "overlapClasses": [
+      "farmland",
+      "nature_reserve"
+    ],
+    "reason": "Correct cultivated field stripes to mown turf only within the archaeological owner. Nature-reserve is an overlapping designation; its polygons remain intact outside the owner."
+  },
+  "preservedWesternRow": {
+    "name": "Haithabu western Ringwall (way90201492)",
+    "sha256": "sha256:4a8c8a56f955b71abe81f070d09c4e92273eb9dc654252927054246573b3a980",
+    "matchesPriorReviewedRow": true
+  },
+  "measurements": {
+    "nativeRays": 446,
+    "pavingContacts": 248,
+    "minimumPavingClearance": 0.1399996377320747,
+    "maximumPavingClearance": 0.25000471794561463,
+    "stepConnections": [
+      {
+        "archiveId": 35184397022730,
+        "kind": "steps",
+        "part": 1,
+        "ends": [
+          {
+            "local": [
+              -102.57442804705352,
+              -266.5600533410907
+            ],
+            "ground": 20.78169606072791,
+            "paving": 21.03169981342765
+          },
+          {
+            "local": [
+              -110.89876046392601,
+              -259.9699568422511
+            ],
+            "ground": 16.021647043619424,
+            "paving": 16.271646239187533
+          }
+        ]
+      },
+      {
+        "archiveId": 35184397022730,
+        "kind": "steps",
+        "part": 5,
+        "ends": [
+          {
+            "local": [
+              61.83113718684763,
+              -336.7966081062332
+            ],
+            "ground": 7.732784734005492,
+            "paving": 7.9827836630242075
+          },
+          {
+            "local": [
+              47.783826233353466,
+              -322.0556027870625
+            ],
+            "ground": 12.897176326227935,
+            "paving": 13.145174234992027
+          }
+        ]
+      }
+    ],
+    "maximumCandidateGroundDelta": 0,
+    "maximumCandidatePavingDelta": 0,
+    "commonTransportTiles": 5,
+    "outsideOwnerClassChecks": 46445,
+    "outsideGradeSampleMaximumTotalDelta": 0.29120349858280753,
+    "outsideGradeSampleMaximumLiftOnly": 0.052882477313696885,
+    "outsideGradeBeyond2mLiftOnly": 0.00007046975585867088
+  },
+  "preservation": {
+    "waterGeometry": true,
+    "transportGeometry": true,
+    "buildingGeometry": true,
+    "poiGeometry": true,
+    "otherRampartGradeBoundaryDeltas": [
+      {
+        "way": 90201492,
+        "maximumBoundaryDelta": 0
+      },
+      {
+        "way": 90201507,
+        "maximumBoundaryDelta": 0
+      }
+    ],
+    "plantVariants": "Bit-identical plants/species variants are not asserted; outside-owner semantic cover was tested."
+  },
+  "observations": {
+    "installed": "Current installed west-entry screenshot inspected. Raised muted olive bank and retained native crest route agree with the accepted candidate. Road gap remains open. Ground/path ray samples match the candidate within the recorded maxima.",
+    "palette": "Current selected west-entry native view inspected after the supported129-column rebuild. Earlier161-column aerial is superseded and not current proof. Raised turf bank and retained crest route read coherently, with open west road gap. Muted olive green is in the ordinary photograph’s grassy family. The unchanged outside cultivated fields and woodland remain independent.",
+    "scopeLimits": [
+      "6m maximum bank lift is an ordinary-photo/description-constrained reconstruction estimate, not a surveyed archaeological section.",
+      "Broader gray procedural path, summer canopy density and raster-smoothed microrelief remain context limitations.",
+      "Absolute grid blending resamples surrounding stock ground by at most0.2913m on the dense sample check; bank-only toe spill is at most0.0529m and negligible beyond2m. Final mesh/path raster contact is independently checked.",
+      "Lake water stage, southeast rampart, museum, reconstructed houses and the wider property remain outside this approval."
+    ]
+  },
+  "installedCapture": {
+    "command": "node .artifacts/unesco-hedeby-north-rampart/capture-installed.mjs --view=west-entry",
+    "report": ".artifacts/unesco-hedeby-north-rampart/viewer-installed-west-entry.json",
+    "reportHash": "sha256:860877ddf522e7245ed1dc44b66096ee1ddca321c981adbba600ad4ff6d7d4d6",
+    "script": ".artifacts/unesco-hedeby-north-rampart/capture-installed.mjs",
+    "scriptHash": "sha256:4b9991c4e71048572a00aad166c2c98e44dd1c769d9bbed94be60fbdbf600253",
+    "image": ".artifacts/unesco-hedeby-north-rampart/viewer-installed-west-entry.png",
+    "imageHash": "sha256:1a9a8638d4c2aadde54a133573430018553e2a1244a476675787f6ee22a8bb99",
+    "eye": [
+      9.562525403335341,
+      54.493512176714994,
+      30
+    ],
+    "lookAt": [
+      9.563824566584287,
+      54.49409604873987,
+      20
+    ],
+    "errors": [],
+    "readerOverride": "The ordinary World Explorer host receives checked canonical grade rows and the exact canonical turf patch through a local content-reader override, so stale packaged copies do not affect this proof. No terrain mesh or route geometry is injected."
+  },
+  "evidence": {
+    "draftReportHash": "sha256:2e9b9aa913ea00496df1a8ad91514a0581116b07207526ce9cc4e06c6e9e6422",
+    "boundaryAuditHash": "sha256:24eaadddaa16187a4b54e81332ee2fc7bc14d7afd99143cd4b08a4b41986dc6b",
+    "patchAuditHash": "sha256:7876dbd6ecac5766f30108fdde3933553397f91192624da534cd40d6a9e45498",
+    "candidateGradeFileHash": "sha256:f408b042e464e5d054db3f0fc02acb4497d7667ddefccd8f64ac1bdbc45c8459",
+    "candidateCoverFileHash": "sha256:545ff4dd8b2c3f4a3d6af3c2f88d955c197106abdbb8bdc179e870bca47d6950",
+    "stock": {
+      "coverage.json": "sha256:40bac91886531d15e158cf2ba383533efbc0d0010683abc7ae9080c8db79958f",
+      "north-osm.json": "sha256:40a7aad9383055634f2d71e54738199cd08692a74d023b43cef6206f5c8384b6",
+      "terrain-package.json": "sha256:cff429ecaa95ff16f4e11bac2da38430552c44f7ec026f8f60d6a0c15932cb9e",
+      "elevation.pmtiles": "sha256:71066bf25fabe0cc243051b70a7b5a40875f80e2b98a488a3d5e2f6422ede7e1",
+      "world.pmtiles": "sha256:2df8d33edfebc400f0d6c0ed6bf55fda51985c6a38682bd04fb5de6bb41213a1"
+    }
+  },
+  "views": [
+    {
+      "id": "west-entry",
+      "path": ".artifacts/unesco-hedeby-north-rampart/viewer-installed-west-entry.png",
+      "sha256": "sha256:1a9a8638d4c2aadde54a133573430018553e2a1244a476675787f6ee22a8bb99",
+      "eye": [
+        9.562525403335341,
+        54.493512176714994,
+        30
+      ],
+      "lookAt": [
+        9.563824566584287,
+        54.49409604873987,
+        20
+      ]
+    }
+  ]
+}

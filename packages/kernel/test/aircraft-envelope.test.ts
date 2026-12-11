@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   aircraftEngineRpm,
+  aircraftEngines,
   aircraftEngineThrust,
   IDLE_AIRCRAFT_INPUT,
   initialAircraftState,
@@ -11,7 +12,9 @@ import {
   engineThrottle,
   freeRotationRates,
   jetIdleThrust,
+  propellerWindmillDrag,
 } from '../src/flight-aerodynamics';
+import { steadyFlightPoint, steadyGlide } from '../src/trials/flight';
 import { vehicleRotation } from '../src/vehicles';
 import { sampleAtmosphere } from '../src/weather';
 import { assistedHelicopter, molenAircraft } from './helpers/entities';
@@ -133,6 +136,50 @@ describe('physical flight envelope', () => {
     expect(
       Math.abs(jetIdleThrust(fan, cruise, 0.78 * cruise.speedOfSound) / (fan.dryThrust ?? 1)),
     ).toBeLessThan(0.01);
+  });
+  it('brakes on an idling propeller: a disc when slow, what the engine absorbs when governed', () => {
+    const mustang = molenAircraft('molen.entities.aircraft.p51d').spec;
+    const merlin = aircraftEngines(mustang)[0],
+      wing = mustang.airplane;
+    const lycoming = aircraftEngines(cessna)[0];
+    if (!merlin || !wing || !lycoming) throw Error('Missing fleet fixture');
+    const disc = (engine: typeof merlin, speed: number) =>
+      (engine.windmillDrag ?? 0) *
+      0.5 *
+      sea.densityKgM3 *
+      speed ** 2 *
+      ((Math.PI * (engine.propellerDiameter ?? 0) ** 2) / 4);
+    // A fixed-pitch propeller has no governor: its drag grows with dynamic pressure throughout.
+    expect(lycoming.windmillPower).toBeUndefined();
+    for (const speed of [30, 60, 90])
+      expect(propellerWindmillDrag(lycoming, sea, speed)).toBeCloseTo(disc(lycoming, speed), 6);
+    // The Mustang's stands on its fine-pitch stop on the approach...
+    expect(propellerWindmillDrag(merlin, sea, 50)).toBeCloseTo(disc(merlin, 50), 6);
+    // ...and is governed at speed, where the air can put in no more than turns the engine.
+    const power = merlin.windmillPower ?? 0;
+    expect(power).toBeGreaterThan(0.1 * merlin.power);
+    expect(propellerWindmillDrag(merlin, sea, 110)).toBeCloseTo(power / 110, 6);
+    expect(propellerWindmillDrag(merlin, sea, 110)).toBeLessThan(0.3 * disc(merlin, 110));
+    // The closed throttle is that brake; it is gone by a quarter throttle, and a jet has none.
+    expect(aircraftEngineThrust(merlin, wing, sea, 110, 0)).toBeCloseTo(-power / 110, 6);
+    expect(aircraftEngineThrust(merlin, wing, sea, 110, 0.25)).toBeGreaterThan(0);
+    expect(propellerWindmillDrag(f16.engines?.[0] ?? merlin, sea, 110)).toBe(0);
+    // Chopping the throttle with the gear down costs a Mustang over 3 kt a second at 250 mph,
+    // and the idling propeller is a good part of it.
+    const level = steadyFlightPoint(mustang, 111.8, 300, { power: 0, gear: true });
+    if (!level) throw Error('The Mustang cannot fly level at 250 mph');
+    expect((-level.excessThrust / mustang.mass) * 1.944).toBeGreaterThan(3);
+    expect(-level.thrust / level.drag).toBeGreaterThan(0.25);
+    // With the lever back the blades go coarse and nearly all of it is gone: the dead-engine
+    // glide of the handbook, against a much steeper one with the lever forward.
+    expect(propellerWindmillDrag(merlin, sea, 78, 0)).toBeLessThan(
+      0.05 * propellerWindmillDrag(merlin, sea, 78, 1),
+    );
+    const coarse = steadyGlide(mustang, 0, { propeller: 0 })?.ratio ?? 0;
+    const fine = steadyGlide(mustang, 0)?.ratio ?? 0;
+    expect(coarse).toBeGreaterThan(14.5);
+    expect(fine).toBeGreaterThan(6);
+    expect(fine).toBeLessThan(0.65 * coarse);
   });
   it('winds a jet down over about a second when the throttle is closed', () => {
     const jet = f16.engines?.[0];

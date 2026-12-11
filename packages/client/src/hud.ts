@@ -1,5 +1,6 @@
 import type { HudData, JsonValue, PlayCondition } from '@bendyline/molen-schema';
 import { parseValueRef } from '@bendyline/molen-schema';
+import { preventTextSelection } from './navigation/no-select';
 
 // The scene `hud` block, evaluated against synced component state and drawn as a DOM overlay.
 // Pure evaluation (`evaluateHud`) is separate from drawing (`createHudOverlay`) so a host can
@@ -96,6 +97,8 @@ export function createHudOverlay(container: HTMLElement): HudOverlay {
   root.setAttribute('data-molen-hud', '');
   root.style.cssText =
     'position:absolute;inset:0;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);font:inherit;';
+  // Over the scene: a long press there steers, and must not pick up the HUD's text.
+  preventTextSelection(root);
   const items = doc.createElement('div');
   items.style.cssText =
     'position:absolute;top:12px;left:12px;display:flex;gap:16px;padding:6px 10px;border-radius:6px;background:rgba(0,0,0,.35);';

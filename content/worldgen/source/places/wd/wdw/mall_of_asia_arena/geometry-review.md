@@ -1,16 +1,11 @@
 # SM Mall of Asia Arena geometry review
 
-Reviewed December 1, 2026. I inspected the eye-shaped arrival elevation, a front oblique, the vaulted roof and every runtime variant. The alternating triangular glass panels, continuous metallic rims and projecting entrance canopy remain visible at their intended camera distances. The skyline preserves the eye, podium and arena shell.
+The revised exterior has the silver barrel vault, the glazed Marina and Coral eyes, and three independently fitted canopies. SM Prime identifies the outdoor LED with the Marina entrance. Arquitectonica’s Coral Way photographs show the second eye and glazing reflecting the oval apertures of the neighboring MAAX facade. The public approach includes stair flights, divided door glazing and elevated western portals. [Architect](https://arquitectonica.com/architecture/project/manila-arena-smx-convention-center/) · [SM Prime](https://www.smprime.com/latest_news/more-than-meets-the-eye/) · [Arena visitor guide](https://www.sm-arena.com/MOA/a-z-guide/)
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 764 |
-| District | 1,506 |
-| Street | 3,504 |
-| Closeup | 5,006 |
+The retained z15 plan moves the anchor about 37 m northeast and rotates the old draft onto the mapped Arena axis. The new footprint mask covers the six Arena parts and leaves IKEA, MAAX and the pedestrian links in the surrounding map. [Map frame](map-frame.json)
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The first exact proposal passed its footprint check and showed dark roof shading and door banks partly hidden by the original podium. The revised asset adds the distinctive Coral eye, uses a pale shared stainless-steel material on the vault, and puts the entry glazing in front of the visible wall at each canopied approach. Seventeen geometric rays hit the expected glazing on the two eyes, three street approaches and two bridge portals. The matched World Explorer views show the Coral eye and stippled silver vault, continuous Marina and Coral stair approaches, and the connection to the northern IKEA bridgeway. The final Marina recheck removes the separately mapped solid default canopy and exposes the modeled glazed entrance.
 
-The published arena center and Coral Way side exterior support an approximate southerly pose. Native footprint correspondence, terrain contact and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+The current master and all four LODs reproduce and verify at 788, 3,324, 5,008 and 6,936 triangles from skyline to closeup. The exterior approach elevations are medium-fi fits to retained terrain, rendered roadway grades and the documented stairs.
 
-Master hash `sha256:fc37037aa7012a67190f31ea4a446fc669c49f213d901bc14f3f3ab8b967dbf3`.
+[Native placement review](native-placement-review.json)

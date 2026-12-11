@@ -5,7 +5,13 @@ import type {
 } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { EarthMapScreen, EarthMovingMap, movingMapRoadKind } from '../src/client/moving-map';
+import {
+  type EarthMapDestination,
+  EarthMapScreen,
+  EarthMovingMap,
+  type EarthMovingMapViewOptions,
+  movingMapRoadKind,
+} from '../src/client/moving-map';
 
 const empty = (): TerrainSemanticTile => ({
   format: 'molen/terrain-semantics@1',
@@ -296,6 +302,89 @@ describe('EarthMovingMap.view', () => {
     view.dispose();
   });
 
+  it('traces every line, waterway, ring and hole point for point, in order', () => {
+    vi.stubGlobal('OffscreenCanvas', FakeCanvas);
+    const map = new EarthMovingMap();
+    const tile = empty();
+    const lane: [number, number][] = [
+      [0.1, 0.2],
+      [0.3, 0.25],
+      [0.55, 0.4],
+      [0.8, 0.45],
+    ];
+    tile.transportation = [road({ subclass: 'residential', name: 'Lane', lines: [lane] })];
+    const outer: [number, number][] = [
+      [0.6, 0.6],
+      [0.9, 0.6],
+      [0.9, 0.9],
+      [0.6, 0.9],
+    ];
+    const hole: [number, number][] = [
+      [0.7, 0.7],
+      [0.8, 0.7],
+      [0.75, 0.8],
+    ];
+    const brook: [number, number][] = [
+      [0.05, 0.9],
+      [0.3, 0.7],
+      [0.45, 0.65],
+    ];
+    tile.water = [
+      { class: 'lake', polygons: [{ outer, holes: [hole] }] },
+      { class: 'river', lines: [brook], width: 30 },
+    ];
+    map.observer.added(new THREE.Group(), tile, context([0, 0], 200));
+    const view = map.view(512, 297);
+    if (view === undefined) throw new Error('no view');
+    const screen = new FakeCanvas(512, 297);
+    for (let time = 0; time < 1000; time += 30)
+      view.draw(
+        screen.context as unknown as CanvasRenderingContext2D,
+        { x: 100, z: 100, yaw: NORTH, speed: 0 },
+        time,
+      );
+    // Every path on the bases, as the points traced between one moveTo and the next.
+    const paths: { points: number[][]; closed: boolean }[] = [];
+    for (const canvas of FakeCanvas.made) {
+      if (canvas === screen) continue;
+      for (const [name, args] of canvas.context.calls) {
+        if (name === 'moveTo') paths.push({ points: [args as number[]], closed: false });
+        else if (name === 'lineTo') paths.at(-1)?.points.push(args as number[]);
+        else if (name === 'closePath' && paths.length > 0)
+          (paths.at(-1) as { closed: boolean }).closed = true;
+      }
+    }
+    // The tile's own placement: from the lane's first two points, then every point follows it.
+    const first = paths.find((path) => !path.closed && path.points.length === lane.length);
+    if (first === undefined) throw new Error('lane not traced');
+    const [p0, p1] = first.points as [[number, number], [number, number]];
+    const [l0, l1] = lane as [[number, number], [number, number]];
+    const s = (p1[0] - p0[0]) / (l1[0] - l0[0]);
+    const ax = p0[0] - s * l0[0];
+    const az = p0[1] - s * l0[1];
+    const traced = (line: [number, number][], closed: boolean): boolean =>
+      paths.some(
+        (path) =>
+          path.closed === closed &&
+          path.points.length === line.length &&
+          path.points.every((point, i) => {
+            const [u, v] = line[i] as [number, number];
+            return (
+              Math.abs((point[0] as number) - (ax + s * u)) < 1e-6 &&
+              Math.abs((point[1] as number) - (az + s * v)) < 1e-6
+            );
+          }),
+      );
+    expect({
+      lane: traced(lane, false),
+      brook: traced(brook, false),
+      outer: traced(outer, true),
+      hole: traced(hole, true),
+    }).toEqual({ lane: true, brook: true, outer: true, hole: true });
+    expect(view.street).toBe('Lane');
+    view.dispose();
+  });
+
   it('leaves out a coarse tile where finer ones cover it', () => {
     vi.stubGlobal('OffscreenCanvas', FakeCanvas);
     const map = new EarthMovingMap();
@@ -409,6 +498,136 @@ describe('EarthMovingMap air zoom', () => {
     expect(traced(0)).toBe(2 + 2 * 2);
     // At 250 m/s, 8.3 km across: the main road alone.
     expect(traced(250)).toBe(2 * 2);
+  });
+});
+
+describe('EarthMovingMap destination', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    FakeCanvas.made = [];
+  });
+
+  /** Meters a degree spans at the equator: world meters are Mercator meters there. */
+  const DEGREE = 111_319.49079327357;
+  const frame = {
+    toWorld: (latitude: number, longitude: number): [number, number] => [
+      longitude * DEGREE,
+      -latitude * DEGREE,
+    ],
+    toGeo: (x: number, z: number) => ({ latitude: -z / DEGREE, longitude: x / DEGREE }),
+  };
+  /** The place `east` and `north` meters from world (500, 500), where the car stands. */
+  const from = (east: number, north: number, label?: string): EarthMapDestination => ({
+    latitude: (north - 500) / DEGREE,
+    longitude: (500 + east) / DEGREE,
+    ...(label !== undefined ? { label } : {}),
+  });
+
+  /** One painting at (500, 500) of a `size` screen, standing still unless `pose` says. */
+  function paint(
+    destination: EarthMapDestination | undefined,
+    pose: { yaw: number; speed?: number },
+    viewOptions: EarthMovingMapViewOptions = {},
+    size: readonly [number, number] = [512, 297],
+    withFrame = true,
+  ) {
+    vi.stubGlobal('OffscreenCanvas', FakeCanvas);
+    const map = new EarthMovingMap({
+      destination: () => destination,
+      ...(withFrame ? { frame } : {}),
+    });
+    map.observer.added(new THREE.Group(), crossroads(), context([0, 0], 1000));
+    const view = map.view(size[0], size[1], viewOptions);
+    if (view === undefined) throw new Error('no view');
+    const screen = new FakeCanvas(size[0], size[1]);
+    view.draw(
+      screen.context as unknown as CanvasRenderingContext2D,
+      { x: 500, z: 500, speed: 0, ...pose },
+      0,
+    );
+    view.dispose();
+    const calls = screen.context.calls;
+    const texts = calls.filter(([name]) => name === 'fillText').map(([, a]) => a[0]);
+    // The line starts at the car: the middle of the map, 70% of the way down.
+    const mapWidth = viewOptions.chart !== undefined ? Math.round(size[0] * 0.68) : size[0];
+    const car = [mapWidth * 0.5, size[1] * 0.7];
+    const start = calls.findIndex(
+      ([name, a]) => name === 'moveTo' && a[0] === car[0] && a[1] === car[1],
+    );
+    const end = start < 0 ? undefined : (calls[start + 1]?.[1] as [number, number]);
+    const arcs = calls.filter(([name]) => name === 'arc').map(([, a]) => a as number[]);
+    return { calls, texts, car, end, arcs };
+  }
+
+  it('draws a line to a destination on the map, its waypoint, its name and distance', () => {
+    // Heading north, the destination 50 m ahead: at 260 m across (512 px), 98 px up the screen.
+    const { texts, car, end, arcs } = paint(from(0, 50, 'Iolani Palace'), { yaw: NORTH });
+    if (end === undefined) throw new Error('no line');
+    expect(end[0]).toBeCloseTo(car[0] as number, 6);
+    expect(end[1]).toBeCloseTo((car[1] as number) - (50 * 512) / 260, 6);
+    // The waypoint where it lies, and the destination's name and distance in the corner.
+    expect(arcs.some(([x, y, r]) => x === end[0] && y === end[1] && r === 7)).toBe(true);
+    expect(texts).toEqual(['Buena Road', 'Iolani Palace', '50 m']);
+  });
+
+  it('turns with the vehicle', () => {
+    // Heading east, a destination to the north lies to the left.
+    const { car, end } = paint(from(0, 50), { yaw: EAST });
+    if (end === undefined) throw new Error('no line');
+    expect(end[0]).toBeCloseTo((car[0] as number) - (50 * 512) / 260, 6);
+    expect(end[1]).toBeCloseTo(car[1] as number, 6);
+  });
+
+  it('runs off the map to an arrowhead where the destination lies beyond it', () => {
+    // 3 km east, heading north: the line ends 11 px in from the right edge, level with the car.
+    const { texts, car, end, arcs } = paint(
+      from(3000, 0, 'Iolani Palace'),
+      { yaw: NORTH },
+      { distanceUnit: 'mi' },
+    );
+    if (end === undefined) throw new Error('no line');
+    expect(end[0]).toBeCloseTo(512 - 11, 6);
+    expect(end[1]).toBeCloseTo(car[1] as number, 6);
+    // No waypoint on the map; read in the view's miles.
+    expect(arcs.some(([, , r]) => r === 7)).toBe(false);
+    expect(texts).toContain('1.9 mi');
+    expect(texts).toContain('Iolani Palace');
+  });
+
+  it('reads nautical miles and the bearing in the air and at sea', () => {
+    // 10 km to the north-east: 5.4 NM on a bearing of 045.
+    const air = paint(from(7071, 7071), { yaw: NORTH, speed: 60 }, { zoom: 'air', street: false });
+    expect(air.texts).toEqual(['5.4 NM 045°']);
+    // A chart plotter draws it on the chart alone, the speed column beside it.
+    const sea = paint(
+      from(0, -1000),
+      { yaw: NORTH },
+      { zoom: 'sea', street: false, chart: { maxSpeed: 5.2 } },
+      [512, 269],
+    );
+    expect(sea.texts).toContain('0.5 NM 180°');
+    expect(sea.calls).toContainEqual(['rect', [0, 0, 348, 269]]);
+    expect(sea.end?.[1]).toBeGreaterThan(sea.car[1] as number);
+  });
+
+  it('cuts a long name short, and draws nothing without a destination or a frame', () => {
+    const long = paint(
+      from(0, 50, 'The Hawaii State Capitol and Its Grounds'),
+      { yaw: NORTH },
+      {},
+      [256, 148],
+    );
+    expect(long.texts).toHaveLength(3);
+    expect(String(long.texts[1]).startsWith('The Hawaii')).toBe(true);
+    expect(String(long.texts[1]).endsWith('…')).toBe(true);
+    expect(long.texts[2]).toBe('50 m');
+    for (const none of [
+      paint(undefined, { yaw: NORTH }),
+      paint(from(0, 50, 'Iolani Palace'), { yaw: NORTH }, {}, [512, 297], false),
+    ]) {
+      expect(none.end).toBeUndefined();
+      expect(none.texts).toEqual(['Buena Road']);
+    }
   });
 });
 

@@ -133,23 +133,34 @@ export async function loadSoundscapeCatalog(
   return [...entries.values()].sort((a, b) => (a.sound < b.sound ? -1 : a.sound > b.sound ? 1 : 0));
 }
 
-function contains(
-  [w, s, e, n]: [number, number, number, number],
-  lat: number,
-  lon: number,
-): boolean {
+// Bounds read by index, not destructured: every entry is asked about each frame, and
+// destructuring went through an array iterator each time.
+function contains(bounds: [number, number, number, number], lat: number, lon: number): boolean {
+  const w = bounds[0],
+    s = bounds[1],
+    e = bounds[2],
+    n = bounds[3];
   return lat >= s && lat < n && (w < e ? lon >= w && lon < e : lon >= w || lon < e);
 }
 
-function area([w, s, e, n]: [number, number, number, number]): number {
+function area(bounds: [number, number, number, number]): number {
+  const w = bounds[0],
+    s = bounds[1],
+    e = bounds[2],
+    n = bounds[3];
   return ((w < e ? e - w : 360 - w + e) * (n - s)) / 1;
+}
+
+function within(e: SoundscapeEntry, c: SoundscapeContext): boolean {
+  for (const b of e.bounds) if (contains(b, c.latitude, c.longitude)) return true;
+  return false;
 }
 
 const clamp = (n: number): number => Math.max(0, Math.min(1, n));
 
 /** 0..1: how strongly an entry belongs to this place, season, hour and weather. */
 export function soundscapeLevel(e: SoundscapeEntry, c: SoundscapeContext): number {
-  if (!e.bounds.some((b) => contains(b, c.latitude, c.longitude))) return 0;
+  if (!within(e, c)) return 0;
   if (e.settings && !e.settings.includes(c.urban ? 'urban' : 'rural')) return 0;
   // Unknown habitat (a built-up area, unloaded tiles) does not rule a bed out; other gates do.
   if (e.habitats && c.habitat !== undefined && !e.habitats.includes(c.habitat)) return 0;
@@ -196,9 +207,9 @@ export function selectSoundscape(
   for (const e of entries) {
     const level = soundscapeLevel(e, c);
     if (level < 0.02) continue;
-    const size = Math.min(
-      ...e.bounds.filter((b) => contains(b, c.latitude, c.longitude)).map(area),
-    );
+    let size = Number.POSITIVE_INFINITY;
+    for (const b of e.bounds)
+      if (contains(b, c.latitude, c.longitude)) size = Math.min(size, area(b));
     const list = byCategory.get(e.category) ?? [];
     list.push({ e, level, size });
     byCategory.set(e.category, list);

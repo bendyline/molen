@@ -84,7 +84,10 @@ export function entitySourceFromWorld(world: AudioWorldLike): AudioEntitySource 
       return world.tickRate;
     },
     *each(component) {
-      for (const [id, data] of world.query(handle(component))) yield [id, data as JsonObject];
+      // A world's row of one component is already [id, data], made for this read: handed on as
+      // it is rather than copied, as every pass of the audio layer reads every entity each frame.
+      for (const row of world.query(handle(component)))
+        yield (row.length === 2 ? row : [row[0], row[1]]) as [EntityId, JsonObject];
     },
     get: (id, component) => world.get(id, handle(component)) as JsonObject | undefined,
     onEvent: (cb) => world.on('*', (event, ctx) => cb(event, ctx.tick)),

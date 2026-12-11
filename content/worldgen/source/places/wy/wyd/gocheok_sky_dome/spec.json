@@ -6,15 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 126.86707,
-    "latitude": 37.49817
+    "longitude": 126.8670477,
+    "latitude": 37.4981957
   },
-  "visualBrief": "Swept baseball dome with a broad arch, pale silver skirt, curved cladding seams and low glazed façade openings and apron.",
+  "visualBrief": "Offset pale raised membrane and low silver outer courses, glazed concourse, rounded base and the immediate north entrance stairs.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z turns roughly north-northeast toward the Gyeongin-ro frontage and plaza approach."
+    "front": "+Z toward the northern public plaza",
+    "origin": "Named stadium outline centroid at the retained base datum"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 67.59,
@@ -27,19 +26,26 @@
     "https://anytimekit.com/en/guides/gocheok-sky-dome-guide",
     "https://clik.nanet.go.kr/clikr-collection/policyinfo/77/313/2023/CLIKC7640442298022511_attach_1.pdf#page=4",
     "https://mapcarta.com/W258637347",
-    "https://whc.unesco.org/en/statesparties/kr/"
+    "https://whc.unesco.org/en/statesparties/kr/",
+    "https://www.openstreetmap.org/way/258637347",
+    "https://www.openstreetmap.org/way/842076947",
+    "https://www.aurum.re.kr/Bits/BuildingDoc.aspx?mm=4&num=6896&ss=1",
+    "https://go.seoul.co.kr/news/newsView.php?id=20250221500100",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      126.86707,
-      37.49817
+      126.8670477,
+      37.4981957
     ],
-    "heading": 2.792526803190927,
+    "heading": 3.141592653589793,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/258637347",
     "sourceDocument": "site-reference.json",
-    "note": "The named OSM stadium way fixes the label point. Gyeongin-ro passes north of the venue, and Seoul identifies the elevated plaza approach from the riverside path east of the venue toward Gocheok Bridge. The draft faces the north frontage with a small easterly turn. Stadium footprint, precise heading and mapped overlaps need native verification."
+    "note": "The centroid of OSM stadium way 258637347 fixes the main envelope. Nested roof way 842076947 sets the raised membrane outline and the southward offset. The nearby pedestrian plaza and sports facilities remain separate landforms.",
+    "elevation": 10.7,
+    "datum": "sea-level"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,20 +60,21 @@
           "skirt": {
             "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0.26,
-            "roughness": 0.58
+            "metallic": 0.28,
+            "roughness": 0.54
           },
           "roof": {
-            "graph": "membrane",
+            "localRef": "palette:#ffffff",
+            "name": "Pale coated roof fabric",
             "slot": "roof",
-            "metallic": 0.07,
-            "roughness": 0.75
+            "metallic": 0.01,
+            "roughness": 0.72
           },
           "edge": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.34,
-            "roughness": 0.61
+            "metallic": 0.32,
+            "roughness": 0.58
           },
           "slab": {
             "graph": "concrete_plain",
@@ -79,7 +86,7 @@
             "localRef": "palette:#ffffff",
             "name": "stadium glazing",
             "metallic": 0.15,
-            "roughness": 0.25,
+            "roughness": 0.26,
             "slot": "window"
           }
         }
@@ -87,10 +94,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior medium-fi reconstruction based on the outline and publicly documented roof envelope. The roof course heights and concourse cladding are visual estimates.",
+    "The trial models the main stadium and local entrance steps. The independent surrounding plazas, park and bridge remain native."
   ],
   "qaCameras": [
     {
@@ -140,31 +147,26 @@
     "optimize": false
   },
   "size": [
-    222.5856170654297,
-    67.58999633789062,
-    210.69937133789062
+    149.00484466552734,
+    68.38999634981155,
+    226.57760620117188
   ],
   "actualBounds": {
     "min": [
-      -111.29280853271484,
-      0,
-      -105.69937133789062
+      -76.6941146850586,
+      -0.800000011920929,
+      -110.32760620117188
     ],
     "max": [
-      111.29280853271484,
+      72.31072998046875,
       67.58999633789062,
-      105
+      116.25
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -179,10 +181,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7212,
-    "vertices": 14532,
+    "triangles": 3894,
+    "vertices": 7896,
     "materials": 5,
-    "bytes": 612928,
-    "sha256": "sha256:5fb964e945b2b4fd2120ae33fa6a09cdd4365d55bc814f171798a1f03601ae27"
+    "bytes": 334132,
+    "sha256": "sha256:849264ea000b1dd5037586d2c2deacfba808be955d453ffdccd35e4ffdf80c90"
   }
 }

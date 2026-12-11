@@ -132,6 +132,48 @@ it('fills an otherwise empty local tile and delegates elsewhere', () => {
   expect(createEmptyTile).toHaveBeenCalledOnce();
 });
 
+it('leaves a patch off a tile so coarse that it would be less than a pixel there', () => {
+  // The coarsest ground tile spans the planet, so it overlaps every patch in the catalog. Laying
+  // each one on it meant clipping it out of all that tile's cover, for nothing anyone could see.
+  const createTile = vi.fn();
+  const renderer = withEarthLandcoverPatches(
+    { createTile, createEmptyTile: vi.fn() },
+    readEarthLandcoverPatches(doc),
+    scale,
+  );
+  const tile = createEmptyTerrainSemanticTile();
+  tile.landcover = [
+    {
+      id: 'continent',
+      class: 'grass',
+      polygons: [
+        {
+          outer: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+            [0, 1],
+          ],
+        },
+      ],
+    },
+  ];
+  // The patch is 115 by 78; on a tile 200,000 across it is a two-thousandth of the side.
+  const far = { origin: [-100_000, -100_000], tileSize: 200_000 } as TerrainPyramidTileLayerContext;
+  renderer.createTile(tile, far);
+  expect(createTile).toHaveBeenLastCalledWith(tile, far);
+  // On a tile a hundred times its size, it is still there (over bare ground: mapped cover
+  // shows through a patch).
+  const near = { origin: [-5000, -5000], tileSize: 10_000 } as TerrainPyramidTileLayerContext;
+  const bare = createEmptyTerrainSemanticTile();
+  renderer.createTile(bare, near);
+  const drawn = createTile.mock.calls.at(-1)?.[0];
+  expect(drawn).not.toBe(bare);
+  expect(drawn.landcover.map((feature: { id?: unknown }) => feature.id)).toContain(
+    'earth-cover:tablelands',
+  );
+});
+
 it('omits only the authored tree stand-in within its patch from the landcover layer', () => {
   const tile = createEmptyTerrainSemanticTile();
   tile.pois = [

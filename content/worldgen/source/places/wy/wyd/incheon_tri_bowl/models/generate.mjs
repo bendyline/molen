@@ -17,7 +17,7 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildSkyline, buildTriBowl, surfaces } from './tri-bowl.mjs';
+import { buildDistrict, buildSkyline, buildTriBowl, skylightY, surfaces } from './tri-bowl.mjs';
 
 const dir = fileURLToPath(new URL('../', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/wy/wyd/incheon_tri_bowl';
@@ -25,10 +25,13 @@ const id = 'incheon_tri_bowl';
 const title = 'Tri-Bowl';
 const assetId = `molen.worldgen.structure.${id}`;
 const check = process.argv.includes('--check');
-const coordinate = { longitude: 126.63486, latitude: 37.39425 };
+const plan = await readOptionalJson(resolve(dir, 'site-plan.json'));
+const [longitude, latitude] = plan.anchor;
+const coordinate = { longitude, latitude };
 const reference = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json'), 'utf8'));
 const masterPath = 'models/source.glb';
 const source = await readOptionalJson(resolve(dir, 'source.json'));
+const nativeReview = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
 
 function buildModel(draw, budget) {
   const builder = new MeshBufferBuilder();
@@ -62,7 +65,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
 assert.equal(min[1], 0, `${id}: basin bottom must meet the preview datum`);
-assert.equal(max[1], 20, `${id}: roof height differs from map estimate`);
+assert(Math.abs(max[1] - skylightY) < 1e-5, `${id}: unexpected highest skylight`);
 
 async function readIfPresent(file) {
   return readFile(file).catch((error) => {
@@ -86,6 +89,10 @@ async function emit(path, data) {
 }
 
 const overview = { position: [100, 72, 115], lookAt: [-3, 5, 0], fov: 41 };
+const reviewed =
+  nativeReview?.status === 'approved-preview' &&
+  nativeReview.asset === assetId &&
+  nativeReview.sourceHash === sha256;
 await emit('spec.json', {
   id,
   assetId,
@@ -95,13 +102,13 @@ await emit('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: coordinate,
   visualBrief:
-    'Three linked upward-flaring silver and concrete shells under a flat roof, above their reflecting basin and diagonal entry bridge.',
+    'Three linked upward-flaring silver and concrete shells under a flat roof, with raised skylights, a reflecting basin and a narrow entrance bridge.',
   size: max.map((value, axis) => value - min[axis]),
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z toward the approach side in the preview',
-    origin: 'Preview basin base',
+    front: '+Z along the public entrance bridge toward the paved landing',
+    origin: 'Registered reflecting basin base',
   },
   sourceFacts: {
     openingYear: 2010,
@@ -112,10 +119,14 @@ await emit('spec.json', {
   referencePages: reference.references.map(({ url }) => url),
   sharedSurfaces,
   geographicProposal: {
-    status: 'draft',
-    anchor: [coordinate.longitude, coordinate.latitude],
+    status: reviewed ? 'preview' : 'draft',
+    anchor: plan.anchor,
+    heading: plan.heading,
+    elevationMeters: plan.elevation,
     groundModelY: 0,
-    note: 'Mapped center of OSM way 313555557. Heading, basin edges and native footprint and terrain checks are pending.',
+    note: reviewed
+      ? 'The connected roof and basin rim fit their independent mapped outlines. The public footbridge meets the repaired park landing.'
+      : 'Mapped roof outline, situated basin corners and entrance bridge. Native placement and a localized basin datum await visual confirmation.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -127,7 +138,7 @@ await emit('spec.json', {
     },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: [
     'Bowl proportions, upper seams, reflecting-basin edges and footbridge follow public views and floor plans. Individual shell dimensions, cladding and terrain are approximate.',
     'The water uses a portable color and gloss. Live reflections, media lighting, landscape and interiors are outside this exterior study.',
@@ -135,7 +146,7 @@ await emit('spec.json', {
   qaCameras: [
     { name: 'park-overview', ...overview },
     { name: 'connected-roofs', position: [85, 105, -100], lookAt: [-4, 6, -2], fov: 38 },
-    { name: 'approach', position: [48, 4.9, 56], lookAt: [-9, 10, 4], fov: 51 },
+    { name: 'approach', position: [11, 4.9, 63], lookAt: [5, 7, 12], fov: 51 },
     { name: 'west-shell', position: [-67, 6.3, -44], lookAt: [-7, 9, 0], fov: 52 },
   ],
   importOptions: { optimize: false },
@@ -216,7 +227,9 @@ await emit('source.json', {
       ...new Set([
         'README.md',
         'reference-rights/sources.json',
+        'site-plan.json',
         ...(source?.files.documents ?? []),
+        ...(nativeReview ? ['native-placement-review.json'] : []),
       ]),
     ],
   },

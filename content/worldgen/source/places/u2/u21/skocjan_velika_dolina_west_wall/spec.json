@@ -1,0 +1,285 @@
+{
+  "id": "skocjan_velika_dolina_west_wall",
+  "planId": "skocjan_velika_dolina_west_wall",
+  "assetId": "molen.worldgen.structure.skocjan_velika_dolina_west_wall",
+  "title": "Velika Dolina west limestone wall, Škocjan",
+  "category": "landscape",
+  "unescoId": "390",
+  "componentId": "390-velika-dolina-west-wall",
+  "mapFeatureIds": [
+    "terrain-west-wall@15/17657/11701"
+  ],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 13.98958,
+    "latitude": 45.66572
+  },
+  "visualBrief": "The bounded limestone exposure on the west slope of Velika Dolina in Škocjan Caves, between the nearby marked exit routes. The stock elevation provides the silhouette, with locally modeled bedding and weathered pockets.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u21/skocjan_velika_dolina_west_wall/models/limestone.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/390/",
+    "https://commons.wikimedia.org/wiki/File:Skocjan_Caves,_view_of_Velika_and_Mala_dolina_from_the_Stephanie%27s_viewpoint_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Skocjan_Caves,_walkway_in_Velika_dolina%27s_western_cliff_01.jpg",
+    "https://build.protomaps.com/20261205.pmtiles",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/17657/11701.png"
+  ],
+  "geographicProposal": {
+    "id": "skocjan-velika-dolina-west-wall",
+    "title": "Velika Dolina west limestone wall, Škocjan",
+    "asset": "molen.worldgen.structure.skocjan_velika_dolina_west_wall",
+    "anchor": [
+      13.98958,
+      45.66572
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 350,
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "bounds": [
+      13.98909,
+      45.66532,
+      13.98984,
+      45.66591
+    ],
+    "source": "https://whc.unesco.org/en/list/390/",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:01b22d938114558a89d1dea928a7720bfa2cf48f5a6073a0bb3ef7ed174b4f3c"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u2/u21/skocjan_velika_dolina_west_wall/models/limestone.mjs",
+    "export": "buildSkyline",
+    "level": "skyline",
+    "surfaces": {
+      "exposed": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "weathered": {
+        "slot": "trim",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.99
+      }
+    },
+    "errorMeters": 3.2,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "weathered": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 1.95
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "weathered": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.78
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "exposed": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "weathered": {
+            "slot": "trim",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.99
+          }
+        },
+        "errorMeters": 0.31
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "above-velika-dolina",
+      "position": [
+        73,
+        73,
+        57
+      ],
+      "lookAt": [
+        -5,
+        29,
+        12
+      ],
+      "fov": 52
+    },
+    {
+      "name": "stone-ledges",
+      "position": [
+        32,
+        35,
+        8
+      ],
+      "lookAt": [
+        -13,
+        30,
+        7
+      ],
+      "fov": 48
+    },
+    {
+      "name": "wall-transition",
+      "position": [
+        38,
+        47,
+        -39
+      ],
+      "lookAt": [
+        -13,
+        29,
+        -2
+      ],
+      "fov": 50
+    }
+  ],
+  "qaLodCameras": [
+    {
+      "name": "east-slope-skyline",
+      "reviewLod": "skyline",
+      "position": [
+        53,
+        53,
+        29
+      ],
+      "lookAt": [
+        -9,
+        26,
+        11
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-slope-district",
+      "reviewLod": "district",
+      "position": [
+        53,
+        53,
+        29
+      ],
+      "lookAt": [
+        -9,
+        26,
+        11
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-slope-street",
+      "reviewLod": "street",
+      "position": [
+        53,
+        53,
+        29
+      ],
+      "lookAt": [
+        -9,
+        26,
+        11
+      ],
+      "fov": 50
+    },
+    {
+      "name": "east-slope-closeup",
+      "reviewLod": "closeup",
+      "position": [
+        53,
+        53,
+        29
+      ],
+      "lookAt": [
+        -9,
+        26,
+        11
+      ],
+      "fov": 50
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 8,
+    "scale": 1,
+    "focus": {
+      "center": [
+        -7,
+        24,
+        11
+      ]
+    }
+  },
+  "scale": 1,
+  "importOptions": {
+    "optimize": false
+  },
+  "limitations": [
+    "The relief follows the standard stock elevation model. The face profile and ledges are photo-proportioned and omit individual fractures and crevices.",
+    "The nearby exit routes and surrounding woodland retain their existing representations. The asset leaves the stock river and underground line rendering to a separate scope.",
+    "Other walls, the waterfall and natural bridge, and the underground cave route have separate scopes."
+  ],
+  "actualBounds": {
+    "min": [
+      -34,
+      7.221341609954834,
+      -19
+    ],
+    "max": [
+      18,
+      46.70391845703125,
+      41
+    ]
+  },
+  "size": [
+    52,
+    39.482576847076416,
+    60
+  ],
+  "mesh": {
+    "triangles": 5760,
+    "vertices": 11520,
+    "materials": 2,
+    "bytes": 485816,
+    "sha256": "sha256:87dc6212320ee98faf14c173702227ceb4e61878675f56542e24d559a3f68894"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

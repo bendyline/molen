@@ -3,12 +3,21 @@ import * as THREE from 'three';
 import type { WebGPURenderer } from 'three/webgpu';
 import { type FrameAdmissionOptions, FrameAdmissionQueue } from '../frame-admission';
 import { type SkyStar, SkyVisual } from '../sky/visual';
+import type { CloudPeak } from '../weather/cloud-formations';
 import {
   type CloudShadowUniforms,
   createCloudShadowUniforms,
   installWebGlCloudShadows,
 } from '../weather/cloud-shadows';
 import { type CloudQuality, CloudTextures, type CloudUniforms } from '../weather/clouds';
+import {
+  CLEAR_CLOUD_LIGHT,
+  type CloudLight,
+  type CloudLightGains,
+  cloudExposure,
+  cloudLight,
+  cloudLightGains,
+} from '../weather/light';
 import { cloudNoise } from '../weather/noise';
 import {
   createSnowCoverUniforms,
@@ -27,8 +36,31 @@ import {
   type GpuFrameTimerOptions,
 } from './gpu-frame-timer';
 import { type GroupDrawListInfo, GroupDrawLists } from './group-draw-lists';
+import {
+  createHazeUniforms,
+  type HazeSettings,
+  type HazeUniforms,
+  injectHaze,
+  resolveHaze,
+  writeFogTop,
+  writeHaze,
+} from './haze';
 import { injectLampField, LampField } from './lamp-field';
+import { type LensFrame, LensPass, type LensSettings, lensIsNeutral, resolveLens } from './lens';
+import { injectLodFade } from './lod-fade';
 import { centroidLogDepth } from './log-depth';
+import {
+  createNightUniforms,
+  type NightState,
+  type NightUniforms,
+  writeNightUniforms,
+} from './night';
+import {
+  ReflectionProbe,
+  type ReflectionProbeDriver,
+  type ReflectionProbeInfo,
+  type ReflectionSubject,
+} from './reflection-probe';
 import {
   boxOutsideView,
   RENDER_BOUNDS,
@@ -37,6 +69,7 @@ import {
   type ViewDepth,
   viewProjection,
 } from './render-bounds';
+import { installRendererListenerRelease } from './renderer-listeners';
 import {
   focusDirectionalShadow,
   SHADOW_MAP_SIZE,
@@ -45,7 +78,9 @@ import {
   shadowHoldMs,
 } from './shadow-focus';
 import {
+  createWebGlReflectionProbeDriver,
   createWebGlSkyReflectionFilter,
+  luminance,
   reflectionStateFromLights,
   type SkyReflectionFilter,
   SkyReflections,
@@ -57,6 +92,7 @@ import {
   type SubjectShadowInfo,
   type SubjectShadowView,
 } from './subject-shadow';
+import { armUploadRelease, releaseUploaded } from './upload-release';
 import type { AmbientOcclusionOptions, WebGpuAmbientOcclusion } from './webgpu-ambient-occlusion';
 import { createWebGpuFrameTimer } from './webgpu-frame-timer';
 import type { WebGpuSceneOptimizer } from './webgpu-scene-optimizer';
@@ -80,6 +116,8 @@ interface InitializedRenderer {
   backend: RendererBackend;
   optimizer?: WebGpuSceneOptimizer;
   reflectionFilter?: SkyReflectionFilter;
+  /** Makes the reflection probe's backend half when a subject first needs it (WebGPU). */
+  reflectionProbe?: () => ReflectionProbeDriver;
   clouds?: CloudBackend;
   /** The WebGPU adapter is a fallback (software) adapter; see Renderer.softwareRasterizer. */
   softwareAdapter?: boolean;
@@ -89,6 +127,12 @@ interface InitializedRenderer {
 const SOFTWARE_RASTERIZER = /swiftshader|llvmpipe|softpipe|lavapipe|basic render driver/i;
 /** How long the lights gathered for warm-up builds stand, ms (see `sceneLights`). */
 const LIGHTS_REFRESH_MS = 250;
+/**
+ * Main-thread time, ms, a reflection face may spend after drawing on building what it held back
+ * (see `holdUnbuiltCaptures`). A material whose program three has is a fraction of a millisecond;
+ * a new program a few, its link then running in parallel.
+ */
+const CAPTURE_BUILD_MS = 3;
 /** How often a group seen only by a shadow map has its levels of detail chosen again, ms. */
 const SHADOW_LOD_MS = 500;
 /**
@@ -228,6 +272,14 @@ export interface RendererOptions {
    * attached to its canvas. Default false keeps a canvas reusable after dispose.
    */
   releaseContextOnDispose?: boolean;
+  /**
+   * WebGL only: free the arrays of attributes their builders marked upload-only
+   * (`markUploadOnly`) once this renderer has uploaded them. Default false, which keeps every
+   * array as three does. For a page short of memory (the Earth view's low-memory profile): the
+   * data stays on the GPU, but after a lost graphics context is restored those meshes must be
+   * built again, since nothing is left to upload. See upload-release.ts.
+   */
+  releaseUploadedGeometry?: boolean;
   /**
    * Stars for every sky, e.g. `decodeStarCatalog` of the `molen.sky` content pack's `stars.bin`.
    * Without a catalog, skies show no stars; `setStarCatalog` supplies one later.
@@ -403,10 +455,24 @@ export class Renderer {
     Map<THREE.Material, Promise<unknown> | null>
   >();
   private readonly variantInterests = new WeakMap<THREE.Mesh, WarmupInterest>();
+  /**
+   * Per material, by `programKind` and program state, its programs for a reflection face's target
+   * while they link, and `true` once they have (see `holdUnbuiltCaptures`), with the material's
+   * version they were built for: a texture arriving later changes the program (a streamed
+   * storefront's glass gained its map, and the next face linked it mid-draw, 214 ms). Except for
+   * a material three draws in two passes, whose version it bumps twice a draw (see
+   * `captureVersion`).
+   */
+  private readonly capturePrograms = new WeakMap<
+    THREE.Material,
+    Map<string, { version: number; programs: Set<WebGlProgramHandle> | true }>
+  >();
   private readonly warmups = new WeakMap<Promise<unknown>, Warmup>();
   /** Deferred meshes whose preparation has not settled, with the interest that can promote it. */
   private readonly deferredMeshes = new WeakMap<THREE.Object3D, WarmupInterest>();
   private readonly guardedLods = new WeakSet<THREE.LOD>();
+  /** Children of a geometry-switch LOD that the preparation guard hid, to show again when ready. */
+  private readonly heldLodChildren = new WeakSet<THREE.Object3D>();
   /** Shared by every interest, so none captures the scope (and object tree) that created it. */
   private readonly cancel = (warmup: Warmup): void => this.cancelWarmup(warmup);
   readonly three: ThreeRenderer;
@@ -427,6 +493,17 @@ export class Renderer {
     this.software ??=
       this.backend === 'webgl' && softwareContext((this.three as THREE.WebGLRenderer).getContext());
     return this.software;
+  }
+  /**
+   * Vertex data freed after upload (`RendererOptions.releaseUploadedGeometry`): whether this
+   * renderer does it, and the bytes freed so far. Where `active`, a host must build marked
+   * meshes again after a lost graphics context is restored.
+   */
+  get uploadRelease(): { active: boolean; bytes: number } {
+    return {
+      active: this.releaseUploads && this.backend === 'webgl',
+      bytes: this.releasedBytes,
+    };
   }
   readonly scene: THREE.Scene;
   /** World-space objects live here so the renderer can rebase them near the camera. */
@@ -450,10 +527,15 @@ export class Renderer {
   private readonly timers = new Set<GpuFrameTimer>();
   private disposed = false;
   private readonly releaseContextOnDispose: boolean;
+  private readonly releaseUploads: boolean;
+  /** Bytes of vertex data freed after upload since this renderer was made. */
+  private releasedBytes = 0;
   private deviceLossReason: string | undefined;
   private readonly optimizer: WebGpuSceneOptimizer | undefined;
   private activeSky: SkyVisual | undefined;
   private readonly reflections: SkyReflections | undefined;
+  /** Reflections of one subject's surroundings (see setReflectionSubject); with `reflections`. */
+  private readonly reflectionProbe: ReflectionProbe | undefined;
   private occlusionOptions: AmbientOcclusionOptions | undefined;
   private occlusion: { camera: THREE.Camera; pass: WebGpuAmbientOcclusion } | undefined;
   private occlusionLoad: Promise<void> | undefined;
@@ -473,19 +555,41 @@ export class Renderer {
   private readonly cloudTextures = new CloudTextures(cloudNoise());
   private readonly cloudShadows: CloudShadowUniforms = createCloudShadowUniforms(
     this.cloudTextures.shadow,
+    this.cloudTextures.cells,
   );
   /** The weather's lying snow, read by every material marked with `enableSnowCover`. */
   private readonly snowCover: SnowCoverUniforms = createSnowCoverUniforms();
+  /** Aerial perspective every fogged WebGL shader reads (three/haze.ts); off until `setHaze`. */
+  private readonly hazeUniforms: HazeUniforms = createHazeUniforms();
+  private hazeSettings: Required<HazeSettings> | undefined;
+  private readonly hazeSun = new THREE.Vector3();
+  /** The camera lens (lens.ts): its settings, this frame's focus, and its GL objects. */
+  private lensSettings: Required<LensSettings> | undefined;
+  private readonly lensFrame: LensFrame = { camera: new THREE.Camera(), focus: 1_000, amount: 0 };
+  private lensPass: LensPass | undefined;
+  /** A float depth target made for the lens on a canvas that needs none for its depth. */
+  private lensTarget: FloatDepthTarget | undefined;
+  private lensFailed = false;
+  /** Objects drawn after the lens, sharp over it (story pins); hidden from the world's pass. */
+  private readonly afterLens = new Set<THREE.Object3D>();
+  private readonly antialias: boolean;
   /**
    * Street lamps and car beams every lit shader reads (three/lamp-field.ts): a host's night
    * lighting writes them; dark until it does.
    */
   readonly lampField: LampField = new LampField();
+  /**
+   * How dark it is, the local hour and how full each kind of building is (three/night.ts), for
+   * every night-lit material to share. A host writes it once a frame with `setNight`.
+   */
+  readonly night: NightUniforms = createNightUniforms();
   private readonly cloudBackend: CloudBackend | undefined;
   private releaseCloudShadows: (() => void) | undefined;
   private cloudQualityLevel: CloudQuality = 'medium';
   private cloudShadowMapVersion = -1;
   private readonly weatherLightIntensities = new WeakMap<THREE.Light, number>();
+  private readonly rigDirection = new THREE.Vector3();
+  private cloudPeaks: readonly CloudPeak[] = [];
   /** The hemisphere the sky reflection map stands in for, and its authored visibility. */
   private hiddenAmbient: { light: THREE.HemisphereLight; visible: boolean } | undefined;
   private environmentSeconds = 0;
@@ -512,6 +616,23 @@ export class Renderer {
   get sky(): SkyVisual | undefined {
     return this.activeSky;
   }
+
+  /**
+   * This frame's night for every night-lit material (`night`): how dark it is (0 day, 1 night),
+   * the local solar hour (default the Earth sky's, else 21:00) and a clock in seconds for lights
+   * that move (0 holds them still).
+   */
+  setNight(state: NightState): void {
+    this.three.getDrawingBufferSize(this.nightBuffer);
+    writeNightUniforms(this.night, {
+      ...state,
+      ...(state.hour === undefined && this.activeSky?.solarHour !== undefined
+        ? { hour: this.activeSky.solarHour }
+        : {}),
+      halfHeight: state.halfHeight ?? this.nightBuffer.y / 2,
+    });
+  }
+  private readonly nightBuffer = new THREE.Vector2();
 
   /**
    * Aim the sun's shadow at a focus (absolute world coordinates) covering at least ±`radius` meters, or
@@ -577,6 +698,35 @@ export class Renderer {
   /** The subject's shadow map as last drawn, or `undefined` while nothing casts from it. */
   get subjectShadowInfo(): SubjectShadowInfo | undefined {
     return this.subjectShadow?.info;
+  }
+
+  /**
+   * Reflect one subject's real surroundings on its metal, glass and glossy paint (clearcoat): a
+   * small cube map drawn around its middle after a visible frame, one face every fourth frame,
+   * and prefiltered as the sky map is. Everything else keeps reflecting the sky map. A still
+   * subject's map is drawn again every two seconds, a moving one's a quarter second after the
+   * last; it takes in what stands within 350 m, the sky map beyond. A face costs about what the
+   * frame's walk of the ground around the subject does. Measure the subject once with
+   * `measureShadowSubject` (the same measure as `setShadowSubject`), and call when it changes, or
+   * every frame; `undefined` hands its materials back the sky map.
+   *
+   * Returns whether the subject reflects its surroundings: false without `reflections`, or
+   * while a host's own environment map has replaced the sky map.
+   */
+  setReflectionSubject(subject: ReflectionSubject | undefined): boolean {
+    if (subject !== undefined && (!(subject.radius > 0) || !Number.isFinite(subject.radius)))
+      throw new RangeError('Reflection subject radius must be a positive number of meters');
+    this.reflectionProbe?.setSubject(subject);
+    return (
+      subject !== undefined &&
+      this.reflectionProbe !== undefined &&
+      this.reflections?.active === true
+    );
+  }
+
+  /** The reflection probe's counts, or `undefined` while it has no subject. */
+  get reflectionSubjectInfo(): ReflectionProbeInfo | undefined {
+    return this.reflectionProbe?.active === true ? { ...this.reflectionProbe.info } : undefined;
   }
 
   /**
@@ -854,6 +1004,79 @@ export class Renderer {
   }
 
   /**
+   * Aerial perspective (WebGL): haze that builds with distance, thins with height above 0 and
+   * warms toward the sun, applied wherever the scene's fog applies and combined with it (the
+   * stronger wins). Distances and heights are in scene units at the absolute world position, so
+   * a floating origin does not move it. `undefined` turns it off, leaving the scene's fog alone.
+   * WebGPU ignores it. See three/haze.ts.
+   */
+  setHaze(settings: HazeSettings | undefined): void {
+    this.hazeSettings = resolveHaze(settings);
+  }
+
+  /** The haze `setHaze` set, with its defaults; undefined when off. */
+  get haze(): Required<HazeSettings> | undefined {
+    return this.hazeSettings === undefined ? undefined : { ...this.hazeSettings };
+  }
+
+  /**
+   * The camera lens (WebGL with reversed depth): a shallow depth of field around the focus
+   * `setLensFocus` gives, a vignette, and a gentle colour grade, over the finished frame (see
+   * three/lens.ts). `{}` takes `LENS_DEFAULTS`; `undefined` turns it off. Objects registered with
+   * `drawAfterLens` are drawn after it, sharp. On a canvas with float depth of its own the frame is
+   * drawn through a float depth target while the lens shows, which costs the frame's buffers a
+   * second time. Where it cannot run (`lensAvailable` false: WebGPU, logarithmic depth), frames are
+   * drawn without it.
+   */
+  setLens(settings: LensSettings | undefined): void {
+    this.lensSettings = resolveLens(settings);
+    if (this.lensSettings === undefined) {
+      // Off: give back what only the lens needed.
+      this.lensTarget?.dispose();
+      this.lensTarget = undefined;
+      this.lensPass?.dispose();
+      this.lensPass = undefined;
+    }
+  }
+
+  /** The lens `setLens` set, with its defaults; undefined when off. */
+  get lens(): Required<LensSettings> | undefined {
+    return this.lensSettings === undefined ? undefined : { ...this.lensSettings };
+  }
+
+  /** Whether this renderer can draw a lens at all: WebGL with reversed depth, and a working pass. */
+  get lensAvailable(): boolean {
+    return (
+      this.backend === 'webgl' &&
+      !this.lensFailed &&
+      (this.three as THREE.WebGLRenderer).capabilities.reversedDepthBuffer === true
+    );
+  }
+
+  /**
+   * Where the lens is focused, in meters from the camera, and how far its depth of field and
+   * vignette have come in, 0–1 (0: none, though the grade still applies). Call each frame the
+   * focus moves; a host eases `amount` itself, as the camera settles or moves off.
+   */
+  setLensFocus(distance: number, amount: number): void {
+    if (Number.isFinite(distance) && distance > 0) this.lensFrame.focus = distance;
+    this.lensFrame.amount = Number.isFinite(amount) ? Math.min(1, Math.max(0, amount)) : 0;
+  }
+
+  /**
+   * Draw `object` (part of the scene) after the camera lens, so the lens leaves it sharp: pins,
+   * labels, markers. It is still hidden behind what the world drew in front of it, through the
+   * depth test, and drawn in the world's pass as usual while no lens shows. Returns a function
+   * that drops it from the list.
+   */
+  drawAfterLens(object: THREE.Object3D): () => void {
+    this.afterLens.add(object);
+    return () => {
+      this.afterLens.delete(object);
+    };
+  }
+
+  /**
    * Per-pixel cloud work, default 'medium': ray-march steps and light samples, erosion detail
    * from 'high', and from 'high' also cloud shadows on every lit surface. Takes effect on the
    * next frame without rebuilding any shader, so adaptive quality tiers may change it freely.
@@ -881,8 +1104,21 @@ export class Renderer {
         : undefined;
       this.activeWeather?.dispose();
       this.activeWeather = next;
-      if (next) this.scene.add(next.object);
+      if (next) {
+        next.setCloudPeaks(this.cloudPeaks);
+        this.scene.add(next.object);
+      }
     }
+  }
+
+  /**
+   * Peaks cap clouds may stand over, in absolute world coordinates (X, Z and the summit's
+   * height): drawn while the weather's `clouds.caps` is above 0. Kept across weather changes;
+   * an empty list removes them.
+   */
+  setCloudPeaks(peaks: readonly CloudPeak[]): void {
+    this.cloudPeaks = peaks.map((peak) => ({ ...peak }));
+    this.activeWeather?.setCloudPeaks(this.cloudPeaks);
   }
 
   /** Standalone weather preview clock. Undefined follows simulation time, independently of sky seeks. */
@@ -983,11 +1219,13 @@ export class Renderer {
           },
           ...(optimizer ? { optimizer } : {}),
           ...(opts.reflections === true
-            ? {
-                reflectionFilter: (
-                  await import('./webgpu-sky-reflections')
-                ).createWebGpuSkyReflectionFilter(three),
-              }
+            ? await (async () => {
+                const reflections = await import('./webgpu-sky-reflections');
+                return {
+                  reflectionFilter: reflections.createWebGpuSkyReflectionFilter(three),
+                  reflectionProbe: () => reflections.createWebGpuReflectionProbeDriver(three),
+                };
+              })()
             : {}),
         });
       } catch (error) {
@@ -1024,11 +1262,13 @@ export class Renderer {
     const cameraFar = opts.cameraFar ?? 5000;
     this.autoWorldOrigin = opts.autoWorldOrigin;
     this.releaseContextOnDispose = opts.releaseContextOnDispose ?? false;
+    this.releaseUploads = opts.releaseUploadedGeometry === true;
     this.cameraNear = cameraNear;
     this.cameraFar = cameraFar;
     this.viewportWidth = width;
     this.viewportHeight = height;
     this.pixelRatio = pixelRatio;
+    this.antialias = opts.antialias ?? false;
     this.backend = initialized?.backend ?? 'webgl';
     if (this.backend === 'webgpu') this.software = initialized?.softwareAdapter === true;
     this.optimizer = initialized?.optimizer;
@@ -1073,6 +1313,8 @@ export class Renderer {
           injectFarShadow(shader, far.uniforms);
           injectSnowCover(shader, this.snowCover, material);
           injectLampField(shader, this.lampField.uniforms);
+          injectHaze(shader, this.hazeUniforms);
+          injectLodFade(shader);
         },
       );
     }
@@ -1103,6 +1345,28 @@ export class Renderer {
               createWebGlSkyReflectionFilter(this.three as THREE.WebGLRenderer),
           )
         : undefined;
+    const skyMap = this.reflections;
+    this.reflectionProbe =
+      skyMap === undefined
+        ? undefined
+        : new ReflectionProbe(
+            this.three as unknown as ConstructorParameters<typeof ReflectionProbe>[0],
+            this.scene,
+            initialized?.reflectionProbe ??
+              (() => createWebGlReflectionProbeDriver(this.three as THREE.WebGLRenderer)),
+            {
+              background: () => (skyMap.active ? skyMap.texture : undefined),
+              shadowLights: () => {
+                const lights: THREE.Light[] = [];
+                findEnvironmentRig(this.scene)?.traverse((object) => {
+                  if (object instanceof THREE.Light && object.castShadow) lights.push(object);
+                });
+                return lights;
+              },
+              prune: (center, range) => this.pruneForReflections(center, range),
+              holdUnbuilt: () => this.holdUnbuiltCaptures(),
+            },
+          );
     this.worldRoot = new THREE.Group();
     this.worldRoot.name = 'molen:world-root';
     // Recomposing the root every frame marks every descendant's world matrix dirty, so a large
@@ -1429,9 +1693,7 @@ export class Renderer {
       if (!lane.background) this.admission.promote(promise);
     };
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    // Everything of the mesh's own a program is built for: instancing and its colors, skinning,
-    // attributes and morph targets.
-    const key = `${Boolean((mesh as THREE.InstancedMesh).isInstancedMesh)}/${Boolean((mesh as THREE.InstancedMesh).instanceColor)}/${Boolean((mesh as THREE.SkinnedMesh).isSkinnedMesh)}/${Object.keys(mesh.geometry.attributes).sort().join(',')}/${Object.keys(mesh.geometry.morphAttributes).sort().join(',')}`;
+    const key = programKind(mesh);
     const variants: Array<{ map: Map<string, Promise<unknown>>; key: string }> = [];
     for (const material of materials) {
       for (const value of Object.values(material)) {
@@ -1564,10 +1826,22 @@ export class Renderer {
 
   private flushWebGlBatches(lane: PreparationLane): void {
     for (const batch of lane.glBatches) {
-      const upload = this.warmup(() => this.prepareWebGlGeometries(batch.meshes), lane, {
-        label: 'geometry-upload',
-        bytes: batch.bytes,
-      });
+      const upload = this.warmup(
+        () => {
+          const release = this.releaseUploads && this.backend === 'webgl';
+          // Three reports each upload; only what it reports is freed afterwards.
+          if (release) for (const attribute of batch.attributes) armUploadRelease(attribute);
+          this.prepareWebGlGeometries(batch.meshes);
+          if (release)
+            for (const attribute of batch.attributes)
+              this.releasedBytes += releaseUploaded(attribute);
+        },
+        lane,
+        {
+          label: 'geometry-upload',
+          bytes: batch.bytes,
+        },
+      );
       this.rememberPreparation(batch.attributes, upload);
       lane.jobs.add(upload.promise);
       for (const interest of batch.interests) {
@@ -1687,12 +1961,22 @@ export class Renderer {
     // Geometry-switch LODs have no `levels`: their update hides a mesh altogether beyond its
     // useful range (ground cover under an aircraft, for example). Publish the tile without
     // waiting for those invisible meshes, and prepare them before a later approach reveals them.
+    //
+    // Such an LOD shows again only what it hid itself (molen-worldgen's plant sets keep their own
+    // list), so a child hidden here is shown again here once its preparation is done: left hidden,
+    // a whole tile's trees stayed invisible for the session.
     if (lod.levels.length === 0) {
       let pending = false;
       for (const child of lod.children) {
-        if (!this.pendingWithin(child, child.visible)) continue;
-        pending = true;
-        child.visible = false;
+        if (this.pendingWithin(child, child.visible || this.heldLodChildren.has(child))) {
+          pending = true;
+          if (child.visible) {
+            this.heldLodChildren.add(child);
+            child.visible = false;
+          }
+          continue;
+        }
+        if (this.heldLodChildren.delete(child)) child.visible = true;
       }
       return pending;
     }
@@ -1794,6 +2078,15 @@ export class Renderer {
       this.occlusionOptions !== undefined && this.occlusion?.camera === this.camera
         ? this.occlusion.pass
         : undefined;
+    return this.compiling(mesh, material, () => {
+      if (occlusion !== undefined) return occlusion.compile(mesh);
+      if (this.backend === 'webgl') return this.compileWebGl(mesh);
+      return this.three.compileAsync(mesh, this.camera, this.scene);
+    });
+  }
+
+  /** Run a build of `mesh` (with `material` when given) for the scene's lights, seen and unculled. */
+  private compiling<T>(mesh: THREE.Mesh, material: THREE.Material | undefined, build: () => T): T {
     const visible = mesh.visible,
       culled = mesh.frustumCulled,
       shown = mesh.material;
@@ -1814,9 +2107,7 @@ export class Renderer {
           for (const light of lights) visit(light);
         };
       }
-      if (occlusion !== undefined) return occlusion.compile(mesh);
-      if (this.backend === 'webgl') return this.compileWebGl(mesh);
-      return this.three.compileAsync(mesh, this.camera, this.scene);
+      return build();
     } finally {
       if (ownTraverse) this.scene.traverseVisible = traverse;
       else delete (this.scene as Partial<THREE.Scene>).traverseVisible;
@@ -1834,18 +2125,7 @@ export class Renderer {
    * mid-frame (130 ms in flight).
    */
   private compileWebGl(mesh: THREE.Mesh): Promise<unknown> {
-    type Program = { program?: unknown; isReady(): boolean };
-    const renderer = this.three as THREE.WebGLRenderer;
-    const all = (): Program[] => (renderer.info.programs ?? []) as unknown as Program[];
-    const known = new Set(all());
-    const programs = new Set<Program>();
-    for (const material of renderer.compile(mesh, this.camera, this.scene)) {
-      const program = (renderer.properties.get(material) as { currentProgram?: Program })
-        .currentProgram;
-      if (program !== undefined) programs.add(program);
-    }
-    // A double-sided transparent material builds a back- and a front-face program.
-    for (const program of all()) if (!known.has(program)) programs.add(program);
+    const programs = this.webGlPrograms(mesh);
     return new Promise<void>((resolve) => {
       const check = (): void => {
         // A disposed program (its material released meanwhile) counts as done.
@@ -1856,6 +2136,27 @@ export class Renderer {
       };
       check();
     });
+  }
+
+  /**
+   * Have three build `mesh`'s programs for the draw target bound now, and return them: those its
+   * materials now use, and any it made besides. Linking goes on in parallel where the context can
+   * (KHR_parallel_shader_compile): ask each `isReady` before drawing with it.
+   */
+  private webGlPrograms(mesh: THREE.Mesh): Set<WebGlProgramHandle> {
+    const renderer = this.three as THREE.WebGLRenderer;
+    const all = (): WebGlProgramHandle[] =>
+      (renderer.info.programs ?? []) as unknown as WebGlProgramHandle[];
+    const known = new Set(all());
+    const programs = new Set<WebGlProgramHandle>();
+    for (const material of renderer.compile(mesh, this.camera, this.scene)) {
+      const program = (renderer.properties.get(material) as { currentProgram?: WebGlProgramHandle })
+        .currentProgram;
+      if (program !== undefined) programs.add(program);
+    }
+    // A double-sided transparent material builds a back- and a front-face program.
+    for (const program of all()) if (!known.has(program)) programs.add(program);
+    return programs;
   }
 
   /**
@@ -1967,15 +2268,22 @@ export class Renderer {
     this.lampField.prepare();
     const sky = this.activeSky;
     const weather = this.activeWeather;
-    const cloudAttenuation = weather?.cloudAttenuation ?? 0;
-    // Spatial cloud shadows replace the uniform dimming of direct light. Decided once for the
-    // frame, so the lights and the shadow uniforms always switch over in the same frame.
+    // Spatial cloud shadows take the main layer's share of the sun on the ground, so the lights
+    // keep it. Decided once for the frame, so the lights and the shadow uniforms always switch over
+    // in the same frame.
     const cloudShadowed = weather?.shadowsActive ?? false;
-    const directAttenuation = cloudShadowed ? 0 : cloudAttenuation;
-    sky?.setCloudAttenuation(cloudAttenuation, directAttenuation);
+    const cloudLayers = weather?.lightLayers(cloudShadowed);
+    sky?.setCloudLayers(cloudLayers);
     sky?.update(this.environmentTimeOverride ?? this.environmentSeconds);
+    const rig = findEnvironmentRig(this.scene);
+    const light = sky
+      ? sky.cloudLight
+      : cloudLayers
+        ? cloudLight(cloudLayers, this.rigSunElevation(rig))
+        : CLEAR_CLOUD_LIGHT;
     // Only the environment rig is weather-managed; authored lamps remain independent.
-    findEnvironmentRig(this.scene)?.traverse((object) => {
+    const rigGains = weather && rig ? this.rigCloudGains(rig, light) : undefined;
+    rig?.traverse((object) => {
       if (!(object instanceof THREE.Light)) return;
       let base = this.weatherLightIntensities.get(object);
       if (!weather) {
@@ -1992,9 +2300,11 @@ export class Renderer {
       object.intensity =
         base *
         (object instanceof THREE.DirectionalLight
-          ? 1 - directAttenuation * 0.92
-          : 1 - cloudAttenuation * 0.2);
+          ? (rigGains?.direct ?? 1)
+          : (rigGains?.diffuse ?? 1));
     });
+    weather?.setViewportHeight(this.viewportHeight * this.pixelRatio);
+    weather?.setLightExposure(cloudExposure(light));
     weather?.update(
       this.weatherTimeOverride ?? this.environmentSeconds,
       this.camera,
@@ -2026,18 +2336,53 @@ export class Renderer {
             ambient,
             sun,
             this.three.getClearColor(this.reflectionClearColor),
-            weather?.cloudAttenuation ?? 0,
+            light.cover,
           ),
       );
       if (this.reflections.active) reflectedAmbient = sky?.ambientLight ?? ambient;
     }
     this.hideReflectedAmbient(reflectedAmbient);
+    // The haze for this frame: the camera's absolute height, and the sun it warms toward.
+    let hazeSun: THREE.Vector3 | undefined;
+    if (this.hazeSettings !== undefined) {
+      const frameSun = sky?.frame.sunDirection;
+      if (frameSun !== undefined) hazeSun = this.hazeSun.set(frameSun[0], frameSun[1], frameSun[2]);
+      else {
+        const rigSun = findEnvironmentRig(this.scene)?.children.find(
+          (light) => light.userData.molenSunDirection instanceof THREE.Vector3,
+        );
+        if (rigSun !== undefined) hazeSun = this.hazeSun.copy(rigSun.userData.molenSunDirection);
+      }
+    }
+    writeHaze(
+      this.hazeUniforms,
+      this.backend === 'webgl' ? this.hazeSettings : undefined,
+      this.camera.position.y + this.worldOrigin[1],
+      hazeSun,
+      light.beam,
+    );
+    writeFogTop(
+      this.hazeUniforms,
+      this.backend === 'webgl' ? weather?.fogTop : undefined,
+      this.camera.position.y + this.worldOrigin[1],
+    );
     const baseFog = this.scene.fog;
-    if (weather) this.scene.fog = weather.fogFor(baseFog, sky?.frame);
+    if (weather)
+      this.scene.fog = weather.fogFor(
+        baseFog,
+        sky?.frame,
+        this.hazeSettings !== undefined && this.backend === 'webgl'
+          ? this.hazeUniforms.molenHaze.value
+          : undefined,
+      );
     const occlusion = this.currentOcclusion();
     // A WebGL canvas without a float depth buffer: the frame is drawn into a target that has one.
-    const depthTarget = this.depthTarget;
+    // So is every frame the lens shows on, which runs inside that target.
+    const lens = this.frameLens();
+    const depthTarget =
+      lens !== undefined ? (this.depthTarget ?? this.lensTarget) : this.depthTarget;
     const offscreen = depthTarget?.begin() === true;
+    const hidden = lens !== undefined && offscreen ? this.hideAfterLens() : undefined;
     try {
       if (occlusion) {
         if (sky) {
@@ -2073,6 +2418,11 @@ export class Renderer {
         this.applyShadowFocus();
         this.renderScene();
       }
+      if (hidden !== undefined) {
+        for (const [object, visible] of hidden) object.visible = visible;
+        hidden.clear();
+        this.drawLensed(depthTarget as FloatDepthTarget, lens as Required<LensSettings>);
+      }
       // The copy to the canvas writes it opaque; a frame drawn there directly is made so.
       if (this.backend === 'webgl' && !(offscreen && depthTarget?.present() === true))
         opaqueDrawingBuffer(this.three as THREE.WebGLRenderer);
@@ -2083,8 +2433,202 @@ export class Renderer {
       this.lastRenderStats.triangles = info.triangles;
     } finally {
       this.scene.fog = baseFog;
+      if (hidden !== undefined) for (const [object, visible] of hidden) object.visible = visible;
       // A frame that threw part way: nothing later may draw into its target by mistake.
       if (offscreen) depthTarget?.cancel();
+    }
+    // After the visible frame, its stats taken and every world matrix current: a face of the
+    // subject's surroundings, used from the frame after next.
+    this.reflectionProbe?.capture(performance.now() / 1000, this.camera);
+  }
+
+  /**
+   * For a reflection capture: hide the render groups wholly beyond `range` of `center` from its
+   * walk, and bring up to date the world matrices of those it keeps, which the frame's walk may
+   * have skipped (see cullOutOfView). Returns what shows them again.
+   */
+  private pruneForReflections(center: THREE.Vector3, range: number): () => void {
+    const hidden: THREE.Object3D[] = [];
+    for (const group of this.renderGroups) {
+      const parent = group.parent;
+      if (parent === null || !group.visible) continue;
+      const bounds = group.userData[RENDER_BOUNDS] as THREE.Box3 | undefined;
+      if (bounds === undefined || bounds.isEmpty()) continue;
+      if (group.userData[RENDER_BOUNDS_STALE] === true) continue;
+      if (!groupInScene(group, this.scene)) continue;
+      // The frame's walk has just brought every parent up to date.
+      cullBox.copy(bounds).applyMatrix4(parent.matrixWorld);
+      if (cullBox.distanceToPoint(center) <= range) {
+        if (group.matrixWorldNeedsUpdate || group.userData[RENDER_MATRICES_STALE] === true) {
+          group.userData[RENDER_MATRICES_STALE] = false;
+          group.updateMatrixWorld();
+        }
+        continue;
+      }
+      group.visible = false;
+      hidden.push(group);
+    }
+    return () => {
+      for (const group of hidden) group.visible = true;
+    };
+  }
+
+  /**
+   * While a reflection face draws (WebGL): draw only what has its programs linked for the face's
+   * target; returns what ends that, and then builds what was held back, for up to
+   * `CAPTURE_BUILD_MS`. The face's target is a plain render target, so three
+   * builds every program for it apart from the frame's own, which counts as the canvas (tone
+   * mapped, sRGB out). Warm-ups build the frame's alone, and each kind of material first met
+   * within the probe's range waited mid-frame for its program to link: flying a P-51 over Las
+   * Vegas at Balanced, 25 links a minute of 0.2-3 s each (2026-12-08). Built outside a draw, a
+   * program links in parallel (KHR_parallel_shader_compile); what waits for it is missing from a
+   * map or two. Most are drawn at the next face: tiles carry materials of their own whose programs
+   * three already has.
+   */
+  private holdUnbuiltCaptures(): () => void {
+    if (this.backend !== 'webgl') return () => {};
+    const renderer = this.three as THREE.WebGLRenderer;
+    const own = Object.hasOwn(renderer, 'renderBufferDirect');
+    const direct = renderer.renderBufferDirect;
+    const state = `${this.programState()}/capture`;
+    const unbuilt = new Map<THREE.Material, Map<string, THREE.Mesh>>();
+    const linking = new Set<WebGlProgramHandle>();
+    renderer.renderBufferDirect = (
+      camera,
+      scene: THREE.Scene | null,
+      geometry,
+      material,
+      object,
+      group,
+    ) => {
+      const mesh = object as THREE.Mesh;
+      // Shadow and blur passes draw without a scene, and three's background is its own.
+      if (
+        scene !== null &&
+        mesh.isMesh === true &&
+        mesh.parent !== null &&
+        !this.captureReady(mesh, material, state, unbuilt, linking)
+      )
+        return;
+      direct.call(renderer, camera, scene as THREE.Scene, geometry, material, object, group);
+    };
+    return () => {
+      if (own) renderer.renderBufferDirect = direct;
+      else delete (renderer as Partial<THREE.WebGLRenderer>).renderBufferDirect;
+      if (unbuilt.size === 0) return;
+      // Built for a plain target, as the face's is: three keys their programs alike.
+      this.warmupTarget ??= new THREE.WebGLRenderTarget(1, 1);
+      const target = renderer.getRenderTarget();
+      const face = renderer.getActiveCubeFace();
+      const level = renderer.getActiveMipmapLevel();
+      renderer.setRenderTarget(this.warmupTarget);
+      try {
+        const started = performance.now();
+        for (const [material, kinds] of unbuilt) {
+          const builds = this.capturePrograms.get(material);
+          for (const [key, mesh] of kinds) {
+            if (builds === undefined || performance.now() - started > CAPTURE_BUILD_MS) return;
+            builds.set(key, {
+              version: captureVersion(material),
+              programs: this.compiling(mesh, material, () => this.webGlPrograms(mesh)),
+            });
+          }
+        }
+      } finally {
+        renderer.setRenderTarget(target, face, level);
+      }
+    };
+  }
+
+  /**
+   * Whether `material`'s programs for `mesh` in a reflection face have linked. Not yet built, it is
+   * noted in `unbuilt` for the end of the face; `linking` holds this face's answer for programs
+   * still linking, so each is asked once a face.
+   */
+  private captureReady(
+    mesh: THREE.Mesh,
+    material: THREE.Material,
+    state: string,
+    unbuilt: Map<THREE.Material, Map<string, THREE.Mesh>>,
+    linking: Set<WebGlProgramHandle>,
+  ): boolean {
+    let builds = this.capturePrograms.get(material);
+    if (builds === undefined) {
+      builds = new Map();
+      this.capturePrograms.set(material, builds);
+    }
+    const key = `${programKind(mesh)}/${state}`;
+    const entry = builds.get(key);
+    // Changed since (a map arrived, a define was set): built again, as if new.
+    const built = entry?.version === captureVersion(material) ? entry.programs : undefined;
+    if (built === true) return true;
+    if (built === undefined) {
+      let kinds = unbuilt.get(material);
+      if (kinds === undefined) {
+        kinds = new Map();
+        unbuilt.set(material, kinds);
+      }
+      if (!kinds.has(key)) kinds.set(key, mesh);
+      return false;
+    }
+    for (const program of built) {
+      if (linking.has(program)) return false;
+      // A released program (its material disposed meanwhile) is never drawn: count it linked.
+      if (program.program !== undefined && !program.isReady()) {
+        linking.add(program);
+        return false;
+      }
+    }
+    builds.set(key, { version: captureVersion(material), programs: true });
+    return true;
+  }
+
+  /**
+   * The lens this frame shows, or undefined: none set, nothing it would change, or no way to run
+   * it. Makes the float depth target a canvas with float depth of its own lacks, on first need.
+   */
+  private frameLens(): Required<LensSettings> | undefined {
+    const lens = this.lensSettings;
+    if (lens === undefined || !this.lensAvailable || lensIsNeutral(lens, this.lensFrame.amount))
+      return undefined;
+    if (this.depthTarget === undefined && this.lensTarget === undefined) {
+      this.lensTarget = FloatDepthTarget.create(this.three as THREE.WebGLRenderer, this.antialias);
+      if (this.lensTarget === undefined) {
+        this.lensFailed = true;
+        return undefined;
+      }
+    }
+    return lens;
+  }
+
+  /** Hide the after-lens objects from the world's pass; returns what each was. */
+  private hideAfterLens(): Map<THREE.Object3D, boolean> | undefined {
+    if (this.afterLens.size === 0) return new Map();
+    const hidden = new Map<THREE.Object3D, boolean>();
+    for (const object of this.afterLens) {
+      hidden.set(object, object.visible);
+      object.visible = false;
+    }
+    return hidden;
+  }
+
+  /** The lens over the world drawn so far, then the after-lens objects over it, into `target`. */
+  private drawLensed(target: FloatDepthTarget, lens: Required<LensSettings>): void {
+    const three = this.three as THREE.WebGLRenderer;
+    this.lensPass ??= new LensPass(three);
+    this.lensFrame.camera = this.camera;
+    if (!target.applyLens(this.lensPass, lens, this.lensFrame)) {
+      this.lensFailed = true;
+      return;
+    }
+    if (this.afterLens.size === 0) return;
+    const autoClear = three.autoClear;
+    three.autoClear = false;
+    try {
+      for (const object of this.afterLens)
+        if (object.visible && object.parent !== null) three.render(object, this.camera);
+    } finally {
+      three.autoClear = autoClear;
     }
   }
 
@@ -2098,6 +2642,34 @@ export class Renderer {
    * Its intensity stays the authored value for weather and hosts; it shows again when a host
    * environment takes over or the renderer is disposed.
    */
+  /** Sine of the environment rig's sun elevation (1 without one), for the light budget. */
+  private rigSunElevation(rig: THREE.Object3D | undefined): number {
+    const sun = rig?.children.find(
+      (light) => light.userData.molenSunDirection instanceof THREE.Vector3,
+    );
+    return sun ? (sun.userData.molenSunDirection as THREE.Vector3).y : 1;
+  }
+
+  /** The light budget's gains for an authored rig, from its lights' unweathered intensities. */
+  private rigCloudGains(rig: THREE.Object3D, light: CloudLight): CloudLightGains {
+    let sun = 0;
+    let fill = 0;
+    for (const object of rig.children) {
+      if (!(object instanceof THREE.Light)) continue;
+      const base = this.weatherLightIntensities.get(object) ?? object.intensity;
+      if (object instanceof THREE.DirectionalLight) {
+        const direction = object.userData.molenSunDirection;
+        const y =
+          direction instanceof THREE.Vector3
+            ? direction.y
+            : this.rigDirection.subVectors(object.position, object.target.position).normalize().y;
+        sun += base * Math.max(0, y);
+      } else if (object instanceof THREE.HemisphereLight || object instanceof THREE.AmbientLight)
+        fill += base * luminance(object.color);
+    }
+    return cloudLightGains(light, sun, fill);
+  }
+
   private hideReflectedAmbient(light: THREE.HemisphereLight | undefined): void {
     const hidden = this.hiddenAmbient;
     if (hidden !== undefined && hidden.light !== light) {
@@ -2485,11 +3057,16 @@ export class Renderer {
     this.subjectShadow?.dispose();
     this.depthTarget?.dispose();
     this.depthTarget = undefined;
+    this.lensTarget?.dispose();
+    this.lensTarget = undefined;
+    this.lensPass?.dispose();
+    this.lensPass = undefined;
     this.drawLists?.dispose();
     this.drawLists = undefined;
     this.renderGroups.clear();
     this.cloudTextures.dispose();
     this.lampField.dispose();
+    this.reflectionProbe?.dispose();
     this.reflections?.dispose();
     this.hideReflectedAmbient(undefined);
     findEnvironmentRig(this.scene)?.traverse((object) => {
@@ -2572,6 +3149,31 @@ interface PreparationLane {
 
 function createLane(background: boolean, urgent = false): PreparationLane {
   return { background, urgent, jobs: new Set(), glAttributes: new Set(), glBatches: [] };
+}
+
+/** What the renderer reads of a three WebGL program: its GL program, gone once released, and link. */
+interface WebGlProgramHandle {
+  program?: unknown;
+  isReady(): boolean;
+}
+
+/**
+ * The version of `material` a reflection face's programs are remembered under. Three draws a
+ * transparent double-sided material in two passes and bumps its version for each, every draw, so
+ * for those the version says nothing and counts as unchanged.
+ */
+function captureVersion(material: THREE.Material): number {
+  return material.transparent && material.side === THREE.DoubleSide && !material.forceSinglePass
+    ? -1
+    : material.version;
+}
+
+/**
+ * Everything of a mesh's own a program is built for: instancing and its colors, skinning,
+ * attributes and morph targets. Warm-ups are remembered per material under it.
+ */
+function programKind(mesh: THREE.Mesh): string {
+  return `${Boolean((mesh as THREE.InstancedMesh).isInstancedMesh)}/${Boolean((mesh as THREE.InstancedMesh).instanceColor)}/${Boolean((mesh as THREE.SkinnedMesh).isSkinnedMesh)}/${Object.keys(mesh.geometry.attributes).sort().join(',')}/${Object.keys(mesh.geometry.morphAttributes).sort().join(',')}`;
 }
 
 /** World matrices as if `root` were already a child of `parent`, without attaching it. */
@@ -2685,6 +3287,7 @@ function createWebGlRenderer(options: THREE.WebGLRendererParameters): {
 } {
   if (options.logarithmicDepthBuffer) centroidLogDepth();
   const renderer = new THREE.WebGLRenderer(options);
+  installRendererListenerRelease(renderer);
   if (!options.reversedDepthBuffer) return { renderer };
   const context = renderer.getContext();
   const reversed = renderer.capabilities.reversedDepthBuffer;
@@ -2705,15 +3308,15 @@ function createWebGlRenderer(options: THREE.WebGLRendererParameters): {
   const canvas = renderer.domElement;
   renderer.dispose();
   centroidLogDepth();
-  return {
-    renderer: new THREE.WebGLRenderer({
-      ...options,
-      canvas,
-      context,
-      reversedDepthBuffer: false,
-      logarithmicDepthBuffer: true,
-    }),
-  };
+  const replacement = new THREE.WebGLRenderer({
+    ...options,
+    canvas,
+    context,
+    reversedDepthBuffer: false,
+    logarithmicDepthBuffer: true,
+  });
+  installRendererListenerRelease(replacement);
+  return { renderer: replacement };
 }
 
 /**

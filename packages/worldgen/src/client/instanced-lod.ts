@@ -1,5 +1,9 @@
 /** Spatial batches keep instancing while giving the camera useful culling and detail bounds. */
-import { InstanceBatch } from '@bendyline/molen-client/instancing';
+import {
+  InstanceBatch,
+  lodFadeOriginal,
+  setLodFadeMaterial,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { PLACEMENT_STRIDE, type PlacementSet } from '../kernel/types';
 import { createInstancedPlacements } from './instanced-box';
@@ -414,7 +418,7 @@ class InstancedDetailSwitch extends THREE.LOD {
             : -1;
         for (const next of [near, far]) {
           const material = next >= 0 && this.geometries[next] ? this.materials[next] : undefined;
-          if (material !== undefined && material !== this.mesh.material) ready(material);
+          if (material !== undefined && material !== lodFadeOriginal(this.mesh)) ready(material);
         }
       }
     }
@@ -426,7 +430,7 @@ class InstancedDetailSwitch extends THREE.LOD {
       this.selected !== this.shown &&
       this.geometries[this.selected] !== undefined &&
       wanted !== undefined &&
-      wanted !== this.mesh.material &&
+      wanted !== lodFadeOriginal(this.mesh) &&
       ready?.(wanted) === false
     ) {
       this.selected = this.shown;
@@ -447,8 +451,11 @@ class InstancedDetailSwitch extends THREE.LOD {
     if (this.parts !== undefined) this.parts.visible = visible && divided;
     if (geometry !== undefined && (this.mesh.sourceGeometry ?? this.mesh.geometry) !== geometry)
       this.mesh.geometry = geometry;
+    // Through the fade the batch may be drawn by (a streamed layer dissolving in or out): its twin
+    // of the level's material, and the level's own once the fade ends.
     const material = this.materials[level];
-    if (material !== undefined && this.mesh.material !== material) this.mesh.material = material;
+    if (material !== undefined && lodFadeOriginal(this.mesh) !== material)
+      setLodFadeMaterial(this.mesh, material);
     this.mesh.castShadow =
       (level < this.distantFrom ||
         // Not the horizon level: its shadow is a texel or two, and it is most of the batches.

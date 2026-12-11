@@ -90,6 +90,18 @@ describe('Earth road-sign conventions', () => {
       'left',
     );
   });
+  it.each([
+    ['Seattle', -122.33, 47.61, 'us-wa'],
+    ['Washington DC', -77.04, 38.91, 'us'],
+    ['Vancouver', -123.12, 49.28, 'ca'],
+    ['Vienna', 16.37, 48.21, 'at'],
+    ['Tokyo', 139.7, 35.7, 'jp'],
+  ] as const)('names the region at %s, for what varies by more than signs', (_n, lon, lat, id) => {
+    const signs = createEarthRoadSigns({ catalog, atlas }, 0.67);
+    const [x, z] = wgs84ToWorld(0.67, lon, lat);
+    expect(signs.regionAt(x, z)).toBe(id);
+    expect(createEarthRoadSigns({ catalog }, 0.67).regionAt(x, z)).toBeUndefined();
+  });
   it('binds all state profiles while retaining country lookup and neutral fallback', () => {
     const signs = createEarthRoadSigns({ catalog, atlas }, 1);
     expect(atlas.regions.filter((r) => r.id.startsWith('us-'))).toHaveLength(50);

@@ -1,0 +1,232 @@
+{
+  "id": "ganghwa_bugeun_ri_dolmen",
+  "planId": "ganghwa_bugeun_ri_dolmen",
+  "title": "Ganghwa Bugeun-ri Table Dolmen",
+  "assetId": "molen.worldgen.structure.ganghwa_bugeun_ri_dolmen",
+  "category": "monument",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/1065173388",
+  "referenceCoordinate": {
+    "longitude": 126.43760557204192,
+    "latitude": 37.77359508140101
+  },
+  "visualBrief": "The broad rough capstone of Ganghwa’s main table dolmen rests on only two inward-leaning slabs. The open chamber, uneven warm gray stone and low ground contact remain visible at all four authored distances.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wy9/ganghwa_bugeun_ri_dolmen/models/dolmen.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/977/",
+    "https://www.kh.or.kr/visit/en/road/9/view.do?key=2408220009",
+    "https://www.ito.or.kr/foreign/img/stopover_destination_2022.pdf#page=5",
+    "https://commons.wikimedia.org/wiki/File:Ganghwa_Bugeun-ri_dolmen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dolmen_at_Ganghwa_Island.jpg"
+  ],
+  "geographicProposal": {
+    "id": "ganghwa-bugeun-ri-dolmen",
+    "title": "Ganghwa Bugeun-ri Table Dolmen",
+    "asset": "molen.worldgen.structure.ganghwa_bugeun_ri_dolmen",
+    "anchor": [
+      126.43760557204192,
+      37.77359508140101
+    ],
+    "heading": -0.7,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 21.73817390793952,
+    "bounds": [
+      126.43754057204191,
+      37.77355008140101,
+      126.43767057204192,
+      37.77364008140101
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Dolmen_at_Ganghwa_Island.jpg",
+    "note": "The circle center is an inferred monument center from the mapped fence/footway loop, not an independently mapped stone polygon. The distinct table-dolmen silhouette and geolocated daylight photo provide the second check. Approximate photo-derived bearing: native +Z faces the geolocated southwest camera, and native +X is the broad capstone axis. Rounded to 0.1 radian; no surveyed compass phase is claimed. The published tourism coordinate and stock site label are retained as site context rather than used as the stone position. No terrain, footway or independent building is replaced.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:48f9763a84b7b76b804597b1d1dd7adf3b62333977fe796ad528b5b0f53dd0e3"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 0.2,
+    "module": "content/worldgen/source/places/wy/wy9/ganghwa_bugeun_ri_dolmen/models/dolmen.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.09
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.04
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.015
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.3,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "open-chamber-and-capstone",
+      "position": [
+        -0.36,
+        1.5,
+        7.3
+      ],
+      "lookAt": [
+        0,
+        1.4,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "short-side-profile",
+      "position": [
+        -7,
+        3.5,
+        8
+      ],
+      "lookAt": [
+        0,
+        1.1,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "reverse-supports",
+      "position": [
+        6,
+        3,
+        -8
+      ],
+      "lookAt": [
+        0,
+        1.2,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "open-passage",
+      "position": [
+        0.2,
+        0.9,
+        4
+      ],
+      "lookAt": [
+        0,
+        0.9,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "uneven-crown-and-edge",
+      "position": [
+        -4,
+        3.3,
+        5
+      ],
+      "lookAt": [
+        0,
+        1.8,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The model represents the main Bugeun-ri table dolmen: one uneven capstone and two inward-leaning stone slabs, with an actually open chamber. It excludes the fence, visitor marker, lawn, paths and other dolmens.",
+    "The Korea Heritage reference gives a total height of 2.6 metres and capstone length of 6.5 metres. Capstone width, thickness variation, supporting slabs and fractured surface are reconstructed from the two daylight images, without a survey claim.",
+    "The circle center is an inferred monument center from the mapped fence/footway loop, not an independently mapped stone polygon. The distinct table-dolmen silhouette and geolocated daylight photo provide the second check.",
+    "The December 5 archive site label 35185119251700 (way/747162868) describes the larger archaeological site. It is not the stone center. Transport feature 35185437262220 (way/1065173388 encoding) contains the circular path plus adjoining segments. The fitted 9.80 metre radius loop has a 0.057 metre radial residual; the residual describes map geometry, not stone-position accuracy.",
+    "The tourism map coordinate [126.437297,37.773671] is about 28 metres west/north of the loop center and is retained as a visitor/site marker. The 2019 photo camera lies about 7.31 metres southwest of the inferred center, within the loop; the image framing supports this interpretation. Ordinary phone GPS and the photo-proportioned stone allow a few metres of positional uncertainty.",
+    "Approximate photo-derived bearing: native +Z faces the geolocated southwest camera, and native +X is the broad capstone axis. Rounded to 0.1 radian; no surveyed compass phase is claimed.",
+    "Stock Terrarium varies by 0.244 metre across the four support samples. The two stones extend 0.32 metre below the central stock datum, so the visible low ends meet the slope without a grade or ground cutout. All public path data and heights remain stock.",
+    "One existing shared granite graph supplies fine neutral granular roughness; its use describes the appearance rather than certifying stone geology. Warm gray vertex colors and irregular geometry provide broad variation. Fine natural fissures, lichens and individual tool marks are simplified.",
+    "The native proof uses current production semantic renderers and StructureModelLibrary over a bounded cached map/Terrarium crop. Its plain review grass is not a complete site landscape or a full streamed World Explorer screenshot."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.2568676471710205,
+      -0.3199999928474426,
+      -2.2228455543518066
+    ],
+    "max": [
+      3.262009859085083,
+      2.5999999046325684,
+      2.1321303844451904
+    ]
+  },
+  "size": [
+    6.5188775062561035,
+    2.919999897480011,
+    4.354975938796997
+  ],
+  "mesh": {
+    "triangles": 1220,
+    "vertices": 3660,
+    "materials": 1,
+    "bytes": 147924,
+    "sha256": "sha256:ca63b58a5d673fd2629e52bab680792a9b01149a9509d0aec66f3f74dab0bb14"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    }
+  ]
+}

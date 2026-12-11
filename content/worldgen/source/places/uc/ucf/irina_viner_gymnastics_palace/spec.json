@@ -7,32 +7,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.56255,
-    "latitude": 55.71739
+    "longitude": 37.562551275,
+    "latitude": 55.7173906
   },
-  "visualBrief": "A broad glass arena wrapped by a curling gold-and-silver roof like a flying rhythmic gymnastics ribbon. The public face rises to a tall glazed entry under its deepest crest.",
+  "visualBrief": "Five increasing waves in a folded silver roof with gold soffits above the glazed Luzhniki palace, ending in a silver curl and low arched opening.",
   "size": [
-    114.29999923706055,
-    39.14450454711914,
-    100
+    138.60000610351562,
+    37,
+    97.69999694824219
   ],
   "actualBounds": {
     "min": [
-      -57.099998474121094,
+      -69.30000305175781,
       0,
-      -47
+      -48.849998474121094
     ],
     "max": [
-      57.20000076293945,
-      39.14450454711914,
-      53
+      69.30000305175781,
+      37,
+      48.849998474121094
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X along the public facade roughly northeast",
-    "front": "+Z southeast toward the main spectator entrance",
-    "origin": "Ground at the arena's mapped building center"
+    "longitudinal": "+X southeast toward the tallest end of the roof",
+    "front": "+Z southwest toward the patterned public forecourt",
+    "origin": "Mapped center at the foot of the building plinth"
   },
   "sourceFacts": {
     "openedYear": 2019,
@@ -42,7 +42,15 @@
       36
     ],
     "operatorCapacityApprox": 4000,
-    "roof": "gold and silver wave, inspired by a gymnastics ribbon"
+    "roof": "silver standing-seam crown and gold ribbon soffit",
+    "architecturalHeightMeters": 37,
+    "mappedRoofFootprintMeters": [
+      138.523,
+      91.121
+    ],
+    "builtUpAreaSquareMeters": 11450,
+    "roofCrests": 5,
+    "publishedTotalBuildingAreaSquareMeters": 25730
   },
   "sharedSurfaces": [
     {
@@ -73,69 +81,74 @@
     "https://ardexpert.ru/article/11503",
     "https://mosinzhproekt.ru/img/storage/CXG_2020_ANGL_print.pdf#page=14",
     "https://mapcarta.com/W584904933",
-    "https://whc.unesco.org/en/list/1097/maps/"
+    "https://whc.unesco.org/en/list/1097/maps/",
+    "https://mosinzhproekt.ru/img/storage/CXG_2020_ANGL_print.pdf",
+    "https://www.graphisoft.com/content/uploads/case-studies/GRAPHISOFT_CaseStudy_TPO-PRIDE.pdf",
+    "https://www.openstreetmap.org/way/584904933",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      37.56255,
-      55.71739
+      37.562551275,
+      55.7173906
     ],
-    "heading": 0.7853981633974483,
+    "heading": -0.7945257015164003,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W584904933",
+    "source": "https://vinerpalace.ru/en/",
     "featureId": "way/584904933",
-    "note": "Mapped arena center and documented southeast public entry support a signed draft. Roof ends, main atrium line and ground-contact apron still need native survey alignment."
+    "note": "The mapped rectangle fixes the southeast length axis. The main glazed public elevation overlooks the southwest patterned forecourt. The roof rises in five crests and curls down over the southeast end.",
+    "datum": "sea-level",
+    "elevation": 121.75
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Wave profile, roof width, glazing grid and overall exterior dimensions are visual approximations. The 23,500 m² figure is facility floor area, not modeled footprint.",
-    "The reconstructed exterior includes the arena shell and glazed front only. Competition interiors, signature lettering and neighboring Luzhniki buildings are outside this model.",
-    "Standard-viewer terrain tile 15/19803/10249 is absent from the local cache."
+    "The roof and glazed façade follow the published exterior elevations, section, photographs and aerial. The exact corner radius, curtain-wall grid and individual sheet pattern are simplified at district scale.",
+    "Competition interiors, façade signage and neighboring sport buildings remain outside the authored asset."
   ],
   "qaCameras": [
     {
       "name": "public-entrance",
       "position": [
-        -16,
-        6,
-        96
+        36,
+        8,
+        75
       ],
       "lookAt": [
-        -4,
-        15,
-        18
+        23,
+        13,
+        43
       ],
-      "fov": 59
+      "fov": 62
     },
     {
-      "name": "front-ribbon",
+      "name": "southwest-ribbon",
       "position": [
-        -91,
-        41,
-        110
+        116,
+        65,
+        146
       ],
       "lookAt": [
-        -6,
-        21,
-        20
-      ],
-      "fov": 42
-    },
-    {
-      "name": "roof-wave",
-      "position": [
-        90,
-        148,
-        -99
-      ],
-      "lookAt": [
-        0,
-        14,
+        9,
+        16,
         2
       ],
-      "fov": 44
+      "fov": 45
+    },
+    {
+      "name": "southeast-silver-curl",
+      "position": [
+        141,
+        45,
+        63
+      ],
+      "lookAt": [
+        42,
+        14,
+        0
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -175,12 +188,12 @@
         "roughness": 0.43,
         "metallic": 0.4
       },
-      "underside": {
-        "slot": "wall",
-        "localRef": "palette:#9d8050",
-        "name": "muted warm eave soffit",
-        "roughness": 0.68,
-        "metallic": 0.13
+      "mirrored": {
+        "slot": "window",
+        "localRef": "palette:#688492",
+        "name": "mirrored upper curtain wall",
+        "roughness": 0.29,
+        "metallic": 0.23
       },
       "glazing": {
         "slot": "window",
@@ -234,12 +247,12 @@
             "roughness": 0.43,
             "metallic": 0.4
           },
-          "underside": {
-            "slot": "wall",
-            "localRef": "palette:#9d8050",
-            "name": "muted warm eave soffit",
-            "roughness": 0.68,
-            "metallic": 0.13
+          "mirrored": {
+            "slot": "window",
+            "localRef": "palette:#688492",
+            "name": "mirrored upper curtain wall",
+            "roughness": 0.29,
+            "metallic": 0.23
           },
           "glazing": {
             "slot": "window",
@@ -264,10 +277,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3940,
-    "vertices": 7880,
+    "triangles": 5184,
+    "vertices": 10368,
     "materials": 7,
-    "bytes": 334960,
-    "sha256": "sha256:c7c223fa8d065ffac98dae0c19676580063920f088b234c8e564c6a879891e41"
+    "bytes": 439488,
+    "sha256": "sha256:07f1b226b40a94cbc33c8f2df8f4aa1aa767ba81d370934d90ecb6d951190332"
   }
 }

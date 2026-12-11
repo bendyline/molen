@@ -1,0 +1,153 @@
+{
+  "format": "molen/terrain-package@1",
+  "name": "Rome, Italy",
+  "version": "2026-12-08",
+  "coordinateSpace": {
+    "kind": "geospatial",
+    "crs": "EPSG:3857",
+    "ellipsoid": "WGS84",
+    "bounds": [11.95, 41.5, 13.05, 42.25]
+  },
+  "tileMatrix": {
+    "scheme": "xyz",
+    "minLevel": 8,
+    "maxLevel": 15,
+    "rootTiles": [1, 1],
+    "tileResolution": 257
+  },
+  "elevation": {
+    "source": {
+      "kind": "pmtiles",
+      "path": "elevation.pmtiles"
+    },
+    "encoding": "png16",
+    "height": {
+      "min": 0,
+      "max": 5000
+    }
+  },
+  "surface": {
+    "seaLevel": 0,
+    "layers": [
+      {
+        "name": "soil",
+        "color": "#655b49",
+        "tiling": 10
+      },
+      {
+        "name": "lowland",
+        "color": "#668354",
+        "tiling": 14,
+        "auto": {
+          "heightMin": 0,
+          "heightMax": 900
+        }
+      },
+      {
+        "name": "alpine",
+        "color": "#7c786d",
+        "tiling": 18,
+        "auto": {
+          "heightMin": 900,
+          "heightMax": 2300
+        }
+      },
+      {
+        "name": "snow",
+        "color": "#dce5e4",
+        "tiling": 22,
+        "auto": {
+          "heightMin": 1900
+        }
+      }
+    ]
+  },
+  "landcover": {
+    "source": {
+      "kind": "pmtiles",
+      "path": "world.pmtiles"
+    },
+    "encoding": "mvt",
+    "layer": "landcover",
+    "profile": "protomaps-basemap@1"
+  },
+  "features": {
+    "source": {
+      "kind": "pmtiles",
+      "path": "world.pmtiles"
+    },
+    "encoding": "mvt",
+    "layers": ["water", "transportation", "building", "poi"],
+    "profile": "protomaps-basemap@1"
+  },
+  "attribution": [
+    {
+      "text": "Mapzen/USGS terrain tiles; Mapzen Terrain Tiles, with United States 3DEP, GMTED2010, and SRTM terrain data courtesy of the U.S. Geological Survey",
+      "license": "US public domain and source-specific open-data terms",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    },
+    {
+      "text": "NOAA ETOPO1; Global ETOPO1 terrain data, U.S. National Oceanic and Atmospheric Administration",
+      "license": "US public domain",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md#etopo1"
+    },
+    {
+      "text": "EU-DEM; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers",
+      "license": "Copernicus free, full and open data policy (Regulation (EU) No 1159/2013)",
+      "licenseUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md#digital-terrain-model-over-europe-eu-dem"
+    },
+    {
+      "text": "© OpenStreetMap contributors; Protomaps Basemap",
+      "license": "ODbL-1.0",
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    {
+      "text": "Daylight Landcover; © ESA WorldCover project, modified Copernicus Sentinel data",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://esa-worldcover.org/en",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "text": "Natural Earth; public domain",
+      "license": "Public domain (Natural Earth terms of use)",
+      "sourceUrl": "https://www.naturalearthdata.com/about/terms-of-use/"
+    }
+  ],
+  "provenance": {
+    "compiler": "world-explorer-region-fixture",
+    "compilerVersion": "1",
+    "sources": [
+      {
+        "id": "mapzen-terrain-tiles",
+        "release": "AWS open-data snapshot accessed 2026-12-08"
+      },
+      {
+        "id": "protomaps-basemap",
+        "release": "2026-12-08 daily archive"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "elevation.pmtiles",
+      "bytes": 10678230,
+      "sha256": "c4f1b8d32277da22af28e2df096c9573b607aec5bc267d26678caf43a0cca680"
+    },
+    {
+      "path": "world.pmtiles",
+      "bytes": 16178540,
+      "sha256": "65fed6fda6cfc9b8d93833926285c3d1037e9ca74e00cf78d5f4e2365f7caef1"
+    },
+    {
+      "path": "SOURCES.json",
+      "bytes": 3508,
+      "sha256": "a349722521a31e76887dbae76b33042ee78ac653f45423d18b77dd0cf62f1d62"
+    },
+    {
+      "path": "LICENSES.md",
+      "bytes": 2580,
+      "sha256": "f780cae871e8403046230f7d9f6c29bcf9d3387d8025f65e1577d934242c9fcc"
+    }
+  ]
+}

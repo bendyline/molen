@@ -76,7 +76,13 @@ export interface TerrainAgricultureObservation {
 }
 
 export interface TerrainCultivation {
+  /** The field, or for a smallholding's plot the plot (`<field>/plot:…`). */
   fieldId: string;
+  /**
+   * Plots sown alike (same crop, stage and row angle) share a planting, so one scatter rule
+   * plants them all. Absent: the field is its own planting.
+   */
+  planting?: string;
   crop: string;
   evidence: 'mapped' | 'classified' | 'inferred';
   source: string;
@@ -518,6 +524,7 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       const value = feature.cultivation;
       for (const key of ['fieldId', 'crop', 'source'] as const)
         assertClass(value[key], `cultivation/${key}`);
+      if (value.planting !== undefined) assertClass(value.planting, 'cultivation/planting');
       if (
         !['rows', 'grove', 'plain'].includes(value.pattern) ||
         !['mapped', 'classified', 'inferred'].includes(value.evidence) ||

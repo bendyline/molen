@@ -30,6 +30,8 @@ export interface GearLeg {
   /** Spring and damper rates at the wheel, N/m and N s/m. */
   spring: number;
   damper: number;
+  /** Damper rate while the strut opens, as a multiple of `damper` (`strutLoad`). */
+  rebound: number;
   /** Compression beyond rest at which the strut bottoms, m. */
   travel: number;
   radius: number;
@@ -74,6 +76,12 @@ export interface GearState {
 const G = 9.81;
 /** The gear carries the aircraft while its up axis is within about 70° of the ground's normal. */
 const GEAR_UPRIGHT = 0.35;
+/**
+ * An oleo strut opens against this many times the damping it closes against: a wheel that
+ * meets a step or a firm touchdown closes its strut, and the airframe settles back onto it
+ * instead of being thrown off it by what the gas and the stop stored.
+ */
+const OLEO_REBOUND = 3;
 const geometries = new WeakMap<AircraftSpec, GearGeometry>();
 
 /**
@@ -94,12 +102,13 @@ export function aircraftGear(spec: AircraftSpec): GearGeometry {
   const weight = spec.mass * G;
   const omega = m.TAU * layout.frequency;
   const ratio = layout.damping;
-  const radius = gear.wheelRadius ?? m.clamp(0.012 * spec.length + 0.1, 0.15, 0.65);
+  const radius = layout.wheelRadius;
   const leg = (x: number, z: number, load: number, extra: Partial<GearLeg>): GearLeg => ({
     arm: [x, -spec.centerOfMass[1], z],
     staticLoad: load,
     spring: (load / G) * omega * omega,
     damper: 2 * ratio * (load / G) * omega,
+    rebound: helicopter ? 1 : OLEO_REBOUND,
     travel: layout.travel,
     radius,
     // A wheel and tire are about a hundredth of what they carry, most of it near the rim.
@@ -331,7 +340,7 @@ export function stepGear(state: GearState, input: GearInput): GearStep {
     const carried =
       leg.squat !== undefined && pressed > 0
         ? // Pressed down, a tailwheel gives: a quarter more than its resting load at the end of its
-          // squat.
+          // squat. A soft spring, not an oleo: it opens against its plain damper.
           m.max(
             0,
             leg.staticLoad * (1 + (0.25 * pressed) / m.max(leg.squat, 0.05)) +
@@ -344,6 +353,7 @@ export function stepGear(state: GearState, input: GearInput): GearStep {
             staticLoad: leg.staticLoad,
             spring: leg.spring,
             damper: leg.damper,
+            rebound: leg.rebound,
             travel: leg.travel,
           });
     load[i] = carried;

@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.vitaleta_madonna_chapel",
+  "kind": "static-structure",
+  "title": "Cappella della Madonna di Vitaleta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.vitaleta_madonna_chapel",
+        "output": "assets/places/sr/sr8/vitaleta_madonna_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:ee0dc47c21e986b20f198f6a6721fb66c92aca7b98ce38b55cb4051f4338ed77"
+      }
+    ],
+    "generators": [
+      {
+        "id": "vitaleta_madonna_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel",
+        "path": "models/chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "native-owner.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

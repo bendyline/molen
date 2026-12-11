@@ -1,0 +1,319 @@
+{
+  "id": "vitaleta_madonna_chapel",
+  "planId": "vitaleta_madonna_chapel",
+  "assetId": "molen.worldgen.structure.vitaleta_madonna_chapel",
+  "title": "Cappella della Madonna di Vitaleta",
+  "category": "rural-chapel",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/98583345",
+  "referenceCoordinate": {
+    "longitude": 11.634376645088196,
+    "latitude": 43.070849144939075
+  },
+  "visualBrief": "The independently mapped rural Cappella della Madonna di Vitaleta in the inscribed Val d’Orcia landscape: pale stone classical western front, open central doorway, circular oculus, molded triangular pediment and iron cross, warmer rubble flank walls, terracotta gabled roof, rounded eastern apse and twin-opening bell gable. Includes only its shallow plinth and three immediate front steps; farm buildings, roads, cypress rows and fields remain stock.",
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1026/",
+    "https://valdorcia.it/en/schede/vitaleta-chapel-cappella-della-madonna-della-vitaleta/",
+    "https://www.openstreetmap.org/way/98583345",
+    "https://commons.wikimedia.org/wiki/File:San_Quirico_d%27Orcia_-_Cappella_della_Madonna_di_Vitaleta_-_2026-09-02_11-38-28_002.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abside_Vitaleta.jpg"
+  ],
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sr/sr8/vitaleta_madonna_chapel/models/chapel.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "vitaleta-madonna-chapel",
+    "title": "Vitaleta Madonna Chapel",
+    "asset": "molen.worldgen.structure.vitaleta_madonna_chapel",
+    "anchor": [
+      11.634376645088196,
+      43.070849144939075
+    ],
+    "heading": -1.871716601824031,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 359.5162709417816,
+    "bounds": [
+      11.634235449981688,
+      43.0707521198102,
+      11.634517840194704,
+      43.07094617005103
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          -3.4479880907201386,
+          6.551176400004721
+        ],
+        [
+          -3.4479886279962058,
+          -6.69484162682947
+        ],
+        [
+          3.44798605700964,
+          -6.55117576860931
+        ],
+        [
+          3.4479865956544202,
+          6.694842257922
+        ]
+      ],
+      "minimumCoverage": 0.98,
+      "basis": "Exact named chapel way/98583345, archive35184470672177; adjacent farm, cypresses and roads are preserved."
+    },
+    "source": "https://www.openstreetmap.org/way/98583345",
+    "note": "Independently mapped rural Vitaleta chapel and three immediate front steps. Exact stock owner supplies footprint; west front and east apse are signed by ordinary daytime and rear photographs. Heights and trim are photo-derived; neighboring farm buildings, paths, cypresses and terrain remain stock.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:488286f5f4f34968b664324abe12ae5c94e0296188b598e828368d5c12aae33c"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "front": {
+        "slot": "wall",
+        "graph": "stone_travertine",
+        "roughness": 0.88
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.94
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.91
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.86
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.58
+      }
+    },
+    "errorMeters": 0.3,
+    "level": "skyline",
+    "module": "content/worldgen/source/places/sr/sr8/vitaleta_madonna_chapel/models/chapel.mjs",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "front": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.88
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 0.15
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "front": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.88
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "front": {
+            "slot": "wall",
+            "graph": "stone_travertine",
+            "roughness": 0.88
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.91
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58
+          }
+        },
+        "errorMeters": 0.03
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "western-entry",
+      "position": [
+        9,
+        4.2,
+        20
+      ],
+      "lookAt": [
+        0,
+        4.4,
+        3
+      ],
+      "fov": 48
+    },
+    {
+      "name": "eastern-apse",
+      "position": [
+        -12,
+        8,
+        -18
+      ],
+      "lookAt": [
+        0,
+        4.7,
+        -2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "bell-and-roof",
+      "position": [
+        9,
+        12,
+        -12
+      ],
+      "lookAt": [
+        0,
+        8.3,
+        -2.7
+      ],
+      "fov": 45
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": -0.45,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.8,
+        0
+      ]
+    }
+  },
+  "reviewStatus": "See hash-bound qa.json after installed review.",
+  "limitations": [
+    "Exact stock chapel owner supplies the footprint and anchor. Front faces WNW from the western short edge, supported by the current daylight front photo camera coordinates and rear image with the separate farm building to the south. The polygon is generalized and does not delineate the curved apse; the reconstructed apse fits inside its east end.",
+    "Heights, pilaster and pediment profiles, step rise, roof pitch and bell/door trim are ordinary-photo reconstruction. Fine heraldic carving, text and full interior are not reproduced. The doorway has a shallow shaded vestibule and low rail, not an invented furnished interior.",
+    "Present pale limestone/travertine facade is taken from the2026 daylight reference; warm rubble sidewalls and roof mass are corroborated by the2016 rear photo. All surfaces use shared metric material graphs with vertex tint, not reference-photo textures.",
+    "The stock Terrarium height is not a surveyed datum. Perimeter grade varies about0.58m; a shallow inset base is buried where necessary without changing the native terrain. Three small front treads connect to grass at the photographed entry.",
+    "Cypress rows, surrounding farm buildings, paths and fields are independent context and are not part of this building model. Stock vegetation may not reproduce the photograph’s exact cypress silhouettes."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.6823906898498535,
+      -0.44999998807907104,
+      -6.770542621612549
+    ],
+    "max": [
+      3.6823906898498535,
+      10.881802558898926,
+      7.880000114440918
+    ]
+  },
+  "size": [
+    7.364781379699707,
+    11.331802546977997,
+    14.650542736053467
+  ],
+  "mesh": {
+    "triangles": 2472,
+    "vertices": 4918,
+    "materials": 5,
+    "bytes": 210060,
+    "sha256": "sha256:ee0dc47c21e986b20f198f6a6721fb66c92aca7b98ce38b55cb4051f4338ed77"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

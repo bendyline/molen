@@ -1,14 +1,16 @@
 # Dhaka Novotheatre geometry review
 
-Reviewed 2026-12-01 in the offline GLB renderer. The entrance view shows the projecting angular canopy on cylindrical columns, the high sloping volume to its right and the broad public stairs. The reverse view exposes the full blue dome and low circular drum. The near view shows triangular panels, roof edge and entrance glazing. Both wings, the dome drum, the sloping tower and the entry plinth meet local Y=0.
+Reviewed December 10, 2026. The amended model follows the pale blue geodesic exterior, angled glass-and-concrete wings, twin ranks of seven columns, open threshold truss and broad fan stair. The georeferenced aerial puts the outer white stair edge about 42 m north of the dome center. The 23 m reference covers the interior projection surface. The roughly 33.3 m exterior shell follows the approximately 34.1 m diameter of the georeferenced drum.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 604 | Blue dome, low wings and canopy silhouette |
-| District | 906 | Denser blue dome facets and more glazed bays |
-| Street | 6,474 | Triangular dome frame, column shafts and stairs |
-| Closeup | 10,364 | Full dome panelization and façade divisions |
+The old trial used the center of the venue grounds. The dome center is 49.86 m away and the frontage turns 50.86° toward the public approach. The retained December 8 Protomaps footprint `35184636723046` joins the two canopy polygons `35185109634977` and `35185109679891` in the trial mask. The separate ticket kiosk `35185109590883` and other independent nearby buildings have zero mask or model overlap. All four rendered envelopes preserve that clearance in the CPU audit.
 
-The portable source reproduces byte-for-byte with `--check`. The master and independently staged detail levels imported with Molen asset tooling and passed hash verification. Concrete, granite, painted dome cladding, stainless trim and membrane roof bind to shared graphs. The isolated scene validates and runs 30 ticks. The offline images show geometry and vertex tint. Shared graph appearance still requires browser review.
+| Level | Triangles |
+| --- | ---: |
+| Skyline | 786 |
+| District | 1,140 |
+| Street | 7,192 |
+| Closeup | 11,678 |
 
-The mapped planetarium way and northeast gate photograph support the approximate draft heading. The external dome width was reconstructed from photographs, using the documented 23 m projection dome as a scale reference. Native footprint fit, terrain and in-world review remain open.
+The targeted generator and import verification covers all four runtime GLBs. Retained Mapzen samples range from 8.05 m to 17.31 m around the exterior. Six native World Explorer views confirm the roof and independent footprints, seated rear foundations and paved forecourt. The measured rise from the approach to the 11.98 m first tread is 0.166–0.227 m. A nearby preserved tree partly screens the final oblique view.
+
+Master hash `sha256:57c56c82b3c5b22e47e9fa6dc7e399f9f68f821098c17a2998bbd098443e985d`.

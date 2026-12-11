@@ -3,66 +3,89 @@ import {
   beam,
   chamferedRectangle,
   loft,
+  normalFor,
   radialRing,
   sphere,
   torus,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.76, metallic: 0 },
+  stone: { slot: 'wall', graph: 'stone_marble', roughness: 0.76, metallic: 0 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.87, metallic: 0 },
   bronze: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.3 },
 };
-const pale = rgb('e1dbcc');
-const cream = rgb('d9d3c3');
-const mold = rgb('b8b3a6');
-const relief = rgb('a39988');
+const pale = rgb('e0e2df');
+const cream = rgb('d1d4d1');
+const mold = rgb('b3bab9');
+const relief = rgb('a9afad');
 const dark = rgb('483f36');
 const figure = rgb('cbba96');
 const wreath = rgb('89764b');
 
-function terrace(out, y0, y1, radius, sides, color) {
-  loft(
-    out,
-    'concrete',
-    [radialRing(y0, radius, radius, sides), radialRing(y1, radius, radius, sides)],
-    color,
-  );
+const corners = [[-0.11, -29.03], [-25.49, 14.52], [25.61, 14.52]];
+function podiumRing(y, scale) {
+  return corners.flatMap(([x, z], i) => {
+    const prev = corners[(i + 2) % 3];
+    const next = corners[(i + 1) % 3];
+    return [prev, next].map(([a, b]) => [scale * (x + (a - x) * 0.052), y, scale * (z + (b - z) * 0.052)]);
+  });
+}
+
+function rotated(out, angle) {
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const turn = ([x, y, z]) => [x * c + z * s, y, z * c - x * s];
+  return {
+    addQuad: (slot, ref, points, normal, uv, color) =>
+      out.addQuad(slot, ref, points.map(turn), turn(normal), uv, color),
+  };
+}
+
+function stairs(out, detail, toe, low, width) {
+  const steps = [2, 5, 9, 15][detail];
+  for (let i = 0; i < steps; i++) {
+    const fraction = i / steps;
+    const y = low + (3.68 - low) * ((i + 1) / steps);
+    const front = toe - (toe - 14.22) * fraction;
+    for (const [left, right] of [[-width, -1.52], [1.52, width]])
+      box(out, 'concrete', [left, y - (3.68 - low) / steps - 0.025, 14.17], [right, y, front], i % 3 ? cream : pale);
+  }
+  box(out, 'stone', [-1.65, low - 0.4, 14.1], [1.65, low + 2.83, toe - 0.8], pale);
+  box(out, 'bronze', [-0.92, low + 0.12, toe - 0.87], [0.92, low + 2.12, toe - 0.75], dark);
+}
+
+function reliefPanel(out, x, halfWidth, bottom, top, offset, color) {
+  const wall = (y) => 14.52 - 0.26 * y + offset;
+  const corners = [
+    [x - halfWidth, bottom, wall(bottom)],
+    [x + halfWidth, bottom, wall(bottom)],
+    [x + halfWidth, top, wall(top)],
+    [x - halfWidth, top, wall(top)],
+  ];
+  quad(out, 'stone', corners, normalFor(...corners.slice(0, 3)), color);
 }
 
 function buildShrine(out, detail) {
-  const n = [16, 32, 48, 64][detail];
-  const treads = [3, 7, 11, 16][detail];
-  terrace(out, -0.7, 0.35, 23, n, mold);
-  for (let i = 0; i < treads; i++) {
-    const radius = 20.8 - (i * 5.45) / treads;
-    terrace(
-      out,
-      0.3 + (2.6 * i) / treads,
-      0.35 + (2.6 * (i + 1)) / treads,
-      radius,
-      n,
-      i % 3 ? cream : pale,
-    );
-  }
-  const chamber = (y, radius) => radialRing(y, radius, radius, 3, [0, 0], -Math.PI / 2);
-  loft(out, 'stone', [chamber(2.75, 12.5), chamber(9.1, 11.85), chamber(9.95, 12.5)], cream);
-  loft(out, 'stone', [chamber(9.93, 12.5), chamber(10.32, 12.5)], mold);
-  box(out, 'bronze', [-2.2, 2.92, 5.85], [2.2, 7.15, 6.36], dark);
-  box(out, 'stone', [-2.4, 7.15, 5.91], [2.4, 7.5, 6.36], pale);
+  loft(out, 'stone', [podiumRing(-2.6, 1), podiumRing(0.05, 1)], mold);
+  loft(out, 'stone', [podiumRing(0.04, 1), podiumRing(3.45, 0.939), podiumRing(3.68, 0.961)], cream);
   if (detail) {
-    for (const x of [-5.7, -4.3, 4.3, 5.7]) {
-      box(out, 'stone', [x - 0.56, 4.15, 5.76], [x + 0.56, 6.7, 6.24], relief);
-      if (detail === 3) {
-        for (let i = 0; i < 3; i++) {
-          const p = x + 0.22 * (i - 1);
-          beam(out, 'stone', [p, 4.47, 6.24], [p + 0.06, 6.24, 6.25], 0.12, 0.11, mold);
-        }
+    for (const a of [0, -2 * Math.PI / 3, 2 * Math.PI / 3]) {
+      const face = rotated(out, a);
+      for (const x of [-19.6, -16.8, -14, 14, 16.8, 19.6]) {
+        reliefPanel(face, x, 1.1, 0.63, 2.89, 0.09, relief);
+        reliefPanel(face, x, 0.73, 0.97, 2.56, 0.12, cream);
       }
     }
   }
+  stairs(out, detail, 23.45, 0.4, 12.7);
+  stairs(rotated(out, -2 * Math.PI / 3), detail, 23.05, 0.82, 9.0);
+  const chamber = (y, radius) => radialRing(y, radius, radius, 3, [0, 0], -Math.PI / 2);
+  const rotunda = (y, radius) => radialRing(y, radius, radius, [10, 16, 24, 32][detail]);
+  loft(out, 'stone', [rotunda(3.66, 6.45), rotunda(15.2, 5.66), rotunda(16, 5.2)], pale);
+  box(out, 'bronze', [-0.7, 7.9, 5.8], [0.7, 11.03, 6.17], dark);
+  loft(out, 'stone', [chamber(49.1, 2.3), chamber(54.5, 7.38), chamber(55.3, 7.38)], mold);
+  loft(out, 'stone', [chamber(56.84, 7.09), chamber(59.4, 7.16)], cream);
   for (let leg = 0; leg < 3; leg++) {
     const a = -Math.PI / 2 + (Math.PI * 2 * leg) / 3;
     const inward = [Math.cos(a), Math.sin(a)];

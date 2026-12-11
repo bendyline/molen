@@ -20,6 +20,11 @@ export interface EarthRoadSignContent {
 
 export interface EarthRoadSigns {
   drivingSideAt(x: number, z: number): 'left' | 'right';
+  /**
+   * The region at a world point: a lowercase ISO country code, or a subdivision (`us-wa`) where
+   * the atlas has one; undefined without an atlas or far from every outline.
+   */
+  regionAt(x: number, z: number): string | undefined;
   profileAt(x: number, z: number): Readonly<TerrainRoadSignProfile>;
   profileForCountry(code: string | undefined): Readonly<TerrainRoadSignProfile>;
   profileForSubdivision(code: string | undefined): Readonly<TerrainRoadSignProfile>;
@@ -60,10 +65,12 @@ export function createEarthRoadSigns(
     countries.get(code?.toUpperCase() ?? '') ?? fallback;
   const profileForSubdivision = (code: string | undefined): TerrainRoadSignProfile =>
     subdivisions.get(code?.toUpperCase() ?? '') ?? profileForCountry(code?.split('-')[0]);
+  const regionAt = (x: number, z: number): string | undefined => regions?.resolve(x, z)?.id;
   const profileAt = (x: number, z: number): TerrainRoadSignProfile =>
-    profileForSubdivision(regions?.resolve(x, z)?.id);
+    profileForSubdivision(regionAt(x, z));
   return {
     drivingSideAt: (x, z) => profileAt(x, z).drivingSide,
+    regionAt,
     profileForCountry,
     profileForSubdivision,
     profileAt,

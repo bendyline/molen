@@ -1,7 +1,7 @@
 {
   "format": "molen/trial-ledger@1",
   "checked": "2026-11-23",
-  "description": "Published figures each aircraft is flown against, beyond the single calibration anchor in aircraft-performance.json. role \"fit\": calibration may use the figure (stall speeds fix the lift curve, a glide ratio the drag or the idling propeller, a roll rate the ailerons, a hover ceiling the rotor, a helicopter's service ceiling the blades' limit). role \"check\": calibration may not. A figure with massKg is flown at that mass. evidence says how far the figure and its conditions can be trusted; \"seen\" is the figure as printed. data holds engine and propeller facts calibration reads. standards are bands a handling standard allows (min, max) instead of a figure; they are flown, with the handling cards, on the bare airframe in direct control, by every airplane with surfaces that is not fly-by-wire, at 1.8 times its clean stall speed at 1,000 m unless a row says otherwise.",
+  "description": "Published figures each aircraft is flown against, beyond the single calibration anchor in aircraft-performance.json. role \"fit\": calibration may use the figure (stall speeds fix the lift curve, a glide ratio the drag or the idling propeller, a roll rate the ailerons, a hover ceiling the rotor, a helicopter's service ceiling the blades' limit). role \"check\": calibration may not. A figure with massKg is flown at that mass; a glide with propeller is flown with the propeller lever there (0 is full back, blades coarse), where its handbook says so. evidence says how far the figure and its conditions can be trusted; \"seen\" is the figure as printed. data holds engine and propeller facts calibration reads. standards are bands a handling standard allows (min, max) instead of a figure; they are flown, with the handling cards, on the bare airframe in direct control, by every airplane with surfaces that is not fly-by-wire, at 1.8 times its clean stall speed at 1,000 m unless a row says otherwise.",
   "sources": {
     "lanchester-phugoid": {
       "url": "https://en.wikipedia.org/wiki/Phugoid",
@@ -1405,11 +1405,12 @@
         {
           "card": "glide-ratio",
           "value": 15.3,
+          "propeller": 0,
           "role": "fit",
           "evidence": "published",
           "source": "p51d-1",
           "seen": "Max glide ratio (propeller in high pitch) 15.3:1; Best glide speed 175 mph",
-          "note": "Propeller in high pitch."
+          "note": "Propeller in high pitch: flown with the propeller lever full back. It fits what is left of the idling propeller's drag with the blades coarse, not its drag with the lever forward."
         },
         {
           "card": "takeoff-roll",

@@ -1,12 +1,18 @@
 /**
  * Shallows, foam and surf along shores, drawn from the water's shore attribute (see
  * water-shore.ts): lighter water near the waterline, foam at the water's edge that swells as each
- * wave runs in, and on exposed shores lines of breaking surf that roll in parallel to the shore.
- * Crests follow lines of equal distance to the waterline, so they bend with every bay and point.
+ * wave runs in, and on the open sea's shores lines of breaking surf that roll in parallel to the
+ * shore. Crests follow lines of equal distance to the waterline, so they bend with every bay and
+ * point. Lakes, ponds and rivers only lap at their edges.
  */
 import type * as THREE from 'three';
 import type { Node } from 'three/webgpu';
-import { WATER_SHORE_ATTRIBUTE, WATER_SHORE_DETAIL, WATER_SHORE_RANGE } from './water-shore';
+import {
+  WATER_SHORE_ATTRIBUTE,
+  WATER_SHORE_DETAIL,
+  WATER_SHORE_RANGE,
+  WATER_SHORE_SURF,
+} from './water-shore';
 
 /** Seconds between breaking waves. */
 export const WATER_SURF_PERIOD = 7.5;
@@ -38,6 +44,16 @@ const CREST = {
   /** How far, in crest spacings, the patch noise bends crests: a little, so they stay parallel. */
   bend: 0.45,
 } as const;
+/**
+ * Waves break only on the open sea's shores: crests and their swell fade in between a lake
+ * beach's surf and the sea's (see WATER_SHORE_SURF), so a lake has none.
+ */
+const BREAKS = [WATER_SHORE_SURF.beach, WATER_SHORE_SURF.sea] as const;
+/**
+ * Where waves do not break, the water's edge laps: its foam this much as strong, swelling this
+ * much as far as the sea's as each wave arrives.
+ */
+const LAP = { foam: 0.6, wash: 0.35 } as const;
 
 const fract = (value: number): number => value - Math.floor(value);
 const literal = (value: number): string => value.toFixed(6);
@@ -101,17 +117,21 @@ export const WATER_SURF_GLSL: string = /* glsl */ `
     float envelope = (1.0 - smoothstep(zone * 0.4, zone, d)) * smoothstep(0.5, 3.0, d);
     float breaking = smoothstep(${literal(CREST.breakLow)}, ${literal(CREST.breakHigh)},
       patches + surf * 0.12);
-    float waves = lines * envelope * breaking * (0.3 + 0.7 * surf);
-    // The water's edge, its foam swelling as each crest arrives there.
-    float wash = exp(-fract(terrainWaterSurfTime + (patches - 0.5) * ${literal(CREST.bend * 2)}) * 2.5);
-    float edge = 1.0 - smoothstep(0.0, max(0.7 + surf * (1.0 + 3.0 * wash), fwidth(d) * 1.5), d);
+    // 1 on the open sea's shores, 0 on a lake's: only the sea breaks and rolls its swell in.
+    float openSea = smoothstep(${literal(BREAKS[0])}, ${literal(BREAKS[1])}, surf);
+    float waves = lines * envelope * breaking * (0.3 + 0.7 * surf) * openSea;
+    // The water's edge, its foam swelling as each crest arrives there (a lake's, a little).
+    float wash = exp(-fract(terrainWaterSurfTime + (patches - 0.5) * ${literal(CREST.bend * 2)}) * 2.5) *
+      mix(${literal(LAP.wash)}, 1.0, openSea);
+    float edge = (1.0 - smoothstep(0.0, max(0.7 + surf * (1.0 + 3.0 * wash), fwidth(d) * 1.5), d)) *
+      mix(${literal(LAP.foam)}, 1.0, openSea);
     float foam = clamp(max(waves, edge) * mix(0.6, 1.15, grain), 0.0, 1.0);
     // Sheltered shores' foam fades with distance like the ripples; open beaches keep their surf.
     foam *= mix(distanceFade, 1.0, surf * surf);
     float shallow = (1.0 - smoothstep(0.0, mix(16.0, ${literal(WATER_SHORE_DETAIL)}, surf), d)) *
       (0.25 + 0.45 * surf);
     vec2 slope = away * (-${literal(SURF_HEIGHT * ((2 * Math.PI) / WATER_SURF_SPACING))} *
-      sin(phase * 6.2831853) * envelope * surf * resolved);
+      sin(phase * 6.2831853) * envelope * surf * resolved * openSea);
     return vec4(foam, shallow, slope);
   }
   vec3 terrainWaterShoreColor(vec3 color, vec4 surf) {
@@ -172,13 +192,12 @@ export function waterSurfNodes(
     .mul(smoothstep(0.5, 3, d))
     .toVar() as unknown as F;
   const breaking = smoothstep(CREST.breakLow, CREST.breakHigh, patches.add(surf.mul(0.12)));
-  const waves = lines.mul(envelope).mul(breaking).mul(surf.mul(0.7).add(0.3));
-  const wash = exp(fract(time.add(bend)).mul(-2.5));
-  const edge = smoothstep(
-    0,
-    max(surf.mul(wash.mul(3).add(1)).add(0.7), fwidth(d).mul(1.5)),
-    d,
-  ).oneMinus() as unknown as F;
+  const openSea = smoothstep(BREAKS[0], BREAKS[1], surf).toVar() as unknown as F;
+  const waves = lines.mul(envelope).mul(breaking).mul(surf.mul(0.7).add(0.3)).mul(openSea);
+  const wash = exp(fract(time.add(bend)).mul(-2.5)).mul(mix(LAP.wash, 1, openSea));
+  const edge = smoothstep(0, max(surf.mul(wash.mul(3).add(1)).add(0.7), fwidth(d).mul(1.5)), d)
+    .oneMinus()
+    .mul(mix(LAP.foam, 1, openSea)) as unknown as F;
   const foam = max(waves, edge)
     .mul(mix(0.6, 1.15, grain))
     .clamp(0, 1)
@@ -196,7 +215,8 @@ export function waterSurfNodes(
         .mul(-SURF_HEIGHT * ((2 * Math.PI) / WATER_SURF_SPACING))
         .mul(envelope)
         .mul(surf)
-        .mul(resolved),
+        .mul(resolved)
+        .mul(openSea),
     )
     .toVar() as unknown as V2;
   const color = (base: V3): V3 => {

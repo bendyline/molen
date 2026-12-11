@@ -61,6 +61,7 @@
 import polygonClipping, { type Polygon } from 'polygon-clipping';
 import { pointInPolygon, polygonArea, ringSignedArea } from './polygon';
 import { breathe } from './road-separation';
+import { releaseScratch, takeScratch } from './scratch';
 import {
   deriveTerrainSemanticTileContentHash,
   deriveTerrainSemanticTilePacket,
@@ -191,7 +192,8 @@ class BoxGrid {
     const { cols } = this;
     // Twice over the boxes: count each cell's items, then place them.
     let items = new Int32Array(0);
-    const fill = new Int32Array(cols * this.rows);
+    // Working storage only (written whole before the second pass reads it): scratch, given back.
+    const fill = takeScratch(Int32Array, cols * this.rows);
     for (let pass = 0; pass < 2; pass++) {
       for (let i = 0; i < count; i++) {
         const c0 = Math.floor(((boxes[i * 4] as number) - minX) / cell);
@@ -215,6 +217,7 @@ class BoxGrid {
         fill.set(start.subarray(0, -1));
       }
     }
+    releaseScratch(fill);
     this.start = start;
     this.items = items;
   }

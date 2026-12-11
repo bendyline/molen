@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.karlskrona_rosenbom",
+  "kind": "static-structure",
+  "title": "Rosenbom at Karlskrona Admiralty Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.karlskrona_rosenbom",
+        "output": "assets/places/u3/u3g/karlskrona_rosenbom/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:5ff9a36313b7ce8bba82291b136ff9ad0842793fc1bc9e4e1c3608a6eb131c1c"
+      }
+    ],
+    "generators": [
+      {
+        "id": "karlskrona_rosenbom",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "figure",
+        "path": "models/figure.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "draft-review.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paestum_temple_of_athena",
+  "kind": "static-structure",
+  "title": "Paestum Temple of Athena",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paestum_temple_of_athena",
+        "output": "assets/places/sr/sr4/paestum_temple_of_athena/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:16f6d9009f3ba0400fcc202919df2e73e01884cbb9b916acb504953be1b65380"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paestum_temple_of_athena",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple",
+        "path": "models/temple.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

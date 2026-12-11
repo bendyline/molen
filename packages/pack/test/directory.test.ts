@@ -253,6 +253,32 @@ describe('hosted zips', () => {
     expect(over.zipped).toEqual([]);
   });
 
+  it('keeps a large zip of mostly solid-blocked documents when zipSolidShare allows', async () => {
+    // Many small text documents: built solid, nearly every file sits in a block.
+    const documents: PackFile[] = Array.from({ length: 40 }, (_, i) => ({
+      path: `docs/doc-${String(i).padStart(2, '0')}.json`,
+      bytes: encode(JSON.stringify({ id: i, text: 'x'.repeat(200 + i) })),
+    }));
+    const index = await builtPacks(documents);
+    const size = (await readFile(join(dirname(index), 'example.pack-0001.zip'))).length;
+    const solid = await hostPacks(index, {
+      outDir: await temp(),
+      zipBelow: size - 1,
+      zipSolidShare: 0.9,
+    });
+    expect(solid.index.packs['example.pack']?.file).toMatch(/\.zip$/);
+    expect(solid.zipped).toEqual(['example.pack']);
+    // The sample pack's files are mostly loose members: it still unzips at the same share.
+    const loose = await builtPacks();
+    const looseSize = (await readFile(join(dirname(loose), 'example.pack-0001.zip'))).length;
+    const unzipped = await hostPacks(loose, {
+      outDir: await temp(),
+      zipBelow: looseSize - 1,
+      zipSolidShare: 0.9,
+    });
+    expect(unzipped.index.packs['example.pack']?.file).toMatch(/\/molen-pack\.json$/);
+  });
+
   it('keeps a published zip and rewrites a truncated one', async () => {
     const out = await temp();
     const index = await builtPacks();

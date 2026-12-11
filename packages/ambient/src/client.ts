@@ -8,7 +8,8 @@ import { registerAmbientSchema } from './kernel/schema';
 
 export type { AmbientAircraftModels } from './client/aircraft';
 export { ProxyBatches, type ProxyInstance } from './client/batches';
-export type { AmbientVehicleModels, DetailCandidate } from './client/detail';
+export type { AmbientVehicleModels, DetailCandidate, DetailOptions } from './client/detail';
+export { trafficBraking } from './client/detail';
 export type { FigureBudget, WalkerView } from './client/figures';
 export { AmbientFigures } from './client/figures';
 export type { AmbientVehicleKindOptions } from './client/kind';

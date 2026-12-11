@@ -249,6 +249,40 @@ describe('pose evaluation', () => {
     }
   });
 
+  it('turns an anchored passenger’s head toward a look target without moving the body', () => {
+    const state: FigureStateData = { ...walking(human, 0), mode: 'sit' };
+    const head = human.index.head as number;
+    const hips = human.index.hips as number;
+    const forwardY = (rot: readonly number[] | undefined): number =>
+      quatRotateVec3((rot ?? [0, 0, 0, 1]) as [number, number, number, number], [0, 0, 1])[1];
+    for (const anchor of ['eye', 'pelvis'] as const) {
+      const posed = (lookTarget?: [number, number, number]) => {
+        const pose = evaluatePose(human, state, 30, {
+          tickRate: TICK_RATE,
+          seed: 3,
+          anchor,
+          ...(anchor === 'eye' ? { floor: 0.88 } : {}),
+          ...(lookTarget !== undefined ? { lookTarget } : {}),
+        });
+        const model = poseModelSpace(pose);
+        return { hips: jointTransform(model, hips).pos, head: jointTransform(model, head).rot };
+      };
+      // The driver beside them, level with the eye (or, from a saddle, with the head above it).
+      const level = anchor === 'eye' ? 0 : human.eyeHeight - human.metrics.hipHeight;
+      const still = posed();
+      const turned = posed([0.6, level, 0.1]);
+      // The body stays in the seat: only the neck and head turn.
+      for (let k = 0; k < 3; k++) expect(turned.hips[k]).toBeCloseTo(still.hips[k] as number, 5);
+      expect(
+        yawOf(turned.head ?? [0, 0, 0, 1]) - yawOf(still.head ?? [0, 0, 0, 1]),
+      ).toBeGreaterThan(0.5);
+      // Aimed from the anchor: someone level with them is not looked down at. Measured from the
+      // feet, a seated passenger looked down at the driver's lap (forward -0.75).
+      expect(forwardY(turned.head)).toBeGreaterThan(-0.1);
+      expect(forwardY(turned.head)).toBeLessThan(0.35);
+    }
+  });
+
   it('re-anchors the root so the pelvis sits at the origin when seated', () => {
     const seated = evaluatePose(human, { ...walking(human, 0), mode: 'sit' }, 0, {
       tickRate: TICK_RATE,

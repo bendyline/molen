@@ -2,16 +2,33 @@
   "id": "osanbashi_passenger_terminal",
   "title": "Osanbashi Yokohama International Passenger Terminal",
   "anchor": [
-    139.64778,
-    35.45171
+    139.64775975,
+    35.45167862097353
   ],
-  "heading": 2.600540585471551,
-  "feature": "https://www.openstreetmap.org/way/84830302",
+  "heading": 2.5607650713509478,
+  "feature": "https://www.openstreetmap.org/relation/22416624",
+  "amenityFeature": "https://www.openstreetmap.org/way/84830302",
   "pierFeature": "https://www.openstreetmap.org/way/504126759",
-  "centerEvidence": "https://mapcarta.com/W84830302",
-  "axes": "Local +Z points along the deck toward the seaward end, local +X toward the Shinko side and -Z to the city road. Local Y=0 is the nominal quay envelope base.",
-  "basis": "The named terminal way provides its label point. The municipal map and rooftop photo control put the seaward end northeast at an approximate bearing of 31 degrees. The fixed pier and shoreline fit, neighboring map footprints and grade remain to be checked in the native viewer.",
+  "centerEvidence": "Midpoints of the landward and seaward ends of mapped pier way 504126759.",
+  "axes": "Local +Z points along the deck toward the seaward end, local +X toward the Shinko side and -Z to the city road. Local Y=0 is the nominal waterline.",
+  "basis": "The mapped pier corners establish a 33.28-degree seaward bearing and a 484.73 m pier length. The named terminal relation establishes the building footprint and the recessed landside approach. The fixed pier, public approach and roof were reviewed in native World Explorer.",
   "latitudeLongitudeDatum": "WGS84",
-  "sourceCoverage": "The named map ways and city shoreline diagram corroborate place identity and axis. Standard viewer vector and terrain tiles covering the central and seaward pier were unavailable. Nearby warehouse elevation tiles are a separate partial diagnostic.",
-  "estimatedScale": "The terminal is 430 m long and 70 m wide by 15 m maximum height. The port section shows 100 m across the wharf at its main body."
+  "sourceCoverage": "Retained Protomaps z15 and Mapzen Terrarium cover the terminal and both pier ends. Protomaps represents the terminal as building feature 52776580549872 across the adjacent tiles. The Mapzen substrate approaches zero across most of the pier.",
+  "datum": {
+    "type": "sea-level",
+    "approximatePublicApronMeters": 2.62,
+    "basis": "GSI DEM5A observations generally place the apron and the city road joint at 2.5–2.8 m. The modeled entry strip follows the mapped connection over the abrupt Terrarium height drop. The source port berth height uses a separate low-water or chart reference."
+  },
+  "trialPlan": {
+    "pierIntersectionOverUnion": 0.9976840366932627,
+    "priorPierIntersectionOverUnion": 0.8143975281607626,
+    "matchedStructuralMembers": [
+      "relation/22416624",
+      "way/1586804274",
+      "way/1586804275",
+      "way/1586804276"
+    ]
+  },
+  "estimatedScale": "The terminal is 430 m long and 70 m wide by 15 m maximum height. The port section shows 100 m across the wharf at its main body.",
+  "nativeReview": "native-placement-review.json"
 }

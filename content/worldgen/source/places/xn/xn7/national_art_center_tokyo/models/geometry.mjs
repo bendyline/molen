@@ -14,22 +14,32 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'membrane', roughness: 0.86, metallic: 0 },
   waveGlass: {
     slot: 'window',
-    localRef: 'palette:#b8d7c8',
+    localRef: 'palette:#688c91',
     name: 'green-gray lobby curtain',
     roughness: 0.22,
     metallic: 0.1,
     alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.38],
+    baseColorFactor: [1, 1, 1, 0.81],
     doubleSided: true,
   },
   coneGlass: {
     slot: 'window',
-    localRef: 'palette:#cae1da',
+    localRef: 'palette:#91aeb7',
     name: 'entrance lantern glazing',
     roughness: 0.23,
     metallic: 0.08,
     alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.26],
+    baseColorFactor: [1, 1, 1, 0.58],
+    doubleSided: true,
+  },
+  vestibuleGlass: {
+    slot: 'window',
+    localRef: 'palette:#395558',
+    name: 'shaded entrance vestibule glazing',
+    roughness: 0.28,
+    metallic: 0.08,
+    alphaMode: 'BLEND',
+    baseColorFactor: [1, 1, 1, 0.86],
     doubleSided: true,
   },
   clerestory: {
@@ -44,10 +54,10 @@ export const surfaces = {
 const wall = [0.59, 0.61, 0.57];
 const roof = [0.46, 0.49, 0.46];
 const floor = [0.57, 0.57, 0.53];
-const steel = [0.26, 0.35, 0.34];
-const trim = [0.44, 0.52, 0.49];
-const glass = [0.48, 0.68, 0.64];
-const glassColor = [0.61, 0.75, 0.68];
+const steel = [0.37, 0.44, 0.43];
+const trim = [0.56, 0.66, 0.62];
+const glass = [0.25, 0.46, 0.50];
+const glassColor = [0.42, 0.61, 0.64];
 const darkGlass = [0.22, 0.32, 0.32];
 const cone = [0.68, 0.66, 0.59];
 const uv3 = [
@@ -55,19 +65,18 @@ const uv3 = [
   [1, 0],
   [1, 1],
 ];
-const controls = [9, 21, 32, 29, 17, 23, 37, 33, 17, 8];
-const span = 130;
-const wingSouth = 7.4;
+// The southern curve follows the occupied building outline, with the round canopy fitted separately.
+const controls = [7.4, 8.3, 17.2, 28.4, 24.5, 26.9, 36.5, 35.5, 26.4, 24.4, 23.6, 13.2, 8];
+const span = 156;
+const west = -86;
+const floorLevel = 0.25;
+const wingSouth = 4.7;
 const eaveHeight = 22.1;
-const entranceCenter = [46, 28.6];
-
-function inEntrancePassage([x, , z]) {
-  return Math.hypot(x - entranceCenter[0], z - entranceCenter[1]) < 5.5;
-}
+const entranceCenter = [44.5, 34];
 
 function curvedZ(t) {
   const index = t * (controls.length - 1);
-  const k = Math.floor(index);
+  const k = Math.min(controls.length - 2, Math.floor(index));
   const f = index - k;
   const p = controls[Math.max(0, k - 1)];
   const a = controls[k];
@@ -83,11 +92,31 @@ function curvedZ(t) {
 }
 
 function wallPoint(t, h, displacement = 0) {
-  const x = (t - 0.5) * span;
-  const y = 0.62 + (eaveHeight - 0.62) * h;
+  const x = west + t * span;
+  const y = floorLevel + (eaveHeight - floorLevel) * h;
   const wave = curvedZ(t) - wingSouth;
   const z = wingSouth + wave * (1 + 0.042 * Math.sin(Math.PI * h) - 0.19 * h * h) + displacement;
   return [x, y, z];
+}
+
+function lobbyFooting(x) {
+  const grade = [
+    [-86, -8],
+    [-74, -5.6],
+    [-61, -5.9],
+    [-50, -5.2],
+    [-38, -0.95],
+    [-25, -1.05],
+    [-14, -2.2],
+    [1, -2],
+    [13, -0.75],
+    [70, -0.65],
+  ];
+  const next = grade.findIndex(([station]) => station >= x);
+  if (next <= 0) return grade[next < 0 ? grade.length - 1 : 0][1];
+  const [start, from] = grade[next - 1];
+  const [end, to] = grade[next];
+  return from + (to - from) * ((x - start) / (end - start));
 }
 
 function strip(out, slot, corners, color, reverse = false) {
@@ -97,12 +126,15 @@ function strip(out, slot, corners, color, reverse = false) {
 }
 
 function galleryWing(out, detail) {
-  box(out, 'support', [-65, 0, -52.5], [65, 0.63, wingSouth], floor);
-  box(out, 'concrete', [-65, 0.63, -52.5], [65, 24, wingSouth], wall);
-  box(out, 'roof', [-65.3, 24, -52.72], [65.3, 24.6, wingSouth + 0.18], roof);
-  box(out, 'concrete', [-57, 24.59, -44.6], [51, 29, -0.2], wall);
-  box(out, 'roof', [-57.2, 29, -44.78], [51.16, 29.38, -0.02], roof);
-  box(out, 'roof', [-31.2, 29.38, -36.2], [20.8, 31.6, -25.6], roof);
+  box(out, 'support', [-69.3, -0.95, -80.8], [69.3, floorLevel, wingSouth], floor);
+  box(out, 'concrete', [-65, floorLevel, -55.3], [65, 24, wingSouth], wall);
+  box(out, 'roof', [-65.3, 24, -55.52], [65.3, 24.6, wingSouth + 0.18], roof);
+  box(out, 'concrete', [-57, 24.59, -47.4], [51, 29, -2.9], wall);
+  box(out, 'roof', [-57.2, 29, -47.58], [51.16, 29.38, -2.72], roof);
+  box(out, 'roof', [-31.2, 29.38, -39], [20.8, 31.6, -28.4], roof);
+  for (const x of [-67.5, -25, 23, 66.5]) {
+    box(out, 'concrete', [x, floorLevel, -79.1], [x + 0.8, 1.55, -55.3], wall);
+  }
   if (detail === 'skyline') return;
   const rows = [2.2, 6.8, 11.4, 17.3];
   const bays = detail === 'master' ? 16 : 8;
@@ -117,10 +149,10 @@ function galleryWing(out, detail) {
           out,
           'clerestory',
           [
-            [x0, y, -52.53],
-            [x0 + w, y, -52.53],
-            [x0 + w, y + 1.7, -52.53],
-            [x0, y + 1.7, -52.53],
+            [x0, y, -55.33],
+            [x0 + w, y, -55.33],
+            [x0 + w, y + 1.7, -55.33],
+            [x0, y + 1.7, -55.33],
           ],
           darkGlass,
           true,
@@ -129,13 +161,13 @@ function galleryWing(out, detail) {
     }
   }
   for (const y of [8.8, 15.5, 23.2]) {
-    box(out, 'metal', [-65.15, y, -52.71], [65.15, y + 0.25, -52.45], trim);
+    box(out, 'metal', [-65.15, y, -55.51], [65.15, y + 0.25, -55.25], trim);
   }
 }
 
 function lobby(out, detail) {
-  const segments = detail === 'master' ? 65 : detail === 'district' ? 34 : 20;
-  const windowRows = detail === 'master' ? 9 : detail === 'district' ? 5 : 3;
+  const segments = detail === 'master' ? 76 : detail === 'district' ? 35 : 20;
+  const windowRows = detail === 'master' ? 23 : detail === 'district' ? 11 : 3;
   for (let i = 0; i < segments; i++) {
     const a = i / segments;
     const b = (i + 1) / segments;
@@ -147,23 +179,17 @@ function lobby(out, detail) {
       out,
       'support',
       [
-        [outer0[0], 0, wingSouth],
-        [outer0[0], 0, outer0[2]],
-        [outer1[0], 0, outer1[2]],
-        [outer1[0], 0, wingSouth],
+        [outer0[0], lobbyFooting(outer0[0]), outer0[2]],
+        [outer1[0], lobbyFooting(outer1[0]), outer1[2]],
+        outer1,
+        outer0,
       ],
       floor,
     );
     strip(
       out,
       'support',
-      [[outer0[0], 0, outer0[2]], [outer1[0], 0, outer1[2]], outer1, outer0],
-      floor,
-    );
-    strip(
-      out,
-      'support',
-      [[outer0[0], 0.62, wingSouth], outer0, outer1, [outer1[0], 0.62, wingSouth]],
+      [[outer0[0], floorLevel, wingSouth], outer0, outer1, [outer1[0], floorLevel, wingSouth]],
       floor,
     );
     strip(
@@ -188,20 +214,20 @@ function lobby(out, detail) {
       const s = wallPoint(a, to);
       if (
         detail !== 'skyline' &&
-        to <= 0.23 &&
-        inEntrancePassage(wallPoint((a + b) / 2, (from + to) / 2))
+        p[1] < 3.24 &&
+        Math.abs((p[0] + q[0]) / 2 - entranceCenter[0]) < 3.05
       )
         continue;
       strip(out, 'waveGlass', [p, q, r, s], tint);
       const sill = [
         wallPoint(a, from, 0.035),
         wallPoint(b, from, 0.035),
-        [q[0], q[1] + 0.09, q[2] + 0.035],
-        [p[0], p[1] + 0.09, p[2] + 0.035],
+        [q[0], q[1] + 0.13, q[2] + 0.035],
+        [p[0], p[1] + 0.13, p[2] + 0.035],
       ];
       quad(out, 'metal', sill, normalFor(...sill.slice(0, 3)), trim);
       if (detail === 'skyline') continue;
-      const frameWidth = detail === 'master' ? 0.073 : 0.1;
+      const frameWidth = detail === 'master' ? 0.1 : 0.14;
       const left = [
         [p[0], p[1], p[2] + 0.067],
         [p[0] + frameWidth, p[1], p[2] + 0.067],
@@ -214,8 +240,20 @@ function lobby(out, detail) {
   for (const t of [0, 1]) {
     const p = wallPoint(t, 0);
     const q = wallPoint(t, 1);
-    const points = [[p[0], 0.62, wingSouth], p, q, [p[0], eaveHeight, wingSouth]];
+    const points = [[p[0], floorLevel, wingSouth], p, q, [p[0], eaveHeight, wingSouth]];
     strip(out, 'waveGlass', points, glass, t === 0);
+    strip(
+      out,
+      'support',
+      [
+        [p[0], lobbyFooting(p[0]), wingSouth],
+        [p[0], lobbyFooting(p[0]), p[2]],
+        p,
+        [p[0], floorLevel, wingSouth],
+      ],
+      floor,
+      t === 0,
+    );
   }
 }
 
@@ -223,20 +261,22 @@ function lantern(out, detail) {
   const facets = detail === 'master' ? 24 : detail === 'district' ? 16 : 10;
   const center = entranceCenter;
   const shells = [
-    [0.6, 7.7],
-    [3.2, 7.5],
-    [9.3, 5.76],
-    [14.15, 4.2],
+    [0.12, 4.25],
+    [3.1, 4.25],
+    [4.8, 4.3],
+    [7.5, 3.35],
+    [11.2, 2.02],
+    [16.5, 0.12],
   ];
   const rim = (y, r) => radialRing(y, r, r, facets, center, Math.PI / 2);
   for (let i = 0; i < shells.length - 1; i++) {
     const bottom = rim(...shells[i]);
     const top = rim(...shells[i + 1]);
-    const opening = i === 0 ? Math.ceil(facets / 12) : 0;
-    for (let k = opening; k < facets - opening; k++) {
+    for (let k = 0; k < facets; k++) {
+      if (i === 0 && Math.abs(Math.cos(((k + 0.5) / facets) * Math.PI * 2)) > 0.85) continue;
       const next = (k + 1) % facets;
       const q = [bottom[k], bottom[next], top[next], top[k]];
-      strip(out, 'coneGlass', q, glassColor);
+      strip(out, i === 0 ? 'vestibuleGlass' : 'coneGlass', q, i === 0 ? darkGlass : glassColor);
       if (detail === 'skyline') continue;
       // Flat bars run with the cone generators instead of slicing across the glazing.
       const interpolate = (a, b, t) => a.map((value, j) => value + (b[j] - value) * t);
@@ -254,9 +294,22 @@ function lantern(out, detail) {
       strip(out, 'metal', frame, trim);
     }
   }
-  loft(out, 'metal', [rim(14.15, 4.27), rim(14.56, 4.18)], trim);
+  loft(out, 'metal', [rim(3.07, 4.22), rim(4.44, 9.35), rim(4.68, 9.36), rim(4.97, 4.35)], trim);
+  loft(out, 'metal', [rim(16.35, 0.14), rim(16.57, 0.05)], trim);
+  const [x, z] = center;
+  box(out, 'support', [x - 2.95, -0.55, z - 11.3], [x + 2.95, floorLevel, z + 4.7], floor);
+  box(out, 'metal', [x - 2.98, 3.1, z - 11.2], [x + 2.98, 3.23, z - 7.4], trim);
   if (detail !== 'skyline') {
-    box(out, 'support', [41.8, 0, 34.8], [50.2, 0.65, 37.9], floor);
+    for (const side of [-1, 1]) {
+      const edge = x + side * 2.95;
+      box(
+        out,
+        'coneGlass',
+        [edge - 0.035, floorLevel, z - 10.8],
+        [edge + 0.035, 3.11, z - 2.8],
+        glassColor,
+      );
+    }
   }
 }
 
@@ -267,7 +320,7 @@ function visibleInterior(out, detail) {
     [-32, 19.1, 10.4, 12.4],
   ]) {
     const ring = (h, r) => radialRing(h, r, r, facets, [x, z]);
-    loft(out, 'concrete', [ring(0.62, 2.45), ring(y, diameter / 2)], cone);
+    loft(out, 'concrete', [ring(floorLevel, 2.45), ring(y, diameter / 2)], cone);
     loft(out, 'metal', [ring(y, diameter / 2 + 0.17), ring(y + 0.31, diameter / 2 + 0.14)], trim);
   }
 }

@@ -24,7 +24,132 @@ interface Part {
   normals: number[];
   uvs: number[];
   colors: number[];
+  /** Each vertex's night row (`setNightRow`). */
+  rows: number[];
   indices: number[];
+  /**
+   * The part's whole content once other builders' geometry is appended to it (`append`); the
+   * arrays above are then empty. See `MergedPart`.
+   */
+  merged: MergedPart | undefined;
+}
+
+type TypedNumbers = Float64Array | Uint32Array | Uint8Array;
+
+/** A typed array that grows by doubling, read through `view()`. */
+class GrowableNumbers<T extends TypedNumbers> {
+  private data: T;
+  length: number;
+
+  /** `initial` is the content to start from, used in place until it grows. */
+  constructor(
+    private readonly create: (length: number) => T,
+    initial?: T,
+  ) {
+    this.data = initial ?? create(0);
+    this.length = initial?.length ?? 0;
+  }
+
+  private reserve(count: number): void {
+    const needed = this.length + count;
+    if (needed <= this.data.length) return;
+    const next = this.create(Math.max(needed, this.data.length * 2, 1024));
+    next.set(this.data.subarray(0, this.length));
+    this.data = next;
+  }
+
+  /** Append `values`, each plus `add`. */
+  addAll(values: ArrayLike<number>, add = 0): void {
+    this.reserve(values.length);
+    if (add === 0) this.data.set(values, this.length);
+    else {
+      const data = this.data;
+      const start = this.length;
+      for (let i = 0; i < values.length; i++) data[start + i] = (values[i] as number) + add;
+    }
+    this.length += values.length;
+  }
+
+  view(): T {
+    return this.data.subarray(0, this.length) as T;
+  }
+}
+
+type PartArrays<T> = Record<'positions' | 'normals' | 'uvs' | 'colors' | 'rows' | 'indices', T>;
+
+const float64 = (length: number): Float64Array => new Float64Array(length);
+const uint8 = (length: number): Uint8Array => new Uint8Array(length);
+const uint32 = (length: number): Uint32Array => new Uint32Array(length);
+
+/**
+ * A part kept in typed arrays: one that other builders' geometry is merged into (`append`: every
+ * building of a batch, one at a time), or one kept while many more are built (`compact`). In
+ * plain arrays a batch's merged parts grew to millions of numbers inside the JavaScript heap,
+ * every outgrown copy of them old-generation garbage, and its kept buildings outlived the young
+ * generation to become more of it. A browser page's isolates (its main thread and every worker)
+ * share one 4 GiB pointer-compression cage, which five generation workers' garbage helped fill
+ * until the page ran out of memory ("Out of Memory" after ten minutes over Rome). Typed arrays
+ * keep their contents outside it. Positions, normals and UVs stay doubles, so every value is the
+ * one the plain arrays held; colors, night rows and indices are small integers.
+ */
+class MergedPart {
+  readonly positions: GrowableNumbers<Float64Array>;
+  readonly normals: GrowableNumbers<Float64Array>;
+  readonly uvs: GrowableNumbers<Float64Array>;
+  readonly colors: GrowableNumbers<Uint8Array>;
+  readonly rows: GrowableNumbers<Uint8Array>;
+  readonly indices: GrowableNumbers<Uint32Array>;
+
+  constructor(initial?: {
+    positions: Float64Array;
+    normals: Float64Array;
+    uvs: Float64Array;
+    colors: Uint8Array;
+    rows: Uint8Array;
+    indices: Uint32Array;
+  }) {
+    this.positions = new GrowableNumbers(float64, initial?.positions);
+    this.normals = new GrowableNumbers(float64, initial?.normals);
+    this.uvs = new GrowableNumbers(float64, initial?.uvs);
+    this.colors = new GrowableNumbers(uint8, initial?.colors);
+    this.rows = new GrowableNumbers(uint8, initial?.rows);
+    this.indices = new GrowableNumbers(uint32, initial?.indices);
+  }
+
+  /** Append one part's content, its indices moved past the vertices already here. */
+  add(source: Readonly<PartArrays<ArrayLike<number>>>): void {
+    const offset = this.positions.length / 3;
+    this.positions.addAll(source.positions);
+    this.normals.addAll(source.normals);
+    this.uvs.addAll(source.uvs);
+    this.colors.addAll(source.colors);
+    this.rows.addAll(source.rows);
+    this.indices.addAll(source.indices, offset);
+  }
+
+  content(): PartArrays<TypedNumbers> {
+    return {
+      positions: this.positions.view(),
+      normals: this.normals.view(),
+      uvs: this.uvs.view(),
+      colors: this.colors.view(),
+      rows: this.rows.view(),
+      indices: this.indices.view(),
+    };
+  }
+}
+
+/** A part's arrays, wherever it keeps them. */
+function contentOf(part: Part): PartArrays<ArrayLike<number>> {
+  return part.merged?.content() ?? part;
+}
+
+function positionCount(part: Part): number {
+  return part.merged?.positions.length ?? part.positions.length;
+}
+
+function indexCount(part: Part): number {
+  return part.merged?.indices.length ?? part.indices.length;
 }
 
 export interface BuilderMark {
@@ -60,8 +185,19 @@ export function normalize3(v: Vec3): Vec3 {
 
 export class MeshBufferBuilder {
   private readonly parts = new Map<string, Part>();
+  /** The night row every vertex emitted from now on carries (0 by default). */
+  private nightRow = 0;
 
-  private part(slot: MaterialSlot, ref: string): Part {
+  /**
+   * Who lives behind the windows of what is emitted next, as a night row 0-15 (a renderer's
+   * occupancy schedule: homes, offices, shops, late hours). 0 by default; a buffer whose
+   * vertices are all 0 carries no rows at all.
+   */
+  setNightRow(row: number): void {
+    this.nightRow = Math.max(0, Math.min(15, Math.round(row)));
+  }
+
+  private slotPart(slot: MaterialSlot, ref: string): Part {
     const key = materialKey(slot, ref);
     let part = this.parts.get(key);
     if (part === undefined) {
@@ -73,11 +209,39 @@ export class MeshBufferBuilder {
         normals: [],
         uvs: [],
         colors: [],
+        rows: [],
         indices: [],
+        merged: undefined,
       };
       this.parts.set(key, part);
     }
     return part;
+  }
+
+  /** A part to emit faces into: plain arrays, taken back from a merge if it had one. */
+  private part(slot: MaterialSlot, ref: string): Part {
+    const part = this.slotPart(slot, ref);
+    if (part.merged !== undefined) this.unmerge(part);
+    return part;
+  }
+
+  /** Return a merged part's content to its plain arrays, for editing (no builder does today). */
+  private unmerge(part: Part): void {
+    const merged = part.merged;
+    if (merged === undefined) return;
+    const content = merged.content();
+    part.positions = Array.from(content.positions);
+    part.normals = Array.from(content.normals);
+    part.uvs = Array.from(content.uvs);
+    part.colors = Array.from(content.colors);
+    part.rows = Array.from(content.rows);
+    part.indices = Array.from(content.indices);
+    part.merged = undefined;
+  }
+
+  /** Every part in plain arrays, before reading or rewriting what was emitted. */
+  private editable(): void {
+    for (const part of this.parts.values()) if (part.merged !== undefined) this.unmerge(part);
   }
 
   private pushVertex(part: Part, p: Vec3, n: Vec3, uv: Vec2, color: RGB): number {
@@ -88,6 +252,7 @@ export class MeshBufferBuilder {
     if (scale === undefined) part.uvs.push(uv[0], uv[1]);
     else part.uvs.push(uv[0] / scale[0], uv[1] / scale[1]);
     part.colors.push(toByte(color[0]), toByte(color[1]), toByte(color[2]));
+    part.rows.push(this.nightRow);
     return index;
   }
 
@@ -96,7 +261,7 @@ export class MeshBufferBuilder {
    * before emitting a building's faces so each texture repeats at its authored scale.
    */
   setUvScale(slot: MaterialSlot, ref: string, scale: [number, number] | undefined): void {
-    this.part(slot, ref).uvScale = scale;
+    this.slotPart(slot, ref).uvScale = scale;
   }
 
   addTriangle(
@@ -157,6 +322,7 @@ export class MeshBufferBuilder {
       part.normals.push(n[0], n[1], n[2]);
       part.uvs.push(0, 0);
       part.colors.push(r, g, b);
+      part.rows.push(this.nightRow);
     }
     for (let i = 0; i + 2 < indices.length; i += 3) {
       const ia = indices[i] as number;
@@ -237,36 +403,103 @@ export class MeshBufferBuilder {
     return true;
   }
 
-  /** Merge already generated geometry, preserving per-building UVs and vertex colors. */
+  /**
+   * Merge already generated geometry, preserving per-building UVs and vertex colors. The parts
+   * it lands in keep their content in typed arrays from then on (see `MergedPart`).
+   */
   append(source: MeshBufferBuilder): void {
     for (const sourcePart of source.parts.values()) {
-      if (sourcePart.indices.length === 0) continue;
-      const target = this.part(sourcePart.slot, sourcePart.ref);
-      const offset = target.positions.length / 3;
-      for (const value of sourcePart.positions) target.positions.push(value);
-      for (const value of sourcePart.normals) target.normals.push(value);
-      for (const value of sourcePart.uvs) target.uvs.push(value);
-      for (const value of sourcePart.colors) target.colors.push(value);
-      for (const value of sourcePart.indices) target.indices.push(value + offset);
+      if (indexCount(sourcePart) === 0) continue;
+      const target = this.slotPart(sourcePart.slot, sourcePart.ref);
+      let merged = target.merged;
+      if (merged === undefined) {
+        merged = new MergedPart();
+        // Faces emitted here before stay first, as they were.
+        if (target.positions.length > 0 || target.indices.length > 0) {
+          merged.add(target);
+          target.positions = [];
+          target.normals = [];
+          target.uvs = [];
+          target.colors = [];
+          target.rows = [];
+          target.indices = [];
+        }
+        target.merged = merged;
+      }
+      merged.add(contentOf(sourcePart));
+    }
+  }
+
+  /**
+   * Move what was emitted into typed arrays (see `MergedPart`), one buffer of each kind for the
+   * whole builder: for a builder held while many more are built, as a batch holds every
+   * building's simplified form until it chooses the detailed one. Emitting into a part again
+   * returns it to plain arrays first.
+   */
+  compact(): void {
+    let floats = 0;
+    let bytes = 0;
+    let ints = 0;
+    for (const part of this.parts.values()) {
+      if (part.merged !== undefined) continue;
+      floats += part.positions.length + part.normals.length + part.uvs.length;
+      bytes += part.colors.length + part.rows.length;
+      ints += part.indices.length;
+    }
+    if (floats + bytes + ints === 0) return;
+    const floatData = new Float64Array(floats);
+    const byteData = new Uint8Array(bytes);
+    const intData = new Uint32Array(ints);
+    let floatAt = 0;
+    let byteAt = 0;
+    let intAt = 0;
+    const takeFloats = (values: readonly number[]): Float64Array => {
+      floatData.set(values, floatAt);
+      floatAt += values.length;
+      return floatData.subarray(floatAt - values.length, floatAt);
+    };
+    const takeBytes = (values: readonly number[]): Uint8Array => {
+      byteData.set(values, byteAt);
+      byteAt += values.length;
+      return byteData.subarray(byteAt - values.length, byteAt);
+    };
+    for (const part of this.parts.values()) {
+      if (part.merged !== undefined) continue;
+      if (part.positions.length === 0 && part.indices.length === 0) continue;
+      intData.set(part.indices, intAt);
+      intAt += part.indices.length;
+      part.merged = new MergedPart({
+        positions: takeFloats(part.positions),
+        normals: takeFloats(part.normals),
+        uvs: takeFloats(part.uvs),
+        colors: takeBytes(part.colors),
+        rows: takeBytes(part.rows),
+        indices: intData.subarray(intAt - part.indices.length, intAt),
+      });
+      part.positions = [];
+      part.normals = [];
+      part.uvs = [];
+      part.colors = [];
+      part.rows = [];
+      part.indices = [];
     }
   }
 
   materialKeys(): string[] {
-    return [...this.parts.entries()]
-      .filter(([, part]) => part.indices.length > 0)
-      .map(([key]) => key);
+    return [...this.parts.entries()].filter(([, part]) => indexCount(part) > 0).map(([key]) => key);
   }
 
   mark(): BuilderMark {
     const lengths = new Map<string, [number, number]>();
     for (const [key, part] of this.parts) {
-      lengths.set(key, [part.positions.length, part.indices.length]);
+      lengths.set(key, [positionCount(part), indexCount(part)]);
     }
     return { lengths };
   }
 
   /** Highest vertex emitted since a mark, without inspecting earlier buildings. */
   maxYSince(mark: BuilderMark): number {
+    this.editable();
     let max = Number.NEGATIVE_INFINITY;
     for (const [key, part] of this.parts) {
       for (let i = (mark.lengths.get(key)?.[0] ?? 0) + 1; i < part.positions.length; i += 3)
@@ -277,6 +510,7 @@ export class MeshBufferBuilder {
 
   /** Fit recently emitted geometry vertically; normals use the inverse scale. */
   transformYSince(mark: BuilderMark, origin: number, target: number, scale: number): void {
+    this.editable();
     for (const [key, part] of this.parts) {
       for (let i = mark.lengths.get(key)?.[0] ?? 0; i < part.positions.length; i += 3) {
         part.positions[i + 1] = target + ((part.positions[i + 1] as number) - origin) * scale;
@@ -293,6 +527,7 @@ export class MeshBufferBuilder {
   }
 
   rollback(mark: BuilderMark): void {
+    this.editable();
     for (const [key, part] of this.parts) {
       const saved = mark.lengths.get(key);
       const [positions, indices] = saved ?? [0, 0];
@@ -300,19 +535,20 @@ export class MeshBufferBuilder {
       part.normals.length = positions;
       part.uvs.length = (positions / 3) * 2;
       part.colors.length = positions;
+      part.rows.length = positions / 3;
       part.indices.length = indices;
     }
   }
 
   vertexCount(): number {
     let count = 0;
-    for (const part of this.parts.values()) count += part.positions.length / 3;
+    for (const part of this.parts.values()) count += positionCount(part) / 3;
     return count;
   }
 
   triangleCount(): number {
     let count = 0;
-    for (const part of this.parts.values()) count += part.indices.length / 3;
+    for (const part of this.parts.values()) count += indexCount(part) / 3;
     return count;
   }
 
@@ -320,13 +556,13 @@ export class MeshBufferBuilder {
   bytes(): number {
     const vertices = this.vertexCount();
     let indices = 0;
-    for (const part of this.parts.values()) indices += part.indices.length;
+    for (const part of this.parts.values()) indices += indexCount(part);
     return vertices * (12 + 12 + 8 + 3) + indices * 4;
   }
 
   groupCount(): number {
     let count = 0;
-    for (const part of this.parts.values()) if (part.indices.length > 0) count++;
+    for (const part of this.parts.values()) if (indexCount(part) > 0) count++;
     return count;
   }
 
@@ -336,7 +572,7 @@ export class MeshBufferBuilder {
 
   finalize(): MeshBuffers {
     const ordered = [...this.parts.values()]
-      .filter((part) => part.indices.length > 0)
+      .filter((part) => indexCount(part) > 0)
       .sort(
         (a, b) =>
           MATERIAL_SLOTS.indexOf(a.slot) - MATERIAL_SLOTS.indexOf(b.slot) ||
@@ -345,39 +581,52 @@ export class MeshBufferBuilder {
     let vertexTotal = 0;
     let indexTotal = 0;
     for (const part of ordered) {
-      vertexTotal += part.positions.length / 3;
-      indexTotal += part.indices.length;
+      vertexTotal += positionCount(part) / 3;
+      indexTotal += indexCount(part);
     }
     const positions = new Float32Array(vertexTotal * 3);
     const normals = new Float32Array(vertexTotal * 3);
     const uvs = new Float32Array(vertexTotal * 2);
     const colors = new Uint8Array(vertexTotal * 3);
+    const rows = new Uint8Array(vertexTotal);
+    let anyRow = false;
     const indices = new Uint32Array(indexTotal);
     const groups: MeshGroup[] = [];
     let vertexOffset = 0;
     let indexOffset = 0;
     for (const part of ordered) {
-      positions.set(part.positions, vertexOffset * 3);
-      normals.set(part.normals, vertexOffset * 3);
-      uvs.set(part.uvs, vertexOffset * 2);
-      colors.set(part.colors, vertexOffset * 3);
-      for (let index = 0; index < part.indices.length; index++) {
-        indices[indexOffset + index] = (part.indices[index] as number) + vertexOffset;
+      const content = contentOf(part);
+      positions.set(content.positions, vertexOffset * 3);
+      normals.set(content.normals, vertexOffset * 3);
+      uvs.set(content.uvs, vertexOffset * 2);
+      colors.set(content.colors, vertexOffset * 3);
+      const partRows = content.rows;
+      for (let v = 0; v < partRows.length; v++) {
+        const row = partRows[v] as number;
+        if (row !== 0) {
+          rows[vertexOffset + v] = row;
+          anyRow = true;
+        }
+      }
+      const partIndices = content.indices;
+      for (let index = 0; index < partIndices.length; index++) {
+        indices[indexOffset + index] = (partIndices[index] as number) + vertexOffset;
       }
       groups.push({
         start: indexOffset,
-        count: part.indices.length,
+        count: partIndices.length,
         slot: part.slot,
         materialRef: part.ref,
       });
-      vertexOffset += part.positions.length / 3;
-      indexOffset += part.indices.length;
+      vertexOffset += content.positions.length / 3;
+      indexOffset += partIndices.length;
     }
     return {
       positions,
       normals,
       uvs,
       colors,
+      ...(anyRow ? { rows } : {}),
       indices,
       groups,
       vertexCount: vertexTotal,

@@ -26,6 +26,45 @@ export interface EarthPerformanceTier {
    * through Balanced, then high and ultra, which also cast cloud shadows on the ground.
    */
   clouds: CloudQuality;
+  /**
+   * What the vehicle in hand reflects (`Renderer.setReflectionSubject`): its own surroundings from
+   * Balanced up, where a face of a small cube map every fourth frame while it moves (3-7 ms of
+   * main thread beside a P-51 on a busy airfield) fits; the shared sky map alone below.
+   */
+  reflections: 'sky' | 'surroundings';
+  /**
+   * Whether the camera lens a host asked for is drawn (`cameraLens`): High and Ultra only. Its
+   * finishing pass, and on a canvas with float depth the frame's buffers drawn a second time,
+   * cost more than the lower levels have to spare.
+   */
+  lens: boolean;
+  /**
+   * The forms night light takes (`earthNightBudget`): points of light at every tier, reaching
+   * farther from Balanced up and farthest at High and Ultra. Lights step down to a cheaper form;
+   * they never go out.
+   */
+  nightLights: EarthNightLights;
+}
+
+/** The steps of `EarthPerformanceTier.nightLights`, cheapest first. */
+export type EarthNightLights = 'glow' | 'spill' | 'full';
+
+/** What a `nightLights` step draws. */
+export interface EarthNightBudget {
+  /** How far lamps are drawn as points of light, meters (`setNightGlow`). */
+  glowReach: number;
+  /** Street lamps whose light lands, in the renderer's lamp field (`EarthNightLighting`). */
+  lamps: number;
+  /** Lit signs whose coloured light lands round them, and how far from the camera, m. */
+  accents: number;
+  accentReach: number;
+}
+
+/** The night light a `nightLights` step draws. */
+export function earthNightBudget(step: EarthNightLights): EarthNightBudget {
+  if (step === 'full') return { glowReach: 12_000, lamps: 1536, accents: 384, accentReach: 250 };
+  if (step === 'spill') return { glowReach: 6_000, lamps: 1024, accents: 128, accentReach: 120 };
+  return { glowReach: 3_000, lamps: 1024, accents: 0, accentReach: 0 };
 }
 const MIB = 1024 * 1024;
 const SPECS = [
@@ -159,6 +198,28 @@ export function earthAdmission(
   };
 }
 
+/**
+ * The low-memory profile's main-thread budget, arriving or not: a share of the frame, with no
+ * larger budget for an arrival and none for a backlog. Admitted work is where the page makes its
+ * garbage, and WebKit's heap grows by what is allocated while a collection runs and does not
+ * shrink back: an arrival over Seattle at the arrival budget (8 ms a frame) peaked 130 to 150 MB
+ * higher than at 2 ms, for ground that finished a few seconds sooner. The share (12% of the
+ * frame: 2 ms at 60 frames a second, to 6 ms at 20 and below) keeps a slow phone from being
+ * starved by its own frame rate; the time limit is what matters, not the bytes.
+ */
+export function earthLowMemoryAdmission(
+  backend: 'auto' | 'webgl' | 'webgpu' | undefined,
+  frameMs: number,
+): EarthAdmissionLimits {
+  const share = Number.isFinite(frameMs) && frameMs > 0 ? frameMs * 0.12 : 2;
+  // Half-millisecond steps: the caller sets limits only when the budget changes.
+  const milliseconds = Math.round(Math.max(2, Math.min(6, share)) * 2) / 2;
+  return {
+    maxBytes: 8 * MIB,
+    ...(backend === 'webgl' ? { maxMilliseconds: milliseconds } : {}),
+  };
+}
+
 /** A frame's streaming budget for an Earth view: `renderer.admission.setLimits` takes it. */
 export interface EarthAdmissionLimits {
   maxBytes: number;
@@ -272,6 +333,9 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
     },
     shadows: index >= 3 ? 'high' : index === 2 ? 'medium' : 'off',
     clouds: index >= 5 ? 'ultra' : index === 4 ? 'high' : index >= 2 ? 'medium' : 'low',
+    reflections: index >= 3 ? 'surroundings' : 'sky',
+    lens: index >= 4,
+    nightLights: index >= 4 ? 'full' : index >= 2 ? 'spill' : 'glow',
   };
 }
 
@@ -282,13 +346,15 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
 export function earthTerrainCacheBudget(
   budget: TerrainPyramidBudget,
   memoryBytes: number,
+  lowMemory = false,
 ): TerrainPyramidBudget {
   if (!(memoryBytes > 0) || !Number.isFinite(memoryBytes))
     throw new RangeError('Terrain memory budget must be finite and positive');
+  const floors = lowMemory ? LOW_MEMORY_LOADS : { tiles: 12, layers: 24 };
   return {
     ...budget,
-    maxConcurrentLoads: Math.max(12, budget.maxConcurrentLoads),
-    maxConcurrentLayerLoads: Math.max(24, budget.maxConcurrentLayerLoads),
+    maxConcurrentLoads: Math.max(floors.tiles, budget.maxConcurrentLoads),
+    maxConcurrentLayerLoads: Math.max(floors.layers, budget.maxConcurrentLayerLoads),
     maxResidentBytes: Math.max(budget.maxResidentBytes ?? 0, memoryBytes),
     maxResidentTiles: Math.max(
       budget.maxResidentTiles,
@@ -347,6 +413,43 @@ export function earthMemoryBudget(device: EarthDeviceMemory = browserDeviceMemor
   const mib = reported ? Math.min(768, Math.max(192, deviceMemory * 96)) : touch ? 256 : 512;
   return mib * MIB;
 }
+
+/**
+ * Whether to run the Earth view in its low-memory profile (`EarthViewOptions.lowMemory`): a
+ * touch-first device that does not report 8 GiB or more. Phones and tablets give a page far less
+ * memory than a desktop tab, and say nothing about it: Safari and the iOS web views report no
+ * `deviceMemory`, and iOS ends a web view's page the moment it passes its limit (about 1.5 GB on
+ * an iPhone 14 Pro Max, Dec 2026), with no warning the page could act on.
+ */
+export function earthLowMemoryDevice(device: EarthDeviceMemory = browserDeviceMemory()): boolean {
+  const { deviceMemory, touch } = device;
+  const large = deviceMemory !== undefined && Number.isFinite(deviceMemory) && deviceMemory >= 8;
+  return touch === true && !large;
+}
+
+/** `memoryBudget`'s default in the low-memory profile, bytes. */
+export const EARTH_LOW_MEMORY_BUDGET: number = 128 * MIB;
+
+/**
+ * Loads in flight in the low-memory profile (`earthTerrainCacheBudget`). Every tile or layer being
+ * read, decoded, generated and uploaded holds its intermediate buffers until it lands; at the
+ * desktop's 12 and 24 an arrival on a phone held hundreds of megabytes of them at once, and that
+ * burst (not what stayed on screen) is what crossed iOS's limit.
+ */
+const LOW_MEMORY_LOADS = { tiles: 4, layers: 6 } as const;
+/**
+ * In the low-memory profile: the scale of terrain's decoded map-tile caches (`decodedTileCache`).
+ * Each keeps whole tiles as objects on the page for the camera's return: over Seattle in flight
+ * a quarter of the default sizes held about 40 MiB less live data in WebKit, where every such
+ * megabyte costs the page more than two of its limit.
+ */
+export const LOW_MEMORY_TILE_CACHE: number = 0.25;
+/** In the low-memory profile: decoded height tiles the elevation source keeps (64 otherwise). */
+export const LOW_MEMORY_HEIGHT_TILES: number = 12;
+/** In the low-memory profile: ground past the view, its detail, and the warm cache's share. */
+const LOW_MEMORY_PERIPHERAL_DEGREES = 10;
+const LOW_MEMORY_PERIPHERAL_DETAIL = 0.25;
+const LOW_MEMORY_WARM_SHARE = 0.25;
 
 /** Ground kept loaded past each side of the view, degrees, so a turn reveals terrain at once. */
 const PERIPHERAL_DEGREES = 20;
@@ -410,18 +513,21 @@ const REFINEMENT_RESERVE = 0.1;
 export function earthTerrainBudget(
   base: TerrainPyramidBudget,
   memoryBudget: number,
+  lowMemory = false,
 ): TerrainPyramidBudget {
+  // The low-memory profile keeps less ground the camera cannot see: a narrower, coarser margin
+  // past the view, no surround, and a smaller warm cache.
   return {
     ...base,
     hysteresis: SELECTION_HYSTERESIS,
     refinementReserve: REFINEMENT_RESERVE,
-    peripheralDegrees: PERIPHERAL_DEGREES,
-    peripheralDetail: PERIPHERAL_DETAIL,
-    ...(base.maxSelectedTiles >= SURROUND_MIN_TILES
+    peripheralDegrees: lowMemory ? LOW_MEMORY_PERIPHERAL_DEGREES : PERIPHERAL_DEGREES,
+    peripheralDetail: lowMemory ? LOW_MEMORY_PERIPHERAL_DETAIL : PERIPHERAL_DETAIL,
+    ...(!lowMemory && base.maxSelectedTiles >= SURROUND_MIN_TILES
       ? { surroundDetail: SURROUND_DETAIL, surroundDistance: SURROUND_DISTANCE }
       : {}),
     maxResidentBytes: Math.max(base.maxResidentBytes ?? 0, memoryBudget),
-    maxHiddenBytes: Math.round(memoryBudget * WARM_SHARE),
+    maxHiddenBytes: Math.round(memoryBudget * (lowMemory ? LOW_MEMORY_WARM_SHARE : WARM_SHARE)),
     maxResidentTiles: Math.max(
       base.maxResidentTiles,
       Math.min(MAX_RESIDENT_TILES, Math.round(memoryBudget / MIB)),
@@ -429,9 +535,17 @@ export function earthTerrainBudget(
   };
 }
 
-/** Generated buildings kept in CPU memory: what a tile's return needs after leaving the cache. */
-export function earthWorldgenCacheBytes(tierBytes: number, memoryBudget: number): number {
-  return Math.max(tierBytes, memoryBudget / 4);
+/**
+ * Generated buildings kept in CPU memory: what a tile's return needs after leaving the cache. In
+ * the low-memory profile it is the tier's own allowance, no more (a returning tile is generated
+ * again rather than kept).
+ */
+export function earthWorldgenCacheBytes(
+  tierBytes: number,
+  memoryBudget: number,
+  lowMemory = false,
+): number {
+  return lowMemory ? Math.min(tierBytes, memoryBudget / 8) : Math.max(tierBytes, memoryBudget / 4);
 }
 
 /**

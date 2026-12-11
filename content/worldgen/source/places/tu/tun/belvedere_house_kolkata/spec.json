@@ -6,40 +6,48 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 88.33335,
-    "latitude": 22.53311944
+    "longitude": 88.33329677581787,
+    "latitude": 22.533240189036405
   },
-  "visualBrief": "Pale raised colonial mansion with a broad sandstone stair, tall classical porch columns, green arched windows and cornice balustrades.",
+  "visualBrief": "The raised Italianate house with stacked classical colonnades at the grand south stair, distinct north entrance, shuttered windows and an asymmetrical historic wing system.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z points south to the broader restored entrance stairs. The older north entrance is on the opposite side.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "origin": "Fitted model axis between the north and south porticoes"
   },
   "sourceFacts": {
     "heritageGrade": "I",
     "estateAreaAcres": 30,
     "documentedRestorationUse": "Museum of Word"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original geometry fitted to the retained building ring, observed roofs and the double-height south portico photograph.",
   "referencePages": [
     "https://www.kmcgov.in/KMCPortal/downloads/HCC89_27_08_2022.pdf#page=1",
     "https://cpwd-qa.cpwdcld.net/documents/126193/620b23c9-2531-f363-dd8c-d84fb9ebd0de#page=31",
     "https://www.incredibleindia.gov.in/en/west-bengal/kolkata/national-library",
     "https://www.telegraphindia.com/amp/west-bengal/national-library-skids-on-colour/cid/1723905",
     "https://gyanganga.ai/admin/fileupload/20%20Report_Kolkata_Part-III.pdf#page=94",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://www.telegraphindia.com/my-kolkata/news/yesterdate-this-day-from-kolkatas-past-march-21-1836/cid/2008243",
+    "https://www.thestatesman.com/opinion/oddity-at-belvedere-1502724829.html",
+    "https://indianexpress.com/article/research/capturing-history-thats-off-limits-for-public-anirban-mitra-on-his-latest-photo-collection-of-bengals-colonial-mansions-9960283/",
+    "https://www.pmindia.gov.in/en/news_updates/pm-dedicates-four-refurbished-heritage-buildings-in-kolkata-to-the-nation/",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      88.33335,
-      22.53311944
+      88.33329677581787,
+      22.533240189036405
     ],
-    "heading": 0,
+    "heading": -0.0215,
     "groundModelY": 0,
     "source": "https://gyanganga.ai/admin/fileupload/20%20Report_Kolkata_Part-III.pdf#page=94",
     "sourceDocument": "site-reference.json",
-    "note": "INTACH documents the historic National Library building at 1A Belvedere Road. The anchor is its reported decimal coordinate. CPWD documents north and south approaches, and restoration photographs identify the southern staircase. The original mansion footprint remains to be fitted at the quoted site."
+    "note": "Retained map polygons and current aerial photographs align the old mansion, connected wings and contrasting north and south approaches. The nearby Bhasha Bhavan and other independent campus buildings are preserved.",
+    "elevation": 12.22,
+    "datum": "sea-level"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -77,90 +85,102 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "plaster": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.68,
+        "metallic": 0
+      },
+      "pane": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.6,
+        "metallic": 0
+      }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The overall dimensions, column spacing, stair runs and bay geometry are photo-based approximations. The model represents the old Belvedere House and excludes Bhasha Bhawan and estate buildings.",
-    "The exterior shows simplified capitals, smooth plaster and louver tones. Stucco reliefs, interior stairs and the displayed exhibition are outside the model."
+    "Central portico proportions, stair widths and roof heights are medium-fi estimates derived from registered photographs. The modeled historic wing heights and minor openings are simplified.",
+    "Modern library buildings, garden furniture, exhibition interiors and inaccessible carved detail are outside the model."
   ],
   "qaCameras": [
     {
       "name": "southern-overview",
       "position": [
-        47,
-        31,
-        70
+        82,
+        52,
+        117
       ],
       "lookAt": [
-        0,
+        9,
+        10,
+        7
+      ],
+      "fov": 45
+    },
+    {
+      "name": "grand-south-stair",
+      "position": [
+        2,
+        2.1,
+        79
+      ],
+      "lookAt": [
+        1,
+        9,
+        40
+      ],
+      "fov": 56
+    },
+    {
+      "name": "north-stair",
+      "position": [
+        -0.8,
+        2,
+        -53
+      ],
+      "lookAt": [
+        -0.5,
         7,
-        3
+        -29
       ],
-      "fov": 48
-    },
-    {
-      "name": "grand-stair",
-      "position": [
-        -12,
-        6,
-        43
-      ],
-      "lookAt": [
-        0,
-        8.3,
-        12
-      ],
-      "fov": 61
-    },
-    {
-      "name": "north-approach",
-      "position": [
-        -47,
-        24,
-        -66
-      ],
-      "lookAt": [
-        0,
-        7,
-        -5
-      ],
-      "fov": 53
-    },
-    {
-      "name": "porticoes-and-roof",
-      "position": [
-        30,
-        78,
-        23
-      ],
-      "lookAt": [
-        0,
-        6,
-        0
-      ],
-      "fov": 59
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    66.80000305175781,
-    15.300000190734863,
-    48.400001525878906
+    114.9640007019043,
+    21.37999987602234,
+    97.69000244140625
   ],
   "actualBounds": {
     "min": [
-      -33.400001525878906,
-      0,
-      -24.200000762939453
+      -43.71699905395508,
+      -1.5499999523162842,
+      -37.678001403808594
     ],
     "max": [
-      33.400001525878906,
-      15.300000190734863,
-      24.200000762939453
+      71.24700164794922,
+      19.829999923706055,
+      60.012001037597656
     ]
   },
   "sharedSurfaces": [
@@ -181,10 +201,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8912,
-    "vertices": 18152,
+    "triangles": 13026,
+    "vertices": 25822,
     "materials": 4,
-    "bytes": 763192,
-    "sha256": "sha256:10dff09ea07ca744b4353b47fbe7e34ce98fb09c2a971b4f7eea0e67383cd9d2"
+    "bytes": 1088704,
+    "sha256": "sha256:6d27f8c9162adc23d0175e5f07d41641e00ccf8455a4dfa2baf50f6fe3e59cf1"
   }
 }

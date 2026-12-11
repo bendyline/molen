@@ -1,11 +1,99 @@
 {
-  "id":"world_one_mumbai","title":"World One","category":"residential tower",
-  "visualBrief":"Completed Mumbai residential tower with a broad cloverleaf lower shaft, stacked rounded setbacks, recessed smoky glazing, thin balcony ribbons and a raised asymmetric crown.",
-  "axes":{"up":"+Y up","longitudinal":"+X across the glazed canopy","front":"+Z toward the shared entry court, roughly southeast","origin":"Ground under the lower tower footprint"},
-  "facts":{"architecturalHeightMeters":280.2,"publishedFloors":76,"completedYear":2020,"exteriorTiers":3,"lowerPlan":"cloverleaf","upperPlan":"kidney-shaped"},
-  "geographic":{"status":"draft","anchor":[72.8264682,19.0029268],"heading":0.9,"groundModelY":0,"source":"https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Mumbai","note":"Building-specific coordinate in the Mumbai tower inventory, cross-checked against the separate World View pin. +Z is aimed approximately toward the shared court described by the architect. The older World One article pin lies about 70 m away and is shared by an unrelated development entry, so the native footprint, court bearing and ground contact need confirmation."},
-  "limitations":["The completed 280.2 m height and three-tier plan family follow published sources. Floor-band rhythm, amenity setbacks, lobe widths, panel grid and crown profile are approximated from exterior observation.","World View, World Crest, courtyard and shared basement are outside this individual tower model.","Standard-viewer terrain tile 15/23012/14621 is absent from the local cache."],
-  "documents":["geometry-review.md","preview.png"],
-  "preview":{"position":[128,182,257],"lookAt":[0,138,0],"fov":58},
-  "cameras":[{"name":"entry-canopy","position":[34,9,66],"lookAt":[0,26,15],"fov":56},{"name":"balcony-grid","position":[78,119,-94],"lookAt":[0,131,0],"fov":52},{"name":"tiered-crown","position":[91,308,121],"lookAt":[0,227,0],"fov":49}]
+  "id": "world_one_mumbai",
+  "title": "World One",
+  "category": "residential tower",
+  "visualBrief": "Completed Mumbai residential tower with a three-lobed lower shaft, a two-lobed kidney-shaped upper shaft, gray-blue glazing, pale balcony ribbons and an asymmetric crown.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X across the glazed canopy",
+    "front": "+Z toward the shared entry court, east-northeast",
+    "origin": "Tower core and entrance court datum"
+  },
+  "facts": {
+    "architecturalHeightMeters": 280.2,
+    "publishedFloors": 76,
+    "completedYear": 2020,
+    "exteriorTiers": 2,
+    "lowerPlan": "cloverleaf",
+    "upperPlan": "kidney-shaped"
+  },
+  "geographic": {
+    "status": "draft",
+    "anchor": [
+      72.82644640673885,
+      19.002298139999553
+    ],
+    "heading": 1.7590177795593056,
+    "elevationMeters": 10.2,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/507222815",
+    "note": "The measured Lower Parel tower footprint sets the placement. The glass canopy faces the architect’s circular entry court. Preserve the neighboring towers and shared podium."
+  },
+  "limitations": [
+    "CTBUH gives the completed 280.2 m architectural height. The architect’s plans establish the two main volumes. The mapped part puts the shorter lobe near 180 m; this cut height, crown curve and panels are approximations.",
+    "The shared podium and entry court remain surrounding map context. World View and World Crest retain independent footprints.",
+    "The entrance grade derives from sampled Mapzen terrain and a visual check of the authored ground connection. There is no surveyed lobby-floor elevation."
+  ],
+  "documents": [
+    "geometry-review.md",
+    "preview.png",
+    "map-frame.json"
+  ],
+  "preview": {
+    "position": [
+      128,
+      182,
+      257
+    ],
+    "lookAt": [
+      0,
+      138,
+      0
+    ],
+    "fov": 58
+  },
+  "cameras": [
+    {
+      "name": "entry-canopy",
+      "position": [
+        34,
+        9,
+        66
+      ],
+      "lookAt": [
+        0,
+        26,
+        15
+      ],
+      "fov": 56
+    },
+    {
+      "name": "balcony-grid",
+      "position": [
+        78,
+        119,
+        -94
+      ],
+      "lookAt": [
+        0,
+        131,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "tiered-crown",
+      "position": [
+        91,
+        308,
+        121
+      ],
+      "lookAt": [
+        0,
+        227,
+        0
+      ],
+      "fov": 49
+    }
+  ]
 }

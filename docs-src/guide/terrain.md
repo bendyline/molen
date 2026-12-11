@@ -387,6 +387,18 @@ visible mesh between vertices. Both return `undefined` outside displayed terrain
 cover, bridges and model-owned openings still require collision against their visible geometry;
 the Earth view combines rendered terrain heights with those collision queries for walking and driving.
 
+A height is only as good as the tile it is read from. While a view streams in, the first tile to
+answer can be as wide as a continent: its triangles are chords under the planet's curve, and a
+height read between vertices 150 km apart is hundreds of meters under the surface.
+`stream.surfaceSpacingAt(x, z)` returns the meters between the vertices of the ground that
+`sampleSurfaceHeight` reads at a point (`undefined` where it reads none), and
+`stream.surfaceRefiningAt(x, z)` is true while the view has selected finer ground there than the
+reading comes from. Before placing something at a height above the ground, such as an aircraft at
+an altitude, wait while the spacing is wide and finer ground is coming, with a limit of your own
+for a tile that never loads. The Earth view starts a flight once the ground under it is a
+kilometer or finer or is all the view has selected there, or after eight seconds with what there
+is.
+
 For moving cameras, `stream.update(view, futureViews)` accepts optional predicted views, nearest
 in time first. It prepares a bounded set of future leaves, semantic layers and GPU resources in
 the hidden resident cache without changing the current selection. Omit the second argument to
@@ -463,6 +475,26 @@ host that updates only while the camera moves still gets full detail when it sto
 `cameraSpeed` and `speedLevel`, and counts ground in view that changed level: `refinedInView` as
 detail arrives, `coarsenedInView` as it is given up, which reads as popping.
 
+Layers that change hands between levels dissolve instead of popping. When a visibility pass shows
+some tiles' layers and hides others, the layers that are leaving keep drawing as they fade out and
+the layers that are arriving fade in, over `fadeMilliseconds` (default 400). Examples are a
+parent's buildings giving way to its four children's, and detail arriving on ground that is
+already shown. Both draw through screen-door twins of their materials: a fixed dither pattern
+gives each pixel to one level or the other, in complementary halves of the pattern, so no pixel
+shows both or neither. Nothing is sorted or blended, depth is written as usual, and while a fade
+runs both levels cast shadows.
+
+- A tile whose layer is fading out stays on screen until the fade ends.
+- A ground cover fading in does not hide the bare ground under it until it is whole.
+- A pass fades only when every layer it changes can fade. Otherwise all of its changes apply at
+  once, so one level never draws whole over the other half drawn.
+- A layer wanted back while it fades out shows whole again at once. A layer that fades in and is
+  then wanted hidden goes at once.
+
+Fades need `prepareObject`, the renderer's preparation, which builds each material's twin ahead
+of time. Until a twin is built, a change is a cut, and `fadeMilliseconds: 0` turns fades off. The
+twins are WebGL shaders, so under WebGPU every change is a cut.
+
 With `shadows: true` every tile surface and layer mesh receives sun shadows, and layer meshes
 taller than `shadowCasterHeight` (default 1.5 m: buildings, trees, landmarks) cast them. A layer
 marks draped parts with `userData.shadowCaster = false` (inherited by their children; landcover,
@@ -511,7 +543,12 @@ classes). Mapped outlines and retrieved agriculture cells win wherever they lie:
 and wildlife reads it only where nothing mapped names the ground. Classified farmland and urban
 areas stay at the coarse levels (fields would be ruled across villages from a kilometre-scale
 raster), and human-feature tiles never get the cover: building infill keeps clear of non-open land,
-and a kilometre-scale polygon over a village would stop its houses being invented.
+and a kilometre-scale polygon over a village would stop its houses being invented. Classified
+woodland (`TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES`: forest, wood) also paves over with building
+coverage, as unmapped ground does (`urbanGround`): the zoom-7 cover over a city in a wooded region
+says forest (all of Seattle, downtown included), and drawn as forest it left a green margin
+between every sidewalk and building line. Classified scrub and grassland keep their class, since
+scatter's shrub crowns and the turf mask read a polygon's class alone.
 
 A package whose features include `poi` also gets the map's place labels, in the tile's `places`
 (`TerrainPlaceFeature`): settlements (cities, towns, villages, hamlets) and their districts
@@ -565,8 +602,10 @@ classification render in separate layers; set it to `0` for a bare elevation sur
 Every water vertex carries a `waterShore` attribute: its distance from the waterline, how exposed
 that shore is (a sea beach most, a lake's quay least) and which way the shore lies. The water
 materials draw lighter shallows near the shore, foam at the water's edge that swells as each wave
-arrives, and on exposed shores lines of breaking surf that roll in parallel to the shore, all
-within 40 m of it. Geometry without the attribute reads as open water. Beaches also get a band of
+arrives, and on the open sea's shores lines of breaking surf that roll in parallel to the shore,
+all within 40 m of it. Lakes, ponds, rivers and harbor basins (even those at sea level, by their
+mapped class) only lap at their edges, with fainter foam. Geometry without the attribute reads as
+open water. Beaches also get a band of
 wet sand above the waterline.
 
 Map water has no bed (the ground under it is cut away, and the elevation there is the water's
@@ -600,6 +639,36 @@ samples cannot lift it onto its banks. For projected Earth, pass `seaLevel` in t
 river, and draws at one level 1.5 m above sea level in every tile. Coastal elevation is noisy
 around zero and bathymetry differs from tile to tile, so a sampled level would let the ground poke
 through and step at tile seams.
+
+Read tile by tile, that level holds only where the elevation is hydro-flattened, flat under every
+lake. Global elevation often is not: where a radar survey had no return from calm water the hole
+was filled from the hills around it, and coastal lagoons take the sea's bathymetry. One such
+lagoon read -30 m in half of it and +96 m in the other, its tiles drew it at four different
+levels walled off from each other, and the ground drawn up to its shore climbed the fill in
+cliffs. Pass `waterStages` to `createTerrainPackageSemanticLayers` (the Earth view does) to give
+standing water (lakes, ponds, reservoirs, lagoons; not the sea, rivers or pools) one level for
+the whole body:
+
+- The body is read from the finest feature tiles the package has, from the tile holding it and
+  each tile across an edge it reaches, so every tile of a lake reads the same outline at the same
+  points. A body wider than nine tiles is read a level up, at most three; one wider still, and
+  every body in tiles more than two levels coarser than the finest, takes the tile's own reading.
+- Where the inside is level (its quartiles within 2 m) the level is its lower quartile. Where it
+  is not, the water stands no higher than the lowest tenth of the dry ground around it, read four
+  elevation cells out.
+- Water at or below `seaLevel` is the sea's, unless its shores lie below sea level too: a basin
+  such as the Dead Sea keeps its own level.
+
+The returned `waterStages.transformHeightfield` goes on the stream before road grading: in tiles
+from the feature tiles' finest level on, it brings the ground under staged water down to its
+level. A fill spills past the mapped shore (one ran 85 m past it in a corner), so around a body
+whose inside is not level the ground within six elevation cells of the shore stands no higher
+than its `bank` (the lower quartile of its shore), then no higher than a slope that steepens to
+the vertical over six more cells, so it meets the hills behind without a step. Road grading and
+tunnels read that same ground (`waterStages.correctReferenceGround`, composed for you), or the
+shore road would climb the fill again. `terrainWaterStageOf(polygon)` returns the level staged for
+a polygon of a staged tile, and `terrainWaterSurfaceHeight` draws it. `exclude` leaves water a host
+stages itself as it is, as the Earth view does for the `water-features` document's entries.
 
 The opposite split works too: when the terrain refines past a sidecar's last level (a zoom-13 vector
 archive under zoom-14 elevation), the finer tiles overzoom the sidecar's finest tiles by default.
@@ -710,6 +779,21 @@ Pick a level and a power-of-two resolution whose cells nest in the terrain tiles
 its footprints. The grid is an observation, not a rendering recipe; worldgen's building infill is
 its reader (see [worldgen](worldgen.md)). Name the dataset's license in `attribution`.
 
+The ground reads it too. Urban ground (`urbanGround`: unmapped ground and the broad urban uses)
+paves over by `terrainUrbanGroundCoverage`, the footprints' coverage raised cell by cell to the
+evidence wherever that says more is built, on the same ramp (from 15% to 45% built). A port's or a
+freight yard's stacked containers, sheds and trailers are built in a settlement layer and missing
+from the map's footprints: a container terminal mapped with a few sheds and no land use
+(Shinagawa, Tokyo: 40-50% built, a tenth under footprints) was drawn as the region's lawn, and is
+now paving. A cell's share counts its water too, so each is read over its land, from the tile's
+mapped water polygons (a cell under a quarter land is read as a quarter: `BUILT_UP_LAND_FLOOR`);
+without that, a quayside cell a quarter water read 20-31% built against 41-51% behind it. Earth
+tiles' scatter agrees with the paint: the painted shrub crowns, the wild plants of unmapped ground
+(scatter rules naming only `open_ground`) and the yard canopy guessed round a small building on
+unmapped ground all thin by the share paved. Evidence says how much is built, not how tall, so
+height priors stay on the footprints (`terrainBuildingCoverage`). Paved ground is drawn in the
+palette's `urban_ground` color.
+
 The package elevation pyramid may be sparse. `createTerrainPackagePyramidHeightSource` walks to the
 nearest declared ancestor when an exact tile is absent, then crops and resamples that ancestor into
 the requested tile bounds. This supports broad coarse coverage plus a small regional detail window
@@ -803,6 +887,26 @@ detail it was 1.9 of a view's 4.8 million triangles and 208 of its 671 MiB of vi
 and its slowest layer to build. With the texture on tiles from two levels down, the same view
 draws 2.5 million triangles and holds 276 MiB, and a flight that had filled its 2 GiB cache and
 evicted 79 tiles stayed at 1.2 GiB and evicted none. The worker bridge builds either form.
+
+The texture is painted to match the nearer ground it hands over to, so the change of form does
+not show as a change of color:
+
+- **Roofs.** Each footprint takes one color from a palette of distant roof colors,
+  `TERRAIN_FAR_ROOF_COLORS`, picked by the building's id (`landcoverRoofPick`), so a building
+  keeps its color in every tile and at every level that paints it. A footprint without an id is
+  picked by its place in the tile. The palette is the range of roof colors that building generation's stand-ins show from a
+  distance, in dark and light grays around a mean of about `#75736c`. Pass `roofColors` for a
+  palette of your own, or `roofColor` to paint every roof one color.
+- **Roads.** Roads take the modern street style's asphalt (`TERRAIN_SURFACE_STYLES.modern.road`),
+  the color the drawn roads average to once their lane paint is too thin to see. `roadColor`
+  overrides it.
+- **Woods.** `canopy` blends wooded classes toward the canopy color in clumps about 140 m and 45 m
+  across, with a gentle shade toward a fixed light over the clumps. The finer clumps fade out on
+  tiles whose texels are too coarse to show them. `canopy.cover` (default 0.6) sets how much of the
+  canopy color a wood takes on average.
+
+Footprints and roads are painted at twice the texture's resolution and averaged, so a building
+smaller than a texel tints it by its share instead of filling it.
 
 
 Runtime quality controllers can call `stream.setBudget(partialBudget)` with measured screen-space

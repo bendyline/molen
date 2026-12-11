@@ -71,13 +71,13 @@ function withoutSafeway(source: PlacesContentDocs): PlacesContentDocs {
 describe('places content', () => {
   it('builds the default content from raw documents with the pinned hashes', () => {
     const places = createPlacesContent(docs);
-    // The same landmark catalog hash worldgen's content-parity test pins: 75 definitions since
-    // 2026-12-02 (14 park, market, sport, pool and farm props joined the 61).
+    // The same landmark catalog hash worldgen's content-parity test pins: 79 definitions since
+    // 2026-12-09 (casino, hotel, nightlife and theatre signs joined the 75).
     expect(places.landmarks.hash).toBe(
-      'sha256:2ad2d54ee7549e5b45477409f0ad7689c8479b4c3955a26dda9a79ef9e428427',
+      'sha256:2832c42f43f643cbcf53391ae225482b3ed6f4e6d25818de805fd733a0e10bfe',
     );
     expect(places.businesses.hash).toBe(
-      'sha256:68e93df7a0e1b17030909c2b5d80cd91ea550639fc7cf81b89a8fe4e06d7a927',
+      'sha256:0e42d3eddfa8204b0272f8261154dbdd204c3473e845cf198d8e90129f7e3f95',
     );
   });
 

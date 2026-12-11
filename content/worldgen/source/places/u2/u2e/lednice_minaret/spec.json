@@ -1,0 +1,430 @@
+{
+  "id": "lednice_minaret",
+  "planId": "lednice_minaret",
+  "title": "Lednice Minaret",
+  "assetId": "molen.worldgen.structure.lednice_minaret",
+  "category": "tower",
+  "mapFeatureId": "way/112455046",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 16.812697649002075,
+    "latitude": 48.81420626819646
+  },
+  "visualBrief": "A freestanding Neo-Moorish observation tower on Lednice park’s castle axis: square open three-bay arcaded pavilion, nine grouped pointed windows per face, eight small copper domes, slender perimeter finials, an octagonal lower shaft, two polygonal balconies, a cylindrical upper shaft and an arcaded lantern under a pale onion crown.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u2/u2e/lednice_minaret/models/minaret.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/763/",
+    "https://zamek-lednice.com/en/visitors-information/tours/781-minaret-tower",
+    "https://zamek-lednice.com/en/visitors-information/tours/22544-minaret-halls-and-tower",
+    "https://pktestext.npu.cz/minaret-15416775",
+    "https://www.openstreetmap.org/way/112455046",
+    "https://www.openstreetmap.org/way/792680941"
+  ],
+  "geographicProposal": {
+    "id": "lednice-minaret",
+    "title": "Lednice Minaret",
+    "asset": "molen.worldgen.structure.lednice_minaret",
+    "anchor": [
+      16.812697649002075,
+      48.81420626819646
+    ],
+    "heading": -0.3507274821356399,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 166.24139412700015,
+    "bounds": [
+      16.81252016173298,
+      48.81408939344571,
+      16.81287513627117,
+      48.81432314287066
+    ],
+    "minLevel": 13,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Lednice Minaret",
+        "Minaret",
+        "Lednický minaret"
+      ],
+      "maxDistance": 12
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -8.583872005991523,
+          8.583858539916655
+        ],
+        [
+          -8.583861076608505,
+          -8.58386654157939
+        ],
+        [
+          8.583869078558166,
+          -8.58386654157939
+        ],
+        [
+          8.583864004041864,
+          8.583874543242125
+        ]
+      ],
+      "minimumCoverage": 0.84,
+      "basis": "Exact17.168m square pavilion perimeter including contained tower; no surrounding park footprint."
+    },
+    "source": "https://www.openstreetmap.org/way/112455046",
+    "note": "Replace only the exact pavilion and contained tower part; preserve every mapped approach and surrounding park feature.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:47256ef83088fbc58391287705a13aa98c2fd74d01440e5f828bd1746e9a6d7d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.65,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.35,
+        "metallic": 0.2
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.35
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      }
+    },
+    "errorMeters": 1.2,
+    "module": "content/worldgen/source/places/u2/u2e/lednice_minaret/models/minaret.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.35,
+            "metallic": 0.2
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.35
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.7
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.35,
+            "metallic": 0.2
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.35
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.65,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.35,
+            "metallic": 0.2
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.35
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          }
+        },
+        "errorMeters": 0.035
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        28,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "castle-axis",
+      "position": [
+        -34,
+        25,
+        111
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "northeast",
+      "position": [
+        57,
+        27,
+        -115
+      ],
+      "lookAt": [
+        0,
+        28,
+        0
+      ],
+      "fov": 39
+    },
+    {
+      "name": "arcade-and-windows",
+      "position": [
+        -20,
+        10,
+        31
+      ],
+      "lookAt": [
+        0,
+        8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roof-domes",
+      "position": [
+        23,
+        28,
+        27
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "tower-balconies",
+      "position": [
+        20,
+        35,
+        38
+      ],
+      "lookAt": [
+        0,
+        33,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "lantern-and-crown",
+      "position": [
+        14,
+        53,
+        25
+      ],
+      "lookAt": [
+        0,
+        53,
+        0
+      ],
+      "fov": 35
+    },
+    {
+      "name": "southwest-ground",
+      "position": [
+        -15,
+        2.4,
+        19
+      ],
+      "lookAt": [
+        0,
+        2.2,
+        0
+      ],
+      "fov": 51
+    }
+  ],
+  "limitations": [
+    "The exact pavilion square and named Minaret POI establish identity, anchor and signed axes. The separately mapped tower part establishes the tower identity but is a coarse asymmetric ring; the official centered architectural composition governs its plan. The tiny part-center displacement is not treated as a survey.",
+    "Official NPÚ describes almost60m. The59.4m working height, floor11.35m and balcony levels22.6/35.3/47.65m are ordinary-photo ratios. Mapped8m pavilion and62m tower tags are retained as evidence rather than promoted to surveyed dimensions.",
+    "Fine Arabic inscriptions, individual carved foliage and upper-room interiors are not reproduced. Exterior geometric lattice, arch outlines, roof ribs and finials are original medium-fi abstractions.",
+    "Only the exact pavilion and contained tower part are replaced. Nearby paths, lake water, trees and the wider park remain outside the model. Stock Terrarium foundation contact is verified independently; no terrain or route shaping is proposed."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -8.903860092163086,
+      -0.3799999952316284,
+      -8.903860092163086
+    ],
+    "max": [
+      8.903860092163086,
+      59.39613342285156,
+      8.903860092163086
+    ]
+  },
+  "size": [
+    17.807720184326172,
+    59.77613341808319,
+    17.807720184326172
+  ],
+  "mesh": {
+    "triangles": 24516,
+    "vertices": 49268,
+    "materials": 5,
+    "bytes": 2071240,
+    "sha256": "sha256:277c370f725c0a6c68444d4aa0ccec85109d09449181b67d7a81e291da5e01b6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
+      "uv": "repeats"
+    }
+  ]
+}

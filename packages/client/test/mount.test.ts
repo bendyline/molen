@@ -13,6 +13,11 @@ vi.mock('three', async (importOriginal) => ({
   ...(await importOriginal<typeof import('three')>()),
   WebGLRenderer: constructors.webgl,
 }));
+// The real one wraps the renderer's methods, which these tests replace with spies.
+vi.mock('../src/three/renderer-listeners', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/three/renderer-listeners')>()),
+  installRendererListenerRelease: () => {},
+}));
 
 class Link implements MessageLink {
   readonly listeners = new Map<string, Set<(event: unknown) => void>>();

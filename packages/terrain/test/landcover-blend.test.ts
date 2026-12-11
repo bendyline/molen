@@ -121,6 +121,85 @@ describe('landcover class blending', () => {
     mesh.geometry.dispose();
   });
 
+  it('paves classified woodland over with building coverage, as it does unmapped ground', () => {
+    // A built-up tile: every cell under footprints, so urban classes are fully paved.
+    const urbanGround = {
+      color: '#808080',
+      coverage: { size: 2, cells: new Float32Array(4).fill(1) },
+    };
+    const colors = { forest: '#204020', scrub: '#606030', urban_ground: '#808080' };
+    const paint = (feature: TerrainLandcoverFeature): number[] => {
+      const mesh = createLandcoverMesh(tile([feature]), context(), {
+        landcoverColors: colors,
+        urbanGround,
+      });
+      if (!mesh) throw new Error('expected a landcover mesh');
+      const middle = vertices(mesh).find((v) => Math.abs(v.x - 50) < 15 && Math.abs(v.z - 50) < 15);
+      mesh.geometry.dispose();
+      if (!middle) throw new Error('expected a vertex near the middle');
+      return middle.color;
+    };
+    const grey = paint({ class: 'open_ground', polygons: rect(0, 1) } as TerrainLandcoverFeature);
+    // The zoom-7 classification over a city in a wooded region says forest.
+    const classified = paint({
+      class: 'forest',
+      polygons: rect(0, 1),
+      evidence: 'classified',
+    } as TerrainLandcoverFeature);
+    expect(classified).toEqual(grey);
+    // A mapped wood is a wood, however built up its surroundings.
+    const mapped = paint({ class: 'forest', polygons: rect(0, 1) } as TerrainLandcoverFeature);
+    expect(mapped).not.toEqual(grey);
+    expect(mapped[1]).toBeGreaterThan(mapped[0] as number);
+    // Classified scrub keeps its class: its shrub crowns are planted by class alone.
+    const scrub = paint({
+      class: 'scrub',
+      polygons: rect(0, 1),
+      evidence: 'classified',
+    } as TerrainLandcoverFeature);
+    expect(scrub).not.toEqual(grey);
+  });
+
+  it('paves unmapped ground over where built-up evidence says it is built, not mapped land use', () => {
+    // A container yard: no footprints, no land use, and a settlement layer that sees it built.
+    const colors = { open_ground: '#607850', park: '#507040', urban_ground: '#808080' };
+    const paint = (feature: TerrainLandcoverFeature, built?: number): number[] => {
+      const base = tile([feature]);
+      const mesh = createLandcoverMesh(
+        built === undefined
+          ? base
+          : {
+              ...base,
+              builtUp: {
+                source: 'fixture',
+                year: 2020,
+                columns: 1,
+                rows: 1,
+                box: [0, 0, 1, 1],
+                values: [built],
+              },
+            },
+        context(),
+        { landcoverColors: colors, urbanGround: { color: '#808080' } },
+      );
+      if (!mesh) throw new Error('expected a landcover mesh');
+      const middle = vertices(mesh).find((v) => Math.abs(v.x - 50) < 15 && Math.abs(v.z - 50) < 15);
+      mesh.geometry.dispose();
+      if (!middle) throw new Error('expected a vertex near the middle');
+      return middle.color;
+    };
+    const open = { class: 'open_ground', polygons: rect(0, 1) } as TerrainLandcoverFeature;
+    const lawn = paint(open);
+    const yard = paint(open, 0.6);
+    expect(yard).not.toEqual(lawn);
+    expect(yard[0]).toBeCloseTo(yard[1] as number, 2);
+    // Little evidence, little paving: below the ramp's start the ground keeps its color.
+    expect(paint(open, 0.1)).toEqual(lawn);
+    // A mapped park keeps its grass whatever the evidence says.
+    const park = { class: 'park', polygons: rect(0, 1) } as TerrainLandcoverFeature;
+    expect(paint(park, 0.6)).toEqual(paint(park));
+  });
+
   it('keeps cultivated fields crisp on both sides', () => {
     const field: TerrainLandcoverFeature = {
       class: 'farmland',

@@ -1,16 +1,17 @@
 import type { WaterWave } from '@bendyline/molen-schema';
 /** Format-neutral semantic-tile loading and default three.js mesh adapters. */
 
-import { InstanceBatch } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
 import { agricultureFarColor, appendAgricultureAttributes } from './agriculture-surface';
 import {
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
+  TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
   type TerrainBuildingCoverage,
-  terrainBuildingCoverage,
+  terrainUrbanGroundCoverage,
 } from './building-coverage';
 import {
   markTerrainGroundSurface,
@@ -23,6 +24,7 @@ import {
   createTerrainGroundTextureMaterial,
   terrainGroundFarDetail,
 } from './ground-material';
+import { hypot2, hypot3 } from './hypot';
 import { landcoverAppearance, orderLandcover } from './landcover-appearance';
 import { applyLandcoverBlend, type LandcoverBlendRange } from './landcover-blend';
 import {
@@ -48,6 +50,7 @@ import {
 import type { TerrainPyramidTileLayer, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { TERRAIN_RAILWAY_GROUND } from './rail-features';
 import { retireTerrainObjects } from './retire';
+import { releaseScratch, takeScratch } from './scratch';
 import {
   assertTerrainSemanticTile,
   type TerrainBuildingFeature,
@@ -87,6 +90,7 @@ import {
   WaterShoreSurfaceBuilder,
 } from './water-shore';
 import { buildTerrainWaterBanks } from './water-shoreline';
+import { terrainWaterStageOf } from './water-stages';
 import {
   updateWaterSurf,
   WATER_SURF_GLSL,
@@ -601,6 +605,8 @@ const DEFAULT_WET_SAND_MATERIAL = new THREE.MeshStandardMaterial({
   // Wet sand has a sheen dry sand lacks.
   roughness: 0.4,
   side: THREE.DoubleSide,
+  // A draped strip: one pass (three's two-pass draw re-checks the program twice a draw).
+  forceSinglePass: true,
 });
 const DEFAULT_FOREST_CLASSES = ['forest', 'wood', 'trees'];
 const DEFAULT_LANDCOVER_COLORS: Readonly<Record<string, string>> = {
@@ -646,11 +652,22 @@ export interface TerrainSemanticMeshMaterials {
 
 export interface TerrainUrbanGround {
   color?: string;
-  /** Land-cover appearances that pave over; default unmapped ground and broad urban uses. */
+  /**
+   * Land-cover appearances that pave over; default unmapped ground and broad urban uses.
+   * Classified woodland (`evidence: 'classified'`, `TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES`)
+   * paves over too, whatever this list says: it names ground nothing mapped names, from a
+   * kilometre-scale raster that calls a whole city forest when the woods around it outweigh it
+   * (the Protomaps zoom-7 cover over Seattle), and the tile's own footprints are the finer
+   * evidence there.
+   */
   classes?: readonly string[];
   from?: number;
   full?: number;
-  /** Precomputed coverage, for a tile whose buildings are not at hand (a landcover worker). */
+  /**
+   * Precomputed coverage, for a tile whose buildings are not at hand (a landcover worker).
+   * Default `terrainUrbanGroundCoverage`: the footprints' coverage, raised to the tile's
+   * built-up evidence (`builtUp`) where that says more of the ground is built.
+   */
   coverage?: TerrainBuildingCoverage;
 }
 
@@ -742,6 +759,8 @@ export interface TerrainSemanticMeshOptions {
   renderTransportation?: boolean;
   renderBuildings?: boolean;
 }
+
+const URBAN_CLASSIFIED = new Set(TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES);
 
 function hash01(seed: number): number {
   let value = seed | 0;
@@ -953,7 +972,7 @@ function appendRibbonLine(
   for (let index = 1; index < line.length; index++) {
     const from = line[index - 1] as TerrainSemanticPoint;
     const to = line[index] as TerrainSemanticPoint;
-    const distance = Math.hypot(to[0] - from[0], to[1] - from[1]) * context.tileSize;
+    const distance = hypot2(to[0] - from[0], to[1] - from[1]) * context.tileSize;
     const steps = Math.min(48, Math.max(1, Math.ceil(distance / maxSegmentLength)));
     for (let step = 1; step <= steps; step++) {
       const t = step / steps;
@@ -967,7 +986,7 @@ function appendRibbonLine(
     const point = sampled[index] as TerrainSemanticPoint;
     const dx = (next[0] - previous[0]) * context.tileSize;
     const dz = (next[1] - previous[1]) * context.tileSize;
-    const length = Math.hypot(dx, dz) || 1;
+    const length = hypot2(dx, dz) || 1;
     const sideX = (-dz / length) * (width / 2);
     const sideZ = (dx / length) * (width / 2);
     const x = point[0] * context.tileSize;
@@ -996,7 +1015,7 @@ function appendRibbonLine(
       ny = -ny;
       nz = -nz;
     }
-    const n = Math.hypot(nx, ny, nz) || 1;
+    const n = hypot3(nx, ny, nz) || 1;
     normals.push(nx / n, ny / n, nz / n, nx / n, ny / n, nz / n);
     if (index < sampled.length - 1) {
       const left = firstVertex + index * 2;
@@ -1075,7 +1094,10 @@ function shapeFromPolygon(
 interface LandcoverPaint {
   /** One color, or the color at a point (a scratch value: copy it before the next call). */
   colorAt: THREE.Color | ((x: number, z: number) => THREE.Color);
-  /** [brush, bare] ground detail (see `landcoverDetail`), none over paving. */
+  /**
+   * [brush, bare] ground detail (see `landcoverDetail`), none over paving: a scratch pair, read it
+   * before the next call for this feature.
+   */
   detailAt(x: number, z: number): [number, number];
 }
 
@@ -1089,7 +1111,7 @@ function landcoverPainter(
   options: TerrainSemanticMeshOptions,
 ): (feature: TerrainLandcoverFeature) => LandcoverPaint {
   const urban = options.urbanGround;
-  const coverage = urban ? (urban.coverage ?? terrainBuildingCoverage(tile)) : undefined;
+  const coverage = urban ? (urban.coverage ?? terrainUrbanGroundCoverage(tile)) : undefined;
   const urbanClasses = new Set(urban?.classes ?? TERRAIN_URBAN_GROUND_CLASSES);
   const urbanColor = new THREE.Color(
     urban?.color ??
@@ -1117,12 +1139,17 @@ function landcoverPainter(
       }));
     const palettes = paint(options.landcoverPaletteAreas, options.landcoverDetail);
     const nativePalettes = paint(feature.landcoverPaletteAreas);
+    // Asked for every vertex: a loop, where `find` made a closure each time.
     const areaAt = (areas: ReturnType<typeof paint>, x: number, z: number) => {
+      if (areas === undefined) return undefined;
       const worldX = context.origin[0] + x;
       const worldZ = context.origin[1] + z;
-      return areas?.find(
-        ({ bounds: b }) => worldX >= b[0] && worldX < b[2] && worldZ >= b[1] && worldZ < b[3],
-      );
+      for (let i = 0; i < areas.length; i++) {
+        const area = areas[i] as NonNullable<ReturnType<typeof paint>>[number];
+        const b = area.bounds;
+        if (worldX >= b[0] && worldX < b[2] && worldZ >= b[1] && worldZ < b[3]) return area;
+      }
+      return undefined;
     };
     const ownDetail = feature.cultivation ? undefined : options.landcoverDetail?.[appearance];
     const natural =
@@ -1133,8 +1160,15 @@ function landcoverPainter(
     // Each feature paints into its own scratch color: both consumers copy it before the next
     // call for this feature, and the boundary blend reads two different features' colors.
     const paved = new THREE.Color();
+    // Classified woodland stands in for unmapped ground (see `TerrainUrbanGround.classes`):
+    // drawn unpaved, a downtown under a forest classification kept a forest-green margin
+    // between every sidewalk and building line, and green blocks wherever nothing was built
+    // or mapped.
+    const urbanEligible =
+      urbanClasses.has(appearance) ||
+      (feature.evidence === 'classified' && URBAN_CLASSIFIED.has(appearance));
     const pavedAt =
-      coverage === undefined || feature.cultivation !== undefined || !urbanClasses.has(appearance)
+      coverage === undefined || feature.cultivation !== undefined || !urbanEligible
         ? undefined
         : (x: number, z: number): number =>
             THREE.MathUtils.smoothstep(
@@ -1150,14 +1184,22 @@ function landcoverPainter(
             const t = pavedAt(x, z);
             return t > 0 ? paved.copy(base).lerp(urbanColor, t) : base;
           };
+    // The feature's one detail pair, refilled on each call (see LandcoverPaint.detailAt).
+    const pair: [number, number] = [0, 0];
     return {
       colorAt,
       detailAt(x, z) {
         const detail =
           areaAt(nativePalettes, x, z)?.detail ?? areaAt(palettes, x, z)?.detail ?? ownDetail;
-        if (detail === undefined) return [0, 0];
+        if (detail === undefined) {
+          pair[0] = 0;
+          pair[1] = 0;
+          return pair;
+        }
         const open = 1 - (pavedAt?.(x, z) ?? 0);
-        return [detail[0] * open, detail[1] * open];
+        pair[0] = detail[0] * open;
+        pair[1] = detail[1] * open;
+        return pair;
       },
     };
   };
@@ -1185,6 +1227,7 @@ export function createLandcoverRasterData(
   const canopy = landcoverCanopyTint(
     options.landcoverRaster,
     context.pyramid.maxLevel - context.address.level,
+    context.tileSize / size,
   );
   const woods = options.forestClasses ?? DEFAULT_FOREST_CLASSES;
   const colors = landcover.map((feature) => {
@@ -1294,26 +1337,28 @@ export function createLandcoverMesh(
     if (builder.vertexCount > start)
       ranges.push({ start, end: builder.vertexCount, feature: featureIndex });
   }
-  const mesh = builder.mesh(
+  // Blended and welded from the builder's own storage: an exact-size copy of every unwelded
+  // attribute would be made only for the weld to discard it.
+  const mesh = builder.meshThrough(
     'semantic:landcover',
     options.materials?.landcover ?? DEFAULT_LANDCOVER_MATERIAL,
     true,
     true,
+    (scratch) => {
+      applyLandcoverBlend(
+        scratch,
+        tile.landcover,
+        ranges,
+        context.tileSize,
+        (feature, x, z) => (colorsAt[feature] as (x: number, z: number) => THREE.Color)(x, z),
+        (array, size) => new THREE.BufferAttribute(array, size),
+      );
+      // Grid interiors share vertices; retain indexed buffers for broad land-cover footprints.
+      return weldVertices(scratch, 0.00001);
+    },
   );
   if (mesh) {
-    applyLandcoverBlend(
-      mesh.geometry,
-      tile.landcover,
-      ranges,
-      context.tileSize,
-      (feature, x, z) => (colorsAt[feature] as (x: number, z: number) => THREE.Color)(x, z),
-      (array, size) => new THREE.BufferAttribute(array, size),
-    );
     mesh.userData.shadowCaster = false;
-    // Grid interiors share vertices; retain indexed buffers for broad land-cover footprints.
-    const geometry = mesh.geometry;
-    mesh.geometry = weldVertices(geometry, 0.00001);
-    geometry.dispose();
     mesh.renderOrder = 1;
   }
   return mesh;
@@ -1333,7 +1378,11 @@ function averageGroundHeight(
   return sum / polygon.outer.length;
 }
 
-/** Shared rendered water datum for water-bound ambient objects and the surface mesh. */
+/**
+ * Shared rendered water datum for water-bound ambient objects and the surface mesh: an authored
+ * `elevation`, else the sea's datum for the sea, else the level staged for the polygon's whole
+ * body (`terrainWaterStageOf`, water-stages.ts), else a level read from the tile's own piece.
+ */
 export function terrainWaterSurfaceHeight(
   polygon: TerrainSemanticPolygon,
   context: TerrainPyramidTileLayerContext,
@@ -1346,6 +1395,12 @@ export function terrainWaterSurfaceHeight(
   // Coastal DEM artifacts can raise the entire floor of a mapped ocean tile above the sea band.
   if (seaLevel !== undefined && (waterClass === 'ocean' || waterClass === 'sea'))
     return seaLevel + SEA_MARGIN + offset;
+  // A body staged whole (water-stages.ts): one level in every tile that draws it.
+  const stage = terrainWaterStageOf(polygon);
+  if (stage !== undefined)
+    return stage.sea && seaLevel !== undefined
+      ? seaLevel + SEA_MARGIN + offset
+      : stage.level + offset;
   // Shoreline vertices often sample the bank, especially on coarse DEM tiles. Taking
   // their median can lift a whole lake above its bridges. Prefer interior water samples;
   // a lower quartile rejects bridge/shore contamination without trusting one low outlier.
@@ -1418,17 +1473,28 @@ function* buildingMeshSteps(
   const palette = options.buildingColors;
   const size = context.tileSize;
   // Written straight into typed arrays, grown by doubling: number arrays, and their copies into
-  // attributes, were most of the garbage a coarse tile's shells made.
+  // attributes, were most of the garbage a coarse tile's shells made. The working arrays are
+  // scratch (scratch.ts), given back once the exact-size attributes are copied out: this runs on
+  // the page, where a dropped array stands as memory until WebKit's collector sweeps.
   let capacity = 1024;
   let count = 0;
   let colored = 0;
-  let positions = new Float32Array(capacity * 3);
-  let normals = new Float32Array(capacity * 3);
-  let uvs = new Float32Array(capacity * 2);
-  let colors = new Float32Array(palette ? capacity * 3 : 0);
-  const grown = (array: Float32Array, itemSize: number): Float32Array<ArrayBuffer> => {
-    const next = new Float32Array(capacity * itemSize);
-    next.set(array);
+  let positions = takeScratch(Float32Array, capacity * 3);
+  let normals = takeScratch(Float32Array, capacity * 3);
+  let uvs = takeScratch(Float32Array, capacity * 2);
+  let colors: Float32Array<ArrayBuffer> = palette
+    ? takeScratch(Float32Array, capacity * 3)
+    : new Float32Array(0);
+  // `used` values are live in `array`: scratch arrays are longer than asked for.
+  const grown = (
+    array: Float32Array<ArrayBuffer>,
+    itemSize: number,
+    used: number,
+  ): Float32Array<ArrayBuffer> => {
+    if (array.length >= capacity * itemSize) return array;
+    const next = takeScratch(Float32Array, capacity * itemSize);
+    next.set(array.subarray(0, used));
+    releaseScratch(array);
     return next;
   };
   const vertex = (
@@ -1444,10 +1510,10 @@ function* buildingMeshSteps(
   ): void => {
     if (count === capacity || (color && colored === capacity)) {
       capacity *= 2;
-      positions = grown(positions, 3);
-      normals = grown(normals, 3);
-      uvs = grown(uvs, 2);
-      colors = grown(colors, 3);
+      positions = grown(positions, 3, count * 3);
+      normals = grown(normals, 3, count * 3);
+      uvs = grown(uvs, 2, count * 2);
+      if (palette) colors = grown(colors, 3, colored * 3);
     }
     positions[count * 3] = x;
     positions[count * 3 + 1] = y;
@@ -1536,7 +1602,7 @@ function* buildingMeshSteps(
           const b = ring[(i + 1) % ring.length] as THREE.Vector2;
           const dx = b.x - a.x;
           const dz = b.y - a.y;
-          const length = Math.hypot(dx, dz);
+          const length = hypot2(dx, dz);
           if (length === 0) continue;
           const nx = (sign * dz) / length;
           const nz = (sign * -dx) / length;
@@ -1557,13 +1623,25 @@ function* buildingMeshSteps(
       }
     }
   }
-  if (count === 0) return undefined;
+  const release = (): void => {
+    releaseScratch(positions);
+    releaseScratch(normals);
+    releaseScratch(uvs);
+    releaseScratch(colors);
+  };
+  if (count === 0) {
+    release();
+    return undefined;
+  }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions.slice(0, count * 3), 3));
   geometry.setAttribute('normal', new THREE.BufferAttribute(normals.slice(0, count * 3), 3));
   geometry.setAttribute('uv', new THREE.BufferAttribute(uvs.slice(0, count * 2), 2));
   if (palette)
     geometry.setAttribute('color', new THREE.BufferAttribute(colors.slice(0, colored * 3), 3));
+  release();
+  // A shell is drawn and collided with as built: only a shader reads its shading again.
+  markUploadOnly(geometry, ['normal', 'uv', 'color']);
   const mesh = new THREE.Mesh(
     geometry,
     options.materials?.building ??

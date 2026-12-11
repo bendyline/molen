@@ -226,7 +226,7 @@ describe('an airplane flown directly on its surfaces', () => {
     expect(phugoid.dampingRatio).toBeLessThan(0.2);
     // The assist flies the path it is left on instead: no phugoid.
     expect(measurePhugoid(skyhawk, at).period).toBeUndefined();
-  });
+  }, 30_000); // Two three-minute flights: 1.2 s alone, near 6 s on a loaded machine.
 
   it('settles from a pitch disturbance in a well-damped short period', () => {
     const response = measureShortPeriod(skyhawk, { ...at, direct: true });

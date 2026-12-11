@@ -95,6 +95,8 @@ export function appendTerrainSignalLenses(
     heads.length,
   );
   glow.name = 'surface:night-signal-glow';
+  // Added light: the renderer's haze dims it rather than adding its fog color (molen-client haze).
+  glow.material.defines = { MOLEN_FOG_DIMS: '' };
   glow.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   glow.material.visible = false;
   glow.userData.terrainOwnedMaterial = true;

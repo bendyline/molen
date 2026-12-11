@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tiebele_royal_court_nankongo",
+  "kind": "static-structure",
+  "title": "Royal Court of Tiébélé Nankongo",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tiebele_royal_court_nankongo",
+        "output": "assets/places/ec/ecz/tiebele_royal_court_nankongo/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b8758c839462300a8aee8b2aa89784fe37e3d8fa58527e3d69d31bd66d54f81d"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tiebele_royal_court_nankongo",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple",
+        "path": "models/temple.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -57,6 +57,7 @@ export function networkToDocument(
       ...(edge.bridge ? { bridge: true } : {}),
       ...(edge.tunnel ? { tunnel: true } : {}),
       ...(edge.name !== undefined ? { name: edge.name } : {}),
+      ...(edge.parking !== undefined ? { parking: round(edge.parking) } : {}),
     });
     for (const id of edge.lanes) {
       const lane = network.lane(id);

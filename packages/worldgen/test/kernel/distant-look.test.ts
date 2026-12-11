@@ -94,7 +94,7 @@ describe('distant building looks', () => {
     expect(covered('molen.worldgen.use.apartment_tower')).toBeLessThan(0.45);
   });
 
-  it('draws a glass office block blue-grey and darker than its pale concrete', () => {
+  it('draws a glass office block in its glass tint and darker than its pale concrete', () => {
     const office = style('molen.worldgen.use.office_block');
     const look = distantBuildingLook(office, identity, TOWER);
     const recipe = resolveBuildingRecipe(
@@ -107,9 +107,38 @@ describe('distant building looks', () => {
     // The walls' palette is light concrete (#b5b8b8-#d0d0cb); at 0.65 of it that is still pale.
     expect(luminance(recipe.parts.wall.color) * TEXTURED_SURFACE_MEAN).toBeGreaterThan(0.3);
     expect(luminance(look.wall)).toBeLessThan(0.25);
-    expect(look.wall[2]).toBeGreaterThan(look.wall[0] + 0.03);
     // A membrane roof is the darkest shared graph (0.40), so even a white one reads mid-grey.
     expect(luminance(look.roof)).toBeLessThan(0.36);
+    let blue = 0;
+    let warm = 0;
+    for (let index = 0; index < 24; index++) {
+      const request = { ...TOWER, identity: `f:distant-${index}` };
+      const look = distantBuildingLook(office, identity, request);
+      const recipe = resolveBuildingRecipe(
+        office,
+        identity,
+        request,
+        analyzeFootprint(request.outline),
+        0,
+      );
+      // Along a street every stand-in is darker than its own concrete, a middle value, whatever
+      // its rhythm (broad piers and deep spandrels show a little more concrete than a curtain).
+      const concrete = luminance(recipe.parts.wall.color) * TEXTURED_SURFACE_MEAN;
+      expect(luminance(look.wall)).toBeLessThan(concrete - 0.03);
+      expect(luminance(look.wall)).toBeLessThan(0.28);
+      // The stand-in leans the way its glass does: blue-grey glass blue, bronze glass warm.
+      const tone = recipe.parts.window.color;
+      if (tone[2] > tone[0] + 0.15) {
+        expect(look.wall[2]).toBeGreaterThan(look.wall[0] + 0.03);
+        blue++;
+      } else if (tone[0] > tone[2] + 0.05) {
+        expect(look.wall[0]).toBeGreaterThan(look.wall[2]);
+        warm++;
+      }
+    }
+    // A street of office blocks shows more than one glass.
+    expect(blue).toBeGreaterThan(0);
+    expect(warm).toBeGreaterThan(0);
   });
 
   it('draws flat glass as bright as the textured pane, not at the black of its base color', () => {

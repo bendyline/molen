@@ -28,6 +28,35 @@ restoration. Additional engine/system instruments and switches are visual; the e
 airspeed, altitude, heading, climb, RPM, attitude and stick pivots remain live. The game solver's
 level ground pose is retained; a parked Mustang normally has a nose-up taildragger attitude.
 
+## Side profile, radiator scoop and wing insignia
+
+The profile pass of 2026-12-07 was measured against these. Only the drawing was traced, as
+station-by-station outline heights; photographs were inspected only.
+
+- [North American P-51D Mustang 3-view line drawing (no specs)](https://commons.wikimedia.org/wiki/File:North_American_P-51D_Mustang_3-view_line_drawing_(no_specs).png),
+  based on NAA drawing 106-00001; public domain (U.S. military). Its side elevation is drawn in the
+  flight datum at 122.5 px/m (checked against the span, the length and the main wheel). It gave the
+  scoop's inlet station and lower line, the level spine and the deeper rear belly. Its datum sits up
+  to 6 cm away from the model's at the main wheel, so the belly and chin were taken 3–9 cm short of
+  its outline rather than to it.
+- [Tuskegee P-51](https://commons.wikimedia.org/wiki/File:Tuskegee_P-51.jpg), U.S. Air Force,
+  public domain: a true side view of a 332nd FG aircraft, used for the exit flap and the fuselage
+  insignia. That insignia's disc measures about 28 in, against 22 in in the livery.
+- [Cripes A'Mighty 3rd, rear low](https://commons.wikimedia.org/wiki/File:North_American_P-51D-30-NT_Mustang_Cripes_A_Mighty_3rd_Rear_low_15thAnny_FOF_28Nov2010_(14630225172).jpg)
+  and [left rear](https://commons.wikimedia.org/wiki/File:North_American_P-51D-30-NT_Mustang_Cripes_A_Mighty_3rd_LRearSide_15thAnny_FOF_28Nov2010_(14628568174).jpg),
+  Valder137, CC BY 2.0: the open exit flap seen from behind, and the wing star, which measures a
+  36 in disc centred 1.45 m in from the tip.
+- [P-51D at the Heritage Flight Museum](https://commons.wikimedia.org/wiki/File:P-51D_at_the_Heritage_Flight_Museum_side.jpg)
+  and [at the Olympic Flight Museum](https://commons.wikimedia.org/wiki/File:P-51D_left_side_at_Olympic_Flight_Museum.jpg),
+  Articseahorse, CC BY-SA 4.0: the flap drooped open on the ground, and the exhaust stacks in their slot.
+- [A restored NACA P-51 Mustang in flight](https://commons.wikimedia.org/wiki/File:A_restored_NACA_P-51_Mustang_in_flight_DVIDS698251.jpg),
+  NASA/Jim Ross, public domain, and [Hurry Home Honey in flight](https://commons.wikimedia.org/wiki/File:Hurry_Home_Honey_P-51_inflight.jpg),
+  public domain: the flap closed in flight, the straight spine and the stack slot.
+
+The flap's travel is not documented here from a primary source. Forum quotations of British trials
+give a 7¼–8½ in exit for level flight, and one reading of a chart gives 1.3–14.5 in. The model's
+closed slot (1.8 in) and ground setting (about 5.7 in) sit inside that range.
+
 ## Landing gear and flaps
 
 The gear and flap motion was checked against descriptions rather than drawings. These were the

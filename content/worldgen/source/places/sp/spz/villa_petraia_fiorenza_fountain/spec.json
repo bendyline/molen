@@ -1,0 +1,290 @@
+{
+  "id": "villa_petraia_fiorenza_fountain",
+  "planId": "villa_petraia_fiorenza_fountain",
+  "title": "Villa della Petraia Fontana di Fiorenza",
+  "assetId": "molen.worldgen.structure.villa_petraia_fiorenza_fountain",
+  "category": "landmark",
+  "mapFeatureId": "node/1933721350",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 11.237602829933167,
+    "latitude": 43.81920512710502
+  },
+  "visualBrief": "The eastern Petraia garden fountain has an octagonal pale marble basin, paneled pedestal, sculptural supports, two shallow bowls, decorated central stem and a dark bronze Venus-Fiorenza copy. The stock pool and garden paths remain visible around it.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spz/villa_petraia_fiorenza_fountain/models/fountain.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://cultura.gov.it/index.php/luogo/villa-medicea-della-petraia",
+    "https://www.regione.toscana.it/it/ville-e-giardini-medicei/villa-della-petraia",
+    "https://villegiardinimedicei.it/audioguida-la-petraia/",
+    "https://www.openstreetmap.org/node/1933721350"
+  ],
+  "geographicProposal": {
+    "id": "villa-petraia-fiorenza-fountain",
+    "title": "Villa della Petraia Fontana di Fiorenza",
+    "asset": "molen.worldgen.structure.villa_petraia_fiorenza_fountain",
+    "anchor": [
+      11.237602829933167,
+      43.81920512710502
+    ],
+    "heading": 0,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 126.6387939453125,
+    "bounds": [
+      11.237542829933167,
+      43.81916012710502,
+      11.237662829933166,
+      43.81925012710502
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "mapIdentity": {
+      "names": [
+        "Villa della Petraia Fontana di Fiorenza",
+        "Fontana della Fiorenza"
+      ],
+      "maxDistance": 10
+    },
+    "source": "https://www.openstreetmap.org/node/1933721350",
+    "note": "The mapped eastern fountain point and independent pool perimeter anchor the basin. The square plinth follows the garden axes. Retain the original stock water, garden, paths, lower central fountain and villa.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d0acc5eae2adaef63ee76b3d96d433ef1b03ead82841fbe6033c9ec0d066ee00"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.83
+      },
+      "aged": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "roughness": 0.94
+      },
+      "bronze": {
+        "slot": "trim",
+        "graph": "metal_bronze_cast",
+        "roughness": 0.68,
+        "metallic": 0.65
+      }
+    },
+    "errorMeters": 0.34,
+    "module": "content/worldgen/source/places/sp/spz/villa_petraia_fiorenza_fountain/models/fountain.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "aged": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.68,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.16
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "aged": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.68,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.065
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.83
+          },
+          "aged": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "roughness": 0.94
+          },
+          "bronze": {
+            "slot": "trim",
+            "graph": "metal_bronze_cast",
+            "roughness": 0.68,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.028
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 0.48,
+    "focus": {
+      "center": [
+        0.2,
+        3.1,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    },
+    "water": {
+      "path": "native-water.json"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "pale-marble-and-dark-bronze",
+      "position": [
+        -1.2,
+        3.2,
+        13.5
+      ],
+      "lookAt": [
+        0.2,
+        3.1,
+        0
+      ],
+      "fov": 35
+    },
+    {
+      "name": "carved-supports-and-bowl",
+      "position": [
+        -2.8,
+        3.2,
+        6.6
+      ],
+      "lookAt": [
+        0.2,
+        2.6,
+        0
+      ],
+      "fov": 37
+    },
+    {
+      "name": "bronze-figure-and-upper-bowl",
+      "position": [
+        -0.8,
+        5.8,
+        4.4
+      ],
+      "lookAt": [
+        0.2,
+        5.5,
+        0
+      ],
+      "fov": 34
+    },
+    {
+      "name": "basin-water-and-stock-garden",
+      "position": [
+        9.5,
+        8,
+        13.2
+      ],
+      "lookAt": [
+        0.2,
+        2,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "villa-and-east-garden-context",
+      "position": [
+        24,
+        35,
+        44
+      ],
+      "lookAt": [
+        -27,
+        7,
+        -7
+      ],
+      "fov": 46
+    }
+  ],
+  "limitations": [
+    "The mapped fountain point and separate pool outline establish location and scale. Basin thickness, approximately 6.7 m total height and sculptural proportions are estimated from the labeled Ministry daylight photograph.",
+    "The bronze pose, carved supporting figures and stem relief are medium-fi interpretations. Fine facial anatomy, exact hair strands and unseen rear ornament are approximate. The model represents the present-day exterior copy; the original bronze is kept inside the villa.",
+    "The stock Terrarium grade changes by roughly 0.8 m across the pool. The sunk basin footing meets this surface and the retained stock water, with a taller downhill face. The real garden terrace is flatter; no wider terrain adjustment is included.",
+    "The separate lower central fountain, garden planting, pavilion, paths and villa remain outside this model. No flowing jets are added because the selected ordinary daylight photograph shows the static assembly."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -3.3547418117523193,
+      -0.6322925090789795,
+      -3.5701773166656494
+    ],
+    "max": [
+      3.7856128215789795,
+      6.678003787994385,
+      3.5701773166656494
+    ]
+  },
+  "size": [
+    7.140354633331299,
+    7.310296297073364,
+    7.140354633331299
+  ],
+  "mesh": {
+    "triangles": 24350,
+    "vertices": 66628,
+    "materials": 3,
+    "bytes": 2693308,
+    "sha256": "sha256:16190eeeddf1e1d29dd74be4718612d726742f9c06e1ee8e337d37ad262be0f2"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

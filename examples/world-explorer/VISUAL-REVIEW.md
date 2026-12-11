@@ -169,6 +169,10 @@ elevation and cloud transmission; no histogram or extra pass.
 `packages/client/src/sky/visual.ts`, `EARTH_LIGHTING`. **Done when:** mean luminance of one pose
 at 07:00, at clear noon and at overcast noon agrees within 15%.
 
+**2026-12-08:** the cloud half landed with clouds v2's light budget
+(`packages/client/src/weather/light.ts`): lit ground at overcast noon 118 against 127 clear (it
+was 55). The low clear sun at 07:00 is not addressed.
+
 #### 5. Air from the first few hundred meters
 
 **P0 · `a00`, `a12`, `a08`, `c02`.** Haze is a linear fog from 2 km to 20 km
@@ -214,6 +218,11 @@ cells (the explorer's fair profile sets `scale: 24000`). Hide stipple with blue-
 **Cost:** same march; shaping only. **Start:** `packages/client/src/weather/clouds.ts`,
 `explorerProfile` in `examples/world-explorer/src/weather-controls.ts`. **Done when:** from the
 street and from above, a cloud shows a base, a lit top and a shaded side, and no dither pattern.
+
+**2026-12-08:** landed on WebGL as part of clouds v2
+([CLOUDS-V2.md](../../packages/client/src/weather/CLOUDS-V2.md)): domes on a convective cell
+field with flat bases and billowed tops, a march that finds each surface by bisection, at or under
+v1's cost from Balanced down except two Minimum/Low views (+0.02 and +0.065 ms).
 
 #### 8. Water that takes the sky
 
@@ -284,6 +293,11 @@ ground are pure black, so the city has no shape.
 `packages/worldgen/src/client/night-windows.ts`, `packages/terrain/src/surface-lights.ts`,
 `packages/earth/src/client/night-lighting.ts`, `EARTH_LIGHTING.nightAmbient`. **Done when:** from
 450 m at midnight the street grid, the shoreline and the skyline are each readable.
+
+**2026-12-08:** taken up as [NIGHT-LIGHTING-V2.md](NIGHT-LIGHTING-V2.md). The night floor landed
+(phase 1: `nightFill`, a lifted night dome, Moon fill); since 2026-11-26 every lamp within about
+300 m lights its surroundings through the lamp field, not only the sixteen nearest. Windows per
+pane, far street points and water lit from the shore are its later phases.
 
 ### Streets, lots and ground
 

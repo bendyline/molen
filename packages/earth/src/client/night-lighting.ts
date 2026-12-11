@@ -5,11 +5,29 @@
  * around them, as beams in the field. The flown aircraft comes first, then two others' landing
  * lights nearby, then cars with the beams left.
  */
+import { trafficBraking } from '@bendyline/molen-ambient/client';
 import type { AmbientAgentData } from '@bendyline/molen-ambient/kernel';
-import { LAMP_FIELD_MAX_BEAMS, type LampField, type LampFieldBeam } from '@bendyline/molen-client';
+import {
+  LAMP_FIELD_FIRST_ACCENT,
+  LAMP_FIELD_KIND_STEP,
+  LAMP_FIELD_MAX_BEAMS,
+  LAMP_FIELD_MAX_LAMPS,
+  type LampField,
+  type LampFieldBeam,
+  type LampFieldTone,
+  lampFieldStrength,
+} from '@bendyline/molen-client';
 import type { AircraftLightsVisual } from '@bendyline/molen-client/aircraft';
+import type { VehicleLamps } from '@bendyline/molen-client/vehicles';
 import { Aircraft } from '@bendyline/molen-kernel/aircraft';
-import { Coupled, Vehicle, VehicleInput, VehicleState } from '@bendyline/molen-kernel/vehicles';
+import {
+  Coupled,
+  Vehicle,
+  VehicleInput,
+  VehicleState,
+  vehicleBrakeApplied,
+  vehicleReversing,
+} from '@bendyline/molen-kernel/vehicles';
 import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
 import {
   type AircraftSpec,
@@ -18,6 +36,7 @@ import {
   resolveAircraftLights,
 } from '@bendyline/molen-schema';
 import type { TerrainStreetLight, TerrainSurfaceRenderer } from '@bendyline/molen-terrain/client';
+import { SIGN_EMITTER_STRIDE, signOpenAt } from '@bendyline/molen-worldgen/kernel';
 import * as THREE from 'three';
 
 const Agent = componentHandle('ambientAgent');
@@ -86,8 +105,120 @@ const SWITCHED_BEAM_FLOOR = 0.35;
 const STREET_LAMP_CANDELA = 180;
 /** A headlight beam's, candela on its axis. */
 const BEAM_CANDELA = 35;
-/** Lamps the field holds, nearest first (LAMP_FIELD_MAX_LAMPS). */
-const MAX_LAMPS = 1024;
+/**
+ * The lamp field's kinds (`LampField.setPalette`): a mast arm's white LED and a post-top
+ * lantern's warmer light; from LAMP_FIELD_FIRST_ACCENT on, the hues a lit sign's spill is
+ * matched to (strength carries its brightness), reaching ACCENT_REACH.
+ */
+const MAST_KIND = 2;
+const POST_KIND = 1;
+const ACCENT_REACH = 20;
+const ACCENT_HUES: readonly { hue: number; color: string }[] = [
+  { hue: 0, color: '#ff2a2a' },
+  { hue: 25, color: '#ff7a1a' },
+  { hue: 42, color: '#ffb020' },
+  { hue: 56, color: '#ffe23a' },
+  { hue: 120, color: '#3aff5a' },
+  { hue: 185, color: '#2ae8ff' },
+  { hue: 222, color: '#2a6aff' },
+  { hue: 268, color: '#8a3aff' },
+  { hue: 305, color: '#ff2ad8' },
+  { hue: 335, color: '#ff6aa8' },
+];
+/** The two whites a pale sign is matched to: warm and cool. */
+const WARM_WHITE = LAMP_FIELD_FIRST_ACCENT + ACCENT_HUES.length;
+const COOL_WHITE = WARM_WHITE + 1;
+/** The lamp field's palette for Earth views. */
+export const EARTH_LAMP_PALETTE: readonly (LampFieldTone | undefined)[] = [
+  undefined,
+  { color: '#ffcf8c' },
+  { color: '#fff0d8' },
+  undefined,
+  ...ACCENT_HUES.map(({ color }) => ({ color, reach: ACCENT_REACH })),
+  { color: '#ffe8c8', reach: ACCENT_REACH },
+  { color: '#e8f0ff', reach: ACCENT_REACH },
+];
+/**
+ * A lit sign's light as a share of a street lamp's: its colour's brightest channel (its glow
+ * included) times its lit area in m², times this. A 4.5 m² lit name tints the pavement a few
+ * metres out about a third as much as the street lamps do; a casino's 30 m² sign throws about
+ * half a lamp's light. (At 0.08 a bar's name floodlit its own facade.)
+ */
+const ACCENT_SCALE = 0.012;
+const ACCENT_MAX = 8;
+
+/** A sign's light as a lamp-field kind: the accent hue nearest its colour, or a white. */
+export function accentKind(r: number, g: number, b: number): number {
+  const max = Math.max(r, g, b),
+    min = Math.min(r, g, b);
+  if (!(max > 0)) return WARM_WHITE;
+  if ((max - min) / max < 0.3) return r >= b ? WARM_WHITE : COOL_WHITE;
+  let hue: number;
+  if (max === r) hue = (60 * ((g - b) / (max - min)) + 360) % 360;
+  else if (max === g) hue = 60 * ((b - r) / (max - min)) + 120;
+  else hue = 60 * ((r - g) / (max - min)) + 240;
+  let best = 0,
+    nearest = Infinity;
+  for (const [i, entry] of ACCENT_HUES.entries()) {
+    const d = Math.min(Math.abs(hue - entry.hue), 360 - Math.abs(hue - entry.hue));
+    if (d < nearest) {
+      nearest = d;
+      best = i;
+    }
+  }
+  return LAMP_FIELD_FIRST_ACCENT + best;
+}
+
+/**
+ * How much of the night's lamp light an Earth view keeps (`earthNightBudget`): street lamps in
+ * the field, and lit signs as accents within `accentReach` of the camera (0: none).
+ */
+export interface EarthLampBudget {
+  lamps: number;
+  accents: number;
+  accentReach: number;
+}
+
+/**
+ * A far car's lamp, where no model of it is drawn: a lens-sized box (m), on the model's lens
+ * where a model of its type has shown where that is.
+ */
+const LENS_WIDTH = 0.24;
+const LENS_HEIGHT = 0.09;
+const LENS_DEPTH = 0.05;
+
+/**
+ * The red the driven car's brake lamps throw on the road behind it at night: a wide, short beam
+ * from just behind the bumper, down and back (the last of the field's beams, dropped first when
+ * an aircraft's lamps fill them).
+ */
+const BRAKE_GLOW_CANDELA = 7;
+const BRAKE_GLOW_COLOR: [number, number, number] = [1, 0.04, 0.02];
+const BRAKE_GLOW_REACH = 9;
+/**
+ * The white the driven car's reversing lamps throw on the road behind it at night, to see by as
+ * it backs: farther than the brake glow and narrower, from the same place (dropped with it).
+ */
+const REVERSE_GLOW_CANDELA = 14;
+const REVERSE_GLOW_COLOR: [number, number, number] = [1, 0.96, 0.9];
+const REVERSE_GLOW_REACH = 14;
+
+/** A far car's lamp stands this far proud of its stand-in body's end, m. */
+const LENS_PROUD = 0.055;
+
+/**
+ * A model's lamps on a far car's stand-in body: across and up where the model has them, at the
+ * body's end (`z`), where the stand-in shows them; at the lens itself they sit inside its box.
+ */
+function atEnd(
+  lamps: readonly (readonly [number, number, number])[],
+  z: number,
+): [number, number, number][] {
+  return lamps.map(([x, y]) => [x, y, z]);
+}
+
+/** Without a host's budget: Balanced's. */
+const DEFAULT_BUDGET: EarthLampBudget = { lamps: 1024, accents: 128, accentReach: 120 };
 /**
  * Lamps are handed over this far past where the field fades them out, m, so a lamp that joins
  * between two choices (the camera moves STREET_LIGHT_MOVE at most) joins dark.
@@ -108,18 +239,27 @@ const STREET_LIGHT_AIR_REACH = 3;
  */
 const STREET_LIGHT_MS = 250;
 const STREET_LIGHT_MOVE = 8;
+/**
+ * The city glow: measured once a second, eased over this many seconds, and full where resident
+ * surface tiles hold this many lamps each on average (a lit city's; countryside holds few).
+ */
+const CITY_GLOW_MS = 1000;
+const CITY_GLOW_EASE = 4;
+const CITY_GLOW_LAMPS = 120;
 
 /** What the night lighting needs of the renderer's lamp field (`Renderer.lampField`). */
 export type EarthLampField = Pick<
   LampField,
   'setLamps' | 'setView' | 'setBeams' | 'clear' | 'fadeTo' | 'focusWeight'
->;
+> &
+  Partial<Pick<LampField, 'setPalette'>>;
 
 export interface EarthNightLightingOptions {
   /** Parent in absolute simulation coordinates, normally the terrain stream object. */
   root: THREE.Object3D;
   world: World;
-  surface: Pick<TerrainSurfaceRenderer, 'visitStreetLights'>;
+  surface: Pick<TerrainSurfaceRenderer, 'visitStreetLights'> &
+    Partial<Pick<TerrainSurfaceRenderer, 'streetLightCount'>>;
   /**
    * The renderer's lamp field (`Renderer.lampField`), through which street lamps and car beams
    * light every lit surface near the camera. Without it they show only their own glow, pavement
@@ -136,6 +276,22 @@ export interface EarthNightLightingOptions {
   aircraftLights?: (id: string) => AircraftLightsVisual | undefined;
   /** An ambient aircraft type's spec, for the landing lights of traffic low on approach. */
   aircraftSpec?: (type: string) => AircraftSpec | undefined;
+  /**
+   * Lit signs and boards that spill coloured light round them (worldgen's `visitNightEmitters`).
+   * Without it, only street lamps and beams light the field.
+   */
+  emitters?: {
+    visitNightEmitters(visit: (emitters: Float32Array, frame: THREE.Object3D) => void): void;
+  };
+  /**
+   * Traffic drawn in full (the ambient renderer's `modelled` and `lampsOf`): such a car lights
+   * its own lenses, so it gets no lamps here, and every car of a type whose model has loaded
+   * takes its beams and far lamps from where the model's lenses are.
+   */
+  traffic?: {
+    modelled(id: string): boolean;
+    lampsOf(type: string): VehicleLamps | undefined;
+  };
 }
 
 export interface EarthNightLightingFrame {
@@ -144,6 +300,8 @@ export interface EarthNightLightingFrame {
   factor: number;
   /** Keep the driven car's beams even when looking away from it. */
   drivenVehicleId?: string | undefined;
+  /** The local solar hour (`Renderer.night`), so a sign lights the street only while open. */
+  hour?: number;
 }
 
 interface Car {
@@ -154,9 +312,15 @@ interface Car {
   length: number;
   height: number;
   braking: boolean;
+  /** In reverse (the kernel's `vehicleReversing`): only the driven car is asked. */
+  reversing?: boolean;
   distance: number;
   /** Model-space lens centres from `spec.headlamps`; absent, a pair from the body size. */
   headlamps?: readonly (readonly [number, number, number])[];
+  /** Model-space tail lens centres, where its model has shown them. */
+  tails?: readonly (readonly [number, number, number])[];
+  /** Drawn with its full model, which lights its own lenses: no lamps drawn for it here. */
+  modelled?: boolean;
   /** The driven vehicle's headlight switch, when it has one; its model draws its own lens. */
   switched?: boolean;
 }
@@ -202,7 +366,17 @@ export class EarthNightLighting {
   private candidates: number[] = [];
   private candidateDistances: number[] = [];
   private order: number[] = [];
-  private readonly lampData = new Float32Array(MAX_LAMPS * 4);
+  private readonly lampData = new Float32Array(LAMP_FIELD_MAX_LAMPS * 4);
+  private budget: EarthLampBudget = DEFAULT_BUDGET;
+  /** Each choice's street lamps that are post-top lanterns (by candidate). */
+  private candidatePosts: boolean[] = [];
+  /** Lit signs of a choice: x, y, z (root frame) and a lamp's fourth value each, and distance. */
+  private accentCandidates: number[] = [];
+  private accentDistances: number[] = [];
+  private accentOrder: number[] = [];
+  private hour: number | undefined;
+  /** Lit signs handed to the field by the last choice. */
+  private accentCount = 0;
   /** Where each tile's lamps are, in the tile's own frame: worked out once per tile. */
   private readonly lampBounds = new WeakMap<
     readonly TerrainStreetLight[],
@@ -214,11 +388,16 @@ export class EarthNightLighting {
   private readonly lampPoint = new THREE.Vector3();
   private readonly lampAim = new THREE.Vector3();
   private readonly aircraftTurn = new THREE.Quaternion();
+  /** Each traffic car's speed last frame and how long its brake lamps stay lit. */
+  private readonly brakes = new Map<string, { speed: number; held: number; seen: number }>();
+  private lastUpdate: number | undefined;
+  private frameCount = 0;
 
   constructor(private readonly options: EarthNightLightingOptions) {
     this.object.name = 'earth:night-lighting';
     this.object.userData.walkIgnore = true;
     options.root.add(this.object);
+    options.lampField?.setPalette?.(EARTH_LAMP_PALETTE);
     for (const [mesh, name] of [
       [this.front, 'headlights'],
       [this.rear, 'tail-lights'],
@@ -237,10 +416,64 @@ export class EarthNightLighting {
     return this.streetCount;
   }
 
+  /** Lit signs lighting the street round them: handed to the lamp field by the last choice. */
+  get signLights(): number {
+    return this.accentCount;
+  }
+
+  /**
+   * How many street lamps the field takes, and how many lit signs within how far as accents
+   * (`earthNightBudget`); the next choice follows it.
+   */
+  setBudget(budget: EarthLampBudget): void {
+    const lamps = Math.max(0, Math.floor(budget.lamps));
+    const accents = Math.max(0, Math.min(LAMP_FIELD_MAX_LAMPS - lamps, Math.floor(budget.accents)));
+    if (!(Number.isFinite(lamps) && Number.isFinite(budget.accentReach)))
+      throw new RangeError('Lamp budget must be finite');
+    this.budget = { lamps, accents, accentReach: Math.max(0, budget.accentReach) };
+    this.streetsChosenAt = Number.NEGATIVE_INFINITY;
+  }
+
+  /**
+   * How lit the ground in view is, 0-1, for the sky's city glow (`SkyVisual.setSkyGlow`): lamps a
+   * resident surface tile, lit or not, against a lit city's, measured once a second and eased over
+   * a few seconds, so it follows the camera from countryside into town without a step.
+   */
+  get cityGlow(): number {
+    return this.glow;
+  }
+  private glow = 0;
+  private glowMeasuredAt = Number.NEGATIVE_INFINITY;
+  private glowTarget: number | undefined;
+
+  private measureGlow(now: number): void {
+    const count = this.options.surface.streetLightCount?.();
+    if (count === undefined) return;
+    if (now - this.glowMeasuredAt >= CITY_GLOW_MS) {
+      const mean = count.tiles > 0 ? count.lamps / count.tiles : 0;
+      const t = Math.min(1, mean / CITY_GLOW_LAMPS);
+      this.glowTarget = t * t * (3 - 2 * t);
+      // The first measure is taken as it is; later ones are eased toward.
+      if (!Number.isFinite(this.glowMeasuredAt)) this.glow = this.glowTarget;
+      this.glowMeasuredAt = now;
+    }
+    if (this.glowTarget === undefined) return;
+    const step = 1 - Math.exp(-Math.min(1, (now - this.glowEasedAt) / 1000) / CITY_GLOW_EASE);
+    this.glowEasedAt = now;
+    this.glow += (this.glowTarget - this.glow) * (Number.isFinite(step) ? step : 1);
+  }
+  private glowEasedAt = 0;
+
   update(frame: EarthNightLightingFrame): void {
     if (this.disposed) return;
     if (!Number.isFinite(frame.factor)) throw new Error('Night factor must be finite');
     const night = Math.max(0, Math.min(1, frame.factor));
+    const now = performance.now();
+    const dt = this.lastUpdate === undefined ? 0 : Math.min(0.25, (now - this.lastUpdate) / 1000);
+    this.lastUpdate = now;
+    this.frameCount++;
+    if (night > 0) this.measureGlow(now);
+    this.hour = frame.hour;
     const field = this.options.lampField;
     this.front.count = this.rear.count = 0;
     // By day the street lamps stay dark, and the next dusk chooses its lamps afresh.
@@ -328,6 +561,25 @@ export class EarthNightLighting {
       if (!(width > 0 && length > 0)) continue;
       const d = distance(transform.pos[0], transform.pos[2]);
       if (d > 1500 && id !== frame.drivenVehicleId) continue;
+      // Traffic: lamps where its model draws them, and brake lamps as it slows or waits.
+      const lamps = agent !== undefined ? this.options.traffic?.lampsOf(agent.type) : undefined;
+      // A vehicle brakes as its step does: the brake key, or the gas held against its roll.
+      const input = world.get(id, VehicleInput);
+      let braking =
+        input !== undefined && state !== undefined
+          ? vehicleBrakeApplied(
+              input,
+              state.speed,
+              vehicle?.spec.cycle !== undefined,
+              state.paddle ?? 0,
+            ) > 0
+          : input?.brake === true;
+      if (agent !== undefined) {
+        const last = this.brakes.get(id);
+        const state = trafficBraking(agent.speed, last?.speed ?? Number.NaN, dt, last?.held ?? 0);
+        this.brakes.set(id, { speed: agent.speed, held: state.held, seen: this.frameCount });
+        braking ||= state.lit;
+      }
       cars.push({
         id,
         position: transform.pos,
@@ -338,24 +590,40 @@ export class EarthNightLighting {
           vehicle?.spec.height ??
           this.options.vehicleHeights?.[agent?.type ?? ''] ??
           (length > 7 ? 3 : 1.5),
-        braking:
-          world.get(id, VehicleInput)?.brake === true || (agent !== undefined && agent.speed < 0.5),
+        braking,
+        ...(id === frame.drivenVehicleId &&
+        vehicleReversing(input, state ?? { speed: 0 }, vehicle?.spec.cycle !== undefined)
+          ? { reversing: true }
+          : {}),
         distance: id === frame.drivenVehicleId ? -1 : d,
         // A cab coupled turned round at the rear of a train does not light the way behind it.
         ...(world.get(id, Coupled)?.turned
           ? { headlamps: [] }
           : vehicle?.spec.headlamps !== undefined
             ? { headlamps: vehicle.spec.headlamps }
-            : {}),
+            : lamps !== undefined && lamps.head.length > 0
+              ? { headlamps: atEnd(lamps.head, length / 2 + LENS_PROUD) }
+              : {}),
+        ...(lamps !== undefined && lamps.tail.length > 0
+          ? { tails: atEnd(lamps.tail, -(length / 2 + LENS_PROUD)) }
+          : {}),
+        ...(agent !== undefined && this.options.traffic?.modelled(id) === true
+          ? { modelled: true }
+          : {}),
         ...(id === frame.drivenVehicleId && switched !== undefined ? { switched } : {}),
       });
     }
+    // Cars gone from the world take their brake state with them.
+    for (const [id, state] of this.brakes)
+      if (state.seen !== this.frameCount) this.brakes.delete(id);
     cars.sort((a, b) => a.distance - b.distance || a.id.localeCompare(b.id));
     const selected = cars.slice(0, MAX_CARS);
     this.frontMaterial.color.set('#fff1ce').multiplyScalar(night);
     this.rearMaterial.color.set('#ed2415').multiplyScalar(night);
     let fronts = 0,
       rears = 0;
+    let brakeGlow: LampFieldBeam | undefined;
+    let reverseGlow: LampFieldBeam | undefined;
     const beams: LampFieldBeam[] = [];
     // Aircraft lights first; cars take the beams they leave (a flown aircraft keeps its own
     // whether or not each lamp is lit this frame, so a strobe never takes a car's beam away).
@@ -374,18 +642,59 @@ export class EarthNightLighting {
     for (const [i, car] of selected.entries()) {
       this.rotation.fromArray(car.rotation);
       const height = Math.min(1.25, car.height * 0.44);
-      const width = Math.min(0.48, car.width * 0.23);
-      // Tail lamps: a pair at the back, lit from dusk.
-      if (night > 0)
-        for (const side of [-1, 1]) {
-          this.scale.set(width, 0.16, 0.06);
+      // Tail lamps: a pair at the back, lit from dusk, where the model draws them if it has
+      // shown us; a car drawn in full, or driven with its own switch, lights its own.
+      if (night > 0 && car.modelled !== true && car.switched === undefined) {
+        const tails = car.tails ?? [
+          [car.width * 0.31, height, -(car.length / 2 + LENS_PROUD)],
+          [-car.width * 0.31, height, -(car.length / 2 + LENS_PROUD)],
+        ];
+        for (const [x, y, z] of tails.slice(0, 2)) {
+          this.scale.set(LENS_WIDTH, LENS_HEIGHT, LENS_DEPTH);
           this.rear.setColorAt(rears, this.tailTint.setScalar(car.braking ? 2 : 1));
-          place(car, side * car.width * 0.31, height, -(car.length / 2 + 0.055));
+          place(car, x, y, z);
           this.rear.setMatrixAt(
             rears++,
             this.matrix.compose(this.point, this.rotation, this.scale),
           );
         }
+      }
+      // The driven car's brake lamps throw red on the road behind it after dark.
+      if (night > 0 && car.distance === -1 && car.braking) {
+        place(car, 0, height, -(car.length / 2 + 0.3));
+        this.aim.set(0, -0.5, -1).applyQuaternion(this.rotation).normalize();
+        brakeGlow = {
+          position: [
+            this.point.x + this.lensOrigin.x,
+            this.point.y + this.lensOrigin.y,
+            this.point.z + this.lensOrigin.z,
+          ],
+          direction: [this.aim.x, this.aim.y, this.aim.z],
+          intensity: BRAKE_GLOW_CANDELA * night,
+          color: BRAKE_GLOW_COLOR,
+          reach: BRAKE_GLOW_REACH,
+          cone: 0.1,
+          near: 0.6,
+        };
+      }
+      // Its reversing lamps light the way back.
+      if (night > 0 && car.distance === -1 && car.reversing === true) {
+        place(car, 0, height, -(car.length / 2 + 0.3));
+        this.aim.set(0, -0.32, -1).applyQuaternion(this.rotation).normalize();
+        reverseGlow = {
+          position: [
+            this.point.x + this.lensOrigin.x,
+            this.point.y + this.lensOrigin.y,
+            this.point.z + this.lensOrigin.z,
+          ],
+          direction: [this.aim.x, this.aim.y, this.aim.z],
+          intensity: REVERSE_GLOW_CANDELA * night,
+          color: REVERSE_GLOW_COLOR,
+          reach: REVERSE_GLOW_REACH,
+          cone: 0.3,
+          near: 0.6,
+        };
+      }
       // Headlamps: where the type says, else a pair guessed from the body. A switch, when the
       // driven vehicle has one, decides; otherwise they light at dusk.
       const lit = car.switched ?? night > 0;
@@ -403,10 +712,9 @@ export class EarthNightLighting {
         beams.length + Math.min(2, lamps.length) <= carBeams;
       for (const [x, y, z] of lamps.slice(0, 2)) {
         place(car, x, y, z);
-        // The switched vehicle's own model shows its lit lenses.
-        if (car.switched === undefined) {
-          if (car.headlamps) this.scale.set(0.15, 0.12, 0.06);
-          else this.scale.set(width, 0.16, 0.06);
+        // A car drawn in full, or the switched vehicle, shows its own lit lenses.
+        if (car.switched === undefined && car.modelled !== true) {
+          this.scale.set(LENS_WIDTH, LENS_HEIGHT, LENS_DEPTH);
           this.front.setMatrixAt(
             fronts++,
             this.matrix.compose(this.point, this.rotation, this.scale),
@@ -428,7 +736,12 @@ export class EarthNightLighting {
         }
       }
     }
-    field?.setBeams([...aircraft.beams, ...beams]);
+    field?.setBeams([
+      ...aircraft.beams,
+      ...beams,
+      ...(reverseGlow !== undefined ? [reverseGlow] : []),
+      ...(brakeGlow !== undefined ? [brakeGlow] : []),
+    ]);
     for (const [mesh, count] of [
       [this.front, fronts],
       [this.rear, rears],
@@ -634,8 +947,10 @@ export class EarthNightLighting {
     const limit = fadeTo + STREET_LIGHT_MARGIN;
     const candidates = this.candidates;
     const distances = this.candidateDistances;
+    const posts = this.candidatePosts;
     candidates.length = 0;
     distances.length = 0;
+    posts.length = 0;
     let lastSource: THREE.Object3D | undefined;
     const enter = (source: THREE.Object3D): void => {
       if (source === lastSource) return;
@@ -651,6 +966,7 @@ export class EarthNightLighting {
         if (d >= limit) return;
         candidates.push(this.point.x, this.point.y, this.point.z);
         distances.push(d);
+        posts.push(lamp.post === true);
       },
       (lights, source) => {
         let bounds = this.lampBounds.get(lights);
@@ -685,14 +1001,15 @@ export class EarthNightLighting {
     const order = this.order;
     order.length = total;
     for (let i = 0; i < total; i++) order[i] = i;
+    const most = this.budget.lamps;
     // Nearest first only when there are more than the field holds; lamps equally far stay in the
     // order visited.
-    if (total > MAX_LAMPS) {
+    if (total > most) {
       order.sort((a, b) => (distances[a] as number) - (distances[b] as number) || a - b);
       // The farthest kept fade out by where the field stops, rather than end there.
-      fadeTo = Math.min(fadeTo, distances[order[MAX_LAMPS] as number] as number);
+      fadeTo = Math.min(fadeTo, distances[order[most] as number] as number);
     }
-    const count = Math.min(total, MAX_LAMPS);
+    const count = Math.min(total, most);
     // Measured from the camera, so each offset is small enough for float32.
     this.anchor[0] = camera[0];
     this.anchor[1] = camera[1];
@@ -703,10 +1020,74 @@ export class EarthNightLighting {
       data[i * 4] = (candidates[at] as number) - camera[0];
       data[i * 4 + 1] = (candidates[at + 1] as number) - camera[1];
       data[i * 4 + 2] = (candidates[at + 2] as number) - camera[2];
-      data[i * 4 + 3] = 1;
+      data[i * 4 + 3] = lampFieldStrength(posts[order[i] as number] ? POST_KIND : MAST_KIND, 1);
     }
-    field.setLamps(data, count, fadeTo);
+    const accents = this.chooseSignLights(Math.min(fadeTo, this.budget.accentReach), distance);
+    const signs = this.accentCandidates;
+    for (let i = 0; i < accents; i++) {
+      const at = (this.accentOrder[i] as number) * 4;
+      const to = (count + i) * 4;
+      data[to] = (signs[at] as number) - camera[0];
+      data[to + 1] = (signs[at + 1] as number) - camera[1];
+      data[to + 2] = (signs[at + 2] as number) - camera[2];
+      data[to + 3] = signs[at + 3] as number;
+    }
+    field.setLamps(data, count + accents, fadeTo);
     this.streetCount = count;
+    this.accentCount = accents;
+  }
+
+  /**
+   * The lit signs within `reach` that are open at this hour, nearest first, up to the budget's
+   * accents, as candidates (`accentCandidates`, `accentOrder`); returns how many.
+   */
+  private chooseSignLights(reach: number, distance: (x: number, z: number) => number): number {
+    const emitters = this.options.emitters;
+    const most = this.budget.accents;
+    const signs = this.accentCandidates;
+    const distances = this.accentDistances;
+    signs.length = 0;
+    distances.length = 0;
+    if (emitters === undefined || most === 0 || !(reach > 0)) return 0;
+    const hour = this.hour;
+    emitters.visitNightEmitters((data, frame) => {
+      frame.updateWorldMatrix(true, false);
+      this.sourceMatrix.multiplyMatrices(this.toRoot, frame.matrixWorld);
+      for (let at = 0; at + SIGN_EMITTER_STRIDE <= data.length; at += SIGN_EMITTER_STRIDE) {
+        const code = data[at + 9] as number;
+        // Closed at this hour, as its sign is (the shader's own test, jittered by its seed).
+        if (hour !== undefined) {
+          const seed = Math.floor(code / 16) / 127;
+          if (!signOpenAt(code % 16, hour + seed - 0.5)) continue;
+        }
+        const r = data[at + 6] as number,
+          g = data[at + 7] as number,
+          b = data[at + 8] as number;
+        const strength = Math.min(
+          ACCENT_MAX,
+          Math.max(r, g, b) * (data[at + 5] as number) * ACCENT_SCALE,
+        );
+        if (!(strength > 0.01)) continue;
+        this.point
+          .set(data[at] as number, data[at + 1] as number, data[at + 2] as number)
+          .applyMatrix4(this.sourceMatrix);
+        const d = distance(this.point.x, this.point.z);
+        if (d >= reach) continue;
+        signs.push(
+          this.point.x,
+          this.point.y,
+          this.point.z,
+          lampFieldStrength(accentKind(r, g, b), Math.min(strength, LAMP_FIELD_KIND_STEP - 1)),
+        );
+        distances.push(d);
+      }
+    });
+    const total = distances.length;
+    const order = this.accentOrder;
+    order.length = total;
+    for (let i = 0; i < total; i++) order[i] = i;
+    order.sort((a, b) => (distances[a] as number) - (distances[b] as number) || a - b);
+    return Math.min(total, most);
   }
 
   private readonly position = new THREE.Vector3();

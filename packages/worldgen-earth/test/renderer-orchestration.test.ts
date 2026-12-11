@@ -318,6 +318,68 @@ describe('worldgen human-feature tile orchestration', () => {
     expect(releaseMaterial).toHaveBeenCalledOnce();
   });
 
+  it("keeps a tile's clipped landmark through rebuilds of its buildings, and releases it with the tile", async () => {
+    // A driver's refocus rebuilt a Las Vegas Strip tile's buildings every few seconds, and with
+    // them fetched and clipped every landmark on it again: 0.2-0.5 s of the main thread a time.
+    const geometry = new THREE.BoxGeometry(600, 8, 20);
+    const material = new THREE.MeshStandardMaterial();
+    const source = new THREE.Group().add(new THREE.Mesh(geometry, material));
+    const releaseSource = vi.spyOn(geometry, 'dispose');
+    const load = vi.fn(async () => source);
+    const objects = new StructureModelLibrary(load);
+    const generate = vi.fn(async () => output());
+    const renderers = createWorldgenSemanticRenderers(pack, {
+      structures: createStructureIndex({
+        format: 'molen/structure-placements@1',
+        title: 'Span',
+        entries: [
+          {
+            id: 'span',
+            title: 'Span',
+            asset: 'unique.span',
+            anchor: [0, 0],
+            bounds: [-0.003, -0.001, 0.003, 0.001],
+            datum: 'sea-level',
+            minLevel: 0,
+            status: 'preview',
+            source: 'https://example.com',
+          },
+        ],
+      }),
+      structureObjects: objects,
+      roads: { renderTransportation: false },
+      generator: { generate, dispose() {} },
+    });
+    const ctx = context(new AbortController().signal);
+    ctx.origin = [-100, -100];
+    const root = await renderers.humanFeatures.createTile(createEmptyTerrainSemanticTile(), ctx);
+    if (!root) throw new Error('Missing structure tile');
+    const span = root.getObjectByName('structure:span') as THREE.Object3D;
+    const architecture = span.parent?.parent;
+    const mesh = span.getObjectByProperty('isMesh', true) as THREE.Mesh;
+    const releaseClipped = vi.spyOn(mesh.geometry, 'dispose');
+    const shown = () => root.children.find((child) => child.name.endsWith(':architecture'));
+    for (const quality of ['high', 'economy'] as const) {
+      const before = shown();
+      renderers.setQuality(quality);
+      await vi.waitFor(() => expect(shown()).not.toBe(before));
+    }
+    expect(generate).toHaveBeenCalledTimes(3);
+    // The same object, in the new buildings' group, its clipped geometry kept and the model not
+    // fetched again; the old buildings' group is gone.
+    expect(root.getObjectByName('structure:span')).toBe(span);
+    expect(architecture?.parent).toBeNull();
+    expect(span.parent?.parent?.parent).toBe(root);
+    expect(releaseClipped).not.toHaveBeenCalled();
+    expect(load).toHaveBeenCalledOnce();
+    expect(renderers.buildingsNear(0, 0, 50).map((hit) => hit.id)).toContain('span');
+    renderers.humanFeatures.disposeTile?.(root);
+    expect(releaseClipped).toHaveBeenCalledOnce();
+    renderers.dispose();
+    objects.dispose();
+    expect(releaseSource).toHaveBeenCalledOnce();
+  });
+
   it('keeps original structure UVs, textures, and PBR materials until its final tile is released', async () => {
     const geometry = new THREE.BoxGeometry(10, 20, 8);
     const texture = new THREE.DataTexture(new Uint8Array([100, 120, 140, 255]), 1, 1);

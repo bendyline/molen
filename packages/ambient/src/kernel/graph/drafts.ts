@@ -7,6 +7,8 @@
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
+  curbParkingLineSide,
+  curbParkingReserve,
   groupTransportationFeatures,
   inferLaneCount,
   isTransportLink,
@@ -39,6 +41,13 @@ export interface EdgeDraft {
   link: boolean;
   speed?: number;
   name?: string;
+  /**
+   * Metres along one curb kept for parked cars (molen-terrain's `curbParkingReserve`): the
+   * painter parks there, and the road's lanes keep to the rest of the carriageway.
+   */
+  parkingReserve?: number;
+  /** The curb `parkingReserve` runs along, relative to the points (documents give it). */
+  parkingSide?: 1 | -1;
   deckElevation?: number;
   bridgeConnections?: { point: Point2; elevation: number; radius: number }[];
   bridgeApproachProfile?: {
@@ -246,6 +255,53 @@ interface PreparedFeature {
   boxes?: Float64Array;
   box?: [number, number, number, number];
   source: TerrainTransportationFeature;
+  /**
+   * The parking side of each of the feature's whole joined lines, by the keys of their points:
+   * made when a part of a tile registered in parts first asks about a street with a parking
+   * reserve (see {@link painterParks}).
+   */
+  joinedSides?: { keys: Set<string>; side: -1 | 0 | 1 }[];
+}
+
+/** A line point's key, as `joinTerrainLines` matches ends (tile units). */
+const lineKey = (p: readonly [number, number]): string =>
+  `${dmath.round(p[0] * 1e7)}/${dmath.round(p[1] * 1e7)}`;
+
+/**
+ * Whether the painter parks cars along `line`, a joined line of `feature` in tile units. It parks
+ * only where the feature's whole joined line agrees on one curb (molen-terrain's surface-client.ts,
+ * `curbParkingLineSide`), and the lanes keep off that curb only there: by the per-edge vote alone
+ * (network.ts) a street that changes curbs on its way kept its lanes off a curb with no cars
+ * along it, and ran wide cars over the other one. `whole` says the line was joined from all of
+ * the feature's lines (the tile in one part), so it is the painter's line. A part joins only the
+ * lines that reach it, which can join across a junction the whole tile does not: there the line is
+ * looked up among the whole joined lines, joined once, and when no whole line holds both of its
+ * ends the vote decides, so lanes never run through parked cars.
+ */
+function painterParks(
+  feature: PreparedFeature,
+  line: TerrainSemanticLine,
+  whole: boolean,
+  tileSize: number,
+): boolean {
+  const name = feature.source.name;
+  const metres = (points: TerrainSemanticLine): Point2[] =>
+    points.map((p) => [p[0] * tileSize, p[1] * tileSize] as Point2);
+  if (whole) return curbParkingLineSide(metres(line), name) !== 0;
+  feature.joinedSides ??= joinTerrainLines(
+    feature.source.lines,
+    feature.source.oneway === true,
+  ).map((joined) => ({
+    keys: new Set(joined.map(lineKey)),
+    side: curbParkingLineSide(metres(joined), name),
+  }));
+  const first = line[0];
+  const last = line.at(-1);
+  if (first === undefined || last === undefined) return true;
+  const held = feature.joinedSides.find(
+    (joined) => joined.keys.has(lineKey(first)) && joined.keys.has(lineKey(last)),
+  );
+  return held === undefined || held.side !== 0;
 }
 
 function worldBox(
@@ -325,6 +381,7 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
             ? 3
             : transportWidth(feature, kind);
     const lanes = classified.class === 'road' ? roadLanes(feature, width).total : 2;
+    const parkingReserve = classified.class === 'road' ? curbParkingReserve(feature, width) : 0;
     const draft: Omit<EdgeDraft, 'points'> = {
       class: classified.class,
       kind: classified.kind,
@@ -337,6 +394,7 @@ function prepareTile(input: TileDraftInput, options: FeatureDraftOptions): Prepa
       tunnel: feature.tunnel === true,
       link: isTransportLink(feature),
       ...(feature.name !== undefined ? { name: feature.name } : {}),
+      ...(parkingReserve > 0 ? { parkingReserve } : {}),
       ...(feature.deckElevation !== undefined ? { deckElevation: feature.deckElevation } : {}),
     };
     if (feature.bridgeConnections !== undefined && feature.bridgeConnections.length > 0)
@@ -454,9 +512,18 @@ export function featureDrafts(input: TileDraftInput, options: FeatureDraftOption
       const points = line.map(
         (p) => [origin[0] + p[0] * tileSize, origin[1] + p[1] * tileSize] as Point2,
       );
+      // No cars along this line's curb: its lanes stay centred.
+      let lineDraft = draft;
+      if (
+        draft.parkingReserve !== undefined &&
+        !painterParks(feature, line, reaching.length === source.length, tileSize)
+      ) {
+        lineDraft = { ...draft };
+        delete lineDraft.parkingReserve;
+      }
       for (const piece of clipPolyline(points, minX, minZ, maxX, maxZ))
         drafts.push({
-          ...draft,
+          ...lineDraft,
           // Fresh points and connections: the prepared lines are shared by every part.
           points: piece.map((p) => [p[0], p[1]] as Point2),
           ...(draft.bridgeConnections !== undefined

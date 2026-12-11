@@ -26,6 +26,7 @@ type MolenAircraftData = {
       mixtureControl?: boolean;
       propellerControl?: {
         minRpm: number;
+        coarseWindmill?: number;
       };
       propulsion?: 'propeller' | 'jet';
       dryThrust?: number;
@@ -54,6 +55,7 @@ type MolenAircraftData = {
         fullSpeed: number;
       };
       windmillDrag?: number;
+      windmillPower?: number;
       bypassRatio?: number;
       fuelConsumption?: number;
       afterburnerFuelConsumption?: number;
@@ -62,6 +64,7 @@ type MolenAircraftData = {
       mixtureControl?: boolean;
       propellerControl?: {
         minRpm: number;
+        coarseWindmill?: number;
       };
       propulsion?: 'propeller' | 'jet';
       dryThrust?: number;
@@ -90,6 +93,7 @@ type MolenAircraftData = {
         fullSpeed: number;
       };
       windmillDrag?: number;
+      windmillPower?: number;
       bypassRatio?: number;
       fuelConsumption?: number;
       afterburnerFuelConsumption?: number;
@@ -839,6 +843,13 @@ type MolenBoatData = {
           args: (number | string)[];
         }>;
     };
+    plates?: {
+      end: 'front' | 'rear';
+      node?: string;
+      at: [number, number, number];
+      pitch: number;
+      size: [number, number];
+    }[];
   };
   color?: string;
 };
@@ -1056,18 +1067,24 @@ type MolenEnvironmentData = {
       ground?: string;
       sun?: string;
       moon?: string;
+      glow?: string;
     };
     lighting?: {
       sunIntensity?: number;
       moonIntensity?: number;
       dayAmbient?: number;
       nightAmbient?: number;
+      nightFill?: number;
+      nightFillColor?: string;
+      moonFill?: number;
+      glowFill?: number;
       skyLightSaturation?: number;
       referenceElevation?: number;
       castShadow?: boolean;
     };
     dome?: {
       brightness?: number;
+      nightBrightness?: number;
     };
     stars?: {
       enabled?: boolean;
@@ -1105,18 +1122,24 @@ type MolenEnvironmentData = {
       ground?: string;
       sun?: string;
       moon?: string;
+      glow?: string;
     };
     lighting?: {
       sunIntensity?: number;
       moonIntensity?: number;
       dayAmbient?: number;
       nightAmbient?: number;
+      nightFill?: number;
+      nightFillColor?: string;
+      moonFill?: number;
+      glowFill?: number;
       skyLightSaturation?: number;
       referenceElevation?: number;
       castShadow?: boolean;
     };
     dome?: {
       brightness?: number;
+      nightBrightness?: number;
     };
     stars?: {
       enabled?: boolean;
@@ -1421,6 +1444,8 @@ type MolenLiveryData = {
         color: string;
         roughness?: number;
         metalness?: number;
+        clearcoat?: number;
+        clearcoatRoughness?: number;
         camouflage?: {
           colors: string[];
           scale: number;
@@ -1431,6 +1456,8 @@ type MolenLiveryData = {
           color: string;
           roughness?: number;
           metalness?: number;
+          clearcoat?: number;
+          clearcoatRoughness?: number;
           planes: {
             normal: [number, number, number];
             offset: number;
@@ -1889,6 +1916,10 @@ type MolenVehicleData = {
       kick?: {
         stride: number;
       };
+      paddle?: {
+        speed: number;
+        force?: number;
+      };
       pedals?: {
         center: [number, number, number];
         radius: number;
@@ -1967,6 +1998,13 @@ type MolenVehicleData = {
           args: (number | string)[];
         }>;
     };
+    plates?: {
+      end: 'front' | 'rear';
+      node?: string;
+      at: [number, number, number];
+      pitch: number;
+      size: [number, number];
+    }[];
   };
 };
 /** Driver intent: signed throttle (negative brakes then reverses), signed steering (positive right), service brake and optional handbrake. */
@@ -2006,6 +2044,8 @@ type MolenVehicleStateData = {
   wheelAngle: number;
   pedalAngle?: number;
   kick?: number;
+  paddle?: number;
+  paddleAngle?: number;
   lateralSpeed?: number;
   yawRate?: number;
   bodyPitch?: number;
@@ -2034,6 +2074,7 @@ type MolenVehicleStateData = {
   surfaceGrip?: number;
   snowDepth?: number;
   stuck?: boolean;
+  held?: number;
   track?: {
     trail: number[];
     prefer: -1 | 0 | 1;
@@ -2069,15 +2110,36 @@ type MolenWeatherData = {
     gasConstant?: number;
   };
   visibility?: number;
+  fogTop?: number;
   clouds?: {
     coverage?: number;
     density?: number;
     baseAltitude?: number;
     thickness?: number;
     scale?: number;
-    type?: 'cumulus' | 'stratocumulus' | 'stratus' | 'cumulonimbus';
+    type?: 'cumulus' | 'stratocumulus' | 'stratus' | 'nimbostratus' | 'cumulonimbus';
+    virga?: number;
+    caps?: number;
     cirrus?: number;
     cirrusAltitude?: number;
+    middle?: {
+      type: 'altocumulus' | 'altostratus';
+      coverage: number;
+      density?: number;
+      baseAltitude?: number;
+      thickness?: number;
+      scale?: number;
+      virga?: number;
+    };
+    high?: {
+      type: 'cirrus' | 'cirrocumulus' | 'cirrostratus';
+      coverage: number;
+      density?: number;
+      baseAltitude?: number;
+      thickness?: number;
+      scale?: number;
+      virga?: number;
+    };
   };
   precipitation?: {
     kind?: 'none' | 'rain' | 'snow';
@@ -2089,6 +2151,7 @@ type MolenWeatherData = {
     turbulence?: number;
     gusts?: number;
     terrain?: number;
+    convection?: number;
   };
   snowCover?: {
     level: number;
@@ -2121,7 +2184,7 @@ type MolenWorldgenBuildingData = {
       stripe?: string;
       font?: string;
       letterSpacing?: number;
-      style?: 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters';
+      style?: 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters' | 'marquee';
       trim?: string;
       second?: {
         text: string;
@@ -2142,6 +2205,14 @@ type MolenWorldgenBuildingData = {
         color?: string;
         form?: 'square' | 'vertical';
       };
+      light?: 'none' | 'wash' | 'face' | 'letters' | 'neon';
+      effect?: 'none' | 'neon' | 'blink' | 'pulse';
+      hours?: 'dark' | 'retail' | 'restaurant' | 'nightlife' | 'cafe' | 'grocery' | 'pharmacy' | 'fastFood' | 'allHours' | 'office';
+    };
+    open?: {
+      text: string;
+      hours: 'dark' | 'retail' | 'restaurant' | 'nightlife' | 'cafe' | 'grocery' | 'pharmacy' | 'fastFood' | 'allHours' | 'office';
+      ink?: string;
     };
   }[];
   outline: [number, number][];

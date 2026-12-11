@@ -202,6 +202,53 @@ describe('airport apron population', () => {
     expect(spawn.mock.calls.every(([stand]) => stand.id.startsWith('apron:SBBE:'))).toBe(true);
     population.dispose();
   });
+  it('leaves a stand the host says is taken empty, and clears an aircraft parked on one', async () => {
+    const stands = planAirportApron(airport, layout, ENTITY_TYPES);
+    const observer = stands[0];
+    if (!observer) throw new Error('No stands');
+    const poses = new Map<
+      string,
+      { latitude: number; longitude: number; occupied: boolean; speed: number }
+    >();
+    const spawn = vi.fn((stand: EarthAirportStand) => {
+      poses.set(stand.id, { ...stand, occupied: false, speed: 0 });
+      return true;
+    });
+    const remove = vi.fn((id: string) => poses.delete(id));
+    const data: EarthAirports = {
+      layouts: [layout],
+      layoutsIn: async () => [layout],
+      attribution: [],
+      at: async () => [airport],
+      inBounds: async () => [airport],
+      augment: async (tile) => tile,
+    };
+    // The stand nearest the observer is taken from the start; a second is taken later.
+    const taken = new Set([observer.id]);
+    const population = new EarthAirportPopulation(data, ENTITY_TYPES, {
+      spawn,
+      remove,
+      pose: (id) => poses.get(id),
+      blocked: (stand) => taken.has(stand.id),
+    });
+    for (let n = 0; n < 20; n++) {
+      population.update(n * 1000, observer);
+      await flush();
+    }
+    expect(spawn).toHaveBeenCalled();
+    expect(spawn.mock.calls.some(([stand]) => stand.id === observer.id)).toBe(false);
+    // Something takes the ground under a parked aircraft: it goes, and the stand stays empty.
+    const parked = spawn.mock.calls[0]?.[0].id as string;
+    taken.add(parked);
+    for (let n = 20; n < 26; n++) {
+      population.update(n * 1000, observer);
+      await flush();
+    }
+    expect(remove).toHaveBeenCalledWith(parked);
+    expect(poses.has(parked)).toBe(false);
+    expect(spawn.mock.calls.filter(([stand]) => stand.id === parked)).toHaveLength(1);
+    population.dispose();
+  });
   it('retains a boarded aircraft, never refills its stand, and evicts unclaimed aircraft', async () => {
     const stands = planAirportApron(airport, layout, ENTITY_TYPES);
     const observer = stands[0];

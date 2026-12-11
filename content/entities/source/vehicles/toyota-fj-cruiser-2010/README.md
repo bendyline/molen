@@ -9,3 +9,12 @@ Rounded authoring envelope: 4.44 × 1.905 × 1.829 m, excluding mirrors and rear
 [Reference context](https://pressroom.toyota.com/presskit/toyota-fj-cruiser-2010/) — manufacturer material, including archived brochures where necessary. Sources establish generation/design context; not every authored dimension or trim detail is independently measured. No downloaded geometry or bitmap textures. Dashboard graphics and handling are simplified for play. 
 
 Generate: node packages/entities/scripts/generate-fleet.mjs --ids=toyota-fj-cruiser-2010. Import the resulting GLB using the source manifest ID. Capture: node packages/entities/scripts/capture-fleet.mjs --ids=toyota-fj-cruiser-2010. The shared generator is packages/entities/scripts/road-vehicle-geometry.mjs. Bulk renders stay in ignored shots/; see content/entities/VARIETY-VEHICLE-REVIEW.md for batch evidence.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2010 Toyota FJ Cruiser (GSJ15R) wagon (2010-10-16) 02.jpg](https://commons.wikimedia.org/wiki/File:2010_Toyota_FJ_Cruiser_%28GSJ15R%29_wagon_%282010-10-16%29_02.jpg) — OSX, Public domain (front three-quarter)
+- [File:2014 Toyota FJ Cruiser 4.0 Front.jpg](https://commons.wikimedia.org/wiki/File:2014_Toyota_FJ_Cruiser_4.0_Front.jpg) — Vauxford, CC BY-SA 4.0 (front three-quarter)
+- [File:2014 Toyota FJ Cruiser 4.0 Rear.jpg](https://commons.wikimedia.org/wiki/File:2014_Toyota_FJ_Cruiser_4.0_Rear.jpg) — Vauxford, CC BY-SA 4.0 (rear three-quarter)
+- [File:Apples (12956638814).jpg](https://commons.wikimedia.org/wiki/File:Apples_%2812956638814%29.jpg) — Mike Mozart from Funny YouTube, USA, CC BY 2.0 (side)
+- [File:Toyota FJ Cruiser interior.JPG](https://commons.wikimedia.org/wiki/File:Toyota_FJ_Cruiser_interior.JPG) — Tokumeigakarinoaoshima, CC0 (instrument cluster)

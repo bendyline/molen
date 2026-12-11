@@ -10,6 +10,7 @@ import {
   type AmbientRenderer,
   type AmbientRider,
   createAmbientRenderer,
+  type DetailOptions,
 } from '@bendyline/molen-ambient/client';
 import {
   type AmbientBox,
@@ -48,6 +49,25 @@ import type { OBB } from 'three/addons/math/OBB.js';
 import type { SemanticTileObserver } from './ambient-tiles';
 import { isFineTile } from './fine-tiles';
 import { type AuthoredSeat, occupantSeats } from './occupant-seats';
+import type { EarthPlates } from './plates';
+
+/**
+ * Traffic cars' plates (`EarthPlates`) as the hooks of the pool of full car models: a car takes
+ * its region's plate as it takes a model, its serial from its agent's seed.
+ */
+function plateDressing(plates: EarthPlates): Pick<DetailOptions, 'dress' | 'undress'> {
+  return {
+    dress: (visual, candidate, data) => {
+      if (candidate.x === undefined || candidate.z === undefined) return;
+      plates.dress(visual, data.visual.plates, {
+        seed: candidate.seed ?? candidate.id,
+        x: candidate.x,
+        z: candidate.z,
+      });
+    },
+    undress: (visual) => plates.undress(visual),
+  };
+}
 
 /** What `mountEarthView({ ambient })` accepts. */
 export interface EarthAmbientSettings {
@@ -126,7 +146,8 @@ export interface EarthAmbientContent {
   /** Where people sit in enclosed car types, by type id (see `occupantSeats`). */
   occupants?: Readonly<Record<string, readonly AmbientOccupantSeat[]>>;
   vehicle(type: string): VehicleData | undefined;
-  aircraft(type: string): AircraftSpec | undefined;
+  /** A promise while the type's definition is read (an aircraft's is read when first wanted). */
+  aircraft(type: string): AircraftSpec | undefined | Promise<AircraftSpec | undefined>;
   loadModel(type: string, signal?: AbortSignal): Promise<THREE.Object3D | undefined>;
 }
 
@@ -145,6 +166,8 @@ export interface EarthAmbientOptions {
   admission?: SceneAdmission;
   /** Ground height for aircraft altitudes (the stream's finest displayed heights). */
   ground?: (x: number, z: number) => number | undefined;
+  /** Number plates for the cars near enough to hold their full model (`createEarthPlates`). */
+  plates?: EarthPlates;
 }
 
 interface Entry {
@@ -436,6 +459,7 @@ export class EarthAmbient implements SemanticTileObserver {
       parent: options.parent,
       ...(options.prepare !== undefined ? { prepare: options.prepare } : {}),
       ...(options.admission !== undefined ? { admission: options.admission } : {}),
+      ...(options.plates !== undefined ? { dress: plateDressing(options.plates) } : {}),
       ...(content !== undefined
         ? {
             heights: content.heights,
@@ -910,6 +934,9 @@ export function ambientContentFromTypes(
   types: {
     idsWith(component: string): string[];
     component<T>(id: string, component: string): T;
+    /** A library that reads types as needed: absent, every type is taken as loaded. */
+    isLoaded?(id: string): boolean;
+    ensure?(ids: readonly string[]): Promise<void>;
   },
   loadModel: (type: string, signal?: AbortSignal) => Promise<THREE.Object3D | undefined>,
 ): EarthAmbientContent {
@@ -954,8 +981,14 @@ export function ambientContentFromTypes(
       },
     } as unknown as VehicleData;
   };
-  const aircraftOf = (id: string): AircraftSpec | undefined => {
-    if (planes.has(id)) return types.component<{ spec: AircraftSpec }>(id, 'aircraft').spec;
+  const aircraftOf = (id: string): AircraftSpec | undefined | Promise<AircraftSpec | undefined> => {
+    if (planes.has(id)) {
+      const spec = (): AircraftSpec => types.component<{ spec: AircraftSpec }>(id, 'aircraft').spec;
+      // An aircraft's definition is read when one first appears (see `readTypeLibrary`).
+      return types.isLoaded === undefined || types.isLoaded(id) || types.ensure === undefined
+        ? spec()
+        : types.ensure([id]).then(spec, () => undefined);
+    }
     const role = roleOf(id);
     if (role?.role !== 'aircraft') return undefined;
     return {

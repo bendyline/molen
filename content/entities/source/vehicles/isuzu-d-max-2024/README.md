@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/isuzu-d-max-2024/models/source.glb --
 Verify: molen asset inspect molen.entities.vehicle.isuzu_d_max_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2024 Isuzu D-Max 1.9 turbodiesel bluepower front.jpg](https://commons.wikimedia.org/wiki/File:2024_Isuzu_D-Max_1.9_turbodiesel_bluepower_front.jpg) — LuvsMG481, CC BY-SA 4.0 (front three-quarter, side)
+- [2024 Isuzu D-Max 1.9 turbodiesel bluepower rear.jpg](https://commons.wikimedia.org/wiki/File:2024_Isuzu_D-Max_1.9_turbodiesel_bluepower_rear.jpg) — LuvsMG481, CC BY-SA 4.0 (rear three-quarter)
+- [Isuzu D-Max 4x4 LSE 2024.jpg](https://commons.wikimedia.org/wiki/File:Isuzu_D-Max_4x4_LSE_2024.jpg) — Captainmorlypogi1959, CC BY-SA 4.0 (front three-quarter)
+- [2020 Isuzu D-Max X-Series Hi-Lander 4-Door 1.9 Ddi (Cockpit).jpg](https://commons.wikimedia.org/wiki/File:2020_Isuzu_D-Max_X-Series_Hi-Lander_4-Door_1.9_Ddi_(Cockpit).jpg) — Chanokchon, CC BY-SA 4.0 (dashboard)

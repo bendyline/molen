@@ -31,6 +31,14 @@ export {
   normalizeBusinessName,
 } from './kernel/business-names';
 export { associateBusinesses } from './kernel/businesses';
+export {
+  type ContainerQuay,
+  type ContainerYardOptions,
+  type ContainerYards,
+  containerYards,
+  PORT_LAND_CLASSES,
+  tileQuays,
+} from './kernel/container-yards';
 export type {
   EcologyArea,
   EcologyAtlasDoc,
@@ -125,6 +133,20 @@ export {
   type PlacesContent,
   type PlacesContentDocs,
 } from './kernel/places';
+export type {
+  PlateDesignDoc,
+  PlateLibrary,
+  PlatePattern,
+  PlateRearDoc,
+  VehiclePlates,
+  VehiclePlatesDoc,
+} from './kernel/plates';
+export {
+  createPlateLibrary,
+  plateSerial,
+  registerVehiclePlatesSchema,
+  validateVehiclePlates,
+} from './kernel/plates';
 export { projectWgs84, unprojectMercator } from './kernel/projection';
 export type {
   ProjectedRegion,
@@ -199,6 +221,7 @@ export type {
   SignageCopy,
   SignageDoc,
   SignageLine,
+  SignageNight,
   SignagePhone,
   SignageProfile,
   SignageRoad,
@@ -249,6 +272,12 @@ export {
   orientMappedStructures,
 } from './kernel/structure-matching';
 export {
+  type LandmarkNightDoc,
+  landmarkNightOf,
+  registerLandmarkNightSchema,
+  structureNightSchema,
+} from './kernel/structure-night-schema';
+export {
   portalAreaContains,
   portalAreaRing,
   STRUCTURE_PORTAL_CAR,
@@ -294,11 +323,13 @@ export { worshipCrowns } from './kernel/worship';
 import { registerBusinessCatalogSchema } from './kernel/business-catalog-schema';
 import { registerEcologyAtlasSchema } from './kernel/ecology-atlas-schema';
 import { registerMapOverridesSchema } from './kernel/map-overrides-schema';
+import { registerVehiclePlatesSchema } from './kernel/plates';
 import { registerRegionAtlasSchema } from './kernel/region-atlas-schema';
 import { registerRegionalCatalogSchema } from './kernel/regional-content-schema';
 import { registerSignLooksSchema } from './kernel/sign-looks-schema';
 import { registerSignageSchemas } from './kernel/signage-schema';
 import { registerStructurePlacementsSchema } from './kernel/structure-index-schema';
+import { registerLandmarkNightSchema } from './kernel/structure-night-schema';
 import { registerWildlifeRangesSchema } from './kernel/wildlife-ranges';
 
 // Register the atlas format on import so tooling can validate it.
@@ -310,7 +341,9 @@ registerBusinessCatalogSchema();
 registerSignLooksSchema();
 registerSignageSchemas();
 registerStructurePlacementsSchema();
+registerLandmarkNightSchema();
 registerMapOverridesSchema();
+registerVehiclePlatesSchema();
 
 export type { StructureDirectory, StructureShard } from './kernel/structure-directory';
 export { parseStructureDirectory, structureRegionBounds } from './kernel/structure-directory';

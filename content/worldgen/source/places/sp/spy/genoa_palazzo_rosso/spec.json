@@ -1,0 +1,423 @@
+{
+  "id": "genoa_palazzo_rosso",
+  "planId": "genoa_palazzo_rosso",
+  "title": "Palazzo Rosso, Genoa",
+  "assetId": "molen.worldgen.structure.genoa_palazzo_rosso",
+  "category": "historic",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "relation/1524221",
+  "referenceCoordinate": {
+    "longitude": 8.932071179151535,
+    "latitude": 44.411138065807144
+  },
+  "visualBrief": "Genoa's Palazzo Rosso on Via Garibaldi, with its terracotta frontage, pale stone balconies, dark shutters, roof ranges and open arcaded court.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sp/spy/genoa_palazzo_rosso/models/palazzo.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1211/",
+    "https://visit.genoa.it/things-to-do/rolli-palaces",
+    "https://www.museidigenova.it/en/history-building-5",
+    "https://www.museidigenova.it/en/courtyards-and-gardens-strada-nuova",
+    "https://www.openstreetmap.org/relation/1524221",
+    "https://life-globe.com/en/garibaldi-and-cairoli-genoa/",
+    "https://viaggichemangi.com/italia/liguria/musei-strada-nuova-genova/",
+    "https://commons.wikimedia.org/wiki/File:189_Palazzo_Brignole_(Palazzo_Rosso),_Via_Giuseppe_Garibaldi_18_(G%C3%A8nova),_pati.jpg"
+  ],
+  "geographicProposal": {
+    "id": "genoa-palazzo-rosso",
+    "title": "Palazzo Rosso, Genoa",
+    "asset": "molen.worldgen.structure.genoa_palazzo_rosso",
+    "anchor": [
+      8.932071179151535,
+      44.411138065807144
+    ],
+    "heading": -0.316569253662296,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 31.670208270382716,
+    "bounds": [
+      8.93182594353485,
+      44.410949079712346,
+      8.932316414768218,
+      44.41132705174811
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/relation/1524221",
+    "mapIdentity": {
+      "names": [
+        "Palazzo Rosso"
+      ],
+      "maxDistance": 16
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.092709318516238,
+          14.501033143447046
+        ],
+        [
+          -12.942439390892503,
+          -14.501063167209436
+        ],
+        [
+          13.092699483023296,
+          -14.501063167209434
+        ],
+        [
+          12.94242955478537,
+          14.501033141198194
+        ]
+      ],
+      "minimumCoverage": 0.94,
+      "basis": "Exact exterior ring of the named Palazzo Rosso relation. Its open courtyard is modeled separately inside this ring and remains open. The across-street museums and attached neighbors remain independent."
+    },
+    "note": "Model positive X follows Via Garibaldi eastward; the main frontage faces negative Z. The four roof ranges enclose the mapped inner court.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:d52c482fa62b480effe3727de6f485731b72a4737beb00f14c9298cd390cc65b"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.9
+      },
+      "cornice": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.82
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.94
+      },
+      "glazing": {
+        "slot": "window",
+        "graph": "window_punched",
+        "roughness": 0.52
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.78,
+        "metallic": 0.1
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.95
+      }
+    },
+    "errorMeters": 0.7,
+    "module": "content/worldgen/source/places/sp/spy/genoa_palazzo_rosso/models/palazzo.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.52
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.52
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.105
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.9
+          },
+          "cornice": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.82
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "glazing": {
+            "slot": "window",
+            "graph": "window_punched",
+            "roughness": 0.52
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "iron": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.1
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.95
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        10,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "oblique",
+      "position": [
+        18,
+        30,
+        -35
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse",
+      "position": [
+        -26,
+        29,
+        38
+      ],
+      "lookAt": [
+        0,
+        11,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "front",
+      "position": [
+        8,
+        4,
+        -19.3
+      ],
+      "lookAt": [
+        0,
+        9.65,
+        -13.6
+      ],
+      "fov": 76
+    },
+    {
+      "name": "closeup",
+      "position": [
+        -1,
+        12,
+        8
+      ],
+      "lookAt": [
+        0,
+        8.7,
+        1.6
+      ],
+      "fov": 62
+    }
+  ],
+  "limitations": [
+    "The footprint and open courtyard follow the named OSM relation in the stock vector archive. The two archive tile fragments have the same owner.",
+    "Roof pitch, elevation heights, window profiles, and the detail of the heraldic lions were scaled from daylight photographs. The exterior scope includes the entrance passage and courtyard. Museum rooms, artworks and elevated terrace access are outside this scope.",
+    "Terracotta pilasters and cornices frame pale panels and dark green shutters. The courtyard is lighter, with cream arches, grey paving and terracotta bands.",
+    "The street-to-court threshold follows stock Terrarium, with a contained footing. Seven shared material graphs carry model tints and repeated surface detail."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -13.312708854675293,
+      -2.650705099105835,
+      -16.689485549926758
+    ],
+    "max": [
+      13.312699317932129,
+      24.139999389648438,
+      14.721033096313477
+    ]
+  },
+  "size": [
+    26.625408172607422,
+    26.790704488754272,
+    31.410518646240234
+  ],
+  "mesh": {
+    "triangles": 34342,
+    "vertices": 68844,
+    "materials": 8,
+    "bytes": 2895244,
+    "sha256": "sha256:269addde810f2d57827ca9376793a78014c2791cfed54875ce8ec017419bff54"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.window_punched",
+      "slot": "window",
+      "uv": "repeats"
+    }
+  ]
+}

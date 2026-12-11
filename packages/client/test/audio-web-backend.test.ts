@@ -146,3 +146,189 @@ describe('Web Audio decoded clip budget', () => {
     backend.dispose();
   });
 });
+
+/**
+ * Positions as Web Audio holds them: 32-bit floats (Math.fround). Automation is taken to arrive
+ * at once, so `value` is where each parameter settles.
+ */
+function spatialFixture() {
+  const param = (initial = 0) => {
+    const p = {
+      value: Math.fround(initial),
+      setTargetAtTime: (v: number) => {
+        p.value = Math.fround(v);
+      },
+      setValueAtTime: (v: number) => {
+        p.value = Math.fround(v);
+      },
+      linearRampToValueAtTime() {},
+      cancelScheduledValues() {},
+    };
+    return p;
+  };
+  const node = () => ({ connect() {}, disconnect() {} });
+  const listener = {
+    positionX: param(),
+    positionY: param(),
+    positionZ: param(),
+    forwardX: param(),
+    forwardY: param(),
+    forwardZ: param(-1),
+    upX: param(),
+    upY: param(1),
+    upZ: param(),
+  };
+  const panners: {
+    positionX: { value: number };
+    positionY: { value: number };
+    positionZ: { value: number };
+  }[] = [];
+  vi.stubGlobal(
+    'PannerNode',
+    class {
+      positionX;
+      positionY;
+      positionZ;
+      connect() {}
+      disconnect() {}
+      constructor(
+        _ctx: unknown,
+        opts: { positionX: number; positionY: number; positionZ: number },
+      ) {
+        this.positionX = param(opts.positionX);
+        this.positionY = param(opts.positionY);
+        this.positionZ = param(opts.positionZ);
+        panners.push(this);
+      }
+    },
+  );
+  const context = {
+    state: 'running',
+    currentTime: 0,
+    destination: {},
+    listener,
+    close: async () => {},
+    createGain: () => ({ gain: param(), ...node() }),
+    createDynamicsCompressor: () => ({
+      threshold: param(),
+      knee: param(),
+      ratio: param(),
+      attack: param(),
+      release: param(),
+      ...node(),
+    }),
+    decodeAudioData: async () => ({ length: 1000, numberOfChannels: 1 }),
+  } as unknown as AudioContext;
+  const backend = new WebAudioBackend({
+    context,
+    provider: { load: async () => new ArrayBuffer(4) },
+  });
+  /** Where the panner sits from the listener, as Web Audio computes it. */
+  const heard = (i = 0): [number, number, number] => {
+    const p = panners[i];
+    if (!p) throw new Error(`no panner ${i}`);
+    return [
+      p.positionX.value - listener.positionX.value,
+      p.positionY.value - listener.positionY.value,
+      p.positionZ.value - listener.positionZ.value,
+    ];
+  };
+  const local = () => [
+    listener.positionX.value,
+    listener.positionY.value,
+    listener.positionZ.value,
+  ];
+  return { backend, heard, local };
+}
+
+const at = (p: readonly number[], d: readonly number[]): [number, number, number] => [
+  (p[0] ?? 0) + (d[0] ?? 0),
+  (p[1] ?? 0) + (d[1] ?? 0),
+  (p[2] ?? 0) + (d[2] ?? 0),
+];
+const listenerOp = (position: [number, number, number]) =>
+  ({ op: 'listener', position, forward: [0, 0, -1], up: [0, 1, 0] }) as const;
+
+describe('Web Audio positions far from the world origin', () => {
+  // A runway near Seattle in the explorer's Web Mercator world: |x| > 2^23, where a 32-bit float
+  // holds only whole metres, and |z| > 2^22, only half metres.
+  const runway: [number, number, number] = [-13_614_000.37, 152.4, -6_040_000.81];
+  // A cabin's engine layer from the pilot's eye: below, to the right and a little behind.
+  const engine: [number, number, number] = [-0.31, -1.82, 0.45];
+
+  it('keeps an engine a metre from the ears where it is, rolling down the runway', () => {
+    const { backend, heard } = spatialFixture();
+    backend.apply([
+      listenerOp(runway),
+      {
+        op: 'start',
+        voice: 'cabin',
+        sound: 'cabin',
+        ref: 'cabin.mp3',
+        loop: true,
+        bus: 'sfx',
+        gain: 1,
+        pitch: 1,
+        spatial: {
+          refDistance: 2,
+          maxDistance: 40,
+          rolloff: 1,
+          model: 'inverse',
+          position: at(runway, engine),
+        },
+      },
+    ]);
+    let rawWorst = 0;
+    // 65 knots at 60 frames a second: 0.56 m a frame, heading north-west.
+    for (let frame = 0; frame <= 120; frame++) {
+      const eye = at(runway, [-0.4 * frame, 0, -0.39 * frame]);
+      const source = at(eye, engine);
+      backend.apply([listenerOp(eye), { op: 'set', voice: 'cabin', position: source }]);
+      const h = heard();
+      for (let i = 0; i < 3; i++) {
+        expect(h[i]).toBeCloseTo(engine[i] ?? 0, 3);
+        // World coordinates sent as they are: the side the engine is on comes and goes.
+        const raw = Math.fround(source[i] ?? 0) - Math.fround(eye[i] ?? 0);
+        rawWorst = Math.max(rawWorst, Math.abs(raw - (engine[i] ?? 0)));
+      }
+    }
+    expect(rawWorst).toBeGreaterThan(0.3);
+    backend.dispose();
+    vi.unstubAllGlobals();
+  });
+
+  it('moves the origin with a long flight without moving what is heard', () => {
+    const { backend, heard, local } = spatialFixture();
+    // A beacon that stays put while the listener flies past it.
+    const beacon = at(runway, [900, 0, 0]);
+    backend.apply([
+      listenerOp(runway),
+      {
+        op: 'start',
+        voice: 'beacon',
+        sound: 'beacon',
+        ref: 'beacon.mp3',
+        loop: true,
+        bus: 'sfx',
+        gain: 1,
+        pitch: 1,
+        spatial: {
+          refDistance: 1,
+          maxDistance: 2000,
+          rolloff: 1,
+          model: 'inverse',
+          position: beacon,
+        },
+      },
+    ]);
+    for (const along of [400, 1100, 2500, 6000]) {
+      const eye = at(runway, [along, 0, 0]);
+      backend.apply([listenerOp(eye)]);
+      expect(heard()[0]).toBeCloseTo(900 - along, 3);
+      // Web Audio's numbers stay small, so they stay precise.
+      expect(Math.max(...local().map(Math.abs))).toBeLessThanOrEqual(1000);
+    }
+    backend.dispose();
+    vi.unstubAllGlobals();
+  });
+});

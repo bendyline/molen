@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Hortobágy Nine-Arch Bridge",
+  "seed": "hortobagy_nine_arch_bridge",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      110,
+      45,
+      125
+    ],
+    "lookAt": [
+      0,
+      3,
+      0
+    ],
+    "fov": 43
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.hortobagy_nine_arch_bridge",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e8f1f9",
+            "ground": "#abb1b4",
+            "intensity": 2.2
+          },
+          "sun": {
+            "direction": [
+              60,
+              80,
+              50
+            ],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

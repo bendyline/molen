@@ -12,7 +12,7 @@ import { box } from '../../../../../../../../packages/worldgen/scripts/structure
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.81 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.61, metallic: 0.35 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.85 },
+  roof: { slot: 'roof', graph: 'metal_stainless', roughness: 0.7, metallic: 0.18 },
   glass: {
     slot: 'window',
     localRef: 'palette:#ffffff',
@@ -25,10 +25,10 @@ const silver = rgb('b2b6b2');
 const pale = rgb('d9d9cc');
 const bright = rgb('edede0');
 const concrete = rgb('c4c3b8');
-const roof = rgb('757c79');
+const roof = rgb('c8cbc5');
 const shade = rgb('426777');
-const frame = rgb('b5c0bd');
-const pane = ['6f98a6', '8fb0b7', '537f91', 'a2bdc1', '618a98', '729ba7'].map(rgb);
+const frame = rgb('83959a');
+const pane = ['5c7d8b', '668694', '537582', '6b8b98', '5f7f8e', '648392'].map(rgb);
 
 function mass(out, slot, profiles, color) {
   loft(
@@ -54,17 +54,23 @@ function tri(out, slot, points, color) {
   );
 }
 
-function eye(out, detail) {
-  const segments = [10, 18, 26, 36][detail];
-  const divisions = [2, 3, 4, 5][detail];
+function face(out, slot, a, b, c, d, color) {
+  tri(out, slot, [a, b, c], color);
+  tri(out, slot, [a, c, d], color);
+}
+
+function eye(out, detail, direction, depthOffset) {
+  const at = ([x, y, z]) => [direction * x, y, direction * (z + depthOffset)];
+  const segments = [8, 16, 22, 32][detail];
+  const divisions = [1, 3, 5, 7][detail];
   const points = (i) => {
     const fraction = (2 * i) / segments - 1;
     const arc = Math.pow(Math.max(0, 1 - fraction * fraction), 0.78);
     return {
-      x: fraction * 59,
-      z: 52.1 + arc * 12.1,
-      lower: 17.7 - 10.9 * arc,
-      upper: 17.7 + 14.7 * arc,
+      x: fraction * 50.65,
+      z: 66 + arc * 9.9,
+      lower: 17.7 - 9.4 * arc,
+      upper: 17.7 + 14.3 * arc,
     };
   };
   const edge = (shape) =>
@@ -82,19 +88,15 @@ function eye(out, detail) {
         b = position(i + 1, k),
         c = position(i + 1, k + 1),
         d = position(i, k + 1);
-      if (i > 0) tri(out, 'glass', [a, b, d], pane[(i + k * 3) % pane.length]);
-      if (i < segments - 1) tri(out, 'glass', [d, b, c], pane[(i + 2 * k + 1) % pane.length]);
-      if (detail >= 2 && i > 0 && i < segments - 1) {
-        const alpha = detail === 3 ? 0.11 : 0.14;
-        beam(
-          out,
-          'metal',
-          [d[0], d[1], d[2] + 0.073],
-          [b[0], b[1], b[2] + 0.073],
-          alpha,
-          0.1,
-          frame,
-        );
+      const tint = pane[(i + k * 3 + (direction < 0 ? 2 : 0)) % pane.length];
+      if (i > 0) tri(out, 'glass', [a, b, d].map(at), tint);
+      if (i < segments - 1) tri(out, 'glass', [d, b, c].map(at), tint);
+      if (detail >= 2 && k > 0) {
+        const lo = at([a[0], a[1] - .035, a[2] + .054]);
+        const hi = at([b[0], b[1] - .035, b[2] + .054]);
+        const upperHi = at([b[0], b[1] + .035, b[2] + .054]);
+        const upperLo = at([a[0], a[1] + .035, a[2] + .054]);
+        face(out, 'metal', lo, hi, upperHi, upperLo, frame);
       }
     }
     if (detail && i > 0) {
@@ -103,10 +105,10 @@ function eye(out, detail) {
       beam(
         out,
         'metal',
-        [lo[0], lo[1], lo[2] + 0.11],
-        [hi[0], hi[1], hi[2] + 0.11],
-        0.21,
-        0.17,
+        at([lo[0], lo[1], lo[2] + .066]),
+        at([hi[0], hi[1], hi[2] + .066]),
+        .105,
+        .10,
         frame,
       );
     }
@@ -116,105 +118,146 @@ function eye(out, detail) {
     ['high', 5.2, 1.75],
   ]) {
     const path = edge(band);
-    beamPath(out, 'metal', path, width, depth, pale);
-    beamPath(
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1];
+      const b = path[i];
+      const backA = [a[0], a[1], 63.95];
+      const backB = [b[0], b[1], 63.95];
+      const shell = band === 'high' ? [a, b, backB, backA] : [a, backA, backB, b];
+      face(out, 'metal', ...shell.map(at), silver);
+    }
+    beamPath(out, 'metal', path.map(at), width, depth, pale);
+    if (detail) beamPath(
       out,
       'metal',
-      path.map(([x, y, z]) => [x, y + (band === 'low' ? -0.88 : 1.31), z + 0.83]),
+      path.map(([x, y, z]) => at([x, y + (band === 'low' ? -0.88 : 1.31), z + 0.83])),
       0.44,
       0.31,
       bright,
     );
   }
-  for (const side of [-1, 1]) {
-    beam(out, 'metal', [side * 59, 17.7, 52.1], [side * 64, 19.3, 46.6], 5.8, 3.34, silver);
+}
+
+function barrelRoof(out, detail) {
+  const segments = [8, 14, 20, 24][detail];
+  const surface = (x, z, y) => [x, y ?? 38.1 - 7.8 * Math.pow(x / 54.8, 2), z];
+  const skins = [];
+  for (let i = 0; i <= segments; i++) {
+    const x = -54.8 + 109.6 * i / segments;
+    // The barrel sits over the complete rectangular plan. Its two ends bow gently.
+    const bow = 1.2 * (1 - Math.pow(x / 54.8, 2));
+    skins.push([surface(x, -75.15, 28.9), surface(x, -75.15 + bow),
+      surface(x, 71.7 - bow), surface(x, 71.7, 28.9)]);
+  }
+  loft(out, 'roof', skins, roof);
+  if (!detail) return;
+  for (const [x, z, width, depth] of [[-23, 53, 9, 13], [28.5, 54, 9.5, 13], [3, -66, 40, 11]]) {
+    const [, y] = surface(x, z);
+    box(out, 'metal', [x - width / 2, y - 1.7, z - depth / 2], [x + width / 2, y + .06, z + depth / 2], silver);
+    if (detail > 1) for (const gap of [-.28, 0, .28]) {
+      const px = x + width * gap;
+      box(out, 'metal', [px - .32, y + .06, z - depth / 2], [px + .32, y + .21, z + depth / 2], concrete);
+    }
+  }
+}
+
+function entrance(out, detail, half, wallZ, canopyZ, apronZ, toe, floor, soffit) {
+  const sign = Math.sign(wallZ);
+  const range = (a, b) => [Math.min(a, b), Math.max(a, b)];
+  const direction = ([x, y, d]) => [x * sign, y, d * sign];
+  const at = (x, y, z) => direction([x, y, z]);
+  const [canopyLow, canopyHigh] = range(wallZ - sign * .9, canopyZ);
+  box(out, 'metal', [-half, soffit, canopyLow], [half, soffit + .68, canopyHigh], bright);
+  const wingExtent = half + 20.5;
+  const [lower, upper] = [Math.abs(wallZ), Math.abs(wallZ) - 5.2];
+  face(out, 'glass', at(-wingExtent, floor, lower), at(wingExtent, floor, lower),
+    at(wingExtent - 6.7, 20.5, upper), at(-wingExtent + 6.7, 20.5, upper), shade);
+  for (const corner of [-1, 1]) {
+    beam(out, 'metal', at(corner * wingExtent, floor, lower), at(corner * (wingExtent - 6.7), 20.5, upper),
+      1.45, 1.05, pale);
+  }
+  const entryDepth = lower + .25;
+  const doorTop = floor + 2.62;
+  face(out, 'glass', at(-half + .5, floor, entryDepth), at(half - .5, floor, entryDepth),
+    at(half - .5, doorTop, entryDepth), at(-half + .5, doorTop, entryDepth), pane[3]);
+  if (detail) {
+    const row = Math.ceil(half / 3);
+    for (let i = -row + 1; i < row; i++) {
+      const x = i * 2.85;
+      beam(out, 'metal', at(x, floor, entryDepth + .05), at(x, doorTop + .07, entryDepth + .05),
+        .13, .12, pale);
+    }
+    beam(out, 'metal', at(-half + .45, doorTop, entryDepth + .05), at(half - .45, doorTop, entryDepth + .05),
+      .19, .13, frame);
+  }
+  const steps = [3, 5, 8, 10][detail];
+  for (let i = 0; i < steps; i++) {
+    const landing = apronZ - sign * i * .67;
+    const [low, high] = range(wallZ, landing);
+    box(out, 'wall', [-half + 1 + i * .08, toe - 1.1, low],
+      [half - 1 - i * .08, toe + (i + 1) * (floor - toe) / steps, high], concrete);
+  }
+  if (detail) {
+    for (const walk of [-1, 1]) {
+      const local = (width, y, d) => at(walk * width, y, d);
+      const ramp = [local(half + 9, toe, Math.abs(apronZ) - 2.3),
+        local(half + 9, toe, Math.abs(apronZ) - 6.6),
+        local(half - .8, floor, lower + 1.9), local(half - .8, floor, lower + 6.2)];
+      const slab = walk < 0 ? [...ramp].reverse() : ramp;
+      face(out, 'wall', ...slab, concrete);
+    }
+  }
+  const posts = detail ? [-.83, -.5, -.17, .17, .5, .83] : [-.7, .7];
+  for (const fraction of posts) {
+    const x = half * fraction;
+    beam(out, 'metal', [x, toe, canopyZ - sign * 2.0], [x, soffit, canopyZ - sign * 2.38], .51, .48, pale);
+  }
+}
+
+function dioknoEntry(out, detail) {
+  box(out, 'metal', [-66, 5.76, -15.3], [-52.9, 6.44, 9.9], pale);
+  box(out, 'glass', [-53.2, 1.69, -14.8], [-51.4, 5.8, 9.3], shade);
+  const steps = [1, 4, 6, 8][detail];
+  for (let i = 0; i < steps; i++) {
+    box(out, 'wall', [-69 + 6.7 * i / steps, -1.32, -15.3],
+      [-51.2, -1.05 + (i + 1) * 2.75 / steps, 9.9], concrete);
+  }
+  if (detail) for (const z of [-12, -8, -4, 0, 4, 8]) {
+    beam(out, 'metal', [-53.28, 1.72, z], [-53.28, 5.7, z], .13, .12, pale);
   }
 }
 
 function buildArena(out, detail) {
-  mass(
-    out,
-    'wall',
-    [
-      [-1, -0.63, 136, 116, 4.8],
-      [-0.1, 1.4, 136, 117, 5.4],
-      [0, 7.2, 127, 108, 8],
-    ],
-    concrete,
-  );
+  mass(out, 'wall', [[-1.8, -2.1, 100, 140.4, 2.5], [-1.8, 2.3, 100, 140.4, 2.5], [-1.7, 7.58, 106, 137.7, 4]], concrete);
   mass(
     out,
     'metal',
     [
-      [-5, 5.2, 122, 106, 9.3],
-      [-5.5, 14.2, 133, 110, 12.5],
-      [-5.8, 29.4, 133, 110, 14],
-      [-8.8, 35.4, 123, 103, 16],
+      [-2.3, 6.7, 102, 136.5, 4.3],
+      [-2.1, 14.2, 108.7, 134.4, 4.9],
+      [-2.5, 29.4, 109.6, 134.5, 4.8],
+      [-2.5, 30.2, 109.6, 134.5, 2.3],
     ],
     silver,
   );
-  mass(
-    out,
-    'roof',
-    [
-      [-9.4, 35.17, 123.2, 102, 17],
-      [-11.1, 37.35, 98, 81, 13],
-      [-11.25, 38.1, 69, 66, 10],
-    ],
-    roof,
-  );
-  mass(
-    out,
-    'glass',
-    [
-      [45.3, 1.4, 94, 18.5, 5.9],
-      [48.2, 9.6, 107, 22, 7.2],
-    ],
-    shade,
-  );
-  mass(
-    out,
-    'metal',
-    [
-      [56.8, 7.2, 94, 21.1, 7.6],
-      [57.7, 8.61, 103, 22, 8.4],
-    ],
-    bright,
-  );
-  mass(
-    out,
-    'metal',
-    [
-      [61.2, 7.4, 75, 23.5, 4.3],
-      [61.2, 8, 80, 24, 5.4],
-    ],
-    pale,
-  );
-  const step = [3, 5, 8, 10][detail];
-  for (let i = 0; i < step; i++) {
-    const half = 36.5 - i * 0.34;
-    box(
-      out,
-      'wall',
-      [-half, -0.16, 60],
-      [half, ((i + 1) * 1.47) / step, 75.3 - 1.27 * i],
-      concrete,
-    );
-  }
-  for (const x of [-36, -24, -12, 0, 12, 24, 36]) {
-    beam(out, 'metal', [x, 1.42, 70.1], [x, 7.44, 68.6], 0.72, 0.63, frame);
-    if (detail >= 2) {
-      box(out, 'glass', [x - 3, 1.52, 58.7], [x + 3, 5.7, 59.12], shade);
-      beam(out, 'metal', [x, 1.54, 59.19], [x, 5.67, 59.19], 0.14, 0.15, silver);
+  barrelRoof(out, detail);
+  entrance(out, detail, 28.2, 73.0, 79.1, 87.6, -.52, 1.84, 6.68);
+  entrance(out, detail, 30.5, -78.6, -89.6, -93.6, 2.31, 4.0, 8.02);
+  dioknoEntry(out, detail);
+  eye(out, detail, 1, 0);
+  eye(out, detail, -1, 5.55);
+  if (detail) {
+    for (const [z, entranceY] of [[63.2, 5.35], [-66.7, 4.9]]) {
+      box(out, 'metal', [49.7, entranceY - .32, z - 3.1], [56.0, entranceY, z + 3.1], pale);
+      box(out, 'glass', [54.26, entranceY, z - 2.95], [54.86, entranceY + 3.1, z + 2.95], shade);
     }
   }
-  eye(out, detail);
   if (detail) {
     for (const side of [-1, 1]) {
-      for (const z of [-46, -34, -22, -10, 2, 14, 26, 35]) {
-        const x = side * 66.5;
-        box(out, 'glass', [x - 0.18, 12.24, z - 4.74], [x + 0.18, 16.54, z + 4.74], shade);
-        if (detail >= 2) beam(out, 'metal', [x, 16.7, z], [x, 28.95, z], 0.24, 0.21, frame);
+      for (const z of [-61, -49, -37, -25, -13, -1, 11, 23, 35, 47, 59]) {
+        const x = side * 54.63;
+        box(out, 'glass', [x - .18, 12.24, z - 4.06], [x + .18, 16.54, z + 4.06], shade);
+        if (detail >= 2) beam(out, 'metal', [x, 16.7, z], [x, 28.95, z], .24, .21, frame);
       }
     }
   }

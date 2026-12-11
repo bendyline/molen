@@ -96,8 +96,8 @@ await emit('spec.json', {
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z south toward the arrival facade',
-    origin: 'Approximate hall center at the reference grade',
+    front: '+Z southwest toward the fountain approach',
+    origin: 'Aerial main roof center at the common local grade',
   },
   sourceFacts: {
     publishedDesignHeightMeters: 32.4,
@@ -106,20 +106,20 @@ await emit('spec.json', {
     completionYear: 2023,
   },
   materialMethod:
-    'Shared sandstone, concrete, membrane and painted-metal graphs with tinted local architectural glazing.',
+    'Shared sandstone, concrete and painted-metal graphs, with warm white roof decking and tinted local architectural glazing.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
-    note: 'The standard map locates the venue, and the hall center and south arrival axis are approximate. Native shared-surface and geographic appearance review are pending.',
+    orientationPolicy: 'aerial-and-mapped-building-parts',
+    note: 'The paired building parts and georeferenced aerial control the occupied contour and southwest fountain approach. The common datum and localized support elevations use the retained Delhi terrain. The Earth placement and signed review govern runtime status.',
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations: [
     'The scope covers the convention hall and integral approach structures. The reflecting pools, statue, campus landscaping and neighboring exhibition halls lie outside the asset.',
     'The early published design height sets the model roof scale. Approximate exterior proportions, plate offsets and panel spacing follow operator and architect pictures.',

@@ -1,10 +1,10 @@
-/** SMESCO's curved glazed front, triangulated shell and lower public entry. */
+/** SMESCO's silver crown, circular glazing and suspended forecourt canopy. */
 import {
   beam,
   beamPath,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
-  abox,
+  extrude,
   lathe,
   rgb,
   tri,
@@ -15,223 +15,319 @@ export const surfaces = {
   lattice: { slot: 'trim', graph: 'metal_painted', roughness: 0.66, metallic: 0.2 },
   wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.87, metallic: 0 },
   ground: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.21, metallic: 0.21 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.31, metallic: 0.16 },
 };
 
-const cladding = ['dedfda', 'd6d9d6', 'd3d5d0', 'e0e2dc'].map(rgb);
-const blue = ['3f7191', '436782', '41799b', '4d82a1', '356782', '4b7893'].map(rgb);
-const ribbon = rgb('637980');
-const white = rgb('d8dcd6');
-const seam = rgb('a4adab');
-const silver = rgb('a5adb0');
-const gray = rgb('9a9d95');
-const base = rgb('b6b5aa');
-const pavement = rgb('a8a398');
-const spring = 8.4;
-const width = 28.5;
-const depthAxis = -2;
+const crownPanels = ['d9dbd8', 'd1d4d3', 'd8dbdc', 'cbd1d1'].map(rgb);
+const facadeGlass = ['245170', '2f5b7a', '2d597a', '355f7d'].map(rgb);
+const doors = rgb('244354');
+const silver = rgb('bcc3c5');
+const seam = rgb('909a9f');
+const louverBacking = rgb('555d60');
+const concrete = rgb('a9a89c');
+const stair = rgb('777977');
+const tau = Math.PI * 2;
+const spring = 15.6;
+const facadeRadiusX = 27.2;
+const facadeRadiusZ = 26.3;
 const detail = {
-  skyline: { hoops: 12, ribs: 5, glazing: 1, ring: 16, columns: 5 },
-  district: { hoops: 20, ribs: 8, glazing: 3, ring: 24, columns: 7 },
-  street: { hoops: 32, ribs: 12, glazing: 6, ring: 40, columns: 9 },
-  closeup: { hoops: 40, ribs: 15, glazing: 8, ring: 56, columns: 9 },
+  skyline: { segments: 16, rings: 5, arc: 10, curtainRows: 2, cables: false, seams: false },
+  district: { segments: 24, rings: 7, arc: 16, curtainRows: 3, cables: true, seams: false },
+  street: { segments: 36, rings: 10, arc: 24, curtainRows: 6, cables: true, seams: true },
+  closeup: { segments: 48, rings: 15, arc: 32, curtainRows: 8, cables: true, seams: true },
 };
+const foundationDepth = 8;
 
-const tint = (list, i) => list[i % list.length];
-const same = (a, b) => a.every((value, i) => value === b[i]);
-const risePoint = ([x, y, z], rise) => [x, y + rise, z];
-const outPoint = ([x, y, z], offset) => [x, y, z + offset];
+function polar(angle, y, radiusX, radiusZ) {
+  return [radiusX * Math.sin(angle), y, radiusZ * Math.cos(angle)];
+}
+
 function quad(out, slot, a, b, c, d, color) {
-  if (!same(b, c)) tri(out, slot, a, b, c, color);
-  if (!same(a, d)) tri(out, slot, a, c, d, color);
+  tri(out, slot, a, b, c, color);
+  tri(out, slot, a, c, d, color);
 }
 
-function halfSection(u) {
-  if (u === 0) return [-width, 0];
-  if (u === 1) return [width, 0];
-  return [-width * Math.cos(u * Math.PI), Math.sin(u * Math.PI)];
-}
-
-function domePoint(u, q) {
-  const [x, span] = halfSection(u);
-  const y = spring + 22.6 * span * Math.cos((q * Math.PI) / 2);
-  const z = depthAxis + span * (21 - q * 46);
-  return [x, y, z];
-}
-
-function dome(out, options, tier) {
-  const { hoops, ribs } = options;
-  const fine = tier === 'street' || tier === 'closeup';
-  for (let i = 0; i < hoops; i++) {
-    for (let j = 0; j < ribs; j++) {
-      const a = domePoint(i / hoops, j / ribs);
-      const b = domePoint((i + 1) / hoops, j / ribs);
-      const c = domePoint((i + 1) / hoops, (j + 1) / ribs);
-      const d = domePoint(i / hoops, (j + 1) / ribs);
-      const color = tint(cladding, (i * 3 + j) % cladding.length);
-      const reverse = (i + j) % 2 === 0 && i > 0 && i < hoops - 1;
-      if (reverse) quad(out, 'roof', b, c, d, a, color);
-      else quad(out, 'roof', a, b, c, d, color);
-      if (fine) {
-        const [lo, hi] = reverse ? [b, d] : [a, c];
-        beam(out, 'lattice', risePoint(lo, 0.031), risePoint(hi, 0.031), 0.075, 0.047, seam);
-      }
-    }
-  }
-}
-
-function frontCurtainWall(out, options, tier) {
-  const { hoops, glazing } = options;
-  const fine = tier === 'street' || tier === 'closeup';
-  const glassPoint = (u, height) => {
-    const [x, span] = halfSection(u);
-    const y = spring + height * 20.2 * span;
-    return [x, y, depthAxis + span * (21.2 - height * 0.82)];
-  };
-  for (let i = 0; i < hoops; i++) {
-    const u = i / hoops;
-    const v = (i + 1) / hoops;
-    const a = domePoint(u, 0);
-    const b = domePoint(v, 0);
-    const c = glassPoint(v, 1);
-    const d = glassPoint(u, 1);
-    if (i !== hoops - 1) tri(out, 'roof', d, c, b, white);
-    if (i !== 0) tri(out, 'roof', d, b, a, white);
-    for (let row = 0; row < glazing; row++) {
-      const low = row / glazing;
-      const high = (row + 1) / glazing;
-      const left = glassPoint(u, low);
-      const right = glassPoint(v, low);
-      quad(
-        out,
-        'glass',
-        left,
-        right,
-        glassPoint(v, high),
-        glassPoint(u, high),
-        tint(blue, (i % 3) + row * 2),
-      );
-      if (fine && row > 0) {
-        beam(out, 'lattice', outPoint(left, 0.09), outPoint(right, 0.09), 0.1, 0.1, seam);
-      }
-    }
-    if (fine && i > 0) {
-      beam(out, 'lattice', outPoint(glassPoint(u, 0), 0.1), outPoint(d, 0.1), 0.115, 0.13, silver);
-    }
-  }
-  if (tier !== 'skyline') {
-    const innerRim = Array.from({ length: hoops + 1 }, (_, i) =>
-      outPoint(glassPoint(i / hoops, 1), 0.11),
+function crown(out, { segments, rings, seams }) {
+  const point = (ring, step, lift = 0) => {
+    const latitude = (ring / rings) * (Math.PI / 2);
+    const drift = 1.6 * Math.sin(latitude);
+    const a = ((step + (ring % 2) / 2) / segments) * tau;
+    const [x, y, z] = polar(
+      a,
+      spring + 15.4 * Math.sin(latitude) + lift,
+      25.3 * Math.cos(latitude),
+      24.6 * Math.cos(latitude),
     );
-    beamPath(out, 'lattice', innerRim, 0.22, 0.13, white);
+    return [x + drift, y, z - drift * 0.33];
+  };
+  for (let ring = 0; ring < rings; ring++) {
+    for (let step = 0; step < segments; step++) {
+      const a = point(ring, step);
+      const b = point(ring, step + 1);
+      const c = point(ring + 1, step + 1);
+      const d = point(ring + 1, step);
+      const tint = crownPanels[(step + 3 * ring) % crownPanels.length];
+      if (ring === rings - 1) {
+        tri(out, 'roof', a, b, d, tint);
+        continue;
+      }
+      if (ring % 2 === 0) {
+        tri(out, 'roof', a, b, d, tint);
+        tri(out, 'roof', b, c, d, tint);
+      } else {
+        quad(out, 'roof', a, b, c, d, tint);
+      }
+      if (!seams) continue;
+      const p0 = point(ring, step, 0.02);
+      const p1 = point(ring, step + 1, 0.02);
+      const q0 = point(ring + 1, step, 0.02);
+      const q1 = point(ring + 1, step + 1, 0.02);
+      beam(out, 'lattice', p0, q0, 0.045, 0.032, seam);
+      if (ring % 2 === 0) beam(out, 'lattice', p1, q0, 0.045, 0.032, seam);
+      else beam(out, 'lattice', p0, q1, 0.045, 0.032, seam);
+    }
   }
 }
 
-function podium(out, options, tier) {
-  const { ring } = options;
-  const center = [0, depthAxis];
+function circularFacade(out, { segments, curtainRows, seams }) {
   lathe(
     out,
     'ground',
-    center,
+    [0, 0],
     [
-      [0, 30.9, 27.1],
-      [0.52, 30.9, 27.1],
+      [-foundationDepth, 26.7, 25.8],
+      [0.57, 28.1, 27.2],
     ],
-    ring,
-    pavement,
+    segments,
+    concrete,
   );
   lathe(
     out,
     'wall',
-    center,
+    [0, 0],
     [
-      [0.52, 29.6, 25.65],
-      [5.35, 29.6, 25.65],
+      [0.57, facadeRadiusX, facadeRadiusZ],
+      [4.45, facadeRadiusX, facadeRadiusZ],
     ],
-    ring,
-    base,
+    segments,
+    concrete,
     { capTop: false },
   );
-  lathe(
-    out,
-    'glass',
-    center,
-    [
-      [5.35, 29.6, 25.65],
-      [7.84, 29.28, 25.3],
-    ],
-    ring,
-    ribbon,
-    { capTop: false },
-  );
-  lathe(
-    out,
-    'roof',
-    center,
-    [
-      [7.84, 29.28, 25.3],
-      [spring, 29.88, 25.9],
-    ],
-    ring,
-    silver,
-  );
-  if (tier === 'street' || tier === 'closeup') {
-    for (let i = 0; i < ring; i++) {
-      const theta = (i * Math.PI * 2) / ring;
-      const a = [29.64 * Math.cos(theta), 5.35, depthAxis + 25.69 * Math.sin(theta)];
-      const b = [29.32 * Math.cos(theta), 7.84, depthAxis + 25.34 * Math.sin(theta)];
-      beam(out, 'lattice', a, b, 0.105, 0.105, silver);
+  for (let step = 0; step < segments; step++) {
+    const from = (step / segments) * tau;
+    const to = ((step + 1) / segments) * tau;
+    for (let row = 0; row < curtainRows; row++) {
+      const lo = 4.45 + (7.2 * row) / curtainRows;
+      const hi = 4.45 + (7.2 * (row + 1)) / curtainRows;
+      const point = (angle, y) => polar(angle, y, facadeRadiusX, facadeRadiusZ);
+      quad(
+        out,
+        'glass',
+        point(from, lo),
+        point(to, lo),
+        point(to, hi),
+        point(from, hi),
+        facadeGlass[(step + row * 2) % facadeGlass.length],
+      );
+      if (seams && row > 0) {
+        beam(
+          out,
+          'lattice',
+          polar(from, lo, facadeRadiusX + 0.055, facadeRadiusZ + 0.055),
+          polar(to, lo, facadeRadiusX + 0.055, facadeRadiusZ + 0.055),
+          0.062,
+          0.058,
+          seam,
+        );
+      }
+    }
+    if (seams) {
+      const point = (y) => polar(from, y, facadeRadiusX + 0.06, facadeRadiusZ + 0.06);
+      beam(out, 'lattice', point(4.45), point(11.65), 0.083, 0.069, seam);
     }
   }
-  abox(out, 'ground', [-13, 0, 19.1], [13, 0.3, 36], pavement);
-}
-
-function entry(out, options, tier) {
-  const sides = tier === 'skyline' ? 5 : 10;
-  const { columns } = options;
-  abox(out, 'wall', [-14.7, 0.33, 18.8], [14.7, 5.6, 25.3], base);
-  abox(out, 'roof', [-14.8, 5.4, 22.1], [14.8, 5.94, 31.5], white);
-  const span = 26.6;
-  for (let i = 0; i < columns; i++) {
-    const x = -span / 2 + (i * span) / (columns - 1);
+  lathe(
+    out,
+    'lattice',
+    [0, 0],
+    [
+      [11.65, 27.2, 26.3],
+      [15.6, 25.3, 24.6],
+    ],
+    segments,
+    louverBacking,
+    { capTop: false },
+  );
+  for (const y of [11.75, 12.43, 13.13, 13.83, 14.53, 15.23]) {
+    const rx = 27.35 - ((y - 11.65) / 3.95) * 1.9;
+    const rz = rx - 0.85;
     lathe(
       out,
-      'wall',
-      [x, 30.05],
+      'lattice',
+      [0, 0],
       [
-        [0.3, 0.34, 0.34],
-        [5.4, 0.39, 0.39],
+        [y, rx, rz],
+        [y + 0.27, rx - 0.09, rz - 0.09],
       ],
-      sides,
-      white,
+      segments,
+      silver,
       { capTop: false },
     );
-    if (i === columns - 1) continue;
-    const end = x + span / (columns - 1);
+  }
+}
+
+function frontArc(out, { arc, cables, seams }) {
+  const start = -1.34;
+  const end = 1.03;
+  const angle = (i) => start + ((end - start) * i) / arc;
+  const at = (a, y, rx) => polar(a, y, rx, rx - 0.85);
+  for (let i = 0; i < arc; i++) {
+    const a = angle(i);
+    const b = angle(i + 1);
+    for (const [rise, radius] of [
+      [0.17, 31.2],
+      [0.34, 30.7],
+      [0.57, 30.2],
+    ]) {
+      const begin = rise === 0.17 ? 0 : rise - (rise === 0.57 ? 0.23 : 0.17);
+      quad(
+        out,
+        'ground',
+        at(a, begin, radius),
+        at(b, begin, radius),
+        at(b, rise, radius),
+        at(a, rise, radius),
+        stair,
+      );
+      quad(
+        out,
+        'ground',
+        at(a, rise, 27.12),
+        at(a, rise, radius),
+        at(b, rise, radius),
+        at(b, rise, 27.12),
+        stair,
+      );
+    }
     quad(
       out,
       'glass',
-      [x + 0.14, 0.58, 25.32],
-      [end - 0.14, 0.58, 25.32],
-      [end - 0.14, 5.1, 25.32],
-      [x + 0.14, 5.1, 25.32],
-      blue[i % blue.length],
+      at(a, 0.57, 27.4),
+      at(b, 0.57, 27.4),
+      at(b, 4.45, 27.4),
+      at(a, 4.45, 27.4),
+      i % 5 === 0 ? doors : facadeGlass[i % facadeGlass.length],
     );
-  }
-  if (tier !== 'skyline') {
-    for (const y of [0.63, 3.55, 5.12]) {
-      beam(out, 'lattice', [-13.3, y, 25.38], [13.3, y, 25.38], 0.09, 0.09, silver);
+    quad(
+      out,
+      'roof',
+      at(a, 4.72, 27),
+      at(a, 4.4, 34.05),
+      at(b, 4.4, 34.05),
+      at(b, 4.72, 27),
+      silver,
+    );
+    quad(
+      out,
+      'wall',
+      at(b, 4.4, 27),
+      at(b, 4.12, 34.05),
+      at(a, 4.12, 34.05),
+      at(a, 4.4, 27),
+      concrete,
+    );
+    quad(
+      out,
+      'lattice',
+      at(a, 4.12, 34.05),
+      at(b, 4.12, 34.05),
+      at(b, 4.4, 34.05),
+      at(a, 4.4, 34.05),
+      silver,
+    );
+    if (seams) {
+      beam(out, 'lattice', at(a, 0.58, 27.46), at(a, 4.42, 27.46), 0.11, 0.1, silver);
+      beam(out, 'lattice', at(a, 4.35, 27.34), at(a, 4.08, 34.02), 0.17, 0.12, seam);
     }
+  }
+  for (const a of [-1.19, -0.77, -0.35, 0.07, 0.49, 0.91]) {
+    const [x, , z] = at(a, 0, 28.1);
+    lathe(
+      out,
+      'lattice',
+      [x, z],
+      [
+        [0.57, 0.57, 0.57],
+        [12.85, 0.57, 0.57],
+        [12.85, 0.36, 0.36],
+        [16.65, 0.36, 0.36],
+      ],
+      seams ? 10 : 5,
+      silver,
+    );
+    if (!cables) continue;
+    for (const sign of [-1, 1]) {
+      beam(
+        out,
+        'lattice',
+        at(a, 8.38, 28.67),
+        at(a + sign * 0.13, 4.46, 33.82),
+        0.076,
+        0.076,
+        silver,
+      );
+    }
+  }
+}
+
+function serviceWing(out, { seams }) {
+  const stage = [
+    [14, -27],
+    [29, -34],
+    [38, -19],
+    [45, 9],
+    [43, 15],
+    [27, 13],
+    [22, -6],
+  ];
+  extrude(out, 'wall', stage, -foundationDepth, 8.7, concrete, { top: false });
+  for (let i = 0; i < stage.length; i++) {
+    const [x0, z0] = stage[i];
+    const [x1, z1] = stage[(i + 1) % stage.length];
+    tri(out, 'roof', [32, 8.7, -9], [x1, 8.7, z1], [x0, 8.7, z0], silver);
+  }
+  // The west elevation has an exposed raking rib carried down to the low wing.
+  const spine = [
+    [44, 9.1, 12],
+    [39, 16.9, 10],
+    [30, 24.3, 7],
+    [17, 28.4, 4],
+    [5, 30.5, 1],
+  ];
+  beamPath(out, 'roof', spine, 1.7, 0.72, silver);
+  if (seams) {
+    beamPath(
+      out,
+      'lattice',
+      [
+        [41, 8.71, -12],
+        [31, 17.4, -8],
+        [21, 24.5, -2],
+        [12, 27.4, 1],
+      ],
+      0.48,
+      0.41,
+      silver,
+    );
   }
 }
 
 function build(out, tier) {
   const options = detail[tier];
-  dome(out, options, tier);
-  frontCurtainWall(out, options, tier);
-  podium(out, options, tier);
-  entry(out, options, tier);
+  crown(out, options);
+  circularFacade(out, options);
+  frontArc(out, options);
+  serviceWing(out, options);
 }
 
 export const buildSkyline = (out) => build(out, 'skyline');

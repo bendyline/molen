@@ -1,0 +1,54 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.zagori_kokkoris_bridge",
+  "kind": "static-structure",
+  "title": "Kokkoris Bridge, Zagori",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.zagori_kokkoris_bridge",
+        "output": "assets/places/sr/srn/zagori_kokkoris_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:838a2f91755501488023abca3090363bc1da9b309af8fd0298cb69c6c69867fd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "zagori_kokkoris_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple",
+        "path": "models/bridge.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.alatornio_church",
+  "kind": "static-structure",
+  "title": "Alatornio Church",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.alatornio_church",
+        "output": "assets/places/ue/ue9/alatornio_church/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:676398afc0d972724b59e56a12a807f07d48084390660f89442ab4215b4fbbee"
+      }
+    ],
+    "generators": [
+      {
+        "id": "alatornio_church",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "landmark",
+        "path": "models/landmark.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

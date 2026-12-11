@@ -16,7 +16,8 @@ export interface ReplayPlayback {
   play(): void;
   pause(): void;
   seek(time: number): void;
-  setCamera(camera: string): void;
+  /** A camera id (`EARTH_PLAYBACK_CAMERAS`), or molen's fuller camera spec. */
+  setCamera(camera: string | object): void;
 }
 
 /** The playback view the host mounts: an `EarthView` mounted with `playback`. */

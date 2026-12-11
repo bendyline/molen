@@ -5,9 +5,11 @@ export {
   sampleAirportSupport,
 } from './airport-surfaces';
 export {
+  isTerrainGroundDrape,
   markTerrainGroundSurface,
   markTerrainGroundSurfaceKind,
   markTerrainPavementSurface,
+  markTerrainTileSurface,
   markTerrainWaterSurface,
   setTerrainGroundCutout,
   setTerrainGroundCutouts,
@@ -46,6 +48,7 @@ export {
   TERRAIN_BUILDING_COVERAGE_SIZE,
   type TerrainBuildingCoverage,
   terrainBuildingCoverage,
+  terrainUrbanGroundCoverage,
 } from './building-coverage';
 export {
   cloneTerrainGroundMaterial,
@@ -162,6 +165,15 @@ export type {
   TerrainSemanticTileDecoder,
   TerrainTileArchive,
 } from './package-types';
+export {
+  TERRAIN_PAVING_FRESH,
+  TERRAIN_PAVING_STRETCH,
+  TERRAIN_PAVING_TONE,
+  TERRAIN_PAVING_TURN,
+  terrainPavingAreaTone,
+  terrainPavingFactor,
+  terrainPavingTone,
+} from './paving-tone';
 export {
   createTerrainPyramidStream,
   selectTerrainPyramidTiles,
@@ -429,6 +441,7 @@ export {
   type TerrainRouteShieldLibrary,
   terrainRouteShieldLibrarySchema,
 } from './route-shields';
+export { setScratchPoolBytes } from './scratch';
 export {
   createTerrainSemanticDecoderWorker,
   installTerrainSemanticDecoderWorker,
@@ -471,3 +484,13 @@ export {
   terrainWaterShoreDepth,
   terrainWaterShores,
 } from './water-depth';
+export {
+  createTerrainWaterStages,
+  isTerrainStandingWater,
+  type TerrainWaterStage,
+  type TerrainWaterStageSamples,
+  type TerrainWaterStages,
+  type TerrainWaterStagesOptions,
+  terrainWaterStageFromSamples,
+  terrainWaterStageOf,
+} from './water-stages';

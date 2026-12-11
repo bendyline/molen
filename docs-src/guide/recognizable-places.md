@@ -29,7 +29,7 @@ and 大垣書店 on Kyoto's Karasuma-dori.
   cleaned of store numbers, a trailing parenthesized branch (`(Downtown)`) and decorative symbols.
   It takes a look from its category's family in the
   [sign looks](https://github.com/bendyline/molen/blob/main/content/earth/businesses/sign-looks.json)
-  (`molen/sign-looks@2`), picked by the name, so every branch of a local chain matches.
+  (`molen/sign-looks@3`), picked by the name, so every branch of a local chain matches.
 - **Fallbacks.** A name the loaded faces cannot set falls back to the map's English name, then to
   the descriptor sign. So does a place without a name, and every place when the host passes
   `signNames: 'generic'`.
@@ -56,8 +56,9 @@ together, so a street does not repeat itself.
 | `cabinet` | a deeper box with a dark case round its face, like a lit sign |
 | `pill` | a board with round ends |
 | `letters` | no board: letters mounted on the fascia, each over its own shadow |
+| `marquee` | a cabinet in a wide case set with bulbs, which blink in turn at night so a dark gap runs round the border |
 
-Behind a board with a shape of its own (`framed`, `cabinet`, `pill`) the fascia, canopy and
+Behind a board with a shape of its own (`framed`, `cabinet`, `pill`, `marquee`) the fascia, canopy and
 pilasters take the letter color, so the board stands out; a palette's `accent` sets another.
 
 - **A second line.** A lettering with a `second` line sets a descriptor apart from the name:
@@ -87,8 +88,11 @@ In the engine repository, `node scripts/sign-sheet.mjs --signs` draws a sheet of
 through the real looks, atlas and sign mesh without a browser; edit the looks, rebuild the atlas
 if icons changed (`node scripts/build-fonts.mjs`), and run it again.
 
-Nine generic treatments cover grocery, restaurant, cafe, pharmacy, shop, department store, shopping
-mall, outlet center and strip mall. These also support unnamed points with known categories.
+Thirteen generic treatments cover grocery, restaurant, cafe, pharmacy, shop, department store,
+shopping mall, outlet center, strip mall, casino, hotel (and motel), nightlife (clubs and beer
+gardens; bars and pubs stay with restaurants) and theatre (with cinemas and arts centres). These
+also support unnamed points with known categories; a mapped hotel building is a hotel even without
+a point. Casinos and hotels keep all hours, clubs and theatres the evening.
 Unknown identities keep the normal architectural fallback. This is a stylized descriptor library,
 not a complete global business database.
 
@@ -131,7 +135,7 @@ up the wall in Osaka, a fascia and one hanging sign on a British high street, po
 bulletins along an American highway, and next to nothing by the road in Hawaii, Vermont or Kyoto.
 The Earth pack's
 [signage document](https://github.com/bendyline/molen/blob/main/content/earth/businesses/signage.json)
-(`molen/signage@1`) holds about twenty-five profiles of this, each with the rules and formats it
+(`molen/signage@2`) holds about twenty-five profiles of this, each with the rules and formats it
 is drawn from and links to its sources. A place takes the profile of the first **area** that holds
 it (Kyoto city, Hong Kong, the US states without billboards, central New Delhi, São Paulo), else
 the one **bound** to its architectural region (`jp`, `library.britain`, `us.pnw`, …), else the
@@ -147,6 +151,18 @@ A profile's `storefront` part changes how storefronts sign:
 | `stack` | tenants past the bays hang their names in a column of boards up the wall, one a floor |
 | `wall` | share of shop buildings with a free side wall facing a street that carry a large sign on it |
 | `roof` | share of flat-roofed shop buildings with a sign on posts on the roof |
+
+A profile's `night` part sets how its signs light after dark, as shares; an omitted one keeps the
+engine's default (see [night lighting](night-lighting.md)):
+
+| Field | Effect |
+| --- | --- |
+| `neon` | share of names in mounted letters that are neon tubes (default 0.35) |
+| `animated` | share of neon signs that blink or pulse (default 0.1) |
+| `digital` | share of roadside bulletins that are digital screens (default 0.2) |
+
+The `las_vegas` profile, bound to the Strip and to downtown round Fremont Street by two areas, sets
+70% neon, half of it moving, and screens on most bulletins.
 
 A tall board sets Chinese, Japanese and Korean names one letter under another, turning the long
 marks (ー, brackets) to run down the line; a short Latin name stacks in capitals; a longer one is

@@ -226,8 +226,10 @@ describe('pavement surface detail', () => {
     });
     // A driveway crosses the band's middle third.
     builder.unfraySince(0, (x) => x < 35 || x > 65);
-    const detail = builder.mesh('sidewalk')?.geometry.getAttribute('surfaceDetail');
-    const position = builder.mesh('sidewalk')?.geometry.getAttribute('position');
+    // One mesh a builder: finishing it gives the builder's storage back.
+    const geometry = builder.mesh('sidewalk')?.geometry;
+    const detail = geometry?.getAttribute('surfaceDetail');
+    const position = geometry?.getAttribute('position');
     if (!detail || !position) throw new Error('expected a sidewalk mesh');
     let kept = 0,
       cleared = 0;

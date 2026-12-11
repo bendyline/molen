@@ -1,16 +1,16 @@
 # National Museum of Natural History, Manila geometry review
 
-Reviewed December 1, 2026. I inspected the Agrifina Circle approach, an oblique exterior, the roof and each runtime variant. The concave limestone front, six tall columns, full-width stair and courtyard canopy are recognizable in the master. A second pass attached the side piers and window bands to the angled walls and rechecked every view. The skyline keeps the courtyard canopy and the front shape.
+The source follows Antonio Toledo's concave northwest frontage and the widening rear trapezoid. The mapped frontage chord is 52.31 m. The museum's documented 30.3 m stair and 24.3 m frontage control the columned front and recessed modern roof level. The rear guest pavilion follows the museum's photograph and elevation, with a lower doorway arch, an upper arched window, four engaged columns and a raised pediment. Pale masonry, a dark glazed upper band and contrasting panes in the 42.1 m circular Tree of Life canopy follow the completed exterior. [Museum building history](https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/) · [Site conditions and elevations](https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2024/08/14130015/Bidding-Documents.pdf#page=36) · [Glazing contractor](https://craft-group.com/project/tree-of-life-national-museum-of-natural-history/)
+
+The lighter, near-neutral shared stone graph approximates the painted exterior and its incised joints. It reproduces the pale finish of both the sheltered guest entrance and the open Agrifina façade with the same material. The documented repainting covers the walls, columns, entablature and cornices. [Museum building history](https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/) · [Exterior repainting scope](https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2025/04/07141728/Bidding-Documents-NMNH.pdf#page=29)
+
+The mapped canopy center and the normal to the front chord set the frame. The cutout fully covers both mapped museum geometries, with a whole-feature threshold that preserves both neighboring museum wings. The reviewed 11.2 m sea-level datum places the Agrifina stair toe at 11.16–11.18 m on the settled terrain. Courtyard terrain samples are level at 11.10 m below the authored floor, and the retained terrain reads 13.68 m near the Kalaw threshold. Shallow pavers follow the photographed approaches where coarse landcover blends away the stone edges. The Kalaw planted island and surrounding trees remain visible. [Maps and elevation controls](map-frame.json) · [Signed placement review](native-placement-review.json)
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 930 |
-| District | 1,566 |
-| Street | 4,094 |
-| Closeup | 5,100 |
+| Skyline | 982 |
+| District | 2,212 |
+| Street | 7,158 |
+| Closeup | 9,178 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The published center and straight-on Agrifina Circle photograph establish an approximate northwest pose. Native footprint correspondence, terrain contact and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:d55d0767790c75410734cbaaedbda5120e35a33f31679cfb4e0b7f58fc1e592a`.
+Model regeneration, all four runtime hashes, placement validation and the 30-tick portable scene passed. Native World Explorer checks confirmed the roof, courtyard grade, Kalaw pavilion and both paved thresholds. A triangle, material and vertex-attribute comparison verifies that the last paving-only update preserves the geometry and finish visible in the earlier roof view. [Import report](import-report.json) · [Signed placement review](native-placement-review.json)

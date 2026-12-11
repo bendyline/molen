@@ -1,0 +1,390 @@
+{
+  "id": "namhansanseong_sueojangdae",
+  "planId": "namhansanseong_sueojangdae",
+  "title": "Namhansanseong Sueojangdae Command Post",
+  "assetId": "molen.worldgen.structure.namhansanseong_sueojangdae",
+  "category": "korean-command-pavilion",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "wikidataId": "Q12603226",
+  "mapFeatureId": "way/745308585",
+  "referenceCoordinate": {
+    "longitude": 127.17660114169121,
+    "latitude": 37.47984535899569
+  },
+  "visualBrief": "Sueojangdae at Namhansanseong: a raised two-story command pavilion with an open red colonnade, green painted shutters and brackets, two upturned gray ceramic roofs, cream ridges and a south stone stair. The adjoining shrine, fortress walls and paths remain stock.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/wy/wyd/namhansanseong_sueojangdae/models/pavilion.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1439/",
+    "https://www.openstreetmap.org/way/745308585",
+    "https://ggc.ggcf.kr/p/5b30ee1ae900927c203dc15b",
+    "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=70490"
+  ],
+  "geographicProposal": {
+    "id": "namhansanseong-sueojangdae",
+    "title": "Namhansanseong Sueojangdae Command Post",
+    "asset": "molen.worldgen.structure.namhansanseong_sueojangdae",
+    "anchor": [
+      127.17660114169121,
+      37.47984535899569
+    ],
+    "heading": -0.06838634353250704,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 498.20248398376657,
+    "bounds": [
+      127.17644114169121,
+      37.47973535899569,
+      127.1767611416912,
+      37.47995535899569
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "buildingCutout": {
+      "outline": [
+        [
+          9.023343996039891,
+          -8.693048744900887
+        ],
+        [
+          9.02334399603989,
+          8.64446619810327
+        ],
+        [
+          -9.023344609377855,
+          8.693039735649922
+        ],
+        [
+          -9.023344609568774,
+          -8.644475210141671
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Exact named Sueojangdae owner way/745308585 and four nested roof parts; separate Cheongryangdang shrine excluded."
+    },
+    "mapIdentity": {
+      "wikidata": "Q12603226",
+      "names": [
+        "수어장대",
+        "Sueojangdae",
+        "Sueojangdae Command Post"
+      ],
+      "maxDistance": 20
+    },
+    "source": "https://www.openstreetmap.org/way/745308585",
+    "note": "The exact named stock owner way/745308585 and four nested roof parts identify one pavilion. Native +Z follows the mapped near-south edge axis. The frontal photograph of 1 May 2015 was taken at [127.176602,37.479723], south of the mapped center; its sign and entrance steps fix the south facade. The second photograph is southwest at [127.176457,37.479750]. These ordinary map/photo controls establish the signed facade frame without a surveyed claim. Only the pavilion and its connected mapped roof parts are replaced; shrine, public paths and terrain remain stock.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:641df5b73ea618ad8e016fcafd63d060df33e12450a000406cf3f422d8912425"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "green": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.9
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.94
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.98
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.99
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.93
+      }
+    },
+    "errorMeters": 0.4,
+    "module": "content/worldgen/source/places/wy/wyd/namhansanseong_sueojangdae/models/pavilion.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "green": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.18
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "green": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.06
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "green": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.94
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.98
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.99
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.93
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-entrance-and-shutters",
+      "position": [
+        0,
+        6.2,
+        35
+      ],
+      "lookAt": [
+        0,
+        5.1,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "southwest-colonnade",
+      "position": [
+        -26,
+        11,
+        32
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "north-and-east-roofs",
+      "position": [
+        24,
+        14,
+        -30
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 43
+    },
+    {
+      "name": "painted-timber-and-stone-steps",
+      "position": [
+        3,
+        3.4,
+        16
+      ],
+      "lookAt": [
+        0,
+        3,
+        4.8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "ceramic-roofs-and-upper-shutters",
+      "position": [
+        14,
+        14,
+        20
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 43
+    }
+  ],
+  "limitations": [
+    "The exact named stock owner way/745308585 and four nested roof parts identify one pavilion. Native +Z follows the mapped near-south edge axis. The frontal photograph of 1 May 2015 was taken at [127.176602,37.479723], south of the mapped center; its sign and entrance steps fix the south facade. The second photograph is southwest at [127.176457,37.479750]. These ordinary map/photo controls establish the signed facade frame without a surveyed claim.",
+    "The model represents the standing two-story command pavilion, its open lower colonnade, painted upper shutters, two broad ceramic roof tiers, raised stone platform and south entrance stairs. Cheongryangdang shrine, fortress walls, public paths and the wooded summit remain separate stock context.",
+    "The official Gyeonggi Cultural Foundation description records five by four lower bays and three by two upper bays. The mapped roof envelope is approximately 18.05 by 17.34 metres. Column spacing, platform and roof heights are proportioned from ordinary daylight photographs, with the main ridge at 11 metres above the model datum; they are not a measured building survey.",
+    "The exact named owner way/745308585 and four nested roof parts way/1091042161 through way/1091042164 describe one connected pavilion. Only those five stock building records retire. No independent neighbor is replaced.",
+    "The two 1 May 2015 daylight photographs show subdued red columns, dense green painted brackets and shutters, gray rounded roof tiles, cream ridge bands and pale mixed rubble below the platform. They are ordinary reference photographs, not evidence of every present-day restoration detail.",
+    "The official 2013 Gwangju daylight photograph shows a recessed dark timber backing under the upper floor behind the front colonnade. The model retains that central backing and an open outer circulation ring; hidden room subdivisions are not reconstructed.",
+    "The sign displays the observed right-to-left wording 守禦將臺 using neutral OFL Noto Sans CJK outlines. It is not a reproduction of the historic calligraphy. Colored shutter emblems, bracket rosettes, dragon-like ridge ends and eave ends are simplified original medium-fi forms. Individual floral paintings, tile damage, exact sculpture anatomy and inaccessible interiors are omitted.",
+    "Canonical wood, slate, granite, dry stone and lime paint graphs provide shared surface response. Rounded ceramic tile rows are geometry; slate supplies the neutral fine roof response. The base uses the existing dry-stone graph at a 2.5-times larger local metric repeat to match its larger rubble units. No reference photo is embedded or distributed.",
+    "The native plinth continues to Y=-1.5 below ordinary Terrarium; six platform controls span 1.10 metres of ground variation. The south stair toe is near the stock sample at Y=-0.357 metres. No terrain grade, ground cutout, road mask or invented plaza paving is added.",
+    "The native proof uses current production semantic renderers and StructureModelLibrary over a bounded standard map and Terrarium crop, with a plain muted review ground. It checks this pavilion, immediate contact and path retention, not a complete streamed fortress landscape.",
+    "Skyline and district retain both upturned roof tiers, open lower bays, raised base and stairs. Street and closeup add round tile ribs, rafters, painted brackets, shutter emblems and the sign. The broader Nammun gate and its unresolved upper wall-walk terrain are a separate queued scope."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -9.262032508850098,
+      -1.5,
+      -8.76166820526123
+    ],
+    "max": [
+      9.262032508850098,
+      11.577598571777344,
+      8.899999618530273
+    ]
+  },
+  "size": [
+    18.524065017700195,
+    13.077598571777344,
+    17.661667823791504
+  ],
+  "mesh": {
+    "triangles": 28410,
+    "vertices": 54990,
+    "materials": 6,
+    "bytes": 2324380,
+    "sha256": "sha256:e32afced95f3c873d53ffe30f1eff1c9b8757f699741c3282a325a4fa1f60914"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

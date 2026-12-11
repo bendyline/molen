@@ -27,9 +27,12 @@ import {
 } from 'three/tsl';
 import { LightingNode, type Node, type NodeBuilder, type WebGPURenderer } from 'three/webgpu';
 import {
+  LAMP_FIELD_ACCENT_NEAR,
   LAMP_FIELD_BEAM_VECTORS,
   LAMP_FIELD_CELL_TEXELS,
   LAMP_FIELD_CELLS,
+  LAMP_FIELD_FIRST_ACCENT,
+  LAMP_FIELD_KIND_STEP,
   LAMP_FIELD_MAX_BEAMS,
   LAMP_FIELD_WIDTH,
   type LampField,
@@ -79,6 +82,9 @@ export function installWebGpuLampField(
   const beams = uniformArray(u.molenLampBeams.value, 'vec4').setGroup(renderGroup) as unknown as {
     element(index: unknown): V4;
   };
+  const palette = uniformArray(u.molenLampPalette.value, 'vec4').setGroup(
+    renderGroup,
+  ) as unknown as { element(index: unknown): V4 };
   const data = u.molenLampData.value;
   const falloff = (distanceSquared: F, reach: F, nearSquared: F | number): F => {
     const ratio = distanceSquared.div(reach.mul(reach));
@@ -99,7 +105,7 @@ export function installWebGpuLampField(
           .and(cellAt.y.lessThan(LAMP_FIELD_CELLS)),
         () => {
           const cell = ivec2(cellAt).toVar();
-          const lamps = float(0).toVar();
+          const lamps = vec3(0).toVar();
           Loop(LAMP_FIELD_CELL_TEXELS, ({ i: t }: { i: Node<'int'> }) => {
             const slots = textureLoad(
               data,
@@ -118,6 +124,15 @@ export function installWebGpuLampField(
                 data,
                 ivec2(i.mod(LAMP_FIELD_WIDTH), i.div(LAMP_FIELD_WIDTH).add(LAMP_FIELD_CELLS)),
               ).toVar() as unknown as V4;
+              // Its kind's colour and reach (kind 0, or a kind left unnamed: the field's own).
+              const kind = floor(lamp.w.div(LAMP_FIELD_KIND_STEP)).toVar() as unknown as F;
+              const tone = palette
+                .element((int as (value: unknown) => Node<'int'>)(kind))
+                .toVar() as V4;
+              const named = tone.w.greaterThan(0);
+              const hue = select(named, tone.xyz, color) as V3;
+              const reach = select(named, tone.w, grid.w) as F;
+              const strength = lamp.w.sub(kind.mul(LAMP_FIELD_KIND_STEP)) as F;
               const toLamp = lamp.xyz.sub(local).toVar();
               const distanceSquared = dot(toLamp, toLamp).toVar();
               const fromEye = lamp.xz.sub(view.xy) as V2;
@@ -127,14 +142,26 @@ export function installWebGpuLampField(
                 inverseSqrt(max(distanceSquared, 0.0001)),
               );
               lamps.addAssign(
-                lamp.w
-                  .mul(facing)
-                  .mul(falloff(distanceSquared as unknown as F, grid.w, 0.01))
-                  .mul(smoothstep(fade.x, fade.y, away).oneMinus()),
+                hue.mul(
+                  strength
+                    .mul(facing)
+                    .mul(
+                      falloff(
+                        distanceSquared as unknown as F,
+                        reach,
+                        select(
+                          kind.greaterThanEqual(LAMP_FIELD_FIRST_ACCENT),
+                          float(LAMP_FIELD_ACCENT_NEAR * LAMP_FIELD_ACCENT_NEAR),
+                          float(0.01),
+                        ) as unknown as F,
+                      ),
+                    )
+                    .mul(smoothstep(fade.x, fade.y, away).oneMinus()),
+                ),
               );
             });
           });
-          total.addAssign(color.mul(lamps).mul(anchor.w));
+          total.addAssign(lamps.mul(anchor.w));
         },
       );
     });

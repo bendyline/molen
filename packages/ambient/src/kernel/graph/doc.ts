@@ -29,6 +29,11 @@ export interface TransportNetworkWay {
   bridge?: boolean;
   tunnel?: boolean;
   name?: string;
+  /**
+   * Roads: metres of the width kept for parked cars along one curb, positive the curb right of
+   * the points' direction, negative the left. The lanes share the rest (TransportEdge.parking).
+   */
+  parking?: number;
 }
 
 export interface TransportNetworkStation {
@@ -143,7 +148,18 @@ export function wayDraft(way: TransportNetworkWay): EdgeDraft | undefined {
     { ...(way.lanes !== undefined ? { lanes: way.lanes } : {}), oneway: way.oneway === true },
     width,
   ).total;
-  return { ...common, class: 'road', kind, width, lanes, oneway: way.oneway === true };
+  const parking = way.parking ?? 0;
+  return {
+    ...common,
+    class: 'road',
+    kind,
+    width,
+    lanes,
+    oneway: way.oneway === true,
+    ...(parking !== 0
+      ? { parkingReserve: dmath.abs(parking), parkingSide: parking > 0 ? 1 : -1 }
+      : {}),
+  };
 }
 
 /** Stations and signals as points of interest. */

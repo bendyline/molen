@@ -1,7 +1,7 @@
 # Arena Ciudad de México
 
-Broad enclosed arena with a sloping pale roof, swept metal bands, a dark wraparound LED face and a glazed public entry apron.
+The enclosed arena has a stepped rectangular plan, a pale low-pitched roof, patterned silver cladding and a dark cantilevered screen over the glazed Granjas entrance.
 
-The national cultural registry gives 45 m height and 6,500 m² exterior LED surface for the venue. The exterior mesh uses observed material and roof relationships rather than claiming measured spans.
+The national cultural registry gives a 45 m height and 6,500 m² exterior LED surface. The model follows the mapped envelope and uses photographed relationships for the lobby and terrace details.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The [native placement review](native-placement-review.json), [geometry review](geometry-review.md) and [preview](preview.png) document the signed exterior and the Granjas and Rosario approaches.

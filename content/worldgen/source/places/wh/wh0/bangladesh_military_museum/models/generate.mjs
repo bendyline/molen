@@ -37,7 +37,9 @@ const {
   limits,
   cameras,
   mapSource,
+  reviewState,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
+const nativeReviewed = reviewState === 'native-preview-checked';
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
   { name: 'skyline', fn: buildSkyline, export: 'buildSkyline', cap: 1000, errorMeters: 3.2 },
@@ -74,7 +76,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] < 0);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -124,7 +126,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: nativeReviewed ? 'preview' : 'draft',
     anchor,
     heading,
     groundModelY: 0,
@@ -144,7 +146,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: nativeReviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -230,6 +232,7 @@ await json('source.json', {
         'preview.png',
         'review.md',
         'map-frame.json',
+        'exterior-layout.json',
         ...(previous?.files.documents ?? []),
       ]),
     ],

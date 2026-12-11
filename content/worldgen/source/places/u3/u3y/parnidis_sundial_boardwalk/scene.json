@@ -1,0 +1,77 @@
+{
+  "format": "molen/scene@3",
+  "name": "Parnidis Sundial Immediate Boardwalk",
+  "seed": "parnidis_sundial_boardwalk",
+  "tickRate": 30,
+  "physics": {
+    "engine": "none"
+  },
+  "camera": {
+    "mode": "fixed",
+    "position": [
+      30,
+      25,
+      42
+    ],
+    "lookAt": [
+      0,
+      0,
+      8
+    ],
+    "fov": 48
+  },
+  "entities": [
+    {
+      "id": "structure",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.worldgen.structure.parnidis_sundial_boardwalk",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "environment",
+      "components": {
+        "environment": {
+          "ambient": {
+            "sky": "#e8f1f9",
+            "ground": "#abb1b4",
+            "intensity": 2.2
+          },
+          "sun": {
+            "direction": [
+              60,
+              80,
+              50
+            ],
+            "color": "#ffffff",
+            "intensity": 3.45,
+            "castShadow": true
+          },
+          "background": "#b5d2df",
+          "toneMapping": "neutral",
+          "exposure": 1.05,
+          "shadows": "high"
+        }
+      }
+    }
+  ]
+}

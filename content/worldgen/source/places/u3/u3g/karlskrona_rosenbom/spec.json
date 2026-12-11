@@ -1,0 +1,223 @@
+{
+  "id": "karlskrona_rosenbom",
+  "planId": "karlskrona_rosenbom",
+  "title": "Rosenbom at Karlskrona Admiralty Church",
+  "assetId": "molen.worldgen.structure.karlskrona_rosenbom",
+  "category": "painted-wooden-statue",
+  "unescoId": "871",
+  "mapFeatureId": "node/1044620529",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 15.590911209583282,
+    "latitude": 56.1570203991657
+  },
+  "referencePages": [
+    "https://www.svenskakyrkan.se/amiralitetkarlskrona/amiralitetskyrkan-rosenbom-nils-holgersson-och-skeppet",
+    "https://www.visitkarlskrona.se/en/statue-rosenbom",
+    "https://commons.wikimedia.org/wiki/File:Rosenbom.jpg",
+    "https://commons.wikimedia.org/wiki/File:Karlskrona_Rosenbom.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rosenbom_close.jpg",
+    "https://whc.unesco.org/en/list/871/"
+  ],
+  "visualBrief": "Independent Rosenbom exterior copy: outstretched right hand, left-held white donation board, broad dark hat, gray beard, warm painted face, brown coat, ochre breeches, pale stockings and buckled dark shoes on a low pale base.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u3g/karlskrona_rosenbom/models/figure.mjs",
+    "export": "buildMaster"
+  },
+  "geographicProposal": {
+    "id": "karlskrona-rosenbom",
+    "title": "Rosenbom at Karlskrona Admiralty Church",
+    "asset": "molen.worldgen.structure.karlskrona_rosenbom",
+    "anchor": [
+      15.590911209583282,
+      56.1570203991657
+    ],
+    "heading": 3.141592653589793,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 8.358235856491453,
+    "bounds": [
+      15.590896692591112,
+      56.15701231437886,
+      15.590925726575453,
+      56.15702848395088
+    ],
+    "minLevel": 15,
+    "status": "preview",
+    "replaceFootprint": false,
+    "source": "https://www.svenskakyrkan.se/amiralitetkarlskrona/amiralitetskyrkan-rosenbom-nils-holgersson-och-skeppet",
+    "note": "Exact named PMTiles point node/1044620529. Native +Z faces approximately north, away from the church facade, confirmed by north facade and front daylight photos. Scale and low base are photo-proportioned, not surveyed. No church, path, terrain or water replacement.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:6c35449c76135ce74a85ec021155feb0ea3210b052feb0efdac48695ced82df7"
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/u3/u3g/karlskrona_rosenbom/models/figure.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "paint": {
+        "slot": "wall",
+        "graph": "wood_plain",
+        "roughness": 0.72
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      }
+    },
+    "errorMeters": 0.1,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "paint": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "paint": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.015
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "paint": {
+            "slot": "wall",
+            "graph": "wood_plain",
+            "roughness": 0.72
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          }
+        },
+        "errorMeters": 0.005
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "face-and-hat",
+      "position": [
+        0.9,
+        1.9,
+        1.8
+      ],
+      "lookAt": [
+        0,
+        1.75,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "offered-hand-and-board",
+      "position": [
+        -1.1,
+        1.35,
+        1.65
+      ],
+      "lookAt": [
+        0.05,
+        1.22,
+        0.27
+      ],
+      "fov": 40
+    },
+    {
+      "name": "boots-and-base",
+      "position": [
+        0.8,
+        0.45,
+        1.4
+      ],
+      "lookAt": [
+        0,
+        0.25,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        1.1,
+        0
+      ]
+    }
+  },
+  "limitations": [
+    "Overall 2.105 m including low base and body widths are photo-proportioned life-size dimensions; no surveyed dimensions are asserted.",
+    "The existing named point establishes the figure location. Its face points approximately north away from the church, as shown by the north facade photo. Exact sculpted yaw is not surveyed.",
+    "Facial carving, hair locks and clothing folds are medium-fi approximations. The donation text uses simplified uppercase geometry; close-up spelling preserves the inscription using simpler line glyphs rather than blackletter styling. The hat stays closed in its ordinary display pose.",
+    "The independent lamp, church stairs, retaining walls, shrubs and nearby Nils Holgersson figure are not included. No surrounding owner is replaced."
+  ],
+  "reviewStatus": "See model-local QA; source staged for isolated native review.",
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -0.5081657767295837,
+      0,
+      -0.3050000071525574
+    ],
+    "max": [
+      0.5699999928474426,
+      2.1050000190734863,
+      0.8140000104904175
+    ]
+  },
+  "size": [
+    1.0781657695770264,
+    2.1050000190734863,
+    1.1190000176429749
+  ],
+  "mesh": {
+    "triangles": 15695,
+    "vertices": 33041,
+    "materials": 2,
+    "bytes": 1379784,
+    "sha256": "sha256:5ff9a36313b7ce8bba82291b136ff9ad0842793fc1bc9e4e1c3608a6eb131c1c"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

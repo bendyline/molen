@@ -27,6 +27,7 @@
  */
 import type { AircraftSpec, ModelSignalSpec } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import { installRendererListenerRelease } from './three/renderer-listeners';
 
 /** A loaded aircraft: its model (as `createAircraftVisual` holds it) and its spec. */
 export interface AircraftInstrumentSource {
@@ -313,6 +314,7 @@ export function createAircraftInstrumentDisplay(
       if (!renderer) {
         try {
           renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          installRendererListenerRelease(renderer);
           renderer.setClearColor(0x000000, 0);
         } catch (error) {
           console.warn('Aircraft instruments unavailable:', error);

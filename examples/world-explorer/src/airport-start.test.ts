@@ -39,7 +39,9 @@ describe('starter airports', () => {
     );
     const runway = record?.runways.find((r) => r.id === region.airport.runway);
     if (!runway) throw new Error('Missing catalog runway');
-    const [a, b] = runway.ends.map((end) => wgs84ToWebMercator(...end).map((n) => n * scale)) as [
+    const reversed = region.airport.from === runway.id.split('/')[1];
+    const ends = reversed ? [...runway.ends].reverse() : runway.ends;
+    const [a, b] = ends.map((end) => wgs84ToWebMercator(...end).map((n) => n * scale)) as [
       [number, number],
       [number, number],
     ];
@@ -54,5 +56,18 @@ describe('starter airports', () => {
   it('rejects unavailable runways instead of inventing a field', async () => {
     const region = { ...DEFAULT_WORLD_REGION, airport: { id: 'missing', runway: '01/19' } };
     await expect(airportStart(region, airports, 1)).rejects.toThrow('unavailable');
+  });
+
+  it('starts from the named end of the runway, and refuses an end it does not have', async () => {
+    const scale = webMercatorScaleAtLatitude(DEFAULT_WORLD_REGION.latitude);
+    const forward = await airportStart(DEFAULT_WORLD_REGION, airports, scale);
+    const [, far] = DEFAULT_WORLD_REGION.airport.runway.split('/');
+    const airport = { ...DEFAULT_WORLD_REGION.airport, from: far };
+    const backward = await airportStart({ ...DEFAULT_WORLD_REGION, airport }, airports, scale);
+    expect(Math.cos(backward.yaw - forward.yaw)).toBeCloseTo(-1);
+    const wrong = { ...DEFAULT_WORLD_REGION.airport, from: '09' };
+    await expect(
+      airportStart({ ...DEFAULT_WORLD_REGION, airport: wrong }, airports, scale),
+    ).rejects.toThrow('has no end 09');
   });
 });

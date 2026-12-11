@@ -6,7 +6,7 @@ Compare every vehicle’s photo-based liveries side by side, then follow the pho
 
 ## Evidence and scope
 
-All 560 choices across 202 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
+All 575 choices across 206 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2 to 4. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
 
 Paint values are visual estimates, not measured paint codes. Camouflage uses approximate masks; complex emblems and small stencils may be omitted. Generic Bendy bodies adapt finishes from the photographed real vehicles. Each entry explains its scope. Source photos are linked for inspection and attribution; they are not shipped as textures.
 
@@ -1308,6 +1308,21 @@ Type: `molen.entities.aircraft.uh_60m`.
 
 ## Cars, trucks and RVs
 
+### 1999 Dodge Ram 1500
+
+Type: `molen.entities.vehicle.dodge_ram_1500_1999`.
+
+[![1999 Dodge Ram 1500 livery comparison: Patriot Blue Pearl, Bright White, Light Driftwood Satin Glow, Flame Red](https://molen.dev/guide-media/liveries/dodge_ram_1500_1999.png)](https://molen.dev/guide-media/liveries/dodge_ram_1500_1999.png)
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `patriot-blue` | Patriot Blue Pearl | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_RAM_2500_front_20071031.jpg) |
+| `bright-white` | Bright White | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_SLT_V8_Quad_Cab_4x4_1999_(14908406316).jpg) |
+| `light-driftwood` | Light Driftwood Satin Glow | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_V8_SLT_Laramie_Quad_Cab_1999_(16618133525).jpg) |
+| `flame-red` | Flame Red | [Photo](https://commons.wikimedia.org/wiki/File:1996_Dodge_Ram_1500_Side_view.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
 ### 2005 Chevrolet SSR
 
 Type: `molen.entities.vehicle.chevrolet_ssr_2005`.
@@ -1357,6 +1372,20 @@ Type: `molen.entities.vehicle.scion_xb_2006`.
 | --- | --- | --- |
 | `silver` | Silver | [Photo](https://commons.wikimedia.org/wiki/File:2006_Scion_xB_.jpg) |
 | `burgundy` | Burgundy | [Photo](https://commons.wikimedia.org/wiki/File:2006_Scion_xB_with_Toyota_bB_badge_and_Japanese_plate_(LHD).jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
+### 2007 Dodge Ram 2500
+
+Type: `molen.entities.vehicle.dodge_ram_2500_2007`.
+
+[![2007 Dodge Ram 2500 livery comparison: Bright Silver Metallic, Flame Red, Brilliant Black Crystal Pearl](https://molen.dev/guide-media/liveries/dodge_ram_2500_2007.png)](https://molen.dev/guide-media/liveries/dodge_ram_2500_2007.png)
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `bright-silver` | Bright Silver Metallic | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_SLT_2007_(50215770643).jpg) |
+| `flame-red` | Flame Red | [Photo](https://commons.wikimedia.org/wiki/File:06-07_Dodge_Ram_2500.jpg) |
+| `brilliant-black` | Brilliant Black Crystal Pearl | [Photo](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_Quad_Cab_2008_(14859130376).jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -1726,6 +1755,21 @@ Type: `molen.entities.vehicle.mercedes_benz_sprinter_2019`.
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
+### 2020 Dodge Charger
+
+Type: `molen.entities.vehicle.dodge_charger_2020`.
+
+[![2020 Dodge Charger livery comparison: Go Mango, White Knuckle, IndiGo Blue, Triple Nickel](https://molen.dev/guide-media/liveries/dodge_charger_2020.png)](https://molen.dev/guide-media/liveries/dodge_charger_2020.png)
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `go-mango` | Go Mango | [Photo](https://commons.wikimedia.org/wiki/File:19_Dodge_Charger_RT.jpg) |
+| `white-knuckle` | White Knuckle | [Photo](https://commons.wikimedia.org/wiki/File:21_Dodge_Charger_RT.jpg) |
+| `indigo-blue` | IndiGo Blue | [Photo](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_Scat_Pack,_rear_right_(Cruisin%27_the_River_Lowellville_Car_Show,_June_19th,_2023).jpg) |
+| `triple-nickel` | Triple Nickel | [Photo](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_in_Triple_Nickel_1of2.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
 ### 2020 Hyundai Veloster
 
 Type: `molen.entities.vehicle.hyundai_veloster_2020`.
@@ -1749,6 +1793,21 @@ Type: `molen.entities.vehicle.lincoln_continental_2020`.
 | --- | --- | --- |
 | `infinite-black` | Infinite Black | [Photo](https://commons.wikimedia.org/wiki/File:2020_Lincoln_Continental_Reserve_Luxury_Package_in_Infinite_Black,_Front_Left,_05-18-2023.jpg) |
 | `reserve-white` | Reserve white | [Photo](https://commons.wikimedia.org/wiki/File:2018_Lincoln_Continental_Reserve,_Rear_Right,_05-18-2020.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
+### 2020 Mercedes-AMG SLC 43
+
+Type: `molen.entities.vehicle.mercedes_amg_slc_43_2020`.
+
+[![2020 Mercedes-AMG SLC 43 livery comparison: Polar White, Sun Yellow, Selenite Grey metallic, Obsidian Black metallic](https://molen.dev/guide-media/liveries/mercedes_amg_slc_43_2020.png)](https://molen.dev/guide-media/liveries/mercedes_amg_slc_43_2020.png)
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `polar-white` | Polar White | [Photo](https://commons.wikimedia.org/wiki/File:Moscow,_Mercedes-Benz_SLC_43_AMG_white,_May_2026_01.jpg) |
+| `sun-yellow` | Sun Yellow | [Photo](https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_AMG_SLC_43.jpg) |
+| `selenite-grey` | Selenite Grey metallic | [Photo](https://commons.wikimedia.org/wiki/File:2016_Mercedes_SLC_43_AMG_Auto.jpg) |
+| `obsidian-black` | Obsidian Black metallic | [Photo](https://commons.wikimedia.org/wiki/File:Mercedes_AMG_SLC_43_Photo_2020_Free_image_(49646986578).jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2711,12 +2770,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.auto_rickshaw`.
 
-[![Bendy Auto livery comparison: Delhi CNG green, Mumbai black and yellow](https://molen.dev/guide-media/liveries/auto_rickshaw.png)](https://molen.dev/guide-media/liveries/auto_rickshaw.png)
+[![Bendy Auto livery comparison: Green and yellow, Black and yellow](https://molen.dev/guide-media/liveries/auto_rickshaw.png)](https://molen.dev/guide-media/liveries/auto_rickshaw.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `delhi-cng` | Delhi CNG green | [Photo](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Delhi.jpeg) |
-| `mumbai-black` | Mumbai black and yellow | [Photo](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Mumbai_2009-09-26.jpg) |
+| `green-and-yellow` | Green and yellow | [Photo](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Delhi.jpeg) |
+| `black-and-yellow` | Black and yellow | [Photo](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Mumbai_2009-09-26.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2724,117 +2783,117 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.box_truck`.
 
-[![Bendy Box Truck livery comparison: Isuzu red cab, Isuzu white cab](https://molen.dev/guide-media/liveries/box_truck.png)](https://molen.dev/guide-media/liveries/box_truck.png)
+[![Bendy Box Truck livery comparison: Red cab, White cab](https://molen.dev/guide-media/liveries/box_truck.png)](https://molen.dev/guide-media/liveries/box_truck.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `isuzu-red-cab` | Isuzu red cab | [Photo](https://commons.wikimedia.org/wiki/File:Isuzu_NPR_box_truck_in_red_(TR).jpg) |
-| `isuzu-white-cab` | Isuzu white cab | [Photo](https://commons.wikimedia.org/wiki/File:2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White,_front_left,_2026-05-09.jpg) |
+| `red-cab` | Red cab | [Photo](https://commons.wikimedia.org/wiki/File:Isuzu_NPR_box_truck_in_red_(TR).jpg) |
+| `white-cab` | White cab | [Photo](https://commons.wikimedia.org/wiki/File:2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White,_front_left,_2026-05-09.jpg) |
 
-**Isuzu red cab.** Red Isuzu NPR cab with white cargo box, adapted to the generic box truck. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Red cab.** Red Isuzu NPR cab with white cargo box, adapted to the generic box truck. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
-**Isuzu white cab.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**White cab.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
 ### Bendy Class A Compact
 
 Type: `molen.entities.vehicle.bendy_class_a_compact`.
 
-[![Bendy Class A Compact livery comparison: LeSharo cream and gray, Brave cream and burgundy](https://molen.dev/guide-media/liveries/bendy_class_a_compact.png)](https://molen.dev/guide-media/liveries/bendy_class_a_compact.png)
+[![Bendy Class A Compact livery comparison: Cream and gray, Cream and burgundy](https://molen.dev/guide-media/liveries/bendy_class_a_compact.png)](https://molen.dev/guide-media/liveries/bendy_class_a_compact.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `lesharo-cream-and-gray` | LeSharo cream and gray | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago_Motorhome_2.jpg) |
-| `brave-cream-and-burgundy` | Brave cream and burgundy | [Photo](https://commons.wikimedia.org/wiki/File:1974_Winnebago_Brave_in_Off_White,_Front_Left,_07-15-2022.jpg) |
+| `cream-and-gray` | Cream and gray | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago_Motorhome_2.jpg) |
+| `cream-and-burgundy` | Cream and burgundy | [Photo](https://commons.wikimedia.org/wiki/File:1974_Winnebago_Brave_in_Off_White,_Front_Left,_07-15-2022.jpg) |
 
-**LeSharo cream and gray.** Exterior paint and broad graphic layout studied from Winnebago Motorhome 2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and gray.** Exterior paint and broad graphic layout studied from Winnebago Motorhome 2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
-**Brave cream and burgundy.** Exterior paint and broad graphic layout studied from 1974 Winnebago Brave in Off White, Front Left, 07-15-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and burgundy.** Exterior paint and broad graphic layout studied from 1974 Winnebago Brave in Off White, Front Left, 07-15-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
 ### Bendy Class A Grand
 
 Type: `molen.entities.vehicle.bendy_class_a_grand`.
 
-[![Bendy Class A Grand livery comparison: Dutch Star blue and silver, Allegro cream and burgundy](https://molen.dev/guide-media/liveries/bendy_class_a_grand.png)](https://molen.dev/guide-media/liveries/bendy_class_a_grand.png)
+[![Bendy Class A Grand livery comparison: Blue and silver, Cream and burgundy](https://molen.dev/guide-media/liveries/bendy_class_a_grand.png)](https://molen.dev/guide-media/liveries/bendy_class_a_grand.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `dutch-star-blue-and-silver` | Dutch Star blue and silver | [Photo](https://commons.wikimedia.org/wiki/File:Azalea_Festival_2026_14.jpg) |
-| `allegro-cream-and-burgundy` | Allegro cream and burgundy | [Photo](https://commons.wikimedia.org/wiki/File:1990_Chevrolet_P30_Tiffin_Allegro_Motorhome,_Front_Left,_08-06-2022.jpg) |
+| `blue-and-silver` | Blue and silver | [Photo](https://commons.wikimedia.org/wiki/File:Azalea_Festival_2026_14.jpg) |
+| `cream-and-burgundy` | Cream and burgundy | [Photo](https://commons.wikimedia.org/wiki/File:1990_Chevrolet_P30_Tiffin_Allegro_Motorhome,_Front_Left,_08-06-2022.jpg) |
 
-**Dutch Star blue and silver.** Exterior paint and broad graphic layout studied from Azalea Festival 2026 14.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Blue and silver.** Exterior paint and broad graphic layout studied from Azalea Festival 2026 14.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
-**Allegro cream and burgundy.** Exterior paint and broad graphic layout studied from 1990 Chevrolet P30 Tiffin Allegro Motorhome, Front Left, 08-06-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and burgundy.** Exterior paint and broad graphic layout studied from 1990 Chevrolet P30 Tiffin Allegro Motorhome, Front Left, 08-06-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
 ### Bendy Class A Touring
 
 Type: `molen.entities.vehicle.bendy_class_a_touring`.
 
-[![Bendy Class A Touring livery comparison: Adventurer cream and blue, Adventurer white and green](https://molen.dev/guide-media/liveries/bendy_class_a_touring.png)](https://molen.dev/guide-media/liveries/bendy_class_a_touring.png)
+[![Bendy Class A Touring livery comparison: Cream and blue, White and green](https://molen.dev/guide-media/liveries/bendy_class_a_touring.png)](https://molen.dev/guide-media/liveries/bendy_class_a_touring.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `adventurer-cream-and-blue` | Adventurer cream and blue | [Photo](https://commons.wikimedia.org/wiki/File:1995_Winnebago_Adventurer_For_Sale-2.jpg) |
-| `adventurer-white-and-green` | Adventurer white and green | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago-Adventurer.jpg) |
+| `cream-and-blue` | Cream and blue | [Photo](https://commons.wikimedia.org/wiki/File:1995_Winnebago_Adventurer_For_Sale-2.jpg) |
+| `white-and-green` | White and green | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago-Adventurer.jpg) |
 
-**Adventurer cream and blue.** Exterior paint and broad graphic layout studied from 1995 Winnebago Adventurer For Sale-2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and blue.** Exterior paint and broad graphic layout studied from 1995 Winnebago Adventurer For Sale-2.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
-**Adventurer white and green.** Exterior paint and broad graphic layout studied from Winnebago-Adventurer.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**White and green.** Exterior paint and broad graphic layout studied from Winnebago-Adventurer.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
 ### Bendy Class B Camper
 
 Type: `molen.entities.vehicle.bendy_class_b_camper`.
 
-[![Bendy Class B Camper livery comparison: Travato red, Travato white](https://molen.dev/guide-media/liveries/bendy_class_b_camper.png)](https://molen.dev/guide-media/liveries/bendy_class_b_camper.png)
+[![Bendy Class B Camper livery comparison: Red, White](https://molen.dev/guide-media/liveries/bendy_class_b_camper.png)](https://molen.dev/guide-media/liveries/bendy_class_b_camper.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `travato-red` | Travato red | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago_Travato_(52877555311).jpg) |
-| `travato-white` | Travato white | [Photo](https://commons.wikimedia.org/wiki/File:2018_Winnebago_Travato_(Ram_ProMaster),_rear_left.jpg) |
+| `red` | Red | [Photo](https://commons.wikimedia.org/wiki/File:Winnebago_Travato_(52877555311).jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:2018_Winnebago_Travato_(Ram_ProMaster),_rear_left.jpg) |
 
-**Travato red.** Exterior paint and broad graphic layout studied from Winnebago Travato (52877555311).jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Red.** Exterior paint and broad graphic layout studied from Winnebago Travato (52877555311).jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
-**Travato white.** Exterior paint and broad graphic layout studied from 2018 Winnebago Travato (Ram ProMaster), rear left.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**White.** Exterior paint and broad graphic layout studied from 2018 Winnebago Travato (Ram ProMaster), rear left.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
 ### Bendy Class C Family
 
 Type: `molen.entities.vehicle.bendy_class_c_family`.
 
-[![Bendy Class C Family livery comparison: Minnie Winnie cream and brown, Minnie Winnie white and teal](https://molen.dev/guide-media/liveries/bendy_class_c_family.png)](https://molen.dev/guide-media/liveries/bendy_class_c_family.png)
+[![Bendy Class C Family livery comparison: Cream and brown, White and teal](https://molen.dev/guide-media/liveries/bendy_class_c_family.png)](https://molen.dev/guide-media/liveries/bendy_class_c_family.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `minnie-winnie-cream-and-brown` | Minnie Winnie cream and brown | [Photo](https://commons.wikimedia.org/wiki/File:1992_Ford_E-350_Winnebago_Minnie_Winnie_motorhome,_front_left,_08-08-2022.jpg) |
-| `minnie-winnie-white-and-teal` | Minnie Winnie white and teal | [Photo](https://commons.wikimedia.org/wiki/File:1997_Winnebago_Minnie_Winnie_DL_on_Ford_E-Super_Duty_in_Oxford_White,_Front_Right,_09-26-2022.jpg) |
+| `cream-and-brown` | Cream and brown | [Photo](https://commons.wikimedia.org/wiki/File:1992_Ford_E-350_Winnebago_Minnie_Winnie_motorhome,_front_left,_08-08-2022.jpg) |
+| `white-and-teal` | White and teal | [Photo](https://commons.wikimedia.org/wiki/File:1997_Winnebago_Minnie_Winnie_DL_on_Ford_E-Super_Duty_in_Oxford_White,_Front_Right,_09-26-2022.jpg) |
 
-**Minnie Winnie cream and brown.** Exterior paint and broad graphic layout studied from 1992 Ford E-350 Winnebago Minnie Winnie motorhome, front left, 08-08-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**Cream and brown.** Exterior paint and broad graphic layout studied from 1992 Ford E-350 Winnebago Minnie Winnie motorhome, front left, 08-08-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
-**Minnie Winnie white and teal.** Exterior paint and broad graphic layout studied from 1997 Winnebago Minnie Winnie DL on Ford E-Super Duty in Oxford White, Front Right, 09-26-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
+**White and teal.** Exterior paint and broad graphic layout studied from 1997 Winnebago Minnie Winnie DL on Ford E-Super Duty in Oxford White, Front Right, 09-26-2022.jpg. The photographed coach finish is adapted to the fictional Bendy body; it is not the same make or model. Colors and mask edges are visual approximations. Unlisted lettering, small stencils and complex emblems are omitted; this is a photo-based adaptation, not a certified replica.
 
 ### Bendy Compact
 
 Type: `molen.entities.vehicle.compact`.
 
-[![Bendy Compact livery comparison: Vitz blue, Yaris white](https://molen.dev/guide-media/liveries/compact.png)](https://molen.dev/guide-media/liveries/compact.png)
+[![Bendy Compact livery comparison: Blue, White](https://molen.dev/guide-media/liveries/compact.png)](https://molen.dev/guide-media/liveries/compact.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `vitz-blue` | Vitz blue | [Photo](https://commons.wikimedia.org/wiki/File:Toyota_Vitz,_Korle-Klottey_(P1100243).jpg) |
-| `yaris-white` | Yaris white | [Photo](https://commons.wikimedia.org/wiki/File:Toyota_Yaris_GRMN_IMG_0856.jpg) |
+| `blue` | Blue | [Photo](https://commons.wikimedia.org/wiki/File:Toyota_Vitz,_Korle-Klottey_(P1100243).jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:Toyota_Yaris_GRMN_IMG_0856.jpg) |
 
-**Vitz blue.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Blue.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
-**Yaris white.** White body color of the photographed Yaris GRMN adapted to the generic compact; red performance graphics omitted. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**White.** White body color of the photographed Yaris GRMN adapted to the generic compact; red performance graphics omitted. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
 ### Bendy Electric Hatchback
 
 Type: `molen.entities.vehicle.electric_hatchback`.
 
-[![Bendy Electric Hatchback livery comparison: Leaf light blue, Leaf white](https://molen.dev/guide-media/liveries/electric_hatchback.png)](https://molen.dev/guide-media/liveries/electric_hatchback.png)
+[![Bendy Electric Hatchback livery comparison: Light blue, White](https://molen.dev/guide-media/liveries/electric_hatchback.png)](https://molen.dev/guide-media/liveries/electric_hatchback.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `leaf-light-blue` | Leaf light blue | [Photo](https://commons.wikimedia.org/wiki/File:2017_Nissan_LEAF_(ZE0_MY17)_hatchback_(2018-11-02)_01.jpg) |
-| `leaf-white` | Leaf white | [Photo](https://commons.wikimedia.org/wiki/File:Nissan_Leaf_2018_(31874639158)_(cropped).jpg) |
+| `light-blue` | Light blue | [Photo](https://commons.wikimedia.org/wiki/File:2017_Nissan_LEAF_(ZE0_MY17)_hatchback_(2018-11-02)_01.jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:Nissan_Leaf_2018_(31874639158)_(cropped).jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2842,12 +2901,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.offroad`.
 
-[![Bendy Offroad livery comparison: Wrangler lime, Wrangler charcoal](https://molen.dev/guide-media/liveries/offroad.png)](https://molen.dev/guide-media/liveries/offroad.png)
+[![Bendy Offroad livery comparison: Lime green, Charcoal](https://molen.dev/guide-media/liveries/offroad.png)](https://molen.dev/guide-media/liveries/offroad.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `wrangler-lime` | Wrangler lime | [Photo](https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Rubicon_(JL)_4xe_1X7A0285.jpg) |
-| `wrangler-charcoal` | Wrangler charcoal | [Photo](https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Rubicon_392_IMG_7673.jpg) |
+| `lime-green` | Lime green | [Photo](https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Rubicon_(JL)_4xe_1X7A0285.jpg) |
+| `charcoal` | Charcoal | [Photo](https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Rubicon_392_IMG_7673.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2855,12 +2914,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.pickup`.
 
-[![Bendy Pickup livery comparison: F-150 black, F-150 white](https://molen.dev/guide-media/liveries/pickup.png)](https://molen.dev/guide-media/liveries/pickup.png)
+[![Bendy Pickup livery comparison: Black, White](https://molen.dev/guide-media/liveries/pickup.png)](https://molen.dev/guide-media/liveries/pickup.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `f-150-black` | F-150 black | [Photo](https://commons.wikimedia.org/wiki/File:Ford_F-150_(fourteenth_generation)_Rutesheimer_Autoschau_2025_DSC_9231.jpg) |
-| `f-150-white` | F-150 white | [Photo](https://commons.wikimedia.org/wiki/File:Ford_F-150_(thirteenth_generation)_IMG_0504.jpg) |
+| `black` | Black | [Photo](https://commons.wikimedia.org/wiki/File:Ford_F-150_(fourteenth_generation)_Rutesheimer_Autoschau_2025_DSC_9231.jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:Ford_F-150_(thirteenth_generation)_IMG_0504.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2868,12 +2927,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.sedan`.
 
-[![Bendy Sedan livery comparison: Camry black, Camry white](https://molen.dev/guide-media/liveries/sedan.png)](https://molen.dev/guide-media/liveries/sedan.png)
+[![Bendy Sedan livery comparison: Black, White](https://molen.dev/guide-media/liveries/sedan.png)](https://molen.dev/guide-media/liveries/sedan.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `camry-black` | Camry black | [Photo](https://commons.wikimedia.org/wiki/File:2016_Toyota_Camry_Exclusive_black_rear.jpg) |
-| `camry-white` | Camry white | [Photo](https://commons.wikimedia.org/wiki/File:(USA-Massachusetts)_Private_Toyota_Camry_NJ-Z22UKZ_rear_2024-06-06.jpg) |
+| `black` | Black | [Photo](https://commons.wikimedia.org/wiki/File:2016_Toyota_Camry_Exclusive_black_rear.jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:(USA-Massachusetts)_Private_Toyota_Camry_NJ-Z22UKZ_rear_2024-06-06.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2894,12 +2953,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.sports_coupe`.
 
-[![Bendy Sports Coupe livery comparison: Mustang blue, Classic Mustang white](https://molen.dev/guide-media/liveries/sports_coupe.png)](https://molen.dev/guide-media/liveries/sports_coupe.png)
+[![Bendy Sports Coupe livery comparison: Blue, White](https://molen.dev/guide-media/liveries/sports_coupe.png)](https://molen.dev/guide-media/liveries/sports_coupe.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `mustang-blue` | Mustang blue | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Mustang_VII_Convertible_Autofr%C3%BChling_Ulm_IMG_9339.jpg) |
-| `classic-mustang-white` | Classic Mustang white | [Photo](https://commons.wikimedia.org/wiki/File:1966_Ford_Mustang_coupe_white_001.jpg) |
+| `blue` | Blue | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Mustang_VII_Convertible_Autofr%C3%BChling_Ulm_IMG_9339.jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:1966_Ford_Mustang_coupe_white_001.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2907,12 +2966,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.station_wagon`.
 
-[![Bendy Station Wagon livery comparison: Volvo dark blue, Volvo red](https://molen.dev/guide-media/liveries/station_wagon.png)](https://molen.dev/guide-media/liveries/station_wagon.png)
+[![Bendy Station Wagon livery comparison: Dark blue, Red](https://molen.dev/guide-media/liveries/station_wagon.png)](https://molen.dev/guide-media/liveries/station_wagon.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `volvo-dark-blue` | Volvo dark blue | [Photo](https://commons.wikimedia.org/wiki/File:2008_Volvo_V70,_Avesta.jpg) |
-| `volvo-red` | Volvo red | [Photo](https://commons.wikimedia.org/wiki/File:Volvo_V70_in_yard.jpg) |
+| `dark-blue` | Dark blue | [Photo](https://commons.wikimedia.org/wiki/File:2008_Volvo_V70,_Avesta.jpg) |
+| `red` | Red | [Photo](https://commons.wikimedia.org/wiki/File:Volvo_V70_in_yard.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2920,46 +2979,46 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.vehicle.suv`.
 
-[![Bendy SUV livery comparison: Explorer white, Explorer EV pale blue](https://molen.dev/guide-media/liveries/suv.png)](https://molen.dev/guide-media/liveries/suv.png)
+[![Bendy SUV livery comparison: White, Pale blue](https://molen.dev/guide-media/liveries/suv.png)](https://molen.dev/guide-media/liveries/suv.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `explorer-white` | Explorer white | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Explorer_PHEV_1X7A6478.jpg) |
-| `explorer-ev-pale-blue` | Explorer EV pale blue | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Explorer_EV_IAA_2023_1X7A0593.jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Explorer_PHEV_1X7A6478.jpg) |
+| `pale-blue` | Pale blue | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Explorer_EV_IAA_2023_1X7A0593.jpg) |
 
-**Explorer white.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**White.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
-**Explorer EV pale blue.** Pale blue Explorer EV paint adapted to the fictional SUV body; this is a color reference, not a claim that the Bendy SUV depicts an Explorer EV. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Pale blue.** Pale blue Explorer EV paint adapted to the fictional SUV body; this is a color reference, not a claim that the Bendy SUV depicts an Explorer EV. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
 ### Bendy Taxi
 
 Type: `molen.entities.vehicle.taxi`.
 
-[![Bendy Taxi livery comparison: Tokyo yellow taxi, Japanese black taxi](https://molen.dev/guide-media/liveries/taxi.png)](https://molen.dev/guide-media/liveries/taxi.png)
+[![Bendy Taxi livery comparison: Yellow, Black](https://molen.dev/guide-media/liveries/taxi.png)](https://molen.dev/guide-media/liveries/taxi.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `tokyo-yellow-taxi` | Tokyo yellow taxi | [Photo](https://commons.wikimedia.org/wiki/File:Toyota_Crown_Comfort_(Kawasaki_Taxi_4116).jpg) |
-| `japanese-black-taxi` | Japanese black taxi | [Photo](https://commons.wikimedia.org/wiki/File:Sanco_Taxi_Toyota_Crown_Comfort_TSS10.jpg) |
+| `yellow` | Yellow | [Photo](https://commons.wikimedia.org/wiki/File:Toyota_Crown_Comfort_(Kawasaki_Taxi_4116).jpg) |
+| `black` | Black | [Photo](https://commons.wikimedia.org/wiki/File:Sanco_Taxi_Toyota_Crown_Comfort_TSS10.jpg) |
 
-**Tokyo yellow taxi.** Yellow Crown Comfort taxi with black door panel, adapted to the generic taxi. Advertising and black door panel omitted. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Yellow.** Yellow Crown Comfort taxi with black door panel, adapted to the generic taxi. Advertising and black door panel omitted. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
-**Japanese black taxi.** Black Sanco Crown Comfort with gold side stripe; gold stripe simplified and company crest omitted. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Black.** Black Sanco Crown Comfort with gold side stripe; gold stripe simplified and company crest omitted. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
 ### Bendy Van
 
 Type: `molen.entities.vehicle.van`.
 
-[![Bendy Van livery comparison: Transit fleet white, Classic Transit olive](https://molen.dev/guide-media/liveries/van.png)](https://molen.dev/guide-media/liveries/van.png)
+[![Bendy Van livery comparison: Fleet white, Olive](https://molen.dev/guide-media/liveries/van.png)](https://molen.dev/guide-media/liveries/van.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `transit-fleet-white` | Transit fleet white | [Photo](https://commons.wikimedia.org/wiki/File:Ford_E-Transit_1X7A1522.jpg) |
-| `classic-transit-olive` | Classic Transit olive | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Transit_BW_2016-09-03_13-49-03.jpg) |
+| `fleet-white` | Fleet white | [Photo](https://commons.wikimedia.org/wiki/File:Ford_E-Transit_1X7A1522.jpg) |
+| `olive` | Olive | [Photo](https://commons.wikimedia.org/wiki/File:Ford_Transit_BW_2016-09-03_13-49-03.jpg) |
 
-**Transit fleet white.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Fleet white.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
-**Classic Transit olive.** Olive green photographed on a classic Transit, adapted to the fictional van's modern body. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Olive.** Olive green photographed on a classic Transit, adapted to the fictional van's modern body. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
 ## Cycles
 
@@ -2967,12 +3026,12 @@ Type: `molen.entities.vehicle.van`.
 
 Type: `molen.entities.cycle.cargo_bicycle`.
 
-[![Bendy Cargo Bicycle livery comparison: Urban Arrow white frame, Urban Arrow black frame](https://molen.dev/guide-media/liveries/cargo_bicycle.png)](https://molen.dev/guide-media/liveries/cargo_bicycle.png)
+[![Bendy Cargo Bicycle livery comparison: White frame, Black frame](https://molen.dev/guide-media/liveries/cargo_bicycle.png)](https://molen.dev/guide-media/liveries/cargo_bicycle.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `urban-arrow-white-frame` | Urban Arrow white frame | [Photo](https://commons.wikimedia.org/wiki/File:Urban_Arrow_Bioflair.jpg) |
-| `urban-arrow-black-frame` | Urban Arrow black frame | [Photo](https://commons.wikimedia.org/wiki/File:Urban_Arrow,_Cyclingworld_Europe_2025,_Meerbusch_(P1045016).jpg) |
+| `white-frame` | White frame | [Photo](https://commons.wikimedia.org/wiki/File:Urban_Arrow_Bioflair.jpg) |
+| `black-frame` | Black frame | [Photo](https://commons.wikimedia.org/wiki/File:Urban_Arrow,_Cyclingworld_Europe_2025,_Meerbusch_(P1045016).jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2980,12 +3039,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.cycle.city_bicycle`.
 
-[![Bendy City Bicycle livery comparison: Van Stael brown, Gazelle pale blue](https://molen.dev/guide-media/liveries/city_bicycle.png)](https://molen.dev/guide-media/liveries/city_bicycle.png)
+[![Bendy City Bicycle livery comparison: Brown, Pale blue](https://molen.dev/guide-media/liveries/city_bicycle.png)](https://molen.dev/guide-media/liveries/city_bicycle.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `van-stael-brown` | Van Stael brown | [Photo](https://commons.wikimedia.org/wiki/File:Gazelle_Van_Stael_Velo_(2017).jpg) |
-| `gazelle-pale-blue` | Gazelle pale blue | [Photo](https://commons.wikimedia.org/wiki/File:Gazelle_bicycle,_Bratislava,_2023-01-30_11.19.37.jpg) |
+| `brown` | Brown | [Photo](https://commons.wikimedia.org/wiki/File:Gazelle_Van_Stael_Velo_(2017).jpg) |
+| `pale-blue` | Pale blue | [Photo](https://commons.wikimedia.org/wiki/File:Gazelle_bicycle,_Bratislava,_2023-01-30_11.19.37.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -2993,16 +3052,16 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.cycle.cruiser_motorcycle`.
 
-[![Bendy Cruiser Motorcycle livery comparison: Softail black, Heritage red and cream](https://molen.dev/guide-media/liveries/cruiser_motorcycle.png)](https://molen.dev/guide-media/liveries/cruiser_motorcycle.png)
+[![Bendy Cruiser Motorcycle livery comparison: Black, Red and cream](https://molen.dev/guide-media/liveries/cruiser_motorcycle.png)](https://molen.dev/guide-media/liveries/cruiser_motorcycle.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `softail-black` | Softail black | [Photo](https://commons.wikimedia.org/wiki/File:Harley-Davidson_Softail_Springer_Screamin%27_Eagle_2008.jpg) |
-| `heritage-red-and-cream` | Heritage red and cream | [Photo](https://commons.wikimedia.org/wiki/File:Harley-Davidson_Softail_Heritage_(1).jpg) |
+| `black` | Black | [Photo](https://commons.wikimedia.org/wiki/File:Harley-Davidson_Softail_Springer_Screamin%27_Eagle_2008.jpg) |
+| `red-and-cream` | Red and cream | [Photo](https://commons.wikimedia.org/wiki/File:Harley-Davidson_Softail_Heritage_(1).jpg) |
 
-**Softail black.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+**Black.** Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
-**Heritage red and cream.** Red body and cream tank inset adapted from the pictured Heritage Softail to the Bendy cruiser. The tank panel, body geometry and equipment are simplified; logos and pinstripes are omitted. Paint tones are visual approximations.
+**Red and cream.** Red body and cream tank inset adapted from the pictured Heritage Softail to the Bendy cruiser. The tank panel, body geometry and equipment are simplified; logos and pinstripes are omitted. Paint tones are visual approximations.
 
 ### Bendy E-Board
 
@@ -3047,12 +3106,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.cycle.standard_motorcycle`.
 
-[![Bendy Motorcycle livery comparison: Honda Hornet red, Honda CB500 green](https://molen.dev/guide-media/liveries/standard_motorcycle.png)](https://molen.dev/guide-media/liveries/standard_motorcycle.png)
+[![Bendy Motorcycle livery comparison: Red, Green](https://molen.dev/guide-media/liveries/standard_motorcycle.png)](https://molen.dev/guide-media/liveries/standard_motorcycle.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `honda-hornet-red` | Honda Hornet red | [Photo](https://commons.wikimedia.org/wiki/File:Honda_CB500_Hornet_2026.jpg) |
-| `honda-cb500-green` | Honda CB500 green | [Photo](https://commons.wikimedia.org/wiki/File:Honda_CB500_twin.jpg) |
+| `red` | Red | [Photo](https://commons.wikimedia.org/wiki/File:Honda_CB500_Hornet_2026.jpg) |
+| `green` | Green | [Photo](https://commons.wikimedia.org/wiki/File:Honda_CB500_twin.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3060,12 +3119,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.cycle.road_bicycle`.
 
-[![Bendy Road Bicycle livery comparison: Trek red, Trek navy](https://molen.dev/guide-media/liveries/road_bicycle.png)](https://molen.dev/guide-media/liveries/road_bicycle.png)
+[![Bendy Road Bicycle livery comparison: Red, Navy](https://molen.dev/guide-media/liveries/road_bicycle.png)](https://molen.dev/guide-media/liveries/road_bicycle.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `trek-red` | Trek red | [Photo](https://commons.wikimedia.org/wiki/File:Trek_Madone_detail,_Giro_d%27Italia_2023_(53309340988).jpg) |
-| `trek-navy` | Trek navy | [Photo](https://commons.wikimedia.org/wiki/File:2005_Trek_Madone.jpg) |
+| `red` | Red | [Photo](https://commons.wikimedia.org/wiki/File:Trek_Madone_detail,_Giro_d%27Italia_2023_(53309340988).jpg) |
+| `navy` | Navy | [Photo](https://commons.wikimedia.org/wiki/File:2005_Trek_Madone.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3073,12 +3132,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.cycle.motor_scooter`.
 
-[![Bendy Scooter livery comparison: Vespa red, Primavera white](https://molen.dev/guide-media/liveries/motor_scooter.png)](https://molen.dev/guide-media/liveries/motor_scooter.png)
+[![Bendy Scooter livery comparison: Red, White](https://molen.dev/guide-media/liveries/motor_scooter.png)](https://molen.dev/guide-media/liveries/motor_scooter.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `vespa-red` | Vespa red | [Photo](https://commons.wikimedia.org/wiki/File:Vespa_Prima_125b.jpg) |
-| `primavera-white` | Primavera white | [Photo](https://commons.wikimedia.org/wiki/File:08-2024_Vespa_Primavera_Alter-Markt_Potsdam.jpg) |
+| `red` | Red | [Photo](https://commons.wikimedia.org/wiki/File:Vespa_Prima_125b.jpg) |
+| `white` | White | [Photo](https://commons.wikimedia.org/wiki/File:08-2024_Vespa_Primavera_Alter-Markt_Potsdam.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3140,12 +3199,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.transit.bus`.
 
-[![Bendy Bus livery comparison: London Transit white and blue, Xcelsior blue](https://molen.dev/guide-media/liveries/bus.png)](https://molen.dev/guide-media/liveries/bus.png)
+[![Bendy Bus livery comparison: White and blue, Blue](https://molen.dev/guide-media/liveries/bus.png)](https://molen.dev/guide-media/liveries/bus.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `london-transit-white-and-blue` | London Transit white and blue | [Photo](https://commons.wikimedia.org/wiki/File:New_Flyer_Xcelsior_in_London_Transit_livery,_London,_Ontario,_2026-08-01.jpg) |
-| `xcelsior-blue` | Xcelsior blue | [Photo](https://commons.wikimedia.org/wiki/File:New_Flyer_Xcelsior.jpg) |
+| `white-and-blue` | White and blue | [Photo](https://commons.wikimedia.org/wiki/File:New_Flyer_Xcelsior_in_London_Transit_livery,_London,_Ontario,_2026-08-01.jpg) |
+| `blue` | Blue | [Photo](https://commons.wikimedia.org/wiki/File:New_Flyer_Xcelsior.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3153,12 +3212,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.transit.lightrail`.
 
-[![Bendy Light Rail livery comparison: Avanto white and blue, San Diego red](https://molen.dev/guide-media/liveries/lightrail.png)](https://molen.dev/guide-media/liveries/lightrail.png)
+[![Bendy Light Rail livery comparison: White and blue, Red and charcoal](https://molen.dev/guide-media/liveries/lightrail.png)](https://molen.dev/guide-media/liveries/lightrail.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `avanto-white-and-blue` | Avanto white and blue | [Photo](https://commons.wikimedia.org/wiki/File:Siemens_Avanto_U25500_TT18_Thann.jpg) |
-| `san-diego-red` | San Diego red | [Photo](https://commons.wikimedia.org/wiki/File:Siemens_S70-San_Diego_Trolley.jpg) |
+| `white-and-blue` | White and blue | [Photo](https://commons.wikimedia.org/wiki/File:Siemens_Avanto_U25500_TT18_Thann.jpg) |
+| `red-and-charcoal` | Red and charcoal | [Photo](https://commons.wikimedia.org/wiki/File:Siemens_S70-San_Diego_Trolley.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3168,12 +3227,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.bulk_carrier`.
 
-[![Bendy Bulk Carrier livery comparison: Darya Ganga red hull, Szare Szeregi blue hull](https://molen.dev/guide-media/liveries/bulk_carrier.png)](https://molen.dev/guide-media/liveries/bulk_carrier.png)
+[![Bendy Bulk Carrier livery comparison: Red hull, Blue hull](https://molen.dev/guide-media/liveries/bulk_carrier.png)](https://molen.dev/guide-media/liveries/bulk_carrier.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `darya-ganga-red-hull` | Darya Ganga red hull | [Photo](https://commons.wikimedia.org/wiki/File:Bulk_carrier_Darya_Ganga_at_Alcoa_Jetty,_November_2022_16.jpg) |
-| `szare-szeregi-blue-hull` | Szare Szeregi blue hull | [Photo](https://commons.wikimedia.org/wiki/File:2023-02-25_SZARE_SZEREGI_-_IMO_9708057.jpg) |
+| `red-hull` | Red hull | [Photo](https://commons.wikimedia.org/wiki/File:Bulk_carrier_Darya_Ganga_at_Alcoa_Jetty,_November_2022_16.jpg) |
+| `blue-hull` | Blue hull | [Photo](https://commons.wikimedia.org/wiki/File:2023-02-25_SZARE_SZEREGI_-_IMO_9708057.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3181,12 +3240,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.car_ferry`.
 
-[![Bendy Car Ferry livery comparison: Washington green and white, Jurmo white and yellow](https://molen.dev/guide-media/liveries/car_ferry.png)](https://molen.dev/guide-media/liveries/car_ferry.png)
+[![Bendy Car Ferry livery comparison: Green and white, White and yellow](https://molen.dev/guide-media/liveries/car_ferry.png)](https://molen.dev/guide-media/liveries/car_ferry.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `washington-green-and-white` | Washington green and white | [Photo](https://commons.wikimedia.org/wiki/File:Washington_State_Ferry_2.jpg) |
-| `jurmo-white-and-yellow` | Jurmo white and yellow | [Photo](https://commons.wikimedia.org/wiki/File:Finferries_ship_Jurmo.jpg) |
+| `green-and-white` | Green and white | [Photo](https://commons.wikimedia.org/wiki/File:Washington_State_Ferry_2.jpg) |
+| `white-and-yellow` | White and yellow | [Photo](https://commons.wikimedia.org/wiki/File:Finferries_ship_Jurmo.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3194,12 +3253,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.container_ship`.
 
-[![Bendy Container Ship livery comparison: Maersk turquoise hull, Ludwigshafen Express black hull](https://molen.dev/guide-media/liveries/container_ship.png)](https://molen.dev/guide-media/liveries/container_ship.png)
+[![Bendy Container Ship livery comparison: Turquoise hull, Black hull](https://molen.dev/guide-media/liveries/container_ship.png)](https://molen.dev/guide-media/liveries/container_ship.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `maersk-turquoise-hull` | Maersk turquoise hull | [Photo](https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg) |
-| `ludwigshafen-express-black-hull` | Ludwigshafen Express black hull | [Photo](https://commons.wikimedia.org/wiki/File:Hapag-Lloyd-Ship.jpg) |
+| `turquoise-hull` | Turquoise hull | [Photo](https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg) |
+| `black-hull` | Black hull | [Photo](https://commons.wikimedia.org/wiki/File:Hapag-Lloyd-Ship.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3207,12 +3266,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.fishing_boat`.
 
-[![Bendy Fishing Boat livery comparison: Bodo blue hull, Bingo red hull](https://molen.dev/guide-media/liveries/fishing_boat.png)](https://molen.dev/guide-media/liveries/fishing_boat.png)
+[![Bendy Fishing Boat livery comparison: Blue hull, Red hull](https://molen.dev/guide-media/liveries/fishing_boat.png)](https://molen.dev/guide-media/liveries/fishing_boat.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `bodo-blue-hull` | Bodo blue hull | [Photo](https://commons.wikimedia.org/wiki/File:Fischerboot_vor_Bod%C3%B8.jpg) |
-| `bingo-red-hull` | Bingo red hull | [Photo](https://commons.wikimedia.org/wiki/File:2015-09-19_01_BINGO_III_-_GR_2-122_%E2%80%93_MMSI_331214000.jpg) |
+| `blue-hull` | Blue hull | [Photo](https://commons.wikimedia.org/wiki/File:Fischerboot_vor_Bod%C3%B8.jpg) |
+| `red-hull` | Red hull | [Photo](https://commons.wikimedia.org/wiki/File:2015-09-19_01_BINGO_III_-_GR_2-122_%E2%80%93_MMSI_331214000.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3220,12 +3279,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.passenger_ferry`.
 
-[![Bendy Passenger Ferry livery comparison: Thames white and navy, Canal waterbus black and cream](https://molen.dev/guide-media/liveries/passenger_ferry.png)](https://molen.dev/guide-media/liveries/passenger_ferry.png)
+[![Bendy Passenger Ferry livery comparison: White and navy, Black and cream](https://molen.dev/guide-media/liveries/passenger_ferry.png)](https://molen.dev/guide-media/liveries/passenger_ferry.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `thames-white-and-navy` | Thames white and navy | [Photo](https://commons.wikimedia.org/wiki/File:Thames_Clipper_-_geograph.org.uk_-_1154399.jpg) |
-| `canal-waterbus-black-and-cream` | Canal waterbus black and cream | [Photo](https://commons.wikimedia.org/wiki/File:Little_Venice_waterbus,_London_-_geograph.org.uk_-_3137027.jpg) |
+| `white-and-navy` | White and navy | [Photo](https://commons.wikimedia.org/wiki/File:Thames_Clipper_-_geograph.org.uk_-_1154399.jpg) |
+| `black-and-cream` | Black and cream | [Photo](https://commons.wikimedia.org/wiki/File:Little_Venice_waterbus,_London_-_geograph.org.uk_-_3137027.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3233,11 +3292,11 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.sailboat`.
 
-[![Bendy Sailboat livery comparison: Oceanis white hull, Blue yacht hull](https://molen.dev/guide-media/liveries/sailboat.png)](https://molen.dev/guide-media/liveries/sailboat.png)
+[![Bendy Sailboat livery comparison: White hull, Blue yacht hull](https://molen.dev/guide-media/liveries/sailboat.png)](https://molen.dev/guide-media/liveries/sailboat.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `oceanis-white-hull` | Oceanis white hull | [Photo](https://commons.wikimedia.org/wiki/File:Beneteau_Oceanis_281_sailboat_Attitude_I_1729.jpg) |
+| `white-hull` | White hull | [Photo](https://commons.wikimedia.org/wiki/File:Beneteau_Oceanis_281_sailboat_Attitude_I_1729.jpg) |
 | `blue-yacht-hull` | Blue yacht hull | [Photo](https://commons.wikimedia.org/wiki/File:Sailing_yacht_Tamer_II_during_re-launch.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
@@ -3246,12 +3305,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.speedboat`.
 
-[![Bendy Speedboat livery comparison: Bayliner black hull, Bayliner ivory hull](https://molen.dev/guide-media/liveries/speedboat.png)](https://molen.dev/guide-media/liveries/speedboat.png)
+[![Bendy Speedboat livery comparison: Black hull, Ivory hull](https://molen.dev/guide-media/liveries/speedboat.png)](https://molen.dev/guide-media/liveries/speedboat.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `bayliner-black-hull` | Bayliner black hull | [Photo](https://commons.wikimedia.org/wiki/File:2019_Bayliner_VR5.jpg) |
-| `bayliner-ivory-hull` | Bayliner ivory hull | [Photo](https://commons.wikimedia.org/wiki/File:Bayliner_175,_port_side.JPG) |
+| `black-hull` | Black hull | [Photo](https://commons.wikimedia.org/wiki/File:2019_Bayliner_VR5.jpg) |
+| `ivory-hull` | Ivory hull | [Photo](https://commons.wikimedia.org/wiki/File:Bayliner_175,_port_side.JPG) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
@@ -3259,12 +3318,12 @@ Paint colors studied from the linked photograph. The photographed vehicle may di
 
 Type: `molen.entities.watercraft.tugboat`.
 
-[![Bendy Tugboat livery comparison: Wulf black hull, Damen red hull](https://molen.dev/guide-media/liveries/tugboat.png)](https://molen.dev/guide-media/liveries/tugboat.png)
+[![Bendy Tugboat livery comparison: Black hull, Red hull](https://molen.dev/guide-media/liveries/tugboat.png)](https://molen.dev/guide-media/liveries/tugboat.png)
 
 | Livery id | Appearance | Photographs |
 | --- | --- | --- |
-| `wulf-black-hull` | Wulf black hull | [Photo](https://commons.wikimedia.org/wiki/File:WULF_4_(49725434131).jpg) |
-| `damen-red-hull` | Damen red hull | [Photo](https://commons.wikimedia.org/wiki/File:2_damen_asd_tug_3212_512501_baladha.jpg) |
+| `black-hull` | Black hull | [Photo](https://commons.wikimedia.org/wiki/File:WULF_4_(49725434131).jpg) |
+| `red-hull` | Red hull | [Photo](https://commons.wikimedia.org/wiki/File:2_damen_asd_tug_3212_512501_baladha.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 

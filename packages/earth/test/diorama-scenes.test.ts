@@ -200,6 +200,7 @@ describe('overrides with scenes by ref', () => {
       boxProps: true,
       boards: true,
       boardGraphics: true,
+      wallBoards: true,
       groundWander: true,
       modelGroundCutout: true,
       modelWater: true,

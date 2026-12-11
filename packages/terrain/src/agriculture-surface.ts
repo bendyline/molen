@@ -1,5 +1,6 @@
 /** Field parameters preserve world row phase across tile clipping and floating-origin rebases. */
 import * as THREE from 'three';
+import { hypot2 } from './hypot';
 import type { TerrainSurfaceMeshBuilder } from './linear-features';
 import type { TerrainCultivation, TerrainLandcoverFeature } from './semantic-types';
 
@@ -41,38 +42,54 @@ export function appendAgricultureAttributes(
   const phase =
     ((-sin * builder.context.origin[0] + cos * builder.context.origin[1]) / spacing) % 8;
   const size = builder.context.tileSize;
-  const edges = (cultivation && cultivation.pattern !== 'plain' ? feature.polygons : []).flatMap(
-    (polygon) =>
-      [polygon.outer, ...(polygon.holes ?? [])].flatMap((ring) =>
-        ring.flatMap((a, i) => {
+  // Field edges as (ax, az, bx, bz) runs of one array, measured from every vertex of the field:
+  // as arrays of their own, read with destructuring, each vertex made an iterator per edge.
+  const edges: number[] = [];
+  if (cultivation && cultivation.pattern !== 'plain')
+    for (const polygon of feature.polygons)
+      for (const ring of [polygon.outer, ...(polygon.holes ?? [])])
+        ring.forEach((a, i) => {
           const b = ring[(i + 1) % ring.length];
-          if (!b) return [];
+          if (!b) return;
           if (
             (Math.abs(a[0] - b[0]) < 1e-6 &&
               (Math.abs(a[0]) < 1e-6 || Math.abs(a[0] - 1) < 1e-6)) ||
             (Math.abs(a[1] - b[1]) < 1e-6 && (Math.abs(a[1]) < 1e-6 || Math.abs(a[1] - 1) < 1e-6))
           )
-            return [];
-          return [[a[0] * size, a[1] * size, b[0] * size, b[1] * size]];
-        }),
-      ),
-  );
+            return;
+          edges.push(a[0] * size, a[1] * size, b[0] * size, b[1] * size);
+        });
+  // Rows, then soil, as before: the builder keeps its attributes in the order they first came.
+  const soilValues = [soil.r, soil.g, soil.b];
+  if (!cultivation || cultivation.pattern === 'plain') {
+    builder.fillAttributeSince('agricultureRows', 4, start, NO_ROWS);
+    builder.fillAttributeSince('agricultureSoil', 3, start, soilValues);
+    return;
+  }
+  // One result for every vertex: attributeSince reads it at once.
+  const rows = [0, 0, 0, 0];
+  const cover = agricultureCropCover(cultivation);
   builder.attributeSince('agricultureRows', 4, start, (x, z) => {
-    if (!cultivation || cultivation.pattern === 'plain') return [0, 0, 0, 0];
     let margin = Number.POSITIVE_INFINITY;
-    for (const [ax = 0, az = 0, bx = 0, bz = 0] of edges) {
+    for (let e = 0; e + 3 < edges.length; e += 4) {
+      const ax = edges[e] as number,
+        az = edges[e + 1] as number,
+        bx = edges[e + 2] as number,
+        bz = edges[e + 3] as number;
       const dx = bx - ax,
         dz = bz - az,
         length = dx * dx + dz * dz;
       const t = length ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / length)) : 0;
-      margin = Math.min(margin, Math.hypot(x - ax - t * dx, z - az - t * dz));
+      margin = Math.min(margin, hypot2(x - ax - t * dx, z - az - t * dz));
     }
-    return [
-      phase + (-sin * x + cos * z) / spacing,
-      Number.isFinite(margin) ? margin : 3,
-      1,
-      agricultureCropCover(cultivation),
-    ];
+    rows[0] = phase + (-sin * x + cos * z) / spacing;
+    rows[1] = Number.isFinite(margin) ? margin : 3;
+    rows[2] = 1;
+    rows[3] = cover;
+    return rows;
   });
-  builder.attributeSince('agricultureSoil', 3, start, () => [soil.r, soil.g, soil.b]);
+  builder.fillAttributeSince('agricultureSoil', 3, start, soilValues);
 }
+
+/** Crop rows where there are none: plain ground or no crop. */
+const NO_ROWS: readonly number[] = [0, 0, 0, 0];

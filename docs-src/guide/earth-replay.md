@@ -1,37 +1,44 @@
 # Earth replays and video
 
 An Earth view can keep the last seconds of play in memory and show them again: a second view of
-the same world at the highest quality, watched from the camera the player had or from a chase,
-fly-by or orbit camera, and exported frame by frame as an MP4 file with its sound. A replay is a
-clip (`molen/earth-clip@1`), the recorder makes clips (`view.recorder`), a view mounted with
-`playback` plays one (`view.playback`), and `createClipVideoSource` with `exportVideo` turns one
-into a video.
+the same world, watched from the camera the player had or from a seat, chase, front, fly-by, orbit
+or cinematic camera that the viewer can turn and zoom, and exported frame by frame as an MP4 file
+with its sound. A replay is a clip (`molen/earth-clip@1`), the recorder makes clips
+(`view.recorder`), a view mounted with `playback` plays one (`view.playback`), a replay camera
+says how it is watched, and `createClipVideoSource` with `exportVideo` turns a span of it into a
+video. `createEarthReplayController` ties these together for a host's replay panel.
 
 ## Recording
 
 ```ts
 import { mountEarthView } from '@bendyline/molen-earth/client';
 
-const view = await mountEarthView({ canvas, terrain, content, camera, recording: { seconds: 30 } });
+const view = await mountEarthView({ canvas, terrain, content, camera, recording: { seconds: 60 } });
 
 // Later, when the player asks to see it again:
 const clip = view.recorder?.snapshot();
 ```
 
 `recording` keeps the window you ask for (30 seconds by default, at most 120) and stays under
-`maxBytes` (96 MiB by default) by shortening it. A clip is a frozen copy: play goes on recording
-after a snapshot, and the clip does not change.
+`maxBytes` (96 MiB by default; `EARTH_LOW_MEMORY_RECORDING_BYTES`, 24 MiB, in the low-memory
+profile) by shortening it. A clip is a frozen copy: play goes on recording after a snapshot, and
+the clip does not change. `recorder.seconds` says how much is held.
 
-The recorder captures, 30 times a second, everything in the world the view's vehicles, aircraft
-and traffic share: the player and what they ride, parked and driven cars, boats, aircraft, trains,
-actors, the weather, and ambient traffic and pedestrians. Each rendered frame adds what the world
-does not hold: the camera, the figures drawn (the player's own body, actors), wildlife, and the sky
-and weather clocks. It costs a fraction of a millisecond a sample: a component that did not change
-is not copied again, and traffic is kept as packed poses (about half a megabyte a second for a
-flight over a city).
+The recorder captures, 30 times a second (`clip.sampleRate`), everything in the world the view's
+vehicles, aircraft and traffic share: the player and what they ride, parked and driven cars,
+boats, aircraft, trains, actors, the weather, and ambient traffic and pedestrians. Each rendered
+frame adds what the world does not hold: the camera, the figures drawn (the player's own body,
+actors), wildlife, and the sky clock (`setSkyClock`). The player's body is kept even while the
+view does not draw it (first person, a cockpit), listed hidden, so a replay's outside cameras
+have someone to watch. It costs a fraction of a millisecond a sample: a component that did not
+change is not copied again, and traffic is kept as packed poses (about half a megabyte a second
+for a flight over a city).
+
+A paused view steps no world and draws no frame, so it records nothing while paused.
 
 Re-anchoring (a long trip that moves the view to a new frame) starts the recording again: a clip
-never spans two frames.
+never spans two frames. What was held is kept as `recorder.last` until the new recording is as
+long, and `recorder.restarts` counts the restarts.
 
 > [!NOTE]
 > Not recorded yet: the parachute, harbor boats under way, dioramas, doors and lifts, and the
@@ -46,27 +53,79 @@ const replay = await mountEarthView({
   canvas: replayCanvas,
   terrain, // the terrain and content the clip was recorded with
   content,
-  quality: 'ultra',
   audio: false,
   camera: earthClipStart(clip), // where the ground first streams
-  playback: { clip, camera: 'recorded' },
+  playback: { clip, camera: 'chase', interactive: true },
 });
 replay.playback?.play();
 replay.playback?.seek(4.5);
-replay.playback?.setCamera('chase'); // 'recorded' | 'chase' | 'flyby' | 'orbit'
+replay.playback?.setRange({ from: 10, to: 40 }); // the span played and exported
+replay.playback?.setCamera('cinematic');
 ```
 
 A view mounted with `playback` poses its own world from the clip each frame and draws it with
-the same visuals a live view uses. Nothing in it is simulated, spawned or steered, and it acts on
-no input. It is drawn in the clip's frame (the clip's latitude replaces `camera`'s), so mount it
-over the same terrain package; a view drawn in another frame reports an error.
+the same visuals a live view uses. Nothing in it is simulated, spawned or steered. It is drawn in
+the clip's frame (the clip's latitude replaces `camera`'s), so mount it over the same terrain
+package; a view drawn in another frame reports an error. Everything is posed at the sample in
+force (the world holds no state between samples), so the camera never runs ahead of what it
+watches. Anyone in a seat (the pilot, a driver, passengers) is seated in their vehicle's pose at
+that same sample, as the kernel seats them, and is drawn only while the vehicle's model is: never
+someone sitting in the air while it loads.
 
-The `recorded` camera is the one the player saw, blended between frames except across a cut (a
-change of view). `chase`, `flyby` and `orbit` watch what the player was in, or the walker on foot;
-early in a clip, before there was one, they show the recorded camera.
+The models of everything the player rides in the clip are built when the view mounts, before the
+playback reaches them, and `readiness` counts them: a recording that starts before the player got
+into a car or aircraft shows it from the moment they did.
+
+The `range` is the span played and exported: a looping playback starts again at its `from`, and
+`play` from outside it starts there. `seek` is free of it, so a panel can scrub the whole clip
+while it moves the ends.
 
 Pause the live view while a replay is open (`view.setPaused(true)`), so the two do not compete for
-the graphics card.
+the graphics card. On a device short of memory, dispose the live view first and mount it again
+afterwards: two views do not fit.
+
+## Replay cameras
+
+A replay camera is a shot list over clip time. A **profile** is one made for the whole clip by a
+fixed rule:
+
+| Profile | What it shows |
+|---|---|
+| `recorded` | The camera the player saw. |
+| `cockpit` | The seat: a pilot's or driver's eye, a rider's on a cycle, the eyes on foot. |
+| `chase` | Behind, riding with it, as the live chase view. |
+| `front` | The same from ahead. |
+| `flyby` | Beside the way ahead, watching it come and go, as the live fly-by. |
+| `orbit` | Circling it, a turn every half minute. |
+| `cinematic` | A director's cut: shots chosen from what happens (`directEarthReplay`). |
+
+The subject is what the player was in, or their figure on foot (`describeEarthClipSubject` says
+which, and where). A clip without one offers only `recorded` (`earthClipProfiles`).
+
+`setCamera` takes a profile or a spec: `{ profile }` or `{ shots }`, with the viewer's `adjust`.
+The **adjust** is the viewer's hand on the camera, kept with the spec so an export films what was
+previewed: round a subject (chase, front, orbit, a `follow` shot) it moves the camera round
+(`yaw`), up (`pitch`) and nearer (`distance`); from a seat it turns the look; any camera takes a
+`zoom`. With `interactive`, the view's own pointer adjusts it (a drag turns it, the wheel or a
+pinch zooms); `playback.drag` does the same from a host's own gesture surface.
+
+Shots are the replay's own (`recorded`, `seat`, `chase` with an `angle`, `orbit`) or any
+[staging](https://molen.dev/guide/earth-staging) shot (`follow`, `spectator`, `flyby`, `fixed`,
+`track`), each from its `at` and with an optional `zoom`. `planEarthReplay(clip, camera)` makes
+the plan a playback uses: the shots, with fly-bys compiled to standing shots, and its `cuts`.
+
+Every camera is a function of clip time: an eased shot camera steps on its own grid from the
+shot's start and is warmed from a second and a half earlier after a jump, so the frame after a
+seek is the one playing would have reached, and an export agrees with the preview.
+
+### The cinematic cut
+
+`analyzeEarthClip` reads a clip's beats: getting in and out, an aircraft's takeoff and touchdown,
+an impact, a hard turn, a stop. `directEarthReplay` gives each beat its shot first (a standing
+camera beside a takeoff, a touchdown or an impact, a chase as the player gets in, an orbit as they
+get out, the outside of a turn, the front at a stop) and fills the time between with a rotation of
+chase, side, fly-by, front, cockpit and orbit shots of 3 to 9 seconds. It is seeded and pure: the
+same clip and `seed` always cut the same film, and a range's ends move only the cuts near them.
 
 ## Exporting a video
 
@@ -74,7 +133,12 @@ the graphics card.
 import { exportVideo } from '@bendyline/molen-client/video';
 import { createClipVideoSource } from '@bendyline/molen-earth/client';
 
-const source = createClipVideoSource(replay, { width: 1920, height: 1080, fps: 30 });
+const source = createClipVideoSource(replay, {
+  width: 1920,
+  height: 1080,
+  quality: 'ultra', // the view's quality while it is filmed; put back by dispose
+  overlay: (context, frame) => context.fillText('Seattle', 24, frame.height - 24),
+});
 try {
   const { blob, audio, audioSkipped } = await exportVideo(source, {
     quality: 'high',
@@ -82,36 +146,78 @@ try {
     onProgress: ({ phase, frame, frames, secondsLeft }) => showProgress(phase, frame, frames),
   });
   saveAs(blob, 'replay.mp4');
+  if (source.incomplete.length > 0) say(`${source.incomplete.length} frames drawn before their map data loaded`);
 } finally {
-  source.dispose(); // the replay view gets its own frame loop and size back
+  source.dispose(); // the replay view gets its own frame loop, size and quality back
 }
 ```
 
 Creating the source takes the replay view over: its own frame loop stops and it draws at the
-export's size. Before the frames, it walks the clip once so the ground ahead is loading, and
-renders the sound. Each frame is then posed and held until what the camera sees has loaded (the
-ground at its selected detail with every layer, landmarks, vehicle and aircraft models, and the
-renderer's queued work), so nothing pops in, and only then drawn. Rendering is as slow as loading
-makes it; the video's clock is the frame index, never the wall clock. A frame still waiting after
-`frameTimeoutMs` (20 seconds) is drawn as it is and listed in `source.incompleteFrames`.
+export's size and quality, with the renderer's work admitted as at an arrival. It films the
+playback's range with its camera (or `from`, `to` and `camera` of its own) at the clip's 30 frames
+a second. Before the frames, it walks the span (every `preloadStep` seconds and at each cut) so
+the ground ahead is loading, renders the sound, and plays the second and a half before the span
+without drawing so eased cameras and figures are settled at frame 0. Each frame is then posed and
+held until what the camera sees has loaded (the ground at its selected detail with every layer,
+landmarks, vehicle and aircraft models, and the renderer's queued work), so nothing pops in, and
+only then drawn. Rendering is as slow as loading makes it; the video's clock is the frame index.
+
+A frame still waiting after `frameTimeoutMs` (20 seconds) is drawn as it is and listed in
+`source.incomplete` with what it waited on; after one, frames waiting on no more than that wait
+only `stallTimeoutMs` (2 seconds), so a tile that never arrives does not cost every frame twenty
+seconds. `onWait` hears about a frame that waits.
 
 The sound is what the view's sound rules would have played, heard from the export's camera:
-engines, tires, wind, weather and the soundscape, without music. It needs the content packs'
-sound banks (the `molen.sounds` pack); `audio: false` leaves it out.
+engines, tires, wind, weather and the soundscape, without music. It is heard from a moment before
+the span, so an engine already running is heard from the first sample. It needs the content
+packs' sound banks (the `molen.sounds` pack); `audio: false` leaves it out.
 
-`exportVideo` encodes with WebCodecs (H.264 video, AAC sound) into an MP4 held in a Blob. It
+`exportVideo` encodes with WebCodecs (H.264 video, AAC sound) into an MP4 held in a Blob, or with
+`sink` written as it is made (a File System Access stream, an app's file through its bridge),
+so a long video never sits in memory; `estimateVideoBytes` says about how large it will be. It
 needs a browser that can encode H.264: desktop Chrome, Edge and Safari can. It pauses while the
-page is hidden, keeps the screen awake, and stops with the abort reason when `signal` aborts. A
-browser that cannot encode AAC exports a silent video and says why in `audioSkipped`.
+page is hidden, keeps the screen awake, and stops with the abort reason when `signal` aborts (a
+sink hears `abort`). A browser that cannot encode AAC exports a silent video and says why in
+`audioSkipped`.
 
 > [!TIP]
 > `exportVideo` takes any frame source: `{ width, height, fps, frameCount, frame(index) }`, where
 > `frame` draws frame `index` and returns a canvas holding it. A scripted camera move, a title
 > card or a test pattern exports the same way.
 
+## A replay panel
+
+```ts
+import { createEarthReplayController, EARTH_REPLAY_FEATURES } from '@bendyline/molen-earth/client';
+
+view.setPaused(true);
+const replay = createEarthReplayController({
+  clip: view.recorder!.snapshot()!,
+  camera: 'chase',
+  mount: ({ clip, camera }) =>
+    mountEarthView({ canvas: replayCanvas, terrain, content, audio: false,
+      camera: earthClipStart(clip), playback: { clip, camera, interactive: true } }),
+});
+replay.subscribe(() => render(replay.getState()));
+await replay.open();
+replay.setRange({ from: 20, to: 50 });
+const { blob, incomplete } = await replay.export({ width: 1920, height: 1080, quality: 'ultra' });
+replay.close();
+view.setPaused(false);
+```
+
+The controller holds one clip and the view that plays it (mounted through the host's `mount`, so
+the host decides where), and keeps what a panel shows: the time, the range, the camera and its
+subject, the clip's profiles, cuts and beats for a scrubber, whether the view's first ground and
+models have loaded (`settled`; the playback holds at the range's start until then and `autoplay`
+starts it there, unless the viewer has played or sought meanwhile), and an export's progress (including `waiting` while a frame waits for map
+data). `play`, `pause`, `seek`, `step` (samples), `setRange`, `setCamera`, `drag`, `estimate` and
+`export` are what a panel calls; `close` disposes the view. `EARTH_REPLAY_FEATURES` says what this
+molen's replays can do, for a host built against an older one.
+
 ## Clips as the start of machinima
 
 A clip answers for any time `t`: the world's entities (`apply`, `get`, `entitiesAt`), the camera,
-the figures drawn, wildlife and the sky clocks. The recorded gameplay clip is the first kind. The
-playback cameras are the [staging](https://molen.dev/guide/earth-staging) guide's shots,
-so a staged sequence's `follow` and `flyby` shots film a recording too.
+the figures drawn, wildlife and the sky clock. The recorded gameplay clip is the first kind; a
+host's shot list of `fixed` and `track` shots, with look-at places, films one along waypoints, and
+the controller, export and sink serve any clip the same way.

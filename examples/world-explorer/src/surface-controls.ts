@@ -48,6 +48,10 @@ export function createSurfaceControls(
     preferMappedProps: params.get('style') !== 'none',
     parkedVehicles,
     ...railDetails(),
+    // ?curbParking=0 empties the curbs of residential streets; ?streetTrees=0 (main.ts) also
+    // lets poles and mailboxes stand where trees would.
+    ...(params.get('curbParking') === '0' ? { curbParking: false } : {}),
+    ...(params.get('streetTrees') === '0' ? { streetTrees: false } : {}),
   };
   for (const input of inputs) {
     const key = input.dataset.surfaceDetail as

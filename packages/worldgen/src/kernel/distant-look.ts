@@ -11,8 +11,15 @@
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import type { ArchStyleDoc } from './archstyle-types';
+import { gridPane } from './facade';
 import { analyzeFootprint, DEFAULT_FOOTPRINT_OPTIONS, type FootprintAnalysis } from './footprint';
-import { type BuildingRecipe, type RecipePart, resolveBuildingRecipe, WHITE_REF } from './recipe';
+import {
+  type BuildingRecipe,
+  type RecipePart,
+  resolveBuildingRecipe,
+  WHITE_REF,
+  WINDOW_GLASS,
+} from './recipe';
 import type { PackIdentity } from './seed';
 import type { BuildingRequest, RGB } from './types';
 
@@ -214,8 +221,9 @@ export const MAPPED_ROOF_SHARE = 0.4;
  *
  * `height` is the building's height above its base. A `measured` height is ground to top, roof
  * included, so the walls give the roof its share of it; a guessed one ends at the eave and the
- * roof stands above. A plan with no roof to show (too deep for a ridge, in a style that leaves
- * such plans flat) stays a plain box.
+ * roof stands above. A flat look, or a plan with no roof to show (too deep for a ridge, in a
+ * style that leaves such plans flat), stays a box with a flat top: it takes the roof's color as
+ * `roofColor` with no `roof`, which a batch draws as a cap in that color over its walls.
  */
 export function roofStandIn(
   box: RoofedBox,
@@ -223,10 +231,15 @@ export function roofStandIn(
   height: number,
   measured: boolean,
 ): void {
-  if (look.pitched !== true) return;
-  let roof = distantRoofHeight(look.pitch ?? UNSTATED_PITCH, Math.min(box.sx, box.sz));
+  let roof =
+    look.pitched === true
+      ? distantRoofHeight(look.pitch ?? UNSTATED_PITCH, Math.min(box.sx, box.sz))
+      : 0;
   if (measured) roof = Math.min(roof, Math.max(0, height) * MAPPED_ROOF_SHARE);
-  if (!(roof >= 0.1)) return;
+  if (!(roof >= 0.1)) {
+    box.roofColor = standInTint(look.roof);
+    return;
+  }
   if (box.sz > box.sx) {
     [box.sx, box.sz] = [box.sz, box.sx];
     box.yaw += Math.PI / 2;
@@ -279,9 +292,16 @@ function partMean(part: RecipePart, glass: boolean): [number, number, number] {
     ];
   }
   const mean = textureMean(part.ref);
-  // Textured glass draws its texture as is; its vertex color is the flat levels' glass tone.
-  if (glass && part.tint !== 'multiply')
-    return [mean[0] + GLASS_SHEEN, mean[1] + GLASS_SHEEN, mean[2] + GLASS_SHEEN];
+  // Textured glass draws its texture times its tint: its vertex color (the flat levels' glass
+  // tone) over the untinted tone `WINDOW_GLASS` (see `glassTone` and the client's glass).
+  if (glass && part.tint !== 'multiply') {
+    const tint = (i: 0 | 1 | 2): number => decode(part.color[i]) / decode(WINDOW_GLASS[i]);
+    return [
+      mean[0] * tint(0) + GLASS_SHEEN,
+      mean[1] * tint(1) + GLASS_SHEEN,
+      mean[2] * tint(2) + GLASS_SHEEN,
+    ];
+  }
   return [
     mean[0] * decode(part.color[0]),
     mean[1] * decode(part.color[1]),
@@ -304,8 +324,7 @@ export function glazingFraction(recipe: BuildingRecipe): number {
   let height: number;
   let share = windows.probabilityPerBay;
   if (windows.style === 'grid') {
-    width = bay - 0.3;
-    height = floor - 0.55;
+    ({ width, height } = gridPane(windows, bay, floor));
   } else if (windows.style === 'ribbon') {
     width = bay;
     height = Math.min(windows.height, floor - windows.sill - 0.25);

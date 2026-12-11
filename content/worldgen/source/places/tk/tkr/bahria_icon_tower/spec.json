@@ -6,23 +6,23 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 67.02878,
-    "latitude": 24.81181
+    "longitude": 67.02865675,
+    "latitude": 24.81162069
   },
-  "visualBrief": "Tall charcoal and blue-glass Clifton shaft, slim ivory vertical bands, three sloping crown planes and a lower shared podium with folded pavilion.",
+  "visualBrief": "Dark, horizontally banded Clifton shaft with an asymmetric pale crown slab and a lower stone podium with folded entrance pavilion.",
   "size": [
-    86,
-    273.80000001192093,
-    79.89656829833984
+    68,
+    278,
+    70.89656829833984
   ],
   "actualBounds": {
     "min": [
-      -43,
-      -0.800000011920929,
-      -36
+      -34,
+      -5,
+      -27
     ],
     "max": [
-      43,
+      34,
       273,
       43.896568298339844
     ]
@@ -30,7 +30,7 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "origin": "Main tower footprint center at the exterior baseline"
   },
   "sourceFacts": {
     "architect": "Arshad Shahid Abdulla",
@@ -45,40 +45,39 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.skyscrapercenter.com/building/bahria-icon-tower/11163",
+    "https://www.skyscrapercenter.com/building/bahria-town-icon/11163",
     "https://aaapartnership.com/project/bahria-town-icon-karachi/",
     "https://hsfacade.com/projects/commercial/bahria-icon-karachi/",
     "https://commons.wikimedia.org/wiki/File:BahriaIconTower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bahria_Icon_Karachi_3.jpg",
     "https://whc.unesco.org/en/statesparties/pk/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      67.02878,
-      24.81181
+      67.02865675,
+      24.81162069
     ],
-    "heading": -2.594037,
+    "heading": -2.323825,
+    "elevation": 18.8,
+    "datum": "sea-level",
     "groundModelY": 0,
-    "source": "https://commons.wikimedia.org/wiki/File:BahriaIconTower.jpg",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The published camera and object locations support an approximate northwest orientation. Original Terrarium samples show that the current flat podium can sit up to about 3.6 m above the sampled ground. The true podium outline, adjoining tower, entry grade and live fit remain open."
+    "source": "https://www.openstreetmap.org/way/479654761",
+    "orientationPolicy": "fixed",
+    "note": "The named main tower footprint is distinct from the adjoining tower. A shorter, deeper podium seats the authored northwest entrance while preserving the native companion and nearby streets."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "The model depicts the taller main tower and part of its podium. The adjoining shorter tower and undocumented interior construction are outside the asset.",
-    "The height follows the Skyscraper Center. Glass, floor modulation and podium dimensions are reconstructed."
+    "The 273 m architectural height follows the Skyscraper Center. The glazing, crown details and podium facade are simplified from daylight photographs and facade-engineering references."
   ],
   "qaCameras": [
     {
@@ -141,11 +140,6 @@
         "roughness": 0.5,
         "metallic": 0.35
       },
-      "roof": {
-        "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.78
-      },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
@@ -168,11 +162,6 @@
             "graph": "metal_painted",
             "roughness": 0.5,
             "metallic": 0.35
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.78
           },
           "glass": {
             "slot": "window",
@@ -198,11 +187,6 @@
             "roughness": 0.5,
             "metallic": 0.35
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.78
-          },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
@@ -219,10 +203,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5210,
-    "vertices": 12342,
-    "materials": 4,
-    "bytes": 509572,
-    "sha256": "sha256:46de8d7a88b0d10e7f39d3690f5af2b9ef35b60e960d2d7184af90519099bafb"
+    "triangles": 5170,
+    "vertices": 12262,
+    "materials": 3,
+    "bytes": 505748,
+    "sha256": "sha256:06a38c680901c74d6dcf67d8df18fb34c49fc9a7abb93926d69bc3fbde8f0a80"
   }
 }

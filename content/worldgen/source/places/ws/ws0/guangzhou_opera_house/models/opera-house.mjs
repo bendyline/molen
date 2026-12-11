@@ -13,14 +13,39 @@ const tint = (hex) =>
     const value = Number.parseInt(hex.slice(index, index + 2), 16) / 255;
     return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
   });
-const mainStone = ['8c9090', '999e9f', '979a99', 'a6a8a4'].map(tint);
-const smallStone = ['c3c3b7', 'b2b8b3', 'bec1b9', 'b1b4ad'].map(tint);
+const mainStone = ['737773', '828785', '80817d', '909086'].map(tint);
+const smallStone = ['d8d6c9', 'c7cbc2', 'd3d0c5', 'c8c9be'].map(tint);
 const glazing = ['7296a3', '7393a2', '84a9b6', '779ba9'].map(tint);
 const mullion = tint('c0c7c8');
-const stoneJoint = tint('969d9b');
-const plaza = tint('abaaa0');
-const apronEdge = tint('a19e93');
+const mainFooting = tint('777a76');
+const annexFooting = tint('a5a79e');
 const paletteRef = 'palette:#ffffff';
+
+// The aerial reference distinguishes the two envelopes within the connected OSM relation.
+// Site controls retain +X east and +Z south toward the Pearl River.
+const originalSitePoint = [113.317, 23.1175];
+const siteOffset = [11, -33];
+const metersPerDegree = 111319.490793;
+export const operaHouseSite = {
+  anchor: [
+    originalSitePoint[0] +
+      siteOffset[0] / (metersPerDegree * Math.cos((originalSitePoint[1] * Math.PI) / 180)),
+    originalSitePoint[1] - siteOffset[1] / metersPerDegree,
+  ],
+  heading: 0,
+  elevation: 2.8,
+  footingBottom: -2.95,
+};
+const hallFootprints = {
+  main: [
+    [-76, -90], [-76, -28], [-50, 8], [-6, 32],
+    [12, -14], [30, -31], [32, -67], [-23, -92],
+  ],
+  annex: [
+    [43, -65], [43, -31], [36, -14], [48, 0],
+    [85, -10], [101, -36], [94, -64], [72, -80],
+  ],
+};
 
 const main = {
   center: [-36, 11, -1],
@@ -189,17 +214,38 @@ function shellPanel(out, points, palette, glazed, level, index) {
     const joint = glazed ? 0.075 : 0.032;
     const inner = cell.map((point) => point.map((v, axis) => v + joint * (center[axis] - v)));
     triangle(out, slot, inner, color);
+    const seam = glazed ? mullion : color.map((channel) => channel * 0.85);
+    const seamSlot = glazed ? 'frame' : 'granite';
     for (let edge = 0; edge < 3; edge++) {
       const next = (edge + 1) % 3;
-      const seam = glazed ? mullion : stoneJoint;
-      const seamSlot = glazed ? 'frame' : 'granite';
       triangle(out, seamSlot, [cell[edge], cell[next], inner[next]], seam);
       triangle(out, seamSlot, [cell[edge], inner[next], inner[edge]], seam);
     }
   });
 }
 
-function shell(out, form, level) {
+function fitHall(form, footprint) {
+  const [base] = form.rings;
+  const center = [0, 0];
+  for (const [x, z] of footprint) {
+    center[0] += x / footprint.length;
+    center[1] += z / footprint.length;
+  }
+  const atSite = ([x, y, z]) => [x - siteOffset[0], y, z - siteOffset[1]];
+  return {
+    ...form,
+    center: atSite([center[0], form.center[1], center[1]]),
+    cap: atSite([center[0] - 1, form.cap[1], center[1] + 1]),
+    rings: form.rings.map((ring) =>
+      ring.map(([x, y, z], index) => {
+        const [fixedX, fixedZ] = footprint[index];
+        return atSite([fixedX + (x - base[index][0]) * 0.8, y, fixedZ + (z - base[index][2]) * 0.92]);
+      }),
+    ),
+  };
+}
+
+function shell(out, form, level, footingColor) {
   const { rings, center, cap, palette, windows } = form;
   for (let story = 0; story < rings.length - 1; story++) {
     const lower = rings[story];
@@ -232,61 +278,22 @@ function shell(out, form, level) {
     const points = faceWinding([rim[i], rim[(i + 1) % rim.length], cap], center);
     shellPanel(out, points, palette, false, level, i + 1);
   }
-  const groundCenter = [center[0], 0, center[2]];
+  const bottom = operaHouseSite.footingBottom;
+  const groundCenter = [center[0], bottom, center[2]];
   for (let i = 0; i < rings[0].length; i++) {
-    const points = [rings[0][i], rings[0][(i + 1) % rings[0].length], groundCenter];
-    triangle(out, 'granite', faceWinding(points, center), palette[0]);
+    const a = rings[0][i];
+    const b = rings[0][(i + 1) % rings[0].length];
+    const lowerA = [a[0], bottom, a[2]];
+    const lowerB = [b[0], bottom, b[2]];
+    for (const points of [[a, b, lowerB], [a, lowerB, lowerA], [lowerA, lowerB, groundCenter]]) {
+      triangle(out, 'paving', faceWinding(points, center), footingColor);
+    }
   }
-}
-
-function approach(out, base, ridge) {
-  const center = [
-    base.reduce((sum, p) => sum + p[0], 0) / 4,
-    -0.1,
-    base.reduce((sum, p) => sum + p[2], 0) / 4,
-  ];
-  for (let i = 0; i < 4; i++) {
-    const next = (i + 1) % 4;
-    triangle(out, 'paving', faceWinding([base[i], base[next], ridge[next]], center), apronEdge);
-    triangle(out, 'paving', faceWinding([base[i], ridge[next], ridge[i]], center), apronEdge);
-  }
-  triangle(out, 'paving', faceWinding([ridge[0], ridge[1], ridge[2]], center), plaza);
-  triangle(out, 'paving', faceWinding([ridge[0], ridge[2], ridge[3]], center), plaza);
 }
 
 export function buildOperaHouse(out, level = 'street') {
-  approach(
-    out,
-    [
-      [-73, 0, 25],
-      [-35, 0, 37],
-      [-33, 0, 52],
-      [-64, 0, 49],
-    ],
-    [
-      [-73, 1.9, 25],
-      [-35, 1.9, 37],
-      [-33, 0.15, 52],
-      [-64, 0.32, 49],
-    ],
-  );
-  approach(
-    out,
-    [
-      [36, 0, 13],
-      [49, 0, 20],
-      [43, 0, 37],
-      [32, 0, 27],
-    ],
-    [
-      [36, 1.25, 13],
-      [49, 1.25, 20],
-      [43, 0.18, 37],
-      [32, 0.25, 27],
-    ],
-  );
-  shell(out, main, level);
-  shell(out, annex, level);
+  shell(out, fitHall(main, hallFootprints.main), level, mainFooting);
+  shell(out, fitHall(annex, hallFootprints.annex), level, annexFooting);
 }
 
 export const buildSkyline = (out) => buildOperaHouse(out, 'skyline');

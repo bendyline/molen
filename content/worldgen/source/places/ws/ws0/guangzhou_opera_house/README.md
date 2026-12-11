@@ -4,4 +4,4 @@ Two uneven boulders form the Pearl River performing arts complex. The 40 m main 
 
 Run `node content/worldgen/source/places/ws/ws0/guangzhou_opera_house/models/generate.mjs` to rebuild the master. Use `--ids=guangzhou_opera_house` with the structure import and runtime detail tools.
 
-The roof height follows the façade supplier’s publication. Fold edges, glass locations, smaller hall dimensions and entrance approaches are approximate. Native footprint, orientation and terrain fit remain to be reviewed. The [rights record](reference-rights/sources.json) lists architecture and geographic references.
+The roof height follows the façade supplier’s publication. The two fitted shells follow the named OSM compound and aerial reference. Fold edges, glazing and smaller hall dimensions are approximate. World Explorer uses a localized grade and paving correction at the west hall apron. The mapped approaches and reflecting pool remain visible around the reviewed placement. [Model review](geometry-review.md) · [Placement review](native-placement-review.json) · [Source rights](reference-rights/sources.json)

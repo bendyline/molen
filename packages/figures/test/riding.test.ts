@@ -126,6 +126,64 @@ describe('standing, sideways and handlebar riders', () => {
     expect(riding?.push).toBe(1);
   });
 
+  it.each([
+    ['city-bicycle', 'seated'],
+    ['road-bicycle', 'seated'],
+    ['cargo-bicycle', 'seated'],
+    ['electric-moped', 'seated'],
+    ['underbone-moped', 'seated'],
+    ['motor-scooter', 'seated'],
+    ['standard-motorcycle', 'seated'],
+    ['cruiser-motorcycle', 'seated'],
+    ['kick-scooter', 'standing'],
+  ])("%s walks backward on its rider's feet, down on the ground beside it", (slug, stance) => {
+    const components = riderComponents('cycles', slug);
+    const seat = components.mountable.seats[0];
+    if (!seat || !components.vehicle.spec.cycle?.paddle) throw new Error(`${slug} cannot paddle`);
+    // Feet down off: the pose is the riding pose it always was.
+    expect(
+      cycleRiderPose(components.vehicle, { steer: 0, paddle: 0 } as VehicleStateData, seat),
+    ).toEqual(cycleRiderPose(components.vehicle, { steer: 0 } as VehicleStateData, seat));
+    const [left, right] = components.vehicle.spec.cycle.footrests;
+    // Seated, both feet walk; standing, the rear one does and the front one keeps the deck.
+    const walking: ('foot.l' | 'foot.r')[] =
+      stance === 'seated' ? ['foot.l', 'foot.r'] : left[2] >= right[2] ? ['foot.r'] : ['foot.l'];
+    for (const body of bodies)
+      for (let k = 0; k < 8; k++) {
+        const riding = cycleRiderPose(
+          components.vehicle,
+          { steer: 0, paddle: 1, paddleAngle: (k * Math.PI) / 4 } as VehicleStateData,
+          seat,
+        );
+        if (!riding) throw new Error(`No rider pose for ${slug}`);
+        if (stance === 'seated') expect(riding.afoot).toBe(1);
+        // Planted or stepping, each walking foot is at shoe height out beside the machine.
+        for (const name of walking) {
+          const foot = riding.ik[name];
+          if (!foot) throw new Error(`No ${name}`);
+          expect(foot[1] + seat.position[1]).toBeGreaterThan(0.08);
+          expect(foot[1] + seat.position[1]).toBeLessThan(0.17);
+          expect(Math.abs(foot[0] + seat.position[0])).toBeGreaterThan(0.17);
+        }
+        // Every body reaches the ground, a seated one coming down off the saddle (never up).
+        const { hips, errors } = contactErrors(body, riding);
+        for (const name of walking)
+          expect(errors[name], `${slug} ${body.height} ${name} ${k}`).toBeLessThan(0.02);
+        if (stance === 'seated') expect(hips[1]).toBeLessThanOrEqual(1e-9);
+      }
+    // A seated rider's feet are half a step apart.
+    if (stance === 'seated') {
+      const riding = cycleRiderPose(
+        components.vehicle,
+        { steer: 0, paddle: 1, paddleAngle: 0 } as VehicleStateData,
+        seat,
+      );
+      expect(
+        Math.abs((riding?.ik['foot.l']?.[2] ?? 0) - (riding?.ik['foot.r']?.[2] ?? 0)),
+      ).toBeGreaterThan(0.1);
+    }
+  });
+
   it('drives an auto-rickshaw from the saddle with hands on its bars, passengers seated', () => {
     const components = riderComponents('vehicles', 'auto-rickshaw');
     expect(components.vehicle.spec.cycle).toBeUndefined();

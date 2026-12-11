@@ -355,6 +355,101 @@ function ease(t: number): number {
   return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 }
 
+const NO_KEYS = new Float64Array(0);
+const NO_STARTS = new Uint32Array(1);
+
+/**
+ * Lists of numbers by cell (`roadProfiles`' `cellKey`), filed in one pass and then only read.
+ * Filed as a Map, each cell was an array and a boxed key: tens of thousands of small objects a
+ * profile, kept as long as the profile is (a cached tunnel cutting keeps its neighborhood's, a
+ * hundred thousand objects each) and marked by every major collection. Frozen, a table is three
+ * typed arrays: the keys in order, where each cell's numbers start, and the numbers as filed.
+ */
+class CellLists {
+  private filing: Map<number, number[]> | undefined = new Map();
+  private keys: Float64Array = NO_KEYS;
+  private starts: Uint32Array = NO_STARTS;
+  /** Where a NaN key's numbers are, as a Map keeps them: -1 without one. */
+  private nan = -1;
+  /** The numbers of every cell, each cell's in the order they were filed. */
+  values: Float64Array = NO_KEYS;
+
+  /** File `value` under `key` (before `freeze`). */
+  add(key: number, value: number): void {
+    const filing = this.filing;
+    if (filing === undefined) throw new Error('CellLists: frozen');
+    const known = filing.get(key);
+    if (known) known.push(value);
+    else filing.set(key, [value]);
+  }
+
+  /** Cells that have numbers. */
+  get size(): number {
+    return this.filing !== undefined
+      ? this.filing.size
+      : this.keys.length + (this.nan >= 0 ? 1 : 0);
+  }
+
+  /** Done filing: from now on only read. */
+  freeze(): void {
+    const filing = this.filing;
+    if (filing === undefined) return;
+    this.filing = undefined;
+    const keys: number[] = [];
+    let total = 0;
+    for (const [key, list] of filing) {
+      if (!Number.isNaN(key)) keys.push(key);
+      total += list.length;
+    }
+    this.keys = Float64Array.from(keys).sort();
+    const count = this.keys.length;
+    this.starts = new Uint32Array(count + 2);
+    this.values = new Float64Array(total);
+    let at = 0;
+    for (let i = 0; i < count; i++) {
+      this.starts[i] = at;
+      const list = filing.get(this.keys[i] as number) as number[];
+      this.values.set(list, at);
+      at += list.length;
+    }
+    this.starts[count] = at;
+    const nanList = filing.get(Number.NaN);
+    if (nanList !== undefined) {
+      this.nan = count;
+      this.values.set(nanList, at);
+      at += nanList.length;
+    }
+    this.starts[count + 1] = at;
+  }
+
+  /** The cell `key` (frozen), as an index for `start`/`end`; -1 when it has no numbers. */
+  find(key: number): number {
+    if (this.filing !== undefined) throw new Error('CellLists: not frozen');
+    if (Number.isNaN(key)) return this.nan;
+    const keys = this.keys;
+    let lo = 0,
+      hi = keys.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const at = keys[mid] as number;
+      if (at < key) lo = mid + 1;
+      else if (at > key) hi = mid - 1;
+      else return mid;
+    }
+    return -1;
+  }
+
+  /** The first of a found cell's numbers in `values`. */
+  start(cell: number): number {
+    return this.starts[cell] as number;
+  }
+
+  /** Just past the last of a found cell's numbers in `values`. */
+  end(cell: number): number {
+    return this.starts[cell + 1] as number;
+  }
+}
+
 /** One carriageway of the divided roads among a pass's lines. */
 interface Carriageway {
   points: Float64Array;
@@ -457,12 +552,9 @@ export function roadProfiles(
   const cellKey = (cx: number, cz: number): number => (cx + 0x2000000) * 0x4000000 + cz + 0x2000000;
   /** The ends of every way and of what carries ways on: x, z and the direction left by. */
   const ends: number[] = [];
-  const endCells = new Map<number, number[]>();
+  const endCells = new CellLists();
   const addEnd = (x: number, z: number, dx: number, dz: number): void => {
-    const key = cellKey(Math.floor(x / END_CELL), Math.floor(z / END_CELL));
-    const known = endCells.get(key);
-    if (known) known.push(ends.length);
-    else endCells.set(key, [ends.length]);
+    endCells.add(cellKey(Math.floor(x / END_CELL), Math.floor(z / END_CELL)), ends.length);
     ends.push(x, z, dx, dz);
   };
   /** The unit direction a line runs from station `from` to station `to`. */
@@ -488,15 +580,17 @@ export function roadProfiles(
         open[i + 2] as number,
         open[i + 3] as number,
       );
+  endCells.freeze();
   /** Whether a way that arrives at a place along `dx`, `dz` stops there: nothing carries it on. */
   const stops = (x: number, z: number, dx: number, dz: number, self: number): boolean => {
     const cx = Math.floor(x / END_CELL),
       cz = Math.floor(z / END_CELL);
     for (let j = cz - 1; j <= cz + 1; j++)
       for (let i = cx - 1; i <= cx + 1; i++) {
-        const near = endCells.get(cellKey(i, j));
-        if (!near) continue;
-        for (const end of near) {
+        const cell = endCells.find(cellKey(i, j));
+        if (cell < 0) continue;
+        for (let k = endCells.start(cell), cellLimit = endCells.end(cell); k < cellLimit; k++) {
+          const end = endCells.values[k] as number;
           if (end === self) continue;
           if (Math.hypot((ends[end] as number) - x, (ends[end + 1] as number) - z) > END_JOIN)
             continue;
@@ -509,7 +603,7 @@ export function roadProfiles(
   /** Which ends of each line stop (1: its first station, 2: its last), by its stations. */
   const stopped = new Map<Float64Array, number>();
   /** The ends that stop, by cell, for a point asked about without its line. */
-  const stopCells = new Map<number, number[]>();
+  const stopCells = new CellLists();
   let lineEnd = 0;
   for (const { points } of lines) {
     const last = (points.length >> 1) - 1;
@@ -523,22 +617,23 @@ export function roadProfiles(
       if (!stops(x, z, -(ends[end + 2] as number), -(ends[end + 3] as number), end)) continue;
       which |= bit;
       const key = cellKey(Math.floor(x / END_CELL), Math.floor(z / END_CELL));
-      const known = stopCells.get(key);
-      if (known) known.push(x, z);
-      else stopCells.set(key, [x, z]);
+      stopCells.add(key, x);
+      stopCells.add(key, z);
     }
     if (which) stopped.set(points, which);
     lineEnd += 8;
   }
+  stopCells.freeze();
   /** Whether some way stops at a place. */
   const stopsAt = (x: number, z: number): boolean => {
     const cx = Math.floor(x / END_CELL),
       cz = Math.floor(z / END_CELL);
     for (let j = cz - 1; j <= cz + 1; j++)
       for (let i = cx - 1; i <= cx + 1; i++) {
-        const near = stopCells.get(cellKey(i, j));
-        if (!near) continue;
-        for (let k = 0; k < near.length; k += 2)
+        const cell = stopCells.find(cellKey(i, j));
+        if (cell < 0) continue;
+        const near = stopCells.values;
+        for (let k = stopCells.start(cell), cellLimit = stopCells.end(cell); k < cellLimit; k += 2)
           if (Math.hypot((near[k] as number) - x, (near[k + 1] as number) - z) <= END_JOIN)
             return true;
       }
@@ -627,24 +722,23 @@ export function roadProfiles(
   const ways: Carriageway[] = [];
   const wayOf = new Map<Float64Array, Carriageway>();
   /** Each road's stretches (way, then station) by the cell their middle lies in. */
-  const roads = new Map<string, Map<number, number[]>>();
+  const roads = new Map<string, CellLists>();
   let widest = 0;
   const cellOf = (value: number): number => Math.floor(value / CARRIAGEWAY_CELL);
-  const file = (cells: Map<number, number[]>, way: number, points: Float64Array, i: number) => {
+  const file = (cells: CellLists, way: number, points: Float64Array, i: number) => {
     const key = cellKey(
       cellOf(((points[i * 2] as number) + (points[i * 2 + 2] as number)) / 2),
       cellOf(((points[i * 2 + 1] as number) + (points[i * 2 + 3] as number)) / 2),
     );
-    const known = cells.get(key);
-    if (known) known.push(way, i);
-    else cells.set(key, [way, i]);
+    cells.add(key, way);
+    cells.add(key, i);
   };
   for (const line of lines) {
     if (line.carriageway === undefined || line.points.length < 4) continue;
     const stations = line.points.length >> 1;
     let cells = roads.get(line.carriageway);
     if (!cells) {
-      cells = new Map();
+      cells = new CellLists();
       roads.set(line.carriageway, cells);
     }
     for (let i = 0; i + 1 < stations; i++) file(cells, ways.length, line.points, i);
@@ -660,6 +754,7 @@ export function roadProfiles(
     wayOf.set(line.points, way);
     widest = Math.max(widest, line.halfWidth);
   }
+  for (const cells of roads.values()) cells.freeze();
   /** A carriageway's station by itself, kept: the other carriageway asks for it too. */
   const aloneAt = (way: Carriageway, i: number): number => {
     let height = way.alone[i] as number;
@@ -692,9 +787,10 @@ export function roadProfiles(
       weighted = 0;
     for (let cz = cellOf(z - reach); cz <= cellOf(z + reach); cz++)
       for (let cx = cellOf(x - reach); cx <= cellOf(x + reach); cx++) {
-        const stretches = cells.get(cellKey(cx, cz));
-        if (!stretches) continue;
-        for (let s = 0; s < stretches.length; s += 2) {
+        const cell = cells.find(cellKey(cx, cz));
+        if (cell < 0) continue;
+        const stretches = cells.values;
+        for (let s = cells.start(cell), cellLimit = cells.end(cell); s < cellLimit; s += 2) {
           const other = ways[stretches[s] as number] as Carriageway;
           const station = stretches[s + 1] as number;
           const { points } = other;
@@ -736,7 +832,7 @@ export function roadProfiles(
     return strongest * Math.max(-CARRIAGEWAY_SHIFT, Math.min(CARRIAGEWAY_SHIFT, half));
   };
   // The stretches with another carriageway beside them: what moves, and so moves what is near.
-  const moved = new Map<number, number[]>();
+  const moved = new CellLists();
   for (let w = 0; w < ways.length; w++) {
     const way = ways[w] as Carriageway;
     const { points, beside } = way;
@@ -757,6 +853,7 @@ export function roadProfiles(
     for (let i = 0; i + 1 < stations; i++)
       if (beside[i] || beside[i + 1]) file(moved, w, points, i);
   }
+  moved.freeze();
   /** How far a carriageway's station moves toward the other one (see `toward`). */
   const shiftAt = (way: Carriageway, i: number): number => {
     let shift = way.shifts[i] as number;
@@ -815,9 +912,10 @@ export function roadProfiles(
       along = 0;
     for (let cz = cellOf(z - reach); cz <= cellOf(z + reach); cz++)
       for (let cx = cellOf(x - reach); cx <= cellOf(x + reach); cx++) {
-        const stretches = moved.get(cellKey(cx, cz));
-        if (!stretches) continue;
-        for (let s = 0; s < stretches.length; s += 2) {
+        const cell = moved.find(cellKey(cx, cz));
+        if (cell < 0) continue;
+        const stretches = moved.values;
+        for (let s = moved.start(cell), cellLimit = moved.end(cell); s < cellLimit; s += 2) {
           const way = ways[stretches[s] as number] as Carriageway;
           if (way.road === road) continue;
           const station = stretches[s + 1] as number;
@@ -926,15 +1024,15 @@ export function clipRoadLine(
   let current: TerrainSemanticLine | undefined;
   const keep = (a: TerrainSemanticPoint, b: TerrainSemanticPoint, from: number, to: number) => {
     if (to - from <= 1e-12) return;
-    const at = (t: number): TerrainSemanticPoint =>
-      t === 0 ? a : t === 1 ? b : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     if (!current || from > 0) {
-      current = [at(from)];
+      current = [clippedPoint(a, b, from)];
       pieces.push(current);
     }
-    current.push(at(to));
+    current.push(clippedPoint(a, b, to));
     if (to < 1) current = undefined;
   };
+  // The four edges written out rather than as a list of [p, q] pairs: the main thread clips every
+  // road of nine tiles per graded tile, and those pairs were a twentieth of all it allocated.
   for (let i = 0; i + 1 < line.length; i++) {
     const a = line[i] as TerrainSemanticPoint,
       b = line[i + 1] as TerrainSemanticPoint;
@@ -943,17 +1041,30 @@ export function clipRoadLine(
     let t0 = 0,
       t1 = 1,
       inside = true;
-    for (const [p, q] of [
-      [-dx, a[0] - box[0]],
-      [dx, box[2] - a[0]],
-      [-dz, a[1] - box[1]],
-      [dz, box[3] - a[1]],
-    ] as const) {
-      if (p === 0) {
-        if (q < 0) inside = false;
-      } else if (p < 0) t0 = Math.max(t0, q / p);
-      else t1 = Math.min(t1, q / p);
-    }
+    let p = -dx,
+      q = a[0] - box[0];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
+    p = dx;
+    q = box[2] - a[0];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
+    p = -dz;
+    q = a[1] - box[1];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
+    p = dz;
+    q = box[3] - a[1];
+    if (p === 0) {
+      if (q < 0) inside = false;
+    } else if (p < 0) t0 = Math.max(t0, q / p);
+    else t1 = Math.min(t1, q / p);
     if (!inside || t0 > t1) {
       if (outside) keep(a, b, 0, 1);
       else current = undefined;
@@ -969,6 +1080,15 @@ export function clipRoadLine(
     keep(a, b, t1, 1);
   }
   return pieces;
+}
+
+/** The point `t` of the way from `a` to `b`: `a` or `b` themselves at the ends. */
+function clippedPoint(
+  a: TerrainSemanticPoint,
+  b: TerrainSemanticPoint,
+  t: number,
+): TerrainSemanticPoint {
+  return t === 0 ? a : t === 1 ? b : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
 
 /**

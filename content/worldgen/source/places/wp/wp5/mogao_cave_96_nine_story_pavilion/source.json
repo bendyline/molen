@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.mogao_cave_96_nine_story_pavilion",
+  "kind": "static-structure",
+  "title": "Nine-Story Pavilion, Mogao Cave 96",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "models/attachment-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.mogao_cave_96_nine_story_pavilion",
+        "output": "assets/places/wp/wp5/mogao_cave_96_nine_story_pavilion/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:557c5b96c4714ce487e6bc983ce7af33dc8356901f96c3eaeedd220e6035f0b6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "mogao_cave_96_nine_story_pavilion",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "pavilion",
+        "path": "models/pavilion.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json"
+    ]
+  }
+}

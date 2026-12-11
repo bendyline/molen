@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.9806,
-    "latitude": 14.594
+    "longitude": 120.980493,
+    "latitude": 14.594017
   },
-  "visualBrief": "Stepped pale Art Deco auditorium with rounded mosaic surrounds, a broad central stained-glass arch, rose-trimmed side pavilions and layered entry canopies.",
+  "visualBrief": "Pale Art Deco auditorium and open east and west courtyards with folded mosaic pylons, a rectangular stained-glass mural, parapet fins and three separate entrance canopies.",
   "size": [
-    93,
-    27.05000001192093,
-    73.9000015258789
+    106.29000091552734,
+    27.399999976158142,
+    64.19000244140625
   ],
   "actualBounds": {
     "min": [
-      -46.5,
-      -0.550000011920929,
-      -34.5
+      -50.97999954223633,
+      -0.8999999761581421,
+      -32.650001525878906
     ],
     "max": [
-      46.5,
+      55.310001373291016,
       26.5,
-      39.400001525878906
+      31.540000915527344
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "origin": "Central auditorium center line at the entrance datum"
   },
   "sourceFacts": {
     "designer": "Juan M. Arellano",
@@ -40,7 +40,7 @@
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -55,7 +55,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_tadelakt",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -70,25 +70,32 @@
     "https://philhistoricsites.nhcp.gov.ph/registry_database/manila-metropolitan-theater/",
     "https://commons.wikimedia.org/wiki/File:Manila_Metropolitan_Theaterjwilz.jpg",
     "https://en.wikipedia.org/wiki/Manila_Metropolitan_Theater",
-    "https://whc.unesco.org/en/list/677/maps/"
+    "https://whc.unesco.org/en/list/677/maps/",
+    "https://www.openstreetmap.org/relation/6184605",
+    "https://ncca.gov.ph/wp-content/uploads/2020/12/NCCA-ITB-No.-PB2020-07-Procurement-of-Design-and-Build-of-Landscaping-at-the-East-Wing-of-MET-1.pdf#page=25",
+    "https://www.arclico.com/projects/manila-metropolitan-theatre",
+    "https://commons.wikimedia.org/wiki/File:Metropolitan_Theater_Facade.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.9806,
-      14.594
+      120.980493,
+      14.594017
     ],
-    "heading": -2.374486,
+    "heading": -2.839026,
     "groundModelY": 0,
-    "source": "https://philhistoricsites.nhcp.gov.ph/registry_database/manila-metropolitan-theater/",
-    "orientationPolicy": "approximate-visualization",
-    "note": "NHCP location, published coordinate and the northwest-side geotag support an approximate theater pose. Native footprint correspondence, terrain contact and live appearance remain pending."
+    "source": "https://www.openstreetmap.org/relation/6184605",
+    "datum": "sea-level",
+    "elevation": 7.4,
+    "orientationPolicy": "mapped-frontage-and-aerial",
+    "note": "An 11.68 m center shift and 26.62 degree turn align the theater to the mapped footprint. Six native World Explorer views verify the open courtyards, independent Park and Ride clearance and entrance contact at the preview datum."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The exterior is modeled at medium-fi. Ornament and stained glass use original geometric approximations. Interior sets and nearby Manila landmarks are outside the scope.",
-    "Envelope height and facade intervals are estimated from public photographs."
+    "Exterior medium-fi study. Stained-glass panels and mosaic surfaces use original geometric approximations.",
+    "Plan and both open court boundaries follow the mapped complex. Heights and facade intervals are estimated from public photographs."
   ],
   "qaCameras": [
     {
@@ -142,7 +149,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_sandstone",
+        "graph": "plaster_lime",
         "roughness": 0.75
       },
       "concrete": {
@@ -157,7 +164,7 @@
       },
       "tile": {
         "slot": "trim",
-        "graph": "stone_sandstone",
+        "graph": "plaster_tadelakt",
         "roughness": 0.66
       },
       "metal": {
@@ -179,7 +186,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone",
+            "graph": "plaster_lime",
             "roughness": 0.75
           },
           "concrete": {
@@ -194,7 +201,7 @@
           },
           "tile": {
             "slot": "trim",
-            "graph": "stone_sandstone",
+            "graph": "plaster_tadelakt",
             "roughness": 0.66
           },
           "metal": {
@@ -217,7 +224,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_sandstone",
+            "graph": "plaster_lime",
             "roughness": 0.75
           },
           "concrete": {
@@ -232,7 +239,7 @@
           },
           "tile": {
             "slot": "trim",
-            "graph": "stone_sandstone",
+            "graph": "plaster_tadelakt",
             "roughness": 0.66
           },
           "metal": {
@@ -256,10 +263,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1887,
-    "vertices": 4013,
+    "triangles": 1440,
+    "vertices": 2942,
     "materials": 6,
-    "bytes": 170788,
-    "sha256": "sha256:f7bc9f9992e795803da9829efcb1e14b98f550f06cf90cd01bb9b77a0bee9c47"
+    "bytes": 126904,
+    "sha256": "sha256:c5d2be2f43cf7fc12d53f7f2e84650c68ca04c4a64585fab354a3e419e590e18"
   }
 }

@@ -12,3 +12,13 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.gmc.com/content/dam/gmc/na/us/english/index/about/download-brochures/2024-models/GMTR23CT300_2024_SIERRA_LD_FO_011024_FINAL.pdf)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2023 GMC Sierra front view](https://commons.wikimedia.org/wiki/File:2023_GMC_Sierra_front_view.jpg) — deathpallie325, CC BY-SA 4.0 (front three-quarter)
+- [2023 GMC Sierra rear view](https://commons.wikimedia.org/wiki/File:2023_GMC_Sierra_rear_view.jpg) — deathpallie325, CC BY-SA 4.0 (rear three-quarter)
+- [2024 GMC Sierra Elevation Crew Cab in Summit White, front left](https://commons.wikimedia.org/wiki/File:2024_GMC_Sierra_Elevation_Crew_Cab_in_Summit_White,_front_left.jpg) — Mr.choppers, CC BY-SA 3.0 (front three-quarter)
+- [2025 GMC Sierra 1500 Denali Ultimate in Thunderstorm Gray](https://commons.wikimedia.org/wiki/File:2025_GMC_Sierra_1500_Denali_Ultimate_in_Thunderstorm_Gray.jpg) — ShortlineBuickGMC, CC BY-SA 4.0 (front three-quarter, paint)
+- [GMC Sierra GMTT1XX Lavoie-Leblanc](https://commons.wikimedia.org/wiki/File:GMC_Sierra_GMTT1XX_Lavoie-Leblanc.jpg) — Bull-Doser, public domain (side profile, pre-facelift sheet metal)
+- [2022 GMC Sierra facelift interior](https://commons.wikimedia.org/wiki/File:2022_GMC_Sierra_facelift_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

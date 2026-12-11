@@ -1,0 +1,398 @@
+{
+  "id": "reichenau_hochwart_pavilion",
+  "planId": "reichenau_hochwart_pavilion",
+  "title": "Hochwart Pavilion, Reichenau",
+  "assetId": "molen.worldgen.structure.reichenau_hochwart_pavilion",
+  "category": "pavilion",
+  "mapFeatureId": "way/23868088",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 9.06727597117424,
+    "latitude": 47.6910575221306
+  },
+  "visualBrief": "A tall shingled two-storey tea pavilion with green shutters, white sash, muted red surrounds, a narrow south balcony, brown hip roof skirt and square lookout lantern.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_hochwart_pavilion/models/pavilion.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/974/maps/",
+    "https://www.openstreetmap.org/way/23868088",
+    "https://www.reichenau-tourismus.de/attraktion/aussichtspunkt-hochwart-a43b34f4e0",
+    "https://commons.wikimedia.org/wiki/File:Hochwart_(Reichenau),_Teehaus.jpg"
+  ],
+  "geographicProposal": {
+    "id": "reichenau-hochwart-pavilion",
+    "title": "Hochwart Pavilion, Reichenau",
+    "asset": "molen.worldgen.structure.reichenau_hochwart_pavilion",
+    "anchor": [
+      9.06727597117424,
+      47.6910575221306
+    ],
+    "heading": -0.2368487618099032,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 429.2020263915838,
+    "bounds": [
+      9.06720721806346,
+      47.691001999292595,
+      9.067343941442841,
+      47.69111086182101
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "names": [
+        "Werkgalerie Hochwart",
+        "Hochwart Pavilion",
+        "Teehaus Hochwart"
+      ],
+      "maxDistance": 8
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -2.964279645571561,
+          -4.143255422834102
+        ],
+        [
+          3.031648949565309,
+          -4.143255422834102
+        ],
+        [
+          2.9642789724060394,
+          4.1432526335093804
+        ],
+        [
+          -3.031649621747464,
+          4.1432526375833305
+        ]
+      ],
+      "minimumCoverage": 0.87,
+      "basis": "Replace only the exact named Werkgalerie Hochwart footprint, OpenStreetMap way 23868088."
+    },
+    "source": "https://www.openstreetmap.org/way/23868088",
+    "note": "The pavilion and its south balcony follow the exact signed footprint. Foundations use the stock local Terrarium datum.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:84ab63b81cfe1769f4ecc613b012a9bda511bb38d9a2bf269a1b291b69bf23ea"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.9,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southern-entry-and-balcony",
+      "position": [
+        -6,
+        4,
+        17
+      ],
+      "lookAt": [
+        0,
+        4.8,
+        0
+      ],
+      "fov": 41
+    },
+    {
+      "name": "geotagged-west-facade",
+      "position": [
+        -23,
+        4.5,
+        4
+      ],
+      "lookAt": [
+        0,
+        5.1,
+        0
+      ],
+      "fov": 32
+    },
+    {
+      "name": "shingle-roof-and-square-lantern",
+      "position": [
+        -10,
+        13,
+        10
+      ],
+      "lookAt": [
+        0,
+        7.5,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "northwall-and-hilltop-path",
+      "position": [
+        11,
+        7,
+        -17
+      ],
+      "lookAt": [
+        0,
+        4.8,
+        0
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Native footprint and a qualitative 14 m map tag. Photo-proportioned two-story shingled pavilion, skirt roof and square lantern use a medium-fi height estimate.",
+    "This study represents the pavilion exterior. Fine signage and the interior are outside the scoped model.",
+    "The local stock elevation is about 429 m at the pavilion. The tourism listing gives 441 m for the Hochwart summit; the model is seated on the native dataset used for the visual test."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "shingle": {
+        "slot": "wall",
+        "graph": "shingle_cedar",
+        "roughness": 0.95
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.94
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.91
+      },
+      "shutters": {
+        "slot": "trim",
+        "graph": "wood_painted_lap",
+        "roughness": 0.83
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.72,
+        "metallic": 0.18
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.97
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "blue-gray-window-glass",
+        "roughness": 0.24,
+        "metallic": 0.12
+      }
+    },
+    "errorMeters": 0.42,
+    "module": "content/worldgen/source/places/u0/u0q/reichenau_hochwart_pavilion/models/pavilion.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "shingle": {
+            "slot": "wall",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shutters": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.18
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray-window-glass",
+            "roughness": 0.24,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.14
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "shingle": {
+            "slot": "wall",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shutters": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.18
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray-window-glass",
+            "roughness": 0.24,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "shingle": {
+            "slot": "wall",
+            "graph": "shingle_cedar",
+            "roughness": 0.95
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.94
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.91
+          },
+          "shutters": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.83
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.72,
+            "metallic": 0.18
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.97
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "blue-gray-window-glass",
+            "roughness": 0.24,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.02
+      }
+    }
+  },
+  "actualBounds": {
+    "min": [
+      -3.2579643726348877,
+      -0.5400000214576721,
+      -4.40325403213501
+    ],
+    "max": [
+      3.2579643726348877,
+      10.899999618530273,
+      5.071254253387451
+    ]
+  },
+  "size": [
+    6.515928745269775,
+    11.439999639987946,
+    9.474508285522461
+  ],
+  "mesh": {
+    "triangles": 2548,
+    "vertices": 5096,
+    "materials": 7,
+    "bytes": 218212,
+    "sha256": "sha256:46a1b87cdc25a2bcec7d824cab5ab01529249006be8bf82cb3d580794fb4b750"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.shingle_cedar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

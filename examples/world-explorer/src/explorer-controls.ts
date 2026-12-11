@@ -55,11 +55,20 @@ export interface ExplorerControls {
  */
 export function createExplorerControls(
   input: NavigationInputSource,
-  options: { container: HTMLElement; focusTarget: HTMLElement; mode: () => string },
+  options: {
+    container: HTMLElement;
+    focusTarget: HTMLElement;
+    mode: () => string;
+    /** Progressive keys on or off whatever the settings say (`?progressive=`). */
+    progressiveKeys?: boolean;
+  },
 ): ExplorerControls {
   const store = storage();
+  if (options.progressiveKeys !== undefined) input.setProgressiveKeys(options.progressiveKeys);
   const model = createControlsModel(input.map, {
     settings: loadControlSettings(store),
+    // The saved choice of progressive keys applies, unless the page pinned it.
+    ...(options.progressiveKeys === undefined ? { navigation: input } : {}),
     onChange: (settings: InputSettings, change) => {
       if (!change.committed) return;
       try {

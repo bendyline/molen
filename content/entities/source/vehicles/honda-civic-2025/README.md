@@ -12,3 +12,13 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://www.hondainfocenter.com/2025/CR-V/Feature-Guide/Specifications/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2025 Honda Civic Sport Touring Hybrid in Blue Lagoon, front left, 2024-09-24.jpg](https://commons.wikimedia.org/wiki/File:2025_Honda_Civic_Sport_Touring_Hybrid_in_Blue_Lagoon,_front_left,_2024-09-24.jpg) — Elise240SX, CC BY-SA 4.0 (front three-quarter, side)
+- [File:2025 Honda Civic Sport Touring Hybrid in Blue Lagoon, rear left, 2024-09-24.jpg](https://commons.wikimedia.org/wiki/File:2025_Honda_Civic_Sport_Touring_Hybrid_in_Blue_Lagoon,_rear_left,_2024-09-24.jpg) — Elise240SX, CC BY-SA 4.0 (rear three-quarter, side)
+- [File:2025 Honda Civic Hybrid Sport Touring (facelift), front 4.18.25.jpg](https://commons.wikimedia.org/wiki/File:2025_Honda_Civic_Hybrid_Sport_Touring_(facelift),_front_4.18.25.jpg) — Kevauto, CC BY-SA 4.0 (front three-quarter)
+- [File:2025 Honda Civic Hybrid Sport Touring (facelift), rear 4.18.25.jpg](https://commons.wikimedia.org/wiki/File:2025_Honda_Civic_Hybrid_Sport_Touring_(facelift),_rear_4.18.25.jpg) — Kevauto, CC BY-SA 4.0 (rear three-quarter)
+- [File:Moscow, Honda Civic sedan, Apr 2026 03.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_Honda_Civic_sedan,_Apr_2026_03.jpg) — Retired electrician, CC0 (side)
+- [File:2021 Honda Civic RS 1.5 FE1 interior (20211117).jpg](https://commons.wikimedia.org/wiki/File:2021_Honda_Civic_RS_1.5_FE1_interior_(20211117).jpg) — オーバードライブ83, CC BY-SA 4.0 (dashboard)

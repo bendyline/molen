@@ -11,9 +11,18 @@ import { dmath } from './dmath';
 // not actually have.
 export type { Quat, Vec3 };
 
+// Components are read by index: destructuring runs the iterator protocol, which left an object
+// behind for every vehicle probe on every physics tick.
+
 export function quatMul(a: Quat, b: Quat): Quat {
-  const [ax, ay, az, aw] = a;
-  const [bx, by, bz, bw] = b;
+  const ax = a[0],
+    ay = a[1],
+    az = a[2],
+    aw = a[3];
+  const bx = b[0],
+    by = b[1],
+    bz = b[2],
+    bw = b[3];
   return [
     aw * bx + ax * bw + ay * bz - az * by,
     aw * by - ax * bz + ay * bw + az * bx,
@@ -30,8 +39,13 @@ export function quatNormalize(q: Quat): Quat {
 
 export function quatRotateVec3(q: Quat, v: Vec3): Vec3 {
   // v' = q * (v,0) * q⁻¹, expanded.
-  const [qx, qy, qz, qw] = q;
-  const [vx, vy, vz] = v;
+  const qx = q[0],
+    qy = q[1],
+    qz = q[2],
+    qw = q[3];
+  const vx = v[0],
+    vy = v[1],
+    vz = v[2];
   const tx = 2 * (qy * vz - qz * vy);
   const ty = 2 * (qz * vx - qx * vz);
   const tz = 2 * (qx * vy - qy * vx);

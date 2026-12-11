@@ -5,6 +5,8 @@
 
 import type { InputMap } from '../input';
 import type { ModelSignals } from '../model-signals';
+import { preventTextSelection } from '../navigation/no-select';
+import type { ProgressiveAxis, ProgressiveKeyState } from '../navigation/progressive-keys';
 import { createTouchJoystick, type TouchJoystick } from '../navigation/touch-joystick';
 import {
   createTouchButtonZone,
@@ -57,13 +59,32 @@ export interface VehicleConsoleOptions {
    * `tap`. The "more controls" button a landscape phone needs stays in the corner either way.
    */
   cornerButtons?: boolean;
+  /**
+   * `'touch'` (default): controls to work by touch, on show the whole time. `'keys'`, for a device
+   * without touch: nothing shows until progressive keys move something (`showKeys`), then only
+   * the stick, wheel, pedals or walk stick they move, solid while a key is on it and ghosted while
+   * it stays off centre, fading out {@link CONSOLE_KEYS_LINGER_MS} after it is back at centre.
+   * It takes no pointer input, has no buttons, and leaves the host's `--molen-console-*` layout
+   * variables at zero.
+   */
+  display?: 'touch' | 'keys';
 }
+
+/** How long a `keys` console keeps a control on show once it is back at centre, ms. */
+export const CONSOLE_KEYS_LINGER_MS = 2000;
 
 export interface VehicleConsole {
   /** The console's layer: it fills the container and passes touches through between controls. */
   readonly element: HTMLElement;
   /** The touch stick, under the drawn stick (or drawn as its two circles on foot). */
   readonly joystick: TouchJoystick;
+  /** How it shows (`VehicleConsoleOptions.display`). */
+  readonly display: 'touch' | 'keys';
+  /**
+   * The ids of the items on show (`'stick'`, `'pedals'`, ...): every laid-out item of a touch
+   * console; on a keys console those the keys moved lately, while they fade in or out.
+   */
+  readonly showing: readonly string[];
   readonly subject: ConsoleSubject | undefined;
   /** Where everything went, after the latest layout. */
   readonly layout: ConsoleLayout | undefined;
@@ -87,6 +108,12 @@ export interface VehicleConsole {
   setSubject(subject: ConsoleSubject | undefined): void;
   setVisible(visible: boolean): void;
   /**
+   * Where progressive keys hold their axes this frame (`NavigationInput.progressive`; undefined
+   * when nothing is off centre); call before `update`. A `keys` console shows what they move;
+   * either kind shows a walk the keys hold on the walking stick's knob.
+   */
+  showKeys(state: ProgressiveKeyState | undefined): void;
+  /**
    * Pose and draw. Call once per frame after the frame renders (dials copy the cockpit's world
    * matrices). It draws only when something moved, faded or changed size.
    */
@@ -104,6 +131,30 @@ interface Slot {
   opacity: number;
   active: boolean;
   preview?: number;
+  /** A `keys` console: the progressive axes this item shows, and until when it stays on show. */
+  keyAxes?: readonly ProgressiveAxis[];
+  keysUntil?: number;
+}
+
+/**
+ * What a `keys` console shows for each axis: an aircraft's stick (pitch and roll) and rudder
+ * pedals (yaw); a vehicle's wheel or handlebars (steering and a rider's lean) and its pedals (gas
+ * and brake), or the wheel where it has no pedals; on foot the walking stick.
+ */
+function keyAxesOf(item: ConsoleItem, subject: ConsoleSubject, items: readonly ConsoleItem[]) {
+  const pedals = items.some((other) => other.id === 'pedals');
+  if (subject.kind === 'aircraft') {
+    if (item.id === 'stick') return ['forward', 'right'] as const;
+    if (item.id === 'pedals') return ['yaw'] as const;
+    return undefined;
+  }
+  if (subject.kind === 'vehicle') {
+    if (item.id === 'stick')
+      return pedals ? (['right', 'lean'] as const) : (['forward', 'right', 'lean'] as const);
+    if (item.id === 'pedals') return ['forward'] as const;
+    return undefined;
+  }
+  return item.id === 'stick' ? (['forward', 'right'] as const) : undefined;
 }
 
 /** What makes two subjects the same: the same vehicle model, or both on foot. */
@@ -134,6 +185,7 @@ export function createVehicleConsole(
   const document = container.ownerDocument;
   const view = document.defaultView;
   const source = options.source ?? 'vehicle-console';
+  const keysMode = options.display === 'keys';
   const mirror = options.handed === 'left';
   const restOpacity = options.restOpacity ?? 0.42;
   const reducedMotion = view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -147,6 +199,8 @@ export function createVehicleConsole(
     overflow: 'hidden',
     zIndex: '2',
   });
+  // Its wheel, pedals, sticks and buttons take long holds and drags, which must not select.
+  preventTextSelection(root);
   container.append(root);
   const canvas = document.createElement('canvas');
   canvas.className = 'molen-console-strip';
@@ -178,7 +232,9 @@ export function createVehicleConsole(
     ...(options.focusTarget ? { focusTarget: options.focusTarget } : {}),
     appearance: 'circles',
   });
-  joystick.element.style.pointerEvents = 'auto';
+  // A keys console shows the stick and takes no touch; it starts out of sight.
+  joystick.element.style.pointerEvents = keysMode ? 'none' : 'auto';
+  if (keysMode) joystick.element.style.opacity = '0';
   const top = document.createElement('div');
   top.className = 'molen-console-buttons';
   Object.assign(top.style, {
@@ -326,6 +382,8 @@ export function createVehicleConsole(
   let generation = 0;
   /** The dial a mouse rests on: dials have no element over them, so the console finds it. */
   let hoveredGauge: Slot | undefined;
+  /** What progressive keys hold, from `showKeys`. */
+  let keyState: ProgressiveKeyState | undefined;
 
   // The stick's zone is the touch stick's own element, kept for every subject.
   const stickSlot = (): Slot | undefined => slots.find((slot) => slot.item.zone?.kind === 'stick');
@@ -370,7 +428,7 @@ export function createVehicleConsole(
     hoveredGauge = undefined;
   };
   const onGaugeMove = (event: PointerEvent): void => {
-    if (visible && subject !== undefined) hoverGauge(gaugeAt(event));
+    if (visible && subject !== undefined && !keysMode) hoverGauge(gaugeAt(event));
   };
   const onGaugeLeave = (): void => hoverGauge(undefined);
   container.addEventListener('pointermove', onGaugeMove, { capture: true, passive: true });
@@ -416,7 +474,15 @@ export function createVehicleConsole(
           ? vehicleDeck(next, context)
           : onFootDeck(next);
     for (const item of items) {
-      const slot: Slot = { item, opacity: restOpacity, active: false };
+      const keyAxes = keyAxesOf(item, next, items);
+      // A keys console shows only what the keys move, and nothing to press.
+      if (keysMode && keyAxes === undefined) continue;
+      const slot: Slot = {
+        item,
+        opacity: keysMode ? 0 : restOpacity,
+        active: false,
+        ...(keyAxes !== undefined ? { keyAxes } : {}),
+      };
       if (item.part) {
         try {
           slot.part = item.part();
@@ -424,7 +490,7 @@ export function createVehicleConsole(
           console.warn(`Vehicle console: no ${item.id} part:`, error);
         }
       }
-      const zone = item.zone;
+      const zone = keysMode ? undefined : item.zone;
       if (zone?.kind === 'lever') {
         const invert = zone.invert === true;
         slot.zone = createTouchLeverZone(root, {
@@ -498,15 +564,18 @@ export function createVehicleConsole(
         );
         if (!drawing) outline(slot.zone, item);
       }
-      if (item.button) {
+      if (item.button && !keysMode) {
         slot.button = makeButton(item.button, Math.round(item.size[0]));
         slot.button.style.position = 'absolute';
         root.append(slot.button);
       }
       slots.push(slot);
     }
-    buttons = subjectButtons(next);
-    topButtons = options.cornerButtons === false ? [] : buttons.map((spec) => makeButton(spec, 44));
+    buttons = keysMode ? [] : subjectButtons(next);
+    topButtons =
+      options.cornerButtons === false || keysMode
+        ? []
+        : buttons.map((spec) => makeButton(spec, 44));
     top.replaceChildren(...topButtons);
     joystick.setAppearance(stickSlot()?.part && drawing ? 'none' : 'circles');
     ready = false;
@@ -577,7 +646,7 @@ export function createVehicleConsole(
       left: mirror ? `${insets.left + 12}px` : '',
       right: mirror ? '' : `${insets.right + 12}px`,
     });
-    if (layout.drawer && drawerButton === undefined) {
+    if (layout.drawer && drawerButton === undefined && !keysMode) {
       drawerButton = makeButton(
         {
           label: 'More controls',
@@ -598,11 +667,14 @@ export function createVehicleConsole(
       drawerButton.remove();
       drawerButton = undefined;
     }
-    container.style.setProperty('--molen-console-height', `${layout.height}px`);
-    container.style.setProperty('--molen-console-left', `${layout.left}px`);
-    container.style.setProperty('--molen-console-right', `${layout.right}px`);
-    const buttonsWidth = top.childElementCount > 0 ? top.offsetWidth + 12 + insets.right : 0;
-    container.style.setProperty('--molen-console-buttons', `${buttonsWidth}px`);
+    // A keys console comes and goes over the view: the host keeps its layout.
+    if (!keysMode) {
+      container.style.setProperty('--molen-console-height', `${layout.height}px`);
+      container.style.setProperty('--molen-console-left', `${layout.left}px`);
+      container.style.setProperty('--molen-console-right', `${layout.right}px`);
+      const buttonsWidth = top.childElementCount > 0 ? top.offsetWidth + 12 + insets.right : 0;
+      container.style.setProperty('--molen-console-buttons', `${buttonsWidth}px`);
+    }
     dirty = true;
   };
 
@@ -623,9 +695,43 @@ export function createVehicleConsole(
     } else relayout();
   };
 
+  /** A keys console: each slot's opacity from what the keys hold, and the walking stick's. */
+  const fadeForKeys = (nowMs: number, dt: number): boolean => {
+    let changed = false;
+    const held = new Set(keyState?.held ?? []);
+    for (const slot of slots) {
+      const axes = slot.keyAxes ?? [];
+      const on = axes.some((axis) => held.has(axis) || (keyState?.axes[axis] ?? 0) !== 0);
+      if (on) slot.keysUntil = nowMs + CONSOLE_KEYS_LINGER_MS;
+      const target = axes.some((axis) => held.has(axis))
+        ? 1
+        : nowMs < (slot.keysUntil ?? Number.NEGATIVE_INFINITY)
+          ? restOpacity
+          : 0;
+      if (slot.opacity === target) continue;
+      // About 150 ms to show, 600 ms to fade, as under a thumb.
+      const tau = reducedMotion ? 0 : target > slot.opacity ? 0.05 : 0.2;
+      slot.opacity =
+        tau === 0 ? target : slot.opacity + (target - slot.opacity) * (1 - Math.exp(-dt / tau));
+      if (Math.abs(slot.opacity - target) < 0.004) slot.opacity = target;
+      changed = true;
+    }
+    const stick = stickSlot();
+    // The walking stick (no part: the two circles) fades as a whole.
+    joystick.element.style.opacity = stick && !stick.part ? String(stick.opacity) : '0';
+    return changed;
+  };
+
   const api: VehicleConsole = {
     element: root,
     joystick,
+    display: keysMode ? 'keys' : 'touch',
+    get showing() {
+      if (!visible || subject === undefined) return [];
+      return slots
+        .filter((slot) => slot.rect !== undefined && (!keysMode || slot.opacity > 0))
+        .map((slot) => slot.item.id);
+    },
     get subject() {
       return subject;
     },
@@ -687,26 +793,39 @@ export function createVehicleConsole(
       visible = next;
       show();
     },
+    showKeys(state) {
+      if (state === keyState) return;
+      keyState = state;
+      const forward = state?.axes.forward ?? 0;
+      const right = state?.axes.right ?? 0;
+      // On foot the knob sits where the keys hold the walk.
+      joystick.setIndicator(
+        subject?.kind === 'walk' && (forward !== 0 || right !== 0) ? { forward, right } : undefined,
+      );
+    },
     update(nowMs) {
       const dt = last === undefined ? 0 : Math.max(0, Math.min(0.1, (nowMs - last) / 1000));
       last = nowMs;
       if (!visible || subject === undefined) return;
       if (container.clientWidth !== size.width || container.clientHeight !== size.height)
         relayout();
+      const faded = keysMode && fadeForKeys(nowMs, dt);
       if (!layout || !drawing) return;
       const signals: ModelSignals =
         subject.kind === 'aircraft' || subject.kind === 'vehicle' ? subject.visual.signals : {};
       const gaugeTime = nowMs - lastGauges >= 50;
       if (gaugeTime) lastGauges = nowMs;
-      let changed = dirty;
+      let changed = dirty || faded;
       const placements: StripPlacement[] = [];
       const stripTop = size.height - layout.height;
       for (const slot of slots) {
         const { part, rect } = slot;
         if (!part || !rect) continue;
+        // Nothing on show: no need to pose it.
+        if (keysMode && slot.opacity === 0) continue;
         const active = slot.item.zone?.kind === 'stick' ? joystick.stick.active : slot.active;
         const target = active ? 1 : restOpacity;
-        if (slot.opacity !== target) {
+        if (!keysMode && slot.opacity !== target) {
           // About 150 ms to show under a thumb, 600 ms to settle back.
           const tau = reducedMotion ? 0 : target > slot.opacity ? 0.05 : 0.2;
           slot.opacity =

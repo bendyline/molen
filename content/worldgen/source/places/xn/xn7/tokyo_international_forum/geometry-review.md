@@ -1,16 +1,16 @@
 # Tokyo International Forum Glass Hall geometry review
 
-Inspected the whole exterior, ground-level plaza eaves, rail-side facade and high view of the lens. The pointed roof, paired columns, repeated ribs and curved granite wing read through the glass from the plaza. The authored district keeps the ribs and wing window bands. The skyline simplifies the ribs to preserve the wider lens and paired support bays. The offline review uses a CPU model renderer with vertex colors and blended glass. Browser reflections, lighting and packed surface appearance await in-engine review.
+The separately mapped 60 m atrium reads as a long asymmetrical lens with the steel ribs and two roof columns visible through gray-blue glazing. The opaque gray granite wing curves along the railway and extends beyond the two tapered glass ends, as in the contractor’s site and trackside photographs. The model follows both mapped outlines and the two signed plaza entries. [Contractor photographs](https://www.zenitaka.co.jp/works/achievements/02-62.html) · [Architect’s project record](https://vinoly.com/works/tokyo-international-forum/) · [Model overview](preview.png)
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 15,248 triangles. Model extent 207.35 × 60.00 × 32.50 m in X × Y × Z. Source SHA-256 `10ea28a9d04a52ca7d3d79509a0cc0c6b67595b8b6333a6fd8e6c49c538ad2b8` verified on deterministic rebuild. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `30cf1b0721887fe373e212ae23d2ba85a2b9f0597c9bff4b99d208b0e8e871fe`. |
-| Authored skyline and district | 998 and 3,570 triangles. Both passed geometry validation and were rendered for visual inspection. |
-| Street and closeup | 15,248 triangles each at 6 draws. Both preserve the master mesh. SHA-256 `8bbbcbcf7ddac6a0aed8414832d3e872f338c42072300602941711e547b66595`. |
-| Portable scene | Scene validation passed and the preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior view rendered from the source master. SHA-256 `1f5fb7297fea79be9d1552408715294e9ef70d1e99a63cb6016b98206d175f66`. |
+The occupied map outline measures about 231 by 43 m overall. The atrium part measures approximately 210 by 33 m, in line with the venue’s nominal 207 by 32 m. The former complex anchor put only 11.36% of the occupied outline under the source plinth. The new model follows the two separate contours around a midpoint roughly 39 m southeast of that anchor. The bounded replacement covers 99.91% of the occupied map outline and 99.98% of the tall glass part. Its boundary has zero area overlap with the separate auditorium building and stays at least 17.36 m from the closest mapped rail centerline. [Footprint and grade evidence](native-placement-diagnostic.json)
 
-Imported shared surface bindings cover granite, beadblasted stainless steel, painted metal and concrete. The glazed grouping preserves its embedded alpha-blend material.
+The official GSI laser tiles measure 2.47–2.77 m around the occupied outline and about 2.70 m at the two mapped entries. The retained Mapzen dataset rises to 41.53 m across the same occupied outline. The native trial grades the immediate environs from GSI ground data and places the model at 2.60 m. Both mapped entries sit near the 2.80 m model floor in the trial. The embedded footing extends to 1.90 m. Railway elevations follow the viewer’s mapped rail geometry, distinct from the bare-earth samples. [GSI terrain tile documentation](https://maps.gsi.go.jp/development/index.html) · [Footprint and grade evidence](native-placement-diagnostic.json)
 
-The draft uses the cited complex position, with positive X toward Yurakucho Station and positive Z toward the pedestrian plaza. The cached standard-viewer Terrarium tile varies from 14.871 to 41.383 m across the sampled proposal. The glass hall footprint and contact grade need independent map and live Earth review.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 998 |
+| District | 3,616 |
+| Street | 15,198 |
+| Closeup | 15,198 |
+
+The generator reproduces the source byte for byte. The import and four runtime tiers passed file hash verification. The portable scene validated and ran 30 headless ticks. The roof, railway facade, and Yurakucho approach passed visual review in World Explorer. The same GSI grade supports the approved preview in the production terrain record. [Native review](native-placement-review.json) · [Import report](import-report.json)

@@ -17,6 +17,7 @@ import {
   WebGPURenderer,
 } from 'three/webgpu';
 import type { RendererOptions } from './renderer';
+import { installRendererListenerRelease } from './renderer-listeners';
 import { installWebGpuDepthBiasGuard } from './webgpu-depth-bias';
 import { installWebGpuTimestampGuard } from './webgpu-frame-timer';
 import { installWebGpuInstanceBatches } from './webgpu-instance-batches';
@@ -41,6 +42,7 @@ export async function createWebGpuDriver(options: RendererOptions): Promise<WebG
       ? { powerPreference: options.powerPreference }
       : {}),
   });
+  installRendererListenerRelease(renderer);
   // Three can replace this backend during init without disposing the original GPU device.
   const initialBackend = renderer.backend as WebGPUBackend & { dispose(): void };
   try {

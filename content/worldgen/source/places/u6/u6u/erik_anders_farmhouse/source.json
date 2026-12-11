@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.erik_anders_farmhouse",
+  "kind": "static-structure",
+  "title": "Erik-Anders Farmhouse, Askesta",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "site-grade-proposal.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.erik_anders_farmhouse",
+        "output": "assets/places/u6/u6u/erik_anders_farmhouse/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:52c2bebdb1dc2759c5b4fc7d8e638921b8c58fc6eef47dfdb7f6fc926f19f3f7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "erik_anders_farmhouse",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "site-preview.png",
+      "preview.png"
+    ]
+  }
+}

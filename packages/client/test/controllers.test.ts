@@ -411,6 +411,43 @@ describe('the controls model', () => {
     expect(model.settings()).toEqual({ format: 'molen/input-settings@1' });
   });
 
+  it('switches progressive keys in the settings and on the navigation input it was given', () => {
+    const map = new InputMap({
+      ...navigationInputProfiles().orbit,
+      profiles: navigationInputProfiles(),
+    });
+    const navigation: boolean[] = [];
+    const saved: InputSettings[] = [];
+    const model = createControlsModel(map, {
+      settings: { format: 'molen/input-settings@1', keyboard: { progressive: false } },
+      navigation: { setProgressiveKeys: (enabled) => navigation.push(enabled) },
+      onChange: (settings, change) => {
+        if (change.committed) saved.push(settings);
+      },
+    });
+    // Applied from the start.
+    expect(model.progressiveKeys()).toBe(false);
+    expect(navigation.at(-1)).toBe(false);
+    model.setProgressiveKeys(true);
+    // On is the default: the stored document leaves it out.
+    expect(model.settings()).toEqual({ format: 'molen/input-settings@1' });
+    expect(navigation.at(-1)).toBe(true);
+    model.setProgressiveKeys(true);
+    expect(saved).toHaveLength(1);
+    model.setProgressiveKeys(false);
+    expect(saved.at(-1)?.keyboard).toEqual({ progressive: false });
+    model.undo();
+    expect(model.progressiveKeys()).toBe(true);
+    model.redo();
+    expect(navigation.at(-1)).toBe(false);
+    model.resetAll();
+    expect(model.progressiveKeys()).toBe(true);
+    expect(navigation.at(-1)).toBe(true);
+    model.replaceSettings({ format: 'molen/input-settings@1', keyboard: { progressive: false } });
+    expect(navigation.at(-1)).toBe(false);
+    model.dispose();
+  });
+
   it('keeps defaults for a device needing confirmation until setup describes it', () => {
     const unverified = { ...TEST_ECHO, status: 'unverified' as const };
     const { pads, map, model } = setup([unverified]);

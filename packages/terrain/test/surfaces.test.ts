@@ -382,7 +382,9 @@ describe('surface styles', () => {
     });
     expect(stats(object).parkingBays).toBeGreaterThan(30);
     expect(stats(object).parkedCars).toBeGreaterThan(0);
-    expect(stats(object).parkedCars).toBeLessThanOrEqual(26);
+    // Lot cars share the fixture budget; curbside cars on the residential street have their own.
+    expect(stats(object).parkedCars - stats(object).curbCars).toBeLessThanOrEqual(26);
+    expect(stats(object).curbCars).toBeLessThanOrEqual(60);
     const polygon = tile.landcover[0]?.polygons[0] as TerrainSemanticPolygon;
     const p = positions(object, 'surface:areas');
     let area = 0;
@@ -468,7 +470,7 @@ describe('surface styles', () => {
     });
     const cars = object.userData.vehicles as unknown[];
     const digest = createHash('sha256').update(JSON.stringify(cars)).digest('hex').slice(0, 16);
-    expect({ count: cars.length, digest }).toEqual({ count: 26, digest: 'cd89955da86ba8ea' });
+    expect({ count: cars.length, digest }).toEqual({ count: 26, digest: 'e6ea8e4f5eef7ac4' });
   });
 
   it('draws parked cars from an injected vehicle list', () => {
@@ -481,7 +483,7 @@ describe('surface styles', () => {
     };
     const same = place(fromLibrary).cars;
     const digest = createHash('sha256').update(JSON.stringify(same)).digest('hex').slice(0, 16);
-    expect(digest).toBe('cd89955da86ba8ea');
+    expect(digest).toBe('e6ea8e4f5eef7ac4');
     const van = fromLibrary.find((vehicle) => vehicle.id === 'molen.entities.vehicle.van');
     expect(van).toBeDefined();
     const vans = place([van as TerrainParkedVehicle]).cars;
@@ -696,8 +698,8 @@ describe('surface styles', () => {
 
   it('keeps a busway down an avenue median lane off the avenue level, however crowded its crossings', () => {
     // Belém's Avenida Almirante Barroso: a 12 m carriageway with the BRT mapped down its median
-    // lane, 5 m off its centerline, and side streets across both. Here three streets cross at one
-    // point, so they hold levels 1-3 by the time the narrower busway is placed: each level then
+    // lane, 5 m off its centerline, and side streets across both. Here four streets cross at one
+    // point, so they hold levels 1-4 by the time the narrower busway is placed: each level then
     // has one neighbor, and counting neighbors tied the busway onto the avenue's level 0, where
     // the shared lane fought the whole way along.
     const tile = createEmptyTerrainSemanticTile();
@@ -735,7 +737,7 @@ describe('surface styles', () => {
           ],
         ],
       },
-      ...[60, 90, 120].map((degrees) => ({
+      ...[50, 75, 100, 125].map((degrees) => ({
         class: 'major_road',
         subclass: 'secondary',
         name: `Travessa ${degrees}`,
@@ -749,10 +751,17 @@ describe('surface styles', () => {
     const busway = network.roads.find((road) => road.feature.name === 'BRT');
     const crossings = network.roads.filter((road) => road.feature.name?.startsWith('Travessa'));
     expect(avenue?.stack).toBeCloseTo(0, 6);
-    expect(new Set(crossings.map((road) => road.stack)).size).toBe(3);
+    expect(new Set(crossings.map((road) => road.stack)).size).toBe(4);
     expect(crossings.every((road) => road.stack !== 0)).toBe(true);
-    // Every level is held, so the busway shares one with a side street, at a crossing only.
+    // Every level is held, so the busway shares one with a side street, at a crossing only, and
+    // is cut away beneath that street there rather than lying in its plane.
     expect(busway?.stack).not.toBe(avenue?.stack);
+    expect(busway?.under).toHaveLength(1);
+    expect(busway?.under?.[0]?.stack).toBe(busway?.stack);
+    expect(busway?.under?.[0]?.feature.name).toMatch(/^Travessa/);
+    const object = createTerrainSurfaceObject(tile, context());
+    expect(coplanarOverlaps(object, 'semantic:transportation')).toBe(0);
+    disposeTerrainSurfaceObject(object);
   });
 
   it('splits roads that would lie on themselves: hairpin carriageways and a looped cul-de-sac', () => {
@@ -1035,6 +1044,45 @@ describe('surface styles', () => {
     disposeTerrainSemanticObject(second);
     controller.dispose();
     pavement.dispose();
+  });
+
+  it('draws lamps as points of light far past their heads, in the host material, on and off', () => {
+    const controller = createTerrainSurfaceRenderer();
+    const options = {
+      surfaceRenderer: controller,
+      renderBuildings: false,
+      renderLandcover: false,
+      renderWater: false,
+    };
+    const first = createTerrainSemanticObject(builtUp(fixture()), context(), options);
+    expect(first.getObjectByName('surface:night-glow')).toBeUndefined();
+    const material = new THREE.MeshBasicMaterial({ name: 'glow' });
+    controller.setNightGlow(material, 5000);
+    const glow = first.getObjectByName('surface:night-glow') as THREE.Mesh;
+    const lights = glow.parent?.userData.streetLights as TerrainStreetLight[];
+    expect(glow.material).toBe(material);
+    expect((glow.geometry as THREE.InstancedBufferGeometry).instanceCount).toBe(lights.length);
+    // Lamp heads stop at 900 m; their glow goes on to the host's reach.
+    expect(glow.userData.detailDistance).toBe(5000);
+    // A tile built later takes it too, and the night factor lights it with the other layers.
+    const second = createTerrainSemanticObject(builtUp(fixture()), context(), options);
+    expect(second.getObjectByName('surface:night-glow')).toBeDefined();
+    // The lamps of the tiles in the scene, and the tiles, lit or not: how lit the ground is.
+    const scene = new THREE.Scene();
+    scene.add(first, second);
+    expect(controller.streetLightCount()).toEqual({ lamps: lights.length * 2, tiles: 2 });
+    second.visible = false;
+    expect(controller.streetLightCount()).toEqual({ lamps: lights.length, tiles: 1 });
+    controller.setNightFactor(1);
+    expect(material.visible).toBe(true);
+    expect(material.opacity).toBe(1);
+    controller.setNightGlow(undefined);
+    expect(first.getObjectByName('surface:night-glow')).toBeUndefined();
+    expect(() => controller.setNightGlow(material, 0)).toThrow();
+    disposeTerrainSemanticObject(first);
+    disposeTerrainSemanticObject(second);
+    controller.dispose();
+    material.dispose();
   });
 
   it('validates budgets and road metadata at the public boundary', () => {

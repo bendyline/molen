@@ -99,6 +99,12 @@ export interface OpenTerrainPackagePyramidOptions {
   /** Worker runs decoded-grid caching, resampling and meshing; host retains archive I/O. */
   elevationWorker?: ElevationWorkerLike;
   onElevationTiming?: (timing: ElevationStageTiming) => void;
+  /**
+   * Decoded height tiles the source keeps, raw and corrected (default 64), wherever it decodes
+   * (the elevation worker, or this thread). They cost a few megabytes each and gather over a
+   * flight: a page short of memory passes about a dozen.
+   */
+  maxDecodedArchiveTiles?: number;
   /** Base URL of terrain-package.json, or its containing directory. */
   baseUrl?: string | URL;
   /** Native/test archive implementation; otherwise the official PMTiles URL reader is used. */
@@ -166,11 +172,26 @@ export interface TerrainPackageSemanticSource {
 export interface TerrainPackageSemanticSourceOptions {
   minLevel?: number;
   maxLevel?: number;
+  /** Decoded tiles kept strongly (default 16). */
+  recentTiles?: number;
+}
+
+/**
+ * A decoded-tile cache's size under a host's scale (`decodedTileCache`): at least one entry, so
+ * a tile asked for twice in a row is still decoded once.
+ */
+export function scaledTileCache(size: number, scale: number | undefined): number {
+  if (scale === undefined) return size;
+  if (!(scale > 0) || !Number.isFinite(scale))
+    throw new RangeError('decodedTileCache must be a positive number');
+  return Math.max(1, Math.round(size * scale));
 }
 
 export interface TerrainPackageCombinedSemanticSourceOptions {
   minLevel?: number;
   maxLevel?: number;
+  /** Decoded tiles kept strongly (default 16). */
+  recentTiles?: number;
 }
 
 export interface OpenTerrainPackageSemanticsOptions {
@@ -184,6 +205,16 @@ export interface OpenTerrainPackageSemanticsOptions {
   transport?: TerrainArchiveTransport;
   /** The building-detail sidecar's transport, when it differs (a lower cache priority). */
   buildingDetailTransport?: TerrainArchiveTransport;
+  /**
+   * Scale of the decoded map-tile caches (default 1): each sidecar's recent tiles (16), and in
+   * `createTerrainPackageSemanticLayers` the overzoomed ancestors (32), detail roads (48),
+   * building detail (48 tiles, 160,000 footprints) and classified cover (16). A decoded tile is
+   * an object graph on the page: over Seattle in flight a quarter of these sizes held about
+   * 40 MiB less of the page's live data in WebKit. Smaller caches decode a tile again when the
+   * camera returns to it, so this is for a page short of memory (the Earth view's low-memory
+   * profile passes 0.25), not a default.
+   */
+  decodedTileCache?: number;
 }
 
 export interface OpenTerrainPackageSemanticSidecar {
@@ -567,7 +598,7 @@ export function createTerrainPackageSemanticSource(
   }
   const layers = landcover !== undefined ? [landcover.layer] : (features?.layers ?? []);
   const encoding = landcover?.encoding ?? 'mvt';
-  const decoded = new DecodedSemanticTiles(RECENT_SEMANTIC_TILES);
+  const decoded = new DecodedSemanticTiles(options.recentTiles ?? RECENT_SEMANTIC_TILES);
   return {
     async load(
       address: TerrainPyramidTileAddress,
@@ -630,7 +661,7 @@ export function createTerrainPackageCombinedSemanticSource(
       `combined semantic levels must fit package levels ${pkg.tileMatrix.minLevel}-${pkg.tileMatrix.maxLevel}`,
     );
   }
-  const decoded = new DecodedSemanticTiles(RECENT_SEMANTIC_TILES);
+  const decoded = new DecodedSemanticTiles(options.recentTiles ?? RECENT_SEMANTIC_TILES);
   return {
     async load(
       address: TerrainPyramidTileAddress,
@@ -717,6 +748,7 @@ export async function openTerrainPackageSemantics(
       );
     }
   }
+  const recentTiles = scaledTileCache(RECENT_SEMANTIC_TILES, options.decodedTileCache);
   let landcover: OpenTerrainPackageSemanticSidecar | undefined;
   if (pkg.landcover !== undefined && landcoverArchive !== undefined) {
     const levels = await semanticSidecarLevels(pkg, 'landcover', landcoverArchive);
@@ -728,7 +760,7 @@ export async function openTerrainPackageSemantics(
         'landcover',
         landcoverArchive,
         options.decoder,
-        levels,
+        { ...levels, recentTiles },
       ),
     };
   }
@@ -743,7 +775,7 @@ export async function openTerrainPackageSemantics(
         'features',
         featuresArchive,
         options.decoder,
-        levels,
+        { ...levels, recentTiles },
       ),
     };
   }
@@ -1104,12 +1136,18 @@ export async function openTerrainPackagePyramid(
         ...(options.onElevationTiming ? { onTiming: options.onElevationTiming } : {}),
         ...(options.onParentFallback ? { onParentFallback: options.onParentFallback } : {}),
         ...(options.parentFallback !== undefined ? { parentFallback: options.parentFallback } : {}),
+        ...(options.maxDecodedArchiveTiles !== undefined
+          ? { maxDecodedArchiveTiles: options.maxDecodedArchiveTiles }
+          : {}),
       })
     : createTerrainPackagePyramidHeightSource(pkg, descriptor, archive, {
         ...(options.filterElevation !== undefined
           ? { filterElevation: options.filterElevation }
           : {}),
         ...(options.onElevationTiming ? { onTiming: options.onElevationTiming } : {}),
+        ...(options.maxDecodedArchiveTiles !== undefined
+          ? { maxDecodedArchiveTiles: options.maxDecodedArchiveTiles }
+          : {}),
         ...(options.parentFallback !== undefined ? { parentFallback: options.parentFallback } : {}),
         ...(options.onParentFallback !== undefined
           ? { onParentFallback: options.onParentFallback }
@@ -1164,10 +1202,12 @@ export async function createTerrainPackagePyramidStream(
     onParentFallback,
     elevationWorker,
     onElevationTiming,
+    maxDecodedArchiveTiles,
     frame,
     ...streamOptions
   } = options;
   const opened = await openTerrainPackagePyramid(pkg, {
+    ...(maxDecodedArchiveTiles !== undefined ? { maxDecodedArchiveTiles } : {}),
     ...(filterElevation !== undefined ? { filterElevation } : {}),
     ...(frame !== undefined ? { frame } : {}),
     ...(elevationWorker ? { elevationWorker } : {}),

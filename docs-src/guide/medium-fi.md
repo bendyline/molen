@@ -89,6 +89,48 @@ level-of-detail rule is reviewed against them (see [Scene review](#scene-review)
    time. Exposure follows the light as a camera would: a low sun or an overcast sky gives a
    softer frame, not a darker one. Only twilight and night are dark, and night keeps its shapes.
 
+## The signature
+
+The picture's rules make a frame correct. These five make it recognizable: shrink a frame to a
+thumbnail, set it beside frames from other worlds, and these are how it is picked out. They are
+what a layout's builder chooses and a photograph of the real place does not: the day, the
+light, the sky, where the bright paint goes and the lens.
+
+1. **A fair day.** The layout's day is clear and warm. The sun stands 25–45° up, so every
+   building shows a lit face, a shaded face and a shadow one to two times its height. A few
+   flat-based cumulus stand in the sky, and none comes between a high camera and its subject. A
+   host that shows one fixed hour shows this one.
+2. **Warm light, cool shade.** Sunlight leans warm and skylight leans blue, and a frame shows
+   both: a white wall reads as cream in sun and as cool grey on its shaded side. The difference
+   is one of hue as well as value, which lets shade keep 40–50% of its sunlit value (rule 1 of
+   [the picture](#the-picture)) without the frame going flat. Neither side leaves its band:
+   sunlit white stays under 94%, and shade never turns navy.
+3. **A sky with a top and a bottom.** A clear sky is a saturated blue overhead and a paler blue
+   at the horizon, and it is never white. The band just above the horizon stays under 88%
+   lightness and keeps its hue, so the lightest things in a frame are roofs and cloud tops, and
+   a far ridge has a sky to fade into.
+4. **Quiet ground, bright small things.** Large surfaces stay inside their bands (see
+   [Color and palette](#color-and-palette)), and the strongest color in a frame is on its
+   smallest things: cars, buses, awnings, parasols, signs, boats and clothes. A layout's
+   builder paints those last. A street view with no accent in it is unfinished; a frame whose
+   accent is a wall or a lawn is off the palette.
+5. **Photographed like a model.** The camera stands back and looks down on the layout, and it
+   may carry a lens: a shallow depth of field around what the camera orbits, a slight vignette
+   and one grade for the whole frame. Depth of field and the vignette belong to a camera at rest.
+   They ease in when an orbiting view settles, and they are absent while the view moves, from a
+   street-level orbit, and while the viewer walks, drives or flies. The grade is the same in
+   every view, so colors never change as the camera does. The lens never costs legibility: the
+   subject and everything at its distance stay sharp, blur elsewhere is at most 0.4% of the
+   frame's height, and markers, labels and the host's interface are drawn after it. Like cast
+   shadows it is a finish that the lower levels do without, so every frame stands without it,
+   and a viewer can turn it off (`cameraLens` in the [Earth view](earth-view.md#camera-lens)).
+
+None of the five is a filter. A frame gets its warmth from the rig, its depth from the haze
+(rule 4 of the picture) and its accents from what stands in it. A grade may lean a finished
+frame toward these marks. It does not take a hue out of rule 2 of the picture or a value out
+of its band, and it is not how a drab frame is repaired. As with the picture, where the Earth
+view or a host falls short of a mark, that is a defect to fix.
+
 ## The look the engine provides
 
 Author against the lighting the Earth view actually uses. Both Earth hosts share one rig:
@@ -103,7 +145,10 @@ exported from `@bendyline/molen-earth/client` as `EARTH_SKY_PALETTE`, `EARTH_LIG
 | Tone mapping | ACES filmic, exposure 1.05 | Authored colors keep their hue with a little mid-tone contrast; shade reads cool grey, not navy |
 | Cast shadows | On from the Medium tier up, in a shadow map that follows the camera | Do not bake shadows or ambient occlusion into colors or textures |
 | Sky | Saturated zenith `#2a6cc4` over a pale horizon `#b2cde4`, both lifted by ACES on screen | Large pure-white surfaces outshine it; prefer off-whites and creams |
-| Haze | The sky's own horizon color, from about 2 km | Distant ground dissolves into the horizon; do not add a fog color of your own |
+| Haze | Aerial perspective (`EARTH_HAZE`, WebGL) in the sky's horizon color, warmer toward the sun: 4% at 500 m, 15% at 2 km and about half at 8 km over ground at sea level, thinning with height | Distant ground dissolves into the horizon and ridges stand above valleys; do not add a fog color of your own |
+| Lens | None unless the host asks for one (`cameraLens`): depth of field around the orbit target at rest, a slight vignette and a gentle grade, at High and Ultra | Never author blur, vignettes or grading into textures; every frame must stand without the lens |
+| Level changes | Terrain layers and building levels dissolve into each other over about 0.4 s (WebGL; `fadeMilliseconds`, 0 for a cut). Instanced trees still switch level at once | A fade shows only what differs between levels: keep every level's average color and outline the same, trees most closely of all |
+| Far ground | Roofs in a distant roof palette (mean about `#75736c`, each building keeping its color), roads in the asphalt's mean `#646766`, woods as a clumped canopy with a gentle relief shade | Far ground stands in for the models until they arrive: keep a roof, a road or a stand of trees near these averages, or it changes value as it loads |
 | Water | Deep teal `#1b4450` with a soft sky reflection; hosts may tint it per region (Puget Sound near-black navy, Sydney Harbour green-teal) | Water absorbs most light: from above it is far darker than land. Keep ripples legible nearby; fade small wave detail at airplane distance |
 
 Three consequences matter for authoring:
@@ -116,6 +161,13 @@ Three consequences matter for authoring:
 - **The sky is part of a smooth material.** Glass, water, wet paving and polished metal show the
   sky dome through the environment map. Give them enough reflectance to carry it: a pane or a
   water surface that relies on its base color alone renders as a dark slab.
+
+A host keeps the rig. It fits the world to its place with what the Earth view gives it for
+that: a water tint, ground and landcover palettes, the sun's place in the sky and the weather.
+It does not re-light the layout. Every palette in the packs is authored against this rig, so a
+host that dims the sun, flattens the fill or lowers the exposure draws every building, roof,
+tree and car darker and greyer than it was made, beside ground tuned to that host's own light.
+Where ground looks wrong under the rig, correct the ground palette.
 
 ### Color spaces
 
@@ -212,7 +264,7 @@ Budgets are per model and per level of detail. The scene and tile budgets in
 
 | Asset | Near | Medium | Far |
 | --- | --- | --- | --- |
-| Procedural building | Style tier 0: roof, windows, trim, dormers, props | Tier 1: roof and windows, no trim or props | Tier 2 or an instanced stand-in box |
+| Procedural building | Style tier 0: roof, windows, trim, dormers, props | Tier 1: roof and windows, no trim or props | Tier 2 or an instanced stand-in: walls in the facade's average color with a faint storey band, a flat roof capped in its own color, a pitched one under a gable |
 | Landmark or authored structure | Closeup ≤ 64,000 | Street ≤ 16,000, district ≤ 4,000 | Skyline ≤ 1,000 |
 | Small static building | 1,000–8,000 | 500–2,000 | Box or silhouette ≤ 200 |
 | Controllable vehicle (road, rail, aircraft or boat) | Up to 60,000; use the close-view standard below | 5,000–15,000 or a simpler silhouette | ≤ 2,000; instanced proxy for traffic |
@@ -456,9 +508,13 @@ A style cannot do all of it. A generated street is also held to these:
 - **Glass takes the sky.** A glazed facade reads as a sky-colored middle value, never as a dark
   slab. Panes reflect the sky dome, and the flat levels used at distance carry the pane's
   on-screen average rather than its base color, so a tower holds its value at every distance.
-- **Tops are finished.** A tower ends in a parapet and a plant enclosure or crown and steps back
-  where its style declares setbacks. A skyline shows more than one facade rhythm and more than
-  one glass tint. A straight extrusion with a bare top is a stand-in.
+- **Tops are finished.** A flat roof 28 m or more up ends inside its parapet in a screened plant
+  enclosure, a penthouse, a stepped crown or a spire stub, chosen per building and kept as plain
+  shapes at coarser tiers, so a skyline keeps its outline as it recedes. Under a mapped height
+  the top stands inside it. A tower steps back at floor lines where its style declares setbacks.
+  A skyline shows more than one facade rhythm (curtain wall, piers, spandrel bands) and more than
+  one glass tint (blue-grey, green-grey, bronze, silver), every tint at the same value. A
+  straight extrusion with a bare top is a stand-in.
 - **A building is its region's.** Before a footprint is a shop, a hotel or an unknown, it is
   built of what its town is built of: terracotta over warm render on the Mediterranean, slate
   over brick in Britain, a roof terrace in the Maghreb and South Asia. A use changes a building's
@@ -553,6 +609,14 @@ gets variation from cheap sources rather than from per-polygon textures:
   The same noise raises a few centimeters of relief that catches the sun. Finer layers fade out
   before they fall below a pixel. It costs no geometry, texture or upload. The Earth view uses
   it by default; the World Explorer's `?ground=flat` turns it off for comparison.
+  Near-neutral grey ground (paved land cover: yards, works, aprons, the paving between a dense
+  block's buildings) is also cut into lots about 32 m across, the cells of a grid whose edges
+  wander a few meters, and each lot takes one tone, up to 0.7 stops lighter or darker, uniform
+  in stops so the median stays the palette's color: paving is laid and sealed lot by lot, and one
+  flat grey drew a single peak of lightness where aerial photographs spread from near-black fresh
+  asphalt to pale concrete. Lot edges are crisp: soft plateaus of value noise read as cloud
+  shadows or camouflage from the air. Warm greys, sand, soil and green ground keep their tone;
+  it is two noise lookups and a hash, skipped elsewhere.
 - **Soft class boundaries.** Neighboring land classes interpenetrate over about 9 m along a
   ragged, noise-driven edge instead of meeting along a straight polygon edge, broken into
   half-meter tufts and then blade-scale specks close to the camera; within the last few meters
@@ -577,6 +641,8 @@ instead of ending on a ruled line: grass blades and tufts of lawn over cast pavi
 
 Variation is felt, not seen. Patch edges are gradual and patch contrast stays within about ±6%,
 so ground detail never reads as camouflage, craters or stripes from a few hundred meters up.
+Paving's tone is the exception: one lot or stretch of road differs from the next as much as real
+paving does, as one roof differs from its neighbor.
 
 ## Streets, lots and yards
 
@@ -585,10 +651,18 @@ they carry the trainset as much as any model.
 
 - **A street has a section.** From the centerline out: lanes, a curb, a planting strip with
   trees where the region plants them, a sidewalk, then a yard edge or a building front.
-  Arterials carry lane paint; residential streets carry parked cars instead.
+  Arterials carry lane paint; residential streets carry parked cars instead. Trees stand at one
+  spacing and cars park nose to tail, as a modeller lays them, and both rows break where a real
+  one does: at corners, driveways, hydrants, stops and crossings, and now and then for no reason.
+  A row without gaps reads as stamped; a street without rows reads as unfinished
+  ([street trees and curbside parking](surface-rendering.md#street-trees)).
 - **Paving is quiet.** Sidewalks sit at 62–70% lightness and curbs no higher than 75%, so roofs,
   not paving, are the lightest things from the air. Markings appear at the size they are painted
-  and fade before they fall under a pixel. Distant streets stay asphalt grey.
+  and fade before they fall under a pixel. Distant streets stay asphalt grey, but never one grey:
+  each stretch of road and each lot was resurfaced at its own time, so it is drawn up to about a
+  stop lighter or darker than its neighbor, from fresh near-black asphalt to weathered, patched
+  grey, with the median at the style's color
+  ([paving tone](surface-rendering.md#paving-tone)).
 - **A lot is used.** Stall paint, cars at an occupancy that fits the use and the hour, end
   islands with a tree, and lamp standards. Beyond a few hundred meters cars become color
   patches, never nothing.
@@ -635,7 +709,9 @@ A rain or snow frame is recognizable with its particles turned off.
   readable controls, fittings and interiors are part of the model. Ambient copies retain a
   simple silhouette and use the host's distance proxy where available.
 - **Vehicles are chunky but true.** Wheel arches, glasshouse and stance carry the type. Paint is
-  one shared material with per-instance color from a palette of real car colors. Glass is one
+  one shared material with per-instance color from a palette of real car colors. It is lacquered
+  like real paint: a clear coat over a metallic, pearl or solid base, matching the model's
+  factory finish (`form.paint`). Only a factory matte finish is left without gloss. Glass is one
   dark material.
 - **Trees are faceted, with leaf-card crowns.** Use conifers of 5–12 sides by detail level,
   with flat shading, a slightly darker base, and varied heights. Generated conifers stack
@@ -801,7 +877,8 @@ all 120 styles under the same light, `node examples/world-explorer/scripts/captu
 
 Run this for a change to light, exposure, haze, sky, water or weather, to a ground or regional
 palette, to a distribution (trees, cars, seeded buildings) or to a level-of-detail rule. It
-judges whole frames against [the picture](#the-picture), in every region the host ships, and it
+judges whole frames against [the picture](#the-picture) and
+[the signature](#the-signature), in every region the host ships, and it
 compares the same poses before and after.
 
 | View | Height above ground | What it tests |
@@ -832,6 +909,10 @@ evidence.
    frame shows the street grid, the shoreline and the skyline.
 10. **Cost.** Record draws, triangles and resident geometry on the same pose before and after,
     in each mode. A visual gain is not paid for with a slower mode.
+11. **Signature.** At 320 pixels wide the clear-noon frames show [the signature](#the-signature):
+    a sunlit white wall warmer than its shaded side, a sky that is blue down to the horizon and
+    under 88% there, and in the street view an accent on something small. Where the host has a
+    lens, the subject, the markers and the labels are as sharp with it as without.
 
 A region passes on its own frames. A palette that scores well against an orthophoto and fails
 the street view has not passed.

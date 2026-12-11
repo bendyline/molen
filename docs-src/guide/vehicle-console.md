@@ -2,8 +2,9 @@
 
 The vehicle console gives phones and tablets on-screen controls drawn as the vehicle's own. Flying
 a P-51, the stick under your left thumb is the P-51's stick, copied out of its cockpit model and
-tilting as you push; its rudder pedals sit beside it, its throttle at the right edge with a gear
-handle and a flap lever beside that, and its own airspeed and altitude dials between. A car shows
+tilting as you push; its rudder pedals sit beside it (under it when the controls take two rows),
+its throttle at the right edge with a gear handle and a flap lever beside that, and its own
+airspeed and altitude dials between. A car shows
 its steering wheel and pedals, a motorcycle its handlebars, a boat its helm, each with a
 speedometer between. On foot the console is the plain two-circle stick with jump and use buttons;
 pushed more than 70% of the way up, the stick runs, as Shift does.
@@ -28,6 +29,10 @@ const view = await mountEarthView({
 });
 view.console?.layout; // where everything went
 ```
+
+On a device without touch the same container gets a console that shows only while
+[progressive keys](navigation.md#progressive-keys) move something ([Without touch](#without-touch));
+pass `keys: false` to leave it out. `view.console` is the touch console only.
 
 Where the console shows, it takes the place of `touchJoystickContainer`'s plain stick. The flown
 aircraft's dials appear in the chase view only, since the cockpit view has its own; a driven
@@ -54,7 +59,9 @@ vehicleConsole.setSubject({
 });
 
 function frame(now: number) {
+  const frameInput = input.read(dt);
   // ...simulate, pose the visual, render
+  vehicleConsole.showKeys(frameInput.progressive); // a walk the keys hold shows on the knob
   vehicleConsole.update(now);
 }
 ```
@@ -133,7 +140,18 @@ for (const button of view.console?.buttons ?? []) {
   pedals, the handbrake and the anchor work while held (`nav-jump`, `nav-sprint`).
 
 Each control captures its own pointer, so the stick and the throttle work at the same time. The
-zones refocus the canvas when touched, so keys keep working on a device with both.
+zones refocus the canvas when touched, so keys keep working on a device with both. A control lets
+go of its thumb when the page is hidden or loses focus, or when touch events show the thumb has
+left the screen, because a lift then may never reach the page. A new press on a control always
+takes it over, so no control can stay stuck.
+
+A held pedal or a long drag never selects anything. The console, its controls and the canvas turn
+off text selection and iOS's long-press callout ("Copy | Look Up | Translate"). Text that the host
+draws over the scene, such as its own cards, toolbars and credits, is the host's to guard. Give the
+stage `-webkit-user-select: none; user-select: none; -webkit-touch-callout: none`, and turn
+selection back on for any text field inside it (`-webkit-user-select: text`). Otherwise a long press
+on the scene can pick up the nearest selectable text. `preventTextSelection(element)` from
+`@bendyline/molen-client/navigation` sets those three properties on an element.
 
 ## Tooltips
 
@@ -160,7 +178,16 @@ by importance:
 - **A landscape phone** keeps one row. What does not fit waits behind a "more controls" button at
   the top.
 - **A portrait phone or a tablet** (shorter side 600 pixels or more, parts a quarter larger) takes
-  a second row.
+  a second row. Each part in it rests on what stands under it, 4 pixels up (5 on a tablet), not
+  on the tallest part anywhere: dials over the gear handle sit lower than a lever over the
+  throttle.
+- **Stacked under.** Once the controls take more than one row, an item that names another in
+  `under` goes beneath it, the two centered in one column at the other's place: an aircraft's
+  rudder pedals in the bottom-left corner with the stick above them, as in a cockpit. The stick
+  narrows to its touch box (144 pixels) over the pedals, the touch box follows it up, and the
+  rows to its right start past the column. While everything fits in one row, the pedals stay
+  beside the stick; and if stacking would cost an item that goes before the pedals (the
+  throttle, a handle), they stay in the row above instead.
 
 It publishes the room it takes as CSS custom properties on the container, so a page can lay out
 around it:
@@ -177,6 +204,31 @@ around it:
 
 To keep clear of a phone's notch and home indicator, set `--molen-console-inset-left`, `-right`,
 `-top` and `-bottom` on the container, for example to `env(safe-area-inset-left)`.
+
+## Without touch
+
+With `display: 'keys'` the console is for a keyboard instead: nothing shows until
+[progressive keys](navigation.md#progressive-keys) (Caps Lock, or Shift in an aircraft) move
+something, then only what they move, where
+the touch console would put it. An aircraft shows its stick for W A S D and its rudder pedals for
+Q/E; a car its wheel for A/D and its pedals for W/S (a cycle or boat with no pedals shows the
+handlebars or helm for both); on foot the two-circle stick, its knob where the keys hold the walk.
+A control shows solid while a key is on it and see-through while it stays off centre, and fades
+out `CONSOLE_KEYS_LINGER_MS` (2 seconds) after it is back at centre. Pass the keys' state each frame
+with `showKeys(frameInput.progressive)`, before `update`; `showing` lists the ids on show.
+
+```ts
+const touch = matchMedia('(any-pointer: coarse)').matches;
+const vehicleConsole = createVehicleConsole(stage, {
+  input: input.map,
+  focusTarget: canvas,
+  ...(touch ? {} : { display: 'keys' }),
+});
+```
+
+A keys console has no buttons, takes no pointer input (clicks and drags reach the view under it)
+and leaves the `--molen-console-*` layout variables at zero, since it comes and goes over the view.
+The Earth view makes one for `console` on a device without touch.
 
 ## Drawing and cost
 

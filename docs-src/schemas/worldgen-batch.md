@@ -403,14 +403,15 @@ A serialized generation request: labeled building outlines, optional labeled pol
                       "maximum": 0.5
                     },
                     "style": {
-                      "description": "A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, or letters mounted on the fascia with no board.",
+                      "description": "A flat board (the default), a board with a painted line, a deeper box in a dark case, a board with round ends, letters mounted on the fascia with no board, or a marquee: a cabinet with a border of chasing bulbs.",
                       "type": "string",
                       "enum": [
                         "plate",
                         "framed",
                         "cabinet",
                         "pill",
-                        "letters"
+                        "letters",
+                        "marquee"
                       ]
                     },
                     "trim": {
@@ -509,12 +510,84 @@ A serialized generation request: labeled building outlines, optional labeled pol
                         }
                       },
                       "additionalProperties": false
+                    },
+                    "light": {
+                      "description": "How it lights at night; default by its style and mount.",
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "wash",
+                        "face",
+                        "letters",
+                        "neon"
+                      ]
+                    },
+                    "effect": {
+                      "description": "How a neon sign moves; default a share of neon signs by the identity's hash.",
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "neon",
+                        "blink",
+                        "pulse"
+                      ]
+                    },
+                    "hours": {
+                      "description": "When its business is open; default whenever it is dark.",
+                      "type": "string",
+                      "enum": [
+                        "dark",
+                        "retail",
+                        "restaurant",
+                        "nightlife",
+                        "cafe",
+                        "grocery",
+                        "pharmacy",
+                        "fastFood",
+                        "allHours",
+                        "office"
+                      ]
                     }
                   },
                   "required": [
                     "text",
                     "plate",
                     "ink"
+                  ],
+                  "additionalProperties": false
+                },
+                "open": {
+                  "description": "A neon sign in the window beside the door, lit while the business is open.",
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 12
+                    },
+                    "hours": {
+                      "type": "string",
+                      "enum": [
+                        "dark",
+                        "retail",
+                        "restaurant",
+                        "nightlife",
+                        "cafe",
+                        "grocery",
+                        "pharmacy",
+                        "fastFood",
+                        "allHours",
+                        "office"
+                      ]
+                    },
+                    "ink": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  },
+                  "required": [
+                    "text",
+                    "hours"
                   ],
                   "additionalProperties": false
                 }
@@ -561,6 +634,26 @@ A serialized generation request: labeled building outlines, optional labeled pol
               "type": "string",
               "minLength": 1
             }
+          },
+          "night": {
+            "description": "Who lives behind its windows, for how many are lit by the hour.",
+            "type": "object",
+            "properties": {
+              "row": {
+                "type": "string",
+                "enum": [
+                  "home",
+                  "work",
+                  "shop",
+                  "late",
+                  "always"
+                ]
+              }
+            },
+            "required": [
+              "row"
+            ],
+            "additionalProperties": false
           },
           "parking": {
             "type": "object",
@@ -1150,6 +1243,10 @@ A serialized generation request: labeled building outlines, optional labeled pol
             "items": false,
             "minItems": 3,
             "maxItems": 3
+          },
+          "lift": {
+            "description": "World units the base stands above the ground sampled at `at`; default 0.",
+            "type": "number"
           }
         },
         "required": [
@@ -1195,7 +1292,8 @@ A serialized generation request: labeled building outlines, optional labeled pol
               "pole",
               "posts",
               "pylon",
-              "stand"
+              "stand",
+              "wall"
             ]
           },
           "width": {
@@ -1911,6 +2009,244 @@ A serialized generation request: labeled building outlines, optional labeled pol
           "rows": {
             "description": "A pylon's tenant panels.",
             "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "plate": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "ink": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "font": {
+                  "description": "Glyph atlas role or face id.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "letterSpacing": {
+                  "type": "number",
+                  "minimum": -0.1,
+                  "maximum": 0.5
+                },
+                "second": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48
+                    },
+                    "above": {
+                      "type": "boolean"
+                    },
+                    "font": {
+                      "description": "Glyph atlas role or face id.",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "letterSpacing": {
+                      "type": "number",
+                      "minimum": -0.1,
+                      "maximum": 0.5
+                    },
+                    "ink": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "rules": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                },
+                "icon": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "maxLength": 40,
+                      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                    },
+                    "side": {
+                      "type": "string",
+                      "enum": [
+                        "left",
+                        "right",
+                        "both"
+                      ]
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                "foot": {
+                  "description": "A strip across the panel foot: directions or a telephone number.",
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 48
+                    },
+                    "plate": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "ink": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "font": {
+                      "description": "Glyph atlas role or face id.",
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    }
+                  },
+                  "required": [
+                    "text",
+                    "plate",
+                    "ink"
+                  ],
+                  "additionalProperties": false
+                },
+                "accent": {
+                  "description": "A band across the panel top.",
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "art": {
+                  "description": "A picture-only panel: one large pictogram.",
+                  "type": "string",
+                  "maxLength": 40,
+                  "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                },
+                "graphic": {
+                  "description": "A host's picture filling the panel in place of the headline.",
+                  "type": "object",
+                  "properties": {
+                    "aspect": {
+                      "type": "number",
+                      "minimum": 0.05,
+                      "maximum": 20,
+                      "description": "Width over height of the unit box."
+                    },
+                    "shapes": {
+                      "minItems": 1,
+                      "maxItems": 4096,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "color": {
+                            "type": "string",
+                            "pattern": "^#[0-9a-fA-F]{6}$"
+                          },
+                          "points": {
+                            "minItems": 3,
+                            "maxItems": 2048,
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          },
+                          "holes": {
+                            "maxItems": 64,
+                            "type": "array",
+                            "items": {
+                              "minItems": 3,
+                              "maxItems": 2048,
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "color",
+                          "points"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "aspect",
+                    "shapes"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "plate",
+                "ink"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "light": {
+            "description": "How the board is lit at night: by lamps on it (front), from inside (back), or a screen; default by mount.",
+            "type": "string",
+            "enum": [
+              "none",
+              "front",
+              "back",
+              "screen"
+            ]
+          },
+          "slides": {
+            "description": "A screen's further faces, shown in turn with its first on both sides.",
+            "maxItems": 2,
             "type": "array",
             "items": {
               "type": "object",

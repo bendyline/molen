@@ -5,6 +5,7 @@ const colors = {
   concrete: rgb('b6bab3'),
   tower: rgb('bcbdb4'),
   deck: rgb('616a6d'),
+  marking: rgb('d8d8cc'),
   steel: rgb('9facae'),
   stays: rgb('c0c8c8'),
   glass: rgb('5d8595'),
@@ -90,6 +91,38 @@ function roadway(out, controls, halfWidth, median, detail) {
   }
 }
 
+function signatureMarkings(out, controls) {
+  const first = controls[0][0];
+  const last = controls.at(-1)[0];
+  const mark = (start, end, offset) => {
+    const [a, ay, az] = curve(controls, start);
+    const [b, by, bz] = curve(controls, end);
+    const halfWidth = 0.075;
+    face(out, 'marking', [
+      [a, ay + 0.089, az + offset - halfWidth],
+      [a, ay + 0.089, az + offset + halfWidth],
+      [b, by + 0.089, bz + offset + halfWidth],
+      [b, by + 0.089, bz + offset - halfWidth],
+    ]);
+  };
+  for (const side of [-1, 1]) {
+    for (const offset of [2.45, 16.7]) {
+      for (let i = 1; i < controls.length; i++)
+        mark(controls[i - 1][0], controls[i][0], offset * side);
+    }
+    for (const offset of [5.96, 9.57, 13.18]) {
+      for (let start = first + 1.2; start < last - 1.2; start += 10) {
+        const end = Math.min(start + 3.25, last - 1.2);
+        const bend = controls.find(([station]) => station > start && station < end);
+        if (bend) {
+          mark(start, bend[0], offset * side);
+          mark(bend[0], end, offset * side);
+        } else mark(start, end, offset * side);
+      }
+    }
+  }
+}
+
 function pier(out, controls, x, lateral, bottom, width, length, detailed) {
   const [, y, z] = curve(controls, x);
   segment(out, 'concrete', [x, bottom, z + lateral], [x, y - 2.7, z + lateral], length, width);
@@ -138,6 +171,7 @@ function stay(out, top, deck, visibleWidth, detail) {
 
 export function signatureBridge(controls, out, detail) {
   roadway(out, controls, 17.6, 1.55, detail);
+  if (detail) signatureMarkings(out, controls);
   for (const x of [-503, -467, -431, -395, -359, -323, -287, -251, 36, 72]) {
     pier(out, controls, x, 0, -10, 12.5, 5.4, detail > 0);
     if (detail > 0) {

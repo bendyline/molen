@@ -11,7 +11,10 @@
 //
 // Here the host hands over the lamps within a few hundred meters (setLamps). They go into one
 // small float texture: a square grid over them, each cell listing the lamps whose reach touches
-// it, and the lamps themselves. A lit fragment finds its cell and adds those lamps' diffuse
+// it, and the lamps themselves. A lamp has a kind, and a palette of sixteen gives each kind its
+// colour and reach (setPalette): kind 0 is the field's own lamp; the host names the others, a
+// sodium lantern or a white mast, and from LAMP_FIELD_FIRST_ACCENT on accents, the coloured
+// spill of a lit sign, which take at most LAMP_FIELD_ACCENT_SLOTS of a cell's list. A lit fragment finds its cell and adds those lamps' diffuse
 // light, with the falloff of a three point light with the same reach (decay 2, windowed to zero
 // at the reach), and the lamps fade out with distance from the camera (and the point it looks
 // at), so none switches on. Beams, which move every frame, are a short uniform array beside it
@@ -30,7 +33,33 @@ export const LAMP_FIELD_CELLS = 48;
 /** Lamps a cell lists; past that the ones farthest from the cell are left out of it. */
 export const LAMP_FIELD_SLOTS = 16;
 /** Lamps the field holds. */
-export const LAMP_FIELD_MAX_LAMPS = 1024;
+export const LAMP_FIELD_MAX_LAMPS = 2048;
+/** Kinds of lamp the palette names (setPalette). */
+export const LAMP_FIELD_KINDS = 16;
+/** A lamp's fourth value is its kind times this plus its strength (`lampFieldStrength`). */
+export const LAMP_FIELD_KIND_STEP = 64;
+/** Kinds from this one on are accents: no more than LAMP_FIELD_ACCENT_SLOTS of a cell's lamps. */
+export const LAMP_FIELD_FIRST_ACCENT = 4;
+export const LAMP_FIELD_ACCENT_SLOTS = 4;
+/**
+ * An accent stops brightening this near, m: a sign's light comes from its whole face, so the
+ * wall round it and the pavement under it take no hot spot from a point.
+ */
+export const LAMP_FIELD_ACCENT_NEAR = 2;
+
+/** A lamp's fourth value: its kind (0-15) and strength (0 to under LAMP_FIELD_KIND_STEP). */
+export function lampFieldStrength(kind: number, strength: number): number {
+  if (!Number.isInteger(kind) || kind < 0 || kind >= LAMP_FIELD_KINDS)
+    throw new RangeError('Lamp kind must be an integer from 0 to 15');
+  return kind * LAMP_FIELD_KIND_STEP + Math.max(0, Math.min(LAMP_FIELD_KIND_STEP - 1e-3, strength));
+}
+
+/** A kind's light: its colour and the reach past which it lights nothing, m. */
+export interface LampFieldTone {
+  color: THREE.ColorRepresentation;
+  /** Default the field's reach. */
+  reach?: number;
+}
 /**
  * Beams the field holds: four cars' pairs of headlights, or a flown aircraft's landing, taxi and
  * strobe light with a few cars' beams beside them. A beam costs a few instructions in each lit
@@ -59,8 +88,10 @@ export interface LampFieldUniforms {
   molenLampView: { value: THREE.Vector4 };
   /** Lamps fade out from x to y meters away (from the camera, or z times from the view's focus). */
   molenLampFade: { value: THREE.Vector4 };
-  /** The lamps' light color, linear. */
+  /** The lamps' light color, linear: kind 0's. */
   molenLampColor: { value: THREE.Color };
+  /** Each kind's linear colour and reach, m (0: kind 0's colour, the field's reach). */
+  molenLampPalette: { value: THREE.Vector4[] };
   /**
    * Beams, three vectors each: position from the anchor and the near distance, m (0 ends the
    * list); direction and the cosine of the cone's edge (-1 or less: all round); linear colour
@@ -148,6 +179,16 @@ export class LampField {
     LAMP_FIELD_CELLS * LAMP_FIELD_CELLS * LAMP_FIELD_SLOTS,
   );
   private readonly slotCount = new Int32Array(LAMP_FIELD_CELLS * LAMP_FIELD_CELLS);
+  /** Each cell's accents, nearest first, apart from its street lamps. */
+  private readonly accentIndex = new Int32Array(
+    LAMP_FIELD_CELLS * LAMP_FIELD_CELLS * LAMP_FIELD_ACCENT_SLOTS,
+  );
+  private readonly accentDistance = new Float32Array(
+    LAMP_FIELD_CELLS * LAMP_FIELD_CELLS * LAMP_FIELD_ACCENT_SLOTS,
+  );
+  private readonly accentCount = new Int32Array(LAMP_FIELD_CELLS * LAMP_FIELD_CELLS);
+  /** Each kind's reach, m. */
+  private readonly reaches = new Float32Array(LAMP_FIELD_KINDS);
 
   constructor(options: LampFieldOptions = {}) {
     this.reach = options.reach ?? 42;
@@ -189,6 +230,9 @@ export class LampField {
       molenLampView: { value: new THREE.Vector4() },
       molenLampFade: { value: new THREE.Vector4(fadeFrom, this.fadeTo, this.focusWeight, 0) },
       molenLampColor: { value: new THREE.Color(options.color ?? '#ffe1a1') },
+      molenLampPalette: {
+        value: Array.from({ length: LAMP_FIELD_KINDS }, () => new THREE.Vector4()),
+      },
       molenLampBeams: {
         value: Array.from(
           { length: LAMP_FIELD_MAX_BEAMS * LAMP_FIELD_BEAM_VECTORS },
@@ -196,6 +240,29 @@ export class LampField {
         ),
       },
     };
+    this.reaches.fill(this.reach);
+  }
+
+  /**
+   * Name the kinds' light: `tones[k]` for kind k (an absent one, and kind 0, keep the field's
+   * colour and reach). A reach is at most four times the field's. Lamps already set keep the
+   * cells they were sorted into: set the palette before the lamps.
+   */
+  setPalette(tones: readonly (LampFieldTone | undefined)[]): void {
+    const palette = this.uniforms.molenLampPalette.value;
+    const color = new THREE.Color();
+    for (let k = 0; k < LAMP_FIELD_KINDS; k++) {
+      const tone = k === 0 ? undefined : tones[k];
+      const reach = tone?.reach ?? this.reach;
+      if (!(reach > 0 && reach <= this.reach * 4))
+        throw new RangeError('A lamp kind reaches past nothing and at most four times the field');
+      this.reaches[k] = reach;
+      if (tone === undefined) (palette[k] as THREE.Vector4).set(0, 0, 0, 0);
+      else {
+        color.set(tone.color);
+        (palette[k] as THREE.Vector4).set(color.r, color.g, color.b, reach);
+      }
+    }
   }
 
   /** Lamps held by the last setLamps. */
@@ -234,13 +301,23 @@ export class LampField {
       minZ = Infinity,
       maxX = -Infinity,
       maxZ = -Infinity;
+    let farthest = 0;
     for (let i = 0; i < n; i++) {
       const x = lamps[i * 4] as number,
         y = lamps[i * 4 + 1] as number,
         z = lamps[i * 4 + 2] as number,
         strength = lamps[i * 4 + 3] as number;
-      if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) || !(strength >= 0))
-        throw new RangeError('Lamp positions must be finite and strengths nonnegative');
+      if (
+        !Number.isFinite(x) ||
+        !Number.isFinite(y) ||
+        !Number.isFinite(z) ||
+        !(strength >= 0 && strength < LAMP_FIELD_KINDS * LAMP_FIELD_KIND_STEP)
+      )
+        throw new RangeError('Lamp positions must be finite and strengths of a kind (0-15)');
+      farthest = Math.max(
+        farthest,
+        this.reaches[Math.floor(strength / LAMP_FIELD_KIND_STEP)] as number,
+      );
       const at = base + i * 4;
       data[at] = x;
       data[at + 1] = y;
@@ -251,18 +328,20 @@ export class LampField {
       minZ = Math.min(minZ, z);
       maxZ = Math.max(maxZ, z);
     }
-    const reach = this.reach;
     const cell = Math.max(
       MIN_CELL,
-      (Math.max(maxX - minX, maxZ - minZ) + 2 * reach) / LAMP_FIELD_CELLS,
+      (Math.max(maxX - minX, maxZ - minZ) + 2 * farthest) / LAMP_FIELD_CELLS,
     );
     const cornerX = (minX + maxX) / 2 - (cell * LAMP_FIELD_CELLS) / 2;
     const cornerZ = (minZ + maxZ) / 2 - (cell * LAMP_FIELD_CELLS) / 2;
-    this.uniforms.molenLampGrid.value.set(cornerX, cornerZ, cell, reach);
+    this.uniforms.molenLampGrid.value.set(cornerX, cornerZ, cell, this.reach);
     const last = LAMP_FIELD_CELLS - 1;
     for (let i = 0; i < n; i++) {
       const x = data[base + i * 4] as number,
         z = data[base + i * 4 + 2] as number;
+      const kind = Math.floor((data[base + i * 4 + 3] as number) / LAMP_FIELD_KIND_STEP);
+      const reach = this.reaches[kind] as number;
+      const accent = kind >= LAMP_FIELD_FIRST_ACCENT;
       const fromX = Math.max(0, Math.floor((x - reach - cornerX) / cell));
       const toX = Math.min(last, Math.floor((x + reach - cornerX) / cell));
       const fromZ = Math.max(0, Math.floor((z - reach - cornerZ) / cell));
@@ -275,20 +354,22 @@ export class LampField {
           const dx = Math.max(left - x, 0, x - left - cell);
           const dz = Math.max(top - z, 0, z - top - cell);
           if (dx * dx + dz * dz >= reach * reach) continue;
-          this.insert(
-            cz * LAMP_FIELD_CELLS + cx,
-            i,
-            Math.hypot(x - left - cell / 2, z - top - cell / 2),
-          );
+          const distance = Math.hypot(x - left - cell / 2, z - top - cell / 2);
+          if (accent) this.insertAccent(cz * LAMP_FIELD_CELLS + cx, i, distance);
+          else this.insert(cz * LAMP_FIELD_CELLS + cx, i, distance);
         }
     }
     for (let c = 0; c < LAMP_FIELD_CELLS * LAMP_FIELD_CELLS; c++) {
-      const count = this.slotCount[c] as number;
+      // A cell's accents first, then as many of its nearest street lamps as the list has room for.
+      const accents = this.accentCount[c] as number;
+      const count = Math.min(this.slotCount[c] as number, LAMP_FIELD_SLOTS - accents);
       const cx = c % LAMP_FIELD_CELLS,
         cz = Math.floor(c / LAMP_FIELD_CELLS);
       const at = (cz * LAMP_FIELD_WIDTH + cx * LAMP_FIELD_CELL_TEXELS) * 4;
+      for (let s = 0; s < accents; s++)
+        data[at + s] = this.accentIndex[c * LAMP_FIELD_ACCENT_SLOTS + s] as number;
       for (let s = 0; s < count; s++)
-        data[at + s] = this.slotIndex[c * LAMP_FIELD_SLOTS + s] as number;
+        data[at + accents + s] = this.slotIndex[c * LAMP_FIELD_SLOTS + s] as number;
     }
     this.texture.needsUpdate = true;
   }
@@ -383,7 +464,27 @@ export class LampField {
 
   private clearCells(): void {
     this.slotCount.fill(0);
+    this.accentCount.fill(0);
     this.data.fill(-1, 0, LAMP_FIELD_CELLS * LAMP_FIELD_WIDTH * 4);
+  }
+
+  /** Keep a cell's nearest accents, nearest first. */
+  private insertAccent(cell: number, lamp: number, distance: number): void {
+    const start = cell * LAMP_FIELD_ACCENT_SLOTS;
+    let count = this.accentCount[cell] as number;
+    if (count === LAMP_FIELD_ACCENT_SLOTS) {
+      if (distance >= (this.accentDistance[start + count - 1] as number)) return;
+      count--;
+    }
+    let s = count;
+    while (s > 0 && (this.accentDistance[start + s - 1] as number) > distance) {
+      this.accentDistance[start + s] = this.accentDistance[start + s - 1] as number;
+      this.accentIndex[start + s] = this.accentIndex[start + s - 1] as number;
+      s--;
+    }
+    this.accentDistance[start + s] = distance;
+    this.accentIndex[start + s] = lamp;
+    this.accentCount[cell] = count + 1;
   }
 
   /** Keep a cell's nearest lamps, nearest first. */
@@ -413,6 +514,7 @@ uniform vec4 molenLampGrid;
 uniform vec4 molenLampView;
 uniform vec4 molenLampFade;
 uniform vec3 molenLampColor;
+uniform vec4 molenLampPalette[ ${LAMP_FIELD_KINDS} ];
 uniform vec4 molenLampBeams[ ${LAMP_FIELD_MAX_BEAMS * LAMP_FIELD_BEAM_VECTORS} ];
 // A point light's falloff with its reach (three's getDistanceAttenuation, decay 2), from the
 // squared distance, and no brighter than at the squared near distance.
@@ -432,7 +534,7 @@ vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal ) {
 	if ( molenLampAnchor.w > 0.0 && all( greaterThanEqual( cellAt, vec2( 0.0 ) ) ) &&
 		all( lessThan( cellAt, vec2( ${LAMP_FIELD_CELLS}.0 ) ) ) ) {
 		ivec2 cell = ivec2( cellAt );
-		float lamps = 0.0;
+		vec3 lamps = vec3( 0.0 );
 		for ( int t = 0; t < ${LAMP_FIELD_CELL_TEXELS}; t ++ ) {
 			vec4 slots = texelFetch( molenLampData, ivec2( cell.x * ${LAMP_FIELD_CELL_TEXELS} + t, cell.y ), 0 );
 			if ( slots.x < 0.0 ) break;
@@ -441,17 +543,23 @@ vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal ) {
 				if ( index < 0.0 ) break;
 				int i = int( index );
 				vec4 lamp = texelFetch( molenLampData, ivec2( i % ${LAMP_FIELD_WIDTH}, ${LAMP_FIELD_CELLS} + i / ${LAMP_FIELD_WIDTH} ), 0 );
+				// Its kind's colour and reach (kind 0, or a kind left unnamed: the field's own).
+				float kind = floor( lamp.w / ${LAMP_FIELD_KIND_STEP}.0 );
+				vec4 tone = molenLampPalette[ int( kind ) ];
+				vec3 hue = tone.w > 0.0 ? tone.rgb : molenLampColor;
+				float reach = tone.w > 0.0 ? tone.w : molenLampGrid.w;
 				vec3 toLamp = lamp.xyz - local;
 				float distanceSquared = dot( toLamp, toLamp );
 				vec2 fromEye = lamp.xz - molenLampView.xy;
 				vec2 fromFocus = ( lamp.xz - molenLampView.zw ) * molenLampFade.z;
 				float away = sqrt( min( dot( fromEye, fromEye ), dot( fromFocus, fromFocus ) ) );
 				float facing = max( dot( normal, toLamp ), 0.0 ) * inversesqrt( max( distanceSquared, 0.0001 ) );
-				lamps += lamp.w * facing * molenLampFalloff( distanceSquared, molenLampGrid.w, 0.01 ) *
-					( 1.0 - smoothstep( molenLampFade.x, molenLampFade.y, away ) );
+				lamps += hue * ( ( lamp.w - kind * ${LAMP_FIELD_KIND_STEP}.0 ) * facing *
+					molenLampFalloff( distanceSquared, reach, kind >= ${LAMP_FIELD_FIRST_ACCENT}.0 ? ${LAMP_FIELD_ACCENT_NEAR * LAMP_FIELD_ACCENT_NEAR}.0 : 0.01 ) *
+					( 1.0 - smoothstep( molenLampFade.x, molenLampFade.y, away ) ) );
 			}
 		}
-		light += lamps * molenLampAnchor.w * molenLampColor;
+		light += lamps * molenLampAnchor.w;
 	}
 	for ( int b = 0; b < ${LAMP_FIELD_MAX_BEAMS}; b ++ ) {
 		vec4 beam = molenLampBeams[ b * ${LAMP_FIELD_BEAM_VECTORS} ];

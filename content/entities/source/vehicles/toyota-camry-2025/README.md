@@ -13,3 +13,14 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://pressroom.toyota.com/whats-new-for-2025/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:25 Toyota Camry SE.jpg](https://commons.wikimedia.org/wiki/File:25_Toyota_Camry_SE.jpg) — HJUdall, CC0 (front three-quarter)
+- [File:2025 Toyota Camry Hybrid SE Upgrade AWD in Midnight Black Metallic, front right, 2024-11-06.jpg](https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_SE_Upgrade_AWD_in_Midnight_Black_Metallic,_front_right,_2024-11-06.jpg) — Elise240SX, CC BY-SA 4.0 (front three-quarter, side)
+- [File:2025 Toyota Camry Hybrid SE Upgrade AWD in Midnight Black Metallic, rear right, 2024-11-06.jpg](https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_SE_Upgrade_AWD_in_Midnight_Black_Metallic,_rear_right,_2024-11-06.jpg) — Elise240SX, CC BY-SA 4.0 (rear three-quarter, side)
+- [File:2025 Toyota Camry Hybrid XSE (United States) front view.png](https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_XSE_(United_States)_front_view.png) — Autosdeprimera, CC BY 3.0 (front three-quarter)
+- [File:2025 Toyota Camry Hybrid XSE (United States) rear view.png](https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_XSE_(United_States)_rear_view.png) — Autosdeprimera, CC BY 3.0 (rear three-quarter)
+- [File:2025 Toyota Camry LE, rear left.jpg](https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_LE,_rear_left.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [File:2025 Toyota Camry Hybrid XSE (United States) interior.png](https://commons.wikimedia.org/wiki/File:2025_Toyota_Camry_Hybrid_XSE_(United_States)_interior.png) — Autosdeprimera, CC BY 3.0 (dashboard)

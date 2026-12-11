@@ -13,3 +13,13 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://pressroom.toyota.com/whats-new-for-2025/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:Toyota RAV4 XLE (facelift) (front).jpg](https://commons.wikimedia.org/wiki/File:Toyota_RAV4_XLE_(facelift)_(front).jpg) — Jason Lawrence from New York, CC BY 2.0 (front three-quarter)
+- [File:Toyota RAV4 XLE (facelift) (rear).jpg](https://commons.wikimedia.org/wiki/File:Toyota_RAV4_XLE_(facelift)_(rear).jpg) — Jason Lawrence from New York, CC BY 2.0 (rear three-quarter)
+- [File:2021 Toyota RAV4 XLE AWD, front right, 05-24-2026.jpg](https://commons.wikimedia.org/wiki/File:2021_Toyota_RAV4_XLE_AWD,_front_right,_05-24-2026.jpg) — MercurySable99, CC BY-SA 4.0 (front three-quarter)
+- [File:2021 Toyota RAV4 XLE AWD, rear right, 05-24-2026.jpg](https://commons.wikimedia.org/wiki/File:2021_Toyota_RAV4_XLE_AWD,_rear_right,_05-24-2026.jpg) — MercurySable99, CC BY-SA 4.0 (rear three-quarter)
+- [File:Moscow, Toyota RAV4 pearl-white, July 2026 03.jpg](https://commons.wikimedia.org/wiki/File:Moscow,_Toyota_RAV4_pearl-white,_July_2026_03.jpg) — Retired electrician, CC0 (side profile)
+- [File:The interior of Toyota RAV4 Adventure (6BA-MXAA54-ANXVB).jpg](https://commons.wikimedia.org/wiki/File:The_interior_of_Toyota_RAV4_Adventure_(6BA-MXAA54-ANXVB).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)

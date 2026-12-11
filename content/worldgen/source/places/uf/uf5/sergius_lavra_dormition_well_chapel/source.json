@@ -1,0 +1,48 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sergius_lavra_dormition_well_chapel",
+  "kind": "static-structure",
+  "title": "Dormition Well Chapel",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json",
+      "site-controls.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sergius_lavra_dormition_well_chapel",
+        "output": "assets/places/uf/uf5/sergius_lavra_dormition_well_chapel/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:906701cfcb8512cede2c0d063db5b2362f5efd069b9847054aadc62b75ea59ac"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sergius_lavra_dormition_well_chapel",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "chapel",
+        "path": "models/chapel.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -222,6 +222,64 @@ describe('car tire and chassis dynamics', () => {
     expect(Math.abs(pressed.state.speed)).toBeLessThan(0.5);
   });
 
+  it('reads no speed held against a wall at an angle, and keeps a glancing scrape', () => {
+    // A wall whose face leans `degrees` from square across the road, 6 m out along its normal.
+    const leaning = (degrees: number): VehicleEnvironment => {
+      const a = (degrees * Math.PI) / 180;
+      const normal = [-Math.sin(a), Math.cos(a)] as const;
+      return {
+        ...flat,
+        canOccupy: (p, yaw, spec) => {
+          const f = [Math.sin(yaw), Math.cos(yaw)] as const;
+          const l = [Math.cos(yaw), -Math.sin(yaw)] as const;
+          for (const [side, end] of [
+            [1, 1],
+            [-1, 1],
+            [1, -1],
+            [-1, -1],
+          ] as const) {
+            const x = p[0] + ((side * spec.width) / 2) * l[0] + ((end * spec.length) / 2) * f[0];
+            const z = p[2] + ((side * spec.width) / 2) * l[1] + ((end * spec.length) / 2) * f[1];
+            if (x * normal[0] + z * normal[1] > 6) return false;
+          }
+          return true;
+        },
+      };
+    };
+    const cruiser = molenVehicle('molen.entities.cycle.cruiser_motorcycle').spec;
+    // Full throttle into it: the drive presses it on, and every move is refused. Once held a
+    // tenth of a second it reads no speed, where it read 20 m/s (the sedan) and 25 m/s (the
+    // motorcycle) standing still.
+    for (const [spec, degrees] of [
+      [sedan, 45],
+      [sedan, 60],
+      [cruiser, 60],
+    ] as const) {
+      let phantom = 0;
+      let last = rolling(0);
+      drive(8, () => ({ throttle: 1, steering: 0, brake: false }), rolling(0), {
+        spec,
+        env: leaning(degrees),
+        watch: (r) => {
+          const travelled = Math.hypot(
+            r.transform.pos[0] - last.transform.pos[0],
+            r.transform.pos[2] - last.transform.pos[2],
+          );
+          if (Math.abs(r.state.speed) > 1 && travelled * 60 < 0.2 * Math.abs(r.state.speed))
+            phantom++;
+          last = r;
+        },
+      });
+      expect(phantom).toBeLessThanOrEqual(12);
+      expect(Math.abs(last.state.speed)).toBeLessThan(0.5);
+    }
+    // A wall met 3 degrees off parallel at 25 m/s is scraped along at speed, never held.
+    const scraped = drive(3, hold(25, 0), rolling(25), { env: leaning(87) });
+    expect(scraped.state.held).toBeUndefined();
+    expect(scraped.state.speed).toBeGreaterThan(24);
+    expect(scraped.transform.pos[2]).toBeGreaterThan(70);
+  });
+
   it('feels crosswind gusts, the same way at 30, 60 and 120 Hz', () => {
     const gusty = { ...flat, weather: weatherProfile('rain') };
     // Constant input: a controller sampled per host tick would differ between rates.

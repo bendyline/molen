@@ -115,6 +115,19 @@ export interface CycleSpec extends HandlebarSpec {
     /** Meters travelled per push. */
     stride: number;
   };
+  /**
+   * The rider can walk the machine backward on their feet, as a rider backs a bicycle, scooter
+   * or motorcycle out of a space. Reverse is the back-pedal brake until the cycle has stopped;
+   * held on, the brake lets go and the rider's feet come off the pedals or footrests to the
+   * ground beside it (both feet seated, the rear foot standing or sideways) and push it backward
+   * at up to `speed`. The feet stay down until it stops. Absent, reverse only brakes.
+   */
+  paddle?: {
+    /** Fastest the rider walks it backward, m/s: about 1 for a bicycle, less for a heavy motorcycle. */
+    speed: number;
+    /** How hard the feet push, newtons; default 300 (so a heavier machine is slower to get going). */
+    force?: number;
+  };
 }
 
 /**
@@ -344,6 +357,28 @@ export type RailVehicleProfile =
   | 'coach'
   | 'railcar';
 
+/**
+ * A number plate holder on a model: a blank dark mount a host draws its own plate on (see the
+ * Earth view's regional plates). A front plate faces +Z, a rear plate -Z.
+ */
+export interface VehiclePlateMount extends JsonObject {
+  end: 'front' | 'rear';
+  /**
+   * The model node the holder moves with (a tailgate); `at` and `pitch` are then in that node's
+   * frame at rest. Absent: the model's own frame.
+   */
+  node?: string;
+  /** Center of the holder's face, meters. */
+  at: [number, number, number];
+  /**
+   * Radians the face's outward normal is turned up from horizontal: positive where the body
+   * leans back above the bumper, negative on a valance tucked under it.
+   */
+  pitch: number;
+  /** The holder face's width and height, meters. */
+  size: [number, number];
+}
+
 /** Named-node bindings for a GLB-backed wheeled vehicle. */
 export interface VehicleVisualSpec extends JsonObject {
   wheelNodes: string[];
@@ -355,6 +390,8 @@ export interface VehicleVisualSpec extends JsonObject {
   interior?: VehicleInteriorSpec;
   /** Exterior moving parts posed from the same signals as the interior. */
   animation?: ModelSignalSpec;
+  /** Number plate holders. Absent: the model carries none. */
+  plates?: VehiclePlateMount[];
 }
 
 /** Complete external configuration consumed by the generic vehicle solver and client. */

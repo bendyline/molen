@@ -28,6 +28,7 @@ import {
   type ScatterExclusion,
   type ScatterPolygon,
   type ScatterRequest,
+  type ScatterRule,
   type StyleRule,
   selectStyle,
   standInPlacement,
@@ -49,8 +50,10 @@ import {
   applyDeclaredBuildingUse,
   associateBuildingUses,
   type BuildingUseEvidence,
+  buildingNightRow,
 } from './building-use';
 import { applyBusinessAppearance, associateBusinesses } from './businesses';
+import { containerYards } from './container-yards';
 import { distantBuildingLooks } from './distant-looks';
 import {
   DEFAULT_GUESS_STOREYS,
@@ -64,7 +67,7 @@ import {
   FLOATING_HOME_STYLE,
   type FloatingHomeWater,
 } from './floating-homes';
-import { batchGroundCrowns } from './ground-crowns';
+import { batchGroundCrowns, pavedOpenGroundGate } from './ground-crowns';
 import { corridor } from './infill-geometry';
 import {
   contextLabelForPolygon,
@@ -93,6 +96,7 @@ import type { AtlasRegion, RegionAtlasDoc } from './region-atlas-types';
 import type { RegionalEnvironment } from './regional-environment';
 import { residentialTreePolygons } from './residential-trees';
 import { roadsideBoards } from './roadside-boards';
+import { streetTreeRequests } from './street-trees';
 import {
   analyzeTileEdge,
   analyzeWholeFootprint,
@@ -128,7 +132,11 @@ export interface SemanticAdapterOptions {
   /** Independent ecological geography and composable regional channels. */
   environment?: RegionalEnvironment;
   budgets?: Partial<WorldgenBudgets>;
-  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean };
+  /**
+   * Which parts a request builds. `streetTrees` (default on, with scatter) plants trees along
+   * built-up streets from the region's ecology (street-trees.ts); false leaves them out.
+   */
+  features?: { buildings?: boolean; scatter?: boolean; interiors?: boolean; streetTrees?: boolean };
   /** Source clip buffer in tile units (default: the Protomaps basemap buffer). */
   buffer?: number;
   /** Extra keep multiplier on top of the scatter tiers (default 1). */
@@ -558,6 +566,8 @@ export function semanticTileToBatch(
 ): SemanticBatch {
   const agriculture = prepareAgricultureTile(tile, geom, options.environment);
   tile = prepareLandSites(agriculture.tile, geom);
+  // Street trees are planned from the mapped streets and buildings, as the surface sees them.
+  const mappedTile = tile;
   let inferred: InferredBuildingFeature[] = [];
   // The batch draws at most `maxBuildings`: every mapped building, then invented ones largest
   // first. Where the map alone fills that (a zoom-13 downtown tile holds 10,000 footprints
@@ -807,6 +817,8 @@ export function semanticTileToBatch(
                 areaM2,
               },
           signageAt?.profile.storefront,
+          signageAt?.profile.content?.language,
+          signageAt?.profile.night,
         );
       if (parkingStructure !== undefined)
         applyParkingStructure(request, parkingStructure, size, options.pack.archstyles);
@@ -825,6 +837,9 @@ export function semanticTileToBatch(
           if (crowns.length > 0) request.crown = crowns;
         }
       }
+      // Whose windows these are, for how many are lit by the hour.
+      const row = buildingNightRow(use?.use);
+      if (row !== 'home') request.night = { row };
       buildings.push(request);
     }
   }
@@ -835,11 +850,20 @@ export function semanticTileToBatch(
     options.environment?.scatter(tileBounds),
     agriculture.rules,
   );
-  // Regional vegetation stands its shrubs on the crowns the ground paints (`crowns` rules).
+  // Regional vegetation stands its shrubs on the crowns the ground paints (`crowns` rules), and
+  // its wild plants of unmapped ground thin where that ground is painted paving (a yard, a port).
+  const pavedGate = composedEnvironment === undefined ? undefined : pavedOpenGroundGate(tile, geom);
+  const regionalGate = composedEnvironment?.acceptsRule;
   const scatterEnvironment =
-    composedEnvironment === undefined
+    composedEnvironment === undefined || pavedGate === undefined
       ? undefined
-      : { ...composedEnvironment, crowns: batchGroundCrowns(tile, geom) };
+      : {
+          ...composedEnvironment,
+          crowns: batchGroundCrowns(tile, geom),
+          // The paving gate first: it is cheaper than the regional polygon lookup.
+          acceptsRule: (rule: ScatterRule, x: number, z: number) =>
+            pavedGate(rule, x, z) && (regionalGate?.(rule, x, z) ?? true),
+        };
   const ecologicalRegions = options.environment?.ecology?.intersecting(tileBounds);
   const profileAtCenter = options.environment?.at(
     geom.originX + size / 2,
@@ -848,9 +872,18 @@ export function semanticTileToBatch(
   const scatterDoc =
     scatterEnvironment?.doc ??
     (scatterId !== undefined ? options.pack.scatters[scatterId] : undefined);
+  // Container stacks and quay cranes where a port's yard is (container-yards.ts): laid out from
+  // the mapped tile alone, so a building request and a scatter-only one agree on the blocks the
+  // plants keep off. Stacks take at most two fifths of the tile's instances, ahead of its plants.
+  const yards = containerYards(mappedTile, geom, {
+    ...(options.budgets?.maxInstances !== undefined
+      ? { maxStacks: Math.floor(options.budgets.maxInstances * 0.4) }
+      : {}),
+  });
   let scatter: ScatterRequest | undefined;
   if (options.features?.scatter !== false && scatterDoc !== undefined) {
     scatter = scatterRequestFromTile(tile, geom, scatterDoc.defaults.avoid, options.keep ?? 1);
+    scatter.exclusions.push(...yards.exclusions);
     for (const feature of inferred) {
       const access = feature.infill.access;
       scatter.exclusions.push({
@@ -884,6 +917,18 @@ export function semanticTileToBatch(
       if (turf !== undefined) scatter.turf = turf;
     }
   }
+  // Trees along built-up streets, with the scatter (street-trees.ts); yard trees keep off them.
+  const streetTrees =
+    options.features?.scatter !== false && options.features?.streetTrees !== false
+      ? streetTreeRequests(mappedTile, geom, options.environment, {
+          ...(options.budgets?.maxInstances !== undefined
+            ? { maxInstances: options.budgets.maxInstances }
+            : {}),
+          inferred,
+        })
+      : undefined;
+  if (scatter !== undefined && streetTrees !== undefined)
+    scatter.exclusions.push(...streetTrees.exclusions);
   // Free-standing signs by the road, with the buildings, at the finest level; a host's own boards
   // (map overrides) whatever the region's signage, ahead of them.
   const roadside =
@@ -914,10 +959,11 @@ export function semanticTileToBatch(
         options.features?.buildings !== false ? options.places?.landmarks : undefined,
         options.environment,
       ),
+      ...(streetTrees?.props ?? []),
       // Stand-in boxes are drawn with the buildings, so that pass alone asks for them; so are the
       // models a host (a map override) places by ref.
       ...(options.features?.buildings !== false
-        ? [...landSiteProps(tile, geom), ...overridePropRequests(tile, geom)]
+        ? [...landSiteProps(tile, geom), ...yards.props, ...overridePropRequests(tile, geom)]
         : []),
     ],
     ...(scatter !== undefined ? { scatter } : {}),

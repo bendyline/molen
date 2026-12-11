@@ -111,15 +111,15 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.nativePlacement?.status ?? 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    note: 'Mapped point and ceremonial axis are available. The 14-level terrain samples blend nearby relief into the sunken courts. A bounded terrain fit and cutout require native review.',
+    note: frame.nativePlacement?.note ?? 'Mapped point and ceremonial axis are available. A bounded terrain fit and cutout require native review.',
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: frame.nativePlacement?.status === 'preview' ? 'reviewed-medium-fi' : 'pending',
   limitations: [
     'The scope covers the central memorial ensemble. Adjacent India Gate, the nearby canopy, statuary gardens and utility buildings are separate.',
     'The court widths, slopes and levels are reconstructed from the architect’s diagrams and pictures. Bronze plates are indicative volumes and plaques carry no inscriptions.',

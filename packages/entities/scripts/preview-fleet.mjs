@@ -41,7 +41,9 @@ const categories = ['vehicles', 'cycles', 'watercraft', 'transit', 'aircraft'];
 // Scene captures are 1000 × 750 and turntable captures 900 × 650. The exterior camera frames
 // every model by its length, so one crop fits all of them; the operator view keeps most of its
 // frame; the side view stands in for cycles, whose rider's view shows no vehicle at all.
-const EXTERIOR = { left: 180, top: 195, width: 640, height: 430 };
+// The exterior crop keeps the 640:430 tile shape. It was 640 × 430 at (180, 195) until the
+// 2026-12-07 recapture, when that cut the nose off every car and truck in the current captures.
+const EXTERIOR = { left: 10, top: 112, width: 940, height: 632 };
 const INTERIOR = { left: 100, top: 75, width: 800, height: 600 };
 const SIDE = { left: 190, top: 110, width: 520, height: 390 };
 const BACKGROUND = { r: 233, g: 236, b: 239 };
@@ -203,6 +205,11 @@ async function collections(all) {
       name: 'mini-acura',
       interiors: 'mini-acura-interiors',
       slugs: await roster('mini-acura.json'),
+    },
+    {
+      name: 'mercedes-dodge',
+      interiors: 'mercedes-dodge-interiors',
+      slugs: await roster('mercedes-dodge.json'),
     },
   ];
   const listed = new Set(sheets.flatMap((s) => s.slugs));

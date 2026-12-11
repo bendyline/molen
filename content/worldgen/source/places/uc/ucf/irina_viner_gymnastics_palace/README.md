@@ -1,3 +1,3 @@
 # Irina Viner-Usmanova Gymnastics Palace
 
-Original exterior of the gold-and-silver ribbon roof and glazed Luzhniki podium. `models/generate.mjs` produces the master, source inventory and portable scene. [Geometry review](geometry-review.md) and [reference record](reference-rights/sources.json).
+The Luzhniki palace has a silver roof shaped into five waves, gold soffits, and a glazed facade at the southwest public forecourt. At its tallest end, the silver roof folds down around a low glazed arch. See the [geometry review](geometry-review.md) and [native placement review](native-placement-review.json).

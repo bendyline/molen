@@ -13,3 +13,12 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://pressroom.toyota.com/whats-new-for-2025/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [21 Toyota Highlander Hybrid XLE](https://commons.wikimedia.org/wiki/File:21_Toyota_Highlander_Hybrid_XLE.jpg) — HJUdall, CC0 (front three-quarter)
+- [2021 Toyota Highlander XLE AWD in Ruby Flare Pearl, rear left](https://commons.wikimedia.org/wiki/File:2021_Toyota_Highlander_XLE_AWD_in_Ruby_Flare_Pearl,_rear_left.jpg) — Mr.choppers, CC BY-SA 3.0 (rear three-quarter, paint)
+- [2025 Toyota Highlander Limited white rear](https://commons.wikimedia.org/wiki/File:2025_Toyota_Highlander_Limited_white_rear.jpg) — Throwawayacc222, CC0 (rear three-quarter)
+- [Moscow, Toyota Highlander (XU70) pearl-white July 2026 04](https://commons.wikimedia.org/wiki/File:Moscow,_Toyota_Highlander_(XU70)_pearl-white_July_2026_04.jpg) — Retired electrician, CC0 (side profile)
+- [2023 Toyota Highlander interior](https://commons.wikimedia.org/wiki/File:2023_Toyota_Highlander_interior.jpg) — deathpallie325, CC BY-SA 4.0 (dashboard)

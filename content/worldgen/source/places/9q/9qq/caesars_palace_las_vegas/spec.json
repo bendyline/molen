@@ -11,20 +11,20 @@
   },
   "visualBrief": "Cream hotel tower ensemble with layered classical cornices · Broad, low oval Colosseum with stone belts and arched openings · Columned Roman entrance courts, fountain basin and rounded Forum Shops frontage",
   "size": [
-    482.3999938964844,
-    132.60000610351562,
-    394.51849365234375
+    529.7799224853516,
+    135.85000610351562,
+    592.7462615966797
   ],
   "actualBounds": {
     "min": [
-      -320.5,
-      0,
-      -236.11849975585938
+      -307.72137451171875,
+      -3.25,
+      -400.61553955078125
     ],
     "max": [
-      161.89999389648438,
+      222.0585479736328,
       132.60000610351562,
-      158.39999389648438
+      192.13072204589844
     ]
   },
   "nativeAxes": {
@@ -41,11 +41,6 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
@@ -54,19 +49,19 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://www.visitlasvegas.com/plan/getting-here-and-around/maps/",
+    "https://newsroom.caesars.com/files/doc_downloads/2024/Caesars-Palace-Fact-Sheet_Nov-2024_Final.pdf",
+    "https://giecdn.blob.core.windows.net/fileuploads/upload/2025/07/07/caesars%20property%20map%20082924.pdf",
+    "https://scenoplus.com/workspace/uploads/realisations/fichiers/sceno-plus_en_2023_colosseum.pdf",
+    "https://www.lochsa.com/projects/caesars-forum-shops",
+    "https://www.openstreetmap.org/way/115672893",
+    "https://www.openstreetmap.org/way/34068416",
     "https://www.skyscrapercenter.com/complex/581",
     "https://www.openstreetmap.org/way/1176928048",
     "https://www.openstreetmap.org/way/126267789",
-    "https://giecdn.blob.core.windows.net/fileuploads/upload/2025/07/07/caesars%20property%20map%20082924.pdf",
     "https://en.wikipedia.org/wiki/Caesars_Palace",
     "https://reisecenter-neuenstadt.de/hoteltipps/51/caesars-palace-las-vegas-usa/"
   ],
@@ -78,6 +73,9 @@
     ],
     "heading": 1.5707963267948966,
     "groundModelY": 0,
+    "mappedFootprint": "Retained W115672893 casino, W34068416 Forum Shops, W134949715 convention center, exact seven mapped hotel footprints and the east arrival canopy.",
+    "terrainElevation": 642.8,
+    "terrainBasis": "Retained World Explorer basemap and effective zoom-13 elevation. Road and sidewalk corridors remain open.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
   },
   "runtimeLodOverlay": {
@@ -85,6 +83,106 @@
     "module": "content/worldgen/source/places/9q/9qq/caesars_palace_las_vegas/models/skyline.mjs",
     "export": "buildSkyline",
     "errorMeters": 6,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "errorMeters": 3.6,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.15,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing",
+            "roughness": 0.34,
+            "metallic": 0.22
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.58,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "foundation": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    },
     "caps": {
       "district": {
         "triangles": 4000,
@@ -96,7 +194,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos."
+    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
+    "Upper podium heights, classical ornament and roof profiles are representative. Pool gardens, exterior fountains and adjacent parking garages retain their native geometry."
   ],
   "qaCameras": [
     {
@@ -118,10 +217,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8405,
-    "vertices": 16643,
-    "materials": 6,
-    "bytes": 703700,
-    "sha256": "sha256:2e6615d1e6bde36e175072283959942a60ec029e342026de8a4703f92decee9c"
+    "triangles": 15768,
+    "vertices": 32330,
+    "materials": 4,
+    "bytes": 1355892,
+    "sha256": "sha256:2785ffae2a6a214b8c20eca5f7ce87102cab88ecd29261e41520f1d4a97bddb5"
   }
 }

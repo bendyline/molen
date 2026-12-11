@@ -944,8 +944,13 @@ const DECK_RUNS: readonly number[] = [0.42, 0.33, 0.24, 0.16, 0.09];
 /** Slopes shorter than this are not worth their vertices. */
 const MIN_DECK_RUN = 0.5;
 
-/** Every ring edge moved `distance` into the solid, when that leaves a sound ring; else undefined. */
-function insetSoundly(
+/**
+ * Every ring edge moved `distance` into the solid, when that leaves a sound ring; else undefined.
+ * Sound means simple, the same way round, at least 4% of the area, every point inside the outline
+ * and at least 0.7 `distance` from it, and every hole grown clear of the rest. Deck roofs, tower
+ * setbacks and stepped tower tops inset with it.
+ */
+export function insetSoundly(
   outline: readonly Vec2[],
   holes: readonly (readonly Vec2[])[],
   distance: number,

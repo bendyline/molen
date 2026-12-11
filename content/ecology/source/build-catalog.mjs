@@ -1053,6 +1053,59 @@ Object.assign(pacificCoastal.colors, {
   residential: '#4a6150',
   wetland: '#38524a',
 });
+// Puget Sound, Lake Washington and the Cascade lakes read near-black navy in summer NAIP: deep,
+// cold water under a high sun shows almost none of the sky. Measured on the explorer's Seattle
+// frames (AERIAL-IMPLEMENTATION.md, "Aerial color calibration"), where the region's water tint
+// was a setting of the sample alone until hosts read it from here.
+pacificCoastal.water = '#071f2b';
+// The Puget, Willamette and northern California lowlands have dry summers (Koppen Csb): mapped
+// grass nobody waters (verges, airfield infields, rough parkland) cures to straw from July and
+// greens again with the September and October rains. NAIP of August 2017, a record dry Seattle
+// summer, shows Boeing Field's infield 93% tan at a mean reflectance of #9f8a63 (August 2015
+// agrees; October 2019 shows it green), and the open ground of Seattle's parks half tan (#948d76),
+// as many of their lawns go unwatered (Qualla's area review of c23n, December 2026). A season, so
+// it is drawn only when the host names a month; without one the grass keeps the growing season's
+// green. Natural meadow and grassland are left green: in these ecoregions most of them stand in
+// the Cascades' subalpine, where August is the meadows' flowering, not their curing. The
+// hypermaritime north (southeast Alaska, Haida Gwaii) has wet summers and no such season.
+const pacificDrySummer = {
+  ...pacificCoastal,
+  seasons: [
+    {
+      title: 'dry summer',
+      months: [7, 8, 9],
+      colors: { grass: '#968661' },
+    },
+  ],
+};
+// Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) on GSI's seamless aerial photographs,
+// measured in Tokyo's area review (Qualla, xn76, December 2026: ground nothing maps, school
+// grounds, cemeteries and Tokyo Bay over 16 sites). There are almost no lawns in a Japanese
+// town: the ground a map leaves unnamed is paving, gravel and small built lots (a neutral mid
+// grey, chroma ~1); the wet habitat's grey-green drew it as lawn, a third of Tokyo's land green
+// against 8% in the photographs (and the "exposed green between mapped buildings" of molen's
+// Kyoto frame). Residential ground was already grey from Kyoto. A field-sized pitch is mostly a
+// school ground or ball field of compacted granite sand (masa-do), light grey-tan rather than
+// turf. Cemeteries are stone. Tokyo Bay reads a slate blue-grey (L* 37-57 from flight to flight,
+// chroma ~4, hue ~250), turbid and hazy, not the deep teal of open ocean; the tint is set a little
+// darker and bluer so that, lit and reflecting the sky, it draws at about L* 40. Rural ground keeps its classified
+// cover, fields and woods: open_ground is only what nothing else names. These labels are
+// `fixed`: a host palette written for lawns (Qualla's) would repaint them as turf; parks and
+// grass stay the host's to restyle.
+const eastAsianTowns = {
+  ...wet,
+  default: '#7e807f',
+  colors: {
+    ...wet.colors,
+    open_ground: '#7e807f',
+    residential: '#999b91',
+    garden: '#6f8059',
+    cemetery: '#878884',
+    sports_turf: '#a2a29e',
+  },
+  water: '#42515f',
+  fixed: ['open_ground', 'residential', 'cemetery', 'sports_turf'],
+};
 // Matched orthophotos (Yuma NAIP, Delhi Sentinel-2): dry soil, gravel yards and scrub read a
 // warm mid brown, not pale sand; daylight-balanced, the earlier palette rendered grey-cream.
 const dry = colors('#8e836a', '#56664a', '#968f6b');
@@ -1109,6 +1162,16 @@ dry.detail = {
   barren: [0.2, 0.3],
   residential: [0.1, 0.35],
   industrial: [0.04, 0.4],
+};
+// Mediterranean climates (Koppen Csa/Csb: California, the Mediterranean basin, central Chile, the
+// Cape, southwest Australia) have long dry summers: mapped grass nobody waters (verges, roundabouts,
+// rough parkland) cures from June to September, to the straw the habitat's wild grassland already
+// wears. Parks, pitches and gardens keep the watered green above. Natural meadow and grassland are
+// that straw all year in this palette. Months are the northern calendar's; south of the equator
+// the season falls in December to March.
+const drySummer = {
+  ...dry,
+  seasons: [{ title: 'dry summer', months: [6, 7, 8, 9], colors: { grass: dry.colors.grassland } }],
 };
 // Delhi under Sentinel-2: dusty dark-brown ground and olive lawns between dense canopy.
 // Surface reflectance there is low (about 0.08 across the Central Vista frame): dust, smog-dulled
@@ -1256,7 +1319,7 @@ habitat(
   ['cork_oak', 'pine'],
   ['chaparral'],
   ['dry_grass'],
-  { surface: dry, forestDensity: 90, orchard: ['olive'] },
+  { surface: dry, surfacePalette: drySummer, forestDensity: 90, orchard: ['olive'] },
 );
 habitat(
   'desert',
@@ -1419,7 +1482,7 @@ habitat(
   {
     priority: 40,
     surface: wet,
-    surfacePalette: pacificCoastal,
+    surfacePalette: pacificDrySummer,
     forestDensity: 175,
     // Eastside yards and greenbelts keep their retained Douglas-fir and cedar; planted maples
     // are the minority that colours in October.
@@ -1491,7 +1554,7 @@ habitat(
   ['eucalyptus', 'mallee'],
   ['chaparral'],
   ['dry_grass'],
-  { priority: 20, surface: dry, forestDensity: 80 },
+  { priority: 20, surface: dry, surfacePalette: drySummer, forestDensity: 80 },
 );
 habitat(
   'fynbos',
@@ -1500,7 +1563,7 @@ habitat(
   ['dry_tropical'],
   ['heath', 'chaparral'],
   ['dry_grass'],
-  { priority: 20, surface: dry, forestDensity: 30, scrubDensity: 100 },
+  { priority: 20, surface: dry, surfacePalette: drySummer, forestDensity: 30, scrubDensity: 100 },
 );
 habitat(
   'american_desert',
@@ -1573,7 +1636,7 @@ habitat(
   ['oak', 'pine'],
   ['chaparral'],
   ['dry_grass'],
-  { priority: 40, surface: dry, forestDensity: 80 },
+  { priority: 40, surface: dry, surfacePalette: drySummer, forestDensity: 80 },
 );
 habitat(
   'mediterranean_basin',
@@ -1585,6 +1648,7 @@ habitat(
   {
     priority: 20,
     surface: dry,
+    surfacePalette: drySummer,
     forestDensity: 90,
     parkTrees: ['olive', 'stone_pine', 'cypress'],
     orchard: ['olive'],
@@ -1635,7 +1699,7 @@ habitat(
   ['fern'],
   {
     priority: 40,
-    surface: { ...wet, colors: { ...wet.colors, residential: '#999b91', garden: '#6f8059' } },
+    surface: eastAsianTowns,
     forestDensity: 155,
     parkTrees: [
       ['warm_evergreen', 3],

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   BOX_PLACEMENT_SET_ID,
+  BOX_WALLS_PLACEMENT_SET_ID,
+  FLAT_ROOF_PLACEMENT_SET_ID,
   GABLE_ROOF_PLACEMENT_SET_ID,
   generateWorldgenBatch,
   generateWorldgenBatchSteps,
@@ -101,9 +103,14 @@ describe('batch generation', () => {
     expect(kept.stats.buildingsRendered).toBe(3);
     expect(kept.stats.buildingsBoxed).toBe(5);
     expect(kept.records).toHaveLength(8);
-    // One box a stand-in, flat or pitched; a pitched one's roof is in its own set.
-    const boxes = kept.placements.filter((set) => set.setId === BOX_PLACEMENT_SET_ID);
+    // One box a stand-in, flat or pitched: whole, or walls under a roof in its own set.
+    const boxes = kept.placements.filter(
+      (set) => set.setId === BOX_PLACEMENT_SET_ID || set.setId === BOX_WALLS_PLACEMENT_SET_ID,
+    );
     expect(boxes.reduce((sum, set) => sum + set.count, 0)).toBe(5);
+    const caps = kept.placements.find((set) => set.setId === FLAT_ROOF_PLACEMENT_SET_ID);
+    const walls = kept.placements.find((set) => set.setId === BOX_WALLS_PLACEMENT_SET_ID);
+    expect(caps?.count).toBe(walls?.count);
     // The three with real geometry are the ones the count budget alone keeps.
     const capped = generateWorldgenBatch({
       buildings: requests(),
@@ -258,9 +265,11 @@ describe('batch generation', () => {
       budgets: { maxBuildingVertices: 0 },
     });
     expect(exhausted.stats.buildingsBoxed).toBe(houses.length);
+    // Pitched ones are whole boxes under a gable; flat ones are walls under a flat cap.
     const walls = exhausted.placements.find((set) => set.setId === BOX_PLACEMENT_SET_ID);
+    const flatWalls = exhausted.placements.find((set) => set.setId === BOX_WALLS_PLACEMENT_SET_ID);
     expect(walls?.modelRef).toBe('builtin:box');
-    expect(walls?.count).toBe(houses.length);
+    expect((walls?.count ?? 0) + (flatWalls?.count ?? 0)).toBe(houses.length);
     const roofs = exhausted.placements.find((set) => set.setId === GABLE_ROOF_PLACEMENT_SET_ID);
     expect(roofs?.modelRef).toBe('builtin:roof.gable');
     const pitched = simplified.records.filter((record) =>
@@ -268,6 +277,7 @@ describe('batch generation', () => {
     ).length;
     expect(pitched).toBeGreaterThan(0);
     expect(roofs?.count).toBe(pitched);
+    expect(walls?.count).toBe(pitched);
     for (let index = 0; index < (roofs?.count ?? 0); index++) {
       const offset = index * PLACEMENT_STRIDE;
       const along = roofs?.data[offset + 4] as number;

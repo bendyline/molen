@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import {
+  BUILT_UP_LAND_FLOOR,
+  terrainBuildingCoverage,
+  terrainUrbanGroundCoverage,
+} from '../src/building-coverage';
 import { createBuiltUpTileEnricher } from '../src/built-up-client';
 import {
   decodeBuiltUpGrid,
@@ -153,6 +158,76 @@ describe('built-up grid', () => {
     expect(terrainBuiltUpCovers({}, address)).toBe(true);
     expect(terrainBuiltUpCovers(inside, address)).toBe(true);
     expect(terrainBuiltUpCovers(outside, address)).toBe(false);
+  });
+
+  it('raises the coverage urban ground paves by to the evidence, never below the footprints', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    // One mapped shed in the south-east quarter, nothing mapped in the north-west.
+    tile.buildings = [
+      {
+        polygons: [
+          {
+            outer: [
+              [0.7, 0.7],
+              [0.8, 0.7],
+              [0.8, 0.8],
+              [0.7, 0.8],
+            ],
+          },
+        ],
+      },
+    ];
+    const footprints = terrainBuildingCoverage(tile, 4);
+    // No evidence: the footprints alone.
+    expect(Array.from(terrainUrbanGroundCoverage(tile, 4).cells)).toEqual(
+      Array.from(footprints.cells),
+    );
+    // The fixture grid's level-10 tile: 40% built in the north-west quarter (a yard of containers
+    // nobody mapped), 10% in its last cell, none elsewhere.
+    tile.builtUp = terrainBuiltUpCoverage(address, grid());
+    const raised = terrainUrbanGroundCoverage(tile, 4);
+    expect(raised.cells[0]).toBeCloseTo(0.4, 6);
+    expect(raised.cells[5]).toBeCloseTo(0.4, 6);
+    // Where the footprints say more than the evidence, they stand.
+    for (let i = 0; i < 16; i++)
+      expect(raised.cells[i] as number).toBeGreaterThanOrEqual(footprints.cells[i] as number);
+    expect(raised.cells[15]).toBeCloseTo(Math.max(0.1, footprints.cells[15] as number), 6);
+    // Ground the evidence and the footprints both leave open stays open.
+    expect(raised.cells[2]).toBe(0);
+    // The tile's own precomputed coverage is not written through.
+    const carried = { ...tile, buildingCoverage: { size: 4, cells: Array(16).fill(0.05) } };
+    terrainUrbanGroundCoverage(carried, 4);
+    expect(carried.buildingCoverage.cells[0]).toBe(0.05);
+  });
+
+  it("reads a shore cell's evidence over its land, not its water", () => {
+    const tile = createEmptyTerrainSemanticTile();
+    // Two evidence cells: a quay half over the harbor (25% of the whole cell built, so half its
+    // land), and open water reading nothing.
+    tile.builtUp = {
+      source: 'fixture',
+      year: 2020,
+      columns: 2,
+      rows: 1,
+      box: [0, 0, 1, 1],
+      values: [0.25, 0.25],
+    };
+    const dry = terrainUrbanGroundCoverage(tile, 4);
+    expect(dry.cells[0]).toBeCloseTo(0.25, 6);
+    // The harbor fills the west cell's western half and nearly all of the east cell.
+    const harbor = (u0: number, u1: number) => ({
+      outer: [
+        [u0, 0],
+        [u1, 0],
+        [u1, 1],
+        [u0, 1],
+      ] as [number, number][],
+    });
+    tile.water = [{ class: 'ocean', polygons: [harbor(-0.1, 0.25), harbor(0.53, 1.1)] }];
+    const wet = terrainUrbanGroundCoverage(tile, 4);
+    expect(wet.cells[1]).toBeCloseTo(0.5, 6);
+    // A cell almost all water is scaled no further than BUILT_UP_LAND_FLOOR allows.
+    expect(wet.cells[3]).toBeCloseTo(0.25 / BUILT_UP_LAND_FLOOR, 6);
   });
 });
 

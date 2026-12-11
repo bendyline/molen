@@ -38,6 +38,8 @@ const viewerState = vi.hoisted(() => ({
   fov: 60,
   /** The latest lens shift the view set, CSS pixels right and down. */
   lensShift: [0, 0] as [number, number],
+  /** Every reflection subject the view handed the renderer, frame by frame. */
+  reflectionSubjects: [] as unknown[],
 }));
 
 vi.mock('@bendyline/molen-client', async (importOriginal) => {
@@ -71,6 +73,11 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
         setLensShift: (x: number, y: number) => {
           viewerState.lensShift = [x, y];
         },
+        setHaze: () => {},
+        setLens: () => {},
+        setLensFocus: () => {},
+        setWeatherTimeOverride: () => {},
+        drawAfterLens: () => () => {},
         setSize: (width: number, height: number) => {
           size = [width, height];
           camera.aspect = width / height;
@@ -80,6 +87,9 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
         getViewportSize: () => size,
         stats: () => ({ drawCalls: 0, triangles: 0 }),
         setStarCatalog: () => {},
+        // The renderer's night uniforms (Renderer.night, setNight), as night-lit materials read them.
+        night: actual.createNightUniforms(),
+        setNight: () => {},
         setShadowQuality: (quality: string) => {
           viewerState.shadowQuality = quality;
         },
@@ -91,6 +101,10 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
           viewerState.shadowRadius = focus?.radius;
         },
         setShadowSubject: () => false,
+        setReflectionSubject: (subject: unknown) => {
+          viewerState.reflectionSubjects.push(subject);
+          return false;
+        },
       };
       renderer.scene.add(renderer.worldRoot);
       viewerState.scene = new WeakRef(renderer.scene);
@@ -147,6 +161,7 @@ beforeEach(() => {
   clock = 0;
   viewerState.disposed = 0;
   viewerState.frames = 0;
+  viewerState.reflectionSubjects = [];
   vi.stubGlobal('window', Object.assign(new EventTarget(), { devicePixelRatio: 1 }));
   vi.stubGlobal(
     'document',
@@ -325,6 +340,12 @@ describe('mountEarthView', () => {
     expect(viewerState.cloudQuality).toBe('medium');
     expect(canvas.tabIndex).toBe(0);
     expect(canvas.style.touchAction).toBe('none');
+    // A long press steering the scene must not select the canvas (iOS's "Copy | Look Up").
+    expect(canvas.style).toMatchObject({
+      webkitUserSelect: 'none',
+      userSelect: 'none',
+      webkitTouchCallout: 'none',
+    });
     expect(errors).toEqual([]);
     view.dispose();
   });
@@ -367,6 +388,36 @@ describe('mountEarthView', () => {
     // The handle still answers, with nothing streamed.
     expect(view.stats().displayedTiles).toBe(0);
     await expect(view.whenIdle()).resolves.toBeUndefined();
+  });
+
+  it('leaves a disposed handle an empty shell that still answers', async () => {
+    // Every method of the handle is a function made in the view's scope, and one such function
+    // keeps all of it. A host that goes on holding the handle must not hold the view.
+    const { view } = await mount();
+    await pump(20);
+    await settle(view);
+    const parts = [new WeakRef(view.input), new WeakRef(view.controls), new WeakRef(view.walker)];
+    const camera = view.getCamera();
+    const members = Object.keys(view);
+    view.dispose();
+    await collectGarbage();
+    expect(parts.filter((part) => part.deref() !== undefined)).toHaveLength(0);
+    // The same object with the same members. It answers what a host asks of a view that is gone.
+    expect(Object.keys(view)).toEqual(members);
+    expect(view.getCamera()).toEqual(camera);
+    expect(view.stats().displayedTiles).toBe(0);
+    expect(view.readiness()).toMatchObject({ ready: false, viewer: false });
+    expect(view.mode).toBe('orbit');
+    await expect(view.prefetch([])).resolves.toEqual({ requested: 0, warmed: 0, failed: 0 });
+    // The view's own objects are stand-ins that do nothing, and so is every other method.
+    expect(parts.some((part) => part.deref() === view.walker)).toBe(false);
+    expect(view.walker.place({ latitude: 47.6, longitude: -122.33 })).toBeUndefined();
+    expect(view.vehicles.list()).toEqual([]);
+    expect(view.actors.list()).toEqual([]);
+    expect(view.cacheStats()).toBeDefined();
+    expect(view.setMode('walk')).toBeUndefined();
+    expect(view.mode).toBe('orbit');
+    view.dispose();
   });
 
   it('lets go of its terrain when disposed partway through a level change', async () => {
@@ -777,7 +828,7 @@ describe('mountEarthView', () => {
     try {
       await pump(10);
       // Nothing aboard: nothing to repaint.
-      expect(view.setVehicleLivery('camry-white')).toBe(false);
+      expect(view.setVehicleLivery('white')).toBe(false);
       expect(
         view.setMode('fly', {
           aircraft: 'molen.entities.aircraft.p51d',
@@ -791,14 +842,12 @@ describe('mountEarthView', () => {
       expect(view.setVehicleLivery('missing')).toBe(false);
       expect(view.vehicleStatus()?.livery).toBe('swedish-air-force-j26');
 
-      expect(view.setMode('drive', { vehicle: true, livery: 'camry-white', force: true })).toBe(
-        true,
-      );
+      expect(view.setMode('drive', { vehicle: true, livery: 'white', force: true })).toBe(true);
       await pump(60);
       expect(view.vehicleStatus()?.kind).toBe('car');
-      expect(view.vehicleStatus()?.livery).toBe('camry-white');
-      expect(view.setVehicleLivery('camry-black')).toBe(true);
-      expect(view.vehicleStatus()?.livery).toBe('camry-black');
+      expect(view.vehicleStatus()?.livery).toBe('white');
+      expect(view.setVehicleLivery('black')).toBe(true);
+      expect(view.vehicleStatus()?.livery).toBe('black');
 
       // A variant the type does not carry is ignored: the aircraft wears its type's own.
       expect(
@@ -954,13 +1003,14 @@ describe('mountEarthView', () => {
       expect(halfTan()).toBeLessThan(Math.tan(Math.PI / 6) / 2.1);
       await pressView(view);
       expect(flight(view).view).toBe('cockpit');
-      // Each view keeps a zoom of its own: the cockpit starts at 1x, and − widens it.
-      expect(viewerState.fov).toBe(60);
+      // Each view keeps a zoom of its own: the cockpit starts wide at 0.75x, and − widens it.
+      expect(halfTan()).toBeCloseTo(Math.tan(Math.PI / 6) / 0.75, 6);
+      const cockpit = viewerState.fov;
       view.input.map.setVirtual('test', 'nav-zoom-out', 1);
       await pump(10);
       view.input.map.setVirtual('test', 'nav-zoom-out', 0);
       await pump(1);
-      expect(viewerState.fov).toBeGreaterThan(60);
+      expect(viewerState.fov).toBeGreaterThan(cockpit);
       await pressView(view);
       expect(flight(view).view).toBe('chase');
       expect(viewerState.fov).toBe(60);

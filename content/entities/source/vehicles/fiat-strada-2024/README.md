@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/fiat-strada-2024/models/source.glb --
 Verify: molen asset inspect molen.entities.vehicle.fiat_strada_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [Fiat Strada Mk6 Volcano in Uruguay - front.jpg](https://commons.wikimedia.org/wiki/File:Fiat_Strada_Mk6_Volcano_in_Uruguay_-_front.jpg) — NaBUru38, CC BY-SA 4.0 (front three-quarter)
+- [Fiat Strada Mk6 Volcano in Uruguay - rear.jpg](https://commons.wikimedia.org/wiki/File:Fiat_Strada_Mk6_Volcano_in_Uruguay_-_rear.jpg) — NaBUru38, CC BY-SA 4.0 (rear three-quarter)
+- [2024 Fiat Strada Ultra T200 CVT.jpg](https://commons.wikimedia.org/wiki/File:2024_Fiat_Strada_Ultra_T200_CVT.jpg) — Just a Man, CC BY 4.0 (side, front three-quarter)
+- [Fiat Strada 2024 (AutoPapo)](https://autopapo.com.br/noticia/fiat-strada-2024/) — press article, all rights reserved (dashboard equipment text only: 7-inch touchscreen, 3.5-inch TFT between analog dials; no licensed dashboard photo was found on Commons)

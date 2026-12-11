@@ -177,6 +177,12 @@ export class World {
 
   // Query cache keyed by the sorted component-name tuple.
   private readonly queryCache = new Map<string, { version: number; ids: readonly EntityId[] }>();
+  // The same for queries of one component and no exclusions, keyed by its name: most queries
+  // asked each frame, which otherwise built the tuple's key (copies, a sort, JSON) every time.
+  private readonly singleQueryCache = new Map<
+    string,
+    { version: number; ids: readonly EntityId[] }
+  >();
 
   private readonly commands: CommandQueue;
 
@@ -503,20 +509,22 @@ export class World {
    */
   private row(id: EntityId, names: string[]): [EntityId, ...JsonObject[]] | undefined {
     if (!this.entities.has(id)) return undefined;
-    const out: JsonObject[] = [];
+    const row: [EntityId, ...JsonObject[]] = [id];
     for (const name of names) {
       const data = this.stores.get(name)?.get(id);
       if (data === undefined) return undefined;
-      out.push(data);
+      row.push(data);
     }
-    return [id, ...out];
+    return row;
   }
 
   private matchingIds(names: string[], exclude: string[] = []): readonly EntityId[] {
     // JSON-encoded so the two halves stay unambiguous: a plain `names + sep + exclude` string
     // lets query('a!') and query('a').without('!') collide on the same key.
-    const key = JSON.stringify([[...names].sort(), [...exclude].sort()]);
-    const cached = this.queryCache.get(key);
+    const single = names.length === 1 && exclude.length === 0 ? (names[0] as string) : undefined;
+    const cache = single !== undefined ? this.singleQueryCache : this.queryCache;
+    const key = single ?? JSON.stringify([[...names].sort(), [...exclude].sort()]);
+    const cached = cache.get(key);
     if (cached !== undefined && cached.version === this.structureVersion) {
       return cached.ids;
     }
@@ -526,7 +534,7 @@ export class World {
     }
     // Frozen: the cached array is shared with every caller (including scripts).
     const frozen: readonly EntityId[] = Object.freeze(ids);
-    this.queryCache.set(key, { version: this.structureVersion, ids: frozen });
+    cache.set(key, { version: this.structureVersion, ids: frozen });
     return frozen;
   }
 

@@ -88,6 +88,25 @@ When enabled, sky lighting replaces `environment.ambient` and `environment.sun`.
 instead. `skyLightSaturation` (0–1, default 1) sets how saturated the light the sky casts is
 relative to the dome palette; below 1 it moves toward the palette's luminance, so a deep blue
 zenith does not tint every surface in shade blue. The Earth view uses 0.3. Sunlight fades around the horizon; moonlight depends on altitude, phase and darkness.
+
+`nightAmbient` is the dark dome palette's own light, and under filmic tone mapping it renders
+near black. `sky.lighting.nightFill` adds a night fill beside it, in `nightFillColor` (normalized
+to unit luminance; default the palette's `nightHorizon`), so roofs, roads and water read as dark
+shapes on a moonless night. `moonFill` raises it under a bright Moon high in the sky, as a multiple
+of `nightFill`, less behind cloud. The fill is added only while daylight is below 1, through the
+hemisphere light and the reflection map alike, so a day frame is unchanged. The Earth look uses
+0.2 of a deep blue (`EARTH_LIGHTING`): ground of albedo 0.3 renders about sRGB 8,20,45, under a
+street lamp's light. `dome.nightBrightness` draws the night palette brighter than the day's
+`dome.brightness`, so a skyline stands against the night sky; the Moon's `moonFill` lifts it too.
+`renderer.sky.horizonColor()` returns the horizon as the dome draws it for the current frame
+(before `dome.brightness`), for hosts that fog toward it.
+
+A lit city glows on its own night sky: `renderer.sky.setSkyGlow(value)` (0-1, in steps of 1/32)
+warms a low band over the horizon in `palette.glow`, the haze that takes the horizon's color, and
+the bases of clouds overhead, and adds `lighting.glowFill` of warm fill (more under cloud, which
+sends the glow back down). Only at night: a day frame is unchanged, and the stars are never
+redrawn for it. The Earth hosts set it from `EarthNightLighting.cityGlow`, the lamps each resident
+surface tile holds against a lit city's, eased over a few seconds.
 Only the Sun casts a sky shadow in phase 1. Shadows also require `environment.shadows` and
 scene geometry that casts/receives shadows; their local frustum follows the camera.
 `renderer.setShadowQuality('off' | 'low' | 'medium' | 'high')` turns sun shadows on or off at a
@@ -186,7 +205,8 @@ The renderer shares one small procedural sky/ground environment across PBR mater
 and WebGPU. It follows the sky palette, solar direction and cloud cover, and refreshes only when
 lighting changes visibly; moving the camera does not rebuild it. It is enabled by default in
 `mountEarthView` and the world explorer. General viewers keep the legacy default (`false`).
-The approximation provides sky reflections, not reflections of nearby buildings or trees.
+The approximation provides sky reflections, not reflections of nearby buildings or trees (one
+reflection subject can have those, below).
 Without `environment.sky`, it uses the ambient/sun rig and background color. Its filtered map
 replaces the hemisphere light, which stays hidden (`visible` false, its intensity as authored)
 while the map is the scene environment so surfaces are not lit twice. The map carries the same
@@ -198,6 +218,26 @@ to the hemisphere's total. The map's ground half is brighter than the ground col
 alone, by the sunlight on the ground, so a wall under a high sun is lit from the street.
 A host-supplied `renderer.scene.environment` takes precedence; the host retains ownership of that
 texture and control of its light balance.
+
+One object can reflect its real surroundings instead: `renderer.setReflectionSubject({ object,
+center, radius })`, measured with `measureShadowSubject` as for its own sun shadow, on WebGL and
+WebGPU. After a visible frame the renderer draws one face of a 128-texel cube around the
+subject's middle, a face every fourth frame, and filters the finished cube as it does the sky map.
+The subject's metal, clear glass and clearcoated paint take it as their environment, while
+everything else keeps the sky map. What the cube shows is everything within 350 m, with the
+subject hidden, the sky map behind it and the frame's own shadow maps. Its near plane is a third
+of the subject's radius (0.4 to 2 m), past whoever sits in it. A still subject's cube is drawn
+again every two seconds, a moving one's a quarter second after the last. A face costs about what
+the frame's own walk of the ground around the subject does: 3 to 7 ms of main thread and 360 to
+470 draws beside a P-51 on a busy airfield. Three builds a face's shaders apart from the frame's
+(the cube is linear, without tone mapping), so on WebGL a face leaves out whatever has no shader
+ready for it yet and builds those after the face, linking in parallel: a material first met within
+range shows in the next cube or so rather than holding the frame while its shader links (0.2 to
+3 s each, flying a P-51 over a city). Pass `undefined` to hand the materials back the sky
+map; `renderer.reflectionSubjectInfo` counts the cubes, faces and materials. The call returns
+false without `reflections`, or while a host's environment has replaced the sky map. The Earth
+view and the world explorer hand it the car or aircraft in hand, and the aircraft the walker stands
+beside, from their Balanced tier up.
 Custom host meshes should use `MeshStandardMaterial` or `MeshPhysicalMaterial` for this mode;
 legacy Lambert/Phong materials do not receive the filtered sky's diffuse lighting. Unlit
 materials remain unlit. Molen's built-in world surfaces and interiors use the PBR path.

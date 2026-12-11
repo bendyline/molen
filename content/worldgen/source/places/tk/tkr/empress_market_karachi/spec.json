@@ -6,25 +6,25 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 67.029341667,
-    "latitude": 24.862422222
+    "longitude": 67.02952176332475,
+    "latitude": 24.862525447834887
   },
-  "visualBrief": "Gizri sandstone Indo-Gothic market quadrangle with a tall four-faced central clock tower, pointed arcade openings and low pitched gallery roofs.",
+  "visualBrief": "Saddar sandstone market quadrangle with one pitched gallery on each side, four hipped corner pavilions, a paved open court and a slender southeast clock tower.",
   "size": [
-    71.22000122070312,
-    43.15200087428093,
-    60.375
+    78.26000213623047,
+    45.0720009803772,
+    66.79000091552734
   ],
   "actualBounds": {
     "min": [
-      -35.61000061035156,
-      -0.47999998927116394,
-      -29.575000762939453
+      -39.130001068115234,
+      -2.4000000953674316,
+      -33.130001068115234
     ],
     "max": [
-      35.61000061035156,
+      39.130001068115234,
       42.672000885009766,
-      30.799999237060547
+      33.65999984741211
     ]
   },
   "nativeAxes": {
@@ -40,7 +40,16 @@
     "courtyardMeters": [
       39.62,
       30.48
-    ]
+    ],
+    "roofEnvelopeMeters": [
+      74.05,
+      62.19
+    ],
+    "retainedCourtOpeningMeters": [
+      35.07,
+      27.09
+    ],
+    "restoredClockReferenceYear": 2026
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -50,7 +59,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -70,68 +79,75 @@
     "https://drpathan.com/wp-content/uploads/2025/04/Kurrachee_Karachi_Past_Present_and_Future-Alexander_F_Baillie_1890_cs.pdf#page=169",
     "https://rio-heritage.org/wp-content/uploads/2016/10/volume-ii-inventory-of-cultural-property-in-the-province-of-sindh.pdf#page=204",
     "https://commons.wikimedia.org/wiki/File:A_warm_September_day_show_tower_of_Empress_Market_at_Saddar_Karachi.jpg",
-    "https://whc.unesco.org/en/statesparties/pk/"
+    "https://whc.unesco.org/en/statesparties/pk/",
+    "https://jrap.neduet.edu.pk/arch-journal/JRAP_2017%28SecondIssue%29/JRAP%202017%20Second%20Issue.pdf#page=53",
+    "https://journals.umt.edu.pk/index.php/JAABE/article/download/551/451#page=15",
+    "https://amps-research.com/wp-content/uploads/2024/04/Amps-Proceedings-Series-35.1_2024.pdf#page=147",
+    "https://www.dawn.com/news/2007432",
+    "https://indusrivervalley.org/img/newsletter/ICAHN_006.pdf#page=4",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      67.029341667,
-      24.862422222
+      67.02952176332475,
+      24.862525447834887
     ],
-    "heading": 0.19273,
+    "heading": 0.49655753339041425,
     "groundModelY": 0,
-    "source": "https://doam.gov.pk/public/sites/5846",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The federal heritage inventory and south-front photograph support a draft pose. Alternate published locations fall approximately 22 m and 39 m from the draft. Retained terrain varies by nearly 6 m under the current authored foundation. An exact building outline, sidewalk grade and live fit remain open."
+    "source": "https://build.protomaps.com/20261208.pmtiles",
+    "orientationPolicy": "fixed",
+    "note": "The occupied building ring supersedes the inventory and commercial POI locations. Review renders the six views against the native road and neighbor tiles. The reference height is a local fit, using the published shallow stair proportions and the surrounding map grade."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Site-wide public-space restoration, stalls and temporary coverings are outside the scope.",
-    "The tower detailing and colors are geometric interpretations of the historic building."
+    "Gallery interiors, the crossing gallery ceiling and timber framing are schematic. The restoration grounds outside the immediate market and independent nearby buildings use native context.",
+    "The documented shallow entrances guide an approximate apron grade fitted to provider terrain. Small joints between the mapped pavement and the authored plinth are visible in close views."
   ],
   "qaCameras": [
     {
-      "name": "saddar-oblique",
+      "name": "preedy-oblique",
       "position": [
-        59,
-        50,
-        91
+        68,
+        46,
+        86
       ],
       "lookAt": [
         0,
-        17,
-        5
+        14,
+        0
       ],
-      "fov": 46
+      "fov": 44
     },
     {
       "name": "clock-front",
       "position": [
         0,
-        7,
-        85
+        4,
+        70
       ],
       "lookAt": [
         0,
         18,
-        19
+        20
       ],
-      "fov": 57
+      "fov": 56
     },
     {
-      "name": "four-gallery-court",
+      "name": "restored-open-court",
       "position": [
-        55,
-        77,
-        -71
+        -52,
+        67,
+        -64
       ],
       "lookAt": [
         0,
-        11,
-        0
+        7,
+        1
       ],
-      "fov": 46
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -143,29 +159,29 @@
       "stone": {
         "slot": "wall",
         "graph": "stone_sandstone",
-        "roughness": 0.8
+        "roughness": 0.86
       },
       "foundation": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.85
+        "roughness": 0.86
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
-        "roughness": 0.78
+        "graph": "tile_ceramic",
+        "roughness": 0.84
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.3,
-        "roughness": 0.52
+        "metallic": 0.27,
+        "roughness": 0.63
       },
       "shade": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Dark arcade and openings",
-        "roughness": 0.87
+        "name": "Dark glazing and recessed openings",
+        "roughness": 0.86
       }
     },
     "authoredLevels": {
@@ -175,29 +191,29 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_sandstone",
-            "roughness": 0.8
+            "roughness": 0.86
           },
           "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.78
+            "graph": "tile_ceramic",
+            "roughness": 0.84
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.3,
-            "roughness": 0.52
+            "metallic": 0.27,
+            "roughness": 0.63
           },
           "shade": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Dark arcade and openings",
-            "roughness": 0.87
+            "name": "Dark glazing and recessed openings",
+            "roughness": 0.86
           }
         },
         "errorMeters": 2.2
@@ -208,29 +224,29 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_sandstone",
-            "roughness": 0.8
+            "roughness": 0.86
           },
           "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.78
+            "graph": "tile_ceramic",
+            "roughness": 0.84
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.3,
-            "roughness": 0.52
+            "metallic": 0.27,
+            "roughness": 0.63
           },
           "shade": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Dark arcade and openings",
-            "roughness": 0.87
+            "name": "Dark glazing and recessed openings",
+            "roughness": 0.86
           }
         },
         "errorMeters": 1.2
@@ -241,10 +257,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4374,
-    "vertices": 8378,
+    "triangles": 9833,
+    "vertices": 18575,
     "materials": 5,
-    "bytes": 357344,
-    "sha256": "sha256:8a04c970a3d3dd5fa44778f5c030ad7456bf54803d2eec5f363093ca9754f936"
+    "bytes": 789984,
+    "sha256": "sha256:bdabdcfa43ee6c3cbf2d0b66ea2eb7c03d499a323750a49f0b10f744afb04c59"
   }
 }

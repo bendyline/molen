@@ -17,7 +17,8 @@ import {
   readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildConferenceTower, towerSurfaces } from './conference-tower.mjs';
+import { buildConferenceTower, footingBottom, towerSurfaces } from './conference-tower.mjs';
+import { pedestrianDeckFooting } from './station-deck.mjs';
 
 const id = 'tokyo_big_sight_conference_tower';
 const title = 'Tokyo Big Sight Conference Tower';
@@ -61,7 +62,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(mesh.positions[i], min[i % 3]);
   max[i % 3] = Math.max(mesh.positions[i], max[i % 3]);
 }
-assert.equal(min[1], 0, 'Conference Tower ground contact');
+assert.equal(min[1], Math.fround(Math.min(footingBottom, pedestrianDeckFooting)), 'Foundation depth');
 assert.equal(max[1], 58, 'Conference Tower published height');
 const size = max.map((value, i) => value - min[i]);
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -78,12 +79,14 @@ if (previous && oldMaster)
 const entranceCamera = { position: [103, 73, 143], lookAt: [0, 25, 3], fov: 40 };
 const landmarkCamera = { position: [25, 8, 130], lookAt: [0, 27, 6], fov: 44 };
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
-const anchor = [139.793739, 35.630161];
-const heading = -2.75;
+const nativeReview = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
+const reviewed = nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sourceHash;
+const anchor = [139.79407095, 35.6297844];
+const heading = -2.560797765557248;
 const limits = [
-  'The published 58 m roof height sets scale. The footprint, crown widths, courtyard details and stepped construction are approximate exterior reconstruction.',
-  'The tower and its immediate entrance podium are included. The exhibition halls, public art, logos and interiors are outside the model scope.',
-  'The place anchor and entrance heading are approximate. Placement needs review against standard Earth basemap footprints and live terrain.',
+  'The published 58 m height and retained mapped roof footprint set the tower scale. Rooftop installations and the height of the exterior concourse supports are approximations.',
+  'The tower and the mapped level-two approach are included. The exhibition halls, station interior, public art and logos are outside the model scope.',
+  'The mapped roof perimeter fixes the anchor and the station-side plaza fixes the entrance direction. The trial ground datum uses public GSI elevation data.',
 ];
 
 await emit('models/source.glb', master);
@@ -96,7 +99,7 @@ await json('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: anchor[0], latitude: anchor[1] },
   visualBrief:
-    'Four inverted titanium pyramids, wide gaps above paired glazed shafts, low entrance podium.',
+    'Four inverted titanium pyramids over glazed shafts, with an open elevated entrance plaza and a central rooftop landing pad.',
   size,
   actualBounds: { min, max },
   nativeAxes: {
@@ -114,12 +117,14 @@ await json('spec.json', {
   ),
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor,
     heading,
+    datum: 'sea-level',
+    elevation: 7.1,
     groundModelY: 0,
-    source: 'https://www.wikidata.org/wiki/Q1359125',
-    note: 'The venue point and the public approach diagram guide this draft. Map footprint fitting is pending.',
+    source: 'https://www.openstreetmap.org/way/154080988',
+    note: 'Fit to the named Conference Tower outline and its contiguous level-two pedestrian deck. The entrance grade follows public GSI elevation data.',
   },
   runtimeLodOverlay: {
     level: 'skyline',
@@ -131,7 +136,7 @@ await json('spec.json', {
     },
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: [
     { name: 'entrance-plaza', ...landmarkCamera },
@@ -163,7 +168,7 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.14, 0], rot: [0, 0, 0, 1], scale: [232, 0.2, 232] },
+        transform: { pos: [0, -0.14, 0], rot: [0, 0, 0, 1], scale: [760, 0.2, 760] },
         renderable: {
           kind: 'primitive',
           ref: 'box',
@@ -208,6 +213,7 @@ await json('source.json', {
     generators: [
       { id: 'conference-tower', path: 'models/generate.mjs' },
       { id: 'geometry', path: 'models/conference-tower.mjs' },
+      { id: 'station-deck', path: 'models/station-deck.mjs' },
     ],
     scripts: [],
     textures: [],
@@ -216,6 +222,8 @@ await json('source.json', {
       ...new Set([
         'README.md',
         'reference-rights/sources.json',
+        'geometry-review.md',
+        'native-placement-diagnostic.json',
         ...(previous?.files.documents ?? []),
       ]),
     ],

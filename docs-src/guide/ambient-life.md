@@ -66,7 +66,7 @@ is the road surface height.
 
 | Field | What it holds |
 |---|---|
-| `ways[]` | `class` (`road`, `rail`, `path`, `air`, `water`), `subclass` (the OSM kind, for example `primary`, `residential`, `service`, `footway`, `tram`), `points`, and optionally `oneway`, `lanes`, `width`, `speed` (m/s), `layer`, `bridge`, `tunnel` |
+| `ways[]` | `class` (`road`, `rail`, `path`, `air`, `water`), `subclass` (the OSM kind, for example `primary`, `residential`, `service`, `footway`, `tram`), `points`, and optionally `oneway`, `lanes`, `width`, `speed` (m/s), `layer`, `bridge`, `tunnel`, `parking` |
 | `stations[]` | `id`, `at: [x, z]`, `kind` (`rail`, `bus` or `ferry`), `dwell` in seconds. Trains stop at the rail station nearest their track |
 | `signals[]` | `at: [x, z]` and `kind`. A `light` signalises the junction nearest the point. A `stop` or `yield` sign makes the arm it stands on give way |
 | `aerodromes[]` | `id`, `at: [x, z]`, `heading`, `length`. Some aircraft fly its approach and departure |
@@ -79,6 +79,16 @@ The network is built into a lane graph when it is added:
   Without `lanes`, the count follows the width. Lanes sit to the right of travel for right-hand
   traffic and to the left for left-hand traffic. One-way point order is unchanged; only lateral
   lane order and turn permissions mirror. Mixed-side networks retain each road's rule on export.
+- **Parked cars.** A road way's `parking` keeps that many metres of its width along one curb for
+  parked cars: positive the curb right of the points' direction, negative the left. The lanes
+  share the rest of the width, so they move off the parking curb and none drives through a parked
+  car. In map tiles, residential streets keep the 2.1 m lane along the curb where the terrain
+  surface parks cars ([Curbside parking](surface-rendering.md#curbside-parking)): each edge's
+  `parking` comes from molen-terrain's `curbParkingReserve`, and its side from
+  `curbParkingEdgeSide` where the whole joined line parks (`curbParkingLineSide`, as the surface
+  asks), so a street that changes curb along its length keeps its lanes centred. A baked document
+  keeps it. Each lane keeps at least `CURB_TRAFFIC_LANE` (2.5 m), room for a full-size pickup: on
+  an 8 m two-way street the two lanes share the 5.9 m beside the parking lane.
 - **Junctions.** Ways that share a point, cross, or end on another way at the same `layer` are
   joined. Different layers, and bridges over roads, never connect mid-way. Each lane gets a curved
   connector to every exit it may take, and movements that cross each other take turns.
@@ -323,6 +333,11 @@ a package's finest tiles as fine enough to read in the same way.
 the next agent id, walk on from there and leave like any other; with no `figure` their template
 dresses them for `type` and `seed`. It returns undefined off a walk lane or with pedestrians off.
 
+To take a body of your own along the network, such as a player's walker or a guided tour,
+`LaneFollower` from `@bendyline/molen-ambient/kernel` answers each step with the direction that
+keeps it on the route an ambient pedestrian would take from where it stands; see
+[Autopilot](autopilot.md#the-parts-for-your-own-hosts).
+
 `createAmbientRenderer` draws pedestrians with `AmbientFigures`, which a host can also use for its
 own characters: `update(walkers, camera, tick, tickRate)` takes `WalkerView`s (`id`, `figure`,
 `pos`, `rot`, `speed`, `since`, `hidden`), pools a skinned body per descriptor and poses it from
@@ -393,7 +408,8 @@ view.on('interact', ({ kind, id, claim }) => {
 ```
 
 `interaction.pedestrians` makes the interact key offer the nearest pedestrian in reach
-(`kind: 'pedestrian'`), and `view.actors.adopt(id, { id?, behaviour?, interactable? })` keeps it
+(`kind: 'pedestrian'`); `interaction.pedestrianPresets` narrows that to bodies of the listed
+figure presets (`['human.adult', 'human.elder']` leaves children out of a game's strangers), and `view.actors.adopt(id, { id?, behaviour?, interactable? })` keeps it
 where it stands with the same body. The agent leaves ambient life for good: it stops, the spawner
 no longer counts or removes it, and the actors draw it from then on, looking at the viewer and
 interactable unless the spec says otherwise. `adopt` returns undefined when the pedestrian has
@@ -429,7 +445,9 @@ drawn at most 62% opaque (`occupantGlassOpacity`) so that they show through it.
 A walker can take over a traffic car that has stopped (slower than 0.5 m/s), such as one waiting
 for them at the kerb. `EarthVehicles` counts it as a car in reach: `openDoor` and `enter` take it
 out of traffic and stand a drivable car of the same type and paint at its pose, and the agent
-leaves in the frame that car's model shows. Pass `vehicles.trafficSolids()` to `ambient.sync`
+leaves in the frame that car's model shows. That car stands where one is already drawn, so only
+other cars can refuse it (with 0.1 m to spare on each side), never the scene: a lane can run a
+wide car's side over the kerb or past a mailbox, where a new car would not be placed. Pass `vehicles.trafficSolids()` to `ambient.sync`
 with your other solids, so the cars queued behind it keep their gap until it drives off. A taken
 car nobody drove away rejoins traffic where it stopped once its model unloads (65 m away); one
 driven elsewhere stays parked there. Moving traffic is never boardable.

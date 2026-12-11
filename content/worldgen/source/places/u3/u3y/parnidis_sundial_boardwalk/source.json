@@ -1,0 +1,49 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.parnidis_sundial_boardwalk",
+  "kind": "static-structure",
+  "title": "Parnidis Sundial Immediate Boardwalk",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "models/boardwalk-layout.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.parnidis_sundial_boardwalk",
+        "output": "assets/places/u3/u3y/parnidis_sundial_boardwalk/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4d7daa96ce3a29244ec93c7a1e81e8a298459800dd9e11b62d31f489a34bb880"
+      }
+    ],
+    "generators": [
+      {
+        "id": "parnidis_sundial_boardwalk",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "boardwalk",
+        "path": "models/boardwalk.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

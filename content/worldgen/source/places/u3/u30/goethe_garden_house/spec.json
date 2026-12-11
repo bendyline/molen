@@ -1,0 +1,402 @@
+{
+  "id": "goethe_garden_house",
+  "planId": "goethe_garden_house",
+  "title": "Goethe’s Garden House, Weimar",
+  "assetId": "molen.worldgen.structure.goethe_garden_house",
+  "category": "landmark",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "wikidataId": "Q1534213",
+  "mapFeatureId": "way/29463016",
+  "referenceCoordinate": {
+    "longitude": 11.336748003959656,
+    "latitude": 50.97601300174591
+  },
+  "visualBrief": "Goethe’s Garden House has pale plaster walls, muted tan plant trellis and window frames, a steep weathered gray-brown hip roof, two shed dormers, an offset chimney and a tapered sandstone garden-corner buttress. The mapped rear entry faces its retained public approach.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u3/u30/goethe_garden_house/models/house.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.klassik-stiftung.de/goethes-gartenhaus/",
+    "https://whc.unesco.org/en/list/846/",
+    "https://www.openstreetmap.org/way/29463016",
+    "https://commons.wikimedia.org/wiki/File:Weimar_Goethe_Gartenhaus2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Goethes_Gartenhaus-0075.jpg"
+  ],
+  "geographicProposal": {
+    "id": "goethe-garden-house",
+    "title": "Goethe’s Garden House, Weimar",
+    "asset": "molen.worldgen.structure.goethe_garden_house",
+    "anchor": [
+      11.336748003959656,
+      50.97601300174591
+    ],
+    "heading": -1.163825541401909,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 217.12687672547963,
+    "bounds": [
+      11.336618003959655,
+      50.97592300174591,
+      11.336878003959656,
+      50.97610300174591
+    ],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "mapIdentity": {
+      "wikidata": "Q1534213",
+      "names": [
+        "Goethes Gartenhaus",
+        "Goethe’s Garden House, Weimar"
+      ],
+      "maxDistance": 5
+    },
+    "buildingCutout": {
+      "outline": [
+        [
+          -5.963724923179287,
+          3.9805264641532734
+        ],
+        [
+          -5.996468092945114,
+          -4.017737112475844
+        ],
+        [
+          6.050042027826964,
+          -3.943320815468992
+        ],
+        [
+          5.910139388842501,
+          3.9805264641532734
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "Replace only the exact independently mapped rectangular garden house. The garden, paths, gate, steps and other monuments remain stock map features."
+    },
+    "source": "https://www.openstreetmap.org/way/29463016",
+    "note": "The photographed southwest long facade is native +Z; the mapped rear entry is on -Z. Stock Terrarium supplies the ground contact. Roof proportions use ordinary daylight photographs.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:78ae112a56a26b8477de45b1b15940672116400aab2d19a7fb62827153d9bfd0"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.96
+      },
+      "timber": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "wood_painted_shingle",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_sandstone",
+        "roughness": 0.95
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.77,
+        "metallic": 0.2
+      },
+      "chimney": {
+        "slot": "trim",
+        "graph": "brick",
+        "roughness": 0.95
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "recessed-window-glass",
+        "roughness": 0.25,
+        "metallic": 0.12
+      }
+    },
+    "errorMeters": 0.45,
+    "module": "content/worldgen/source/places/u3/u30/goethe_garden_house/models/house.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "chimney": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "recessed-window-glass",
+            "roughness": 0.25,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.2
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "chimney": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "recessed-window-glass",
+            "roughness": 0.25,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.07
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "plaster": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.96
+          },
+          "timber": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "wood_painted_shingle",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.95
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.77,
+            "metallic": 0.2
+          },
+          "chimney": {
+            "slot": "trim",
+            "graph": "brick",
+            "roughness": 0.95
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "recessed-window-glass",
+            "roughness": 0.25,
+            "metallic": 0.12
+          }
+        },
+        "errorMeters": 0.025
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        4.5,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "southwest-garden-facade",
+      "position": [
+        0,
+        6,
+        29
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "hip-roof-dormers-and-buttress",
+      "position": [
+        22,
+        13,
+        30
+      ],
+      "lookAt": [
+        0,
+        4.8,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "rear-public-entry",
+      "position": [
+        8,
+        3,
+        -15
+      ],
+      "lookAt": [
+        -0.39891592653937136,
+        1.7,
+        -4
+      ],
+      "fov": 44
+    },
+    {
+      "name": "lime-plaster-timber-and-glass",
+      "position": [
+        4,
+        3.8,
+        13
+      ],
+      "lookAt": [
+        1,
+        3.5,
+        4
+      ],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Two mapped storeys; eaves, hip roof and dormer proportions estimated from the official daylight photographs. The PMTiles 8 m value is a generic two-storey building height, not a surveyed overall roof height.",
+    "The native rectangular wall envelope follows the quantized footprint within approximately 0.15 m. Ground contact uses the unmodified stock Terrarium slope, not a survey of the garden terrace.",
+    "The west garden facade, southeast return, rear entry and roof form use ordinary daylight references. Window depth, small rear fittings and the far northern lower opening are medium-fi exterior interpretations.",
+    "The independent garden gate, garden planting, retaining wall and steps, paths and Stone of Good Luck remain outside this house model. No interior or historical balcony is added.",
+    "The 2006 rear photograph and 2019 roof photograph establish construction and openings; the current official exterior and detail photographs control the pale plaster, muted timber and weathered gray-brown roof palette."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -6.34146785736084,
+      -0.6499999761581421,
+      -4.36273717880249
+    ],
+    "max": [
+      6.3950419425964355,
+      11.25,
+      4.630526542663574
+    ]
+  },
+  "size": [
+    12.736509799957275,
+    11.899999976158142,
+    8.993263721466064
+  ],
+  "mesh": {
+    "triangles": 9106,
+    "vertices": 18214,
+    "materials": 7,
+    "bytes": 769160,
+    "sha256": "sha256:1bce757e6c2167b55e6d4081ec8ce72987d8677bc31de1417d97027eb408f7a6"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_shingle",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

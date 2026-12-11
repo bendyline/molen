@@ -58,6 +58,15 @@ const KNOT = 1852 / 3600;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const round = (value, digits = 4) => Number(value.toFixed(digits));
 
+/**
+ * Power the airflow must supply to turn an idling piston engine at its governed speed, as a
+ * share of its rated power: friction, pumping against a closed throttle and the accessories
+ * come to about 2 bar of mean effective pressure, and a windmilling propeller delivers some
+ * 70% of what it takes from the air, so about 3 bar. An unsupercharged engine is rated near
+ * 10 bar and a supercharged one near twice that. Estimates.
+ */
+const motoringShare = (profile) => (profile.ratedDensityRatio < 0.9 ? 0.2 : 0.3);
+
 /** Bisect `knob` in [low, high] until measure(knob) reaches `target`; measure rises with knob. */
 function solve(low, high, target, measure, steps = 40) {
   let a = low;
@@ -635,7 +644,6 @@ export function tuneAircraftPerformance(id, spec) {
   // Stage 1: lift, from the stall speeds.
   configureLiftCurve(spec, w, fit, kind);
   w.flapDrag = fighter ? 0.065 : 0.075;
-  if (id.endsWith('p51d')) w.flapDrag = 0.035;
   for (const e of engines) {
     e.propulsion = p.propulsion;
     e.densityExponent =
@@ -692,7 +700,16 @@ export function tuneAircraftPerformance(id, spec) {
             2,
           ),
         };
-        e.windmillDrag = e.propellerControl || p.ratedDensityRatio < 1 ? 0.04 : 0.1;
+        // The idling propeller, by kind: estimates, replaced below where a glide is published.
+        // A piston engine's constant-speed propeller stands on its fine-pitch stop when slow,
+        // a disc as draggy as the fitted types' (0.09 to 0.26 for the four whose handbooks give
+        // a windmilling glide); past the speed where it reaches its governed speed the air can
+        // only put in what it takes to turn the idling engine. Turbine and diesel propellers
+        // keep their flight-idle estimate.
+        const governed = data.propeller === 'constant-speed' && !turbine;
+        e.windmillDrag = turbine ? 0.04 : governed ? 0.15 : 0.1;
+        if (governed) e.windmillPower = round(p.shaftPowerW * motoringShare(p), 0);
+        else delete e.windmillPower;
       }
     }
   }
@@ -800,23 +817,66 @@ export function tuneAircraftPerformance(id, spec) {
     }
     const glide = fit['glide-ratio'];
     if (glide && engines[0].propellerDiameter !== undefined) {
-      // A published power-off glide is steeper than the airframe's own by the drag of the
-      // idling propellers: that difference is theirs.
       const loaded = atMass(spec, glide.massKg);
-      const windmill = round(
-        solve(
-          0,
-          0.6,
-          -glide.value,
-          (drag) => {
-            for (const e of engines) e.windmillDrag = drag;
-            return -(steadyGlide(loaded, 0)?.ratio ?? 0);
-          },
-          12,
-        ),
-        3,
-      );
-      for (const e of engines) e.windmillDrag = windmill;
+      const lever = glide.propeller ?? 1;
+      if (lever < 1 && engines[0].propellerControl) {
+        // A glide published with the propeller lever back ("in high pitch") says what is left
+        // of the idling propeller's drag with its blades coarse. With the lever forward the
+        // class estimate stands: the handbook does not say.
+        const share = round(
+          solve(
+            0,
+            1,
+            -glide.value,
+            (coarse) => {
+              for (const e of engines)
+                e.propellerControl = { ...e.propellerControl, coarseWindmill: coarse };
+              return -(steadyGlide(loaded, 0, { propeller: lever })?.ratio ?? 0);
+            },
+            14,
+          ),
+          3,
+        );
+        for (const e of engines)
+          e.propellerControl = { ...e.propellerControl, coarseWindmill: share };
+      } else {
+        // A published power-off glide is steeper than the airframe's own by the drag of the
+        // idling propellers: that difference is theirs. Fitted on the fine-pitch disc, with
+        // the governor's relief out of the way.
+        const relief = engines.map((e) => e.windmillPower);
+        for (const e of engines) delete e.windmillPower;
+        const windmill = round(
+          solve(
+            0,
+            0.6,
+            -glide.value,
+            (drag) => {
+              for (const e of engines) e.windmillDrag = drag;
+              return -(steadyGlide(loaded, 0)?.ratio ?? 0);
+            },
+            12,
+          ),
+          3,
+        );
+        for (const e of engines) e.windmillDrag = windmill;
+        if (relief[0] !== undefined) {
+          // The governor's relief may not make a faster glide better than the published one:
+          // where the class estimate of the idling engine's power would, the engine takes more.
+          const fitted = steadyGlide(loaded, 0)?.ratio ?? glide.value;
+          const scale = solve(
+            1,
+            8,
+            -fitted,
+            (factor) => {
+              for (const [i, e] of engines.entries()) e.windmillPower = relief[i] * factor;
+              return -(steadyGlide(loaded, 0)?.ratio ?? 0);
+            },
+            12,
+          );
+          const kept = scale < 1.01 ? 1 : scale;
+          for (const [i, e] of engines.entries()) e.windmillPower = round(relief[i] * kept, 0);
+        }
+      }
     }
   }
   configureSurfaces(

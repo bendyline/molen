@@ -7,25 +7,25 @@
     "cutouts": "Alpha-test base-color maps remain textures. Audit records alphaTest but does not infer a no-mipmap policy from it."
   },
   "summary": {
-    "materials": 68,
+    "materials": 80,
     "baked": {
-      "textures": 193,
-      "baseLevelRgba8Bytes": 50593792,
-      "fullMipChainRgba8Bytes": 67458132
+      "textures": 225,
+      "baseLevelRgba8Bytes": 61341696,
+      "fullMipChainRgba8Bytes": 81788628
     },
-    "constantResponseChannels": 62,
-    "constantResponseChannelsBySlot": { "roughness": 50, "metalness": 12 },
+    "constantResponseChannels": 67,
+    "constantResponseChannelsBySlot": { "roughness": 53, "metalness": 14 },
     "afterConstantResponseFolding": {
-      "textures": 131,
-      "baseLevelRgba8Bytes": 34340864,
-      "fullMipChainRgba8Bytes": 45787644
+      "textures": 158,
+      "baseLevelRgba8Bytes": 42991616,
+      "fullMipChainRgba8Bytes": 57321944
     },
     "allChannelsAfterTheoreticalExactDeduplication": {
-      "textures": 158,
-      "baseLevelRgba8Bytes": 41418752,
-      "fullMipChainRgba8Bytes": 55224792
+      "textures": 189,
+      "baseLevelRgba8Bytes": 51904512,
+      "fullMipChainRgba8Bytes": 69205764
     },
-    "duplicateChannelGroups": 13
+    "duplicateChannelGroups": 12
   },
   "duplicateChannels": [
     {
@@ -51,10 +51,9 @@
         "molen.worldgen.material.concrete_plain#roughness",
         "molen.worldgen.material.gravel#roughness",
         "molen.worldgen.material.membrane#roughness",
-        "molen.worldgen.material.shingle_asphalt#roughness",
-        "molen.worldgen.material.siding_lap#roughness",
         "molen.worldgen.material.siding_shingle#roughness",
         "molen.worldgen.material.stone#roughness",
+        "molen.worldgen.material.stone_checker_fine#roughness",
         "molen.worldgen.material.stucco#roughness",
         "molen.worldgen.material.terracotta_screen#roughness",
         "molen.worldgen.material.tile_ceramic#roughness"
@@ -67,7 +66,9 @@
       "filter": "linear",
       "copies": [
         "molen.worldgen.material.brick_flemish#roughness",
-        "molen.worldgen.material.stone_ashlar#roughness"
+        "molen.worldgen.material.shingle_asphalt#roughness",
+        "molen.worldgen.material.stone_ashlar#roughness",
+        "molen.worldgen.material.timber_frame#roughness"
       ]
     },
     {
@@ -112,6 +113,7 @@
       "colorSpace": "linear",
       "filter": "linear",
       "copies": [
+        "molen.worldgen.material.metal_asanoha#roughness",
         "molen.worldgen.material.metal_expanded_diamond#roughness",
         "molen.worldgen.material.metal_perforated_round#roughness",
         "molen.worldgen.material.metal_perforated_round_open#roughness",
@@ -160,22 +162,12 @@
       ]
     },
     {
-      "sha256": "sha256:60e7ac415040e1758451f5ab48434e16c1aeb9d7a76aec1e7174e2cf00c4890a",
-      "dimensions": [256, 256],
-      "colorSpace": "linear",
-      "filter": "linear",
-      "copies": [
-        "molen.worldgen.material.window_grid#roughness",
-        "molen.worldgen.material.window_punched#roughness",
-        "molen.worldgen.material.window_sliding#roughness"
-      ]
-    },
-    {
       "sha256": "sha256:56dd024a671996fd8ea4222dec1f49cbd83813fc5bbe0d43fc7784ce1fec2739",
       "dimensions": [256, 256],
       "colorSpace": "linear",
       "filter": "linear",
       "copies": [
+        "molen.worldgen.material.tile_barrel#roughness",
         "molen.worldgen.material.wood_board_batten#roughness",
         "molen.worldgen.material.wood_vertical#roughness"
       ]
@@ -810,8 +802,50 @@
       ]
     },
     {
+      "id": "molen.worldgen.material.masonry_rubble",
+      "graphHash": "sha256:5aa68a8a2aa02f1335b0b3a292b0a3988ecda0b925ce62f863644f6d787e451b",
+      "repeatMeters": [1.8, 1.4],
+      "uvMode": "meters",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.masonry_rubble",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:d0951aaef64ac4cab5b4e51043b556326a92707d7f0fcd35a5e03b34c4738c2d",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.masonry_rubble",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:7a0309e35ddfa22832a47dd558f2ed7818ab52e06a0c9c65e1f0c35e12af9f86",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "G", "byte": 242, "scalar": 0.9490196078431372 }
+        },
+        {
+          "material": "molen.worldgen.material.masonry_rubble",
+          "slot": "normal",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:14594e59d35ced9a2a7532640367351b7220e8e22cf225d71477f0b303dfb52b",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
       "id": "molen.worldgen.material.membrane",
-      "graphHash": "sha256:1f5c0060cfb4a9e495e92459d29d48a3952a8555b5ec924a358e33cb25334ac5",
+      "graphHash": "sha256:e2f0fb4aa24f75d296c063c00cc5e533bc545dae394e630915c2c4092d1cc3e4",
       "repeatMeters": [4, 4],
       "uvMode": "meters",
       "channels": [
@@ -822,7 +856,7 @@
           "height": 256,
           "colorSpace": "srgb",
           "filter": "linear",
-          "sha256": "sha256:15306f4928ade51bcc90573c4ca16a3c2d3f48c4188e10061b202d34aa34381b",
+          "sha256": "sha256:c2b51eba920c32c58afe19a86e9455b73d3103465c27ed0cbe79bddaa903e9b5",
           "bytes": 262144,
           "fullMipChainBytes": 349524
         },
@@ -837,6 +871,49 @@
           "bytes": 262144,
           "fullMipChainBytes": 349524,
           "constantResponse": { "channel": "G", "byte": 224, "scalar": 0.8784313725490196 }
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.metal_asanoha",
+      "graphHash": "sha256:8a60eab752594eded558240d5c590fcd6a86f1643848b706f8c819578b0c3c4f",
+      "repeatMeters": [0.48, 0.27712812921102037],
+      "uvMode": "meters",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.metal_asanoha",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:3b98544c6d02752d640ce7823af5e36733aace3d3bc9d1fca6928c87e1bbcb08",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.metal_asanoha",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:c96b1376b73708d62410c2ddbd20ddedafd4f222ef5e07ad97526fd933a0e9c3",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "G", "byte": 128, "scalar": 0.5019607843137255 }
+        },
+        {
+          "material": "molen.worldgen.material.metal_asanoha",
+          "slot": "metalness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:2f51d99f970a7ee92462a2fec8054f7d10764e466505cc2380c8d53cb13a3cc8",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "B", "byte": 26, "scalar": 0.10196078431372549 }
         }
       ]
     },
@@ -1216,6 +1293,49 @@
       ]
     },
     {
+      "id": "molen.worldgen.material.metal_rosette_screen",
+      "graphHash": "sha256:44cc3c7626ac2174a2ef7b02a3947f07de6b56a4d38c8e762160d1d71e1a583f",
+      "repeatMeters": [2, 2],
+      "uvMode": "meters",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.metal_rosette_screen",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:3e38fa8e8f13012baa7753e5a20ce4d5b7bf5d6964ba2d665a04d428a2bf6ba6",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.metal_rosette_screen",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:e2f0173083693740cb30a18a68540c619dc9d67e1132da92696c33a0e5d65c88",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "G", "byte": 166, "scalar": 0.6509803921568628 }
+        },
+        {
+          "material": "molen.worldgen.material.metal_rosette_screen",
+          "slot": "metalness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:396722d44b3efae88f98a7d339ac2b7ff3378c61e969360f94dfff20ec8bb90b",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "B", "byte": 13, "scalar": 0.050980392156862744 }
+        }
+      ]
+    },
+    {
       "id": "molen.worldgen.material.metal_stainless",
       "graphHash": "sha256:6804ba9953e040491f85ca3df60c3bbd8fa467d732f00a28612b60e0e04a88f3",
       "repeatMeters": [1, 1],
@@ -1481,7 +1601,7 @@
     },
     {
       "id": "molen.worldgen.material.shingle_asphalt",
-      "graphHash": "sha256:73a3f02b121e44d9bb73178f844557d930d14778d9f668dbd5c6eb1078a3d45e",
+      "graphHash": "sha256:73760f6a9618101f4fadad8ae88f5f43c8e443354b699aca55509678ca913d86",
       "repeatMeters": [1.8, 2.1],
       "uvMode": "meters",
       "channels": [
@@ -1492,7 +1612,7 @@
           "height": 256,
           "colorSpace": "srgb",
           "filter": "linear",
-          "sha256": "sha256:48bbcdfe7f02968ece9d3602042396f0676098a8e73d339ffbdb82515838c86f",
+          "sha256": "sha256:385db1c73c1646ae320924ebe995616b554e17f551a99d1334bc83d61410c54a",
           "bytes": 262144,
           "fullMipChainBytes": 349524
         },
@@ -1503,10 +1623,21 @@
           "height": 256,
           "colorSpace": "linear",
           "filter": "linear",
-          "sha256": "sha256:57109858f72fe8d2326704cded289244d6887128b2bb1ab55eb5fb82e47fc2b4",
+          "sha256": "sha256:6ed9398ed73864345d644d5f4c90c1ec41ba54035f06fc966aa623c3e468a119",
           "bytes": 262144,
           "fullMipChainBytes": 349524,
-          "constantResponse": { "channel": "G", "byte": 224, "scalar": 0.8784313725490196 }
+          "constantResponse": { "channel": "G", "byte": 230, "scalar": 0.9019607843137255 }
+        },
+        {
+          "material": "molen.worldgen.material.shingle_asphalt",
+          "slot": "normal",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:c071e77e55fe72a748a6b8f4bf5cbe319ac9d7ec72d374efa289958201b9a437",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
         }
       ]
     },
@@ -1554,32 +1685,43 @@
     },
     {
       "id": "molen.worldgen.material.siding_lap",
-      "graphHash": "sha256:218b4aab3ec96607f5753689efb1f47f39dabc80a71e6c0171a7d46f54a56c90",
+      "graphHash": "sha256:cb8526059f554a7d166d227f1986da2b0a209910f6ca0658ef961e617e3b0d4f",
       "repeatMeters": [2, 1.6],
       "uvMode": "meters",
       "channels": [
         {
           "material": "molen.worldgen.material.siding_lap",
           "slot": "baseColor",
-          "width": 256,
-          "height": 256,
+          "width": 512,
+          "height": 512,
           "colorSpace": "srgb",
           "filter": "linear",
-          "sha256": "sha256:6aa3837a4ecf67eeeb91901a891c3f8adc4dc3a579529eec3fef54b442eb0e0e",
-          "bytes": 262144,
-          "fullMipChainBytes": 349524
+          "sha256": "sha256:9e5a961c9270d62dd4e47fbdf183fcee71fa4d40ce27499fc2e0e0c6ffeb5ac4",
+          "bytes": 1048576,
+          "fullMipChainBytes": 1398100
         },
         {
           "material": "molen.worldgen.material.siding_lap",
           "slot": "roughness",
-          "width": 256,
-          "height": 256,
+          "width": 512,
+          "height": 512,
           "colorSpace": "linear",
           "filter": "linear",
-          "sha256": "sha256:57109858f72fe8d2326704cded289244d6887128b2bb1ab55eb5fb82e47fc2b4",
-          "bytes": 262144,
-          "fullMipChainBytes": 349524,
+          "sha256": "sha256:642f54eb0929386a06078874e943bce9e1315d36f43dc414a528631b302819a8",
+          "bytes": 1048576,
+          "fullMipChainBytes": 1398100,
           "constantResponse": { "channel": "G", "byte": 224, "scalar": 0.8784313725490196 }
+        },
+        {
+          "material": "molen.worldgen.material.siding_lap",
+          "slot": "normal",
+          "width": 512,
+          "height": 512,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:4d1ee713974061355179870c7d151e8e99ccd94ab48be202aaba7a8146ffb509",
+          "bytes": 1048576,
+          "fullMipChainBytes": 1398100
         }
       ]
     },
@@ -1809,6 +1951,37 @@
           "sha256": "sha256:8d1708c05d0eee66482740c708bc30f1bfc8bd53d390baedefd994e187245d7c",
           "bytes": 262144,
           "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.stone_checker_fine",
+      "graphHash": "sha256:5d74d021fc838311b97ac58d4af8e1502adeac75655f941d93482130df8d2543",
+      "repeatMeters": [0.2, 0.2],
+      "uvMode": "meters",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.stone_checker_fine",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:a93b51b93c48b0c9134df308cac4acfabf256f00431d2c84123594cd7bedb423",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.stone_checker_fine",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:57109858f72fe8d2326704cded289244d6887128b2bb1ab55eb5fb82e47fc2b4",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "G", "byte": 224, "scalar": 0.8784313725490196 }
         }
       ]
     },
@@ -2186,7 +2359,7 @@
     },
     {
       "id": "molen.worldgen.material.storefront",
-      "graphHash": "sha256:b76d86e5da521e687b3c8432f5694f29c331c5df0d4b06ddc5177d18bd8839f0",
+      "graphHash": "sha256:a1dddce23b05e1aee41f38fcbf4a1d994284e65c3992839b31ee9f9a3158a4a7",
       "repeatMeters": [1, 1],
       "uvMode": "cell",
       "channels": [
@@ -2197,7 +2370,7 @@
           "height": 256,
           "colorSpace": "srgb",
           "filter": "linear",
-          "sha256": "sha256:b9a5c16511e8ce5b1d6ed0a0c9223944abf7b1e0486eba61df7b0c6b50ab40ad",
+          "sha256": "sha256:96c1d9dce9ed4c6032bd0185af7ff86a4a9012401da5a36dbc16084c7d369d4c",
           "bytes": 262144,
           "fullMipChainBytes": 349524
         },
@@ -2208,10 +2381,9 @@
           "height": 256,
           "colorSpace": "linear",
           "filter": "linear",
-          "sha256": "sha256:d7552c455327b2d63212dd884eb7eb6180d73e3238fa2b54d98e627020fe8da1",
+          "sha256": "sha256:874b1e552341a2de33578298e6270b0ac1c3fb3a730a0c8d32a2f726fffb962a",
           "bytes": 262144,
-          "fullMipChainBytes": 349524,
-          "constantResponse": { "channel": "G", "byte": 56, "scalar": 0.2196078431372549 }
+          "fullMipChainBytes": 349524
         }
       ]
     },
@@ -2325,6 +2497,48 @@
           "colorSpace": "linear",
           "filter": "linear",
           "sha256": "sha256:4eb3d1c4ba33fb2166cd1f122f0639330251694492e890eac8252f1b5b6e7f7a",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.tile_barrel",
+      "graphHash": "sha256:ba0f55c92c1f5038fb70f653943d8582e6b11b9c67a8660698852a3d17e1de04",
+      "repeatMeters": [2, 2.4],
+      "uvMode": "meters",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.tile_barrel",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:ecbeb068e4f899acb88a1f2f993e3726908ab8cfd45e278bd61609f9fbc402bd",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.tile_barrel",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:56dd024a671996fd8ea4222dec1f49cbd83813fc5bbe0d43fc7784ce1fec2739",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "G", "byte": 219, "scalar": 0.8588235294117647 }
+        },
+        {
+          "material": "molen.worldgen.material.tile_barrel",
+          "slot": "normal",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:0018b500d2629e25920e77624483a52c111df9523bd8efaa9efa9bde868660f9",
           "bytes": 262144,
           "fullMipChainBytes": 349524
         }
@@ -2488,8 +2702,122 @@
       ]
     },
     {
+      "id": "molen.worldgen.material.tile_pantile",
+      "graphHash": "sha256:7b941ce1226107a254f17b968e3a2fcd7146a24ccfe57d9241d30679bf5f6958",
+      "repeatMeters": [2.4, 2],
+      "uvMode": "meters",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.tile_pantile",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:6a832af2a3334665067f8d6037101f440de4ec361519c6325fc1163598b59e73",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.tile_pantile",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:975117e611d0bfcca17f455452a59e2e9da1bce6950df94f78c0d194b4f6dd41",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "G", "byte": 204, "scalar": 0.8 }
+        },
+        {
+          "material": "molen.worldgen.material.tile_pantile",
+          "slot": "normal",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:5816a1c701ad63d1403e9a12d3601727bd97b688828a8a901601a437ac3b17c6",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.timber_frame",
+      "graphHash": "sha256:1c95adbde3f5cd9c9b40d734785f480b188ff58dc8b664c87c5e00df2a9d4638",
+      "repeatMeters": [3.6, 2.8],
+      "uvMode": "meters",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.timber_frame",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:cae9cfe44cb36d5777a8158992d173827e598a83b6cdcc23737f65f0f3ffbb7d",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.timber_frame",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:6ed9398ed73864345d644d5f4c90c1ec41ba54035f06fc966aa623c3e468a119",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524,
+          "constantResponse": { "channel": "G", "byte": 230, "scalar": 0.9019607843137255 }
+        },
+        {
+          "material": "molen.worldgen.material.timber_frame",
+          "slot": "normal",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:7eecb39236594dc537cc07a6760b00335764d6a97e52a5d5c4320876cf6be99a",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.window_casement",
+      "graphHash": "sha256:245b6dc76027855b3367bd6a761918a06729d9283fa85b962fd528f9239782fd",
+      "repeatMeters": [1, 1],
+      "uvMode": "cell",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.window_casement",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:114091bed6662bd08fc59dcddbbb6e386e30115b29ccab13bea564321745b8ab",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.window_casement",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:7fa10dc558e7ddf0683fbea5d34023d633591e67088a5edb2bc2c65b3ea06b17",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
       "id": "molen.worldgen.material.window_grid",
-      "graphHash": "sha256:be487d8aaf9268a0dd9682d3dd86bfb960e24a92a2dc288c117610c335aa3b85",
+      "graphHash": "sha256:80f75bbb3a51e352bdb5f36747b7f8035c80b83052d1a58366b2a09d1dd56cc2",
       "repeatMeters": [1, 1],
       "uvMode": "cell",
       "channels": [
@@ -2500,7 +2828,7 @@
           "height": 256,
           "colorSpace": "srgb",
           "filter": "linear",
-          "sha256": "sha256:55e941ee51e90650d0c3d7a10843fdb1061b6ba5525cb49ab89192ece3f5f563",
+          "sha256": "sha256:a86541e91d65370178b32ec7b3bfedf9784022d019f70192827580f83743b812",
           "bytes": 262144,
           "fullMipChainBytes": 349524
         },
@@ -2511,16 +2839,105 @@
           "height": 256,
           "colorSpace": "linear",
           "filter": "linear",
-          "sha256": "sha256:60e7ac415040e1758451f5ab48434e16c1aeb9d7a76aec1e7174e2cf00c4890a",
+          "sha256": "sha256:eba341ee4a26c1aba9e98f8e819b7711dcbd4f9ed60a9973116db362a5714705",
           "bytes": 262144,
-          "fullMipChainBytes": 349524,
-          "constantResponse": { "channel": "G", "byte": 77, "scalar": 0.30196078431372547 }
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.window_grid_emerald",
+      "graphHash": "sha256:1931cbd8b7591e99aea528f73e21f1abbad314c192c487e295eec6b2378e6e5f",
+      "repeatMeters": [1, 1],
+      "uvMode": "cell",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.window_grid_emerald",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:57a3f883e8676c1199d76199de0c2e09cf0151e79acabffe8a120745c82256e2",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.window_grid_emerald",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:29d2a8c738057d6d27bc89a5627f6f92f13d945ed3c08874039a2904cb975c7b",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.window_grid_gold",
+      "graphHash": "sha256:9ebfb4346b0fe59a90f0287ebe6a1a991cef84cf90df5fd2504628220abb70ca",
+      "repeatMeters": [1, 1],
+      "uvMode": "cell",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.window_grid_gold",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:d87ac0680ebce3743b47cbff044094d9bd972957b508b684c5780525e78a1b1a",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.window_grid_gold",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:af366083affb4faee231ff9e150b51e78f9002b9aa96011ce23f80ba1918575f",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.window_louvre",
+      "graphHash": "sha256:fc8d119e5ee1e2fe4315816f8894f6957863d525a765d392071dbf58ce0866bc",
+      "repeatMeters": [1, 1],
+      "uvMode": "cell",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.window_louvre",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:ccd5be0eec22ef3ee5ac21ec13740b7de8e635f5cde501d694413b80034a819f",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.window_louvre",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:2afed5f01230b678d471f4cc356ce0da2566ee2f527cec6520d880bbff2d41a7",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
         }
       ]
     },
     {
       "id": "molen.worldgen.material.window_punched",
-      "graphHash": "sha256:da57893236a1bc93b1066dc41e3b3cf62a5c5def6b27f0517a6ef90c48acc393",
+      "graphHash": "sha256:cc34da0c3f201320973e6000d3871295f88255e6ac6c8282bad935061b714fdc",
       "repeatMeters": [1, 1],
       "uvMode": "cell",
       "channels": [
@@ -2531,7 +2948,7 @@
           "height": 256,
           "colorSpace": "srgb",
           "filter": "linear",
-          "sha256": "sha256:1c8d7864a6fd5b93e68e292e02b7bbaf6053dd1fef568f606a3f94573b8c3414",
+          "sha256": "sha256:d7a057780f8e08a4cb015bd0731754cd6516c0a5413c7c289b58c7dcdc94d655",
           "bytes": 262144,
           "fullMipChainBytes": 349524
         },
@@ -2542,16 +2959,45 @@
           "height": 256,
           "colorSpace": "linear",
           "filter": "linear",
-          "sha256": "sha256:60e7ac415040e1758451f5ab48434e16c1aeb9d7a76aec1e7174e2cf00c4890a",
+          "sha256": "sha256:3c16d57623735a49e256fc95199a0d79d5e9e70454d85286d22c481e7d19797a",
           "bytes": 262144,
-          "fullMipChainBytes": 349524,
-          "constantResponse": { "channel": "G", "byte": 77, "scalar": 0.30196078431372547 }
+          "fullMipChainBytes": 349524
+        }
+      ]
+    },
+    {
+      "id": "molen.worldgen.material.window_sash",
+      "graphHash": "sha256:765aeb479b9d9000dd14005956e91824b66b6e1d1ddf96caba78c558b71fcf81",
+      "repeatMeters": [1, 1],
+      "uvMode": "cell",
+      "channels": [
+        {
+          "material": "molen.worldgen.material.window_sash",
+          "slot": "baseColor",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb",
+          "filter": "linear",
+          "sha256": "sha256:8efcd515c8a533d03048dd9c6fa85202a34fb03ad8a53964f6c91f5a3d25c521",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
+        },
+        {
+          "material": "molen.worldgen.material.window_sash",
+          "slot": "roughness",
+          "width": 256,
+          "height": 256,
+          "colorSpace": "linear",
+          "filter": "linear",
+          "sha256": "sha256:3319a0c111449caedc8f693160a9dc61023fde8ce53092b59dbc8f47feb63ff8",
+          "bytes": 262144,
+          "fullMipChainBytes": 349524
         }
       ]
     },
     {
       "id": "molen.worldgen.material.window_sliding",
-      "graphHash": "sha256:89f66d3b9f48bf4b32082e7656571bcae598b798856bb8b2b2b9070117f3338c",
+      "graphHash": "sha256:155ef84fc6518e33b1fa659dbda0bef5504eee0d8a7c1de9fa1b241eb753ebf6",
       "repeatMeters": [1, 1],
       "uvMode": "cell",
       "channels": [
@@ -2562,7 +3008,7 @@
           "height": 256,
           "colorSpace": "srgb",
           "filter": "linear",
-          "sha256": "sha256:00dce02fcaede520b7a9e48e77b0ddac6ee78efa08420c6639e80794ae719438",
+          "sha256": "sha256:c05a52ef26a50a0e9f4dafb095883b97c565f4a4b436583c989cf671ba6ba4ea",
           "bytes": 262144,
           "fullMipChainBytes": 349524
         },
@@ -2573,10 +3019,9 @@
           "height": 256,
           "colorSpace": "linear",
           "filter": "linear",
-          "sha256": "sha256:60e7ac415040e1758451f5ab48434e16c1aeb9d7a76aec1e7174e2cf00c4890a",
+          "sha256": "sha256:b6fcb7c93123624c6272131d58135ff987e6198fb0a687bc9e99184e73f06bae",
           "bytes": 262144,
-          "fullMipChainBytes": 349524,
-          "constantResponse": { "channel": "G", "byte": 77, "scalar": 0.30196078431372547 }
+          "fullMipChainBytes": 349524
         }
       ]
     },

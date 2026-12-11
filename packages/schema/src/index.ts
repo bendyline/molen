@@ -114,6 +114,7 @@ export type {
   InputControlBinding,
   InputControlCalibration,
   InputDeviceSettings,
+  InputKeyboardSettings,
   InputModeSettings,
   InputSettings,
 } from './controllers';
@@ -127,6 +128,20 @@ export {
   inputSettingsIssues,
   inputSettingsSchema,
 } from './controllers';
+export type { ConvectionCell, ConvectionColumn, ConvectionSample } from './convection';
+export {
+  CONVECTION_MODULATION,
+  CONVECTION_WAVES,
+  cloudPatternOffset,
+  convectionAt,
+  convectionCells,
+  convectionCellsNear,
+  convectionField,
+  convectionModulation,
+  convectionThreshold,
+  convectionThresholdSlope,
+  convectionTopMin,
+} from './convection';
 export type { EnvironmentPresetName, EnvironmentPresetValues } from './environment-presets';
 export {
   ENVIRONMENT_PRESET_NAMES,
@@ -321,12 +336,18 @@ export type {
   VehicleData,
   VehicleKind,
   VehiclePlacement,
+  VehiclePlateMount,
   VehiclePowertrainSpec,
   VehicleSpec,
   VehicleVisualSpec,
 } from './vehicles';
 export type {
+  CloudSheetData,
   CloudType,
+  HighCloudType,
+  MiddleCloudType,
+  ResolvedCloudSheet,
+  ResolvedClouds,
   ResolvedSnowCover,
   ResolvedWeather,
   SnowCoverData,
@@ -335,6 +356,7 @@ export type {
   WeatherProfile,
 } from './weather';
 export {
+  cumulusBaseAltitude,
   resolveSnowCover,
   resolveWeather,
   snowCoverAt,

@@ -13,6 +13,7 @@ const factories = vi.hoisted(() => ({
   canvasDepthIsFloat: vi.fn(),
   centroidLogDepth: vi.fn(),
   depthTarget: vi.fn(),
+  listenerRelease: vi.fn(),
 }));
 
 vi.mock('three', async (importOriginal) => ({
@@ -26,6 +27,11 @@ vi.mock('../src/three/depth-target', () => ({
   FloatDepthTarget: { create: factories.depthTarget },
 }));
 vi.mock('../src/three/webgpu-driver', () => ({ createWebGpuDriver: factories.webgpu }));
+// The real one wraps the renderer's methods, which these tests replace with spies.
+vi.mock('../src/three/renderer-listeners', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/three/renderer-listeners')>()),
+  installRendererListenerRelease: factories.listenerRelease,
+}));
 vi.mock('../src/three/sky-reflections', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/three/sky-reflections')>()),
   createWebGlSkyReflectionFilter: factories.reflections,
@@ -51,9 +57,13 @@ function fakeDriver() {
     compile: vi.fn((_object: THREE.Object3D) => new Set<THREE.Material>()),
     properties: { get: vi.fn((_material: THREE.Material) => ({})) },
     render: vi.fn(),
+    // Three calls it for each draw inside `render`; a reflection face's hold wraps it.
+    renderBufferDirect: vi.fn(),
     info: { reset: vi.fn(), autoReset: true, render: { calls: 0, triangles: 0 } },
     autoClear: true,
     getRenderTarget: vi.fn(() => null),
+    getActiveCubeFace: vi.fn(() => 0),
+    getActiveMipmapLevel: vi.fn(() => 0),
     setRenderTarget: vi.fn(),
     getContext: vi.fn(() => gl),
     domElement: {} as HTMLCanvasElement,
@@ -88,6 +98,7 @@ describe('renderer backend selection', () => {
     factories.canvasDepthIsFloat.mockReset();
     factories.centroidLogDepth.mockReset();
     factories.depthTarget.mockReset();
+    factories.listenerRelease.mockReset();
     // SwiftShader's canvas depth: floating point, where reversed depth holds.
     factories.canvasDepthIsFloat.mockReturnValue(true);
     webgl = fakeDriver();
@@ -217,6 +228,12 @@ describe('renderer backend selection', () => {
     renderer.setWeather({ visibility: 500 });
     expect(renderer.weather).toBe(effect);
     renderer.render();
+    // Fog with no cloud above it still takes the sun's beam: no sharp shadows in fog.
+    expect(sunlight.intensity).toBeLessThan(initialIntensity * 0.01);
+    webgl.render.mockImplementation((scene: THREE.Scene) => expect(scene.fog).toBe(fog));
+    renderer.setWeather({ visibility: 30000 });
+    expect(renderer.weather).toBe(effect);
+    renderer.render();
     expect(sunlight.intensity).toBe(initialIntensity);
     renderer.setWeather(undefined);
     webgl.render.mockImplementation((scene: THREE.Scene) => expect(scene.fog).toBe(fog));
@@ -334,6 +351,114 @@ describe('renderer backend selection', () => {
     await ready;
     mesh.geometry.dispose();
     material.dispose();
+    renderer.dispose();
+  });
+
+  it('leaves out of a reflection face what has no program linked for it, building it after', async () => {
+    const renderer = await Renderer.create({ backend: 'webgl' });
+    const hold = (renderer as unknown as { holdUnbuiltCaptures(): () => void }).holdUnbuiltCaptures;
+    const material = new THREE.MeshStandardMaterial();
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material);
+    renderer.scene.add(mesh);
+    const draw = webgl.renderBufferDirect;
+    let linked = false;
+    const program = { program: {}, isReady: () => linked };
+    const state: { currentProgram?: typeof program } = {};
+    webgl.properties.get.mockImplementation(() => state);
+    webgl.compile.mockImplementation(() => {
+      state.currentProgram = program;
+      return new Set<THREE.Material>([material]);
+    });
+    const face = (): void => {
+      const release = hold.call(renderer);
+      webgl.renderBufferDirect(
+        renderer.camera,
+        renderer.scene,
+        mesh.geometry,
+        material,
+        mesh,
+        null,
+      );
+      // A shadow pass draws without a scene: not the face's to hold back.
+      webgl.renderBufferDirect(renderer.camera, null, mesh.geometry, material, mesh, null);
+      release();
+    };
+
+    // Unbuilt: left out, then built once the face is drawn, for a plain target, put back after.
+    face();
+    expect(draw).toHaveBeenCalledOnce();
+    expect(draw.mock.calls[0]?.[1]).toBeNull();
+    expect(webgl.compile).toHaveBeenCalledOnce();
+    expect(webgl.compile.mock.calls[0]?.[0]).toBe(mesh);
+    const targets = webgl.setRenderTarget.mock.calls.map(([target]) => target);
+    expect(targets.at(-2)).toBeInstanceOf(THREE.WebGLRenderTarget);
+    expect(targets.at(-1)).toBeNull();
+    expect(webgl.renderBufferDirect).toBe(draw);
+
+    // Still linking: left out again, and not built twice.
+    face();
+    expect(draw).toHaveBeenCalledTimes(2);
+    expect(webgl.compile).toHaveBeenCalledOnce();
+
+    // Linked: drawn.
+    linked = true;
+    face();
+    expect(draw).toHaveBeenCalledTimes(4);
+    expect(draw.mock.calls[2]?.[4]).toBe(mesh);
+    expect(webgl.compile).toHaveBeenCalledOnce();
+    mesh.geometry.dispose();
+    material.dispose();
+    renderer.dispose();
+  });
+
+  it('builds a reflection face its program again once the material changed, not for a two-pass draw', async () => {
+    const renderer = await Renderer.create({ backend: 'webgl' });
+    const hold = (renderer as unknown as { holdUnbuiltCaptures(): () => void }).holdUnbuiltCaptures;
+    const glass = new THREE.MeshStandardMaterial();
+    const veil = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide });
+    const meshes = [glass, veil].map((material) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material);
+      renderer.scene.add(mesh);
+      return mesh;
+    });
+    const draw = webgl.renderBufferDirect;
+    const program = { program: {}, isReady: () => true };
+    webgl.properties.get.mockImplementation(() => ({ currentProgram: program }));
+    webgl.compile.mockImplementation((mesh: THREE.Mesh) => new Set([mesh.material]));
+    /** One face drawing both; what it drew. */
+    const face = (): THREE.Material[] => {
+      draw.mockClear();
+      const release = hold.call(renderer);
+      for (const mesh of meshes)
+        webgl.renderBufferDirect(
+          renderer.camera,
+          renderer.scene,
+          mesh.geometry,
+          mesh.material,
+          mesh,
+          null,
+        );
+      release();
+      return draw.mock.calls.map((call) => call[3] as THREE.Material);
+    };
+    expect(face()).toEqual([]);
+    expect(face()).toEqual([glass, veil]);
+    expect(webgl.compile).toHaveBeenCalledTimes(2);
+    // A streamed texture arrives: the glass's program for the face changes. Built off the draw.
+    glass.map = new THREE.Texture();
+    glass.needsUpdate = true;
+    expect(face()).toEqual([veil]);
+    expect(webgl.compile).toHaveBeenCalledTimes(3);
+    expect(face()).toEqual([glass, veil]);
+    // Three bumps a transparent double-sided material's version twice a draw: not a change.
+    veil.needsUpdate = true;
+    veil.needsUpdate = true;
+    expect(face()).toEqual([glass, veil]);
+    expect(webgl.compile).toHaveBeenCalledTimes(3);
+    for (const mesh of meshes) mesh.geometry.dispose();
+    glass.map?.dispose();
+    glass.dispose();
+    veil.dispose();
     renderer.dispose();
   });
 
@@ -569,6 +694,56 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
+  it('shows again a geometry-switch LOD child it held back once that child is prepared', async () => {
+    // Like molen-worldgen's plant groups (a PlacementSetGroup of InstancedSetSwitch sets): the
+    // LOD's own update shows or hides a child only when the child crosses its range, so it never
+    // shows again a child it did not hide itself. Left hidden by the guard, a tile's trees stayed
+    // invisible for the session.
+    const renderer = await Renderer.create({ admission: { schedule: () => {}, maxJobs: 1 } });
+    const mesh = new THREE.InstancedMesh(
+      new THREE.BoxGeometry(),
+      new THREE.MeshStandardMaterial(),
+      2,
+    );
+    const lod = new THREE.LOD().add(mesh);
+    let inRange = false;
+    mesh.visible = false;
+    lod.update = (camera) => {
+      const near = camera.position.z < -500;
+      if (near === inRange) return;
+      inRange = near;
+      mesh.visible = near;
+    };
+    const tile = new THREE.Group();
+    tile.position.z = -1000;
+    renderer.worldRoot.add(tile);
+    await renderer.prepareObject(lod, new AbortController().signal, tile);
+    expect(webgpu.compileAsync).not.toHaveBeenCalled();
+    tile.add(lod);
+    // The camera comes into range before the mesh is prepared: held back, not drawn half-built.
+    renderer.camera.position.z = -1000;
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(false);
+    renderer.admission.flush();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    // Prepared: shown again by the guard, which then lets the LOD's own update run alone.
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(true);
+    expect(Object.hasOwn(lod, 'update')).toBe(true);
+    expect(webgpu.compileAsync).toHaveBeenCalledOnce();
+    // Out of range and back: the LOD's own logic decides again.
+    renderer.camera.position.z = 0;
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(false);
+    renderer.camera.position.z = -1000;
+    lod.update(renderer.camera);
+    expect(mesh.visible).toBe(true);
+    mesh.dispose();
+    mesh.geometry.dispose();
+    (mesh.material as THREE.Material).dispose();
+    renderer.dispose();
+  });
+
   it('drops queued preparation once every caller waiting for it has aborted', async () => {
     const renderer = await Renderer.create({ admission: { schedule: () => {} } });
     const geometry = new THREE.BoxGeometry(),
@@ -651,6 +826,8 @@ describe('renderer backend selection', () => {
     expect(renderer.three).toBe(webgl);
     expect(renderer.fallbackReason).toBeUndefined();
     expect(factories.webgpu).not.toHaveBeenCalled();
+    // A disposed renderer must not stay reachable from materials it shared with other views.
+    expect(factories.listenerRelease).toHaveBeenCalledExactlyOnceWith(webgl);
     expect(factories.webgl).toHaveBeenCalledWith(
       expect.objectContaining({ canvas, antialias: true }),
     );
@@ -829,6 +1006,7 @@ describe('renderer backend selection', () => {
       }),
     );
     expect(factories.depthTarget).toHaveBeenCalledExactlyOnceWith(webgl, false);
+    expect(factories.listenerRelease.mock.calls).toEqual([[webgl], [replacement]]);
     // Reset before disposing: the reset returns clip control to three's default, which the
     // replacement on the same context assumes. Depth was reversed again for the target that
     // could not be built, so the reset that counts is the one after that.

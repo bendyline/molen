@@ -4,7 +4,7 @@ import { generateInteriorGeometry } from '../../src/kernel/interior-geometry';
 import { generateInteriorPlan, interiorRectFits } from '../../src/kernel/interior-plan';
 import { createInteriorSite, interiorToWorld } from '../../src/kernel/interior-site';
 import type { InteriorSite } from '../../src/kernel/interior-types';
-import { FLAT_GROUND, type Vec2 } from '../../src/kernel/types';
+import { FLAT_GROUND, type HeightSampler, type Vec2 } from '../../src/kernel/types';
 import { INTERIORS } from '../helpers/content';
 import { SHAPES } from '../helpers/shapes';
 
@@ -164,5 +164,89 @@ describe('deterministic inferred interiors', () => {
       ).toBeUndefined();
     const p = interiorToWorld(s, [0, 1]);
     expect(p[0]).toBeCloseTo(s.entrance[0] + s.inward[0]);
+  });
+});
+
+describe('doors and stoops on sloping ground', () => {
+  const outline: Vec2[] = [
+    [0, 0],
+    [30, 0],
+    [30, 24],
+    [0, 24],
+  ];
+  const ground = (height: (x: number, z: number) => number): HeightSampler => ({
+    ...FLAT_GROUND,
+    sampleHeight: height,
+  });
+  // A shop whose sign is in the middle of the frontage along z = 0; its floor stands level with
+  // the highest ground under it, as a building with an interior does.
+  const shop = (sampler: HeightSampler, floor: number): InteriorSite => {
+    const value = createInteriorSite(
+      {
+        identity: 'hill-shop',
+        labels: ['supermarket'],
+        outline,
+        storefronts: [{ identity: 's', at: [15, -1], signModel: 'sign', accent: '#ffffff' }],
+      },
+      INTERIORS,
+      outline,
+      [],
+      floor,
+      floor + 3.4,
+      sampler,
+    );
+    if (!value) throw new Error('Fixture has no entrance');
+    return value;
+  };
+  const door = (s: InteriorSite) => {
+    const opening = s.openings.find((o) => o.kind === 'door');
+    if (!opening) throw new Error('No door');
+    return opening;
+  };
+
+  it('keeps a door where it was wanted, flush, on level ground', () => {
+    const s = shop(FLAT_GROUND, 0);
+    expect((door(s).start + door(s).end) / 2).toBeCloseTo(15, 6);
+    expect(s.stoop).toBeUndefined();
+    expect(s.access).toEqual([]);
+  });
+
+  it('moves a door up a street that climbs along its frontage, with a few steps to it', () => {
+    const climbing = ground((x) => 0.15 * x);
+    const s = shop(climbing, 4.5);
+    const d = door(s);
+    expect(d.edge).toBe(0);
+    // Halfway along it stood more than two meters up; it moves to where a short stoop reaches.
+    expect((d.start + d.end) / 2).toBeGreaterThan(22);
+    const stoop = s.stoop as NonNullable<InteriorSite['stoop']>;
+    expect(stoop.edge).toBe(0);
+    expect(stoop.start).toBeLessThanOrEqual(d.start);
+    expect(stoop.end).toBeGreaterThanOrEqual(d.end);
+    expect(stoop.top).toBeCloseTo(s.floor, 9);
+    expect(stoop.risers * stoop.riser).toBeLessThan(1.2);
+    expect(s.access).toEqual([]);
+  });
+
+  it('runs a tall stoop along the wall where the ground falls away from the whole frontage', () => {
+    const falling = ground((_, z) => 0.1 * z);
+    const s = shop(falling, 2.4);
+    const d = door(s);
+    expect(d.edge).toBe(0);
+    const stoop = s.stoop as NonNullable<InteriorSite['stoop']>;
+    expect(stoop.against).toBe('side');
+    // It stands against the frontage, no deeper than a flight's width, down to the pavement.
+    expect(stoop.width).toBeLessThanOrEqual(1.2);
+    expect(stoop.top - stoop.risers * stoop.riser).toBeLessThan(0.1);
+    expect(stoop.start).toBeGreaterThanOrEqual(0.3 - 1e-9);
+    expect(stoop.end).toBeLessThanOrEqual(30 - 0.3 + 1e-9);
+    // The interior's collision carries a slope up it; no ramp is drawn in its structure.
+    const plan = generateInteriorPlan(s, { catalog: INTERIORS });
+    const geometry = generateInteriorGeometry(plan, INTERIORS);
+    const flat = generateInteriorGeometry(
+      generateInteriorPlan({ ...s, stoop: undefined }, { catalog: INTERIORS }),
+      INTERIORS,
+    );
+    expect(geometry.collision.triangleCount).toBeGreaterThan(flat.collision.triangleCount);
+    expect(geometry.structure.triangleCount).toBe(flat.structure.triangleCount);
   });
 });

@@ -1,4 +1,6 @@
 import {
+  convectionAt,
+  convectionCells,
   type ResolvedWeather,
   resolveWeather,
   type Vec3,
@@ -6,8 +8,12 @@ import {
   weatherSchema,
 } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import { SLOW_FRAMES, slowFrameBudget } from '../frame-admission';
 import type { SkyFrame } from '../sky/visual';
+import { CloudFormations, type CloudPeak } from './cloud-formations';
 import type { CloudShadowUniforms } from './cloud-shadows';
+import { CloudSheet, type SheetLight } from './cloud-sheets';
+import { createWebGlCloudVolumeMaterial } from './cloud-volume';
 import {
   type CloudQuality,
   CloudTextures,
@@ -15,9 +21,14 @@ import {
   cloudDeckGeometry,
   cloudQualitySettings,
   cloudShellGeometry,
-  createWebGlCloudMaterial,
 } from './clouds';
-import { CIRRUS_SIZE, cloudNoise } from './noise';
+import {
+  CLOUD_OPTICAL_DEPTH_PER_METER,
+  type CloudLightLayer,
+  cloudLight,
+  weatherLightLayers,
+} from './light';
+import { cloudNoise } from './noise';
 
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
 const wrap = (x: number, size: number): number => ((x % size) + size) % size;
@@ -47,6 +58,9 @@ export interface WeatherVisualOptions {
   /**
    * Milliseconds of cloud noise generation per `update` until it is complete (default 3); the
    * clouds appear once it is. Infinity builds it all in the first update. Built once per page.
+   * Sustained software-rendering frames build the same share of theirs (see slowFrameBudget):
+   * at least one slice runs per update, and with only that the volume's ~300 slices took 291
+   * frames, 100 s at 350 ms a frame.
    */
   noiseBudgetMs?: number;
   /**
@@ -57,7 +71,7 @@ export interface WeatherVisualOptions {
 }
 
 /**
- * Volumetric clouds, a high cirrus layer and local precipitation on both graphics backends.
+ * Volumetric clouds, middle and high sheets and local precipitation on both graphics backends.
  * Patterns are seeded and sampled at absolute simulation time, not integrated frames. Cloud
  * layers use absolute world altitudes; particles are visual and do not accumulate or collide.
  */
@@ -69,34 +83,61 @@ export class WeatherVisual {
   private readonly ownsTextures: boolean;
   private readonly createCloudMaterial: WeatherVisualOptions['createCloudMaterial'];
   private readonly noiseBudgetMs: number;
+  /** This update's noise budget: `noiseBudgetMs`, grown for slow frames. */
+  private frameNoiseBudgetMs: number;
+  /** Lengths of the last few frames (the time between updates), newest last, ms. */
+  private readonly frameLengths: number[] = [];
+  private lastUpdateAt: number | undefined;
   private readonly uniforms = new CloudUniforms();
   private quality: CloudQuality;
   private cloudMaterial: THREE.Material | undefined;
   private deck: THREE.Mesh | undefined;
   private shells: THREE.Mesh | undefined;
   private deckReady = false;
-  private cirrus: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> | undefined;
-  private cirrusCoverage: number | undefined;
+  /** The camera is so deep in murk below the layer that none of it shows. */
+  private murkHidesDeck = false;
+  /** Rain shafts, virga and cap clouds. */
+  private readonly formations = new CloudFormations();
+  /** The middle and high layers, made when first needed. */
+  private readonly sheets: (CloudSheet | undefined)[] = [undefined, undefined];
+  private readonly sheetLit = new THREE.Color();
+  private readonly sheetShade = new THREE.Color();
+  private readonly sheetSun = new THREE.Color();
+  private readonly sheetDay = new THREE.Color('#eef2f6');
+  private readonly sheetSunset = new THREE.Color('#ffb48f');
+  private readonly sheetGrey = new THREE.Color('#7d848d');
   private readonly backend: 'webgl' | 'webgpu';
   /** Murk over the sky in poor visibility; see updateVeil. */
   private veil: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial> | undefined;
   private veilVisibility: number | undefined;
+  private veilDepth = HAZE_DEPTH;
+  /** The camera's absolute height at the last update, meters. */
+  private cameraAltitude = 0;
+  /** The weather time of the last update, seconds. */
+  private lastSeconds = 0;
   private particles: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> | undefined;
   private particleTexture: THREE.DataTexture | undefined;
   private readonly cameraPosition = new THREE.Vector3();
   private readonly right = new THREE.Vector3();
   private readonly up = new THREE.Vector3();
   private readonly color = new THREE.Color();
+  /** Height of the drawing in pixels, for the clouds' level of detail (see setViewportHeight). */
+  private viewportHeight = 720;
+  private lightExposure = 1;
+  /** The light budget's layers for the current data, per shadow state (see lightLayers). */
+  private layers: { shadowed: boolean; list: CloudLightLayer[]; cover: number } | undefined;
   private disposed = false;
 
   constructor(data: WeatherData, options: WeatherVisualOptions = {}) {
     this.state = resolveWeather(weatherSchema.parse(data));
     this.object.name = 'molen:weather';
+    this.object.add(this.formations.object);
     this.ownsTextures = options.textures === undefined;
     this.textures = options.textures ?? new CloudTextures(cloudNoise());
     this.createCloudMaterial = options.createCloudMaterial;
     this.quality = options.quality ?? 'medium';
     this.noiseBudgetMs = options.noiseBudgetMs ?? 3;
+    this.frameNoiseBudgetMs = this.noiseBudgetMs;
     this.backend = options.backend ?? 'webgl';
   }
 
@@ -109,10 +150,89 @@ export class WeatherVisual {
   setData(data: WeatherData): void {
     if (this.disposed) throw new Error('WeatherVisual has been disposed');
     this.state = resolveWeather(weatherSchema.parse(data));
+    this.layers = undefined;
   }
 
+  /**
+   * Coverage times density of the main layer: the single figure lights were dimmed by before the
+   * light budget (see `lightLayers`). Kept for hosts that read it.
+   */
   get cloudAttenuation(): number {
     return this.state.clouds.coverage * this.state.clouds.density;
+  }
+
+  /**
+   * The sky's cloud layers for the light budget (weather/light.ts), the murk of poor visibility
+   * included. `shadowed` marks the main layer whose shadow the renderer draws on the ground. The
+   * same array is returned until the weather or `shadowed` changes.
+   */
+  lightLayers(shadowed: boolean = this.shadowsActive): readonly CloudLightLayer[] {
+    if (this.layers?.shadowed !== shadowed) {
+      const list = weatherLightLayers(this.state, shadowed);
+      this.layers = { shadowed, list, cover: cloudLight(list, 1).cover };
+    }
+    return this.layers.list;
+  }
+
+  /**
+   * How deep in cloud or fog an absolute world position is, 0–1, at the last update's weather
+   * time: inside a convective cloud (the field the volume is drawn from), within a closed layer's
+   * slab, or in thick murk under the fog's top. Audio's `listener.inCloud`.
+   */
+  cloudAt(position: readonly [number, number, number]): number {
+    const { clouds, visibility, fogTop } = this.state;
+    const [x, y, z] = position;
+    let depth = 0;
+    if (
+      this.deckVisible() &&
+      y > clouds.baseAltitude &&
+      y < clouds.baseAltitude + clouds.thickness
+    ) {
+      const column = convectionAt(this.state, x, z, this.lastSeconds);
+      if (column) {
+        if (y < column.top) depth = smooth(0, 150, column.inside);
+      } else depth = smooth(0.5, 0.95, clouds.coverage);
+    }
+    for (const sheet of [clouds.middle, clouds.high])
+      if (sheet && y > sheet.baseAltitude && y < sheet.baseAltitude + sheet.thickness)
+        depth = Math.max(
+          depth,
+          smooth(0.5, 0.95, sheet.coverage) * smooth(0, 4, sheet.density * 8),
+        );
+    if (fogTop === undefined || y < fogTop) depth = Math.max(depth, smooth(1500, 300, visibility));
+    return depth;
+  }
+
+  /** Where the visibility ends, absolute world Y (`fogTop`); undefined for fog at every height. */
+  get fogTop(): number | undefined {
+    return this.state.fogTop;
+  }
+
+  /** Share of the sky dome hidden by cloud and murk, weighted by opacity, 0–1. */
+  get skyCover(): number {
+    this.lightLayers();
+    return this.layers?.cover ?? 0;
+  }
+
+  /**
+   * Peaks cap clouds may stand over (absolute world X, Z and summit height), drawn while
+   * `clouds.caps` is above 0. Empty removes them.
+   */
+  setCloudPeaks(peaks: readonly CloudPeak[]): void {
+    this.formations.setPeaks(peaks);
+  }
+
+  /** The drawing's height in pixels (default 720): how fine a pixel is, for the clouds' detail. */
+  setViewportHeight(pixels: number): void {
+    if (Number.isFinite(pixels) && pixels > 0) this.viewportHeight = pixels;
+  }
+
+  /**
+   * The light budget's exposure (`cloudExposure` in weather/light.ts): seen from under the layer,
+   * the clouds' own light is raised by it as the ground's is; from above it, not.
+   */
+  setLightExposure(exposure: number): void {
+    if (Number.isFinite(exposure) && exposure > 0) this.lightExposure = exposure;
   }
 
   /** Per-pixel cloud work. Uniform-driven: changing it rebuilds nothing. */
@@ -129,7 +249,12 @@ export class WeatherVisual {
    * clouds have appeared. While they do, direct light needs no uniform cloud dimming.
    */
   get shadowsActive(): boolean {
-    return cloudQualitySettings(this.quality).shadows && this.deckVisible() && this.deckReady;
+    return (
+      cloudQualitySettings(this.quality).shadows &&
+      this.deckVisible() &&
+      this.deckReady &&
+      !this.murkHidesDeck
+    );
   }
 
   /** Write this frame's cloud shadow into a renderer's lit-shader uniforms. */
@@ -139,14 +264,18 @@ export class WeatherVisual {
     uniforms.molenCloudField.value.copy(u.field);
     uniforms.molenCloudMix.value.copy(u.mix);
     uniforms.molenCloudFit.value.set(u.erode.z, u.shadowDepth, 0.35, u.relief.x);
+    // v2 (WebGL): the volume's own footprints.
+    uniforms.molenCloudCellMap.value.set(u.map.x, u.map.y, u.map.z, 80);
+    uniforms.molenCloudBody.value.copy(u.body);
+    uniforms.molenCloudWaves.value.copy(u.waves).setW(u.column.x);
   }
 
-  /** Cloud layers drawn (the volumetric layer and cirrus) and precipitation particles. */
+  /** Cloud layers drawn (the volume, the middle and high sheets) and precipitation particles. */
   get stats(): { cloudLayers: number; particles: number } {
     return {
       cloudLayers:
         Number(this.deck?.visible === true || this.shells?.visible === true) +
-        Number(this.cirrus?.visible === true),
+        this.sheets.filter((sheet) => sheet?.mesh.visible === true).length,
       particles: this.particles?.visible ? this.particles.geometry.drawRange.count / 6 : 0,
     };
   }
@@ -155,6 +284,15 @@ export class WeatherVisual {
   update(seconds: number, camera: THREE.Camera, origin: Vec3, sky?: SkyFrame): void {
     if (this.disposed) throw new Error('WeatherVisual has been disposed');
     if (!Number.isFinite(seconds)) throw new Error('Weather time must be finite');
+    this.lastSeconds = seconds;
+    // A renderer updates once a frame. Wall time, not `seconds`: frozen weather time still draws.
+    const now = performance.now();
+    if (this.lastUpdateAt !== undefined) {
+      this.frameLengths.push(now - this.lastUpdateAt);
+      if (this.frameLengths.length > SLOW_FRAMES) this.frameLengths.shift();
+    }
+    this.lastUpdateAt = now;
+    this.frameNoiseBudgetMs = slowFrameBudget(this.frameLengths, this.noiseBudgetMs);
     camera.updateWorldMatrix(true, false);
     camera.getWorldPosition(this.cameraPosition);
     this.right.setFromMatrixColumn(camera.matrixWorld, 0).normalize();
@@ -167,12 +305,22 @@ export class WeatherVisual {
 
   /**
    * Combine weather visibility with an authored/streaming fog limit without mutating it. The
-   * clouds are fogged with the result (see CloudUniforms.setFog).
+   * clouds are fogged with the result (see CloudUniforms.setFog), and with the renderer's aerial
+   * perspective when `haze` is given (`HazeUniforms.molenHaze`'s value, three/haze.ts).
    */
-  fogFor(base: THREE.Fog | THREE.FogExp2 | null, sky?: SkyFrame): THREE.Fog | THREE.FogExp2 {
+  fogFor(
+    base: THREE.Fog | THREE.FogExp2 | null,
+    sky?: SkyFrame,
+    haze?: THREE.Vector4,
+  ): THREE.Fog | THREE.FogExp2 {
+    if (haze !== undefined) this.uniforms.haze.copy(haze);
+    else this.uniforms.haze.set(0, 0, 0, 0);
     const fog = this.limitFog(base, sky);
     this.veil?.material.color.copy(fog.color);
-    this.uniforms.setFog(fog, 1 - smooth(0.5, 0.9, this.cloudAttenuation));
+    // Above a fog's top, the clouds are seen through clear air.
+    const top = this.state.fogTop;
+    const aboveFog = top !== undefined && this.cameraAltitude > top && fog === this.fog;
+    this.uniforms.setFog(aboveFog ? null : fog, 1 - smooth(0.5, 0.9, this.deckCover()));
     return fog;
   }
 
@@ -192,7 +340,7 @@ export class WeatherVisual {
     if (base) this.fog.color.copy(base.color);
     else this.fog.color.set('#0b1220').lerp(this.color.set('#c1c9cd'), sky?.daylight ?? 1);
     // Under a closed deck the murk is grey, not the clear sky's blue.
-    const overcast = smooth(0.5, 0.9, this.cloudAttenuation);
+    const overcast = smooth(0.5, 0.9, this.deckCover());
     if (overcast > 0) {
       const { r, g, b } = this.fog.color;
       const grey = (r * 0.2126 + g * 0.7152 + b * 0.0722) * 0.85;
@@ -206,10 +354,29 @@ export class WeatherVisual {
     return coverage > 0 && density > 0;
   }
 
+  /**
+   * Whether the murk under a layer at `base` hides it from a camera at `altitude`. Looking
+   * straight up, a view crosses about a third of the haze its length would suggest (see the
+   * deck's fog), or only the fog under its top: when even that is more than the visibility,
+   * nothing of the layer shows, and drawing it is wasted.
+   */
+  private murkHides(base: number, altitude: number): boolean {
+    const top = this.state.fogTop;
+    const fog = top === undefined ? (base - altitude) * 0.35 : Math.min(base, top) - altitude;
+    return fog >= this.state.visibility;
+  }
+
+  /** Share of the sky the main layer hides, weighted by its opacity. */
+  private deckCover(): number {
+    if (!this.deckVisible()) return 0;
+    const { coverage, density, thickness, type } = this.state.clouds;
+    return coverage * (1 - Math.exp(-density * thickness * CLOUD_OPTICAL_DEPTH_PER_METER[type]));
+  }
+
   private buildDeck(): void {
     const material =
       this.createCloudMaterial?.(this.uniforms, this.textures) ??
-      createWebGlCloudMaterial(this.uniforms, this.textures);
+      createWebGlCloudVolumeMaterial(this.uniforms, this.textures);
     this.cloudMaterial = material;
     this.deck = new THREE.Mesh(cloudDeckGeometry(), material);
     this.deck.name = 'molen:cloud-deck';
@@ -231,21 +398,38 @@ export class WeatherVisual {
   ): void {
     const { clouds } = this.state;
     const deck = this.deckVisible();
+    const cells = convectionCells(clouds.type);
     const wanted = [
       ...(deck ? (['weather', 'shape', 'detail'] as const) : []),
-      ...(clouds.cirrus > 0 ? (['cirrus'] as const) : []),
+      ...(deck && cells > 0 ? ([`cells:${cells}`] as const) : []),
     ];
-    if (wanted.length > 0) this.textures.noise.build(wanted, this.noiseBudgetMs);
-    this.deckReady = this.textures.sync();
+    if (wanted.length > 0) this.textures.noise.build(wanted, this.frameNoiseBudgetMs);
+    this.deckReady = this.textures.sync() && this.textures.syncCells(cells);
+    this.uniforms.shapeLevel = this.textures.shapeLevel;
+    this.uniforms.stratiformSlope = this.textures.stratiformSlope;
     const far =
       camera instanceof THREE.PerspectiveCamera || camera instanceof THREE.OrthographicCamera
         ? camera.far
         : 50000;
-    this.uniforms.update(this.state, seconds, origin, far, this.quality, sky);
+    // The angle one pixel spans at the centre of the view, for the volume's level of detail.
+    const pixelAngle =
+      camera instanceof THREE.PerspectiveCamera
+        ? (2 * Math.tan((camera.fov * Math.PI) / 360)) / (camera.zoom * this.viewportHeight)
+        : 0.0015;
+    this.uniforms.update(this.state, seconds, origin, far, this.quality, sky, pixelAngle);
     if (deck && this.deckReady && !this.deck) this.buildDeck();
+    const altitude = this.cameraPosition.y + origin[1];
+    this.uniforms.lighting.x =
+      1 +
+      (this.lightExposure - 1) *
+        (1 - smooth(clouds.baseAltitude, clouds.baseAltitude + clouds.thickness, altitude));
+    // Looking straight up, a view crosses about a third of the haze its length would suggest
+    // (see the deck's fog): when even that much murk is more than the visibility, nothing of the
+    // layer shows, and marching it is wasted.
+    this.cameraAltitude = altitude;
+    this.murkHidesDeck = this.murkHides(clouds.baseAltitude, altitude);
     if (this.deck && this.shells) {
-      const shown = deck && this.deckReady;
-      const altitude = this.cameraPosition.y + origin[1];
+      const shown = deck && this.deckReady && !this.murkHidesDeck;
       const top = clouds.baseAltitude + clouds.thickness;
       // Inside the layer every view ray starts in cloud: draw the shells around the camera.
       const inside = altitude > clouds.baseAltitude && altitude < top;
@@ -260,8 +444,108 @@ export class WeatherVisual {
       this.deck.scale.set(2 * slab.w, 1, 2 * slab.w);
       this.shells.position.copy(this.cameraPosition);
     }
-    this.updateCirrus(seconds, origin, far, daylight, sky?.sunDirection ?? [0.3, 0.8, 0.2]);
-    this.updateVeil(far);
+    this.formations.update(
+      this.state,
+      seconds,
+      this.cameraPosition,
+      origin,
+      this.sheetLight(daylight, sky?.sunDirection ?? [0.3, 0.8, 0.2]).lit,
+    );
+    this.updateSheets(
+      seconds,
+      origin,
+      far,
+      daylight,
+      sky?.sunDirection ?? [0.3, 0.8, 0.2],
+      altitude,
+    );
+    this.updateVeil(far, altitude);
+  }
+
+  /**
+   * The middle and high layers (cloud-sheets.ts). A sheet is hidden where a closed, opaque main
+   * layer lies between it and the camera, or where the murk below it is too deep to see through.
+   */
+  private updateSheets(
+    seconds: number,
+    origin: Vec3,
+    far: number,
+    daylight: number,
+    sun: Vec3,
+    altitude: number,
+  ): void {
+    const { clouds, atmosphere } = this.state;
+    const layers = [clouds.middle, clouds.high] as const;
+    if (layers.every((layer) => (layer?.coverage ?? 0) <= 0)) {
+      for (const sheet of this.sheets) if (sheet) sheet.mesh.visible = false;
+      return;
+    }
+    this.textures.noise.build(['cirrus', 'sheets'], this.frameNoiseBudgetMs);
+    this.textures.syncSheets();
+    const main = this.deckVisible() ? this.deckCover() : 0;
+    const closed =
+      main > 0.98 &&
+      clouds.density * clouds.thickness * CLOUD_OPTICAL_DEPTH_PER_METER[clouds.type] >= 10;
+    const top = clouds.baseAltitude + clouds.thickness;
+    const light = this.sheetLight(daylight, sun);
+    const fine = cloudQualitySettings(this.quality).detail;
+    layers.forEach((layer, i) => {
+      if (layer === undefined) {
+        if (this.sheets[i]) (this.sheets[i] as CloudSheet).mesh.visible = false;
+        return;
+      }
+      let sheet = this.sheets[i];
+      if (!sheet) {
+        sheet = new CloudSheet(
+          i === 0 ? 'molen:cloud-middle' : 'molen:cloud-high',
+          this.textures.sheets,
+          this.textures.noise,
+          this.backend,
+          this.uniforms.fog,
+          this.uniforms.fogColor,
+        );
+        this.sheets[i] = sheet;
+        this.object.add(sheet.mesh);
+      }
+      const between =
+        closed &&
+        ((altitude < clouds.baseAltitude && layer.baseAltitude > top) ||
+          (altitude > top && layer.baseAltitude < clouds.baseAltitude));
+      const murk = this.murkHides(layer.baseAltitude, altitude);
+      sheet.update(
+        layer,
+        seconds,
+        this.cameraPosition,
+        origin,
+        atmosphere.windVelocity,
+        far,
+        light,
+        fine,
+        between || murk,
+      );
+    });
+  }
+
+  /** The middle and high layers' light this frame: thin sheets white, thick ones grey below. */
+  private sheetLight(daylight: number, sun: Vec3): SheetLight {
+    const sunset = (1 - smooth(0, 0.3, Math.abs(sun[1]))) * smooth(-0.2, 0.05, sun[1]);
+    this.sheetLit
+      .set('#101829')
+      .lerp(this.sheetDay, daylight)
+      .lerp(this.sheetSunset, sunset * 0.7)
+      .multiplyScalar(1 + daylight * 0.9);
+    this.sheetShade
+      .copy(this.sheetLit)
+      .multiplyScalar(0.3)
+      .lerp(this.sheetGrey, 0.35 * daylight);
+    const u = this.uniforms;
+    this.sheetSun.setRGB(u.sunColor.x, u.sunColor.y, u.sunColor.z);
+    return {
+      sun: [u.sun.x, u.sun.y, u.sun.z],
+      sunColor: this.sheetSun,
+      lit: this.sheetLit,
+      shade: this.sheetShade,
+    };
   }
 
   /**
@@ -270,9 +554,12 @@ export class WeatherVisual {
    * overhead, where a view crosses less hazy air. Clouds draw over it, and a fully hazed cloud
    * shows it. Absent in clear air (visibility from 20 km).
    */
-  private updateVeil(far: number): void {
+  private updateVeil(far: number, altitude: number): void {
     const visibility = this.state.visibility;
-    const shown = visibility < VEIL_VISIBILITY;
+    // Fog with a top: as deep as the air under it here, and nothing once above it.
+    const top = this.state.fogTop;
+    const depth = top === undefined ? HAZE_DEPTH : Math.max(0, top - altitude);
+    const shown = visibility < VEIL_VISIBILITY && depth > 1;
     if (this.veil) this.veil.visible = shown;
     if (!shown) return;
     if (!this.veil) {
@@ -299,13 +586,18 @@ export class WeatherVisual {
       this.veil.frustumCulled = false;
       this.object.add(this.veil);
     }
-    if (visibility !== this.veilVisibility) {
+    // Rewritten when the visibility changes, or the fog's depth overhead by a tenth.
+    if (
+      visibility !== this.veilVisibility ||
+      Math.abs(depth - this.veilDepth) > Math.max(2, this.veilDepth * 0.1)
+    ) {
       this.veilVisibility = visibility;
+      this.veilDepth = depth;
       const positions = this.veil.geometry.getAttribute('position');
       const colors = this.veil.geometry.getAttribute('color');
       const strength = smooth(VEIL_VISIBILITY, VEIL_VISIBILITY * 0.4, visibility);
       for (let i = 0; i < positions.count; i++) {
-        const path = HAZE_DEPTH / Math.max(Math.abs(positions.getY(i)), 0.03);
+        const path = depth / Math.max(Math.abs(positions.getY(i)), 0.03);
         colors.setXYZW(i, 1, 1, 1, (1 - Math.exp((-3 * path) / visibility)) * strength);
       }
       colors.needsUpdate = true;
@@ -313,88 +605,6 @@ export class WeatherVisual {
     // Beyond twice the visibility everything is fully fogged anyway.
     this.veil.scale.setScalar(Math.min(far * 0.9, Math.max(1500, visibility * 2)));
     this.veil.position.copy(this.cameraPosition);
-  }
-
-  /**
-   * Cirrus are thin ice streaks combed out by the jet stream, so this layer is a flat sheet: a
-   * stretched texture turned to lie along the wind, at the cirrus altitude.
-   */
-  private updateCirrus(
-    seconds: number,
-    origin: Vec3,
-    far: number,
-    daylight: number,
-    sun: Vec3,
-  ): void {
-    const { clouds, atmosphere } = this.state;
-    const ready = clouds.cirrus > 0 && this.textures.noise.has('cirrus');
-    if (this.cirrus) this.cirrus.visible = ready;
-    if (!ready) return;
-    if (!this.cirrus) {
-      const geometry = new THREE.PlaneGeometry(1, 1, 16, 16);
-      geometry.rotateX(-Math.PI / 2);
-      const positions = geometry.getAttribute('position');
-      const colors = new Float32Array(positions.count * 4);
-      for (let j = 0; j < positions.count; j++) {
-        const r = Math.max(Math.abs(positions.getX(j)), Math.abs(positions.getZ(j))) * 2;
-        colors.set([1, 1, 1, 1 - smooth(0.55, 1, r)], j * 4);
-      }
-      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 4));
-      this.cirrus = new THREE.Mesh(
-        geometry,
-        new THREE.MeshBasicMaterial({
-          map: this.textures.cirrus,
-          vertexColors: true,
-          transparent: true,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        }),
-      );
-      this.cirrus.name = 'molen:cirrus';
-      this.cirrus.frustumCulled = false;
-      this.object.add(this.cirrus);
-    }
-    if (clouds.cirrus !== this.cirrusCoverage) {
-      this.cirrusCoverage = clouds.cirrus;
-      const noise = this.textures.noise.cirrus;
-      const pixels = this.textures.cirrus.image.data as Uint8Array;
-      const threshold = 1 - clouds.cirrus;
-      for (let i = 0; i < CIRRUS_SIZE ** 2; i++) {
-        const alpha = smooth(threshold - 0.1, threshold + 0.35, (noise[i] ?? 0) / 255);
-        pixels[i * 4] = pixels[i * 4 + 1] = pixels[i * 4 + 2] = 255;
-        pixels[i * 4 + 3] = Math.round(alpha * 200);
-      }
-      this.textures.cirrus.needsUpdate = true;
-    }
-    const layer = this.cirrus;
-    const size = Math.max(2000, Math.min(160000, far * 1.4));
-    const wind = atmosphere.windVelocity;
-    const angle = Math.hypot(wind[0], wind[2]) > 0.01 ? Math.atan2(-wind[2], wind[0]) : 0;
-    layer.rotation.y = angle;
-    layer.position.set(
-      this.cameraPosition.x,
-      clouds.cirrusAltitude - origin[1],
-      this.cameraPosition.z,
-    );
-    layer.scale.set(size, 1, size);
-    // Turned by `angle`, the plane's U axis runs along (cos, 0, -sin) and V along (-sin, 0, -cos).
-    const cos = Math.cos(angle),
-      sin = Math.sin(angle);
-    // Cirrus ride the jet stream, faster than the surface wind.
-    const ax = this.cameraPosition.x + origin[0] - wind[0] * 2.5 * seconds;
-    const az = this.cameraPosition.z + origin[2] - wind[2] * 2.5 * seconds;
-    const scale = clouds.scale * 1.6;
-    const map = layer.material.map as THREE.Texture;
-    map.repeat.set(size / scale, size / scale);
-    map.offset.set(
-      wrap((ax * cos - az * sin) / scale - size / scale / 2, 1),
-      wrap((-ax * sin - az * cos) / scale - size / scale / 2, 1),
-    );
-    this.color.set('#101829').lerp(new THREE.Color('#eef2f6'), daylight);
-    const sunset = (1 - smooth(0, 0.3, Math.abs(sun[1]))) * smooth(-0.2, 0.05, sun[1]);
-    this.color.lerp(new THREE.Color('#ffb48f'), sunset * 0.7);
-    this.color.multiplyScalar(1 + daylight * 1.6);
-    layer.material.color.copy(this.color);
   }
 
   private buildParticles(): void {
@@ -502,8 +712,8 @@ export class WeatherVisual {
     this.deck?.geometry.dispose();
     this.shells?.geometry.dispose();
     this.cloudMaterial?.dispose();
-    this.cirrus?.geometry.dispose();
-    this.cirrus?.material.dispose();
+    for (const sheet of this.sheets) sheet?.dispose();
+    this.formations.dispose();
     this.veil?.geometry.dispose();
     this.veil?.material.dispose();
     if (this.ownsTextures) this.textures.dispose();

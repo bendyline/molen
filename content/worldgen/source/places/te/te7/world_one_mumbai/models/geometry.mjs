@@ -1,5 +1,6 @@
 /** Completed World One tower, with cloverleaf residences and two narrower upper volumes. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
+import { readFileSync } from 'node:fs';
 import {
   loft,
   normalFor,
@@ -31,51 +32,58 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'membrane', roughness: 0.88, metallic: 0 },
 };
 
-const stone = [0.72, 0.71, 0.65];
-const shade = [0.53, 0.55, 0.53];
-const glassColor = [0.35, 0.51, 0.55];
-const steel = [0.49, 0.55, 0.56];
+const stone = [0.83, 0.84, 0.83];
+const shade = [0.64, 0.65, 0.64];
+const glassColor = [0.31, 0.41, 0.48];
+const steel = [0.73, 0.76, 0.76];
 const roofColor = [0.45, 0.5, 0.46];
 const phase = Math.PI / 2;
+const { lower, upper } = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.url)));
+
+function outline(points) {
+  const ring = [...points].reverse();
+  let distance = 0;
+  const stations = ring.map(([x, z], i) => {
+    const start = distance;
+    const [a, b] = ring[(i + 1) % ring.length];
+    distance += Math.hypot(a - x, b - z);
+    return start;
+  });
+  stations.push(distance);
+  return { ring, stations, distance };
+}
+
 const plans = [
   {
     base: 5.9,
     top: 179.2,
     floors: 47,
-    radius: 26.0,
-    taper: 1.05,
     center: [0, 0],
-    lobes: [0.205, 0.018],
+    outline: outline(lower),
   },
   {
     base: 179.2,
-    top: 243.8,
-    floors: 18,
-    radius: 20.0,
-    taper: 0.95,
-    center: [0.9, -2.5],
-    lobes: [0.14, 0.008],
-  },
-  {
-    base: 243.8,
     top: 266.5,
-    floors: 7,
-    radius: 15.65,
-    taper: 0.9,
-    center: [1.5, -3.05],
-    lobes: [0.09, -0.045],
+    floors: 25,
+    center: [-6, -1.5],
+    outline: outline(upper),
   },
 ];
 
 function point(tier, y, a, lip = 0) {
-  const fraction = (y - tier.base) / (tier.top - tier.base);
-  const delta = a - phase;
-  const pattern =
-    tier === plans[0]
-      ? 1 + tier.lobes[0] * Math.cos(3 * delta) + tier.lobes[1] * Math.cos(6 * delta)
-      : 1 + tier.lobes[0] * Math.cos(2 * delta) + tier.lobes[1] * Math.cos(delta);
-  const radius = (tier.radius - tier.taper * fraction + lip) * pattern;
-  return [tier.center[0] + radius * Math.cos(a), y, tier.center[1] + radius * Math.sin(a)];
+  const { ring: vertices, stations, distance } = tier.outline;
+  const fraction = (phase - a) / (2 * Math.PI);
+  const station = (fraction - Math.floor(fraction)) * distance;
+  const i = stations.findIndex((end) => end > station) - 1;
+  const t = (station - stations[i]) / (stations[i + 1] - stations[i]);
+  const vertex = (offset) => vertices[(i + offset + vertices.length) % vertices.length];
+  const radius = Math.hypot(...vertex(0).map((v, axis) => v - tier.center[axis]));
+  const shape = tier.center.map((origin, axis) => {
+    const p = vertex(-1)[axis], q = vertex(0)[axis], r = vertex(1)[axis], s = vertex(2)[axis];
+    const curved = q + 0.5 * t * ((r - p) + t * (2 * p - 5 * q + 4 * r - s + t * (3 * (q - r) + s - p)));
+    return origin + (curved - origin) * (1 + lip / radius);
+  });
+  return [shape[0], y, shape[1]];
 }
 
 function ring(tier, y, count, lip = 0) {
@@ -126,10 +134,10 @@ function tierBody(out, tier, sides, detail) {
       { cap: false },
     );
   }
-  const columns = detail === 'master' ? Math.trunc(sides / 2) : Math.trunc(sides / 3);
+  const columns = detail === 'master' ? sides : Math.trunc(sides / 2);
   for (let i = 0; i < columns; i++) {
     const a = phase - (i / columns) * 2 * Math.PI;
-    const width = detail === 'master' ? 0.012 : 0.019;
+    const width = detail === 'master' ? 0.024 : 0.037;
     const p = [
       point(tier, tier.base, a, 0.09),
       point(tier, tier.base, a - width, 0.09),
@@ -141,7 +149,7 @@ function tierBody(out, tier, sides, detail) {
 }
 
 function crown(out, sides, detail) {
-  const tier = plans[2];
+  const tier = plans[1];
   const base = ring(tier, 266.22, sides, 0.04);
   const heights = base.map(
     (_, i) => 275.25 + 4.95 * Math.sin((i / sides) * Math.PI) * Math.sin((i / sides) * Math.PI),
@@ -171,31 +179,37 @@ function crown(out, sides, detail) {
 
 function entry(out, sides, detail) {
   const tier = plans[0];
-  const footprint = ring(tier, 0, sides, 0.88);
-  const plinthTop = ring(tier, 1.25, sides, 0.88);
+  const footprint = ring(tier, -3.2, sides, 0.1);
+  const plinthTop = ring(tier, 0.44, sides, 0.1);
   loft(out, 'foundation', [footprint, plinthTop], shade, { cap: false });
-  cover(out, 'foundation', footprint, [0, 0, 0], shade, true);
-  cover(out, 'foundation', plinthTop, [0, 1.25, 0], shade);
-  loft(out, 'glass', [ring(tier, 1.22, sides, -0.65), ring(tier, 6.15, sides, -0.03)], glassColor, {
+  cover(out, 'foundation', footprint, [0, -3.2, 0], shade, true);
+  cover(out, 'foundation', plinthTop, [0, 0.44, 0], shade);
+  loft(out, 'glass', [ring(tier, 0.43, sides, -0.65), ring(tier, 6.15, sides, -0.03)], glassColor, {
     cap: false,
   });
   if (detail === 'skyline') return;
-  box(out, 'foundation', [-9.2, 0, 26], [9.2, 0.74, 37.9], shade);
-  const roof = [
-    [-8.6, 5.9, 27],
-    [-8.3, 5.4, 36.8],
-    [8.3, 5.4, 36.8],
-    [8.6, 5.9, 27],
-  ];
-  quad(out, 'canopy', roof, normalFor(...roof.slice(0, 3)), [0.64, 0.75, 0.7]);
-  for (const x of [-7.3, 7.3]) {
-    box(out, 'metal', [x - 0.23, 0.73, 35.75], [x + 0.23, 5.35, 36.18], steel);
-    box(out, 'metal', [x - 0.16, 5.29, 28], [x + 0.16, 5.51, 37.0], steel);
+  box(out, 'foundation', [-3, -1.6, 19], [13.8, 0.38, 34], shade);
+  const threshold = [[-3, 0.38, 33.9], [-3, 0.03, 38], [13.8, 0.03, 38], [13.8, 0.38, 33.9]];
+  quad(out, 'foundation', threshold, normalFor(...threshold.slice(0, 3)), shade);
+  box(out, 'glass', [2.07, 0.39, 21], [8.73, 4.12, 22.05], [0.19, 0.27, 0.33]);
+  for (const x of [2.18, 4.3, 6.48, 8.6])
+    box(out, 'metal', [x - 0.09, 0.39, 22.01], [x + 0.09, 4.18, 22.12], steel);
+  box(out, 'metal', [2.09, 4.06, 22.01], [8.69, 4.21, 22.12], steel);
+  const canopy = (y, scale) => Array.from({ length: 20 }, (_, i) => {
+    const turn = phase - i * Math.PI / 10;
+    return [5.4 + 9.3 * scale * Math.cos(turn), y - 0.45 * Math.sin(turn), 25.6 + 8 * scale * Math.sin(turn)];
+  });
+  const rim = canopy(5.75, 1);
+  loft(out, 'metal', [canopy(5.42, 1), rim, canopy(5.74, 0.965)], steel, { cap: false });
+  cover(out, 'canopy', canopy(5.74, 0.965), [5.4, 5.74, 25.6], [0.64, 0.75, 0.7]);
+  for (const x of [-1.5, 12.3]) {
+    box(out, 'metal', [x - 0.23, 0.36, 29.5], [x + 0.23, 5.4, 29.96], steel);
+    box(out, 'metal', [x - 0.14, 5.32, 20.2], [x + 0.14, 5.52, 31.15], steel);
   }
 }
 
 function tower(out, detail) {
-  const sides = { master: 34, district: 22, skyline: 14 }[detail];
+  const sides = { master: 34, district: 22, skyline: 18 }[detail];
   entry(out, sides, detail);
   for (const tier of plans) tierBody(out, tier, sides, detail);
   crown(out, sides, detail);

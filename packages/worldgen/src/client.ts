@@ -20,10 +20,14 @@ export {
   GroundOpeningsWatch,
 } from './client/ground-openings';
 export {
+  boxWallsGeometry,
   buildingBoxGeometry,
   createInstancedPlacements,
+  flatRoofGeometry,
   gableBoxGeometry,
   gableRoofGeometry,
+  standInWallMaterial,
+  standsInForBuildings,
   unitBoxGeometry,
 } from './client/instanced-box';
 export {
@@ -58,9 +62,27 @@ export {
   nearPlacementReach,
 } from './client/near-placements';
 export {
+  createModelNightExtras,
+  createNightBeamGeometry,
+  createNightSurfaceGeometry,
+  NIGHT_EFFECT_STRIDE,
+  type NightSurfaceSource,
+  nightEffectKind,
+  nightGlowLights,
+} from './client/night-surfaces';
+export {
+  createNightWindowMaterial,
+  createNightWindowMaterialAsync,
   type ModelNightLight,
+  NIGHT_CELL_ATTRIBUTE,
+  NIGHT_PANE_ATTRIBUTE,
+  NIGHT_TINT_ATTRIBUTE,
+  type NightWindowGeometryOptions,
   NightWindowLighting,
   type NightWindowRange,
+  nightCellKey,
+  nightPaneSeed,
+  nightWindowHash,
 } from './client/night-windows';
 export { createPlantGeometry, createPlantModel, type PlantModel } from './client/plant-geometry';
 export {

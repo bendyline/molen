@@ -1,5 +1,8 @@
 /** Shanghai Museum East exterior, with a wave-shaped marble skin over the glazed levels. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  normalFor,
+  normalize,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -19,6 +22,25 @@ const membrane = [0.54, 0.55, 0.52];
 const beams = [0.33, 0.37, 0.37];
 const trim = [0.66, 0.66, 0.63];
 const recolor = (color, scale) => color.map((component) => component * scale);
+const fitX = 1.17;
+const fitZ = 0.94;
+
+// The original facade study uses its own plan proportions. Fit all tiers to the
+// surveyed plan before authoring the material UVs, keeping the builder's height.
+function surveyedPlan(out) {
+  return {
+    addQuad(slot, ref, points, normal, uv, color) {
+      out.addQuad(
+        slot,
+        ref,
+        points.map(([x, y, z]) => [x * fitX, y, z * fitZ]),
+        normalize([normal[0] / fitX, normal[1], normal[2] / fitZ]),
+        uv,
+        color,
+      );
+    },
+  };
+}
 
 function panel(out, slot, points, color, reverse = false) {
   const face = reverse ? [...points].reverse() : points;
@@ -26,10 +48,19 @@ function panel(out, slot, points, color, reverse = false) {
 }
 
 const facadeAxes = [
-  { a: [-78, 58], b: [78, 58], outward: [0, 1], tone: 0, face: 'north' },
+  {
+    a: [-78, 58], b: [78, 58], outward: [0, 1], tone: 0, face: 'north',
+    lobby: [0.34, 0.53], sill: 0.34,
+  },
   { a: [78, 58], b: [78, -58], outward: [1, 0], tone: 1.2, face: 'west' },
-  { a: [78, -58], b: [-78, -58], outward: [0, -1], tone: 2.6, face: 'south' },
-  { a: [-78, -58], b: [-78, 58], outward: [-1, 0], tone: 3.8, face: 'east' },
+  {
+    a: [78, -58], b: [-78, -58], outward: [0, -1], tone: 2.6, face: 'south',
+    lobby: [0.84, 0.93], sill: 2.53,
+  },
+  {
+    a: [-78, -58], b: [-78, 58], outward: [-1, 0], tone: 3.8, face: 'east',
+    lobby: [0.31, 0.52], sill: 1.38,
+  },
 ];
 
 function verticalSkin(out, axis, count, detailed) {
@@ -54,6 +85,8 @@ function verticalSkin(out, axis, count, detailed) {
       tint,
     );
   };
+  // The stone overhang and recessed bands represent a continuous building envelope.
+  facade('marble', 0, 1, 0.14, 44.7, -3.6, soffit);
   for (let i = 0; i < count; i++) {
     const l = i / count;
     const r = (i + 1) / count;
@@ -83,13 +116,12 @@ function verticalSkin(out, axis, count, detailed) {
       out,
       'marble',
       [
-        point(l, hhL - 1.25, -1.6),
-        point(r, hhR - 1.25, -1.6),
+        point(l, hhL - 1.25, -2.7),
+        point(r, hhR - 1.25, -2.7),
         point(r, hhR, wR),
         point(l, hhL, wL),
       ],
       soffit,
-      true,
     );
     // Glazed terraces behind the stone hem, with broad covered marble panels between them.
     const glazed =
@@ -98,11 +130,12 @@ function verticalSkin(out, axis, count, detailed) {
         : face === 'east'
           ? middle > 0.44
           : middle > 0.22 && middle < 0.62;
-    const lobby =
-      face === 'north'
-        ? middle > 0.4 && middle < 0.66
-        : face === 'east' && middle > 0.33 && middle < 0.63;
-    facade(lobby ? 'glass' : 'marble', l, r, 0.88, 10.8, -2.8, lobby ? glazing : limestone);
+    const lobby = axis.lobby && middle > axis.lobby[0] && middle < axis.lobby[1];
+    if (lobby) facade('pavement', l, r, 0.14, axis.sill, -2.8, limestone);
+    facade(
+      lobby ? 'glass' : 'marble', l, r, lobby ? axis.sill : 0.14, 10.8, -2.8,
+      lobby ? glazing : limestone,
+    );
     facade('marble', l, r, 10.8, 12.4, -1.73, ivory);
     facade(glazed ? 'glass' : 'marble', l, r, 12.4, 18.8, -2.65, glazed ? glazing : limestone);
     facade('marble', l, r, 18.8, 20.15, -1.73, ivory);
@@ -118,6 +151,21 @@ function verticalSkin(out, axis, count, detailed) {
       glazed ? darkGlass : limestone,
     );
     if (detailed) {
+      if (face === 'north' && middle > 0.15 && middle < 0.62) {
+        const ribbon = (t, y, offset, lower, upper) =>
+          point(t, y, offset * (1 - 0.46 * (y - lower) / (upper - lower)) + 0.035);
+        panel(
+          out,
+          'glass',
+          [
+            ribbon(l, 34.5, wL, hhL, yL),
+            ribbon(r, 34.5, wR, hhR, yR),
+            ribbon(r, 36, wR, hhR, yR),
+            ribbon(l, 36, wL, hhL, yL),
+          ],
+          darkGlass,
+        );
+      }
       const t = l + 0.09 / count;
       const width = 0.045 / count;
       const hemTint = recolor(ivory, 0.88);
@@ -130,7 +178,7 @@ function verticalSkin(out, axis, count, detailed) {
         hemTint,
       );
       for (const [present, bottom, top, depth] of [
-        [lobby, 1.1, 10.6, -2.7],
+        [lobby, axis.sill, 10.6, -2.7],
         [glazed, 12.45, 18.78, -2.55],
         [glazed, 20.2, Math.min(hhL, hhR) - 0.6, -2.55],
       ]) {
@@ -221,14 +269,33 @@ function spiral(out, sections) {
   }
 }
 
-function museum(out, tier) {
+function arrivalAprons(out) {
+  // Each apron reaches from the recessed doors to the adjoining Mapzen grade.
+  const aprons = [
+    [[-20, 0.17, 60.8], [-1, 0.17, 60.8], [-1, 0.34, 54.9], [-20, 0.34, 54.9]],
+    [[-75, 1.38, -19], [-81, 1.31, -19], [-81, 1.31, -3], [-75, 1.38, -3]],
+    [[-55, 2.47, -62], [-66, 2.47, -62], [-66, 2.53, -54.9], [-55, 2.53, -54.9]],
+  ];
+  const base = ([x, y, z]) => [x, y - 1.15, z];
+  for (const points of aprons) {
+    panel(out, 'pavement', points, limestone);
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i];
+      const b = points[(i + 1) % points.length];
+      panel(out, 'pavement', [base(a), base(b), b, a], limestone);
+    }
+  }
+}
+
+function museum(target, tier) {
+  const out = surveyedPlan(target);
   const detailed = tier === 'master';
-  box(out, 'pavement', [-78.55, 0, -58.62], [78.55, 0.9, 58.62], limestone);
+  box(out, 'pavement', [-78.55, -4.25, -59.1], [78.55, 0.15, 58.62], limestone);
   for (const edge of facadeAxes)
     verticalSkin(out, edge, detailed ? 68 : tier === 'district' ? 24 : 10, detailed);
   terraceRoof(out, detailed);
   spiral(out, detailed ? 78 : tier === 'district' ? 37 : 14);
-  box(out, 'pavement', [-16, 0.02, 58.7], [24, 0.25, 64.3], limestone);
+  arrivalAprons(out);
 }
 
 export const buildMaster = (out) => museum(out, 'master');

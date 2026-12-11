@@ -45,7 +45,8 @@ schemes identify a period or operator for simulation only, and a host can replac
 
 ## Real road vehicle and motorhome identities
 
-106 road vehicles (the U.S., regional, 2005–2024 variety and MINI/Acura collections) and one
+110 road vehicles (the U.S., regional, 2005–2024 variety, MINI/Acura and Mercedes-AMG/Dodge
+collections) and one
 motorhome (the 2022 Winnebago View 24D, dimensioned from Winnebago's 2022 brochure) use
 manufacturer, model and model-year names — and, for the road vehicles, a trim name — to identify
 what each original polygonal interpretation depicts. The names live in asset IDs, labels and
@@ -55,15 +56,21 @@ certified reproductions.
 
 **The geometry carries no manufacturer mark.** Where a badge would sit, the generators place a
 plain chrome ring and disc. They emit no maker emblem, wordmark, model lettering, logo-shaped
-grille signature, cab maker's star, coach name, livery or real registration; the only lettering on
-a real-identity model is the fictional plate `MLN <yy>`. Builds from an `asset-lock.json` older
-than 2026-10-21 predate this and carry earlier badge geometry that reproduced several makers'
-emblems and wordmarks; rebuild from source or re-fetch the pack.
+grille signature, cab maker's star, coach name, livery or registration, and no lettering at all.
+Number plates are blank dark holders (`vehicle.visual.plates`): a host may draw a plate on them,
+as the Earth view draws the standard plate of the region a car is in with a made-up serial (see
+the Earth pack's `plates/README.md`). Builds from an `asset-lock.json` older than 2026-10-21
+predate this and carry earlier badge geometry that reproduced several makers' emblems and
+wordmarks; rebuild from source or re-fetch the pack. Builds before 2026-12-08 carry a fixed
+`MLN <yy>` or `BENDY` plate.
 
 The generic vehicle collection (`compact`, `pickup`, `sedan`, `suv`, `van`, `box-truck`,
 `electric-hatchback`, `offroad`, `sports-coupe`, `station-wagon`, `taxi`), the five other
 motorhomes and every cycle, transit and watercraft model are original Bendy designs and carry
-Molen's own `BENDY` house lettering.
+Molen's own `BENDY` house lettering. Their liveries take colors studied from photographs of real
+vehicles and vessels, but each livery's id and label name only its colors ("Red", "White and
+navy"); the photographed make, model, operator or ship is named only in its provenance, to
+identify the reference photograph.
 
 ## Real rail rolling-stock identities
 

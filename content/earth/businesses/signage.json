@@ -1,5 +1,5 @@
 {
-  "format": "molen/signage@1",
+  "format": "molen/signage@2",
   "version": 1,
   "default": "neutral",
   "profiles": {
@@ -36,6 +36,69 @@
         "service": 2,
         "vacant": 2,
         "abstract": 1
+      }
+    },
+    "las_vegas": {
+      "title": "Las Vegas Strip and downtown",
+      "notes": "The resort corridor and Fremont Street are lit by design: resorts, shops and bars carry neon, bulb marquees and digital screens, many of them moving (the Fremont Street canopy alone is 16 million pixels at 5,000 nits; NASA calls the Strip reputedly the brightest spot on Earth). The night shares are estimates: most names in mounted letters are neon and half of those blink or pulse, and most roadside bulletins are screens. Shops and resorts carry more projecting, wall and roof signs, and every free-standing shop on a main road its pylon. Board sizes and the federal highway rules are the North American ones.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Las_Vegas_Strip",
+        "https://fremontstreetexperience.com/downtown-insider/everything-you-need-to-know-about-the-viva-vision-canopy-upgrade/",
+        "https://eol.jsc.nasa.gov/Collections/EarthObservatory/articles/LasVegasatNight.htm",
+        "https://www.law.cornell.edu/uscode/text/23/131",
+        "https://oaaa.org/resources/bulletins/",
+        "https://nanpa.com/numbering/555-line-numbers"
+      ],
+      "storefront": {
+        "projecting": 1.2,
+        "vertical": 0.5,
+        "wall": 0.3,
+        "roof": 0.15
+      },
+      "roadside": {
+        "boards": [
+          {
+            "id": "bulletin",
+            "mount": "pole",
+            "width": 14.63,
+            "height": 4.27,
+            "clearance": 7.5,
+            "roads": ["motorway", "trunk", "primary"],
+            "perKm": 3,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 14,
+            "frame": "#6f7378"
+          },
+          {
+            "id": "poster",
+            "mount": "posts",
+            "width": 6.91,
+            "height": 3.18,
+            "clearance": 3,
+            "roads": ["primary", "secondary"],
+            "perKm": 3,
+            "contexts": ["commercial", "retail", "industrial", "open"],
+            "setback": 5,
+            "frame": "#5b6168",
+            "facing": "traffic"
+          }
+        ],
+        "pylons": 1
+      },
+      "content": {
+        "place": 4,
+        "invented": 3,
+        "service": 2,
+        "vacant": 0.5,
+        "abstract": 0.5,
+        "language": "en",
+        "phone": "nanp",
+        "units": "imperial"
+      },
+      "night": {
+        "neon": 0.7,
+        "animated": 0.5,
+        "digital": 0.6
       }
     },
     "north_american": {
@@ -2169,6 +2232,22 @@
       "priority": 20,
       "bbox": [-46.83, -24.01, -46.36, -23.36],
       "source": "https://www.saopaulo.sp.leg.br/iah/fulltext/leis/L14223.pdf"
+    },
+    {
+      "id": "us.nv.las_vegas_strip",
+      "title": "The Las Vegas Strip (a rectangle round the resort corridor)",
+      "profile": "las_vegas",
+      "priority": 30,
+      "bbox": [-115.2, 36.07, -115.14, 36.155],
+      "source": "https://en.wikipedia.org/wiki/Las_Vegas_Strip"
+    },
+    {
+      "id": "us.nv.las_vegas_downtown",
+      "title": "Downtown Las Vegas round Fremont Street (a rectangle)",
+      "profile": "las_vegas",
+      "priority": 30,
+      "bbox": [-115.155, 36.16, -115.13, 36.18],
+      "source": "https://en.wikipedia.org/wiki/Fremont_Street_Experience"
     }
   ],
   "phones": {

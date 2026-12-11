@@ -1,13 +1,8 @@
-/** Original medium-fi exterior of the Habib Bank Plaza tower. */
-import {
-  beam,
-  chamferedRectangle,
-  loft,
-  normalFor,
-  radialRing,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/** Medium-fi exterior of Habib Bank Plaza, aligned to its two offset curves. */
+import frame from '../map-frame.json' with { type: 'json' };
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { prism } from '../../../../../../../../packages/worldgen/scripts/attraction-structure-kit.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'concrete_plain', roughness: 0.82 },
@@ -20,154 +15,116 @@ export const surfaces = {
     roughness: 0.43,
   },
 };
-const pale = rgb('d2cbc0');
-const concrete = rgb('b7b1a7');
-const deep = rgb('655f58');
-const trim = rgb('7b8079');
-const shade = rgb('4d6267');
-const tints = ['556668', '526063', '636d6a', '596b71', '687878'].map(rgb);
-const beige = rgb('afa591');
-const roof = rgb('858279');
 
-const podiumTop = 8.95;
-const studyTop = 101;
-const architecturalTop = 95.5;
-const towerRiseScale = (architecturalTop - podiumTop) / (studyTop - podiumTop);
+const cream = rgb('cfc3ac');
+const raisedConcrete = rgb('d4c8b2');
+const reveal = rgb('998c78');
+const baseConcrete = rgb('b6a791');
+const trim = rgb('6e6c62');
+const roof = rgb('928a7d');
+const groundGlass = rgb('515b57');
+const glazing = ['606866', '646866', '626b6a', '5f6768'].map(rgb);
+const baseTop = 8.45;
+const crown = 94.35;
+const highestSpine = 95.5;
 
-function towerHeight(y) {
-  return y <= podiumTop ? y : podiumTop + (y - podiumTop) * towerRiseScale;
+const { outlineMeters: outline, lobeSplitIndex: split } = frame.geometry;
+const lobes = [outline.slice(0, split), outline.slice(split)];
+
+function uniformArc(points, divisions) {
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++) {
+    const [x, z] = points[i], [a, b] = points[i - 1];
+    lengths.push(lengths[i - 1] + Math.hypot(x - a, z - b));
+  }
+  return Array.from({ length: divisions + 1 }, (_, i) => {
+    if (i === 0) return points[0];
+    if (i === divisions) return points.at(-1);
+    const distance = lengths.at(-1) * i / divisions;
+    const right = lengths.findIndex(length => length >= distance);
+    const fraction = (distance - lengths[right - 1]) / (lengths[right] - lengths[right - 1]);
+    return points[right - 1].map((value, axis) => value + fraction * (points[right][axis] - value));
+  });
 }
 
-function towerBox(out, slot, lower, upper, color) {
-  const resize = ([x, y, z]) => [x, towerHeight(y), z];
-  box(out, slot, resize(lower), resize(upper), color);
-}
-
-function band(out, slot, y0, y1, rx, rz, sides, tint) {
-  loft(
-    out,
-    slot,
-    [
-      radialRing(towerHeight(y0), rx, rz, sides, [0, -1.5]),
-      radialRing(towerHeight(y1), rx, rz, sides, [0, -1.5]),
-    ],
-    tint,
-  );
-}
-
-function quad(out, slot, points, tint) {
-  for (const ids of [
-    [0, 1, 2],
-    [0, 2, 3],
-  ]) {
-    const panel = ids.map((i) => points[i]);
-    out.addTriangle(
-      slot,
-      'palette:#ffffff',
-      panel,
-      normalFor(...panel),
-      [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-      ],
-      tint,
-    );
+function quad(out, slot, corners, color) {
+  for (const triangle of [[0, 1, 2], [0, 2, 3]]) {
+    const points = triangle.map(index => corners[index]);
+    out.addTriangle(slot, 'palette:#ffffff', points, normalFor(...points),
+      [[0, 0], [1, 0], [1, 1]], color);
   }
 }
 
-function towerBays(out, detail) {
-  const n = [12, 19, 27, 34][detail];
-  const rows = [6, 11, 22, 22][detail];
-  band(out, 'stone', 8.15, 92.9, 14.32, 13.22, n, deep);
-  const point = (t, y, r) => [
-    15.95 * r * Math.sin(t),
-    towerHeight(y),
-    -1.5 + 14.9 * r * Math.cos(t),
+function wallSegment(a, b) {
+  const dx = b[0] - a[0], dz = b[1] - a[1];
+  const length = Math.hypot(dx, dz);
+  return (along, height, inset = 0) => [
+    a[0] + dx * along + dz * inset / length,
+    height,
+    a[1] + dz * along - dx * inset / length,
   ];
-  const step = (Math.PI * 2) / n;
-  for (let side = 0; side < n; side++) {
-    const mid = (side + 0.35) * step;
-    for (let row = 0; row < rows; row++) {
-      const low = 9.0 + (82.0 * row) / rows;
-      const high = 9.0 + (82.0 * (row + 1)) / rows;
-      const bottom = low + (detail >= 2 ? 0.6 : 1.1);
-      const top = high - (detail >= 2 ? 0.54 : 0.66);
-      const u = mid - step / 2,
-        v = mid + step / 2;
-      const a = point(u, low, 1),
-        b = point(v, low, 1),
-        c = point(v, high, 1),
-        d = point(u, high, 1);
-      const inner = detail === 0 ? 0.96 : 0.93;
-      const g0 = point(mid - step * 0.25, bottom, inner),
-        g1 = point(mid + step * 0.25, bottom, inner);
-      const g2 = point(mid + step * 0.32, top, inner),
-        g3 = point(mid - step * 0.32, top, inner);
-      const faceColor = tints[(side + Math.floor(row / 3)) % tints.length];
-      if (detail === 0) {
-        quad(out, 'stone', [a, b, c, d], pale);
-        const f0 = point(mid - step * 0.24, bottom, 1.04),
-          f1 = point(mid + step * 0.24, bottom, 1.04);
-        const f2 = point(mid + step * 0.3, top, 1.04),
-          f3 = point(mid - step * 0.3, top, 1.04);
-        quad(out, 'glass', [f0, f1, f2, f3], faceColor);
-      } else {
-        quad(out, 'stone', [a, b, g1, g0], beige);
-        quad(out, 'stone', [b, c, g2, g1], concrete);
-        quad(out, 'stone', [c, d, g3, g2], pale);
-        quad(out, 'stone', [d, a, g0, g3], pale);
-        quad(out, 'glass', [g0, g1, g2, g3], faceColor);
-        if (detail === 3 && side % 2 === 0)
-          beam(
-            out,
-            'metal',
-            point(mid, bottom, inner + 0.002),
-            point(mid, top, inner + 0.002),
-            0.081,
-            0.055,
-            trim,
-          );
-      }
-    }
+}
+
+function bay(out, p, bottom, top, tint, inset, ground = false) {
+  const y0 = bottom + (ground ? 0.52 : 0.62);
+  const y1 = top - (ground ? 0.62 : 0.51);
+  const a = p(0, bottom), b = p(1, bottom), c = p(1, top), d = p(0, top);
+  const g0 = p(ground ? 0.25 : 0.4, y0, inset), g1 = p(ground ? 0.75 : 0.6, y0, inset);
+  const g2 = p(ground ? 0.75 : 0.67, y1, inset), g3 = p(ground ? 0.25 : 0.33, y1, inset);
+  if (inset < 0) {
+    quad(out, 'stone', [a, b, c, d], cream);
+  } else {
+    quad(out, 'stone', [a, b, g1, g0], reveal);
+    quad(out, 'stone', [b, c, g2, g1], cream);
+    quad(out, 'stone', [c, d, g3, g2], raisedConcrete);
+    quad(out, 'stone', [d, a, g0, g3], cream);
+  }
+  quad(out, 'glass', [g0, g1, g2, g3], tint);
+}
+
+function spine(out, left, right, top) {
+  const p = wallSegment(left, right);
+  const glassLine = (a, b, bottom, upper, inset = 0) =>
+    [p(a, bottom, inset), p(b, bottom, inset), p(b, upper, inset), p(a, upper, inset)];
+  quad(out, 'stone', glassLine(0, 1, 0.05, baseTop), baseConcrete);
+  quad(out, 'stone', glassLine(0, 0.27, baseTop, crown), raisedConcrete);
+  quad(out, 'stone', glassLine(0.55, 1, baseTop, crown), cream);
+  quad(out, 'glass', glassLine(0.27, 0.55, baseTop, crown, 0.26), groundGlass);
+  for (let i = 0; i < 21; i++) {
+    const y = baseTop + i * 4.04;
+    quad(out, 'metal', glassLine(0.27, 0.55, y, y + 0.2, 0.23), trim);
+  }
+  if (top > crown) {
+    const [ax, az] = left, [bx, bz] = right;
+    prism(out, 'stone', [left, right, [bx - 1.8, bz - 2.5], [ax - 0.7, az - 2.2]], crown, top, cream);
   }
 }
 
 function buildHabib(out, detail) {
-  const n = [12, 19, 27, 34][detail];
-  const podium = (y, w, d) => chamferedRectangle(0, y, 0, w, d, 1.26);
-  loft(out, 'stone', [podium(-0.6, 46, 34), podium(1.15, 46, 34)], beige);
-  loft(out, 'stone', [podium(1.1, 40, 29), podium(7, 40, 29)], concrete);
-  loft(out, 'metal', [podium(6.95, 42, 30), podium(7.66, 42, 30)], deep);
-  loft(out, 'stone', [podium(7.65, 42, 30), podium(8.95, 41, 29.6)], pale);
-  box(out, 'glass', [-15.85, 1.22, 14.36], [15.85, 6.64, 14.65], shade);
-  for (const x of [-13, -8.7, -4.35, 0, 4.35, 8.7, 13]) {
-    box(out, 'stone', [x - 0.24, 1.21, 14.52], [x + 0.24, 6.84, 15.28], pale);
-  }
-  box(out, 'stone', [-8.35, -0.25, 13.68], [8.35, 0.51, 17.53], beige);
-  box(out, 'stone', [-7.81, 0.46, 13.61], [7.81, 1.12, 16.5], pale);
-  towerBays(out, detail);
-  band(out, 'stone', 91, 93.42, 16.05, 15.04, n, pale);
-  band(out, 'metal', 93.4, 94.48, 16.19, 15.14, n, deep);
-  band(out, 'stone', 94.48, 96.0, 16.1, 15.09, n, pale);
-  band(out, 'metal', 95.98, 96.68, 16.15, 15.16, n, deep);
-  band(out, 'roof', 96.66, 97.45, 15.81, 14.78, n, roof);
-  towerBox(out, 'stone', [-17.85, 7.8, -8.25], [-12.63, 97.63, 6.45], pale);
-  towerBox(out, 'metal', [-17.9, 8.26, -5.53], [-17.79, 96.9, 3.46], deep);
-  towerBox(out, 'stone', [-18.15, 94.93, -8.77], [-10.86, 101.0, 7.03], pale);
-  towerBox(out, 'metal', [-18.21, 97.75, -8.31], [-10.98, 98.68, 7.14], deep);
-  towerBox(out, 'roof', [-13.7, 96.82, -11.2], [8.4, 98.82, 6.86], roof);
-  if (detail >= 2) {
-    for (let i = 0; i < 22; i++) {
-      const y = 9.2 + i * 3.73;
-      towerBox(out, 'metal', [-17.99, y, -3.2], [-17.85, y + 0.29, 1.42], trim);
+  const counts = [7, 11, 14, 17];
+  const rows = [6, 11, 22, 22][detail];
+  const arcs = lobes.map(lobe => uniformArc(lobe, counts[detail]));
+  const shell = arcs.flat();
+  prism(out, 'stone', outline, -1.25, 0.18, baseConcrete);
+  for (const arc of arcs) {
+    for (let i = 0; i < arc.length - 1; i++) {
+      const wall = wallSegment(arc[i], arc[i + 1]);
+      bay(out, wall, 0.18, baseTop, groundGlass, detail ? 0.8 : -0.03, true);
+      for (let row = 0; row < rows; row++) {
+        const y = baseTop + (crown - 1.3 - baseTop) * row / rows;
+        const next = baseTop + (crown - 1.3 - baseTop) * (row + 1) / rows;
+        bay(out, wall, y, next, glazing[(i + Math.floor(row / 3)) % glazing.length],
+          detail === 0 ? -0.035 : 1.02);
+      }
     }
-    towerBox(out, 'stone', [-18.28, 8, -5.41], [-17.9, 96.71, -4.88], pale);
-    towerBox(out, 'stone', [-18.29, 8, 2.89], [-17.9, 96.71, 3.44], pale);
   }
+  spine(out, arcs[0].at(-1), arcs[1][0], crown);
+  spine(out, arcs[1].at(-1), arcs[0][0], highestSpine);
+  prism(out, 'stone', shell, crown - 1.3, crown - 0.29, raisedConcrete);
+  prism(out, 'roof', shell, crown - 0.29, crown, roof);
 }
 
-export const buildSkyline = (out) => buildHabib(out, 0);
-export const buildDistrict = (out) => buildHabib(out, 1);
-export const buildStreet = (out) => buildHabib(out, 2);
-export const buildCloseup = (out) => buildHabib(out, 3);
+export const buildSkyline = out => buildHabib(out, 0);
+export const buildDistrict = out => buildHabib(out, 1);
+export const buildStreet = out => buildHabib(out, 2);
+export const buildCloseup = out => buildHabib(out, 3);

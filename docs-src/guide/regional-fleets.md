@@ -70,6 +70,32 @@ which turn with the bend), and two-wheelers lean into turns up to their `cycle.m
 them to `createAmbientRenderer` as `riders`. Riders share the skinned-figure budget with
 pedestrians, so beyond it a two-wheeler draws riderless.
 
+## Number plates
+
+Vehicle models carry blank dark plate holders, listed in `vehicle.visual.plates`: each holder's
+end, its center and lean, its size, and the node it moves with when it is on a tailgate. The
+geometry has no plate face or lettering. The Earth view draws the standard plate of the region a
+car is in on those holders, with a made-up serial in that region's format: a Washington plate in
+Seattle, a plain U.S. plate in a state without its own design, and generic North American,
+European or Japanese plates elsewhere. A car's serial comes from its seed (a traffic car's agent,
+else its entity id), so the same car shows the same plate each time it is drawn, including after
+a walker takes it from traffic.
+
+Plates are drawn only on cars shown with full models (within 45 to 65 metres, or 12 to 18 for
+curbside and garage cars). They use the storefront signs' glyph atlas and material, so they add no
+texture and no shader. Each car's plates are one object of two draws, and the letters stop
+drawing once they are smaller than 3 pixels. The plates cast no shadow.
+
+The designs are a `molen/vehicle-plates@1` document, provided as `vehicle-plates` by the
+`molen.earth` pack. A design is flat shapes, lines of text from the glyph atlas and serial formats,
+and it is bound to the road-sign regions: lowercase ISO country codes, and `us-xx` for U.S.
+states. Region bindings, inheritance between designs and the serial syntax are described in
+[the plate catalog's README](https://github.com/bendyline/molen/blob/main/content/earth/plates/README.md).
+`mountEarthView` draws plates when the packs carry the document and a glyph atlas. Pass
+`plates: 'off'` to leave the holders blank. Custom hosts make the plate system with
+`createEarthPlates` and pass it as `plates` to `EarthVehicles` and `EarthAmbient`.
+`EarthRoadSigns.regionAt` gives it the region of a point.
+
 ## Downloads and residency
 
 World Explorer builds an entity archive for distribution and a versioned directory manifest for
@@ -97,7 +123,12 @@ Configure `idleVehicleModels`, `vehicleModelBytes`, and `vehicleLoads` on `Earth
 or `AmbientRenderBudget`. Zero idle retention is supported. Parking independently loads at most
 eight nearby detailed cars with two background requests. Both parking and traffic request full
 car models within 45 metres and retain selected models out to 65 metres, subject to their count
-and residency budgets. This hysteresis prevents repeated swaps at the approach threshold.
+and residency budgets. This hysteresis prevents repeated swaps at the approach threshold. Cars a
+tile offers only near the player (`userData.vehiclesNear`: a garage's stalls,
+[curbside cars](surface-rendering.md#curbside-parking)) load their models within 12 metres and
+keep them out to 18, until a player has used one. An authored car is dozens of meshes, each drawn
+again for every shadow cascade it falls in: along a street parked up on one side, eight models
+within 45 metres were 600 to 900 draws more at High.
 Driven cars retain simulation state but release their model outside the near set. The mounted car
 and explicitly host-owned cars are
 exceptions, owned until removal. Aircraft keep their existing budget.

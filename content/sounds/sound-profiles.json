@@ -590,6 +590,7 @@
       "profile": "road.diesel",
       "when": {
         "renderable.ref": [
+          "molen.entities.vehicle.dodge_ram_2500_2007",
           "molen.entities.vehicle.hyundai_staria_2024",
           "molen.entities.vehicle.isuzu_d_max_2024",
           "molen.entities.vehicle.mercedes_benz_sprinter_2019",
@@ -604,6 +605,7 @@
       "profile": "road.diesel",
       "when": {
         "ambientAgent.type": [
+          "molen.entities.vehicle.dodge_ram_2500_2007",
           "molen.entities.vehicle.hyundai_staria_2024",
           "molen.entities.vehicle.isuzu_d_max_2024",
           "molen.entities.vehicle.mercedes_benz_sprinter_2019",
@@ -896,6 +898,7 @@
       "profile": "road.sports",
       "when": {
         "renderable.ref": [
+          "molen.entities.vehicle.mercedes_amg_slc_43_2020",
           "molen.entities.vehicle.nissan_370z_2009",
           "molen.entities.vehicle.porsche_911_2017",
           "molen.entities.vehicle.toyota_gr_supra_2024"
@@ -906,6 +909,7 @@
       "profile": "road.sports",
       "when": {
         "ambientAgent.type": [
+          "molen.entities.vehicle.mercedes_amg_slc_43_2020",
           "molen.entities.vehicle.nissan_370z_2009",
           "molen.entities.vehicle.porsche_911_2017",
           "molen.entities.vehicle.toyota_gr_supra_2024"
@@ -955,6 +959,8 @@
           "molen.entities.vehicle.chevrolet_silverado_1500_2025",
           "molen.entities.vehicle.chevrolet_ssr_2005",
           "molen.entities.vehicle.dodge_challenger_2018",
+          "molen.entities.vehicle.dodge_charger_2020",
+          "molen.entities.vehicle.dodge_ram_1500_1999",
           "molen.entities.vehicle.ford_gt_2005",
           "molen.entities.vehicle.ford_mustang_2024",
           "molen.entities.vehicle.ram_1500_2025",
@@ -971,6 +977,8 @@
           "molen.entities.vehicle.chevrolet_silverado_1500_2025",
           "molen.entities.vehicle.chevrolet_ssr_2005",
           "molen.entities.vehicle.dodge_challenger_2018",
+          "molen.entities.vehicle.dodge_charger_2020",
+          "molen.entities.vehicle.dodge_ram_1500_1999",
           "molen.entities.vehicle.ford_gt_2005",
           "molen.entities.vehicle.ford_mustang_2024",
           "molen.entities.vehicle.ram_1500_2025",
@@ -1183,7 +1191,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -1338,7 +1346,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -1493,7 +1501,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -1648,7 +1656,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -1803,7 +1811,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -1921,7 +1929,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -2116,7 +2124,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -2271,7 +2279,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -2426,7 +2434,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -2581,7 +2589,7 @@
           "gainFrom": [
             {
               "signal": "vehicleState.skid",
-              "curve": [[0.2, 0], [0.6, 0.8], [1, 1]]
+              "curve": [[0.5, 0], [0.7, 0.5], [1, 0.8]]
             },
             {
               "signal": "self.speed",
@@ -3711,7 +3719,7 @@
           "gainFrom": [
             {
               "signal": "aircraftState.rpm",
-              "curve": [[0.2, 0.05], [0.7, 0.4], [1, 0.75]]
+              "curve": [[0, 0], [0.2, 0.05], [0.7, 0.4], [1, 0.75]]
             },
             {
               "signal": "self.listenerAngle",
@@ -3912,7 +3920,7 @@
           "gainFrom": [
             {
               "signal": "aircraftState.rpm",
-              "curve": [[0.2, 0.05], [0.7, 0.4], [1, 0.75]]
+              "curve": [[0, 0], [0.2, 0.05], [0.7, 0.4], [1, 0.75]]
             },
             {
               "signal": "self.listenerAngle",
@@ -4060,7 +4068,7 @@
           "gainFrom": [
             {
               "signal": "aircraftState.rpm",
-              "curve": [[0.2, 0.05], [0.7, 0.4], [1, 0.75]]
+              "curve": [[0, 0], [0.2, 0.05], [0.7, 0.4], [1, 0.75]]
             },
             {
               "signal": "self.listenerAngle",
@@ -4091,7 +4099,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4203,7 +4211,7 @@
           "gainFrom": [
             {
               "signal": "aircraftState.rpm",
-              "curve": [[0.2, 0.05], [0.7, 0.4], [1, 0.75]]
+              "curve": [[0, 0], [0.2, 0.05], [0.7, 0.4], [1, 0.75]]
             },
             {
               "signal": "self.listenerAngle",
@@ -4234,7 +4242,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4346,7 +4354,7 @@
           "gainFrom": [
             {
               "signal": "aircraftState.rpm",
-              "curve": [[0.2, 0.05], [0.7, 0.4], [1, 0.75]]
+              "curve": [[0, 0], [0.2, 0.05], [0.7, 0.4], [1, 0.75]]
             },
             {
               "signal": "self.listenerAngle",
@@ -4377,7 +4385,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4475,7 +4483,7 @@
           },
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4582,7 +4590,7 @@
           },
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4673,7 +4681,7 @@
           },
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4764,7 +4772,7 @@
           },
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4855,7 +4863,7 @@
           },
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -4946,7 +4954,7 @@
           },
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -5057,7 +5065,7 @@
           },
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -5170,7 +5178,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -5243,7 +5251,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -5332,7 +5340,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -5421,7 +5429,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -5510,7 +5518,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {
@@ -5638,7 +5646,7 @@
           "perspective": "interior",
           "gainFrom": {
             "signal": "aircraftState.rpm",
-            "curve": [[0.05, 0.25], [1, 1]]
+            "curve": [[0, 0], [0.05, 0.25], [1, 1]]
           }
         },
         {

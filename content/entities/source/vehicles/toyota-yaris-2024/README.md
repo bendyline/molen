@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/toyota-yaris-2024/models/source.glb -
 Verify: molen asset inspect molen.entities.vehicle.toyota_yaris_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [2020-2024 Toyota Yaris Hybrid](https://commons.wikimedia.org/wiki/File:2020-2024_Toyota_Yaris_Hybrid.jpg) — TTTNIS, CC0 (front three-quarter, Japan market)
+- [2020-2024 Toyota Yaris Z rear](https://commons.wikimedia.org/wiki/File:2020-2024_Toyota_Yaris_Z_rear.jpg) — TTTNIS, CC0 (rear three-quarter, red with black roof)
+- [Toyota YARiS HYBRID G (XP210 prototype) left](https://commons.wikimedia.org/wiki/File:Toyota_YARiS_HYBRID_G_(XP210_prototype)_left.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (side profile)
+- [The interior of Toyota YARIS HYBRID G 2WD (6AA-MXPH10-AHXGB)](https://commons.wikimedia.org/wiki/File:The_interior_of_Toyota_YARIS_HYBRID_G_2WD_(6AA-MXPH10-AHXGB).jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)

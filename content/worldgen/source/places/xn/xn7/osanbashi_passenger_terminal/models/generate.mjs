@@ -15,7 +15,13 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './folded-terminal.mjs';
+import {
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  quayDeckMeters,
+  surfaces,
+} from './folded-terminal.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/xn/xn7/osanbashi_passenger_terminal';
@@ -52,9 +58,9 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert.equal(min[1], 0, 'Source model must reach its nominal waterline');
 if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
+  assert.equal(max[1], Math.fround(quayDeckMeters + spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });

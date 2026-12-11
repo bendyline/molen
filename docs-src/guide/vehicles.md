@@ -210,10 +210,13 @@ own static deflection, where the wheel hangs clear. It is there in the air too (
 and through a landing. `wheelRoad` and `wheelRoadRate` are the road under each wheel against
 the plane and how fast it is rising there; both are absent on a level road.
 
-A strut closes to one and a half times `wheels.travel` and no further. From there the road
+A strut closes to one and a half times `wheels.travel` and no further, and past that its tire
+squashes by 9% of the wheel's radius more: about 3 cm on a car, 4 on a truck. From there the road
 carries that corner of the car directly, as it would a car with no springs, so the foot of a
-ramp met far too fast still lifts the car up the ramp. A strut that was closed solid has spent
-its travel: it opens again slowly, against several times its usual damping, instead of
+ramp met far too fast still lifts the car up the ramp. A 15 cm curb met square at 36 km/h
+closes the front struts solid and the tires take the rest: the car stays on its wheels, where
+without the tires' give it left the road for most of a second. A strut that was closed solid
+has spent its travel: it opens again slowly, against several times its usual damping, instead of
 throwing the car off the road it has just been carried up (`wheelSpent`, present only while
 one is opening). The edge that closed it pushes back as well as up, so the blow costs the car
 forward speed: a pickup that meets a 28 cm edge at 22 km/h leaves it at about 14.
@@ -398,7 +401,11 @@ from `vehicle.spec` as before, and `yawInertia` defaults from the body size.
 Collision probes run at 120 Hz or finer through the host's `canOccupy` adapter. When it refuses a
 move, the solver finds which way is open by probing around the car, and answers with an impulse at
 the corner that struck: a bounce that grows with impact speed (none below walking pace, so a car
-can rest against a wall), scraping friction along the obstacle, and a spin. `installVehicles` emits
+can rest against a wall), scraping friction along the obstacle, and a spin. A car whose moves are
+refused for longer than a hit takes to bounce or scrape it away (`HELD_STILL`, a tenth of a second)
+is pressed against what refuses them, at an angle or into a corner, and keeps no speed, so its
+speedometer reads zero however hard it is driven at the wall; `vehicleState.held` counts that time,
+and back down as the car moves freely. `installVehicles` emits
 `vehicle-impact` (5 m/s or more) and `vehicle-bump` (1.5 m/s or more) with the car's `entity` and
 the closing `speed`; the Earth soundscape plays a metal impact for each. World explorer uses an
 oriented chassis against other cars and nearby triangles for walls, fixtures and buildings; the
@@ -750,6 +757,19 @@ runs straight. `cycle.pedals.ratio` specifies wheel revolutions
 per crank revolution; snapshot-safe `vehicleState.pedalAngle` advances under forward power and
 holds while coasting or braking. Wheel spin continues while coasting.
 
+A cycle has no reverse gear: reverse (negative throttle) is its back-pedal brake. With
+`cycle.paddle`, the rider can also walk it backward on their feet, as a rider backs a bicycle,
+scooter or motorcycle out of a space. Reverse brakes until the cycle has stopped; held on, the
+brake lets go, the feet come off the pedals or footrests to the ground beside it and push it
+backward at up to `paddle.speed` m/s (about 1 for a bicycle, 0.6 for a heavy cruiser), with
+`paddle.force` newtons (default 300, so a heavier machine takes longer to get going). An engine
+idles in first meanwhile. Let go, the planted feet stop it. `vehicleState.paddle` eases from 0
+(feet up) to 1 (feet down) and `vehicleState.paddleAngle` is the phase of the walk; brake lamps
+go out while the feet push. The rider pose walks a seated rider's two feet half a step apart
+beside the machine, coming down off a tall saddle as far as the legs need (`riding.afoot`), and a
+standing or sideways rider's rear foot, the front one keeping the deck. The stock bicycles,
+mopeds, scooters and motorcycles have it; boards, skis and the snowboard do not.
+
 The driver seat is a pelvis anchor. `cycle.riderLean`, `handlebarPivot`, `grips`, `footrests` and
 optional `pedals` describe metric contact points in model space. The figures capability and
 Earth avatar renderer share the same pose evaluator: hands follow the turning handlebars and
@@ -890,6 +910,15 @@ second. `EarthMapScreen` keeps one map on whichever model a host of its own is i
 takes the view options for each model it fits (`{ zoom: 'sea', street: false, chart: { maxSpeed } }`
 for a boat). `mountEarthView` does all this unless
 `movingMap: false`; World Explorer takes `?gps=0`.
+
+A map made with `new EarthMovingMap({ destination, frame })` draws the way to a place on every
+screen: `destination()` is asked at each painting (a `{ latitude, longitude, label? }`, or undefined
+for none), and `frame` places it in the view's metric frame (`toWorld`, and `toGeo` for its
+great-circle distance). The screens draw a magenta line from the vehicle straight to it, a
+waypoint where it lies on the map, else an arrowhead at the map's edge, and in the top left its
+label, distance and, at the `'air'` and `'sea'` zooms, bearing. The view option `distanceUnit`
+(`'km'`, `'mi'`, `'nm'`) sets the units: nautical miles at the air and sea zooms by default,
+kilometres on the road. `mountEarthView` wires this to `view.setMapDestination`.
 
 ### The instrument cluster
 

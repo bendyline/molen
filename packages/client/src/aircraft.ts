@@ -36,6 +36,7 @@ import {
   type ModelSignalVisual,
 } from './model-signals';
 import { createRotorBlur, type RotorBlur } from './rotor-blur';
+import { composeOnlyWhenMoved } from './three/still-matrices';
 import type { VehicleCameraOptions, VehicleCameraPose } from './vehicle-camera';
 import { drawGlassInOnePass, isGlass } from './vehicle-glass';
 import { createVehicleInteriorVisual, type VehicleInteriorVisual } from './vehicle-interior';
@@ -217,6 +218,37 @@ export function createAircraftVisual(
     spec.engine?.rotorAngularSpeed ??
     spec.engines?.[0]?.rotorAngularSpeed ??
     0;
+  // Each engine's signal names, made once: update runs every frame for every aircraft in view.
+  const engineKeys = rotorEngines.map((engine) => {
+    const prefix = `engines.${engine.id}.`;
+    return {
+      nozzle: `${prefix}nozzle`,
+      rpmNormalized: `${prefix}rpmNormalized`,
+      rotorRpm: `${prefix}rotorRpm`,
+      failed: `${prefix}failed`,
+      thrustN: `${prefix}thrustN`,
+      afterburner: `${prefix}afterburner`,
+      shaftPowerW: `${prefix}shaftPowerW`,
+      combustion: `${prefix}combustion`,
+      power: `${prefix}power`,
+      enabled: `${prefix}enabled`,
+      mixture: `${prefix}mixture`,
+      propeller: `${prefix}propeller`,
+    };
+  });
+  // The cockpit's gauges pose nothing anyone sees while the cabin is out of sight (updateView):
+  // they wait until it shows, when one update brings them to the readings. Only when every node
+  // they move is inside the cabin; otherwise they are posed every update as before.
+  const cabinNodes = new Set(cabin);
+  const inCabin = (node: THREE.Object3D): boolean => {
+    for (let at: THREE.Object3D | null = node; at !== null; at = at.parent)
+      if (cabinNodes.has(at)) return true;
+    return false;
+  };
+  const interiorInCabin =
+    cockpit.interior?.bindings.every((binding) =>
+      (moving.get(binding.node) ?? []).every(inCabin),
+    ) === true;
   let cabinShown = true;
   let lastSignals: ModelSignals = {};
   // Cabin parts, farthest-seen first, with the camera distance from the pilot's eye beyond which
@@ -256,6 +288,8 @@ export function createAircraftVisual(
       unshadowed.push(mesh);
     });
   };
+  // Parts that do not move are not recomposed every frame (a parked aircraft's, nearly all).
+  composeOnlyWhenMoved(model);
   return {
     setLivery(data) {
       // New propellers record each blade's own shadow flag, so restore the flags first.
@@ -319,16 +353,17 @@ export function createAircraftVisual(
         );
       }
       const engineSignals: Record<string, number | undefined> = Object.create(null);
-      const bank = spec.engines ?? (spec.engine ? [{ ...spec.engine, id: 'main' }] : []);
+      const bank = rotorEngines;
       // Nozzle actuators follow the schedule with a lag; without a clock they arrive at once.
       const elapsed =
         timeSeconds !== undefined && nozzleTime !== undefined && timeSeconds >= nozzleTime
           ? timeSeconds - nozzleTime
           : undefined;
       nozzleTime = timeSeconds;
-      for (const engine of bank) {
+      for (let i = 0; i < bank.length; i++) {
+        const engine = bank[i] as (typeof bank)[number];
+        const keys = engineKeys[i] as (typeof engineKeys)[number];
         const reading = state.engines?.[engine.id];
-        const prefix = `engines.${engine.id}.`;
         const scheduled = jetNozzleOpening(engine, reading);
         if (scheduled !== undefined) {
           const previous = nozzles[engine.id];
@@ -336,19 +371,18 @@ export function createAircraftVisual(
             previous === undefined || elapsed === undefined
               ? scheduled
               : previous + (scheduled - previous) * -Math.expm1(-elapsed / NOZZLE_RESPONSE);
-          engineSignals[`${prefix}nozzle`] = nozzles[engine.id];
+          engineSignals[keys.nozzle] = nozzles[engine.id];
         }
-        engineSignals[`${prefix}rpmNormalized`] = reading?.rpm;
-        engineSignals[`${prefix}rotorRpm`] =
+        engineSignals[keys.rpmNormalized] = reading?.rpm;
+        engineSignals[keys.rotorRpm] =
           reading === undefined
             ? undefined
             : (reading.rpm * engine.rotorAngularSpeed * 60) / (2 * Math.PI);
-        engineSignals[`${prefix}failed`] =
-          reading === undefined ? undefined : Number(reading.failed);
-        engineSignals[`${prefix}thrustN`] = reading?.thrust;
-        engineSignals[`${prefix}afterburner`] = reading?.afterburner ?? 0;
-        engineSignals[`${prefix}shaftPowerW`] = reading?.shaftPower;
-        engineSignals[`${prefix}combustion`] = reading?.combustion;
+        engineSignals[keys.failed] = reading === undefined ? undefined : Number(reading.failed);
+        engineSignals[keys.thrustN] = reading?.thrust;
+        engineSignals[keys.afterburner] = reading?.afterburner ?? 0;
+        engineSignals[keys.shaftPowerW] = reading?.shaftPower;
+        engineSignals[keys.combustion] = reading?.combustion;
       }
       const telemetry: ModelSignals = {
         airspeed: state.airspeed,
@@ -402,16 +436,16 @@ export function createAircraftVisual(
         ...engineSignals,
         ...signals,
       };
-      for (const engine of bank) {
+      const written = telemetry as Record<string, number | undefined>;
+      for (let i = 0; i < bank.length; i++) {
+        const engine = bank[i] as (typeof bank)[number];
+        const keys = engineKeys[i] as (typeof engineKeys)[number];
+        const lever = input.engines?.[engine.id];
         // Commanded lever position, independent of shaft spool-up and external sensors.
-        (telemetry as Record<string, number | undefined>)[`engines.${engine.id}.power`] =
-          input.engines?.[engine.id]?.power ?? input.power;
-        (telemetry as Record<string, number | undefined>)[`engines.${engine.id}.enabled`] = Number(
-          input.engines?.[engine.id]?.enabled ?? true,
-        );
-        for (const action of ['mixture', 'propeller'] as const)
-          (telemetry as Record<string, number | undefined>)[`engines.${engine.id}.${action}`] =
-            input.engines?.[engine.id]?.[action] ?? input[action] ?? 1;
+        written[keys.power] = lever?.power ?? input.power;
+        written[keys.enabled] = Number(lever?.enabled ?? true);
+        written[keys.mixture] = lever?.mixture ?? input.mixture ?? 1;
+        written[keys.propeller] = lever?.propeller ?? input.propeller ?? 1;
       }
       Object.assign(telemetry, {
         gearCommand: Number(input.gear),
@@ -423,7 +457,7 @@ export function createAircraftVisual(
         propeller: input.propeller ?? 1,
       });
       lastSignals = telemetry;
-      interior?.update(telemetry, timeSeconds);
+      if (cabinShown || !interiorInCabin) interior?.update(telemetry, timeSeconds);
       animation?.update(telemetry, timeSeconds);
       struts?.update(state, gear);
       const camera =

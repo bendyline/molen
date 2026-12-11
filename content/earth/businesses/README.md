@@ -62,7 +62,7 @@ Architectural styles: `big_box`, `warehouse`, `restaurant`, `department_store`, 
 
 A recognized place's sign shows its name, set from the glyph atlases (`fonts/signs.glyphs.json`,
 plus any region glyph pack) in a look from [sign-looks.json](sign-looks.json)
-(`molen/sign-looks@2`):
+(`molen/sign-looks@3`):
 
 - A chain in the catalog shows one display name on every branch: its first alias, a `display`
   from the looks document, or the alias the map wrote in another script (マクドナルド). Its plate,
@@ -85,8 +85,8 @@ A family is three lists, and a place takes one entry of each by its own hash of 
   `display`, `brush`, `geometric`), `case` (`upper`, or `title` to give a name mapped in capitals
   its lower case back) and letter spacing; with a `second` line, a descriptor at the end or start
   of the name (Lee's **Kitchen**, **Pizzeria** Pulcinella) is set small under or over it.
-- `styles`: `plate`, `framed`, `cabinet`, `pill` or `letters`; list one more than once to favor
-  it.
+- `styles`: `plate`, `framed`, `cabinet`, `pill`, `letters` or `marquee` (a cabinet ringed with
+  bulbs that chase at night); list one more than once to favor it.
 
 `icons` and `blades` are the shares of places that show a matched pictogram beside the name and
 that hang a projecting sign. The document's `icons` rules say which words (whole words, without
@@ -104,7 +104,7 @@ mesh into `.artifacts/signs/`.
 
 ## Signs by region and billboards
 
-[signage.json](signage.json) (`molen/signage@1`) says how each region signs: its storefront
+[signage.json](signage.json) (`molen/signage@2`) says how each region signs: its storefront
 forms (projecting and tall vertical boards, stacked tenants, side-wall and roof signs) and the
 free-standing boards by its roads, with their sizes, densities and content. Profiles are bound to
 the world atlas's architectural regions; `areas` override them where a city or state has rules of
@@ -115,6 +115,7 @@ checked. Sources were read on 2026-11-28:
 | Profile | What it rests on |
 | --- | --- |
 | `north_american` | 23 U.S.C. 131 (billboards by Interstate and primary highways only in commercial or industrial areas); OAAA bulletin and poster sizes |
+| `las_vegas` | The North American rules, with the Strip's and Fremont Street's night look: most names neon (half moving), most bulletins screens, more pylons and wall and roof signs (estimates; the Strip, Fremont Street canopy and NASA night imagery pages) |
 | `no_billboards` | Hawaii HRS 445-112, Vermont 10 V.S.A. 488, Maine 23 M.R.S. 1908, Alaska AS 19.25.075 |
 | `british` | Control of Advertisements Regulations 2007, Schedule 3; 48-, 96- and 6-sheet sizes from the operators |
 | `french` | Code de l'environnement L581-7 (no advertising outside built-up areas) |

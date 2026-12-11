@@ -25,7 +25,8 @@
  * trunnion, the inner well doors `wheel-door±1` about their inboard edges, `tail-gear` about X, and
  * the tail wheel doors `tail-door±1` (standing open round the strut) and `tail-bay-door±1` about the
  * slot's edges. `gear±1-leg` and `tail-gear` hide while the gear is up. `elevator±1` (local X) and
- * `rudder` (local Y) follow the controls; the cockpit nodes come from interior.mjs. Generators must
+ * `rudder` (local Y) follow the controls, and the radiator exit flap `radiator-flap` turns about
+ * local X under `radiator-flap-hinge`; the cockpit nodes come from interior.mjs. Generators must
  * stay byte-deterministic: use Math.pow for every exponent other than 2 or 0.5.
  */
 
@@ -406,25 +407,30 @@ const SIDES = 40;
 // Stations, tail to nose: z, top, bottom, half width, height of the widest line, superellipse
 // exponents of the upper and lower halves. Cockpit stations shape the sides only: everything
 // above the canopy sill is cut away there.
+// The rear fuselage, the spine behind the canopy and the lower cowling follow the side elevation
+// of the NAA 3-view (drawing 106-00001; see REFERENCES.md). The spine runs on nearly level from
+// the canopy to the dorsal fillet and the belly sits 6-9 cm lower than the first fit, so the deep
+// slab-sided rear fuselage no longer reads as a thin boom. The lower cowling swells into the
+// chin behind the carburettor intake instead of running level under the engine.
 const fuselageAt = table([
-  [-5.3, 1.745, 1.52, 0.075, 1.63, 2.0, 2.0],
-  [-5.0, 1.765, 1.48, 0.11, 1.63, 2.0, 2.0],
-  [-4.4, 1.81, 1.4, 0.165, 1.635, 2.0, 2.0],
-  [-3.7, 1.87, 1.3, 0.225, 1.64, 2.05, 2.0],
-  [-3.0, 1.94, 1.19, 0.285, 1.65, 2.1, 2.0],
-  [-2.3, 2.02, 1.07, 0.345, 1.67, 2.2, 2.1],
-  [-1.6, 2.11, 0.975, 0.4, 1.69, 2.4, 2.2],
+  [-5.3, 1.745, 1.505, 0.075, 1.63, 2.0, 2.0],
+  [-5.0, 1.78, 1.43, 0.11, 1.63, 2.0, 2.0],
+  [-4.4, 1.85, 1.31, 0.165, 1.635, 2.0, 2.0],
+  [-3.7, 1.95, 1.2, 0.225, 1.64, 2.05, 2.0],
+  [-3.0, 2.03, 1.115, 0.285, 1.65, 2.1, 2.0],
+  [-2.3, 2.1, 1.04, 0.345, 1.67, 2.2, 2.1],
+  [-1.6, 2.155, 0.975, 0.4, 1.69, 2.4, 2.2],
   [-1.1, 2.17, 0.935, 0.43, 1.7, 2.7, 2.3],
   [-0.7, 2.2, 0.915, 0.455, 1.7, 3.4, 2.35],
   [-0.2, 2.21, 0.905, 0.465, 1.69, 3.5, 2.4],
   [0.4, 2.2, 0.9, 0.47, 1.68, 3.5, 2.4],
   [0.85, 2.17, 0.9, 0.47, 1.67, 3.5, 2.4],
-  [1.1, 2.135, 0.905, 0.468, 1.66, 3.5, 2.35],
-  [1.5, 2.1, 0.915, 0.46, 1.64, 3.0, 2.3],
-  [1.9, 2.08, 0.93, 0.45, 1.62, 2.7, 2.25],
-  [2.3, 2.06, 0.96, 0.44, 1.6, 2.4, 2.2],
-  [2.7, 2.03, 1.01, 0.43, 1.59, 2.25, 2.15],
-  [3.0, 2.0, 1.08, 0.41, 1.58, 2.1, 2.1],
+  [1.1, 2.135, 0.895, 0.468, 1.66, 3.5, 2.35],
+  [1.5, 2.1, 0.875, 0.46, 1.64, 3.0, 2.3],
+  [1.9, 2.08, 0.87, 0.45, 1.62, 2.7, 2.25],
+  [2.3, 2.06, 0.885, 0.44, 1.6, 2.4, 2.2],
+  [2.7, 2.03, 0.94, 0.43, 1.59, 2.25, 2.15],
+  [3.0, 2.0, 1.065, 0.41, 1.58, 2.1, 2.1],
   [3.2, 1.965, 1.15, 0.385, 1.58, 2.0, 2.0],
   [3.32, 1.935, 1.225, 0.355, 1.58, 2.0, 2.0],
 ]);
@@ -856,12 +862,13 @@ function buildTail(g) {
     into(rudder, orient(cap(airfoilLoop(finPoint, top)), from([0, 2.5, -5.2]))),
   );
 
+  // Ridge height and half width; the ridge stays 1.5-7 cm proud of the level spine ahead of the fin.
   const fillet = table([
     [-3.95, 2.24, 0.075],
-    [-3.72, 2.16, 0.07],
-    [-3.4, 2.085, 0.06],
-    [-3.0, 2.015, 0.045],
-    [-2.55, 1.985, 0.02],
+    [-3.72, 2.18, 0.07],
+    [-3.4, 2.14, 0.06],
+    [-3.0, 2.105, 0.045],
+    [-2.55, 2.095, 0.02],
   ]);
   const filletRings = span(-3.95, -2.55, 0.18).map((z) => {
     const [ridge, hw] = fillet(z),
@@ -938,53 +945,224 @@ function scoopRing(z, bottom, hw, top, nLow, nHigh, count = 28, inset = 0) {
     return [(hw - inset) * spow(Math.cos(a), 2 / e), cy + hh * spow(s, 2 / e), z];
   });
 }
+/** Point at angle a (0 = +X side mid, π/2 top, -π/2 bottom) on a scoop section row, shrunk by inset. */
+function scoopPoint(z, [bottom, hw, top, nLow, nHigh], a, inset = 0) {
+  const cy = (top + bottom) / 2,
+    hh = (top - bottom) / 2 - inset,
+    s = Math.sin(a),
+    e = s >= 0 ? nHigh : nLow;
+  return [(hw - inset) * spow(Math.cos(a), 2 / e), cy + hh * spow(s, 2 / e), z];
+}
+// Ventral radiator scoop, from the 3-view's side elevation: the inlet lip stands 5 cm below the
+// belly under the wing (the boundary-layer gap), the duct runs 0.42 m deep under the belly behind
+// the wing and fairs back up into it at the exit, 2.7 m aft of the lip. The rear 0.66 m of its
+// floor is the coolant radiator exit flap, hinged inside the duct at its forward edge and
+// electrically driven (thermostatic or manual): closed, it continues the scoop's line and leaves a
+// 4.5 cm exit slot under the belly; the master rests it 9° open for ground running, the trailing
+// edge 0.1 m down (well short of the 10-14 in quoted for wide open), and entity.types.json closes
+// it toward a cruise setting as airspeed builds. Fixed cheeks carry the scoop's side walls into
+// the fuselage beside the flap, and the duct behind the radiator face is lined dark, so the exit
+// reads as a slot under a flap rather than a hollow tube.
+const SCOOP = { lip: 0.12, radiator: -1.8, hinge: -1.92, exit: -2.58, gap: 0.045, lining: 0.014 };
+const RADIATOR_FLAP_OPEN = 0.157;
 function buildScoops(g) {
-  // Ventral radiator: inlet lip clear of the belly (boundary-layer gap), exit behind the wing.
+  // Section rows by station: bottom, half width, top, lower/upper exponents. The exit row's
+  // bottom is the closed flap's trailing edge, the exit slot's height under the belly.
   const radiator = table([
-    [-2.32, 0.88, 0.2, 1.22, 3.0, 8],
-    [-2.1, 0.79, 0.225, 1.22, 3.0, 8],
-    [-1.7, 0.65, 0.265, 1.22, 3.2, 8],
-    [-1.2, 0.55, 0.292, 1.18, 3.4, 8],
-    [-0.7, 0.515, 0.3, 1.1, 3.4, 8],
-    [-0.3, 0.53, 0.29, 1.02, 3.4, 6],
-    [-0.15, 0.55, 0.27, 0.875, 3.2, 3.2],
+    [SCOOP.exit, station(SCOOP.exit).bot - SCOOP.gap, 0.212, 1.28, 3.0, 8],
+    [-2.4, 0.95, 0.224, 1.28, 3.0, 8],
+    [-2.2, 0.86, 0.238, 1.27, 3.0, 8],
+    [SCOOP.hinge, 0.735, 0.258, 1.24, 3.1, 8],
+    [-1.5, 0.61, 0.282, 1.2, 3.3, 8],
+    [-1.1, 0.53, 0.296, 1.16, 3.4, 8],
+    [-0.7, 0.48, 0.3, 1.1, 3.4, 8],
+    [-0.3, 0.47, 0.29, 1.02, 3.4, 6],
+    [0.0, 0.488, 0.272, 0.93, 3.2, 6],
+    [SCOOP.lip, 0.51, 0.25, 0.845, 3.0, 3.0],
   ]);
   const ring = (z, inset = 0) => scoopRing(z, ...radiator(z), 28, inset);
-  const axis = (m) => new T.Vector3(0, 0.8, m.z);
-  const zs = spans(span(-2.32, -0.3, 0.2), [-0.22, -0.15]);
+  const point = (z, a, inset = 0) => scoopPoint(z, radiator(z), a, inset);
+  const mid = (z) => {
+    const [bottom, , top] = radiator(z);
+    return (bottom + top) / 2;
+  };
+  const center = (m) => new T.Vector3(0, mid(m.z), m.z);
+  // Reflect the reference point beyond the surface so orient() turns faces toward it.
+  const toward = (target) => (m) => m.clone().multiplyScalar(2).sub(target(m));
+
+  // Fixed duct from the inlet lip to the flap hinge; behind it only the side cheeks are fixed.
+  const bodyZ = spans(span(SCOOP.hinge, -0.3, 0.2), span(-0.3, SCOOP.lip, 0.07));
   add(
     g,
     'ventral-radiator',
     silver,
     orient(
       loft(
-        zs.map((z) => ring(z)),
+        bodyZ.map((z) => ring(z)),
         { loop: true },
       ),
-      axis,
+      center,
     ),
   );
-  const lip = [ring(-0.15), ring(-0.15, 0.028).map(([x, y]) => [x, y, -0.2])];
+  // Inlet: a rolled lip, a short dark duct facing inward, then the oil cooler and radiator face.
+  const lipBack = SCOOP.lip - 0.05,
+    ductEnd = SCOOP.lip - 0.19;
+  const inner = (at) => ring(SCOOP.lip, 0.028).map(([x, y]) => [x, y, at]);
+  const lip = [ring(SCOOP.lip), inner(lipBack)];
   add(
     g,
     'ventral-radiator',
     silver,
-    orient(loft(lip, { loop: true }), (m) => axis(m).setZ(-1)),
+    orient(loft(lip, { loop: true }), (m) => center(m).setZ(SCOOP.lip - 1)),
   );
-  const duct = ring(-0.15, 0.028).map(([x, y]) => [x, y, -0.34]);
-  add(g, 'ventral-radiator', silver, orient(loft([lip[1], duct], { loop: true }), axis));
-  add(g, 'radiator-inlet', dark, orient(cap(duct), from([0, 0.75, -1])));
-  add(g, 'radiator-inlet', dark, orient(cap(ring(-2.32, 0.012)), from([0, 0.95, 0])));
+  add(
+    g,
+    'radiator-duct',
+    dark,
+    orient(loft([lip[1], inner(ductEnd)], { loop: true }), toward(center)),
+  );
+  add(g, 'radiator-inlet', dark, orient(cap(inner(ductEnd)), from([0, 0.75, -1])));
 
-  // Carburettor air intake under the spinner.
+  // Cheek side walls behind the hinge, from the flap's edge (the section's side mid) up into the
+  // fuselage, following the section's upper flank; and the dark duct lining inside them: walls,
+  // and a roof 1 cm under the belly skin so the fuselage's underside never shows inside the duct.
+  const cheekZ = span(SCOOP.hinge, SCOOP.exit, 0.11);
+  const liningZ = spans([SCOOP.radiator], cheekZ);
+  const flank = (z, y) => {
+    const [bottom, hw, top, , nHigh] = radiator(z);
+    const f = clamp01((y - (top + bottom) / 2) / ((top - bottom) / 2));
+    return hw * Math.pow(1 - Math.pow(f, nHigh), 1 / nHigh);
+  };
+  /** Height where the fuselage's lower skin reaches half width x at station z. */
+  const skinAt = (z, x) => {
+    const s = station(z);
+    const f = Math.pow(1 - Math.pow(clamp01(Math.abs(x) / s.hw), s.nB), 1 / s.nB);
+    return s.wy - (s.wy - s.bot) * f;
+  };
+  const CHEEK = 5;
+  const cheekTop = (z) => Math.min(skinAt(z, radiator(z)[1]) + 0.03, radiator(z)[2] - 0.004);
+  const cheekLine = (z, side) =>
+    Array.from({ length: CHEEK }, (_, k) => {
+      const y = mid(z) + ((cheekTop(z) - mid(z)) * k) / (CHEEK - 1);
+      return [side * flank(z, y), y, z];
+    });
+  const ROOF = 8;
+  const liningWall = (z) => radiator(z)[1] - SCOOP.lining;
+  const roofLine = (z, lift = 0) =>
+    Array.from({ length: ROOF + 1 }, (_, k) => {
+      const x = liningWall(z) * (1 - (2 * k) / ROOF);
+      return [x, bottomSkin(x, z) - 0.01 + lift, z];
+    });
+  const wallLine = (z, side) =>
+    Array.from({ length: CHEEK }, (_, k) => {
+      const top = bottomSkin(liningWall(z), z) - 0.01;
+      return [side * liningWall(z), mid(z) + ((top - mid(z)) * k) / (CHEEK - 1), z];
+    });
+  // The lining profile runs up the left wall, across the roof and down the right wall.
+  const liningProfile = (z) => [
+    ...wallLine(z, 1),
+    ...roofLine(z).slice(1, -1),
+    ...wallLine(z, -1).reverse(),
+  ];
+  const duct = (m) => new T.Vector3(0, (mid(m.z) + bottomSkin(0, m.z)) / 2, m.z);
+  add(g, 'radiator-duct', dark, orient(loft(liningZ.map(liningProfile)), toward(duct)));
+  for (const side of [-1, 1]) {
+    const lateral = (m) => new T.Vector3(0, m.y, m.z);
+    add(
+      g,
+      'ventral-radiator',
+      silver,
+      orient(loft(cheekZ.map((z) => cheekLine(z, side))), lateral),
+    );
+    // The cheek's lower edge, closing the gap between its skin and the lining wall.
+    add(
+      g,
+      'ventral-radiator',
+      silver,
+      orient(
+        loft(
+          cheekZ.map((z) => [
+            [side * radiator(z)[1], mid(z), z],
+            [side * liningWall(z), mid(z), z],
+          ]),
+        ),
+        (m) => m.clone().add(new T.Vector3(0, 1, 0)),
+      ),
+    );
+    // Trailing edge of the cheek at the exit.
+    add(
+      g,
+      'ventral-radiator',
+      silver,
+      orient(loft([cheekLine(SCOOP.exit, side), wallLine(SCOOP.exit, side)]), ahead(0.3)),
+    );
+  }
+  // The roof lining's trailing edge meets the belly skin at the exit.
+  add(
+    g,
+    'radiator-duct',
+    dark,
+    orient(loft([roofLine(SCOOP.exit), roofLine(SCOOP.exit, 0.012)]), ahead(0.3)),
+  );
+  // Radiator face: closes the duct ahead of the flap's leading edge.
+  const ARC = 12;
+  const lowerArc = (z, inset) =>
+    Array.from({ length: ARC + 1 }, (_, k) => point(z, -(Math.PI * k) / ARC, inset));
+  add(
+    g,
+    'radiator-duct',
+    dark,
+    orient(
+      cap([...liningProfile(SCOOP.radiator), ...lowerArc(SCOOP.radiator, 0.008).reverse()]),
+      from([0, mid(SCOOP.radiator), SCOOP.radiator + 1]),
+    ),
+  );
+
+  // The exit flap: the lower half of the section from just behind the radiator face to the exit,
+  // a skin over a dark inner face, with side plates that rise inside the cheeks far enough to stay
+  // overlapped up to 0.2 rad open. It swings about a hinge across the duct at the section's side
+  // mid at the hinge station, so its forward end tucks up under the fixed duct as it opens.
+  const flapZ = spans([SCOOP.radiator - 0.003], span(SCOOP.hinge, SCOOP.exit, 0.11));
+  const plate = (z) => 0.02 + Math.max(0, SCOOP.hinge - z) * 0.2;
+  const flapProfile = (z, inset) => {
+    const arc = lowerArc(z, inset);
+    const top = mid(z) + plate(z);
+    return [[arc[0][0], top, z], ...arc, [arc.at(-1)[0], top, z]];
+  };
+  const frame = group(g, 'radiator-flap-hinge', [0, mid(SCOOP.hinge), SCOOP.hinge]);
+  const flap = group(frame, 'radiator-flap');
+  flap.rotation.x = -RADIATOR_FLAP_OPEN;
+  const putFlap = (name, material, geo) => add(flap, name, material, into(frame, geo));
+  putFlap(
+    'radiator-flap-skin',
+    silver,
+    orient(loft(flapZ.map((z) => flapProfile(z, 0.004))), center),
+  );
+  putFlap(
+    'radiator-flap-duct',
+    dark,
+    orient(loft(flapZ.map((z) => flapProfile(z, 0.01))), toward(center)),
+  );
+  putFlap(
+    'radiator-flap-skin',
+    silver,
+    orient(loft([flapProfile(SCOOP.exit, 0.004), flapProfile(SCOOP.exit, 0.01)]), ahead(0.3)),
+  );
+  const front = flapZ[0];
+  putFlap(
+    'radiator-flap-duct',
+    dark,
+    orient(loft([flapProfile(front, 0.004), flapProfile(front, 0.01)]), ahead(-0.3)),
+  );
+
+  // Carburettor air intake under the spinner; behind the mouth it fairs into the deep chin.
   const chin = table([
-    [2.15, 0.94, 0.06, 1.03, 3, 3],
-    [2.45, 0.95, 0.105, 1.08, 3, 3],
-    [2.75, 0.965, 0.13, 1.14, 3, 3],
-    [3.05, 0.995, 0.135, 1.2, 3, 3],
+    [2.55, 0.925, 0.115, 1.1, 3, 3],
+    [2.75, 0.94, 0.13, 1.14, 3, 3],
+    [3.05, 0.99, 0.135, 1.2, 3, 3],
     [3.22, 1.03, 0.125, 1.26, 3, 3],
   ]);
-  const chinRings = span(2.15, 3.22, 0.18).map((z) => scoopRing(z, ...chin(z), 20));
+  const chinRings = span(2.55, 3.22, 0.17).map((z) => scoopRing(z, ...chin(z), 20));
   add(
     g,
     'carburettor-intake',
@@ -1005,13 +1183,14 @@ const WINDSCREEN = { base: 0.85, top: 0.37 };
 // The crown sits low over the pilot's head and the long tail fades into the spine behind the
 // cockpit, as on the real hood; the windscreen top is held by the gunsight and coaming behind it.
 // The crown is 4-5 cm lower than the first fit (side photos: the hood stood proud of the spine
-// line), still 0.13 m clear of the headrest.
+// line), still 0.13 m clear of the headrest. The tail ends 1.5-2 cm above the level spine behind
+// the cockpit (3-view), so the hood still fades onto the deck there and clears it slid open.
 const bubbleAt = table([
-  [-1.5, 0.045, 2.2, 0.03],
-  [-1.4, 0.085, 2.3, 0.1],
-  [-1.28, 0.145, 2.45, 0.2],
-  [-1.14, 0.22, 2.55, 0.29],
-  [-1.0, 0.3, 2.55, 0.345],
+  [-1.5, 0.105, 2.2, 0.03],
+  [-1.4, 0.135, 2.3, 0.1],
+  [-1.28, 0.18, 2.45, 0.2],
+  [-1.14, 0.24, 2.55, 0.29],
+  [-1.0, 0.305, 2.55, 0.345],
   [-0.85, 0.375, 2.45, 0.36],
   [-0.62, 0.46, 2.35, 0.37],
   [-0.35, 0.515, 2.3, 0.37],
@@ -1165,25 +1344,45 @@ function buildNose(g) {
     mesh(blade, 'blade-tip', tipGeo, yellow);
   }
 
-  // Six ejector stacks a side, on the upper cowling.
-  for (const side of [-1, 1])
+  // Six ejector stacks a side in a dark slot in the cowling side panel: short stubs turned aft
+  // and a little down, clamped where they leave the slot and standing 3-4 cm proud of the skin
+  // (3-view; American Beauty and NACA 127 photographs). The first fit stood round drums 10 cm out.
+  for (const side of [-1, 1]) {
+    add(
+      g,
+      'exhaust-recess',
+      dark,
+      sidePatch(side, span(1.985, 2.94, 0.08), () => [1.732, 1.828], 0.0025),
+    );
     for (let i = 0; i < 6; i++) {
       const z = 2.84 - i * 0.162,
         y = 1.78,
         x = side * halfWidth(station(z), y);
+      const root = vec([x - side * 0.02, y + 0.006, z + 0.035]);
+      const tip = vec([x + side * 0.032, y - 0.012, z - 0.07]);
+      const along = tip.clone().sub(root).normalize();
+      const turn = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), along);
+      add(g, 'exhaust-stacks', iron, tubeBetween(root.toArray(), tip.toArray(), 0.031, 12, 0.027));
+      // The stack clamp, just outside the skin.
+      const clamp = root.clone().addScaledVector(along, 0.04);
       add(
         g,
-        'exhaust-stacks',
-        iron,
-        tubeBetween(
-          [x - side * 0.03, y + 0.004, z + 0.012],
-          [x + side * 0.075, y - 0.006, z - 0.06],
-          0.042,
-          8,
-          0.034,
-        ),
+        'exhaust-clamps',
+        soot,
+        new T.TorusGeometry(0.031, 0.0055, 5, 12)
+          .applyQuaternion(turn)
+          .translate(...clamp.toArray()),
+      );
+      // The sooty bore inside the outlet.
+      const bore = tip.clone().addScaledVector(along, 0.002);
+      add(
+        g,
+        'exhaust-bores',
+        dark,
+        new T.CircleGeometry(0.02, 12).applyQuaternion(turn).translate(...bore.toArray()),
       );
     }
+  }
 }
 
 // ------------------------------------------------------------------------------ landing gear

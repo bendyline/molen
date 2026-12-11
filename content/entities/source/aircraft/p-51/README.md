@@ -22,6 +22,23 @@ ground; the nose faces +Z and the pilot eye, thrust line and wing reference matc
 definition. `propeller` spins about Z; `flap±1`, `aileron±1` and `elevator±1` rotate about local X
 (each flap and aileron under a `*-hinge` frame on its hinge line) and `rudder` about Y.
 
+The side profile was checked against the NAA 3-view (see [REFERENCES.md](REFERENCES.md)). The
+spine runs on nearly level from the canopy to the dorsal fillet, the rear belly and the chin sit
+deeper, and the radiator scoop matches the drawing's length: its inlet lip is at z 0.12, 5 cm below
+the belly, and its lower line fairs back up into the belly 2.7 m aft. The rear 0.66 m of the scoop's
+floor is the coolant radiator exit flap (`radiator-flap`, under `radiator-flap-hinge`, turning about
+local X). The real flap is electrically driven, thermostatically or by hand. Closed, it continues the
+scoop's line and leaves a 4.5 cm slot under the belly. The master rests it 9° open for ground
+running, with the trailing edge 0.1 m down, short of the 10–14 in quoted for wide open. Its binding
+closes it smoothly as airspeed rises from 40 to 100 m/s, with a 6 s lag. Fixed cheeks carry the
+scoop's sides into the fuselage beside the flap, and the duct behind the radiator face is lined
+dark. The six exhaust stacks a side are short clamped stubs in a dark slot in the cowling.
+
+Not yet reconciled with the 3-view, because each is tied to the cockpit, the canopy slide or the
+gear kinematics: the canopy stands about 0.1 m taller than the drawing (its height is set by the
+K-14 sight and the pilot eye), the main axle sits about 6 cm higher in the drawing's datum, and the
+fin's leading edge sweeps from about 0.2 m further forward at mid-height.
+
 The landing gear retracts as the real one does, sequenced by `visual.animation` over the
 simulated gear position. The large inner well doors (`wheel-door±1`) open; each main leg
 (`gear±1`) swings inboard on a trunnion canted 25° inboard and 20° down from aft, laying its wheel

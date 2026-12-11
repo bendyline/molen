@@ -1,0 +1,52 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.gdynia_bankowiec",
+  "kind": "static-structure",
+  "title": "Bankowiec BGK housing, Gdynia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.gdynia_bankowiec",
+        "output": "assets/places/u3/u3t/gdynia_bankowiec/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b5fc27b93a35097d4862504d9085cabfd1611d804cf96dd3cf5d38e05bba20fa"
+      }
+    ],
+    "generators": [
+      {
+        "id": "gdynia_bankowiec",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "outline-data",
+        "path": "models/outline-data.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

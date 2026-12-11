@@ -37,14 +37,17 @@ Two things need your attention in particular:
 ## §1 Geospatial data — regional terrain packages
 
 The World explorer also bundles packages under `examples/world-explorer/public/terrain/` for
-`seattle-bellevue-sammamish`, `sydney`, `kyoto`, `yuma`, `new-delhi`, and `oahu`. Each directory
-carries `LICENSES.md`, `SOURCES.json`, and a hashed `terrain-package.json`; those sidecars record
-its snapshot, bounds, files, and credits. The vector data terms below apply to all these packages.
-Sydney, Kyoto, Yuma, and New Delhi use the 2026-10-23 Protomaps build and Mapzen elevation
-accessed on 2026-10-23; Oʻahu uses the 2026-11-21 Protomaps build and Mapzen elevation accessed on
-2026-11-21. Elevation credits include the global USGS and NOAA ETOPO1 sources;
-Sydney also credits Geoscience Australia (CC BY 4.0), and Yuma's cross-border coverage credits
-INEGI Continental relief 2016 under its free-use terms. See the
+`seattle-bellevue-sammamish`, `sydney`, `kyoto`, `yuma`, `new-delhi`, `oahu`, `las-vegas`,
+`amsterdam`, and `rome`. Each directory carries `LICENSES.md`, `SOURCES.json`, and a hashed
+`terrain-package.json`; those sidecars record its snapshot, bounds, files, and credits. The vector
+data terms below apply to all these packages. Sydney, Kyoto, Yuma, and New Delhi use the
+2026-10-23 Protomaps build and Mapzen elevation accessed on 2026-10-23; Oʻahu uses the 2026-11-21
+Protomaps build and Mapzen elevation accessed on 2026-11-21; Las Vegas, Amsterdam, and Rome use the
+2026-12-08 Protomaps build and Mapzen elevation accessed on 2026-12-08. Elevation credits include
+the global USGS and NOAA ETOPO1 sources; Sydney also credits Geoscience Australia (CC BY 4.0),
+Yuma's cross-border coverage credits INEGI Continental relief 2016 under its free-use terms, and
+Amsterdam and Rome credit the European Union's EU-DEM (Copernicus free and open data policy). See
+the
 [upstream terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
 The detailed byte counts and historical source inspection below describe the original Sammamish
@@ -226,18 +229,18 @@ initials. Tests repeat some source names and identifiers to verify this behavior
 
 ### 4b. Vehicle, motorhome and aircraft identities in the entities pack
 
-- **Paths:** `content/entities/source/vehicles/` (107 of its 123 bundles; the exceptions are
+- **Paths:** `content/entities/source/vehicles/` (111 of its 129 bundles; the exceptions are
   listed below), `content/entities/source/aircraft/p-51/` and `content/entities/source/aircraft/oh-6/`;
   the rosters `content/entities/source/us-vehicles.json`, `regional-vehicles.json`,
-  `variety-vehicles.json`, `rvs.json` and `mini-acura.json`; the fleet catalog
+  `variety-vehicles.json`, `rvs.json`, `mini-acura.json` and `mercedes-dodge.json`; the fleet catalog
   `content/entities/fleets/road.json`; the collection documents, review reports, contact sheets
   and scenes under `content/entities/`; and, in the built `molen.entities` pack, the `label`, `doc`
   and `spec.label` strings of `types/vehicle.types.json` and `types/aircraft.types.json`.
 - **Local notice:** [`content/entities/NOTICE.md`](content/entities/NOTICE.md), shipped inside the
   pack.
 
-106 road vehicles (the U.S., regional, variety and MINI/Acura collections), one motorhome (the 2022
-Winnebago View 24D) and two aircraft (P-51D Mustang; OH-6) are identified by manufacturer, model,
+110 road vehicles (the U.S., regional, variety, MINI/Acura and Mercedes-AMG/Dodge collections),
+one motorhome (the 2022 Winnebago View 24D) and two aircraft (P-51D Mustang; OH-6) are identified by manufacturer, model,
 model year and, for the road vehicles, a trim name. Those names appear as asset IDs and slugs
 (`molen.entities.vehicle.ford_f_150_2025`, `ford-f-150-2025`), as the `label`, `title` and `doc`
 strings of each bundle's `recipe.json`, `source.json` and `entity.types.json`, in the rosters and
@@ -248,7 +251,11 @@ rounded authoring envelopes, trim is simplified, and handling is game tuning.
 The remaining bundles are Molen's own Bendy designs and carry no third-party identity: `compact`,
 `pickup`, `sedan`, `suv`, `van`, `box-truck`, `electric-hatchback`, `offroad`, `sports-coupe`,
 `station-wagon`, `taxi` and the five `bendy-class-*` motorhomes, as are every cycle, transit,
-watercraft and nature model and the generic `airliner`.
+watercraft and nature model and the generic `airliner`. Their liveries' colors are studied from
+photographs of real vehicles and vessels, but as with civil aircraft (4c) a livery's id and label
+name only its colors ("Red", "White and navy"); the photographed make, model, operator or ship is
+named only in its provenance note and reference, to identify the photograph
+(`packages/entities/test/liveries.test.mjs` checks the names against the references).
 
 **The geometry carries no mark.** Every model is an original low-poly interpretation that a
 committed script builds from three.js primitives and committed parameters

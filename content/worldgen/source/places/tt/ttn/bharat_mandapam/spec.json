@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 77.243358,
-    "latitude": 28.616813
+    "longitude": 77.24251608642297,
+    "latitude": 28.61963667864026
   },
   "visualBrief": "Asymmetric conch roof with projecting tiers of red sandstone, two receding bands of curved glass and pale raked colonnades.",
   "size": [
-    171.1999969482422,
-    38.92652368545532,
-    130.43701553344727
+    120.20000076293945,
+    37.70000171661377,
+    195.5999984741211
   ],
   "actualBounds": {
     "min": [
-      -82.0999984741211,
-      -6.526522159576416,
-      -61.437015533447266
+      -59.79999923706055,
+      -5.300000190734863,
+      -109.5999984741211
     ],
     "max": [
-      89.0999984741211,
+      60.400001525878906,
       32.400001525878906,
-      69
+      86
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z south toward the arrival facade",
-    "origin": "Approximate hall center at the reference grade"
+    "front": "+Z southwest toward the fountain approach",
+    "origin": "Aerial main roof center at the common local grade"
   },
   "sourceFacts": {
     "publishedDesignHeightMeters": 32.4,
@@ -38,16 +38,11 @@
     "podiumFloorToFloorMeters": 9,
     "completionYear": 2023
   },
-  "materialMethod": "Shared sandstone, concrete, membrane and painted-metal graphs with tinted local architectural glazing.",
+  "materialMethod": "Shared sandstone, concrete and painted-metal graphs, with warm white roof decking and tinted local architectural glazing.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -70,22 +65,24 @@
     "https://commons.wikimedia.org/wiki/File:Bharat_Mandapam_Evening_View.jpg",
     "https://trafficupdates.delhipolice.gov.in/images/bm_image.jpg",
     "https://www.wikidata.org/wiki/Q2723163",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/1248079204"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      77.243358,
-      28.616813
+      77.24251608642297,
+      28.61963667864026
     ],
-    "heading": 0,
+    "heading": -0.5029760306906607,
     "groundModelY": 0,
-    "source": "https://www.itpo.gov.in/assets/pdfs/exhibition/Pragati_Maidan_Simplified_Layout.pdf",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The standard map locates the venue, and the hall center and south arrival axis are approximate. Native shared-surface and geographic appearance review are pending."
+    "source": "https://www.openstreetmap.org/way/1248079204",
+    "orientationPolicy": "aerial-and-mapped-building-parts",
+    "note": "The paired building parts and georeferenced aerial control the occupied contour and southwest fountain approach. The common datum and localized support elevations use the retained Delhi terrain. The Earth placement and signed review govern runtime status."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "The scope covers the convention hall and integral approach structures. The reflecting pools, statue, campus landscaping and neighboring exhibition halls lie outside the asset.",
     "The early published design height sets the model roof scale. Approximate exterior proportions, plate offsets and panel spacing follow operator and architect pictures."
@@ -168,7 +165,8 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
+        "localRef": "palette:#ffffff",
+        "name": "warm white roof deck",
         "roughness": 0.83,
         "metallic": 0
       },
@@ -204,7 +202,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
+            "localRef": "palette:#ffffff",
+            "name": "warm white roof deck",
             "roughness": 0.83,
             "metallic": 0
           },
@@ -241,7 +240,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
+            "localRef": "palette:#ffffff",
+            "name": "warm white roof deck",
             "roughness": 0.83,
             "metallic": 0
           },
@@ -267,10 +267,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6540,
-    "vertices": 12968,
+    "triangles": 8008,
+    "vertices": 15912,
     "materials": 5,
-    "bytes": 548592,
-    "sha256": "sha256:3f7e7ba6cc638ca1f074023f9f7dd73fc7545fac8039b1bcff1977ecbf6ac439"
+    "bytes": 672100,
+    "sha256": "sha256:d81be9a4901326860a912354380e44d600200ff97838f0664bbe0e4c86469178"
   }
 }

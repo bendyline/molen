@@ -142,6 +142,9 @@ export function prepareBuildingCells(buffers: MeshBuffers, cellSize = 512): Prep
       }
       uvs[index * 2] = buffers.uvs[old * 2] as number;
       uvs[index * 2 + 1] = buffers.uvs[old * 2 + 1] as number;
+      // The color's pad component carries the vertex's night row (who lives behind it).
+      if (buffers.rows !== undefined)
+        colors[index * CELL_VERTEX_STRIDE + 3] = buffers.rows[old] as number;
     }
     const Index = remap.size <= 65535 ? Uint16Array : Uint32Array;
     return {

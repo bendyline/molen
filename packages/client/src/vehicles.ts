@@ -16,7 +16,20 @@ import { createGlassVisual, type GlassVisual } from './glass';
 import { applyLivery } from './livery';
 import { createModelSignalVisual, type ModelSignalVisual } from './model-signals';
 import { railVehicleProxyGeometry } from './rail-proxy';
+import { markUploadOnly } from './three/upload-release';
 import { drawGlassInOnePass } from './vehicle-glass';
+import { createVehicleLampVisual, type VehicleLamps } from './vehicle-lamps';
+
+export {
+  BRAKE_LAMP_GLOW,
+  createVehicleLampVisual,
+  HEADLIGHTS_LIT,
+  REAR_OPTICS,
+  TAIL_LAMP_GLOW,
+  type VehicleLamps,
+  type VehicleLampVisual,
+} from './vehicle-lamps';
+
 import {
   createVehicleInteriorVisual,
   type VehicleInteriorSignals,
@@ -99,6 +112,13 @@ export interface VehicleVisual {
    */
   readonly signals: VehicleInteriorSignals;
   glass?: GlassVisual;
+  /**
+   * The lamps found on its model (`vehicle-lamps.ts`): headlamp and tail lens centres in the
+   * model's frame. Its tail lamps glow with the `headlights` signal, its brake lamps with
+   * `brake` (0-1) and its reversing lamps with `reverse` (1 in reverse: the kernel's
+   * `vehicleReversing`), from the signals `update` is given.
+   */
+  lamps?: VehicleLamps;
   update(
     steer: number,
     wheelAngle: number,
@@ -116,6 +136,13 @@ export interface VehicleVisual {
    * needs none of this: pass `undefined` for it too.
    */
   updateShadows(texel: number | undefined): void;
+  /**
+   * Add a host's own object to the model (number plates drawn with a material the host shares
+   * among many vehicles): it moves with the vehicle, and `dispose` takes it off without disposing
+   * its geometry or materials, then calls `release`. Returns a function that takes it off again
+   * (without calling `release`).
+   */
+  attach(object: THREE.Object3D, release?: () => void): () => void;
   dispose(): void;
 }
 
@@ -255,6 +282,7 @@ export function createVehicleVisual(
   });
   model.updateMatrixWorld(true);
   const toModel = new THREE.Matrix4().copy(model.matrixWorld).invert();
+  const lampVisual = createVehicleLampVisual(model, toModel);
   for (const name of vehicle.visual.wheelNodes) {
     for (const node of nodes.get(name) ?? []) {
       const parent = new THREE.Matrix4().multiplyMatrices(
@@ -300,7 +328,17 @@ export function createVehicleVisual(
   // survives cloning: damage sections and debris cloned meanwhile cast again with the rest.
   let shadowsOut = false;
   let lastSignals: VehicleInteriorSignals = {};
+  // Host objects on the model (`attach`): never disposed here, only taken off and released.
+  const hosted = new Map<THREE.Object3D, (() => void) | undefined>();
   return {
+    attach(object, release) {
+      model.add(object);
+      hosted.set(object, release);
+      return () => {
+        if (!hosted.delete(object)) return;
+        object.removeFromParent();
+      };
+    },
     setLivery(data) {
       appearance?.dispose();
       damage.reset();
@@ -313,6 +351,7 @@ export function createVehicleVisual(
     interior,
     animation,
     glass,
+    ...(lampVisual !== undefined ? { lamps: lampVisual.lamps } : {}),
     update(steer, angle, signals, timeSeconds, glassState, damageState) {
       const roll = signals?.bodyRoll ?? 0;
       const pitch = signals?.bodyPitch ?? 0;
@@ -358,6 +397,12 @@ export function createVehicleVisual(
         steeringWheel.rotation.z = steer * 2.5;
       const telemetry = { steering: steer, wheelAngle: angle, ...signals };
       lastSignals = telemetry;
+      // Tail lamps with the headlights, brake lamps with the pedal, reversing lamps in reverse.
+      lampVisual?.set(
+        (signals?.headlights ?? 0) > 0.5,
+        signals?.brake ?? 0,
+        (signals?.reverse ?? 0) > 0.5,
+      );
       interior?.update(telemetry, timeSeconds);
       animation?.update(telemetry, timeSeconds);
       glass?.update(glassState, timeSeconds ?? 0);
@@ -381,6 +426,12 @@ export function createVehicleVisual(
       });
     },
     dispose() {
+      lampVisual?.dispose();
+      for (const [object, release] of [...hosted]) {
+        hosted.delete(object);
+        object.removeFromParent();
+        release?.();
+      }
       damage.reset();
       glass?.dispose();
       appearance?.dispose();
@@ -524,6 +575,8 @@ export function createParkedVehicleBatch(
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geometry.boundingBox = new THREE.Box3(min, max);
   geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere());
+  // Hiding a car rewrites positions only (setParkedVehicleHidden): normals and paint are final.
+  markUploadOnly(geometry, ['normal', 'color']);
   const mesh = new THREE.Mesh(geometry, parkedMaterial);
   mesh.name = 'vehicle:parked';
   mesh.userData.vehicleIds = placements.map((placement) => placement.id);

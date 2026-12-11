@@ -501,11 +501,23 @@ export interface InputModeSettings {
   raw?: InputProfile;
 }
 
+/** How the keyboard works, across every mode. */
+export interface InputKeyboardSettings {
+  /**
+   * Progressive keys (default true). Movement keys push to the stop and spring back; with Caps
+   * Lock on, or Shift held where a mode leaves Shift free (in an aircraft), a held movement key
+   * moves its stick, wheel, pedals or walk gradually instead, which stays where the key lets go,
+   * and a tap eases it back to centre. false: Caps Lock and Shift change nothing.
+   */
+  progressive?: boolean;
+}
+
 /** A player's saved controls: hosts store this document and pass it back. */
 export interface InputSettings {
   format: 'molen/input-settings@1';
   devices?: Record<string, InputDeviceSettings>;
   modes?: Record<string, InputModeSettings>;
+  keyboard?: InputKeyboardSettings;
 }
 
 const bindingSchema: z.ZodType<InputControlBinding> = z.strictObject({
@@ -561,6 +573,16 @@ export const inputSettingsSchema: z.ZodType<InputSettings> = z.strictObject({
   format: z.literal('molen/input-settings@1'),
   devices: z.record(z.string().min(1), deviceSettingsSchema).optional(),
   modes: z.record(z.string().min(1), modeSettingsSchema).optional(),
+  keyboard: z
+    .strictObject({
+      progressive: z
+        .boolean()
+        .describe(
+          'Progressive movement keys (default true): with Caps Lock on, or Shift held in an aircraft, held keys move the stick gradually and it stays; a tap centres it.',
+        )
+        .optional(),
+    })
+    .optional(),
 });
 
 /** Cross-field checks: calibration order, custom descriptions and raw profiles. */

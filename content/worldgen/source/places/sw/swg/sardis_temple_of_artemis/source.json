@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sardis_temple_of_artemis",
+  "kind": "static-structure",
+  "title": "Sardis Temple of Artemis",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json",
+      "models/fit.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sardis_temple_of_artemis",
+        "output": "assets/places/sw/swg/sardis_temple_of_artemis/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:35e0e45a648410d0dbbf481c9bc4639a9ab008b9a4fd2e2ab28a7e08fa6b6922"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sardis_temple_of_artemis",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "temple",
+        "path": "models/temple.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "qa.json",
+      "placement-report.json",
+      "preview.png",
+      "site-preview.png"
+    ]
+  }
+}

@@ -10,6 +10,7 @@ import {
   unmountEntity,
   VehicleState,
   type VehicleStateData,
+  vehicleBrakeApplied,
 } from '@bendyline/molen-kernel/vehicles';
 import { Transform, World } from '@bendyline/molen-kernel/world';
 import { describe, expect, it } from 'vitest';
@@ -122,7 +123,15 @@ describe('rideable cycle content', () => {
     expect(Math.abs(turning.bodyRoll ?? 0)).toBeLessThan((spec.cycle?.maxLean ?? 0) + 0.03);
     driveVehicle(w, 'rider', { throttle: -1, steering: 0, brake: false });
     w.stepN(360);
-    expect(w.get('cycle', VehicleState)?.speed).toBe(0);
+    const paddle = spec.cycle?.paddle;
+    if (paddle === undefined) expect(w.get('cycle', VehicleState)?.speed).toBe(0);
+    else {
+      // Stopped, held reverse walks it backward on the rider's feet; let go, they stop it.
+      expect(w.get('cycle', VehicleState)?.speed).toBeCloseTo(-paddle.speed, 1);
+      driveVehicle(w, 'rider', { throttle: 0, steering: 0, brake: false });
+      w.stepN(120);
+      expect(w.get('cycle', VehicleState)).toMatchObject({ speed: 0, paddle: 0 });
+    }
     expect(Math.abs(w.get('cycle', VehicleState)?.bodyRoll ?? 1)).toBeLessThan(0.001);
     expect(unmountEntity(w, 'rider', { ...flat, canExit: () => false })).toBe(false);
     expect(unmountEntity(w, 'rider', flat)).toBe(true);
@@ -153,6 +162,63 @@ describe('rideable cycle content', () => {
     expect(
       molenVehicle(types, 'molen.entities.cycle.electric_skateboard').spec.cycle?.kick,
     ).toBeUndefined();
+  });
+
+  it("brakes on reverse until stopped, then walks it backward on the rider's feet", () => {
+    const w = setup('molen.entities.cycle.city_bicycle');
+    const paddle = molenVehicle(types, 'molen.entities.cycle.city_bicycle').spec.cycle?.paddle;
+    expect(paddle).toEqual({ speed: 1 });
+    mountEntity(w, 'rider', 'cycle');
+    driveVehicle(w, 'rider', { throttle: 1, steering: 0, brake: false });
+    w.stepN(120);
+    const crank = w.get('cycle', VehicleState)?.pedalAngle;
+    const reverse = { throttle: -1, steering: 0, brake: false };
+    driveVehicle(w, 'rider', reverse);
+    // Rolling forward, reverse is the back-pedal brake: feet on the pedals, the brake on.
+    w.stepN(10);
+    const braking = w.get('cycle', VehicleState) as VehicleStateData;
+    expect(braking.speed).toBeGreaterThan(0.5);
+    expect(braking.paddle ?? 0).toBe(0);
+    expect(vehicleBrakeApplied(reverse, braking.speed, true, braking.paddle)).toBe(1);
+    // Stopped, the feet come down and walk it back no faster than the rider walks.
+    let slowest = 0;
+    for (let i = 0; i < 240; i++) {
+      w.step();
+      slowest = Math.min(slowest, w.get('cycle', VehicleState)?.speed ?? 0);
+    }
+    const walking = w.get('cycle', VehicleState) as VehicleStateData;
+    expect(walking.speed).toBeCloseTo(-1, 1);
+    expect(slowest).toBeGreaterThanOrEqual(-1);
+    expect(walking.paddle).toBe(1);
+    expect(walking.paddleAngle).toBeGreaterThan(0);
+    expect(walking.pedalAngle).toBe(crank);
+    expect(vehicleBrakeApplied(reverse, walking.speed, true, walking.paddle)).toBe(0);
+    // A forward press stops it and rides off, the feet back on the pedals.
+    driveVehicle(w, 'rider', { throttle: 1, steering: 0, brake: false });
+    w.stepN(120);
+    expect(w.get('cycle', VehicleState)).toMatchObject({ paddle: 0, paddleAngle: 0 });
+    expect(w.get('cycle', VehicleState)?.speed).toBeGreaterThan(1);
+  });
+
+  it('walks a motorcycle back slowly in gear, and leaves boards without paddling', () => {
+    const w = setup('molen.entities.cycle.cruiser_motorcycle');
+    mountEntity(w, 'rider', 'cycle');
+    driveVehicle(w, 'rider', { throttle: -1, steering: 0, brake: false });
+    w.stepN(30);
+    // Getting a heavy machine going takes longer than a bicycle.
+    expect(w.get('cycle', VehicleState)?.speed).toBeGreaterThan(-0.45);
+    w.stepN(150);
+    const walking = w.get('cycle', VehicleState) as VehicleStateData;
+    expect(walking.speed).toBeCloseTo(-0.6, 1);
+    expect(walking.speed).toBeGreaterThanOrEqual(-0.6);
+    // A motorcycle has no reverse gear: the engine idles in first while the feet push.
+    expect(walking.gear).toBe(1);
+    const board = setup('molen.entities.cycle.skateboard');
+    mountEntity(board, 'rider', 'cycle');
+    driveVehicle(board, 'rider', { throttle: -1, steering: 0, brake: false });
+    board.stepN(120);
+    expect(board.get('cycle', VehicleState)?.speed).toBe(0);
+    expect(board.get('cycle', VehicleState)?.paddle).toBeUndefined();
   });
 
   it('freewheels without moving the pedals and restores the exact riding state', () => {

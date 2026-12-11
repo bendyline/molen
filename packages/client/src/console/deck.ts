@@ -186,6 +186,11 @@ export interface ConsoleItem {
    * row above, or behind the drawer on a landscape phone.
    */
   priority?: number;
+  /**
+   * The id of the item this one goes beneath once the console takes more than one row (rudder
+   * pedals under the stick); beside it while everything fits in one row.
+   */
+  under?: string;
   /** Shown only while the subject shows its dials. */
   gauge?: boolean;
   part?: () => ConsolePart;
@@ -599,7 +604,8 @@ export function aircraftDeck(subject: ConsoleAircraftSubject, context: DeckConte
         : kitPart('stick', kitStick(), SEAT_VIEW, corners),
   });
 
-  // Rudder pedals beside it, slid sideways; they center when the thumb lifts.
+  // Rudder pedals beside it, or under it once the console takes two rows, as in the cockpit;
+  // slid sideways, they center when the thumb lifts.
   // One seat's pair: the nearest pedal and the nearest on the other side of the pilot's eye.
   const pedals = pair(pick(of('yaw'), 1.5), model, eye);
   const pedalTravel = pedals ? travel(bindings, pedals.targets, 'position', ['yawInput']) : 0;
@@ -609,6 +615,7 @@ export function aircraftDeck(subject: ConsoleAircraftSubject, context: DeckConte
     side: 'left',
     size: [124, 96],
     priority: 4,
+    under: 'stick',
     tip: {
       label: helicopter ? 'Pedals' : 'Rudder pedals',
       hint: 'Slide sideways to swing the nose',
@@ -849,7 +856,7 @@ export function aircraftDeck(subject: ConsoleAircraftSubject, context: DeckConte
     items.push({
       id: 'brakes',
       side: 'right',
-      // No wider: a landscape phone's row has 64 px left for it beside the dials.
+      // No wider than 80: what a landscape phone's row has left for it beside the dials.
       size: [60, 56],
       priority: 7,
       zone: { kind: 'hold', action: A.jump },

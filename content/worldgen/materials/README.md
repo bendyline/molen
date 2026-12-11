@@ -1,6 +1,6 @@
 # Canonical architectural materials
 
-The default resource pack shares **71 procedural architectural materials**, and seven more that
+The default resource pack shares **73 procedural architectural materials**, and seven more that
 only generated buildings draw (see the last table). Their stable prefix is `molen.worldgen.material.`;
 use `matgraph:molen.worldgen.material.brick` in a style or scene. Reuse these documents across
 building families. Change palette tints to represent local clay, timber species, paint or stone;
@@ -86,6 +86,8 @@ open lattice or a silhouette that needs visible holes.
 | metal_copper | Staggered soldered sheets, soft patination | 1.80 × 1.80 m | 0.63 |
 | metal_painted | Continuous intact paint film for modeled steel; no built-in joints | 2 × 2 m | 0.49–0.61 |
 | metal_stainless | Continuous brushed stainless grain; no panel seams | 1 × 1 m | 0.25–0.37 |
+| metal_stainless_polished | Polished uncoated stainless for engraved metal, sculpture and trim; geometry supplies patterns | 1 × 1 m | 0.075–0.105 |
+| metal_stainless_beadblasted | Fine isotropic bead-blasted stainless for sculpture and cladding; no panel joints | 1 × 1 m | 0.42–0.50 |
 | metal_bronze_cast | Joint-free cast bronze with fine patination and pits | 0.25 × 0.25 m | 0.59–0.72 |
 | metal_perforated_square | Actual 65.5 mm square alpha apertures on 85 mm centers | 0.085 × 0.085 m | 0.48 |
 | metal_perforated_round | Actual 4 mm round alpha apertures on 12 mm centers | 0.012 × 0.012 m | 0.50 |
@@ -122,6 +124,9 @@ shared material replacement does not copy an asset's local alpha or transmission
 | concrete_boardformed | Eight horizontal timber formwork impressions | 2 × 1.60 m | 0.94 |
 | window_punched | One framed pane | One repeat per window | 0.62 frame / 0.07 glass |
 | window_grid | Paired commercial panes in one continuous storey | One repeat per bay | 0.62 frame / 0.07 glass |
+| window_grid_gold | Warm bronze-gold hotel and office glazing, pale metal mullions | One repeat per bay | 0.62 frame / 0.11 glass |
+| window_grid_emerald | Emerald curtain-wall glazing, muted green mullions | One repeat per bay | 0.62 frame / 0.09 glass |
+| glass_frit_triangular | White ceramic-frit triangles on opaque backed glass; 50 mm side is an unmeasured working scale | 0.05 × 0.0866 m | 0.20 |
 | window_sliding | Two sliding panes | One repeat per window | 0.62 frame / 0.07 glass |
 | storefront | Full-height commercial glazing | One repeat per pane | 0.62 frame / 0.06 glass |
 

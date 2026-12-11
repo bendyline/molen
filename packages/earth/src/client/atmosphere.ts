@@ -2,14 +2,24 @@
 // The sky attaches to the scene (outside the rebased world root) and is pinned to the far plane
 // under both depth conventions, so it can never cover terrain drawn before it.
 
-import { Fog, type IUniform, MathUtils, Vector3 } from 'three';
+import type { SkyVisual } from '@bendyline/molen-client';
+import type { SkyData, SkyPalette } from '@bendyline/molen-schema';
+import { Color, Fog, type IUniform, MathUtils, Vector3 } from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import type { SkyMesh } from 'three/addons/objects/SkyMesh.js';
 import type { NodeBuilder } from 'three/webgpu';
-import { EARTH_SKY_PALETTE, earthHazeColor } from './look';
+import { EARTH_LIGHTING, EARTH_SKY_DOME, EARTH_SKY_PALETTE, earthHazeColor } from './look';
 
-/** Scattering and sun placement for the physical sky model. */
+/** The sky: where the sun stands, and which of the two sky models draws it. */
 export interface EarthSkyStyle {
+  /**
+   * `physical` (default): three's scattering sky, tuned by the four fields below. `dome`:
+   * molen's art-directed sky dome, the medium-fi sky (a saturated zenith over a pale horizon,
+   * never white), lit by the shared rig (`EARTH_LIGHTING`) and drawn at `EARTH_SKY_DOME`'s
+   * brightness. With the dome the sun's light comes from the sky itself, so `environment.sun`
+   * and `environment.ambient` are not used, and the haze takes the dome's horizon.
+   */
+  model?: 'physical' | 'dome';
   turbidity?: number;
   rayleigh?: number;
   mieCoefficient?: number;
@@ -18,6 +28,54 @@ export interface EarthSkyStyle {
   sunElevation?: number;
   /** Sun compass bearing in degrees, 0 north, clockwise (default 138). */
   sunAzimuth?: number;
+  /** `dome` only: palette entries over `EARTH_SKY_PALETTE` (the sun's color is `sun`). */
+  palette?: Partial<SkyPalette>;
+  /** `dome` only: light over `EARTH_LIGHTING` (sun and sky-fill intensities, fill saturation). */
+  lighting?: Partial<typeof EARTH_LIGHTING>;
+  /** `dome` only: the drawn dome's brightness, default `EARTH_SKY_DOME.brightness`. */
+  domeBrightness?: number;
+}
+
+/**
+ * The `dome` sky model as a sky component: an authored sun at `direction` (toward the sun), the
+ * shared palette and rig with the style's entries over them. See `EarthSkyStyle.model`.
+ */
+export function earthDomeSky(
+  style: EarthSkyStyle,
+  direction: readonly [number, number, number],
+): Extract<SkyData, { mode: 'custom' }> {
+  return {
+    mode: 'custom',
+    sunBody: { direction: [direction[0], direction[1], direction[2]], angularDiameterDeg: 0.53 },
+    palette: { ...EARTH_SKY_PALETTE, ...style.palette },
+    lighting: { ...EARTH_LIGHTING, ...style.lighting },
+    dome: { brightness: style.domeBrightness ?? EARTH_SKY_DOME.brightness },
+  };
+}
+
+/** The `dome` sky's daytime horizon as drawn (scene-linear), for the haze to dissolve into. */
+export function earthDomeHorizon(style: EarthSkyStyle, out: Color = new Color()): Color {
+  return out
+    .set(style.palette?.dayHorizon ?? EARTH_SKY_PALETTE.dayHorizon)
+    .multiplyScalar(style.domeBrightness ?? EARTH_SKY_DOME.brightness);
+}
+
+const TWILIGHT = new Color(EARTH_SKY_PALETTE.twilight);
+
+/**
+ * The clocked Earth sky's horizon as the haze takes it through dusk and night (scene-linear; pass
+ * it to `earthHazeColor`): the dome's horizon for this frame, lifted at night as the dome draws it
+ * (`SkyVisual.horizonColor`), warmed through twilight, at the dome's drawn brightness. Distant
+ * ground then dissolves into the sky behind it at any hour.
+ */
+export function earthHazeHorizon(
+  sky: Pick<SkyVisual, 'horizonColor' | 'frame'>,
+  out: Color = new Color(),
+): Color {
+  return sky
+    .horizonColor(out)
+    .lerp(TWILIGHT, Math.sin(Math.PI * sky.frame.daylight) * 0.35)
+    .multiplyScalar(EARTH_SKY_DOME.brightness);
 }
 
 /**
@@ -26,17 +84,29 @@ export interface EarthSkyStyle {
  */
 export function createEarthFog(
   backend: 'webgl' | 'webgpu',
-  color: string = EARTH_SKY_PALETTE.dayHorizon,
+  color: string | Color = EARTH_SKY_PALETTE.dayHorizon,
+  exposure?: number,
 ): Fog {
   const fog = new Fog(0xffffff, 2_000, 20_000);
-  earthHazeColor(backend, color, fog.color);
+  earthHazeColor(backend, color, fog.color, exposure);
   return fog;
 }
 
-/** Keep neighborhoods clear and let haze build toward the horizon; recede at flight altitude. */
-export function updateEarthFog(fog: Fog, viewDistance: number, altitude: number): void {
+/**
+ * Keep neighborhoods clear and let haze build toward the horizon; recede at flight altitude.
+ * With `hazed` (the renderer draws aerial perspective, `Renderer.setHaze`), the haze itself
+ * shapes depth from a few hundred meters, and this linear fog only closes the far edge of what
+ * streams, over its last 30%, so ground ends invisibly; its far distance is the same either way.
+ * (Starting it at half the distance hid shores and ridges the haze alone left faintly readable.)
+ */
+export function updateEarthFog(
+  fog: Fog,
+  viewDistance: number,
+  altitude: number,
+  hazed = false,
+): void {
   fog.far = Math.min(viewDistance * 0.9, Math.max(20_000, altitude * 6));
-  fog.near = Math.min(fog.far * 0.25, Math.max(2_000, altitude * 1.5));
+  fog.near = hazed ? fog.far * 0.7 : Math.min(fog.far * 0.25, Math.max(2_000, altitude * 1.5));
 }
 
 /**

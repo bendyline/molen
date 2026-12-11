@@ -405,6 +405,51 @@ describe('surface worker', () => {
     }
     bridge.dispose();
   });
+  it('brings back curbside cars and offers the near ones, as a direct build does', async () => {
+    const tile = fixture();
+    // Residential land all round (without footprints, built up), so the street's curb parks.
+    tile.landcover.push({
+      class: 'residential',
+      polygons: [
+        {
+          outer: [
+            [-0.1, -0.1],
+            [1.1, -0.1],
+            [1.1, 1.1],
+            [-0.1, 1.1],
+          ],
+        },
+      ],
+    });
+    const ctx = context();
+    const thread = worker();
+    const bridge = createTerrainSurfaceWorkerBridge(thread.bridge);
+    const options = {
+      fonts,
+      details: { parkedVehicles: PARKED_VEHICLES, curbParkingOccupancy: 1 },
+    };
+    const direct = createTerrainSurfaceObject(tile, ctx, options);
+    const generated = bridge.generate(tile, ctx, options);
+    thread.run();
+    const actual = (await generated) as THREE.Group;
+    const curb = direct.userData.curbVehicles as { id: string }[];
+    expect(curb.length).toBeGreaterThan(0);
+    expect(actual.userData.curbVehicles).toEqual(curb);
+    expect(actual.userData.vehicles).toEqual(direct.userData.vehicles);
+    const at: [number, number, number] = [1060, 0, 2100];
+    expect(actual.userData.vehiclesNear(at)).toEqual(direct.userData.vehiclesNear(at));
+    // Every car, lot or curb, is in the one instanced batch, so a car taken over hides there.
+    const ids = (group: THREE.Object3D) => {
+      const found: string[] = [];
+      group.traverse((child) => {
+        if (child.userData.vehicleIds) found.push(...(child.userData.vehicleIds as string[]));
+      });
+      return found.sort();
+    };
+    expect(ids(actual)).toEqual(ids(direct));
+    expect(ids(actual)).toEqual(expect.arrayContaining(curb.map((car) => car.id)));
+    bridge.dispose();
+  });
   it('selects regional parking metadata before sending a serializable worker request', async () => {
     const ctx = context(),
       thread = worker();

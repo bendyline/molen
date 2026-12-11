@@ -6,6 +6,8 @@
 
 import type { InputMap } from '../input';
 import { NAVIGATION_ACTIONS } from './input-source';
+import { preventTextSelection } from './no-select';
+import { holdPointer } from './pointer-hold';
 
 export interface TouchStickOptions {
   /** Knob travel radius in CSS pixels (default 56). */
@@ -131,6 +133,11 @@ export interface TouchJoystick {
   setAppearance(appearance: 'circles' | 'none'): void;
   /** Turn running on or off (`run`), as the stick passes between a walker and a vehicle. */
   setRun(run: boolean): void;
+  /**
+   * Show the knob at a position no thumb holds, each -1..1 (forward up the screen): where
+   * progressive keys hold the walk. A thumb on the stick shows its own; undefined centres it.
+   */
+  setIndicator(position: { forward: number; right: number } | undefined): void;
   dispose(): void;
 }
 
@@ -138,7 +145,9 @@ const ACTIONS = NAVIGATION_ACTIONS;
 
 /**
  * Add a movement stick to `container` (bottom-left by default styling). The stick captures its
- * own pointer, so the rest of the canvas keeps handling look/zoom gestures.
+ * own pointer, so the rest of the canvas keeps handling look/zoom gestures. It lets go when the
+ * page is hidden or loses focus, or when touch events show its thumb has left the screen, since a
+ * lift then may never reach the page. A new press always takes it over.
  */
 export function createTouchJoystick(
   container: HTMLElement,
@@ -162,9 +171,9 @@ export function createTouchJoystick(
     background: 'rgba(255, 255, 255, 0.16)',
     border: '2px solid rgba(255, 255, 255, 0.45)',
     touchAction: 'none',
-    userSelect: 'none',
     zIndex: '2',
   });
+  preventTextSelection(root);
   const knob = document.createElement('div');
   Object.assign(knob.style, {
     position: 'absolute',
@@ -189,15 +198,19 @@ export function createTouchJoystick(
   setAppearance(options.appearance ?? 'circles');
 
   let run = options.run === true;
-  let pointer: number | undefined;
-  const reset = (): void => {
-    const captured = pointer;
-    pointer = undefined;
-    if (captured !== undefined && root.hasPointerCapture(captured))
-      root.releasePointerCapture(captured);
-    stick.release();
-    input.clearVirtual(source);
-    knob.style.transform = '';
+  let indicator: { forward: number; right: number } | undefined;
+  const showIndicator = (): void => {
+    if (stick.active) return;
+    if (indicator === undefined) {
+      knob.style.transform = '';
+      return;
+    }
+    // Inside the ring, as a thumb's knob is clamped to it.
+    const length = Math.hypot(indicator.right, indicator.forward);
+    const scale = length > 1 ? 1 / length : 1;
+    const x = indicator.right * scale * stick.radius;
+    const y = -indicator.forward * scale * stick.radius;
+    knob.style.transform = `translate(${x}px, ${y}px)`;
   };
   const publish = (): void => {
     const { forward, right } = stick.axes({ run });
@@ -213,44 +226,33 @@ export function createTouchJoystick(
     const rect = root.getBoundingClientRect();
     return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
   };
-  const onDown = (event: PointerEvent): void => {
-    if (pointer !== undefined) return;
-    event.preventDefault();
-    event.stopPropagation();
-    options.focusTarget?.focus({ preventScroll: true });
-    pointer = event.pointerId;
-    root.setPointerCapture(event.pointerId);
-    const { x, y } = center();
-    stick.press(x, y);
-    stick.drag(event.clientX, event.clientY);
-    publish();
-  };
-  const onMove = (event: PointerEvent): void => {
-    if (event.pointerId !== pointer) return;
-    event.stopPropagation();
-    stick.drag(event.clientX, event.clientY);
-    publish();
-  };
-  const onUp = (event: PointerEvent): void => {
-    if (event.pointerId !== pointer) return;
-    event.stopPropagation();
-    reset();
-  };
-  root.addEventListener('pointerdown', onDown);
-  root.addEventListener('pointermove', onMove);
-  root.addEventListener('pointerup', onUp);
-  root.addEventListener('pointercancel', onUp);
-  root.addEventListener('lostpointercapture', onUp);
-  document.defaultView?.addEventListener('blur', reset);
+  // One thumb at a time, let go on any end of it, including the page being hidden under it.
+  const hold = holdPointer(root, {
+    focusTarget: options.focusTarget,
+    down(event) {
+      const { x, y } = center();
+      stick.press(x, y);
+      stick.drag(event.clientX, event.clientY);
+      publish();
+    },
+    move(event) {
+      stick.drag(event.clientX, event.clientY);
+      publish();
+    },
+    up() {
+      stick.release();
+      input.clearVirtual(source);
+      knob.style.transform = '';
+      showIndicator();
+    },
+  });
 
   return {
     element: root,
     stick,
     setVisible(visible: boolean): void {
       root.style.display = visible ? '' : 'none';
-      if (!visible) {
-        reset();
-      }
+      if (!visible) hold.end();
     },
     setAppearance,
     setRun(next: boolean): void {
@@ -259,14 +261,12 @@ export function createTouchJoystick(
       // A thumb already on the stick: re-scale its walk, and let go of sprint off foot.
       if (stick.active) publish();
     },
+    setIndicator(position) {
+      indicator = position;
+      showIndicator();
+    },
     dispose(): void {
-      root.removeEventListener('pointerdown', onDown);
-      root.removeEventListener('pointermove', onMove);
-      root.removeEventListener('pointerup', onUp);
-      root.removeEventListener('pointercancel', onUp);
-      root.removeEventListener('lostpointercapture', onUp);
-      document.defaultView?.removeEventListener('blur', reset);
-      reset();
+      hold.dispose();
       root.remove();
     },
   };

@@ -6,10 +6,10 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -74.01028,
-    "latitude": 40.74194
+    "longitude": -74.01061572635012,
+    "latitude": 40.74200580487135
   },
-  "visualBrief": "Flared concrete pots carrying a planted terrain with two boardwalks to shore and a tiered amphitheater above the Hudson.",
+  "visualBrief": "A landscaped park rises on white flared concrete pots above the Hudson, linked to shore by two low pedestrian decks.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -30,21 +30,24 @@
     "https://www.arup.com/en-us/projects/little-island/",
     "https://cbmanhattan.cityofnewyork.us/cb2/wp-content/uploads/sites/9/2025/03/Questionnaire-Pier55-Inc-and-USE-LI-FB-Management-LLC-dba-Little-Island-Pier-55-in-Hudson-River-Park_Redacted.pdf#page=9",
     "https://artsandculture.google.com/entity/little-island-at-pier-55/g11pxwbxpq8?hl=en",
-    "https://en.wikipedia.org/wiki/Little_Island_at_Pier_55"
+    "https://en.wikipedia.org/wiki/Little_Island_at_Pier_55",
+    "https://hudsonriverpark.org/locations/pier-55-little-island/",
+    "https://www.nan.usace.army.mil/Portals/37/docs/regulatory/publicnotices/2017/Dec17/PN%20%28signed%29%20NAN-1998-00290.pdf?ver=9qXEAc-r909iYmr6K44tSQ%3D%3D",
+    "https://services6.arcgis.com/yG5s3afENB5iO9fj/ArcGIS/rest/services/Elevation_2022/FeatureServer/6"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -74.01028,
-      40.74194
+      -74.01061572635012,
+      40.74200580487135
     ],
-    "heading": 1.0821,
+    "heading": 1.0679531160211257,
     "groundModelY": 0,
     "source": "https://en.wikipedia.org/wiki/Little_Island_at_Pier_55",
-    "note": "The published park center anchors an approximate shoreward frame. The two modeled footbridges turn toward West 13th and 14th Streets; junctions and deck datum require the standard map and native test."
+    "note": "The named pier polygon locates the 99 by 102 m pot perimeter. Exact mapped bridge centerlines and independent NYC 2022 deck-height points fit both public landings. The permit sections set deck widths and pier supports."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "The individual supports and landscaped heights are a reconstructed arrangement, with all 132 pots in the master. Pile count, elevations, bridges, seating and vegetation are simplified.",
     "Both Hudson shore junctions, tides, the old pier piles and overlaps need the native map and terrain. The portable model uses a nominal Hudson level."
@@ -161,9 +164,9 @@
     "optimize": false
   },
   "size": [
-    102.71273422241211,
-    30.12875461578369,
-    139.2091064453125
+    128.41513442993164,
+    30.53579807281494,
+    157.08653259277344
   ],
   "actualBounds": {
     "min": [
@@ -172,9 +175,9 @@
       -49.61000061035156
     ],
     "max": [
-      51.31773376464844,
-      24.328754425048828,
-      89.59910583496094
+      77.02013397216797,
+      24.735797882080078,
+      107.47653198242188
     ]
   },
   "sharedSurfaces": [
@@ -194,16 +197,21 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 8898,
-    "vertices": 19176,
-    "materials": 5,
-    "bytes": 800388,
-    "sha256": "sha256:84764bb8d5bb7ff4a0139e78f33c1c9601fcbb8ebcf02de4281f66189bad8e65"
+    "triangles": 11466,
+    "vertices": 24382,
+    "materials": 6,
+    "bytes": 1019104,
+    "sha256": "sha256:ed9c2f94db2269063621fb125940e4a8b9e4f5fb241a5333c702b42eed08393d"
   }
 }

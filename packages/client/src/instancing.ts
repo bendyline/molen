@@ -1,7 +1,10 @@
 /**
  * What streamed content is built from, without the rest of the client: instanced meshes that
- * share one WebGPU shader build per material (`InstanceBatch`), and the bounds a render group
- * states so the renderer can leave it out of scene walks it cannot be seen in (`RENDER_BOUNDS`).
+ * share one WebGPU shader build per material (`InstanceBatch`), the bounds a render group
+ * states so the renderer can leave it out of scene walks it cannot be seen in (`RENDER_BOUNDS`),
+ * the marks that let a renderer free vertex data once it is on the GPU (`markUploadOnly`), and
+ * screen-door fades for levels of detail and streamed content changing hands (`LodFade`), and
+ * points of light at night (`createNightGlow`).
  */
 export {
   INSTANCE_BATCH_COLOR,
@@ -12,6 +15,29 @@ export {
   isInstanceBatchGeometry,
 } from './three/instance-batch';
 export {
+  injectLodFade,
+  isLodFading,
+  LOD_FADE_DEFINE,
+  LOD_FADE_MILLISECONDS,
+  LOD_FADE_UNIFORM,
+  LodFade,
+  type LodFadeReadyOptions,
+  lodFadeOriginal,
+  lodFadeReady,
+  lodFadeValue,
+  markLodFadeVariants,
+  setLodFadeMaterial,
+} from './three/lod-fade';
+export {
+  createNightGlow,
+  createNightGlowGeometry,
+  createNightGlowMaterial,
+  createNightGlowMaterialAsync,
+  NIGHT_GLOW_AT,
+  NIGHT_GLOW_STRIDE,
+  NIGHT_GLOW_TINT,
+} from './three/night-glow';
+export {
   boxOutsideView,
   expandRenderBounds,
   markRenderBoundsChanged,
@@ -20,3 +46,9 @@ export {
   RENDER_MATRICES_STALE,
   viewProjection,
 } from './three/render-bounds';
+export {
+  geometryBufferBytes,
+  isUploadOnly,
+  isUploadReleased,
+  markUploadOnly,
+} from './three/upload-release';

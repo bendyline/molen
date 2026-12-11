@@ -38,13 +38,22 @@ export function stubCreateViewer(actual: typeof Client) {
       getWorldOrigin: () => [0, 0, 0],
       getViewportSize: () => size,
       setLensShift: () => {},
+      setHaze: () => {},
+      setLens: () => {},
+      setLensFocus: () => {},
+      setWeatherTimeOverride: () => {},
+      drawAfterLens: () => () => {},
       stats: () => ({ drawCalls: 0, triangles: 0 }),
       setStarCatalog: () => {},
+      // The renderer's night uniforms (Renderer.night, setNight), as night-lit materials read them.
+      night: actual.createNightUniforms(),
+      setNight: () => {},
       setShadowQuality: () => {},
       setCloudQuality: () => {},
       setFarShadowCasters: () => {},
       setShadowFocus: () => {},
       setShadowSubject: () => false,
+      setReflectionSubject: () => false,
     };
     renderer.scene.add(renderer.worldRoot);
     return {

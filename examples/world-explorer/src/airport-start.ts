@@ -23,7 +23,12 @@ export async function airportStart(
   const [west, south, east, north] = region.coverageBounds;
   if (runway.ends.some(([lon, lat]) => lon < west || lon > east || lat < south || lat > north))
     throw new Error('Starting airport runway is outside this region');
-  const [a, b] = runway.ends.map(([lon, lat]) =>
+  // The catalog lists a runway's ends in the order its id names them: `15/33` starts at 15.
+  const [first, second] = runway.id.split('/');
+  const from = region.airport.from ?? first;
+  if (from !== first && from !== second) throw new Error(`Runway ${runway.id} has no end ${from}`);
+  const ends = from === first ? runway.ends : [...runway.ends].reverse();
+  const [a, b] = ends.map(([lon, lat]) =>
     wgs84ToWebMercator(lon, lat).map((value) => value * metersPerUnit),
   ) as [[number, number], [number, number]];
   const dx = b[0] - a[0];

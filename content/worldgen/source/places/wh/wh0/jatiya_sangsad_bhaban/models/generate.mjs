@@ -32,6 +32,7 @@ const {
   anchor,
   heading,
   headingBasis,
+  nativeReview,
   brief,
   facts,
   limits,
@@ -74,7 +75,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+// The buried South Plaza retaining foundation follows the lowest recorded side grade.
+assert(Math.abs(min[1] + 11.8) < 0.001);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -114,17 +116,17 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    front: '+Z faces the South Plaza',
+    origin: 'Water-relative main building datum at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior based on the architect dimensions and credited views.',
+    'Original deterministic exterior based on parliamentary dimensions, archival views and the retained site footprints.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: nativeReview ? 'preview' : 'draft',
     anchor,
     heading,
     groundModelY: 0,
@@ -144,7 +146,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: nativeReview ? 'review-in-review.md' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -206,7 +208,7 @@ await json('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json', 'design-and-placement.json'],
+    definitions: ['spec.json', 'scene.json', 'design-and-placement.json', 'model-footprints.json'],
     models: [
       {
         path: master,
@@ -230,6 +232,7 @@ await json('source.json', {
         'preview.png',
         'review.md',
         'map-frame.json',
+        ...(nativeReview ? [nativeReview] : []),
         ...(previous?.files.documents ?? []),
       ]),
     ],

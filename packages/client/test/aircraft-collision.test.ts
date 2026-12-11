@@ -4,6 +4,7 @@ import { Octree } from 'three/addons/math/Octree.js';
 import { expect, it } from 'vitest';
 import { aircraftObstacleContacts } from '../src/aircraft-collision';
 import { discTriangleContact } from '../src/aircraft-disc';
+import { WalkCollision } from '../src/navigation/walk-collision';
 
 const discProbe = {
   part: 'rotor',
@@ -148,4 +149,59 @@ it('retains axial contacts when a tilted disc is thicker than its radial extent'
       aircraft: [[2.8, 3, 0]],
     }),
   ).toHaveLength(1);
+});
+
+it('lets a propeller pass over ground drawn above the ground its wheels stand on, not a post on it', () => {
+  // Land cover is drawn 0.18 m over the terrain's heights an aircraft stands on (molen-terrain's
+  // `isTerrainGroundDrape`). A light airplane's propeller, 0.29 m over the terrain at rest, comes
+  // within reach of that drawn grass whenever its nose dips: here, 0.08 m into it.
+  const grass = new THREE.Mesh(
+    new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2).translate(0, 0.18, 0),
+    new THREE.MeshBasicMaterial(),
+  );
+  grass.userData.drape = true;
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.5, 0.1), new THREE.MeshBasicMaterial());
+  post.position.set(6, 0.25, 0);
+  const root = new THREE.Group();
+  root.add(grass, post);
+  root.updateMatrixWorld(true);
+  const collision = new WalkCollision({
+    instanceBounds: true,
+    drapes: (mesh) => mesh.userData.drape === true,
+  });
+  collision.update(root, 0, 0);
+  // The drawn grass stays in the tree: a camera ray still stops at it.
+  const down = collision.octree.rayIntersect(
+    new THREE.Ray(new THREE.Vector3(1, 5, 1), new THREE.Vector3(0, -1, 0)),
+  );
+  expect(down ? down.position.y : undefined).toBeCloseTo(0.18);
+  const near: THREE.Triangle[] = [];
+  collision.octree.getSphereTriangles(new THREE.Sphere(new THREE.Vector3(6, 0.25, 0), 1), near);
+  expect(near.some((triangle) => collision.isDrape(triangle))).toBe(true);
+  expect(near.some((triangle) => !collision.isDrape(triangle))).toBe(true);
+  // A propeller (a vertical disc facing forward) with its lowest blade tip 0.1 m into the grass.
+  const propeller = (x: number) => ({
+    part: 'propeller',
+    center: [x, 0.08 + 0.97, 0] as [number, number, number],
+    radius: 0.97,
+    disc: { normal: [0, 0, 1] as [number, number, number], halfThickness: 0.06, angularSpeed: 280 },
+  });
+  const scene = {
+    origin: collision.origin,
+    octree: collision.octree,
+    cars: [],
+    aircraft: [],
+  };
+  // Without the host's word the drawn grass is a solid surface, as for a walker.
+  expect(aircraftObstacleContacts([propeller(0)], scene)).toHaveLength(1);
+  const passing = {
+    ...scene,
+    passThrough: (triangle: THREE.Triangle) => collision.isDrape(triangle),
+  };
+  expect(aircraftObstacleContacts([propeller(0)], passing)).toHaveLength(0);
+  // A post standing on that grass is still struck.
+  const [strike] = aircraftObstacleContacts([propeller(6)], passing);
+  expect(strike?.depth).toBeGreaterThan(0);
+  grass.geometry.dispose();
+  post.geometry.dispose();
 });

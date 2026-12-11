@@ -1,6 +1,7 @@
 /**
  * Free-standing signs (`BoardRequest`): a panel with a face each way on a mast, two legs, a
- * plinth or a low frame, standing on the ground. Built into a sign mesh of their own, solid faces
+ * plinth or a low frame, standing on the ground, or a thin one-faced panel with no structure for
+ * a wall (`wall`). Built into a sign mesh of their own, solid faces
  * first and letters after them, like the storefront signs, and drawn with the same material; a
  * mesh apart, so a far board keeps its letters where small storefront names have dropped theirs.
  */
@@ -24,15 +25,27 @@ import {
   type SignMeshBuffers,
   shade,
 } from './sign-mesh';
+import {
+  BOARD_GLOW,
+  boardLight,
+  SIGN_DARK,
+  signGlowByte,
+  signHash,
+  signInkByte,
+} from './sign-night';
 import { triangulatePolygon } from './triangulate';
 import type { BoardFace, BoardGraphic, BoardRequest, HeightSampler } from './types';
 
-/** Panel depth by mount: a deep box on a mast, thinner on legs, a slab on a plinth, a frame. */
+/**
+ * Panel depth by mount: a deep box on a mast, thinner on legs, a slab on a plinth, a frame, a
+ * plate on a wall.
+ */
 const DEPTH: Record<BoardRequest['mount'], number> = {
   pole: 0.7,
   posts: 0.36,
   pylon: 0.5,
   stand: 0.12,
+  wall: 0.06,
 };
 /** Shares of the panel's height: the accent band over it, the strip at its foot, the margins. */
 const ACCENT = 0.12;
@@ -301,6 +314,17 @@ export function buildBoardMesh(
     if (seen.has(board.identity) || !(board.width > 0) || !(board.height > 0)) continue;
     seen.add(board.identity);
     count++;
+    out.mark();
+    // Its faces light as the board does; its edges and structure stay dark.
+    const light = boardLight(board.mount, board.light);
+    const glow = signGlowByte(BOARD_GLOW[light]);
+    out.night = {
+      face: glow,
+      letters: glow,
+      hours: 0,
+      seed: (signHash(`${board.identity}:seed`) >>> 8) & 0x7f,
+    };
+    const slides = light === 'screen' ? [board.faces[0], ...(board.slides ?? [])] : [];
     const w = board.width / 2;
     const depth = DEPTH[board.mount];
     const frameColor = linear(board.frame);
@@ -309,7 +333,7 @@ export function buildBoardMesh(
       rz = -dmath.sin(board.yaw);
     // Where the structure meets the ground: its feet, and the highest and lowest of them.
     const legs =
-      board.mount === 'pole'
+      board.mount === 'pole' || board.mount === 'wall'
         ? [0]
         : board.mount === 'pylon'
           ? [-w, 0, w]
@@ -323,67 +347,78 @@ export function buildBoardMesh(
     const frame = frameOf(board.at[0], foot, board.at[1], board.yaw);
     // The panel: a box with a face each way and the structure's color round its edges.
     const top = bottom + board.height;
-    boardSides(
-      out,
-      frameOf(board.at[0], foot + (bottom + top) / 2, board.at[1], board.yaw),
-      w,
-      board.height / 2,
-      -depth / 2,
-      depth / 2,
-      frameColor,
-    );
-    // The structure under the panel.
-    if (board.mount === 'pole') {
-      const mast = Math.min(0.6, 0.18 + board.width * 0.025);
-      prism(out, frame, -mast / 2, mast / 2, -0.4, bottom, -mast / 2, mast / 2, dark);
-      // A walkway along the panel's foot.
-      prism(out, frame, -w, w, bottom - 0.12, bottom, depth / 2, depth / 2 + 0.8, dark);
-    } else if (board.mount === 'pylon') {
-      prism(out, frame, -w * 1.06, w * 1.06, -0.4, bottom, -depth * 0.7, depth * 0.7, frameColor);
-      prism(
+    out.dark(() => {
+      boardSides(
         out,
-        frame,
-        -w * 1.06,
-        w * 1.06,
-        top,
-        top + 0.18,
-        -depth * 0.7,
-        depth * 0.7,
+        frameOf(board.at[0], foot + (bottom + top) / 2, board.at[1], board.yaw),
+        w,
+        board.height / 2,
+        -depth / 2,
+        depth / 2,
         frameColor,
       );
-    } else {
-      const post = board.mount === 'posts' ? 0.24 : 0.08;
-      for (const x of legs)
+      // The structure under the panel; a wall board has none (the wall holds it).
+      if (board.mount === 'pole') {
+        const mast = Math.min(0.6, 0.18 + board.width * 0.025);
+        prism(out, frame, -mast / 2, mast / 2, -0.4, bottom, -mast / 2, mast / 2, dark);
+        // A walkway along the panel's foot.
+        prism(out, frame, -w, w, bottom - 0.12, bottom, depth / 2, depth / 2 + 0.8, dark);
+      } else if (board.mount === 'pylon') {
+        prism(out, frame, -w * 1.06, w * 1.06, -0.4, bottom, -depth * 0.7, depth * 0.7, frameColor);
         prism(
           out,
           frame,
-          x - post / 2,
-          x + post / 2,
-          -0.4,
-          board.mount === 'posts' ? bottom + board.height * 0.3 : bottom + 0.1,
-          -post / 2,
-          post / 2,
-          dark,
+          -w * 1.06,
+          w * 1.06,
+          top,
+          top + 0.18,
+          -depth * 0.7,
+          depth * 0.7,
+          frameColor,
         );
-    }
+      } else if (board.mount !== 'wall') {
+        const post = board.mount === 'posts' ? 0.24 : 0.08;
+        for (const x of legs)
+          prism(
+            out,
+            frame,
+            x - post / 2,
+            x + post / 2,
+            -0.4,
+            board.mount === 'posts' ? bottom + board.height * 0.3 : bottom + 0.1,
+            -post / 2,
+            post / 2,
+            dark,
+          );
+      }
+    });
     plateHeight = Math.min(plateHeight, board.height);
-    for (const side of [0, 1]) {
+    // A wall board's back is against the wall: only its first face is drawn.
+    for (const side of board.mount === 'wall' ? [0] : [0, 1]) {
       const content = board.faces[side] ?? board.faces[0];
       // Each face in its own frame, the second turned to look the other way.
       const facing = frameOf(board.at[0], foot, board.at[1], board.yaw + side * Math.PI);
       const border = Math.min(0.12, board.height * 0.04);
       const rows = board.mount === 'pylon' ? (board.rows ?? []) : [];
       const headBottom = rows.length > 0 ? top - board.height * PYLON_HEAD : bottom;
-      const cap = faceContent(
-        out,
-        facing,
-        glyphs,
-        content,
-        w - border,
-        headBottom + border,
-        top - border,
-        depth / 2,
-      );
+      // A screen shows its slides in turn, each in the same place: the material draws one.
+      const shown = slides.length > 1 ? slides : [content];
+      let cap: number | undefined;
+      shown.forEach((slide, index) => {
+        out.night.hours = signInkByte(0, index, shown.length);
+        const set = faceContent(
+          out,
+          facing,
+          glyphs,
+          slide,
+          w - border,
+          headBottom + border,
+          top - border,
+          depth / 2,
+        );
+        if (set !== undefined) cap = Math.min(cap ?? Infinity, set);
+      });
+      out.night.hours = 0;
       if (cap !== undefined) capHeight = Math.min(capHeight, cap);
       const step = rows.length > 0 ? (headBottom - bottom - border) / rows.length : 0;
       rows.forEach((row, i) => {
@@ -399,17 +434,20 @@ export function buildBoardMesh(
           depth / 2,
         );
       });
-      lineFrame(
-        out,
-        frameOf(board.at[0], foot + (bottom + top) / 2, board.at[1], board.yaw + side * Math.PI),
-        w,
-        board.height / 2,
-        border,
-        depth / 2 + BAND_PROUD / 2,
-        frameColor,
+      out.dark(() =>
+        lineFrame(
+          out,
+          frameOf(board.at[0], foot + (bottom + top) / 2, board.at[1], board.yaw + side * Math.PI),
+          w,
+          board.height / 2,
+          border,
+          depth / 2 + BAND_PROUD / 2,
+          frameColor,
+        ),
       );
     }
   }
+  out.night = { ...SIGN_DARK };
   // Boards whose faces carry no letters switch on their panels alone.
   return finishSignMesh(
     out,

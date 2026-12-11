@@ -71,14 +71,16 @@
               "maxThrust": 26860,
               "mixtureControl": true,
               "propellerControl": {
-                "minRpm": 0.6
+                "minRpm": 0.6,
+                "coarseWindmill": 0.01
               },
               "propellerDiameter": 3.4,
-              "windmillDrag": 0.001,
+              "windmillDrag": 0.15,
               "lowSpeedThrust": {
                 "atRest": 1,
                 "fullSpeed": 130.93
-              }
+              },
+              "windmillPower": 252800
             },
             "airplane": {
               "wingPosition": [
@@ -122,7 +124,7 @@
               "profileDrag": 0.01565164871004773,
               "inducedDrag": 0.06659962922100053,
               "gearDrag": 0.018,
-              "flapDrag": 0.035,
+              "flapDrag": 0.075,
               "gearTransitTime": 12,
               "flapTransitTime": 13,
               "stallDrag": 1.1,
@@ -464,6 +466,28 @@
                     "scale": 0.44
                   },
                   {
+                    "node": "radiator-flap",
+                    "source": "airspeed",
+                    "property": "rotation",
+                    "axis": "x",
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        40,
+                        0
+                      ],
+                      [
+                        100,
+                        0.127
+                      ]
+                    ],
+                    "ease": "smooth",
+                    "responseSeconds": 6
+                  },
+                  {
                     "node": "canopy-opening",
                     "source": "canopy",
                     "property": "position",
@@ -545,10 +569,28 @@
                     "source": "airspeed",
                     "property": "rotation",
                     "axis": "z",
-                    "scale": 0.021904761904761903,
-                    "offset": -2.3,
-                    "min": -2.3,
-                    "max": 2.3
+                    "keys": [
+                      [
+                        22.352,
+                        -2.3
+                      ],
+                      [
+                        67.056,
+                        -1.15
+                      ],
+                      [
+                        111.76,
+                        0
+                      ],
+                      [
+                        178.816,
+                        1.15
+                      ],
+                      [
+                        268.224,
+                        2.3
+                      ]
+                    ]
                   },
                   {
                     "node": "needle-altimeter",

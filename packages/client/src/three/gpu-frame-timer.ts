@@ -1,3 +1,5 @@
+import { webglQueriesSafe } from './webgl-queries';
+
 export interface GpuFrameTimerOptions {
   /** Maximum outstanding queries, including an active measurement. Default 4. */
   maxPendingQueries?: number;
@@ -25,6 +27,7 @@ interface TimerExtension {
  * Optional WebGL2 timing. Reads a result only after QUERY_RESULT_AVAILABLE; never waits,
  * flushes, finishes, or schedules polling. Unavailable extensions return undefined.
  * Context restoration reacquires the extension and starts with fresh query objects.
+ * Undefined in WebKit too, where ending a query can freeze the page (webgl-queries.ts).
  */
 export function createGpuFrameTimer(
   context: WebGLRenderingContext | WebGL2RenderingContext,
@@ -40,7 +43,7 @@ export function createGpuFrameTimer(
       throw new RangeError(`${name} must be a positive integer`);
     }
   }
-  if (!('createQuery' in context)) return;
+  if (!('createQuery' in context) || !webglQueriesSafe()) return;
   const gl = context as WebGL2RenderingContext;
   const acquireExtension = (): TimerExtension | undefined => {
     if (gl.isContextLost()) return;

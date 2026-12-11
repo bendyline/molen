@@ -1,0 +1,218 @@
+{
+  "id": "birka_ansgar_cross",
+  "planId": "birka_ansgar_cross",
+  "title": "Ansgar Cross, Birka",
+  "assetId": "molen.worldgen.structure.birka_ansgar_cross",
+  "category": "monument",
+  "wikidataId": "Q10412959",
+  "unescoId": "555",
+  "componentId": "555-001",
+  "mapFeatureIds": ["node/2942213117"],
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 17.54405826330185,
+    "latitude": 59.3328898230599
+  },
+  "visualBrief": "1834 Ansgar memorial: tall cool-gray rectangular granite shaft and ringed cross with four through-openings, stepped foot, low reddish cut-stone plinth and pointed dark iron enclosure. Photo-scaled medium-fi exterior on unchanged stock ground.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/u6/u6s/birka_ansgar_cross/models/cross.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://www.birkavikingastaden.se/en/attraction/the-monument-of-ansgar/",
+    "https://commons.wikimedia.org/wiki/File:Ansgars_Cross,_Birka.jpg",
+    "https://api.openstreetmap.org/api/0.6/node/2942213117.json",
+    "https://build.protomaps.com/20261205.pmtiles",
+    "https://whc.unesco.org/en/list/555/"
+  ],
+  "geographicProposal": {
+    "id": "birka-ansgar-cross",
+    "title": "Ansgar Cross, Birka",
+    "asset": "molen.worldgen.structure.birka_ansgar_cross",
+    "anchor": [17.54405826330185, 59.3328898230599],
+    "heading": 3.0398676694646505,
+    "orientation": "fixed",
+    "datum": "terrain",
+    "terrainReference": {
+      "anchor": [17.54405826330185, 59.3328898230599],
+      "modelHeight": 0,
+      "basis": "Unmodified stock Terrarium at the mapped monument point; the hidden stone foundation continues below the bounded local slope."
+    },
+    "elevation": 0,
+    "bounds": [17.54402153906393, 59.33287309800542, 17.54409498753977, 59.33290654810612],
+    "minLevel": 15,
+    "status": "source-map-preview",
+    "replaceFootprint": false,
+    "source": "https://www.openstreetmap.org/node/2942213117",
+    "orientationPolicy": "approximate-visualization",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:b4798ffb4bf453e94a703bedc07e57bb22322b3c7ac04d22daca2d940fd4dd3f"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "plinth": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.94
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.69,
+        "metallic": 0.65
+      }
+    },
+    "errorMeters": 0.1,
+    "module": "content/worldgen/source/places/u6/u6s/birka_ansgar_cross/models/cross.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "plinth": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.05
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "plinth": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.025
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.9
+          },
+          "plinth": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.94
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.69,
+            "metallic": 0.65
+          }
+        },
+        "errorMeters": 0.01
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [0, 2, 0]
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "north-oblique",
+      "position": [5, 2.2, 8],
+      "lookAt": [0, 2, 0],
+      "fov": 46
+    },
+    {
+      "name": "south-oblique",
+      "position": [-5, 2, -7],
+      "lookAt": [0, 2, 0],
+      "fov": 46
+    },
+    {
+      "name": "ring-openings",
+      "position": [0, 3.65, 2.7],
+      "lookAt": [0, 3.6, 0],
+      "fov": 44
+    },
+    {
+      "name": "foundation-fence",
+      "position": [4, 0.9, 5],
+      "lookAt": [0, 0.7, 0],
+      "fov": 48
+    },
+    {
+      "name": "far-silhouette",
+      "position": [13, 6, 20],
+      "lookAt": [0, 2, 0],
+      "fov": 42
+    }
+  ],
+  "limitations": [
+    "Overall height 4.43 m and 3.8 × 3.3 m plinth are estimates scaled to the approximately 1 m enclosure in the daylight photograph, not measured dimensions.",
+    "Facing is a north-side photo inference with about 25 degrees uncertainty; the exact mapped point does not encode an axis.",
+    "Stock Terrarium/landcover produces tan, smoothed ground rather than the rugged exposed rock in the photograph. The hill, vegetation, paths and archaeological landscape are preserved.",
+    "Fine inscription, individual stone fractures and exact fence ornament are simplified or omitted; no invented readable inscription or unseen interior."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "groundContactReviewed": true,
+  "groundContactBasis": "Stock Terrarium at exact mapped monument; foundation reaches native Y−0.5 below local slope, with no grading or landscape replacement.",
+  "actualBounds": {
+    "min": [-1.9249999523162842, -0.5, -1.6749999523162842],
+    "max": [1.9249999523162842, 4.429999828338623, 1.6749999523162842]
+  },
+  "size": [3.8499999046325684, 4.929999828338623, 3.3499999046325684],
+  "mesh": {
+    "triangles": 12892,
+    "vertices": 26112,
+    "materials": 2,
+    "bytes": 1096708,
+    "sha256": "sha256:31454cc1dcefa116ce5956beb11e8e2fa8d63d760d1be3b670efd0b4bb0d005b"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

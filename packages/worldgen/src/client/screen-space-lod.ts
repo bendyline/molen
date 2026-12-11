@@ -1,3 +1,25 @@
+/**
+ * Levels of detail chosen by their error on screen, for a building cell's levels and other models
+ * a host builds at several levels (see building-lod.ts).
+ *
+ * A change of level dissolves over `policy.fadeMilliseconds` (default 400 ms): both levels are
+ * drawn for that long, the old one fading out and the new one fading in through complementary
+ * screen-door twins of their materials (molen-client's `LodFade`), so each pixel shows one of the
+ * two and nothing is sorted or blended. The levels ask for their twins ahead, every half second
+ * until all are built, so a first change can fade too. A change starts a fade only where every
+ * material of both levels can fade now (`lodFadeReady`, which builds what is missing for next
+ * time; meshes that can never fade draw whole through it); otherwise,
+ * and while a preparing renderer still holds a level back (its guard wraps `update`), the level
+ * changes at once as before. A fade cut short by the camera turning back ends on the level the
+ * camera wants, at once.
+ *
+ * Related: molen-client's three/lod-fade.ts (the twins and the shader test), building-lod.ts,
+ * instanced-lod.ts (instanced batches, which swap materials through `setLodFadeMaterial`).
+ * Gotcha: a group drawn from a kept list (more than 250 m away, see molen-client's
+ * group-draw-lists.ts) is updated only when three walks it, so a fade there ends at the next walk
+ * after its time, within half a second; its twins keep their own clock meanwhile.
+ */
+import { LOD_FADE_MILLISECONDS, LodFade, lodFadeReady } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 
 /** Shared mutable rendering policy. Mutations affect resident LODs without regenerating geometry. */
@@ -21,12 +43,25 @@ export interface ScreenSpaceLodPolicy {
    * afford to draw every tree out to the horizon level.
    */
   distantShadows?: boolean;
+  /**
+   * How long a change of level dissolves from one level to the other, ms (default 400; 0 changes
+   * at once). Both levels are drawn for its length, and both cast shadows.
+   */
+  fadeMilliseconds?: number;
 }
+
+/** How often a level of detail asks for its levels' twins until they are built, ms. */
+const WARM_EVERY_MS = 500;
 
 /** Screen-space error with conservative bounds and 15% hysteresis. No GPU readbacks. */
 export class ScreenSpaceLod extends THREE.LOD {
   private readonly errors: number[] = [];
   private selectedLevel = 0;
+  /** The level drawn outside a fade: the one a fade starts from. */
+  private shownLevel = 0;
+  private crossFade: { from: number; to: number; fadeOut: LodFade; fadeIn: LodFade } | undefined;
+  /** When the levels' twins were last asked for, until all are built (then undefined). */
+  private warmedAt: number | undefined = Number.NEGATIVE_INFINITY;
   constructor(
     readonly policy: ScreenSpaceLodPolicy,
     readonly radius: number,
@@ -68,6 +103,7 @@ export class ScreenSpaceLod extends THREE.LOD {
       // the near region while geometric error naturally follows magnification.
       super.update(camera);
       this.selectedLevel = super.getCurrentLevel();
+      this.fadeTo(this.selectedLevel);
       return;
     }
     const ortho = camera as THREE.OrthographicCamera;
@@ -86,5 +122,87 @@ export class ScreenSpaceLod extends THREE.LOD {
     this.levels.forEach((level, i) => {
       level.object.visible = i === selected;
     });
+    this.fadeTo(selected);
   }
+
+  /** Whether a change of level is dissolving now. */
+  get fading(): boolean {
+    return this.crossFade !== undefined;
+  }
+
+  /**
+   * After a selection has shown only `selected`: start, carry on or finish the fade to it, showing
+   * the level faded from beside it while one runs.
+   */
+  private fadeTo(selected: number, nowMs = performance.now()): void {
+    const running = this.crossFade;
+    if (running !== undefined) {
+      if (selected === running.to && !running.fadeIn.done(nowMs)) {
+        (this.levels[running.from] as THREE.LOD['levels'][number]).object.visible = true;
+        return;
+      }
+      this.endFade();
+    }
+    const from = this.shownLevel;
+    this.shownLevel = selected;
+    const duration = this.policy.fadeMilliseconds ?? LOD_FADE_MILLISECONDS;
+    if (selected === from && running === undefined && duration > 0) this.warm(nowMs);
+    if (selected === from || running !== undefined || !(duration > 0)) return;
+    // A preparing renderer holding a level back wraps `update` with its own guard until every
+    // level is ready: it may hide the new level after this, so that change stays a cut.
+    if (Object.hasOwn(this, 'update')) return;
+    const fromObject = this.levels[from]?.object;
+    const toObject = this.levels[selected]?.object;
+    if (fromObject === undefined || toObject === undefined) return;
+    // Nothing to dissolve between two empty levels.
+    if (!holdsMesh(fromObject) && !holdsMesh(toObject)) return;
+    if (!lodFadeReady([fromObject, toObject], { skipUnfadeable: true })) return;
+    fromObject.visible = true;
+    const fadeIn = new LodFade('in', nowMs, duration).attach(toObject, { builtOnly: true });
+    // Whole while the new level is not drawn (a renderer may hold it back after all).
+    const fadeOut = new LodFade('out', nowMs, duration)
+      .holdWhile(() => !toObject.visible)
+      .attach(fromObject, { builtOnly: true });
+    this.crossFade = { from, to: selected, fadeOut, fadeIn };
+    this.shownLevel = from;
+  }
+
+  /**
+   * Ask for every level's twins ahead of its first change, at most every half second until all
+   * are built: a level not yet drawn has nothing built, and its first change would be a cut.
+   */
+  private warm(nowMs: number): void {
+    if (this.warmedAt === undefined || nowMs - this.warmedAt < WARM_EVERY_MS) return;
+    this.warmedAt = nowMs;
+    // Not before a preparing renderer has prepared the levels: nothing could be built yet.
+    if (Object.hasOwn(this, 'update')) return;
+    const levels = this.levels.map((level) => level.object);
+    if (lodFadeReady(levels, { skipUnfadeable: true })) this.warmedAt = undefined;
+  }
+
+  private endFade(): void {
+    const running = this.crossFade;
+    if (running === undefined) return;
+    this.crossFade = undefined;
+    running.fadeOut.detach();
+    running.fadeIn.detach();
+    const from = this.levels[running.from]?.object;
+    // Whichever level the selection showed stays; the one faded from goes.
+    if (from !== undefined && this.selectedLevel !== running.from) from.visible = false;
+    this.shownLevel = running.to;
+  }
+
+  /** End any fade at once on the level selected (for a host disposing or hiding this). */
+  cancelFade(): void {
+    this.endFade();
+    this.shownLevel = this.selectedLevel;
+  }
+}
+
+function holdsMesh(object: THREE.Object3D): boolean {
+  let found = false;
+  object.traverse((child) => {
+    if ((child as THREE.Mesh).isMesh === true) found = true;
+  });
+  return found;
 }

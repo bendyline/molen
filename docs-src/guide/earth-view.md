@@ -6,6 +6,7 @@ composes:
 - streamed terrain from a `molen/terrain-package@1`;
 - worldgen buildings, seeded infill for streets with missing outlines, street surfaces, trees and parked cars from content packs;
 - laid-out golf courses, cemetery headstones and marked sports pitches where the map names them (see [worldgen](worldgen.md#golf-courses-cemeteries-and-sports-pitches));
+- container stacks and quay cranes on a port's yard, named by the map or read from built-up evidence by deep water (see [worldgen](worldgen.md#container-terminals));
 - traffic, pedestrians, trains and aircraft that come and go around the viewer;
 - orbit, walk, drive and fly navigation, with cars and aircraft the host can put the viewer in;
 - markers placed by latitude/longitude;
@@ -20,6 +21,10 @@ lamps fade in through dusk. Existing model glass can opt in with material lighti
 traffic, pedestrians and other aircraft keep their normal pace: press **T**, or
 call `view.setBoostMode(true)`. Pass `boostMode: true` at mount to start enabled; read
 `view.boostMode` and listen for `boostchange` to keep a host's toggle in sync.
+
+The [autopilot](autopilot.md) travels for you: on foot it walks the footways, and in an airplane
+it holds a heading and a height above the ground. Press **X**, or call `view.setAutopilot(true)`;
+read `view.autopilot` and listen for `autopilotchange`.
 
 ```ts
 import {
@@ -94,7 +99,12 @@ models follow inside it.
 `style` sets the look: `sky.sunElevation` and `sky.sunAzimuth` (degrees; the azimuth is a
 compass bearing, 0 north and clockwise) place the sun, and unless `environment.sun.direction` is
 given the sunlight comes from the same point, so lit faces agree with the glow in the sky. `fog`,
-`water`, `background` and the rest of `environment` (ambient light, tone mapping, exposure) follow.
+`background` and the rest of `environment` (ambient light, tone mapping, exposure) follow.
+Without a `water` color, water takes the color of the region under the camera: the regional
+catalog's `surface.water`, measured from orthophotos (Puget Sound and the lakes of the Pacific
+Northwest read near-black navy), easing across a region boundary, and `EARTH_WATER_COLOR`, a deep
+teal, where the region names none. Water is one material, so all the water in view takes the
+camera's region. A `water` color applies everywhere instead.
 `ground` recolors the terrain package's bare-ground surface layers by name (for example
 `{ lowland: '#8b9e70' }`), and `landcover` sets landcover class colors (forest, grass, park,
 residential, commercial…) over the style pack's palette; an unlisted class falls back to a
@@ -110,6 +120,32 @@ style: {
   landcoverByBiome: [{ biomes: [13], landcover: { park: '#6f9b58', commercial: '#c3bfb3' } }],
 }
 ```
+
+A region can keep some of its classes from any host palette: the regional catalog's
+`surface.fixed` names the classes whose color there is what the ground is made of, not a shade of
+the usual material. A palette written for lawns paints a pitch, a cemetery and a yard as turf;
+in Japan's warm evergreen lowlands (Tokyo, Kyoto, Osaka) unmapped ground and residential yards
+are paving, field-sized pitches are school grounds of bare earth (`sports_turf`, the class molen's
+pitch layout gives a field) and cemeteries are stone, so that region fixes `open_ground`,
+`residential`, `sports_turf` and `cemetery`. Every other class stays the host's to restyle.
+A region's ground seasons (`surface.seasons`, such as the straw of unwatered grass in a dry
+summer) hold the same way in their months, when the view is mounted with a `vegetationMonth`
+([Seasonal appearance](regional-world.md#seasonal-appearance)).
+
+`sky.model: 'dome'` draws molen's own sky dome (the [sky guide](sky.md)'s custom sky) in place of
+three's physical sky, lit by the same sun. `sky.palette` and `sky.lighting` take the sky guide's
+palette and lighting fields over the Earth rig's (`EARTH_SKY_PALETTE`, `EARTH_LIGHTING`), and
+`sky.domeBrightness` scales the drawn dome against them (default `EARTH_SKY_DOME.brightness`). The
+sunlight, the sky's light on the ground and its reflections then all come from that one sky, and
+the fog takes its horizon color. A host that keeps the rig and leans on it this way keeps the
+medium-fi guide's [signature](medium-fi.md#the-signature); see `earthDomeSky`.
+
+On WebGL, distance haze is aerial perspective: it builds with distance, thins with height and warms
+toward the sun, so a far ridge stands clear of the valley under it and an airliner's view of the
+ground is veiled far less than its distance alone would say. `style.haze` tunes it (`EARTH_HAZE`:
+`density` per meter at sea level, `scaleHeight` in meters, `warmth` 0 to 1), and `false` leaves only
+the linear fog. With haze on, that fog closes only the last 30% of what streams, to hide its edge.
+WebGPU draws the linear fog alone. `Renderer.setHaze` is the same for a custom host.
 
 Buildings, trees and landmarks cast sun shadows onto everything around what the camera frames:
 the orbit target (sized to the view), or a little ahead of the walker, car or aircraft. The
@@ -143,6 +179,12 @@ that travels with them (`renderer.setShadowSubject(vehicles.shadowSubject)`, and
 `aircraft.shadowSubject` in flight), so a shadow on the ground and in its own cabin holds still
 at any speed; see the [sky guide](sky.md).
 
+The same car or aircraft reflects its real surroundings on its metal, glass and clearcoated paint,
+as does the aircraft whose pilot's eye the walker is within 30 m of. A small cube map is drawn
+around it (`renderer.setReflectionSubject`; see the [sky guide](sky.md)) from Balanced up
+(`EarthPerformanceTier.reflections`). `vehicleReflections: false` keeps the shared sky map for
+everything, and `reflections: false` turns both off.
+
 Earth viewers reserve a 4096-pixel sun map before preparing materials. WebGPU retains that
 allocation across quality changes, so High really uses 4096 pixels even after starting at a
 lower tier; WebGL can resize it with the tier. A chase camera 10 m above ground covers an
@@ -157,7 +199,11 @@ appears only on touch devices; pass `touchJoystick: 'always'` to show it everywh
 drawn as the vehicle's own, the flown aircraft's stick, rudder pedals, throttle, gear and flap
 handles and dials, or a car's wheel and pedals, in a see-through strip along the bottom. It shows
 on touch devices (`touch: 'always'` everywhere), follows the mode, and is `view.console`. A page
-lays out around it with the `--molen-console-height` CSS property it sets on the container.
+lays out around it with the `--molen-console-height` CSS property it sets on the container. On a
+device without touch, the same container shows the stick, wheel or pedals
+[progressive keys](navigation.md#progressive-keys) move, only while they move it and a couple of
+seconds after it is back at centre ([Without touch](vehicle-console.md#without-touch)); pass
+`keys: false` to leave that out. The player's progressive keys switch is part of `inputSettings`.
 
 `view.setViewInsets({ top, right, bottom, left })` tells the view which parts of the canvas the
 page's own interface covers, in CSS pixels from each edge: a toolbar along the top, the console
@@ -206,6 +252,45 @@ view.setViewInsets({ top: 70, bottom: Math.round(canvas.clientHeight * 0.6) });
   through the cockpit, chase and flyby views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
   has landed, stopped and shut down, or after a crash (see below). Ctrl+R ejects (see **Ejecting**).
   See [aircraft](aircraft.md) for the flight model.
+- **observe**: a camera the host moves from outside the view, for a connected flight or driving
+  simulator, a phone's location or a recorded track. See **Observer** below.
+
+### Observer
+
+`setMode('observe', { observe: pose })` turns the view into a camera with no walker, avatar,
+vehicle, touch stick or console; `view.observer.set(pose)` moves it, as often as the source reports
+(a few times a second or less). A pose is a place and an attitude, angles in radians:
+
+```ts
+view.setMode('observe', {
+  observe: { latitude: 47.53, longitude: -122.3, altitude: 450, datum: 'ground', heading: 0 },
+});
+// Each time the simulator reports:
+view.observer.set({
+  latitude, longitude,
+  altitude: 2_400, datum: 'sea', // or meters above the ground under the point ('ground', the default)
+  heading,                       // compass bearing: 0 north, PI/2 east
+  pitch, roll,                   // nose up and right side down positive (default 0)
+  speed, verticalSpeed,          // m/s along the heading and up (default 0)
+});
+```
+
+Between poses the camera is carried on along `speed` and `verticalSpeed` (for at most 2 s past the
+last one), a new pose's difference from where it was carried is eased out over a fraction of a
+second, and a pose more than 1.5 km from the camera is a cut (an `observercut` event), as is the first
+one. The camera never goes below 1.5 m over the view's ground: give `altitude` above the ground
+(`datum: 'ground'`) near the ground, where a simulator's terrain and the view's differ, and above sea
+level high up. A pose outside the view's metric frame (a new place, or a long trip carrying it past
+a degree of latitude) re-anchors the frame there first, the orbit camera holding over the place
+meanwhile; the observer cuts to it once the frame is up. `readiness().viewer` is true once the
+camera has a pose.
+
+A drag turns the viewer's head away from the fed heading and pitch (the scene follows the pointer,
+as in a street-level photo viewer: the observer takes the orbit camera's input bindings, and keys do
+nothing); `view.observer.look` says how far, `view.observer.looking` whether at all, and
+`view.observer.recenter()` faces the fed view again. Without a pose fed, entering observe starts
+where the camera is. `view.observer.clear()` forgets the fed pose (the camera stays where it is).
+Leaving observe for walk or orbit starts from the ground under the camera.
 
 Drive and fly take `livery: '<variant id>'` to dress the car, boat or aircraft they add in one of
 its type's [liveries](liveries.md) (an id the type does not carry is ignored).
@@ -289,6 +374,16 @@ cuts (`{ active }`), for a HUD that names the shot or holds its own impact card 
 are exported for hosts with their own vehicles: `CrashCam` takes the vehicle each frame and
 returns the camera.
 
+**Strikes.** Nothing in the scene answers a car that runs into someone: an ambient pedestrian
+has no body a vehicle's physics meets, so the car passes through them and they walk on, and an
+actor walking with collision is a solid the car stops against. While a handler listens, the
+`strike` event reports each person the car being driven runs into (`{ vehicle, kind: 'pedestrian'
+| 'actor', id, speed }`): the car's body on the ground (its length and width round its middle)
+reaching their feet at 1.5 m/s or more, on their level. Each contact counts once, and the same
+person again only after the vehicle has drawn a meter clear of them. Nothing happens to the person;
+what a strike costs or scores is the host's to decide. Only in drive mode (cars, buses, cycles).
+`StrikeWatch` is exported for hosts with their own vehicles.
+
 `view.vehicleStatus()` describes the car or aircraft the viewer is in for a HUD: speed and
 heading for a car, with its gear, engine rev/min, traction or stability control at work
 (`assist`) and the grip of the surface under it (`surfaceGrip`); airspeed, altitude and height
@@ -332,6 +427,15 @@ chart plotter shows the map as a chart, with the boat's speed over the ground on
 and its course over the ground beside it. Cars with only a radio or a driver's cluster, and
 cockpits of round gauges, show none. `mountEarthView({ movingMap: false })`
 keeps the printed displays; see [Vehicles](vehicles.md#screens-and-a-moving-map) for the pieces.
+
+`view.setMapDestination({ latitude, longitude, label })` points every one of those screens at a
+place, as a GPS's direct-to: a magenta line from the vehicle straight to it (as the crow flies, not
+a route along the roads), a waypoint mark where it lies on the map or an arrowhead at the map's edge
+when it lies beyond, and in the top left the label, the distance and, in the air and at sea, the
+bearing. A car reads the distance in the view's `speedUnit` road units (miles with `'mph'`), an
+aircraft or boat in nautical miles. It holds across vehicles and re-anchored frames until changed;
+`view.setMapDestination(undefined)` clears it, and `view.mapDestination()` reads it. A game sets
+it to its current objective.
 
 ```ts
 const view = await mountEarthView({ canvas, speedUnit: 'mph' /* ...content, workers */ });
@@ -576,6 +680,7 @@ walker. `actors.adopt(pedestrianId)` turns an ambient pedestrian into an actor (
 ```ts
 const view = await mountEarthView({ /* … */ interaction: { reach: 2.5, pedestrians: true } });
 view.setInteraction({ pedestrians: false }); // change it later, e.g. only while a game runs
+view.setInteraction({ pedestrianPresets: ['human.adult', 'human.elder'] }); // grown-ups only (null: everyone)
 view.interactable();   // { kind: 'actor' | 'vehicle' | 'pedestrian' | 'elevator' | 'door' | 'portal' | 'ride' | 'host' | 'none', id?, distance?, open?, title?, to?, riding? }
 view.on('interact', (interaction) => {
   if (interaction.kind === 'actor') {
@@ -966,7 +1071,10 @@ What stands there:
   strip with its own lettering, one large pictogram (`art`), or a host's own picture: `graphic`,
   colored polygons in a unit box with its `aspect` (the shape of a livery graphic, so one logo
   serves a sign and a vehicle), fitted to the panel without stretching and drawn as colored
-  triangles, sharp up close. Boards stand on the finest tiles only, like roadside boards, and
+  triangles, sharp up close. `mount: 'wall'` is a sign flat on a wall: a thin panel with one
+  face and no structure, hung at its `clearance` (default 2.4 m). Place it a few centimeters out
+  from the wall of one of the override's buildings, its `heading` looking away from the wall
+  (`features.wallBoards`). Boards stand on the finest tiles only, like roadside boards, and
   need the view's sign lettering (the Earth pack's glyph atlas); a view without it draws none.
   At most 16. `features.boards` and `features.boardGraphics` say a view takes them.
 
@@ -1021,8 +1129,8 @@ the [schema](../schemas/map-overrides.md)).
 A host that composes overrides as data and must also run against an older view reads
 `view.overrides.features` (before mounting, `EARTH_OVERRIDE_FEATURES` from
 `@bendyline/molen-earth/client`, and `content.dioramaScenes` for the refs):
-`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics, groundWander,
-modelGroundCutout, modelWater, pitches, sceneGroundLift }`. A view
+`{ sceneRefs, ground, paths, modelGround, maxProps, boxProps, boards, boardGraphics, wallBoards,
+groundWander, modelGroundCutout, modelWater, pitches, sceneGroundLift }`. A view
 without the property takes none of those: no scene by ref, ground patches, paths or model ground
 fit, and at most 256 props. Leave out what a view does not take, rather than have it refuse the
 override.
@@ -1086,12 +1194,79 @@ and haze; vehicles feel its wind and its wet or snowy grip; and its `snowCover` 
 snow line (in meters above sea level): the ground, roofs and trees whiten, the walker and the
 host's actors wade more slowly, cars bog down, and skis glide. `view.weather` reads it back, and
 `setWeather(undefined)` clears it. Nothing is rebuilt, so a host can change it every frame.
+Clouds drift and rain and snow fall on the view's own weather clock, which runs at real time
+(whatever rate the [sky clock](#sky-clock-time-of-day) runs at), holds while the view is paused,
+and is recorded in clips, so a replay shows the same clouds and the same fall.
 
 ```ts
 view.setWeather({ ...weatherProfile('overcast'), snowCover: { level: 800 } });
 ```
 
 See [Snow cover](snow.md) for the snow line, the depth and what each does to movement.
+
+## Sky clock: time of day
+
+Without a clock the sky is the style's, with its fixed sun. `skyClock` at mount, and
+`view.setSkyClock(clock)` afterwards, show the sky at a host's instant instead: the sun, the
+moon with its phase and the stars where they stood over the camera at `utcMs`, in the style's
+dome palette and light. The haze takes the sky's horizon through dusk and night, and the street
+lamps, lit windows, runway lights and night sounds come on as the sun goes down. The sky is
+computed for the camera's place, in steps of about 100 m, so a long flight carries its own sunset
+with it.
+
+From then the view moves the sky on at `rate` sky seconds per second of its frame clock (default
+1; 0 holds it): it holds while the view is paused or the page hidden. A host that keeps its own
+time, a game day for example, calls `setSkyClock` again whenever its clock jumps or its rate
+changes, and reads the view's back with `view.skyClock()` (`utcMs`, `rate`, and the sun's
+altitude in degrees once the sky has been drawn). `setSkyClock(undefined)` goes back to the fixed
+sun.
+
+```ts
+// A game day: four times real time from 6 pm in Seattle, held on the pause screen.
+view.setSkyClock({ utcMs: Date.parse('2026-06-21T18:00:00-07:00'), rate: 4 });
+pauseScreen.onOpen = () => view.setSkyClock({ utcMs: view.skyClock()!.utcMs, rate: 0 });
+```
+
+An instant outside 1901–2099 (`SKY_CLOCK_MIN_MS`, `SKY_CLOCK_MAX_MS`) or a rate below 0 or above
+a day a second (`SKY_CLOCK_MAX_RATE`) throws a RangeError and keeps the clock as it was. Turning
+the clock on or off swaps the sky's lights once (shadows come back at the current level), so a
+host that knows at mount passes `skyClock` instead. A playback's clip carries its own sky and
+ignores the clock while it plays.
+
+## Camera lens
+
+`cameraLens` at mount, and `view.setCameraLens(settings | false)` afterwards, put a lens on the
+camera (WebGL): a shallow depth of field focused on what the Orbit camera looks at, a slight
+vignette and one gentle grade, so a city seen from above reads like a photograph of a model (the
+medium-fi guide's [signature](medium-fi.md#the-signature)). Depth of field and the vignette come in
+over 0.7 s once the Orbit camera has rested for 0.4 s, looking at a place from 200 m or more, and
+leave within 0.15 s when it moves, the mode changes or a flight begins. The grade stays in every
+mode, so colors do not change as the camera does. Markers are drawn after the lens, sharp, and
+still hide behind hills and buildings. The lens is drawn at the High and Ultra levels only, and
+not at all where the renderer fell back to logarithmic depth.
+
+`{}` takes `LENS_DEFAULTS`; every field can be set on its own:
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `blur` | 0.004 | The largest blur radius, as a fraction of the frame's height; 0 turns depth of field off |
+| `falloff` | 1.2 | How quickly blur grows away from the focus: blur × min(1, falloff × \|1 − focus / distance\|) |
+| `vignette` | 0.22 | How much the corners darken, 0 to 1 |
+| `saturation` | 1.06 | 1 for none |
+| `vibrance` | 0.22 | Extra saturation for muted colors only |
+| `contrast` | 1.08 | An S-curve, 1 for none |
+| `splitTone` | 0.5 | Warm light and cool shade, 0 to 1 |
+
+```ts
+view.setCameraLens({ blur: 0.006, vignette: 0.3 }); // stronger
+view.setCameraLens(false); // off
+```
+
+`view.cameraLens` reads the lens asked for, with the defaults filled in. A value out of range
+throws a RangeError and leaves the lens as it was. The lens runs after the world inside the
+frame's float depth target, so on a canvas whose own depth buffer is float (Apple GPUs,
+SwiftShader) it draws the frame's buffers a second time while it shows. A custom host has the
+same lens through `Renderer.setLens`, `Renderer.setLensFocus` and `Renderer.drawAfterLens`.
 
 ## Frames and long trips
 
@@ -1127,6 +1302,21 @@ itself (`molen pack verify`, or `createTypeLibrary` in its build) can pass
 and component fields this engine version does not know are kept instead of rejected.
 `loadEarthContent` reads types, fonts, the style pack and the catalogs at once, so a large types
 download does not hold up the rest.
+
+**Types are read as they are needed.** `content.types` is a library over a type catalog
+(`molen/type-catalog@1`): every type's id, component names, small components and a summary (its
+name, kind, size, seats, liveries: `earthTypeSummary(types, id)`), with each heavy type's
+definition in a document of its own. Road vehicles, rail cars and boats (a few KB each, and the
+specs that draw parked cars and yards) are ready when content loads; an aircraft's definition
+(30–320 KB: livery graphics, flight model, signals) is read when one is about to be built. The
+view does this itself: boarding, owned and airport aircraft wait on `EarthAircraft.stage`, ambient
+traffic and staged shots load their type first. A host that reads an aircraft's components itself
+calls `await content.types.ensure([id])` first (`isLoaded(id)` says whether it has;
+`components(id)` throws for a type not loaded). Build a pack with its catalog by passing
+`prepare: withTypeCatalog()` (from `@bendyline/molen-earth/type-catalog`, importable in Node) to
+`buildPack`; a pack without one still loads, catalogued in memory. All 54 stock aircraft read up
+front were 26 MiB of a page's heap in Chromium and several times that in WebKit; a flight now
+reads two.
 
 Storefront signs show the names the map gives their places, set from the `molen.earth` pack's
 glyph atlas; Japanese names need the Kyoto glyph pack, `molen.glyphs.kyoto`, opened beside it (pass
@@ -1897,7 +2087,7 @@ painted wood share the same maps and material. Model-specific artwork and specia
 keep their original unbound materials. GLBs retain portable fallback PBR materials for other
 viewers and ordinary asset previews; the Earth viewer applies shared surfaces explicitly.
 
-The default library has 65 procedural surfaces, including brick bonds, stone, timber, painted
+The default library has 80 procedural surfaces, including brick bonds, stone, timber, painted
 wood, shingles, concrete, metal, plaster, glass and canvas. Its authoring catalog, physical
 repeat sizes, tint variants, swatches and texture audit live in
 `content/worldgen/source/material-library/` in the engine repository. Color variants do not
@@ -1907,8 +2097,8 @@ and private materials while preserving shared surfaces used by other structures.
 on-demand material eviction policy is not yet implemented.
 
 Constant roughness and metalness channels use exact numeric factors instead of textures;
-other maps retain their authored pixels. Across the full library this removes 58 texture
-allocations, reducing estimated base-level RGBA8 texel storage from 45.75 to 31.25 MiB.
+other maps retain their authored pixels. Across the full library this removes 67 texture
+allocations, reducing estimated base-level RGBA8 texel storage from 58.50 to 41.00 MiB.
 These are storage estimates, not measured driver allocations. Hard alpha-cutout surfaces retain
 linear sampling without mip averaging. Fine porous surfaces can opt into `alphaCoverage: true`:
 mipmapped alpha blending preserves average open area at distance, with the same `BLEND` fallback
@@ -2024,6 +2214,31 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   than cascading to the minimum. The terrain cache keeps at least the budget, so ground just left
   is still warm when the view pans back. `earthTerrainBudget(tierBudget, memoryBudget)` and
   `earthWorldgenCacheBytes` give a host of its own the same limits.
+- **Phones and tablets run a low-memory profile** (`lowMemory`, on by itself for a touch-first
+  device that does not report 8 GiB or more: `earthLowMemoryDevice()`). A web view's page has a
+  hard memory limit there that it cannot read (iOS ended an iPhone 14 Pro Max's page at about
+  1.5 GB), and WebKit holds parsed JSON at several times the size Chromium does, in every worker
+  that receives a copy. The profile: a 128 MiB `memoryBudget`, automatic quality up to Medium, no
+  prefetch, 4 tile and 6 layer loads in flight, a narrower margin past the view and no 12 km
+  surround, smaller caches (generated buildings, pack bytes), and every role in one shared worker
+  when the host offers `workers.shared` (a module worker importing
+  `@bendyline/molen-earth/workers/shared`; `sharedEarthWorkers` is the same thing for a host of
+  its own). `workers.shared` may return a `SharedWorker` made from the same file, which an iOS
+  web view runs in a process of its own, outside the page's limit; the view then reports a worker
+  it has lost through `onError` with the context `shared worker`
+  ([The Earth view in WebKit](webkit-memory.md), "The worker in a process of its own"). Explicit
+  options win over the profile's defaults. A flight over Sedona in WebKit
+  loaded at about 2.4 GB and settled at 1.5 GB with a worker per role; with the profile it loads
+  at about 1.5 GB and settles at about 1.0 GB. Do not move generation onto the page's thread to
+  save the rest: buildings and road surfaces made there froze the view for up to 1.7 s at a time
+  on a phone-speed thread. The profile also keeps a quarter of the decoded map-tile and
+  road-grading caches, 12 decoded height tiles instead of 64, and an 8 MiB scratch pool in the
+  shared worker; reserves a 1,024 sun shadow map on WebGL instead of 4,096; paces admitted page
+  work at a share of each frame with no larger budget for an arrival; and frees the shading data
+  of meshes whose builders marked it once it is on the GPU (`releaseUploadedGeometry`, default
+  `lowMemory`: a lost graphics context is then rebuilt, not restored). What each costs, the
+  measurements behind them and what a host must add are in
+  [The Earth view in WebKit](webkit-memory.md).
 - `stats().worldgen` counts styled building generation since the current terrain stream started
   (with content packs): tiles generated, buildings drawn as geometry, and instanced stand-ins.
 - Window blur and hidden tabs automatically pause simulation, rendering, queued GPU preparation,
@@ -2032,6 +2247,23 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   that manual pause. Pass `pauseWhenInactive: false` for a host that manages activity itself.
   Resources stay loaded for quick resume; GPU memory is retained. `dispose()` releases the GPU
   context, workers and listeners. Mounting is abortable through `signal`.
+- A disposed view's handle is an empty shell. A host often goes on holding one without meaning
+  to: a component that stays mounted while its view is replaced holds the old view in every
+  callback made while it was current. The handle's methods are functions made inside the view,
+  and one of them would keep all of it, so `dispose()` empties the handle in place. It is the
+  same object afterwards. `stats()`, `readiness()` and `getCamera()` go on answering (nothing
+  streamed, not ready, the last camera), `whenIdle()` resolves, and `prefetch()` and
+  `findBuildings()` resolve with nothing. Every other method does nothing and returns
+  `undefined`. Properties that were plain data (`mode`, `quality`, `credits`) keep their last
+  value. The view's own objects (`viewer`, `walker`, `vehicles`, `console`, `recorder`) are
+  left as inert stand-ins with the same member names: their methods do nothing, their plain
+  values stay, and anything deeper reads as `undefined`. A method that returns a list
+  (`vehicles.list()`, `actors.list()`, `airfields.runways()`) goes on returning an empty one.
+  So cleanup that runs after the view has gone (`view.vehicles.remove(id)`) does nothing where
+  it would otherwise throw; take a recorder's clip before disposing. What the view gave out earlier is not emptied, so let go of
+  unsubscribe functions and of objects taken from the view when it goes.
+  The reason and the measurements are in
+  [The Earth view in WebKit](webkit-memory.md#a-disposed-view-is-freed).
 
 ## Sound
 
@@ -2148,7 +2380,10 @@ The `molen.earth` content pack supplies a lazy worldwide runway catalog and a de
 Field layout. Both Earth hosts use measured runway endpoints and widths, draw runway numbers,
 thresholds and centre lines, and keep airport pavement visible from flight altitude. Mapped
 taxiways and aprons have airport markings; airside areas do not become car parks or city streets.
-The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
+Where runways cross, the wider (or, as wide, the longer) runway's pavement and markings carry on
+through the crossing and the other's markings stop at its edges; overlapping runways, taxiways
+and mapped apron, taxiway and runway areas each lie a few millimetres apart, so no two share a
+plane. The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
 placing its own objects there reads that height with `sampleAirportPavement(root, x, z, ground)`
 from `@bendyline/molen-terrain/client`, which returns undefined off the pavement.
 
@@ -2186,6 +2421,9 @@ buildings, taxiways, runways, other aircraft and reserved diorama areas: the fle
 then the space left with the largest airframe that fits, by a clearance circle and then by the
 airframe's real footprint on the shared parked heading.
 The fleet and parking positions are simulated, not live aircraft tracking or exact stand assignments.
+A stand on ground a map override has taken (the override's bounds, grown by the aircraft's
+clearance) is left empty, and an unclaimed aircraft parked there is removed when the override is
+set; `EarthAirportPopulationHost.blocked` is the hook for a host composing its own loop.
 
 Walk to an aircraft's door and press **R** to board, **I** to start, and **Z/C** to adjust
 power. The same aircraft taxis and flies away; its original stand remains empty for the session.

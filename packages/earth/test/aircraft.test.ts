@@ -154,6 +154,45 @@ describe('earth aircraft', () => {
     aircraft.dispose();
     vehicles.dispose();
   });
+  it('keeps a parked aircraft on the ground as finer terrain and pavement stream in under it', () => {
+    let ground = 12;
+    const { aircraft, vehicles, fly } = setup(undefined, () => ground);
+    // A host's aircraft, parked on coarse ground; no model drawn yet.
+    const id = aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 }, { id: 'a', retain: true });
+    fly(1);
+    aircraft.render();
+    expect(vehicles.world.get(id, AircraftState)?.velocity).toEqual([0, 0, 0]);
+    // Finer terrain 2 m lower: the flight model leaves an aircraft at rest alone, so it hovered.
+    ground = 10;
+    fly(0.5);
+    aircraft.render();
+    expect(aircraft.pose(id)?.position[1]).toBeCloseTo(10, 6);
+    // Then something half a metre higher under it (pavement, a finer tile).
+    ground = 10.5;
+    aircraft.render();
+    expect(aircraft.pose(id)?.position[1]).toBeCloseTo(10.5, 6);
+    // Still parked and whole where it now stands.
+    fly(1);
+    const state = vehicles.world.get(id, AircraftState);
+    expect(state?.crashed).toBe(false);
+    expect(state?.damage).toBeUndefined();
+    expect(aircraft.pose(id)?.position[1]).toBeCloseTo(10.5, 6);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+  it('leaves an aircraft at rest above the terrain where it stands when the terrain changes', () => {
+    let ground = 12;
+    const { aircraft, vehicles } = setup(undefined, () => ground);
+    // A helicopter set down on a rooftop pad 9 m above the terrain: at rest, gear down.
+    const id = aircraft.spawn(OH6, { position: [0, 21, 0], heading: 0 }, { id: 'h', retain: true });
+    vehicles.world.patch(id, AircraftState, { gearPosition: 1 });
+    aircraft.render();
+    ground = 10;
+    aircraft.render();
+    expect(aircraft.pose(id)?.position[1]).toBe(21);
+    aircraft.dispose();
+    vehicles.dispose();
+  });
   it('breaks the wing against streamed geometry and restores the aircraft on recovery', async () => {
     const { root, vehicles, aircraft, fly } = setup(async () => new THREE.Group());
     const wall = new THREE.Mesh(new THREE.BoxGeometry(3, 8, 0.05), new THREE.MeshBasicMaterial());

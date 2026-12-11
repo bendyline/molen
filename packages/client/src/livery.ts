@@ -17,6 +17,7 @@ export interface LiveryVisual {
 }
 
 type Ring = readonly (readonly [number, number])[];
+const ascending = (a: number, b: number): number => a - b;
 
 /**
  * Paint one flat-colored shape (outer ring plus holes, even-odd) into an RGBA buffer region,
@@ -79,7 +80,7 @@ function paintShape(
         if ((y0 <= y && y1 > y) || (y1 <= y && y0 > y))
           crossings.push(x0 + ((y - y0) * (x1 - x0)) / (y1 - y0));
       }
-      crossings.sort((a, b) => a - b);
+      crossings.sort(ascending);
       for (let k = 0; k + 1 < crossings.length; k += 2) {
         const a = Math.max(c0, crossings[k] as number) - c0,
           b = Math.min(c1, crossings[k + 1] as number) - c0;
@@ -98,53 +99,70 @@ function paintShape(
     for (let i = 0; i < cw; i++) {
       const a = Math.min(1, coverage[i] as number);
       if (a <= 0) continue;
+      // Written out per channel: a helper made here would be a new function for every texel.
       const o = ((ry + row) * stride + rx + c0 + i) * 4,
         dstA = (bytes[o + 3] as number) / 255,
-        outA = a + dstA * (1 - a);
-      const mix = (src: number, dst: number): number =>
-        Math.round((src * a + dst * dstA * (1 - a)) / outA);
-      bytes[o] = mix(red, bytes[o] as number);
-      bytes[o + 1] = mix(green, bytes[o + 1] as number);
-      bytes[o + 2] = mix(blue, bytes[o + 2] as number);
+        rest = 1 - a,
+        outA = a + dstA * rest;
+      bytes[o] = Math.round((red * a + (bytes[o] as number) * dstA * rest) / outA);
+      bytes[o + 1] = Math.round((green * a + (bytes[o + 1] as number) * dstA * rest) / outA);
+      bytes[o + 2] = Math.round((blue * a + (bytes[o + 2] as number) * dstA * rest) / outA);
       bytes[o + 3] = Math.round(outA * 255);
     }
   }
 }
 
-/** Spread edge colors into transparent texels so mipmaps do not fringe artwork with black. */
+/**
+ * Spread edge colors into transparent texels so mipmaps do not fringe artwork with black.
+ *
+ * It runs when a vehicle is built, on the frame's own thread, over an atlas of millions of
+ * texels, so it makes no object per texel: one byte a texel records the pass that filled it.
+ * A texel is filled from the neighbors that were filled before its pass began, and a filled
+ * texel is never written again, so reading the colors in place gives what a copy taken at the
+ * start of each pass would. An earlier form took that copy and built a list of four offsets
+ * for every transparent texel: boarding an aircraft allocated about 150 MB that way in a
+ * second, which a phone's page had no room for.
+ */
 function dilate(bytes: Uint8Array, width: number, height: number, passes = 3): void {
-  for (let pass = 0; pass < passes; pass++) {
-    const source = bytes.slice();
-    for (let y = 0; y < height; y++)
-      for (let x = 0; x < width; x++) {
-        const o = (y * width + x) * 4;
-        if ((source[o + 3] as number) > 0 || (source[o] as number) > 0) continue;
+  const texels = width * height,
+    filled = new Uint8Array(texels);
+  for (let i = 0, o = 0; i < texels; i++, o += 4)
+    if ((bytes[o + 3] as number) > 0 || (bytes[o] as number) > 0) filled[i] = 1;
+  for (let pass = 1; pass <= passes; pass++) {
+    let any = false;
+    for (let y = 0, i = 0; y < height; y++)
+      for (let x = 0; x < width; x++, i++) {
+        if (filled[i]) continue;
         let r = 0,
           g = 0,
           b = 0,
           n = 0;
-        for (const [dx, dy] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ] as const) {
-          const nx = x + dx,
-            ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-          const q = (ny * width + nx) * 4;
-          if ((source[q + 3] as number) === 0 && (source[q] as number) === 0) continue;
-          r += source[q] as number;
-          g += source[q + 1] as number;
-          b += source[q + 2] as number;
+        // Right, left, up, down: a neighbor counts when an earlier pass (or the art) filled it.
+        for (let side = 0; side < 4; side++) {
+          let j = -1;
+          if (side === 0) j = x + 1 < width ? i + 1 : -1;
+          else if (side === 1) j = x > 0 ? i - 1 : -1;
+          else if (side === 2) j = y + 1 < height ? i + width : -1;
+          else j = y > 0 ? i - width : -1;
+          if (j < 0) continue;
+          const from = filled[j] as number;
+          if (from === 0 || from > pass) continue;
+          const q = j * 4;
+          r += bytes[q] as number;
+          g += bytes[q + 1] as number;
+          b += bytes[q + 2] as number;
           n++;
         }
         if (!n) continue;
-        // Alpha stays 0; a nonzero color marks the texel as filled for the next pass.
+        // Alpha stays 0; the color is what the mipmaps blend toward.
+        const o = i * 4;
         bytes[o] = Math.max(1, Math.round(r / n));
         bytes[o + 1] = Math.round(g / n);
         bytes[o + 2] = Math.round(b / n);
+        filled[i] = pass + 1;
+        any = true;
       }
+    if (!any) break;
   }
 }
 
@@ -474,40 +492,254 @@ function liftOffSurface(decal: THREE.BufferGeometry): void {
     );
 }
 
-/** Extract just a slot's triangles, including material arrays with geometry groups. */
+/**
+ * How far past a face of a marking's projector box all three corners of a triangle must lie, in
+ * meters, before it is left out of the projection. DecalGeometry cuts a triangle only within its
+ * own corners, to rounding, so one wholly past a face by more than this leaves it no piece.
+ */
+const PROJECTOR_MARGIN = 1e-6;
+
+/**
+ * Whether a triangle (the nine coordinates of `positions` from `first`) lies wholly past one face
+ * of a marking's projector box: `inverse` carries the model's frame into the projector's, where
+ * the box is `half` either side of the origin on each axis. DecalGeometry would clip such a
+ * triangle away to nothing, so leaving it out changes no vertex it makes, while sparing it the
+ * work: its clipping copies every triangle it is given, and a marking covers a small part of a
+ * fuselage. The projector's frame is a turn and a shift of the model's, so `inverse` is affine.
+ */
+function beyondProjector(
+  positions: Float32Array,
+  first: number,
+  inverse: THREE.Matrix4,
+  half: readonly [number, number, number],
+): boolean {
+  const e = inverse.elements;
+  // A bit per face, +x -x +y -y +z -z: those all the corners so far lie past.
+  let past = 0b111111;
+  for (let k = first; k < first + 9 && past !== 0; k += 3) {
+    const x = positions[k] as number,
+      y = positions[k + 1] as number,
+      z = positions[k + 2] as number;
+    const lx =
+        (e[0] as number) * x + (e[4] as number) * y + (e[8] as number) * z + (e[12] as number),
+      ly = (e[1] as number) * x + (e[5] as number) * y + (e[9] as number) * z + (e[13] as number),
+      lz = (e[2] as number) * x + (e[6] as number) * y + (e[10] as number) * z + (e[14] as number);
+    let faces = 0;
+    if (lx - half[0] > PROJECTOR_MARGIN) faces |= 1;
+    if (-lx - half[0] > PROJECTOR_MARGIN) faces |= 2;
+    if (ly - half[1] > PROJECTOR_MARGIN) faces |= 4;
+    if (-ly - half[1] > PROJECTOR_MARGIN) faces |= 8;
+    if (lz - half[2] > PROJECTOR_MARGIN) faces |= 16;
+    if (-lz - half[2] > PROJECTOR_MARGIN) faces |= 32;
+    past &= faces;
+  }
+  return past !== 0;
+}
+
+/**
+ * How far past a face of a projector box a mesh's box must lie, in meters, to pass over the mesh.
+ * Wider than PROJECTOR_MARGIN: the box is taken from the mesh's own vertices before they are
+ * carried into the model's frame and stored at 32 bits, which moves them by micrometers.
+ */
+const PROJECTOR_MESH_MARGIN = 1e-3;
+
+/** Whether all of `box` (the model's frame) lies past one face of a projector box; see beyondProjector. */
+function boxBeyondProjector(
+  box: THREE.Box3,
+  inverse: THREE.Matrix4,
+  half: readonly [number, number, number],
+  local: THREE.Vector3,
+): boolean {
+  if (box.isEmpty()) return true;
+  let past = 0b111111;
+  for (let k = 0; k < 8 && past !== 0; k++) {
+    local
+      .set(
+        k & 1 ? box.max.x : box.min.x,
+        k & 2 ? box.max.y : box.min.y,
+        k & 4 ? box.max.z : box.min.z,
+      )
+      .applyMatrix4(inverse);
+    let faces = 0;
+    if (local.x - half[0] > PROJECTOR_MESH_MARGIN) faces |= 1;
+    if (-local.x - half[0] > PROJECTOR_MESH_MARGIN) faces |= 2;
+    if (local.y - half[1] > PROJECTOR_MESH_MARGIN) faces |= 4;
+    if (-local.y - half[1] > PROJECTOR_MESH_MARGIN) faces |= 8;
+    if (local.z - half[2] > PROJECTOR_MESH_MARGIN) faces |= 16;
+    if (-local.z - half[2] > PROJECTOR_MESH_MARGIN) faces |= 32;
+    past &= faces;
+  }
+  return past !== 0;
+}
+
+/**
+ * Extract just a slot's triangles, including material arrays with geometry groups.
+ *
+ * Markings ask for it once for each mesh they land on, so it reads the authored geometry in
+ * place (through its index when it has one) and writes two arrays of the exact size. It does not
+ * copy the whole geometry un-indexed first, nor collect in lists that grow.
+ */
 function surfaceGeometry(mesh: THREE.Mesh, names: Set<string>): THREE.BufferGeometry {
-  const source = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+  const source = mesh.geometry,
+    index = source.index,
+    p = source.getAttribute('position'),
+    n = source.getAttribute('normal') as THREE.BufferAttribute | undefined;
+  const drawn = index ? index.count : p.count;
   const materials = materialsOf(mesh),
     groups = Array.isArray(mesh.material)
       ? source.groups
-      : [{ start: 0, count: source.getAttribute('position').count, materialIndex: 0 }];
-  const positions: number[] = [],
-    normals: number[] = [];
-  const p = source.getAttribute('position'),
-    n = source.getAttribute('normal');
+      : [{ start: 0, count: drawn, materialIndex: 0 }];
+  let count = 0;
+  for (const group of groups)
+    if (names.has(materials[group.materialIndex ?? 0]?.name ?? ''))
+      count += Math.max(0, Math.min(drawn, group.start + group.count) - group.start);
+  const positions = new Float32Array(count * 3),
+    normals = n ? new Float32Array(count * 3) : undefined;
+  let o = 0;
   for (const group of groups) {
     if (!names.has(materials[group.materialIndex ?? 0]?.name ?? '')) continue;
-    for (let i = group.start; i < Math.min(p.count, group.start + group.count); i++) {
-      positions.push(p.getX(i), p.getY(i), p.getZ(i));
-      if (n) normals.push(n.getX(i), n.getY(i), n.getZ(i));
+    for (let i = group.start; i < Math.min(drawn, group.start + group.count); i++, o += 3) {
+      const vertex = index ? index.getX(i) : i;
+      positions[o] = p.getX(vertex);
+      positions[o + 1] = p.getY(vertex);
+      positions[o + 2] = p.getZ(vertex);
+      if (n && normals) {
+        normals[o] = n.getX(vertex);
+        normals[o + 1] = n.getY(vertex);
+        normals[o + 2] = n.getZ(vertex);
+      }
     }
   }
-  source.dispose();
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  if (normals.length) geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  if (normals?.length) geometry.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
   else geometry.computeVertexNormals();
   return geometry;
 }
 
-type Bary = [number, number, number];
-const dot = (w: Bary, f: Bary): number => w[0] * f[0] + w[1] * f[1] + w[2] * f[2];
+/**
+ * Grow a slot's bounds by its triangles carried into the model's frame, as `surfaceGeometry`
+ * then `applyMatrix4` and `computeBoundingBox` would find them, without building that copy:
+ * each coordinate is rounded to 32 bits where the copy would have stored it.
+ */
+function expandSurfaceBounds(
+  bounds: THREE.Box3,
+  mesh: THREE.Mesh,
+  names: ReadonlySet<string>,
+  toRoot: THREE.Matrix4,
+): void {
+  const source = mesh.geometry,
+    index = source.index,
+    p = source.getAttribute('position');
+  const drawn = index ? index.count : p.count;
+  const materials = materialsOf(mesh),
+    groups = Array.isArray(mesh.material)
+      ? source.groups
+      : [{ start: 0, count: drawn, materialIndex: 0 }];
+  const point = new THREE.Vector3();
+  for (const group of groups) {
+    if (!names.has(materials[group.materialIndex ?? 0]?.name ?? '')) continue;
+    for (let i = group.start; i < Math.min(drawn, group.start + group.count); i++) {
+      const vertex = index ? index.getX(i) : i;
+      point
+        .set(Math.fround(p.getX(vertex)), Math.fround(p.getY(vertex)), Math.fround(p.getZ(vertex)))
+        .applyMatrix4(toRoot);
+      bounds.expandByPoint(
+        point.set(Math.fround(point.x), Math.fround(point.y), Math.fround(point.z)),
+      );
+    }
+  }
+}
+
+const THIRD = 1 / 3;
+/** A whole triangle in barycentric weights: each corner's own weight 1, the others' 0. */
+const WHOLE = new Float64Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+
+/** Numbers pushed three at a time: one polygon's corners in barycentric weights. */
+class Corners {
+  data = new Float64Array(3 * 16);
+  length = 0;
+  push(w0: number, w1: number, w2: number): void {
+    if (this.length + 3 > this.data.length) {
+      const grown = new Float64Array(this.data.length * 2);
+      grown.set(this.data);
+      this.data = grown;
+    }
+    this.data[this.length++] = w0;
+    this.data[this.length++] = w1;
+    this.data[this.length++] = w2;
+  }
+}
+
+/**
+ * Polygons in barycentric weights, as `splitZones` clips a triangle into them plane by plane:
+ * polygon `i` has `sizes[i]` corners from number `starts[i]` of `corners`, for `i < count`.
+ */
+class Pieces {
+  corners = new Float64Array(3 * 64);
+  used = 0;
+  starts = new Int32Array(16);
+  sizes = new Int32Array(16);
+  count = 0;
+  clear(): void {
+    this.used = 0;
+    this.count = 0;
+  }
+  /** Add the polygon in the first `length` numbers of `from`. */
+  add(from: Float64Array, length: number): void {
+    if (this.used + length > this.corners.length) {
+      const grown = new Float64Array(Math.max(this.corners.length * 2, this.used + length));
+      grown.set(this.corners);
+      this.corners = grown;
+    }
+    if (this.count === this.starts.length) {
+      const starts = new Int32Array(this.count * 2),
+        sizes = new Int32Array(this.count * 2);
+      starts.set(this.starts);
+      sizes.set(this.sizes);
+      this.starts = starts;
+      this.sizes = sizes;
+    }
+    for (let i = 0; i < length; i++) this.corners[this.used + i] = from[i] as number;
+    this.starts[this.count] = this.used;
+    this.sizes[this.count] = length / 3;
+    this.count++;
+    this.used += length;
+  }
+}
+
+/** One output material's vertices in `splitZones`: every attribute's components, interleaved. */
+class VertexRun {
+  data: Float32Array;
+  length = 0;
+  constructor(readonly stride: number) {
+    this.data = new Float32Array(stride * 192);
+  }
+  /** Room for one more vertex; returns where it starts. */
+  next(): number {
+    if (this.length + this.stride > this.data.length) {
+      const grown = new Float32Array(this.data.length * 2);
+      grown.set(this.data);
+      this.data = grown;
+    }
+    const at = this.length;
+    this.length += this.stride;
+    return at;
+  }
+}
 
 /**
  * Split a mesh's slot triangles exactly along every zone plane and give each piece the color of
  * the last zone containing it. Planes live in the slot's bounds normalized to 0..1 per axis.
  * Pieces carry every vertex attribute, interpolated; other materials' triangles pass through.
  * Zone materials are appended, so existing material indices keep their meaning.
+ *
+ * It runs as an aircraft or vehicle is built, on the frame's thread, for every parked airliner a
+ * host spawns. It reads the authored geometry in place, through its index, and writes each output
+ * material's vertices into one growing array; a triangle no plane crosses (most of them) makes no
+ * object at all. An earlier form copied the geometry un-indexed and built arrays per corner and
+ * per piece: an airliner's paint took 100-240 ms a spawn that way (2026-12-08, KLAS apron).
+ * The arithmetic is unchanged, so the result is the same to the bit.
  */
 function splitZones(
   mesh: THREE.Mesh,
@@ -517,13 +749,15 @@ function splitZones(
   toRoot: THREE.Matrix4,
   zoneMaterial: (source: THREE.Material, zone: number) => THREE.Material,
 ): THREE.BufferGeometry {
-  const source = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+  const source = mesh.geometry,
+    index = source.index;
+  const p = source.getAttribute('position');
+  const drawn = index ? index.count : p.count;
   const materials = [...materialsOf(mesh)];
-  const groups = Array.isArray(mesh.material)
-    ? source.groups.length
+  const groups =
+    Array.isArray(mesh.material) && source.groups.length
       ? source.groups
-      : [{ start: 0, count: source.getAttribute('position').count, materialIndex: 0 }]
-    : [{ start: 0, count: source.getAttribute('position').count, materialIndex: 0 }];
+      : [{ start: 0, count: drawn, materialIndex: 0 }];
   const names2 = Object.keys(source.attributes);
   const attrs = names2.map((n) => source.getAttribute(n) as THREE.BufferAttribute);
   const min = bounds.min,
@@ -548,114 +782,218 @@ function splitZones(
     (zone, z) =>
       [zones.slice(0, z).reduce((s, zz) => s + zz.planes.length, 0), zone.planes.length] as const,
   );
-  const extraIndex = new Map<string, number>();
-  const output: { material: number; values: number[][] }[] = [];
-  const p = source.getAttribute('position');
-  const v = new THREE.Vector3();
+  // Each (source material, zone)'s appended material, by `material * zones.length + zone`.
+  const extraIndex = new Map<number, number>();
+  // Every attribute's components of a corner, in attribute order: what the output interleaves.
+  const stride = attrs.reduce((sum, a) => sum + a.itemSize, 0);
+  const corners = [new Float64Array(stride), new Float64Array(stride), new Float64Array(stride)];
+  const read = (vertex: number, into: Float64Array): void => {
+    let o = 0;
+    for (const a of attrs)
+      for (let c = 0; c < a.itemSize; c++) into[o++] = a.getComponent(vertex, c);
+  };
+  // Triangles by output material; listing them material by material is the stable sort by
+  // material the earlier form made of one list.
+  const runs: VertexRun[] = [];
+  const runOf = (material: number): VertexRun => {
+    let run = runs[material];
+    if (run === undefined) {
+      run = new VertexRun(stride);
+      runs[material] = run;
+    }
+    return run;
+  };
+  const [c0, c1, c2] = corners as [Float64Array, Float64Array, Float64Array];
+  const copyCorner = (run: VertexRun, corner: Float64Array): void => {
+    const at = run.next();
+    run.data.set(corner, at);
+  };
+  // A corner interpolated by barycentric weights, as `w0 * a + w1 * b + w2 * c` per component.
+  const mixCorner = (run: VertexRun, w0: number, w1: number, w2: number): void => {
+    const at = run.next(),
+      data = run.data;
+    for (let c = 0; c < stride; c++)
+      data[at + c] = w0 * (c0[c] as number) + w1 * (c1[c] as number) + w2 * (c2[c] as number);
+  };
+  const zoneFor = (materialIndex: number, zone: number, material: THREE.Material): number => {
+    if (zone < 0) return materialIndex;
+    const id = materialIndex * zones.length + zone;
+    let extra = extraIndex.get(id);
+    if (extra === undefined) {
+      extra = materials.length;
+      materials.push(zoneMaterial(material, zone));
+      extraIndex.set(id, extra);
+    }
+    return extra;
+  };
+  const planeCount = planes.length;
+  const plane = new Float64Array(planeCount * 4);
+  planes.forEach((q, k) => {
+    plane[k * 4] = q.n[0];
+    plane[k * 4 + 1] = q.n[1];
+    plane[k * 4 + 2] = q.n[2];
+    plane[k * 4 + 3] = q.d;
+  });
+  // Each plane's value at the three corners, plane by plane, and whether it crosses the triangle.
+  const values = new Float64Array(planeCount * 3),
+    crosses = new Uint8Array(planeCount);
+  const ra = new THREE.Vector3(),
+    rb = new THREE.Vector3(),
+    rc = new THREE.Vector3();
+  // The last zone whose planes all have a piece's centre (barycentric weights) on their side.
+  const zoneAt = (m0: number, m1: number, m2: number): number => {
+    let zone = -1;
+    for (let z = 0; z < zoneRanges.length; z++) {
+      const [first, count] = zoneRanges[z] as readonly [number, number];
+      let within = true;
+      for (let k = first; k < first + count && within; k++)
+        within =
+          m0 * (values[k * 3] as number) +
+            m1 * (values[k * 3 + 1] as number) +
+            m2 * (values[k * 3 + 2] as number) >=
+          0;
+      if (within) zone = z;
+    }
+    return zone;
+  };
+  const piecesA = new Pieces(),
+    piecesB = new Pieces(),
+    inside = new Corners(),
+    outside = new Corners();
   for (const group of groups) {
     const materialIndex = group.materialIndex ?? 0,
       material = materials[materialIndex] as THREE.Material;
-    const end = Math.min(p.count, group.start + group.count);
+    const painted = names.has(material.name);
+    const end = Math.min(drawn, group.start + group.count);
     for (let i = group.start; i + 2 < end; i += 3) {
-      const corner = (k: number): number[] =>
-        attrs.flatMap((a) =>
-          Array.from({ length: a.itemSize }, (_, c) => a.getComponent(i + k, c)),
-        );
-      const values: [number[], number[], number[]] = [corner(0), corner(1), corner(2)];
-      if (!names.has(material.name)) {
-        output.push({ material: materialIndex, values });
+      const a = index ? index.getX(i) : i,
+        b = index ? index.getX(i + 1) : i + 1,
+        c = index ? index.getX(i + 2) : i + 2;
+      read(a, c0);
+      read(b, c1);
+      read(c, c2);
+      if (!painted) {
+        const run = runOf(materialIndex);
+        copyCorner(run, c0);
+        copyCorner(run, c1);
+        copyCorner(run, c2);
         continue;
       }
-      const corners = [0, 1, 2].map((k) =>
-        v
-          .fromBufferAttribute(p, i + k)
-          .applyMatrix4(toRoot)
-          .clone(),
-      );
-      const [ra, rb, rc] = corners as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
-      const f: Bary[] = planes.map((plane) => {
-        const at = (q: THREE.Vector3): number =>
-          plane.n[0] * q.x + plane.n[1] * q.y + plane.n[2] * q.z - plane.d;
-        return [at(ra), at(rb), at(rc)];
-      });
-      // Clip in barycentric weights: each plane function is linear in them.
-      let pieces: Bary[][] = [
-        [
-          [1, 0, 0],
-          [0, 1, 0],
-          [0, 0, 1],
-        ],
-      ];
-      for (const fk of f) {
-        const next: Bary[][] = [];
-        for (const piece of pieces) {
-          const inside: Bary[] = [],
-            outside: Bary[] = [];
-          piece.forEach((a, j) => {
-            const b = piece[(j + 1) % piece.length] as Bary;
-            const fa = dot(a, fk),
-              fb = dot(b, fk);
-            (fa >= 0 ? inside : outside).push(a);
+      ra.fromBufferAttribute(p, a).applyMatrix4(toRoot);
+      rb.fromBufferAttribute(p, b).applyMatrix4(toRoot);
+      rc.fromBufferAttribute(p, c).applyMatrix4(toRoot);
+      let crossed = false;
+      for (let k = 0; k < planeCount; k++) {
+        const nx = plane[k * 4] as number,
+          ny = plane[k * 4 + 1] as number,
+          nz = plane[k * 4 + 2] as number,
+          d = plane[k * 4 + 3] as number;
+        const fa = nx * ra.x + ny * ra.y + nz * ra.z - d,
+          fb = nx * rb.x + ny * rb.y + nz * rb.z - d,
+          fc = nx * rc.x + ny * rc.y + nz * rc.z - d;
+        values[k * 3] = fa;
+        values[k * 3 + 1] = fb;
+        values[k * 3 + 2] = fc;
+        // A corner's own weight is 1 and the others' 0, so its value is the plane's there.
+        const crossing = fa >= 0 !== fb >= 0 || fb >= 0 !== fc >= 0;
+        crosses[k] = crossing ? 1 : 0;
+        if (crossing) crossed = true;
+      }
+      if (!crossed) {
+        // Whole: its centre is a third of each corner, its corners its own.
+        const run = runOf(zoneFor(materialIndex, zoneAt(THIRD, THIRD, THIRD), material));
+        mixCorner(run, 1, 0, 0);
+        mixCorner(run, 0, 1, 0);
+        mixCorner(run, 0, 0, 1);
+        continue;
+      }
+      // Clip in barycentric weights: each plane function is linear in them. Each piece splits
+      // into the part on the plane's side and the part off it, in that order. A plane that
+      // leaves the triangle's corners on one side leaves every piece whole: cuts keep weights
+      // within 0..1, so a piece's corners take the sign the triangle's all share.
+      let pieces = piecesA,
+        next = piecesB;
+      pieces.clear();
+      pieces.add(WHOLE, 9);
+      for (let k = 0; k < planeCount; k++) {
+        if (crosses[k] === 0) continue;
+        const f0 = values[k * 3] as number,
+          f1 = values[k * 3 + 1] as number,
+          f2 = values[k * 3 + 2] as number;
+        next.clear();
+        const w = pieces.corners;
+        for (let piece = 0; piece < pieces.count; piece++) {
+          const start = pieces.starts[piece] as number,
+            size = pieces.sizes[piece] as number;
+          inside.length = 0;
+          outside.length = 0;
+          for (let j = 0; j < size; j++) {
+            const a = start + j * 3,
+              b = start + ((j + 1) % size) * 3;
+            const a0 = w[a] as number,
+              a1 = w[a + 1] as number,
+              a2 = w[a + 2] as number,
+              b0 = w[b] as number,
+              b1 = w[b + 1] as number,
+              b2 = w[b + 2] as number;
+            const fa = a0 * f0 + a1 * f1 + a2 * f2,
+              fb = b0 * f0 + b1 * f1 + b2 * f2;
+            (fa >= 0 ? inside : outside).push(a0, a1, a2);
             if (fa >= 0 !== fb >= 0) {
               const t = fa / (fa - fb),
-                cut: Bary = [
-                  a[0] + (b[0] - a[0]) * t,
-                  a[1] + (b[1] - a[1]) * t,
-                  a[2] + (b[2] - a[2]) * t,
-                ];
-              inside.push(cut);
-              outside.push(cut);
+                c0 = a0 + (b0 - a0) * t,
+                c1 = a1 + (b1 - a1) * t,
+                c2 = a2 + (b2 - a2) * t;
+              inside.push(c0, c1, c2);
+              outside.push(c0, c1, c2);
             }
-          });
-          if (inside.length >= 3) next.push(inside);
-          if (outside.length >= 3) next.push(outside);
-        }
-        pieces = next;
-      }
-      for (const piece of pieces) {
-        const sum = piece.reduce<Bary>(
-          (s, w) => [s[0] + w[0], s[1] + w[1], s[2] + w[2]],
-          [0, 0, 0],
-        );
-        const centre: Bary = [sum[0] / piece.length, sum[1] / piece.length, sum[2] / piece.length];
-        let zone = -1;
-        zoneRanges.forEach(([first, count], z) => {
-          if (f.slice(first, first + count).every((fk) => dot(centre, fk) >= 0)) zone = z;
-        });
-        let index = materialIndex;
-        if (zone >= 0) {
-          const id = `${materialIndex}:${zone}`;
-          let extra = extraIndex.get(id);
-          if (extra === undefined) {
-            extra = materials.length;
-            materials.push(zoneMaterial(material, zone));
-            extraIndex.set(id, extra);
           }
-          index = extra;
+          if (inside.length >= 9) next.add(inside.data, inside.length);
+          if (outside.length >= 9) next.add(outside.data, outside.length);
         }
-        const [v0, v1, v2] = values;
-        const mix = (w: Bary): number[] =>
-          v0.map((x, c) => w[0] * x + w[1] * (v1[c] ?? 0) + w[2] * (v2[c] ?? 0));
-        const mixed = piece.map(mix);
-        const first = mixed[0] as number[];
-        for (let t = 1; t + 1 < mixed.length; t++)
-          output.push({
-            material: index,
-            values: [first, mixed[t] as number[], mixed[t + 1] as number[]],
-          });
+        const done = pieces;
+        pieces = next;
+        next = done;
+      }
+      const w = pieces.corners;
+      for (let piece = 0; piece < pieces.count; piece++) {
+        const start = pieces.starts[piece] as number,
+          size = pieces.sizes[piece] as number;
+        let s0 = 0,
+          s1 = 0,
+          s2 = 0;
+        for (let j = start; j < start + size * 3; j += 3) {
+          s0 = s0 + (w[j] as number);
+          s1 = s1 + (w[j + 1] as number);
+          s2 = s2 + (w[j + 2] as number);
+        }
+        const run = runOf(
+          zoneFor(materialIndex, zoneAt(s0 / size, s1 / size, s2 / size), material),
+        );
+        // A fan from the first corner.
+        for (let t = 1; t + 1 < size; t++) {
+          const b = start + t * 3,
+            c = b + 3;
+          mixCorner(run, w[start] as number, w[start + 1] as number, w[start + 2] as number);
+          mixCorner(run, w[b] as number, w[b + 1] as number, w[b + 2] as number);
+          mixCorner(run, w[c] as number, w[c + 1] as number, w[c + 2] as number);
+        }
       }
     }
   }
-  output.sort((a, b) => a.material - b.material);
   const geometry = new THREE.BufferGeometry();
+  const vertices = runs.reduce((sum, run) => sum + (run ? run.length / stride : 0), 0);
   let offset = 0;
   attrs.forEach((attribute, a) => {
     const size = attribute.itemSize,
-      array = new Float32Array(output.length * 3 * size);
+      array = new Float32Array(vertices * size);
     let o = 0;
-    for (const triangle of output)
-      for (const corner of triangle.values)
-        for (let c = 0; c < size; c++) array[o++] = corner[offset + c] as number;
+    for (const run of runs) {
+      if (run === undefined) continue;
+      const data = run.data;
+      for (let at = offset; at < run.length; at += stride)
+        for (let c = 0; c < size; c++) array[o++] = data[at + c] as number;
+    }
     const result = new THREE.BufferAttribute(array, size);
     if (names2[a] === 'normal') {
       const n = new THREE.Vector3();
@@ -668,13 +1006,12 @@ function splitZones(
     offset += size;
   });
   let start = 0;
-  output.forEach((triangle, i) => {
-    const next = output[i + 1];
-    if (next && next.material === triangle.material) return;
-    geometry.addGroup(start * 3, (i + 1 - start) * 3, triangle.material);
-    start = i + 1;
+  runs.forEach((run, material) => {
+    if (run === undefined || run.length === 0) return;
+    const count = run.length / stride;
+    geometry.addGroup(start, count, material);
+    start += count;
   });
-  source.dispose();
   mesh.material = materials;
   return geometry;
 }
@@ -727,6 +1064,32 @@ function projectPaint(
   return geometry;
 }
 
+/**
+ * A paint's clear lacquer: the slot's clone becomes a physical material with a clearcoat (three
+ * draws it as a second, glossy layer over the paint). Without one, the clone is returned as is.
+ */
+function lacquered(
+  material: THREE.Material,
+  clearcoat: number | undefined,
+  roughness: number | undefined,
+): THREE.Material {
+  if (clearcoat === undefined || !(clearcoat > 0)) return material;
+  const standard = material as THREE.MeshStandardMaterial;
+  if (standard.isMeshStandardMaterial !== true) return material;
+  let physical = material as THREE.MeshPhysicalMaterial;
+  if (physical.isMeshPhysicalMaterial !== true) {
+    physical = new THREE.MeshPhysicalMaterial();
+    // The standard half only: a physical copy would read clearcoat and sheen from the source.
+    THREE.MeshStandardMaterial.prototype.copy.call(physical, standard);
+    physical.defines = { STANDARD: '', PHYSICAL: '' };
+    standard.dispose();
+  }
+  physical.clearcoat = clearcoat;
+  physical.clearcoatRoughness = roughness ?? 0.1;
+  physical.needsUpdate = true;
+  return physical;
+}
+
 /** Apply to an instance, never a cache template. Does not mutate shared materials or geometry. */
 export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVisual {
   // A host's role markings (`markings`, placed by the type's `roles`) join the variant's own.
@@ -775,13 +1138,15 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
   for (const [name, binding] of Object.entries(data.slots)) {
     const subtree = binding.node === undefined ? model : model.getObjectByName(binding.node);
     const meshes: THREE.Mesh[] = [],
+      taken = new Set<THREE.Mesh>(),
       bounds = new THREE.Box3();
+    const names = new Set(binding.materials);
     const collect = (object: THREE.Object3D): void => {
       if (
         !(object instanceof THREE.Mesh) ||
         object.userData.liveryMarking ||
-        meshes.includes(object) ||
-        !materialsOf(object).some((m) => binding.materials.includes(m.name))
+        taken.has(object) ||
+        !materialsOf(object).some((m) => names.has(m.name))
       )
         return;
       if ((object as THREE.SkinnedMesh).isSkinnedMesh || object.morphTargetInfluences?.length) {
@@ -789,11 +1154,8 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
         return;
       }
       meshes.push(object);
-      const surface = surfaceGeometry(object, new Set(binding.materials));
-      surface.applyMatrix4(matrix(object));
-      surface.computeBoundingBox();
-      if (surface.boundingBox) bounds.union(surface.boundingBox);
-      surface.dispose();
+      taken.add(object);
+      expandSurfaceBounds(bounds, object, names, matrix(object));
     };
     subtree?.traverse(collect);
     // Articulation can move a cut skin into a hinge outside its original paint subtree.
@@ -808,12 +1170,15 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
   }
   const painted = new Map<THREE.Mesh, Set<number>>();
   const occupiedChannels = new Set<number>();
+  // Each material once: an airliner's five hundred meshes share a few dozen.
+  const modelMaterials = new Set<THREE.Material>();
   model.traverse((object) => {
-    if (!(object instanceof THREE.Mesh)) return;
-    for (const material of materialsOf(object))
-      for (const value of Object.values(material))
-        if (value instanceof THREE.Texture) occupiedChannels.add(value.channel);
+    if (object instanceof THREE.Mesh)
+      for (const material of materialsOf(object)) modelMaterials.add(material);
   });
+  for (const material of modelMaterials)
+    for (const value of Object.values(material))
+      if (value instanceof THREE.Texture) occupiedChannels.add(value.channel);
   const channel = [3, 2, 1, 0].find((candidate) => !occupiedChannels.has(candidate));
   for (const [name, paint] of Object.entries(variant.paints)) {
     const slot = slots.get(name);
@@ -836,7 +1201,7 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
       let clone = zoneClones.get(id);
       if (!clone) {
         const z = paint.zones?.[zone] as LiveryZone;
-        clone = source.clone();
+        clone = lacquered(source.clone(), z.clearcoat, z.clearcoatRoughness);
         materials.add(clone);
         if ('color' in clone) (clone as THREE.MeshStandardMaterial).color.set(z.color);
         if ('map' in clone) (clone as THREE.MeshStandardMaterial).map = null;
@@ -862,7 +1227,7 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
         used.add(index);
         let clone = clones.get(source);
         if (!clone) {
-          clone = source.clone();
+          clone = lacquered(source.clone(), paint.clearcoat, paint.clearcoatRoughness);
           clones.set(source, clone);
           materials.add(clone);
           if ('color' in clone) (clone as THREE.MeshStandardMaterial).color.set(paint.color);
@@ -944,37 +1309,103 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
     );
     shared.push(atlas);
     const pieces = new Map<THREE.Mesh, { anchor: string; geometry: THREE.BufferGeometry }[]>();
+    // A slot mesh's surface in the model's frame, made once for every marking on it.
+    const surfaces = new Map<THREE.Mesh, Map<object, THREE.BufferGeometry>>();
+    const surfaceOf = (
+      mesh: THREE.Mesh,
+      slot: NonNullable<ReturnType<typeof slots.get>>,
+      toRoot: THREE.Matrix4,
+    ): THREE.BufferGeometry => {
+      const bySlot = surfaces.get(mesh) ?? new Map<object, THREE.BufferGeometry>();
+      surfaces.set(mesh, bySlot);
+      let surface = bySlot.get(slot);
+      if (surface === undefined) {
+        surface = surfaceGeometry(mesh, new Set(slot.binding.materials));
+        surface.applyMatrix4(toRoot);
+        bySlot.set(slot, surface);
+      }
+      return surface;
+    };
+    // A slot mesh's box in the model's frame, to pass over meshes a projector cannot reach.
+    const boxes = new Map<THREE.Mesh, THREE.Box3>();
+    const boxOf = (mesh: THREE.Mesh, toRoot: THREE.Matrix4): THREE.Box3 => {
+      let box = boxes.get(mesh);
+      if (box === undefined) {
+        box = new THREE.Box3();
+        const p = mesh.geometry.getAttribute('position');
+        for (let i = 0; i < p.count; i++) box.expandByPoint(local.fromBufferAttribute(p, i));
+        box.applyMatrix4(toRoot);
+        boxes.set(mesh, box);
+      }
+      return box;
+    };
+    // The triangles handed to a projector, reused from one to the next.
+    let near = { position: new Float32Array(0), normal: new Float32Array(0) };
+    const projector = new THREE.Matrix4(),
+      local = new THREE.Vector3();
     markings.forEach((marking, index) => {
       const [rx, ry, rw, rh] = atlas.value.rects[index] as [number, number, number, number];
       const direction = new THREE.Vector3(0, 0, 1).applyEuler(marking.rotation);
+      // The projector's box in its own frame, as DecalGeometry builds and clips by it.
+      projector.makeRotationFromEuler(marking.rotation).setPosition(marking.position).invert();
+      const half = [
+        0.5 * Math.abs(marking.size.x),
+        0.5 * Math.abs(marking.size.y),
+        0.5 * Math.abs(marking.size.z),
+      ] as const;
       let count = 0;
       for (const mesh of marking.slot.meshes) {
-        const surface = surfaceGeometry(mesh, new Set(marking.slot.binding.materials));
         const toRoot = matrix(mesh);
-        surface.applyMatrix4(toRoot);
-        const p = surface.getAttribute('position'),
-          n = surface.getAttribute('normal'),
-          indices: number[] = [];
+        if (boxBeyondProjector(boxOf(mesh, toRoot), projector, half, local)) continue;
+        const surface = surfaceOf(mesh, marking.slot, toRoot);
+        // surfaceGeometry's own arrays: three plain floats a corner, a triangle every nine.
+        const p = surface.getAttribute('position').array as Float32Array,
+          n = surface.getAttribute('normal').array as Float32Array;
         const doubleSided = materialsOf(mesh).some(
           (m) => marking.slot.binding.materials.includes(m.name) && m.side === THREE.DoubleSide,
         );
-        for (let i = 0; i < p.count; i += 3) {
-          const facing = new THREE.Vector3().fromBufferAttribute(n, i).dot(direction);
-          if (facing > 0.05) indices.push(i, i + 1, i + 2);
-          else if (doubleSided && facing < -0.05) {
-            // Thin, two-sided shells may be wound inward. Orient the projected sticker outward.
-            indices.push(i, i + 2, i + 1);
-            for (let j = i; j < i + 3; j++) n.setXYZ(j, -n.getX(j), -n.getY(j), -n.getZ(j));
+        if (near.position.length < p.length)
+          near = { position: new Float32Array(p.length), normal: new Float32Array(p.length) };
+        let kept = 0;
+        for (let i = 0; i + 8 < p.length; i += 9) {
+          const facing =
+            (n[i] as number) * direction.x +
+            (n[i + 1] as number) * direction.y +
+            (n[i + 2] as number) * direction.z;
+          const inward = doubleSided && facing < -0.05;
+          if (!(facing > 0.05) && !inward) continue;
+          if (beyondProjector(p, i, projector, half)) continue;
+          // Thin, two-sided shells may be wound inward. Orient the projected sticker outward.
+          const sign = inward ? -1 : 1;
+          for (let k = 0; k < 3; k++) {
+            const from = i + (inward ? (3 - k) % 3 : k) * 3,
+              to = kept * 3;
+            near.position[to] = p[from] as number;
+            near.position[to + 1] = p[from + 1] as number;
+            near.position[to + 2] = p[from + 2] as number;
+            near.normal[to] = sign * (n[from] as number);
+            near.normal[to + 1] = sign * (n[from + 1] as number);
+            near.normal[to + 2] = sign * (n[from + 2] as number);
+            kept++;
           }
         }
-        surface.setIndex(indices);
+        if (kept === 0) continue;
+        const reach = new THREE.BufferGeometry();
+        reach.setAttribute(
+          'position',
+          new THREE.BufferAttribute(near.position.subarray(0, kept * 3), 3),
+        );
+        reach.setAttribute(
+          'normal',
+          new THREE.BufferAttribute(near.normal.subarray(0, kept * 3), 3),
+        );
         const decal = new DecalGeometry(
-          new THREE.Mesh(surface),
+          new THREE.Mesh(reach),
           marking.position,
           marking.rotation,
           marking.size,
         );
-        surface.dispose();
+        reach.dispose();
         if (!decal.getAttribute('position').count) {
           decal.dispose();
           continue;
@@ -998,6 +1429,8 @@ export function applyLivery(model: THREE.Object3D, recipe: LiveryData): LiveryVi
       }
       if (!count) warnings.push(`Marking ${marking.anchor}: projector misses its surface`);
     });
+    for (const bySlot of surfaces.values())
+      for (const surface of bySlot.values()) surface.dispose();
     for (const [mesh, list] of pieces) {
       const merged = new THREE.BufferGeometry();
       for (const attribute of ['position', 'normal', 'uv']) {

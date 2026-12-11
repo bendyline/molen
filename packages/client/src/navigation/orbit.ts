@@ -1,8 +1,9 @@
 // Orbit navigation around a ground target, the "map" camera: drag to rotate and tilt, wheel or
-// pinch to zoom, secondary-drag / two fingers / keys to pan across the ground, and animated
-// fly-to. The camera eases toward a goal state, which gives inertia-like smoothing and lets
-// fly-to and direct manipulation share one path. Works in any metric world frame, including one
-// whose origin a renderer rebases (poses are absolute world coordinates).
+// pinch to zoom, secondary-drag / two fingers / keys to pan across the ground, held ascend keys
+// (Z/C) to sink or rise straight down and up, and animated fly-to. The camera eases toward a goal
+// state, which gives inertia-like smoothing and lets fly-to and direct manipulation share one
+// path. Works in any metric world frame, including one whose origin a renderer rebases (poses are
+// absolute world coordinates).
 
 import type { NavigationVector } from './camera-math';
 import type { NavigationInput } from './input-source';
@@ -56,6 +57,8 @@ export interface OrbitFlyToOptions {
 }
 
 const TAU = Math.PI * 2;
+/** How fast held ascend keys climb: e-folds of height per second (three times as high a second). */
+const ASCEND_RATE = Math.log(3);
 
 function smoothstep(t: number): number {
   return t * t * (3 - 2 * t);
@@ -195,7 +198,8 @@ export class OrbitController {
       input.twist !== 0 ||
       move.forward !== 0 ||
       move.right !== 0 ||
-      move.up !== 0
+      move.up !== 0 ||
+      (input.ascend ?? 0) !== 0
     );
   }
 
@@ -218,6 +222,37 @@ export class OrbitController {
     goal.target[0] += sin * alongForward + cos * alongRight;
     goal.target[2] += -cos * alongForward + sin * alongRight;
     this.goal = this.clamp(goal);
+    if (input.ascend) this.ascend(dt, input.ascend, input.sprint);
+  }
+
+  /**
+   * Rise (`amount` > 0) or sink straight up or down: the camera keeps its place over the ground,
+   * its heading and its tilt, so the target slides along the ground away from it or toward it.
+   * Height above the target changes in proportion to itself, as zoom does. Where a range limit
+   * stops the move at this tilt, the tilt gives instead (steeper climbing, flatter sinking) until
+   * a pitch limit stops it too.
+   */
+  private ascend(dt: number, amount: number, sprint: boolean): void {
+    const goal = this.goal;
+    const height = goal.range * Math.sin(goal.pitch);
+    const wanted = height * Math.exp(amount * ASCEND_RATE * (sprint ? 2 : 1) * dt);
+    let range = wanted / Math.sin(goal.pitch);
+    let pitch = goal.pitch;
+    if (range > this.maxRange || range < this.minRange) {
+      range = Math.min(this.maxRange, Math.max(this.minRange, range));
+      const sine = Math.min(
+        Math.sin(this.maxPitch),
+        Math.max(Math.sin(this.minPitch), wanted / range),
+      );
+      pitch = Math.asin(sine);
+    }
+    // The camera stands range * cos(pitch) behind the target along the heading: move the target
+    // by the change, so the camera stays over the same ground.
+    const ahead = range * Math.cos(pitch) - goal.range * Math.cos(goal.pitch);
+    goal.target[0] += Math.sin(goal.heading) * ahead;
+    goal.target[2] -= Math.cos(goal.heading) * ahead;
+    goal.range = range;
+    goal.pitch = pitch;
   }
 
   private advanceFlight(): void {

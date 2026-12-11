@@ -1,5 +1,5 @@
 # Dubai Opera
 
-Long dhow-inspired low theatre beneath a pale thin sweeping roof, with a tall canted glass bow, fine vertical glazing fins and a receding layered stern.
+The pale roof and glazed bow follow the named mapped theater outline. The revised model preserves the bronze-colored mullions and layered stern.
 
-Local +Z is the tall glazed bow front. In-ground extent, facade bearing and sight lines await native map validation. Pending native viewer footprint, terrain contact and overlap review.
+The placement aligns the glazed bow with the fountain promenade. The cutout follows the named footprint and the shared terrain reference keeps the tile pieces at one height. [Model review](geometry-review.md) · [Native placement review](native-placement-review.json)

@@ -10,6 +10,7 @@ import {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryAdmission,
   earthMemoryBudget,
   earthPerformanceTier,
   earthPixelRatio,
@@ -111,6 +112,20 @@ describe('earth device detail policy', () => {
     expect(earthInitialQualityLevel({})).toBe(3);
     // A software rasterizer starts lowest whatever its memory.
     expect(earthInitialQualityLevel({ deviceMemory: 8, softwareRasterizer: true })).toBe(0);
+  });
+
+  it('reflects the vehicle in hand off its surroundings from Balanced up, where shadows are high', () => {
+    const tiers = Array.from({ length: 6 }, (_, level) => earthPerformanceTier(level));
+    expect(tiers.map((tier) => [tier.name, tier.reflections])).toEqual([
+      ['Minimum', 'sky'],
+      ['Low', 'sky'],
+      ['Medium', 'sky'],
+      ['Balanced', 'surroundings'],
+      ['High', 'surroundings'],
+      ['Ultra', 'surroundings'],
+    ]);
+    for (const tier of tiers)
+      expect(tier.reflections === 'surroundings').toBe(tier.shadows === 'high');
   });
 
   it('gives each tier its own wildlife count, apart from its pedestrians', () => {
@@ -376,5 +391,18 @@ describe('earth memory guard', () => {
     expect(guard.sample(0, 9)).toBe(false);
     expect(guard.sample(Number.NaN, 9)).toBe(false);
     expect(guard.sample(16, Number.NaN)).toBe(false);
+  });
+});
+
+describe('earth low-memory admission', () => {
+  it('admits a share of the frame, between 2 and 6 ms, and never an arrival budget', () => {
+    expect(earthLowMemoryAdmission('webgl', 1000 / 60).maxMilliseconds).toBe(2);
+    expect(earthLowMemoryAdmission('webgl', 1000 / 30).maxMilliseconds).toBe(4);
+    expect(earthLowMemoryAdmission('webgl', 1000 / 20).maxMilliseconds).toBe(6);
+    expect(earthLowMemoryAdmission('webgl', 250).maxMilliseconds).toBe(6);
+    expect(earthLowMemoryAdmission('webgl', Number.NaN).maxMilliseconds).toBe(2);
+    expect(earthLowMemoryAdmission('webgl', 16).backlog).toBeUndefined();
+    // WebGPU's preparation is indivisible: bytes alone bound it there.
+    expect(earthLowMemoryAdmission('webgpu', 16).maxMilliseconds).toBeUndefined();
   });
 });

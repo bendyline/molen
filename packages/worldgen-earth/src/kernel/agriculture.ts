@@ -1,20 +1,28 @@
 /** Agricultural appearance is derived from observed land use, never from climate alone. Crop
  * identity, row phase and calendars are shared by surface and scatter generation. Unnamed map
- * polygons use a fixed world grid; those divisions are visual defaults, not surveyed parcels. */
+ * polygons use a fixed world grid; those divisions are visual defaults, not surveyed parcels.
+ * Where a region farms smallholdings (`AgricultureProfile.plots`), each field on the finest tiles
+ * is divided again into plots laid along its own edges, each with its own crop; plots sown alike
+ * share one `planting`, so one scatter rule plants them all. */
 
+import { dmath } from '@bendyline/molen-kernel/determinism';
 import type {
   TerrainCultivation,
   TerrainLandcoverFeature,
+  TerrainSemanticPoint,
+  TerrainSemanticPolygon,
+  TerrainSemanticRing,
   TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
 import {
   hashString,
   type PlantPreset,
   type ScatterRule,
+  unit01,
   type WorldgenBatchInput,
 } from '@bendyline/molen-worldgen/kernel';
 import polygonClipping from 'polygon-clipping';
-import type { AgricultureCrop, AgricultureProfile } from './agriculture-types';
+import type { AgricultureCrop, AgriculturePlots, AgricultureProfile } from './agriculture-types';
 import { projectWgs84 } from './projection';
 import type { RegionalEnvironment } from './regional-environment';
 import type { TileGeometry } from './semantic-adapter';
@@ -89,6 +97,220 @@ function pick(profile: AgricultureProfile, orchard: boolean, seed: number): stri
   return choices[choices.length - 1]?.crop ?? '';
 }
 
+/** Plots are laid on the finest tiles only: a coarser tile draws each field whole. */
+export const AGRICULTURE_PLOT_MIN_LEVEL = 14;
+
+/**
+ * The stages of a `continuous` crop's plots: a market garden is always part sown, part growing,
+ * part ready and part cleared. Indexed by a hash of the plot, so a plot keeps its stage.
+ */
+const CONTINUOUS_STAGES: readonly Stage[] = [
+  'sown',
+  'sown',
+  'sown',
+  'growing',
+  'growing',
+  'growing',
+  'mature',
+  'mature',
+  'mature',
+  'stubble',
+];
+
+/**
+ * A plot's draws, mixed: plot ids differ only in their last digits, which FNV-1a alone leaves in
+ * the low bits, so neighbouring plots would draw alike. Whole fields keep their plain hashes.
+ */
+const plotDraw = (id: string, stream: number): number => unit01(hashString(id), stream);
+
+/** A `continuous` crop's stage in one field or plot, whatever the month. */
+export function continuousStage(fieldId: string): Stage {
+  const index = Math.floor(plotDraw(fieldId, 2) * CONTINUOUS_STAGES.length);
+  return CONTINUOUS_STAGES[index] ?? 'mature';
+}
+
+const onTileEdge = (a: TerrainSemanticPoint, b: TerrainSemanticPoint): boolean =>
+  (Math.abs(a[0] - b[0]) < 1e-6 && (Math.abs(a[0]) < 1e-6 || Math.abs(a[0] - 1) < 1e-6)) ||
+  (Math.abs(a[1] - b[1]) < 1e-6 && (Math.abs(a[1]) < 1e-6 || Math.abs(a[1] - 1) < 1e-6));
+/** Wrap a difference of orientations (period 90 degrees) into [-45, 45). */
+const wrapQuarter = (degrees: number): number => ((((degrees + 45) % 90) + 90) % 90) - 45;
+
+/**
+ * A field's main direction in whole degrees, [0, 90): the orientation of its edges modulo a right
+ * angle, weighted by length. The tile's own edges, where the field was clipped, are left out, so
+ * the pieces of one field in neighbouring tiles agree. Undefined for a field with no edges.
+ */
+export function fieldOrientation(polygons: readonly TerrainSemanticPolygon[]): number | undefined {
+  const bins = new Float64Array(90);
+  const edges: Array<[angle: number, length: number]> = [];
+  for (const polygon of polygons)
+    for (const ring of [polygon.outer, ...(polygon.holes ?? [])])
+      ring.forEach((a, index) => {
+        const b = ring[(index + 1) % ring.length];
+        if (!b || onTileEdge(a, b)) return;
+        const length = dmath.hypot(b[0] - a[0], b[1] - a[1]);
+        if (!(length > 0)) return;
+        const angle = ((((dmath.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI) % 90) + 90) % 90;
+        edges.push([angle, length]);
+        bins[Math.floor(angle) % 90] = (bins[Math.floor(angle) % 90] ?? 0) + length;
+      });
+  if (!edges.length) return undefined;
+  let best = 0;
+  let bestScore = -1;
+  for (let bin = 0; bin < 90; bin++) {
+    let score = 0;
+    for (let k = -3; k <= 3; k++) score += (bins[(bin + k + 90) % 90] ?? 0) * (4 - Math.abs(k));
+    if (score > bestScore) {
+      best = bin;
+      bestScore = score;
+    }
+  }
+  // Refine to the length-weighted mean of the edges near the peak, on a circle of period 90.
+  let sum = 0;
+  let weight = 0;
+  for (const [angle, length] of edges) {
+    const offset = wrapQuarter(angle - (best + 0.5));
+    if (Math.abs(offset) > 6) continue;
+    sum += offset * length;
+    weight += length;
+  }
+  const mean = best + 0.5 + (weight > 0 ? sum / weight : 0);
+  return ((Math.round(mean) % 90) + 90) % 90;
+}
+
+/** One ring clipped to an axis-aligned box (Sutherland–Hodgman). A concave ring cut in two comes
+ * back joined along the box's edge, which encloses no area. */
+function clipRing(
+  ring: TerrainSemanticRing,
+  box: readonly [number, number, number, number],
+): TerrainSemanticRing {
+  let points = ring;
+  for (const [axis, limit, above] of [
+    [0, box[0], true],
+    [0, box[2], false],
+    [1, box[1], true],
+    [1, box[3], false],
+  ] as const) {
+    if (!points.length) break;
+    const inside = (point: TerrainSemanticPoint) =>
+      above ? point[axis] >= limit : point[axis] <= limit;
+    const next: TerrainSemanticPoint[] = [];
+    points.forEach((a, index) => {
+      const b = points[(index + 1) % points.length] as TerrainSemanticPoint;
+      const aIn = inside(a);
+      if (aIn) next.push(a);
+      if (aIn !== inside(b)) {
+        const t = (limit - a[axis]) / (b[axis] - a[axis]);
+        next.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+    });
+    points = next;
+  }
+  return points;
+}
+
+function ringArea(ring: TerrainSemanticRing): number {
+  let area = 0;
+  ring.forEach((a, index) => {
+    const b = ring[(index + 1) % ring.length] as TerrainSemanticPoint;
+    area += a[0] * b[1] - b[0] * a[1];
+  });
+  return Math.abs(area) / 2;
+}
+
+interface Parcel {
+  feature: TerrainLandcoverFeature;
+  id: string;
+  x: number;
+  z: number;
+  /** Row angle of a plot (rows run along it); a whole field takes its observed or hashed one. */
+  angle?: number;
+}
+
+/**
+ * A smallholding field divided into plots about `plots.width` × `plots.length` meters, laid along
+ * the field's main direction (`fieldOrientation`). The lattice is anchored to the world, not the
+ * tile, and each strip of it is offset along its length by its own hash, so plot ends do not line
+ * up across a field: a field clipped by two tiles divides the same way in both. Plot ids extend
+ * the field's (`<field>/plot:<angle>:<strip>:<plot>`).
+ */
+export function agriculturePlots(
+  field: Pick<Parcel, 'feature' | 'id'>,
+  plots: AgriculturePlots,
+  geom: Pick<TileGeometry, 'originX' | 'originZ' | 'size'>,
+): Parcel[] {
+  const orientation = fieldOrientation(field.feature.polygons) ?? 0;
+  // Plots run along the field's main direction or across it, a choice made once per field.
+  const angle = orientation + (plotDraw(field.id, 4) < 0.5 ? 0 : 90);
+  const radians = (angle * Math.PI) / 180;
+  const cos = dmath.cos(radians);
+  const sin = dmath.sin(radians);
+  // World units are meters.
+  const { width, length } = plots;
+  // Tile-local [0, 1] → world units → (along, across) the rows.
+  const toLattice = (point: TerrainSemanticPoint): TerrainSemanticPoint => {
+    const x = geom.originX + point[0] * geom.size;
+    const z = geom.originZ + point[1] * geom.size;
+    return [x * cos + z * sin, -x * sin + z * cos];
+  };
+  const toTile = (point: TerrainSemanticPoint): TerrainSemanticPoint => {
+    const x = point[0] * cos - point[1] * sin;
+    const z = point[0] * sin + point[1] * cos;
+    return [(x - geom.originX) / geom.size, (z - geom.originZ) / geom.size];
+  };
+  const polygons = field.feature.polygons.map((polygon) => ({
+    outer: polygon.outer.map(toLattice),
+    holes: (polygon.holes ?? []).map((hole) => hole.map(toLattice)),
+  }));
+  let minA = Number.POSITIVE_INFINITY;
+  let minB = Number.POSITIVE_INFINITY;
+  let maxA = Number.NEGATIVE_INFINITY;
+  let maxB = Number.NEGATIVE_INFINITY;
+  for (const polygon of polygons)
+    for (const [a, b] of polygon.outer) {
+      minA = Math.min(minA, a);
+      maxA = Math.max(maxA, a);
+      minB = Math.min(minB, b);
+      maxB = Math.max(maxB, b);
+    }
+  const result: Parcel[] = [];
+  if (!(maxA > minA && maxB > minB)) return result;
+  const smallest = width * length * 1e-4;
+  for (let strip = Math.floor(minB / width); strip * width < maxB; strip++) {
+    const offset = plotDraw(`${angle}:${strip}`, 3) * length;
+    for (let plot = Math.floor((minA + offset) / length); plot * length - offset < maxA; plot++) {
+      const box = [
+        plot * length - offset,
+        strip * width,
+        (plot + 1) * length - offset,
+        (strip + 1) * width,
+      ] as const;
+      const parts: TerrainSemanticPolygon[] = [];
+      for (const polygon of polygons) {
+        const outer = clipRing(polygon.outer, box);
+        if (outer.length < 3 || ringArea(outer) < smallest) continue;
+        const holes = polygon.holes
+          .map((hole) => clipRing(hole, box))
+          .filter((hole) => hole.length >= 3 && ringArea(hole) >= smallest);
+        parts.push({
+          outer: outer.map(toTile),
+          ...(holes.length ? { holes: holes.map((hole) => hole.map(toTile)) } : {}),
+        });
+      }
+      if (!parts.length) continue;
+      const centre = toTile([box[0] + length / 2, box[1] + width / 2]);
+      result.push({
+        feature: { ...field.feature, polygons: parts },
+        id: `${field.id}/plot:${angle}:${strip}:${plot}`,
+        x: geom.originX + centre[0] * geom.size,
+        z: geom.originZ + centre[1] * geom.size,
+        angle: angle % 180,
+      });
+    }
+  }
+  return result;
+}
+
 /** Pure and idempotent: workers and the surface renderer call this with identical content. */
 export function prepareAgricultureTile(
   tile: TerrainSemanticTile,
@@ -112,7 +334,14 @@ export function prepareAgricultureTile(
     const fields: Array<{ feature: TerrainLandcoverFeature; id: string; x: number; z: number }> =
       [];
     const anchor = feature.agriculture?.anchor;
-    if (feature.agriculture?.fieldId !== undefined || feature.id !== undefined) {
+    // A plot prepared before keeps its own identity (it is not divided again).
+    const plot =
+      feature.cultivation?.planting !== undefined ? feature.cultivation.fieldId : undefined;
+    if (
+      plot !== undefined ||
+      feature.agriculture?.fieldId !== undefined ||
+      feature.id !== undefined
+    ) {
       const first = feature.polygons[0]?.outer ?? [[0.5, 0.5]];
       const center = first.reduce<[number, number]>(
         (p, q) => [p[0] + q[0] / first.length, p[1] + q[1] / first.length],
@@ -123,7 +352,7 @@ export function prepareAgricultureTile(
         : undefined;
       fields.push({
         feature,
-        id: feature.agriculture?.fieldId ?? `map:${feature.id}`,
+        id: plot ?? feature.agriculture?.fieldId ?? `map:${feature.id}`,
         x: projected?.[0] ?? geom.originX + center[0] * geom.size,
         z: projected?.[1] ?? geom.originZ + center[1] * geom.size,
       });
@@ -165,98 +394,122 @@ export function prepareAgricultureTile(
     for (const field of fields) {
       const selection = environment.agricultureAt(field.x, field.z);
       const profile = selection.agriculture;
-      const observation = field.feature.agriculture;
-      const tag =
-        field.feature.crop ??
-        field.feature.trees ??
-        (kind === 'vineyard' ? 'grapes' : kind === 'pasture' ? 'pasture' : '');
-      const observed =
-        observation?.confidence === undefined || observation.confidence >= 0.65
-          ? aliases.get(normal(tag))
-          : undefined;
-      const crop =
-        observed ??
-        (profile
-          ? crops.get(
-              pick(profile, kind === 'orchard' || kind === 'plantation', hashString(field.id)),
-            )
-          : undefined);
-      if (!crop) {
-        landcover.push(field.feature);
-        continue;
-      }
-      const stage = agricultureStage(
-        crop,
-        environment.docs.vegetationMonth,
-        field.z,
-        profile?.tropical && Math.abs(field.z / geom.metersPerUnit) < 2_691_000,
-        observed ? observation : undefined,
-      );
-      const id = agricultureFieldLabel(field.id);
-      const angle =
-        observation?.rowAngle ?? [0, 0, 90, 12, 168][hashString(`${field.id}:angle`) % 5] ?? 0;
-      const evidence = observed ? (observation ? 'classified' : 'mapped') : 'inferred';
-      const cultivation: TerrainCultivation = {
-        fieldId: field.id,
-        crop: crop.id,
-        evidence,
-        source: observed
-          ? (observation?.source ?? 'map crop tag')
-          : (selection.agricultureProfile ?? 'regional crop mixture'),
-        ...(observed && observation?.year !== undefined ? { year: observation.year } : {}),
-        stage,
-        color:
-          stage === 'stubble' || stage === 'sown'
-            ? crop.soil
-            : stage === 'ripe'
-              ? crop.ripe
-              : crop.color,
-        soil: crop.soil,
-        rowAngle: angle,
-        spacing: crop.spacing,
-        pattern:
-          crop.kind === 'pasture' || crop.kind === 'fallow'
-            ? 'plain'
-            : crop.kind === 'orchard'
-              ? 'grove'
-              : 'rows',
-      };
-      landcover.push({ ...field.feature, cultivation });
-      const model = (name: string): string =>
-        crop.kind === 'annual' && stage !== 'mature' ? `${name}.${stage}` : name;
-      if (crop.kind === 'fallow' || crop.kind === 'pasture' || rules.has(id)) continue;
-      rules.set(id, {
-        id,
-        classes: [id],
-        layer: 'agriculture',
-        densityPerHectare: 10_000 / (crop.spacing * crop.interval),
-        minSpacing: 0,
-        rows: {
+      const prior = field.feature.cultivation;
+      // A smallholding field is divided once; its plots come back whole when prepared again.
+      const plotted = profile?.plots !== undefined && geom.level >= AGRICULTURE_PLOT_MIN_LEVEL;
+      const parcels: Parcel[] =
+        plotted && profile?.plots && prior?.planting === undefined
+          ? agriculturePlots(field, profile.plots, geom)
+          : [{ ...field, ...(prior?.planting !== undefined ? { angle: prior.rowAngle } : {}) }];
+      for (const parcel of parcels) {
+        const observation = parcel.feature.agriculture;
+        const tag =
+          parcel.feature.crop ??
+          parcel.feature.trees ??
+          (kind === 'vineyard' ? 'grapes' : kind === 'pasture' ? 'pasture' : '');
+        const observed =
+          observation?.confidence === undefined || observation.confidence >= 0.65
+            ? aliases.get(normal(tag))
+            : undefined;
+        const crop =
+          observed ??
+          (profile
+            ? crops.get(
+                pick(
+                  profile,
+                  kind === 'orchard' || kind === 'plantation',
+                  plotted ? Math.floor(plotDraw(parcel.id, 1) * 4294967296) : hashString(parcel.id),
+                ),
+              )
+            : undefined);
+        if (!crop) {
+          landcover.push(parcel.feature);
+          continue;
+        }
+        const calendar = observed && observation?.sowingMonth ? observation : undefined;
+        const stage =
+          crop.continuous && !calendar
+            ? continuousStage(parcel.id)
+            : agricultureStage(
+                crop,
+                environment.docs.vegetationMonth,
+                parcel.z,
+                profile?.tropical && Math.abs(parcel.z / geom.metersPerUnit) < 2_691_000,
+                observed ? observation : undefined,
+              );
+        const angle =
+          observation?.rowAngle ??
+          parcel.angle ??
+          [0, 0, 90, 12, 168][hashString(`${parcel.id}:angle`) % 5] ??
+          0;
+        // Plots sown alike share a planting and one scatter rule; a whole field is its own.
+        const planting = plotted ? `planting:${crop.id}:${stage}:${angle}` : undefined;
+        const id = agricultureFieldLabel(planting ?? parcel.id);
+        const evidence = observed ? (observation ? 'classified' : 'mapped') : 'inferred';
+        const soil = profile?.soil ?? crop.soil;
+        const cultivation: TerrainCultivation = {
+          fieldId: parcel.id,
+          ...(planting !== undefined ? { planting } : {}),
+          crop: crop.id,
+          evidence,
+          source: observed
+            ? (observation?.source ?? 'map crop tag')
+            : (selection.agricultureProfile ?? 'regional crop mixture'),
+          ...(observed && observation?.year !== undefined ? { year: observation.year } : {}),
+          stage,
+          color:
+            stage === 'stubble' || stage === 'sown'
+              ? soil
+              : stage === 'ripe'
+                ? crop.ripe
+                : crop.color,
+          soil,
+          rowAngle: angle,
           spacing: crop.spacing,
-          interval: crop.interval,
-          angle,
-          jitter: crop.kind === 'annual' ? 0.025 : 0.04,
-          headland: crop.kind === 'annual' ? 3 : 2,
-        },
-        slopeMax: 0.45,
-        avoid: { roads: 3, buildings: 3, water: 1 },
-        populations: [
-          {
-            model: model(crop.model),
-            ...(crop.variants
-              ? { variants: crop.variants.map((name) => ({ model: model(name), weight: 1 })) }
-              : {}),
-            weight: 1,
-            scale: { min: 0.94, max: 1.06 },
-            yaw: crop.kind === 'annual' || crop.kind === 'vineyard' ? 'rows' : 'random',
-            align: 'up',
+          pattern:
+            crop.kind === 'pasture' || crop.kind === 'fallow'
+              ? 'plain'
+              : crop.kind === 'orchard'
+                ? 'grove'
+                : 'rows',
+        };
+        landcover.push({ ...parcel.feature, cultivation });
+        const model = (name: string): string =>
+          crop.kind === 'annual' && stage !== 'mature' ? `${name}.${stage}` : name;
+        if (crop.kind === 'fallow' || crop.kind === 'pasture' || rules.has(id)) continue;
+        rules.set(id, {
+          id,
+          classes: [id],
+          layer: 'agriculture',
+          densityPerHectare: 10_000 / (crop.spacing * crop.interval),
+          minSpacing: 0,
+          rows: {
+            spacing: crop.spacing,
+            interval: crop.interval,
+            angle,
+            jitter: crop.kind === 'annual' ? 0.025 : 0.04,
+            headland: crop.kind === 'annual' ? 3 : 2,
           },
-        ],
-        lod: {
-          keepByTier: crop.kind === 'annual' ? [1, 0, 0] : [1, 0.4, 0],
-          maxInstancesPerBatch: 6500,
-        },
-      });
+          slopeMax: 0.45,
+          avoid: { roads: 3, buildings: 3, water: 1 },
+          populations: [
+            {
+              model: model(crop.model),
+              ...(crop.variants
+                ? { variants: crop.variants.map((name) => ({ model: model(name), weight: 1 })) }
+                : {}),
+              weight: 1,
+              scale: { min: 0.94, max: 1.06 },
+              yaw: crop.kind === 'annual' || crop.kind === 'vineyard' ? 'rows' : 'random',
+              align: 'up',
+            },
+          ],
+          lod: {
+            keepByTier: crop.kind === 'annual' ? [1, 0, 0] : [1, 0.4, 0],
+            maxInstancesPerBatch: 6500,
+          },
+        });
+      }
     }
   }
   return { tile: { ...tile, landcover }, rules: [...rules.values()] };

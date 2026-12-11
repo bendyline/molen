@@ -13,8 +13,8 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Local ground beneath the named map footprint center",
-    "note": "Local +Z faces the north entrance and local -X faces the east entrance, with +Y up."
+    "origin": "Center of the surveyed building outline at the common placement datum",
+    "note": "Local +Z faces Century Avenue and local -X faces Dingxiang Road, with +Y up."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 45,
@@ -29,6 +29,8 @@
     "https://www.shbimcenter.org/uploads/202509/02/250902033557999.pdf#page=71",
     "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east",
     "https://whb-oss.oss-cn-shanghai.aliyuncs.com/zhuzhan/xinwen/20231023/545451.html",
+    "https://commons.wikimedia.org/wiki/File:Shanghai_Museum_East_20241201.jpg",
+    "https://www.openstreetmap.org/way/1034667864",
     "https://mapcarta.com/W1034667864",
     "https://whc.unesco.org/en/statesparties/cn/",
     "https://whc.unesco.org/en/list/1443/maps/"
@@ -39,11 +41,11 @@
       121.53436,
       31.22212
     ],
-    "heading": 3.141592653589793,
+    "heading": 2.547,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1034667864",
     "sourceDocument": "site-reference.json",
-    "note": "The named OSM building way fixes the center. The venue identifies Century Avenue as the north frontage and Dingxiang Road as the east entrance side. The draft faces the team entrance toward approximate north pending signed footprint and terrain review."
+    "note": "The occupied outline fixes the signed frontage. The north group door, east visitor entrance and south exit follow independently mapped positions. The 4.8 m absolute datum and individually graded thresholds tie the exterior to retained Mapzen terrain."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -93,7 +95,7 @@
   "fidelityStatus": "pending",
   "limitations": [
     "Only the primary museum mass is modeled. Entry, rooftop slot, ramp profiles and exact panel layout are bounded from imagery, with interior circulation represented only where it reads through the court.",
-    "The named feature center anchors the placement draft. Standard PMTiles footprint points and standard Earth terrain samples were unavailable at this site in this session."
+    "The plaza, interior circulation and accessibility details are representative. The site fit uses the retained Mapzen terrain resolution."
   ],
   "qaCameras": [
     {
@@ -157,20 +159,20 @@
     "optimize": false
   },
   "size": [
-    162.10999298095703,
-    45,
-    125.242919921875
+    189.66869354248047,
+    49.25,
+    115.94893264770508
   ],
   "actualBounds": {
     "min": [
-      -81.72103118896484,
-      0,
-      -60.94291687011719
+      -95.61360931396484,
+      -4.25,
+      -58.279998779296875
     ],
     "max": [
-      80.38896179199219,
+      94.05508422851562,
       45,
-      64.30000305175781
+      57.6689338684082
     ]
   },
   "sharedSurfaces": [
@@ -196,10 +198,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7152,
-    "vertices": 14304,
+    "triangles": 7284,
+    "vertices": 14568,
     "materials": 5,
-    "bytes": 604000,
-    "sha256": "sha256:ad72136b8759f3434d1654a61ef6e90fba6f8fe086fd59dfeed49979ee61893d"
+    "bytes": 615092,
+    "sha256": "sha256:4ab7cc9478c0b0e0a87578583461326d9e77d134f3647ddbb150741e4c43b385"
   }
 }

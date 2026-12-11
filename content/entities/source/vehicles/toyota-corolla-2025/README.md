@@ -13,3 +13,11 @@ Reference sources (manufacturer design/specification context; not every authored
 - [Manufacturer reference](https://pressroom.toyota.com/whats-new-for-2025/)
 
 Bulk current renders belong in ignored `shots/`; batch validation is recorded in `content/entities/US-VEHICLE-REVIEW.md`.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:2024 Toyota Corolla LE in Classic Silver Metallic, front right.jpg](https://commons.wikimedia.org/wiki/File:2024_Toyota_Corolla_LE_in_Classic_Silver_Metallic,_front_right.jpg) — Mr.choppers, CC BY-SA 3.0 (front three-quarter, side)
+- [File:2021 Toyota Corolla LE, Rear Left, 10-19-2020.jpg](https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_LE,_Rear_Left,_10-19-2020.jpg) — SsmIntrigue, CC BY-SA 4.0 (rear three-quarter, side)
+- [File:2021 Toyota Corolla SE rear view (United States).jpg](https://commons.wikimedia.org/wiki/File:2021_Toyota_Corolla_SE_rear_view_(United_States).jpg) — Gold Pony, CC BY-SA 4.0 (rear)
+- [File:2020 Toyota Corolla Altis 1.6 interior view in Brunei.jpg](https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_Altis_1.6_interior_view_in_Brunei.jpg) — AIMHO'S REBELLION 8490s, CC BY-SA 4.0 (dashboard (E210 Altis))

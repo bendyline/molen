@@ -75,7 +75,7 @@ import {
   type TerrainTunnelCutting,
   type TerrainTunnelPortalSource,
   terrainTunnelCutting,
-  terrainTunnelCuttingDepths,
+  terrainTunnelCuttingDepthsFor,
   terrainTunnelCuttingLines,
   terrainTunnelTroughEnd,
   terrainTunnelWays,
@@ -94,6 +94,14 @@ export type TerrainRoadGroundCorrection = (
 export interface TerrainRoadGradingOptions {
   /** Road tiles; neighbors are read from it too (it should share the layer's decoded tiles). */
   features: TerrainSemanticTileSource;
+  /**
+   * Scale of what the grading keeps for tiles it has seen (default 1): roads for 160 tiles,
+   * 48 height fields, and the cuttings and solved gradings of 64 each, so a camera that turns
+   * back finds its roads graded. With street fitting off too, a phone over Seattle held about
+   * 100 MiB less live data; a quarter keeps the tiles around the view, which is what a page
+   * short of memory can afford (the Earth view's low-memory profile passes 0.25).
+   */
+  cacheScale?: number;
   /**
    * Elevation for bridge grading. Optional when `transformHeightfield` is installed on the
    * stream, which hands its own source over with the first tile.
@@ -139,12 +147,99 @@ export interface TerrainRoadGrading extends TerrainTunnelPortalSource {
 }
 
 interface TileRoads {
-  transportation: readonly TerrainTransportationFeature[];
-  water: readonly TerrainWaterFeature[];
+  readonly transportation: readonly TerrainTransportationFeature[];
+  readonly water: readonly TerrainWaterFeature[];
   /** The tile's ways to grade the ground for, with the profiles read for them so far. */
   lines?: RoadEarthworkLine[];
   /** The ends of the tile's bridges, which carry its ways on (`roadOpenEnds`). */
   open?: Float64Array;
+}
+
+const NO_LINES: TerrainSemanticLine[] = [];
+
+/**
+ * A tile's roads as the cache keeps them (`roadsOf`). The cache keeps the roads of the 160 tiles
+ * around those graded last, where the source keeps a few dozen tiles whole, and a town tile's
+ * roads are thousands of points, each an array of its own: 0.8 million objects along the Strip
+ * that every full collection walked. So the ways are kept here without their lines and the
+ * points in one array; while the source's tile lives its roads are answered as they are, and
+ * after, the lines are made again, the same numbers in the same order.
+ */
+class KeptRoads implements TileRoads {
+  readonly water: readonly TerrainWaterFeature[];
+  lines?: RoadEarthworkLine[];
+  open?: Float64Array;
+  /** The roads as last answered, or the source's own. */
+  private live: WeakRef<readonly TerrainTransportationFeature[]>;
+  /** The source tile's roads, monorails among them, when guideways are left out of these. */
+  private readonly source: WeakRef<readonly TerrainTransportationFeature[]> | undefined;
+  private readonly ways: readonly TerrainTransportationFeature[];
+  /** Where each way's lines end in `pointEnds`. */
+  private readonly lineEnds: Uint32Array;
+  /** Where each line's points end in `points`, counted in points. */
+  private readonly pointEnds: Uint32Array;
+  private readonly points: Float64Array;
+
+  constructor(
+    tile: Pick<TerrainSemanticTile, 'transportation' | 'water'>,
+    withoutMonorails: boolean,
+  ) {
+    const roads = withoutMonorails
+      ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
+      : tile.transportation;
+    this.water = tile.water;
+    this.live = new WeakRef(roads);
+    this.source = withoutMonorails ? new WeakRef(tile.transportation) : undefined;
+    let lineCount = 0,
+      pointCount = 0;
+    for (const feature of roads) {
+      lineCount += feature.lines.length;
+      for (const line of feature.lines) pointCount += line.length;
+    }
+    this.ways = roads.map((feature) => ({ ...feature, lines: NO_LINES }));
+    this.lineEnds = new Uint32Array(roads.length);
+    this.pointEnds = new Uint32Array(lineCount);
+    this.points = new Float64Array(pointCount * 2);
+    let line = 0,
+      at = 0;
+    roads.forEach((feature, f) => {
+      for (const points of feature.lines) {
+        for (const [u, v] of points) {
+          this.points[at++] = u;
+          this.points[at++] = v;
+        }
+        this.pointEnds[line++] = at / 2;
+      }
+      this.lineEnds[f] = line;
+    });
+  }
+
+  get transportation(): readonly TerrainTransportationFeature[] {
+    let roads = this.live.deref();
+    if (roads === undefined) {
+      const source = this.source?.deref();
+      roads = source
+        ? source.filter((feature) => !isTerrainMonorail(feature))
+        : this.ways.map((way, f) => ({ ...way, lines: this.linesOf(f) }));
+      this.live = new WeakRef(roads);
+    }
+    return roads;
+  }
+
+  private linesOf(f: number): TerrainSemanticLine[] {
+    const { lineEnds, pointEnds, points } = this;
+    const first = f === 0 ? 0 : (lineEnds[f - 1] as number);
+    const lines: TerrainSemanticLine[] = new Array((lineEnds[f] as number) - first);
+    for (let l = first; l < (lineEnds[f] as number); l++) {
+      const from = l === 0 ? 0 : (pointEnds[l - 1] as number),
+        to = pointEnds[l] as number;
+      const line: TerrainSemanticLine = new Array(to - from);
+      for (let k = from; k < to; k++)
+        line[k - from] = [points[k * 2] as number, points[k * 2 + 1] as number];
+      lines[l - first] = line;
+    }
+    return lines;
+  }
 }
 
 /** One graded way of a solve: what kind of road it is, and its stations (see `SOLVED_STRIDE`). */
@@ -158,14 +253,20 @@ type RoadGround = (x: number, z: number, dx: number, dz: number) => number;
 
 /**
  * One tile's bridges graded with the roads around it: the tile's own roads cut to its square
- * (`pieces`, each of line `owners[i]` of `transportation`), the profiles the grading gave them,
- * and every way it gave a profile, the roads around among them, in world meters.
+ * (`pieces`), the profiles the grading gave them, and every way it gave a profile, the roads
+ * around among them, in world meters.
  */
 interface Solve {
-  transportation: readonly TerrainTransportationFeature[];
-  pieces: TerrainTransportationFeature[];
-  owners: [feature: number, line: number][];
-  profiles: Map<number, TerrainBridgeProfileSample[]>;
+  /** Kept only with ways to blend: nothing reads the pieces of a tile that graded none. */
+  pieces?: SolvedPieces;
+  /**
+   * The profile the grading gave each piece it gave one: its index in `samples`. Kept as the
+   * grading sent them and made into samples only when the tile is blended (see `blend`): the
+   * solves kept for the tiles around held a town's bridges as an object and a point array per
+   * sample, three quarters of a million objects along the Strip that every full collection walked.
+   */
+  profiles: Map<number, number>;
+  samples?: Pick<RoadSeparationResult, 'profileEnds' | 'profiles'>;
   ways: SolvedWay[];
   /**
    * Segments of `ways` by the cells they come near, as way and station in turn: a
@@ -180,6 +281,63 @@ interface Solve {
    */
   ground?: RoadGround;
   groundLoad?: Promise<RoadGround | undefined>;
+}
+
+/**
+ * A tile's own roads cut to its square, as its solve keeps them for the blend (`piecesOf`):
+ * piece `i` is cut from line `owners[2i + 1]` of feature `owners[2i]` of the tile's roads, its
+ * points those of `points` from `ends[i - 1]` to `ends[i]` (counted in points), its other
+ * properties those of `features.get(owners[2i])`, kept without lines. As features of their own
+ * with a point array each, the pieces kept every point of the tiles graded last on the heap
+ * (`clipRoadLine` keeps the points it does not cut), the roads the cache would let go among them.
+ */
+interface SolvedPieces {
+  owners: Uint32Array;
+  features: Map<number, TerrainTransportationFeature>;
+  ends: Uint32Array;
+  points: Float64Array;
+}
+
+/** A solve's pieces kept as `SolvedPieces`. */
+function keepPieces(
+  pieces: readonly TerrainTransportationFeature[],
+  owners: readonly (readonly [feature: number, line: number])[],
+): SolvedPieces {
+  const features = new Map<number, TerrainTransportationFeature>();
+  const flat = new Uint32Array(owners.length * 2);
+  const ends = new Uint32Array(pieces.length);
+  let count = 0;
+  for (const piece of pieces) count += (piece.lines[0] as TerrainSemanticLine).length;
+  const points = new Float64Array(count * 2);
+  let at = 0;
+  pieces.forEach((piece, i) => {
+    const [f, l] = owners[i] as readonly [number, number];
+    flat[i * 2] = f;
+    flat[i * 2 + 1] = l;
+    if (!features.has(f)) features.set(f, { ...piece, lines: NO_LINES });
+    for (const [u, v] of piece.lines[0] as TerrainSemanticLine) {
+      points[at++] = u;
+      points[at++] = v;
+    }
+    ends[i] = at / 2;
+  });
+  return { owners: flat, features, ends, points };
+}
+
+/** The pieces `keepPieces` kept, as the solve cut them: features of one line each. */
+function piecesOf(kept: SolvedPieces): TerrainTransportationFeature[] {
+  const { owners, features, ends, points } = kept;
+  const pieces: TerrainTransportationFeature[] = new Array(ends.length);
+  for (let i = 0, from = 0; i < ends.length; i++) {
+    const to = ends[i] as number;
+    const line: TerrainSemanticLine = new Array(to - from);
+    for (let k = from; k < to; k++)
+      line[k - from] = [points[k * 2] as number, points[k * 2 + 1] as number];
+    const feature = features.get(owners[i * 2] as number) as TerrainTransportationFeature;
+    pieces[i] = { ...feature, lines: [line] };
+    from = to;
+  }
+  return pieces;
 }
 
 /** A tile's grading in the cache: while it is worked out, the tiles waiting for it. */
@@ -257,6 +415,11 @@ function remember<T>(cache: Map<string, T>, key: string, value: T, limit: number
 
 /** Share one grading between a terrain stream and its features layer. */
 export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): TerrainRoadGrading {
+  const cacheScale = options.cacheScale ?? 1;
+  if (!(cacheScale > 0) || !Number.isFinite(cacheScale))
+    throw new RangeError('road grading cacheScale must be a positive number');
+  // Never fewer than a tile and the eight around it: a solve reads its neighbors' roads.
+  const kept = (size: number): number => Math.max(12, Math.round(size * cacheScale));
   let heights = options.heights;
   /**
    * The stream's own source, as `transformHeightfield` is handed it. A host's `heights` is often
@@ -285,28 +448,25 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       return Promise.resolve(undefined);
     const key = terrainPyramidTileKey(address);
     const known = roads.get(key);
-    if (known) return remember(roads, key, known, 160);
+    if (known) return remember(roads, key, known, kept(160));
     // Never cancelled with the tile that asked: its neighbors will ask for the same roads.
     const pending = options.features
       .load(address, NEVER)
       .then((tile) =>
         tile
-          ? {
+          ? new KeptRoads(
+              tile,
               // A tile with a guideway is graded on its own, the guideway skipped in place
               // (see `gradeTile`: its roads differ from these); the rest keep shared solves.
-              transportation:
-                guideways && tile.transportation.some(isTerrainMonorail)
-                  ? tile.transportation.filter((feature) => !isTerrainMonorail(feature))
-                  : tile.transportation,
-              water: tile.water,
-            }
+              guideways && tile.transportation.some(isTerrainMonorail),
+            )
           : undefined,
       )
       .catch(() => undefined);
     void pending.then((value) => {
       if (value === undefined && roads.get(key) === pending) roads.delete(key);
     });
-    return remember(roads, key, pending, 160);
+    return remember(roads, key, pending, kept(160));
   };
   /** A tile's roads and those of the eight tiles around it, by offset. */
   const neighborhood = async (
@@ -352,7 +512,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
             if (value === undefined && fields.get(key) === asked) fields.delete(key);
           });
         }
-        return remember(fields, key, pending, 48);
+        return remember(fields, key, pending, kept(48));
       },
       bounds,
       level,
@@ -384,7 +544,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
   ): Promise<TerrainTunnelCutting[] | undefined> => {
     const key = terrainPyramidTileKey(address);
     const known = cuttings.get(key);
-    if (known) return remember(cuttings, key, known, 64);
+    if (known) return remember(cuttings, key, known, kept(64));
     const work = (async (): Promise<TerrainTunnelCutting[] | undefined> => {
       const around = await neighborhood(address);
       if (!around.some(({ roads: tile }) => tile.transportation.some(isInferredTerrainTunnel)))
@@ -452,7 +612,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     void work.then((value) => {
       if (value === undefined && cuttings.get(key) === work) cuttings.delete(key);
     });
-    return remember(cuttings, key, work, 64);
+    return remember(cuttings, key, work, kept(64));
   };
   /**
    * A tile's ways with the approaches to portals cut down, and graded lines for the approaches
@@ -465,8 +625,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     /** Meters between vertices of the ground being graded: each cutting stops a trough short. */
     spacing: number,
   ): RoadEarthworkLine[] => {
+    // Each cutting is prepared once for the tile's lines, not once a line.
+    const depthsOf = terrainTunnelCuttingDepthsFor(cut, spacing);
     const result = lines.map((line) => {
-      const depths = terrainTunnelCuttingDepths(line.points, line.bounds, cut, spacing);
+      const depths = depthsOf(line.points, line.bounds);
       return depths ? { ...line, depths } : line;
     });
     for (const line of terrainTunnelCuttingLines(cut, spacing)) result.push(line);
@@ -496,9 +658,6 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     const around = await neighborhood(address, own);
     if (!wanted()) return undefined;
     const solved: Solve = {
-      transportation: own.transportation,
-      pieces: [],
-      owners: [],
       profiles: new Map(),
       ways: [],
       graded: false,
@@ -514,7 +673,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     // they can no longer matter.
     const square = [0, 0, 1, 1] as const;
     let buffer = 0;
-    const { pieces, owners } = solved;
+    const pieces: TerrainTransportationFeature[] = [];
+    const owners: [feature: number, line: number][] = [];
     // The ways as they go to whoever grades them (the tile's own, then those around it), and
     // which piece each of the tile's own is: ways that take no part in grading are not sent.
     const packer = new RoadSeparationPacker();
@@ -622,10 +782,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     }
     // Back onto the tile's pieces, and the graded ways as the tiles around will read them.
     for (let k = 0; k < result.profiled.length; k++)
-      solved.profiles.set(
-        sent[result.profiled[k] as number] as number,
-        roadSeparationProfile(result, k),
-      );
+      solved.profiles.set(sent[result.profiled[k] as number] as number, k);
+    if (solved.profiles.size > 0)
+      solved.samples = { profileEnds: result.profileEnds, profiles: result.profiles };
     result.signatures.forEach((signature, way) => {
       const from = way === 0 ? 0 : (result.wayEnds[way - 1] as number);
       solved.ways.push({
@@ -637,12 +796,14 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       });
     });
     // Only the index and the stations are kept: the profiles now stand on the pieces.
-    if (solved.ways.length > 0)
+    if (solved.ways.length > 0) {
       solved.cells = {
         cellKeys: result.cellKeys,
         cellEnds: result.cellEnds,
         cells: result.cells,
       };
+      solved.pieces = keepPieces(pieces, owners);
+    }
     return solved;
   };
   /**
@@ -696,7 +857,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         known.waiters.add(signal);
         known.watch?.(signal);
       }
-      return remember(solves, key, known, 64).promise;
+      return remember(solves, key, known, kept(64)).promise;
     }
     const waiters = new Set([signal]);
     const entry: SolveEntry = { promise: Promise.resolve(undefined), waiters };
@@ -729,7 +890,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       for (const [waiter, gone] of watched) waiter.removeEventListener('abort', gone);
       if (value === undefined && solves.get(key) === entry) solves.delete(key);
     });
-    return remember(solves, key, entry, 64).promise;
+    return remember(solves, key, entry, kept(64)).promise;
   };
   /**
    * The height a solve gave a road at a world position, with how level its cross-section is
@@ -825,7 +986,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     /** A tile's share of a point at `t` (0 to 1 across it), by how far inside its edges. */
     const share = (t: number): number =>
       Math.max(0, Math.min(1, (t + band) / (2 * band), (1 + band - t) / (2 * band)));
-    const profiles = new Map(center.profiles);
+    const profiles = new Map<number, TerrainBridgeProfileSample[]>();
+    const stored = center.samples;
+    if (stored)
+      for (const [i, k] of center.profiles) profiles.set(i, roadSeparationProfile(stored, k));
     // Which of the tiles around have a say in any sample.
     const wanted = new Set<number>();
     const consider = (u: number, v: number): void => {
@@ -854,14 +1018,15 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     // below are then the same numbers whenever a tile is graded, to the last bit. Summed as
     // they finished, a road's height moved by a rounding error from one visit to the next.
     const around = new Map([...finished].sort((a, b) => a[0] - b[0]));
-    if (disposed || around.size === 0) return profiles;
+    if (disposed || around.size === 0 || !center.pieces) return profiles;
+    const pieces = piecesOf(center.pieces);
     // A road on the ground here that a tile beside this one has climbing: it gets a profile
     // too, on the ground in this tile's grading, to carry that tile's share of it. First the
     // roads a tile beside this one has a height for at all, and where: only for those is the
     // ground read, which a grading done off this thread has yet to bring here.
     const raised: { piece: number; at: number[] }[] = [];
     if (center.graded)
-      center.pieces.forEach((piece, i) => {
+      pieces.forEach((piece, i) => {
         if (profiles.has(i) || piece.bridge) return;
         const line = piece.lines[0] as TerrainSemanticLine;
         const signature = roadSignature(piece);
@@ -891,7 +1056,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     if (disposed) return profiles;
     if (ground)
       for (const { piece: i, at } of raised) {
-        const piece = center.pieces[i] as TerrainTransportationFeature;
+        const piece = pieces[i] as TerrainTransportationFeature;
         const line = piece.lines[0] as TerrainSemanticLine;
         const lift = transportKind(piece) === 'path' ? PATH_SURFACE_LIFT : ROAD_SURFACE_LIFT;
         let climbs = false;
@@ -936,7 +1101,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         if (samples.length > 1) profiles.set(i, samples);
       }
     for (const [i, samples] of profiles) {
-      const piece = center.pieces[i] as TerrainTransportationFeature;
+      const piece = pieces[i] as TerrainTransportationFeature;
       const signature = roadSignature(piece);
       const lift = transportKind(piece) === 'path' ? PATH_SURFACE_LIFT : ROAD_SURFACE_LIFT;
       const points = samples.map((sample) => sample.point);
@@ -1191,13 +1356,16 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         // Back onto the tile's own lines: each keeps its geometry and takes the profile of its
         // piece (of its pieces, end to end, where the tile's edge cut it more than once).
         const profiles = new Map<number, Map<number, TerrainBridgeProfileSample[]>>();
-        center.owners.forEach(([f, l], i) => {
+        const owners = center.pieces?.owners ?? new Uint32Array(0);
+        for (let i = 0; i * 2 < owners.length; i++) {
           const samples = blended.get(i);
-          if (!samples?.length) return;
+          if (!samples?.length) continue;
+          const f = owners[i * 2] as number,
+            l = owners[i * 2 + 1] as number;
           const lines = profiles.get(f) ?? new Map<number, TerrainBridgeProfileSample[]>();
           lines.set(l, [...(lines.get(l) ?? []), ...samples]);
           profiles.set(f, lines);
-        });
+        }
         if (profiles.size === 0) return tile;
         return {
           ...tile,

@@ -15,3 +15,11 @@ Import: molen asset import source/vehicles/suzuki-jimny-sierra-2024/models/sourc
 Verify: molen asset inspect molen.entities.vehicle.suzuki_jimny_sierra_2024 --project content/entities/project.json --verify
 
 See REGIONAL-VEHICLES.md and regional-vehicles-review.json in the entities pack for the batch roster, hash-bound review and capture commands. Bulk captures remain in ignored shots/.
+
+## Likeness pass (2026-12-07)
+
+Photo references (visual research only; no pixels are used in the model):
+- [File:Suzuki Jimny XC (3BA-JB64W-JXCR-J) front.jpg](https://commons.wikimedia.org/wiki/File:Suzuki_Jimny_XC_%283BA-JB64W-JXCR-J%29_front.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (front three-quarter (same face))
+- [File:Suzuki Jimny XC (3BA-JB64W-JXCR-J) rear.jpg](https://commons.wikimedia.org/wiki/File:Suzuki_Jimny_XC_%283BA-JB64W-JXCR-J%29_rear.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (rear three-quarter)
+- [File:Suzuki Jimny 2018 Side View.jpg](https://commons.wikimedia.org/wiki/File:Suzuki_Jimny_2018_Side_View.jpg) — Lusky64, CC BY-SA 4.0 (side (Sierra body, Kinetic Yellow))
+- [File:Suzuki Jimny SIERRA JC (3BA-JB74W-GJCR-J) interior.jpg](https://commons.wikimedia.org/wiki/File:Suzuki_Jimny_SIERRA_JC_%283BA-JB74W-GJCR-J%29_interior.jpg) — Tokumeigakarinoaoshima, CC BY-SA 4.0 (dashboard)

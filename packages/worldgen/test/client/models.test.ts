@@ -2,7 +2,14 @@ import { readFile } from 'node:fs/promises';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { describe, expect, it } from 'vitest';
-import { createInstancedPlacements, unitBoxGeometry } from '../../src/client/instanced-box';
+import {
+  boxWallsGeometry,
+  buildingBoxGeometry,
+  createInstancedPlacements,
+  flatRoofGeometry,
+  standInWallMaterial,
+  unitBoxGeometry,
+} from '../../src/client/instanced-box';
 import { createInstancedPlacementLod } from '../../src/client/instanced-lod';
 import { ModelLibrary, mergeSceneGeometry } from '../../src/client/instanced-models';
 import type { PlantPreset } from '../../src/kernel/plant-types';
@@ -187,6 +194,93 @@ describe('model library', () => {
     expect(mesh.boundingSphere).not.toBeNull();
     mesh.dispose();
     material.dispose();
+  });
+});
+
+describe('building stand-ins', () => {
+  /** A lit shader with the chunks three's materials carry, as far as the hook needs them. */
+  const litShader = (): THREE.WebGLProgramParametersWithUniforms =>
+    ({
+      uniforms: {},
+      vertexShader: 'void main() {\n#include <begin_vertex>\n}',
+      fragmentShader: 'void main() {\n#include <color_fragment>\n}',
+    }) as unknown as THREE.WebGLProgramParametersWithUniforms;
+
+  it('draw a flat roof of its own color as walls under a cap', () => {
+    const walls = boxWallsGeometry();
+    expect(buildingBoxGeometry('builtin:box.walls')).toBe(walls);
+    expect(walls.getAttribute('position').count).toBe(24);
+    // No face looks up or down: the cap is the roof.
+    const normals = walls.getAttribute('normal');
+    for (let i = 0; i < normals.count; i++) expect(normals.getY(i)).toBe(0);
+    expect(walls.boundingBox?.min.y).toBe(0);
+    expect(walls.boundingBox?.max.y).toBe(1);
+    const cap = flatRoofGeometry();
+    expect(buildingBoxGeometry('builtin:roof.flat')).toBe(cap);
+    expect(cap.boundingBox?.max.y).toBe(0);
+    // Facing up, counter-clockwise seen from above.
+    const p = cap.getAttribute('position');
+    const a = new THREE.Vector3().fromBufferAttribute(p, 0);
+    const b = new THREE.Vector3().fromBufferAttribute(p, 1);
+    const c = new THREE.Vector3().fromBufferAttribute(p, 2);
+    expect(b.sub(a).cross(c.sub(a)).y).toBeGreaterThan(0);
+  });
+
+  it('show their storeys on building walls only, keeping the base material', () => {
+    const base = new THREE.MeshLambertMaterial({ vertexColors: true });
+    const data = new Float32Array(PLACEMENT_STRIDE).fill(1);
+    const set = (setId: string, modelRef: string): PlacementSet => ({
+      setId,
+      modelRef,
+      count: 1,
+      data,
+    });
+    const walls = createInstancedPlacements(
+      set('buildings:box.walls', 'builtin:box.walls'),
+      boxWallsGeometry(),
+      base,
+    );
+    const boxes = createInstancedPlacements(
+      set('buildings:box', 'builtin:box'),
+      unitBoxGeometry(),
+      base,
+    );
+    const roofs = createInstancedPlacements(
+      set('buildings:roof.flat', 'builtin:roof.flat'),
+      flatRoofGeometry(),
+      base,
+    );
+    const hoarding = createInstancedPlacements(
+      set('props:builtin:box', 'builtin:box'),
+      unitBoxGeometry(),
+      base,
+    );
+    const storeyed = walls.material as THREE.Material;
+    expect(storeyed).not.toBe(base);
+    expect(boxes.material).toBe(storeyed);
+    expect(standInWallMaterial(base)).toBe(storeyed);
+    expect(roofs.material).toBe(base);
+    expect(hoarding.material).toBe(base);
+    expect(storeyed.customProgramCacheKey()).toBe(`${base.customProgramCacheKey()}|storeys`);
+    const shader = litShader();
+    storeyed.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(shader.vertexShader).toContain('vMolenStorey = vec2(');
+    expect(shader.fragmentShader).toContain('diffuseColor.rgb *=');
+    // A shader without the chunks is left alone.
+    const bare = {
+      uniforms: {},
+      vertexShader: 'void main() {}',
+      fragmentShader: 'void main() {}',
+    } as unknown as THREE.WebGLProgramParametersWithUniforms;
+    storeyed.onBeforeCompile(bare, {} as THREE.WebGLRenderer);
+    expect(bare.fragmentShader).toBe('void main() {}');
+    // Disposing the base disposes its storeyed copy.
+    let disposed = false;
+    storeyed.addEventListener('dispose', () => {
+      disposed = true;
+    });
+    base.dispose();
+    expect(disposed).toBe(true);
   });
 });
 

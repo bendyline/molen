@@ -9,6 +9,10 @@
  * view plays through (so buses, panners, the cabin's muffling and reverb are the live mix's),
  * waits for its clips to start, and resumes. Commands land on the render quantum at or after
  * their time: within 3 ms at 48 kHz.
+ *
+ * A video of part of a replay records from a little before it and renders with `start`: the
+ * lead-in is mixed, so engines and tails already sounding are heard from the first sample, and
+ * then cut.
  */
 
 import type { AssetProvider } from '../assets';
@@ -85,6 +89,12 @@ export function createTimelineBackend(): AudioTimelineBackend {
 export interface RenderAudioTimelineOptions {
   /** Seconds of sound to render. */
   duration: number;
+  /**
+   * Seconds of the timeline before the sound starts (default 0): played into the mix, so what
+   * was sounding by then (an engine, a tail) is heard from the first sample, then cut. The result
+   * is `duration` long either way.
+   */
+  start?: number;
   /** Loads the clips the commands name (the same provider the live view plays from). */
   provider: AssetProvider;
   /** Default 48 000. */
@@ -108,7 +118,10 @@ export async function renderAudioTimeline(
   }
   const sampleRate = options.sampleRate ?? 48_000;
   const channels = options.channels ?? 2;
-  const length = Math.max(1, Math.ceil(options.duration * sampleRate));
+  const lead = Math.max(0, Number.isFinite(options.start) ? (options.start as number) : 0);
+  const leadLength = Math.round(lead * sampleRate);
+  const outLength = Math.max(1, Math.ceil(options.duration * sampleRate));
+  const length = leadLength + outLength;
   const end = length / sampleRate;
   const signal = options.signal;
   signal?.throwIfAborted();
@@ -166,7 +179,12 @@ export async function renderAudioTimeline(
     scheduleNext();
     const rendered = await context.startRendering();
     if (failure !== undefined) throw failure;
-    return rendered;
+    if (leadLength === 0) return rendered;
+    // The lead-in was only for what sounds at the start: cut it.
+    const out = context.createBuffer(channels, outLength, sampleRate);
+    for (let c = 0; c < channels; c++)
+      out.copyToChannel(rendered.getChannelData(c).subarray(leadLength, leadLength + outLength), c);
+    return out;
   } finally {
     backend.dispose();
   }

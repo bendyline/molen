@@ -603,6 +603,16 @@ A player's saved controls, owned and stored by the host: keys per action, each d
         },
         "additionalProperties": false
       }
+    },
+    "keyboard": {
+      "type": "object",
+      "properties": {
+        "progressive": {
+          "type": "boolean",
+          "description": "Progressive movement keys (default true): with Caps Lock on, or Shift held in an aircraft, held keys move the stick gradually and it stays; a tap centres it."
+        }
+      },
+      "additionalProperties": false
     }
   },
   "required": [

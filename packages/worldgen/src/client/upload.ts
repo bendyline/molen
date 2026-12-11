@@ -11,6 +11,12 @@ export interface WorldgenMaterialSet {
   nightWindows?: NightWindowLighting;
   /** Material for a (slot, materialRef) pair; may be shared across groups and batches. */
   materialFor(slot: MaterialSlot, materialRef: string): THREE.Material;
+  /**
+   * Material for a group of generated geometry, where it differs from `materialFor`: textured
+   * building glass multiplies its texture by its vertex color over `WINDOW_GLASS`, so each
+   * building's glass tint (glass-tint.ts) shows up close. Authored models keep `materialFor`.
+   */
+  generatedMaterialFor?(slot: MaterialSlot, materialRef: string): THREE.Material;
   dispose?(): void;
 }
 
@@ -26,9 +32,11 @@ export function buffersToObject3D(
   geometry.setAttribute('uv', new THREE.BufferAttribute(buffers.uvs, 2));
   geometry.setAttribute('color', packedColorAttribute(buffers.colors));
   geometry.setIndex(new THREE.BufferAttribute(buffers.indices, 1));
+  const rows = buffers.rows;
   const night = materials.nightWindows?.createGeometry(
     geometry,
     buffers.groups.filter((g) => g.slot === 'window'),
+    rows !== undefined ? { rowOf: (vertex) => rows[vertex] as number } : {},
   );
   const list = bindMaterialGroups(geometry, buffers.groups, materials);
   geometry.computeBoundingSphere();

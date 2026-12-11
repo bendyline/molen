@@ -1,5 +1,6 @@
 /** Original exterior of the Museum of Art Pudong, built over its mapped museum perimeter. */
 import { ShapeUtils, Vector2 } from 'three';
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import site from '../site-outline.json' with { type: 'json' };
@@ -34,8 +35,8 @@ const roofGrey = rgb('abaea9');
 const recess = rgb('77878b');
 const darkGlass = rgb('697b84');
 const metal = rgb('a8adaa');
-const upperMirror = [rgb('b2c0c2'), rgb('a6b5b9'), rgb('b4c1c3')];
-const lowerMirror = [rgb('8f9fa5'), rgb('97a8ad'), rgb('a5b4b7')];
+const upperMirror = [rgb('9daeb2'), rgb('97a8ad'), rgb('a4b4b7')];
+const lowerMirror = [rgb('82959d'), rgb('869ba2'), rgb('90a4a9')];
 const outline = site.nativeOutline;
 const indices = ShapeUtils.triangulateShape(
   outline.map(([x, z]) => new Vector2(x, z)),
@@ -134,6 +135,10 @@ function walls(out, detail) {
       panel(out, 'stone', e, 0, 1, 10.8, 12.65, white);
       mirrorHall(out, e, 12.65, 23.65, upperMirror, detail);
       panel(out, 'stone', e, 0, 1, 23.65, roofLevel, white);
+    } else if (i === 12) {
+      panel(out, 'stone', e, 0, 1, 0, 4.8, pale);
+      recessOpening(out, e, 0.11, 0.88, 4.8, 8.2, darkGlass, 0.76);
+      panel(out, 'stone', e, 0, 1, 8.2, roofLevel, white);
     } else if (i === 0 || i === 3 || i === 4 || i === 9) {
       // Plaza-side entrance and framed views sit behind deep stone returns.
       const [b, t] = i === 0 ? [0, 9.3] : i === 4 ? [0, 5.4] : [8, 14.1];
@@ -150,13 +155,13 @@ function walls(out, detail) {
     } else {
       panel(out, 'stone', e, 0, 1, 0, roofLevel, i % 3 ? pale : white);
     }
-    panel(out, 'foundation', e, 0, 1, 0, 0.39, granite, 0.013);
+    panel(out, 'foundation', e, 0, 1, -1.15, 0.39, granite, 0.013);
   }
 }
 
 function rooftop(out) {
   planar(out, 'terrace', outline, roofLevel, [0, 1, 0], granite);
-  planar(out, 'foundation', outline, 0, [0, -1, 0], granite);
+  planar(out, 'foundation', outline, -1.15, [0, -1, 0], granite);
   // The walkable roof surrounds stepped volumes and sawtooth gallery clerestories.
   box(out, 'roof', [-20, roofLevel, -13], [-2, 29.45, 14], roofGrey);
   box(out, 'stone', [-1, roofLevel, -15], [20, 28.65, 1.8], pale);
@@ -189,20 +194,72 @@ function rooftop(out) {
   }
 }
 
-function stair(out, detail) {
-  const n = detail === 2 ? 28 : detail ? 7 : 3;
-  for (let i = 0; i < n; i++) {
-    const front = 47.67 + ((i + 1) * 8.2) / n;
-    const back = 47.67 + (i * 8.2) / n;
-    box(out, 'foundation', [14.4, 0, back], [23.6, (4.8 * (n - i)) / n, front], granite);
+function riverBridge(out, detail) {
+  // The published second-floor plan places the bridge on the southeast return of the mirror hall.
+  const dx = 0.594;
+  const dz = Math.sqrt(1 - dx * dx);
+  const length = 53;
+  const halfWidth = 3.7;
+  const point = (along, cross, y) => [
+    28.1 + along * dx - cross * dz,
+    y,
+    35.5 + along * dz + cross * dx,
+  ];
+  const yStart = 4.8;
+  const yEnd = 2.9;
+  function span(slot, start, end, left, right, topStart, topEnd, bottomStart, bottomEnd, color) {
+    const a = point(start, left, topStart);
+    const b = point(end, left, topEnd);
+    const c = point(end, right, topEnd);
+    const d = point(start, right, topStart);
+    const e = point(start, left, bottomStart);
+    const f = point(end, left, bottomEnd);
+    const g = point(end, right, bottomEnd);
+    const h = point(start, right, bottomStart);
+    for (const p of [
+      [d, c, b, a],
+      [e, f, g, h],
+      [a, b, f, e],
+      [b, c, g, f],
+      [c, d, h, g],
+      [d, a, e, h],
+    ]) {
+      quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
+    }
   }
-  box(out, 'stone', [23.66, 0, 47.36], [24.34, 5.04, 49], white);
+  span('stone', 0, length, -halfWidth, halfWidth, yStart, yEnd, yStart - 0.55, yEnd - 0.55, white);
+  for (const edge of [-halfWidth, halfWidth - 0.24]) {
+    span(
+      'stone',
+      0.8,
+      length,
+      edge,
+      edge + 0.24,
+      yStart + 1.02,
+      yEnd + 0.99,
+      yStart - 0.03,
+      yEnd - 0.03,
+      pale,
+    );
+  }
+  for (const along of [18, 37]) {
+    const [x, , z] = point(along, 0, 0);
+    const top = yStart + ((yEnd - yStart) * along) / length - 0.45;
+    box(out, 'foundation', [x - 0.85, -2, z - 0.85], [x + 0.85, top, z + 0.85], granite);
+  }
+  const steps = detail === 2 ? 30 : detail ? 10 : 4;
+  for (let i = 0; i < steps; i++) {
+    const start = length + (11.2 * i) / steps;
+    const end = length + (11.2 * (i + 1)) / steps;
+    const y = yEnd - ((yEnd + 2.4) * i) / steps;
+    span('foundation', start, end, -halfWidth, halfWidth, y, y, -2.95, -2.95, granite);
+  }
 }
 
 export function buildMuseum(out, detail = 2) {
   walls(out, detail);
   rooftop(out);
-  stair(out, detail);
+  riverBridge(out, detail);
 }
 export const buildSkyline = (out) => buildMuseum(out, 0);
 export const buildDistrict = (out) => buildMuseum(out, 1);

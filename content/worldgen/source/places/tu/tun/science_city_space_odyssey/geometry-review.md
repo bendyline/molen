@@ -1,22 +1,14 @@
 # Science City Space Odyssey geometry review
 
-The approach views show the tile-toned dome above the low curved ring. The lower camera shows the glazed entrance band and angular braces. The plan view separates the entrance projection from the circular roof and the skyline retains both shapes.
-
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The contractor’s current daylight view shows a smooth buff dome with two oblique terracotta bands, a cream pavilion with gray roof and a tall open orange canopy. The earlier mosaic-tiled reference shows the separate Science Exploration Hall. The exterior theatre dome follows the 31 m open map footprint. The official 23 m measurement describes the internal projection screen. [Contractor’s exterior](https://cosmosengg.in/projects/civil) · [Operator’s theatre description](https://sciencecitykolkata.org.in/attractions/space-odyssey/) · [Mapped dome](https://www.openstreetmap.org/way/581572126)
 
 | Check | Evidence |
 | --- | --- |
-| Source master | 4,938 triangles. Byte-exact regeneration passed. `sha256:43e4fd45f08601bb823e575b3deec501e7f9f0cb622198da5cb0ec47ebaffe99`. |
-| Imported model | Molen hash verification passed. `sha256:45a7e6e94253021202bbc2790b8b2de33ce30167a7130dd26c9ccbbdd702525e`. |
-| Skyline | 786 triangles. File hash and budget verified. `sha256:1e965620d916aebac9bad0b9b2b43cbb809fc62589ab39b68db10b28d94dab69`. |
-| District | 2,024 triangles. File hash and budget verified. `sha256:7fbcececdef1fe61d5198c4c983cced8e2c0cc909b49ed9de3c4d666b31dc473`. |
-| Street | 4,938 triangles. File hash and budget verified. `sha256:1905507e1b91f145396d895f0acb76268163d0810996687b032f93b93f52639e`. |
-| Closeup | 4,938 triangles. File hash and budget verified. `sha256:1905507e1b91f145396d895f0acb76268163d0810996687b032f93b93f52639e`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:807f730829cb527c3d1e377d3cb4306c4ca89db89e5fca80625aefdf096241a4`. |
+| Source master | 2,962 triangles. Byte-exact regeneration passed. `sha256:3f5424946226f3092075e5e9fb98391392c78e0df8c7f1a5d5568186040bb218`. |
+| Imported model | Verified runtime hash `sha256:d59ebe27802c8f3b54a40a796b177d14518a1c3611d0423b52547cd75537c1d8`. |
+| Authored skyline and district | 668 and 1,754 triangles. |
+| Street and closeup | 2,962 triangles each. |
+| Portable scene | Validation and a 30-tick headless run passed. |
+| [Geometry preview](preview.png) | Tile bands, cream pavilion and orange canopy. |
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
-
-The named OpenStreetMap Space Theatre node supplies the draft anchor within the Science City precinct. The adjacent southeast approach informs the approximate heading. The radial footprint and the angle of the entrance apron require native verification.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+The revised placement follows the mapped north-facing axis. The partial native cutout removes the complete dome and the northern 27.46% of the shared pavilion footprint. The roof break seen in the aerial defines the seam to the native Dynamotion Hall. Three fully settled World Explorer views verify the dome, orange canopy, both pavilion-side paths and the contact along the pavilion toe. Ground readings along the model centerline range from 6.84 m at the northern toe to 7.22 m at the rear beside the 6.85 m model datum. World Explorer retains the generic Dynamotion exterior and the surrounding landscape. [Native placement review](native-placement-review.json)

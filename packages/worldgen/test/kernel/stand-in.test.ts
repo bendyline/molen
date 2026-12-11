@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   BOX_PLACEMENT_SET_ID,
+  BOX_WALLS_PLACEMENT_SET_ID,
+  FLAT_ROOF_PLACEMENT_SET_ID,
   GABLE_ROOF_PLACEMENT_SET_ID,
   generateWorldgenBatch,
 } from '../../src/kernel/batch';
@@ -219,6 +221,41 @@ describe('stand-in placement', () => {
     expect(batch.records).toHaveLength(0);
     expect(batch.placements[0]?.count).toBe(2);
     expect(batch.placements[0]?.data[4]).toBeCloseTo(20, 4);
+  });
+
+  it('caps a flat stand-in with its roof color over its walls', () => {
+    const box = standInPlacement(turned(), FLAT_GROUND, flat, { height: 9 });
+    if (box === undefined) throw new Error('no box');
+    expect(box.roofColor).toEqual(standInTint(flat.roof));
+    const batch = generateWorldgenBatch({ buildings: [], pack, standIns: [box] });
+    expect(batch.placements.find((set) => set.setId === BOX_PLACEMENT_SET_ID)).toBeUndefined();
+    const walls = batch.placements.find((set) => set.setId === BOX_WALLS_PLACEMENT_SET_ID);
+    const cap = batch.placements.find((set) => set.setId === FLAT_ROOF_PLACEMENT_SET_ID);
+    expect(walls?.modelRef).toBe('builtin:box.walls');
+    expect(cap?.modelRef).toBe('builtin:roof.flat');
+    const [wx, wy, wz, wyaw, wsx, wsy, wsz, ...wall] = Array.from(walls?.data ?? []);
+    const [cx, cy, cz, cyaw, csx, , csz, ...roof] = Array.from(cap?.data ?? []);
+    // On top of the walls, over the same plan, in the roof's color.
+    expect([cx, cz, cyaw, csx, csz]).toEqual([wx, wz, wyaw, wsx, wsz]);
+    expect(cy).toBeCloseTo((wy as number) + (wsy as number), 5);
+    expect(roof).not.toEqual(wall);
+  });
+
+  it('caps a generated flat-roofed stand-in the same way', () => {
+    const outline = translate(SHAPES.box as Vec2[], 40, 20);
+    const request = { identity: 'f:box', labels: ['building'], outline, height: 12 };
+    const batch = generateWorldgenBatch({
+      buildings: [request],
+      pack,
+      budgets: { maxBuildingVertices: 0 },
+    });
+    expect(batch.stats.buildingsBoxed).toBe(1);
+    const style = pack.archstyles[batch.records[0]?.styleId ?? ''];
+    if (style === undefined) throw new Error('no style');
+    const look = distantBuildingLook(style, { id: pack.id, version: pack.root.version }, request);
+    expect(look.pitched).not.toBe(true);
+    expect(batch.placements.find((set) => set.setId === BOX_WALLS_PLACEMENT_SET_ID)?.count).toBe(1);
+    expect(batch.placements.find((set) => set.setId === FLAT_ROOF_PLACEMENT_SET_ID)?.count).toBe(1);
   });
 });
 

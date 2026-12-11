@@ -499,6 +499,141 @@ buildings 21 s) while frames held 45-65 a second, and the first view never finis
 on mains power, look at what else the machine is doing first, and do not compare runs across
 either. `run-flight-streaming.mjs` now asks the browser not to treat its page as a background one.
 
+### Driving the Las Vegas Strip at night, 2026-12-09
+
+Driving north on Las Vegas Boulevard at 21:00 stuttered every few seconds. A car was driven up
+the boulevard's northbound lanes at 18 m/s from Mandalay Bay (headless Edge, WebGL, 1440 x 900,
+Auto, which chose Balanced), every frame interval recorded, with a main-thread profile and the
+time of each landmark clipped into a tile.
+
+- The stutter was the landmarks, placed again. Every Strip resort is a bounded placement, so it
+  is clipped to each tile it spans, on the main thread. A driver's buildings are chosen again
+  every few seconds of travel (`refocus`), and a tile whose buildings were rebuilt placed its
+  landmarks again too: fetched, clipped and cut into the ground anew. The tile holding Luxor,
+  Excalibur, Mandalay Bay, MGM Grand and New York-New York was rebuilt every 1.2-6 s; Luxor's
+  close-up alone clipped in 170-220 ms, so frames of 230-280 ms came every one to six seconds.
+  Over a minute's drive, 2.6-6.3 s of the main thread went to clipping.
+- A tile now keeps its landmarks through rebuilds of its buildings once all of them have
+  placed (`ResidentBuildings.landmarks`), since they depend on neither the quality preset nor
+  where the viewer is. And `clipStructureGeometry` no longer builds arrays for every corner of
+  every triangle: a triangle inside the tile is copied, one beyond a side skipped, only one that
+  crosses a side is cut, with the same arithmetic (bit-identical over the 47 Strip models'
+  close-up and street levels at six placements, and against the old version kept in
+  `structure-geometry.test.ts`). Luxor's close-up: 318 ms to 19 ms a tile; across the Strip's
+  models, 10x.
+- Transparent double-sided materials cost three's program check twice a draw, every frame:
+  `renderObject` draws them in two passes and sets `needsUpdate` for each. The night lamp pools,
+  the lit sign overlays, the tunnel glow and the aircraft lamps are additive or flat, so they
+  now draw in one pass (`forceSinglePass`), which draws the same pixels. Material version bumps
+  fell from about 32 a frame to 2.5 (the rest are the airliners' own fan discs).
+- Night lighting itself was not the cost. After the changes the same drive at noon was slower
+  than at 21:00 (41 against 51-53 frames a second): by night the sun's shadow map stands.
+
+| Drive, 60 s | Frames over 100 ms | Over 150 ms | Longest | Clipping |
+|---|---|---|---|---|
+| Before (two runs) | 11, 26 | 9, 22 | 267, 284 ms | 2.6, 6.3 s |
+| After (two runs) | 0, 1 | 0, 0 | 100, 133 ms | 0.10, 0.14 s |
+
+Allocation was about 320 MiB/s while driving, and a major collection followed every 25-35 s,
+100-540 ms at worst. A second pass the same day took the three largest per-frame sources down
+without changing what is drawn or simulated (sampling heap profiles of the same drive, MiB/s):
+
+| Source | Before | After |
+|---|---|---|
+| Parked airliners' visual update | 49 | 2.6 |
+| Model signals (formulas, bindings) | 47 | 0.9 |
+| The car's obstacle contacts | 15 | 3.5 |
+| Vehicle part probes | 12 | 2.2 |
+| All allocation | 322 | 207 |
+
+- Model signals evaluated every derived formula into a fresh object a frame, each formula with
+  an array of its arguments, and every binding made two closures. Formulas are now read where
+  they are used (`compileModelSignalReader`), and a parked airliner's cockpit gauges wait while
+  its cabin is hidden (`updateView` hides it beyond `cabinRange`), posed when it shows. The old
+  evaluator and visual are kept in `client/test/model-signal-reference.test.ts`, which compares
+  them on random formulas and bindings, value for value.
+- The contact query made a sphere, a list and a vector per probe and per triangle; it now
+  reuses them, with the same arithmetic (`aircraft-collision-reference.test.ts`). Part probes
+  turn each part's hinge once and write their points directly; quaternion helpers read their
+  components by index (destructuring left an iterator object per call). Kernel determinism
+  pins are unchanged.
+- Old-generation growth, which sets how often a major collection comes, did not change: about
+  6 MiB/s while driving on, 9-14 MiB/s as the drive starts, for both builds, and one major
+  collection a minute in each (interleaved runs of the old and new builds, read before and after
+  each collection). What was cut was short-lived garbage. What lives long enough to be promoted
+  is mostly the streamed world itself (new tiles' materials and geometry, kept draw lists).
+- The reflection cube's mid-face links had a second cause: the capture guard remembered a
+  material as linked for good, and a streamed texture arriving later changes the program. Under
+  load these stalled 370-514 ms (asphalt shingles, painted metal, limestone, window glass). The
+  guard now remembers the material version each build was made for, except for a material three
+  draws in two passes, whose version it bumps every draw. In interleaved runs of the old and new
+  builds, the old guard let 1 and 3 such links through; the new one none. Three's own background
+  still links once per face target (4-14 ms).
+- Frame times showed no change either way. Interleaved runs on a machine otherwise idle but
+  clocked down (17-22 frames a second for both builds): frames over 100 ms 30 and 28 for the
+  old build, 23 and 29 for the new; the longest 191 and 316 ms against 175 and 175. The old guard
+  let one more mid-face link through (271 ms); the new none.
+
+Collections on the same drive, read from the browser's own trace (`--gctrace=1`, two drives of
+120 s, laptop at about 77% clock):
+
+- Major collections came every 60-90 s and stopped the main thread for 57-81 ms each, not the
+  100-540 ms first read off frame times (those frames held other work, and runs under load).
+  Marking took about 25 ms of it, compaction 15, clearing weak references 13; all of them grow
+  with the number of live objects.
+- Minor collections cost more in all: 595-632 in 120 s, 2.4-2.5 s of the main thread, almost all
+  under 8 ms (the longest 21). A quarter of their time is old objects that point at new ones.
+- What is live (`--alloc=live`, sampled from page load, after a forced collection), about
+  255 MiB of objects: decoded semantic tiles, whose every line point is its own two-number array
+  (22 MiB); road grading's caches of clipped lines, separation and tunnel profiles (33 MiB, held
+  for 64-160 tiles); three's uniform copies, one per material and program (25 MiB, half made by
+  warm-up compiles); glTF node trees, mostly the parked airliners, each parsed for its own spawn
+  (18 MiB); the ambient lane network (14 MiB). A shorter major collection means fewer of these
+  objects: points as typed arrays, smaller grading caches, shared materials.
+
+Two of those were done next (2026-12-10), with nothing drawn or graded changed:
+
+- Road grading keeps its caches packed, at the same sizes. A cutting's road profiles file their
+  cells in sorted typed arrays (`CellLists`, road-earthworks.ts), not a map of arrays. A solve
+  keeps its profile samples as the grading sent them and its clipped pieces as one array of
+  points, made into objects only when its own tile is blended; it no longer holds its tile's
+  roads, which the pieces' shared points had kept alive too. The roads cache keeps each tile's
+  ways without their lines and the points in one array, answers with the source's own roads
+  while the source still holds the tile, and makes the lines again after (`KeptRoads`,
+  road-grading.ts).
+- The moving map keeps its tiles' roads, water and waterways as packed lines (moving-map.ts).
+
+Each was checked number for number against the code before it. In `packages/terrain/.artifacts`,
+`grading-ab.mjs` grades the 3x3 tiles around eight Las Vegas and Osaka places, collects, then
+grades the ring around them and the first tiles again, both ways (21.7 million numbers, every
+profile and leveled heightfield, 0 differ; the same with monorails hosted), and `profiles-ab.mjs`
+compares the road profiles (750,102 answers). What is live at the end of the 60 s drive
+(`--snapshot=1`, `heap-retainers.mjs`):
+
+| Strip drive, 60 s | Live objects | Held by road grading | Snapshot |
+|---|---|---|---|
+| Before | 21.8 M | 4.04 M | 1,419 MiB |
+| Cuttings packed, moving map | 18.7 M | 3.26 M | 1,253 MiB |
+| Solves and roads packed too | 15.5 M | 0.41 M | 1,082 MiB |
+
+Under the GC trace, two 120 s drives each way, the terrain dist swapped between them (old, new,
+old, new): after each major collection 45-55 MiB less was live (325-370 MiB against 379-424),
+and minor collections took 1.70-1.74 s against 1.96-2.28 s. The major pauses themselves did not
+separate from the noise: 20-36 ms against 24-42 ms. Both sides were well under the 57-81 ms of
+the night before; the machine's clock and the day's other changes differ, so that drop is not
+this work's.
+
+Parked aircraft: each part of a model now recomposes its matrix only when it has moved
+(`composeOnlyWhenMoved`, three/still-matrices.ts), and the groups the aircraft hang from no
+longer recompose every frame. With twelve airliners at Harry Reid in reach (13,511 nodes),
+1,000-1,200 compositions and world-matrix products a frame fell to 0 and 2-3. The matrix update
+still takes 0.6-1 ms a frame: that is three walking every node, which this does not change.
+
+The probe is `.artifacts/probe/strip-drive.mjs` (`--profile=1`, `--alloc=1|old`, `--matcount=1`;
+it spawns the car on the named road's lane, keeps right, waits behind traffic, passes a car held
+for 4 s and backs off whatever it hits, and logs every program linked inside a reflection face
+with what the guard had built). `alloc-sites.mjs` compares two heap profiles by source.
+
 # Landmark performance evaluation
 
 **Decision, 2026-10-03:** keep the high-detail source masters, but develop separately

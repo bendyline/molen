@@ -1,4 +1,4 @@
-# Business identity catalog (`molen/business-catalog@1`)
+# Business identity catalog (`molen/business-catalog@2`)
 
 Map source brand IDs, aliases and place categories onto reusable landmark manifests.
 
@@ -6,7 +6,7 @@ Map source brand IDs, aliases and place categories onto reusable landmark manife
 
 ```json
 {
-  "format": "molen/business-catalog@1",
+  "format": "molen/business-catalog@2",
   "version": 1,
   "profiles": [
     {
@@ -54,7 +54,10 @@ Map source brand IDs, aliases and place categories onto reusable landmark manife
   "properties": {
     "format": {
       "type": "string",
-      "const": "molen/business-catalog@1"
+      "enum": [
+        "molen/business-catalog@2",
+        "molen/business-catalog@1"
+      ]
     },
     "version": {
       "type": "integer",
@@ -125,7 +128,11 @@ Map source brand IDs, aliases and place categories onto reusable landmark manife
               "mall",
               "department_store",
               "outlet_mall",
-              "strip_mall"
+              "strip_mall",
+              "casino",
+              "hotel",
+              "nightlife",
+              "theatre"
             ]
           },
           "kinds": {

@@ -1,11 +1,12 @@
 import { idleNavigationInput, NavigationInputSource } from '@bendyline/molen-client/navigation';
 import { EarthVehicles } from '@bendyline/molen-earth/client';
 import { AircraftInput, AircraftState } from '@bendyline/molen-kernel/aircraft';
+import type { TypeLibrary } from '@bendyline/molen-kernel/content';
 import { Transform } from '@bendyline/molen-kernel/world';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { AirportStart } from './airport-start';
-import { ENTITY_TYPES } from './test-content';
+import { ENTITY_TYPES, lazyEntityTypes } from './test-content';
 import { aircraftBlocks, WorldAircraft } from './world-aircraft';
 
 function controls(keys: string[] = []) {
@@ -27,6 +28,7 @@ async function setup(
   terrainHeight: () => number | undefined = () => 0,
   airfield: AirportStart | 'practice' = 'practice',
   canPlace?: () => boolean,
+  types: TypeLibrary = ENTITY_TYPES,
 ) {
   const root = new THREE.Group();
   let flight: WorldAircraft;
@@ -34,7 +36,7 @@ async function setup(
     root,
     sampleHeight: (x, z) => flight?.groundHeight(x, z) ?? 0,
     loadModel: async () => new THREE.Group(),
-    types: ENTITY_TYPES,
+    types,
     obstacles: (box, except) => aircraftBlocks(vehicles.world, box, except),
   });
   flight = new WorldAircraft(
@@ -43,7 +45,7 @@ async function setup(
     terrainHeight,
     [10000, 50, 20000],
     loadModel,
-    ENTITY_TYPES,
+    types,
     undefined,
     airfield,
     canPlace,
@@ -109,6 +111,38 @@ describe('world aircraft', () => {
       expect(vehicles.world.query({ name: 'aircraft' }).count()).toBe(1);
       expect(flight.spawnPosition(kind)).toEqual([100, 12, 200]);
     }
+    flight.dispose();
+    vehicles.dispose();
+  });
+  it('names aircraft from the catalog and reads a type before building its aircraft', async () => {
+    // As the explorer reads them: each heavy aircraft's definition waits for `ensure`.
+    const types = await lazyEntityTypes();
+    const p51d = 'molen.entities.aircraft.p51d';
+    const airliner = 'molen.entities.aircraft.airliner';
+    expect(types.isLoaded(p51d)).toBe(false);
+    expect(types.isLoaded(airliner)).toBe(false);
+    const start: AirportStart = { label: 'Airport', position: [100, 200], yaw: 0 };
+    const { flight, vehicles } = await setup(
+      async () => new THREE.Group(),
+      () => 12,
+      start,
+      undefined,
+      types,
+    );
+    const label = ENTITY_TYPES.component<import('@bendyline/molen-schema').AircraftData>(
+      p51d,
+      'aircraft',
+    ).spec.label;
+    expect(flight.choices).toContainEqual({ kind: 'p51d', label });
+    expect(flight.label('p51d')).toBe(label);
+    await flight.request('p51d');
+    expect(types.isLoaded(p51d)).toBe(true);
+    expect(flight.has('p51d')).toBe(true);
+    expect(vehicles.world.exists('aircraft-p51d')).toBe(true);
+    // An airport stand's aircraft is read the same way.
+    expect(await flight.spawnApron('stand-1', airliner, 120, 220, 0)).toBe(true);
+    expect(types.isLoaded(airliner)).toBe(true);
+    expect(vehicles.world.exists('aircraft-stand-1')).toBe(true);
     flight.dispose();
     vehicles.dispose();
   });

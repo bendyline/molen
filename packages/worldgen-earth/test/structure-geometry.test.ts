@@ -1597,6 +1597,130 @@ describe('extended structure geometry', () => {
     b.dispose();
     source.dispose();
   });
+
+  it('cuts exactly as the per-vertex reference, bit for bit', () => {
+    // Deterministic triangles scattered over and around a 200 m tile, many across its sides and
+    // corners, with every kind of attribute a landmark model brings.
+    let seed = 7;
+    const random = (): number => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 2 ** 32;
+    };
+    const triangles = 600;
+    const vertices = triangles * 3;
+    const positions = new Float32Array(vertices * 3);
+    for (let t = 0; t < triangles; t++) {
+      const cx = -60 + random() * 320,
+        cz = -60 + random() * 320,
+        spread = random() < 0.3 ? 120 : 15;
+      for (let k = 0; k < 3; k++) {
+        const at = (t * 3 + k) * 3;
+        positions[at] = cx + (random() - 0.5) * spread;
+        positions[at + 1] = random() * 40;
+        positions[at + 2] = cz + (random() - 0.5) * spread;
+      }
+    }
+    // Exactly on a side, and a corner shared by triangles on both sides of it.
+    positions.set([0, 1, 50, 200, 1, 50, 100, 1, 0], 0);
+    positions.set([200, 2, 200, 250, 2, 220, 180, 2, 260], 9);
+    const fill = (size: number, scale: number) =>
+      Float32Array.from({ length: vertices * size }, () => (random() - 0.5) * scale);
+    const flat = new THREE.BufferGeometry();
+    flat.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    flat.setAttribute('normal', new THREE.BufferAttribute(fill(3, 2), 3));
+    flat.setAttribute('tangent', new THREE.BufferAttribute(fill(4, 2), 4));
+    flat.setAttribute(
+      'uv',
+      new THREE.Uint16BufferAttribute(
+        Uint16Array.from({ length: vertices * 2 }, () => Math.floor(random() * 65536)),
+        2,
+        true,
+      ),
+    );
+    flat.setAttribute(
+      'color',
+      new THREE.Uint8BufferAttribute(
+        Uint8Array.from({ length: vertices * 4 }, () => Math.floor(random() * 256)),
+        4,
+        true,
+      ),
+    );
+    flat.addGroup(0, 900, 0);
+    flat.addGroup(900, 900, 1);
+    // The same triangles indexed (shared corners), quantized, and interleaved.
+    const indexed = flat.clone();
+    indexed.setIndex(Array.from({ length: vertices }, (_, i) => vertices - 1 - i));
+    for (const name of ['position', 'normal', 'tangent', 'uv', 'color']) {
+      const attribute = indexed.getAttribute(name) as THREE.BufferAttribute;
+      const reversed = attribute.array.slice() as Float32Array;
+      for (let i = 0; i < vertices; i++)
+        for (let k = 0; k < attribute.itemSize; k++)
+          reversed[(vertices - 1 - i) * attribute.itemSize + k] = attribute.array[
+            i * attribute.itemSize + k
+          ] as number;
+      indexed.setAttribute(
+        name,
+        new THREE.BufferAttribute(reversed, attribute.itemSize, attribute.normalized),
+      );
+    }
+    indexed.setDrawRange(3, vertices - 6);
+    const quantized = flat.clone();
+    quantized.setAttribute(
+      'position',
+      new THREE.Int16BufferAttribute(
+        Int16Array.from(positions, (v) => Math.round((v / 400) * 32767)),
+        3,
+        true,
+      ),
+    );
+    const interleaved = flat.clone();
+    const buffer = new THREE.InterleavedBuffer(new Float32Array(vertices * 6), 6);
+    for (let i = 0; i < vertices; i++)
+      for (let k = 0; k < 3; k++) {
+        buffer.array[i * 6 + k] = positions[i * 3 + k] as number;
+        buffer.array[i * 6 + 3 + k] = flat.getAttribute('normal').getComponent(i, k);
+      }
+    interleaved.setAttribute('position', new THREE.InterleavedBufferAttribute(buffer, 3, 0));
+    interleaved.setAttribute('normal', new THREE.InterleavedBufferAttribute(buffer, 3, 3));
+    const matrices = [
+      new THREE.Matrix4(),
+      new THREE.Matrix4().makeRotationY(0.7).setPosition(30, 600, -20),
+      new THREE.Matrix4().makeScale(-1, 1, 1).setPosition(200, 600, 0),
+      new THREE.Matrix4().makeScale(400, 400, 400),
+    ];
+    const bits = (array: ArrayLike<number>) =>
+      Array.from(new Uint32Array(Float32Array.from(array).buffer));
+    let compared = 0;
+    for (const [name, source] of Object.entries({ flat, indexed, quantized, interleaved }))
+      for (const [m, matrix] of matrices.entries()) {
+        if (name !== 'quantized' && m === 3) continue;
+        const expected = referenceClipStructureGeometry(source, matrix, 200);
+        const actual = clipStructureGeometry(source, matrix, 200);
+        expect(Object.keys(actual.attributes), `${name} ${m}`).toEqual(
+          Object.keys(expected.attributes),
+        );
+        for (const attribute of Object.keys(expected.attributes)) {
+          const want = expected.getAttribute(attribute),
+            got = actual.getAttribute(attribute);
+          expect(got.array, `${name} ${m} ${attribute}`).toBeInstanceOf(Float32Array);
+          expect(got.itemSize).toBe(want.itemSize);
+          expect(got.normalized).toBe(false);
+          expect(bits(got.array), `${name} ${m} ${attribute}`).toEqual(bits(want.array));
+        }
+        expect(actual.groups).toEqual(expected.groups);
+        expect(actual.index).toBeNull();
+        expect(actual.boundingBox).toEqual(expected.boundingBox);
+        expect(actual.boundingSphere).toEqual(expected.boundingSphere);
+        compared += expected.getAttribute('position').count;
+        expected.dispose();
+        actual.dispose();
+      }
+    // Cut triangles were among them, and the sources are as they were.
+    expect(compared).toBeGreaterThan(6000);
+    expect(flat.getAttribute('position').array).toBe(positions);
+    expect(quantized.getAttribute('position').array).toBeInstanceOf(Int16Array);
+    expect(flat.boundingBox).toBeNull();
+  });
   it('removes only the covered span, retaining both approach fragments and ground roads', () => {
     const tile = createEmptyTerrainSemanticTile();
     tile.transportation.push(
@@ -1871,3 +1995,109 @@ describe('extended structure geometry', () => {
     ]);
   });
 });
+
+/**
+ * clipStructureGeometry as it was written first (3db8fff304): every corner of every triangle as
+ * arrays, cut against each side in turn. The engine's version allocates nothing per vertex; this
+ * one is the plain statement of what it must still produce, bit for bit.
+ */
+function referenceClipStructureGeometry(
+  source: THREE.BufferGeometry,
+  matrix: THREE.Matrix4,
+  size: number,
+): THREE.BufferGeometry {
+  const geometry = source.clone();
+  for (const name of ['position', 'normal', 'tangent']) {
+    const attribute = geometry.getAttribute(name);
+    if (!attribute || (attribute.array instanceof Float32Array && !attribute.normalized)) continue;
+    const data = new Float32Array(attribute.count * attribute.itemSize);
+    for (let i = 0; i < attribute.count; i++)
+      for (let k = 0; k < attribute.itemSize; k++)
+        data[i * attribute.itemSize + k] = attribute.getComponent(i, k);
+    geometry.setAttribute(name, new THREE.BufferAttribute(data, attribute.itemSize));
+  }
+  geometry.applyMatrix4(matrix);
+  const names = [
+    'position',
+    ...Object.keys(geometry.attributes).filter((name) => name !== 'position'),
+  ];
+  const attributes = names.map((name) => geometry.getAttribute(name));
+  const arrays = names.map(() => [] as number[]);
+  const index = geometry.index;
+  const count = index?.count ?? geometry.getAttribute('position').count;
+  const mirrored = matrix.determinant() < 0;
+  const result = new THREE.BufferGeometry();
+  const groups = geometry.groups.length ? geometry.groups : [{ start: 0, count, materialIndex: 0 }];
+  for (const group of groups) {
+    const start = (arrays[0] as number[]).length / 3;
+    const first = Math.max(group.start, geometry.drawRange.start);
+    const end = Math.min(
+      group.start + group.count,
+      count,
+      geometry.drawRange.start + geometry.drawRange.count,
+    );
+    for (let i = first; i + 2 < end; i += 3) {
+      let polygon = (mirrored ? [0, 2, 1] : [0, 1, 2]).map((j) => {
+        const v = index ? index.getX(i + j) : i + j;
+        return attributes.flatMap((attribute) =>
+          Array.from({ length: attribute.itemSize }, (_, k) => attribute.getComponent(v, k)),
+        );
+      });
+      for (const [axis, edge, sign] of [
+        [0, 0, 1],
+        [0, size, -1],
+        [2, 0, 1],
+        [2, size, -1],
+      ] as const) {
+        const input = polygon;
+        polygon = [];
+        for (let j = 0; j < input.length; j++) {
+          const a = input[j] as number[],
+            b = input[(j + 1) % input.length] as number[];
+          const da = ((a[axis] as number) - edge) * sign,
+            db = ((b[axis] as number) - edge) * sign;
+          if (da >= 0) polygon.push(a);
+          if (da >= 0 !== db >= 0) {
+            const t = da / (da - db);
+            const cut = a.map((v, k) => v + ((b[k] as number) - v) * t);
+            cut[axis] = edge;
+            polygon.push(cut);
+          }
+        }
+      }
+      for (let j = 1; j + 1 < polygon.length; j++)
+        for (const p of [polygon[0], polygon[j], polygon[j + 1]] as number[][]) {
+          let offset = 0;
+          attributes.forEach((attribute, k) => {
+            (arrays[k] as number[]).push(...p.slice(offset, offset + attribute.itemSize));
+            offset += attribute.itemSize;
+          });
+        }
+    }
+    const emitted = (arrays[0] as number[]).length / 3 - start;
+    if (emitted > 0) result.addGroup(start, emitted, group.materialIndex);
+  }
+  geometry.dispose();
+  names.forEach((name, i) => {
+    result.setAttribute(
+      name,
+      new THREE.Float32BufferAttribute(
+        arrays[i] as number[],
+        (attributes[i] as THREE.BufferAttribute).itemSize,
+      ),
+    );
+  });
+  if (result.getAttribute('normal')) result.normalizeNormals();
+  const tangents = result.getAttribute('tangent');
+  if (tangents) {
+    const direction = new THREE.Vector3();
+    for (let i = 0; i < tangents.count; i++) {
+      direction.fromBufferAttribute(tangents, i).normalize();
+      tangents.setXYZ(i, direction.x, direction.y, direction.z);
+      if (mirrored) tangents.setW(i, -tangents.getW(i));
+    }
+  }
+  result.computeBoundingBox();
+  result.computeBoundingSphere();
+  return result;
+}

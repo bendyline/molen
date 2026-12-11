@@ -1,14 +1,14 @@
 # Jakarta Library exterior review
 
-Reviewed 2026-12-01 using the exposed-concrete study, the architect's site plan and the library agency's public facade photograph. The raised concrete slab, uninterrupted recessed glazing band and stepped roof read from the precinct-facing and aerial views. The gallery view shows glazing behind the open colonnade. The reverse view shows the service-side concrete shell and regular openings. The four authored detail levels preserve the roof notes, open ground level and dark frontage. Fins and patterned shade panels emerge at street and closeup scale.
+The December 10, 2026 model revision follows the measured 202.16 × 13.65 m main building outline, with the long axis running southwest to northeast. Official design-model photography and current aerial imagery show the narrow planted roof steps in the southwest half, followed by a long taller block. The dark screened library floors sit over the open southwest concrete galleries. The northeast end rises above the native arts campus. [Municipal design exhibition](https://m.beritajakarta.id/potret-jakarta/album/11212/pameran-revitalisasi-tim-by-andra-matin) · [Built ground-level views](https://travel.detik.com/fototravel/d-6153206/lihat-nih-wajah-baru-tim-lebih-instagramable-dan-ramah-lingkungan)
 
 | Authored level | Triangles |
 |---|---:|
-| Skyline | 900 |
-| District | 1,716 |
-| Street | 3,604 |
-| Closeup | 4,184 |
+| Skyline | 798 |
+| District | 2,434 |
+| Street | 3,512 |
+| Closeup | 4,464 |
 
-Deterministic source regeneration reproduced SHA-256 `b1812daa711a41ef3c833ede171da890f42266a34297b54a1b8c579e26a65b34`. The staged CLI import verified model SHA-256 `ba723749dfad990e7127d9bbefadf7b4a9290dbd62795fd6914df019e42bffdd`. The scene validated and completed 30 ticks. The shared concrete and painted-metal bindings passed import. The eight offline views use embedded fallback colors. Molen browser lighting and graph appearance remain to be checked.
+Deterministic source regeneration reproduced SHA-256 `7479295fef719a337eec8e8f140ac34ce701572034c4158cb155ea3024abfa02`. Each runtime tier exceeds 99.8% footprint intersection over union on a 0.15 m projection grid. Nine clearance rays through the southwest galleries reach the recessed wall in district, street and closeup. The footprint mask intersects no independent native building. The glTF validator and strict medium-fi budget pass for all four tiers.
 
-The named OSM point and operating library listing identify the Cikini library. The library slab is on the north side of the arts campus, with its prominent glazed face toward the courtyard and lawn. The placement uses a provisional south-facing heading. Local cache lacks the corresponding standard terrain raster and verified building vector. Fit of the ground floor, exact slab centre and roof bearing await a native Earth review. The source dimensions are approximate. Cikini is outside Indonesia's listed World Heritage properties.
+The approved placement uses the measured long-wall orientation and a 6.85 m absolute datum. In settled World Explorer the grade rises from about 7 m near the southwest gallery to about 14 m at the northeast end. The updated screen wraps both ends, and some distant fins blend into one dark band at grazing angles. The patched southwest paving follows the documented walk outside the independent parking building. The estimated peak height is 50.8 m. [Occupied map way](https://www.openstreetmap.org/way/1089094598) · [Native review](native-placement-review.json)

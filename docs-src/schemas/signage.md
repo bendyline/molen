@@ -1,4 +1,4 @@
-# Regional signage (`molen/signage@1`)
+# Regional signage (`molen/signage@2`)
 
 Where signs go and what free-standing ones show, by region: storefront sign forms, roadside boards, board content, fictional telephone ranges.
 
@@ -6,7 +6,7 @@ Where signs go and what free-standing ones show, by region: storefront sign form
 
 ```json
 {
-  "format": "molen/signage@1",
+  "format": "molen/signage@2",
   "version": 1,
   "profiles": {
     "neutral": {
@@ -65,7 +65,10 @@ Where signs go and what free-standing ones show, by region: storefront sign form
   "properties": {
     "format": {
       "type": "string",
-      "const": "molen/signage@1"
+      "enum": [
+        "molen/signage@2",
+        "molen/signage@1"
+      ]
     },
     "version": {
       "type": "integer",
@@ -277,6 +280,27 @@ Where signs go and what free-standing ones show, by region: storefront sign form
                   "imperial",
                   "yards"
                 ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "night": {
+            "type": "object",
+            "properties": {
+              "neon": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "animated": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "digital": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
               }
             },
             "additionalProperties": false

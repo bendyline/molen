@@ -111,6 +111,31 @@ describe('earth vehicles', () => {
     }
   });
 
+  it('gives a crowd’s cars (a street’s curbs) their models from nearer, with the same hysteresis', async () => {
+    vi.useFakeTimers({ toFake: ['performance'] });
+    const { tile, placements, vehicles } = setup();
+    // The same car, offered only near the observer, as a surface tile's curbside cars are.
+    tile.userData.vehicles = [];
+    tile.userData.vehiclesNear = () => placements;
+    try {
+      // A lot car 35 m off has its model; this one does not.
+      vehicles.sync(300, [1000, 1.7, 2035]);
+      await Promise.resolve();
+      expect(vehicles.object.children).toHaveLength(0);
+      vehicles.sync(600, [1000, 1.7, 2010]);
+      await Promise.resolve();
+      const model = vehicles.object.children[0];
+      expect(model).toBeDefined();
+      vehicles.sync(900, [1000, 1.7, 2016]);
+      expect(vehicles.object.children[0]).toBe(model);
+      vehicles.sync(1200, [1000, 1.7, 2020]);
+      expect(vehicles.object.children).toHaveLength(0);
+    } finally {
+      vehicles.dispose();
+      vi.useRealTimers();
+    }
+  });
+
   it('refreshes parked support after streaming changes and aligns both axles to the road', async () => {
     vi.useFakeTimers({ toFake: ['performance'] });
     const root = new THREE.Group();
@@ -454,6 +479,26 @@ describe('earth vehicles', () => {
     expect(vehicles.enter(walker)).toBe(true);
     expect(vehicles.mountedId).toBe(car);
     expect(vehicles.trafficSolids()).toEqual([]);
+    vehicles.dispose();
+  });
+  it('takes over a stopped traffic car whose side stands over the curb', () => {
+    const { root, vehicles } = setup();
+    // A raised sidewalk whose face runs 0.2 m inside the sedan's right side (+z), above its sills:
+    // a lane beside a parking curb can put a wide car there.
+    const sidewalk = new THREE.Mesh(new THREE.BoxGeometry(10, 0.6, 1.3));
+    sidewalk.position.set(1000, 0.3, 2021.35);
+    root.add(sidewalk);
+    root.updateMatrixWorld(true);
+    const walker = traffic(vehicles);
+    // A car that is not there yet still needs the room.
+    expect(vehicles.spawn(SEDAN, [1000, 0, 2020], Math.PI / 2)).toBeUndefined();
+    expect(vehicles.message).toBe('No room for a car here');
+    // The one drawn there is taken as it stands.
+    expect(vehicles.openDoor(walker)).toBe(true);
+    const car = vehicles.nearest(walker) as string;
+    expect(car).not.toBe(TRAFFIC);
+    expect(vehicles.enter(walker)).toBe(true);
+    expect(vehicles.mountedId).toBe(car);
     vehicles.dispose();
   });
   it('keeps a taken traffic car on a road raised above the sampled terrain', async () => {

@@ -109,7 +109,10 @@ test('a source bundle may name its references, and no checkout has to hold them'
   await checkSourceBundles({ root, log: quiet });
   // Everything else is still required, and still has to be named.
   await rm(join(root, notes));
-  await assert.rejects(checkSourceBundles({ root, log: quiet }), /ENOENT.*provenance\.json/);
+  await assert.rejects(
+    checkSourceBundles({ root, log: quiet }),
+    /listed source files do not exist: references\/provenance\.json$/,
+  );
   await put(root, notes, '{}');
   await put(root, `${seattle}/plan-controls.json`, '{}');
   await assert.rejects(

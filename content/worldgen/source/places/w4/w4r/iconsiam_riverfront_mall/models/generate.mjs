@@ -30,6 +30,8 @@ const {
   module,
   anchor,
   heading,
+  elevation,
+  datum,
   headingBasis,
   brief,
   facts,
@@ -60,6 +62,18 @@ const mesh = builder.finalize();
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const nativeReviewPath = 'native-placement-review.json';
+const nativeReview = await readOptionalJson(resolve(dir, nativeReviewPath));
+const reviewed =
+  nativeReview?.status === 'approved-preview' &&
+  nativeReview.asset === assetId &&
+  nativeReview.sourceHash === sha256 &&
+  Array.isArray(nativeReview.site?.anchor) &&
+  nativeReview.site.anchor.length === anchor.length &&
+  nativeReview.site.anchor.every((coordinate, axis) => coordinate === anchor[axis]) &&
+  nativeReview.site.heading === heading &&
+  nativeReview.site.elevation === elevation &&
+  nativeReview.site.datum === datum;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const shared = materials.flatMap((material) =>
@@ -73,7 +87,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert.equal(min[1], Math.fround(-2.35));
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -123,9 +137,11 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor,
     heading,
+    elevation,
+    datum,
     groundModelY: 0,
     source: mapSource,
     note: headingBasis,
@@ -143,7 +159,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -228,6 +244,7 @@ await json('source.json', {
         'reference-rights/sources.json',
         'preview.png',
         'review.md',
+        ...(nativeReview ? [nativeReviewPath] : []),
         ...(previous?.files.documents ?? []),
       ]),
     ],

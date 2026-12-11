@@ -63,7 +63,9 @@ beforeAll(async () => {
   builtStylePath = (await buildPack(styleDir, { outDir: join(dir, 'packs') })).path;
   process.env.MOLEN_PACKS = [styleDir, join(CONTENT, 'earth')].join(delimiter);
   process.env.MOLEN_CACHE_DIR = join(dir, 'cache');
-});
+  // Copying and packing thousands of files took about 30 s alone on Windows on 12-03. The limits
+  // below are 2-3x each test's time alone then, and they grow with the catalog.
+}, 90_000);
 afterAll(async () => {
   if (dir) await rm(dir, { recursive: true, force: true });
   if (previousPacks === undefined) delete process.env.MOLEN_PACKS;
@@ -106,7 +108,7 @@ describe('worldgen pack helpers', () => {
     const input = batchInputFromDoc(doc, pack, { styleId: 'molen.worldgen.fantasy.hall' });
     expect(input.buildings.every((b) => b.style === 'molen.worldgen.fantasy.hall')).toBe(true);
     expect(() => batchInputFromDoc(doc, pack, { styleId: 'nope' })).toThrow('not in the pack');
-  });
+  }, 60_000); // 19 s alone.
 
   it('loads a style pack from a pack directory or a built pack, and names the fix without one', async () => {
     const fromDir = await loadStylePackFromDisk(styleDir);
@@ -127,7 +129,7 @@ describe('worldgen pack helpers', () => {
     } finally {
       process.env.MOLEN_PACKS = saved;
     }
-  });
+  }, 90_000); // 30 s alone.
 
   it('parses outlines and rejects malformed ones', () => {
     expect(parseOutline('0,0; 10,0 ;10,8;0,8')).toEqual([
@@ -167,7 +169,7 @@ describe('worldgen bake', () => {
       force: true,
     });
     expect(again.hash).toBe(r.hash);
-  }, 60_000);
+  }, 120_000); // 38 s alone.
 
   it('bakes one outline with a forced style and reports errors', async () => {
     const r = await bakeWorldgen({
@@ -183,7 +185,7 @@ describe('worldgen bake', () => {
     expect(missing.error).toContain('--style');
     const bad = await bakeWorldgen({ outDir: join(dir, 'x') });
     expect(bad.ok).toBe(false);
-  }, 60_000);
+  }, 150_000); // 58 s alone.
 });
 
 describe('worldgen stats', () => {
@@ -207,5 +209,5 @@ describe('worldgen stats', () => {
     expect(fixed.hash).not.toBe(r.hash);
     const missing = await worldgenStats({ packagePath: SAMMAMISH, tile: '3/1/1' });
     expect(missing.ok).toBe(false);
-  }, 120_000);
+  }, 180_000); // 76 s alone.
 });

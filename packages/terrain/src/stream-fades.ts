@@ -1,0 +1,184 @@
+/**
+ * Screen-door fades for a terrain stream's tile layers: detail changing hands between levels, and
+ * layers arriving or leaving, dissolve over a few hundred milliseconds instead of popping.
+ *
+ * The pyramid stream decides which tiles' layers are on screen in each visibility pass; this
+ * applies the changes. A pass's changes fade together, from one start: the layers leaving keep
+ * drawing as they fade out and the layers arriving fade in, through complementary screen-door
+ * twins of their materials (molen-client's `LodFade`), so a parent tile's buildings and the
+ * buildings of the four tiles replacing it share every pixel between them and never show both or
+ * neither. A tile whose layer is fading out stays on screen (`lingers`) until the fade ends.
+ *
+ * All or nothing: a pass fades only when every object it changes can fade now (`lodFadeReady`,
+ * which starts building the twins it lacks; `warm` starts them as soon as a layer is prepared);
+ * otherwise its changes apply at once, as without fades. Meshes that can never fade (added to a
+ * layer after it was prepared, with a program no twin was built for) do not hold a pass back:
+ * they draw whole through its fade. A layer fading one way and wanted the other way cuts its fade: one fading out shows
+ * again whole, one fading in goes at once.
+ *
+ * Related: pyramid-stream.ts (the visibility passes and `updateTransitions`, which calls `step`),
+ * molen-client's three/lod-fade.ts (the twins and the shader test), docs-src/guide/terrain.md.
+ * Gotcha: ground covers (`TERRAIN_COVERS_GROUND`) fading in must not hide the bare surface under
+ * them yet; the stream asks `fadingIn` before masking it.
+ */
+import {
+  LodFade,
+  lodFadeReady,
+  markLodFadeVariants,
+  RENDER_MATRICES_STALE,
+} from '@bendyline/molen-client/instancing';
+import type * as THREE from 'three';
+
+interface Change {
+  object: THREE.Object3D;
+  visible: boolean;
+  key: string;
+  /** The tile's root, a render group whose kept draw list must be walked again. */
+  root: THREE.Object3D;
+}
+
+interface Active {
+  fade: LodFade;
+  key: string;
+  root: THREE.Object3D;
+}
+
+export class TerrainLayerFades {
+  private readonly active = new Map<THREE.Object3D, Active>();
+  /** Objects fading out, by tile key. */
+  private readonly leaving = new Map<string, number>();
+  /** Objects each fade still draws: a fade left with none gives its twins back. */
+  private readonly members = new Map<LodFade, number>();
+  private pending: Change[] = [];
+
+  constructor(readonly durationMs: number) {}
+
+  /** Whether fades are on at all. */
+  get enabled(): boolean {
+    return this.durationMs > 0;
+  }
+
+  /** Layers drawn by a fade now. */
+  get size(): number {
+    return this.active.size;
+  }
+
+  /** Mark a layer object for its twins to be built ahead, before a renderer prepares it. */
+  prepare(object: THREE.Object3D): void {
+    if (this.enabled) markLodFadeVariants(object);
+  }
+
+  /** Start building a prepared layer object's twins, so they are ready by its first change. */
+  warm(object: THREE.Object3D): void {
+    if (this.enabled) lodFadeReady(object);
+  }
+
+  /** Whether a layer of tile `key` is fading out, which keeps the tile on screen. */
+  lingers(key: string): boolean {
+    return (this.leaving.get(key) ?? 0) > 0;
+  }
+
+  /** Whether `object` is fading in. */
+  fadingIn(object: THREE.Object3D): boolean {
+    return this.active.get(object)?.fade.direction === 'in';
+  }
+
+  /** Ask for `object` (a layer of tile `key`, under `root`) to be shown or hidden by `commit`. */
+  request(object: THREE.Object3D, visible: boolean, key: string, root: THREE.Object3D): void {
+    const running = this.active.get(object);
+    if (running !== undefined) {
+      if ((running.fade.direction === 'in') === visible) return;
+      // Turned back: a layer fading out shows whole again, one fading in goes at once.
+      this.forget(object);
+      if (visible) return;
+      object.visible = false;
+      root.userData[RENDER_MATRICES_STALE] = true;
+      return;
+    }
+    if (object.visible === visible) return;
+    this.pending.push({ object, visible, key, root });
+  }
+
+  /**
+   * Apply the changes requested since the last commit: faded together when all of them can fade,
+   * else at once. Returns whether any object's visibility changed.
+   */
+  commit(nowMs: number = performance.now()): boolean {
+    const changes = this.pending;
+    if (changes.length === 0) return false;
+    this.pending = [];
+    const objects = changes.map((change) => change.object);
+    if (!this.enabled || !lodFadeReady(objects, { skipUnfadeable: true })) {
+      for (const { object, visible } of changes) object.visible = visible;
+      return true;
+    }
+    let fadeIn: LodFade | undefined;
+    let fadeOut: LodFade | undefined;
+    for (const { object, visible, key, root } of changes) {
+      let fade: LodFade;
+      if (visible) {
+        fadeIn ??= new LodFade('in', nowMs, this.durationMs);
+        fade = fadeIn;
+        object.visible = true;
+      } else {
+        fadeOut ??= new LodFade('out', nowMs, this.durationMs);
+        fade = fadeOut;
+        this.leaving.set(key, (this.leaving.get(key) ?? 0) + 1);
+      }
+      // Meshes that can never fade (added after the layer was prepared) draw whole meanwhile.
+      fade.attach(object, { builtOnly: true });
+      this.active.set(object, { fade, key, root });
+      this.members.set(fade, (this.members.get(fade) ?? 0) + 1);
+      // Drawn from a kept list, the tile would show its old materials until its next walk.
+      root.userData[RENDER_MATRICES_STALE] = true;
+    }
+    return true;
+  }
+
+  /**
+   * End the fades that are done: layers faded out are hidden. Returns the keys of the tiles whose
+   * layers changed, for the stream to settle what they show.
+   */
+  step(nowMs: number = performance.now()): Set<string> {
+    const touched = new Set<string>();
+    if (this.active.size === 0) return touched;
+    for (const [object, entry] of this.active) {
+      if (!entry.fade.done(nowMs)) continue;
+      if (entry.fade.direction === 'out') object.visible = false;
+      this.forget(object);
+      touched.add(entry.key);
+    }
+    return touched;
+  }
+
+  /** Take `object` out of its fade at once (it is being replaced, dropped or disposed). */
+  forget(object: THREE.Object3D): void {
+    const entry = this.active.get(object);
+    if (entry === undefined) return;
+    this.active.delete(object);
+    entry.fade.release(object);
+    entry.root.userData[RENDER_MATRICES_STALE] = true;
+    const left = (this.members.get(entry.fade) ?? 1) - 1;
+    if (left > 0) this.members.set(entry.fade, left);
+    else {
+      this.members.delete(entry.fade);
+      entry.fade.detach();
+    }
+    if (entry.fade.direction === 'out') {
+      const count = (this.leaving.get(entry.key) ?? 1) - 1;
+      if (count > 0) this.leaving.set(entry.key, count);
+      else this.leaving.delete(entry.key);
+    }
+  }
+
+  /** Take every layer of tile `key` out of its fade at once. */
+  forgetTile(key: string): void {
+    for (const [object, entry] of this.active) if (entry.key === key) this.forget(object);
+    this.pending = this.pending.filter((change) => change.key !== key);
+  }
+
+  dispose(): void {
+    for (const object of [...this.active.keys()]) this.forget(object);
+    this.pending = [];
+  }
+}

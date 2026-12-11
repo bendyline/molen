@@ -10,7 +10,7 @@ import {
   tirePeakAngle,
   tirePeakRatio,
 } from '../src/dynamics/wheel';
-import { strutReach } from '../src/vehicle-wheels';
+import { strutReach, wheelsGeometry } from '../src/vehicle-wheels';
 import {
   initialVehicleState,
   stepVehicle,
@@ -681,6 +681,25 @@ describe('each wheel on its own road', () => {
       }
   });
 
+  it('takes a curb met at 36 km/h on its struts and tires, without leaving the road', () => {
+    // A 15 cm curb met square at 10 m/s closes the front struts solid. Past that the tires
+    // squash, by more on a truck's big wheels than a car's. Without their give the corner rose
+    // at the curb's full rate, and the car or the truck left the road for most of a second.
+    const truck = molenVehicle('molen.entities.vehicle.box_truck').spec;
+    const curb: VehicleEnvironment = { groundHeight: (_x, z) => (z > 20 ? 0.15 : 0) };
+    for (const spec of [sedan, truck]) {
+      let free = 0;
+      let spent = false;
+      const end = drive(4, holding(10), rolling(10), spec, curb, (result) => {
+        if (result.state.freeBody) free++;
+        if (result.state.wheelSpent) spent = true;
+      });
+      expect(spent).toBe(true);
+      expect(free).toBe(0);
+      expect(end.transform.pos[1]).toBeCloseTo(0.15, 1);
+    }
+  });
+
   it('pulls up an edge from a standstill on its tires, taller than its step limit, but not a wall', () => {
     // A pickup parked with its front tires 0.6 m short of an edge: 28 cm, as between a lawn or
     // a planting strip and the graded street beside it, then 45 cm, a wall at its axles. Its
@@ -776,9 +795,11 @@ describe('each wheel on its own road', () => {
       if (result.state.wheelSpent) spent = true;
       if (result.state.freeBody) free++;
     });
-    // No strut closes past its stop, however hard the road comes up.
+    // No strut closes past its stop and its tire's give, however hard the road comes up.
     expect(most).toBeGreaterThan(stop);
-    expect(most).toBeLessThanOrEqual(1.5 * stop + 1e-4);
+    expect(most).toBeLessThanOrEqual(
+      1.5 * stop + wheelsGeometry(sedan, sedan.mass).tireGive + 1e-4,
+    );
     expect(spent).toBe(true);
     // It is still a car on that road, climbing it, at its ride height again.
     expect(free).toBe(0);

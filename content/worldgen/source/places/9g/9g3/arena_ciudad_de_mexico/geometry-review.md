@@ -1,5 +1,17 @@
 # Arena Ciudad de México geometry review
 
+## Native model and placement · 2026-12-10
+
+OpenStreetMap way 284698840 and overhead imagery establish the stepped rectangular envelope and pale low-pitched roof. The signed +Z axis faces the dark screen above the glazed Avenida de las Granjas entrance. KMD’s photographs show the patterned silver side and recessed teal-gray glass. The venue appears in the preview with its exterior screen unlit.
+
+The arena-only cutout covers more than 99.9% of each native building fragment and clears all neighboring building footprints across four imported detail levels. The parking, west annex, avenue and rail remain independently mapped. The native render uses two tile-clipped pieces at the 2,242.2 m model datum.
+
+The tighter Granjas stair uses eleven 150 mm risers at street detail and sits on a scoped finished forecourt. The sloped Rosario landing meets the higher west paving. The final sunny overview, Granjas stairs and Rosario landing all settled and were visually reviewed. Source generation and imported detail levels verified at 488 skyline, 1,614 district and 3,562 street and closeup triangles.
+
+The [native placement review](native-placement-review.json) records the model, site and terrain hashes, frame controls and measured clearances. The [summary preview](preview.png) shows the final sunny overview. Threshold slopes and panel dimensions are visual estimates.
+
+## Standalone model review · 2026-12-01
+
 Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The plaza view checks a tall glazed entrance beneath dark LED cladding, metallic bands and a sloped roof. The alternate angle shows the low service envelope and the roof form. The parking structures and event branding are outside scope.
 
 The national cultural registry gives 45 m height and 6,500 m² exterior LED surface for the venue. The exterior mesh uses observed material and roof relationships rather than claiming measured spans.

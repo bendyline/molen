@@ -78,7 +78,10 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   (`packages/worldgen/scripts/generate-*.mjs`) skip the string-concatenation rule as a family:
   most are recipes, and every one is an asset-build job whose edit reruns it and moves the bundle
   key. Measured dimensions Biome mistakes for math constants (`0.434` m read as `LOG10E`) are
-  waived per file, as are false accumulating-spread reports on two-point `reduce` pairs.
+  waived per file, as are false accumulating-spread reports on two-point `reduce` pairs. So is
+  any other finding in a captured model whose fix would leave its geometry unchanged, rule by
+  rule: an over-long literal that parses to the same double (`noPrecisionLoss`), a comma
+  operator, a boolean ternary.
 - **Build before typecheck/test.** Packages import each other's `dist`. Use the root scripts
   (`pnpm typecheck`, `pnpm test:unit`) which rebuild the library packages first via `pre*`
   hooks, or run `pnpm -r --filter './packages/**' build` before invoking `tsc`/`vitest`

@@ -119,13 +119,52 @@
         "hash": "sha256:b4c833f6912f84181eb48568a5b43a9d956c0e2d2a7d36157a14884a6f147cc8"
       }
     ],
-    "notes": "The skyline uses six existing graphs. District, street and close-up each use seven. Each graph resolves once per viewer session. All levels use metric UVs and linear vertex colors."
+    "notes": "The skyline uses six existing graphs. District, street and close-up each use seven. Each graph resolves once per viewer session. All levels use metric UVs and linear vertex colors.",
+    "colorReview": {
+      "status": "passed",
+      "reviewedOn": "2026-12-06",
+      "inputHash": "sha256:efdcd18034570afa0cc1890e3429f0764824f41d9e8c3ead8bad3cc0c281bdb2",
+      "walls": "Pale ochre and cream plaster with an off-white church drum and carved trim.",
+      "roof": "Warm terracotta wing roofs and contrasting gray-green copper on the church and tower caps.",
+      "accents": "Bright pale cornices, dark window recesses and gray masonry at the cliff foundation.",
+      "comparisons": [
+        "The same relation of warm tile, pale walls and cooler copper reads in the daylight aerial photos and the native review across all four levels.",
+        "The model’s copper leans more sage than the blue-gray highlights in the photos. Tile and aged stone variation are simplified at medium fidelity."
+      ],
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Melk_Abbey_(view_from_the_southwest).jpg",
+        "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Melk_Abbey_(view_from_the_southeast).jpg"
+      ],
+      "inspectedFrames": [
+        {
+          "path": "site-preview.png",
+          "hash": "sha256:5697cab2ed31c711e1e39985fadcfffb9f4d5d692ad43ad43b6e0cae230bc28a"
+        },
+        {
+          "path": "medium-fi/transition-skyline.png",
+          "hash": "sha256:f5f6177efd1a2b81c3ad88f4de842237cbcbc4960c576a6959c2f275412f06eb"
+        },
+        {
+          "path": "medium-fi/transition-district.png",
+          "hash": "sha256:2d2040225309eb9583daad6ddce0b08ec9992a1d73430e305a1cbf4f535eccc3"
+        },
+        {
+          "path": "medium-fi/transition-street.png",
+          "hash": "sha256:b4c833f6912f84181eb48568a5b43a9d956c0e2d2a7d36157a14884a6f147cc8"
+        },
+        {
+          "path": "medium-fi/transition-closeup.png",
+          "hash": "sha256:364c4c0db3092996100fc78435ab466a67272b8b1d70ee440ed9e3612fb4ed11"
+        }
+      ]
+    }
   },
   "geographicReview": {
     "status": "passed",
     "inputHash": "sha256:efdcd18034570afa0cc1890e3429f0764824f41d9e8c3ead8bad3cc0c281bdb2",
     "placementHash": "sha256:bab90efd59ab6c5e5a676e91b94dd230f178b3a85cf8aec8b4387899cd931a43",
-    "notes": "Q660082 and OSM relation 274990 identify the mapped abbey perimeter. The paired towers face the west terrace. The east gate and inner passage follow the mapped pedestrian path. Façade details, roof pitches and exposed foundation heights are visual approximations from ordinary aerial photographs, mapped building parts and standard Terrarium. The model covers the connected exterior and pedestrian entries. The slope at the west terrace is represented with its masonry foundation. Physical-device timings are unmeasured."
+    "notes": "Q660082 and OSM relation 274990 identify the mapped abbey perimeter. The paired towers face the west terrace. The east gate and inner passage follow the mapped pedestrian path. Façade details, roof pitches and exposed foundation heights are visual approximations from ordinary aerial photographs, mapped building parts and standard Terrarium. The model covers the connected exterior and pedestrian entries. The slope at the west terrace is represented with its masonry foundation. Physical-device timings are unmeasured.",
+    "placementId": "melk.abbey"
   },
   "fidelityReview": {
     "status": "passed",
@@ -689,7 +728,8 @@
       "Six exact current GLBs validated with zero errors, warnings, and embedded images.",
       "The source master rebuilds byte for byte.",
       "38 current renders inspected. The authored structure unloads and the mapped shell remains available if loading fails."
-    ]
+    ],
+    "status": "passed"
   },
   "runtimeLodReview": {
     "status": "passed",

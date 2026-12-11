@@ -6,45 +6,49 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -99.19484,
-    "latitude": 19.4248
+    "longitude": -99.194842994,
+    "latitude": 19.424980732
   },
-  "visualBrief": "Monumental warm concrete portal with a deep glazed lobby, two round columns and broad stairs climbing from Paseo de la Reforma.",
+  "visualBrief": "Straight beige concrete portal with two cylindrical piers, glazed foyer, pale fan roof and two broad stair flights from Paseo de la Reforma.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces Paseo de la Reforma and the Polanco hotel frontage roughly northeast."
+    "origin": "Lower Reforma stair datum",
+    "note": "Local +Z faces northwest over the Reforma forecourt."
   },
   "sourceFacts": {
     "reopened": 1991,
     "capacity": 10000,
     "porticoLengthMeters": 100,
-    "entryRiseMeters": 5
+    "entryRiseMeters": 5,
+    "facadeWidthMeters": 129,
+    "porticoPiers": 2
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale mesh fitted to the mapped enclosure and roof, checked against daylight aerial and frontal photographs.",
   "referencePages": [
+    "https://www.gob.mx/cultura/prensa/manejo-de-la-escala-monumental-el-concreto-y-el-libre-emplazamiento-parte-del-legado-de-teodoro-gonzalez-de-leon?idiom=es-MX",
+    "https://commons.wikimedia.org/wiki/File:Auditorio_Nacional_(M%C3%A9xico)_-_Fachada.JPG",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=889463839705",
     "https://sic.cultura.gob.mx/ficha.php?table=auditorio&table_id=741",
     "https://www.auditorio.com.mx/acerca-del-auditorio-nacional/historia-del-auditorio-nacional.html",
     "https://mapcarta.com/N6588005943",
     "https://mam.inba.gob.mx/descargas/publicaciones/RUTAS_BRUTALISTAS.pdf#page=12",
     "https://s791e5b3e8f119098.jimcontent.com/download/version/1288117162/module/3547532454/name/circuitoarquitectura%5B1%5D.pdf#page=11",
     "https://obras.expansion.mx/arquitectura/2016/09/28/auditorio-nacional-un-titan-con-muchos-secretos?_amp=true",
-    "https://tesiunamdocumentos.dgb.unam.mx/pd2000/279705/279705.pdf#page=134",
-    "https://mapcarta.com/es/37111528",
-    "https://whc.unesco.org/en/statesparties/mx/"
+    "https://tesiunamdocumentos.dgb.unam.mx/pd2000/279705/279705.pdf#page=134"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -99.19484,
-      19.4248
+      -99.194842994,
+      19.424980732
     ],
-    "heading": 2.27,
+    "heading": -3.003405861976117,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/30373468",
     "sourceDocument": "site-reference.json",
-    "note": "The named OSM theater way supplies the draft property point. Government venue documentation and the northeast transit stop sign the Paseo-facing approach. The draft uses an approximate northeast frontage direction pending native outline and stair grade."
+    "note": "The straight portico faces the Reforma forecourt at the mapped northwest edge. The bare-earth INEGI survey and documented five-metre plaza rise govern the entrance; Lunario remains independently mapped."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -60,9 +64,9 @@
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.85
           },
-          "podium": {
+          "footing": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
@@ -72,71 +76,70 @@
             "graph": "metal_painted",
             "slot": "trim",
             "metallic": 0.32,
-            "roughness": 0.57
+            "roughness": 0.58
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.8
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "recessed lobby glass",
+            "name": "olive grey foyer glazing",
             "slot": "window",
-            "metallic": 0.15,
-            "roughness": 0.25
+            "metallic": 0.21,
+            "roughness": 0.37
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior public approach and visible massing. Roof, protected glazing and side-wall heights are visual estimates. INEGI provides surrounding bare-earth elevation and UNAM documents the approximately 5 m difference up to the public landing. Sculpture, lettering and interior fit-out are outside the authored scope."
   ],
   "qaCameras": [
     {
       "name": "reforma-frontage",
       "position": [
-        96,
-        36,
-        133
+        111,
+        79,
+        190
       ],
       "lookAt": [
-        0,
-        10,
-        4
+        -20,
+        12,
+        -9
       ],
       "fov": 45
     },
     {
       "name": "under-the-portico",
       "position": [
-        15,
-        7,
-        78
+        -5,
+        6.85,
+        49
       ],
       "lookAt": [
-        0,
-        14,
-        25
+        -10,
+        9.6,
+        26
       ],
-      "fov": 61
+      "fov": 60
     },
     {
       "name": "rear-structure",
       "position": [
-        -93,
-        81,
-        -102
+        139,
+        65,
+        -148
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        3,
+        8,
+        -25
       ],
       "fov": 47
     }
@@ -145,20 +148,20 @@
     "optimize": false
   },
   "size": [
-    122,
-    31.600000381469727,
-    129.3000030517578
+    156.5736083984375,
+    35.200000047683716,
+    164.90387725830078
   ],
   "actualBounds": {
     "min": [
-      -61,
-      0,
-      -62
+      -88.5999984741211,
+      -1.2000000476837158,
+      -88.10387420654297
     ],
     "max": [
-      61,
-      31.600000381469727,
-      67.30000305175781
+      67.9736099243164,
+      34,
+      76.80000305175781
     ]
   },
   "sharedSurfaces": [
@@ -184,10 +187,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1560,
-    "vertices": 3100,
+    "triangles": 3624,
+    "vertices": 7232,
     "materials": 5,
-    "bytes": 133504,
-    "sha256": "sha256:b7f21a441044fda4f3cf154993c00bfe79290a24fdc78b24af700f43e4857325"
+    "bytes": 307076,
+    "sha256": "sha256:0cd28998c4423be7d2842b2bbad99b5b2bd945aa790a7f2bc8e0a089e36f01fc"
   }
 }

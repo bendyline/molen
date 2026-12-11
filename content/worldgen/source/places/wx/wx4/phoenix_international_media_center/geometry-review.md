@@ -1,22 +1,14 @@
 # Phoenix International Media Center geometry review
 
-The court is visible from the upper camera. The white ribs keep their diagonal grain across the asymmetrical blue outer cage. The taller southern mass and the lower studio leave clear passages at the lifted ends. The CPU preview shows the overall form with the glazing opaque. The runtime model supplies a translucent outer material.
+The measured shell is 117.91 by 119.05 m. Its 61.36 by 45.10 m courtyard is offset south of the outer shell’s midpoint. The taller south volume and lower studio sit inside a translucent shell with white diagonal ribs and lifted east and west passages. The shell follows the measured outlines and published section composition. [Architect’s plan and sections](https://jzgc.cug.edu.cn/__local/4/46/6B/FF6B9D5CC0C8DB5942E42466864_EC90DBFB_119913.pdf?e=.pdf#page=2) · [Completed exterior photographs](https://www.architectmagazine.com/design/buildings/phoenix-international-media-center-designed-by-biad_o/)
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 944 |
+| District | 3,280 |
+| Street | 10,528 |
+| Closeup | 10,528 |
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 7,648 triangles. Byte-exact regeneration passed. `sha256:18896a67c8fad36b2379406dd15c91834687ffbce44e1c97523ca1dc9895de42`. |
-| Imported model | Molen hash verification passed. `sha256:f2a10b8c16d9297dc607d358b75e14d0784bbc3a22dc34f08e50c1e399de2ba6`. |
-| Skyline | 944 triangles. File hash and budget verified. `sha256:29e10f95a7b09d900325f695affee432f02ca81d02f4a59a4746de1f04551b7b`. |
-| District | 3,280 triangles. File hash and budget verified. `sha256:b58e4bc00f826c2f5f6b76a2e110cd3e6c70c147060a38a84f757a81e417c5d1`. |
-| Street | 7,648 triangles. File hash and budget verified. `sha256:5dded71a2456f27aa5ad5e102030a9d0eee4701cd7b8ec4f50760d539f42423f`. |
-| Closeup | 7,648 triangles. File hash and budget verified. `sha256:5dded71a2456f27aa5ad5e102030a9d0eee4701cd7b8ec4f50760d539f42423f`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:713bf042f275a7df957722157cf9d233d948e601b1e73f7b3c0cff4c68fe43e5`. |
+The revised geometry regenerates byte for byte. The targeted runtime import and 30-tick portable scene passed. The source hash is `sha256:747a18aac7f06bdfb9bb06cba18e1829c324274f82cab5192388ede558c6d4bc`, and the runtime hash is `sha256:57e72a515fb83acb725542d953689b81e669904be6d11af07906221351adad3b`. [Preview](preview.png) · [Import report](import-report.json)
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
-
-The southwest Chaoyang Park venue location and the public South Road frontage inform the approximate anchor and bearing. The draft follows the building-side point listed by Aroundus, consistent with the Chinese encyclopedia locality. Published coordinates disagree. The center and exact footprint require a standard-map fit before activation.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+The placement uses the center of the native courtyard, a 42.6 m sea-level datum and a mask restricted to the exact mapped relation. World Explorer confirmed the open shell, seated front approach and paved west passage facing Chaoyang Park. The corrected courtyard grade is 42.42 m. Interior ramps and detailed rainwater landscaping remain simplified. [Site frame](site-reference.json) · [Exact relation](https://www.openstreetmap.org/relation/3134678) · [Signed native review](native-placement-review.json)

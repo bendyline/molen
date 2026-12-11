@@ -57,6 +57,10 @@ describe('fleet model contracts', () => {
       [
         'molen.entities.vehicle.mini_cooper_countryman_2012',
         'molen.entities.vehicle.acura_mdx_2019',
+        'molen.entities.vehicle.mercedes_amg_slc_43_2020',
+        'molen.entities.vehicle.dodge_charger_2020',
+        'molen.entities.vehicle.dodge_ram_1500_1999',
+        'molen.entities.vehicle.dodge_ram_2500_2007',
       ].includes(id);
     expect(sidecar.stats.triangles).toBeLessThanOrEqual(
       (MOLEN_RV_ENTITY_IDS as readonly string[]).includes(id)

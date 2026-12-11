@@ -1,0 +1,349 @@
+{
+  "id": "tripoli_experimental_theatre",
+  "planId": "tripoli_experimental_theatre",
+  "title": "Experimental Theatre, Rachid Karami International Fair",
+  "assetId": "molen.worldgen.structure.tripoli_experimental_theatre",
+  "category": "historic",
+  "quality": "medium-fi-exterior",
+  "fidelityTarget": "medium-fi",
+  "mapFeatureId": "way/685047772",
+  "referenceCoordinate": {
+    "longitude": 35.82575082778931,
+    "latitude": 34.43871136029098
+  },
+  "visualBrief": "The weathered concrete shell of the Experimental Theatre in Oscar Niemeyer’s Tripoli fairgrounds. Its low dome, ground-level dark portals and surface casting joints are drawn at the mapped diameter.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sy/sy1/tripoli_experimental_theatre/models/theatre.mjs",
+    "export": "buildMaster"
+  },
+  "referencePages": [
+    "https://whc.unesco.org/en/list/1702/",
+    "https://whc.unesco.org/document/192804#page=21",
+    "https://www.openstreetmap.org/way/685047772",
+    "https://commons.wikimedia.org/wiki/File:TripoliLebanonFair_OscarNiemeyer_Dome1-RomanDeckert13102018.jpg",
+    "https://www.abc.net.au/news/2023-01-26/yemen-and-lebanon-sites-added-to-unesco-endangered-list/101897368"
+  ],
+  "geographicProposal": {
+    "id": "tripoli-experimental-theatre",
+    "title": "Experimental Theatre, Rachid Karami International Fair",
+    "asset": "molen.worldgen.structure.tripoli_experimental_theatre",
+    "anchor": [
+      35.82575082778931,
+      34.43871136029098
+    ],
+    "heading": 0.7853981633974483,
+    "orientation": "fixed",
+    "datum": "sea-level",
+    "elevation": 3.0519571044349,
+    "bounds": [
+      35.825211690713836,
+      34.43826671572758,
+      35.826289964864785,
+      34.439156002488254
+    ],
+    "minLevel": 14,
+    "status": "source-map-preview",
+    "replaceFootprint": true,
+    "source": "https://www.openstreetmap.org/way/685047772",
+    "buildingCutout": {
+      "outline": [
+        [
+          -15.758288325397842,
+          26.554046633721654
+        ],
+        [
+          -23.942169625119725,
+          19.76316640859076
+        ],
+        [
+          -29.16592364528703,
+          10.708659438566599
+        ],
+        [
+          -31.081300118569096,
+          0.43527653156805
+        ],
+        [
+          -29.340048778952358,
+          -10.012231509754374
+        ],
+        [
+          -24.290419893767474,
+          -19.240863612126773
+        ],
+        [
+          -16.454788861705524,
+          -26.379994106893236
+        ],
+        [
+          -6.877906491673194,
+          -30.38487218909833
+        ],
+        [
+          3.7437266843023735,
+          -30.907247591411405
+        ],
+        [
+          13.84298445796487,
+          -27.772995180167133
+        ],
+        [
+          22.200990889705718,
+          -21.50449035372732
+        ],
+        [
+          27.77299517917931,
+          -13.494734190304943
+        ],
+        [
+          30.558997323422204,
+          -4.440227220939327
+        ],
+        [
+          30.384872189427604,
+          5.136655149422275
+        ],
+        [
+          27.4247449102023,
+          14.365287253111763
+        ],
+        [
+          21.50449035405659,
+          22.026793149862023
+        ],
+        [
+          13.842984457306327,
+          27.598797438018533
+        ],
+        [
+          4.614352354604657,
+          30.558924716914564
+        ],
+        [
+          -6.0072808210416415,
+          30.38479958226142
+        ]
+      ],
+      "minimumCoverage": 0.92,
+      "basis": "Exact Protomaps ring for Concert Hall, the 60 metre experimental theatre. The neighboring 26 metre round structure and intersecting fairgrounds features remain separate."
+    },
+    "note": "Positive Z points southeast toward the documented entrance. The concrete shell is seated on the stock terrain with a contained foundation.",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:74c3a39c78e2054c10393742db07faa1db3b6568aaf3f877adca395f8ba9639d"
+  },
+  "runtimeLodOverlay": {
+    "export": "buildSkyline",
+    "surfaces": {
+      "shell": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "opening": {
+        "slot": "trim",
+        "graph": "concrete_boardformed",
+        "roughness": 0.98
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.87,
+        "metallic": 0.09
+      }
+    },
+    "errorMeters": 0.72,
+    "module": "content/worldgen/source/places/sy/sy1/tripoli_experimental_theatre/models/theatre.mjs",
+    "level": "skyline",
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "opening": {
+            "slot": "trim",
+            "graph": "concrete_boardformed",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.34
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "opening": {
+            "slot": "trim",
+            "graph": "concrete_boardformed",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.105
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "shell": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "opening": {
+            "slot": "trim",
+            "graph": "concrete_boardformed",
+            "roughness": 0.98
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.87,
+            "metallic": 0.09
+          }
+        },
+        "errorMeters": 0.031
+      }
+    }
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "focus": {
+      "center": [
+        0,
+        6,
+        0
+      ]
+    },
+    "terrain": {
+      "descriptor": "terrain-review.terrain.json",
+      "heightmap": "terrain-review.height.png"
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "oblique",
+      "position": [
+        45,
+        23,
+        54
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 45
+    },
+    {
+      "name": "reverse",
+      "position": [
+        -43,
+        12,
+        -56
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "entry",
+      "position": [
+        0.7,
+        2.15,
+        37
+      ],
+      "lookAt": [
+        0,
+        2,
+        28
+      ],
+      "fov": 48
+    },
+    {
+      "name": "closeup",
+      "position": [
+        -9,
+        11,
+        45
+      ],
+      "lookAt": [
+        0,
+        6.7,
+        10
+      ],
+      "fov": 49
+    }
+  ],
+  "limitations": [
+    "The nomination records a concrete shell of approximately 60 metres diameter. The 16.2 m crown height and portal dimensions use published exterior photographs and proportions.",
+    "The model represents the existing shell and two externally visible recesses. The truncated southeastern opening represents the documented basement approach. Below-grade stairs, theatre seating and equipment are outside the exterior scope.",
+    "Warm grey concrete, faded bands and dark frames follow the daylight views. Joint locations and surface marks are interpreted at medium fidelity.",
+    "The stock ground varies by approximately 4 metres around the dome. Its model eave meets this sampled grade with a contained skirt. The adjacent fair buildings, pools, planted areas and paths follow their existing map data."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -30.299999237060547,
+      -0.6526625752449036,
+      -30.299999237060547
+    ],
+    "max": [
+      30.299999237060547,
+      16.200000762939453,
+      31.144086837768555
+    ]
+  },
+  "size": [
+    60.599998474121094,
+    16.852663338184357,
+    61.4440860748291
+  ],
+  "mesh": {
+    "triangles": 10908,
+    "vertices": 21964,
+    "materials": 3,
+    "bytes": 924100,
+    "sha256": "sha256:59641820414c32de27fae3e7f99637bc419a35aae7ac316c2a18c190162a92c1"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    }
+  ]
+}

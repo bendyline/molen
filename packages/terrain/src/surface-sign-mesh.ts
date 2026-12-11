@@ -157,12 +157,35 @@ export function signFontLetters(
 }
 
 /** Lettering as 2D triangles centered on the origin, Y up. */
+/**
+ * Lettered legends already set, per font library: a street's name is on every corner it crosses,
+ * in this tile and the next, and setting it again for each made the same triangles, as arrays of
+ * arrays, every time. Bounded; the oldest set goes first.
+ */
+const lettered = new WeakMap<FontLibrary, Map<string, Float64Array>>();
+const LETTERED_LEGENDS = 512;
+const NO_LETTERS = new Float64Array(0);
+
+/** A legend's triangles, (u, v) for each of their three corners in turn, six numbers a triangle. */
 function letterTriangles(
   value: string,
   fonts: FontLibrary,
   font: string,
   options: { size: number; maxWidth: number; maxHeight: number },
-): [number, number][][] {
+): Float64Array {
+  let legends = lettered.get(fonts);
+  if (legends === undefined) {
+    legends = new Map();
+    lettered.set(fonts, legends);
+  }
+  const key = `${font}\u0000${options.size}\u0000${options.maxWidth}\u0000${options.maxHeight}\u0000${value}`;
+  const known = legends.get(key);
+  if (known !== undefined) {
+    // Most recently used last.
+    legends.delete(key);
+    legends.set(key, known);
+    return known;
+  }
   const mesh = buildTextMesh(value, fonts, {
     font,
     ...options,
@@ -170,15 +193,16 @@ function letterTriangles(
     verticalAlign: 'center',
     maxCharacters: 80,
   });
-  const triangles: [number, number][][] = [];
-  for (let i = 0; i < mesh.indices.length; i += 3) {
-    const points: [number, number][] = [];
+  const triangles = new Float64Array(Math.floor(mesh.indices.length / 3) * 6);
+  for (let i = 0; i + 2 < mesh.indices.length; i += 3) {
     for (let j = 0; j < 3; j++) {
       const index = (mesh.indices[i + j] as number) * 3;
-      points.push([mesh.positions[index] as number, mesh.positions[index + 1] as number]);
+      triangles[(i + j) * 2] = mesh.positions[index] as number;
+      triangles[(i + j) * 2 + 1] = mesh.positions[index + 1] as number;
     }
-    triangles.push(points);
   }
+  legends.set(key, triangles);
+  if (legends.size > LETTERED_LEGENDS) legends.delete(legends.keys().next().value as string);
   return triangles;
 }
 
@@ -225,21 +249,24 @@ function appendStreetNameSign(
       color: THREE.Color,
       mirror: number,
     ): void => {
-      const corners: [number, number][] = [
-        [-w / 2, -h / 2],
-        [w / 2, -h / 2],
-        [w / 2, h / 2],
-        [-w / 2, h / 2],
-      ];
-      target.face(
-        corners.map(
-          ([u, v]) =>
-            [
-              x + nz * u * mirror + nx * depth * mirror,
-              y + v,
-              z - nx * u * mirror + nz * depth * mirror,
-            ] as const,
-        ),
+      // Corners (-w/2, -h/2), (w/2, -h/2), (w/2, h/2), (-w/2, h/2), placed without arrays.
+      const u0 = -w / 2,
+        u1 = w / 2;
+      const v0 = -h / 2,
+        v1 = h / 2;
+      target.quad(
+        x + nz * u0 * mirror + nx * depth * mirror,
+        y + v0,
+        z - nx * u0 * mirror + nz * depth * mirror,
+        x + nz * u1 * mirror + nx * depth * mirror,
+        y + v0,
+        z - nx * u1 * mirror + nz * depth * mirror,
+        x + nz * u1 * mirror + nx * depth * mirror,
+        y + v1,
+        z - nx * u1 * mirror + nz * depth * mirror,
+        x + nz * u0 * mirror + nx * depth * mirror,
+        y + v1,
+        z - nx * u0 * mirror + nz * depth * mirror,
         color,
       );
     };
@@ -250,22 +277,30 @@ function appendStreetNameSign(
             maxWidth: width - size.padding * 2,
             maxHeight: height - border * 4,
           })
-        : [];
+        : NO_LETTERS;
     for (const mirror of twoFaced ? [1, -1] : [1]) {
       quad(builder, width, height, half, edge, mirror);
       quad(builder, width - border * 2, height - border * 2, half + 0.003, panelColor, mirror);
-      for (const triangle of letters)
-        builder.face(
-          triangle.map(
-            ([u, v]) =>
-              [
-                x + nz * u * mirror + nx * (half + 0.007) * mirror,
-                y + v,
-                z - nx * u * mirror + nz * (half + 0.007) * mirror,
-              ] as const,
-          ),
+      for (let t = 0; t + 5 < letters.length; t += 6) {
+        const u0 = letters[t] as number,
+          v0 = letters[t + 1] as number;
+        const u1 = letters[t + 2] as number,
+          v1 = letters[t + 3] as number;
+        const u2 = letters[t + 4] as number,
+          v2 = letters[t + 5] as number;
+        builder.triangle(
+          x + nz * u0 * mirror + nx * (half + 0.007) * mirror,
+          y + v0,
+          z - nx * u0 * mirror + nz * (half + 0.007) * mirror,
+          x + nz * u1 * mirror + nx * (half + 0.007) * mirror,
+          y + v1,
+          z - nx * u1 * mirror + nz * (half + 0.007) * mirror,
+          x + nz * u2 * mirror + nx * (half + 0.007) * mirror,
+          y + v2,
+          z - nx * u2 * mirror + nz * (half + 0.007) * mirror,
           ink,
         );
+      }
     }
     if (!twoFaced) {
       quad(backs, width, height, half, back, -1);

@@ -12,6 +12,8 @@ import { access, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { buildPack } from '@bendyline/molen-pack/node';
 import { buildRegionalPacks } from '../../examples/world-explorer/scripts/build-regional-packs.mjs';
+// By path: the docs site depends on molen-pack only, and this is a build step of the workspace.
+import { withTypeCatalog } from '../../packages/earth/dist/type-catalog.mjs';
 import { parseStructureDirectory } from '../../packages/worldgen-earth/dist/kernel.mjs';
 
 const MODEL_ARCHIVE = /\.models\.(?:g_[0-9a-z]{2}|shared)\.p\d+$/;
@@ -80,7 +82,7 @@ export async function stageContentPacks(
       if (existsSync(build)) {
         execFileSync(process.execPath, [build], { cwd: source, stdio: 'inherit' });
       }
-      const built = await buildPack(source, { outDir });
+      const built = await buildPack(source, { outDir, prepare: withTypeCatalog() });
       packs.push(`${built.manifest.id}@${built.manifest.version}`);
     }
   }

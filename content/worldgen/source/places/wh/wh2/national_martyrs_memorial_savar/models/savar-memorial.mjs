@@ -8,11 +8,12 @@ export const surfaces = {
 };
 
 export const heightMeters = 45.72;
+export const foundationDepthMeters = 2.8;
 const terraceY = 1.02;
 const faces = [0.67, 0.655, 0.608];
 const edges = [0.603, 0.59, 0.55];
-const terrace = [0.43, 0.203, 0.15];
-const pavers = [0.47, 0.23, 0.173];
+const terrace = [0.35, 0.135, 0.091];
+const pavers = [0.4, 0.165, 0.111];
 const ref = 'palette:#ffffff';
 const concreteVariation = [0.96, 1.04, 0.96, 1.04, 0.97, 1.03, 1];
 
@@ -93,7 +94,7 @@ function plinth(out, step) {
     out,
     'brick',
     outline.reverse(),
-    (terraceY * step) / tiers,
+    step === 0 ? -foundationDepthMeters : (terraceY * step) / tiers,
     (terraceY * (step + 1)) / tiers,
     step % 2 === 0 ? terrace : pavers,
   );

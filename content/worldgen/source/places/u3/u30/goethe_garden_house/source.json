@@ -1,0 +1,55 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.goethe_garden_house",
+  "kind": "static-structure",
+  "title": "Goethe’s Garden House, Weimar",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "site-controls.json",
+      "reference-observations.json",
+      "terrain-review.terrain.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.goethe_garden_house",
+        "output": "assets/places/u3/u30/goethe_garden_house/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1bce757e6c2167b55e6d4081ec8ce72987d8677bc31de1417d97027eb408f7a6"
+      }
+    ],
+    "generators": [
+      {
+        "id": "goethe_garden_house",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "house",
+        "path": "models/house.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [
+      {
+        "id": "stock-terrarium-review",
+        "path": "terrain-review.height.png"
+      }
+    ],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "map-frame.json",
+      "import-report.json",
+      "capture-report.json",
+      "shared-capture-report.json",
+      "medium-fi-report.json",
+      "placement-report.json",
+      "qa.json",
+      "preview.png",
+      "site-preview.png",
+      "QA-REVIEW.md"
+    ]
+  }
+}

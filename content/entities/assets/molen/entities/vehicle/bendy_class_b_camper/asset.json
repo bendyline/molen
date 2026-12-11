@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:4905832ce41a21fc98d53ed03be24d5dbf97cc4e4698ac3f126966c08f39554b",
-  "sourceHash": "sha256:7ef72c0e0d5c6d7cac14626e319433e2b1f259bc9d3f5fff65b06e1f989d5481",
+  "hash": "sha256:4e43412929518f398a39f939bbd7c64d9ac8b9c767902594743c688474cd5296",
+  "sourceHash": "sha256:7b1ce4a875528573a421c859cf5bf936752d9b3b56de7f0a88aa2a75fe25461a",
   "bounds": {
     "aabb": {
       "min": [
@@ -18,27 +18,27 @@
       "max": [
         1.2,
         2.91,
-        3.239
+        3.2297
       ]
     },
     "sphere": {
       "center": [
         0,
         1.455,
-        -0.0455
+        -0.0501
       ],
-      "radius": 3.487
+      "radius": 3.4826
     }
   },
   "stats": {
-    "triangles": 26673,
-    "vertices": 41676,
+    "triangles": 25997,
+    "vertices": 40784,
     "meshes": 90,
     "primitives": 90,
     "materials": 28,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 892256
+    "sizeBytes": 873792
   },
   "nodes": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "name": "exterior-fittings-rubber-and-trim",
-      "triangles": 1466
+      "triangles": 1578
     },
     {
       "name": "exterior-fittings-vehicle-paint-and-trim",
@@ -107,11 +107,11 @@
     },
     {
       "name": "front-fascia-rubber-and-trim",
-      "triangles": 1758
+      "triangles": 1412
     },
     {
       "name": "front-fascia-led-optics",
-      "triangles": 72
+      "triangles": 24
     },
     {
       "name": "front-fascia-satin-alloy",
@@ -123,15 +123,15 @@
     },
     {
       "name": "rear-fascia-rubber-and-trim",
-      "triangles": 882
+      "triangles": 536
     },
     {
       "name": "rear-fascia-rear-optics",
       "triangles": 224
     },
     {
-      "name": "rear-fascia-led-optics",
-      "triangles": 52
+      "name": "rear-fascia-reverse-optics",
+      "triangles": 4
     },
     {
       "name": "rear-fascia-satin-alloy",
@@ -558,6 +558,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "reverse-optics",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "tire-rubber",
       "slots": [
         "baseColor"
@@ -571,14 +579,6 @@
         "baseColor"
       ],
       "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "vehicle-paint-and-trim",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": true,
       "alphaMode": "OPAQUE"
     },
     {
@@ -1141,57 +1141,57 @@
         "points": [
           -0.9895,
           0.2302,
-          2.6595,
+          2.6596,
           -0.9895,
           0.2302,
-          3.2348,
+          3.2297,
           -0.9895,
           1.0545,
-          2.6595,
+          2.6596,
           -0.9895,
           1.0545,
-          3.2348,
+          3.2297,
           0.9895,
           0.2302,
-          2.6595,
+          2.6596,
           0.9895,
           0.2302,
-          3.2348,
+          3.2297,
           0.9895,
           1.0545,
-          2.6595,
+          2.6596,
           0.9895,
           1.0545,
-          3.2348
+          3.2297
         ]
       },
       {
         "node": "front-fascia-led-optics",
         "points": [
           -0.7466,
-          0.2427,
+          0.3442,
           3.1368,
           -0.7466,
-          0.2427,
-          3.239,
+          0.3442,
+          3.1716,
           -0.7466,
-          0.3677,
+          0.3662,
           3.1368,
           -0.7466,
-          0.3677,
-          3.239,
+          0.3662,
+          3.1716,
           0.7466,
-          0.2427,
+          0.3442,
           3.1368,
           0.7466,
-          0.2427,
-          3.239,
+          0.3442,
+          3.1716,
           0.7466,
-          0.3677,
+          0.3662,
           3.1368,
           0.7466,
-          0.3677,
-          3.239
+          0.3662,
+          3.1716
         ]
       },
       {
@@ -1257,28 +1257,28 @@
         "points": [
           -0.9802,
           0.2302,
-          -3.2265,
+          -3.223,
           -0.9802,
           0.2302,
-          -2.9125,
+          -2.9126,
           -0.9802,
           1.33,
-          -3.2265,
+          -3.223,
           -0.9802,
           1.33,
-          -2.9125,
+          -2.9126,
           0.9802,
           0.2302,
-          -3.2265,
+          -3.223,
           0.9802,
           0.2302,
-          -2.9125,
+          -2.9126,
           0.9802,
           1.33,
-          -3.2265,
+          -3.223,
           0.9802,
           1.33,
-          -2.9125
+          -2.9126
         ]
       },
       {
@@ -1311,32 +1311,32 @@
         ]
       },
       {
-        "node": "rear-fascia-led-optics",
+        "node": "rear-fascia-reverse-optics",
         "points": [
-          -0.9385,
-          0.2427,
-          -3.2317,
-          -0.9385,
-          0.2427,
-          -3.1279,
-          -0.9385,
-          1.037,
-          -3.2317,
-          -0.9385,
-          1.037,
-          -3.1279,
-          0.9385,
-          0.2427,
-          -3.2317,
-          0.9385,
-          0.2427,
-          -3.1279,
-          0.9385,
-          1.037,
-          -3.2317,
-          0.9385,
-          1.037,
-          -3.1279
+          -0.9539,
+          1.013,
+          -3.158,
+          -0.9539,
+          1.013,
+          -3.1135,
+          -0.9539,
+          1.043,
+          -3.158,
+          -0.9539,
+          1.043,
+          -3.1135,
+          0.9539,
+          1.013,
+          -3.158,
+          0.9539,
+          1.013,
+          -3.1135,
+          0.9539,
+          1.043,
+          -3.158,
+          0.9539,
+          1.043,
+          -3.1135
         ]
       },
       {
@@ -3575,6 +3575,7 @@
     ]
   },
   "extensionsUsed": [
+    "KHR_materials_clearcoat",
     "KHR_materials_emissive_strength",
     "KHR_mesh_quantization"
   ]

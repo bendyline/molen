@@ -1,6 +1,6 @@
 import { weatherProfile } from '@bendyline/molen-schema';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SkyVisual } from '../src/sky/visual';
 import {
   createCloudShadowUniforms,
@@ -8,6 +8,7 @@ import {
   injectCloudShadows,
   installWebGlCloudShadows,
 } from '../src/weather/cloud-shadows';
+import { CloudTextures } from '../src/weather/clouds';
 import { CloudNoise } from '../src/weather/noise';
 import { WeatherVisual } from '../src/weather/visual';
 
@@ -29,7 +30,20 @@ const litShader = (): THREE.WebGLProgramParametersWithUniforms =>
 
 describe('weather rendering', () => {
   it('seeks particles reproducibly, remains anchored when rebased and reuses allocations', () => {
-    const weather = new WeatherVisual(weatherProfile('snow'), { noiseBudgetMs: Infinity });
+    // Snow falling from a stratus deck 1600-2600 m up.
+    const weather = new WeatherVisual(
+      {
+        ...weatherProfile('snow'),
+        clouds: {
+          coverage: 0.94,
+          density: 0.8,
+          baseAltitude: 1600,
+          thickness: 1000,
+          type: 'stratus',
+        },
+      },
+      { noiseBudgetMs: Infinity },
+    );
     const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 50000);
     camera.position.set(15000, 1000, -22000);
     weather.update(20, camera, [0, 0, 0]);
@@ -41,8 +55,8 @@ describe('weather rendering', () => {
     expect(Array.from(geometry.getAttribute('position').array)).toEqual(a);
     const deck = deckOf(weather);
     const uniforms = deck.material.uniforms;
-    const field = (uniforms.cloudField?.value as THREE.Vector4).clone();
-    const shape = (uniforms.cloudShapeUv?.value as THREE.Vector4).clone();
+    const field = (uniforms.cloudMap?.value as THREE.Vector4).clone();
+    const shape = (uniforms.cloudBillowUv?.value as THREE.Vector4).clone();
     camera.position.set(0, 0, 0);
     weather.update(20, camera, [15000, 1000, -22000]);
     expect(geometry.getAttribute('position').getX(0)).toBeCloseTo((a[0] ?? 0) - 15000, 2);
@@ -50,10 +64,10 @@ describe('weather rendering', () => {
     // offsets shift by exactly the rebase, which the rendered positions shift back.
     expect(deck.position.y).toBe(600);
     expect((uniforms.cloudSlab?.value as THREE.Vector4).x).toBe(600);
-    const next = uniforms.cloudField?.value as THREE.Vector4;
+    const next = uniforms.cloudMap?.value as THREE.Vector4;
     expect(wrapped(next.y, field.y + 15000 * field.x)).toBeLessThan(1e-6);
     expect(wrapped(next.z, field.z - 22000 * field.x)).toBeLessThan(1e-6);
-    const nextShape = uniforms.cloudShapeUv?.value as THREE.Vector4;
+    const nextShape = uniforms.cloudBillowUv?.value as THREE.Vector4;
     expect(wrapped(nextShape.z, shape.z + 1000 * shape.x)).toBeLessThan(1e-6);
     weather.setData(weatherProfile('rain'));
     weather.update(20, camera, [15000, 1000, -22000]);
@@ -67,9 +81,11 @@ describe('weather rendering', () => {
     expect(() => weather.update(0, camera, [0, 0, 0])).toThrow(/disposed/);
   });
   it('draws the deck from outside the layer and nested shells from inside it', () => {
-    const weather = new WeatherVisual(weatherProfile('partly-cloudy'), {
-      noiseBudgetMs: Infinity,
-    });
+    // Cumulus 1800-2400 m and cirrus: two layers.
+    const weather = new WeatherVisual(
+      { clouds: { coverage: 0.42, type: 'cumulus', cirrus: 0.3 } },
+      { noiseBudgetMs: Infinity },
+    );
     const camera = new THREE.PerspectiveCamera(60, 1, 1, 80000);
     weather.update(0, camera, [0, 0, 0]);
     // Cumulus and cirrus: two layers.
@@ -88,6 +104,44 @@ describe('weather rendering', () => {
     expect(deckOf(weather).position.y).toBe(2400 - 3000);
     weather.dispose();
   });
+  it('builds cloud noise in the same share of sustained software-rendering frames', () => {
+    const noise = new CloudNoise();
+    const budgets: number[] = [];
+    const build = vi.spyOn(noise, 'build').mockImplementation((_wanted, budget) => {
+      budgets.push(budget);
+      return false;
+    });
+    let time = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => time);
+    const weather = new WeatherVisual(weatherProfile('partly-cloudy'), {
+      textures: new CloudTextures(noise),
+    });
+    const camera = new THREE.PerspectiveCamera(60, 1, 1, 80000);
+    // The volume's noise, then the high sheet's, each frame.
+    const frame = (ms: number): number[] => {
+      time += ms;
+      budgets.length = 0;
+      weather.update(0, camera, [0, 0, 0]);
+      return [...budgets];
+    };
+    try {
+      // 60 frames a second, one 500 ms hitch among them: 3 ms each throughout.
+      for (const ms of [16, 16, 500, 16]) expect(frame(ms)).toEqual([3, 3]);
+      // 350 ms frames: from the third in a row, 3 ms of every 16.7 is 63 ms.
+      const slow = [frame(350), frame(350), frame(350)];
+      expect(slow.slice(0, 2)).toEqual([
+        [3, 3],
+        [3, 3],
+      ]);
+      for (const budget of slow[2] as number[]) expect(budget).toBeCloseTo(63);
+      // Back at an interactive rate, the fixed budget at once.
+      expect(frame(16)).toEqual([3, 3]);
+    } finally {
+      clock.mockRestore();
+      build.mockRestore();
+      weather.dispose();
+    }
+  });
   it('changes cloud work and shadows by quality without rebuilding the material', () => {
     const weather = new WeatherVisual(weatherProfile('partly-cloudy'), {
       noiseBudgetMs: Infinity,
@@ -95,7 +149,7 @@ describe('weather rendering', () => {
     const camera = new THREE.PerspectiveCamera(60, 1, 1, 80000);
     weather.update(0, camera, [0, 0, 0]);
     const material = deckOf(weather).material;
-    const march = material.uniforms.cloudMarch?.value as THREE.Vector4;
+    const march = material.uniforms.cloudVolumeMarch?.value as THREE.Vector4;
     const shadows = createCloudShadowUniforms(new THREE.Texture());
     const steps: number[] = [];
     const active: boolean[] = [];
@@ -111,9 +165,12 @@ describe('weather rendering', () => {
     expect(new Set(steps).size).toBe(4);
     expect(active).toEqual([false, false, true, true]);
     expect(deckOf(weather).material).toBe(material);
-    // Shadows fall where the deck's clouds are: the same field, offset and coverage.
-    expect(shadows.molenCloudField.value.toArray()).toEqual(
-      (material.uniforms.cloudField?.value as THREE.Vector4).toArray(),
+    // Shadows fall where the deck's clouds are: the same map, offset and threshold.
+    expect(shadows.molenCloudCellMap.value.toArray().slice(0, 3)).toEqual(
+      (material.uniforms.cloudMap?.value as THREE.Vector4).toArray().slice(0, 3),
+    );
+    expect(shadows.molenCloudBody.value.toArray()).toEqual(
+      (material.uniforms.cloudBody?.value as THREE.Vector4).toArray(),
     );
     weather.dispose();
   });

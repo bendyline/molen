@@ -141,11 +141,12 @@ export function instrumentGeometry(parent, prefix) {
       const a = modelSignalDisplacement(b, value),
         p = (r) => [-Math.sin(a) * r, Math.cos(a) * r, -0.002];
       d.rod(p(radius * (ticks.includes(value) ? 0.8 : 0.85)), p(radius * 0.91), radius * 0.01, ink);
+      // Dense scales (an airspeed face numbered every 10 kt) take smaller numerals.
       if (ticks.includes(value))
         d.text(
           String(options.tickLabels?.[value] ?? value),
-          p(radius * 0.64),
-          radius * 0.15,
+          p(radius * (options.numeralRadius ?? 0.64)),
+          radius * (options.numeralHeight ?? 0.15),
           Math.PI,
           ink,
           'dial',

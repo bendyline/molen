@@ -1,5 +1,15 @@
 # ICONSIAM riverfront exterior review
 
+## Native placement and exterior · 2026-12-10
+
+The concave mall footprint follows OSM way 680735864 and preserves both residential towers, the Gold Line links, piers and waterways. The public stair and apron sit on a local grade at the 4.1 m sea-level model datum. At the southeast riverfront, the authored terrace leaves the mapped water notch open. The four detail levels and native mall cutout tested clear of all nearby independent mapped polygons.
+
+Daylight photography shows blue-green inclined glazing, warm gold entry frames and the dominant pale gold folded leaf above a glass pavilion. The first native pass verified the silhouette, shore and approach and exposed portal frames partly buried in the glass. The final pass verified six façade-aligned entry surrounds with recessed dark panels and a separately bound translucent upper guard. Bronze and glass are muted for the medium-fi palette. The source and runtime checks verified 924 skyline, 1,560 district, 6,336 street and 10,374 closeup triangles.
+
+The [native placement review](native-placement-review.json) records two final views and four earlier fit views, exact hashes, grade probes and source references. The [summary preview](preview.png) uses the final low river view. Roof proportions and grades are visualization fits to imagery and native data.
+
+## Standalone model review · 2026-12-01
+
 Reviewed 2026-12-01 against the glazing contractor's photographs, operator views and floor plan. The river view shows the double-inclined pleats and alternating bays, gold portals, upper glass band and broad promenade. The overhead view resolves the separate gold roof folds and elevated pavilion. The land-side view shows the stepped roof, perimeter bands and rear access envelope. The close view shows the smaller pleats and lower entrances. All four authored levels preserve the roof crowns, river frontage and terrace. The two closer levels carry the smaller glass pleats and fins.
 
 | Authored level | Triangles |

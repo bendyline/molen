@@ -186,6 +186,42 @@ it('fills angled, conjoining service aisles near a building without requiring a 
   expect(pavement(t)([0.35, 0.25])).toBe(false);
 });
 
+/** Parallel service aisles across x from 0.3 to 0.5, `spacing` apart in tile units. */
+function aisles(count: number, spacing: number, z0 = 0.6): TerrainSemanticPoint[][] {
+  return Array.from({ length: count }, (_, k): TerrainSemanticPoint[] => [
+    [0.3, z0 + k * spacing],
+    [0.5, z0 + k * spacing],
+  ]);
+}
+
+it('paves every gap of a lot that comes last in a tile crowded with service roads', () => {
+  // As around Allegiant Stadium: no mapped site and no building near the aisles, and four hundred
+  // short service stubs ahead of the lot in source order (every pair of them was once compared).
+  const t = createEmptyTerrainSemanticTile();
+  const stubs = Array.from({ length: 400 }, (_, k): TerrainSemanticPoint[] => {
+    const x = 0.05 + (k % 20) * 0.04,
+      z = 0.05 + Math.floor(k / 20) * 0.02;
+    return [
+      [x, z],
+      [x + 0.014, z],
+    ];
+  });
+  t.transportation = [{ class: 'service', lines: [...stubs, ...aisles(12, 0.018)] }];
+  const paved = pavement(t, 1000);
+  for (let k = 0; k < 11; k++) expect(paved([0.4, 0.6 + (k + 0.5) * 0.018]), `gap ${k}`).toBe(true);
+  expect(paved([0.4, 0.5])).toBe(false);
+  expect(paved([0.6, 0.7])).toBe(false);
+});
+
+it('paves holding lanes closer together than an aisle pair', () => {
+  // A ferry holding yard: twenty lanes 4 m apart pair only across 9 m or more.
+  const t = createEmptyTerrainSemanticTile();
+  t.transportation = [{ class: 'service', lines: aisles(20, 0.004) }];
+  const paved = pavement(t, 1000);
+  for (let k = 0; k < 19; k++)
+    expect(paved([0.4, 0.6 + (k + 0.5) * 0.004]), `lane ${k}`).toBe(true);
+});
+
 function courts(): TerrainSemanticTile {
   const t = createEmptyTerrainSemanticTile();
   // The large loop has no aisle pair within 60 m. A small entrance loop shares its access road.
