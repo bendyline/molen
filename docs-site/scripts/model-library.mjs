@@ -452,7 +452,10 @@ async function openIndexedPack(indexPath, id) {
   return { entry, pack, manifest: pack.manifest };
 }
 
-/** Placements the Earth view draws (`preview` status, with a ground elevation), by asset id. */
+/**
+ * Placements the Earth view draws (`preview` status), by asset id. `elevation` is the ground
+ * height at the anchor when the placement records one.
+ */
 async function placementsByAsset(repoRoot) {
   const root = join(repoRoot, 'content/earth/source/placements');
   const out = new Map();
@@ -466,12 +469,14 @@ async function placementsByAsset(repoRoot) {
     if (
       doc.status !== 'preview' ||
       typeof doc.asset !== 'string' ||
-      typeof doc.elevation !== 'number' ||
       !Array.isArray(doc.anchor) ||
       out.has(doc.asset)
     )
       return;
-    out.set(doc.asset, { anchor: doc.anchor, elevation: doc.elevation });
+    out.set(doc.asset, {
+      anchor: doc.anchor,
+      ...(typeof doc.elevation === 'number' ? { elevation: doc.elevation } : {}),
+    });
   });
   return out;
 }
@@ -533,9 +538,8 @@ export async function collectModels({
     const title = spec?.title ?? entry.title ?? asset;
     const preview = previewOf(repoRoot, entry.sourcePath, tracked);
     if (preview === undefined) skipped.noPreview++;
-    const placement = placements.get(asset);
+    const placement = groundedPlacement(placements.get(asset), spec?.geographicFrame);
     const country = entry.anchor ? locate(entry.anchor[0], entry.anchor[1]) : undefined;
-    const zip = archiveZips.get(archive);
     models.push({
       id: asset,
       title,
@@ -547,16 +551,16 @@ export async function collectModels({
       ...(entry.anchor && !reusable
         ? { at: [Number(entry.anchor[0].toFixed(5)), Number(entry.anchor[1].toFixed(5))] }
         : {}),
-      ...summaryOf(readmeSummary(readme ?? '')),
       ...modelFacts(sidecar),
-      ...(preview ? { preview } : {}),
-      source: entry.sourcePath,
       pack: archive,
-      path,
-      ...(zip ? { zip: zip.url, zipBytes: zip.size } : {}),
-      fetch: [RELEASE_INDEX, STYLE_PACK, archive],
       ...(spec?.wikidataId ? { wikidata: spec.wikidataId } : {}),
       ...(placement && !reusable ? { explore: explorerView(placement, sidecar) } : {}),
+      detail: {
+        ...summaryOf(readmeSummary(readme ?? '')),
+        source: entry.sourcePath,
+        ...(preview ? { preview } : {}),
+        path,
+      },
     });
   });
 
@@ -594,24 +598,50 @@ export async function collectModels({
         kind,
         type: KINDS.find((k) => k.id === kind).label,
         ...(spec.genericLabel ? { subtitle: spec.genericLabel } : {}),
-        ...summaryOf(type?.doc ? clip(type.doc) : undefined),
         ...modelFacts(sidecar),
-        ...(preview ? { preview } : {}),
-        source: sourcePath,
         pack: ENTITIES_PACK,
-        path,
-        ...(entitiesZip ? { zip: entitiesZip.url, zipBytes: entitiesZip.size } : {}),
-        fetch: [CORE_INDEX, ENTITIES_PACK],
-        ...(typeId ? { entityType: typeId } : {}),
+        detail: {
+          ...summaryOf(type?.doc ? clip(type.doc) : undefined),
+          source: sourcePath,
+          ...(preview ? { preview } : {}),
+          path,
+          ...(typeId ? { entityType: typeId } : {}),
+        },
       });
     }
   }
   models.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  return { models, skipped, countries: countryTable(countries.countries), commit };
+  const archives = {};
+  for (const id of new Set(models.map((model) => model.pack))) {
+    const zip = id === ENTITIES_PACK ? entitiesZip : archiveZips.get(id);
+    archives[id] = {
+      index: id === ENTITIES_PACK ? CORE_INDEX : RELEASE_INDEX,
+      fetch: id === ENTITIES_PACK ? [ENTITIES_PACK] : [STYLE_PACK, id],
+      ...(zip ? { zip: zip.url, bytes: zip.size } : {}),
+    };
+  }
+  return { models, archives, skipped, countries: countryTable(countries.countries), commit };
 }
 
 function summaryOf(text) {
   return text ? { summary: text } : {};
+}
+
+/**
+ * A placement with the ground height at its anchor: its own `elevation`, or the source bundle's
+ * `geographicFrame.groundAtAnchor` when the frame is anchored within a few meters of it.
+ * Undefined without either, since a camera height cannot be chosen without the ground's.
+ */
+function groundedPlacement(placement, frame) {
+  if (placement === undefined) return undefined;
+  if (typeof placement.elevation === 'number') return placement;
+  const ground = frame?.groundAtAnchor;
+  const anchor = frame?.anchor;
+  if (typeof ground !== 'number' || !Array.isArray(anchor)) return undefined;
+  const near =
+    Math.abs(anchor[0] - placement.anchor[0]) < 0.0005 &&
+    Math.abs(anchor[1] - placement.anchor[1]) < 0.0005;
+  return near ? { ...placement, elevation: ground } : undefined;
 }
 
 function modelFacts(sidecar) {
