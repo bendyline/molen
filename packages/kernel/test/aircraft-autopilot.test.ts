@@ -152,7 +152,7 @@ describe('aircraftAutopilot', () => {
     expect(turn(right.end.state.yaw, -2.6)).toBeLessThan(0.05);
     // Each turned its own way: one ended east of where it began, the other west.
     expect(left.end.transform.pos[0] * right.end.transform.pos[0]).toBeLessThan(0);
-  });
+  }, 30_000); // Two 100 s flights: near 4 s on a loaded machine, against a 5 s default.
 
   it('holds the same with the controls direct, where the pilot would trim and work the rudder', () => {
     const run = fly(mustang, {

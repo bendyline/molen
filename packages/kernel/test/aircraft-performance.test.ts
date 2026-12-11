@@ -122,7 +122,7 @@ describe('aircraft performance and recovery envelope', () => {
       expect(result.state.stalled).toBe(false);
       expect(result.state.crashed).toBe(false);
     }
-  });
+  }, 30_000); // Three two-minute flights: 1.6 s alone, near 6 s on a loaded machine.
 
   it('delivers proportional steady throttle power while retaining engine spool-up', () => {
     const run = (power: number, rpm: number) => {

@@ -843,6 +843,13 @@ type MolenBoatData = {
           args: (number | string)[];
         }>;
     };
+    plates?: {
+      end: 'front' | 'rear';
+      node?: string;
+      at: [number, number, number];
+      pitch: number;
+      size: [number, number];
+    }[];
   };
   color?: string;
 };
@@ -1899,6 +1906,10 @@ type MolenVehicleData = {
       kick?: {
         stride: number;
       };
+      paddle?: {
+        speed: number;
+        force?: number;
+      };
       pedals?: {
         center: [number, number, number];
         radius: number;
@@ -1977,6 +1988,13 @@ type MolenVehicleData = {
           args: (number | string)[];
         }>;
     };
+    plates?: {
+      end: 'front' | 'rear';
+      node?: string;
+      at: [number, number, number];
+      pitch: number;
+      size: [number, number];
+    }[];
   };
 };
 /** Driver intent: signed throttle (negative brakes then reverses), signed steering (positive right), service brake and optional handbrake. */
@@ -2016,6 +2034,8 @@ type MolenVehicleStateData = {
   wheelAngle: number;
   pedalAngle?: number;
   kick?: number;
+  paddle?: number;
+  paddleAngle?: number;
   lateralSpeed?: number;
   yawRate?: number;
   bodyPitch?: number;
@@ -2044,6 +2064,7 @@ type MolenVehicleStateData = {
   surfaceGrip?: number;
   snowDepth?: number;
   stuck?: boolean;
+  held?: number;
   track?: {
     trail: number[];
     prefer: -1 | 0 | 1;
@@ -2153,7 +2174,7 @@ type MolenWorldgenBuildingData = {
       stripe?: string;
       font?: string;
       letterSpacing?: number;
-      style?: 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters';
+      style?: 'plate' | 'framed' | 'cabinet' | 'pill' | 'letters' | 'marquee';
       trim?: string;
       second?: {
         text: string;
@@ -2175,6 +2196,7 @@ type MolenWorldgenBuildingData = {
         form?: 'square' | 'vertical';
       };
       light?: 'none' | 'wash' | 'face' | 'letters' | 'neon';
+      effect?: 'none' | 'neon' | 'blink' | 'pulse';
       hours?: 'dark' | 'retail' | 'restaurant' | 'nightlife' | 'cafe' | 'grocery' | 'pharmacy' | 'fastFood' | 'allHours' | 'office';
     };
     open?: {

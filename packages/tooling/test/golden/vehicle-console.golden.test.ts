@@ -245,10 +245,12 @@ it('shows a console without touch only while progressive keys move the stick or 
     await expect.poll(async () => (await read()).yaw).toBe(0);
 
     // Shift+D held banks the stick over gradually: it shows, and stays where D lets go, whichever
-    // comes up first.
+    // comes up first. A held key moves 0.8 deflections a second and the page steps 1/60 s a frame,
+    // so 0.3 takes 23 frames: within a second at 60 a second, several on a software-rendered CI
+    // runner (one drew 7 frames in the poll's default second).
     await tab.keyboard.down('Shift');
     await tab.keyboard.down('KeyD');
-    await expect.poll(async () => (await read()).roll).toBeGreaterThan(0.3);
+    await expect.poll(async () => (await read()).roll, { timeout: 8000 }).toBeGreaterThan(0.3);
     expect(await showing()).toEqual(['stick']);
     // It comes and goes over the view: the host's layout stays put.
     expect(await consoleHeight()).toBe('0px');
@@ -273,7 +275,7 @@ it('shows a console without touch only while progressive keys move the stick or 
     // Shift+E brings the pedals out the same way.
     await tab.keyboard.down('Shift');
     await tab.keyboard.down('KeyE');
-    await expect.poll(async () => (await read()).yaw).toBeGreaterThan(0.2);
+    await expect.poll(async () => (await read()).yaw, { timeout: 8000 }).toBeGreaterThan(0.2);
     expect(await showing()).toEqual(['pedals']);
     await tab.keyboard.up('KeyE');
     await tab.keyboard.up('Shift');
