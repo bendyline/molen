@@ -10,8 +10,9 @@
  * the front of the plate. Each layer stands a millimeter ahead of the one before it, and the
  * field two millimeters ahead of the holder, so nothing fights for depth.
  *
- * Related: worldgen-earth's plates.ts (plate designs by region, serials), molen-earth's plates.ts
- * (dressing vehicles), packages/entities/scripts/plate-mounts.mjs (where holders come from).
+ * Related: plates.ts in the real-world binding (plate designs by region, serials) and in the
+ * real-world view (dressing vehicles), packages/entities/scripts/plate-mounts.mjs (where holders
+ * come from).
  */
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import type { GlyphAtlasSet } from '@bendyline/molen-materials/text';

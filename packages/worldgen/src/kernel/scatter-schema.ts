@@ -249,7 +249,7 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
       .array(z.string().min(1))
       .optional()
       .describe(
-        "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare earth, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
+        "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
       ),
     seasons: z
       .array(
@@ -271,7 +271,7 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
       )
       .optional()
       .describe(
-        "Colors some labels take for part of the year here, such as the straw of unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn only when the host names a month (molen-earth's vegetationMonth); without one the ground keeps `colors`. A season is what the ground is made of in those months, so like `fixed` a host's land palette does not repaint its labels while it lasts. Seasons may not share a month.",
+        "Colors some labels take for part of the year here, such as the straw of unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn only when the host names a month (the real-world view's vegetationMonth); without one the ground keeps `colors`. A season is what the ground is made of in those months, so like `fixed` a host's land palette does not repaint its labels while it lasts. Seasons may not share a month.",
       ),
   }),
   defaults: z.strictObject({

@@ -2593,7 +2593,7 @@ export function roadVehicleModel(s) {
                 stripHigh -
                 (stripHigh - stripLow) *
                   stripTaper *
-                  Math.max(0, Math.min(1, (z - doorZ0) / (doorZ1 - doorZ0))) ** 1.5
+                  Math.pow(Math.max(0, Math.min(1, (z - doorZ0) / (doorZ1 - doorZ0))), 1.5)
             : stripHigh;
       for (const [z0, z1] of stripSpans) {
         const edges = [

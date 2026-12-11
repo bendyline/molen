@@ -136,21 +136,21 @@ export interface ScatterDoc {
     /**
      * Open water seen from above where this rule set applies (`'#rrggbb'`), from matched
      * orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host
-     * tints its water with the region's under its camera (molen-earth's Earth view does).
+     * tints its water with the region's under its camera, as the real-world view does.
      */
     water?: string;
     /**
      * Labels of `colors` a host's land palette does not repaint where this rule set applies: what
      * the ground is made of in the region rather than a shade of the usual material (a school
-     * ground of bare earth, a stone cemetery, paved yards where most regions have lawn). A host
-     * palette (molen-earth's `style.landcover`) still restyles every other label.
+     * ground of bare soil, a stone cemetery, paved yards where most regions have lawn). A host
+     * palette (the real-world view's `style.landcover`) still restyles every other label.
      */
     fixed?: string[];
     /**
      * Colors some labels take for part of the year where this rule set applies: the straw of
      * unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn
-     * only when the host names a month (molen-earth's `vegetationMonth`); without one the ground
-     * keeps `colors`, the green of the growing season. See `ScatterSurfaceSeason` and
+     * only when the host names a month (the real-world view's `vegetationMonth`); without one the
+     * ground keeps `colors`, the green of the growing season. See `ScatterSurfaceSeason` and
      * `surfaceInMonth`.
      */
     seasons?: ScatterSurfaceSeason[];

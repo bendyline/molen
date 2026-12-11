@@ -261,10 +261,12 @@ it('shows a console without touch only while progressive keys move the stick or 
     expect(await showing()).toEqual(['stick']);
 
     // A Shift+D tap eases it back to centre; a couple of seconds later the stick fades away.
+    // Easing back takes up to 60 frames (one deflection a second, 1/60 s a frame), which a
+    // software-rendered CI runner draws in several seconds.
     await tab.keyboard.down('Shift');
     await tab.keyboard.press('KeyD');
     await tab.keyboard.up('Shift');
-    await expect.poll(async () => (await read()).roll).toBe(0);
+    await expect.poll(async () => (await read()).roll, { timeout: 8000 }).toBe(0);
     expect(await showing()).toEqual(['stick']);
     await expect.poll(showing, { timeout: 8000 }).toEqual([]);
 

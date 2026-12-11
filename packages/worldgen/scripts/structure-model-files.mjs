@@ -36,7 +36,7 @@ export async function retryFileOperation(operation, budgetMs = WINDOWS_LOCK_BUDG
         error.message += ` (still locked after ${(waited / 1000).toFixed(1)} s: another process, such as an editor, git, the search indexer or antivirus, holds the file)`;
         throw error;
       }
-      await new Promise((done) => setTimeout(done, Math.min(25 * 2 ** attempt, 1000)));
+      await new Promise((done) => setTimeout(done, Math.min(25 * Math.pow(2, attempt), 1000)));
     }
   }
 }

@@ -7,10 +7,10 @@
  * Cape, central Chile, southwest Australia), unwatered grass cures to straw from about July to
  * September and greens again with the autumn rains. A season lists the months and the labels'
  * colors meanwhile; months are the northern calendar's and fall six months later south of the
- * equator, as in molen-worldgen-earth's plant calendar.
+ * equator, as in the real-world binding's plant calendar.
  *
- * Hosts pass the month they draw (molen-earth's `vegetationMonth`). Without one nothing changes:
- * the ground keeps the green of `colors`, leaf-on, as hosts have always drawn it.
+ * Hosts pass the month they draw (the real-world view's `vegetationMonth`). Without one nothing
+ * changes: the ground keeps the green of `colors`, leaf-on, as hosts have always drawn it.
  */
 import type { ScatterDoc, ScatterSurfaceSeason } from './scatter-types';
 

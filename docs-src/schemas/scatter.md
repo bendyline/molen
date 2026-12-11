@@ -206,7 +206,7 @@ Label-keyed deterministic prop placement (density, clustering, slope and clearan
           "pattern": "^#[0-9a-fA-F]{6}$"
         },
         "fixed": {
-          "description": "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare earth, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
+          "description": "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
           "type": "array",
           "items": {
             "type": "string",
