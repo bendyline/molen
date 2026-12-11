@@ -125,7 +125,10 @@ from source byte for byte.
 [Repository GLBs](https://github.com/bendyline/molen/blob/main/content/ASSET-PACKS.md) has the
 pipeline, the authoring loop and the review rules, and the
 [content README](https://github.com/bendyline/molen/blob/main/content/README.md) maps each
-`content/` directory to its pack.
+`content/` directory to its pack. A
+[decision record](https://github.com/bendyline/molen/blob/main/content/WHY-GENERATORS.md)
+explains why the models are generator scripts rather than JSON meshes, binaries or the output of
+a model-generation tool.
 
 Your own models follow the same shape at a smaller scale. Write a deterministic generator, import
 its output with `npx molen asset import`, and render it before accepting it.

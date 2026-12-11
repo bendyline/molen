@@ -70,6 +70,7 @@ body {
 }
 
 body [hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must beat the #panel-preview and #detail-image display rules */
   display: none !important;
 }
 
@@ -417,10 +418,6 @@ h1 {
   border-color: var(--muted);
 }
 
-.card:hover .thumb img {
-  transform: scale(1.03);
-}
-
 .thumb {
   position: relative;
   display: block;
@@ -435,6 +432,10 @@ h1 {
   height: 100%;
   object-fit: cover;
   transition: transform 220ms ease;
+}
+
+.card:hover .thumb img {
+  transform: scale(1.03);
 }
 
 .thumb .placeholder {
@@ -812,7 +813,6 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .thumb img,
   .card {
     transition: none;
   }

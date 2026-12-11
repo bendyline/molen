@@ -21,7 +21,8 @@
       <button type="button" id="rotate" aria-pressed="false">Turntable</button>
       <button type="button" id="wire" aria-pressed="false">Wireframe</button>
       <button type="button" id="reset">Reset view</button>
-      <a id="download" href="#" download>Download GLB</a>
+      <!-- biome-ignore lint/a11y/useValidAnchor: model-viewer.ts sets href to the loaded GLB before it shows the bar -->
+      <a id="download" download>Download GLB</a>
       <span id="stats"></span>
     </div>
     <p class="hint" id="hint">Drag to orbit · scroll to zoom · right-drag to pan</p>

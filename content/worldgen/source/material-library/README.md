@@ -1,10 +1,12 @@
 # Shared architectural material library
 
-The library contains **68 canonical procedural surface graphs**. Forty-five existing patterns
-remain intact. Added surfaces cover painted wood, continuous coated and uncoated metals,
-timber, canvas, marble, travertine, raw and weathered limestone, fired clay, ETFE film,
-raw basalt, raw sandstone, cast bronze, polished and bead-blasted stainless steel, four perforated metal patterns, and triangular ceramic frit on backed glass. Every graph is a small editable
-`molen/matgraph@1` document in `content/worldgen/materials`, authored through
+The library contains **80 canonical procedural surface graphs**: brick bonds and other masonry,
+painted wood, continuous coated and uncoated metals, timber, canvas, marble, travertine, raw and
+weathered limestone, fired clay, ETFE film, raw basalt, raw sandstone, cast bronze, polished and
+bead-blasted stainless steel, perforated metal patterns, roofing, glazing and triangular ceramic
+frit on backed glass. Seven of them are drawn only by generated buildings (see the
+[material catalog](../../materials/README.md#surfaces-only-generated-buildings-draw)). Every graph
+is a small editable `molen/matgraph@1` document in `content/worldgen/materials`, authored through
 `packages/worldgen/scripts/generate-pack.mjs`.
 
 The [catalog](catalog.json) groups the graphs by family and records physical repeat sizes,
@@ -90,17 +92,17 @@ measurements of a graphics driver's allocation.
 
 ## Shared texture allocation
 
-The [canonical bake audit](material-texture-audit.json) checks all 68 graphs at their authored
+The [canonical bake audit](material-texture-audit.json) checks all 80 graphs at their authored
 256² resolution. They are distinct surfaces: no complete baked material is duplicated.
 Their 21 named tint variants already reuse the underlying maps.
 
-| Allocation estimate for all 68 surfaces | Before constant-channel folding | After |
+| Allocation estimate for all 80 surfaces | Before constant-channel folding | After |
 | --- | ---: | ---: |
-| Texture images uploaded | 193 | 131 |
-| Base-level RGBA8 texels | 48.25 MiB | 32.75 MiB |
-| Full mip-chain RGBA8 texels, upper bound | 64.33 MiB | 43.67 MiB |
+| Texture images uploaded | 225 | 158 |
+| Base-level RGBA8 texels | 58.50 MiB | 41.00 MiB |
+| Full mip-chain RGBA8 texels, upper bound | 78.00 MiB | 54.67 MiB |
 
-50 roughness maps and twelve metalness maps are constant in the channel the shader actually
+53 roughness maps and 14 metalness maps are constant in the channel the shader actually
 samples. The client replaces them with exact `byte / 255` factors, multiplied by the existing
 material factors. This preserves their response without allocating a texture or sampling it.
 Base color, normals, transparency and every nonconstant response map remain textures. These
@@ -127,7 +129,7 @@ These portable fallback PNGs are generated from the canonical graphs by
 `embed-graph-fallbacks.mjs`. They preserve perforated facades in standalone glTF viewers.
 The world viewer replaces those private fallback materials with shared graph materials;
 the embedded copies are not additional canonical surfaces. The reusable sources remain the
-68 procedural graphs, so this audit requires no extraction of new texture artwork.
+procedural graphs, so this audit requires no extraction of new texture artwork.
 
 `packages/worldgen/scripts/audit-structure-textures.mjs` reproduces this inventory, including
 per-file hashes, embedded image hashes if any are found, duplicate image groups and shared
@@ -195,7 +197,7 @@ proof of correct texture scale or orientation; near/far visual review remains ne
 - `node packages/worldgen/scripts/generate-pack.mjs` generates graphs and catalog; `--check`
   verifies reproducible output.
 - `node packages/worldgen/scripts/preview-materials.mjs --out content/worldgen/source/material-library/all-surfaces.png`
-  schema-validates and bakes the current 68 graphs into a near/repeated swatch sheet.
+  schema-validates and bakes the current 80 graphs into a near/repeated swatch sheet.
 - Add `--ids=wood_painted_lap,wood_painted_shingle,wood_plain,fabric_canvas,metal_painted,stone_granite`
   and use `--out content/worldgen/source/material-library/new-surfaces.png` for that subset.
 - `node packages/worldgen/scripts/audit-structure-textures.mjs` refreshes the texture inventory.

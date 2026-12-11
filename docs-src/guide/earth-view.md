@@ -2087,7 +2087,7 @@ painted wood share the same maps and material. Model-specific artwork and specia
 keep their original unbound materials. GLBs retain portable fallback PBR materials for other
 viewers and ordinary asset previews; the Earth viewer applies shared surfaces explicitly.
 
-The default library has 65 procedural surfaces, including brick bonds, stone, timber, painted
+The default library has 80 procedural surfaces, including brick bonds, stone, timber, painted
 wood, shingles, concrete, metal, plaster, glass and canvas. Its authoring catalog, physical
 repeat sizes, tint variants, swatches and texture audit live in
 `content/worldgen/source/material-library/` in the engine repository. Color variants do not
@@ -2097,8 +2097,8 @@ and private materials while preserving shared surfaces used by other structures.
 on-demand material eviction policy is not yet implemented.
 
 Constant roughness and metalness channels use exact numeric factors instead of textures;
-other maps retain their authored pixels. Across the full library this removes 58 texture
-allocations, reducing estimated base-level RGBA8 texel storage from 45.75 to 31.25 MiB.
+other maps retain their authored pixels. Across the full library this removes 67 texture
+allocations, reducing estimated base-level RGBA8 texel storage from 58.50 to 41.00 MiB.
 These are storage estimates, not measured driver allocations. Hard alpha-cutout surfaces retain
 linear sampling without mip averaging. Fine porous surfaces can opt into `alphaCoverage: true`:
 mipmapped alpha blending preserves average open area at distance, with the same `BLEND` fallback

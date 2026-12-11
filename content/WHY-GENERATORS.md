@@ -23,9 +23,9 @@ the build system then made them a requirement.
 | --- | --- |
 | Design plan | [docs/11-3d-model-assets.md](../docs/11-3d-model-assets.md) says the asset scaffold "should not assume Blender, an image model, or a particular geometry generator", and keeps complex modeling in DCC or specialized generation tools. Code was for "simple deterministic geometry". |
 | 2026-09-03 | The red barn test, before this repository's history: a text-to-image base-color texture, PBR maps derived by script, geometry from `generate-barn.mjs`. It proved import, verification and headless capture end to end. |
-| 2026-09-22 | First check-in. GLBs are committed beside their generators. |
+| 2026-09-22 | First check-in. GLBs are committed in Git. |
 | 2026-09-28 | `7d092029ec` moves the GLBs out of Git into release snapshots pinned by `asset-lock.json`. `cf4346c3c0` adds "Prefer a generator for anything new", the byte-determinism rule and the five vehicle masters as the only exception. |
-| 2026-10-08 | `d4d884c127` deletes `asset-lock.json`. The bundle is named after its inputs, so a model without a deterministic generator can no longer take part in a reproducible build. |
+| 2026-10-08 | `d4d884c127` deletes `asset-lock.json` and adds `scripts/asset-inputs.mjs`, which names the bundle after its inputs. A model without a deterministic generator can no longer take part in a reproducible build. |
 | 2026-12-10 | 4,835 generator jobs and about 6,300 imports. |
 
 The shipped guide, [3D model assets](../docs-src/guide/3d-model-assets.md), still leaves the tool
@@ -38,19 +38,19 @@ are not a record of the original reasoning.
 
 1. **The author cannot see, but can compute.** A model writing code works in measurements. The
    Space Needle's generator carries its 605 ft height, the OpenStreetMap part IDs of its footprint
-   and a source URL for every dimension, next to the geometry they produce.
+   and a source for every dimension, next to the geometry they produce.
 2. **Code reuses code.** Generators import shared kits (`place-recipe-kit.mjs`,
-   `place-master-emitter.mjs`, `architectural-surface-authoring.mjs`), the landmark detail-level
-   builder, and engine code itself: six landmarks take their statues from `packages/figures`.
+   `place-master-emitter.mjs`, `architectural-surface-authoring.mjs`) and engine code itself:
+   six landmarks take their statues from `packages/figures`.
 3. **Changes are small and reviewable.** An edit is a diff to a recipe, and the authoring loop
    regenerates and imports only the changed IDs.
 4. **Determinism makes the build content-addressed.** Byte-identical output on every machine lets
    the bundle be named after its inputs, keeps GLBs out of Git, and makes `pnpm assets:fetch` and
    `pnpm assets:build` interchangeable.
 5. **It fits the target look.** The [medium-fi style](../docs-src/guide/medium-fi.md) is a
-   hard-surface polygonal model railroad, which code builds well.
+   bright polygonal model railroad, made of the flat and lathed hard surfaces code builds well.
 6. **One language with the engine.** Generators run in the same Node as the build, need no extra
-   install, and write GLBs with the engine's own encoder.
+   install, and write GLBs with the engine's own `encodeGlb`.
 
 ## Alternatives
 

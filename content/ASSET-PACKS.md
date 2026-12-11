@@ -23,7 +23,8 @@ CI and production builds retain their normal restoration, packaging and verifica
 | Verify | The installed bundle's record, `.artifacts/asset-packs/installed.json` (its input key and every file's hash) | Nothing; `pnpm assets:check` fails if the bundle was built from other inputs or any file differs |
 | Derive landmark detail levels (after import, before verification) | The imported structure master and `packages/tooling/scripts/landmark-lods.mjs` | Separate `model.skyline.glb`, `model.district.glb`, `model.street.glb`, `model.closeup.glb`, plus hash/cost metadata in the sidecar |
 
-The generators are the source of truth. Dedicated place generators (including Willis Tower,
+The generators are the source of truth; [WHY-GENERATORS.md](WHY-GENERATORS.md) records how that
+was decided and what it costs. Dedicated place generators (including Willis Tower,
 Galata Tower, Gamla bron, Severn Bridge and Książ site components) live in the geographic
 `content/worldgen/source/places/<gh2>/<gh3>/<bundle>/models/` directories and are listed in
 their source manifests. Shared helpers and multi-place batch generators still live in
