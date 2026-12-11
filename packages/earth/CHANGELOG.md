@@ -1,3 +1,49 @@
+## @bendyline/molen-earth [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.23...@bendyline/molen-earth@0.0.24) (2026-12-11)
+
+### Bug Fixes
+
+* Add GPU engine and WebKit safeguards ([99d0536](https://github.com/bendyline/molen/commit/99d053604d8911f368ff8ef202e50ec2482b8bb3))
+* Add lazy type catalogs and low-memory Earth tuning ([c59c24a](https://github.com/bendyline/molen/commit/c59c24a5c294393854f91d8c9e5c9198e6d644cd))
+* Add sign landmarks and drape-aware collisions ([990f8b0](https://github.com/bendyline/molen/commit/990f8b0742352fb16bed244b9ed8b59e637806d1))
+* Add street trees, curb parking, and visual fades ([ae76074](https://github.com/bendyline/molen/commit/ae76074e1e745ca750dbdfe5f0681558cae8385b))
+* Appearance updates ([4bf69ba](https://github.com/bendyline/molen/commit/4bf69babf8e76a36f956257e28a8dce7e18ff71e))
+* Asset updates ([41b46e3](https://github.com/bendyline/molen/commit/41b46e3c36e0813599e57b9590c5fdadd8cd22f8))
+* Content updates ([da18c72](https://github.com/bendyline/molen/commit/da18c7204cdd2a66a637733aa3372ff606cb2dd1))
+* Defer stylepack sidecar reads and validate lazily ([077834c](https://github.com/bendyline/molen/commit/077834c5cf48d5c441e9808ae626ace7c92dbe23))
+* Earth fixes ([0a5d84d](https://github.com/bendyline/molen/commit/0a5d84d2d9463ccc263940231ca41c5543e24209))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* Improve vehicle lighting and reverse handling ([1fa62f0](https://github.com/bendyline/molen/commit/1fa62f0e581391e61f7b203d768fd1c77aa022ef))
+* License plates ([86ff09e](https://github.com/bendyline/molen/commit/86ff09eb70c58de708c6be8888640ca9b3114a58))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* More perf and autopilot work ([5be1a63](https://github.com/bendyline/molen/commit/5be1a6301cc64504afa91c3abde96f068739a9f7))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Optimize Earth memory and type loading ([e15b031](https://github.com/bendyline/molen/commit/e15b031297694ab6623277eee636be10ea6f368d))
+* Optimize static aircraft matrix updates ([ca005a4](https://github.com/bendyline/molen/commit/ca005a44c23ffbd6d03035536107acfc72985be4))
+* Pack road geometry caches to reduce memory ([7b9facf](https://github.com/bendyline/molen/commit/7b9facfc4f8b825959da544f6c17cb697b9a9c80))
+* Perf and record work ([6493fe0](https://github.com/bendyline/molen/commit/6493fe06273e47cdcb330090944624cf24e44b1a))
+* Reduce disposed view and livery memory ([221b66a](https://github.com/bendyline/molen/commit/221b66a86c68ecba80306a8b64b3b8de051a94fb))
+* Reduce Earth view memory on WebKit ([91d1b11](https://github.com/bendyline/molen/commit/91d1b119ad2c9b3d2f87ac34e7bb5132a08e60d5))
+* Refine P-51D and add subject reflections ([e244f41](https://github.com/bendyline/molen/commit/e244f412a1ccae68e7bf29b83975e766cc19bcae))
+* Touch control pointer holds ([10afa6f](https://github.com/bendyline/molen/commit/10afa6f9627be0871da73d0a472ee49d0b241d02))
+* Update earth tsdown chunk grouping rules ([1cf0e95](https://github.com/bendyline/molen/commit/1cf0e9572192686521be3c99561390549049a88d))
+* Update rendering visuals ([7de5ee5](https://github.com/bendyline/molen/commit/7de5ee52f722cc1cb059a8557a4b508605ca1912))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.24
+* **@bendyline/molen-figures:** upgraded to 0.0.22
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-materials:** upgraded to 0.0.16
+* **@bendyline/molen-pack:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-terrain:** upgraded to 0.0.23
+* **@bendyline/molen-worldgen:** upgraded to 0.0.22
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.23
+* **@bendyline/molen-dioramas:** upgraded to 0.0.15
+* **@bendyline/molen-client:** upgraded to 0.0.22
+
 ## @bendyline/molen-earth [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.22...@bendyline/molen-earth@0.0.23) (2026-12-04)
 
 ### Bug Fixes

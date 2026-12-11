@@ -1,3 +1,15 @@
+## @bendyline/molen-pack [0.0.16](https://github.com/bendyline/molen/compare/@bendyline/molen-pack@0.0.15...@bendyline/molen-pack@0.0.16) (2026-12-11)
+
+### Bug Fixes
+
+* Add lazy type catalogs and low-memory Earth tuning ([c59c24a](https://github.com/bendyline/molen/commit/c59c24a5c294393854f91d8c9e5c9198e6d644cd))
+* Defer stylepack sidecar reads and validate lazily ([077834c](https://github.com/bendyline/molen/commit/077834c5cf48d5c441e9808ae626ace7c92dbe23))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+
 ## @bendyline/molen-pack [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-pack@0.0.14...@bendyline/molen-pack@0.0.15) (2026-12-04)
 
 

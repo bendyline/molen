@@ -1,3 +1,35 @@
+## @bendyline/molen-client [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.21...@bendyline/molen-client@0.0.22) (2026-12-11)
+
+### Bug Fixes
+
+* Add GPU engine and WebKit safeguards ([99d0536](https://github.com/bendyline/molen/commit/99d053604d8911f368ff8ef202e50ec2482b8bb3))
+* Add sign landmarks and drape-aware collisions ([990f8b0](https://github.com/bendyline/molen/commit/990f8b0742352fb16bed244b9ed8b59e637806d1))
+* Add street trees, curb parking, and visual fades ([ae76074](https://github.com/bendyline/molen/commit/ae76074e1e745ca750dbdfe5f0681558cae8385b))
+* Collision add ([38fef53](https://github.com/bendyline/molen/commit/38fef5388611bc460379164df58b7794c4ba2405))
+* Content updates ([da18c72](https://github.com/bendyline/molen/commit/da18c7204cdd2a66a637733aa3372ff606cb2dd1))
+* Disposed renderer listener leaks ([8943821](https://github.com/bendyline/molen/commit/89438210dfef057b4970b443ffe034325aaf4ea4))
+* Earth fixes ([0a5d84d](https://github.com/bendyline/molen/commit/0a5d84d2d9463ccc263940231ca41c5543e24209))
+* Improve vehicle lighting and reverse handling ([1fa62f0](https://github.com/bendyline/molen/commit/1fa62f0e581391e61f7b203d768fd1c77aa022ef))
+* License plates ([86ff09e](https://github.com/bendyline/molen/commit/86ff09eb70c58de708c6be8888640ca9b3114a58))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* More perf and autopilot work ([5be1a63](https://github.com/bendyline/molen/commit/5be1a6301cc64504afa91c3abde96f068739a9f7))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Optimize static aircraft matrix updates ([ca005a4](https://github.com/bendyline/molen/commit/ca005a44c23ffbd6d03035536107acfc72985be4))
+* Perf ([2d727d8](https://github.com/bendyline/molen/commit/2d727d8213a35f402265ad91aeec07e6c483f4ba))
+* Perf and record work ([6493fe0](https://github.com/bendyline/molen/commit/6493fe06273e47cdcb330090944624cf24e44b1a))
+* Reduce disposed view and livery memory ([221b66a](https://github.com/bendyline/molen/commit/221b66a86c68ecba80306a8b64b3b8de051a94fb))
+* Reduce Earth view memory on WebKit ([91d1b11](https://github.com/bendyline/molen/commit/91d1b119ad2c9b3d2f87ac34e7bb5132a08e60d5))
+* Refine P-51D and add subject reflections ([e244f41](https://github.com/bendyline/molen/commit/e244f412a1ccae68e7bf29b83975e766cc19bcae))
+* Test udpates ([5360153](https://github.com/bendyline/molen/commit/53601538bbe0ab95c4ee3a10c7753b7c28656410))
+* Touch control pointer holds ([10afa6f](https://github.com/bendyline/molen/commit/10afa6f9627be0871da73d0a472ee49d0b241d02))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+
 ## @bendyline/molen-client [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.20...@bendyline/molen-client@0.0.21) (2026-12-04)
 
 ### Bug Fixes

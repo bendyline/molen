@@ -1,3 +1,24 @@
+## @bendyline/molen-kernel [0.0.16](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.15...@bendyline/molen-kernel@0.0.16) (2026-12-11)
+
+### Bug Fixes
+
+* Add lazy type catalogs and low-memory Earth tuning ([c59c24a](https://github.com/bendyline/molen/commit/c59c24a5c294393854f91d8c9e5c9198e6d644cd))
+* Asset updates ([41b46e3](https://github.com/bendyline/molen/commit/41b46e3c36e0813599e57b9590c5fdadd8cd22f8))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* Improve vehicle lighting and reverse handling ([1fa62f0](https://github.com/bendyline/molen/commit/1fa62f0e581391e61f7b203d768fd1c77aa022ef))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* More perf and autopilot work ([5be1a63](https://github.com/bendyline/molen/commit/5be1a6301cc64504afa91c3abde96f068739a9f7))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Optimize Earth memory and type loading ([e15b031](https://github.com/bendyline/molen/commit/e15b031297694ab6623277eee636be10ea6f368d))
+* Perf and record work ([6493fe0](https://github.com/bendyline/molen/commit/6493fe06273e47cdcb330090944624cf24e44b1a))
+* Test udpates ([5360153](https://github.com/bendyline/molen/commit/53601538bbe0ab95c4ee3a10c7753b7c28656410))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+
 ## @bendyline/molen-kernel [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.14...@bendyline/molen-kernel@0.0.15) (2026-12-04)
 
 ### Bug Fixes

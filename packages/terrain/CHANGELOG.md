@@ -1,3 +1,36 @@
+## @bendyline/molen-terrain [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.22...@bendyline/molen-terrain@0.0.23) (2026-12-11)
+
+### Bug Fixes
+
+* Add sign landmarks and drape-aware collisions ([990f8b0](https://github.com/bendyline/molen/commit/990f8b0742352fb16bed244b9ed8b59e637806d1))
+* Add street trees, curb parking, and visual fades ([ae76074](https://github.com/bendyline/molen/commit/ae76074e1e745ca750dbdfe5f0681558cae8385b))
+* Appearance updates ([4bf69ba](https://github.com/bendyline/molen/commit/4bf69babf8e76a36f956257e28a8dce7e18ff71e))
+* Asset updates ([41b46e3](https://github.com/bendyline/molen/commit/41b46e3c36e0813599e57b9590c5fdadd8cd22f8))
+* Content updates ([da18c72](https://github.com/bendyline/molen/commit/da18c7204cdd2a66a637733aa3372ff606cb2dd1))
+* Cutout logic ([66abdde](https://github.com/bendyline/molen/commit/66abdde48ad19717ad60c35b3e2427b066d279e0))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* More perf and autopilot work ([5be1a63](https://github.com/bendyline/molen/commit/5be1a6301cc64504afa91c3abde96f068739a9f7))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Optimize Earth memory and type loading ([e15b031](https://github.com/bendyline/molen/commit/e15b031297694ab6623277eee636be10ea6f368d))
+* Pack road geometry caches to reduce memory ([7b9facf](https://github.com/bendyline/molen/commit/7b9facfc4f8b825959da544f6c17cb697b9a9c80))
+* Perf ([2d727d8](https://github.com/bendyline/molen/commit/2d727d8213a35f402265ad91aeec07e6c483f4ba))
+* Perf and record work ([6493fe0](https://github.com/bendyline/molen/commit/6493fe06273e47cdcb330090944624cf24e44b1a))
+* Reduce Earth view memory on WebKit ([91d1b11](https://github.com/bendyline/molen/commit/91d1b119ad2c9b3d2f87ac34e7bb5132a08e60d5))
+* Touch control pointer holds ([10afa6f](https://github.com/bendyline/molen/commit/10afa6f9627be0871da73d0a472ee49d0b241d02))
+* Update rendering visuals ([7de5ee5](https://github.com/bendyline/molen/commit/7de5ee52f722cc1cb059a8557a4b508605ca1912))
+* Update worldgen metadata and test stability ([0133315](https://github.com/bendyline/molen/commit/013331595925aef82bb481a3fc6e5bdd3faaf5f6))
+* Vehicle and lighting update ([3db8fff](https://github.com/bendyline/molen/commit/3db8fff304039cfffeb3dbfba7b40e37e7f082aa))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.16
+* **@bendyline/molen-pack:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-client:** upgraded to 0.0.22
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+
 ## @bendyline/molen-terrain [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.21...@bendyline/molen-terrain@0.0.22) (2026-12-04)
 
 ### Bug Fixes

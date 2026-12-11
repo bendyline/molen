@@ -1,3 +1,15 @@
+## @bendyline/molen-schema [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.14...@bendyline/molen-schema@0.0.15) (2026-12-11)
+
+### Bug Fixes
+
+* Asset updates ([41b46e3](https://github.com/bendyline/molen/commit/41b46e3c36e0813599e57b9590c5fdadd8cd22f8))
+* Improve aircraft idle drag and earth logic ([45b0605](https://github.com/bendyline/molen/commit/45b06056edf759e341c0b5760b826f73f7a061e4))
+* Improve vehicle lighting and reverse handling ([1fa62f0](https://github.com/bendyline/molen/commit/1fa62f0e581391e61f7b203d768fd1c77aa022ef))
+* License plates ([86ff09e](https://github.com/bendyline/molen/commit/86ff09eb70c58de708c6be8888640ca9b3114a58))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Refine P-51D and add subject reflections ([e244f41](https://github.com/bendyline/molen/commit/e244f412a1ccae68e7bf29b83975e766cc19bcae))
+
 ## @bendyline/molen-schema [0.0.14](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.13...@bendyline/molen-schema@0.0.14) (2026-12-04)
 
 ### Bug Fixes

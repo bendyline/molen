@@ -1,3 +1,30 @@
+## @bendyline/molen-tooling [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.22...@bendyline/molen-tooling@0.0.23) (2026-12-11)
+
+### Bug Fixes
+
+* File updates again ([e52e2ab](https://github.com/bendyline/molen/commit/e52e2abf777587cbe51ae019734a046bb86bb785))
+* Lighting and cloud work ([2867e33](https://github.com/bendyline/molen/commit/2867e33322a9014e214059680b9bb223e8f505f6))
+* New terrain and fixes ([119f5ea](https://github.com/bendyline/molen/commit/119f5eae09803de6e2e08ee14ab6397bb2b3025d))
+* Test udpates ([5360153](https://github.com/bendyline/molen/commit/53601538bbe0ab95c4ee3a10c7753b7c28656410))
+* Touch control pointer holds ([10afa6f](https://github.com/bendyline/molen/commit/10afa6f9627be0871da73d0a472ee49d0b241d02))
+* Update worldgen metadata and test stability ([0133315](https://github.com/bendyline/molen/commit/013331595925aef82bb481a3fc6e5bdd3faaf5f6))
+* Updates and docs ([8ab9eef](https://github.com/bendyline/molen/commit/8ab9eef8a29ae32476d76021d8e26e1ad9a6e915))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.24
+* **@bendyline/molen-client:** upgraded to 0.0.22
+* **@bendyline/molen-figures:** upgraded to 0.0.22
+* **@bendyline/molen-kernel:** upgraded to 0.0.16
+* **@bendyline/molen-materials:** upgraded to 0.0.16
+* **@bendyline/molen-pack:** upgraded to 0.0.16
+* **@bendyline/molen-physics-rapier:** upgraded to 0.0.16
+* **@bendyline/molen-schema:** upgraded to 0.0.15
+* **@bendyline/molen-terrain:** upgraded to 0.0.23
+* **@bendyline/molen-worldgen:** upgraded to 0.0.22
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.23
+
 ## @bendyline/molen-tooling [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.21...@bendyline/molen-tooling@0.0.22) (2026-12-04)
 
 ### Bug Fixes
