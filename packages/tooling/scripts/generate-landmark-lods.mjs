@@ -10,12 +10,28 @@ import {
   landmarkLodRecipeHash,
 } from './source-runtime-lods.mjs';
 
+/**
+ * Name each level in `files.variants`, in level order, ahead of any other variant. The builders
+ * add levels to whatever variants the sidecar already had, so their key order followed its history
+ * (a replayed import has none), and CI compares committed sidecars byte for byte. Kept here rather
+ * than in the builders: their source text is part of every landmark's LOD recipe hash.
+ */
+function writeVariants(sidecar, levels) {
+  const variants = Object.fromEntries(levels.map((level) => [level.name, level.file]));
+  for (const [name, file] of Object.entries(sidecar.files.variants ?? {})) variants[name] ??= file;
+  sidecar.files.variants = variants;
+}
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const one = process.argv.find((arg) => arg.startsWith('--one='))?.slice(6);
 if (one) {
-  const record = await buildLandmarkLods(resolve(root, one), {
+  const sidecarPath = resolve(root, one);
+  const record = await buildLandmarkLods(sidecarPath, {
     force: process.argv.includes('--force'),
   });
+  const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
+  writeVariants(sidecar, record.levels);
+  await writeIndex(sidecarPath, `${JSON.stringify(sidecar, null, 2)}\n`);
   console.log(JSON.stringify(record));
 } else {
   const pack = JSON.parse(await readFile(resolve(root, 'content/worldgen/stylepack.json'), 'utf8'));
@@ -74,10 +90,7 @@ if (one) {
             const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
             sidecar.runtimeLods = current;
             // A replayed import sidecar has no variants; packs find each level only through them.
-            sidecar.files.variants = {
-              ...sidecar.files.variants,
-              ...Object.fromEntries(current.levels.map((level) => [level.name, level.file])),
-            };
+            writeVariants(sidecar, current.levels);
             await writeIndex(sidecarPath, `${JSON.stringify(sidecar, null, 2)}\n`);
           }
         } catch (error) {

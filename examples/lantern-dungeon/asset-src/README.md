@@ -74,7 +74,9 @@ Everything downstream of the source image is recorded and reproducible. The runt
 `shared/textures/limestone-metallic-roughness.png`) are derived from it by
 `tools/generate-assets.py --derive-textures` and committed, with their hashes pinned in
 [catalog.json](catalog.json). Ordinary builds embed the committed maps instead of re-encoding
-them, because PNG compression differs between platforms' zlib. The geometry is authored by
+them, because PNG compression differs between platforms' zlib. For the same reason, accessor
+bounds are taken from the stored float32 values: the doubles behind them come from `math.sin`
+and `math.cos`, whose last bit differs between C libraries. The geometry is authored by
 that script — no third-party model packs, no scanned or photographic textures.
 
 ### Prompt

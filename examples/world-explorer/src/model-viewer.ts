@@ -70,8 +70,9 @@ const ui = {
 const params = new URLSearchParams(location.search);
 const assetId = params.get('asset')?.trim() ?? '';
 document.body.classList.toggle('embed', params.has('embed'));
-// The back link returns to this model in molen.dev's catalog.
-element<HTMLAnchorElement>('back').href = `/models/#${encodeURIComponent(assetId)}`;
+// The back link returns to this model in molen.dev's catalog, /models/, two levels above this
+// page's /play/world-explorer/. Relative, like every URL in a sample, so its build can be staged.
+element<HTMLAnchorElement>('back').href = `../../models/#${encodeURIComponent(assetId)}`;
 
 const KINDS: Record<string, string> = {
   vehicle: 'Road vehicle',
