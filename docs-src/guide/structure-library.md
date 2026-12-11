@@ -1,8 +1,8 @@
 # Default structure library
 
 Molen ships **120 procedural structures**: the original 16 styles and 104 additional interpretations
-of real-world buildings. They share 51 material graphs and the existing footprint-driven worldgen
-pipeline. Each entry has a stable style ID, taxonomy, country references, use, characteristic
+of real-world buildings. They share the default style pack's 80 material graphs and its
+footprint-driven worldgen pipeline. Each entry has a stable style ID, taxonomy, country references, use, characteristic
 details, and a representative footprint and floor count. These are original stylized studies,
 not surveyed replicas or static meshes stretched to fit a parcel.
 
@@ -205,7 +205,7 @@ qualifying wall, so families whose lots sit close to the street leave it out. Do
 representations omit ornament while retaining their footprint, primary roof and measured envelope.
 
 The [standard material catalog](https://github.com/bendyline/molen/blob/main/content/worldgen/materials/README.md)
-groups all 51 shared graphs by construction. It includes several brick bonds, cut/rubble stone,
+groups the shared graphs by construction. It includes several brick bonds, cut/rubble stone,
 clapboard and board-and-batten, shingles, clay tiles, slate, thatch, rammed earth and metal roofs.
 Physical repeat sizes live in `scripts/standard-materials.mjs`. Common textures are 256² and
 prepared once per shared material set. Window graphs use cell UVs; solid surfaces use meter UVs.

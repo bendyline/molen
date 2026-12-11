@@ -77,7 +77,7 @@ if (hall) viewer.renderer.worldRoot.add(hall);
 ## The default content
 
 The default style pack is not in this npm package. It ships as the `molen.worldgen.default`
-content pack: 120 resizable structures in 13 taxonomies, 45 shared materials, scatter rules,
+content pack: 120 resizable structures in 13 taxonomies, 80 shared material graphs, scatter rules,
 landmarks and signs, and the interior catalog. Get it into a project with
 `npx molen pack fetch https://molen.dev/packs/index.json`, which downloads the packs and pins them in `project.json`.
 Its source is [`content/worldgen/`](https://github.com/bendyline/molen/tree/main/content/worldgen) in the engine repository,

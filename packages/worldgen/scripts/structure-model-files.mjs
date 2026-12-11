@@ -1,5 +1,5 @@
 /** Shared discovery for authored landmarks and reusable map structures. */
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,23 +18,35 @@ export const projectPath = resolve(content, 'project.json');
 export const hashBytes = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 
 const WINDOWS_FILE_LOCKS = new Set(['EBUSY', 'EPERM', 'EACCES', 'EUNKNOWN', 'UNKNOWN']);
+// Batch jobs rewrite thousands of files while editor git status, Defender and the search
+// indexer read them back. Under that load a reader can hold a file longer than a few seconds
+// (a 4.6 s budget lost a 6,000-model LOD run), so keep trying for half a minute.
+const WINDOWS_LOCK_BUDGET_MS = 30_000;
 
-/** Retry short-lived Windows scanner/editor locks (mirrors tooling's retryFileOperation). */
-async function retryFileOperation(operation) {
+/** Retry short-lived Windows scanner/editor locks (like tooling's retryFileOperation, but longer). */
+export async function retryFileOperation(operation, budgetMs = WINDOWS_LOCK_BUDGET_MS) {
+  const started = Date.now();
   for (let attempt = 0; ; attempt++) {
     try {
       return await operation();
     } catch (error) {
-      if (process.platform !== 'win32' || attempt >= 20 || !WINDOWS_FILE_LOCKS.has(error.code))
+      if (process.platform !== 'win32' || !WINDOWS_FILE_LOCKS.has(error.code)) throw error;
+      const waited = Date.now() - started;
+      if (waited >= budgetMs) {
+        error.message += ` (still locked after ${(waited / 1000).toFixed(1)} s: another process, such as an editor, git, the search indexer or antivirus, holds the file)`;
         throw error;
-      await new Promise((done) => setTimeout(done, Math.min(25 * Math.pow(2, attempt), 250)));
+      }
+      await new Promise((done) => setTimeout(done, Math.min(25 * 2 ** attempt, 1000)));
     }
   }
 }
 
 /** Replace shared authoring indexes without truncating a file mapped by a Windows watcher. */
 export async function writeIndex(path, contents) {
-  const temporary = `${path}.${process.pid}.tmp`;
+  // Always replace, even with identical bytes: under the asset build's tracer a read here would
+  // become a job input, and a skipped write would drop the sidecar from the job's replay.
+  // A unique name: Windows reuses PIDs, and a crashed run can leave its temporary file behind.
+  const temporary = `${path}.${process.pid}.${randomUUID()}.tmp`;
   try {
     await writeFile(temporary, contents, { flag: 'wx' });
     await retryFileOperation(() => rename(temporary, path));

@@ -397,6 +397,7 @@ async function main(): Promise<void> {
       drive:
         'W/S or ↑/↓ accelerate / brake · A/D or ←/→ steer · Q/E lean a cycle · Space brake · R exit · V change view',
       fly: 'W/S pitch · A/D bank · Q/E rudder · Z/C power · I engine · G gear · F flaps · R exit · V view',
+      observe: 'The camera follows its feed · drag to look around',
     }[mode];
     if (mode === 'drive' && view.vehicleStatus()?.kind === 'boat')
       help.textContent =

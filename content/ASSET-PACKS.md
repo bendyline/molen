@@ -191,8 +191,8 @@ there from `examples/lantern-dungeon/tools/requirements.txt` (the first install 
 access). Later builds reuse that environment without installing again. System Python packages
 are left alone. Set `PYTHON` to choose an interpreter explicitly; that override must already
 have the required version and pinned packages. All Python checks finish before generators start.
-A full build (about 2,100 generators and 3,500 imports, then the landmark LODs) takes hours (see
-[In CI](#in-ci)) and writes about 35 GB. The report and one log per generator are in
+A full build (about 4,800 generators and 6,300 imports, then the landmark LODs) takes hours (see
+[In CI](#in-ci)) and writes about 36,600 GLBs, 44 GB. The report and one log per generator are in
 `.artifacts/asset-build/`.
 
 ### In CI
@@ -254,8 +254,9 @@ release or a checksum mismatch fails at once.
 
 The build job has to finish within GitHub's six hours. A seeded build took between 4 and 50 minutes on
 2026-11-24. Building everything from nothing (a Node major, an `inputs.version` bump, an edit to
-`scripts/asset-job-cache.mjs` or `scripts/trace-asset-job.mjs`) is estimated at about five hours for
-2,109 generators. It grows with them, so split it across jobs before it outgrows the limit.
+`scripts/asset-job-cache.mjs` or `scripts/trace-asset-job.mjs`) was estimated at about five hours
+when there were 2,109 generators. There were 4,835 on 2026-12-10, and the time grows with them,
+so split the build across jobs before it outgrows the limit.
 
 ## Change a model
 

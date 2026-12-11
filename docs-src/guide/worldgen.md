@@ -11,7 +11,7 @@ streamer as tile layers. A dungeon generator and the Earth renderer call the sam
 ## 1. The two layers
 
 The [default structure library](structure-library.md) contains 120 resizable structures in 13
-taxonomies and 45 shared materials. The world explorer's `/structures.html` model sheet renders
+taxonomies, drawn with the default style pack's 80 shared material graphs. The world explorer's `/structures.html` model sheet renders
 every entry and provides dimension, texture and detail controls.
 
 For enterable buildings and lazy ground-floor furnishings, see [Building interiors](building-interiors.md).

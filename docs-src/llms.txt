@@ -24,6 +24,7 @@ downloads them into a project and pins them in project.json.
 - [Browser experience playback](guide/experience-playback.md): host any built sample, drive real keyboard/pointer navigation, and capture screenshots plus diagnostics.
 - [Projects & types](guide/project.md): project.json, the namespaced entity type registry, reservations, and typed TS authoring (`defineExperience` + `molen types gen`).
 - [Projects & content packs](guide/project.md): content (entity types and models, style packs, catalogs, stars) ships as `molen/pack@1` zip packs, never in npm packages; list them in project.json `packs` or open them with `@bendyline/molen-pack`.
+- [Content overview](guide/content-overview.md): which content is a baked GLB (landmarks, vehicles, showpieces) and which the engine generates at runtime (ordinary buildings, interiors, plants, figures, roads), the pack or package that carries each, and how a landmark takes over a generated building's footprint.
 - [Reusable entities](guide/entities.md): the `molen.entities` content pack (trees, rocks, aircraft, vehicles) and how to bind it through a pack's asset provider.
 - [Vehicle liveries](guide/liveries.md): selectable paint slots, camouflage and projected markings shared by aircraft, cars, RVs and boats; model-independent recipes and reference provenance.
 - [Livery gallery](guide/livery-gallery.md): rendered aircraft, RV and car comparisons, with an explicit audit of reference-inspired and original designs.
@@ -58,7 +59,7 @@ downloads them into a project and pins them in project.json.
   (footprint analysis, roofs, walls), labeled polygons → deterministic props, style packs, and the
   Earth binding (region atlas, terrain-semantics adapter, tile renderers).
 - [Regional world content](guide/regional-world.md): compact ecology and native-range geography, composable packs, procedural plants and wildlife, ordinary buildings, mapped crops, seasons, and habitat sound.
-- [Default structure library](guide/structure-library.md): 120 resizable buildings in 13 taxonomies, 51 shared construction materials, regional placement and the interactive model sheet.
+- [Default structure library](guide/structure-library.md): 120 resizable buildings in 13 taxonomies, 80 shared material graphs, regional placement and the interactive model sheet.
 - [Recognizable places](guide/recognizable-places.md): store identity matching, reusable signs, tenant facades and mapped outdoor props.
 - [Building interiors](guide/building-interiors.md): deterministic layouts by use, real entrances and frontage windows, lazy rendering and walk collision.
 - [3D art guidelines](guide/3d-art-guidelines.md): shared polygonal fidelity, scale, material library, LOD and visual review for static and procedural models.

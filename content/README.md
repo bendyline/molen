@@ -18,6 +18,9 @@ CORS headers). A style pack whose archives an index does not list falls back to 
 buildings. `hostPacks` in `@bendyline/molen-pack/node` writes that layout: packs up to 4 MiB
 zipped stay one zip each, read in one request; larger ones are unzipped, one file per path.
 
+For which content is a baked GLB and which the engine generates at runtime, see the
+[content overview](../docs-src/guide/content-overview.md).
+
 Each directory here defines a logical pack. Its `molen-pack.source.json` names the pack, its
 license, which files go in, and which roles it `provides`. Hosted worldgen content is divided
 into a shared core and regional model archives while retaining that logical pack identity.

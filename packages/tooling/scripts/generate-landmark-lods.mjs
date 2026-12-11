@@ -61,22 +61,33 @@ if (one) {
       while (cursor < entries.length) {
         const [id, path] = entries[cursor++];
         const sidecarPath = resolve(root, 'content/worldgen', path);
-        const current =
-          !process.argv.includes('--force') &&
-          (await currentLandmarkLods(
-            sidecarPath,
-            await landmarkLodRecipeHash(id),
-            previous.get(id),
-          ));
+        let current;
+        try {
+          current =
+            !process.argv.includes('--force') &&
+            (await currentLandmarkLods(
+              sidecarPath,
+              await landmarkLodRecipeHash(id),
+              previous.get(id),
+            ));
+          if (current) {
+            const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
+            sidecar.runtimeLods = current;
+            // A replayed import sidecar has no variants; packs find each level only through them.
+            sidecar.files.variants = {
+              ...sidecar.files.variants,
+              ...Object.fromEntries(current.levels.map((level) => [level.name, level.file])),
+            };
+            await writeIndex(sidecarPath, `${JSON.stringify(sidecar, null, 2)}\n`);
+          }
+        } catch (error) {
+          // One model's error (such as a sidecar another process keeps locked) is recorded like a
+          // failed build, not thrown: the other workers finish, and a rerun verifies their output.
+          failures.push({ id, error: error?.stack ?? String(error) });
+          console.error(`${id}: FAILED ${error?.message ?? error}`);
+          continue;
+        }
         if (current) {
-          const sidecar = JSON.parse(await readFile(sidecarPath, 'utf8'));
-          sidecar.runtimeLods = current;
-          // A replayed import sidecar has no variants; packs find each level only through them.
-          sidecar.files.variants = {
-            ...sidecar.files.variants,
-            ...Object.fromEntries(current.levels.map((level) => [level.name, level.file])),
-          };
-          await writeIndex(sidecarPath, `${JSON.stringify(sidecar, null, 2)}\n`);
           retainedPaths.push(
             ...current.levels.map((level) => resolve(dirname(sidecarPath), level.file)),
           );
@@ -123,5 +134,10 @@ if (one) {
     `${JSON.stringify({ models: entries.length, completed: finished, reused, seconds: (Date.now() - started) / 1000, failures, outputs }, null, 2)}\n`,
   );
   if (failures.length)
-    throw new Error(`${failures.length} landmark LOD builds failed; see ${directory}`);
+    throw new Error(
+      `${failures.length} landmark LOD builds failed (${failures
+        .slice(0, 10)
+        .map(({ id }) => id)
+        .join(', ')}${failures.length > 10 ? ', …' : ''}); see ${directory}`,
+    );
 }

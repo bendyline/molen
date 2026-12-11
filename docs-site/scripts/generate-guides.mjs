@@ -81,6 +81,7 @@ const GUIDE_ORDER = [
   'play-data',
   'determinism',
   'project',
+  'content-overview',
   'browser-mount',
   'input',
   'controllers',
