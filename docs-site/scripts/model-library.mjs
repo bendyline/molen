@@ -35,7 +35,7 @@ const STYLE_PACK = 'molen.worldgen.default';
 const ENTITIES_PACK = 'molen.entities';
 
 /** Card thumbnails. Bump `version` to recut every thumbnail. */
-const THUMB = { width: 640, height: 400, quality: 72, version: 1 };
+const THUMB = { width: 640, height: 400, quality: 72, effort: 4, version: 2 };
 /** The exterior half of an entity preview (packages/entities/scripts/preview-fleet.mjs). */
 const ENTITY_EXTERIOR = { left: 0, top: 0, width: 536, height: 360 };
 const PREVIEWS = ['preview.png', 'site-preview.png', 'native-preview.webp'];
@@ -705,7 +705,7 @@ function loadSharp() {
  * card shows the exterior.
  */
 async function cutThumbnail(sharp, input, mode) {
-  const { width, height, quality } = THUMB;
+  const { width, height, quality, effort } = THUMB;
   if (mode === 'entity') {
     const meta = await sharp(input).metadata();
     const crop =
@@ -715,32 +715,42 @@ async function cutThumbnail(sharp, input, mode) {
     return sharp(input)
       .extract(crop)
       .resize(width, height, { fit: 'cover', position: 'centre' })
-      .webp({ quality, effort: 5 })
+      .webp({ quality, effort })
       .toBuffer();
   }
-  const { data } = await sharp(input).raw().toBuffer({ resolveWithObject: true });
-  const background = { r: data[0], g: data[1], b: data[2] };
+  // Pixels stay raw between steps: re-encoding the full-size trimmed image as PNG made each
+  // thumbnail ten times slower.
+  const image = sharp(input);
+  const { data: corner } = await image
+    .clone()
+    .extract({ left: 0, top: 0, width: 1, height: 1 })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const background = { r: corner[0], g: corner[1], b: corner[2] };
   let trimmed;
   try {
-    trimmed = await sharp(input)
+    trimmed = await image
+      .clone()
+      .removeAlpha()
       .trim({ background, threshold: 18 })
+      .raw()
       .toBuffer({ resolveWithObject: true });
   } catch {
     trimmed = undefined;
   }
   if (!trimmed || trimmed.info.width < 8 || trimmed.info.height < 8)
-    return sharp(input)
+    return image
+      .clone()
       .resize(width, height, { fit: 'cover' })
-      .webp({ quality, effort: 5 })
+      .webp({ quality, effort })
       .toBuffer();
-  const scale = Math.min(
-    (width * 0.86) / trimmed.info.width,
-    (height * 0.84) / trimmed.info.height,
-    1.6,
-  );
-  const w = Math.max(1, Math.min(width, Math.round(trimmed.info.width * scale)));
-  const h = Math.max(1, Math.min(height, Math.round(trimmed.info.height * scale)));
-  return sharp(trimmed.data)
+  const { info } = trimmed;
+  const scale = Math.min((width * 0.86) / info.width, (height * 0.84) / info.height, 1.6);
+  const w = Math.max(1, Math.min(width, Math.round(info.width * scale)));
+  const h = Math.max(1, Math.min(height, Math.round(info.height * scale)));
+  return sharp(trimmed.data, {
+    raw: { width: info.width, height: info.height, channels: info.channels },
+  })
     .resize(w, h)
     .extend({
       top: Math.floor((height - h) / 2),
@@ -749,7 +759,7 @@ async function cutThumbnail(sharp, input, mode) {
       right: Math.ceil((width - w) / 2),
       background,
     })
-    .webp({ quality, effort: 5 })
+    .webp({ quality, effort })
     .toBuffer();
 }
 

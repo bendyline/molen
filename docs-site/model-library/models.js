@@ -59,11 +59,7 @@ const ui = {
 const number = new Intl.NumberFormat('en');
 const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
 /** Lowercase without accents, so "musee" finds "Musée". */
-const fold = (text) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase();
+const fold = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes)) return '';
@@ -109,7 +105,8 @@ async function loadCatalog() {
   const continentOrder = new Map(catalog.continents.map((name, index) => [name, index]));
   models = catalog.models.map((model) => {
     const country = model.country ? catalog.countries[model.country] : undefined;
-    const typeLabel = model.kind === 'landmark' ? (typeLabels.get(model.type) ?? model.type) : model.type;
+    const typeLabel =
+      model.kind === 'landmark' ? (typeLabels.get(model.type) ?? model.type) : model.type;
     const entry = {
       ...model,
       typeKey: `${model.kind}:${model.type}`,
@@ -204,10 +201,15 @@ function writeState() {
   if (state.region) params.set('region', state.region);
   if (state.sort !== 'region') params.set('sort', state.sort);
   const query = params.toString();
-  history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+  history.replaceState(
+    history.state,
+    '',
+    `${location.pathname}${query ? `?${query}` : ''}${location.hash}`,
+  );
 }
 
-const typeFilterApplies = () => state.kind === 'all' || state.kind === 'landmark' || state.kind === 'structure';
+const typeFilterApplies = () =>
+  state.kind === 'all' || state.kind === 'landmark' || state.kind === 'structure';
 
 function matchKind(model) {
   return state.kind === 'all' || model.kind === state.kind;
@@ -237,10 +239,12 @@ const SORTERS = {
   name: compareTitle,
   tallest: (a, b) => (b.size?.[2] ?? -1) - (a.size?.[2] ?? -1) || compareTitle(a, b),
   footprint: (a, b) =>
-    (b.size ? b.size[0] * b.size[1] : -1) - (a.size ? a.size[0] * a.size[1] : -1) || compareTitle(a, b),
+    (b.size ? b.size[0] * b.size[1] : -1) - (a.size ? a.size[0] * a.size[1] : -1) ||
+    compareTitle(a, b),
   detail: (a, b) => (b.triangles ?? -1) - (a.triangles ?? -1) || compareTitle(a, b),
   light: (a, b) =>
-    (a.bytes ?? Number.POSITIVE_INFINITY) - (b.bytes ?? Number.POSITIVE_INFINITY) || compareTitle(a, b),
+    (a.bytes ?? Number.POSITIVE_INFINITY) - (b.bytes ?? Number.POSITIVE_INFINITY) ||
+    compareTitle(a, b),
 };
 
 /** Each control's options count what the other filters leave, so a choice never leads nowhere. */
@@ -258,11 +262,7 @@ function renderFacets() {
     const type = matchType(model);
     const region = matchRegion(model);
     if (type && region) kindCounts.set(model.kind, (kindCounts.get(model.kind) ?? 0) + 1);
-    if (
-      kind &&
-      region &&
-      (model.kind === 'landmark' || model.kind === 'structure')
-    ) {
+    if (kind && region && (model.kind === 'landmark' || model.kind === 'structure')) {
       typeCounts.set(model.typeKey, (typeCounts.get(model.typeKey) ?? 0) + 1);
       typeTotal++;
     }
@@ -303,20 +303,31 @@ function renderFacets() {
   }
 
   ui.type.closest('label').hidden = !typeFilterApplies();
-  const typeOptions = [element('option', { value: '', text: `All types (${number.format(typeTotal)})` })];
-  const landmarkTypes = catalog.landmarkTypes.map((type) => ({ key: `landmark:${type.id}`, label: type.label }));
-  const structureTypes = [...new Set(models.filter((m) => m.kind === 'structure').map((m) => m.type))]
+  const typeOptions = [
+    element('option', { value: '', text: `All types (${number.format(typeTotal)})` }),
+  ];
+  const landmarkTypes = catalog.landmarkTypes.map((type) => ({
+    key: `landmark:${type.id}`,
+    label: type.label,
+  }));
+  const structureTypes = [
+    ...new Set(models.filter((m) => m.kind === 'structure').map((m) => m.type)),
+  ]
     .sort()
     .map((type) => ({ key: `structure:${type}`, label: `${type} structures` }));
   for (const type of [...landmarkTypes, ...structureTypes]) {
     const count = typeCounts.get(type.key) ?? 0;
     if (count === 0 && state.type !== type.key) continue;
-    typeOptions.push(element('option', { value: type.key, text: `${type.label} (${number.format(count)})` }));
+    typeOptions.push(
+      element('option', { value: type.key, text: `${type.label} (${number.format(count)})` }),
+    );
   }
   ui.type.replaceChildren(...typeOptions);
   ui.type.value = state.type;
 
-  const regionOptions = [element('option', { value: '', text: `All regions (${number.format(regionTotal)})` })];
+  const regionOptions = [
+    element('option', { value: '', text: `All regions (${number.format(regionTotal)})` }),
+  ];
   const byContinent = new Map();
   for (const [code, country] of Object.entries(catalog.countries)) {
     const list = byContinent.get(country.continent) ?? [];
@@ -326,18 +337,30 @@ function renderFacets() {
   for (const continent of catalog.continents) {
     const count = continentCounts.get(continent) ?? 0;
     if (count === 0 && state.region !== `c:${continent}`) continue;
-    regionOptions.push(element('option', { value: `c:${continent}`, text: `${continent} (${number.format(count)})` }));
-    const countries = (byContinent.get(continent) ?? []).sort((a, b) => collator.compare(a.name, b.name));
+    regionOptions.push(
+      element('option', {
+        value: `c:${continent}`,
+        text: `${continent} (${number.format(count)})`,
+      }),
+    );
+    const countries = (byContinent.get(continent) ?? []).sort((a, b) =>
+      collator.compare(a.name, b.name),
+    );
     for (const country of countries) {
       const n = countryCounts.get(country.code) ?? 0;
       if (n === 0 && state.region !== `n:${country.code}`) continue;
       regionOptions.push(
-        element('option', { value: `n:${country.code}`, text: ` ${country.name} (${number.format(n)})` }),
+        element('option', {
+          value: `n:${country.code}`,
+          text: ` ${country.name} (${number.format(n)})`,
+        }),
       );
     }
   }
   if (unlocated > 0 || state.region === 'none')
-    regionOptions.push(element('option', { value: 'none', text: `No location (${number.format(unlocated)})` }));
+    regionOptions.push(
+      element('option', { value: 'none', text: `No location (${number.format(unlocated)})` }),
+    );
   ui.region.replaceChildren(...regionOptions);
   ui.region.value = state.region;
   ui.sort.value = state.sort;
@@ -346,7 +369,9 @@ function renderFacets() {
 function update({ keepScroll = false } = {}) {
   tokens = fold(state.q).split(/\s+/).filter(Boolean);
   if (!typeFilterApplies()) state.type = '';
-  view = models.filter((model) => matchKind(model) && matchType(model) && matchRegion(model) && matchQuery(model));
+  view = models.filter(
+    (model) => matchKind(model) && matchType(model) && matchRegion(model) && matchQuery(model),
+  );
   view.sort(SORTERS[state.sort]);
   renderFacets();
   writeState();
@@ -357,7 +382,8 @@ function update({ keepScroll = false } = {}) {
   groupCounts = state.sort === 'region' ? countGroups(view) : undefined;
   lastGroup = { continent: undefined, country: undefined };
   appendPage();
-  if (!keepScroll && window.scrollY > ui.results.offsetTop) window.scrollTo({ top: ui.kinds.offsetTop - 12 });
+  if (!keepScroll && window.scrollY > ui.results.offsetTop)
+    window.scrollTo({ top: ui.kinds.offsetTop - 12 });
 }
 
 // ---- The grid ---------------------------------------------------------------------------------
@@ -370,7 +396,8 @@ function countGroups(list) {
   for (const model of list) {
     const continent = model.continent ?? 'No location';
     counts.set(continent, (counts.get(continent) ?? 0) + 1);
-    if (model.country) counts.set(`n:${model.country}`, (counts.get(`n:${model.country}`) ?? 0) + 1);
+    if (model.country)
+      counts.set(`n:${model.country}`, (counts.get(`n:${model.country}`) ?? 0) + 1);
   }
   return counts;
 }
@@ -404,7 +431,8 @@ function groupHeaders(model) {
 }
 
 function cardMeta(model) {
-  if (model.kind === 'landmark') return model.countryName ? `${model.typeLabel} · ${model.countryName}` : model.typeLabel;
+  if (model.kind === 'landmark')
+    return model.countryName ? `${model.typeLabel} · ${model.countryName}` : model.typeLabel;
   if (model.kind === 'structure') return `${model.type} structure`;
   return model.subtitle ?? SINGULAR[model.kind] ?? model.kindLabel;
 }
@@ -520,7 +548,12 @@ function renderActions(model, detail) {
   const actions = [];
   if (media === 'preview')
     actions.push(
-      element('button', { type: 'button', class: 'button primary', text: 'View in 3D', onclick: () => setMedia('3d') }),
+      element('button', {
+        type: 'button',
+        class: 'button primary',
+        text: 'View in 3D',
+        onclick: () => setMedia('3d'),
+      }),
     );
   else
     actions.push(
@@ -553,10 +586,13 @@ function renderDetail(model, detail) {
   const repo = catalog.repository;
   const commit = catalog.commit;
   ui.eyebrow.textContent =
-    model.kind === 'landmark' ? `Landmark · ${model.typeLabel}` : (SINGULAR[model.kind] ?? model.kindLabel);
+    model.kind === 'landmark'
+      ? `Landmark · ${model.typeLabel}`
+      : (SINGULAR[model.kind] ?? model.kindLabel);
   ui.title.textContent = model.title;
   const place = [];
-  if (model.countryName) place.push(`${model.countryName} · ${catalog.countries[model.country].region}`);
+  if (model.countryName)
+    place.push(`${model.countryName} · ${catalog.countries[model.country].region}`);
   else if (model.subtitle) place.push(model.subtitle);
   ui.place.replaceChildren(
     place.join(''),
@@ -588,7 +624,10 @@ function renderDetail(model, detail) {
   if (model.size) {
     const [width, depth, height] = model.size;
     facts.push(
-      ...fact('Size', `${formatMeters(width)} wide · ${formatMeters(depth)} deep · ${formatMeters(height)} tall`),
+      ...fact(
+        'Size',
+        `${formatMeters(width)} wide · ${formatMeters(depth)} deep · ${formatMeters(height)} tall`,
+      ),
     );
   }
   if (model.triangles)
@@ -599,16 +638,26 @@ function renderDetail(model, detail) {
       ),
     );
   if (model.bytes) facts.push(...fact('GLB', formatBytes(model.bytes)));
-  if (model.lods?.length) facts.push(...fact('Detail levels', [...model.lods].reverse().join(', ')));
+  if (model.lods?.length)
+    facts.push(...fact('Detail levels', [...model.lods].reverse().join(', ')));
   facts.push(...fact('Asset ID', element('code', { text: model.id }), copyButton(model.id)));
   if (detail?.entityType && detail.entityType !== model.id)
-    facts.push(...fact('Entity type', element('code', { text: detail.entityType }), copyButton(detail.entityType)));
+    facts.push(
+      ...fact(
+        'Entity type',
+        element('code', { text: detail.entityType }),
+        copyButton(detail.entityType),
+      ),
+    );
   else if (detail?.entityType) facts.push(...fact('Entity type', 'Same as the asset ID'));
   facts.push(...fact('Pack', element('code', { text: model.pack })));
   if (model.wikidata)
-    facts.push(...fact('Wikidata', link(`https://www.wikidata.org/wiki/${model.wikidata}`, model.wikidata)));
+    facts.push(
+      ...fact('Wikidata', link(`https://www.wikidata.org/wiki/${model.wikidata}`, model.wikidata)),
+    );
   const sources = [];
-  if (detail?.source) sources.push(link(`${repo}/tree/${commit}/${detail.source}`, 'Source bundle'));
+  if (detail?.source)
+    sources.push(link(`${repo}/tree/${commit}/${detail.source}`, 'Source bundle'));
   if (preview) sources.push(' · ', link(`${RAW}${commit}/${preview}`, 'Full-size preview'));
   if (sources.length) facts.push(...fact('Source', ...sources));
   ui.facts.replaceChildren(...facts);
@@ -778,7 +827,8 @@ async function main() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (id) void openModel(id);
   // Summaries make search richer; read them once the grid is up.
-  if ('requestIdleCallback' in window) requestIdleCallback(() => void loadDetails(), { timeout: 3000 });
+  if ('requestIdleCallback' in window)
+    requestIdleCallback(() => void loadDetails(), { timeout: 3000 });
   else setTimeout(() => void loadDetails(), 1500);
 }
 

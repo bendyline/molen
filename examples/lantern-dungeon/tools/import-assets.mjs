@@ -1,7 +1,9 @@
 // Public Molen operations: build once, then `node tools/import-assets.mjs`.
 
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, stat, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { importAsset, inspectAsset, reserveNamespace } from '@bendyline/molen-tooling';
@@ -17,6 +19,7 @@ const reservation = await reserveNamespace({
 });
 if (!reservation.ok) throw new Error(reservation.error);
 const report = [];
+const written = [projectPath];
 for (const asset of catalog.assets) {
   const source = await readFile(resolve(root, asset.source));
   const sourceSha256 = createHash('sha256').update(source).digest('hex');
@@ -31,6 +34,7 @@ for (const asset of catalog.assets) {
   const inspected = await inspectAsset({ ref: asset.id, projectPath, verify: true });
   if (!inspected.ok || !inspected.verified) throw new Error(JSON.stringify(inspected));
   const s = inspected.sidecar;
+  written.push(inspected.sidecarPath);
   const model = resolve(dirname(inspected.sidecarPath), s.files.main);
   report.push({
     id: asset.id,
@@ -135,3 +139,12 @@ await writeFile(resolve(root, 'asset-gallery.json'), `${JSON.stringify(gallery, 
 const project = JSON.parse(await readFile(projectPath, 'utf8'));
 project.scenes.gallery = 'asset-gallery.json';
 await writeFile(projectPath, `${JSON.stringify(project, null, 2)}\n`);
+// CI checks these files with Biome, whose layout JSON.stringify does not match. The asset build
+// runs this file directly, so formatting here rather than in a package script covers every caller.
+written.push(resolve(root, 'asset-src/import-report.json'), resolve(root, 'asset-gallery.json'));
+const biome = createRequire(import.meta.url).resolve('@biomejs/biome/bin/biome');
+execFileSync(
+  process.execPath,
+  [biome, 'format', '--write', '--no-errors-on-unmatched', ...written],
+  { cwd: root, stdio: 'inherit' },
+);

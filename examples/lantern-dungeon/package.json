@@ -12,7 +12,7 @@
     "test:golden": "vitest run --config vitest.golden.config.ts",
     "assets:generate": "python tools/generate-assets.py",
     "assets:check": "python tools/generate-assets.py --check",
-    "assets:import": "node tools/import-assets.mjs && biome format --write project.json asset-gallery.json asset-src/import-report.json public/assets",
+    "assets:import": "node tools/import-assets.mjs",
     "assets:shot": "node tools/capture-assets.mjs",
     "predev": "pnpm --filter \"@bendyline/molen-examples-lantern-dungeon^...\" build && molen pack build ../../content/sounds --out-dir public/packs",
     "preview": "vite preview",

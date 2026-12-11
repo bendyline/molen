@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Molen · Model viewer</title>
+    <link rel="stylesheet" href="/src/model-viewer.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="The model, which you can orbit"></canvas>
+    <header class="top">
+      <a class="back" id="back" href="/models/">← Models</a>
+      <div class="name">
+        <p id="kind"></p>
+        <h1 id="title">Loading…</h1>
+      </div>
+    </header>
+    <p id="status" role="status">Loading the model…</p>
+    <div class="bar" id="bar" hidden>
+      <label id="level-label">Detail <select id="level" aria-label="Detail level"></select></label>
+      <button type="button" id="rotate" aria-pressed="false">Turntable</button>
+      <button type="button" id="wire" aria-pressed="false">Wireframe</button>
+      <button type="button" id="reset">Reset view</button>
+      <a id="download" href="#" download>Download GLB</a>
+      <span id="stats"></span>
+    </div>
+    <p class="hint" id="hint">Drag to orbit · scroll to zoom · right-drag to pan</p>
+    <script type="module" src="/src/model-viewer.ts"></script>
+  </body>
+</html>
