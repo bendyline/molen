@@ -200,6 +200,36 @@ it('plays a recording back in a second view, from the recorded camera or a chase
   }
 });
 
+it("draws a playback with the live view's near plane, so a seat sees its own cockpit", async () => {
+  // The ride starts in orbit, with nobody to watch, then the player gets on a cycle.
+  const clip = await recordRide();
+  const { earthClipSubjectBody } = await import('../src/client/replay-subject');
+  expect(earthClipSubjectBody(clip, 0)).toBeUndefined();
+  const view = await mount(false, { clip, autoplay: false, camera: 'cockpit' });
+  try {
+    const playback = view.playback;
+    if (playback === undefined) throw new Error('no playback');
+    const camera = view.viewer.renderer.camera as { near: number };
+    // From the seat: the walk, drive and fly views' 5 cm, never orbit's meter, which cut away
+    // everything nearer the pilot's eye than that (a cockpit's whole panel).
+    playback.seek(clip.duration);
+    await pump(2);
+    expect(camera.near).toBe(0.05);
+    // Back over the orbit camera's stretch, its own meter again; and so in every profile.
+    for (const profile of ['cockpit', 'recorded', 'chase'] as const) {
+      playback.setCamera(profile);
+      playback.seek(0);
+      await pump(2);
+      expect(camera.near, profile).toBe(1);
+      playback.seek(clip.duration);
+      await pump(2);
+      expect(camera.near, profile).toBe(0.05);
+    }
+  } finally {
+    view.dispose();
+  }
+});
+
 /** Resolve `promise` while pumping frames, as a browser keeps drawing. */
 async function pumping<T>(promise: Promise<T>): Promise<T> {
   let settled = false;

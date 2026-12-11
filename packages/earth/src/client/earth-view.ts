@@ -262,6 +262,7 @@ import { leaveDisposedShell } from './disposed-shell';
 import { createEarthFleet, type EarthFleetOptions } from './fleet';
 import { FrameWaiters } from './frame-waiters';
 import { composeEarthGroundGrading } from './ground-grading';
+import { EarthGroundSurface } from './ground-surface';
 import { type EarthHarborStats, EarthHarbors } from './harbors';
 import { withEarthLandcoverPatches } from './landcover-patches';
 import {
@@ -341,7 +342,7 @@ import {
   type EarthPrefetchStats,
 } from './prefetch';
 import { createEarthTilePreloader } from './preload';
-import { createRegionalGroundColor } from './regional-ground';
+import { createRegionalGrass, createRegionalGroundColor } from './regional-ground';
 import { createRegionalWaterTint } from './regional-water';
 import { earthClipRidden } from './replay-subject';
 import {
@@ -1691,6 +1692,14 @@ export interface EarthView {
    * places, not every frame.
    */
   waterAt(latitude: number, longitude: number): number | null | undefined;
+  /**
+   * What the ground at a place is made of, as a car's wheels feel it: a surface name of
+   * `VEHICLE_SURFACES` (`@bendyline/molen-kernel/vehicles`), such as `paved`, `gravel`, `lawn`,
+   * `grass`, `field`, `leaves` or `sand`. A road counts out to its sidewalk or shoulder; off it,
+   * the land cover drawn there, else the region's open ground (see `EarthGroundSurface`).
+   * Undefined until a fine land-cover tile there is on screen, which cars take for pavement.
+   */
+  groundAt(latitude: number, longitude: number): string | undefined;
   /** On-foot control: teleport and pose. */
   readonly walker: EarthWalker;
   /** The observer camera of `observe` mode: the poses a host feeds it. */
@@ -2060,6 +2069,8 @@ interface EarthStack {
   wildlife: EarthWildlife | undefined;
   harbors: EarthHarbors | undefined;
   audioTerrain: EarthAudioTerrain;
+  /** The ground a wheel rolls on, from the land-cover tiles, for cars and `groundAt`. */
+  groundSurface: EarthGroundSurface;
   /** Streets and place labels from the feature tiles, for `locate`. */
   locator: EarthLocator;
   /** Every way and water from the feature tiles, for `survey`. */
@@ -2822,6 +2833,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         // Ambient life reads the decoded road tiles as the features layer builds them.
         const ambientTiles = ambientSettings !== undefined ? new SemanticTileBuffer() : undefined;
         const audioTerrain = new EarthAudioTerrain();
+        // What a wheel rolls on, read from the tiles the ground is painted from: a road, the land
+        // cover over it, else the region's open ground, paved where the worldgen painter paves.
+        const groundSurface = new EarthGroundSurface({
+          ...(worldgen?.environment !== undefined
+            ? { grassAt: createRegionalGrass(worldgen.environment) }
+            : {}),
+          paveBuiltUp: worldgen !== undefined,
+        });
         const locator = new EarthLocator();
         // Site surveys read every way and water of the same tiles, as the overrides left them.
         const siteSurvey = new EarthSiteSurvey();
@@ -2844,6 +2863,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const waterFeatures = selectEarthWaterFeatures(content?.waterFeatures, options.viewingDate);
         const waterMesh = earthWaterMeshOptions(waterFeatures, pkg);
         parts.push(() => audioTerrain.clear());
+        parts.push(() => groundSurface.clear());
         parts.push(() => locator.clear());
         parts.push(() => siteSurvey.clear());
         if (movingMap !== undefined) parts.push(() => movingMap.clear());
@@ -2868,10 +2888,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 renderBuildings: false,
               });
             const observedClassification = observeSemanticTiles(
-              wildlifeCover !== undefined
-                ? observeSemanticTiles(classificationRenderer, wildlifeCover)
-                : classificationRenderer,
-              audioTerrain.observer,
+              observeSemanticTiles(
+                wildlifeCover !== undefined
+                  ? observeSemanticTiles(classificationRenderer, wildlifeCover)
+                  : classificationRenderer,
+                audioTerrain.observer,
+              ),
+              groundSurface.observer,
             );
             // Apply pack cover after airports and before host overrides and observers.
             const editedClassification = withMapOverrides(observedClassification, overrideSet, {
@@ -3251,8 +3274,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 types: content.types,
                 water: options.water ?? EARTH_WATER_CONDITIONS,
                 ...(options.waterAt ? { waterAt: options.waterAt } : {}),
-                // Cars grip, drag and shake by the mapped road or land cover under them.
-                surfaceAt: (x, z) => audioTerrain.sample(x, z).surface,
+                // Cars grip, drag and shake by the ground drawn under them (ground-surface.ts).
+                surfaceAt: (x, z) => groundSurface.at(x, z),
                 ...(movingMap !== undefined ? { map: movingMap } : {}),
                 // The car's own cluster reads speed in the view's units.
                 ...(options.speedUnit !== undefined ? { speedUnit: options.speedUnit } : {}),
@@ -3430,6 +3453,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           wildlife,
           harbors,
           audioTerrain,
+          groundSurface,
           locator,
           survey: siteSurvey,
           viewDistance: budget.viewDistance,
@@ -7247,6 +7271,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       playbackSky(clip.environment(t));
       const next = playing.pose({ toWorld, groundHeight });
       if (next !== undefined) pose = next;
+      // The live view's near plane for this moment: never changing mode, the view kept the
+      // orbit's 1 m, which cut a cockpit's panel out of a seat shot.
+      const near = playing.near;
+      if (renderer.camera.near !== near) renderer.setCameraClip(near, 500_000);
       // The replay camera's lens (a zoomed recorded view keeps its own), centred on the canvas.
       setLens(next?.fov ?? VERTICAL_FOV_DEGREES);
       renderer.setLensShift(0, 0);
@@ -8258,6 +8286,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (!options.waterAt && stack?.stream.isAreaReady(x, z, 0) !== true) return undefined;
         refreshWalkWater();
         return waterSurfaceAt(x, z);
+      },
+      groundAt(latitude, longitude) {
+        const [x, z] = toWorld(latitude, longitude);
+        return stack?.groundSurface.at(x, z);
       },
       walker: walkerApi,
       observer: {

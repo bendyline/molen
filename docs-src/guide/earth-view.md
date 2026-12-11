@@ -475,11 +475,14 @@ const [x, z] = view.toWorld(47.6205, -122.3493); // world meters in the current 
 view.toGeo(x, z);                                 // { latitude, longitude }
 view.groundHeight(47.6205, -122.3493);           // m ASL, or undefined until that ground has streamed
 view.waterAt(47.6205, -122.3493);                // water's surface (m ASL), null on dry land, undefined until streamed
+view.groundAt(47.6205, -122.3493);               // 'paved', 'lawn', 'grass', 'leaves'…; undefined until streamed
 ```
 
 `waterAt` answers from the water the view draws (or the `waterAt` option), the same water a walker
 swims in, so a host can keep a walk start, a picnic or a parked car out of a lake. It reads the
-drawn surfaces: ask a few dozen places when choosing a spot, not every frame.
+drawn surfaces: ask a few dozen places when choosing a spot, not every frame. `groundAt` names
+what a car's wheels roll on there, by the surface names of the [vehicles guide](vehicles.md#surfaces):
+the road out to its sidewalk, else the land cover drawn there, else the region's open ground.
 
 `frame` fires once per rendered frame, after the world has stepped and before the camera is set,
 so markers and objects placed from it appear in the frame being drawn. World meters are relative to
@@ -2383,9 +2386,12 @@ taxiways and aprons have airport markings; airside areas do not become car parks
 Where runways cross, the wider (or, as wide, the longer) runway's pavement and markings carry on
 through the crossing and the other's markings stop at its edges; overlapping runways, taxiways
 and mapped apron, taxiway and runway areas each lie a few millimetres apart, so no two share a
-plane. The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
-placing its own objects there reads that height with `sampleAirportPavement(root, x, z, ground)`
-from `@bendyline/molen-terrain/client`, which returns undefined off the pavement.
+plane. The pavement is drawn about half a metre above the terrain, and aircraft stand on it. They
+stand as well on the paved areas drawn beside the streets, 0.3 to 0.42 m up: car parks, plazas,
+footway areas and a map override's `paved` ground, so a helicopter set down on a car park or an
+airplane parked on a host's paved ramp keeps its wheels on top. A host placing its own objects
+there reads that height with `sampleAirportPavement(root, x, z, ground)` from
+`@bendyline/molen-terrain/client`, which returns undefined off the pavement.
 
 That half metre, like the lifts that keep land cover, streets, paths and sidewalks apart in the
 depth buffer, is not a ledge to anything that drives. Beside the open edge of a draped surface the

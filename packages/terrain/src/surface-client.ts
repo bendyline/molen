@@ -2,7 +2,12 @@
 import { createParkedVehicleBatch } from '@bendyline/molen-client/vehicles';
 import type { VehiclePlacement } from '@bendyline/molen-schema';
 import * as THREE from 'three';
-import { appendAirportSurfaces } from './airport-surfaces';
+import {
+  appendAirportSurfaces,
+  isAircraftPavementMesh,
+  PAVED_AREAS_MESH,
+  tagAirportPavement,
+} from './airport-surfaces';
 import { curbCarsNear, curbParkingLineSide, curbParkingReserve } from './curb-parking';
 import { gradeHighwayBridges } from './highway-grading';
 import { hypot2 } from './hypot';
@@ -2467,7 +2472,7 @@ export function createTerrainSurfaceObject(
     }
   }
   for (const mesh of [
-    pavement.weldedMesh('surface:areas'),
+    pavement.weldedMesh(PAVED_AREAS_MESH),
     edges.weldedMesh('surface:edges'),
     roads.weldedMesh('semantic:transportation', roadMaterial),
     marks.weldedMesh('surface:markings'),
@@ -2476,6 +2481,8 @@ export function createTerrainSurfaceObject(
     // A host pavement material (createTerrainSurfaceRenderer's setMaterial) replaces the plain one.
     if (mesh.name !== 'semantic:transportation' || roadMaterial === undefined)
       mesh.userData[TERRAIN_PAVEMENT] = true;
+    // Aircraft stand on paved areas as on airside pavement (sampleAirportPavement).
+    if (isAircraftPavementMesh(mesh.name)) tagAirportPavement(mesh);
     group.add(mesh);
   }
   const signMesh = signFaces.weldedMesh('surface:road-signs', undefined, false);

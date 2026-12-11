@@ -516,8 +516,9 @@ export class EarthAircraft {
   };
 
   /**
-   * Airport pavement is drawn about half a metre above the terrain: aircraft stand on top of it,
-   * and beside it the ground rises to its edge over a few meters instead of meeting it as a ledge
+   * Airport pavement is drawn about half a metre above the terrain, and paved areas (car parks,
+   * plazas, a host's paved ramp) 0.3 to 0.42 m: aircraft stand on top of them, and beside them
+   * the ground rises to the edge over a few meters instead of meeting it as a ledge
    * (`sampleAirportSupport`). A wheel well above the ground (flying) has no shoulder to ride.
    */
   private support(x: number, z: number, y?: number): number | undefined {

@@ -234,6 +234,52 @@ describe('airport surfaces', () => {
     disposeTerrainSurfaceObject(group);
   });
 
+  it('stands aircraft on paved areas off the airfield: a car park, a paved ramp', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    // A map override's `paved` ground is land cover of class `pavement`, drawn as a footway area.
+    tile.landcover.push({
+      class: 'pavement',
+      polygons: [
+        {
+          outer: [
+            [0.1, 0.1],
+            [0.2, 0.1],
+            [0.2, 0.2],
+            [0.1, 0.2],
+          ],
+        },
+      ],
+    });
+    tile.landcover.push({
+      class: 'parking',
+      polygons: [
+        {
+          outer: [
+            [0.6, 0.6],
+            [0.8, 0.6],
+            [0.8, 0.8],
+            [0.6, 0.8],
+          ],
+        },
+      ],
+    });
+    const root = new THREE.Group();
+    const group = createTerrainSurfaceObject(tile, context());
+    group.position.set(1000, 5, 2000);
+    root.add(group);
+    expect(group.getObjectByName('surfaces:airport-pavement')).toBeUndefined();
+    // On each area its drawn surface, where cars beside the aircraft stand too.
+    expect(sampleAirportPavement(root, 1150, 2150, 5)).toBeCloseTo(5.4, 5);
+    expect(sampleAirportPavement(root, 1700, 2700, 5)).toBeCloseTo(5.3, 5);
+    // Off them, the terrain; beside the ramp the ground rises to its edge at the shoulder grade.
+    expect(sampleAirportPavement(root, 1400, 2400, 5)).toBeUndefined();
+    const shoulder = { grade: 0.08, ground: () => 5 };
+    expect(sampleAirportSupport(root, 1150, 2150, 5, shoulder)).toBeCloseTo(5.4, 5);
+    expect(sampleAirportSupport(root, 1203, 2150, 5, shoulder)).toBeCloseTo(5.16, 2);
+    expect(sampleAirportSupport(root, 1220, 2150, 5, shoulder)).toBeUndefined();
+    disposeTerrainSurfaceObject(group);
+  });
+
   it('stacks crossing runways apart, the longer on top, and stops the other runway markings', () => {
     const tile = createEmptyTerrainSemanticTile();
     // As at Las Vegas, where 08L/26R (asphalt) crosses the concrete 01L/19R: the same width, and

@@ -349,10 +349,11 @@ const SURFACE_FRESH_MS = 1500;
 
 export interface EarthVehiclesOptions {
   /**
-   * The ground at a world position, by the names map data uses for roads and land cover
-   * (`asphalt`, `gravel`, `dirt`, `grass`, `sand`, `snow`…). A moving car grips, drags and
-   * shakes by it: see `VEHICLE_SURFACES` in `@bendyline/molen-kernel/vehicles`. Undefined, or
-   * an unknown name, is pavement. `EarthAudioTerrain.sample(x, z).surface` supplies one.
+   * The ground at a world position, by the surface names of `VEHICLE_SURFACES` in
+   * `@bendyline/molen-kernel/vehicles` (`asphalt`, `gravel`, `dirt`, `lawn`, `grass`, `field`,
+   * `leaves`, `sand`, `snow`…). A moving car grips, drags and shakes by it, and rough ground holds
+   * its speed down. Undefined, or an unknown name, is pavement, and so is anywhere inside a
+   * tunnel's bore, whatever lies over it. `EarthGroundSurface.at(x, z)` supplies one.
    */
   surfaceAt?: (x: number, z: number) => string | undefined;
   /**
@@ -639,7 +640,10 @@ export class EarthVehicles {
       canExit: (position, _actor, vehicle) => this.canExit(position, vehicle),
       ...(options.track !== undefined ? { track: options.track } : {}),
       ...(options.surfaceAt !== undefined
-        ? { surface: (x: number, z: number) => this.surfaceUnder(x, z, options.surfaceAt) }
+        ? {
+            surface: (x: number, z: number, y?: number) =>
+              this.surfaceUnder(x, z, y, options.surfaceAt),
+          }
         : {}),
     };
     this.water = new EarthWater(root, this.sampleHeight);
@@ -654,7 +658,8 @@ export class EarthVehicles {
   }
   /**
    * The surface under a moving car, asked of the host once per two-meter cell: a map lookup
-   * walks the tile's roads and land cover, far too much for every physics step.
+   * walks the tile's roads and land cover, far too much for every physics step. A car inside a
+   * tunnel's bore is on its road, not on the field over the hill above it.
    */
   private readonly surfaceCells = new Map<
     string,
@@ -663,8 +668,10 @@ export class EarthVehicles {
   private surfaceUnder(
     x: number,
     z: number,
+    y: number | undefined,
     surfaceAt: ((x: number, z: number) => string | undefined) | undefined,
   ): VehicleSurface | undefined {
+    if (y !== undefined && sampleTerrainTunnel(this.root, x, y, z) !== undefined) return undefined;
     const key = `${Math.floor(x / SURFACE_CELL)},${Math.floor(z / SURFACE_CELL)}`;
     const now = performance.now();
     const known = this.surfaceCells.get(key);

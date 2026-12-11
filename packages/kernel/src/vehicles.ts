@@ -387,7 +387,10 @@ export interface VehicleSurface {
   grip: number;
   /** Extra rolling resistance in m/s²: soft ground drags at the wheels. */
   drag: number;
-  /** 0–1 unevenness: shakes the body on its springs as the car moves. */
+  /**
+   * 0–1 unevenness: shakes the body on its springs as the car moves, and the springs' work over
+   * the bumps costs speed, more the faster the car goes (`roughGroundDrag`).
+   */
   roughness: number;
   /**
    * Share of the weather's lying snow left on this surface: 1 on open ground (the default), less
@@ -397,7 +400,9 @@ export interface VehicleSurface {
 }
 /**
  * Stock surfaces by the names map data uses for roads and land cover. Pavement is the baseline;
- * loose and soft ground grips less, drags more and is rougher.
+ * loose and soft ground grips less, drags more and is rougher. `grass` is rough open ground (a
+ * meadow, a verge); `lawn` is mown turf; `field` is cultivated ground, ploughed or in a crop's
+ * rows; `scrub` is brush and heath; `leaves` is a forest floor.
  */
 export const VEHICLE_SURFACES: Readonly<Record<string, VehicleSurface>> = {
   asphalt: { grip: 1, drag: 0, roughness: 0, snow: PLOUGHED },
@@ -408,7 +413,10 @@ export const VEHICLE_SURFACES: Readonly<Record<string, VehicleSurface>> = {
   stone: { grip: 0.9, drag: 0.05, roughness: 0.35, snow: PLOUGHED },
   gravel: { grip: 0.62, drag: 0.35, roughness: 0.45 },
   dirt: { grip: 0.68, drag: 0.3, roughness: 0.5 },
+  lawn: { grip: 0.6, drag: 0.45, roughness: 0.45 },
   grass: { grip: 0.55, drag: 0.6, roughness: 0.6 },
+  field: { grip: 0.5, drag: 0.9, roughness: 0.8 },
+  scrub: { grip: 0.5, drag: 0.9, roughness: 0.85 },
   leaves: { grip: 0.5, drag: 0.7, roughness: 0.75 },
   sand: { grip: 0.5, drag: 1.6, roughness: 0.4 },
   mud: { grip: 0.42, drag: 1.4, roughness: 0.55 },
@@ -419,6 +427,46 @@ export function vehicleSurface(kind: string | undefined): VehicleSurface | undef
   return kind !== undefined && Object.hasOwn(VEHICLE_SURFACES, kind)
     ? VEHICLE_SURFACES[kind]
     : undefined;
+}
+/** The wheel radius in meters the stock surfaces' drag is measured for: a car's. */
+const SURFACE_WHEEL_RADIUS = 0.33;
+/**
+ * How much harder soft and rough ground drags at wheels of `wheelRadius` than at a car's. A small
+ * wheel sinks further into soft ground and drops into bumps a large one rolls over; resistance on
+ * deformable ground goes about as the square root of sinkage over diameter, so this is
+ * √(0.33 / r), held between 0.8 (a truck's wheels) and 3 (a skateboard's).
+ */
+export function surfaceWheelScale(wheelRadius: number): number {
+  if (!(wheelRadius > 0)) return 1;
+  return m.clamp(m.sqrt(SURFACE_WHEEL_RADIUS / wheelRadius), 0.8, 3);
+}
+/**
+ * m/s² of resistance for each m/s of speed on ground of roughness 1 at a car's wheels. Tuned so a
+ * sedan's engine, flat out, holds about 75 km/h on `grass`, 90 on `dirt` and 60 on a forest floor,
+ * where pavement lets it reach its top speed.
+ */
+export const ROUGH_GROUND_DRAG = 0.35;
+/**
+ * The rolling resistance rough ground adds, in m/s² for each m/s of forward speed: the work the
+ * springs and dampers do over the bumps, which grows with how often they come (the speed) and
+ * with the square of how high they are (`roughness`). It is nothing at a crawl and caps the speed
+ * on rough ground where a constant drag would only shave it: a car with power to spare reached
+ * nearly its road speed across a field. Small wheels suffer more (`surfaceWheelScale`), and a
+ * vehicle built for the rough (`looseSurfaceGrip`: its tread and the suspension that comes with
+ * it) is spared up to half of it. Runners glide over what they slide on: none.
+ */
+export function roughGroundDrag(
+  roughness: number,
+  spec: Pick<VehicleSpec, 'wheelRadius' | 'looseSurfaceGrip' | 'runners'>,
+): number {
+  if (spec.runners !== undefined || !(roughness > 0)) return 0;
+  return (
+    ROUGH_GROUND_DRAG *
+    roughness *
+    roughness *
+    surfaceWheelScale(spec.wheelRadius) *
+    (1 - 0.5 * (spec.looseSurfaceGrip ?? 0))
+  );
 }
 /** Host collision adapter. All positions are absolute metric coordinates. */
 export interface VehicleEnvironment {
@@ -737,12 +785,14 @@ export function stepVehicle(
   const front = wheelbase / 2 - spec.centerOfMass[2];
   const rear = wheelbase / 2 + spec.centerOfMass[2];
   const baseInertia = spec.yawInertia ?? (baseMass * (spec.length ** 2 + spec.width ** 2)) / 12;
-  // The ground under the car: loose or soft surfaces grip less and drag at the wheels, and
-  // off-road tires win back half of what they take.
+  // The ground under the car: loose or soft surfaces grip less and drag at the wheels (small
+  // wheels more), and off-road tires win back half of what they take.
   const surface = env.surface?.(pos[0], pos[2], pos[1]);
   const tread = spec.looseSurfaceGrip ?? 0;
   let surfaceGrip = surface ? surface.grip + m.max(0, 1 - surface.grip) * 0.5 * tread : 1;
-  let surfaceDrag = surface ? surface.drag * (1 - 0.4 * tread) : 0;
+  let surfaceDrag = surface
+    ? surface.drag * (1 - 0.4 * tread) * surfaceWheelScale(spec.wheelRadius)
+    : 0;
   let roughness = surface?.roughness ?? 0;
   let weather = weatherGrip(env.weather);
   // The weather's lying snow at this height. Tires grip it poorly and sink into it: within a
@@ -773,6 +823,9 @@ export function stepVehicle(
     // Snow falling onto snow costs little more: the cover already set the grip.
     weather += (m.max(weather, 0.85) - weather) * cover;
   }
+  // Rough ground also drags in proportion to the speed: m/s² for each m/s, added to the surface's
+  // drag wherever the tires meet the ground below.
+  const roughDrag = roughGroundDrag(roughness, spec);
   // Runners meet Coulomb friction: it holds them on a slope too gentle to beat it and lets go
   // on a steeper one. Tires roll, so their resistance fades toward a stand.
   const stiction = runners ? 0.05 : 0.5;
@@ -1223,7 +1276,11 @@ export function stepVehicle(
         drag: spec.aerodynamicResistance,
         side,
         ...(wind ? { wind: [wind[0], wind[1], wind[2]] as [number, number, number] } : {}),
-        resistance: spec.rollingResistance + surfaceDrag + (2 - frontHealth - rearHealth) * 1.5,
+        resistance:
+          spec.rollingResistance +
+          surfaceDrag +
+          roughDrag * m.abs(u) +
+          (2 - frontHealth - rearHealth) * 1.5,
         travel,
         groundHeight: groundAt,
       });
@@ -1589,7 +1646,10 @@ export function stepVehicle(
         fx =
           propel -
           mass *
-            (spec.rollingResistance + surfaceDrag + (2 - frontHealth - rearHealth) * 1.5) *
+            (spec.rollingResistance +
+              surfaceDrag +
+              roughDrag * m.abs(u) +
+              (2 - frontHealth - rearHealth) * 1.5) *
             m.clamp(u / stiction, -1, 1);
         fy = out.left;
         moment = out.moment;
@@ -1739,7 +1799,11 @@ export function stepVehicle(
       propel = frontForward + longRear;
       fx =
         propel -
-        (mass * (spec.rollingResistance + surfaceDrag + (2 - frontHealth - rearHealth) * 1.5) +
+        (mass *
+          (spec.rollingResistance +
+            surfaceDrag +
+            roughDrag * m.abs(u) +
+            (2 - frontHealth - rearHealth) * 1.5) +
           stabilityBrake) *
           m.clamp(u / stiction, -1, 1);
       fy = frontLeft + sideRear;

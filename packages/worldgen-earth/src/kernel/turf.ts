@@ -75,6 +75,15 @@ const GREEN_LEAD = 8;
 const GREEN_LEAD_SHARE = 0.08;
 const BLUE_LEAD = 4;
 
+/**
+ * True when a ground color (`#rrggbb`) reads as grass: green leads red by the margins above. The
+ * turf mask grows grass only on such ground, and the Earth view's wheels take it for grass rather
+ * than bare earth (earth's ground-surface.ts), so the two agree on what a palette means.
+ */
+export function paintsGrass(color: string | undefined): boolean {
+  return green(color);
+}
+
 function green(color: string | undefined): boolean {
   if (color === undefined || !/^#[0-9a-f]{6}$/i.test(color)) return false;
   const r = Number.parseInt(color.slice(1, 3), 16),

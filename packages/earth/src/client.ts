@@ -161,6 +161,7 @@ export {
   type EarthPlaybackCamera,
   type EarthPlaybackOptions,
   earthClipStart,
+  PLAYBACK_NEAR,
   type PlaybackReadiness,
 } from './client/clip-playback';
 export {
@@ -233,6 +234,12 @@ export {
 export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/fleet';
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
+export {
+  EarthGroundSurface,
+  type EarthGroundSurfaceOptions,
+  landGround,
+  roadGround,
+} from './client/ground-surface';
 export {
   EARTH_GUIDEWAY_BEAM,
   type EarthGuidewayStation,
@@ -421,7 +428,7 @@ export {
   isMonorailTrack,
   isRunningTrack,
 } from './client/rail';
-export { createRegionalGroundColor } from './client/regional-ground';
+export { createRegionalGrass, createRegionalGroundColor } from './client/regional-ground';
 // Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
 export {
   EARTH_REPLAY_FOV,

@@ -4,7 +4,7 @@ import type { FontLibrary } from '@bendyline/molen-materials/text';
 import type { VehiclePlacement } from '@bendyline/molen-schema';
 /** Off-thread road topology, parking inference, terrain draping and fixture placement. */
 import * as THREE from 'three';
-import { AIRPORT_PAVEMENT_MESH, tagAirportPavement } from './airport-surfaces';
+import { isAircraftPavementMesh, tagAirportPavement } from './airport-surfaces';
 import { compactAttribute, packSnorm8x4, packUnorm8x4 } from './compact-attributes';
 import { curbCarsNear } from './curb-parking';
 import {
@@ -396,7 +396,7 @@ export function createTerrainSurfaceWorkerBridge(
       mesh.name = data.name;
       mesh.castShadow = data.castShadow;
       mesh.receiveShadow = true;
-      if (data.name === AIRPORT_PAVEMENT_MESH) tagAirportPavement(mesh);
+      if (isAircraftPavementMesh(data.name)) tagAirportPavement(mesh);
       group.add(mesh);
     }
     if (result.vehicles?.length || curbVehicles.length)
