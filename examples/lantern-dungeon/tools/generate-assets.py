@@ -333,15 +333,20 @@ class Model:
         def acc(vals, kind):
             size = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[kind]
             idx = len(g["accessors"])
+            data = struct.pack("<" + "f" * len(vals), *vals)
             a = {
-                "bufferView": chunk(struct.pack("<" + "f" * len(vals), *vals)),
+                "bufferView": chunk(data),
                 "componentType": 5126,
                 "count": len(vals) // size,
                 "type": kind,
             }
             if kind in ["VEC3", "SCALAR"]:
-                a["min"] = [min(vals[j::size]) for j in range(size)]
-                a["max"] = [max(vals[j::size]) for j in range(size)]
+                # Bounds of the stored float32 values, as glTF defines them. The doubles behind them
+                # come from math.sin and math.cos, whose last bit differs between C libraries, so
+                # bounds taken from the doubles made the file differ between Windows and Linux.
+                stored = struct.unpack("<" + "f" * len(vals), data)
+                a["min"] = [min(stored[j::size]) for j in range(size)]
+                a["max"] = [max(stored[j::size]) for j in range(size)]
             g["accessors"].append(a)
             return idx
 
