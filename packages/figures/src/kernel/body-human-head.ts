@@ -2,6 +2,7 @@
 import { dmath, type Vec3 } from '@bendyline/molen-kernel/determinism';
 import { hatBand } from './body-human-accessories';
 import { parseColor, type RGB } from './color';
+import type { FigureFaceFrame } from './face';
 import type { FigureMetrics } from './proportions';
 import {
   blend,
@@ -349,6 +350,8 @@ export interface HumanHeadSurface {
   /** The left ear's center and half its length. */
   ear: Vec3;
   earLen: number;
+  /** The face as built, for expressions (see face.ts). */
+  face: FigureFaceFrame;
 }
 
 /** Hanging hair (braids) steps out over a backpack whose top is at `y`, `depth` deep. */
@@ -511,6 +514,8 @@ export function buildHumanHead(
     }
     return frontZ(x, t);
   };
+  // The face, for expressions: everything from the skull to the facial hair (not the hair).
+  const faceStart = b.mark();
   let previous: RingRef | undefined;
   for (let r = 0; r <= rows; r++) {
     const t = r / rows;
@@ -762,10 +767,12 @@ export function buildHumanHead(
     near ? tint(eyeColor, 1.15) : tint(eyeColor, 0.4),
   );
   if (near) eyeDisc(irisRadius * 0.44, 0.019, 8, [0.03, 0.03, 0.035], [0.03, 0.03, 0.035]);
+  // The upper lid's fold height (t), and where the lid and its lashes are (for a blink).
+  const fold = 0.015 * eyeScale * (1 + 0.7 * k.eyeLid);
+  const lidStart = b.mark();
   if (!far) {
     // The upper lid from its fold down to its margin, which stands proud of the eye. A smooth lid
     // has almost no fold; a deep-set eye a high one.
-    const fold = 0.015 * eyeScale * (1 + 0.7 * k.eyeLid);
     patch(
       'skin',
       [
@@ -788,6 +795,7 @@ export function buildHumanHead(
       () => lash,
     );
   }
+  const lidEnd = b.mark();
   if (near)
     // The lower lid's rim.
     patch(
@@ -803,12 +811,14 @@ export function buildHumanHead(
 
   // Brows ride on the brow ridge: thick toward the nose, thinning to a tail; spacing moves them
   // out, a strong brow thickens and lowers them, the arch lifts their outer third.
+  const browLine = eyeT + 0.093 - 0.008 * k.brow;
+  const browRise = 0.012 + 0.011 * k.browArch;
   {
     const count = near ? 5 : mid ? 3 : 2;
     const spread = eyeX / 0.205;
     const thick = (adult ? 1 : 0.8) * (1 + 0.35 * k.brow);
-    const line = eyeT + 0.093 - 0.008 * k.brow;
-    const rise = 0.012 + 0.011 * k.browArch;
+    const line = browLine;
+    const rise = browRise;
     const top: Vec3[] = [];
     const bottom: Vec3[] = [];
     for (let i = 0; i <= count; i++) {
@@ -911,6 +921,8 @@ export function buildHumanHead(
       b.triangle('skin', behind, rear[j] as number, rear[i] as number);
     }
   }
+  // The mirrored copy of a vertex emitted since `mark` is this many vertices on.
+  const mirrored = b.mark() - mark;
   b.mirrorX(mark, (joint) => joint);
 
   // The ridge, walls and wings of the nose, across the middle in one piece.
@@ -1100,6 +1112,31 @@ export function buildHumanHead(
     }
   }
 
+  const face: FigureFaceFrame = {
+    W,
+    L,
+    baseY,
+    eye: {
+      x: eyeX,
+      t: eyeT,
+      half: eyeHalf,
+      tilt: eyeTilt,
+      openUp,
+      openLow,
+      fold: far ? 0 : fold,
+    },
+    brow: { t: browLine + 0.5 * browRise },
+    mouth: { t: mouthT, half: mouthHalf },
+    range: [faceStart, b.mark()],
+    lids:
+      lidEnd > lidStart
+        ? [
+            [lidStart, lidEnd],
+            [lidStart + mirrored, lidEnd + mirrored],
+          ]
+        : [],
+  };
+
   const looseTex = texture !== undefined && LOOSE.has(style) ? TEXTURES[texture] : undefined;
   const looseLift = looseTex ? (style === 'afro' ? 0.5 : 1) * looseTex.add : 0;
   const surfaceApi: HumanHeadSurface = {
@@ -1133,6 +1170,7 @@ export function buildHumanHead(
     eye: { x: eyeX, t: eyeT, scale: eyeScale },
     ear: earCenter,
     earLen: earHalf,
+    face,
   };
   if (style === 'none') return surfaceApi;
   // Gathered hair (a bun, topknot or puffs) swells with its texture, a little.

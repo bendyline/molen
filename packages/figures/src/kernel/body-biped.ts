@@ -21,6 +21,7 @@ import {
 } from './body-human-garments';
 import { buildHumanHead, humanHeadFrame, tint } from './body-human-head';
 import { parseColor, type RGB } from './color';
+import type { FigureFaceFrame } from './face';
 import { forearmRoll, REST_FOREARM_ROLL } from './hand-rest';
 import { FIGURE_FORMS } from './proportions';
 import { type FigureRig, mirrorName, rigBindModel } from './rig';
@@ -102,7 +103,7 @@ export function buildBipedBody(
   rig: FigureRig,
   tier: FigureTier,
   b: SkinnedMeshBuilder,
-): void {
+): FigureFaceFrame {
   const m = rig.metrics;
   const H = d.height;
   const near = tier === 0;
@@ -1662,4 +1663,5 @@ export function buildBipedBody(
       hipRz: dmath.max(hipsDrape[1], hipsDrape[2]) * garmentEase,
     });
   }
+  return headSurface.face;
 }

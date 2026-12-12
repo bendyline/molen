@@ -14,6 +14,7 @@ import {
 } from '@bendyline/molen-worldgen/kernel';
 import { Color, SRGBColorSpace } from 'three';
 import { describe, expect, it } from 'vitest';
+import { streetCellAt } from '../src/kernel/building-identity';
 import { createRegionResolver } from '../src/kernel/region';
 import { createRegionalLibrary } from '../src/kernel/regional-content';
 import { regionalCatalogSchema } from '../src/kernel/regional-content-schema';
@@ -49,46 +50,87 @@ const selected = (
     'same-building',
   ).style.replace(/\.(compact|open)$/, '');
 
+/** A 200 m tile whose north-west corner is that of the street cell holding (lon, lat). */
+function streetCellTile(lon: number, lat: number, metersPerUnit: number, size = 200) {
+  const cell = streetCellAt(lon, lat);
+  const [mx, mz] = wgs84ToWebMercator(cell.west, cell.north);
+  return {
+    level: 15,
+    x: 0,
+    z: 0,
+    originX: mx * metersPerUnit,
+    originZ: mz * metersPerUnit,
+    size,
+    metersPerUnit,
+    levelBelowMax: 0,
+  };
+}
+
+/** 36 detached homes on a 135 x 85 m block, in a tile's units. */
+function streetOfHomes() {
+  const tile = createEmptyTerrainSemanticTile();
+  for (let i = 0; i < 36; i++) {
+    const x = 0.03 + (i % 9) * 0.075,
+      z = 0.03 + Math.floor(i / 9) * 0.11;
+    tile.buildings.push({
+      id: i + 1,
+      class: 'house',
+      levels: 2,
+      polygons: [
+        {
+          outer: [
+            [x, z],
+            [x + 0.04, z],
+            [x + 0.04, z + 0.06],
+            [x, z + 0.06],
+          ],
+        },
+      ],
+    });
+  }
+  return tile;
+}
+
 describe('ordinary regional architecture', () => {
+  it('groups the same homes into the same streets whatever latitude the view is anchored at', () => {
+    // Amsterdam, drawn in a frame anchored at the city and in one anchored a degree north of it
+    // (a session started elsewhere, or a re-anchor): world meters differ by about 2%, which put
+    // every home of a world-meter grid in a different street.
+    const [lon, lat] = [4.8867, 52.3726];
+    const streets = (frameLatitude: number) => {
+      const metersPerUnit = webMercatorScaleAtLatitude(frameLatitude);
+      const regions = createRegionResolver(atlas, { metersPerUnit });
+      const environment = createRegionalEnvironment({ catalogs: [doc] }, metersPerUnit, regions);
+      // The same ground: the tile spans the same Web Mercator meters in either frame.
+      const geom = streetCellTile(
+        lon,
+        lat,
+        metersPerUnit,
+        (200 * metersPerUnit) / webMercatorScaleAtLatitude(lat),
+      );
+      return semanticTileToBatch(streetOfHomes(), geom, {
+        pack,
+        environment,
+        regions,
+      }).buildings.map((building) => building.streetIdentity);
+    };
+    const home = streets(lat);
+    expect(home.filter((street) => street !== undefined).length).toBeGreaterThan(12);
+    expect(streets(lat + 1)).toEqual(home);
+    expect(streets(lat - 0.37)).toEqual(home);
+  });
+
   it.each([
     ['Amsterdam', 4.8867, 52.3726, 'lowland'],
     ['Breda', 4.776, 51.588, 'lowland'],
     ['Kyoto', 135.768, 35.01, 'east_asian'],
   ] as const)('groups homes within the mapped family in %s across tile levels', (_, lon, lat, family) => {
     const metersPerUnit = webMercatorScaleAtLatitude(lat);
-    const [mx, mz] = wgs84ToWebMercator(lon, lat);
     const regions = createRegionResolver(atlas, { metersPerUnit });
     const environment = createRegionalEnvironment({ catalogs: [doc] }, metersPerUnit, regions);
-    const geom = {
-      level: 15,
-      x: 0,
-      z: 0,
-      originX: Math.floor((mx * metersPerUnit) / 144) * 144,
-      originZ: Math.floor((mz * metersPerUnit) / 216) * 216,
-      size: 200,
-      metersPerUnit,
-      levelBelowMax: 0,
-    };
-    const tile = createEmptyTerrainSemanticTile();
-    for (let i = 0; i < 36; i++) {
-      const x = 0.03 + (i % 9) * 0.075,
-        z = 0.03 + Math.floor(i / 9) * 0.11;
-      tile.buildings.push({
-        id: i + 1,
-        class: 'house',
-        levels: 2,
-        polygons: [
-          {
-            outer: [
-              [x, z],
-              [x + 0.04, z],
-              [x + 0.04, z + 0.06],
-              [x, z + 0.06],
-            ],
-          },
-        ],
-      });
-    }
+    // The tile's corner on the north-west corner of a street cell, so every home is in it.
+    const geom = streetCellTile(lon, lat, metersPerUnit);
+    const tile = streetOfHomes();
     const options = { pack, environment, regions };
     const homes = semanticTileToBatch(tile, geom, options).buildings;
     const shared = homes.filter((b) => b.streetIdentity !== undefined);

@@ -19,6 +19,7 @@ import {
   surfaceDescriptor,
   TERRAIN_COVERS_GROUND,
   type TerrainPyramidHeightSource,
+  type TerrainPyramidLayerHost,
   type TerrainPyramidTileLayer,
   terrainPyramidBudgetForQuality,
   terrainPyramidStreamRoot,
@@ -5385,6 +5386,70 @@ describe('refreshing resident layers', () => {
     } finally {
       stream.dispose();
     }
+  });
+
+  it('counts objects attached under a tile and detached from it without walking the tile', async () => {
+    const detail = numbered('detail');
+    const stream = await descended([detail.layer]);
+    try {
+      const shown = stream.object.getObjectByName('detail:1/0/0:v1') as THREE.Object3D;
+      const before = stream.pressure();
+      const lights = new THREE.Mesh(new THREE.BufferGeometry());
+      lights.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(300), 3));
+      lights.geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(64), 1));
+      shown.add(lights);
+      expect(stream.trackObjects(shown, { attached: [lights] })).toBe(true);
+      const added = 300 * 4 + 64 * 2;
+      const after = stream.pressure();
+      expect(after.residentBytes - before.residentBytes).toBe(added);
+      expect(after.displayedBytes - before.displayedBytes).toBe(added);
+      // The same as walking every tile again.
+      stream.refreshMemoryUsage('all');
+      expect(stream.pressure()).toMatchObject({
+        residentBytes: after.residentBytes,
+        displayedBytes: after.displayedBytes,
+      });
+      // Counted again, it is not counted twice.
+      expect(stream.trackObjects(shown, { attached: [lights] })).toBe(true);
+      expect(stream.pressure().residentBytes).toBe(after.residentBytes);
+      expect(stream.trackObjects(lights, { detached: [lights] })).toBe(true);
+      lights.removeFromParent();
+      expect(stream.pressure()).toMatchObject({
+        residentBytes: before.residentBytes,
+        displayedBytes: before.displayedBytes,
+      });
+      // Nothing of the stream's: nothing counted.
+      expect(stream.trackObjects(new THREE.Group(), { attached: [lights] })).toBe(false);
+      expect(stream.pressure().residentBytes).toBe(before.residentBytes);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('hands itself to each layer that attaches, and lets go when disposed', async () => {
+    const detail = numbered('detail');
+    const hosts: TerrainPyramidLayerHost[] = [];
+    let detached = 0;
+    detail.layer.attach = (host) => {
+      hosts.push(host);
+      return () => {
+        detached++;
+      };
+    };
+    const stream = await descended([detail.layer]);
+    try {
+      expect(hosts).toHaveLength(1);
+      expect(hosts[0]?.descriptor.maxLevel).toBeGreaterThan(0);
+      // What a layer that missed detail does with it: the stream's own refresh.
+      await hosts[0]?.refreshLayers({ bounds: [0, 0, 16, 16], minLevel: 1 });
+      expect(detail.builds.get('1/0/0')).toBe(2);
+      expect(detail.builds.get('0/0/0')).toBe(1);
+    } finally {
+      stream.dispose();
+    }
+    expect(detached).toBe(1);
+    stream.dispose();
+    expect(detached).toBe(1);
   });
 
   it('starts a build under way over, and again when a second refresh overtakes the first', async () => {

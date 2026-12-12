@@ -1,6 +1,9 @@
+import { createTerrainSemanticReader } from '@bendyline/molen-terrain/client';
 import {
   createEmptyTerrainSemanticTile,
+  packTerrainSemanticTile,
   type TerrainSemanticTile,
+  terrainSemanticTileFromPacket,
 } from '@bendyline/molen-terrain/kernel';
 import {
   type HeightSampler,
@@ -436,6 +439,54 @@ describe('worldgen worker protocol', () => {
     await finish(4);
     expect(await Promise.all(tiles)).toHaveLength(5);
     pool.dispose();
+  });
+
+  it('generates from the shared, frozen tile of a page without writing to its features', async () => {
+    // As earth's shared worker reads one tile for every role (createTerrainSemanticReader); frozen,
+    // a write into a shared feature throws, and the tile's generation reports an error.
+    const run = async (read: typeof terrainSemanticTileFromPacket) => {
+      const results: WorldgenWorkerResult[] = [];
+      const handler = createWorldgenWorkerHandler(
+        { postMessage: (message) => results.push(message as WorldgenWorkerResult) },
+        read,
+      );
+      await handler.handle({ kind: 'configure', pack, atlas, metersPerUnit: 1 });
+      for (let id = 1; id <= 2; id++)
+        await handler.handle({
+          kind: 'generate',
+          id,
+          packet: packTerrainSemanticTile(tile()),
+          geom,
+          ground: {
+            cols: 9,
+            rows: 9,
+            originX: geom.originX,
+            originZ: geom.originZ,
+            sizeX: geom.size,
+            sizeZ: geom.size,
+            heights: new Float32Array(81).fill(40),
+          },
+          buildingInfill: { seed: 7 },
+          features: { buildings: true, scatter: true, interiors: true, streetTrees: true },
+        } satisfies WorldgenWorkerRequest);
+      // Everything but how long it took.
+      const untimed = (value: unknown): void => {
+        if (value === null || typeof value !== 'object' || ArrayBuffer.isView(value)) return;
+        for (const [key, child] of Object.entries(value)) {
+          if (key.endsWith('Ms')) delete (value as Record<string, unknown>)[key];
+          else untimed(child);
+        }
+      };
+      untimed(results);
+      return results;
+    };
+    const expected = await run(terrainSemanticTileFromPacket);
+    expect(expected.length).toBeGreaterThan(1);
+    const reader = createTerrainSemanticReader(undefined, { freeze: true });
+    const shared = await run(reader.read);
+    expect(shared.filter((result) => 'error' in result && result.error !== undefined)).toEqual([]);
+    expect(shared).toEqual(expected);
+    expect(reader.stats()).toMatchObject({ hits: 1, misses: 1 });
   });
 
   it('cancels between steps and reports an unconfigured worker', async () => {

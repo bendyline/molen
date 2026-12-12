@@ -124,7 +124,6 @@ import {
   cachingArchiveOpener,
   createDefaultTerrainSemanticRenderer,
   createProfiledTerrainPackageSemanticLayers,
-  createTerrainDetailRefresh,
   createTerrainGroundMaterialAsync,
   createTerrainGroundTextureMaterialAsync,
   createTerrainPackagePyramidStream,
@@ -137,7 +136,6 @@ import {
   setTerrainGroundSnow,
   setTerrainPavementRain,
   setTerrainWaterTime,
-  type TerrainDetailRefresh,
   type TerrainPyramidBudget,
   type TerrainPyramidHeightSource,
   type TerrainPyramidStream,
@@ -324,6 +322,7 @@ import {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowCeiling,
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
@@ -1958,6 +1957,8 @@ const SWIMMER_SWELL = 0.3;
 const SWIMMER_EYE = 0.28;
 /** Seconds a first-person eye takes to settle to the water as the walker floats off, or to rise. */
 const SWIM_EYE_EASE = 0.6;
+/** Least time between two reports of detail tiles that could not be read, ms. */
+const DETAIL_REPORT_MS = 30_000;
 /** The package with its bare-ground surface layers recolored by name (others untouched). */
 function withGroundColors(
   pkg: TerrainPackageDescriptor,
@@ -2263,8 +2264,21 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   // So do the surroundings the vehicle in hand reflects (EarthPerformanceTier.reflections).
   const vehicleReflectionsOn =
     (options.reflections ?? true) && (options.vehicleReflections ?? true);
+  // The highest level Auto draws (`maxQualityLevel`), and the shadows the view may draw at most:
+  // that level's, or a fixed quality's above it asked for at mount. WebGPU reserves its shadow map
+  // once, at that size (earthShadowReservation), and never draws finer shadows than it reserved.
+  const qualityCeiling = Math.max(
+    0,
+    Math.min(5, Math.floor(options.maxQualityLevel ?? (lowMemory ? 2 : 3))),
+  );
+  const ceilingShadows = earthPerformanceTier(
+    automatic ? qualityCeiling : Math.max(qualityCeiling, level),
+  ).shadows;
+  let shadowReserve: 'low' | 'medium' | 'high' = 'high';
   const shadowQuality = (): 'off' | 'medium' | 'high' =>
-    !shadowsOn ? 'off' : earthPerformanceTier(level).shadows;
+    !shadowsOn
+      ? 'off'
+      : earthShadowCeiling(earthPerformanceTier(level).shadows, renderer.backend, shadowReserve);
   const worldgenCacheBytes = (): number =>
     earthWorldgenCacheBytes(
       automatic ? worldTier.cacheBytes : 192 * 1024 * 1024,
@@ -2377,12 +2391,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
     // Shadows on once before anything is built: lit shaders are then built for them, and a tier
     // without shadows parks the map instead of rebuilding every shader in view mid-flight.
-    // WebGPU keeps its first allocation, so reserve High even when starting in a lower tier.
+    // WebGPU keeps its first allocation, so it reserves the most the view will draw even when
+    // starting in a lower tier: High, or Medium (2048, 32 MiB) where its ceiling draws no more.
     // WebGL builds a map again at a new size, and the reserved one is allocated while parked:
     // at High an RGBA8 target and a float depth texture of 4096 squared, 128 MiB of GPU memory
     // a phone at Low or Medium never draws into. The low-memory profile reserves 1024 (8 MiB).
     if (shadowsOn) {
-      renderer.setShadowQuality(earthShadowReservation(renderer.backend, lowMemory));
+      shadowReserve = earthShadowReservation(renderer.backend, lowMemory, ceilingShadows);
+      renderer.setShadowQuality(shadowReserve);
       renderer.setShadowQuality('off');
     }
     // The haze takes the dome's horizon as drawn, unless the host names a color of its own.
@@ -2451,7 +2467,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
      */
     const rearmSkyShadows = (): void => {
       if (!shadowsOn) return;
-      renderer.setShadowQuality(earthShadowReservation(renderer.backend, lowMemory));
+      renderer.setShadowQuality(shadowReserve);
       renderer.setShadowQuality(shadowQuality());
     };
     /** The style's fixed sky again (the clock was turned off). */
@@ -2650,10 +2666,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     }
 
     const lodPolicy: ScreenSpaceLodPolicy = {
-      ...(lowMemory ? { buildings: new BuildingDetailBudget() } : {}),
+      // Window lights: after dark and a cell a frame on a page short of memory, else with the
+      // cell; either way let go of, and distant facades handed over sooner, under pressure.
+      buildings: new BuildingDetailBudget({ lights: lowMemory ? 'night' : 'always' }),
       viewportHeight: height,
       maxPixelError: tier.objectPixelError,
     };
+    /** The camera's position in the scene, for the lights built nearest it first. */
+    const detailCamera = new THREE.Vector3();
     const loadModel = async (id: string, signal?: AbortSignal): Promise<THREE.Object3D> => {
       if (content === undefined) throw new Error('no content packs');
       return (
@@ -2868,10 +2888,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         let layers: TerrainPyramidTileLayer[] = [];
         let roadGrading: TerrainRoadGrading | undefined;
         let waterStages: TerrainWaterStages | undefined;
-        // Tiles built without building or street detail a read failed to bring are built again
-        // once the stream exists (detail-refresh.ts); until then nothing has been built.
-        let detailMinLevel: number | undefined;
-        let detailRefresh: TerrainDetailRefresh | undefined;
+        // A detail tile that cannot be read is reported once a while, with how many there were:
+        // an outage misses every one in view, and each rebuild misses them again until it ends.
+        let detailMisses = 0;
+        let detailReportedAt = Number.NEGATIVE_INFINITY;
         const siteGrading = createEarthSiteGradingStages(
           content?.siteGrades,
           pkg,
@@ -3009,10 +3029,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               },
               ...(options.streetFit === false ? { streetFit: false } : {}),
               // A detail tile that cannot be read leaves the tiles over it their own buildings and
-              // roads; they are built again later (`detailRefresh`, set up with the stream).
-              onDetailMissing: (address, error) => {
-                report(error, 'detail tile');
-                detailRefresh?.missed(address);
+              // roads; the layers build them again later themselves (detail-refresh.ts).
+              onDetailMissing: (_address, error) => {
+                detailMisses++;
+                const now = performance.now();
+                if (now - detailReportedAt < DETAIL_REPORT_MS) return;
+                report(
+                  error,
+                  detailMisses > 1 ? `detail tile (${detailMisses} missed)` : 'detail tile',
+                );
+                detailReportedAt = now;
+                detailMisses = 0;
               },
               ...(selected.baseUrl !== undefined ? { baseUrl: selected.baseUrl } : {}),
               ...(cacheTransport !== undefined
@@ -3117,7 +3144,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             layers = semantic.layers;
             roadGrading = semantic.roadGrading;
             waterStages = semantic.waterStages;
-            detailMinLevel = semantic.detailMinLevel;
             const { landcover, features, buildingDetail } = semantic.semantics;
             if (buildingDetail !== undefined)
               buildingSearch = {
@@ -3227,18 +3253,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           stream.object.removeFromParent();
           stream.dispose();
         });
-        if (detailMinLevel !== undefined) {
-          const refresh = createTerrainDetailRefresh({
-            pyramid: opened.descriptor,
-            minLevel: detailMinLevel,
-            refresh: (request) => stream.refreshLayers(request),
-          });
-          detailRefresh = refresh;
-          parts.push(() => {
-            refresh.dispose();
-            if (detailRefresh === refresh) detailRefresh = undefined;
-          });
-        }
         if (releaseUploads && renderer.backend === 'webgl') {
           // Shading data freed after upload is not there to restore a lost context from: build
           // every layer again (each stays on screen until its replacement is ready).
@@ -6060,10 +6074,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // built below the level the device started at: a busy first minute on a capable machine costs
     // resolution, not the city. Only the memory budget lowers the world (createEarthMemoryGuard),
     // at any time, and for good.
-    const maxQualityLevel = Math.max(
-      0,
-      Math.min(5, Math.floor(options.maxQualityLevel ?? (lowMemory ? 2 : 3))),
-    );
+    const maxQualityLevel = qualityCeiling;
     if (automatic) {
       level = Math.min(level, maxQualityLevel);
       worldLevel = level;
@@ -7124,6 +7135,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           night,
           performance.now(),
           memoryBudget,
+          detailCamera.setFromMatrixPosition(renderer.camera.matrixWorld),
         );
       current.surface.setNightFactor(night);
       // Read by the next frame's aircraft and traffic, posed before this point.

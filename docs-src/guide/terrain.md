@@ -741,12 +741,20 @@ A detail tile that cannot be read (the network, a server error) counts as one th
 the tiles over it are built with their own buildings and roads in its part, where failing them
 whole took their land cover, trees and roads with them, since land cover reads the same feature
 tiles. The failed read is not kept. `onDetailMissing` on `createTerrainPackageSemanticLayers` (the
-sources' `onMissing`) names each such detail tile, and `detailMinLevel` on the result is the
-coarsest level that reads detail. To get the detail back, pass the misses to
-`createTerrainDetailRefresh({ refresh, pyramid, minLevel })`: it groups them by their tile at
-`minLevel` and builds each group again with the stream's `refreshLayers({ bounds, minLevel })`
-after 4 s, then twice as long each time the group misses again, up to 2 minutes, keeping what is
-on screen until the rebuild is ready. The Earth view does this itself.
+sources' `onMissing`) names each such detail tile, for reporting, and `detailMinLevel` on the
+result is the coarsest level that reads detail.
+
+The layers get the detail back themselves, through any stream they are passed to (the stream
+hands itself to each layer's `attach`). Misses are grouped by their tile at `detailMinLevel`, and
+each group is built again with the stream's `refreshLayers({ bounds, minLevel })` after 4 s, then
+twice as long each time it misses again, up to 2 minutes, keeping what is on screen until the
+rebuild is ready. After eight rebuilds in a row (about eight minutes) a group waits for a miss
+from a fresh load before it tries again. Nothing is rebuilt while `navigator.onLine` is false, and
+every group still without its detail is rebuilt when the device comes back online. The result's
+`detailRefresh.pending()` counts the groups waiting. `detailRefresh` on the options tunes the waits
+(`delayMs`, `maxDelayMs`, `maxRounds`), and `false` turns this off for a host that drives
+`createTerrainDetailRefresh({ refresh, pyramid, minLevel })` itself, or `attach`es its own streams
+to one.
 
 **Road detail.** A basemap's regular zooms keep few roads: Protomaps' zoom 13 holds a city's main
 roads and drops nearly every residential street, footway and stair, which only its last zoom has.

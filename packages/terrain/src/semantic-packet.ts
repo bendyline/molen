@@ -226,10 +226,32 @@ export function terrainSemanticTileFromPacket(
   return readPacket(packet);
 }
 
+/** Options for {@link createTerrainSemanticReader}. */
+export interface TerrainSemanticReaderOptions {
+  /**
+   * Deep-freeze each tile it keeps (its arrays and records; typed arrays cannot be frozen), so
+   * a consumer that writes into a shared feature throws where it writes instead of changing what
+   * the next role reads. For tests and development builds; it costs a walk of every tile kept.
+   */
+  freeze?: boolean;
+}
+
+/** Freeze a decoded tile's records and arrays, skipping typed arrays and what is frozen. */
+function freezeTile(value: unknown): void {
+  if (value === null || typeof value !== 'object' || ArrayBuffer.isView(value)) return;
+  if (Object.isFrozen(value)) return;
+  Object.freeze(value);
+  for (const child of Object.values(value)) freezeTile(child);
+}
+
 /** A page's shared worker can serve the same source to several roles. Only the unedited
- * geographic facts are shared. Consumers must treat nested features as read-only. The
- * estimate includes the wire data and an allowance for expanded points and records. */
-export function createTerrainSemanticReader(maxBytes: number = 8 * 1024 * 1024): {
+ * geographic facts are shared. Consumers must treat nested features as read-only (`freeze`
+ * enforces it). The estimate includes the wire data and an allowance for expanded points and
+ * records. */
+export function createTerrainSemanticReader(
+  maxBytes: number = 8 * 1024 * 1024,
+  options: TerrainSemanticReaderOptions = {},
+): {
   read: typeof terrainSemanticTileFromPacket;
   stats(): { bytes: number; entries: number; peakBytes: number; hits: number; misses: number };
   clear(): void;
@@ -259,6 +281,7 @@ export function createTerrainSemanticReader(maxBytes: number = 8 * 1024 * 1024):
     }
     misses++;
     const tile = unpackTerrainSemanticTile(JSON.parse(json), points);
+    if (options.freeze === true) freezeTile(tile);
     if (cost <= maxBytes) {
       while (recent.length >= 12 || bytes + cost > maxBytes) {
         const old = recent.shift();

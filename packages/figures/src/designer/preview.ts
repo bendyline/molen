@@ -4,9 +4,14 @@
  * frame is rendered into a corner of its drawing buffer and copied into the host's 2D canvases,
  * so a designer showing a preview and dozens of option thumbnails holds one context in all.
  *
- * Rendering is on demand: a still pose draws once per change; a walking pose or a camera move
- * animates until it settles. Lighting defaults to the Earth view's clear-day rig (ACES at 1.05,
- * a warm sun over a cool sky fill), and hosts can pass their own.
+ * Rendering is on demand: a still pose draws once per change; a walking pose, a camera move or a
+ * face changing expression animates until it settles. Lighting defaults to the Earth view's
+ * clear-day rig (ACES at 1.05, a warm sun over a cool sky fill), and hosts can pass their own.
+ *
+ * A human face takes expressions (`setExpression`: a named one or channel weights, eased in over
+ * about a third of a second), blinks (`blink`, or now and then on its own with `blinking`), and
+ * a thumbnail may be drawn with one: morph targets from client/face-morphs.ts, attached to a
+ * body's geometry only when its face is first asked to move.
  *
  * Gotchas: the preview canvas is a 2D canvas (the preview calls `getContext('2d')`), so pass one
  * that has no WebGL context. Without WebGL `available` is false and nothing is drawn; the host
@@ -14,9 +19,19 @@
  */
 
 import * as THREE from 'three';
+import {
+  applyFaceWeights,
+  attachFaceMorphs,
+  FIGURE_FACE_CHANNELS,
+  type FigureExpression,
+  type FigureFaceChannel,
+  type FigureFaceWeights,
+  faceWeightsOf,
+} from '../client/face-morphs';
 import { FigureGeometryCache } from '../client/geometry-cache';
 import { createFigureMaterial } from '../client/material';
 import { applyPose, type FigureMesh, figureBodyToSkinnedMesh } from '../client/upload';
+import type { FigureBody } from '../kernel/body';
 import type { FigureStateData } from '../kernel/components';
 import { resolveFigureDescriptor } from '../kernel/descriptor';
 import { figureStrideRate } from '../kernel/gait';
@@ -67,6 +82,10 @@ export interface FigurePreviewOptions {
   maxPixelRatio?: number;
   /** 'auto' follows prefers-reduced-motion; 'reduced' never eases the camera or walks on its own. */
   motion?: 'auto' | 'reduced' | 'full';
+  /** The face's expression at the start (human figures; default `neutral`). */
+  expression?: FigureExpression | FigureFaceWeights;
+  /** Blink now and then on its own, every 2.5–6 s (default false; never under reduced motion). */
+  blinking?: boolean;
   /** WebGL is missing or was lost; the preview draws nothing until it is restored. */
   onUnavailable?(reason: 'no-webgl' | 'context-lost'): void;
 }
@@ -78,6 +97,8 @@ export interface FigurePreview {
   readonly yaw: number;
   readonly framing: FigurePreviewFraming;
   readonly pose: FigurePreviewPose;
+  /** The expression the face shows, or is easing toward. */
+  readonly expression: FigureExpression | FigureFaceWeights;
   setFigure(figure: FigureDescriptor): void;
   setPose(pose: FigurePreviewPose): void;
   setFraming(framing: FigurePreviewFraming): void;
@@ -85,16 +106,27 @@ export interface FigurePreview {
   /** Turn by an angle (radians). */
   turn(radians: number): void;
   /**
+   * Ease the face into an expression: a named one (`happy`, `delighted`, `sad`, `surprised`,
+   * `cross`, `worried`, `neutral`) or channel weights (`{ smile: 0.4 }`). At once under reduced
+   * motion. Figures without a human face (animals) keep theirs.
+   */
+  setExpression(expression: FigureExpression | FigureFaceWeights): void;
+  /** Close and open the eyes once (about a sixth of a second). */
+  blink(): void;
+  /** Blink now and then on its own (see the `blinking` option). */
+  setBlinking(on: boolean): void;
+  /**
    * Draw a still thumbnail of a figure into a 2D canvas (sized by its width and height
    * attributes), queued a few per frame, from a three-quarter view unless `yaw` (radians; 0 is
    * the front, π the back) says otherwise. Head close-ups draw the full-detail body, so faces
-   * show. Returns a cancel function.
+   * show, with `expression` when one is given. Returns a cancel function.
    */
   thumbnail(
     target: HTMLCanvasElement,
     figure: FigureDescriptor,
     framing: FigurePreviewFraming,
     yaw?: number,
+    expression?: FigureExpression | FigureFaceWeights,
   ): () => void;
   /** Re-measure the canvas (also done by a ResizeObserver where there is one). */
   resize(): void;
@@ -107,6 +139,12 @@ const SETTLED = 1000;
 const FOV = 28;
 const DEFAULT_YAW = -0.45;
 const THUMBS_PER_FRAME = 2;
+/** How long a blink takes, ms: closing, closed, opening. */
+const BLINK_CLOSE = 70;
+const BLINK_HOLD = 30;
+const BLINK_MS = 170;
+/** Time constant of the face easing toward an expression, ms. */
+const FACE_EASE_MS = 110;
 
 /** Camera target height and the span to fit, as fractions of standing height (and meters). */
 const FRAMES: Readonly<Record<FigurePreviewFraming, { y: number; span: number; width: number }>> = {
@@ -123,6 +161,11 @@ interface Body {
   rig: FigureRig;
   descriptor: ResolvedFigureDescriptor;
   pose: FigurePose | undefined;
+  /** The cached geometry and the body it was built from (for face morphs). */
+  geometry: THREE.BufferGeometry;
+  generated: FigureBody;
+  /** Its mesh has face morph targets. */
+  face: boolean;
 }
 
 interface ThumbJob {
@@ -130,7 +173,13 @@ interface ThumbJob {
   figure: FigureDescriptor;
   framing: FigurePreviewFraming;
   yaw: number;
+  expression: FigureExpression | FigureFaceWeights | undefined;
   cancelled: boolean;
+}
+
+/** Whether any channel of a weight set is on. */
+function anyOn(weights: Readonly<Record<FigureFaceChannel, number>>): boolean {
+  return FIGURE_FACE_CHANNELS.some((channel) => weights[channel] > 0);
 }
 
 function stateFor(pose: FigurePreviewPose, rig: FigureRig): FigureStateData {
@@ -199,6 +248,16 @@ export function mountFigurePreview(
   let pose: FigurePreviewPose = options.pose ?? 'idle';
   let framing: FigurePreviewFraming = options.framing ?? 'body';
   let yaw = options.yaw ?? DEFAULT_YAW;
+  let expression: FigureExpression | FigureFaceWeights = options.expression ?? 'neutral';
+  /** The face's target weights and where it is on the way there. */
+  let faceTarget = faceWeightsOf(expression);
+  const face = { ...faceTarget };
+  const faceOut = { ...faceTarget };
+  let faceAt = 0;
+  let blinking = options.blinking ?? false;
+  /** When the current blink began (-1: none). */
+  let blinkAt = -1;
+  let blinkTimer: ReturnType<typeof setTimeout> | undefined;
   let body: Body | undefined;
   let disposed = false;
   let frame = 0;
@@ -224,7 +283,26 @@ export function mountFigurePreview(
       rig: cache.rigFor(resolved),
       descriptor: resolved,
       pose: undefined,
+      geometry: cached.geometry,
+      generated: cached.body,
+      face: cached.geometry.morphAttributes.position !== undefined,
     };
+  };
+  /**
+   * Give a body face morphs (false when it has no human face). A mesh built before its shared
+   * geometry had them (the main body, when a thumbnail of the same figure attached them) is
+   * brought up to date as well.
+   */
+  const ensureFace = (b: Body): boolean => {
+    if (b.face) return true;
+    if (!attachFaceMorphs(b.geometry, b.generated)) return false;
+    b.mesh.mesh.updateMorphTargets();
+    b.face = true;
+    if (body !== undefined && body !== b && body.geometry === b.geometry && !body.face) {
+      body.mesh.mesh.updateMorphTargets();
+      body.face = true;
+    }
+    return true;
   };
   const release = (b: Body | undefined): void => {
     if (b === undefined) return;
@@ -306,6 +384,55 @@ export function mountFigurePreview(
     );
   };
 
+  /** Ease the main body's face one frame toward its target; true while it is still moving. */
+  const stepFace = (now: number): boolean => {
+    if (body === undefined) return false;
+    const blinkOn = blinkAt >= 0;
+    if (!body.face && !anyOn(faceTarget) && !blinkOn) return false;
+    if (!ensureFace(body)) return false;
+    const elapsed = faceAt === 0 ? 16 : Math.min(100, Math.max(0, now - faceAt));
+    faceAt = now;
+    const k = reduced() ? 1 : 1 - Math.exp(-elapsed / FACE_EASE_MS);
+    let moving = false;
+    for (const channel of FIGURE_FACE_CHANNELS) {
+      const next = face[channel] + (faceTarget[channel] - face[channel]) * k;
+      face[channel] = Math.abs(faceTarget[channel] - next) < 0.002 ? faceTarget[channel] : next;
+      if (face[channel] !== faceTarget[channel]) moving = true;
+      faceOut[channel] = face[channel];
+    }
+    if (blinkOn) {
+      const e = now - blinkAt;
+      if (e >= BLINK_MS || e < 0) blinkAt = -1;
+      else {
+        const closed =
+          e < BLINK_CLOSE
+            ? e / BLINK_CLOSE
+            : e < BLINK_CLOSE + BLINK_HOLD
+              ? 1
+              : 1 - (e - BLINK_CLOSE - BLINK_HOLD) / (BLINK_MS - BLINK_CLOSE - BLINK_HOLD);
+        faceOut.blink = Math.max(faceOut.blink, closed);
+        moving = true;
+      }
+    }
+    applyFaceWeights(body.mesh.mesh, faceOut);
+    if (!moving) faceAt = 0;
+    return moving;
+  };
+  const armBlink = (): void => {
+    if (blinkTimer !== undefined) clearTimeout(blinkTimer);
+    blinkTimer = undefined;
+    if (!blinking || disposed) return;
+    blinkTimer = setTimeout(
+      () => {
+        blinkTimer = undefined;
+        const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+        if (blinking && !disposed && !hidden && !reduced()) api.blink();
+        armBlink();
+      },
+      2500 + Math.random() * 3500,
+    );
+  };
+
   const drawMain = (now: number): boolean => {
     if (!available || ctx === null || body === undefined || width < 2 || height < 2) return false;
     const aspect = width / height;
@@ -328,8 +455,9 @@ export function mountFigurePreview(
     turntable.rotation.y = yaw;
     const animated = pose !== 'idle';
     if (animated) poseBody(body, pose, SETTLED + ((now - started) / 1000) * TICK_RATE);
+    const faceMoving = stepFace(now);
     blit(camera, width, height, ctx);
-    return animated || moving;
+    return animated || moving || faceMoving;
   };
 
   const drawThumbs = (): void => {
@@ -345,6 +473,10 @@ export function mountFigurePreview(
       if (out === null || thumb === undefined) {
         release(thumb);
         continue;
+      }
+      if (job.expression !== undefined) {
+        const weights = faceWeightsOf(job.expression);
+        if (anyOn(weights) && ensureFace(thumb)) applyFaceWeights(thumb.mesh.mesh, weights);
       }
       if (mainRoot) mainRoot.visible = false;
       turntable.add(thumb.mesh.root);
@@ -455,6 +587,9 @@ export function mountFigurePreview(
     get pose() {
       return pose;
     },
+    get expression() {
+      return expression;
+    },
     setFigure(next) {
       if (disposed) return;
       figure = next;
@@ -481,12 +616,29 @@ export function mountFigurePreview(
     turn(radians) {
       api.setYaw(yaw + radians);
     },
-    thumbnail(target, thumbFigure, thumbFraming, thumbYaw) {
+    setExpression(next) {
+      if (disposed) return;
+      expression = next;
+      faceTarget = faceWeightsOf(next);
+      schedule();
+    },
+    blink() {
+      if (disposed) return;
+      blinkAt = typeof performance !== 'undefined' ? performance.now() : 0;
+      schedule();
+    },
+    setBlinking(on) {
+      if (disposed || on === blinking) return;
+      blinking = on;
+      armBlink();
+    },
+    thumbnail(target, thumbFigure, thumbFraming, thumbYaw, thumbExpression) {
       const job: ThumbJob = {
         target,
         figure: thumbFigure,
         framing: thumbFraming,
         yaw: thumbYaw ?? DEFAULT_YAW,
+        expression: thumbExpression,
         cancelled: false,
       };
       queue.push(job);
@@ -500,6 +652,7 @@ export function mountFigurePreview(
       if (disposed) return;
       disposed = true;
       if (frame !== 0) cancelAnimationFrame(frame);
+      if (blinkTimer !== undefined) clearTimeout(blinkTimer);
       observer?.disconnect();
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
@@ -523,5 +676,6 @@ export function mountFigurePreview(
   started = typeof performance !== 'undefined' ? performance.now() : 0;
   resize();
   setBody();
+  armBlink();
   return api;
 }

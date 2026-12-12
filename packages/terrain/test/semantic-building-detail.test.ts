@@ -3,10 +3,14 @@
  * vegetation. Classification must share detail reads with human features while hydrology,
  * disabled detail, and missing coverage retain the coarse source behavior.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { terrainPyramidDescriptorFromPackage } from '../src/package-client';
 import { createTerrainPackageSemanticLayers } from '../src/package-semantic-client';
 import type { TerrainPackageDescriptor, TerrainTileArchive } from '../src/package-types';
-import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
+import type {
+  TerrainPyramidLayerRefresh,
+  TerrainPyramidTileLayerContext,
+} from '../src/pyramid-stream';
 import type { TerrainPyramidTileAddress } from '../src/pyramid-types';
 import {
   composeTerrainBuildingDetail,
@@ -684,9 +688,20 @@ describe('building detail in a terrain package', () => {
         },
       },
       onDetailMissing: (address) => missed.push(`${address.level}/${address.x}/${address.z}`),
+      detailRefresh: { delayMs: 1, maxDelayMs: 1 },
     });
     // Tiles up to two levels coarser than the detail level read it.
     expect(opened.detailMinLevel).toBe(9);
+    // Every layer hands the stream it joins to the rebuilds, as a stream's constructor does.
+    const requests: TerrainPyramidLayerRefresh[] = [];
+    const host = {
+      descriptor: terrainPyramidDescriptorFromPackage(descriptor()),
+      refreshLayers: async (request: TerrainPyramidLayerRefresh) => {
+        requests.push(request);
+      },
+    };
+    const detach = opened.layers.map((layer) => layer.attach?.(host));
+    expect(detach.every((leave) => typeof leave === 'function')).toBe(true);
     // The tile is built, with its own buildings; before, the failed reads failed it whole.
     await opened.layers
       .find((layer) => layer.category === 'human-feature')
@@ -696,6 +711,12 @@ describe('building detail in a terrain package', () => {
       } as TerrainPyramidTileLayerContext);
     expect(rendered?.buildings.map((b) => b.id)).toEqual(['merged']);
     expect(missed.sort()).toEqual(['11/6/6', '11/6/7', '11/7/6', '11/7/7']);
+    // One rebuild for the four, of their level-9 tile, from that level on: no host wiring.
+    expect(opened.detailRefresh?.pending()).toBe(1);
+    await vi.waitFor(() => expect(requests).toHaveLength(1));
+    expect(requests[0]?.minLevel).toBe(9);
+    for (const leave of detach) leave?.();
+    expect(opened.detailRefresh?.pending()).toBe(0);
   });
 
   it('opens a roads-only street source on the detail level, when the features carry roads', async () => {

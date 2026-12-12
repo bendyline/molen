@@ -239,6 +239,26 @@ export interface TerrainPyramidTileLayer {
     context: TerrainPyramidTileLayerContext,
   ): THREE.Object3D | undefined | Promise<THREE.Object3D | undefined>;
   disposeTile?(object: THREE.Object3D): void;
+  /**
+   * Called once by each stream created with the layer, with that stream: a layer whose built
+   * tiles can later need building again (detail a read failed to bring, see detail-refresh.ts)
+   * keeps it to call `refreshLayers`. What it returns runs when the stream is disposed.
+   */
+  attach?(host: TerrainPyramidLayerHost): (() => void) | undefined;
+}
+
+/** Objects an adapter attached under a resident tile, or is detaching (`trackObjects`). */
+export interface TerrainPyramidObjectChange {
+  attached?: readonly THREE.Object3D[];
+  detached?: readonly THREE.Object3D[];
+}
+
+/** What a stream hands the layers it was created with (`TerrainPyramidTileLayer.attach`). */
+export interface TerrainPyramidLayerHost {
+  /** The stream's pyramid, in its frame: where a tile is in world X/Z. */
+  readonly descriptor: TerrainPyramidDescriptor;
+  /** The stream's `refreshLayers`. */
+  refreshLayers(options: TerrainPyramidLayerRefresh): Promise<void>;
 }
 
 export interface TerrainPyramidStreamErrorContext {
@@ -525,6 +545,16 @@ export interface TerrainPyramidStream {
    * Pass changed descendants to refresh only their owning tiles, including hidden ones.
    */
   refreshMemoryUsage(tiles?: 'all' | 'displayed' | ReadonlySet<THREE.Object3D>): void;
+  /**
+   * Count the buffers of objects an adapter attached under a resident tile after it was built, and
+   * stop counting those of objects it is about to detach, without walking the tile again:
+   * `refreshMemoryUsage` walks every object of the tile and then counts every tile on screen over
+   * again, too much to do each frame (night window lights, built a cell a frame at dusk).
+   * `owner` is any object still under the tile. A `detached` object's buffers must be its alone:
+   * one that something left in the tile also uses would go uncounted until the tile is next walked.
+   * False when no resident tile holds `owner` (counted nothing): call `refreshMemoryUsage` then.
+   */
+  trackObjects(owner: THREE.Object3D, change: TerrainPyramidObjectChange): boolean;
   /**
    * Full-resolution source elevation before mesh simplification, preferring displayed tiles
    * and falling back to resident coverage outside the camera's cut.
@@ -1410,6 +1440,28 @@ function skipHiddenWorldMatrices(object: THREE.Object3D): void {
   };
 }
 
+/** Every geometry and instance buffer of the meshes under `root` (hidden ones too). */
+function collectMeshBuffers(root: THREE.Object3D, buffers: Set<ArrayBufferLike>): void {
+  root.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    for (const attribute of Object.values(mesh.geometry.attributes))
+      buffers.add(attribute.array.buffer);
+    if (mesh.geometry.index) buffers.add(mesh.geometry.index.array.buffer);
+    const original = terrainGroundSourceGeometry(mesh);
+    if (original !== mesh.geometry) {
+      for (const attribute of Object.values(original.attributes))
+        buffers.add(attribute.array.buffer);
+      if (original.index) buffers.add(original.index.array.buffer);
+    }
+    const instanced = mesh as THREE.InstancedMesh;
+    if (instanced.isInstancedMesh) {
+      buffers.add(instanced.instanceMatrix.array.buffer);
+      if (instanced.instanceColor) buffers.add(instanced.instanceColor.array.buffer);
+    }
+  });
+}
+
 function freezeStaticTransforms(root: THREE.Object3D): void {
   if (root.userData.dynamicTransform === true) return;
   if (root.matrixAutoUpdate) {
@@ -1699,6 +1751,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   private displayedBytes = 0;
   private peakResidentBytes = 0;
   private peakDisplayedBytes = 0;
+  /** What each layer's `attach` returned, run on dispose. */
+  private readonly detachLayers: Array<() => void> = [];
   /** Bumped when a tile's allocations change; with the visible tiles it keys displayedBytes. */
   private allocationsVersion = 0;
   private countedVersion = -1;
@@ -1863,6 +1917,15 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.layerById.set(layer.id, layer);
       this.layerVisibility.set(layer.id, layer.visible ?? true);
       this.displayedLayers.set(layer.id, new Set());
+    }
+    // Layers that may need tiles built again later keep the stream (see `attach`).
+    const host: TerrainPyramidLayerHost = {
+      descriptor,
+      refreshLayers: (request) => this.refreshLayers(request),
+    };
+    for (const layer of this.layerById.values()) {
+      const detach = layer.attach?.(host);
+      if (detach !== undefined) this.detachLayers.push(detach);
     }
     this.selection = {
       tiles: [],
@@ -2410,25 +2473,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       } else this.allocations.set(buffer, count);
     }
     const buffers = new Set<ArrayBufferLike>();
-    if (!removed)
-      tile.object.traverse((object) => {
-        const mesh = object as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        for (const attribute of Object.values(mesh.geometry.attributes))
-          buffers.add(attribute.array.buffer);
-        if (mesh.geometry.index) buffers.add(mesh.geometry.index.array.buffer);
-        const original = terrainGroundSourceGeometry(mesh);
-        if (original !== mesh.geometry) {
-          for (const attribute of Object.values(original.attributes))
-            buffers.add(attribute.array.buffer);
-          if (original.index) buffers.add(original.index.array.buffer);
-        }
-        const instanced = mesh as THREE.InstancedMesh;
-        if (instanced.isInstancedMesh) {
-          buffers.add(instanced.instanceMatrix.array.buffer);
-          if (instanced.instanceColor) buffers.add(instanced.instanceColor.array.buffer);
-        }
-      });
+    if (!removed) collectMeshBuffers(tile.object, buffers);
     tile.allocations = buffers;
     this.allocationsVersion++;
     tile.geometryBytes = 0;
@@ -2442,6 +2487,68 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.peakResidentBytes,
       this.geometryBytes + this.decodedHeightBytes,
     );
+  }
+
+  trackObjects(owner: THREE.Object3D, change: TerrainPyramidObjectChange): boolean {
+    if (this.disposed) return false;
+    let tile: ResidentTile | undefined;
+    for (let cursor: THREE.Object3D | null = owner; cursor !== null && tile === undefined; ) {
+      tile = this.tileObjects.get(cursor);
+      cursor = cursor.parent;
+    }
+    const key = tile === undefined ? undefined : terrainPyramidTileKey(tile.address);
+    const held = tile?.allocations;
+    if (tile === undefined || key === undefined || held === undefined) return false;
+    if (this.resident.get(key) !== tile) return false;
+    // The displayed total is kept up to date here only while it is current (nothing has asked
+    // for a recount) and the buffer is this tile's alone; otherwise the next pass counts again.
+    const current = this.countedVersion === this.allocationsVersion;
+    const shown = current && this.countedTiles.has(key);
+    let displayed = 0;
+    let recount = false;
+    const attached = new Set<ArrayBufferLike>();
+    for (const object of change.attached ?? []) collectMeshBuffers(object, attached);
+    for (const buffer of attached) {
+      if (held.has(buffer)) continue;
+      held.add(buffer);
+      const bytes = geometryBufferBytes(buffer);
+      const count = this.allocations.get(buffer) ?? 0;
+      this.allocations.set(buffer, count + 1);
+      tile.geometryBytes += bytes;
+      if (count === 0) {
+        this.geometryBytes += bytes;
+        if (shown) displayed += bytes;
+      } else if (shown) recount = true;
+    }
+    const detached = new Set<ArrayBufferLike>();
+    for (const object of change.detached ?? []) collectMeshBuffers(object, detached);
+    for (const buffer of detached) {
+      if (!held.delete(buffer)) continue;
+      const bytes = geometryBufferBytes(buffer);
+      const count = this.allocations.get(buffer) ?? 1;
+      tile.geometryBytes -= bytes;
+      if (count <= 1) {
+        this.allocations.delete(buffer);
+        this.geometryBytes -= bytes;
+        if (shown) displayed -= bytes;
+      } else {
+        this.allocations.set(buffer, count - 1);
+        if (shown) recount = true;
+      }
+    }
+    // The renderer's draw lists take in what was added under the tile.
+    if (change.attached !== undefined && change.attached.length > 0)
+      tile.object.userData[RENDER_MATRICES_STALE] = true;
+    if (recount) this.allocationsVersion++;
+    else if (current && displayed !== 0) {
+      this.displayedBytes += displayed;
+      this.peakDisplayedBytes = Math.max(this.peakDisplayedBytes, this.displayedBytes);
+    }
+    this.peakResidentBytes = Math.max(
+      this.peakResidentBytes,
+      this.geometryBytes + this.decodedHeightBytes,
+    );
+    return true;
   }
 
   sampleHeight(x: number, z: number): number | undefined {
@@ -2918,6 +3025,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    for (const detach of this.detachLayers.splice(0)) detach();
     clearTimeout(this.trackSilence);
     for (const request of this.pending.values()) request.controller.abort();
     for (const request of this.pendingLayers.values()) request.controller.abort();

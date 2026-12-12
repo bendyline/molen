@@ -293,7 +293,7 @@ export function distantBuildingLooks(
     const x = geom.originX + centroid[0] * size;
     const z = geom.originZ + centroid[1] * size;
     const cell = cellAt(x, z);
-    const street = cell.regional ? streetIdentityFor(x, z, id) : undefined;
+    const street = cell.regional ? streetIdentityFor(x, z, geom.metersPerUnit, id) : undefined;
     const styleId = styleOf(
       cell,
       labelKey,

@@ -9,7 +9,10 @@ import type * as THREE from 'three';
 import type { SharedEarthWorkers } from './shared-workers';
 
 /** Both Earth hosts spend only the space left after waiting jobs and the host's next burst.
- * Hidden terrain can be evicted separately. Never trade local coverage for window lights. */
+ * Hidden terrain can be evicted separately. Never trade local coverage for window lights.
+ * `camera` (its world position, in the scene's frame) has lights built nearest it first.
+ * The stream counts the lights' buffers as they come and go (`trackObjects`); only those it
+ * cannot place make it walk their tiles again. */
 export function updateEarthDetail(
   buildings: BuildingDetailBudget,
   stream: TerrainPyramidStream,
@@ -17,6 +20,7 @@ export function updateEarthDetail(
   night: number,
   now: number,
   memoryBudget: number,
+  camera?: { readonly x: number; readonly y: number; readonly z: number },
 ): void {
   // Use the same displayed budget as adaptive quality. The resident cap includes warm
   // terrain and may exceed the host's requested budget.
@@ -27,6 +31,7 @@ export function updateEarthDetail(
     night,
     now,
     stream.object,
+    { allocations: stream, ...(camera !== undefined ? { camera } : {}) },
   );
   if (changed.size) stream.refreshMemoryUsage(changed);
 }

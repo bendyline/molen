@@ -38,6 +38,7 @@ export {
   figureDescriptorSchema,
   resolveFigureDescriptor,
 } from './kernel/descriptor';
+export type { FigureFaceFrame } from './kernel/face';
 export {
   bipedRunFor,
   bipedStrideRateFor,

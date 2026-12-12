@@ -122,7 +122,7 @@ options win over its defaults.
 | Tile and layer loads in flight | 12 and 24 | 4 and 6 | Slower arrival |
 | Ground past the view | 20°, at 0.4 of the view's detail, plus a 12 km surround | 10° at 0.25, no surround | A fast turn shows coarser ground first |
 | Warm cache's share of the budget | 0.5 | 0.25, capped during loads at half the space left after displayed buffers, queued work and host reservations | A return rebuilds sooner |
-| Generated window lights | Built alongside the cell | Built when needed at night, up to one cell per frame | Some windows come on after their building arrives |
+| Generated window lights | Built alongside the cell, let go only under memory pressure | Built when needed at night, one cell a frame, nearest the camera first | Some windows come on after their building arrives |
 | Generated buildings kept for returning tiles | At least a quarter of the budget | At most an eighth | The same |
 | `prefetch` | On | Off | No reading ahead of the camera |
 | Decoded map-tile caches (`decodedTileCache`) | 16 to 48 tiles each | A quarter | A tile is decoded again on return |
@@ -130,27 +130,33 @@ options win over its defaults.
 | Decoded height tiles (`maxDecodedArchiveTiles`) | 64 | 12 | They gathered over a flight, megabytes each |
 | Worker scratch pool (`setScratchPoolBytes`) | 32 MiB | 8 MiB in the shared worker | More allocation of large working arrays |
 | Sun shadow map reserved at mount (WebGL) | 4,096² (128 MiB on the GPU) | 1,024² (8 MiB) | Resized if the level turns shadows on |
+| Sun shadow map reserved at mount (WebGPU) | 4,096², at Balanced and above | 2,048² (32 MiB), Medium's | Kept for good: no finer shadows than it, whatever quality is set later |
 | `releaseUploadedGeometry` | Off | On (WebGL) | A lost graphics context is rebuilt, not restored |
 | Page work per frame (`earthLowMemoryAdmission`) | 2 to 4 ms, and 8 ms with 16 MiB while a view arrives | 12% of the frame: 2 ms at 60 frames a second, to 6 ms at 20 | Slower arrival |
 
 ### Recovering detail without reloading a tile
 
 Earth View and World Explorer share the shadow reservation and generated-building detail
-policy. Earth View uses the governor's paced mode on constrained devices. Explorer uses
-adaptive admission with its independent workers. At 90% of the displayed budget for
-250 ms, counting the queue's declared bytes and host reservations, the detail policy
+policy, on every device. Earth View uses the governor's paced mode on constrained devices.
+Explorer uses adaptive admission with its independent workers. At 90% of the displayed budget
+for 250 ms, counting the queue's declared bytes and host reservations, the detail policy
 starts handing off distant
 facades earlier. It preserves the usual choices within 60 m of the cell. Distant cells can
 drop their window-light overlays while retaining the underlying glass and building. Below
-70% for two seconds the usual thresholds return. Daylight releases the overlays too.
+70% for two seconds the usual thresholds return, and the dropped overlays are built again, a
+cell a frame, nearest the camera first. On a constrained device (`BuildingDetailBudget`'s
+`lights: 'night'`, the default) overlays are built only after dark and daylight releases them
+too; elsewhere (`lights: 'always'`) they are built with the cell and only pressure releases them.
 The existing terrain guard still acts on sustained excess displayed geometry.
 
 Look at `view.stats({ resources: true }).resources?.buildings`. Compare `pressured`,
 `windowCells`, `litCells`, `built` and `released`. The last counts removals by the policy,
 excluding ordinary tile disposal. Each rebuild uses the original window ranges and
 cell-local vertex data already retained by the middle detail level. Each removal unlinks
-all three light meshes and disposes their shared geometry once. The stream recounts the
-affected tiles. The cost of a single dense cell can still exceed the time available in a frame.
+all three light meshes and disposes their shared geometry once. The stream counts the light
+meshes' buffers in and out as they come and go (`stream.trackObjects`), without walking their
+tile or recounting every tile on screen, which at dusk would have been every frame. The cost of
+a single dense cell can still exceed the time available in a frame.
 
 For walking and driving, a generated cell always supplies level zero's positions and indices
 to the neighborhood collision tree, even when the camera sees a coarse level or both sides

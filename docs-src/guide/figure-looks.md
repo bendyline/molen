@@ -148,6 +148,36 @@ one context beside an Earth view's. It needs no kernel world and loads no SES. D
 a still pose draws once per change, a walk animates. Lighting defaults to the Earth view's
 clear-day rig; without WebGL `available` is false and the host keeps its controls.
 
+### Expressions
+
+A human face takes expressions: the corners of the mouth, the cheeks, the brows and the upper lids
+move by morph targets, on any pose, so a head close-up can smile, frown or blink.
+
+```ts
+const preview = mountFigurePreview(canvas, {
+  figure,
+  framing: 'head',
+  expression: 'neutral',
+  blinking: true, // now and then, every 2.5–6 s (never under reduced motion)
+});
+preview.setExpression('delighted'); // eases in over about a third of a second
+preview.setExpression({ smile: 0.4, browsUp: 0.2 }); // or channel weights, 0..1
+preview.blink(); // once
+preview.thumbnail(target, figure, 'head', undefined, 'sad'); // a still with an expression
+```
+
+The channels are `smile` (corners up and out, cheeks lifted, lower lids raised), `frown` (corners
+down), `browsUp`, `browsDown` (lowered and drawn together), `browsInnerUp` (the inner ends raised)
+and `blink`. `FIGURE_EXPRESSIONS` names mixes of them: `neutral`, `happy`, `delighted`, `sad`,
+`surprised`, `cross` and `worried`. Under reduced motion an expression is reached at once.
+
+The morph targets come from the face the head builder records on every human body
+(`FigureBody.face`: its landmarks and which vertices are the face and the upper lids). A host that
+draws a body itself gives the geometry the targets with `attachFaceMorphs(geometry, body)` before
+it builds the mesh and writes weights with `applyFaceWeights(mesh, faceWeightsOf('happy'))`, both
+from `@bendyline/molen-figures/client`. Each target is three floats per vertex, about 1 MB for a
+near-detail body, so keep them to figures drawn close. Animals have no face frame and keep theirs.
+
 ## In the Earth view
 
 ```ts

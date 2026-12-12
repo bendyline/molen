@@ -471,7 +471,8 @@ mapped building. Explicit recipe IDs remain available, and identity-free selecti
 
 On Earth, about 62% of ordinary mapped buildings take the weighted facade variant in common
 with nearby buildings of the same use. Staggered 144 × 108 m cells approximate a block.
-The cells follow world coordinates across tile boundaries. A shared `streetIdentity` lets
+The cells are laid out on the globe, in bands of latitude, so they carry across tile
+boundaries and stay the same wherever a view is anchored or re-anchored. A shared `streetIdentity` lets
 buildings of the same style draw related roof forms, wall and trim materials, palette entries
 and bay spacing. Each plan still has to qualify for its roof. Each building keeps its own
 height, slight color variation, window openings, door paint and props. Inferred lots keep

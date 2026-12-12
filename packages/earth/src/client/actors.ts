@@ -166,6 +166,12 @@ export interface EarthActors {
   lookAt(id: string, target: EarthActorLookTarget): void;
   setInteractable(id: string, on: boolean): void;
   /**
+   * The actor's body as a figure descriptor (a copy): what `add` was given, a type's figure, or
+   * the body of the pedestrian it was adopted from. A host can keep it to draw the same person
+   * elsewhere (a portrait) or to add them again later. Undefined for an unknown id.
+   */
+  figure(id: string): FigureData | undefined;
+  /**
    * Turn an ambient pedestrian (an id from interaction, or `kind: 'pedestrian'`) into an actor
    * with the same body, where it stands: it stops, leaves ambient life for good, looks at the
    * viewer and is interactable unless `spec` says otherwise. Undefined when that pedestrian is
@@ -429,6 +435,10 @@ export class EarthActorDirector {
       setInteractable: (id, on) => {
         const actor = this.actors.get(id);
         if (actor !== undefined) actor.interactable = on;
+      },
+      figure: (id) => {
+        const actor = this.actors.get(id);
+        return actor === undefined ? undefined : structuredClone(actor.figure);
       },
       adopt: (pedestrianId, spec) => this.adopt(pedestrianId, spec ?? {}),
     };

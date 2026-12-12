@@ -379,6 +379,7 @@ export {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowCeiling,
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,

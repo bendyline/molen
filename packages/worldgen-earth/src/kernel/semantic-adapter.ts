@@ -779,7 +779,7 @@ export function semanticTileToBatch(
       const regional = options.environment?.at(world[0], world[1]);
       const street =
         !host && decision.mode !== 'clipped' && regional?.architectureProfile !== undefined
-          ? streetIdentityFor(world[0], world[1], request.identity)
+          ? streetIdentityFor(world[0], world[1], geom.metersPerUnit, request.identity)
           : undefined;
       if (street !== undefined && infill !== undefined) request.streetIdentity = street;
       if (

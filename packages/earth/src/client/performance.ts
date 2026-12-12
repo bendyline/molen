@@ -251,12 +251,34 @@ export function earthArrivalAdmission(backend: 'auto' | 'webgl' | 'webgpu' | und
   };
 }
 
-/** The map stays resident even on tiers that park shadows. Only WebGL can resize it later. */
+/**
+ * The shadow map to reserve before any shader is built: it stays resident even on tiers that park
+ * shadows. WebGL builds it again at a new size, so a page short of memory starts at Low (1024
+ * squared, 8 MiB). WebGPU keeps its first allocation for good, so it reserves the most the view
+ * will draw, `maxShadows` (the shadows of its highest level; default High): Medium (2048 squared,
+ * 32 MiB) where that is Medium or none, rather than High's 4096 squared and 128 MiB. A WebGPU view
+ * then draws no finer shadows than it reserved (`earthShadowCeiling`).
+ */
 export function earthShadowReservation(
   backend: 'webgl' | 'webgpu',
   lowMemory: boolean,
-): 'low' | 'high' {
-  return lowMemory && backend === 'webgl' ? 'low' : 'high';
+  maxShadows: 'off' | 'medium' | 'high' = 'high',
+): 'low' | 'medium' | 'high' {
+  if (backend === 'webgl') return lowMemory ? 'low' : 'high';
+  return maxShadows === 'high' ? 'high' : 'medium';
+}
+
+/**
+ * The shadows a view draws at a tier, held to what its backend can draw from the map it reserved
+ * (`earthShadowReservation`): WebGPU never grows its map, so a view that reserved Medium draws
+ * Medium where the tier asks for High. WebGL rebuilds its map at any size.
+ */
+export function earthShadowCeiling(
+  wanted: 'off' | 'medium' | 'high',
+  backend: 'webgl' | 'webgpu',
+  reserved: 'low' | 'medium' | 'high',
+): 'off' | 'medium' | 'high' {
+  return backend === 'webgpu' && reserved !== 'high' && wanted === 'high' ? 'medium' : wanted;
 }
 
 /** Main-thread work per frame (ms, smoothed) below which a frame has time to spare, and above

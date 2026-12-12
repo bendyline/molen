@@ -15,6 +15,7 @@ import {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowCeiling,
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
@@ -28,6 +29,16 @@ describe('earth device detail policy', () => {
     expect(earthShadowReservation('webgl', true)).toBe('low');
     expect(earthShadowReservation('webgl', false)).toBe('high');
     expect(earthShadowReservation('webgpu', true)).toBe('high');
+    // WebGPU keeps its first map: the most the view's highest level draws, not always High.
+    expect(earthShadowReservation('webgpu', true, earthPerformanceTier(2).shadows)).toBe('medium');
+    expect(earthShadowReservation('webgpu', false, earthPerformanceTier(3).shadows)).toBe('high');
+    expect(earthShadowReservation('webgpu', false, 'off')).toBe('medium');
+    expect(earthShadowReservation('webgl', true, 'high')).toBe('low');
+    // ...and draws no finer shadows than it reserved; WebGL rebuilds its map at any size.
+    expect(earthShadowCeiling('high', 'webgpu', 'medium')).toBe('medium');
+    expect(earthShadowCeiling('high', 'webgpu', 'high')).toBe('high');
+    expect(earthShadowCeiling('off', 'webgpu', 'medium')).toBe('off');
+    expect(earthShadowCeiling('high', 'webgl', 'low')).toBe('high');
     const governor = createEarthAdmissionGovernor('webgl', true);
     expect(governor.sample(1, 16)).toBeUndefined();
     const slower = governor.sample(1, 200);

@@ -702,7 +702,10 @@ against buildings and props; the rest move over the bare terrain, through walls,
 close. `mountEarthView({ actors: { activeRadius, maxActive } })` sets how many and how near (60 m,
 4). Actors do not collide with each other or the walker, and ambient cars stop for them like for the
 walker. `actors.adopt(pedestrianId)` turns an ambient pedestrian into an actor (see
-[Promoting a pedestrian](ambient-life.md#promoting-a-pedestrian)).
+[Promoting a pedestrian](ambient-life.md#promoting-a-pedestrian)). `actors.figure(id)` returns an
+actor's body as a figure descriptor (a copy): an adopted pedestrian's too, so a host can draw that
+person elsewhere (a portrait in its UI, see [Figure looks](figure-looks.md#expressions)) or add
+them again after a reload looking as they did.
 
 ### Interaction
 

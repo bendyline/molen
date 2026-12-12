@@ -973,12 +973,15 @@ async function main(): Promise<void> {
     ? earthPerformanceTier(performanceLevel).objectPixelError
     : 2;
   const lodPolicy: ScreenSpaceLodPolicy = {
-    ...(lowMemory ? { buildings: new BuildingDetailBudget() } : {}),
+    // As mountEarthView: window lights after dark on a constrained device, else with the cell.
+    buildings: new BuildingDetailBudget({ lights: lowMemory ? 'night' : 'always' }),
     viewportHeight: window.innerHeight,
     maxPixelError: objectPixelError,
     // Not relaxed with height, unlike the above: see the frame loop.
     horizonPixelError: objectPixelError,
   };
+  /** The camera's position in the scene, for the window lights built nearest it first. */
+  const detailCamera = new THREE.Vector3();
   const content = await contentLoad;
   const loadEntityModel = async (id: string, signal?: AbortSignal): Promise<THREE.Object3D> =>
     (
@@ -3701,6 +3704,7 @@ async function main(): Promise<void> {
         night,
         now,
         memoryBudget,
+        detailCamera.setFromMatrixPosition(viewer.renderer.camera.matrixWorld),
       );
     surfaceRenderer.setNightFactor(night);
     // Read by the next frame's aircraft and traffic, posed before this point.

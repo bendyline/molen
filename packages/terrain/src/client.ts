@@ -58,6 +58,7 @@ export {
 export {
   createTerrainDetailRefresh,
   type TerrainDetailRefresh,
+  type TerrainDetailRefreshNetwork,
   type TerrainDetailRefreshOptions,
 } from './detail-refresh';
 export {
@@ -192,9 +193,11 @@ export {
   type TerrainPyramidBudget,
   type TerrainPyramidCoverageBand,
   type TerrainPyramidHeightSource,
+  type TerrainPyramidLayerHost,
   type TerrainPyramidLayerRefresh,
   type TerrainPyramidLayerTiming,
   type TerrainPyramidLookAheadOptions,
+  type TerrainPyramidObjectChange,
   type TerrainPyramidSelection,
   type TerrainPyramidSelectionOptions,
   type TerrainPyramidStatsOptions,
@@ -465,6 +468,7 @@ export {
   deriveTerrainSemanticTilePacket,
   keepTerrainSemanticTile,
   packTerrainSemanticTile,
+  type TerrainSemanticReaderOptions,
   type TerrainSemanticTileEdit,
   type TerrainSemanticTilePacket,
   terrainSemanticTileFromPacket,

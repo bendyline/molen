@@ -161,6 +161,7 @@ describe('Earth view actors', () => {
     });
     director.attach({ world, root, isAreaReady: () => ready });
     director.api.add({ id: 'newcomer', figure: PERSON, latitude: 0, longitude: 0 });
+    expect(director.api.figure('newcomer')).toEqual(PERSON);
     const frame = () =>
       director.update(
         1 / 60,
@@ -669,7 +670,12 @@ describe('EarthActorDirector with ambient life', () => {
     };
     const first = pedestrians[0] as string;
     const before = [...(world.get(first, Transform)?.pos ?? [])];
+    const body = world.get(first, componentHandle('figure'));
     expect(director.api.adopt(first)).toBe(first);
+    // The adopted actor keeps the pedestrian's body, and says what it is (as a copy).
+    const figure = director.api.figure(first);
+    expect(figure).toEqual(body);
+    expect(figure).not.toBe(body);
     expect(world.has(first, AmbientAgent)).toBe(false);
     expect(world.has(first, Marker)).toBe(true);
     frames(60);
@@ -708,6 +714,7 @@ describe('EarthActorDirector with ambient life', () => {
     // A pedestrian that is gone (or never was) cannot be adopted.
     expect(director.api.adopt('ambient:pedestrian:nobody')).toBeUndefined();
     expect(director.api.adopt('stroller')).toBeUndefined();
+    expect(director.api.figure('ambient:pedestrian:nobody')).toBeUndefined();
     director.dispose();
     ambient.dispose();
   });
