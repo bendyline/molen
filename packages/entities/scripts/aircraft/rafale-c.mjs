@@ -659,6 +659,7 @@ export function buildRafaleC(s) {
     });
     loft(d, [throat(-5.7, 0.37), throat(-5.45, 0.365)], duct, { caps: false });
     d.add(new T.CircleGeometry(0.37, 28).rotateY(Math.PI), duct, [cx, cy, -5.44]);
+    d.rod([cx, cy, -5.438], [cx, cy, -5.476], 0.068, metal);
     for (let j = 0; j < 14; j++)
       outline(
         d,

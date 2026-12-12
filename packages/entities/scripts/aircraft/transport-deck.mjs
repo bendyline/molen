@@ -647,7 +647,12 @@ function crewSeat(d, m, x, seatY, seatZ, floor, { width = 0.46, armrests = 2 } =
         place(roundedBox([0.055, 0.05, 0.32], 0.018), [arm, seatY + 0.2, seatZ - 0.02]),
         d.dark,
       );
-      d.rod([arm, seatY + 0.18, seatZ - 0.17], [arm, seatY + 0.05, seatZ - 0.22], 0.012, d.dark);
+      d.rod(
+        [arm, seatY + 0.18, seatZ - 0.17],
+        [x + side * (width / 2 - 0.017), seatY + 0.03, seatZ - 0.22],
+        0.012,
+        d.dark,
+      );
     }
     d.rod(
       [x + side * 0.15, seatY + 0.6, seatZ - 0.2],

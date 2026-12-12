@@ -2,6 +2,7 @@
  * sections of the individual models at the eye, elbow and forward end of the sill. In metres,
  * +X left, +Z forward. These are trim fittings, not extra simulated controls.
  */
+import { cabinMounts } from './cabin-mounts.mjs';
 import { beveledBox, detailKit, mat, T } from './mesh-kit.mjs';
 
 // [half-width at the eye station, drop below the eye to the upper edge, change in
@@ -350,11 +351,11 @@ function bin(d, side, [, ey, ez], [x, drop, z], p) {
   for (const k of [-1, 1]) d.box([0.042, 0.055, 0.013], at(-0.038, -0.108, k * 0.173), p.alloy);
 }
 
-/** Build the fittings as one static batch per material. Work in the same frame as pilotEye,
+/** Build the fittings in static batches by material and assembly. Work in the same frame as pilotEye,
  * then attach once inside the declared interior (some aircraft stand pitched on the ground). */
 export function cabinSides(model, spec, slug, crew) {
   // The Mustang's ribbed metal tub is built in its own flight datum.
-  if (slug === 'p-51') return;
+  if (slug === 'p-51') return [];
   const cabin = model.getObjectByName(spec.visual.interior.nodes[0]);
   const d = detailKit(model, 'cockpit-side-trim');
   const doorSpec = doors[slug];
@@ -376,6 +377,10 @@ export function cabinSides(model, spec, slug, crew) {
     rubber: mat('sill-inset', '#191e24', { roughness: 0.88 }),
     alloy: d.metal,
   };
+  // Headrest and ceiling brackets sit above the low window trim. Keep those
+  // fittings and the pedal mounts independent of the left and right sills.
+  const mounts = detailKit(model, 'cockpit-mounts');
+  cabinMounts(mounts, slug, p);
   const eye = spec.pilotEye;
   for (const side of [-1, 1]) {
     if (sills[slug]) {
@@ -424,11 +429,15 @@ export function cabinSides(model, spec, slug, crew) {
       bin(d, side, eye, [1.362, 0.7, 0], p);
     }
   }
-  if (!d.root.children.length) {
-    d.root.removeFromParent();
-    return;
+  const parts = [];
+  for (const kit of [d, mounts]) {
+    if (!kit.root.children.length) {
+      kit.root.removeFromParent();
+      continue;
+    }
+    kit.finish();
+    cabin.attach(kit.root);
+    parts.push(kit.root);
   }
-  d.finish();
-  cabin.attach(d.root);
-  return d.root;
+  return parts;
 }

@@ -1053,7 +1053,7 @@ function cockpit(root, m) {
     [997, 680],
     [997, 716],
   ])
-    pt.knob(px(u), py(v), z - 0.03, 0.021);
+    pt.knob(px(u), py(v), z - 0.006, 0.021);
   const lg = group(cabin, 'AN124-gear-down', at(966, 601, -0.02)),
     ld = detailKit(lg, lg.name);
   for (let i = 0; i < 3; i++) ld.box([0.015, 0.02, 0.006], [(i - 1) * 0.025, 0, 0], d.green);
@@ -1080,9 +1080,11 @@ function cockpit(root, m) {
     d.text('--', [side * 0.29, 9.235, 27.998], 0.018, Math.PI, ink);
     for (let j = 0; j < 4; j++) pt.knob(side * 0.29 - 0.2 + j * 0.133, 9.185, 27.995, 0.016);
   }
+  d.box([0.25, 0.097, 0.067], [0, 9.765, 27.54], m.dark);
   d.box([0.36, 0.16, 0.09], [0, 9.65, 27.54], m.dark);
   d.text('NAV --', [0, 9.65, 27.49], 0.02, Math.PI, ink, 'display');
   // Long pedestal with four tall ivory levers, low radar scopes and offset flap handle.
+  d.box([0.795, 0.17, 2.125], [0, 8.078, 27.05], m.dark);
   const ped = group(cabin, 'AN124-pedestal', [0, 8.37, 27.05]);
   ped.rotation.x = Math.PI / 2;
   const td = detailKit(ped, ped.name),
@@ -1118,8 +1120,8 @@ function cockpit(root, m) {
     [-0.62, 6],
     [-0.86, 4],
   ]) {
-    for (let j = 0; j < n; j++) tp.knob(-0.29 + (j * 0.58) / (n - 1), yy, -0.11, 0.018);
-    td.rod([-0.38, yy + 0.1, -0.1], [0.38, yy + 0.1, -0.1], 0.003, ink);
+    for (let j = 0; j < n; j++) tp.knob(-0.29 + (j * 0.58) / (n - 1), yy, -0.074, 0.018);
+    td.rod([-0.38, yy + 0.1, -0.072], [0.38, yy + 0.1, -0.072], 0.003, ink);
   }
   // Flap lever right of the throttles and the spoiler lever (a control station) left of them, each
   // in a gated slot; the parking brake handle and the guarded engine and APU switches (stations)
@@ -1132,7 +1134,7 @@ function cockpit(root, m) {
     td.text(label, [x, 0.29, -0.078], 0.016, Math.PI, ink);
   }
   td.text('PARK BRK', [0.33, 0.04, -0.078], 0.013, Math.PI, ink);
-  const flap = group(ped, 'AN124-flap-lever', [-0.33, 0.42, -0.12]),
+  const flap = group(ped, 'AN124-flap-lever', [-0.33, 0.42, -0.076]),
     fu = group(flap, `${flap.name}-upright`);
   fu.rotation.x = -Math.PI / 2;
   const fl = detailKit(fu, flap.name);
@@ -1154,6 +1156,8 @@ function cockpit(root, m) {
   // Overhead, two ventilation fans and sun visors. AN-124 flight deck photograph: the three-bladed
   // fans hang from the windshield header beside the center post, about 17 cm across, and the tinted
   // visors stow up against the ceiling at each side.
+  // The suspended switch bank spans the gap to the aft headliner.
+  d.box([1.94, 0.13, 0.24], [0, 9.544, 24.46], liner);
   const over = group(cabin, 'AN124-overhead', [0, 9.48, 25.2]);
   over.rotation.x = -Math.PI / 2;
   const od = detailKit(over, over.name),
@@ -1183,7 +1187,8 @@ function cockpit(root, m) {
     fd.finish();
     // Stowed under the roof just behind the windscreen header, above the pilot's head and tilted
     // with the roof's slope (at eye height they hung in front of his forehead).
-    d.box([0.36, 0.012, 0.26], [side * 0.95, 9.56, 27.22], visor).rotation.z = -side * 0.2;
+    d.rod([side * 0.95, 9.58, 27.12], [side * 0.95, 9.647, 27.12], 0.013, m.metal);
+    d.box([0.36, 0.012, 0.26], [side * 0.95, 9.59, 27.22], visor).rotation.z = -side * 0.2;
   }
   // Columns, U-shaped handwheels, pedal pairs and six seats.
   // The pilots sit on a raised platform: their eye stands level with the windshield, far above the
@@ -1194,10 +1199,14 @@ function cockpit(root, m) {
       backTop = 0.57 + backHeight;
     g.rotation.y = rotation;
     const dd = detailKit(g, g.name);
+    for (const dx of [-0.17, 0.17]) dd.box([0.06, 0.06, 0.65], [dx, 0.026, 0], m.dark);
+    dd.box([0.54, 0.055, 0.58], [0, 0.416, 0], m.dark);
     dd.box([0.45, 0.35, 0.55], [0, 0.22, 0], m.metal);
     beveledBox(dd, [0.67, 0.17, 0.7], [0, 0.52, 0], cushion, 0.03);
     beveledBox(dd, [0.67, backHeight, 0.19], [0, 0.57 + backHeight / 2, -0.34], seat, 0.035);
     beveledBox(dd, [0.48, 0.2, 0.2], [0, backTop + 0.02, -0.38], seat, 0.03);
+    for (const side of [-1, 1])
+      dd.rod([side * 0.3, 0.56, -0.11], [side * 0.36, 0.775, -0.13], 0.021, m.metal);
     for (const dx of [-0.36, 0.36]) beveledBox(dd, [0.08, 0.07, 0.44], [dx, 0.78, 0], seat, 0.012);
     for (const dx of [-0.17, 0.17])
       dd.rod([dx, backTop - 0.01, -0.22], [dx * 0.5, 0.61, -0.21], 0.025, belt);
@@ -1271,6 +1280,11 @@ function cockpit(root, m) {
   }
   // Distinct paired radio/navigation and engineer desks; grouped switches follow the cabin photos.
   for (const side of [-1, 1]) {
+    // Floor-standing equipment cabinets carry both ranks of instruments and the desk.
+    for (const zz of [21.92, 23.93, 25.88]) {
+      d.box([0.72, 0.67, 0.075], [side * 1.79, 7.865, zz], face);
+      d.box([0.32, 0.47, 0.075], [side * 1.98, 8.48, zz], m.dark);
+    }
     d.box([0.75, 0.09, 4.2], [side * 1.64, 8.22, 23.9], wood);
     for (const upper of [false, true]) {
       const g = group(cabin, `AN124-systems-${side}-${upper}`, [
@@ -1310,7 +1324,7 @@ function cockpit(root, m) {
         } else if (!upper && side > 0 && col < 2) {
           dd.box([0.5, 0.43, 0.025], [xx, 0.1, -0.06], m.dark);
           dd.text('--', [xx, 0.1, -0.08], 0.03, Math.PI, ink);
-          for (let j = 0; j < 4; j++) pp.knob(xx - 0.2 + j * 0.13, -0.28, -0.08, 0.021);
+          for (let j = 0; j < 4; j++) pp.knob(xx - 0.2 + j * 0.13, -0.28, -0.052, 0.021);
         } else
           for (let row = 0; row < 4; row++)
             for (let j = 0; j < 4; j++) {

@@ -49,7 +49,7 @@ export const bonanzaFrame = () => ({
   ry: 0.76,
   cabinZ: 0.35,
   cabinWidth: 1.07,
-  // The A36 roof is low: the eye trades headroom (0.13 m) against the view over the glareshield.
+  // The visor stows just under the curved liner, clear of the seated eye.
   eye: [0.28, 1.81, 0.35],
   panelZ: 1.12,
   floor: 0.75,
@@ -1174,8 +1174,13 @@ function cockpit(root, m) {
         scale: -j * 0.035,
       });
     }
-    d.box([0.24, 0.025, 0.2], [side * 0.26, 1.95, 0.45], headliner);
-    for (const zz of [0, -0.8, -1.4]) {
+    d.box([0.24, 0.025, 0.2], [side * 0.26, 2.002, 0.45], headliner);
+    for (const [zz, roof] of [
+      [0, 2.024],
+      [-0.8, 1.935],
+      [-1.4, 1.822],
+    ]) {
+      d.rod([side * 0.2, 1.92 + zz * 0.1, zz], [side * 0.2, roof, zz], 0.025, headliner);
       d.ring(0.026, 0.005, [side * 0.2, 1.92 + zz * 0.1, zz], m.metal, 'y');
       d.add(new T.SphereGeometry(0.014, 12, 8), black, [side * 0.2, 1.91 + zz * 0.1, zz]);
     }

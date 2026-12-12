@@ -1700,8 +1700,16 @@ function f14Cockpits(root, m) {
     );
     const sz = rear ? 5.9 : 7.6,
       base = rear ? 2.01 : 1.94;
+    // The two tub floors share a riser between the stations.
+    if (rear) {
+      d.box([0.89, 0.09, 0.205], [0, 1.974, 6.9], black);
+      d.box([0.124, 0.489, 0.104], [0, 2.254, 6.44], panel);
+      d.box([0.125, 0.07, 0.105], [0, 3.184, 6.457], black);
+    } else d.box([0.061, 0.042, 0.065], [-0.055, 2.738, 8.284], panel);
     d.box([0.96, 0.035, 1.55], [0, base, sz + 0.15], black);
     for (const side of [-1, 1]) {
+      d.box([0.134, 0.171, 1.28], [side * 0.39, base + 0.093, sz + 0.1], black);
+      d.box([0.062, 0.46, 0.39], [side * 0.175, base + 0.233, sz + 0.131], panel);
       d.box([0.17, 0.24, 1.35], [side * 0.39, base + 0.29, sz + 0.1], panel);
       const labels = rear
         ? side === 1

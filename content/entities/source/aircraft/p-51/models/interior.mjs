@@ -38,7 +38,7 @@ export function addInterior(parent, layout, api) {
     action: 'brake',
     motion: { property: 'position', axis: 'z', scale: -0.025 },
   };
-  mesh(brake, 'brake-shaft', bar([0, 0, 0], [0, 0, -0.052], 0.0045, 12), silver);
+  mesh(brake, 'brake-shaft', bar([0, 0, 0.083], [0, 0, -0.052], 0.0045, 12), silver);
   // A T-handle with rounded ends, pulled straight out of the lower panel.
   mesh(
     brake,
@@ -292,6 +292,10 @@ export function addInterior(parent, layout, api) {
     green,
     0.028,
   );
+  for (const x of [-0.153, 0.153]) {
+    box(cabin, `seat-runner-${x}`, [0.053, 0.106, 0.46], [x, 1.425, -0.15], green);
+    box(cabin, `seat-back-bracket-${x}`, [0.04, 0.122, 0.077], [x, 1.955, -0.43], green);
+  }
   box(cabin, 'seat-pan', [0.46, 0.05, 0.49], [0, 1.49, -0.15], green);
   mesh(
     cabin,

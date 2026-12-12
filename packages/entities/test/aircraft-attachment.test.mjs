@@ -15,7 +15,7 @@ import {
 // The most entries either list may still carry as "open": known, not yet seated or closed, and
 // not accepted as intended. Lower a number when the list gets shorter. Never raise one: a new
 // floating part or slit is fixed in its builder, or reviewed and filed as intended with a note.
-const OPEN_FLOATING_PARTS = 276;
+const OPEN_FLOATING_PARTS = 0;
 const OPEN_SLITS = 41;
 
 const where = (slug, at) => `${slug} at [${at.join(', ')}]`;
@@ -32,8 +32,10 @@ function reviewed(list, format, limits) {
 }
 
 describe('aircraft attachment', () => {
-  it('has no floating part that is not on the reviewed list', async () => {
-    const rows = await auditAircraftContact();
+  // Quantizing the GLB can move parts across the 20 mm cut-off. A mount
+  // should survive import without a second tolerance or a second list.
+  it.each(['source', 'runtime'])('%s has only reviewed floating parts', async (stage) => {
+    const rows = await auditAircraftContact({ source: stage === 'source' });
     expect(rows.length).toBeGreaterThan(50);
     // A part of the model that touches nothing joined to the airframe: seat it in its builder
     // (packages/entities/scripts/check-aircraft-contact.mjs --ids=<slug> --report shows it).

@@ -5,13 +5,13 @@
  * view of 60 degrees. Glazing is transparent to the view but still counts as a surface next
  * to the head. Rotors, propellers and nodes hidden until a binding shows them are ignored.
  *
- * node packages/entities/scripts/cockpit-sweep.mjs [--ids=slug,slug] [--json=.artifacts/cockpits.json]
+ * node packages/entities/scripts/cockpit-sweep.mjs [--ids=slug,slug] [--runtime] [--json=.artifacts/cockpits.json]
  */
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as T from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { aircraftModelPath, loadModel } from './check-aircraft-contact.mjs';
 
 const option = (name) =>
   process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -68,6 +68,7 @@ function triangles(scene, eye) {
         glass,
         cockpit,
         material: material.name,
+        part: mesh.name || mesh.parent.name,
       });
     }
   });
@@ -75,7 +76,7 @@ function triangles(scene, eye) {
 }
 
 /** Nearest hit of a ray over a triangle soup: Moller-Trumbore, both faces. */
-function cast(tris, o, d, accept) {
+function cast(tris, o, d, accept, near = 0.03) {
   let best = null,
     nearest = Number.POSITIVE_INFINITY;
   for (const t of tris) {
@@ -104,7 +105,7 @@ function cast(tris, o, d, accept) {
       w = (d[0] * qx + d[1] * qy + d[2] * qz) * inv;
     if (w < 0 || u + w > 1) continue;
     const dist = (e2x * qx + e2y * qy + e2z * qz) * inv;
-    if (dist > 0.03 && dist < nearest) {
+    if (dist > near && dist < nearest) {
       nearest = dist;
       best = t;
     }
@@ -186,15 +187,44 @@ function measure(tris, eye, side) {
   };
 }
 
-/** Cockpit vertices with open sky beyond them in most directions have left the shell. */
-function poked(tris, eye) {
+/** Index shell triangles on each of the three coordinate planes. A point's
+ * axial ray needs only the triangles covering that bin in projection. */
+function projection(tris, eye, axis) {
+  const cells = new Map(),
+    u = (axis + 1) % 3,
+    v = (axis + 2) % 3;
+  const cell = (value, k) => Math.floor((value - eye[k]) * 8);
+  // The 3 m test sphere spans cells -24 through 24.
+  const key = (a, b) => 64 * a + b;
+  for (const t of tris) {
+    const p = t.v;
+    const lo = (k) => Math.max(-24, cell(Math.min(p[k], p[k + 3], p[k + 6]), k));
+    const hi = (k) => Math.min(24, cell(Math.max(p[k], p[k + 3], p[k + 6]), k));
+    const u0 = lo(u),
+      u1 = hi(u),
+      v0 = lo(v),
+      v1 = hi(v);
+    for (let a = u0; a <= u1; a++)
+      for (let b = v0; b <= v1; b++) {
+        const id = key(a, b);
+        let list = cells.get(id);
+        if (!list) {
+          list = [];
+          cells.set(id, list);
+        }
+        list.push(t);
+      }
+  }
+  return (p) => cells.get(key(cell(p[u], u), cell(p[v], v))) ?? [];
+}
+
+/** Cockpit vertices with open sky beyond them in most directions may have left the shell.
+ * Check every distinct position, so adding a bracket cannot change which other vertices
+ * get visited. The 30 mm ray start offset for the eye would skip the very skin that a
+ * liner rests on. Here the origin is on the interior and targets are exterior only. */
+export function checkCabinShell(tris, eye) {
   const shell = tris.filter((t) => !t.cockpit);
-  // Cabin furnishing far from the seat is not the flight deck, and the shell is cut off at REACH.
-  const cockpit = tris.filter(
-    (t) => t.cockpit && Math.hypot(t.v[0] - eye[0], t.v[1] - eye[1], t.v[2] - eye[2]) < 3,
-  );
-  if (cockpit.length === 0) return null;
-  const step = Math.max(1, Math.floor(cockpit.length / 500));
+  const lookup = [0, 1, 2].map((axis) => projection(shell, eye, axis));
   const directions = [
     [1, 0, 0],
     [-1, 0, 0],
@@ -202,22 +232,37 @@ function poked(tris, eye) {
     [0, -1, 0],
     [0, 0, 1],
   ];
+  const seen = new Set(),
+    parts = new Map();
   let outside = 0,
-    samples = 0,
     worst = null;
-  for (let i = 0; i < cockpit.length; i += step) {
-    const v = cockpit[i].v,
-      p = [v[0], v[1], v[2]];
-    samples++;
-    let open = 0;
-    for (const d of directions) if (!cast(shell, p, d)) open++;
-    if (open >= 3) {
-      outside++;
+  for (const { cockpit, v, part } of tris) {
+    if (!cockpit) continue;
+    for (let i = 0; i < 9; i += 3) {
+      const p = v.slice(i, i + 3);
       const reach = Math.hypot(p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]);
-      if (!worst || reach > worst.reach) worst = { reach, at: p.map((n) => Number(n.toFixed(2))) };
+      if (reach >= 3) continue;
+      const key = p.join(',');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      let open = 0;
+      for (let j = 0; j < directions.length; j++) {
+        if (!cast(lookup[Math.floor(j / 2)](p), p, directions[j], undefined, 1e-5)) open++;
+        if (open >= 3 || j + 1 - open >= 3) break;
+      }
+      if (open < 3) continue;
+      outside++;
+      parts.set(part, (parts.get(part) ?? 0) + 1);
+      if (!worst || reach > worst.reach) worst = { reach, at: p.map((n) => Number(n.toFixed(3))) };
     }
   }
-  return { share: (100 * outside) / samples, at: worst?.at };
+  if (!seen.size) return null;
+  return {
+    share: (100 * outside) / seen.size,
+    at: worst?.at,
+    samples: seen.size,
+    parts: Object.fromEntries(parts),
+  };
 }
 
 /**
@@ -242,13 +287,14 @@ function attitudeDisplay(scene, eye) {
       const elevation = (Math.atan2(dy, Math.hypot(dx, dz)) * 180) / Math.PI,
         yaw = (Math.atan2(dx, dz) * 180) / Math.PI,
         off = Math.hypot(elevation, yaw);
-      if (!best || off < best.off) best = { elevation, yaw, off };
+      if (!best || off < best.off)
+        best = { elevation, yaw, off, range: Math.hypot(dx, dy, dz), node: node.name };
     }
     return best;
   };
   const named = [];
   scene.traverse((node) => {
-    if (/horizon|attitude|(^|-)adi(-|$)|pfd/i.test(node.name)) named.push(node);
+    if (/horizon|attitude|(^|-)(adi|att)(-|$)|pfd/i.test(node.name)) named.push(node);
   });
   // A card split into sky and earth has its center between them, so prefer the whole instrument.
   return (
@@ -288,24 +334,12 @@ function dials(scene, bindings) {
   return sizes.length ? sizes[Math.floor(sizes.length / 2)] : null;
 }
 
-// The sweep measures geometry and materials only. Embedded cockpit textures need a DOM image
-// loader that Node lacks, so they are skipped, as in update-aircraft-collision.mjs.
-const loader = new GLTFLoader().register(() => ({
-  name: 'sweep-geometry-only',
-  loadTexture: () => Promise.resolve(null),
-}));
-const rows = [];
 const directory = `${root}/source/aircraft`;
-for (const slug of (await readdir(directory)).sort()) {
-  if (selection && !selection.includes(slug)) continue;
+export async function measureCockpit(slug, { source = true } = {}) {
   const definition = JSON.parse(await readFile(`${directory}/${slug}/entity.types.json`, 'utf8'));
   const [id] = Object.keys(definition.types);
   const spec = definition.types[id].components.aircraft.spec;
-  const bytes = await readFile(`${directory}/${slug}/models/source.glb`);
-  const { scene } = await loader.parseAsync(
-    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-    '',
-  );
+  const scene = await loadModel(await aircraftModelPath(slug, source));
   for (const rotor of spec.visual.rotors ?? [])
     scene.traverse((n) => {
       if (n.name === rotor.node) n.userData.ignored = true;
@@ -324,14 +358,26 @@ for (const slug of (await readdir(directory)).sort()) {
   const eye = new T.Vector3(...spec.pilotEye);
   const tris = triangles(scene, eye);
   const side = spec.pilotEye[0] < 0 ? -1 : 1;
+  const display = attitudeDisplay(scene, spec.pilotEye);
+  const measurements = measure(tris, spec.pilotEye, side);
+  // A narrow shared pedestal can be entirely inboard of a pilot's straight-ahead ray.
+  // Keep both readings. Only use the off-axis sightline where the forward sample fell
+  // through to a farther surface (or missed), never to ignore an obstruction in front.
+  const forwardPanel = measurements.panel;
+  const inboard = display && Math.abs(display.yaw) > 12 && Math.sign(display.yaw) === -side;
+  if (inboard && spec.model === 'helicopter' && (!forwardPanel || forwardPanel > display.range)) {
+    measurements.panel = display.range;
+  }
   const row = {
     slug,
     eye: spec.pilotEye,
     triangles: tris.length,
-    ...measure(tris, spec.pilotEye, side),
-    attitude: attitudeDisplay(scene, spec.pilotEye)?.elevation ?? null,
+    ...measurements,
+    forwardPanel,
+    display: display ?? null,
+    attitude: display?.elevation ?? null,
     dial: dials(scene, [...(interior?.bindings ?? [])]),
-    poke: poked(tris, spec.pilotEye),
+    poke: checkCabinShell(tris, spec.pilotEye),
   };
   row.poked = row.poke?.share ?? null;
   row.flags = Object.entries(LIMITS)
@@ -340,33 +386,43 @@ for (const slug of (await readdir(directory)).sort()) {
       return value !== null && value !== undefined && (value < low || value > high);
     })
     .map(([key]) => key);
-  rows.push(row);
-  const f = (v, n = 2, w = 6) =>
-    (v === null || !Number.isFinite(v) ? '--' : v.toFixed(n)).padStart(w);
+  return row;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const source = !process.argv.includes('--runtime');
+  const rows = [];
+  for (const slug of (await readdir(directory)).sort()) {
+    if (selection && !selection.includes(slug)) continue;
+    const row = await measureCockpit(slug, { source });
+    rows.push(row);
+    const f = (v, n = 2, w = 6) =>
+      (v === null || !Number.isFinite(v) ? '--' : v.toFixed(n)).padStart(w);
+    console.log(
+      slug.padEnd(20),
+      f(row.outside, 0, 4),
+      f(row.horizon, 0, 4),
+      f(row.overNose, 0, 4),
+      f(row.headroom),
+      f(row.wall),
+      f(row.panel),
+      f(row.cushion),
+      f(row.seatback),
+      f(row.attitude, 0, 4),
+      f(row.dial, 0, 4),
+      f(row.poked, 1, 5),
+      row.flags.length ? ` ${row.flags.join(' ')}` : '',
+      row.flags.includes('poked') ? `@${row.poke.at}` : '',
+    );
+  }
+  const json = option('json');
+  if (json) {
+    await mkdir(dirname(resolve(json)), { recursive: true });
+    await writeFile(resolve(json), `${JSON.stringify(rows, null, 2)}\n`);
+  }
+  const flagged = rows.filter((r) => r.flags.length);
+  console.log(`\n${rows.length} aircraft, ${flagged.length} flagged`);
   console.log(
-    slug.padEnd(20),
-    f(row.outside, 0, 4),
-    f(row.horizon, 0, 4),
-    f(row.overNose, 0, 4),
-    f(row.headroom),
-    f(row.wall),
-    f(row.panel),
-    f(row.cushion),
-    f(row.seatback),
-    f(row.attitude, 0, 4),
-    f(row.dial, 0, 4),
-    f(row.poked, 1, 5),
-    row.flags.length ? ` ${row.flags.join(' ')}` : '',
-    row.flags.includes('poked') ? `@${row.poke.at}` : '',
+    'columns: outside% horizon% overNose headroom wall panel cushion seatback attitude dialmm poked%',
   );
 }
-const json = option('json');
-if (json) {
-  await mkdir(dirname(resolve(json)), { recursive: true });
-  await writeFile(resolve(json), `${JSON.stringify(rows, null, 2)}\n`);
-}
-const flagged = rows.filter((r) => r.flags.length);
-console.log(`\n${rows.length} aircraft, ${flagged.length} flagged`);
-console.log(
-  'columns: outside% horizon% overNose headroom wall panel cushion seatback attitude dialmm poked%',
-);

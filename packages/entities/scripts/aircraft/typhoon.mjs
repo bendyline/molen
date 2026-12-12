@@ -993,7 +993,7 @@ function typhoonCockpit(root, m) {
       s = Math.sin(t);
     return [
       0.195 * Math.sign(c) * Math.pow(Math.abs(c), 0.67),
-      0.0925 + 0.1575 * Math.sign(s) * Math.pow(Math.abs(s), 0.67),
+      0.0795 + 0.1445 * Math.sign(s) * Math.pow(Math.abs(s), 0.67),
       0,
     ];
   });

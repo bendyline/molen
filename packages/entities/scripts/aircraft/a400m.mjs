@@ -1097,7 +1097,7 @@ function cockpit(root, m) {
   );
   outline(d, contour, 0.016, m.dark);
   function rose(parent, label, x, yy, r, dd) {
-    const g = group(parent, `A400-${label}-heading`, [x, yy, -0.02]),
+    const g = group(parent, `A400-${label}-heading`, [x, yy, 0.006]),
       rd = detailKit(g, g.name);
     for (let deg = 0; deg < 360; deg += 10) {
       const a = (deg * Math.PI) / 180,
@@ -1251,7 +1251,9 @@ function cockpit(root, m) {
         d.box([0.043, 0.032, 0.008], [xx, yy, z - 0.01], m.dark);
         if (row % 2 === 0) pt.knob(xx, yy - 0.023, z - 0.021, 0.012);
       }
-    // Folding trays below each display pair.
+    // Slide channels fastened to the fascia behind each folding tray.
+    for (const dx of [-0.22, 0.22])
+      d.box([0.032, 0.045, 0.195], [side * 0.88 + dx, 4.576, 19.545], m.metal);
     d.box([0.62, 0.035, 0.28], [side * 0.88, 4.59, 19.35], m.dark);
     d.rod([side * 0.58, 4.58, 19.21], [side * 1.18, 4.58, 19.21], 0.014, m.metal);
   }
@@ -1521,6 +1523,8 @@ function cockpit(root, m) {
         scale: -Math.sign(dx) * 0.05,
       });
     }
+    for (const dx of [-0.175, 0.175]) d.box([0.065, 0.115, 0.7], [x + dx, 4.1, 18.57], m.dark);
+    d.box([0.47, 0.08, 0.54], [x, 4.48, 18.57], m.dark);
     d.box([0.42, 0.3, 0.49], [x, 4.3, 18.57], m.metal);
     beveledBox(d, [0.64, 0.15, 0.66], [x, 4.585, 18.57], cushion, 0.035);
     const back = group(cabin, `A400-seat-${side}`, [x, 5.09, 18.22]);
@@ -1535,6 +1539,8 @@ function cockpit(root, m) {
       beveledBox(d, [0.075, 0.08, 0.39], [x + dx, 4.83, 18.5], seat, 0.015);
     d.rod([x - 0.27, 4.67, 18.39], [x + 0.23, 4.67, 18.73], 0.027, belt);
     d.box([0.07, 0.027, 0.05], [x, 4.695, 18.58], m.metal);
+    d.box([0.16, 0.23, 2.2], [side * 1.47, 4.15, 18.15], m.dark);
+    d.box([0.024, 0.27, 0.34], [side * 1.43, 4.55, 17.23], face);
     d.box([0.16, 0.48, 2.2], [side * 1.47, 4.5, 18.15], face);
     d.add(new T.CircleGeometry(0.07, 20).rotateY((side * Math.PI) / 2), black, [
       side * 1.38,
@@ -1549,6 +1555,14 @@ function cockpit(root, m) {
         0.006,
         m.dark,
       );
+  }
+  // Plinth, threshold and paired stringers down to the hold.
+  d.box([0.77, 0.175, 2.15], [0, 4.125, 18.02], m.dark);
+  d.box([1.0, 0.085, 0.27], [-1.02, 4.012, 15.946], m.metal);
+  for (const side of [-1, 1]) {
+    const x = -1.05 + side * 0.34;
+    d.rod([x, 2.19, 14.42], [x, 4.04, 15.92], 0.041, m.metal);
+    d.box([0.065, 0.215, 1.38], [side * 0.47, 6.03, 17.97], m.dark);
   }
   d.box([3.0, 0.07, 3.6], [0, 4.015, 17.8], m.dark);
   sheet(d, m.bulkhead, liner, [0, 0, 1], [rect(-1.05, 4.25, 0.78, 1.9, 15.9)]);

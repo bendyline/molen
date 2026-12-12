@@ -305,11 +305,11 @@ export const porterFrame = () => ({
   radius: 0.635,
   cy: 1.3,
   ry: 0.75,
-  cabinZ: pose([0.37, 1.89, 2])[2],
+  cabinZ: pose([0.37, 1.882, 2.06])[2],
   cabinWidth: 1.16,
   // Over the raised seat, aft of the windscreen header; at the tail-down stance the level
   // sightline passes just outboard of the long cowling's crown.
-  eye: pose([0.37, 1.89, 2]),
+  eye: pose([0.37, 1.882, 2.06]),
   panelZ: pose([0, 1.37, 2.65])[2],
   floor: 0.59,
 });
@@ -1367,7 +1367,12 @@ function porterCockpit(root, m, sections, sideWalls) {
     ySteps: 2,
   });
   for (const { side, wall, holes } of sideWalls) {
-    const inboard = ([px, py, pz]) => [px - side * 0.012, py, pz];
+    // At the sloping front window the glazing rolls in sooner than the lower wall.
+    const inboard = ([px, py, pz]) => [
+      px - side * (0.012 + Math.max(0, py - 1.49) * Math.max(0, pz - 1.7) * 0.164),
+      py,
+      pz,
+    ];
     sheet(
       d,
       wall.map(inboard),

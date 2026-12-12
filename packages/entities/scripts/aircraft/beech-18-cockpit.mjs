@@ -459,6 +459,7 @@ export function beech18Cockpit(root, m) {
   d.box([0.03, 0.026, 0.004], at(1152, 683, -0.003), black);
   // Downward-tilted switch subpanels, flanking the centre quadrant.
   for (const side of [-1, 1]) {
+    for (const x of [0.335, 0.51]) d.box([0.036, 0.115, 0.083], [side * x, 1.425, 2.98], green);
     const sub = group(cabin, `Beech18-subpanel-${side}`, [side * 0.38, 1.37, 2.93]);
     sub.rotation.x = -Math.PI / 6;
     const sd = detailKit(sub, sub.name);
@@ -482,6 +483,7 @@ export function beech18Cockpit(root, m) {
   }
   // Throttle quadrant hanging under the panel centre (C-45H/D18S photos): propeller levers with
   // ball knobs, throttles with tall turned wooden knobs, mixtures with flat paddles.
+  d.box([0.246, 0.195, 0.34], [0, 0.8, 2.71], green);
   const q = group(cabin, 'Beech18-quadrant', [0, 1.08, 2.78]),
     qd = detailKit(q, q.name);
   beveledBox(qd, [0.3, 0.39, 0.45], [0, 0, -0.08], green, 0.03);
@@ -762,6 +764,7 @@ export function beech18Cockpit(root, m) {
       -0.086,
     ]);
   od.finish();
+  d.rod([0, 1.94, 2.78], [0, 2.11, 2.78], 0.013, green);
   ins.headingDrum('compass', [0, 1.93, 2.78], 0.038, 'trueHeading');
   for (const zz of [1.1, 0, -1.1]) d.box([0.16, 0.016, 0.06], [0, 2.11, zz], liner);
   d.finish();

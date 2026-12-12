@@ -902,9 +902,16 @@ export function buildDC3(s) {
   d.rod([0, 4.78, 6.2], [0, 5.12, 6.0], 0.014, m.metal);
   d.rod([0, 5.12, 6], [0, 6.3, -7.5], 0.002, m.dark);
   for (const side of [-1, 1]) {
-    // Wiper arm and blade at wiper scale; 1.8-2.4 cm bars read as frame members from the seat.
-    d.rod([side * 0.07, 4.03, 8.3], [side * 0.55, 4.17, 8.08], 0.007, m.dark);
-    d.rod([side * 0.4, 4.12, 8.17], [side * 0.77, 4.23, 7.95], 0.0055, m.dark);
+    // Park along the lower edge of the actual pane, following the crease
+    // between its two facets. The tip and arm meet at the first mullion.
+    const edge = (j, lift) =>
+      p(3, j).map(
+        (value, k) =>
+          (value * 0.9 + p(4, j)[k] * 0.1 + (k === 1 ? lift : 0)) * (k === 0 ? side : 1),
+      );
+    const hinge = edge(1, 0.014);
+    d.rod(edge(0, 0.008), hinge, 0.007, m.dark);
+    d.rod(hinge, edge(2, 0.008), 0.0055, m.dark);
     // The pitot mast is rooted 3 cm inside the belly skin; it began 3 cm under the flat facet.
     d.rod([side * 0.6, bellyY(0.6, 8.1) + 0.03, 8.1], [side * 0.6, 1.78, 8.1], 0.016, m.dark);
     d.rod([side * 0.6, 1.78, 8.1], [side * 0.6, 1.78, 8.45], 0.013, m.metal);

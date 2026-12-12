@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:806fc6f788b57c88a7704b1c136f2816fa6849af8cb9c7d3deaac4c4c53f87b5",
-  "sourceHash": "sha256:5211566b21b21c4c4dae49001e972c82b8a9cf47fa9922f23a5fd03b6c065516",
+  "hash": "sha256:3a1141d8ae81ed26d51cdf5521822e67b7310c30ff802aee33d162956c070db6",
+  "sourceHash": "sha256:a994b2084a7c92927d06267413f8c127186181b6f9f41d5cb276e4ab924421ed",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 40428,
-    "vertices": 45362,
-    "meshes": 169,
-    "primitives": 169,
+    "triangles": 40440,
+    "vertices": 45388,
+    "meshes": 170,
+    "primitives": 170,
     "materials": 37,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 1902684
+    "sizeBytes": 1903424
   },
   "nodes": [
     {
@@ -195,6 +195,10 @@
     },
     {
       "name": "Caravan-cabin-instrument-display",
+      "triangles": 12
+    },
+    {
+      "name": "Caravan-cabin-Caravan-pedestal",
       "triangles": 12
     },
     {
@@ -548,10 +552,6 @@
     {
       "name": "Caravan-PFD-altitude-0-5-Caravan-PFD-instrument-ink",
       "triangles": 12
-    },
-    {
-      "name": "Caravan-PFD-altitude-0-6-Caravan-PFD-instrument-ink",
-      "triangles": 12
     }
   ],
   "nodesTruncated": true,
@@ -703,6 +703,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "Caravan-pedestal",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "flight-control-tread",
       "slots": [
         "baseColor"
@@ -798,14 +806,6 @@
     },
     {
       "name": "Caravan-PFD-instrument-earth",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "Caravan-pedestal",
       "slots": [
         "baseColor"
       ],
@@ -1142,10 +1142,10 @@
         "node": "Caravan-shell-Caravan-white-lining",
         "points": [
           -0.8741,
-          1.2623,
+          1.0628,
           -0.2803,
           -0.8741,
-          1.2623,
+          1.0628,
           2.8599,
           -0.8741,
           2.7692,
@@ -1154,10 +1154,10 @@
           2.7692,
           2.8599,
           0.8741,
-          1.2623,
+          1.0628,
           -0.2803,
           0.8741,
-          1.2623,
+          1.0628,
           2.8599,
           0.8741,
           2.7692,
@@ -2006,6 +2006,35 @@
           -0.112,
           2.0609,
           2.4385
+        ]
+      },
+      {
+        "node": "Caravan-cabin-Caravan-pedestal",
+        "points": [
+          -0.12,
+          1.301,
+          2.073,
+          -0.12,
+          1.301,
+          2.363,
+          -0.12,
+          1.731,
+          2.073,
+          -0.12,
+          1.731,
+          2.363,
+          0.12,
+          1.301,
+          2.073,
+          0.12,
+          1.301,
+          2.363,
+          0.12,
+          1.731,
+          2.073,
+          0.12,
+          1.731,
+          2.363
         ]
       },
       {
@@ -4557,35 +4586,6 @@
           2.4536,
           0.3009,
           2.2571,
-          2.4544
-        ]
-      },
-      {
-        "node": "Caravan-PFD-altitude-0-6-Caravan-PFD-instrument-ink",
-        "points": [
-          0.2975,
-          2.2536,
-          2.4536,
-          0.2975,
-          2.2536,
-          2.4544,
-          0.2975,
-          2.2542,
-          2.4536,
-          0.2975,
-          2.2542,
-          2.4544,
-          0.3002,
-          2.2536,
-          2.4536,
-          0.3002,
-          2.2536,
-          2.4544,
-          0.3002,
-          2.2542,
-          2.4536,
-          0.3002,
-          2.2542,
           2.4544
         ]
       }

@@ -338,6 +338,15 @@ export function addInterior(parent, layout, api) {
         motion: { property: 'position', axis: 'z', scale: -Math.sign(dx) * 0.035 },
       };
     }
+    for (const station of [74, 79.5])
+      rod(
+        cabin,
+        `door-grip-return-${side}-${station}`,
+        [side * (wall(78, 30) - 0.05), 30 * IN, (100 - station) * IN],
+        [side * (wall(station, 30) - 0.008), 30 * IN, (100 - station) * IN],
+        0.01,
+        dark,
+      );
     rod(
       cabin,
       `door-inner-handle-${side}`,

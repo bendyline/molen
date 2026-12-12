@@ -1005,11 +1005,11 @@ function mig29Cockpit(root, m) {
       d.text(t, [x, y, z + dz], h, Math.PI, color);
   const edge = [
     [-0.4, 2.12],
-    [-0.43, 2.57],
+    [-0.398, 2.57],
     [-0.28, 2.73],
     [0, 2.79],
     [0.28, 2.73],
-    [0.43, 2.57],
+    [0.398, 2.57],
     [0.4, 2.12],
   ];
   sheet(
@@ -1417,7 +1417,7 @@ function mig29Cockpit(root, m) {
     const pg = group(cabin, `MiG29-pedal-${side}`, [side * 0.15, 1.8, 4.78]),
       pd = detailKit(pg, pg.name);
     // Stirrup pedals with toe straps, as Soviet fighters have.
-    pedalGeometry(pd, { style: 'warbird', side, drop: 0.07, scale: 1.1, lean: 0.3 });
+    pedalGeometry(pd, { style: 'warbird', side, drop: 0.026, scale: 1.1, lean: 0.3 });
     pd.finish();
     bindings.push({
       node: pg.name,

@@ -572,8 +572,14 @@ export function buildH145(s) {
   // Beacon seated 1 cm into the fin cap (3.96 m here); it used to hover 4 cm over it.
   d.box([0.055, 0.05, 0.055], [0, 3.975, -7.1], d.red);
   for (const side of [-1, 1]) {
-    d.rod(onRoof(3.2, side * 0.2, 0.014), onRoof(2.65, side * 0.5, 0.014), 0.008, trim);
-    d.rod(onRoof(2.65, side * 0.5, 0.014), onRoof(2.45, side * 0.68, 0.014), 0.006, trim);
+    // Park beside the centre post. Follow the curved pane instead of
+    // cutting a chord through the pilot's forward sightline.
+    const hub = onRoof(3.21, side * 0.109, 0.004);
+    const elbow = onRoof(2.86, side * 0.084, 0.024);
+    d.rod(hub, elbow, 0.007, trim);
+    d.rod(elbow, onRoof(2.86, side * 0.066, 0.007), 0.008, trim);
+    const blade = [3.11, 2.99, 2.86, 2.73, 2.6, 2.47].map((z) => onRoof(z, side * 0.066, 0.007));
+    for (let i = 1; i < blade.length; i++) d.rod(blade[i - 1], blade[i], 0.005, trim);
   }
   d.finish();
   const interior = cockpit(root, { white, paint, trim, metal }, shell, [

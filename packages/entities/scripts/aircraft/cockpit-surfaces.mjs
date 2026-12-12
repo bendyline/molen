@@ -209,9 +209,8 @@ export function finishAircraftCockpit(model, spec, slug, eyes) {
   // exterior paint (often near white) inside: line them in dark cockpit trim.
   const eye = spec.pilotEye;
   const crew = eyes ?? (Math.abs(eye[0]) > 0.15 ? [eye, [-eye[0], eye[1], eye[2]]] : [eye]);
-  const sides = cabinSides(model, spec, slug, crew);
-  if (sides)
-    finishCockpit(sides, (mesh) => {
+  for (const assembly of cabinSides(model, spec, slug, crew))
+    finishCockpit(assembly, (mesh) => {
       if (mesh.material.name === 'sill-finish') return { finish: profile.panel, role: 'liner' };
       if (mesh.material.name === 'sill-inset') return { finish: 'rubber', role: 'seal' };
       if (mesh.material.name === 'detail-alloy') return { finish: 'brushed', role: 'hardware' };

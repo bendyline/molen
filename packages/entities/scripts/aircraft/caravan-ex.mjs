@@ -351,7 +351,7 @@ export const caravanFrame = () => ({
   ry: 0.85,
   cabinZ: 1.65,
   cabinWidth: 1.63,
-  eye: [0.4, 2.5, 1.65],
+  eye: [0.39, 2.48, 1.65],
   panelZ: 2.45,
   floor: 1.32,
 });
@@ -1376,6 +1376,7 @@ function cockpit(root, m) {
   const td = detailKit(ped, ped.name);
   // The quadrant and trim housing are dark grey, not the panel paint (FedEx Caravan photo).
   const pedFace = mat('Caravan-pedestal', '#3d4446');
+  d.box([0.24, 0.43, 0.29], [0, 1.516, 2.218], pedFace);
   beveledBox(td, [0.28, 0.44, 0.09], [0, 0, 0], pedFace);
   // Power lever with its broad grip and reverse latch, the ribbed blue propeller knob, the fuel
   // condition lever's banded red knob and the flap selector's wing-shaped knob (EX pedestal).

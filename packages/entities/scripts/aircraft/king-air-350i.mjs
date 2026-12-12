@@ -1614,6 +1614,7 @@ function kingAirCockpit(root, m) {
   // Overhead electrical panel follows its own inclined frame; dead meters are explicitly marked.
   // It lies against the ceiling behind the windshield header, not hanging into the view.
   // Narrower and lower than the crown at its outboard corners, which poked through the roof.
+  d.box([0.385, 0.065, 0.115], [0, 2.63, 2.2], m.dark);
   const overhead = group(cabin, 'KingAir-overhead', [0, 2.6, 2.2]);
   overhead.rotation.x = -1.35;
   const od = detailKit(overhead, overhead.name),
@@ -1627,7 +1628,8 @@ function kingAirCockpit(root, m) {
   for (let i = 0; i < 8; i++) op.knob(-0.29 + i * 0.082, 0.066, -0.019, 0.009);
   for (let i = 0; i < 5; i++) panelToggle(od, P, [-0.15 + i * 0.075, 0.02, -0.0125]);
   od.finish();
-  ins.headingDrum('compass', [0, 2.49, 2.75], 0.025, 'trueHeading');
+  d.box([0.034, 0.028, 0.045], [0, 2.521, 2.705], m.dark);
+  ins.headingDrum('compass', [0, 2.49, 2.703], 0.025, 'trueHeading');
   // Separate sidewall switch/breaker panels, angled toward the crew.
   for (const side of [-1, 1]) {
     const g = group(cabin, `KingAir-sidepanel-${side}`, [side * 0.62, 1.72, 2.17]);
@@ -1681,9 +1683,15 @@ function kingAirCockpit(root, m) {
       for (const delta of [-0.32, 0.32])
         d.ring(0.039, 0.006, [side * 0.6, 1.68, zz + delta], m.metal, 'y');
     }
-    for (const zz of [0.7, -0.7, -1.54, -2.94]) {
-      d.ring(0.023, 0.005, [side * 0.31, 2.6, zz], m.metal, 'y');
-      ellipsoid(d, [side * 0.31, 2.59, zz], [0.014, 0.01, 0.014], black, 12);
+    // The ceiling falls aft. Seat the vents in the lining at each row.
+    for (const [zz, y] of [
+      [0.7, 2.617],
+      [-0.7, 2.553],
+      [-1.54, 2.553],
+      [-2.94, 2.443],
+    ]) {
+      d.ring(0.023, 0.005, [side * 0.31, y, zz], m.metal, 'y');
+      ellipsoid(d, [side * 0.31, y - 0.009, zz], [0.014, 0.01, 0.014], black, 12);
     }
     for (const j of [-1, 1]) {
       // j = +1 is the left pedal of each pair (outboard +X).

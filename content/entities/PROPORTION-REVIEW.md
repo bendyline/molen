@@ -136,6 +136,9 @@ The five binary vehicle masters are retired, so every vehicle GLB now comes from
 
 ## Third pass: cockpit sweep
 
+The [later cabin review](CABIN-REVIEW.md#aircraft-follow-up) covers all 54 aircraft,
+the revised shell and helicopter measurements, and the remaining ten warnings.
+
 The second pass fixed the cockpits the owner reported, and the same faults were likely elsewhere. So
 every aircraft was measured from its seated eye and rendered at the view the pilot gets:
 `packages/entities/scripts/cockpit-sweep.mjs` casts rays through each source GLB from
@@ -231,12 +234,12 @@ node packages/entities/scripts/cockpit-sweep.mjs --ids=boeing-737-800,f-15c --js
 | `overNose` | Degrees below level at the first solid surface dead ahead | Above -4 |
 | `headroom` | Closest surface above the eye, in meters | Under 0.17, over 0.75 |
 | `wall` | Closest surface beside the eye, in meters | Under 0.2 |
-| `panel` | Distance to the deck ahead and below, in meters | Under 0.55, over 1.25 |
+| `panel` | Distance to the deck ahead and below, or to a nearer shared helicopter panel, in meters | Under 0.55, over 1.25 |
 | `cushion` | Straight down from the eye, in meters | Under 0.6, over 0.98 |
 | `seatback` | Straight back from the shoulders, in meters | Under 0.15, over 0.48 |
 | `attitude` | Degrees below level of the nearest attitude display | Below -36, near the frame edge |
 | `dial` | Median round dial diameter, in millimeters | Under 40, over 115 |
-| `poked` | Percent of nearby cockpit vertices outside the shell | Over 0.4 |
+| `poked` | Percent of distinct cockpit positions within 3 m that may extend outside the shell | Over 0.4 |
 
 Render at the entry pitch, not level, because `cabinCamera` and `shots/operator.png` are not the
 runtime view. A flag asks for a look, and a clean line can still be wrong.
