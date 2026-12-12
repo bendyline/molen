@@ -124,6 +124,7 @@ import {
   cachingArchiveOpener,
   createDefaultTerrainSemanticRenderer,
   createProfiledTerrainPackageSemanticLayers,
+  createTerrainDetailRefresh,
   createTerrainGroundMaterialAsync,
   createTerrainGroundTextureMaterialAsync,
   createTerrainPackagePyramidStream,
@@ -136,6 +137,7 @@ import {
   setTerrainGroundSnow,
   setTerrainPavementRain,
   setTerrainWaterTime,
+  type TerrainDetailRefresh,
   type TerrainPyramidBudget,
   type TerrainPyramidHeightSource,
   type TerrainPyramidStream,
@@ -2866,6 +2868,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         let layers: TerrainPyramidTileLayer[] = [];
         let roadGrading: TerrainRoadGrading | undefined;
         let waterStages: TerrainWaterStages | undefined;
+        // Tiles built without building or street detail a read failed to bring are built again
+        // once the stream exists (detail-refresh.ts); until then nothing has been built.
+        let detailMinLevel: number | undefined;
+        let detailRefresh: TerrainDetailRefresh | undefined;
         const siteGrading = createEarthSiteGradingStages(
           content?.siteGrades,
           pkg,
@@ -3002,6 +3008,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   : {}),
               },
               ...(options.streetFit === false ? { streetFit: false } : {}),
+              // A detail tile that cannot be read leaves the tiles over it their own buildings and
+              // roads; they are built again later (`detailRefresh`, set up with the stream).
+              onDetailMissing: (address, error) => {
+                report(error, 'detail tile');
+                detailRefresh?.missed(address);
+              },
               ...(selected.baseUrl !== undefined ? { baseUrl: selected.baseUrl } : {}),
               ...(cacheTransport !== undefined
                 ? { transport: cacheTransport.normal, buildingDetailTransport: cacheTransport.low }
@@ -3105,6 +3117,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             layers = semantic.layers;
             roadGrading = semantic.roadGrading;
             waterStages = semantic.waterStages;
+            detailMinLevel = semantic.detailMinLevel;
             const { landcover, features, buildingDetail } = semantic.semantics;
             if (buildingDetail !== undefined)
               buildingSearch = {
@@ -3214,6 +3227,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           stream.object.removeFromParent();
           stream.dispose();
         });
+        if (detailMinLevel !== undefined) {
+          const refresh = createTerrainDetailRefresh({
+            pyramid: opened.descriptor,
+            minLevel: detailMinLevel,
+            refresh: (request) => stream.refreshLayers(request),
+          });
+          detailRefresh = refresh;
+          parts.push(() => {
+            refresh.dispose();
+            if (detailRefresh === refresh) detailRefresh = undefined;
+          });
+        }
         if (releaseUploads && renderer.backend === 'webgl') {
           // Shading data freed after upload is not there to restore a lost context from: build
           // every layer again (each stays on screen until its replacement is ready).

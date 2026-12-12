@@ -490,6 +490,11 @@ export interface TerrainPyramidLayerRefresh {
   bounds: readonly [number, number, number, number];
   /** Layer ids to build again (default: every layer). An unknown id throws. */
   layers?: readonly string[];
+  /**
+   * The coarsest level built again (default 0, every level): a change only finer tiles read (a
+   * detail sidecar's) leaves the coarse tiles over it as they are.
+   */
+  minLevel?: number;
 }
 
 export interface TerrainPyramidStream {
@@ -2670,11 +2675,15 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const [minX, minZ, maxX, maxZ] = options.bounds;
     if (![minX, minZ, maxX, maxZ].every(Number.isFinite) || minX > maxX || minZ > maxZ)
       throw new Error('refresh bounds must be a finite [minX, minZ, maxX, maxZ] rectangle');
+    const minLevel = options.minLevel ?? 0;
+    if (!Number.isSafeInteger(minLevel) || minLevel < 0)
+      throw new Error('refresh minLevel must be a whole, non-negative level');
     if (this.disposed) return Promise.resolve();
     // Decide what is on screen from the current state, not a pass a publication left queued.
     this.settleVisibility();
     const waiting = new Set<string>();
     for (const [tileKey, tile] of this.resident) {
+      if (tile.address.level < minLevel) continue;
       // Touching counts: a change on a tile's edge is drawn by both tiles that share it.
       const [x0, z0, x1, z1] = tileBounds(this.descriptor, tile.address);
       if (x0 > maxX || x1 < minX || z0 > maxZ || z1 < minZ) continue;

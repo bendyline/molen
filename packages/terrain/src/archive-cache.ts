@@ -15,6 +15,10 @@
  * it reopens from the network, then the read is tried once more; concurrent failures share that
  * one repair. A second failure is reported as it is, so a server that really serves bad tiles is
  * not refetched over and over. MVT tiles have no signature, so only their directories are checked.
+ *
+ * A read that fails for another reason (the network, a server error) keeps the cached bytes, and
+ * the next read after a pause gets a fresh reader (archive-reopen.ts): pmtiles keeps a failed
+ * header or directory read, which otherwise failed every later read of the archive.
  */
 
 import {
@@ -24,6 +28,11 @@ import {
   type RangeSourceLike,
 } from '@bendyline/molen-pack/cache';
 import { FetchSource, PMTiles, TileType } from 'pmtiles';
+import {
+  reopeningTerrainArchive,
+  TerrainArchiveReaders,
+  type TerrainArchiveReopenOptions,
+} from './archive-reopen';
 import type {
   TerrainArchiveEntryInfo,
   TerrainArchiveHeader,
@@ -42,6 +51,8 @@ export interface CachingArchiveOpenerOptions {
   keyFor?: (url: string, id: string, entry?: TerrainArchiveEntryInfo) => string | undefined;
   /** The byte source for a URL (default: PMTiles' `FetchSource`); wrap it for retries. */
   source?: (url: string) => RangeSourceLike;
+  /** How soon an archive whose read failed gets a fresh reader (see archive-reopen.ts). */
+  reopen?: Omit<TerrainArchiveReopenOptions, 'permanent'>;
 }
 
 const defaultKey = (url: string, _id: string, entry?: TerrainArchiveEntryInfo): string =>
@@ -80,14 +91,17 @@ const isCorruption = (error: unknown): boolean =>
 
 /**
  * An archive over a reader it can replace: when what it reads is corrupt, it calls `repair`
- * (drop the cached bytes) once, reopens with `open`, and reads again.
+ * (drop the cached bytes) once, reopens with `open`, and reads again. After any other failed
+ * read, the next read after a pause reopens with `open` (see archive-reopen.ts; `reopen` tunes it).
  */
 export function selfHealingArchive(
   open: () => PMTiles,
   repair: () => Promise<void>,
   url: string,
+  reopen: Omit<TerrainArchiveReopenOptions, 'permanent'> = {},
 ): TerrainTileArchive & { getHeader(): Promise<TerrainArchiveHeader> } {
-  let reader = open();
+  // Corruption is repaired below, once; a fresh reader over the same bytes would meet it again.
+  const readers = new TerrainArchiveReaders(open, { ...reopen, permanent: isCorruption });
   let repaired = false;
   let repairing: Promise<void> | undefined;
 
@@ -117,23 +131,31 @@ export function selfHealingArchive(
     read: (current: PMTiles) => Promise<T>,
     signal?: AbortSignal,
   ): Promise<T> => {
-    const current = reader;
+    const attempt = async (current: PMTiles): Promise<T> => {
+      try {
+        return await read(current);
+      } catch (error) {
+        readers.failed(current, error, signal);
+        throw error;
+      }
+    };
+    const current = readers.current();
     try {
-      return await read(current);
+      return await attempt(current);
     } catch (error) {
       if (signal?.aborted || !isCorruption(error)) throw error;
-      if (reader === current) {
+      if (readers.isCurrent(current)) {
         if (repaired) throw error;
         repaired = true;
         repairing = (async () => {
           await repair();
-          reader = open();
+          readers.reopen();
         })().finally(() => {
           repairing = undefined;
         });
       }
       await repairing;
-      return read(reader);
+      return attempt(readers.current());
     }
   };
 
@@ -151,7 +173,11 @@ export function cachingArchiveOpener(
 ): TerrainArchiveOpener {
   return (url, id, entry) => {
     const key = (options.keyFor ?? defaultKey)(url, id, entry);
-    if (key === undefined) return new PMTiles(options.source?.(url) ?? new FetchSource(url));
+    if (key === undefined)
+      return reopeningTerrainArchive(
+        () => new PMTiles(options.source?.(url) ?? new FetchSource(url)),
+        options.reopen,
+      );
     const priority =
       typeof options.priority === 'function'
         ? options.priority(url, id)
@@ -168,6 +194,7 @@ export function cachingArchiveOpener(
         ),
       () => cache.drop(key),
       url,
+      options.reopen,
     );
   };
 }

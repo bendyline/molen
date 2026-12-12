@@ -38,6 +38,11 @@ export {
   cachingArchiveOpener,
 } from './archive-cache';
 export {
+  reopeningTerrainArchive,
+  TerrainArchiveReaders,
+  type TerrainArchiveReopenOptions,
+} from './archive-reopen';
+export {
   createTerrainArchiveSetArchive,
   type TerrainArchiveSetArchive,
   type TerrainArchiveSetArchiveOptions,
@@ -50,6 +55,11 @@ export {
   terrainBuildingCoverage,
   terrainUrbanGroundCoverage,
 } from './building-coverage';
+export {
+  createTerrainDetailRefresh,
+  type TerrainDetailRefresh,
+  type TerrainDetailRefreshOptions,
+} from './detail-refresh';
 export {
   cloneTerrainGroundMaterial,
   createTerrainGroundMaterial,

@@ -324,6 +324,14 @@ does the same for one source, and `terrainPackageArchiveEntry(pkg, source)` find
 archive's `files` record. The Earth view wires all of this from one `byteCache` option (see
 [the Earth view](earth-view.md)).
 
+An archive stays open for as long as its view does, and a PMTiles reader keeps a failed header or
+directory read: one dropped request would fail every later read of that archive. The default
+readers and `cachingArchiveOpener`'s archives therefore open a fresh reader on the next read after
+a failed one, at most once a second per archive (`reopen: { minReopenMs }`), reading the header
+again from the cache where there is one. A read its caller aborted does not count. An `openArchive`
+of your own should behave the same: `reopeningTerrainArchive(() => reader)` wraps a reader factory
+that way.
+
 Compilers write package archives with the portable PMTiles v3 writer in
 `@bendyline/molen-terrain/kernel` (Node, Workers and browsers). `writePmtilesArchive(tiles,
 { tileType: 'png', bounds })` builds a whole archive in memory; for archives too large for memory,
@@ -728,6 +736,17 @@ a 36,700-footprint tile whole took 200 ms of the page's thread for each worker i
 level's roads alone. The detail archive is optional: if it cannot be opened,
 `openTerrainPackageSemantics` reports `buildingDetailError` and the feature tiles carry on alone.
 Hosts with their own transport pass `buildingDetailArchive`.
+
+A detail tile that cannot be read (the network, a server error) counts as one the archive lacks:
+the tiles over it are built with their own buildings and roads in its part, where failing them
+whole took their land cover, trees and roads with them, since land cover reads the same feature
+tiles. The failed read is not kept. `onDetailMissing` on `createTerrainPackageSemanticLayers` (the
+sources' `onMissing`) names each such detail tile, and `detailMinLevel` on the result is the
+coarsest level that reads detail. To get the detail back, pass the misses to
+`createTerrainDetailRefresh({ refresh, pyramid, minLevel })`: it groups them by their tile at
+`minLevel` and builds each group again with the stream's `refreshLayers({ bounds, minLevel })`
+after 4 s, then twice as long each time the group misses again, up to 2 minutes, keeping what is
+on screen until the rebuild is ready. The Earth view does this itself.
 
 **Road detail.** A basemap's regular zooms keep few roads: Protomaps' zoom 13 holds a city's main
 roads and drops nearly every residential street, footway and stair, which only its last zoom has.

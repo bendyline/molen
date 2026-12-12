@@ -180,6 +180,31 @@ describe('earth aircraft', () => {
     aircraft.dispose();
     vehicles.dispose();
   });
+  it('keeps a parked aircraft whole when finer terrain streams in before its first tick', () => {
+    // A TourCo base after a reload: placed on coarse terrain, then finer terrain 17 m higher
+    // (or 9 m lower) before the flight model first stepped it. It was thrown into the air, or
+    // dropped, and came down a wreck.
+    for (const step of [17, -9]) {
+      let ground = 12;
+      const { aircraft, vehicles, fly } = setup(undefined, () => ground);
+      const id = aircraft.spawn(
+        P51,
+        { position: [0, 12, 0], heading: 0 },
+        { id: 'a', retain: true },
+      );
+      ground += step;
+      fly(1);
+      aircraft.render();
+      fly(1);
+      aircraft.render();
+      const state = vehicles.world.get(id, AircraftState);
+      expect(state?.crashed).toBe(false);
+      expect(state?.damage).toBeUndefined();
+      expect(aircraft.pose(id)?.position[1]).toBeCloseTo(ground, 6);
+      aircraft.dispose();
+      vehicles.dispose();
+    }
+  });
   it('leaves an aircraft at rest above the terrain where it stands when the terrain changes', () => {
     let ground = 12;
     const { aircraft, vehicles } = setup(undefined, () => ground);

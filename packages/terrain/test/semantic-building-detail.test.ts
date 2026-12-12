@@ -468,6 +468,50 @@ describe('building detail source', () => {
     expect(await loadsWith(10)).toBe(8);
   });
 
+  it('composes a tile around a detail tile that fails to load, reports it, and reads it again later', async () => {
+    let down = true;
+    const loads: string[] = [];
+    const missed: string[] = [];
+    const source = createBuildingDetailTerrainSemanticSource(
+      { load: async () => coarse() },
+      {
+        load: async (address) => {
+          const at = `${address.level}/${address.x}/${address.z}`;
+          loads.push(at);
+          if (down && at === '15/21/41') throw new TypeError('Failed to fetch');
+          return house(address);
+        },
+      },
+      {
+        level: 15,
+        onMissing: (address, error) =>
+          missed.push(`${address.level}/${address.x}/${address.z} ${(error as Error).message}`),
+      },
+    );
+    const signal = new AbortController().signal;
+    // Three houses from the detail tiles that loaded; the coarse tile's own building stands in
+    // for the one that failed, as where the sidecar has no tile. Before, the whole tile failed.
+    const level14 = await source.load({ level: 14, x: 10, z: 20 }, signal);
+    expect(level14?.buildings.map((b) => b.id).sort()).toEqual([
+      'house-20-40',
+      'house-20-41',
+      'house-21-40',
+      'merged',
+    ]);
+    expect(missed).toEqual(['15/21/41 Failed to fetch']);
+    // A tile at or under the detail level keeps its own buildings.
+    const level15 = await source.load({ level: 15, x: 21, z: 41 }, signal);
+    expect(level15?.buildings.map((b) => b.id)).toEqual(['merged']);
+    expect(missed).toHaveLength(2);
+    // The failure is not kept: built again, the tile reads the detail tile afresh.
+    down = false;
+    const again = await source.load({ level: 14, x: 10, z: 20 }, signal);
+    expect(again?.buildings).toHaveLength(4);
+    expect(again?.buildings.map((b) => b.id)).not.toContain('merged');
+    expect(loads.filter((at) => at === '15/21/41')).toHaveLength(3);
+    expect(missed).toHaveLength(2);
+  });
+
   it('serves tiles finer than the detail level from the covering detail tile', async () => {
     const source = createBuildingDetailTerrainSemanticSource(
       { load: async () => coarse() },
@@ -614,6 +658,44 @@ describe('building detail in a terrain package', () => {
     expect(contexts.filter((c) => c.startsWith('detail'))).toEqual(
       Array(4).fill('detail@11:building'),
     );
+  });
+
+  it('builds a tile without the detail a failed read did not bring, and says which', async () => {
+    let rendered: TerrainSemanticTile | undefined;
+    const missed: string[] = [];
+    const failing: TerrainTileArchive = {
+      getHeader: async () => ({ minZoom: 11, maxZoom: 11, tileType: 1 }),
+      getZxy: async () => {
+        throw new TypeError('Failed to fetch');
+      },
+    };
+    const opened = await createTerrainPackageSemanticLayers(descriptor(), {
+      featuresArchive: archive(0, 9, 'coarse'),
+      buildingDetailArchive: failing,
+      decoder: {
+        decode: () => tileWith([{ id: 'merged', polygons: [{ outer: rect(0, 0, 1, 1) }] }], true),
+      },
+      featuresLayer: {
+        renderer: {
+          createTile(tile) {
+            rendered = tile;
+            return undefined;
+          },
+        },
+      },
+      onDetailMissing: (address) => missed.push(`${address.level}/${address.x}/${address.z}`),
+    });
+    // Tiles up to two levels coarser than the detail level read it.
+    expect(opened.detailMinLevel).toBe(9);
+    // The tile is built, with its own buildings; before, the failed reads failed it whole.
+    await opened.layers
+      .find((layer) => layer.category === 'human-feature')
+      ?.createTile({
+        address: { level: 10, x: 3, z: 3 },
+        signal: new AbortController().signal,
+      } as TerrainPyramidTileLayerContext);
+    expect(rendered?.buildings.map((b) => b.id)).toEqual(['merged']);
+    expect(missed.sort()).toEqual(['11/6/6', '11/6/7', '11/7/6', '11/7/7']);
   });
 
   it('opens a roads-only street source on the detail level, when the features carry roads', async () => {

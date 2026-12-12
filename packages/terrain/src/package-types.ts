@@ -153,7 +153,10 @@ export interface TerrainArchiveEntryInfo {
 /**
  * Opens one PMTiles archive by absolute URL. `id` names it within its set (`'base'` for a set's
  * base archive, or the package section for a single archive); `entry` carries what the set or the
- * package's `files` list knows about it.
+ * package's `files` list knows about it. The archive stays open for the view's life, so it should
+ * recover from a failed read: a PMTiles reader keeps a failed header read and fails every later
+ * read (`reopeningTerrainArchive` gives a reader factory that recovery; `cachingArchiveOpener`'s
+ * archives have it).
  */
 export type TerrainArchiveOpener = (
   url: string,

@@ -35,7 +35,10 @@ import {
   type TerrainRoadGroundCorrection,
   withTerrainRoadGrading,
 } from './road-grading';
-import { createBuildingDetailTerrainSemanticSource } from './semantic-building-detail';
+import {
+  createBuildingDetailTerrainSemanticSource,
+  TERRAIN_BUILDING_DETAIL_MAX_DEPTH,
+} from './semantic-building-detail';
 import {
   createDefaultTerrainSemanticRenderer,
   createTerrainSemanticPyramidLayer,
@@ -140,6 +143,12 @@ export interface CreateTerrainPackageSemanticLayersOptions
    */
   roadDetail?: boolean;
   /**
+   * A building- or road-detail tile could not be read: the tiles over it were built without it
+   * (their own buildings and roads there), and stay so until built again. Pass the misses to a
+   * `createTerrainDetailRefresh` over the stream, from `detailMinLevel` on, to get the detail back.
+   */
+  onDetailMissing?: (address: TerrainPyramidTileAddress, error: unknown) => void;
+  /**
    * Fit streets the map gives no width to between the footprints that line them, cutting back
    * the odd footprint still standing in one (default true; see street-fit.ts). A basemap without
    * widths draws every street of a class alike, and a town of narrower streets (Singaraja, Bali:
@@ -177,6 +186,11 @@ export interface TerrainPackageSemanticLayers {
    * staged water.
    */
   waterStages?: TerrainWaterStages;
+  /**
+   * The coarsest level whose tiles read building or road detail, when either is on: a tile
+   * `onDetailMissing` names is built into tiles at this level and finer.
+   */
+  detailMinLevel?: number;
 }
 
 export type CreateProfiledTerrainPackageSemanticLayersOptions = Omit<
@@ -263,6 +277,7 @@ export async function createTerrainPackageSemanticLayers(
     admission,
     distantCoverage = false,
     classifiedCover,
+    onDetailMissing,
     ...unadmitted
   } = options;
   const decodedTileCache = options.decodedTileCache;
@@ -368,6 +383,7 @@ export async function createTerrainPackageSemanticLayers(
   // Tiles at the building-detail level or finer take their roads from it (the streets a basemap
   // keeps only at its last zoom), for every reader of the plain road tiles alike: grading, tunnels,
   // building detail and the layers. See semantic-road-detail.ts.
+  let detailMinLevel: number | undefined;
   const detailStreets = semantics.buildingDetail?.streets;
   if (
     featuresSource !== undefined &&
@@ -382,7 +398,9 @@ export async function createTerrainPackageSemanticLayers(
       level,
       tileSize: terrainPyramidTileSize(terrainPyramidDescriptorFromPackage(pkg), level),
       cacheSize: scaledTileCache(48, decodedTileCache),
+      ...(onDetailMissing !== undefined ? { onMissing: onDetailMissing } : {}),
     });
+    detailMinLevel = level;
   }
   // Standing water is staged on the tiles the water and feature layers read (and the harbors and
   // wildlife that observe them), so they draw one level; road grading and tunnels read the
@@ -422,8 +440,22 @@ export async function createTerrainPackageSemanticLayers(
           ...(buildingDetail?.maxDepth !== undefined ? { maxDepth: buildingDetail.maxDepth } : {}),
           cacheSize: scaledTileCache(48, decodedTileCache),
           cacheBuildings: scaledTileCache(160_000, decodedTileCache),
+          ...(onDetailMissing !== undefined ? { onMissing: onDetailMissing } : {}),
         })
       : featuresSource;
+  if (
+    detailedFeatures !== featuresSource &&
+    semantics.buildingDetail !== undefined &&
+    buildingDetail !== false
+  )
+    detailMinLevel = Math.min(
+      detailMinLevel ?? Number.POSITIVE_INFINITY,
+      Math.max(
+        0,
+        semantics.buildingDetail.level -
+          (buildingDetail?.maxDepth ?? TERRAIN_BUILDING_DETAIL_MAX_DEPTH),
+      ),
+    );
   // Enrich the completed joins, so retrieved cells cannot hide a separate mapped land-use
   // archive. Share the cache between visual layers and leave hydrology reads independent.
   const geospatialXyz =
@@ -648,6 +680,7 @@ export async function createTerrainPackageSemanticLayers(
     layers,
     ...(grading ? { roadGrading: grading } : {}),
     ...(staging ? { waterStages: staging } : {}),
+    ...(detailMinLevel !== undefined ? { detailMinLevel } : {}),
   };
 }
 

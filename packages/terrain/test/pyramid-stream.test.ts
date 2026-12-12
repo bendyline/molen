@@ -5363,6 +5363,30 @@ describe('refreshing resident layers', () => {
     }
   });
 
+  it('leaves tiles coarser than minLevel as they are', async () => {
+    const detail = numbered('detail');
+    const stream = await descended([detail.layer]);
+    try {
+      expect(() => stream.refreshLayers({ bounds: NEAR, minLevel: -1 })).toThrow(/minLevel/);
+      expect(() => stream.refreshLayers({ bounds: NEAR, minLevel: 0.5 })).toThrow(/minLevel/);
+      await stream.refreshLayers({ bounds: [0, 0, 16, 16], minLevel: 1 });
+      // The four children were built again; the hidden root kept the layer it had.
+      expect(Object.fromEntries(detail.builds)).toEqual({
+        '0/0/0': 1,
+        '1/0/0': 2,
+        '1/1/0': 2,
+        '1/0/1': 2,
+        '1/1/1': 2,
+      });
+      expect(names(detail.disposed)).not.toContain('detail:0/0/0:v1');
+      stream.update(HIGH);
+      await stream.whenIdle();
+      expect(drawn(stream, 'detail:0/0/0:v1')).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('starts a build under way over, and again when a second refresh overtakes the first', async () => {
     const detail = numbered('detail');
     detail.state.hold = true;

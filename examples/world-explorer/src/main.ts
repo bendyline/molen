@@ -129,6 +129,7 @@ import {
   type TerrainStreamStats,
   type TerrainTileArchive,
   type TerrainTileLayer,
+  type TerrainWaterStages,
   terrainDescriptorFromPackage,
   terrainPyramidBudgetForQuality,
   terrainStreamBudgetForQuality,
@@ -136,6 +137,7 @@ import {
 import {
   encodePng16,
   type TerrainPackageDescriptor,
+  type TerrainWaterFeature,
   webMercatorScaleAtLatitude,
   webMercatorToWgs84,
   wgs84ToWebMercator,
@@ -1248,6 +1250,7 @@ async function main(): Promise<void> {
   );
   let realSemanticLayers: TerrainPyramidTileLayer[] = [];
   let roadGrading: TerrainRoadGrading | undefined;
+  let waterStages: TerrainWaterStages | undefined;
   const siteGrading = createEarthSiteGradingStages(content.siteGrades, loaded.descriptor);
   let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
   const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
@@ -1359,6 +1362,27 @@ async function main(): Promise<void> {
               },
             }
           : {}),
+        // One level for each lake in every tile, the ground under it leveled to it, as
+        // mountEarthView stages it: much elevation is not flat under water (water-stages.ts).
+        // Without it a lake stood at its tile's lower quartile, and Mōliʻi Fishpond at Kualoa,
+        // a void filled from 60 to 130 m, stood 65 m above the sea beside it. Authored stages
+        // stay theirs.
+        waterStages: {
+          heights: {
+            load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
+          },
+          ...(loaded.descriptor.coordinateSpace.kind === 'geospatial' ||
+          loaded.descriptor.surface?.seaLevel !== undefined
+            ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
+            : {}),
+          ...(content.waterFeatures?.size
+            ? {
+                exclude: (feature: TerrainWaterFeature) =>
+                  feature.id !== undefined &&
+                  content.waterFeatures?.has(String(feature.id)) === true,
+              }
+            : {}),
+        },
         // Streets fitted between the buildings along them; ?streetFit=0 draws class widths.
         ...(params.get('streetFit') === '0' ? { streetFit: false } : {}),
         ...(loaded.baseUrl !== undefined ? { baseUrl: loaded.baseUrl } : {}),
@@ -1440,6 +1464,7 @@ async function main(): Promise<void> {
       });
       realSemanticLayers = opened.layers;
       roadGrading = opened.roadGrading;
+      waterStages = opened.waterStages;
     } catch (error) {
       semanticUnavailableReason = `Semantic sidecars unavailable: ${(error as Error).message}`;
       console.warn(semanticUnavailableReason);
@@ -1607,6 +1632,7 @@ async function main(): Promise<void> {
     content.airports ? createAirportTerrainGrading(content.airports) : undefined,
     siteGrading.afterRoads,
     siteGrading.beforeRoads,
+    waterStages?.transformHeightfield,
   );
   const pyramidEarth: TerrainPackagePyramidStream | undefined = adaptive
     ? await createTerrainPackagePyramidStream(loaded.descriptor, {

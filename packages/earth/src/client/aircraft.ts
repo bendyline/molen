@@ -890,26 +890,29 @@ export class EarthAircraft {
         options.markings,
       );
     const [x, y, z] = placement.position;
-    components.transform = {
-      // A parked placement on the terrain stands on the airport pavement drawn just above it.
-      pos: [
-        x,
-        placement.airborne !== undefined ? y : (sampleAirportPavement(this.root, x, z, y) ?? y),
-        z,
-      ],
-      rot: vehicleRotation(yaw, 0, 0),
-    };
+    const parked = placement.airborne === undefined;
+    // A parked placement on the terrain stands on the airport pavement drawn just above it.
+    const height = parked ? (sampleAirportPavement(this.root, x, z, y) ?? y) : y;
+    // The ground under a parked placement as `followGround` reads it, when it stands on it (not
+    // on a rooftop or a deck above it).
+    const support = parked ? this.support(x, z) : undefined;
+    const onGround = support !== undefined && Math.abs(height - support) <= STANDING_TOLERANCE;
+    components.transform = { pos: [x, height, z], rot: vehicleRotation(yaw, 0, 0) };
     const parkedVector = (components.aircraftInput as AircraftInputData | undefined)?.thrustVector;
     const input: AircraftInputData = {
       ...IDLE_AIRCRAFT_INPUT,
       ...(parkedVector === undefined ? {} : { thrustVector: parkedVector }),
     };
-    // An airport stand's aircraft starts at rest: gear down, flaps and actuators where its
-    // controls leave them, so the flight model leaves it alone from its first tick and `render`
-    // alone seats it on the ground. Settling on its struts instead took the first ticks, and
-    // pavement or finer terrain streaming in under it then (the busiest time) was a fall or a
-    // step the model counted as a crash: the wreck then sank to its strut ends.
-    const atRest = placement.airborne === undefined && id.startsWith('apron:');
+    // An aircraft parked on the ground starts at rest: gear down, flaps and actuators where its
+    // controls leave them, so the flight model leaves it alone from its first tick, and `render`
+    // (an airport stand's) or `followGround` (any other) alone seats it on the ground. Settling on
+    // its struts instead took the first ticks, and pavement or finer terrain streaming in under it
+    // then (the busiest time) was a fall or a step the model counted as a crash: the wreck then
+    // sank to its strut ends, or a host's aircraft placed on coarse terrain that finer terrain
+    // then put 17 m underground was thrown into the air and came down on its back (a TourCo base
+    // after a reload). One placed above the ground (a rooftop, a deck) settles on its own contacts.
+    const apron = id.startsWith('apron:');
+    const atRest = parked && (apron || onGround);
     components.aircraftState = {
       ...initialAircraftState(yaw),
       ...(parkedVector === undefined ? {} : { thrustVectorPosition: parkedVector }),
@@ -926,6 +929,8 @@ export class EarthAircraft {
     components.aircraftInput = input;
     this.world.spawnRaw(components, id);
     this.spawned.add(id);
+    // It stands on this ground from now: whatever streams in before the first frame is followed.
+    if (atRest && !apron && support !== undefined) this.standing.set(id, { x, z, ground: support });
     const modelLoad = {};
     this.modelLoads.set(id, modelLoad);
     if (placement.airborne !== undefined) this.launch(id, data.spec, yaw, placement.airborne);
