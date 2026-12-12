@@ -393,6 +393,12 @@ export function flightDeck(ctx, style) {
       [R + 0.002, (U + D) / 2, 0.004, U - D],
     ])
       d.box([sw, sh, 0.006], [cx, cy, -0.003], m.bezel);
+    // Return all four edges to the glass. At oblique angles the bezel used to
+    // have an open gap through which the space behind the panel was visible.
+    for (const sign of [-1, 1]) {
+      d.box([w, 0.004, 0.02], [x, y + sign * (h / 2 + 0.002), 0.004], m.black);
+      d.box([0.004, h + 0.008, 0.02], [x + sign * (w / 2 + 0.002), y, 0.004], m.black);
+    }
     d.box([w + 0.012, h + 0.012, 0.002], [x, y, 0.015], m.black);
     for (let i = 0; i < keys; i++) {
       const kx = x + w * 0.42 - (i * w * 0.84) / Math.max(1, keys - 1);
@@ -1535,7 +1541,10 @@ export function flightDeck(ctx, style) {
 
   // ---------------------------------------------------------------- crew stations
   /** Crew seat: pan, reclined back, headrest, armrests, pedestal on tracks. */
-  function seat(x, { z = eye[2], cushion = 0.8, back = 0.3, width = 0.5, color } = {}) {
+  function seat(
+    x,
+    { z = eye[2], cushion = 0.8, back = 0.3, width = 0.5, color, consoleArmrest = false } = {},
+  ) {
     const d = cd,
       sy = eye[1] - cushion,
       sz = z - back + 0.28,
@@ -1544,8 +1553,24 @@ export function flightDeck(ctx, style) {
     const bz = z - back - 0.05,
       backrest = beveledBox(d, [width * 0.96, 0.74, 0.12], [x, sy + 0.36, bz], cloth, 0.035);
     backrest.rotation.x = -0.14;
+    for (const sign of [-1, 1]) {
+      const bx = x + sign * width * 0.39;
+      beveledBox(d, [0.074, 0.065, 0.435], [bx, sy - 0.005, sz], cloth, 0.016);
+      beveledBox(d, [0.075, 0.59, 0.083], [bx, sy + 0.346, bz + 0.052], cloth, 0.018).rotation.x =
+        -0.14;
+      // Lap webbing lies on the pad and terminates in a sliding metal tongue.
+      const strap = d.box(
+        [width * 0.31, 0.006, 0.043],
+        [x + sign * width * 0.23, sy + 0.006, sz - 0.095],
+        m.seatTrim,
+      );
+      strap.rotation.y = sign * 0.42;
+      d.box([0.042, 0.011, 0.048], [x + sign * width * 0.094, sy + 0.01, sz - 0.065], m.metal);
+    }
     beveledBox(d, [width * 0.6, 0.2, 0.11], [x, sy + 0.82, bz - 0.06], cloth, 0.03);
     for (const side of [-1, 1]) {
+      d.box([0.04, 0.03, 0.9], [x + side * 0.16, floor + 0.015, sz], m.metal);
+      if (consoleArmrest && side * x > 0) continue;
       beveledBox(
         d,
         [0.07, 0.06, 0.36],
@@ -1554,7 +1579,6 @@ export function flightDeck(ctx, style) {
         0.015,
       );
       d.box([0.035, 0.18, 0.035], [x + side * (width / 2 + 0.03), sy + 0.1, sz - 0.2], m.seatTrim);
-      d.box([0.04, 0.03, 0.9], [x + side * 0.16, floor + 0.015, sz], m.metal);
     }
     d.box(
       [width * 0.7, sy - 0.11 - floor, 0.42],

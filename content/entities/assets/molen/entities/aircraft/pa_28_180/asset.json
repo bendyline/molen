@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:9ab76b359773ebeca4ce9c2b73a03eba841b0e9a75acfe1425b7c363a0d050df",
-  "sourceHash": "sha256:166893c2999209dc4867973e21e609e985f196fd0b8697d6c8d927cd0ce606f8",
+  "hash": "sha256:6fc815c8618582066d81d0163072a66ee79a2f7e74ca06f3ba68c90442154e63",
+  "sourceHash": "sha256:f0a15abe65b52fe75cb143fd843aa159d6d45aa11ca90aeea5c5e45005deb932",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 46876,
-    "vertices": 48658,
-    "meshes": 109,
-    "primitives": 109,
-    "materials": 39,
+    "triangles": 47296,
+    "vertices": 49520,
+    "meshes": 113,
+    "primitives": 113,
+    "materials": 42,
     "textures": 10,
     "animations": 0,
-    "sizeBytes": 1784200
+    "sizeBytes": 1808160
   },
   "nodes": [
     {
@@ -528,6 +528,22 @@
     {
       "name": "cockpit-mixture-common-moving-flight-control-master",
       "triangles": 344
+    },
+    {
+      "name": "cockpit-side-trim-sill-finish",
+      "triangles": 80
+    },
+    {
+      "name": "cockpit-side-trim-sill-edge",
+      "triangles": 196
+    },
+    {
+      "name": "cockpit-side-trim-sill-inset",
+      "triangles": 52
+    },
+    {
+      "name": "cockpit-side-trim-detail-alloy",
+      "triangles": 92
     }
   ],
   "nodesTruncated": false,
@@ -865,6 +881,36 @@
       "name": "flight-control-master",
       "slots": [
         "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-finish-panel",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-edge",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-inset-rubber",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -4408,6 +4454,122 @@
           0.0246,
           1.1095,
           0.9306
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-sill-finish",
+        "points": [
+          -0.5348,
+          1.075,
+          0.24,
+          -0.5348,
+          1.075,
+          0.91,
+          -0.5348,
+          1.22,
+          0.24,
+          -0.5348,
+          1.22,
+          0.91,
+          0.5348,
+          1.075,
+          0.24,
+          0.5348,
+          1.075,
+          0.91,
+          0.5348,
+          1.22,
+          0.24,
+          0.5348,
+          1.22,
+          0.91
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-sill-edge",
+        "points": [
+          -0.5287,
+          1.075,
+          0.24,
+          -0.5287,
+          1.075,
+          0.91,
+          -0.5287,
+          1.227,
+          0.24,
+          -0.5287,
+          1.227,
+          0.91,
+          0.5287,
+          1.075,
+          0.24,
+          0.5287,
+          1.075,
+          0.91,
+          0.5287,
+          1.227,
+          0.24,
+          0.5287,
+          1.227,
+          0.91
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-sill-inset",
+        "points": [
+          -0.5264,
+          1.113,
+          0.24,
+          -0.5264,
+          1.113,
+          0.91,
+          -0.5264,
+          1.232,
+          0.24,
+          -0.5264,
+          1.232,
+          0.91,
+          0.5264,
+          1.113,
+          0.24,
+          0.5264,
+          1.113,
+          0.91,
+          0.5264,
+          1.232,
+          0.24,
+          0.5264,
+          1.232,
+          0.91
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-detail-alloy",
+        "points": [
+          -0.5078,
+          1.1396,
+          0.253,
+          -0.5078,
+          1.1396,
+          0.897,
+          -0.5078,
+          1.1985,
+          0.253,
+          -0.5078,
+          1.1985,
+          0.897,
+          0.5078,
+          1.1396,
+          0.253,
+          0.5078,
+          1.1396,
+          0.897,
+          0.5078,
+          1.1985,
+          0.253,
+          0.5078,
+          1.1985,
+          0.897
         ]
       }
     ]

@@ -1072,16 +1072,50 @@ function cabFittings(root, detail, f, X, { eye, cabRear, z0 }) {
   d.box([0.3, 0.15, 0.08], [eye[0], HUMP + 1.14, zs - 0.31], X.seat);
   for (const s of [1, -1]) d.box([0.06, 0.05, 0.34], [eye[0] + s * 0.28, HUMP + 0.58, zs], d.dark);
   // Low console in the nose, its sloped desk and the instrument hood under the windscreen.
-  const deskZ = 4.5;
-  d.box([1.0, 0.52, 0.36], [0, HUMP + 0.26, deskZ + 0.04]);
-  const top = d.box([1.1, 0.04, 0.46], [0, HUMP + 0.55, deskZ], d.dark);
+  // Bring the grips back to a seated reach. Keep the seat and eye datum fixed.
+  const deskZ = eye[2] + 0.695;
+  const base = HUMP + 0.105;
+  d.box([1.0, 0.625, 0.36], [0, HUMP + 0.3125, deskZ + 0.04]);
+  const top = d.box([1.1, 0.04, 0.46], [0, base + 0.55, deskZ], d.dark);
+  // Both levers are mounted in the sloping desktop.
   top.rotation.x = -0.2;
-  d.box([0.62, 0.12, 0.06], [0, HUMP + 0.66, deskZ + 0.22], d.dark);
-  panel.gauge(-0.15, HUMP + 0.66, deskZ + 0.185, 0.045);
-  panel.gauge(0.15, HUMP + 0.66, deskZ + 0.185, 0.045);
-  panel.buttons(0, HUMP + 0.635, deskZ + 0.185, 4, 0.04);
-  d.text('POWER', [0.3, HUMP + 0.6, deskZ + 0.06], 0.02, Math.PI);
-  d.text('BRAKE', [-0.3, HUMP + 0.6, deskZ + 0.06], 0.02, Math.PI);
+  const onDesk = (x, z, lift) => [x, base + 0.55 + z * Math.tan(0.2) + lift, deskZ + z];
+  for (const x of [-0.3, 0.3]) {
+    d.box([0.144, 0.018, 0.246], onDesk(x, -0.079, 0.028), d.metal).rotation.x = -0.2;
+    d.box([0.042, 0.007, 0.19], onDesk(x, -0.079, 0.04), d.dark).rotation.x = -0.2;
+    for (let i = -3; i <= 3; i++)
+      d.box([0.021, 0.004, 0.005], onDesk(x + 0.047, -0.079 + i * 0.028, 0.04), d.dark).rotation.x =
+        -0.2;
+  }
+  for (let i = -2; i <= 2; i++) {
+    d.add(
+      new T.CylinderGeometry(0.021, 0.021, 0.016, 10),
+      d.metal,
+      onDesk(i * 0.064, 0, 0.028),
+    ).rotation.x = -0.2;
+    d.add(
+      new T.CylinderGeometry(0.014, 0.014, 0.021, 10),
+      i === 2 ? d.amber : d.dark,
+      onDesk(i * 0.064, 0, 0.04),
+    ).rotation.x = -0.2;
+  }
+  d.box([0.65, 0.018, 0.113], [0, base + 0.721, deskZ + 0.202], d.dark);
+  d.box([0.62, 0.12, 0.06], [0, base + 0.66, deskZ + 0.22], d.dark);
+  panel.gauge(-0.15, base + 0.66, deskZ + 0.185, 0.045);
+  panel.gauge(0.15, base + 0.66, deskZ + 0.185, 0.045);
+  panel.buttons(0, base + 0.635, deskZ + 0.185, 4, 0.04);
+  d.text('POWER', [0.3, base + 0.6, deskZ + 0.06], 0.02, Math.PI);
+  d.text('BRAKE', [-0.3, base + 0.6, deskZ + 0.06], 0.02, Math.PI);
+  // End cheeks carry grab rails clear of the two working levers.
+  for (const side of [-1, 1]) {
+    const edge = side * 0.516;
+    const rail = (z, h) => onDesk(edge, z, h);
+    d.path(
+      [rail(-0.163, 0.016), rail(-0.147, 0.092), rail(0.132, 0.092), rail(0.149, 0.016)],
+      0.012,
+      d.metal,
+    );
+  }
   d.finish();
   const handle = (name, at, build) => {
     const node = group(name, at);
@@ -1090,11 +1124,11 @@ function cabFittings(root, detail, f, X, { eye, cabRear, z0 }) {
     build(k);
     k.finish();
   };
-  handle('throttle-handle', [0.3, HUMP + 0.565, deskZ - 0.08], (k) => {
+  handle('throttle-handle', [0.3, base + 0.565, deskZ - 0.08], (k) => {
     k.rod([0, 0, 0], [0, 0.15, 0], 0.014);
     k.box([0.1, 0.04, 0.045], [0, 0.16, 0], k.dark);
   });
-  handle('brake-handle', [-0.3, HUMP + 0.565, deskZ - 0.08], (k) => {
+  handle('brake-handle', [-0.3, base + 0.565, deskZ - 0.08], (k) => {
     k.rod([0, 0, 0], [0, 0.08, 0], 0.016);
     k.box([0.04, 0.03, 0.2], [0, 0.09, -0.08], k.dark);
     k.box([0.05, 0.05, 0.05], [0, 0.1, -0.18], k.red);

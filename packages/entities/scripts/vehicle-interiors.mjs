@@ -173,7 +173,46 @@ export function panelTools(d, palette = {}) {
     d.box([width + 0.016, height + 0.016, 0.023], [x, y, z + 0.01], bezel);
     d.box([width, height, 0.004], [x, y, z - 0.004], screen);
     const front = z - 0.007;
-    if (kind === 'map') {
+    if (kind === 'map' && (palette.eye || palette.marine)) {
+      // Thin strokes stay flush to the display glass, including the sloped helm.
+      const line = (u, v, uu, vv, weight, paint, layer = 0) => {
+        const dx = (uu - u) * width,
+          dy = (vv - v) * height;
+        d.add(
+          new T.PlaneGeometry(Math.hypot(dx, dy), weight * height)
+            .rotateY(Math.PI)
+            .rotateZ(Math.atan2(dy, dx)),
+          paint,
+          [x + (width * (u + uu)) / 2, y + (height * (v + vv)) / 2, front - layer * 0.0004],
+        );
+      };
+      if (palette.marine) {
+        for (const [u, v, uu, vv] of [
+          [-0.46, 0.26, -0.26, 0.19],
+          [-0.26, 0.19, -0.19, 0.42],
+          [0.16, -0.44, 0.23, -0.17],
+          [0.23, -0.17, 0.46, -0.03],
+        ])
+          line(u, v, uu, vv, 0.044, d.amber);
+      } else {
+        for (let i = -2; i <= 2; i++) {
+          const r = i * 0.15;
+          line(-0.29, r - 0.09, 0.46, r + 0.05, 0.011, metal);
+          line(r - 0.04, -0.43, r + 0.086, 0.41, 0.012, metal);
+        }
+        line(-0.3, 0.28, 0.11, -0.08, 0.026, metal);
+        line(0.11, -0.08, 0.45, -0.19, 0.026, metal);
+      }
+      line(0.092, -0.23, 0.02, 0.11, 0.031, ink, 1);
+      line(0.02, 0.11, -0.18, 0.23, 0.031, ink, 1);
+      d.add(new T.CircleGeometry(height * 0.058, 3, 1.83).rotateY(Math.PI), red, [
+        x + width * 0.092,
+        y - height * 0.23,
+        front - 0.001,
+      ]);
+      for (let i = -1; i <= 1; i++)
+        line(-0.46, i * 0.18, -0.37, i * 0.18, 0.065, i ? metal : ink, 1);
+    } else if (kind === 'map') {
       for (const k of [-0.25, 0, 0.25]) {
         d.box([width * 0.56, 0.002, 0.001], [x + width * 0.12, y + height * k, front], metal);
         d.rod(
@@ -1510,7 +1549,6 @@ export function addRoadDashboard(root, s, frame, makeKit) {
   for (const side of [-1, 1]) {
     const x = side * W * 0.425;
     const top = Math.min(seatY + 0.43, frame.doorTop ?? Infinity);
-    const cardY = top - 0.13;
     const frontZ = dashZ + 0.15;
     const rearZ = eye[2] - 0.37;
     d.box(
@@ -1518,20 +1556,61 @@ export function addRoadDashboard(root, s, frame, makeKit) {
       [x, (top + floorY) / 2, (frontZ + rearZ) / 2],
       dark,
     );
-    d.box([0.048, 0.07, 0.4], [x - side * 0.025, cardY - 0.04, eye[2] + 0.01], trim);
-    d.rod(
-      [x - side * 0.03, top - 0.04, eye[2] + 0.09],
-      [x - side * 0.03, top - 0.04, eye[2] + 0.2],
-      0.008,
-      metal,
+    const at = (inset, down, along) => [x - side * inset, top - down, eye[2] + along];
+    const run = frontZ - rearZ;
+    const middle = (rearZ + frontZ) / 2 - eye[2];
+    // Window scraper, upper insert following the fascia, then a rounded elbow rest.
+    d.box([0.021, 0.014, run], at(0.013, 0.005, middle), P.black);
+    d.box([0.01, 0.067, run - 0.03], at(0.02, 0.054, middle), bandTrim);
+    d.add(
+      shelfBand(0.487, 0.053, 0.092, 0.009, 4).rotateY((side * Math.PI) / 2),
+      trim,
+      at(0.059, 0.181, 0.046),
     );
-    for (let i = 0; i < 4; i++)
-      d.box([0.018, 0.008, 0.024], [x - side * 0.045, cardY, eye[2] + i * 0.032], dark);
+    d.box([0.057, 0.113, 0.393], at(0.042, 0.233, 0.062), dark);
+    // The grip bridges the finger well. The electric release is at its upper end.
+    d.box([0.009, 0.071, 0.174], at(0.028, 0.065, 0.221), P.black);
+    d.path(
+      [
+        at(0.021, 0.163, 0.043),
+        at(0.069, 0.146, 0.063),
+        at(0.069, 0.078, 0.142),
+        at(0.03, 0.067, 0.16),
+      ],
+      0.014,
+      trim,
+    );
+    if (centerOnly) {
+      d.box([0.029, 0.019, 0.029], at(0.068, 0.065, 0.145), P.black);
+      d.box([0.012, 0.001, 0.005], at(0.068, 0.055, 0.145), ink);
+    } else {
+      d.box([0.016, 0.015, 0.119], at(0.044, 0.054, 0.229), metal).rotation.y = side * 0.14;
+      d.box([0.024, 0.029, 0.028], at(0.037, 0.057, 0.278), metal);
+    }
+    // Some families put the window rockers in the centre stack.
+    if (!inSet(layout, 'mini-r56 mini-r60 wrangler bronco fiat jimny')) {
+      const driver = side * dx > 0;
+      const pairs = inSet(layout, 'miata brz z34 gt solstice tt smart corvette mustang') ? 1 : 2;
+      const count = driver ? 2 * pairs : 1;
+      d.box([0.063, 0.012, 0.106], at(0.059, 0.151, 0.181), P.black);
+      for (let i = 0; i < count; i++) {
+        const u = driver ? (i % 2 ? 0.073 : 0.046) : 0.059;
+        const v = count === 4 ? (i < 2 ? 0.208 : 0.163) : 0.185;
+        d.box([0.021, 0.012, 0.032], at(u, 0.142, v), d.dark).rotation.x = 0.14;
+        d.box([0.015, 0.002, 0.004], at(u, 0.134, v + 0.012), metal);
+      }
+    }
+    // Map pocket with an open lip and a flush slotted speaker ahead of it.
+    const pocket = Math.min(0.34, top - floorY - 0.054);
+    d.box([0.041, 0.091, 0.37], at(0.036, pocket, 0.012), dark);
+    d.box([0.032, 0.004, 0.342], at(0.036, pocket - 0.045, 0.012), P.black);
+    d.box([0.006, 0.014, 0.37], at(0.056, pocket - 0.044, 0.012), trim);
+    d.box([0.008, 0.102, 0.128], at(0.02, pocket - 0.027, 0.316), P.black);
     for (let i = -2; i <= 2; i++)
       d.box(
-        [0.004, 0.004, 0.14],
-        [x - side * 0.022, cardY - 0.16 + i * 0.014, eye[2] + 0.15],
-        metal,
+        [0.004, 0.005, 0.102 - 0.009 * i * i],
+        at(0.025, pocket - 0.027 + i * 0.016, 0.316),
+        d.dark,
       );
   }
   const wheelRoot = new T.Group();
@@ -1610,7 +1689,7 @@ export function addMarineDashboard(root, s, makeKit) {
     y = ey - 0.39,
     z = ez + 0.6;
   const d = makeKit(root, 'helm'),
-    a = panelTools(d);
+    a = panelTools(d, { marine: true });
   const sail = layout === 'sailboat',
     small = layout === 'speedboat';
   const fishing = layout === 'fishing-boat',
@@ -1716,7 +1795,7 @@ export function addMarineDashboard(root, s, makeKit) {
       );
     const lowerFace = z - 0.19;
     const k = sloped([0, deskY, panelZ], tilt);
-    const p = panelTools(k, { screen: a.screen });
+    const p = panelTools(k, { screen: a.screen, marine: true });
     // A sport boat's black dash is inset in the white moulding, clear of the wrapped windscreen.
     k.box(
       small ? [0.8, deskH, 0.28] : [width, deskH, 0.28],
@@ -1768,6 +1847,11 @@ export function addMarineDashboard(root, s, makeKit) {
           large ? 0.22 : 0.19,
           i === 0 ? 'radar' : i === 1 ? 'map' : 'engine',
         );
+        const half = large ? 0.2 : 0.135;
+        const lid = large ? 0.297 : 0.282;
+        k.box([2 * half + 0.022, 0.012, 0.049], [sx, lid, -0.024], d.dark);
+        for (const sign of [-1, 1])
+          k.box([0.009, 0.052, 0.038], [sx + sign * (half + 0.007), lid - 0.026, -0.018], d.dark);
         p.buttons(sx, 0.035, -0.006, 5, 0.032);
         p.knob(sx - (large ? 0.19 : 0.1), 0.038, -0.01);
       }
@@ -1779,8 +1863,21 @@ export function addMarineDashboard(root, s, makeKit) {
       p.display(rx, 0.21, -0.008, 0.12, 0.045, 'radio');
       p.knob(rx - 0.045, 0.165, -0.012, 0.009);
       k.box([0.035, 0.075, 0.022], [rx + 0.1, 0.18, -0.02], d.dark);
-      for (let i = 0; i < 7; i++)
-        k.ring(0.009, 0.002, [rx + 0.1, 0.13 - i * 0.011, -0.02], d.dark, 'y');
+      k.box([0.047, 0.084, 0.016], [rx + 0.1, 0.18, -0.008], d.metal);
+      for (let i = 0; i < 4; i++)
+        k.box([0.022, 0.003, 0.002], [rx + 0.1, 0.19 + i * 0.006, -0.032], d.metal);
+      // Continuous cord from the handset around a low loop into the radio jack.
+      const cord = new T.CatmullRomCurve3(
+        [
+          [0.1, 0.145],
+          [0.106, 0.06],
+          [0.08, 0.034],
+          [0.046, 0.061],
+          [0.045, 0.147],
+        ].map(([u, v]) => new T.Vector3(rx + u, v, -0.025)),
+      );
+      k.add(new T.TubeGeometry(cord, 14, 0.0035, 6, false), d.dark, [0, 0, 0]);
+      k.box([0.018, 0.018, 0.026], [rx + 0.045, 0.148, -0.013], d.dark);
       if (tug) {
         // Varnished cap rail round the black panel.
         k.box([width + 0.02, 0.028, 0.05], [x, deskH, 0.02], body);
@@ -1855,6 +1952,14 @@ export function addMarineDashboard(root, s, makeKit) {
       d.box([0.06, 0.09, 0.19], [tx, y - 0.1, ez + 0.23], d.dark);
       d.rod([tx, y - 0.06, ez + 0.24], [tx, y + 0.075, ez + 0.29], 0.009, d.metal);
       d.box([0.052, 0.035, 0.045], [tx, y + 0.08, ez + 0.29], d.dark);
+      d.box([0.046, 0.004, 0.16], [tx, y - 0.054, ez + 0.23], d.metal);
+      d.box([0.018, 0.005, 0.14], [tx, y - 0.051, ez + 0.23], d.dark);
+      for (let tick = -3; tick <= 3; tick++)
+        d.box(
+          [0.01, 0.003, 0.003],
+          [tx + 0.016, y - 0.051, ez + 0.23 + tick * 0.021],
+          tick === 0 ? d.red : d.dark,
+        );
     }
     d.text(tug ? 'THRUST' : 'BENDY', [x + 0.3, y - 0.16, lowerFace - 0.002], 0.022, Math.PI);
     const seatBottom = ey - 0.71;
@@ -1866,6 +1971,12 @@ export function addMarineDashboard(root, s, makeKit) {
       ]);
     d.box([0.54, 0.1, 0.48], [x, ey - 0.66, ez - 0.05], upholstery);
     d.box([0.54, 0.38, 0.08], [x, ey - 0.43, ez - 0.27], upholstery);
+    for (const side of [-1, 1])
+      d.add(shelfBand(0.35, 0.046, 0.072, 0, 1).rotateY((side * Math.PI) / 2), upholstery, [
+        x + side * 0.28,
+        ey - 0.428,
+        ez - 0.04,
+      ]);
     for (const side of [-1, 1])
       d.rod(
         [x + side * 0.28, ey - 0.62, ez - 0.12],

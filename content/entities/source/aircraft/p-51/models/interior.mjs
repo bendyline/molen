@@ -505,6 +505,34 @@ function addSidewalls(cabin, api) {
     }
   }
   box(walls, 'right-electrical-box', [0.085, 0.1, 0.34], [-0.346, 1.57, -0.23], dark);
+  // Folded aluminium fascia with two inset covers and a row of switch collars.
+  box(walls, 'box-bead', [0.005, 0.085, 0.323], [-0.303, 1.57, -0.23], silver);
+  for (const [i, z] of [-0.307, -0.153].entries()) {
+    box(walls, `box-cover-${i}`, [0.007, 0.078, 0.146], [-0.299, 1.57, z], dark);
+    for (const offset of [-0.059, 0.059])
+      rod(
+        walls,
+        `cover-pin-${i}-${offset}`,
+        [-0.296, 1.57, z + offset],
+        [-0.292, 1.57, z + offset],
+        0.004,
+        silver,
+      );
+    for (let row = 0; row < 3; row++)
+      box(
+        walls,
+        `box-vent-${i}-${row}`,
+        [0.006, 0.006, 0.076],
+        [-0.295, 1.552 + row * 0.018, z],
+        rubber,
+      );
+  }
+  for (let i = 0; i < 5; i++)
+    mesh(walls, `switch-collar-${i}`, new T.CylinderGeometry(0.014, 0.016, 0.005, 10), silver, [
+      -0.343,
+      1.622,
+      -0.36 + i * 0.065,
+    ]);
   for (let i = 0; i < 5; i++)
     mesh(
       walls,

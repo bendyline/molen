@@ -1389,6 +1389,7 @@ function cockpit(root, m) {
       beveledBox(cd, [0.07, 0.08, 0.37], [x + dx, 3.38, 10.42], seat, 0.016);
     // Side consoles, wall stowage and the nose wheel tiller at the pilot's left hand.
     cd.box([0.13, 0.5, 1.5], [side * 1.28, 3.1, 10.1], face);
+    cd.box([0.105, 0.116, 1.42], [side * 1.28, 2.799, 10.1], m.dark);
     cd.box([0.1, 0.21, 0.22], [side * 1.23, 3.6, 10.02], black);
     cd.rod([side * 1.25, 3.65, 10.17], [side * 1.22, 3.38, 10.28], 0.014, m.dark);
     if (side > 0) {

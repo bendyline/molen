@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:f9904378cb2e4b84ed77412cb2a587569fed012480fbd87fdb30743d7e96b2d0",
-  "sourceHash": "sha256:168e5bc400b3fe96ddbec7eb7d7184db3d834e2f16f55c520621b8b4fc8e3786",
+  "hash": "sha256:f81ca8d9c1158664ab1d3d2ca0bd1ffbc45344eea3e2dcef39814bf3ee228fbc",
+  "sourceHash": "sha256:01dd603c94a285b35cc1817420fa6813069dbde80e75efd2a6742d1d9c868d7d",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 6344,
-    "vertices": 5731,
-    "meshes": 22,
-    "primitives": 22,
+    "triangles": 6568,
+    "vertices": 5967,
+    "meshes": 24,
+    "primitives": 24,
     "materials": 11,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 148344
+    "sizeBytes": 154724
   },
   "nodes": [
     {
@@ -103,11 +103,19 @@
     },
     {
       "name": "rider-controls-detail-alloy",
-      "triangles": 248
+      "triangles": 352
     },
     {
       "name": "rider-controls-detail-trim",
-      "triangles": 152
+      "triangles": 248
+    },
+    {
+      "name": "rider-controls-detail-red",
+      "triangles": 12
+    },
+    {
+      "name": "rider-controls-detail-amber",
+      "triangles": 12
     },
     {
       "name": "rider-controls-detail-alloy",
@@ -198,14 +206,6 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "detail-lettering",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
       "name": "detail-red",
       "slots": [
         "baseColor"
@@ -214,7 +214,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "instrument-display",
+      "name": "detail-amber",
       "slots": [
         "baseColor"
       ],
@@ -222,7 +222,15 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "detail-amber",
+      "name": "detail-lettering",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "instrument-display",
       "slots": [
         "baseColor"
       ],
@@ -671,26 +679,26 @@
         "node": "rider-controls-detail-alloy",
         "points": [
           -0.3999,
-          0.9903,
-          0.2325,
+          0.98,
+          0.1995,
           -0.3999,
-          0.9903,
+          0.98,
           0.3007,
           -0.3999,
           1.2068,
-          0.2325,
+          0.1995,
           -0.3999,
           1.2068,
           0.3007,
           0.3999,
-          0.9903,
-          0.2325,
+          0.98,
+          0.1995,
           0.3999,
-          0.9903,
+          0.98,
           0.3007,
           0.3999,
           1.2068,
-          0.2325,
+          0.1995,
           0.3999,
           1.2068,
           0.3007
@@ -700,10 +708,10 @@
         "node": "rider-controls-detail-trim",
         "points": [
           -0.4051,
-          0.9825,
+          0.9181,
           0.205,
           -0.4051,
-          0.9825,
+          0.9181,
           0.287,
           -0.4051,
           1.2101,
@@ -712,10 +720,10 @@
           1.2101,
           0.287,
           0.4051,
-          0.9825,
+          0.9181,
           0.205,
           0.4051,
-          0.9825,
+          0.9181,
           0.287,
           0.4051,
           1.2101,
@@ -723,6 +731,64 @@
           0.4051,
           1.2101,
           0.287
+        ]
+      },
+      {
+        "node": "rider-controls-detail-red",
+        "points": [
+          -0.225,
+          1.0127,
+          0.2127,
+          -0.225,
+          1.0127,
+          0.2313,
+          -0.225,
+          1.0253,
+          0.2127,
+          -0.225,
+          1.0253,
+          0.2313,
+          -0.195,
+          1.0127,
+          0.2127,
+          -0.195,
+          1.0127,
+          0.2313,
+          -0.195,
+          1.0253,
+          0.2127,
+          -0.195,
+          1.0253,
+          0.2313
+        ]
+      },
+      {
+        "node": "rider-controls-detail-amber",
+        "points": [
+          0.1995,
+          0.9905,
+          0.1995,
+          0.1995,
+          0.9905,
+          0.2085,
+          0.1995,
+          0.9995,
+          0.1995,
+          0.1995,
+          0.9995,
+          0.2085,
+          0.2205,
+          0.9905,
+          0.1995,
+          0.2205,
+          0.9905,
+          0.2085,
+          0.2205,
+          0.9995,
+          0.1995,
+          0.2205,
+          0.9995,
+          0.2085
         ]
       },
       {

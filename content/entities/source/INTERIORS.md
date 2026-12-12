@@ -1,6 +1,9 @@
 # Fleet interiors and reference ledger
 
-This pass authors cabin/helm/control profiles for all 142 controllable models.
+See the [December 2026 seat review](../CABIN-REVIEW.md) for the current fleet,
+sidewall and console changes, reference limitations and repeatable comparison views.
+
+The original pass authored cabin, helm and control profiles for 142 controllable models.
 Road vehicles and RVs use model-specific instrument arrangements, vents, selectors, steering
 wheels, trim, storage and door fittings. Boats have purpose-specific helms; transit has distinct
 bus and rail desks; aircraft retain their model-owned instrument pivots and gain close-view
@@ -15,7 +18,7 @@ Analog speed pointers and steering controls retain model-owned signal bindings.
 
 Current turntables, lit three-quarter, operator and cabin captures stay in each bundle's ignored
 `shots/` directory. The existing collection previews summarize the current cabin views.
-[Verification report](interior-review.json) pins source/runtime hashes and checks.
+The [October verification report](interior-review.json) records the hashes and checks for that pass.
 
 Browse the [MINI/Acura cabins](../mini-acura-interiors-preview.png),
 [RV cabins](../rv-interiors-preview.png), [regional fleet](../regional-vehicles-interiors-preview.png),
