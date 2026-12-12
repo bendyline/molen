@@ -10,7 +10,7 @@
 
 import { hashJson, seedToInt } from '@bendyline/molen-kernel/determinism';
 import type { JsonValue } from '@bendyline/molen-schema';
-import type { FigureAge } from '../kernel/types';
+import { FIGURE_STYLES, type FigureAge } from '../kernel/types';
 import { DEFAULT_FIGURE_LOOK_CATALOG } from './catalog';
 import { drawSwatch, findCategory } from './draw';
 import { catalogTag, drawItemColors, randomFigureLook } from './random';
@@ -233,5 +233,10 @@ export function normalizeFigureLook(
   }
   // A look object without an outfit (or without a person) keeps the fallback's half.
   const look: FigureLook = { format: FIGURE_LOOK_FORMAT, catalog: tag, person, outfit };
+  if (input.style !== undefined) {
+    const style = FIGURE_STYLES.find((id) => id === input.style);
+    if (style) look.style = style;
+    else issue('invalid', 'style', 'unknown figure style');
+  }
   return { look, changed: !sameJson(value, look), issues };
 }

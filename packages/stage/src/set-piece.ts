@@ -98,6 +98,9 @@ export type SetPieceGround =
   | 'dirt'
   | 'tarmac'
   | 'concrete';
+/** How far each painted surface stands over the one below it, meters. */
+const SURFACE_STEP_M = 0.02;
+
 /** Where the set's haze begins and where it hides everything, meters from the camera. */
 const HAZE_NEAR_M = 260;
 const HAZE_FAR_M = 1100;
@@ -1204,23 +1207,27 @@ function plan(
     ...Object.values(marks),
   ])
     extent = Math.max(extent, Math.abs(p[0]) + 30, Math.abs(p[1]) + 30);
+  // With surfaces, the ground lies one step down, so the first surface (the stage people stand on:
+  // an apron, a plaza) is at their feet; each later one a step over the last. Millimeters apart,
+  // they flickered through one another and the ground on a GPU (the apron vanished at 70 m).
+  const groundTop = surfaces.length > 0 ? -SURFACE_STEP_M : 0;
   add('ground', {
-    transform: { pos: [0, -0.05, 0] },
+    transform: { pos: [0, round3(groundTop - 0.05), 0] },
     renderable: {
       ...primitive('box', [extent * 2, 0.1, extent * 2], GROUNDS[d.set?.ground ?? 'tarmac']),
       shadows: { receive: true },
     },
   });
-  // Each surface a few millimeters over the one before, so none flickers through another.
   surfaces.forEach((s, i) => {
-    const top = 0.004 * (i + 1);
+    const top = SURFACE_STEP_M * i;
+    const height = top - groundTop;
     add(`surface-${i}`, {
       transform: {
-        pos: [round3(s.at[0]), round3(top / 2), round3(s.at[1])],
+        pos: [round3(s.at[0]), round3(groundTop + height / 2), round3(s.at[1])],
         ...(s.yaw !== 0 ? { rot: yawQuat(s.yaw) } : {}),
       },
       renderable: {
-        ...primitive('box', [s.size[0], top, s.size[1]], s.color),
+        ...primitive('box', [s.size[0], round3(height), s.size[1]], s.color),
         shadows: { receive: true },
       },
     });

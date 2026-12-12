@@ -17,7 +17,9 @@ export type {
   FigureFeatures,
   FigurePalette,
   FigureProportions,
+  FigureStyle,
 } from './kernel/types';
+export { FIGURE_STYLES } from './kernel/types';
 export { DEFAULT_FIGURE_LOOK_CATALOG, validateFigureLookCatalog } from './look/catalog';
 export { figureLookSuggested } from './look/draw';
 export type {

@@ -9,6 +9,7 @@
 import { InstanceBatch } from '@bendyline/molen-client/instancing';
 import {
   createFigureMaterial,
+  type FigureStyle,
   figureGeometry,
   figureHusk,
   resolveFigureDescriptor,
@@ -51,6 +52,7 @@ export class OccupantBatches {
   constructor(
     private readonly prepare?: (object: THREE.Object3D) => Promise<void> | void,
     private readonly initialCapacity = 8,
+    private readonly figureStyle: FigureStyle = 'classic',
   ) {
     this.group.name = 'ambient:occupants';
   }
@@ -125,7 +127,7 @@ export class OccupantBatches {
     if (geometry === undefined) {
       this.built++;
       try {
-        const husk = figureHusk(resolveFigureDescriptor(occupant.figure));
+        const husk = figureHusk(resolveFigureDescriptor(occupant.figure, this.figureStyle));
         geometry = figureGeometry(husk.buffers);
         drop = husk.drop;
       } catch {

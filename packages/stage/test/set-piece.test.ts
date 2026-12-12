@@ -166,8 +166,11 @@ describe('set pieces compile', () => {
       const size = (e?.components.renderable as { primitive: { size: number[] } }).primitive.size;
       return (t.pos[1] as number) + (size[1] as number) / 2;
     };
-    expect(top(line)).toBeGreaterThan(top(pad));
-    expect(top(line)).toBeLessThan(0.02);
+    // The first surface is at the cast's feet, each later one a step (2 cm) over the last, and the
+    // ground a step below the first: millimeters apart, they flickered through one another.
+    expect(top(pad)).toBeCloseTo(0, 3);
+    expect(top(line)).toBeCloseTo(0.02, 3);
+    expect(top(r.scene.entities.find((e) => e.id === 'ground'))).toBeCloseTo(-0.02, 3);
     // The cast keep their marks on the pad: a surface is not a prop to be moved out of.
     const chief = r.scene.entities.find((e) => e.id === 'chief');
     expect((chief?.components.transform as { pos: number[] }).pos[0]).toBeCloseTo(1.1, 3);

@@ -175,6 +175,7 @@ const lookItem = z
 // Ids are checked against a catalogue by normalizeFigureLook (molen-figures/look), not here:
 // the format holds any catalogue's looks.
 const figureLookFileSchema = z.strictObject({
+  style: figureDescriptorFields.style,
   format: z
     .literal(FIGURE_LOOK_FILE_FORMAT)
     .describe("Format envelope; always 'molen/figure-look@1'."),
@@ -252,7 +253,7 @@ export function registerFiguresSchema(): void {
     figureSchema,
     {
       description:
-        'What a figure is: a preset plus descriptor overrides (height, build, proportions, features, palette) and how it faces its motion. Pair with renderable.kind "figure".',
+        'The figure preset, style, height, build, proportions, features, palette and facing behaviour. Pair with renderable.kind "figure".',
       owner,
       examples: [FIGURE_EXAMPLE, { preset: 'dog', palette: { skin: '#3a3a3a' }, facing: 'manual' }],
       docsRef,

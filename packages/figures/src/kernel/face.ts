@@ -10,7 +10,11 @@
  * brow and mouth are the left side's (+x); the face is mirror-symmetric.
  */
 
+import type { FigureStyle } from './types';
+
 export interface FigureFaceFrame {
+  /** Absent for classic faces. */
+  style?: FigureStyle;
   /** The head's width unit (m). */
   W: number;
   /** Chin to crown (m). */

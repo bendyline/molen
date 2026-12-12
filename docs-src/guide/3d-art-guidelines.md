@@ -108,9 +108,10 @@ unseeded randomness, or locale-dependent sorting to generate geometry.
 
 ## Figures
 
-Human figures ([guide](figures.md)) target early open-world polygonal realism: a shaped jaw,
-cheekbones and nose, inset almond eyes with lids, ears, lips, a shaped hairline, and recognizable
-hands and shoes. Keep adult proportions believable and preserve the larger child head: about 7.5
+The [Classic figure style](figures.md#figure-styles) uses a shaped jaw, cheekbones and nose,
+inset almond eyes with lids, ears and lips. Stylized 1 uses a rounder head, larger eyes and
+a short curved mouth. Both use a shaped hairline and recognizable hands and shoes.
+Keep adult proportions believable and preserve the larger child head: about 7.5
 heads tall, a neck that shows about 6 cm between collar and chin and about 5 cm behind (the
 collar line rises from the throat to the nape), shoulders that fall off the neck before rounding
 over the arm, and a chest narrower than the arms hanging beside it. Clothing

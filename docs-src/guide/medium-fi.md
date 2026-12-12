@@ -782,7 +782,8 @@ A rain or snow frame is recognizable with its particles turned off.
   compact scene (`compact` on the semantic renderers): 320,000 building vertices and half the
   plant scatter. The regional shop
   and civic styles put a full-size rooftop unit on about every 150 m² of flat roof (2–14 a roof).
-- **Humans use polygonal realism.** Model facial relief, shaped hands and footwear, and clear
+- **Humans use polygonal realism by default.** The optional [Stylized 1](figures.md#figure-styles)
+  treatment uses a rounder face and simpler features. Model facial relief, shaped hands and footwear, and clear
   garment construction on the shared animated skeleton. Spend close-view triangles on these
   features and retain cheaper crowd tiers; see [figures](figures.md).
 

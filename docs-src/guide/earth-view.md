@@ -569,6 +569,10 @@ in the third-person view, seated at the wheel in a car's or aircraft's chase vie
 canopy after an ejection (see **Ejecting**); never in first person or a cockpit. Seated, its eye is at the seat's and its feet rest on the floor of the car or
 cockpit, however tall it is.
 
+Set `figureStyle: 'stylized1'` on `mountEarthView` for rounded faces on the walker, actors,
+pedestrians, riders and people inside traffic cars. A figure with its own `style` keeps that
+choice. See [figure styles](figures.md#figure-styles) for the two treatments.
+
 ### Owned vehicles
 
 ```ts

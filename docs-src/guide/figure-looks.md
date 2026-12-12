@@ -24,7 +24,7 @@ view.walker.setAvatar({ figure: figureFromLook(look) });
 | --- | --- |
 | `randomFigureLook(seed, { steer, age, keep })` | A complete look for a seed; the same seed and catalogue give the same look. `keep` copies parts of an existing look (`'person'`, `'outfit'`, a category). Without `steer` the look [rolls its own](#steering-and-neutrality) |
 | `normalizeFigureLook(value)` | Repairs anything into a valid look and lists what it fixed. Total and idempotent |
-| `figureFromLook(look, { outfit })` | The figure descriptor. `outfit` dresses the person in another outfit, such as a uniform, without changing who they are |
+| `figureFromLook(look, { outfit, style })` | Returns the figure descriptor. Either option overrides the saved choice for this rendering |
 | `setFigureLookOption`, `setFigureLookColor`, `setFigureLookHeight` | Immutable edits |
 | `figureLookOptions(category, { steer })` | A category's options, suggested ones first |
 | `figureLookReplaced(outfit)` | The garments the worn items cover (a dress covers the bottom) |
@@ -34,6 +34,14 @@ A look has two halves. `person` holds who someone is (`body`, `head`, `hair`, `h
 `facialHair` option ids, `skin`, `hairColor` and `eyes` colours, `height` in meters, `age`), and
 `outfit` holds what they wear (`top`, `bottom`, `footwear` and optional `accessories`, each an
 option id with its colours).
+
+The optional top-level `style` stores a [figure style](figures.md#figure-styles) separately
+from the person and outfit. In **Character → Figure style**, compare **Classic** and
+**Stylized 1** on the current face. The headless designer's `model.setStyle('stylized1')`
+makes the same edit. Undo and redo include the selection, and **Surprise me** and **New outfit**
+keep it. Hide this picker with `hide={['style']}` if the host controls the style.
+To draw a portrait without changing a saved look, pass
+`figureFromLook(look, { style: 'stylized1' })` to the preview as its `figure`.
 
 > [!TIP]
 > Store the look, not its seed. A look keeps its meaning across catalogue revisions; a seed

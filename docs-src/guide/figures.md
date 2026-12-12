@@ -7,7 +7,7 @@ renderable kind that generates a skinned body from the descriptor and poses it e
 Two host-side subpaths sit beside them: `/look`, a player's or character's look as named
 catalogue options, and `/designer`, the pieces of a character designer with a turntable preview
 (see [Figure looks and the character designer](figure-looks.md)).
-Humans use modeled facial relief (jaw, cheeks, nose, lips, eyelids and ears), shaped palms
+Humans use modeled facial relief, shaped palms
 and fingers, fitted clothing with collars, pockets and buttons, and rounded shoes. The
 target is the readable polygonal realism of early open-world games. Surfaces share one
 vertex-color material; no external texture downloads are required. See the figure rules in
@@ -90,6 +90,7 @@ figure` prints the full shape (the `molen/figure@1` file format wraps the same f
 | Field | Meaning |
 |---|---|
 | `preset` | `human.adult`, `human.child`, `human.elder`, `dog`, `cat`, `horse`, `deer`, `cow`, `sheep` |
+| `style` | [Human rendering style](#figure-styles), `classic` (default) or `stylized1` |
 | `height` | meters; bipeds to the head top, quadrupeds to the withers |
 | `build` | -1 (slight) to 1 (heavy): limb and torso radii, shoulder width |
 | `age` | `child`, `adult`, `elder` (elder adds a stoop) |
@@ -147,6 +148,26 @@ planes (a ridge, side walls, wings and an underside), the eyes have an upper lid
 them with a lash line and an iris the lids cut off, the lips and brows are modeled, and the ears
 are shallow shells. Close-cut hair passes behind the ears; hair that hangs past them, or stands
 as far off the head as they do, covers them. The skull under a full head of hair is not drawn.
+
+### Figure styles
+
+Use `style` on a human figure to choose how the same person is drawn. **Classic** keeps the
+original polygonal face with modeled lips, inset eyes and a defined jaw. **Stylized 1** rounds
+the jaw and cheeks, softens the nose and gives the eyes larger irises with small highlights.
+The same head presets, palette, hair, accessories and expressions work in both styles.
+The skeleton, sockets, standing height and riding pose stay the same. Animals ignore this field.
+
+```json
+{ "format": "molen/figure@1", "preset": "human.adult", "style": "stylized1", "head": { "preset": "07" } }
+```
+
+Pass `figureStyle: 'stylized1'` to `figureKind`, `mountEarthView` or `createAmbientRenderer` to
+set a default for the view. An explicit `style` on a figure wins, including `'classic'`.
+Leaving both fields out preserves the original geometry and cache keys. A view default only
+affects rendering, so two clients can draw the same simulation in different styles.
+
+The `/look`, `/client` and `/kernel` entry points export `FIGURE_STYLES` and the `FigureStyle`
+type. See [the character designer](figure-looks.md) for saving a style with a look.
 
 ### Appearance
 
@@ -342,8 +363,9 @@ interpolated render tick reaches the tick a state changed on, so poses and trans
 
 ## Limits
 
-- Fingers share the hand joint; individual finger articulation and facial expressions are not
-  implemented. Hair is a solid modeled surface attached to the head, with no strand physics.
+- Fingers share the hand joint. Hair is a solid modeled surface attached to the head, with no
+  strand physics. Expressions and blinking are available in the designer preview and through
+  the client face morph helpers. Crowd rendering uses a fixed expression.
 - Clothing and skin use palette colors, without scanned skin textures or cloth simulation.
 - Foot planting on uneven ground and quadruped IK are not evaluated yet.
 - Imported skinned glTF figures and `molen figure bake` (skinned GLB export) are later phases.

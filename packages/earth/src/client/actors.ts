@@ -25,7 +25,11 @@ import {
   WalkController,
   type WalkInput,
 } from '@bendyline/molen-client/navigation';
-import { type FigureData, resolveFigureDescriptor } from '@bendyline/molen-figures/client';
+import {
+  type FigureData,
+  type FigureStyle,
+  resolveFigureDescriptor,
+} from '@bendyline/molen-figures/client';
 import { AircraftState } from '@bendyline/molen-kernel/aircraft';
 import type { TypeLibrary } from '@bendyline/molen-kernel/content';
 import {
@@ -193,6 +197,7 @@ export interface EarthActorSettings {
 
 /** The view's side of the director: coordinates, events and content. */
 export interface EarthActorHost {
+  figureStyle?: FigureStyle;
   toWorld(latitude: number, longitude: number): [number, number];
   toGeo(x: number, z: number): { latitude: number; longitude: number };
   groundHeight(x: number, z: number): number | undefined;
@@ -450,7 +455,7 @@ export class EarthActorDirector {
   attach(stack: EarthActorStack): void {
     this.detach();
     this.stack = stack;
-    const figures = new AmbientFigures(this.host.prepare);
+    const figures = new AmbientFigures(this.host.prepare, this.host.figureStyle);
     // Few figures, all near the viewer: animate every one, every frame.
     figures.setBudget({ skinned: 32, radius: 300, posesPerFrame: 64 });
     stack.root.add(figures.group);

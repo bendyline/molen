@@ -58,6 +58,23 @@ function headRotation(mesh: THREE.SkinnedMesh): THREE.Quaternion {
 }
 
 describe('AmbientFigures for host characters', () => {
+  it('applies a view style to walkers unless the figure specifies one', () => {
+    const figures = new AmbientFigures(undefined, 'stylized1');
+    const inherited = draw(figures, [walker()]);
+    const explicit = draw(figures, [walker({ figure: { ...FIGURE, style: 'classic' } })]);
+    const ordinary = new AmbientFigures();
+    const original = draw(ordinary, [walker()]);
+    if (!inherited || !explicit || !original) throw new Error('Missing walker');
+    expect(inherited.geometry.getAttribute('position').array).not.toEqual(
+      original.geometry.getAttribute('position').array,
+    );
+    expect(explicit.geometry.getAttribute('position').array).toEqual(
+      original.geometry.getAttribute('position').array,
+    );
+    figures.dispose();
+    ordinary.dispose();
+  });
+
   it('builds a few new bodies a frame, nearest first, when many come into range at once', () => {
     const figures = new AmbientFigures();
     const crowd = Array.from({ length: 6 }, (_, i) => walker({ id: `w${i}` }));

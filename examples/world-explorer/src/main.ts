@@ -170,6 +170,7 @@ import { type ExplorerWorldgenContent, loadExplorerContent } from './content.js'
 import { createExplorerDioramas, DIORAMA_SITES, selectedDiorama } from './dioramas.js';
 import { createExplorerControls } from './explorer-controls.js';
 import { createExplorerFigure } from './explorer-figure.js';
+import { selectedFigureStyle } from './figure-look.js';
 import { createFlightInstrumentPanel } from './flight-instrument-panel.js';
 import { drawFrameGraph, FrameMeter, frameRateHealth } from './frame-meter.js';
 import { createGroundFlyby } from './ground-flyby.js';
@@ -931,6 +932,7 @@ async function main(): Promise<void> {
   const start = selectedStart();
   const cameraAngles = selectedCameraAngles();
   const params = new URLSearchParams(location.search);
+  const figureStyle = selectedFigureStyle(params) ?? 'classic';
   if (params.get('proposal')?.trim()) {
     for (const title of document.querySelectorAll('#hud-titlebar h1, #mobile-title'))
       title.textContent = 'World explorer · Proposal view';
@@ -2333,6 +2335,7 @@ async function main(): Promise<void> {
   });
   if (ambientTiles !== undefined) {
     ambient = new EarthAmbient({
+      figureStyle,
       world: vehicles.world,
       parent: stream.object,
       // ?occupants=0 leaves traffic cars empty, to compare a view with and without their people.
@@ -4295,6 +4298,7 @@ async function main(): Promise<void> {
       mount: (replayCanvas) =>
         mountEarthView({
           canvas: replayCanvas,
+          figureStyle,
           terrain: loaded.descriptor,
           // Already streamed down to its building detail level (see loadPackage).
           detailLevels: false,

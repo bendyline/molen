@@ -17,6 +17,7 @@ import {
   FIGURE_LOOK_GARMENTS,
   FIGURE_LOOK_PERSON_PALETTES,
   FIGURE_LOOK_SLOTS,
+  FIGURE_STYLES,
   type FigureDescriptor,
   type FigureLook,
   type FigureLookCatalog,
@@ -51,7 +52,7 @@ import {
 
 export type FigureDesignerSection = 'person' | 'outfit';
 /** Anything the designer can leave out. */
-export type FigureDesignerPart = FigureLookCategoryId | FigureLookPersonColor | 'height';
+export type FigureDesignerPart = FigureLookCategoryId | FigureLookPersonColor | 'height' | 'style';
 
 export interface FigureDesignerProps {
   /** The look under edit (any value: it is repaired first). Controlled: pass back `onChange`'s. */
@@ -317,6 +318,34 @@ function ItemColors({
   );
 }
 
+function StylePicker(): ReactElement {
+  const { model, text, focus } = useShared();
+  const name = useId();
+  return (
+    <fieldset data-category="style">
+      <legend>{text('style.label')}</legend>
+      <div data-part="options">
+        {FIGURE_STYLES.map((style) => {
+          const checked = (model.look.style ?? 'classic') === style;
+          return (
+            <label key={style} data-part="option" data-checked={checked || undefined}>
+              <input
+                type="radio"
+                name={name}
+                checked={checked}
+                onChange={() => model.setStyle(style)}
+                onFocus={() => focus('head')}
+              />
+              <Thumbnail figure={{ ...model.figure, style }} framing="face" />
+              <span data-part="option-label">{text(`style.${style}`)}</span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
 function PersonSection({
   look,
   hide,
@@ -347,6 +376,7 @@ function PersonSection({
     );
   return (
     <>
+      {hide.has('style') ? null : <StylePicker />}
       {color('skin', 'body')}
       {group('head')}
       {group('hair')}

@@ -196,6 +196,11 @@ export async function mountSetPiece(options: MountSetPieceOptions): Promise<SetP
       options.pixelRatio ??
       Math.min(2, typeof devicePixelRatio === 'number' ? devicePixelRatio : 1),
     antialias: true,
+    // Depth precision for the ground's painted surfaces, centimeters apart: with the default 0.1 m
+    // near plane an apron 4 mm over the grass lost to it on a GPU. No shot comes within 25 cm of
+    // anything, and the set's haze hides all beyond 1.1 km.
+    cameraNear: 0.25,
+    cameraFar: 4000,
     ...(options.signal !== undefined ? { signal: options.signal } : {}),
   });
   const renderer = viewer.renderer;

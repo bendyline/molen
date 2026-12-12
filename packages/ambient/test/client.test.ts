@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { figureHusk, resolveFigureDescriptor } from '@bendyline/molen-figures/client';
 import type { SeatData } from '@bendyline/molen-kernel/vehicles';
 import { componentHandle, World } from '@bendyline/molen-kernel/world';
 import type { VehicleData } from '@bendyline/molen-schema';
@@ -110,6 +111,17 @@ describe('occupant batches', () => {
   ] as const;
   const [driver] = carOccupants(7, seats);
   if (driver === undefined) throw new Error('No driver');
+
+  it('uses the view style for the rigid body behind the windshield', () => {
+    const batches = new OccupantBatches(undefined, 1, 'stylized1');
+    batches.begin([0, 0, 0]);
+    batches.add(driver, [0, 0, 0], [0, 0, 0, 1]);
+    batches.end();
+    const mesh = batches.group.children[0] as THREE.InstancedMesh;
+    const expected = figureHusk(resolveFigureDescriptor({ ...driver.figure, style: 'stylized1' }));
+    expect(mesh.geometry.getAttribute('position').array).toEqual(expected.buffers.positions);
+    batches.dispose();
+  });
 
   it("seats a husk at the seat's eye, turned with its car, near the anchor", () => {
     const batches = new OccupantBatches();

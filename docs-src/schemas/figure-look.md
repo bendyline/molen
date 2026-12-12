@@ -60,6 +60,14 @@ A person and their outfit chosen from a catalogue of named options (skin, head, 
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "style": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "stylized1"
+      ],
+      "description": "Human rendering style. Classic uses anatomical features. Stylized 1 has a round face and larger eyes. Inherits the view default when omitted."
+    },
     "format": {
       "type": "string",
       "const": "molen/figure-look@1",

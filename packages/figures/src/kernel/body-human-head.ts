@@ -59,11 +59,24 @@ const PROFILE: readonly (readonly [number, number, number, number])[] = [
   [0.72, 0.4626, 0.5447, 0.6012],
 ];
 
+// The same crown over a broad, gently curved jaw. The chin recedes into the cheeks in profile.
+const ROUND_PROFILE: typeof PROFILE = [
+  [0, 0.09, 0.28, 0.1],
+  [0.05, 0.235, 0.412, 0.22],
+  [0.12, 0.345, 0.486, 0.33],
+  [0.2, 0.425, 0.527, 0.42],
+  [0.3, 0.478, 0.55, 0.5],
+  [0.42, 0.498, 0.555, 0.555],
+  [0.5, 0.496, 0.555, 0.58],
+  [0.6, 0.485, 0.555, 0.6],
+  [0.72, 0.4626, 0.5447, 0.6012],
+];
+
 /** Where the table hands over to the cranium's arcs. */
 const CRANIUM = 0.72;
 
 /** Half width, front and back depth of the reference skull at height t. */
-function profile(t: number): [number, number, number] {
+function profile(t: number, rows: typeof PROFILE): [number, number, number] {
   if (t >= CRANIUM) {
     // The cranium is three arcs of one ellipse: the forehead slopes back sooner than the sides.
     const k = dmath.clamp((t - 0.66) / 0.34, 0, 1);
@@ -74,9 +87,9 @@ function profile(t: number): [number, number, number] {
       dmath.max(0.015, 0.61 * dmath.pow(e, 0.9)),
     ];
   }
-  for (let i = 1; i < PROFILE.length; i++) {
-    const a = PROFILE[i - 1] as readonly [number, number, number, number];
-    const c = PROFILE[i] as readonly [number, number, number, number];
+  for (let i = 1; i < rows.length; i++) {
+    const a = rows[i - 1] as readonly [number, number, number, number];
+    const c = rows[i] as readonly [number, number, number, number];
     if (t <= c[0]) {
       const f = dmath.clamp((t - a[0]) / (c[0] - a[0]), 0, 1);
       return [dmath.lerp(a[1], c[1], f), dmath.lerp(a[2], c[2], f), dmath.lerp(a[3], c[3], f)];
@@ -382,7 +395,11 @@ export function buildHumanHead(
   const sides = near ? 40 : mid ? 20 : 8;
   const rows = near ? 30 : mid ? 16 : 8;
   const k = effectiveHead(d);
-  const { W, L, baseY } = humanHeadFrame(m, head, d.head);
+  const stylized = d.style === 'stylized1';
+  const frame = humanHeadFrame(m, head, d.head);
+  // Keep the rig and its sockets fixed. Hair, hats and glasses all use this same wider frame.
+  const W = stylized ? frame.W * 1.27 : frame.W;
+  const { L, baseY } = frame;
   const adult = d.age !== 'child';
   const style = d.features.hair;
   const texture = d.features.hairTexture;
@@ -397,7 +414,7 @@ export function buildHumanHead(
   // Jaw and chin widths, cheekbones, cheek fullness and the crown reshape the reference profile.
   const jawK = (adult ? 0.22 : 0.12) * k.jaw;
   const prof = (t: number): [number, number, number] => {
-    const p = profile(t);
+    const p = profile(t, stylized ? ROUND_PROFILE : PROFILE);
     const kj = (t - 0.17) / 0.12;
     const kc = (t - 0.03) / 0.07;
     const g = (t - 0.44) / 0.1;
@@ -408,19 +425,23 @@ export function buildHumanHead(
       (1 + 0.085 * k.cheekbones * dmath.exp(-g * g)) *
       (1 + 0.05 * k.cheeks * dmath.exp(-ck * ck));
     const crown = 1 + 0.1 * k.crown * dmath.smoothstep(dmath.clamp((t - 0.7) / 0.3, 0, 1));
-    return [p[0] * width * crown, p[1] * crown, p[2] * crown];
+    return [
+      p[0] * (stylized ? dmath.lerp(1, width, 0.32) : width) * crown,
+      p[1] * crown,
+      p[2] * crown,
+    ];
   };
 
   // Feature placement: eye spacing moves the eyes, sockets and brows; size and tilt shape them.
-  const eyeX = 0.205 * (1 + 0.13 * k.eyeSpacing);
-  const eyeT = 0.497;
-  const eyeScale = 1 + 0.2 * k.eyeSize;
-  const eyeTilt = 0.024 * k.eyeTilt;
-  const eyeHalf = 0.098 * eyeScale;
+  const eyeX = stylized ? 0.215 + 0.021 * k.eyeSpacing : 0.205 * (1 + 0.13 * k.eyeSpacing);
+  const eyeT = stylized ? 0.455 : 0.497;
+  const eyeScale = 1 + (stylized ? 0.115 : 0.2) * k.eyeSize;
+  const eyeTilt = (stylized ? 0.012 : 0.024) * k.eyeTilt;
+  const eyeHalf = (stylized ? 0.105 : 0.098) * eyeScale;
   const browStrength = (adult ? 1 : 0.8) * (1 + 0.6 * k.brow);
   // Mouth and nose landmarks (t above the chin, x in head widths).
   const mouthT = 0.205;
-  const mouthHalf = 0.165 * (1 + 0.2 * k.mouthWidth);
+  const mouthHalf = (stylized ? 0.118 : 0.165) * (1 + 0.2 * k.mouthWidth);
   const lipFull = 1 + 0.45 * k.lips;
   const lipUp = 0.027 * lipFull;
   const lipLow = 0.038 * lipFull;
@@ -441,6 +462,16 @@ export function buildHumanHead(
   const nasionDip = 0.012 - 0.008 * k.noseBridge;
   const relief = (x: number, t: number): number => {
     const ax = dmath.abs(x);
+    if (stylized) {
+      // A button nose in the skin itself and high soft cheeks. No deep sockets or lip groove.
+      const nose =
+        (0.055 + 0.013 * k.noseTip) * bump(x / (0.067 * noseWide), (t - noseBase - 0.021) / 0.044);
+      return (
+        nose +
+        (0.009 + 0.005 * k.noseBridge) * bump(x / 0.055, (t - 0.392) / 0.08) +
+        (0.027 + 0.012 * k.cheeks) * bump((ax - 0.28) / 0.16, (t - 0.313) / 0.105)
+      );
+    }
     return (
       browAmp * bump((ax - 0.17) / 0.16, (t - 0.588) / 0.04) +
       0.012 * browStrength * bump(x / 0.09, (t - 0.585) / 0.04) -
@@ -473,7 +504,9 @@ export function buildHumanHead(
     const a = (dmath.TAU * (i <= sides / 2 ? i : sides - i)) / sides;
     const edge = hairStart(style, dmath.cos(a), dmath.abs(dmath.sin(a)));
     // A hanging shell falls straight from the widest of the skull: the skull below it stays.
-    hairline.push(covered ? (HANGING.has(style) ? dmath.max(0.38, edge) : edge) : 2);
+    // The shell rises 0.009 L at the hairline. Keep skin under its rolled edge on a round forehead.
+    const limit = HANGING.has(style) ? dmath.max(0.38, edge) : edge;
+    hairline.push(covered ? limit + (stylized ? 0.009 : 0) : 2);
   }
   // Beard shadow: the jaw, chin and upper lip under a line that runs level from the corners of
   // the mouth and climbs to the sideburns in front of the ears.
@@ -547,6 +580,10 @@ export function buildHumanHead(
         skinColor[1] * (1 - flush) * shade,
         skinColor[2] * (1 - flush * 0.6) * shade,
       ];
+      if (stylized && c > 0) {
+        const blush = bump((ax - 0.302) / 0.103, (t - 0.326) / 0.049);
+        color = mixColor(skinColor, [0.91, 0.105, 0.075], blush * (0.13 + 0.39 * skinColor[0]));
+      }
       if (shadow > 0 && c > -0.25)
         color = mixColor(color, hairColor, shadow * beardArea(x, t) * dmath.clamp(c + 0.25, 0, 1));
       b.vertex([x * W, baseY + t * L, z], color, s);
@@ -700,10 +737,10 @@ export function buildHumanHead(
 
   // The eye: an almond between the lid margins, the upper lid a fold standing over it with a dark
   // lash line, the iris cut off by the lids as an eye's is. Whites are subdued at gameplay scale.
-  const eyeSegs = near ? 8 : mid ? 4 : 2;
+  const eyeSegs = stylized ? (near ? 12 : mid ? 6 : 4) : near ? 8 : mid ? 4 : 2;
   const eyeU = Array.from({ length: eyeSegs + 1 }, (_, i) => (2 * i) / eyeSegs - 1);
-  const openUp = 0.028 * eyeScale;
-  const openLow = 0.019 * eyeScale;
+  const openUp = (stylized ? 0.078 : 0.028) * eyeScale;
+  const openLow = (stylized ? 0.059 : 0.019) * eyeScale;
   /** Lid margins at u (−1 the inner corner, 1 the outer): the upper peaks toward the nose. */
   const upperLid = (u: number): number =>
     eyeT + eyeTilt * u + openUp * dmath.pow(dmath.max(0, 1 - u * u), 0.6) * (1 - 0.15 * u);
@@ -721,16 +758,20 @@ export function buildHumanHead(
     const v = hi - lo < 1e-6 ? 0 : dmath.clamp((t - lo) / (hi - lo), 0, 1);
     return at(x, t, dmath.lerp(F(x, lo), F(x, hi), v) + depth);
   };
-  const sclera = parseColor('#bdb7aa');
-  const lash = mixColor(tint(hairColor, 0.3), [0.02, 0.017, 0.015], 0.55);
+  const sclera = parseColor(stylized && !far ? '#fff5e5' : '#bdb7aa');
+  const lash = stylized
+    ? parseColor('#301e21')
+    : mixColor(tint(hairColor, 0.3), [0.02, 0.017, 0.015], 0.55);
   const browColor = mixColor(hairColor, [0.07, 0.055, 0.045], 0.35);
 
   const mark = b.mark();
+  // Leave a margin at the corners for the lid to cover the white in three-quarter view.
+  const whiteWidth = stylized && !far ? 0.94 : 1;
   patch(
     'eyes',
     [
-      eyeU.map((u) => eyePoint(u, upperLid(u), 0.012)),
-      eyeU.map((u) => eyePoint(u, lowerLid(u), 0.012)),
+      eyeU.map((u) => eyePoint(u * whiteWidth, upperLid(u), 0.012)),
+      eyeU.map((u) => eyePoint(u * whiteWidth, lowerLid(u), 0.012)),
     ],
     (row, col) => {
       const u = eyeU[col] as number;
@@ -739,17 +780,26 @@ export function buildHumanHead(
     },
   );
   /** A disc on the eye, cut off by the lids. */
-  const eyeDisc = (radius: number, depth: number, count: number, rim: RGB, center: RGB): void => {
+  const eyeDisc = (
+    radius: number,
+    depth: number,
+    count: number,
+    rim: RGB,
+    center: RGB,
+    dx = 0,
+    dy = 0,
+  ): void => {
     const within = (x: number, t: number): number => {
       const u = dmath.clamp((x - eyeX) / eyeHalf, -1, 1);
       return dmath.clamp(t, lowerLid(u), upperLid(u));
     };
-    const ct = eyeT + 0.004 * eyeScale;
-    const hub = b.vertex(onEye(eyeX, within(eyeX, ct), depth), center, s);
+    const ct = eyeT + 0.004 * eyeScale + dy;
+    const cx = eyeX + dx;
+    const hub = b.vertex(onEye(cx, within(cx, ct), depth), center, s);
     const ids: number[] = [];
     for (let i = 0; i < count; i++) {
       const a = (dmath.TAU * i) / count;
-      const x = eyeX + radius * dmath.cos(a);
+      const x = cx + radius * dmath.cos(a);
       ids.push(
         b.vertex(onEye(x, within(x, ct + ((radius * W) / L) * dmath.sin(a)), depth), rim, s),
       );
@@ -757,16 +807,32 @@ export function buildHumanHead(
     for (let i = 0; i < count; i++)
       b.triangle('eyes', hub, ids[i] as number, ids[(i + 1) % count] as number);
   };
-  const irisRadius = 0.036 * dmath.sqrt(eyeScale);
+  const irisRadius = stylized ? 0.077 * eyeScale : 0.036 * dmath.sqrt(eyeScale);
   // Further off the pupil is the iris's dark middle.
   eyeDisc(
     irisRadius,
     0.016,
-    near ? 10 : mid ? 8 : 6,
-    tint(eyeColor, 0.72),
+    stylized && near ? 16 : near ? 10 : mid ? 8 : 6,
+    tint(eyeColor, stylized ? 0.5 : 0.72),
     near ? tint(eyeColor, 1.15) : tint(eyeColor, 0.4),
   );
-  if (near) eyeDisc(irisRadius * 0.44, 0.019, 8, [0.03, 0.03, 0.035], [0.03, 0.03, 0.035]);
+  if (stylized) {
+    const pupil = parseColor('#201722');
+    if (!far) eyeDisc(irisRadius * 0.69, 0.019, near ? 14 : 8, pupil, pupil);
+    // One catchlight survives in the rigid car occupants, even through tinted glass.
+    const light = parseColor('#fffdf6');
+    eyeDisc(
+      irisRadius * (far ? 0.32 : 0.237),
+      0.022,
+      near ? 8 : 5,
+      light,
+      light,
+      -irisRadius * 0.32,
+      irisRadius * 0.32,
+    );
+    if (near)
+      eyeDisc(irisRadius * 0.105, 0.022, 6, light, light, irisRadius * 0.36, -irisRadius * 0.34);
+  } else if (near) eyeDisc(irisRadius * 0.44, 0.019, 8, [0.03, 0.03, 0.035], [0.03, 0.03, 0.035]);
   // The upper lid's fold height (t), and where the lid and its lashes are (for a blink).
   const fold = 0.015 * eyeScale * (1 + 0.7 * k.eyeLid);
   const lidStart = b.mark();
@@ -777,26 +843,32 @@ export function buildHumanHead(
       'skin',
       [
         eyeU.map((u) =>
-          eyePoint(u, upperLid(u) + fold * dmath.sqrt(dmath.max(0, 1 - u * u)) + 0.002, 0.011),
+          eyePoint(
+            u,
+            upperLid(u) + fold * dmath.sqrt(dmath.max(0, 1 - u * u)) + 0.002,
+            stylized ? 0.025 : 0.011,
+          ),
         ),
-        eyeU.map((u) => eyePoint(u, upperLid(u), 0.024)),
+        eyeU.map((u) => eyePoint(u, upperLid(u), stylized ? 0.027 : 0.024)),
       ],
       (row) => tint(skinColor, row === 0 ? 0.78 : 0.95),
     );
     // Lashes: a dark line along the margin, thicker toward the outer corner, none at the inner.
     const lashWidth = (u: number): number =>
-      (0.0035 + 0.0015 * (u + 1)) * eyeScale * dmath.smoothstep(dmath.clamp((u + 1) / 0.35, 0, 1));
+      (stylized ? 0.011 : 0.0035 + 0.0015 * (u + 1)) *
+      eyeScale *
+      dmath.smoothstep(dmath.clamp((u + 1) / 0.35, 0, 1));
     patch(
       'brow',
       [
-        eyeU.map((u) => eyePoint(u, upperLid(u) + 0.0012, 0.026)),
-        eyeU.map((u) => eyePoint(u, upperLid(u) - lashWidth(u), 0.026)),
+        eyeU.map((u) => eyePoint(u, upperLid(u) + 0.0012, stylized ? 0.03 : 0.026)),
+        eyeU.map((u) => eyePoint(u, upperLid(u) - lashWidth(u), stylized ? 0.03 : 0.026)),
       ],
       () => lash,
     );
   }
   const lidEnd = b.mark();
-  if (near)
+  if (near && !stylized)
     // The lower lid's rim.
     patch(
       'skin',
@@ -811,10 +883,10 @@ export function buildHumanHead(
 
   // Brows ride on the brow ridge: thick toward the nose, thinning to a tail; spacing moves them
   // out, a strong brow thickens and lowers them, the arch lifts their outer third.
-  const browLine = eyeT + 0.093 - 0.008 * k.brow;
-  const browRise = 0.012 + 0.011 * k.browArch;
+  const browLine = eyeT + (stylized ? 0.124 : 0.093) - 0.008 * k.brow;
+  const browRise = (stylized ? 0.021 : 0.012) + 0.011 * k.browArch;
   {
-    const count = near ? 5 : mid ? 3 : 2;
+    const count = near ? (stylized ? 8 : 5) : mid ? 3 : 2;
     const spread = eyeX / 0.205;
     const thick = (adult ? 1 : 0.8) * (1 + 0.35 * k.brow);
     const line = browLine;
@@ -823,16 +895,20 @@ export function buildHumanHead(
     const bottom: Vec3[] = [];
     for (let i = 0; i <= count; i++) {
       const u = i / count;
-      const x = dmath.lerp(0.082, 0.345, u) * spread;
-      const t =
-        u <= 0.62
+      const x = stylized ? eyeX + (u - 0.5) * 0.176 : dmath.lerp(0.082, 0.345, u) * spread;
+      const arch = 4 * u * (1 - u);
+      const t = stylized
+        ? line + rise * arch - 0.006 * u
+        : u <= 0.62
           ? dmath.lerp(line - 0.002, line + rise, dmath.smoothstep(u / 0.62))
           : dmath.lerp(
               line + rise,
               line + rise - 0.02 - 0.006 * k.browArch,
               dmath.pow((u - 0.62) / 0.38, 1.5),
             );
-      const half = thick * dmath.lerp(0.015, 0.0045, dmath.pow(u, 1.3));
+      const half =
+        thick *
+        (stylized ? 0.013 * dmath.sqrt(arch) : dmath.lerp(0.015, 0.0045, dmath.pow(u, 1.3)));
       top.push(on(x, t + half, 0.013));
       bottom.push(on(x, t - half, 0.013));
     }
@@ -840,7 +916,7 @@ export function buildHumanHead(
   }
 
   // The nose's underside (this side; the ridge and walls follow unmirrored).
-  if (!far) {
+  if (!stylized && !far) {
     const upper = noseSide(4);
     const lower = noseSide(5);
     const underTop: Vec3[] = [at(0, noseRows[4] as number, tipZ - 0.03), ...upper];
@@ -926,7 +1002,7 @@ export function buildHumanHead(
   b.mirrorX(mark, (joint) => joint);
 
   // The ridge, walls and wings of the nose, across the middle in one piece.
-  if (!far) {
+  if (!stylized && !far) {
     const flip = (p: Vec3): Vec3 => [-p[0], p[1], p[2]];
     patch(
       'skin',
@@ -944,7 +1020,7 @@ export function buildHumanHead(
       }),
       (row, col) => noseSkin(noseRowIds[row] as number, dmath.abs(col - 3) - 1),
     );
-  } else {
+  } else if (!stylized) {
     // Far off the nose is a wedge: root, tip, wings, base.
     const root = at(0, noseRoot, rootZ);
     const tip = at(0, noseTipT, tipZ);
@@ -963,7 +1039,18 @@ export function buildHumanHead(
 
   // The mouth: an upper lip with its bow and a fuller lower lip, parted by a dark line, standing
   // on the mound around the mouth and tapering into its corners.
-  if (!far) {
+  if (stylized) {
+    // A single upturned stroke. Leave room above it for a moustache and for a frown to turn it down.
+    const count = near ? 12 : mid ? 6 : 4;
+    const stroke = (side: number): Vec3[] =>
+      Array.from({ length: count + 1 }, (_, i) => {
+        const u = (2 * i) / count - 1;
+        const half = (0.012 + 0.003 * k.lips) * dmath.sqrt(1 - u * u);
+        return on(u * mouthHalf, mouthT + 0.025 * u * u + side * half, 0.012);
+      });
+    const smile = mixColor(parseColor('#311820'), tint(skinColor, 0.15), 0.32);
+    patch('skin', [stroke(1), stroke(-1)], () => smile);
+  } else if (!far) {
     const lipColor: RGB = mixColor(
       skinColor,
       [skinColor[0] * 0.86, skinColor[1] * 0.58, skinColor[2] * 0.6],
@@ -1113,6 +1200,7 @@ export function buildHumanHead(
   }
 
   const face: FigureFaceFrame = {
+    ...(d.style ? { style: d.style } : {}),
     W,
     L,
     baseY,
@@ -1165,7 +1253,7 @@ export function buildHumanHead(
       // Curls, ripples and lock ridges stand a few percent proud of the shell.
       return offset * 1.08 + 0.012;
     },
-    faceZ: (x, t) => dmath.max(sampledFrontZ(x, t), W * noseZ(x, t)),
+    faceZ: stylized ? sampledFrontZ : (x, t) => dmath.max(sampledFrontZ(x, t), W * noseZ(x, t)),
     halfWidth: (t) => prof(t)[0],
     eye: { x: eyeX, t: eyeT, scale: eyeScale },
     ear: earCenter,

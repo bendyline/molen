@@ -25,6 +25,7 @@ import {
   type FigurePose,
   type FigureRig,
   type FigureStateData,
+  type FigureStyle,
   figureBodyToSkinnedMesh,
   figureSeed,
   type ResolvedFigureDescriptor,
@@ -283,6 +284,7 @@ export class EarthParachute {
     private readonly env: EarthParachuteEnvironment,
     /** Shader warm-up (`renderer.prepareObject`), so the first ejection does not hitch. */
     private readonly prepare?: (object: THREE.Object3D) => Promise<void>,
+    private readonly figureStyle: FigureStyle = 'classic',
   ) {
     this.object.name = 'earth:parachute';
     this.object.visible = false;
@@ -700,7 +702,7 @@ export class EarthParachute {
   private buildBody(figure: FigureData): PilotBody | undefined {
     let descriptor: ResolvedFigureDescriptor;
     try {
-      descriptor = resolveFigureDescriptor(figure);
+      descriptor = resolveFigureDescriptor(figure, this.figureStyle);
     } catch {
       return undefined;
     }

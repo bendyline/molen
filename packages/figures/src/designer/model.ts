@@ -7,7 +7,7 @@
  * an undo step; the next committed edit records one step from where the drag began.
  */
 
-import type { FigureDescriptor } from '../kernel/types';
+import type { FigureDescriptor, FigureStyle } from '../kernel/types';
 import { DEFAULT_FIGURE_LOOK_CATALOG } from '../look/catalog';
 import {
   type FigureLookColorTarget,
@@ -30,6 +30,7 @@ import type {
 /** What made a look change. */
 export type FigureDesignerSource =
   | FigureLookCategoryId
+  | 'style'
   | 'color'
   | 'height'
   | 'random'
@@ -78,6 +79,7 @@ export interface FigureDesignerModel {
    */
   outfit: FigureLookOutfit | undefined;
   choose(category: FigureLookCategoryId, optionId: string | null): void;
+  setStyle(style: FigureStyle): void;
   setColor(target: FigureLookColorTarget, hex: string, options?: { commit?: boolean }): void;
   setHeight(meters: number, options?: { commit?: boolean }): void;
   /** A new random look; `keep` names the parts to leave as they are. */
@@ -174,6 +176,9 @@ export function createFigureDesignerModel(
     choose(category, optionId) {
       edit(setFigureLookOption(look, category, optionId, { catalog }), category);
     },
+    setStyle(style) {
+      edit({ ...look, style }, 'style');
+    },
     setColor(target, hex, opts) {
       edit(setFigureLookColor(look, target, hex, { catalog }), 'color', opts?.commit ?? true);
     },
@@ -181,15 +186,14 @@ export function createFigureDesignerModel(
       edit(setFigureLookHeight(look, meters, { catalog }), 'height', opts?.commit ?? true);
     },
     randomize(keep) {
-      edit(
-        randomFigureLook(seed(), {
-          catalog,
-          ...(steer !== undefined ? { steer } : {}),
-          age: look.person.age,
-          ...(keep !== undefined && keep.length > 0 ? { keep: { look, parts: keep } } : {}),
-        }),
-        'random',
-      );
+      const next = randomFigureLook(seed(), {
+        catalog,
+        ...(steer !== undefined ? { steer } : {}),
+        age: look.person.age,
+        ...(keep !== undefined && keep.length > 0 ? { keep: { look, parts: keep } } : {}),
+      });
+      if (look.style !== undefined) next.style = look.style;
+      edit(next, 'random');
     },
     setSteer(next) {
       steer = next;

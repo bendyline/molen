@@ -32,6 +32,10 @@ export type FigureSpecies = 'human' | 'dog' | 'cat' | 'horse' | 'deer' | 'cow' |
 
 export type FigureAge = 'child' | 'adult' | 'elder';
 
+/** Human rendering styles. The original polygonal face is the default. */
+export const FIGURE_STYLES = ['classic', 'stylized1'] as const;
+export type FigureStyle = (typeof FIGURE_STYLES)[number];
+
 /**
  * Hair styles. `cap` is the short default; `balding` keeps a side-and-back fringe. The later
  * styles: `shoulder` (to the shoulders), `fade` (short sides blending into skin, fuller top),
@@ -303,6 +307,8 @@ export interface FigurePalette extends JsonObject {
 /** A descriptor with every preset default filled in: the input of the rig and body generators. */
 export interface ResolvedFigureDescriptor extends JsonObject {
   preset: FigurePresetId;
+  /** Only a non-default human style enters the body key. */
+  style?: FigureStyle;
   archetype: FigureArchetype;
   species: FigureSpecies;
   /** Standing height (bipeds: head top; quadrupeds: withers), meters. */
@@ -322,6 +328,8 @@ export interface ResolvedFigureDescriptor extends JsonObject {
 /** The authored descriptor: a preset plus overrides (the `figure` component and molen/figure@1). */
 export interface FigureDescriptor extends JsonObject {
   preset: FigurePresetId;
+  /** Human rendering style. Inherits the view's style, otherwise classic. */
+  style?: FigureStyle;
   height?: number;
   build?: number;
   age?: FigureAge;

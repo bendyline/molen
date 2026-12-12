@@ -19,6 +19,7 @@ import {
   type FigurePose,
   type FigureRig,
   type FigureStateData,
+  type FigureStyle,
   type FigureTier,
   figureBodyToSkinnedMesh,
   figureSeed,
@@ -163,7 +164,10 @@ export class AmbientFigures {
   /** New bodies whose shaders are still being built; they stay hidden until then. */
   private readonly preparing = new WeakSet<FigureMesh>();
 
-  constructor(private readonly prepare?: (object: THREE.Object3D) => Promise<void> | void) {
+  constructor(
+    private readonly prepare?: (object: THREE.Object3D) => Promise<void> | void,
+    private readonly figureStyle: FigureStyle = 'classic',
+  ) {
     this.group.name = 'ambient:figures';
   }
 
@@ -230,7 +234,7 @@ export class AmbientFigures {
     let descriptor = this.descriptors.get(figure);
     if (descriptor !== undefined || this.unresolvable.has(figure)) return descriptor;
     try {
-      descriptor = resolveFigureDescriptor(figure);
+      descriptor = resolveFigureDescriptor(figure, this.figureStyle);
     } catch {
       this.unresolvable.add(figure);
       return undefined;

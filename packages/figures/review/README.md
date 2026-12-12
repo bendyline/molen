@@ -1,5 +1,26 @@
 # Human model review
 
+## Stylized 1 · 2026-12-12
+
+Run `node scripts/review-humans.mjs --style stylized1 --out .artifacts/figure-styles/stylized1`.
+Omit `--style` for Classic. Compare the same figures across the portrait, lineup, walking,
+running, seated, jump and fall views, the three distance tiers and the imported turntable.
+The wider jaw and short nose give a round profile. The warm cheek tint follows the skin tone,
+and the dark pupil and light reflection stay distinct in the lower-detail face. The designer
+comparison also covered all twelve head presets, glasses, a cap, facial hair, smiles and blinks.
+
+The adult has 5,622 / 1,854 / 976 triangles from near to far. The rig keeps all 22 joints and
+the same sockets. The review export uses one vertex-color material and no textures. Scene
+validation and a 120-tick simulation passed. SHA-256 digests for the reviewed version follow.
+
+| Input or output | SHA-256 |
+| --- | --- |
+| `body-human-head.ts` | `20adefb9f48ee0e374ea9c4c55bd0bef00b631936815c02f00b121dd4acb28e9` |
+| Review GLB | `9a638bdea01364e6d16f3907305edd5f30b14d544a908a1a687cb32f108cde8d` |
+| Imported GLB | `7a2ba9a16d28b4c9c1fb331e644f8a505b5a3b3624554b743f4b8cc6c52f56ae` |
+
+## Original human model
+
 Reviewed 2026-10-22. The brief was to replace the primitive human bodies with believable
 early open-world polygonal characters, using GTA III as the visual reference, while preserving
 the existing locomotion, poses, sockets and palette customization.

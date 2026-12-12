@@ -41,7 +41,8 @@ export type { FigureRig } from './kernel/rig';
 export { figureSeed } from './kernel/seed';
 export type { FigureTier } from './kernel/skinned-mesh-builder';
 export { FIGURE_STROKE_LENGTH, figureStrokeRate } from './kernel/swim';
-export type { ResolvedFigureDescriptor } from './kernel/types';
+export type { FigureStyle, ResolvedFigureDescriptor } from './kernel/types';
+export { FIGURE_STYLES } from './kernel/types';
 
 // A browser page validates scenes before it mounts: registering here means importing the
 // client half alone is enough for `validate('scene', ...)` to accept figures.

@@ -99,7 +99,11 @@ import {
   WalkController,
   zoomedFov,
 } from '@bendyline/molen-client/navigation';
-import { FIGURE_STROKE_LENGTH, type FigureData } from '@bendyline/molen-figures/client';
+import {
+  FIGURE_STROKE_LENGTH,
+  type FigureData,
+  type FigureStyle,
+} from '@bendyline/molen-figures/client';
 import { Aircraft, AircraftState } from '@bendyline/molen-kernel/aircraft';
 import {
   Mountable,
@@ -963,6 +967,8 @@ export interface EarthViewOptions {
    * descriptor, e.g. from `figureFromLook`, or `{ type }`). Without one the viewer has no body.
    */
   avatar?: { figure: FigureData } | { type: string };
+  /** Default human style for the avatar, actors and ambient people. A figure's own style wins. */
+  figureStyle?: FigureStyle;
   /** The first on-foot view (default `'first'`); `'third'` applies only with an `avatar`. */
   walkView?: 'first' | 'third';
   /** Graphics backend (default `'webgl'`, which skips the WebGPU probe). */
@@ -3445,6 +3451,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
         if (ambientSettings !== undefined && ambientTiles !== undefined) {
           const created = new EarthAmbient({
+            ...(options.figureStyle ? { figureStyle: options.figureStyle } : {}),
             world,
             parent: stream.object,
             settings: ambientSettings,
@@ -5084,6 +5091,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           },
         },
         (object) => renderer.prepareObject(object),
+        options.figureStyle,
       );
       // The viewer's own figure rides the canopy down (the suited stand-in without one).
       parachute.setFigure(actorDirector.avatarFigure);
@@ -5289,6 +5297,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     });
     const actorDirector = new EarthActorDirector(
       {
+        ...(options.figureStyle ? { figureStyle: options.figureStyle } : {}),
         toWorld: (latitude, longitude) => toWorld(latitude, longitude),
         toGeo: (x, z) => toLatLon(x, z),
         groundHeight: (x, z) => groundHeight(x, z),
@@ -7402,7 +7411,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const wildlife = clip.wildlife(t);
       if (wildlife !== undefined) current.wildlife?.present(wildlife, pose.position);
       if (playbackFigures === undefined) {
-        playbackFigures = new AmbientFigures((object) => renderer.prepareObject(object));
+        playbackFigures = new AmbientFigures(
+          (object) => renderer.prepareObject(object),
+          options.figureStyle,
+        );
         playbackFigures.setBudget({ skinned: 8, radius: 300, posesPerFrame: 8 });
       }
       if (playbackFigures.group.parent !== current.stream.object)

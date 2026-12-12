@@ -39,6 +39,11 @@ body, clothing and accessories. A figure you design is kept in this browser for 
 off in a seat. `?figure=ada` (any word) always draws the same person, `?figure=0` leaves the figure
 out, and frozen captures (`?freeze=1`) are first person without one unless `?figure=1`.
 
+Under **Design… → Character → Figure style**, compare **Classic** and **Stylized 1**.
+Use `?figure=ada&figureStyle=stylized1` to see the same person with the rounder face and apply
+the style to pedestrians, riders and car occupants too. Opening the link leaves saved choices
+alone. Use `figureStyle=classic` for the original faces.
+
 **In a car**, the centre screen is a moving map from the driver's seat: the streets and water
 around you, turned to the way you are driving, with the street you are on along the bottom. It
 zooms out as you speed up. A car with only a radio or a driver's cluster has no centre screen, so

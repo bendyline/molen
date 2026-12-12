@@ -103,8 +103,14 @@ type Field = (
   face: FigureFaceFrame,
 ) => [number, number, number];
 
-const corner = (ax: number, t: number, face: FigureFaceFrame): number =>
-  g((ax - face.mouth.half) / 0.08) * g((t - face.mouth.t) / 0.06);
+const corner = (ax: number, t: number, face: FigureFaceFrame): number => {
+  // Bend the short drawn mouth as one arc, keeping its middle still.
+  if (face.style === 'stylized1') {
+    const u = ax / face.mouth.half;
+    return Math.min(1, u * u) * g(Math.max(0, u - 1)) * g((t - face.mouth.t - 0.016) / 0.08);
+  }
+  return g((ax - face.mouth.half) / 0.08) * g((t - face.mouth.t) / 0.06);
+};
 
 const FIELDS: Readonly<Record<Exclude<FigureFaceChannel, 'blink'>, Field>> = {
   // The corners of the mouth up, out and back; the cheeks lift and fill; the lower lids rise.
@@ -118,7 +124,7 @@ const FIELDS: Readonly<Record<Exclude<FigureFaceChannel, 'blink'>, Field>> = {
   // The corners of the mouth down and a little in.
   frown(ax, t, side, face) {
     const c = corner(ax, t, face);
-    return [-0.01 * c * side, -0.04 * c, -0.006 * c];
+    return [-0.01 * c * side, (face.style === 'stylized1' ? -0.06 : -0.04) * c, -0.006 * c];
   },
   // Both brows and the forehead up; the upper lids follow, so the eyes open wider.
   browsUp(ax, t, _side, face) {
@@ -194,7 +200,9 @@ export function faceMorphDeltas(
       const span = lid.fold - lid.upper;
       const f =
         t <= lid.upper + 1e-4 || span <= 1e-6 ? 1 : Math.min(1, Math.max(0, (lid.fold - t) / span));
-      write('blink', v, [0, (lid.lower - lid.upper - 0.002) * f, 0.008 * f]);
+      // Cover the catchlights even at the top of a round eye, where the fold stays in place.
+      const lift = face.style === 'stylized1' ? 0.012 : 0.008 * f;
+      write('blink', v, [0, (lid.lower - lid.upper - 0.002) * f, lift]);
     }
   }
   return out;

@@ -62,6 +62,18 @@ describe('the explorer figure', () => {
     expect(figureLookKey(named.look)).toBe(figureLookKey(randomFigureLook('ada')));
   });
 
+  it('can preview a style on foot and in a seat without changing the saved person', () => {
+    const storage = memory();
+    const original = randomFigureLook('ada');
+    rememberLook(storage, original);
+    const { look } = initialLook(query('figureStyle=stylized1'), storage);
+    expect(look).toEqual({ ...original, style: 'stylized1' });
+    const { standing, seated } = figureBodies(look);
+    expect(standing.style).toBe('stylized1');
+    expect(seated.style).toBe('stylized1');
+    expect(initialLook(query(''), storage).look).toEqual(original);
+  });
+
   it('starts with someone new when storage is refused or holds no look', () => {
     expect(initialLook(query(''), refusing).source).toBe('random');
     expect(() => rememberLook(refusing, randomFigureLook('ada'))).not.toThrow();

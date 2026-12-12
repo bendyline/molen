@@ -6,7 +6,7 @@
  */
 
 import { hashJson } from '@bendyline/molen-kernel/determinism';
-import type { FigureAge, FigureDescriptor, FigurePresetId } from '../kernel/types';
+import type { FigureAge, FigureDescriptor, FigurePresetId, FigureStyle } from '../kernel/types';
 import { DEFAULT_FIGURE_LOOK_CATALOG } from './catalog';
 import { figureLookSuggested, findCategory } from './draw';
 import { normalizeFigureLook } from './normalize';
@@ -37,6 +37,8 @@ const PRESET_FOR_AGE: Readonly<Record<FigureAge, FigurePresetId>> = {
 
 export interface FigureFromLookOptions {
   catalog?: FigureLookCatalog;
+  /** Draw this look in a specific style without editing the saved look. */
+  style?: FigureStyle;
   /** Dress the person in this outfit instead of their own (a uniform). */
   outfit?: FigureLookOutfit;
 }
@@ -88,6 +90,8 @@ export function figureFromLook(
     preset: PRESET_FOR_AGE[person.age],
     height: person.height,
   };
+  const style = options.style ?? valid.style;
+  if (style !== undefined) descriptor.style = style;
   for (const choice of FIGURE_LOOK_PERSON_CHOICES) {
     const option = optionOf(catalog, choice, person[choice]);
     if (option !== undefined) apply(descriptor, option.figure);

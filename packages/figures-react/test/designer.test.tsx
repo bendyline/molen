@@ -1,5 +1,6 @@
 import {
   DEFAULT_FIGURE_LOOK_CATALOG,
+  FIGURE_STYLES,
   type FigureLookCatalog,
   randomFigureLook,
   setFigureLookOption,
@@ -18,7 +19,16 @@ it('renders a controlled look on the server, with every person choice labelled',
   );
   for (const text of ['You', 'Build', 'Skin tone', 'Head', 'Hair style', 'Hair texture', 'Height'])
     expect(html).toContain(text);
-  for (const option of ['Tone 1 of 10', 'Face 12', 'Locs', 'Coily']) expect(html).toContain(option);
+  for (const option of [
+    'Figure style',
+    'Classic',
+    'Stylized 1',
+    'Tone 1 of 10',
+    'Face 12',
+    'Locs',
+    'Coily',
+  ])
+    expect(html).toContain(option);
   expect(html).toContain('role="tablist"');
 });
 
@@ -33,7 +43,7 @@ it('lists every option of a category together, with no presentation to pick firs
   expect(html.match(/data-part="option"/g)).toHaveLength(
     DEFAULT_FIGURE_LOOK_CATALOG.categories
       .filter((c) => c.part === 'person')
-      .reduce((n, c) => n + c.options.length, 0),
+      .reduce((n, c) => n + c.options.length, FIGURE_STYLES.length),
   );
   expect(html).not.toContain('<details');
   for (const word of ['Masculine', 'Feminine', 'Unspecified']) expect(html).not.toContain(word);
