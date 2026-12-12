@@ -283,6 +283,11 @@ A serialized generation request: labeled building outlines, optional labeled pol
             "minLength": 1,
             "description": "Caller-owned stable identity, e.g. 'f:123' or 'room:hall-1'."
           },
+          "streetIdentity": {
+            "description": "Optional shared roof, wall and bay choices within one style.",
+            "type": "string",
+            "minLength": 1
+          },
           "labels": {
             "minItems": 1,
             "type": "array",

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_WORLD_REGION,
+  REGION_WALKS,
   regionPackagePath,
   regionUrl,
+  regionWalkUrl,
   selectedRegion,
   WORLD_REGIONS,
 } from './regions.js';
@@ -53,6 +55,32 @@ describe('world region navigation', () => {
       region: 'sydney',
     });
     expect(current.searchParams.get('package')).toBe('qualla');
+  });
+
+  it.each(REGION_WALKS)('opens $label on foot with the original render budget', (walk) => {
+    const url = regionWalkUrl(
+      new URL(
+        'https://example.org/?synthetic=1&stop=lift&sky=daylight&autopilot=straight&month=12&backend=webgl&tier=0&memory=128',
+      ),
+      walk,
+    );
+    const params = url.searchParams;
+    expect(Object.fromEntries(params)).toMatchObject({
+      tier: '0',
+      memory: '128',
+      backend: 'webgl',
+      navigation: 'walk',
+      mode: 'human',
+      walkView: 'first',
+      date: walk.date,
+      weather: walk.weather,
+      yaw: String(walk.yaw),
+    });
+    for (const key of ['sky', 'month', 'stop', 'autopilot']) expect(params.has(key)).toBe(false);
+    const region = selectedRegion(params);
+    if (!region) throw new Error('missing walk region');
+    const [west, south, east, north] = region.detailBounds;
+    expect(walk.lon > west && walk.lon < east && walk.lat > south && walk.lat < north).toBe(true);
   });
 
   it('honors synthetic and custom package overrides over a region parameter', () => {

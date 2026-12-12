@@ -98,6 +98,7 @@ export {
   earthDomeSky,
   earthHazeHorizon,
   earthStreamDistance,
+  earthWeatherHaze,
   updateEarthFog,
 } from './client/atmosphere';
 export {
@@ -371,12 +372,14 @@ export {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryAdmission,
   earthLowMemoryDevice,
   earthMemoryBudget,
   earthNightBudget,
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthWorldgenCacheBytes,
@@ -430,7 +433,16 @@ export {
   isMonorailTrack,
   isRunningTrack,
 } from './client/rail';
-export { createRegionalGrass, createRegionalGroundColor } from './client/regional-ground';
+export {
+  createRegionalGrass,
+  createRegionalGroundColor,
+  earthRegionalLook,
+} from './client/regional-ground';
+export {
+  createRegionalWaterTint,
+  type RegionalWaterTint,
+  type RegionalWaterTintOptions,
+} from './client/regional-water';
 // Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
 export {
   EARTH_REPLAY_FOV,
@@ -479,6 +491,11 @@ export {
   type EarthClipSubjectKind,
   earthClipSubject,
 } from './client/replay-subject';
+export {
+  type EarthResourceReport,
+  earthResourceReport,
+  updateEarthDetail,
+} from './client/resource-report';
 export {
   type EarthRideEnd,
   type EarthRideFrame,

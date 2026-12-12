@@ -2,6 +2,23 @@ import type { TerrainSurfaceColor } from '@bendyline/molen-terrain/client';
 import { paintsGrass, type RegionalEnvironment } from '@bendyline/molen-worldgen-earth/kernel';
 import { Color } from 'three';
 
+/** Inspect the profiles beneath a camera without exposing the catalogs or their rule arrays. */
+export function earthRegionalLook(
+  environment: RegionalEnvironment | undefined,
+  x: number,
+  z: number,
+): {
+  architectureProfile: string | undefined;
+  ecologyProfile: string | undefined;
+  agricultureProfile: string | undefined;
+  shoreProfile: string | undefined;
+  wildlifeProfile: string | undefined;
+} {
+  const { architectureProfile, ecologyProfile, agricultureProfile, shoreProfile, wildlifeProfile } =
+    environment?.at(x, z) ?? {};
+  return { architectureProfile, ecologyProfile, agricultureProfile, shoreProfile, wildlifeProfile };
+}
+
 /** Palette cells remembered at once (a few tiles' worth), then forgotten together. */
 const MAX_CELLS = 16_384;
 

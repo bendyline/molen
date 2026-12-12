@@ -1,7 +1,11 @@
 import { createNightUniforms } from '@bendyline/molen-client';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
-import { createSignMaterial, signLettersMaterial } from '../../src/client/sign-material';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  createSignMaterial,
+  createStreamingSignMaterial,
+  signLettersMaterial,
+} from '../../src/client/sign-material';
 
 const compile = (material: THREE.Material) => {
   const shader = {
@@ -14,6 +18,38 @@ const compile = (material: THREE.Material) => {
 };
 
 describe('sign material at night', () => {
+  it('fetches once on the first letter draw and releases the replacement with the plates', async () => {
+    const read = vi.fn(async () => ({ width: 2, height: 3, data: new Uint8Array(6) }));
+    const failed = vi.fn();
+    const plates = await createStreamingSignMaterial(
+      'webgl',
+      read,
+      4,
+      createNightUniforms(),
+      failed,
+    );
+    const letters = signLettersMaterial(plates) as THREE.Material;
+    const shader = compile(letters);
+    const atlas = () => shader.uniforms.signAtlas?.value as THREE.Texture;
+    const blank = atlas();
+    const dropped = vi.fn();
+    blank.addEventListener('dispose', dropped);
+    expect(read).not.toHaveBeenCalled();
+    const draw = () => (letters.onBeforeRender as () => void)();
+    draw();
+    draw();
+    await Promise.resolve();
+    expect(read).toHaveBeenCalledTimes(1);
+    expect(failed).not.toHaveBeenCalled();
+    expect(dropped).toHaveBeenCalledTimes(1);
+    expect(atlas()).not.toBe(blank);
+    expect(compile(plates).uniforms.signAtlas?.value).toBe(atlas());
+    expect(shader.uniforms.signAtlasSize?.value).toEqual(new THREE.Vector2(2, 3));
+    atlas().addEventListener('dispose', dropped);
+    plates.dispose();
+    expect(dropped).toHaveBeenCalledTimes(2);
+  });
+
   it('lights plates and letters from their glow bytes over the shared night uniforms', () => {
     const night = createNightUniforms();
     const atlas = new THREE.DataTexture(new Uint8Array(4), 2, 2, THREE.RedFormat);

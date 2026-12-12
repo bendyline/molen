@@ -342,6 +342,15 @@ export class AmbientAircraft {
       seen.add(plane.id);
       const entry = this.active.get(plane.id);
       if (entry === undefined) {
+        // At 1.5 km a 20 m aeroplane spans about eight pixels at 720p. Keep the
+        // renderer's batched proxy until the approach, then retain the model for
+        // the rest of this flight to avoid switching back and forth on a turn.
+        if (scene !== undefined) {
+          const dx = (plane.pos[0] ?? 0) - scene.camera[0];
+          const dy = (plane.pos[1] ?? 0) - scene.camera[1];
+          const dz = (plane.pos[2] ?? 0) - scene.camera[2];
+          if (dx * dx + dy * dy + dz * dz > 1500 * 1500) continue;
+        }
         if (!this.missing.has(plane.type) && !this.loading.has(plane.id))
           void this.load(plane.id, plane.type);
         continue;

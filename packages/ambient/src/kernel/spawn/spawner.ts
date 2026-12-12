@@ -224,6 +224,8 @@ interface SpawnContext {
   state: { nextSeq: number; spawned: number };
   /** Each kind's weighted spawn spans, gathered once per run: the ring does not move within it. */
   candidates: Map<LaneKind, SpawnCandidates>;
+  /** A possible second walker on the last pavement, only within this spawn run. */
+  companion?: { index: number; lane: TransportLane; s: number };
 }
 
 type LaneKind = Exclude<AmbientKind, 'aircraft'>;
@@ -320,6 +322,20 @@ function spawnCandidates(ctx: SpawnContext, kind: LaneKind): SpawnCandidates {
     let w = span.lanes[cls] * (span.d1 - span.d0);
     // Spread traffic onto city streets: wide motorways would otherwise take most spawns.
     if (kind === 'car') w *= SPAWN_WEIGHT[edge.kind] ?? 1;
+    if (c.preferJunctions && (kind === 'car' || kind === 'pedestrian')) {
+      // Only reweight existing spans. Keep density, legal lanes, gaps and the
+      // observer's no-spawn cone unchanged. A tile seam is not a junction.
+      const dx = span.x - observer.x;
+      const dz = span.z - observer.z;
+      const radius = c.near + (c.far - c.near) * 0.35;
+      if (dx * dx + dz * dz < radius * radius) {
+        const approach = kind === 'car' ? 45 : 20;
+        const junction =
+          (span.d0 < approach && (net.node(edge.from)?.edges.length ?? 0) >= 3) ||
+          (edge.path.length - span.d1 < approach && (net.node(edge.to)?.edges.length ?? 0) >= 3);
+        w *= junction ? 6 : 2;
+      }
+    }
     weights.push(w);
     edges.push(edge);
     total += w;
@@ -338,6 +354,8 @@ function spawnOne(ctx: SpawnContext, kind: AmbientKind): boolean {
   const { spans, edges, weights, total } = spawnCandidates(ctx, kind);
   if (total <= 0) return false;
   const types = env.types[kind === 'pedestrian' ? 'pedestrian' : kind];
+  const companion = kind === 'pedestrian' ? ctx.companion : undefined;
+  if (companion) delete ctx.companion;
   for (let attempt = 0; attempt < 6; attempt++) {
     let pick = rng.next() * total;
     let index = 0;
@@ -345,18 +363,22 @@ function spawnOne(ctx: SpawnContext, kind: AmbientKind): boolean {
       pick -= weights[index] as number;
       index++;
     }
+    // Spend the next ordinary spawn opportunity on a companion. Keep the same
+    // ring, gaps, visibility checks, legal lane and budget. Retry alone if blocked.
+    const pair = attempt === 0 ? companion : undefined;
+    if (pair) index = pair.index;
     const span = spans[index];
     const edge = edges[index];
     if (span === undefined || edge === undefined) continue;
     const candidates = edge.lanes
       .map((id) => net.lane(id))
       .filter((l): l is TransportLane => l !== undefined && l.class === cls);
-    const lane = candidates[rng.int(candidates.length)];
+    const lane = pair?.lane ?? candidates[rng.int(candidates.length)];
     if (lane === undefined) continue;
     const seq = ctx.state.nextSeq;
     const seed = fmix32(seq ^ env.seed);
     const d = span.d0 + rng.next() * (span.d1 - span.d0);
-    const s = laneCoordinate(lane, edge, d);
+    const s = pair?.s ?? laneCoordinate(lane, edge, d);
     const sample = sampleLaneBody(lane, edge, s, laneSample());
     const available =
       kind === 'car' && env.carsAt
@@ -411,6 +433,15 @@ function spawnOne(ctx: SpawnContext, kind: AmbientKind): boolean {
           clear = false;
     if (!clear) continue;
     createLaneAgent(ctx, kind, lane, edge, s, seed, vehicle, length, width, makeUp);
+    if (
+      kind === 'pedestrian' &&
+      c.preferJunctions &&
+      !pair &&
+      edge.class === 'road' &&
+      s > 4 &&
+      unit01(seed, 319) < 0.45
+    )
+      ctx.companion = { index, lane, s: s - 2.65 };
     return true;
   }
   return false;

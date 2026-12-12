@@ -845,6 +845,51 @@ describe('surface styles', () => {
     expect(stats(plain).streetFurniture).toBe(0);
   });
 
+  it('joins both wires to each crossarm around a bend on sloping ground', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.transportation.push({
+      class: 'major_road',
+      subclass: 'tertiary',
+      lines: [
+        [
+          [0.05, 0.25],
+          [0.5, 0.25],
+          [0.85, 0.75],
+        ],
+      ],
+    });
+    const object = createTerrainSurfaceObject(tile, context());
+    const boxes = object.getObjectByName('surface:street-fixtures') as THREE.InstancedMesh;
+    const matrix = new THREE.Matrix4();
+    const arms: THREE.Matrix4[] = [];
+    const ends: THREE.Vector3[] = [];
+    for (let i = 0; i < boxes.count; i++) {
+      boxes.getMatrixAt(i, matrix);
+      const size = new THREE.Vector3().setFromMatrixScale(matrix);
+      if (Math.abs(size.z - 1.7) < 0.001 && Math.abs(size.y - 0.1) < 0.001)
+        arms.push(matrix.clone());
+      if (Math.abs(size.x - 0.03) < 0.001 && Math.abs(size.y - 0.03) < 0.001)
+        for (const z of [-0.5, 0.5]) ends.push(new THREE.Vector3(0, 0, z).applyMatrix4(matrix));
+    }
+    expect(arms.length).toBeGreaterThan(3);
+    arms.forEach((arm, i) => {
+      for (const side of [-1, 1]) {
+        const pin = new THREE.Vector3(0, 0, (side * 0.65) / 1.7).applyMatrix4(arm);
+        const attached = ends.filter((end) => end.distanceTo(pin) < 0.001);
+        expect(attached).toHaveLength(i === 0 || i === arms.length - 1 ? 1 : 2);
+        const next = arms[i + 1];
+        if (next) {
+          // Only the middle dips, and the two halves meet there.
+          const other = new THREE.Vector3(0, 0, (side * 0.65) / 1.7).applyMatrix4(next);
+          const middle = pin.lerp(other, 0.5);
+          middle.y -= 0.3;
+          expect(ends.filter((end) => end.distanceTo(middle) < 0.001)).toHaveLength(2);
+        }
+      }
+    });
+    disposeTerrainSurfaceObject(object);
+  });
+
   it('puts mailboxes and bins behind the sidewalks of residential streets in residential land', () => {
     const tile = fixture();
     tile.buildings = [];

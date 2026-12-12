@@ -34,8 +34,11 @@ export interface WorkerScopeLike {
 }
 
 /** Bind the generation protocol to a worker scope (or any message port). */
-export function installWorldgenWorker(scope: WorkerScopeLike): WorldgenWorkerHandler {
-  const handler = createWorldgenWorkerHandler(scope);
+export function installWorldgenWorker(
+  scope: WorkerScopeLike,
+  readPacket?: Parameters<typeof createWorldgenWorkerHandler>[1],
+): WorldgenWorkerHandler {
+  const handler = createWorldgenWorkerHandler(scope, readPacket);
   scope.addEventListener('message', (event) => {
     const message = event.data as WorldgenWorkerRequest | undefined;
     if (message === undefined || typeof message !== 'object' || !('kind' in message)) return;

@@ -5,6 +5,7 @@ import {
   type WeatherData,
   weatherProfile,
 } from '@bendyline/molen-client';
+import { earthWeatherHaze } from '@bendyline/molen-earth/client';
 import { Weather, type World } from '@bendyline/molen-kernel/world';
 import {
   type CloudSheetData,
@@ -93,6 +94,8 @@ export function createWeatherControls(
   update(seconds: number): void;
   /** Snow lying on the ground now, for the ground materials. */
   snowCover(): SnowCoverData | undefined;
+  /** Published data, without resolving or cloning the full cloud deck per frame. */
+  weather(): WeatherData;
   /** The weather clock the last update drew clouds and precipitation at, seconds. */
   seconds(): number;
 } {
@@ -111,6 +114,8 @@ export function createWeatherControls(
   const publish = (next: WeatherData): void => {
     data = next;
     renderer.setWeather(data);
+    if (renderer.backend === 'webgl' && params.get('sky') !== 'daylight')
+      renderer.setHaze(earthWeatherHaze(data));
     if (first) {
       world.spawnRaw({ weather: data }, 'world-weather');
       first = false;
@@ -121,7 +126,7 @@ export function createWeatherControls(
     // The weather-free daylight path keeps its bare ground unless snow is asked for by name.
     const cover = snowCoverChoice(params.get('snow') ?? '');
     if (cover !== undefined) publish({ snowCover: cover });
-    return { update() {}, snowCover: () => cover, seconds: () => 0 };
+    return { update() {}, snowCover: () => cover, weather: () => data, seconds: () => 0 };
   }
   // `?snow=1200` may name a line the list does not offer.
   const requested = params.get('snow') ?? String(options.snowLevel ?? 'off');
@@ -241,6 +246,7 @@ export function createWeatherControls(
       status.dataset.effects = JSON.stringify(renderer.weather?.stats);
     },
     snowCover: () => data.snowCover,
+    weather: () => data,
     seconds: () => weatherSeconds,
   };
 }

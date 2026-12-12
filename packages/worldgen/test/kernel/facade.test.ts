@@ -143,7 +143,7 @@ describe('facades', () => {
         expect(x > opening.start && x < opening.end && y < opening.top).toBe(false);
       }
       expect(Math.min(...mesh.positions.filter((_, i) => i % 3 === 2))).toBeCloseTo(
-        relief ? -0.14 : -0.045,
+        relief ? -0.22 : -0.045,
       );
     }
   });
@@ -287,6 +287,23 @@ describe('facades', () => {
     }, 0);
     expect(result.facade?.storefronts).toBe(4);
     expect(result.facade?.windows).toBe(expectedWindows);
+    // One quad per ribbon regardless of the gradient. Coarse glass stays uniform.
+    const panes = (mesh: MeshBuffers) => mesh.groups.filter((g) => g.slot === 'window');
+    const flat = build(doc, { simplified: true }).buffers;
+    expect(panes(result.buffers)).toHaveLength(1);
+    expect(panes(result.buffers)[0]?.count).toBe(8 * 6);
+    const reds = (mesh: MeshBuffers) => {
+      const glass = panes(mesh)[0];
+      if (!glass) throw new Error('missing glass');
+      return new Set(
+        Array.from(
+          mesh.indices.slice(glass.start, glass.start + glass.count),
+          (vertex) => mesh.colors[vertex * 3],
+        ),
+      );
+    };
+    expect(reds(result.buffers).size).toBeGreaterThan(1);
+    expect(reds(flat).size).toBe(1);
     const seamed = build(doc, {
       request: {
         identity: 'f:2',

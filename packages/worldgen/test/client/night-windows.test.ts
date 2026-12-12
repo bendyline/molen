@@ -1,6 +1,7 @@
 import { NIGHT_SCHEDULE_CLASSES } from '@bendyline/molen-client';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { BuildingDetailBudget } from '../../src/client/building-detail';
 import { createBuildingDetailLod } from '../../src/client/building-lod';
 import { createVertexColorMaterialSet } from '../../src/client/materials';
 import {
@@ -64,6 +65,64 @@ function windows() {
 }
 
 describe('night window layers', () => {
+  it('lets constrained views release distant glass without replacing a single building', () => {
+    const materials = createVertexColorMaterialSet();
+    const night = new NightWindowLighting();
+    materials.nightWindows = night;
+    const buildings = new BuildingDetailBudget();
+    const root = createBuildingDetailLod(windows(), materials, materials.materialFor('wall', ''), {
+      buildings,
+      viewportHeight: 1080,
+      maxPixelError: 1,
+      fadeMilliseconds: 0,
+    });
+    root.updateMatrixWorld(true);
+    // The wall sits just across z=0 in a neighboring cell without windows.
+    const lod = root.children.find((child) => child.position.z === 0) as THREE.LOD;
+    const local = lod.children[0] as THREE.Mesh;
+    const geometry = local.geometry;
+    const camera = new THREE.PerspectiveCamera(60);
+    camera.position.copy(lod.position).add(new THREE.Vector3(0, 0, 300));
+    camera.updateMatrixWorld();
+    lod.update(camera);
+    expect(lod.getCurrentLevel()).toBe(0);
+    expect(lod.userData.walkCollisionLevel).toBe(0);
+    expect(buildings.update(0, 0, 0, root).size).toBe(0);
+    expect(local.children).toHaveLength(0);
+    buildings.update(1, 1, 10, root);
+    expect(buildings.stats().litCells).toBe(1);
+    const emitted = (local.children[0] as THREE.Mesh).geometry;
+    const disposed = vi.spyOn(emitted, 'dispose');
+    buildings.update(1, 1, 100, root);
+    expect(buildings.pressured).toBe(false);
+    buildings.update(1, 1, 300, root);
+    lod.update(camera);
+    expect(lod.getCurrentLevel()).toBe(1);
+    buildings.update(1, 1, 320, root);
+    buildings.update(1, 1, 340, root);
+    expect(disposed).toHaveBeenCalledTimes(1);
+    expect(local.children).toHaveLength(0);
+    expect(local.geometry).toBe(geometry);
+    buildings.update(0.6, 1, 400, root);
+    buildings.update(0.8, 1, 2400, root);
+    expect(buildings.pressured).toBe(true);
+    buildings.update(0.5, 1, 2500, root);
+    buildings.update(0.5, 1, 4501, root);
+    buildings.update(0.5, 1, 4517, root);
+    expect(buildings.stats()).toMatchObject({
+      litCells: 1,
+      built: 2,
+      released: 1,
+      pressured: false,
+    });
+    expect((local.children[0] as THREE.Mesh).geometry).not.toBe(emitted);
+    disposeWorldgenObject(root);
+    expect(buildings.stats().windowCells).toBe(0);
+    expect(buildings.stats().litCells).toBe(0);
+    expect(disposed).toHaveBeenCalledTimes(1);
+    materials.dispose?.();
+    night.dispose();
+  });
   it('recognizes existing shared glass metadata before replacing its daytime material', async () => {
     const night = new NightWindowLighting();
     const materials = createVertexColorMaterialSet();
@@ -477,7 +536,7 @@ describe('night window layers', () => {
     const material = night.material as THREE.MeshBasicMaterial;
     expect(material.defines).toEqual({ MOLEN_FOG_DIMS: '' });
     expect(material.blending).toBe(THREE.AdditiveBlending);
-    expect(material.customProgramCacheKey()).toBe('worldgen-night-windows@4');
+    expect(material.customProgramCacheKey()).toBe('worldgen-night-windows@5');
     const shader = {
       uniforms: {},
       vertexShader: '#include <begin_vertex>',

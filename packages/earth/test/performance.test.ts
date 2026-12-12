@@ -15,6 +15,7 @@ import {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthWorldgenCacheBytes,
@@ -23,6 +24,17 @@ import {
 const MIB = 1024 * 1024;
 
 describe('earth device detail policy', () => {
+  it('paces constrained frames and parks the smallest resizable shadow map', () => {
+    expect(earthShadowReservation('webgl', true)).toBe('low');
+    expect(earthShadowReservation('webgl', false)).toBe('high');
+    expect(earthShadowReservation('webgpu', true)).toBe('high');
+    const governor = createEarthAdmissionGovernor('webgl', true);
+    expect(governor.sample(1, 16)).toBeUndefined();
+    const slower = governor.sample(1, 200);
+    expect(slower).toEqual(earthLowMemoryAdmission('webgl', 35));
+    expect(slower?.backlog).toBeUndefined();
+    expect(governor.spare).toBe(false);
+  });
   it.each([
     'economy',
     'balanced',
@@ -301,6 +313,15 @@ describe('earth terrain cache budget', () => {
       // Half for ground left behind, so a larger budget shows more rather than hides more.
       expect(budget.maxHiddenBytes).toBe(384 * MIB);
     }
+  });
+
+  it('reserves room for incoming layers only on the low-memory profile', () => {
+    const base = earthPerformanceTier(0).terrain;
+    const constrained = earthTerrainBudget(base, 128 * MIB, true);
+    expect(constrained.reserveForLoads).toBe(true);
+    expect(constrained.maxHiddenBytes).toBe(32 * MIB);
+    expect(constrained.maxSelectedTiles).toBe(base.maxSelectedTiles);
+    expect(earthTerrainBudget(base, 128 * MIB).reserveForLoads).toBeUndefined();
   });
 
   it('never lowers a preset below its own limits', () => {

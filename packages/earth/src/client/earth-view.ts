@@ -134,10 +134,12 @@ import {
   sampleTerrainTunnel,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRain,
   setTerrainWaterTime,
   type TerrainPyramidBudget,
   type TerrainPyramidHeightSource,
   type TerrainPyramidStream,
+  type TerrainPyramidStreamPressure,
   type TerrainPyramidTileLayer,
   type TerrainPyramidView,
   type TerrainQualityPreset,
@@ -157,10 +159,10 @@ import {
   worldToWgs84,
 } from '@bendyline/molen-terrain/kernel';
 import {
+  BuildingDetailBudget,
   createNightWindowMaterialAsync,
   createScatterMaterialAsync,
-  createSignAtlasTexture,
-  createSignMaterialAsync,
+  createStreamingSignMaterial,
   type ScreenSpaceLodPolicy,
   type StructureStreamingOptions,
   type StructureStreamingStats,
@@ -219,6 +221,7 @@ import {
   earthDomeSky,
   earthHazeHorizon,
   earthSunDirection,
+  earthWeatherHaze,
   updateEarthFog,
 } from './atmosphere';
 import { type EarthCredit, earthCredits, regionalEarthAttribution } from './attribution';
@@ -274,7 +277,7 @@ import {
 } from './locator';
 import {
   EARTH_EXPOSURE,
-  EARTH_HAZE,
+  type EARTH_HAZE,
   EARTH_LIGHTING,
   EARTH_SHADOW_CASTER_HEIGHT,
   EARTH_SKY_DOME,
@@ -319,6 +322,7 @@ import {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthWorldgenCacheBytes,
@@ -342,9 +346,18 @@ import {
   type EarthPrefetchStats,
 } from './prefetch';
 import { createEarthTilePreloader } from './preload';
-import { createRegionalGrass, createRegionalGroundColor } from './regional-ground';
+import {
+  createRegionalGrass,
+  createRegionalGroundColor,
+  earthRegionalLook,
+} from './regional-ground';
 import { createRegionalWaterTint } from './regional-water';
 import { earthClipRidden } from './replay-subject';
+import {
+  type EarthResourceReport,
+  earthResourceReport,
+  updateEarthDetail,
+} from './resource-report';
 import {
   type EarthRideEnd,
   type EarthRideFrame,
@@ -1124,10 +1137,10 @@ export interface EarthVehicleSpec {
 }
 
 /** One part's damage, as molen keeps it: how whole it is (0–1) and whether it broke off. */
-export interface EarthVehiclePartDamage {
+export type EarthVehiclePartDamage = {
   integrity: number;
   detached: boolean;
-}
+};
 
 /** Damage to put on an owned vehicle as it is placed ({@link EarthVehicleSpec.damage}). */
 export interface EarthVehicleDamageState {
@@ -1426,6 +1439,8 @@ export interface EarthViewEvents {
 
 export interface EarthViewStats {
   mode: EarthViewMode;
+  /** Regional profiles beneath the camera and the current base water color, sampled on demand. */
+  regionalLook?: ReturnType<typeof earthRegionalLook> & { water: string };
   frames: number;
   /** The performance level (0-5) the view is drawn at: resolution, shadows, clouds, ambient life. */
   qualityLevel: number;
@@ -1447,6 +1462,10 @@ export interface EarthViewStats {
    * above 1.25 for two) gives a world level up for the rest of the session.
    */
   memoryPressure: number;
+  /** Tracked terrain buffers and current cache ceiling. Excludes GPU copies, host and worker heaps. */
+  terrainMemory?: TerrainPyramidStreamPressure;
+  /** Optional on-demand resource census. See stats({ resources: true }). */
+  resources?: EarthResourceReport;
   displayedTiles: number;
   loadingTiles: number;
   /** Future-view tiles selected for preparation, and those ready for arrival. */
@@ -1798,7 +1817,9 @@ export interface EarthView {
    * times a second, not every frame.
    */
   readiness(options?: { radius?: number }): EarthViewReadiness;
-  stats(): EarthViewStats;
+  stats(query?: { resources?: boolean }): EarthViewStats;
+  /** Trim optional warm terrain for an upcoming allocation. Release in a finally block. */
+  reserveMemory(bytes: number): () => void;
   /** Byte cache counters (hits, network requests, stored bytes) and prefetch progress. */
   cacheStats(): EarthCacheStats;
   /**
@@ -2359,7 +2380,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // at High an RGBA8 target and a float depth texture of 4096 squared, 128 MiB of GPU memory
     // a phone at Low or Medium never draws into. The low-memory profile reserves 1024 (8 MiB).
     if (shadowsOn) {
-      renderer.setShadowQuality(lowMemory && renderer.backend === 'webgl' ? 'low' : 'high');
+      renderer.setShadowQuality(earthShadowReservation(renderer.backend, lowMemory));
       renderer.setShadowQuality('off');
     }
     // The haze takes the dome's horizon as drawn, unless the host names a color of its own.
@@ -2373,7 +2394,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     renderer.scene.fog = fog;
     // Aerial perspective over the linear fog, which then only closes the streamed edge.
     const hazed = renderer.backend === 'webgl' && options.style?.haze !== false;
-    renderer.setHaze(hazed ? { ...EARTH_HAZE, ...(options.style?.haze || {}) } : undefined);
+    const applyHaze = (data: WeatherData | undefined): void =>
+      renderer.setHaze(
+        hazed ? { ...earthWeatherHaze(data), ...(options.style?.haze || {}) } : undefined,
+      );
+    applyHaze(options.weather);
     // The camera lens asked for (`cameraLens`), drawn while the level allows it; see the frame
     // loop for its focus and how far it has come in.
     let lensWanted: Required<LensSettings> | undefined;
@@ -2424,7 +2449,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
      */
     const rearmSkyShadows = (): void => {
       if (!shadowsOn) return;
-      renderer.setShadowQuality(lowMemory && renderer.backend === 'webgl' ? 'low' : 'high');
+      renderer.setShadowQuality(earthShadowReservation(renderer.backend, lowMemory));
       renderer.setShadowQuality(shadowQuality());
     };
     /** The style's fixed sky again (the clock was turned off). */
@@ -2541,17 +2566,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       (options.signNames !== 'generic' || wantPlates)
     ) {
       try {
-        const texture = createSignAtlasTexture(await signAtlas());
-        const material = await createSignMaterialAsync(
+        const material = await createStreamingSignMaterial(
           renderer.backend,
-          texture,
+          signAtlas,
           signGlyphs.distanceRange,
           renderer.night,
+          (error) => report(error, 'storefront names'),
         );
-        disposers.push(() => {
-          material.dispose();
-          texture.dispose();
-        });
+        disposers.push(() => material.dispose());
         if (options.signNames !== 'generic') signMaterial = material;
         if (wantPlates) plateMaterial = material;
       } catch (error) {
@@ -2626,6 +2648,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     }
 
     const lodPolicy: ScreenSpaceLodPolicy = {
+      ...(lowMemory ? { buildings: new BuildingDetailBudget() } : {}),
       viewportHeight: height,
       maxPixelError: tier.objectPixelError,
     };
@@ -4016,7 +4039,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       keysConsole?.setVisible(steered);
       renderer.setCameraClip(mode === 'orbit' ? 1 : mode === 'observe' ? 0.5 : 0.05, 500_000);
     };
-    const enterWalk = (x: number, z: number, yaw: number): void => {
+    let suggestedYaw: number | undefined;
+    const enterWalk = (x: number, z: number, yaw: number, suggest = false): void => {
+      suggestedYaw = suggest ? yaw : undefined;
       // Placed on foot somewhere: whoever was under the canopy is not any more.
       if (chute?.parachute.active === true) dropParachute();
       leavePortals();
@@ -4452,7 +4477,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             reanchor(at);
           } else {
             const [x, z] = toWorld(at.latitude, at.longitude);
-            enterWalk(x, z, facing - Math.PI / 2);
+            enterWalk(x, z, facing - Math.PI / 2, at.heading === undefined);
           }
         } else if (left !== undefined && mode === 'drive') {
           // Over a boat's side the driver lands in the water, afloat.
@@ -4696,7 +4721,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const at = entry.at as EarthPlace;
         pending = undefined;
         const [x, z] = toWorld(at.latitude, at.longitude);
-        enterWalk(x, z, entry.heading - Math.PI / 2);
+        enterWalk(x, z, entry.heading - Math.PI / 2, entry.at?.heading === undefined);
         return;
       }
       const ground = groundHeight(entry.x, entry.z);
@@ -5458,7 +5483,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           return;
         }
         const [x, z] = toWorld(at.latitude, at.longitude);
-        enterWalk(x, z, (at.heading ?? compass(look.yaw + Math.PI / 2)) - Math.PI / 2);
+        enterWalk(
+          x,
+          z,
+          (at.heading ?? compass(look.yaw + Math.PI / 2)) - Math.PI / 2,
+          at.heading === undefined,
+        );
       },
       pose() {
         if (mode !== 'walk' || pending !== undefined) return undefined;
@@ -6273,12 +6303,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let gpuTimer = automatic ? renderer.createGpuTimer?.() : undefined;
     disposers.push(() => gpuTimer?.dispose());
     let workMs = 0;
-    const admissionGovernor = createEarthAdmissionGovernor(renderer.backend);
+    const admissionGovernor = createEarthAdmissionGovernor(renderer.backend, lowMemory);
     /** The admission limits are the arrival budget (see `earthArrivalAdmission`). */
     let admissionArriving = false;
-    // The low-memory profile's paced budget: the smoothed frame time and the limit last set.
-    let pacedFrameMs = 1000 / 60;
-    let pacedMilliseconds: number | undefined = 2;
     let heldLevel: number | undefined;
     let heldReason: AdaptiveQualityReason | undefined;
     // The view's arrival (SETTLE_MAX_MS): which stack is settling, since when, and whether its
@@ -6473,7 +6500,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         collision.update(current.stream.object, walker.feet.x, walker.feet.z);
         const groundCollision = new WalkCollision({ ignoreVehicles: true });
         groundCollision.update(current.stream.object, walker.feet.x, walker.feet.z);
-        walker.place(collision, groundHeight, groundCollision);
+        if (walker.place(collision, groundHeight, groundCollision)) {
+          // A turn made by the player while waiting for ground takes priority.
+          if (suggestedYaw === look.yaw) look.yaw = walker.openHeading(collision, look.yaw);
+          suggestedYaw = undefined;
+        }
       }
       if (ride && current.worldgen?.requestStorey(ride.identity, ride.level)) {
         walker.feet.y = (ride.floors[ride.level] as number) + 0.02;
@@ -7060,6 +7091,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Screens change slides on the signals' clock (which playback and frozen views hold).
       renderer.setNight({ factor: night, seconds: signalSeconds });
       current.worldgen?.setNightFactor(night);
+      if (lodPolicy.buildings && current.worldgen)
+        updateEarthDetail(
+          lodPolicy.buildings,
+          current.stream,
+          renderer.admission,
+          night,
+          performance.now(),
+          memoryBudget,
+        );
       current.surface.setNightFactor(night);
       // Read by the next frame's aircraft and traffic, posed before this point.
       current.aircraft?.setNightFactor(night);
@@ -7074,7 +7114,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // A lit city's glow on its own horizon, haze and cloud bases.
       renderer.sky?.setSkyGlow(current.nightLighting.cityGlow);
       current.airportLights?.update(view.position, night);
-      updateEarthFog(fog, current.viewDistance, view.position[1], hazed);
+      updateEarthFog(
+        fog,
+        current.viewDistance,
+        view.position[1],
+        hazed,
+        options.style?.haze === false ? undefined : weather?.atmosphere?.relativeHumidity,
+      );
     };
     /** Water on the world's clock, the ground's origin and snow line, then the frame itself. */
     const sceneryDraw = (current: EarthStack | undefined): void => {
@@ -7090,10 +7136,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           seconds,
         );
       }
-      setTerrainWaterTime(water, current ? current.world.tick * current.world.dt : 0, [
-        origin[0],
-        origin[2],
-      ]);
+      const rain = weather?.precipitation;
+      const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
+      const seconds = current ? current.world.tick * current.world.dt : 0;
+      setTerrainWaterTime(water, seconds, [origin[0], origin[2]], intensity);
+      setTerrainPavementRain(pavementMaterial, intensity, seconds);
       for (const material of groundMaterials) {
         setTerrainGroundOrigin(material, [origin[0], origin[2]]);
         // Every frame, as the origin is: the snow line is drawn in rendered height.
@@ -7299,6 +7346,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (recordedWeather !== weather) {
         weather = recordedWeather;
         renderer.setWeather(recordedWeather);
+        applyHaze(recordedWeather);
       }
       playbackSky(clip.environment(t));
       const next = playing.pose({ toWorld, groundHeight });
@@ -7987,14 +8035,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // holds until it settles; the governor's measured choice applies again from then.
       const arriving = settleSince !== undefined;
       if (lowMemory) {
-        // No arrival budget on a page short of memory: a steady share of the frame instead
-        // (see earthLowMemoryAdmission).
-        pacedFrameMs += (Math.min(250, frameMs) - pacedFrameMs) * 0.1;
-        const paced = earthLowMemoryAdmission(renderer.backend, pacedFrameMs);
-        if (paced.maxMilliseconds !== pacedMilliseconds) {
-          pacedMilliseconds = paced.maxMilliseconds;
-          renderer.admission.setLimits(paced);
-        }
+        if (admission !== undefined) renderer.admission.setLimits(admission);
       } else if (arriving !== admissionArriving) {
         admissionArriving = arriving;
         renderer.admission.setLimits(
@@ -8530,17 +8571,45 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           models,
         };
       },
-      stats() {
+      reserveMemory(bytes) {
+        const release = renderer.admission.reserve(bytes);
+        try {
+          if (bytes > 0) stack?.stream.refreshMemoryUsage(new Set());
+          return release;
+        } catch (error) {
+          release();
+          throw error;
+        }
+      },
+      stats(query) {
         const streamStats = stack?.stream.stats();
+        const terrainMemory = stack?.stream.pressure();
         const renderStats = renderer.stats();
         return {
           mode,
           frames,
           qualityLevel: level,
           worldQualityLevel: worldLevel,
+          regionalLook: {
+            ...earthRegionalLook(stack?.worldgen?.environment, pose.position[0], pose.position[2]),
+            water: `#${water.color.getHexString()}`,
+          },
           qualityCalibrating: automatic && !calibrated,
           ...(qualityReason !== undefined ? { qualityReason } : {}),
-          memoryPressure: (stack?.stream.pressure().displayedBytes ?? 0) / memoryBudget,
+          memoryPressure: (terrainMemory?.displayedBytes ?? 0) / memoryBudget,
+          ...(terrainMemory ? { terrainMemory } : {}),
+          ...(query?.resources
+            ? {
+                resources: earthResourceReport({
+                  renderer,
+                  canvas,
+                  terrain: terrainMemory,
+                  worldgenCacheBytes: stack?.worldgen?.stats().cache?.bytes,
+                  semanticCache: sharedWorkers?.semanticCache,
+                  buildings: lodPolicy.buildings,
+                }),
+              }
+            : {}),
           displayedTiles: streamStats?.displayed ?? 0,
           loadingTiles: (streamStats?.loading ?? 0) + (streamStats?.loadingLayers ?? 0),
           preloadingTiles: streamStats?.preloading ?? 0,
@@ -8635,6 +8704,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       setWeather(next) {
         weather = next;
         renderer.setWeather(next);
+        applyHaze(next);
         const world = stack?.world;
         if (world === undefined) return;
         if (next === undefined) {

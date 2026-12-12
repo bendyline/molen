@@ -246,6 +246,13 @@ the root and paler at the tip. Tufts draw at three levels: 22 narrow bent blades
 straight ones to 26 m, and 7 broad ones beyond. Short grass reaches less far than tall grass.
 They cast no shadows and take no part in walk collision.
 
+The nearest tuft has a tall center and broader outer blades that bend across one another.
+Its shoulder and tip share the same triangles at every bend, for 132, 28 and 14 triangles
+per tuft across the three levels. The ground material and `terrainGroundTurfColor` share
+the same muted green tint so the blades fade into the ground. Regional dry grass and straw
+keep their warm colors. For a matched review, compare an unmown verge with a sports field
+in the same light. The sports field shows just the ground material.
+
 The mask grows grass over a tunnel, as the hill over a bore grows it, and scatter plants it
 there too. Where a bore lies under less ground than its roof's depth (its portals' mouths, an
 open cutting), the terrain cuts the drawn ground away down to it, and nothing planted stands
@@ -459,10 +466,22 @@ are built in masonry): a slender shaft is a bell tower or a minaret. See
 party walls, businesses and religion are read from the map.
 Homes, attached homes, apartments, commercial buildings and towers each have three weighted
 recipes per family: base, compact facade, and open facade. Civic, industrial and farm buildings
-and places of worship, which stand alone in a street, have one. Stable building
-identity selects their window/bay rhythm, roof weighting, eaves, parapets and supported facade
-details. The facade names do not resize the mapped building. Explicit original recipe IDs remain
-available, and identity-free selection keeps the base recipe.
+and places of worship, which stand alone in a street, have one. The facade names do not resize the
+mapped building. Explicit recipe IDs remain available, and identity-free selection keeps the base recipe.
+
+On Earth, about 62% of ordinary mapped buildings take the weighted facade variant in common
+with nearby buildings of the same use. Staggered 144 × 108 m cells approximate a block.
+The cells follow world coordinates across tile boundaries. A shared `streetIdentity` lets
+buildings of the same style draw related roof forms, wall and trim materials, palette entries
+and bay spacing. Each plan still has to qualify for its roof. Each building keeps its own
+height, slight color variation, window openings, door paint and props. Inferred lots keep
+their existing choice of style. A host map override keeps its own identity and colors.
+
+Distant shells use the same grouping with a bounded set of representative colors for each
+style. The colors are approximate when the map combines several footprints. To test a region,
+compare a few streets in different towns that select the same `architectureProfile` and one
+street outside it. In a standalone worldgen batch, give neighboring requests the same
+`streetIdentity` to share construction choices. Leave it out for independent draws.
 
 For inferred vacant lots, the family's `lots` pattern first decides whether a block is rows at
 the street or houses in yards (rows in most of the world, by a share and a rhythm per family;

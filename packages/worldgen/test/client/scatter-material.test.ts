@@ -24,13 +24,11 @@ describe('scatter material', () => {
     expect(shader.vertexShader).toContain(`attribute float ${SCATTER_CANOPY_ATTRIBUTE};`);
     expect(shader.vertexShader).toContain('vScatterLocal = transformed;');
     // The factor is told whether the surface is a foliage mass, by its atlas coordinate.
-    expect(shader.fragmentShader).toContain(
-      'diffuseColor.rgb *= scatterFactor( step( 0.94, vMapUv.x ) * step( 0.7, vMapUv.y ) );',
-    );
+    expect(shader.fragmentShader).toContain('diffuseColor.rgb *= scatterFactor( vMapUv );');
     // Crowns and props take the weather's lying snow, thinner than a roof does; the mark is part
     // of the key, so a WebGPU build is not shared with an unmarked material.
     expect(material.customProgramCacheKey()).toBe(
-      'worldgen-scatter@6|molen-snow-cover:0.8:-0.05,0.55',
+      'worldgen-scatter@8|molen-snow-cover:0.8:-0.05,0.55',
     );
     expect(snowCoverAmount(material)).toBe(0.8);
     material.dispose();

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { createOverzoomTerrainSemanticSource } from '../src/semantic-overzoom';
 import {
   composeTerrainSemanticTile,
+  createTerrainSemanticReader,
   deriveTerrainSemanticTileContentHash,
   deriveTerrainSemanticTilePacket,
   keepTerrainSemanticTile,
@@ -20,6 +21,76 @@ import {
 } from '../src/semantic-types';
 
 describe('semantic tile packets', () => {
+  it('shares decoded source features across roles but isolates edits and point changes', () => {
+    const source = createEmptyTerrainSemanticTile();
+    source.buildings.push({
+      polygons: [
+        {
+          outer: [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+          ],
+        },
+      ],
+      height: 7,
+    });
+    const packet = packTerrainSemanticTile(source);
+    const cache = createTerrainSemanticReader();
+    const first = cache.read(structuredClone(packet));
+    expect(
+      cache.read({ ...structuredClone(packet), edits: [{ buildings: [] }] }).buildings,
+    ).toEqual([]);
+    const second = cache.read(structuredClone(packet));
+    expect(second).not.toBe(first);
+    expect(second.buildings[0]).toBe(first.buildings[0]);
+    const next = structuredClone(packet);
+    next.points[0] = -0;
+    expect(cache.read(next).buildings[0]?.polygons[0]?.outer[0]?.[0]).toBe(-0);
+    expect(cache.stats()).toMatchObject({ entries: 2, hits: 2, misses: 2 });
+    cache.clear();
+    expect(cache.stats()).toMatchObject({ entries: 0, bytes: 0 });
+    const tiny = createTerrainSemanticReader(1);
+    expect(tiny.read(packet)).toEqual(source);
+    expect(tiny.stats().bytes).toBe(0);
+  });
+  it('bounds the shared source cache by both byte charge and recency', () => {
+    const packets = Array.from({ length: 13 }, (_, i) => {
+      const tile = createEmptyTerrainSemanticTile();
+      tile.buildings.push({
+        height: 10 + i,
+        polygons: [
+          {
+            outer: [
+              [0, 0],
+              [1, 0],
+              [1, 1],
+            ],
+          },
+        ],
+      });
+      return packTerrainSemanticTile(tile);
+    });
+    const first = packets[0];
+    const second = packets[1];
+    if (!first || !second) throw new Error('Missing fixture');
+    const cache = createTerrainSemanticReader();
+    for (const p of packets.slice(0, 12)) cache.read(p);
+    const cost = cache.stats().bytes / 12;
+    cache.read(first);
+    for (const p of packets.slice(12)) cache.read(p);
+    cache.read(first);
+    cache.read(second);
+    expect(cache.stats()).toMatchObject({ entries: 12, hits: 2, misses: 14 });
+    const one = createTerrainSemanticReader(cost);
+    one.read(first);
+    one.read(second);
+    one.read(first);
+    expect(one.stats()).toEqual({ entries: 1, hits: 0, misses: 3, bytes: cost, peakBytes: cost });
+    one.clear();
+    expect(one.stats()).toMatchObject({ entries: 0, bytes: 0, peakBytes: cost });
+  });
+
   it('keeps a tile as its packet, decoding it afresh once the tile is collected', async () => {
     setFlagsFromString('--expose-gc');
     const gc = runInNewContext('gc') as () => void;

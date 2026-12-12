@@ -24,7 +24,7 @@ import {
   unit01,
   type Vec2,
 } from '@bendyline/molen-worldgen/kernel';
-import { identityFor } from './building-identity';
+import { identityFor, streetIdentityFor } from './building-identity';
 import { applyDeclaredBuildingUse } from './building-use';
 import { buildingLabels, contextLabelAt } from './labels';
 import { isMapOverrideFeature } from './map-override-tags';
@@ -150,6 +150,7 @@ export function distantBuildingLooks(
   const size = geom.size;
   const samples = options.samples ?? new Map<string, (DistantLook | undefined)[]>();
   interface Cell {
+    regional: boolean;
     rules: readonly StyleRule[];
     bounds: RuleBounds;
     /** The rule each kind of building matched (null: none, the fallback style). */
@@ -160,12 +161,18 @@ export function distantBuildingLooks(
     const key = `${Math.floor(x / RULE_CELL)},${Math.floor(z / RULE_CELL)}`;
     let cell = cells.get(key);
     if (cell === undefined) {
+      const selection = environment?.at(x, z);
       const rules = [
-        ...(environment?.at(x, z).buildings ?? []),
+        ...(selection?.buildings ?? []),
         ...(atlas !== undefined ? regionStyleRules(atlas, regions?.resolve(x, z)) : []),
         ...packRules,
       ];
-      cell = { rules, bounds: ruleBounds(rules), chosen: new Map() };
+      cell = {
+        regional: selection?.architectureProfile !== undefined,
+        rules,
+        bounds: ruleBounds(rules),
+        chosen: new Map(),
+      };
       cells.set(key, cell);
     }
     return cell;
@@ -283,10 +290,14 @@ export function distantBuildingLooks(
         ];
       return style !== undefined ? distantBuildingLook(style, identity, request) : undefined;
     }
+    const x = geom.originX + centroid[0] * size;
+    const z = geom.originZ + centroid[1] * size;
+    const cell = cellAt(x, z);
+    const street = cell.regional ? streetIdentityFor(x, z, id) : undefined;
     const styleId = styleOf(
-      cellAt(geom.originX + centroid[0] * size, geom.originZ + centroid[1] * size),
+      cell,
       labelKey,
-      id,
+      street ?? id,
       () => metricsOf(labels, context, area, polygon, height, levels),
       context,
       area,
@@ -299,7 +310,7 @@ export function distantBuildingLooks(
       pack.archstyles[styleId] !== undefined ? styleId : fallback,
       area,
       levels ?? (height !== undefined ? Math.max(1, Math.round(height / 3.2)) : undefined),
-      unit01(hashString(`distant|${id}`), 0),
+      unit01(hashString(`distant|${street ?? id}`), 0),
     );
   };
 }

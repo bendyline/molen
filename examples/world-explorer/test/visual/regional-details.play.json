@@ -1,0 +1,130 @@
+{
+  "format": "molen/experience-play@1",
+  "name": "regional-details",
+  "viewport": [1280, 720],
+  "path": "/?region=oahu&mode=human&figure=ada&progressive=0&hud=0&lat=21.26664&lon=-157.81887&alt=2.74&yaw=0.3&pitch=-0.40&date=2026-06-20T20:00:00Z&weather=sunny&tier=3&navigation=walk&walkView=first&freeze=1",
+  "probes": [
+    {
+      "name": "navigation-status",
+      "selector": "#navigation-status"
+    },
+    {
+      "name": "location",
+      "selector": "#location"
+    },
+    {
+      "name": "performance-status",
+      "selector": "#performance-status"
+    },
+    {
+      "name": "status",
+      "selector": "#status"
+    },
+    {
+      "name": "sky-status",
+      "selector": "#sky-status"
+    },
+    {
+      "name": "weather-status",
+      "selector": "#weather-status"
+    }
+  ],
+  "actions": [
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "screenshot",
+      "name": "oahu-mown",
+      "settleMs": 1200,
+      "timeoutMs": 90000
+    },
+    {
+      "type": "navigate",
+      "path": "/?region=oahu&mode=human&figure=ada&progressive=0&hud=0&lat=21.26664&lon=-157.81887&alt=93&yaw=0.3&pitch=-0.60&date=2026-06-21T02:00:00Z&weather=fair&tier=3&freeze=1"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "screenshot",
+      "name": "oahu-overhead",
+      "settleMs": 1200,
+      "timeoutMs": 90000
+    },
+    {
+      "type": "navigate",
+      "path": "/?region=new-delhi&mode=human&figure=ada&progressive=0&hud=0&lat=28.633615&lon=77.218941&alt=240&yaw=2.466&pitch=-0.42&date=2026-06-20T10:00:00Z&weather=fair&tier=3&navigation=walk&walkView=first&month=6&freeze=1"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "screenshot",
+      "name": "delhi-verge",
+      "settleMs": 1200,
+      "timeoutMs": 90000
+    },
+    {
+      "type": "navigate",
+      "path": "/?region=amsterdam&mode=human&figure=ada&progressive=0&hud=0&lat=52.3726&lon=4.8867&alt=9&yaw=-0.72&pitch=-0.1&date=2026-06-20T17:30:00Z&weather=fair&tier=3&navigation=walk&walkView=first"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "screenshot",
+      "name": "canal-brick",
+      "settleMs": 1200,
+      "timeoutMs": 90000
+    },
+    {
+      "type": "navigate",
+      "path": "/?region=seattle-bellevue-sammamish&mode=human&figure=ada&progressive=0&hud=0&lat=47.6095474&lon=-122.3419972&alt=52&yaw=-2.415&pitch=-0.1&date=2026-06-20T06:00:00Z&weather=rain&tier=3&navigation=walk&walkView=first"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "screenshot",
+      "name": "market-night",
+      "settleMs": 1200,
+      "timeoutMs": 90000
+    }
+  ]
+}

@@ -249,8 +249,10 @@ centimeters above the asphalt and is marked `walkIgnore`, so walkers and cars do
 it.
 
 Styles with streetlights also furnish their blocks: utility poles every 38 m on one side of each
-street with sidewalks, set back behind the sidewalk with a crossarm and a pair of sagging lines
-between neighbors, and a hydrant at the other curb about every 100 m. Residential streets that
+street with sidewalks, set back behind the sidewalk with a crossarm and a pair of lines
+between neighbors, and a hydrant at the other curb about every 100 m. Each line meets the same
+point on the crossarm from both directions, including on hills and bends. Where the tile has
+spare boxes, each span dips 30 cm in the middle. Residential streets that
 run through residential land also get a mailbox on a post behind the sidewalk every 22–30 m on
 both sides (on a mounting board, a top vaulted in stepped courses, a door with a handle facing the
 curb and a red flag), about a third of them with a pair of wheeled bins beside it. Poles and
@@ -936,6 +938,8 @@ motorway at grade was a box across the motorway. The inference, in
   grading) or, without one, on the ground. Between them it keeps its clear height and the cover
   under the ground, climbing and falling no faster than its grade: under a hill that is the
   straight grade between its portals, as before; under level ground it goes down and back up.
+  A pedestrian passage entered by mapped steps can descend immediately at up to 1 in 2.
+  This lets the passage at Rajiv Chowk Metro Gate 3 run beneath Radial Road 6 in New Delhi.
 - **Bridges into portals.** Tunnels take no part in grade separation, so a bridge that ends at a
   portal had nothing joined to its end there: it was a free end, held 6 m over the ground, and the
   deck stood as a wall over the tunnel's mouth (CA 1's Tom Lantos Tunnels, southbound off the
@@ -981,8 +985,9 @@ motorway at grade was a box across the motorway. The inference, in
   another fork that does). A branch may leave partway along a line that runs straight on: the line
   is cut there. The floor at a fork is where a straight bore between the two portals that run most
   nearly through it would have it, raised no higher than the clear height and cover under the
-  ground allow and kept within each branch's grade of its portal, so every branch meets it at one
-  floor. No portal's face stands over a fork. A branch with no way out is left out, and the line
+  ground allow and within reach of the portals at the fork's grade. At a pedestrian fork with
+  stairs, the branches meet at a shared landing whose depth can use the steeper stair grade.
+  No portal's face stands over a fork. A branch with no way out is left out, and the line
   it leaves is built on through the fork.
 - **Platforms.** A railway bore widens over a platform the map has beside its track, one that
   begins within the bore or a meter past its wall, out to the platform's far edge. It draws the

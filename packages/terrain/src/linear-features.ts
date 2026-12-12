@@ -1103,6 +1103,48 @@ export interface TerrainBoxPlacement {
   color: string;
 }
 
+/** Boxes in a sagging span, for the street and railway fixture budgets. */
+export const WIRE_PIECES = 4;
+
+/** Drop below the straight span at a fraction of its length, greatest at the midpoint. */
+export function terrainWireDip(sag: number, t: number): number {
+  return 4 * sag * t * (1 - t);
+}
+
+/** A wire anchored at both ends, with an optional parabolic dip between them. */
+export function appendTerrainWire(
+  list: TerrainBoxPlacement[],
+  a: readonly [number, number, number],
+  b: readonly [number, number, number],
+  thickness: number,
+  color: string,
+  sag = 0,
+): void {
+  const dx = b[0] - a[0],
+    dy = b[1] - a[1],
+    dz = b[2] - a[2];
+  const pieces = sag ? WIRE_PIECES : 1;
+  const horizontal = hypot2(dx, dz) / pieces;
+  if (horizontal < 0.01) return;
+  const yaw = Math.atan2(dx, dz);
+  let y = a[1];
+  for (let i = 1; i <= pieces; i++) {
+    const t = i / pieces;
+    const next = a[1] + dy * t - terrainWireDip(sag, t);
+    const middle = (i - 0.5) / pieces;
+    list.push({
+      x: a[0] + dx * middle,
+      y: (y + next) / 2,
+      z: a[2] + dz * middle,
+      yaw,
+      pitch: -Math.atan2(next - y, horizontal),
+      size: [thickness, thickness, hypot2(horizontal, next - y)],
+      color,
+    });
+    y = next;
+  }
+}
+
 const BOX = new THREE.BoxGeometry(1, 1, 1);
 const FIXTURE_MATERIAL = new THREE.MeshStandardMaterial({ roughness: 0.78 });
 

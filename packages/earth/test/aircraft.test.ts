@@ -269,7 +269,7 @@ describe('earth aircraft', () => {
     aircraft.dispose();
     vehicles.dispose();
   });
-  it('hands back an aircraft\'s damage and puts it on a new one, parked or flying', async () => {
+  it("hands back an aircraft's damage and puts it on a new one, parked or flying", async () => {
     const { vehicles, aircraft, fly } = setup(async () => new THREE.Group());
     const id = aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 });
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -281,7 +281,10 @@ describe('earth aircraft', () => {
       damage: { 'left-wing': { integrity: 0, detached: true } },
     });
     const saved = aircraft.damageState(id);
-    expect(saved).toEqual({ parts: { 'left-wing': { integrity: 0, detached: true } }, crashed: true });
+    expect(saved).toEqual({
+      parts: { 'left-wing': { integrity: 0, detached: true } },
+      crashed: true,
+    });
     // A new aircraft where the wreck lay (a reload): a wing off and down, so it stays down.
     const wreck = aircraft.spawn(P51, { position: [60, 12, 0], heading: 0 });
     expect(

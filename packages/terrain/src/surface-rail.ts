@@ -13,10 +13,13 @@ import { sampleTerrainLine, type TerrainLinePath, terrainLinePath } from './line
 import {
   appendTerrainLineBand,
   appendTerrainSurfaceArea,
+  appendTerrainWire,
   TERRAIN_PAVEMENT,
   TERRAIN_SURFACE_KIND,
   type TerrainBoxPlacement,
   TerrainSurfaceMeshBuilder,
+  terrainWireDip,
+  WIRE_PIECES,
 } from './linear-features';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -1081,31 +1084,29 @@ export function appendTerrainRailways(
         const yaw = yawOf(bx - ax, bz - az);
         const ya = a.base + contact,
           yb = b.base + contact;
-        wire(wires, ax, ya, az, bx, yb, bz, 0.024, '#3b3226');
+        appendTerrainWire(wires, [ax, ya, az], [bx, yb, bz], 0.024, '#3b3226');
         wireBudget--;
         if (system <= 0) continue;
         const sag = Math.min(0.9, system * 0.75);
-        const messenger = (t: number): [number, number, number] => [
-          ax + (bx - ax) * t,
-          ya + (yb - ya) * t + system - 4 * sag * t * (1 - t),
-          az + (bz - az) * t,
-        ];
-        for (let piece = 0; piece < 4; piece++) {
-          const p = messenger(piece / 4),
-            q = messenger((piece + 1) / 4);
-          wire(wires, p[0], p[1], p[2], q[0], q[1], q[2], 0.028, '#3b3226');
-        }
-        wireBudget -= 4;
+        appendTerrainWire(
+          wires,
+          [ax, ya + system, az],
+          [bx, yb + system, bz],
+          0.028,
+          '#3b3226',
+          sag,
+        );
+        wireBudget -= WIRE_PIECES;
         // Droppers every 5.5 m hang the contact wire level from the sagging messenger.
         for (let t = 5.5 / span; t < 1 - 2 / span && wireBudget > 0; t += 5.5 / span) {
-          const top = messenger(t);
           const low = ya + (yb - ya) * t;
+          const drop = system - terrainWireDip(sag, t);
           wires.push({
-            x: top[0],
-            y: (top[1] + low) / 2,
-            z: top[2],
+            x: ax + (bx - ax) * t,
+            y: low + drop / 2,
+            z: az + (bz - az) * t,
             yaw,
-            size: [0.012, Math.max(0.05, top[1] - low), 0.012],
+            size: [0.012, Math.max(0.05, drop), 0.012],
             color: '#5d5a52',
           });
           wireBudget--;
@@ -1231,32 +1232,6 @@ function upward(points: [number, number, number][]): [number, number, number][] 
     vx = c[0] - a[0],
     vz = c[2] - a[2];
   return uz * vx - ux * vz < 0 ? [...points].reverse() : points;
-}
-
-/** A straight wire from a to b, as a thin pitched box. */
-function wire(
-  list: TerrainBoxPlacement[],
-  ax: number,
-  ay: number,
-  az: number,
-  bx: number,
-  by: number,
-  bz: number,
-  thickness: number,
-  color: string,
-): void {
-  const horizontal = Math.hypot(bx - ax, bz - az);
-  const length = Math.hypot(horizontal, by - ay);
-  if (length < 0.01) return;
-  list.push({
-    x: (ax + bx) / 2,
-    y: (ay + by) / 2,
-    z: (az + bz) / 2,
-    yaw: Math.atan2(bx - ax, bz - az),
-    pitch: -Math.atan2(by - ay, horizontal),
-    size: [thickness, thickness, length],
-    color,
-  });
 }
 
 const BOX = new THREE.BoxGeometry(1, 1, 1);

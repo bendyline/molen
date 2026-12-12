@@ -15,6 +15,7 @@ import { joinTerrainLines, sampleTerrainLine } from './line-path';
 import {
   appendTerrainLineBand,
   appendTerrainSurfaceArea,
+  appendTerrainWire,
   createTerrainBoxInstances,
   TERRAIN_PAVEMENT,
   TERRAIN_SURFACE_KIND,
@@ -25,6 +26,7 @@ import {
   TerrainSurfaceMeshBuilder,
   terrainLinePath,
   terrainPaintBeneath,
+  WIRE_PIECES,
 } from './linear-features';
 import { TERRAIN_PAVING_TONE, terrainPavingAreaTone, terrainPavingTone } from './paving-tone';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
@@ -752,6 +754,24 @@ export function createTerrainSurfaceObject(
   // element these budgets furnish all of it rather than only the roads that come first.
   let furniture = 0;
   const maxFurniture = 1200;
+  type Pin = [number, number, number];
+  type Crossarm = [Pin, Pin];
+  const spans: [Crossarm, Crossarm][] = [];
+  const wireSag = 0.3;
+  const clearsDeck = (a: Pin, b: Pin): boolean => {
+    if (!bridgeProfiles.size) return true;
+    const steps = Math.ceil(hypot2(b[0] - a[0], b[2] - a[2]) / 4);
+    for (let k = 1; k < steps; k++) {
+      const t = k / steps;
+      const y = a[1] + (b[1] - a[1]) * t;
+      // Leave room for both the straight span and its dip on a sloping street.
+      if (
+        deckThrough(a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t, y - wireSag - 0.5, y + 0.5)
+      )
+        return false;
+    }
+    return true;
+  };
   // Mailboxes and bins on residential streets, again with a budget of their own: a vaulted
   // mailbox is ten small boxes, so this still covers several hundred lots.
   let clutter = 0;
@@ -1341,7 +1361,7 @@ export function createTerrainSurfaceObject(
           inTile(x, z) && !blocked(x, z) && !network.occupied(x, z, 1.2, road);
         const groundAt = (x: number, z: number): number =>
           context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z);
-        let previous: { x: number; z: number; top: number } | undefined;
+        let previous: Crossarm | undefined;
         const back = road.width / 2 + style.sidewalkWidth + 0.8;
         const overheadUtilities =
           !road.feature.bridge &&
@@ -1390,23 +1410,9 @@ export function createTerrainSurfaceObject(
             previous = undefined;
             continue;
           }
-          if (previous !== undefined) {
-            const from = previous;
-            const steps = Math.ceil(hypot2(p.x - from.x, p.z - from.z) / 4);
-            const sag = (top + from.top) / 2 - 0.75;
-            for (let k = 1; k < steps && previous !== undefined; k++)
-              if (
-                deckThrough(
-                  from.x + ((p.x - from.x) * k) / steps,
-                  from.z + ((p.z - from.z) * k) / steps,
-                  sag - 0.5,
-                  sag + 0.5,
-                )
-              )
-                previous = undefined;
-          }
           const along = Math.atan2(p.dx, p.dz);
           const across = Math.atan2(-p.dz, p.dx);
+          const y = top - 0.45;
           fixtures.push(
             {
               x: p.x,
@@ -1416,27 +1422,18 @@ export function createTerrainSurfaceObject(
               size: [0.26, 9, 0.26],
               color: '#6e5b45',
             },
-            { x: p.x, z: p.z, y: top - 0.45, yaw: across, size: [0.1, 0.1, 1.7], color: '#5f4f3d' },
+            { x: p.x, z: p.z, y, yaw: across, size: [0.1, 0.1, 1.7], color: '#5f4f3d' },
           );
           furniture += 2;
           stats.streetFurniture++;
-          if (previous !== undefined) {
-            const length = hypot2(p.x - previous.x, p.z - previous.z);
-            const yaw = Math.atan2(p.x - previous.x, p.z - previous.z);
-            for (const lateral of [-0.65, 0.65]) {
-              fixtures.push({
-                x: (p.x + previous.x) / 2 + -p.dz * lateral,
-                z: (p.z + previous.z) / 2 + p.dx * lateral,
-                // A little sag between poles.
-                y: (top + previous.top) / 2 - 0.75,
-                yaw,
-                size: [0.03, 0.03, length],
-                color: '#2a2a2a',
-              });
-              furniture++;
-            }
+          // Both spans at a bend share the same pins on this pole's own crossarm.
+          const pin = (offset: number): Pin => [p.x - p.dz * offset, y, p.z + p.dx * offset];
+          const arm: Crossarm = [pin(-0.65), pin(0.65)];
+          if (previous && clearsDeck(previous[0], arm[0]) && clearsDeck(previous[1], arm[1])) {
+            spans.push([previous, arm]);
+            furniture += 2;
           }
-          previous = { x: p.x, z: p.z, top };
+          previous = arm;
         }
         const curb = road.width / 2 + 0.55;
         for (
@@ -2491,6 +2488,14 @@ export function createTerrainSurfaceObject(
   if (nameMesh) group.add(nameMesh);
   const backMesh = signBacks.weldedMesh('surface:sign-backs', undefined, false);
   if (backMesh) group.add(backMesh);
+  // Reserve one box per wire first. Spend spare boxes on sag without displacing poles or hydrants.
+  const extra = 2 * (WIRE_PIECES - 1);
+  for (const [a, b] of spans) {
+    const sag = furniture + extra <= maxFurniture ? wireSag : 0;
+    if (sag) furniture += extra;
+    appendTerrainWire(fixtures, a[0], b[0], 0.03, '#2a2a2a', sag);
+    appendTerrainWire(fixtures, a[1], b[1], 0.03, '#2a2a2a', sag);
+  }
   const fixtureMesh = createTerrainBoxInstances(fixtures, 'surface:street-fixtures');
   if (fixtureMesh) group.add(fixtureMesh);
   // Curbside cars become entities only near the player (`vehiclesNear`): a tile's curbs hold

@@ -62,6 +62,7 @@ export {
   setTerrainGroundCrownReach,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRain,
   type TerrainGroundCrownReach,
   type TerrainGroundMaterial,
   type TerrainGroundMaterialOptions,
@@ -448,6 +449,7 @@ export {
   type TerrainSemanticDecoderWorker,
 } from './semantic-decoder-worker';
 export {
+  createTerrainSemanticReader,
   deriveOverzoomTerrainSemanticTilePacket,
   deriveTerrainSemanticTileContentHash,
   deriveTerrainSemanticTilePacket,

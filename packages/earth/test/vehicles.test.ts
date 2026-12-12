@@ -16,7 +16,7 @@ import {
 } from '@bendyline/molen-kernel/vehicles';
 import { componentHandle, Transform } from '@bendyline/molen-kernel/world';
 import type { VehicleData, VehiclePlacement } from '@bendyline/molen-schema';
-import { tagTerrainObject } from '@bendyline/molen-terrain/client';
+import { markTerrainPavementSurface, tagTerrainObject } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { ambientContentFromTypes, EarthAmbient } from '../src/client/ambient';
@@ -950,6 +950,97 @@ it('rests a wheel across a crack between two road meshes instead of dropping it 
   vehicles.dispose();
 });
 
+it('drives past a hydrant on the street as on the street, not up a ramp to its cap', () => {
+  // A street draped 0.32 m over the terrain, and on it, a meter clear of a sedan's right side, a
+  // hydrant whose cap stands 0.5 m over the street and overhangs its body, as the street
+  // fixtures' boxes do. The cap's top was graded toward as an edge of the ground: the street
+  // rose toward it for five meters, the right wheels climbed that and the car rolled and hopped.
+  const root = new THREE.Group();
+  const material = new THREE.MeshBasicMaterial();
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), material);
+  street.position.set(1000, 0.32, 2000);
+  markTerrainPavementSurface(street);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.45, 12), material);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 12), material);
+  const spec = ENTITY_TYPES.component<VehicleData>(SEDAN, 'vehicle').spec;
+  const side = 1000 - spec.width / 2 - 1;
+  body.position.set(side, 0.32 + 0.225, 2000);
+  cap.position.set(side, 0.32 + 0.475, 2000);
+  root.add(street, body, cap);
+  root.updateMatrixWorld(true);
+  const vehicles = new EarthVehicles({
+    root,
+    sampleHeight: () => 0,
+    loadModel: async () => new THREE.Group(),
+    types: ENTITY_TYPES,
+  });
+  try {
+    const id = vehicles.spawn(SEDAN, [1000, 0.32, 1985], 0, { retain: true }) as string;
+    expect(vehicles.board(id)).toBe(true);
+    let highest = Number.NEGATIVE_INFINITY;
+    let tilt = 0;
+    for (let i = 0; i < 360; i++) {
+      const state = vehicles.world.get(id, VehicleState);
+      vehicles.update(1 / 60, {
+        throttle: (state?.speed ?? 0) < 4 ? 0.5 : 0,
+        steering: 0,
+        brake: false,
+      });
+      const after = vehicles.world.get(id, VehicleState);
+      highest = Math.max(highest, vehicles.world.get(id, Transform)?.pos[1] ?? highest);
+      tilt = Math.max(tilt, Math.abs((after?.roll ?? 0) + (after?.bodyRoll ?? 0)));
+    }
+    // Past the hydrant, on the street all the way: no rise, no roll, nothing struck.
+    expect(vehicles.world.get(id, Transform)?.pos[2]).toBeGreaterThan(2000 + spec.length);
+    expect(highest).toBeLessThan(0.32 + 0.03);
+    expect(tilt).toBeLessThan(0.02);
+    expect(vehicles.world.get(id, VehicleState)?.freeBody).toBeUndefined();
+    expect(Object.keys(vehicles.world.get(id, VehicleState)?.damage ?? {})).toEqual([]);
+  } finally {
+    vehicles.dispose();
+  }
+});
+
+it('stands level on a street graded level across a hillside, short of an open drop', () => {
+  // A street drawn level at 0.32 m up to x = 5, and beyond it, without a riser, lower ground
+  // 20 cm down; the elevation grid under both falls 30% along +x, as it can under a street
+  // graded across a bluff. Grading judged the drop by the grid's slope: carried on down the
+  // grid, the street "should" have been far lower by the edge, so the lower ground read as a
+  // step up and the street was raised toward it, and a car standing there sat nose up.
+  const root = new THREE.Group();
+  const material = new THREE.MeshBasicMaterial();
+  for (const [x0, x1, y] of [
+    [-20, 5, 0.32],
+    [5, 25, 0.12],
+  ] as const) {
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(x1 - x0, 40).rotateX(-Math.PI / 2),
+      material,
+    );
+    ground.position.set((x0 + x1) / 2, y, 0);
+    markTerrainPavementSurface(ground);
+    root.add(ground);
+  }
+  root.updateMatrixWorld(true);
+  const vehicles = new EarthVehicles({
+    root,
+    sampleHeight: (x) => -0.3 * x,
+    loadModel: async () => new THREE.Group(),
+    types: ENTITY_TYPES,
+  });
+  try {
+    // Facing the drop (+x), its front wheels 1.8 m short of it.
+    const id = vehicles.spawn(SEDAN, [1.8, 0.32, 0], Math.PI / 2, { retain: true }) as string;
+    expect(vehicles.board(id)).toBe(true);
+    for (let i = 0; i < 90; i++) vehicles.update(1 / 60, { throttle: 0, steering: 0, brake: true });
+    const state = vehicles.world.get(id, VehicleState);
+    expect(vehicles.world.get(id, Transform)?.pos[1]).toBeCloseTo(0.32, 2);
+    expect(Math.abs((state?.pitch ?? 0) + (state?.bodyPitch ?? 0))).toBeLessThan(0.005);
+  } finally {
+    vehicles.dispose();
+  }
+});
+
 it('keeps parked cars asleep where they were parked, on a deck the car collision cannot see', () => {
   // Garage stalls 20 m up and closer together than the cars are wide. The vehicle collision
   // neighborhood follows only a mounted car, so nothing under them is solid to a parked car: one
@@ -1154,7 +1245,7 @@ describe('getting out of a crashed car', () => {
   });
 });
 
-it('hands back a car\'s part damage and puts it on a new car, on its wheels', () => {
+it("hands back a car's part damage and puts it on a new car, on its wheels", () => {
   const vehicles = new EarthVehicles({
     root: new THREE.Group(),
     sampleHeight: () => 0,
@@ -1190,7 +1281,9 @@ it('hands back a car\'s part damage and puts it on a new car, on its wheels', ()
     expect(vehicles.damageState(again)).toEqual(saved);
     // Integrity is kept to 0..1, and nothing to put back leaves the car whole.
     const third = vehicles.spawn(SEDAN, [20, 0, 0], 0) as string;
-    vehicles.restoreDamage(third, { parts: { 'wheel-rear-left': { integrity: 3, detached: false } } });
+    vehicles.restoreDamage(third, {
+      parts: { 'wheel-rear-left': { integrity: 3, detached: false } },
+    });
     expect(vehicles.damageState(third)?.parts['wheel-rear-left']?.integrity).toBe(1);
     expect(vehicles.restoreDamage(third, {})).toBe(true);
     expect(vehicles.restoreDamage('no-such-car', saved ?? {})).toBe(false);

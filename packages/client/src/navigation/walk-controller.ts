@@ -297,6 +297,40 @@ export class WalkController {
     return false;
   }
 
+  /**
+   * For a suggested arrival without an authored heading, turn away from a wall within
+   * three metres. Sample the existing collision tree once, at eye and waist height.
+   * Never move the feet, and prefer the smallest turn with a clear ten metres.
+   */
+  openHeading(collision: WalkCollision, yaw: number): number {
+    if (!this.ready || this.swimming) return yaw;
+    const ray = new THREE.Ray();
+    ray.origin.set(this.feet.x - collision.origin.x, this.feet.y, this.feet.z - collision.origin.z);
+    const clear = (angle: number): number => {
+      ray.direction.set(Math.cos(angle), 0, Math.sin(angle));
+      let distance = 10;
+      for (const height of [0.9, WALK_EYE_HEIGHT]) {
+        ray.origin.y = this.feet.y + height;
+        const hit = collision.octree.rayIntersect(ray);
+        if (hit) distance = Math.min(distance, hit.distance);
+      }
+      return distance;
+    };
+    let best = clear(yaw);
+    if (best >= 3) return yaw;
+    let choice = yaw;
+    for (const turn of [1, -1, 2, -2, 3, -3, 4]) {
+      const angle = yaw + turn * (Math.PI / 4);
+      const distance = clear(angle);
+      if (distance > best && distance >= 3) {
+        choice = angle;
+        best = distance;
+        if (distance === 10) break;
+      }
+    }
+    return choice;
+  }
+
   update(
     dt: number,
     input: WalkInput,

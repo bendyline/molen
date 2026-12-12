@@ -109,6 +109,7 @@ interface Result {
 /** Install on a module worker. Three.js supplies CPU geometry utilities only; no WebGL is used. */
 export function installTerrainSurfaceWorker(
   scope: Pick<TerrainSurfaceWorker, 'postMessage' | 'addEventListener'>,
+  readPacket: typeof terrainSemanticTileFromPacket = terrainSemanticTileFromPacket,
 ): void {
   let fonts: FontLibrary | undefined;
   let routeShields: TerrainRouteShieldLibrary | undefined;
@@ -120,9 +121,7 @@ export function installTerrainSurfaceWorker(
       if (request.shieldUpdate) routeShields = request.shieldUpdate.routeShields;
       const ground = request.ground;
       object = createTerrainSurfaceObject(
-        request.packet
-          ? terrainSemanticTileFromPacket(request.packet)
-          : (request.tile as TerrainSemanticTile),
+        request.packet ? readPacket(request.packet) : (request.tile as TerrainSemanticTile),
         {
           ...request.context,
           heightfield: new Heightfield(ground.samples, ground.cols, ground.rows, {

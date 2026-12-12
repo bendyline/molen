@@ -213,8 +213,8 @@ export function ambientDensity(settings: EarthAmbientSettings): number {
 /** The kernel's spawn rates at a density. */
 function densityPolicy(density: number) {
   return {
-    car: { perLaneKm: BASE_DENSITY.car * density },
-    pedestrian: { perLaneKm: BASE_DENSITY.pedestrian * density },
+    car: { perLaneKm: BASE_DENSITY.car * density, preferJunctions: true },
+    pedestrian: { perLaneKm: BASE_DENSITY.pedestrian * density, preferJunctions: true },
     train: { perLaneKm: BASE_DENSITY.train * density },
     boat: { perLaneKm: BASE_DENSITY.boat * density },
   };

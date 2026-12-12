@@ -28,6 +28,10 @@ const FOAM_COLOR = [0.8, 0.84, 0.86] as const;
 /** Shallow water: the water's own color, lighter and greener over sand, at most this strong. */
 const SHALLOW_TINT = [1.18, 1.38, 1.28] as const;
 const SHALLOW_LIFT = [0.015, 0.04, 0.035] as const;
+// Retain the regional base. Sheltered margins reflect a darker bank, while
+// exposed shallows keep their luminous sand. Both occur on one shoreline.
+const BANK_TINT = [0.83, 0.96, 0.88] as const;
+const BANK_LIFT = [0.007, 0.013, 0.008] as const;
 /** Crest height of the swell surf raises near a beach, metres. */
 const SURF_HEIGHT = 0.3;
 /**
@@ -125,17 +129,23 @@ export const WATER_SURF_GLSL: string = /* glsl */ `
       mix(${literal(LAP.wash)}, 1.0, openSea);
     float edge = (1.0 - smoothstep(0.0, max(0.7 + surf * (1.0 + 3.0 * wash), fwidth(d) * 1.5), d)) *
       mix(${literal(LAP.foam)}, 1.0, openSea);
+    // Let the swash break into patches as it drains. The shallows show
+    // through the retreating edge. Keep narrow sheltered shores unchanged.
+    float retreat = openSea * (1.0 - wash) * resolved;
+    edge *= 1.0 - retreat * (1.0 - smoothstep(0.25, 0.72, grain));
     float foam = clamp(max(waves, edge) * mix(0.6, 1.15, grain), 0.0, 1.0);
     // Sheltered shores' foam fades with distance like the ripples; open beaches keep their surf.
     foam *= mix(distanceFade, 1.0, surf * surf);
     float shallow = (1.0 - smoothstep(0.0, mix(16.0, ${literal(WATER_SHORE_DETAIL)}, surf), d)) *
-      (0.25 + 0.45 * surf);
+      (0.25 + 0.45 * surf + 0.16 * retreat * (1.0 - smoothstep(1.0, 6.0, d)));
     vec2 slope = away * (-${literal(SURF_HEIGHT * ((2 * Math.PI) / WATER_SURF_SPACING))} *
       sin(phase * 6.2831853) * envelope * surf * resolved * openSea);
     return vec4(foam, shallow, slope);
   }
   vec3 terrainWaterShoreColor(vec3 color, vec4 surf) {
-    color = mix(color, color * ${vec3Literal(SHALLOW_TINT)} + ${vec3Literal(SHALLOW_LIFT)}, surf.y);
+    vec3 bank = color * ${vec3Literal(BANK_TINT)} + ${vec3Literal(BANK_LIFT)};
+    vec3 sand = color * ${vec3Literal(SHALLOW_TINT)} + ${vec3Literal(SHALLOW_LIFT)};
+    color = mix(color, mix(bank, sand, vTerrainWaterShore.y), surf.y);
     return mix(color, ${vec3Literal(FOAM_COLOR)}, surf.x);
   }
 `;
@@ -198,14 +208,21 @@ export function waterSurfNodes(
   const edge = smoothstep(0, max(surf.mul(wash.mul(3).add(1)).add(0.7), fwidth(d).mul(1.5)), d)
     .oneMinus()
     .mul(mix(LAP.foam, 1, openSea)) as unknown as F;
-  const foam = max(waves, edge)
+  const retreat = openSea.mul(wash.oneMinus()).mul(resolved).toVar();
+  const draining = edge.mul(retreat.mul(smoothstep(0.25, 0.72, grain).oneMinus()).oneMinus());
+  const foam = max(waves, draining)
     .mul(mix(0.6, 1.15, grain))
     .clamp(0, 1)
     .mul(mix(distanceFade, 1, surf.mul(surf)))
     .toVar() as unknown as F;
   const shallow = smoothstep(0, mix(16, WATER_SHORE_DETAIL, surf), d)
     .oneMinus()
-    .mul(surf.mul(0.45).add(0.25))
+    .mul(
+      surf
+        .mul(0.45)
+        .add(0.25)
+        .add(retreat.mul(0.16).mul(smoothstep(1, 6, d).oneMinus())),
+    )
     .toVar() as unknown as F;
   const slope = away
     .mul(
@@ -221,7 +238,12 @@ export function waterSurfNodes(
     .toVar() as unknown as V2;
   const color = (base: V3): V3 => {
     const shallowColor = base.mul(vec3(...SHALLOW_TINT)).add(vec3(...SHALLOW_LIFT));
-    return mix(mix(base, shallowColor, shallow), vec3(...FOAM_COLOR), foam) as unknown as V3;
+    const bank = base.mul(vec3(...BANK_TINT)).add(vec3(...BANK_LIFT));
+    return mix(
+      mix(base, mix(bank, shallowColor, surf), shallow),
+      vec3(...FOAM_COLOR),
+      foam,
+    ) as unknown as V3;
   };
   return { foam, shallow, slope, color };
 }
