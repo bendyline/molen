@@ -64,13 +64,24 @@ describe('world explorer visual scenarios', () => {
   it('nothing documents a scenario file that does not exist', async () => {
     const present = new Set(await scenarioFiles());
     const referenced = new Map<string, string[]>();
-    for (const file of await proseFiles()) {
-      const text = await readFile(file, 'utf8');
-      // Only references into this directory. A one-off scenario written under .artifacts/ during
-      // a manual review is not a documented surface and must not fail the build.
-      for (const match of text.matchAll(/test\/visual\/([\w-]+\.play\.json)/g)) {
-        const name = match[1] as string;
-        referenced.set(name, [...(referenced.get(name) ?? []), relative(REPO, file)]);
+    // A serial read of every source file can time out while the browser is streaming.
+    // Keep the number of open files bounded and report references in scan order.
+    const files = await proseFiles();
+    const batch = 16;
+    for (let offset = 0; offset < files.length; offset += batch) {
+      const texts = await Promise.all(
+        files.slice(offset, offset + batch).map(async (file) => ({
+          file,
+          text: await readFile(file, 'utf8'),
+        })),
+      );
+      for (const { file, text } of texts) {
+        // Only references into this directory. A one-off scenario written under .artifacts/ during
+        // a manual review is not a documented surface and must not fail the build.
+        for (const match of text.matchAll(/test\/visual\/([\w-]+\.play\.json)/g)) {
+          const name = match[1] as string;
+          referenced.set(name, [...(referenced.get(name) ?? []), relative(REPO, file)]);
+        }
       }
     }
     // The check is only meaningful if it actually found references to verify.

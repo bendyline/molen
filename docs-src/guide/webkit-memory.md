@@ -121,7 +121,8 @@ options win over its defaults.
 | `maxQualityLevel` | 3 (Balanced) | 2 (Medium) | — |
 | Tile and layer loads in flight | 12 and 24 | 4 and 6 | Slower arrival |
 | Ground past the view | 20°, at 0.4 of the view's detail, plus a 12 km surround | 10° at 0.25, no surround | A fast turn shows coarser ground first |
-| Warm cache's share of the budget | 0.5 | 0.25 | A return rebuilds sooner |
+| Warm cache's share of the budget | 0.5 | 0.25, capped during loads at half the space left after displayed buffers, queued work and host reservations | A return rebuilds sooner |
+| Generated window lights | Built alongside the cell | Built when needed at night, up to one cell per frame | Some windows come on after their building arrives |
 | Generated buildings kept for returning tiles | At least a quarter of the budget | At most an eighth | The same |
 | `prefetch` | On | Off | No reading ahead of the camera |
 | Decoded map-tile caches (`decodedTileCache`) | 16 to 48 tiles each | A quarter | A tile is decoded again on return |
@@ -132,11 +133,47 @@ options win over its defaults.
 | `releaseUploadedGeometry` | Off | On (WebGL) | A lost graphics context is rebuilt, not restored |
 | Page work per frame (`earthLowMemoryAdmission`) | 2 to 4 ms, and 8 ms with 16 MiB while a view arrives | 12% of the frame: 2 ms at 60 frames a second, to 6 ms at 20 | Slower arrival |
 
+### Recovering detail without reloading a tile
+
+Earth View and World Explorer share the shadow reservation and generated-building detail
+policy. Earth View uses the governor's paced mode on constrained devices. Explorer uses
+adaptive admission with its independent workers. At 90% of the displayed budget for
+250 ms, counting the queue's declared bytes and host reservations, the detail policy
+starts handing off distant
+facades earlier. It preserves the usual choices within 60 m of the cell. Distant cells can
+drop their window-light overlays while retaining the underlying glass and building. Below
+70% for two seconds the usual thresholds return. Daylight releases the overlays too.
+The existing terrain guard still acts on sustained excess displayed geometry.
+
+Look at `view.stats({ resources: true }).resources?.buildings`. Compare `pressured`,
+`windowCells`, `litCells`, `built` and `released`. The last counts removals by the policy,
+excluding ordinary tile disposal. Each rebuild uses the original window ranges and
+cell-local vertex data already retained by the middle detail level. Each removal unlinks
+all three light meshes and disposes their shared geometry once. The stream recounts the
+affected tiles. The cost of a single dense cell can still exceed the time available in a frame.
+
+For walking and driving, a generated cell always supplies level zero's positions and indices
+to the neighborhood collision tree, even when the camera sees a coarse level or both sides
+of a fade. A custom `THREE.LOD` can opt in with `userData.walkCollisionLevel`. Keep this
+level's CPU positions and indices alive. Hiding the whole cell or evicting its parent still
+removes it from collision. Picking and ground cutting keep their own geometry requirements.
+
 ### One shared worker
 
 A host passes a module worker that imports `@bendyline/molen-earth/workers/shared` as
 `workers.shared`. Each role is served over its own message port (`sharedEarthWorkers` in
 `packages/earth/src/client/shared-workers.ts`), so nothing else in the client changes.
+
+Land cover, surface and world generation share a short-lived reader per page. It matches
+the source JSON and every coordinate before reusing decoded features. Workers must treat
+the nested features as immutable. Each request still applies its own overzoom, sidecars,
+edits and built-up evidence. Object-form packets use the independent decoder. The reader
+keeps at most 12 sources and charges an estimated 8 MiB across them, with a two-second idle
+expiry. This is a cache budget. Actual object sizes depend on the JavaScript engine.
+With a `SharedWorker`, `view.stats({ resources: true }).resources?.semanticCache` shows
+hits, misses, entries, estimated bytes and peak bytes at the last heartbeat. A missing
+sample means the counter is unavailable. This optimization still sends ordinary packets
+over each role's port.
 
 Do not go further and run generation on the page's thread. With no workers the same flight peaked at
 1.2 GB and settled at 0.7 GB, and it was unusable: with the thread slowed four times, generation on

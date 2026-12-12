@@ -203,6 +203,33 @@ describe('cachingArchiveOpener', () => {
     await expect(archive.getZxy(0, 0, 0)).rejects.toThrow('network down');
     expect(drop).not.toHaveBeenCalled();
   });
+
+  it('reads again once the network is back, though the failure was the header read', async () => {
+    const cache = createBlockCache(createMemoryByteStore());
+    const bytes = archiveBytes('flaky', 1);
+    let down = true;
+    let reads = 0;
+    const flaky: Source = {
+      getKey: () => 'https://tiles.example/detail.pmtiles',
+      getBytes: async (offset, length) => {
+        reads++;
+        if (down) throw new TypeError('Failed to fetch');
+        return { data: bytes.slice(offset, offset + length).buffer, etag: '"v1"' };
+      },
+    };
+    const drop = vi.spyOn(cache, 'drop');
+    const archive = cachingArchiveOpener(cache, {
+      source: () => flaky,
+      reopen: { minReopenMs: 0 },
+    })('https://tiles.example/detail.pmtiles', 'detail');
+    await expect(tileText(archive, 1, 1, 0)).rejects.toThrow('Failed to fetch');
+    down = false;
+    // pmtiles kept the failed header read; the archive's next read has a fresh reader.
+    expect(await tileText(archive, 1, 1, 0)).toBe('flaky 1/1/0');
+    expect(await tileText(archive, 1, 0, 1)).toBe('flaky 1/0/1');
+    expect(reads).toBeGreaterThan(1);
+    expect(drop).not.toHaveBeenCalled();
+  });
 });
 
 describe('package archive transports', () => {

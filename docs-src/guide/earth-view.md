@@ -90,7 +90,15 @@ host passes `farLandcover: { material: await createTerrainGroundTextureMaterialA
 renderer.backend) }` to `createEarthWorldgen` and keeps that material's origin current the same
 way. Roads,
 sidewalks and lots take `createTerrainPavementMaterialAsync` through the surface renderer's
-`setMaterial`, with the same origin call. Trees, shrubs and props take
+`setMaterial`, with the same origin call. A custom host can call
+`setTerrainPavementRain(material, rainIntensity, simulationSeconds)` each frame with rain
+intensity from 0 to 1, or zero in dry weather and snow. The first call sets the wetness at
+arrival. Further calls let water collect and dry, with the same clock as the simulation.
+Wet road paint keeps its light color and catches passing lamps. Use the same rain intensity as
+the optional fourth argument to `setTerrainWaterTime(material, seconds, originXZ, intensity)`
+to roughen the existing ripples. Sheltered banks and exposed beaches take different tints from
+the same regional water color. These visual effects leave tyre grip and wave physics alone.
+Trees, shrubs and props take
 `createScatterMaterialAsync` (`@bendyline/molen-worldgen/client`) as `createEarthWorldgen`'s
 `modelMaterial`, and generated buildings `createBuildingWeatheringAsync` as its
 `buildingDecorator`. The [medium-fi style guide](medium-fi.md) explains the look and the rules
@@ -145,7 +153,10 @@ toward the sun, so a far ridge stands clear of the valley under it and an airlin
 ground is veiled far less than its distance alone would say. `style.haze` tunes it (`EARTH_HAZE`:
 `density` per meter at sea level, `scaleHeight` in meters, `warmth` 0 to 1), and `false` leaves only
 the linear fog. With haze on, that fog closes only the last 30% of what streams, to hide its edge.
-WebGPU draws the linear fog alone. `Renderer.setHaze` is the same for a custom host.
+WebGPU draws the linear fog alone. Humidity brings its onset closer without extending the
+streaming distance. On WebGL, `earthWeatherHaze(weather)` adjusts the default density for
+humidity and sunward warmth for temperature. A host's explicit `style.haze` fields take
+precedence. Custom hosts can pass the result to `Renderer.setHaze` at weather changes.
 
 Buildings, trees and landmarks cast sun shadows onto everything around what the camera frames:
 the orbit target (sized to the view), or a little ahead of the walker, car or aircraft. The
@@ -475,11 +486,14 @@ const [x, z] = view.toWorld(47.6205, -122.3493); // world meters in the current 
 view.toGeo(x, z);                                 // { latitude, longitude }
 view.groundHeight(47.6205, -122.3493);           // m ASL, or undefined until that ground has streamed
 view.waterAt(47.6205, -122.3493);                // water's surface (m ASL), null on dry land, undefined until streamed
+view.groundAt(47.6205, -122.3493);               // 'paved', 'lawn', 'grass', 'leaves'…; undefined until streamed
 ```
 
 `waterAt` answers from the water the view draws (or the `waterAt` option), the same water a walker
 swims in, so a host can keep a walk start, a picnic or a parked car out of a lake. It reads the
-drawn surfaces: ask a few dozen places when choosing a spot, not every frame.
+drawn surfaces: ask a few dozen places when choosing a spot, not every frame. `groundAt` names
+what a car's wheels roll on there, by the surface names of the [vehicles guide](vehicles.md#surfaces):
+the road out to its sidewalk, else the land cover drawn there, else the region's open ground.
 
 `frame` fires once per rendered frame, after the world has stepped and before the camera is set,
 so markers and objects placed from it appear in the frame being drawn. World meters are relative to
@@ -589,6 +603,21 @@ nothing is wrong. A game that charges for repairs listens for `vehiclechange`: `
 from `repair()` and from the recover key (Backspace) or `recover()` on a car, which rights and
 repairs it, and `recovered` from the recover key or `recover()` on an aircraft. A re-anchor places
 every owned vehicle again whole.
+
+A host that keeps its vehicles between visits keeps their damage too: `damage.parts` names each
+damaged part (the type's collision part id) with its `integrity` (0–1) and whether it is `detached`.
+Hand it back, with an aircraft's `crashed`, as `spawn`'s `damage` and the vehicle is placed as it
+was: parts that broke off are left off (no debris falls), the rest keep their integrity, and a
+crashed aircraft cannot fly until it is recovered or repaired. A car is placed on its wheels. Part
+ids the type does not have are ignored, and the damage is put on once, when the vehicle is first
+placed.
+
+```ts
+const saved = view.vehicles.pose(plane)?.damage;   // { broken, crashed, overturned, parts }
+// … a reload later
+view.vehicles.spawn({ id: plane, type, latitude, longitude, heading,
+  damage: saved && { parts: saved.parts, crashed: saved.crashed } });
+```
 
 Owned vehicles differ from the car `setMode('drive', { vehicle: true })` adds: they survive
 stepping out, forced exits and re-anchors, and they are never removed by the view. The registry
@@ -1322,7 +1351,11 @@ Storefront signs show the names the map gives their places, set from the `molen.
 glyph atlas; Japanese names need the Kyoto glyph pack, `molen.glyphs.kyoto`, opened beside it (pass
 its id in `ids`). Other scripts, and names no open pack can set, fall back to the map's English
 name, then to a generic descriptor such as `EATERY`. `signNames: 'generic'` on `mountEarthView`
-shows the descriptors everywhere, with no business name. See
+shows the descriptors everywhere, with no business name. On WebGL the view requests the
+glyph pixels when it first renders the lettering. The backing faces can appear before the
+letters. WebGPU loads the atlas while building the material. Custom hosts can use
+`createStreamingSignMaterial` from `@bendyline/molen-worldgen/client` and dispose the
+material to release its texture. See
 [Names on signs](recognizable-places.md#names-on-signs).
 
 `openPacksFromIndex(indexUrl, ids, fetchImpl)` accepts a host fetch implementation for the index,
@@ -1519,6 +1552,11 @@ const view = await mountEarthView({ canvas, terrain, content, camera, ambient: {
 view.setAmbientEnabled(false);
 view.setAmbientDensity(1); // busier streets from now on (view.ambientDensity reads it)
 ```
+
+Earth favors nearby junction approaches. A pedestrian can take the next available spawn
+slot to walk behind another on the same sidewalk. Some walkers pause at the curb before
+checking a crossing. They use the existing visibility, spacing and population limits.
+Custom ambient hosts opt in through the class policy's `preferJunctions`.
 
 `density` runs from 0 to 1 (default 0.6). `cars`, `pedestrians`, `rail`, `aircraft` and `boats`
 switch a class off, and `ambient: false` removes the layer. The quality tier caps how many agents run and
@@ -2214,6 +2252,28 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   than cascading to the minimum. The terrain cache keeps at least the budget, so ground just left
   is still warm when the view pans back. `earthTerrainBudget(tierBudget, memoryBudget)` and
   `earthWorldgenCacheBytes` give a host of its own the same limits.
+- While the pyramid stream is active, `view.stats().terrainMemory` reports retained terrain
+  geometry and decoded heights in bytes. `displayedBytes` and `hiddenBytes` divide
+  `residentBytes`. Hidden buffers include protected replacements and tiles ahead, so the
+  stream can exceed the soft `warmLimitBytes` even after discarding all stale tiles.
+  With `lowMemory`, ongoing loads limit the warm cache to half the room left above the
+  displayed set or its usual allowance, whichever is smaller. Selection and collision
+  stay intact. GPU copies, worker heaps and host UI are outside these counters.
+- Ask for `view.stats({ resources: true }).resources` at a few checkpoints. The extra scene
+  walk includes hidden detail levels on attached tiles. `owners` assigns each shared buffer or
+  texture to the first family using it. Compare `cpuBufferBytes` (backing stores),
+  `gpuBufferBytes` (potential uploads), `textureBytes`, `drawingBufferBytes` and
+  `shadowTargetBytes` separately. The canvas and shadow estimates assume four bytes each
+  for color and depth. Multisampling, additional targets and driver overhead can cost more.
+  `releasedUploadBytes` is cumulative. The terrain, worldgen cache and scene totals can cover
+  the same allocations. Never sum these counters to predict a browser process limit.
+- `terrainMemory.peakResidentBytes` and `peakDisplayedBytes` follow the stream's lifetime.
+  The admission queue reports `pendingBytes` and `peakPendingBytes` in the resource report.
+  These reflect declared sizes only. Before a large temporary host allocation, call
+  `const release = view.reserveMemory(bytes)` and call `release()` in a `finally` block.
+  Reservations add together and reduce optional warm storage immediately where possible.
+  The report shows outstanding `reservedBytes`. Required terrain and jobs can still exceed
+  the budget. Releasing twice is harmless.
 - **Phones and tablets run a low-memory profile** (`lowMemory`, on by itself for a touch-first
   device that does not report 8 GiB or more: `earthLowMemoryDevice()`). A web view's page has a
   hard memory limit there that it cannot read (iOS ended an iPhone 14 Pro Max's page at about
@@ -2239,6 +2299,11 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   `lowMemory`: a lost graphics context is then rebuilt, not restored). What each costs, the
   measurements behind them and what a host must add are in
   [The Earth view in WebKit](webkit-memory.md).
+- `stats().regionalLook` reports the camera's architecture, ecology, agriculture, shore and
+  wildlife profile IDs when available, plus the current base water color. The profiles describe
+  the point under the camera. A building across a boundary can belong to a different family.
+  Compare this snapshot with `worldQualityLevel`, `drawCalls` and `terrainMemory` at a few stops.
+  Profile lookup runs on demand. World Explorer includes it in `molenFlightReport()` on autopilot.
 - `stats().worldgen` counts styled building generation since the current terrain stream started
   (with content packs): tiles generated, buildings drawn as geometry, and instanced stand-ins.
 - Window blur and hidden tabs automatically pause simulation, rendering, queued GPU preparation,
@@ -2383,9 +2448,12 @@ taxiways and aprons have airport markings; airside areas do not become car parks
 Where runways cross, the wider (or, as wide, the longer) runway's pavement and markings carry on
 through the crossing and the other's markings stop at its edges; overlapping runways, taxiways
 and mapped apron, taxiway and runway areas each lie a few millimetres apart, so no two share a
-plane. The pavement is drawn about half a metre above the terrain, and aircraft stand on it. A host
-placing its own objects there reads that height with `sampleAirportPavement(root, x, z, ground)`
-from `@bendyline/molen-terrain/client`, which returns undefined off the pavement.
+plane. The pavement is drawn about half a metre above the terrain, and aircraft stand on it. They
+stand as well on the paved areas drawn beside the streets, 0.3 to 0.42 m up: car parks, plazas,
+footway areas and a map override's `paved` ground, so a helicopter set down on a car park or an
+airplane parked on a host's paved ramp keeps its wheels on top. A host placing its own objects
+there reads that height with `sampleAirportPavement(root, x, z, ground)` from
+`@bendyline/molen-terrain/client`, which returns undefined off the pavement.
 
 That half metre, like the lifts that keep land cover, streets, paths and sidewalks apart in the
 depth buffer, is not a ledge to anything that drives. Beside the open edge of a draped surface the
@@ -2396,6 +2464,10 @@ cars. A driver feels the rise; an airliner taxiing off a taxiway and back keeps 
 and a car crossing a lawn edge at speed neither strikes it nor goes over. The higher surface is
 not lowered, so whatever stands on it stands where it is drawn. A curb, whose face is a riser
 under its edge, stays a curb, and anything taller than the lifts (about 55 cm) stays a ledge.
+Only the draped ground's own edges are graded: the top of a hydrant, bollard, bench or bike rack
+standing on a street is not ground, and the street beside it stays level. A step is judged against
+the slope of the surface under the wheel, not the terrain's, so a street graded across a hillside
+is not a step up to its own paving or to a curb below it.
 The airport overlay also supplies mapped hangar/building footprints and suppresses inferred
 vegetation and buildings on the airfield. Aircraft traffic uses the runway approach/departure
 corridors and remains simulated, rather than live aviation tracking.

@@ -256,6 +256,29 @@ export function addCarDetail(root, s, legacy = false) {
   d.finish();
 }
 
+/** Rider-facing switch pod on the steering frame. +X is the rider's left. */
+export function switchPod(d, side, x, y, z) {
+  d.box([0.05, 0.035, 0.04], [x, y, z], d.dark);
+  d.add(new T.CylinderGeometry(0.021, 0.021, 0.008, 10).rotateZ(Math.PI / 2), d.metal, [
+    x + side * 0.024,
+    y,
+    z,
+  ]);
+  d.box([0.03, 0.009, 0.017], [x, y + 0.019, z - 0.003], side < 0 ? d.red : d.metal).rotation.x =
+    -0.23;
+  d.box([0.021, 0.009, 0.009], [x, y - 0.005, z - 0.021], side > 0 ? d.amber : d.metal);
+  d.path(
+    [
+      [x, y, z + 0.014],
+      [x - side * 0.043, y - 0.019, z + 0.042],
+      [x - side * 0.099, y - 0.05, z + 0.028],
+      [0, y - 0.079, z],
+    ],
+    0.003,
+    d.dark,
+  );
+}
+
 export function addCycleDetail(root, s) {
   // Rider controls and markings. Frame, wheels, drivetrain and lamps come from fleet-geometry,
   // whose cycle geometry (s.cycleFrame) also places these in model space.
@@ -285,6 +308,11 @@ export function addCycleDetail(root, s) {
     const x = side * gx;
     if (s.shape === 'road-bicycle') {
       // Brake/shift hoods on the drop bar and their lever blades.
+      controls.add(
+        new T.CylinderGeometry(0.009, 0.009, 0.038, 8).rotateZ(Math.PI / 2),
+        controls.metal,
+        [x, G.clamp[1] + 0.006, G.clamp[2] + 0.116],
+      );
       const [, cy, cz] = G.clamp;
       // Rounded hood body rising forward to its horn, as a lever hood is shaped.
       const hood = controls.add(new T.CapsuleGeometry(0.0155, 0.045, 3, 8), controls.dark, [
@@ -297,6 +325,12 @@ export function addCycleDetail(root, s) {
       controls.rod([x, cy + 0.01, cz + 0.122], [x, cy - 0.085, cz + 0.112], 0.006);
     } else if (bike) {
       // Upright bars: the lever lies along the swept grip, outboard of the fingers.
+      controls.rod(
+        [x - side * 0.01, gy + 0.008, gz + 0.075],
+        [x + side * 0.03, gy - 0.008, gz + 0.06],
+        0.006,
+      );
+      controls.box([0.019, 0.006, 0.037], [x - side * 0.029, gy, gz + 0.052], controls.dark);
       controls.box([0.03, 0.025, 0.04], [x - side * 0.01, gy + 0.008, gz + 0.075], controls.dark);
       controls.rod(
         [x + side * 0.03, gy - 0.008, gz + 0.06],
@@ -306,7 +340,7 @@ export function addCycleDetail(root, s) {
     } else {
       // Motorcycle perch, lever, switch housing and mirror.
       controls.box([0.045, 0.03, 0.035], [x - side * 0.085, gy + 0.012, gz + 0.03], controls.metal);
-      controls.box([0.05, 0.035, 0.04], [x - side * 0.09, gy, gz + 0.005], controls.dark);
+      switchPod(controls, side, x - side * 0.09, gy, gz + 0.005);
       controls.rod(
         [x - side * 0.07, gy + 0.008, gz + 0.045],
         [x + side * 0.06, gy - 0.004, gz + 0.075],
@@ -670,6 +704,10 @@ export function addTransitDetail(root, rail = false, shape = {}) {
   if (!rail)
     d.rod([0.55, floor + 1.25, front - 1.04], [0.55, floor + 0.5, front - 0.48], 0.045, d.dark);
   if (rail) {
+    // Instrument hood carries the display backs and all three rotary knobs.
+    d.box([1.882, 0.306, 0.056], [0, py + 0.002, pz + 0.025], d.dark);
+    d.box([1.89, 0.013, 0.078], [0, py + 0.153, pz + 0.014], d.metal);
+    d.box([1.82, 0.074, 0.049], [0, py - 0.144, pz - 0.007], d.dark);
     // Driver display, separate vehicle-monitor screen, guarded door and emergency controls.
     cab.display(0.53, py + 0.025, pz, 0.34, 0.2, 'driver');
     cab.display(-0.02, py + 0.025, pz, 0.32, 0.2, 'route');
@@ -677,7 +715,7 @@ export function addTransitDetail(root, rail = false, shape = {}) {
     cab.display(-0.59, py + 0.025, pz, 0.25, 0.18, 'camera');
     for (const x of [-0.3, 0.22, 0.86]) {
       cab.buttons(x, py - 0.135, pz - 0.03, 4, 0.04);
-      cab.knob(x, py + 0.15, pz, 0.017);
+      cab.knob(x, py + 0.1, pz - 0.008, 0.017);
     }
     d.add(new T.CylinderGeometry(0.028, 0.028, 0.028, 12).rotateX(Math.PI / 2), d.red, [
       -0.31,
@@ -688,10 +726,14 @@ export function addTransitDetail(root, rail = false, shape = {}) {
     d.text('TRACTION', [0.26, py - 0.17, pz - 0.033], 0.018, Math.PI);
   } else {
     d.box([0.64, 0.2, 0.1], [0.55, py + 0.03, pz + 0.04], d.dark);
+    d.box([0.66, 0.016, 0.143], [0.55, py + 0.132, pz + 0.019], d.dark);
+    d.box([0.3, 0.21, 0.063], [-0.16, py + 0.118, pz + 0.034], d.dark);
+    d.box([0.232, 0.21, 0.075], [-0.61, py + 0.114, pz + 0.036], d.dark);
+    d.box([0.332, 0.15, 0.033], [-0.13, py - 0.104, pz - 0.004], d.dark);
     cab.gauge(0.4, py + 0.02, pz - 0.012, 0.083);
     cab.gauge(0.7, py + 0.02, pz - 0.012, 0.083);
     cab.display(0.55, py + 0.015, pz - 0.015, 0.11, 0.085, 'driver');
-    cab.display(-0.16, py + 0.13, pz + 0.02, 0.27, 0.16, 'route');
+    cab.display(-0.16, py + 0.13, pz - 0.02, 0.27, 0.16, 'route');
     cab.display(-0.61, py + 0.15, pz - 0.02, 0.2, 0.13, 'fare');
     for (let row = 0; row < 3; row++)
       cab.buttons(-0.12, py - 0.04 - row * 0.035, pz - 0.02, 5, 0.043);
@@ -700,10 +742,43 @@ export function addTransitDetail(root, rail = false, shape = {}) {
     cab.knob(-0.68, py - 0.06, pz, 0.021);
     d.text('DOORS', [-0.13, py - 0.16, pz - 0.025], 0.02, Math.PI);
   }
-  // Radio handset and flexible cord remain below the windscreen.
+  // A supported switch panel on the driver's left, level with the armrest.
+  const podX = 0.96;
+  d.box([0.205, 0.16, 0.43], [podX, floor + 1.04, front - 0.97], d.dark);
+  d.box([0.166, 0.012, 0.35], [podX, floor + 1.12, front - 0.97], d.metal);
+  for (let row = 0; row < 5; row++)
+    for (let col = -1; col <= 1; col++) {
+      const x = podX + col * 0.047,
+        z = front - 1.084 + row * 0.058;
+      d.box([0.036, 0.016, 0.046], [x, floor + 1.132, z], d.dark).rotation.x = 0.12;
+      d.box([0.017, 0.003, 0.007], [x, floor + 1.142, z + 0.01], row === 4 ? d.amber : d.ivory);
+    }
+  if (rail) {
+    d.box([0.164, 0.03, 0.253], [0.27, floor + 1.235, front - 1.018], d.metal);
+    d.box([0.046, 0.01, 0.207], [0.27, floor + 1.25, front - 1.018], d.dark);
+    for (let i = -3; i <= 3; i++)
+      d.box(
+        [i ? 0.023 : 0.042, 0.003, 0.005],
+        [0.216, floor + 1.252, front - 1.04 + i * 0.025],
+        i ? d.dark : d.red,
+      );
+  }
+  // Cradle, grille, strain relief and continuous cable to a socket under the shelf.
+  d.box([0.067, 0.136, 0.04], [-0.86, py - 0.02, pz - 0.006], d.metal);
   d.box([0.045, 0.12, 0.035], [-0.86, py - 0.02, pz - 0.04], d.dark);
-  for (let i = 0; i < 7; i++)
-    d.ring(0.013, 0.002, [-0.86, py - 0.1 - i * 0.016, pz - 0.035], d.metal, 'y');
+  for (let i = 0; i < 4; i++)
+    d.box([0.028, 0.003, 0.003], [-0.86, py + 0.005 + i * 0.007, pz - 0.058], d.metal);
+  d.path(
+    [
+      [-0.86, py - 0.073, pz - 0.04],
+      [-0.865, py - 0.184, pz - 0.046],
+      [-0.841, py - 0.216, pz - 0.047],
+      [-0.797, py - 0.205, pz - 0.046],
+      [-0.779, py - 0.14, pz + 0.02],
+    ],
+    0.005,
+    d.dark,
+  );
   d.box([0.5, 0.12, 0.5], [0.55, floor + 0.65, front - 1.3], d.dark);
   d.box([0.24, 0.59, 0.28], [0.55, floor + 0.295, front - 1.3], d.dark);
   d.box([0.5, 0.7, 0.1], [0.55, floor + 1, front - 1.55], d.dark);
@@ -727,6 +802,12 @@ export function addTransitDetail(root, rail = false, shape = {}) {
   } else {
     c.ring(0.22, 0.02, [0, 0, 0], c.dark);
     for (const x of [-0.2, 0.2]) c.rod([0, 0, 0], [x, 0, 0], 0.014);
+    for (const sign of [-1, 1]) {
+      c.rod([0, 0, 0], [sign * 0.104, -0.19, 0], 0.012, c.dark);
+      c.box([0.061, 0.048, 0.028], [sign * 0.085, 0, 0], c.dark);
+      for (const h of [-0.011, 0.011])
+        c.box([0.038, 0.01, 0.006], [sign * 0.085, h, -0.016], c.metal);
+    }
     // The broad padded hub of a bus wheel.
     c.add(
       new T.CylinderGeometry(0.06, 0.07, 0.045, 16).rotateX(Math.PI / 2),

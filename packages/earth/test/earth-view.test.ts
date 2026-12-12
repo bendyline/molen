@@ -1529,6 +1529,61 @@ describe('mountEarthView game hooks', () => {
     view.dispose();
   });
 
+  it('places an owned vehicle as damaged as a host saved it, and reports its parts', async () => {
+    const { view } = await mountWithContent();
+    await pump(10);
+    const car = view.vehicles.spawn({
+      id: 'car-1',
+      type: SEDAN,
+      latitude: 47.601,
+      longitude: -122.33,
+      heading: 0,
+      damage: { parts: { 'wheel-front-right': { integrity: 0, detached: true } } },
+    });
+    const plane = view.vehicles.spawn({
+      id: 'plane-1',
+      type: MUSTANG,
+      latitude: 47.602,
+      longitude: -122.33,
+      heading: 0,
+      damage: { parts: { 'left-wing': { integrity: 0, detached: true } }, crashed: true },
+    });
+    const placed = Promise.all([view.vehicles.whenPlaced(car), view.vehicles.whenPlaced(plane)]);
+    await pump(60);
+    await placed;
+    expect(view.vehicles.pose(car)?.damage).toEqual({
+      broken: 1,
+      crashed: false,
+      overturned: false,
+      parts: { 'wheel-front-right': { integrity: 0, detached: true } },
+    });
+    expect(view.vehicles.pose(plane)?.damage).toEqual({
+      broken: 1,
+      crashed: true,
+      overturned: false,
+      parts: { 'left-wing': { integrity: 0, detached: true } },
+    });
+    // What pose() reports is what spawn() takes: a host keeps it and hands it back.
+    view.vehicles.remove(plane);
+    view.vehicles.spawn({
+      id: 'plane-1',
+      type: MUSTANG,
+      latitude: 47.602,
+      longitude: -122.33,
+      heading: 0,
+      damage: { parts: { 'left-wing': { integrity: 0, detached: true } }, crashed: true },
+    });
+    const again = view.vehicles.whenPlaced(plane);
+    await pump(60);
+    await again;
+    expect(view.vehicles.pose(plane)?.damage?.crashed).toBe(true);
+    // Repaired, it reports nothing wrong.
+    await pump(30);
+    expect(view.vehicles.repair(car)).toBe(true);
+    expect(view.vehicles.pose(car)?.damage).toBeUndefined();
+    view.dispose();
+  });
+
   it('keeps owned vehicles where the host parks them, through drives and a long hop', async () => {
     const { view } = await mountWithContent();
     await pump(10);

@@ -3,12 +3,31 @@
 // under both depth conventions, so it can never cover terrain drawn before it.
 
 import type { SkyVisual } from '@bendyline/molen-client';
-import type { SkyData, SkyPalette } from '@bendyline/molen-schema';
+import type { SkyData, SkyPalette, WeatherData } from '@bendyline/molen-schema';
 import { Color, Fog, type IUniform, MathUtils, Vector3 } from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import type { SkyMesh } from 'three/addons/objects/SkyMesh.js';
 import type { NodeBuilder } from 'three/webgpu';
-import { EARTH_LIGHTING, EARTH_SKY_DOME, EARTH_SKY_PALETTE, earthHazeColor } from './look';
+import {
+  EARTH_HAZE,
+  EARTH_LIGHTING,
+  EARTH_SKY_DOME,
+  EARTH_SKY_PALETTE,
+  earthHazeColor,
+} from './look';
+
+/** Shape the existing aerial perspective at weather changes. Humid air softens
+ * successive ridges, dry heat warms the sunward side. Visibility remains the
+ * weather's own, so the effect never asks the streamer for more terrain. */
+export function earthWeatherHaze(weather?: WeatherData): typeof EARTH_HAZE {
+  const moisture = MathUtils.clamp((weather?.atmosphere?.relativeHumidity ?? 0.5) - 0.5, -0.5, 0.5);
+  const heat = MathUtils.smoothstep(weather?.atmosphere?.temperatureK ?? 288.15, 292, 309);
+  return {
+    density: EARTH_HAZE.density * (1 + 0.82 * moisture),
+    scaleHeight: EARTH_HAZE.scaleHeight,
+    warmth: EARTH_HAZE.warmth + heat * 0.18 - moisture * 0.32,
+  };
+}
 
 /** The sky: where the sun stands, and which of the two sky models draws it. */
 export interface EarthSkyStyle {
@@ -104,9 +123,13 @@ export function updateEarthFog(
   viewDistance: number,
   altitude: number,
   hazed = false,
+  humidity = 0.5,
 ): void {
   fog.far = Math.min(viewDistance * 0.9, Math.max(20_000, altitude * 6));
-  fog.near = hazed ? fog.far * 0.7 : Math.min(fog.far * 0.25, Math.max(2_000, altitude * 1.5));
+  const clear = 1 - 0.85 * (MathUtils.clamp(humidity, 0, 1) - 0.5);
+  fog.near = hazed
+    ? fog.far * 0.7
+    : Math.min(fog.far * 0.25, Math.max(2_000 * clear, altitude * 1.5));
 }
 
 /**

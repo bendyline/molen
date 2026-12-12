@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
+import { agricultureFarColor, agricultureRasterColor } from '../src/agriculture-surface';
 import {
   landcoverCanopyTint,
   landcoverRoofPick,
@@ -10,6 +11,32 @@ import type { TerrainBuildingFeature } from '../src/semantic-types';
 import { TERRAIN_SURFACE_STYLES } from '../src/surface-styles';
 
 const SIZE = 16;
+
+it('keeps crop passes in phase at tile seams and retires to the mean from high above', () => {
+  const field = {
+    fieldId: 'corn',
+    crop: 'corn',
+    evidence: 'mapped',
+    source: 'map',
+    stage: 'ripe',
+    color: '#b7a655',
+    soil: '#776644',
+    rowAngle: 0,
+    spacing: 1,
+    pattern: 'rows',
+  } as const;
+  const mean = agricultureFarColor(field, new THREE.Color());
+  const a = agricultureRasterColor(field, [40, -64], 80, 2);
+  const b = agricultureRasterColor(field, [40, 16], 80, 2);
+  if (typeof a !== 'function' || typeof b !== 'function') throw new Error('passes not visible');
+  expect(a(0.5, 1).r).toBeCloseTo(b(0.5, 0).r);
+  expect(a(0, 0).r).toBeGreaterThan(a(0, 0.2).r);
+  expect((a(0, 0).r + a(0, 0.2).r) / 2).toBeCloseTo(mean.r);
+  expect(agricultureRasterColor(field, [40, -64], 80, 8)).toEqual(mean);
+  expect(agricultureRasterColor({ ...field, pattern: 'plain' }, [40, -64], 80, 2)).toEqual(
+    new THREE.Color(field.color),
+  );
+});
 
 function ground(): Uint8Array {
   const pixels = new Uint8Array(SIZE * SIZE * 4);
@@ -91,6 +118,17 @@ describe('far land cover features', () => {
 });
 
 describe('far canopy', () => {
+  it('keeps the mean crown cover when even broad clumps become subpixel', () => {
+    const tint = landcoverCanopyTint(
+      { canopy: { minDepth: 3, cover: 0.6, color: '#000000' } },
+      5,
+      150,
+    );
+    for (const x of [0, 200, 570]) {
+      expect(tint?.(new THREE.Color('#ffffff'), x, 40).g).toBeCloseTo(0.4);
+    }
+  });
+
   it('shades clumps of crowns with relief, fading the fine clumps on coarse texels', () => {
     const tint = landcoverCanopyTint({ canopy: { minDepth: 3 } }, 3, 10);
     if (tint === undefined) throw new Error('expected a tint');

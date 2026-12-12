@@ -4,7 +4,7 @@ import type { WaterWave } from '@bendyline/molen-schema';
 import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
-import { agricultureFarColor, appendAgricultureAttributes } from './agriculture-surface';
+import { agricultureRasterColor, appendAgricultureAttributes } from './agriculture-surface';
 import {
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
@@ -157,6 +157,7 @@ export type TerrainWaterMaterial = THREE.MeshPhysicalMaterial | MeshPhysicalNode
 interface TerrainWaterShaderState {
   waveScale: THREE.IUniform<number>;
   waveStrength: THREE.IUniform<number>;
+  dryStrength: number;
   waveSpeed: number;
   swells: readonly WaterWave[];
   areaOffset: THREE.IUniform<THREE.Vector2>;
@@ -336,7 +337,7 @@ export function createTerrainWaterMaterial(
          );`,
       );
   };
-  material.customProgramCacheKey = (): string => `terrain-water@5:${JSON.stringify(swells)}`;
+  material.customProgramCacheKey = (): string => `terrain-water@6:${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -352,6 +353,7 @@ function terrainWaterState(
   const state: TerrainWaterShaderState = {
     waveScale: scalar('terrainWaterWaveScale', options.waveScale ?? 0.035),
     waveStrength: scalar('terrainWaterWaveStrength', options.waveStrength ?? 0.035),
+    dryStrength: options.waveStrength ?? 0.035,
     waveSpeed: options.waveSpeed ?? 0.55,
     swells,
     areaOffset: vector('terrainWaterAreaOffset'),
@@ -536,10 +538,14 @@ export function setTerrainWaterTime(
   material: THREE.Material,
   seconds: number,
   worldOrigin: readonly [number, number] = [0, 0],
+  rain = 0,
 ): void {
   const state = terrainWaterShaderStates.get(material);
   if (state === undefined)
     throw new Error('material was not created by a terrain water material factory');
+  // Disturb only the existing capillary ripples, including their filtered
+  // roughness. Swell and surf keep their phases when a shower starts or stops.
+  state.waveStrength.value = state.dryStrength * (1 + 0.55 * Math.min(1, Math.max(0, rain)));
   updateTerrainWaterState(state, seconds, worldOrigin);
 }
 
@@ -1233,7 +1239,13 @@ export function createLandcoverRasterData(
   const colors = landcover.map((feature) => {
     const paint = painter(feature);
     const cultivation = feature.cultivation;
-    if (cultivation !== undefined) return agricultureFarColor(cultivation, new THREE.Color());
+    if (cultivation !== undefined)
+      return agricultureRasterColor(
+        cultivation,
+        context.origin,
+        context.tileSize,
+        context.tileSize / size,
+      );
     const { colorAt, detailAt } = paint;
     const wooded = canopy !== undefined && classMatches(landcoverAppearance(feature), woods);
     // A class without detail, a palette or a canopy keeps one color: resolved once, not per texel.

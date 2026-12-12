@@ -130,8 +130,8 @@ export interface TerrainWaterStagesOptions {
   sourceMinLevel: number;
   sourceMaxLevel: number;
   /**
-   * The elevation levels are read from. Optional: without it, the first `transformHeightfield`
-   * call's source is used, and staging waits for it.
+   * The elevation levels are read from until `transformHeightfield` is first called, whose source
+   * is used from then on. Optional: without it, staging waits for that call.
    */
   heights?: TerrainPyramidHeightSource;
   /** Height of the sea, for projected-Earth terrain (see `TerrainSemanticMeshOptions.seaLevel`). */
@@ -515,13 +515,17 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     throw new RangeError('water staging cacheScale must be a positive number');
   const kept = (size: number): number => Math.max(12, Math.round(size * cacheScale));
   let disposed = false;
-  let provideHeights: ((source: TerrainPyramidHeightSource) => void) | undefined;
-  const heights: Promise<TerrainPyramidHeightSource> =
-    options.heights !== undefined
-      ? Promise.resolve(options.heights)
-      : new Promise((resolve) => {
-          provideHeights = resolve;
-        });
+  /**
+   * The stream's own source, as `transformHeightfield` is handed it. A host's `heights` is often
+   * a stand-in that loads only once the stream exists (an Earth view's), and a stream's first
+   * tiles are transformed before it does: their ground waited for their water, their water for
+   * the stand-in, and the view never opened.
+   */
+  let streamSource: TerrainPyramidHeightSource | undefined;
+  let provideStream!: (source: TerrainPyramidHeightSource) => void;
+  const streamReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
+    provideStream = resolve;
+  });
   /** Each native tile's water in world X/Z, kept for the tiles around it. */
   const waters = new Map<string, Promise<WorldFeature[] | undefined>>();
   const fields = new Map<string, Promise<Heightfield | undefined>>();
@@ -659,14 +663,20 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     return remember(walks, key, walk, kept(256));
   };
 
-  const fieldOf = (
-    source: TerrainPyramidHeightSource,
-    address: TerrainPyramidTileAddress,
-  ): Promise<Heightfield | undefined> => {
+  /** An elevation field: from the stream's source once known, until then whichever answers. */
+  const fieldOf = (address: TerrainPyramidTileAddress): Promise<Heightfield | undefined> => {
     const key = terrainPyramidTileKey(address);
     const known = fields.get(key);
     if (known) return remember(fields, key, known, kept(48));
-    const pending = source.load(address, NEVER).catch(() => undefined);
+    const fromStream = (): Promise<Heightfield | undefined> =>
+      streamReady.then((source) => source.load(address, NEVER));
+    const pending = (
+      streamSource !== undefined
+        ? streamSource.load(address, NEVER)
+        : options.heights !== undefined
+          ? Promise.race([fromStream(), options.heights.load(address, NEVER)])
+          : fromStream()
+    ).catch(() => undefined);
     void pending.then((value) => {
       if (value === undefined && fields.get(key) === pending) fields.delete(key);
     });
@@ -683,7 +693,6 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     bounds: readonly number[],
     level: number,
   ): Promise<((x: number, z: number) => number) | undefined> => {
-    const source = await heights;
     const size = terrainPyramidTileSize(pyramid, level);
     const count = terrainPyramidTileCount(level);
     const column = (x: number): number =>
@@ -695,7 +704,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     for (let z = row(bounds[1] as number); z <= row(bounds[3] as number); z++)
       for (let x = column(bounds[0] as number); x <= column(bounds[2] as number); x++)
         wanted.push(
-          fieldOf(source, { level, x, z }).then((field) => {
+          fieldOf({ level, x, z }).then((field) => {
             if (field) tiles.set(z * count + x, field);
           }),
         );
@@ -876,8 +885,10 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   return {
     source,
     async transformHeightfield(context, heightSource) {
-      provideHeights?.(heightSource);
-      provideHeights = undefined;
+      if (streamSource === undefined) {
+        streamSource = heightSource;
+        provideStream(heightSource);
+      }
       const { heightfield, address, origin, tileSize, signal } = context;
       // From the feature tiles' finest level on: a terrain tile waits here for its feature tile,
       // and coarser ones, a city's dense tiles a view loads first, waited up to 2.7 s each over

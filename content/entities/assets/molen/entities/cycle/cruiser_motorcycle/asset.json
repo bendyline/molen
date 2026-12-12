@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:f6cd39371d26eee86e03a439ca7049114ff520256e37274a0ab3e32e1ee8e0e5",
-  "sourceHash": "sha256:2604361d6a4dc5d0c78140cf7f2f53a43f1611233c86690e3ec21c3585ac32b6",
+  "hash": "sha256:44b6177e3f66c4b0e20b4767d3323297e6f03f9469d421f0088a492c4676a78b",
+  "sourceHash": "sha256:9552e8035e98f17c82ae4be23e1b31ee6525257936618dfee23e82908b18065b",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 13488,
-    "vertices": 11066,
-    "meshes": 30,
-    "primitives": 30,
+    "triangles": 13712,
+    "vertices": 11302,
+    "meshes": 31,
+    "primitives": 31,
     "materials": 12,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 276392
+    "sizeBytes": 282652
   },
   "nodes": [
     {
@@ -99,15 +99,19 @@
     },
     {
       "name": "rider-controls-detail-alloy",
-      "triangles": 248
+      "triangles": 352
     },
     {
       "name": "rider-controls-detail-trim",
-      "triangles": 200
+      "triangles": 296
+    },
+    {
+      "name": "rider-controls-detail-red",
+      "triangles": 12
     },
     {
       "name": "rider-controls-detail-amber",
-      "triangles": 80
+      "triangles": 92
     },
     {
       "name": "close-detail-detail-lettering",
@@ -222,6 +226,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "detail-red",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "detail-amber",
       "slots": [
         "baseColor"
@@ -231,14 +243,6 @@
     },
     {
       "name": "detail-lettering",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "detail-red",
       "slots": [
         "baseColor"
       ],
@@ -674,26 +678,26 @@
         "node": "rider-controls-detail-alloy",
         "points": [
           -0.4976,
-          1.0403,
-          0.0925,
+          1.03,
+          0.0595,
           -0.4976,
-          1.0403,
+          1.03,
           0.1607,
           -0.4976,
           1.1941,
-          0.0925,
+          0.0595,
           -0.4976,
           1.1941,
           0.1607,
           0.4976,
-          1.0403,
-          0.0925,
+          1.03,
+          0.0595,
           0.4976,
-          1.0403,
+          1.03,
           0.1607,
           0.4976,
           1.1941,
-          0.0925,
+          0.0595,
           0.4976,
           1.1941,
           0.1607
@@ -729,31 +733,60 @@
         ]
       },
       {
+        "node": "rider-controls-detail-red",
+        "points": [
+          -0.325,
+          1.0627,
+          0.0727,
+          -0.325,
+          1.0627,
+          0.0913,
+          -0.325,
+          1.0753,
+          0.0727,
+          -0.325,
+          1.0753,
+          0.0913,
+          -0.295,
+          1.0627,
+          0.0727,
+          -0.295,
+          1.0627,
+          0.0913,
+          -0.295,
+          1.0753,
+          0.0727,
+          -0.295,
+          1.0753,
+          0.0913
+        ]
+      },
+      {
         "node": "rider-controls-detail-amber",
         "points": [
           -0.2497,
           0.804,
-          0.555,
+          0.0595,
           -0.2497,
           0.804,
           0.605,
           -0.2497,
-          0.856,
-          0.555,
+          1.0495,
+          0.0595,
           -0.2497,
-          0.856,
+          1.0495,
           0.605,
-          0.2497,
+          0.3205,
           0.804,
-          0.555,
-          0.2497,
+          0.0595,
+          0.3205,
           0.804,
           0.605,
-          0.2497,
-          0.856,
-          0.555,
-          0.2497,
-          0.856,
+          0.3205,
+          1.0495,
+          0.0595,
+          0.3205,
+          1.0495,
           0.605
         ]
       },

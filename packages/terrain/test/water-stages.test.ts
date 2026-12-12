@@ -318,6 +318,31 @@ describe('createTerrainWaterStages', () => {
     expect(leveled.sampleHeight(1162, 876)).toBeCloseTo(31.5, 1);
   });
 
+  it("levels a stream's first tiles before the host's stand-in heights can load", async () => {
+    // An Earth view's stand-in loads only once its stream exists, and the stream is made by
+    // loading its first tiles: read through the stand-in, their ground waited forever.
+    const heights = heightsFor(domed);
+    let open!: () => void;
+    const opened = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    const standIn: TerrainPyramidHeightSource = {
+      async load(address, signal) {
+        await opened;
+        return heights.load(address, signal);
+      },
+    };
+    const stages = stagesFor(domed, featuresFor(), { heights: standIn });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 4, z: 3 });
+    const leveled = await Promise.race([
+      stages.transformHeightfield(ctx, heights),
+      new Promise<'stuck'>((resolve) => setTimeout(() => resolve('stuck'), 3000)),
+    ]);
+    open();
+    expect(leveled).not.toBe('stuck');
+    expect((leveled as Heightfield).sampleHeight(1100, 876)).toBeCloseTo(20, 1);
+  });
+
   it('leaves a field alone when no ground under its water stands above the level', async () => {
     const flat = (x: number, z: number): number => (inLake(x, z) ? 12 : 15);
     const heights = heightsFor(flat);

@@ -43,10 +43,25 @@ function shaderUniforms(material: TerrainWaterMaterial): Map<string, THREE.IUnif
 }
 
 describe('terrain water rendering backends', () => {
+  it.each([
+    'webgl',
+    'webgpu',
+  ] as const)('disturbs ripples in rain and recovers the dry water on %s', async (backend) => {
+    const material = await createTerrainWaterMaterialAsync({ waveStrength: 0.04 }, backend);
+    const uniforms = shaderUniforms(material);
+    const strength = uniforms.get('terrainWaterWaveStrength');
+    setTerrainWaterTime(material, 100, SEATTLE, 1);
+    expect(strength?.value).toBeCloseTo(0.062);
+    setTerrainWaterTime(material, 100, SEATTLE, 1);
+    expect(strength?.value).toBeCloseTo(0.062);
+    setTerrainWaterTime(material, 100, SEATTLE);
+    expect(strength?.value).toBeCloseTo(0.04);
+    material.dispose();
+  });
   it('keeps the asynchronous default on the original WebGL material', async () => {
     const material = await createTerrainWaterMaterialAsync();
     expect(material).toBeInstanceOf(THREE.MeshPhysicalMaterial);
-    expect(material.customProgramCacheKey()).toBe('terrain-water@5:[]');
+    expect(material.customProgramCacheKey()).toBe('terrain-water@6:[]');
     material.dispose();
   });
 

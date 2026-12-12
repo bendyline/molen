@@ -11,6 +11,7 @@ import {
   isTerrainGroundMaterial,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRain,
   terrainGroundTurfColor,
 } from '../src/ground-material';
 import { TERRAIN_PAINT_ON_PARKING } from '../src/linear-features';
@@ -26,6 +27,25 @@ function compile(material: THREE.MeshStandardMaterial): THREE.WebGLProgramParame
 }
 
 describe('terrain ground variation', () => {
+  it('starts wet, dries slowly and follows a clock restart without rebuilding pavement', () => {
+    const road = createTerrainPavementMaterial();
+    const tile = cloneTerrainGroundMaterial(road);
+    const film = compile(tile).uniforms.terrainWetness;
+    const version = road.version;
+    expect(film?.value).toBe(0);
+    setTerrainPavementRain(road, 1, 10);
+    expect(film?.value).toBe(1);
+    setTerrainPavementRain(road, 0, 34);
+    expect(film?.value).toBeCloseTo(Math.exp(-1));
+    setTerrainPavementRain(road, 1, 36);
+    expect(film?.value).toBeGreaterThan(0.7);
+    setTerrainPavementRain(road, 0, 0);
+    expect(film?.value).toBe(0);
+    expect(road.version).toBe(version);
+    tile.dispose();
+    road.dispose();
+  });
+
   it('adds world-space variation to the WebGL vertex-color ground', () => {
     const material = createTerrainGroundMaterial();
     expect(material.vertexColors).toBe(true);
@@ -255,6 +275,12 @@ describe('terrain ground variation', () => {
       expect(settled[channel] / lawn[channel]).toBeGreaterThan(0.75);
       expect(settled[channel] / lawn[channel]).toBeLessThan(1);
     }
+    // Bright park greens lose enough chroma to make the yellow tips a small
+    // accent. This reference also pins the color used to seed the nearby tufts.
+    const park = new THREE.Color('#80a45a');
+    const grass = terrainGroundTurfColor(park.clone());
+    expect(grass.getHexString()).toBe('7a9664');
+    expect(grass.g - grass.b).toBeLessThan(0.75 * (park.g - park.b));
     // In place, and by the material's strength: none of it at zero.
     const same = lawn.clone();
     expect(terrainGroundTurfColor(same, 0)).toBe(same);

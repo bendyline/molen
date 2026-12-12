@@ -12,13 +12,20 @@ afterEach(() => {
 });
 
 const steps = (...commands: string[]) => commands.map((command) => `- run: ${command}\n`).join('');
-const RELEASE = steps('node scripts/require-green-ci.mjs', 'pnpm exec multi-semantic-release');
-const SITE = steps(
-  'node scripts/require-green-ci.mjs',
-  'pnpm build',
-  'node scripts/publish-pack-release.mjs',
-);
-const CI = steps('pnpm lint', 'pnpm -r typecheck');
+const RELEASE = [
+  'jobs:',
+  '  ci:',
+  '    uses: ./.github/workflows/ci.yml',
+  '  release:',
+  '    needs: ci',
+  '    steps:',
+  '      - run: pnpm exec multi-semantic-release',
+  '',
+].join('\n');
+const SITE = steps('pnpm build', 'node scripts/publish-pack-release.mjs');
+/** CI's triggers: Release calls it. */
+const CALLABLE = 'on:\n  pull_request:\n  workflow_call:\n';
+const CI = CALLABLE + steps('pnpm lint', 'pnpm -r typecheck');
 
 /** A repository with the checker and the given workflows; `undefined` leaves the directory out. */
 function fixture(workflows?: Record<string, string>): string {
@@ -73,8 +80,14 @@ describe('release gate script', () => {
     expect(() => run(noCi)).toThrow('missing .github/workflows/ci.yml');
   });
 
-  it('accepts a gated release whose checks CI runs, through scripts and lifecycle hooks', () => {
+  it('accepts a release that runs CI, whose checks it runs through scripts and hooks', () => {
     expect(run(complete(), 'true')).toContain('CI runs all 2 checks of `pnpm verify`');
+    const listed = complete({ 'release.yml': RELEASE.replace('needs: ci', 'needs: [build, ci]') });
+    expect(run(listed)).toContain('release.yml runs CI before it tags');
+    const block = complete({
+      'release.yml': RELEASE.replace('needs: ci', 'needs:\n      - build\n      - ci'),
+    });
+    expect(run(block)).toContain('release.yml runs CI before it tags');
   });
 
   it('rejects a workflow script missing from pnpm all', () => {
@@ -88,37 +101,45 @@ describe('release gate script', () => {
   });
 
   it('rejects a check of pnpm verify that CI does not run', () => {
-    const missing = complete({ 'ci.yml': steps('pnpm lint') });
+    const missing = complete({ 'ci.yml': CALLABLE + steps('pnpm lint') });
     expect(() => run(missing)).toThrow('`pnpm verify` runs `pnpm typecheck`, but no step of');
     // A commented-out step is not a step.
-    const commented = complete({ 'ci.yml': `${steps('pnpm lint')}# - run: pnpm -r typecheck\n` });
+    const commented = complete({
+      'ci.yml': `${CALLABLE}${steps('pnpm lint')}# - run: pnpm -r typecheck\n`,
+    });
     expect(() => run(commented)).toThrow('`pnpm verify` runs `pnpm typecheck`');
   });
 
   it('counts checks inside block scalars and the reusable workflows CI calls', () => {
     const block = complete({
-      'ci.yml': `${steps('pnpm lint')}- run: |\n    echo first\n    pnpm -r typecheck\n- id: last\n`,
+      'ci.yml': `${CALLABLE}${steps('pnpm lint')}- run: |\n    echo first\n    pnpm -r typecheck\n- id: last\n`,
     });
     expect(run(block)).toContain('CI runs all 2 checks');
     const called = complete({
-      'ci.yml': `${steps('pnpm lint')}types:\n  uses: ./.github/workflows/types.yml\n`,
+      'ci.yml': `${CALLABLE}${steps('pnpm lint')}types:\n  uses: ./.github/workflows/types.yml\n`,
       'types.yml': steps('pnpm -r typecheck'),
     });
     expect(run(called)).toContain('CI runs all 2 checks');
   });
 
-  it('rejects a release or site that does not require green CI first', () => {
-    const ungated = complete({ 'release.yml': steps('pnpm exec multi-semantic-release') });
-    expect(() => run(ungated)).toThrow(
-      'release.yml never runs `node scripts/require-green-ci.mjs`',
+  it('rejects a release that does not run CI itself before it tags', () => {
+    const unchecked = complete({ 'release.yml': steps('pnpm exec multi-semantic-release') });
+    expect(() => run(unchecked)).toThrow(
+      'release.yml never calls .github/workflows/ci.yml; it would release a commit unchecked',
     );
-    const late = complete({
-      'site.yml': steps(
-        'node scripts/publish-pack-release.mjs',
-        'node scripts/require-green-ci.mjs',
-      ),
+    const early = complete({ 'release.yml': RELEASE.replace('    needs: ci\n', '') });
+    expect(() => run(early)).toThrow(
+      'runs multi-semantic-release in job `release`, which does not wait for `ci`',
+    );
+    const elsewhere = complete({ 'release.yml': RELEASE.replace('needs: ci', 'needs: build') });
+    expect(() => run(elsewhere)).toThrow('which does not wait for `ci`');
+    // A commented-out call is not a call.
+    const commented = complete({
+      'release.yml': RELEASE.replace('    uses:', '    # uses:'),
     });
-    expect(() => run(late)).toThrow('site.yml runs publish-pack-release.mjs before');
+    expect(() => run(commented)).toThrow('release.yml never calls .github/workflows/ci.yml');
+    const uncallable = complete({ 'ci.yml': steps('pnpm lint', 'pnpm -r typecheck') });
+    expect(() => run(uncallable)).toThrow('ci.yml cannot be called');
   });
 
   it('still rejects a workflow without run steps', () => {

@@ -38,6 +38,11 @@ export {
   cachingArchiveOpener,
 } from './archive-cache';
 export {
+  reopeningTerrainArchive,
+  TerrainArchiveReaders,
+  type TerrainArchiveReopenOptions,
+} from './archive-reopen';
+export {
   createTerrainArchiveSetArchive,
   type TerrainArchiveSetArchive,
   type TerrainArchiveSetArchiveOptions,
@@ -51,6 +56,11 @@ export {
   terrainUrbanGroundCoverage,
 } from './building-coverage';
 export {
+  createTerrainDetailRefresh,
+  type TerrainDetailRefresh,
+  type TerrainDetailRefreshOptions,
+} from './detail-refresh';
+export {
   cloneTerrainGroundMaterial,
   createTerrainGroundMaterial,
   createTerrainGroundMaterialAsync,
@@ -62,6 +72,7 @@ export {
   setTerrainGroundCrownReach,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRain,
   type TerrainGroundCrownReach,
   type TerrainGroundMaterial,
   type TerrainGroundMaterialOptions,
@@ -448,6 +459,7 @@ export {
   type TerrainSemanticDecoderWorker,
 } from './semantic-decoder-worker';
 export {
+  createTerrainSemanticReader,
   deriveOverzoomTerrainSemanticTilePacket,
   deriveTerrainSemanticTileContentHash,
   deriveTerrainSemanticTilePacket,

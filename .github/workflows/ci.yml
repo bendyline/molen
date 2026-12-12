@@ -1,11 +1,12 @@
 name: CI
 
-# The only gate between main and a release: Release and Site run on commits this passed and repeat
-# none of it (scripts/require-green-ci.mjs, scripts/check-release-gate.mjs).
+# Every pull request and push to main. Release calls it too, on the commit it releases, and tags
+# only once it passes, so a release runs exactly these checks (scripts/check-release-gate.mjs).
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read

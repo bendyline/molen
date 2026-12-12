@@ -59,7 +59,11 @@ export interface SharedEarthWorkersOptions {
 type Listener = EventListenerOrEventListenerObject;
 
 /** What a `SharedWorker` posts back on its own port: an answered check, or a fault of its own. */
+type SemanticCacheStats = ReturnType<
+  ReturnType<typeof import('@bendyline/molen-terrain/client').createTerrainSemanticReader>['stats']
+>;
 interface SharedWorkerNote {
+  semanticCache?: SemanticCacheStats;
   pong?: number;
   fault?: 'error' | 'rejection';
   message?: string;
@@ -67,6 +71,7 @@ interface SharedWorkerNote {
 
 /** The one worker as its roles use it, whichever kind it is. */
 interface SharedLink {
+  readonly semanticCache?: SemanticCacheStats | undefined;
   /** Ask for a role, over the worker itself or a `SharedWorker`'s port. */
   post(message: unknown, transfer: Transferable[]): void;
   /** Where `error` is heard: a failed script, an uncaught error, or the worker lost. */
@@ -111,9 +116,11 @@ function sharedWorkerLink(
     worker.dispatchEvent(Object.assign(new Event('error'), { message }));
     lost(new Error(message));
   };
+  let semanticCache: SemanticCacheStats | undefined;
   function heard(event: MessageEvent<{ molenShared?: SharedWorkerNote }>): void {
     const note = event.data?.molenShared;
     if (note === undefined) return;
+    if (note.semanticCache) semanticCache = note.semanticCache;
     if (note.pong !== undefined && note.pong > answered) answered = note.pong;
     // The worker's own uncaught error, which a `Worker` would have raised here as an `error`
     // event; and a rejection nothing in it handled, which would otherwise be seen by nobody.
@@ -138,6 +145,9 @@ function sharedWorkerLink(
     else port.postMessage({ molenShared: { ping: ++sent } });
   }, every);
   return {
+    get semanticCache() {
+      return semanticCache;
+    },
     post: (message, transfer) => port.postMessage(message, transfer),
     errors: worker,
     end: () => {
@@ -215,6 +225,8 @@ function portWorker(port: MessagePort, errors: EventTarget, release: () => void)
 export type SharedEarthWorkers = Required<Omit<EarthViewWorkers, 'shared'>> & {
   /** Ports open into the shared worker (0 when it is not running). */
   readonly open: number;
+  /** Latest SharedWorker heartbeat. Absent with no sample or a regular Worker. */
+  readonly semanticCache?: SemanticCacheStats | undefined;
 };
 
 let starts = 0;
@@ -273,6 +285,9 @@ export function sharedEarthWorkers(
     worldgen: role('worldgen'),
     material: role('material'),
     semantic: role('semantic'),
+    get semanticCache() {
+      return shared?.semanticCache;
+    },
     get open() {
       return open;
     },

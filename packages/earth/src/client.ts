@@ -98,6 +98,7 @@ export {
   earthDomeSky,
   earthHazeHorizon,
   earthStreamDistance,
+  earthWeatherHaze,
   updateEarthFog,
 } from './client/atmosphere';
 export {
@@ -161,6 +162,7 @@ export {
   type EarthPlaybackCamera,
   type EarthPlaybackOptions,
   earthClipStart,
+  PLAYBACK_NEAR,
   type PlaybackReadiness,
 } from './client/clip-playback';
 export {
@@ -214,6 +216,8 @@ export {
   type EarthRiding,
   type EarthTerrainSource,
   type EarthVehicleDamage,
+  type EarthVehicleDamageState,
+  type EarthVehiclePartDamage,
   type EarthVehiclePose,
   type EarthVehicleSpec,
   type EarthVehicleStatus,
@@ -233,6 +237,12 @@ export {
 export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/fleet';
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
+export {
+  EarthGroundSurface,
+  type EarthGroundSurfaceOptions,
+  landGround,
+  roadGround,
+} from './client/ground-surface';
 export {
   EARTH_GUIDEWAY_BEAM,
   type EarthGuidewayStation,
@@ -362,12 +372,14 @@ export {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryAdmission,
   earthLowMemoryDevice,
   earthMemoryBudget,
   earthNightBudget,
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthWorldgenCacheBytes,
@@ -421,7 +433,16 @@ export {
   isMonorailTrack,
   isRunningTrack,
 } from './client/rail';
-export { createRegionalGroundColor } from './client/regional-ground';
+export {
+  createRegionalGrass,
+  createRegionalGroundColor,
+  earthRegionalLook,
+} from './client/regional-ground';
+export {
+  createRegionalWaterTint,
+  type RegionalWaterTint,
+  type RegionalWaterTintOptions,
+} from './client/regional-water';
 // Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
 export {
   EARTH_REPLAY_FOV,
@@ -470,6 +491,11 @@ export {
   type EarthClipSubjectKind,
   earthClipSubject,
 } from './client/replay-subject';
+export {
+  type EarthResourceReport,
+  earthResourceReport,
+  updateEarthDetail,
+} from './client/resource-report';
 export {
   type EarthRideEnd,
   type EarthRideFrame,

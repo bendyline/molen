@@ -256,6 +256,39 @@ describe('bakeMatGraph', () => {
     expect(bake([8, 4])).toBeCloseTo(bake([64, 32]), 0);
   });
 
+  it('keeps nested normal samples distinct from the center and from other outputs', () => {
+    const graph = validatedGraph({
+      format: 'molen/matgraph@1',
+      size: [16, 8],
+      nodes: [
+        { id: 'g', type: 'gradient', params: { kind: 'radial', angleDeg: 0 } },
+        {
+          id: 'r',
+          type: 'ramp',
+          input: 'g',
+          params: {
+            stops: [
+              { t: 1, color: '#bbccee' },
+              { t: 0, color: '#100f30' },
+            ],
+          },
+        },
+        { id: 'n', type: 'height-to-normal', input: 'r', params: { strength: 1 } },
+        { id: 'm', type: 'height-to-normal', input: 'n', params: { strength: 0.5 } },
+      ],
+      outputs: { baseColor: 'r', normal: 'm', roughness: 'n' },
+    });
+    const doc = JSON.stringify(graph);
+    const result = bakeMatGraph(graph);
+    expect(JSON.stringify(graph)).toBe(doc);
+    for (const [slot, id] of Object.entries(graph.outputs)) {
+      const alone = bakeMatGraph({ ...graph, outputs: { [slot]: id } });
+      expect(result.slots[slot as keyof typeof result.slots]).toEqual(
+        Object.values(alone.slots)[0],
+      );
+    }
+  });
+
   it('detects cycles with a named path', () => {
     expect(() =>
       bakeMatGraph(

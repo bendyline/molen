@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:df6f2de2aeb3efac0c5a973fcdc409654109fc247f9e0655a045678f306a8127",
-  "sourceHash": "sha256:960cdb447972c2ce92e28b2aff8a2c72e3243b2d57cf5f57c2a46d668b32043f",
+  "hash": "sha256:63680491a5928977f71edd53cb663a32beb9a308b9a11657bb4d0d7409bb779c",
+  "sourceHash": "sha256:7e8c4ba92fdc55341a0b0f9a73bfe7d7f4850f34c1f244df208a474fb122defa",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 62808,
-    "vertices": 66838,
-    "meshes": 133,
-    "primitives": 133,
-    "materials": 49,
+    "triangles": 64008,
+    "vertices": 69238,
+    "meshes": 135,
+    "primitives": 135,
+    "materials": 50,
     "textures": 10,
     "animations": 0,
-    "sizeBytes": 2072232
+    "sizeBytes": 2106088
   },
   "nodes": [
     {
@@ -279,6 +279,14 @@
     },
     {
       "name": "close-detail-detail-trim",
+      "triangles": 600
+    },
+    {
+      "name": "cockpit-side-trim-sill-edge",
+      "triangles": 600
+    },
+    {
+      "name": "cockpit-side-trim-detail-lettering",
       "triangles": 600
     },
     {
@@ -544,14 +552,6 @@
     {
       "name": "pedal-left-plate-flight-control-alloy",
       "triangles": 72
-    },
-    {
-      "name": "control-column-right-post-flight-control-tread",
-      "triangles": 140
-    },
-    {
-      "name": "control-column-right-post-deck-panel",
-      "triangles": 160
     }
   ],
   "nodesTruncated": true,
@@ -764,7 +764,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "instrument-display",
+      "name": "sill-edge",
       "slots": [
         "baseColor"
       ],
@@ -773,6 +773,14 @@
     },
     {
       "name": "detail-lettering",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "instrument-display",
       "slots": [
         "baseColor"
       ],
@@ -2706,6 +2714,64 @@
         ]
       },
       {
+        "node": "cockpit-side-trim-sill-edge",
+        "points": [
+          -1.42,
+          4.0556,
+          15.4321,
+          -1.42,
+          4.0556,
+          16.0679,
+          -1.42,
+          4.0684,
+          15.4321,
+          -1.42,
+          4.0684,
+          16.0679,
+          1.42,
+          4.0556,
+          15.4321,
+          1.42,
+          4.0556,
+          16.0679,
+          1.42,
+          4.0684,
+          15.4321,
+          1.42,
+          4.0684,
+          16.0679
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-detail-lettering",
+        "points": [
+          -1.415,
+          4.0685,
+          15.4581,
+          -1.415,
+          4.0685,
+          16.0619,
+          -1.415,
+          4.0695,
+          15.4581,
+          -1.415,
+          4.0695,
+          16.0619,
+          1.415,
+          4.0685,
+          15.4581,
+          1.415,
+          4.0685,
+          16.0619,
+          1.415,
+          4.0695,
+          15.4581,
+          1.415,
+          4.0695,
+          16.0619
+        ]
+      },
+      {
         "node": "pedestal-slope-units-detail-trim",
         "points": [
           -0.218,
@@ -4617,64 +4683,6 @@
           0.691,
           3.795,
           17.181
-        ]
-      },
-      {
-        "node": "control-column-right-post-flight-control-tread",
-        "points": [
-          -0.6182,
-          3.47,
-          16.56,
-          -0.6182,
-          3.47,
-          16.7,
-          -0.6182,
-          3.56,
-          16.56,
-          -0.6182,
-          3.56,
-          16.7,
-          -0.4818,
-          3.47,
-          16.56,
-          -0.4818,
-          3.47,
-          16.7,
-          -0.4818,
-          3.56,
-          16.56,
-          -0.4818,
-          3.56,
-          16.7
-        ]
-      },
-      {
-        "node": "control-column-right-post-deck-panel",
-        "points": [
-          -0.578,
-          3.5393,
-          16.5182,
-          -0.578,
-          3.5393,
-          16.658,
-          -0.578,
-          4.1625,
-          16.5182,
-          -0.578,
-          4.1625,
-          16.658,
-          -0.522,
-          3.5393,
-          16.5182,
-          -0.522,
-          3.5393,
-          16.658,
-          -0.522,
-          4.1625,
-          16.5182,
-          -0.522,
-          4.1625,
-          16.658
         ]
       }
     ]

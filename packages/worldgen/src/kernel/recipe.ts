@@ -192,9 +192,9 @@ export function hslToRgb(h: number, s: number, l: number): RGB {
 }
 
 /** Weighted palette entry plus HSL jitter, all from one stream. */
-export function samplePalette(palette: ArchPalette, seed: number): RGB {
+export function samplePalette(palette: ArchPalette, seed: number, choiceSeed: number = seed): RGB {
   const index = pickWeighted(
-    unit01(seed, 0),
+    unit01(choiceSeed, 0),
     palette.entries.map((entry) => entry.weight),
   );
   const entry = palette.entries[index] ?? palette.entries[0];
@@ -236,12 +236,16 @@ function resolvePart(
   flat: (ref: string) => boolean,
   /** The building's glass tone (`glassTone`), for the window part: else `WINDOW_GLASS`. */
   glass: readonly [number, number, number] = WINDOW_GLASS,
+  construction = seed,
 ): RecipePart {
   const materialSeed = aspectSeed(seed, `material:${part}`);
   const choice =
     spec.choices[
       pickWeighted(
-        unit01(materialSeed, 0),
+        unit01(
+          construction === seed ? materialSeed : aspectSeed(construction, `material:${part}`),
+          0,
+        ),
         spec.choices.map((c) => c.weight),
       )
     ];
@@ -250,7 +254,11 @@ function resolvePart(
   const palette = paletteKey !== undefined ? style.palettes[paletteKey] : undefined;
   const color: RGB =
     spec.tint === 'multiply' && palette !== undefined
-      ? samplePalette(palette, aspectSeed(seed, `palette:${paletteKey}`))
+      ? samplePalette(
+          palette,
+          aspectSeed(seed, `palette:${paletteKey}`),
+          construction === seed ? undefined : aspectSeed(construction, `palette:${paletteKey}`),
+        )
       : [1, 1, 1];
   const uvScale = choice?.uvScale ?? spec.uvScale;
   const scaleU = uvScale?.[0] ?? 4;
@@ -389,7 +397,13 @@ export function resolveBuildingRecipe(
     1,
   );
 
-  const roofSeed = aspectSeed(seed, 'roof');
+  // A street shares building stock. Still check roof eligibility per outline, and keep
+  // the building's own tint jitter, openings, floor heights, door paint and props.
+  const construction =
+    request.streetIdentity === undefined
+      ? seed
+      : buildingSeedString(pack, style, request.streetIdentity);
+  const roofSeed = aspectSeed(construction, 'roof');
   const widest = analysis.wings.reduce(
     (best, wing) => Math.max(best, Math.min(wing.u1 - wing.u0, wing.v1 - wing.v0)),
     analysis.rectilinear ? 0 : Math.min(analysis.width, analysis.depth),
@@ -473,7 +487,10 @@ export function resolveBuildingRecipe(
     };
 
   const facadeSeed = aspectSeed(seed, 'facade');
-  const bayWidth = sampleRange(style.facade.bays.width, unit01(facadeSeed, 0));
+  const bayWidth = sampleRange(
+    style.facade.bays.width,
+    unit01(construction === seed ? facadeSeed : aspectSeed(construction, 'facade'), 0),
+  );
   const windowSpec = style.facade.windows;
   const windows: FacadeWindows | undefined =
     windowSpec.style === 'none' && windowSpec.groundFloor !== 'storefront'
@@ -514,15 +531,39 @@ export function resolveBuildingRecipe(
     (slot: MaterialSlot) =>
     (ref: string): boolean =>
       collapse && keep?.has(materialKey(slot, ref)) !== true;
-  const wall = resolvePart(style.materials.wall, style, seed, 'wall', flat('wall'));
+  const wall = resolvePart(
+    style.materials.wall,
+    style,
+    seed,
+    'wall',
+    flat('wall'),
+    undefined,
+    construction,
+  );
   const glass = glassTone(windowSpec.style, wall.color, aspectSeed(seed, 'glass'));
   const parts: BuildingRecipe['parts'] = {
     wall,
     roof:
       flatRoof !== undefined
-        ? resolvePart(flatRoof, style, seed, 'flatRoof', flat('roof'))
-        : resolvePart(style.materials.roof, style, seed, 'roof', flat('roof')),
-    trim: resolvePart(style.materials.trim, style, seed, 'trim', flat('trim')),
+        ? resolvePart(flatRoof, style, seed, 'flatRoof', flat('roof'), undefined, construction)
+        : resolvePart(
+            style.materials.roof,
+            style,
+            seed,
+            'roof',
+            flat('roof'),
+            undefined,
+            construction,
+          ),
+    trim: resolvePart(
+      style.materials.trim,
+      style,
+      seed,
+      'trim',
+      flat('trim'),
+      undefined,
+      construction,
+    ),
     foundation: resolvePart(
       style.materials.foundation,
       style,

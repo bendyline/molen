@@ -172,9 +172,9 @@ const caravanHorn = (h) =>
 /** Caravan control wheel in its yoke group (wheel plane at z, hub at the origin): a tall squared
  * hub with the chrome name plate, arms sweeping down and out to ram's-horn grips canted outward,
  * the electric trim and autopilot disconnect on the left horn, push-to-talk on the right, all on
- * a chrome tube running forward into the panel. */
-function caravanYoke(d, P, z) {
-  d.add(bar([0, -0.008, 0.25], [0, -0.008, z + 0.02], 0.0145, 16), P.alloy);
+ * a chrome tube running forward into the panel to `column`. */
+function caravanYoke(d, P, z, column) {
+  d.add(bar([0, -0.008, column], [0, -0.008, z + 0.02], 0.0145, 16), P.alloy);
   d.add(
     place(
       loftUp([
@@ -1442,11 +1442,14 @@ function cockpit(root, m) {
   ])
     td.text(label, [0.035, y, -0.0465], label === 'ELEV TRIM' ? 0.006 : 0.005, Math.PI, ink);
   td.finish();
+  // The wheels ride about 19 cm aft of their rubber boots (FedEx 208B cockpit photograph: 10 to
+  // 20 cm of tube between boot and hub): any closer and the pilot's left horn hides the starter
+  // from the seat. The tube runs 14 cm on into the panel so full back stick never draws it out.
   for (const u of [480, 1230]) {
     const x = px(u),
-      g = group(cabin, `Caravan-yoke-${u}`, [x, 2.11, 2.2]),
+      g = group(cabin, `Caravan-yoke-${u}`, [x, 2.11, 2.42]),
       dd = detailKit(g, g.name);
-    caravanYoke(dd, { ...P, red: dd.red }, -0.23);
+    caravanYoke(dd, { ...P, red: dd.red }, -0.23, 0.17);
     // The rubber boot where the control tube leaves the panel.
     d.add(
       place(

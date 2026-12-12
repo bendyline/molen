@@ -83,12 +83,15 @@ release rule in `.releaserc.cjs` when Molen is ready for 1.0.
 
 ### Releasing
 
-After CI is green on `main`, manually run the `Release` GitHub Actions workflow on `main`. CI is
-its only gate: the workflow refuses a commit CI has not passed (`scripts/require-green-ci.mjs`) and
-repeats none of its checks. The packages hold compiled code and no content, so it reads no GLB and
-takes about ten minutes:
+Manually run the `Release` GitHub Actions workflow on `main`. It first runs CI (`ci.yml`) on that
+commit itself, the same checks a pull request gets, and tags and publishes nothing until that run
+passes; it does not look at any other CI run. So a release takes about as long as CI, then about ten
+minutes more: the packages hold compiled code and no content, so the release job reads no GLB and
+repeats no check.
 
-1. It compiles the packages. multi-semantic-release then stamps each releasing package's next
+1. It compiles the packages, and stops if `main` moved while CI ran: semantic-release releases only
+   from `main`'s tip, so run `Release` again on the new `main`. multi-semantic-release then stamps
+   each releasing package's next
    version into its manifest (the kernel's also into `ENGINE_VERSION` and the shipped docs), writes
    its changelog, and pushes its tag. Nothing publishes yet.
 2. It commits the new versions and changelogs to `main` once. If `main` moved meanwhile, the commit
@@ -103,9 +106,10 @@ takes about ten minutes:
    the site to GitHub Pages.
 
 The two fail independently: a site that does not build never holds back a package release, and
-`Site` can be rerun, or run by hand on `main` to refresh molen.dev without releasing packages. Both
-need `main`'s CI to be green, so packages, packs and site always come from source it checked. npm is
-updated first and the hosted packs follow. The `Release` workflow creates and pushes every release
+`Site` can be rerun, or run by hand on `main` to refresh molen.dev without releasing packages.
+`Site` runs no CI of its own: started by `Release`, it builds the commit that run checked plus its
+release metadata; run by hand, it deploys `main` as it is. npm is updated first and the hosted packs
+follow. The `Release` workflow creates and pushes every release
 tag itself. Branch protection must allow its `GITHUB_TOKEN` to push its tags and metadata commit.
 
 If publishing stops partway through, rerun `Release` on `main`. The metadata commit is made before

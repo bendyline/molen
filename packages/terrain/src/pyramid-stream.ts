@@ -318,6 +318,8 @@ export interface TerrainPyramidStreamOptions
   maxResidentBytes?: number | undefined;
   /** Soft cap on the bytes kept for ground the camera has left (see TerrainPyramidBudget). */
   maxHiddenBytes?: number | undefined;
+  /** Leave room for incoming geometry on constrained devices (see TerrainPyramidBudget). */
+  reserveForLoads?: boolean;
   initialView?: TerrainPyramidView;
   /**
    * Build ahead of a moving camera (on by default). The stream follows the camera's track through
@@ -488,6 +490,11 @@ export interface TerrainPyramidLayerRefresh {
   bounds: readonly [number, number, number, number];
   /** Layer ids to build again (default: every layer). An unknown id throws. */
   layers?: readonly string[];
+  /**
+   * The coarsest level built again (default 0, every level): a change only finer tiles read (a
+   * detail sidecar's) leaves the coarse tiles over it as they are.
+   */
+  minLevel?: number;
 }
 
 export interface TerrainPyramidStream {
@@ -515,8 +522,9 @@ export interface TerrainPyramidStream {
    * Refresh retained allocation estimates after an adapter mutates resident layer geometry.
    * `'displayed'` re-counts only tiles on screen, where an adapter's in-place updates land:
    * re-counting the whole warm cache walked every resident tile's objects.
+   * Pass changed descendants to refresh only their owning tiles, including hidden ones.
    */
-  refreshMemoryUsage(tiles?: 'all' | 'displayed'): void;
+  refreshMemoryUsage(tiles?: 'all' | 'displayed' | ReadonlySet<THREE.Object3D>): void;
   /**
    * Full-resolution source elevation before mesh simplification, preferring displayed tiles
    * and falling back to resident coverage outside the camera's cut.
@@ -610,13 +618,23 @@ export interface TerrainPyramidBudget extends TerrainPyramidSelectionOptions {
    * so a large cap, meant to show more, mostly kept more hidden.
    */
   maxHiddenBytes?: number | undefined;
+  /** While loading, leave half the room above displayed buffers for incoming work.
+   * Only stale ground can be evicted for this. Requires both byte caps. Default false. */
+  reserveForLoads?: boolean;
 }
 
 export interface TerrainPyramidStreamPressure {
   residentTiles: number;
   residentBytes: number;
+  /** Peaks over this stream's lifetime. Excludes transient work and non-terrain resources. */
+  peakResidentBytes: number;
+  peakDisplayedBytes: number;
   /** Retained height/geometry allocations belonging to currently displayed tiles. */
   displayedBytes: number;
+  /** Resident bytes outside displayed tiles. Includes protected replacements and look-ahead. */
+  hiddenBytes: number;
+  /** Current soft ceiling for the warm cache, including any space left for work in flight. */
+  warmLimitBytes: number | undefined;
   /** Displayed bytes / cap, excluding reclaimable hidden cache; zero when no cap is set. */
   displayedByteRatio: number;
   geometryBytes: number;
@@ -1679,6 +1697,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   private geometryBytes = 0;
   private decodedHeightBytes = 0;
   private displayedBytes = 0;
+  private peakResidentBytes = 0;
+  private peakDisplayedBytes = 0;
   /** Bumped when a tile's allocations change; with the visible tiles it keys displayedBytes. */
   private allocationsVersion = 0;
   private countedVersion = -1;
@@ -1783,6 +1803,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         ? {}
         : { maxResidentBytes: options.maxResidentBytes }),
       ...(options.maxHiddenBytes === undefined ? {} : { maxHiddenBytes: options.maxHiddenBytes }),
+      ...(options.reserveForLoads === undefined
+        ? {}
+        : { reserveForLoads: options.reserveForLoads }),
       ...(options.hysteresis === undefined ? {} : { hysteresis: options.hysteresis }),
       ...(options.peripheralDegrees === undefined
         ? {}
@@ -2124,9 +2147,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const byteCap = this.budget.maxResidentBytes;
     // A full hidden cache is reclaimable. Only displayed pressure should suspend the route;
     // otherwise a long flight would permanently stop preloading once its cache first fills.
-    if (byteCap === undefined || this.displayedBytes < byteCap * 0.8)
-      this.preloadMemoryHold = false;
-    else if (this.displayedBytes >= byteCap) this.preloadMemoryHold = true;
+    const committed = this.displayedBytes + this.reserveBytes();
+    if (byteCap === undefined || committed < byteCap * 0.8) this.preloadMemoryHold = false;
+    else if (committed >= byteCap) this.preloadMemoryHold = true;
     const preloadLimit = this.preloadMemoryHold
       ? 0
       : Math.max(
@@ -2266,7 +2289,11 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     return {
       residentTiles: this.resident.size,
       residentBytes,
+      peakResidentBytes: Math.max(this.peakResidentBytes, residentBytes),
+      peakDisplayedBytes: this.peakDisplayedBytes,
       displayedBytes: this.displayedBytes,
+      hiddenBytes: Math.max(0, residentBytes - this.displayedBytes),
+      warmLimitBytes: this.warmLimit(),
       displayedByteRatio:
         this.budget.maxResidentBytes === undefined
           ? 0
@@ -2281,12 +2308,14 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     };
   }
 
-  refreshMemoryUsage(tiles: 'all' | 'displayed' = 'all'): void {
+  refreshMemoryUsage(tiles: 'all' | 'displayed' | ReadonlySet<THREE.Object3D> = 'all'): void {
     if (this.disposed) return;
     this.settleVisibility();
-    for (const [key, tile] of this.resident) {
-      if (tiles === 'all' || this.visiblyRetains(key)) this.trackAllocations(tile);
-    }
+    if (typeof tiles !== 'string') this.trackChangedAllocations(tiles, true);
+    else
+      for (const [key, tile] of this.resident) {
+        if (tiles === 'all' || this.visiblyRetains(key)) this.trackAllocations(tile);
+      }
     this.refreshDisplayedBytes();
     this.evictUnused();
     this.startQueuedLoads();
@@ -2409,6 +2438,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (count === 0) this.geometryBytes += geometryBufferBytes(buffer);
       this.allocations.set(buffer, count + 1);
     }
+    this.peakResidentBytes = Math.max(
+      this.peakResidentBytes,
+      this.geometryBytes + this.decodedHeightBytes,
+    );
   }
 
   sampleHeight(x: number, z: number): number | undefined {
@@ -2642,11 +2675,15 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const [minX, minZ, maxX, maxZ] = options.bounds;
     if (![minX, minZ, maxX, maxZ].every(Number.isFinite) || minX > maxX || minZ > maxZ)
       throw new Error('refresh bounds must be a finite [minX, minZ, maxX, maxZ] rectangle');
+    const minLevel = options.minLevel ?? 0;
+    if (!Number.isSafeInteger(minLevel) || minLevel < 0)
+      throw new Error('refresh minLevel must be a whole, non-negative level');
     if (this.disposed) return Promise.resolve();
     // Decide what is on screen from the current state, not a pass a publication left queued.
     this.settleVisibility();
     const waiting = new Set<string>();
     for (const [tileKey, tile] of this.resident) {
+      if (tile.address.level < minLevel) continue;
       // Touching counts: a change on a tile's edge is drawn by both tiles that share it.
       const [x0, z0, x1, z1] = tileBounds(this.descriptor, tile.address);
       if (x0 > maxX || x1 < minX || z0 > maxZ || z1 < minZ) continue;
@@ -3164,9 +3201,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
             this.evictedAt.delete(key);
             if (this.clock() - evictedAt < THRASH_MS) this.buildCounts.thrashedTiles++;
           }
-          this.trackAllocations(this.resident.get(key) as ResidentTile);
           this.decodedHeightBytes +=
             heightfield.cols * heightfield.rows * Float32Array.BYTES_PER_ELEMENT;
+          this.trackAllocations(this.resident.get(key) as ResidentTile);
           this.object.add(object);
           this.refreshRenderBounds(this.resident.get(key) as ResidentTile);
           this.refreshBorderNormals(this.resident.get(key) as ResidentTile);
@@ -3852,7 +3889,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     if (this.cutoutsDirty && this.cutWindowSpent <= CUT_BUDGET_MS - 1) {
       this.cutoutsDirty = false;
       if (this.groundCutouts.update(this.object, CUT_BUDGET_MS - this.cutWindowSpent))
-        this.trackCutAllocations(this.groundCutouts.changedMeshes);
+        this.trackChangedAllocations(this.groundCutouts.changedMeshes);
       // The rest follow in later frames, a budget at a time; a pass requested now would only
       // run in this same task.
       if (this.groundCutouts.pending) this.cutoutsDirty = true;
@@ -3861,10 +3898,13 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   }
 
   /**
-   * Re-count only the tiles whose ground a cutout pass rebuilt or restored. Re-counting every
+   * Re-count only the tiles whose ground or detail layers changed. Re-counting every
    * resident tile walked the whole warm cache each time a stadium or bore came into view.
    */
-  private trackCutAllocations(meshes: ReadonlySet<THREE.Object3D>): void {
+  private trackChangedAllocations(
+    meshes: ReadonlySet<THREE.Object3D>,
+    addedChildren = false,
+  ): void {
     if (meshes.size === 0) return;
     const tiles = new Map<THREE.Object3D, ResidentTile>();
     for (const tile of this.resident.values()) tiles.set(tile.object, tile);
@@ -3877,7 +3917,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           break;
         }
       }
-    for (const tile of changed) this.trackAllocations(tile);
+    for (const tile of changed) {
+      if (addedChildren) tile.object.userData[RENDER_MATRICES_STALE] = true;
+      this.trackAllocations(tile);
+    }
   }
 
   /**
@@ -3926,6 +3969,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           }
       }
     }
+    this.peakDisplayedBytes = Math.max(this.peakDisplayedBytes, this.displayedBytes);
   }
 
   private visiblyRetains(key: string): boolean {
@@ -4451,6 +4495,33 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     return false;
   }
 
+  private reserveBytes(): number {
+    const admission = this.options.admission;
+    return (
+      (admission?.reservedBytes ?? 0) +
+      (this.budget.reserveForLoads ? (admission?.pendingBytes ?? 0) : 0)
+    );
+  }
+
+  private warmLimit(): number | undefined {
+    const { maxResidentBytes, maxHiddenBytes, reserveForLoads } = this.budget;
+    const reserve = this.reserveBytes();
+    if (
+      maxResidentBytes === undefined ||
+      maxHiddenBytes === undefined ||
+      (reserve === 0 &&
+        (!reserveForLoads ||
+          (this.pending.size === 0 && this.pendingLayers.size === 0 && this.queue.length === 0)))
+    )
+      return maxHiddenBytes;
+    // Reserve progressively, only once half of a low-memory profile's cap is displayed.
+    // This limit only drives the stale-tile pass, never selection or protected preloads.
+    return Math.min(
+      maxHiddenBytes,
+      Math.max(0, Math.floor((maxResidentBytes - this.displayedBytes - reserve) / 2)),
+    );
+  }
+
   private evictUnused(): void {
     if (
       this.budget.maxResidentBytes !== undefined &&
@@ -4468,10 +4539,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         this.geometryBytes + this.decodedHeightBytes <= this.budget.maxResidentBytes);
     // Ground the camera has left is held to its own share (maxHiddenBytes). Only it: tiles ahead,
     // wanted or replacing what is on screen stay under the total cap alone.
+    const limit = this.warmLimit();
     const warmUnderCap = (): boolean =>
-      this.budget.maxHiddenBytes === undefined ||
-      this.geometryBytes + this.decodedHeightBytes - this.displayedBytes <=
-        this.budget.maxHiddenBytes;
+      limit === undefined ||
+      this.geometryBytes + this.decodedHeightBytes - this.displayedBytes <= limit;
     if (underBudget() && warmUnderCap()) {
       this.aheadRoom = this.hasRoomAhead();
       return;

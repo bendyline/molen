@@ -105,6 +105,61 @@ describe('spawning around the observer', () => {
       expect(Math.hypot(t.pos[0] - 520, t.pos[2] - 520)).toBeLessThanOrEqual(381);
   });
 
+  it('prefers nearby approaches without increasing the cap or spawning in front', () => {
+    const countNearby = (preferJunctions: boolean) => {
+      const world = new World({ tickRate: 30, seed: 'approaches' });
+      const ambient = installAmbient(world, {
+        policy: {
+          spawnBudget: 50,
+          car: { near: 60, far: 350, keep: 450, perLaneKm: 30, max: 50, preferJunctions },
+        },
+      });
+      ambient.addDocument(gridDocument(5, 70));
+      ambient.setObserver({ pos: [0, 0, 0], forward: [1, 0] });
+      world.stepN(6);
+      const live = agents(world);
+      expect(live).toHaveLength(50);
+      return live.filter(({ t }) => {
+        const d = Math.hypot(t.pos[0], t.pos[2]);
+        if (d < 148) expect(t.pos[0] / d).toBeLessThan(0.84);
+        return d <= 165;
+      }).length;
+    };
+    expect(countNearby(true)).toBeGreaterThan(countNearby(false));
+  });
+
+  it('spends existing pedestrian slots on small groups without breaking the spawn ring', () => {
+    const world = new World({ tickRate: 30, seed: 'walk-together' });
+    const ambient = installAmbient(world, {
+      classes: ['pedestrian'],
+      policy: {
+        spawnBudget: 30,
+        pedestrian: {
+          near: 30,
+          far: 240,
+          keep: 300,
+          perLaneKm: 80,
+          max: 30,
+          preferJunctions: true,
+        },
+      },
+    });
+    ambient.addDocument({ ...gridDocument(5, 70), sidewalks: true });
+    ambient.setObserver({ pos: [0, 0, 0], forward: [1, 0] });
+    world.stepN(6);
+    const live = agents(world);
+    expect(live).toHaveLength(30);
+    let pairs = 0;
+    for (const { a, t } of live) {
+      const d = Math.hypot(t.pos[0], t.pos[2]);
+      expect(d).toBeGreaterThan(29);
+      expect(d).toBeLessThan(241);
+      if (d < 115) expect(t.pos[0] / d).toBeLessThan(0.85);
+      if (live.some(({ a: b }) => a.lane === b.lane && Math.abs(a.s - b.s - 2.65) < 0.1)) pairs++;
+    }
+    expect(pairs).toBeGreaterThan(1);
+  });
+
   it('takes its radius and density from the observer entity', () => {
     const world = new World({ tickRate: 30, seed: 'observer' });
     const ambient = installAmbient(world, { policy: { car: { perLaneKm: 10, max: 500 } } });

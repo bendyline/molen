@@ -1251,15 +1251,19 @@ function rafaleCockpit(root, m) {
     fd.finish();
   }
   // F16F seat: large black headbox, angular side shells, separated cushions and harness straps.
-  const sg = group(cabin, 'Rafale-F16F', [0, 2.11, 4.25]);
+  for (const side of [-1, 1]) d.box([0.054, 0.57, 0.36], [side * 0.164, 1.773, 4.21], black);
+  const sg = group(cabin, 'Rafale-F16F', [0, 2.11, 4.13]);
   sg.rotation.x = -0.5;
   const sd = detailKit(sg, sg.name);
-  beveledBox(sd, [0.46, 0.14, 0.52], [0, 0, 0.17], seat);
+  beveledBox(sd, [0.46, 0.14, 0.52], [0, -0.056, 0.15], seat).rotation.x = 0.36;
+  for (const side of [-1, 1])
+    beveledBox(sd, [0.066, 0.08, 0.43], [side * 0.197, 0.008, 0.141], seat, 0.017).rotation.x =
+      0.36;
   beveledBox(sd, [0.42, 0.72, 0.14], [0, 0.4, -0.1], seat);
   beveledBox(sd, [0.35, 0.31, 0.21], [0, 0.95, -0.13], black, 0.015);
   for (const side of [-1, 1]) {
     sd.rod([side * 0.25, -0.1, -0.21], [side * 0.25, 1.11, -0.21], 0.021, m.metal);
-    sd.box([0.05, 0.2, 0.48], [side * 0.25, 0.04, 0.16], black);
+    beveledBox(sd, [0.05, 0.18, 0.48], [side * 0.25, -0.034, 0.15], black).rotation.x = 0.36;
     sheet(
       sd,
       [
@@ -1274,8 +1278,8 @@ function rafaleCockpit(root, m) {
     sheet(
       sd,
       [
-        [side * 0.23, 0.07, 0.31],
-        [side * 0.23, 0.12, 0.36],
+        [side * 0.23, -0.044, 0.21],
+        [side * 0.23, 0.03, 0.25],
         [0, 0.13, 0.19],
         [0, 0.08, 0.14],
       ],
@@ -1289,12 +1293,13 @@ function rafaleCockpit(root, m) {
     m.metal,
     [0, 0.12, 0.2],
   );
-  sd.ring(0.049, 0.008, [0, 0.13, 0.39], amber);
+  sd.box([0.056, 0.081, 0.036], [0, -0.049, 0.39], black);
+  sd.ring(0.049, 0.008, [0, 0.035, 0.39], amber);
   for (let i = 0; i < 12; i++) {
     const a = (i * Math.PI) / 6;
     sd.add(new T.SphereGeometry(0.0085, 6, 4), black, [
       Math.sin(a) * 0.049,
-      0.13 + Math.cos(a) * 0.049,
+      0.035 + Math.cos(a) * 0.049,
       0.39,
     ]);
   }

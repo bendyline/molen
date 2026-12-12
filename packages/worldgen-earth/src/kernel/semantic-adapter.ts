@@ -37,7 +37,7 @@ import {
   type WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
 import { prepareAgricultureTile, withAgricultureRules } from './agriculture';
-import { identityFor } from './building-identity';
+import { identityFor, streetIdentityFor } from './building-identity';
 import {
   type BuildingInfillOptions,
   type InferredBuildingFeature,
@@ -777,6 +777,11 @@ export function semanticTileToBatch(
         geom.originZ + centroidUv[1] * size,
       ];
       const regional = options.environment?.at(world[0], world[1]);
+      const street =
+        !host && decision.mode !== 'clipped' && regional?.architectureProfile !== undefined
+          ? streetIdentityFor(world[0], world[1], request.identity)
+          : undefined;
+      if (street !== undefined && infill !== undefined) request.streetIdentity = street;
       if (
         request.style === undefined &&
         ((straddles && atlas !== undefined && options.regions !== undefined) ||
@@ -789,12 +794,20 @@ export function semanticTileToBatch(
           ...packRules,
         ];
         const analysis = analyzeFootprint(outline, holes);
-        request.style = selectStyle(
+        const selected = selectStyle(
           rules,
           buildingMetrics(request, analysis),
           packFallback,
-          request.identity,
-        ).style;
+          street ?? request.identity,
+        );
+        request.style = selected.style;
+        if (
+          street !== undefined &&
+          selected.ruleIndex >= 0 &&
+          selected.ruleIndex < (regional?.buildings?.length ?? 0) &&
+          rules[selected.ruleIndex]?.variants?.length
+        )
+          request.streetIdentity = street;
       }
       // None of these maps holds a host's piece (see `mapped`).
       const occupants = businesses.get(piece);

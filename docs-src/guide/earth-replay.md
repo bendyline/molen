@@ -118,6 +118,11 @@ Every camera is a function of clip time: an eased shot camera steps on its own g
 shot's start and is warmed from a second and a half earlier after a jump, so the frame after a
 seek is the one playing would have reached, and an export agrees with the preview.
 
+A playback draws with the live view's near plane for the moment shown (`PLAYBACK_NEAR`): 5 cm
+while the player is on foot or aboard (or a shot watches someone else who is), as walk, drive and
+fly draw, so a seat shot sees the cockpit's panel under a meter from the pilot's eye; 1 m over the
+orbit camera's stretches.
+
 ### The cinematic cut
 
 `analyzeEarthClip` reads a clip's beats: getting in and out, an aircraft's takeoff and touchdown,

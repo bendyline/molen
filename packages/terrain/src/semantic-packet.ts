@@ -223,14 +223,83 @@ export function rememberTerrainSemanticTilePacket(
 export function terrainSemanticTileFromPacket(
   packet: TerrainSemanticTilePacket,
 ): TerrainSemanticTile {
-  const skeleton = packet.json !== undefined ? JSON.parse(packet.json) : packet.tile;
-  let tile = unpackTerrainSemanticTile(skeleton, packet.points);
+  return readPacket(packet);
+}
+
+/** A page's shared worker can serve the same source to several roles. Only the unedited
+ * geographic facts are shared. Consumers must treat nested features as read-only. The
+ * estimate includes the wire data and an allowance for expanded points and records. */
+export function createTerrainSemanticReader(maxBytes: number = 8 * 1024 * 1024): {
+  read: typeof terrainSemanticTileFromPacket;
+  stats(): { bytes: number; entries: number; peakBytes: number; hits: number; misses: number };
+  clear(): void;
+} {
+  if (!Number.isFinite(maxBytes) || maxBytes < 0)
+    throw new RangeError('Invalid semantic cache budget');
+  const recent: { json: string; points: Float64Array; tile: TerrainSemanticTile; bytes: number }[] =
+    [];
+  let bytes = 0;
+  let peakBytes = 0;
+  let hits = 0;
+  let misses = 0;
+  const base = (json: string, points: Float64Array): TerrainSemanticTile => {
+    const cost = 256 + json.length * 8 + points.buffer.byteLength + points.byteLength * 5;
+    // Multiple tiles can have identical structure but different coordinates. Check the
+    // actual content, including signed zeros. A hash or a tile address alone is insufficient.
+    for (let i = recent.length - 1; i >= 0; i--) {
+      const entry = recent[i];
+      if (!entry || entry.points.length !== points.length || entry.json !== json) continue;
+      if (!points.every((v, j) => Object.is(v, entry.points[j]))) continue;
+      hits++;
+      if (i !== recent.length - 1) {
+        recent.splice(i, 1);
+        recent.push(entry);
+      }
+      return entry.tile;
+    }
+    misses++;
+    const tile = unpackTerrainSemanticTile(JSON.parse(json), points);
+    if (cost <= maxBytes) {
+      while (recent.length >= 12 || bytes + cost > maxBytes) {
+        const old = recent.shift();
+        if (!old) break;
+        bytes -= old.bytes;
+      }
+      recent.push({ json, points, tile, bytes: cost });
+      bytes += cost;
+      peakBytes = Math.max(peakBytes, bytes);
+    }
+    return tile;
+  };
+  return {
+    read: (packet: TerrainSemanticTilePacket): TerrainSemanticTile => readPacket(packet, base),
+    stats: () => ({ bytes, entries: recent.length, peakBytes, hits, misses }),
+    clear(): void {
+      recent.length = 0;
+      bytes = 0;
+    },
+  };
+}
+
+function readPacket(
+  packet: TerrainSemanticTilePacket,
+  base?: (json: string, points: Float64Array) => TerrainSemanticTile,
+): TerrainSemanticTile {
+  // A fresh top-level record keeps land cover, replacement indices, and built-up
+  // evidence specific to this request. Object skeletons must be unpacked in place.
+  let tile =
+    base && packet.json !== undefined
+      ? { ...base(packet.json, packet.points) }
+      : unpackTerrainSemanticTile(
+          packet.json !== undefined ? JSON.parse(packet.json) : packet.tile,
+          packet.points,
+        );
   if (packet.overzoom !== undefined) {
     const { from, to, buffer } = packet.overzoom;
     tile = overzoomTerrainSemanticTile(tile, from, to, buffer === undefined ? {} : { buffer });
   }
   if (packet.landcover !== undefined) {
-    const land = terrainSemanticTileFromPacket(packet.landcover);
+    const land = readPacket(packet.landcover, base);
     tile.landcover = land.landcover;
     if (packet.landcoverPois && tile.pois === undefined && land.pois !== undefined)
       tile.pois = land.pois;

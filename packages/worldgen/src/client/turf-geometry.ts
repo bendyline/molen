@@ -53,11 +53,11 @@ interface Level {
 const LEVELS: readonly [Level, Level, Level] = [
   {
     blades: 22,
-    width: 0.055,
+    width: 0.064,
     bent: true,
     spread: 1,
-    root: [0.7, 0.72, 0.7],
-    tip: [1.3, 1.38, 0.98],
+    root: [0.63, 0.65, 0.66],
+    tip: [1.3, 1.28, 1.06],
   },
   {
     blades: 14,
@@ -65,7 +65,7 @@ const LEVELS: readonly [Level, Level, Level] = [
     bent: false,
     spread: 1,
     root: [0.86, 0.88, 0.85],
-    tip: [1.44, 1.5, 1.02],
+    tip: [1.4, 1.4, 1.12],
   },
   {
     blades: 7,
@@ -73,7 +73,7 @@ const LEVELS: readonly [Level, Level, Level] = [
     bent: false,
     spread: 1.2,
     root: [0.92, 0.94, 0.9],
-    tip: [1.58, 1.6, 1.06],
+    tip: [1.51, 1.49, 1.18],
   },
 ];
 /** How far below the ground a blade starts, as a share of the tuft's height: no root shows on a slope. */
@@ -105,10 +105,10 @@ export function createTuftGeometry(level: TuftLevel): THREE.BufferGeometry {
       sin = Math.sin(angle);
     // The first blades stand tall near the middle; later ones are shorter and lean out farther.
     const order = blades > 1 ? i / (blades - 1) : 0;
-    const length = 1 - 0.55 * order * (0.55 + 0.45 * unit01(SEED, i + 20));
+    const length = 1 - (bent ? 0.48 : 0.55) * order * (0.55 + 0.45 * unit01(SEED, i + 20));
     const reach = (0.12 + 0.78 * order) * (0.7 + 0.3 * unit01(SEED, i + 40)) * spread;
     const half = (width * (0.8 + 0.4 * unit01(SEED, i + 60)) * spread) / 2;
-    const out = (0.03 + 0.09 * unit01(SEED, i + 80)) * (0.4 + 0.6 * order);
+    const out = (0.03 + 0.09 * unit01(SEED, i + 80)) * (0.4 + 0.6 * order) * (bent ? 1.35 : 1);
     const root: Point = [cos * out, -ROOT_DEPTH, sin * out];
     const tip: Point = [cos * (out + reach), length, sin * (out + reach)];
     const side = (at: Point, across: number, sign: number): Point => [
@@ -134,15 +134,18 @@ export function createTuftGeometry(level: TuftLevel): THREE.BufferGeometry {
       face(rootLeft, rootRight, tip, 0, 0, 1);
       continue;
     }
-    // Up most of its height before it leans out: a blade arches, it does not slant.
-    const bendAt = 0.6;
+    // Vary the shoulders on the existing bend. The outer blades bow across
+    // one another and curl over, leaving an upright heart to each tuft.
+    const bendAt = 0.54 + 0.19 * unit01(SEED, i + 100);
+    const radius = out + reach * (0.28 + order * 0.14);
+    const curl = (unit01(SEED, i + 130) - 0.5) * reach * 0.32;
     const bend: Point = [
-      cos * (out + reach * 0.28),
-      -ROOT_DEPTH + (length + ROOT_DEPTH) * bendAt,
-      sin * (out + reach * 0.28),
+      cos * radius - sin * curl,
+      -ROOT_DEPTH + (length + ROOT_DEPTH) * bendAt + order * order * 0.39,
+      sin * radius + cos * curl,
     ];
-    const bendLeft = side(bend, half * 0.75, 1),
-      bendRight = side(bend, half * 0.75, -1);
+    const bendLeft = side(bend, half * 0.92, 1),
+      bendRight = side(bend, half * 0.92, -1);
     face(rootLeft, rootRight, bendRight, 0, 0, bendAt);
     face(rootLeft, bendRight, bendLeft, 0, bendAt, bendAt);
     face(bendLeft, bendRight, tip, bendAt, bendAt, 1);

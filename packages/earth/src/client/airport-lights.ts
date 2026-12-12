@@ -2,14 +2,21 @@
 // points of light (molen-client `createNightGlow`), so a runway from the air is the two white
 // lines, green and red bars and long lead-in it is at a real airport. One glow batch an airport,
 // built once from the airport catalog (`EarthAirport.runways`, those marked `lighted`) around the
-// camera, in a frame anchored at the airport so float32 positions stay exact. Night only.
+// camera, in a frame anchored at the airport so float32 positions stay exact. Night only. The
+// ground under an airport is first known from whatever terrain has loaded, often a coarse tile
+// that is not yet graded (Ciampino's root tile has its runway 20 m higher at one end than the
+// graded runway drawn later), so each look re-places the lights on the ground as it is then.
 //
 // Spacing and colors follow typical runway lighting: white edge lights every 60 m, amber on the
 // last 600 m; green threshold and red end bars across the runway; white centreline lights every
 // 30 m on runways 45 m wide or more; and an approach line of white lights every 30 m out to 900 m,
 // with a crossbar 300 m out. Sizes are a lamp's glare, never under a pixel and a half.
 
-import { createNightGlow, NIGHT_GLOW_STRIDE } from '@bendyline/molen-client/instancing';
+import {
+  createNightGlow,
+  createNightGlowGeometry,
+  NIGHT_GLOW_STRIDE,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { EarthAirport, EarthAirports } from './airports';
 
@@ -37,6 +44,14 @@ const PIXELS = 1.5;
 const SEARCH_DEGREES = 0.12;
 const SEARCH_MS = 3000;
 const SEARCH_MOVE = 2000;
+/** A light is moved when the ground under it has changed by more than this, meters. */
+const REPLACE_HEIGHT = 0.05;
+
+interface BuiltAirport {
+  mesh: THREE.Mesh;
+  /** Its lights as drawn, from the mesh's anchor (NIGHT_GLOW_STRIDE floats each). */
+  lights: Float32Array;
+}
 
 export interface EarthAirportLightsOptions {
   airports: Pick<EarthAirports, 'inBounds'>;
@@ -114,7 +129,9 @@ export function runwayLights(
 export class EarthAirportLights {
   /** In absolute world coordinates, like the terrain stream object. */
   readonly object: THREE.Group = new THREE.Group();
-  private readonly built = new Map<string, THREE.Mesh>();
+  private readonly built = new Map<string, BuiltAirport>();
+  /** Built airports near the camera at the last look, whose lights are re-placed a frame each. */
+  private readonly replace: string[] = [];
   private searchedAt = Number.NEGATIVE_INFINITY;
   private searchedFrom: readonly [number, number] = [Number.NaN, Number.NaN];
   private searching = false;
@@ -133,6 +150,9 @@ export class EarthAirportLights {
     material.visible = material.opacity > 0;
     this.object.visible = night > 0;
     if (night <= 0) return;
+    const next = this.replace.pop();
+    const replaced = next === undefined ? undefined : this.built.get(next);
+    if (replaced !== undefined) this.replaceOnGround(replaced);
     const now = performance.now();
     const moved = Math.hypot(camera[0] - this.searchedFrom[0], camera[2] - this.searchedFrom[1]);
     if (this.searching || (now - this.searchedAt < SEARCH_MS && !(moved > SEARCH_MOVE))) return;
@@ -148,7 +168,10 @@ export class EarthAirportLights {
         latitude + SEARCH_DEGREES,
       ])
       .then((airports) => {
-        if (!this.disposed) for (const airport of airports) this.build(airport);
+        if (this.disposed) return;
+        for (const airport of airports)
+          if (!this.built.has(airport.id)) this.build(airport);
+          else if (!this.replace.includes(airport.id)) this.replace.push(airport.id);
       })
       .catch(() => {})
       .finally(() => {
@@ -159,9 +182,31 @@ export class EarthAirportLights {
   /** Lights built: airports and lights. */
   stats(): { airports: number; lights: number } {
     let lights = 0;
-    for (const mesh of this.built.values())
+    for (const { mesh } of this.built.values())
       lights += (mesh.geometry as THREE.InstancedBufferGeometry).instanceCount;
     return { airports: this.built.size, lights };
+  }
+
+  /**
+   * Moves an airport's lights onto the ground as it is now: finer or graded terrain, or pavement,
+   * loaded since they were placed. A light whose ground is unknown stays where it is.
+   */
+  private replaceOnGround({ mesh, lights }: BuiltAirport): void {
+    const { sampleHeight } = this.options;
+    const { x, y, z } = mesh.position;
+    let moved = false;
+    for (let at = 0; at < lights.length; at += NIGHT_GLOW_STRIDE) {
+      const ground = sampleHeight(x + (lights[at] as number), z + (lights[at + 2] as number));
+      if (ground === undefined) continue;
+      const height = ground + LIGHT_HEIGHT - y;
+      if (!(Math.abs(height - (lights[at + 1] as number)) > REPLACE_HEIGHT)) continue;
+      lights[at + 1] = height;
+      moved = true;
+    }
+    if (!moved) return;
+    // A new geometry rather than an upload: the batch's bounds follow its lights.
+    mesh.geometry.dispose();
+    mesh.geometry = createNightGlowGeometry(lights);
   }
 
   private build(airport: EarthAirport): void {
@@ -183,22 +228,24 @@ export class EarthAirportLights {
       runwayLights([a, b], runway.width, height, anchor, data);
     }
     if (data.length === 0) return;
+    const lights = new Float32Array(data);
     const mesh = createNightGlow(
-      new Float32Array(data),
+      lights,
       this.options.material,
       data.length / NIGHT_GLOW_STRIDE,
       `earth:airport-lights:${airport.id}`,
     );
     mesh.position.set(...anchor);
     mesh.updateMatrix();
-    this.built.set(airport.id, mesh);
+    this.built.set(airport.id, { mesh, lights });
     this.object.add(mesh);
   }
 
   dispose(): void {
     this.disposed = true;
-    for (const mesh of this.built.values()) mesh.geometry.dispose();
+    for (const { mesh } of this.built.values()) mesh.geometry.dispose();
     this.built.clear();
+    this.replace.length = 0;
     this.object.clear();
   }
 }

@@ -220,6 +220,15 @@ export function createSignMaterial(
   distanceRange: number,
   night: NightUniforms = createNightUniforms(),
 ): THREE.MeshStandardMaterial {
+  return webGlSigns(atlas, distanceRange, night);
+}
+
+function webGlSigns(
+  atlas: THREE.Texture,
+  distanceRange: number,
+  night: NightUniforms,
+  deferred?: { read: () => Promise<SignAtlasPixels>; failed: (error: unknown) => void },
+): THREE.MeshStandardMaterial {
   const image = atlas.image as { width: number; height: number };
   const uniforms = {
     signAtlas: { value: atlas },
@@ -232,7 +241,59 @@ export function createSignMaterial(
   glslSign(plates, uniforms, false);
   const letters = new THREE.MeshStandardMaterial(parameters());
   glslSign(letters, uniforms, true);
+  if (deferred) {
+    // The plate and the ink share these uniform objects, even after shader compilation.
+    // Keep the plate readable while loading and never resize an uploaded texture in place.
+    let disposed = false;
+    let requested = false;
+    letters.onBeforeRender = () => {
+      if (requested || disposed) return;
+      requested = true;
+      void deferred
+        .read()
+        .then((pixels) => {
+          if (disposed) return;
+          uniforms.signAtlas.value = createSignAtlasTexture(pixels);
+          uniforms.signAtlasSize.value.set(pixels.width, pixels.height);
+          atlas.dispose();
+        })
+        .catch((error: unknown) => {
+          if (!disposed) deferred.failed(error);
+        });
+    };
+    plates.addEventListener('dispose', () => {
+      disposed = true;
+      uniforms.signAtlas.value.dispose();
+    });
+  }
   return pair(plates, letters);
+}
+
+/**
+ * Signs that own their atlas. WebGL asks for pixels on the first draw of actual lettering,
+ * so an overflight can start without the atlas. WebGPU fixes texture size in the node graph.
+ * Dispose the returned material to release the plates, lettering and texture together.
+ */
+export async function createStreamingSignMaterial(
+  backend: 'webgl' | 'webgpu',
+  read: () => Promise<SignAtlasPixels>,
+  distanceRange: number,
+  night: NightUniforms,
+  failed: (error: unknown) => void,
+): Promise<SignMaterial> {
+  if (backend === 'webgl') {
+    const blank = createSignAtlasTexture({ width: 1, height: 1, data: new Uint8Array(1) });
+    return webGlSigns(blank, distanceRange, night, { read, failed });
+  }
+  const texture = createSignAtlasTexture(await read());
+  try {
+    const signs = await createSignMaterialAsync(backend, texture, distanceRange, night);
+    signs.addEventListener('dispose', () => texture.dispose());
+    return signs;
+  } catch (error) {
+    texture.dispose();
+    throw error;
+  }
 }
 
 /**

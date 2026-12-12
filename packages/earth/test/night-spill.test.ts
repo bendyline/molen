@@ -594,6 +594,32 @@ it('draws no lamps for traffic drawn in full, and lamps where its model has them
   lighting.dispose();
 });
 
+it('focuses the existing lamp field ahead of the driver and restores the view on exit', () => {
+  const world = new World();
+  world.spawnRaw({ vehicleState: { speed: 0 } }, 'car');
+  const { field, record } = recordingField();
+  const lighting = new EarthNightLighting({
+    root: new THREE.Group(),
+    world,
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: { visitStreetLights: () => {} },
+  });
+  const level = { ...frame, direction: [0, 0, 1] } as const;
+  for (const [speed, reach] of [
+    [0, 16],
+    [12, 30],
+    [40, 60],
+  ] as const) {
+    world.patch('car', VehicleState, { speed });
+    lighting.update({ ...level, drivenVehicleId: 'car' });
+    expect(record.view?.focus).toEqual([1000, 0, 2000 + reach]);
+  }
+  lighting.update(level);
+  expect(record.view?.focus).toEqual([1000, 0, 2060]);
+  lighting.dispose();
+});
+
 it('throws red on the road behind the driven car while it brakes, by key or by reverse held', () => {
   const world = new World();
   world.spawnRaw(

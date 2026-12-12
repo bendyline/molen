@@ -28,6 +28,34 @@ export function agricultureFarColor(
 }
 const scratchSoil = new THREE.Color();
 
+/**
+ * At flight height the individual rows have merged. Broad passes along the
+ * mapped row direction still catch light differently. The symmetric triangle
+ * averages to the existing field color and fades before it aliases. No noise
+ * samples or additional raster layers. Phase is continuous across tile edges.
+ */
+export function agricultureRasterColor(
+  field: TerrainCultivation,
+  origin: readonly [number, number],
+  tileSize: number,
+  texel: number,
+): THREE.Color | ((u: number, v: number) => THREE.Color) {
+  const mean = agricultureFarColor(field, new THREE.Color());
+  const period = Math.max(32, 8 * field.spacing);
+  if (field.pattern === 'plain' || texel >= period / 4) return mean;
+  const angle = (field.rowAngle * Math.PI) / 180;
+  const dx = -Math.sin(angle) / period;
+  const dz = Math.cos(angle) / period;
+  const phase = (origin[0] * dx + origin[1] * dz) % 1;
+  const amplitude = 0.085 * Math.min(1, 2 - (8 * texel) / period);
+  const scratch = new THREE.Color();
+  return (u, v) => {
+    const pass = phase + (dx * u + dz * v) * tileSize;
+    const wave = 4 * Math.abs(pass - Math.floor(pass) - 0.5) - 1;
+    return scratch.copy(mean).multiplyScalar(1 + amplitude * wave);
+  };
+}
+
 export function appendAgricultureAttributes(
   builder: TerrainSurfaceMeshBuilder,
   start: number,

@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:538a7997f6a5f7ff6707ef58178051a4d09de24b108059e3cef3142d45064878",
-  "sourceHash": "sha256:e9d5097a6935252650952b33e7f8e04213d03841b540087bd13ba595f7355455",
+  "hash": "sha256:36c045dce4aa93e3ff0612a81f128e48383643b86887d521677faab786c4f018",
+  "sourceHash": "sha256:8ac1c0ed72cec3beafe5d2494248710f0b9300be61d3bc2dd1a79fdbffb3bf8d",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 30175,
-    "vertices": 33512,
-    "meshes": 83,
-    "primitives": 83,
-    "materials": 34,
+    "triangles": 31007,
+    "vertices": 34820,
+    "meshes": 88,
+    "primitives": 88,
+    "materials": 38,
     "textures": 10,
     "animations": 0,
-    "sizeBytes": 1457948
+    "sizeBytes": 1496076
   },
   "nodes": [
     {
@@ -482,6 +482,26 @@
       "triangles": 308
     },
     {
+      "name": "cockpit-side-trim-sill-finish",
+      "triangles": 56
+    },
+    {
+      "name": "cockpit-side-trim-sill-edge",
+      "triangles": 208
+    },
+    {
+      "name": "cockpit-side-trim-sill-inset",
+      "triangles": 80
+    },
+    {
+      "name": "cockpit-side-trim-detail-alloy",
+      "triangles": 432
+    },
+    {
+      "name": "cockpit-side-trim-detail-red",
+      "triangles": 56
+    },
+    {
       "name": "206-tail-rotor-206-alloy",
       "triangles": 36
     },
@@ -801,6 +821,47 @@
       ],
       "doubleSided": false,
       "alphaMode": "BLEND"
+    },
+    {
+      "name": "sill-finish-panel",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-edge",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-inset-rubber",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "detail-alloy-brushed",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
     }
   ],
   "collision": {
@@ -3993,6 +4054,151 @@
           -0.2343,
           0.9948,
           1.7257
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-sill-finish",
+        "points": [
+          -0.6485,
+          0.797,
+          0.83,
+          -0.6485,
+          0.797,
+          1.4,
+          -0.6485,
+          0.92,
+          0.83,
+          -0.6485,
+          0.92,
+          1.4,
+          0.6485,
+          0.797,
+          0.83,
+          0.6485,
+          0.797,
+          1.4,
+          0.6485,
+          0.92,
+          0.83,
+          0.6485,
+          0.92,
+          1.4
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-sill-edge",
+        "points": [
+          -0.647,
+          0.822,
+          0.83,
+          -0.647,
+          0.822,
+          1.4,
+          -0.647,
+          0.927,
+          0.83,
+          -0.647,
+          0.927,
+          1.4,
+          0.647,
+          0.822,
+          0.83,
+          0.647,
+          0.822,
+          1.4,
+          0.647,
+          0.927,
+          0.83,
+          0.647,
+          0.927,
+          1.4
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-sill-inset",
+        "points": [
+          -0.645,
+          0.813,
+          0.83,
+          -0.645,
+          0.813,
+          1.4,
+          -0.645,
+          0.932,
+          0.83,
+          -0.645,
+          0.932,
+          1.4,
+          0.645,
+          0.813,
+          0.83,
+          0.645,
+          0.813,
+          1.4,
+          0.645,
+          0.932,
+          0.83,
+          0.645,
+          0.932,
+          1.4
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-detail-alloy",
+        "points": [
+          -0.628,
+          0.8065,
+          0.843,
+          -0.628,
+          0.8065,
+          1.387,
+          -0.628,
+          0.8663,
+          0.843,
+          -0.628,
+          0.8663,
+          1.387,
+          0.628,
+          0.8065,
+          0.843,
+          0.628,
+          0.8065,
+          1.387,
+          0.628,
+          0.8663,
+          0.843,
+          0.628,
+          0.8663,
+          1.387
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-detail-red",
+        "points": [
+          -0.6075,
+          0.8471,
+          0.8731,
+          -0.6075,
+          0.8471,
+          0.9509,
+          -0.6075,
+          0.8749,
+          0.8731,
+          -0.6075,
+          0.8749,
+          0.9509,
+          0.6075,
+          0.8471,
+          0.8731,
+          0.6075,
+          0.8471,
+          0.9509,
+          0.6075,
+          0.8749,
+          0.8731,
+          0.6075,
+          0.8749,
+          0.9509
         ]
       },
       {

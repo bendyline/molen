@@ -501,8 +501,19 @@ export class EarthNightLighting {
     this.front.position.copy(this.lensOrigin);
     this.rear.position.copy(this.lensOrigin);
     const ground = this.options.sampleHeight(camera[0], camera[2]) ?? camera[1];
+    // Keep the second pool of light on the next decision, even with a level
+    // cockpit view. The first pool still follows the camera. Air and foot views
+    // use their ground intersection as before.
+    const driven =
+      frame.drivenVehicleId === undefined
+        ? undefined
+        : this.options.world.get(frame.drivenVehicleId, VehicleState);
     const reach =
-      direction[1] < -0.05 ? Math.min(500, Math.max(0, camera[1] - ground) / -direction[1]) : 60;
+      driven !== undefined
+        ? Math.min(60, Math.max(16, 2 * Math.abs(driven.speed) + 6))
+        : direction[1] < -0.05
+          ? Math.min(500, Math.max(0, camera[1] - ground) / -direction[1])
+          : 60;
     const focusX = camera[0] + direction[0] * reach;
     const focusZ = camera[2] + direction[2] * reach;
     const focusWeight = field?.focusWeight ?? 1.2;

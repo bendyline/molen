@@ -42,8 +42,10 @@ import {
   createEarthTilePreloader,
   createEarthWorldgen,
   createRegionalGroundColor,
+  createRegionalWaterTint,
   createSnowPace,
   EARTH_INDEPENDENT_LAYERS,
+  EARTH_LOW_MEMORY_BUDGET,
   EARTH_PLAYBACK_CAMERAS,
   EARTH_SHADOW_CASTER_HEIGHT,
   EARTH_WATER_COLOR,
@@ -70,6 +72,7 @@ import {
   earthClipStart,
   earthDetailPackage,
   earthInitialQualityLevel,
+  earthLowMemoryDevice,
   earthMemoryBudget,
   earthNightBudget,
   earthNightFactor,
@@ -77,7 +80,10 @@ import {
   earthPixelRatio,
   earthPrevailingWind,
   earthQualityLevel,
+  earthRegionalLook,
+  earthResourceReport,
   earthShadowFocus,
+  earthShadowReservation,
   earthStreamDistance,
   earthTerrainBudget,
   earthTerrainCacheBudget,
@@ -89,6 +95,7 @@ import {
   portalPrompt,
   regionalEarthAttribution,
   SemanticTileBuffer,
+  updateEarthDetail,
   updateEarthFog,
   withEarthAirports,
   withEarthLandcoverPatches,
@@ -109,6 +116,7 @@ import {
   sampleTerrainTunnel,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRain,
   setTerrainWaterTime,
   type TerrainPackagePyramidStream,
   type TerrainPackageStream,
@@ -121,6 +129,7 @@ import {
   type TerrainStreamStats,
   type TerrainTileArchive,
   type TerrainTileLayer,
+  type TerrainWaterStages,
   terrainDescriptorFromPackage,
   terrainPyramidBudgetForQuality,
   terrainStreamBudgetForQuality,
@@ -128,17 +137,18 @@ import {
 import {
   encodePng16,
   type TerrainPackageDescriptor,
+  type TerrainWaterFeature,
   webMercatorScaleAtLatitude,
   webMercatorToWgs84,
   wgs84ToWebMercator,
 } from '@bendyline/molen-terrain/kernel';
 import {
+  BuildingDetailBudget,
   type BuildingMaterialDecorator,
   createBuildingWeatheringAsync,
   createNightWindowMaterialAsync,
   createScatterMaterialAsync,
-  createSignAtlasTexture,
-  createSignMaterialAsync,
+  createStreamingSignMaterial,
   type InteriorDoorState,
   type ScreenSpaceLodPolicy,
 } from '@bendyline/molen-worldgen/client';
@@ -616,13 +626,13 @@ async function loadWorldgen(options: {
           },
     // ?streetTrees=0 leaves out the trees planted along built-up streets.
     ...(params.get('streetTrees') === '0' ? { streetTrees: false } : {}),
-    // Freeze the host calendar for this mount; ?month=1..12 makes seasonal previews repeatable.
+    // Freeze the sky's calendar for this mount. Explicit seasonal previews win.
     // ?month=0 selects neutral leaf-on appearance.
     ...(params.get('month') !== '0'
       ? {
           vegetationMonth: params.has('month')
             ? Number(params.get('month'))
-            : new Date().getUTCMonth() + 1,
+            : new Date(params.get('date') ?? Date.now()).getUTCMonth() + 1,
         }
       : {}),
     content: options.content,
@@ -824,7 +834,15 @@ function selectedStart(): { longitude: number; latitude: number; label: string }
 function selectedCameraAngles(): { altitude: number; yaw: number; pitch: number } {
   const params = new URLSearchParams(location.search);
   const place = selectedDiorama(params.get('diorama'));
-  const altitude = Number(params.get('alt') ?? (place ? 200 : 1_400));
+  // A first look from below the usual Seattle cloud base, still on Boeing Field's runway axis.
+  // Keep custom poses and the other airports (some at elevation) at their original height.
+  const seattle =
+    !place &&
+    selectedRegion(params) === DEFAULT_WORLD_REGION &&
+    !['package', 'lat', 'lon', 'pitch', 'yaw', 'weather', 'autopilot'].some((key) =>
+      params.has(key),
+    );
+  const altitude = Number(params.get('alt') ?? (place ? 200 : seattle ? 420 : 1_400));
   const yaw = Number(params.get('yaw') ?? (place ? -2.3 : -Math.PI / 2));
   const pitch = Number(params.get('pitch') ?? (place ? -0.55 : -0.35));
   if (!Number.isFinite(altitude) || altitude < -1_000 || altitude > 500_000) {
@@ -938,16 +956,24 @@ async function main(): Promise<void> {
     pinnedTier ?? guessedLevel,
     pinnedTier !== undefined,
   );
+  // Share Earth's terrain cache policy on constrained devices. Explorer still
+  // owns its worker layout. The URL override lets desktop probes exercise both paths.
+  const lowMemory = params.has('lowMemory')
+    ? params.get('lowMemory') === '1'
+    : earthLowMemoryDevice();
   // ?memory=<MiB> sets the terrain and layer memory budget, past what the browser reports.
   const memoryBudget =
     Number(params.get('memory')) > 0
       ? Number(params.get('memory')) * 1024 * 1024
-      : earthMemoryBudget();
+      : lowMemory
+        ? EARTH_LOW_MEMORY_BUDGET
+        : earthMemoryBudget();
   // The tier's object error; the frame loop scales it with height above the ground.
   let objectPixelError = automaticQuality
     ? earthPerformanceTier(performanceLevel).objectPixelError
     : 2;
   const lodPolicy: ScreenSpaceLodPolicy = {
+    ...(lowMemory ? { buildings: new BuildingDetailBudget() } : {}),
     viewportHeight: window.innerHeight,
     maxPixelError: objectPixelError,
     // Not relaxed with height, unlike the above: see the frame loop.
@@ -982,8 +1008,10 @@ async function main(): Promise<void> {
         ? earthPerformanceTier(performanceLevel).terrain
         : terrainPyramidBudgetForQuality(quality),
       memoryBudget,
+      lowMemory,
     ),
     memoryBudget,
+    lowMemory,
   );
   const fixedBudget = terrainStreamBudgetForQuality(quality);
   // Adaptive coverage is the normal perspective path at every altitude. ?level=N intentionally
@@ -1062,6 +1090,11 @@ async function main(): Promise<void> {
     },
     viewer.renderer.backend,
   );
+  const waterTint =
+    selectedRegion(params)?.water === undefined
+      ? createRegionalWaterTint(waterMaterial.color, EARTH_WATER_COLOR)
+      : undefined;
+  const hazed = viewer.renderer.backend === 'webgl' && params.get('sky') !== 'daylight';
   startupStage('water-material');
   // One ground material for terrain and landcover, with world-space variation; `?ground=flat`
   // keeps the solid vertex colors for comparison.
@@ -1109,11 +1142,12 @@ async function main(): Promise<void> {
   const wantPlates = params.get('plates') !== 'off' && content.plates !== undefined;
   const letteringMaterial =
     signAtlas !== undefined && signGlyphs !== undefined && (wantNames || wantPlates)
-      ? await createSignMaterialAsync(
+      ? await createStreamingSignMaterial(
           viewer.renderer.backend,
-          createSignAtlasTexture(await signAtlas()),
+          signAtlas,
           signGlyphs.distanceRange,
           viewer.renderer.night,
+          (error) => console.warn('Storefront lettering unavailable', error),
         )
       : undefined;
   const signMaterial = wantNames ? letteringMaterial : undefined;
@@ -1216,6 +1250,7 @@ async function main(): Promise<void> {
   );
   let realSemanticLayers: TerrainPyramidTileLayer[] = [];
   let roadGrading: TerrainRoadGrading | undefined;
+  let waterStages: TerrainWaterStages | undefined;
   const siteGrading = createEarthSiteGradingStages(content.siteGrades, loaded.descriptor);
   let provideTunnelHeights!: (source: TerrainPyramidHeightSource) => void;
   const tunnelHeightsReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
@@ -1327,6 +1362,27 @@ async function main(): Promise<void> {
               },
             }
           : {}),
+        // One level for each lake in every tile, the ground under it leveled to it, as
+        // mountEarthView stages it: much elevation is not flat under water (water-stages.ts).
+        // Without it a lake stood at its tile's lower quartile, and Mōliʻi Fishpond at Kualoa,
+        // a void filled from 60 to 130 m, stood 65 m above the sea beside it. Authored stages
+        // stay theirs.
+        waterStages: {
+          heights: {
+            load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
+          },
+          ...(loaded.descriptor.coordinateSpace.kind === 'geospatial' ||
+          loaded.descriptor.surface?.seaLevel !== undefined
+            ? { seaLevel: loaded.descriptor.surface?.seaLevel ?? 0 }
+            : {}),
+          ...(content.waterFeatures?.size
+            ? {
+                exclude: (feature: TerrainWaterFeature) =>
+                  feature.id !== undefined &&
+                  content.waterFeatures?.has(String(feature.id)) === true,
+              }
+            : {}),
+        },
         // Streets fitted between the buildings along them; ?streetFit=0 draws class widths.
         ...(params.get('streetFit') === '0' ? { streetFit: false } : {}),
         ...(loaded.baseUrl !== undefined ? { baseUrl: loaded.baseUrl } : {}),
@@ -1408,6 +1464,7 @@ async function main(): Promise<void> {
       });
       realSemanticLayers = opened.layers;
       roadGrading = opened.roadGrading;
+      waterStages = opened.waterStages;
     } catch (error) {
       semanticUnavailableReason = `Semantic sidecars unavailable: ${(error as Error).message}`;
       console.warn(semanticUnavailableReason);
@@ -1575,6 +1632,7 @@ async function main(): Promise<void> {
     content.airports ? createAirportTerrainGrading(content.airports) : undefined,
     siteGrading.afterRoads,
     siteGrading.beforeRoads,
+    waterStages?.transformHeightfield,
   );
   const pyramidEarth: TerrainPackagePyramidStream | undefined = adaptive
     ? await createTerrainPackagePyramidStream(loaded.descriptor, {
@@ -1746,10 +1804,9 @@ async function main(): Promise<void> {
   let appliedShadowQuality: 'off' | 'medium' | 'high' | undefined;
   // Shadows on once, now that the sky's sun exists: lit shaders are then built for them from the
   // start, and a tier without shadows parks the map instead of rebuilding every shader in view.
-  // Reserve High before any warm-up can allocate the map: WebGPU must retain that allocation,
-  // so starting at Medium left even the High/Ultra settings sampling a 2048 map forever.
+  // WebGPU retains its first allocation. Constrained WebGL views can start small.
   if (shadowsWanted) {
-    viewer.renderer.setShadowQuality('high');
+    viewer.renderer.setShadowQuality(earthShadowReservation(viewer.renderer.backend, lowMemory));
     viewer.renderer.setShadowQuality('off');
     appliedShadowQuality = 'off';
   }
@@ -1781,7 +1838,11 @@ async function main(): Promise<void> {
         streamReach = hazedReach(budget.viewDistance);
         tierSelectedTiles = budget.maxSelectedTiles;
         pyramidEarth?.stream.setBudget({
-          ...earthTerrainBudget(earthTerrainCacheBudget(budget, memoryBudget), memoryBudget),
+          ...earthTerrainBudget(
+            earthTerrainCacheBudget(budget, memoryBudget, lowMemory),
+            memoryBudget,
+            lowMemory,
+          ),
           viewDistance: streamReach,
           maxSelectedTiles: hazedTiles(tierSelectedTiles, budget.viewDistance, streamReach),
         });
@@ -1792,6 +1853,7 @@ async function main(): Promise<void> {
           earthWorldgenCacheBytes(
             automaticQuality ? tier.cacheBytes : 192 * 1024 * 1024,
             memoryBudget,
+            lowMemory,
           ),
         );
       },
@@ -2836,6 +2898,8 @@ async function main(): Promise<void> {
   document.getElementById('hud')?.addEventListener('focusin', () => input.map.reset());
   window.addEventListener('resize', resizeRenderer);
 
+  let suggestHeading =
+    params.get('navigation') === 'walk' && !params.has('yaw') && !params.has('stop');
   if (params.get('navigation') === 'walk') setNavigation('walk');
   if (flight.choices.some((choice) => choice.kind === params.get('aircraft')))
     visitAircraft(params.get('aircraft') as AircraftKind);
@@ -2852,6 +2916,8 @@ async function main(): Promise<void> {
   let frameCount = 0;
   let frameMax = 0;
   let previousCpuMs = 0;
+  // Independent workers can queue a whole neighborhood together. Keep adaptive admission
+  // here even with small caches so those waiting layers can reach the street promptly.
   const admissionGovernor = createEarthAdmissionGovernor(viewer.renderer.backend);
   // `?admissionMs=<ms>` (with `admissionMiB=`, default 16) holds one streaming budget a frame,
   // for measuring what a budget costs and buys; without it the governor chooses, and the budget
@@ -2899,7 +2965,18 @@ async function main(): Promise<void> {
     });
     // Walks every resident object: for the start and end of a flight, not during it.
     probe.molenFlightReport = () => ({
+      resources: earthResourceReport({
+        renderer: viewer.renderer,
+        canvas,
+        terrain: pyramidEarth?.stream.pressure(),
+        worldgenCacheBytes: worldgen?.stats().cache?.bytes,
+        buildings: lodPolicy.buildings,
+      }),
       stats: pyramidEarth?.stream.stats(),
+      regionalLook: {
+        ...earthRegionalLook(worldgen?.environment, camera.pos[0], camera.pos[2]),
+        water: `#${waterMaterial.color.getHexString()}`,
+      },
       worldgen: worldgen?.stats(),
       graphics: graphics.snapshot(),
       scene: sceneComposition(viewer.renderer.scene),
@@ -3034,6 +3111,7 @@ async function main(): Promise<void> {
         Math.min(0.8, vehicles.lookPitch - frameInput.look[1] * 0.003),
       );
     } else {
+      if (frameInput.look[0] !== 0 || frameInput.look[1] !== 0) suggestHeading = false;
       const orientation = applyCameraLookDelta(camera.yaw, camera.pitch, ...frameInput.look);
       camera.yaw = orientation.yaw;
       camera.pitch = orientation.pitch;
@@ -3298,7 +3376,10 @@ async function main(): Promise<void> {
         if (stream.isAreaReady(walker.feet.x, walker.feet.z, WALK_PLACEMENT_RADIUS)) {
           walkCollision.invalidate();
           walkCollision.update(stream.object, camera.pos[0], camera.pos[2]);
-          walker.place(walkCollision, sampleHeight);
+          if (walker.place(walkCollision, sampleHeight) && suggestHeading) {
+            camera.yaw = walker.openHeading(walkCollision, camera.yaw);
+            suggestHeading = false;
+          }
         }
       }
       if (ride && worldgen?.requestStorey(ride.identity, ride.level)) {
@@ -3568,14 +3649,25 @@ async function main(): Promise<void> {
         }
       }
     }
+    waterTint?.update(worldgen?.environment, camera.pos[0], camera.pos[2], dt);
+    const rain = weatherControls.weather().precipitation;
+    const rainIntensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
     setTerrainWaterTime(
       waterMaterial,
       params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt,
       [waterOrigin[0], waterOrigin[2]],
+      rainIntensity,
     );
     // The pattern stays fixed to the ground across rebases, and the weather's lying snow (the
     // Snow level control) whitens it above the snow line, drawn in rendered height.
     const snowCover = weatherControls.snowCover();
+    if (pavementMaterial) {
+      setTerrainPavementRain(
+        pavementMaterial,
+        rainIntensity,
+        vehicles.world.tick * vehicles.world.dt,
+      );
+    }
     for (const material of [groundMaterial, fieldMaterial, farGroundMaterial, pavementMaterial]) {
       if (!material) continue;
       setTerrainGroundOrigin(material, [waterOrigin[0], waterOrigin[2]]);
@@ -3601,6 +3693,15 @@ async function main(): Promise<void> {
       seconds: params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt,
     });
     worldgen?.setNightFactor(night);
+    if (lodPolicy.buildings && worldgen && pyramidEarth)
+      updateEarthDetail(
+        lodPolicy.buildings,
+        pyramidEarth.stream,
+        viewer.renderer.admission,
+        night,
+        now,
+        memoryBudget,
+      );
     surfaceRenderer.setNightFactor(night);
     // Read by the next frame's aircraft and traffic, posed before this point.
     flight.setNightFactor(night);
@@ -3674,7 +3775,14 @@ async function main(): Promise<void> {
     }
     if (firstFrame) startupStage('sky');
     const fog = viewer.renderer.scene.fog;
-    if (fog instanceof THREE.Fog) updateEarthFog(fog, fogViewDistance, camera.pos[1]);
+    if (fog instanceof THREE.Fog)
+      updateEarthFog(
+        fog,
+        fogViewDistance,
+        camera.pos[1],
+        hazed,
+        weatherControls.weather().atmosphere?.relativeHumidity,
+      );
     // Follow the haze as the camera climbs or the window changes shape: reach farther at once,
     // and give ground up only once the reach has shrunk by two steps, so a camera bobbing across
     // a step does not replan each time.

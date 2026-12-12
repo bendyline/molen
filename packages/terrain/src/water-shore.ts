@@ -95,9 +95,10 @@ const EDGE = 0.25;
  * (it fades from there to nothing at its upper edge).
  */
 const WET_SAND_WIDTH = 6;
-const WET_SAND = new THREE.Color('#5a4c35');
-const WET_ALPHA = 0.6;
-const WET_FACE_TOP = 0.45;
+// Cooler, compact sand at the waterline. Leave the dry regional palette alone.
+const WET_SAND = new THREE.Color('#655b4b');
+const WET_ALPHA = 0.72;
+const WET_FACE_TOP = 0.39;
 /** Tiles with shore cells wider than this are seen from too far for wet sand to show. */
 const WET_SAND_MAX_CELL = 40;
 /** A shore is tested for water on its land side in at most this many pieces (see `shores`). */

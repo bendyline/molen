@@ -20,6 +20,8 @@
  * --out=shots/model-sheets (ignored by Git), --gpu (hardware GPU instead of SwiftShader).
  * --signals=gear:0.4,canopy:1 poses the model's actual runtime signal bindings.
  * --runtime loads each --ids bundle's imported asset instead of its source GLB.
+ * --operator shows left, entry, instruments and right from each vehicle's authored eye.
+ * Combine with --views=... to include exterior views on the same sheet.
  * --cameras=<file.json> adds a view per camera, `[{ name, position, lookAt, fov? }]` in model
  * space (meters), labelled `cam:<name>`; --ground=<y> sets the ground plane's height (default the
  * model's lowest point or 0, whichever is lower).
@@ -52,8 +54,17 @@ for (const camera of customCameras)
     )
   )
     throw new Error(`--cameras: each needs a name, a position and a lookAt [x, y, z]`);
+const operator = process.argv.includes('--operator');
+const seatViews = [
+  ['left', 72, 35, 72],
+  ['entry', 0, 10.3, 60],
+  ['instruments', 0, 36, 76],
+  ['right', -72, 35, 72],
+];
 const views = [
-  ...(list('views') ?? ['q3f', 'q3r', 'side', 'front', 'rear', 'top', 'clay', 'far']),
+  ...(list('views') ??
+    (operator ? [] : ['q3f', 'q3r', 'side', 'front', 'rear', 'top', 'clay', 'far'])),
+  ...(operator ? seatViews.map(([name]) => `cam:${name}`) : []),
   ...customCameras.map((camera) => `cam:${camera.name}`),
 ];
 const groundY = arg('ground') === undefined ? undefined : Number(arg('ground'));
@@ -135,7 +146,11 @@ async function bundle(slug) {
           ],
         }
       : undefined;
-    return { slug, category, label: manifest.title ?? slug, glb, dims, articulation };
+    const eye =
+      components.aircraft?.spec.pilotEye ??
+      components.vehicle?.spec.driverEye ??
+      components.boat?.spec.driverEye;
+    return { slug, category, label: manifest.title ?? slug, glb, dims, articulation, eye };
   }
   throw new Error(`No source bundle named ${slug}`);
 }
@@ -294,6 +309,25 @@ try {
     const rows = sheet.rows.map((row, i) => {
       const key = `/model/${sheet.name}/${i}.glb`;
       served.set(key, row.glb);
+      const cameras = [...customCameras];
+      if (operator) {
+        if (!row.eye)
+          throw Error(`--operator requires a vehicle bundle with an eye point: ${row.slug}`);
+        const [x, y, z] = row.eye;
+        for (const [name, yaw, down, fov] of seatViews) {
+          const angle = (yaw * Math.PI) / 180;
+          cameras.push({
+            name,
+            position: row.eye,
+            fov,
+            lookAt: [
+              x + Math.sin(angle),
+              y - Math.tan((down * Math.PI) / 180),
+              z + Math.cos(angle),
+            ],
+          });
+        }
+      }
       return {
         url: key,
         label: row.label + (signalValues ? ` [${arg('signals')}]` : ''),
@@ -301,7 +335,7 @@ try {
         articulation: row.articulation,
         signals: signalValues,
         water: row.category === 'watercraft',
-        cameras: customCameras,
+        cameras,
         groundY,
         file: relative(repo, row.glb).replaceAll(sep, '/'),
       };

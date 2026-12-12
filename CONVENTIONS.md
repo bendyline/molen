@@ -98,14 +98,14 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   `pnpm test:unit`, `pnpm test:lods`, `pnpm audit:prod`, `pnpm docs:check`, `pnpm smoke:packed`,
   `pnpm docs:site:check`, `pnpm test:golden`. Local green must equal CI green.
   `pnpm all` runs the lot in the right order; `pnpm verify` is the fast subset of it (lint,
-  typecheck, source and docs checks, test:unit, test:lods, production audit). The Release and Site
-  workflows repeat none of it: they refuse a commit CI has not passed
-  (`scripts/require-green-ci.mjs`), so a green `pnpm all` means a release will not fail on a check
-  you could have run yourself. `check-release-gate.mjs` in `pnpm lint` enforces that: CI runs every
-  check of `verify`, Release and Site require green CI before they tag, publish or deploy, and every
-  script the workflows run is reachable from `all`. Local source copies without
-  `.github/workflows` explicitly skip that comparison; CI and checkouts with a workflows directory
-  still require the workflows.
+  typecheck, source and docs checks, test:unit, test:lods, production audit). The Release workflow
+  runs CI (`ci.yml`) itself on the commit it releases, the same checks a pull request gets, and
+  reads no other run's result; neither it nor Site repeats a check of its own, so a green `pnpm all`
+  means a release will not fail on a check you could have run yourself. `check-release-gate.mjs` in
+  `pnpm lint` enforces that: CI runs every check of `verify`, Release calls CI and tags only after
+  that call passes, and every script the workflows run is reachable from `all`. Local source copies
+  without `.github/workflows` explicitly skip that comparison; CI and checkouts with a workflows
+  directory still require the workflows.
 - **Landmark LOD suites are their own task.** `packages/tooling/test/*-lods.test.mjs` regenerate
   detail levels of real landmarks and are nearly all of tooling's test time, so `pnpm test:lods`
   runs them and `pnpm test:unit` does not. CI runs them in shards, and skips them when they already

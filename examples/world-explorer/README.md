@@ -15,6 +15,13 @@ a region reloads at its starting location while retaining rendering preferences.
 `?region=las-vegas`, `?region=amsterdam`, or `?region=rome`.
 Explicit `?package=...` and `?synthetic=1` overrides remain available.
 
+The **Walks** group in Region opens a first-person walk on Waikīkī Beach at midday, in
+afternoon rain at Pike Place or beside Connaught Place in New Delhi. The address carries
+the coordinates, view, weather and time for sharing. Rendering preferences stay in place.
+The initial foliage follows the UTC month of `date` when supplied. Use `month=1` through
+`month=12` for an explicit preview or `month=0` for neutral leaves. Changing the sky clock
+during play leaves the mounted vegetation in place.
+
 **Controllers (N)** shows detected joysticks and gamepads. Open it to inspect raw axes/buttons,
 choose the walking, driving, free-flight or aircraft (`pilot`) profile, and assign controls.
 For a flight stick, assign pitch, roll, rudder and an absolute throttle lever as appropriate;
@@ -284,7 +291,17 @@ Use `?lat=47.62051&lon=-122.3493` to inspect the Space Needle, or
 `?lat=47.6163&lon=-122.0356` for Sammamish. `quality=economy|balanced|high`
 to select portable streaming budgets. `?memory=3072` sets the terrain and layer memory budget in
 MiB, past what the browser reports (2 GiB on a desktop with 16 or more cores, otherwise at most
-768 MiB). `?alt=17000&pitch=-0.35` reproduces a high-altitude camera;
+768 MiB). On touch-first devices reporting less than 8 GiB or no memory figure, Explorer
+uses Earth’s smaller terrain and generated-building caches, reserving room during loads.
+Use `?lowMemory=1` to exercise those settings on desktop or `?lowMemory=0` to disable them.
+The constrained profile shares Earth View's small initial WebGL shadow target and
+pressure-sensitive facade and window lighting. Explorer retains adaptive admission
+for its separate workers. With `autopilot=straight`,
+inspect `molenFlightReport().resources` at checkpoints. Its scene walk includes hidden
+detail levels on attached tiles. Terrain, scene and generator cache bytes overlap.
+The constrained terrain budget defaults to 128 MiB. An explicit `memory` takes precedence,
+subject to the tier floor. Explorer retains its own workers. These settings cannot emulate
+the memory charged to an iPhone page. `?alt=17000&pitch=-0.35` reproduces a high-altitude camera;
 `yaw` and `pitch` are radians. The HUD exposes attribution, adaptive level/error state, fallback
 counts, resident samples, geometry memory, triangle/draw estimates, instances, failures, and
 evictions. A separate location panel stays visible in Fly and Walk modes, even with `hud=0`.

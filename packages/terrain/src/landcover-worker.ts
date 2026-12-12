@@ -94,6 +94,7 @@ interface Result {
 /** Pure message handler, usable with a worker scope or a test port. */
 export function installTerrainLandcoverWorker(
   scope: Pick<TerrainLandcoverWorker, 'postMessage' | 'addEventListener'>,
+  readPacket: typeof terrainSemanticTileFromPacket = terrainSemanticTileFromPacket,
 ): void {
   scope.addEventListener('message', (event) => {
     const request = event.data as Request;
@@ -104,7 +105,7 @@ export function installTerrainLandcoverWorker(
         validated: true,
       });
       const whole = request.packet
-        ? terrainSemanticTileFromPacket(request.packet)
+        ? readPacket(request.packet)
         : (request.tile as TerrainSemanticTile);
       const urban = request.options.urbanGround;
       if (request.raster !== undefined) {

@@ -105,7 +105,7 @@ const TURF_CALM = 0.7;
 const SHADE_GAIN = 1.5;
 /** Straw-colored dry areas and darker, bluer lush areas on green ground. */
 const DRY: [number, number, number] = [1.28, 1.08, 0.6];
-const LUSH: [number, number, number] = [0.78, 0.96, 0.84];
+const LUSH: [number, number, number] = [0.82, 0.93, 0.9];
 /** Hue of turf mottled darker (lusher) and lighter (drier) than its average. */
 const SHADE_COOL: [number, number, number] = [0.95, 1.0, 1.06];
 const SHADE_WARM: [number, number, number] = [1.02, 1.0, 0.94];
@@ -113,13 +113,13 @@ const SHADE_WARM: [number, number, number] = [1.02, 1.0, 0.94];
 const WARM: [number, number, number] = [1.03, 1.02, 0.93];
 const COOL: [number, number, number] = [0.94, 1.0, 1.06];
 /** Share of green ground's saturation taken out, so sunlit turf is grass, not lime. */
-const MUTE = 0.16;
+const MUTE = 0.28;
 /**
- * Linear tint on green ground, after the mute: sunlit lawns had drifted to a pale olive (hue
- * about 69°, value 0.57 on screen) that read washed out and yellow; this brings them to about
- * 80° and a little darker, the green of watered turf, short of the palette's lime.
+ * Keep sunlit greens quiet, with a little more blue in the lighter grasses.
+ * The shader, distant ground textures and the matching tuft colors share this
+ * linear tint. Neutral and straw tones fall outside the green mask.
  */
-const TURF: [number, number, number] = [0.82, 0.95, 0.8];
+const TURF: [number, number, number] = [0.79, 0.85, 0.79];
 /** Linear color of bare soil showing through turf. */
 const SOIL: [number, number, number] = [0.2, 0.15, 0.09];
 /**
@@ -292,6 +292,8 @@ interface TerrainGroundState {
   strength: { value: number };
   /** Snow line (rendered Y), transition band, amount (0 is none): `writeSnowCoverValue`. */
   snow: { value: THREE.Vector4 };
+  wetness?: { value: number };
+  wetnessAt?: number;
   /** The host's plant reach (full, radius, shrink, 1), or all zero: `setTerrainGroundCrownReach`. */
   crownReach?: { value: THREE.Vector4 };
 }
@@ -769,7 +771,7 @@ export function createTerrainGroundMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-ground@38:${options.agriculture === true}`;
+    `terrain-ground@39:${options.agriculture === true}`;
   states.set(material, state);
   return material;
 }
@@ -1455,7 +1457,11 @@ const PAVEMENT_GLSL = /* glsl */ `
       if (pebble > 0.0) weather += isConcrete * pebble * 0.18 *
         smoothstep(0.84, 0.92, terrainGroundNoise(p + vec2(71.0, 3.0), 0.125));
     }
-    concrete *= 1.0 - weather;
+    // A worn pale arris on the kerb, dark seams at the edges of the walkway.
+    // Stop before either becomes a subpixel stripe.
+    float slabMargin = min(across, width - across);
+    float lip = (1.0 - smoothstep(0.015, 0.095, slabMargin)) * (1.0 - smoothstep(0.025, 0.12, footprint));
+    concrete *= (1.0 - weather) * (1.0 + lip * (0.18 * isCurb - 0.24 * isSidewalk));
     // Pavers: a half-meter grid in world space.
     float pavers = max(terrainPavementLine(p.x, 0.5, 0.006), terrainPavementLine(p.y, 0.5, 0.006));
     float paverTone = terrainGroundHash(floor(p / 0.5), 8192.0);
@@ -1667,6 +1673,7 @@ export function createTerrainPavementMaterial(
     strength: { value: strength(options) },
     snow: { value: noSnow() },
   };
+  state.wetness = { value: 0 };
   const material = new THREE.MeshStandardMaterial(pavementParameters(options));
   material.name = 'terrain-pavement';
   material.onBeforeCompile = (shader, renderer): void => {
@@ -1677,6 +1684,7 @@ export function createTerrainPavementMaterial(
       terrainGroundStrength: state.strength,
       terrainGroundNoiseMap: { value: groundNoiseLattice() },
       terrainGroundSnow: state.snow,
+      terrainWetness: state.wetness,
     });
     shader.vertexShader = `
       attribute vec4 surfaceDetail;
@@ -1693,6 +1701,7 @@ export function createTerrainPavementMaterial(
     );
     shader.fragmentShader = `${GLSL}
       ${PAVEMENT_GLSL}
+      uniform float terrainWetness;
     ${shader.fragmentShader}`
       .replace(
         '#include <color_fragment>',
@@ -1705,9 +1714,22 @@ export function createTerrainPavementMaterial(
        diffuseColor.a *= clamp(terrainFray + 0.5, 0.0, 1.0);
        diffuseColor.rgb *= terrainPavement.rgb;
        float terrainSnow = molenSnowLine(vTerrainGround, vTerrainSnow.x, terrainGroundSnow);
+       float surfaceKind = floor(vSurfaceDetail.z / 128.0 + 0.001);
+       float film = 0.0;
+       if (terrainWetness > 0.0 && surfaceKind >= 1.0 && surfaceKind <= 6.0) {
+         // Dark wet binder, paler concrete and intact paint. Water gathers at the
+         // road edge. Read the same rebased lattice as the dry material.
+         float apron = min(vSurfaceDetail.y, vSurfaceDetail.z - surfaceKind * 128.0 - vSurfaceDetail.y);
+         float gutter = surfaceKind == 1.0 ? 1.0 - smoothstep(0.04, 0.48, apron) : 0.0;
+         float uptake = surfaceKind == 1.0 || surfaceKind == 5.0 ? 0.86 : (surfaceKind == 4.0 ? 0.15 : 0.48);
+         float pooling = smoothstep(0.35, 0.7, terrainGroundNoise(vTerrainGround, 4.0));
+         film = terrainWetness * min(1.0, uptake * (0.74 + 0.48 * pooling) + 0.38 * gutter);
+         diffuseColor.rgb *= 1.0 - vec3(0.86, 0.81, 0.71) * film;
+       }
        if (terrainSnow > 0.0) {
-         diffuseColor.rgb = mix(diffuseColor.rgb, ${glslVec3(SNOW_PACKED)},
-           terrainSnow * terrainPavementSnow(floor(vSurfaceDetail.z / 128.0 + 0.001)));
+         float snowShare = terrainSnow * terrainPavementSnow(surfaceKind);
+         diffuseColor.rgb = mix(diffuseColor.rgb, ${glslVec3(SNOW_PACKED)}, snowShare);
+         film *= 1.0 - snowShare;
        }
        // A rail head's top is polished steel.
        float terrainRailSheen = (1.0 - step(0.5, abs(floor(vSurfaceDetail.z / 128.0 + 0.001) - 11.0))) *
@@ -1716,6 +1738,9 @@ export function createTerrainPavementMaterial(
       .replace(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
+       // Wet road markings retain their pale pigment but catch passing lamps.
+       float sheen = surfaceKind == 4.0 ? min(1.0, film * 5.0) : film;
+       roughnessFactor = mix(roughnessFactor, 0.16, sheen * sheen);
        roughnessFactor = mix(roughnessFactor, ${RAIL_SHEEN.roughness.toFixed(2)}, terrainRailSheen);`,
       )
       .replace(
@@ -1724,7 +1749,7 @@ export function createTerrainPavementMaterial(
        metalnessFactor = mix(metalnessFactor, ${RAIL_SHEEN.metalness.toFixed(2)}, terrainRailSheen);`,
       );
   };
-  material.customProgramCacheKey = (): string => 'terrain-pavement@35';
+  material.customProgramCacheKey = (): string => 'terrain-pavement@37';
   states.set(material, state);
   return material;
 }
@@ -1958,12 +1983,17 @@ export async function createTerrainPavementMaterialAsync(
         );
       });
     });
+    const slabMargin = min(across, width.sub(across));
+    const lip = smoothstep(0.015, 0.095, slabMargin)
+      .oneMinus()
+      .mul(smoothstep(0.025, 0.12, footprint).oneMinus());
     const concrete = slabTone
       .mul(0.09)
       .add(0.95)
       .mul(grain.mul(0.12).add(blotch.mul(0.1)).add(1))
       .mul(joint.mul(0.34).oneMinus())
-      .mul(weather.oneMinus());
+      .mul(weather.oneMinus())
+      .mul(lip.mul(isCurb.mul(0.18).sub(isSidewalk.mul(0.24))).add(1));
     const paverTone = hash(floor(p.div(0.5)) as unknown as V2, 8192);
     const plaza = paverTone
       .mul(0.1)
@@ -2316,7 +2346,25 @@ export async function createTerrainPavementMaterialAsync(
     });
     return result;
   })(snow as unknown as Node<'vec4'>).toVar() as unknown as F;
-  const snowed = mix(pavement.rgb, vec3(...SNOW_PACKED).div(max(base, vec3(0.001))), snowShare);
+  const wetness = uniform(0).setName('terrainWetness');
+  const film = Fn(([wet]: [F]) => {
+    const result = float(0).toVar();
+    const kind = floor(detail.z.div(128).add(0.001)).toVar() as unknown as F;
+    If(wet.greaterThan(0).and(kind.greaterThanEqual(1)).and(kind.lessThanEqual(6)), () => {
+      const apron = min(detail.y, detail.z.sub(kind.mul(128)).sub(detail.y));
+      const gutter = tsl.select(kind.equal(1), smoothstep(0.04, 0.48, apron).oneMinus(), float(0));
+      const uptake = tsl.select(
+        kind.equal(1).or(kind.equal(5)),
+        float(0.86),
+        tsl.select(kind.equal(4), float(0.15), float(0.48)),
+      );
+      const pooling = smoothstep(0.35, 0.7, noise(p, 4));
+      result.assign(wet.mul(min(1, uptake.mul(pooling.mul(0.48).add(0.74)).add(gutter.mul(0.38)))));
+    });
+    return result;
+  })(wetness as unknown as F).toVar() as unknown as F;
+  const damp = pavement.rgb.mul(vec3(0.86, 0.81, 0.71).mul(film).oneMinus());
+  const snowed = mix(damp, vec3(...SNOW_PACKED).div(max(base, vec3(0.001))), snowShare);
   material.colorNode = vec4(color.rgb.mul(snowed), color.a);
   const coverage = pavement.a;
   material.maskNode = coverage.greaterThan(-0.5);
@@ -2325,9 +2373,12 @@ export async function createTerrainPavementMaterialAsync(
   const sheen = step(0.5, abs(floor(detail.z.div(128).add(0.001)).sub(11)))
     .oneMinus()
     .mul(step(3.5, detail.w.add(0.5).floor()));
-  material.roughnessNode = mix(float(material.roughness), RAIL_SHEEN.roughness, sheen);
+  const paintFilm = step(0.5, abs(floor(detail.z.div(128).add(0.001)).sub(4))).oneMinus();
+  const uncovered = min(1, film.mul(snowShare.oneMinus()).mul(paintFilm.mul(4).add(1))).toVar();
+  const rough = mix(float(material.roughness), 0.16, uncovered.mul(uncovered));
+  material.roughnessNode = mix(rough, RAIL_SHEEN.roughness, sheen);
   material.metalnessNode = mix(float(material.metalness), RAIL_SHEEN.metalness, sheen);
-  states.set(material, { origin, strength: amount, snow });
+  states.set(material, { origin, strength: amount, snow, wetness });
   return material;
 }
 
@@ -2417,6 +2468,28 @@ export function setTerrainGroundSnow(
   if (state === undefined)
     throw new Error('material was not created by a terrain ground material factory');
   writeSnowCoverValue(state.snow.value, cover, worldOriginY);
+}
+
+/**
+ * Rain intensity (0..1) on an existing pavement material, on the simulation clock.
+ * Start in the specified weather. After a change the film collects in seconds and dries
+ * more slowly. Clones share it. This has no effect on tyre grip or collision.
+ */
+export function setTerrainPavementRain(
+  material: THREE.Material,
+  rain: number,
+  seconds: number,
+): void {
+  const state = states.get(material);
+  if (!state?.wetness) throw new Error('expected a terrain pavement material');
+  const target = Math.sqrt(Math.min(1, Math.max(0, rain)));
+  const before = state.wetness.value;
+  const elapsed = state.wetnessAt === undefined ? -1 : seconds - state.wetnessAt;
+  state.wetnessAt = seconds;
+  if (before === target) return;
+  const remaining = elapsed < 0 ? 0 : Math.exp(-elapsed / (target > before ? 2 : 24));
+  const next = target + (before - target) * remaining;
+  state.wetness.value = Math.abs(next - target) < 0.001 ? target : next;
 }
 
 /** How far from the camera a host draws the plants on the painted crowns; see below. */

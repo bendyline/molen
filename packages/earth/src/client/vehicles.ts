@@ -73,6 +73,7 @@ import {
 } from '@bendyline/molen-kernel/world';
 import {
   type AircraftCollisionProbe,
+  type AircraftPartDamage,
   type BoatData,
   type BoatSpec,
   type BoatStateData,
@@ -83,7 +84,11 @@ import {
   type VehicleSpec,
   type WaterSettings,
 } from '@bendyline/molen-schema';
-import { sampleTerrainTunnel, taggedTerrainObjects } from '@bendyline/molen-terrain/client';
+import {
+  isTerrainGroundDrape,
+  sampleTerrainTunnel,
+  taggedTerrainObjects,
+} from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import { OBB } from 'three/addons/math/OBB.js';
@@ -196,6 +201,12 @@ const TIRE_DIRECTIONS: readonly (readonly [number, number])[] = [
 ];
 /** Reused for every support probe: straight down from above the wheel. */
 const SUPPORT_RAY = new THREE.Ray(new THREE.Vector3(), new THREE.Vector3(0, -1, 0));
+const SUPPORT_NORMAL = new THREE.Vector3();
+/**
+ * Least upward share of the normal of the surface drawn under a wheel for its own slope to be
+ * read as the ground's (about 37 degrees); steeper, it is a face, and the elevation grid's is.
+ */
+const SUPPORT_PLANE = 0.8;
 
 /** The part of an ambient agent a stopped car is judged by. */
 interface TrafficCar {
@@ -349,10 +360,11 @@ const SURFACE_FRESH_MS = 1500;
 
 export interface EarthVehiclesOptions {
   /**
-   * The ground at a world position, by the names map data uses for roads and land cover
-   * (`asphalt`, `gravel`, `dirt`, `grass`, `sand`, `snow`…). A moving car grips, drags and
-   * shakes by it: see `VEHICLE_SURFACES` in `@bendyline/molen-kernel/vehicles`. Undefined, or
-   * an unknown name, is pavement. `EarthAudioTerrain.sample(x, z).surface` supplies one.
+   * The ground at a world position, by the surface names of `VEHICLE_SURFACES` in
+   * `@bendyline/molen-kernel/vehicles` (`asphalt`, `gravel`, `dirt`, `lawn`, `grass`, `field`,
+   * `leaves`, `sand`, `snow`…). A moving car grips, drags and shakes by it, and rough ground holds
+   * its speed down. Undefined, or an unknown name, is pavement, and so is anywhere inside a
+   * tunnel's bore, whatever lies over it. `EarthGroundSurface.at(x, z)` supplies one.
    */
   surfaceAt?: (x: number, z: number) => string | undefined;
   /**
@@ -524,6 +536,8 @@ export class EarthVehicles {
   // 12 m, a vertical band around the car, and 5 Hz rescans keep the tree cheap at speed. Shrubs,
   // hedges and saplings are driven through (`ignoreSoft`): a kerbside bush wrecked a car. A tree
   // is only its trunk (`ignoreBranches`): a branch over the kerb stopped a car dead in the road.
+  // The land cover and paving draped over the terrain are told apart (`drapes`): only their edges
+  // are graded toward (`support`), not the top of a hydrant or a bench standing on them.
   private readonly collision = new WalkCollision({
     ignoreVehicles: true,
     ignoreSoft: true,
@@ -532,6 +546,7 @@ export class EarthVehicles {
     rebuildDistance: 12,
     verticalRadius: 24,
     rescanIntervalMs: 200,
+    drapes: isTerrainGroundDrape,
   });
   private lastSync = -Infinity;
   /**
@@ -639,7 +654,10 @@ export class EarthVehicles {
       canExit: (position, _actor, vehicle) => this.canExit(position, vehicle),
       ...(options.track !== undefined ? { track: options.track } : {}),
       ...(options.surfaceAt !== undefined
-        ? { surface: (x: number, z: number) => this.surfaceUnder(x, z, options.surfaceAt) }
+        ? {
+            surface: (x: number, z: number, y?: number) =>
+              this.surfaceUnder(x, z, y, options.surfaceAt),
+          }
         : {}),
     };
     this.water = new EarthWater(root, this.sampleHeight);
@@ -654,7 +672,8 @@ export class EarthVehicles {
   }
   /**
    * The surface under a moving car, asked of the host once per two-meter cell: a map lookup
-   * walks the tile's roads and land cover, far too much for every physics step.
+   * walks the tile's roads and land cover, far too much for every physics step. A car inside a
+   * tunnel's bore is on its road, not on the field over the hill above it.
    */
   private readonly surfaceCells = new Map<
     string,
@@ -663,8 +682,10 @@ export class EarthVehicles {
   private surfaceUnder(
     x: number,
     z: number,
+    y: number | undefined,
     surfaceAt: ((x: number, z: number) => string | undefined) | undefined,
   ): VehicleSurface | undefined {
+    if (y !== undefined && sampleTerrainTunnel(this.root, x, y, z) !== undefined) return undefined;
     const key = `${Math.floor(x / SURFACE_CELL)},${Math.floor(z / SURFACE_CELL)}`;
     const now = performance.now();
     const known = this.surfaceCells.get(key);
@@ -1059,17 +1080,19 @@ export class EarthVehicles {
     if (ground === undefined) return undefined;
     // From just above the vehicle, so a deck overhead is not the road and the one it is on is.
     const top = Math.max(ground, y ?? ground) + 0.65;
-    const surface = (px: number, pz: number): number | undefined => {
+    const drawn = (px: number, pz: number) => {
       SUPPORT_RAY.origin.set(px - this.collision.origin.x, top, pz - this.collision.origin.z);
       const hit = this.collision.octree.rayIntersect(SUPPORT_RAY);
-      return hit && hit.position.y >= ground - 0.2 ? hit.position.y : undefined;
+      return hit && hit.position.y >= ground - 0.2 ? hit : undefined;
     };
+    const surface = (px: number, pz: number): number | undefined => drawn(px, pz)?.position.y;
     // A tire rests on whatever it spans, not on the point under its axle. Read at one point, a
     // seam between two road meshes or a crack between bands dropped the wheel to the ground under
     // the paving (a third of a meter), the car lurched, and the paving's edge then held it like
     // a curb. A wheel resting on an edge beside its axle sits lower by the sag of its radius over
     // that reach; the inner ring refines that only where the outer one found such an edge.
-    let height = surface(x, z) ?? ground;
+    const under = drawn(x, z);
+    let height = under?.position.y ?? ground;
     for (const [reach, sag] of TIRE_RINGS) {
       let raised = false;
       for (const [dx, dz] of TIRE_DIRECTIONS) {
@@ -1082,23 +1105,39 @@ export class EarthVehicles {
       if (!raised) break;
     }
     // Beside the open edge of a higher draped surface (a street beside a lawn, a taxiway beside
-    // the grass), the ground rises to it at a grade instead of meeting it as a ledge. Its slope
-    // is read on the ground the wheel is on: a meter across a portal, a bore's floor (at its
-    // pavement) against the elevation outside (under it) was a false slope, and the road on the
-    // far side was graded up to as a ledge, a jolt that turned a car entering or leaving.
+    // the grass), the ground rises to it at a grade instead of meeting it as a ledge. Only the
+    // ground's own drapes are such edges: the top of a hydrant, a bench or a bike rack beside the
+    // street raised it for meters round them, a mound nobody could see (pavement-edges.ts).
+    //
+    // A step is told from ground that merely rises by the slope of the ground the wheel is on:
+    // the drawn surface under it, carried on. The elevation grid's slope was the wrong one where
+    // a street is graded across a hillside: by Pike Place the streets climb 2 to 5% where the
+    // grid under them falls 20 to 38%, so a curb 25 cm below the street read as a half-meter step
+    // up, and a street's own paving uphill as a step to grade toward. The street was raised 20 cm
+    // toward each, ramps nobody could see that cars climbed and dropped off. Where nothing level
+    // is drawn under the wheel, the grid's slope is read on the ground the wheel is on: a meter
+    // across a portal, a bore's floor (at its pavement) against the elevation outside (under it)
+    // was a false slope, and the road on the far side was graded up to as a ledge.
     const along = (dx: number, dz: number): number => {
       const ahead = this.groundOn(x + dx, z + dz, y, inBore);
       if (ahead !== undefined) return ahead - ground;
       const behind = this.groundOn(x - dx, z - dz, y, inBore);
       return behind === undefined ? 0 : ground - behind;
     };
+    const plane = under?.triangle.getNormal(SUPPORT_NORMAL);
+    const slope: [number, number] =
+      plane !== undefined && plane.y >= SUPPORT_PLANE
+        ? [-plane.x / plane.y, -plane.z / plane.y]
+        : [along(1, 0), along(0, 1)];
     return gradedSupport(
       this.collision.octree,
       x - this.collision.origin.x,
       z - this.collision.origin.z,
       height,
       top,
-      [along(1, 0), along(0, 1)],
+      slope,
+      undefined,
+      (triangle) => this.collision.isDrape(triangle),
     );
   }
   private vehicleBox(
@@ -2224,6 +2263,44 @@ export class EarthVehicles {
     let broken = 0;
     for (const part of Object.values(state.damage ?? {})) if (part.detached === true) broken++;
     return { broken, overturned: state.freeBody !== undefined };
+  }
+  /**
+   * What is wrong with a road vehicle, part by part, in the form {@link restoreDamage} takes
+   * back: each damaged part's integrity and whether it broke off. Undefined for no such car, and
+   * for one with no damaged part.
+   */
+  damageState(id: string): { parts: Record<string, AircraftPartDamage> } | undefined {
+    const state = this.world.get(id, VehicleState);
+    if (state?.damage === undefined) return undefined;
+    const parts: Record<string, AircraftPartDamage> = {};
+    for (const [part, damage] of Object.entries(state.damage))
+      parts[part] = { integrity: damage.integrity, detached: damage.detached };
+    return Object.keys(parts).length > 0 ? { parts } : undefined;
+  }
+  /**
+   * Put part damage a host saved ({@link damageState}) back on a road vehicle: each named part
+   * its integrity, those that broke off left off (no debris falls). It stands on its wheels:
+   * being off them is not kept. Parts its type does not have are ignored. False for no such car.
+   */
+  restoreDamage(
+    id: string,
+    saved: { parts?: Readonly<Record<string, AircraftPartDamage>> },
+  ): boolean {
+    const state = this.world.get(id, VehicleState);
+    const spec = this.world.get(id, Vehicle)?.spec;
+    if (state === undefined || spec === undefined) return false;
+    const known = new Set((spec.collisionParts ?? []).map((part) => part.id));
+    const damage: Record<string, AircraftPartDamage> = {};
+    for (const [part, value] of Object.entries(saved.parts ?? {})) {
+      if (!known.has(part) || !Number.isFinite(value.integrity)) continue;
+      damage[part] = {
+        integrity: Math.min(1, Math.max(0, value.integrity)),
+        detached: value.detached === true,
+      };
+    }
+    if (Object.keys(damage).length === 0) return true;
+    this.world.set(id, VehicleState, { ...state, damage: { ...state.damage, ...damage } });
+    return true;
   }
   /**
    * Set a stopped road vehicle back on its wheels if it has come to rest off them, and restore

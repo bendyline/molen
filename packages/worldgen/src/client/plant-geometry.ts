@@ -951,9 +951,9 @@ function buildPlant(
           mesh.leaf(
             at,
             angle + side * 0.9,
-            vary(r * (0.65 - t * 0.3), 0.18, i),
-            h * 0.12,
-            r * 0.1,
+            vary(r * (0.72 - t * 0.3), 0.18, i),
+            h * (0.24 - t * 0.2),
+            r * 0.135,
             p.foliage,
             true,
           );
@@ -969,7 +969,7 @@ function buildPlant(
         angle,
         spread,
         h * (0.55 + (i % 3) * 0.22),
-        r * (p.family === 'succulent' ? 0.18 : 0.045),
+        r * (p.family === 'succulent' ? 0.18 : p.family === 'grass' ? 0.072 : 0.045),
         p.foliage,
         far,
       );

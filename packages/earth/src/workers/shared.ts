@@ -24,6 +24,7 @@
 // bundler must emit this entry as one file.
 import { installMaterialBakeWorker } from '@bendyline/molen-materials';
 import {
+  createTerrainSemanticReader,
   installTerrainElevationWorker,
   installTerrainLandcoverWorker,
   installTerrainSemanticDecoderWorker,
@@ -43,26 +44,40 @@ interface PageLink {
   addEventListener(type: 'message', listener: (event: MessageEvent<SharedRequest>) => void): void;
 }
 
-const INSTALL: Record<string, (port: never) => unknown> = {
-  elevation: installTerrainElevationWorker,
-  landcover: installTerrainLandcoverWorker,
-  surface: installTerrainSurfaceWorker,
-  worldgen: installWorldgenWorker,
-  material: installMaterialBakeWorker,
-  semantic: installTerrainSemanticDecoderWorker,
-};
-
 /** Serve one page's requests; `left` is called when it says it is done. */
 function serve(page: PageLink, left?: () => void): void {
+  // Share only within a page. A short idle timeout drops the last decoded neighborhood
+  // while standing still. A new role can still reconstruct it from the wire packet.
+  const reader = createTerrainSemanticReader();
+  let idle: ReturnType<typeof setTimeout> | undefined;
+  const read: typeof reader.read = (packet) => {
+    clearTimeout(idle);
+    idle = setTimeout(reader.clear, 2000);
+    return reader.read(packet);
+  };
+  const installers: Record<string, (port: never) => unknown> = {
+    elevation: installTerrainElevationWorker,
+    landcover: (port) => installTerrainLandcoverWorker(port, read),
+    surface: (port) => installTerrainSurfaceWorker(port, read),
+    worldgen: (port) => installWorldgenWorker(port, read),
+    material: installMaterialBakeWorker,
+    semantic: installTerrainSemanticDecoderWorker,
+  };
   page.addEventListener('message', (event) => {
     const request = event.data?.molenShared;
     if (request === undefined) return;
     // The page asks whether this worker is still there: one in a process of its own can be
     // ended by the system, and nothing tells the page.
-    if (request.ping !== undefined) page.postMessage({ molenShared: { pong: request.ping } });
-    if (request.close === true) left?.();
+    if (request.ping !== undefined)
+      page.postMessage({ molenShared: { pong: request.ping, semanticCache: reader.stats() } });
+    if (request.close === true) {
+      clearTimeout(idle);
+      reader.clear();
+      left?.();
+      return;
+    }
     if (request.role === undefined || request.port === undefined) return;
-    const install = INSTALL[request.role];
+    const install = installers[request.role];
     if (install === undefined) {
       request.port.close();
       return;

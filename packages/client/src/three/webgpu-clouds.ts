@@ -246,8 +246,16 @@ export function createWebGpuCloudMaterial(u: CloudUniforms, t: CloudTextures): T
         exp(fog.z.mul(fog.z).mul(hazeDepth).mul(hazeDepth).negate()).oneMinus(),
       ),
     );
+    // Same highlight roll-off as the WebGL volume, before mixing with the haze.
+    const radiance = color.div(max(opacity, 1e-4)).toVar();
+    const peak = max(radiance.r, max(radiance.g, radiance.b)).toVar();
+    const excess = max(0, peak.sub(0.6)).toVar();
+    const scale = excess
+      .mul(excess)
+      .div(excess.add(0.85).mul(max(peak, 0.001)))
+      .oneMinus();
     return vec4(
-      mix(color.div(max(opacity, 1e-4)), fogColor.xyz, hazed),
+      mix(radiance.mul(scale), fogColor.xyz, hazed),
       alpha.mul(hazed.mul(fogColor.w).oneMinus()),
     );
   });

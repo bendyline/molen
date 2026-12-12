@@ -8,6 +8,7 @@
  */
 
 import { PMTiles, TileType } from 'pmtiles';
+import { reopeningTerrainArchive } from './archive-reopen';
 import { createTerrainArchiveSetArchive } from './archive-set-client';
 import type { TerrainDescriptor } from './descriptor-types';
 import { createElevationTileDecoder } from './elevation-filter';
@@ -457,7 +458,9 @@ export interface OpenTerrainPackageArchiveOptions extends TerrainArchiveTranspor
 /**
  * Open a declared package source: one PMTiles archive, or a lazily routed archive set
  * (`molen/archive-set@1`) for `pmtiles-set`. Without a transport, archives use the official
- * PMTiles HTTP reader; `openArchive` replaces it for every archive (a cache, a native reader).
+ * PMTiles HTTP reader, given a fresh one after a failed read (archive-reopen.ts); `openArchive`
+ * replaces it for every archive (a cache, a native reader), and an archive it returns should
+ * recover from a failed read the same way (`cachingArchiveOpener`'s do).
  */
 export function openTerrainPackageArchive(
   source: TerrainPackageArchiveSource,
@@ -473,7 +476,8 @@ export function openTerrainPackageArchive(
   }
   return options.openArchive !== undefined
     ? options.openArchive(url, options.id ?? url, options.entry)
-    : new PMTiles(url);
+    : // A fresh reader after a failed read: pmtiles keeps a failed header (archive-reopen.ts).
+      reopeningTerrainArchive(() => new PMTiles(url));
 }
 
 /** The `files` record of a package-relative single archive: its hash and size, when listed. */
