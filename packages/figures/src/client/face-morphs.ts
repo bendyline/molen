@@ -113,27 +113,27 @@ const FIELDS: Readonly<Record<Exclude<FigureFaceChannel, 'blink'>, Field>> = {
     const cheek = g((ax - 0.28) / 0.11) * g((t - 0.34) / 0.08);
     const lid =
       g((ax - face.eye.x) / 0.09) * g((t - (face.eye.t - face.eye.openLow - 0.01)) / 0.022);
-    return [0.025 * c * side, 0.028 * c + 0.012 * cheek + 0.009 * lid, -0.012 * c + 0.012 * cheek];
+    return [0.04 * c * side, 0.05 * c + 0.022 * cheek + 0.014 * lid, -0.02 * c + 0.018 * cheek];
   },
   // The corners of the mouth down and a little in.
   frown(ax, t, side, face) {
     const c = corner(ax, t, face);
-    return [-0.006 * c * side, -0.022 * c, -0.004 * c];
+    return [-0.01 * c * side, -0.04 * c, -0.006 * c];
   },
   // Both brows and the forehead up; the upper lids follow, so the eyes open wider.
   browsUp(ax, t, _side, face) {
     const band = g((ax - 0.2) / 0.17) * g((t - face.brow.t) / 0.07);
-    return [0, 0.03 * band, -0.004 * band];
+    return [0, 0.05 * band, -0.006 * band];
   },
   // The brows down and drawn together, most at their inner ends.
   browsDown(ax, t, side, face) {
     const inner = g((ax - 0.13) / 0.12) * g((t - face.brow.t) / 0.06);
-    return [-0.012 * inner * side, -0.02 * inner, 0.004 * inner];
+    return [-0.02 * inner * side, -0.032 * inner, 0.006 * inner];
   },
   // The inner ends of the brows up (sorrow, worry).
   browsInnerUp(ax, t, side, face) {
     const inner = g((ax - 0.1) / 0.09) * g((t - face.brow.t) / 0.06);
-    return [-0.004 * inner * side, 0.03 * inner, 0];
+    return [-0.006 * inner * side, 0.05 * inner, 0];
   },
 };
 

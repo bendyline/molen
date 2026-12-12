@@ -74,8 +74,8 @@ describe('face morphs', () => {
         expect(v).toBeGreaterThanOrEqual(face.range[0]);
         expect(v).toBeLessThan(face.range[1]);
         expect(headPoint(body, v).z).toBeGreaterThan(0.05);
-        // A face moves by millimetres, never centimetres.
-        expect(len).toBeLessThan(0.012);
+        // A face moves by millimetres: never more than two centimetres.
+        expect(len).toBeLessThan(0.02);
       }
       expect(moved, channel).toBeGreaterThan(0);
     }

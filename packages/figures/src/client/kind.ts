@@ -257,6 +257,7 @@ class FigureHandle implements KindHandle {
         lookWeight,
         overrides: intent?.overrides,
         ik: intent?.ik,
+        ikBend: intent?.ikBend,
         anchor: this.anchor(),
         riding,
       },

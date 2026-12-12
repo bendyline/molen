@@ -78,6 +78,7 @@ const GUIDE_ORDER = [
   'agent-loop',
   'scripting',
   'authoring-documents',
+  'set-pieces',
   'play-data',
   'determinism',
   'project',

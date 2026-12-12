@@ -67,7 +67,11 @@ export const FIGURE_PREVIEW_LIGHTING: FigurePreviewLighting = {
 };
 
 export type FigurePreviewPose = 'idle' | 'walk' | 'run';
-export type FigurePreviewFraming = FigureLookFraming;
+/**
+ * What the camera frames: a look's framings, and `face` (the head close, chin to crown with a
+ * little neck: a portrait, where an expression should read at a small size).
+ */
+export type FigurePreviewFraming = FigureLookFraming | 'face';
 
 export interface FigurePreviewOptions {
   figure?: FigureDescriptor;
@@ -151,6 +155,7 @@ const FRAMES: Readonly<Record<FigurePreviewFraming, { y: number; span: number; w
   body: { y: 0.5, span: 1.14, width: 0.62 },
   torso: { y: 0.66, span: 0.56, width: 0.5 },
   head: { y: 0.915, span: 0.2, width: 0.18 },
+  face: { y: 0.926, span: 0.135, width: 0.16 },
   legs: { y: 0.3, span: 0.66, width: 0.42 },
   feet: { y: 0.06, span: 0.2, width: 0.3 },
 };
@@ -326,7 +331,12 @@ export function mountFigurePreview(
     aspect: number,
   ): { y: number; distance: number } => {
     const f = FRAMES[target];
-    const span = target === 'head' || target === 'feet' ? f.span + stature * 0.1 : f.span * stature;
+    const span =
+      target === 'face'
+        ? f.span + stature * 0.075
+        : target === 'head' || target === 'feet'
+          ? f.span + stature * 0.1
+          : f.span * stature;
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const fitHeight = span / 2 / half;
     const fitWidth = (f.width * Math.max(stature, 1)) / 2 / (half * aspect);
@@ -469,7 +479,7 @@ export function mountFigurePreview(
       if (job.cancelled) continue;
       const out = job.target.getContext('2d');
       // Faces need the full-detail head; a body at thumbnail size reads at medium detail.
-      const thumb = build(job.figure, job.framing === 'head' ? 0 : 1);
+      const thumb = build(job.figure, job.framing === 'head' || job.framing === 'face' ? 0 : 1);
       if (out === null || thumb === undefined) {
         release(thumb);
         continue;

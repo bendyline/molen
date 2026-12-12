@@ -150,6 +150,7 @@ export function createFigureRuntime(world: World): FigureRuntime {
       lookWeight,
       overrides: intent?.overrides,
       ik: intent?.ik,
+      ikBend: intent?.ikBend,
       anchor: anchorFor(id),
       riding,
     });

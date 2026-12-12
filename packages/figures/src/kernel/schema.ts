@@ -80,6 +80,12 @@ const figureIntentSchema = z.strictObject({
     .partialRecord(z.enum(['hand.l', 'hand.r', 'foot.l', 'foot.r']), vec3)
     .describe('Figure-local effector goals solved by two-bone IK after the gait.')
     .optional(),
+  ikBend: z
+    .partialRecord(z.enum(['hand.l', 'hand.r', 'foot.l', 'foot.r']), vec3)
+    .describe(
+      'Figure-local direction each `ik` limb bends its elbow or knee toward, instead of its own (elbows back, knees forward). A wave bends the elbow down and out.',
+    )
+    .optional(),
   footIk: z.boolean().describe('Plant feet on the ground field (opt-in).').optional(),
 });
 

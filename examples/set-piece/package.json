@@ -1,0 +1,25 @@
+{
+  "name": "@bendyline/molen-examples-set-piece",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A staged scene between moments of play: a welcome at a small airfield office, cut by the set-piece director",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5260",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome check src"
+  },
+  "dependencies": {
+    "@bendyline/molen-client": "workspace:*",
+    "@bendyline/molen-earth": "workspace:*",
+    "@bendyline/molen-stage": "workspace:*",
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.0",
+    "@types/three": "0.184.0",
+    "typescript": "catalog:",
+    "vite": "^6.4.0"
+  }
+}

@@ -216,6 +216,38 @@ describe('pose evaluation', () => {
     expect(dist).toBeCloseTo(reach, 3);
   });
 
+  it('bends an IK elbow the way it is asked to, still reaching the goal', () => {
+    const shoulder = human.index['upperArm.r'] as number;
+    const elbow = human.index['foreArm.r'] as number;
+    const hand = human.index['hand.r'] as number;
+    const state: FigureStateData = { ...walking(human, 0), mode: 'custom' };
+    const root = jointTransform(
+      poseModelSpace(evaluatePose(human, state, 0, { tickRate: TICK_RATE })),
+      shoulder,
+    ).pos;
+    // A wave: the right hand (-x) up and out beside the head.
+    const goal: [number, number, number] = [root[0] - 0.3, root[1] + 0.27, root[2] + 0.08];
+    const pose = (ikBend?: Partial<Record<'hand.r', [number, number, number]>>) =>
+      poseModelSpace(
+        evaluatePose(human, state, 0, {
+          tickRate: TICK_RATE,
+          ik: { 'hand.r': goal },
+          ...(ikBend !== undefined ? { ikBend } : {}),
+        }),
+      );
+    const own = pose();
+    const out = pose({ 'hand.r': [-0.55, -0.83, 0.05] });
+    for (const model of [own, out]) {
+      const h = jointTransform(model, hand).pos;
+      for (let i = 0; i < 3; i++) expect(h[i]).toBeCloseTo(goal[i] as number, 4);
+    }
+    // The arm's own bend takes the elbow back and up over the shoulder; asked, it goes down and out.
+    expect(jointTransform(own, elbow).pos[1]).toBeGreaterThan(root[1]);
+    const e = jointTransform(out, elbow).pos;
+    expect(e[1]).toBeLessThan(root[1] + 0.05);
+    expect(e[0]).toBeLessThan(root[0] - 0.2);
+  });
+
   it('rests seated feet on a floor their legs would hang through, whatever the height', () => {
     const state: FigureStateData = { ...walking(human, 0), mode: 'sit' };
     for (const height of [1.5, 1.75, 1.95]) {

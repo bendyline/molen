@@ -26,6 +26,7 @@ import {
   slug,
   TICK_RATE,
 } from './common';
+import { acrossTheLine, frameBounds } from './framing';
 
 // molen/film@1: a short film as choices. The model names the cast, props, marks, beats and
 // shots in seconds and ground points; this compiler does the staging (nobody walks into anyone,
@@ -897,7 +898,6 @@ function plan(
     .sort((a, b) => a.at - b.at);
   if (shotList.length === 0)
     shotList.push({ at: 0, kind: 'wide', on: allIds.length > 0 ? allIds : ['ground'], index: -1 });
-  const tanH = Math.tan((FOV * Math.PI) / 360);
   const bounds = (ids: string[], t0: number, t1: number) => {
     let minX = Number.POSITIVE_INFINITY;
     let maxX = Number.NEGATIVE_INFINITY;
@@ -927,42 +927,8 @@ function plan(
     };
   };
   type Bounds = ReturnType<typeof bounds>;
-  const frame = (b: Bounds, kind: string, azimuthDeg = -20): Omit<CameraKey, 'tick'> => {
-    const elev =
-      ({ far: 12, wide: 14, establishing: 28, medium: 8, close: 4 } as Record<string, number>)[
-        kind
-      ] ?? 10;
-    const fill =
-      (
-        { far: 0.22, wide: 0.75, establishing: 0.55, medium: 0.85, close: 0.9 } as Record<
-          string,
-          number
-        >
-      )[kind] ?? 0.7;
-    const target: [number, number, number] = [
-      b.c[0],
-      b.minY + b.h * (kind === 'close' ? 0.85 : 0.5),
-      b.c[2],
-    ];
-    const needH = kind === 'close' ? 0.9 : b.h / fill;
-    // a close shot on several subjects widens to hold them all (a two-shot)
-    const needW = kind === 'close' ? Math.max(1.4, (b.w + 0.4) / fill) : (b.w + 0.6) / fill;
-    const d =
-      Math.max(needH / (2 * tanH), needW / (2 * tanH * ASPECT), kind === 'close' ? 1.2 : 2.5) +
-      (kind === 'close' ? 0 : b.depth / 2);
-    const az = (azimuthDeg * Math.PI) / 180;
-    const el = (elev * Math.PI) / 180;
-    const pos: [number, number, number] = [
-      target[0] + Math.sin(az) * Math.cos(el) * d,
-      target[1] + Math.sin(el) * d,
-      target[2] + Math.cos(az) * Math.cos(el) * d,
-    ];
-    pos[1] = Math.max(pos[1], groundAt(pos[0], pos[2]) + 0.6);
-    return {
-      position: pos.map(round3) as [number, number, number],
-      lookAt: target.map(round3) as [number, number, number],
-    };
-  };
+  const frame = (b: Bounds, kind: string, azimuthDeg = -20): Omit<CameraKey, 'tick'> =>
+    frameBounds(b, kind, azimuthDeg, { fov: FOV, aspect: ASPECT, groundAt });
   const keyframes: CameraKey[] = [];
   const shots: FilmPlan['shots'] = [];
   shotList.forEach((s, i) => {
@@ -992,18 +958,7 @@ function plan(
     // two subjects are shot across the line between them, from the side nearer the usual angle
     const azAt = (t: number): number => {
       if (named.length < 2 || s.kind === 'wide' || s.kind === 'establishing') return -20;
-      const a = pos2(named[0] as string, t);
-      const c = pos2(named[1] as string, t);
-      const len = hyp(a, c);
-      if (len < 0.3) return -20;
-      const n: XZ = [-(c[1] - a[1]) / len, (c[0] - a[0]) / len];
-      const options = [Math.atan2(n[0], n[1]), Math.atan2(-n[0], -n[1])].map(
-        (r) => (r * 180) / Math.PI,
-      );
-      const off = (deg: number): number => Math.abs(((((deg + 20) % 360) + 540) % 360) - 180);
-      return off(options[0] as number) <= off(options[1] as number)
-        ? (options[0] as number)
-        : (options[1] as number);
+      return acrossTheLine(pos2(named[0] as string, t), pos2(named[1] as string, t), -20);
     };
     const first = keyframes.length;
     const kf = (tick: number, pose: Omit<CameraKey, 'tick'>): void => {

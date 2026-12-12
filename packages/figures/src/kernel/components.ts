@@ -54,6 +54,11 @@ export interface FigureIntentData extends JsonObject {
   overrides?: Record<string, Quat>;
   /** Figure-local effector goals solved by two-bone IK after the gait. */
   ik?: Partial<Record<FigureIkEffector, Vec3>>;
+  /**
+   * Figure-local direction each `ik` limb bends its elbow or knee toward, instead of its own
+   * (elbows bend back, knees forward). A hand raised to wave bends its elbow down and out.
+   */
+  ikBend?: Partial<Record<FigureIkEffector, Vec3>>;
   /** Plant feet on the ground field (opt-in; both halves must sample the same ground). */
   footIk?: boolean;
 }

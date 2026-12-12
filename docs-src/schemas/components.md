@@ -4803,6 +4803,27 @@ Required: none
       },
       "description": "Figure-local effector goals solved by two-bone IK after the gait."
     },
+    "ikBend": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "hand.l",
+          "hand.r",
+          "foot.l",
+          "foot.r"
+        ]
+      },
+      "additionalProperties": {
+        "minItems": 3,
+        "maxItems": 3,
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "description": "Figure-local direction each `ik` limb bends its elbow or knee toward, instead of its own (elbows back, knees forward). A wave bends the elbow down and out."
+    },
     "footIk": {
       "type": "boolean",
       "description": "Plant feet on the ground field (opt-in)."
