@@ -3,9 +3,9 @@
  * flyby each keep a magnification of their own, which the zoom keys and the mouse wheel change
  * (`NavigationInput.zoom`, log-scale). A zoom narrows the field of view rather than moving the
  * camera: at 2× the tangent of the half-angle halves and everything looks twice as large. The flyby
- * starts at 2×, a long lens on something going by; the chase at 1×; the cockpit at 0.75×, wide
- * enough (about 75° from a 60° lens) to take in the panel and the sky over it without the fisheye
- * look of a wider lens (0.6×, about 88°, was too wide).
+ * starts at 2×, a long lens on something going by; the chase at 1×; the cockpit at 0.85×, wide
+ * enough (about 68° from a 60° lens) to take in the panel and the sky over it without the fisheye
+ * look of a wider lens (0.6×, about 88°, was too wide; 0.75×, about 75°, still a little far back).
  *
  * Hosts call `update(subject, view, input.zoom)` once a frame and draw with `zoomedFov`. Another
  * subject (another vehicle, or none) starts again from the defaults; a frame with no view (on
@@ -19,9 +19,9 @@
 /** The views a zoom is kept for. */
 export type ViewZoomView = 'cockpit' | 'chase' | 'flyby';
 
-/** Each view's starting zoom: the cockpit wide at 0.75×, the chase at 1×, the flyby at 2×. */
+/** Each view's starting zoom: the cockpit wide at 0.85×, the chase at 1×, the flyby at 2×. */
 export const VIEW_ZOOM_DEFAULTS: Readonly<Record<ViewZoomView, number>> = {
-  cockpit: 0.75,
+  cockpit: 0.85,
   chase: 1,
   flyby: 2,
 };

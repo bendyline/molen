@@ -1003,8 +1003,8 @@ describe('mountEarthView', () => {
       expect(halfTan()).toBeLessThan(Math.tan(Math.PI / 6) / 2.1);
       await pressView(view);
       expect(flight(view).view).toBe('cockpit');
-      // Each view keeps a zoom of its own: the cockpit starts wide at 0.75x, and − widens it.
-      expect(halfTan()).toBeCloseTo(Math.tan(Math.PI / 6) / 0.75, 6);
+      // Each view keeps a zoom of its own: the cockpit starts wide at 0.85x, and − widens it.
+      expect(halfTan()).toBeCloseTo(Math.tan(Math.PI / 6) / 0.85, 6);
       const cockpit = viewerState.fov;
       view.input.map.setVirtual('test', 'nav-zoom-out', 1);
       await pump(10);

@@ -168,7 +168,7 @@ describe('replay cameras', () => {
     expect((at('front', 1)?.position[0] ?? 0) - x).toBeGreaterThan(3);
     const orbit = at('orbit', 1);
     expect(Math.hypot((orbit?.position[0] ?? 0) - x, orbit?.position[2] ?? 0)).toBeGreaterThan(5);
-    // The cockpit lens is the live one's (0.75×: wider than 60°).
+    // The cockpit lens is the live one's (0.85×: wider than 60°).
     expect(seat?.fov).toBeGreaterThan(60);
   });
 
