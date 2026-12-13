@@ -264,6 +264,11 @@ scene's is.
   the way out the director cuts to a fresh shot. Only the ground is tested for sight: buildings are
   not.
 
+`film.cuts` counts the camera's jumps (each shot begun, each regard that cut in or out instead of
+easing). A view mounted with `recording` marks every one as a clip cut, so a replay of a filmed
+take (the `recorded` camera) never blends two shots together; a host making videos of a take
+marks the span it keeps with `recorder.mark()` (see [Earth replays and video](earth-replay.md)).
+
 `StageFilm` in `@bendyline/molen-earth/client` is the same director for a host with its own frame
 loop: `pose(now, scene)` with a scene that answers for the subject.
 

@@ -296,6 +296,70 @@ describe('Earth recorder', () => {
     world.step();
     expect(recorder.snapshot()).toBeUndefined();
   });
+
+  it('keeps a marked span past the window, and lets the window trim once released', () => {
+    const world = earthWorld();
+    const recorder = createEarthRecorder({ seconds: 3 });
+    recorder.attach(world, FRAME);
+    play(world, recorder, 2);
+    const span = recorder.mark();
+    expect(span.whole).toBe(true);
+    play(world, recorder, 8);
+    // Ten seconds held: two before the window would have trimmed, then the span's eight.
+    expect(span.seconds).toBeCloseTo(8, 1);
+    expect(recorder.seconds).toBeGreaterThanOrEqual(8);
+    const clip = span.snapshot();
+    expect(clip?.duration).toBeCloseTo(8, 1);
+    // The span's clip ends on the world's last state and starts at the mark.
+    const passive = new World({ tickRate: 60 });
+    clip?.apply(clip.duration, passive);
+    expect(passive.get('player', Transform)).toBe(world.get('player', Transform));
+    span.release();
+    expect(span.snapshot()).toBeUndefined();
+    play(world, recorder, 1);
+    expect(recorder.seconds).toBeLessThanOrEqual(4);
+  });
+
+  it('cuts a span that passes the byte cap, rather than the page', () => {
+    const world = earthWorld();
+    for (let i = 0; i < 200; i++) {
+      world.spawnRaw(
+        { ambientAgent: agent({ seed: i }), transform: { pos: [i, 0, 0], rot: [0, 0, 0, 1] } },
+        `crowd-${i}`,
+      );
+    }
+    const recorder = createEarthRecorder({ seconds: 60, maxBytes: 1024 * 1024 });
+    recorder.attach(world, FRAME);
+    const span = recorder.mark();
+    play(world, recorder, 20);
+    expect(span.whole).toBe(false);
+    expect(span.lost).toBe('bytes');
+    expect(span.snapshot()).toBeUndefined();
+    expect(recorder.bytes).toBeLessThanOrEqual(1024 * 1024);
+  });
+
+  it('ends a span when the recording starts again or stops', () => {
+    const world = earthWorld();
+    const recorder = createEarthRecorder();
+    recorder.attach(world, FRAME);
+    play(world, recorder, 1);
+    const span = recorder.mark();
+    play(world, recorder, 1);
+    recorder.attach(earthWorld(), FRAME);
+    expect(span.lost).toBe('restart');
+    const later = recorder.mark();
+    recorder.detach();
+    expect(later.lost).toBe('detached');
+    // Marked while nothing is attached: never whole.
+    expect(recorder.mark().whole).toBe(false);
+  });
+
+  it('keeps windows up to five minutes', () => {
+    const recorder = createEarthRecorder({ seconds: 600 });
+    expect(recorder.window).toBe(300);
+    recorder.setWindow(240);
+    expect(recorder.window).toBe(240);
+  });
 });
 
 describe('camera blending', () => {

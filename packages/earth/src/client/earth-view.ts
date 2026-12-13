@@ -7233,7 +7233,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         )
       ) {
         streamTime = now;
-        const [w, h] = viewport();
+        // An export's own size, not the canvas's layout: a wide video from a narrow window
+        // would otherwise leave the tiles at its edges unselected (and unwaited for).
+        const [w, h] = fixedSize ?? viewport();
         const streamView: TerrainPyramidView = {
           position: view.position,
           verticalFov: THREE.MathUtils.degToRad(lensFov),
@@ -8097,7 +8099,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       if (recorder !== undefined && current !== undefined && anchoring === undefined) {
         // A change of camera rig is a cut: playback does not blend the two cameras.
         // A door's or lift's trip (`portals.transit`) moves the camera through it: a cut too.
-        const rig = `${mode}|${canopy !== undefined}|${walkView}|${current.vehicles?.view}|${current.aircraft?.view}|${flybyOf ?? ''}|${crashCam.active}|${staged !== undefined}|${pending !== undefined}|${rideNow !== undefined ? (rides.status()?.view ?? '') : ''}|${portals.transit?.phase ?? ''}`;
+        const rig = `${mode}|${canopy !== undefined}|${walkView}|${current.vehicles?.view}|${current.aircraft?.view}|${flybyOf ?? ''}|${crashCam.active}|${staged !== undefined}|${stagePlayer.filming?.cuts ?? ''}|${pending !== undefined}|${rideNow !== undefined ? (rides.status()?.view ?? '') : ''}|${portals.transit?.phase ?? ''}`;
         recorder.frame({
           dt,
           camera: {

@@ -19,10 +19,32 @@ const view = await mountEarthView({ canvas, terrain, content, camera, recording:
 const clip = view.recorder?.snapshot();
 ```
 
-`recording` keeps the window you ask for (30 seconds by default, at most 120) and stays under
-`maxBytes` (96 MiB by default; `EARTH_LOW_MEMORY_RECORDING_BYTES`, 24 MiB, in the low-memory
-profile) by shortening it. A clip is a frozen copy: play goes on recording after a snapshot, and
-the clip does not change. `recorder.seconds` says how much is held.
+`recording` keeps the window you ask for (30 seconds by default, at most
+`EARTH_RECORDER_MAX_SECONDS`, 300) and stays under `maxBytes` (96 MiB by default;
+`EARTH_LOW_MEMORY_RECORDING_BYTES`, 24 MiB, in the low-memory profile) by shortening it. A clip is
+a frozen copy: play goes on recording after a snapshot, and the clip does not change.
+`recorder.seconds` says how much is held.
+
+### Marking a span
+
+A host that knows when something worth keeping starts (a scripted flight, a take for a video)
+marks it, and freezes it when it is over:
+
+```ts
+const span = view.recorder.mark();
+// ... the flight ...
+const clip = span.whole ? span.snapshot() : undefined;
+span.release();
+```
+
+The window never trims a marked span, however long it runs. The byte cap still holds: a span that
+would pass `maxBytes` is cut instead (`span.whole` false, `span.lost === 'bytes'`), so mount with a
+larger `maxBytes` for long takes (a minute over a city is about 30 MB). A re-anchor (`'restart'`),
+a detach or a failure end a span the same way. Several spans may run at once.
+
+A recording marks a cut (playback does not blend across it) whenever the camera rig changes, and
+whenever a filming (`view.stage.film`) begins a shot or cuts into or out of a regard
+(`filming.cuts`).
 
 The recorder captures, 30 times a second (`clip.sampleRate`), everything in the world the view's
 vehicles, aircraft and traffic share: the player and what they ride, parked and driven cars,

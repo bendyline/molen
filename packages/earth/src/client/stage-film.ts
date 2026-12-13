@@ -147,6 +147,12 @@ export interface EarthFilming {
   /** Where that regard is. */
   readonly regardState: EarthFilmRegardState | undefined;
   /**
+   * How many times the camera has jumped: each shot begun, and each regard that cut in or out
+   * instead of easing. A recorder marks a cut whenever it changes, so a replay does not blend the
+   * two cameras across it.
+   */
+  readonly cuts: number;
+  /**
    * Resolves when it ends: `ended` by `end()`, `cancelled` when a sequence, a directed scene or
    * another filming took over, by the signal, or when the view was disposed. Never rejects.
    */
@@ -165,6 +171,8 @@ export const EARTH_STAGE_FEATURES = {
   film: true,
   /** `EarthFilming.regard`. */
   regard: true,
+  /** `EarthFilming.cuts`, and a recording marks each as a clip cut. */
+  filmCuts: true,
   /** The named shots. */
   filmShots: Object.keys(EARTH_FILM_SHOTS) as EarthFilmShotName[],
   /** Who can be filmed. */
@@ -301,6 +309,8 @@ export class StageFilm implements EarthFilming {
   private pendingCut: (EarthFilmShot & { name: string }) | null | undefined;
   /** Meters from the camera to the subject this frame (the view's shadow focus). */
   subjectDistance: number | undefined;
+  /** See {@link EarthFilming.cuts}. */
+  cuts = 0;
 
   constructor(
     readonly options: EarthFilmOptions,
@@ -364,7 +374,10 @@ export class StageFilm implements EarthFilming {
       hidden: 0,
       closing: false,
     };
-    if (regard.transition === 'cut') this.regardRun.weight = 1;
+    if (regard.transition === 'cut') {
+      this.regardRun.weight = 1;
+      this.cuts++;
+    }
     this.options.onRegard?.('easing', regard);
   }
 
@@ -402,15 +415,19 @@ export class StageFilm implements EarthFilming {
         regard.weight < 1 &&
         shotPose !== undefined &&
         span3(shotPose.position, regardPose.position) > CUT_SPAN * distance
-      )
+      ) {
         regard.weight = 1;
+        this.cuts++;
+      }
       if (
         regard.direction === -1 &&
         regard.weight > 0 &&
         shotPose !== undefined &&
         span3(shotPose.position, regardPose.position) > CUT_SPAN * distance
-      )
+      ) {
         regard.weight = 0;
+        this.cuts++;
+      }
       regard.weight = Math.max(
         0,
         Math.min(1, regard.weight + (regard.direction * dt) / REGARD_EASE),
@@ -464,6 +481,7 @@ export class StageFilm implements EarthFilming {
             : new StageShotCamera(sequenceShot(shot, this.options.subject ?? 'viewer', subject)),
         until: now + length(),
       };
+      this.cuts++;
       this.options.onShot?.(shot.name);
     };
     if (this.run === undefined) {

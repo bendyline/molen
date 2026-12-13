@@ -169,9 +169,12 @@ export {
 export {
   createEarthRecorder,
   EARTH_LOW_MEMORY_RECORDING_BYTES,
+  EARTH_RECORDER_MAX_SECONDS,
   type EarthRecorder,
   type EarthRecorderFrame,
   type EarthRecorderOptions,
+  type EarthRecorderSpan,
+  type EarthRecorderSpanLoss,
 } from './client/clip-recorder';
 export {
   EARTH_PACK_IDS,

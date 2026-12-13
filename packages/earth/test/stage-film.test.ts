@@ -153,6 +153,10 @@ describe('filming a live subject', () => {
     film.cut('orbit');
     frame(stage, 31_000);
     expect(film.shot).toBe('orbit');
+    // Each shot begun is a cut a recorder marks; a regard that cuts in is one more.
+    expect(film.cuts).toBe(2);
+    film.regard({ place: PLACE, transition: 'cut' });
+    expect(film.cuts).toBe(3);
     stage.dispose();
   });
 
