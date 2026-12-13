@@ -1,7 +1,12 @@
 import type { AircraftHudSpec, AircraftSpec, AircraftStateData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { clipPolygon, createAircraftHud, createAircraftVisual } from '../src/aircraft';
+import {
+  aircraftCameraPose,
+  clipPolygon,
+  createAircraftHud,
+  createAircraftVisual,
+} from '../src/aircraft';
 
 const EYE: [number, number, number] = [0, 1, 0];
 // A combiner 0.5 m ahead of the eye, 0.24 m wide, from 0.06 m above eye level to 0.16 m below.
@@ -113,6 +118,20 @@ describe('aircraft head-up display', () => {
     }
   });
 
+  it('moves the eye around a head pivot when looking through the glass', () => {
+    const spec = {
+      pilotEye: EYE,
+      visual: { hud: { profile: 'us-gen4', combiner: COMBINER, field: [20, 19] } },
+    } as unknown as AircraftSpec;
+    const look = (lookYaw: number) =>
+      aircraftCameraPose({ pos: [0, 0, 0], rot: [0, 0, 0, 1] }, spec, { view: 'cockpit', lookYaw });
+    expect(look(0).position).toEqual(EYE);
+    const left = look(-Math.PI / 6).position;
+    expect(left[0]).toBeGreaterThan(0);
+    expect(left[2]).toBeLessThan(0);
+    expect(look(Math.PI / 6).position[0]).toBeCloseTo(-left[0]);
+  });
+
   it('keeps the horizon on the world when the aircraft pitches', () => {
     const { model, display } = setup({ profile: 'us-gen4', combiner: COMBINER, field: [30, 24] });
     const eye = new THREE.Vector3(...EYE);
@@ -153,6 +172,34 @@ describe('aircraft head-up display', () => {
       const [az, el] = angles(point, eye);
       expect(Math.abs(az)).toBeLessThanOrEqual(20.01 * (Math.PI / 180));
       expect(Math.abs(el)).toBeLessThanOrEqual(15.01 * (Math.PI / 180));
+    }
+  });
+
+  it('turns the visor and shows a level horizon on the first frame looking over either wing', () => {
+    const { display, model } = setup({ profile: 'us-gen5', display: 'helmet', field: [40, 30] });
+    const eye = new THREE.Vector3(...EYE);
+    model.rotation.y = 0.72;
+    for (const side of [1, -1]) {
+      const rotation = model.quaternion
+        .clone()
+        .multiply(
+          new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (side * Math.PI) / 2),
+        );
+      display.update({
+        state: level,
+        eye,
+        rotation: rotation.toArray(),
+        altitude: 3000,
+        heading: 1,
+        night: 0,
+      });
+      const points = vertices(display.mesh);
+      expect(points.length).toBeGreaterThan(300);
+      // The whole display is in front of this view, including the very first update before a draw.
+      expect(points.every((p) => Math.abs(p.x + side * 0.3) < 1e-6)).toBe(true);
+      const horizon = points.filter((p) => Math.abs(p.y - eye.y) < 0.0004);
+      expect(horizon.some((p) => p.z < -0.08)).toBe(true);
+      expect(horizon.some((p) => p.z > 0.08)).toBe(true);
     }
   });
 

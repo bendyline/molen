@@ -609,6 +609,19 @@ export {
   type StageCastHost,
 } from './client/stage-cast';
 export {
+  EARTH_FILM_SHOTS,
+  EARTH_STAGE_FEATURES,
+  type EarthFilming,
+  type EarthFilmOptions,
+  type EarthFilmOutcome,
+  type EarthFilmRegard,
+  type EarthFilmRegardState,
+  type EarthFilmShot,
+  type EarthFilmShotName,
+  earthFilmShot,
+  StageFilm,
+} from './client/stage-film';
+export {
   createStagePath,
   type MonotoneCurve,
   monotoneCurve,

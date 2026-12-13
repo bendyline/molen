@@ -1165,23 +1165,24 @@ function f16Cockpits(root, m) {
         );
       // The combiner is wider than it is tall: a rounded pillow of glass in a heavy frame, held by
       // a bracket at each lower corner (Marconi's in-flight photograph from the seat; the A/B HUD's
-      // instantaneous field is 13.4° by 9°). About 0.30 by 0.235 m, 19° by 15° from the eye, its top
-      // 4° above the boresight. Open below it between the brackets, over the projector.
+      // instantaneous field is 13.4° by 9°). Mount the frame at the near edge of the projector,
+      // about 23° by 19° from the eye. Leave the gap between the two corner brackets open.
+      const glassZ = 0.025;
       const hud = Array.from({ length: 28 }, (_, i) => {
         const t = (i / 28) * 2 * Math.PI,
           c = Math.cos(t),
           s = Math.sin(t);
         return at(
-          770.5 + 187.5 * Math.sign(c) * Math.pow(Math.abs(c), 0.55),
-          64 + 147 * Math.sign(s) * Math.pow(Math.abs(s), 0.55),
-          0.11,
+          769 + 210 * Math.sign(c) * Math.pow(Math.abs(c), 0.55),
+          71 + 168 * Math.sign(s) * Math.pow(Math.abs(s), 0.55),
+          glassZ,
         );
       });
       sheet(d, hud, m.glass, [0, 0, -1]);
       hudOutline = [d.root, hud];
       outline(d, hud, 0.008, m.dark);
       for (const side of [-1, 1])
-        d.box([0.016, 0.16, 0.022], at(770.5 + side * 180, 250, 0.11), m.dark);
+        d.box([0.016, 0.14, 0.025], at(769 + side * 198, 270, glassZ), m.dark);
       d.box([0.09, 0.035, 0.12], at(769, 360, 0.08), m.dark);
       d.box([0.27, 0.05, 0.1], at(770.5, 335, 0.1), m.dark);
       // The glare shield wraps the panel and closes the forward cockpit well.

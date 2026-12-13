@@ -100,12 +100,18 @@ export {
   type LandmarkLibrary,
 } from './kernel/landmark-library';
 export type { SignDesign } from './kernel/landmark-models';
-export { generateLandmarkModel, generateSignModel } from './kernel/landmark-models';
+export {
+  generateLandmarkModel,
+  generateSignModel,
+  landmarkLamps,
+} from './kernel/landmark-models';
 export type {
   BoxLandmarkDoc,
   LandmarkBoxPart,
   LandmarkDefinitions,
   LandmarkDoc,
+  LandmarkLamp,
+  LandmarkPartLight,
   SignLandmarkDoc,
 } from './kernel/landmark-types';
 export type { LotBuildingPlan, LotPlanChoice, LotPlanKind } from './kernel/lot-plans';

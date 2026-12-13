@@ -72,6 +72,15 @@ export const landmarkSchema: z.ZodType<LandmarkDoc> = z.discriminatedUnion('gene
             .min(1)
             .max(3)
             .optional(),
+          light: z
+            .strictObject({
+              kind: z.literal('lamp'),
+              aim: z.enum(['down', 'around']).optional(),
+            })
+            .optional()
+            .describe(
+              "Lights the part after dark: a lamp's lens, lit on its underside (aim down, the default) or all round (aim around, a post-top lantern).",
+            ),
         }),
       )
       .min(1)

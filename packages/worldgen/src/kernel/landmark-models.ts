@@ -6,7 +6,7 @@
 
 import { dmath } from '@bendyline/molen-kernel/determinism';
 import { buildTextMesh, type FontLibrary } from '@bendyline/molen-materials/text';
-import type { LandmarkDefinitions, SignDesign } from './landmark-types';
+import type { LandmarkDefinitions, LandmarkLamp, SignDesign } from './landmark-types';
 import { MeshBufferBuilder } from './mesh-buffers';
 import { modelBox, modelStroke } from './model-primitives';
 import { parseColor } from './schema-common';
@@ -338,4 +338,25 @@ export function generateLandmarkModel(
     modelBox(out, part.center, part.size, part.color, part.yaw ?? 0);
   }
   return out.finalize();
+}
+
+/**
+ * The parts of a box landmark that give light after dark (`LandmarkBoxPart.light`), in its
+ * model's frame; empty for a sign, a model without lit parts, or a name not among `definitions`.
+ * A host lights each where the model is placed: Earth views stand a lit head, a glow and a pool
+ * of light at every placed street lamp, as they do at their own.
+ */
+export function landmarkLamps(name: string, definitions: LandmarkDefinitions): LandmarkLamp[] {
+  const doc = Object.hasOwn(definitions, name) ? definitions[name] : undefined;
+  if (doc?.generator !== 'boxes') return [];
+  const lamps: LandmarkLamp[] = [];
+  for (const part of doc.parts)
+    if (part.light?.kind === 'lamp')
+      lamps.push({
+        center: [...part.center],
+        size: [...part.size],
+        yaw: part.yaw ?? 0,
+        aim: part.light.aim ?? 'down',
+      });
+  return lamps;
 }

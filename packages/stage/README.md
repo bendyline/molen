@@ -64,10 +64,12 @@ const outcome = await player.play({ pace: 'tap' }).finished;
 | Export | What it does |
 | --- | --- |
 | `compileSetPiece(doc)` | validate a set piece; plan where everyone stands and how long each beat lasts; a data-only scene and the plan |
-| `directSetPiece(plan, { seed, aspect })` | the cut: each beat's shots by an editor's rules, pure and seeded |
+| `directSetPiece(plan, { seed, aspect, sight })` | the cut: each beat's shots by an editor's rules, pure and seeded; `sight` adds a host's line-of-sight test |
 | `lintSetPiece(doc)` | lines too long for a bubble, lines said off stage or out of frame, people inside each other |
 | `gestureFrame`, `restingHands` | the gestures as IK curves (wave, point, present, beckon, shrug, talk, nod) |
 | `frameBounds`, `acrossTheLine` | framing shared by films and set pieces |
 | `mountSetPiece` (`/client`) | play a plan on a canvas: `prepare`, `play`, beat, shot, cue and frame events, `anchor` for bubbles |
+| `stageSetPieceOnLocation` (`/earth`) | film a plan in a molen-earth view: the real place, the host's actors and the player as the cast, the director's shots on the view's camera (`view.stage.direct`) |
+| `createBeatClock` | the beats' clock both players share: acts, shots, cues, auto or tap pace |
 
 See [Set pieces](https://molen.dev/guide/set-pieces.html).

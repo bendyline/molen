@@ -169,10 +169,17 @@ displays. Four shared profiles set the look:
 - European canards (Typhoon, Rafale, Gripen), with bent rungs below the horizon;
 - Soviet (MiG-29), in km/h and meters with a fixed aircraft symbol.
 
-The F-35A has no HUD: its helmet display shows the same symbols in a 40° by 30° window that turns
-with the head. A type declares its display in `visual.hud`: the combiner's outline, profile and
-field of view. The symbology is original and shows only what the simulation knows: no weapons,
-targets or navigation.
+The F-35A shows its readouts in a 40° by 30° helmet window that turns with the head. Look over
+either wing and the pitch ladder follows your gaze while the horizon stays level with the world.
+In a HUD-equipped cockpit, `aircraftCameraPose` turns the head around a point 8 cm behind the
+eyes. Pass `visual.updateView(pose.position, zoom, pose.rotation)` before `visual.update` each
+frame so the helmet follows the current look direction. Position-only hosts use the previous
+rendered camera orientation.
+
+A type declares its display in `visual.hud`. For fixed glass, record the outline in model
+coordinates after all cockpit transforms. The field of view limits the angles the display can
+show. The glass limits which of those angles reach the eye at its current position. The
+symbology is original and covers flight readings only.
 
 Propellers, both helicopter
 rotors, controls, gear, flaps, ailerons, elevators and rudder animate from simulation state. A

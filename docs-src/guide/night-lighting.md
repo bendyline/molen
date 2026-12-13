@@ -216,9 +216,22 @@ tile). Road signs light up too: their lettered faces fade in with the night fact
 names at 85% as lit panels and the other boards at 60%, as retroreflective faces caught by
 lamps and headlights. Each glow (`surface:night-street-names`, `surface:night-road-signs`)
 draws its face mesh's own geometry, so it adds a draw call per tile, not memory; blank sign
-backs and edges are a separate `surface:sign-backs` mesh and stay dark. Mapped props that
-replace inferred fixtures still need their own model lighting metadata; arbitrary tagged model
-lamps currently glow without lighting their surroundings.
+backs and edges are a separate `surface:sign-backs` mesh and stay dark.
+
+Where the map has its own street lamps, Earth views place them as models (`builtin:street_lamp`
+on arterials, `builtin:street_lamp.post` elsewhere; see [recognizable places](recognizable-places.md))
+and the surface leaves out its inferred lamps within 18 m of them (`details.preferMappedProps`).
+Those models light as the surface's lamps do: a box landmark part with
+`"light": { "kind": "lamp" }` is a lamp's lens (`aim: "down"`, the default, for a mast arm's
+lens lit on its underside; `"around"` for a lantern lit all round), and at each placement the
+worldgen layer stands a lit head sized to that lens, a pool on the ground and a glow
+(`worldgen:lamps`, one object a tile, from molen-terrain's `appendTerrainStreetLights` and
+`createTerrainLampGlow`). `WorldgenSemanticRenderers.visitStreetLights` hands them to
+`EarthNightLighting` as its `lamps`, so they light the pavement, walls and cars round them through
+the lamp field and count toward the city glow; `setNightFactor` and `setNightGlow` light them, as
+the surface's own. A host's override props of kind `street_lamp` are the same model and light the
+same way. `landmarkLamps(name, definitions)` from `@bendyline/molen-worldgen/kernel` reads a box
+landmark's lit parts for other hosts.
 
 ## Airfields
 

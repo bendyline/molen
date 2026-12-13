@@ -302,7 +302,9 @@ mapped as its own line runs closer (a lamp in the planting strip has that sidewa
 with no street in reach it faces the nearest path. Motorways, trunk and primary roads and roads
 of four or more lanes keep the mast-arm `street_lamp`, reaching over their traffic; other
 streets, paths and plazas get the post-top `street_lamp.post` where the library holds it. A
-mapped lamp height scales the arm's 7.2 m pole or the post's 4.8 m.
+mapped lamp height scales the arm's 7.2 m pole or the post's 4.8 m. Both light up after dark as
+the surface's own lamps do (their lenses are lit parts: see [night lighting](night-lighting.md),
+"Roads and signals").
 A charging POI denotes a station, so the renderer places a representative pedestal rather than
 inventing a surveyed bank of connectors. The library includes a red/white fast-charger variant.
 

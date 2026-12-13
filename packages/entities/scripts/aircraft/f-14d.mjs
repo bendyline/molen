@@ -1458,12 +1458,12 @@ function f14Cockpits(root, m) {
       display('NAV', 866, 390, 111, 111, false);
       // The HUD is physical glass; the client draws its collimated symbology (visual.hud).
       const hp = [
-        [707, 294],
-        [707, 185],
-        [726, 175],
-        [785, 175],
-        [803, 185],
-        [803, 294],
+        [693, 294],
+        [693, 179],
+        [717, 166],
+        [791, 166],
+        [815, 179],
+        [815, 294],
       ].map((p) => at(...p, -0.12));
       sheet(d, hp, m.glass, [0, 0, -1]);
       hudOutline = [d.root, hp];
@@ -1471,14 +1471,17 @@ function f14Cockpits(root, m) {
       // and the rear plate's top edge just below the front one's.
       outline(d, hp, 0.003, black);
       // The brackets run back from the glass to the HUD body's face, which stands 10 cm aft of it.
-      for (const side of [-1, 1])
-        d.rod(at(755 + side * 52, 300, -0.025), at(755 + side * 52, 190, -0.12), 0.004, black);
+      for (const side of [-1, 1]) {
+        const foot = at(754 + side * 63, 294, -0.12);
+        d.rod(at(754 + side * 50, 300, -0.025), foot, 0.005, black);
+        d.rod(foot, at(754 + side * 63, 184, -0.12), 0.004, black);
+      }
       d.path(
         [
-          [710, 205],
-          [728, 194],
-          [783, 194],
-          [800, 205],
+          [696, 202],
+          [720, 189],
+          [788, 189],
+          [812, 202],
         ].map((p) => at(...p, -0.118)),
         0.0008,
         black,

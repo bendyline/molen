@@ -195,7 +195,8 @@ describe('a set piece on location', () => {
     await Promise.resolve();
     let now = 0;
     for (let i = 0; i < 400 && playback.state === 'playing'; i++) {
-      fake.camera()?.((now += 100));
+      now += 100;
+      fake.camera()?.(now);
       if (playback.beat === 1) playback.advance();
     }
     // The chief turned, waved and pointed; the guest was added as they walked on, and kept.
@@ -230,5 +231,33 @@ describe('a set piece on location', () => {
     // Disposed before playing: what it added goes.
     player.dispose();
     expect(fake.actors.has('set-piece-chief')).toBe(false);
+  });
+
+  it('rides the camera and the bubble on how high the people actually stand over the terrain', async () => {
+    const fake = fakeView();
+    // The terrain is at 10 m; the chief and the walker stand on a 0.4 m apron over it.
+    fake.view.groundHeight = () => 10;
+    const chief = fake.actors.get('crew-chief');
+    if (chief) fake.actors.set('crew-chief', { ...chief, altitude: 10.4 } as typeof chief);
+    const walkerPose = fake.view.walker.pose();
+    fake.view.walker.pose = () => (walkerPose ? { ...walkerPose, altitude: 10.4 } : undefined);
+    const flat = fakeView();
+    const on = (view: LocationView) =>
+      stageSetPieceOnLocation(view, plan(), {
+        anchor: ANCHOR,
+        cast: { chief: { actor: 'crew-chief' }, you: 'viewer' },
+      });
+    const raised = on(fake.view);
+    const level = on(flat.view);
+    raised.play();
+    level.play();
+    const a = fake.camera()?.(0);
+    const b = flat.camera()?.(0);
+    expect((a?.from.altitude ?? 0) - (b?.from.altitude ?? 0)).toBeCloseTo(0.4, 5);
+    expect((a?.look.altitude ?? 0) - (b?.look.altitude ?? 0)).toBeCloseTo(0.4, 5);
+    // The bubble's anchor: the head, 0.4 m higher too (the fake projects altitude as x).
+    expect((raised.anchor('chief')?.x ?? 0) - (level.anchor('chief')?.x ?? 0)).toBeCloseTo(0.4, 5);
+    raised.dispose();
+    level.dispose();
   });
 });

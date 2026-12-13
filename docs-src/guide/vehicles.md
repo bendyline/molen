@@ -902,7 +902,10 @@ is used in portals), so a primary flight display is never covered and a G1000 MF
 pane beside its live engine strip. Parts that only follow heading, or are shown only while their
 system is available (a binding on a source ending `.available`), do not count. A black sheet counts as a screen only in a glass cockpit (one with a node named for a
 display, such as `PFD` or `DDI`, or an airframe's own display material), so a cockpit of round
-gauges has none. `findHelmChartDisplay(model, { eye: boatSpec.driverEye })` finds a boat's chart
+gauges has none. The F-15C shares its black panel backing with both left instrument faces.
+The moving map leaves all three clear.
+
+`findHelmChartDisplay(model, { eye: boatSpec.driverEye })` finds a boat's chart
 plotter: the helm's screens facing its eye within 1.4 m, at least 15 by 8 cm (a sailboat's engine
 heads and a VHF strip are smaller). They may lie off the centre line and in a sloped desk. Where
 a ship's console stands several of one size (radar, chart and engine pages), the one whose

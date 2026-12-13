@@ -394,6 +394,7 @@ import {
   type EarthViewStage,
   earthViewStage,
 } from './stage';
+import type { StageShotSubject } from './stage-shots';
 import { SwimEffects } from './swim-effects';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
@@ -1994,6 +1995,36 @@ const SWIMMER_EYE = 0.28;
 const SWIM_EYE_EASE = 0.6;
 /** Least time between two reports of detail tiles that could not be read, ms. */
 const DETAIL_REPORT_MS = 30_000;
+/**
+ * The car or aircraft aboard as a filming shot sees it (stage-film.ts), from its flyby subject:
+ * its heading from its velocity while it moves (an aircraft crabbing in a crosswind is filmed
+ * along its track), else from its model's +Z; a car is looked at mid-body, an aircraft at its
+ * origin.
+ */
+function filmSubject(
+  raw: {
+    transform: { pos: readonly number[]; rot: readonly number[] };
+    velocity: readonly number[];
+    size: { length: number; span: number; height: number };
+  },
+  aircraft: boolean,
+): StageShotSubject {
+  const [x = 0, y = 0, z = 0, w = 1] = raw.transform.rot;
+  const [px = 0, py = 0, pz = 0] = raw.transform.pos;
+  const [vx = 0, vy = 0, vz = 0] = raw.velocity;
+  const forwardX = 2 * (x * z + w * y);
+  const forwardZ = 1 - 2 * (x * x + y * y);
+  const heading = Math.hypot(vx, vz) > 3 ? Math.atan2(vx, -vz) : Math.atan2(forwardX, -forwardZ);
+  return {
+    position: [px, py, pz],
+    center: [px, py + (aircraft ? 0 : raw.size.height / 2), pz],
+    heading,
+    rotation: [x, y, z, w],
+    velocity: [vx, vy, vz],
+    size: { ...raw.size },
+    aircraft,
+  };
+}
 /** The package with its bare-ground surface layers recolored by name (others untouched). */
 function withGroundColors(
   pkg: TerrainPackageDescriptor,
@@ -2920,6 +2951,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               })
             : undefined;
         if (worldgen !== undefined) parts.push(() => worldgen.dispose());
+        // Street lamps placed as models are points of light too (only finest tiles place them).
+        worldgen?.setNightGlow(nightGlowMaterial);
         let layers: TerrainPyramidTileLayer[] = [];
         let roadGrading: TerrainRoadGrading | undefined;
         let waterStages: TerrainWaterStages | undefined;
@@ -3434,7 +3467,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             : {}),
           sampleHeight: (x, z) => stream.sampleHeight(x, z),
           aircraftLights: (id) => aircraft?.lightsOf(id),
-          ...(worldgen !== undefined ? { emitters: worldgen } : {}),
+          ...(worldgen !== undefined ? { emitters: worldgen, lamps: worldgen } : {}),
           // Traffic drawn in full lights its own lenses; its types' lamps place the rest.
           traffic: {
             modelled: (id) => ambient?.renderer.modelled(id) === true,
@@ -3648,6 +3681,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     });
     if (signal?.aborted) throw new DOMException('Earth view mount aborted', 'AbortError');
 
+    /** Whether the marker layer was last shown (a directed scene hides it). */
+    let markersWereShown = true;
     const markers: MarkerLayer = createMarkerLayer(renderer, {
       groundHeight,
       // Ground under a pin changes only as terrain refines (a 180 ms morph); a city of pins
@@ -4031,6 +4066,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       } else if (facade.view === 'chase' && flybyEnabled && facade.mountedId !== undefined)
         flybyOf = facade.mountedId;
       else facade.view = facade.view === 'cockpit' ? 'chase' : 'cockpit';
+    };
+    /**
+     * While the vehicle aboard is filmed (view.stage.film), it is drawn whole from outside: the
+     * chase view (its exterior, its driver seated in it), never the cockpit, and no flyby of V's.
+     */
+    const filmExterior = (facade: { view: 'cockpit' | 'chase' }): void => {
+      if (stagePlayer.filming === undefined) return;
+      facade.view = 'chase';
+      if (flybyOf !== undefined) endFlyby();
     };
     /** This frame's flyby camera, while it watches the driven vehicle or the flown aircraft. */
     const flybyPose = (current: EarthStack): AircraftCameraPose | undefined => {
@@ -5441,6 +5485,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       message: (text) => emit('message', { text }),
       prefetch: (points) => void prefetchPoints(points).catch(() => undefined),
       ended: () => follow.reset(),
+      // Filming (stage-film.ts): the car or aircraft aboard, as a camera outside it sees it.
+      subject: (id) => {
+        const current = stack;
+        if (id !== 'viewer' || current === undefined || pending !== undefined) return undefined;
+        const raw =
+          mode === 'fly'
+            ? current.aircraft?.flybySubject()
+            : mode === 'drive'
+              ? current.vehicles?.flybySubject()
+              : undefined;
+        return raw !== undefined ? filmSubject(raw, mode === 'fly') : undefined;
+      },
     });
     disposers.push(() => stagePlayer.dispose());
     /** Artificial light, 0 by day to 1 at night, from the sky's sun (or the fixed one). */
@@ -6897,6 +6953,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const vehicles = current.vehicles as EarthVehicles;
       if ((frameInput.recover ?? 0) > 0 && !recoverMounted(current))
         emit('message', { text: 'Stop the damaged vehicle before repairing (Backspace)' });
+      filmExterior(vehicles);
       stepVehicleView(vehicles, frameInput.view > 0);
       const zoom = zoomView(vehicles, frameInput.zoom);
       vehicles.lookYaw = Math.max(
@@ -6958,6 +7015,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const aircraft = current.aircraft as EarthAircraft;
       const pilot = frameInput.pilot;
       if (pilot?.power !== undefined) aircraft.setPower(pilot.power);
+      filmExterior(aircraft);
       stepVehicleView(aircraft, frameInput.view > 0);
       const zoom = zoomView(aircraft, frameInput.zoom);
       const reach = aircraft.view === 'chase' ? Math.PI : 1.45;
@@ -7025,6 +7083,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         view?.position ?? pose.position,
         ownShadow ? undefined : renderer.shadowTexelSize,
         zoom,
+        view?.rotation,
       );
       if (view === undefined) return pose;
       const direction = new THREE.Vector3()
@@ -7472,7 +7531,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       renderer.setLensShift(0, 0);
       sceneryView(current, pose, now, () => []);
       current.vehicles?.present(pose.position, now);
-      current.aircraft?.present(pose.position, renderer.shadowTexelSize);
+      current.aircraft?.present(pose.position, renderer.shadowTexelSize, pose.rotation);
       current.ambient?.render(pose.position, dt);
       const wildlife = clip.wildlife(t);
       if (wildlife !== undefined) current.wildlife?.present(wildlife, pose.position);
@@ -7860,8 +7919,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             ? zoomedFov(VERTICAL_FOV_DEGREES, viewZoom.zoom)
             : VERTICAL_FOV_DEGREES,
       );
-      // Centred on what the host's own interface leaves uncovered (setViewInsets).
-      applyViewInsets(now);
+      // Centred on what the host's own interface leaves uncovered (setViewInsets); a directed
+      // scene or a filming is composed for the whole canvas, so it draws centred (its host hides
+      // its interface).
+      if (stagePlayer.composing) renderer.setLensShift(0, 0);
+      else applyViewInsets(now);
       // The host's sky clock, before the scenery's light reads the sun (sceneryLight).
       stepSkyClock(dt);
       // The weather's own clock runs at real time, whatever rate the host's sky clock runs at,
@@ -7989,6 +8051,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const id = markers.pick(tap.x, tap.y);
         if (id !== undefined) emit('markerclick', { id });
       }
+      // A directed scene is filmed without the host's pins (stage.ts `direct`, `markers`).
+      const markersShown = stagePlayer.showsMarkers;
+      if (markersShown !== markersWereShown) {
+        markersWereShown = markersShown;
+        markers.setVisible(markersShown);
+      }
       markers.update(pose.position);
       if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose));
       if ((mode !== 'drive' && mode !== 'fly') || current === undefined || pending !== undefined)
@@ -8096,14 +8164,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           mode:
             mode === 'fly' ? 'pilot' : underCanopy() ? 'fly' : mode === 'observe' ? 'orbit' : mode,
           inVehicle:
-            (mode === 'drive' &&
+            stagePlayer.filming === undefined &&
+            ((mode === 'drive' &&
               current?.vehicles?.view === 'cockpit' &&
               !current.vehicles.isBoat(current.vehicles.mountedId ?? '')) ||
-            (mode === 'fly' && current?.aircraft?.view === 'cockpit'),
+              (mode === 'fly' && current?.aircraft?.view === 'cockpit')),
           ...(audioVehicle !== undefined ? { vehicle: audioVehicle } : {}),
-          // The flyby camera waits by the path: the vehicle is heard coming and going, not held
-          // near the ears.
-          ...(audioVehicle !== undefined && audioVehicle === flybyOf ? { detached: true } : {}),
+          // The flyby camera waits by the path, and a filming camera stands off: the vehicle is
+          // heard coming and going, not held near the ears.
+          ...(audioVehicle !== undefined &&
+          (audioVehicle === flybyOf || stagePlayer.filming !== undefined)
+            ? { detached: true }
+            : {}),
           ...(frameInput.horn ? { horn: true } : {}),
           ...(audioInTunnel ? { reverb: 'tunnel' as const } : {}),
           ...(audioTerrainSample ? { terrain: audioTerrainSample } : {}),

@@ -1266,7 +1266,8 @@ describe('a stuck car', () => {
     return { vehicles, id };
   }
   const drive = (vehicles: EarthVehicles, throttle: number, frames: number): void => {
-    for (let i = 0; i < frames; i++) vehicles.update(1 / 60, { throttle, steering: 0, brake: false });
+    for (let i = 0; i < frames; i++)
+      vehicles.update(1 / 60, { throttle, steering: 0, brake: false });
   };
 
   it('is blocked once its driver has pushed into a wall for a few seconds, and not before', () => {

@@ -415,7 +415,11 @@ export function findCockpitMapDisplay(
     model,
     toModel,
     (material) =>
-      COCKPIT_DISPLAY.test(material.name) && (glass || !BLACK_SHEET.test(material.name)),
+      COCKPIT_DISPLAY.test(material.name) &&
+      // The F-15C shares one material between the left panel backing and both instrument
+      // faces. Its printed MFD graphics trigger the glass-cockpit heuristic, but no map fits.
+      material.name !== 'F15-instrument-black' &&
+      (glass || !BLACK_SHEET.test(material.name)),
     eye,
     (normal, middle) => {
       const distance = toEye.subVectors(eye, middle).length();

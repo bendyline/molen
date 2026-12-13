@@ -980,7 +980,7 @@ function typhoonCockpit(root, m) {
       cd.box([0.013, 0.012, 0.006], [side * 0.102, 0.012 - i * 0.022, -0.043], black);
   cd.finish();
   // HUD optics only; the client draws the collimated symbology through the combiner (visual.hud).
-  const hud = group(cabin, 'Typhoon-HUD', [0, 2.9, 5.72]),
+  const hud = group(cabin, 'Typhoon-HUD', [0, 2.93, 5.49]),
     ud = detailKit(hud, hud.name);
   hud.rotation.x = -0.15;
   // A rounded cushion of clear glass, about 1.25:1, its foot on the projector over the up-front
@@ -1345,7 +1345,7 @@ function typhoonCockpit(root, m) {
     derived,
     bindings,
     stations,
-    hud: hudSpec(...hudOutline, { profile: 'euro', field: [35, 25], center: -9.1 }),
+    hud: hudSpec(...hudOutline, { profile: 'euro', field: [35, 25], center: -7.5 }),
   };
 }
 

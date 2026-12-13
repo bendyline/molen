@@ -52,9 +52,15 @@ export interface LocationView {
       interactable?: boolean;
     }): string;
     remove(id: string): void;
-    pose(
-      id: string,
-    ): { latitude: number; longitude: number; heading: number; placed?: boolean } | undefined;
+    pose(id: string):
+      | {
+          latitude: number;
+          longitude: number;
+          heading: number;
+          altitude?: number;
+          placed?: boolean;
+        }
+      | undefined;
     setBehaviour(id: string, behaviour: unknown): void;
     lookAt(id: string, target: unknown): void;
     setIk?(
@@ -65,10 +71,12 @@ export interface LocationView {
   };
   walker: {
     place(at: { latitude: number; longitude: number; heading?: number }): void;
-    pose(): { latitude: number; longitude: number; heading: number } | undefined;
+    pose(): { latitude: number; longitude: number; heading: number; altitude?: number } | undefined;
   };
   project(point: LocationPoint): { x: number; y: number; visible: boolean } | undefined;
   lineOfSight?(from: LocationPoint, to: LocationPoint): boolean;
+  /** The terrain's height at a place (what a directed point's altitude is over), metres. */
+  groundHeight?(latitude: number, longitude: number): number | undefined;
 }
 
 /** Where a set's frame stands on the map. */
@@ -120,7 +128,7 @@ export interface SetPieceOnLocation {
    * once): a host may hold them while a curtain lifts.
    */
   play(options?: { pace?: 'auto' | 'tap'; begin?: Promise<unknown> }): SetPiecePlayback;
-  /** Where a cast member's head (or chest) is on the view's canvas, CSS pixels. */
+  /** Where a cast member's head (just over the crown) or chest is on the view's canvas, CSS pixels. */
   anchor(
     id: string,
     part?: 'head' | 'chest',
@@ -140,6 +148,10 @@ const METRES_PER_DEGREE = 111_320;
 const PREPARE_MS = 12_000;
 /** A walker this near its goal has arrived, metres. */
 const ARRIVE_WITHIN = 0.4;
+/** The most a person is taken to stand above or below the terrain, metres (past it: a reading off). */
+const MAX_STAND = 3;
+/** How fast the camera follows a change in its subjects' stand, per second. */
+const STAND_EASE = 4;
 
 interface Running {
   act: PlannedAct;
@@ -222,6 +234,35 @@ export function stageSetPieceOnLocation(
     const actor = actorIds.get(id);
     const pose = actor !== undefined ? view.actors.pose(actor) : undefined;
     return pose === undefined ? undefined : toLocal(pose.latitude, pose.longitude);
+  };
+  /**
+   * How far a cast member's feet stand above the terrain a directed point is measured from (a
+   * sidewalk, a graded apron, a floor): 0 where either is unknown.
+   */
+  const standOf = (id: string): number => {
+    const pose =
+      roles[id] === 'viewer'
+        ? view.walker.pose()
+        : (() => {
+            const actor = actorIds.get(id);
+            return actor !== undefined ? view.actors.pose(actor) : undefined;
+          })();
+    if (pose?.altitude === undefined || view.groundHeight === undefined) return 0;
+    const ground = view.groundHeight(pose.latitude, pose.longitude);
+    if (ground === undefined) return 0;
+    const stand = pose.altitude - ground;
+    return Number.isFinite(stand) ? Math.max(-MAX_STAND, Math.min(MAX_STAND, stand)) : 0;
+  };
+  /** The shot's subjects' stand, averaged: the camera and its aim ride on it. */
+  const standFor = (ids: readonly string[]): number => {
+    let sum = 0;
+    let n = 0;
+    for (const id of ids) {
+      if (!members.has(id)) continue;
+      sum += standOf(id);
+      n++;
+    }
+    return n === 0 ? 0 : sum / n;
   };
   const lookTarget = (target: string | V3 | null): unknown => {
     if (target === null) return null;
@@ -354,9 +395,9 @@ export function stageSetPieceOnLocation(
     ...(options.aspect !== undefined ? { aspect: options.aspect } : {}),
     ...(sight !== undefined ? { sight } : {}),
   });
-  const toShot = (pose: SetPieceCameraPose) => ({
-    from: toPoint(pose.position),
-    look: toPoint(pose.lookAt),
+  const toShot = (pose: SetPieceCameraPose, stand = 0) => ({
+    from: toPoint([pose.position[0], pose.position[1] + stand, pose.position[2]]),
+    look: toPoint([pose.lookAt[0], pose.lookAt[1] + stand, pose.lookAt[2]]),
     fov: pose.fov,
   });
 
@@ -406,6 +447,9 @@ export function stageSetPieceOnLocation(
     },
     play(playOptions = {}) {
       if (playback !== undefined) return playback;
+      /** The shot on screen, and the stand the camera rides on (eased: a step up is not a jolt). */
+      let current: SetPieceShot | undefined = shots[0];
+      let stand: number | undefined;
       const clock = createBeatClock(plan, {
         shots: () => shots,
         pace: playOptions.pace ?? 'auto',
@@ -425,7 +469,10 @@ export function stageSetPieceOnLocation(
         on: {
           beat: (index, beat) => emit('beat', { index, beat }),
           cue: (name, beat) => emit('cue', { name, beat }),
-          shot: (shot) => emit('shot', { shot }),
+          shot: (shot) => {
+            current = shot;
+            emit('shot', { shot });
+          },
           end: (outcome) => {
             direction?.end();
             clearStage();
@@ -447,8 +494,11 @@ export function stageSetPieceOnLocation(
             : opening !== undefined
               ? shotPose(opening, 0)
               : undefined;
+          const target = current !== undefined ? standFor(current.on) : 0;
+          stand =
+            stand === undefined ? target : stand + (target - stand) * Math.min(1, dt * STAND_EASE);
           emit('frame', { time: clock.time });
-          return pose === undefined ? undefined : toShot(pose);
+          return pose === undefined ? undefined : toShot(pose, stand);
         },
       });
       // The view took the camera away (a sequence, another scene, disposal): the piece is over.
@@ -473,7 +523,9 @@ export function stageSetPieceOnLocation(
         place = actor !== undefined ? view.actors.pose(actor) : undefined;
       }
       if (place === undefined) return undefined;
-      const altitude = member.height * (part === 'head' ? 0.92 : 0.72);
+      // `head`: just over the crown, where a bubble's tail points (at the middle of the head, a
+      // bubble in a close shot covered the top of it); `chest`: its middle.
+      const altitude = member.height * (part === 'head' ? 1.03 : 0.72) + standOf(id);
       return view.project({ latitude: place.latitude, longitude: place.longitude, altitude });
     },
     actorId: (castId) => actorIds.get(castId),

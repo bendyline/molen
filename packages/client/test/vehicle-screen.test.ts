@@ -204,6 +204,18 @@ describe('findCockpitMapDisplay', () => {
     expect(findCockpitMapDisplay(model, { eye: EYE })?.width).toBeCloseTo(0.3, 4);
   });
 
+  it('leaves the F-15C left panel and both instrument faces uncovered', () => {
+    const model = new THREE.Group();
+    screen('backing', 'F15-instrument-black', [0.293, 0.422], [0.25, 0.8], model);
+    screen('upper', 'F15-instrument-black', [0.123, 0.133], [0.2, 0.9], model);
+    screen('lower', 'F15-instrument-black', [0.139, 0.146], [0.3, 0.7], model);
+    part('F15-cabin-mfd-phosphor', [0.08, 0.08], [0.2, 0.9], model);
+    expect(findCockpitMapDisplay(model, { eye: EYE })).toBeUndefined();
+    // An explicitly modelled map area would still work.
+    screen('nav', 'avionics-terrain', [0.12, 0.08], [-0.2, 0.9], model);
+    expect(findCockpitMapDisplay(model, { eye: EYE })?.width).toBeCloseTo(0.12, 4);
+  });
+
   it('lays the slab square on a tilted screen', () => {
     vi.stubGlobal('OffscreenCanvas', FakeCanvas);
     const model = new THREE.Group();

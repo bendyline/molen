@@ -579,6 +579,8 @@ describe('directed scenes', () => {
     expect(stage.directing).toBe(true);
     expect(stage.holding).toBe(true);
     expect(stage.showsViewer).toBe(true);
+    // Filmed without the host's pins unless it asks for them.
+    expect(stage.showsMarkers).toBe(false);
     const walk = { ...idleNavigationInput(), move: { forward: 1, right: 0, up: 0 }, view: 1 };
     // Held, and not skippable by default: a host has its own Skip.
     expect(stage.input(walk).move.forward).toBe(0);
@@ -593,6 +595,7 @@ describe('directed scenes', () => {
     await expect(direction.finished).resolves.toBe('ended');
     expect(stage.directing).toBe(false);
     expect(stage.showsViewer).toBe(false);
+    expect(stage.showsMarkers).toBe(true);
     expect(stage.frame({ now: 1300, camera: [0, 0, 0], night: 0 })).toBeUndefined();
     expect(stage.input(walk).move.forward).toBe(1);
     expect(ended()).toBe(1);

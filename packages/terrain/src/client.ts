@@ -477,6 +477,7 @@ export {
 } from './semantic-packet';
 export {
   appendTerrainStreetLights,
+  createTerrainLampGlow,
   type TerrainStreetLight,
   updateTerrainStreetLights,
 } from './surface-lights';

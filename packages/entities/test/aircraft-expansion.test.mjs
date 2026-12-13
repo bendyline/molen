@@ -62,6 +62,38 @@ describe.each(aircraft)('$slug imported aircraft', (s) => {
       '',
     );
     scene.updateMatrixWorld(true);
+    // Projecting onto a cockpit's pre-assembly coordinates can put the symbols well outside
+    // the frame. Every declared corner must survive as glass in the final imported model.
+    const hud = spec.visual.hud;
+    if (s.slug === 'f-35a') {
+      expect(hud?.display).toBe('helmet');
+      expect(hud.combiner).toBeUndefined();
+    } else if (s.category === 'fighter' || s.slug === 'av-8b') {
+      expect(hud?.combiner?.length).toBeGreaterThanOrEqual(3);
+      const corners = hud.combiner.map((p) => new Vector3(...p));
+      // Guard the size seen from the seat, including any change to the eye or the mount.
+      const eye = new Vector3(...spec.pilotEye);
+      const span = (axis) => {
+        const angles = corners.map((p) => Math.atan2(p[axis] - eye[axis], p.z - eye.z));
+        return ((Math.max(...angles) - Math.min(...angles)) * 180) / Math.PI;
+      };
+      expect(span('x')).toBeGreaterThan(20);
+      expect(span('y')).toBeGreaterThan(18);
+      const point = new Vector3();
+      const missing = new Set(corners);
+      scene.traverse((mesh) => {
+        if (!mesh.isMesh || !mesh.material.transparent) return;
+        const positions = mesh.geometry.getAttribute('position');
+        for (let i = 0; i < positions.count && missing.size; i++) {
+          point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld);
+          for (const corner of missing) {
+            // Allow 1 mm for the rounded type coordinates and quantized GLB.
+            if (point.distanceToSquared(corner) < 1e-6) missing.delete(corner);
+          }
+        }
+      });
+      expect([...missing]).toEqual([]);
+    }
     const nodes = [];
     scene.traverse((node) => nodes.push(node.name));
     const bindings = [

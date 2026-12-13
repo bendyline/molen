@@ -185,6 +185,10 @@ piece.on('frame', () => placeBubble(piece.anchor(speaker, 'head')));
   is the player's walker (silent: it is turned with `walker.place`); any other is added from the
   plan's figure when it first comes on (id `set-piece-<id>`, or `ids`). At the end the added ones are
   taken away but those in `keep`, which a host takes on.
+- **Heights.** A directed point's altitude is over the terrain, but people stand on what is
+  drawn there (a sidewalk, a graded apron): the camera and its aim ride on how high the shot's
+  subjects actually stand (their feet's altitude against `view.groundHeight`), and so does
+  `anchor()`.
 - **Acting.** Walks are actor `goTo`s, looks `lookAt`, turns a `goTo` in place with a heading,
   gestures hand goals each frame (`view.actors.setIk`, the same `gestureFrame` curves).
 - **Time.** The beats run on the canvas player's clock (`createBeatClock`, shared), ticked by the
@@ -192,8 +196,9 @@ piece.on('frame', () => placeBubble(piece.anchor(speaker, 'head')));
   the opening shot at once and starts the beats when `begin` resolves: a host lifts a loading
   curtain on that shot.
 - `prepare()` adds the cast standing from the start and streams the ground every shot will see
-  (`view.stage.prepareShots`). `anchor(id, part)` projects a person's head or chest
-  (`view.project`). `actorId(castId)` names the view's actor playing a member. The same
+  (`view.stage.prepareShots`). `anchor(id, part)` projects a person's head (just over the
+  crown, where a bubble's tail points) or chest (`view.project`). The view draws the scene without
+  the host's markers and centred on the whole canvas (`direct`'s defaults). `actorId(castId)` names the view's actor playing a member. The same
   `play()` playback and events as the canvas player; the view taking its camera away (a sequence,
   another scene) ends the piece as cancelled.
 

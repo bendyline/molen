@@ -26,6 +26,7 @@ import {
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
   type TerrainSemanticTileRenderer,
+  type TerrainStreetLight,
   type TerrainTransportationFeature,
   tagTerrainObject,
   terrainGroundTurfColor,
@@ -33,6 +34,7 @@ import {
   terrainPyramidStreamRoot,
   terrainRootOffset,
   terrainSemanticTileContentHash,
+  updateTerrainStreetLights,
 } from '@bendyline/molen-terrain/client';
 import {
   isAeroway,
@@ -123,6 +125,7 @@ import {
 } from './building-index';
 import { type WorldgenTileCache, worldgenTileCacheKey } from './cache';
 import { createInThreadWorldgenGenerator, withWorldgenTileCache } from './generators';
+import { createPropLampObject, placedPropLamps, setPropLampGlow } from './prop-lamps';
 import {
   type BuildingCutoutMask,
   structureBuildingCutoutMask,
@@ -579,6 +582,24 @@ export interface WorldgenSemanticRenderers {
    */
   visitNightEmitters(visit: (emitters: Float32Array, frame: THREE.Object3D) => void): void;
   /**
+   * Street lamps placed as models (a mapped `street_lamp`, a host's override prop: any model with
+   * lit parts, `PreparedModel.lamps`) on each shown tile, as the surface renderer's own
+   * (`TerrainSurfaceRenderer.visitStreetLights`): `wanted` may pass over a tile's lamps whole.
+   */
+  visitStreetLights(
+    visit: (light: TerrainStreetLight, source: THREE.Object3D) => void,
+    wanted?: (lights: readonly TerrainStreetLight[], source: THREE.Object3D) => boolean,
+  ): void;
+  /** Placed lamps on shown tiles, and the tiles holding any. */
+  streetLightCount(): { lamps: number; tiles: number };
+  /** Light placed lamps' heads and pools with a 0 (day) to 1 (night) factor. */
+  setNightFactor(factor: number): void;
+  /**
+   * Draw placed lamps as points of light with `material` (`createNightGlowMaterialAsync`), as
+   * `TerrainSurfaceRenderer.setNightGlow` draws the surface's; undefined takes them away.
+   */
+  setNightGlow(material: THREE.Material | undefined): void;
+  /**
    * Mapped buildings and placed landmarks within `radius` world units of a point (default 30),
    * nearest first, from the detailed tiles in memory; `query` filters, orders and limits them.
    * Each tile's footprints are indexed the first time it is asked about (the index goes with the
@@ -1029,7 +1050,11 @@ export function createWorldgenSemanticRenderers(
     // more sets (30 and more in a town) took as many turns in a row, a second of the two a tile's
     // layer takes in a quiet flight, and a minute or two when the queue ran seconds behind, while
     // the buildings its workers had finished in two seconds waited beside them for the last.
-    const builds: Array<{ set: PlacementSet; built: Promise<THREE.Object3D> }> = [];
+    const builds: Array<{
+      set: PlacementSet;
+      built: Promise<THREE.Object3D>;
+      lamps?: PreparedModel['lamps'];
+    }> = [];
     for (const set of sets) {
       if (buildingBoxGeometry(set.modelRef) !== undefined || set.count === 0) continue;
       try {
@@ -1092,7 +1117,11 @@ export function createWorldgenSemanticRenderers(
           : new Promise<THREE.Object3D>((resolve) => resolve(build()));
         // Settled below with the rest; a job cancelled before then is not an unhandled failure.
         void built.catch(() => undefined);
-        builds.push({ set, built });
+        builds.push({
+          set,
+          built,
+          ...(prepared.lamps !== undefined ? { lamps: prepared.lamps } : {}),
+        });
       } catch (error) {
         if (context.signal.aborted) break;
         warn(set, error);
@@ -1101,8 +1130,11 @@ export function createWorldgenSemanticRenderers(
     // Every job settles before this returns, so none can add to a tile already given up.
     const results = await Promise.allSettled(builds.map((entry) => entry.built));
     const objects: THREE.Object3D[] = [];
+    const lights: TerrainStreetLight[] = [];
+    const groundAt = (x: number, z: number): number =>
+      context.heightfield.sampleHeight(context.origin[0] + x, context.origin[1] + z);
     results.forEach((result, index) => {
-      const { set } = builds[index] as (typeof builds)[number];
+      const { set, lamps } = builds[index] as (typeof builds)[number];
       if (result.status === 'rejected') {
         warn(set, result.reason);
         return;
@@ -1110,7 +1142,11 @@ export function createWorldgenSemanticRenderers(
       objects.push(result.value);
       stats.props += set.count;
       stats.geometryBytes += set.data.byteLength;
+      // Street lamps placed as models light after dark as the surface's own (see prop-lamps).
+      if (lamps !== undefined) lights.push(...placedPropLamps(set, lamps, groundAt));
     });
+    if (lights.length > 0 && !context.signal.aborted)
+      objects.push(lampObject(createPropLampObject(lights, context, `${name}:lamps`)));
     return objects;
   }
 
@@ -1685,6 +1721,41 @@ export function createWorldgenSemanticRenderers(
     if (object.userData.nightEmitters !== undefined)
       emitters.set(object, { seen: false, made: performance.now() });
     return object;
+  }
+  // Placed lamps (`visitStreetLights`), tracked as the signs are, each made with the night factor
+  // and glow material the others have.
+  const lampObjects = new Map<THREE.Object3D, { seen: boolean; made: number }>();
+  let lampNight = 0;
+  let lampGlow: THREE.Material | undefined;
+  function lampObject(object: THREE.Object3D): THREE.Object3D {
+    lampObjects.set(object, { seen: false, made: performance.now() });
+    setPropLampGlow(object, lampGlow);
+    updateTerrainStreetLights(object, lampNight);
+    return object;
+  }
+  /**
+   * Visit each tracked object shown now (it and every ancestor visible, up to a scene), dropping
+   * those that have left the scene or never joined it within EMITTER_JOIN_MS.
+   */
+  function visitShown(
+    members: Map<THREE.Object3D, { seen: boolean; made: number }>,
+    visit: (object: THREE.Object3D) => void,
+  ): void {
+    const now = performance.now();
+    for (const [object, state] of members) {
+      let shown = object.visible;
+      let top: THREE.Object3D = object;
+      while (top.parent !== null) {
+        top = top.parent;
+        shown &&= top.visible;
+      }
+      if (!(top as THREE.Scene).isScene) {
+        if (state.seen || now - state.made > EMITTER_JOIN_MS) members.delete(object);
+        continue;
+      }
+      state.seen = true;
+      if (shown) visit(object);
+    }
   }
   const placedObjects = new Map<string, Set<WeakRef<THREE.Object3D>>>();
   function registerPlaced(id: string, object: THREE.Object3D): void {
@@ -2716,22 +2787,42 @@ export function createWorldgenSemanticRenderers(
       }
     },
     visitNightEmitters(visit): void {
-      const now = performance.now();
-      for (const [object, state] of emitters) {
-        // Shown only: every ancestor visible, up to a scene.
-        let shown = object.visible;
-        let top: THREE.Object3D = object;
-        while (top.parent !== null) {
-          top = top.parent;
-          shown &&= top.visible;
-        }
-        if (!(top as THREE.Scene).isScene) {
-          if (state.seen || now - state.made > EMITTER_JOIN_MS) emitters.delete(object);
-          continue;
-        }
-        state.seen = true;
+      visitShown(emitters, (object) => {
         const data = object.userData.nightEmitters as Float32Array | undefined;
-        if (shown && data !== undefined && object.parent !== null) visit(data, object.parent);
+        if (data !== undefined && object.parent !== null) visit(data, object.parent);
+      });
+    },
+    visitStreetLights(visit, wanted): void {
+      visitShown(lampObjects, (object) => {
+        const lights = object.userData.streetLights as TerrainStreetLight[] | undefined;
+        if (lights === undefined || lights.length === 0) return;
+        if (wanted !== undefined && !wanted(lights, object)) return;
+        for (const light of lights) visit(light, object);
+      });
+    },
+    streetLightCount() {
+      let lamps = 0;
+      let tiles = 0;
+      visitShown(lampObjects, (object) => {
+        tiles++;
+        lamps += (object.userData.streetLights as TerrainStreetLight[] | undefined)?.length ?? 0;
+      });
+      return { lamps, tiles };
+    },
+    setNightFactor(factor): void {
+      if (!Number.isFinite(factor)) throw new Error('Night factor must be finite');
+      const next = Math.max(0, Math.min(1, factor));
+      if (next === lampNight) return;
+      lampNight = next;
+      for (const object of lampObjects.keys()) updateTerrainStreetLights(object, lampNight);
+    },
+    setNightGlow(material): void {
+      lampGlow = material;
+      // Those gone from the scene first, so no glow is made for a tile already disposed.
+      visitShown(lampObjects, () => {});
+      for (const object of lampObjects.keys()) {
+        setPropLampGlow(object, lampGlow);
+        updateTerrainStreetLights(object, lampNight);
       }
     },
     structureFrames(x, z, radius): WorldgenStructureFrame[] {

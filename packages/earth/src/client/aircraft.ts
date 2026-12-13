@@ -1565,7 +1565,12 @@ export class EarthAircraft {
    * (`Renderer.shadowTexelSize`) takes the flown aircraft out of a sun shadow map too coarse for it;
    * leave it `undefined` while the aircraft casts from a map of its own ({@link shadowSubject}).
    */
-  render(camera?: readonly [number, number, number], shadowTexel?: number, zoom = 1): void {
+  render(
+    camera?: readonly [number, number, number],
+    shadowTexel?: number,
+    zoom = 1,
+    rotation?: AircraftCameraPose['rotation'],
+  ): void {
     if (!this.presenting) this.followGround();
     for (const [id, visual] of this.visuals) {
       let t = this.world.get(id, Transform);
@@ -1596,7 +1601,7 @@ export class EarthAircraft {
           apron &&
           id !== this.mountedId &&
           Math.hypot(t.pos[0] - camera[0], t.pos[1] - camera[1], t.pos[2] - camera[2]) > 12;
-        visual.updateView(distantApron ? [Infinity, Infinity, Infinity] : camera, zoom);
+        visual.updateView(distantApron ? [Infinity, Infinity, Infinity] : camera, zoom, rotation);
       }
       visual.updateShadows(id === this.mountedId ? shadowTexel : undefined);
       const channels = this.world.get(id, Aircraft)?.spec.visual;
@@ -1628,7 +1633,11 @@ export class EarthAircraft {
    * names), others lose theirs, and every model is posed from the world. Call it each frame after
    * the clip is applied, in place of the flight and `render`.
    */
-  present(camera: readonly [number, number, number], shadowTexel?: number): void {
+  present(
+    camera: readonly [number, number, number],
+    shadowTexel?: number,
+    rotation?: AircraftCameraPose['rotation'],
+  ): void {
     if (this.disposed) return;
     this.presenting = true;
     const wanted = [...this.world.query(Transform, Aircraft)]
@@ -1687,7 +1696,7 @@ export class EarthAircraft {
         },
       );
     }
-    this.render(camera, shadowTexel);
+    this.render(camera, shadowTexel, 1, rotation);
   }
 
   /** Aircraft models a playback is still loading (it waits for them before a frame is final). */

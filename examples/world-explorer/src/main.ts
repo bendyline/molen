@@ -1249,6 +1249,8 @@ async function main(): Promise<void> {
       console.warn(styleUnavailableReason);
     }
   }
+  // Street lamps placed as models (the mapped ones) are points of light like the surface's own.
+  worldgen?.setNightGlow(nightGlowMaterial);
   startupStage('worldgen');
   const declaredSemantics = [loaded.descriptor.landcover, loaded.descriptor.features].filter(
     (section) => section !== undefined,
@@ -2246,6 +2248,11 @@ async function main(): Promise<void> {
         : undefined,
     // Lit signs spill their colour on the street round them.
     emitters: { visitNightEmitters: (visit) => worldgen?.visitNightEmitters(visit) },
+    // Mapped street lamps, placed as models, light the street as the surface's own do.
+    lamps: {
+      visitStreetLights: (visit, wanted) => worldgen?.visitStreetLights(visit, wanted),
+      streetLightCount: () => worldgen?.streetLightCount() ?? { lamps: 0, tiles: 0 },
+    },
     // Traffic drawn in full lights its own lenses; its types' lamps place the rest.
     traffic: {
       modelled: (id) => ambient?.renderer.modelled(id) === true,
@@ -3306,7 +3313,7 @@ async function main(): Promise<void> {
       vehicles.lookYaw,
       vehicles.lookPitch,
     );
-    flight.render(flightCamera?.position ?? camera.pos, shadowTexel, zoom);
+    flight.render(flightCamera?.position ?? camera.pos, shadowTexel, zoom, flightCamera?.rotation);
     cockpitPointer.update();
     // On a touch console the dials are the console's.
     flightInstruments.update(

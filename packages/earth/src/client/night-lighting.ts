@@ -284,6 +284,13 @@ export interface EarthNightLightingOptions {
     visitNightEmitters(visit: (emitters: Float32Array, frame: THREE.Object3D) => void): void;
   };
   /**
+   * Street lamps placed as models (worldgen's `visitStreetLights`: mapped lamps, which take the
+   * place of the surface's own near them), lighting the field as the surface's do and counted in
+   * the city glow. Without it, only the surface's lamps light the field.
+   */
+  lamps?: Pick<TerrainSurfaceRenderer, 'visitStreetLights'> &
+    Partial<Pick<TerrainSurfaceRenderer, 'streetLightCount'>>;
+  /**
    * Traffic drawn in full (the ambient renderer's `modelled` and `lampsOf`): such a car lights
    * its own lenses, so it gets no lamps here, and every car of a type whose model has loaded
    * takes its beams and far lamps from where the model's lenses are.
@@ -450,7 +457,9 @@ export class EarthNightLighting {
     const count = this.options.surface.streetLightCount?.();
     if (count === undefined) return;
     if (now - this.glowMeasuredAt >= CITY_GLOW_MS) {
-      const mean = count.tiles > 0 ? count.lamps / count.tiles : 0;
+      // Placed lamps stand in for surface lamps on the same tiles: they add lamps, not tiles.
+      const placed = this.options.lamps?.streetLightCount?.().lamps ?? 0;
+      const mean = count.tiles > 0 ? (count.lamps + placed) / count.tiles : 0;
       const t = Math.min(1, mean / CITY_GLOW_LAMPS);
       this.glowTarget = t * t * (3 - 2 * t);
       // The first measure is taken as it is; later ones are eased toward.
@@ -969,45 +978,45 @@ export class EarthNightLighting {
       this.sourceMatrix.multiplyMatrices(this.toRoot, source.matrixWorld);
       lastSource = source;
     };
-    this.options.surface.visitStreetLights(
-      (lamp, source) => {
-        enter(source);
-        this.point.set(lamp.x, lamp.y - 0.2, lamp.z).applyMatrix4(this.sourceMatrix);
-        const d = distance(this.point.x, this.point.z);
-        if (d >= limit) return;
-        candidates.push(this.point.x, this.point.y, this.point.z);
-        distances.push(d);
-        posts.push(lamp.post === true);
-      },
-      (lights, source) => {
-        let bounds = this.lampBounds.get(lights);
-        if (bounds === undefined) {
-          let minX = Infinity,
-            minZ = Infinity,
-            maxX = -Infinity,
-            maxZ = -Infinity,
-            y = 0;
-          for (const lamp of lights) {
-            minX = Math.min(minX, lamp.x);
-            maxX = Math.max(maxX, lamp.x);
-            minZ = Math.min(minZ, lamp.z);
-            maxZ = Math.max(maxZ, lamp.z);
-            y += lamp.y / lights.length;
-          }
-          bounds = {
-            center: new THREE.Vector3((minX + maxX) / 2, y, (minZ + maxZ) / 2),
-            radius: Math.hypot(maxX - minX, maxZ - minZ) / 2,
-          };
-          this.lampBounds.set(lights, bounds);
+    const visit = (lamp: TerrainStreetLight, source: THREE.Object3D): void => {
+      enter(source);
+      this.point.set(lamp.x, lamp.y - 0.2, lamp.z).applyMatrix4(this.sourceMatrix);
+      const d = distance(this.point.x, this.point.z);
+      if (d >= limit) return;
+      candidates.push(this.point.x, this.point.y, this.point.z);
+      distances.push(d);
+      posts.push(lamp.post === true);
+    };
+    const wanted = (lights: readonly TerrainStreetLight[], source: THREE.Object3D): boolean => {
+      let bounds = this.lampBounds.get(lights);
+      if (bounds === undefined) {
+        let minX = Infinity,
+          minZ = Infinity,
+          maxX = -Infinity,
+          maxZ = -Infinity,
+          y = 0;
+        for (const lamp of lights) {
+          minX = Math.min(minX, lamp.x);
+          maxX = Math.max(maxX, lamp.x);
+          minZ = Math.min(minZ, lamp.z);
+          maxZ = Math.max(maxZ, lamp.z);
+          y += lamp.y / lights.length;
         }
-        enter(source);
-        this.point.copy(bounds.center).applyMatrix4(this.sourceMatrix);
-        // No lamp is farther than the radius from the middle; `distance` weighs the view's focus
-        // by up to 1.2, so the radius counts for as much.
-        const reach = bounds.radius * this.sourceMatrix.getMaxScaleOnAxis() * 1.2;
-        return distance(this.point.x, this.point.z) - reach < limit;
-      },
-    );
+        bounds = {
+          center: new THREE.Vector3((minX + maxX) / 2, y, (minZ + maxZ) / 2),
+          radius: Math.hypot(maxX - minX, maxZ - minZ) / 2,
+        };
+        this.lampBounds.set(lights, bounds);
+      }
+      enter(source);
+      this.point.copy(bounds.center).applyMatrix4(this.sourceMatrix);
+      // No lamp is farther than the radius from the middle; `distance` weighs the view's focus
+      // by up to 1.2, so the radius counts for as much.
+      const reach = bounds.radius * this.sourceMatrix.getMaxScaleOnAxis() * 1.2;
+      return distance(this.point.x, this.point.z) - reach < limit;
+    };
+    this.options.surface.visitStreetLights(visit, wanted);
+    this.options.lamps?.visitStreetLights(visit, wanted);
     const total = distances.length;
     const order = this.order;
     order.length = total;

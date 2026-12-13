@@ -31,6 +31,13 @@ import type { ValidationIssue } from '@bendyline/molen-schema';
 import type * as THREE from 'three';
 import type { EarthPlace, EarthRunway } from './airfields';
 import { StageActor, type StageCastHost } from './stage-cast';
+import {
+  EARTH_STAGE_FEATURES,
+  type EarthFilming,
+  type EarthFilmOptions,
+  type EarthFilmOutcome,
+  StageFilm,
+} from './stage-film';
 import { createStagePath, type StagePath } from './stage-path';
 import {
   runwayArrivalSequence,
@@ -46,7 +53,12 @@ import {
   lintEarthSequence,
   validateEarthSequence,
 } from './stage-sequence';
-import { resolveStagePlace, type StageCameraPose, StageShotCamera } from './stage-shots';
+import {
+  resolveStagePlace,
+  type StageCameraPose,
+  StageShotCamera,
+  type StageShotSubject,
+} from './stage-shots';
 import { earthTypeSummary } from './type-catalog';
 
 /** Where a playback is. */
@@ -137,6 +149,11 @@ export interface EarthDirectedScene {
    * camera is not their eyes while a scene directs it.
    */
   showViewer?: boolean;
+  /**
+   * Draw the host's markers (`setMarkers`: pins, labels) meanwhile (default false: a scene is
+   * filmed without the interface floating in it).
+   */
+  markers?: boolean;
   /** The view or interact key ends it as `skipped` (default false: a host has its own Skip). */
   skippable?: boolean;
 }
@@ -205,6 +222,17 @@ export interface EarthViewStage {
     shots: readonly EarthDirectedShot[],
     options?: EarthStagePrepareOptions,
   ): Promise<void>;
+  /**
+   * Film the viewer's car or aircraft from outside, cutting between shots, with regards (a place
+   * kept in frame past it): see the Earth staging guide, "Filming". A sequence playing, a directed
+   * scene or a filming already running is cancelled, as either of those cancels this. Throws on
+   * foot (nothing to film) and for an empty shot list.
+   */
+  film(options?: EarthFilmOptions): EarthFilming;
+  /** The filming running now, if any. */
+  readonly filming: EarthFilming | undefined;
+  /** What this view's staging can do (`EARTH_STAGE_FEATURES`). */
+  readonly features: typeof EARTH_STAGE_FEATURES;
 }
 
 /** The frame a playback stages into. */
@@ -228,6 +256,8 @@ export interface EarthStageHost extends StageCastHost {
   ended?(): void;
   /** A short explanation for the viewer, e.g. a model that could not be loaded. */
   message?(text: string): void;
+  /** A live subject for filming: `viewer`, the car or aircraft aboard (optional). */
+  subject?(id: string): StageShotSubject | undefined;
 }
 
 /** Where the stream should prepare ground for a shot to come. */
@@ -333,6 +363,8 @@ export class EarthStage {
   private direction: Direction | undefined;
   /** Shot lists being prepared (`prepareShots`): their cameras feed the stream's preparation. */
   private readonly preparingShots = new Set<readonly EarthDirectedShot[]>();
+  /** The live subject being filmed now (`film`), if any. */
+  private filmRun: StageFilm | undefined;
   /** This frame's camera-to-subject distance while a shot runs (shadow focus). */
   subjectDistance: number | undefined;
 
@@ -343,15 +375,21 @@ export class EarthStage {
     return this.current;
   }
 
+  /** The filming running now. */
+  get filming(): EarthFilming | undefined {
+    return this.filmRun;
+  }
+
   /** Whether the player is held now (a `hold` sequence preparing or playing, or a held direction). */
   get holding(): boolean {
+    if (this.filmRun !== undefined) return this.filmRun.locked;
     if (this.direction !== undefined) return this.direction.scene.player !== 'free';
     return this.current !== undefined && this.current.doc.player !== 'free';
   }
 
   /** Whether a shot has the camera this frame. */
   get shooting(): boolean {
-    if (this.direction !== undefined) return true;
+    if (this.direction !== undefined || this.filmRun !== undefined) return true;
     return this.current?.shot !== undefined && this.current.state === 'playing';
   }
 
@@ -360,18 +398,60 @@ export class EarthStage {
     return this.direction !== undefined;
   }
 
+  /**
+   * Whether the camera is composed for the whole canvas (a directed scene or a filming): the view
+   * draws it centred, whatever insets the host's interface asked for.
+   */
+  get composing(): boolean {
+    return this.direction !== undefined || this.filmRun !== undefined;
+  }
+
   /** Whether the viewer's body is drawn in shot whatever their walk view (a directed scene's). */
   get showsViewer(): boolean {
     return this.direction !== undefined && this.direction.scene.showViewer !== false;
+  }
+
+  /** Whether the host's markers are drawn: not while a directed scene or a filming goes without. */
+  get showsMarkers(): boolean {
+    if (this.filmRun !== undefined) return this.filmRun.options.markers === true;
+    return this.direction === undefined || this.direction.scene.markers === true;
   }
 
   direct(scene: EarthDirectedScene): EarthDirection {
     if (this.disposed) throw new Error('The Earth view is disposed');
     if (this.current !== undefined) this.end(this.current, 'cancelled');
     if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
+    if (this.filmRun !== undefined) this.endFilm(this.filmRun, 'cancelled');
     const direction = new Direction(scene, (ended, outcome) => this.endDirection(ended, outcome));
     this.direction = direction;
     return direction;
+  }
+
+  film(options: EarthFilmOptions = {}): EarthFilming {
+    if (this.disposed) throw new Error('The Earth view is disposed');
+    if (this.host.subject?.(options.subject ?? 'viewer') === undefined)
+      throw new Error('Nothing to film: the viewer is in no car or aircraft');
+    const film = new StageFilm(options, (ended, outcome) => this.endFilm(ended, outcome));
+    if (this.current !== undefined) this.end(this.current, 'cancelled');
+    if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
+    if (this.filmRun !== undefined) this.endFilm(this.filmRun, 'cancelled');
+    this.filmRun = film;
+    const signal = options.signal;
+    if (signal?.aborted) this.endFilm(film, 'cancelled');
+    else signal?.addEventListener('abort', () => this.endFilm(film, 'cancelled'), { once: true });
+    return film;
+  }
+
+  /** End a filming (once) and hand the camera back. */
+  private endFilm(film: StageFilm, outcome: EarthFilmOutcome): void {
+    if (!film.active) return;
+    film.active = false;
+    if (this.filmRun === film) {
+      this.filmRun = undefined;
+      this.subjectDistance = undefined;
+      this.host.ended?.();
+    }
+    film.resolve(outcome);
   }
 
   prepareShots(
@@ -440,6 +520,7 @@ export class EarthStage {
     if (!checked.ok) throw new TypeError(checked.formatted);
     const sequence = checked.value;
     if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
+    if (this.filmRun !== undefined) this.endFilm(this.filmRun, 'cancelled');
     if (this.current !== undefined) this.end(this.current, 'cancelled');
     const actors = new Map<string, StageActor>();
     for (const member of sequence.cast)
@@ -525,6 +606,8 @@ export class EarthStage {
    * a car holds its brake), and a skippable sequence ends on the view or interact key.
    */
   input(frameInput: NavigationInput): NavigationInput {
+    const film = this.filmRun;
+    if (film !== undefined) return film.locked ? heldInput(frameInput) : frameInput;
     const direction = this.direction;
     if (direction !== undefined) {
       if (direction.scene.player === 'free') return frameInput;
@@ -546,6 +629,20 @@ export class EarthStage {
   frame(frame: EarthStageFrame): StageCameraPose | undefined {
     this.subjectDistance = undefined;
     this.expirePrepared();
+    const film = this.filmRun;
+    if (film !== undefined) {
+      // A live subject filmed: the host answers for it (the viewer's car or aircraft).
+      const scene = this.host.scene();
+      const subject = this.host.subject;
+      if (scene === undefined || subject === undefined) return undefined;
+      const camera = film.pose(frame.now, {
+        toWorld: scene.toWorld,
+        groundHeight: scene.groundHeight,
+        subject: (id) => subject(id),
+      });
+      this.subjectDistance = film.subjectDistance;
+      return camera;
+    }
     const direction = this.direction;
     if (direction !== undefined) {
       // A directed scene: the host's camera this frame, on the ground as the view has it.
@@ -738,6 +835,7 @@ export class EarthStage {
   dispose(): void {
     if (this.disposed) return;
     if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
+    if (this.filmRun !== undefined) this.endFilm(this.filmRun, 'cancelled');
     if (this.current !== undefined) this.end(this.current, 'cancelled');
     this.disposed = true;
     for (const entry of this.prepared.splice(0)) entry.actor.dispose();
@@ -962,5 +1060,10 @@ export function earthViewStage(player: EarthStage, source: EarthStageRunwaySourc
       return player.directing;
     },
     prepareShots: (shots, options) => player.prepareShots(shots, options),
+    film: (options) => player.film(options),
+    get filming() {
+      return player.filming;
+    },
+    features: EARTH_STAGE_FEATURES,
   };
 }

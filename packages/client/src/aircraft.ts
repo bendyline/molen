@@ -10,7 +10,7 @@ import { type AircraftCockpit, createAircraftCockpit } from './aircraft-controls
 import { createAircraftDamageVisual } from './aircraft-damage';
 import { createAircraftExhaust, jetNozzleOpening, NOZZLE_RESPONSE } from './aircraft-exhaust';
 import { type AircraftGearVisual, createAircraftGearVisual } from './aircraft-gear';
-import { type AircraftHud, createAircraftHud } from './aircraft-hud';
+import { type AircraftHud, type AircraftHudFrame, createAircraftHud } from './aircraft-hud';
 import {
   type AircraftLightsVisual,
   createAircraftCabinLights,
@@ -106,9 +106,14 @@ export interface AircraftVisual {
    * so a binding's or damage's own `visible` is never overridden. The next `update` also turns the
    * afterburner flames (`spec.visual.exhausts`) to face this camera; call this first. `zoom` is
    * the camera's lens zoom (2 draws everything twice as large; see `ViewZoom`): the cabin and its
-   * parts are judged as if that many times nearer.
+   * parts are judged as if that many times nearer. Pass the camera's current quaternion
+   * (`AircraftCameraPose.rotation`) with its position to turn a helmet display in the same frame.
    */
-  updateView(camera: readonly [number, number, number], zoom?: number): void;
+  updateView(
+    camera: readonly [number, number, number],
+    zoom?: number,
+    rotation?: readonly [number, number, number, number],
+  ): void;
   /**
    * The sun shadow map's texel size in meters (`Renderer.shadowTexelSize`) for the aircraft a view
    * is built around: the one flown or followed. Hosts pass `undefined` for every other aircraft.
@@ -189,6 +194,7 @@ export function createAircraftVisual(
   let nozzleTime: number | undefined;
   // The camera from the last updateView, in the coordinates of model.position.
   let viewer: readonly [number, number, number] | undefined;
+  let viewRotation: AircraftHudFrame['rotation'];
   const localViewer = new THREE.Vector3();
   const inverseTurn = new THREE.Quaternion();
   // Airplane propellers (tiltrotors' included) cross-fade into the disk createAircraftPropellers
@@ -479,6 +485,7 @@ export function createAircraftVisual(
       hud?.update({
         state,
         eye: camera,
+        rotation: viewRotation,
         altitude,
         heading: signals?.trueHeading ?? Math.PI - state.yaw,
         night: signals?.night ?? 0,
@@ -493,8 +500,9 @@ export function createAircraftVisual(
         texel !== undefined && texel > (shadowsOut ? SELF_SHADOW_RETURN : SELF_SHADOW_TEXEL);
       if (out !== shadowsOut) castShadows(!out);
     },
-    updateView(camera, zoom = 1) {
+    updateView(camera, zoom = 1, rotation) {
       viewer = camera;
+      viewRotation = rotation;
       if (cabin.length === 0) return;
       const p = model.position;
       const lens = zoom > 0 && Number.isFinite(zoom) ? zoom : 1;
@@ -564,6 +572,13 @@ export function aircraftCameraPose(
   const direction = new THREE.Vector3(0, 0, 1).applyQuaternion(look).applyQuaternion(seat);
   const eye = new THREE.Vector3().fromArray(spec.pilotEye);
   if (motion) eye.add(new THREE.Vector3().fromArray(motion.offset));
+  if (options.view === 'cockpit' && spec.visual.hud) {
+    // Turn about the head, 8 cm behind the eyes. Even with no acceleration, looking around
+    // changes which rays reach the eye through the fixed glass. Straight ahead is pilotEye.
+    const radius = 0.08;
+    eye.add(new THREE.Vector3(0, 0, radius).applyQuaternion(look));
+    eye.z -= radius;
+  }
   let position = eye.applyQuaternion(q).add(origin);
   let target = position.clone().add(direction);
   let up = new THREE.Vector3(0, 1, 0).applyQuaternion(seat);

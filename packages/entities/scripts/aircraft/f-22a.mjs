@@ -1187,14 +1187,14 @@ function f22Cockpit(root, m, fore) {
   // The mount sits 0.097 m lower (0.088 in the 1.1-scaled dashboard), so the view over the nose
   // stays clear down to the panel; the taller combiner still crosses the horizon line, its top
   // under the canopy.
-  const hud = group(dashboard, 'F22-HUD', [0, 2.739, 8.3]);
-  beveledBox(d, [0.27, 0.04, 0.22], [0, 2.722, 8.26], black, 0.008);
+  const hud = group(dashboard, 'F22-HUD', [0, 2.739, 8.16]);
+  beveledBox(d, [0.27, 0.04, 0.22], [0, 2.722, 8.2], black, 0.008);
   hud.rotation.x = -0.12;
   const ud = detailKit(hud, hud.name);
   // One glass in a heavy black frame, its top arched like a tombstone over near-vertical sides
   // (USAF and DVIDS head-on and side views; no seat photo found, so its size is a judgement).
-  // About 22.5° across and 18° high from the eye (a 30° by 25° field); a taller arch showed through
-  // the canopy from outside. The foot stays inside the WARN and CAUT boxes either side.
+  // Bring the assembly aft on the hood for a 27° opening under the canopy. Keep the foot
+  // inside the WARN and CAUT boxes either side.
   const hc = [
     [-0.1242, 0, 0],
     [-0.144, 0.19, 0],
