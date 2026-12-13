@@ -7,6 +7,11 @@ export {
   createBuildingWeathering,
   createBuildingWeatheringAsync,
 } from './client/building-weathering';
+export {
+  CONTAINER_PAINTS,
+  containerStackMaterial,
+  TIER_OVER_WIDTH,
+} from './client/container-stacks';
 export type {
   WorldgenEntityClient,
   WorldgenEntityLayer,

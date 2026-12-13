@@ -807,8 +807,8 @@ plants on it unless a pack names its class.
 A port's container yard is rarely mapped as more than an outline, and a basemap's land use often
 carries no port at all, so `containerYards(tile, geometry)` from
 `@bendyline/molen-worldgen-earth/kernel` lays one out from what a tile does say. It returns
-container stacks and quay cranes as tinted `builtin:box` placements (`props`), and the blocks as
-rings (`exclusions`) that plants keep off. The batch adapter calls it at the finest level, on the
+container stacks as tinted `builtin:box.containers` placements and quay cranes as `builtin:box`
+beams (`props`), and the blocks as rings (`exclusions`) that plants keep off. The batch adapter calls it at the finest level, on the
 mapped tile, so a building request and a scatter-only one agree; stacks take at most two fifths of
 the tile's instances (`maxStacks`, never more than `MOST_STACKS`, 4,000), and past that whole
 regions of a yard stay bare. `tileQuays(tile, geometry)` returns the quays it found.
@@ -818,7 +818,7 @@ regions of a yard stay bare. `tileQuays(tile, geometry)` returns the quays it fo
 | Quay | A straight edge of a water polygon of 3 ha or more: 150 m of shore within 4° and 3 m of a line, with water 100 m out from it (a basin or the sea; a canal is no berth) |
 | Yard | Within 420 m of a quay on its land side: ground the tile names a port (`port`, `harbour` or `container_terminal`, as class or subclass), or unmapped or `industrial` ground whose built-up evidence (`TerrainSemanticTile.builtUp`, read over land) is 30% or more and 18 points above the mapped footprints' coverage. Never ground under another mapped use, nor within 45 m of a residential street |
 | Rows | Containers end-on to the quay, 2.75 m apart, 30 rows to a block and a 10 m lane between blocks. Each row is laid inland from a 34 m apron slot by slot: a mapped way or building is a lane, four boxes without one are followed by a 15 m lane, and the row ends at a public road (motorway, trunk, primary, secondary, tertiary) or past 30 m that is not yard. A block with fewer than 12 slots of yard in all its rows (a lot by the shore) stays bare |
-| Stacks | One box per stack: 2.44 m wide, 12.19 m long (or a pair of 6.06 m), 2.59 m a tier. A region of a yard about a block across is 80–100% full (one in twelve empty) and stands 2–4 high, three stacks in ten one higher or lower. A dozen weathered line colors, white and grey commonest |
+| Stacks | One box per stack: 2.44 m wide, 12.19 m long (or a pair of 6.06 m), 2.59 m a tier. A region of a yard about a block across is 80–100% full (one in twelve empty) and stands 2–4 high, three stacks in ten one higher or lower. A dozen weathered line colors, white and grey commonest. Drawn as `builtin:box.containers` (below) |
 | Cranes | Every 85 m along a quay where the tile's own ground behind is yard, three in five stations: legs 30 m apart across the apron and 17 m along it, a boom 40 m up reaching 52 m over the water and 26 m behind, an apex, a machinery house and a trolley, in one of four liveries per 1.5 km of quay. Beams stand on `ModelPlacementRequest.lift`: world units above the ground sampled at `at`, so a beam keeps one height over a shore |
 
 Rows and crane stations sit on a lattice along the quay, at a fixed projected pitch from a world
@@ -827,12 +827,39 @@ line at its middle. Two tiles of one terminal draw the same rows, and every stac
 belongs to the tile its base is in. A third argument `{ seed }` re-rolls fill, heights, colors and
 liveries.
 
+A tile's own water reaches only the source's clip buffer past its edges (about 15 m), so the yard
+behind a quay in the next tile would find no quay. The third argument's `around` carries what the
+tiles around say, in the tile's frame: `containerYardsAround(geometry, neighbours)` moves each
+neighbour's own `tileQuays` and `tileYardFences` (its public roads) into it, and keeps those that
+reach. The quays are the ones the neighbour lays its own yard from, so its rows carry on across
+the edge, and its public roads end a walk from them as the tile's own do. `mayHoldContainerYard(tile)`
+is the cheap test of whether to gather them (a port, or built-up evidence of 30% somewhere). The
+batch adapter passes `SemanticAdapterOptions.yardsAround`; the worldgen renderers gather it for a
+finest tile from the feature tiles a host hands them (`WorldgenRendererOptions.neighbourTiles` or
+`setNeighbourTiles`; the Earth view passes terrain's `TerrainPackageSemanticLayers.featureTiles`),
+working out each neighbour's quays and fences once per decoded tile. Across the edge a tile knows
+only those: a walk from a neighbour's quay crosses that tile's ground as yard by the evidence at
+this tile's edge until a fence, so a block straddling the edge may meet the neighbour's rows a few
+meters off where the neighbour shifted its rows round its own buildings.
+
+`builtin:box.containers` is the unit box drawn as a stack of shipping containers (worldgen's
+`containerStackMaterial`, WebGL): its width is one container's and its height a whole number of
+tiers, each `TIER_OVER_WIDTH` (8 ft 6 in over 8 ft) of the width, so the tier count is read from
+its proportions; its local z is the container's length. Each tier shows its top and bottom rails,
+every tier below the top wears a paint of its own (one of `CONTAINER_PAINTS` or the stack's color,
+lighter or darker), the long walls their corner posts and corrugation and the ends their door
+frames, meeting line and locking bars. The top keeps the stack's color, so a yard from above is
+what its placements say. Every line is filtered by the pixel and fades below one, and the rails are
+balanced by lighter wall so a far stack keeps its mean. It is one draw and 12 triangles a stack as
+before; the cost is a few arithmetic operations per container pixel.
+
 What it reads as: from the air a terminal's colored stripes, its lanes and its row of cranes, and
 from a truck lane walls of boxes and gantries against the sky (Shinagawa, Tokyo, mapped with no
 land use; Harbor Island, Seattle, mapped `industrial`). Limits: boxes are drawn, not solid, so a
-walker passes through stacks and crane legs; one box per stack shows no seams between tiers; a quay
-is found in the tile's own water, so ground beyond its tile from a quay (more than the source's
-clip buffer away) stays paved; coarser tiles draw no containers.
+walker passes through stacks and crane legs; a host that passes no `around` leaves ground beyond
+its tile from a quay (more than the source's clip buffer away) paved; a quay two tiles away is
+never read (a zoom-15 tile spans the 420 m reach up to about 68° of latitude); coarser tiles draw
+no containers.
 
 ## 8. Budgets and quality
 

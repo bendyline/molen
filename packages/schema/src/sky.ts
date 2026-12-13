@@ -98,6 +98,13 @@ const common = {
         .describe(
           'Sun elevation in degrees whose sunlit-ground brightness is kept as the sun climbs higher: above it, sun and sky light scale down together so a level surface in sun receives the same light, as a camera adapts its exposure. Omit for constant light, which renders midday ground brighter than its authored color.',
         ),
+      circumsolar: number
+        .min(0)
+        .max(0.9)
+        .optional()
+        .describe(
+          'Share of the daytime sky light on a level surface that comes from the bright sky around the Sun and is cast with the sunlight, default 0. Whatever shadows the Sun then shadows that sky too, as it does outdoors: level ground in sun receives the same light, while ground in a cast shadow and faces turned from the Sun keep 1 − circumsolar of the sky light (light from the sunlit ground below is kept). Full from 20° of sun elevation, none below 8°, and less as cloud dims the beam. A clear sky sends roughly half to two thirds of its light from around the Sun.',
+        ),
       castShadow: z
         .boolean()
         .optional()
@@ -252,6 +259,7 @@ export interface SkyAppearance {
     glowFill?: number;
     skyLightSaturation?: number;
     referenceElevation?: number;
+    circumsolar?: number;
     castShadow?: boolean;
   };
   dome?: { brightness?: number; nightBrightness?: number };

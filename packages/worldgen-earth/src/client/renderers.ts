@@ -26,6 +26,7 @@ import {
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
   type TerrainSemanticTileRenderer,
+  type TerrainSemanticTileSource,
   type TerrainStreetLight,
   type TerrainTransportationFeature,
   tagTerrainObject,
@@ -41,6 +42,8 @@ import {
   pointInPolygon,
   polygonBounds,
   renderedGroundSampler,
+  terrainPyramidTileCount,
+  terrainPyramidTileOrigin,
   transportKind,
   transportWidth,
   wgs84ToWorld,
@@ -95,6 +98,15 @@ import * as THREE from 'three';
 import { prepareAgricultureTile } from '../kernel/agriculture';
 import { buildingUseOf } from '../kernel/building-use';
 import { coarseBuildingTile } from '../kernel/coarse-buildings';
+import {
+  type ContainerFence,
+  type ContainerQuay,
+  type ContainerYardsAround,
+  containerYardsAround,
+  mayHoldContainerYard,
+  tileQuays,
+  tileYardFences,
+} from '../kernel/container-yards';
 import { distantBuildingLooks } from '../kernel/distant-looks';
 import { withDistrictLevels } from '../kernel/district-heights';
 import { isLandcoverDesignation } from '../kernel/labels';
@@ -165,6 +177,7 @@ const TUNNEL_OPENING_MARGIN = 3;
 /** Names of a tile's stand-in objects, by their box model (see worldgen's instanced-box.ts). */
 const STAND_IN_NAMES: Readonly<Record<string, string>> = {
   'builtin:box': 'boxes',
+  'builtin:box.containers': 'container-stacks',
   'builtin:box.walls': 'box-walls',
   'builtin:roof.gable': 'box-roofs',
   'builtin:roof.flat': 'flat-roofs',
@@ -330,6 +343,14 @@ export interface WorldgenRendererOptions {
    * street-trees.ts). Default true; false leaves them out (an A/B, or a host's own planting).
    */
   streetTrees?: boolean;
+  /**
+   * The feature tiles at every level, as the host's feature layers read them (terrain's
+   * `TerrainPackageSemanticLayers.featureTiles`), for what a finest tile reads of the eight
+   * around it: the quays and fences of a container yard across a tile edge (worldgen-earth's
+   * container-yards.ts). Read only for a tile that may hold yard (`mayHoldContainerYard`); without
+   * it a terminal stops at the tile edge beyond its quay. `setNeighbourTiles` sets it later.
+   */
+  neighbourTiles?: TerrainSemanticTileSource;
   atlas?: RegionAtlasDoc;
   regions?: RegionResolver;
   /** Must match a supplied worker's environment; content participates in tile cache keys. */
@@ -629,6 +650,11 @@ export interface WorldgenSemanticRenderers {
   supersede(bounds: readonly [number, number, number, number]): void;
   /** Rebuild resident architecture cooperatively, keeping the previous geometry until ready. */
   setQuality(quality: WorldgenQualityPreset): void;
+  /**
+   * The feature tiles a tile's neighbours are read from (see `WorldgenRendererOptions.neighbourTiles`),
+   * for a host whose tile source exists only after the renderers do. Set it before tiles are made.
+   */
+  setNeighbourTiles(source: TerrainSemanticTileSource | undefined): void;
   setCacheBudget(maxBytes: number): void;
   /** Call before walking collision with the camera in metric world coordinates. */
   updateInteriors(position: readonly [number, number, number]): void;
@@ -943,6 +969,7 @@ export function createWorldgenSemanticRenderers(
               environment: environmentHash,
               semantics: tileHash(request.tile),
               geometry: request.geom,
+              ...(request.yardsAround !== undefined ? { yards: request.yardsAround } : {}),
               // The drawn mesh the buildings stand on (see `surfaceResolution`).
               ...(request.surfaceResolution !== undefined
                 ? { surface: request.surfaceResolution }
@@ -959,6 +986,69 @@ export function createWorldgenSemanticRenderers(
         )
       : base;
 
+  // What the tiles around a finest tile that may hold container yard tell it (container-yards.ts):
+  // each neighbour's own `tileQuays` and public roads, worked out once per decoded tile and moved
+  // into the asking tile's frame, so the yard behind a quay across the edge is laid out on that
+  // tile's lattice and ends at its fence.
+  let neighbourTiles = options.neighbourTiles;
+  const yardFactsOfTile = new WeakMap<
+    TerrainSemanticTile,
+    { quays: ContainerQuay[]; fences: ContainerFence[] }
+  >();
+  const AROUND: ReadonlyArray<readonly [number, number]> = [
+    [-1, -1],
+    [0, -1],
+    [1, -1],
+    [-1, 0],
+    [1, 0],
+    [-1, 1],
+    [0, 1],
+    [1, 1],
+  ];
+  const NEVER = new AbortController().signal;
+  /** Whether a tile asks the tiles around it (`yardsAround`): a finest tile that may hold yard. */
+  const asksAround = (tile: TerrainSemanticTile, geom: TileGeometry): boolean =>
+    neighbourTiles !== undefined && geom.levelBelowMax === 0 && mayHoldContainerYard(tile);
+  async function yardsAround(
+    context: TerrainPyramidTileLayerContext,
+    geom: TileGeometry,
+  ): Promise<ContainerYardsAround | undefined> {
+    const source = neighbourTiles;
+    if (source === undefined) return undefined;
+    const { level, x, z } = context.address;
+    const count = terrainPyramidTileCount(level);
+    // Never cancelled with the tile that asked: its neighbours read the same tiles.
+    const loaded = await Promise.all(
+      AROUND.map(([dx, dz]) =>
+        x + dx < 0 || z + dz < 0 || x + dx >= count || z + dz >= count
+          ? undefined
+          : source.load({ level, x: x + dx, z: z + dz }, NEVER).catch(() => undefined),
+      ),
+    );
+    if (context.signal.aborted) return undefined;
+    // In the order of AROUND, whatever order the tiles arrived in, so the request is the same.
+    const neighbours: Array<{
+      geom: TileGeometry;
+      quays: ContainerQuay[];
+      fences: ContainerFence[];
+    }> = [];
+    loaded.forEach((neighbour, index) => {
+      if (neighbour === undefined) return;
+      const [dx, dz] = AROUND[index] as readonly [number, number];
+      const address = { level, x: x + dx, z: z + dz };
+      // The geometry the neighbour's own request has (geometryFor its context).
+      const origin = terrainPyramidTileOrigin(context.pyramid, address);
+      const at: TileGeometry = { ...geom, ...address, originX: origin[0], originZ: origin[1] };
+      let facts = yardFactsOfTile.get(neighbour);
+      if (facts === undefined) {
+        facts = { quays: tileQuays(neighbour, at), fences: tileYardFences(neighbour, at) };
+        yardFactsOfTile.set(neighbour, facts);
+      }
+      neighbours.push({ geom: at, ...facts });
+    });
+    return containerYardsAround(geom, neighbours);
+  }
+
   async function generate(
     tile: TerrainSemanticTile,
     context: TerrainPyramidTileLayerContext,
@@ -972,6 +1062,9 @@ export function createWorldgenSemanticRenderers(
     const geom = geometryFor(context, metersPerUnit);
     const started = now();
     const focused = features.buildings ? focusFor(context) : undefined;
+    // Awaited only by a tile that asks: the rest start generating at once, as before.
+    const around = asksAround(tile, geom) ? await yardsAround(context, geom) : undefined;
+    if (context.signal.aborted) return undefined;
     const input: WorldgenGenerateRequest = {
       tile,
       geom,
@@ -999,6 +1092,7 @@ export function createWorldgenSemanticRenderers(
       ...(options.compact === true ? { keep: COMPACT_SCATTER_KEEP } : {}),
       ...(context.priority !== undefined ? { priority: context.priority } : {}),
       ...(focused !== undefined ? { focus: focused } : {}),
+      ...(around !== undefined ? { yardsAround: around } : {}),
     };
     // Buildings chosen round a viewer are theirs alone: the next step chooses again, so a cached
     // copy would never be read, only held.
@@ -2629,6 +2723,9 @@ export function createWorldgenSemanticRenderers(
         ...(models !== undefined ? { maxTreesPerTile: 0 } : {}),
         // Unmapped ground between a dense block's buildings is paving, not the habitat's lawn.
         urbanGround: {},
+        // An airport's outline is grass in its runway strips and beyond the field, and paving
+        // only round mapped aprons and built ground (terrain's `TerrainAirfieldGround`).
+        airfieldGround: {},
         ...options.landcover,
         ...(colors !== undefined ? { landcoverColors: colors } : {}),
         ...(regionalSurface?.detail !== undefined
@@ -2732,6 +2829,9 @@ export function createWorldgenSemanticRenderers(
   return {
     classification,
     humanFeatures,
+    setNeighbourTiles: (source): void => {
+      neighbourTiles = source;
+    },
     updateInteriors: (position): void => {
       interiors?.update(position);
       refocus(position);

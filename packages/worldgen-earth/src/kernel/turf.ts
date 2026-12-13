@@ -8,8 +8,10 @@
 import {
   landcoverAppearance,
   orderLandcover,
+  TERRAIN_AIRFIELD_GROUND_CLASSES,
   type TerrainSemanticTile,
   type TerrainTransportationFeature,
+  terrainAirfieldPaving,
   transportKind,
   transportWidth,
 } from '@bendyline/molen-terrain/kernel';
@@ -212,5 +214,46 @@ export function turfRequestFromTile(
         radius,
       });
   }
+  clear.push(...airfieldPavingClear(tile, size));
   return { swards, ground, clear };
+}
+
+/** Paved share of airfield ground at or over which no airfield grass grows. */
+const AIRFIELD_PAVED = 0.5;
+
+/**
+ * The paved parts of an airport's outline, as the land cover paints them (terrain's
+ * `terrainAirfieldPaving`: aprons, their margins and built ground; runway strips and open ground
+ * stay grass), as rectangles to clear: one per run of paved cells in a row of its grid. Nothing
+ * for a tile without airfield ground.
+ */
+function airfieldPavingClear(tile: TerrainSemanticTile, size: number): ScatterExclusion[] {
+  if (!tile.landcover.some((f) => TERRAIN_AIRFIELD_GROUND_CLASSES.includes(landcoverAppearance(f))))
+    return [];
+  const paving = terrainAirfieldPaving(tile, size);
+  if (paving === undefined) return [];
+  const cell = size / paving.size;
+  const rects: ScatterExclusion[] = [];
+  for (let row = 0; row < paving.size; row++) {
+    let start = -1;
+    for (let col = 0; col <= paving.size; col++) {
+      const paved =
+        col < paving.size && (paving.cells[row * paving.size + col] as number) >= AIRFIELD_PAVED;
+      if (paved && start < 0) start = col;
+      else if (!paved && start >= 0) {
+        const [x0, x1, z0, z1] = [start * cell, col * cell, row * cell, (row + 1) * cell];
+        rects.push({
+          ring: [
+            [x0, z0],
+            [x1, z0],
+            [x1, z1],
+            [x0, z1],
+          ],
+          radius: 0,
+        });
+        start = -1;
+      }
+    }
+  }
+  return rects;
 }

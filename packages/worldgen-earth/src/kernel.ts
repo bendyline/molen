@@ -32,12 +32,17 @@ export {
 } from './kernel/business-names';
 export { associateBusinesses } from './kernel/businesses';
 export {
+  type ContainerFence,
   type ContainerQuay,
   type ContainerYardOptions,
   type ContainerYards,
+  type ContainerYardsAround,
   containerYards,
+  containerYardsAround,
+  mayHoldContainerYard,
   PORT_LAND_CLASSES,
   tileQuays,
+  tileYardFences,
 } from './kernel/container-yards';
 export type {
   EcologyArea,

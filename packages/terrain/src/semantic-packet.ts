@@ -42,6 +42,8 @@ export interface TerrainSemanticTilePacket {
   };
   /** Built-up evidence attached after the tile was packed (see deriveBuiltUpTerrainSemanticTilePacket). */
   builtUp?: TerrainBuiltUpCoverage;
+  /** Canopy evidence attached after the tile was packed, the same way (canopy-grid.ts). */
+  canopy?: TerrainBuiltUpCoverage;
 }
 
 /**
@@ -358,6 +360,7 @@ function readPacket(
     }
   }
   if (packet.builtUp !== undefined) tile.builtUp = packet.builtUp;
+  if (packet.canopy !== undefined) tile.canopy = packet.canopy;
   return tile;
 }
 
@@ -450,23 +453,32 @@ export function deriveOverzoomTerrainSemanticTilePacket(
 }
 
 /**
- * Remember a packet for `derived`, which is `base` with built-up evidence attached
- * (`TerrainSemanticTile.builtUp`): `base`'s packet and the evidence, a few dozen numbers. Without
- * it every tile of a package with a built-up grid would be cloned whole to each worker. Nothing is
- * remembered when `base` has no packet or anything else differs.
+ * Remember a packet for `derived`, which is `base` with evidence attached
+ * (`TerrainSemanticTile.builtUp`, `canopy`): `base`'s packet and the evidence, a few dozen
+ * numbers each. Without it every tile of a package with an evidence grid would be cloned whole to
+ * each worker. Nothing is remembered when `base` has no packet or anything else differs.
  */
 export function deriveBuiltUpTerrainSemanticTilePacket(
   base: TerrainSemanticTile,
   derived: TerrainSemanticTile,
 ): void {
-  if (derived === base || derived.builtUp === undefined || packets.has(derived)) return;
+  if (
+    derived === base ||
+    (derived.builtUp === undefined && derived.canopy === undefined) ||
+    packets.has(derived)
+  )
+    return;
   const packet = packets.get(base);
   if (packet === undefined) return;
   const before = base as unknown as Record<string, unknown>;
   const after = derived as unknown as Record<string, unknown>;
   for (const key of new Set([...Object.keys(before), ...Object.keys(after)]))
-    if (key !== 'builtUp' && before[key] !== after[key]) return;
-  packets.set(derived, { ...packet, builtUp: derived.builtUp });
+    if (key !== 'builtUp' && key !== 'canopy' && before[key] !== after[key]) return;
+  packets.set(derived, {
+    ...packet,
+    ...(derived.builtUp !== undefined ? { builtUp: derived.builtUp } : {}),
+    ...(derived.canopy !== undefined ? { canopy: derived.canopy } : {}),
+  });
 }
 
 /** A feature's own arrays and objects, and one level within them (lines, polygons, rings). */

@@ -61,6 +61,11 @@ export interface WorldgenGenerateRequest {
    * layer context's `priority`). A pool starts the most urgent waiting tile next.
    */
   priority?: () => number;
+  /**
+   * What the tiles around tell this tile's container yards, in its frame (container-yards.ts'
+   * `containerYardsAround`), so a yard whose quay lies in a neighbouring tile is laid out here too.
+   */
+  yardsAround?: SemanticAdapterOptions['yardsAround'];
 }
 
 /** Produces tile output somewhere: in a worker, in-thread, or from a cache in front of either. */
@@ -255,6 +260,7 @@ export function createWorldgenWorkerBridge(
         ...(request.tierOffset !== undefined ? { tierOffset: request.tierOffset } : {}),
         ...(request.keep !== undefined ? { keep: request.keep } : {}),
         ...(request.focus !== undefined ? { focus: request.focus } : {}),
+        ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
       };
       return new Promise((resolve, reject) => {
         const onAbort = (): void => {

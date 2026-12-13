@@ -54,6 +54,11 @@ export interface TerrainBuiltUpSource {
    * whole world.
    */
   bounds?: [number, number, number, number];
+  /**
+   * Several such boxes, for a dataset of separate areas (a development release of a few cities):
+   * a tile is covered when it overlaps any of them. Takes the place of `bounds`.
+   */
+  areas?: [number, number, number, number][];
 }
 
 export interface TerrainBuiltUpGrid {
@@ -70,8 +75,32 @@ export interface TerrainBuiltUpGrid {
 }
 
 export function decodeBuiltUpGrid(grid: TerrainBuiltUpGrid): Uint8Array {
+  return decodeTerrainShareGrid(grid, 'molen/built-up-grid@1', 'built-up');
+}
+
+/**
+ * The shape every share grid shares (built-up evidence here, canopy evidence in canopy-grid.ts):
+ * one XYZ tile at one level, `resolution` cells across, whole percents run-length encoded.
+ */
+export interface TerrainShareGrid {
+  format: string;
+  level: number;
+  x: number;
+  z: number;
+  resolution: number;
+  source: string;
+  year: number;
+  runs: number[];
+}
+
+/** Decode a share grid of the given format into its cells; throws `Invalid <label> grid` otherwise. */
+export function decodeTerrainShareGrid(
+  grid: TerrainShareGrid,
+  format: string,
+  label: string,
+): Uint8Array {
   if (
-    grid.format !== 'molen/built-up-grid@1' ||
+    grid.format !== format ||
     !Number.isInteger(grid.resolution) ||
     grid.resolution < 1 ||
     grid.resolution > 256 ||
@@ -93,7 +122,7 @@ export function decodeBuiltUpGrid(grid: TerrainBuiltUpGrid): Uint8Array {
     grid.runs.length % 2 !== 0 ||
     grid.runs.length > 2 * grid.resolution * grid.resolution
   )
-    throw new Error('Invalid built-up grid');
+    throw new Error(`Invalid ${label} grid`);
   const cells = new Uint8Array(grid.resolution * grid.resolution);
   let offset = 0;
   for (let i = 0; i < grid.runs.length; i += 2) {
@@ -109,42 +138,46 @@ export function decodeBuiltUpGrid(grid: TerrainBuiltUpGrid): Uint8Array {
       percent > 100 ||
       offset + count > cells.length
     )
-      throw new Error('Invalid built-up RLE');
+      throw new Error(`Invalid ${label} RLE`);
     cells.fill(percent, offset, offset + count);
     offset += count;
   }
-  if (offset !== cells.length) throw new Error('Incomplete built-up RLE');
+  if (offset !== cells.length) throw new Error(`Incomplete ${label} RLE`);
   return cells;
 }
 
-/** Whether a tile lies in the area a built-up source covers (any overlap with its bounds). */
+/**
+ * Whether a tile lies in the area a built-up source covers: any overlap with its `bounds`, or
+ * with one of its `areas`.
+ */
 export function terrainBuiltUpCovers(
-  source: Pick<TerrainBuiltUpSource, 'bounds'>,
+  source: Pick<TerrainBuiltUpSource, 'bounds' | 'areas'>,
   address: TerrainPyramidTileAddress,
 ): boolean {
-  if (source.bounds === undefined) return true;
+  const boxes = source.areas ?? (source.bounds !== undefined ? [source.bounds] : undefined);
+  if (boxes === undefined) return true;
   const n = 2 ** address.level;
   const longitude = (x: number): number => (x / n) * 360 - 180;
   const latitude = (z: number): number =>
     (Math.atan(Math.sinh(Math.PI * (1 - (2 * z) / n))) * 180) / Math.PI;
-  const [west, south, east, north] = source.bounds;
-  return (
-    longitude(address.x + 1) > west &&
-    longitude(address.x) < east &&
-    latitude(address.z) > south &&
-    latitude(address.z + 1) < north
+  return boxes.some(
+    ([west, south, east, north]) =>
+      longitude(address.x + 1) > west &&
+      longitude(address.x) < east &&
+      latitude(address.z) > south &&
+      latitude(address.z + 1) < north,
   );
 }
 
 /**
  * The part of a built-up grid lying over a tile at the grid's level or finer, or undefined when
  * the grid is not the tile's ancestor. `cells` is `decodeBuiltUpGrid(grid)`, for a caller that
- * keeps it.
+ * keeps it (any share grid's decoded cells: canopy-grid.ts reuses this).
  */
 export function terrainBuiltUpCoverage(
   address: TerrainPyramidTileAddress,
-  grid: TerrainBuiltUpGrid,
-  cells: Uint8Array = decodeBuiltUpGrid(grid),
+  grid: TerrainShareGrid,
+  cells: Uint8Array = decodeBuiltUpGrid(grid as TerrainBuiltUpGrid),
 ): TerrainBuiltUpCoverage | undefined {
   const factor = 2 ** (address.level - grid.level);
   if (

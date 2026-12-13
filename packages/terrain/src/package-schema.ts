@@ -101,6 +101,48 @@ const coordinateSpace = z.discriminatedUnion('kind', [
   }),
 ]);
 
+/** A share grid's source (built-up or canopy evidence): XYZ JSON documents at one level. */
+function shareGridSource(label: string, missing: string) {
+  return z.strictObject({
+    urlTemplate: z
+      .string()
+      .min(1)
+      .refine(
+        (url) => ['{z}', '{x}', '{y}'].every((part) => url.includes(part)),
+        'Expected XYZ URL template',
+      )
+      .describe(
+        `Versioned ${label} JSON tile URL, relative to this package or absolute; {z}/{x}/{y} placeholders.`,
+      ),
+    level: z
+      .int()
+      .min(0)
+      .max(20)
+      .describe('Single stored XYZ level; finer tiles read the part of their ancestor grid.'),
+    source: z.string().min(1).describe('Pinned dataset identity, checked against every tile.'),
+    year: z.int().min(1900).max(2200).describe('Observation year.'),
+    maxTileBytes: z
+      .int()
+      .min(1024)
+      .max(1048576)
+      .describe('Uncompressed download bound; default 131072 bytes.')
+      .optional(),
+    bounds: z
+      .tuple([z.number(), z.number(), z.number(), z.number()])
+      .describe(
+        `[west, south, east, north] in degrees the dataset covers. Inside it a missing tile means ${missing}; outside it nothing is known. Default: the whole world.`,
+      )
+      .optional(),
+    areas: z
+      .array(z.tuple([z.number(), z.number(), z.number(), z.number()]))
+      .min(1)
+      .describe(
+        'Several [west, south, east, north] boxes for a dataset of separate areas, in place of bounds: a tile is covered when it overlaps any.',
+      )
+      .optional(),
+  });
+}
+
 const terrainPackageSchema = z.strictObject({
   format: z
     .literal('molen/terrain-package@1')
@@ -140,40 +182,14 @@ const terrainPackageSchema = z.strictObject({
       'Optional global or regional agricultural retrieval dataset; missing tiles retain basemap/fallback crops. Include its license in attribution.',
     )
     .optional(),
-  builtUp: z
-    .strictObject({
-      urlTemplate: z
-        .string()
-        .min(1)
-        .refine(
-          (url) => ['{z}', '{x}', '{y}'].every((part) => url.includes(part)),
-          'Expected XYZ URL template',
-        )
-        .describe(
-          'Versioned built-up JSON tile URL, relative to this package or absolute; {z}/{x}/{y} placeholders.',
-        ),
-      level: z
-        .int()
-        .min(0)
-        .max(20)
-        .describe('Single stored XYZ level; finer tiles read the part of their ancestor grid.'),
-      source: z.string().min(1).describe('Pinned dataset identity, checked against every tile.'),
-      year: z.int().min(1900).max(2200).describe('Observation year.'),
-      maxTileBytes: z
-        .int()
-        .min(1024)
-        .max(1048576)
-        .describe('Uncompressed download bound; default 131072 bytes.')
-        .optional(),
-      bounds: z
-        .tuple([z.number(), z.number(), z.number(), z.number()])
-        .describe(
-          '[west, south, east, north] in degrees the dataset covers. Inside it a missing tile means nothing is built; outside it nothing is known. Default: the whole world.',
-        )
-        .optional(),
-    })
+  builtUp: shareGridSource('built-up', 'nothing is built')
     .describe(
       'Optional built-up evidence: the share of the ground under buildings by a source other than the map footprints. Generators invent buildings only where it exceeds what the footprints cover. Include its license in attribution.',
+    )
+    .optional(),
+  canopy: shareGridSource('canopy', 'no canopy was observed')
+    .describe(
+      'Optional canopy evidence (molen/canopy-grid@1): the share of the ground under tree canopy, observed from above. Street trees plant a street only where canopy was seen along it, and a town centre street as a row where the canopy says so. Include its license in attribution.',
     )
     .optional(),
   version: z.string().min(1).describe("Package version string, e.g. '2026.08'."),

@@ -28,7 +28,12 @@ import {
   terrainPaintBeneath,
   WIRE_PIECES,
 } from './linear-features';
-import { TERRAIN_PAVING_TONE, terrainPavingAreaTone, terrainPavingTone } from './paving-tone';
+import {
+  TERRAIN_PAVING_TONE,
+  terrainPavingAreaTone,
+  terrainPavingTone,
+  terrainRoadPavingTone,
+} from './paving-tone';
 import { normalizeRing, pointInPolygon, polygonBounds } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { isTerrainMonorail } from './rail-features';
@@ -322,6 +327,29 @@ export function createTerrainSurfaceObject(
   const pavingStops = style.pavingTone ?? TERRAIN_PAVING_TONE;
   const roadTone = (x: number, z: number): number =>
     terrainPavingTone(context.origin[0] + x, context.origin[1] + z, pavingStops);
+  // Each road's own tones: its class's stretch and spread (a freeway changes tone about every
+  // kilometre, a side street every block), seeded by its name or ref (paving-tone.ts).
+  const roadTones = new Map<SurfaceRoad, (x: number, z: number) => number>();
+  const toneFor = (road: SurfaceRoad): ((x: number, z: number) => number) => {
+    let tone = roadTones.get(road);
+    if (!tone) {
+      const importance = roadImportance(road);
+      const key = road.feature.name ?? road.feature.ref;
+      tone = (x, z) =>
+        terrainRoadPavingTone(
+          context.origin[0] + x,
+          context.origin[1] + z,
+          pavingStops,
+          importance,
+          key,
+        );
+      roadTones.set(road, tone);
+    }
+    return tone;
+  };
+  // What a road mark fades into: the stretch of the road it is painted on (`toneFor` the arm's
+  // road while a junction's marks are drawn), else the unnamed street tone.
+  let markTone = roadTone;
   const group = new THREE.Group();
   group.name = 'semantic:surfaces';
   // Draped over the ground: receives sun shadows, never casts them onto itself.
@@ -888,7 +916,7 @@ export function createTerrainSurfaceObject(
       filter,
       // Markings fade into the stretch of road they lie on, at its tone.
       ...(spec.surface === TERRAIN_SURFACE_KIND.paint && spec.beneath === roadBeneath
-        ? { tone: roadTone }
+        ? { tone: toneFor(road) }
         : {}),
       ...(bridgeProfiles.has(road)
         ? { heightAt: bridgeProfiles.get(road), followGrid: !road.feature.bridge }
@@ -1143,7 +1171,7 @@ export function createTerrainSurfaceObject(
   for (const circle of network.turningCircles) {
     const start = roads.vertexCount;
     const color = new THREE.Color(style.road).multiplyScalar(
-      roadTone(circle.center[0], circle.center[1]),
+      toneFor(circle.road)(circle.center[0], circle.center[1]),
     );
     const ring = circle.outline;
     for (let i = 0; i < ring.length; i++)
@@ -1221,7 +1249,7 @@ export function createTerrainSurfaceObject(
         ...clipPath,
         heightAt: bridgeProfiles.get(road),
         followGrid: !road.feature.bridge,
-        ...(surface === TERRAIN_SURFACE_KIND.road ? { tone: roadTone } : {}),
+        ...(surface === TERRAIN_SURFACE_KIND.road ? { tone: toneFor(road) } : {}),
       },
     );
     // Draw only the exposed shoulder edges, avoiding a second sheet beneath the asphalt. They
@@ -1248,7 +1276,7 @@ export function createTerrainSurfaceObject(
             heightAt: bridgeProfiles.get(road),
             followGrid: !road.feature.bridge,
             // A freeway's paved shoulder is resurfaced with its lanes.
-            ...(road.kind === 'motorway' && !road.unpaved ? { tone: roadTone } : {}),
+            ...(road.kind === 'motorway' && !road.unpaved ? { tone: toneFor(road) } : {}),
           },
         );
     if (!detailed) continue;
@@ -1759,7 +1787,7 @@ export function createTerrainSurfaceObject(
       undefined,
       stroke,
       0,
-      terrainPaintBeneath(roadBeneath, roadTone(cx, cz)),
+      terrainPaintBeneath(roadBeneath, markTone(cx, cz)),
     );
   };
   /**
@@ -1810,6 +1838,7 @@ export function createTerrainSurfaceObject(
       for (const arm of node.arms) {
         const x = arm.x,
           z = arm.z;
+        markTone = toneFor(arm.road);
         const lift = arm.road.elevation + arm.road.stack + 0.055;
         const oneway = arm.road.feature.oneway === true;
         const stopped = control?.stops.has(arm) === true;

@@ -53,7 +53,7 @@ import {
   buildingNightRow,
 } from './building-use';
 import { applyBusinessAppearance, associateBusinesses } from './businesses';
-import { containerYards } from './container-yards';
+import { type ContainerYardsAround, containerYards } from './container-yards';
 import { distantBuildingLooks } from './distant-looks';
 import {
   DEFAULT_GUESS_STOREYS,
@@ -159,6 +159,12 @@ export interface SemanticAdapterOptions {
    * ride on the surface a viewer sees. Defaults to the Earth view's.
    */
   water?: FloatingHomeWater;
+  /**
+   * What the tiles around this one tell its container yards, in its frame (container-yards.ts'
+   * `containerYardsAround`: their quays and public roads): yard here whose quay lies in a
+   * neighbouring tile is laid out too.
+   */
+  yardsAround?: ContainerYardsAround;
 }
 
 export interface SemanticBatch extends WorldgenBatchInput {
@@ -886,12 +892,13 @@ export function semanticTileToBatch(
     scatterEnvironment?.doc ??
     (scatterId !== undefined ? options.pack.scatters[scatterId] : undefined);
   // Container stacks and quay cranes where a port's yard is (container-yards.ts): laid out from
-  // the mapped tile alone, so a building request and a scatter-only one agree on the blocks the
-  // plants keep off. Stacks take at most two fifths of the tile's instances, ahead of its plants.
+  // the mapped tile and the quays around it, which a host passes to both, so a building request
+  // and a scatter-only one agree on the blocks the plants keep off. Stacks take at most two fifths of the tile's instances, ahead of its plants.
   const yards = containerYards(mappedTile, geom, {
     ...(options.budgets?.maxInstances !== undefined
       ? { maxStacks: Math.floor(options.budgets.maxInstances * 0.4) }
       : {}),
+    ...(options.yardsAround !== undefined ? { around: options.yardsAround } : {}),
   });
   let scatter: ScatterRequest | undefined;
   if (options.features?.scatter !== false && scatterDoc !== undefined) {

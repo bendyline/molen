@@ -3210,6 +3210,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               })(),
             });
             layers = semantic.layers;
+            // Container yards across a tile edge read the quays of the tiles around (worldgen's
+            // container-yards.ts), from the feature tiles the layers already share.
+            worldgen?.setNeighbourTiles(semantic.featureTiles);
             roadGrading = semantic.roadGrading;
             waterStages = semantic.waterStages;
             const { landcover, features, buildingDetail } = semantic.semantics;

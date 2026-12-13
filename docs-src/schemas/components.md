@@ -2027,6 +2027,12 @@ Required: none
                   "minimum": 1,
                   "maximum": 90
                 },
+                "circumsolar": {
+                  "description": "Share of the daytime sky light on a level surface that comes from the bright sky around the Sun and is cast with the sunlight, default 0. Whatever shadows the Sun then shadows that sky too, as it does outdoors: level ground in sun receives the same light, while ground in a cast shadow and faces turned from the Sun keep 1 − circumsolar of the sky light (light from the sunlit ground below is kept). Full from 20° of sun elevation, none below 8°, and less as cloud dims the beam. A clear sky sends roughly half to two thirds of its light from around the Sun.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.9
+                },
                 "castShadow": {
                   "description": "Sun shadows; also requires environment.shadows. Default true.",
                   "type": "boolean"
@@ -2297,6 +2303,12 @@ Required: none
                   "type": "number",
                   "minimum": 1,
                   "maximum": 90
+                },
+                "circumsolar": {
+                  "description": "Share of the daytime sky light on a level surface that comes from the bright sky around the Sun and is cast with the sunlight, default 0. Whatever shadows the Sun then shadows that sky too, as it does outdoors: level ground in sun receives the same light, while ground in a cast shadow and faces turned from the Sun keep 1 − circumsolar of the sky light (light from the sunlit ground below is kept). Full from 20° of sun elevation, none below 8°, and less as cloud dims the beam. A clear sky sends roughly half to two thirds of its light from around the Sun.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.9
                 },
                 "castShadow": {
                   "description": "Sun shadows; also requires environment.shadows. Default true.",

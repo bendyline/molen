@@ -3,6 +3,11 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { describe, expect, it } from 'vitest';
 import {
+  CONTAINER_PAINTS,
+  containerStackMaterial,
+  TIER_OVER_WIDTH,
+} from '../../src/client/container-stacks';
+import {
   boxWallsGeometry,
   buildingBoxGeometry,
   createInstancedPlacements,
@@ -277,6 +282,65 @@ describe('building stand-ins', () => {
     // Disposing the base disposes its storeyed copy.
     let disposed = false;
     storeyed.addEventListener('dispose', () => {
+      disposed = true;
+    });
+    base.dispose();
+    expect(disposed).toBe(true);
+  });
+});
+
+describe('container stacks', () => {
+  it('are unit boxes drawn with tiers, rails and doors in their own material', () => {
+    expect(buildingBoxGeometry('builtin:box.containers')).toBe(unitBoxGeometry());
+    const base = new THREE.MeshLambertMaterial({ vertexColors: true });
+    // A stack three tiers high: width one container's, height three tiers.
+    const data = new Float32Array(PLACEMENT_STRIDE).fill(1);
+    data[4] = 2.44;
+    data[5] = 3 * 2.44 * TIER_OVER_WIDTH;
+    data[6] = 12.19;
+    const stack = createInstancedPlacements(
+      {
+        setId: 'mapped:builtin:box.containers',
+        modelRef: 'builtin:box.containers',
+        count: 1,
+        data,
+      },
+      unitBoxGeometry(),
+      base,
+    );
+    const crate = createInstancedPlacements(
+      { setId: 'mapped:builtin:box', modelRef: 'builtin:box', count: 1, data },
+      unitBoxGeometry(),
+      base,
+    );
+    const drawn = stack.material as THREE.Material;
+    expect(drawn).not.toBe(base);
+    expect(containerStackMaterial(base)).toBe(drawn);
+    expect(crate.material).toBe(base);
+    expect(drawn.customProgramCacheKey()).toBe(`${base.customProgramCacheKey()}|containers`);
+    const shader = {
+      uniforms: {},
+      vertexShader: 'void main() {\n#include <begin_vertex>\n}',
+      fragmentShader: 'void main() {\n#include <color_fragment>\n}',
+    } as unknown as THREE.WebGLProgramParametersWithUniforms;
+    drawn.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(shader.vertexShader).toContain('vMolenStack = vec4(');
+    // The tier count comes from the instance's proportions; a paint per lower tier.
+    expect(shader.vertexShader).toContain('molenStackTiers');
+    expect(shader.fragmentShader).toContain('diffuseColor.rgb *= shade;');
+    for (const [r] of CONTAINER_PAINTS) expect(r).toBeGreaterThan(0);
+    // A shader without the chunks is left alone; a node material is not wrapped.
+    const bare = {
+      uniforms: {},
+      vertexShader: 'void main() {}',
+      fragmentShader: 'void main() {}',
+    } as unknown as THREE.WebGLProgramParametersWithUniforms;
+    drawn.onBeforeCompile(bare, {} as THREE.WebGLRenderer);
+    expect(bare.fragmentShader).toBe('void main() {}');
+    const node = Object.assign(new THREE.MeshBasicMaterial(), { isNodeMaterial: true });
+    expect(containerStackMaterial(node)).toBe(node);
+    let disposed = false;
+    drawn.addEventListener('dispose', () => {
       disposed = true;
     });
     base.dispose();

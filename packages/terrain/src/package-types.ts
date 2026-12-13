@@ -1,5 +1,6 @@
 import type { TerrainAgricultureSource } from './agriculture-grid';
 import type { TerrainBuiltUpSource } from './built-up-grid';
+import type { TerrainCanopySource } from './canopy-grid';
 import type { TerrainLayer } from './descriptor-types';
 import type { TerrainPyramidTileAddress } from './pyramid-types';
 import type { TerrainSemanticTile } from './semantic-types';
@@ -106,6 +107,8 @@ export interface TerrainPackageDescriptor {
   agriculture?: TerrainAgricultureSource;
   /** Built-up evidence beside the map's footprints (built-up-grid.ts). */
   builtUp?: TerrainBuiltUpSource;
+  /** Observed tree canopy, which street trees read to tell planted streets from bare ones (canopy-grid.ts). */
+  canopy?: TerrainCanopySource;
   preset?: '1gb' | '5gb' | '20gb';
   attribution: TerrainPackageAttribution[];
   provenance: {

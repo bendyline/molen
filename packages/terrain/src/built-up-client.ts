@@ -25,8 +25,10 @@
 import {
   decodeBuiltUpGrid,
   emptyTerrainBuiltUpCoverage,
+  type TerrainBuiltUpCoverage,
   type TerrainBuiltUpGrid,
   type TerrainBuiltUpSource,
+  type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
@@ -39,11 +41,49 @@ import {
 } from './semantic-types';
 
 interface LoadedGrid {
-  grid: TerrainBuiltUpGrid;
+  grid: TerrainShareGrid;
   cells: Uint8Array;
 }
 
+/**
+ * What one kind of share grid needs from the shared enricher: how to name it in errors and
+ * content hashes, decode a document, and attach a coverage to a tile (canopy-client.ts is the
+ * other kind). A covered area with no document reads as `emptyTerrainBuiltUpCoverage`: a zero
+ * share everywhere.
+ */
+export interface TerrainShareGridKind {
+  /** Lower-case name for errors and the content hash, e.g. `built-up`, `canopy`. */
+  label: string;
+  /** The content-hash key, e.g. `builtUp`. */
+  hashKey: string;
+  decode(grid: TerrainShareGrid): Uint8Array;
+  attach(tile: TerrainSemanticTile, coverage: TerrainBuiltUpCoverage): TerrainSemanticTile;
+}
+
 export function createBuiltUpTileEnricher(
+  source: TerrainBuiltUpSource,
+  baseUrl?: string | URL,
+  options: { fetch?: typeof fetch; onError?: (error: Error) => void } = {},
+): (base: TerrainSemanticTileSource) => TerrainSemanticTileSource {
+  return createTerrainShareGridTileEnricher(
+    {
+      label: 'built-up',
+      hashKey: 'builtUp',
+      decode: (grid) => decodeBuiltUpGrid(grid as TerrainBuiltUpGrid),
+      attach: withTerrainBuiltUp,
+    },
+    source,
+    baseUrl,
+    options,
+  );
+}
+
+/**
+ * The enricher behind every share grid (built-up and canopy evidence): bounded, shared downloads
+ * of a source's documents and the part of each over a tile, attached with `kind.attach`.
+ */
+export function createTerrainShareGridTileEnricher(
+  kind: TerrainShareGridKind,
   source: TerrainBuiltUpSource,
   baseUrl?: string | URL,
   options: { fetch?: typeof fetch; onError?: (error: Error) => void } = {},
@@ -61,13 +101,17 @@ export function createBuiltUpTileEnricher(
       (!Number.isInteger(source.maxTileBytes) ||
         source.maxTileBytes < 1 ||
         source.maxTileBytes > 1_048_576)) ||
-    (source.bounds !== undefined &&
-      (source.bounds.length !== 4 ||
-        source.bounds.some((value) => !Number.isFinite(value)) ||
-        !(source.bounds[2] > source.bounds[0]) ||
-        !(source.bounds[3] > source.bounds[1])))
+    [...(source.bounds !== undefined ? [source.bounds] : []), ...(source.areas ?? [])].some(
+      (box) =>
+        !Array.isArray(box) ||
+        box.length !== 4 ||
+        box.some((value) => !Number.isFinite(value)) ||
+        !(box[2] > box[0]) ||
+        !(box[3] > box[1]),
+    ) ||
+    (source.areas !== undefined && (!Array.isArray(source.areas) || source.areas.length === 0))
   )
-    throw new Error('Invalid built-up source descriptor');
+    throw new Error(`Invalid ${kind.label} source descriptor`);
   const fetcher = options.fetch ?? fetch;
   // undefined: the source has no document there. null: the download failed.
   const cache = new Map<string, Promise<LoadedGrid | undefined | null>>();
@@ -87,13 +131,13 @@ export function createBuiltUpTileEnricher(
       headers: { Accept: 'application/json' },
     });
     if (response.status === 404 || response.status === 204) return undefined;
-    if (!response.ok) throw new Error(`Built-up tile ${key}: HTTP ${response.status}`);
+    if (!response.ok) throw new Error(`${kind.label} tile ${key}: HTTP ${response.status}`);
     if (Number(response.headers.get('content-length') ?? 0) > limit) {
       await response.body?.cancel();
-      throw new Error('Built-up tile exceeds byte budget');
+      throw new Error(`${kind.label} tile exceeds byte budget`);
     }
     const reader = response.body?.getReader();
-    if (!reader) throw new Error('Empty built-up response');
+    if (!reader) throw new Error(`Empty ${kind.label} response`);
     let bytes = 0;
     const chunks: Uint8Array[] = [];
     while (true) {
@@ -102,7 +146,7 @@ export function createBuiltUpTileEnricher(
       bytes += next.value.length;
       if (bytes > limit) {
         await reader.cancel();
-        throw new Error('Built-up tile exceeds byte budget');
+        throw new Error(`${kind.label} tile exceeds byte budget`);
       }
       chunks.push(next.value);
     }
@@ -112,8 +156,8 @@ export function createBuiltUpTileEnricher(
       buffer.set(chunk, offset);
       offset += chunk.length;
     }
-    const grid = JSON.parse(new TextDecoder().decode(buffer)) as TerrainBuiltUpGrid;
-    const cells = decodeBuiltUpGrid(grid);
+    const grid = JSON.parse(new TextDecoder().decode(buffer)) as TerrainShareGrid;
+    const cells = kind.decode(grid);
     if (
       grid.level !== source.level ||
       grid.x !== x ||
@@ -121,7 +165,7 @@ export function createBuiltUpTileEnricher(
       grid.source !== source.source ||
       grid.year !== source.year
     )
-      throw new Error('Built-up tile identity/provenance mismatch');
+      throw new Error(`${kind.label} tile identity/provenance mismatch`);
     return { grid, cells };
   };
   // One enriched tile per base tile: readers ask again and some keep what they derived by tile.
@@ -164,14 +208,14 @@ export function createBuiltUpTileEnricher(
           ? emptyTerrainBuiltUpCoverage(source)
           : terrainBuiltUpCoverage(address, loaded.grid, loaded.cells);
       if (coverage === undefined) return tile;
-      const enriched = withTerrainBuiltUp(tile, coverage);
+      const enriched = kind.attach(tile, coverage);
       enrichedTiles.set(tile, enriched);
       // Keyed by the base tile's content and the grid's checked identity, as agriculture is.
       const hash = terrainSemanticTileContentHash(tile);
       if (hash !== undefined)
         setTerrainSemanticTileContentHash(
           enriched,
-          `${hash}|builtUp:${source.source}@${source.year}:${loaded === undefined ? 'none' : `${source.level}/${x}/${z}`}>${address.level}/${address.x}/${address.z}`,
+          `${hash}|${kind.hashKey}:${source.source}@${source.year}:${loaded === undefined ? 'none' : `${source.level}/${x}/${z}`}>${address.level}/${address.x}/${address.z}`,
         );
       return enriched;
     },

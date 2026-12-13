@@ -178,13 +178,20 @@ export type {
   TerrainTileArchive,
 } from './package-types';
 export {
+  TERRAIN_PAVED_AREA_TONE,
+  TERRAIN_PAVED_CHROMA,
+  TERRAIN_PAVING_CLASSES,
   TERRAIN_PAVING_FRESH,
   TERRAIN_PAVING_STRETCH,
   TERRAIN_PAVING_TONE,
   TERRAIN_PAVING_TURN,
+  terrainPavedAreaTone,
+  terrainPavedShare,
   terrainPavingAreaTone,
   terrainPavingFactor,
+  terrainPavingSalt,
   terrainPavingTone,
+  terrainRoadPavingTone,
 } from './paving-tone';
 export {
   createTerrainPyramidStream,
@@ -236,6 +243,7 @@ export {
   type DefaultTerrainSemanticRendererOptions,
   disposeTerrainSemanticObject,
   setTerrainWaterTime,
+  type TerrainAirfieldGround,
   type TerrainSemanticMeshMaterials,
   type TerrainSemanticMeshOptions,
   type TerrainSemanticPyramidLayerOptions,
@@ -398,15 +406,28 @@ export {
 export { createBuiltUpTileEnricher } from './built-up-client';
 export {
   decodeBuiltUpGrid,
+  decodeTerrainShareGrid,
   emptyTerrainBuiltUpCoverage,
   sampleTerrainBuiltUp,
   type TerrainBuiltUpCoverage,
   type TerrainBuiltUpGrid,
   type TerrainBuiltUpSource,
+  type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+export { createCanopyTileEnricher } from './canopy-client';
+export {
+  decodeCanopyGrid,
+  emptyTerrainCanopyCoverage,
+  sampleTerrainCanopy,
+  type TerrainCanopyCoverage,
+  type TerrainCanopyGrid,
+  type TerrainCanopySource,
+  terrainCanopyCoverage,
+  withTerrainCanopy,
+} from './canopy-grid';
 export {
   CLASSIFIED_COVER_CLASSES,
   createClassifiedCoverTileEnricher,

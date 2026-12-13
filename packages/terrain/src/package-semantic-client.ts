@@ -11,6 +11,7 @@ import { createAgricultureTileEnricher } from './agriculture-client';
 import { withoutTerrainBridgeOutlines } from './bridge-outlines';
 import { withPlausibleTerrainBuildingHeights } from './building-heights';
 import { createBuiltUpTileEnricher } from './built-up-client';
+import { createCanopyTileEnricher } from './canopy-client';
 import { createClassifiedCoverTileEnricher } from './classified-cover';
 import {
   createTerrainDetailRefresh,
@@ -198,6 +199,13 @@ export interface TerrainPackageSemanticLayers {
    * staged water.
    */
   waterStages?: TerrainWaterStages;
+  /**
+   * The feature tiles at the levels the layers read, decoded once and shared (the tiles road
+   * grading and tunnels read, before water staging and building detail join them), for a layer
+   * renderer that reads a tile's neighbours: `createTile` is handed the tile alone. Present when
+   * the package has feature tiles.
+   */
+  featureTiles?: TerrainPackageSemanticSource;
   /**
    * The coarsest level whose tiles read building or road detail, when either is on: a tile
    * `onDetailMissing` names is built into tiles at this level and finer.
@@ -495,6 +503,14 @@ export async function createTerrainPackageSemanticLayers(
     pkg.builtUp && geospatialXyz
       ? createBuiltUpTileEnricher(pkg.builtUp, options.baseUrl)
       : (source: TerrainPackageSemanticSource) => source;
+  // Canopy evidence rides on the same tiles too, after the built-up grid, so street trees read
+  // one tile whichever layer plants them (canopy-grid.ts).
+  const enrichCanopy =
+    pkg.canopy && geospatialXyz
+      ? createCanopyTileEnricher(pkg.canopy, options.baseUrl)
+      : (source: TerrainPackageSemanticSource) => source;
+  const enrichEvidence = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
+    enrichCanopy(enrichBuiltUp(source));
   // A bridge's mapped outline arrives as paved land (Protomaps files `man_made=bridge` as a
   // pedestrian area) and was paved on the ground under the deck. Dropped from the joined tiles
   // both visual layers read, so land colors, paved areas and scatter all go without it. A
@@ -511,7 +527,7 @@ export async function createTerrainPackageSemanticLayers(
       },
     });
   const enrich = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
-    enrichBuiltUp(prepare(source));
+    enrichEvidence(prepare(source));
   // Imagery-classified cover goes beneath everything else a classification tile holds, retrieved
   // agriculture cells included (they are finer evidence), so it is joined after them.
   const classifiedLevel =
@@ -560,7 +576,7 @@ export async function createTerrainPackageSemanticLayers(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'land-classification',
         category: 'classification',
-        source: enrichBuiltUp(enrichClassified(prepare(classificationSource))),
+        source: enrichEvidence(enrichClassified(prepare(classificationSource))),
         renderer:
           style.renderer ??
           createDefaultTerrainSemanticRenderer({
@@ -711,6 +727,7 @@ export async function createTerrainPackageSemanticLayers(
     layers,
     ...(grading ? { roadGrading: grading } : {}),
     ...(staging ? { waterStages: staging } : {}),
+    ...(unstagedFeatures !== undefined ? { featureTiles: unstagedFeatures } : {}),
     ...(detailMinLevel !== undefined ? { detailMinLevel } : {}),
     ...(refresher !== undefined ? { detailRefresh: refresher } : {}),
   };

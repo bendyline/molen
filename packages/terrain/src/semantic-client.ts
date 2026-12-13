@@ -6,6 +6,12 @@ import * as THREE from 'three';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
 import { agricultureRasterColor, appendAgricultureAttributes } from './agriculture-surface';
 import {
+  TERRAIN_AIRFIELD_GROUND_CLASSES,
+  type TerrainAirfieldPaving,
+  type TerrainAirfieldPavingOptions,
+  terrainAirfieldPaving,
+} from './airfield-ground';
+import {
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
@@ -39,6 +45,7 @@ import {
 } from './landcover-raster';
 import { visibleLandcoverPolygons } from './landcover-surface';
 import { appendTerrainSurfaceArea, TerrainSurfaceMeshBuilder } from './linear-features';
+import { terrainPavedAreaTone, terrainPavedShare } from './paving-tone';
 import {
   clampBounds,
   convexTrianglePieces,
@@ -677,6 +684,23 @@ export interface TerrainUrbanGround {
   coverage?: TerrainBuildingCoverage;
 }
 
+/**
+ * Airfield ground (`TerrainSemanticMeshOptions.airfieldGround`): an airport's outline class is
+ * painted as paving where aircraft park and taxi and as grass elsewhere, by the paved share
+ * `terrainAirfieldPaving` decides (runway strips grass; mapped aprons, their margins, built
+ * ground and, beyond a runway's infield, the ground along taxiways paved; the rest grass). The paved part takes the class's own color where the palette
+ * names it (else the palette's `pavement`), the rest the color of `grass`.
+ */
+export interface TerrainAirfieldGround extends TerrainAirfieldPavingOptions {
+  /** Appearance whose color (and ground detail) the unpaved part takes; default `grass`. */
+  grass?: string;
+  /**
+   * Precomputed paved share, for a tile whose ways and buildings are not at hand (a land cover
+   * worker). Default `terrainAirfieldPaving` of the tile being painted.
+   */
+  paving?: TerrainAirfieldPaving;
+}
+
 export interface TerrainWaterFeatureStyle {
   /** Absolute rendered water elevation in the terrain frame. Used for polygon surfaces. */
   elevation?: number;
@@ -718,6 +742,12 @@ export interface TerrainSemanticMeshOptions {
    * block between its buildings reads as paving while suburban lawns stay green.
    */
   urbanGround?: TerrainUrbanGround;
+  /**
+   * Airfield ground (see `TerrainAirfieldGround`): an `aerodrome` outline painted as grass in its
+   * runway strips and wherever nothing paved is evidenced, and as paving round mapped aprons and
+   * built ground. Omitted, an airfield class takes one color, like any other.
+   */
+  airfieldGround?: TerrainAirfieldGround;
   treesPerSquareKilometer?: number;
   maxTreesPerTile?: number;
   maxTreeSlope?: number;
@@ -1108,8 +1138,19 @@ interface LandcoverPaint {
 }
 
 /**
+ * `color` under a mapped area's paving tone (`terrainPavedAreaTone`), as much as its chroma lets
+ * it (`terrainPavedShare`): `color` itself when it takes none, else `out`.
+ */
+function pavedAreaColor(color: THREE.Color, tone: number, out: THREE.Color): THREE.Color {
+  if (tone === 1) return color;
+  const share = terrainPavedShare(color.r, color.g, color.b);
+  return share > 0 ? out.copy(color).multiplyScalar(tone ** share) : color;
+}
+
+/**
  * How each feature of `tile` is colored: its class or crop color, a world-space palette area's in
- * its place, and built-up ground blended toward paving. Shared by the draped mesh and the raster.
+ * its place, one tone per mapped paved area, and built-up ground blended toward paving. Shared by
+ * the draped mesh and the raster.
  */
 function landcoverPainter(
   tile: TerrainSemanticTile,
@@ -1127,6 +1168,16 @@ function landcoverPainter(
   );
   const urbanFrom = urban?.from ?? TERRAIN_URBAN_GROUND_COVERAGE.from;
   const urbanFull = Math.max(urbanFrom + 0.01, urban?.full ?? TERRAIN_URBAN_GROUND_COVERAGE.full);
+  const airfield = options.airfieldGround;
+  const airfieldClasses = new Set(airfield?.classes ?? TERRAIN_AIRFIELD_GROUND_CLASSES);
+  // Made on first use: most tiles hold no airfield.
+  let airfieldPaving: TerrainAirfieldPaving | undefined | null = airfield?.paving;
+  const pavingOf = (): TerrainAirfieldPaving | undefined => {
+    if (airfieldPaving === undefined)
+      airfieldPaving =
+        (airfield && terrainAirfieldPaving(tile, context.tileSize, airfield)) ?? null;
+    return airfieldPaving ?? undefined;
+  };
   return (feature) => {
     const appearance = landcoverAppearance(feature);
     const color = feature.cultivation
@@ -1135,13 +1186,14 @@ function landcoverPainter(
     const paint = (
       areas: readonly TerrainLandcoverPaletteArea[] | undefined,
       defaultDetail?: TerrainSemanticMeshOptions['landcoverDetail'],
+      as: string = appearance,
     ) =>
       areas?.map((area) => ({
         bounds: area.bounds,
-        color: landcoverColor(appearance, {
+        color: landcoverColor(as, {
           landcoverColors: { ...options.landcoverColors, ...area.colors },
         }),
-        detail: feature.cultivation ? undefined : (area.detail ?? defaultDetail)?.[appearance],
+        detail: feature.cultivation ? undefined : (area.detail ?? defaultDetail)?.[as],
       }));
     const palettes = paint(options.landcoverPaletteAreas, options.landcoverDetail);
     const nativePalettes = paint(feature.landcoverPaletteAreas);
@@ -1158,11 +1210,74 @@ function landcoverPainter(
       return undefined;
     };
     const ownDetail = feature.cultivation ? undefined : options.landcoverDetail?.[appearance];
+    // One paving tone for the whole mapped area, from its map id; near-neutral colors take it.
+    // Crops and classified cover keep their color, and unmapped ground (no id) stays even.
+    const tone =
+      feature.cultivation !== undefined || feature.evidence === 'classified'
+        ? 1
+        : terrainPavedAreaTone(feature.id);
+    const toned = new THREE.Color();
     const natural =
       (palettes === undefined && nativePalettes === undefined) || feature.cultivation !== undefined
-        ? color
+        ? pavedAreaColor(color, tone, new THREE.Color())
         : (x: number, z: number): THREE.Color =>
-            areaAt(nativePalettes, x, z)?.color ?? areaAt(palettes, x, z)?.color ?? color;
+            pavedAreaColor(
+              areaAt(nativePalettes, x, z)?.color ?? areaAt(palettes, x, z)?.color ?? color,
+              tone,
+              toned,
+            );
+    // Airfield ground: grass, paved by `terrainAirfieldPaving` (see `TerrainAirfieldGround`).
+    const airfieldPaint =
+      airfield !== undefined && feature.cultivation === undefined && airfieldClasses.has(appearance)
+        ? pavingOf()
+        : undefined;
+    if (airfieldPaint !== undefined) {
+      const grass = airfield?.grass ?? 'grass';
+      const grassColor = landcoverColor(grass, options);
+      const grassAreas = paint(options.landcoverPaletteAreas, options.landcoverDetail, grass);
+      const grassNative = paint(feature.landcoverPaletteAreas, undefined, grass);
+      const names = (colors: Readonly<Record<string, string>> | undefined) =>
+        colors !== undefined && Object.hasOwn(colors, appearance);
+      // The paved part is the class's own color where a palette names it, else paving.
+      // Either way it takes the airfield's own tone (`natural` already does).
+      const pavedColor =
+        names(options.landcoverColors) ||
+        options.landcoverPaletteAreas?.some((area) => names(area.colors)) === true ||
+        feature.landcoverPaletteAreas?.some((area) => names(area.colors)) === true
+          ? undefined
+          : pavedAreaColor(
+              new THREE.Color(
+                options.landcoverColors?.pavement ?? DEFAULT_LANDCOVER_COLORS.pavement,
+              ),
+              tone,
+              new THREE.Color(),
+            );
+      const out = new THREE.Color();
+      const grassDetail: [number, number] = [0, 0];
+      const pavedShare = (x: number, z: number): number =>
+        sampleTerrainBuildingCoverage(airfieldPaint, x / context.tileSize, z / context.tileSize);
+      return {
+        colorAt: (x, z) => {
+          const t = pavedShare(x, z);
+          out.copy(
+            areaAt(grassNative, x, z)?.color ?? areaAt(grassAreas, x, z)?.color ?? grassColor,
+          );
+          if (t <= 0) return out;
+          const paved = pavedColor ?? (typeof natural === 'function' ? natural(x, z) : natural);
+          return out.lerp(paved, t);
+        },
+        detailAt(x, z) {
+          const detail =
+            areaAt(grassNative, x, z)?.detail ??
+            areaAt(grassAreas, x, z)?.detail ??
+            options.landcoverDetail?.[grass];
+          const open = 1 - pavedShare(x, z);
+          grassDetail[0] = (detail?.[0] ?? 0) * open;
+          grassDetail[1] = (detail?.[1] ?? 0) * open;
+          return grassDetail;
+        },
+      };
+    }
     // Each feature paints into its own scratch color: both consumers copy it before the next
     // call for this feature, and the boundary blend reads two different features' colors.
     const paved = new THREE.Color();
@@ -1182,13 +1297,17 @@ function landcoverPainter(
               urbanFrom,
               urbanFull,
             );
+    // A mapped area's built-up paving is part of the area and takes its tone; unmapped ground's
+    // (no id) stays the even urban color.
+    const areaUrban =
+      pavedAt === undefined ? urbanColor : pavedAreaColor(urbanColor, tone, new THREE.Color());
     const colorAt =
       pavedAt === undefined
         ? natural
         : (x: number, z: number): THREE.Color => {
             const base = typeof natural === 'function' ? natural(x, z) : natural;
             const t = pavedAt(x, z);
-            return t > 0 ? paved.copy(base).lerp(urbanColor, t) : base;
+            return t > 0 ? paved.copy(base).lerp(areaUrban, t) : base;
           };
     // The feature's one detail pair, refilled on each call (see LandcoverPaint.detailAt).
     const pair: [number, number] = [0, 0];

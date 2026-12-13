@@ -1,5 +1,6 @@
 /** Off-thread terrain-grid draping and vertex welding. No WebGL context is created in workers. */
 import * as THREE from 'three';
+import { terrainAirfieldPaving } from './airfield-ground';
 import { terrainUrbanGroundCoverage } from './building-coverage';
 import { compactAttribute, packSnorm8x4, packUnorm8x4 } from './compact-attributes';
 import { markTerrainGroundSurface } from './ground-cutout';
@@ -70,6 +71,7 @@ interface Request {
     | 'landcoverDetail'
     | 'landcoverRaster'
     | 'urbanGround'
+    | 'airfieldGround'
   >;
   /** Texels across the tile when it is drawn as a texture (see `landcoverRaster`). */
   raster?: number;
@@ -108,6 +110,17 @@ export function installTerrainLandcoverWorker(
         ? readPacket(request.packet)
         : (request.tile as TerrainSemanticTile);
       const urban = request.options.urbanGround;
+      const airfield = request.options.airfieldGround;
+      // Airfield paving reads the tile's ways and buildings, which the mesh below sets aside.
+      const airfieldOption = airfield
+        ? {
+            airfieldGround: {
+              ...airfield,
+              paving:
+                airfield.paving ?? terrainAirfieldPaving(whole, request.context.tileSize, airfield),
+            },
+          }
+        : {};
       if (request.raster !== undefined) {
         // Roads and footprints are painted over the classes, so they stay with the tile here.
         const raster = createLandcoverRasterData(
@@ -123,6 +136,7 @@ export function installTerrainLandcoverWorker(
                   },
                 }
               : {}),
+            ...airfieldOption,
           },
           request.raster,
         );
@@ -150,6 +164,7 @@ export function installTerrainLandcoverWorker(
                 },
               }
             : {}),
+          ...airfieldOption,
         },
       );
       const result: Result = { id: request.id };
@@ -335,6 +350,17 @@ export function createTerrainLandcoverWorkerBridge(
                 },
               }
             : {}),
+          // Likewise the airfield paving, which reads the ways and buildings left behind.
+          ...(options.airfieldGround
+            ? {
+                airfieldGround: {
+                  ...options.airfieldGround,
+                  ...(packet === undefined && options.airfieldGround.paving === undefined
+                    ? airfieldPavingOf(tile, rest.tileSize, options.airfieldGround)
+                    : {}),
+                },
+              }
+            : {}),
         },
       };
       return new Promise((resolve, reject) => {
@@ -368,4 +394,14 @@ export function createTerrainLandcoverWorkerBridge(
       material.dispose();
     },
   };
+}
+
+/** `{ paving }` measured from `tile`, or nothing when it holds no airfield. */
+function airfieldPavingOf(
+  tile: TerrainSemanticTile,
+  tileSize: number,
+  airfield: NonNullable<TerrainSemanticMeshOptions['airfieldGround']>,
+): { paving?: ReturnType<typeof terrainAirfieldPaving> } {
+  const paving = terrainAirfieldPaving(tile, tileSize, airfield);
+  return paving !== undefined ? { paving } : {};
 }

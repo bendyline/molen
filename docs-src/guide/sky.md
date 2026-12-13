@@ -89,6 +89,22 @@ instead. `skyLightSaturation` (0–1, default 1) sets how saturated the light th
 relative to the dome palette; below 1 it moves toward the palette's luminance, so a deep blue
 zenith does not tint every surface in shade blue. The Earth view uses 0.3. Sunlight fades around the horizon; moonlight depends on altitude, phase and darkness.
 
+A clear sky is brightest around the Sun, and whatever stands between a point and the Sun hides
+that part of the sky from it too. `circumsolar` (0–0.9, default 0) is the share of the sky's light
+on a level surface that comes from there: it is cast with the sunlight, so shadows hide it (after
+Hay and Davies' split of clear-sky light into a circumsolar and an even part). It keeps the color
+the reflection map's sky lights a level surface with, so the sunlight becomes a blend of the Sun's
+color and the sky's: level ground in sun receives the same light, in the same color, as without
+it; ground in a cast shadow and faces turned from the Sun keep `1 - circumsolar` of the sky's
+light, while light from the sunlit ground below (the hemisphere's ground half, and the reflection
+map's) is kept as it was. The share is full from a sun 20° up, fades out below that to none at 8°,
+and shrinks as cloud dims the beam, since an overcast sky lights evenly. Clear skies send roughly
+half to two thirds of their light from around the Sun. The Earth look uses 0.5: a building's
+shadow on level ground gets about an eighth of the sunlit ground's light (a twelfth under a sun
+50° up), where 0 left it a quarter, which read as mid grey from the air where aerial photographs
+show near black. The reflection map carries only the even part, so glass and water reflect the sky
+away from the Sun darker by the same share, as a clear sky away from the Sun is.
+
 `nightAmbient` is the dark dome palette's own light, and under filmic tone mapping it renders
 near black. `sky.lighting.nightFill` adds a night fill beside it, in `nightFillColor` (normalized
 to unit luminance; default the palette's `nightHorizon`), so roofs, roads and water read as dark

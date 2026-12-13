@@ -5,6 +5,14 @@ export {
   type TerrainAgricultureSource,
 } from './agriculture-grid';
 export {
+  TERRAIN_AIRFIELD_GROUND_CLASSES,
+  TERRAIN_AIRFIELD_PAVING,
+  type TerrainAirfieldPaving,
+  type TerrainAirfieldPavingOptions,
+  terrainAirfieldPaving,
+  terrainRunwayStripHalfWidth,
+} from './airfield-ground';
+export {
   createTerrainArchiveSetRouter,
   encodeTerrainArchiveSetCells,
   encodeTerrainArchiveSetPartitions,
@@ -48,15 +56,27 @@ export {
 } from './building-heights';
 export {
   decodeBuiltUpGrid,
+  decodeTerrainShareGrid,
   emptyTerrainBuiltUpCoverage,
   sampleTerrainBuiltUp,
   type TerrainBuiltUpCoverage,
   type TerrainBuiltUpGrid,
   type TerrainBuiltUpSource,
+  type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+export {
+  decodeCanopyGrid,
+  emptyTerrainCanopyCoverage,
+  sampleTerrainCanopy,
+  type TerrainCanopyCoverage,
+  type TerrainCanopyGrid,
+  type TerrainCanopySource,
+  terrainCanopyCoverage,
+  withTerrainCanopy,
+} from './canopy-grid';
 export {
   CLASSIFIED_COVER_CLASSES,
   prepareTerrainClassifiedCover,

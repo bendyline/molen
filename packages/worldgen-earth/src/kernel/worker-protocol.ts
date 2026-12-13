@@ -63,6 +63,8 @@ export interface WorldgenWorkerGenerate {
   tierOffset?: number;
   keep?: number;
   focus?: readonly [number, number];
+  /** What the tiles around tell its container yards (see SemanticAdapterOptions.yardsAround). */
+  yardsAround?: SemanticAdapterOptions['yardsAround'];
 }
 
 export interface WorldgenWorkerCancel {
@@ -179,6 +181,7 @@ export function createWorldgenWorkerHandler(
           ...(request.tierOffset !== undefined ? { tierOffset: request.tierOffset } : {}),
           ...(request.keep !== undefined ? { keep: request.keep } : {}),
           ...(request.focus !== undefined ? { focus: request.focus } : {}),
+          ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
         },
         STEP_EVERY_BUILDINGS,
       );

@@ -80,6 +80,7 @@ export function createInThreadWorldgenGenerator(
           ...(request.tierOffset !== undefined ? { tierOffset: request.tierOffset } : {}),
           ...(request.keep !== undefined ? { keep: request.keep } : {}),
           ...(request.focus !== undefined ? { focus: request.focus } : {}),
+          ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
         },
         options.yieldEveryBuildings ?? 48,
       );

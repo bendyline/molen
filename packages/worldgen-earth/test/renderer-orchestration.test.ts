@@ -119,6 +119,68 @@ function fixture(prepareObject?: (object: THREE.Object3D, signal: AbortSignal) =
 }
 
 describe('worldgen human-feature tile orchestration', () => {
+  it('asks the tiles around a finest tile that may hold container yard for their quays', async () => {
+    const buildingGenerate = vi.fn(async () => output());
+    const surfaces = createTerrainSurfaceRenderer(
+      {},
+      { generate: vi.fn(async () => undefined), dispose: vi.fn() },
+    );
+    // The tile east of it holds a quay: open water from 30 m in.
+    const east = createEmptyTerrainSemanticTile();
+    east.water.push({
+      class: 'ocean',
+      polygons: [
+        {
+          outer: [
+            [0.15, -0.02],
+            [1.02, -0.02],
+            [1.02, 1.02],
+            [0.15, 1.02],
+          ],
+        },
+      ],
+    });
+    const asked: string[] = [];
+    const renderers = createWorldgenSemanticRenderers(pack, {
+      roads: { surfaceRenderer: surfaces },
+      generator: { generate: buildingGenerate, dispose: vi.fn() },
+    });
+    renderers.setNeighbourTiles({
+      load: async (address) => {
+        asked.push(`${address.x},${address.z}`);
+        return address.x === 1 && address.z === 0 ? east : undefined;
+      },
+    });
+    const built = createEmptyTerrainSemanticTile();
+    built.builtUp = {
+      source: 'test',
+      year: 2020,
+      columns: 1,
+      rows: 1,
+      box: [0, 0, 1, 1],
+      values: [0.45],
+    };
+    await renderers.humanFeatures.createTile(built, context(new AbortController().signal));
+    // Off the pyramid's edge nothing is asked; the three tiles round the corner tile are.
+    expect(asked.sort()).toEqual(['0,1', '1,0', '1,1']);
+    const request = buildingGenerate.mock.calls.at(-1)?.[0] as unknown as WorldgenGenerateRequest;
+    expect(request.yardsAround?.quays).toHaveLength(1);
+    // Its quay in this tile's frame: 30 m past its east edge.
+    expect(request.yardsAround?.quays[0]?.a[0]).toBeCloseTo(230, 6);
+    // A tile without evidence of building asks nothing and waits for nothing.
+    asked.length = 0;
+    await renderers.humanFeatures.createTile(
+      createEmptyTerrainSemanticTile(),
+      context(new AbortController().signal),
+    );
+    expect(asked).toEqual([]);
+    expect(
+      (buildingGenerate.mock.calls.at(-1)?.[0] as unknown as WorldgenGenerateRequest).yardsAround,
+    ).toBeUndefined();
+    renderers.dispose();
+    surfaces.dispose();
+  });
+
   it.each([
     false,
     true,

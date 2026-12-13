@@ -289,7 +289,19 @@ export interface TerrainSemanticTile {
    * a host supplies one (built-up-grid.ts). A generator compares it with what `buildings` cover.
    */
   builtUp?: TerrainBuiltUpCoverage;
+  /**
+   * How much of the ground is under tree canopy, observed from above (a canopy height map), where
+   * a host supplies it (canopy-grid.ts). Street trees read it to tell a planted street from a
+   * bare one, which nothing in the map says.
+   */
+  canopy?: TerrainCanopyCoverage;
 }
+
+/**
+ * Canopy evidence lying over one semantic tile: the built-up coverage's shape, with each value the
+ * share of the cell's ground under tree canopy, 0..1.
+ */
+export type TerrainCanopyCoverage = TerrainBuiltUpCoverage;
 
 /** Built-up evidence lying over one semantic tile: a small grid of built shares of the ground. */
 export interface TerrainBuiltUpCoverage {
@@ -661,8 +673,12 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
     )
       throw new Error('buildingCoverage must be a size x size grid of shares 0..1');
   }
-  if (tile.builtUp !== undefined) {
-    const { columns, rows, box, values } = tile.builtUp;
+  for (const [name, coverage] of [
+    ['builtUp', tile.builtUp],
+    ['canopy', tile.canopy],
+  ] as const) {
+    if (coverage === undefined) continue;
+    const { columns, rows, box, values } = coverage;
     if (
       !Number.isSafeInteger(columns) ||
       !Number.isSafeInteger(rows) ||
@@ -677,7 +693,7 @@ function checkTerrainSemanticTile(tile: TerrainSemanticTile): void {
       !(box[2] > box[0]) ||
       !(box[3] > box[1])
     )
-      throw new Error('builtUp must be a grid of shares 0..1 over a tile-unit box');
+      throw new Error(`${name} must be a grid of shares 0..1 over a tile-unit box`);
   }
   for (let index = 0; index < tile.buildings.length; index++) {
     const feature = tile.buildings[index] as TerrainBuildingFeature;

@@ -18,7 +18,16 @@
  *   streets would have had: the yard share used to vanish there.
  * The shares are a prior, the same everywhere: the map says where a tree has room, not which
  * streets a town planted. Where a centre's streets are all planted (downtown Seattle) or bare
- * (Tokyo's side streets), only an observation of the canopy can tell.
+ * (Tokyo's side streets), only an observation of the canopy can tell, and a tile may carry one
+ * (`tile.canopy`, canopy-grid.ts: the share of the ground under tree canopy seen from above, in
+ * cells about 100 m across). Read at each grid site of a street:
+ * - No canopy seen there (under `CANOPY_TRACE`: a whole-percent grid reads 0 with a tree or two
+ *   in the cell) plants no street tree of either kind: a bare street stays bare.
+ * - On a town centre's frontage, where a wall stands at the back of the walk (or of its verge)
+ *   and no yard can hold the canopy seen, the canopy is the street's own: the stretch is a row
+ *   with a chance rising from none at `CANOPY_TRACE` to certain at `CANOPY_ROW`, and otherwise
+ *   bare (no yard share there). Elsewhere a yard may hold what was seen, so the prior stands.
+ * A tile without canopy evidence keeps the prior alone.
  * It answers where a tree may stand, not which tree: worldgen-earth's `streetTreeRequests` picks
  * the species from the region's ecology and keeps to its budgets, and the surface
  * (surface-client.ts) reads the same sites to keep its utility poles clear of them.
@@ -48,6 +57,7 @@
  * docs-src/guide/surface-rendering.md ("Street trees").
  */
 
+import { sampleTerrainCanopy } from './canopy-grid';
 import { joinTerrainLines, terrainLinePath } from './line-path';
 import { pointInPolygon } from './polygon';
 import type { TerrainSemanticPoint, TerrainSemanticTile } from './semantic-types';
@@ -140,6 +150,14 @@ const YARD_STRAY = 0.8;
 const YARD_DEPTH = 6;
 /** One tree in this many is missing from a planted row. */
 const MISSING = 12;
+/**
+ * Canopy evidence (canopy-grid.ts): a share of the ground under canopy below which no street tree
+ * stands at a site, and the share at which a town centre's stretch is certainly a row. Low,
+ * because canopy maps made by models from satellite imagery under-read city trees: Meta and WRI's
+ * reads a quarter of the canopy NAIP's infrared shows in downtown Seattle, from leaf-on imagery.
+ */
+const CANOPY_TRACE = 0.005;
+const CANOPY_ROW = 0.03;
 /** A fixed world axis: which side of a street a site is on, whichever way its line runs. */
 const SIDE_AXIS: readonly [number, number] = [0.9396926, 0.3420201];
 
@@ -438,33 +456,29 @@ export function planStreetTrees(
         const cx = a[0] + vx * t,
           cz = a[1] + vz * t;
         if (!frontage.builtUp(cx, cz, threshold)) continue;
-        // The stretch is a planted row on both sides, or left to its front yards.
-        const row =
-          hash01(
-            nameHash,
-            Math.floor((cx + originX) / perUnit / ROW_CELL),
-            Math.floor((cz + originZ) / perUnit / ROW_CELL),
-            29,
-          ) < rowChance;
-        if (!row && yards === 0) continue;
+        // What canopy was seen along the street here, where the tile carries any (canopy-grid.ts).
+        const seenCanopy =
+          tile.canopy !== undefined
+            ? sampleTerrainCanopy(tile.canopy, cx / size, cz / size)
+            : undefined;
+        if (seenCanopy !== undefined && seenCanopy < CANOPY_TRACE) continue;
+        // The stretch is a planted row on both sides, or left to its front yards; on a town
+        // centre's frontage, a row as its canopy says or bare.
+        const stretch = hash01(
+          nameHash,
+          Math.floor((cx + originX) / perUnit / ROW_CELL),
+          Math.floor((cz + originZ) / perUnit / ROW_CELL),
+          29,
+        );
+        const priorRow = stretch < rowChance;
+        const canopyRow =
+          seenCanopy !== undefined &&
+          fill > 0 &&
+          stretch < Math.min(1, (seenCanopy - CANOPY_TRACE) / (CANOPY_ROW - CANOPY_TRACE));
+        if (!priorRow && !canopyRow && yards === 0) continue;
         for (const sign of [-1, 1]) {
           const nx = -uz * sign,
             nz = ux * sign;
-          // Where a sidewalk is mapped as its own way beside the street, a row stands in the
-          // planting strip between it and the curb (or, when the surface draws its own sidewalk
-          // too, between the two), and a yard tree behind it; else behind the surface's sidewalk.
-          const walk = parallelWalk(cx, cz, ux, uz, nx, nz, street.width / 2 + 12);
-          let offset = back;
-          let strip = false;
-          if (walk !== undefined && row) {
-            const inner = walk.distance - walk.half;
-            const replaced = walk.distance < street.width / 2 + CURB + sidewalk + 1.3 + walk.half;
-            const from = street.width / 2 + CURB + (replaced ? 0.15 : sidewalk + 0.3);
-            const to = inner - (replaced ? 0.15 : 0.3);
-            if (to - from < 0.8) continue;
-            offset = (from + to) / 2;
-            strip = true;
-          } else if (walk !== undefined) offset = Math.max(back, walk.distance + walk.half + VERGE);
           const pitOffset = street.width / 2 + CURB + PIT;
           /**
            * The tree `along` the street and `out` from its centerline, if it may stand there; else
@@ -527,6 +541,33 @@ export function planStreetTrees(
                 return 'building';
             return { x, z, wall, identity, offset: out };
           };
+          // Where a sidewalk is mapped as its own way beside the street, a row stands in the
+          // planting strip between it and the curb (or, when the surface draws its own sidewalk
+          // too, between the two), and a yard tree behind it; else behind the surface's sidewalk.
+          const walk = parallelWalk(cx, cz, ux, uz, nx, nz, street.width / 2 + 12);
+          // A town centre's frontage: a wall at the back of the walk, or of its verge where the
+          // walk is mapped, leaves no yard to hold the canopy seen, so the canopy is the street's.
+          let row = priorRow;
+          if (seenCanopy !== undefined) {
+            const yardFront =
+              walk !== undefined ? Math.max(back, walk.distance + walk.half + VERGE) : back;
+            if (standing(yardFront, 0, false) === 'building') {
+              row = canopyRow;
+              if (!row) continue;
+            }
+          }
+          if (!row && yards === 0) continue;
+          let offset = back;
+          let strip = false;
+          if (walk !== undefined && row) {
+            const inner = walk.distance - walk.half;
+            const replaced = walk.distance < street.width / 2 + CURB + sidewalk + 1.3 + walk.half;
+            const from = street.width / 2 + CURB + (replaced ? 0.15 : sidewalk + 0.3);
+            const to = inner - (replaced ? 0.15 : 0.3);
+            if (to - from < 0.8) continue;
+            offset = (from + to) / 2;
+            strip = true;
+          } else if (walk !== undefined) offset = Math.max(back, walk.distance + walk.half + VERGE);
           // The grid site, which a row plants and a yard tree strays from.
           const gx = Math.round(((cx + nx * offset + originX) / perUnit) * 10),
             gz = Math.round(((cz + nz * offset + originZ) / perUnit) * 10);

@@ -150,6 +150,7 @@ export function worldgenPreviewBounds(
       : undefined;
     const points =
       set.modelRef === 'builtin:box' ||
+      set.modelRef === 'builtin:box.containers' ||
       set.modelRef === 'builtin:box.gable' ||
       set.modelRef === 'builtin:roof.gable' ||
       set.modelRef.startsWith('builtin:tree.mapped.')
