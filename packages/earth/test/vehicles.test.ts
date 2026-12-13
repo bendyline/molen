@@ -1245,6 +1245,71 @@ describe('getting out of a crashed car', () => {
   });
 });
 
+describe('a stuck car', () => {
+  /** Flat ground and a wall across the way at z 4, 0.6 m thick, 12 m wide, 3 m high. */
+  function walled(): { vehicles: EarthVehicles; id: string } {
+    const root = new THREE.Group();
+    const material = new THREE.MeshBasicMaterial();
+    root.add(new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), material));
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(12, 3, 0.6), material);
+    wall.position.set(0, 1.5, 4);
+    root.add(wall);
+    root.updateMatrixWorld(true);
+    const vehicles = new EarthVehicles({
+      root,
+      sampleHeight: () => 0,
+      loadModel: async () => new THREE.Group(),
+      types: ENTITY_TYPES,
+    });
+    const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+    expect(vehicles.board(id)).toBe(true);
+    return { vehicles, id };
+  }
+  const drive = (vehicles: EarthVehicles, throttle: number, frames: number): void => {
+    for (let i = 0; i < frames; i++) vehicles.update(1 / 60, { throttle, steering: 0, brake: false });
+  };
+
+  it('is blocked once its driver has pushed into a wall for a few seconds, and not before', () => {
+    const { vehicles } = walled();
+    try {
+      expect(vehicles.blocked).toBe(false);
+      drive(vehicles, 1, 60);
+      expect(vehicles.blocked).toBe(false);
+      drive(vehicles, 1, 240);
+      expect(vehicles.blocked).toBe(true);
+      // Let off the throttle, it is not pushing: not blocked.
+      drive(vehicles, 0, 1);
+      expect(vehicles.blocked).toBe(false);
+    } finally {
+      vehicles.dispose();
+    }
+  });
+
+  it('is set down elsewhere, upright and at rest, where it fits and not inside a wall', () => {
+    const { vehicles, id } = walled();
+    try {
+      drive(vehicles, 1, 300);
+      // Inside the wall: refused, and it stays where it was.
+      const before = vehicles.world.get(id, Transform)?.pos ?? [];
+      expect(vehicles.relocate(id, 0, 4, 0)).toBe(false);
+      expect(vehicles.world.get(id, Transform)?.pos).toEqual(before);
+      // On open ground 20 m off, turned east: there, and no longer blocked.
+      expect(vehicles.relocate(id, 20, -10, Math.PI / 2)).toBe(true);
+      const at = vehicles.world.get(id, Transform)?.pos ?? [];
+      expect(at[0]).toBeCloseTo(20, 6);
+      expect(at[2]).toBeCloseTo(-10, 6);
+      expect(vehicles.world.get(id, VehicleState)?.yaw).toBeCloseTo(Math.PI / 2, 6);
+      expect(vehicles.blocked).toBe(false);
+      expect(vehicles.mountedId).toBe(id);
+      // And it drives off from there.
+      drive(vehicles, 1, 120);
+      expect(Math.abs(vehicles.speed)).toBeGreaterThan(1);
+    } finally {
+      vehicles.dispose();
+    }
+  });
+});
+
 it("hands back a car's part damage and puts it on a new car, on its wheels", () => {
   const vehicles = new EarthVehicles({
     root: new THREE.Group(),

@@ -56,6 +56,8 @@ export interface StageShotScene {
 export interface StageCameraPose {
   position: [number, number, number];
   lookAt: [number, number, number];
+  /** Vertical field of view, degrees (a directed scene's lens); absent: the view's plain lens. */
+  fov?: number;
 }
 
 const RAD = Math.PI / 180;

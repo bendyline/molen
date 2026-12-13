@@ -274,7 +274,9 @@ It is a car on the road again once it is back on at least three wheels, upright,
 still in roll and pitch, and on ground it could drive on. A car that has stopped off its
 wheels stays there: its driver can get out beside it, and `rightVehicle(world, id, env)` from
 `kernel/vehicles` sets a stopped car back on its wheels where it lies. Earth view and World Explorer do that on **Backspace**, with
-the repair. `vehicleState.freeBody` carries the body's velocity and angular velocity while
+the repair; `placeVehicle(world, id, env, x, z, yaw)` sets a stopped car down upright and at rest
+somewhere else (Earth view puts a stuck or wrecked car on the nearest road lane with it: the caller
+checks the spot is clear). `vehicleState.freeBody` carries the body's velocity and angular velocity while
 it is free, and is absent on the road, so a keyframe taken in mid-air resumes there. A free
 body the host's `canOccupy` blocks stays at its last free pose and keeps no vertical speed, so a
 wreck caught in a tree reports the stillness it has. A

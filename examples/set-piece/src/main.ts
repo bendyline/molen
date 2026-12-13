@@ -166,10 +166,13 @@ const compiled = compileSetPiece(piece);
 if (!compiled.ok) throw new Error(compiled.formatted);
 const plan = compiled.plan;
 
-// The car and the aircraft come from the entities pack (pnpm dev:prepare builds it).
-const content = await openPacksFromIndex(new URL('packs/index.json', location.href), [
-  'molen.entities',
-])
+// The car and the aircraft come from the entities pack (pnpm dev:prepare builds it). molen.dev
+// names its hosted assets index with this tag (docs-site/scripts/stage-hosted.mjs); elsewhere the
+// packs sit beside the page.
+const packIndex =
+  document.querySelector<HTMLMetaElement>('meta[name="molen-packs"]')?.content ||
+  'packs/index.json';
+const content = await openPacksFromIndex(new URL(packIndex, location.href), ['molen.entities'])
   .then((packs) => loadEarthContent(packs, { stylePack: false, typeChecks: 'structure' }))
   .catch((error: unknown) => {
     console.warn('No content packs: the car and the aircraft stand as boxes.', error);

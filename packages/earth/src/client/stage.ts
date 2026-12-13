@@ -104,6 +104,59 @@ export interface EarthStagePrepareOptions {
   timeoutMs?: number;
 }
 
+/**
+ * A point a directed camera stands at or looks at: `altitude` is metres over the ground there
+ * (default 1.7, a person's eyes).
+ */
+export interface EarthDirectedPoint {
+  latitude: number;
+  longitude: number;
+  altitude?: number;
+}
+
+/** Where a directed camera stands and looks this frame, and its lens. */
+export interface EarthDirectedShot {
+  from: EarthDirectedPoint;
+  look: EarthDirectedPoint;
+  /** Vertical field of view, degrees (default the view's plain 60). */
+  fov?: number;
+}
+
+/**
+ * A scene the host directs (`view.stage.direct`): the host says where the camera is each frame
+ * (a set piece filmed on location, a cutscene with the host's own actors), and the view holds
+ * the player as a sequence does.
+ */
+export interface EarthDirectedScene {
+  /** This frame's camera (the frame clock, ms), or undefined to show the view's own camera. */
+  camera(now: number): EarthDirectedShot | undefined;
+  /** `hold` (default): the walker stands, travel and look input are swallowed. `free`: not. */
+  player?: 'hold' | 'free';
+  /**
+   * Draw the viewer's body in shot even when they walk in first person (default true): the
+   * camera is not their eyes while a scene directs it.
+   */
+  showViewer?: boolean;
+  /** The view or interact key ends it as `skipped` (default false: a host has its own Skip). */
+  skippable?: boolean;
+}
+
+/** How a directed scene ended. */
+export type EarthDirectionOutcome = 'ended' | 'skipped' | 'cancelled';
+
+/** A directed scene running (`view.stage.direct`). */
+export interface EarthDirection {
+  /** Until it ends. */
+  readonly active: boolean;
+  /**
+   * Resolves when it ends: `ended` by `end()`, `skipped` by a key (a skippable scene), `cancelled`
+   * when a sequence or another direction took over or the view was disposed. Never rejects.
+   */
+  readonly finished: Promise<EarthDirectionOutcome>;
+  /** Hand the camera back to the view. */
+  end(): void;
+}
+
 /** A runway for `runwayDeparture` / `runwayArrival` on the view: an airfields id, or its ends. */
 export interface EarthStageRunwayOptions extends Omit<StageRunwayOptions, 'runway'> {
   runway: string | { ends: readonly [EarthPlace, EarthPlace]; elevation?: number };
@@ -136,6 +189,22 @@ export interface EarthViewStage {
   runwayDeparture(options: EarthStageRunwayOptions): EarthSequenceDoc;
   /** An arrival on a runway, as `runwayDeparture` takes it. */
   runwayArrival(options: EarthStageRunwayOptions): EarthSequenceDoc;
+  /**
+   * Direct the camera from the host, frame by frame, until `end()`: a sequence playing (or another
+   * direction) is cancelled, as a new sequence cancels this.
+   */
+  direct(scene: EarthDirectedScene): EarthDirection;
+  /** Whether a directed scene has the camera now. */
+  readonly directing: boolean;
+  /**
+   * Stream and wait for the ground the shots will see (where each camera stands and looks), so a
+   * directed scene starts on finished ground. Resolves when it has streamed or after `timeoutMs`
+   * (default 10 000); rejects only on abort.
+   */
+  prepareShots(
+    shots: readonly EarthDirectedShot[],
+    options?: EarthStagePrepareOptions,
+  ): Promise<void>;
 }
 
 /** The frame a playback stages into. */
@@ -260,6 +329,10 @@ export class EarthStage {
   /** Sequences being prepared: their camera places feed the stream's preparation. */
   private readonly preparing = new Set<EarthSequenceDoc>();
   private disposed = false;
+  /** The scene a host directs now (`direct`), if any. */
+  private direction: Direction | undefined;
+  /** Shot lists being prepared (`prepareShots`): their cameras feed the stream's preparation. */
+  private readonly preparingShots = new Set<readonly EarthDirectedShot[]>();
   /** This frame's camera-to-subject distance while a shot runs (shadow focus). */
   subjectDistance: number | undefined;
 
@@ -270,14 +343,95 @@ export class EarthStage {
     return this.current;
   }
 
-  /** Whether the player is held now (a `hold` sequence preparing or playing). */
+  /** Whether the player is held now (a `hold` sequence preparing or playing, or a held direction). */
   get holding(): boolean {
+    if (this.direction !== undefined) return this.direction.scene.player !== 'free';
     return this.current !== undefined && this.current.doc.player !== 'free';
   }
 
   /** Whether a shot has the camera this frame. */
   get shooting(): boolean {
+    if (this.direction !== undefined) return true;
     return this.current?.shot !== undefined && this.current.state === 'playing';
+  }
+
+  /** Whether a directed scene has the camera. */
+  get directing(): boolean {
+    return this.direction !== undefined;
+  }
+
+  /** Whether the viewer's body is drawn in shot whatever their walk view (a directed scene's). */
+  get showsViewer(): boolean {
+    return this.direction !== undefined && this.direction.scene.showViewer !== false;
+  }
+
+  direct(scene: EarthDirectedScene): EarthDirection {
+    if (this.disposed) throw new Error('The Earth view is disposed');
+    if (this.current !== undefined) this.end(this.current, 'cancelled');
+    if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
+    const direction = new Direction(scene, (ended, outcome) => this.endDirection(ended, outcome));
+    this.direction = direction;
+    return direction;
+  }
+
+  prepareShots(
+    shots: readonly EarthDirectedShot[],
+    options: EarthStagePrepareOptions = {},
+  ): Promise<void> {
+    if (this.disposed) return Promise.reject(new Error('The Earth view is disposed'));
+    const signal = options.signal;
+    if (signal?.aborted) return Promise.reject(abortError());
+    const list = [...shots];
+    this.preparingShots.add(list);
+    this.host.prefetch?.(
+      list
+        .flatMap((shot) => [shot.from, shot.look])
+        .map((point) => ({
+          latitude: point.latitude,
+          longitude: point.longitude,
+        })),
+    );
+    const timeoutMs = options.timeoutMs ?? PREPARE_MS;
+    return new Promise<void>((resolve, reject) => {
+      let done = false;
+      const finish = (error?: unknown): void => {
+        if (done) return;
+        done = true;
+        this.preparingShots.delete(list);
+        clearTimeout(timer);
+        clearInterval(poll);
+        signal?.removeEventListener('abort', onAbort);
+        if (error !== undefined) reject(error);
+        else resolve();
+      };
+      const onAbort = (): void => finish(abortError());
+      const timer = setTimeout(() => finish(), timeoutMs);
+      const poll = setInterval(() => {
+        const scene = this.host.scene();
+        if (
+          scene !== undefined &&
+          list.every(
+            (shot) =>
+              directedGround(shot.from, scene) !== undefined &&
+              directedGround(shot.look, scene) !== undefined,
+          )
+        )
+          finish();
+      }, 100);
+      signal?.addEventListener('abort', onAbort, { once: true });
+    });
+  }
+
+  /** End a directed scene (once) and hand the camera back. */
+  private endDirection(direction: Direction, outcome: EarthDirectionOutcome): void {
+    if (!direction.active) return;
+    direction.active = false;
+    if (this.direction === direction) {
+      this.direction = undefined;
+      this.subjectDistance = undefined;
+      this.host.ended?.();
+    }
+    direction.resolve(outcome);
   }
 
   play(doc: EarthSequenceDoc, options: EarthStagePlayOptions = {}): EarthStagePlayback {
@@ -285,6 +439,7 @@ export class EarthStage {
     const checked = validateEarthSequence(doc);
     if (!checked.ok) throw new TypeError(checked.formatted);
     const sequence = checked.value;
+    if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
     if (this.current !== undefined) this.end(this.current, 'cancelled');
     const actors = new Map<string, StageActor>();
     for (const member of sequence.cast)
@@ -370,27 +525,18 @@ export class EarthStage {
    * a car holds its brake), and a skippable sequence ends on the view or interact key.
    */
   input(frameInput: NavigationInput): NavigationInput {
+    const direction = this.direction;
+    if (direction !== undefined) {
+      if (direction.scene.player === 'free') return frameInput;
+      if ((frameInput.view > 0 || frameInput.interact > 0) && direction.scene.skippable === true)
+        this.endDirection(direction, 'skipped');
+      return heldInput(frameInput);
+    }
     const playback = this.current;
     if (playback === undefined || playback.doc.player === 'free') return frameInput;
     if ((frameInput.view > 0 || frameInput.interact > 0) && playback.doc.skippable !== false)
       this.end(playback, 'skipped');
-    return {
-      ...frameInput,
-      move: { forward: 0, right: 0, up: 0 },
-      look: [0, 0],
-      pan: [0, 0],
-      zoom: 0,
-      twist: 0,
-      sprint: false,
-      jump: false,
-      interact: 0,
-      view: 0,
-      ...(frameInput.boost !== undefined ? { boost: 0 } : {}),
-      ...(frameInput.recover !== undefined ? { recover: 0 } : {}),
-      ...(frameInput.pilot !== undefined
-        ? { pilot: { ...frameInput.pilot, yaw: 0, recover: 0 } }
-        : {}),
-    };
+    return heldInput(frameInput);
   }
 
   /**
@@ -400,6 +546,23 @@ export class EarthStage {
   frame(frame: EarthStageFrame): StageCameraPose | undefined {
     this.subjectDistance = undefined;
     this.expirePrepared();
+    const direction = this.direction;
+    if (direction !== undefined) {
+      // A directed scene: the host's camera this frame, on the ground as the view has it.
+      const scene = this.host.scene();
+      if (scene === undefined) return undefined;
+      const shot = direction.scene.camera(frame.now);
+      if (shot === undefined) return undefined;
+      const position = directedPosition(shot.from, scene, shot.look);
+      const lookAt = directedPosition(shot.look, scene, shot.from);
+      if (position === undefined || lookAt === undefined) return undefined;
+      this.subjectDistance = Math.hypot(
+        lookAt[0] - position[0],
+        lookAt[1] - position[1],
+        lookAt[2] - position[2],
+      );
+      return { position, lookAt, ...(shot.fov !== undefined ? { fov: shot.fov } : {}) };
+    }
     const playback = this.current;
     if (playback === undefined) return undefined;
     if (playback.state === 'preparing') this.tryStart(playback, performance.now());
@@ -503,6 +666,19 @@ export class EarthStage {
     if (playback !== undefined && playback.state !== 'completed')
       docs.unshift({ doc: playback.doc, from: playback.time });
     const out: EarthStagePreloadPose[] = [];
+    // Directed shots being prepared: where their cameras stand, looking at what they look at.
+    for (const shots of this.preparingShots)
+      for (const shot of shots) {
+        if (out.length >= PRELOAD_VIEWS) break;
+        const position = directedPosition(shot.from, scene, shot.look, true);
+        const target = directedPosition(shot.look, scene, shot.from, true);
+        if (position === undefined || target === undefined) continue;
+        const dx = target[0] - position[0];
+        const dy = target[1] - position[1];
+        const dz = target[2] - position[2];
+        const span = Math.hypot(dx, dy, dz) || 1;
+        out.push({ position, direction: [dx / span, dy / span, dz / span] });
+      }
     for (const { doc, from } of docs) {
       const paths = new Map(doc.cast.map((member) => [member.id, createStagePath(member, scene)]));
       (doc.shots ?? []).forEach((shot, i) => {
@@ -561,6 +737,7 @@ export class EarthStage {
   /** Release every model and end the playback. */
   dispose(): void {
     if (this.disposed) return;
+    if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
     if (this.current !== undefined) this.end(this.current, 'cancelled');
     this.disposed = true;
     for (const entry of this.prepared.splice(0)) entry.actor.dispose();
@@ -648,6 +825,77 @@ export class EarthStage {
   }
 }
 
+/** Eye height over the ground for a directed point that gives no altitude, metres. */
+const DIRECTED_EYE = 1.7;
+/** Least height of a directed camera over the ground, metres. */
+const DIRECTED_CLEARANCE = 0.3;
+
+/** The drawn ground under a directed point, or undefined where it has not streamed. */
+function directedGround(point: EarthDirectedPoint, scene: EarthStageScene): number | undefined {
+  const [x, z] = scene.toWorld(point.latitude, point.longitude);
+  return scene.groundHeight(x, z);
+}
+
+/**
+ * A directed point in the view's frame: over the ground there by its altitude (a person's eyes
+ * without one), never under it. Where that ground has not streamed, the other point's ground
+ * stands in (the two are metres apart in a scene), else none (or 0 with `loose`, for preloading).
+ */
+function directedPosition(
+  point: EarthDirectedPoint,
+  scene: EarthStageScene,
+  other: EarthDirectedPoint,
+  loose = false,
+): [number, number, number] | undefined {
+  const [x, z] = scene.toWorld(point.latitude, point.longitude);
+  const ground =
+    scene.groundHeight(x, z) ?? directedGround(other, scene) ?? (loose ? 0 : undefined);
+  if (ground === undefined) return undefined;
+  const altitude = Math.max(DIRECTED_CLEARANCE, point.altitude ?? DIRECTED_EYE);
+  return [x, ground + altitude, z];
+}
+
+/** Input while the player is held: travel, look and the keys that act are swallowed. */
+function heldInput(frameInput: NavigationInput): NavigationInput {
+  return {
+    ...frameInput,
+    move: { forward: 0, right: 0, up: 0 },
+    look: [0, 0],
+    pan: [0, 0],
+    zoom: 0,
+    twist: 0,
+    sprint: false,
+    jump: false,
+    interact: 0,
+    view: 0,
+    ...(frameInput.boost !== undefined ? { boost: 0 } : {}),
+    ...(frameInput.recover !== undefined ? { recover: 0 } : {}),
+    ...(frameInput.pilot !== undefined
+      ? { pilot: { ...frameInput.pilot, yaw: 0, recover: 0 } }
+      : {}),
+  };
+}
+
+/** A directed scene running: see `EarthViewStage.direct`. */
+class Direction implements EarthDirection {
+  active = true;
+  readonly finished: Promise<EarthDirectionOutcome>;
+  resolve: (outcome: EarthDirectionOutcome) => void = () => undefined;
+
+  constructor(
+    readonly scene: EarthDirectedScene,
+    private readonly ender: (direction: Direction, outcome: EarthDirectionOutcome) => void,
+  ) {
+    this.finished = new Promise<EarthDirectionOutcome>((resolve) => {
+      this.resolve = resolve;
+    });
+  }
+
+  end(): void {
+    this.ender(this, 'ended');
+  }
+}
+
 function abortError(): Error {
   return typeof DOMException === 'function'
     ? new DOMException('Stage preparation aborted', 'AbortError')
@@ -709,5 +957,10 @@ export function earthViewStage(player: EarthStage, source: EarthStageRunwaySourc
     lint: lintEarthSequence,
     runwayDeparture: (options) => runwayDepartureSequence(stageRunwayOptions(options, source)),
     runwayArrival: (options) => runwayArrivalSequence(stageRunwayOptions(options, source)),
+    direct: (scene) => player.direct(scene),
+    get directing() {
+      return player.directing;
+    },
+    prepareShots: (shots, options) => player.prepareShots(shots, options),
   };
 }

@@ -46,6 +46,7 @@ import {
   type MountableData,
   Mounted,
   mountEntity,
+  placeVehicle,
   repairVehicle,
   rightVehicle,
   stepActuators,
@@ -162,6 +163,13 @@ const HELD_STILL_SECONDS = 0.75;
  * stopped boat with nothing to step off onto goes over the side into the water.
  */
 const CLIMB_OUT_SECONDS = 6;
+/**
+ * The driver has pushed (throttle or reverse) this long (s) and the vehicle has held still the
+ * while: it is {@link EarthVehicles.blocked} (against a wall or a kerb, in a ditch).
+ */
+const BLOCKED_SECONDS = 2.5;
+/** How hard the driver must push (0..1 of the throttle) for it to count against {@link BLOCKED_SECONDS}. */
+const BLOCKED_PUSH = 0.2;
 /** How far past a boat's side (m) its driver goes into the water over the side. */
 const OVERBOARD_STEP = 0.7;
 /**
@@ -519,6 +527,8 @@ export class EarthVehicles {
   };
   /** When getting out last found no way out of a stopped vehicle (the {@link clock}). */
   private blockedAt = -Infinity;
+  /** Seconds the driver has pushed while the mounted road vehicle held still (see {@link blocked}). */
+  private pushedStill = 0;
   private active = new Map<string, VehicleVisual>();
   private loading = new Map<string, AbortController>();
   /**
@@ -730,6 +740,14 @@ export class EarthVehicles {
    * ploughed road) and whether it is holding the vehicle against its own drive. Undefined on
    * bare ground and when not driving.
    */
+  /**
+   * The driver of the mounted road vehicle has pushed (throttle or reverse) for a few seconds and
+   * it has not moved (against a wall or a kerb, in a ditch, on its side): a host may offer the
+   * recover key, which puts it back on the road (`EarthView.recover`). False on a boat or a train.
+   */
+  get blocked(): boolean {
+    return this.pushedStill >= BLOCKED_SECONDS;
+  }
   get snow(): { depth: number; stuck: boolean } | undefined {
     const state = this.mountedId ? this.world.get(this.mountedId, VehicleState) : undefined;
     return state?.snowDepth === undefined
@@ -2190,6 +2208,7 @@ export class EarthVehicles {
   private forgetMotion(): void {
     this.motion = { vehicle: undefined, samples: [] };
     this.blockedAt = -Infinity;
+    this.pushedStill = 0;
   }
   /** Whether the mounted vehicle has moved less than {@link HELD_STILL_METERS} for a while. */
   private heldStill(): boolean {
@@ -2325,6 +2344,27 @@ export class EarthVehicles {
     return id !== undefined && this.repair(id);
   }
   /**
+   * Set a stopped road vehicle down at world X/Z, nose along `yaw`, upright and at rest, where it
+   * fits under open sky clear of walls and other cars (`EarthView.recover` puts a stuck car on the
+   * nearest road this way). Its damage stays ({@link repair} mends). False for a boat or a rail
+   * vehicle, one still moving, or a spot it does not fit.
+   */
+  relocate(id: string, x: number, z: number, yaw: number): boolean {
+    const spec = this.world.get(id, Vehicle)?.spec;
+    if (spec === undefined || this.isBoat(id) || spec.rail !== undefined) return false;
+    const ground = this.sampleHeight(x, z);
+    if (ground === undefined) return false;
+    this.collision.update(this.root, x, z, ground);
+    if (!this.openSky(x, z, ground) || !this.canOccupy([x, ground, z], yaw, spec, id)) return false;
+    if (!placeVehicle(this.world, id, this.environment, x, z, yaw)) return false;
+    // A new place: the held-still track and the pushing start again.
+    if (id === this.mountedId) {
+      this.motion = { vehicle: id, samples: [] };
+      this.pushedStill = 0;
+    }
+    return true;
+  }
+  /**
    * Drive the mounted vehicle and step the world this facade owns. `lean` (-1..1, right
    * positive) is the rider's own on a cycle or a board: a ridden machine's steering asks for a
    * lean, so it adds to the steering there. Every other vehicle ignores it.
@@ -2361,7 +2401,17 @@ export class EarthVehicles {
     }
     if (this.ownsWorld) this.step(dt);
     this.recordMotion(dt);
+    this.trackPushing(dt, input);
     this.render();
+  }
+  /** Count the seconds the driver pushes a road vehicle that holds still (see {@link blocked}). */
+  private trackPushing(dt: number, input: VehicleInputData): void {
+    const id = this.mountedId;
+    const road =
+      id !== undefined && !this.isBoat(id) && this.world.get(id, Vehicle)?.spec.rail === undefined;
+    if (road && Math.abs(input.throttle) >= BLOCKED_PUSH && this.heldStill())
+      this.pushedStill += Math.max(0, Number.isFinite(dt) ? dt : 0);
+    else this.pushedStill = 0;
   }
   /** Advance the world by `dt` seconds in fixed ticks (the shared world's owner calls this). */
   step(dt: number): void {

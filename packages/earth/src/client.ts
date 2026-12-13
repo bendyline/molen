@@ -33,6 +33,7 @@ export {
 export type {
   EarthActorBehaviour,
   EarthActorChange,
+  EarthActorIk,
   EarthActorLookTarget,
   EarthActorPose,
   EarthActorSettings,
@@ -579,6 +580,11 @@ export {
   soundscapeLevel,
 } from './client/soundscape-catalog';
 export {
+  type EarthDirectedPoint,
+  type EarthDirectedScene,
+  type EarthDirectedShot,
+  type EarthDirection,
+  type EarthDirectionOutcome,
   EarthStage,
   type EarthStageEvent,
   type EarthStageFrame,

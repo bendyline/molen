@@ -198,6 +198,44 @@ describe('Earth view actors', () => {
     car.geometry.dispose();
   });
 
+  it("draws a host's hand goals on an actor (a gesture) until let go", () => {
+    const world = new World({ tickRate: 60, seed: 'actor-gesture' });
+    const root = new THREE.Group();
+    const ground = new THREE.Mesh(new THREE.BoxGeometry(100, 1, 100));
+    ground.position.y = 99.5;
+    root.add(ground);
+    root.updateMatrixWorld(true);
+    const director = new EarthActorDirector({
+      toWorld: (latitude, longitude) => [longitude, latitude],
+      toGeo: (x, z) => ({ latitude: z, longitude: x }),
+      groundHeight: () => 100,
+      emit: () => {},
+    });
+    director.attach({ world, root, isAreaReady: () => true });
+    director.api.add({ id: 'chief', figure: PERSON, latitude: 2, longitude: 2 });
+    const frame = () =>
+      director.update(
+        1 / 60,
+        0,
+        [0, 102, 0],
+        { position: [0, 100, 0], heading: 0, vehicle: undefined, eye: [0, 101.7, 0] },
+        { visible: false },
+      );
+    for (let i = 0; i < 5; i++) frame();
+    const wave = { 'hand.r': [-0.5, 1.7, 0.08] as [number, number, number] };
+    const bend = { 'hand.r': [-0.55, -0.83, 0.05] as [number, number, number] };
+    director.api.setIk('chief', wave, bend);
+    frame();
+    const drawn = () => director.drawn().find((walker) => walker.id === 'chief');
+    expect(drawn()?.ik).toEqual(wave);
+    expect(drawn()?.ikBend).toEqual(bend);
+    director.api.setIk('chief', null);
+    frame();
+    expect(drawn()?.ik).toBeUndefined();
+    director.dispose();
+    ground.geometry.dispose();
+  });
+
   it('wades into water from the shore, swims where it is deep, and is drawn at the surface', () => {
     const world = new World({ tickRate: 60, seed: 'actor-swims' });
     const root = new THREE.Group();

@@ -73,6 +73,7 @@ import {
   type MarkerLayer,
   type MarkerScreenPosition,
   type MarkerSpec,
+  projectWorldToScreen,
 } from '@bendyline/molen-client/markers';
 import {
   AIRCRAFT_FLYBY,
@@ -386,7 +387,13 @@ import {
   skyObserverAt,
 } from './sky-clock';
 import { createSnowPace } from './snow';
-import { EarthStage, type EarthStageEvent, type EarthViewStage, earthViewStage } from './stage';
+import {
+  type EarthDirectedPoint,
+  EarthStage,
+  type EarthStageEvent,
+  type EarthViewStage,
+  earthViewStage,
+} from './stage';
 import { SwimEffects } from './swim-effects';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
@@ -516,6 +523,11 @@ export type EarthVehicleStatus =
       snowDepth?: number;
       /** Deep snow is holding the vehicle against its own drive. */
       stuck?: boolean;
+      /**
+       * The driver has pushed for a few seconds and the car has not moved (against a wall or a
+       * kerb, in a ditch): the recover key puts it on the nearest road. Absent on a boat or a train.
+       */
+      blocked?: boolean;
       /**
        * The speedometer `setInstrumentCanvas` draws (a dial of the console kit, in `speedUnit`,
        * a boat's in knots): empty until the model has loaded.
@@ -1706,8 +1718,10 @@ export interface EarthView {
   setCrashCam(settings: boolean | EarthCrashCamOptions): void;
   /**
    * Recover an impacted aircraft, or right and repair a stopped road vehicle (the recover key,
-   * Backspace). For an owned vehicle it emits `vehiclechange`: `recovered` for the aircraft,
-   * `repaired` for the car.
+   * Backspace). A car that was a wreck, or is stuck (`vehicleStatus().blocked`: pushed and going
+   * nowhere; or held by deep snow), is also put on the nearest road lane within 80 m, where it
+   * fits; a whole car on its lane stays put. For an owned vehicle it emits `vehiclechange`:
+   * `recovered` for the aircraft, `repaired` for the car.
    */
   recover(): boolean;
   /**
@@ -1728,6 +1742,19 @@ export interface EarthView {
   /** Move immediately (orbit mode). */
   jumpTo(target: EarthCameraTarget): void;
   getCamera(): EarthCameraState;
+  /**
+   * Where a point on the map falls on the canvas as last drawn (CSS pixels from its top left), and
+   * whether it is in view: a host's label or speech bubble over someone's head. `altitude` is
+   * metres over the ground there (default 0). Undefined where the ground has not streamed.
+   */
+  project(point: EarthDirectedPoint): { x: number; y: number; visible: boolean } | undefined;
+  /**
+   * Whether nothing the walker could collide with (a building, a wall, a vehicle, the ground)
+   * stands between two points near the walker (`altitude` metres over the ground, default 1.7). A
+   * host can keep a camera out of a building with it. Points far from the walker's collision
+   * neighbourhood count as clear.
+   */
+  lineOfSight(from: EarthDirectedPoint, to: EarthDirectedPoint): boolean;
   /** World meters (X/Z) of a place in the current metric frame; valid until the next `terrainchange`. */
   toWorld(latitude: number, longitude: number): [x: number, z: number];
   /** The place at world X/Z in the current metric frame. */
@@ -1948,6 +1975,8 @@ const EXPORT_COVERAGE_EDGES: readonly number[] = [500, 2_000, 8_000];
 
 /** The view world's singleton weather entity. */
 const WEATHER_ENTITY = 'earth-weather';
+/** How far (m) the recover key looks for a road to put a stuck or wrecked car on. */
+const RECOVER_ROAD_M = 80;
 const VERTICAL_FOV_DEGREES = 60;
 /** Degrees an interactive replay camera turns for a CSS pixel of drag. */
 const REPLAY_DRAG_DEGREES = 0.25;
@@ -5473,7 +5502,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (!walker.ready) return { visible: false };
         const surface = walker.waterSurface;
         return {
-          visible: walkView === 'third',
+          // A directed scene's camera is not the walker's eyes: their body is in shot.
+          visible: walkView === 'third' || stagePlayer.showsViewer,
           feet: [walker.feet.x, walker.feet.y, walker.feet.z],
           velocity: [walker.velocity.x, walker.velocity.z],
           heading: compass(look.yaw + Math.PI / 2),
@@ -5641,8 +5671,39 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     };
 
     /**
+     * A stopped car onto the nearest road lane (within {@link RECOVER_ROAD_M}), nose along it, at
+     * the lane's point or a few meters along it either way where the car fits. A car already on
+     * its lane stays where it is unless `wedged` (blocked there). False when it did not move.
+     */
+    const toNearestRoad = (current: EarthStack, id: string, wedged: boolean): boolean => {
+      const vehicles = current.vehicles;
+      const at = vehicles?.pose(id)?.position;
+      if (vehicles === undefined || at === undefined || current.ambient === undefined) return false;
+      if (Math.abs(vehicles.speed) > 0.7) return false;
+      const road = current.ambient.nearestRoad(at[0], at[2], RECOVER_ROAD_M);
+      if (road === undefined) return false;
+      if (!wedged && Math.hypot(road.position[0] - at[0], road.position[2] - at[2]) < 1.5)
+        return false;
+      const dx = Math.sin(road.yaw);
+      const dz = Math.cos(road.yaw);
+      for (const along of [0, 6, -6, 12, -12, 18, -18])
+        if (
+          vehicles.relocate(
+            id,
+            road.position[0] + dx * along,
+            road.position[2] + dz * along,
+            road.yaw,
+          )
+        )
+          return true;
+      return false;
+    };
+
+    /**
      * The recover key and `recover()`: an impacted aircraft back in the air, or a stopped car
-     * righted and repaired. An owned vehicle's `vehiclechange` says which (`recovered`,
+     * righted and repaired and, when it was a wreck or is stuck (blocked against a wall or a kerb,
+     * in a ditch, held by deep snow), put on the nearest road: righted where it lay, a wedged car
+     * still drove off nowhere. An owned vehicle's `vehiclechange` says which (`recovered`,
      * `repaired`). False when there was nothing to do.
      */
     const recoverMounted = (current: EarthStack | undefined): boolean => {
@@ -5650,7 +5711,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         mode === 'drive' ? current?.vehicles : mode === 'fly' ? current?.aircraft : undefined;
       if (current === undefined || facade === undefined) return false;
       const id = facade.mountedId;
-      if (!facade.recover()) return false;
+      let done = facade.recover();
+      if (mode === 'drive' && id !== undefined && current.vehicles !== undefined) {
+        const wedged = current.vehicles.blocked || current.vehicles.snow?.stuck === true;
+        if ((done || wedged) && toNearestRoad(current, id, wedged)) done = true;
+      }
+      if (!done) return false;
       const entry = id === undefined ? undefined : owned.get(id);
       if (entry !== undefined) {
         syncOwnedEntry(current, entry);
@@ -7787,9 +7853,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         (mode === 'drive' || mode === 'fly') && current !== undefined && pending === undefined;
       if (!aboard) viewZoom.update(undefined, undefined);
       setLens(
-        aboard && staged === undefined && !crashCam.active
-          ? zoomedFov(VERTICAL_FOV_DEGREES, viewZoom.zoom)
-          : VERTICAL_FOV_DEGREES,
+        staged?.fov !== undefined
+          ? // A directed scene's own lens (stage.ts `direct`).
+            Math.max(10, Math.min(100, staged.fov))
+          : aboard && staged === undefined && !crashCam.active
+            ? zoomedFov(VERTICAL_FOV_DEGREES, viewZoom.zoom)
+            : VERTICAL_FOV_DEGREES,
       );
       // Centred on what the host's own interface leaves uncovered (setViewInsets).
       applyViewInsets(now);
@@ -8312,6 +8381,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             ...(vehicles.snow
               ? { snowDepth: vehicles.snow.depth, stuck: vehicles.snow.stuck }
               : {}),
+            ...(vehicles.blocked ? { blocked: true } : {}),
             ...(vehicles.liveryOf(vehicles.mountedId as string) !== undefined
               ? { livery: vehicles.liveryOf(vehicles.mountedId as string) as string }
               : {}),
@@ -8395,6 +8465,23 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           reanchor(target);
       },
       getCamera: camera,
+      project(point) {
+        const [x, z] = toWorld(point.latitude, point.longitude);
+        const ground = groundHeight(x, z);
+        if (ground === undefined) return undefined;
+        const screen = projectWorldToScreen(renderer, [x, ground + (point.altitude ?? 0), z]);
+        return { x: screen.x, y: screen.y, visible: screen.visible };
+      },
+      lineOfSight(from, to) {
+        const at = (point: EarthDirectedPoint): [number, number, number] | undefined => {
+          const [x, z] = toWorld(point.latitude, point.longitude);
+          const ground = groundHeight(x, z);
+          return ground === undefined ? undefined : [x, ground + (point.altitude ?? 1.7), z];
+        };
+        const a = at(from);
+        const b = at(to);
+        return a === undefined || b === undefined || lineOfSight(a, b);
+      },
       toWorld,
       toGeo: toLatLon,
       groundHeight(latitude, longitude) {

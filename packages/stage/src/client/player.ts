@@ -27,6 +27,7 @@ import {
 import type { World } from '@bendyline/molen-kernel/world';
 import { type JsonObject, validate } from '@bendyline/molen-schema';
 import * as THREE from 'three';
+import { createBeatClock, type SetPieceOutcome, type SetPiecePlayback } from '../beat-clock';
 import { directSetPiece, type SetPieceCameraPose, type SetPieceShot, shotPose } from '../director';
 import type { V3, XZ } from '../framing';
 import { type GestureHands, gestureFrame } from '../gestures';
@@ -78,25 +79,7 @@ export interface MountSetPieceOptions {
   signal?: AbortSignal;
 }
 
-export type SetPieceOutcome = 'completed' | 'skipped' | 'cancelled';
-
-export interface SetPiecePlayback {
-  readonly state: 'playing' | 'paused' | SetPieceOutcome;
-  /** The beat playing (an index into the plan's beats). */
-  readonly beat: number;
-  /** Seconds into the beat. */
-  readonly time: number;
-  /** Settles when the piece ends however it ends; never rejects. */
-  readonly finished: Promise<SetPieceOutcome>;
-  /** Move on from this beat (held until its least time has passed): a tap, a key. */
-  advance(): void;
-  /** End the piece now. */
-  skip(): void;
-  pause(): void;
-  resume(): void;
-  /** A line lasts this long (a host that speaks it knows how long it takes); undefined restores it. */
-  setBeatSeconds(beat: number, seconds: number | undefined): void;
-}
+export type { SetPieceOutcome, SetPiecePlayback } from '../beat-clock';
 
 export interface SetPieceAnchor {
   /** CSS pixels from the canvas's left and top. */
@@ -581,153 +564,80 @@ export async function mountSetPiece(options: MountSetPieceOptions): Promise<SetP
 
   const play = (playOptions: { pace?: 'auto' | 'tap' } = {}): SetPiecePlayback => {
     if (playback !== undefined) return playback;
-    const pace = playOptions.pace ?? 'auto';
-    let state: SetPiecePlayback['state'] = 'playing';
-    let index = -1;
-    let beatTime = 0;
-    let advanceWanted = false;
-    let settle!: (outcome: SetPieceOutcome) => void;
-    const finished = new Promise<SetPieceOutcome>((resolve) => {
-      settle = resolve;
+    // The beats and shots are the shared clock's (beat-clock.ts); this player acts and draws them.
+    const clock = createBeatClock(plan, {
+      shots: () => shots,
+      pace: playOptions.pace ?? 'auto',
+      motion: options.motion ?? 'full',
+      acts: {
+        start: (act, beat, at) => startAct(act, beat, at),
+        finish: (beat) => {
+          for (let k = running.length - 1; k >= 0; k--) {
+            const r = running[k] as Running;
+            if (r.beat !== beat) continue;
+            running.splice(k, 1);
+            finishAct(r);
+          }
+        },
+        step: (at) => stepActs(at),
+      },
+      on: {
+        beat: (index, beat) => emit('beat', { index, beat }),
+        cue: (name, beat) => emit('cue', { name, beat }),
+        shot: (shot) => emit('shot', { shot }),
+        end: (outcome) => {
+          cancelAnimationFrame(raf);
+          emit('end', { outcome });
+        },
+      },
     });
-    const overrides = new Map<number, number>();
-    /** Acts waiting for their moment on the piece's clock. */
-    let pending: { act: PlannedAct; beat: number; at: number }[] = [];
-    let currentShot: SetPieceShot | undefined;
-    /** Seconds since the piece started playing (paused time not counted). */
-    let clock = 0;
-
-    const beatSeconds = (b: PlannedBeat): number => overrides.get(b.index) ?? b.seconds;
-    const end = (outcome: SetPieceOutcome): void => {
-      if (state === 'completed' || state === 'skipped' || state === 'cancelled') return;
-      state = outcome;
-      cancelAnimationFrame(raf);
-      emit('end', { outcome });
-      settle(outcome);
-    };
-    const startBeat = (i: number): void => {
-      // A beat moved on before its time finishes what it started (nobody is left mid-stride, or
-      // walking through the next shot); a beat that does not wait for its acts leaves them going.
-      const leaving = plan.beats[index];
-      if (leaving !== undefined && beatSeconds(leaving) > 0 && beatTime < beatSeconds(leaving)) {
-        for (let k = running.length - 1; k >= 0; k--) {
-          const r = running[k] as Running;
-          if (r.beat !== index) continue;
-          running.splice(k, 1);
-          finishAct(r);
-        }
-        for (const p of pending.filter((p) => p.beat === index)) startAct(p.act, p.beat, clock);
-        pending = pending.filter((p) => p.beat !== index);
-      }
-      index = i;
-      beatTime = 0;
-      advanceWanted = false;
-      const beat = plan.beats[i];
-      if (beat === undefined) {
-        end('completed');
-        return;
-      }
-      for (const act of beat.acts) {
-        if (act.at <= 0) startAct(act, i, clock);
-        else pending.push({ act, beat: i, at: clock + act.at });
-      }
-      emit('beat', { index: i, beat });
-      if (beat.cue !== undefined) emit('cue', { name: beat.cue, beat: i });
-      // A beat with no time of its own starts its acts and gives way at once.
-      if (beatSeconds(beat) <= 0) startBeat(i + 1);
-    };
-    const shotAt = (beat: number, t: number): { shot: SetPieceShot; u: number } | undefined => {
-      const list = shots.filter((s) => s.beat === beat);
-      if (list.length === 0) return undefined;
-      let current = list[0] as SetPieceShot;
-      for (const s of list) if (s.at <= t) current = s;
-      const next = list.find((s) => s.at > current.at);
-      const b = plan.beats[beat] as PlannedBeat;
-      const endAt = next?.at ?? Math.max(current.at + 0.5, b.seconds);
-      return { shot: current, u: (t - current.at) / Math.max(0.1, endAt - current.at) };
-    };
+    const playing = (): boolean => clock.state === 'playing' || clock.state === 'paused';
     let last = performance.now();
     const loop = (now: number): void => {
-      if (disposed || state === 'completed' || state === 'skipped' || state === 'cancelled') return;
+      if (disposed || !playing()) return;
       raf = requestAnimationFrame(loop);
       const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
       last = now;
-      if (state === 'paused') {
-        draw(beatTime);
+      if (clock.state === 'paused') {
+        draw(clock.time);
         return;
       }
-      beatTime += dt;
-      clock += dt;
-      const due = pending.filter((p) => p.at <= clock);
-      pending = pending.filter((p) => p.at > clock);
-      for (const p of due) startAct(p.act, p.beat, clock);
-      stepActs(clock);
+      const camera = clock.tick(dt);
       step(dt);
-      const beat = plan.beats[index];
-      if (beat !== undefined) {
-        const at = shotAt(index, beatTime);
-        if (at !== undefined) {
-          if (at.shot !== currentShot) {
-            currentShot = at.shot;
-            emit('shot', { shot: at.shot });
-          }
-          // Still: each shot holds its opening framing (reduced motion), so only cuts move the eye.
-          setCamera(shotPose(at.shot, options.motion === 'still' ? 0 : at.u));
-        }
-        const seconds = beatSeconds(beat);
-        const waitsForTap = pace === 'tap' && beat.kind === 'line';
-        const done = waitsForTap
-          ? beatTime >= beat.minSeconds && advanceWanted
-          : beatTime >= seconds || (advanceWanted && beatTime >= beat.minSeconds);
-        if (done) startBeat(index + 1);
-      }
-      if (state === 'playing') draw(beatTime);
+      if (camera !== undefined) setCamera(camera);
+      if (clock.state === 'playing') draw(clock.time);
     };
-
     const handle: SetPiecePlayback & { cancel(): void } = {
       get state() {
-        return state;
+        return clock.state;
       },
       get beat() {
-        return index;
+        return clock.beat;
       },
       get time() {
-        return beatTime;
+        return clock.time;
       },
-      finished,
-      advance() {
-        if (state !== 'playing') return;
-        advanceWanted = true;
+      finished: clock.finished,
+      advance: () => clock.advance(),
+      skip: () => clock.skip(),
+      pause: () => clock.pause(),
+      resume: () => {
+        if (clock.state !== 'paused') return;
+        clock.resume();
+        last = performance.now();
       },
-      skip() {
-        end('skipped');
-      },
-      pause() {
-        if (state === 'playing') state = 'paused';
-      },
-      resume() {
-        if (state === 'paused') {
-          state = 'playing';
-          last = performance.now();
-        }
-      },
-      setBeatSeconds(beat, seconds) {
-        if (seconds === undefined) overrides.delete(beat);
-        else overrides.set(beat, Math.max(0.3, seconds));
-      },
-      cancel() {
-        end('cancelled');
-      },
+      setBeatSeconds: (beat, seconds) => clock.setBeatSeconds(beat, seconds),
+      cancel: () => clock.cancel(),
     };
     playback = handle;
     void prepare().then(
       () => {
-        if (disposed || state !== 'playing') return;
+        if (disposed || clock.state !== 'playing') return;
         last = performance.now();
-        startBeat(0);
+        clock.start();
         raf = requestAnimationFrame(loop);
       },
-      () => end('cancelled'),
+      () => clock.cancel(),
     );
     return handle;
   };

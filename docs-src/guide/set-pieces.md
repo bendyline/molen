@@ -99,7 +99,7 @@ standing inside each other and models of unlikely sizes.
 
 ## The director
 
-`directSetPiece(plan, { seed, aspect })` cuts the plan into shots, pure and seeded (the same plan,
+`directSetPiece(plan, { seed, aspect, sight })` cuts the plan into shots, pure and seeded (the same plan,
 seed and frame shape always cut the same way). The player calls it for you; a host calls it to
 check a cut in a test. The rules are a film editor's:
 
@@ -112,7 +112,8 @@ check a cut in a test. The rules are a film editor's:
   each always looks the same way across the frame.
 - It never cuts between two near-identical framings, never holds a shot shorter than `minShot`
   (1.6 s), never puts the camera inside or behind a prop or a building, and never lets a bystander
-  fill the foreground.
+  fill the foreground. A host's `sight(from, to)` adds its own test (on location: the real
+  buildings, `view.lineOfSight`): a camera it refuses is not used.
 - A portrait frame (a phone held upright) gets tighter singles and no two-shots.
 - Each shot pushes in or drifts a little; `shotPose(shot, u)` eases between its two poses.
 
@@ -148,9 +149,57 @@ the eye: pass it for a viewer who asks for reduced motion (people still walk and
 A voice is the host's: when a line is spoken, `setBeatSeconds(beat, seconds)` holds the beat as
 long as the speech takes.
 
+## On location
+
+`stageSetPieceOnLocation(view, plan, options)` from `@bendyline/molen-stage/earth` plays the same
+plan in a molen-earth view instead of on a canvas of its own: the set is the real place (its
+buildings, the vehicles the host has parked there, the ground, the light and the weather the view
+draws), and the director's shots drive the view's camera (`view.stage.direct`, see
+[Directed scenes](./earth-staging.md#directed-scenes)), with the player held and their body drawn in
+shot.
+
+```ts
+import { compileSetPiece } from '@bendyline/molen-stage';
+import { stageSetPieceOnLocation } from '@bendyline/molen-stage/earth';
+
+const { plan } = compileSetPiece(doc);
+const piece = stageSetPieceOnLocation(view, plan, {
+  anchor: { latitude: 47.5301, longitude: -122.3002, heading: 155 }, // where the set's frame stands
+  cast: { chief: { actor: 'hq-chief' }, you: 'viewer' },             // who plays whom
+  ids: { tourist: 'fare-1' },
+  keep: ['tourist'],                                                  // left standing at the end
+});
+await piece.prepare({ timeoutMs: 12_000 });
+const playback = piece.play({ pace: 'auto', begin: curtainLifted });
+piece.on('frame', () => placeBubble(piece.anchor(speaker, 'head')));
+```
+
+- **The frame.** `anchor` stands the set's origin on the map, its −z along `heading` (compass
+  degrees) and +x to the right of that; y is metres over the ground where a point is. Write the
+  document in that frame from where the view actually has things: the host's own frame, if it has
+  one (a site), with its people and props at their real places.
+- **Props** are stand-ins for real things (a building, a parked car): the director frames them,
+  points at them (`focus`) and keeps its cameras out of them, and nothing draws them. Set surfaces
+  are ignored. The real buildings are checked too, through `view.lineOfSight`.
+- **The cast.** A member named `{ actor }` is an actor the host already has in the view; `'viewer'`
+  is the player's walker (silent: it is turned with `walker.place`); any other is added from the
+  plan's figure when it first comes on (id `set-piece-<id>`, or `ids`). At the end the added ones are
+  taken away but those in `keep`, which a host takes on.
+- **Acting.** Walks are actor `goTo`s, looks `lookAt`, turns a `goTo` in place with a heading,
+  gestures hand goals each frame (`view.actors.setIk`, the same `gestureFrame` curves).
+- **Time.** The beats run on the canvas player's clock (`createBeatClock`, shared), ticked by the
+  view's frames, so a paused or hidden view holds the piece. `play({ begin })` takes the camera to
+  the opening shot at once and starts the beats when `begin` resolves: a host lifts a loading
+  curtain on that shot.
+- `prepare()` adds the cast standing from the start and streams the ground every shot will see
+  (`view.stage.prepareShots`). `anchor(id, part)` projects a person's head or chest
+  (`view.project`). `actorId(castId)` names the view's actor playing a member. The same
+  `play()` playback and events as the canvas player; the view taking its camera away (a sequence,
+  another scene) ends the piece as cancelled.
+
 ## Related
 
-- `packages/stage/src/set-piece.ts`, `director.ts`, `framing.ts`, `gestures.ts`,
-  `set-piece-lint.ts`, `client/player.ts`, `client/models.ts`
+- `packages/stage/src/set-piece.ts`, `director.ts`, `framing.ts`, `gestures.ts`, `beat-clock.ts`,
+  `set-piece-lint.ts`, `client/player.ts`, `client/models.ts`, `earth/location.ts`
 - `examples/set-piece`: a welcome on an apron, with bubbles
 - [Earth staging](earth-staging.md): sequences played over the live Earth view instead

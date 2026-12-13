@@ -21,6 +21,7 @@ const exampleNames = [
   'cubes',
   'figures-gallery',
   'dioramas',
+  'set-piece',
 ];
 
 const viteServers = new Map();

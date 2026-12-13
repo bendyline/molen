@@ -605,8 +605,17 @@ on the ground under it with its engine off (`recover()` instead puts a crashed a
 the air). It returns false while the vehicle is still moving, for an aircraft in flight, and when
 nothing is wrong. A game that charges for repairs listens for `vehiclechange`: `repaired` comes
 from `repair()` and from the recover key (Backspace) or `recover()` on a car, which rights and
-repairs it, and `recovered` from the recover key or `recover()` on an aircraft. A re-anchor places
-every owned vehicle again whole.
+repairs it and, when it was a wreck or is stuck, puts it on the nearest road lane within 80 m
+(see Stuck cars below), and `recovered` from the recover key or `recover()` on an aircraft. A
+re-anchor places every owned vehicle again whole.
+
+**Stuck cars.** A car whose driver has pushed (throttle or reverse) for a few seconds without it
+moving, against a wall or a kerb, in a ditch, is `blocked` in `vehicleStatus()` (beside `stuck`, held
+by deep snow): a host can offer the recover key then. The recover key, or `recover()`, sets such a
+car, or one that was a wreck, down on the nearest road lane of the ambient network (within 80 m,
+at the lane's point or a few meters along it where the car fits under open sky, clear of walls and
+other cars), nose along the lane, upright and at rest. Righted where it lay, a car wedged against a
+wall drove off nowhere. A whole car already on its lane stays where it is.
 
 A host that keeps its vehicles between visits keeps their damage too: `damage.parts` names each
 damaged part (the type's collision part id) with its `integrity` (0–1) and whether it is `detached`.
@@ -648,6 +657,7 @@ const guide = view.actors.add({
 });
 view.actors.setBehaviour(guide, { kind: 'goTo', to: { latitude, longitude, heading } });
 view.actors.lookAt(guide, 'viewer');      // a place, 'viewer', { actor: id }, or null
+view.actors.setIk(guide, { 'hand.r': [-0.25, 1.9, 0.2] }); // a raised hand; null lets go
 view.actors.pose(guide);                  // { latitude, longitude, altitude, heading, speed, mode, behaviour, mounted?, placed }
 view.on('actorchange', ({ id, change, reason }) => {
   // added | arrived | boarded | alighted | stuck | teleported | removed
@@ -668,6 +678,11 @@ until `remove(id)`. A behaviour decides what it does:
 | `{ kind: 'board', vehicle, seat?, force? }` | Walks to the door nearest the seat and sits: `seat` names one, otherwise the first free `passenger` seat. `force` seats it at once, from anywhere and whatever the vehicle is doing. |
 | `{ kind: 'ride', seat? }` | Sits on a [ride](rides.md)'s seat at once (rides never stop): `seat` names one (an `EarthRideSeat.id`), otherwise the free seat on the viewer's own mount when the viewer rides, then the nearest on that ride, else the free seat nearest the actor. |
 | `{ kind: 'alight' }` | Steps out by the vehicle's exits once it has stopped, then idles; off a ride, stands on the ground under the seat. |
+
+`setIk(id, goals, bend)` holds a hand where the host says, in the actor's own frame (metres, +x its
+left, +y up from its feet, +z ahead), with the way each elbow bends, until it is given `null`: the
+figure's IK, as a set piece's gestures use it (`gestureFrame` in `@bendyline/molen-stage`). Not on an
+actor that sits.
 
 `stuck` carries a reason: `blocked` (a goal and no progress for three seconds), `target-mounted`,
 `no-vehicle`, `no-seat`, `moving` (the vehicle has not stopped) or `unreachable`. Each is reported
@@ -1268,6 +1283,21 @@ a day a second (`SKY_CLOCK_MAX_RATE`) throws a RangeError and keeps the clock as
 the clock on or off swaps the sky's lights once (shadows come back at the current level), so a
 host that knows at mount passes `skyClock` instead. A playback's clip carries its own sky and
 ignores the clock while it plays.
+
+## On the canvas, and in sight
+
+```ts
+view.project({ latitude, longitude, altitude: 1.8 });   // { x, y, visible } in canvas CSS pixels
+view.lineOfSight(from, to);                              // true when nothing loaded stands between
+```
+
+`project` says where a point on the map (`altitude` metres over the ground there, default 0) is on
+the canvas this frame, and whether it is in front of the camera and inside the picture: where a
+host puts a label or a speech bubble over a head. `lineOfSight` tests the segment between two such
+points (`altitude` default 1.7) against what the walker could collide with around it (buildings,
+walls, vehicles, the ground); points outside that neighbourhood read as clear. `project` is
+undefined where the ground has not streamed. [Directed scenes](./earth-staging.md#directed-scenes)
+use both.
 
 ## Camera lens
 

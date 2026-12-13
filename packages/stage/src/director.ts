@@ -50,6 +50,12 @@ export interface DirectOptions {
   aspect?: number;
   /** Shortest a cut shot may be held, seconds (default 1.6). */
   minShot?: number;
+  /**
+   * A host's own test that nothing stands between a camera and what it films (set-frame points):
+   * a set piece filmed on location keeps its cameras out of and from behind the real buildings
+   * around it, which the plan knows nothing of. False refuses the camera as a prop in the way would.
+   */
+  sight?: (from: V3, to: V3) => boolean;
 }
 
 /** How far a set piece's establishing shot looks down on the set, degrees. */
@@ -188,6 +194,8 @@ interface Stage {
   plan: SetPiecePlan;
   beat: PlannedBeat;
   where: Record<string, XZ>;
+  /** The host's sight test (DirectOptions.sight). */
+  sight?: ((from: V3, to: V3) => boolean) | undefined;
 }
 
 /** Everyone's box (people and props) by id at a moment of a beat. */
@@ -259,6 +267,7 @@ function clear(
       const at = where[c.id];
       if (at !== undefined && personBlocks(at, c.height, pose.position, target)) return false;
     }
+    if (stage.sight !== undefined && !stage.sight(pose.position, target)) return false;
   }
   return true;
 }
@@ -675,10 +684,10 @@ export function directSetPiece(plan: SetPiecePlan, options: DirectOptions = {}):
   let lastLine: PlannedBeat | undefined;
   plan.beats.forEach((beat) => {
     if (beat.seconds <= 0) return; // nothing of its own: the next beat's shot covers it
-    const startStage: Stage = { plan, beat, where: beat.before };
+    const startStage: Stage = { plan, beat, where: beat.before, sight: options.sight };
     const endStage: Stage | undefined =
       beat.kind === 'action' && beat.acts.some((a) => a.act === 'walk')
-        ? { plan, beat, where: beat.after }
+        ? { plan, beat, where: beat.after, sight: options.sight }
         : undefined;
     const first = shots.length === 0;
     // A shot the script pinned.
@@ -731,7 +740,7 @@ export function directSetPiece(plan: SetPiecePlan, options: DirectOptions = {}):
       }
       // Someone walks: hold them and whoever they walk toward in a wide shot that follows.
       const ids = [...new Set([walk.who, ...beat.onStage])];
-      const opening: Stage = { plan, beat, where: beat.before };
+      const opening: Stage = { plan, beat, where: beat.before, sight: options.sight };
       const framed = firstClear(opening, (j) => wide(opening, ids, j)) ?? wide(opening, ids);
       emit(beat, 0, framed, endStage, false);
       return;

@@ -177,6 +177,44 @@ The `@bendyline/molen-earth/client` package exports the same as `validateEarthSe
 `@bendyline/molen-schema`'s registry as `earth-sequence`), and `EARTH_SEQUENCE_PRIMER`, a short
 primer for a language model writing one.
 
+## Directed scenes
+
+A host that cuts its own scene (a set piece filmed in the view: `@bendyline/molen-stage`'s
+`stageSetPieceOnLocation`, see [Set pieces](./set-pieces.md#on-location)) takes the camera frame by
+frame instead of handing over a document:
+
+```ts
+const scene = view.stage.direct({
+  camera: (now) => ({
+    from: { latitude: 47.5301, longitude: -122.3002, altitude: 1.7 },
+    look: { latitude: 47.5303, longitude: -122.2999, altitude: 1.5 },
+    fov: 35,
+  }),
+  player: 'hold',      // travel and look input swallowed, the walker stands (default)
+  showViewer: true,    // the player's body drawn in shot, even in first person (default)
+  skippable: false,    // whether the view's own skip keys end it (default false)
+});
+view.stage.directing;  // true while it has the camera
+scene.end();           // or a sequence played, or another direct(): `finished` says how
+await scene.finished;  // 'ended' | 'skipped' | 'cancelled'
+```
+
+Each frame `camera(now)` returns where the camera stands and what it looks at, as points on the map
+with `altitude` metres over the ground there (default 1.7, eye height), and a field of view in
+degrees (10–100; default the view's lens). Returning `undefined` keeps the last pose. A camera put
+under the ground is lifted 0.3 m clear of it. A sequence played, or another `direct`, ends the
+scene as `cancelled`.
+
+`view.stage.prepareShots(shots, { signal, timeoutMs })` streams the ground every `from` and `look`
+will see, as `prepare` does for a document's standing cameras, and resolves once it has, or after
+`timeoutMs` (10 s); it rejects only on abort.
+
+Two view calls help such a host: `view.project(point)` says where a point on the map is on the
+canvas (`{ x, y, visible }`, CSS pixels: a speech bubble over a head), and
+`view.lineOfSight(from, to)` whether nothing loaded (buildings, the ground) stands between two
+points, so a director keeps its cameras out of and in front of real buildings. Actors take hand
+goals for gestures with `view.actors.setIk(id, goals, bend)` ([The Earth view](./earth-view.md#actors-companions-and-npcs)).
+
 ## Runway departures and arrivals
 
 ```ts
@@ -232,7 +270,7 @@ await view.stage.play(arrival, { shade }).finished; // fades in, then hands back
 - The cast has no physics and no collision: it passes through anything on its path, and ambient
   traffic does not make way for it.
 - Engines are not heard: a staged aircraft is drawn, not voiced.
-- Shots cannot change the field of view.
+- A sequence's shots cannot change the field of view (a directed scene's can).
 - A sequence plays in one view at a time; a new `play` cancels the one running.
 
 `EarthStage` in `@bendyline/molen-earth/client` is the same player for a host that runs its own

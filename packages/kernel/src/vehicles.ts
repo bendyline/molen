@@ -368,6 +368,43 @@ export function rightVehicle(world: World, id: string, env: VehicleEnvironment):
   world.patch(id, Transform, { pos: [x, ground, z], rot: vehicleRotation(yaw) });
   return true;
 }
+/**
+ * Set a stopped road vehicle down at world X/Z on the ground there, nose along `yaw`, upright and
+ * at rest (its damage as it was: {@link repairVehicle} mends): a stuck car put back on the road.
+ * Returns false for a vehicle still moving, or with no ground at the spot. The caller checks that
+ * the spot is clear.
+ */
+export function placeVehicle(
+  world: World,
+  id: string,
+  env: VehicleEnvironment,
+  x: number,
+  z: number,
+  yaw: number,
+): boolean {
+  const state = world.get(id, VehicleState);
+  if (!state || !world.get(id, Transform) || !world.get(id, Vehicle)) return false;
+  const moving = state.freeBody
+    ? m.hypot(...state.freeBody.velocity) > 0.7 || m.hypot(...state.freeBody.omega) > 0.5
+    : m.hypot(state.speed, state.lateralSpeed ?? 0) > 0.7;
+  if (moving) return false;
+  const ground = env.groundHeight(x, z);
+  if (ground === undefined || !Number.isFinite(ground)) return false;
+  const placed = { ...state, ...initialVehicleState(yaw) };
+  delete placed.freeBody;
+  delete placed.wheelSpin;
+  delete placed.wheelLoad;
+  delete placed.wheelTravel;
+  delete placed.wheelRoad;
+  delete placed.wheelRoadRate;
+  delete placed.wheelSpent;
+  delete placed.bodyHeave;
+  delete placed.bodyHeaveRate;
+  delete placed.stuck;
+  world.set(id, VehicleState, placed);
+  world.patch(id, Transform, { pos: [x, ground, z], rot: vehicleRotation(yaw) });
+  return true;
+}
 export function vehicleMounts(spec: VehicleSpec): MountableData {
   return {
     seats: [{ id: 'driver', role: 'driver', position: [...spec.driverEye] }],

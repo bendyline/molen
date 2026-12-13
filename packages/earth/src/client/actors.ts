@@ -146,6 +146,11 @@ export interface EarthActorPose {
 /** What an actor's head turns toward: a place, the viewer, another actor, or nothing. */
 export type EarthActorLookTarget = EarthPlace | 'viewer' | { actor: string } | null;
 
+/** Figure-local goals (or bends) per limb for `setIk`: meters from the feet, +x left, +z ahead. */
+export type EarthActorIk = Partial<
+  Record<'hand.l' | 'hand.r' | 'foot.l' | 'foot.r', readonly [number, number, number]>
+>;
+
 /** An `actorchange` event. */
 export interface EarthActorChange {
   id: string;
@@ -168,6 +173,13 @@ export interface EarthActors {
   setBehaviour(id: string, behaviour: EarthActorBehaviour): void;
   /** Turn its head toward a target (within the neck's reach), or stop with `null`. */
   lookAt(id: string, target: EarthActorLookTarget): void;
+  /**
+   * Hold its hands (or feet) at figure-local goals over whatever it is doing, solved by two-bone IK
+   * (meters from its feet, +x its left, +z ahead), each elbow or knee bending toward `bend` where
+   * given: a host's gesture, set each frame as it moves. `null` lets go. Drawn on actors near
+   * enough to be animated.
+   */
+  setIk(id: string, goals: EarthActorIk | null, bend?: EarthActorIk): void;
   setInteractable(id: string, on: boolean): void;
   /**
    * The actor's body as a figure descriptor (a copy): what `add` was given, a type's figure, or
@@ -356,6 +368,8 @@ interface Actor {
   behaviour: EarthActorBehaviour;
   interactable: boolean;
   look: EarthActorLookTarget;
+  /** A host's hand goals and elbow bends over the gait (`setIk`): a gesture. */
+  ik?: { goals: EarthActorIk; bend?: EarthActorIk };
   /** The geographic record, refreshed from the entity a few times a second. */
   geo: { latitude: number; longitude: number; altitude: number | undefined; heading: number };
   /** The seat it holds, also while unplaced (a re-anchor seats it again). */
@@ -436,6 +450,13 @@ export class EarthActorDirector {
       lookAt: (id, target) => {
         const actor = this.actors.get(id);
         if (actor !== undefined) actor.look = target ?? null;
+      },
+      setIk: (id, goals, bend) => {
+        const actor = this.actors.get(id);
+        if (actor === undefined) return;
+        if (goals === null || Object.keys(goals).length === 0) delete actor.ik;
+        else
+          actor.ik = { goals: { ...goals }, ...(bend !== undefined ? { bend: { ...bend } } : {}) };
       },
       setInteractable: (id, on) => {
         const actor = this.actors.get(id);
@@ -1658,6 +1679,12 @@ export class EarthActorDirector {
               : {})),
         ...(water !== undefined ? { water } : {}),
         ...(look !== undefined ? { lookAt: look } : {}),
+        ...(actor?.ik !== undefined && seated === undefined
+          ? {
+              ik: actor.ik.goals,
+              ...(actor.ik.bend !== undefined ? { ikBend: actor.ik.bend } : {}),
+            }
+          : {}),
       });
     }
     this.lastDrawn = walkers;
