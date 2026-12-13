@@ -232,7 +232,7 @@ import {
 import { type EarthCredit, earthCredits, regionalEarthAttribution } from './attribution';
 import { createEarthAudio, type EarthAudio, type EarthAudioOptions } from './audio';
 import { EarthAudioTerrain, type EarthAudioTerrainSample } from './audio-terrain';
-import { WalkAutopilot } from './autopilot';
+import { DriveAutopilot, WalkAutopilot } from './autopilot';
 import { type EarthAvatarFrame, figureSwimDepth, seatedPose } from './avatar';
 import { type EarthBuildingSearchSource, findEarthBuildings } from './building-search';
 import {
@@ -1638,7 +1638,7 @@ export interface EarthView {
   readonly boostMode: boolean;
   /** 4× travel speed; steering, flight controls and the world clock keep normal timing. */
   setBoostMode(enabled: boolean): void;
-  /** Whether the autopilot is walking or flying for the viewer ({@link setAutopilot}). */
+  /** Whether the autopilot is walking, driving or flying for the viewer ({@link setAutopilot}). */
   readonly autopilot: boolean;
   /**
    * Hand the walking or the flying to the autopilot, or take it back. X toggles it, and an
@@ -1650,18 +1650,22 @@ export interface EarthView {
    * going. It waits where no footway is in reach, hops and steps round what holds it, and turns
    * back from a dead end or a wall it cannot pass.
    *
+   * At the wheel of a car it drives the road lanes as the street's traffic does, on along a
+   * street where it goes straight on, steering for a point a little ahead and holding `speed`
+   * (m/s, default 11), slower through turns. It does not stop for traffic or signals.
+   *
    * In an airplane it holds a compass heading and a height above the ground with the stick and
    * rudder, following the ground as it rises and falls: the airplane's own at the moment it takes
    * over, or `hold`'s. Power, gear and flaps stay the pilot's. It follows the ground, not what is
    * built on it, so hold a height that clears the city.
    *
-   * It lets go when the viewer walks or moves the stick themselves, when the airplane lands or
-   * is wrecked, and on any change of mode. Returns false, with a `message` event saying why,
-   * where there is nothing for it to do: in orbit, in a car or boat, in a helicopter, on the
-   * ground in an airplane, or on foot in a view without ambient life (it walks the ambient
-   * network's footways).
+   * It lets go when the viewer walks, steers or moves the stick themselves, when the airplane
+   * lands or is wrecked, and on any change of mode. Returns false, with a `message` event saying
+   * why, where there is nothing for it to do: in orbit, in a boat, in a helicopter, on the ground
+   * in an airplane, or on foot or at the wheel in a view without ambient life (it follows the
+   * ambient network's footways and road lanes).
    */
-  setAutopilot(enabled: boolean, hold?: Partial<EarthFlightHold>): boolean;
+  setAutopilot(enabled: boolean, hold?: Partial<EarthFlightHold> & { speed?: number }): boolean;
   /**
    * Switch navigation. Drive takes a parked car within reach, or adds one on the nearest road
    * with `{ vehicle: true }`; fly adds an aircraft (airborne by default) over the view once the
@@ -2355,6 +2359,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     Math.max(1, canvas.clientWidth),
     Math.max(1, canvas.clientHeight),
   ];
+  /** The drawn frame's width over its height (an export's own size while it films). */
+  const frameAspect = (): number => {
+    const [w, h] = renderer.getViewportSize();
+    return w > 0 && h > 0 ? w / h : 16 / 9;
+  };
 
   // Keyboard navigation needs a focusable canvas, and touch gestures must not scroll the page.
   if (canvas.tabIndex < 0) canvas.tabIndex = 0;
@@ -3854,6 +3863,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     // airplane the aircraft holds a heading and a height (EarthAircraft.engageAutopilot).
     let autopilot = false;
     const walkAutopilot = new WalkAutopilot();
+    const driveAutopilot = new DriveAutopilot();
     /** What the airplane was asked to hold, and by which stack's aircraft it is being held. */
     let flightHold: { hold: EarthFlightHold; aircraft: EarthAircraft } | undefined;
     /** The autopilot lets go: `why` is told to the viewer. */
@@ -3863,10 +3873,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       flightHold?.aircraft.disengageAutopilot();
       flightHold = undefined;
       walkAutopilot.reset();
+      driveAutopilot.reset();
       emit('autopilotchange', { enabled: false });
       if (why !== undefined) emit('message', { text: why });
     };
-    const setAutopilot = (enabled: boolean, hold?: Partial<EarthFlightHold>): boolean => {
+    const setAutopilot = (
+      enabled: boolean,
+      hold?: Partial<EarthFlightHold> & { speed?: number },
+    ): boolean => {
       if (!enabled) {
         endAutopilot();
         return true;
@@ -3887,8 +3901,18 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           return false;
         }
         walkAutopilot.reset();
+      } else if (mode === 'drive') {
+        if (current?.ambient === undefined || current.vehicles?.mountedId === undefined) {
+          emit('message', {
+            text: 'The autopilot drives a car you are in, where the streets have lanes',
+          });
+          return false;
+        }
+        driveAutopilot.reset();
+        if (hold?.speed !== undefined && Number.isFinite(hold.speed) && hold.speed > 0)
+          driveAutopilot.speed = Math.min(40, hold.speed);
       } else {
-        emit('message', { text: 'The autopilot walks and flies airplanes' });
+        emit('message', { text: 'The autopilot walks, drives and flies airplanes' });
         return false;
       }
       if (!autopilot) {
@@ -3900,6 +3924,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     /** What the autopilot is doing, for the message that follows its key. */
     const autopilotText = (): string => {
       const hold = flightHold?.hold;
+      if (hold === undefined && mode === 'drive') return 'Autopilot on · driving the streets';
       if (hold === undefined) return 'Autopilot on · walking the footways';
       const degrees = Math.round((hold.heading * 180) / Math.PI) % 360;
       return `Autopilot on · heading ${String(degrees).padStart(3, '0')}° at ${Math.round(hold.height)} m above the ground`;
@@ -4209,6 +4234,26 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     };
     const compass = (heading: number): number =>
       ((heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    /** Whether the viewer is on foot and placed, not riding (a film's subject on foot). */
+    const walking = (): boolean => mode === 'walk' && walker.ready && rideNow === undefined;
+    /** The walker as a film's subject: their feet, a body's size, the way they go or face. */
+    const walkerSubject = (): StageShotSubject => {
+      const { x, y, z } = walker.feet;
+      const v = walker.velocity;
+      const heading =
+        Math.hypot(v.x, v.z) > 0.5 ? Math.atan2(v.x, -v.z) : compass(look.yaw + Math.PI / 2);
+      // A model faces +Z: turned by π − heading about Y to face the compass heading.
+      const half = (Math.PI - heading) / 2;
+      return {
+        position: [x, y, z],
+        center: [x, y + 0.95, z],
+        heading,
+        rotation: [0, Math.sin(half), 0, Math.cos(half)],
+        velocity: [v.x, v.y, v.z],
+        size: { length: 0.6, span: 0.6, height: 1.8 },
+        aircraft: false,
+      };
+    };
 
     // Owned vehicles: a geographic registry outside the stack. Entities are placed when the ground
     // under them is known and re-placed from their last known place after a re-anchor, so a host
@@ -5482,6 +5527,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               root: current.stream.object,
               toWorld,
               groundHeight: (x, z) => groundHeight(x, z),
+              aspect: frameAspect(),
             };
       },
       emit: (event) => emit('stage', event),
@@ -5492,6 +5538,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       subject: (id) => {
         const current = stack;
         if (id !== 'viewer' || current === undefined || pending !== undefined) return undefined;
+        if (mode === 'walk') return walking() ? walkerSubject() : undefined;
         const raw =
           mode === 'fly'
             ? current.aircraft?.flybySubject()
@@ -6967,8 +7014,30 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         -0.8,
         Math.min(0.8, vehicles.lookPitch - frameInput.look[1] * 0.003),
       );
+      // The autopilot drives until the viewer steers or works a pedal themselves.
+      let drive = {
+        forward: frameInput.move.forward,
+        right: frameInput.move.right,
+        brake: frameInput.jump,
+      };
+      if (autopilot) {
+        if (Math.abs(drive.forward) > 0.3 || Math.abs(drive.right) > 0.3 || drive.brake) {
+          endAutopilot('Autopilot off · you are driving');
+        } else {
+          const at = vehicles.position;
+          const heading = vehicles.heading;
+          if (at !== undefined && heading !== undefined) {
+            const auto = driveAutopilot.step(
+              current.ambient?.handle.network,
+              { x: at[0], z: at[2], heading, speed: vehicles.speed },
+              dt,
+            );
+            drive = { forward: auto.throttle, right: auto.steering, brake: auto.brake };
+          }
+        }
+      }
       // Auto hold: a car at rest with no throttle stays put, even parked on a slope.
-      const holding = frameInput.move.forward === 0 && Math.abs(vehicles.speed) < 0.6;
+      const holding = drive.forward === 0 && Math.abs(vehicles.speed) < 0.6;
       if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
       // The driven car casts from a sun map of its own where there is one (WebGL). Without it,
       // from the driver's seat the car leaves a map too coarse for its cabin: last frame's.
@@ -6980,10 +7049,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       vehicles.update(
         dt,
         {
-          throttle: frameInput.move.forward,
-          steering: frameInput.move.right,
-          brake: frameInput.jump || holding || pedal > 0.02,
-          ...(pedal > 0.02 && !frameInput.jump && !holding ? { brakePedal: pedal } : {}),
+          throttle: drive.forward,
+          steering: drive.right,
+          brake: drive.brake || holding || pedal > 0.02,
+          ...(pedal > 0.02 && !drive.brake && !holding ? { brakePedal: pedal } : {}),
           // Sprint (Shift) doubles as the handbrake while driving.
           handbrake: frameInput.sprint,
         },
@@ -7525,7 +7594,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         applyHaze(recordedWeather);
       }
       playbackSky(clip.environment(t));
-      const next = playing.pose({ toWorld, groundHeight });
+      const next = playing.pose({ toWorld, groundHeight, aspect: frameAspect() });
       if (next !== undefined) pose = next;
       // The live view's near plane for this moment: never changing mode, the view kept the
       // orbit's 1 m, which cut a cockpit's panel out of a seat shot.
@@ -7715,7 +7784,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               for (const { event } of clip.events(heard, at))
                 current.world.emit(event.type, event.payload);
               heard = at;
-              const view = player.pose({ toWorld, groundHeight }) ?? pose;
+              const view = player.pose({ toWorld, groundHeight, aspect: frameAspect() }) ?? pose;
               timeline.setTime(t - from);
               hearing.update(playbackListener(current, view, t * 1000));
               // Let the page breathe on a long clip.

@@ -1,6 +1,6 @@
 import { TransportNetwork, type TransportNetworkDocument } from '@bendyline/molen-ambient/kernel';
 import { describe, expect, it } from 'vitest';
-import { WalkAutopilot } from '../src/client/autopilot';
+import { DRIVE_AUTOPILOT_SPEED, DriveAutopilot, WalkAutopilot } from '../src/client/autopilot';
 
 /** Streets 80 m apart with footways, three blocks each way. */
 function town(): TransportNetwork {
@@ -104,5 +104,62 @@ describe('WalkAutopilot', () => {
     const on = walk(pilot, town(), 10, feet);
     expect(on.stood).toBe(0);
     expect(on.distance).toBeGreaterThan(14);
+  });
+});
+
+describe('drive autopilot', () => {
+  /** Drive a simple car (a bicycle model: speed from the pedals, turn rate from the wheel). */
+  function drive(pilot: DriveAutopilot, net: TransportNetwork | undefined, seconds: number) {
+    const car = { x: -100, z: -40, heading: Math.PI / 2, speed: 0 };
+    const dt = 1 / 30;
+    let distance = 0;
+    let off = 0;
+    let fastest = 0;
+    const streets = [-120, -40, 40, 120];
+    for (let t = 0; t < seconds; t += dt) {
+      const input = pilot.step(net, car, dt);
+      if (!input.driving) return { distance, off, fastest, driving: false };
+      car.speed = Math.max(
+        0,
+        car.speed + (input.throttle * 4 - (input.brake ? 8 : 0) - car.speed * 0.02) * dt,
+      );
+      // Turning a 4.5 m car: yaw rate = speed / wheelbase × tan(steer).
+      car.heading += (car.speed / 2.8) * Math.tan(input.steering * 0.5) * dt;
+      car.x += Math.sin(car.heading) * car.speed * dt;
+      car.z += -Math.cos(car.heading) * car.speed * dt;
+      distance += car.speed * dt;
+      fastest = Math.max(fastest, car.speed);
+      // How far from the nearest street's middle (lanes sit a few meters to its side).
+      const near = Math.min(
+        ...streets.map((c) => Math.abs(car.z - c)),
+        ...streets.map((c) => Math.abs(car.x - c)),
+      );
+      off = Math.max(off, near);
+    }
+    return { distance, off, fastest, driving: true };
+  }
+
+  it('drives the road lanes at its speed, keeping to the streets', () => {
+    const pilot = new DriveAutopilot();
+    const run = drive(pilot, town(), 60);
+    expect(run.driving).toBe(true);
+    // A minute at about 40 km/h, slower through turns.
+    expect(run.distance).toBeGreaterThan(300);
+    expect(run.fastest).toBeLessThan(DRIVE_AUTOPILOT_SPEED + 1.5);
+    expect(run.off).toBeLessThan(12);
+  });
+
+  it('holds the speed it is given, and brakes where no road is in reach', () => {
+    const pilot = new DriveAutopilot();
+    pilot.speed = 6;
+    expect(drive(pilot, town(), 30).fastest).toBeLessThan(7.5);
+    expect(
+      new DriveAutopilot().step(undefined, { x: 0, z: 0, heading: 0, speed: 5 }, 1 / 30),
+    ).toEqual({
+      throttle: 0,
+      steering: 0,
+      brake: true,
+      driving: false,
+    });
   });
 });

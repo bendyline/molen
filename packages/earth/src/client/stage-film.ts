@@ -29,6 +29,7 @@
  * docs-src/guide/earth-staging.md ("Filming").
  */
 
+import { REGARD_FOV, RegardCamera, regardDistance } from './regard-camera';
 import type { EarthSequencePlace, EarthSequenceShot } from './stage-sequence';
 import {
   resolveStagePlace,
@@ -112,7 +113,7 @@ export type EarthFilmRegardState = 'easing' | 'framed' | 'passed' | 'hidden' | '
 
 /** `view.stage.film` options. */
 export interface EarthFilmOptions {
-  /** Who is filmed: the viewer's car or aircraft (default `viewer`). */
+  /** Who is filmed: the viewer, in their car or aircraft or on foot (default `viewer`). */
   subject?: 'viewer';
   /** The shots the director cuts between (default every named shot). */
   shots?: readonly (EarthFilmShotName | EarthFilmShot)[];
@@ -129,9 +130,33 @@ export interface EarthFilmOptions {
   onShot?(shot: string): void;
   /** A regard changed state. */
   onRegard?(state: EarthFilmRegardState, regard: EarthFilmRegard): void;
+  /**
+   * The clock `log` is stamped with, seconds (default seconds since filming began). A host that
+   * records the take passes the recording's (a marked span's seconds), so the log is on the clip's
+   * clock and `earthFilmReplaySpec` films the clip again as it was filmed.
+   */
+  clock?: () => number;
   /** Aborting it ends the filming as `cancelled`. */
   signal?: AbortSignal;
 }
+
+/** What the director did, in order: a shot begun, a regard asked for, a regard on its way out. */
+export type EarthFilmLogEntry =
+  | { kind: 'shot'; at: number; shot: EarthFilmShot & { name: string } }
+  | {
+      kind: 'regard';
+      at: number;
+      regard: EarthFilmRegard;
+      /** It cut in (the cameras stood far apart, or `transition: 'cut'`) instead of easing. */
+      cut: boolean;
+    }
+  | {
+      kind: 'regard-out';
+      at: number;
+      /** Why: cleared (`ended`), or by itself (`passed`, `hidden`). */
+      state: EarthFilmRegardState;
+      cut: boolean;
+    };
 
 /** How a filming ended. */
 export type EarthFilmOutcome = 'ended' | 'cancelled';
@@ -152,6 +177,8 @@ export interface EarthFilming {
    * two cameras across it.
    */
   readonly cuts: number;
+  /** What the director did, on the `clock` (see `EarthFilmOptions.clock`, `earthFilmReplaySpec`). */
+  readonly log: readonly EarthFilmLogEntry[];
   /**
    * Resolves when it ends: `ended` by `end()`, `cancelled` when a sequence, a directed scene or
    * another filming took over, by the signal, or when the view was disposed. Never rejects.
@@ -173,10 +200,18 @@ export const EARTH_STAGE_FEATURES = {
   regard: true,
   /** `EarthFilming.cuts`, and a recording marks each as a clip cut. */
   filmCuts: true,
+  /** `EarthFilming.log` on a host's `clock`, and `earthFilmReplaySpec` to film a take again. */
+  filmLog: true,
+  /** Regards framed for the frame's shape (`aspect`), live and in replays (`regard` replay shot). */
+  regardAspect: true,
   /** The named shots. */
   filmShots: Object.keys(EARTH_FILM_SHOTS) as EarthFilmShotName[],
-  /** Who can be filmed. */
+  /** Who can be filmed: the viewer, in a car or aircraft or on foot (`filmOnFoot`). */
   filmSubjects: ['viewer'] as const,
+  /** A viewer on foot can be filmed, their body drawn meanwhile. */
+  filmOnFoot: true,
+  /** `setAutopilot` drives a car the viewer is in (molen's `DriveAutopilot`). */
+  driveAutopilot: true,
 } as const;
 
 const RAD = Math.PI / 180;
@@ -184,9 +219,8 @@ const RAD = Math.PI / 180;
 const MIN_SHOT = 6;
 const MAX_SHOT = 14;
 /** Seconds a regard takes to ease in or out. */
-const REGARD_EASE = 2.2;
-/** Seconds the regard's bearing takes to come round (time constant). */
-const REGARD_TURN = 1.1;
+export const EARTH_FILM_REGARD_EASE = 2.2;
+const REGARD_EASE = EARTH_FILM_REGARD_EASE;
 /** Seconds the ground must hide the place before the regard gives up. */
 const HIDDEN_FOR = 1.5;
 /** Degrees off the subject's nose past which the place is behind it. */
@@ -194,14 +228,12 @@ const BEHIND = 115;
 /** Cameras farther apart than this many regard distances cut instead of easing. */
 const CUT_SPAN = 3;
 const DEFAULT_REACH = 4_500;
-const REGARD_FOV = 34;
 /** Least height of a camera over the ground. */
 const CLEARANCE = 1.5;
 
 type Vec3 = [number, number, number];
 
 const smooth = (f: number): number => f * f * (3 - 2 * f);
-const ease = (dt: number, tau: number): number => (dt <= 0 ? 0 : 1 - Math.exp(-dt / tau));
 const lerp = (a: number, b: number, f: number): number => a + (b - a) * f;
 const lerp3 = (a: readonly number[], b: readonly number[], f: number): Vec3 => [
   lerp(a[0] as number, b[0] as number, f),
@@ -214,10 +246,6 @@ const span3 = (a: readonly number[], b: readonly number[]): number =>
     (a[1] as number) - (b[1] as number),
     (a[2] as number) - (b[2] as number),
   );
-const unit3 = (v: Vec3): Vec3 => {
-  const n = Math.hypot(v[0], v[1], v[2]) || 1;
-  return [v[0] / n, v[1] / n, v[2] / n];
-};
 /** The angle from `a` to `b`, wrapped to (-π, π]. */
 const turn = (a: number, b: number): number => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
@@ -242,9 +270,14 @@ export function earthFilmShot(shot: EarthFilmShotName | EarthFilmShot): EarthFil
   return { ...resolved, name: resolved.name ?? resolved.kind };
 }
 
-/** Meters a camera keeps from a subject of this size by default. */
-function filmDistance(subject: StageShotSubject): number {
+/**
+ * Meters a filming camera keeps from a subject of this size by default: 2.4 lengths, 14–120 m, for
+ * a vehicle; for anything under 2 m across (a person on foot), four times its height, 5–14 m, so
+ * they fill about a quarter of the frame instead of a tenth.
+ */
+export function earthFilmDistance(subject: StageShotSubject): number {
   const size = Math.max(subject.size.length, subject.size.span);
+  if (size < 2) return Math.max(5, Math.min(14, 4 * Math.max(size, subject.size.height)));
   return Math.max(14, Math.min(120, 2.4 * Math.max(4, size)));
 }
 
@@ -255,7 +288,7 @@ class OrbitCamera {
   constructor(private readonly shot: Extract<EarthFilmShot, { kind: 'orbit' }>) {}
 
   pose(dt: number, subject: StageShotSubject): StageCameraPose {
-    const distance = this.shot.distance ?? filmDistance(subject) * 1.3;
+    const distance = this.shot.distance ?? earthFilmDistance(subject) * 1.3;
     const elevation = (this.shot.elevation ?? 18) * RAD;
     // From behind and to the left, coming round.
     this.bearing ??= subject.heading + Math.PI + 0.6;
@@ -287,10 +320,8 @@ interface RegardRun {
   weight: number;
   /** Easing toward (1) or away (-1). */
   direction: 1 | -1;
-  /** The camera's bearing from the place toward the subject, eased (radians, x/z plane). */
-  bearing: number | undefined;
-  /** Which way the camera slides from the line through place and subject. */
-  side: 1 | -1 | undefined;
+  /** The regard's camera (regard-camera.ts), shared with replays. */
+  camera: RegardCamera;
   hidden: number;
   /** Set once the regard has ended by itself (passed, hidden): it eases out, then clears. */
   closing: boolean;
@@ -311,6 +342,10 @@ export class StageFilm implements EarthFilming {
   subjectDistance: number | undefined;
   /** See {@link EarthFilming.cuts}. */
   cuts = 0;
+  /** See {@link EarthFilming.log}. */
+  readonly log: EarthFilmLogEntry[] = [];
+  /** The frame clock of the first pose, ms (the log's zero without a host clock). */
+  private startNow: number | undefined;
 
   constructor(
     readonly options: EarthFilmOptions,
@@ -332,6 +367,24 @@ export class StageFilm implements EarthFilming {
 
   get shot(): string {
     return this.run?.shot.name ?? this.pool[0]?.name ?? '';
+  }
+
+  /** The log's time now: the host's clock, else seconds since the first pose. */
+  private stamp(now?: number): number {
+    if (this.options.clock !== undefined) return this.options.clock();
+    const at = now ?? this.lastNow;
+    return at === undefined || this.startNow === undefined ? 0 : (at - this.startNow) / 1000;
+  }
+
+  /** Mark the last log entry of a kind as a cut (a regard that snapped in or out). */
+  private markCut(kind: 'regard' | 'regard-out'): void {
+    for (let i = this.log.length - 1; i >= 0; i--) {
+      const entry = this.log[i] as EarthFilmLogEntry;
+      if (entry.kind === kind) {
+        entry.cut = true;
+        return;
+      }
+    }
   }
 
   get regarding(): EarthFilmRegard | undefined {
@@ -359,6 +412,7 @@ export class StageFilm implements EarthFilming {
     if (regard === null) {
       if (run !== undefined && run.direction === 1) {
         run.direction = -1;
+        this.log.push({ kind: 'regard-out', at: this.stamp(), state: 'ended', cut: false });
         this.cutAfterRegard();
       }
       return;
@@ -369,11 +423,20 @@ export class StageFilm implements EarthFilming {
       state: 'easing',
       weight: run !== undefined && regard.transition !== 'cut' ? run.weight : 0,
       direction: 1,
-      bearing: undefined,
-      side: undefined,
+      camera: new RegardCamera({
+        ...(regard.distance !== undefined ? { distance: regard.distance } : {}),
+        ...(regard.fov !== undefined ? { fov: regard.fov } : {}),
+        ...(regard.side !== undefined ? { side: regard.side } : {}),
+      }),
       hidden: 0,
       closing: false,
     };
+    this.log.push({
+      kind: 'regard',
+      at: this.stamp(),
+      regard: { ...regard },
+      cut: regard.transition === 'cut',
+    });
     if (regard.transition === 'cut') {
       this.regardRun.weight = 1;
       this.cuts++;
@@ -398,6 +461,7 @@ export class StageFilm implements EarthFilming {
     const dt =
       this.lastNow === undefined ? 0 : Math.max(0, Math.min(0.25, (now - this.lastNow) / 1000));
     this.lastNow = now;
+    this.startNow ??= now;
     const subject = scene.subject(this.options.subject ?? 'viewer');
     this.subjectDistance = undefined;
     if (subject === undefined) return undefined;
@@ -418,6 +482,7 @@ export class StageFilm implements EarthFilming {
       ) {
         regard.weight = 1;
         this.cuts++;
+        this.markCut('regard');
       }
       if (
         regard.direction === -1 &&
@@ -427,6 +492,7 @@ export class StageFilm implements EarthFilming {
       ) {
         regard.weight = 0;
         this.cuts++;
+        this.markCut('regard-out');
       }
       regard.weight = Math.max(
         0,
@@ -478,10 +544,13 @@ export class StageFilm implements EarthFilming {
         camera:
           shot.kind === 'orbit'
             ? new OrbitCamera(shot)
-            : new StageShotCamera(sequenceShot(shot, this.options.subject ?? 'viewer', subject)),
+            : new StageShotCamera(
+                earthFilmSequenceShot(shot, this.options.subject ?? 'viewer', subject),
+              ),
         until: now + length(),
       };
       this.cuts++;
+      this.log.push({ kind: 'shot', at: this.stamp(now), shot: { ...shot } });
       this.options.onShot?.(shot.name);
     };
     if (this.run === undefined) {
@@ -523,62 +592,18 @@ export class StageFilm implements EarthFilming {
     return run.shot.fov !== undefined ? { ...pose, fov: run.shot.fov } : pose;
   }
 
-  /** The regard's camera: see the file comment. */
+  /** The regard's camera (regard-camera.ts), framed for the frame's shape. */
   private regardPose(
     run: RegardRun,
     dt: number,
     scene: StageShotScene,
     subject: StageShotSubject,
   ): StageCameraPose {
-    const regard = run.regard;
-    const place = resolveStagePlace(regard.place, scene, subject.position[1]).position;
-    const s = subject.center;
-    const dx = s[0] - place[0];
-    const dz = s[2] - place[2];
-    const range = Math.hypot(dx, dz);
-    // From the place toward the subject (x/z), eased so a pass swings the camera round smoothly.
-    const target = range > 1 ? Math.atan2(dx, dz) : subject.heading + Math.PI;
-    if (run.bearing === undefined) run.bearing = target;
-    else run.bearing += turn(run.bearing, target) * ease(dt, REGARD_TURN);
-    const away: Vec3 = [Math.sin(run.bearing), 0, Math.cos(run.bearing)];
-    const across: Vec3 = [-away[2], 0, away[0]];
-    if (run.side === undefined) {
-      if (regard.side !== undefined) {
-        // Left and right as the camera looks toward the place.
-        run.side = regard.side === 'right' ? 1 : -1;
-      } else {
-        // Toward the subject's tail: it is seen flying (or driving) on toward the place.
-        const forward: Vec3 = [Math.sin(subject.heading), 0, -Math.cos(subject.heading)];
-        run.side = across[0] * -forward[0] + across[2] * -forward[2] >= 0 ? 1 : -1;
-      }
-    }
-    const distance = regard.distance ?? regardDistance(subject);
-    const slide = run.side * 0.3 * distance;
-    const position: Vec3 = [
-      s[0] + away[0] * distance + across[0] * slide,
-      s[1] + distance * 0.22,
-      s[2] + away[2] * distance + across[2] * slide,
-    ];
-    // Aim between the subject and the place: both in frame, the subject toward its edge.
-    const toSubject = unit3([s[0] - position[0], s[1] - position[1], s[2] - position[2]]);
-    const toPlace = unit3([place[0] - position[0], place[1] - position[1], place[2] - position[2]]);
-    const aim = unit3([
-      toSubject[0] * 0.42 + toPlace[0] * 0.58,
-      toSubject[1] * 0.42 + toPlace[1] * 0.58,
-      toSubject[2] * 0.42 + toPlace[2] * 0.58,
-    ]);
-    const reach = span3(position, s);
-    const pose: StageCameraPose = {
-      position,
-      lookAt: [
-        position[0] + aim[0] * reach,
-        position[1] + aim[1] * reach,
-        position[2] + aim[2] * reach,
-      ],
-      fov: regard.fov ?? REGARD_FOV,
-    };
+    const place = resolveStagePlace(run.regard.place, scene, subject.position[1]).position;
+    const pose = run.camera.pose(subject, place, dt, scene.aspect);
+    const range = Math.hypot(subject.center[0] - place[0], subject.center[2] - place[2]);
     if (run.direction === 1 && !run.closing)
-      this.watch(run, dt, scene, subject, place, position, range);
+      this.watch(run, dt, scene, subject, place, pose.position, range);
     return pose;
   }
 
@@ -603,6 +628,7 @@ export class StageFilm implements EarthFilming {
       run.closing = true;
       run.direction = -1;
       run.state = state;
+      this.log.push({ kind: 'regard-out', at: this.stamp(), state, cut: false });
       this.cutAfterRegard();
       this.options.onRegard?.(state, regard);
     };
@@ -622,12 +648,6 @@ export class StageFilm implements EarthFilming {
   }
 }
 
-/** Meters a regard's camera stands back from the subject by default. */
-function regardDistance(subject: StageShotSubject): number {
-  const size = Math.max(subject.size.length, subject.size.span);
-  return Math.max(60, Math.min(320, 5.5 * Math.max(4, size)));
-}
-
 /** Whether the drawn ground rises between a camera and a place (sampled along the line). */
 function groundBetween(from: Vec3, to: Vec3, scene: StageShotScene): boolean {
   const SAMPLES = 12;
@@ -642,13 +662,13 @@ function groundBetween(from: Vec3, to: Vec3, scene: StageShotScene): boolean {
 }
 
 /** A filming shot as the staging shot camera takes it, sized for the subject. */
-function sequenceShot(
+export function earthFilmSequenceShot(
   shot: Exclude<EarthFilmShot, { kind: 'orbit' }>,
   on: string,
   subject: StageShotSubject,
 ): EarthSequenceShot {
   if (shot.kind === 'flyby') return { at: 0, kind: 'flyby', on };
-  const distance = shot.distance ?? filmDistance(subject);
+  const distance = shot.distance ?? earthFilmDistance(subject);
   return {
     at: 0,
     kind: 'follow',

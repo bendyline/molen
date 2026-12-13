@@ -158,6 +158,11 @@ export {
   type EarthClipVideoSource,
 } from './client/clip-export';
 export {
+  decodeEarthClip,
+  EARTH_CLIP_FILE_FORMAT,
+  encodeEarthClip,
+} from './client/clip-file';
+export {
   EARTH_PLAYBACK_CAMERAS,
   type EarthPlayback,
   type EarthPlaybackCamera,
@@ -238,6 +243,12 @@ export {
   earthOrbitMaxRange,
   mountEarthView,
 } from './client/earth-view';
+// Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
+export {
+  type EarthFilmReplayOptions,
+  earthFilmReplayShots,
+  earthFilmReplaySpec,
+} from './client/film-replay';
 export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/fleet';
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
@@ -439,6 +450,17 @@ export {
   isRunningTrack,
 } from './client/rail';
 export {
+  fitFov,
+  REGARD_FOV,
+  type RegardBaseShot,
+  RegardCamera,
+  type RegardCameraOptions,
+  type RegardShot,
+  RegardShotCamera,
+  regardDistance,
+  shortSideFov,
+} from './client/regard-camera';
+export {
   createRegionalGrass,
   createRegionalGroundColor,
   earthRegionalLook,
@@ -448,7 +470,6 @@ export {
   type RegionalWaterTint,
   type RegionalWaterTintOptions,
 } from './client/regional-water';
-// Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
 export {
   EARTH_REPLAY_FOV,
   EARTH_REPLAY_PROFILES,
@@ -463,6 +484,7 @@ export {
   type EarthReplayPose,
   type EarthReplayProfile,
   type EarthReplayRecordedShot,
+  type EarthReplayRegardShot,
   type EarthReplayScene,
   type EarthReplaySeatShot,
   type EarthReplayShot,
@@ -612,15 +634,19 @@ export {
   type StageCastHost,
 } from './client/stage-cast';
 export {
+  EARTH_FILM_REGARD_EASE,
   EARTH_FILM_SHOTS,
   EARTH_STAGE_FEATURES,
   type EarthFilming,
+  type EarthFilmLogEntry,
   type EarthFilmOptions,
   type EarthFilmOutcome,
   type EarthFilmRegard,
   type EarthFilmRegardState,
   type EarthFilmShot,
   type EarthFilmShotName,
+  earthFilmDistance,
+  earthFilmSequenceShot,
   earthFilmShot,
   StageFilm,
 } from './client/stage-film';

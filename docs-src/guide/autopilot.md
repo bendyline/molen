@@ -1,7 +1,7 @@
 # Autopilot
 
-The autopilot travels for you. On foot it walks the footways; in an airplane it holds a heading
-and a height above the ground. It is for watching the world go by, and for tests and measuring
+The autopilot travels for you. On foot it walks the footways; at the wheel of a car it drives the
+streets; in an airplane it holds a heading and a height above the ground. It is for watching the world go by, and for tests and measuring
 runs that need a long, steady journey nobody has to steer.
 
 In Earth view, press **X** on foot or in an airplane to hand over, and again to take back. The
@@ -14,11 +14,14 @@ console.log(view.autopilot);
 
 // In an airplane: turn to due east and hold 300 m above the ground.
 view.setAutopilot(true, { heading: Math.PI / 2, height: 300 });
+
+// At the wheel: drive the streets at 8 m/s.
+view.setAutopilot(true, { speed: 8 });
 ```
 
 `setAutopilot(true)` returns `false`, with a `message` event saying why, where there is nothing
-for it to do: in orbit, in a car or a boat, in a helicopter, in an airplane on the ground, or on
-foot in a view mounted without ambient life. A software control can fire the same toggle with the
+for it to do: in orbit, in a boat, in a helicopter, in an airplane on the ground, or on foot or at
+the wheel in a view mounted without ambient life. A software control can fire the same toggle with the
 `nav-autopilot` navigation action (`NAVIGATION_ACTIONS.autopilot`), which arrives as the
 edge-triggered `autopilot` press count of a `NavigationInput`.
 
@@ -40,6 +43,15 @@ and takes a turn where it does not. Where a lane ends with no way on, it turns b
 - With no footway within 60 m (open country, or streets that have not streamed in), it stands and
   waits for one.
 - It lets go when you take a step yourself.
+
+## At the wheel
+
+The car follows the ambient network's road lanes, the ones the street's own traffic drives, on
+along the street it is on for as long as it goes straight on (`DriveAutopilot`). It steers for a
+point 12 m ahead on its lane (pure pursuit) and works the pedals to hold `speed` (m/s, default 11,
+about 40 km/h), down to a third of it at full lock through a turn. Where no road lane is in reach
+it brakes and waits. It does not stop for traffic or signals: a host filming a drive turns traffic
+down or picks quiet streets. Steering, the pedals or the brake take it back.
 
 ## In an airplane
 

@@ -159,9 +159,12 @@ export {
   estimateJsonBytes,
   type WorldTape,
   type WorldTapeApplyOptions,
+  type WorldTapeData,
   type WorldTapeEvent,
+  type WorldTapeLifeData,
   type WorldTapeOptions,
   type WorldTapeSlice,
+  worldTapeSliceFromData,
 } from './tape';
 export {
   type BuildTypeCatalogOptions,

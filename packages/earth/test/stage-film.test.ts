@@ -6,7 +6,11 @@ import { idleNavigationInput } from '@bendyline/molen-client/navigation';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { EarthStage, type EarthStageHost } from '../src/client/stage';
-import { EARTH_STAGE_FEATURES, type EarthFilmRegardState } from '../src/client/stage-film';
+import {
+  EARTH_STAGE_FEATURES,
+  type EarthFilmRegardState,
+  earthFilmDistance,
+} from '../src/client/stage-film';
 import type { StageCameraPose, StageShotSubject } from '../src/client/stage-shots';
 
 const LAT = 47.5;
@@ -83,6 +87,23 @@ function offAxis(pose: StageCameraPose, point: readonly number[]): number {
 }
 
 describe('filming a live subject', () => {
+  it('stands back by the subject: vehicles by their length, a person on foot by their height', () => {
+    const sized = (length: number, span: number, height: number): StageShotSubject => ({
+      position: [0, 0, 0],
+      center: [0, 1, 0],
+      heading: 0,
+      rotation: [0, 0, 0, 1],
+      velocity: [0, 0, 0],
+      size: { length, span, height },
+      aircraft: false,
+    });
+    expect(earthFilmDistance(sized(0.6, 0.6, 1.8))).toBeCloseTo(7.2);
+    expect(earthFilmDistance(sized(0.5, 0.5, 1))).toBe(5);
+    expect(earthFilmDistance(sized(4.6, 1.9, 1.5))).toBe(14);
+    expect(earthFilmDistance(sized(10, 11, 3))).toBeCloseTo(26.4);
+    expect(earthFilmDistance(sized(70, 64, 19))).toBe(120);
+  });
+
   it('reports what it can do', () => {
     expect(EARTH_STAGE_FEATURES.film).toBe(true);
     expect(EARTH_STAGE_FEATURES.regard).toBe(true);

@@ -50,6 +50,14 @@ export interface StageShotScene {
   groundHeight(x: number, z: number): number | undefined;
   /** A cast member now, or undefined while it is not drawn. */
   subject(id: string): StageShotSubject | undefined;
+  /** The frame's width over its height (default 16 / 9): a regard frames itself for it. */
+  aspect?: number;
+  /**
+   * How a shot's lens meets the frame: `vertical` (default) keeps its vertical field of view;
+   * `short` keeps it across the frame's shorter side, so a tall frame shows the subject the size
+   * a wide one does (regard-camera.ts' `shortSideFov`).
+   */
+  lens?: 'vertical' | 'short';
 }
 
 /** A camera this frame. */
@@ -58,6 +66,8 @@ export interface StageCameraPose {
   lookAt: [number, number, number];
   /** Vertical field of view, degrees (a directed scene's lens); absent: the view's plain lens. */
   fov?: number;
+  /** The lens is already fitted to the frame's shape (a regard's): no further lens fit. */
+  fitted?: boolean;
 }
 
 const RAD = Math.PI / 180;

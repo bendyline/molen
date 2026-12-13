@@ -241,7 +241,9 @@ film.end();            // or a sequence, a directed scene or another film(): `fi
 view.stage.features;   // { film: true, regard: true, filmShots, filmSubjects }: feature-detect
 ```
 
-`film()` throws when the viewer is in no car or aircraft. While it films, the vehicle is drawn
+`film()` throws when the viewer is in no car or aircraft and not on foot. On foot the walker is
+filmed (their body drawn while the camera is outside, whatever the walk view), as a car is: a
+walk on the autopilot (`setAutopilot(true)`) filmed by the director. While it films, the vehicle is drawn
 whole from outside (its chase view, its driver seated in it; never the cockpit), its sound is heard
 from where it is, not at the camera, and the picture is composed for the whole canvas, as a directed
 scene's is.
@@ -250,7 +252,9 @@ scene's is.
   height and angle around it: `chase` behind, `side`, `front`, `quarter`, `high` above, `low` below),
   `flyby` (V's fly-by: standing beside the way ahead, moving on once it has gone by) and `orbit`
   (circling it). A shot may be given as an object instead of a name (`{ kind: 'follow', angle: 120,
-  rise: 0.3, fov: 45 }`); distances default to the vehicle's size.
+  rise: 0.3, fov: 45 }`); distances default to the subject's size (`earthFilmDistance`): 2.4
+  lengths, 14–120 m, for a vehicle; four times the height, 5–14 m, for a person on foot, who
+  then fills about a quarter of the frame.
 - **The director** holds each shot `minShot` to `maxShot` seconds and cuts to another at random,
   never the same twice running; a `seed` makes a run repeatable.
 - **A regard** keeps the vehicle in frame while looking at a place past it: the camera stands on the
@@ -263,6 +267,15 @@ scene's is.
   km), or `hidden` when the drawn ground stands between camera and place for a second and a half; on
   the way out the director cuts to a fresh shot. Only the ground is tested for sight: buildings are
   not.
+
+A regard is framed for the canvas's shape: in a tall one the camera slides less and rises more,
+and the lens opens as far as it must to hold the vehicle and the place (regard-camera.ts, shared
+with replays).
+
+`film.log` lists what the director did (each shot begun, each regard asked for and let go), on the
+host's `clock` when one is given (seconds since filming began otherwise). A host recording the take
+passes the recording's clock, and `earthFilmReplaySpec(film.log, clip)` films the clip again shot
+for shot, for any frame (see [Earth replays and video](earth-replay.md), "Filming a take again").
 
 `film.cuts` counts the camera's jumps (each shot begun, each regard that cut in or out instead of
 easing). A view mounted with `recording` marks every one as a clip cut, so a replay of a filmed

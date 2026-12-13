@@ -243,6 +243,8 @@ export interface EarthStageScene {
   root: THREE.Object3D;
   toWorld(latitude: number, longitude: number): [number, number];
   groundHeight(x: number, z: number): number | undefined;
+  /** The frame's width over its height: a filmed regard frames itself for it. */
+  aspect?: number;
 }
 
 /** What the player needs from the view. */
@@ -408,6 +410,8 @@ export class EarthStage {
 
   /** Whether the viewer's body is drawn in shot whatever their walk view (a directed scene's). */
   get showsViewer(): boolean {
+    // A filming's camera is outside: the viewer's own body is in shot (on foot, a film's subject).
+    if (this.filmRun !== undefined) return true;
     return this.direction !== undefined && this.direction.scene.showViewer !== false;
   }
 
@@ -430,7 +434,7 @@ export class EarthStage {
   film(options: EarthFilmOptions = {}): EarthFilming {
     if (this.disposed) throw new Error('The Earth view is disposed');
     if (this.host.subject?.(options.subject ?? 'viewer') === undefined)
-      throw new Error('Nothing to film: the viewer is in no car or aircraft');
+      throw new Error('Nothing to film: the viewer is in no car or aircraft and not on foot');
     const film = new StageFilm(options, (ended, outcome) => this.endFilm(ended, outcome));
     if (this.current !== undefined) this.end(this.current, 'cancelled');
     if (this.direction !== undefined) this.endDirection(this.direction, 'cancelled');
@@ -639,6 +643,7 @@ export class EarthStage {
         toWorld: scene.toWorld,
         groundHeight: scene.groundHeight,
         subject: (id) => subject(id),
+        ...(scene.aspect !== undefined ? { aspect: scene.aspect } : {}),
       });
       this.subjectDistance = film.subjectDistance;
       return camera;

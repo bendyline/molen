@@ -106,21 +106,41 @@ export function supportsWebCodecs(): boolean {
   return typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined';
 }
 
+/** H.264 levels by their largest frame and rate, in macroblocks (level 5.0 is skipped: 5.1). */
+const H264_LEVELS: readonly { level: number; frame: number; rate: number }[] = [
+  { level: 0x28, frame: 8_192, rate: 245_760 },
+  { level: 0x2a, frame: 8_704, rate: 522_240 },
+  { level: 0x33, frame: 36_864, rate: 983_040 },
+  { level: 0x34, frame: 36_864, rate: 2_073_600 },
+  { level: 0x3c, frame: 139_264, rate: 4_177_920 },
+];
+
 /**
- * The codec string for a profile at a frame size. Up to 8,192 macroblocks (1080p in either
- * orientation) High@4.0 or Baseline@4.2, squisq's choice; larger frames (1440p, 4K) need level
- * 5.1, which takes up to 36,864.
+ * The codec string for a profile at a frame size and rate: the lowest level that takes both the
+ * frame's macroblocks and their rate. At 30 frames a second, up to 8,192 macroblocks (1080p in
+ * either orientation) is High@4.0 (Baseline at 4.2, squisq's choice) and 1440p or 4K is 5.1; at 60
+ * a second 1080p needs 4.2 and 4K 5.2.
  */
-export function h264Codec(profile: WebCodecsH264Profile, width: number, height: number): string {
+export function h264Codec(
+  profile: WebCodecsH264Profile,
+  width: number,
+  height: number,
+  fps = 30,
+): string {
   const macroblocks = Math.ceil(width / 16) * Math.ceil(height / 16);
-  if (macroblocks <= 8_192) return profile === 'high' ? 'avc1.640028' : 'avc1.42002a';
-  return profile === 'high' ? 'avc1.640033' : 'avc1.420033';
+  const rate = macroblocks * Math.max(1, fps);
+  const found =
+    H264_LEVELS.find((entry) => macroblocks <= entry.frame && rate <= entry.rate) ??
+    (H264_LEVELS.at(-1) as { level: number });
+  // Baseline starts at 4.2, as squisq's encoder did.
+  const level = profile === 'high' ? found.level : Math.max(0x2a, found.level);
+  return `${profile === 'high' ? 'avc1.6400' : 'avc1.4200'}${level.toString(16).padStart(2, '0')}`;
 }
 
 /** The H.264 configuration for the primary WebCodecs path. */
 function h264EncoderConfig(config: EncoderConfig): VideoEncoderConfig {
   return {
-    codec: h264Codec(config.h264Profile ?? 'high', config.width, config.height),
+    codec: h264Codec(config.h264Profile ?? 'high', config.width, config.height, config.fps),
     width: config.width,
     height: config.height,
     bitrate: bitrateForQuality(config.quality, config.width, config.height),

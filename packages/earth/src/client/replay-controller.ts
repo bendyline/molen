@@ -67,6 +67,8 @@ export interface EarthReplayFeatures {
   readonly maxSeconds: number;
   /** `recorder.mark()`: spans the window never trims. */
   readonly spans: boolean;
+  /** `encodeEarthClip` / `decodeEarthClip`: a recorded clip written to bytes and read back. */
+  readonly files: boolean;
 }
 
 export const EARTH_REPLAY_FEATURES: EarthReplayFeatures = {
@@ -81,6 +83,7 @@ export const EARTH_REPLAY_FEATURES: EarthReplayFeatures = {
   inPlace: false,
   maxSeconds: EARTH_RECORDER_MAX_SECONDS,
   spans: true,
+  files: true,
 };
 
 /** The view a controller plays its clip in: an `EarthView` mounted with `playback`. */

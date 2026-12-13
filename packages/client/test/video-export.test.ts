@@ -76,6 +76,10 @@ describe('H.264 settings', () => {
     expect(h264Codec('baseline', 1280, 720)).toBe('avc1.42002a');
     expect(h264Codec('high', 2560, 1440)).toBe('avc1.640033');
     expect(h264Codec('baseline', 3840, 2160)).toBe('avc1.420033');
+    // The rate counts too: 1080p at 60 is 4.2, 4K at 60 is 5.2.
+    expect(h264Codec('high', 1920, 1080, 60)).toBe('avc1.64002a');
+    expect(h264Codec('high', 3840, 2160, 60)).toBe('avc1.640034');
+    expect(h264Codec('high', 1920, 1080, 30)).toBe('avc1.640028');
   });
 
   it('refuses sizes H.264 cannot encode', () => {
