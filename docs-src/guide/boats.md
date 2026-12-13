@@ -77,7 +77,9 @@ depths through `waterAt`.
 Swells lift, pitch and roll the hull, and turns produce a small bank. Currents carry an unanchored
 boat; the helm needs forward motion or propeller wash to turn. Rendered water uses the same
 analytic swell slopes and simulation time as the hull, with smaller visual wind ripples layered
-over them. Those ripples drift in several directions and scales, with varying local strength;
+over them. Still water is drawn without the swell and with gentler ripples: canals, rivers,
+ditches and docks, and any water under about 60 m from bank to bank (a hull there still rides
+the swell). Those ripples drift in several directions and scales, with varying local strength;
 both the base reflection and clearcoat follow their normals. Mip filtering smooths the fine
 detail at a distance, and subpixel swells fade to avoid shimmering bands. The shoreline polygons
 stay flat: this version adds moving normals, not displaced surf, breaking waves, tides or a fluid

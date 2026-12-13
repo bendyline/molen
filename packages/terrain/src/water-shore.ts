@@ -53,8 +53,15 @@ const BEACH_RUN = 7;
  */
 export const WATER_SHORE_SURF = { seaBeach: 1, sea: 0.5, beach: 0.4, shore: 0.22 } as const;
 /**
- * Water at the sea's level that is not the open sea, by its class or finer class: a coastal lake,
- * pond or lagoon, a river's mouth, a harbor's basin or dock. Its shores lap like a lake's.
+ * The open sea's classes: the ocean the map's coastline closes (Protomaps and OpenMapTiles
+ * `ocean`), a sea, and a reef in it, where waves break too. Anything else at the sea's level is
+ * inland water: Protomaps files every mapped `natural=water` as `water`, which in Amsterdam is
+ * nearly every canal and ditch, and lowland ground at the datum put all of them at the sea's level.
+ */
+const OPEN_SEA_WATER: ReadonlySet<string> = new Set(['ocean', 'sea', 'reef']);
+/**
+ * Finer classes that are never the open sea, whatever the class: a coastal lake, pond or lagoon,
+ * a river's mouth, a harbor's basin or dock. Their shores lap like a lake's.
  */
 const SHELTERED_WATER: ReadonlySet<string> = new Set([
   'lake',
@@ -76,16 +83,58 @@ const SHELTERED_WATER: ReadonlySet<string> = new Set([
   'reflecting_pool',
   'wastewater',
 ]);
+/**
+ * Still water by class or finer class: channels and basins that carry no swell, no surf and no
+ * lapping at their banks, however wide (see WATER_CALM_ATTRIBUTE).
+ */
+const STILL_WATER: ReadonlySet<string> = new Set([
+  'canal',
+  'ditch',
+  'drain',
+  'river',
+  'riverbank',
+  'stream',
+  'basin',
+  'dock',
+  'lock',
+  'moat',
+  'swimming_pool',
+  'fountain',
+  'reflecting_pool',
+  'wastewater',
+]);
+/**
+ * Metres from bank to bank: water this narrow is still whatever its class, and from this wide it
+ * is as exposed as its class makes it.
+ */
+const CALM_WIDTH = [25, 60] as const;
+/**
+ * Still water, one float a vertex: 1 where water carries no swell, no surf and no lapping (a
+ * canal, river or dock, or water narrower than CALM_WIDTH bank to bank), 0 where it is as exposed
+ * as its class. Geometry without the attribute reads 0: open water, as before.
+ */
+export const WATER_CALM_ATTRIBUTE = 'waterCalm';
 
-/** Whether a body's shores face the open sea's surf, not a lake's ripples. */
+/**
+ * Whether a body's shores face the open sea's surf, not a lake's ripples: water at the sea's
+ * level of an open sea class (see OPEN_SEA_WATER), or untyped (an invented world's sea).
+ */
 export function waterShoreOpenSea(
   body: Pick<WaterShoreBody, 'sea' | 'class' | 'subclass'>,
 ): boolean {
-  return (
-    body.sea === true &&
-    !SHELTERED_WATER.has(body.class ?? '') &&
-    !SHELTERED_WATER.has(body.subclass ?? '')
-  );
+  if (body.sea !== true || SHELTERED_WATER.has(body.subclass ?? '')) return false;
+  return body.class === undefined ? body.subclass === undefined : OPEN_SEA_WATER.has(body.class);
+}
+
+/** Whether a body is still by its class or finer class, however wide (see STILL_WATER). */
+export function waterStill(body: Pick<WaterShoreBody, 'class' | 'subclass'>): boolean {
+  return STILL_WATER.has(body.class ?? '') || STILL_WATER.has(body.subclass ?? '');
+}
+
+/** How still water this wide from bank to bank is: 1 when narrow, 0 when wide (CALM_WIDTH). */
+export function waterCalmByWidth(width: number): number {
+  const t = Math.max(0, Math.min(1, (width - CALM_WIDTH[0]) / (CALM_WIDTH[1] - CALM_WIDTH[0])));
+  return 1 - t * t * (3 - 2 * t);
 }
 /** Water past the tile's edge it keeps, so neighbouring tiles' surfaces overlap, not crack. */
 const EDGE = 0.25;
@@ -231,6 +280,8 @@ export class WaterShore {
   private readonly lists: (number[] | undefined)[];
   /** Cells within the shore band of some shore. */
   private readonly near: Uint8Array;
+  /** Per body, 1 where it is still by its class (see waterStill), else 0. */
+  private readonly still: readonly number[];
   private readonly hit = { d: 0, segment: -1, t: 0, x: 0, z: 0 };
 
   constructor(
@@ -263,6 +314,7 @@ export class WaterShore {
     this.stride = cells + 2;
     this.lists = new Array(this.stride * this.stride);
     this.near = new Uint8Array(this.stride * this.stride);
+    this.still = bodies.map((body) => (waterStill(body) ? 1 : 0));
     const beaches = landcover
       .filter((feature) => WATER_BEACH_CLASSES.has(feature.class))
       .flatMap((feature) =>
@@ -474,11 +526,38 @@ export class WaterShore {
     };
   }
 
-  /** The nearest shore point within the band's reach of (x, z), or undefined. */
-  private nearest(x: number, z: number): typeof this.hit | undefined {
+  /** The segments that can be nearest to (x, z): every shore within the band's reach of it. */
+  private listAt(x: number, z: number): number[] | undefined {
     const ix = Math.max(-1, Math.min(this.cells, Math.floor(x / this.cell)));
     const iz = Math.max(-1, Math.min(this.cells, Math.floor(z / this.cell)));
-    const list = this.lists[(iz + 1) * this.stride + ix + 1];
+    return this.lists[(iz + 1) * this.stride + ix + 1];
+  }
+
+  /**
+   * How far from (x, z) the nearest shore across the water lies: ahead along `away` (the unit
+   * direction away from the nearest shore, segment `from`), facing back. Infinity when none is
+   * within the band's reach, which is wider than CALM_WIDTH reads.
+   */
+  private across(x: number, z: number, from: number, ax: number, az: number): number {
+    let best = Number.POSITIVE_INFINITY;
+    for (const index of this.listAt(x, z) ?? []) {
+      if (index === from) continue;
+      const s = this.segments[index] as ShoreSegment;
+      // A bank facing this one: its water side turns back toward the point.
+      if (s.nx * ax + s.nz * az >= 0) continue;
+      const t = Math.max(0, Math.min(1, ((x - s.ax) * s.dx + (z - s.az) * s.dz) / s.length2));
+      const px = s.ax + s.dx * t - x,
+        pz = s.az + s.dz * t - z;
+      const d = Math.hypot(px, pz);
+      // Within 60 degrees of straight across: not the same bank running on past a bend.
+      if (d < best && px * ax + pz * az > 0.5 * d) best = d;
+    }
+    return best;
+  }
+
+  /** The nearest shore point within the band's reach of (x, z), or undefined. */
+  private nearest(x: number, z: number): typeof this.hit | undefined {
+    const list = this.listAt(x, z);
     if (!list) return undefined;
     let best = Number.POSITIVE_INFINITY;
     for (const index of list) {
@@ -601,9 +680,14 @@ export class WaterShore {
     return geometry;
   }
 
+  /** How still a vertex of body `body` is where no shore is in reach: by its class alone. */
+  calmOf(body: number): number {
+    return this.still[body] ?? 0;
+  }
+
   /**
-   * The surface height and shore attribute of a vertex of body `body` at tile metres (x, z),
-   * written to `out` as [y, closeness, surf, away X, away Z].
+   * The surface height, shore attribute and calm of a vertex of body `body` at tile metres (x, z),
+   * written to `out` as [y, closeness, surf, away X, away Z, calm].
    */
   vertex(x: number, z: number, body: number, out: number[]): void {
     const water = this.bodies[body] as WaterShoreBody;
@@ -612,6 +696,7 @@ export class WaterShore {
     out[2] = 0;
     out[3] = 0;
     out[4] = 0;
+    out[5] = this.calmOf(body);
     const hit = this.nearest(x, z);
     if (!hit) return;
     const s = this.segments[hit.segment] as ShoreSegment;
@@ -637,6 +722,18 @@ export class WaterShore {
       out[3] = s.nx;
       out[4] = s.nz;
     }
+    // Still by the class of the shore's water, as the surf is, so two co-level waters agree on a
+    // vertex they share; and still where the far bank is near, whatever the class.
+    const still = this.calmOf(s.body);
+    out[5] =
+      still >= 1
+        ? still
+        : Math.max(
+            still,
+            waterCalmByWidth(
+              hit.d + this.across(x, z, hit.segment, out[3] as number, out[4] as number),
+            ),
+          );
   }
 }
 
@@ -698,10 +795,11 @@ function clip(points: readonly Point[], distance: (point: Point) => number): Poi
 export class WaterShoreSurfaceBuilder {
   private positions = new Float32Array(3 * 1024);
   private shore = new Float32Array(4 * 1024);
+  private calm = new Float32Array(1024);
   private count = 0;
   /** The lowest surface each body reaches. */
   readonly lowest: number[];
-  private readonly scratch: number[] = [0, 0, 0, 0, 0];
+  private readonly scratch: number[] = [0, 0, 0, 0, 0, 0];
 
   constructor(private readonly water: WaterShore) {
     this.lowest = water.bodies.map(({ height }) => height);
@@ -776,7 +874,10 @@ export class WaterShoreSurfaceBuilder {
     const values: number[][] = polygon.map(([x, z]) => {
       const out = this.scratch.slice();
       if (near) this.water.vertex(x, z, body, out);
-      else out[0] = (this.water.bodies[body] as WaterShoreBody).height;
+      else {
+        out[0] = (this.water.bodies[body] as WaterShoreBody).height;
+        out[5] = this.water.calmOf(body);
+      }
       if ((out[0] as number) < (this.lowest[body] as number)) this.lowest[body] = out[0] as number;
       return out;
     });
@@ -796,6 +897,9 @@ export class WaterShoreSurfaceBuilder {
       const shore = new Float32Array(this.shore.length * 2);
       shore.set(this.shore);
       this.shore = shore;
+      const calm = new Float32Array(this.calm.length * 2);
+      calm.set(this.calm);
+      this.calm = calm;
     }
     const i = this.count++;
     this.positions[i * 3] = point[0];
@@ -805,6 +909,7 @@ export class WaterShoreSurfaceBuilder {
     this.shore[i * 4 + 1] = value[2] as number;
     this.shore[i * 4 + 2] = value[3] as number;
     this.shore[i * 4 + 3] = value[4] as number;
+    this.calm[i] = value[5] as number;
   }
 
   /** The surface as one geometry, or undefined when nothing was added. */
@@ -823,6 +928,10 @@ export class WaterShoreSurfaceBuilder {
       WATER_SHORE_ATTRIBUTE,
       new THREE.BufferAttribute(this.shore.slice(0, this.count * 4), 4),
     );
+    geometry.setAttribute(
+      WATER_CALM_ATTRIBUTE,
+      new THREE.BufferAttribute(this.calm.slice(0, this.count), 1),
+    );
     return geometry;
   }
 }
@@ -830,4 +939,9 @@ export class WaterShoreSurfaceBuilder {
 /** A shore attribute for water drawn without shores (river ribbons): open water everywhere. */
 export function openWaterShoreAttribute(count: number): THREE.BufferAttribute {
   return new THREE.BufferAttribute(new Float32Array(count * 4), 4);
+}
+
+/** A calm attribute of one value for every vertex: 1 for still water (river ribbons). */
+export function waterCalmAttribute(count: number, calm: number): THREE.BufferAttribute {
+  return new THREE.BufferAttribute(new Float32Array(count).fill(calm), 1);
 }

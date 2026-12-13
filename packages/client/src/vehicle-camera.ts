@@ -29,6 +29,15 @@ export interface VehicleCameraPose {
   yaw: number;
   pitch: number;
 }
+/**
+ * How far the chase camera sits above the point it looks at (1.1 m over the vehicle's origin),
+ * from the eye height of the seat it follows. A car's chase sits low, about 14° down, so the road
+ * ahead fills more of the view than the roof does; a bus or a tall camper rises to keep its view
+ * over the roof, up to the 2.8 m every vehicle once used (ships and trains stay there).
+ */
+function chaseRise(eyeHeight: number): number {
+  return Math.min(2.8, Math.max(1.85, eyeHeight + 0.7));
+}
 /** Seat-space cockpit and collision-shortened chase views for any vehicle host. */
 export function vehicleCameraPose(
   transform: { pos: [number, number, number]; rot: [number, number, number, number] },
@@ -54,7 +63,7 @@ export function vehicleCameraPose(
     position = target
       .clone()
       .addScaledVector(direction, -spec.length - 3)
-      .add(new THREE.Vector3(0, 2.8, 0));
+      .add(new THREE.Vector3(0, chaseRise(spec.driverEye[1]), 0));
     const distance = target.distanceTo(position),
       hit = options.obstructionDistance?.(target.toArray(), position.toArray());
     if (hit !== undefined && hit < distance) {

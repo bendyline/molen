@@ -4,6 +4,7 @@ import { Heightfield } from '../src/heightfield';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import type { TerrainLandcoverFeature, TerrainSemanticPolygon } from '../src/semantic-types';
 import {
+  WATER_CALM_ATTRIBUTE,
   WATER_SHORE_ATTRIBUTE,
   WATER_SHORE_DETAIL,
   WATER_SHORE_RANGE,
@@ -12,6 +13,7 @@ import {
   type WaterShoreBody,
   WaterShoreSurfaceBuilder,
   waterBeachRun,
+  waterCalmByWidth,
 } from '../src/water-shore';
 import { buildTerrainWaterBanks } from '../src/water-shoreline';
 
@@ -184,10 +186,16 @@ describe('water that meets its shore', () => {
     };
     expect(surfAtShore({ sea: true })).toBeCloseTo(WATER_SHORE_SURF.seaBeach);
     expect(surfAtShore({ sea: true, class: 'ocean' })).toBeCloseTo(WATER_SHORE_SURF.seaBeach);
+    // Waves break over a reef as on the ocean's shore.
+    expect(surfAtShore({ sea: true, class: 'reef' })).toBeCloseTo(WATER_SHORE_SURF.seaBeach);
     for (const subclass of ['lake', 'pond', 'river', 'basin'])
       expect(surfAtShore({ sea: true, class: 'water', subclass })).toBeCloseTo(
         WATER_SHORE_SURF.beach,
       );
+    // Amsterdam: Protomaps files a canal mapped as `natural=water` as plain `water`, and polder
+    // ground at the datum puts every one at the sea's level. It is not the sea.
+    expect(surfAtShore({ sea: true, class: 'water' })).toBeCloseTo(WATER_SHORE_SURF.beach);
+    expect(surfAtShore({ sea: true, class: 'dock' })).toBeCloseTo(WATER_SHORE_SURF.beach);
     expect(surfAtShore({ sea: true, class: 'lake' })).toBeCloseTo(WATER_SHORE_SURF.beach);
     expect(surfAtShore({ sea: false, class: 'water', subclass: 'lake' })).toBeCloseTo(
       WATER_SHORE_SURF.beach,
@@ -195,6 +203,60 @@ describe('water that meets its shore', () => {
     // The surf shader breaks waves only from a lake beach's surf up to the sea's.
     expect(WATER_SHORE_SURF.shore).toBeLessThan(WATER_SHORE_SURF.beach);
     expect(WATER_SHORE_SURF.beach).toBeLessThan(WATER_SHORE_SURF.sea);
+  });
+
+  it('stills canals, rivers and narrow water, and leaves the sea and wide lakes exposed', () => {
+    // Calm over every vertex of a body of `width` metres between two banks (east-west), or of
+    // the sea's half tile with its one shore.
+    const calmOf = (
+      water: Omit<WaterShoreBody, 'polygon' | 'height'>,
+      width?: number,
+    ): { min: number; max: number } => {
+      const polygon: TerrainSemanticPolygon =
+        width === undefined
+          ? SEA
+          : {
+              outer: [
+                [-1 / 32, 0.5 - width / 800],
+                [1 + 1 / 32, 0.5 - width / 800],
+                [1 + 1 / 32, 0.5 + width / 800],
+                [-1 / 32, 0.5 + width / 800],
+              ],
+            };
+      const { geometry } = surface(tile(1), [{ polygon, height: 2.15, ...water }]);
+      const calm = geometry.getAttribute(WATER_CALM_ATTRIBUTE);
+      expect(calm.count).toBe(geometry.getAttribute('position').count);
+      let min = Number.POSITIVE_INFINITY,
+        max = Number.NEGATIVE_INFINITY;
+      for (let i = 0; i < calm.count; i++) {
+        min = Math.min(min, calm.getX(i));
+        max = Math.max(max, calm.getX(i));
+      }
+      return { min, max };
+    };
+    // The open sea and a wide lake: swell, surf and lapping as their class makes them.
+    expect(calmOf({ sea: true, class: 'ocean' })).toEqual({ min: 0, max: 0 });
+    expect(calmOf({ sea: false, class: 'water', subclass: 'lake' }, 200)).toEqual({
+      min: 0,
+      max: 0,
+    });
+    // A canal, river or dock is still however wide.
+    for (const water of [
+      { sea: true, class: 'water', subclass: 'canal' },
+      { sea: true, class: 'water', subclass: 'river' },
+      { sea: false, class: 'dock' },
+    ])
+      expect(calmOf(water, 200)).toEqual({ min: 1, max: 1 });
+    // Any water narrow from bank to bank is still, as an Amsterdam gracht drawn as plain `water`
+    // is, even a channel of the ocean's own.
+    expect(calmOf({ sea: true, class: 'water' }, 20)).toEqual({ min: 1, max: 1 });
+    expect(calmOf({ sea: true, class: 'ocean' }, 20)).toEqual({ min: 1, max: 1 });
+    // Between the two, partly.
+    const between = calmOf({ sea: true, class: 'water' }, 40);
+    expect(between.min).toBeGreaterThan(0);
+    expect(between.max).toBeLessThan(1);
+    expect(waterCalmByWidth(10)).toBe(1);
+    expect(waterCalmByWidth(Number.POSITIVE_INFINITY)).toBe(0);
   });
 
   it('slopes a dry beach into the water and starts the surf at its waterline', () => {

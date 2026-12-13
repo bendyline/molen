@@ -91,10 +91,12 @@ import {
 } from './water-ripples';
 import {
   openWaterShoreAttribute,
+  WATER_CALM_ATTRIBUTE,
   WATER_SHORE_ATTRIBUTE,
   WaterShore,
   type WaterShoreBody,
   WaterShoreSurfaceBuilder,
+  waterCalmAttribute,
 } from './water-shore';
 import { buildTerrainWaterBanks } from './water-shoreline';
 import { terrainWaterStageOf } from './water-stages';
@@ -102,6 +104,7 @@ import {
   updateWaterSurf,
   WATER_SURF_GLSL,
   WATER_SURF_VERTEX_GLSL,
+  WATER_SURF_VERTEX_MAIN_GLSL,
   type WaterSurfState,
   waterSurfNodes,
 } from './water-surf';
@@ -247,7 +250,7 @@ export function createTerrainWaterMaterial(
       const k = (2 * Math.PI) / w.wavelength;
       const direction = `vec2(${literal(Math.sin(w.direction))}, ${literal(Math.cos(w.direction))})`;
       return `float swellPhase${index} = ${literal(k)} * dot(vTerrainWaterPosition, ${direction}) + terrainWaterSwellPhase${index};
-        slope += ${direction} * ${literal(w.amplitude * k)} * cos(swellPhase${index}) * (1.0 - smoothstep(0.5, 2.5, fwidth(swellPhase${index})));`;
+        swellSlope += ${direction} * ${literal(w.amplitude * k)} * cos(swellPhase${index}) * (1.0 - smoothstep(0.5, 2.5, fwidth(swellPhase${index})));`;
     })
     .join('\n');
   const material = new THREE.MeshPhysicalMaterial(terrainWaterParameters(options));
@@ -279,7 +282,7 @@ export function createTerrainWaterMaterial(
       '#include <begin_vertex>',
       `#include <begin_vertex>
        vTerrainWaterPosition = (modelMatrix * vec4(transformed, 1.0)).xz;
-       vTerrainWaterShore = ${WATER_SHORE_ATTRIBUTE};`,
+       ${WATER_SURF_VERTEX_MAIN_GLSL}`,
     );
     // Evaluate distance per fragment: a large water polygon can pass under the camera
     // even when all its corners are beyond the ripple fade distance.
@@ -295,16 +298,23 @@ export function createTerrainWaterMaterial(
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-         // Foam smooths the ripples it covers; surf rolls its swell in toward the shore.
-         vec2 slope = terrainWaterSurface.xy * (1.0 - 0.75 * terrainWaterShoreSurf.x);
+         // Foam smooths the ripples it covers; surf rolls its swell in toward the shore. Still
+         // water (a canal, a river, a narrow channel) carries no swell and gentler ripples.
+         float terrainWaterRippleKept = terrainWaterRippleShare();
+         vec2 slope = terrainWaterSurface.xy * terrainWaterRippleKept *
+           (1.0 - 0.75 * terrainWaterShoreSurf.x);
+         vec2 swellSlope = vec2(0.0);
          ${slopes}
+         slope += swellSlope * terrainWaterSwell();
          slope += terrainWaterShoreSurf.zw;
          slope *= terrainWaterDistanceFade;
          vec3 terrainWaterNormal = normalize(vec3(-slope.x, 1.0, -slope.y));
          normal = normalize(mat3(viewMatrix) * terrainWaterNormal);
-         // Ripples are faded by distance twice, so their variance by its fourth power.
+         // Ripples are faded by distance twice, so their variance by its fourth power; scaled
+         // ripples' variance goes by the square of their share.
          float terrainWaterVariance = terrainWaterNormalVariance(terrainWaterNormal) +
-           terrainWaterSurface.w * pow(terrainWaterDistanceFade, 4.0);
+           terrainWaterSurface.w * pow(terrainWaterDistanceFade, 4.0) *
+           terrainWaterRippleKept * terrainWaterRippleKept;
          roughnessFactor = terrainWaterRoughness(roughnessFactor, terrainWaterVariance);
          roughnessFactor = mix(roughnessFactor, 0.9, terrainWaterShoreSurf.x);`,
       )
@@ -344,7 +354,7 @@ export function createTerrainWaterMaterial(
          );`,
       );
   };
-  material.customProgramCacheKey = (): string => `terrain-water@6:${JSON.stringify(swells)}`;
+  material.customProgramCacheKey = (): string => `terrain-water@7:${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -467,8 +477,13 @@ export async function createTerrainWaterMaterialAsync(
   // 120 m and 1.6 km carried up to twice the ripple slope it does on WebGL.
   const rippleFade = distanceFade.mul(distanceFade).toVar();
   const shore = waterSurfNodes(tsl, state.surf, ripples, position, distanceFade);
-  // Foam smooths the ripples it covers (see the GLSL path).
-  const rippleSlope = detail.mul(gain).mul(rippleFade).mul(shore.foam.mul(-0.75).add(1)).toVar();
+  // Foam smooths the ripples it covers; still water keeps a share of them (see the GLSL path).
+  const rippleSlope = detail
+    .mul(gain)
+    .mul(rippleFade)
+    .mul(shore.rippleShare)
+    .mul(shore.foam.mul(-0.75).add(1))
+    .toVar();
   const variation = patch.b
     .mul(waveStrength)
     .mul(keep(WATER_RIPPLE_AREA.scale))
@@ -498,10 +513,12 @@ export async function createTerrainWaterMaterialAsync(
     const start = state.swellPhases[index];
     if (start === undefined) throw new Error('missing swell phase');
     const phase = position.x.mul(dx).add(position.y.mul(dz)).mul(k).add(scalarNode(start));
+    // Still water carries no swell (see the GLSL path).
     const slope = phase
       .cos()
       .mul(wave.amplitude * k)
       .mul(distanceFade)
+      .mul(shore.swell)
       .mul(smoothstep(0.5, 2.5, fwidth(phase)).oneMinus());
     slopeX = slopeX.add(slope.mul(dx));
     slopeZ = slopeZ.add(slope.mul(dz));
@@ -516,7 +533,13 @@ export async function createTerrainWaterMaterialAsync(
     .add(dy.dot(dy))
     .mul(WATER_NORMAL_VARIANCE.gain)
     .min(WATER_NORMAL_VARIANCE.max)
-    .add(lost.mul(gain.mul(gain)).mul(WATER_RIPPLE_SLOPE_VARIANCE).mul(rippleFade.mul(rippleFade)))
+    .add(
+      lost
+        .mul(gain.mul(gain))
+        .mul(WATER_RIPPLE_SLOPE_VARIANCE)
+        .mul(rippleFade.mul(rippleFade))
+        .mul(shore.rippleShare.mul(shore.rippleShare)),
+    )
     .toVar();
   const widen = (roughness: Node<'float'>): Node<'float'> =>
     roughness.pow(4).add(variance).clamp(0, 1).pow(0.25);
@@ -1086,8 +1109,10 @@ function createWaterwayMesh(
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-  // Open water to the shaders: ribbons carry no shores of their own.
+  // Open water to the shaders: ribbons carry no shores of their own. Streams, ditches and canals
+  // drawn as lines are still: no swell.
   geometry.setAttribute(WATER_SHORE_ATTRIBUTE, openWaterShoreAttribute(positions.length / 3));
+  geometry.setAttribute(WATER_CALM_ATTRIBUTE, waterCalmAttribute(positions.length / 3, 1));
   geometry.setIndex(indices);
   const mesh = new THREE.Mesh(geometry, options.materials?.water ?? DEFAULT_WATER_MATERIAL);
   mesh.name = 'semantic:waterways';

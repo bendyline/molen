@@ -154,6 +154,8 @@ interface Region {
 const DOOR_SWING_SECONDS = 0.7;
 /** Default reach of {@link InteriorStreamer.doorAt}. */
 const DOOR_REACH = 1.8;
+/** The normal every portal cover is lit with. */
+const UP: readonly [number, number, number] = [0, 1, 0];
 interface Candidate {
   entry: Entry;
   distance: number;
@@ -199,7 +201,19 @@ export class InteriorStreamer {
     side: THREE.DoubleSide,
     depthWrite: false,
   });
-  private readonly cover = new THREE.MeshBasicMaterial({ color: 0x33434b, side: THREE.DoubleSide });
+  // A window's stand-in until its rooms load: what those rooms average from the street, a dim
+  // neutral grey (pale plaster at under half the daylight, behind the smoky pane), lit by the
+  // same sky so it dims with them at dusk. A fixed slate blue read as glass by day, glowed at
+  // night, and popped to grey as each interior loaded. Its faces point up and take no shadow
+  // (see `register`): rooms read alike whichever way their windows face, and a cover lit as its
+  // facade was went near black on every wall turned from the sun.
+  private readonly cover = new THREE.MeshStandardMaterial({
+    color: new THREE.Color().setRGB(0.06, 0.061, 0.056),
+    emissive: new THREE.Color().setRGB(0.006, 0.006, 0.005),
+    roughness: 0.9,
+    metalness: 0,
+    side: THREE.DoubleSide,
+  });
   // Doors stand in the street's light like the walls round them, not in a room's dimmer share.
   private readonly door = new THREE.MeshStandardMaterial({
     vertexColors: true,
@@ -334,6 +348,8 @@ export class InteriorStreamer {
     }
     const buffers = builder.finalize();
     region.indices = buffers.indices.slice();
+    // Each cover was wound to face out of its wall; all are lit from above (see `cover`).
+    for (let i = 0; i < buffers.normals.length; i += 3) buffers.normals.set(UP, i);
     if (buffers.triangleCount > 0) {
       const gates = buffersToObject3D(
         buffers,
@@ -346,6 +362,8 @@ export class InteriorStreamer {
       // patched its shadow with bright window shapes. Rooms change little: the shell already
       // shades them, and only sun that passed through an inner wall is stopped now.
       gates.castShadow = true;
+      // The rooms a cover stands for are lit the same on either side of a street (see `cover`).
+      gates.receiveShadow = false;
       root.add(gates);
       region.gates = gates;
     }
