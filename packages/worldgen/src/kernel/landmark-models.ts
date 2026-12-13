@@ -343,8 +343,8 @@ export function generateLandmarkModel(
 /**
  * The parts of a box landmark that give light after dark (`LandmarkBoxPart.light`), in its
  * model's frame; empty for a sign, a model without lit parts, or a name not among `definitions`.
- * A host lights each where the model is placed: Earth views stand a lit head, a glow and a pool
- * of light at every placed street lamp, as they do at their own.
+ * A host lights each where the model is placed: the real-world binding stands a lit head, a glow
+ * and a pool of light at every placed street lamp, as it does at its own.
  */
 export function landmarkLamps(name: string, definitions: LandmarkDefinitions): LandmarkLamp[] {
   const doc = Object.hasOwn(definitions, name) ? definitions[name] : undefined;

@@ -57,7 +57,7 @@ export interface PreparedModel {
   /**
    * The model's lit parts (`landmarkLamps`: a street lamp's lens), in its own frame, at every
    * detail level. Absent for models without any. Drawing nothing itself, it tells a host where
-   * each placement's lamps are (see molen-worldgen-earth's prop lamps).
+   * each placement's lamps are (see the real-world binding's prop lamps).
    */
   lamps?: readonly LandmarkLamp[];
 }
