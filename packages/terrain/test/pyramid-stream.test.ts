@@ -1838,8 +1838,17 @@ describe('screen-space terrain pyramid', () => {
       expect(trail).toBeGreaterThan(arrived * 0.5);
       const behind = (stream: Stream): Map<string, number> =>
         new Map([...detail(stream, 6_000)].filter(([, distance]) => distance > size));
+      // The finest tiles drawn ahead, each by its column and how far to the side of the flight
+      // line it lies. The line runs down the middle of a row, so the tiles either side of it pair
+      // off at equal distances; where the tile budget refines only one of a pair, which one turns
+      // on the heights of the coarser ground each flight happens to still hold.
       const ahead = (stream: Stream): string[] =>
-        [...detail(stream, 6_000)].filter(([, distance]) => distance < 0).map(([name]) => name);
+        [...detail(stream, 6_000)]
+          .filter(([, distance]) => distance < 0)
+          .map(([name]) => {
+            const [column, row] = name.split('/').slice(1).map(Number) as [number, number];
+            return `${column}:${Math.abs((row + 0.5) * size - 4_096)}`;
+          });
       const kept = behind(free);
       expect(kept.size).toBeGreaterThan(8);
 

@@ -1070,6 +1070,7 @@ type MolenEnvironmentData = {
       glowFill?: number;
       skyLightSaturation?: number;
       referenceElevation?: number;
+      circumsolar?: number;
       castShadow?: boolean;
     };
     dome?: {
@@ -1125,6 +1126,7 @@ type MolenEnvironmentData = {
       glowFill?: number;
       skyLightSaturation?: number;
       referenceElevation?: number;
+      circumsolar?: number;
       castShadow?: boolean;
     };
     dome?: {
