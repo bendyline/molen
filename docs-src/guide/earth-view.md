@@ -2112,8 +2112,11 @@ reduced runtime models; they are not a promise of every detail in the master.
 
 The streamer prioritizes nearby placements, limits concurrent requests, reserves memory before
 loading, verifies payload hashes, and cancels unused requests. Instances keep the old level while
-the replacement is prepared, then swap atomically. Placement, heading, elevation, ground cutouts
-and bridge clipping are reapplied before publication. A five-second warm cache avoids immediately
+the replacement is prepared, then swap atomically. Placement, heading, elevation, ground cutouts,
+bridge clipping and a model's still water (`molenWater`, which the walker swims in) are reapplied
+before publication. A host using `StructureLodStreamer` itself passes `retireObject` to take each
+level it drops out of whatever lists its `prepare` put it in (the Earth view passes
+`retireTerrainObjects`). A five-second warm cache avoids immediately
 reloading recently released models; memory pressure can evict unused models sooner. Shared
 geometry and materials are counted once. Procedural scatter uses its separate instanced path.
 

@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import { installRendererListenerRelease } from '../three/renderer-listeners';
+import { compileWebGlAsync } from '../three/webgl-compile';
 import type { ConsolePart } from './parts';
 
 /** A rectangle in CSS pixels from a canvas's or container's top-left corner. */
@@ -111,9 +112,8 @@ export function createConsoleStrip(
     async prepare(parts) {
       const target = ensure();
       if (!target) return;
-      await Promise.all(
-        parts.map((part) => target.compileAsync(part.scene, part.camera).catch(() => undefined)),
-      );
+      // Not three's compileAsync: parts disposed while it polls made it throw from a timer.
+      await Promise.all(parts.map((part) => compileWebGlAsync(target, part.scene, part.camera)));
     },
     draw(placements, maxPixelRatio) {
       const target = ensure();

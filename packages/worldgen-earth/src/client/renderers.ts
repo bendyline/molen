@@ -1937,6 +1937,12 @@ export function createWorldgenSemanticRenderers(
           placed.traverse((part) => {
             part.castShadow = true;
             part.receiveShadow = true;
+            // A model's still water (a pool, a pond): the walker's water sampler finds it by this
+            // tag and swims or wades there, as in the terrain's own water. Tagged here, for every
+            // level of detail a streamed landmark swaps in: tagged once at placement, the closeup
+            // that replaced the skyline as a walker came near was never water to them.
+            if ((part as THREE.Mesh).isMesh && part.userData.modelWater === true)
+              tagTerrainObject('water', part);
           });
           return placed;
         };
@@ -1990,10 +1996,6 @@ export function createWorldgenSemanticRenderers(
         object.traverse((part) => {
           part.castShadow = true;
           part.receiveShadow = true;
-          // A model's still water (a pool, a pond): the walker's water sampler finds it by this tag
-          // and swims or wades there, as in the terrain's own water.
-          if ((part as THREE.Mesh).isMesh && part.userData.modelWater === true)
-            tagTerrainObject('water', part);
         });
         group.add(object);
         // Beams and glows belong to the placement, once: in the tile that holds its anchor.
