@@ -159,6 +159,7 @@ targets, but those must be identified separately.
 | [OTHER-DEVICE.md](OTHER-DEVICE.md), `workAssignment` in each target | structure catalog ownership, kept separate from readiness and excluded from local production |
 | [classify.mjs](classify.mjs), [scan.mjs](scan.mjs) | Offline triage and reproducible aggregation |
 | [sync-qualla.mjs](sync-qualla.mjs) | Refresh durable `molen3d` model links in Qualla's per-story curation catalog |
+| [story-landmarks.json](story-landmarks.json) | Ledger of every Qualla story and the placed models that stand for it, one link per line keyed `<geohash4>/<story id>`. Written by qualla-internal's `npm run link-molen-landmarks` (also into each story's catalog `molenLandmarks`); rerun it there after a model or placement batch, never edit by hand |
 
 **Scanned is not editorially reviewed.** Every source record receives a marker; its review
 state is `automated-only`, `editorial`, `stale-editorial-decision`, or `not-scanned`.
