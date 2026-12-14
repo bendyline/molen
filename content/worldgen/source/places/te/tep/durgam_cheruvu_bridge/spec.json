@@ -7,8 +7,8 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 78.38988,
-    "latitude": 17.43169
+    "longitude": 78.38999658823013,
+    "latitude": 17.43172187193398
   },
   "visualBrief": [
     "Two low sculptural median pylons",
@@ -16,7 +16,7 @@
     "Thin dark road deck with a pale variable-depth girder and sidewalks"
   ],
   "sourceFacts": {
-    "heightMeters": 47,
+    "heightMeters": 47.82,
     "deckWidthMeters": 25.96,
     "spanMeters": [
       97.66,
@@ -29,29 +29,32 @@
     "caseStudyLowerPylonsMeters": [
       15.78,
       19
-    ]
+    ],
+    "westDeckFitMeters": 577.69,
+    "eastDeckFitMeters": 580.71,
+    "placementElevationMeters": 560.21
   },
   "actualBounds": {
     "min": [
-      -12.979999542236328,
-      0,
-      -214.78500366210938
+      -214.78500366210938,
+      0.694808304309845,
+      -12.979999542236328
     ],
     "max": [
-      12.979999542236328,
-      47,
-      213.125
+      213.125,
+      47.84366989135742,
+      12.979999542236328
     ]
   },
   "size": [
-    25.959999084472656,
-    47,
-    427.9100036621094
+    427.9100036621094,
+    47.14886158704758,
+    25.959999084472656
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "length": "+X along the paired median from Raidurg toward Jubilee Hills",
+    "origin": "Fixed reference near the lake level below the centre of the main span"
   },
   "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
@@ -73,18 +76,22 @@
     "https://pwdroads.assam.gov.in/sites/default/files/swf_utility_folder/departments/pwd_lipl_in_oid_3/menu/document/binder_final_24-04-2025_compressed_compressed_0.pdf#page=62",
     "https://www.mageba-group.com/ch/data/docs/en_SG/53790/Refsheet-Durgam-Cheruvu-Bridge-EN.pdf?v=1.2#page=1",
     "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Durgam_cheruvu_cable_bridge.jpg",
-    "https://mapcarta.com/W761604461"
+    "https://mapcarta.com/W761604461",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://corpwebstorage.blob.core.windows.net/media/42542/2020-09-25-lt-built-iconic-durgam-cheruvu-cable-stay-bridge-dedicated-to-the-people-of-hyderbad.pdf",
+    "https://lakes.hmda.gov.in/hmdalake/3706Durgam%20Cheruvu_CADASTRAL.pdf"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      78.38988,
-      17.43169
+      78.38999658823013,
+      17.43172187193398
     ],
-    "heading": 1.24958,
+    "heading": 0.2512754619201105,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/761604461",
-    "note": "Provisional southeast axis toward the Jubilee Hills approach. Named bridge way and aerial camera location establish vicinity and sign. Centerline, span midpoint and shore elevations need native survey."
+    "note": "The paired archived carriageways establish the crossing axis. The retained terrain and direct approach profiles provide the exterior grade fit. The common deck rises about 3.02 m between the fitted structural joints."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -235,37 +242,37 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Covers only the continuous three-span cable structure. Separate approach viaducts, water and terrain are outside the geometry.",
-    "Tower sweep, road markings, local pylon base datum and unmodeled engineering pipework use a medium-fi interpretation.",
-    "Native shoreline approach elevations and centerline matching remain open."
+    "The authored model covers the documented 427.51 m extradosed unit. The adjacent approach viaducts and footpaths, lake outline, and unrelated flyovers retain their mapped geometry.",
+    "Road elevation meshes use a visual fit from the paired native road profiles and adjacent bank terrain. These are representative elevations for placement review.",
+    "The mesh includes the daytime concrete, stay fans and walkways. Detailed light fixtures and illumination effects are simplified."
   ],
   "qaCameras": [
     {
       "name": "lake-oblique",
       "position": [
-        380,
-        166,
-        112
+        112,
+        105,
+        380
       ],
       "lookAt": [
-        0,
-        17,
-        16
+        15,
+        18,
+        0
       ],
       "fov": 55
     },
     {
       "name": "span-aerial",
       "position": [
-        296,
-        342,
-        115
+        115,
+        230,
+        296
       ],
       "lookAt": [
         0,
-        10,
+        18,
         0
       ],
       "fov": 53
@@ -273,28 +280,28 @@
     {
       "name": "shore-pylon",
       "position": [
-        71,
+        152,
         44,
-        152
+        71
       ],
       "lookAt": [
-        0,
+        107,
         26,
-        107
+        0
       ],
       "fov": 51
     },
     {
       "name": "roadway-and-stays",
       "position": [
-        18,
+        177,
         29,
-        177
+        18
       ],
       "lookAt": [
-        -2,
+        115,
         26,
-        115
+        -2
       ],
       "fov": 60
     }
@@ -306,7 +313,7 @@
     "triangles": 11044,
     "vertices": 21892,
     "materials": 4,
-    "bytes": 923320,
-    "sha256": "sha256:28825b865d38bdc4383d56ea1944b036160c9e54060fd9e1a9682628f0653406"
+    "bytes": 923352,
+    "sha256": "sha256:d547feab7e61f7db3d58edf36f43b73f84ea86994312ebb32a3b937d79453481"
   }
 }

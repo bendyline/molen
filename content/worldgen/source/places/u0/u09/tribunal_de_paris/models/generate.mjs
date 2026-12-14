@@ -94,23 +94,25 @@ await emit('spec.json', {
     origin:
       meta.category === 'bridge'
         ? 'Main span center at provisional sea level'
-        : 'Building center at assumed grade',
+        : frame.origin,
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status,
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
+    datum: frame.datum,
+    elevation: frame.elevation,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    orientationPolicy: frame.orientationPolicy,
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: meta.reviewStatus,
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

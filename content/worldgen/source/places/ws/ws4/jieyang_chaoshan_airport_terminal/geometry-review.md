@@ -1,16 +1,9 @@
-# Jieyang Chaoshan International Airport terminal geometry review
+# Jieyang Chaoshan International Airport terminal
 
-Reviewed December 1, 2026. The arrival-side eye-level view shows the long shaded blue frontage and continuous rising roof. Rear oblique review confirms the short and long apron wings, with boarding links on the street and closeup variants. The skyline and district views retain the terminal silhouette, roof stripe rhythm and asymmetrical wings.
+The roof, curtain wall and public drop-off follow the original terminal and its completed 2022 addition. The aerial and mapped outlines register the original concourse, the long southwest domestic wing, the smaller international finger and the open court. The design uses the published 23.9 m height for the domestic addition. Daylight photographs show pale metal wave eaves, blue-grey glazing and light opaque wall panels. The model keeps those surfaces identifiable at street and district distances. [Builder’s expansion record](https://www.cscec.com.cn/xwzx_new/zqydt_new/202301/3613318.html) · [Completion report](https://oss.yanshougs.com/661a407c301c0e01b4a0d0869ba505ca.pdf#page=16) · [Daylight curb photograph](https://commons.wikimedia.org/wiki/File:Jieyang_Chaoshan_Airport.JPG)
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 506 |
-| District | 954 |
-| Street | 1,456 |
-| Closeup | 1,858 |
+The detailed placement removes five terminal fragments from three mapped source features. The transport center remains a separate map feature. The coarser placement cuts only the three terminal polygons in their two building groups, leaving the other terminal-area groups available to the basemap. [Signed placement and production receipt](native-placement-review.json)
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The 266 m inner drop-off and its sidewalk meet the preserved carriageway at rendered elevations of approximately 9.99 m and 9.98 m. Two approaches were checked in the rendered scene and in both applicable vector resolutions. The modeled doorway walk occupies only the building side of the public road. The map supplies the adjacent through carriageway and airfield. The public aisle heights are fitted to the rendered terrain; the documents establish the building heights and plan. [Aerial mapping reference](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)
 
-The public departures and rail-station points establish a draft landside axis. Exact shell polygon, elevation, grade contact and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:73e882668995fe47a289d6e0066c33b7b13f15746288ec7fd02627c2db544bc7`.
+The five settled World Explorer views matched the production source, placement and all four runtime assets. The portable scene passed validation and a 30-tick simulation. Small skylights, metal seams, individual doors and paved surfaces are representative medium-fi details.

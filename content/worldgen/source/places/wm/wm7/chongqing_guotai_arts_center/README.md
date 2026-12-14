@@ -1,3 +1,5 @@
 # Chongqing Guotai Arts Center
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. Deep red and dark rectangular steel members cross in stacked tiers over a recessed glazed entrance. Long cantilevers and visible gaps carry the bracket-like form over the plaza. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z faces the public footbridge and Hongyadong approach.
+Cui Kai's Guotai Arts Center uses scarlet longitudinal steel boxes crossed by charcoal members around an open roof court. Its east theatre lobby, paired glazed lift and raised red museum portal face different public levels.
+
+The [model review](review.md) and [native placement review](native-placement-review.json) document what was checked. The [design controls](design-and-placement.json) contain the registered axis and scene elevation.

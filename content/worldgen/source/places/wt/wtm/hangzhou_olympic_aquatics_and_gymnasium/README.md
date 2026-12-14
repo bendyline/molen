@@ -1,7 +1,7 @@
 # Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium
 
-Twin low butterfly-wing halls, layered silver roofs and a shared recessed glazed connector on a continuous podium.
+An original exterior model of the two Olympic halls. A continuous silver aluminum shell rises over their shared raised terrace and landscaped foyer.
 
-CSCEC reports a 45 m project maximum height and two halls with 18,000 and 6,000 seats. The model distinguishes their silver shells and common podium. Plan size, folds and terraces are estimates from the published exterior views.
+The 35 m aquatics hall sits northwest of the 45 m gymnasium. Published plans and mapped roof geometry guide the two lobes, paired openings in the saddle and main public approaches. The rendered terrain sets the absolute stair elevations.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+[Model and placement review](geometry-review.md) · [Site references](site-reference.json)

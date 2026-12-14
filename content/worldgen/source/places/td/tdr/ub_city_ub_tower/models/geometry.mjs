@@ -1,220 +1,161 @@
-/** Original UB Tower exterior geometry for central Bengaluru. */
-import {
-  beam,
-  chamferedRectangle,
-  loft,
-  radialRing,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/** Named UB Tower and its circular terrace at the northern end of UB City. */
+import { beam, chamferedRectangle, loft, normalFor, radialRing } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.76 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.75 },
-  frame: { slot: 'trim', graph: 'metal_painted', metallic: 0.35, roughness: 0.5 },
-  glass: {
-    slot: 'window',
-    localRef: 'palette:#ffffff',
-    name: 'Opaque office curtain wall',
-    roughness: 0.3,
-  },
+  plinth: { slot: 'foundation', graph: 'concrete_panel', roughness: 0.91 },
+  frame: { slot: 'trim', graph: 'metal_painted', metallic: 0.32, roughness: 0.53 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', name: 'blue-gray office glazing', roughness: 0.29, metallic: 0.12 },
+  bronze: { slot: 'roof', localRef: 'palette:#ffffff', name: 'bronze-gold crown', roughness: 0.48, metallic: 0.31 },
 };
-const cream = rgb('ddd6c5');
-const pale = rgb('ede5d5');
-const sand = rgb('babaac');
-const blue = rgb('5f8996');
-const shade = rgb('38585f');
-const green = rgb('57786d');
-const darkGreen = rgb('475f58');
-const copper = rgb('957c49');
-const grays = ['537381', '608893', '66878f', '78969a', '496c7c'].map(rgb);
+const cream = rgb('ded5c6');
+const pale = rgb('e5dac6');
+const paved = rgb('ada79c');
+const stoneBase = rgb('a39d94');
+const asphalt = rgb('77797b');
+const bronze = rgb('a48247');
+const highlight = rgb('be9c57');
+const shadow = rgb('344e60');
+const windows = ['537587', '60849b', '6a8b9e', '4d697e'].map(rgb);
+const terraceY = 7.85;
+const lowerCornice = 75.95;
 
-function body(out, slot, profiles, tint) {
-  loft(
-    out,
-    slot,
-    profiles.map(([y, w, d]) => chamferedRectangle(0, y, 0, w, d, 2.03)),
-    tint,
-  );
+function body(out, slot, profiles, color) {
+  loft(out, slot, profiles.map(([y, w, d, bevel]) => chamferedRectangle(0, y, 0, w, d, bevel)), color);
 }
 
-function windows(out, detail) {
-  const rows = [4, 9, 16, 20][detail];
-  for (const side of [-1, 1]) {
-    const front = (x, y, z) => [side * x, y, side * z];
-    const flank = (x, y, z) => [side * z, y, -side * x];
-    for (const [plane, bays, width, depth] of [
-      [front, detail ? 7 : 5, 30.1, 13.58],
-      [flank, detail ? 5 : 4, 22.1, 17.22],
-    ]) {
-      const span = width / bays;
-      for (let bay = 0; bay < bays; bay++) {
-        const u = -width / 2 + span * (bay + 0.5);
-        const a = plane(u - span * 0.42, 10.12, depth);
-        const b = plane(u + span * 0.42, 94.65, depth + 0.28);
-        const lo = a.map((v, i) => Math.min(v, b[i]));
-        const hi = a.map((v, i) => Math.max(v, b[i]));
-        box(out, 'glass', lo, hi, grays[(bay + side + 5) % grays.length]);
-        if (detail) {
-          for (let row = 0; row < rows; row++) {
-            const y = 11.4 + (row * 81.2) / rows;
-            beam(
-              out,
-              'frame',
-              plane(u - span * 0.39, y, depth + 0.33),
-              plane(u + span * 0.39, y, depth + 0.33),
-              0.18,
-              0.17,
-              sand,
-            );
-          }
-        }
-      }
-      for (const u of [-width / 2, width / 2, -width / 6, width / 6])
-        beam(
-          out,
-          'stone',
-          plane(u, 9.2, depth + 0.32),
-          plane(u, 95.8, depth + 0.32),
-          0.59,
-          0.66,
-          pale,
-        );
+function facade(out, point, start, end, base, top, count, detail, glassTint) {
+  const width = (end - start) / count;
+  const rows = Math.min([0, 3, 8, 13][detail], Math.max(0, Math.round((top-base)/4.45)-1));
+  const p = point(start,base,0);
+  const q = point(start,base,1);
+  const outward = q.map((value,index) => value-p[index]);
+  for (let i = 0; i < count; i++) {
+    const a = start + (i + 0.12) * width;
+    const b = start + (i + 0.88) * width;
+    const points = [point(a,base,0.12),point(b,base,0.12),point(b,top,0.12),point(a,top,0.12)];
+    const normal = normalFor(...points.slice(0,3));
+    if (normal.reduce((sum,value,index) => sum+value*outward[index],0)<0) points.reverse();
+    quad(out,'glass',points,outward,glassTint?.[i%glassTint.length] ?? windows[i%windows.length]);
+    for (let j = 1; j <= rows; j++) {
+      const y = base + j * (top-base) / (rows+1);
+      beam(out, 'frame', point(a,y,0.16), point(b,y,0.16), 0.07, 0.1, paved);
     }
+  }
+}
+
+function terrace(out, detail) {
+  const sides = [20, 28, 44, 56][detail];
+  const ring = (y, rx, rz) => radialRing(y, rx, rz, sides, [-0.58,-0.89]);
+  loft(out, 'plinth', [ring(0,29.93,29.78), ring(6.05,30.09,30.0),ring(7.18,30.18,30.06)], stoneBase);
+  loft(out, 'stone', [ring(7.16,30.26,30.15),ring(terraceY,30.26,30.15)], paved);
+  // A low terrace edge stops on either side of the south access ramp.
+  const rail = ring(terraceY+0.65,29.55,29.45);
+  for (let i = 0; i < rail.length; i++) {
+    const a = rail[i];
+    const b = rail[(i+1)%rail.length];
+    if (Math.abs((a[0]+b[0])/2)<6.5 && a[2]>20 && b[2]>20) continue;
+    if (detail === 0) continue;
+    beam(out, 'stone', a,b,0.28,0.64,cream);
+  }
+  box(out, 'stone', [-10.6,terraceY,12.4],[10.6,8.20,16.51],paved);
+  box(out, 'glass', [-4.6,8.21,9.15],[4.6,14.4,9.24],shadow);
+  box(out, 'stone', [-9.8,14.45,12.26],[9.8,15.07,16.3],pale);
+  for (const x of [-8.8,-6.55,-4.43,4.43,6.55,8.8]) {
+    box(out, 'stone',[x-0.30,8.20,15.26],[x+0.30,14.50,15.85],cream);
+  }
+  box(out, 'plinth', [-5.04,6.98,28.5],[2.64,terraceY,31.65],paved);
+}
+
+function roadToTerrace(out, detail) {
+  const north = { z: 31.35, y: terraceY, left: -5.30, right: 1.91 };
+  const south = { z: 96.85, y: 1.28, left: -8.25, right: -2.17 };
+  const stations = detail === 0 ? [north, south] : [north,
+    { z: 51.0, y: 6.59, left: -6.18, right: 0.69 },
+    { z: 73.0, y: 4.41, left: -7.17, right: -0.68 },
+    south,
+  ];
+  const pier = (from, to) => {
+    const z = (from.z + to.z) / 2;
+    const y = (from.y + to.y) / 2;
+    const x = (from.left + from.right + to.left + to.right) / 4;
+    box(out,'plinth',[x-0.64,0,z-1.16],[x+0.64,y-0.58,z+1.16],stoneBase);
+  };
+  for (let i = 1; i < stations.length; i++) {
+    const a = stations[i-1];
+    const b = stations[i];
+    const leftA = [a.left, a.y, a.z];
+    const rightA = [a.right, a.y, a.z];
+    const leftB = [b.left, b.y, b.z];
+    const rightB = [b.right, b.y, b.z];
+    const below = ([x,y,z]) => [x,y-0.56,z];
+    const rail = ([x,y,z]) => [x,y+0.47,z];
+    for (const [slot,points,tint] of [
+      ['plinth',[leftA,leftB,rightB,rightA],asphalt],
+      ['plinth',[below(rightA),below(rightB),below(leftB),below(leftA)],stoneBase],
+      ['stone',[below(leftA),below(leftB),leftB,leftA],stoneBase],
+      ['stone',[below(rightB),below(rightA),rightA,rightB],stoneBase],
+    ]) quad(out,slot,points,normalFor(...points.slice(0,3)),tint);
+    beam(out,'stone',rail(leftA),rail(leftB),0.24,0.66,paved);
+    beam(out,'stone',rail(rightA),rail(rightB),0.24,0.66,paved);
+    if (detail > 0) pier(a,b);
+  }
+}
+
+function shaft(out, detail) {
+  const base = 8.32;
+  const x = 11.34;
+  const z = 12.54;
+  const gap = 4.18;
+  const recess = 8.73;
+  box(out, 'stone',[-x,base,-z],[x,lowerCornice,recess],cream);
+  box(out, 'stone',[-x,base,recess],[-gap,lowerCornice,z],cream);
+  box(out, 'stone',[gap,base,recess],[x,lowerCornice,z],cream);
+  for (const [a,b] of [[-x,-gap],[gap,x]]) {
+    facade(out,(u,y,d)=>[u,y,z+d],a,b,16.0,74.0,2,detail);
+  }
+  facade(out,(u,y,d)=>[u,y,recess+d],-gap,gap,15.4,74.7,2,detail,[shadow,rgb('3b586e')]);
+  facade(out,(u,y,d)=>[u,y,-z-d],-x,x,13.3,74.0,5,detail);
+  for(const side of [-1,1]) {
+    facade(out,(u,y,d)=>[side*(x+d),y,u],-z,z,13.4,74.0,5,detail);
+    facade(out,(u,y,d)=>[side*(gap-d),y,u],recess,z,16.2,73.9,1,detail,[shadow]);
+  }
+}
+
+function upperTier(out, detail, y0, y1, w,d, tint) {
+  const rim = 0.82;
+  body(out,'stone',[[y0,w,d,0.16],[y1-rim,w,d,0.16],[y1-rim,w+0.72,d+0.72,0.18],[y1,w+0.72,d+0.72,0.18]],pale);
+  for (const side of [-1,1]) {
+    facade(out,(u,y,z)=>[u,y,side*(d/2+z)],-w/2+0.31,w/2-0.31,y0+0.92,y1-0.97,4,detail,tint);
+    facade(out,(u,y,z)=>[side*(w/2+z),y,u],-d/2+0.31,d/2-0.31,y0+0.92,y1-0.97,4,detail,tint);
   }
 }
 
 function crown(out, detail) {
-  body(
-    out,
-    'stone',
-    [
-      [94.6, 34.3, 27.5],
-      [96.85, 35.4, 28.1],
-      [98.43, 35.4, 28.2],
-    ],
-    cream,
-  );
-  body(
-    out,
-    'glass',
-    [
-      [98.2, 31.1, 24.6],
-      [102.25, 30.3, 24.15],
-    ],
-    shade,
-  );
-  body(
-    out,
-    'stone',
-    [
-      [101.97, 32.9, 25.5],
-      [103.82, 32.9, 25.5],
-      [106.1, 25.05, 20.9],
-    ],
-    pale,
-  );
-  body(
-    out,
-    'stone',
-    [
-      [105.86, 23.9, 19.8],
-      [109.21, 23.9, 19.8],
-      [110.57, 18.8, 15.3],
-    ],
-    cream,
-  );
-  const n = [8, 16, 24, 32][detail];
-  const oval = ([y, r]) => radialRing(y, r, r * 0.82, n, [0, 0]);
-  loft(
-    out,
-    'frame',
-    [
-      [109.99, 9.15],
-      [111.62, 9.15],
-      [112.03, 8.89],
-    ].map(oval),
-    darkGreen,
-  );
-  loft(
-    out,
-    'roof',
-    [
-      [112, 8.9],
-      [114.15, 8.6],
-      [116.54, 6.86],
-      [118.39, 4.45],
-      [119.54, 1.92],
-    ].map(oval),
-    green,
-  );
-  loft(
-    out,
-    'frame',
-    [
-      [119.46, 1.89],
-      [120.16, 1.77],
-      [121.33, 0.72],
-      [123, 0.11],
-    ].map(oval),
-    copper,
-  );
-  if (detail >= 2) {
-    for (const side of [-1, 1]) {
-      for (const x of [-11, -7, -3, 3, 7, 11])
-        beam(out, 'stone', [x, 99.1, side * 12.57], [x, 103.21, side * 12.57], 0.37, 0.28, cream);
-    }
+  upperTier(out,detail,lowerCornice-0.04,89.58,18.45,21.0,windows);
+  upperTier(out,detail,89.54,101.72,14.09,16.50,[shadow, windows[1],windows[0]]);
+  body(out,'stone',[[101.63,13.95,16.30,0.16],[102.42,14.45,16.70,0.16],[103.32,14.45,16.70,0.16],
+    [104.02,8.92,10.70,0.15],[106.07,8.92,10.70,0.15],[107.34,6.2,7.0,0.18]],pale);
+  body(out,'bronze',[[106.86,6.12,7.00,0.21],[108.60,5.38,6.45,0.23],[110.95,5.38,6.45,0.24],
+    [111.13,3.64,4.35,0.20],[114.17,3.64,4.35,0.25],[114.64,2.43,2.84,0.18],
+    [118.14,2.43,2.84,0.18],[118.52,1.25,1.34,0.14],[119.71,1.25,1.34,0.14],
+    [120.21,0.45,0.48,0.06],[123,0.13,0.14,0.04]],bronze);
+  for (const sign of [-1,1]) {
+    box(out,'bronze',[sign*1.66-0.23,109.12,-0.52],[sign*1.66+0.23,113.18,0.52],highlight);
+    box(out,'bronze',[-0.54,109.18,sign*2.15-0.22],[0.54,112.77,sign*2.15+0.22],highlight);
+    beam(out,'bronze',[sign*0.66,106.7,4.2],[sign*2.1,110.12,4.48],0.22,0.25,bronze);
   }
 }
 
 function buildTower(out, detail) {
-  body(
-    out,
-    'stone',
-    [
-      [-0.63, 51, 40],
-      [1.34, 51, 40],
-    ],
-    sand,
-  );
-  body(
-    out,
-    'stone',
-    [
-      [1.2, 46.5, 36],
-      [8.8, 46.5, 36],
-      [10.48, 47, 37.5],
-    ],
-    cream,
-  );
-  body(
-    out,
-    'stone',
-    [
-      [9.79, 34.2, 26.8],
-      [95.61, 34.2, 26.8],
-    ],
-    cream,
-  );
-  windows(out, detail);
+  terrace(out, detail);
+  roadToTerrace(out, detail);
+  shaft(out, detail);
   crown(out, detail);
-  box(out, 'glass', [-17.1, 1.6, 17.95], [17.1, 8.2, 18.16], blue);
-  box(out, 'frame', [-15.1, 6.9, 18.0], [15.1, 7.34, 20.94], sand);
-  for (const x of [-16, -10.7, -5.3, 0, 5.3, 10.7, 16]) {
-    beam(out, 'stone', [x, 1.28, 18.45], [x, 9.25, 18.45], 0.72, 0.77, pale);
-    if (detail >= 2) box(out, 'stone', [x - 0.47, 1.25, 18.0], [x + 0.47, 1.61, 18.86], sand);
-  }
-  box(out, 'stone', [-17.9, -0.25, 18], [17.9, 0.59, 22], sand);
-  box(out, 'stone', [-17.5, 0.56, 18], [17.5, 1.2, 21.33], cream);
-  if (detail)
-    for (const side of [-1, 1])
-      for (const z of [-12, -7, -2, 3, 8, 13]) {
-        const x = side * 23.28;
-        box(out, 'glass', [x - 0.15, 2.15, z - 1.32], [x + 0.15, 7.28, z + 1.32], shade);
-      }
 }
-
-export const buildSkyline = (out) => buildTower(out, 0);
-export const buildDistrict = (out) => buildTower(out, 1);
-export const buildStreet = (out) => buildTower(out, 2);
-export const buildCloseup = (out) => buildTower(out, 3);
+export const buildSkyline = out => buildTower(out,0);
+export const buildDistrict = out => buildTower(out,1);
+export const buildStreet = out => buildTower(out,2);
+export const buildCloseup = out => buildTower(out,3);

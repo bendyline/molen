@@ -6,39 +6,47 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.2278,
-    "latitude": 30.23557
+    "longitude": 120.22767931034483,
+    "latitude": 30.235351206896553
   },
-  "visualBrief": "Twin low butterfly-wing halls, layered silver roofs and a shared recessed glazed connector on a continuous podium.",
+  "visualBrief": "One connected pale aluminum shell rises over the aquatics and gymnasium wings, with a recessed saddle, warm oculi and shared landscaped public terrace.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X links the individual arena and pool masses. The exact signed relationship is open."
+    "origin": "World Explorer ground datum below the roof saddle",
+    "note": "Local +X runs from the northwest aquatics hall toward the southeast gymnasium. Local +Z faces the Qijia River and Lotus stadium."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 45,
     "gymnasiumSeats": 18000,
-    "aquaticSeats": 6000
+    "aquaticSeats": 6000,
+    "aquaticHeightMeters": 35,
+    "publicTerraceHeightMeters": 8
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry based on the mapped roof and aerial, the architect’s drawings and public daylight exterior photographs.",
   "referencePages": [
+    "https://www.archiposition.com/items/1491e41ca1",
+    "https://zjnews.zjol.com.cn/zjnews/202407/t20240710_30399536.shtml",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://www.hangzhou2022.cn/xwzx/jdxw/ttxw/202205/t20220518_48890.shtml",
     "https://en.cscec.com/Auxiliary_column/The40th/jpgc/wlty/202206/3533950.html",
-    "https://www.hangzhou2022.cn/En/competitions/venues/hangzhou/202203/t20220330_46447.shtml",
-    "https://www.ehangzhou.gov.cn/2022-04/01/c_280015.htm",
-    "https://mapcarta.com/W385665186",
-    "https://whc.unesco.org/en/list/1443/maps/"
+    "https://news.sina.com.cn/sx/2023-05-06/detail-imysvmtw2997707.shtml",
+    "https://www.openstreetmap.org/way/385665186",
+    "https://www.ehangzhou.gov.cn/2022-04/01/c_280015.htm"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.2278,
-      30.23557
+      120.22767931034483,
+      30.235351206896553
     ],
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/385665186",
     "sourceDocument": "site-reference.json",
-    "note": "The named combined sports venue way fixes an approximate location north of the main stadium. Evidence separates the butterfly-shaped twin halls from the large lotus athletics stadium and the small lotus tennis arena. Signed orientation and roof footprints need independent plan controls."
+    "note": "The continuous shell follows the actual western aquatics and eastern gymnasium eaves. The podium uses the documented public plan and its raised concourse. The stadium, training tower, promenade, river and independent crossings remain mapped.",
+    "heading": -0.5639057518613488,
+    "datum": "sea-level",
+    "elevation": 8.35
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,14 +61,14 @@
           "metal": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.31,
-            "roughness": 0.6
+            "metallic": 0.32,
+            "roughness": 0.56
           },
           "hem": {
             "graph": "metal_painted",
             "slot": "trim",
             "metallic": 0.29,
-            "roughness": 0.61
+            "roughness": 0.63
           },
           "footing": {
             "graph": "concrete_plain",
@@ -68,91 +76,98 @@
             "metallic": 0,
             "roughness": 0.86
           },
-          "soffit": {
+          "warm": {
             "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0.22,
-            "roughness": 0.68
+            "metallic": 0.18,
+            "roughness": 0.66
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "twin arena curtain wall",
+            "name": "recessed arena curtain wall",
             "slot": "window",
-            "metallic": 0.19,
-            "roughness": 0.23
+            "metallic": 0.17,
+            "roughness": 0.24
+          },
+          "planted": {
+            "localRef": "palette:#ffffff",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.94
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Roof panel pattern, crescent entry frames, paving furniture and public terrace landscaping are representative medium-fi details.",
+    "Absolute grade is fitted to the settled World Explorer surface. The architect’s plans provide the 8 m relative terrace height, with no surveyed absolute elevations for the modeled treads.",
+    "The model ends at the venue side of external crossings. Bridge, river, training venue and interior areas remain outside the authored scope."
   ],
   "qaCameras": [
     {
-      "name": "paired-silver-shells",
+      "name": "paired-silver-wings",
       "position": [
-        182,
-        75,
-        232
+        380,
+        178,
+        325
       ],
       "lookAt": [
-        0,
-        15,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "under-wing-edge",
-      "position": [
-        37,
-        10,
-        132
-      ],
-      "lookAt": [
-        0,
         18,
-        19
+        14,
+        4
       ],
-      "fov": 58
+      "fov": 52
     },
     {
-      "name": "roof-and-connector",
+      "name": "north-public-terrace",
       "position": [
-        -147,
-        150,
-        -169
+        2,
+        63,
+        -248
+      ],
+      "lookAt": [
+        7,
+        14,
+        -37
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-and-recessed-oculi",
+      "position": [
+        49,
+        257,
+        131
       ],
       "lookAt": [
         0,
-        14,
-        0
+        17,
+        8
       ],
-      "fov": 49
+      "fov": 55
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    270.5730743408203,
+    625,
     45,
-    165.8540267944336
+    338
   ],
   "actualBounds": {
     "min": [
-      -140.9134063720703,
+      -267,
       0,
-      -79.7540283203125
+      -156
     ],
     "max": [
-      129.65966796875,
+      358,
       45,
-      86.0999984741211
+      182
     ]
   },
   "sharedSurfaces": [
@@ -178,10 +193,10 @@
     }
   ],
   "mesh": {
-    "triangles": 10380,
-    "vertices": 20924,
-    "materials": 5,
-    "bytes": 881108,
-    "sha256": "sha256:3c1edf6797012edcc4dc1c2834308e2b37ca23e42d85dbf4e227f14ee31a69b2"
+    "triangles": 10428,
+    "vertices": 27394,
+    "materials": 6,
+    "bytes": 1114924,
+    "sha256": "sha256:30895134518c4143c7cdc3544bfc43606e80ca776ef708c62b2cb7d0fc72bba9"
   }
 }

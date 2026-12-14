@@ -2,60 +2,79 @@
   "id": "ataturk_cultural_centre_taksim",
   "title": "Atatürk Cultural Centre",
   "category": "theater",
-  "targetHeight": 25,
-  "visualBrief": "Red ceramic opera globe visible through the dark gridded Taksim frontage, contained beneath a broad rectangular roof with a lower Culture Street wing.",
+  "targetHeight": 37.6,
+  "visualBrief": "A pale recessed Taksim portal and staggered silver-and-bronze screen in front of the terracotta opera hall, with the stepped Culture Street wings and glazed gallery passage.",
   "facts": {
     "architect": "Tabanlıoğlu Architects",
     "openedYear": 2021,
     "operatorReportedCeramicPieces": 15000,
-    "mappedApproximateHeightMeters": 25
+    "mappedApproximateHeightMeters": 25,
+    "portalWidthMeters": 55.97,
+    "stageTowerHeightMeters": 37.6,
+    "operaEllipsoidDiameterMeters": 39.5,
+    "operaEllipsoidHeightMeters": 27.5,
+    "towerHeightBasis": "Approximate exterior height from the engineering section ratio to the 25 m Taksim façade."
   },
   "limitations": [
-    "Main opera frontage and immediate adjoining Culture Street wing are modeled. Other venues and interior detail are outside the asset.",
-    "Clear frontage sections are represented by an open geometric frame in the portable preview."
+    "The roof tower height is estimated from the engineering section relative to the mapped 25 m portal. The ellipsoid is an architectural view through the public curtain wall.",
+    "Includes the main hall and the exact connected Culture Street buildings. Taksim Square, the surrounding neighborhood and the private interiors stay independent."
   ],
   "cameras": [
     {
-      "name": "taksim-oblique",
+      "name": "taksim-portal",
       "position": [
-        75,
-        47,
-        130
+        -17,
+        34,
+        88
       ],
       "lookAt": [
-        8,
-        11,
-        3
+        -13,
+        9,
+        -12
       ],
-      "fov": 45
+      "fov": 48
     },
     {
       "name": "opera-globe",
       "position": [
-        1,
-        6,
-        100
+        0,
+        4.22,
+        32
       ],
       "lookAt": [
         0,
-        12,
-        20
+        11,
+        -17
       ],
-      "fov": 55
+      "fov": 52
     },
     {
-      "name": "cultural-wing",
+      "name": "culture-street",
       "position": [
-        92,
-        75,
-        -76
+        -80,
+        8,
+        22
       ],
       "lookAt": [
-        8,
-        9,
-        -2
+        -37,
+        6,
+        -25
       ],
-      "fov": 54
+      "fov": 52
+    },
+    {
+      "name": "akm-stage-and-culture-roofs",
+      "position": [
+        125,
+        80,
+        -157
+      ],
+      "lookAt": [
+        -44,
+        9,
+        -48
+      ],
+      "fov": 53
     }
   ]
 }

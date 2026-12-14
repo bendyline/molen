@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(min[1] < 0 && max[1] > 20, `${id}: buried footing and helmet profile`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -112,7 +112,7 @@ await outputJson('spec.json', {
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: geographic,
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: geographic.status === 'preview' ? 'reviewed' : 'pending',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -148,7 +148,7 @@ await outputJson('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.14, 0], rot: [0, 0, 0, 1], scale: [380, 0.2, 380] },
+        transform: { pos: [0, -0.6, 0], rot: [0, 0, 0, 1], scale: [380, 0.2, 380] },
         renderable: {
           kind: 'primitive',
           ref: 'box',
@@ -193,6 +193,7 @@ await outputJson('source.json', {
     generators: [
       { id: 'build', path: 'models/generate.mjs' },
       { id: 'geometry', path: 'models/geometry.mjs' },
+      { id: 'footprint-controls', path: 'models/footprint-controls.mjs' },
     ],
     scripts: [],
     textures: [],

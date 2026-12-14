@@ -1,22 +1,11 @@
-# Tianjin Juilliard School geometry review
+# Tianjin Juilliard School geometry and placement review
 
-The aerial image separates the four masonry masses, and the lower view checks the open paths at grade and the glazed bridges above. Street and district retain the visible bridge trusses, and skyline keeps all four volumes with their span relationships.
+Reviewed December 11, 2026 in World Explorer. The signed model represents the public exterior of the established school and the four main approach directions.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+The georeferenced aerial and Diller Scofidio + Renfro's first-floor plan fix the four distinct halls and five two-storey links. The roof heights and specific sill shapes are estimates from the section and dated architectural photographs. The two lateral bridges carry broad ivory diagonals and clear blue-grey glazing above the darker recessed lobby. The photographed glass-fiber-reinforced concrete ranges from warm white in sunlight to cool grey on the shaded facets. The shared plain-concrete surface and fine panel joints keep that color variation visible from street and district distances. The two shallow reflecting courts use simplified dark water surfaces.
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 3,518 triangles. Byte-exact regeneration passed. `sha256:84cb5242c89240bc5be078e4cc1c961803b2d7b5ffff3fc74a34bdafa36c4a9c`. |
-| Imported model | Molen hash verification passed. `sha256:123a3d6985b62d49f1d2459e3581081d3ff0282c3109c066f67b06b6d74a19fa`. |
-| Skyline | 278 triangles. File hash and budget verified. `sha256:c00c0c1affbd8b8b304ec8310b35f3235d0ee10f213d86de98c108fa1607bf4b`. |
-| District | 1,894 triangles. File hash and budget verified. `sha256:ba614933606210b6b643e6f8ffbeb41baf1022e4fc752b917b83d4a022e7f88c`. |
-| Street | 3,518 triangles. File hash and budget verified. `sha256:41f33f495a738ac6e9b2bb3a5aab3553d32ac4a5a37094fa0f33fe8880bdf532`. |
-| Closeup | 3,518 triangles. File hash and budget verified. `sha256:41f33f495a738ac6e9b2bb3a5aab3553d32ac4a5a37094fa0f33fe8880bdf532`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:ebbc8b904733ffbe1ad1ea2691d76a18916c8d8f61c62ce61859a8caf05a56f2`. |
+The registered center is 117.6729925° E, 39.0020600° N with a heading of −1.600908 radians. The detailed map removes seven fragments from the five campus building IDs and retains 141 other building records. The 3.47 m scene datum fits the mapped entrances after blending into the nearby plazas. It is a visual fit informed by Mapzen ground, the historical regional GEDTM30 estimates and the completed entrance photographs. The tested native transport samples changed by at most 0.079 m. All 212 Hai River water samples were unchanged.
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+The deterministic model and four runtime detail levels were verified. The skyline, district, street and closeup carry 870, 1,866, 3,982 and 3,982 triangles. The portable scene validated and ran 30 headless ticks. The signed receipt includes the exact asset, placement, terrain and frame hashes and distinguishes the final pool frames from the preceding station and town-square entrance checks.
 
-The named OpenStreetMap university way supplies the draft site center. The school documents the riverside park to the west and train station to the east, informing the signed heading. Exact orientation, individual pavilion footprints and grade still need standard-map verification.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+[Signed native placement review](native-placement-review.json) · [World Explorer preview](preview.png)

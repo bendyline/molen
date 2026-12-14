@@ -1,219 +1,390 @@
-/** Luanda's national football and athletics stadium. */
+/** Estádio 11 de Novembro, its curved steel shell, open bowl and ground entrances. */
 import {
   beam,
-  loft,
   normalFor,
-  radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import {
+  box,
+  quad,
+  tube,
+} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.84 },
   base: { slot: 'foundation', graph: 'stone_granite', metallic: 0, roughness: 0.86 },
-  roof: { slot: 'roof', graph: 'metal_painted', metallic: 0.27, roughness: 0.61 },
-  rail: { slot: 'trim', graph: 'metal_stainless', metallic: 0.31, roughness: 0.61 },
+  roof: { slot: 'roof', graph: 'metal_painted', metallic: 0.11, roughness: 0.67 },
+  rail: { slot: 'trim', graph: 'metal_stainless', metallic: 0.19, roughness: 0.62 },
   surface: { slot: 'wall', localRef: 'palette:#ffffff', metallic: 0, roughness: 0.84 },
 };
-const pale = rgb('c0beb2');
-const gray = rgb('9c9b93');
-const silver = rgb('bdc4c4');
-const panel = rgb('aab4b5');
-const charcoal = rgb('6b7271');
-const red = rgb('ab4e49');
-const gold = rgb('c7a353');
-const bleacher = rgb('729097');
-const grass = rgb('6f906c');
-const pitch = rgb('507f5d');
-const track = rgb('af6458');
-const line = rgb('dce3d4');
-const shade = rgb('525b5d');
 
-function patch(out, slot, points, col) {
-  quad(out, slot, points, normalFor(...points.slice(0, 3)), col);
+const footprint = [
+  { outer: [-63.917, 114.86], inner: [-55, 63.883], side: false, corner: true },
+  { outer: [-81.973, 110.517], inner: [-65.019, 61.475], side: false, corner: true },
+  { outer: [-99.116, 103.391], inner: [-74.815, 57.407], side: false, corner: false },
+  { outer: [-114.946, 93.671], inner: [-83.854, 51.854], side: false, corner: false },
+  { outer: [-129.05, 81.598], inner: [-91.914, 44.949], side: false, corner: false },
+  { outer: [-141.084, 67.457], inner: [-98.793, 36.878], side: false, corner: false },
+  { outer: [-150.757, 51.612], inner: [-104.315, 27.817], side: false, corner: false },
+  { outer: [-157.826, 34.437], inner: [-108.356, 18.009], side: false, corner: false },
+  { outer: [-162.123, 16.381], inner: [-110.816, 7.684], side: false, corner: false },
+  { outer: [-163.537, -2.136], inner: [-111.617, -2.894], side: false, corner: false },
+  { outer: [-162.023, -20.641], inner: [-110.76, -13.461], side: false, corner: false },
+  { outer: [-157.637, -38.686], inner: [-108.256, -23.775], side: false, corner: false },
+  { outer: [-150.479, -55.817], inner: [-104.159, -33.562], side: false, corner: false },
+  { outer: [-140.727, -71.618], inner: [-98.593, -42.589], side: false, corner: false },
+  { outer: [-128.616, -85.704], inner: [-91.669, -50.627], side: false, corner: false },
+  { outer: [-114.456, -97.7], inner: [-83.576, -57.488], side: false, corner: false },
+  { outer: [-98.582, -107.343], inner: [-74.515, -62.997], side: false, corner: true },
+  { outer: [-81.405, -114.381], inner: [-64.696, -67.011], side: false, corner: true },
+  { outer: [-63.327, -118.636], inner: [-54.889, -69.32], side: true, corner: false },
+  { outer: [53.848, -118.438], inner: [49.172, -68.88], side: false, corner: true },
+  { outer: [73.362, -115.183], inner: [58.312, -66.813], side: false, corner: true },
+  { outer: [90.739, -108.223], inner: [68.219, -62.843], side: false, corner: false },
+  { outer: [106.791, -98.591], inner: [77.37, -57.356], side: false, corner: false },
+  { outer: [121.118, -86.55], inner: [85.541, -50.484], side: false, corner: false },
+  { outer: [133.363, -72.388], inner: [92.52, -42.413], side: false, corner: false },
+  { outer: [143.204, -56.466], inner: [98.131, -33.331], side: false, corner: false },
+  { outer: [150.406, -39.191], inner: [102.238, -23.478], side: false, corner: false },
+  { outer: [154.781, -20.993], inner: [104.732, -13.098], side: false, corner: false },
+  { outer: [156.217, -2.322], inner: [105.556, -2.454], side: false, corner: false },
+  { outer: [154.681, 16.326], inner: [104.676, 8.179], side: false, corner: false },
+  { outer: [150.217, 34.503], inner: [102.138, 18.548], side: false, corner: false },
+  { outer: [141.668, 52.624], inner: [97.975, 28.378], side: false, corner: false },
+  { outer: [131.749, 68.491], inner: [92.32, 37.427], side: false, corner: false },
+  { outer: [119.437, 82.598], inner: [85.296, 45.465], side: false, corner: false },
+  { outer: [105.044, 94.573], inner: [77.091, 52.294], side: false, corner: false },
+  { outer: [90.205, 103.237], inner: [67.908, 57.737], side: false, corner: true },
+  { outer: [73.674, 110.989], inner: [57.978, 61.662], side: false, corner: true },
+  { outer: [53.258, 115.905], inner: [48.738, 63.707], side: true, corner: false },
+];
+const pale = rgb('c1bdb0');
+const silver = rgb('b9b6a9');
+const roofRed = rgb('ba6b66');
+const roofGold = rgb('c6ab70');
+const darkSteel = rgb('3e5359');
+const recess = rgb('38433d');
+const seatsGold = rgb('b2955d');
+const seatsRed = rgb('ae5d51');
+const track = rgb('975849');
+const grass = rgb('4e793d');
+const turfLine = rgb('d2d6be');
+const gray = rgb('89867f');
+export const fieldY = -3.7;
+const shellProfile = [
+  [0.9, 0.06],
+  [0.98, 5.0],
+  [1, 10.5],
+  [0.95, 16.7],
+  [0.77, 22.6],
+  [0.51, 27.5],
+  [0.22, 30.5],
+  [0, 31.45],
+];
+const mix = (a, b, t) => a.map((value, index) => value + (b[index] - value) * t);
+const tint = (color, factor) => color.map((value) => value * factor);
+
+function patch(out, slot, points, color, outward) {
+  let normal = normalFor(...points.slice(0, 3));
+  if (outward && normal.reduce((sum, value, index) => sum + value * outward[index], 0) < 0) {
+    points = points.toReversed();
+    normal = normalFor(...points.slice(0, 3));
+  }
+  quad(out, slot, points, normal, color);
 }
-function annulus(out, slot, inside, outside, tint) {
-  for (let i = 0; i < inside.length; i++) {
-    const j = (i + 1) % inside.length;
+
+function annulus(out, slot, inside, outside, color, direction) {
+  for (let index = 0; index < inside.length; index++) {
+    const next = (index + 1) % inside.length;
     patch(
       out,
       slot,
-      [outside[i], outside[j], inside[j], inside[i]],
-      typeof tint === 'function' ? tint(i) : tint,
+      [inside[index], inside[next], outside[next], outside[index]],
+      typeof color === 'function' ? color(index) : color,
+      direction,
     );
   }
 }
-function oval(y, xRadius, zRadius, n) {
-  return radialRing(y, zRadius, xRadius, n).map(([x, y, z]) => [z, y, -x]);
-}
-function trackCurve(y, radius, n) {
-  const ring = [];
-  const straight = 42.195;
+
+function trackCurve(y, radius, count) {
+  const points = [];
   for (const side of [1, -1]) {
-    for (let i = 0; i < n / 2; i++) {
-      const t = (side === 1 ? Math.PI : 0) - (Math.PI * i) / (n / 2 - 1);
-      ring.push([side * straight + radius * Math.sin(t), y, -radius * Math.cos(t)]);
+    for (let index = 0; index < count / 2; index++) {
+      const a = (side > 0 ? Math.PI : 0) - (Math.PI * index) / (count / 2 - 1);
+      points.push([side * 42.195 + radius * Math.sin(a), y, -radius * Math.cos(a)]);
     }
   }
-  return ring;
+  return points;
 }
-function fittedBowl(y, rx, rz, n) {
-  const points = trackCurve(y, 38, n);
-  return points.map(([x, y, z]) => {
-    const scale = 1 / Math.hypot(x / rx, z / rz);
-    return [x * scale, y, z * scale];
-  });
-}
+
 function field(out, detail) {
   const n = detail.segments;
-  const turf = trackCurve(0.12, 36.65, n);
-  loft(out, 'surface', [turf.map(([x, y, z]) => [x, y - 0.03, z]), turf], grass);
-  const inner = trackCurve(0.13, 36.71, n);
-  const outer = trackCurve(0.13, 46.85, n);
-  annulus(out, 'surface', inner, outer, track);
-  annulus(out, 'base', outer, trackCurve(0.132, 49.87, n), gray);
-  box(out, 'surface', [-52.5, 0.11, -34], [52.5, 0.15, 34], pitch);
-  if (detail.rows < 5) return;
-  for (let i = 0; i < 8; i += detail.lanes) {
-    const radius = 36.85 + 1.22 * i;
-    annulus(out, 'surface', trackCurve(0.16, radius, n), trackCurve(0.16, radius + 0.073, n), line);
-  }
-  for (const x of [-52.4, 0, 52.4])
-    box(out, 'surface', [x - 0.071, 0.151, -34], [x + 0.071, 0.168, 34], line);
-  for (const z of [-33.92, 33.92])
-    box(out, 'surface', [-52.45, 0.151, z - 0.07], [52.45, 0.168, z + 0.07], line);
-  annulus(out, 'surface', oval(0.17, 8.98, 8.98, n), oval(0.17, 9.15, 9.15, n), line);
-  for (const side of [-1, 1]) {
-    const ends = [side * 52.4, side * 35.96].sort((a, b) => a - b);
-    for (const z of [-20.12, 20.12])
-      box(out, 'surface', [ends[0], 0.151, z - 0.078], [ends[1], 0.17, z + 0.078], line);
-    box(
-      out,
+  const field = trackCurve(fieldY, 36.66, n);
+  for (let index = 0; index < field.length; index++) {
+    const points = [[0, fieldY, 0], field[(index + 1) % field.length], field[index]];
+    if (normalFor(...points)[1] < 0) points.reverse();
+    out.addTriangle(
       'surface',
-      [side * 35.96 - 0.07, 0.151, -20.13],
-      [side * 35.96 + 0.07, 0.17, 20.13],
-      line,
+      'palette:#ffffff',
+      points,
+      normalFor(...points),
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      grass,
     );
   }
+  const outer = trackCurve(fieldY, 46.9, n);
+  annulus(out, 'surface', field, outer, track, [0, 1, 0]);
+  annulus(out, 'base', outer, trackCurve(fieldY, 50.1, n), gray, [0, 1, 0]);
+  if (detail.fieldLines) {
+    for (let index = 0; index < 8; index += detail.trackLanes) {
+      const r = 36.81 + 1.22 * index;
+      annulus(
+        out,
+        'surface',
+        trackCurve(fieldY + 0.019, r, n),
+        trackCurve(fieldY + 0.019, r + 0.064, n),
+        turfLine,
+        [0, 1, 0],
+      );
+    }
+    for (const z of [-34, 34])
+      box(
+        out,
+        'surface',
+        [-52.5, fieldY + 0.018, z - 0.058],
+        [52.5, fieldY + 0.033, z + 0.058],
+        turfLine,
+      );
+    for (const x of [-52.5, 0, 52.5])
+      box(
+        out,
+        'surface',
+        [x - 0.058, fieldY + 0.018, -34],
+        [x + 0.058, fieldY + 0.033, 34],
+        turfLine,
+      );
+    const circle = (radius) =>
+      Array.from({ length: n }, (_, i) => [
+        radius * Math.cos((i * Math.PI * 2) / n),
+        fieldY + 0.024,
+        radius * Math.sin((i * Math.PI * 2) / n),
+      ]);
+    annulus(out, 'surface', circle(9.08), circle(9.15), turfLine, [0, 1, 0]);
+    for (const sign of [-1, 1]) {
+      const [left, right] = [sign * 52.5, sign * 36].sort((a, b) => a - b);
+      for (const z of [-20.16, 20.16])
+        box(
+          out,
+          'surface',
+          [left, fieldY + 0.018, z - 0.061],
+          [right, fieldY + 0.035, z + 0.061],
+          turfLine,
+        );
+      box(
+        out,
+        'surface',
+        [sign * 36 - 0.06, fieldY + 0.018, -20.16],
+        [sign * 36 + 0.06, fieldY + 0.035, 20.16],
+        turfLine,
+      );
+      if (detail.slats) {
+        for (const z of [-3.66, 3.66])
+          tube(
+            out,
+            'surface',
+            [sign * 52.58, fieldY, z],
+            [sign * 52.58, fieldY + 2.44, z],
+            0.058,
+            turfLine,
+            5,
+          );
+        tube(
+          out,
+          'surface',
+          [sign * 52.58, fieldY + 2.44, -3.66],
+          [sign * 52.58, fieldY + 2.44, 3.66],
+          0.058,
+          turfLine,
+          5,
+        );
+      }
+    }
+  }
 }
+
 function bowl(out, detail) {
   const n = detail.segments;
-  const ring = (y, x, z) => fittedBowl(y, x, z, n);
-  loft(
+  const frame = (y, cap, extent) =>
+    trackCurve(y, cap, n).map(([x, y, z]) => [(x * extent) / (cap + 42.195), y, z]);
+  const tiers = [
+    { low: [fieldY + 0.27, 50.1, 92.3], high: [10.8, 73.1, 125.5], upper: false },
+    { low: [15.4, 78.5, 130], high: [22.0, 93.1, 143], upper: true },
+  ];
+  for (const { low, high, upper } of tiers) {
+    const count = upper ? detail.highRows : detail.lowRows;
+    for (let row = 0; row < count; row++) {
+      const a = mix(low, high, row / count),
+        b = mix(low, high, (row + 1) / count);
+      const lowRing = frame(...a),
+        riser = frame(b[0], a[1], a[2]),
+        highRing = frame(...b);
+      if (detail.fieldLines) annulus(out, 'concrete', lowRing, riser, pale);
+      annulus(
+        out,
+        'surface',
+        detail.fieldLines ? riser : lowRing,
+        highRing,
+        (index) => {
+          const z = lowRing[index][2];
+          const x = lowRing[index][0];
+          if (detail.fieldLines && index % Math.max(2, Math.floor(n / 20)) === 0) return pale;
+          if (!upper && Math.abs(x) < 66 && Math.abs(z) > 45 && Math.floor(x / 12.8) % 3 !== 0)
+            return seatsRed;
+          return tint(seatsGold, 0.93 + 0.037 * ((row + index) % 3));
+        },
+        [0, 1, 0],
+      );
+    }
+  }
+  const lower = frame(...tiers[0].high),
+    upper = frame(...tiers[1].low);
+  const concourse = lower.map(([x, y, z]) => [x * 1.014, y + 0.62, z * 1.022]);
+  annulus(out, 'concrete', lower, concourse, pale, [0, 1, 0]);
+  annulus(
     out,
     'concrete',
-    [
-      ring(0, 121, 85.25),
-      ring(2.7, 125, 89.4),
-      ring(21.66, 126.76, 91.65),
-      ring(23.72, 125.4, 90.95),
-    ],
-    gray,
-    { cap: false },
+    concourse,
+    upper.map(([x, y, z]) => [x, y - 0.36, z]),
+    recess,
   );
-  annulus(out, 'base', ring(0.06, 120.7, 84.54), ring(0.14, 129.6, 94.2), pale);
-  annulus(out, 'base', trackCurve(0.132, 49.87, n), ring(0.38, 99.4, 69), gray);
-  for (let i = 0; i < detail.rows; i++) {
-    const t0 = i / detail.rows,
-      t1 = (i + 1) / detail.rows;
-    const y0 = 0.42 + t0 * 21.5 + (t0 > 0.44 ? 0.94 : 0);
-    const y1 = 0.42 + t1 * 21.5 + (t1 > 0.44 ? 0.94 : 0);
-    const rx = 99.4 + 24.35 * t0;
-    const rz = 69 + 19.38 * t0;
-    const riser = ring(y1, rx, rz);
-    annulus(out, 'concrete', ring(y0, rx, rz), riser, pale);
-    annulus(out, 'surface', riser, ring(y1, 99.4 + 24.35 * t1, 69 + 19.38 * t1), (j) => {
-      const k = Math.floor((j * 12) / n) % 12;
-      if (detail.rows > 5 && j % Math.floor(n / 12) === 0) return pale;
-      if (i === Math.floor(detail.rows * 0.44)) return gray;
-      return [gold, red, red, bleacher, red, gold, red, gold, bleacher, gold, red, gold][
-        (k + Math.floor(t0 * 2)) % 12
-      ];
-    });
+  annulus(
+    out,
+    'concrete',
+    upper.map(([x, y, z]) => [x, y - 0.36, z]),
+    upper,
+    pale,
+  );
+  if (!detail.fieldLines) return;
+  for (const sign of [-1, 1]) {
+    const ends = [sign * 126.5, sign * 129.1].sort((a, b) => a - b);
+    box(out, 'concrete', [ends[0], 21.7, -13.2], [ends[1], 26.25, 13.2], pale);
+    box(out, 'surface', [ends[0] - 0.16, 22.42, -10.5], [ends[1] + 0.16, 25.63, 10.5], recess);
   }
-  annulus(out, 'concrete', ring(22.86, 123.75, 88.38), ring(23.74, 125.4, 90.95), pale);
 }
-function exterior(out, detail) {
-  const n = detail.panels;
-  const xy = (a, y, rx, rz) => [rx * Math.cos(a), y, rz * Math.sin(a)];
-  for (let i = 0; i < n; i++) {
-    const a = (-i / n) * Math.PI * 2,
-      b = (-(i + 1) / n) * Math.PI * 2;
-    const mid = (a + b) / 2;
-    const tint = i % 5 === 0 ? red : i % 5 === 1 ? gold : i % 5 === 4 ? red : silver;
-    const face = [
-      xy(a, 8.1, 126.89, 92),
-      xy(b, 8.1, 126.89, 92),
-      xy(b, 22.2, 127, 92.1),
-      xy(a, 22.2, 127, 92.1),
-    ];
-    if (i % 5 === 1 || i % 5 === 4) {
-      const points = [face[0], face[1], xy(mid, 22.3, 127.04, 92.11)];
-      out.addTriangle(
-        'roof',
-        'palette:#ffffff',
-        points,
-        normalFor(...points),
-        [
-          [0, 0],
-          [1, 0],
-          [0.5, 1],
-        ],
-        tint,
-      );
-    } else patch(out, 'roof', face, tint);
-    if (detail.rows > 4)
-      beam(
-        out,
-        'rail',
-        xy(a, 0.64, 124.38, 88.63),
-        xy(a, 23.23, 126.18, 91.44),
-        0.69,
-        0.79,
-        charcoal,
-      );
-  }
-  box(out, 'concrete', [-27.82, 0.12, 83.75], [27.82, 6.95, 98.81], pale);
-  box(out, 'surface', [-21.18, 0.58, 98.84], [21.18, 5.91, 99.0], shade);
-  box(out, 'roof', [-32.13, 6.66, 93.08], [32.13, 7.37, 102.42], panel);
+
+function shellPoint(a, b, along, across, heightOffset = 0) {
+  const i = Math.min(shellProfile.length - 2, Math.floor(across));
+  const [reach, height] = mix(shellProfile[i], shellProfile[i + 1], across - i);
+  const [x, z] = mix(mix(a.inner, b.inner, along), mix(a.outer, b.outer, along), reach);
+  return [x, height + heightOffset, z];
 }
-function roof(out, detail) {
-  const n = detail.roof;
-  const xy = (a, y, rx, rz) => [rx * Math.cos(a), y, rz * Math.sin(a)];
-  for (let s = 0; s < 4; s++) {
-    for (let i = 0; i < n; i++) {
-      const arc = (k) => -((s * Math.PI) / 2 + 0.09 + ((Math.PI / 2 - 0.18) * k) / n);
-      const a = arc(i),
-        b = arc(i + 1);
-      const edgeY = (u) => 25.5 + Math.sin((Math.PI * u) / n) * 2.4;
-      const innerY = (u) => 31.3 + Math.sin((Math.PI * u) / n) * 0.5;
-      const inner = (angle, u, offset = 0) => xy(angle, innerY(u) + offset, 108, 71.2);
-      const outer = (angle, u, offset = 0) => xy(angle, edgeY(u) + offset, 130.2, 94.76);
-      const dynamicColor =
-        i % 5 === 0 && s % 2 === 0 ? red : i % 5 === 1 && s % 2 === 0 ? silver : panel;
-      patch(
-        out,
-        'roof',
-        [outer(a, i), outer(b, i + 1), inner(b, i + 1), inner(a, i)],
-        dynamicColor,
-      );
-      patch(
-        out,
-        'roof',
-        [outer(a, i, -0.58), outer(b, i + 1, -0.58), outer(b, i + 1), outer(a, i)],
-        silver,
-      );
-      if (detail.rows <= 4) continue;
-      patch(
-        out,
-        'roof',
-        [inner(a, i, -0.53), inner(b, i + 1, -0.53), outer(b, i + 1, -0.58), outer(a, i, -0.58)],
-        gray,
-      );
-      if (i % 2 === 0) {
-        beam(out, 'rail', xy(a, 21.64, 125, 90.48), outer(a, i, -0.27), 0.43, 0.61, charcoal);
-        beam(out, 'rail', outer(a, i, -0.52), inner(a, i, -0.48), 0.18, 0.32, charcoal);
+
+function shellPanel(out, a, b, start, end, from, to, color, back = false) {
+  const offset = back ? -0.1 : 0;
+  const points = [
+    shellPoint(a, b, start, from, offset),
+    shellPoint(a, b, end, from, offset),
+    shellPoint(a, b, end, to, offset),
+    shellPoint(a, b, start, to, offset),
+  ];
+  const [x, , z] = points[0],
+    side = back ? -1 : 1;
+  patch(out, 'roof', points, color, [x * side, 105 * side, z * side]);
+}
+
+function shell(out, detail) {
+  const openings = [];
+  for (let i = 0; i < footprint.length; i++) {
+    const a = footprint[i],
+      b = footprint[(i + 1) % footprint.length];
+    const count = a.side ? detail.sideBays : 1;
+    for (let bay = 0; bay < count; bay++) {
+      const l = bay / count,
+        r = (bay + 1) / count;
+      const isEntry = a.side && Math.abs((l + r) * 0.5 - 0.5) < 0.12;
+      const from = isEntry ? 1 : 0;
+      const strip = (a.side || a.corner) && (bay % 2 === 0 || !a.corner);
+      for (let band = from; band < 7; band++) {
+        if (!detail.slats) {
+          const seam = l + (detail.shownRibs ? 0.029 / count : 0);
+          if (strip && band >= 2 && detail.shownRibs) {
+            const m = (r - l) * 0.16;
+            shellPanel(out, a, b, seam, l + m, band, band + 1, roofGold);
+            shellPanel(out, a, b, l + m, r - m, band, band + 1, roofRed);
+            shellPanel(out, a, b, r - m, r, band, band + 1, roofGold);
+          } else {
+            const color = strip && band >= 2 ? (bay % 4 === 3 ? roofGold : roofRed) : silver;
+            shellPanel(out, a, b, seam, r, band, band + 1, color);
+          }
+          if (detail.shownRibs) shellPanel(out, a, b, l, seam, band, band + 1, darkSteel);
+          continue;
+        }
+        if (strip && band >= 2) {
+          const m = (r - l) * (bay % 2 === 0 ? 0.17 : 0.21);
+          shellPanel(out, a, b, l, l + m, band, band + 1, roofGold);
+          shellPanel(out, a, b, l + m, r - m, band, band + 1, roofRed);
+          shellPanel(out, a, b, r - m, r, band, band + 1, roofGold);
+          shellPanel(out, a, b, l, r, band, band + 1, tint(roofRed, 0.58), true);
+        } else {
+          for (let slat = 0; slat < detail.slats; slat++) {
+            const v = band + slat / detail.slats;
+            shellPanel(out, a, b, l, r, v, v + 0.63 / detail.slats, silver);
+            shellPanel(out, a, b, l, r, v, v + 0.63 / detail.slats, tint(silver, 0.75), true);
+          }
+        }
       }
+      if (isEntry)
+        openings.push([
+          shellPoint(a, b, l + 0.06 / count, 0),
+          shellPoint(a, b, r - 0.06 / count, 0),
+        ]);
+      if (!detail.frames) continue;
+      beam(out, 'rail', shellPoint(a, b, l, 7), shellPoint(a, b, r, 7), 0.38, 0.42, pale);
+      for (let band = 0; band < 7; band++) {
+        beam(
+          out,
+          'rail',
+          shellPoint(a, b, l, band, 0.025),
+          shellPoint(a, b, l, band + 1, 0.025),
+          0.41,
+          0.52,
+          darkSteel,
+        );
+      }
+      const [x, , z] = shellPoint(a, b, l, 0);
+      const support = [x * 1.023, -1.25, z * 1.023];
+      beam(out, 'rail', support, shellPoint(a, b, l, 1), 0.72, 0.74, darkSteel);
+      if (detail.slats > 2) {
+        const [x, y, z] = shellPoint(a, b, l, 5.9, -0.18);
+        const cross = shellPoint(a, b, r, 5.05, -0.46);
+        beam(out, 'rail', [x, y, z], cross, 0.29, 0.35, darkSteel);
+      }
+    }
+  }
+  for (const [a, b] of openings) {
+    const l = [a[0], 0.06, a[2]],
+      r = [b[0], 0.06, b[2]],
+      depth = 0.92;
+    const lBack = [l[0], 0.06, l[2] * depth],
+      rBack = [r[0], 0.06, r[2] * depth];
+    patch(out, 'base', [l, r, rBack, lBack], pale, [0, 1, 0]);
+    const up = ([x, , z]) => [x, 4.55, z];
+    patch(out, 'surface', [lBack, rBack, up(rBack), up(lBack)], recess, [0, 0, l[2]]);
+    patch(
+      out,
+      'concrete',
+      [l, r, up(r), up(l)].map(([x, y, z]) => [x, 4.55 + (y > 1 ? 0.42 : 0), z]),
+      pale,
+      [0, 0, l[2]],
+    );
+    if (!detail.frames) continue;
+    for (const t of [0.1, 0.36, 0.64, 0.9]) {
+      const [x, y, z] = mix(l, r, t);
+      beam(out, 'concrete', [x, y - 1, z], [x, 4.98, z], 0.57, 0.54, pale);
     }
   }
 }
@@ -221,14 +392,48 @@ function roof(out, detail) {
 function build(out, detail) {
   field(out, detail);
   bowl(out, detail);
-  exterior(out, detail);
-  roof(out, detail);
+  shell(out, detail);
 }
 export const buildSkyline = (out) =>
-  build(out, { segments: 16, rows: 3, panels: 15, roof: 5, lanes: 8 });
+  build(out, {
+    segments: 16,
+    lowRows: 2,
+    highRows: 1,
+    sideBays: 4,
+    fieldLines: false,
+    frames: false,
+    slats: 0,
+  });
 export const buildDistrict = (out) =>
-  build(out, { segments: 28, rows: 7, panels: 22, roof: 9, lanes: 3 });
+  build(out, {
+    segments: 28,
+    lowRows: 5,
+    highRows: 3,
+    sideBays: 7,
+    fieldLines: false,
+    shownRibs: true,
+    frames: false,
+    slats: 0,
+  });
 export const buildStreet = (out) =>
-  build(out, { segments: 44, rows: 11, panels: 39, roof: 12, lanes: 2 });
+  build(out, {
+    segments: 42,
+    lowRows: 10,
+    highRows: 6,
+    sideBays: 8,
+    fieldLines: true,
+    trackLanes: 3,
+    frames: true,
+    slats: 2,
+  });
 export const buildCloseup = (out) =>
-  build(out, { segments: 64, rows: 16, panels: 60, roof: 17, lanes: 1 });
+  build(out, {
+    segments: 64,
+    lowRows: 16,
+    highRows: 9,
+    sideBays: 8,
+    fieldLines: true,
+    trackLanes: 1,
+    frames: true,
+    slats: 5,
+  });

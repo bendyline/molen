@@ -6,100 +6,111 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 0.01611,
-    "latitude": 51.5075
+    "longitude": 0.01625,
+    "latitude": 51.50729
   },
-  "visualBrief": "Two sharply cut glass volumes with tilted faces, varying opacities and a low glazed entry between them.",
+  "visualBrief": "Two oppositely sheared glass wings with creased façade waists, inset photovoltaic roof trays and a recessed, step-free dock-facing City Hall entrance.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Published Royal Victoria Dock building point at provisional ground",
-    "note": "+Z approximately south toward Royal Victoria Dock."
+    "origin": "Between the two wings at the 5.92 m Ordnance Datum Newlyn floor estimate",
+    "note": "+Z faces east towards Royal Victoria Dock. +X points north."
   },
   "sourceFacts": {
     "built": 2012,
     "becameCityHall": 2022,
     "architect": "WilkinsonEyre",
-    "specifiedGlassTypes": 6
+    "specifiedGlassTypes": 6,
+    "lidarRoofSpotElevationODN": {
+      "south": 23.985,
+      "north": 21.972
+    },
+    "floorElevationODN": 5.92
   },
   "referencePages": [
     "https://wilkinsoneyre.com/projects/the-crystal",
-    "https://www.london.gov.uk/who-we-are/city-hall-and-our-staff/visit-city-hall",
-    "https://en.wikipedia.org/wiki/City_Hall%2C_London"
+    "https://www.archdaily.com/275111/the-crystal-wilkinson-eyre-architects",
+    "https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/accessibility-city-hall",
+    "https://www.london.gov.uk/contact-or-visit-city-hall",
+    "https://landezine.com/the-crystal-by-townshend-landscape-architects/",
+    "https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m",
+    "https://www.data.gov.uk/dataset/cf3f1137-c12b-44a1-a835-e80fe4a60b92/lidar-composite-dsm-2022-1m",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      0.01611,
-      51.5075
+      0.01625,
+      51.50729
     ],
-    "heading": 0,
+    "heading": 1.5707963267948966,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/City_Hall%2C_London",
-    "note": "A published point fixes the Royal Victoria Dock building. The current model faces approximately south toward the dock. The exact polygon, oblique entrance direction, retaining wall and grade require standard map and native review."
+    "elevation": 5.92,
+    "source": "https://www.openstreetmap.org/way/159852280",
+    "note": "Dock-facing folded glass envelope aligned to the mapped Royal Victoria City Hall perimeter and Environment Agency 1 m roof and terrain data. The independent cable-car terminal, adjacent roads, dock edge and water retain their own map geometry."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Main building exterior only. The separate cable-car terminal and the former City Hall near Tower Bridge are outside the model. The irregular roof, exact glass types and dimensions are reconstructed.",
-    "Native model scale, polygon, water edge and ground checks remain pending."
+    "Exterior only. The six actual glazing specifications are represented by a matte-medium-fi color and sheen palette without photographic reflections.",
+    "Photovoltaic arrays, roof seams, canopy lettering and glazing joints are simplified. Ground contacts and foundation skirts approximate the local terrace and its lower service side."
   ],
   "qaCameras": [
     {
       "name": "royal-victoria-dock",
       "position": [
-        -34,
-        30,
-        84
+        -40,
+        23,
+        116
       ],
       "lookAt": [
         0,
-        8,
-        0
+        7,
+        3
       ],
-      "fov": 49
+      "fov": 52
     },
     {
-      "name": "entrance-between-wings",
+      "name": "visitor-entrance",
       "position": [
-        20,
-        8,
-        55
+        4.3,
+        1.7,
+        28.5
       ],
       "lookAt": [
-        1,
-        8,
-        9
+        2,
+        2,
+        17.5
       ],
-      "fov": 60
+      "fov": 57
     },
     {
-      "name": "faceted-roof",
+      "name": "both-photovoltaic-roof-trays",
       "position": [
-        53,
-        81,
-        -71
+        -20,
+        105,
+        59
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -1,
+        8,
+        8
       ],
-      "fov": 58
+      "fov": 51
     },
     {
-      "name": "service-side",
+      "name": "west-service-road",
       "position": [
-        -63,
-        27,
-        -64
+        18,
+        25,
+        -66
       ],
       "lookAt": [
-        -2,
-        8,
-        0
+        -1,
+        6,
+        -4
       ],
-      "fov": 55
+      "fov": 53
     }
   ],
   "runtimeLodOverlay": {
@@ -115,20 +126,26 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.28,
-            "metallic": 0.14
+            "roughness": 0.25,
+            "metallic": 0.16
           },
           "frame": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "roughness": 0.72,
-            "metallic": 0.24
+            "localRef": "palette:#ffffff",
+            "roughness": 0.53,
+            "metallic": 0.19
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.85,
-            "metallic": 0.22
+            "roughness": 0.81,
+            "metallic": 0.19
+          },
+          "solar": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.76,
+            "metallic": 0.12
           },
           "base": {
             "slot": "foundation",
@@ -138,26 +155,58 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.25,
+        "metallic": 0.16
+      },
+      "frame": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.53,
+        "metallic": 0.19
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.81,
+        "metallic": 0.19
+      },
+      "solar": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.76,
+        "metallic": 0.12
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.96,
+        "metallic": 0
+      }
     }
   },
   "importOptions": {
     "optimize": false
   },
   "size": [
-    111,
-    21.588416397571564,
-    60.12299728393555
+    92.5443000793457,
+    19.65999984741211,
+    69.30110931396484
   ],
   "actualBounds": {
     "min": [
-      -56.5,
-      -0.034434616565704346,
-      -30.122997283935547
+      -46.12942123413086,
+      -1.75,
+      -34.0642204284668
     ],
     "max": [
-      54.5,
-      21.55398178100586,
-      30
+      46.414878845214844,
+      17.90999984741211,
+      35.23688888549805
     ]
   },
   "sharedSurfaces": [
@@ -167,21 +216,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3233,
-    "vertices": 7599,
-    "materials": 4,
-    "bytes": 315148,
-    "sha256": "sha256:451cd1e30387e886d0a4df759dda126d78904cd68d82c7afc6c84ef06c06d2e4"
+    "triangles": 5502,
+    "vertices": 15378,
+    "materials": 5,
+    "bytes": 622716,
+    "sha256": "sha256:42571458223af8afd5e031bee9730413dbb009313f7fe57b3ac176076452e510"
   }
 }

@@ -251,6 +251,44 @@ interface Cut extends TerrainTunnelSection {
   right: Claim | undefined;
 }
 const segments = new WeakMap<THREE.Object3D, TunnelSegment[]>();
+/**
+ * Where a bore's segments can hold a point, tile-local: their plan bounds widened by half their
+ * width, from a meter under their lowest floor to their highest ceiling (see `sampleTerrainTunnel`).
+ */
+interface BoreExtent {
+  minX: number;
+  minZ: number;
+  maxX: number;
+  maxZ: number;
+  minY: number;
+  maxY: number;
+}
+const extents = new WeakMap<THREE.Object3D, BoreExtent>();
+function boreExtent(records: readonly TunnelSegment[]): BoreExtent {
+  const extent = {
+    minX: Infinity,
+    minZ: Infinity,
+    maxX: -Infinity,
+    maxZ: -Infinity,
+    minY: Infinity,
+    maxY: -Infinity,
+  };
+  // A millimeter's slack: what the segments' own sums round to stays inside.
+  const slack = 1e-3;
+  for (const s of records) {
+    const half = s.width / 2 + slack;
+    extent.minX = Math.min(extent.minX, s.a[0] - half, s.b[0] - half);
+    extent.maxX = Math.max(extent.maxX, s.a[0] + half, s.b[0] + half);
+    extent.minZ = Math.min(extent.minZ, s.a[1] - half, s.b[1] - half);
+    extent.maxZ = Math.max(extent.maxZ, s.a[1] + half, s.b[1] + half);
+    extent.minY = Math.min(extent.minY, Math.min(s.floor, s.endFloor) - 1 - slack);
+    extent.maxY = Math.max(
+      extent.maxY,
+      Math.max(s.floor, s.endFloor) + Math.max(0, s.ceiling - s.floor) + slack,
+    );
+  }
+  return extent;
+}
 const tileSizes = new WeakMap<THREE.Object3D, number>();
 const objects = new Set<WeakRef<THREE.Object3D>>();
 /** Each registered bore's own entry in that set, for `forgetTerrainTunnel`. */
@@ -280,6 +318,7 @@ interface PlacedBore {
   ref: WeakRef<THREE.Object3D>;
   tileSize: number;
   offset: THREE.Vector3 | undefined;
+  extent: BoreExtent | undefined;
 }
 // An aircraft asks for the ground under each of its sixty-odd contact points on every collision
 // substep, and at speed a tick is thirty substeps: over two thousand questions a frame for one
@@ -303,6 +342,7 @@ function boresUnder(root: THREE.Object3D): PlacedBore[] {
         ref,
         tileSize: tileSizes.get(object) ?? Infinity,
         offset: knownTerrainRootOffset(object, root) ?? undefined,
+        extent: extents.get(object),
       });
     }
     list = { version: objectsVersion, bores };
@@ -333,6 +373,21 @@ export function sampleTerrainTunnel(
       const lx = x - known.x,
         lz = z - known.z;
       if (lx < -1e-8 || lx > tileSize + 1e-8 || lz < -1e-8 || lz > tileSize + 1e-8) continue;
+      // Beside every segment of the bore, or above or below them all: none of them holds the
+      // point. An aircraft over a tile with a tunnel asked each of its segments for every probe.
+      const extent = bore.extent;
+      if (extent !== undefined) {
+        const ly = y - known.y;
+        if (
+          lx < extent.minX ||
+          lx > extent.maxX ||
+          lz < extent.minZ ||
+          lz > extent.maxZ ||
+          ly < extent.minY ||
+          ly > extent.maxY
+        )
+          continue;
+      }
     }
     // A collected bore leaves the list when it is next gathered.
     const object = bore.ref.deref();
@@ -396,6 +451,55 @@ export function sampleTerrainTunnel(
     }
   }
   return result;
+}
+
+/**
+ * The highest floor `sampleTerrainTunnel` can answer anywhere over a rectangle in `root`'s frame,
+ * whatever height it is asked from: -Infinity where no bore reaches the rectangle, and undefined
+ * where one placed by more than a translation might (it is not bounded here). For a host's
+ * `groundCeiling` (an aircraft's contacts).
+ */
+export function terrainTunnelCeiling(
+  root: THREE.Object3D,
+  minX: number,
+  minZ: number,
+  maxX: number,
+  maxZ: number,
+): number | undefined {
+  let top = Number.NEGATIVE_INFINITY;
+  for (const bore of boresUnder(root)) {
+    let offset = bore.offset;
+    if (offset === undefined) {
+      // Not yet placed: as `sampleTerrainTunnel` finds it, a bore not shown under the root now
+      // answers nothing.
+      const object = bore.ref.deref();
+      if (!object) continue;
+      let shown = false;
+      for (let p: THREE.Object3D | null = object; p; p = p.parent) {
+        if (!p.visible) break;
+        if (p === root) {
+          shown = true;
+          break;
+        }
+      }
+      if (!shown) continue;
+      const found = terrainRootOffset(object, root);
+      if (found === null) return undefined;
+      bore.offset = found;
+      offset = found;
+    }
+    const extent = bore.extent;
+    if (extent === undefined) return undefined;
+    if (
+      maxX < extent.minX + offset.x ||
+      minX > extent.maxX + offset.x ||
+      maxZ < extent.minZ + offset.z ||
+      minZ > extent.maxZ + offset.z
+    )
+      continue;
+    top = Math.max(top, extent.maxY + offset.y);
+  }
+  return top;
 }
 
 /**
@@ -1865,6 +1969,7 @@ export function createTerrainTunnelObject(
     mesh.userData.terrainTunnelSurface = true;
     group.add(mesh);
     segments.set(group, records);
+    extents.set(group, boreExtent(records));
     tileSizes.set(group, context.tileSize);
     const ref = new WeakRef<THREE.Object3D>(group);
     objects.add(ref);
@@ -2043,12 +2148,17 @@ export function withTerrainTunnels(
         const [ox, oz] = context.origin;
         const correction =
           options.correctReferenceGround && Number.isFinite(extent[0])
-            ? options.correctReferenceGround(context.pyramid, [
-                ox + (extent[0] as number) * context.tileSize,
-                oz + (extent[1] as number) * context.tileSize,
-                ox + (extent[2] as number) * context.tileSize,
-                oz + (extent[3] as number) * context.tileSize,
-              ])
+            ? options.correctReferenceGround(
+                context.pyramid,
+                [
+                  ox + (extent[0] as number) * context.tileSize,
+                  oz + (extent[1] as number) * context.tileSize,
+                  ox + (extent[2] as number) * context.tileSize,
+                  oz + (extent[3] as number) * context.tileSize,
+                ],
+                // Read along the bores' routes only.
+                { readOnly: true },
+              )
             : undefined;
         const groundAt = (x: number, z: number): number | undefined => {
           const address = {

@@ -1,5 +1,6 @@
-/** TEDA Football Stadium's oval roof, bowed cable masts and pitch. */
+/** The renovated TEDA bowl, four roofs, curved circulation pavilions and floodlights. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import {
   box,
   quad,
@@ -10,197 +11,655 @@ import {
 export const surfaces = {
   concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
   steel: { graph: 'metal_painted', slot: 'trim', roughness: 0.52, metallic: 0.19 },
-  fabric: { graph: 'membrane', slot: 'roof', roughness: 0.82, metallic: 0 },
+  fabric: { graph: 'metal_painted', slot: 'roof', roughness: 0.8, metallic: 0.08 },
   glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.31, metallic: 0.14 },
+  entranceGlass: {
+    name: 'translucent east entrance canopy',
+    localRef: 'palette:#eef5f1',
+    slot: 'window',
+    roughness: 0.34,
+    metallic: 0.03,
+    baseColorFactor: [0.91, 0.96, 0.95, 0.7],
+    alphaMode: 'BLEND',
+    doubleSided: true,
+  },
   grass: { localRef: 'palette:#ffffed', slot: 'wall', roughness: 0.94, metallic: 0 },
 };
+const trace = {
+  pitch: [
+    [58.05, -40.86],
+    [59.72, 40.86],
+    [-58.12, 40.48],
+    [-59.64, -40.48],
+  ],
+  longRoofs: [
+    [
+      [58.2, -100.02],
+      [59.88, -71.43],
+      [-74.67, -68.02],
+      [-75.31, -96.54],
+    ],
+    [
+      [62.06, 56.81],
+      [61.76, 92.55],
+      [-72.04, 95.82],
+      [-72.95, 60.58],
+    ],
+  ],
+  ends: [
+    [
+      [128.82, -44.03],
+      [133.65, 36.55],
+      [80.15, 34.78],
+      [78.68, -44.64],
+    ],
+    [
+      [-88.47, -42.66],
+      [-85.74, 36.51],
+      [-117.13, 37.19],
+      [-120.66, -42.08],
+    ],
+  ],
+  corners: [
+    [
+      [78.56, -102.44],
+      [85.92, -98.15],
+      [95.62, -92.49],
+      [105.26, -83.18],
+      [111.25, -76.54],
+      [113.78, -70.26],
+      [111.96, -64.96],
+      [107.28, -62.22],
+      [99.31, -63],
+      [89.96, -69.51],
+      [80.07, -77.47],
+      [74.72, -82.15],
+      [72.38, -87.42],
+      [73.62, -95.74],
+    ],
+    [
+      [105.57, 47.51],
+      [114.83, 50.91],
+      [116.76, 58.09],
+      [114.17, 64.84],
+      [109.08, 72.09],
+      [103.04, 78.48],
+      [95.69, 84.87],
+      [89.2, 89.01],
+      [83.53, 90.64],
+      [78.12, 88.31],
+      [76.28, 84.24],
+      [77.06, 77.58],
+      [79.21, 67.26],
+      [82.07, 55.24],
+      [86.07, 46.38],
+    ],
+    [
+      [-94.9, -100.78],
+      [-89.19, -98.26],
+      [-87.41, -91.83],
+      [-87.6, -83.46],
+      [-85.06, -77.18],
+      [-88.7, -71.78],
+      [-96.5, -65.05],
+      [-100.54, -57.74],
+      [-108.36, -59.08],
+      [-116.41, -62.97],
+      [-123.77, -65.96],
+      [-124.6, -71.53],
+      [-120.31, -78.88],
+      [-114.92, -84.62],
+      [-108.37, -91.11],
+      [-101.58, -96.35],
+    ],
+    [
+      [-98.08, 50.65],
+      [-92.24, 56.54],
+      [-83.55, 65],
+      [-82.43, 72.07],
+      [-85.76, 78.97],
+      [-86.65, 86.44],
+      [-88.58, 92.55],
+      [-93.85, 94.88],
+      [-102.37, 92.64],
+      [-109.42, 88.55],
+      [-114.37, 83.27],
+      [-119.46, 77.23],
+      [-122.13, 70.2],
+      [-123.06, 64.13],
+      [-120.78, 58.48],
+      [-116.45, 53.98],
+    ],
+  ],
+  floodlights: [
+    [90.04, -63.79],
+    [90.56, 38.73],
+    [-119.27, -62.93],
+    [-119.91, 41.64],
+  ],
+  trussLimits: [
+    [
+      [52.74, -102.59],
+      [-73.44, -98.99],
+    ],
+    [
+      [59.14, 95.15],
+      [-67.39, 97],
+    ],
+  ],
+  eastCanopy: [
+    [21.61, 100.41],
+    [31.05, 122.01],
+    [-34.55, 123.65],
+    [-30.04, 100.1],
+  ],
+  aprons: [
+    [
+      [18.52, 96.59],
+      [30.29, 122.16],
+      [19.19, 127.98],
+      [-8.69, 126.66],
+      [-38.07, 125.64],
+      [-40.18, 113.55],
+      [-33.2, 101.24],
+      [-26.58, 100.47],
+    ],
+    [
+      [-122.07, -41.29],
+      [-118.02, 44.65],
+      [-149.82, 47.23],
+      [-153.76, -42.12],
+    ],
+    [
+      [149.14, -48.01],
+      [162.91, 40.98],
+      [134.18, 41.91],
+      [129.62, -43.93],
+    ],
+    [
+      [57.13, -121.43],
+      [58.61, -103.22],
+      [-77.35, -99.01],
+      [-74.6, -108.92],
+      [-65.91, -112.45],
+    ],
+  ],
+};
+const tau = Math.PI * 2;
+const roof = [0.83, 0.86, 0.85];
+const soffit = [0.61, 0.64, 0.65];
+const wall = [0.61, 0.64, 0.65];
+const stone = [0.6, 0.59, 0.54];
+const frame = [0.89, 0.89, 0.84];
+const blueGlass = [0.19, 0.3, 0.34];
+const clayGrey = [0.47, 0.48, 0.46];
+const turf = [0.075, 0.215, 0.12];
+const white = [0.88, 0.88, 0.8];
+const yellow = [0.77, 0.57, 0.16];
+const blue = [0.11, 0.38, 0.58];
+const paleBlue = [0.23, 0.55, 0.67];
+const red = [0.58, 0.19, 0.19];
+const P = ([x, z], y) => [x, y, z];
+const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const tint = (color, n) => color.map((v) => v * n);
+const plus = (a, b) => a.map((v, i) => v + b[i]);
+const minus = (a, b) => a.map((v, i) => v - b[i]);
+const scale = (a, b) => a.map((v) => v * b);
+const avg = (points) =>
+  points[0].map((_, i) => points.reduce((v, p) => v + p[i], 0) / points.length);
+const signed = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.57);
+const rim = (a, x, z, y) => [x * signed(Math.cos(a)), y, z * signed(Math.sin(a))];
 
-const tau = 2 * Math.PI;
-const roof = [0.852, 0.875, 0.854];
-const steel = [0.683, 0.726, 0.719];
-const anchorGray = [0.556, 0.58, 0.572];
-const metal = [0.619, 0.654, 0.639];
-const wall = [0.577, 0.586, 0.555];
-const glass = [0.254, 0.387, 0.411];
-const field = [0.303, 0.46, 0.244];
-const blue = [0.295, 0.379, 0.543];
-const rose = [0.525, 0.317, 0.338];
-const turfStripe = [0.326, 0.49, 0.265];
-const white = [0.851, 0.865, 0.787];
-const tint = (c, k) => c.map((v) => v * k);
-
+function face(out, slot, points, color, normal) {
+  const n = normalFor(...points.slice(0, 3));
+  const ordered =
+    !normal || n.reduce((v, x, i) => v + x * normal[i], 0) > 0 ? points : [...points].reverse();
+  if (ordered.length === 3) {
+    out.addTriangle(
+      slot,
+      'palette:#ffffff',
+      ordered,
+      normalFor(...ordered),
+      [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+      ],
+      color,
+    );
+  } else quad(out, slot, ordered, normalFor(...ordered.slice(0, 3)), color);
+}
 function panel(out, slot, points, color) {
-  quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
+  face(out, slot, points, color, [0, 1, 0]);
 }
-const signedPow = (v, p) => Math.sign(v) * Math.pow(Math.abs(v), p);
-
-function rim(theta, y, rx, rz, p = 0.77) {
-  return [rx * signedPow(Math.cos(theta), p), y, rz * signedPow(Math.sin(theta), p)];
-}
-
-function fieldLines(out, tier) {
-  box(out, 'grass', [-57.1, 0, -37.7], [57.1, 0.19, 37.7], field);
-  const count = tier === 'master' ? 12 : tier === 'district' ? 8 : 4;
-  for (let i = 0; i < count; i += 2) {
-    const x = -52.5 + (105 * i) / count;
-    box(out, 'grass', [x, 0.19, -34], [x + 105 / count, 0.196, 34], turfStripe);
+function flatten(out, slot, outline, y, color) {
+  const triangles = earcut(outline.flat());
+  for (let i = 0; i < triangles.length; i += 3) {
+    panel(
+      out,
+      slot,
+      triangles.slice(i, i + 3).map((index) => P(outline[index], y)),
+      color,
+    );
   }
-  for (const side of [-1, 1]) {
-    box(out, 'grass', [-52.5, 0.196, side * 34 - 0.057], [52.5, 0.204, side * 34 + 0.057], white);
-    box(out, 'grass', [side * 52.5 - 0.057, 0.196, -34], [side * 52.5 + 0.057, 0.204, 34], white);
-    if (tier === 'skyline') continue;
-    box(
+}
+function sides(out, slot, outline, high, low, color) {
+  const winding =
+    outline.reduce((n, a, i) => {
+      const b = outline[(i + 1) % outline.length];
+      return n + a[0] * b[1] - a[1] * b[0];
+    }, 0) >= 0
+      ? 1
+      : -1;
+  for (const [i, a] of outline.entries()) {
+    const b = outline[(i + 1) % outline.length],
+      v = minus(b, a);
+    face(out, slot, [P(a, low), P(b, low), P(b, high), P(a, high)], color, [
+      winding * v[1],
+      0,
+      -winding * v[0],
+    ]);
+  }
+}
+function slab(out, slot, outline, high, low, color) {
+  sides(out, slot, outline, high, low, color);
+  flatten(out, slot, outline, high, color);
+}
+
+function field(out, detail) {
+  slab(out, 'grass', trace.pitch, 0.24, 0, turf);
+  const line = (a, b, width = 0.12) => {
+    const d = minus(b, a),
+      len = Math.hypot(...d);
+    const w = [(-d[1] * width) / (2 * len), (d[0] * width) / (2 * len)];
+    panel(
       out,
       'grass',
-      [Math.min(side * 52.5, side * 36), 0.196, -20.16 - 0.057],
-      [Math.max(side * 52.5, side * 36), 0.204, -20.16 + 0.057],
+      [P(plus(a, w), 0.265), P(plus(b, w), 0.265), P(minus(b, w), 0.265), P(minus(a, w), 0.265)],
       white,
     );
-    box(
-      out,
-      'grass',
-      [Math.min(side * 52.5, side * 36), 0.196, 20.16 - 0.057],
-      [Math.max(side * 52.5, side * 36), 0.204, 20.16 + 0.057],
-      white,
-    );
-    box(out, 'grass', [side * 36 - 0.057, 0.196, -20.16], [side * 36 + 0.057, 0.204, 20.16], white);
-  }
-  box(out, 'grass', [-0.057, 0.196, -34], [0.057, 0.204, 34], white);
-  const ring = tier === 'master' ? 32 : tier === 'district' ? 20 : 12;
-  for (let i = 0; i < ring; i++) {
-    const a = (tau * i) / ring;
-    const b = (tau * (i + 1)) / ring;
+  };
+  for (let i = 0; i < 6; i++) {
+    const x = -52.5 + i * 17.5;
     panel(
       out,
       'grass',
       [
-        rim(a, 0.205, 9.1, 9.1, 1),
-        rim(b, 0.205, 9.1, 9.1, 1),
-        rim(b, 0.205, 9.24, 9.24, 1),
-        rim(a, 0.205, 9.24, 9.24, 1),
+        [x, 0.252, -34],
+        [x + 8.75, 0.252, -34],
+        [x + 8.75, 0.252, 34],
+        [x, 0.252, 34],
       ],
-      white,
+      tint(turf, 1.12),
     );
+  }
+  for (const x of [-52.5, 0, 52.5]) line([x, -34], [x, 34]);
+  for (const z of [-34, 34]) line([-52.5, z], [52.5, z]);
+  if (detail > 0) {
+    for (const end of [-1, 1]) {
+      for (const half of [20.16, -20.16]) line([end * 52.5, half], [end * 36, half]);
+      line([end * 36, -20.16], [end * 36, 20.16]);
+      for (const column of [-3.66, 3.66])
+        tube(out, 'steel', [end * 52.5, 0.24, column], [end * 52.5, 2.68, column], 0.065, white, 4);
+      tube(out, 'steel', [end * 52.5, 2.68, -3.66], [end * 52.5, 2.68, 3.66], 0.065, white, 4);
+    }
+    const n = detail === 2 ? 24 : 14;
+    for (let i = 0; i < n; i++) {
+      const a = (i * tau) / n,
+        b = ((i + 1) * tau) / n;
+      line([9.15 * Math.cos(a), 9.15 * Math.sin(a)], [9.15 * Math.cos(b), 9.15 * Math.sin(b)]);
+    }
   }
 }
 
-function bowl(out, tier) {
-  const master = tier === 'master';
-  const skyline = tier === 'skyline';
-  const count = master ? 62 : skyline ? 20 : 34;
-  const rows = master ? 13 : skyline ? 2 : 6;
-  const step = -tau / count;
-  for (let i = 0; i < count; i++) {
-    const a = i * step;
-    const b = a + step;
-    const face = (slot, y0, y1, x0, x1, z0, z1, color) =>
+function seating(out, detail) {
+  const sectors = [20, 36, 64][detail];
+  const rows = [1, 3, 10][detail];
+  const rimAt = (a, t, y) =>
+    rim(a, 60.2 + t * 32.7, 41.5 + t * (33 + 5 * Math.abs(Math.sin(a))), y);
+  for (let i = 0; i < sectors; i++) {
+    const a = (i * tau) / sectors,
+      b = ((i + 1) * tau) / sectors,
+      mid = (a + b) / 2;
+    const standTall = Math.abs(Math.sin(mid));
+    const left = standTall > 0.76;
+    const vip = detail > 0 && Math.sin(mid) < -0.74 && Math.abs(Math.cos(mid)) < 0.22;
+    for (let r = 0; r < rows; r++) {
+      const t = r / rows,
+        u = (r + 1) / rows;
+      const low = 0.4 + t * (12.85 + 10.6 * standTall),
+        hi = 0.4 + u * (12.85 + 10.6 * standTall);
+      const color =
+        i % 8 === 0
+          ? clayGrey
+          : vip && r > rows * 0.62
+            ? red
+            : (i + Math.floor(r / 2)) % 7 === 2 || (left && r > rows * 0.7 && i % 3 === 0)
+              ? yellow
+              : (i + r) % 5 === 0
+                ? paleBlue
+                : blue;
       panel(
         out,
-        slot,
-        [rim(a, y0, x0, z0), rim(b, y0, x0, z0), rim(b, y1, x1, z1), rim(a, y1, x1, z1)],
-        color,
+        'concrete',
+        [rimAt(a, t, hi), rimAt(a, u, hi), rimAt(b, u, hi), rimAt(b, t, hi)],
+        tint(color, 0.92 + 0.045 * (r % 4)),
       );
-    face('concrete', 0, 3.1, 107, 107, 79, 79, wall);
-    face('glass', 3.1, 12.6, 107, 108.4, 79, 81, glass);
-    face('steel', 12.6, 23.82, 108.4, 108.8, 81, 81.8, tint(metal, 0.93 + (i % 8) * 0.018));
-    if (!skyline) {
-      face('steel', 6.38, 6.72, 108.02, 108.08, 80.35, 80.42, anchorGray);
-      face('steel', 10.5, 10.72, 108.43, 108.48, 81.03, 81.09, anchorGray);
-    }
-    const contour = (t, dt) => [
-      57.1 + 35.2 * t,
-      37.7 + 29.8 * t,
-      0.26 + 21.8 * t + 1.3 * dt * Math.abs(Math.sin((a + b) / 2)),
-    ];
-    const aisle = i % 8 === 0;
-    const rowColor = aisle ? wall : Math.sin((a + b) / 2) > 0.06 ? blue : rose;
-    for (let j = 0; j < rows; j++) {
-      const [x0, z0, y0] = contour(j / rows, j / rows);
-      const [x1, z1, y1] = contour((j + 1) / rows, (j + 1) / rows);
-      const inner = (y0, y1, u0, u1, v0, v1, color) =>
-        panel(
+      if (detail > 0)
+        face(
           out,
           'concrete',
-          [rim(b, y0, u0, v0), rim(a, y0, u0, v0), rim(a, y1, u1, v1), rim(b, y1, u1, v1)],
-          color,
+          [rimAt(a, t, low), rimAt(a, t, hi), rimAt(b, t, hi), rimAt(b, t, low)],
+          clayGrey,
+          [-Math.cos(mid), 0, -Math.sin(mid)],
         );
-      inner(y0, y1, x0, x0, z0, z0, wall);
-      inner(y1, y1, x0, x1, z0, z1, tint(rowColor, 0.93 + (j % 4) * 0.035));
+    }
+    if (detail > 0 && left) {
+      const y = 18.15 + 2.5 * standTall;
+      face(
+        out,
+        'glass',
+        [rimAt(a, 0.69, y - 2.2), rimAt(b, 0.69, y - 2.2), rimAt(b, 0.69, y), rimAt(a, 0.69, y)],
+        blueGlass,
+        [-Math.cos(mid), 0, -Math.sin(mid)],
+      );
     }
   }
+}
 
-  const roofP = (ang, depth) => {
-    const wave = 2.5 * Math.abs(Math.sin(ang));
-    return rim(ang, 25.5 + wave + 3.25 * depth, 108.9 - 23.1 * depth, 82.1 - 29 * depth);
-  };
-  for (let i = 0; i < count; i++) {
-    const a = i * step;
-    const b = a + step;
+function structure(out, rings, heights, detail, opening = -1) {
+  const outline = rings;
+  const winding =
+    outline.reduce((n, a, i) => {
+      const b = outline[(i + 1) % outline.length];
+      return n + a[0] * b[1] - a[1] * b[0];
+    }, 0) >= 0
+      ? 1
+      : -1;
+  for (const [i, a] of outline.entries()) {
+    const b = outline[(i + 1) % outline.length],
+      d = minus(b, a);
+    const normal = [winding * d[1], 0, -winding * d[0]];
+    const exterior = (slot, low, high, color, u = 0, v = 1, offset = 0) => {
+      const direction = scale([normal[0], normal[2]], offset / Math.hypot(d[0], d[1]));
+      const p = plus(lerp(a, b, u), direction),
+        q = plus(lerp(a, b, v), direction);
+      face(out, slot, [P(p, low), P(q, low), P(q, high), P(p, high)], color, normal);
+    };
+    if (i === opening) {
+      exterior('concrete', 0, 1.18, stone);
+      continue;
+    }
+    if (detail > 0) exterior('concrete', 0, 4.85, stone);
+    exterior(
+      'steel',
+      detail === 0 ? 0 : 4.85,
+      heights[i % heights.length],
+      tint(wall, 0.91 + 0.035 * (i % 4)),
+    );
+    if (detail > 0) {
+      const cols = Math.max(1, Math.round(Math.hypot(...d) / (detail === 2 ? 9 : 15)));
+      const floors = detail === 2 ? [6.1, 10.85, 15.58, 20.05] : [7.1, 15.58];
+      for (let k = 0; k < cols; k++)
+        for (const y of floors) {
+          if (y + 1.17 > heights[i % heights.length]) continue;
+          exterior('glass', y, y + 1.17, blueGlass, (k + 0.14) / cols, (k + 0.86) / cols, 0.036);
+        }
+    }
+  }
+}
+
+function roofDeck(out, outline, innerEdges, top, detail) {
+  const [a, b, c, d] = outline;
+  const point = (u, v) => lerp(lerp(a, b, v), lerp(d, c, v), u);
+  const y = (u, v) =>
+    top +
+    (innerEdges[0] + (innerEdges[1] - innerEdges[0]) * v) +
+    0.85 * Math.sin(v * Math.PI) +
+    0.36 * Math.sin(u * Math.PI);
+  const at = (u, v, yOffset = 0) => P(point(u, v), y(u, v) + yOffset);
+  const span = [3, 5, 12][detail];
+  const along = [2, 3, 4][detail];
+  for (let i = 0; i < span; i++)
+    for (let k = 0; k < along; k++) {
+      const p = i / span,
+        q = (i + 1) / span,
+        r = k / along,
+        s = (k + 1) / along;
+      panel(
+        out,
+        'fabric',
+        [at(p, r), at(q, r), at(q, s), at(p, s)],
+        tint(roof, 0.96 + 0.013 * ((i + k) % 4)),
+      );
+      if (detail > 0)
+        face(
+          out,
+          'steel',
+          [at(p, r, -0.47), at(q, r, -0.47), at(q, s, -0.47), at(p, s, -0.47)],
+          soffit,
+          [0, -1, 0],
+        );
+    }
+  for (const [u, v, p, q] of [
+    [0, 0, 0, 1],
+    [1, 0, 1, 1],
+    [0, 0, 1, 0],
+    [0, 1, 1, 1],
+  ]) {
+    const a = at(u, v),
+      b = at(p, q),
+      c = at(p, q, -0.55),
+      d = at(u, v, -0.55);
+    face(out, 'steel', [a, b, c, d], frame, [
+      v === q ? 0 : u < 0.5 ? 1 : -1,
+      0,
+      u === p ? 0 : v < 0.5 ? -1 : 1,
+    ]);
+  }
+  return at;
+}
+
+function grandstands(out, detail) {
+  for (const [i, outline] of trace.longRoofs.entries()) {
+    const outer = i === 0 ? 0 : 1;
+    const scale = outline.map(([x, z], k) => [
+      x,
+      z + (k === outer || k === 3 - outer ? (i === 0 ? 4 : -4) : i === 0 ? -2 : 2),
+    ]);
+    structure(out, scale, [27.7, 27.7, 27.7, 27.7], detail, i === 0 ? 1 : 3);
+    roofDeck(out, outline, i === 0 ? [0, 4.4] : [4.4, 0], 27.65, detail);
+  }
+  for (const [i, outline] of trace.ends.entries()) {
+    const volume = outline.map(([x, z]) => [x + (i === 0 ? -3 : 3), z]);
+    structure(out, volume, [18.72, 18.72, 18.72, 18.72], detail, i === 0 ? 2 : 0);
+    roofDeck(out, outline, [0, 0], 20.4, detail);
+  }
+  for (const [i, outline] of trace.corners.entries()) {
+    const h = [26.2, 26.55, 26.35, 26.45][i];
+    structure(out, outline, [h], detail);
+    slab(out, 'fabric', outline, h + 0.34, h, roof);
+  }
+}
+
+function roofTrusses(out, detail) {
+  for (const [side, limits] of trace.trussLimits.entries()) {
+    const sign = side === 0 ? -1 : 1;
+    for (let bay = 0; bay < 11; bay++) {
+      const [x, z] = lerp(...limits, bay / 10);
+      const base = 4.68;
+      const y = [base, 14.5, 23.7, 32, 40.6, 46.4, 49.75];
+      const profile = [0, 4.9, 5.9, 3.8, -0.9, -6.9, -14.2];
+      const bow = y.map((h, k) => [x, h, z + sign * profile[k]]);
+      const tubeDetail = detail === 2 ? 5 : 4;
+      const outer = detail === 2 ? bow : bow.filter((_, i) => i % 2 === 0);
+      if (detail < 2) {
+        const ribbon = (a, b, width) => {
+          const offset = [width, 0, 0];
+          const strip = [minus(a, offset), plus(a, offset), plus(b, offset), minus(b, offset)];
+          face(out, 'steel', strip, frame, [0, 0, sign]);
+          face(out, 'steel', strip, frame, [0, 0, -sign]);
+        };
+        for (let i = 0; i < outer.length - 1; i++) ribbon(outer[i], outer[i + 1], 0.38);
+        if (detail === 1) ribbon(bow.at(-1), [x, 32.3, z - sign * 29], 0.084);
+        continue;
+      }
+      box(out, 'concrete', [x - 1.8, 0, z - 1.7], [x + 1.8, base, z + 1.7], stone);
+      tubePath(out, 'steel', outer, 0.31, frame, tubeDetail);
+      if (detail === 2) {
+        const chords = [1, -1].map((dir) =>
+          bow.map(([x, y, z], k) => [x + dir * (1.55 - 0.24 * k), y, z - sign * (1.86 - 0.26 * k)]),
+        );
+        for (const parts of chords) tubePath(out, 'steel', parts, 0.234, frame, tubeDetail);
+        for (let j = 0; j < bow.length - 1; j++) {
+          for (const [side, parts] of chords.entries()) {
+            const forward = (j + side) % 2 === 0;
+            tube(
+              out,
+              'steel',
+              forward ? bow[j] : parts[j],
+              forward ? parts[j + 1] : bow[j + 1],
+              0.104,
+              frame,
+              3,
+            );
+          }
+        }
+      }
+      tube(out, 'steel', bow.at(-1), [x, 32.3, z - sign * 29], 0.095, soffit, 4);
+    }
+  }
+}
+
+function tower(out, point, detail) {
+  const [x, z] = point;
+  if (detail > 0) box(out, 'concrete', [x - 2.7, 0, z - 2.7], [x + 2.7, 0.62, z + 2.7], stone);
+  const center = [x, 0, z];
+  const normal = scale([-x, 0, -z], 1 / Math.hypot(x, z));
+  const along = [normal[2], 0, -normal[0]];
+  const conn = (y, offset) => plus([center[0], y, center[2]], scale(normal, offset));
+  const mast =
+    detail === 0
+      ? [
+          [0, 2.22],
+          [23, 1.59],
+          [50, 1.0],
+        ]
+      : [
+          [0.59, 2.22],
+          [12, 1.97],
+          [23, 1.59],
+          [34, 1.33],
+          [45, 1.1],
+          [50, 1.0],
+        ];
+  for (let i = 0; i < mast.length - 1; i++) {
+    const [a, ra] = mast[i],
+      [b, rb] = mast[i + 1];
+    // Stepped diameter changes follow the tapered floodlight shafts.
+    tube(out, 'steel', conn(a, 0), conn(b + 0.03, 0), (ra + rb) * 0.5, frame, detail === 2 ? 8 : 4);
+  }
+  const frames = [conn(50, 0), conn(54, 0.6), conn(59, 2.25), conn(63.82, 5.5)];
+  const widths = [1.05, 2.65, 3.56, 3.7];
+  const tips = frames.map((v, i) => [
+    plus(v, scale(along, widths[i])),
+    minus(v, scale(along, widths[i])),
+  ]);
+  for (let i = 1; i < tips.length; i++) {
+    const [a, b] = tips[i - 1],
+      [c, d] = tips[i];
+    face(out, 'steel', [a, b, d, c], tint(soffit, 0.84), normal);
+    if (detail > 0) {
+      tube(out, 'steel', a, c, 0.16, frame, 5);
+      tube(out, 'steel', b, d, 0.16, frame, 5);
+      tube(out, 'steel', c, d, 0.14, frame, 4);
+      const lamps = detail === 2 ? 7 : 4;
+      for (let k = 0; k < lamps; k++) {
+        const off = scale(normal, 0.11);
+        const lamp = (p, q, t) => plus(lerp(p, q, t), off);
+        face(
+          out,
+          'glass',
+          [
+            lamp(a, b, (k + 0.12) / lamps),
+            lamp(a, b, (k + 0.84) / lamps),
+            lamp(c, d, (k + 0.84) / lamps),
+            lamp(c, d, (k + 0.12) / lamps),
+          ],
+          white,
+          normal,
+        );
+      }
+    }
+  }
+}
+
+function stairs(out, outline, height, toe, detail) {
+  const [a, b, c, d] = outline;
+  const steps = [2, 5, 27][detail];
+  for (let i = 0; i < steps; i++) {
+    const q = i / steps,
+      r = (i + 1) / steps;
+    const h = toe + height * (1 - i / steps);
+    const ax = lerp(a, d, q),
+      bx = lerp(b, c, q),
+      cx = lerp(b, c, r),
+      dx = lerp(a, d, r);
+    if (detail === 0) flatten(out, 'concrete', [ax, bx, cx, dx], h, stone);
+    else slab(out, 'concrete', [ax, bx, cx, dx], h, 0, tint(stone, 0.96 + 0.03 * (i % 3)));
+  }
+}
+
+function entries(out, detail) {
+  const [a, b, c, d] = trace.eastCanopy;
+  const edge = (p, q, t) => lerp(p, q, t);
+  stairs(out, [a, d, c, b], 4.65, 0.42, detail);
+  const diamondRows = [2, 7, 12][detail];
+  const gl = [0.67, 0.73, 0.72];
+  const canopyPoint = (t, u) =>
+    P(
+      edge(edge(a, d, t), edge(b, c, t), u),
+      9.15 + 0.49 * Math.sin(u * Math.PI) + 0.21 * Math.sin(t * Math.PI),
+    );
+  for (let i = 0; i < diamondRows; i++) {
+    const t = i / diamondRows,
+      s = (i + 1) / diamondRows;
     panel(
       out,
-      'fabric',
-      [roofP(a, 0), roofP(b, 0), roofP(b, 0.58), roofP(a, 0.58)],
-      tint(roof, 0.95 + (i % 4) * 0.013),
+      'entranceGlass',
+      [canopyPoint(t, 0), canopyPoint(s, 0), canopyPoint(s, 1), canopyPoint(t, 1)],
+      tint(gl, 0.96 + 0.04 * (i % 2)),
     );
-    panel(out, 'fabric', [roofP(a, 0.58), roofP(b, 0.58), roofP(b, 1), roofP(a, 1)], roof);
-    if (skyline || i % 2 !== 0) continue;
-    const p = roofP(a, 1);
-    const q = roofP(a, 0);
-    tube(out, 'steel', [p[0], p[1] - 0.39, p[2]], [q[0], q[1] - 0.39, q[2]], 0.125, steel, 4);
-  }
-}
-
-function approach(out, tier) {
-  const steps = tier === 'master' ? 18 : tier === 'district' ? 9 : 3;
-  for (let i = 0; i < steps; i++) {
-    const z = 71.5 + (19 * i) / steps;
-    box(out, 'concrete', [-39.7, 0, z], [39.7, 3.62 * (1 - i / steps), z + 19 / steps], wall);
-  }
-  box(out, 'fabric', [-40.2, 9.7, 74.6], [40.2, 10.18, 84.32], roof);
-  for (let i = -4; i <= 4; i++) {
-    const x = i * 8.9;
-    const s = i % 2 === 0 ? 1 : -1;
-    tube(out, 'steel', [x - s * 1.77, 3.58, 81.8], [x + s * 0.54, 9.88, 82.12], 0.29, steel, 4);
-    if (tier === 'skyline') continue;
-    tube(out, 'steel', [x + s * 1.25, 3.58, 81.8], [x - s * 0.38, 9.88, 82.12], 0.22, steel, 4);
-  }
-}
-
-function masts(out, tier) {
-  const skyline = tier === 'skyline';
-  for (const z of [-1, 1]) {
-    for (const x of skyline ? [-63, 63] : [-68, -24, 24, 68]) {
-      const bow = [
-        [x - 2.7, 0.61, z * (77.2 - 0.0017 * x * x)],
-        [x - 1.5, 15.3, z * (87.7 - 0.002 * x * x)],
-        [x, 29.3, z * (87.2 - 0.002 * x * x)],
-        [x + 0.9, 41.6, z * (78.1 - 0.0016 * x * x)],
-        [x + 1.7, 49.74, z * (68.8 - 0.0019 * x * x)],
-      ];
-      tubePath(out, 'steel', bow, skyline ? 0.87 : 0.41, steel, 4);
-      if (!skyline) {
-        const inner = bow.map(([px, y, pz], i) => [
-          px + 3.3 * (1 - i / bow.length),
-          y,
-          pz - z * (3.1 - i * 0.38),
-        ]);
-        tubePath(out, 'steel', inner, 0.32, steel, 4);
-        for (let i = 0; i < bow.length - 1; i++)
-          tube(out, 'steel', bow[i], inner[i + 1], 0.16, steel, 4);
-      }
-      const last = bow.at(-1);
-      tube(out, 'steel', last, [x, 31.1, z * (53.1 - 0.0014 * x * x)], 0.074, anchorGray, 4);
+    if (detail > 0) {
+      tube(out, 'steel', canopyPoint(t, 0), canopyPoint(s, 1), 0.091, frame, 4);
+      tube(out, 'steel', canopyPoint(s, 0), canopyPoint(t, 1), 0.091, frame, 4);
     }
   }
+  const legs = [0, 4, 7][detail];
+  for (let i = 0; i < legs; i++) {
+    const t = (i + 0.5) / legs;
+    const foot = canopyPoint(t, 0.68);
+    const width = 1.05;
+    const leg = [
+      [foot[0], 1.5, foot[2]],
+      [foot[0] - width, 5.87, foot[2] - 0.14],
+      [foot[0], foot[1] - 0.09, foot[2]],
+      [foot[0] + width, 5.87, foot[2] + 0.14],
+    ];
+    tubePath(out, 'steel', leg, 0.19, frame, 4, true);
+  }
+  stairs(out, trace.aprons[1], 4.35, 0.25, detail);
+  stairs(out, trace.aprons[2].slice(2).concat(trace.aprons[2].slice(0, 2)), 3.65, 0.36, detail);
 }
 
-function stadium(out, tier) {
-  bowl(out, tier);
-  fieldLines(out, tier);
-  approach(out, tier);
-  masts(out, tier);
+function build(out, detail) {
+  field(out, detail);
+  seating(out, detail);
+  grandstands(out, detail);
+  roofTrusses(out, detail);
+  for (const point of trace.floodlights) tower(out, point, detail);
+  entries(out, detail);
 }
-
-export const buildMaster = (out) => stadium(out, 'master');
-export const buildDistrict = (out) => stadium(out, 'district');
-export const buildSkyline = (out) => stadium(out, 'skyline');
+export const buildSkyline = (out) => build(out, 0);
+export const buildDistrict = (out) => build(out, 1);
+export const buildMaster = (out) => build(out, 2);

@@ -9,11 +9,11 @@
     "longitude": 74.34257,
     "latitude": 31.47573
   },
-  "visualBrief": "A blue glass cylinder with pale horizontal bands and an open crown sits above a rounded, glazed podium and a lower parking wing.",
+  "visualBrief": "A tapered blue-gray glass tower with pale horizontal bands and an open roof screen behind the low crescent entrance and six-storey garage.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the approximate east-northeast Ferozepur Road frontage.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the Ferozepur Road plaza and −Z leads toward the garage.",
+    "origin": "Entrance datum beneath the mapped tower and crescent"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 106,
@@ -29,19 +29,24 @@
     "https://khaleejmag.com/news/10-stunning-aerial-pictures-of-lahore/",
     "https://mapcarta.com/W841016571",
     "https://pitb.gov.pk/system/files/EOI-Provision_of_Wi-Fi%20Hotspots%20in%20Major%20Cities%20of%20Punjab-121012020-1.pdf#page=20",
-    "https://whc.unesco.org/en/list/171/maps/"
+    "https://whc.unesco.org/en/list/171/maps/",
+    "https://www.openstreetmap.org/way/841016571",
+    "https://www.openstreetmap.org/way/841028808",
+    "https://www.thenews.com.pk/tns/detail/557558-park-and-rise-at-arfa-software-technology-park",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       74.34257,
       31.47573
     ],
     "heading": 1.91,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W841016571",
+    "source": "https://www.openstreetmap.org/way/841016571",
     "sourceDocument": "site-reference.json",
-    "note": "The named 17-level Arfa Karim Tower commercial way supplies the draft origin. The project study and aerial photograph show the road-facing podium. The road bearing is estimated from published Ferozepur Road station positions and the tower point. Exact tower and parking outlines and grade remain pending."
+    "note": "The named tower and road crescent follow OpenStreetMap ways 841016571 and 841028808. The six-storey parking volume follows the finished imagery and published project background. The roof uses an open sloping screen.",
+    "elevationMeters": 214.62
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -56,14 +61,14 @@
           "stone": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.89,
+            "roughness": 0.87,
             "metallic": 0
           },
           "aluminum": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.47,
-            "metallic": 0.15
+            "roughness": 0.58,
+            "metallic": 0.18
           },
           "roof": {
             "graph": "membrane",
@@ -74,18 +79,18 @@
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.28,
-            "metallic": 0.14
+            "roughness": 0.37,
+            "metallic": 0.18
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The stocky circular base, glazing divisions, open crown and parking wing positions follow published photographs and are approximate.",
-    "The model depicts the existing Arfa Karim Tower and its garage. Other Lahore technology projects and surrounding grounds are outside its scope."
+    "The original tower and road crescent follow their mapped edges. The attached garage and roof details are exterior estimates from published daylight photographs and completed satellite imagery.",
+    "Separate technology development and offices are outside this existing landmark model."
   ],
   "qaCameras": [
     {
@@ -149,20 +154,20 @@
     "optimize": false
   },
   "size": [
-    92.79999732971191,
-    106,
-    50.119998931884766
+    57.44027519226074,
+    113.30000019073486,
+    122.9670181274414
   ],
   "actualBounds": {
     "min": [
-      -65.19999694824219,
-      0,
-      -22.299999237060547
+      -24.5252742767334,
+      -7.300000190734863,
+      -86.10301971435547
     ],
     "max": [
-      27.600000381469727,
+      32.915000915527344,
       106,
-      27.81999969482422
+      36.86399841308594
     ]
   },
   "sharedSurfaces": [
@@ -183,10 +188,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4644,
-    "vertices": 9104,
+    "triangles": 4508,
+    "vertices": 9080,
     "materials": 4,
-    "bytes": 386252,
-    "sha256": "sha256:234ccd297bdf6d47d6eeb0cdea3ce42ac718fc860607d1c7b21e6c5020f97bea"
+    "bytes": 383772,
+    "sha256": "sha256:3a77b20b71be9ce48ea85a1ab3c0904841384aafcf2f4a07ee4accb3ef30b771"
   }
 }

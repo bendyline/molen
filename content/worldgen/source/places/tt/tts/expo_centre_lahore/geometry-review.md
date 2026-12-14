@@ -1,22 +1,16 @@
-# Expo Centre Lahore geometry review
+# Expo Centre Lahore geometry and placement review
 
-The entrance camera shows the diagonal supports against the glazed wall below the sloped eaves. The elevated views separate the two roof volumes and their short connector. All runtime levels retain the stepped roof edge and the two exhibition halls.
+Seven settled native views on 2026-12-11 checked the two building orientations, daylight roofs, venue forecourt, Hall 2 lobby and the garden-side approaches. Hall 1 uses two narrow perimeter vestibules. Hall 2 uses the distinctive wide projecting glazed lobby in addition to narrower bays. Both have pale pitched metal roofs, an open white ridge truss, diagonal supports and muted blue-gray glazing. The operator’s published dimensions are 100 × 52 m and 23 m overall height per hall. [Hall 1 plans and photographs](https://www.pakexcel.com/exhibition-hall-1) · [Hall 2 plans and photographs](https://www.pakexcel.com/exhibition-hall-2)
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+Seven labeled plan controls fitted the PACE site diagram at a −105.41° rotation. Hall 1 and Hall 2 match their photographed configurations and retained map roof axes within 0.44° and 1.93° respectively. The current source places the halls 46.49° apart. The native mask replaces two distinct hall features, comprising three tile records. It preserves 96 independent building records across these two tiles, including separate Hall 3, the convention auditorium and support structures. Seven sampled Emporium Mall locations retain their existing terrain heights. [Labeled event site plan](https://pac-agriexpo.pk/application/views/themes/PAPS/documents/Gold%20Sponsor.pdf#page=4) · [December 8 Protomaps source](https://build.protomaps.com/20261208.pmtiles)
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 1,744 triangles. Byte-exact regeneration passed. `sha256:055ec68a16a797e374f6d690466108db60428d59386cb7bf69a3647c936ca0e2`. |
-| Imported model | Molen hash verification passed. `sha256:868e176d7d4c59dd6c01c99c47de79f1cb8c609d9c12adaf44a0ae5181663095`. |
-| Skyline | 448 triangles. File hash and budget verified. `sha256:13fb069c56820425efdf2c8507f72b72923760eb2499b4ee7e468b91f3d00f7d`. |
-| District | 1,284 triangles. File hash and budget verified. `sha256:6a77385219df21c2f6f03266b357ba44ec7fed9f194946e2d612a4c87aa71bf9`. |
-| Street | 1,744 triangles. File hash and budget verified. `sha256:d4eabe86311412f625e4a0e7c1ba6ddbfa6c229a059f30ff6a17b52e39630fd0`. |
-| Closeup | 1,744 triangles. File hash and budget verified. `sha256:d4eabe86311412f625e4a0e7c1ba6ddbfa6c229a059f30ff6a17b52e39630fd0`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:40419ea6772d6d91de0ae51896f0900d42b537859967964dae46ea1841c8cc5f`. |
+The regional GEDTM30 profile supports campus ground near 213–215 m where native Mapzen samples near the hall shells span 202.722–231.984 m. The native views verify the final approach heights of 214.399 m at the Hall 1 vestibule and 213.101 m at the Hall 2 lobby. Shallow pavement transitions, a lateral ramp and steps connect to the visual thresholds. The campus correction changes an unnamed internal route by up to 13.85 m where the earlier data carried rooftop or vegetation elevations. The photographed approach geometry and model sills are visual estimates. [GEDTM30 dataset](https://doi.org/10.5281/zenodo.15645631)
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+| Level | Triangles | Budget | Draw calls |
+| --- | ---: | ---: | ---: |
+| Skyline | 886 | 1,000 | 1 |
+| District | 2,778 | 4,000 | 4 |
+| Street | 4,162 | 16,000 | 4 |
+| Closeup | 4,162 | 64,000 | 4 |
 
-The event site plan places the modeled Hall 1 and Hall 2 south of the convention auditorium. The draft point approximates the hall group from the published Trade Development Authority locality and the mapped Expo precinct and nearby building points. The heading follows the south/east approach inferred from the plan. Hall polygons and grade need native fit.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+Deterministic source generation, canonical import, all four LOD hashes, scene validation and simulation passed. Subtle roof wear, glazing reflections and minor door fittings use medium-fi detail. Model, placement and scene hashes are recorded with the [native capture receipt](native-placement-review.json).

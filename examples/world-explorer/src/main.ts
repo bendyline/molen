@@ -133,6 +133,7 @@ import {
   terrainDescriptorFromPackage,
   terrainPyramidBudgetForQuality,
   terrainStreamBudgetForQuality,
+  terrainTunnelCeiling,
 } from '@bendyline/molen-terrain/client';
 import {
   encodePng16,
@@ -2197,6 +2198,16 @@ async function main(): Promise<void> {
     params.get('warmup') !== '0' ? (object) => viewer.renderer.prepareObject(object) : undefined,
     loaded.synthetic ? 'practice' : startingAirport,
     startingAirport ? () => stream.isAreaReady(...startingAirport.position, 100) : undefined,
+    // Under a footprint, the terrain and any bore's floor (the height above asks for either).
+    (minX, minZ, maxX, maxZ) => {
+      // A synthetic terrain's stream has none: its aircraft test every probe.
+      const ground =
+        'sampleHeightCeiling' in stream
+          ? stream.sampleHeightCeiling(minX, minZ, maxX, maxZ)
+          : undefined;
+      const bores = terrainTunnelCeiling(stream.object, minX, minZ, maxX, maxZ);
+      return ground === undefined || bores === undefined ? undefined : Math.max(ground, bores);
+    },
   );
   const flight = aircraft;
   // The flown aircraft's map display shows the same roads as a car's screen.

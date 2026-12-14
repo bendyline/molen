@@ -6,7 +6,7 @@ import {
   loft,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.81 },
@@ -18,23 +18,46 @@ export const surfaces = {
     roughness: 0.92,
   },
 };
-const white = rgb('dbd4c2');
-const concrete = rgb('c5c0ad');
-const dark = rgb('63665e');
-const deck = rgb('a56d59');
-const pale = rgb('d6cbac');
-const cable = rgb('c1aa71');
-const rail = rgb('a9a68f');
-const roadY = (z) => 41.8 - 4.8 * Math.pow(z / 453, 2);
+const white = rgb('d5d5cf');
+const concrete = rgb('aeb2ac');
+const dark = rgb('575a5a');
+const deck = rgb('546769');
+const laneWhite = rgb('d2d1c7');
+const cable = rgb('d2ab57');
+const rail = rgb('8e493d');
+const boot = rgb('98543a');
+const lamp = rgb('929d9f');
+export const roadY = (distance) => 41.8 - 4.8 * Math.pow(distance / 453, 2);
+export const southJoin = 462.25;
+// Project transverse, vertical and longitudinal measurements to native X along the crossing.
+const bridgePoint = (across, y, along) => [along, y, -across];
+
+function bridgeBox(out, slot, low, high, color) {
+  const [left, bottom, start] = low;
+  const [right, top, finish] = high;
+  box(out, slot, [start, bottom, -right], [finish, top, -left], color);
+}
+
+function pavementMark(out, lane, width, begin, end, color, y) {
+  const corner = (offset, along) => bridgePoint(lane + offset, y(along) + 0.167, along);
+  const across = width / 2;
+  quad(
+    out,
+    'road',
+    [corner(-across, begin), corner(across, begin), corner(across, end), corner(-across, end)],
+    [0, 1, 0],
+    color,
+  );
+}
 
 function base(out, detail) {
   const z = detail
-    ? [-453, -406, -359, -259, -125, 0, 125, 259, 359, 406, 453]
-    : [-453, -359, 0, 359, 453];
+    ? [-453, -406, -359, -259, -125, 0, 125, 259, 359, 406, 453, southJoin]
+    : [-453, -359, 0, 359, 453, southJoin];
   beamPath(
     out,
     'concrete',
-    z.filter((v) => v <= -359).map((v) => [0, roadY(v) - 1.51, v]),
+    z.filter((v) => v <= -359).map((v) => bridgePoint(0, roadY(v) - 1.51, v)),
     30.35,
     2.75,
     concrete,
@@ -42,7 +65,7 @@ function base(out, detail) {
   beamPath(
     out,
     'metal',
-    z.filter((v) => v >= -359 && v <= 359).map((v) => [0, roadY(v) - 1.51, v]),
+    z.filter((v) => v >= -359 && v <= 359).map((v) => bridgePoint(0, roadY(v) - 1.51, v)),
     30.35,
     2.75,
     deck,
@@ -50,7 +73,7 @@ function base(out, detail) {
   beamPath(
     out,
     'concrete',
-    z.filter((v) => v >= 359).map((v) => [0, roadY(v) - 1.51, v]),
+    z.filter((v) => v >= 359).map((v) => bridgePoint(0, roadY(v) - 1.51, v)),
     30.35,
     2.75,
     concrete,
@@ -58,7 +81,7 @@ function base(out, detail) {
   beamPath(
     out,
     'road',
-    z.map((v) => [0, roadY(v) + 0.04, v]),
+    z.map((v) => bridgePoint(0, roadY(v) + 0.04, v)),
     28.72,
     0.22,
     dark,
@@ -66,7 +89,7 @@ function base(out, detail) {
   for (const side of [-1, 1]) {
     for (const p of [359, 406, 453]) {
       const v = side * p;
-      box(
+      bridgeBox(
         out,
         'concrete',
         [-10.2, roadY(v) - 4.12, v - 2.0],
@@ -74,7 +97,7 @@ function base(out, detail) {
         concrete,
       );
       for (const x of [-6.8, 6.8])
-        box(
+        bridgeBox(
           out,
           'concrete',
           [x - 2.08, -0.6, v - 2.15],
@@ -87,8 +110,16 @@ function base(out, detail) {
     for (const x of [-14.7, 14.7]) {
       beamPath(
         out,
+        'concrete',
+        z.map((v) => bridgePoint(x, roadY(v) + 0.29, v)),
+        0.53,
+        0.38,
+        concrete,
+      );
+      beamPath(
+        out,
         'metal',
-        z.map((v) => [x, roadY(v) + 0.72, v]),
+        z.map((v) => bridgePoint(x, roadY(v) + 0.72, v)),
         0.32,
         0.48,
         rail,
@@ -96,20 +127,70 @@ function base(out, detail) {
       const n = [0, 27, 47, 65][detail];
       for (let i = 0; i < n; i++) {
         const v = -452 + (904 * i) / (n - 1);
-        beam(out, 'metal', [x, roadY(v), v], [x, roadY(v) + 0.71, v], 0.12, 0.11, pale);
+        beam(
+          out,
+          'metal',
+          bridgePoint(x, roadY(v), v),
+          bridgePoint(x, roadY(v) + 0.71, v),
+          0.12,
+          0.11,
+          rail,
+        );
       }
     }
   }
-  if (detail >= 2)
-    for (const x of [-8.8, -4.65, 0, 4.65, 8.8])
-      beamPath(
-        out,
-        'road',
-        z.map((v) => [x, roadY(v) + 0.16, v]),
-        0.11,
-        0.02,
-        pale,
-      );
+  if (detail < 2) return;
+  for (let i = 1; i < z.length; i++) {
+    const from = z[i - 1];
+    const to = z[i];
+    const grade = (roadY(to) - roadY(from)) / (to - from);
+    const y = (along) => roadY(from) + (along - from) * grade;
+    const count = Math.ceil((to - from) / 18);
+    for (const lane of [-11.55, -0.19, 0.19, 11.55]) {
+      const color = Math.abs(lane) < 1 ? cable : laneWhite;
+      pavementMark(out, lane, 0.105, from, to, color, y);
+    }
+    for (const lane of [-7.65, -3.83, 3.83, 7.65]) {
+      for (let j = 0; j < count; j++) {
+        const start = from + ((j + 0.18) * (to - from)) / count;
+        pavementMark(out, lane, 0.112, start, start + (0.6 * (to - from)) / count, laneWhite, y);
+      }
+    }
+  }
+  if (detail === 3) {
+    for (const x of [-14.04, 14.04])
+      for (let along = -434; along <= 434; along += 34.5) {
+        const top = roadY(along) + 7.7;
+        const inward = x - Math.sign(x) * 1.78;
+        beam(
+          out,
+          'metal',
+          bridgePoint(x, roadY(along) + 0.25, along),
+          bridgePoint(x, top, along),
+          0.21,
+          0.22,
+          lamp,
+        );
+        beam(
+          out,
+          'metal',
+          bridgePoint(x, top, along),
+          bridgePoint(inward, top + 0.3, along),
+          0.095,
+          0.13,
+          lamp,
+        );
+        beam(
+          out,
+          'metal',
+          bridgePoint(inward, top + 0.26, along),
+          bridgePoint(inward - Math.sign(x) * 0.53, top + 0.26, along),
+          0.24,
+          0.17,
+          deck,
+        );
+      }
+  }
 }
 
 function tower(out, z, detail) {
@@ -126,18 +207,31 @@ function tower(out, z, detail) {
     const rows = detail
       ? crown
       : crown.filter((_, index) => index !== 1 && index !== 3 && index !== 5);
-    const rings = rows.map(([x, y, w, d]) => chamferedRectangle(sign * x, y, z, w, d, 0.58));
+    const rings = rows.map(([x, y, w, d]) =>
+      chamferedRectangle(sign * x, y, z, w, d, 0.58).map(([cross, y, along]) =>
+        bridgePoint(cross, y, along),
+      ),
+    );
     loft(out, 'concrete', rings, white);
-    box(
+    bridgeBox(
       out,
       'concrete',
       [sign * 7.62 - 4.72, -0.63, z - 5.27],
       [sign * 7.62 + 4.72, 3.43, z + 5.27],
-      concrete,
+      boot,
     );
   }
-  beam(out, 'concrete', [-17.8, 36.32, z], [17.8, 36.32, z], 7.89, 4.37, concrete);
-  box(out, 'concrete', [-4.9, 135.3, z - 3.08], [4.9, 147.25, z + 3.08], white);
+  beam(
+    out,
+    'concrete',
+    bridgePoint(-17.8, 36.32, z),
+    bridgePoint(17.8, 36.32, z),
+    7.89,
+    4.37,
+    concrete,
+  );
+  bridgeBox(out, 'concrete', [-13.7, 83.4, z - 2.3], [13.7, 87.8, z + 2.3], white);
+  bridgeBox(out, 'concrete', [-4.9, 135.3, z - 3.08], [4.9, 147.25, z + 3.08], white);
 }
 
 function stays(out, detail) {
@@ -155,8 +249,8 @@ function stays(out, detail) {
           beam(
             out,
             'metal',
-            [x, topY, z + end * direction * 0.98],
-            [bank * 14.82, roadY(dst) + 0.35, dst],
+            bridgePoint(x, topY, z + end * direction * 0.98),
+            bridgePoint(bank * 14.82, roadY(dst) + 0.35, dst),
             detail ? 0.21 : 0.4,
             0.23,
             cable,

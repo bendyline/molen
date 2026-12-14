@@ -1,9 +1,18 @@
 # Kohan Ceram Central Office review
 
-The four master views cover both screened elevations, the roof and the recessed entry from eye height. Visible voids, the warm continuous material and the planting inside the larger openings follow the architect's description and built photography. An initial render showed daylight through places backed by glazing. The final review verified the backing and inward-facing sides of the reveals. The window and individual brick dimensions remain approximations.
+Review completed December 11, 2026. The corrected model occupies the corner at Shaghayegh 8th and the Sattari service road. The owner's navigation pin used by the draft is approximately 26 m southeast of the traced building center. The approved origin is 1360.43 m and the roof reaches approximately 1385.19 m. No native building polygon intersects the fitted envelope.
 
-The skyline, district, street and closeup variants contain 768, 3,834, 12,102 and 42,954 triangles. Offline review confirmed the large staggered openings and corner screen wrap survive at skyline distance, while the finer variants add openings in the individual bricks. The CPU renders show palette and geometry. Live material graphs and geographic fit await Earth review.
+Hooba’s elevation sheets and built photographs guided the raised northwestern roof volume, grouped circular perforations, west brick returns, thin planted slots, lower glazing and recessed front entry. The shared fired-clay graph reads orange terracotta in daylight. The returns and stepped frontage keep the orange-brown masonry, with matte gray roof and concrete, gray-green glazing and darker planted recesses.
 
-The source generator reproduced SHA-256 `aed76e1fd5db19a0fd61d232600a3d095267cacb5b20972d150df9590248cd2c`. The canonical importer verified runtime master SHA-256 `9ec7bf1d51c33817b7d95d893b89012cba21d48a550a54dba8b98a8b4ca7ec94` and preserved the fired-clay, masonry, concrete and painted-metal bindings. The isolated scene passed validation and 30 deterministic ticks with state hash `4a8e659e9d70a03fcff4b2cec3c14178679c34cfa3868c3b0eecfe7d941513c8`.
+The native checks cover the two public elevations, roof silhouette, sidewalk and entry. The measured road-smoothed ground seats the steps. Two narrow paving edits follow private frontage and the public sidewalk. Nine semantic checks preserve the independent road geometry, adjacent terrain and property edges.
 
-The placement schema accepts the owner-published pin. The model axes follow the architect's named west and south elevations, with the exact yaw and parcel fit still to be measured. Terrarium tile z15/21054/12896 was unavailable locally, and the browser socket and remote assets were inaccessible. The geographic entry remains draft.
+| Geometry | Triangles | SHA-256 |
+| --- | ---: | --- |
+| Source | 54,794 | `sha256:086875116bd2c8fcfa34b8e7857ffebe99999d0364d628e2a249ffdc2ddad044` |
+| Imported | 54,794 | `sha256:b32aa1696fbddebafadd97bba11f1814e58fb66ed8b3bf1248eff231584f7001` |
+| skyline | 608 | `sha256:a50de0aa5fd245c574ff82cd16b1f12ae7bb0bc5ea54fd0fdb371ca564ad01cd` |
+| district | 3,406 | `sha256:4a7bb0ac112e465d4e0e7fa013d762055d3531e9bef2377b5c4f59ce32938b7e` |
+| street | 14,190 | `sha256:3276e0c45ec58d48458bf9695fc6a1f73728d47d7375f12943c1da518c177247` |
+| closeup | 54,794 | `sha256:0f83912b3d2f65f58b99089f53d8b11b9270c1781416e6a66dadee1557891260` |
+
+The deterministic generator, canonical runtime hash verification, four LODs, portable scene schema and 30-tick simulation passed. The [native placement review](native-placement-review.json) records the captures and contacts. See the [reference records](reference-rights/sources.json) for attribution and [summary preview](preview.png) for the placed exterior.

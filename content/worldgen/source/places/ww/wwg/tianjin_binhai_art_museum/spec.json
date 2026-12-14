@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 117.6804,
-    "latitude": 39.01668
+    "longitude": 117.68120653518369,
+    "latitude": 39.01772689874796
   },
-  "visualBrief": "A cuboid stone museum with rows of narrow window slots and stepped glass entrances rises next to the covered cultural concourse.",
+  "visualBrief": "Light natural stone and closely spaced vertical slit windows frame two deep stepped glass entrances. An open raised cultural concourse meets the eastern entrance beneath an umbrella-shaped structural roof.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the documented western street approach. The concourse and its canopy lie on the opposite side.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the west-northwest street entrance. The raised cultural concourse extends along the east side across local -Z.",
+    "origin": "Reference grade at the western public approach datum"
   },
   "sourceFacts": {
     "architectPublishedGrossSquareMeters": 26200,
@@ -31,16 +31,16 @@
     "https://whc.unesco.org/en/list/1443/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      117.6804,
-      39.01668
+      117.68120653518369,
+      39.01772689874796
     ],
-    "heading": -1.5707963267948966,
+    "heading": -2.017400131809727,
     "groundModelY": 0,
     "source": "https://www.archdaily.com/904290/tianjin-binhai-museum-gmp-architects",
     "sourceDocument": "site-reference.json",
-    "note": "The architect’s plan locates the art museum in the northwest corner of the mapped Binhai Cultural Center. The draft point uses an approximate northwest offset within that site. The western street entrance supports the heading. The building outline, canopy alignment and grade await native verification."
+    "note": "The placed 2017 museum occupies the northwest side of the Binhai Cultural Center. The fixed front axis follows the mapped outer museum wall and supports street-level entry at the west and the raised public concourse entry opposite."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,57 +53,157 @@
         "errorMeters": 3,
         "surfaces": {
           "stone": {
-            "graph": "stone_ashlar",
+            "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.88,
-            "metallic": 0
+            "roughness": 0.87
           },
           "foundation": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
+            "roughness": 0.89
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.54,
-            "metallic": 0.15
+            "roughness": 0.55,
+            "metallic": 0.25
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.84,
-            "metallic": 0
+            "roughness": 0.84
           },
-          "glass": {
+          "glazing": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.29,
-            "metallic": 0.13,
+            "roughness": 0.38,
+            "metallic": 0.16
+          },
+          "canopy": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.42,
+            "metallic": 0.19,
             "alphaMode": "BLEND",
             "baseColorFactor": [
               1,
               1,
               1,
-              0.61
+              0.79
             ]
           },
-          "dark": {
+          "patio": {
             "localRef": "palette:#ffffff",
-            "slot": "wall",
-            "roughness": 0.43,
-            "metallic": 0.13
+            "slot": "roof",
+            "roughness": 0.91
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.18,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.87
+          },
+          "foundation": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.89
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.25
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.84
+          },
+          "glazing": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.38,
+            "metallic": 0.16
+          },
+          "canopy": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.42,
+            "metallic": 0.19,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.79
+            ]
+          },
+          "patio": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "roughness": 0.91
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.87
+      },
+      "foundation": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.89
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.25
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.84
+      },
+      "glazing": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.38,
+        "metallic": 0.16
+      },
+      "canopy": {
+        "localRef": "palette:#ffffff",
+        "slot": "roof",
+        "roughness": 0.42,
+        "metallic": 0.19,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.79
+        ]
+      },
+      "patio": {
+        "localRef": "palette:#ffffff",
+        "slot": "roof",
+        "roughness": 0.91
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model depicts the gmp art museum, one immediate concourse canopy bay and the raised connection. The science museum, library and rest of the cultural center are separate structures.",
-    "The stepped glazing, stone-panel courses, slot spacing and stair positions are interpreted from the architect’s photos and section. Gallery interiors and planting are outside the model."
+    "This exterior model includes the Binhai Art Museum and the directly neighboring bays of the cultural concourse. The shared complex has independently located arts, science, performance and library buildings.",
+    "Detailed gallery interiors are omitted. West public access meets street grade, and the eastern approach uses the approximate raised masterplan level. Canopy framing and aperture sizes use the published architect evidence."
   ],
   "qaCameras": [
     {
@@ -167,25 +267,25 @@
     "optimize": false
   },
   "size": [
-    76.19999694824219,
-    30.809999465942383,
-    95.95693588256836
+    109.80000305175781,
+    34.630000591278076,
+    105.54499816894531
   ],
   "actualBounds": {
     "min": [
-      -38.099998474121094,
-      0,
-      -63.15693664550781
+      -54.900001525878906,
+      -3.0999999046325684,
+      -72.44499969482422
     ],
     "max": [
-      38.099998474121094,
-      30.809999465942383,
-      32.79999923706055
+      54.900001525878906,
+      31.530000686645508,
+      33.099998474121094
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -206,10 +306,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4260,
-    "vertices": 8896,
+    "triangles": 5908,
+    "vertices": 13064,
     "materials": 6,
-    "bytes": 374992,
-    "sha256": "sha256:fea03bdb02c72c02838a5d722baeb162626a7d8f102b1231b8d71c77a00e098b"
+    "bytes": 544844,
+    "sha256": "sha256:af1b5d7ed080830166c9dde4db06d4aa960732ec7a8e6c40fb073dc5969f083d"
   }
 }

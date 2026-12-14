@@ -6,41 +6,51 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 135.19361,
-    "latitude": 34.68324
+    "longitude": 135.19362296954733,
+    "latitude": 34.68318979972696
   },
-  "visualBrief": "Concrete landform with irregular oval folds, visible strata, deeply inset ground openings and planted upper terraces toward the harbor.",
+  "visualBrief": "Tall warm and cool gray strata fold around a deep west entrance, paired food-hall openings and a planted terraced roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z points toward the harbor face south-southeast of the waterfront building."
+    "origin": "1.64 m elevation at the center of the retained building outline",
+    "note": "Local +Z follows the long axis south toward the harbor. Local −X faces the west arrival."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 22.9,
     "footprintSquareMeters": 2665.11,
-    "completed": 2021
+    "completed": 2021,
+    "retainedFootprintEnvelopeMeters": [
+      42.764,
+      63.132
+    ],
+    "retainedFootprintCount": 1
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Retained building perimeter plus the architect’s photographs, published height, entrance section and floor plan.",
   "referencePages": [
     "https://kobe-port-museum.jp/english/",
     "https://www.taisei-design.jp/de/works/2021/kobeportmuseum.html",
+    "https://www.archdaily.com/995238/kobe-port-museum-taisei-design-planners-architects-and-engineers",
     "https://jia-award.jia.or.jp/kenchikusen/2023/best-architecture/1993/",
-    "https://www.aba-osakafu.or.jp/info/2501/pdf/12.pdf#page=1",
-    "https://mapcarta.com/N9250177140",
-    "https://whc.unesco.org/en/statesparties/jp/"
+    "https://www.openstreetmap.org/node/9250177140",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://maps.gsi.go.jp/development/ichiran.html#dem5a",
+    "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28689/13014.png"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      135.19361,
-      34.68324
+      135.19362296954733,
+      34.68318979972696
     ],
-    "heading": 0.25,
+    "heading": 0.12869650126321186,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/9250177140",
+    "elevation": 1.64,
+    "datum": "sea-level",
+    "source": "https://www.taisei-design.jp/de/works/2021/kobeportmuseum.html",
     "sourceDocument": "site-reference.json",
-    "note": "The aquarium map feature identifies the building at Shinkō-chō 7-2. The venue and architect site descriptions identify the seaward terrace. Draft local +Z points approximately south toward the harbor, subject to mapped openings and shoreline fit."
+    "note": "The long mapped oval follows Shinko Pier. Its west cave opens beneath a recessed glazed bridge, the north stair joins the pier apron, and the planted upper terraces face the harbor."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -56,112 +66,249 @@
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.85
+            "roughness": 0.86
           },
           "sill": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.91
+            "roughness": 0.9
           },
           "recess": {
             "graph": "concrete_plain",
             "slot": "trim",
             "metallic": 0,
-            "roughness": 0.89
+            "roughness": 0.9
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
             "metallic": 0,
-            "roughness": 0.9
+            "roughness": 0.88
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.2,
+            "roughness": 0.55
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "name": "glazing inside erosion slots",
             "slot": "window",
-            "metallic": 0.13,
-            "roughness": 0.26
+            "metallic": 0.12,
+            "roughness": 0.34
           },
           "plant": {
             "localRef": "palette:#ffffff",
             "name": "planted roof terraces",
             "slot": "roof",
             "metallic": 0,
-            "roughness": 0.98
+            "roughness": 0.97
+          },
+          "silhouette": {
+            "localRef": "palette:#ffffff",
+            "name": "tinted concrete silhouette",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.91
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.4,
+        "surfaces": {
+          "strata": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "sill": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "recess": {
+            "graph": "concrete_plain",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.2,
+            "roughness": 0.55
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "glazing inside erosion slots",
+            "slot": "window",
+            "metallic": 0.12,
+            "roughness": 0.34
+          },
+          "plant": {
+            "localRef": "palette:#ffffff",
+            "name": "planted roof terraces",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "silhouette": {
+            "localRef": "palette:#ffffff",
+            "name": "tinted concrete silhouette",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.91
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "strata": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "sill": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "recess": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.2,
+        "roughness": 0.55
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "glazing inside erosion slots",
+        "slot": "window",
+        "metallic": 0.12,
+        "roughness": 0.34
+      },
+      "plant": {
+        "localRef": "palette:#ffffff",
+        "name": "planted roof terraces",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.97
+      },
+      "silhouette": {
+        "localRef": "palette:#ffffff",
+        "name": "tinted concrete silhouette",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.91
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Concrete aggregate relief, pane reflections, technical roof equipment, planting and stair fittings are simplified to exterior medium-fi detail.",
+    "Published floor plans establish the exterior approach arrangement. Aquarium galleries and back-of-house spaces are outside the exhibit model scope."
   ],
   "qaCameras": [
     {
-      "name": "harbor-cliffs",
+      "name": "west-strata-and-cave",
       "position": [
-        65,
-        32,
-        84
+        -85,
+        7,
+        4
       ],
       "lookAt": [
         0,
         10,
         0
       ],
-      "fov": 44
+      "fov": 46
     },
     {
-      "name": "eroded-openings",
+      "name": "west-cave-public-threshold",
       "position": [
-        13,
-        4,
-        59
+        -30,
+        2.45,
+        18.9
       ],
       "lookAt": [
-        0,
-        10,
-        10
+        -11.5,
+        4.75,
+        18.6
       ],
-      "fov": 61
+      "fov": 52
     },
     {
-      "name": "folded-roof-and-terraces",
+      "name": "north-stair-approach",
       "position": [
-        -42,
-        64,
-        -59
+        -4.6,
+        2.36,
+        -42.8
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        -3.1,
+        3.8,
+        -28.5
       ],
-      "fov": 51
+      "fov": 52
+    },
+    {
+      "name": "roof-terraces-and-adjoining-pier",
+      "position": [
+        -96,
+        83,
+        79
+      ],
+      "lookAt": [
+        2,
+        10,
+        1
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    74.83158874511719,
-    22.899999618530273,
-    56.035789489746094
+    42.763999938964844,
+    23.53999960422516,
+    63.16900062561035
   ],
   "actualBounds": {
     "min": [
-      -39.828609466552734,
-      0,
-      -29.935789108276367
+      -21.381999969482422,
+      -0.6399999856948853,
+      -31.60300064086914
     ],
     "max": [
-      35.00297927856445,
+      21.381999969482422,
       22.899999618530273,
-      26.100000381469727
+      31.56599998474121
     ]
   },
   "sharedSurfaces": [
@@ -181,16 +328,21 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4478,
-    "vertices": 9038,
-    "materials": 6,
-    "bytes": 382704,
-    "sha256": "sha256:b86357fb33fa85b263b29f2e8ed1b0e4ad6f40cbf0fcaaa890ace7ced44f6ad4"
+    "triangles": 5238,
+    "vertices": 10792,
+    "materials": 7,
+    "bytes": 455456,
+    "sha256": "sha256:9c49d9e8d5d8ab4b017d018894aba8274586903322475908cf5058bee0001539"
   }
 }

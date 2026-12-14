@@ -432,24 +432,29 @@ export function* sampleScatterSteps(
       exclusion = buildExclusionRaster(request.exclusions, bounds, rasterCell, avoid);
       exclusionCache.set(key, exclusion);
     }
-    let nearWater: RasterGrid | undefined;
-    if (rule.nearWater !== undefined) {
-      const proximityKey = JSON.stringify(rule.nearWater);
-      nearWater = proximityCache.get(proximityKey);
-      if (nearWater === undefined) {
-        nearWater = new RasterGrid(bounds, rasterCell);
+    // Cells within a distance of mapped water (of some labels), shared by every rule asking.
+    const waterWithin = (distance: number, classes: string[] | undefined): RasterGrid => {
+      const proximityKey = JSON.stringify([distance, classes ?? null]);
+      let grid = proximityCache.get(proximityKey);
+      if (grid === undefined) {
+        grid = new RasterGrid(bounds, rasterCell);
         for (const water of request.exclusions) {
           if (water.kind !== 'water') continue;
-          if (
-            rule.nearWater.classes !== undefined &&
-            !classMatches(water.label ?? '', rule.nearWater.classes)
-          )
-            continue;
-          stampExclusion(nearWater, water, rule.nearWater.maxDistance);
+          if (classes !== undefined && !classMatches(water.label ?? '', classes)) continue;
+          stampExclusion(grid, water, distance);
         }
-        proximityCache.set(proximityKey, nearWater);
+        proximityCache.set(proximityKey, grid);
       }
-    }
+      return grid;
+    };
+    const nearWater =
+      rule.nearWater === undefined
+        ? undefined
+        : waterWithin(rule.nearWater.maxDistance, rule.nearWater.classes);
+    const waterTooNear =
+      rule.awayFromWater === undefined
+        ? undefined
+        : waterWithin(rule.awayFromWater.minDistance, rule.awayFromWater.classes);
     const salt = propSalt(input.pack, scatterId, rule.id);
     const cellMeters = Math.max(
       0.5,
@@ -525,6 +530,7 @@ export function* sampleScatterSteps(
           if (near.rejects(u, cz, cx)) continue;
           if (exclusion.get(x, z) !== 0) continue;
           if (nearWater !== undefined && nearWater.get(x, z) === 0) continue;
+          if (waterTooNear !== undefined && waterTooNear.get(x, z) !== 0) continue;
           if (input.acceptsRule !== undefined && !input.acceptsRule(rule, x, z)) continue;
           const population = rule.populations[pickWeighted(unit01(hash, 3), weights)];
           if (population === undefined) continue;
@@ -638,6 +644,7 @@ export function* sampleScatterSteps(
         }
         if (exclusion.get(x, z) !== 0) continue;
         if (nearWater !== undefined && nearWater.get(x, z) === 0) continue;
+        if (waterTooNear !== undefined && waterTooNear.get(x, z) !== 0) continue;
         const u = unit01(hash, 2);
         let factor = request.polygons[polygonIndex]?.density ?? 1;
         if (row !== undefined)

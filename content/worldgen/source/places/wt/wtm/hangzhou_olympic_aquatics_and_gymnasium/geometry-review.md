@@ -1,16 +1,11 @@
-# Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium geometry review
+# Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The ground and aerial views check both silver wing shells, their unequal size and the common low connector. The twin venue is separate from the Lotus stadiums and the comprehensive training hall. Interior arenas and pools are outside scope.
+The outdoor model follows the connected aluminum shell from the northwest aquatics hall to the southeast gymnasium. The two crowns stand 35 m and 45 m above the fitted datum. The span between the shell ends is about 466 m, and the photographed terrace sits 8 m above the site datum. Both roof apertures in the shallow central link, the warm recesses under the silver wings, and the pale pavers and planted courts follow published exterior evidence. The aluminum uses pale blue-grey color and small panel variations to retain the metallic character seen at district distance. [Architect’s drawings and photography](https://www.archiposition.com/items/1491e41ca1) · [Builder’s record](https://en.cscec.com/Auxiliary_column/The40th/jpgc/wlty/202206/3533950.html) · [Public terrace plan](https://zjnews.zjol.com.cn/zjnews/202407/t20240710_30399536.shtml)
 
-CSCEC reports a 45 m project maximum height and two halls with 18,000 and 6,000 seats. The model distinguishes their silver shells and common podium. Plan size, folds and terraces are estimates from the published exterior views.
+The native cutout removes the one detailed roof footprint. It leaves 112 other building records in the two inspected detailed tiles. In the coarser roof group, the mask trims the hall’s polygon and leaves the other 89 polygons in that group intact. The river, crossings, metro and adjacent buildings remain mapped. [Mapped venue](https://www.openstreetmap.org/way/385665186) · [Aerial coverage](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 552 | 1000 | 1 |
-| district | 3480 | 4000 | 5 |
-| street | 10380 | 16000 | 5 |
-| closeup | 10380 | 64000 | 5 |
+The four stair contacts fit measured samples from the settled World Explorer terrain. The report records the model datum and the exact contact differences. Local grade adjustments leave the major roads and all 886 sampled water-boundary points unchanged. The grade check sampled 3,666 mapped transport points. On nearby minor lines, the largest observed terrain change was 0.269 m. Absolute stair elevations are estimates based on the rendered terrain and the relative terrace height in the published scheme. [Signed model and placement review](native-placement-review.json)
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:3c1edf6797012edcc4dc1c2834308e2b37ca23e42d85dbf4e227f14ee31a69b2. Canonical runtime sha256:abc01052b14a0354df3b57770e40bf365539b78629e4edd05b0db004f15a08fb.
+The model uses representative roof cladding, planting, portal profiles and terrace finishes. The venue model ends at the podium-side approaches to the external crossings.
 
-The named combined sports venue way fixes an approximate location north of the main stadium. Evidence separates the butterfly-shaped twin halls from the large lotus athletics stadium and the small lotus tennis arena. Signed orientation and roof footprints need independent plan controls. Native placement remains a draft pending footprint, elevation, overlap and live visual review. [Map feature](https://mapcarta.com/W385665186)
+All six settled World Explorer views used the approved source and runtime hashes. The skyline, district, street and close-up levels contain 972, 3,874, 10,428 and 10,428 triangles. The deterministic generator, asset import, scene validation and 30-tick simulation passed.

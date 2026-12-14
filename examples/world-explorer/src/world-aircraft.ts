@@ -69,7 +69,7 @@ import {
   type LiveryData,
   type VehicleSpec,
 } from '@bendyline/molen-schema';
-import { sampleAirportPavement } from '@bendyline/molen-terrain/client';
+import { AIRPORT_PAVEMENT_REACH, sampleAirportPavement } from '@bendyline/molen-terrain/client';
 import * as THREE from 'three';
 import { OBB } from 'three/addons/math/OBB.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -284,6 +284,16 @@ export class WorldAircraft {
     private readonly prepare?: (object: THREE.Object3D) => Promise<void>,
     private readonly airfield?: AirportStart | 'practice',
     private readonly canPlace?: () => boolean,
+    /**
+     * The highest `terrainHeight` can be anywhere in a rectangle, defined everywhere in it, or
+     * undefined: an aircraft's probes that all stand above it are not tested one by one.
+     */
+    private readonly terrainCeiling?: (
+      minX: number,
+      minZ: number,
+      maxX: number,
+      maxZ: number,
+    ) => number | undefined,
   ) {
     this.center =
       airfield && airfield !== 'practice' ? [...airfield.position] : [initial[0] + 500, initial[2]];
@@ -293,6 +303,12 @@ export class WorldAircraft {
     root.add(this.object);
     installAircraft(world, {
       groundHeight: (x, z, y) => this.groundHeight(x, z, y),
+      ...(terrainCeiling
+        ? {
+            groundCeiling: (minX: number, minZ: number, maxX: number, maxZ: number) =>
+              this.groundCeiling(minX, minZ, maxX, maxZ),
+          }
+        : {}),
       contacts: (probes, id) => this.contacts(probes, id),
     });
   }
@@ -593,6 +609,26 @@ export class WorldAircraft {
     )
       return this.elevation;
     return this.support(x, z, y);
+  }
+  /**
+   * The highest `groundHeight` can be anywhere in a rectangle, defined everywhere in it, or
+   * undefined: the terrain's ceiling, pavement's reach over it, and the practice runway's level
+   * where its box reaches the rectangle. A millimeter over, for the terrain's rounding. In cruise
+   * this spares the aircraft's ground contacts about ninety ground questions every substep.
+   */
+  groundCeiling(minX: number, minZ: number, maxX: number, maxZ: number): number | undefined {
+    const terrain = this.terrainCeiling?.(minX, minZ, maxX, maxZ);
+    if (terrain === undefined) return undefined;
+    let top = terrain + AIRPORT_PAVEMENT_REACH;
+    if (
+      this.elevation !== undefined &&
+      maxX > this.center[0] - 48 &&
+      minX < this.center[0] + 48 &&
+      maxZ - this.center[1] > -900 &&
+      minZ - this.center[1] < 3600
+    )
+      top = Math.max(top, this.elevation);
+    return top + 0.001;
   }
   /** Airport pavement is drawn about half a metre above the terrain: aircraft stand on top of it. */
   private support(x: number, z: number, y?: number): number | undefined {

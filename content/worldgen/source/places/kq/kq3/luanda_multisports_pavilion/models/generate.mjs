@@ -37,6 +37,7 @@ const {
   limits,
   cameras,
   mapSource,
+  state = 'draft',
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -124,7 +125,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: state,
     anchor,
     heading,
     groundModelY: 0,
@@ -144,7 +145,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: state === 'preview' ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -230,6 +231,7 @@ await json('source.json', {
         'preview.png',
         'review.md',
         'map-frame.json',
+        ...(state === 'preview' ? ['native-placement-review.json'] : []),
         ...(previous?.files.documents ?? []),
       ]),
     ],

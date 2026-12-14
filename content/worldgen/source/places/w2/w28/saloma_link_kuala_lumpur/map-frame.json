@@ -1,37 +1,30 @@
 {
-  "axis": "+Z toward the southeastern KLCC side of the enclosed pedestrian crossing",
-  "sourceUrl": "https://en.wikipedia.org/wiki/Saloma_Link",
+  "axis": "+X southeast from Kampong Bharu toward KLCC",
+  "sourceUrl": "https://www.openstreetmap.org/way/775839625",
   "anchor": [
-    101.70808,
-    3.16104
+    101.70823044996901,
+    3.161006736982129
   ],
-  "heading": 0.950825,
-  "note": "Public bridge coordinate and two geotagged views support a draft crossing axis. The 8 m terrain offset under the deck is provisional. Exact cover ends, highway clearance and abutment contact remain pending.",
+  "heading": -0.8753352462336339,
+  "note": "The 69 m covered span follows the exact pedestrian axis and elevated ends in the architect’s plan and the current map. The separate highway and canal follow native features.",
   "terrainEvidence": {
-    "status": "pending",
-    "source": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N03/N03E101.hgt.gz",
-    "coordinate": [
-      101.70808,
-      3.16104
-    ],
-    "surfaceSampleMeters": 28,
-    "adjacentCellRangeMeters": [
-      31,
-      40
-    ],
-    "resolutionArcseconds": 1,
-    "note": "Regional SRTM screening sample only. Native terrain grade and building or bridge contact are pending."
+    "status": "reviewed",
+    "source": "https://doi.org/10.5281/zenodo.15645631",
+    "resolutionMeters": 30,
+    "note": "Bare-earth reference along the existing highway corridor resolves Mapzen surface contamination. Absolute road and landing grades use separate, physically matched virtual measurements under the deck."
   },
-  "origin": "Covered span center at the pedestrian deck surface",
-  "reviewGradeModelY": -8,
-  "provisionalOffset": 8,
+  "origin": "Pedestrian deck center at an estimated 42.7 m absolute elevation.",
+  "reviewGradeModelY": 0,
   "format": "molen/source-map-frame@1",
   "candidateId": "saloma_link_kuala_lumpur",
   "orientationControl": {
-    "method": "Signed northwest-to-southeast vector between approach photo stations [101.707741, 3.161383] and [101.7085, 3.160842]. These are camera positions across the crossing and do not define the 69 m ends.",
-    "uncertaintyDegrees": 15,
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 0.950825
-  }
+    "method": "Current mapped footway axis checked against the architect’s plan and public aerial.",
+    "status": "verified",
+    "reviewDate": "2026-12-11",
+    "heading": -0.8753352462336339
+  },
+  "status": "preview",
+  "orientationPolicy": "as-built-axis",
+  "datum": "sea-level",
+  "elevation": 42.7
 }

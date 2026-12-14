@@ -6,39 +6,41 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.43515,
-    "latitude": 55.766597
+    "longitude": 37.43567135000001,
+    "latitude": 55.766863400000005
   },
-  "visualBrief": "A shallow oval skating hall with strip glazing beneath a silver roof and the rising cable pylon that supports its radial spans.",
+  "visualBrief": "A broad fan-shaped skating hall with silver radial roof, blue crescent canopy, raised spectator bridges and a separate 70 m rear pylon.",
   "size": [
-    180.8000030517578,
+    285.94740295410156,
     70,
-    139.5999984741211
+    211.0623893737793
   ],
   "actualBounds": {
     "min": [
-      -90.4000015258789,
+      -149.9497528076172,
       0,
-      -70
+      -44.79999923706055
     ],
     "max": [
-      90.4000015258789,
+      135.99765014648438,
       70,
-      69.5999984741211
+      166.26239013671875
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X along the long glazed hall",
     "front": "+Z toward the convex glazed apron",
-    "origin": "Ground below the provisional venue center"
+    "origin": "Ground at the fitted arena fan center and raised approach axis"
   },
   "sourceFacts": {
     "completedYear": 2004,
     "publishedFloorAreaSquareMeters": 37000,
     "publishedReceptionCapacity": 7200,
     "publishedRadialRoofSpanMeters": 117,
-    "publishedSupportPylonMeters": 70
+    "publishedSupportPylonMeters": 70,
+    "mappedHallWidthMeters": 262.5,
+    "measuredPedestrianBridges": 4
   },
   "sharedSurfaces": [
     {
@@ -74,22 +76,22 @@
     "https://whc.unesco.org/en/statesparties/RU/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      37.43515,
-      55.766597
+      37.43567135000001,
+      55.766863400000005
     ],
-    "heading": -0.32,
+    "heading": -0.810669478059698,
     "groundModelY": 0,
-    "source": "https://archi.ru/projects/russia/512/krytyi-konkobezhnyi-centr-v-krylatskom",
-    "note": "Design archive point used as the venue reference. Broad glazed apron and mast orientation approximate the setting shown in the aerial; another directory point differs by about 90 m. The slab, support anchors and apron need a matched footprint and checked grade."
+    "source": "https://www.mospromstroy.com/skating/",
+    "note": "The measured fan-shaped enclosure and support pylon face the second-level spectator gallery and bridge approaches on the pond side.",
+    "datum": "sea-level",
+    "elevation": 123.5
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Roof, pylon legs, stay arrangement and radial width are reconstructed from architectural descriptions and aerials. The modeled 70 m maximum follows the signed pylon dimension in the project description.",
-    "The exterior includes the pylon, overhang and skating hall but no rink interior, signage or neighboring sports buildings.",
-    "Standard-viewer terrain tile 15/19791/10241 is absent from the local cache."
+    "The signed preview covers the visible arena, pylon, site approaches and gallery. Fine roof cladding and the relative bridge deck details are reconstructed from plans and photos."
   ],
   "qaCameras": [
     {
@@ -144,39 +146,54 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.92,
+        "roughness": 0.93,
         "metallic": 0
       },
-      "apron": {
+      "wall": {
         "slot": "wall",
         "graph": "concrete_panel",
-        "roughness": 0.83,
+        "roughness": 0.8,
         "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.55,
-        "metallic": 0.28
+        "roughness": 0.61,
+        "metallic": 0.2
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_stainless_beadblasted",
-        "roughness": 0.43,
-        "metallic": 0.27
+        "roughness": 0.53,
+        "metallic": 0.18
       },
       "stay": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.54,
-        "metallic": 0.16
+        "roughness": 0.51,
+        "metallic": 0.12
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#769598",
-        "name": "continuous gray-green strip glazing",
-        "roughness": 0.25,
-        "metallic": 0.17
+        "localRef": "palette:#577582",
+        "name": "slate-blue spectator glazing",
+        "roughness": 0.27,
+        "metallic": 0.18
+      },
+      "canopy": {
+        "slot": "roof",
+        "localRef": "palette:#527e9c",
+        "name": "blue glazed perimeter canopy",
+        "roughness": 0.36,
+        "metallic": 0.12,
+        "doubleSided": true,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.7
+        ]
       }
     },
     "authoredLevels": {
@@ -187,39 +204,54 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.92,
+            "roughness": 0.93,
             "metallic": 0
           },
-          "apron": {
+          "wall": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.83,
+            "roughness": 0.8,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.55,
-            "metallic": 0.28
+            "roughness": 0.61,
+            "metallic": 0.2
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_stainless_beadblasted",
-            "roughness": 0.43,
-            "metallic": 0.27
+            "roughness": 0.53,
+            "metallic": 0.18
           },
           "stay": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.54,
-            "metallic": 0.16
+            "roughness": 0.51,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#769598",
-            "name": "continuous gray-green strip glazing",
-            "roughness": 0.25,
-            "metallic": 0.17
+            "localRef": "palette:#577582",
+            "name": "slate-blue spectator glazing",
+            "roughness": 0.27,
+            "metallic": 0.18
+          },
+          "canopy": {
+            "slot": "roof",
+            "localRef": "palette:#527e9c",
+            "name": "blue glazed perimeter canopy",
+            "roughness": 0.36,
+            "metallic": 0.12,
+            "doubleSided": true,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.7
+            ]
           }
         }
       }
@@ -229,10 +261,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4356,
-    "vertices": 8624,
-    "materials": 6,
-    "bytes": 366476,
-    "sha256": "sha256:80c9f988d937fb38768f1f44f44212258d0bfc915acfa645a2011ba5db30a3dc"
+    "triangles": 7922,
+    "vertices": 15886,
+    "materials": 7,
+    "bytes": 671084,
+    "sha256": "sha256:c4c0cef12de36a0b6c3a66f1daa241239f67cc0c73166a8a03e9ab14fa35ea98"
   }
 }

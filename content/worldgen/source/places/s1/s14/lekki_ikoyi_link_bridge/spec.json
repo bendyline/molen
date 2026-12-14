@@ -6,46 +6,51 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 3.4558,
-    "latitude": 6.4502
+    "longitude": 3.452542662620543,
+    "latitude": 6.449950878732843
   },
-  "visualBrief": "Single tall concrete pylon with flaring legs, mirrored fans of stays and low approach viaducts across Five Cowries Creek.",
+  "visualBrief": "Pale twin-legged concrete pylon with symmetric cable fans, a low creek deck and a curved widened toll approach.",
   "size": [
-    1350.0821533203125,
-    97.30000019073486,
-    165.69483947753906
+    1260.963134765625,
+    96.30000019073486,
+    423.60724449157715
   ],
   "actualBounds": {
     "min": [
-      -619.66455078125,
-      -7.300000190734863,
-      -69.84882354736328
+      -354.114990234375,
+      -6.300000190734863,
+      -21.075475692749023
     ],
     "max": [
-      730.4176025390625,
+      906.84814453125,
       90,
-      95.84601593017578
+      402.5317687988281
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X approximately southeast toward Lekki, +Z southwest across the creek",
-    "origin": "Published center point in Five Cowries Creek at provisional sea-level datum"
+    "front": "+X points east toward the curved Lekki approach. +Z points approximately south across the creek.",
+    "origin": "Registered west-span twin-leg pylon at the Five Cowries Creek surface datum."
   },
   "sourceFacts": {
     "bridgeLengthMeters": 1357,
     "mainBridgeLengthMeters": 635,
-    "longestSpanMeters": 110,
+    "longestSpanMeters": 112,
     "pylonHeightMeters": 90,
     "trafficLanes": 4,
-    "opened": 2013
+    "opened": 2013,
+    "stayCables": 28
   },
   "referencePages": [
     "https://www.julius-berger.com/references/admiralty-alexander-link-bridge-lagos",
     "https://www.julius-berger-int.com/en/references/lekki-ikoyi-link-bridge-in-lagos-nigeria",
-    "https://en.wikipedia.org/wiki/Lekki-Ikoyi_Link_Bridge"
+    "https://en.wikipedia.org/wiki/Lekki-Ikoyi_Link_Bridge",
+    "https://www.julius-berger-int.com/fileadmin/referenzen/julius_berger_international_referenz_lekki-ikoyi-bridge/brueckenbau_2013_sonderausgabe_7762_.pdf#page=5",
+    "https://www.as-p.com/projects/lekki-ikoyi-link-bridge-291",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/499678925"
   ],
-  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "materialMethod": "Shared concrete, asphalt and painted metal with daylight vertex tints.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
@@ -53,7 +58,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -74,78 +79,78 @@
     }
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      3.4558,
-      6.4502
+      3.452542662620543,
+      6.449950878732843
     ],
-    "heading": -0.7853981633974483,
+    "heading": 0.09289414760600839,
     "elevationMeters": 0,
-    "source": "https://en.wikipedia.org/wiki/Lekki-Ikoyi_Link_Bridge",
-    "note": "The corridor point identifies the crossing. The long axis follows the documented Ikoyi to Lekki relationship approximately. Main span and land-side alignment, pylon foundation and grade await the standard map and terrain."
+    "source": "https://www.julius-berger.com/references/admiralty-alexander-link-bridge-lagos",
+    "note": "Registered aerial footing and parallel mapped carriageways align the main straight span, curved Lekki approach and two roundabout connections. Builder longitudinal profile controls the rendered deck grade."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Overall length and pylon height follow the bridge builder’s documented geometry. The approach curves, pier sections and cable count are reconstructed from pictures.",
-    "Water level, approach joints, clearance and site alignment remain approximate. The portable review uses sea level."
+    "The aerial, builder profile and mapped centerlines establish overall layout. Local deck elevations, piers and the roadway finish are visual approximations.",
+    "The western road approaches use a bounded grading strip to keep the native surface below the authored links. Adjacent roads and shoreline keep their native geometry."
   ],
   "qaCameras": [
     {
       "name": "creek-crossing",
       "position": [
-        -170,
-        211,
-        760
+        310,
+        435,
+        780
       ],
       "lookAt": [
-        50,
-        26,
-        0
+        262,
+        16,
+        113
       ],
       "fov": 53
     },
     {
       "name": "central-stay-fans",
       "position": [
-        -152,
-        105,
-        238
+        -138,
+        107,
+        220
       ],
       "lookAt": [
-        1,
-        36,
+        3,
+        38,
         2
       ],
       "fov": 50
     },
     {
-      "name": "over-the-roadway",
+      "name": "approach-toll-and-curve",
       "position": [
-        -205,
-        29,
-        -13
+        913,
+        64,
+        496
       ],
       "lookAt": [
-        0,
-        46,
-        0
+        759,
+        13,
+        226
       ],
-      "fov": 49
+      "fov": 51
     },
     {
-      "name": "opposite-pylon",
+      "name": "ikoyi-road-join",
       "position": [
-        207,
-        83,
-        -180
+        -359,
+        12,
+        -16
       ],
       "lookAt": [
-        0,
-        41,
+        -312,
+        7.9,
         0
       ],
-      "fov": 53
+      "fov": 45
     }
   ],
   "runtimeLodOverlay": {
@@ -171,7 +176,7 @@
           },
           "deck": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.98,
             "metallic": 0
           },
@@ -208,10 +213,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1668,
-    "vertices": 3864,
+    "triangles": 5562,
+    "vertices": 11300,
     "materials": 5,
-    "bytes": 162488,
-    "sha256": "sha256:844273b47150b12d50314b98c3abd5fdb90968598fdbd20abb5911c631a3c507"
+    "bytes": 476924,
+    "sha256": "sha256:f6f77100359a3f5a521582a9a905010566ccfe3fc08e1cdfec2e75136416523d"
   }
 }

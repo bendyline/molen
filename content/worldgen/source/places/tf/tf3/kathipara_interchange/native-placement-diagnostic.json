@@ -1,0 +1,543 @@
+{
+  "reviewedOn": "2026-12-11",
+  "status": "placement-review-blocked",
+  "asset": "molen.worldgen.structure.kathipara_interchange",
+  "scope": "Existing Kathipara Interchange model, four road loops, and immediate native road handoffs",
+  "model": {
+    "status": "revised-candidate-verified",
+    "sourceHash": "sha256:ea6d448740c48f763a95fe523ece0c22fd886434837ad54b9826f3b264a8675c",
+    "runtimeHash": "sha256:6c7292cb47104a7821d64c0786ed7aabe3b996af972f1efee99345354b1443e6",
+    "fixture": ".artifacts/structure-final-reviews/chennai-kathipara-interchange/kathipara_interchange_candidate",
+    "levels": [
+      {
+        "name": "skyline",
+        "triangles": 588,
+        "hash": "sha256:28805e8dda40d6d9b0c04e2e49a9be940eba0981be07b55852aca310040f9ca6"
+      },
+      {
+        "name": "district",
+        "triangles": 2320,
+        "hash": "sha256:c59ecaf144f454a3a3573c7cd0b9d350b034ad855b9eea7ae350cad3b822bb29"
+      },
+      {
+        "name": "street",
+        "triangles": 8798,
+        "hash": "sha256:cb04d006da6f995856d05ca71ee9d667b2d3239f9165b624b17ceea9395c8cbe"
+      },
+      {
+        "name": "closeup",
+        "triangles": 11948,
+        "hash": "sha256:771cf93c76e0d70ab2bbabfd35dfb1e9faf8aeb5bda2cbb468e062d0ddc4228c"
+      }
+    ],
+    "sceneSimulationHash": "sha256:30c859bd2426ec00c8fe630f9daa90c2c9d37c7863e43ea7c14eeed72b7d9756"
+  },
+  "canonicalPlacement": "content/earth/source/placements/tf/tf3/kathipara.interchange.json",
+  "placement": {
+    "testedCandidate": ".artifacts/structure-final-reviews/chennai-kathipara-interchange/trial-joins.json",
+    "candidateHash": "sha256:4cb99741cb371093959382cc687b3ebf65ea018ca75883d6e5d1d000aa05d2b8",
+    "anchor": [
+      80.20379646902504,
+      13.007494463564896
+    ],
+    "heading": 0.10082417663814243,
+    "datum": "sea-level",
+    "elevation": 11.9,
+    "draftOffsetMeters": 26.68930126017231
+  },
+  "map": {
+    "source": "Retained Protomaps 2026-12-08 and Mapzen terrain packages",
+    "vectorHash": "sha256:74a3bd08b784676877714f0bf6353bf3ac42022460dc4c70c06a2922e5e5f51d",
+    "demHash": "sha256:70eb0def1b8d87dde9da3656ef2635927928ef3ce66f758134af1cdfcad07ec2",
+    "tile": {
+      "level": 15,
+      "x": 23684,
+      "z": 15189
+    },
+    "matchedOwnedBridgePaths": 9,
+    "ownedRoadIds": [
+      35184395730580,
+      35184399858060,
+      35184400156060,
+      35184400160640,
+      35184400166804,
+      35184603480690
+    ],
+    "retainedNonownedPaths": 249,
+    "retainedMetroIds": [
+      35184419442830,
+      35184450409020
+    ],
+    "retainedMetroPaths": 4,
+    "baselineAuditHash": "sha256:77fa78ee91ab255e179b0ebade1d19e7843003e9c1aed6656980f784870e572a",
+    "joinedAuditHash": "sha256:42dcad16754502369fac74a88d04da6a1f1cb5cf7b0a3330b6278e3d835454f1",
+    "independentBareEarthHash": "sha256:e63a3bf13fc266d2d195a76122b9490cc59846b6774233af9d7670a3dc00d3b3"
+  },
+  "roadHandoffs": [
+    {
+      "name": "southbound GST upper approach",
+      "local": [
+        -274.992,
+        239.363
+      ],
+      "absoluteHeight": 16.63,
+      "rawHeight": 16.246,
+      "originalInferred": [
+        46.724
+      ],
+      "sourceApproachIds": [
+        35185184768797
+      ],
+      "mask": [
+        [
+          -276.78331,
+          240.9839
+        ],
+        [
+          -275.172,
+          239.183
+        ],
+        [
+          -274.812,
+          239.183
+        ],
+        [
+          -274.812,
+          239.543
+        ],
+        [
+          -275.85979,
+          241.61756
+        ]
+      ],
+      "correctedNativeHeights": [
+        16.63
+      ]
+    },
+    {
+      "name": "westbound lower arterial",
+      "local": [
+        209.812,
+        11.201
+      ],
+      "absoluteHeight": 10.753,
+      "rawHeight": 10.443,
+      "originalInferred": [
+        38.076
+      ],
+      "sourceApproachIds": [
+        35184395730888
+      ],
+      "mask": [
+        [
+          209.632,
+          11.021
+        ],
+        [
+          212.20644,
+          10.88041
+        ],
+        [
+          212.09369,
+          11.99472
+        ],
+        [
+          209.632,
+          11.381
+        ]
+      ],
+      "correctedNativeHeights": [
+        10.753
+      ]
+    },
+    {
+      "name": "westbound lower arterial",
+      "local": [
+        -158.69,
+        0.238
+      ],
+      "absoluteHeight": 16.408,
+      "rawHeight": 16.098,
+      "originalInferred": [
+        45.379
+      ],
+      "sourceApproachIds": [
+        35185685743416
+      ],
+      "mask": [
+        [
+          -161.10502,
+          0.29932
+        ],
+        [
+          -160.87314,
+          -0.79641
+        ],
+        [
+          -158.51,
+          0.058
+        ],
+        [
+          -158.51,
+          0.418
+        ],
+        [
+          -158.87,
+          0.418
+        ]
+      ],
+      "correctedNativeHeights": [
+        16.408
+      ]
+    },
+    {
+      "name": "northwest-to-east lower connector",
+      "local": [
+        -68.913,
+        -106.768
+      ],
+      "absoluteHeight": 15.99,
+      "rawHeight": 15.908,
+      "originalInferred": [
+        45.185
+      ],
+      "sourceApproachIds": [
+        35185685742110
+      ],
+      "mask": [
+        [
+          -71.22077,
+          -107.48234
+        ],
+        [
+          -70.6506,
+          -108.44635
+        ],
+        [
+          -68.733,
+          -106.948
+        ],
+        [
+          -68.733,
+          -106.588
+        ],
+        [
+          -69.093,
+          -106.588
+        ]
+      ],
+      "correctedNativeHeights": [
+        15.99
+      ]
+    },
+    {
+      "name": "GST northbound and northwest loop",
+      "local": [
+        -288.909,
+        232.399
+      ],
+      "absoluteHeight": 16.14,
+      "rawHeight": 16.022,
+      "originalInferred": [
+        46.464,
+        46.464,
+        46.093
+      ],
+      "sourceApproachIds": [
+        35184399858050,
+        35184395730580
+      ],
+      "mask": [
+        [
+          -290.69311,
+          234.02782
+        ],
+        [
+          -289.5999,
+          230.0841
+        ],
+        [
+          -288.48167,
+          230.02129
+        ],
+        [
+          -288.729,
+          232.579
+        ],
+        [
+          -289.76679,
+          234.65738
+        ]
+      ],
+      "correctedNativeHeights": [
+        16.14,
+        16.14
+      ]
+    },
+    {
+      "name": "GST northbound and northwest loop",
+      "local": [
+        229.684,
+        -0.24
+      ],
+      "absoluteHeight": 11.09,
+      "rawHeight": 10.7,
+      "originalInferred": [
+        36.912
+      ],
+      "sourceApproachIds": [
+        35185685742837
+      ],
+      "mask": [
+        [
+          229.504,
+          -0.42
+        ],
+        [
+          231.95486,
+          -1.0642
+        ],
+        [
+          232.08251,
+          0.0485
+        ],
+        [
+          229.504,
+          -0.06
+        ]
+      ],
+      "correctedNativeHeights": [
+        11.09
+      ]
+    },
+    {
+      "name": "Inner Ring Road southbound main deck",
+      "local": [
+        69.828,
+        -524.335
+      ],
+      "absoluteHeight": 12.64,
+      "rawHeight": 12.551,
+      "originalInferred": [
+        19.787
+      ],
+      "sourceApproachIds": [
+        35185450199017
+      ],
+      "mask": [
+        [
+          69.648,
+          -524.515
+        ],
+        [
+          70.01629,
+          -526.74345
+        ],
+        [
+          71.08223,
+          -526.3997
+        ],
+        [
+          70.008,
+          -524.155
+        ],
+        [
+          69.648,
+          -524.155
+        ]
+      ],
+      "correctedNativeHeights": [
+        12.64
+      ]
+    },
+    {
+      "name": "Inner Ring Road northbound main deck",
+      "local": [
+        57.902,
+        -524.957
+      ],
+      "absoluteHeight": 12.24,
+      "rawHeight": 11.891,
+      "originalInferred": [
+        19.954
+      ],
+      "sourceApproachIds": [
+        35185685745189
+      ],
+      "mask": [
+        [
+          57.722,
+          -525.137
+        ],
+        [
+          58.0895,
+          -527.36552
+        ],
+        [
+          59.15555,
+          -527.02212
+        ],
+        [
+          58.082,
+          -524.777
+        ],
+        [
+          57.722,
+          -524.777
+        ]
+      ],
+      "correctedNativeHeights": [
+        12.24
+      ]
+    }
+  ],
+  "remainingGradeErrors": [
+    {
+      "id": 35184399531952,
+      "name": "Binny Road",
+      "extra": 27.857,
+      "local": [
+        -190.463,
+        -6.486
+      ]
+    },
+    {
+      "id": 35184395730580,
+      "extra": 25.874,
+      "local": [
+        -115.572,
+        -134.001
+      ]
+    },
+    {
+      "id": 35184456173480,
+      "name": "Paul Wells Road",
+      "extra": 25.874,
+      "local": [
+        -115.572,
+        -134.001
+      ]
+    },
+    {
+      "id": 35184404642777,
+      "name": "North Parade Road",
+      "extra": 25.128,
+      "local": [
+        -265.378,
+        167.519
+      ]
+    },
+    {
+      "id": 35184395730880,
+      "name": "Anna Salai (Mount Road)",
+      "extra": 25.023,
+      "local": [
+        255.415,
+        -3.192
+      ]
+    },
+    {
+      "id": 35184395730580,
+      "extra": 24.866,
+      "local": [
+        255.415,
+        -3.192
+      ]
+    },
+    {
+      "id": 35185508467580,
+      "extra": 22.384,
+      "local": [
+        164.538,
+        30.89
+      ]
+    },
+    {
+      "id": 35185454574490,
+      "name": "Anna Salai (Mount Road)",
+      "extra": 21.794,
+      "local": [
+        298.93,
+        -8.439
+      ]
+    },
+    {
+      "id": 35184395730580,
+      "extra": 18.325,
+      "local": [
+        -141.145,
+        176.578
+      ]
+    },
+    {
+      "id": 35184395730880,
+      "name": "Anna Salai (Mount Road)",
+      "extra": 18.099,
+      "local": [
+        353.966,
+        11.164
+      ]
+    },
+    {
+      "id": 35184404890580,
+      "extra": 17.615,
+      "local": [
+        100.216,
+        30.816
+      ]
+    },
+    {
+      "id": 35185508467580,
+      "extra": 15.77,
+      "local": [
+        -143.451,
+        118.449
+      ]
+    }
+  ],
+  "observations": [
+    "The Dec 8 archive and confirmed aerial traces identify four cloverleaf loops carried by nine elevated road paths. The draft anchor was displaced by 26.69 m. The corrected candidate uses the actual crossing and the measured east–west approach axis.",
+    "Two settled exact native captures checked the candidate with the short connector correction. The eight direct handoffs use 10.75–16.63 m at their exact 2.35 m joints. Road masks affect the six owned elevated IDs and the explicitly named short approach fragments. The four current Phase I railway paths and unrelated local layout remain native.",
+    "The settled aerial still shows tall retaining walls on the regional native roads next to the junction. The west connection meets the lowered local road, while other raised city streets remain plainly visible in the same scene. The native rail structures also retain their inferred heights. The current vector snapshot contains no independent Phase II active rail geometry at this junction."
+  ],
+  "dependency": {
+    "cause": "World Explorer computes bridge and approach grades before applying the landmark road replacement. The local exact joins regenerate directly connected short fragments. More distant ground approaches retain profiles originally pushed up by the now-replaced bridge graph. Standard-map grades remain implausible when the inherited profiles extend outside the local repair.",
+    "relevantRuntime": [
+      "packages/terrain/src/road-grading.ts",
+      "packages/terrain/src/grade-separation.ts",
+      "packages/worldgen-earth/src/client/structure-geometry.ts",
+      "packages/worldgen-earth/src/client/structure-approaches.ts"
+    ],
+    "boundedProof": "After the candidate, the approximate difference between rendered approach profile and raw terrain still reaches 27.857 m on Binny Road, 25.874 m at Paul Wells Road, 25.128 m on North Parade Road and 25.023 m on Anna Salai. The CPU audit records their source IDs and local coordinates."
+  },
+  "conditionForApproval": "Recompute stale grades on the affected native approach graph after replacing the six road-owned bridge records, or provide a bounded source-grade override that preserves the same transportation identities. Then recheck the adjacent city streets, the four loop ramps, the two major approaches and independent metro in a settled native scene.",
+  "references": [
+    "https://chennaimetrorail.org/technology/construction/",
+    "https://chennaimetrorail.org/wp-content/uploads/2024/04/CMRL-Newsletters-Dec-2021.pdf#page=2",
+    "https://chennaimetrorail.org/wp-content/uploads/2026/11/Press-Release-23.11.2026-English.pdf",
+    "https://doi.org/10.5281/zenodo.15645631"
+  ],
+  "app": "World Explorer WebGL",
+  "frames": [
+    {
+      "name": "full-cloverleaf-from-southeast",
+      "proof": ".artifacts/structure-final-reviews/chennai-kathipara-interchange/native-joins/full-cloverleaf-from-southeast.png",
+      "imageHash": "sha256:71147a3e31a9e4d76f14915395ee1a4e3e8c964a69f2287e1eccb6d8c0753ac7",
+      "camera": "Kathipara Interchange exact native review · Camera\nLat 13.0055585° · Lon 80.2063234° (WGS84)\nAltitude 249.00 m · Heading 309.4°\nYaw -2.45353 rad · Pitch -0.51927 rad",
+      "adapter": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "renderedTiers": {
+        "closeup": 1
+      }
+    },
+    {
+      "name": "lower-west-connection",
+      "proof": ".artifacts/structure-final-reviews/chennai-kathipara-interchange/native-joins/lower-west-connection.png",
+      "imageHash": "sha256:4bdca957994e95733b6d623f89b32b3aca250549d4bbb79a0e7a1eef3d5aa931",
+      "camera": "Kathipara Interchange exact native review · Camera\nLat 13.0070449° · Lon 80.2022585° (WGS84)\nAltitude 25.00 m · Heading 55.2°\nYaw -0.60792 rad · Pitch -0.16049 rad",
+      "adapter": "ANGLE (AMD, AMD Radeon AI PRO R9700 (0x00007551) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "renderedTiers": {
+        "closeup": 1
+      }
+    }
+  ]
+}

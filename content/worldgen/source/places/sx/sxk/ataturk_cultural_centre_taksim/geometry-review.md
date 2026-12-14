@@ -1,16 +1,14 @@
 # Atatürk Cultural Centre geometry review
 
-Reviewed December 1, 2026. I inspected the full Taksim frontage, square-facing opera globe, attached cultural wing and all four runtime variants. The deep slate grid frames the red ceramic globe, and the offset low wing is visible in the wider oblique. The frontage uses an open grid to preserve a view into the lobby in the portable review.
+The surveyed Taksim frontage fixes the 55.97 m pale limestone portal, recessed blue-gray glass and staggered silver and bronze screen. The reconstructed foyer shows the red ceramic opera ellipsoid behind the glazing. Its 39.5 m diameter and 27.5 m full height follow the published engineering study, with part of the ellipsoid below the public level. The visible Taksim portal is 25 m high. The rear fly tower rises to about 37.6 m, scaled from the section. The four mapped Culture Street blocks step down across planted roofs toward Mete Caddesi. [Architect project and photographs](https://www.tabanlioglumurat.com/project/new-ataturk-cultural-center), [ground floor plan](https://www.archdaily.com/996635/ataturk-cultural-center-tabanlioglu-architects/63ee70e42b866c5f7b28cd0d-ataturk-cultural-center-tabanlioglu-architects-plan), and [engineering section](https://dergipark.org.tr/tr/download/article-file/4351196#page=12).
+
+The native cutout covers the named opera hall, four linked structures and the explicitly demolished old canopy. The short terrain adjustment seats the Taksim glazing and stone threshold in retained Mapzen grade. The projected art gallery spans a paved public passage. One exact local service-road fragment is clipped from that passage; the other seventeen lines grouped under the same vector identifier and all other routes are preserved. Three bounded pavers preserve Gezi Park, normal street geometry, and the eastern service drive. [Native placement evidence](native-placement-review.json).
 
 | Runtime level | Triangles |
 | --- | ---: |
-| Skyline | 600 |
-| District | 1,216 |
-| Street | 2,004 |
-| Closeup | 3,108 |
+| Skyline | 868 |
+| District | 3,234 |
+| Street | 8,702 |
+| Closeup | 11,510 |
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-The named building and square-facing exterior support draft geo placement. Native footprint correspondence, plaza elevations and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:e3b95ad733ef34687685a5a5eb47fbbb26d69930def9d2d7d1a8f698d44a67ea`.
+Deterministic regeneration, the canonical imported asset and all four runtime LOD hashes passed. The scene validated and ran 30 headless ticks. Four settled World Explorer views cover the front, Culture Street passage, stepped roofs and the independent street context.

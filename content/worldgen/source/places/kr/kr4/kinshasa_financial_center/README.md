@@ -1,5 +1,5 @@
 # Kinshasa Financial Center
 
-Original exterior of the twin finance and budget towers in Gombe. Layered blue curtain walls and pale vertical frames rise from a low glazed podium and formal forecourt. The adjoining Congress Center is outside this bundle.
+The Ministry of Finance and Ministry of Budget towers frame a glazed public atrium in Gombe, with two lower government wings and a public fountain across Place de l’Indépendance.
 
-Run `node content/worldgen/source/places/kr/kr4/kinshasa_financial_center/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+The deterministic recipe generates four exterior detail levels. The [native placement review](native-placement-review.json) records the fitted footprints, local elevation evidence, and settled World Explorer proof.

@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 116.66,
-    "latitude": 23.3436
+    "longitude": 116.66003784665386,
+    "latitude": 23.34386328125
   },
-  "visualBrief": "Twin tapered diamond concrete pylons, pale yellow fan stays and a thin red-edged composite deck, with short concrete end spans adjoining the 518 m main channel.",
+  "visualBrief": "Pale diamond pylons with a mid-height tie beam, yellow fan stays and a dark blue-grey box girder with rust-red rails over the central 518 m crossing.",
   "size": [
-    43.880001068115234,
+    917.4294128417969,
     148.69999998807907,
-    910.2999877929688
+    43.880001068115234
   ],
   "actualBounds": {
     "min": [
-      -21.940000534057617,
+      -455.1499938964844,
       -0.699999988079071,
-      -455.1499938964844
+      -21.940000534057617
     ],
     "max": [
-      21.940000534057617,
+      462.2794189453125,
       148,
-      455.1499938964844
+      21.940000534057617
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the approximate southeast direction toward the Nanbin Road approach.",
-    "origin": "Main span center at provisional sea level"
+    "front": "+X follows the road from the old city toward Nanbin Road; +Z faces west across the bay.",
+    "origin": "Mean center of the two main pylons at the scene water datum."
   },
   "sourceFacts": {
     "openedYear": 1999,
@@ -68,68 +68,73 @@
     "https://trid.trb.org/View/722270",
     "https://www.newton.com.tw/wiki/汕頭礐石大橋",
     "https://commons.wikimedia.org/wiki/File:Queshi_Bridge,_Shantou_City_(82712).jpg",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://www.cbridge.com.cn/newsinfo/6071093.html",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://touch.travel.qunar.com/comment/10084115524",
+    "https://commons.wikimedia.org/wiki/File:Queshi_Bridge_-_panoramio.jpg",
+    "https://build.protomaps.com/20261208.pmtiles"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      116.66,
-      23.3436
+      116.66003784665386,
+      23.34386328125
     ],
-    "heading": 0.7853981633974483,
+    "heading": -1.4740823875932068,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Queshi_Bridge",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The published bridge point and route direction establish an approximate corridor pose. The actual pylon midpoint and line, real approach connections, water datum and native appearance remain pending."
+    "source": "https://www.cbridge.com.cn/newsinfo/6071093.html",
+    "orientationPolicy": "registered-aerial-and-mapped-centerlines",
+    "note": "Aerial pylon centers and the median of the two mapped road centerlines place the 906 m main unit and short south deck join. The outer approach viaducts, nearby park and docks stay mapped."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Scope is the 906 m river unit. The approach viaducts and interchanges beyond the 47 m end spans are outside the asset.",
-    "The center point and corridor description cannot resolve surveyed individual pylon coordinates, exact deck profiles or bank relief."
+    "The authored bridge covers the 906 m main river unit and the first 9.25 m of the south join. The outer viaducts and interchanges remain map geometry.",
+    "The public dimensions set the main-span length and tower height. Exact vertical road profile, small fixtures and inscription are exterior medium-fi approximations."
   ],
   "qaCameras": [
     {
-      "name": "queshi-main-span",
+      "name": "main-river-crossing",
       "position": [
-        760,
-        219,
-        272
+        -75,
+        177,
+        545
       ],
       "lookAt": [
         0,
-        43,
+        47,
         0
       ],
-      "fov": 50
+      "fov": 54
     },
     {
       "name": "diamond-and-fans",
       "position": [
-        171,
-        64,
-        116
+        75,
+        51,
+        -232
       ],
       "lookAt": [
-        0,
-        46,
-        -91
+        200,
+        78,
+        0
       ],
-      "fov": 57
+      "fov": 54
     },
     {
-      "name": "steel-concrete-transition",
+      "name": "road-deck-and-portal",
       "position": [
-        143,
-        95,
-        -492
+        -415,
+        43,
+        -6
       ],
       "lookAt": [
-        0,
-        57,
-        -314
+        -192,
+        58,
+        0
       ],
-      "fov": 57
+      "fov": 58
     }
   ],
   "runtimeLodOverlay": {
@@ -209,10 +214,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4552,
-    "vertices": 9880,
+    "triangles": 6760,
+    "vertices": 14080,
     "materials": 3,
-    "bytes": 412628,
-    "sha256": "sha256:c5ab2b669d36b72f2278c4c0d459589cf70ccc41da7d0f9cfa2e3273d4b49af0"
+    "bytes": 590332,
+    "sha256": "sha256:8487f12f9b7c029787b4c7a95829f0b169e39dfc82dc077a0e3fc2c38c92fbd9"
   }
 }

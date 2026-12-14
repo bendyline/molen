@@ -13,15 +13,18 @@
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
+    "origin": "5.62 m in the reviewed Newlyn datum, based on the independent upper Stratford Walk branch",
     "note": "Local +Z runs northwest toward the Stratford City Bridge principal public approach."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 45,
+    "architecturalHeightMeters": 32.085,
     "roofLengthMeters": 160,
     "roofMaxWidthMeters": 80,
     "roofSupports": 3,
-    "legacyGlazingYear": 2013
+    "legacyGlazingYear": 2013,
+    "measuredRoofCrestMetersOD": 37.705,
+    "measuredEntranceDeckMetersOD": 13.64,
+    "measuredUnderDeckTerrainMetersOD": 6.02
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -32,7 +35,7 @@
     "https://whc.unesco.org/en/list/488/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -0.01058936119,
       51.54015629619
@@ -41,7 +44,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1169737833",
     "sourceDocument": "site-reference.json",
-    "note": "ZHA marks the twin roof supports and main bridge approach on the northwest end. Stratford station PMTiles identifies the same Aquatics Centre way. The coarse adjacent terrain grid indicates a pronounced grade difference from bridge-side approach to the southeast. The model has an approximate stepped podium with separate approach and toe levels."
+    "note": "The original Aquatics Centre stands against the independently elevated F10 Stratford Walk. The Environment Agency surface survey places the venue branch near 13.64 mOD, 7.63 m above surveyed bare earth. The new public landing follows that separate approach and joins the surviving named walkway. The original roof footprint is the only building replacement."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,13 +87,20 @@
             "slot": "window",
             "metallic": 0.21,
             "roughness": 0.27
+          },
+          "canopy": {
+            "localRef": "palette:#ffffff",
+            "name": "elevated planter foliage",
+            "slot": "trim",
+            "metallic": 0,
+            "roughness": 0.95
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "Exterior preview. Architectural and landscape details are selectively reconstructed.",
     "Geographic footprint, grade and map collision remain pending."
@@ -143,20 +153,20 @@
     "optimize": false
   },
   "size": [
-    80,
-    52.957470417022705,
-    160
+    87.7509994506836,
+    33.20765244960785,
+    175.37999725341797
   ],
   "actualBounds": {
     "min": [
-      -40,
-      -7.957470417022705,
-      -80
+      -42.242000579833984,
+      -1.1226533651351929,
+      -78.5999984741211
     ],
     "max": [
-      40,
-      45,
-      80
+      45.50899887084961,
+      32.084999084472656,
+      96.77999877929688
     ]
   },
   "sharedSurfaces": [
@@ -177,10 +187,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7764,
-    "vertices": 15876,
-    "materials": 5,
-    "bytes": 667804,
-    "sha256": "sha256:093d3b532fd04d7b3e0958d940dfb3d5e715ef79f817822cd20cb40043f4015a"
+    "triangles": 14032,
+    "vertices": 28382,
+    "materials": 6,
+    "bytes": 1193684,
+    "sha256": "sha256:3b743196b1e1dc5e9490f0cd5cf251dc9f1b5de8f4925a648cd5c978fb2e627d"
   }
 }

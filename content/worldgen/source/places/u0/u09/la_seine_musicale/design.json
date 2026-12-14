@@ -3,57 +3,73 @@
   "title": "La Seine Musicale",
   "category": "concert-hall",
   "targetHeight": 45,
-  "visualBrief": "Tapered concrete island venue with planted roof terraces, a honey-colored timber-grid egg and a single dark crescent photovoltaic sail.",
+  "visualBrief": "A tapering pale concrete hull on Île Seguin with a glazed 70 m timber-grid auditorium, a curved photovoltaic sail, broad entrance steps and the landscaped Jardin Bellini.",
   "facts": [
-    "Setec identifies a 45 m exterior solar sail. The département gives an overall development around 280 m and Bouygues gives a 230 m internal public covered street.",
-    "The egg is a wood grid shell with a glass envelope, the sail moves on rails. A concrete edge follows the island."
+    "The regional planning study sets the low bank at 29 m NGF, the main forecourt and podium datum at 36 m NGF, the long roof at 54.1 m NGF and the planted hill at 60 m NGF. The solar sail reaches 81 m NGF.",
+    "HESS TIMBER construction documentation gives a 70 m by 45 m glazed timber shell, 27.5 m high. The structure has 15 horizontal rings and 42 diagonals in each direction.",
+    "The exterior sail rotates around the shell on a rail. The model captures one observed daylight position."
   ],
   "limitations": [
-    "One fixed observed solar-sail position and representative roof terrace planting are modeled.",
-    "Site geometry does not include the upstream island, bridges, riverbed, interior halls or floodwall terrain assignment."
+    "The glass reflections, roof planting and exposed timber scaling are simplified at medium fidelity.",
+    "The fixed solar-sail pose represents one photographed time of day. Interiors and the remainder of Île Seguin are outside this model."
   ],
   "cameras": [
     {
-      "name": "island-venue",
+      "name": "sail-from-the-river",
       "position": [
-        171,
-        106,
-        -214
+        149,
+        72,
+        -178
       ],
       "lookAt": [
-        0,
-        12,
-        -9
+        -8,
+        15,
+        -27
       ],
-      "fov": 47
+      "fov": 49
     },
     {
-      "name": "wood-and-solar-sail",
+      "name": "roof-garden-and-oval-shell",
       "position": [
-        158,
-        36,
-        -175
+        157,
+        151,
+        -96
       ],
       "lookAt": [
-        0,
-        18,
-        -65
+        -4,
+        10,
+        0
       ],
-      "fov": 47
+      "fov": 48
     },
     {
-      "name": "upstream-stairs",
+      "name": "main-public-approach",
       "position": [
-        -169,
-        91,
-        228
+        5,
+        10,
+        184
       ],
       "lookAt": [
         0,
-        14,
-        6
+        10,
+        121
       ],
-      "fov": 47
+      "fov": 57
+    },
+    {
+      "name": "downstream-quay",
+      "position": [
+        5,
+        8,
+        -216
+      ],
+      "lookAt": [
+        -3,
+        2,
+        -161
+      ],
+      "fov": 56
     }
-  ]
+  ],
+  "state": "preview"
 }

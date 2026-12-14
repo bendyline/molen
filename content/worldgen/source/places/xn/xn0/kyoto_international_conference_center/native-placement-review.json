@@ -1,0 +1,157 @@
+{
+  "status": "approved-preview",
+  "reviewedOn": "2026-12-11",
+  "asset": "molen.worldgen.structure.kyoto_international_conference_center",
+  "sourceHash": "sha256:48ae5cba6a60a2882ae7575df9e532862ecd3a1c9a23552df36a4abd6f52c95b",
+  "runtimeHash": "sha256:97d3ce3a727283b40765975b5fe2b8dcc92f7d16788b30bef649c2b6fbab11b6",
+  "runtimeLevels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:2f5b29c5d99e3c7f55029a54e5b4603ec393477e370c47eb7bdf3484e6fbc174",
+      "triangles": 976,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "hash": "sha256:dd97800574cc6c1b671b7fe1c8dc7fe3f97d25cf52f9b9d22e9bb5f81d3cf177",
+      "triangles": 2708,
+      "drawCalls": 6
+    },
+    {
+      "name": "street",
+      "hash": "sha256:15116dc9b1c8faeccd34bd27b0f5a43ec90f659889962b9d627396d2fbbc736c",
+      "triangles": 6876,
+      "drawCalls": 6
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:8f3521adc89d322407857a79d723a304fdcd9fb6df7a7038d09e6b6ead992c73",
+      "triangles": 6876,
+      "drawCalls": 6
+    }
+  ],
+  "placement": {
+    "anchor": [135.7831460237503, 35.061083915733846],
+    "heading": -0.8625,
+    "datum": "sea-level",
+    "elevation": 92.25,
+    "reviewedHash": "sha256:896ec9c3804c16a4166a5a00bda8d3ae48c6c87fb995752ca014cf7bd29d7691",
+    "runtimeRecordHash": "sha256:4e41d73dd5dbdc100d903ae508c7d6bb31a77b9960f9a2ea58b1ae7000335d70"
+  },
+  "evidence": {
+    "vectorArchive": "sha256:b22f48d808321085ce9e111aae349041faa673fe3992369e93ae215c9fb2d4be",
+    "terrainArchive": "sha256:dee30ce7cd5c97cc710cd25dc80ccc87aadbd83b14503613f24ca2e9ba7974cc",
+    "gsiElevation": {
+      "url": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28743/12972.png",
+      "tileHash": "sha256:3885e42ea5b0425e9e686819aafcf76c0b62f754e54fd57fe6419bb9f2075d89",
+      "datum": "GSI DEM5A national vertical datum, m"
+    },
+    "plateau": {
+      "url": "https://assets.cms.plateau.reearth.io/assets/c8/4c6540-2bcf-4773-b21d-74ad2d9f1ba1/26100_kyoto-shi_city_2025_citygml_1_op/udx/bldg/52354672_bldg_6697_op.gml",
+      "tileHash": "sha256:81a2487046c60ffe25854c6639883adbb2a83631b2ad03578be4a0ef9b25215d",
+      "datum": "EPSG:6697 (JGD2011 + JGD2011 height)",
+      "buildings": [
+        {
+          "municipalId": "26100-bldg-272186",
+          "baseAbsolute": 92.224,
+          "publishedHeight": 27.8,
+          "lod1RoofAbsolute": 106.697
+        },
+        {
+          "municipalId": "26100-bldg-272190",
+          "baseAbsolute": 92.323,
+          "publishedHeight": 19.3,
+          "lod1RoofAbsolute": 103.79899999999999
+        }
+      ]
+    },
+    "retainedTiles": [
+      {
+        "address": {
+          "level": 15,
+          "x": 28743,
+          "z": 12972
+        },
+        "replacedNativeBuildings": [52776559766841],
+        "preservedIndependentBuildings": 583
+      }
+    ],
+    "transportationAndWaterGeometryUnchanged": true
+  },
+  "approaches": {
+    "siteGrades": "sha256:be138a8eeab65854243c60e71079c483983d34f9bf2a67a39b51efcf927ea157",
+    "paving": "sha256:f5205a112b9b1ff30ccb72fb76d140cea8e2b7f793a186020b35949c4e5a93d0",
+    "upperWestGradeMeters": 95.952,
+    "upperWestSillMeters": 96.11,
+    "annexGradeMeters": 92.506,
+    "annexSillMeters": 92.6,
+    "transportationSamples": 9298,
+    "waterBoundarySamples": 1977,
+    "publicTakaragaikeBoundarySamplesUnchanged": 911,
+    "maximumModeledPublicRoadGroundCorrectionMeters": 10.414,
+    "evidence": "GSI dry elevations correct roof and tree return heights around the campus drive and approaches. The public lake remains outside the correction. Under mapped garden ponds, nearby dry GSI banks constrain missing ground readings."
+  },
+  "captures": [
+    {
+      "name": "takaragaike-and-garden-elevation",
+      "imageHash": "sha256:a45f88ee6913973b4ac2648d0f8d2f6da8bd68f2b36ea7632ae4f8db35bfe9cf",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6876,
+      "groundRangeMeters": [91.877, 95.881],
+      "observation": "Flat raised bands above the folded concrete forms give the original main building its long garden-side profile. Attached Annex roof and the public lake are distinct."
+    },
+    {
+      "name": "west-court-and-folded-concrete",
+      "imageHash": "sha256:7be1530e48c54e0098c3292a1d788612d3d554bdcbb45a23af48946380720846",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6876,
+      "groundRangeMeters": [92.098, 95.952],
+      "observation": "Boxed eaves and paired concrete bracing frame the upper entrance court. The arrival shelter follows the edge of the retained drive."
+    },
+    {
+      "name": "covered-main-entrance",
+      "imageHash": "sha256:391f5fbd6edf2dd1d49244414c3fcabe96598cda06a006edadb9718951477873",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6876,
+      "groundRangeMeters": [93.712, 95.952],
+      "observation": "Model glazing and door bars read from the sheltered approach. The finished grade slopes into the pale threshold."
+    },
+    {
+      "name": "annex-low-approach",
+      "imageHash": "sha256:c2bb4f30027827fea26952e1c09773d57e63ed2b873398831a509ec50e7f94ba",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6876,
+      "groundRangeMeters": [91.877, 95.881],
+      "observation": "The fitted gray Annex and lower glazed arrival meet the paved courtyard below the upper main entrance."
+    },
+    {
+      "name": "pond-side-terrace",
+      "imageHash": "sha256:a8678cb50934c99fff83c0ddf704b662f8499f43ebd3de797014e9efc473a6d2",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6876,
+      "groundRangeMeters": [91.877, 94.824],
+      "observation": "The revised stairs and dry landing join the terrace on the side of the retained Sachigaike pond."
+    },
+    {
+      "name": "flat-roofs-and-campus-scope",
+      "imageHash": "sha256:583e8dd93b61923176efdcae0905f16db538c2eba62438877d9111091bb0098c",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6876,
+      "groundRangeMeters": [92.098, 95.96],
+      "observation": "The roof sequence and open court retain their separate limits. The independent Event Hall, New Hall, hotel and water appear in the original native map context."
+    }
+  ],
+  "limits": "The reviewed scope is the original main hall, attached Annex, west arrival and immediate terrace joints. Height tiers, rooftop fittings, glass and rail details are simplified. Survey heights are an elevation reference for this visual representation."
+}

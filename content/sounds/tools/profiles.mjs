@@ -1205,6 +1205,31 @@ const PROFILES = {
     maxDistance: 900,
     layers: boat({ engine: 'boat.inboard', size: 1.5 }),
   },
+  'boat.electric': {
+    description: 'An electric launch: a soft motor whine over its wash, no engine.',
+    cabin: { isolationDb: 0, cutoffHz: 20000 },
+    horn: 'boat.horn',
+    maxDistance: 200,
+    layers: [
+      {
+        name: 'motor',
+        sound: 'vehicle.electric.motor',
+        perspective: 'any',
+        gain: 0.3,
+        // A canal launch tops out near 3.6 m/s.
+        pitchFrom: speed([
+          [0, 0.8],
+          [4, 1.3],
+        ]),
+        gainFrom: speed([
+          [0.5, 0],
+          [1.5, 0.6],
+          [4, 1],
+        ]),
+      },
+      ...boat({}),
+    ],
+  },
   'boat.sail': {
     description: 'A sailboat: water and rigging.',
     cabin: { isolationDb: 0, cutoffHz: 20000 },
@@ -1469,6 +1494,7 @@ function railFamily(c) {
 function boatFamily(id) {
   const short = id.split('.').pop();
   if (short === 'sailboat') return 'boat.sail';
+  if (short === 'canal_launch') return 'boat.electric';
   if (['speedboat'].includes(short)) return 'boat.outboard';
   if (['fishing_boat', 'tugboat'].includes(short)) return 'boat.inboard';
   return 'boat.ship';

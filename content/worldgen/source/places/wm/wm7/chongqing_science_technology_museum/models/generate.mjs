@@ -37,6 +37,7 @@ const {
   anchor,
   heading,
   headingBasis,
+  state = 'draft',
   brief,
   facts,
   limits,
@@ -79,7 +80,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(Math.abs(min[1] - (facts.foundationY ?? 0)) < 0.01);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -120,7 +121,7 @@ await json('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z faces the public approach from Grand Theater station',
-    origin: 'Ground datum at the geographic anchor',
+    origin: 'Approximate lower street-level datum at the geographic anchor',
   },
   geometrySource:
     'Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.',
@@ -129,7 +130,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: state,
     anchor,
     heading,
     groundModelY: 0,
@@ -149,7 +150,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: state === 'preview' ? 'reviewed' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -179,7 +180,7 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [280, 0.2, 280] },
+        transform: { pos: [0, -0.11, -38], rot: [0, 0, 0, 1], scale: [275, 0.2, 320] },
         renderable: {
           kind: 'primitive',
           ref: 'box',
@@ -234,6 +235,7 @@ await json('source.json', {
         'reference-rights/sources.json',
         'preview.png',
         'review.md',
+        'native-placement-review.json',
         ...(previous?.files.documents ?? []),
       ]),
     ],

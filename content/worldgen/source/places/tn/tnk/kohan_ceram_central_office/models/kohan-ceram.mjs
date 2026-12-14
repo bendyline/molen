@@ -24,40 +24,60 @@ const frame = rgb('585653');
 const glass = ['455658', '4e5f5d', '687978', '546263', '6a7168'].map(rgb);
 const green = ['6c7852', '626e47', '75885a', '566347'].map(rgb);
 
-const halfX = 6.85;
-const halfZ = 7.35;
-const screenBottom = 0.39;
-const screenTop = 23.81;
+const halfX = 7.49;
+const halfZ = 5.2;
+const screenBottom = 0.28;
+const roofLevel = 21.44;
+const screenTop = 21.98;
+const highTop = 24.76;
+const highScreenEnd = -1.58;
+const highScreenDepth = -0.48;
 const rightCorner = [halfX, halfZ];
 const ring = [[-halfX, halfZ], rightCorner, [halfX, -halfZ], [-halfX, -halfZ]];
 const facadePlans = [
   {
     face: wallFace(ring[0], ring[1]),
     openings: [
-      [3.22, 8.25, screenBottom, 4.56, 2.8, 'entry'],
-      [2.18, 5.32, 6.3, 10.5, 1.55, 'plant'],
-      [9.42, 12.01, 9.8, 13.46, 0.94, 'glass'],
-      [6.18, 9.82, 14.23, 18.95, 1.28, 'plant'],
-      [2.95, 5.52, 19.9, 22.05, 0.82, 'glass'],
+      [5.47, 6.98, screenBottom, 3.22, 2.06, 'entry'],
+      [9.06, 9.77, 3.37, 6.34, 1.35, 'plant'],
+      [10.38, 14.32, 3.73, 6.18, 0.84, 'glass'],
+      [5.31, 5.95, 5.1, 10.03, 1.24, 'plant'],
+      [7.4, 7.98, 11.25, 16.47, 1.4, 'plant'],
+      [10.36, 10.99, 11.14, 13.35, 0.98, 'plant'],
+      [12.93, 13.56, 14.78, 19.85, 1.18, 'plant'],
+    ],
+    bands: [
+      [0.63, 2.86, 2.65, 4.64], [5.44, 9.1, 4.16, 6.23],
+      [0.7, 4.87, 6.03, 9.88], [6.74, 9.73, 8.46, 10.02], [10.9, 14.63, 7.86, 9.92],
+      [0.7, 2.65, 9.98, 11.98], [3.47, 7.4, 11.35, 13.39], [8.2, 10.02, 11.4, 13.31], [11.29, 13.75, 11.39, 13.4],
+      [0.7, 2.62, 13.33, 15.34], [3.55, 4.89, 14.79, 16.47], [8.21, 9.93, 14.85, 16.5], [10.37, 12.93, 14.88, 16.53], [13.56, 14.83, 14.86, 16.56],
+      [0.7, 2.59, 16.82, 18.73], [3.69, 5.22, 18.16, 19.91], [5.66, 6.59, 18.19, 19.92], [6.97, 9.77, 18.14, 19.91], [13.56, 14.74, 18.19, 19.9],
     ],
   },
   {
     face: wallFace(ring[1], ring[2]),
     openings: [
-      [1.38, 4.58, screenBottom, 3.61, 1.24, 'glass'],
-      [7.95, 11.5, 5.3, 9.94, 1.74, 'plant'],
-      [2.45, 5.42, 10.85, 14.85, 1.29, 'glass'],
-      [9.1, 12.76, 15.45, 18.52, 1.35, 'plant'],
-      [3.31, 6.31, 19.1, 22.23, 1.02, 'glass'],
+      [1.5, 4.35, 4.17, 6.94, 0.74, 'glass'],
+      [5.63, 9.68, 4.11, 6.92, 0.9, 'plant'],
+      [0.01, 0.68, 11.64, 13.8, 1.03, 'plant'],
+      [0.94, 1.66, 15.32, 17.33, 1.05, 'plant'],
+      [9.01, 9.82, 15.38, 17.36, 1.2, 'plant'],
+      [1.9, 2.66, 18.65, 20.36, 0.89, 'plant'],
+    ],
+    bands: [
+      [5.63, 9.68, 0.95, 3.93], [1.5, 4.65, 7.32, 9.51], [5.42, 9.75, 7.32, 9.51],
+      [0.77, 1.86, 11.65, 13.8], [2.12, 4.43, 11.64, 13.8], [5.61, 9.32, 11.65, 13.82],
+      [1.76, 4.54, 15.34, 17.36], [5.7, 8.89, 15.36, 17.36],
+      [0.52, 1.84, 18.63, 20.4], [2.84, 4.75, 18.64, 20.38], [5.56, 9.71, 18.62, 20.37],
     ],
   },
 ];
 
 const detail = {
   skyline: { columns: 0, rows: 0, rings: 0, revealDetail: false },
-  district: { columns: 8, rows: 18, rings: 4, revealDetail: false },
-  street: { columns: 15, rows: 38, rings: 4, revealDetail: true },
-  closeup: { columns: 22, rows: 60, rings: 8, revealDetail: true },
+  district: { columns: 8, rows: 16, rings: 4, revealDetail: false },
+  street: { columns: 19, rows: 39, rings: 8, revealDetail: true },
+  closeup: { columns: 38, rows: 80, rings: 8, revealDetail: true },
 };
 
 function plane(out, slot, F, a, b, y0, y1, d, tint) {
@@ -114,12 +134,14 @@ function perforatedBrick(out, F, a, b, bottom, top, tint, shape, beveled) {
 function plantedReveal(out, F, a, b, y, recess, fine) {
   const near = -0.57;
   const far = -recess + 0.18;
-  fbox(out, 'masonry', F, a + 0.27, b - 0.31, y + 0.12, y + 0.48, far, near, deepClay);
-  const clumps = fine ? 7 : 3;
+  const inset = Math.min(0.27, (b - a) * 0.2);
+  fbox(out, 'masonry', F, a + inset, b - inset, y + 0.12, y + 0.48, far, near, deepClay);
+  const clumps = b - a < 1 ? 1 : fine ? 7 : 3;
+  const plantedWidth = b - a - 2 * inset;
   for (let i = 0; i < clumps; i++) {
-    const t0 = a + 0.42 + ((b - a - 0.92) * i) / clumps;
-    const t1 = t0 + (b - a - 0.92) / clumps + 0.07;
-    const h = 0.43 + ((i * 3) % 5) * 0.13;
+    const t0 = a + inset + (plantedWidth * i) / clumps;
+    const t1 = t0 + (plantedWidth * 0.88) / clumps;
+    const h = (clumps === 1 ? 1.29 : 0.43) + ((i * 3) % 5) * 0.13;
     const front = near - 0.14 - (i % 3) * 0.08;
     fbox(
       out,
@@ -140,11 +162,12 @@ function drawReveal(out, F, opening, fine) {
   const [a, b, y0, y1, recess, kind] = opening;
   const back = -recess;
   const d = kind === 'entry' ? 0.05 : 0;
+  const floor = kind === 'entry' ? 0.02 : y0;
   const at = (u, y, z = d) => F.P(u, y, z);
-  quad4(out, 'masonry', at(a, y0), at(a, y0, back), at(a, y1, back), at(a, y1), deepClay);
-  quad4(out, 'masonry', at(b, y0, back), at(b, y0), at(b, y1), at(b, y1, back), clay[0]);
+  quad4(out, 'masonry', at(a, floor), at(a, floor, back), at(a, y1, back), at(a, y1), deepClay);
+  quad4(out, 'masonry', at(b, floor, back), at(b, floor), at(b, y1), at(b, y1, back), clay[0]);
   quad4(out, 'masonry', at(a, y1), at(a, y1, back), at(b, y1, back), at(b, y1), deepClay);
-  quad4(out, 'masonry', at(a, y0), at(b, y0), at(b, y0, back), at(a, y0, back), clay[3]);
+  quad4(out, 'masonry', at(a, floor), at(b, floor), at(b, floor, back), at(a, floor, back), clay[3]);
 
   const panels = fine ? 4 : 1;
   for (let i = 0; i < panels; i++) {
@@ -164,26 +187,30 @@ function drawReveal(out, F, opening, fine) {
     if (i > 0) plane(out, 'metal', F, x0 - 0.031, x0 + 0.031, y0, y1, back + 0.035, frame);
   }
   if (kind === 'entry') {
-    for (let step = 0; step < 3; step++) {
+    for (let step = 0; step < 4; step++) {
       fbox(
         out,
         'concrete',
         F,
-        a - 0.28,
-        b + 0.22,
-        0,
-        0.14 * (step + 1),
-        0.5 - step * 0.4,
-        1.01 - step * 0.4,
+        a + 0.035,
+        b - 0.035,
+        -0.27,
+        0.19 + 0.15 * step,
+        -0.42 - step * 0.41,
+        0.018 - step * 0.41,
         sidewalk,
       );
     }
+    fbox(out, 'concrete', F, a, b, 0.02, 0.64, back, -1.63, sidewalk);
     plane(out, 'metal', F, a, b, y0 + 2.82, y0 + 2.89, back + 0.07, frame);
   }
   if (kind === 'plant') plantedReveal(out, F, a, b, y0, recess, fine);
 }
 
-function screen(out, { face: F, openings }, options, side) {
+function screen(out, { face: F, openings: openingsAtStreet, bands }, options, side) {
+  const openings = options.columns
+    ? openingsAtStreet
+    : openingsAtStreet.filter(([a, b, y0, y1]) => b - a > 1.3 || y1 - y0 > 4.0);
   const us = partition(
     0,
     F.length,
@@ -210,7 +237,10 @@ function screen(out, { face: F, openings }, options, side) {
         continue;
       const tint = clay[(i * 2 + j * 5 + side) % clay.length];
       const index = i * 3 + j * 5 + side;
-      if (!options.rings || index % 13 < 3) plane(out, 'brick', F, a, b, y0, y1, 0, tint);
+      const perforated = options.rings && bands.some(
+        ([u0, u1, low, top]) => u0 <= mid && mid <= u1 && low <= centerY && centerY <= top,
+      );
+      if (!perforated) plane(out, 'brick', F, a, b, y0, y1, 0, tint);
       else {
         perforatedBrick(
           out,
@@ -221,14 +251,19 @@ function screen(out, { face: F, openings }, options, side) {
           y1,
           tint,
           options.rings,
-          options.rings === 8 && index % 7 === 0,
+          options.columns >= 38 && index % 3 === 0,
         );
       }
-      if (options.rings)
+      if (perforated)
         plane(out, 'glass', F, a, b, y0, y1, -0.6, glass[((i + j) % 9 > 5 ? 2 : 0) + (j % 2)]);
     }
   }
   for (const opening of openings) drawReveal(out, F, opening, options.revealDetail);
+  if (side === 0) {
+    fbox(out, 'masonry', F, 0.02, 5.3, 5.02, 5.37, -0.11, 0.24, clay[2]);
+    fbox(out, 'masonry', F, 5.95, 9.03, 6.25, 6.55, -0.11, 0.27, clay[0]);
+    fbox(out, 'masonry', F, 10.99, 14.95, 9.93, 10.26, -0.11, 0.3, clay[2]);
+  }
   plane(out, 'masonry', F, 0, F.length, 0, screenBottom, -0.1, deepClay);
 }
 
@@ -248,22 +283,24 @@ function build(out, options) {
   abox(
     out,
     'concrete',
-    [-halfX - 0.42, 0, -halfZ - 0.3],
-    [halfX + 0.5, 0.16, halfZ + 0.69],
+    [-halfX, -1.18, -halfZ],
+    [halfX, 0.17, halfZ + 0.14],
     sidewalk,
   );
-  abox(out, 'concrete', [-halfX, screenTop, -halfZ], [halfX, 24.22, halfZ], roofColor);
-  abox(out, 'masonry', [-halfX, 24.22, halfZ - 0.35], [halfX, 24.76, halfZ], clay[3]);
-  abox(out, 'masonry', [-halfX, 24.22, -halfZ], [halfX, 24.76, -halfZ + 0.32], clay[3]);
+  abox(out, 'concrete', [-halfX, roofLevel - 0.25, -halfZ], [halfX, roofLevel, halfZ], roofColor);
+  abox(out, 'masonry', [-halfX, roofLevel, halfZ - 0.35], [halfX, screenTop, halfZ], clay[3]);
+  abox(out, 'masonry', [-halfX, roofLevel, -halfZ], [halfX, screenTop, -halfZ + 0.32], clay[3]);
   abox(
     out,
     'masonry',
-    [-halfX, 24.22, -halfZ + 0.32],
-    [-halfX + 0.36, 24.76, halfZ - 0.35],
+    [-halfX, roofLevel, -halfZ + 0.32],
+    [-halfX + 0.36, screenTop, halfZ - 0.35],
     clay[3],
   );
-  abox(out, 'masonry', [halfX - 0.36, 24.22, -halfZ + 0.32], [halfX, 24.76, halfZ - 0.35], clay[3]);
-  abox(out, 'concrete', [-4.5, 24.22, -5.3], [-1.43, 24.66, -2.42], roofColor);
+  abox(out, 'masonry', [halfX - 0.36, roofLevel, -halfZ + 0.32], [halfX, screenTop, halfZ - 0.35], clay[3]);
+  abox(out, 'masonry', [-halfX, roofLevel, highScreenDepth], [highScreenEnd, highTop - 0.21, halfZ], clay[1]);
+  abox(out, 'concrete', [-halfX + 0.04, highTop - 0.21, highScreenDepth + 0.04], [highScreenEnd - 0.025, highTop, halfZ - 0.04], roofColor);
+  abox(out, 'concrete', [-6.47, roofLevel, -4.47], [-2.8, roofLevel + 0.28, -1.77], roofColor);
 
   for (const [i, plan] of facadePlans.entries()) screen(out, plan, options, i);
   for (let i = 2; i < ring.length; i++)

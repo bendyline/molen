@@ -1,14 +1,18 @@
 # Saigon Centre Tower 2 geometry review
 
-Reviewed 2026-12-01 in the offline GLB renderer. The rendered quarters show two glazed tower zones, contrasting long white trim panels, a stepped technical roof and the broad retail podium. The closeup confirms that the lower façade panel ends at the lower tower zone. The street view shows storefront glazing, the covered entrance and the podium’s patterned wall. The foundation meets local grade at Y=0.
+The 193.7 m stepped glass shaft and its forward wings sit on the southwest retail podium. Daylight reads blue-grey glass, warm metal mullions and light silver pattern on the corner glazing. The Lê Lợi retail steps and the lower Nam Kỳ Khởi Nghĩa approach meet the fitted street. The northeast podium and Tower 1 remain separate native structures.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 848 | Blue shaft, distinctive white edges and broad retail podium |
-| District | 2,388 | Façade framing and the podium’s geometric panels |
-| Street | 3,360 | Denser mullions, store glazing and podium details |
-| Closeup | 4,820 | Full mullion courses, screen and roof ledges |
+The floor plan and archived map establish the horizontal shaft, wing and podium geometry. Roof setbacks and door thresholds follow public exterior images and are visual fits.
 
-The portable master reproduces byte-for-byte. The four authored detail levels and the master imported and passed hash verification. Painted trim, concrete, granite and membrane bind to shared surfaces. The isolated scene validates and runs for 30 ticks. Shared graph appearance requires browser review.
+OpenGeoHub GEDTM30 supplies approximately 30 m bare-earth elevation. The local grade blends into the source terrain and is not an entrance survey.
 
-The high-rise is CTBUH building 13028 and has a separate office-map location from its shorter Phase 1 neighbor. The draft uses the separately named point and the broad Lê Lợi Boulevard frontage. Native footprint, podium fit, grade and in-world review remain open.
+The adjacent Phase 1 tower remains map-generated. Its native 170 m tagged part differs from the published 106 m height.
+
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 744 | 5 |
+| district | 2490 | 5 |
+| street | 4034 | 5 |
+| closeup | 6264 | 5 |
+
+Source sha256:87c502db6447d83ab4bf3a52e5c3b133ab1da1e83f822fed14a831c0dee3a6ae. Runtime sha256:d3c7ea3cbc60df057582be3990f9fc2c7683b9303ae84a322cf11f8ab3bb0fb3. [Native World Explorer review](native-placement-review.json).

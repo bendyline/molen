@@ -43,6 +43,7 @@ export class Heightfield {
   private readonly hmin: number;
   private readonly hrange: number;
   private extent: { min: number; max: number } | undefined;
+  private finite: boolean | undefined;
 
   /** grid holds normalized [0,1] heights, row-major, length = cols*rows. */
   constructor(
@@ -118,13 +119,25 @@ export class Heightfield {
     if (this.extent === undefined) {
       let low = Number.POSITIVE_INFINITY;
       let high = Number.NEGATIVE_INFINITY;
+      let finite = true;
       for (const value of this.grid) {
         if (value < low) low = value;
         if (value > high) high = value;
+        if (!Number.isFinite(value)) finite = false;
       }
       this.extent = { min: this.hmin + low * this.hrange, max: this.hmin + high * this.hrange };
+      this.finite = finite;
     }
     return this.extent;
+  }
+
+  /**
+   * Whether every sample is a number: `sampleHeight` then answers everywhere in the field, at
+   * most `heightExtent().max` (and for rounding, a hair over).
+   */
+  allSamplesFinite(): boolean {
+    this.heightExtent();
+    return this.finite === true;
   }
 
   /** Independent normalized samples for transfer to a worker; the resident field stays intact. */

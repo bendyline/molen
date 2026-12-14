@@ -6,46 +6,60 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 114.25637,
-    "latitude": 30.51026
+    "longitude": 114.25636675,
+    "latitude": 30.510261092545107
   },
   "visualBrief": "Long golden two-level Warren truss deck, two H-shaped concrete towers, two uninterrupted suspension cables and vertical hangers.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X points southeast from Hanyang to Wuchang. Local +Z is the southwesterly side view."
+    "origin": "Approximate model sea-level datum below the crossing.",
+    "note": "Local +X points southeast from Hanyang to Wuchang. Local +Z is the southwest-facing side."
   },
   "sourceFacts": {
     "publicRouteLengthMeters": 4134.377,
     "mainSpanMeters": 1700,
     "cableBackspanMeters": 465,
-    "deckWidthMeters": 32.5,
     "mainCableSpacingMeters": 28,
-    "completed": 2019
+    "completed": 2019,
+    "upperDeckWidthMeters": 34.3,
+    "lowerDeckWidthMeters": 32.5,
+    "deckSeparationMeters": 10,
+    "upperWalkwayRiseMeters": 0.6,
+    "upperWalkwayPanelWidthMeters": 2.3,
+    "lowerWalkwayWidthMeters": 1.5,
+    "mainCableSagMeters": 188.9,
+    "towerCrestReportedMeters": 254.9
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
     "https://english.wuhan.gov.cn/bridge/yangsigang/index.shtml",
-    "https://jtte.chd.edu.cn/cn/article/pdf/preview/10.1016/j.jtte.2024.03.002.pdf#page=5",
-    "https://www.xinhuanet.com/english/2018-11/15/c_137609071.htm",
-    "https://www.xinhuanet.com/english/2019-10/08/c_138456400.htm",
-    "https://www.upc.pbs.bridgemeister.com/bridge.php?bid=3371",
-    "https://www.doka.com/ca/references/asia/Yangsigang",
-    "https://mapcarta.com/W1060275316",
-    "https://whc.unesco.org/en/statesparties/cn"
+    "https://www.wuhan.gov.cn/zwgk/xxgk/zdjsxm/ssqk/202011/t20201102_1490069.shtml",
+    "https://www.wuhan.gov.cn/zwgk/xxgk/zdjsxm/ssqk/202011/t20201102_1489945.shtml",
+    "https://psd.ciecc.com.cn/art/2020/6/18/art_4412_60508.html",
+    "https://zwgl.csust.edu.cn/zwgl/article/pdf/20210161",
+    "https://xnjdxb.swjtu.edu.cn/cn/article/doi/10.3969/j.issn.0258-2724.20200599",
+    "https://livrepository.liverpool.ac.uk/3195519/1/plain_DL-based.pdf#page=19",
+    "https://fhclxb.buaa.edu.cn/cn/article/pdf/preview/10.13801/j.cnki.fhclxb.20220804.001.pdf",
+    "https://www.doka.com/en/references/asia/Yangsigang",
+    "https://www.openstreetmap.org/way/1060275316",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      114.25637,
-      30.51026
+      114.25636675,
+      30.510261092545107
     ],
-    "heading": -0.638,
+    "heading": -0.6833220601146793,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1060275316",
     "sourceDocument": "site-reference.json",
-    "note": "The public OSM bridge center and separate Bridgemeister point lie on the crossing axis about 480 m apart. Placement anchor uses the OSM label center and the signed heading follows their alignment toward Wuchang. Tower bases, bank abutments and river clearance require geographic checks."
+    "note": "Centerline follows both short edges of mapped bridge way 1060275316. The 1,700 m suspended span, twin decks and backspans align with the as-built plan. The authored decks end at measured native route profiles, preserving separate riverfront roads and public paths.",
+    "datum": "sea-level",
+    "elevation": 12
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -85,17 +99,18 @@
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.89
+            "roughness": 0.91
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Absolute roadway and approach elevations use a visual fit to the published section and native terrain. The result is a medium-fi model with approximate real-world vertical registration.",
+    "The authored bridge covers the 1,700 m suspended span, 465 m cable backspans and adjacent approach portions. The remainder of the 4,134 m route and its junctions remain mapped native roads.",
+    "Native water and shore terrain retain the archived seasonal level. Walkway rail ornament and approach structures are simplified at medium-fi scale."
   ],
   "qaCameras": [
     {
@@ -145,20 +160,20 @@
     "optimize": false
   },
   "size": [
-    2657,
-    257.45001220703125,
-    49.099998474121094
+    2658,
+    243.00164794921875,
+    58
   ],
   "actualBounds": {
     "min": [
-      -1328.5,
+      -1329,
       0,
-      -24.549999237060547
+      -29
     ],
     "max": [
-      1328.5,
-      257.45001220703125,
-      24.549999237060547
+      1329,
+      243.00164794921875,
+      29
     ]
   },
   "sharedSurfaces": [
@@ -179,10 +194,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7724,
-    "vertices": 17996,
+    "triangles": 15944,
+    "vertices": 34604,
     "materials": 3,
-    "bytes": 742972,
-    "sha256": "sha256:73ceab380c9c5bee3e6762b7b1f18eff807663723145ef0f26ce14e5d1f7d149"
+    "bytes": 1439472,
+    "sha256": "sha256:afd215c093f12f6cde6d7b072bc01c5cc24cad65014cc4872868c09777e8bd25"
   }
 }

@@ -6,20 +6,28 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 117.68118,
-    "latitude": 39.01598
+    "longitude": 117.68124255604691,
+    "latitude": 39.01600700758995
   },
-  "visualBrief": "The louvered library facade opens around a transparent eye-shaped window. A 21-meter spherical auditorium sits inside the white terraced atrium.",
+  "visualBrief": "Dark graphite louvers around two unequal glazed eyes, with a white spherical auditorium, stepped shelves, a circular skylight and two branching gallery supports.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the approximate southern outer frontage, with the opposite glazing facing the cultural concourse.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the park-side glazed eye. Local −Z faces the smaller cultural concourse entrance.",
+    "origin": "Local scene grade at the center of the fitted library shell."
   },
   "sourceFacts": {
     "architectPublishedGrossSquareMeters": 33700,
     "levels": 5,
     "auditoriumSphereDiameterMeters": 21,
-    "opened": 2017
+    "opened": 2017,
+    "parkAndConcourseEyeFaces": [
+      "east",
+      "west"
+    ],
+    "authoredLibraryPlanMeters": [
+      105.39,
+      55.71
+    ]
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
@@ -28,19 +36,21 @@
     "https://www.gooood.cn/tianjin-binhai-public-library-by-mvrdv-and-tianjin-urban-planning-design-institute.htm",
     "https://mapcarta.com/N5310836690",
     "https://mapcarta.com/W549797468",
-    "https://whc.unesco.org/en/list/1443/maps/"
+    "https://whc.unesco.org/en/list/1443/maps/",
+    "https://www.gooood.cn/en/tianjin-binhai-public-library-by-mvrdv-and-tianjin-urban-planning-design-institute.htm",
+    "https://www.gmp.de/en/projects/3230/tianjin-binhai-cultural-center-and-museum"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      117.68118,
-      39.01598
+      117.68124255604691,
+      39.01600700758995
     ],
-    "heading": 0.07,
+    "heading": 1.1484350355475486,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N5310836690",
+    "source": "https://mvrdv.com/projects/246/tianjinbinhai-library",
     "sourceDocument": "site-reference.json",
-    "note": "The named Binhai library amenity node fixes the draft anchor and identifies the library within the larger arts complex. The relative library and cultural center locations inform the provisional southern frontage. The individual outline, exact bearing and grade remain pending."
+    "note": "The broad pavilion face is registered to the east park. The smaller west eye opens onto the modeled adjacent gallery bay. Other parts of the concourse and separate venues retain native geometry."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,14 +65,14 @@
           "foundation": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.91,
+            "roughness": 0.88,
             "metallic": 0
           },
           "louver": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.61,
-            "metallic": 0.12
+            "roughness": 0.56,
+            "metallic": 0.24
           },
           "roof": {
             "graph": "membrane",
@@ -73,31 +83,98 @@
           "shelf": {
             "localRef": "palette:#fffaff",
             "slot": "wall",
-            "roughness": 0.85,
+            "roughness": 0.82,
             "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.24,
-            "metallic": 0.045,
+            "roughness": 0.29,
+            "metallic": 0.065,
             "alphaMode": "BLEND",
             "baseColorFactor": [
+              0.78,
+              0.87,
               1,
-              1,
-              1,
-              0.31
+              0.26
             ]
+          },
+          "canopyGlass": {
+            "localRef": "palette:#d6e8ff",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.07,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.67,
+              0.81,
+              0.91,
+              0.29
+            ],
+            "doubleSided": true
           }
         }
+      }
+    },
+    "surfaces": {
+      "foundation": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "louver": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.56,
+        "metallic": 0.24
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "shelf": {
+        "localRef": "palette:#fffaff",
+        "slot": "wall",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.29,
+        "metallic": 0.065,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.78,
+          0.87,
+          1,
+          0.26
+        ]
+      },
+      "canopyGlass": {
+        "localRef": "palette:#d6e8ff",
+        "slot": "window",
+        "roughness": 0.35,
+        "metallic": 0.07,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.67,
+          0.81,
+          0.91,
+          0.29
+        ],
+        "doubleSided": true
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The exterior follows the dark louvered envelope and two eye-shaped facades. The simplified shelves and auditorium describe the view through the eye. Other rooms, surrounding canopy and buildings are outside the model.",
-    "The mesh uses transparent glazing. Offline opacity approximates the view through the eye and does not represent the browser glass material or auditorium lighting."
+    "Semi-public spaces visible through the entry glazing are simplified. Two documented concourse roof cells accompany the west public threshold.",
+    "The remaining Cultural Center uses mapped geometry, and guest circulation and exact sill elevations are approximations."
   ],
   "qaCameras": [
     {
@@ -161,20 +238,20 @@
     "optimize": false
   },
   "size": [
-    93.80000305175781,
-    31.010000228881836,
-    71.12000274658203
+    105.39399719238281,
+    29.90999984741211,
+    83.54300117492676
   ],
   "actualBounds": {
     "min": [
-      -46.900001525878906,
+      -52.696998596191406,
       0,
-      -35.560001373291016
+      -54.810001373291016
     ],
     "max": [
-      46.900001525878906,
-      31.010000228881836,
-      35.560001373291016
+      52.696998596191406,
+      29.90999984741211,
+      28.732999801635742
     ]
   },
   "sharedSurfaces": [
@@ -195,10 +272,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7296,
-    "vertices": 14512,
-    "materials": 5,
-    "bytes": 613144,
-    "sha256": "sha256:7483cafbcc73494650cac8b331583b1401d583287d32125e1cf634dc84263859"
+    "triangles": 15500,
+    "vertices": 31610,
+    "materials": 6,
+    "bytes": 1327512,
+    "sha256": "sha256:b8d921d31d7414d5a1dac47706d53274e14a12a4d25458d7219ef6d1552672c8"
   }
 }

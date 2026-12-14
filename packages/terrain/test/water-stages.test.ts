@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { type TerrainGroundCaps, terrainGroundCapsCorrection } from '../src/ground-caps';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPackageSemanticSource } from '../src/package-client';
 import type {
@@ -18,6 +19,7 @@ import {
   type TerrainWaterFeature,
 } from '../src/semantic-types';
 import {
+  createTerrainWaterCapBlocks,
   createTerrainWaterStages,
   isTerrainStandingWater,
   slidingMax,
@@ -247,7 +249,72 @@ describe('water stage rules', () => {
   });
 });
 
+/**
+ * A city's canals joined into one body too large to stage whole: a canal across the whole pyramid
+ * and one down from it, as feature `id` 11 at every level, clipped to each tile and its buffer.
+ */
+const CANALS = [
+  { west: 10.5, north: 800.5, east: 4085.5, south: 830.5 },
+  { west: 2000.5, north: 830.5, east: 2030.5, south: 4085.5 },
+];
+const inCanals = (x: number, z: number): boolean =>
+  CANALS.some((c) => x > c.west && x < c.east && z > c.north && z < c.south);
+function canalsFor(): TerrainPackageSemanticSource {
+  return {
+    async load(address) {
+      const tile = createEmptyTerrainSemanticTile();
+      const size = terrainPyramidTileSize(pyramid, address.level);
+      const buffer = size / 64;
+      const [ox, oz] = terrainPyramidTileOrigin(pyramid, address);
+      const polygons: TerrainSemanticPolygon[] = [];
+      for (const canal of CANALS) {
+        const west = Math.max(canal.west, ox - buffer);
+        const east = Math.min(canal.east, ox + size + buffer);
+        const north = Math.max(canal.north, oz - buffer);
+        const south = Math.min(canal.south, oz + size + buffer);
+        if (west >= east || north >= south) continue;
+        const u = (value: number): number => (value - ox) / size;
+        const v = (value: number): number => (value - oz) / size;
+        polygons.push({
+          outer: [
+            [u(west), v(north)],
+            [u(east), v(north)],
+            [u(east), v(south)],
+            [u(west), v(south)],
+          ],
+        });
+      }
+      if (polygons.length) tile.water = [{ id: 11, class: 'water', polygons }];
+      return tile;
+    },
+  };
+}
+
 describe('createTerrainWaterStages', () => {
+  it('gives the tiles of a body too large to stage whole the level of their coarse tile', async () => {
+    // The data under the canals rises eastward from 2 m to 8 m, as Terrarium holds Amsterdam's
+    // anywhere from 3 to 10 m: each tile's own piece read its own level, stepping at every seam.
+    const ground = (x: number, z: number): number => (inCanals(x, z) ? 2 + (6 * x) / 4096 : 12);
+    const features = canalsFor();
+    const stages = createTerrainWaterStages({
+      native: features,
+      tiles: features,
+      pyramid,
+      // The walk climbs from level 4 to 3; the canals span more than nine tiles at both.
+      sourceMinLevel: LEVEL - 1,
+      sourceMaxLevel: LEVEL,
+      heights: heightsFor(ground),
+    });
+    // Level-4 tiles 2 and 3 lie in level-3 tile 1; tile 4 in the next one east.
+    const [west, east, beyond] = await Promise.all([2, 3, 4].map((x) => stagedPolygon(stages, x)));
+    const level = terrainWaterStageOf(west)?.level as number;
+    expect(level).toBeGreaterThan(2.7);
+    expect(level).toBeLessThan(3.6);
+    expect(terrainWaterStageOf(east)?.level).toBe(level);
+    // The next coarse tile reads its own pieces, the canal's rise across it included.
+    expect(terrainWaterStageOf(beyond)?.level).toBeGreaterThan(level);
+  });
+
   it('gives every tile of a lake the level of the whole lake', async () => {
     // Each tile's own piece would read 36 m in the west tile and 55 m in the east one.
     const west = await stagedPolygon(stagesFor(domed), 3);
@@ -318,6 +385,22 @@ describe('createTerrainWaterStages', () => {
     expect(ground?.(1152, 876, 70.2)).toBeCloseTo(20, 3);
     expect(ground?.(1100, 876, 62)).toBeCloseTo(20, 3);
     expect(ground?.(1250, 1000, 20)).toBe(20);
+    // As data too, which road grading hands the elevation worker: read there, the same.
+    const caps = ground?.caps;
+    expect(caps).toBeDefined();
+    const crossed = terrainGroundCapsCorrection(structuredClone(caps) as TerrainGroundCaps);
+    // And read here alone, its blocks worked out as they are read: the same again, without data.
+    const reading = stages.correctReferenceGround(pyramid, [1024, 768, 1280, 1024], {
+      readOnly: true,
+    });
+    expect(reading).toBeDefined();
+    expect(reading?.caps).toBeUndefined();
+    for (let z = 760; z <= 1030; z += 3.7)
+      for (let x = 1015; x <= 1290; x += 4.3)
+        for (const elevation of [15, 20.5, 40, 70.2]) {
+          expect(crossed(x, z, elevation)).toBe(ground?.(x, z, elevation));
+          expect(reading?.(x, z, elevation)).toBe(ground?.(x, z, elevation));
+        }
     expect(stages.correctReferenceGround(pyramid, [3000, 3000, 3200, 3200])).toBeUndefined();
   });
 
@@ -654,4 +737,101 @@ describe('road grading caps beside filled bodies', () => {
     expect(capped).toBeGreaterThan(points / 20);
     expect(windowed).toBeGreaterThan(24);
   });
+
+  it('gives every box the whole lattice caps, kept a block at a time', () => {
+    let points = 0;
+    let capped = 0;
+    for (let seed = 1; seed <= 24; seed++) {
+      const next = random(seed * 7919);
+      // Steps whose lattice points stand at exact multiples, which may be read in any frame and
+      // shores snapped onto them; and Amsterdam's.
+      const amsterdam = seed % 3 === 0;
+      const step = amsterdam
+        ? 1.459078568373076
+        : ([0.75, 1.5, 2][seed % 3 === 1 ? 0 : 1 + (seed % 2)] as number);
+      const spill = 12 * step;
+      const rise = 12 * step;
+      const reach = spill + rise;
+      const area: [number, number, number, number] = [-700, -600, 900, 1000];
+      const bodyOf = (b: number): ReferenceBody & { bounds: number[] } => {
+        const radius = seed % 5 === 0 && b === 0 ? 650 : 8 + next() * 180;
+        const centre: [number, number] = [
+          area[0] + next() * (area[2] - area[0]),
+          area[1] + next() * (area[3] - area[1]),
+        ];
+        const snap = !amsterdam && seed % 2 === 0 ? step : undefined;
+        const polygons = [
+          polygonOf(
+            next() < 0.4
+              ? [
+                  ring(next, centre, radius, 3 + Math.floor(next() * 18), snap),
+                  ring(next, centre, radius * 0.3, 3 + Math.floor(next() * 6), snap),
+                ]
+              : [ring(next, centre, radius, 3 + Math.floor(next() * 18), snap)],
+          ),
+        ];
+        const level = -2 + next() * 7;
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const polygon of polygons)
+          for (let k = 0; k < 4; k++)
+            bounds[k] = (k < 2 ? Math.min : Math.max)(
+              bounds[k] as number,
+              polygon.bounds[k] as number,
+            );
+        return { stage: { level, sea: false, bank: level + next() * 3 }, polygons, bounds };
+      };
+      const bodies = Array.from({ length: 2 + Math.floor(next() * 4) }, (_, b) => bodyOf(b));
+      const late = bodyOf(9);
+      // Few blocks kept, so boxes read blocks worked out again as well as kept ones.
+      const blocks = createTerrainWaterCapBlocks(step, spill, rise, 6);
+      const pad = Math.ceil(reach / step) + 1;
+      const check = (all: readonly (ReferenceBody & { bounds: number[] })[]) => {
+        for (let box = 0; box < 3; box++) {
+          // Around a body, often across its shore.
+          const near = all[Math.floor(next() * all.length)] as { bounds: number[] };
+          const x = (near.bounds[0] as number) - 250 + next() * 300;
+          const z = (near.bounds[1] as number) - 250 + next() * 300;
+          const i0 = Math.floor(x / step),
+            j0 = Math.floor(z / step);
+          const i1 = i0 + 20 + Math.floor((next() * 300) / step),
+            j1 = j0 + 20 + Math.floor((next() * 300) / step);
+          const got = blocks.over(i0, j0, i1, j1, all);
+          // The old computation over this box with every body: each of the box's points read
+          // from all that can cap it, its true cap.
+          const lattice = referenceLatticeOver(
+            [i0 * step, j0 * step, i1 * step, j1 * step],
+            step,
+            pad,
+          );
+          const truth = referenceBankCaps(lattice, all, spill, rise);
+          const li = Math.round(lattice.x0 / step),
+            lj = Math.round(lattice.z0 / step);
+          expect(li + pad).toBeLessThanOrEqual(i0 + 1);
+          expect(lj + pad).toBeLessThanOrEqual(j0 + 1);
+          for (let j = j0; j <= j1; j++)
+            for (let i = i0; i <= i1; i++) {
+              const want = truth[(j - lj) * lattice.cols + i - li] as number;
+              const window = got?.find(
+                (w) => i >= w.i0 && j >= w.j0 && i < w.i0 + w.cols && j < w.j0 + w.rows,
+              );
+              const have = window
+                ? (window.caps[(j - window.j0) * window.cols + i - window.i0] as number)
+                : Infinity;
+              if (!Object.is(have, want))
+                throw new Error(
+                  `seed ${seed}: point ${i},${j} capped ${have}, whole lattice ${want}`,
+                );
+              points++;
+              if (want !== Infinity) capped++;
+            }
+        }
+      };
+      check(bodies);
+      // A body staged later: the blocks near it are worked out again with it.
+      blocks.forget(late.bounds);
+      check([...bodies, late]);
+    }
+    expect(points).toBeGreaterThan(1_000_000);
+    expect(capped).toBeGreaterThan(points / 20);
+  }, 60_000);
 });

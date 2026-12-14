@@ -1,0 +1,143 @@
+{
+  "status": "approved-preview",
+  "reviewedOn": "2026-12-11",
+  "asset": "molen.worldgen.structure.kobe_port_museum",
+  "sourceHash": "sha256:9c49d9e8d5d8ab4b017d018894aba8274586903322475908cf5058bee0001539",
+  "runtimeHash": "sha256:13d28dd66fb0e3254ab3c8262024d08f5733aea9084fa7fa56a4221fe696b283",
+  "runtimeLevels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:489c343f1ad7df1aed3184b0a5b3ba5dd1efb799395d6845bfbc000a13f09dff",
+      "triangles": 1000,
+      "drawCalls": 1
+    },
+    {
+      "name": "district",
+      "hash": "sha256:919037c3b68c2437c0c75bb8beb51893c5af7c6d239280bde4c6e2af3ba8982d",
+      "triangles": 2881,
+      "drawCalls": 7
+    },
+    {
+      "name": "street",
+      "hash": "sha256:3dd43d6cb05c6f3df28873efc4ad8d2730d699008b74aacb650b4b7480065986",
+      "triangles": 4672,
+      "drawCalls": 7
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:d762b29511f0dd1d15bf1a5be4ce26398b329cae023db4a3746cadd2547b99e7",
+      "triangles": 5238,
+      "drawCalls": 7
+    }
+  ],
+  "placement": {
+    "anchor": [135.19362296954733, 34.68318979972696],
+    "heading": 0.12869650126321186,
+    "datum": "sea-level",
+    "elevation": 1.64,
+    "reviewedHash": "sha256:f8e980066f3ca2b35847d348307175057b380bf83a7758a2dc7cadab32c1f3b9",
+    "runtimeRecordHash": "sha256:9f60d80fee89afa1d359f608f5e7c633332eed82d05de369c7c637d940c3e188"
+  },
+  "evidence": {
+    "vectorArchive": "sha256:714a6ba829902a41e9e75dfaa1dcdf4fb30ae6d7a31da5c49471d0af6b94dd4b",
+    "terrainArchive": "sha256:dfc4bc0270b74a45541dbdc08e997647c6c280fc482bc680b6b295c219b0abcc",
+    "directElevationSource": {
+      "url": "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28689/13014.png",
+      "datum": "Geospatial Information Authority of Japan published orthometric DEM5A",
+      "tileHash": "sha256:e98681373ccb1b92482432d86257e9c3e0fce422891e1581ca0379a8fdc1ec64",
+      "gridSamples": 140
+    },
+    "retainedTiles": [
+      {
+        "address": {
+          "level": 15,
+          "x": 28689,
+          "z": 13014
+        },
+        "replacedNativeBuildings": [35185368627979],
+        "preservedIndependentBuildings": 128
+      }
+    ],
+    "transportationAndWaterGeometryUnchanged": true
+  },
+  "approaches": {
+    "siteGrades": "sha256:39d3b768e6da6c9c902c0e7fe2b2de39e0b6b963d2881dfb23dd4aee7a849bc2",
+    "paving": "sha256:37e83bd85973fe0c94bc3c6dce3d476a1027cd9f7a709417a48b94af0a9e3997",
+    "pavingPatches": ["kobe-port-museum-west-cave-apron", "kobe-port-museum-north-stair-apron"],
+    "gradedArea": "Kobe Port Museum Shinko Pier arrivals",
+    "westCaveMeters": {
+      "terrainBefore": 5.012,
+      "terrainAfter": 1.568,
+      "reviewedSill": 1.719
+    },
+    "northStairMeters": {
+      "terrainBefore": 1.274,
+      "terrainAfter": 1.692,
+      "reviewedSill": 1.74
+    },
+    "transportationSamples": 2012,
+    "harborBoundarySamples": 342,
+    "maxNonPathRoadGradeDeltaMeters": 0.485,
+    "maxLocalPathGradeDeltaMeters": 2.442,
+    "evidence": "Direct GSI DEM5A on the pier corrects elevations at the built entrances. A 12 m blend preserves the measured shoreline and ties the site to the wider terrain. West and north aprons follow photographs of the built approaches."
+  },
+  "captures": [
+    {
+      "name": "west-strata-and-cave",
+      "imageHash": "sha256:07c193bcd1fade0f921b320faac6d359c6f954b2c60c2a7d3805dab078e85318",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "captureSourceHash": "sha256:8e9c4ccefa2846f1ef1ff8625535a6583aa47f289ccd2e1eb4349c3f677e9c1b",
+      "triangles": 5238,
+      "groundRangeMeters": [1.577, 2.148],
+      "observation": "Warm and cool gray concrete bands wrap the long oval. Paired food hall windows sit below the west dip and the eroded entrance is visibly recessed."
+    },
+    {
+      "name": "west-cave-public-threshold",
+      "imageHash": "sha256:58df20afc8da860f9609e09414cb77aa9f87428809d631480eaedf8732b3e3f3",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "captureSourceHash": "sha256:9c49d9e8d5d8ab4b017d018894aba8274586903322475908cf5058bee0001539",
+      "triangles": 5238,
+      "groundRangeMeters": [1.549, 1.759],
+      "observation": "The paved public apron joins the cave sill and the stair rises below the glazed bridge. Recessed concrete surrounds keep the shaded approach continuous."
+    },
+    {
+      "name": "north-stair-approach",
+      "imageHash": "sha256:da4b30dafa94d6297940702e9ea459c1dea837b90c8be4b7b81d31ba323f1716",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "captureSourceHash": "sha256:9c49d9e8d5d8ab4b017d018894aba8274586903322475908cf5058bee0001539",
+      "triangles": 5238,
+      "groundRangeMeters": [1.077, 1.692],
+      "observation": "The paved north apron reaches the narrow stair and the opening encloses the landing."
+    },
+    {
+      "name": "roof-terraces-and-adjoining-pier",
+      "imageHash": "sha256:7b000bde92ebcbccacfb31156a42033e8cace311470b225860aafd42eb3a08ab",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "captureSourceHash": "sha256:8e9c4ccefa2846f1ef1ff8625535a6583aa47f289ccd2e1eb4349c3f677e9c1b",
+      "triangles": 5238,
+      "groundRangeMeters": [0.674, 1.974],
+      "observation": "The gray technical roof sits inside the folded outline and a planted band. The independent east building, roads and pier geometry remain visible."
+    },
+    {
+      "name": "harbor-and-independent-east-side",
+      "imageHash": "sha256:70e3f40e9a0fc57c8089b88d9453f2ba1653713714299941125a026508a030be",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "captureSourceHash": "sha256:8e9c4ccefa2846f1ef1ff8625535a6583aa47f289ccd2e1eb4349c3f677e9c1b",
+      "triangles": 5238,
+      "groundRangeMeters": [0.674, 1.58],
+      "observation": "The south terrace and short glazed strip face the retained harbor. Other shoreline buildings retain their mapped geometry."
+    }
+  ],
+  "captureBasis": "West street, roof and harbor show the earlier exterior-identical runtime. The two final low approaches use the approved model with wider interior backing behind both stairs. Placement, grade, paving, exterior geometry and daylight surfaces agree across the captures.",
+  "limits": "The authoring scope is the exterior museum oval and the visible openings and terraces. Externally visible fittings and aggregate grain are simplified. Aquarium interiors and the adjoining map features remain outside the authored model."
+}

@@ -6,21 +6,23 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -77.02172,
-    "latitude": -12.13493
+    "longitude": -77.02216785714286,
+    "latitude": -12.135173214285714
   },
-  "visualBrief": "Exposed, leaning concrete ribs carry deep open galleries and planted terraces down toward Barranco.",
+  "visualBrief": "A pale exposed-concrete university above the Armendáriz ravine, with deep stepped openings, arching retaining base and Barranco terrace gardens.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the terraced Barranco side. The tall cliff facade faces the Armendáriz ravine on local −Z.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "origin": "Model Y=0 is the upper original campus forecourt. The retaining base extends 6 m down toward Armendáriz."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 43,
     "floors": 10,
     "originalPhaseAreaSquareMetersApprox": 34000,
     "completion": "2015-04",
-    "phase2Opening": "2025-05"
+    "phase2Opening": "2025-05",
+    "modelRetainingExtentMeters": 49,
+    "entryDatumMeters": 77.2
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
@@ -32,19 +34,23 @@
     "https://arquitectatrotamundos.com/atlas/pe-lim-002-campus-utec/",
     "https://aroundus.com/p/4191714-utec-campus",
     "https://mapcarta.com/W437212067",
-    "https://whc.unesco.org/en/list/0500/maps/"
+    "https://whc.unesco.org/en/list/0500/maps/",
+    "https://peruconstruye.net/archivos/EDICION%2033/PC33.pdf#page=22",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -77.02172,
-      -12.13493
+      -77.02216785714286,
+      -12.135173214285714
     ],
-    "heading": 0.45,
+    "heading": 0.514571742851371,
     "groundModelY": 0,
-    "source": "https://arquitectatrotamundos.com/atlas/pe-lim-002-campus-utec/",
+    "source": "https://www.shellarquitectos.com/en/portfolio-item/university-of-engineering-and-technology-utec/",
     "sourceDocument": "site-reference.json",
-    "note": "The architecture atlas and the named UTEC campus record locate the original 2015 building at the proposed point. Shell documents the open north frontage and terraced southern side. The initial south-southeast yaw uses the corridor suggested by the east-northeast original-block point relative to the neighboring mapped UTEC parcel feature. The surveyed outline and the height difference between the ravine and entrance remain pending."
+    "note": "The signed long axis follows the original 2015 western UTEC building in the geo-registered aerial and the detailed way 437212067. Construction sections distinguish the Armendáriz retaining base and the original Grau and Medrano pedestrian approaches."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -94,13 +100,52 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "foundation": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "tube": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.54,
+        "metallic": 0.14
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.31,
+        "metallic": 0.15
+      },
+      "garden": {
+        "localRef": "palette:#ffffff",
+        "slot": "roof",
+        "roughness": 0.94,
+        "metallic": 0
+      }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model covers the 2015 Grafton and Shell vertical campus. The adjoining 2025 addition and the Armendáriz roadway are neighboring context.",
-    "The 43 m height uses the local architect’s project data. Horizontal scale, seating, gardens, and the position of individual stair flights are inferred from published references."
+    "The model covers the original 2015 western block and immediate public approaches. The 2025 expansion remains a distinct phase beyond the footprint.",
+    "Local site elevations are a visual placement fit to current native terrain and architectural sections. The historical bare-earth archive predates the present campus and reads lower around the formal approaches.",
+    "Interiors, operating signs, common plant species and glass reflections are represented at exterior medium fidelity."
   ],
   "qaCameras": [
     {
@@ -164,20 +209,20 @@
     "optimize": false
   },
   "size": [
-    120,
-    43,
-    58.29999923706055
+    120.20000076293945,
+    49,
+    64.6500015258789
   ],
   "actualBounds": {
     "min": [
       -60.20000076293945,
-      0,
-      -32.099998474121094
+      -6,
+      -35.45000076293945
     ],
     "max": [
-      59.79999923706055,
+      60,
       43,
-      26.200000762939453
+      29.200000762939453
     ]
   },
   "sharedSurfaces": [
@@ -203,10 +248,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7344,
-    "vertices": 14688,
+    "triangles": 6612,
+    "vertices": 13452,
     "materials": 6,
-    "bytes": 620492,
-    "sha256": "sha256:bb17e60205e2181fd498d6c8e61a7e332919f1a5a458e987c9c7235095ce4615"
+    "bytes": 567200,
+    "sha256": "sha256:7b8a78a0213b963c7064eb903c76f37912028cff5fa7275c37fbafa780d9f662"
   }
 }

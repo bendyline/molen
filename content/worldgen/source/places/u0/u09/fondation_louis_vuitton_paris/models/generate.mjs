@@ -58,7 +58,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] <= 0 && Math.abs(max[1] - meta.targetHeight) < 0.25);
+assert(min[1] >= -7 && min[1] <= 0 && Math.abs(max[1] - meta.targetHeight) < 0.25);
 const olderMaster = await readFile(resolve(dir, modelPath)).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -101,16 +101,17 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.placementReviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
+    ...(frame.placementReviewed ? { elevation: frame.reviewGround, datum: 'sea-level' } : {}),
     source: frame.sourceUrl,
     orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: frame.placementReviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

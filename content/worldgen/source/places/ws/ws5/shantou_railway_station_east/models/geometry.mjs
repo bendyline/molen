@@ -1,4 +1,4 @@
-/** Original East Hall geometry and characteristic rising-tide platform canopy segments. */
+/** Completed 2024 East Hall shell, curtain walls and public entries from daylight and mapped controls. */
 import {
   beam,
   beamPath,
@@ -8,171 +8,343 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.83 },
-  frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.53, metallic: 0.34 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.83 },
+  wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.84 },
+  frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.28 },
+  roof: { slot: 'roof', graph: 'membrane', roughness: 0.84 },
   glass: {
     slot: 'window',
     localRef: 'palette:#ffffff',
-    name: 'Blue curtain-wall glazing',
-    roughness: 0.36,
-    metallic: 0.24,
+    name: 'Blue-grey station glazing',
+    roughness: 0.39,
+    metallic: 0.16,
   },
 };
-const pale = rgb('d6d9d3');
-const bright = rgb('e6e5dd');
-const gray = rgb('abaea7');
-const light = rgb('c4c9c4');
-const dark = rgb('586e72');
-const blue = ['62808a', '78939b', '57737e', '819b9e'].map(rgb);
 
-function panel(out, slot, points, tint) {
-  for (const [i, j, k] of [
-    [0, 1, 2],
-    [0, 2, 3],
-  ]) {
-    const pts = [points[i], points[j], points[k]];
-    out.addTriangle(
-      slot,
-      'palette:#ffffff',
-      pts,
-      normalFor(...pts),
+const concrete = rgb('bec2c0');
+const soffit = rgb('a5aaa8');
+const white = rgb('e7e8e3');
+const roof = rgb('dbdcd6');
+const silver = rgb('bec6c2');
+const graphite = rgb('52676b');
+const red = rgb('a62e2b');
+const paleLanding = rgb('c6c6bd');
+const panes = ['516368', '64797c', '5d7478', '697f80'].map(rgb);
+const deckY = 9.5;
+const hallCenter = -12;
+const lightPositions = [
+  [5, -95, 11, 16],
+  [5, -38, 11, 16],
+  [5, 17, 11, 16],
+  [-29, -95, 11, 16],
+  [-28, -38, 11, 16],
+  [-28, 17, 11, 16],
+  [-11, -69, 15, 22],
+  [-11, -10, 15, 22],
+  [-12, -109, 11, 7.3],
+  [-11, 32, 9, 7],
+];
+
+function face(out, slot, points, tint) {
+  const [a, b, c] = points;
+  out.addTriangle(
+    slot,
+    'palette:#ffffff',
+    points,
+    normalFor(a, b, c),
+    [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+    ],
+    tint,
+  );
+}
+
+function panel(out, slot, [a, b, c, d], tint) {
+  face(out, slot, [a, b, c], tint);
+  face(out, slot, [a, c, d], tint);
+}
+
+function roofY(x, z) {
+  const bow = Math.max(0, 1 - ((x - hallCenter) / 135) ** 2);
+  return 28.85 + bow * (1.5 + 1.9 * Math.max(0, 1 - Math.abs(z - 52) / 68));
+}
+
+function cover(out, detail) {
+  const bands = [-117, -64, -13, 42, 64, 103, 118];
+  const south = [-135, -135, -135, -135, -144, -146, -139];
+  const north = [111, 111, 111, 112, 119, 120, 116];
+  const lengthwise = [8, 14, 22, 32][detail];
+  const coordinates = (i, j) => {
+    const x = south[j] + ((north[j] - south[j]) * i) / lengthwise;
+    const z =
+      bands[j] - (j === bands.length - 2 ? 23 * Math.max(0, 1 - ((x - hallCenter) / 132) ** 2) : 0);
+    return [x, roofY(x, z), z];
+  };
+  const lower = ([x, y, z]) => [x, y - 1.6, z];
+  for (let i = 0; i < lengthwise; i++) {
+    for (let j = 0; j < bands.length - 1; j++) {
+      const a = coordinates(i, j),
+        b = coordinates(i + 1, j);
+      const c = coordinates(i + 1, j + 1),
+        d = coordinates(i, j + 1);
+      panel(out, 'roof', [a, d, c, b], j === bands.length - 2 ? silver : roof);
+      if (j === 0 || j === bands.length - 2) {
+        const [p, q] = j === 0 ? [b, a] : [d, c];
+        panel(out, 'frame', [q, p, lower(p), lower(q)], white);
+      }
+      if (i === 0 || i === lengthwise - 1) {
+        const [p, q] = i === 0 ? [a, d] : [c, b];
+        panel(out, 'frame', [q, p, lower(p), lower(q)], white);
+        if (detail && j < 4) panel(out, 'frame', [lower(a), lower(b), lower(c), lower(d)], soffit);
+      }
+    }
+    // The street reads a thin white edge and a recessed pale-metal soffit.
+    panel(
+      out,
+      'frame',
       [
-        [0, 0],
-        [1, 0],
-        [1, 1],
+        lower(coordinates(i, 4)),
+        lower(coordinates(i + 1, 4)),
+        lower(coordinates(i + 1, 6)),
+        lower(coordinates(i, 6)),
       ],
-      tint,
+      soffit,
     );
+  }
+  for (const [x, z, rx, rz] of lightPositions) {
+    const corners = [
+      [0, -1],
+      [-0.8, -0.27],
+      [-1, 0],
+      [-0.8, 0.27],
+      [0, 1],
+      [0.8, 0.27],
+      [1, 0],
+      [0.8, -0.27],
+    ];
+    const light = (a, b, margin) => {
+      const xx = x + a * (rx + margin),
+        zz = z + b * (rz + margin);
+      return [xx, roofY(xx, zz) + 0.24 + (margin === 0 ? 0.07 : 0), zz];
+    };
+    for (const margin of detail ? [0.62, 0] : [0]) {
+      const ctr = light(0, 0, margin);
+      const ring = corners.map(([a, b]) => light(a, b, margin));
+      for (let k = 0; k < ring.length; k++)
+        face(
+          out,
+          margin ? 'frame' : 'glass',
+          [ctr, ring[k], ring[(k + 1) % ring.length]],
+          margin ? white : graphite,
+        );
+    }
   }
 }
 
-const profile = (x, z) => {
-  const u = x / 96;
-  return 23.0 + 4.1 * (1 - u * u) - (0.48 * Math.abs(z)) / 44;
-};
+function glazing(out, detail, x0, x1, y0, y1, z, panesCount, direction) {
+  const n = [Math.max(2, panesCount / 4), panesCount / 2, panesCount, panesCount][detail];
+  const faceZ = z + direction * 0.22;
+  const count = Math.ceil(n);
+  for (let i = 0; i < count; i++) {
+    const a = x0 + ((x1 - x0) * i) / count;
+    const b = x0 + ((x1 - x0) * (i + 1)) / count;
+    const points = [
+      [a, y0, z],
+      [b, y0, z],
+      [b, y1, z],
+      [a, y1, z],
+    ];
+    panel(out, 'glass', direction > 0 ? points : [...points].reverse(), panes[i % panes.length]);
+    if (detail && i > 0) beam(out, 'frame', [a, y0, faceZ], [a, y1, faceZ], 0.2, 0.23, silver);
+  }
+  for (const y of detail > 1 ? [y0, y0 + (y1 - y0) / 3, y0 + ((y1 - y0) * 2) / 3, y1] : [y0, y1])
+    beam(out, 'frame', [x0, y, faceZ], [x1, y, faceZ], 0.21, 0.34, silver);
+}
 
-function hall(out, detail) {
-  box(out, 'wall', [-91, -0.63, -44], [91, 1.1, 52.32], gray);
-  box(out, 'wall', [-88.47, 0.9, -43.3], [88.42, 20.1, 24], light);
-  const n = [8, 14, 22, 29][detail];
-  for (let i = 0; i < n; i++) {
-    const a = -96 + (192 * i) / n,
-      b = -96 + (192 * (i + 1)) / n;
-    const lo = -45.62,
-      hi = 48.2;
-    const A = [a, profile(a, 0), hi],
-      B = [b, profile(b, 0), hi];
-    const C = [b, profile(b, lo), lo],
-      D = [a, profile(a, lo), lo];
-    panel(out, 'roof', [A, B, C, D], i % 4 === 0 ? gray : light);
-    for (const [p, q] of [
-      [B, A],
-      [D, C],
-    ])
-      panel(out, 'frame', [[p[0], p[1] - 1.34, p[2]], [q[0], q[1] - 1.34, q[2]], q, p], pale);
-    if (detail >= 2 && i % 3 === 0)
-      beam(
-        out,
-        'frame',
-        [a, profile(a, 0) + 0.02, hi - 1.29],
-        [a, profile(a, lo) + 0.02, lo + 1.28],
-        0.14,
-        0.12,
-        bright,
-      );
-  }
-  const glass = [8, 14, 23, 30][detail];
-  for (let i = 0; i < glass; i++) {
-    const x = -84.8 + (169.6 * i) / glass;
-    const w = 169.6 / glass;
-    box(out, 'glass', [x + 0.046, 1.34, 32.63], [x + w - 0.046, 21.91, 33.11], blue[i % 4]);
-    if (detail >= 2) beam(out, 'frame', [x, 1.36, 33.16], [x, 21.85, 33.16], 0.18, 0.21, gray);
-  }
-  if (detail)
-    for (const y of [6.39, 12.42, 18.65])
-      beam(out, 'frame', [-84.7, y, 33.19], [84.6, y, 33.19], 0.17, 0.22, gray);
-  for (const s of [-1, 1]) {
-    const count = detail ? 11 : 6;
-    for (let i = 0; i < count; i++) {
-      const x = -85 + (170 * i) / (count - 1);
-      const q = 36.78 + 2.93 * Math.cos((Math.PI * x) / 182);
-      const z = s * q;
-      const roofY = profile(x, s * 44) - 0.72;
-      beamPath(
-        out,
-        'wall',
-        [
-          [x, 0.97, z],
-          [x, 8.83, z + s * 0.46],
-          [x, 15.85, z + s * 1.22],
-          [x + 0.3, roofY, s * (q + 4.69)],
-        ],
-        detail ? 2.42 : 2.62,
-        1.91,
-        pale,
-      );
-      if (detail === 3)
-        for (const shift of [-0.76, 0, 0.76])
+function tideColumns(out, detail) {
+  const positions = [-125, -104, -82, -60, -39, -17, 5, 27, 49, 71, 93];
+  const indices = detail ? positions.keys() : [0, 2, 4, 6, 8, 10];
+  for (const index of indices) {
+    const x = positions[index];
+    for (const direction of [-1, 1]) {
+      const z = direction > 0 ? 96.5 : -92;
+      const end = z + direction * (direction > 0 ? 13.5 : 14);
+      const base = [x, deckY - 0.06, z];
+      const top = [x + 0.21, roofY(x, end) - 1.68, end];
+      const path = detail
+        ? [base, [x, 18.8, z + direction * 0.9], [x + 0.14, 24.4, z + direction * 4.6], top]
+        : [base, [x, 23.5, z + direction * 2.8], top];
+      beamPath(out, 'wall', path, detail ? 2.07 : 2.61, 2.32, white);
+      if (detail === 3 && index % 3 !== 1) {
+        for (const dx of [-0.66, -0.22, 0.22, 0.66])
           beam(
             out,
             'frame',
-            [x + shift, 3.77, z + s * 0.72],
-            [x + 0.17 + shift, 19.2, z + s * 2.9],
-            0.1,
-            0.09,
-            gray,
+            [x + dx, deckY + 0.7, z + direction * 1.16],
+            [x + dx, 18.8, z + direction * 2.08],
+            0.067,
+            0.061,
+            silver,
           );
-    }
-  }
-  const count = [3, 5, 7, 10][detail];
-  for (let i = 0; i < count; i++)
-    box(
-      out,
-      'wall',
-      [-75.5 + i * 0.3, -0.43, 44.2],
-      [75.5 - i * 0.3, (1.13 * (i + 1)) / count, 58.34 - i * 0.58],
-      i % 3 ? light : gray,
-    );
-}
-
-function shelters(out, detail) {
-  const positions = [-122, -104, -85, -66, -48, -30, -13, 5, 24, 43];
-  const sections = [3, 5, 8, 10][detail];
-  for (const sign of [-1, 1]) {
-    for (let k = 0; k < positions.length; k++) {
-      const z = positions[k];
-      const width = 7.3 + ((k * 3) % 7) * 0.52;
-      const halfstart = 88;
-      const halfend = 149.52 - (k % 4) * 3.14;
-      const point = (i, u) => {
-        const factor = (2 * i) / sections - 1;
-        return [sign * u, 9.87 + 3.05 * (1 - factor * factor), z + width * factor];
-      };
-      for (let i = 0; i < sections; i++) {
-        const a = point(i, halfstart),
-          b = point(i + 1, halfstart),
-          c = point(i + 1, halfend),
-          d = point(i, halfend);
-        panel(out, 'roof', sign > 0 ? [a, b, c, d] : [a, d, c, b], k % 3 === 0 ? bright : pale);
-      }
-      for (const x of detail ? [halfstart + 4, halfend - 5] : [halfend - 5]) {
-        const p = point(0, x),
-          q = point(sections, x);
-        beam(out, 'wall', [p[0], 0, p[2] + 1.7], [p[0], 10.3, p[2] + 1.7], 0.68, 0.71, light);
-        if (detail)
-          beam(out, 'wall', [q[0], 0, q[2] - 1.7], [q[0], 10.3, q[2] - 1.7], 0.68, 0.71, light);
       }
     }
   }
-  box(out, 'wall', [-128.5, -0.32, -119], [129.5, 0.24, 38], gray);
 }
 
-function buildStation(out, detail) {
-  hall(out, detail);
-  shelters(out, detail);
+function sign(out, detail) {
+  if (!detail) return;
+  const glyphs = [
+    [
+      [
+        [0.05, 0.88],
+        [0.2, 0.74],
+      ],
+      [
+        [0.03, 0.59],
+        [0.16, 0.48],
+      ],
+      [
+        [0.18, 0.35],
+        [0.04, 0.1],
+      ],
+      [
+        [0.29, 0.58],
+        [0.29, 0.15],
+        [0.92, 0.15],
+        [0.92, 0.62],
+      ],
+      [
+        [0.61, 0.94],
+        [0.61, 0.16],
+      ],
+    ],
+    [
+      [
+        [0.24, 0.86],
+        [0.39, 0.73],
+      ],
+      [
+        [0.18, 0.63],
+        [0.31, 0.5],
+      ],
+      [
+        [0.06, 0.36],
+        [0.95, 0.36],
+      ],
+      [
+        [0.64, 0.94],
+        [0.6, 0.47],
+        [0.53, 0.31],
+        [0.35, 0.15],
+        [0.11, 0.03],
+      ],
+      [
+        [0.57, 0.32],
+        [0.73, 0.16],
+        [0.94, 0.05],
+      ],
+    ],
+    [
+      [
+        [0.14, 0.91],
+        [0.23, 0.81],
+      ],
+      [
+        [0.05, 0.72],
+        [0.44, 0.72],
+      ],
+      [
+        [0.11, 0.6],
+        [0.18, 0.27],
+      ],
+      [
+        [0.36, 0.6],
+        [0.27, 0.25],
+      ],
+      [
+        [0.04, 0.21],
+        [0.44, 0.32],
+      ],
+      [
+        [0.66, 0.94],
+        [0.66, 0.48],
+      ],
+      [
+        [0.66, 0.72],
+        [0.97, 0.72],
+      ],
+      [
+        [0.5, 0.47],
+        [0.95, 0.47],
+        [0.95, 0.07],
+        [0.5, 0.07],
+        [0.5, 0.47],
+      ],
+    ],
+  ];
+  for (const [i, glyph] of glyphs.entries()) {
+    const x = -24.3 + i * 10.3;
+    const y = roofY(x, 116.5) - 0.03;
+    for (const points of glyph)
+      beamPath(
+        out,
+        'frame',
+        points.map(([u, v]) => [x + 4.25 * u, y + 4.58 * v, 116.3]),
+        0.34,
+        0.27,
+        red,
+      );
+    beam(out, 'frame', [x + 2.75, y - 0.68, 115.6], [x + 2.75, y + 2.3, 115.6], 0.15, 0.16, soffit);
+  }
 }
-export const buildSkyline = (out) => buildStation(out, 0);
-export const buildDistrict = (out) => buildStation(out, 1);
-export const buildStreet = (out) => buildStation(out, 2);
-export const buildCloseup = (out) => buildStation(out, 3);
+
+function station(out, detail) {
+  // A station concourse spans the tracks at the drop-off level. The east exit is below it.
+  box(out, 'wall', [-132.8, deckY - 1.12, -106], [120.8, deckY, 121], concrete);
+  box(out, 'wall', [-134.3, deckY - 0.58, -19], [-132.8, deckY, 9], paleLanding);
+  box(out, 'wall', [120.8, deckY - 0.58, -17], [123.3, deckY, 11], paleLanding);
+  box(out, 'wall', [-137, -4.2, 76], [116, deckY - 0.1, 109], concrete);
+  box(out, 'wall', [-51, -2.4, 108.8], [27, 0.58, 129.1], concrete);
+  box(out, 'wall', [-51, 0.35, 127.9], [27, 0.94, 130.1], paleLanding);
+  glazing(out, detail, -49.5, 25.5, 0.72, 6.2, 109.45, 18, 1);
+  box(out, 'wall', [-49.6, 6.2, 108.7], [25.6, deckY - 0.19, 109.7], white);
+  glazing(out, detail, -50, 26, deckY + 0.5, 27.85, 103, 22, 1);
+  for (const [lo, hi] of [
+    [-125, -50],
+    [26, 106],
+  ])
+    glazing(out, detail, lo, hi, deckY + 0.4, 27.6, 78, 15, 1);
+  glazing(out, detail, -124, 106, deckY + 0.65, 27.8, -87, 36, -1);
+  for (const end of [-126, 104]) {
+    const wallTop = (z) => roofY(end, z) - 0.49;
+    box(out, 'wall', [end - 1, deckY, -84], [end + 1, wallTop(-84), -21], white);
+    box(out, 'wall', [end - 1, deckY, 60], [end + 1, wallTop(81), 81], white);
+    for (const z of [-17, 20, 55])
+      box(out, 'wall', [end - 1.55, deckY + 0.03, z - 1], [end + 1.55, wallTop(z), z + 1], white);
+    const wall = [
+      [end, deckY + 0.48, -20],
+      [end, wallTop(-20), -20],
+      [end, wallTop(59), 59],
+      [end, deckY + 0.48, 59],
+    ];
+    panel(out, 'glass', end < 0 ? wall.reverse() : wall, graphite);
+    if (detail) {
+      const x = end + Math.sign(end) * 0.27;
+      for (const z of [-14, -5, 4, 13])
+        beam(out, 'frame', [x, deckY + 0.02, z], [x, deckY + 4.75, z], 0.26, 0.27, silver);
+      beam(out, 'frame', [x, deckY + 4.75, -14], [x, deckY + 4.75, 13], 0.27, 0.29, white);
+    }
+  }
+  for (const x of [-126, -84, -45, 21, 67, 114]) {
+    // These piers are wholly east of the active rail envelope.
+    box(out, 'wall', [x - 2, -3.7, 110], [x + 2, deckY - 0.3, 113.5], white);
+  }
+  cover(out, detail);
+  tideColumns(out, detail);
+  sign(out, detail);
+}
+export const buildSkyline = (out) => station(out, 0);
+export const buildDistrict = (out) => station(out, 1);
+export const buildStreet = (out) => station(out, 2);
+export const buildCloseup = (out) => station(out, 3);

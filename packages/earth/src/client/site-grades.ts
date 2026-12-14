@@ -323,6 +323,8 @@ export function createEarthSiteGradingStages(
       terrain,
       viewingDate,
     ),
-    correctReferenceGround: correction,
+    // Asked with the area alone: the sampler's own third argument is a grid's spacing, and road
+    // grading's (`read`) is not that.
+    correctReferenceGround: correction && ((pyramid, bounds) => correction(pyramid, bounds)),
   };
 }

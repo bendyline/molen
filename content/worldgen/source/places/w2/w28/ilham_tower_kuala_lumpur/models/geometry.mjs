@@ -1,4 +1,4 @@
-/** Diamond-plan tower with a large exposed diagonal frame and lifted office base. */
+/** Diagrid, recessed lobbies, and the east gallery podium beside Jalan Binjai. */
 import {
   beam,
   normalFor,
@@ -7,183 +7,346 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.87 },
-  frame: { slot: 'trim', graph: 'metal_painted', metallic: 0.39, roughness: 0.48 },
+  concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.84 },
+  frame: { slot: 'trim', graph: 'metal_painted', metallic: 0.33, roughness: 0.49 },
   glazing: {
     slot: 'window',
     localRef: 'palette:#ffffff',
-    name: 'Blue-grey high performance curtain wall',
-    roughness: 0.36,
+    name: 'Blue-grey Ilham glazing',
     metallic: 0.27,
+    roughness: 0.29,
   },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.78 },
+  roof: { slot: 'roof', graph: 'membrane', roughness: 0.71 },
 };
-const blue = ['587482', '6b8290', '65818d', '587987', '789096', '496572'].map(rgb);
-const marble = rgb('bfc2b9'),
-  steel = rgb('a1aeaa'),
-  white = rgb('ccd0c3'),
-  dark = rgb('3f555c'),
-  gray = rgb('828e8a'),
-  roof = rgb('75807d');
-function tri(out, slot, a, b, c, tint) {
-  out.addTriangle(
+
+const ref = 'palette:#ffffff';
+const glass = ['4e646e', '506875', '465e68', '425964', '536b75', '48606b'].map(rgb);
+const silver = rgb('cbd2d1');
+const louvers = rgb('778185');
+const siding = rgb('646e72');
+const fascia = rgb('a9ada7');
+const sill = rgb('92958d');
+const cap = rgb('6c7471');
+
+// The surveyed chamfers at either end of the centerline remain visible in plan.
+const outer = [
+  [-3.88, 34.56],
+  [3.88, 34.71],
+  [8.28, 31.84],
+  [24.82, -0.19],
+  [8.43, -31.25],
+  [3.75, -34.72],
+  [-3.75, -34.54],
+  [-8.14, -31.36],
+  [-25.38, -1.8],
+  [-9.14, 31.02],
+];
+const foot = [
+  [-10.7, 17.82],
+  [10.7, 17.82],
+  [14.8, 14.2],
+  [24.82, -0.19],
+  [14.8, -12.8],
+  [11.8, -18.36],
+  [-11.8, -18.36],
+  [-15.4, -14.5],
+  [-23.9, -1.8],
+  [-15.1, 12.9],
+];
+const spine = [24.82, -25.38];
+const wideFaces = [2, 3, 7, 8];
+const nodes = [0, 39, 79, 120, 160, 199, 240, 274];
+const terrace = [161, 173, 186];
+
+const mix = (a, b, t) => a + (b - a) * t;
+const between = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+function quad(out, slot, a, b, c, d, tint) {
+  out.addQuad(
     slot,
-    'palette:#ffffff',
-    [a, b, c],
+    ref,
+    [a, b, c, d],
     normalFor(a, b, c),
     [
       [0, 0],
       [1, 0],
       [1, 1],
+      [0, 1],
     ],
     tint,
   );
 }
-function quad(out, slot, a, b, c, d, tint) {
-  tri(out, slot, a, b, c, tint);
-  tri(out, slot, a, c, d, tint);
+function panelPoint(i, y) {
+  const a = outer[i];
+  if (y <= 39) {
+    const support = i === 3 || i === 8;
+    const base = foot[i];
+    const t = support ? Math.max(0, y / 39) : Math.max(0, (y - 8) / (39 - 8));
+    return [mix(base[0], a[0], t), y, mix(base[1], a[1], t)];
+  }
+  let x = a[0];
+  if (y >= terrace[0] && y <= terrace[2] && (i === 3 || i === 8)) {
+    const edge = Math.min(1, (y - terrace[0]) / 12, (terrace[2] - y) / 3);
+    x *= 1 - 0.37 * edge;
+  }
+  return [x, y, a[1]];
 }
-function mix(a, b, t) {
-  return a.map((v, i) => v + (b[i] - v) * t);
-}
-function ring(y) {
-  const taper = y > 234 ? (y - 234) / 40 : 0;
-  const north = 29.7 - 3.4 * taper,
-    south = 28.9 - 1.25 * taper,
-    east = 30.1 - 1.5 * taper,
-    west = 27.97 - 2.7 * taper;
-  return [
-    [-3.4, y, north - 2.9],
-    [2.7, y, north],
-    [east, y, 2.8],
-    [east - 2.2, y, -3.2],
-    [2.7, y, -south],
-    [-3.9, y, -south + 1.5],
-    [-west, y, -2.9],
-    [-west + 0.3, y, 4.3],
-  ];
-}
-function major(y) {
-  return [ring(y)[1], ring(y)[2], ring(y)[4], ring(y)[6]];
-}
-function body(out, detail) {
-  const rows = [9, 20, 38, 56][detail];
-  for (let i = 0; i < rows; i++) {
-    const low = ring(26 + 244 * (i / rows)),
-      high = ring(26 + 244 * ((i + 1) / rows));
-    for (let j = 0; j < 8; j++) {
-      const n = j === 1 || j === 3 || j === 5 || j === 7 ? [1, 2, 5, 8][detail] : 1,
-        k = (j + 1) % 8;
-      for (let q = 0; q < n; q++) {
-        const a = mix(low[j], low[k], q / n),
-          b = mix(low[j], low[k], (q + 1) / n);
-        const c = mix(high[j], high[k], (q + 1) / n),
-          d = mix(high[j], high[k], q / n);
-        quad(out, 'glazing', a, b, c, d, blue[(j + q * 2 + (i % 8 === 6 ? 1 : 0)) % 6]);
+function shell(out, detail) {
+  const shape = [8, 39, 79, 120, ...terrace, 199, 240, 269.5, 274];
+  for (let interval = 0; interval < shape.length - 1; interval++) {
+    const lo = shape[interval];
+    const hi = shape[interval + 1];
+    const n = Math.max(1, Math.ceil((hi - lo) / [48, 19, 8.4, 4.4][detail]));
+    for (let row = 0; row < n; row++) {
+      const y0 = mix(lo, hi, row / n),
+        y1 = mix(lo, hi, (row + 1) / n);
+      for (let j = 0; j < outer.length; j++) {
+        const k = (j + 1) % outer.length;
+        const a = panelPoint(j, y0),
+          b = panelPoint(k, y0),
+          c = panelPoint(k, y1),
+          d = panelPoint(j, y1);
+        const columns = wideFaces.includes(j) ? [1, 2, 3, 5][detail] : 1;
+        for (let q = 0; q < columns; q++) {
+          const first = q / columns,
+            last = (q + 1) / columns;
+          quad(
+            out,
+            y0 >= 269.5 ? 'frame' : 'glazing',
+            between(a, b, first),
+            between(a, b, last),
+            between(d, c, last),
+            between(d, c, first),
+            y0 >= 269.5 ? fascia : glass[(j + q + Math.floor(row / 4)) % glass.length],
+          );
+        }
       }
     }
   }
-  const a = ring(269.9),
-    b = ring(274);
-  for (let i = 0; i < a.length; i++) {
-    const j = (i + 1) % a.length;
-    quad(out, 'frame', a[i], a[j], b[j], b[i], gray);
-    tri(out, 'roof', [0, 274, 0], b[i], b[j], roof);
+  const rim = outer.map((_, i) => panelPoint(i, 274));
+  for (let i = 0; i < rim.length; i++) {
+    const a = rim[i],
+      b = rim[(i + 1) % rim.length],
+      c = [0, 274, 0];
+    out.addTriangle(
+      'roof',
+      ref,
+      [a, b, c],
+      normalFor(a, b, c),
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      cap,
+    );
   }
-  const low = ring(29),
-    hi = ring(269);
-  for (const j of [1, 3, 5, 7]) {
-    const k = (j + 1) % 8,
-      n = [0, 7, 13, 17][detail];
-    const no = normalFor(low[j], low[k], hi[k]);
-    for (let i = 1; i <= n; i++) {
-      const p = mix(low[j], low[k], i / (n + 1)),
-        q = mix(hi[j], hi[k], i / (n + 1));
+  box(out, 'frame', [-3.2, 270.8, -31.8], [3.2, 274, 31.8], fascia);
+}
+
+function structuralPoint(i, y) {
+  const p = outer[i];
+  const raise = y === 0 && p[1] < -11 ? 3.08 : 0;
+  return [p[0], Math.min(y + raise, 273.2), p[1]];
+}
+function braces(out, detail) {
+  const pairs = [
+    [2, 3],
+    [4, 3],
+    [7, 8],
+    [9, 8],
+  ];
+  for (const [side, center] of pairs) {
+    const sidePoint = (y) => structuralPoint(side, y);
+    const centerPoint = (y) => structuralPoint(center, y);
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const reverse = i % 2 === 0;
+      const y0 = nodes[i],
+        y1 = nodes[i + 1];
+      const a = reverse ? centerPoint(y0) : sidePoint(y0);
+      const b = reverse ? sidePoint(y1) : centerPoint(y1);
+      beam(out, 'frame', a, b, i === 0 ? 2.9 : 2.11, i === 0 ? 2.0 : 1.4, silver);
+    }
+    beam(out, 'frame', sidePoint(0), sidePoint(39), 2.6, 2.4, silver);
+    // Parallel shading fins follow a main diagonal and clip at each panel edge.
+    const finCounts = [0, 9, 32, 52];
+    const count = finCounts[detail];
+    const slope = side === 2 || side === 7 ? 0.31 : -0.31;
+    const pairIndex = wideFaces.find(
+      (index) =>
+        [index, (index + 1) % outer.length].includes(side) &&
+        [index, (index + 1) % outer.length].includes(center),
+    );
+    const j = pairIndex;
+    const k = (j + 1) % outer.length;
+    const normal = normalFor(panelPoint(j, 50), panelPoint(k, 50), panelPoint(k, 68));
+    const finPoint = (u, y) =>
+      between(panelPoint(j, y), panelPoint(k, y), u).map((v, i) => v + 0.34 * normal[i]);
+    if (detail >= 2) {
+      const lowOffset = 4.1;
+      const stripeCount = detail === 2 ? 5 : 9;
+      const outerFirst = j === side;
+      for (let i = 0; i < stripeCount; i++) {
+        const start = (i + 1) / (stripeCount + 1);
+        const y0 = mix(39, lowOffset, start);
+        const y1 = Math.min(39, y0 + 0.7 * (39 - y0));
+        const nearCenter = outerFirst ? 1 : 0;
+        const far = outerFirst ? start : 1 - start;
+        beam(out, 'frame', finPoint(nearCenter, y0), finPoint(far, y1), 0.235, 0.37, louvers);
+      }
+    }
+    for (const [bottom, top] of [
+      [40, 160],
+      [187, 269],
+    ]) {
+      for (let i = 0; i < count; i++) {
+        const a = mix(bottom - 18, top + 18, (i + 0.5) / count);
+        const rise = (top - bottom) * slope;
+        const u0 = Math.max(0, Math.min((bottom - a) / rise, (top - a) / rise));
+        const u1 = Math.min(1, Math.max((bottom - a) / rise, (top - a) / rise));
+        if (u1 - u0 < 0.045) continue;
+        beam(
+          out,
+          'frame',
+          finPoint(u0, a + rise * u0),
+          finPoint(u1, a + rise * u1),
+          0.255,
+          0.48,
+          louvers,
+        );
+      }
+    }
+  }
+  for (let i = 0; i < spine.length; i++) {
+    const x = spine[i];
+    const z = i === 0 ? -0.19 : -1.8;
+    beam(out, 'frame', [x, 0.9, z], [x, 273.3, z], 2.5, 2.0, silver);
+  }
+  for (const z of [-34.7, 34.7]) {
+    beam(out, 'frame', [-3.7, 24, z], [3.7, 24, z], 1.2, 0.9, silver);
+    beam(out, 'frame', [-3.7, 272.8, z], [3.7, 272.8, z], 1.4, 0.9, silver);
+  }
+}
+
+function lobby(out, detail, side, y, halfWidth, doorZ, nose) {
+  const a = side * doorZ;
+  const b = side * nose;
+  const face = side > 0 ? a + 0.04 : a - 0.04;
+  const span = side > 0 ? [a - 2, a] : [a, a + 2];
+  box(out, 'concrete', [-halfWidth, y - 0.54, span[0]], [halfWidth, y + 0.12, span[1]], sill);
+  box(
+    out,
+    'glazing',
+    [-halfWidth, y + 0.12, face - 0.12],
+    [halfWidth, y + 8.26, face + 0.12],
+    glass[3],
+  );
+  box(
+    out,
+    'frame',
+    [-halfWidth - 0.8, y + 5.8, Math.min(a, b)],
+    [halfWidth + 0.8, y + 6.18, Math.max(a, b)],
+    siding,
+  );
+  box(
+    out,
+    'frame',
+    [-halfWidth - 0.8, y + 5.69, b - 0.12],
+    [halfWidth + 0.8, y + 6.2, b + 0.12],
+    silver,
+  );
+  if (detail) {
+    for (let i = 0; i < 11; i++) {
+      const x = mix(-halfWidth, halfWidth, i / 10);
       beam(
         out,
         'frame',
-        p.map((v, k) => v + no[k] * 0.14),
-        q.map((v, k) => v + no[k] * 0.14),
-        0.17,
-        0.16,
-        steel,
+        [x, y + 0.1, face + side * 0.14],
+        [x, y + 5.8, face + side * 0.14],
+        0.085,
+        0.12,
+        louvers,
       );
     }
+    for (const x of [-2.2, 0, 2.2])
+      beam(
+        out,
+        'frame',
+        [x, y + 2.05, face + side * 0.17],
+        [x + 0.4, y + 2.05, face + side * 0.17],
+        0.07,
+        0.082,
+        silver,
+      );
   }
 }
 
-function diamonds(out, detail) {
-  const sections = [26, 73, 119, 166, 213, 267];
-  for (let i = 0; i < sections.length - 1; i++) {
-    const lower = major(sections[i]),
-      upper = major(sections[i + 1]);
-    for (let j = 0; j < 4; j++) {
-      const k = (j + 1) % 4;
-      const n = normalFor(lower[j], lower[k], upper[k]);
-      const p = (v, offset) => v.map((value, index) => value + n[index] * offset);
-      const a = p(lower[j], 0.88),
-        b = p(lower[k], 0.88),
-        c = p(upper[k], 0.88),
-        d = p(upper[j], 0.88);
-      const w = i === 0 ? 2.64 : 2.05;
-      if (j % 2 === 0 || i % 2 === 0) beam(out, 'concrete', a, c, w, 1.8, marble);
-      if (j % 2 === 0 || i % 2 === 1) beam(out, 'concrete', b, d, w, 1.8, white);
-      if (detail >= 1) {
-        const sub = [0, 1, 3, 5][detail];
-        for (let q = 1; q <= sub; q++) {
-          const s = q / (sub + 1.8);
-          const t = s * 0.52;
-          if (j % 2 === 0) beam(out, 'frame', mix(a, b, t), mix(b, c, s), 0.34, 0.28, steel);
-          else beam(out, 'frame', mix(a, d, s), mix(d, c, t), 0.34, 0.28, steel);
-        }
-        if (i % 2 === 1) beam(out, 'frame', a, b, 0.32, 0.41, steel);
+function base(out, detail) {
+  const z = (i) => foot[i][1];
+  const point = (i, top) => [foot[i][0], top ? 8 : z(i) < -11 ? 3.04 : -0.43, z(i)];
+  for (let i = 0; i < foot.length; i++) {
+    const j = (i + 1) % foot.length;
+    if (i === 0 || i === 5) continue;
+    quad(
+      out,
+      'glazing',
+      point(i, false),
+      point(j, false),
+      point(j, true),
+      point(i, true),
+      glass[(i + 3) % glass.length],
+    );
+    if (detail >= 2 && wideFaces.includes(i)) {
+      const a = point(i, false),
+        b = point(j, false),
+        c = point(j, true);
+      const normal = normalFor(a, b, c);
+      const shift = (p) => p.map((v, k) => v + 0.065 * normal[k]);
+      for (let q = 1; q <= 7; q++) {
+        const u = q / 8;
+        beam(
+          out,
+          'frame',
+          shift(between(a, b, u)),
+          shift(between(point(i, true), c, u)),
+          0.075,
+          0.095,
+          louvers,
+        );
       }
     }
   }
+  lobby(out, detail, 1, 0, 10.7, 17.82, 30.4);
+  lobby(out, detail, -1, 3.08, 11.8, 18.36, 30.0);
+  // Recessed eastern event and service podium. The corner farthest from Jalan Binjai is low and open.
+  const East = [
+    [-13, 28],
+    [-36, 28],
+    [-40, 17],
+    [-40, -27],
+    [-33, -33],
+    [-16, -30],
+    [-18, -8],
+    [-17, 13],
+  ];
+  const high = 18.2;
+  for (let i = 0; i < East.length; i++) {
+    const [x0, z0] = East[i],
+      [x1, z1] = East[(i + 1) % East.length];
+    const from = z0 > 15 ? 0.38 : 2.3;
+    const to = z1 > 15 ? 0.38 : 2.3;
+    quad(out, 'concrete', [x0, from, z0], [x1, to, z1], [x1, high, z1], [x0, high, z0], fascia);
+  }
+  box(out, 'roof', [-37.2, 17.85, -26.7], [-17.9, 18.2, 26.7], cap);
+  box(out, 'glazing', [-40.02, 2.9, -24], [-39.86, 9.15, 15], glass[1]);
+  box(out, 'frame', [-40.5, 9.06, -24], [-37.6, 9.4, 15], siding);
+  box(out, 'concrete', [27.6, 1.22, 8], [30.6, 1.65, 21.7], sill);
+  box(out, 'glazing', [27.79, 1.644, 8.14], [30.41, 1.652, 21.55], rgb('667a78'));
 }
 
-function baseStructure(out, detail) {
-  box(out, 'concrete', [-36.3, -0.43, -34.7], [37.5, 0.48, 37.4], gray);
-  const base = major(0.48),
-    higher = major(26);
-  const shorts = [
-    [-3, 0.48, 11],
-    [13, 0.48, 2],
-    [2, 0.48, -13],
-    [-15, 0.48, -2],
-  ];
-  for (let i = 0; i < shorts.length; i++) {
-    const k = (i + 1) % shorts.length;
-    const a = shorts[i],
-      b = shorts[k],
-      c = higher[k],
-      d = higher[i];
-    const end = mix(d, c, 0.49),
-      origin = mix(a, b, 0.41);
-    quad(out, 'glazing', a, b, c, d, blue[(i + 2) % 6]);
-    const lowA = mix(base[i], a, 0.57),
-      lowB = mix(base[k], b, 0.57);
-    beam(out, 'concrete', lowA, d, 2.55, 2.51, marble);
-    beam(out, 'concrete', lowB, end, 2.68, 2.61, marble);
-    if (detail) beam(out, 'frame', origin, end, 0.69, 0.57, steel);
-  }
-  box(out, 'concrete', [-12.8, 0.49, -10.7], [13.2, 26.18, 11.4], marble);
-  box(out, 'glazing', [-11.8, 0.73, 11.25], [13, 7.5, 11.64], dark);
-  box(out, 'glazing', [-10.7, 0.75, -11.4], [11.6, 7.3, -10.65], dark);
-  box(out, 'frame', [-11.1, 7.34, 11.55], [14.6, 8.05, 24.37], steel);
-  box(out, 'frame', [-7, 6.92, -25], [15, 7.58, -11.3], steel);
-  box(out, 'concrete', [-32.25, 0.43, -21.9], [-21.07, 12.43, 19.77], marble);
-  box(out, 'glazing', [-32.45, 2.88, -19.4], [-32.12, 9.84, 15.2], blue[4]);
-  if (detail)
-    for (let i = 0; i < 7; i++) {
-      const x = -10 + (22 * i) / 6;
-      beam(out, 'frame', [x, 0.5, 11.66], [x, 7.2, 11.66], 0.14, 0.16, white);
-    }
-}
 function tower(out, detail) {
-  baseStructure(out, detail);
-  body(out, detail);
-  diamonds(out, detail);
+  shell(out, detail);
+  braces(out, detail);
+  base(out, detail);
 }
 export const buildSkyline = (out) => tower(out, 0);
 export const buildDistrict = (out) => tower(out, 1);

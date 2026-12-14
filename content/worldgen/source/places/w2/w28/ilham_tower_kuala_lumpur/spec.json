@@ -6,34 +6,37 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 101.71884,
-    "latitude": 3.15888
+    "longitude": 101.7188373953104,
+    "latitude": 3.1588768803498937
   },
-  "visualBrief": "Faceted blue-grey tower with broad exposed diagonal structural braces, inward cuts at the base and a trim crown around the core.",
+  "visualBrief": "Silver-edged diagrid, dark glass and diagonal fins, recessed north and south arrivals and the attached east gallery podium.",
   "size": [
-    73.79999923706055,
-    274.43000000715256,
-    72.10000228881836
+    71.10000038146973,
+    274.6844947338104,
+    70.80000305175781
   ],
   "actualBounds": {
     "min": [
-      -36.29999923706055,
-      -0.4300000071525574,
-      -34.70000076293945
+      -40.5,
+      -0.6844947338104248,
+      -35.400001525878906
     ],
     "max": [
-      37.5,
+      30.600000381469727,
       274,
-      37.400001525878906
+      35.400001525878906
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the northern office drop-off; -Z toward the south hotel drop-off",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward the north gallery and office arrival, +X toward Jalan Binjai",
+    "origin": "Center of the mapped shaft at the north gallery arrival datum"
   },
   "sourceFacts": [
-    "The Skyscraper Center measures 274 m. The published architectural plan and elevation show the structural diamond rhythm, retained cores and the sharply sloping base transitions."
+    "The Council on Tall Buildings and Urban Habitat records an architectural height of 274 m.",
+    "The architect describes a diamond plan, a self-bracing diagrid, diagonal solar fins, and separate office and hotel drop-offs.",
+    "An architect elevation reproduced by the University of Malaya shows the staggered brace levels, the lifted base and the break at the sky terrace.",
+    "The gallery’s published ground-floor plan locates the gallery north, Element Hotel south, the event space and loading at the east, and the Jalan Binjai forecourt west."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -54,31 +57,35 @@
     }
   ],
   "referencePages": [
-    "https://www.fosterandpartners.com/projects/ilham-tower",
-    "https://www.ilhamtower.com/am29.pdf#page=8",
-    "https://www.ilhamtower.com/about",
     "https://www.skyscrapercenter.com/building/ilham-tower/9344",
-    "https://mapcarta.com/W370519334",
-    "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N03/N03E101.hgt.gz",
-    "https://whc.unesco.org/en/statesparties/my/"
+    "https://www.ilhamtower.com/am29.pdf#page=8",
+    "https://ilhamgallery.com/data/uploads/2022/not-atas/vendor-layout.pdf",
+    "https://ejournal.um.edu.my/index.php/jdbe/article/download/55942/17536/153413#page=12",
+    "https://www.modlar.com/photos/18126/ilham-tower-facade/",
+    "https://property.jll.com.my/listings/ilham-tower-no8",
+    "https://www.bharian.com.my/berita/nasional/2023/12/1191695/menara-ilham-disita-sprm-urusan-berjalan-macam-biasa",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f7a08febac2a9",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      101.71884,
-      3.15888
+      101.7188373953104,
+      3.1588768803498937
     ],
-    "heading": 3.141593,
+    "heading": 3.2380664284846437,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W370519334",
+    "source": "https://www.ilhamtower.com/am29.pdf#page=8",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped tower center and published site plan sign the north and south arrivals. Exact diamond grid axis and grade support remain pending."
+    "datum": "sea-level",
+    "elevationMeters": 46.9,
+    "note": "The tested shaft axis and north and south entrances follow the mapped site. The retained south service-road join is pending."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Tower cross-section, brace spacing, exposed truss details and underside profile are visual approximations.",
-    "Ground landscaping, art displays and adjacent towers are outside the asset."
+    "The modeled scope is the exterior, recessed entrances, event podium and street-to-door connections. Artworks, interiors and signs are simplified or omitted.",
+    "Absolute entrance and forecourt elevations are estimated from the independent bare-earth data and the reviewed in-world contact points."
   ],
   "qaCameras": [
     {
@@ -133,25 +140,25 @@
       "concrete": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.87
+        "roughness": 0.84
       },
       "frame": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.39,
-        "roughness": 0.48
+        "metallic": 0.33,
+        "roughness": 0.49
       },
       "glazing": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Blue-grey high performance curtain wall",
-        "roughness": 0.36,
-        "metallic": 0.27
+        "name": "Blue-grey Ilham glazing",
+        "metallic": 0.27,
+        "roughness": 0.29
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.78
+        "roughness": 0.71
       }
     },
     "authoredLevels": {
@@ -161,25 +168,25 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.87
+            "roughness": 0.84
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.39,
-            "roughness": 0.48
+            "metallic": 0.33,
+            "roughness": 0.49
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey high performance curtain wall",
-            "roughness": 0.36,
-            "metallic": 0.27
+            "name": "Blue-grey Ilham glazing",
+            "metallic": 0.27,
+            "roughness": 0.29
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.78
+            "roughness": 0.71
           }
         },
         "errorMeters": 2.2
@@ -190,25 +197,25 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.87
+            "roughness": 0.84
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.39,
-            "roughness": 0.48
+            "metallic": 0.33,
+            "roughness": 0.49
           },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey high performance curtain wall",
-            "roughness": 0.36,
-            "metallic": 0.27
+            "name": "Blue-grey Ilham glazing",
+            "metallic": 0.27,
+            "roughness": 0.29
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.78
+            "roughness": 0.71
           }
         },
         "errorMeters": 1.2
@@ -219,10 +226,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6860,
-    "vertices": 17784,
+    "triangles": 9474,
+    "vertices": 18958,
     "materials": 4,
-    "bytes": 725320,
-    "sha256": "sha256:5f023e1d8a84e137a36c5d569a97afa6a2fc0940861b235a9e162095f1bfd36f"
+    "bytes": 798936,
+    "sha256": "sha256:63ede0bfeb53b79c3f18a2d18f24da178dcf8f9ba399bf540983530fb75e1726"
   }
 }

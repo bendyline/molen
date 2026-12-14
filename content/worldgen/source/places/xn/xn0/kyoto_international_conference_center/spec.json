@@ -9,99 +9,115 @@
     "longitude": 135.7831460237503,
     "latitude": 35.061083915733846
   },
-  "visualBrief": "An exposed-concrete main hall fitted to the lake shore with inverted trapezoids, open frames, inset glazing and stepped angled roofs.",
+  "visualBrief": "Sachio Otani’s trapezoidal concrete frames and flat eaves step down to the garden pond. A covered upper west entrance and lower attached Annex meet the surveyed terrain.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Named main building reference point at 112.2 m from local archived relief",
+    "origin": "92.25 m local elevation at the main building and Annex reference",
     "note": "+X southeast along the long footprint axis; +Z southwest toward Takaragaike"
   },
   "sourceFacts": {
     "architect": "Sachio Otani",
     "opened": 1966,
     "mainHallFloorAreaSqM": 2040,
-    "mainHallFixedSeats": 1840
+    "mainHallFixedSeats": 1840,
+    "architecturalHeightMeters": 27.8,
+    "annexMeasuredHeightMeters": 19.3,
+    "municipalBaseElevationsMeters": {
+      "main": 92.224,
+      "annex": 92.323
+    }
   },
   "referencePages": [
-    "https://www.icckyoto.or.jp/en/architecture-art-2/architecture/episode_1/",
-    "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/",
+    "https://www.icckyoto.or.jp/en/architecture-art-2/architecture/design/",
     "https://nama.bunka.go.jp/wp-content/uploads/2025/05/00%20%E5%9B%BD%E7%AB%8B%E8%BF%91%E7%8F%BE%E4%BB%A3%E5%BB%BA%E7%AF%89%E8%B3%87%E6%96%99%E9%A4%A8%E7%B4%80%E8%A6%81%EF%BC%88ISSN%202436-6757%EF%BC%89%E7%AC%AC4%E5%8F%B7%20%E5%85%A8%E6%96%87%E4%B8%80%E6%8B%AC%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%EF%BC%88bulletin_of_nama_vol4_all%EF%BC%89.pdf#page=5",
-    "https://www.openstreetmap.org/"
+    "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/",
+    "https://www.icckyoto.or.jp/en/architecture-art-2/architecture/episode_1/",
+    "https://www.icckyoto.or.jp/en/architecture-art-2/japanese-garden/",
+    "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/annexhall/",
+    "https://jakecoppinger.com/2023/05/kyoto-international-conference-centre/",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://docs.plateauview.mlit.go.jp/datasets/citygml/",
+    "https://assets.cms.plateau.reearth.io/assets/c8/4c6540-2bcf-4773-b21d-74ad2d9f1ba1/26100_kyoto-shi_city_2025_citygml_1_op/udx/bldg/52354672_bldg_6697_op.gml",
+    "https://maps.gsi.go.jp/development/ichiran.html#dem5a",
+    "https://cyberjapandata.gsi.go.jp/xyz/dem5a_png/15/28743/12972.png",
+    "https://www.openstreetmap.org/copyright"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       135.7831460237503,
       35.061083915733846
     ],
     "heading": -0.8625,
     "groundModelY": 0,
-    "elevationMeters": 112.2,
+    "elevationMeters": 92.25,
     "source": "https://www.icckyoto.or.jp/en/facility-overview-2/hall_and_room/",
-    "note": "The signed draft and foundation ring use the named main hall building in the retained Kyoto Protomaps map. Its western pavilion and the formal main hall are included. The plateau and the lower sampled foundation edges await live footprint, drainage, neighboring geometry and terrain review."
+    "note": "Sachio Otani’s main building and its joined 1998 Annex occupy the retained conference center perimeter. National PLATEAU measurements and GSI DEM5A establish the campus elevation and the upper west arrival."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The original main building and mapped attached west wing are represented. Additional event halls, hotel and gardens are separate. The exact upper envelopes are reconstructed from exterior views.",
-    "The draft follows the mapped building base and uses retained samples to extend the foundations below grade. Architecture levels and native fit require visual verification."
+    "Exterior concrete grain, rooftop equipment, mullions and structure details are modeled at medium-fi scale. Interiors are outside scope.",
+    "PLATEAU establishes municipal height and primary ground datum. Registered aerial and exterior photography establish the approximate roof tiers and approach surfaces.",
+    "Local GSI ground describes the land surface and dry banks. Corrections under the mapped formal ponds use measured surrounding banks and the retained archive where lower."
   ],
   "qaCameras": [
     {
-      "name": "lake-side-conference-hall",
+      "name": "takaragaike-and-garden-elevation",
       "position": [
-        31,
-        90,
-        224
+        -118,
+        65,
+        214
       ],
       "lookAt": [
-        -33,
+        -24,
         10,
-        17
+        31
       ],
-      "fov": 54
+      "fov": 49
     },
     {
-      "name": "concrete-frame",
+      "name": "west-court-and-folded-concrete",
       "position": [
-        31,
-        14,
-        120
+        -126,
+        7.15,
+        -9.8
       ],
       "lookAt": [
-        22,
-        11,
-        25
+        -41,
+        9,
+        13
+      ],
+      "fov": 48
+    },
+    {
+      "name": "covered-main-entrance",
+      "position": [
+        -70,
+        5.72,
+        3.48
+      ],
+      "lookAt": [
+        -49.85,
+        5.52,
+        7.2
       ],
       "fov": 52
     },
     {
-      "name": "west-pavilion",
+      "name": "flat-roofs-and-campus-scope",
       "position": [
-        -203,
-        66,
-        150
+        78,
+        142,
+        -172
       ],
       "lookAt": [
-        -99,
-        10,
-        38
+        -24,
+        7,
+        11
       ],
-      "fov": 50
-    },
-    {
-      "name": "stepped-roofs",
-      "position": [
-        -89,
-        181,
-        -136
-      ],
-      "lookAt": [
-        -40,
-        10,
-        25
-      ],
-      "fov": 60
+      "fov": 49
     }
   ],
   "runtimeLodOverlay": {
@@ -117,34 +133,156 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_boardformed",
-            "roughness": 0.96,
+            "roughness": 0.94,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.94,
+            "roughness": 0.91,
             "metallic": 0
           },
           "base": {
             "slot": "foundation",
             "graph": "concrete_panel",
-            "roughness": 0.97,
+            "roughness": 0.93,
             "metallic": 0
           },
           "roof": {
             "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88,
+            "metallic": 0.04
+          },
+          "roofMetal": {
+            "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.93,
+            "roughness": 0.84,
             "metallic": 0.1
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.42,
-            "metallic": 0.07
+            "roughness": 0.37,
+            "metallic": 0.1
+          },
+          "dark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "silhouette": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.4,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.93,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.88,
+            "metallic": 0.04
+          },
+          "roofMetal": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.84,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.37,
+            "metallic": 0.1
+          },
+          "dark": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "silhouette": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.93,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.88,
+        "metallic": 0.04
+      },
+      "roofMetal": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.84,
+        "metallic": 0.1
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.37,
+        "metallic": 0.1
+      },
+      "dark": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "silhouette": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.9,
+        "metallic": 0
       }
     }
   },
@@ -152,26 +290,31 @@
     "optimize": false
   },
   "size": [
-    251.41000366210938,
-    53.68000030517578,
-    160.3699951171875
+    251.40499877929688,
+    28.42695903778076,
+    160.36699676513672
   ],
   "actualBounds": {
     "min": [
-      -157.49000549316406,
-      -21.479999542236328,
-      -64.33999633789062
+      -157.48699951171875,
+      -0.6269598007202148,
+      -64.33799743652344
     ],
     "max": [
-      93.91999816894531,
-      32.20000076293945,
-      96.02999877929688
+      93.91799926757812,
+      27.799999237060547,
+      96.02899932861328
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -191,10 +334,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2490,
-    "vertices": 5044,
-    "materials": 5,
-    "bytes": 214776,
-    "sha256": "sha256:7c5af7f5870bdb1159f5ebd232326cbc411a1ccc97a5e36c2fc39147a0acc267"
+    "triangles": 6876,
+    "vertices": 13814,
+    "materials": 6,
+    "bytes": 583588,
+    "sha256": "sha256:48ae5cba6a60a2882ae7575df9e532862ecd3a1c9a23552df36a4abd6f52c95b"
   }
 }

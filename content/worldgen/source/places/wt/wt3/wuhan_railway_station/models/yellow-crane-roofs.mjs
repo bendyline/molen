@@ -1,4 +1,4 @@
-/** Wuhan Station's high arched hall and repeated crane-wing platform roofs. */
+/** Nine silver roof shells, the raised station plate and lower public transfer. */
 import {
   beam,
   normalFor,
@@ -18,164 +18,399 @@ export const surfaces = {
     roughness: 0.27,
   },
 };
-const pearl = [0.8, 0.82, 0.8],
-  gray = [0.48, 0.53, 0.52],
-  concrete = [0.57, 0.58, 0.54];
-const glazing = [0.17, 0.3, 0.37],
-  trim = [0.38, 0.43, 0.44],
-  rail = [0.38, 0.4, 0.37];
+const pearl = [0.78, 0.8, 0.79];
+const shade = [0.49, 0.55, 0.55];
+const concrete = [0.64, 0.63, 0.57];
+const paving = [0.6, 0.59, 0.55];
+const glazing = [0.18, 0.29, 0.34];
+const mullion = [0.48, 0.52, 0.51];
+const dark = [0.27, 0.3, 0.3];
+const accent = [0.53, 0.18, 0.14];
+const asphalt = [0.22, 0.22, 0.205];
+const roadPaint = [0.63, 0.62, 0.56];
+export const groundDatum = 22.9;
+export const departureLevel = 17.2;
+export const platformLevel = 11.25;
+export const dropOffLevel = departureLevel - 0.18;
+export const dropOffFrontages = [
+  {
+    side: -1,
+    points: [
+      [-56, -159.5122],
+      [35.49, -158.715],
+      [56, -158.5237],
+    ],
+  },
+  {
+    side: 1,
+    points: [
+      [-56, 136.9601],
+      [-16.95, 136.94],
+      [56, 136.8456],
+    ],
+  },
+];
 const tint = (rgb, f) => rgb.map((x) => x * f);
-function surface(out, key, points, dir, color) {
-  const n = normalFor(...points.slice(0, 3));
-  const p = n.reduce((sum, v, i) => sum + v * dir[i], 0) >= 0 ? points : [...points].reverse();
-  quad(out, key, p, normalFor(...p.slice(0, 3)), color);
-}
-const arch = (t, z) => [58 * t, 58 - 34.2 * t * t - 2.4 * (z / 76) * (z / 76), z];
-const drop = ([x, y, z], t) => [x, y - t, z];
 
-function central(out, tier) {
-  const nx = [8, 18, 38][tier],
-    nz = [4, 10, 28][tier];
+function surface(out, key, vertices, direction, color) {
+  const normal = normalFor(...vertices.slice(0, 3));
+  const facing = normal.reduce((sum, value, axis) => sum + value * direction[axis], 0);
+  const points = facing >= 0 ? vertices : [...vertices].reverse();
+  quad(out, key, points, normalFor(...points.slice(0, 3)), color);
+}
+
+const drop = ([x, y, z], by) => [x, y - by, z];
+const arch = (u, v) => {
+  const west = 155.1 - 10.5 * u * u;
+  const east = -152.0 + 2.2 * u * u;
+  return [58 * u, 58 - 33.0 * u * u - 2.35 * (2 * v - 1) * (2 * v - 1), east + (west - east) * v];
+};
+
+function roof(out, at, nx, nz, tintAt, underside) {
+  const depth = 0.98;
   for (let i = 0; i < nx; i++) {
-    const a = -1 + (2 * i) / nx,
-      b = -1 + (2 * (i + 1)) / nx;
+    const a = i / nx;
+    const b = (i + 1) / nx;
     for (let j = 0; j < nz; j++) {
-      const z = -76 + (152 * j) / nz,
-        next = -76 + (152 * (j + 1)) / nz;
-      const [p, q, r, s] = [arch(a, z), arch(b, z), arch(b, next), arch(a, next)];
-      surface(out, 'shell', [p, q, r, s], [0, 1, 0], tint(pearl, 0.96 + 0.01 * (j % 5)));
-      if (tier > 0)
+      const v = j / nz;
+      const w = (j + 1) / nz;
+      const [p, q, r, s] = [at(a, v), at(b, v), at(b, w), at(a, w)];
+      surface(out, 'shell', [p, q, r, s], [0, 1, 0], tintAt(i, j));
+      if (underside)
         surface(
           out,
           'shell',
-          [p, q, r, s].map((v) => drop(v, 1.24)),
+          [p, q, r, s].map((point) => drop(point, depth)),
           [0, -1, 0],
-          tint(gray, 1.07),
+          shade,
         );
-      if (j === 0) surface(out, 'trim', [p, q, drop(q, 1.24), drop(p, 1.24)], [0, 0, -1], gray);
-      if (j === nz - 1) surface(out, 'trim', [s, r, drop(r, 1.24), drop(s, 1.24)], [0, 0, 1], gray);
-      if (i === 0) surface(out, 'trim', [p, s, drop(s, 1.24), drop(p, 1.24)], [-1, 0, 0], gray);
-      if (i === nx - 1) surface(out, 'trim', [q, r, drop(r, 1.24), drop(q, 1.24)], [1, 0, 0], gray);
+      if (j === 0)
+        surface(out, 'trim', [p, q, drop(q, depth), drop(p, depth)], [0, 0, -1], mullion);
+      if (j === nz - 1)
+        surface(out, 'trim', [s, r, drop(r, depth), drop(s, depth)], [0, 0, 1], mullion);
     }
   }
-  for (const z of [-73.3, 73.3]) {
-    const s = Math.sign(z);
-    const glassEnd = (t) => drop(arch(t, z), 1.48);
-    for (let i = 0; i < nx; i++) {
-      const a = -1 + (2 * i) / nx,
-        b = -1 + (2 * (i + 1)) / nx;
-      const [p, q] = [glassEnd(a), glassEnd(b)];
-      const low = ([x, , w], y) => [x, y, w];
-      const y = 13.3;
+}
+
+function hall(out, detail) {
+  const panels = [10, 18, 34][detail];
+  const rows = [5, 11, 26][detail];
+  roof(
+    out,
+    (u, v) => arch(2 * u - 1, v),
+    panels,
+    rows,
+    (i, j) => tint(pearl, 0.9 + 0.024 * ((i + 2 * j) % 5)),
+    detail > 0,
+  );
+  for (const sign of [-1, 1]) {
+    const v = sign > 0 ? 1 : 0;
+    const slide = (u) => {
+      const [x, y, z] = arch(u, v);
+      return [x, y - 1.16, z - (sign > 0 ? 23.7 : 6.8) * sign];
+    };
+    for (let i = 0; i < panels; i++) {
+      const a = -1 + (2 * i) / panels;
+      const b = -1 + (2 * (i + 1)) / panels;
+      const p = slide(a);
+      const q = slide(b);
+      const pane = (x, y, z) => [x, y, z + 0.085 * sign];
+      const face = (key, low, high, color, alongA = p[0], alongB = q[0]) => {
+        const f = (x, y) => pane(x, y, p[2] + ((q[2] - p[2]) * (x - p[0])) / (q[0] - p[0]));
+        surface(
+          out,
+          key,
+          [f(alongA, low), f(alongB, low), f(alongB, high), f(alongA, high)],
+          [0, 0, sign],
+          color,
+        );
+      };
       surface(
         out,
         'glass',
-        [low(p, y), low(q, y), q, p],
-        [0, 0, s],
-        tint(glazing, 0.86 + 0.043 * (i % 6)),
+        [[p[0], departureLevel, p[2]], [q[0], departureLevel, q[2]], q, p],
+        [0, 0, sign],
+        tint(glazing, 0.88 + 0.046 * ((i * 3) % 6)),
       );
-      if (tier === 0) continue;
-      const x = p[0];
-      const zz = z + s * 0.12;
-      const face = (a, b, c, d) =>
-        surface(
-          out,
-          'trim',
-          [
-            [a, c, zz],
-            [b, c, zz],
-            [b, d, zz],
-            [a, d, zz],
-          ],
-          [0, 0, s],
-          trim,
-        );
-      face(x - 0.15, x + 0.15, y, Math.min(p[1], q[1]));
-      for (const h of [19, 27, 35, 43, 51]) {
-        if (h > Math.min(p[1], q[1]) - 0.6) break;
-        face(p[0], q[0], h, h + 0.16);
+      if (detail === 0) continue;
+      const top = Math.min(p[1], q[1]) - 0.17;
+      face('trim', departureLevel, top, mullion, p[0], p[0] + 0.17);
+      for (const h of [departureLevel + 4.7, 26.3, 33.4, 40.5, 47.7]) {
+        if (h >= top - 0.28) break;
+        face('trim', h, h + 0.13, mullion);
+      }
+      if (Math.abs((p[0] + q[0]) / 2) < 20 && top > 25.4) face('trim', 25.2, 25.85, accent);
+      if (detail === 2 && Math.abs((p[0] + q[0]) / 2) < 20) {
+        const door = (x, y) =>
+          pane(x, y, p[2] + ((q[2] - p[2]) * (x - p[0])) / (q[0] - p[0]) + 0.12 * sign);
+        const left = p[0] + 0.25,
+          right = q[0] - 0.25,
+          mid = (left + right) / 2;
+        const sill = departureLevel + 0.03,
+          lintel = departureLevel + 3.12;
+        const strip = (key, a, b, y0, y1, color) =>
+          surface(
+            out,
+            key,
+            [door(a, y0), door(b, y0), door(b, y1), door(a, y1)],
+            [0, 0, sign],
+            color,
+          );
+        strip('glass', left, right, sill, lintel, dark);
+        strip('trim', left, right, lintel, lintel + 0.14, mullion);
+        strip('trim', mid - 0.038, mid + 0.038, sill, lintel, mullion);
       }
     }
   }
 }
-function wing(out, sign, index, tier) {
-  const start = 53.5 + 36.0 * index,
-    height = 39.2 - 4.8 * index;
-  const depth = 121.5 - 5.0 * index;
-  const nx = [2, 5, 10][tier],
-    nz = [4, 11, 21][tier];
+
+const bandEdges = [55.3, 100.8, 146.1, 183.7, 237.2];
+const westLimits = [145.1, 140.1, 134.8, 129.8];
+function wing(out, sign, index, detail) {
+  const begin = bandEdges[index];
+  const end = bandEdges[index + 1] + (index === 3 ? 0 : 1.1);
+  const high = [40.8, 35.1, 30.0, 25.6][index];
+  const west = westLimits[index];
+  const east = [-150.5, -149.8, -148.8, -147.2][index];
   const at = (u, v) => {
-    const taper = 1 - 0.12 * v * v;
-    const x = sign * (start + 38.9 * u * taper + 5.0 * v * v + 0.32 * index);
-    const z = depth * v + 4.9 * u * Math.sin(v * Math.PI);
-    const lift =
-      (height - 10.9) *
-      Math.sin(Math.PI * (0.26 + 0.68 * u)) *
-      (0.91 + 0.09 * Math.cos((v * Math.PI) / 2));
-    return [x, 10.4 + lift + 3.9 * v * v, z];
+    const curl = 2 * v - 1;
+    const trim = index === 3 ? 18.2 : 2.9 + 2.2 * index;
+    const x = sign * (begin + (end - begin) * u - trim * u * curl * curl);
+    const z = east + (west - east) * v;
+    const y = 16.8 + (high - 16.8) * Math.sin(Math.PI * (0.25 + 0.7 * u)) + 3.6 * curl * curl;
+    return [x, y, z];
   };
-  for (let i = 0; i < nx; i++) {
-    const a = i / nx,
-      b = (i + 1) / nx;
-    for (let j = 0; j < nz; j++) {
-      const v = -1 + (2 * j) / nz,
-        w = -1 + (2 * (j + 1)) / nz;
-      const [p, q, r, s] = [at(a, v), at(b, v), at(b, w), at(a, w)];
+  const nx = [3, 5, 10][detail];
+  const nz = [4, 9, 23][detail];
+  roof(out, at, nx, nz, (i, j) => tint(pearl, 0.9 + 0.026 * ((i + j + index) % 5)), detail === 2);
+  for (let j = 0; j < nz; j++) {
+    const v = j / nz;
+    const w = (j + 1) / nz;
+    for (const edge of [0, 1]) {
+      const a = at(edge, v);
+      const b = at(edge, w);
       surface(
         out,
-        'shell',
-        [p, q, r, s],
-        [0, 1, 0],
-        tint(pearl, 0.915 + 0.027 * (i % 4) + (index % 2) * 0.031),
+        'trim',
+        [a, b, drop(b, 1.22), drop(a, 1.22)],
+        [sign * (edge ? 1 : -1), 0, 0],
+        mullion,
       );
-      if (tier === 2)
-        surface(
+    }
+  }
+  if (detail === 0) return;
+  for (const v of detail === 2 ? [0.13, 0.29, 0.48, 0.67, 0.84] : [0.19, 0.51, 0.82]) {
+    const p = at(0.18, v);
+    beam(out, 'trim', [p[0] - 2.2 * sign, platformLevel, p[2]], drop(p, 0.9), 1.15, 0.94, shade);
+  }
+}
+
+function entrance(out, sign, detail) {
+  const near = (sign > 0 ? 109.8 : 130) * sign;
+  const nose = (sign > 0 ? 132.2 : 154.7) * sign;
+  const [z0, z1] = [Math.min(near, nose), Math.max(near, nose)];
+  box(out, 'base', [-56, departureLevel - 1.65, z0], [56, departureLevel, z1], paving);
+  const fascia = (sign > 0 ? 130.5 : 153.4) * sign;
+  box(
+    out,
+    'base',
+    [-56, departureLevel - 2.16, fascia - 0.7],
+    [56, departureLevel - 0.02, fascia + 0.7],
+    concrete,
+  );
+  for (const x of detail === 0 ? [-46, 46] : [-52, -33, 32, 51]) {
+    for (const z of sign > 0 ? [115, 127] : [-134, -148])
+      box(
+        out,
+        'base',
+        [x - 1.37, -3.5, z - 1.35],
+        [x + 1.37, departureLevel - 1.62, z + 1.35],
+        concrete,
+      );
+  }
+  if (detail === 0) return;
+  // Arrivals and intermodal transfers pass between these occupied service blocks at ground level.
+  for (const [x0, x1] of [
+    [-54, -30],
+    [30, 54],
+  ]) {
+    const wall = (sign > 0 ? 127 : 140) * sign;
+    box(out, 'wall', [x0, -1.0, wall - 5.2], [x1, 5.85, wall + 5.2], concrete);
+    const face = wall + 5.23 * sign;
+    surface(
+      out,
+      'glass',
+      [
+        [x0 + 2, 1.43, face],
+        [x1 - 2, 1.43, face],
+        [x1 - 2, 4.75, face],
+        [x0 + 2, 4.75, face],
+      ],
+      [0, 0, sign],
+      dark,
+    );
+  }
+  const liftZ = (sign > 0 ? 126 : 143) * sign;
+  for (const x of [-47, 47]) {
+    box(
+      out,
+      'wall',
+      [x - 2.35, -1.05, liftZ - 2.16],
+      [x + 2.35, departureLevel - 0.3, liftZ + 2.16],
+      shade,
+    );
+    const face = liftZ + 2.19 * sign;
+    surface(
+      out,
+      'glass',
+      [
+        [x - 1.3, 1.25, face],
+        [x + 1.3, 1.25, face],
+        [x + 1.3, departureLevel - 1.05, face],
+        [x - 1.3, departureLevel - 1.05, face],
+      ],
+      [0, 0, sign],
+      glazing,
+    );
+  }
+  for (const x of [-54, 54]) {
+    beam(
+      out,
+      'trim',
+      [x, departureLevel + 0.73, z0 + 0.5],
+      [x, departureLevel + 0.73, z1 - 0.5],
+      0.16,
+      0.16,
+      mullion,
+    );
+    for (let z = z0 + 2; z < z1 - 1.4; z += detail === 2 ? 4 : 8)
+      box(
+        out,
+        'trim',
+        [x - 0.08, departureLevel, z - 0.08],
+        [x + 0.08, departureLevel + 0.78, z + 0.08],
+        mullion,
+      );
+  }
+}
+
+/** Within the two station-owned entrance bays the raised curb meets the mapped drop-off strip. */
+function dropOffFrontage(out, { side, points }, detail) {
+  const terrace = side > 0 ? 132.2 : -154.7;
+  const inside = (z) => z - side * 3.0;
+  const outside = (z) => z + side * 3.5;
+  const roadUnder = dropOffLevel - 1.1;
+  for (let i = 1; i < points.length; i++) {
+    const [x0, z0] = points[i - 1],
+      [x1, z1] = points[i];
+    const band = (a, b, y, color) =>
+      surface(
+        out,
+        'base',
+        [
+          [x0, y, a(z0)],
+          [x1, y, a(z1)],
+          [x1, y, b(z1)],
+          [x0, y, b(z0)],
+        ],
+        [0, 1, 0],
+        color,
+      );
+    band(() => terrace, inside, departureLevel, paving);
+    band(inside, outside, dropOffLevel, asphalt);
+    surface(
+      out,
+      'base',
+      [
+        [x0, roadUnder, terrace],
+        [x0, roadUnder, outside(z0)],
+        [x1, roadUnder, outside(z1)],
+        [x1, roadUnder, terrace],
+      ],
+      [0, -1, 0],
+      concrete,
+    );
+    surface(
+      out,
+      'base',
+      [
+        [x0, roadUnder, outside(z0)],
+        [x1, roadUnder, outside(z1)],
+        [x1, dropOffLevel, outside(z1)],
+        [x0, dropOffLevel, outside(z0)],
+      ],
+      [0, 0, side],
+      concrete,
+    );
+    surface(
+      out,
+      'base',
+      [
+        [x0, dropOffLevel, inside(z0)],
+        [x1, dropOffLevel, inside(z1)],
+        [x1, departureLevel, inside(z1)],
+        [x0, departureLevel, inside(z0)],
+      ],
+      [0, 0, side],
+      concrete,
+    );
+    if (detail === 0) continue;
+    beam(
+      out,
+      'base',
+      [x0, dropOffLevel + 0.41, z0 + side * 3.32],
+      [x1, dropOffLevel + 0.41, z1 + side * 3.32],
+      0.28,
+      0.81,
+      concrete,
+    );
+    if (detail === 2) {
+      const paintY = dropOffLevel + 0.018;
+      for (let x = x0 + 1.5; x + 2.5 < x1; x += 6) {
+        const z = z0 + ((z1 - z0) * (x - x0)) / (x1 - x0);
+        box(out, 'base', [x, paintY - 0.015, z - 0.06], [x + 2.5, paintY, z + 0.06], roadPaint);
+      }
+    }
+  }
+}
+
+function stationDeck(out, detail) {
+  // The exposed reinforced-concrete plate has a clear transfer hall beneath it.
+  box(out, 'base', [-228, 8.3, -126.1], [228, 9.75, 104.4], concrete);
+  for (const x of detail === 0
+    ? [-211, -114, -27, 27, 114, 211]
+    : [-211, -162, -114, -65, -20, 20, 65, 114, 162, 211]) {
+    const zs =
+      detail === 0 ? [-109, 88] : detail === 1 ? [-116, -39, 39, 94] : [-116, -64, -22, 16, 57, 94];
+    for (const z of zs)
+      box(out, 'base', [x - 1.84, -3.5, z - 1.6], [x + 1.84, 8.4, z + 1.6], concrete);
+  }
+  // Station platform islands follow the archived POI plan. Running rails and the
+  // approach viaducts retain the native rail records.
+  for (const z of detail === 0
+    ? [-120.4, -54.6, 31, 95.3]
+    : [-120.4, -97.8, -76.1, -54.6, -33.7, -11.8, 10.3, 31, 52.9, 73.9, 95.3]) {
+    box(out, 'base', [-225, 9.76, z - 3.95], [225, platformLevel, z + 3.95], paving);
+    if (detail === 2)
+      for (const side of [-1, 1])
+        box(
           out,
-          'shell',
-          [p, q, r, s].map((x) => drop(x, 0.82)),
-          [0, -1, 0],
-          gray,
+          'trim',
+          [-224, platformLevel, z + side * 3.51 - 0.09],
+          [224, platformLevel + 0.018, z + side * 3.51 + 0.09],
+          [0.68, 0.62, 0.37],
         );
-      if (i === 0) surface(out, 'trim', [p, s, drop(s, 1.1), drop(p, 1.1)], [-sign, 0, 0], trim);
-      if (i === nx - 1)
-        surface(out, 'trim', [q, r, drop(r, 1.1), drop(q, 1.1)], [sign, 0, 0], trim);
-      if (j === 0) surface(out, 'trim', [p, q, drop(q, 1.15), drop(p, 1.15)], [0, 0, -1], trim);
-      if (j === nz - 1) surface(out, 'trim', [s, r, drop(r, 1.15), drop(s, 1.15)], [0, 0, 1], trim);
-    }
   }
-  if (tier === 0) return;
-  for (const u of [0.17, 0.8]) {
-    for (const v of tier === 2 ? [-0.76, -0.37, 0, 0.37, 0.76] : [-0.63, 0, 0.63]) {
-      const p = at(u, v);
-      beam(out, 'trim', [p[0] - 0.7 * sign, 4.9, p[2]], [p[0], p[1] - 0.8, p[2]], 1.18, 1.17, gray);
-    }
-  }
+  entrance(out, -1, detail);
+  entrance(out, 1, detail);
+  for (const frontage of dropOffFrontages) dropOffFrontage(out, frontage, detail);
 }
-function foundations(out, tier) {
-  box(out, 'base', [-212, 0, -109], [212, 4.55, 109], concrete);
-  box(out, 'wall', [-58.7, 4.55, -80], [58.7, 13.35, 80], tint(concrete, 1.04));
-  box(out, 'base', [-69.8, 10.3, 76], [69.8, 11.64, 102], concrete);
-  box(out, 'base', [-69.8, 10.3, -102], [69.8, 11.64, -76], concrete);
-  if (tier > 0)
-    for (const z of [-91, 91])
-      for (const x of [-54, -26, 0, 26, 54]) {
-        box(out, 'base', [x - 1.25, 0, z - 1.25], [x + 1.25, 10.3, z + 1.25], concrete);
-      }
-  for (const z of tier === 0
-    ? [-77, -34, 10, 54]
-    : [-86, -68, -50, -32, -14, 4, 22, 40, 58, 76, 94]) {
-    box(out, 'base', [-212.1, 4.55, z - 1.43], [212.1, 5.78, z + 1.43], tint(concrete, 1.03));
-    if (tier === 2) {
-      for (const offset of [-3.15, 3.15]) {
-        box(out, 'trim', [-212, 4.55, z + offset - 0.26], [212, 4.78, z + offset + 0.26], rail);
-      }
-    }
-  }
-}
-function build(out, tier) {
-  foundations(out, tier);
-  central(out, tier);
-  for (const sign of [-1, 1]) for (let i = 0; i < 4; i++) wing(out, sign, i, tier);
+
+function build(out, detail) {
+  stationDeck(out, detail);
+  hall(out, detail);
+  for (const sign of [-1, 1])
+    for (let index = 0; index < 4; index++) wing(out, sign, index, detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

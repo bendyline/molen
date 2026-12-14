@@ -9,7 +9,7 @@
     "longitude": 106.57349,
     "latitude": 29.56285
   },
-  "visualBrief": "Deep red and dark rectangular steel members cross in stacked tiers over a recessed glazed entrance. Long cantilevers and visible gaps carry the bracket-like form over the plaza.",
+  "visualBrief": "Slender red box members interweave with dark transverse tiers around an open roof court. The lower theatre, glazed lift and terraced red museum portal meet separate public landings.",
   "sourceFacts": {
     "heightMeters": 51,
     "publishedPlotSquareMeters": 9600,
@@ -18,20 +18,20 @@
   },
   "actualBounds": {
     "min": [
-      -55,
-      0,
-      -41
+      -48.57500076293945,
+      -16.299999237060547,
+      -76
     ],
     "max": [
-      55.939998626708984,
+      47.54999923706055,
       51,
-      46.939998626708984
+      84.1343994140625
     ]
   },
   "size": [
-    110.93999862670898,
-    51,
-    87.93999862670898
+    96.125,
+    67.29999923706055,
+    160.1343994140625
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -65,18 +65,24 @@
     "https://www.openstreetmap.org/way/412612156",
     "https://meetchongqing.com/chongqing-guotai-arts-center-and-chongqing-art-museum/",
     "https://whc.unesco.org/en/list/912/maps/",
-    "https://whc.unesco.org/en/list/1248/maps/"
+    "https://whc.unesco.org/en/list/1248/maps/",
+    "https://www.archiposition.com/items/20190703074424",
+    "https://www.cq.gov.cn/zjcq/bywh/whss/msg/202408/t20240808_13482511.html",
+    "https://www.cqrb.cn/yiqizuogongyi/2024-05-26/1941177_pc.html",
+    "https://www.cqadi.com.cn/page/news-center/syjz/20221221/524612.html",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       106.57349,
       29.56285
     ],
-    "heading": 2.728858573688219,
+    "heading": 1.976,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/412612156",
-    "note": "OpenStreetMap way 412612156 maps the center as Cathay Arts Centre. The long eastern edge from node 4139951950 to node 4139951951 establishes an approximately 23.65-degree-compass axis. The documented Hongyadong footbridge approach fixes its north-northeast sign."
+    "source": "https://cadg.com.cn/cn/works/572/",
+    "note": "Red structural tubes run along the aerial northeast to southwest axis. Local +Z is northeast. Local +X points northwest toward the sunken plaza."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -227,78 +233,90 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The architect's documented 51 m height constrains the geometry. Individual beam lengths, openings and the roof dimensions are approximated from the built views.",
-    "The model includes the entrance platform and exterior staging only. The art museum and theatre interiors and adjoining streets remain outside the recipe.",
-    "The mapped edge and Hongyadong approach identify a signed north-northeast façade. Exact surveyed yaw and landings need native Earth review."
+    "Medium-fi exterior. Scene levels and individual steel-box lengths are reconstructed from the architect’s dimensions, mapped city relief and as-built visuals. The venue-side exterior approaches are included. The adjacent shopping development and raised links remain native. Interior rooms, temporary barriers and graphics are omitted."
   ],
   "qaCameras": [
     {
-      "name": "hongyadong-approach",
+      "name": "hongyadong-cantilevers",
       "position": [
-        91,
-        42,
-        137
-      ],
-      "lookAt": [
-        0,
-        20,
-        0
-      ],
-      "fov": 52
-    },
-    {
-      "name": "canopy-interlace",
-      "position": [
-        -60,
-        107,
-        108
+        75,
+        73,
+        128
       ],
       "lookAt": [
         0,
         22,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "opposite-plaza",
-      "position": [
-        -85,
-        45,
-        -126
-      ],
-      "lookAt": [
-        0,
-        20,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "recessed-lobby",
-      "position": [
-        15,
-        5.4,
-        78
-      ],
-      "lookAt": [
-        0,
-        11,
         25
       ],
+      "fov": 49
+    },
+    {
+      "name": "east-theatre-apron",
+      "position": [
+        -57,
+        2.8,
+        4
+      ],
+      "lookAt": [
+        -34,
+        4.2,
+        3
+      ],
+      "fov": 54
+    },
+    {
+      "name": "east-lift-landing",
+      "position": [
+        -42,
+        12.25,
+        36.8
+      ],
+      "lookAt": [
+        -31.89,
+        11.65,
+        35.9
+      ],
+      "fov": 56
+    },
+    {
+      "name": "west-red-museum-portal",
+      "position": [
+        20,
+        9.65,
+        -77.5
+      ],
+      "lookAt": [
+        20,
+        16.7,
+        -48
+      ],
       "fov": 67
+    },
+    {
+      "name": "roof-and-adjoining-plaza",
+      "position": [
+        111,
+        119,
+        -139
+      ],
+      "lookAt": [
+        1,
+        19,
+        1
+      ],
+      "fov": 53
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 15480,
-    "vertices": 30960,
+    "triangles": 23038,
+    "vertices": 46076,
     "materials": 4,
-    "bytes": 1303088,
-    "sha256": "sha256:4998fd9e802ff163525a79bb2ee46ec0bcfea38a1c5a672495cc099719496ce2"
+    "bytes": 1938000,
+    "sha256": "sha256:878d70c9f49ced4dd9b3d974c227078d8dceb8fa8f8e006a1cedaa01281935bb"
   }
 }

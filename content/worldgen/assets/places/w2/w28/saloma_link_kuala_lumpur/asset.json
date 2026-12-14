@@ -5,50 +5,50 @@
   "files": {
     "main": "model.glb",
     "variants": {
-      "skyline": "model.skyline.glb",
       "district": "model.district.glb",
       "street": "model.street.glb",
-      "closeup": "model.closeup.glb"
+      "closeup": "model.closeup.glb",
+      "skyline": "model.skyline.glb"
     }
   },
-  "hash": "sha256:1b12bcbb879e433124b9e3a8454efdb2b2839ad21510ecf2c567963c140f624c",
-  "sourceHash": "sha256:6fd93bc6d4ba189c7e072476a0a4861d338222dc11dc439e6966249bc604eaaa",
+  "hash": "sha256:67165bf9511747a56da87acf54a4d023832f4a7fd849f130afef6192feb98810",
+  "sourceHash": "sha256:49db9e15d4cf00dcff1d766c71b1f659763bebe561a49846e20406a7db6883f4",
   "bounds": {
     "aabb": {
       "min": [
-        -3.9346,
-        -0.58,
-        -34.57
+        -73.3045,
+        -13.7,
+        -63.8287
       ],
       "max": [
-        3.9346,
-        8.4081,
-        34.57
+        124.1352,
+        7.4417,
+        7.36
       ]
     },
     "sphere": {
       "center": [
-        0,
-        3.914,
-        0
+        25.4154,
+        -3.1292,
+        -28.2344
       ],
-      "radius": 34.9115
+      "radius": 104.5578
     }
   },
   "stats": {
-    "triangles": 9888,
-    "vertices": 21840,
+    "triangles": 15684,
+    "vertices": 36168,
     "meshes": 1,
-    "primitives": 3,
-    "materials": 3,
+    "primitives": 4,
+    "materials": 4,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 906988
+    "sizeBytes": 1492700
   },
   "nodes": [
     {
       "name": "worldgen",
-      "triangles": 9888
+      "triangles": 15684
     }
   ],
   "nodesTruncated": false,
@@ -63,6 +63,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "local-architectural-surface",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "metal_painted",
       "slots": [
         "baseColor"
@@ -71,7 +79,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "Translucent geometric bridge panels",
+      "name": "local-architectural-surface",
       "slots": [
         "baseColor"
       ],
@@ -84,30 +92,30 @@
       {
         "node": "worldgen",
         "points": [
-          -3.9346,
-          -0.58,
-          -34.57,
-          -3.9346,
-          -0.58,
-          34.57,
-          -3.9346,
-          8.4081,
-          -34.57,
-          -3.9346,
-          8.4081,
-          34.57,
-          3.9346,
-          -0.58,
-          -34.57,
-          3.9346,
-          -0.58,
-          34.57,
-          3.9346,
-          8.4081,
-          -34.57,
-          3.9346,
-          8.4081,
-          34.57
+          -73.3045,
+          -13.7,
+          -63.8287,
+          -73.3045,
+          -13.7,
+          7.36,
+          -73.3045,
+          7.4417,
+          -63.8287,
+          -73.3045,
+          7.4417,
+          7.36,
+          124.1352,
+          -13.7,
+          -63.8287,
+          124.1352,
+          -13.7,
+          7.36,
+          124.1352,
+          7.4417,
+          -63.8287,
+          124.1352,
+          7.4417,
+          7.36
         ]
       }
     ]
@@ -115,56 +123,56 @@
   "extensionsUsed": [],
   "runtimeLods": {
     "recipe": 1,
-    "recipeHash": "sha256:5cf3bf2752136e078374e0b903e771d150ba9f1fbe9bbf25ec07def36f2fb9bc",
-    "masterHash": "sha256:1b12bcbb879e433124b9e3a8454efdb2b2839ad21510ecf2c567963c140f624c",
+    "recipeHash": "sha256:3cd7d3f3eb90fceaf86cca41b3692a5734efcda042d06360c44a81e477fc7433",
+    "masterHash": "sha256:67165bf9511747a56da87acf54a4d023832f4a7fd849f130afef6192feb98810",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:52ded773b1f4fa7bd51e3bf1239da8ed9a85fb1b11052b91984845e96dfe010b",
-        "bytes": 64488,
-        "gzipBytes": 21280,
-        "triangles": 648,
-        "cpuBytes": 60624,
-        "gpuBytes": 60624,
+        "hash": "sha256:05d3e9af8233346d593d43adfc1ccc3a1ca4367a0a6e1bf5f29f7eeb908e039e",
+        "bytes": 87612,
+        "gzipBytes": 25481,
+        "triangles": 972,
+        "cpuBytes": 82584,
+        "gpuBytes": 82584,
         "errorMeters": 5,
-        "drawCalls": 3
+        "drawCalls": 4
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:6b6e735e3505c62047193f65b7b658a28370d0232acf0aac2da46866dfbe7a8e",
-        "bytes": 197808,
-        "gzipBytes": 57158,
-        "triangles": 2224,
-        "cpuBytes": 193920,
-        "gpuBytes": 193920,
+        "hash": "sha256:30977fc3daf1b8560fb03c5126da7410877e0f770fdadbc2809164383baa6672",
+        "bytes": 323808,
+        "gzipBytes": 80468,
+        "triangles": 3938,
+        "cpuBytes": 318756,
+        "gpuBytes": 318756,
         "errorMeters": 2.2,
-        "drawCalls": 3
+        "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:ce3aec0d97c6c27178a58b196e90cbe93dc88ac8e62581dadba5615af221968c",
-        "bytes": 552492,
-        "gzipBytes": 173485,
-        "triangles": 6496,
-        "cpuBytes": 548592,
-        "gpuBytes": 548592,
+        "hash": "sha256:a5527cf9c257e041957f506e19aec343b997067fc1378e778ae9b9c214e40791",
+        "bytes": 986500,
+        "gzipBytes": 300459,
+        "triangles": 11300,
+        "cpuBytes": 981408,
+        "gpuBytes": 981408,
         "errorMeters": 1.2,
-        "drawCalls": 3
+        "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:05cb7dd07c50ea5511651e53d55777c9f744c964752b88a0dd3d322941271728",
-        "bytes": 907236,
-        "gzipBytes": 280934,
-        "triangles": 9888,
-        "cpuBytes": 904896,
-        "gpuBytes": 904896,
+        "hash": "sha256:11cc342370938f2452cac1db5afb2623ac887d9dcefb66962c4fb1fd9e59da7a",
+        "bytes": 1492948,
+        "gzipBytes": 471188,
+        "triangles": 15684,
+        "cpuBytes": 1490256,
+        "gpuBytes": 1490256,
         "errorMeters": 0,
-        "drawCalls": 3
+        "drawCalls": 4
       }
     ]
   }

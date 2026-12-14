@@ -2,62 +2,67 @@
   "id": "bangalore_international_exhibition_centre",
   "title": "Bangalore International Exhibition Centre",
   "category": "exhibition-centre",
-  "targetHeight": 16.0,
-  "visualBrief": "Five large green-roof halls, repeated shallow lattice-roof curves, glazed arrival bars, low pedestrian connectors and the white tensile entry plaza.",
+  "targetHeight": 25.1,
+  "visualBrief": "Five exhibition halls with three distinct shallow barrel-roof treatments, original glazed and ochre hall entries, two green conference roofs and a freestanding scalloped white arrival canopy.",
   "facts": {
     "operator": "Indian Machine Tool Manufacturers' Association",
     "publishedCoveredExhibitAreaSquareMeters": 77200,
     "publishedCeilingHeightsMeters": {
       "center": 15,
       "sides": 9
-    }
+    },
+    "publishedHallFourExhibitionSpaceMeters": [235, 75],
+    "mappedHallOutsideRoofSpansMeters": [
+      {
+        "hall": 1,
+        "width": 60.724,
+        "length": 175.147
+      },
+      {
+        "hall": 2,
+        "width": 60.375,
+        "length": 171.499
+      },
+      {
+        "hall": 3,
+        "width": 58.337,
+        "length": 281.95
+      },
+      {
+        "hall": 4,
+        "width": 90.137,
+        "length": 239.773
+      },
+      {
+        "hall": 5,
+        "width": 90.413,
+        "length": 239.681
+      }
+    ],
+    "exteriorModelScope": "Five original commissioned halls, conference centre and original tensile entrance canopy."
   },
   "limitations": [
-    "The five hall groups, conference entry and plaza are reconstructed from the published site plan, using estimated exterior positions and roof profiles.",
-    "Roads, landscape, terrain grading and later auxiliary event space are outside the model."
+    "Doorway and plinth levels use terrain samples and the visible exterior approaches. Heights above those levels and the canopy framework use photographic estimates.",
+    "Exhibition interiors, service annex details and individual signs are simplified. Independent buildings, campus roads, ponds and landscape use the Earth view."
   ],
   "cameras": [
     {
-      "name": "campus-oblique",
-      "position": [
-        300,
-        260,
-        440
-      ],
-      "lookAt": [
-        -47,
-        8,
-        -66
-      ],
-      "fov": 39
+      "name": "five-hall-campus",
+      "position": [455, 238, 446],
+      "lookAt": [4, 10, -21],
+      "fov": 40
     },
     {
-      "name": "hall-arrival",
-      "position": [
-        103,
-        21,
-        230
-      ],
-      "lookAt": [
-        67,
-        9,
-        38
-      ],
-      "fov": 52
+      "name": "entrance-and-conference",
+      "position": [328, 22, 226],
+      "lookAt": [199, 5, 108],
+      "fov": 51
     },
     {
-      "name": "five-roof-profiles",
-      "position": [
-        -350,
-        410,
-        -485
-      ],
-      "lookAt": [
-        -33,
-        7,
-        -47
-      ],
-      "fov": 53
+      "name": "barrel-roofs-and-monitor-rows",
+      "position": [-382, 213, -375],
+      "lookAt": [0, 16, -17],
+      "fov": 44
     }
   ]
 }

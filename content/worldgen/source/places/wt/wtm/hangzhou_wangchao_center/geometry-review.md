@@ -1,16 +1,16 @@
-# Hangzhou Wangchao Center (One Century) geometry review
+# Hangzhou Wangchao Center (One Century) geometry and placement review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The full and elevated views check the gently tapering glass envelope and eight continuous exterior columns. The street view checks the modeled recessed lobby and plinth. The form follows the completed 280 m project rather than extrapolating the earlier rendering.
+The completed 2023 tower is 280 m tall. The two rounded sweeps and eight curved champagne-colored ribbons follow the built elevations. Qingyan Zhu’s daylight photographs show blue-gray glass, pale warm aluminum and thinner horizontal silver-gray bands. Near ground level, tall clear glazing exposes a splayed travertine core and rounded entry portals. [SOM completed project](https://www.som.com/projects/one-century/) [Architect’s daylight photographs and drawings](https://www.gooood.cn/hangzhou-wangchao-center-china-by-som.htm) [CTBUH record](https://www.skyscrapercenter.com/building/hangzhou-wangchao-center/32891)
 
-SOM’s completed project record reports 280 m and 57 stories. The older concept’s 288 m figure and its rendering are distinct from the final envelope. Floorplate outlines and transitions follow a medium-fi reading of the project imagery.
+The model follows the 46.96 by 48.79 m registered native octagon and the street axes in the site plan. The local grade correction follows all four entries, with a feathered edge inside the surrounding block. The project drawing lists a 7.25 m benchmark, and the 30 m regional DEM estimates 5.5–5.9 m. The runtime uses a 9.92 m site datum selected from adjacent native ground and checked with the completed flush approaches. [Co-architect’s site and lobby record](https://tidenews.com.cn/tmh_news.html?id=67cf7e54058d1200010956e3) [GEDTM30](https://doi.org/10.5281/zenodo.15645631)
+
+The native cutout replaces the two mapped pieces of building 35185334328300. It preserves the adjoining 55 m building and Yingfeng Road station structures. The grade audit found 7,724 unchanged transportation samples and 369 unchanged water-boundary samples.
 
 | Level | Triangles | Budget | Draw calls |
 | --- | ---: | ---: | ---: |
-| skyline | 862 | 1000 | 1 |
-| district | 3264 | 4000 | 5 |
-| street | 14628 | 16000 | 5 |
-| closeup | 14628 | 64000 | 5 |
+| Skyline | 988 | 1,000 | 5 |
+| District | 3,204 | 4,000 | 5 |
+| Street | 15,756 | 16,000 | 6 |
+| Closeup | 15,756 | 64,000 | 6 |
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:c46a8b405178fa86a2a48a7e8f3eea2f71aab3757482a0c76d97b29f69619c13. Canonical runtime sha256:a8831d415c9d33914f4951b765271b89aa97d3af03882c25f5f29125ff378665.
-
-Scraperbase’s tower point and a published reference approximately 14 m to the south identify the stand-alone tower. The draft excludes the distinct twin-tower Hangzhou Century Center site. Native polygon, orientation and street-level grade remain open. Native placement remains a draft pending footprint, elevation, overlap and live visual review. [Map feature](https://www.scraperbase.com/x/China/Hangzhou/Hangzhou_Wangchao_Center)
+Exact source, runtime and Earth placement hashes and the five settled World Explorer captures are listed in [native-placement-review.json](native-placement-review.json).

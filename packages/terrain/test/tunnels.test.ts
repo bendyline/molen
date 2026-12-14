@@ -18,6 +18,7 @@ import {
   sampleTerrainTunnel,
   sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
+  terrainTunnelCeiling,
   withTerrainTunnels,
 } from '../src/tunnels';
 
@@ -271,6 +272,34 @@ describe('mapped tunnels', () => {
     collision.clear();
     cuts.dispose();
     expect(surface.geometry).toBe(original);
+  });
+
+  it('bounds the floors a bore answers over a footprint, for an aircraft high above it', () => {
+    const root = new THREE.Group(),
+      tileGroup = new THREE.Group();
+    tileGroup.position.set(400, 0, 0);
+    tileGroup.add(createTerrainTunnelObject(tile(), context()));
+    root.add(tileGroup);
+    root.updateMatrixWorld(true);
+    let inside = 0;
+    for (let x = 400; x <= 600; x += 7)
+      for (let y = 0; y <= 30; y += 1.5) {
+        const floor = sampleTerrainTunnel(root, x, y, 100)?.floor;
+        if (floor === undefined) continue;
+        inside++;
+        expect(floor).toBeLessThanOrEqual(
+          terrainTunnelCeiling(root, x - 2, 98, x + 2, 102) as number,
+        );
+      }
+    expect(inside).toBeGreaterThan(100);
+    // Beside the bore, no floor at all; and one placed by more than a translation is not bounded.
+    expect(terrainTunnelCeiling(root, 400, 150, 600, 160)).toBe(Number.NEGATIVE_INFINITY);
+    const turned = new THREE.Group();
+    turned.rotation.y = 0.1;
+    turned.add(createTerrainTunnelObject(tile(), context()));
+    root.add(turned);
+    root.updateMatrixWorld(true);
+    expect(terrainTunnelCeiling(root, 0, 0, 10, 10)).toBeUndefined();
   });
 
   it('queries only visible interiors, preserves the surface above a bore and follows origin rebasing', () => {

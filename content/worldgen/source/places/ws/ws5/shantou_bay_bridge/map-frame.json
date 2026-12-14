@@ -1,35 +1,47 @@
 {
   "anchor": [
-    116.7451666667,
-    23.3323333333
+    116.74494477596707,
+    23.332072884840834
   ],
-  "heading": 1.040612,
-  "axis": "+Z follows the provisional southeast crossing direction.",
-  "source": "China MSA navigation Opening 3 provides the named reference, and the suspension-bridge inventory's more southeasterly bridge point defines a corridor chord.",
-  "sourceUrl": "https://www.msa.gov.cn/public/documents/document/mdg1/odqy/~edisp/20230320085842590.pdf#page=49",
+  "heading": -1.9355724644605057,
+  "axis": "+X follows G15 toward the south shore.",
+  "source": "Georeferenced Esri portal cap positions and independent native G15 lane centerlines.",
+  "sourceUrl": "https://www.fx361.com/page/2024/0407/23367482.shtml",
   "geometry": {
     "point": [
-      116.7451666667,
-      23.3323333333
+      116.74494477596707,
+      23.332072884840834
     ],
-    "pointScope": "China Maritime Safety Administration Shantou Haiwan Bridge Opening 3 light, converted from decimal-minute coordinates",
-    "axisMethod": "atan2(east, south) from the MSA marker to the Bridgemeister point [116.749487,23.330008]. Independent chart markers 3 and 4 establish a nearby northwest–southeast trend. These references locate features in the broader crossing and do not identify individual pylon centers."
+    "pointScope": "Engineered midpoint of the two main suspension portals.",
+    "pylonCenters": [
+      [
+        116.74573353300418,
+        23.33396949781156
+      ],
+      [
+        116.74415601892993,
+        23.330176244789886
+      ]
+    ],
+    "axisMethod": "The fitted centerline follows the two decoded G15 directions and both georeferenced aerial tower observations."
   },
-  "note": "The named navigation light and public bridge point establish a provisional corridor orientation. Anchor offset from the actual pylon midpoint, precise pylon bearing, real approach curves, native water and live appearance remain pending.",
+  "note": "Aligned to the mapped G15 carriageways and aerial portal positions over Huangsha Bay south of Mayu Island. The 959.12 m authored suspension and approach unit follows the published engineering stations. The mask trims only the overlapping G15 lanes and the closed carriageway-edge lines. Mayu Island ramp loops, the north channel bridge and the extended expressway remain native.",
   "format": "molen/source-map-frame@1",
   "candidateId": "shantou_bay_bridge",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and elevation samples were unavailable. Offline review uses a nominal water datum."
+    "status": "reviewed",
+    "note": "The World Explorer used the retained Dec 8, 2026 Protomaps archive and Mapzen DEM. The bridge uses the charted navigation water plane as the scene water datum."
   },
   "orientationControl": {
-    "uncertaintyDegrees": 30,
     "references": [
-      "https://www.msa.gov.cn/public/documents/document/mdg1/odqy/~edisp/20230320085842590.pdf#page=49",
-      "https://www.upc.pbs.bridgemeister.com/bridge.php?bid=492"
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://build.protomaps.com/20261208.pmtiles"
     ],
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 1.040612
-  }
+    "status": "registered",
+    "reviewDate": "2026-12-11",
+    "heading": -1.9355724644605057
+  },
+  "status": "preview",
+  "origin": "The suspension midpoint at the scene representation of the navigation water datum.",
+  "orientationPolicy": "registered-aerial-and-mapped-centerlines"
 }

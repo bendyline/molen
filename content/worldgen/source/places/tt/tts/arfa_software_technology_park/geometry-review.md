@@ -1,5 +1,15 @@
 # Arfa Software Technology Park geometry review
 
+## December 11, 2026
+
+The two named OpenStreetMap ways supply the pointed tower plan and the crescent facing Ferozepur Road. Both ways carry the same height tag. Exterior views show the crescent as a low glazed entry, with the 106 m figure applying to the highest end of the open roof screen. The northwestern tower point is the high end of this screen. An equipment deck sits beneath it. The integrated six-storey garage is fitted to its photographed curved outline behind the tower. [Arfa Karim Tower](https://www.openstreetmap.org/way/841016571), [road crescent](https://www.openstreetmap.org/way/841028808), [PITB project brief](https://pitb.gov.pk/system/files/Ad_EOI-PQ-ASTP-26-Jun-15.pdf#page=6).
+
+Daylight photographs show deep, muted teal curtain walls contrasted with silver-gray floor bands and a pale slit-window garage. The current model retains this contrast with vertex tints and the shared concrete, metal and roof materials. The open metal screen stays in all four detail levels. The garage trace corrects the height displacement visible in the Esri image using the tower's known ground footprint and upper-screen position. Garage and roof levels beyond the published overall height remain estimated. [Aerial and street exterior](https://www.thenews.com.pk/tns/detail/557558-park-and-rise-at-arfa-software-technology-park), [rear aerial](https://khaleejmag.com/news/10-stunning-aerial-pictures-of-lahore/).
+
+The final street view shows framed glass doors at the road-facing crescent and a paved apron meeting the retained curve of the campus drive. The district render retains the low pavilion, open crown and separate garage mass. The exact cutout covers both native tower and podium IDs across three fragments. Skyline, district, street and close-up use 818, 1,746, 4,508 and 4,508 triangles. [Native placement review](native-placement-review.json).
+
+## Initial portable review
+
 The approach view shows the curved blue shaft above its rounded base and parking wing. The upper camera verifies that the top is visibly open beneath the pale roof disc. The lower view resolves the canopy and podium glazing. The skyline retains the open crown and base mass.
 
 Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.

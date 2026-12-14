@@ -12,6 +12,7 @@
  * its end, and the carriageways of a divided road share one bench.
  */
 import { bridgeDeckHeightFn } from './bridge-profile';
+import { cappedReferenceGround, type TerrainGroundCaps } from './ground-caps';
 import { Heightfield } from './heightfield';
 import { terrainLinePath } from './line-path';
 import { pointInPolygon, polygonBounds } from './polygon';
@@ -138,6 +139,8 @@ export interface RoadEarthworksRequest {
   reach: number;
   /** The ends of the ways that carry the lines on without being graded (`roadOpenEnds`). */
   open?: Float64Array;
+  /** What the reference ground is held down to, where it is corrected (ground-caps.ts). */
+  caps?: TerrainGroundCaps;
 }
 
 export interface RoadEarthworkOptions {
@@ -455,8 +458,11 @@ interface Carriageway {
   points: Float64Array;
   halfWidth: number;
   road: string;
-  /** Whether a carriageway of the same road runs beside each station (found once, by geometry). */
-  beside: Uint8Array;
+  /**
+   * Whether a carriageway of the same road runs beside each station (1) or not (0), found by
+   * geometry on first use (-1 until then).
+   */
+  beside: Int8Array;
   /** The profile of each station by itself, read on first use (NaN until then). */
   alone: Float32Array;
   /** Meters each station moves toward the other carriageway, read on first use (NaN until then). */
@@ -746,7 +752,7 @@ export function roadProfiles(
       points: line.points,
       halfWidth: line.halfWidth,
       road: line.carriageway,
-      beside: new Uint8Array(stations),
+      beside: new Int8Array(stations).fill(-1),
       alone: new Float32Array(stations).fill(Number.NaN),
       shifts: new Float32Array(stations).fill(Number.NaN),
     };
@@ -831,15 +837,13 @@ export function roadProfiles(
     const half = (weighted / total - own) / 2;
     return strongest * Math.max(-CARRIAGEWAY_SHIFT, Math.min(CARRIAGEWAY_SHIFT, half));
   };
-  // The stretches with another carriageway beside them: what moves, and so moves what is near.
-  const moved = new CellLists();
-  for (let w = 0; w < ways.length; w++) {
-    const way = ways[w] as Carriageway;
-    const { points, beside } = way;
-    const stations = points.length >> 1;
-    for (let i = 0; i < stations; i++) {
-      const [dx, dz] = run(points, Math.max(0, i - 1), Math.min(stations - 1, i + 1));
-      beside[i] = toward(
+  /** Whether another carriageway of its road runs beside a carriageway's station (`toward`). */
+  const besideAt = (way: Carriageway, i: number): boolean => {
+    let known = way.beside[i] as number;
+    if (known < 0) {
+      const { points } = way;
+      const [dx, dz] = run(points, Math.max(0, i - 1), Math.min((points.length >> 1) - 1, i + 1));
+      known = toward(
         false,
         way.road,
         way.halfWidth,
@@ -849,17 +853,38 @@ export function roadProfiles(
         dz,
         0,
       );
+      way.beside[i] = known;
     }
-    for (let i = 0; i + 1 < stations; i++)
-      if (beside[i] || beside[i + 1]) file(moved, w, points, i);
+    return known === 1;
+  };
+  // Every stretch of the carriageways: those with another carriageway beside them move, and so
+  // move what is near. Which do is found as a profile near them is read: worked out for every
+  // station of nine tiles' carriageways up front, it was most of the reading of a few tunnel
+  // approaches' profiles (`toward`, 18 ms of each second of a flight over Amsterdam).
+  const stretchCells = new CellLists();
+  for (let w = 0; w < ways.length; w++) {
+    const { points } = ways[w] as Carriageway;
+    for (let i = 0; i + 1 < points.length >> 1; i++) file(stretchCells, w, points, i);
   }
-  moved.freeze();
+  stretchCells.freeze();
+  /** Whether any carriageway moves at all, found on first use. */
+  let moves: boolean | undefined;
+  const anyMoves = (): boolean => {
+    if (moves === undefined) {
+      moves = false;
+      for (const way of ways) {
+        for (let i = 0; i < way.points.length >> 1 && !moves; i++) moves = besideAt(way, i);
+        if (moves) break;
+      }
+    }
+    return moves;
+  };
   /** How far a carriageway's station moves toward the other one (see `toward`). */
   const shiftAt = (way: Carriageway, i: number): number => {
     let shift = way.shifts[i] as number;
     if (Number.isNaN(shift)) {
       shift = 0;
-      if (way.beside[i]) {
+      if (besideAt(way, i)) {
         const { points } = way;
         const [dx, dz] = run(points, Math.max(0, i - 1), Math.min((points.length >> 1) - 1, i + 1));
         shift = toward(
@@ -900,7 +925,8 @@ export function roadProfiles(
     own: number,
     leveled: boolean,
   ): number => {
-    if (moved.size === 0) return own;
+    // With no stretch that moves near, `own` stands as it is.
+    if (ways.length === 0) return own;
     const reach = widest + Math.max(CARRIAGEWAY_SPREAD, halfWidth + CARRIAGEWAY_GAP) + STATION;
     let total = 0,
       shifted = 0,
@@ -912,13 +938,18 @@ export function roadProfiles(
       along = 0;
     for (let cz = cellOf(z - reach); cz <= cellOf(z + reach); cz++)
       for (let cx = cellOf(x - reach); cx <= cellOf(x + reach); cx++) {
-        const cell = moved.find(cellKey(cx, cz));
+        const cell = stretchCells.find(cellKey(cx, cz));
         if (cell < 0) continue;
-        const stretches = moved.values;
-        for (let s = moved.start(cell), cellLimit = moved.end(cell); s < cellLimit; s += 2) {
-          const way = ways[stretches[s] as number] as Carriageway;
+        const filed = stretchCells.values;
+        for (
+          let s = stretchCells.start(cell), cellLimit = stretchCells.end(cell);
+          s < cellLimit;
+          s += 2
+        ) {
+          const way = ways[filed[s] as number] as Carriageway;
           if (way.road === road) continue;
-          const station = stretches[s + 1] as number;
+          const station = filed[s + 1] as number;
+          if (!besideAt(way, station) && !besideAt(way, station + 1)) continue;
           const { points } = way;
           const ax = points[station * 2] as number,
             az = points[station * 2 + 1] as number;
@@ -970,7 +1001,7 @@ export function roadProfiles(
       const way = wayOf.get(points);
       const x = points[i * 2] as number,
         z = points[i * 2 + 1] as number;
-      if (moved.size === 0) return way ? aloneAt(way, i) : alone(points, i);
+      if (!anyMoves()) return way ? aloneAt(way, i) : alone(points, i);
       const [dx, dz] = run(points, Math.max(0, i - 1), Math.min((points.length >> 1) - 1, i + 1));
       if (!way) return settled(undefined, line.halfWidth, x, z, dx, dz, alone(points, i), false);
       return settled(
@@ -981,7 +1012,7 @@ export function roadProfiles(
         dx,
         dz,
         aloneAt(way, i) + shiftAt(way, i),
-        way.beside[i] === 1,
+        besideAt(way, i),
       );
     },
     at(road, halfWidth, x, z, dx, dz, behind = Number.POSITIVE_INFINITY) {
@@ -1248,7 +1279,7 @@ export async function gradeRoadEarthworksRequest(
   const origin = terrainPyramidTileOrigin(pyramid, address);
   const tileSize = terrainPyramidTileSize(pyramid, address.level);
   const { reach } = request;
-  const ground = await roadReferenceGround(
+  const read = await roadReferenceGround(
     pyramid,
     load,
     [
@@ -1259,7 +1290,8 @@ export async function gradeRoadEarthworksRequest(
     ],
     request.referenceLevel,
   );
-  if (!ground) return heightfield;
+  if (!read) return heightfield;
+  const ground = cappedReferenceGround(read, request.caps);
   const water = roadEarthworkWater(request.water, origin, tileSize);
   const pass = beginRoadEarthworks(heightfield, ground, {
     surfaceResolution: request.surfaceResolution,

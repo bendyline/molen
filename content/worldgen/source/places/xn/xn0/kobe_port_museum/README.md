@@ -1,7 +1,5 @@
 # Kobe Port Museum
 
-Concrete landform with irregular oval folds, visible strata, deeply inset ground openings and planted upper terraces toward the harbor.
+The 2021 Shinko Pier museum is an elongated concrete oval with washed aggregate strata, a deep west entrance under a glazed bridge and planted terraces toward Kobe Harbor.
 
-JIA gives a 22.90 m maximum height and a 2,665.11 m² building area. Artist-authored folds, rough concrete strata and openings follow Taisei’s published exterior imagery.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The approved medium-fi exterior uses the retained mapped outline and the completed structure’s published 22.90 m height. Its west cave and north stair meet the pier aprons at grade using local published GSI elevation. [Geometry and placement review](geometry-review.md) · [Native review receipt](native-placement-review.json)

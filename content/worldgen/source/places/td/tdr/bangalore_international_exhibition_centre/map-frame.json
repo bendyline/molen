@@ -1,36 +1,36 @@
 {
-  "anchor": [
-    77.4753972,
-    13.0559028
-  ],
-  "heading": -0.785398,
-  "axis": "+Z approximates the southwest Tumkur Road approach. +Y is up.",
-  "source": "The operator's site plan distinguishes the hall groups and entrance along the Tumkur Road side. The published campus center supplies a draft point.",
+  "anchor": [77.473838, 13.062182],
+  "heading": 0,
+  "axis": "+X points east, +Z south and +Y up. Each hall follows its independent mapped orientation.",
+  "source": "The official hall plan and aerial identify the occupied site. The retained native z15 outlines control the separate building frames and the curved entry roof.",
   "sourceUrl": "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
   "geometry": {
-    "point": [
-      77.4753972,
-      13.0559028
-    ],
-    "pointScope": "Published exhibition complex point",
-    "axisMethod": "Approximate southwest approach axis from the official site plan, IMTEX compass diagram and the diagonal Tumkur Road corridor."
+    "point": [77.473838, 13.062182],
+    "pointScope": "Site-local ENU origin in the hall group",
+    "axisMethod": "North-aligned campus reference with individual axes fitted to the long edges of retained z15 hall polygons and cross-checked in daylight obliques."
   },
-  "note": "The published campus point and venue layout support a draft whole-campus pose. The native alignment of the five halls and the site's relief remain pending, together with live appearance.",
+  "note": "The five commissioned hall groups, conference centre and entrance canopy sit on their photographed and mapped axes. Individual doorway levels follow the retained terrain and the existing paved approaches.",
   "format": "molen/source-map-frame@1",
   "candidateId": "bangalore_international_exhibition_centre",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable in the session. The offline review uses a neutral flat grade."
+    "status": "reviewed",
+    "note": "The entrance canopy and conference forecourt occupy the lower south side. The halls sit on stepped pads rising inland, with sampled Mapzen z15 doorway landings. The common 858 m datum is a local model reference.",
+    "sources": [
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://build.protomaps.com/20261208.pmtiles"
+    ]
   },
   "orientationControl": {
-    "uncertaintyDegrees": 30,
+    "uncertaintyDegrees": 1,
     "references": [
-      "https://en.wikipedia.org/wiki/Bangalore_International_Exhibition_Centre",
-      "https://www.imtex.in/pdf/imtex2013_manual.pdf#page=2",
-      "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1"
+      "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
+      "https://www.imtma.in/pages/142/exhibition-centre",
+      "https://build.protomaps.com/20261208.pmtiles"
     ],
     "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": -0.785398
-  }
+    "reviewDate": "2026-12-11",
+    "heading": 0
+  },
+  "elevation": 858,
+  "datum": "sea-level"
 }

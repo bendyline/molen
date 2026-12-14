@@ -1,16 +1,16 @@
 # Qintai Art Museum geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. Elevated views check the nested contour steps, green patches and snaking plank paths. The plaza view checks the white-concrete west entrance and the lake-facing low profile.
+The model follows the completed roof’s silver and pale gravel contours, three larger wells, and the small tree court. North glazed bays and a recessed west gallery entrance sit below the changing eave line. Public roof walks return to the northern drop-off and the southern and western garden paths. [Architect’s completed photographs and plans](https://www.archdaily.com/980063/qintai-art-museum-atelier-deshaus)
 
-Atelier Deshaus reports 43,080 m². Structural engineers report approximately 23.55 m to the highest point. Exterior reference images guide the contour geometry, depressed routes and broad lake terraces.
+The native scene was inspected across Moon Lake, at the west doors, north drop-off, south garden walk and west roof access, and from two higher views. The west and north glazing received a matched second check after adding short concrete side returns. [Native placement review](native-placement-review.json)
+
+The placement replaces the single museum proxy, two duplicate rooftop paths and one short garden footway fragment. The latter follows its exact surveyed route at the near-grade crossing shown in the completed site. The other garden paths, public streets, lake shoreline and nearby cultural buildings retain their own map geometry. [Native map archive](https://maps.protomaps.com/builds/)
+
+The west plaza and lake-edge elevations fit the independent bare-earth trend and the photographed site approaches. The city’s 21.15 m ordinary lake stage controls the nearby water. [Bare-earth dataset](https://doi.org/10.5281/zenodo.15645631) [Water management table](https://www.wuhan.gov.cn/zwgk/xxgk/zfgb/202306/P020230627620030616349.pdf#page=36)
 
 | Level | Triangles | Budget | Draw calls |
 | --- | ---: | ---: | ---: |
-| skyline | 706 | 1000 | 1 |
-| district | 2488 | 4000 | 6 |
-| street | 7692 | 16000 | 6 |
-| closeup | 7692 | 64000 | 6 |
-
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:889297115cfa79aa0f097c01a43ab0bed146a82c901616c3cf23a9756b0955dd. Canonical runtime sha256:9284c51f5f57bbef38021c0ced5ec55d4b59b01f4d2611aecbb70ac1e369a0bb.
-
-A 2026 geotagged exterior capture and government 77 Zhiyin Avenue address identify the same Qintai museum west of the Qintai Grand Theatre. The design team places Moon Lake to the south and the museum approach to the west. Position and yaw are approximate, and are separate from the historic Hankou museum building. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://funes.world/entities/wuhan-qintai-art-museum)
+| skyline | 973 | 1000 | 6 |
+| district | 3540 | 4000 | 6 |
+| street | 15586 | 16000 | 6 |
+| closeup | 15586 | 64000 | 6 |

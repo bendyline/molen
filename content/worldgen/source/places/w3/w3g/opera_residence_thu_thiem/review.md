@@ -1,14 +1,7 @@
-# The Opera Residence geometry review
+# The Opera Residence model and placement review
 
-Reviewed 2026-12-01 in the offline GLB renderer. Front and reverse quarters show the paired towers' offset and the common landscaped podium. The near tower view shows the projecting, angled white balcony edges over recessed blue glazing. The podium view shows the wraparound glazing, strong horizontal ledges and roof terrace. The granite podium base meets local Y=0.
+The named Plot 1-17 podium and its two exact tower footprints define the site. The surveyed podium covers 11,396.19 m². The two splayed wings sit across the open D6 court and share the river-side podium connector. The geometry follows the slate-blue curtain wall, ivory angled balconies, bronze coping and broader turquoise pool terrace in the architect and façade supplier's daylight views. The exterior roof height is a 94 m estimate from the published 24 storeys and their photographed proportions.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 828 | Twin slabs, shared podium and selected balcony bands |
-| District | 2,108 | More balcony edges and glazed façade bays |
-| Street | 3,312 | Full course count and vertical framing |
-| Closeup | 4,440 | Balcony rails and denser façade frame |
+The independent OpenGeoHub ground model supported localized height corrections at the podium and D6 frontage. Settled probes measured 3.436–3.487 m beside the 3.55 m arrival platform. D6 stayed at 3.583 m at the centre connection. The west passage and walkway settled at 3.446–3.623 m. The Ba Son Bridge controls matched the initial native view after the west passage correction.
 
-The portable master reproduces byte-for-byte. The four authored levels and the master imported and passed hash verification. Painted metal, concrete, granite and roof membrane bind to shared graphs. The scene validates and runs for 30 ticks. Browser evaluation of material graphs remains open.
-
-The architect and published plans identify Scala and Massimo at Plot 1-17. The draft origin uses the bridge and riverside park to approximate the block. Exact position, heading, footprint and terrain require native evidence.
+Three settled World Explorer views show the paired volumes, roof pool, planted court and free passage below the western connector. They also show the surrounding native landscape and separately mapped buildings. Targeted regeneration and verified runtime import passed, including all four runtime-level hashes. The scene validates and passed 30 headless ticks. See the [native placement review](native-placement-review.json) and [source record](reference-rights/sources.json).

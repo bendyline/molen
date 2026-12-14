@@ -6,43 +6,45 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -43.34707,
-    "latitude": -22.86157
+    "longitude": -43.34706392212999,
+    "latitude": -22.861568548598477
   },
-  "visualBrief": "A curved pale canopy covers the flexible performance hall; blue entrance panels, low annexes and a shallow tiered park approach define its public edge.",
+  "visualBrief": "A roughly 34 m wide faceted hall with smooth white plaster, cobalt lower panels and blue egress stairs, a shallow roof behind the parapet, and the detached cobalt public gate beside its low ticket office.",
   "size": [
-    63.79999923706055,
-    14.122520446777344,
-    54.29999923706055
+    56.21667289733887,
+    14.069999635219574,
+    45.406654357910156
   ],
   "actualBounds": {
     "min": [
-      -31.899999618530273,
-      0,
-      -22.899999618530273
+      -39.470001220703125,
+      -0.9599999785423279,
+      -14.75
     ],
     "max": [
-      31.899999618530273,
-      14.122520446777344,
-      31.399999618530273
+      16.746671676635742,
+      13.109999656677246,
+      30.656654357910156
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X along the arena front and away from the south approach",
-    "front": "+Z approximately southeast toward the photographed gate approach",
-    "origin": "Ground at the mapped main arena midpoint"
+    "longitudinal": "+X along the exact southeast-facing arena façade",
+    "front": "+Z faces east-southeast toward the paved park approach",
+    "origin": "Model datum at the fitted arena footprint centroid"
   },
   "sourceFacts": {
     "openedYear": 2012,
     "renovatedYear": 2024,
     "publishedDevelopmentAreaSquareMeters": 2168.15,
     "cityTheaterSeatCountApprox": 400,
-    "annexCount": 2
+    "annexCount": 2,
+    "photographicRoofEdgeHeightMeters": 13.11,
+    "approximateHallWidthMeters": 34.3
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -70,69 +72,86 @@
     "https://commons.wikimedia.org/wiki/File:Arena_Fernando_Torres.jpg",
     "https://mail.camara.rj.gov.br/APL/Legislativos/scpro.nsf/ab87ae0e15e7dddd0325863200569395/03258c16006f052783257d940073d029/%24FILE/loa2015_emendas_transposicao_protocoladas_com%20anexo.pdf#page=55",
     "https://mapcarta.com/W335753421",
-    "https://whc.unesco.org/en/list/1100/maps/"
+    "https://whc.unesco.org/en/list/1100/maps/",
+    "https://www.openstreetmap.org/way/335753421",
+    "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cartografia/Modelo_Digital_de_Terreno__Lidar_2019__escala_1_10_000_/MapServer/0",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -43.34707,
-      -22.86157
+      -43.34706392212999,
+      -22.861568548598477
     ],
-    "heading": 0.87,
+    "heading": 1.2010475177833975,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W335753421",
+    "source": "https://www.openstreetmap.org/way/335753421",
     "featureId": "way/335753421",
-    "note": "The OSM-derived arena center is supported by two geotagged entrance photographs taken from the southeast. Their camera headings toward the building are 311.7° and 306.2°. The reciprocal bearings support the signed draft, while the surveyed facade and adjacent ground remain pending."
+    "note": "The exact named arena polygon locates the faceted plaster and cobalt theater. The adjacent mapped gate-side ticket office corresponds to the low entry annex in the geotagged October 2024 view and aerial registration. The continuous paved approach and local municipal LiDAR contact grade connect the front sill and detached gate.",
+    "reviewReport": "native-placement-review.json"
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Precise roof, annex dimensions and plaza shape are visual interpretations. The venue includes a flexible enclosed hall with openings that can connect it to the park.",
-    "Original architectural exterior only. Portraits, venue signage, unrelated Parque Madureira stages and detachable event elements are outside the reconstruction.",
-    "The standard-viewer tile 15/12438/18522 is absent from the local cache. Exact entrance line and grade remain pending."
+    "The theater and gate-side annex follow their exact mapped footprints. Parapet, portal and egress dimensions are photographic estimates.",
+    "The modeled exterior includes the public gate and visible ticket annex. Other park buildings, signage, portraits and interior seating remain outside the exterior asset."
   ],
   "qaCameras": [
     {
-      "name": "park-entry",
+      "name": "arena-and-portal",
       "position": [
-        9,
-        3.7,
-        53
+        43,
+        32,
+        47
       ],
       "lookAt": [
-        0,
+        -6,
         5,
-        13
+        6
       ],
-      "fov": 53
+      "fov": 45
     },
     {
-      "name": "shell-and-annexes",
+      "name": "facade-and-egress",
       "position": [
-        -66,
-        65,
-        -49
+        30,
+        8,
+        32
       ],
       "lookAt": [
-        0,
         5,
-        -3
+        6,
+        2
       ],
-      "fov": 48
+      "fov": 50
     },
     {
-      "name": "tiered-approach",
+      "name": "detached-gate",
       "position": [
-        -39,
-        16,
-        44
+        -27.4,
+        1.2,
+        31.4
       ],
       "lookAt": [
-        0,
-        4,
-        18
+        -24.5,
+        1.5,
+        24.05
       ],
-      "fov": 48
+      "fov": 52
+    },
+    {
+      "name": "roof-and-rear",
+      "position": [
+        -46,
+        31,
+        -44
+      ],
+      "lookAt": [
+        -4,
+        7,
+        -1
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -144,47 +163,36 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.94,
-        "metallic": 0
+        "roughness": 0.93
       },
       "wall": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.82,
-        "metallic": 0
+        "graph": "plaster_lime",
+        "roughness": 0.84
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.8,
-        "metallic": 0
+        "roughness": 0.85
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.58,
+        "roughness": 0.59,
         "metallic": 0.14
       },
       "blue": {
         "slot": "wall",
-        "localRef": "palette:#4c779b",
-        "name": "blue entrance panels",
-        "roughness": 0.82,
-        "metallic": 0
+        "localRef": "palette:#ffffff",
+        "name": "painted cobalt panels",
+        "roughness": 0.78
       },
-      "shade": {
+      "glass": {
         "slot": "window",
-        "localRef": "palette:#536468",
-        "name": "shadowed open stage and foyer",
-        "roughness": 0.68,
-        "metallic": 0
-      },
-      "planted": {
-        "slot": "foundation",
-        "localRef": "palette:#698357",
-        "name": "terrace planters",
-        "roughness": 0.95,
-        "metallic": 0
+        "localRef": "palette:#ffffff",
+        "name": "recessed arena doors and upper windows",
+        "roughness": 0.43,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -195,47 +203,36 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.94,
-            "metallic": 0
+            "roughness": 0.93
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.82,
-            "metallic": 0
+            "graph": "plaster_lime",
+            "roughness": 0.84
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.8,
-            "metallic": 0
+            "roughness": 0.85
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.58,
+            "roughness": 0.59,
             "metallic": 0.14
           },
           "blue": {
             "slot": "wall",
-            "localRef": "palette:#4c779b",
-            "name": "blue entrance panels",
-            "roughness": 0.82,
-            "metallic": 0
+            "localRef": "palette:#ffffff",
+            "name": "painted cobalt panels",
+            "roughness": 0.78
           },
-          "shade": {
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#536468",
-            "name": "shadowed open stage and foyer",
-            "roughness": 0.68,
-            "metallic": 0
-          },
-          "planted": {
-            "slot": "foundation",
-            "localRef": "palette:#698357",
-            "name": "terrace planters",
-            "roughness": 0.95,
-            "metallic": 0
+            "localRef": "palette:#ffffff",
+            "name": "recessed arena doors and upper windows",
+            "roughness": 0.43,
+            "metallic": 0.1
           }
         }
       }
@@ -245,10 +242,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1772,
-    "vertices": 4224,
-    "materials": 7,
-    "bytes": 177284,
-    "sha256": "sha256:bfdf500d93845f3e7103901de0eb0a9a54762e996bc9c48e089526b23c4ad0b9"
+    "triangles": 1193,
+    "vertices": 2413,
+    "materials": 6,
+    "bytes": 104800,
+    "sha256": "sha256:c14ad4ffa4ad5bd11961c7af726f860ea8d64e0fd226109159eeba55365df9e2"
   }
 }

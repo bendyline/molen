@@ -75,8 +75,11 @@
  * level; not the sea, whose ground is leveled whatever it is drawn at), and small ponds wholly
  * inside one tile (a few elevation samples across).
  * Bodies too large to read within nine tiles three levels up (large lakes, which the data holds
- * level), and every body in tiles more than two levels coarser than the finest feature tiles (a
- * distant view), take a level read from the tile's own piece by the same rules.
+ * level, and a city's canals joined to its harbour and river) take a level read the same way from
+ * their pieces in one coarse tile, the coarsest they were too large at, so every tile inside it
+ * agrees (`windowed`): read from each tile's own piece, Amsterdam's canals stood anywhere from 3 to
+ * 10 m, stepping at every tile seam. Every body in tiles more than two levels coarser than the
+ * finest feature tiles (a distant view) takes a level read from the tile's own piece.
  *
  * Related files: semantic-client.ts (`terrainWaterSurfaceHeight`, the water mesh),
  * package-semantic-client.ts (wires this into the feature tiles), road-grading.ts (the same
@@ -95,6 +98,11 @@
  * - Feature ids are not unique to one body (a multipolygon can hold several lakes), so a body is
  *   the polygons whose bounds touch, not the id.
  */
+import {
+  type TerrainGroundCapWindow,
+  terrainGroundCapsCorrection,
+  terrainGroundCapsReader,
+} from './ground-caps';
 import { Heightfield } from './heightfield';
 import type { TerrainPackageSemanticSource } from './package-client';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -616,6 +624,32 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   const staged = new WeakMap<TerrainSemanticTile, Promise<void>>();
   /** The finest elevation cell, in world units: the smallest thing levels are read at. */
   const finestCell = terrainPyramidTileSize(pyramid, sourceMaxLevel) / 256;
+  /**
+   * The caps beside filled bodies that road grading reads its ground under, half a finest cell
+   * apart, kept by block (`correctReferenceGround`).
+   */
+  const capStep = finestCell / 2;
+  const capBlocks = createTerrainWaterCapBlocks(
+    capStep,
+    SPILL_CELLS * finestCell,
+    BANK_RISE_CELLS * finestCell,
+    kept(512),
+  );
+  /** A filled body staged: the caps near it, and near any it pushes out, are worked out again. */
+  const fill = (
+    key: string,
+    body: { stage: TerrainWaterStage; polygons: WorldPolygon[]; bounds: readonly number[] },
+  ): void => {
+    const gone = [filled.get(key), body];
+    filled.delete(key);
+    filled.set(key, body);
+    while (filled.size > kept(64)) {
+      const [oldest, value] = filled.entries().next().value as [string, (typeof gone)[number]];
+      filled.delete(oldest);
+      gone.push(value);
+    }
+    for (const changed of gone) if (changed) capBlocks.forget(changed.bounds);
+  };
 
   const waterOf = (level: number, x: number, z: number): Promise<WorldFeature[] | undefined> => {
     const count = terrainPyramidTileCount(level);
@@ -875,15 +909,20 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     if (id === undefined || address.level < sourceMaxLevel - COARSE_GAP) return own();
     // The body as the finest feature tiles have it, or a level up while it spans too many.
     let found: Body | undefined;
+    let largeAt: number | undefined;
     let level = sourceMaxLevel;
     for (; level >= Math.max(sourceMinLevel, sourceMaxLevel - MAX_CLIMB); level--) {
       const body = await bodyFrom(id, level, seed);
       if (body === undefined) break;
-      if (body === 'large') continue;
+      if (body === 'large') {
+        largeAt = level;
+        continue;
+      }
       found = body;
       break;
     }
-    if (found === undefined) return own();
+    if (found === undefined)
+      return (largeAt === undefined ? undefined : await windowed(id, seed, largeAt)) ?? own();
     const whole = found;
     const key = `${id}@${level}:${whole.bounds.map((v) => Math.round(v)).join(',')}`;
     const known = levels.get(key);
@@ -891,7 +930,61 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     const pending = measure(whole.polygons, whole.others, whole.bounds, level);
     void pending.then((stage) => {
       if (stage?.bank !== undefined && !disposed)
-        remember(filled, key, { stage, polygons: whole.polygons, bounds: whole.bounds }, kept(64));
+        fill(key, { stage, polygons: whole.polygons, bounds: whole.bounds });
+    });
+    void pending.then((value) => {
+      if (value === undefined && levels.get(key) === pending) levels.delete(key);
+    });
+    return remember(levels, key, pending, kept(512));
+  };
+
+  /**
+   * A body too large to stage whole (a city's canals joined to its harbour and river, a delta's
+   * waterways), read from its pieces in one coarse tile: the tile at `level` holding `seed`, the
+   * coarsest level the walk found the body too large at (its water read already). Every tile of
+   * the body inside that coarse tile reads the same level, from far more of it than one tile
+   * holds. Read from each tile's own piece instead, Amsterdam's canals, which Terrarium holds at
+   * anything from 3 to 10 m, stood at a different level in every tile near the camera: strips of
+   * water stepping up and down at each tile seam along and across them. Undefined when the coarse
+   * tile holds none of it.
+   */
+  const windowed = async (
+    id: string | number,
+    seed: readonly [number, number],
+    level: number,
+  ): Promise<TerrainWaterStage | undefined> => {
+    const size = terrainPyramidTileSize(pyramid, level);
+    const sx = Math.floor((seed[0] - pyramid.origin[0]) / size);
+    const sz = Math.floor((seed[1] - pyramid.origin[1]) / size);
+    const key = `${id}@${level}/${sx}/${sz}:window`;
+    const known = levels.get(key);
+    if (known) return remember(levels, key, known, kept(512));
+    const water = (await waterOf(level, sx, sz)) ?? [];
+    const polygons = water.filter((feature) => feature.id === id).flatMap((f) => f.polygons);
+    if (polygons.length === 0) return undefined;
+    const others = water.filter((feature) => feature.id !== id).flatMap((f) => f.polygons);
+    const west = pyramid.origin[0] + sx * size,
+      north = pyramid.origin[1] + sz * size;
+    const bounds: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const { bounds: b } of polygons) {
+      bounds[0] = Math.min(bounds[0], b[0]);
+      bounds[1] = Math.min(bounds[1], b[1]);
+      bounds[2] = Math.max(bounds[2], b[2]);
+      bounds[3] = Math.max(bounds[3], b[3]);
+    }
+    bounds[0] = Math.max(bounds[0], west);
+    bounds[1] = Math.max(bounds[1], north);
+    bounds[2] = Math.min(bounds[2], west + size);
+    bounds[3] = Math.min(bounds[3], north + size);
+    const inset = size / 64;
+    const pending = measure(polygons, others, bounds, level, [
+      west + inset,
+      north + inset,
+      west + size - inset,
+      north + size - inset,
+    ]);
+    void pending.then((stage) => {
+      if (stage?.bank !== undefined && !disposed) fill(key, { stage, polygons, bounds });
     });
     void pending.then((value) => {
       if (value === undefined && levels.get(key) === pending) levels.delete(key);
@@ -1085,36 +1178,43 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       }
       return levelGround(heightfield, pieces, [...banks.values()], cell, shore);
     },
-    correctReferenceGround(streamPyramid, bounds) {
+    correctReferenceGround(streamPyramid, bounds, read) {
       if (filled.size === 0) return undefined;
       // The stream's frame to this pyramid's: both tile the same world.
       const scale = pyramid.rootSize / streamPyramid.rootSize;
-      const toX = (x: number): number => pyramid.origin[0] + (x - streamPyramid.origin[0]) * scale;
-      const toZ = (z: number): number => pyramid.origin[1] + (z - streamPyramid.origin[1]) * scale;
+      const from = streamPyramid.origin;
+      const toX = (x: number): number => pyramid.origin[0] + (x - from[0]) * scale;
+      const toZ = (z: number): number => pyramid.origin[1] + (z - from[1]) * scale;
       const box = [toX(bounds[0]), toZ(bounds[1]), toX(bounds[2]), toZ(bounds[3])];
-      const spill = SPILL_CELLS * finestCell;
-      const rise = BANK_RISE_CELLS * finestCell;
-      const reach = spill + rise;
-      const near = [...filled.values()].filter((body) => boundsTouch(body.bounds, box, reach));
-      if (near.length === 0) return undefined;
-      // Caps on a lattice half a finest cell apart, reaching past the box so a shore beyond it
-      // counts; read at the nearest point. Only the part the bodies reach is kept: elsewhere the
-      // ground stands as it is.
-      const step = finestCell / 2;
-      const pad = Math.ceil(reach / step) + 1;
-      const lattice = latticeOver(box, step, pad);
-      const { x0, z0 } = lattice;
-      const capped = terrainWaterBankCaps(lattice, near, spill, rise);
-      // A body near the box is a correction even where it caps nothing, as it always was: whether
-      // there is one decides where road grading reads its ground.
-      if (capped === undefined) return (_x, _z, elevation) => elevation;
-      const { c0, r0, cols, rows, caps } = capped;
-      return (x, z, elevation) => {
-        const c = Math.round((toX(x) - x0) / step) - c0;
-        const r = Math.round((toZ(z) - z0) / step) - r0;
-        if (c < 0 || r < 0 || c >= cols || r >= rows) return elevation;
-        return Math.min(elevation, caps[r * cols + c] as number);
+      // The caps over the box and as far past it as a body's reach, read at the nearest point.
+      // Only the part the bodies reach is kept: elsewhere the ground stands as it is.
+      const reach = (SPILL_CELLS + BANK_RISE_CELLS) * finestCell;
+      const pad = Math.ceil(reach / capStep) + 1;
+      const i0 = Math.floor((box[0] as number) / capStep) - pad,
+        j0 = Math.floor((box[1] as number) / capStep) - pad,
+        i1 = Math.ceil((box[2] as number) / capStep) + pad,
+        j1 = Math.ceil((box[3] as number) / capStep) + pad;
+      const frame = {
+        origin: [pyramid.origin[0], pyramid.origin[1]] as const,
+        from: [from[0], from[1]] as const,
+        scale,
+        step: capStep,
+        i0,
+        j0,
+        i1,
+        j1,
+        block: CAP_BLOCK,
       };
+      // Read here only, at a few places (a tunnel's approaches over a box 1.5 km across): each
+      // block is worked out when a point in it is first read. The same blocks, read the same way.
+      if (read?.readOnly === true) {
+        const windowAt = capBlocks.reader(i0, j0, i1, j1, filled.values());
+        return windowAt && terrainGroundCapsReader(frame, windowAt);
+      }
+      const windows = capBlocks.over(i0, j0, i1, j1, filled.values());
+      if (windows === undefined) return undefined;
+      // As data, so road grading can hand the correction to the elevation worker (ground-caps.ts).
+      return terrainGroundCapsCorrection({ ...frame, windows });
     },
     dispose() {
       disposed = true;
@@ -1122,6 +1222,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       fields.clear();
       levels.clear();
       filled.clear();
+      capBlocks.clear();
     },
   };
 }
@@ -1330,6 +1431,162 @@ export function terrainWaterBankCaps(
     }
   }
   return { c0, r0, cols: across, rows: r1 - r0 + 1, caps };
+}
+
+/** Points along a side of a block of bank caps (`createTerrainWaterCapBlocks`). */
+const CAP_BLOCK = 128;
+
+/** A filled body as the caps read it. */
+interface CapBody {
+  stage: TerrainWaterStage;
+  polygons: readonly WorldPolygon[];
+  bounds: readonly number[];
+}
+
+/** Bank caps on the global lattice, worked out a block at a time and kept. */
+export interface TerrainWaterCapBlocks {
+  /**
+   * The caps beside `bodies` in the blocks over the lattice's columns `i0`..`i1` and rows
+   * `j0`..`j1` (both ends included): the capped part of each block (`CAP_BLOCK` points square, the
+   * first at the lattice's origin), the arrays kept, not copies. Undefined where none is capped.
+   * `bodies` must be those the blocks were worked out from, but for any `forget` was told of.
+   */
+  over(
+    i0: number,
+    j0: number,
+    i1: number,
+    j1: number,
+    bodies: Iterable<CapBody>,
+  ): TerrainGroundCapWindow[] | undefined;
+  /**
+   * The blocks over the same points as `over` would hand them out, each worked out when first
+   * asked for (its column and row of blocks; null where nothing in it is capped), for a correction
+   * read at a few places only. Undefined where no body reaches the points.
+   */
+  reader(
+    i0: number,
+    j0: number,
+    i1: number,
+    j1: number,
+    bodies: Iterable<CapBody>,
+  ): ((bi: number, bj: number) => TerrainGroundCapWindow | null) | undefined;
+  /** Work out again the blocks a body within `bounds` caps: one staged, or one let go. */
+  forget(bounds: readonly number[]): void;
+  clear(): void;
+}
+
+/**
+ * Bank caps beside filled bodies (`terrainWaterBankCaps`) on the global lattice, whose point
+ * (i, j) stands at (i * step, j * step), worked out `CAP_BLOCK` points square at a time and kept:
+ * at most `limit` blocks with caps (64 KiB each at most), and sixteen times as many without, which
+ * hold nothing (a flight over Amsterdam read 275 blocks with caps, 13 MiB). Road grading asks for
+ * the caps over three boxes around each tile it grades (for its earthworks, its bridges and its
+ * tunnel cuttings, each reaching a different way past the tile), and over the tiles around it;
+ * worked out again for every box, they were 25 ms of each second of a flight over Amsterdam.
+ *
+ * Each block is worked out with every body within reach of it, over the block and `pad` points
+ * around it. A cap is finite only within `spill + rise + step` of a body, so the points that make
+ * it lie within the pad, and the transform's shortest paths to them within the box of their ends:
+ * every point's cap is the whole lattice's, and each point is read in its own block alone, so
+ * every box that asks is given the same. Worked out over each box, they were not quite: a body
+ * just beyond a box's reach was left out, a body cut at the lattice's edge read the points near
+ * that edge as farther from it than they are, and a shore that runs along a row of the lattice
+ * (map outlines lie on a grid an eighth of a step across) was read in or out by where the box's
+ * lattice began.
+ * @internal Exported for its test.
+ */
+export function createTerrainWaterCapBlocks(
+  step: number,
+  spill: number,
+  rise: number,
+  limit: number,
+): TerrainWaterCapBlocks {
+  const reach = spill + rise;
+  const pad = Math.ceil(reach / step) + 1;
+  /** The blocks with caps, at most `limit`, and those without, which hold nothing, many more. */
+  const blocks = new Map<string, { bi: number; bj: number; caps: TerrainGroundCapWindow }>();
+  const empty = new Map<string, { bi: number; bj: number }>();
+  /** The world bounds of a block's own points. */
+  const coreOf = (bi: number, bj: number): number[] => [
+    bi * CAP_BLOCK * step,
+    bj * CAP_BLOCK * step,
+    (bi * CAP_BLOCK + CAP_BLOCK - 1) * step,
+    (bj * CAP_BLOCK + CAP_BLOCK - 1) * step,
+  ];
+  const blockOf = (
+    bi: number,
+    bj: number,
+    bodies: readonly CapBody[],
+  ): TerrainGroundCapWindow | null => {
+    const key = `${bi},${bj}`;
+    const known = blocks.get(key);
+    if (known) return remember(blocks, key, known, limit).caps;
+    const none = empty.get(key);
+    if (none) {
+      remember(empty, key, none, limit * 16);
+      return null;
+    }
+    const core = coreOf(bi, bj);
+    const near = bodies.filter((body) => boundsTouch(body.bounds, core, reach + step));
+    let caps: TerrainGroundCapWindow | null = null;
+    if (near.length > 0) {
+      const first = bi * CAP_BLOCK - pad,
+        top = bj * CAP_BLOCK - pad;
+      const side = CAP_BLOCK + 2 * pad;
+      const lattice: Lattice = { x0: first * step, z0: top * step, step, cols: side, rows: side };
+      const capped = terrainWaterBankCaps(lattice, near, spill, rise);
+      if (capped) {
+        // The block's own points of what the bodies reach.
+        const c0 = Math.max(capped.c0, pad),
+          r0 = Math.max(capped.r0, pad),
+          c1 = Math.min(capped.c0 + capped.cols, pad + CAP_BLOCK),
+          r1 = Math.min(capped.r0 + capped.rows, pad + CAP_BLOCK);
+        const cols = c1 - c0,
+          rows = r1 - r0;
+        if (cols > 0 && rows > 0) {
+          const kept = new Float32Array(cols * rows);
+          for (let r = 0; r < rows; r++) {
+            const from = (r + r0 - capped.r0) * capped.cols + c0 - capped.c0;
+            kept.set(capped.caps.subarray(from, from + cols), r * cols);
+          }
+          if (kept.some((cap) => cap !== Number.POSITIVE_INFINITY))
+            caps = { i0: first + c0, j0: top + r0, cols, rows, caps: kept };
+        }
+      }
+    }
+    if (caps) remember(blocks, key, { bi, bj, caps }, limit);
+    else remember(empty, key, { bi, bj }, limit * 16);
+    return caps;
+  };
+  return {
+    over(i0, j0, i1, j1, bodies) {
+      const all = [...bodies];
+      const range = [i0 * step, j0 * step, i1 * step, j1 * step];
+      if (!all.some((body) => boundsTouch(body.bounds, range, reach + step))) return undefined;
+      const windows: TerrainGroundCapWindow[] = [];
+      for (let bj = Math.floor(j0 / CAP_BLOCK); bj <= Math.floor(j1 / CAP_BLOCK); bj++)
+        for (let bi = Math.floor(i0 / CAP_BLOCK); bi <= Math.floor(i1 / CAP_BLOCK); bi++) {
+          const block = blockOf(bi, bj, all);
+          if (block) windows.push(block);
+        }
+      return windows.length > 0 ? windows : undefined;
+    },
+    reader(i0, j0, i1, j1, bodies) {
+      const all = [...bodies];
+      const range = [i0 * step, j0 * step, i1 * step, j1 * step];
+      if (!all.some((body) => boundsTouch(body.bounds, range, reach + step))) return undefined;
+      return (bi, bj) => blockOf(bi, bj, all);
+    },
+    forget(bounds) {
+      for (const kept of [blocks, empty])
+        for (const [key, { bi, bj }] of kept)
+          if (boundsTouch(coreOf(bi, bj), bounds, reach + step)) kept.delete(key);
+    },
+    clear() {
+      blocks.clear();
+      empty.clear();
+    },
+  };
 }
 
 const stageKey = (stage: TerrainWaterStage): string => `${stage.level}/${stage.bank}/${stage.sea}`;

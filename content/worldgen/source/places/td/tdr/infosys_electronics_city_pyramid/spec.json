@@ -6,25 +6,25 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 77.665524,
-    "latitude": 12.85063
+    "longitude": 77.66770253,
+    "latitude": 12.84994585
   },
-  "visualBrief": "Tall square glass pyramid with blue triangular panes, narrow horizontal façade divisions, a low dark entry and two inset reflecting basins.",
+  "visualBrief": "Blue-gray glazed pyramid with subdued diamond panes, a recessed studio entry and two angled reflecting basins framing the approach.",
   "size": [
-    37,
-    22.581499338150024,
-    49.22999954223633
+    36.8878288269043,
+    23.748743772506714,
+    62.91515922546387
   ],
   "actualBounds": {
     "min": [
-      -18.5,
-      -0.49000000953674316,
-      -18.079999923706055
+      -18.803680419921875,
+      -1.7200000286102295,
+      -18.7677059173584
     ],
     "max": [
-      18.5,
-      22.09149932861328,
-      31.149999618530273
+      18.084148406982422,
+      22.028743743896484,
+      44.14745330810547
     ]
   },
   "nativeAxes": {
@@ -54,53 +54,60 @@
     "https://www.infosys.com/newsroom/journalist-resources/infosyslogo.html",
     "https://www.infosys.com/newsroom/events/2024/ai-summit-2024.html",
     "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Glass_Pyramid_at_the_Infosys_Campus.jpg",
+    "https://commons.wikimedia.org/wiki/File:BangaloreInfosys.jpg",
+    "https://www.openstreetmap.org/way/188316107",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
     "https://www.findlatitudeandlongitude.com/r/Infosys%2BInternal%2BRd%2C%2BElectronics%2BCity%2BPhase%2B1%2C%2BElectronics%2BCity%2C%2BBengaluru%2C%2BKarnataka%2C%2BIndia/285496/",
     "https://whc.unesco.org/en/statesparties/in/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      77.665524,
-      12.85063
+      77.66770253,
+      12.84994585
     ],
-    "heading": 0,
+    "heading": -0.9713861771886189,
+    "elevation": 924.2,
+    "datum": "sea-level",
     "groundModelY": 0,
-    "source": "https://www.infosys.com/newsroom/journalist-resources/infosyslogo.html",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The record uses a campus-level reference point. The actual pyramid center, absolute heading, native polygon match, terrain contact and live appearance remain pending."
+    "source": "https://www.openstreetmap.org/way/188316107",
+    "mapGeometrySource": "map-frame.json",
+    "mapGeometryHash": "sha256:883659c353c86e3cb4cdb3a3aac04853400de438e0376f87a0a3be8e0dc91f32",
+    "orientationPolicy": "fixed",
+    "note": "The mapped studio and its native reflecting basins are distinct from the neighboring circular pavilion and office wings."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Roof height, base width and glazing module dimensions are photographed proportions. The clean geometry uses original opaque reflective material colors.",
-    "The model contains the pyramid, entry bridge and immediate basin edges. Other Infosys buildings and campus landscaping remain separate."
+    "Roof height and glazing module dimensions are visual estimates from public imagery. Gray-blue pane tints represent daylight reflections with opaque glazing.",
+    "The model includes the pyramid, recessed entry, approach and basin rims. Water in the paired basins and neighboring campus features come from the native map."
   ],
   "qaCameras": [
     {
       "name": "pyramid-oblique",
       "position": [
-        42,
-        30,
-        58
+        -24,
+        23,
+        69
       ],
       "lookAt": [
         0,
         8,
-        2
+        12
       ],
       "fov": 43
     },
     {
       "name": "reflecting-pool",
       "position": [
-        11,
-        7,
-        51
+        2,
+        4,
+        52
       ],
       "lookAt": [
         0,
         8,
-        5
+        14
       ],
       "fov": 48
     },
@@ -133,15 +140,15 @@
       "steel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.45,
-        "roughness": 0.53
+        "metallic": 0.38,
+        "roughness": 0.52
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Opaque blue-silver pyramid facets",
+        "name": "Blue studio glazing",
         "roughness": 0.32,
-        "metallic": 0.45
+        "metallic": 0.32
       }
     },
     "authoredLevels": {
@@ -156,15 +163,15 @@
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.45,
-            "roughness": 0.53
+            "metallic": 0.38,
+            "roughness": 0.52
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque blue-silver pyramid facets",
+            "name": "Blue studio glazing",
             "roughness": 0.32,
-            "metallic": 0.45
+            "metallic": 0.32
           }
         },
         "errorMeters": 2.2
@@ -180,15 +187,15 @@
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.45,
-            "roughness": 0.53
+            "metallic": 0.38,
+            "roughness": 0.52
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque blue-silver pyramid facets",
+            "name": "Blue studio glazing",
             "roughness": 0.32,
-            "metallic": 0.45
+            "metallic": 0.32
           }
         },
         "errorMeters": 1.2
@@ -199,10 +206,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4240,
-    "vertices": 9924,
+    "triangles": 1513,
+    "vertices": 3235,
     "materials": 3,
-    "bytes": 410472,
-    "sha256": "sha256:cb4201e264ba58b3c0cbea75cfd3f0f23b3be365c263dfa61dc6a172b329a17b"
+    "bytes": 136948,
+    "sha256": "sha256:735a1d6858585e7217169945a58cbc9f6725f0521b0bea02da93d0b1eb3660fd"
   }
 }

@@ -3,33 +3,36 @@
     28.85401,
     40.9886
   ],
-  "heading": 1.5707963267948966,
-  "axis": "+Z marks the photographed entrance side chosen to represent the signed east approach. +Y is up.",
-  "source": "Mapcarta reports the OSM arena building point, and a public school visit photo identifies an entrance on the east side. IBA supplies the overall appearance reference.",
+  "heading": 1.6357963267948965,
+  "axis": "+X follows the north-northwest roof axis and +Z faces the signed East Entrance.",
+  "source": "Exact OpenStreetMap arena way, six Protomaps roof-rib parts, as-built aerial, and STAND engineering description.",
   "sourceUrl": "https://www.openstreetmap.org/way/325726729",
   "geometry": {
     "point": [
       28.85401,
       40.9886
     ],
-    "pointScope": "Mapped arena building point reported by Mapcarta for way 325726729",
-    "axisMethod": "The labeled East Entrance gives an approximate due-east +Z axis, with yaw pi/2 from atan2(east,south)."
+    "pointScope": "Mapped venue center with body, roof and rib controls in a shared local frame.",
+    "axisMethod": "The mapped north shell apex, as-built aerial and signed east entry set a north-northwest longitudinal axis."
   },
-  "note": "The mapped building and published East Entrance identify the draft axis. Venue footprint orientation, relief and native browser review remain pending.",
+  "note": "The mapped spherical-shell edge, two original arrival sides and six steel roof ribs set the physical alignment. Retains the independent athletics hall and neighboring structures.",
   "format": "molen/source-map-frame@1",
   "candidateId": "sinan_erdem_dome",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable in the session. The offline review uses a neutral flat grade."
+    "status": "reviewed-native",
+    "archiveHash": "sha256:82c60aeee1482224491d292f6e5ec90c1e2b30accb966388d77ad7ae30ff9c34",
+    "note": "The z15 Mapzen surface places three east supports at 9.31–9.35 m and west supports at 9.50–11.93 m. The native review confirmed stairs join the mapped forecourts without a site grade override.",
+    "review": "native-placement-review.json"
   },
   "orientationControl": {
-    "uncertaintyDegrees": 26,
+    "status": "reviewed-map",
+    "reviewDate": "2026-12-11",
+    "heading": 1.6357963267948965,
     "references": [
-      "https://mapcarta.com/fr/W325726729",
-      "https://hacisohretdemirozfl.meb.k12.tr/meb_iys_dosyalar/34/36/768366/dosyalar/2023_06/14152218_okul-tanitim.pdf#page=72"
-    ],
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 1.5707963267948966
-  }
+      "https://www.openstreetmap.org/way/325726729",
+      "https://stand.com.tr/sinan-erdem-sport-complex/",
+      "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+    ]
+  },
+  "elevation": 10.55
 }

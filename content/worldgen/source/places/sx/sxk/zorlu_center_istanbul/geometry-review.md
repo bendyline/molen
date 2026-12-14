@@ -1,16 +1,16 @@
-# Zorlu Center geometry review
+# Zorlu Center model and placement review
 
-Reviewed December 1, 2026. I inspected both aerial obliques, the public bowl and all four variants. The model retains four separate glass towers, folded green podium surfaces, lowered pedestrian court and connected exterior retail frontage. The latest pass added glazing to selected street-facing podium facets.
+Four separate towers follow their mapped footprints, including the individually rotated northern residence and the Raffles tower. Pale floor edges alternate with blue-grey glazing. The planted, folded podium and stone roof paths surround the open public court. The small glass pavilion, pools, terraces and low planting read from the plaza, and both the boulevard approach and lower hotel curb meet the existing terrain.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 614 |
-| District | 3,240 |
-| Street | 5,172 |
-| Closeup | 6,840 |
+The mapped footprints and registered aerial establish the tower and podium placement. Roof height transitions, parapets and public thresholds are visual estimates.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The modeled scope covers the four principal towers, landscaped podium, public court and exterior connections. The surrounding Metro corridors and highways use their independent map features.
 
-Published complex and hotel points constrain the rough complex rotation. Individual mapped tower polygons, native terrain, public-terrace relief correspondence and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 817 | 5 |
+| district | 3910 | 5 |
+| street | 6110 | 7 |
+| closeup | 7190 | 7 |
 
-Master hash `sha256:a7c6d94a9eb34e19230f1e12d90c458758f358a7ac523ac69a3f5bf1d7aedcb8`.
+Source sha256:feefb6c1bce0566a7a41087ba37490fdfbfa1cff36b61eed4a49e7d1348874ae. Runtime sha256:400cf17c2024a1e6d12e5f4f5c6eb2243cb942f3e056fe5b1af8e14247a866e7. [Native World Explorer review](native-placement-review.json).

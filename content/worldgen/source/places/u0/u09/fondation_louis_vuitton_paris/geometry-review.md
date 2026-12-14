@@ -1,16 +1,23 @@
-# Fondation Louis Vuitton geometry review
+# Fondation Louis Vuitton exterior
 
-Reviewed December 1, 2026. Main and reverse views show overlapping roof sails around the solid white gallery forms. The entry view retains the warm timber framing, skyward sail curvature and recessed avenue doors. Skyline emphasizes the envelope silhouette and closer variants include timber ribs and panel subdivision. The offline raster shows both sides of the glass with opaque shading. In-scene translucent reflection remains unreviewed.
+The Fondation’s grounds sit on the south edge of the Jardin d’Acclimatation. The
+two public doors connect the Avenue du Mahatma Gandhi and the Jardin through the
+ground-floor hall. The architect’s descriptions, structural diagrams and current
+operator section put the largest canopy over the east end and a smaller set of
+folded sails over the western galleries. White concrete gallery walls and light
+wells remain visible in the gaps. [Gehry Partners](https://www.archdaily.com/555694/fondation-louis-vuitton-gehry-partners) · [Operator plan](https://sites.fondationlouisvuitton.fr/digital/ressources/EXE_BIENVENUE-NUM-ACCESS_GF-EN.pdf)
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 822 |
-| District | 2,898 |
-| Street | 13,266 |
-| Closeup | 23,106 |
+The twelve individual sail shapes follow IGN plan controls and the daylight
+silhouettes. Their glazing uses two pale silver-blue opacities with warm
+glulam edges and pale steel ties. The concrete is warm off-white, and the
+two dark lobby glazings use a separate opaque material. The east sail reaches
+46.19 m above the local model datum, within the engineering source’s 46 m height.
+[Setec](https://www.setec.fr/en/blog/projets/louis-vuitton-foundation-paris/) · [TESS](https://www.tess.fr/en/projet/fondation-louis-vuitton) · [Bauwelt engineering and daylight photographs](https://www.bauwelt.de/dl/956892/50_bis_55_Praxis_Louis_Vuitton.pdf)
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Mapped museum way 309626332 supplies a draft center and the public access plan signs the south-facing entrance. The curved outline, terrace datum and grade contact remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:a262bb1911acdddd4b3a122040be1abf09b57671603978194ce71c623d62ed47`.
+The venue includes a recessed west basin, the lower grotto edge and the eastern
+slate cascade. The location evidence uses the Dec. 8, 2026 Protomaps and Mapzen
+archives, georeferenced IGN BD ORTHO and 65 independent RGE ALTI grade controls.
+Orthometric samples guide the finished approaches and basin floor profiles.
+The visible pond stages and individual sail curves are medium-fi approximations.
+Adjacent garden buildings, paths, lawns and other water features use the native
+map. [IGN RGE](https://www.data.gouv.fr/datasets/referentiel-a-grande-echelle-rge) · [Architectural Record](https://www.architecturalrecord.com/articles/7525-fondation-louis-vuitton)

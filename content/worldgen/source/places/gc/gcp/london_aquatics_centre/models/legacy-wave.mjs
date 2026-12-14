@@ -1,10 +1,13 @@
 /** Double-curvature legacy roof and glazed infill at the London Aquatics Centre. */
 import {
   beam,
+  loft,
   normalFor,
+  radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import grade from '../site-grade-grid.json' with { type: 'json' };
+import surveyedRoof from '../site-roof-profile.json' with { type: 'json' };
 
 export const surfaces = {
   metal: { graph: 'metal_painted', slot: 'roof', metallic: 0.42, roughness: 0.55 },
@@ -24,32 +27,30 @@ export const surfaces = {
     metallic: 0.21,
     roughness: 0.27,
   },
+  canopy: {
+    localRef: 'palette:#ffffff',
+    name: 'elevated planter foliage',
+    slot: 'trim',
+    metallic: 0,
+    roughness: 0.95,
+  },
 };
 const silver = [0.61, 0.65, 0.65],
   hem = [0.45, 0.49, 0.48],
-  glass = [0.17, 0.3, 0.35],
+  glass = [0.08, 0.15, 0.19],
   timber = [0.65, 0.48, 0.31];
 const concrete = [0.55, 0.56, 0.51],
   white = [0.77, 0.79, 0.75];
+const terraceStone = [0.54, 0.51, 0.46];
+const terraceSoil = [0.26, 0.23, 0.17];
+const leaf = [0.21, 0.25, 0.15];
 const tint = (rgb, f) => rgb.map((a) => a * f);
-// Z, half span, center and thin eave. The far roof descends to a single southeast support.
-const profile = [
-  [-80, 10, 12.8, 11.3],
-  [-66, 16.4, 22.4, 14.7],
-  [-51, 26.1, 33, 19.1],
-  [-35, 35.4, 39.2, 21.7],
-  [-19, 39.3, 39, 21.1],
-  [0, 40, 37.6, 20.5],
-  [17, 39.7, 42.2, 21.5],
-  [32, 37.6, 45, 22.3],
-  [47, 33.1, 41.4, 21.5],
-  [62, 29.7, 31.9, 19.2],
-  [75, 24.9, 23.4, 17.2],
-  [80, 21.4, 21, 16.8],
-];
+// Surveyed cross sections record each station's real footprint edges and crown profile.
+const profile = surveyedRoof.sections;
 function dimensions(z) {
   const j = profile.findIndex((row) => row[0] >= z);
-  if (j <= 0) return profile[0].slice(1);
+  if (j < 0) return profile.at(-1).slice(1);
+  if (j === 0) return profile[0].slice(1);
   const a = profile[j - 1],
     b = profile[j],
     before = profile[Math.max(0, j - 2)],
@@ -71,12 +72,21 @@ function surface(out, key, points, dir, color) {
   quad(out, key, p, normalFor(...p.slice(0, 3)), color);
 }
 function roofPoint(z, t) {
-  const [span, center, eave] = dimensions(z);
-  const curvature = 1 - t * t;
-  return [t * span, eave + (center - eave) * curvature, z];
+  const [left, right, ...heights] = dimensions(z);
+  const across = (t + 1) * 0.5;
+  const span = across * (heights.length - 1);
+  const i = Math.min(heights.length - 2, Math.floor(span));
+  const along = span - i;
+  const y = heights[i] + along * (heights[i + 1] - heights[i]);
+  return [left + (right - left) * across, y, z];
 }
 const lowered = ([x, y, z], t, extra = 0) => [x, y - 0.67 - 1.6 * (1 - t * t) - extra, z];
 const line = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
+function soffitAt(x, z) {
+  const [left, right] = dimensions(z);
+  const t = (2 * (x - left)) / (right - left) - 1;
+  return lowered(roofPoint(z, t), t)[1];
+}
 
 function roof(out, tier) {
   const steps = [1, 2, 5][tier],
@@ -84,7 +94,7 @@ function roof(out, tier) {
   const zs = profile
     .slice(1)
     .flatMap((row, i) => line(profile[i][0], row[0], steps).slice(0, -1))
-    .concat(80);
+    .concat(profile.at(-1)[0]);
   const ts = line(-1, 1, half * 2);
   for (let i = 0; i < zs.length - 1; i++) {
     const z = zs[i],
@@ -109,14 +119,37 @@ function roof(out, tier) {
   }
 }
 function podiumSide(z) {
-  return 3 + 4.3 * Math.max(0, (z + 42) / 110);
+  return z >= 41.9 ? 8.02 : 3 + 4.45 * Math.max(0, (z + 42) / 84);
+}
+function glassCrossbars(out, a, b, c, d, outward, tier) {
+  const bands = tier === 1 ? [0.31, 0.62] : [0.22, 0.44, 0.66, 0.86];
+  const position = (from, to, f) => from.map((v, j) => v + (to[j] - v) * f + outward[j] * 0.072);
+  for (const f of bands) {
+    const edge = 0.01;
+    surface(
+      out,
+      'trim',
+      [
+        position(a, d, f - edge),
+        position(b, c, f - edge),
+        position(b, c, f + edge),
+        position(a, d, f + edge),
+      ],
+      outward,
+      hem,
+    );
+  }
 }
 function glazing(out, tier) {
   const div = [8, 20, 62][tier];
   const end = [-61.5, 61.5];
   for (const sign of [-1, 1]) {
-    const foot = (z) => [sign * dimensions(z)[0] * 0.713, podiumSide(z) - 0.2, z];
     const head = (z) => lowered(roofPoint(z, sign * 0.713), 0.713);
+    const foot = (z) => {
+      const [x, y] = head(z);
+      const base = podiumSide(z) - 0.2;
+      return [x + sign * Math.max(0, y - base) * 0.15, base, z];
+    };
     for (let i = 0; i < div; i++) {
       const z = end[0] + ((end[1] - end[0]) * i) / div,
         next = end[0] + ((end[1] - end[0]) * (i + 1)) / div;
@@ -126,6 +159,7 @@ function glazing(out, tier) {
         d = head(z);
       surface(out, 'glass', [a, b, c, d], [sign, 0, 0], tint(glass, 0.88 + 0.04 * (i % 5)));
       if (tier === 0) continue;
+      glassCrossbars(out, a, b, c, d, [sign, 0, 0], tier);
       const align = (p, q, t) => p.map((v, j) => v + (q[j] - v) * t + (j === 0 ? 0.09 * sign : 0));
       surface(
         out,
@@ -150,6 +184,7 @@ function glazing(out, tier) {
         [0, 0, n],
         tint(glass, 0.84 + 0.031 * (i % 7)),
       );
+      if (tier) glassCrossbars(out, bottom(a), bottom(b), b, a, [0, 0, n], tier);
     }
   }
 }
@@ -159,7 +194,7 @@ const slabLevels = [
   [-72, -36, 27.7, 3.28],
   [-39, 8, 36.6, 5.22],
   [5, 45, 38.1, 6.58],
-  [42, 70, 35.6, 7.45],
+  [42, 70, 35.6, 8.02],
 ];
 function terrainAt(x, z) {
   const [ox, oz] = grade.origin;
@@ -239,9 +274,17 @@ function foundation(out, tier) {
   box(out, 'base', [-39.0, 5.85, 64], [39.2, 8.02, 78.9], tint(concrete, 1.08));
   contouredSlab(out, [-22, -76, 22, -71], 1.25, tint(concrete, 1.04), spacing);
   for (const x of [-14.6, 14.6]) {
-    beam(out, 'base', [x * 1.06, 7.98, 67.1], [x * 0.9, 22.34, 65], 4.15, 4.35, white);
+    beam(
+      out,
+      'base',
+      [x * 1.06, 7.98, 67.1],
+      [x * 0.9, soffitAt(x * 0.9, 65) + 0.18, 65],
+      4.15,
+      4.35,
+      white,
+    );
   }
-  beam(out, 'base', [0, 1.2, -74], [0, 17.2, -72], 8.6, 5.45, white);
+  beam(out, 'base', [0, 1.2, -74], [0, soffitAt(0, -72) + 0.2, -72], 8.6, 5.45, white);
   if (tier === 0) return;
   for (let i = 0; i < 7; i++) {
     contouredSlab(
@@ -251,6 +294,125 @@ function foundation(out, tier) {
       tint(concrete, 1 + i * 0.013),
       spacing,
     );
+  }
+}
+
+export const publicBridgeLink = [
+  [24.35, 78.86],
+  [38.13, 78.86],
+  [36.05, 91.38],
+  [34.42, 96.78],
+  [25.47, 96.78],
+  [23.69, 91.38],
+];
+
+function bridgeLanding(out, tier) {
+  const walkingY = 8.02;
+  const underside = 6.83;
+  const cap = publicBridgeLink.map(([x, z]) => [x, walkingY, z]);
+  const center = [30.28, walkingY, 88.1];
+  for (let i = 0; i < cap.length; i++) {
+    const first = cap[i],
+      second = cap[(i + 1) % cap.length];
+    const face = [center, second, first];
+    out.addTriangle(
+      'base',
+      'palette:#ffffff',
+      face,
+      [0, 1, 0],
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      terraceStone,
+    );
+    surface(
+      out,
+      'base',
+      [[first[0], underside, first[2]], [second[0], underside, second[2]], second, first],
+      [(first[0] + second[0]) / 2 - center[0], 0, (first[2] + second[2]) / 2 - center[2]],
+      concrete,
+    );
+  }
+  if (!tier) return;
+  for (const group of [
+    {
+      box: [-29.7, 66.4, -17.1, 77.8],
+      trees: [
+        [-27.3, 68.9, 2.9],
+        [-22.5, 71.9, 3.2],
+        [-18.9, 76.3, 2.6],
+      ],
+    },
+    {
+      box: [17.8, 67.2, 30.7, 77.8],
+      trees: [
+        [27.7, 68.3, 2.7],
+        [23.2, 71.5, 2.9],
+        [20.0, 76.0, 2.5],
+      ],
+    },
+  ]) {
+    const [west, north, east, south] = group.box;
+    box(out, 'base', [west, walkingY, north], [east, walkingY + 0.43, south], concrete);
+    box(
+      out,
+      'base',
+      [west + 0.29, walkingY + 0.415, north + 0.29],
+      [east - 0.29, walkingY + 0.445, south - 0.29],
+      terraceSoil,
+    );
+    for (const [x, z, height] of group.trees) {
+      const y = walkingY + 0.44;
+      beam(out, 'canopy', [x, y, z], [x, y + height * 0.73, z], 0.095, 0.095, terraceSoil);
+      loft(
+        out,
+        'canopy',
+        [
+          [0.52, 0.36],
+          [0.74, 1.08],
+          [0.96, 0.73],
+          [1.02, 0.16],
+        ].map(([step, radius]) =>
+          radialRing(y + step * height, radius, radius * 0.83, tier === 1 ? 5 : 7).map(
+            ([a, b, d]) => [a + x, b, d + z],
+          ),
+        ),
+        leaf,
+      );
+    }
+  }
+}
+
+function entranceDoors(out, tier) {
+  if (!tier) return;
+  const opening = [-3.75, 5.63],
+    floor = 8.02,
+    head = 11.5;
+  const z = 61.69;
+  surface(
+    out,
+    'glass',
+    [
+      [opening[0], floor, z],
+      [opening[1], floor, z],
+      [opening[1], head, z],
+      [opening[0], head, z],
+    ],
+    [0, 0, 1],
+    tint(glass, 0.57),
+  );
+  box(
+    out,
+    'trim',
+    [opening[0] - 0.14, head, z - 0.04],
+    [opening[1] + 0.14, head + 0.18, z + 0.13],
+    white,
+  );
+  for (let i = 0; i <= 4; i++) {
+    const x = opening[0] + (i * (opening[1] - opening[0])) / 4;
+    box(out, 'trim', [x - 0.067, floor, z - 0.048], [x + 0.067, head + 0.03, z + 0.1], white);
   }
 }
 
@@ -270,6 +432,8 @@ export const siteFootingControls = [
 
 function build(out, tier) {
   foundation(out, tier);
+  bridgeLanding(out, tier);
+  entranceDoors(out, tier);
   glazing(out, tier);
   roof(out, tier);
 }

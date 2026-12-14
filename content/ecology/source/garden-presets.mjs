@@ -712,6 +712,7 @@ const ZONE_BY_HABITAT = {
   fynbos: 'mediterranean',
   rainforest: 'tropical',
   asian_moist_forest: 'tropical',
+  south_asian_monsoon: 'tropical',
   oceanic_tropical: 'tropical',
   mangrove: 'tropical',
   flooded_grassland: 'tropical',

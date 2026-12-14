@@ -1,5 +1,15 @@
 # National Assembly building of Angola geometry review
 
+## Native review, 2026-12-11
+
+The rebuilt original seat was checked in three settled World Explorer views using the retained Luanda terrain and map. The mapped outline follows the asymmetric wings around both open courts. The west approach shows the shallow curved stair seated on the graded stone apron. The separate 2021 offices retain their mapped footprint.
+
+Daylight photography shows muted terracotta masonry, a dark red-brown dome, pale ribs, cream pillars and shaded glazed bays. The first native render exposed upper panes intersecting the tapered drum. The reviewed geometry follows the drum taper with narrower vertical panes, adds the lower arched glazing and restores the buff clerestory below the dome. The fabricator's published outer cladding diameter is 42 m. [PCT dome fabrication](https://www.pct.ae/angola-assembly-hall), [David Stanley exterior photograph](https://commons.wikimedia.org/wiki/File:National_Assembly_Building_(19898889148).jpg).
+
+The current skyline, district, street and closeup models use 1,000, 3,854, 14,518 and 33,678 triangles. Exact source, runtime, terrain and placement evidence are recorded in the [native placement review](native-placement-review.json).
+
+## Initial offline review, 2026-12-01
+
 Reviewed 2026-12-01 in the offline GLB renderer. The ceremonial view shows the symmetrical red and cream curved wings, tall entrance columns and broad steps. The circular roof view exposes the central chamber and wing relationship. Closer views show the 42 m red-brown dome, pale ribs and lantern, and the glazed arches behind the entrance columns. The foundations meet local Y=0.
 
 | Level | Triangles | Observed detail |

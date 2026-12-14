@@ -1,14 +1,7 @@
 # 1st Congress Tower geometry review
 
-Reviewed 2026-12-01 in the offline GLB renderer. The corner views show the slim shaft and continuous pale bands bending around its corners. Street and closeup views expose the recessed dark glazing, raised glazed base and pilotis. The approach slab and supports meet local Y=0.
+The architect's ground plan and completed photographs establish the angled blue-gray glazing, three public levels and the round concrete supports that frame the Largo Lumeji approach. The profile and facade detail establish the deeper white concrete cornices outside the dark recessed office glazing. The roof drawing gives an approximate 38 m extent across the widest courses around the nominal 30 m shaft. The model retains the architect's 110 m height.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 660 | Slim glass shaft, 12 indicative pale bands and distinct base |
-| District | 2,516 | Fuller vertical rhythm and articulated corner bands |
-| Street | 4,284 | Finer band curvature and shaft façade detailing |
-| Closeup | 6,640 | Continuous modeled floor courses, glazing and pilotis |
+The fitted placement corrects the original locator by about 35 m and replaces the single 77 m native proxy. The adjoining high-rise and the other 291 detailed building records remain independent. The terrain falls toward the public approach. Two narrow grade patches restore the shallow glazed entrance and garage mouth beside the sloping street. The maximum sampled road-ground adjustment was 0.056 m at one nearby Rua do Cazuno shoulder. The other streets show zero adjustment.
 
-The master regenerates byte-for-byte. The master and all four levels passed import and hash verification. The isolated preview scene validates and runs for 30 ticks. The concrete and glazing materials retain their shared graph references. Browser evaluation remains open.
-
-The model uses the architect's 110 m, roughly 30 m wide design. The architectural and building-directory floor counts vary by one. The street-facing orientation uses the old bank headquarters locator and the Largo Lumeji approach, with a provisional northeast bearing. Exact footprint and terrain fit remain unverified.
+Five exact World Explorer views cover the plaza, the glazed threshold and garage apron, corner courses, roof and adjoining building scope. The skyline, district, street and close-up tiers use 786, 3,584, 5,496 and 9,484 triangles. Sill levels are scene estimates. The asset retains its historical bank identification without modeling signs or current interiors.

@@ -11,6 +11,7 @@
  * same answer by construction.
  */
 import { gradeSeparationEligible, gradeTransportSeparationSteps } from './grade-separation';
+import { cappedReferenceGround, type TerrainGroundCaps } from './ground-caps';
 import type { Heightfield } from './heightfield';
 import {
   type TerrainPyramidDescriptor,
@@ -95,6 +96,11 @@ export interface RoadSeparationRequest {
   /** The elevation level the reference ground is read at, and how far past the tile, meters. */
   referenceLevel: number;
   reach: number;
+  /**
+   * What the reference ground is held down to, where it is corrected (ground-caps.ts). Not handed
+   * over with the request's arrays: the caller's correction still reads them.
+   */
+  caps?: TerrainGroundCaps;
 }
 
 /** What a `RoadSeparationRequest` comes to. Every array is its own buffer, to transfer. */
@@ -465,7 +471,7 @@ export async function gradeRoadSeparationRequest(
   const origin = terrainPyramidTileOrigin(pyramid, request.address);
   const tileSize = terrainPyramidTileSize(pyramid, request.address.level);
   const { reach } = request;
-  const ground = await roadReferenceGround(
+  const read = await roadReferenceGround(
     pyramid,
     load,
     [
@@ -476,7 +482,8 @@ export async function gradeRoadSeparationRequest(
     ],
     request.referenceLevel,
   );
-  if (!ground) return null;
+  if (!read) return null;
+  const ground = cappedReferenceGround(read, request.caps);
   const steps = gradeRoadSeparationSteps(request, origin, tileSize, ground);
   const sliceMs = options.sliceMs ?? 8;
   let worked = 0;

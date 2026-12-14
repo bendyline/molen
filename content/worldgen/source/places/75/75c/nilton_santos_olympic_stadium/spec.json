@@ -7,32 +7,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -43.29125,
-    "latitude": -22.89248
+    "longitude": -43.29245645,
+    "latitude": -22.893232549999997
   },
-  "visualBrief": "Four white suspension arches span the corners of an oval concrete bowl and shallow roof. A blue athletics track and central green football pitch remain open to the sky.",
+  "visualBrief": "Four long white suspension arches over a shallow canopy and oval concrete stands, with a blue running track, green pitch, three concourses and west public stair.",
   "size": [
-    234.39999389648438,
-    67.97344207763672,
-    173.05999755859375
+    267,
+    71.17145848274231,
+    304.48399353027344
   ],
   "actualBounds": {
     "min": [
-      -117.19999694824219,
-      0,
-      -86.52999877929688
+      -133.5,
+      -3.200000047683716,
+      -155.25
     ],
     "max": [
-      117.19999694824219,
-      67.97344207763672,
-      86.52999877929688
+      133.5,
+      67.9714584350586,
+      149.23399353027344
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X approximately north toward Rua das Oficinas",
-    "front": "+Z roughly east toward Rua Doutor Padilha",
-    "origin": "Ground beneath approximate pitch center"
+    "longitudinal": "+X follows the pitch axis toward Rua das Oficinas",
+    "front": "+Z points toward Rua Doutor Padilha and the separate practice venue",
+    "origin": "24.112 m model datum below the municipal surveyed pitch center"
   },
   "sourceFacts": {
     "completedYear": 2007,
@@ -50,7 +50,7 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -75,25 +75,30 @@
     "https://www.institutobramante.com.br/wp-content/uploads/2020/06/aula-03-gilberto.pdf#page=11",
     "https://www.mapei.com/it/en/projects/detail/rio-2016-olympic-games-7267",
     "https://mapcarta.com/27422394",
-    "https://whc.unesco.org/en/list/1100/maps/"
+    "https://whc.unesco.org/en/list/1100/maps/",
+    "https://www.openstreetmap.org/relation/2339171",
+    "https://www.seaerj.org.br/pdf/Engenhao-SEAERJ.pdf#page=7",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://noticias.r7.com/rio-de-janeiro/rio-tem-esquema-especial-de-transito-e-transportes-para-show-de-system-of-a-down-no-engenhao-08052025/",
+    "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cartografia/Modelo_Digital_de_Terreno__Lidar_2019__escala_1_10_000_/MapServer/0"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -43.29125,
-      -22.89248
+      -43.29245645,
+      -22.893232549999997
     ],
-    "heading": 1.5707963267948966,
+    "heading": 1.1243569793545853,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/27422394",
-    "note": "Mapped stadium point used as approximate pitch center. Operator maps the north and east gates to Rua das Oficinas and Rua Doutor Padilha. The nominal cardinal frame needs comparison with the native stadium polygon and actual ground."
+    "elevationMeters": 24.112,
+    "source": "https://www.openstreetmap.org/relation/2339171",
+    "note": "The actual football-pitch center and bearings align four suspension arches and three concourse ramps. The oval practice grounds and rail station keep their independent map geometry."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Four arches, suspended overhang and public stand organization follow published design. Exact camber, facade radius, height of support legs and upper tier slopes are visual estimates.",
-    "This exterior includes the main bowl, track and pitch. Temporary sport fixtures, crest/branding and the surrounding warmup sports infrastructure are excluded.",
-    "Standard-viewer terrain tile 15/12443/18525 is absent from the local cache. Exact pitch rotation and adjacent ground remain pending."
+    "The four painted steel arches, canopy, color accents and concrete drums are estimated using public engineering material, operator specifications and photographs. North and east sector footprints and roof patterns remain exterior medium-fi approximations.",
+    "The main athletic bowl, west stair and three attached ramps were reviewed with the surrounding station and practice fields retained. Sponsor art and discrete interior seating are outside scope."
   ],
   "qaCameras": [
     {
@@ -153,8 +158,8 @@
       },
       "concrete": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.82,
+        "graph": "concrete_plain",
+        "roughness": 0.88,
         "metallic": 0
       },
       "steel": {
@@ -218,8 +223,8 @@
           },
           "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.82,
+            "graph": "concrete_plain",
+            "roughness": 0.88,
             "metallic": 0
           },
           "steel": {
@@ -277,10 +282,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9204,
-    "vertices": 19268,
+    "triangles": 11056,
+    "vertices": 22908,
     "materials": 9,
-    "bytes": 808808,
-    "sha256": "sha256:48a1564467305229c7c79e6a83e0ea2df8162c3e50e90e3c56fc542ecf8f7c4a"
+    "bytes": 962056,
+    "sha256": "sha256:1b03f18abca1a1251b9f14e0dcdd6ce12f3a6daffbac110e2384ea5d79125c18"
   }
 }

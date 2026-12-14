@@ -10,35 +10,36 @@
     "longitude": 106.573933,
     "latitude": 29.573466
   },
-  "visualBrief": "A crystalline blue-glass and pale stone science museum. Two distinct sloping fan wings meet behind a recessed stepped forecourt, with layered pale stone facing outward.",
+  "visualBrief": "The built museum has a tall, curving blue-glass fan in Zone A and a lower rectangular Zone B, separated by a granite court. Limestone bands follow the curved galleries and both roofs show narrow skylights.",
   "sourceFacts": {
     "heightMeters": 57,
     "publishedLowPointMeters": 24,
     "publishedGrossAreaSquareMeters": 48300,
     "publishedSiteSquareMeters": 24700,
-    "openingYear": 2009
+    "openingYear": 2009,
+    "foundationY": -9.4
   },
   "actualBounds": {
     "min": [
-      -104,
-      0,
-      -75
+      -76.51514434814453,
+      -9.399999618530273,
+      -157.88771057128906
     ],
     "max": [
-      104,
-      57.06978988647461,
-      70
+      72.6510009765625,
+      57.114227294921875,
+      72.7708740234375
     ]
   },
   "size": [
-    208,
-    57.06978988647461,
-    145
+    149.16614532470703,
+    66.51422691345215,
+    230.65858459472656
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach from Grand Theater station",
-    "origin": "Ground datum at the geographic anchor"
+    "origin": "Approximate lower street-level datum at the geographic anchor"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
@@ -73,18 +74,23 @@
     "https://mapcarta.com/fr/N11250893805",
     "https://www.haoliday.com/en/explore/chongqing/p/chongqing-science-museum",
     "https://whc.unesco.org/en/list/912/maps/",
-    "https://whc.unesco.org/en/list/1248/maps/"
+    "https://whc.unesco.org/en/list/1248/maps/",
+    "https://www.cqadi.com.cn/page/news-center/whcg/20230516/524473.html",
+    "https://www.cqkjg.cn/web/column/col5000360.html",
+    "https://www.openstreetmap.org/relation/9817953",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       106.573933,
       29.573466
     ],
     "heading": -0.187446147207051,
     "groundModelY": 0,
-    "source": "https://zh.wikipedia.org/wiki/%E9%87%8D%E5%BA%86%E7%A7%91%E6%8A%80%E9%A6%86",
-    "note": "The Chinese encyclopedia locates the museum at 106.573933 east and 29.573466 north, close to a second WGS84 listing. OSM relation 9817953 and Q17038935 establish its identity. The station step plaza and museum entrance 6 establish the southward sign, approximately 191 degrees compass from the museum to the Grand Theater station approach."
+    "source": "https://www.openstreetmap.org/relation/9817953",
+    "note": "The two exact members of R9817953 place the curved Zone A and the lower rectangular Zone B. The signed station approach follows the south-west raised footway and Entrance 6. The bus-side doorway and inter-building court follow the existing east and north access geometry."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -107,20 +113,20 @@
       "roof": {
         "slot": "roof",
         "graph": "metal_painted",
-        "roughness": 0.72,
-        "metallic": 0.16
+        "roughness": 0.68,
+        "metallic": 0.12
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.64,
-        "metallic": 0.19
+        "roughness": 0.62,
+        "metallic": 0.15
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.27,
-        "metallic": 0.22
+        "roughness": 0.28,
+        "metallic": 0.13
       }
     },
     "authoredLevels": {
@@ -143,20 +149,20 @@
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.16
+            "roughness": 0.68,
+            "metallic": 0.12
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.64,
-            "metallic": 0.19
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.22
+            "roughness": 0.28,
+            "metallic": 0.13
           }
         }
       },
@@ -179,20 +185,20 @@
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.16
+            "roughness": 0.68,
+            "metallic": 0.12
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.64,
-            "metallic": 0.19
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.22
+            "roughness": 0.28,
+            "metallic": 0.13
           }
         }
       },
@@ -215,98 +221,98 @@
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.16
+            "roughness": 0.68,
+            "metallic": 0.12
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.64,
-            "metallic": 0.19
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.22
+            "roughness": 0.28,
+            "metallic": 0.13
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The visible envelope follows the municipal dimensions and built photography. Roof planes, zone outlines and the size of each terrace are exterior estimates.",
-    "Interiors and the broader public parks and streets beyond the forecourt are outside the recipe.",
-    "The sign follows the public station approach. Native footprint, actual door azimuth and near-building grade remain unverified."
+    "The original museum exterior follows the operation and architectural institute photographs. Glass finish, door hardware and roof vent dimensions are approximated.",
+    "The native pavement and road service grades place the architectural footings. The lower independent bare-earth estimates represent the regional hillside under the built podium and walkways.",
+    "The independent station access, Grand Theatre, Jinshamen Road and Central Park keep their mapped representation."
   ],
   "qaCameras": [
     {
-      "name": "station-entry",
+      "name": "station-and-zone-a",
       "position": [
-        137,
-        87,
-        207
+        -158,
+        104,
+        110
       ],
       "lookAt": [
-        0,
-        23,
-        -9
-      ],
-      "fov": 53
-    },
-    {
-      "name": "open-fan-roofs",
-      "position": [
-        -71,
-        201,
-        152
-      ],
-      "lookAt": [
-        0,
-        20,
-        0
+        -7,
+        26,
+        -40
       ],
       "fov": 55
     },
     {
-      "name": "river-facing-stone",
+      "name": "public-court-and-annex",
       "position": [
-        -170,
-        90,
-        -181
+        83,
+        29,
+        -72
       ],
       "lookAt": [
-        0,
-        23,
-        0
+        7,
+        20,
+        -106
       ],
-      "fov": 53
+      "fov": 58
     },
     {
-      "name": "stepped-forecourt",
+      "name": "curved-roof-and-lower-annex",
       "position": [
-        17,
-        6.5,
-        76
+        102,
+        199,
+        99
       ],
       "lookAt": [
-        0,
-        12,
-        -11
+        14,
+        16,
+        -41
       ],
-      "fov": 67
+      "fov": 56
+    },
+    {
+      "name": "public-stair-and-sill",
+      "position": [
+        -86,
+        13.9,
+        72
+      ],
+      "lookAt": [
+        -47,
+        21,
+        27
+      ],
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 18452,
-    "vertices": 46116,
+    "triangles": 19524,
+    "vertices": 39114,
     "materials": 5,
-    "bytes": 1884836,
-    "sha256": "sha256:dee209f1443fca0ac5873192e815e24fb8aa476aafe9e516f0a0a69c2f6f9399"
+    "bytes": 1645704,
+    "sha256": "sha256:646286b694257519b8cbb4abee05e40fbb8f851cc3142c0da9fa400e2a18bd45"
   }
 }

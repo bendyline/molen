@@ -2,6 +2,7 @@
   "id": "kinshasa_financial_center",
   "assetId": "molen.worldgen.structure.kinshasa_financial_center",
   "title": "Kinshasa Financial Center",
+  "wikidataId": "Q124135001",
   "category": "office",
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
@@ -9,34 +10,43 @@
     "longitude": 15.28021,
     "latitude": -4.30933
   },
-  "visualBrief": "Two closely spaced blue glass ministry towers with pale vertical framing flank a low connecting glazed atrium and broad plaza. Lower office wings sit beside the pair.",
+  "visualBrief": "Two blue glass towers of different heights stand above a pale framed entrance. Two five-storey government wings flank the planted patio. An elongated fountain faces the front across Place de l’Indépendance.",
   "sourceFacts": {
-    "heightMeters": 82,
-    "heightBasis": "Model estimate from published tower storeys and photos",
+    "heightMeters": 107,
+    "heightBasis": "Contemporary project reporting supplies the nominal pair of 90 m and 107 m heights. The architect’s completed frontal views establish their geographic order.",
     "documentedOfficeTowerCount": 2,
-    "completed": 2023
+    "completed": 2023,
+    "modeledWestRoofMeters": 90,
+    "modeledEastRoofMeters": 107,
+    "nativeReplacementIds": [
+      35185597502212,
+      35185597502211,
+      35185597502214,
+      35185597502210
+    ],
+    "documentedLowerGovernmentWings": 2
   },
   "actualBounds": {
     "min": [
-      -59,
-      0,
-      -39
+      -58.50381088256836,
+      -3.049999952316284,
+      10.197110176086426
     ],
     "max": [
-      59,
-      82,
-      39
+      71.87654876708984,
+      107,
+      160.87908935546875
     ]
   },
   "size": [
-    118,
-    82,
-    78
+    130.3803596496582,
+    110.04999995231628,
+    150.68197917938232
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "origin": "Reviewed sea-level datum at the geographic anchor"
   },
   "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
@@ -64,22 +74,28 @@
   ],
   "referencePages": [
     "https://www.tabanlioglu.com/project/kinshasa-congress-finance-center/",
-    "https://finances.gouv.cd/",
     "https://www.radiookapi.net/2023/09/16/actualite/economie/le-centre-financier-de-kinshasa-sera-inaugure-le-2-decembre",
-    "https://www.trtafrika.com/english/article/16373163",
     "https://www.openstreetmap.org/way/1225422631",
-    "https://www.presidence.cd/actualiteune-detail/actualite/le_president_felix_tshisekedi_satisfait_des_avancees_des_travaux_de_construction_du_centre_financier_de_kinshasa"
+    "https://www.tabanlioglu.com/the-kinshasa-congress-and-finance-center-designed-by-ta_-was-inaugurated-by-congolese-president-felix-tshisekedi-on-december-19-2023/",
+    "https://laarchdesign.com/projects/kinshasa-finance-center/",
+    "https://commons.wikimedia.org/wiki/File:Kinshasa_Financial_center.jpg",
+    "https://lepotentiel.cd/2023/12/26/centre-financier-de-kinshasa-un-pilier-economique-au-coeur-de-lafrique-centrale/",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       15.28021,
       -4.30933
     ],
     "heading": 0.5196237584401373,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1225422631",
-    "note": "The named Financial Center parcel provides the draft origin. The architect locates the twin office towers opposite the courthouse; the mapped courthouse defines approximate southeast-facing +Z."
+    "datum": "sea-level",
+    "elevation": 286.15,
+    "source": "https://www.tabanlioglu.com/project/kinshasa-congress-finance-center/",
+    "note": "The native roof outlines establish the independently fitted tower and wing positions. The +Z viewing axis faces the glazed portal, the Place de l’Indépendance fountain and the courthouse approach."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -90,20 +106,20 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.31,
-        "roughness": 0.27
+        "metallic": 0.21,
+        "roughness": 0.3
       },
       "fin": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.28,
-        "roughness": 0.44
+        "metallic": 0.26,
+        "roughness": 0.51
       },
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
         "metallic": 0,
-        "roughness": 0.81
+        "roughness": 0.8
       },
       "base": {
         "slot": "foundation",
@@ -115,13 +131,19 @@
         "slot": "roof",
         "graph": "membrane",
         "metallic": 0,
-        "roughness": 0.82
+        "roughness": 0.83
       },
       "water": {
         "slot": "wall",
         "localRef": "palette:#ffffff",
         "metallic": 0.11,
-        "roughness": 0.43
+        "roughness": 0.42
+      },
+      "planting": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.96
       }
     },
     "authoredLevels": {
@@ -132,20 +154,20 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.31,
-            "roughness": 0.27
+            "metallic": 0.21,
+            "roughness": 0.3
           },
           "fin": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.28,
-            "roughness": 0.44
+            "metallic": 0.26,
+            "roughness": 0.51
           },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.8
           },
           "base": {
             "slot": "foundation",
@@ -157,13 +179,19 @@
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.83
           },
           "water": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
             "metallic": 0.11,
-            "roughness": 0.43
+            "roughness": 0.42
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.96
           }
         }
       },
@@ -174,20 +202,20 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.31,
-            "roughness": 0.27
+            "metallic": 0.21,
+            "roughness": 0.3
           },
           "fin": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.28,
-            "roughness": 0.44
+            "metallic": 0.26,
+            "roughness": 0.51
           },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.8
           },
           "base": {
             "slot": "foundation",
@@ -199,13 +227,19 @@
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.83
           },
           "water": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
             "metallic": 0.11,
-            "roughness": 0.43
+            "roughness": 0.42
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.96
           }
         }
       },
@@ -216,20 +250,20 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.31,
-            "roughness": 0.27
+            "metallic": 0.21,
+            "roughness": 0.3
           },
           "fin": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.28,
-            "roughness": 0.44
+            "metallic": 0.26,
+            "roughness": 0.51
           },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
             "metallic": 0,
-            "roughness": 0.81
+            "roughness": 0.8
           },
           "base": {
             "slot": "foundation",
@@ -241,91 +275,97 @@
             "slot": "roof",
             "graph": "membrane",
             "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.83
           },
           "water": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
             "metallic": 0.11,
-            "roughness": 0.43
+            "roughness": 0.42
+          },
+          "planting": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.96
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The architect identifies two office buildings with more than 15 storeys and two low five-storey blocks. Absolute heights, roof changes, fenestration and plaza dimensions are reconstructed.",
-    "This bundle covers the Financial Center front structures. It excludes the separate Congress Center, distant hotel and auditoriums, and neighboring courthouse.",
-    "The draft uses the named land-use parcel and courthouse locator. True building centers, axes, terrain and in-world fit are unverified."
+    "The 90 m and 107 m heights are contemporaneous nominal project values. The finished photograph establishes relative height and the taller roof on the east side. The individual tower assignments to ministries are outside the geometric record.",
+    "The twin towers, two five-storey wings, attached portal and public fountain appear at medium fidelity. The exterior model leaves the adjoining Congress Hall, hotel, tax and financial-institution blocks, and courthouse in the native scene.",
+    "The entrance and fountain grades are approximate, using native road-side ground, published as-built views, registered imagery and the regional GEDTM30 slope. No finished floor survey is available."
   ],
   "qaCameras": [
     {
-      "name": "courthouse-approach",
+      "name": "finance-towers-and-place-independance",
       "position": [
-        84,
-        65,
-        156
+        8,
+        86,
+        312
       ],
       "lookAt": [
-        0,
-        38,
-        0
+        3,
+        45,
+        91
       ],
-      "fov": 43
+      "fov": 52
     },
     {
-      "name": "twin-finance-towers",
+      "name": "roof-pair-and-government-wings",
       "position": [
-        -108,
-        87,
-        -154
+        150,
+        151,
+        149
       ],
       "lookAt": [
         0,
-        35,
-        0
+        40,
+        47
       ],
-      "fov": 42
+      "fov": 48
     },
     {
-      "name": "pool-and-atrium",
+      "name": "public-portal",
       "position": [
-        46,
-        12,
-        90
+        -4,
+        3.5,
+        111
       ],
       "lookAt": [
-        0,
-        11,
-        16
+        2,
+        7.8,
+        80
       ],
-      "fov": 51
+      "fov": 56
     },
     {
-      "name": "screened-roofs",
+      "name": "garden-terrace",
       "position": [
-        66,
-        103,
-        105
+        14,
+        4.75,
+        9
       ],
       "lookAt": [
-        0,
-        68,
-        0
+        4,
+        11.4,
+        40
       ],
-      "fov": 44
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 3744,
-    "vertices": 6888,
-    "materials": 6,
-    "bytes": 296428,
-    "sha256": "sha256:6b3be305403c38392f24a58107ce3216cf9faf4a7e52eb2dfbc7f273480c1573"
+    "triangles": 5173,
+    "vertices": 10341,
+    "materials": 7,
+    "bytes": 438336,
+    "sha256": "sha256:6b0346e31dffbbdf8953bfbd88a154c35a04c9ca222ccb32da79dc3fb5c1c159"
   }
 }

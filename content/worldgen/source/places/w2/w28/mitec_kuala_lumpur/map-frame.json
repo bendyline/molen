@@ -1,34 +1,32 @@
 {
-  "axis": "+Z toward the explicitly identified South Entrance and drop-off",
-  "sourceUrl": "https://mapcarta.com/W498363051",
+  "axis": "+Z toward the Southeast/South customer entrance",
+  "sourceUrl": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
   "anchor": [
-    101.66783,
-    3.17899
+    101.66782513260841,
+    3.178996163636127
   ],
-  "heading": 0,
-  "note": "Mapped exhibition center way and a published traffic plan establish the site center and South Entrance. Exact roof alignment, long-edge grade and native scene remain pending.",
+  "heading": 0.7342179533299461,
+  "note": "Reviewed 2017 MITEC exhibition complex with its own attached north canopy, southwest curtain wall and rear loading terraces. Main roof and its side parts are distinct from MATRADE and MITI facilities. The two observed end roof lips set the 42.07° east-of-south orientation and registered aerial cross-check.",
   "terrainEvidence": {
-    "status": "pending",
-    "source": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N03/N03E101.hgt.gz",
+    "status": "approved-preview",
+    "source": "https://doi.org/10.5281/zenodo.15645631",
+    "reviewElevationMeters": 63.7,
     "coordinate": [
-      101.66783,
-      3.17899
+      101.66782513260841,
+      3.178996163636127
     ],
-    "surfaceSampleMeters": 65,
-    "adjacentCellRangeMeters": [
-      64,
-      71
-    ],
-    "resolutionArcseconds": 1,
-    "note": "Regional SRTM screening sample only. Native terrain grade and building or bridge contact are pending."
+    "resolutionMeters": 30,
+    "datum": "EGM2008 macro ground reconciled to World Explorer",
+    "note": "North/south visitor thresholds, southwest terrace and rear delivery access reviewed in the native scene. Exact levels are visual approximations."
   },
   "format": "molen/source-map-frame@1",
   "candidateId": "mitec_kuala_lumpur",
   "orientationControl": {
-    "method": "Public event traffic plan names North Entrance and southern drop-off. Site plan south is signed as model +Z. The event coordinate is a separate venue pin and does not identify the door.",
-    "uncertaintyDegrees": 20,
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 0
-  }
+    "method": "Fit the two transverse exact December 8 Protomaps roof lips against the registered Esri image, with independently named north and south entries.",
+    "status": "native-reviewed",
+    "reviewDate": "2026-12-11",
+    "heading": 0.7342179533299461
+  },
+  "origin": "North visitor sill near 63.70 m in the World Explorer terrain frame.",
+  "reviewGradeModelY": 0
 }

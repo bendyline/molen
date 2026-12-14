@@ -10,37 +10,44 @@
     "longitude": 51.43197,
     "latitude": 35.75223
   },
-  "visualBrief": "Long, low stepped exhibit halls under angled lawns and pale overhangs. Blue-green glazing follows the public garden curve, with a cross-site path and broad stairs on the roof.",
+  "visualBrief": "A long glazed garden gallery on the Abbasabad hillside. Pale angular steps and planted roof wedges on either side of the broad central stair support the public Culture Path. Twin pale rooftop shafts mark the crossing.",
   "sourceFacts": {
-    "heightMeters": 21.8,
     "publishedWestFacadeLengthMeters": 550,
     "publishedWestFacadeHeightMeters": 13,
     "publishedRoofGardenSquareMeters": 25000,
     "publishedBuiltAreaSquareMeters": 65000,
     "publishedExhibitBlocks": 13,
-    "openingYear": 2017
+    "openingYear": 2017,
+    "projectedNativeFootprintLengthMeters": 485.995,
+    "nativeReplacementIds": [
+      35185215842978,
+      35185256040710,
+      35185215841535,
+      35185215841546,
+      35185215841548
+    ]
   },
   "actualBounds": {
     "min": [
-      -275.0212707519531,
-      0,
-      -72.0221176147461
+      -266.75250244140625,
+      -13.621000289916992,
+      -65.65151977539062
     ],
     "max": [
-      277.1000061035156,
-      21.799999237060547,
-      99.5
+      217.38168334960938,
+      26.559999465942383,
+      91.3109359741211
     ]
   },
   "size": [
-    552.1212768554688,
-    21.799999237060547,
-    171.5221176147461
+    484.1341857910156,
+    40.180999755859375,
+    156.96245574951172
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "origin": "Local zero set at the reviewed sea-level datum"
   },
   "geometrySource": "Original deterministic exterior based on the architect plans, published dimensions and completed views.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for planted roofs, pale concrete and glazed halls.",
@@ -72,20 +79,25 @@
     "https://wsdg.com/projects-items/tehran-book-garden/",
     "https://www.outdoordesign.com.au/news-info/a-landscape-for-book-lovers/5475.htm",
     "https://www.openstreetmap.org/way/1260570338",
-    "https://mapcarta.com/W1260570338",
     "https://whc.unesco.org/en/list/1422/maps/",
-    "https://whc.unesco.org/en/list/1372/maps/"
+    "https://whc.unesco.org/en/list/1372/maps/",
+    "https://alumglass.com/portfolio/book_garden/",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       51.43197,
       35.75223
     ],
     "heading": -1.2344573184933312,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1260570338",
-    "note": "The architect's plans identify the glazed west front toward the exhibition garden and lake. The chord from OSM site node 11716477442 to node 11716477420 signs the curving long axis. Local +Z faces approximately 250.7 degrees compass, west-southwest into the public garden."
+    "elevation": 1392.6,
+    "datum": "sea-level",
+    "source": "https://www.archdaily.com/884124/tehran-book-garden-design-core-4s-architects-and-urban-designers",
+    "note": "The native building polygons and registered completed imagery fix the existing west-southwest-facing local frame. The long public gallery faces the garden and lake. The main Culture Path crosses it approximately 80 m north of the anchor."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -96,7 +108,7 @@
       "stone": {
         "slot": "wall",
         "graph": "stone_limestone",
-        "roughness": 0.84,
+        "roughness": 0.85,
         "metallic": 0
       },
       "paving": {
@@ -108,7 +120,7 @@
       "edge": {
         "slot": "roof",
         "graph": "concrete_panel",
-        "roughness": 0.87,
+        "roughness": 0.88,
         "metallic": 0
       },
       "metal": {
@@ -120,13 +132,19 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.24,
-        "metallic": 0.19
+        "roughness": 0.33,
+        "metallic": 0.14
       },
       "grass": {
         "slot": "foundation",
         "localRef": "palette:#ffffff",
-        "roughness": 0.96,
+        "roughness": 0.97,
+        "metallic": 0
+      },
+      "skyline": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.92,
         "metallic": 0
       }
     },
@@ -138,7 +156,7 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.84,
+            "roughness": 0.85,
             "metallic": 0
           },
           "paving": {
@@ -150,7 +168,7 @@
           "edge": {
             "slot": "roof",
             "graph": "concrete_panel",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "metal": {
@@ -162,13 +180,19 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.24,
-            "metallic": 0.19
+            "roughness": 0.33,
+            "metallic": 0.14
           },
           "grass": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
-            "roughness": 0.96,
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "skyline": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92,
             "metallic": 0
           }
         }
@@ -180,7 +204,7 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.84,
+            "roughness": 0.85,
             "metallic": 0
           },
           "paving": {
@@ -192,7 +216,7 @@
           "edge": {
             "slot": "roof",
             "graph": "concrete_panel",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "metal": {
@@ -204,13 +228,19 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.24,
-            "metallic": 0.19
+            "roughness": 0.33,
+            "metallic": 0.14
           },
           "grass": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
-            "roughness": 0.96,
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "skyline": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92,
             "metallic": 0
           }
         }
@@ -222,7 +252,7 @@
           "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.84,
+            "roughness": 0.85,
             "metallic": 0
           },
           "paving": {
@@ -234,7 +264,7 @@
           "edge": {
             "slot": "roof",
             "graph": "concrete_panel",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
           "metal": {
@@ -246,13 +276,19 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.24,
-            "metallic": 0.19
+            "roughness": 0.33,
+            "metallic": 0.14
           },
           "grass": {
             "slot": "foundation",
             "localRef": "palette:#ffffff",
-            "roughness": 0.96,
+            "roughness": 0.97,
+            "metallic": 0
+          },
+          "skyline": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.92,
             "metallic": 0
           }
         }
@@ -260,79 +296,79 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The published 550 m describes the curving west frontage. The model's projected length and ground outline approximate the mapped attraction boundary and the architect's plans.",
-    "The 21.8 m planted-roof crest, roof garden depths and terrain interfaces are visual estimates. The west facade uses the published 13 m height.",
-    "The model covers the building and immediate circulation. The artificial lake, neighbouring National Library and broader parks remain outside the asset.",
-    "The anchor and signed frontage await verified terrain height and a footprint alignment pass."
+    "The architect’s 550 m describes the full curving west frontage. The retained native building envelope projects approximately 486 m in the local frame.",
+    "The published west gallery façade is 13 m high. Roof terraces, glazing mullions, theater and rooftop shafts are modeled from the architect’s sections and completed photographs at medium fidelity.",
+    "The regional bare-earth dataset establishes the local profile. Individual landings and visible stair geometry are fitted from public sources.",
+    "The building exterior and immediate Culture Path circulation are covered. The artificial lake, National Library, separate pavilion and broader cultural grounds remain in the native scene."
   ],
   "qaCameras": [
     {
-      "name": "western-garden",
+      "name": "whole-west-gallery",
       "position": [
-        -183,
-        153,
-        481
+        -145,
+        181,
+        330
       ],
       "lookAt": [
-        0,
-        8,
-        28
-      ],
-      "fov": 52
-    },
-    {
-      "name": "roof-terraces",
-      "position": [
-        234,
-        282,
-        285
-      ],
-      "lookAt": [
-        0,
-        8,
-        10
+        -28,
+        7,
+        25
       ],
       "fov": 54
     },
     {
-      "name": "culture-plaza-side",
+      "name": "roof-gardens-and-culture-path",
       "position": [
-        -209,
-        171,
-        -436
+        80,
+        145,
+        -265
       ],
       "lookAt": [
-        0,
-        8,
-        -3
+        -27,
+        7,
+        23
       ],
-      "fov": 56
+      "fov": 55
     },
     {
-      "name": "glazed-exhibition-halls",
+      "name": "west-glass-and-stair",
       "position": [
-        -34,
-        8,
-        153
+        18,
+        19,
+        146
       ],
       "lookAt": [
-        12,
-        9.5,
-        82
+        44,
+        5,
+        51
       ],
-      "fov": 68
+      "fov": 55
+    },
+    {
+      "name": "west-culture-path-landing",
+      "position": [
+        -92,
+        4.75,
+        104
+      ],
+      "lookAt": [
+        -80,
+        6.4,
+        69
+      ],
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 5246,
-    "vertices": 12174,
+    "triangles": 9043,
+    "vertices": 20001,
     "materials": 6,
-    "bytes": 504824,
-    "sha256": "sha256:ab0a561d7cf16c9597bc38f0b6acf71b11a31e4833536d0b2cc799ca5ed8f617"
+    "bytes": 832204,
+    "sha256": "sha256:c3ad76b1ce7bf55b01cf31faa28d1ddeff408220fe82ac3912a8c44da43f1f97"
   }
 }

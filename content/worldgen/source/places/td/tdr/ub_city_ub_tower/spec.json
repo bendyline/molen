@@ -6,36 +6,42 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 77.5958333,
-    "latitude": 12.97175
+    "longitude": 77.59586734999999,
+    "latitude": 12.97290555
   },
-  "visualBrief": "Pale stone and tall blue glazing in vertical bays, with a pilastered classical podium and stepped green copper crown over the principal UB City office tower.",
+  "visualBrief": "Pale sandstone bays rise around recessed slate-blue glazing above a circular terrace. An angular bronze-gold crown and narrow finial top the northern office tower.",
   "size": [
-    51,
-    123.62999999523163,
-    42
+    60.52000045776367,
+    123,
+    127.94025421142578
   ],
   "actualBounds": {
     "min": [
-      -25.5,
-      -0.6299999952316284,
-      -20
+      -30.84000015258789,
+      0,
+      -31.040000915527344
     ],
     "max": [
-      25.5,
+      29.68000030517578,
       123,
-      22
+      96.90025329589844
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward the south-southwest circular terrace approach",
+    "origin": "Mapped center of the UB Tower shaft at the lower podium datum"
   },
   "sourceFacts": {
     "reportedHeightMeters": 123,
     "developer": "Prestige Group and UB Group",
-    "approximateTowerFloorCount": 20
+    "approximateTowerFloorCount": 20,
+    "mappedShaftMeters": [
+      22.72,
+      25.12
+    ],
+    "mappedPodiumAreaSquareMeters": 2889.05,
+    "mappedCoreAndPodiumParts": 13
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -45,13 +51,13 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -60,68 +66,72 @@
     "https://commons.wikimedia.org/wiki/File:UB_Tower_Bangalore.jpg",
     "https://commons.wikimedia.org/wiki/File:UB_Tower_as_seen_from_from_UB_City_mall.jpg",
     "https://en.wikipedia.org/wiki/UB_City",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://www.openstreetmap.org/way/340236135",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      77.5958333,
-      12.97175
+      77.59586734999999,
+      12.97290555
     ],
-    "heading": -3.11757,
+    "heading": -0.3788995334854517,
     "groundModelY": 0,
     "source": "https://ubcitybangalore.in/about/",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The public point covers the wider complex. The exact UB Tower center, native footprint correspondence, terrain contact and live appearance remain pending."
+    "datum": "sea-level",
+    "elevation": 907.35,
+    "orientationPolicy": "matched to the mapped shaft edges",
+    "note": "The northern tower aligns with its mapped shaft and circular terrace. The 123 m crown overlooks the plaza-facing access viaduct, rebuilt as one deck on its measured route."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The source covers the principal UB Tower and immediate street-facing podium. Neighboring UB City buildings remain separate.",
-    "Window spacing and the exact roof finish are photographic reconstructions."
+    "The exterior follows the named UB Tower, its stepped crown and circular podium. The plaza approach deck follows the mapped viaduct footprint. The Concorde, Canberra and Comet buildings and neighboring hotel retain their own map geometry.",
+    "The shaft plan and profile match the tower’s mapped reductions. The operator’s 123 m fixes the total height, and the terrace and crown levels are derived from the visible proportions and mapped part sequence."
   ],
   "qaCameras": [
     {
       "name": "ub-tower-oblique",
       "position": [
-        74,
-        76,
-        169
+        85,
+        83,
+        133
       ],
       "lookAt": [
         0,
-        56,
+        58,
         0
       ],
-      "fov": 42
+      "fov": 43
     },
     {
-      "name": "vittal-mallya-front",
+      "name": "south-terrace-entrance",
       "position": [
+        18,
         14,
-        15,
-        86
+        61
       ],
       "lookAt": [
         0,
-        37,
-        0
+        22,
+        14
       ],
       "fov": 57
     },
     {
-      "name": "green-crown",
+      "name": "bronze-crown",
       "position": [
-        53,
-        131,
-        -69
+        70,
+        126,
+        -85
       ],
       "lookAt": [
         0,
-        105,
+        106,
         0
       ],
-      "fov": 46
+      "fov": 45
     }
   ],
   "runtimeLodOverlay": {
@@ -135,22 +145,30 @@
         "graph": "stone_sandstone",
         "roughness": 0.76
       },
-      "roof": {
-        "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.75
+      "plinth": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.91
       },
       "frame": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.35,
-        "roughness": 0.5
+        "metallic": 0.32,
+        "roughness": 0.53
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Opaque office curtain wall",
-        "roughness": 0.3
+        "name": "blue-gray office glazing",
+        "roughness": 0.29,
+        "metallic": 0.12
+      },
+      "bronze": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "bronze-gold crown",
+        "roughness": 0.48,
+        "metallic": 0.31
       }
     },
     "authoredLevels": {
@@ -162,22 +180,30 @@
             "graph": "stone_sandstone",
             "roughness": 0.76
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.75
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.91
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.35,
-            "roughness": 0.5
+            "metallic": 0.32,
+            "roughness": 0.53
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque office curtain wall",
-            "roughness": 0.3
+            "name": "blue-gray office glazing",
+            "roughness": 0.29,
+            "metallic": 0.12
+          },
+          "bronze": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "bronze-gold crown",
+            "roughness": 0.48,
+            "metallic": 0.31
           }
         },
         "errorMeters": 2.2
@@ -190,22 +216,30 @@
             "graph": "stone_sandstone",
             "roughness": 0.76
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.75
+          "plinth": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.91
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.35,
-            "roughness": 0.5
+            "metallic": 0.32,
+            "roughness": 0.53
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque office curtain wall",
-            "roughness": 0.3
+            "name": "blue-gray office glazing",
+            "roughness": 0.29,
+            "metallic": 0.12
+          },
+          "bronze": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "bronze-gold crown",
+            "roughness": 0.48,
+            "metallic": 0.31
           }
         },
         "errorMeters": 1.2
@@ -216,10 +250,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7760,
-    "vertices": 15296,
-    "materials": 4,
-    "bytes": 646504,
-    "sha256": "sha256:5b6e6ac5584f100b6528d7277657280bf7a60734375e2177e3903e40ec4a0be9"
+    "triangles": 6098,
+    "vertices": 11956,
+    "materials": 5,
+    "bytes": 506732,
+    "sha256": "sha256:2744b1e9af15d072a592169246e6bc52fe224470f8a7a3786ac742c8c0d4146c"
   }
 }

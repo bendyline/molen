@@ -33,6 +33,8 @@ export const AIRPORT_PAVEMENT_MESH = 'surfaces:airport-pavement';
 export const PAVED_AREAS_MESH = 'surface:areas';
 // Pavement is draped 0.48-0.55 m above the terrain grid; a car's support ray starts as high.
 const PAVEMENT_REACH = 0.65;
+/** The most `sampleAirportPavement` stands above the ground it is given, meters. */
+export const AIRPORT_PAVEMENT_REACH: number = PAVEMENT_REACH;
 
 /**
  * Lifts over the draped ground, bottom to top: mapped areas (aprons, then taxiway and runway
@@ -190,7 +192,8 @@ function pavementIndex(root: THREE.Object3D): PavementIndex {
   // Tiles prepared ahead of the aircraft, or cancelled and not yet collected, wait here too: tried
   // for every question, a fast flight's hundreds of them cost more than the questions themselves.
   // A published tile is found within PAVEMENT_RETRY_MS.
-  const now = performance.now();
+  // The clock only while some wait: asked on every question, it was a sixth of their cost.
+  const now = index.unplaced.length > 0 ? performance.now() : Number.NEGATIVE_INFINITY;
   if (index.unplaced.length > 0 && now - index.tried >= PAVEMENT_RETRY_MS) {
     index.tried = now;
     const placed = index.placed;

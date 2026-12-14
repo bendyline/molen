@@ -1,16 +1,16 @@
-# Ilham Tower geometry review
+# ILHAM Tower geometry and placement review
 
-Reviewed December 1, 2026. Full-height views verify the diamond-plan silhouette and broad diagonal bracing at all levels. The north eye view and south oblique view show the lifted office floor, sloped supports and distinct arrival faces. Closer tiers add the finer glazing and shading rhythm. Lighting, reflected context and footing grade remain outside the offline assessment.
+Reviewed in World Explorer on December 11, 2026. The model follows the 274 m steel-clad diagrid and the axis through the two chamfered ends of the mapped shaft. The brace joints alternate in height as shown in the architect’s elevation. The model includes the south hotel arrival, north gallery and office arrival, east event podium and recessed sky terrace. [CTBUH](https://www.skyscrapercenter.com/building/ilham-tower/9344) · [Architect’s elevation](https://ejournal.um.edu.my/index.php/jdbe/article/download/55942/17536/153413#page=12) · [Gallery ground plan](https://ilhamgallery.com/data/uploads/2022/not-atas/vendor-layout.pdf)
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 728 |
-| District | 1,868 |
-| Street | 3,980 |
-| Closeup | 6,860 |
+The daylight references show pale silver braces, graphite shading fins and dark blue-gray curtain walls. The street views retain that contrast and the portrait and skyline views show the same brace rhythm. The lower glass stays relatively dark under the projecting structure. [Anna Salonen’s facade photo](https://www.modlar.com/photos/18126/ilham-tower-facade/) · [JLL skyline photo](https://property.jll.com.my/listings/ilham-tower-no8)
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The north gallery entry sill is 47.02 m and the south hotel sill is 50.10 m in the trial. Both meet the paving immediately outside the door. The native south service drive reaches 54.26–57.27 m across the approach, so native placement remains on draft. Entry elevations are approximate and based on independent bare-earth data and rendered threshold checks. The trial footprint removes 13 owned z15 fragments. The audit preserves independent buildings, transport and water and confirms the original terrain height at 1,863 public-road samples. [OpenGeoHub GEDTM30](https://doi.org/10.5281/zenodo.15645631)
 
-Mapped tower center and published site plan sign the north and south arrivals. Exact diamond grid axis and grade support remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+| Detail | Triangles | Draw calls |
+| --- | ---: | ---: |
+| Skyline | 866 | 4 |
+| District | 2,330 | 4 |
+| Street | 5,478 | 4 |
+| Closeup | 9,474 | 4 |
 
-Master hash `sha256:5f023e1d8a84e137a36c5d569a97afa6a2fc0940861b235a9e162095f1bfd36f`.
+The source generator, canonical runtime import and all four detail levels reproduce the reviewed file hashes. The portable scene validated and completed 30 ticks. See the [native placement diagnostic](native-placement-diagnostic.json).

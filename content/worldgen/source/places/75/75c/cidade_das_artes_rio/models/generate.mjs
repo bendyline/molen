@@ -15,7 +15,13 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './raised-arts-terrace.mjs';
+import {
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  buildStreet,
+  surfaces,
+} from './raised-arts-terrace.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/75/75c/cidade_das_artes_rio';
@@ -25,6 +31,13 @@ const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
 const sourceModel = source.files.models[0];
+const siteReference = JSON.parse(await read('site-reference.json'));
+const rights = JSON.parse(await read('reference-rights/sources.json'));
+const review = await read('native-placement-review.json')
+  .then(JSON.parse)
+  .catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   const builder = new MeshBufferBuilder();
@@ -40,6 +53,7 @@ const meshFor = (build, maxTriangles) => {
 const { mesh, materials } = meshFor(buildMaster, 16000);
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
+meshFor(buildStreet, 12000);
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(master);
 const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
@@ -67,7 +81,49 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+const approved = review?.status === 'approved-preview' && review.sourceHash === sha256;
+spec.referenceCoordinate = {
+  longitude: siteReference.anchor[0],
+  latitude: siteReference.anchor[1],
+};
+spec.visualBrief =
+  'A trapezoidal terrace raised 10 m, flying concrete fins and swept halls under a broad gray roof. Three gentle approaches and narrow pilotis lift the venue above the park.';
+spec.nativeAxes.note = siteReference.axis;
+spec.sourceFacts = {
+  ...spec.sourceFacts,
+  slabLengthMeters: 220,
+  slabThicknessMeters: 1.7,
+  mainRoofHeightMeters: 30,
+  architecturalHeightMeters: 40,
+};
+spec.referencePages = rights.references.map(({ url }) => url);
+spec.geographicProposal = {
+  status: approved ? 'preview' : 'draft',
+  anchor: siteReference.anchor,
+  heading: siteReference.heading,
+  groundModelY: 0,
+  elevationMeters: siteReference.elevation,
+  source: siteReference.source,
+  note: siteReference.review,
+};
+spec.fidelityStatus = approved ? 'reviewed-medium-fi' : 'pending';
+spec.limitations = [
+  'Public exterior volumes, elevated terrace and three outer landings. Hall glazing and roof fixtures are exterior estimates.',
+  'Slabs and pedestrian approaches fit the retained map and architect section. Finished approach grades are model fits against coarse terrain.',
+];
+spec.runtimeLodOverlay.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels = {
+  district: { export: 'buildDistrict', errorMeters: 2.6, surfaces },
+  street: { export: 'buildStreet', errorMeters: 1.5, surfaces },
+  closeup: { export: 'buildMaster', errorMeters: 0, surfaces },
+};
+source.files.generators = [
+  { id: 'master', path: 'models/generate.mjs' },
+  { id: 'geometry', path: 'models/raised-arts-terrace.mjs' },
+  { id: 'alignment', path: 'models/alignment.mjs' },
+];
+if (approved && !source.files.documents.includes('native-placement-review.json'))
+  source.files.documents.push('native-placement-review.json');
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,

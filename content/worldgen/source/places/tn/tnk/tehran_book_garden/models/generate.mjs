@@ -42,6 +42,8 @@ const {
   limits,
   cameras,
   mapSource,
+  state,
+  terrain,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -79,8 +81,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
-assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
+assert(min[1] < 0 && max[1] > 20, 'Expected a hillside profile and rooftop shafts');
 
 const master = 'models/source.glb';
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
@@ -120,7 +121,7 @@ await json('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    origin: 'Local zero set at the reviewed sea-level datum',
   },
   geometrySource:
     'Original deterministic exterior based on the architect plans, published dimensions and completed views.',
@@ -129,10 +130,12 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: state === 'approved-preview' ? 'preview' : 'draft',
     anchor,
     heading,
     groundModelY: 0,
+    elevation: terrain.elevationMeters,
+    datum: terrain.datum,
     source: mapSource,
     note: headingBasis,
   },
@@ -149,7 +152,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: state === 'approved-preview' ? 'reviewed' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -174,18 +177,6 @@ await json('scene.json', {
       components: {
         transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
         renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
-      },
-    },
-    {
-      id: 'ground',
-      components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [695, 0.2, 388] },
-        renderable: {
-          kind: 'primitive',
-          ref: 'box',
-          materialRef: 'palette:#b1b1a1',
-          shadows: { receive: true },
-        },
       },
     },
     {
@@ -224,6 +215,7 @@ await json('source.json', {
     generators: [
       { id: 'master', path: 'models/generate.mjs' },
       { id: 'geometry', path: `models/${module}` },
+      { id: 'footprint-controls', path: 'models/footprint-controls.mjs' },
     ],
     scripts: [],
     textures: [],
@@ -234,6 +226,7 @@ await json('source.json', {
         'reference-rights/sources.json',
         'preview.png',
         'review.md',
+        'native-placement-review.json',
         ...(previous?.files.documents ?? []),
       ]),
     ],

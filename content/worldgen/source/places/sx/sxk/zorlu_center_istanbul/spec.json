@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 29.0169,
-    "latitude": 41.0667
+    "longitude": 29.016599,
+    "latitude": 41.06675
   },
-  "visualBrief": "Four tall glass towers rising from folded green roofs, retail terraces and a sunken pedestrian square, with the Raffles tower on the hotel side.",
+  "visualBrief": "Four blue-grey residential and hotel towers with pale balcony bands rise above a folded garden podium with stone paths around the open public court.",
   "size": [
-    257,
-    107.55000001192093,
-    215
+    237.2749481201172,
+    116.24295043945312,
+    344.92845153808594
   ],
   "actualBounds": {
     "min": [
-      -129,
-      -0.550000011920929,
-      -103
+      -85.40560913085938,
+      -9.242950439453125,
+      -147.57366943359375
     ],
     "max": [
-      128,
+      151.8693389892578,
       107,
-      112
+      197.3547821044922
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "origin": "Public plaza site datum"
   },
   "sourceFacts": {
     "designers": "Emre Arolat Architecture and Tabanlıoğlu Architects",
@@ -62,68 +62,72 @@
     "https://www.zorlucenter.com.tr/media/0yvnnuwp/nisan-2016.pdf#page=44",
     "https://architect-atlas.com/buildings/zorlu-center-istanbul/",
     "https://all.accor.com/hotel/A5E2/index.en.shtml",
-    "https://whc.unesco.org/en/list/0356/maps/"
+    "https://whc.unesco.org/en/list/0356/maps/",
+    "https://www.openstreetmap.org/relation/4840435",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.ds-la.studio/work/zorlu-center/",
+    "https://divisare.com/projects/286971-foster-partners-nigel-young-apple-store-zorlu"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      29.0169,
-      41.0667
+      29.016599,
+      41.06675
     ],
-    "heading": 1.032151,
+    "heading": 0.35400165450817767,
     "groundModelY": 0,
-    "source": "https://architect-atlas.com/buildings/zorlu-center-istanbul/",
+    "source": "https://emrearolat.com/project/zorlu-center-mixed-use-complex/",
     "orientationPolicy": "approximate-visualization",
-    "note": "Published complex and hotel points constrain the rough complex rotation. Individual mapped tower polygons, native terrain, public-terrace relief correspondence and live appearance remain pending."
+    "note": "Four traced tower footprints follow the named Zorlu Center campus. The landscaped retail shell leaves the north public entry, stepped plaza and central court open."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Individual tower massing positions and podium relief are reconstructed from operator maps and architect aerial views.",
-    "The model covers the four primary towers and their shared podium. Surrounding roads, branding and furnishings remain outside scope."
+    "The mapped footprints and registered aerial establish the tower and podium placement. Roof height transitions, parapets and public thresholds are visual estimates.",
+    "The modeled scope covers the four principal towers, landscaped podium, public court and exterior connections. The surrounding Metro corridors and highways use their independent map features."
   ],
   "qaCameras": [
     {
-      "name": "four-towers-and-roof",
+      "name": "four-fitted-towers-and-green-roof",
       "position": [
-        229,
-        186,
-        285
+        295,
+        145,
+        255
       ],
       "lookAt": [
-        0,
-        36,
-        0
+        34,
+        44,
+        46
       ],
-      "fov": 45
+      "fov": 47
     },
     {
-      "name": "public-bowl",
+      "name": "plaza-and-glass-pavilion",
       "position": [
-        40,
-        21,
-        104
+        37,
+        2.8,
+        45
       ],
       "lookAt": [
-        1,
         20,
-        -11
+        4,
+        73
       ],
-      "fov": 66
+      "fov": 58
     },
     {
-      "name": "greens-and-terraces",
+      "name": "lower-hotel-ramp",
       "position": [
-        -161,
-        203,
-        -200
+        170,
+        6.55,
+        120
       ],
       "lookAt": [
-        0,
-        20,
-        0
+        137,
+        -2,
+        94
       ],
-      "fov": 50
+      "fov": 51
     }
   ],
   "runtimeLodOverlay": {
@@ -135,7 +139,7 @@
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.84
+        "roughness": 0.86
       },
       "tile": {
         "slot": "roof",
@@ -145,21 +149,43 @@
       "frame": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.55,
-        "metallic": 0.28
+        "roughness": 0.62,
+        "metallic": 0.22
       },
       "planted": {
         "slot": "roof",
         "localRef": "palette:#ffffff",
-        "name": "Green podium landscape",
-        "roughness": 0.95
+        "name": "Planted podium",
+        "roughness": 0.96
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Opaque tower glazing",
-        "roughness": 0.36,
-        "metallic": 0.21
+        "name": "Tower glazing",
+        "roughness": 0.54,
+        "metallic": 0.15
+      },
+      "water": {
+        "slot": "roof",
+        "localRef": "palette:#edf5fa",
+        "name": "Terrace pool",
+        "roughness": 0.38,
+        "metallic": 0.15
+      },
+      "pavilion": {
+        "slot": "window",
+        "localRef": "palette:#c0d1d8",
+        "name": "Plaza pavilion glazing",
+        "roughness": 0.37,
+        "metallic": 0.1,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.93,
+          0.97,
+          1,
+          0.42
+        ],
+        "doubleSided": true
       }
     },
     "authoredLevels": {
@@ -169,7 +195,7 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.86
           },
           "tile": {
             "slot": "roof",
@@ -179,21 +205,43 @@
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.55,
-            "metallic": 0.28
+            "roughness": 0.62,
+            "metallic": 0.22
           },
           "planted": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Green podium landscape",
-            "roughness": 0.95
+            "name": "Planted podium",
+            "roughness": 0.96
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque tower glazing",
-            "roughness": 0.36,
-            "metallic": 0.21
+            "name": "Tower glazing",
+            "roughness": 0.54,
+            "metallic": 0.15
+          },
+          "water": {
+            "slot": "roof",
+            "localRef": "palette:#edf5fa",
+            "name": "Terrace pool",
+            "roughness": 0.38,
+            "metallic": 0.15
+          },
+          "pavilion": {
+            "slot": "window",
+            "localRef": "palette:#c0d1d8",
+            "name": "Plaza pavilion glazing",
+            "roughness": 0.37,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.93,
+              0.97,
+              1,
+              0.42
+            ],
+            "doubleSided": true
           }
         },
         "errorMeters": 2.2
@@ -204,7 +252,7 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.86
           },
           "tile": {
             "slot": "roof",
@@ -214,21 +262,43 @@
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.55,
-            "metallic": 0.28
+            "roughness": 0.62,
+            "metallic": 0.22
           },
           "planted": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Green podium landscape",
-            "roughness": 0.95
+            "name": "Planted podium",
+            "roughness": 0.96
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque tower glazing",
-            "roughness": 0.36,
-            "metallic": 0.21
+            "name": "Tower glazing",
+            "roughness": 0.54,
+            "metallic": 0.15
+          },
+          "water": {
+            "slot": "roof",
+            "localRef": "palette:#edf5fa",
+            "name": "Terrace pool",
+            "roughness": 0.38,
+            "metallic": 0.15
+          },
+          "pavilion": {
+            "slot": "window",
+            "localRef": "palette:#c0d1d8",
+            "name": "Plaza pavilion glazing",
+            "roughness": 0.37,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.93,
+              0.97,
+              1,
+              0.42
+            ],
+            "doubleSided": true
           }
         },
         "errorMeters": 1.2
@@ -239,10 +309,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6840,
-    "vertices": 13650,
-    "materials": 5,
-    "bytes": 576548,
-    "sha256": "sha256:a7c6d94a9eb34e19230f1e12d90c458758f358a7ac523ac69a3f5bf1d7aedcb8"
+    "triangles": 7190,
+    "vertices": 14538,
+    "materials": 7,
+    "bytes": 613480,
+    "sha256": "sha256:feefb6c1bce0566a7a41087ba37490fdfbfa1cff36b61eed4a49e7d1348874ae"
   }
 }

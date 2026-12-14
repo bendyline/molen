@@ -1,3 +1,3 @@
 # Tabiat Bridge
 
-Curved upper and lower pedestrian decks are carried by three branching steel piers. See [the reference record](reference-rights/sources.json) for the structure and map evidence. Native placement remains draft.
+Three branching steel piers carry the curved upper and lower pedestrian decks. The World Explorer placement follows the mapped crossing and meets the park approaches at both ends. [Model and placement review](geometry-review.md) · [Reference record](reference-rights/sources.json)

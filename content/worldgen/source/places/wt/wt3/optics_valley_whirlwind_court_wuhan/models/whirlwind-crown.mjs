@@ -1,4 +1,4 @@
-/** Whirlwind Court's rotating crown, glazed clerestory and open roof position. */
+/** Whirlwind Court's inclined lattice, glazed concourse and closed four-panel roof. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
@@ -16,18 +16,18 @@ export const surfaces = {
   },
   court: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.89 },
 };
-const silver = [0.75, 0.79, 0.78],
-  steel = [0.57, 0.63, 0.64],
-  white = [0.85, 0.88, 0.85];
+const silver = [0.73, 0.75, 0.74],
+  steel = [0.59, 0.65, 0.65],
+  white = [0.88, 0.89, 0.85];
 const concrete = [0.53, 0.54, 0.51],
-  glass = [0.13, 0.26, 0.31],
+  glass = [0.19, 0.28, 0.32],
   seat = [0.22, 0.37, 0.5];
 const mint = [0.2, 0.47, 0.35],
   blue = [0.21, 0.41, 0.52];
 const tau = 2 * Math.PI;
 const mix = (a, b, t) => a + (b - a) * t;
 const tint = (rgb, f) => rgb.map((x) => x * f);
-const ring = (a, x, z, y) => [x * Math.cos(a), y, z * Math.sin(a)];
+const ring = (a, x, z, y) => [0.843 * x * Math.cos(a), y, 0.858 * z * Math.sin(a) - 0.9];
 const radial = (a) => [Math.cos(a), 0, Math.sin(a)];
 function surface(out, key, points, dir, color) {
   const n = normalFor(...points.slice(0, 3));
@@ -44,7 +44,7 @@ function enclosure(out, segments, tier) {
       rim = (t) => ring(t, 91.2, 89.2, 2.6);
     const deck = (t) => ring(t, 84, 82, 2.6),
       low = (t) => ring(t, 79, 77, 14.8),
-      high = (t) => ring(t, 83, 81, 29.7);
+      high = (t) => ring(t, 86.1, 85.2, 32.85);
     surface(out, 'base', [grade(a), grade(b), rim(b), rim(a)], dir, concrete);
     surface(out, 'base', [rim(a), rim(b), deck(b), deck(a)], [0, 1, 0], concrete);
     surface(
@@ -77,8 +77,8 @@ function enclosure(out, segments, tier) {
       [
         ring(t, 84.15, 82.15, 2.6),
         ring(u, 84.15, 82.15, 2.6),
-        ring(u, 83.1, 81.1, 29.65),
-        ring(t, 83.1, 81.1, 29.65),
+        ring(u, 86.25, 85.35, 32.8),
+        ring(t, 86.25, 85.35, 32.8),
       ],
       dir,
       steel,
@@ -86,15 +86,18 @@ function enclosure(out, segments, tier) {
   }
 }
 function spirals(out, tier) {
-  const strips = [18, 32, 48][tier],
-    length = [4, 10, 17][tier];
+  const strips = [16, 32, 64][tier],
+    length = [3, 6, 12][tier];
+  const gates = [[0.045,8.32],[Math.PI/2,8.02],[Math.PI-0.06,10.82]];
+  const clearance = (angle) => gates.find(([gate])=>Math.cos(angle-gate)>Math.cos(0.235))?.[1] ?? 2.62;
   for (let i = 0; i < strips; i++) {
     const start = (i * tau) / strips;
-    const t0 = (i % 2) * 0.012;
+    const bottom=clearance(start+0.045);
+    const opposedBottom=clearance(start+0.22);
     const point = (r, side) => {
-      const a = start + (0.3 + t0) * r + side * (0.016 + 0.021 * r);
-      const pitch = Math.sin(3 * a + 0.3);
-      return ring(a, 82.3 + 6.8 * r, 80.3 + 6.8 * r, 8 + 24.2 * r + 2.1 * r * pitch);
+      const a = start + 0.285 * r + side * (0.0091 + 0.0032 * r);
+      const roof=34.37 + Math.sin(a)*0.96;
+      return ring(a, 84.3 + 7.2 * r, 84.2 + 7.4 * r, mix(bottom,roof,r));
     };
     for (let j = 0; j < length; j++) {
       const a = j / length,
@@ -107,18 +110,25 @@ function spirals(out, tier) {
         tint(white, 0.92 + 0.032 * (i % 4)),
       );
     }
+    if (tier === 0) continue;
+    const back = (r, side) => {
+      const a = start + 0.238 - 0.214 * r + side * 0.005;
+      return ring(a, 84.45 + 7.2 * r, 84.4 + 7.4 * r, mix(opposedBottom + 0.24,33.45,r));
+    };
+    for (let j = 0; j < length / 2; j++) {
+      const a = (2 * j) / length, b = (2 * (j + 1)) / length;
+      surface(out, 'lattice', [back(a,-1), back(a,1), back(b,1), back(b,-1)],
+        radial(start + 0.11), tint(white, 0.94));
+    }
   }
 }
 function roofPoint(a, r, yBias = 0) {
   const c = Math.cos(a),
     s = Math.sin(a);
-  const inner = [
-    Math.sign(c) * Math.sqrt(Math.abs(c)) * 37,
-    Math.sign(s) * Math.sqrt(Math.abs(s)) * 47,
-  ];
-  const distortion = 2.2 * Math.sin(a * 3 + 0.3);
-  const y = 34.3 + 7.8 * Math.sin(Math.PI * r * 0.86) + distortion * r + yBias;
-  return [mix(inner[0], 89.4 * c, r), y, mix(inner[1], 87.4 * s, r)];
+  const inner = [4.0 + Math.sign(c) * Math.sqrt(Math.abs(c)) * 30.5,
+    -6.85 + Math.sign(s) * Math.sqrt(Math.abs(s)) * 35.1];
+  const y = 40.2 - 5.85 * r + 10.4 * r * (1 - r) + 0.96 * s * r + yBias;
+  return [mix(inner[0], 77.55 * c, r), y, mix(inner[1], 78.9 * s - 1.9, r)];
 }
 function crown(out, segments, rows, tier) {
   for (let i = 0; i < segments; i++) {
@@ -155,19 +165,35 @@ function crown(out, segments, rows, tier) {
         );
     }
   }
-  for (const sign of [-1, 1]) {
-    const point = (x, z) => [x, 35 + 3.6 * (1 - (x * x) / (40 * 40)), sign * z];
-    const n = [3, 9, 20][tier];
+  const ribs = [16,32,64][tier];
+  for (let i=0;i<ribs;i++) {
+    const around=0.285+i*tau/ribs;
+    const pieces=tier===2?5:3;
+    for (let j=0;j<pieces;j++) {
+      const r=1-0.64*j/pieces,s=1-0.64*(j+1)/pieces;
+      const edge=(t,side)=>roofPoint(around+0.29*(1-t)+side*(0.009*t+0.004),t,0.135);
+      surface(out,'lattice',[edge(r,-1),edge(r,1),edge(s,1),edge(s,-1)],[0,1,0],white);
+    }
+  }
+  for (let panel = 0; panel < 4; panel++) {
+    const edges = [-43.25,-25.5,4.0,29.0,50.65];
+    const start = edges[panel] + 0.14, end = edges[panel + 1] - 0.14;
+    const point = (x, f) => [x, 45.7 - 2.62 * f * f, -6.9 + 38.45 * f];
+    const n = [2, 6, 10][tier];
     for (let i = 0; i < n; i++) {
-      const x = -39 + (78 * i) / n,
-        u = -39 + (78 * (i + 1)) / n;
+      const a = -1 + 2 * i / n, b = -1 + 2 * (i + 1) / n;
       surface(
         out,
         'silver',
-        [point(x, 40), point(u, 40), point(u, 52), point(x, 52)],
+        [point(start,a),point(end,a),point(end,b),point(start,b)],
         [0, 1, 0],
-        tint(white, 0.92 + 0.028 * (i % 4)),
+        tint(silver, 0.91 + 0.023 * panel),
       );
+      if (tier > 0 && panel < 3) {
+        const lower=([x,y,z])=>[x,y-0.36,z];
+        const left=point(end,a),right=point(end,b);
+        surface(out,'lattice',[left,right,lower(right),lower(left)],[1,0,0],steel);
+      }
     }
   }
 }
@@ -209,13 +235,47 @@ function lines(out, tier) {
   box(out, 'court', [-0.028, 2.64, -6.4], [0.028, 2.67, 6.4], white);
   box(out, 'lattice', [-6.1, 2.67, -0.03], [6.1, 3.57, 0.03], steel);
 }
+
+function publicApproaches(out, tier) {
+  box(out,'base',[-76.16,4.89,-4.9],[-69.2,5.415,13.45],concrete);
+  box(out,'base',[69.08,0,-13.6],[82.8,2.6,18.0],concrete);
+  box(out,'base',[-17.6,0,69.08],[17.6,2.58,80.15],concrete);
+  if (tier>0) {
+    box(out,'lattice',[-73.95,10.48,-4.5],[-69.2,10.83,16.5],white);
+    box(out,'lattice',[69.2,8.04,-9.6],[73.6,8.33,11.65],white);
+    box(out,'lattice',[-12.7,7.75,69.95],[12.7,8.04,74.4],white);
+  }
+  const steps = [2,5,11][tier];
+  for (let i=0; i<steps; i++) {
+    const a = i/steps, b = (i+1)/steps;
+    box(out,'base',[-18.8,-0.18,80.15+13.0*a],[18.8,mix(2.58,-0.13,a),80.15+13.0*b],concrete);
+    box(out,'base',[82.8+9.8*a,-0.47,-13.6],[82.8+9.8*b,mix(2.60,-0.39,a),18.0],concrete);
+  }
+  for (const port of [
+    { z0:71.6, x0:-12.5, x1:12.5, sill:2.58, top:7.78, side:0 },
+    { z0:-9.4, x0:70.6, x1:70.6, sill:2.6, top:8.07, side:1 },
+    { z0:-4.4, x0:-70.7, x1:-70.7, sill:5.415, top:10.515, side:-1 },
+  ]) {
+    const dir=port.side===0?[0,0,1]:[port.side,0,0];
+    const loc=(t,y)=>port.side===0?[mix(port.x0,port.x1,t),y,port.z0]:[port.x0,y,port.z0+20.9*t];
+    surface(out,'glass',[loc(0,port.sill),loc(1,port.sill),loc(1,port.top),loc(0,port.top)],dir,tint(glass,0.73));
+    if (tier===0) continue;
+    const count=tier===2?12:5;
+    for (let i=0;i<=count;i++) {
+      const a=i/(count+1),b=a+0.006;
+      const face=(p)=>p.map((coordinate,index)=>coordinate+0.055*dir[index]);
+      surface(out,'lattice',[loc(a,port.sill),loc(b,port.sill),loc(b,port.top),loc(a,port.top)].map(face),dir,white);
+    }
+  }
+}
 function build(out, tier) {
   const segments = [14, 32, 76][tier];
   enclosure(out, segments, tier);
   spirals(out, tier);
   crown(out, segments, [2, 5, 10][tier], tier);
-  seating(out, segments, [2, 9, 16][tier]);
+  seating(out, segments, [1, 4, 10][tier]);
   lines(out, tier);
+  publicApproaches(out,tier);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

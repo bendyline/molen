@@ -1,22 +1,9 @@
-# Tianjin Binhai Library geometry review
+# Tianjin Binhai Library model and placement review
 
-The park and concourse views identify both eye openings and the repeated horizontal bands. The lower cameras check the sphere and pale stepped shelves visible through the opening. Geometry remains readable in the simplified skyline tier.
+MVRDV and TUPDI completed the library in 2017. The east park-side eye spans about half the louvered façade. The smaller west eye serves the covered cultural gallery. The completed photographs show charcoal-blue horizontal metal blades and dark mullions around clear glass. They also show the white 21 m auditorium sphere and bright shelf contours. The revised model includes both glazed vestibules, the round elevated skylight and the two recessed roof courts. [MVRDV completed project](https://mvrdv.com/projects/246/tianjinbinhai-library) [TUPDI floor plans, elevations and photography](https://www.gooood.cn/en/tianjin-binhai-public-library-by-mvrdv-and-tianjin-urban-planning-and-design-institute.htm)
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors, geometry shading and approximate glass opacity. Molen browser lighting and native Earth grade remain pending.
+The registered library footprint is 105.39 by 55.71 m. Its geometry follows the georeferenced roof and the east ground edge of the source polygon. The cultural complex is mapped as one geometry, so two explicit cuts replace only the library volume and its west threshold bay. The adjacent roof cells follow the site image and gmp’s published 30 m umbrella structure. The Art Museum, Science Museum, theater and remaining gallery are independently visible in the native scene. [gmp Cultural Center and Museum](https://www.gmp.de/en/projects/3230/tianjin-binhai-cultural-center-and-museum) [Esri aerial service](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 7,296 triangles. Byte-exact regeneration passed. `sha256:7483cafbcc73494650cac8b331583b1401d583287d32125e1cf634dc84263859`. |
-| Imported model | Molen hash verification passed. `sha256:85b55a61b4b2009e3a637d136461ca8a580056787aebec412ebe323663346714`. |
-| Skyline | 980 triangles. File hash and budget verified. `sha256:dad8dc4058e0aa8bf0af57ba5fb9e9336dc35b7ef1aaadeb2669db94835b33a7`. |
-| District | 3,420 triangles. File hash and budget verified. `sha256:e9033580ad47b1fc49b025db799644827c40dbca94a55cf35836ba058708ab2a`. |
-| Street | 7,296 triangles. File hash and budget verified. `sha256:22cb87fd2a569814965c024eaeeb83688130463ed411b558a18ce2a7b8ee1944`. |
-| Closeup | 7,296 triangles. File hash and budget verified. `sha256:22cb87fd2a569814965c024eaeeb83688130463ed411b558a18ce2a7b8ee1944`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:1d77ed48ac4ce12ba817854825bcef1740c5bc6cf7e012d54457f9ef708ddbd8`. |
+The model sits at a 2.30 m scene datum. The regional bare-earth range around the two thresholds is 2.1–2.6 m, and the photographs show flush paved approaches. The bounded terrain grid joins each threshold to surrounding native elevations. Local landcover records replace the source recreation-ground cover on the library floor and immediate paving. [GEDTM30 ground product](https://doi.org/10.5281/zenodo.15645631)
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
-
-The named Binhai library amenity node fixes the draft anchor and identifies the library within the larger arts complex. The relative library and cultural center locations inform the provisional southern frontage. The individual outline, exact bearing and grade remain pending.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+Five settled local views and a joint view with the separate Art Museum are recorded in [native-placement-review.json](native-placement-review.json). The records identify the exact model, placement and terrain inputs.

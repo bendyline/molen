@@ -17,7 +17,7 @@ const id = basename(dir);
 const sourcePath = `content/worldgen/source/places/kr/kr4/${id}`;
 const assetId = `molen.worldgen.structure.${id}`;
 const check = process.argv.includes('--check');
-const { title, category = 'museum', wikidataId, module, anchor, heading, headingBasis, brief, facts, limits, cameras, mapSource } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
+const { title, category = 'museum', wikidataId, module, anchor, heading, headingBasis, brief, facts, limits, cameras, mapSource, elevationMeters } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
   { name: 'skyline', fn: buildSkyline, export: 'buildSkyline', cap: 1000, errorMeters: 3.2 },
@@ -41,6 +41,8 @@ const mesh = builder.finalize();
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const review = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
+const reviewed = review?.status === 'approved-preview' && review.sourceHash === sha256;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const shared = materials.flatMap((material) => (material.sharedSurface ? [material.sharedSurface] : []));
@@ -52,7 +54,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert.equal(min[1], -6, 'Keep the bowl footings embedded below the playing-field datum');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -80,12 +82,12 @@ await json('spec.json', {
   geometrySource: 'Original deterministic exterior based on the architect dimensions and credited views.',
   materialMethod: 'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared, referencePages: references.references.map(({ url }) => url),
-  geographicProposal: { status: 'draft', anchor, heading, groundModelY: 0, source: mapSource, note: headingBasis },
+  geographicProposal: { status: reviewed ? 'preview' : 'draft', anchor, heading, groundModelY: 0, source: mapSource, note: headingBasis, ...(reviewed ? { elevationMeters } : {}) },
   runtimeLodOverlay: {
     level: 'skyline', module: `${sourcePath}/models/${module}`, export: levels[0].export, errorMeters: levels[0].errorMeters, surfaces,
     authoredLevels: Object.fromEntries(levels.slice(1).map(({ name, export: fn, errorMeters }) => [name, { export: fn, errorMeters, surfaces }])),
   },
-  fidelityTarget: 'medium-fi', fidelityStatus: 'pending', limitations: limits, qaCameras: cameras,
+  fidelityTarget: 'medium-fi', fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending', limitations: limits, qaCameras: cameras,
   importOptions: { optimize: false },
   mesh: { triangles: mesh.triangleCount, vertices: mesh.vertexCount, materials: materials.length, bytes: bytes.length, sha256 },
 });
@@ -107,7 +109,7 @@ await json('source.json', {
     models: [{ path: master, assetId, output: structureAssetPathFromSource(sourcePath), pipeline: 'import', sha256 }],
     generators: [{ id: 'master', path: 'models/generate.mjs' }, { id: 'geometry', path: `models/${module}` }],
     scripts: [], textures: [], sounds: [],
-    documents: [...new Set(['README.md', 'reference-rights/sources.json', 'preview.png', 'review.md', 'map-frame.json', ...(previous?.files.documents ?? [])])],
+    documents: [...new Set(['README.md', 'reference-rights/sources.json', 'preview.png', 'review.md', 'map-frame.json', ...(reviewed ? ['native-placement-review.json'] : []), ...(previous?.files.documents ?? [])])],
   },
 });
 console.log(`${id}: ${mesh.triangleCount} master triangles, ${sha256}`);

@@ -1,22 +1,18 @@
-# Gaddafi Stadium geometry review
+# Gaddafi Stadium model and placement review
 
-The high views show the green cricket oval and its capped pavilion ends. The field-side view shows the glazed pavilion and tiered stands. Four floodlights, the two main end masses and the open field remain visible through the four levels.
+Approved for medium-fi preview on 2026-12-11. Five settled World Explorer views cover the sports district, the complete oval, the Jinnah End from field level, and the north and west approaches. [Preview](preview.png) · [Signed review](native-placement-review.json)
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The 2025 references show green lower seating, pale upper seating, red-brown exterior masonry, muted gray-green glazing and cool white floodlight frames. The model keeps those distinctions across distance and uses the shared concrete, masonry, metal and roof surfaces where their material pattern reads at street level. Stripes across the modeled outfield follow the mowing pattern. [Overhead photo](https://www.bhaskarenglish.in/sports/cricket/news/lahore-gaddafi-stadium-renovation-champions-trophy-2025-ready-confirms-pcb-pakistan-cricket-board-134425697.html) · [PCB construction photographs](https://cricketpakistan.com.pk/en/news/detail/watch-pcb-reveals-upgraded-gaddafi-stadium-ahead-of-champions-trophy-2) · [Six floodlight poles](https://www.dawn.com/news/1887242)
+
+The placement sits at `[74.3334604, 31.5133808]` with heading `0.1767089089` rad and datum `213.30 m`. The long axis follows the wicket strip toward Jinnah End. The cutout replaces 19 native bowl or pavilion features across four level-15 tiles and preserves 401 other tile records, including the separate Pakistan Cricket Board office. The road circle and adjoining sports venues retain their mapped positions. [OpenStreetMap stadium](https://www.openstreetmap.org/way/172700971) · [Registered imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9)
+
+The uncorrected terrain ranged from 211.05 to 236.66 m across the ring promenade. The independent bare-earth range was 214.94 to 216.56 m. A bounded correction seats the field and foundations and leaves the surrounding playing grounds outside its blend. Settled ground below the field measures 213.140 to 213.144 m. A traced bowl patch clears inferred trees, and six concrete aprons follow the photographed exterior paths. [GEDTM30 terrain](https://doi.org/10.5281/zenodo.15645631)
+
+The separate native gate roofs use simplified map geometry, and the field-level capture shows a small ground scatter prop near the turf edge. The pavilions, gate recesses, deck seating and light racks use medium-fi proportions derived from mapped geometry and public daylight photos.
 
 | Check | Evidence |
 | --- | --- |
-| Source master | 7,810 triangles. Byte-exact regeneration passed. `sha256:d1a8be2c395167de1732d3ca8ba93ca06dd662b0965de6c26fc8e1937de69cc5`. |
-| Imported model | Molen hash verification passed. `sha256:6e039dc8f3b543ad7517f4d35e196ff95142eb3a83daa88c499b5172a0d9cb41`. |
-| Skyline | 828 triangles. File hash and budget verified. `sha256:84686119599f902ce0c6a8971a9eb6617728fa11b5ac138e2703cec22bbeb496`. |
-| District | 3,528 triangles. File hash and budget verified. `sha256:d9281ee27ef82bb5169d0ccb64147b6a7518336d7f0f46690a126b4cb48aed94`. |
-| Street | 7,810 triangles. File hash and budget verified. `sha256:dca7363d26d577a661a78e11c133642046c305007c167a251eb5018f630f87d7`. |
-| Closeup | 7,810 triangles. File hash and budget verified. `sha256:dca7363d26d577a661a78e11c133642046c305007c167a251eb5018f630f87d7`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:36a578ad2d662fcec1dd709c794c5b7ec5eafee6f1fb8033896db21e06336f4b`. |
-
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
-
-The named OpenStreetMap stadium way supplies the draft center. PCB and March 2025 drone imagery document the updated pavilions and open bowl. A separate PITB venue-side point informs the draft axis. Exact pavilion azimuth, outline and terrain require native fit.
-
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+| Source | 10,002 triangles. Byte-exact regeneration passed. `sha256:2bd973a4e542212dbe86bd0e2d05b7e4dcd4bdc75e287819f3ea6cfc55656b6e` |
+| Runtime master | Import and file hash verified. `sha256:6ffa6c52e8c98cbec4bd634ced840374bb2bdc636ecf19a9a83d313d66f94994` |
+| Detail levels | 982 skyline, 3,945 district, 10,002 street and 10,002 closeup triangles. Every captured variant matches the corresponding production file. |
+| Portable scene | Validated and ran for 30 ticks. `sha256:5a32be21d6c25c09f7b453c7e46c145b0ffeda7bc7e148a1a1f04d049a160f62` |

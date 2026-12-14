@@ -1,136 +1,274 @@
-/** Original Domlur public-centre exterior, including the open portal and solar terrace. */
+/** Domlur's long road-facing concrete colonnade and raised solar terrace. */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import {
+  box,
+  prism,
+  quad,
+} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.78 },
+  concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.8 },
+  plinth: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.82 },
   brick: { slot: 'trim', graph: 'brick', roughness: 0.83 },
-  metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.54, metallic: 0.25 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.86 },
+  metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.58, metallic: 0.25 },
+  timber: { slot: 'trim', graph: 'wood_vertical', roughness: 0.72 },
+  roof: { slot: 'roof', graph: 'membrane', roughness: 0.82 },
   glass: {
     slot: 'window',
     localRef: 'palette:#ffffff',
-    name: 'Opaque blue-gray architectural glazing',
-    roughness: 0.39,
+    name: 'Recessed blue-gray Domlur glazing',
+    roughness: 0.36,
+    metallic: 0.18,
   },
 };
-const concrete = rgb('c8c7c1');
-const bright = rgb('dbd9d0');
-const gray = rgb('93938b');
-const roof = rgb('797e7a');
-const blue = rgb('637e8a');
-const dark = rgb('3b4b50');
-const warm = rgb('a57460');
-const tile = rgb('9c644f');
-const glass = ['557884', '6e8a92', '57717c', '829b9d', '426371'].map(rgb);
 
-function curtain(out, lo, hi, zMin, zMax, divisions, detail) {
-  const [x0, y0] = lo,
-    [x1, y1] = hi;
-  const dx = (x1 - x0) / divisions;
-  for (let i = 0; i < divisions; i++) {
-    const x = x0 + i * dx;
-    box(out, 'glass', [x + 0.03, y0, zMin], [x + dx - 0.03, y1, zMax], glass[i % glass.length]);
-    if (detail) beam(out, 'metal', [x, y0, zMax + 0.015], [x, y1, zMax + 0.015], 0.11, 0.096, gray);
-  }
-  if (detail >= 2)
-    for (const g of [0.37, 0.71]) {
-      const y = y0 + (y1 - y0) * g;
-      beam(out, 'metal', [x0, y, zMax + 0.06], [x1, y, zMax + 0.06], 0.08, 0.07, gray);
-    }
+const concrete = rgb('c4c5c2');
+const white = rgb('dfded7');
+const taupe = rgb('929086');
+const plinth = rgb('515355');
+const brick = rgb('a25e41');
+const metal = rgb('9a9d98');
+const timber = rgb('94613e');
+const roof = rgb('9b9c96');
+const solar = rgb('293641');
+const glazing = ['486369', '516870', '40585e', '587176', '42595f'].map(rgb);
+const columns = [
+  -34, -29.8, -27.85, -22, -18.05, -14.1, -12.1, -6.15, -2.2, -0.24, 1.7, 7.8, 13.7, 17.65, 21.7,
+  27.1, 33.8,
+];
+const ground = [
+  [-34.77, -13.15],
+  [34.83, -7.02],
+  [34, 10.2],
+  [-34.18, 10.2],
+];
+const rearAt = (x) => -13.15 + (x + 34.77) * 0.08807;
+
+function rearBlock(out, slot, a, b, front, base, top, color) {
+  prism(
+    out,
+    slot,
+    [
+      [a, rearAt(a)],
+      [b, rearAt(b)],
+      [b, front],
+      [a, front],
+    ],
+    base,
+    top,
+    color,
+  );
 }
 
-function screen(out, detail) {
+function glazingGrid(out, left, right, floor, top, depth, bays, rows, detail) {
+  const w = (right - left) / bays;
+  const h = (top - floor) / rows;
+  for (let bay = 0; bay < bays; bay++) {
+    const a = left + bay * w;
+    const b = a + w;
+    for (let row = 0; row < rows; row++) {
+      const y = floor + h * row;
+      const tone = glazing[(bay * 3 + row + Math.round(left + 35)) % glazing.length];
+      quad(
+        out,
+        'glass',
+        [[a, y, depth], [b, y, depth], [b, y + h, depth], [a, y + h, depth]],
+        [0, 0, 1],
+        tone,
+      );
+    }
+    if (detail)
+      box(out, 'metal', [a - 0.032, floor, depth], [a + 0.032, top, depth + 0.048], metal);
+  }
+  if (!detail) return;
+  for (let j = 1; j < rows; j++) {
+    const y = floor + j * h;
+    box(out, 'metal', [left, y - 0.034, depth], [right, y + 0.034, depth + 0.061], metal);
+  }
+}
+
+function balcony(out, a, b, depth, detail) {
+  const floor = 8.35;
+  box(out, 'concrete', [a, floor - 0.37, depth - 1.64], [b, floor, depth], white);
+  box(out, 'metal', [a, floor + 1.06, depth - 0.1], [b, floor + 1.105, depth - 0.05], metal);
+  const spacing = detail >= 2 ? 0.31 : 0.87;
+  if (!detail) return;
+  const count = Math.ceil((b - a) / spacing);
+  for (let i = 1; i < count; i++) {
+    const x = a + (i * (b - a)) / count;
+    box(
+      out,
+      'metal',
+      [x - 0.018, floor + 0.02, depth - 0.096],
+      [x + 0.018, floor + 1.06, depth - 0.056],
+      metal,
+    );
+  }
+}
+
+function portal(out, detail) {
+  box(out, 'concrete', [-34.18, 10.74, 7.84], [34.05, 11.55, 10.22], concrete);
+  for (const x of columns) {
+    box(out, 'concrete', [x - 0.29, -0.76, 7.92], [x + 0.29, 11.55, 10.22], concrete);
+  }
   if (!detail) {
-    box(out, 'brick', [-15.26, 0.43, 14.04], [-7.01, 4.6, 14.43], warm);
+    box(out, 'glass', [-33.6, 0.95, 7.77], [7.7, 7.18, 7.88], glazing[0]);
+    box(out, 'concrete', [-33.6, 7.98, 7.53], [7.7, 8.35, 9.17], white);
+    box(out, 'timber', [-33.6, 8.35, 6.36], [7.7, 10.65, 6.58], timber);
+    box(out, 'glass', [7.82, 1.0, 7.43], [33.79, 10.65, 7.55], glazing[2]);
+    for (const [a, b] of [[13.95, 17.35], [21.95, 26.85]]) {
+      box(out, 'concrete', [a, 1.02, 7.58], [b, 5.9, 8.12], white);
+    }
     return;
   }
-  const columns = [0, 6, 10, 15][detail];
-  const rows = [0, 5, 7, 9][detail];
-  const left = -15.25,
-    right = -7.0,
-    bottom = 0.48,
-    top = 4.62;
-  const dx = (right - left) / columns;
-  const dy = (top - bottom) / rows;
-  box(out, 'glass', [left, bottom, 12.93], [right, top, 13.09], dark);
-  for (let i = 0; i < rows; i++) {
-    const y = bottom + i * dy;
-    box(out, 'brick', [left, y, 14.06], [right, y + dy * 0.45, 14.39], tile);
-    for (let j = 0; j < columns; j++) {
-      const x = left + j * dx + (i % 2) * dx * 0.12;
+  for (let i = 0; i < columns.length - 1; i++) {
+    const a = columns[i] + 0.32;
+    const b = columns[i + 1] - 0.32;
+    const isDoor = i === 3 || i === 11;
+    if (i < 11) {
+      glazingGrid(
+        out,
+        a,
+        b,
+        isDoor ? 3.45 : 0.95,
+        7.16,
+        7.88,
+        detail ? 3 : 1,
+        detail ? 5 : 1,
+        detail,
+      );
+      box(out, 'metal', [a, 7.15, 7.7], [b, 7.99, 7.88], rgb('727673'));
+      box(out, 'timber', [a, 8.35, 6.36], [b, 10.65, 6.58], timber);
+      balcony(out, a, b, 9.17, detail);
+    } else if ([11, 13, 15].includes(i)) {
+      glazingGrid(
+        out,
+        a,
+        b,
+        isDoor ? 3.35 : 1.48,
+        10.6,
+        7.55,
+        detail ? 3 : 1,
+        detail ? 5 : 1,
+        detail,
+      );
+      box(out, 'concrete', [a, 6.52, 7.6], [b, 6.86, 9.07], white);
+    } else {
+      box(out, 'concrete', [a, 1.02, 7.35], [b, 5.9, 8.12], white);
+      glazingGrid(out, a, b, 6.45, 10.6, 7.45, detail ? 2 : 1, detail ? 3 : 1, detail);
+    }
+  }
+}
+
+function doors(out, detail) {
+  for (const [x, halfWidth, front, stairBase, main] of [
+    [-19.55, 1.83, 8.02, 0.6, true],
+    [12.08, 1.28, 7.7, 0.81, false],
+  ]) {
+    const a = x - halfWidth;
+    const b = x + halfWidth;
+    const y = 0.96;
+    box(out, 'plinth', [a - 0.28, -1.08, front - 0.17], [b + 0.28, y, 10.83], plinth);
+    const count = main ? 2 : 1;
+    for (let j = 0; j < count; j++) {
+      const newHeight = y - ((j + 1) * (y - stairBase)) / (count + 1);
       box(
         out,
-        'brick',
-        [x, y + dy * 0.448, 14.06],
-        [Math.min(x + dx * 0.58, right), y + dy, 14.39],
-        warm,
+        'plinth',
+        [a - 0.31, -0.75, 10.82 + j * 0.31],
+        [b + 0.31, newHeight, 11.14 + j * 0.31],
+        plinth,
+      );
+    }
+    box(out, 'timber', [a, y, front - 0.08], [b, 3.38, front + 0.09], timber);
+    const panes = detail ? 4 : 2;
+    for (let pane = 0; pane < panes; pane++) {
+      const w = (b - a) / panes;
+      const low = a + pane * w + 0.06;
+      box(
+        out,
+        'glass',
+        [low, y + 0.17, front + 0.09],
+        [low + w - 0.12, 3.22, front + 0.115],
+        glazing[0],
+      );
+    }
+    if (!main) continue;
+    box(out, 'metal', [a - 1.56, 3.46, 7.88], [b + 1.15, 3.64, 11.46], plinth);
+    const ties = detail >= 2 ? [-2.91, -0.5, 1.94] : [-2.8, 1.8];
+    for (const toe of ties) {
+      beam(out, 'metal', [x + toe, 6.72, 8.0], [x + toe, 3.63, 11.39], 0.036, 0.036, metal);
+    }
+  }
+}
+
+function sideAndRoof(out, detail) {
+  rearBlock(out, 'concrete', -34.2, 33.88, 6.31, 0.84, 7.94, taupe);
+  rearBlock(out, 'concrete', -34.2, 33.88, 6.21, 7.94, 11.21, white);
+  rearBlock(out, 'roof', -34.25, 33.91, 7.84, 11.17, 11.49, roof);
+  rearBlock(out, 'concrete', 15.7, 33.9, 6.1, 11.2, 12.05, white);
+  box(out, 'concrete', [-34.59, 7.92, -11.98], [-28.4, 8.29, 7.35], white);
+  box(out, 'brick', [-34.2, 0.9, 4.48], [-32.48, 8, 6.29], brick);
+  box(out, 'concrete', [-34.4, 2.51, -10.2], [-34, 3.22, -5.88], white);
+  box(out, 'glass', [-34.44, 2.67, -9.95], [-34.04, 3.09, -6.12], glazing[3]);
+  if (detail) {
+    for (const x of [-30.4, -23.61, -17.44, -10.01, -1.15, 5.3, 13.6, 22.6, 30.3]) {
+      const z = rearAt(x);
+      beam(
+        out,
+        'metal',
+        [x - 0.9, 5.36, z - 0.035],
+        [x + 0.68, 5.36, rearAt(x + 0.68) - 0.035],
+        0.56,
+        0.13,
+        metal,
       );
     }
   }
-}
-
-function frame(out) {
-  for (const z of [4.9, 13.95]) {
-    box(out, 'concrete', [-15.98, -0.18, z - 1.02], [-14.23, 16.62, z + 1.17], bright);
-    box(out, 'concrete', [14.02, -0.18, z - 1.02], [15.97, 16.62, z + 1.15], bright);
-    box(out, 'concrete', [-15.98, 15.19, z - 1.05], [15.97, 17.2, z + 1.21], bright);
-  }
-  for (const x of [-14.79, 14.83])
-    box(out, 'concrete', [x - 0.58, 15.25, 5], [x + 0.58, 17.17, 14.55], concrete);
-}
-
-function solar(out, detail) {
-  box(out, 'roof', [-12.2, 18.35, -16.6], [12.67, 18.7, 4.7], roof);
-  const columns = detail ? 7 : 4;
-  for (let i = 0; i < columns; i++) {
-    const x = -11.5 + (i * 22.5) / (columns - 1);
-    box(out, 'glass', [x - 1.31, 18.7, -15.91], [x + 1.31, 19.6, 3.63], i % 2 ? dark : blue);
-    if (detail) beam(out, 'metal', [x, 18.6, -16.35], [x, 19.01, 3.9], 0.14, 0.15, gray);
-  }
+  box(out, 'concrete', [-13.15, 11.43, -6.37], [3.8, 15.88, -1.7], white);
   for (const [x, z] of [
-    [-11.1, 3.55],
-    [11.15, 3.55],
-    [-11.1, -15.3],
-    [11.15, -15.3],
-  ])
-    beam(out, 'metal', [x, 16.62, z], [x, 18.46, z], 0.24, 0.26, gray);
+    [-15.9, -7.65],
+    [-15.9, 6.08],
+    [-7.45, 6.08],
+    [0.9, 6.08],
+    [9.2, 6.08],
+    [17.55, 6.08],
+    [22.55, -7.65],
+    [22.55, 6.08],
+  ]) {
+    box(out, 'metal', [x - 0.09, 11.48, z - 0.09], [x + 0.09, 14.91, z + 0.09], metal);
+  }
+  box(out, 'roof', [-16.5, 14.76, -8.25], [23.15, 14.99, 6.72], roof);
+  const rows = detail ? 7 : 3;
+  for (let i = 0; i < rows; i++) {
+    const z = -7.95 + (i * 14.35) / rows;
+    const width = 13.6 / rows;
+    box(out, 'glass', [-15.95, 15.01, z], [22.67, 15.14, z + width], solar);
+    if (detail < 2) continue;
+    for (const x of [-10.3, -4.9, 0.58, 6.12, 11.6, 17.1]) {
+      box(out, 'metal', [x, 15.14, z], [x + 0.035, 15.155, z + width], metal);
+    }
+  }
 }
 
 function buildBic(out, detail) {
-  box(out, 'concrete', [-16.4, -0.48, -23.45], [16.4, 0.36, 17.8], gray);
-  box(out, 'concrete', [-15.3, 0.35, -22.65], [15.1, 5.02, 11.1], concrete);
-  box(out, 'concrete', [-15.3, 4.75, -22.6], [5.53, 15.96, 10.6], concrete);
-  box(out, 'concrete', [6.3, 4.72, -21.4], [14.96, 15.96, 3.65], concrete);
-  box(out, 'brick', [-14.96, 5.1, -12.47], [-8.37, 14.1, 7.35], warm);
-  box(out, 'roof', [-14.91, 15.88, -22.53], [14.97, 16.55, 12.09], roof);
-  frame(out);
-  screen(out, detail);
-  curtain(out, [-6.95, 0.55], [14.3, 5.18], 13.44, 13.58, detail ? 9 : 5, detail);
-  curtain(out, [-13.55, 10.75], [10.05, 15.41], 11.35, 11.54, detail ? 8 : 5, detail);
-  curtain(out, [4.1, 6.44], [13.84, 10.38], 4.76, 4.97, detail ? 5 : 3, detail);
-  curtain(out, [-7.48, 6.44], [2.55, 10.33], 8.38, 8.58, detail ? 5 : 3, detail);
-  box(out, 'concrete', [-14.25, 5.03, 6.35], [14.65, 5.56, 13.7], bright);
-  box(out, 'concrete', [-11.5, 10.28, 6.35], [13.91, 10.85, 12.93], bright);
-  box(out, 'concrete', [-14.09, 15.42, 9.5], [14.7, 16.04, 13.44], concrete);
-  box(out, 'glass', [-13.9, 5.57, 13.76], [13.45, 6.51, 13.89], blue);
-  box(out, 'glass', [-11.3, 10.87, 12.98], [13.78, 11.75, 13.08], blue);
-  for (const [y, z, a, b] of [
-    [6.5, 13.92, -13.9, 13.49],
-    [11.75, 13.11, -11.3, 13.79],
-  ])
-    beam(out, 'metal', [a, y, z], [b, y, z], 0.085, 0.083, gray);
-  for (const z of [-17.2, -11.1, -4.99, 1.12]) {
-    box(out, 'glass', [15.04, 1.8, z - 2.01], [15.2, 4.17, z + 2.05], dark);
-    if (detail) box(out, 'glass', [15.05, 7.72, z - 0.93], [15.2, 10.84, z + 1.0], blue);
-  }
-  if (detail >= 2)
-    for (const x of [-12, -8, -4, 0, 4, 8, 12]) {
-      beam(out, 'metal', [x, 5.58, 13.87], [x, 6.5, 13.87], 0.085, 0.08, gray);
-      if (x >= -8) beam(out, 'metal', [x, 10.88, 13.08], [x, 11.75, 13.08], 0.084, 0.08, gray);
-    }
-  solar(out, detail);
+  prism(out, 'plinth', ground, -1.22, 0.95, taupe);
+  sideAndRoof(out, detail);
+  portal(out, detail);
+  doors(out, detail);
+  quad(
+    out,
+    'plinth',
+    [
+      [-33.45, 0.48, 10.22],
+      [-21.82, 0.55, 10.22],
+      [-21.82, 0.54, 12.3],
+      [-33.45, 0.43, 12.3],
+    ],
+    [0, 1, 0],
+    rgb('81827b'),
+  );
 }
 
 export const buildSkyline = (out) => buildBic(out, 0);

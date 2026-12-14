@@ -1,5 +1,9 @@
 # T-Hub 2.0
 
-An exterior model of the Phase II incubator with deep stepped office cantilevers, a glazed base and a pale checker-panel skin over recessed windows.
+The completed Phase II incubator has two near-full-length silver office cantilevers over a recessed blue-gray glazed core. The model includes the planted terrace between the two bands, the patterned reception forecourt and its two short ramps, and the sheltered northern event court. [ASURE with Space Group](https://asure.in/projects/t-hub) [Cérge access guide](https://www.cerge.app/inclusive-venues/t-hub/access-guide)
 
-Run `node content/worldgen/source/places/te/tep/t_hub_2_hyderabad/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+The placement follows the mapped Raidurg building at Plot 1/C on Knowledge City Road. Adjacent T-Works and Sattva Knowledge City are independently located. [T-Hub](https://www.t-hub.co/contact-us) [Startup Telangana](https://startup.telangana.gov.in/locations/t-hub-phase-2-and-t-works/)
+
+- [Geometry review](review.md)
+- [Native placement review](native-placement-review.json)
+- [Reference attribution](reference-rights/sources.json)

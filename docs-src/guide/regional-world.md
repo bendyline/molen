@@ -135,6 +135,13 @@ scrub of mainland Africa stood before. The mainland's savannas gain baobabs and 
 euphorbias, its xeric scrub the euphorbias. Their `taxa` give a mapped baobab, boab, bottle tree
 or tree euphorbia anywhere its form.
 
+RESOLVE files the Gangetic plains and the East Deccan (ecoregions 228, 238 and 287) as tropical
+moist forest, but they are monsoon country: moist deciduous forest where any is left, and otherwise
+farmland, village groves and avenues of mango, neem, peepal and jamun 10–20 m tall. Their habitat
+(`south_asian_monsoon`) plants South Asian avenue evergreens and seasonally dry broadleaves with a
+few taller canopy trees, where the rest of Indomalaya's moist forest has a rainforest's 24 m canopy,
+35 m emergents and forest palms; Delhi's thorn woodland (`aravalli_thorn`) is its drier neighbour.
+
 Each of the 189 plant forms has a base, spreading, and slender preset, available in
 every applicable habitat and crop rule. Optional `shapeSeed` varies branch/frond arrangements,
 crown contours and stem profiles independently of the placement seed. Dimensions, crown height,
@@ -354,10 +361,20 @@ crop tags; bare desert does not imply an irrigated oasis.
 
 Scatter rules may require `nearWater: { maxDistance, classes? }`. This gates placement against
 mapped water at the exclusion raster's resolution; it does not infer groundwater or tides.
-Water polygons preserve dry island holes. Mangroves in an ecological coastal envelope require
-nearby mapped water for generic forest/scrub, or mapped wetland/mangrove land cover. Riparian
-populations use mapped river/lake proximity and gentler slopes. Missing water data can therefore
-underpopulate a real habitat instead of planting wetland trees far inland.
+Water polygons preserve dry island holes. `awayFromWater: { minDistance, classes? }` is its
+complement: no mapped water within the distance. Two rules on the same classes, one near and one
+away at the same distance, split a stand between them without overlapping. Mangroves in an
+ecological coastal envelope require nearby mapped water for generic forest/scrub, or mapped
+wetland/mangrove land cover. Riparian populations use mapped river/lake proximity and gentler
+slopes. Missing water data can therefore underpopulate a real habitat instead of planting wetland
+trees far inland.
+
+The atlas labels a quarter-degree cell by the ecoregion at its centre, and RESOLVE's mangrove
+polygons cover estuaries and bays, so a cell centred on one is a mangrove cell however much land
+it holds: central Rio de Janeiro (Corcovado), Bangkok, Lagos, Panama City and Recife are. The
+mangrove habitat therefore grows tropical moist forest in woods and scrub 250 m or more from
+mapped water (`inland_forest`, `inland_scrub`), mangroves along the water, and tropical trees in
+its parks.
 
 ## Seasonal appearance
 
@@ -502,7 +519,7 @@ also include high windows and larger service doors.
 
 ## Agricultural land use
 
-All 39 habitat profiles supply an independent `agriculture` channel, refined by eleven worldwide
+All 41 habitat profiles supply an independent `agriculture` channel, refined by eleven worldwide
 agricultural overrides (including the Corn Belt, Cerrado/Pampas, Indus/Gangetic plains and Japan's
 smallholdings). It activates only on
 mapped or retrieved farmland, cropland, orchards, vineyards, plantations and pasture. Climate

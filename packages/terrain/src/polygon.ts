@@ -99,6 +99,68 @@ export function pointInPolygon(
   return !(polygon.holes ?? []).some((hole) => pointInRing(point, hole));
 }
 
+/**
+ * `pointInPolygon` for one polygon asked about many points: each long ring's edges kept by
+ * horizontal band, so a point is tested against only those of its band. The same answer for every
+ * point: an edge that does not span a point's row never changes the count, and the count does not
+ * depend on the order the edges are taken in. A city's canals are one polygon of thousands of
+ * points, and each of a tile's shores asked it at up to sixteen points.
+ */
+export function polygonPointTest(
+  polygon: TerrainSemanticPolygon,
+): (point: TerrainSemanticPoint) => boolean {
+  const outer = ringPointTest(polygon.outer);
+  const holes = (polygon.holes ?? []).map(ringPointTest);
+  return (point) => outer(point) && !holes.some((hole) => hole(point));
+}
+
+function ringPointTest(
+  ring: readonly TerrainSemanticPoint[],
+): (point: TerrainSemanticPoint) => boolean {
+  if (ring.length < 32) return (point) => pointInRing(point, ring);
+  let minY = Number.POSITIVE_INFINITY,
+    maxY = Number.NEGATIVE_INFINITY;
+  for (const vertex of ring) {
+    if (vertex[1] < minY) minY = vertex[1];
+    if (vertex[1] > maxY) maxY = vertex[1];
+  }
+  if (!(minY < maxY) || !Number.isFinite(minY) || !Number.isFinite(maxY))
+    return (point) => pointInRing(point, ring);
+  const bands = Math.min(256, Math.ceil(ring.length / 4));
+  const height = (maxY - minY) / bands;
+  const bandOf = (y: number): number =>
+    Math.max(0, Math.min(bands - 1, Math.floor((y - minY) / height)));
+  const lists: number[][] = Array.from({ length: bands }, () => []);
+  // An edge toggles the count only for rows from its lower end up to, not at, its upper one. One
+  // with a coordinate that is not a number never does, and is left out.
+  for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index++) {
+    const a = (ring[index] as TerrainSemanticPoint)[1],
+      b = (ring[previous] as TerrainSemanticPoint)[1];
+    for (let k = bandOf(Math.min(a, b)); k <= bandOf(Math.max(a, b)); k++)
+      (lists[k] as number[]).push(index);
+  }
+  return (point) => {
+    const y = point[1];
+    // Below or above every edge (or not a number): none toggles.
+    if (!(y >= minY && y < maxY)) return false;
+    let inside = false;
+    for (const index of lists[bandOf(y)] as number[]) {
+      const currentPoint = ring[index] as TerrainSemanticPoint;
+      const previousPoint = ring[index === 0 ? ring.length - 1 : index - 1] as TerrainSemanticPoint;
+      if (
+        currentPoint[1] > point[1] !== previousPoint[1] > point[1] &&
+        point[0] <
+          ((previousPoint[0] - currentPoint[0]) * (point[1] - currentPoint[1])) /
+            (previousPoint[1] - currentPoint[1]) +
+            currentPoint[0]
+      ) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  };
+}
+
 /** Outer area minus hole areas, never negative. */
 export function polygonArea(polygon: TerrainSemanticPolygon): number {
   return Math.max(

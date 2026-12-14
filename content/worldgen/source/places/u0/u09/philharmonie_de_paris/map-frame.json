@@ -1,23 +1,25 @@
 {
-  "axis": "+Z toward the Fontaine-aux-Lions and Porte de Pantin public approach",
-  "sourceUrl": "https://mapcarta.com/W21502894",
+  "axis": "+Z toward the southern public approach",
+  "sourceUrl": "https://www.openstreetmap.org/way/21502894",
   "anchor": [
     2.39419,
     48.89191
   ],
-  "heading": -0.495696,
-  "note": "Mapped venue way 21502894 supplies a draft center. The official entrance description and mapped Fontaine aux Lions establish the southwestern public approach. Exact diagonal screen alignment and grade remain pending.",
+  "heading": 0,
+  "note": "Use the explicit east/south architectural frame. The orthophoto and IGN photogrammetric building polygons locate the southern ridge screen, separate entrance levels and northeast folds. The base datum is 51.30 m NGF.",
   "format": "molen/source-map-frame@1",
   "candidateId": "philharmonie_de_paris",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable. Offline review uses a neutral flat grade."
+    "status": "reviewed-native",
+    "datum": "NGF",
+    "referenceElevation": 51.3,
+    "gradeSource": "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?resource=ign_rge_alti_wld",
+    "roofSource": "https://www.data.gouv.fr/datasets/bd-topo/"
   },
   "orientationControl": {
-    "method": "Signed southwest arrival vector from mapped venue center to Fontaine aux Lions at [2.392268, 48.889573]. Official operator material identifies the monument direction and monumental stair.",
-    "uncertaintyDegrees": 23,
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": -0.495696
+    "method": "Direct east/south footprint frame using IGN BD ORTHO and BD TOPO roof polygons, matched to the controlled native main hall polygon.",
+    "heading": 0,
+    "reviewDate": "2026-12-11",
+    "status": "orthophoto-aligned"
   }
 }

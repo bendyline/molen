@@ -8,6 +8,7 @@ import {
   installTerrainElevationWorker,
 } from '../src/elevation-worker';
 import { TERRAIN_GRADE_SEPARATION } from '../src/grade-separation';
+import { type TerrainGroundCaps, terrainGroundCapsCorrection } from '../src/ground-caps';
 import { Heightfield } from '../src/heightfield';
 import { terrainLinePath } from '../src/line-path';
 import { buildChunkGeometry } from '../src/mesh';
@@ -255,6 +256,110 @@ describe('road grading across tiles', () => {
     expect(await pending).toBe(workerContext.heightfield);
     onMain.dispose();
     inWorker.dispose();
+    worker.dispose?.();
+  });
+
+  it('grades ground corrected by caps in the elevation worker, as the main thread grades it', async () => {
+    const side = pyramid.tileResolution;
+    const archive = {
+      async getZxy(level: number, x: number, y: number) {
+        const size = terrainPyramidTileSize(pyramid, level);
+        const data = new Float32Array(side * side);
+        for (let row = 0; row < side; row++)
+          for (let column = 0; column < side; column++)
+            data[row * side + column] =
+              (hillside((x + column / (side - 1)) * size, (y + row / (side - 1)) * size) -
+                RANGE.min) /
+              (RANGE.max - RANGE.min);
+        return { data: encodePng16({ width: side, height: side, data }).slice().buffer };
+      },
+    };
+    const pkg = { tileMatrix: { scheme: 'xyz' } } as TerrainPackageDescriptor;
+    const [host, thread] = ports();
+    installTerrainElevationWorker(thread);
+    const timings: ElevationStageTiming[] = [];
+    const worker = createTerrainElevationWorkerSource(host, pkg, pyramid, archive, {
+      onTiming: (timing) => timings.push(timing),
+    });
+    const ran = (stage: ElevationStageTiming['stage']): number =>
+      timings.filter((timing) => timing.stage === stage).length;
+    // A filled pond's caps, as water staging gives them: the ground held down by up to 8 m within
+    // 160 m of (1480, 1420), on a lattice in a frame of its own, held only in part.
+    const frame = { origin: [5, -3] as const, from: [0, 0] as const, scale: 1 };
+    const lattice = { step: 2.5, i0: 500, j0: 468, cols: 240, rows: 180 };
+    const values = new Float32Array(lattice.cols * lattice.rows);
+    for (let r = 0; r < lattice.rows; r++)
+      for (let c = 0; c < lattice.cols; c++) {
+        const x = (c + lattice.i0) * lattice.step - frame.origin[0];
+        const z = (r + lattice.j0) * lattice.step - frame.origin[1];
+        const d = Math.hypot(x - 1480, z - 1420);
+        values[r * lattice.cols + c] = d < 160 ? 62 + d * 0.05 : Number.POSITIVE_INFINITY;
+      }
+    const capsOf = (): TerrainGroundCaps => ({
+      ...frame,
+      step: lattice.step,
+      i0: lattice.i0,
+      j0: lattice.j0,
+      i1: lattice.i0 + lattice.cols - 1,
+      j1: lattice.j0 + lattice.rows - 1,
+      // One block holds them all.
+      block: 1024,
+      windows: [
+        { i0: lattice.i0, j0: lattice.j0, cols: lattice.cols, rows: lattice.rows, caps: values },
+      ],
+    });
+    const corrected = terrainGroundCapsCorrection(capsOf());
+    // The same correction as a function alone, which only the main thread can read.
+    const plain = (x: number, z: number, elevation: number): number => corrected(x, z, elevation);
+    // A street across the pond's edge, and a deck over its middle with streets either end.
+    const ways = [
+      way([
+        [0.1, 0.2],
+        [0.9, 0.7],
+      ]),
+      way([
+        [0.15, 0.5],
+        [0.4, 0.5],
+      ]),
+      way(
+        [
+          [0.4, 0.5],
+          [0.7, 0.5],
+        ],
+        { bridge: true },
+      ),
+      way([
+        [0.7, 0.5],
+        [0.9, 0.5],
+      ]),
+    ];
+    const address = { level: 3, x: 3, z: 3 };
+    const tileContext = await context(worker, address);
+    const gradeWith = async (correction?: typeof plain) => {
+      const grading = createTerrainRoadGrading({
+        features: featuresFor({ '3/3': ways }),
+        ...(correction ? { correctReferenceGround: () => correction } : {}),
+      });
+      const field = await grading.transformHeightfield(tileContext, worker);
+      const tile = await grading.gradeTile(tileOf(ways), tileContext);
+      grading.dispose();
+      return { field, tile };
+    };
+    const onMain = await gradeWith(plain);
+    expect(ran('earthworks')).toBe(0);
+    expect(ran('separations')).toBe(0);
+    const inWorker = await gradeWith(corrected);
+    expect(ran('earthworks')).toBe(1);
+    expect(ran('separations')).toBeGreaterThanOrEqual(1);
+    expect(inWorker.field.copySamples()).toEqual(onMain.field.copySamples());
+    expect(inWorker.tile).toStrictEqual(onMain.tile);
+    expect(inWorker.tile.transportation.some((f) => f.bridgeApproachProfile?.length)).toBe(true);
+    // The caps went as a copy: the correction here still reads them.
+    expect(corrected.caps?.windows[0]?.caps.length).toBe(lattice.cols * lattice.rows);
+    // And they changed what was graded: the ground under the pond's edge, and the approaches.
+    const uncorrected = await gradeWith();
+    expect(uncorrected.field.copySamples()).not.toEqual(onMain.field.copySamples());
+    expect(uncorrected.tile).not.toStrictEqual(onMain.tile);
     worker.dispose?.();
   });
 

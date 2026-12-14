@@ -1,16 +1,9 @@
 # UB Tower at UB City geometry review
 
-Reviewed December 1, 2026. I inspected the Vittal Mallya Road approach, an upper crown view and every runtime level. The pale vertical bays, central blue glazing and stepped green crown remain recognizable. The source covers the named tower and its immediate podium.
+The named tower stands on the separate circular podium at the north end of UB City. The matched shaft is 22.72 × 25.12 m. The long glazed recess faces the south-southwest mall approach. The replacement mask covers all thirteen matching tower and podium parts. Concorde, Canberra, Comet and the neighboring hotel remain in the native map.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 980 |
-| District | 3,980 |
-| Street | 6,416 |
-| Closeup | 7,760 |
+The native view shows pale warm stone fins, blue-gray glazing and the deep center recess. Two stepped upper levels carry the bronze-gold crown and slender finial to the operator's published 123 m. The two geotagged daylight photos informed the stone, glass and aged bronze colors.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The initial preview showed the two sides of the approach polygon rendered as high roads. The revised deck follows way 506310569 as a single drive, with its north end at 915.20 m on the podium terrace. The south grade sampled 908.576 m at the 908.63 m deck toe. Three settled World Explorer views verified the tower, podium and approach, including the matched entrance view.
 
-The public point covers the wider complex. The exact UB Tower center, native footprint correspondence, terrain contact and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:5b6e6ac5584f100b6528d7277657280bf7a60734375e2177e3903e40ec4a0be9`.
+The 6,098-triangle closeup, 4,562-triangle street, 2,842-triangle district and 946-triangle skyline meshes passed deterministic generation and verified LOD import. The scene validates and passed 30 headless ticks. See the [native placement review](native-placement-review.json) for hashes and view evidence and the [source record](reference-rights/sources.json) for architectural references.

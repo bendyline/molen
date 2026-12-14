@@ -1,10 +1,10 @@
-/** Folded metal concert hall, ascending public terraces and diagonal screen. */
+/** Folded aluminium concert hall and the two public arrival levels at La Villette. */
 import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.78 },
@@ -18,14 +18,81 @@ export const surfaces = {
     metallic: 0.31,
   },
 };
-const stone = rgb('969a97');
-const gray = rgb('8a9495');
-const grayBlue = rgb('67797d');
-const slate = rgb('6e7a7c');
-const silver = rgb('c0c7c5');
-const pale = rgb('d0d4cf');
-const dark = rgb('344954');
-const curvedTints = ['acb7b7', 'cbd1ce', '9ba9ac', 'bdc6c6', 'aebdbd'].map(rgb);
+
+const pearl = rgb('c1c3bf');
+const pale = rgb('d1d0c8');
+const paving = rgb('b1ada2');
+const stone = rgb('8f9089');
+const silver = rgb('a8adac');
+const slate = rgb('696f72');
+const dark = rgb('30363a');
+const glass = rgb('3f5159');
+const panels = ['a6a9a7', 'b7bab6', '929997', 'b3b6b4', '9ca2a0', 'aaafac', 'c0c2bd'].map(rgb);
+
+// Use local east and south metres. Heights reference 51.3 m NGF, with roof controls from IGN
+// BD TOPO and the exposed folds, south-ridge screen and promenades from the IGN orthophoto.
+const lowerHall = [
+  [-55.8, 9, -22.3],
+  [32.3, 6.4, -89.4],
+  [36, 10.5, -71],
+  [42, 11.8, -35],
+  [46.5, 11.8, 4],
+  [47.3, 11.8, 51],
+  [53.8, 11.8, 55],
+  [-18.5, 11.8, 80],
+  [-29.4, 11.8, 83],
+  [-38.2, 11.8, 84],
+  [-44.2, 11.8, 62.9],
+  [-48.5, 11.8, 32.6],
+];
+const hillRim = [
+  [-52.6, 14.5, -16.3],
+  [-46.5, 12.8, -23.2],
+  [28, 6.7, -84],
+  [30.4, 11.5, -73.7],
+  [35.7, 19.6, -43.1],
+  [37.3, 23.9, -29.5],
+  [40.9, 28.4, 4],
+  [43.7, 29.2, 47.4],
+  [24.3, 31.6, 52.5],
+  [-15.4, 29.7, 66.3],
+  [-28.7, 27.3, 68.3],
+  [-33.7, 25.1, 55.4],
+  [-41, 23.6, 36.4],
+  [-43.1, 26.1, 18.8],
+  [-44.2, 24.2, -2.1],
+];
+const roofWalk = [
+  [28, 6.7, -84],
+  [-46.5, 12.8, -23.2],
+  [26, 17.3, -58],
+  [-32, 22, -18],
+  [20.5, 27.4, -29.2],
+  [-29.8, 31.5, 5.9],
+  [-16, 35.3, 5.696],
+];
+const summit = [
+  [-31, 35.3, 22],
+  [-8, 35.3, -3],
+  [24, 35.3, 10],
+  [39.6, 35.3, 26],
+  [33, 35.3, 43],
+  [19, 35.3, 51],
+  [-14, 35.3, 60],
+  [-28.7, 35.3, 58],
+];
+const southTerrace = [
+  [-33, 11.8, 76],
+  [42.5, 11.8, 48.2],
+  [45.1, 11.8, 51],
+  [48.5, 11.8, 86],
+  [52.7, 11.8, 127],
+  [36.8, 11.8, 113],
+  [17.8, 11.8, 102.1],
+  [1.4, 11.8, 103.3],
+  [-6.8, 11.8, 96.7],
+  [-29.5, 11.8, 78.3],
+];
 
 function triangle(out, slot, a, b, c, color) {
   out.addTriangle(
@@ -41,217 +108,340 @@ function triangle(out, slot, a, b, c, color) {
     color,
   );
 }
+
 function quad(out, slot, a, b, c, d, color) {
   triangle(out, slot, a, b, c, color);
   triangle(out, slot, a, c, d, color);
 }
-function lerp(a, b, u) {
-  return a.map((v, i) => v + (b[i] - v) * u);
-}
-function panelBand(out, a, b, c, d, count, index) {
-  for (let i = 0; i < count; i++) {
-    const p = lerp(a, b, i / count),
-      q = lerp(a, b, (i + 1) / count);
-    const r = lerp(d, c, (i + 1) / count),
-      s = lerp(d, c, i / count);
-    triangle(out, 'metal', p, q, r, curvedTints[(i + index) % 5]);
-    triangle(out, 'metal', p, r, s, curvedTints[(i * 3 + index + 1) % 5]);
-  }
-}
-function block(out, ring, lower, detail, shade, index) {
-  const c = ring.reduce((p, q) => p.map((v, i) => v + q[i] / ring.length), [0, 0, 0]);
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i],
-      b = ring[(i + 1) % ring.length];
-    const v = [a[0], lower, a[2]],
-      w = [b[0], lower, b[2]];
-    triangle(out, 'roof', c, b, a, shade);
-    panelBand(out, v, w, b, a, detail ? [1, 3, 7, 10][detail] : 1, index + i);
-  }
+
+function upTriangle(out, slot, a, b, c, color) {
+  if (normalFor(a, b, c)[1] < 0) triangle(out, slot, a, c, b, color);
+  else triangle(out, slot, a, b, c, color);
 }
 
-function belt(out, line, detail, base, i) {
-  for (let j = 0; j < line.length - 1; j++) {
-    const [x, y, z, width] = line[j],
-      [a, b, c, w] = line[j + 1];
-    const inner = [x, y - 0.15, z - width],
-      outside = [x, y, z],
-      inner2 = [a, b - 0.25, c - w],
-      outside2 = [a, b, c];
-    quad(out, 'roof', inner, outside, outside2, inner2, i % 2 ? pale : silver);
-    panelBand(
+const atY = ([x, , z], y) => [x, y, z];
+const raised = ([x, y, z], distance) => [x, y + distance, z];
+const lerp = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t);
+
+function cap(out, slot, points, color) {
+  const indices = earcut(points.flatMap(([x, , z]) => [x, z]));
+  for (let i = 0; i < indices.length; i += 3) {
+    upTriangle(
       out,
-      [x, Math.max(base, y - 8.3), z],
-      [a, Math.max(base, b - 8.3), c],
-      outside2,
-      outside,
-      [1, 3, 8, 14][detail],
-      i + j,
+      slot,
+      points[indices[i]],
+      points[indices[i + 1]],
+      points[indices[i + 2]],
+      color,
     );
-    if (detail) beam(out, 'metal', [x, y + 0.14, z], [a, b + 0.14, c], 0.34, 0.21, gray);
   }
 }
 
-function screen(out, detail) {
-  const spine = [
-    [-70, 27, -13],
-    [-47, 35, -8],
-    [-16, 42, -4],
-    [17, 48, 1],
-    [49, 52, 7],
-    [71, 42, 11],
-  ];
-  for (let i = 0; i < spine.length - 1; i++) {
-    const a = spine[i],
-      b = spine[i + 1];
-    const a0 = [a[0], a[1] - 12.5, a[2]],
-      b0 = [b[0], b[1] - 12.5, b[2]];
-    const back = (p) => [p[0] + 0.9, p[1] - 0.22, p[2] - 3.14];
-    panelBand(out, a0, b0, b, a, [2, 5, 9, 13][detail], i);
-    quad(out, 'metal', back(a0), back(a), back(b), back(b0), slate);
-    quad(out, 'metal', a, b, back(b), back(a), pale);
-    if (detail) beam(out, 'metal', a0, b0, 0.36, 0.4, grayBlue);
-    if (detail > 1)
-      beam(out, 'metal', [a[0], Math.max(5, a[1] - 22), a[2] - 3.2], back(a0), 0.7, 0.55, grayBlue);
+function aluminium(out, a, b, c, d, detail, index = 0) {
+  const width = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  const height = Math.max(Math.abs(d[1] - a[1]), Math.abs(c[1] - b[1]));
+  const pitch = [Infinity, 7.2, 4.1, 2.1][detail];
+  const cols = Math.max(1, Math.ceil(width / pitch));
+  const rows = Math.max(1, Math.ceil(height / pitch));
+  for (let row = 0; row < rows; row++) {
+    const aa = lerp(a, d, row / rows);
+    const bb = lerp(b, c, row / rows);
+    const dd = lerp(a, d, (row + 1) / rows);
+    const cc = lerp(b, c, (row + 1) / rows);
+    for (let col = 0; col < cols; col++) {
+      const p = lerp(aa, bb, col / cols);
+      const q = lerp(aa, bb, (col + 1) / cols);
+      const r = lerp(dd, cc, (col + 1) / cols);
+      const s = lerp(dd, cc, col / cols);
+      const tint = (col * 3 + row * 5 + index * 2 + col * row) % panels.length;
+      const first = panels[tint];
+      const second = panels[(tint + 3) % panels.length];
+      if ((row + col) % 2 === 0) {
+        triangle(out, 'metal', p, q, r, first);
+        triangle(out, 'metal', p, r, s, second);
+      } else {
+        triangle(out, 'metal', p, q, s, first);
+        triangle(out, 'metal', q, r, s, second);
+      }
+    }
   }
-  beam(out, 'metal', [42.1, 16.45, 5.2], [49.5, 40.6, 5.2], 3.45, 2.6, slate);
-  beam(out, 'metal', [62.4, 14.2, 7.8], [70.8, 30.8, 9.6], 3.45, 2.6, slate);
-  for (const index of [0, spine.length - 1]) {
-    const [x, y, z] = spine[index];
-    quad(
+}
+
+function shell(out, points, base, slot, color, detail = 0, capped = true) {
+  if (capped) cap(out, slot, points, color);
+  const signedArea = points.reduce((area, [x, , z], i) => {
+    const [nx, , nz] = points[(i + 1) % points.length];
+    return area + x * nz - z * nx;
+  }, 0);
+  const ring = signedArea >= 0 ? [...points].reverse() : points;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i];
+    const b = ring[(i + 1) % ring.length];
+    if (slot === 'metal') aluminium(out, atY(a, base), atY(b, base), b, a, detail, i);
+    else quad(out, 'wall', atY(a, base), atY(b, base), b, a, color);
+  }
+}
+
+function foldedRoof(out, detail) {
+  // The alternating turns are part of the roof breaks rather than a path hidden underneath
+  // a separately triangulated roof. Their pale caps mark continuous public circulation.
+  const [a, b, c, d, e, f, g] = roofWalk;
+  for (let i = 0; i < roofWalk.length - 2; i++) {
+    upTriangle(
       out,
       'metal',
-      [x, y - 12.5, z],
-      [x, y, z],
-      [x + 0.9, y - 0.22, z - 3.14],
-      [x + 0.9, y - 12.72, z - 3.14],
-      gray,
+      roofWalk[i],
+      roofWalk[i + 1],
+      roofWalk[i + 2],
+      panels[(i * 2) % panels.length],
     );
   }
+  const zones = [
+    [a, hillRim[3], hillRim[4], c],
+    [c, hillRim[4], hillRim[5], e],
+    [e, hillRim[5], hillRim[6], summit[2], summit[1]],
+    [e, summit[1], g],
+    [b, hillRim[0], hillRim[14], d],
+    [d, hillRim[14], hillRim[13], f],
+    [f, hillRim[13], summit[0], g],
+    [g, summit[1], summit[0]],
+    [hillRim[6], hillRim[7], summit[3], summit[2]],
+    [hillRim[7], hillRim[8], summit[4], summit[3]],
+    [hillRim[8], hillRim[9], summit[6], summit[5], summit[4]],
+    [hillRim[9], hillRim[10], summit[7], summit[6]],
+    [hillRim[10], hillRim[11], hillRim[12], summit[7]],
+    [hillRim[12], hillRim[13], summit[0], summit[7]],
+  ];
+  for (const [i, zone] of zones.entries()) cap(out, 'metal', zone, panels[(i + 1) % panels.length]);
+  cap(out, 'roof', summit, pale);
+  if (detail) {
+    for (let i = 1; i < summit.length; i++) {
+      const a = summit[i];
+      const b = summit[(i + 1) % summit.length];
+      beam(out, 'metal', raised(a, 0.8), raised(b, 0.8), 0.16, 0.11, slate);
+      if (detail >= 2) {
+        const count = Math.ceil(Math.hypot(b[0] - a[0], b[2] - a[2]) / 4.1);
+        for (let post = 0; post < count; post++) {
+          const p = lerp(a, b, post / count);
+          beam(out, 'metal', p, raised(p, 0.86), 0.1, 0.1, slate);
+        }
+      }
+    }
+  }
+}
+
+function foldedBand(out, line, detail, index) {
+  const inner = line.map(([x, y, z]) => [x + 7.7, y - 0.33, z - 0.7]);
+  for (let i = 0; i < line.length - 1; i++) {
+    const a = line[i];
+    const b = line[i + 1];
+    upTriangle(out, 'metal', a, b, inner[i + 1], pearl);
+    upTriangle(out, 'metal', a, inner[i + 1], inner[i], silver);
+    aluminium(out, raised(b, -3.3), raised(a, -3.3), a, b, detail, index + i);
+  }
+}
+
+function northWalk(out, detail) {
+  const edges = roofWalk.map(([x, y, z], i) => {
+    const rise = i === 0 ? 0.05 : i === roofWalk.length - 1 ? 0 : 0.38;
+    return [
+      [x, y + rise, z - 1.8],
+      [x, y + rise, z + 1.8],
+    ];
+  });
+  for (let i = 0; i < roofWalk.length - 1; i++) {
+    const [a, b] = edges[i];
+    const [c, d] = edges[i + 1];
+    upTriangle(out, 'roof', a, b, d, pale);
+    upTriangle(out, 'roof', a, d, c, pale);
+    quad(out, 'metal', raised(a, -1), a, c, raised(c, -1), silver);
+    quad(out, 'metal', b, raised(b, -1), raised(d, -1), d, silver);
+    if (detail) beam(out, 'metal', raised(b, 0.8), raised(d, 0.8), 0.15, 0.1, slate);
+  }
+}
+
+function signScreen(out, detail) {
+  const line = [
+    [-43.4, 47.1, 77.8],
+    [-29.5, 49.5, 75],
+    [-14.6, 49.5, 70.2],
+    [18.4, 49.5, 59],
+    [42.4, 49.5, 51.4],
+    [54.05, 46.9, 44.2],
+  ];
+  const lower = [28.7, 32.2, 32.5, 33.7, 33.4, 26.5];
+  const behind = ([x, y, z]) => [x - 1, y, z - 2.7];
+  for (let i = 0; i < line.length - 1; i++) {
+    const a = line[i];
+    const b = line[i + 1];
+    const lo = atY(a, lower[i]);
+    const next = atY(b, lower[i + 1]);
+    aluminium(out, lo, next, b, a, detail, i);
+    quad(out, 'metal', behind(next), behind(lo), behind(a), behind(b), slate);
+    quad(out, 'metal', a, b, behind(b), behind(a), pearl);
+    quad(out, 'metal', next, lo, behind(lo), behind(next), slate);
+    if (detail)
+      beam(out, 'metal', raised(behind(a), -0.18), raised(behind(b), -0.18), 0.31, 0.2, grayScreen);
+  }
+  for (const i of [0, line.length - 1]) {
+    const a = line[i];
+    const bottom = atY(a, lower[i]);
+    const points = [bottom, a, behind(a), behind(bottom)];
+    if (i === 0) points.reverse();
+    quad(out, 'metal', ...points, silver);
+  }
+  beam(out, 'metal', [-39, 12, 76], [-31.1, 34.5, 73.2], 3.7, 3.3, slate);
+  beam(out, 'metal', [44, 11.7, 50.8], [49.4, 34.1, 48.6], 3.9, 3.9, slate);
+}
+
+const grayScreen = rgb('565c60');
+
+function publicStair(out, detail) {
+  const lowerLeft = [-33, 1.1, 140];
+  const lowerRight = [-13, 1.1, 137.4];
+  const upperLeft = [-19, 11.8, 101.3];
+  const upperRight = [0, 11.8, 103.1];
+  const count = [8, 18, 36, 60][detail];
+  for (let i = 0; i < count; i++) {
+    const u = i / count;
+    const v = (i + 1) / count;
+    const top = 1.1 + (11.8 - 1.1) * v;
+    const left = atY(lerp(lowerLeft, upperLeft, u), top);
+    const right = atY(lerp(lowerRight, upperRight, u), top);
+    const nextLeft = atY(lerp(lowerLeft, upperLeft, v), top);
+    const nextRight = atY(lerp(lowerRight, upperRight, v), top);
+    const riser = -(11.8 - 1.1) / count;
+    upTriangle(out, 'roof', left, right, nextRight, paving);
+    upTriangle(out, 'roof', left, nextRight, nextLeft, paving);
+    quad(out, 'wall', raised(left, riser), raised(right, riser), right, left, stone);
+    quad(out, 'wall', atY(nextLeft, -0.5), atY(left, -0.5), left, nextLeft, stone);
+    quad(out, 'wall', atY(right, -0.5), atY(nextRight, -0.5), nextRight, right, stone);
+  }
+  if (detail) {
+    for (const [a, b] of [
+      [lowerLeft, upperLeft],
+      [lowerRight, upperRight],
+    ]) {
+      beam(out, 'metal', raised(a, 0.88), raised(b, 0.88), 0.13, 0.12, slate);
+      if (detail > 1)
+        for (let i = 0; i <= 12; i++) {
+          const p = lerp(a, b, i / 12);
+          beam(out, 'metal', p, raised(p, 0.88), 0.1, 0.09, slate);
+        }
+    }
+  }
+}
+
+function arrival(out, detail) {
+  const walkway = [
+    [52.7, 11.8, 127],
+    [36.8, 11.8, 113],
+    [51.8, 8.3, 165],
+    [67.5, 5.36, 204],
+    [72.6, 5.65, 222.2],
+    [72.7, 5.95, 201.5],
+    [65.7, 8.9, 164.2],
+  ];
+  shell(out, walkway, -0.55, 'roof', paving);
+  shell(out, southTerrace, -0.55, 'roof', paving);
+  cap(
+    out,
+    'roof',
+    [
+      [-20, 11.8, 101],
+      [0, 11.8, 103.1],
+      [11, 11.8, 98.8],
+      [-20, 11.8, 88],
+    ],
+    paving,
+  );
+  if (detail)
+    for (const chain of [[walkway[0], ...walkway.slice(4).reverse()], walkway.slice(1, 5)]) {
+      for (let i = 0; i < chain.length - 1; i++) {
+        beam(out, 'metal', raised(chain[i], 0.78), raised(chain[i + 1], 0.78), 0.21, 0.13, slate);
+      }
+    }
+  publicStair(out, detail);
+
+  // Upper hall and the park-side doors read as separate dark openings beneath their canopies.
+  const upperA = [-21, 11.8, 80.8];
+  const upperB = [38, 11.8, 57.8];
+  const lowerA = [-51.1, 1, 23];
+  const lowerB = [-44.9, 1, 62];
+  for (const [a, b, height] of [
+    [upperA, upperB, 6.5],
+    [lowerA, lowerB, 5.0],
+  ]) {
+    quad(out, 'glass', a, b, raised(b, height), raised(a, height), glass);
+    quad(out, 'glass', b, a, raised(a, height), raised(b, height), glass);
+    if (detail)
+      for (let i = 0; i <= [0, 8, 15, 22][detail]; i++) {
+        const p = lerp(a, b, i / [1, 8, 15, 22][detail]);
+        beam(out, 'metal', p, raised(p, height), 0.15, 0.13, dark);
+      }
+  }
+  const soffit = [
+    [-38, 17.9, 83],
+    [49, 17.7, 49],
+    [40, 23.6, 45],
+    [-32, 24.5, 73],
+  ];
+  cap(out, 'metal', soffit, pearl);
+  quad(
+    out,
+    'metal',
+    soffit[0],
+    soffit[1],
+    raised(soffit[1], -0.65),
+    raised(soffit[0], -0.65),
+    slate,
+  );
+  quad(out, 'metal', soffit[1], soffit[0], soffit[3], soffit[2], dark);
 }
 
 function hall(out, detail) {
-  block(
+  shell(out, lowerHall, -1.25, 'wall', stone);
+  shell(out, hillRim, 4.9, 'metal', silver, detail, false);
+  foldedRoof(out, detail);
+  northWalk(out, detail);
+  foldedBand(
     out,
     [
-      [-83, 0.55, -20],
-      [-53, 0.55, -49],
-      [50, 0.55, -49],
-      [80, 0.55, -26],
-      [78, 0.55, 20],
-      [47, 0.55, 51],
-      [-55, 0.55, 55],
-      [-84, 0.55, 29],
+      [-54.8, 12.7, -21],
+      [-56, 16.8, 0],
+      [-51.8, 20.8, 27.2],
+      [-46.3, 20.9, 49.1],
+      [-41.3, 17.1, 71.1],
     ],
-    -0.42,
+    detail,
     0,
-    stone,
+  );
+  foldedBand(
+    out,
+    [
+      [-52.8, 22.1, -16.1],
+      [-50, 26.7, 0.4],
+      [-49, 30, 20.3],
+      [-45, 28.1, 33.8],
+      [-33.5, 32.7, 57.3],
+    ],
+    detail,
     2,
   );
-  block(
+  foldedBand(
     out,
     [
-      [-77, 6, -16],
-      [-49, 14, -46],
-      [45, 18, -45],
-      [74, 15, -17],
-      [73, 11, 22],
-      [43, 12, 40],
-      [-49, 16, 43],
-      [-71, 12, 24],
+      [-40.5, 34.1, -14],
+      [-42.7, 34, 5],
+      [-41.6, 32.8, 22],
+      [-39.3, 30.2, 35],
+      [-30, 35.3, 58.6],
     ],
-    0.18,
     detail,
-    gray,
-    0,
-  );
-  block(
-    out,
-    [
-      [-72, 16, -9],
-      [-53, 24, -34],
-      [28, 34, -41],
-      [63, 26, -26],
-      [58, 23, 7],
-      [26, 32, 28],
-      [-43, 21, 31],
-      [-67, 19, 20],
-    ],
-    4.8,
-    detail,
-    silver,
-    1,
-  );
-  block(
-    out,
-    [
-      [-55, 24, -13],
-      [-38, 30, -28],
-      [24, 37, -36],
-      [51, 32, -16],
-      [35, 31, 5],
-      [4, 32, 19],
-      [-37, 29, 14],
-    ],
-    12.1,
-    detail,
-    pale,
     4,
   );
-  box(out, 'glass', [-32, 0.32, 40.64], [37, 10.24, 43.64], dark);
-  box(out, 'metal', [-31, 9.69, 34], [39, 10.36, 49.3], silver);
-  const steps = [6, 12, 18, 23][detail];
-  for (let i = 0; i < steps; i++) {
-    const u = i / steps;
-    const a = 57 - 18 * u,
-      b = 57 - (18 * (i + 1)) / steps;
-    box(out, 'wall', [-21 + 8 * u, 0.13, b], [22 + 6 * u, 0.2 + 5.15 * u, a], stone);
-  }
-  if (detail)
-    for (let i = 0; i < (detail === 3 ? 16 : 8); i++) {
-      const x = -27 + (60 * i) / (detail === 3 ? 15 : 7);
-      beam(out, 'metal', [x, 0.38, 43.75], [x, 9.81, 43.75], 0.15, 0.16, gray);
-    }
-  belt(
-    out,
-    [
-      [-79, 5, 25, 12],
-      [-61, 13, 39, 15],
-      [-28, 19, 32, 14],
-      [9, 24, 25, 17],
-      [41, 22, 42, 14],
-      [68, 15, 26, 9],
-    ],
-    detail,
-    0.2,
-    0,
-  );
-  belt(
-    out,
-    [
-      [-75, 12, -4, 9],
-      [-55, 19, 12, 13],
-      [-12, 31, 22, 14],
-      [27, 30, 9, 13],
-      [65, 22, 16, 11],
-    ],
-    detail,
-    5.5,
-    1,
-  );
-  belt(
-    out,
-    [
-      [-54, 21, -14, 10],
-      [-22, 31, -2, 12],
-      [16, 36, -6, 15],
-      [50, 34, -16, 12],
-    ],
-    detail,
-    13,
-    2,
-  );
-  screen(out, detail);
+  signScreen(out, detail);
+  arrival(out, detail);
 }
 
 export const buildSkyline = (out) => hall(out, 0);

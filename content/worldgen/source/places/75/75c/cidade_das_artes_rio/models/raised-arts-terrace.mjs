@@ -1,166 +1,352 @@
+/** Public exterior of the raised arts terrace in Barra da Tijuca. */
 import {
   beam,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {
-  B,
-  rgb,
-} from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { plate, ramps, stageTower } from './alignment.mjs';
 
 export const surfaces = {
-  concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.95, metallic: 0 },
-  frame: { slot: 'trim', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
-  slab: { slot: 'foundation', graph: 'concrete_panel', roughness: 0.95, metallic: 0 },
-  grayRoof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.93, metallic: 0 },
-  water: { slot: 'foundation', localRef: 'palette:#ffffff', roughness: 0.32, metallic: 0.08 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.36, metallic: 0.1 },
-  metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.82, metallic: 0.21 },
+  concrete: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.94, metallic: 0 },
+  frame: { slot: 'trim', graph: 'concrete_plain', roughness: 0.89, metallic: 0 },
+  slab: { slot: 'foundation', graph: 'concrete_panel', roughness: 0.94, metallic: 0 },
+  grayRoof: { slot: 'roof', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.41, metallic: 0.11 },
+  metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.79, metallic: 0.25 },
 };
-const tint = {
-  stone: rgb('bbb8ab'),
-  white: rgb('d0ccc2'),
-  curves: rgb('aca99e'),
-  deck: rgb('b4ad9e'),
-  roof: rgb('b4b7b1'),
-  glass: rgb('586967'),
-  metal: rgb('686f69'),
-  pool: rgb('527477'),
-};
-function face(out, s, p, color, hint) {
-  let n = normalFor(...p);
-  if (hint && n.reduce((a, b, i) => a + b * hint[i], 0) < 0) {
-    p = [...p].reverse();
-    n = normalFor(...p);
+const skin = rgb('bebbb0');
+const shadow = rgb('a7a398');
+const trim = rgb('d7d6cf');
+const deck = rgb('b9b6aa');
+const roof = rgb('a4a5a1');
+const windowTone = rgb('667e83');
+const railing = rgb('8e9999');
+const pv = rgb('4a545c');
+const deckY = 10;
+const roofY = 30.0;
+
+function face(out, material, points, color, hint) {
+  let normal = normalFor(...points);
+  if (hint && normal.reduce((sum, value, axis) => sum + value * hint[axis], 0) < 0) {
+    points = [...points].reverse();
+    normal = normalFor(...points);
   }
-  const uv = p.map(([x, y, z]) => [x + z, y]);
-  if (p.length === 3) out.addTriangle(s, 'palette:#ffffff', p, n, uv, color);
-  else out.addQuad(s, 'palette:#ffffff', p, n, uv, color);
+  const uv = points.map(([x, y, z]) => [x + z, y]);
+  if (points.length === 3) out.addTriangle(material, 'palette:#ffffff', points, normal, uv, color);
+  else out.addQuad(material, 'palette:#ffffff', points, normal, uv, color);
 }
-function loft(out, s, sections, color) {
-  for (let j = 1; j < sections.length; j++)
-    for (let i = 0; i < sections[j].length; i++) {
-      const next = (i + 1) % sections[j].length;
-      face(
-        out,
-        s,
-        [sections[j - 1][i], sections[j][i], sections[j][next], sections[j - 1][next]],
-        color,
-      );
+
+function loft(out, material, sections, color, caps = true) {
+  for (let j = 1; j < sections.length; j++) {
+    const lower = sections[j - 1];
+    const upper = sections[j];
+    for (let i = 0; i < upper.length; i++) {
+      const next = (i + 1) % upper.length;
+      face(out, material, [lower[i], upper[i], upper[next], lower[next]], color);
     }
+  }
+  if (!caps) return;
   for (const [ring, up] of [
     [sections[0], -1],
     [sections.at(-1), 1],
   ])
     for (let i = 2; i < ring.length; i++)
-      face(out, s, [ring[0], ring[i - 1], ring[i]], color, [0, up, 0]);
+      face(out, material, [ring[0], ring[i - 1], ring[i]], color, [0, up, 0]);
 }
-function slab(out, s, ring, low, high, color) {
-  loft(out, s, [ring.map(([x, z]) => [x, low, z]), ring.map(([x, z]) => [x, high, z])], color);
+
+function slab(out, material, ring, low, high, color, roofColor = color) {
+  const sections = [low, high].map((y) => ring.map(([x, z]) => [x, y, z]));
+  loft(out, material, sections, color, false);
+  const [under, top] = sections;
+  for (let i = 2; i < ring.length; i++) {
+    face(out, material, [under[0], under[i - 1], under[i]], color, [0, -1, 0]);
+    face(out, material, [top[0], top[i - 1], top[i]], roofColor, [0, 1, 0]);
+  }
 }
-const deck = [
-  [-77, -36],
-  [63, -38],
-  [78, -24],
-  [76, 39],
-  [-65, 39],
-  [-76, 23],
+
+function between(a, b, u) {
+  return a.map((value, axis) => value + (b[axis] - value) * u);
+}
+
+function platePoint(u, v) {
+  return between(between(plate[0], plate[1], u), between(plate[3], plate[2], u), v);
+}
+
+function planPlace([px, py]) {
+  const v = (py - 700) / 728;
+  return platePoint((px - 430 - 422 * v) / 1896, v);
+}
+
+// Exterior wrap of each volume, digitized from the published outline at the +10 m terrace.
+const concert = [
+  [1550, 868],
+  [1716, 777],
+  [1956, 737],
+  [2222, 742],
+  [2428, 832],
+  [2520, 1080],
+  [2325, 1156],
+  [1960, 1178],
+  [1700, 1141],
+  [1584, 1086],
 ];
-const roof = [
-  [-77, -35],
-  [63, -36],
-  [74, -22],
-  [74, 11],
-  [70, 36],
-  [-65, 36],
-  [-77, 15],
+const westSail = [
+  [670, 755],
+  [804, 725],
+  [990, 735],
+  [1170, 778],
+  [1291, 843],
+  [1119, 892],
+  [944, 922],
+  [780, 958],
+  [695, 964],
 ];
-function hall(out, x, z, w, d, y0, y1, shift, detail) {
-  const v = detail === 2 ? 22 : detail === 1 ? 12 : 8;
-  const shape = [
-    [y0, 0.87, 0],
-    [y0 + (y1 - y0) * 0.57, 1.03, shift * 0.45],
-    [y1, 1.0, shift],
-  ];
+const chamber = [
+  [900, 1121],
+  [1004, 1064],
+  [1100, 1059],
+  [1197, 1101],
+  [1251, 1196],
+  [1151, 1252],
+  [1029, 1258],
+  [924, 1220],
+];
+const southRooms = [
+  [857, 1357],
+  [1070, 1362],
+  [1521, 1347],
+  [1720, 1291],
+  [2180, 1260],
+  [2581, 1261],
+  [2624, 1391],
+  [2260, 1400],
+  [1960, 1391],
+  [1660, 1410],
+  [1300, 1412],
+  [888, 1404],
+];
+
+function curvedRing(points, detail) {
+  const ring = points.map(([x, z]) => planPlace([x, z]));
+  if (detail === 0) return ring;
+  return ring.flatMap((p, i) => {
+    const a = ring[(i + ring.length - 1) % ring.length];
+    const b = ring[(i + 1) % ring.length];
+    const c = ring[(i + 2) % ring.length];
+    const middle = p.map((v, j) => (-a[j] + 9 * v + 9 * b[j] - c[j]) / 16);
+    return [p, middle];
+  });
+}
+
+function hall(out, points, high, detail, taper, tilt, color) {
+  const ring = curvedRing(points, detail);
+  const center = ring.reduce(
+    ([a, b], [x, z]) => [a + x / ring.length, b + z / ring.length],
+    [0, 0],
+  );
+  const rings = [0, 0.56, 1].map((t) =>
+    ring.map(([x, z]) => {
+      const factor = t === 0 ? 0.88 : 1;
+      const topY = high - taper(x);
+      return [
+        center[0] + (x - center[0]) * factor + tilt * t,
+        deckY + (topY - deckY) * t,
+        center[1] + (z - center[1]) * factor,
+      ];
+    }),
+  );
+  loft(out, 'concrete', rings, color);
+}
+
+function hull(out, points, low, shift, detail) {
+  const ring = curvedRing(points, detail);
+  const center = ring.reduce(
+    ([a, b], [x, z]) => [a + x / ring.length, b + z / ring.length],
+    [0, 0],
+  );
+  const slim = (y, s, dx) =>
+    ring.map(([x, z]) => [
+      center[0] + (x - center[0]) * s + dx,
+      y,
+      center[1] + (z - center[1]) * s,
+    ]);
   loft(
     out,
     'concrete',
-    shape.map(([y, q, move]) =>
-      Array.from({ length: v }, (_, i) => {
-        const theta = (i * Math.PI * 2) / v;
-        return [
-          x + move + Math.cos(theta) * w * q,
-          y,
-          z + Math.sin(theta) * d * (0.92 + 0.08 * Math.cos(theta)),
-        ];
-      }),
-    ),
-    tint.curves,
+    [slim(low, 0.36, shift), slim(5.1, 0.68, shift * 0.56), slim(8.53, 1, 0)],
+    shadow,
   );
 }
-function stairs(out, cx, z0, roofHeight, detail) {
-  const n = [8, 17, 38][detail],
-    step = roofHeight / n,
-    depth = 32 / n;
-  for (let i = 0; i < n; i++) {
-    const fraction = i / n;
-    B(
+
+function supports(out, detail) {
+  for (const [u, v, dx, dz] of [
+    [0.065, 0.23, 2, -1],
+    [0.137, 0.73, -2, 2],
+    [0.267, 0.17, -3, -1],
+    [0.39, 0.73, 2, 2],
+    [0.49, 0.22, -1, 2],
+    [0.64, 0.74, 2, -2],
+    [0.79, 0.4, 2, 0],
+    [0.875, 0.78, -1, -2],
+    [0.934, 0.19, -1, 2],
+  ]) {
+    const [x, z] = platePoint(u, v);
+    beam(out, 'frame', [x, -3.7, z], [x + dx, 8.55, z + dz], 2.05, 2.6, skin);
+  }
+  for (const [u, v, dx, dz] of [
+    [0.052, 0.17, 2, 1],
+    [0.085, 0.8, 1, -2],
+    [0.214, 0.13, -3, -1],
+    [0.36, 0.135, 1, -2],
+    [0.46, 0.72, -3, 3],
+    [0.52, 0.16, 2, -1],
+    [0.69, 0.753, 1, -2],
+    [0.904, 0.738, -2, 3],
+    [0.943, 0.23, 2, -1],
+  ]) {
+    const [x, z] = platePoint(u, v);
+    beam(out, 'frame', [x, 9.86, z], [x + dx, 28.46, z + dz], 1.1, 1.3, trim);
+  }
+  if (detail > 0)
+    for (const [u, v, span] of [
+      [0.225, 0.07, 6],
+      [0.347, 0.79, 11],
+      [0.82, 0.09, 8],
+    ]) {
+      const [x, z] = platePoint(u, v);
+      box(out, 'glass', [x - span / 2, 12.6, z - 2.5], [x + span / 2, 17.2, z + 2.5], windowTone);
+      const bars = detail === 1 ? 4 : 7;
+      for (let i = 0; i < bars; i++) {
+        const xx = x - span / 2 + (span * i) / (bars - 1);
+        box(out, 'frame', [xx - 0.06, 12.55, z + 2.47], [xx + 0.06, 17.25, z + 2.61], trim);
+      }
+    }
+}
+
+function edgeSections(ramp) {
+  return ramp.points.map(([x, y, z], i) => {
+    const before = ramp.points[Math.max(0, i - 1)];
+    const after = ramp.points[Math.min(ramp.points.length - 1, i + 1)];
+    const dx = after[0] - before[0],
+      dz = after[2] - before[2];
+    const scale = ramp.width / 2 / Math.hypot(dx, dz);
+    return [
+      [x - dz * scale, y, z + dx * scale],
+      [x + dz * scale, y, z - dx * scale],
+    ];
+  });
+}
+function lower(point, d) {
+  return [point[0], point[1] - d, point[2]];
+}
+
+function approach(out, path, detail) {
+  const edges = edgeSections(path);
+  const thickness = 0.39;
+  for (let i = 1; i < edges.length; i++) {
+    const [a, b] = edges[i - 1],
+      [c, d] = edges[i];
+    face(out, 'frame', [a, b, d, c], trim, [0, 1, 0]);
+    face(
       out,
       'slab',
-      cx - fraction * 8,
-      0,
-      z0 - i * depth,
-      9.6 + fraction * 7,
-      step * (i + 1),
-      depth + 0.02,
-      tint.deck,
+      [lower(a, thickness), lower(c, thickness), lower(d, thickness), lower(b, thickness)],
+      deck,
+      [0, -1, 0],
+    );
+    face(out, 'slab', [a, c, lower(c, thickness), lower(a, thickness)], deck);
+    face(out, 'slab', [d, b, lower(b, thickness), lower(d, thickness)], deck);
+  }
+  const [endA, endB] = edges.at(-1);
+  const toe = path.points.at(-1);
+  const nextToToe = path.points.at(-2);
+  const dx = toe[0] - nextToToe[0],
+    dz = toe[2] - nextToToe[2];
+  const endFactor = 1.6 / Math.hypot(dx, dz);
+  const guide = (p) => [
+    toe[0] + (p[0] - toe[0]) * 0.45 + dx * endFactor,
+    toe[1] - 0.045,
+    toe[2] + (p[2] - toe[2]) * 0.45 + dz * endFactor,
+  ];
+  const footA = guide(endA),
+    footB = guide(endB);
+  face(out, 'frame', [endA, endB, footB, footA], trim, [0, 1, 0]);
+  face(out, 'slab', [endA, footA, lower(footA, thickness), lower(endA, thickness)], deck);
+  face(out, 'slab', [footB, endB, lower(endB, thickness), lower(footB, thickness)], deck);
+  face(out, 'slab', [footA, footB, lower(footB, thickness), lower(footA, thickness)], deck);
+  // The tapering side members leave the public undercroft and the roadway unobstructed.
+  for (const index of path.supports) {
+    const [x, y, z] = path.points[index];
+    beam(out, 'frame', [x, -3.7, z], [x + 0.35, y - 0.3, z], 1.55, 1.8, skin);
+  }
+  if (detail < 1) return;
+  for (let side = 0; side < 2; side++) {
+    for (let i = 1; i < edges.length; i++) {
+      const a = edges[i - 1][side],
+        b = edges[i][side];
+      beam(out, 'metal', lower(a, -1.06), lower(b, -1.06), 0.072, 0.066, railing);
+      for (const t of detail === 1 ? [0, 0.5] : [0, 0.25, 0.5, 0.75]) {
+        const p = between(a, b, t);
+        beam(out, 'metal', lower(p, 0.08), lower(p, -1.06), 0.052, 0.05, railing);
+      }
+    }
+  }
+}
+
+function roofFeatures(out, detail) {
+  if (detail === 0) return;
+  for (let i = 0; i < 13; i++) {
+    const v = 0.09 + i * 0.063;
+    const partitions =
+      v < 0.7
+        ? [
+            [0.045, 0.605],
+            [0.818, 0.91],
+          ]
+        : [[0.1, 0.91]];
+    for (const [u0, u1] of partitions) {
+      const strip = [
+        platePoint(u0, v),
+        platePoint(u1, v),
+        platePoint(u1, v + 0.023),
+        platePoint(u0, v + 0.023),
+      ];
+      slab(out, 'metal', strip, roofY + 0.04, roofY + 0.56, pv);
+    }
+  }
+  for (const [u, v, w, d] of [
+    [0.45, 0.45, 6.4, 4],
+    [0.35, 0.57, 5.4, 4.0],
+    [0.4, 0.705, 4.7, 3.5],
+    [0.7, 0.83, 7, 4.2],
+  ]) {
+    const [x, z] = platePoint(u, v);
+    box(
+      out,
+      'frame',
+      [x - w / 2, roofY - 0.03, z - d / 2],
+      [x + w / 2, roofY + 0.96, z + d / 2],
+      deck,
     );
   }
 }
+
 function build(out, detail) {
-  slab(out, 'slab', deck, 8.55, 10, tint.deck);
-  slab(out, 'grayRoof', roof, 37.2, 40, tint.roof);
-  slab(out, 'frame', roof, 36.55, 37.2, tint.white);
-  hall(out, 18, -7, 28, 23, 10.03, 35.2, 4.4, detail);
-  hall(out, -36, 4, 20, 20, 10.03, 32.8, -6.4, detail);
-  hall(out, 57, 9, 10, 23, 10.1, 30.7, 2.0, detail);
-  B(out, 'glass', -55, 10, -24, 20, 15.7, 13, tint.glass);
-  B(out, 'glass', 50, 10, -23, 32, 19, 11, tint.glass);
-  B(out, 'glass', -53, 0, -13, 21, 7.9, 17, tint.glass);
-  const supports = [
-    [-67, 20, -58, 10],
-    [-57, -23, -61, -15],
-    [-29, 27, -37, 22],
-    [-8, -26, -15, -20],
-    [19, 29, 20, 19],
-    [63, 23, 58, 12],
-    [65, -21, 52, -18],
-  ];
-  for (const [x, z, x1, z1] of supports)
-    beam(out, 'frame', [x, 0, z], [x1, 8.81, z1], 3.1, 4.1, tint.stone);
-  const upper = [
-    [-70, 30, -60, 25],
-    [-54, -28, -64, -25],
-    [-35, 23, -42, 21],
-    [-3, -23, -9, -21],
-    [36, 25, 43, 23],
-    [67, 22, 58, 13],
-    [60, -31, 55, -20],
-  ];
-  for (const [x, z, x1, z1] of upper)
-    beam(out, 'frame', [x1, 10.01, z1], [x, 36.86, z], 3.8, 4.4, tint.white);
-  stairs(out, -10, 64, 10, detail);
-  if (detail) {
-    B(out, 'slab', -38, 0, 47, 29, 0.28, 12, tint.deck);
-    B(out, 'water', -38, 0.28, 47, 27.8, 0.061, 10.8, tint.pool);
-    B(out, 'slab', 41, 0, 45, 42, 0.28, 12.1, tint.deck);
-    B(out, 'water', 41, 0.29, 45, 41.0, 0.061, 11, tint.pool);
-    for (let i = 0; i < (detail === 2 ? 13 : 7); i++) {
-      const x = -68 + i * (detail === 2 ? 2.16 : 4.32);
-      B(out, 'metal', x, 10.1, -19, 0.13, 15, 0.13, tint.metal);
-    }
-    for (const z of [-33, -21, 29]) B(out, 'frame', -7, 40, z, 95, 0.18, 0.73, tint.white);
-  }
+  slab(out, 'slab', plate, deckY - 1.7, deckY, deck, trim);
+  slab(out, 'grayRoof', plate, roofY - 1.7, roofY, trim, roof);
+  slab(out, 'concrete', stageTower, roofY - 0.02, 40, shadow, roof);
+  hull(out, concert, -3.75, -2.3, detail);
+  hull(out, westSail, -3.75, 2.2, detail);
+  hall(out, concert, 28.62, detail, (x) => Math.max(0, (x + 42) * 0.14), -2.2, skin);
+  hall(out, westSail, 28.6, detail, (x) => Math.max(0, (83 - x) * 0.19), 2.6, skin);
+  hall(out, chamber, 25.6, detail, (x) => Math.abs(x - 47) * 0.07, -1.4, shadow);
+  hall(out, southRooms, 20.3, detail, (x) => Math.max(0, (x - 50) * 0.035), 0, skin);
+  supports(out, detail);
+  for (const ramp of ramps) approach(out, ramp, detail);
+  roofFeatures(out, detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);
-export const buildMaster = (out) => build(out, 2);
+export const buildStreet = (out) => build(out, 2);
+export const buildMaster = (out) => build(out, 3);

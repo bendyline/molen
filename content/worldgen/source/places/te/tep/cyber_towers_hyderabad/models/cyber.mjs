@@ -1,4 +1,4 @@
-/** Four rounded office quadrants, a pale diagonal screen and the blue-green atrium. */
+/** Cyber Towers at HITEC City. +Z points toward the photographed northeast approach. */
 import {
   beam,
   beamPath,
@@ -7,6 +7,7 @@ import {
   radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -17,151 +18,446 @@ export const surfaces = {
   roof: { slot: 'roof', graph: 'membrane', metallic: 0, roughness: 0.82 },
 };
 
-const pale = rgb('c9c8bc');
-const warm = rgb('9f7f65');
-const base = rgb('a5a39a');
-const gray = rgb('999b8d');
-const glazing = rgb('3e6269');
-const greenGlass = rgb('547d76');
-const darkGlass = rgb('455e60');
-const shade = rgb('697776');
-const angleMargin = 0.12;
-const quarter = Math.PI / 2;
+const radius = 46.8;
+const corner = 1.225;
+const soffit = 3.8;
+const cornice = 32.12;
+const pale = rgb('dad8cc');
+const warm = rgb('bb8a62');
+const returnWall = rgb('b18159');
+const granite = rgb('918477');
+const roofs = rgb('d8d4c6');
+const pane = rgb('415354');
+const vestibule = rgb('458e84');
+const dark = rgb('44504b');
+const tint = (color, amount) => color.map((v) => v * amount);
+const ref = 'palette:#ffffff';
 
-function arcPoint(zone, t, y, extra = 0) {
-  const a = zone * quarter + quarter - angleMargin - t * (quarter - 2 * angleMargin);
-  return [(49.1 + extra) * Math.cos(a), y, (43.7 + extra) * Math.sin(a)];
+function face(out, slot, vertices, color) {
+  quad(out, slot, vertices, normalFor(vertices[0], vertices[1], vertices[2]), color);
 }
 
-function sectorRing(zone, n, y, extra = 0) {
-  const outer = Array.from({ length: n + 1 }, (_, i) => arcPoint(zone, i / n, y, extra));
-  const a = (zone + 0.5) * quarter;
-  return [...outer, [(7.5 - extra * 0.45) * Math.cos(a), y, (7.5 - extra * 0.45) * Math.sin(a)]];
+function cap(out, slot, vertices, color) {
+  const indexes = earcut(vertices.flatMap(([x, , z]) => [x, z]));
+  for (let i = 0; i < indexes.length; i += 3) {
+    const corners = indexes.slice(i, i + 3).map((k) => vertices[k]);
+    if (normalFor(...corners)[1] < 0) corners.reverse();
+    out.addTriangle(
+      slot,
+      ref,
+      corners,
+      normalFor(...corners),
+      corners.map(([x, , z]) => [x, z]),
+      color,
+    );
+  }
 }
 
-function facadePoint(zone, segments, t, y, offset) {
-  const n = Math.min(segments - 1, Math.floor(t * segments));
-  const fraction = t * segments - n;
-  const left = arcPoint(zone, n / segments, y, offset);
-  const right = arcPoint(zone, (n + 1) / segments, y, offset);
-  return left.map((value, i) => value + fraction * (right[i] - value));
+function arc(sign, t, y, r = radius) {
+  const angle = corner * (1 - 2 * t) + (sign < 0 ? Math.PI : 0);
+  return [r * Math.cos(angle), y, r * Math.sin(angle)];
 }
 
-function diamondScreen(out, zone, detail) {
-  const { segments, bays, courses } = detail;
-  const point = (f, y, d) => facadePoint(zone, segments, f, y, d);
-  const rowHeight = 34.2 / courses;
-  const renderBar = detail.bays >= 6 ? beamPath : null;
-  for (let row = 0; row < courses; row++) {
-    const low = 6.4 + row * rowHeight;
-    const middle = low + rowHeight * 0.5;
-    const high = low + rowHeight;
-    for (let col = 0; col < bays; col++) {
-      const l = col / bays;
-      const c = (col + 0.5) / bays;
-      const r = (col + 1) / bays;
-      const glass = [
-        point(c, low + 0.36, 0.08),
-        point(r - 0.015, middle, 0.08),
-        point(c, high - 0.36, 0.08),
-        point(l + 0.015, middle, 0.08),
+function taper(sign, y, segments, r = radius) {
+  const outer = Array.from({ length: segments + 1 }, (_, i) => arc(sign, i / segments, y, r));
+  const inner = Array.from({ length: 9 }, (_, i) => arc(sign, 1 - i / 8, y, 23.6));
+  return [...outer, [9.95 * sign, y, -29.45 * sign], ...inner, [10.15 * sign, y, 28.9 * sign]];
+}
+
+function shell(out, sign, low, high, r, segments, slot, wall, roof = wall) {
+  const bottom = taper(sign, low, segments, r),
+    top = taper(sign, high, segments, r);
+  loft(out, slot, [bottom, top], wall, { cap: false });
+  cap(out, 'roof', top, roof);
+}
+
+function paneStrip(out, sign, start, end, y, height, r, color) {
+  face(
+    out,
+    'glass',
+    [
+      arc(sign, start, y, r),
+      arc(sign, end, y, r),
+      arc(sign, end, y + height, r),
+      arc(sign, start, y + height, r),
+    ],
+    color,
+  );
+}
+
+function ribbons(out, sign, segments, courses) {
+  const stride = (30.35 - soffit) / courses;
+  for (let storey = 0; storey < courses; storey++) {
+    const y = soffit + (storey + 0.52) * stride;
+    const height = Math.min(1.1, stride * 0.33);
+    for (let i = 0; i < segments; i++) {
+      const inset = i === Math.floor(segments / 2) || i === 0 ? 0.12 : 0.024;
+      const a = (i + inset) / segments,
+        b = (i + 0.99) / segments;
+      const color = tint(pane, 0.93 + ((2 * storey + i) % 6) * 0.027);
+      paneStrip(out, sign, a, b, y, height, radius + 0.075, color);
+    }
+  }
+}
+
+function lattice(out, sign, detail) {
+  const starts = detail.bays;
+  const band = (cornice - soffit - 0.7) / detail.rows;
+  for (let row = 0; row < detail.rows; row++) {
+    const low = soffit + 0.26 + row * band;
+    const middle = low + band / 2,
+      high = low + band;
+    for (let bay = 0; bay < starts; bay++) {
+      const a = bay / starts,
+        b = (bay + 0.5) / starts,
+        c = (bay + 1) / starts;
+      const weld = (t, y) => arc(sign, t, y, radius + 0.38);
+      const w = detail.bar;
+      for (const [u, v, m, n] of [
+        [a, middle, b, low],
+        [b, low, c, middle],
+        [a, middle, b, high],
+        [b, high, c, middle],
+      ]) {
+        if (detail.ribs) {
+          beam(out, 'trim', weld(u, v), weld(m, n), w, 0.3, pale);
+        } else {
+          face(
+            out,
+            'trim',
+            [
+              weld(u, v - w * 0.52),
+              weld(m, n - w * 0.52),
+              weld(m, n + w * 0.52),
+              weld(u, v + w * 0.52),
+            ],
+            pale,
+          );
+        }
+      }
+      if (detail.fasteners && row < detail.rows - 1) {
+        const [x, , z] = weld(b, high);
+        box(out, 'trim', [x - 0.32, high - 0.3, z - 0.32], [x + 0.32, high + 0.3, z + 0.32], pale);
+      }
+    }
+  }
+}
+
+function roofCrown(out, sign, detail) {
+  const outer = radius + 0.87;
+  const points = Array.from({ length: detail.arc + 1 }, (_, i) =>
+    arc(sign, i / detail.arc, 34.65, outer),
+  );
+  beamPath(out, 'trim', points, 0.65, 0.53, pale);
+  const ribs = detail.ringRibs;
+  for (let index = 0; index <= ribs; index++) {
+    const t = index / ribs;
+    const toe = arc(sign, t, cornice - 0.08, radius - 2.4);
+    const knee = arc(sign, t, 34.15, radius - 1.9);
+    const edge = arc(sign, t, 34.65, outer);
+    if (detail.ribs) {
+      beam(out, 'trim', toe, knee, 0.26, 0.29, pale);
+      beam(out, 'trim', knee, edge, 0.26, 0.26, pale);
+    } else beam(out, 'trim', toe, edge, 0.34, 0.29, pale);
+  }
+}
+
+function officeWing(out, sign, detail) {
+  const { arc: segments, windows } = detail;
+  shell(
+    out,
+    sign,
+    0,
+    detail.posts === 1 ? soffit + 0.1 : 2.92,
+    radius - 1.9,
+    segments,
+    'base',
+    granite,
+    roofs,
+  );
+  if (detail.posts > 1)
+    shell(out, sign, 2.8, soffit + 0.15, radius - 3.35, segments, 'glass', dark);
+  shell(out, sign, soffit, cornice, radius, segments, 'wall', warm, roofs);
+  const atY = (y, r) => taper(sign, y, segments, r);
+  loft(
+    out,
+    'wall',
+    [atY(cornice - 0.67, radius + 0.16), atY(cornice - 0.13, radius + 0.16)],
+    returnWall,
+    { cap: false },
+  );
+  ribbons(out, sign, segments, windows);
+  lattice(out, sign, detail);
+  roofCrown(out, sign, detail);
+  for (let i = 0; i < detail.posts; i++) {
+    const [x, , z] = arc(sign, (i + 0.5) / detail.posts, 0, radius - 0.9);
+    box(out, 'base', [x - 0.52, 0, z - 0.52], [x + 0.52, soffit + 0.16, z + 0.52], granite);
+  }
+}
+
+const glyph = {
+  C: [
+    [1, 0, 0.24, 0],
+    [0.24, 0, 0, 0.22],
+    [0, 0.22, 0, 0.78],
+    [0, 0.78, 0.24, 1],
+    [0.24, 1, 1, 1],
+  ],
+  Y: [
+    [0, 1, 0.5, 0.47],
+    [1, 1, 0.5, 0.47],
+    [0.5, 0.47, 0.5, 0],
+  ],
+  B: [
+    [0, 0, 0, 1],
+    [0, 1, 0.69, 1],
+    [0.69, 1, 1, 0.76],
+    [1, 0.76, 0.73, 0.5],
+    [0.73, 0.5, 0, 0.5],
+    [0.73, 0.5, 1, 0.25],
+    [1, 0.25, 0.74, 0],
+    [0.74, 0, 0, 0],
+  ],
+  E: [
+    [1, 0, 0, 0],
+    [0, 0, 0, 1],
+    [0, 1, 1, 1],
+    [0, 0.51, 0.8, 0.51],
+  ],
+  R: [
+    [0, 0, 0, 1],
+    [0, 1, 0.72, 1],
+    [0.72, 1, 1, 0.77],
+    [1, 0.77, 0.72, 0.51],
+    [0.72, 0.51, 0, 0.51],
+    [0.51, 0.51, 1, 0],
+  ],
+  T: [
+    [0, 1, 1, 1],
+    [0.5, 1, 0.5, 0],
+  ],
+  O: [
+    [0.25, 0, 0.75, 0],
+    [0.75, 0, 1, 0.24],
+    [1, 0.24, 1, 0.76],
+    [1, 0.76, 0.75, 1],
+    [0.75, 1, 0.25, 1],
+    [0.25, 1, 0, 0.76],
+    [0, 0.76, 0, 0.24],
+    [0, 0.24, 0.25, 0],
+  ],
+  W: [
+    [0, 1, 0.22, 0],
+    [0.22, 0, 0.5, 0.56],
+    [0.5, 0.56, 0.78, 0],
+    [0.78, 0, 1, 1],
+  ],
+  S: [
+    [1, 1, 0.25, 1],
+    [0.25, 1, 0, 0.75],
+    [0, 0.75, 0.28, 0.51],
+    [0.28, 0.51, 0.77, 0.51],
+    [0.77, 0.51, 1, 0.25],
+    [1, 0.25, 0.75, 0],
+    [0.75, 0, 0, 0],
+  ],
+};
+
+function letterLine(out) {
+  const label = 'CYBER TOWERS';
+  for (const [index, letter] of [...label].entries()) {
+    if (letter === ' ') continue;
+    const x = -4.82 + index * 0.84;
+    for (const [ax, ay, bx, by] of glyph[letter]) {
+      beam(
+        out,
+        'trim',
+        [x + ax * 0.58, 31.06 + ay * 0.8, 29.35],
+        [x + bx * 0.58, 31.06 + by * 0.8, 29.35],
+        0.085,
+        0.055,
+        dark,
+      );
+    }
+  }
+}
+
+function entrancePaving(out) {
+  const tile = rgb('918277');
+  const court = rgb('c9c3b3');
+  const yAt = (z) => 0.23 - Math.max(0, z - 33) * 0.009;
+  const corners = [
+    [-10.05, 29.3],
+    [-13.93, 43.8],
+    [13.93, 43.8],
+    [10.05, 29.3],
+  ];
+  const top = corners.map(([x, z]) => [x, yAt(z), z]);
+  loft(out, 'base', [corners.map(([x, z]) => [x, 0, z]), top], court, { cap: false });
+  cap(out, 'base', top, court);
+  for (const x of [-8.1, -4.8, 4.8, 8.1])
+    for (const z of [33.3, 36.2, 39.1, 42.0]) {
+      const corners = [
+        [x, z - 0.65],
+        [x - 0.65, z],
+        [x, z + 0.65],
+        [x + 0.65, z],
       ];
-      quad(
+      cap(
         out,
-        'glass',
-        glass,
-        normalFor(glass[0], glass[1], glass[2]),
-        (row + col) % 2 ? glazing : darkGlass,
+        'base',
+        corners.map(([u, v]) => [u, yAt(v) + 0.015, v]),
+        tile,
       );
-      if (!renderBar) continue;
-      const d = 0.17;
-      renderBar(
+    }
+}
+
+function foyer(out, detail) {
+  const n = detail.arc;
+  const capRing = (y, r) => radialRing(y, r, r, n * 2);
+  const dome = rgb('465b54');
+  loft(
+    out,
+    'glass',
+    [capRing(31.55, 23.9), capRing(33.9, 19.5), capRing(34.81, 8.0), capRing(34.9, 3.4)],
+    dome,
+  );
+  if (detail.posts > 1)
+    for (const [x, z] of [
+      [0, 20.7],
+      [0, -20.7],
+      [20.7, 0],
+      [-20.7, 0],
+    ]) {
+      const toRing = (y, a, b) => radialRing(y, a, b, detail.ribs ? 18 : 10, [x, z]);
+      const major = x === 0 ? 6.1 : 3.6,
+        minor = x === 0 ? 3.6 : 6.1;
+      loft(
+        out,
+        'roof',
+        [toRing(32.53, major, minor), toRing(34.04, 0.86 * major, 0.86 * minor)],
+        rgb('8c8e83'),
+      );
+    }
+  if (detail.ribs) {
+    for (let i = 0; i < 16; i++) {
+      const a = (i * Math.PI) / 8;
+      const p = (r, y) => [r * Math.cos(a), y, r * Math.sin(a)];
+      beamPath(
         out,
         'trim',
-        [point(l, middle, d), point(c, low, d), point(r, middle, d)],
-        detail.bar,
-        0.18,
-        pale,
-      );
-      renderBar(
-        out,
-        'trim',
-        [point(l, middle, d), point(c, high, d), point(r, middle, d)],
-        detail.bar,
-        0.18,
-        pale,
+        [p(23.9, 31.62), p(19.5, 33.96), p(8, 34.83), p(3.4, 34.9)],
+        0.1,
+        0.09,
+        roofs,
       );
     }
   }
-}
-
-function quadrant(out, zone, detail) {
-  const make = (y, offset) => sectorRing(zone, detail.segments, y, offset);
-  loft(out, 'glass', [make(0.58, -2.5), make(5.6, -2.55)], darkGlass);
-  loft(out, 'wall', [make(5.55, -0.3), make(6.45, 0), make(40.7, 0), make(42.48, -0.35)], warm);
-  loft(out, 'wall', [make(41.55, 0.28), make(42.9, 0.27), make(43.2, -0.45)], pale);
-  loft(out, 'roof', [make(43.13, -1.0), make(43.32, -1.0)], gray);
-  diamondScreen(out, zone, detail);
-  const posts = detail.bays >= 6 ? 5 : 2;
-  for (let i = 0; i < posts; i++) {
-    const [x, , z] = arcPoint(zone, (i + 0.45) / posts, 0, -1.75);
-    box(out, 'wall', [x - 0.85, 0.46, z - 0.75], [x + 0.85, 6.1, z + 0.75], pale);
-  }
-}
-
-function plaza(out, detail) {
-  const slab = (y, x, z) => radialRing(y, x, z, detail.segments * 4);
-  loft(out, 'base', [slab(0, 52, 46.3), slab(0.55, 51.65, 45.95)], base);
-  box(out, 'base', [-12.3, 0.05, 44.5], [12.3, 0.5, 51.65], base);
-  box(out, 'trim', [-13.7, 5.59, 40.5], [13.7, 6.34, 51.4], pale);
-  const n = detail.bays >= 6 ? 5 : 3;
-  for (let i = 0; i < n; i++) {
-    const x = -10.15 + (i * 20.3) / (n - 1);
-    box(out, 'wall', [x - 0.46, 0.42, 48.3], [x + 0.46, 5.75, 49.25], pale);
-  }
-}
-
-function atrium(out, detail) {
-  function ring(y, scale) {
-    const plan = [
-      [8.9, 42.2],
-      [11.9, 36.8],
-      [11.9, -36.8],
-      [8.9, -42.2],
-      [-8.9, -42.2],
-      [-11.9, -36.8],
-      [-11.9, 36.8],
-      [-8.9, 42.2],
-    ];
-    return plan.map(([x, z]) => [x * scale, y, z * scale]);
-  }
-  loft(out, 'glass', [ring(0.45, 0.99), ring(42.4, 1)], greenGlass);
-  loft(out, 'glass', [ring(42.35, 1.01), ring(46.4, 0.7), ring(47.45, 0.34)], glazing);
-  loft(out, 'trim', [ring(47.4, 0.35), ring(48.1, 0.31)], pale);
-  loft(out, 'wall', [ring(41.25, 1.009), ring(42.42, 1.009)], pale, { cap: false });
-  const count = detail.bays;
-  for (const side of [-1, 1]) {
-    const z = 42.27 * side;
-    for (let j = 0; j <= count; j++) {
-      const x = -8.85 + (j * 17.7) / count;
-      box(out, 'trim', [x - 0.075, 0.55, z - 0.064], [x + 0.075, 41.29, z + 0.064], shade);
-      if (j % 2 && count > 4)
-        beam(out, 'trim', [x, 42.46, z], [x * 0.33, 47.5, z * 0.34], 0.1, 0.13, pale);
+  for (const sign of [-1, 1]) {
+    const wallFace = (x, y) => [x, y, (28.75 - 0.75 * Math.pow(x / 10.3, 2)) * sign];
+    const n = detail.portal;
+    for (let i = 0; i < n; i++) {
+      const x1 = -10.15 + (i * 20.3) / n,
+        x2 = -10.15 + ((i + 1) * 20.3) / n;
+      const row = [
+        wallFace(x1, 0.25),
+        wallFace(x2, 0.25),
+        wallFace(x2, 30.52),
+        wallFace(x1, 30.52),
+      ];
+      if (sign < 0) row.reverse();
+      face(out, 'glass', row, tint(vestibule, 0.83 + (0.18 * (i % 4)) / 3));
+      if (detail.ribs) {
+        const [x, , z] = wallFace(x1, 0);
+        box(out, 'trim', [x - 0.055, 0.18, z - 0.09], [x + 0.055, 30.7, z + 0.09], dark);
+        for (let floor = 1; floor < 10; floor++) {
+          const y = 3.02 * floor;
+          const sill = [
+            [x1, y],
+            [x2, y],
+            [x2, y + 0.11],
+            [x1, y + 0.11],
+          ].map(([u, v]) => {
+            const [, , z] = wallFace(u, v);
+            return [u, v, z + sign * 0.09];
+          });
+          if (sign < 0) sill.reverse();
+          face(out, 'trim', sill, tint(dark, 1.22));
+        }
+      }
     }
-    for (let j = 0; j < 10; j += detail.bays >= 6 ? 1 : 3) {
-      const y = 5.7 + j * 3.91;
-      box(out, 'trim', [-9, y, z - 0.057], [9, y + 0.16, z + 0.057], shade);
-    }
+    box(out, 'trim', [-10.45, 30.35, 28.3 * sign - 0.94], [10.45, 32.45, 28.3 * sign + 0.96], pale);
+    box(
+      out,
+      'base',
+      [-10.05, 0, Math.min(27.8 * sign, 34.6 * sign)],
+      [10.05, 0.23, Math.max(27.8 * sign, 34.6 * sign)],
+      roofs,
+    );
+    box(
+      out,
+      'glass',
+      [-2.1, 0.23, 28.65 * sign - 0.28],
+      [2.1, 3.09, 28.65 * sign + 0.28],
+      tint(vestibule, 0.57),
+    );
+    if (detail.ribs)
+      for (const x of [-2.08, -0.65, 0.65, 2.08]) {
+        box(
+          out,
+          'trim',
+          [x - 0.045, 0.22, 28.65 * sign - 0.31],
+          [x + 0.045, 3.11, 28.65 * sign + 0.31],
+          pale,
+        );
+      }
   }
+  if (detail.posts > 1) entrancePaving(out);
+  if (detail.signage) letterLine(out);
 }
 
 function build(out, detail) {
-  plaza(out, detail);
-  for (let zone = 0; zone < 4; zone++) quadrant(out, zone, detail);
-  atrium(out, detail);
+  for (const sign of [-1, 1]) officeWing(out, sign, detail);
+  foyer(out, detail);
 }
 
-export const buildSkyline = (out) => build(out, { segments: 3, bays: 3, courses: 3, bar: 0.4 });
-export const buildDistrict = (out) => build(out, { segments: 10, bays: 5, courses: 5, bar: 0.4 });
-export const buildStreet = (out) => build(out, { segments: 12, bays: 6, courses: 5, bar: 0.4 });
-export const buildCloseup = (out) => build(out, { segments: 16, bays: 8, courses: 6, bar: 0.36 });
+export const buildSkyline = (out) =>
+  build(out, { arc: 6, windows: 3, bays: 4, rows: 3, bar: 0.52, posts: 1, portal: 3, ringRibs: 2 });
+export const buildDistrict = (out) =>
+  build(out, {
+    arc: 16,
+    windows: 9,
+    bays: 11,
+    rows: 5,
+    bar: 0.48,
+    posts: 6,
+    portal: 10,
+    ringRibs: 13,
+  });
+export const buildStreet = (out) =>
+  build(out, {
+    arc: 26,
+    windows: 9,
+    bays: 12,
+    rows: 5,
+    bar: 0.54,
+    posts: 12,
+    portal: 20,
+    ringRibs: 28,
+    ribs: true,
+    signage: true,
+  });
+export const buildCloseup = (out) =>
+  build(out, {
+    arc: 34,
+    windows: 9,
+    bays: 12,
+    rows: 5,
+    bar: 0.54,
+    posts: 16,
+    portal: 26,
+    ringRibs: 36,
+    ribs: true,
+    signage: true,
+    fasteners: true,
+  });

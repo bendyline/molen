@@ -6,24 +6,27 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.521596,
-    "latitude": 30.081308
+    "longitude": 120.52191,
+    "latitude": 30.082
   },
-  "visualBrief": "Baseball and softball field pairs with cloud-like white grandstand roofs, gold woven screens and elevated linking paths.",
+  "visualBrief": "Open competition diamonds in two separate parcels, a white four-armed canopy with a fine steel soffit, two smaller folded shelters, the glazed training hotel, and paved public terraces.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the field-side end of the larger stadium. Field bearings and site axis remain open."
+    "origin": "WGS84 registration point at 4.70 m on the site datum",
+    "note": "Local +X points east and +Z points south. Each mapped playing field has its own measured bearing."
   },
   "sourceFacts": {
     "completed": 2022,
     "fieldCount": 4,
     "baseballLots": 1,
     "softballLots": 1,
-    "grossSquareMeters": 136000
+    "grossSquareMeters": 160139.1,
+    "trainingHotelHeightMeters": 47.35,
+    "gymnasiumHeightMeters": 22.75,
+    "primaryCanopyTrussSpacingMeters": 9
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale exterior geometry registered to the UAD as-built plan, current map outlines, and the WGS84 orthophoto.",
   "referencePages": [
     "https://www.hangzhou2022.cn/sssg/sscg/202203/t20220330_46255.shtml",
     "https://www.hangzhou2022.cn/sqzc/sxsq/202203/t20220317_45354.shtml",
@@ -33,18 +36,25 @@
     "https://lbs.amap.com/faq/advisory/others/39838",
     "https://arcfly.net/the-hangzhou-asian-games-baseball-and-softball-sports-cultural-center-by-uad/",
     "https://en.wikipedia.org/wiki/Venues_of_the_2022_Asian_Games",
-    "https://whc.unesco.org/en/list/1443/maps/"
+    "https://whc.unesco.org/en/list/1443/maps/",
+    "https://www.gooood.cn/en/hangzhou-asian-games-baseball-and-softball-sports-cultural-center-uad.htm",
+    "https://www.zssia.cn/news/1696.html",
+    "https://www.sport.gov.cn/n14471/n14482/n14519/c953979/content.html",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://protomaps.com/basemaps/",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.521596,
-      30.081308
+      120.52191,
+      30.082
     ],
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Venues_of_the_2022_Asian_Games",
+    "source": "https://www.gooood.cn/en/hangzhou-asian-games-baseball-and-softball-sports-cultural-center-uad.htm",
     "sourceDocument": "site-reference.json",
-    "note": "The published Games venue list provides this draft point near the Jinghu interchange. The official Games site locates the compound east of Jingshui Road and north of Xingyue Road, and Amap lists the property at 916 Xingyue Road in its separate GCJ-02 datum. The draft uses the venue-list WGS84 point. Exact fields, footprint, raised circulation and bearing remain open."
+    "note": "UAD plans and WGS84 aerial imagery register the two baseball fields to Lot A and the two softball fields to Lot E, on opposite sides of the canal and Xingyue Road. Three individually traced white roofs cover the principal seating. The cross-shaped main canopy branches over the public approach and gym. Unrelated pitches, the river and both roads remain visible in the native scene.",
+    "heading": 0
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -71,8 +81,8 @@
           "screen": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.36,
-            "roughness": 0.66
+            "metallic": 0.32,
+            "roughness": 0.69
           },
           "concrete": {
             "graph": "concrete_plain",
@@ -97,73 +107,73 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior of the two existing competition parcels. Park furniture, temporary event branding and stadium interiors are simplified or omitted.",
+    "Four field and three canopy outlines are registered to aerial imagery. Ground heights and canopy profiles are interpretations of published topography, photography and sections."
   ],
   "qaCameras": [
     {
       "name": "four-fields-and-canopies",
       "position": [
-        323,
-        236,
-        339
+        492,
+        412,
+        490
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -15,
+        3,
+        -10
       ],
       "fov": 51
     },
     {
-      "name": "main-woven-grandstand",
+      "name": "lot-a-and-main-canopy",
       "position": [
-        -83,
-        12,
-        -216
+        25,
+        184,
+        -413
       ],
       "lookAt": [
-        -130,
-        16,
-        -156
+        -151,
+        12,
+        -155
       ],
-      "fov": 64
+      "fov": 53
     },
     {
-      "name": "raised-circulation",
+      "name": "sculpted-steel-soffit",
       "position": [
-        -302,
-        151,
-        -207
+        -121,
+        9,
+        -72
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        -211,
+        13,
+        -132
       ],
-      "fov": 46
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    433,
-    24.620994567871094,
-    354.5974884033203
+    705.4700012207031,
+    49.25,
+    498.0500030517578
   ],
   "actualBounds": {
     "min": [
-      -220,
+      -366.19000244140625,
       0,
-      -176.5974884033203
+      -242.9499969482422
     ],
     "max": [
-      213,
-      24.620994567871094,
-      178
+      339.2799987792969,
+      49.25,
+      255.10000610351562
     ]
   },
   "sharedSurfaces": [
@@ -189,10 +199,10 @@
     }
   ],
   "mesh": {
-    "triangles": 13172,
-    "vertices": 26400,
+    "triangles": 9915,
+    "vertices": 22945,
     "materials": 4,
-    "bytes": 1111348,
-    "sha256": "sha256:9e417b438bb0998014912b5fbd854f4d1a035d14d9ff9596ce78d10bf537ce28"
+    "bytes": 947916,
+    "sha256": "sha256:c25aee1f86b7d81188899f322d4f22226c4511e5473924d47faee7b6277a4dbb"
   }
 }

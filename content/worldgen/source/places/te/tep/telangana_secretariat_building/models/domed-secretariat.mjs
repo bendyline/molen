@@ -15,14 +15,14 @@ export const surfaces = {
 };
 
 const color = {
-  ivory: rgb('eee4d5'),
-  crown: rgb('f0e5d0'),
-  warm: rgb('d5b8a8'),
-  pink: rgb('ad7967'),
-  roof: rgb('b3a38e'),
-  glass: rgb('526b70'),
+  ivory: rgb('f4efe5'),
+  crown: rgb('f5eee4'),
+  warm: rgb('caad89'),
+  pink: rgb('a86e55'),
+  roof: rgb('d1cabc'),
+  glass: rgb('507985'),
   shadow: rgb('39474a'),
-  gold: rgb('ab8038'),
+  gold: rgb('584c3b'),
 };
 
 function ringFace(out, material, points, hint, tint) {
@@ -57,237 +57,401 @@ function profile(out, x, z, rings, segments) {
   }
 }
 
-function dome(out, x, base, z, radius, height, segments, principal, detail) {
-  const r = (a) => radius * a;
-  const h = (a) => base + height * a;
-  const rings = [
-    [base, r(0.86)],
-    [h(0.09), r(0.86)],
-    [h(0.09), r(1.03), 'sandstone', color.warm],
-    [h(0.17), r(1.03), 'sandstone', color.warm],
-    [h(0.27), r(1.0)],
-    [h(0.49), r(0.96)],
-    [h(0.69), r(0.69)],
-    [h(0.81), r(0.34)],
-    [h(0.88), r(0.16)],
-    [h(0.9), r(0.17), 'finial', color.gold],
-    [h(0.95), r(0.085), 'finial', color.gold],
-    [h(1), 0, 'finial', color.gold],
-  ];
-  if (detail < 2 && !principal) {
-    const simple = [rings[0], rings[3], rings[5], rings[6], rings[8], rings[11]];
-    profile(out, x, z, simple, segments);
-  } else profile(out, x, z, rings, segments);
-  if (detail === 2 && principal) {
-    for (let i = 0; i < 12; i++) {
-      const a = (i * 2 * Math.PI) / 12;
-      B(
-        out,
-        'sandstone',
-        x + Math.cos(a) * r(0.98),
-        h(0.18),
-        z + Math.sin(a) * r(0.98),
-        0.42,
-        height * 0.19,
-        0.42,
-        color.warm,
-      );
-    }
-  }
+const maximumHeight = 80.772;
+const floor = 4.2672;
+const wings = { width: 186.25, depth: 94.0, parapet: 34.7 };
+
+function window(
+  out,
+  orientation,
+  across,
+  y,
+  plane,
+  width,
+  height,
+  tint = color.glass,
+  direction = Math.sign(plane),
+) {
+  const point = (u, v) => (orientation ? [u, v, plane] : [plane, v, u]);
+  const hint = orientation ? [0, 0, direction] : [direction, 0, 0];
+  ringFace(
+    out,
+    'glass',
+    [
+      point(across - width * 0.5, y),
+      point(across + width * 0.5, y),
+      point(across + width * 0.5, y + height),
+      point(across - width * 0.5, y + height),
+    ],
+    hint,
+    tint,
+  );
 }
 
-function arch(out, x, y, z, width, height, facing, detail) {
-  const radius = width / 2;
-  const impost = y + height - radius;
-  const segments = detail === 2 ? 10 : 6;
+function arch(out, x, z, y, width, height, facing, segments = 10, tint = color.glass) {
   const edge = [
-    [x - radius, y, z],
-    [x + radius, y, z],
-    [x + radius, impost, z],
+    [x - width / 2, y, z],
+    [x + width / 2, y, z],
+    [x + width / 2, y + height - width / 2, z],
   ];
   for (let i = 1; i <= segments; i++) {
     const a = (i * Math.PI) / segments;
-    edge.push([x + radius * Math.cos(a), impost + radius * Math.sin(a), z]);
+    edge.push([
+      x + (width / 2) * Math.cos(a),
+      y + height - width / 2 + (width / 2) * Math.sin(a),
+      z,
+    ]);
   }
   const normal = [0, 0, facing];
-  const points = facing > 0 ? edge : edge.reverse();
   out.addConvexPolygon(
     'glass',
     'palette:#ffffff',
-    points,
+    facing > 0 ? edge : edge.reverse(),
     normal,
     ([u, v]) => [u, v],
-    color.shadow,
+    tint,
   );
+}
+
+function bun(out, x, z, y, r, height, segments, detail) {
+  const ring = (t, scale, slot = 'plaster', tint = color.crown) => [
+    y + height * t,
+    r * scale,
+    slot,
+    tint,
+  ];
+  const full = [
+    ring(0, 0.89),
+    ring(0.08, 0.9),
+    ring(0.11, 1.0, 'sandstone', color.warm),
+    ring(0.17, 1.0),
+    ring(0.32, 1.0),
+    ring(0.53, 0.83),
+    ring(0.71, 0.62),
+    ring(0.86, 0.36),
+    ring(0.93, 0.14),
+    ring(0.95, 0.11),
+    ring(1, 0),
+  ];
+  profile(
+    out,
+    x,
+    z,
+    detail === 2 ? full : [full[0], full[3], full[5], full[7], full[10]],
+    segments,
+  );
+}
+
+function principal(out, facing, detail) {
+  const z = 35.1 * facing;
+  B(out, 'plaster', 0, 2.35, z, 40.5, 49.9, 23.9, color.ivory);
+  B(out, 'sandstone', 0, 32.1, 47.15 * facing, 39.2, 0.8, 0.8, color.warm);
+  B(out, 'sandstone', 0, 51.6, z, 39.7, 1.16, 23.9, color.warm);
+  B(out, 'plaster', 0, 52.76, 34.75 * facing, 36.1, 4.0, 20.5, color.ivory);
+  B(out, 'plaster', 0, 56.72, z, 22.4, 5.3, 18.65, color.ivory);
+  B(out, 'sandstone', 0, 61.55, z, 21.95, 0.86, 18.9, color.warm);
+  const size = detail === 2 ? 30 : detail === 1 ? 14 : 8;
+  const rings = [
+    [62.0, 7.49],
+    [62.35, 8.23, 'sandstone', color.warm],
+    [63.18, 8.23],
+    [64.0, 8.23],
+    [65.1, 8.13],
+    [67.1, 7.82],
+    [69.2, 7.15],
+    [71.2, 6.06],
+    [73.1, 4.76],
+    [74.9, 3.15],
+    [75.95, 1.73],
+    [76.65, 0.8],
+  ];
+  profile(
+    out,
+    0,
+    z,
+    detail === 2 ? rings : rings.filter((_, i) => [0, 1, 3, 6, 8, 10, 11].includes(i)),
+    size,
+  );
+  // An emblem silhouette finishes the documented 265-foot profile.
+  profile(
+    out,
+    0,
+    z,
+    [
+      [76.65, 0.8],
+      [77.15, 1.0, 'finial', color.gold],
+      [78.48, 1.0, 'finial', color.gold],
+      [78.62, 0.64, 'finial', color.gold],
+      [80.05, 0.6, 'finial', color.gold],
+      [maximumHeight, 0.36, 'finial', color.gold],
+    ],
+    detail === 2 ? 14 : detail === 1 ? 8 : 5,
+  );
+  const face = 47.13 * facing;
+  arch(out, 0, face, 35.6, 11.45, 15.25, facing, detail === 2 ? 12 : 6);
   if (detail === 2) {
-    const trimDepth = z + facing * 0.05;
+    for (let column = -2; column <= 2; column++)
+      B(
+        out,
+        'sandstone',
+        column * 2.27,
+        35.62,
+        face + 0.046 * facing,
+        0.08,
+        11.5,
+        0.11,
+        color.warm,
+      );
+    for (let row = 0; row < 8; row++)
+      B(
+        out,
+        'sandstone',
+        0,
+        35.93 + row * 1.43,
+        face + 0.043 * facing,
+        11.26,
+        0.09,
+        0.09,
+        color.warm,
+      );
+    const court = 23.12 * facing;
+    arch(out, 0, court, 35.62, 10.94, 15.04, -facing, 10);
+    for (const x of [-15.6, -9.12, 9.12, 15.6])
+      B(out, 'plaster', x, 34.9, court, 0.6, 16.61, 0.63, color.ivory);
+    for (let row = 0; row < 6; row++)
+      for (let column = 0; column < 7; column++) {
+        window(
+          out,
+          true,
+          (column - 3) * 4.85,
+          7.7 + row * floor,
+          court,
+          2.07,
+          2.52,
+          color.glass,
+          -facing,
+        );
+      }
+    for (const x of [-12.5, 12.5])
+      for (const y of [38.5, 43.95, 48.05])
+        window(out, true, x, y, court, 1.66, 2.6, color.glass, -facing);
+  }
+  if (detail) {
     for (const side of [-1, 1])
-      B(out, 'sandstone', x + side * radius, y, trimDepth, 0.19, impost - y, 0.14, color.warm);
-    B(out, 'sandstone', x, y - 0.15, trimDepth, width + 0.5, 0.18, 0.2, color.warm);
+      for (const x of [8.23, 13.6, 17.75]) {
+        const across = x * side;
+        B(out, 'plaster', across, 34.35, face, 0.57, 17.04, 0.53, color.ivory);
+        for (let row = 0; row < 3; row++)
+          window(
+            out,
+            true,
+            across + side * 1.54,
+            37.48 + row * 3.75,
+            face + 0.16 * facing,
+            1.31,
+            2.1,
+          );
+        const xTop = across * 0.52;
+        window(out, true, xTop, 57.12, 44.11 * facing, 1.56, 3.28);
+      }
+    for (let i = 0; i < 5; i++)
+      for (let row = 0; row < 5; row++)
+        window(out, true, (i - 2) * 6.1, 13.4 + row * floor, face + 0.04 * facing, 2.1, 2.62);
+  }
+  for (const x of [-12.5, 12.5])
+    for (const shift of [-7.7, 7.7]) {
+      B(out, 'plaster', x, 53.0, z + shift, 7.4, 4.25, 7.3, color.ivory);
+      bun(out, x, z + shift, 56.9, 3.85, 5.02, detail === 2 ? 12 : detail === 1 ? 6 : 5, detail);
+    }
+  if (detail)
+    for (const x of [-21.19, 21.19])
+      for (const shift of detail === 2 ? [-6.0, 6.0] : [6.0 * facing]) {
+        B(out, 'plaster', x, 34.4, z + shift, 5.73, 8.51, 5.82, color.ivory);
+        bun(out, x, z + shift, 42.9, 3.02, 5.3, detail === 2 ? 12 : detail === 1 ? 6 : 5, detail);
+      }
+}
+
+function facade(out, orientation, sign, detail) {
+  const extent = orientation ? wings.width : wings.depth - 36.0;
+  const plane = (orientation ? 47.04 : 93.22) * sign;
+  const bands = orientation ? [-1, 1] : [0];
+  const columns = orientation ? (detail === 2 ? 12 : 7) : detail === 2 ? 9 : 5;
+  for (const side of bands) {
+    const edge = orientation ? 20.35 : -extent * 0.49;
+    const span = orientation ? wings.width * 0.49 - edge : extent * 0.98;
+    const start = orientation ? edge * side : edge;
+    const center = orientation ? (edge + span / 2) * side : 0;
+    const trim = (y, h, width) =>
+      orientation
+        ? B(out, 'sandstone', center, y, plane, width, h, 0.65, color.warm)
+        : B(out, 'sandstone', plane, y, center, 0.65, h, width, color.warm);
+    trim(6.32, 0.34, span);
+    trim(32.53, 1.15, span);
+    if (!detail) {
+      for (const y of [11.6, 22.6])
+        window(out, orientation, center, y, plane + sign * 0.22, span * 0.96, 1.9);
+      continue;
+    }
+    for (let i = 0; i < columns; i++) {
+      const d = ((i + 0.5) * span) / columns;
+      const across = orientation ? start + d * side : start + d;
+      if (orientation)
+        arch(out, across, plane + sign * 0.18, 2.41, 2.55, 4.3, sign, detail === 2 ? 6 : 4);
+      for (let row = 0; row < 6; row += detail === 2 ? 1 : 2) {
+        const y = 7.32 + row * floor;
+        const n = detail === 2 ? 2 : 1;
+        for (let division = 0; division < n; division++) {
+          const offset = division === 0 ? -0.6 : 0.6;
+          window(
+            out,
+            orientation,
+            across + (n > 1 ? offset : 0),
+            y,
+            plane + sign * 0.26,
+            n > 1 ? 1.02 : 2.25,
+            2.13,
+          );
+        }
+      }
+      if (detail === 2) {
+        const y = 6.5;
+        const edge = across + (orientation ? side : 1) * 3.06;
+        if (orientation) B(out, 'plaster', edge, y, plane, 0.55, 25.76, 0.79, color.ivory);
+        else B(out, 'plaster', plane, y, edge, 0.79, 25.76, 0.55, color.ivory);
+      }
+    }
   }
 }
 
-function facade(out, facing, detail) {
-  const z = facing * 42.82;
-  const bayCount = detail === 2 ? 10 : detail === 1 ? 6 : 0;
-  for (const direction of [-1, 1]) {
-    const center = direction * 53.6;
-    B(out, 'sandstone', center, 3.7, z, 69.2, 0.54, 0.76, color.warm);
-    B(out, 'sandstone', center, 27.25, z, 69.2, 1.48, 1.28, color.warm);
-    B(out, 'plaster', center, 29.17, z - facing * 0.22, 68.6, 1.68, 1.03, color.ivory);
-    if (!detail) {
-      B(out, 'glass', center, 9.25, z, 65.5, 1.65, 0.45, color.glass);
-      B(out, 'glass', center, 20.75, z, 65.5, 1.65, 0.45, color.glass);
-    }
-    for (let i = 0; i < bayCount; i++) {
-      const x = direction * (21.5 + ((i + 0.5) * 63.3) / bayCount);
-      arch(out, x, 5.2, z + facing * 0.25, 3.22, 5.1, facing, detail);
-      for (const y of detail === 2 ? [11.55, 15.29, 19.04, 22.82] : [12.3, 20.45]) {
-        B(out, 'glass', x, y, z, 3.0, 2.26, 0.34, color.glass);
-        if (detail === 2) B(out, 'sandstone', x, y - 0.22, z, 3.38, 0.21, 0.62, color.warm);
+function podium(out, detail) {
+  const { width, parapet } = wings;
+  for (const sign of [-1, 1]) {
+    B(out, 'foundation', 0, -2.5, 37.1 * sign, width, 7.0, 20.0, color.pink);
+    B(out, 'plaster', 0, 2.42, 37.1 * sign, width, 31.5, 19.9, color.ivory);
+    B(out, 'roof', 0, 33.8, 37.4 * sign, width, 0.88, 20.0, color.roof);
+    B(out, 'foundation', 84.25 * sign, -2.5, 0, 17.75, 7.0, 54.3, color.pink);
+    B(out, 'plaster', 84.25 * sign, 2.42, 0, 17.75, 31.48, 54.4, color.ivory);
+    B(out, 'roof', 84.25 * sign, 33.7, 0, 17.85, 1.0, 54.4, color.roof);
+    facade(out, true, sign, detail);
+    facade(out, false, sign, detail);
+    const courtyardZ = 27.0 * sign;
+    if (detail)
+      for (let row = 0; row < 6; row += detail === 2 ? 1 : 2) {
+        const y = 7.27 + row * floor;
+        B(out, 'glass', 0, y, courtyardZ, 147.8, 2.4, 0.28, color.shadow);
       }
-      if (detail === 2)
-        B(out, 'plaster', x + direction * 3.11, 4.25, z, 0.55, 22.5, 0.59, color.ivory);
+    const posts = detail === 2 ? 27 : 9;
+    for (let index = 0; index < posts; index++) {
+      const x = -73.0 + (index * 146.0) / (posts - 1);
+      B(out, 'plaster', x, 7.05, courtyardZ, 0.67, 25.85, 0.75, color.ivory);
     }
+    B(out, 'sandstone', 0, parapet - 0.55, sign * 46.55, width, 0.55, 0.72, color.pink);
+  }
+  const caps = detail
+    ? [
+        ...[-89.5, 89.5].flatMap((x) =>
+          [-43.1, -10.65, 12.6, 43.1].map((z) => [x, z, Math.abs(z) > 30 ? 5.3 : 4.25]),
+        ),
+        ...[-50.4, -65.4, 50.4, 65.4].flatMap((x) =>
+          [-42.1, 42.1].map((z) => [x, z, Math.abs(x) > 60 ? 4.3 : 4.8]),
+        ),
+      ]
+    : [
+        [-89.5, -43.1, 5.3],
+        [-89.5, 43.1, 5.3],
+        [89.5, -43.1, 5.3],
+        [89.5, 43.1, 5.3],
+      ];
+  for (const [x, z, r] of caps) {
+    const size = detail === 2 ? 11 : detail === 1 ? 6 : 5;
+    const height = r * 0.99;
+    const tower = 34.0 + (r >= 4.7 ? 6.35 : 3.23);
+    const rotationSupport = Math.abs(x) > 80 && Math.abs(z) > 30;
+    if (rotationSupport) {
+      B(out, 'plaster', x, 0, z, r * 1.94, 34.1, r * 1.7, color.ivory);
+      window(out, true, x, 13.0, z + Math.sign(z) * r * 0.86, r * 0.32, 11.32);
+    }
+    const drum = [
+      [33.65, r * 0.91],
+      [tower - 0.76, r * 0.91],
+      [tower - 0.62, r * 1.07],
+      [tower, r * 1.07],
+    ];
+    profile(out, x, z, detail === 2 ? drum : [drum[0], drum[3]], size);
+    bun(out, x, z, tower, r, height, size, detail);
+  }
+}
+
+function porticos(out, detail) {
+  // The published eastern canopy clears the existing covered arrival lane.
+  const size = { width: 39.24, depth: 23.87, height: 12 };
+  B(out, 'plaster', 0, size.height, 56.585, size.width, 1.0, size.depth, color.ivory);
+  B(out, 'sandstone', 0, 12.84, 56.585, size.width + 0.24, 0.26, size.depth + 0.22, color.pink);
+  B(out, 'plaster', 0, 13.1, 56.585, size.width - 0.61, 0.72, size.depth - 0.72, color.ivory);
+  for (const x of [-17, 17])
+    for (const z of [48.9, 66.68]) {
+      B(out, 'plaster', x, 0, z, 1.26, 12.0, 1.3, color.ivory);
+      if (detail) B(out, 'sandstone', x, 0, z, 1.68, 0.48, 1.68, color.warm);
+    }
+  B(out, 'foundation', 0, 0, 48.3, 19.3, 1.13, 3.4, color.pink);
+  for (let i = 0; i < 5; i++)
+    B(out, 'sandstone', 0, i * 0.188, 52.31 - i * 0.55, 18.9, 0.19, 1.57, color.warm);
+  arch(out, 0, 47.18, 1.12, 6.7056, 7.3152, 1, detail === 2 ? 12 : 6, rgb('4e524a'));
+  if (detail === 2)
+    for (const x of [-3.23, -1.86, 0, 1.86, 3.23])
+      B(out, 'sandstone', x, 1.12, 47.21, 0.1, 5.52, 0.12, color.warm);
+
+  B(out, 'plaster', 0, 10.2, -52.46, 26.9, 0.86, 15.1, color.ivory);
+  B(out, 'sandstone', 0, 10.99, -52.46, 27.0, 0.26, 15.24, color.pink);
+  for (const x of [-11, 11])
+    for (const z of [-57.3, -46.8]) B(out, 'plaster', x, 0, z, 1.23, 10.2, 1.23, color.ivory);
+  B(out, 'foundation', 0, 0, -48.38, 15.6, 3.72, 5.5, color.pink);
+  arch(out, 0, -47.12, 3.72, 5.46, 6.6, -1, detail === 2 ? 9 : 5);
+  for (const sign of [-1, 1]) {
+    B(out, 'plaster', 100.1 * sign, 8.6, 0, 14.0, 1.17, 15.96, color.ivory);
+    B(out, 'sandstone', 100.1 * sign, 9.63, 0, 14.17, 0.33, 16.14, color.pink);
+    for (const z of [-6.45, 6.45])
+      B(out, 'plaster', 105.7 * sign, -0.2, z, 0.84, 8.8, 0.86, color.ivory);
+    B(out, 'foundation', 94.8 * sign, 0, 0, 3.1, 1.1, 13.6, color.pink);
   }
 }
 
 function build(out, detail) {
-  const width = 182.88;
-  const mainHeight = 80.772;
-  for (const facing of [-1, 1]) {
-    const z = 29.8 * facing;
-    B(out, 'foundation', 0, 0, z, width, 2.72, 31.84, color.pink);
-    B(out, 'plaster', 0, 2.7, z, 177.5, 26.31, 26.1, color.ivory);
-    B(out, 'roof', 0, 28.93, z, 179.0, 0.67, 27.0, color.roof);
-    B(out, 'plaster', 0, 2.7, facing * 27.5, 40.5, 34.2, 39.1, color.ivory);
-    B(out, 'sandstone', 0, 35.4, facing * 28.5, 40.8, 2.0, 35.4, color.warm);
-    B(out, 'plaster', 0, 37.4, facing * 27, 32.1, 2.0, 32.1, color.ivory);
-    B(out, 'sandstone', 0, 39.4, facing * 27, 29.5, 0.9, 29.5, color.warm);
-    const height = facing > 0 ? mainHeight - 40.3 : 39.1;
-    dome(
-      out,
-      0,
-      40.3,
-      facing * 27,
-      14.3,
-      height,
-      detail === 2 ? 28 : detail ? 12 : 8,
-      true,
-      detail,
-    );
-    facade(out, facing, detail);
-    for (const x of [-77.8, 77.8]) {
-      B(out, 'plaster', x, 28.95, facing * 33.4, 17.2, 6.85, 17.0, color.ivory);
-      B(out, 'sandstone', x, 35.7, facing * 33.4, 18.3, 0.66, 18.1, color.warm);
-      dome(
-        out,
-        x,
-        36.35,
-        facing * 33.4,
-        7.25,
-        15.2,
-        detail === 2 ? 24 : detail ? 12 : 6,
-        false,
-        detail,
-      );
-    }
-    if (detail) {
-      for (const x of detail === 2
-        ? [-61.5, -48, -34.5, 34.5, 48, 61.5]
-        : [-61.5, -34.5, 34.5, 61.5]) {
-        dome(out, x, 30.2, facing * 36.9, 1.55, 4.25, detail === 2 ? 12 : 6, false, 0);
-      }
-    }
-  }
-  for (const sign of [-1, 1]) {
-    B(out, 'foundation', sign * 75.8, 0, 0, 31.25, 2.72, 35.4, color.pink);
-    B(out, 'plaster', sign * 76.5, 2.7, 0, 24.5, 26.31, 35.0, color.ivory);
-    B(out, 'roof', sign * 76.5, 28.93, 0, 25.2, 0.67, 35.0, color.roof);
-    B(out, 'sandstone', sign * 88.95, 27.2, 0, 0.75, 1.4, 35.0, color.warm);
-    for (const y of [6.7, 12.1, 17.4, 22.7]) {
-      const count = detail ? 5 : 1;
-      for (let i = 0; i < count; i++)
-        B(
-          out,
-          'glass',
-          sign * 88.95,
-          y,
-          ((i + 0.5) * 29) / count - 14.5,
-          0.45,
-          2.48,
-          detail ? 2.85 : 27.0,
-          color.glass,
-        );
-    }
-  }
-  B(out, 'sandstone', 0, 1.04, 46.95, 38.7, 1.66, 12.65, color.warm);
-  const steps = detail === 2 ? 8 : 3;
-  for (let i = 0; i < steps; i++)
-    B(
-      out,
-      'foundation',
-      0,
-      (i * 1.1) / steps,
-      56.85 - i * 0.5,
-      35.8,
-      1.1 / steps + 0.035,
-      4.4 + i * 0.38,
-      color.pink,
-    );
-  B(out, 'plaster', 0, 25.4, 46.7, 39.3, 4.1, 11.75, color.ivory);
-  B(out, 'sandstone', 0, 28.75, 46.72, 40.2, 0.72, 12.72, color.warm);
-  B(out, 'plaster', 0, 29.47, 46.72, 38.8, 1.64, 11.6, color.ivory);
-  for (const [x, width] of [
-    [-17.2, 4.1],
-    [-6.4, 2.9],
-    [6.4, 2.9],
-    [17.2, 4.1],
-  ]) {
-    B(out, 'plaster', x, 2.7, 50.9, width, 22.7, 2.65, color.ivory);
-    B(out, 'sandstone', x, 2.7, 50.9, width + 0.3, 1.25, 3.0, color.warm);
-    B(out, 'sandstone', x, 23.05, 50.9, width + 0.35, 0.95, 3.1, color.warm);
-  }
-  for (const [x, w, height] of [
-    [-11.85, 8.7, 15.8],
-    [0, 10.1, 20.85],
-    [11.85, 8.7, 15.8],
-  ]) {
-    arch(out, x, 3.02, 47.1, w, height, 1, detail);
-    if (detail) {
-      B(
-        out,
-        'plaster',
-        x,
-        height + 3.25,
-        51.2,
-        w + 0.35,
-        25.4 - (height + 3.25),
-        1.95,
-        color.ivory,
-      );
-    }
-  }
+  podium(out, detail);
+  principal(out, 1, detail);
+  principal(out, -1, detail);
+  porticos(out, detail);
 }
+
 export function buildSkyline(out) {
-  for (const facing of [-1, 1]) {
-    B(out, 'plaster', 0, 0, facing * 29.8, 182.88, 29.0, 31.84, color.ivory);
-    B(out, 'sandstone', 0, 27.6, facing * 42.5, 181.0, 1.38, 1.25, color.warm);
-    B(out, 'plaster', 0, 29, facing * 27, 40.8, 11.3, 34.5, color.ivory);
-    dome(out, 0, 40.3, facing * 27, 14.3, facing > 0 ? 40.472 : 39.1, 8, true, 0);
-    for (const x of [-77.8, 77.8]) {
-      B(out, 'plaster', x, 29, facing * 33.4, 17.2, 7.35, 17.0, color.ivory);
-      dome(out, x, 36.35, facing * 33.4, 7.25, 15.2, 6, false, 0);
+  for (const sign of [-1, 1]) {
+    B(out, 'plaster', 0, -2.5, 37.1 * sign, 186.25, 36.5, 20.0, color.ivory);
+    B(out, 'plaster', 84.25 * sign, -2.5, 0, 17.75, 36.5, 54.3, color.ivory);
+    B(out, 'sandstone', 0, -2.5, 46.75 * sign, 186.25, 5.68, 0.72, color.pink);
+    B(out, 'plaster', 0, 33.5, 35.1 * sign, 39.2, 19.35, 23.1, color.ivory);
+    B(out, 'plaster', 0, 52.85, 35.1 * sign, 21.7, 9.0, 18.6, color.ivory);
+    arch(out, 0, 47.27 * sign, 35.6, 11.45, 15.25, sign, 5);
+    profile(
+      out,
+      0,
+      35.1 * sign,
+      [
+        [61.8, 7.5],
+        [63.6, 8.23],
+        [68.3, 7.32],
+        [73.9, 4.2],
+        [76.5, 0.85],
+        [maximumHeight, 0.36, 'finial', color.gold],
+      ],
+      9,
+    );
+    for (const x of [-89.5, 89.5]) {
+      B(out, 'plaster', x, 29.0, 43.1 * sign, 10.6, 11.35, 9.0, color.ivory);
+      bun(out, x, 43.1 * sign, 40.35, 5.3, 5.25, 6, 1);
     }
   }
-  for (const sign of [-1, 1]) B(out, 'plaster', sign * 75.8, 0, 0, 31.25, 29, 35.4, color.ivory);
-  B(out, 'plaster', 0, 0, 48.1, 39.0, 29.8, 12.0, color.ivory);
-  for (const [x, w, height] of [
-    [-11.85, 8.7, 15.8],
-    [0, 10.1, 20.85],
-    [11.85, 8.7, 15.8],
-  ])
-    arch(out, x, 3.02, 54.12, w, height, 1, 0);
+  B(out, 'plaster', 0, 12.0, 56.58, 39.24, 1.8, 23.87, color.ivory);
+  for (const x of [-17, 17]) B(out, 'plaster', x, 0, 66.55, 1.3, 12.0, 1.3, color.ivory);
 }
 export const buildDistrict = (out) => build(out, 1);
 export const buildMaster = (out) => build(out, 2);

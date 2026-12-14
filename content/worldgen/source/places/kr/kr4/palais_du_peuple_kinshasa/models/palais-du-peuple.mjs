@@ -1,109 +1,174 @@
-/** People's Palace exterior, focused on the 32-pier ceremonial front. */
-import {
-  chamferedRectangle,
-  loft,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/** Public exterior of the Palais du Peuple, with its two open roof courts. */
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
+import {
+  extrude,
+  quad4,
+  ribbon,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { courts, outline } from './alignment.mjs';
 
 export const surfaces = {
   marble: { slot: 'wall', graph: 'stone_marble', metallic: 0, roughness: 0.68 },
   wall: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.82 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.19, roughness: 0.36 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.12, roughness: 0.4 },
   base: { slot: 'foundation', graph: 'stone_granite', metallic: 0, roughness: 0.87 },
-  roof: { slot: 'roof', graph: 'metal_painted', metallic: 0.34, roughness: 0.77 },
-  bronze: { slot: 'trim', graph: 'metal_bronze_cast', metallic: 0.32, roughness: 0.67 },
+  roof: { slot: 'roof', graph: 'metal_painted', metallic: 0.3, roughness: 0.78 },
+  bronze: { slot: 'trim', graph: 'metal_bronze_cast', metallic: 0.25, roughness: 0.67 },
 };
-const cream = rgb('ded8c8');
-const concrete = rgb('beb6a5');
-const stone = rgb('b7b1a5');
-const shade = rgb('58717a');
-const pale = rgb('92a3a4');
-const glyph = rgb('8f7565');
-const copper = rgb('9e8774');
-const seam = rgb('a89a83');
 
-function block(out, slot, x, z, width, depth, low, high, tint, corner = 1.1) {
-  loft(
-    out,
-    slot,
-    [
-      chamferedRectangle(x, low, z, width, depth, corner),
-      chamferedRectangle(x, high, z, width, depth, corner),
-    ],
-    tint,
-  );
+const paleMarble = rgb('e2e0d9');
+const shadowedPlaster = rgb('b3aca1');
+const silverFrame = rgb('dde0db');
+const granite = rgb('9c9d98');
+const graphiteStone = rgb('848881');
+const pane = rgb('688996');
+const sideGlass = rgb('6a8185');
+const bluePierCap = rgb('3e5d71');
+const roseSill = rgb('a88682');
+const weatheredCopper = rgb('585d53');
+const centerCopper = rgb('646b60');
+const bronzeDoor = rgb('77685d');
+
+const front = 32.0;
+const podiumTop = 3.12;
+const colonnade = { left: -73.35, right: 84.92, z: 37.72 };
+const stepLeft = -13.8;
+const stepRight = 30.7;
+const stairToe = 63.82;
+const body = outline
+  .filter(([x, z]) => z <= 35.4 || x < -75.2 || x > 86.8)
+  .map(([x, z]) => [x, Math.min(z, front)]);
+const upperRoof = [
+  [-22.5, -57.8],
+  [37.9, -57.8],
+  [37.9, 33.1],
+  [-22.5, 33.1],
+];
+
+function shell(sink) {
+  const out = withFootprintCaps(sink);
+  extrude(out, 'base', outline, -4.2, podiumTop, graphiteStone, {
+    holes: courts,
+    topColor: granite,
+  });
+  extrude(out, 'wall', body, podiumTop, 25.6, shadowedPlaster, { holes: courts, top: false });
+  extrude(out, 'wall', outline, 25.08, 26.68, paleMarble, {
+    holes: courts,
+    bottom: true,
+    topSlot: 'roof',
+    topColor: weatheredCopper,
+  });
+  extrude(out, 'roof', upperRoof, 26.65, 29.8, weatheredCopper, { topColor: centerCopper });
 }
 
-function masses(out) {
-  block(out, 'base', 0, -1, 225.0, 135.0, 0, 0.92, stone, 1.45);
-  block(out, 'wall', 0, -1, 221.5, 130.8, 0.88, 3.12, concrete, 1.0);
-  block(out, 'wall', 0, -3.1, 214, 115.6, 3.12, 24.8, cream, 1.6);
-  block(out, 'wall', 0, -9.1, 224, 120.0, 24.72, 26.64, cream, 1.6);
-  block(out, 'roof', 0, -9.3, 221, 119, 26.59, 26.98, copper, 1.8);
-  block(out, 'wall', 0, -14.6, 124, 80.5, 26.88, 29.27, concrete, 2.3);
-  block(out, 'roof', 0, -15, 125, 81.0, 29.22, 29.8, copper, 2.3);
+function face(out, material, left, right, low, high, z, color) {
+  quad4(out, material, [left, low, z], [right, low, z], [right, high, z], [left, high, z], color);
 }
 
-function front(out, detail) {
-  const front = 54.78;
-  box(out, 'glass', [-103.6, 3.16, front - 0.3], [103.6, 24.92, front + 0.16], shade);
-  box(out, 'wall', [-109.55, 25.08, 49.5], [109.55, 27.06, 65.1], cream);
-  box(out, 'roof', [-109.6, 26.93, 49.6], [109.6, 27.46, 65.07], copper);
+function colonnadeAndGlazing(out, detail) {
+  const { left, right, z } = colonnade;
+  face(out, 'glass', left - 1.4, right + 1.2, 3.28, 24.65, front + 0.07, pane);
+  face(out, 'wall', left - 1.46, right + 1.26, 5.9, 7.28, front + 0.19, roseSill);
+  for (const y of detail.transoms)
+    face(out, 'wall', left - 1.41, right + 1.21, y, y + 0.2, front + 0.21, silverFrame);
+  for (let i = 0; i < detail.frames; i++) {
+    const x = left + ((right - left) * i) / (detail.frames - 1);
+    face(out, 'wall', x - 0.125, x + 0.125, 7.28, 24.65, front + 0.23, silverFrame);
+  }
   for (let i = 0; i < 32; i++) {
-    const x = -104.25 + (208.5 * i) / 31;
-    box(out, 'marble', [x - 0.91, 3.11, 59.06], [x + 0.91, 25.12, 61.41], cream);
-    if (detail.tier < 2) continue;
-    box(out, 'base', [x - 1.08, 3.11, 58.88], [x + 1.08, 3.45, 61.59], stone);
-    box(out, 'wall', [x - 1.03, 24.62, 58.91], [x + 1.03, 25.16, 61.56], concrete);
-  }
-  for (const y of [3.33, 10.72, 17.82, 24.42])
-    box(out, 'wall', [-104, y, front], [104, y + 0.52, front + 0.66], concrete);
-  for (let i = 0; i < detail.frontFrames; i++) {
-    const x = -103.5 + ((i + 0.5) * 207) / detail.frontFrames;
-    box(out, 'bronze', [x - 0.11, 3.19, front + 0.1], [x + 0.11, 24.76, front + 0.31], glyph);
-    if (detail.tier < 2 || i % 3 !== 0) continue;
-    box(out, 'bronze', [x + 0.24, 11.55, front + 0.13], [x + 0.52, 16.98, front + 0.31], seam);
-  }
-  for (let i = 0; i < detail.stairs; i++) {
-    const y = (3.12 * (i + 1)) / detail.stairs;
-    const z = 76 - (11.7 * i) / detail.stairs;
-    box(out, 'base', [-89.7, 0.005, 60.75], [89.7, y, z], i % 2 ? stone : concrete);
+    const x = left + ((right - left) * i) / 31;
+    box(out, 'marble', [x - 0.81, podiumTop, z - 0.89], [x + 0.81, 24.41, z + 0.89], paleMarble);
+    if (detail.level === 0) {
+      face(out, 'wall', x - 0.825, x + 0.825, 24.4, 25.12, z + 0.89, bluePierCap);
+    } else {
+      box(out, 'wall', [x - 0.825, 24.41, z - 0.905], [x + 0.825, 25.12, z + 0.905], bluePierCap);
+    }
+    if (detail.level >= 2) {
+      face(out, 'marble', x - 0.85, x + 0.85, podiumTop, podiumTop + 0.26, z + 0.92, silverFrame);
+      if (i % 2 === 0) face(out, 'bronze', x + 1.45, x + 3.14, 3.26, 5.7, front + 0.27, bronzeDoor);
+    }
   }
 }
 
-function sideWindows(out, detail) {
-  for (let k = 0; k < 3; k++) {
-    const y = 4.5 + k * 6.68;
-    for (const sign of [-1, 1]) {
-      const x = sign * 106.98;
-      box(out, 'glass', [x - 0.11, y, -57.8], [x + 0.11, y + 4.97, 50.65], pale);
-      if (detail.tier === 0) continue;
-      for (let i = 0; i < detail.sideFrames; i++) {
-        const z = -56.4 + ((i + 0.5) * 105.6) / detail.sideFrames;
-        box(out, 'marble', [x - 0.19, y, z - 0.13], [x + 0.19, y + 5.0, z + 0.13], cream);
-      }
-    }
-    box(out, 'glass', [-101.2, y, -61.03], [101.2, y + 4.87, -60.77], shade);
-    if (detail.tier === 0) continue;
-    for (let i = 0; i < detail.sideFrames; i++) {
-      const x = -98 + (i * 196) / (detail.sideFrames - 1);
-      box(out, 'marble', [x - 0.16, y, -61.1], [x + 0.16, y + 4.9, -60.8], cream);
+function approach(out, steps) {
+  for (let i = 0; i < steps; i++) {
+    const low = (podiumTop * i) / steps;
+    const high = (podiumTop * (i + 1)) / steps;
+    const nose = stairToe - ((stairToe - 45.7) * i) / steps;
+    box(
+      out,
+      'base',
+      [stepLeft, i === 0 ? -2.5 : low - 0.09, 40.8],
+      [stepRight, high, nose],
+      i % 2 === 0 ? granite : graphiteStone,
+    );
+  }
+  box(out, 'base', [stepLeft, 2.92, 40.78], [stepRight, podiumTop, 45.7], granite);
+}
+
+function otherFaces(out, level) {
+  if (level === 0) return;
+  for (const [low, high] of [
+    [5.35, 8.8],
+    [11.25, 14.67],
+    [17.85, 21.72],
+  ]) {
+    ribbon(out, 'glass', body, low, high, sideGlass, { minLength: 5.7, inset: 0.65 });
+  }
+  if (level < 2) return;
+  for (const court of courts) {
+    const xs = court.map(([x]) => x);
+    const zs = court.map(([, z]) => z);
+    const [left, right, back, front] = [
+      Math.min(...xs),
+      Math.max(...xs),
+      Math.min(...zs),
+      Math.max(...zs),
+    ];
+    for (const [low, high] of [
+      [8.3, 9.8],
+      [14.9, 16.4],
+      [21.5, 23.0],
+    ]) {
+      // Face the open rectangular court, behind the roof fascia.
+      face(out, 'glass', left + 1.2, right - 1.2, low, high, back + 0.23, sideGlass);
+      quad4(
+        out,
+        'glass',
+        [right - 1.2, low, front - 0.23],
+        [left + 1.2, low, front - 0.23],
+        [left + 1.2, high, front - 0.23],
+        [right - 1.2, high, front - 0.23],
+        sideGlass,
+      );
     }
   }
 }
 
 function build(out, detail) {
-  masses(out);
-  front(out, detail);
-  sideWindows(out, detail);
+  shell(out);
+  otherFaces(out, detail.level);
+  colonnadeAndGlazing(out, detail);
+  approach(out, detail.steps);
 }
 
 export const buildSkyline = (out) =>
-  build(out, { tier: 0, frontFrames: 8, sideFrames: 0, stairs: 2 });
+  build(out, { level: 0, frames: 9, steps: 3, transoms: [12.8, 19.35, 24.22] });
 export const buildDistrict = (out) =>
-  build(out, { tier: 1, frontFrames: 22, sideFrames: 15, stairs: 5 });
+  build(out, { level: 1, frames: 33, steps: 7, transoms: [8.5, 12.1, 16.2, 19.7, 24.22] });
 export const buildStreet = (out) =>
-  build(out, { tier: 2, frontFrames: 43, sideFrames: 23, stairs: 9 });
+  build(out, {
+    level: 2,
+    frames: 65,
+    steps: 13,
+    transoms: [8.5, 10.9, 13.32, 15.9, 18.2, 20.58, 22.86, 24.22],
+  });
 export const buildCloseup = (out) =>
-  build(out, { tier: 3, frontFrames: 62, sideFrames: 31, stairs: 14 });
+  build(out, {
+    level: 3,
+    frames: 65,
+    steps: 16,
+    transoms: [8.5, 10.9, 13.32, 15.9, 18.2, 20.58, 22.86, 24.22],
+  });

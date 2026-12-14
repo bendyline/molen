@@ -1,4 +1,5 @@
 export {
+  AIRPORT_PAVEMENT_REACH,
   AIRPORT_SHOULDER_GRADE,
   type AirportShoulder,
   sampleAirportPavement,
@@ -344,6 +345,7 @@ export {
   type TerrainTunnelClearance,
   type TerrainTunnelObjectOptions,
   type TerrainTunnelOptions,
+  terrainTunnelCeiling,
   withTerrainTunnels,
 } from './tunnels';
 
@@ -446,6 +448,12 @@ export {
   createTerrainElevationWorkerSource,
   installTerrainElevationWorker,
 } from './elevation-worker';
+export {
+  type TerrainGroundCaps,
+  type TerrainGroundCapWindow,
+  type TerrainGroundCorrection,
+  terrainGroundCapsCorrection,
+} from './ground-caps';
 export { retireTerrainObjects } from './retire';
 export {
   createTerrainRoadGrading,

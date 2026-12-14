@@ -182,7 +182,7 @@ records IDs and dimensions; `content/entities/scenes/rvs.scene.json` is the repo
 handling, saddle poses, animated steering and bicycle pedals. See [Riding cycles](vehicles.md#riding-cycles).
 They do not spawn as ambient traffic or in car parking bays.
 
-`molen.entities.watercraft.*` contains `speedboat`, `sailboat`, `fishing_boat`, `tugboat`,
+`molen.entities.watercraft.*` contains `speedboat`, `canal_launch`, `sailboat`, `fishing_boat`, `tugboat`,
 `container_ship`, `bulk_carrier`, `passenger_ferry` and `car_ferry`. Their origin is **Y=0 at
 the waterline**, with the hull extending below it. The two ferries have `ambientRole.role:
 "ferry"`; the other vessels have `role: "boat"`. See [water traffic](ambient-life.md#water-traffic)

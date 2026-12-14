@@ -6,39 +6,52 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 114.45618,
-    "latitude": 30.47558
+    "longitude": 114.45639654994011,
+    "latitude": 30.475704043002764
   },
-  "visualBrief": "Circular tennis bowl with a white helical lattice, segmented glazed clerestory and open retractable roof.",
+  "visualBrief": "Circular court with a white double-diagonal steel lattice, curved glazed concourse, and four closed roof panels.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z defines the provisional main approach. A signed individual stadium footprint is open."
+    "front": "+Z toward the south plaza",
+    "longitudinal": "+X east along the roof-translation axis",
+    "origin": "Center of the archived arena footprint at the fitted plaza datum"
   },
   "sourceFacts": {
     "completed": 2015,
     "reportedSeats": 15000,
-    "retractableRoof": true
+    "retractableRoof": true,
+    "architecturalHeightMeters": 45.7,
+    "courtBowlDiameterMeters": 123,
+    "interiorDiameterMeters": 72,
+    "roofOpeningMeters": [
+      60,
+      70
+    ],
+    "externalInclinedColumns": 64
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.wuhan.gov.cn/wwwz/ywwz_1/H_1/NWP/202003/t20200316_953662.shtml",
     "https://design.citic/portal/article/project_detail/id/2555/cid/25.html",
-    "https://news.hubeidaily.net/mobile/c_5404496.html",
-    "https://mapcarta.com/W770239781",
-    "https://whc.unesco.org/en/statesparties/cn"
+    "https://www.cidn.net.cn/show.asp?id=33856",
+    "https://wsdi.com.cn/upload/default/20221230/3cdbd6516e5cf87b2c00e3f16fba8bae.pdf#page=10",
+    "https://cjournal.hep.com.cn/1671-9379/CN/10.13969/j.jzgjgjz.20240315001",
+    "https://www.sport.gov.cn/n20001280/n20745751/n20767274/c22111780/content.html",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      114.45618,
-      30.47558
+      114.45639654994011,
+      30.475704043002764
     ],
+    "heading": 0.010359458931418692,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W770239781",
+    "datum": "sea-level",
+    "elevationMeters": 48.55,
+    "source": "https://design.citic/portal/article/project_detail/id/2555/cid/25.html",
     "sourceDocument": "site-reference.json",
-    "note": "The municipal operator distinguishes the 15,000-seat central Whirlwind from the 5,000-seat court. The WGS84 point comes from the named tennis compound polygon way/770239781. The polygon and label describe the campus. A building-specific center, signed roof axis and grade still require confirmation."
+    "note": "The 15,000-seat Whirlwind Court on the individual mapped stadium footprint, with the closed four-panel roof configuration observed in georeferenced imagery."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -92,10 +105,10 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The model covers the main venue exterior and immediate arrivals. The roof shows the fixed closed position observed in the aerial.",
+    "Absolute floor and plaza elevations are estimates based on the bare-earth reference, the operator’s layout and the rendered access joints."
   ],
   "qaCameras": [
     {
@@ -145,20 +158,20 @@
     "optimize": false
   },
   "size": [
-    182.39999389648438,
-    43.40952682495117,
-    178.39999389648438
+    170.1500015258789,
+    46.17000076174736,
+    173.95000457763672
   ],
   "actualBounds": {
     "min": [
-      -91.19999694824219,
-      0,
-      -89.19999694824219
+      -77.55000305175781,
+      -0.4699999988079071,
+      -80.80000305175781
     ],
     "max": [
-      91.19999694824219,
-      43.40952682495117,
-      89.19999694824219
+      92.5999984741211,
+      45.70000076293945,
+      93.1500015258789
     ]
   },
   "sharedSurfaces": [
@@ -189,10 +202,10 @@
     }
   ],
   "mesh": {
-    "triangles": 11128,
-    "vertices": 22256,
+    "triangles": 11096,
+    "vertices": 22192,
     "materials": 6,
-    "bytes": 938524,
-    "sha256": "sha256:6d02e8c551ca3cd809e006ccceba84239000613a01a619421711b21347e5967e"
+    "bytes": 935852,
+    "sha256": "sha256:3fa6ee54071e3fe004533ff6c7a90c3f4dc5a6b42133b4822f34675784dce5c3"
   }
 }

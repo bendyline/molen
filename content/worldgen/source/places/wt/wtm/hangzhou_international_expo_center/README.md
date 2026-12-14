@@ -1,7 +1,5 @@
-# Hangzhou International Expo Center (2016 complex)
+# Hangzhou International Expo Center
 
-2016 exhibition complex with a sweeping silver roof, two oval skylights, raised garden terraces and a prolonged glazed frontage.
+The original 2016 exhibition complex on Hangzhou's river-park edge. The model follows its broad silver ribbon, 44 m roof gardens, integral northern wings and white curved columns at the southwest public portico.
 
-The steel contractor documents the curved roof garden shell of the G20 center. Published expo materials show oval skylights and glazed exhibition halls. Roof and footprint dimensions remain photo-based estimates.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+Run `node content/worldgen/source/places/wt/wtm/hangzhou_international_expo_center/models/generate.mjs` to regenerate the source model. Use `--check` to verify generated files. See the [native placement review](native-placement-review.json) for signed hashes, camera evidence and footprint checks.

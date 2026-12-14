@@ -222,7 +222,11 @@ describe('shipped global ecological coverage', () => {
         tier: 0,
         budget: { maxInstances: 2000, maxInstancesPerRule: 2000, maxPropModels: 12 },
       });
-    expect(mangroves()).toEqual([]);
+    // Forest with no mapped water nearby grows the habitat's tropical moist forest
+    // (`inland_forest`), never mangroves.
+    const inland = mangroves();
+    expect(inland.some((set) => set.modelRef.includes('.plant.mangrove'))).toBe(false);
+    expect(inland.some((set) => set.modelRef.includes('.plant.tropical_canopy'))).toBe(true);
     tile.water = [
       {
         class: 'ocean',
@@ -333,13 +337,16 @@ describe('shipped global ecological coverage', () => {
     // 2.48 MB before the `ground_crowns` rules (shrubs on the ground's painted crowns, one rule
     // in each of the 17 habitats with ground detail), 2.50 MB with them; they add 2 KB gzipped.
     // 2.59 MB from 2026-12-03, when the shore scatters (46 KB) and the Woodland Cemetery habitat
-    // (40 KB, a copy of the temperate rules) arrived together in one merge.
-    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(2_600_000);
+    // (40 KB, a copy of the temperate rules) arrived together in one merge. 2.65 MB from
+    // 2026-12-14 with the South Asian monsoon habitat (58 KB) and the mangrove habitat's inland
+    // forest (5 KB).
+    expect(atlasBytes.length + catalogBytes.length).toBeLessThan(2_700_000);
     // 119 KB before the garden and street-level forms (83 of them, and eleven planting rules a
-    // habitat); 207 KB with them, 217 KB with the shores and the Woodland Cemetery. Habitats
+    // habitat); 207 KB with them, 217 KB with the shores and the Woodland Cemetery, 221 KB with
+    // the South Asian monsoon habitat (raised 2026-12-14 without sharing lists). Habitats
     // repeat their region's lists further apart than gzip looks back, so the next large addition
     // should share lists between habitats, not grow this.
-    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(219_000);
+    expect(gzipSync(atlasBytes).length + gzipSync(catalogBytes).length).toBeLessThan(224_000);
   });
 
   it('distinguishes representative regions without exporting iconic species to the wrong realm', () => {

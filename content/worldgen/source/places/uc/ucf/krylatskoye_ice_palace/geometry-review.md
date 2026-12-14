@@ -1,14 +1,20 @@
 # Krylatskoye Ice Palace geometry review
 
-Inspected the whole skating centre, eye-height entrance, cable profile and upper roof surface. The convex glass strip, low silver roof and taller pylon remain distinct. After the first visual check, modeled anchors now connect the fans to the roof surface. The skyline preserves the major stays and backstays. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+The fan-shaped 262.5 m enclosure, silver roof and crescent blue-glass eave match the architect section, contractor photos and aerial. Pale panel walls frame the recessed slate-blue public atrium. The angular parapet and simplified cladding stay readable at district distance.
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 4,356 triangles. Model extents 180.80 × 70.00 × 139.60 m in X × Y × Z. Deterministic rebuild verified SHA-256 `80c9f988d937fb38768f1f44f44212258d0bfc915acfa645a2011ba5db30a3dc`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `bbf01a80723db0e27fedba90e242f4c22c25c34fccc2321534c822e6e41adffe`. |
-| Authored skyline and district | 872 and 2,020 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 4,356 triangles at 6 draws. SHA-256 `31c1ac7b413cac403cc8018496ddfb547bcaab45113ed4edb7cd123d2ecd543b`. Closeup has 4,356 triangles at 6 draws. SHA-256 `31c1ac7b413cac403cc8018496ddfb547bcaab45113ed4edb7cd123d2ecd543b`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `dc97ec4af3802874685a5e9728a8b6ad7438ed9bcdb59a5ff23678a2d088033f`. |
+The rear bearing rises into the published 70 m A-shaped pylon and nineteen roof stays. Both independent rear footing probes stayed at 125.650 and 125.980 m, and the rear view shows the stays meeting the exposed pads.
 
-Design archive point used as the venue reference. Broad glazed apron and mast orientation approximate the setting shown in the aerial; another directory point differs by about 90 m. The slab, support anchors and apron need a matched footprint and checked grade. Standard-viewer terrain tile 15/19791/10241 is absent from the local cache.
+Four measured pedestrian bridges connect the convex frontage to the raised gallery. The three ground approaches landed at 128.883, 127.953 and 127.346 m. The ground view shows the forecourt, gallery and stair approach in separate layers with the native lawns between them.
+
+Only the archived ice arena polygon W37759694 was masked. The independent pavilion, separate native small canopy footprints, utility buildings and pond remain in the local context. The track and venue-size measurements are distinct from the narrow elevated approach geometry.
+
+The signed preview covers the visible arena, pylon, site approaches and gallery. Fine roof cladding and the relative bridge deck details are reconstructed from plans and photos.
+
+| Runtime level | Triangles |
+| --- | ---: |
+| skyline | 814 |
+| district | 2,922 |
+| street | 7,922 |
+| closeup | 7,922 |
+
+Source sha256:c4c0cef12de36a0b6c3a66f1daa241239f67cc0c73166a8a03e9ab14fa35ea98. Runtime sha256:92bf5eaf9199ad119d3d519c36c96e1a1d493c3c62d96b3730ac5e329667e6d6. [Native World Explorer review](native-placement-review.json).

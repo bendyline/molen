@@ -21,6 +21,7 @@ const models = [
   ),
   ...[
     'speedboat',
+    'canal-launch',
     'sailboat',
     'fishing-boat',
     'tugboat',

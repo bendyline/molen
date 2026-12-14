@@ -1,16 +1,18 @@
 {
-  "anchorSource": "https://mapcarta.com/W150587643",
+  "anchorSource": "https://www.openstreetmap.org/relation/4559788",
   "mapIdentity": {
-    "osm": "way/150587643",
+    "osm": "relation/4559788",
+    "outer": "way/150587643",
+    "inner": "way/326518791",
     "wikidata": "Q1370665",
-    "distinctSameNameWay": "way/655168949 about 425 m north"
+    "distinctSameNameWay": "way/655168949, approximately 425 m north"
   },
   "heading": {
-    "radians": 1.593447605935293,
+    "radians": 1.5707963267948966,
     "modelForward": "East toward the photographed approach",
     "modelRight": "North along the stadium",
-    "basis": "The named main venue way supplies the center. The eastern photographer point and westward camera bearing support the signed easterly +Z. Captions on the present Commons page conflict with the camera coordinates and file history.",
-    "uncertaintyDegrees": 20
+    "basis": "The orthorectified field touchlines set its north–south axis and the credited geotagged east approach establishes the signed direction. The stadium shell follows the closed outer and inner members of OSM R4559788.",
+    "uncertaintyDegrees": 1
   },
   "control": {
     "point": [
@@ -20,28 +22,47 @@
     "source": "https://commons.wikimedia.org/wiki/File:Estadio-11Nov-Luanda_02_de-Leste-Entrada_LWS-2011-08-NC_0990.jpg",
     "photoBearingDegrees": 264.89
   },
-  "review": "Main oval and east approach identified. Native footprint, terrain fit and exact field orientation remain open.",
-  "status": "draft",
+  "review": "Existing venue geometry, pitch, apron grade and approach review based on the completed 2025 site and retained z15 map.",
+  "status": "preview",
   "nativeCoverage": {
-    "searchedTerrariumZXY": [
-      [
-        13,
-        4398,
-        4300
-      ],
-      [
-        14,
-        8796,
-        8601
-      ],
-      [
-        15,
-        17593,
-        17203
-      ]
+    "tiles": [
+      {
+        "x": 17592,
+        "y": 17203,
+        "z": 15,
+        "sha256": "sha256:62d3f317523dd6f3ee7b48e1a0533df39083af4a297d2a4fb627cc050a61aad6"
+      },
+      {
+        "x": 17593,
+        "y": 17203,
+        "z": 15,
+        "sha256": "sha256:deeda67d0d604dc11af58e41f3f1aec5e0a040f284ee87cfdc565b54c85099cb"
+      },
+      {
+        "x": 17592,
+        "y": 17204,
+        "z": 15,
+        "sha256": "sha256:84d4037a59ed1f3e4c75f8f1039085e5c5ac0533c5d62990c8542067441ee650"
+      },
+      {
+        "x": 17593,
+        "y": 17204,
+        "z": 15,
+        "sha256": "sha256:efc09fc511a33dd2db083b9006e6a875ec1285af67c617546855fedf235d07e5"
+      }
     ],
-    "standardLocalTerrainAvailable": false,
-    "standardLocalFootprintAvailable": false
+    "matchedBuildingId": 52776562693036,
+    "matchingFragments": 2,
+    "modelCoverage": {
+      "nativeContained": 0.9987953993426172,
+      "modelContained": 0.9990239919359685
+    },
+    "protectedRoadProbes": 4231,
+    "maxRoadGradeDifference": 0.16648867467378636
   },
-  "replaceFootprint": false
+  "replaceFootprint": true,
+  "anchor": [
+    13.283545421195129,
+    -8.96987572381447
+  ]
 }

@@ -15,12 +15,25 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './arfa-technology-park.mjs';
+import {
+  buildDistrict,
+  buildMaster,
+  buildSkyline,
+  surfaces,
+} from './arfa-technology-park.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/tt/tts/arfa_software_technology_park';
 const check = process.argv.includes('--check');
 const read = (name) => readFile(resolve(dir, name));
+const review = await read('native-placement-review.json')
+  .then(JSON.parse)
+  .catch((error) => {
+    if (error.code === 'ENOENT') return undefined;
+    throw error;
+  });
+const site = await read('site-reference.json').then(JSON.parse);
+const rights = await read('reference-rights/sources.json').then(JSON.parse);
 const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
@@ -43,7 +56,11 @@ const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
 const sha256 = hashBytes(master);
 const gltf = JSON.parse(master.toString('utf8', 20, 20 + master.readUInt32LE(12)));
-assert.equal(gltf.images?.length ?? 0, 0, 'Use shared surface graphs and portable local materials');
+assert.equal(
+  gltf.images?.length ?? 0,
+  0,
+  'Use shared surface graphs and portable local materials',
+);
 
 const min = [Infinity, Infinity, Infinity];
 const max = [-Infinity, -Infinity, -Infinity];
@@ -52,7 +69,10 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(
+  min[1] < 0 && min[1] >= -8,
+  'Foundations must reach below grade without widening the modeled building',
+);
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -61,7 +81,39 @@ const oldMaster = await read(sourceModel.path).catch((error) => {
 if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
+const reviewed = review?.status === 'approved-preview' && review.sourceHash === sha256;
 sourceModel.sha256 = sha256;
+spec.visualBrief =
+  'A tapered blue-gray glass tower with pale horizontal bands and an open roof screen behind the low crescent entrance and six-storey garage.';
+spec.nativeAxes = {
+  up: '+Y',
+  front: site.axes,
+  origin: 'Entrance datum beneath the mapped tower and crescent',
+};
+spec.geographicProposal = {
+  ...spec.geographicProposal,
+  status: reviewed ? 'preview' : 'draft',
+  anchor: site.anchor,
+  heading: site.heading,
+  groundModelY: 0,
+  elevationMeters: site.elevation,
+  source: site.source,
+  note: site.basis,
+};
+spec.referencePages = rights.references.map(({ url }) => url);
+spec.fidelityStatus = reviewed ? 'reviewed-medium-fi' : 'pending';
+spec.limitations = [
+  'The original tower and road crescent follow their mapped edges. The attached garage and roof details are exterior estimates from published daylight photographs and completed satellite imagery.',
+  'Separate technology development and offices are outside this existing landmark model.',
+];
+source.files.generators = [
+  ...source.files.generators.filter(({ id }) => id !== 'alignment'),
+  { id: 'alignment', path: 'models/alignment.mjs' },
+];
+if (review)
+  source.files.documents = [
+    ...new Set([...source.files.documents, 'native-placement-review.json']),
+  ];
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
@@ -78,7 +130,11 @@ spec.mesh = {
 
 const outputs = [
   [sourceModel.path, master, oldMaster],
-  ['spec.json', Buffer.from(biomeJson(spec, `${sourcePath}/spec.json`)), await read('spec.json')],
+  [
+    'spec.json',
+    Buffer.from(biomeJson(spec, `${sourcePath}/spec.json`)),
+    await read('spec.json'),
+  ],
   [
     'source.json',
     Buffer.from(biomeJson(source, `${sourcePath}/source.json`)),

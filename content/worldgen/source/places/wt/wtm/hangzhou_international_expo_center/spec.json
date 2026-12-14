@@ -9,16 +9,20 @@
     "longitude": 120.23442,
     "latitude": 30.23179
   },
-  "visualBrief": "2016 exhibition complex with a sweeping silver roof, two oval skylights, raised garden terraces and a prolonged glazed frontage.",
+  "visualBrief": "The original 2016 exposition complex, with a single perforated silver ribbon across two elevated gardens and sand-colored backswept office wings.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z points toward the convention approach roughly southwest."
+    "note": "Local +Z faces approximately 215.5° true into the southwest river-park forecourt."
   },
   "sourceFacts": {
     "opened": 2016,
-    "compoundGrossSquareMeters": 850000
+    "compoundGrossSquareMeters": 850000,
+    "gardenTerraceHeightMeters": 44,
+    "livingRoomSphericalDiameterMeters": 60,
+    "livingRoomShellRiseMeters": 23.5,
+    "reportedTowerHeightMeters": 99.95
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -28,19 +32,27 @@
     "https://www.iros25.org/templates/iros2025/doc/HIEC-IntroBrochure.pdf#page=1",
     "https://articles.unesco.org/sites/default/files/medias/fichiers/2025/04/The%205th%20WCBR%20Practical%20Information.pdf#page=2",
     "https://mapcarta.com/W582090764",
-    "https://whc.unesco.org/en/list/1443/maps/"
+    "https://whc.unesco.org/en/list/1443/maps/",
+    "https://www.biad.com.cn/project/id/23/",
+    "https://www.ecns.cn/visual/hd/2016/09-26/106512.shtml",
+    "https://hznews.hangzhou.com.cn/chengshi/content/2017-11/13/content_6713891_0.htm",
+    "https://www.whb.cn/zhuzhan/kandian/20160912/69080.html",
+    "https://www.guangsha.com/upload/2017/04/11/149189925386017hkfa.pdf#page=2",
+    "https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E5%9B%BD%E9%99%85%E5%8D%9A%E8%A7%88%E4%B8%AD%E5%BF%83%E4%B8%BB%E5%85%A5%E5%8F%A3.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       120.23442,
       30.23179
     ],
-    "heading": -0.7853981633974483,
+    "heading": -0.6193285453117456,
+    "elevationMeters": 9.2,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/582090764",
+    "source": "https://www.openstreetmap.org/way/582242842",
     "sourceDocument": "site-reference.json",
-    "note": "Two named building ways about 96 m apart identify the original complex together with the operator’s 353 Benjing Avenue address. The anchor is their average. A mapped bus stop supports the approximate southwest approach. The native outline must distinguish the original complex from the separately built neighboring Expo Phase 2 and more distant Grand Convention Center."
+    "note": "The fixed 2016 podium uses the two overlapping named map polygons and the axis of its northern curtain wall. The central perforated silver canopy and 44 m planted decks are part of the original complex, with its integral north office and hotel wings and southwest convention portico."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,19 +62,19 @@
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 2.7,
         "surfaces": {
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.36,
-            "roughness": 0.55
+            "metallic": 0.28,
+            "roughness": 0.61
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.26,
-            "roughness": 0.56
+            "metallic": 0.22,
+            "roughness": 0.65
           },
           "deck": {
             "graph": "concrete_plain",
@@ -74,24 +86,151 @@
             "graph": "concrete_plain",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.96
+            "roughness": 0.97
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "expo blue-gray low-e glazing",
             "slot": "window",
-            "metallic": 0.18,
-            "roughness": 0.28
+            "metallic": 0.19,
+            "roughness": 0.35
+          },
+          "bronze": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.76
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.6,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.28,
+            "roughness": 0.61
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.22,
+            "roughness": 0.65
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "grove": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "metallic": 0.19,
+            "roughness": 0.35
+          },
+          "bronze": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.76
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildMaster",
+        "errorMeters": 0,
+        "surfaces": {
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.28,
+            "roughness": 0.61
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.22,
+            "roughness": 0.65
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "grove": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.97
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "metallic": 0.19,
+            "roughness": 0.35
+          },
+          "bronze": {
+            "graph": "metal_bronze_cast",
+            "slot": "trim",
+            "metallic": 0.27,
+            "roughness": 0.76
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "metallic": 0.28,
+        "roughness": 0.61
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.22,
+        "roughness": 0.65
+      },
+      "deck": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "grove": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.97
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "metallic": 0.19,
+        "roughness": 0.35
+      },
+      "bronze": {
+        "graph": "metal_bronze_cast",
+        "slot": "trim",
+        "metallic": 0.27,
+        "roughness": 0.76
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Original 2016 public exterior and its integral roof planting and venue wings. Roof shape, support details, mullions and individual planting groups are exterior approximations.",
+    "The 44 m roof terrace and the reported tallest wing height are public controls. The remaining roof profile and portico footing heights reflect visual and native terrain fitting."
   ],
   "qaCameras": [
     {
@@ -141,20 +280,20 @@
     "optimize": false
   },
   "size": [
-    364,
-    42.935546875,
-    209
+    473.0056457519531,
+    105.34999704360962,
+    345.0649871826172
   ],
   "actualBounds": {
     "min": [
-      -181,
-      0,
-      -104
+      -280.00799560546875,
+      -5.400000095367432,
+      -171.14999389648438
     ],
     "max": [
-      183,
-      42.935546875,
-      105
+      192.99765014648438,
+      99.94999694824219,
+      173.9149932861328
     ]
   },
   "sharedSurfaces": [
@@ -169,6 +308,11 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
@@ -180,10 +324,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7458,
-    "vertices": 15012,
-    "materials": 5,
-    "bytes": 633160,
-    "sha256": "sha256:0f24429dc5cb36439764891ca4bca4fd48d3528d6a02b39a37117bf0a30875a3"
+    "triangles": 9378,
+    "vertices": 19286,
+    "materials": 6,
+    "bytes": 810620,
+    "sha256": "sha256:50d1faa3b97991a1a2b3609c976320235d84554122b12e2840b37ad2f4ca8e5b"
   }
 }

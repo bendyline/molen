@@ -9,11 +9,11 @@
     "longitude": -77.1163278,
     "latitude": -12.0297944
   },
-  "visualBrief": "A broad glazed passenger hall and pale overhanging roof lead to three connected passenger piers with boarding bridges.",
+  "visualBrief": "A pale Nazca-inspired passenger terminal with a warm grey headhouse roof, bright folded concourse fascia, glazed terminal entrances and a raised departures curb.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the south-southeast landside approach. The northern pier extends opposite it. The local origin is at the center of the main hall.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "origin": "Fitted local public forecourt datum at 20.65 m"
   },
   "sourceFacts": {
     "inaugurated": "2025-05-30",
@@ -39,16 +39,16 @@
     "https://whc.unesco.org/en/list/0500/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -77.1163278,
       -12.0297944
     ],
     "heading": 0.449,
     "groundModelY": 0,
-    "source": "https://commons.wikimedia.org/wiki/Category:New_terminal_at_Jorge_Ch%C3%A1vez_International_Airport",
+    "source": "https://www.ineco.com/ineco/en/communication/news/ineco-celebrates-inauguration-new-terminal-jorge-chavez-airport-lima",
     "sourceDocument": "site-reference.json",
-    "note": "The Wikimedia Commons category for the 2025 new terminal supplies the building-specific point. The MTC runway thresholds in WGS84 give a southward axis of about 154.2 degrees true azimuth. The Senace site description and the March 2025 plan support using this approximate axis for the passenger-hall frontage. The two airport runways, the southern landside access and the three pier directions are site controls. Exact registration of the footprint and curb grade await native review."
+    "note": "The fitted late Phase 1B silhouette uses the retained terminal relation, with a separate parkway and hotel to the south. Site remedies are confined to the building and its local public departures bridge."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -95,87 +95,73 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model covers the new passenger terminal and its immediate frontage. The separate former terminal, runways, tower, roads and apron remain external context.",
-    "The exterior follows the 2025 silhouette and represents the documented 2026 completion with approximate meter-scale massing. The roof footprint, boarding-bridge arrangement and envelope height require on-map fitting. The published operational areas describe several floors."
+    "The closure uses the building outline and visible public exterior of the December 2026 archive. Glazing, terminal works, details and architectural boarding connections are simplified.",
+    "The terrace evidence supports a medium-fi placement. Public arrival grade heights are local model/natural terrain fit estimates."
   ],
   "qaCameras": [
     {
-      "name": "frontage-aerial",
+      "name": "terminal-overall",
       "position": [
-        534,
-        280,
-        570
+        -585,
+        456,
+        -482
       ],
       "lookAt": [
         0,
         5,
-        -105
+        -233
       ],
       "fov": 49
     },
     {
-      "name": "three-pier-plan",
+      "name": "landside-public-frontage",
       "position": [
-        0,
-        860,
-        12
+        -172,
+        66,
+        244
       ],
       "lookAt": [
         0,
-        3,
-        -126
+        10,
+        84
       ],
-      "fov": 50
+      "fov": 49
     },
     {
-      "name": "passenger-curb",
+      "name": "upper-departures-link",
       "position": [
-        145,
-        13,
-        160
+        52.1,
+        12.85,
+        121.5
       ],
       "lookAt": [
-        8,
-        15,
-        32
+        42,
+        12.85,
+        94
       ],
-      "fov": 68
-    },
-    {
-      "name": "north-airside",
-      "position": [
-        435,
-        160,
-        -559
-      ],
-      "lookAt": [
-        0,
-        9,
-        -125
-      ],
-      "fov": 51
+      "fov": 49
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    712.197509765625,
-    25.75,
-    471
+    506.0987854003906,
+    31.343873500823975,
+    938.6999816894531
   ],
   "actualBounds": {
     "min": [
-      -357.5987548828125,
-      0,
-      -363
+      -259.20001220703125,
+      -7.349999904632568,
+      -703.7999877929688
     ],
     "max": [
-      354.5987548828125,
-      25.75,
-      108
+      246.89877319335938,
+      23.993873596191406,
+      234.89999389648438
     ]
   },
   "sharedSurfaces": [
@@ -201,10 +187,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6104,
-    "vertices": 12208,
+    "triangles": 6763,
+    "vertices": 13539,
     "materials": 5,
-    "bytes": 515976,
-    "sha256": "sha256:e278b287e6b1f50355766ca0d09a551711f0f428c1840add6be468f83792f727"
+    "bytes": 571860,
+    "sha256": "sha256:fe41c01e798ae31e856cce4a04e81e5d6c7de4484efa6856ed672f99e6c4c045"
   }
 }

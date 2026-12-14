@@ -9,32 +9,33 @@
     "longitude": 2.39419,
     "latitude": 48.89191
   },
-  "visualBrief": "Silver faceted concert hall built as a rising walkable hill, with overlapping metallic ribbons, a diagonal blade and a dark folded public entry.",
+  "visualBrief": "Park-side mineral hill with silver plate folds, a southern ridge screen, roof belvédère and separate lower and upper public entries.",
   "size": [
-    164,
-    52.41999998688698,
-    106
+    128.80500030517578,
+    50.75,
+    311.6292953491211
   ],
   "actualBounds": {
     "min": [
-      -84,
-      -0.41999998688697815,
-      -49
+      -56,
+      -1.25,
+      -89.4000015258789
     ],
     "max": [
-      80,
-      52,
-      57
+      72.80500030517578,
+      49.5,
+      222.2292938232422
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the Fontaine-aux-Lions and Porte de Pantin public approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward the southern public approach",
+    "origin": "East/south site frame at 51.3 m NGF"
   },
   "sourceFacts": [
-    "Public belvedere is 37 m above grade. Project documentation gives 52 m for the crest screen, with an east-west relationship to the ring road.",
-    "The official venue describes monumental stair and separate park and Porte de Pantin access."
+    "The operator gives nominal heights of 37 m for the roof belvédère and 52 m for the building. IGN BD TOPO photogrammetry locates the screen at 100.8 m NGF, the highest sampled roof fold at 86.6 m NGF and the upper public terrace at 63.1 m NGF.",
+    "Two separate entries serve the lower park-level public foyer and the upper concert hall. The monumental external stair and Porte de Pantin ramp converge at Level 3.",
+    "Pearly aluminium in varied neutral grey, darker folded recesses and a pale mineral roof reflect operator and architect daylight photography."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -60,66 +61,72 @@
     "https://deneb.philharmoniedeparis.fr/uploads/documents/5ff599c908a2e_dp_philharmonie_-_f.pdf#page=6",
     "https://www.senat.fr/rap/r12-055/r12-0554.html",
     "https://commons.wikimedia.org/wiki/Monuments_historiques_in_Paris_XIXe_arrondissement",
-    "https://mapcarta.com/W21502894"
+    "https://mapcarta.com/W21502894",
+    "https://data.geopf.fr/wms-r",
+    "https://www.data.gouv.fr/datasets/bd-topo/",
+    "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?resource=ign_rge_alti_wld",
+    "https://deneb.philharmoniedeparis.fr/uploads/documents/6130dd42ab78b_BROCHURE-HANDICAP-accessible-2020.pdf",
+    "https://philharmoniedeparis.fr/en/practical-info/location"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       2.39419,
       48.89191
     ],
-    "heading": -0.495696,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W21502894",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Mapped venue way 21502894 supplies a draft center. The official entrance description and mapped Fontaine aux Lions establish the southwestern public approach. Exact diagonal screen alignment and grade remain pending."
+    "source": "https://www.openstreetmap.org/way/21502894",
+    "orientationPolicy": "orthophoto-aligned",
+    "note": "Use the explicit east/south architectural frame. The orthophoto and IGN photogrammetric building polygons locate the southern ridge screen, separate entrance levels and northeast folds. The base datum is 51.30 m NGF."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The fold plan, paving and panel repeats are simplified visual interpretations.",
-    "The neighboring Cité de la musique and park are outside the asset."
+    "Model represents the public exterior with simplified folded surfaces and panel tints. Full-resolution aluminium bird-shaped tilework, interior and illumination programs are omitted.",
+    "Roof switchback detail, stair railings and roof perimeter are simplified from mapped plan and daylight evidence.",
+    "The neighboring Cité de la Musique, independent follies, park paths and transport stay in the native map."
   ],
   "qaCameras": [
     {
-      "name": "metal-hill",
+      "name": "south-entrance-and-ridge",
       "position": [
-        116,
-        79,
-        143
+        -108,
+        42,
+        175
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        4,
+        20,
+        45
       ],
       "fov": 47
     },
     {
-      "name": "approach-stairs",
+      "name": "park-fold-and-plaza",
       "position": [
-        13,
-        15,
-        150
+        -123,
+        17,
+        30
       ],
       "lookAt": [
-        0,
-        17,
-        0
+        -15,
+        19,
+        29
       ],
       "fov": 47
     },
     {
-      "name": "park-folds",
+      "name": "north-roof-and-park",
       "position": [
-        -154,
-        102,
-        -148
+        -135,
+        123,
+        -168
       ],
       "lookAt": [
-        0,
-        17,
-        0
+        1,
+        18,
+        25
       ],
       "fov": 47
     }
@@ -219,10 +226,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1801,
-    "vertices": 4623,
+    "triangles": 7500,
+    "vertices": 20748,
     "materials": 4,
-    "bytes": 190764,
-    "sha256": "sha256:922ed00cad6aa8cf1abd2b78ebda974fd3d3f5c068d2db69f8c19d5327133a5f"
+    "bytes": 839692,
+    "sha256": "sha256:22aeb5e42de7dd6ae8d0dc489eb1e448c6bb5da3d5c9679535d4d058f1b0372f"
   }
 }

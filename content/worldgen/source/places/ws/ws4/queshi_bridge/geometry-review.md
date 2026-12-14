@@ -1,16 +1,9 @@
-# Queshi Bridge geometry review
+# Queshi Bridge model and placement review
 
-Reviewed December 1, 2026. I inspected the main piled span, the diamond pylons and yellow stays, and the steel-to-concrete transitions at the signed ends of the engineering extent. Every tier retains the 518 m main span and the paired fan system. The deck scope stops at the outer 47 m sections on either side.
+The model covers the 906 m river unit, including both pale concrete diamond pylons, the yellow stay fans and the 518 m center span. Daylight photos informed the blue-grey steel box, rust-red outer rails, white dashed lanes, double yellow centerline and mid-height pylon crossbeams. Four model levels retain those main forms, with street lamps in the close-up. [Bridge engineering company](https://www.cbridge.com.cn/newsinfo/6071093.html) · [Daylight road view](https://touch.travel.qunar.com/comment/10084115524) · [Water-level photograph](https://commons.wikimedia.org/wiki/File:Queshi_Bridge_-_panoramio.jpg)
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 936 |
-| District | 2,432 |
-| Street | 3,736 |
-| Closeup | 4,552 |
+The mean of the two registered pylon positions centers the model. The matched aerial points measure about 520 m apart, and the engineered span is 518 m. The model axis follows the median of the two mapped carriageways. Its local +X points toward Nanbin Road, about 5.5° east of south. [Aerial imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) · [Native vector archive](https://build.protomaps.com/20261208.pmtiles)
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral water plane.
+At the south end, an additional 9.25 m of deck reaches the continuing mapped viaduct beyond the source’s route split. Four native carriageway ends meet the authored road at the recorded model elevations in both reviewed vector resolutions. The bounded cutout preserves nearby roads, riverfront paths, buildings and water. The river and lower park paths keep their native grade. [Signed review](native-placement-review.json)
 
-The published bridge point and route direction establish an approximate corridor pose. The actual pylon midpoint and line, real approach connections, water datum and native appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:c5ab2b669d36b72f2278c4c0d459589cf70ccc41da7d0f9cfa2e3273d4b49af0`.
+The source dimensions and rendered views support a medium-fi exterior. Deck grades, small bridge fixtures and the relative height over the scene water are model estimates. The model does not include the temporary banners or the pylon inscription.

@@ -6,32 +6,32 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 80.215671875,
-    "latitude": 13.0155875
+    "longitude": 80.21570500000001,
+    "latitude": 13.014825
   },
-  "visualBrief": "Broad pale wings flank a taller brick-red central volume. Thin rust-colored bands break up the repetitive clinical window bays above a deep glazed entry and forecourt.",
+  "visualBrief": "A terracotta three-floor entrance bay sits beneath a pale upper crown and between cream clinical wings. A broad white pillared portico shelters the south-southwest public drop-off.",
   "size": [
-    158.89999389648438,
-    36.70000076293945,
-    96.5
+    146.5,
+    32.470001220703125,
+    93.42607116699219
   ],
   "actualBounds": {
     "min": [
-      -80.19999694824219,
+      -70.5999984741211,
       0,
-      -51.400001525878906
+      -38.099998474121094
     ],
     "max": [
-      78.69999694824219,
-      36.70000076293945,
-      45.099998474121094
+      75.9000015258789,
+      32.470001220703125,
+      55.326072692871094
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X along the public frontage",
-    "front": "+Z toward the provisional campus approach",
-    "origin": "Ground at the center of the published short location code"
+    "longitudinal": "+X follows the main hospital walls toward the east-southeast",
+    "front": "+Z points south-southwest into the public drop-off",
+    "origin": "The anchor is at the center of the 2023 hospital envelope. The modeled footings are at the local 9.10 m scene datum."
   },
   "sourceFacts": {
     "completionYear": 2023,
@@ -40,7 +40,7 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -67,25 +67,30 @@
     "https://tamil.samayam.com/latest-news/chennai-news/tamil-nadu-government-allocated-rs-20-crore-to-guindy-multispeciality-hospital/articleshow/102419463.cms",
     "https://www.kcssh.org/",
     "https://www.practo.com/chennai/hospital/kalaignar-centenary-super-speciality-hospital-kcssh-guindy",
-    "https://whc.unesco.org/en/list/0249/maps/"
+    "https://whc.unesco.org/en/list/0249/maps/",
+    "https://www.dtnext.in/news/chennai/dead-patients-kin-stage-protest-at-kalaignar-centenary-hospital-chennai-allege-medical-negligence-811272",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      80.215671875,
-      13.0155875
+      80.21570500000001,
+      13.014825
     ],
-    "heading": 0.95,
+    "heading": -0.49535258122810627,
     "groundModelY": 0,
-    "source": "https://www.practo.com/chennai/hospital/kalaignar-centenary-super-speciality-hospital-kcssh-guindy",
-    "note": "Venue address short code 2688+67M was recovered against Guindy to 7M522688+67M and decoded to the center of its address cell. The southeast-facing public approach is provisional, oriented toward the established King Institute side of the campus. Existing building footprint, bearing and entrance chain remain unverified."
+    "source": "https://www.kcssh.org/",
+    "sourceDocument": "native-placement-review.json",
+    "note": "The placed 2023 hospital occupies the southern Guindy block. The south-southwest porte-cochere faces into the center-facing public drive, with the original King Institute and adjacent projects separately mapped."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The red and pale cladding, seven visible floor levels and glazing rhythm follow reference imagery. Width, roof equipment, central bay depth and exact facade facing are approximate.",
-    "Original architectural exterior only. Hospital operations, interior detail, official signage and neighboring hospital structures are outside the reconstruction.",
-    "The standard-viewer tile 15/23685/15188 is absent from the local cache. Native ground contact and footprint remain pending."
+    "Exterior roof heights, mechanical units and facade bay sizes are inferred from the retained aerial and completed daylight photos.",
+    "The simplified roofing covers the visible recessed atrium. The exterior package represents the 2023 hospital and its adjoining public curb.",
+    "Local foundation and public stair elevations are fitted to Mapzen and the independent low-resolution GEDTM30 surface."
   ],
   "qaCameras": [
     {
@@ -145,7 +150,7 @@
       },
       "wall": {
         "slot": "wall",
-        "graph": "concrete_panel",
+        "graph": "concrete_plain",
         "roughness": 0.83,
         "metallic": 0
       },
@@ -161,26 +166,17 @@
         "roughness": 0.55,
         "metallic": 0.12
       },
-      "red": {
+      "brick": {
         "slot": "wall",
-        "localRef": "palette:#a0594e",
-        "name": "warm brick-red fascia",
-        "roughness": 0.84,
+        "localRef": "palette:#ffffff",
+        "roughness": 0.83,
         "metallic": 0
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#719193",
-        "name": "recessed hospital glazing",
+        "localRef": "palette:#fbffff",
         "roughness": 0.31,
         "metallic": 0.14
-      },
-      "planting": {
-        "slot": "foundation",
-        "localRef": "palette:#738458",
-        "name": "forecourt plantings",
-        "roughness": 0.97,
-        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -196,7 +192,7 @@
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.83,
             "metallic": 0
           },
@@ -212,26 +208,17 @@
             "roughness": 0.55,
             "metallic": 0.12
           },
-          "red": {
+          "brick": {
             "slot": "wall",
-            "localRef": "palette:#a0594e",
-            "name": "warm brick-red fascia",
-            "roughness": 0.84,
+            "localRef": "palette:#ffffff",
+            "roughness": 0.83,
             "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#719193",
-            "name": "recessed hospital glazing",
+            "localRef": "palette:#fbffff",
             "roughness": 0.31,
             "metallic": 0.14
-          },
-          "planting": {
-            "slot": "foundation",
-            "localRef": "palette:#738458",
-            "name": "forecourt plantings",
-            "roughness": 0.97,
-            "metallic": 0
           }
         }
       }
@@ -241,10 +228,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1740,
-    "vertices": 3480,
-    "materials": 7,
-    "bytes": 150128,
-    "sha256": "sha256:e172a3650903b2331e74a723abe029e26432486d18693759e4584482cd1f9fa4"
+    "triangles": 10664,
+    "vertices": 21428,
+    "materials": 6,
+    "bytes": 903020,
+    "sha256": "sha256:812728309a15da185122dc3e2a8c1a8fce3f13c6e9f34e885ad3bf8433b92253"
   }
 }

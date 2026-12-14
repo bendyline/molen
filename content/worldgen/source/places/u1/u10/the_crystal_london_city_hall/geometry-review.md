@@ -1,5 +1,19 @@
 # City Hall at The Crystal geometry review
 
-Inspected the angled glass volumes, low entrance, rear slope and folded roof in four exterior views and all four runtime detail levels. The first overhead view had too much contrast between adjacent roof planes. The revised roof uses closer panel tones and keeps the fold readable. The levels use 75, 1,387, 3,233 and 3,233 triangles, with the entry gap and two distinct volumes remaining visible from the dock.
+The Royal Victoria Dock building has two sheared glass wings, a sharply folded lower façade and two silver-edged photovoltaic trays. WilkinsonEyre’s drawings and the current Greater London Authority entrance photo inform the muted graphite, blue-gray and green-gray glass and the pale visitor canopy fascia.
 
-Deterministic regeneration, runtime hashes, shared bindings and the 30-tick headless scene passed. The offline glass tints represent an approximation of the specified glazing. Actual façade lighting, water edge, polygon and grades need World Explorer review. See [site-reference.json](site-reference.json).
+The model’s +Z axis faces the dock. The model cutout covers 99.90 percent of the retained City Hall map polygon. The 1 m Environment Agency surface raster supports the 23.985 m and 21.972 m ODN roof crests.
+
+The 5.92 m ODN entry floor meets the local brick forecourt. In the settled World Explorer renders, the four door landing samples are within 2 cm of the model floor. The reviewed grading and paving stay within the land-side forecourt.
+
+| Geometry | Triangles | SHA-256 |
+|---|---:|---|
+| master | 5,502 | sha256:42571458223af8afd5e031bee9730413dbb009313f7fe57b3ac176076452e510 |
+| skyline | 208 | sha256:e020c75e11c3ca098b593f3355ce156ee94ced03b229219dffab0238653cfd82 |
+| district | 3,374 | sha256:c2bbf00b6d4e1c395150bcf0555482d78dd8f2e5dfc813e5c6303740c6fc5d73 |
+| street | 5,502 | sha256:5c64d831ed041d3354ea241b8062e5fb30c6b755277f95d792c0dc80919d58f6 |
+| closeup | 5,502 | sha256:5c64d831ed041d3354ea241b8062e5fb30c6b755277f95d792c0dc80919d58f6 |
+
+Deterministic master generation, verified import, four runtime levels, portable scene validation and 30-tick simulation passed.
+
+[Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)

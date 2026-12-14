@@ -9,40 +9,49 @@
     "longitude": -43.3658,
     "latitude": -22.99912
   },
-  "visualBrief": "Curved performance halls, tilted concrete frames and a shaded open terrace between broad horizontal slabs.",
+  "visualBrief": "A trapezoidal terrace raised 10 m, flying concrete fins and swept halls under a broad gray roof. Three gentle approaches and narrow pilotis lift the venue above the park.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Named cultural building at proposed local plaza grade",
-    "note": "+Z approximately north toward the public approach."
+    "note": "+Z faces 359.44° true toward the park-side entrance."
   },
   "sourceFacts": {
     "opened": 2013,
     "terraceHeightMeters": 10,
     "listedHeightMeters": 40,
-    "architect": "Christian de Portzamparc"
+    "architect": "Christian de Portzamparc",
+    "slabLengthMeters": 220,
+    "slabThicknessMeters": 1.7,
+    "mainRoofHeightMeters": 30,
+    "architecturalHeightMeters": 40
   },
   "referencePages": [
     "https://www.andstudio.net/projects/cidade-das-artes",
     "https://mapcarta.com/W165087587",
-    "https://siurblab.rio.rj.gov.br/armazenzinho/pages/Roteiros/data/Rotas-Cariocas-RIO-ARQUITETURA.pdf#page=10"
+    "https://siurblab.rio.rj.gov.br/armazenzinho/pages/Roteiros/data/Rotas-Cariocas-RIO-ARQUITETURA.pdf#page=10",
+    "https://www.archdaily.com/455063/cidade-das-artes-christian-de-portzamparc/529fe394e8e44ebb0d000080-cidade-das-artes-christian-de-portzamparc-section",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/165087587",
+    "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cartografia/Modelo_Digital_de_Terreno__Lidar_2019__escala_1_10_000_/MapServer/0"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -43.3658,
       -22.99912
     ],
-    "heading": 3.141592653589793,
+    "heading": -3.131779570414193,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W165087587",
-    "note": "The OSM cultural center way fixes the draft location. The building is provisionally oriented toward the northern Avenida das Américas site approach. Precise roof footprint and entrance, water and terrain contact await the standard map and World Explorer."
+    "elevationMeters": 7.26,
+    "source": "https://www.openstreetmap.org/way/165087587",
+    "note": "The named slab and stage tower match the two current mapped polygons. Three modeled ramps attach to the raised terrace and the retained rendered paths. The interchange, Terminal Alvorada, park paths and reflecting water remain sourced independently."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior landmark envelope and selected reflection basins only. Exact hall shapes, balcony openings, interior seating, glazing details and plaza geometry are reconstructed or omitted.",
-    "Native connection from the avenue and site elevation require live review."
+    "Public exterior volumes, elevated terrace and three outer landings. Hall glazing and roof fixtures are exterior estimates.",
+    "Slabs and pedestrian approaches fit the retained map and architect section. Finished approach grades are model fits against coarse terrain."
   ],
   "qaCameras": [
     {
@@ -115,46 +124,162 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_boardformed",
-            "roughness": 0.95,
+            "roughness": 0.94,
             "metallic": 0
           },
           "frame": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.92,
+            "roughness": 0.89,
             "metallic": 0
           },
           "slab": {
             "slot": "foundation",
             "graph": "concrete_panel",
-            "roughness": 0.95,
+            "roughness": 0.94,
             "metallic": 0
           },
           "grayRoof": {
             "slot": "roof",
             "graph": "concrete_plain",
-            "roughness": 0.93,
+            "roughness": 0.92,
             "metallic": 0
-          },
-          "water": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.32,
-            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.36,
-            "metallic": 0.1
+            "roughness": 0.41,
+            "metallic": 0.11
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.82,
-            "metallic": 0.21
+            "roughness": 0.79,
+            "metallic": 0.25
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.5,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "grayRoof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41,
+            "metallic": 0.11
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.25
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildMaster",
+        "errorMeters": 0,
+        "surfaces": {
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_boardformed",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "slab": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.94,
+            "metallic": 0
+          },
+          "grayRoof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.41,
+            "metallic": 0.11
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.79,
+            "metallic": 0.25
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_boardformed",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "slab": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.94,
+        "metallic": 0
+      },
+      "grayRoof": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.41,
+        "metallic": 0.11
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.79,
+        "metallic": 0.25
       }
     }
   },
@@ -162,20 +287,20 @@
     "optimize": false
   },
   "size": [
-    155,
-    41.895005226135254,
-    102.4310531616211
+    389.1530456542969,
+    44.090635776519775,
+    124.07965850830078
   ],
   "actualBounds": {
     "min": [
-      -77,
-      -1.7150049209594727,
-      -38
+      -176.2919921875,
+      -4.090635776519775,
+      -45.50749969482422
     ],
     "max": [
-      78,
-      40.18000030517578,
-      64.4310531616211
+      212.86105346679688,
+      40,
+      78.57215881347656
     ]
   },
   "sharedSurfaces": [
@@ -206,10 +331,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1352,
-    "vertices": 2852,
-    "materials": 7,
-    "bytes": 122948,
-    "sha256": "sha256:b7eb0c4cab7d736bdc6cbf43f8e18b61f82efceac59f100ab0326067765145c6"
+    "triangles": 4832,
+    "vertices": 9976,
+    "materials": 6,
+    "bytes": 420844,
+    "sha256": "sha256:b5814ea9441b37a09c08e2938d092616110209663f4a828d41a38a222397d08a"
   }
 }

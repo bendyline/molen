@@ -1,9 +1,16 @@
 # Boats, passengers and water
 
 Boats use a dedicated deterministic hull solver and the same driver/passenger seat contract as
-cars and aircraft. The entities pack supplies eight powered watercraft: speedboat, sailboat
-(using its auxiliary motor), fishing boat, tug, container ship, bulk carrier, passenger ferry and
-car ferry. Their handling, draft, helm, boarding points and passenger seats live in their types.
+cars and aircraft. The entities pack supplies nine powered watercraft: speedboat, canal launch,
+sailboat (using its auxiliary motor), fishing boat, tug, container ship, bulk carrier, passenger
+ferry and car ferry. Their handling, draft, helm, boarding points and passenger seats live in their
+types.
+
+The canal launch (`molen.entities.watercraft.canal_launch`) is the open boat of Amsterdam's and
+other Dutch canals, a sloep: a rope fender round the gunwale, varnished trim, cushioned benches round
+the cockpit with a table, and quiet electric drive (no outboard; 3.6 m/s at most, gentle thrust and
+turning). Its helmsman sits on the side bench aft at a small wooden console, so a first-person ride
+looks over the cockpit and the bow. Liveries: navy, red and white hulls.
 
 ## In Earth view and World Explorer
 

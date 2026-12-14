@@ -1,36 +1,38 @@
 {
   "anchor": [
-    116.66,
-    23.3436
+    116.66003784665386,
+    23.34386328125
   ],
-  "heading": 0.7853981633974483,
-  "axis": "+Z follows the approximate southeast direction toward the Nanbin Road approach.",
-  "source": "Published named bridge point and documented northwest–southeast road corridor establish a draft axial direction.",
-  "sourceUrl": "https://en.wikipedia.org/wiki/Queshi_Bridge",
+  "heading": -1.4740823875932068,
+  "axis": "+X follows the road from the old city toward Nanbin Road; +Z faces west across the bay.",
+  "source": "Registered Esri aerial pylon marks and paired bridge lanes in Protomaps OpenStreetMap data.",
+  "sourceUrl": "https://www.cbridge.com.cn/newsinfo/6071093.html",
   "geometry": {
     "point": [
-      116.66,
-      23.3436
+      116.66003784665386,
+      23.34386328125
     ],
-    "pointScope": "Published bridge point, used as a provisional main span center",
-    "axisMethod": "The documented northwest–southeast corridor gives approximate east/south components [1,1] and +π/4. Individual pylon bearing is unresolved."
+    "pointScope": "518 m main pylon midpoint",
+    "axisMethod": "The pylon marks determine the latitude controls and both carriageway centerlines determine the median axis.",
+    "pylonCheckMeters": 519.8912245121459
   },
-  "note": "The published bridge point and route direction establish an approximate corridor pose. The actual pylon midpoint and line, real approach connections, water datum and native appearance remain pending.",
+  "note": "Aerial pylon centers and the median of the two mapped road centerlines place the 906 m main unit and short south deck join. The outer approach viaducts, nearby park and docks stay mapped.",
   "format": "molen/source-map-frame@1",
   "candidateId": "queshi_bridge",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and elevation samples were unavailable. Offline review uses a nominal water datum."
+    "status": "reviewed",
+    "note": "World Explorer scene water datum and preserved native approach geometry."
   },
   "orientationControl": {
-    "uncertaintyDegrees": 30,
+    "status": "registered",
+    "reviewDate": "2026-12-11",
+    "heading": -1.4740823875932068,
     "references": [
-      "https://www.newton.com.tw/wiki/汕頭礐石大橋",
-      "https://st.bendibao.com/traffic/20211011/11869.shtm",
-      "https://commons.wikimedia.org/wiki/File:Queshi_Bridge,_Shantou_City_(82712).jpg"
-    ],
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 0.7853981633974483
-  }
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://build.protomaps.com/20261208.pmtiles"
+    ]
+  },
+  "origin": "Mean center of the two main pylons at the scene water datum.",
+  "status": "preview",
+  "orientationPolicy": "registered-aerial-and-mapped-centerlines"
 }

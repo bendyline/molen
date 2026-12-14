@@ -32,6 +32,7 @@ const {
   anchor,
   heading,
   headingBasis,
+  geographicStatus = 'draft',
   brief,
   facts,
   limits,
@@ -74,7 +75,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] >= 0.55 && min[1] < 1.0, 'Foundation sits close to the lake datum');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -114,8 +115,8 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    length: '+X along the paired median from Raidurg toward Jubilee Hills',
+    origin: 'Fixed reference near the lake level below the centre of the main span',
   },
   geometrySource:
     'Original deterministic exterior based on the published dimensions and credited views.',
@@ -124,7 +125,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: geographicStatus,
     anchor,
     heading,
     groundModelY: 0,
@@ -144,7 +145,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: geographicStatus === 'preview' ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -230,6 +231,7 @@ await json('source.json', {
         'preview.png',
         'review.md',
         'map-frame.json',
+        ...(geographicStatus === 'preview' ? ['native-placement-review.json'] : []),
         ...(previous?.files.documents ?? []),
       ]),
     ],

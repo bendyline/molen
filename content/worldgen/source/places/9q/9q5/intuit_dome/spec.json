@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -118.34229,
-    "latitude": 33.94377
+    "longitude": -118.34228378008395,
+    "latitude": 33.943777943457135
   },
-  "visualBrief": "Pale oval arena with basketball-net diagrid, blue-gray enclosure, broad recessed glazing at the public plaza and rooftop solar arrays.",
+  "visualBrief": "Pale east–west oval with a silver diagrid skin, exposed red northwest steel over a recessed glazed entrance and dark spiral rooftop solar arrays.",
   "size": [
-    186.05519104003906,
-    46.45000046491623,
-    165.66329956054688
+    149.3938980102539,
+    46.87999951839447,
+    234.68474578857422
   ],
   "actualBounds": {
     "min": [
-      -93.02759552001953,
-      -0.6800000071525574,
-      -79.36329650878906
+      -74.29695129394531,
+      -1.149999976158142,
+      -117.77877807617188
     ],
     "max": [
-      93.02759552001953,
-      45.77000045776367,
-      86.30000305175781
+      75.0969467163086,
+      45.72999954223633,
+      116.90596771240234
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "origin": "Aerial shell center at local arena grade"
   },
   "sourceFacts": {
     "architect": "AECOM",
@@ -63,68 +63,71 @@
     "https://commons.wikimedia.org/wiki/File:Intuit_Dome_Façade.jpg",
     "https://mapcarta.com/es/W1209626565",
     "https://la.urbanize.city/post/new-home-la-clippers-opens-inglewood",
-    "https://whc.unesco.org/en/list/1496/maps/"
+    "https://whc.unesco.org/en/list/1496/maps/",
+    "https://www.openstreetmap.org/way/1323019262",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.walterpmoore.com/news/intuit-dome-takes-project-of-the-year"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -118.34229,
-      33.94377
+      -118.34228378008395,
+      33.943777943457135
     ],
-    "heading": -2.362835,
+    "heading": -1.5707963267948966,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1209626565",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The mapped arena center and northwest plaza evidence support a draft pose. Exact polygon fit, terrain contact and live exterior review remain pending."
+    "orientationPolicy": "measured-site-fit",
+    "note": "East–west stadium shell and northwest lobby sector align to the georeferenced aerial and operator venue map. The arena base and ticketing approach use native grade."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior footprint dimensions and density of the skin panels are photo-derived.",
-    "The main arena is modeled. Separate parking structures, training building, art, signage and the rest of the outdoor plaza remain outside scope."
+    "The registered aerial sets the shell and open lobby extents. Roof profiles, construction details and vertical positions are visual estimates.",
+    "The scope covers the arena shell, solar roof and ticketing doors. The outdoor trellis, concessions, public art, garage and interior remain outside the modeled scope."
   ],
   "qaCameras": [
     {
       "name": "arena-diagrid",
       "position": [
-        121,
-        64,
-        204
+        -255,
+        125,
+        276
       ],
       "lookAt": [
         0,
-        21,
-        4
+        19,
+        0
       ],
       "fov": 49
     },
     {
       "name": "public-plaza",
       "position": [
-        10,
-        8,
-        153
+        -38,
+        2.2,
+        129
       ],
       "lookAt": [
-        0,
-        20,
-        62
+        -27,
+        10,
+        90
       ],
       "fov": 60
     },
     {
       "name": "solar-roof",
       "position": [
-        138,
+        -92,
         159,
-        -151
+        -152
       ],
       "lookAt": [
         0,
         22,
         0
       ],
-      "fov": 52
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -155,6 +158,12 @@
         "name": "Opaque arrival glazing",
         "roughness": 0.36,
         "metallic": 0.23
+      },
+      "solar": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "Solar cells",
+        "roughness": 0.68
       }
     },
     "authoredLevels": {
@@ -183,6 +192,12 @@
             "name": "Opaque arrival glazing",
             "roughness": 0.36,
             "metallic": 0.23
+          },
+          "solar": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Solar cells",
+            "roughness": 0.68
           }
         },
         "errorMeters": 2.2
@@ -212,6 +227,12 @@
             "name": "Opaque arrival glazing",
             "roughness": 0.36,
             "metallic": 0.23
+          },
+          "solar": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "Solar cells",
+            "roughness": 0.68
           }
         },
         "errorMeters": 1.2
@@ -222,10 +243,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2280,
-    "vertices": 5704,
-    "materials": 4,
-    "bytes": 235480,
-    "sha256": "sha256:bee037350187e400deed23df0f33344318dadea1f72e309094d9021b7fbb2839"
+    "triangles": 3732,
+    "vertices": 9408,
+    "materials": 5,
+    "bytes": 386600,
+    "sha256": "sha256:cf1fe8f4acc181001739b62254cbd08f82616f7ac194a1825e549bc6e4a365e2"
   }
 }

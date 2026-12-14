@@ -76,6 +76,16 @@ const VIEW = {
   viewportHeight: 1_000,
 };
 
+/**
+ * One frame as a host draws it. A ground cut pass that runs out of its time budget goes on in the
+ * next frame, so a test waiting on cuts draws frames while it waits: without them, a CI runner slow
+ * enough to spend the budget on the first cut ran out vi.waitFor with 0 or 1 of 4 cuts sent.
+ */
+function drawFrame(stream: ReturnType<typeof createTerrainPyramidStream>): void {
+  stream.update(VIEW);
+  stream.updateTransitions();
+}
+
 describe('screen-space terrain pyramid', () => {
   it('keeps fine work spatially prioritized behind a much coarser displayed ancestor', async () => {
     const d = descriptor();
@@ -382,6 +392,77 @@ describe('screen-space terrain pyramid', () => {
       expect(stream.sampleSurfaceHeight(999, 2000)).toBeUndefined();
     } finally {
       stream.dispose();
+    }
+  });
+
+  it('bounds the heights it samples over a footprint, and says nothing where it cannot', async () => {
+    const d = descriptor({ maxLevel: 3, tileResolution: 9, rootSize: 400 });
+    // Bumpy fields, a different one at each level, so the tile that answers matters; `gap` leaves
+    // a sample of the finest out.
+    const streamOf = (gap: boolean) =>
+      createTerrainPyramidStream(
+        d,
+        {
+          load: async (address) => {
+            const size = terrainPyramidTileSize(d, address.level);
+            const origin = terrainPyramidTileOrigin(d, address);
+            const samples = Float32Array.from({ length: 81 }, (_, i) => {
+              const x = origin[0] + ((i % 9) / 8) * size,
+                z = origin[1] + (Math.floor(i / 9) / 8) * size;
+              return 0.3 + 0.2 * Math.sin(x / 23 + address.level) * Math.cos(z / 17);
+            });
+            if (gap && address.level === d.maxLevel) samples[40] = Number.NaN;
+            return new Heightfield(samples, 9, 9, {
+              origin,
+              worldSize: [size, size],
+              height: d.height,
+              validated: true,
+            });
+          },
+        },
+        {
+          initialView: { ...VIEW, position: [200, 100, 200] },
+          viewDistance: 4000,
+          maxScreenSpaceError: 0.001,
+          maxSelectedTiles: 128,
+          maxResidentTiles: 256,
+          maxConcurrentLoads: 16,
+        },
+      );
+    const stream = streamOf(false);
+    try {
+      await stream.whenIdle();
+      let bounded = 0;
+      for (let k = 0; k < 400; k++) {
+        const x = (k * 37) % 380,
+          z = (k * 91) % 380,
+          w = 1 + (k % 13),
+          h = 1 + (k % 7);
+        const ceiling = stream.sampleHeightCeiling(x, z, x + w, z + h);
+        if (ceiling === undefined) continue;
+        bounded++;
+        for (let i = 0; i <= 6; i++)
+          for (let j = 0; j <= 6; j++) {
+            const height = stream.sampleHeight(x + (w * i) / 6, z + (h * j) / 6);
+            expect(height).toBeDefined();
+            expect(height as number).toBeLessThanOrEqual(ceiling + 0.001);
+          }
+      }
+      expect(bounded).toBe(400);
+      // Wider than a few of the finest tiles, or off the pyramid: nothing said.
+      expect(stream.sampleHeightCeiling(0, 0, 399, 399)).toBeUndefined();
+      expect(stream.sampleHeightCeiling(-50, 10, -40, 20)).toBeUndefined();
+    } finally {
+      stream.dispose();
+    }
+    // A field with a sample missing could hand a point to another tile: nothing said there.
+    const gapped = streamOf(true);
+    try {
+      await gapped.whenIdle();
+      expect(gapped.sampleHeight(10, 10)).toBeDefined();
+      expect(gapped.sampleHeightCeiling(10, 10, 12, 12)).toBeUndefined();
+    } finally {
+      gapped.dispose();
     }
   });
 
@@ -3453,15 +3534,19 @@ describe('screen-space terrain pyramid', () => {
       expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);
       // The children arrive, ready but for their cut: sent away while the parent stays.
       stream.setBudget({ maxScreenSpaceError: 1 });
-      await vi.waitFor(() => expect(requests.length).toBeGreaterThanOrEqual(4));
+      await vi.waitFor(() => {
+        drawFrame(stream);
+        expect(requests.length).toBeGreaterThanOrEqual(4);
+      });
       expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);
       expect(drawn(stream, 'layer:water:0/0/0')).toBe(true);
       for (const key of children) expect(drawn(stream, `surface:${key}`)).toBe(false);
       // In, they take over already cut, and their cuts stand.
       await land();
-      await vi.waitFor(() =>
-        expect(stream.displayedTiles().map(terrainPyramidTileKey).sort()).toEqual(children),
-      );
+      await vi.waitFor(() => {
+        drawFrame(stream);
+        expect(stream.displayedTiles().map(terrainPyramidTileKey).sort()).toEqual(children);
+      });
       for (const key of children) expect(cut(key)).toBe(true);
       for (let frame = 0; frame < 4; frame++) stream.update(VIEW);
       expect(requests).toHaveLength(0);
@@ -3523,7 +3608,10 @@ describe('screen-space terrain pyramid', () => {
     try {
       await stream.whenIdle();
       stream.setBudget({ maxScreenSpaceError: 1 });
-      await vi.waitFor(() => expect(sent).toBeGreaterThanOrEqual(4));
+      await vi.waitFor(() => {
+        drawFrame(stream);
+        expect(sent).toBeGreaterThanOrEqual(4);
+      });
       now += 2_000;
       stream.update(VIEW);
       expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);

@@ -1,211 +1,375 @@
-/** Perforated scale shade and recessed glass base of the Kilamba sports arena. */
+/** The sports pavilion's registered vaulted-corner deck and ventilated, grey sail galleries. */
 import {
   beam,
   loft,
   normalFor,
-  radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  skin: { slot: 'wall', graph: 'fabric_canvas', metallic: 0, roughness: 0.83 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.15, roughness: 0.35 },
-  base: { slot: 'foundation', graph: 'stone_granite', metallic: 0, roughness: 0.85 },
+  skin: {
+    slot: 'wall',
+    graph: 'fabric_canvas',
+    metallic: 0,
+    roughness: 0.81,
+  },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.15, roughness: 0.33 },
+  base: { slot: 'foundation', graph: 'stone_granite', metallic: 0, roughness: 0.88 },
   wall: { slot: 'wall', graph: 'concrete_plain', metallic: 0, roughness: 0.83 },
-  membrane: { slot: 'roof', graph: 'membrane', metallic: 0, roughness: 0.83 },
-  metal: { slot: 'trim', graph: 'metal_painted', metallic: 0.28, roughness: 0.54 },
+  membrane: { slot: 'roof', graph: 'membrane', metallic: 0, roughness: 0.86 },
+  metal: { slot: 'trim', graph: 'metal_painted', metallic: 0.2, roughness: 0.54 },
 };
-const stone = rgb('b4aea1');
-const pale = rgb('ceccbf');
-const shade = rgb('a5a497');
-const cream = rgb('c3c1b3');
-const gray = rgb('7d8581');
-const glass = rgb('4c6268');
-const trim = rgb('727a75');
-const skylight = rgb('8499a0');
-const palette = [rgb('cac6b8'), rgb('b4ae9f'), rgb('d5d1c4'), rgb('a6a59a')];
 
-function shell(out, slot, levels, n, color, cap = true) {
-  loft(
-    out,
-    slot,
-    levels.map(([y, x, z]) => radialRing(y, x, z, n)),
-    color,
-    { cap },
-  );
+const plaster = rgb('a9a49a');
+const stone = rgb('ada497');
+const pavement = rgb('b3a997');
+const canvas = rgb('aaa79e');
+const roof = rgb('c7c0a8');
+const lip = rgb('949183');
+const glass = rgb('566063');
+const shadow = rgb('464039');
+const steel = rgb('7b7d75');
+const ochre = rgb('dd9830');
+const skylight = rgb('cad0c7');
+const tint = (color, k) => color.map((ch) => ch * k);
+const quarter = Math.PI / 2;
+
+function boundary(halfX, halfZ, radius) {
+  const short = (halfX - radius) * 2;
+  const long = (halfZ - radius) * 2;
+  const arc = quarter * radius;
+  const edges = [
+    [long, (t) => [halfX, halfZ - radius - t * long, 1, 0]],
+    [arc, (t) => arcAt(halfX - radius, -halfZ + radius, -quarter * t)],
+    [short, (t) => [halfX - radius - t * short, -halfZ, 0, -1]],
+    [arc, (t) => arcAt(-halfX + radius, -halfZ + radius, -quarter * (1 + t))],
+    [long, (t) => [-halfX, -halfZ + radius + t * long, -1, 0]],
+    [arc, (t) => arcAt(-halfX + radius, halfZ - radius, -quarter * (2 + t))],
+    [short, (t) => [-halfX + radius + t * short, halfZ, 0, 1]],
+    [arc, (t) => arcAt(halfX - radius, halfZ - radius, -quarter * (3 + t))],
+  ];
+  function arcAt(x, z, a) {
+    const nx = Math.cos(a),
+      nz = Math.sin(a);
+    return [x + radius * nx, z + radius * nz, nx, nz];
+  }
+  const perimeter = 2 * (short + long) + 4 * arc;
+  return (fraction, y, offset = 0) => {
+    let distance = (((fraction % 1) + 1) % 1) * perimeter;
+    for (const [length, onEdge] of edges) {
+      if (distance > length) {
+        distance -= length;
+        continue;
+      }
+      const [x, z, nx, nz] = onEdge(distance / length);
+      return [x + nx * offset, y, z + nz * offset];
+    }
+    return [halfX + offset, y, halfZ - radius];
+  };
 }
-function base(out, detail) {
-  const n = detail.ring;
-  shell(
+
+const roofEdge = boundary(49.2, 63.6, 25.6);
+const podiumEdge = boundary(49.0, 64.0, 24.2);
+const outerGlass = boundary(44.8, 59.15, 21.8);
+const innerService = boundary(39.7, 55.4, 20.0);
+const seal = (loc, levels, n) =>
+  levels.map(([y, inset]) => Array.from({ length: n }, (_, i) => loc(i / n, y, inset)));
+const face = (out, slot, p, color) => quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
+
+function wall(out, slot, loc, levels, n, color, cap = false) {
+  const rings = seal(loc, levels, n);
+  loft(out, slot, rings, color, { cap: false });
+  if (!cap) return;
+  for (const [i, p] of rings.at(-1).entries()) {
+    const q = rings.at(-1)[(i + 1) % n];
+    out.addTriangle(
+      slot,
+      'palette:#ffffff',
+      [[0, p[1], 0], p, q],
+      [0, 1, 0],
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      color,
+    );
+  }
+}
+
+function sectionDeck(out, tier) {
+  const n = tier.ring;
+  wall(
     out,
     'base',
+    podiumEdge,
     [
-      [0, 65.85, 52.5],
-      [0.85, 65.65, 52.34],
-      [1.48, 63.4, 51.2],
+      [0, 0.66],
+      [2.28, 0.66],
+      [2.48, -0.37],
     ],
     n,
     stone,
+    true,
   );
-  shell(
+  wall(
     out,
     'glass',
+    outerGlass,
     [
-      [1.41, 57.8, 44.98],
-      [7.05, 58.7, 45.55],
+      [2.49, 0],
+      [7.06, 0],
     ],
     n,
     glass,
   );
-  shell(
+  wall(
     out,
     'wall',
+    innerService,
     [
-      [6.96, 59.25, 46.16],
-      [7.72, 62.84, 48.85],
+      [7.04, 0],
+      [23.45, 0],
     ],
     n,
-    gray,
-    false,
+    shadow,
   );
-  for (let j = 0; j < detail.steps; j++) {
-    const step = (1.44 * (j + 1)) / detail.steps;
-    box(
+  for (const y of [7.16, 11.86, 16.1, 20.65]) {
+    wall(
       out,
-      'base',
-      [-19.4, 0.03, 40.82],
-      [19.4, step, 55.1 - (4.0 * j) / detail.steps],
-      j % 2 ? pale : stone,
-    );
-  }
-  if (detail.panels === 0) return;
-  for (let j = 0; j < detail.glass; j++) {
-    const a = (j / detail.glass) * Math.PI * 2;
-    const x = Math.cos(a) * 58.45;
-    const z = Math.sin(a) * 45.18;
-    beam(out, 'metal', [x, 1.47, z], [x * 1.001, 7.15, z * 1.005], 0.124, 0.25, trim);
-  }
-  for (const x of [-13.1, 0, 13.1]) {
-    beam(out, 'metal', [x, 0.47, 53.5], [x, 1.99, 49.3], 0.076, 0.12, trim);
-  }
-}
-function envelope(out, detail) {
-  const n = detail.ring;
-  shell(
-    out,
-    'wall',
-    [
-      [6.95, 58.8, 45.7],
-      [24.12, 59.12, 46.1],
-    ],
-    n,
-    shade,
-    false,
-  );
-  shell(
-    out,
-    'metal',
-    [
-      [7.22, 64.94, 50.47],
-      [7.91, 65.9, 51.25],
-    ],
-    n,
-    trim,
-    false,
-  );
-  shell(
-    out,
-    'membrane',
-    [
-      [24.0, 66.75, 51.5],
-      [25.37, 67.0, 51.65],
-      [26.25, 66.45, 51.11],
-      [27, 65.28, 50.2],
-    ],
-    n,
-    gray,
-  );
-  shell(
-    out,
-    'metal',
-    [
-      [25.67, 66.91, 51.53],
-      [26.1, 66.91, 51.53],
-    ],
-    n,
-    pale,
-    false,
-  );
-  if (detail.panels === 0) {
-    shell(
-      out,
-      'skin',
+      'wall',
+      roofEdge,
       [
-        [7.71, 65.22, 50.61],
-        [13.18, 66.15, 51.15],
-        [24.1, 66.5, 51.28],
+        [y, -4.22],
+        [y + 0.19, -3.9],
       ],
       n,
-      cream,
-      false,
+      plaster,
+      true,
+    );
+  }
+  wall(
+    out,
+    'metal',
+    roofEdge,
+    [
+      [7.08, -0.2],
+      [7.39, 0.38],
+    ],
+    n,
+    steel,
+  );
+  wall(
+    out,
+    'membrane',
+    roofEdge,
+    [
+      [22.84, -1.12],
+      [23.55, -1.37],
+      [23.98, -2.32],
+    ],
+    n,
+    roof,
+    true,
+  );
+  wall(
+    out,
+    'metal',
+    roofEdge,
+    [
+      [23.6, -0.72],
+      [24, -0.81],
+    ],
+    n,
+    lip,
+  );
+
+  if (!tier.glass) return;
+  for (let i = 0; i < tier.glass; i++) {
+    const t = i / tier.glass;
+    beam(out, 'metal', outerGlass(t, 2.5, 0.034), outerGlass(t, 7.1, 0.043), 0.099, 0.113, steel);
+  }
+  for (const y of [4.65, 6.85])
+    wall(
+      out,
+      'metal',
+      outerGlass,
+      [
+        [y, 0.09],
+        [y + 0.075, 0.09],
+      ],
+      n,
+      steel,
+    );
+}
+
+function sailGallery(out, tier) {
+  const count = tier.sails;
+  if (!count) {
+    wall(
+      out,
+      'skin',
+      roofEdge,
+      [
+        [7.28, 0.0],
+        [14.85, 0.93],
+        [23.94, -0.02],
+      ],
+      tier.ring,
+      canvas,
     );
     return;
   }
-  const pieces = detail.panels;
-  const p = (a, y, r) => [(65.48 + r) * Math.cos(a), y, (50.54 + r) * Math.sin(a)];
-  for (let i = 0; i < pieces; i++) {
-    const a = (-(i + 0.025) / pieces) * Math.PI * 2;
-    const b = (-(i + 0.975) / pieces) * Math.PI * 2;
-    const mid = (a + b) / 2;
-    const crest = i % 2 ? 16.9 : 13.0;
-    const bump = 0.87 + 0.41 * Math.sin(4.0 * mid + (i % 2) * 0.34);
-    const bottom = p(a, 7.9, 0.12);
-    const toe = p(b, 7.9, 0.12);
-    const top = p(a, 24.41, 0.99);
-    const head = p(b, 24.41, 0.99);
-    const protrusion = p(mid, crest, bump + 1.06);
-    const frame = [bottom, toe, head, top];
-    for (let j = 0; j < 4; j++) {
-      const pts = [frame[j], frame[(j + 1) % 4], protrusion];
-      out.addTriangle(
-        'skin',
-        'palette:#ffffff',
-        pts,
-        normalFor(...pts),
-        [
-          [0, 0],
-          [1, 0],
-          [0.5, 1],
-        ],
-        palette[(i + j) % palette.length],
-      );
-    }
-    if (detail.panels < 100) continue;
-    beam(out, 'metal', p(a, 7.68, 0.24), p(a, 24.41, 1.02), 0.054, 0.075, trim);
-  }
-}
-function roofLights(out, detail) {
-  if (detail.lights === 0) return;
-  const across = detail.lights / 4;
-  for (let row = 0; row < 4; row++) {
-    const x = -28.6 + 19.1 * row;
-    for (let j = 0; j < across; j++) {
-      const z = -29 + (58 * (j + 0.5)) / across;
-      box(out, 'glass', [x - 1.03, 26.98, z - 1.45], [x + 1.03, 27, z + 1.45], skylight);
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.035) / count;
+    const t1 = (i + 0.83) / count;
+    const u = (i + 0.18) / count;
+    const v = (i + 0.985) / count;
+    const middle = 15.1 + 1.15 * Math.sin((i * quarter) / 9.5);
+    const outer = 1.4 + 0.27 * Math.sin((i * quarter) / 4.25);
+    const backOffset = -0.56;
+    const a = roofEdge(u, 7.34, 0.25);
+    const b = roofEdge(v, 7.34, backOffset);
+    const c = roofEdge(t, 23.97, 0.14);
+    const d = roofEdge(t1, 23.97, backOffset);
+    const p = roofEdge(t, middle, outer);
+    const q = roofEdge((t1 + v) / 2, middle, backOffset);
+    const shade = tint(canvas, 0.89 + (i % 7) * 0.024);
+    face(out, 'skin', [a, b, q, p], shade);
+    face(out, 'skin', [p, q, d, c], tint(shade, 1.045));
+    const back = ([x, y, z]) => [x * 0.9992, y, z * 0.9992];
+    face(out, 'skin', [p, q, b, a].map(back), tint(shade, 0.83));
+    face(out, 'skin', [c, d, q, p].map(back), tint(shade, 0.85));
+    if (tier.struts) {
+      for (const [from, to] of [
+        [a, p],
+        [p, c],
+        [b, q],
+        [q, d],
+      ]) {
+        beam(out, 'metal', from, to, 0.05, 0.075, steel);
+      }
+      if (tier.glass > 100) {
+        const inside = roofEdge(t, middle, -3.8);
+        beam(out, 'metal', p, inside, 0.075, 0.092, steel);
+      }
     }
   }
 }
-function build(out, detail) {
-  base(out, detail);
-  envelope(out, detail);
-  roofLights(out, detail);
+
+function stair(out, { x, z, w, run, starter, landing, count, direction = 1, rotate = false }) {
+  const t = run / count;
+  for (let i = 0; i < count; i++) {
+    const y = starter + ((landing - starter) * (i + 1)) / count;
+    const a = run - (i + 1) * t,
+      b = run - i * t + 0.035;
+    if (rotate) {
+      const from = (direction > 0 ? a : -b) + x,
+        to = (direction > 0 ? b : -a) + x;
+      box(out, 'base', [from, 0, z - w / 2], [to, y, z + w / 2], pavement);
+    } else {
+      const from = (direction > 0 ? a : -b) + z,
+        to = (direction > 0 ? b : -a) + z;
+      box(out, 'base', [x - w / 2, 0, from], [x + w / 2, y, to], pavement);
+    }
+  }
+}
+
+function entries(out, tier) {
+  const count = tier.steps;
+  stair(out, { x: -1.8, z: 60.8, w: 38, run: 13.6, starter: 0.12, landing: 2.48, count });
+  stair(out, { x: 47.7, z: 0, w: 36, run: 8.4, starter: 1.83, landing: 2.48, count, rotate: true });
+  stair(out, {
+    x: -47.7,
+    z: 22,
+    w: 31,
+    run: 8.6,
+    starter: 2.04,
+    landing: 2.48,
+    count,
+    rotate: true,
+    direction: -1,
+  });
+  stair(out, {
+    x: -9,
+    z: -60.8,
+    w: 26,
+    run: 8.6,
+    starter: 2.18,
+    landing: 2.48,
+    count,
+    direction: -1,
+  });
+  for (const [x, z, w, d] of [
+    [-36, 45, 7.5, 6.1],
+    [35, 45, 7.5, 6.1],
+    [-35, -48, 7.5, 6.5],
+    [35, -48, 7.5, 6.5],
+  ]) {
+    box(out, 'base', [x - w / 2, 0, z - d / 2], [x + w / 2, 2.47, z + d / 2], pavement);
+  }
+  // The tall, independent concrete trim of the glazed western honor entrance sits above the plaza terrace.
+  box(out, 'wall', [44.8, 6.84, -16.2], [55.3, 7.46, 16.2], plaster);
+  for (const z of [-16.2, 15.41]) {
+    box(out, 'wall', [44.8, 2.44, z], [55.3, 6.93, z + 0.79], plaster);
+  }
+  box(out, 'glass', [48.36, 2.48, -12.3], [52.85, 5.83, 12.3], glass);
+  box(out, 'metal', [52.82, 5.75, -12.5], [53.03, 6.15, 12.5], ochre);
+  for (const z of [-12.53, 11.99]) {
+    box(out, 'metal', [52.81, 2.51, z], [53.03, 6.14, z + 0.52], ochre);
+  }
+  if (tier.struts) {
+    for (let j = 0; j <= 9; j++) {
+      const z = -11.83 + 2.62 * j;
+      box(out, 'metal', [52.82, 2.46, z], [52.97, 5.77, z + 0.09], steel);
+    }
+  }
+  // Main north drop-off, facing the triangular garden.
+  box(out, 'wall', [-20.5, 6.72, 57.96], [18.5, 7.22, 64.1], plaster);
+  for (const x of [-20.4, -7.15, 5.32, 18.0]) {
+    box(out, 'metal', [x - 0.145, 2.48, 63.47], [x + 0.145, 6.76, 63.79], steel);
+  }
+  box(out, 'glass', [-14.3, 2.48, -65.03], [10.7, 6.17, -60.29], glass);
+  box(out, 'wall', [-15, 6.14, -66.25], [11.4, 6.76, -57.4], plaster);
+}
+
+function roofDeck(out, tier) {
+  if (!tier.lights) return;
+  const central = [
+    [-45.8, -34],
+    [-45.8, 35],
+    [-23.5, 59],
+    [23.5, 59],
+    [45.8, 35],
+    [45.8, -34],
+    [23.5, -58],
+    [-23.5, -58],
+  ];
+  const bottom = central.map(([x, z]) => [x, 23.87, z]);
+  const top = central.map(([x, z]) => [x, 24.0, z]);
+  loft(out, 'membrane', [bottom, top], roof, { cap: true });
+  const stride = tier.lights === 24 ? 1 : 2;
+  for (let i = 0; i < 4; i += stride)
+    for (let j = 0; j < 6; j += stride) {
+      const x = -25.6 + 17.0 * i;
+      const z = -37.4 + 15.05 * j;
+      box(out, 'metal', [x - 1.3, 23.98, z - 1.06], [x + 1.3, 24.1, z + 1.06], lip);
+      box(out, 'glass', [x - 0.99, 24.09, z - 0.81], [x + 0.99, 24.19, z + 0.81], skylight);
+    }
+}
+
+function build(out, tier) {
+  sectionDeck(out, tier);
+  sailGallery(out, tier);
+  entries(out, tier);
+  roofDeck(out, tier);
 }
 export const buildSkyline = (out) =>
-  build(out, { ring: 24, panels: 0, glass: 0, steps: 2, lights: 0 });
+  build(out, { ring: 20, sails: 0, glass: 0, steps: 1, lights: 0, struts: false });
 export const buildDistrict = (out) =>
-  build(out, { ring: 40, panels: 52, glass: 24, steps: 4, lights: 16 });
+  build(out, { ring: 40, sails: 78, glass: 31, steps: 4, lights: 6, struts: false });
 export const buildStreet = (out) =>
-  build(out, { ring: 60, panels: 82, glass: 40, steps: 6, lights: 24 });
+  build(out, { ring: 64, sails: 156, glass: 86, steps: 8, lights: 24, struts: true });
 export const buildCloseup = (out) =>
-  build(out, { ring: 84, panels: 108, glass: 56, steps: 9, lights: 32 });
+  build(out, { ring: 96, sails: 156, glass: 132, steps: 13, lights: 24, struts: true });

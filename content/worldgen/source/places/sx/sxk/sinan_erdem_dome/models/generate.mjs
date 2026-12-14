@@ -18,7 +18,13 @@ import {
   root,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildCloseup, buildDistrict, buildSkyline, buildStreet, surfaces } from './geometry.mjs';
+import {
+  buildCloseup,
+  buildDistrict,
+  buildSkyline,
+  buildStreet,
+  surfaces,
+} from './geometry.mjs';
 
 const dir = fileURLToPath(new URL('../', import.meta.url));
 const meta = await readOptionalJson(resolve(dir, 'design.json'));
@@ -29,6 +35,7 @@ const modelPath = 'models/source.glb';
 const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
+const review = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
 const check = process.argv.includes('--check');
 
 function meshFor(build, label, cap) {
@@ -49,6 +56,7 @@ const district = meshFor(buildDistrict, 'district', 4000);
 const street = meshFor(buildStreet, 'street', 16000);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const reviewed = review?.status === 'approved-preview' && review.sourceHash === sha256;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const min = [Infinity, Infinity, Infinity];
@@ -63,7 +71,11 @@ const olderMaster = await readFile(resolve(dir, modelPath)).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
 if (olderMaster && source)
-  assert.equal(hashBytes(olderMaster), source.files.models[0].sha256, 'Preserve edited master');
+  assert.equal(
+    hashBytes(olderMaster),
+    source.files.models[0].sha256,
+    'Preserve edited master',
+  );
 
 async function emit(path, value) {
   const file = resolve(dir, path);
@@ -91,23 +103,24 @@ await emit('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z toward the reference-facing facade',
-    origin: 'Building center at assumed grade',
+    origin: 'Arena datum at the fitted native anchor',
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
+    elevationMeters: frame.elevation,
     source: frame.sourceUrl,
     orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -184,6 +197,7 @@ await emit('source.json', {
     generators: [
       { id: 'generate', path: 'models/generate.mjs' },
       { id: 'geometry', path: 'models/geometry.mjs' },
+      { id: 'alignment', path: 'models/alignment.mjs' },
     ],
     scripts: [],
     textures: [],
@@ -195,6 +209,7 @@ await emit('source.json', {
         'design.json',
         'reference-rights/sources.json',
         'geometry-review.md',
+        ...(review ? ['native-placement-review.json'] : []),
         'preview.png',
         ...(source?.files.documents ?? []),
       ]),
