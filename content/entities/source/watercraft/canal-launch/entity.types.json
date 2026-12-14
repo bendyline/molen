@@ -1,0 +1,178 @@
+{
+  "format": "molen/types@1",
+  "namespace": "molen.entities",
+  "owner": "@bendyline/molen-entities",
+  "types": {
+    "molen.entities.watercraft.canal_launch": {
+      "doc": "Bendy Canal Launch. Open Dutch canal launch (sloep): rope fender, varnished trim, cushioned benches round the cockpit and a quiet electric drive. Waterline origin; powered boat with a helmsman and five passenger seats.",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "renderable": {
+          "kind": "gltf",
+          "ref": "molen.entities.watercraft.canal_launch",
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
+        },
+        "ambientRole": {
+          "role": "boat",
+          "length": 7,
+          "width": 2.5,
+          "height": 1.3,
+          "cruise": 2.5,
+          "max": 3.5,
+          "weight": 1,
+          "visual": {
+            "paintMaterial": "vehicle-paint-and-trim"
+          },
+          "colors": [
+            "#1d2b45",
+            "#7a4a2a",
+            "#2f4a3a",
+            "#e9e6dc"
+          ]
+        },
+        "boat": {
+          "kind": "molen.entities.watercraft.canal_launch",
+          "color": "#1d2b45",
+          "spec": {
+            "label": "Bendy Canal Launch",
+            "length": 7,
+            "width": 2.5,
+            "height": 1.3,
+            "draft": 0.6,
+            "mass": 1500,
+            "thrust": 1100,
+            "maxSpeed": 3.6,
+            "reverseSpeed": 1.5,
+            "turnRate": 0.45,
+            "turnResponse": 0.7,
+            "lateralDrag": 1.8,
+            "buoyancyFrequency": 1,
+            "driverEye": [
+              0.82,
+              1.42,
+              -1.78
+            ]
+          },
+          "visual": {
+            "wheelNodes": [],
+            "frontWheelNodes": [],
+            "paintMaterial": "vehicle-paint-and-trim",
+            "interior": {
+              "nodes": [
+                "helm",
+                "helm-wheel"
+              ],
+              "bindings": [
+                {
+                  "node": "helm-wheel",
+                  "source": "steering",
+                  "property": "rotation",
+                  "axis": "z",
+                  "scale": 2
+                }
+              ]
+            }
+          }
+        },
+        "mountable": {
+          "seats": [
+            {
+              "id": "driver",
+              "role": "driver",
+              "position": [
+                0.82,
+                1.42,
+                -1.78
+              ]
+            },
+            {
+              "id": "passenger",
+              "role": "passenger",
+              "position": [
+                -0.89,
+                1.42,
+                -1.6
+              ]
+            },
+            {
+              "id": "passenger-2",
+              "role": "passenger",
+              "position": [
+                -0.89,
+                1.42,
+                -0.4
+              ]
+            },
+            {
+              "id": "passenger-3",
+              "role": "passenger",
+              "position": [
+                0.89,
+                1.42,
+                0.55
+              ]
+            },
+            {
+              "id": "passenger-4",
+              "role": "passenger",
+              "position": [
+                0,
+                1.42,
+                -2.95
+              ]
+            },
+            {
+              "id": "passenger-5",
+              "role": "passenger",
+              "position": [
+                -0.89,
+                1.42,
+                0.8
+              ]
+            }
+          ],
+          "exits": [
+            [
+              1.75,
+              0.6,
+              -0.5
+            ],
+            [
+              -1.75,
+              0.6,
+              -0.5
+            ]
+          ],
+          "entries": [
+            [
+              1.1,
+              1.3,
+              -0.5
+            ],
+            [
+              -1.1,
+              1.3,
+              -0.5
+            ]
+          ],
+          "reach": 3.5
+        }
+      }
+    }
+  }
+}

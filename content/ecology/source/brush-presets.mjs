@@ -196,7 +196,12 @@ export function brushPlants(plant) {
 }
 
 export function brushComposition(name, surface) {
-  const tropical = ['rainforest', 'asian_moist_forest', 'oceanic_tropical'].includes(name);
+  const tropical = [
+    'rainforest',
+    'asian_moist_forest',
+    'south_asian_monsoon',
+    'oceanic_tropical',
+  ].includes(name);
   const polar = ['tundra', 'montane_grassland', 'nz_tussock'].includes(name);
   const boreal = ['boreal', 'siberian_boreal'].includes(name);
   const wetland = name === 'mangrove' || name === 'flooded_grassland';

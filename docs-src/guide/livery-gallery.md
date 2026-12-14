@@ -6,7 +6,7 @@ Compare every vehicle’s photo-based liveries side by side, then follow the pho
 
 ## Evidence and scope
 
-All 575 choices across 206 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2 to 4. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
+All 578 choices across 207 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2 to 4. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
 
 Paint values are visual estimates, not measured paint codes. Camouflage uses approximate masks; complex emblems and small stencils may be omitted. Generic Bendy bodies adapt finishes from the photographed real vehicles. Each entry explains its scope. Source photos are linked for inspection and attribution; they are not shipped as textures.
 
@@ -3233,6 +3233,20 @@ Type: `molen.entities.watercraft.bulk_carrier`.
 | --- | --- | --- |
 | `red-hull` | Red hull | [Photo](https://commons.wikimedia.org/wiki/File:Bulk_carrier_Darya_Ganga_at_Alcoa_Jetty,_November_2022_16.jpg) |
 | `blue-hull` | Blue hull | [Photo](https://commons.wikimedia.org/wiki/File:2023-02-25_SZARE_SZEREGI_-_IMO_9708057.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
+### Bendy Canal Launch
+
+Type: `molen.entities.watercraft.canal_launch`.
+
+[![Bendy Canal Launch livery comparison: Navy hull, Red hull, White hull](https://molen.dev/guide-media/liveries/canal_launch.png)](https://molen.dev/guide-media/liveries/canal_launch.png)
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `navy-hull` | Navy hull | [Photo](https://commons.wikimedia.org/wiki/File:Sloep_dutch_daycruiser.jpg) |
+| `red-hull` | Red hull | [Photo](https://commons.wikimedia.org/wiki/File:Amsterdam_090,_Brouwersgracht_met_grote_woonboot_en_sloep.jpg) |
+| `white-hull` | White hull | [Photo](https://commons.wikimedia.org/wiki/File:Amsterdam_-_Boat_-_0635.jpg) |
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 

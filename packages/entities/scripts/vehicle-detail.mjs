@@ -487,11 +487,18 @@ export function addBoatDetail(root, s) {
   const hull = s.hull;
   const edge = (z, inset) => Math.min(W * 0.39, hull ? hull.deckAt(z) - inset : W);
   const sail = s.shape === 'sailboat';
-  const small = s.shape === 'speedboat';
+  // A canal launch is fitted out as a runabout is: cleats on its varnished cap, its name by the
+  // gunwale, an open cockpit sole.
+  const launch = s.shape === 'canal-launch';
+  const small = s.shape === 'speedboat' || launch;
   // Fittings stand on the deck they serve: a raised forecastle, or a yacht's side decks and a
-  // runabout's gunwales at the sheer.
+  // runabout's gunwales at the sheer (a launch's cap stands 1.5 cm over it).
   const deckTop = (z) =>
-    (sail || small) && hull ? hull.sheerAt(z) - 0.02 : (hull?.deckYAt?.(z) ?? y);
+    launch && hull
+      ? hull.sheerAt(z) - 0.075
+      : (sail || small) && hull
+        ? hull.sheerAt(z) - 0.02
+        : (hull?.deckYAt?.(z) ?? y);
   for (const side of [-1, 1]) {
     for (const z of [-L * 0.35, L * 0.26]) {
       const x = side * edge(z, 0.16 * size),

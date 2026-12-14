@@ -118,6 +118,19 @@ describe('cultivation and water context', () => {
       expect(x).toBeLessThanOrEqual(115.5);
       expect(x > 20 && x < 100 && !(x > 45 && x < 75 && z > 30 && z < 170)).toBe(false);
     }
+    // awayFromWater is nearWater's complement: the same water splits one stand between them.
+    const away: ScatterDoc = {
+      ...base,
+      rules: [{ ...rule, awayFromWater: { minDistance: 15, classes: ['river'] } }],
+    };
+    expect(validateScatter(away)).toEqual([]);
+    const all = keys(run(river));
+    const inland = keys(run(river, away));
+    expect(inland.length).toBeGreaterThan(50);
+    expect(keys(run(water, away))).toEqual(keys(run(water)));
+    const along = new Set(keys(run(river, near)));
+    for (const key of inland) expect(along.has(key)).toBe(false);
+    expect([...inland, ...along].sort()).toEqual(all);
     // A wide building margin must not expand the separate road margin.
     const req: ScatterRequest = {
       ...request,

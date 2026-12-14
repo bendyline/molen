@@ -222,7 +222,9 @@ import { createClipVideoSource } from '@bendyline/molen-earth/client';
 const source = createClipVideoSource(replay, {
   width: 1920,
   height: 1080,
-  quality: 'ultra', // the view's quality while it is filmed; put back by dispose
+  // The view's quality while it is filmed; put back by dispose. 'cinema' keeps Ultra's detail much
+  // farther out (finer ground, models refined sooner), so fewer levels change on screen.
+  quality: 'ultra',
   overlay: (context, frame) => context.fillText('Seattle', 24, frame.height - 24),
 });
 try {

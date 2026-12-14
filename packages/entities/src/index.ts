@@ -260,6 +260,7 @@ export const MOLEN_CYCLE_ENTITY_IDS = [
 /** Player-controllable watercraft with ambient roles; the origin is the waterline. */
 export const MOLEN_WATERCRAFT_ENTITY_IDS = [
   'molen.entities.watercraft.speedboat',
+  'molen.entities.watercraft.canal_launch',
   'molen.entities.watercraft.sailboat',
   'molen.entities.watercraft.fishing_boat',
   'molen.entities.watercraft.tugboat',
@@ -506,6 +507,7 @@ export const MOLEN_ENTITY_IDS = [
   'molen.entities.cycle.skis',
   'molen.entities.cycle.snowboard',
   'molen.entities.watercraft.speedboat',
+  'molen.entities.watercraft.canal_launch',
   'molen.entities.watercraft.sailboat',
   'molen.entities.watercraft.fishing_boat',
   'molen.entities.watercraft.tugboat',

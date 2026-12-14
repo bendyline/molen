@@ -6,7 +6,7 @@ Find each vehicle’s livery ids, photograph links and adaptation notes in this 
 
 ## Evidence and scope
 
-All 575 choices across 206 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2 to 4. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
+All 578 choices across 207 vehicle types have linked real-world photographs. Every aircraft has 4 to 7 choices, each a real operator's scheme; every other vehicle has 2 to 4. Military liveries carry real national insignia, codes, serials and unit art redrawn as original vector art; civil liveries follow the operator's colors and layout without its name or logo, with fictional registrations. Colors and visible layout were compared with the photographs and the rendered models. These are **photo-based adaptations** (`inspired` provenance), not exact historical or factory replicas.
 
 Paint values are visual estimates, not measured paint codes. Camouflage uses approximate masks; complex emblems and small stencils may be omitted. Generic Bendy bodies adapt finishes from the photographed real vehicles. Each entry explains its scope. Source photos are linked for inspection and attribution; they are not shipped as textures.
 
@@ -2822,6 +2822,18 @@ Type: `molen.entities.watercraft.bulk_carrier`.
 
 Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
 
+### Bendy Canal Launch
+
+Type: `molen.entities.watercraft.canal_launch`.
+
+| Livery id | Appearance | Photographs |
+| --- | --- | --- |
+| `navy-hull` | Navy hull | [Photo](https://commons.wikimedia.org/wiki/File:Sloep_dutch_daycruiser.jpg) |
+| `red-hull` | Red hull | [Photo](https://commons.wikimedia.org/wiki/File:Amsterdam_090,_Brouwersgracht_met_grote_woonboot_en_sloep.jpg) |
+| `white-hull` | White hull | [Photo](https://commons.wikimedia.org/wiki/File:Amsterdam_-_Boat_-_0635.jpg) |
+
+Paint colors studied from the linked photograph. The photographed vehicle may differ in year, trim or body style; this recipe adapts its visible finish to the catalog model. Color values are visual approximations, not measured paint codes. Accessories and any advertising in the photograph are not part of the paint recipe.
+
 ### Bendy Car Ferry
 
 Type: `molen.entities.watercraft.car_ferry`.
@@ -3474,59 +3486,62 @@ Attribution and license labels below describe the linked source photographs. No 
 569. [2005 Trek Madone.jpg — Adam Leadbetter from UK (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:2005_Trek_Madone.jpg)
 570. [Urban Arrow Bioflair.jpg — Reise Reise (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Urban_Arrow_Bioflair.jpg)
 571. [Urban Arrow, Cyclingworld Europe 2025, Meerbusch (P1045016).jpg — Matti Blume (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Urban_Arrow,_Cyclingworld_Europe_2025,_Meerbusch_(P1045016).jpg)
-572. [2019 Bayliner VR5.jpg — Aross31527 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2019_Bayliner_VR5.jpg)
-573. [Bayliner 175, port side.JPG — Trekphiler (CC BY 3.0)](https://commons.wikimedia.org/wiki/File:Bayliner_175,_port_side.JPG)
-574. [Beneteau Oceanis 281 sailboat Attitude I 1729.jpg — Ahunt (CC0)](https://commons.wikimedia.org/wiki/File:Beneteau_Oceanis_281_sailboat_Attitude_I_1729.jpg)
-575. [Sailing yacht Tamer II during re-launch.jpg — 102Legobrick (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Sailing_yacht_Tamer_II_during_re-launch.jpg)
-576. [Fischerboot vor Bodø.jpg — Christof46 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Fischerboot_vor_Bod%C3%B8.jpg)
-577. [2015-09-19 01 BINGO III - GR 2-122 – MMSI 331214000.jpg — Gordon Leggett (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2015-09-19_01_BINGO_III_-_GR_2-122_%E2%80%93_MMSI_331214000.jpg)
-578. [WULF 4 (49725434131).jpg — kees torn (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:WULF_4_(49725434131).jpg)
-579. [2 damen asd tug 3212 512501 baladha.jpg — Joost Dankelman (Copyrighted free use)](https://commons.wikimedia.org/wiki/File:2_damen_asd_tug_3212_512501_baladha.jpg)
-580. [MAERSK HANOI Container Ship (Port Koper SIKOP, 2023).jpg — Petar Milošević (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg)
-581. [Hapag-Lloyd-Ship.jpg — Henry M. Trotter at English Wikipedia (Public domain)](https://commons.wikimedia.org/wiki/File:Hapag-Lloyd-Ship.jpg)
-582. [Bulk carrier Darya Ganga at Alcoa Jetty, November 2022 16.jpg — Calistemon (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Bulk_carrier_Darya_Ganga_at_Alcoa_Jetty,_November_2022_16.jpg)
-583. [2023-02-25 SZARE SZEREGI - IMO 9708057.jpg — Gordon Leggett (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2023-02-25_SZARE_SZEREGI_-_IMO_9708057.jpg)
-584. [Thames Clipper - geograph.org.uk - 1154399.jpg — Richard Croft (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Thames_Clipper_-_geograph.org.uk_-_1154399.jpg)
-585. [Little Venice waterbus, London - geograph.org.uk - 3137027.jpg — Jaggery (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Little_Venice_waterbus,_London_-_geograph.org.uk_-_3137027.jpg)
-586. [Washington State Ferry 2.jpg — Chiwauk (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Washington_State_Ferry_2.jpg)
-587. [Finferries ship Jurmo.jpg — Ypsilon from Finland (CC0)](https://commons.wikimedia.org/wiki/File:Finferries_ship_Jurmo.jpg)
-588. [Auto-rickshaw in Delhi.jpeg — User:psubhashish (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Delhi.jpeg)
-589. [Auto-rickshaw in Mumbai 2009-09-26.jpg — Ting Chen (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Mumbai_2009-09-26.jpg)
-590. [Honda super cub, 1st Gen. 1958, Left side.jpg — Mj-bird (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Honda_super_cub,_1st_Gen._1958,_Left_side.jpg)
-591. [2026 Honda Wave 110 Special Edition (Alloy Type).jpg — Chanokchon (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2026_Honda_Wave_110_Special_Edition_(Alloy_Type).jpg)
-592. [Yadea G5 2023-09-24.jpg — Wikisympathisant (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Yadea_G5_2023-09-24.jpg)
-593. [Niu UQi Sport Electric Scooter.jpg — Anon user (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Niu_UQi_Sport_Electric_Scooter.jpg)
-594. [Xiaomi M365 Scooter.jpg — Sprucecopse (CC0)](https://commons.wikimedia.org/wiki/File:Xiaomi_M365_Scooter.jpg)
-595. [Elektrische-tretroller.jpg — Ubahnverleih (CC0)](https://commons.wikimedia.org/wiki/File:Elektrische-tretroller.jpg)
-596. [Nash Vintage 60's Wooden Deck Shark Skateboard.jpg — H. Michael Karshis (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Nash_Vintage_60's_Wooden_Deck_Shark_Skateboard.jpg)
-597. [Street-skateboard.jpg — PowerPCG5 (CC BY 4.0)](https://commons.wikimedia.org/wiki/File:Street-skateboard.jpg)
-598. [Electric skateboard at TED.jpg — Steve Jurvetson (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Electric_skateboard_at_TED.jpg)
-599. [Electric skateboard(800,600,400watt).jpg — Aleksandr Ponomarenko (Public domain)](https://commons.wikimedia.org/wiki/File:Electric_skateboard(800,600,400watt).jpg)
-600. [Rossignol Experience 88 Ti Skis.jpg — Викидим (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Rossignol_Experience_88_Ti_Skis.jpg)
-601. [Snowborad and ski.jpeg — nafoooo (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Snowborad_and_ski.jpeg)
-602. [White-Snowboard-With-Bindings.jpg (public domain)](https://commons.wikimedia.org/wiki/File:White-Snowboard-With-Bindings.jpg)
-603. [Snowboard-In-The-Snow-2008.jpg — Kham Tran (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Snowboard-In-The-Snow-2008.jpg)
-604. [Snowmobile Lynx Enduro 400.jpg — Dirk Unger (public domain)](https://commons.wikimedia.org/wiki/File:Snowmobile_Lynx_Enduro_400.jpg)
-605. [Snowmobile.jpg — Anthere (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Snowmobile.jpg)
-606. [OV-10A over the Mekong delta, USAF (public domain)](https://commons.wikimedia.org/wiki/File:OV-10A_USAF_over_Mekong_delta.jpg)
-607. [OV-10C of the Royal Thai Air Force, 1987 (US DoD, public domain)](https://commons.wikimedia.org/wiki/File:OV-10A_RThaiAF_1987.JPEG)
-608. [OV-10E 2641 of the Venezuelan Air Force (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:2641_Rockwell_OV-10E_Bronco_Venezuela_Airforce_(7453147600).jpg)
-609. [OV-10As of the 601st TASW over Germany, 1982 (USAF, public domain)](https://commons.wikimedia.org/wiki/File:OV-10As_601st_TASW_over_Germany_1982.JPEG)
-610. [OV-10As of VMO-4, 1990 (USMC, public domain)](https://commons.wikimedia.org/wiki/File:OV-10As_VMO-4_1990.JPEG)
-611. [OV-10B 99+18 in Luftwaffe target-tug colors (CC0)](https://commons.wikimedia.org/wiki/File:North_American_Rockwell_OV-10B_Bronco_Luftwaffe_99%2B18,_pic1.JPG)
-612. [OV-10A FAC 2223 of the Colombian Air Force (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:FAC2223_North_American_OV-10A_Bronco_Colombian_Air_Force_(7501643166).jpg)
-613. [19 Dodge Charger RT.jpg — HJUdall (CC0)](https://commons.wikimedia.org/wiki/File:19_Dodge_Charger_RT.jpg)
-614. [21 Dodge Charger RT.jpg — HJUdall (CC0)](https://commons.wikimedia.org/wiki/File:21_Dodge_Charger_RT.jpg)
-615. [2021 Dodge Charger Scat Pack, rear right (Cruisin' the River Lowellville Car Show, June 19th, 2023).jpg — MercurySable99 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_Scat_Pack,_rear_right_(Cruisin%27_the_River_Lowellville_Car_Show,_June_19th,_2023).jpg)
-616. [2021 Dodge Charger in Triple Nickel 1of2.jpg — CZmarlin (Christopher Ziemnowicz) (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_in_Triple_Nickel_1of2.jpg)
-617. [Moscow, Mercedes-Benz SLC 43 AMG white, May 2026 01.jpg — Retired electrician (CC0)](https://commons.wikimedia.org/wiki/File:Moscow,_Mercedes-Benz_SLC_43_AMG_white,_May_2026_01.jpg)
-618. [2020 Mercedes-Benz AMG SLC 43.jpg — Joost J. Bakker (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_AMG_SLC_43.jpg)
-619. [2016 Mercedes SLC 43 AMG Auto.jpg — Calreyn88 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2016_Mercedes_SLC_43_AMG_Auto.jpg)
-620. [Mercedes AMG SLC 43 Photo 2020 Free image (49646986578).jpg — Autobilder Gratis (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Mercedes_AMG_SLC_43_Photo_2020_Free_image_(49646986578).jpg)
-621. [Dodge RAM 2500 front 20071031.jpg — Rudolf Stricker (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Dodge_RAM_2500_front_20071031.jpg)
-622. [Dodge Ram 1500 SLT V8 Quad Cab 4x4 1999 (14908406316).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_SLT_V8_Quad_Cab_4x4_1999_(14908406316).jpg)
-623. [Dodge Ram 1500 V8 SLT Laramie Quad Cab 1999 (16618133525).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_V8_SLT_Laramie_Quad_Cab_1999_(16618133525).jpg)
-624. [1996 Dodge Ram 1500 Side view.jpg — NickWilson1964 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:1996_Dodge_Ram_1500_Side_view.jpg)
-625. [Dodge Ram 2500 SLT 2007 (50215770643).jpg — RL GNZLZ from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_SLT_2007_(50215770643).jpg)
-626. [06-07 Dodge Ram 2500.jpg — IFCAR (Public domain)](https://commons.wikimedia.org/wiki/File:06-07_Dodge_Ram_2500.jpg)
-627. [Dodge Ram 2500 Quad Cab 2008 (14859130376).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_Quad_Cab_2008_(14859130376).jpg)
+572. [Sloep dutch daycruiser.jpg — Per Palmkvist Knudsen (CC BY-SA 2.5)](https://commons.wikimedia.org/wiki/File:Sloep_dutch_daycruiser.jpg)
+573. [Amsterdam 090, Brouwersgracht met grote woonboot en sloep.jpg — Panhard (CC BY 2.5)](https://commons.wikimedia.org/wiki/File:Amsterdam_090,_Brouwersgracht_met_grote_woonboot_en_sloep.jpg)
+574. [Amsterdam - Boat - 0635.jpg — Jorge Royan (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Amsterdam_-_Boat_-_0635.jpg)
+575. [2019 Bayliner VR5.jpg — Aross31527 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2019_Bayliner_VR5.jpg)
+576. [Bayliner 175, port side.JPG — Trekphiler (CC BY 3.0)](https://commons.wikimedia.org/wiki/File:Bayliner_175,_port_side.JPG)
+577. [Beneteau Oceanis 281 sailboat Attitude I 1729.jpg — Ahunt (CC0)](https://commons.wikimedia.org/wiki/File:Beneteau_Oceanis_281_sailboat_Attitude_I_1729.jpg)
+578. [Sailing yacht Tamer II during re-launch.jpg — 102Legobrick (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Sailing_yacht_Tamer_II_during_re-launch.jpg)
+579. [Fischerboot vor Bodø.jpg — Christof46 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Fischerboot_vor_Bod%C3%B8.jpg)
+580. [2015-09-19 01 BINGO III - GR 2-122 – MMSI 331214000.jpg — Gordon Leggett (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2015-09-19_01_BINGO_III_-_GR_2-122_%E2%80%93_MMSI_331214000.jpg)
+581. [WULF 4 (49725434131).jpg — kees torn (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:WULF_4_(49725434131).jpg)
+582. [2 damen asd tug 3212 512501 baladha.jpg — Joost Dankelman (Copyrighted free use)](https://commons.wikimedia.org/wiki/File:2_damen_asd_tug_3212_512501_baladha.jpg)
+583. [MAERSK HANOI Container Ship (Port Koper SIKOP, 2023).jpg — Petar Milošević (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:MAERSK_HANOI_Container_Ship_(Port_Koper_SIKOP,_2023).jpg)
+584. [Hapag-Lloyd-Ship.jpg — Henry M. Trotter at English Wikipedia (Public domain)](https://commons.wikimedia.org/wiki/File:Hapag-Lloyd-Ship.jpg)
+585. [Bulk carrier Darya Ganga at Alcoa Jetty, November 2022 16.jpg — Calistemon (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Bulk_carrier_Darya_Ganga_at_Alcoa_Jetty,_November_2022_16.jpg)
+586. [2023-02-25 SZARE SZEREGI - IMO 9708057.jpg — Gordon Leggett (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2023-02-25_SZARE_SZEREGI_-_IMO_9708057.jpg)
+587. [Thames Clipper - geograph.org.uk - 1154399.jpg — Richard Croft (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Thames_Clipper_-_geograph.org.uk_-_1154399.jpg)
+588. [Little Venice waterbus, London - geograph.org.uk - 3137027.jpg — Jaggery (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Little_Venice_waterbus,_London_-_geograph.org.uk_-_3137027.jpg)
+589. [Washington State Ferry 2.jpg — Chiwauk (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Washington_State_Ferry_2.jpg)
+590. [Finferries ship Jurmo.jpg — Ypsilon from Finland (CC0)](https://commons.wikimedia.org/wiki/File:Finferries_ship_Jurmo.jpg)
+591. [Auto-rickshaw in Delhi.jpeg — User:psubhashish (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Delhi.jpeg)
+592. [Auto-rickshaw in Mumbai 2009-09-26.jpg — Ting Chen (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Auto-rickshaw_in_Mumbai_2009-09-26.jpg)
+593. [Honda super cub, 1st Gen. 1958, Left side.jpg — Mj-bird (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Honda_super_cub,_1st_Gen._1958,_Left_side.jpg)
+594. [2026 Honda Wave 110 Special Edition (Alloy Type).jpg — Chanokchon (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2026_Honda_Wave_110_Special_Edition_(Alloy_Type).jpg)
+595. [Yadea G5 2023-09-24.jpg — Wikisympathisant (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Yadea_G5_2023-09-24.jpg)
+596. [Niu UQi Sport Electric Scooter.jpg — Anon user (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Niu_UQi_Sport_Electric_Scooter.jpg)
+597. [Xiaomi M365 Scooter.jpg — Sprucecopse (CC0)](https://commons.wikimedia.org/wiki/File:Xiaomi_M365_Scooter.jpg)
+598. [Elektrische-tretroller.jpg — Ubahnverleih (CC0)](https://commons.wikimedia.org/wiki/File:Elektrische-tretroller.jpg)
+599. [Nash Vintage 60's Wooden Deck Shark Skateboard.jpg — H. Michael Karshis (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Nash_Vintage_60's_Wooden_Deck_Shark_Skateboard.jpg)
+600. [Street-skateboard.jpg — PowerPCG5 (CC BY 4.0)](https://commons.wikimedia.org/wiki/File:Street-skateboard.jpg)
+601. [Electric skateboard at TED.jpg — Steve Jurvetson (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Electric_skateboard_at_TED.jpg)
+602. [Electric skateboard(800,600,400watt).jpg — Aleksandr Ponomarenko (Public domain)](https://commons.wikimedia.org/wiki/File:Electric_skateboard(800,600,400watt).jpg)
+603. [Rossignol Experience 88 Ti Skis.jpg — Викидим (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:Rossignol_Experience_88_Ti_Skis.jpg)
+604. [Snowborad and ski.jpeg — nafoooo (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Snowborad_and_ski.jpeg)
+605. [White-Snowboard-With-Bindings.jpg (public domain)](https://commons.wikimedia.org/wiki/File:White-Snowboard-With-Bindings.jpg)
+606. [Snowboard-In-The-Snow-2008.jpg — Kham Tran (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Snowboard-In-The-Snow-2008.jpg)
+607. [Snowmobile Lynx Enduro 400.jpg — Dirk Unger (public domain)](https://commons.wikimedia.org/wiki/File:Snowmobile_Lynx_Enduro_400.jpg)
+608. [Snowmobile.jpg — Anthere (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Snowmobile.jpg)
+609. [OV-10A over the Mekong delta, USAF (public domain)](https://commons.wikimedia.org/wiki/File:OV-10A_USAF_over_Mekong_delta.jpg)
+610. [OV-10C of the Royal Thai Air Force, 1987 (US DoD, public domain)](https://commons.wikimedia.org/wiki/File:OV-10A_RThaiAF_1987.JPEG)
+611. [OV-10E 2641 of the Venezuelan Air Force (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:2641_Rockwell_OV-10E_Bronco_Venezuela_Airforce_(7453147600).jpg)
+612. [OV-10As of the 601st TASW over Germany, 1982 (USAF, public domain)](https://commons.wikimedia.org/wiki/File:OV-10As_601st_TASW_over_Germany_1982.JPEG)
+613. [OV-10As of VMO-4, 1990 (USMC, public domain)](https://commons.wikimedia.org/wiki/File:OV-10As_VMO-4_1990.JPEG)
+614. [OV-10B 99+18 in Luftwaffe target-tug colors (CC0)](https://commons.wikimedia.org/wiki/File:North_American_Rockwell_OV-10B_Bronco_Luftwaffe_99%2B18,_pic1.JPG)
+615. [OV-10A FAC 2223 of the Colombian Air Force (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:FAC2223_North_American_OV-10A_Bronco_Colombian_Air_Force_(7501643166).jpg)
+616. [19 Dodge Charger RT.jpg — HJUdall (CC0)](https://commons.wikimedia.org/wiki/File:19_Dodge_Charger_RT.jpg)
+617. [21 Dodge Charger RT.jpg — HJUdall (CC0)](https://commons.wikimedia.org/wiki/File:21_Dodge_Charger_RT.jpg)
+618. [2021 Dodge Charger Scat Pack, rear right (Cruisin' the River Lowellville Car Show, June 19th, 2023).jpg — MercurySable99 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_Scat_Pack,_rear_right_(Cruisin%27_the_River_Lowellville_Car_Show,_June_19th,_2023).jpg)
+619. [2021 Dodge Charger in Triple Nickel 1of2.jpg — CZmarlin (Christopher Ziemnowicz) (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2021_Dodge_Charger_in_Triple_Nickel_1of2.jpg)
+620. [Moscow, Mercedes-Benz SLC 43 AMG white, May 2026 01.jpg — Retired electrician (CC0)](https://commons.wikimedia.org/wiki/File:Moscow,_Mercedes-Benz_SLC_43_AMG_white,_May_2026_01.jpg)
+621. [2020 Mercedes-Benz AMG SLC 43.jpg — Joost J. Bakker (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:2020_Mercedes-Benz_AMG_SLC_43.jpg)
+622. [2016 Mercedes SLC 43 AMG Auto.jpg — Calreyn88 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:2016_Mercedes_SLC_43_AMG_Auto.jpg)
+623. [Mercedes AMG SLC 43 Photo 2020 Free image (49646986578).jpg — Autobilder Gratis (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Mercedes_AMG_SLC_43_Photo_2020_Free_image_(49646986578).jpg)
+624. [Dodge RAM 2500 front 20071031.jpg — Rudolf Stricker (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Dodge_RAM_2500_front_20071031.jpg)
+625. [Dodge Ram 1500 SLT V8 Quad Cab 4x4 1999 (14908406316).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_SLT_V8_Quad_Cab_4x4_1999_(14908406316).jpg)
+626. [Dodge Ram 1500 V8 SLT Laramie Quad Cab 1999 (16618133525).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_1500_V8_SLT_Laramie_Quad_Cab_1999_(16618133525).jpg)
+627. [1996 Dodge Ram 1500 Side view.jpg — NickWilson1964 (CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:1996_Dodge_Ram_1500_Side_view.jpg)
+628. [Dodge Ram 2500 SLT 2007 (50215770643).jpg — RL GNZLZ from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_SLT_2007_(50215770643).jpg)
+629. [06-07 Dodge Ram 2500.jpg — IFCAR (Public domain)](https://commons.wikimedia.org/wiki/File:06-07_Dodge_Ram_2500.jpg)
+630. [Dodge Ram 2500 Quad Cab 2008 (14859130376).jpg — order_242 from Chile (CC BY-SA 2.0)](https://commons.wikimedia.org/wiki/File:Dodge_Ram_2500_Quad_Cab_2008_(14859130376).jpg)

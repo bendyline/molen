@@ -1693,38 +1693,43 @@ export function addMarineDashboard(root, s, makeKit) {
   const sail = layout === 'sailboat',
     small = layout === 'speedboat';
   const fishing = layout === 'fishing-boat',
-    tug = layout === 'tugboat';
-  const large = !sail && !small && !fishing && !tug;
+    tug = layout === 'tugboat',
+    launch = layout === 'canal-launch';
+  const large = !sail && !small && !fishing && !tug && !launch;
   const passenger = layout === 'passenger-ferry',
     merchant = large && !passenger;
   const width = sail
     ? 0.38
     : small
       ? 0.94
-      : fishing
-        ? 1.24
-        : tug
-          ? 1.65
-          : passenger
-            ? 1.85
-            : layout === 'car-ferry'
-              ? 2.2
-              : layout === 'container-ship'
-                ? 2.65
-                : 2.45;
+      : launch
+        ? 0.5
+        : fishing
+          ? 1.24
+          : tug
+            ? 1.65
+            : passenger
+              ? 1.85
+              : layout === 'car-ferry'
+                ? 2.2
+                : layout === 'container-ship'
+                  ? 2.65
+                  : 2.45;
   const body = material(
     'marine-console',
     sail
       ? '#c6c9c2'
       : small
         ? '#d6d9d3'
-        : fishing
-          ? '#8d5f3d'
-          : tug
-            ? '#7b5538'
-            : passenger
-              ? '#41484c'
-              : '#a9b6ae',
+        : launch
+          ? '#7a4a2a'
+          : fishing
+            ? '#8d5f3d'
+            : tug
+              ? '#7b5538'
+              : passenger
+                ? '#41484c'
+                : '#a9b6ae',
   );
   // The instrument face: a sport boat's black dash, a tug's black panel, a fishing boat's pale
   // desk top; merchant and ferry consoles keep one colour.
@@ -1733,8 +1738,10 @@ export function addMarineDashboard(root, s, makeKit) {
       ? material('marine-panel', '#25292c')
       : fishing
         ? material('marine-desk', '#cdc8bb')
-        : body;
-  const upholstery = small ? d.ivory : material('marine-seat', '#3f4549');
+        : launch
+          ? material('marine-panel-wood', '#4f311c', 0, 0.5)
+          : body;
+  const upholstery = small ? d.ivory : material('marine-seat', launch ? '#2d3c5a' : '#3f4549');
   const floorY = s.helmFloor ?? s.freeboard;
   const panelZ = z - 0.197;
   // A child frame of the helm kit, tilted back about X through `pivot`: panel parts drawn in it lie
@@ -1783,8 +1790,8 @@ export function addMarineDashboard(root, s, makeKit) {
   } else {
     // Lower console with a vertical front, and the sloped desk above it carrying the panel.
     const deskY = y - 0.07,
-      deskH = small ? 0.22 : 0.3,
-      tilt = small ? 0.7 : 0.45;
+      deskH = small ? 0.22 : launch ? 0.2 : 0.3,
+      tilt = small ? 0.7 : launch ? 0.6 : 0.45;
     d.box([width, deskY - (y - 0.215), 0.38], [x, (deskY + y - 0.215) / 2, z], body);
     const plinthTop = y - 0.215;
     if (plinthTop > floorY)
@@ -1834,6 +1841,13 @@ export function addMarineDashboard(root, s, makeKit) {
         cz,
       ]);
       a.buttons(x + 0.28, y - 0.1, lowerFace - 0.005, 5, 0.035);
+    } else if (launch) {
+      // An electric launch's helm: a battery and speed display between two dials on a dark
+      // wooden panel, a key switch and the horn and light buttons.
+      p.display(x, 0.11, -0.02, 0.16, 0.085, 'engine');
+      for (const side of [-1, 1]) p.gauge(x + side * 0.165, 0.1, -0.004, 0.038, d.ivory);
+      p.knob(x + 0.17, 0.035, -0.01, 0.012);
+      p.buttons(x - 0.15, 0.035, -0.006, 2, 0.03);
     } else {
       const count = layout === 'container-ship' ? 4 : layout === 'bulk-carrier' ? 3 : 2;
       const spacing = large ? (layout === 'container-ship' ? 0.48 : 0.53) : 0.35;
@@ -1961,7 +1975,12 @@ export function addMarineDashboard(root, s, makeKit) {
           tick === 0 ? d.red : d.dark,
         );
     }
-    d.text(tug ? 'THRUST' : 'BENDY', [x + 0.3, y - 0.16, lowerFace - 0.002], 0.022, Math.PI);
+    d.text(
+      tug ? 'THRUST' : 'BENDY',
+      [launch ? x + 0.12 : x + 0.3, y - 0.16, lowerFace - 0.002],
+      0.022,
+      Math.PI,
+    );
     const seatBottom = ey - 0.71;
     if (seatBottom > floorY)
       d.add(new T.CylinderGeometry(0.045, 0.075, seatBottom - floorY, 12), d.metal, [
@@ -1970,7 +1989,9 @@ export function addMarineDashboard(root, s, makeKit) {
         ez - 0.05,
       ]);
     d.box([0.54, 0.1, 0.48], [x, ey - 0.66, ez - 0.05], upholstery);
-    d.box([0.54, 0.38, 0.08], [x, ey - 0.43, ez - 0.27], upholstery);
+    // A launch's helm seat is a cushion on the side bench with a low back.
+    if (launch) d.box([0.54, 0.22, 0.08], [x, ey - 0.51, ez - 0.27], upholstery);
+    else d.box([0.54, 0.38, 0.08], [x, ey - 0.43, ez - 0.27], upholstery);
     for (const side of [-1, 1])
       d.add(shelfBand(0.35, 0.046, 0.072, 0, 1).rotateY((side * Math.PI) / 2), upholstery, [
         x + side * 0.28,
@@ -2020,8 +2041,8 @@ export function addMarineDashboard(root, s, makeKit) {
   wheel.position.set(x, hubY, ez + 0.3);
   root.add(wheel);
   const c = makeKit(wheel, 'helm-wheel-trim'),
-    radius = sail ? 0.3 : small ? 0.17 : large || tug ? 0.16 : 0.21;
-  if (fishing) {
+    radius = sail ? 0.3 : small || launch ? 0.17 : large || tug ? 0.16 : 0.21;
+  if (fishing || launch) {
     // A traditional spoked wooden wheel: rim and inner ring, eight spokes run out to handles.
     const wood = material('marine-wheel-wood', '#6e4329', 0, 0.55);
     c.ring(radius, 0.017, [0, 0, 0], wood);

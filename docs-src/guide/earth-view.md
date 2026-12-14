@@ -2302,6 +2302,11 @@ These regional forms are visual priors, not surveyed attributes of individual bu
   below the device's ratio (`earthFixedPixelRatio`: 1.25× on a 1080p screen, the device's own
   ratio on 4K). `maxPixelRatio` still caps it. Use it for a quality setting's top choice on fast
   graphics cards; it costs GPU time, not memory.
+- `'cinema'` is `'ultra'` with the detail kept much farther out, for frames rendered offline (an
+  export), where no frame rate is at stake and a level of detail changing on screen shows in every
+  video: the ground refines to 0.55 of High's screen error and is drawn half as far again, with
+  room for 2.5 times the tiles in view and twice the tiles held (`earthFixedTerrainBudget`), and
+  models keep half Ultra's object error. It costs memory and loading time; keep it to exports.
 - `view.setQuality(quality)` changes quality on the live view, so a settings menu need not
   remount it: the camera, mode, the vehicle the viewer is in, owned vehicles, markers and the
   streamed ground all stay. It makes the same swap an adaptive level change does (resolution,

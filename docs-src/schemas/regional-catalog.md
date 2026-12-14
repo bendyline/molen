@@ -716,6 +716,31 @@ Composable ecological and architectural channels with explicit dependency versio
                   "additionalProperties": false,
                   "description": "Require mapped water nearby, at the exclusion raster resolution. Water itself remains excluded."
                 },
+                "awayFromWater": {
+                  "type": "object",
+                  "properties": {
+                    "minDistance": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Minimum horizontal distance from mapped water edges, meters."
+                    },
+                    "classes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "description": "Optional water labels; omitted counts any mapped water."
+                    }
+                  },
+                  "required": [
+                    "minDistance"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Require no mapped water within this distance, at the exclusion raster resolution: the complement of nearWater."
+                },
                 "clustering": {
                   "type": "object",
                   "properties": {

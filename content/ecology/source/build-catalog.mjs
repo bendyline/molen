@@ -668,6 +668,11 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     // The shrubs on the ground's painted crowns (`ground_crowns`); deserts default to the
     // creosote, dryland shrub and thorn tangle of the American and Saharan deserts.
     crownShrubs,
+    // Woods and scrub more than 250 m from mapped water, for a habitat whose own trees keep to
+    // the water's edge (mangroves). Empty: none.
+    inlandTrees = [],
+    inlandShrubs = [],
+    inlandDensity = forestDensity,
   } = settings;
   const brush = brushComposition(
     name,
@@ -735,6 +740,15 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
   add('scrub', ['scrub', 'heath'], shrubs, scrubDensity, 'canopy', {
     notClasses: wildExclusions,
     ...(mangrove ? { nearWater: { maxDistance: 250 } } : {}),
+  });
+  // The rest of the woods: the complement of the water belt above, so the two never overlap.
+  add('inland_forest', ['forest', 'wood'], inlandTrees, inlandDensity, 'canopy', {
+    notClasses: wildExclusions,
+    awayFromWater: { minDistance: 250 },
+  });
+  add('inland_scrub', ['scrub', 'heath'], inlandShrubs, scrubDensity, 'canopy', {
+    notClasses: wildExclusions,
+    awayFromWater: { minDistance: 250 },
   });
   add('park', ['park', 'garden', 'cemetery'], parkTrees, parkDensity, 'canopy', {
     notClasses: knownCrops,
@@ -1337,12 +1351,20 @@ habitat(
     orchard: [],
   },
 );
+// The atlas labels a quarter-degree cell by the ecoregion at its centre, and RESOLVE's mangrove
+// polygons cover estuaries and bays: a cell centred on Guanabara Bay is "mangroves", and so are
+// central Rio (Corcovado's forest), Bangkok, Lagos, Panama City and Recife with it. Mangroves keep
+// to the water's edge; the woods inland of them, and the parks, are tropical forest.
 habitat('mangrove', 'Mangrove habitat', { biomes: [14] }, ['mangrove'], ['mangrove'], ['reeds'], {
   surface: wet,
   forestDensity: 120,
   scrubDensity: 65,
   openDensity: 0,
-  parkTrees: ['tropical_understory'],
+  inlandTrees: [['tropical_canopy', 5], 'tropical_emergent', 'forest_palm'],
+  inlandShrubs: ['tropical_understory'],
+  inlandDensity: 190,
+  parkTrees: [['tropical_canopy', 2], ['tropical_understory', 2], 'coconut'],
+  homeTrees: [['tropical_understory', 3], 'coconut'],
   orchard: [],
 });
 
@@ -1662,6 +1684,25 @@ habitat(
   ['tropical_understory', 'bamboo'],
   ['fern'],
   { priority: 20, surface: wet, forestDensity: 190 },
+);
+// The Gangetic plains and the East Deccan are monsoon country: moist deciduous forest where any
+// is left (sal stands), and otherwise farmland, village groves and avenues of mango, neem, peepal
+// and jamun, 10–20 m tall. The rainforest set the rest of Indomalaya's moist forest takes (24 m
+// canopy, 35 m emergents and forest palms) put trees half the Taj Mahal's height around Agra.
+habitat(
+  'south_asian_monsoon',
+  'South Asian monsoon (moist deciduous) forest and groves',
+  { ecoregions: [228, 238, 287] },
+  [['avenue_evergreen', 3], ['dry_tropical', 3], 'tropical_canopy'],
+  ['tropical_understory', 'scrub'],
+  ['grass'],
+  {
+    priority: 40,
+    surface: wet,
+    forestDensity: 150,
+    parkTrees: [['avenue_evergreen', 4], 'dry_tropical'],
+    crownScale: 1.3,
+  },
 );
 habitat(
   'oceanic_tropical',

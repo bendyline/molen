@@ -2763,6 +2763,25 @@ export function fleetModel(s) {
         cap: 0.27,
         deckColor: '#ae8963',
       },
+      // A Dutch canal launch (sloep): a beamy round-bilge hull with a full, round-stemmed bow, a
+      // broad stern and low sides, a skeg and a small propeller and rudder under its stern.
+      'canal-launch': {
+        transom: 0.74,
+        entry: 0.48,
+        fullness: 1.85,
+        rake: 0.07,
+        stemCurve: 0.55,
+        stations: 26,
+        flare: 0.12,
+        deadrise: 0.22,
+        bilge: 0.5,
+        bowRise: 0.16,
+        sternRise: 0.05,
+        bulwark: 0.5,
+        run: 0.22,
+        transomY: 0.06,
+        deckColor: '#9a7049',
+      },
       sailboat: {
         transom: 0.77,
         entry: 0.52,
@@ -3073,7 +3092,8 @@ export function fleetModel(s) {
       mesh(body, geometry, mat, name);
     }
     const capRadius = Math.min(0.18, Math.max(0.025, W * 0.008));
-    for (const m of [-1, 1]) {
+    // A canal launch's varnished cap and rope fender take the cap rail's place (below).
+    for (const m of s.shape === 'canal-launch' ? [] : [-1, 1]) {
       const rail = zs
         .filter((z) => deckHalf(z) > capRadius)
         .map((z) => [m * (deckHalf(z) - capRadius * 0.6), sheerAt(z) + capRadius * 0.4, z]);
@@ -4470,6 +4490,327 @@ export function fleetModel(s) {
         box(body, [W * 0.28, 0.16, 0.6], [x, 0.26, -L / 2 - 0.3], cream, 'swim-platform');
         box(body, [W * 0.26, 0.02, 0.56], [x, 0.35, -L / 2 - 0.31], deckMaterial);
       }
+    } else if (s.shape === 'canal-launch') {
+      // Dutch canal launch (sloep), as the open boats on Amsterdam's canals: a thick rope fender
+      // all round the gunwale, a varnished cap and foredeck, cushioned benches round an open
+      // cockpit (stern, sides and bow) with a table in the middle, the helm on a small wooden
+      // console aft with its helmsman on the side bench, a teak swim step and ladder at the stern
+      // and the national flag on a staff at the quarter. Quiet electric drive: no outboard, a small
+      // propeller ahead of the rudder (the hull's run). `cabin` adds a varnished salon forward,
+      // as on the classic wooden launches.
+      s = { ...s, helmFloor: deckY + 0.02 };
+      const varnish = material('varnished-wood', s.trimColor ?? '#83542f', 0, 0.42);
+      const rope = material('rope-fender', '#cbb68a', 0, 0.95);
+      const cushion = material('cushions', s.cushionColor ?? '#2d3c5a', 0, 0.9);
+      const gold = material('gold-stripe', '#c8a24c', 0.45, 0.4);
+      const raked = (list) => list.map((q) => q.map(([x, y, z]) => [x, y, z + rakeShift(z, y)]));
+      const seatY = deckY + 0.4,
+        cushionT = 0.08,
+        depth = 0.44;
+      const foreZ = L * (s.cabin ? 0.04 : 0.3),
+        sternZ = -L / 2 + 0.1;
+      // Inside of the lining at a station: the benches and their backs stand against it.
+      const wall = (z) => Math.max(0, hull.deckAt(z) - 0.01);
+      const stations = (from, to, step = 0.32) => {
+        const n = Math.max(1, Math.round((to - from) / step));
+        return Array.from({ length: n + 1 }, (_, k) => from + ((to - from) * k) / n);
+      };
+      // Side benches between the stern and bow benches, cushions on top and on the lining behind.
+      const sideFrom = sternZ + depth,
+        sideTo = foreZ - depth;
+      const benches = [],
+        pads = [];
+      for (const m of [-1, 1]) {
+        const run = stations(sideFrom, sideTo);
+        for (let k = 1; k < run.length; k++) {
+          const [z0, z1] = [run[k - 1], run[k]];
+          const [o0, o1] = [wall(z0), wall(z1)];
+          const [i0, i1] = [o0 - depth, o1 - depth];
+          benches.push([
+            [m * i0, deckY, z0],
+            [m * i1, deckY, z1],
+            [m * i1, seatY, z1],
+            [m * i0, seatY, z0],
+          ]);
+          const top = seatY + cushionT;
+          pads.push(
+            [
+              [m * (i0 - 0.02), top, z0],
+              [m * (i1 - 0.02), top, z1],
+              [m * o1, top, z1],
+              [m * o0, top, z0],
+            ],
+            [
+              [m * (i0 - 0.02), seatY, z0],
+              [m * (i1 - 0.02), seatY, z1],
+              [m * (i1 - 0.02), top, z1],
+              [m * (i0 - 0.02), top, z0],
+            ],
+            // Back cushion leaning on the lining.
+            [
+              [m * (o0 - 0.07), top + 0.04, z0],
+              [m * (o1 - 0.07), top + 0.04, z1],
+              [m * (o1 - 0.03), sheerAt(z1) - 0.07, z1],
+              [m * (o0 - 0.03), sheerAt(z0) - 0.07, z0],
+            ],
+          );
+        }
+      }
+      // Stern and bow benches across the boat, each a front, a cushion and (aft) a back cushion.
+      for (const [z0, z1, back] of [
+        [sternZ, sternZ + depth, true],
+        [foreZ - depth, foreZ, false],
+      ]) {
+        const front = back ? z1 : z0;
+        const [w0, w1] = [wall(z0), wall(z1)];
+        const wf = back ? w1 : w0;
+        benches.push([
+          [-wf, deckY, front],
+          [wf, deckY, front],
+          [wf, seatY, front],
+          [-wf, seatY, front],
+        ]);
+        const top = seatY + cushionT;
+        const pf = front + (back ? 0.02 : -0.02);
+        pads.push(
+          [
+            [-w0, top, z0],
+            [w0, top, z0],
+            [w1, top, z1],
+            [-w1, top, z1],
+          ],
+          [
+            [-wf, seatY, pf],
+            [wf, seatY, pf],
+            [wf, top, pf],
+            [-wf, top, pf],
+          ],
+        );
+        if (back) {
+          const bz = sternZ + 0.04;
+          pads.push([
+            [-w0 + 0.05, top + 0.04, bz + 0.06],
+            [w0 - 0.05, top + 0.04, bz + 0.06],
+            [w0 - 0.05, sheerAt(bz) - 0.07, bz],
+            [-w0 + 0.05, sheerAt(bz) - 0.07, bz],
+          ]);
+        }
+      }
+      quads(benches, varnish, 'benches', true);
+      quads(pads, cushion, 'cushions', true);
+      // The transom's inner face, lined like the sides.
+      const tw = wall(-L / 2 + 0.03);
+      quads(
+        [
+          [
+            [-tw, deckY, -L / 2 + 0.03],
+            [tw, deckY, -L / 2 + 0.03],
+            [tw, sheerAt(-L / 2), -L / 2 + 0.03],
+            [-tw, sheerAt(-L / 2), -L / 2 + 0.03],
+          ],
+        ],
+        cream,
+        'transom-lining',
+        true,
+      );
+      // A small table on a pedestal in the middle of the cockpit, clear of the helm.
+      const tableZ = (sideFrom + sideTo) / 2 + 0.15;
+      box(body, [0.56, 0.035, 0.95], [-0.08, deckY + 0.6, tableZ], varnish, 'table');
+      rod(body, [-0.08, deckY, tableZ], [-0.08, deckY + 0.6, tableZ], 0.04, metal);
+      // Varnished cap along the sheer and across the transom top, its inner lip over the lining.
+      const capZ = [...zs.filter((z) => z > -L / 2 + 0.02 && z < foreZ + 0.02), foreZ + 0.02];
+      capZ.unshift(-L / 2 + 0.02);
+      const cap = [];
+      for (const m of [-1, 1])
+        for (let k = 1; k < capZ.length; k++) {
+          const [z0, z1] = [capZ[k - 1], capZ[k]];
+          const [o0, o1] = [hull.deckAt(z0) + 0.06, hull.deckAt(z1) + 0.06];
+          const [i0, i1] = [o0 - 0.15, o1 - 0.15];
+          const [y0, y1] = [sheerAt(z0) + 0.015, sheerAt(z1) + 0.015];
+          cap.push(
+            [
+              [m * i0, y0, z0],
+              [m * o0, y0, z0],
+              [m * o1, y1, z1],
+              [m * i1, y1, z1],
+            ],
+            [
+              [m * i0, y0 - 0.05, z0],
+              [m * i1, y1 - 0.05, z1],
+              [m * i1, y1, z1],
+              [m * i0, y0, z0],
+            ],
+          );
+        }
+      const sy = sheerAt(-L / 2) + 0.018,
+        sw = hull.deckAt(-L / 2 + 0.02) + 0.06;
+      cap.push([
+        [-sw, sy, -L / 2 - 0.04],
+        [sw, sy, -L / 2 - 0.04],
+        [sw, sy, -L / 2 + 0.1],
+        [-sw, sy, -L / 2 + 0.1],
+      ]);
+      quads(cap, varnish, 'gunwale-cap', true);
+      if (s.cabin) {
+        // Varnished salon forward: planked sides with round ports, glazed aft face with a door,
+        // a cambered roof with a handrail; the foredeck runs on ahead of it.
+        const len = L * 0.27,
+          cz = foreZ + len / 2 + 0.02,
+          ch = 0.62;
+        const cw = Math.min(hull.deckAt(cz + len / 2), hull.deckAt(cz - len / 2)) - 0.14;
+        const base = sheerAt(cz) - 0.05;
+        box(body, [cw * 2, ch, len], [0, base + ch / 2, cz], varnish, 'salon');
+        box(body, [cw * 2 + 0.1, 0.06, len + 0.12], [0, base + ch + 0.03, cz], cream, 'salon-roof');
+        for (const m of [-1, 1]) {
+          for (let k = 0; k < 3; k++) {
+            const port = mesh(body, new T.CylinderGeometry(0.075, 0.075, 0.03, 12), glass, 'port');
+            port.rotation.z = Math.PI / 2;
+            port.position.set(m * (cw + 0.008), base + ch * 0.58, cz - len * 0.3 + k * len * 0.3);
+            const rim = mesh(body, new T.TorusGeometry(0.08, 0.012, 4, 12), metal);
+            rim.rotation.y = Math.PI / 2;
+            rim.position.set(m * (cw + 0.02), base + ch * 0.58, cz - len * 0.3 + k * len * 0.3);
+          }
+          rod(
+            body,
+            [m * cw * 0.6, base + ch + 0.12, cz - len * 0.4],
+            [m * cw * 0.6, base + ch + 0.12, cz + len * 0.4],
+            0.016,
+            varnish,
+          );
+        }
+        // Aft face: a door between two windows.
+        for (const m of [-1, 1])
+          box(
+            body,
+            [cw * 0.55, ch * 0.4, 0.02],
+            [m * cw * 0.55, base + ch * 0.62, cz - len / 2 - 0.006],
+            glass,
+          );
+        box(
+          body,
+          [cw * 0.5, ch * 0.85, 0.02],
+          [0, base + ch * 0.45, cz - len / 2 - 0.008],
+          varnish,
+          'salon-door',
+        );
+      }
+      // Crowned varnished foredeck from the bow bench (or the salon) to the stem.
+      const deckFrom = s.cabin ? foreZ + L * 0.27 + 0.02 : foreZ;
+      const fore = stations(deckFrom, L / 2 - 0.04, 0.3);
+      const crown = (z, x) => sheerAt(z) + 0.02 + 0.06 * (1 - x * x);
+      const foredeck = [];
+      for (let k = 1; k < fore.length; k++)
+        for (const [x0, x1] of [
+          [-1, -0.5],
+          [-0.5, 0],
+          [0, 0.5],
+          [0.5, 1],
+        ]) {
+          const at = (z, x) => [x * (hull.deckAt(z) + 0.04), crown(z, x), z];
+          foredeck.push([
+            at(fore[k - 1], x0),
+            at(fore[k], x0),
+            at(fore[k], x1),
+            at(fore[k - 1], x1),
+          ]);
+        }
+      const [fw, fz] = [hull.deckAt(deckFrom) + 0.04, deckFrom];
+      foredeck.push([
+        [fw, s.cabin ? sheerAt(fz) - 0.05 : deckY, fz],
+        [-fw, s.cabin ? sheerAt(fz) - 0.05 : deckY, fz],
+        [-fw, crown(fz, 1), fz],
+        [fw, crown(fz, 1), fz],
+      ]);
+      quads(raked(foredeck), varnish, 'foredeck', true);
+      if (s.cabin) {
+        // The salon's floor deck between the cockpit and its door.
+        const sz = foreZ + 0.02,
+          sw2 = hull.deckAt(sz) + 0.04;
+        quads(
+          [
+            [
+              [-sw2, sheerAt(sz) - 0.05, sz],
+              [sw2, sheerAt(sz) - 0.05, sz],
+              [sw2, deckY, sz],
+              [-sw2, deckY, sz],
+            ],
+          ],
+          varnish,
+          'salon-step',
+          true,
+        );
+      }
+      // The rope fender: a thick hemp-coloured rope round the whole hull just under the gunwale,
+      // across the transom and round the stem.
+      const ropeR = 0.068;
+      const ropeY = (z) => sheerAt(z) - 0.065;
+      const ropeAt = (m, z) => {
+        const y = ropeY(z);
+        return [m * (hull.sideAt(z, y).x + ropeR * 0.7), y, z + rakeShift(z, y)];
+      };
+      const along = stations(-L / 2 + 0.06, L / 2 - 0.12, 0.25);
+      const loop = [
+        ...along.map((z) => ropeAt(1, z)),
+        [0, ropeY(L / 2), L / 2 + rakeShift(L / 2, ropeY(L / 2)) + ropeR * 0.8],
+        ...along.reverse().map((z) => ropeAt(-1, z)),
+        [-hull.sideAt(-L / 2, ropeY(-L / 2)).x * 0.6, ropeY(-L / 2), -L / 2 - ropeR * 0.75],
+        [hull.sideAt(-L / 2, ropeY(-L / 2)).x * 0.6, ropeY(-L / 2), -L / 2 - ropeR * 0.75],
+      ].map((p) => new T.Vector3(...p));
+      mesh(
+        body,
+        new T.TubeGeometry(new T.CatmullRomCurve3(loop, true, 'centripetal'), 200, ropeR, 8, true),
+        rope,
+        'rope-fender',
+      );
+      // A gold line along the topsides under the fender.
+      for (const m of [-1, 1]) {
+        const line = stations(-L / 2 + 0.06, L / 2 - 0.45, 0.4).map((z) => {
+          const y = sheerAt(z) - 0.2;
+          return new T.Vector3(m * (hull.sideAt(z, y).x + 0.004), y, z + rakeShift(z, y));
+        });
+        mesh(
+          body,
+          new T.TubeGeometry(new T.CatmullRomCurve3(line), 48, 0.011, 4),
+          gold,
+          'gold-line',
+        );
+      }
+      // Teak swim step on two brackets across the stern, and a folding ladder down from it.
+      const stepZ = -L / 2 - 0.2;
+      box(body, [W * 0.46, 0.045, 0.32], [0, 0.26, stepZ], deckMaterial, 'swim-step');
+      for (const x of [-W * 0.16, W * 0.16])
+        box(body, [0.05, 0.12, 0.3], [x, 0.18, stepZ + 0.05], metal);
+      const ladderX = W * 0.1;
+      for (const x of [ladderX - 0.12, ladderX + 0.12])
+        rod(body, [x, 0.28, stepZ - 0.12], [x, -0.5, stepZ - 0.2], 0.014, metal, 6);
+      for (const y of [0.05, -0.2, -0.45])
+        rod(
+          body,
+          [ladderX - 0.12, y, stepZ - 0.15 - (0.28 - y) * 0.1],
+          [ladderX + 0.12, y, stepZ - 0.15 - (0.28 - y) * 0.1],
+          0.012,
+          metal,
+          6,
+        );
+      // Flag staff at the port quarter, raked aft, flying the Dutch tricolour (red, white, blue).
+      const staffX = -hull.deckAt(-L / 2 + 0.2) * 0.62;
+      const foot = [staffX, sheerAt(-L / 2) + 0.02, -L / 2 + 0.12];
+      const head = [staffX, foot[1] + 1.0, -L / 2 - 0.22];
+      rod(body, foot, head, 0.014, varnish, 6);
+      const flagLength = 0.6,
+        stripe = 0.13;
+      for (const [k, [color, name]] of [
+        ['#ae1c28', 'flag-red'],
+        ['#f4f4f2', 'flag-white'],
+        ['#21468b', 'flag-blue'],
+      ].entries())
+        box(
+          body,
+          [0.012, stripe, flagLength],
+          [staffX, head[1] - 0.04 - stripe * (k + 0.5), head[2] - flagLength / 2 + 0.02],
+          material(name, color, 0, 0.8),
+          'flag',
+        );
     } else if (s.shape === 'tugboat') {
       // Harbour tug: a deckhouse on the raised foredeck under a narrower upper level, the
       // wheelhouse glazed all round on top, mast and twin stacks behind, heavy bow and stern
@@ -4721,7 +5062,7 @@ export function fleetModel(s) {
       for (const m of [-1, 1])
         box(body, [0.1, 0.8, 0.5], [m * W * 0.27, deckY + 0.4, -L * 0.3], metal);
     }
-    if (!['sailboat', 'speedboat'].includes(s.shape)) {
+    if (!['sailboat', 'speedboat', 'canal-launch'].includes(s.shape)) {
       // Guard rails stand on the bulwark cap and follow the deck edge into the bow.
       const railH = big ? 1.1 : 0.55;
       for (const side of [-1, 1]) {

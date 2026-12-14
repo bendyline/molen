@@ -163,6 +163,23 @@ const rule = z.strictObject({
       'Require mapped water nearby, at the exclusion raster resolution. Water itself remains excluded.',
     )
     .optional(),
+  awayFromWater: z
+    .strictObject({
+      minDistance: z
+        .number()
+        .positive()
+        .max(500)
+        .describe('Minimum horizontal distance from mapped water edges, meters.'),
+      classes: z
+        .array(z.string().min(1))
+        .min(1)
+        .describe('Optional water labels; omitted counts any mapped water.')
+        .optional(),
+    })
+    .describe(
+      'Require no mapped water within this distance, at the exclusion raster resolution: the complement of nearWater.',
+    )
+    .optional(),
   clustering: z
     .strictObject({
       scale: z.number().positive().describe('Noise wavelength in meters.'),

@@ -77,6 +77,11 @@ export interface ScatterRule {
   rows?: { spacing: number; interval: number; angle: number; jitter: number; headland?: number };
   /** Require mapped water within this horizontal distance; never invent an oasis from climate. */
   nearWater?: { maxDistance: number; classes?: string[] };
+  /**
+   * Require no mapped water within this horizontal distance: the complement of `nearWater`, so a
+   * habitat can grow one stand along the water and another inland without the two overlapping.
+   */
+  awayFromWater?: { minDistance: number; classes?: string[] };
   clustering?: ScatterClustering;
   slopeMax?: number;
   altitude?: ScatterAltitude;
