@@ -19,6 +19,14 @@ type Quat = [number, number, number, number];
 
 export interface AircraftContactEnvironment {
   groundHeight(x: number, z: number, y?: number): number | undefined;
+  /**
+   * An upper bound on `groundHeight` over a rectangle of the plane, whatever height it is asked
+   * from, and a promise that it is defined everywhere in it: undefined where the host cannot say.
+   * Optional. When an aircraft's collision probes all stand above it, they are not tested against
+   * the ground one by one, as none of them can touch it: in cruise that was an aircraft's ground
+   * asked for some ninety points on every substep.
+   */
+  groundCeiling?(minX: number, minZ: number, maxX: number, maxZ: number): number | undefined;
   /** Static obstacle contacts, in the same absolute coordinate frame as the simulation. */
   contacts?(probes: readonly AircraftCollisionProbe[], entity: string): readonly AircraftContact[];
 }
@@ -191,17 +199,18 @@ function contactsFor(
   id: string,
 ): AircraftContact[] | undefined {
   const contacts: AircraftContact[] = [];
-  for (const probe of probes) {
-    let deepest: AircraftContact | undefined;
-    for (const point of terrainPoints(probe)) {
-      const ground = env.groundHeight(point[0], point[2], point[1]);
-      if (ground === undefined || !Number.isFinite(ground)) return undefined;
-      const depth = ground - point[1];
-      if (depth > 0 && (!deepest || depth > deepest.depth))
-        deepest = { part: probe.part, point, normal: [0, 1, 0], depth };
+  if (!clearOfGround(probes, env))
+    for (const probe of probes) {
+      let deepest: AircraftContact | undefined;
+      for (const point of terrainPoints(probe)) {
+        const ground = env.groundHeight(point[0], point[2], point[1]);
+        if (ground === undefined || !Number.isFinite(ground)) return undefined;
+        const depth = ground - point[1];
+        if (depth > 0 && (!deepest || depth > deepest.depth))
+          deepest = { part: probe.part, point, normal: [0, 1, 0], depth };
+      }
+      if (deepest) contacts.push(deepest);
     }
-    if (deepest) contacts.push(deepest);
-  }
   contacts.push(...(env.contacts?.(probes, id) ?? []));
   // Host iteration order cannot decide which joint breaks first.
   return contacts
@@ -223,6 +232,36 @@ function contactsFor(
       }
       return 0;
     });
+}
+
+/**
+ * Whether the host vouches that the ground under every point `terrainPoints` tests lies below
+ * them all (`groundCeiling`): then every depth is negative and every height defined, and testing
+ * them finds nothing. The points lie within each probe's radius, and a disc's half thickness
+ * beside it, of its center.
+ */
+function clearOfGround(
+  probes: readonly AircraftCollisionProbe[],
+  env: AircraftContactEnvironment,
+): boolean {
+  if (!env.groundCeiling || probes.length === 0) return false;
+  let minX = Number.POSITIVE_INFINITY,
+    minZ = Number.POSITIVE_INFINITY,
+    maxX = Number.NEGATIVE_INFINITY,
+    maxZ = Number.NEGATIVE_INFINITY,
+    lowest = Number.POSITIVE_INFINITY;
+  for (const probe of probes) {
+    const reach = probe.radius + (probe.disc ? m.abs(probe.disc.halfThickness) : 0);
+    const [x, y, z] = probe.center;
+    if (x - reach < minX) minX = x - reach;
+    if (x + reach > maxX) maxX = x + reach;
+    if (z - reach < minZ) minZ = z - reach;
+    if (z + reach > maxZ) maxZ = z + reach;
+    if (y - reach < lowest) lowest = y - reach;
+  }
+  if (![minX, minZ, maxX, maxZ, lowest].every(Number.isFinite)) return false;
+  const ceiling = env.groundCeiling(minX, minZ, maxX, maxZ);
+  return ceiling !== undefined && lowest > ceiling;
 }
 
 /** Height fields expose samples, not triangles: cover the interior, rim and exact low point. */

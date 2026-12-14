@@ -261,9 +261,9 @@ function composeGroundCorrections(
   then: TerrainRoadGroundCorrection | undefined,
 ): TerrainRoadGroundCorrection | undefined {
   if (!first || !then) return first ?? then;
-  return (pyramid, bounds) => {
-    const a = first(pyramid, bounds);
-    const b = then(pyramid, bounds);
+  return (pyramid, bounds, read) => {
+    const a = first(pyramid, bounds, read);
+    const b = then(pyramid, bounds, read);
     if (!a || !b) return a ?? b;
     return (x, z, elevation) => b(x, z, a(x, z, elevation));
   };

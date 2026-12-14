@@ -88,12 +88,17 @@ type ReferenceBounds = readonly [number, number, number, number];
 /**
  * Return a correction for the requested area, or undefined where the stock source is sufficient.
  * A tile whose correction is a function alone is graded on the main thread; one that carries its
- * `caps` (ground-caps.ts) is graded by the source off it, as an uncorrected tile is.
+ * `caps` (ground-caps.ts) is graded by the source off it, as an uncorrected tile is. `read`
+ * (`readOnly`) says the correction is only read here, at a few places in the area, and need carry
+ * no caps: a host may then work its correction out as it is read.
  */
 export type TerrainRoadGroundCorrection = (
   pyramid: TerrainPyramidDescriptor,
   bounds: ReferenceBounds,
+  read?: { readOnly?: boolean },
 ) => TerrainGroundCorrection | undefined;
+/** For corrections read on this thread alone (see `TerrainRoadGroundCorrection`). */
+const READ_ONLY = { readOnly: true } as const;
 
 export interface TerrainRoadGradingOptions {
   /** Road tiles; neighbors are read from it too (it should share the layer's decoded tiles). */
@@ -592,7 +597,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         source,
         bounds,
         referenceLevel(pyramid, address.level),
-        options.correctReferenceGround?.(pyramid, bounds),
+        // Read along a few approaches only, here.
+        options.correctReferenceGround?.(pyramid, bounds, READ_ONLY),
       );
       if (!ground) return undefined;
       // An approach is graded as the ways around it read their profiles together (where it
@@ -844,7 +850,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         source,
         bounds,
         referenceLevel(pyramid, address.level),
-        solved.correction ?? options.correctReferenceGround?.(pyramid, bounds),
+        solved.correction ?? options.correctReferenceGround?.(pyramid, bounds, READ_ONLY),
       ).catch(() => undefined);
       if (ground)
         solved.ground = (x, z, dx, dz) =>

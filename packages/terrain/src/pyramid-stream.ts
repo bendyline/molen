@@ -561,6 +561,13 @@ export interface TerrainPyramidStream {
    */
   sampleHeight(x: number, z: number): number | undefined;
   /**
+   * The highest `sampleHeight` reads anywhere in a rectangle of the plane, but for rounding (a
+   * millimeter covers it), and a promise that it reads a height everywhere there: undefined where
+   * it cannot say, and for a rectangle wider than a few of the finest tiles. Answers what
+   * `sampleHeight` would now; a tile that arrives changes it.
+   */
+  sampleHeightCeiling(minX: number, minZ: number, maxX: number, maxZ: number): number | undefined;
+  /**
    * Height on the displayed terrain triangles, including refinement morphs. Use for movement
    * and ground placement, with resident coverage as a fallback outside the camera's cut.
    * Roads, land cover and model-owned openings still need collision queries.
@@ -2569,6 +2576,21 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     if (!Number.isFinite(x) || !Number.isFinite(z)) return undefined;
     const address = terrainPyramidAddressAt(this.descriptor, this.descriptor.maxLevel, x, z);
     if (address === undefined) return undefined;
+    // An aircraft's center/wheels can cross a tile edge behind its cockpit camera. The visual
+    // cut need not include that ground, but its cached height must still support simulation;
+    // waiting for a tile behind a stopped camera otherwise deadlocks flight indefinitely.
+    for (const tile of this.heightTilesAt(address)) {
+      const height = tile.heightfield.sampleHeight(x, z);
+      if (Number.isFinite(height)) return height;
+    }
+    return undefined;
+  }
+
+  /**
+   * The tiles `sampleHeight` reads a finest-level cell from, in the order it tries them: those
+   * shown, then those kept, finest first.
+   */
+  private heightTilesAt(address: TerrainPyramidTileAddress): readonly ResidentTile[] {
     const cell = terrainPyramidTileKey(address);
     let tiles = this.heightProbeTiles.get(cell);
     if (tiles === undefined) {
@@ -2583,14 +2605,29 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (this.heightProbeTiles.size >= 256) this.heightProbeTiles.clear();
       this.heightProbeTiles.set(cell, tiles);
     }
-    // An aircraft's center/wheels can cross a tile edge behind its cockpit camera. The visual
-    // cut need not include that ground, but its cached height must still support simulation;
-    // waiting for a tile behind a stopped camera otherwise deadlocks flight indefinitely.
-    for (const tile of tiles) {
-      const height = tile.heightfield.sampleHeight(x, z);
-      if (Number.isFinite(height)) return height;
-    }
-    return undefined;
+    return tiles;
+  }
+
+  sampleHeightCeiling(minX: number, minZ: number, maxX: number, maxZ: number): number | undefined {
+    this.settleVisibility();
+    if (![minX, minZ, maxX, maxZ].every(Number.isFinite) || minX > maxX || minZ > maxZ)
+      return undefined;
+    const { maxLevel } = this.descriptor;
+    const from = terrainPyramidAddressAt(this.descriptor, maxLevel, minX, minZ);
+    const to = terrainPyramidAddressAt(this.descriptor, maxLevel, maxX, maxZ);
+    if (from === undefined || to === undefined) return undefined;
+    // A footprint, not a view: a few of the finest cells at most.
+    if ((to.x - from.x + 1) * (to.z - from.z + 1) > 16) return undefined;
+    let top = Number.NEGATIVE_INFINITY;
+    for (let z = from.z; z <= to.z; z++)
+      for (let x = from.x; x <= to.x; x++) {
+        // The first tile answers wherever it has a number, and with none missing, everywhere in
+        // its square, at most its highest sample.
+        const first = this.heightTilesAt({ level: maxLevel, x, z })[0];
+        if (first === undefined || !first.heightfield.allSamplesFinite()) return undefined;
+        top = Math.max(top, first.heightfield.heightExtent().max);
+      }
+    return top;
   }
 
   /**

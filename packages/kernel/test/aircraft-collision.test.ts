@@ -273,6 +273,52 @@ describe('aircraft section collisions', () => {
     }
   });
 
+  it('flies the same with a host ground ceiling, asking the ground under each probe only near it', () => {
+    // Rolling hills between 15 and 25 m, and a ceiling that is true of them.
+    const hills = (x: number, z: number): number => 20 + 5 * Math.sin(x / 30) * Math.cos(z / 40);
+    const fly = (
+      start: TransformData,
+      state: AircraftStateData,
+      ceiling: AircraftEnvironment['groundCeiling'],
+      ticks: number,
+    ) => {
+      let asked = 0;
+      const env: AircraftEnvironment = {
+        groundHeight: (x, z) => {
+          asked++;
+          return hills(x, z);
+        },
+        // Obstacle contacts too, as a host's: they set the substeps by the probes' size.
+        contacts: () => [],
+        ...(ceiling ? { groundCeiling: ceiling } : {}),
+      };
+      const steer = { ...input, engine: true, power: 0.8, roll: 0.3, pitch: -0.05 };
+      let result = { transform: start, state };
+      const path: unknown[] = [];
+      for (let i = 0; i < ticks; i++) {
+        result = stepAircraft(result.transform, result.state, steer, spec, 1 / 60, env);
+        path.push(structuredClone(result));
+      }
+      return { path, asked };
+    };
+    const vouched: AircraftEnvironment['groundCeiling'] = () => 25;
+    // In cruise, well above the hills.
+    const high = (): TransformData => ({ pos: [0, 300, 0], rot: [0, 0, 0, 1] });
+    const plain = fly(high(), airborne(), undefined, 90);
+    const ceiled = fly(high(), airborne(), vouched, 90);
+    expect(ceiled.path).toEqual(plain.path);
+    expect(ceiled.asked).toBeLessThan(plain.asked / 10);
+    // Down onto them: a belly landing, its contacts the same once the probes reach the ceiling.
+    const low = (): TransformData => ({ pos: [0, 27, 0], rot: [0, 0, 0, 1] });
+    const sinking = (): AircraftStateData => ({ ...airborne(), velocity: [0, -9, 60] });
+    const landed = fly(low(), sinking(), vouched, 90);
+    expect(landed.path).toEqual(fly(low(), sinking(), undefined, 90).path);
+    expect((landed.path.at(-1) as { state: AircraftStateData }).state.crashed).toBe(true);
+    // A host that cannot say is asked about every probe, as without one.
+    const unsure = fly(high(), airborne(), () => undefined, 30);
+    expect(unsure.asked).toBe(fly(high(), airborne(), undefined, 30).asked);
+  });
+
   it('does not mutate input state, rolls back at terrain gaps, and is invariant to contact order', () => {
     const start = airborne();
     const frozen = JSON.stringify(start);

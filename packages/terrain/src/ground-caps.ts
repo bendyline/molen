@@ -56,18 +56,7 @@ export type TerrainGroundCorrection = ((x: number, z: number, elevation: number)
 
 /** The correction `caps` describes, carrying them as its `caps`. */
 export function terrainGroundCapsCorrection(caps: TerrainGroundCaps): TerrainGroundCorrection {
-  const {
-    origin: [ox, oz],
-    from: [fx, fz],
-    scale,
-    step,
-    i0,
-    j0,
-    i1,
-    j1,
-    block,
-    windows,
-  } = caps;
+  const { i0, j0, i1, j1, block, windows } = caps;
   // The windows by block, over the blocks the points answered for lie in.
   const bi0 = Math.floor(i0 / block),
     bj0 = Math.floor(j0 / block);
@@ -79,18 +68,46 @@ export function terrainGroundCapsCorrection(caps: TerrainGroundCaps): TerrainGro
       bj = Math.floor(window.j0 / block) - bj0;
     if (bi >= 0 && bj >= 0 && bi < across && bj < down) grid[bj * across + bi] = window;
   }
-  const correct = (x: number, z: number, elevation: number): number => {
+  const correct = terrainGroundCapsReader(
+    caps,
+    (bi, bj) => grid[(bj - bj0) * across + bi - bi0] ?? undefined,
+  );
+  return Object.assign(correct, { caps });
+}
+
+/**
+ * The correction over caps a block at a time, each block's window found by `windowAt` (its
+ * column and row of blocks; undefined where nothing in it is capped) when a point in it is first
+ * read: `terrainGroundCapsCorrection` reads the windows it holds, a host may work them out as they
+ * are wanted. The same reading either way. `caps.windows` is not read.
+ * @internal
+ */
+export function terrainGroundCapsReader(
+  caps: Omit<TerrainGroundCaps, 'windows'>,
+  windowAt: (bi: number, bj: number) => TerrainGroundCapWindow | null | undefined,
+): (x: number, z: number, elevation: number) => number {
+  const {
+    origin: [ox, oz],
+    from: [fx, fz],
+    scale,
+    step,
+    i0,
+    j0,
+    i1,
+    j1,
+    block,
+  } = caps;
+  return (x, z, elevation) => {
     const i = Math.round((ox + (x - fx) * scale) / step),
       j = Math.round((oz + (z - fz) * scale) / step);
     if (i < i0 || j < j0 || i > i1 || j > j1) return elevation;
-    const window = grid[(Math.floor(j / block) - bj0) * across + Math.floor(i / block) - bi0];
+    const window = windowAt(Math.floor(i / block), Math.floor(j / block));
     if (!window) return elevation;
     const c = i - window.i0,
       r = j - window.j0;
     if (c < 0 || r < 0 || c >= window.cols || r >= window.rows) return elevation;
     return Math.min(elevation, window.caps[r * window.cols + c] as number);
   };
-  return Object.assign(correct, { caps });
 }
 
 /** `ground` held down to `caps` where a request carries them, else `ground` itself. */

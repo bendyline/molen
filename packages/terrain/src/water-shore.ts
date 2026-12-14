@@ -152,6 +152,8 @@ const WET_FACE_TOP = 0.39;
 const WET_SAND_MAX_CELL = 40;
 /** A shore is tested for water on its land side in at most this many pieces (see `shores`). */
 const SHORE_WET_PIECES = 16;
+/** Cells along a side of the grid a tile's waters are found in for its shores (`shores`). */
+const WET_GRID = 32;
 
 /** A water body as the tile draws it: its outline (tile units) and flat level. */
 export interface WaterShoreBody {
@@ -454,12 +456,27 @@ export class WaterShore {
     const faces: number[] = [];
     const body: number[] = [];
     const flags: number[] = [];
+    // The waters whose bounds reach each cell of a grid over the tile, in order: a shore's point
+    // asks only those of its cell. Asked of every water, a tile of canals (hundreds of them, each
+    // shore tested at up to sixteen points) held a frame for up to 18 ms.
+    const grid = WET_GRID;
+    const cellOf = (value: number): number =>
+      Math.max(0, Math.min(grid - 1, Math.floor(value * grid)));
+    const waters: number[][] = Array.from({ length: grid * grid }, () => []);
+    for (let other = 0; other < this.bodies.length; other++) {
+      const box = bounds[other] as readonly number[];
+      for (let j = cellOf(box[1] as number); j <= cellOf(box[3] as number); j++)
+        for (let i = cellOf(box[0] as number); i <= cellOf(box[2] as number); i++)
+          (waters[j * grid + i] as number[]).push(other);
+    }
     // Whether the land side of a shore's point at t lies in another of the tile's waters.
     const wetAt = (s: ShoreSegment, t: number): boolean => {
       // A metre onto the land side.
       const u = (s.ax + s.dx * t - s.nx) / size,
         v = (s.az + s.dz * t - s.nz) / size;
-      for (const [other, { polygon }] of this.bodies.entries()) {
+      // In no water's bounds, as every comparison with it fails.
+      if (Number.isNaN(u) || Number.isNaN(v)) return false;
+      for (const other of waters[cellOf(v) * grid + cellOf(u)] as number[]) {
         const box = bounds[other] as readonly number[];
         if (
           other !== s.body &&
@@ -467,7 +484,7 @@ export class WaterShore {
           u <= (box[2] as number) &&
           v >= (box[1] as number) &&
           v <= (box[3] as number) &&
-          pointInPolygon([u, v], polygon)
+          pointInPolygon([u, v], (this.bodies[other] as WaterShoreBody).polygon)
         )
           return true;
       }

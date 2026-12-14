@@ -98,7 +98,11 @@
  * - Feature ids are not unique to one body (a multipolygon can hold several lakes), so a body is
  *   the polygons whose bounds touch, not the id.
  */
-import { type TerrainGroundCapWindow, terrainGroundCapsCorrection } from './ground-caps';
+import {
+  type TerrainGroundCapWindow,
+  terrainGroundCapsCorrection,
+  terrainGroundCapsReader,
+} from './ground-caps';
 import { Heightfield } from './heightfield';
 import type { TerrainPackageSemanticSource } from './package-client';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -1174,7 +1178,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       }
       return levelGround(heightfield, pieces, [...banks.values()], cell, shore);
     },
-    correctReferenceGround(streamPyramid, bounds) {
+    correctReferenceGround(streamPyramid, bounds, read) {
       if (filled.size === 0) return undefined;
       // The stream's frame to this pyramid's: both tile the same world.
       const scale = pyramid.rootSize / streamPyramid.rootSize;
@@ -1190,12 +1194,9 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         j0 = Math.floor((box[1] as number) / capStep) - pad,
         i1 = Math.ceil((box[2] as number) / capStep) + pad,
         j1 = Math.ceil((box[3] as number) / capStep) + pad;
-      const windows = capBlocks.over(i0, j0, i1, j1, filled.values());
-      if (windows === undefined) return undefined;
-      // As data, so road grading can hand the correction to the elevation worker (ground-caps.ts).
-      return terrainGroundCapsCorrection({
-        origin: [pyramid.origin[0], pyramid.origin[1]],
-        from: [from[0], from[1]],
+      const frame = {
+        origin: [pyramid.origin[0], pyramid.origin[1]] as const,
+        from: [from[0], from[1]] as const,
         scale,
         step: capStep,
         i0,
@@ -1203,8 +1204,17 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         i1,
         j1,
         block: CAP_BLOCK,
-        windows,
-      });
+      };
+      // Read here only, at a few places (a tunnel's approaches over a box 1.5 km across): each
+      // block is worked out when a point in it is first read. The same blocks, read the same way.
+      if (read?.readOnly === true) {
+        const windowAt = capBlocks.reader(i0, j0, i1, j1, filled.values());
+        return windowAt && terrainGroundCapsReader(frame, windowAt);
+      }
+      const windows = capBlocks.over(i0, j0, i1, j1, filled.values());
+      if (windows === undefined) return undefined;
+      // As data, so road grading can hand the correction to the elevation worker (ground-caps.ts).
+      return terrainGroundCapsCorrection({ ...frame, windows });
     },
     dispose() {
       disposed = true;
@@ -1448,6 +1458,18 @@ export interface TerrainWaterCapBlocks {
     j1: number,
     bodies: Iterable<CapBody>,
   ): TerrainGroundCapWindow[] | undefined;
+  /**
+   * The blocks over the same points as `over` would hand them out, each worked out when first
+   * asked for (its column and row of blocks; null where nothing in it is capped), for a correction
+   * read at a few places only. Undefined where no body reaches the points.
+   */
+  reader(
+    i0: number,
+    j0: number,
+    i1: number,
+    j1: number,
+    bodies: Iterable<CapBody>,
+  ): ((bi: number, bj: number) => TerrainGroundCapWindow | null) | undefined;
   /** Work out again the blocks a body within `bounds` caps: one staged, or one let go. */
   forget(bounds: readonly number[]): void;
   clear(): void;
@@ -1548,6 +1570,12 @@ export function createTerrainWaterCapBlocks(
           if (block) windows.push(block);
         }
       return windows.length > 0 ? windows : undefined;
+    },
+    reader(i0, j0, i1, j1, bodies) {
+      const all = [...bodies];
+      const range = [i0 * step, j0 * step, i1 * step, j1 * step];
+      if (!all.some((body) => boundsTouch(body.bounds, range, reach + step))) return undefined;
+      return (bi, bj) => blockOf(bi, bj, all);
     },
     forget(bounds) {
       for (const kept of [blocks, empty])
