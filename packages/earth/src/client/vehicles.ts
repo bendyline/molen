@@ -660,7 +660,8 @@ export class EarthVehicles {
               vehicleLocalPoint(transform, aircraft.spec.centerOfMass),
             ),
         }),
-      canOccupy: (position, yaw, spec, id) => this.canOccupy(position, yaw, spec, id),
+      canOccupy: (position, yaw, spec, id, pitch, roll) =>
+        this.canOccupy(position, yaw, spec, id, id, false, pitch, roll),
       canExit: (position, _actor, vehicle) => this.canExit(position, vehicle),
       ...(options.track !== undefined ? { track: options.track } : {}),
       ...(options.surfaceAt !== undefined
@@ -1175,7 +1176,8 @@ export class EarthVehicles {
    * and its roof. A `takeover` stands where a traffic car is already drawn, so it answers to
    * other cars only, with {@link TAKEOVER_SLACK}: a street's lane can run a car's side over the
    * curb or past a mailbox, and the scene check refused the very car the walker stood beside
-   * ("No room for a car here").
+   * ("No room for a car here"). `pitch` and `roll` are the road's plane under the wheels (see
+   * `VehicleEnvironment.canOccupy`): the span between sills and roof is tilted with it.
    */
   private canOccupy(
     pos: [number, number, number],
@@ -1184,6 +1186,8 @@ export class EarthVehicles {
     id: string,
     except: string = id,
     takeover = false,
+    pitch = 0,
+    roll = 0,
   ): boolean {
     const footprint = takeover
       ? {
@@ -1212,14 +1216,17 @@ export class EarthVehicles {
       pos[1],
       pos[2] - this.collision.origin.z,
     );
+    // In the road's plane: kept level on a 12% street, a pickup's low end stood at the paving,
+    // and the 15 cm edge of a band drawn on it held the car (Magnolia, Seattle).
+    const rotation = new THREE.Quaternion(...vehicleRotation(yaw, pitch, roll));
     const sphere = new THREE.Sphere(
-      local.clone().add(new THREE.Vector3(0, spec.height / 2, 0)),
+      local.clone().add(new THREE.Vector3(0, spec.height / 2, 0).applyQuaternion(rotation)),
       Math.hypot(spec.width, spec.length, spec.height) / 2,
     );
     const triangles: THREE.Triangle[] = [];
     this.collision.octree.getSphereTriangles(sphere, triangles);
     const inverse = new THREE.Matrix4()
-      .makeRotationY(-yaw)
+      .makeRotationFromQuaternion(rotation.invert())
       .multiply(new THREE.Matrix4().makeTranslation(-local.x, -local.y, -local.z));
     const bounds = new THREE.Box3(
       new THREE.Vector3(-spec.width / 2, 0.32, -spec.length / 2),

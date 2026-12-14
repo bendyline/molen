@@ -183,6 +183,24 @@ async function load(slug, id, version) {
   ).scene;
 }
 describe.each(['source', 'imported'])('joined aircraft (%s)', (version) => {
+  // These shallow sightlines used to reach the painted inner nose beyond the dashboard.
+  it.each([
+    ['a400m', 9, 'A400-instrument-black'],
+    ['baron-g58', 7, 'Baron-trim'],
+    ['beech-18', 5, 'Beech18-dark'],
+    ['dhc-6', 7, 'TwinOtter-trim'],
+    ['king-air-350i', 11, 'KingAir-instrument-black'],
+  ])('carries the %s dashboard to the windscreen sill', async (slug, degrees, finish) => {
+    const dir = new URL(`../../../content/entities/source/aircraft/${slug}/`, import.meta.url);
+    const { types } = JSON.parse(await readFile(new URL('entity.types.json', dir)));
+    const [id, type] = Object.entries(types)[0];
+    const root = await load(slug, id.split('.').at(-1), version);
+    const eye = type.components.aircraft.spec.pilotEye;
+    const [hit] = intersect(root, eye, [0, -Math.tan((degrees * Math.PI) / 180), 1]).filter(
+      ({ object }) => !object.material.transparent,
+    );
+    expect(hit?.object.material.name).toContain(finish);
+  });
   it.each([
     ['cessna-172s', 'cessna_172s', 1.1, 1.38 + (147 * 0.29972) / 334 + 0.005],
     ['cessna-182t', 'cessna_182t', 1.5, 1.4 + (100 * 0.29972) / 232 + 0.002],

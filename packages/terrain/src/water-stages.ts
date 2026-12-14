@@ -46,12 +46,37 @@
  * read from the body's pieces in the tile and the eight around it, so tiles that share an edge
  * level it alike.
  *
- * What it leaves as it was: the sea (`ocean`/`sea`), flowing water (a river falls along its
- * length, and a tile's own level suits it), pools and fountains, water a host stages itself
- * (`exclude`: an authored level), and small ponds wholly inside one tile (a few elevation samples
- * across). Bodies too large to read within nine tiles three levels up (large lakes, which the
- * data holds level), and every body in tiles more than two levels coarser than the finest
- * feature tiles (a distant view), take a level read from the tile's own piece by the same rules.
+ * The sea (`ocean`/`sea`) needs no level worked out: it stands at `seaLevel`. The data under it
+ * is often a fill all the same. Where the survey of the land stops at the coast, Terrarium fills
+ * the sea from a far coarser grid, whose cells beside a high island take in its hills: off
+ * Lanikai, Oʻahu, the ground read 1 m on the beach and 48 m at the first sample inside the mapped
+ * sea, falling only to 11 m 400 m out, and every ground triangle across the shore climbed those
+ * 47 m within one cell, a wall of sand along the beach. At level 12, 3% of the samples inside
+ * Oʻahu's mapped sea stood more than 3 m above it (up to 142 m), 7% of Seattle's (up to 53 m),
+ * and Sydney's reached 174 m. So ground under mapped sea that stands above `seaLevel` is brought
+ * down, in every tile, not only from the finest level on: coarser tiles read the sea from the tile
+ * as decoded, unstaged (whether a lake there was staged yet would be timing), and only where their
+ * ground reaches within `SEA_BAND` of the sea's level (a tile that never does holds no sea worth
+ * waiting for).
+ *
+ * The map's shore and the survey's do not agree, either way. Along Lanikai the survey ended up to
+ * 60 m inside the mapped shore and the fill spilled onto the beach between them; along Ulupaʻu
+ * Head the mapped sea reached over the foot of an 85 m cliff. The sea has no one bank to bring
+ * them down to, and its shores are cliffs as often as beaches, so both are read against the dry
+ * ground just behind the shore (`SEA_SPILL_CELLS` past the last sample in the sea): the sea within
+ * `SEA_SHELF_CELLS` of it stands no higher than the highest of that ground nearby, and further out
+ * at the sea's level; and beside a sea whose own samples there are a fill, the ground on the
+ * spill stands no higher than it either. A fill comes down to the beach it lies on, and a cliff,
+ * whose ground behind stands as high, keeps its height. Each tile reads the sea and that ground
+ * from the tiles beside it as well, so the two sides of a seam cap it alike.
+ *
+ * What it leaves as it was: flowing water (a river falls along its length, and a tile's own level
+ * suits it), pools and fountains, standing water a host stages itself (`exclude`: an authored
+ * level; not the sea, whose ground is leveled whatever it is drawn at), and small ponds wholly
+ * inside one tile (a few elevation samples across).
+ * Bodies too large to read within nine tiles three levels up (large lakes, which the data holds
+ * level), and every body in tiles more than two levels coarser than the finest feature tiles (a
+ * distant view), take a level read from the tile's own piece by the same rules.
  *
  * Related files: semantic-client.ts (`terrainWaterSurfaceHeight`, the water mesh),
  * package-semantic-client.ts (wires this into the feature tiles), road-grading.ts (the same
@@ -134,7 +159,10 @@ export interface TerrainWaterStagesOptions {
    * is used from then on. Optional: without it, staging waits for that call.
    */
   heights?: TerrainPyramidHeightSource;
-  /** Height of the sea, for projected-Earth terrain (see `TerrainSemanticMeshOptions.seaLevel`). */
+  /**
+   * Height of the sea, for projected-Earth terrain (see `TerrainSemanticMeshOptions.seaLevel`).
+   * Ground under mapped sea that stands above it is brought down to it.
+   */
   seaLevel?: number;
   /** Water the host stages itself (an authored level): left as the tile has it. */
   exclude?: (feature: TerrainWaterFeature) => boolean;
@@ -146,8 +174,8 @@ export interface TerrainWaterStages {
   /** `tiles`, each answered once its standing water is staged (`terrainWaterStageOf`). */
   readonly source: TerrainPackageSemanticSource;
   /**
-   * The stream's `transformHeightfield`: ground under staged water brought down to its level.
-   * Compose it before road and site grading.
+   * The stream's `transformHeightfield`: ground under staged water brought down to its level,
+   * and ground under the sea down to `seaLevel`. Compose it before road and site grading.
    */
   transformHeightfield(
     context: TerrainPyramidTileLayerContext,
@@ -196,6 +224,30 @@ const SHORE_CELLS = 4;
  */
 const BANK_SLOPE = 0.5;
 const BANK_RISE_CELLS = 6;
+/**
+ * How far the sea's fill may spill onto the land past its mapped shore, in finest elevation
+ * cells, past the last sample in the sea. The fill begins where the survey of the land ends, and
+ * that shore is not the map's: along Lanikai the survey's last samples (a line at 0 m) lay four to
+ * seven of its 9 m cells inside the mapped shore, and between them the fill stood 33 to 56 m on
+ * the beach, a cell past which the land read 1 m.
+ */
+const SEA_SPILL_CELLS = 15;
+/** The dry ground behind a spill, this deep in finest cells, that the spill comes down to. */
+const SEA_BANK_CELLS = 3;
+/**
+ * The sea beside a shore whose samples nearby stand this far (metres) above its level is a fill,
+ * and so may be the shore. Where the sea's samples hold the sea's level or its bathymetry, the
+ * land beside it is the survey's, and a dune higher than the polder behind it keeps its height.
+ */
+const SEA_FILL = 5;
+/**
+ * How far inside the mapped sea, in finest cells, the land's own ground may still stand. Where the
+ * map's shore lies landward of the survey's, the foot of a cliff is mapped as sea: Ulupaʻu Head's
+ * north face, 50 to 85 m, reached three of its 9 m cells inside the mapped shore, and leveled to
+ * the sea's it was notched along its whole length. The sea within this of the shore stands no
+ * higher than the dry ground behind the shore; further out, at the sea's level.
+ */
+const SEA_SHELF_CELLS = 8;
 /** Fewer dry shore samples than this say nothing about the shore. */
 const MIN_SHORE_SAMPLES = 8;
 
@@ -263,6 +315,11 @@ export function isTerrainStandingWater(feature: TerrainWaterFeature): boolean {
   for (const kind of [feature.class, feature.subclass])
     if (kind !== undefined && (FLOWING.has(kind) || UNSTAGED.has(kind))) return false;
   return true;
+}
+
+/** Whether `feature` is the sea, as `terrainWaterSurfaceHeight` draws it at the sea's datum. */
+function isSea(feature: TerrainWaterFeature): boolean {
+  return feature.class === 'ocean' || feature.class === 'sea';
 }
 
 /** A polygon in world X/Z: flat rings (x, z, x, z, ...) and their bounds. */
@@ -901,6 +958,10 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   });
   const source = staging(options.tiles);
   const ground = options.ground === undefined ? source : staging(options.ground);
+  // The same tiles unstaged, for the sea in tiles coarser than the finest.
+  const unstaged = options.ground ?? options.tiles;
+  const sea: TerrainWaterStage | undefined =
+    seaLevel === undefined ? undefined : { level: seaLevel, sea: true };
 
   return {
     source,
@@ -910,20 +971,37 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
         provideStream(heightSource);
       }
       const { heightfield, address, origin, tileSize, signal } = context;
-      // From the feature tiles' finest level on: a terrain tile waits here for its feature tile,
-      // and coarser ones, a city's dense tiles a view loads first, waited up to 2.7 s each over
-      // Seattle and held its arrival 10 s. Finer tiles wait for road grading's tiles anyway.
-      if (disposed || signal.aborted || address.level < sourceMaxLevel) return heightfield;
-      const tile = await ground.load(address, signal);
+      if (disposed || signal.aborted) return heightfield;
+      // From the feature tiles' finest level on, a terrain tile waits here for its feature tile
+      // staged. Coarser ones, a city's dense tiles a view loads first, waited up to 2.7 s each
+      // over Seattle and held its arrival 10 s: they level only the sea, read from the tile as
+      // decoded, and wait for it only where their ground reaches the sea's level.
+      const fine = address.level >= sourceMaxLevel;
+      if (!fine && (sea === undefined || heightfield.heightExtent().min > sea.level + SEA_BAND))
+        return heightfield;
+      const tile = await (fine ? ground : unstaged).load(address, signal);
       if (tile === undefined || signal.aborted) return heightfield;
       const pieces: { polygon: WorldPolygon; stage: TerrainWaterStage }[] = [];
-      for (const feature of tile.water)
+      const seaPolygons: WorldPolygon[] = [];
+      for (const feature of tile.water) {
+        // Whatever a host draws the sea at, its ground belongs at or below the sea's level. And
+        // `exclude` is read by feature, which the whole sea shares: Protomaps' ocean is feature 1
+        // everywhere, and the Earth pack's stage for the Saint Petersburg flood barrier, keyed 1,
+        // excluded the sea around Oʻahu.
+        if (sea !== undefined && isSea(feature)) {
+          for (const polygon of feature.polygons ?? [])
+            seaPolygons.push(toWorld(polygon, origin, tileSize));
+          continue;
+        }
+        // A coarser tile's lakes are left be: whether one was staged yet would be timing.
+        if (!fine) continue;
         for (const polygon of feature.polygons ?? []) {
           const stage = stages.get(polygon);
           if (stage !== undefined)
             pieces.push({ polygon: toWorld(polygon, origin, tileSize), stage });
         }
-      if (pieces.length === 0) return heightfield;
+      }
+      if (pieces.length === 0 && seaPolygons.length === 0) return heightfield;
       // A filled body's shore band, read from its pieces in this tile and the eight around it,
       // so tiles that share an edge band it alike. Pieces are matched by their stage's values: a
       // body measured again after its level left the cache is the same body.
@@ -958,7 +1036,54 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       }
       // The finest elevation cell, in this tile's frame.
       const cell = (finestCell * tileSize) / terrainPyramidTileSize(pyramid, address.level);
-      return levelGround(heightfield, pieces, [...banks.values()], cell);
+      // The sea and its shore (see `levelGround`): its polygons here and in each tile beside this
+      // one they come near, and those tiles' ground as the stream's source holds it, so the tiles
+      // on either side of a seam cap its samples alike.
+      let shore: SeaShore | undefined;
+      // Ground nowhere above the sea's level (the open sea, as a package holds it) has nothing to
+      // bring down.
+      if (
+        sea !== undefined &&
+        seaPolygons.length > 0 &&
+        heightfield.heightExtent().max > sea.level + LEVEL_TOLERANCE
+      ) {
+        const { pad } = seaShoreReach(heightfield, cell);
+        const margin = pad * Math.max(heightfield.cellSize[0], heightfield.cellSize[1]);
+        const count = terrainPyramidTileCount(address.level);
+        const polygons = [...seaPolygons];
+        const fields = new Map<number, Heightfield>([[4, heightfield]]);
+        const around: Promise<void>[] = [];
+        for (let dz = -1; dz <= 1; dz++)
+          for (let dx = -1; dx <= 1; dx++) {
+            const x = address.x + dx,
+              z = address.z + dz;
+            if ((dx === 0 && dz === 0) || x < 0 || z < 0 || x >= count || z >= count) continue;
+            const corner: [number, number] = [origin[0] + dx * tileSize, origin[1] + dz * tileSize];
+            const square = [corner[0], corner[1], corner[0] + tileSize, corner[1] + tileSize];
+            if (!seaPolygons.some((polygon) => boundsTouch(polygon.bounds, square, margin)))
+              continue;
+            const neighbor = { level: address.level, x, z };
+            // A neighbor that cannot be read leaves its side of the band to this tile's own data.
+            around.push(
+              unstaged.load(neighbor, signal).then(
+                (next) => {
+                  for (const feature of next?.water ?? [])
+                    if (isSea(feature))
+                      for (const polygon of feature.polygons ?? [])
+                        polygons.push(toWorld(polygon, corner, tileSize));
+                },
+                () => undefined,
+              ),
+              fieldOf(neighbor).then((field) => {
+                if (field) fields.set((dz + 1) * 3 + dx + 1, field);
+              }),
+            );
+          }
+        await Promise.all(around);
+        if (signal.aborted) return heightfield;
+        shore = { level: sea.level, polygons, fields };
+      }
+      return levelGround(heightfield, pieces, [...banks.values()], cell, shore);
     },
     correctReferenceGround(streamPyramid, bounds) {
       if (filled.size === 0) return undefined;
@@ -1040,6 +1165,64 @@ function distanceFrom(
       }
     }
   return distance;
+}
+
+/**
+ * The greatest of each value and those within `radius` of it along its line: `lines` lines of
+ * `length` values, `stride` apart along a line and `lineStep` apart from line to line. Van Herk
+ * and Gil-Werman's: three comparisons a value whatever the radius (a sea's shore band on a
+ * tile three levels finer than its elevation looks some 70 samples each way). Values are mostly
+ * nothing (-Infinity) away from a shore, and only the stretch of each line within `radius` of
+ * something is worked: over a coastal tile's whole padded lattice, four passes held 6 ms a tile.
+ * @internal Exported for its reference test.
+ */
+export function slidingMax(
+  values: Float32Array,
+  lines: number,
+  length: number,
+  lineStep: number,
+  stride: number,
+  radius: number,
+): Float32Array {
+  const none = Number.NEGATIVE_INFINITY;
+  const out = new Float32Array(values.length).fill(none);
+  const size = 2 * radius + 1;
+  // Each line with `radius` of nothing at either end, so every window is whole (value i is at
+  // k = i + radius, and output i's window is k = i to i + 2 radius): block maxima from each
+  // block's start (`ahead`) and to its end (`back`), blocks `size` long from k = 0.
+  const span = length + 2 * radius;
+  const ahead = new Float32Array(span);
+  const back = new Float32Array(span);
+  for (let line = 0; line < lines; line++) {
+    const base = line * lineStep;
+    let first = -1,
+      last = -1;
+    for (let i = 0; i < length; i++)
+      if ((values[base + i * stride] as number) !== none) {
+        if (first < 0) first = i;
+        last = i;
+      }
+    if (first < 0) continue;
+    const from = Math.max(0, first - radius),
+      to = Math.min(length - 1, last + radius);
+    // Whole blocks around the windows of outputs `from` to `to`.
+    const start = from - (from % size);
+    const end = Math.min(span - 1, to + 2 * radius - ((to + 2 * radius) % size) + size - 1);
+    for (let k = start; k <= end; k++) {
+      const i = k - radius;
+      const value = i < 0 || i >= length ? none : (values[base + i * stride] as number);
+      ahead[k] = k === start ? value : Math.max(ahead[k - 1] as number, value);
+      if (k % size === 0) ahead[k] = value;
+    }
+    for (let k = end; k >= start; k--) {
+      const i = k - radius;
+      const value = i < 0 || i >= length ? none : (values[base + i * stride] as number);
+      back[k] = k === end || (k + 1) % size === 0 ? value : Math.max(back[k + 1] as number, value);
+    }
+    for (let i = from; i <= to; i++)
+      out[base + i * stride] = Math.max(back[i] as number, ahead[i + 2 * radius] as number);
+  }
+  return out;
 }
 
 /**
@@ -1151,17 +1334,49 @@ export function terrainWaterBankCaps(
 
 const stageKey = (stage: TerrainWaterStage): string => `${stage.level}/${stage.bank}/${stage.sea}`;
 
+/** The sea around a tile, for its shore band (see `levelGround`). */
+interface SeaShore {
+  level: number;
+  /** The sea's polygons in the tile and the tiles beside it, in the tile's frame. */
+  polygons: readonly WorldPolygon[];
+  /** The ground of the tile (4) and those beside it, unleveled, by (dz + 1) * 3 + dx + 1. */
+  fields: ReadonlyMap<number, Heightfield>;
+}
+
+/**
+ * The sea's shore in a field's samples: the spill reaches `spill` from the last sample in the sea,
+ * the dry ground behind it `reach`; a sample in the sea or on the spill looks `window` samples
+ * around it for that ground (from the sea, past the shelf), which is classed on a lattice padded
+ * `pad` samples past the field.
+ */
+function seaShoreReach(
+  heightfield: Heightfield,
+  cell: number,
+): { spill: number; reach: number; window: number; pad: number } {
+  const step = Math.max(heightfield.cellSize[0], heightfield.cellSize[1]);
+  const fine = Math.min(heightfield.cellSize[0], heightfield.cellSize[1]);
+  const spill = SEA_SPILL_CELLS * cell + step;
+  const reach = spill + Math.max(SEA_BANK_CELLS * cell, 2 * step);
+  const window = Math.ceil((reach + SEA_SHELF_CELLS * cell) / fine);
+  return { spill, reach, window, pad: window + Math.ceil(reach / fine) };
+}
+
 /**
  * The field with every sample inside a staged piece brought down to its level, and the ground
  * around a filled body down to its bank within the spill (`SPILL_CELLS` of `cell`), then no
  * higher than a slope rising from it, where they stand above them; the field itself when nothing
- * moved.
+ * moved. The sea (`shore`) stands no higher than the highest dry ground behind its shore nearby,
+ * past the spill, and further out at its level; and beside a sea whose own samples nearby are a
+ * fill (`SEA_FILL`), ground on the spill stands no higher than that ground either. A fill comes
+ * down to the beach it lies on, and a cliff, whose ground behind stands as high, keeps its height
+ * where the map has its foot in the sea.
  */
 function levelGround(
   heightfield: Heightfield,
   pieces: readonly { polygon: WorldPolygon; stage: TerrainWaterStage }[],
   banks: readonly { stage: TerrainWaterStage; polygons: readonly WorldPolygon[] }[],
   cell: number,
+  shore?: SeaShore,
 ): Heightfield {
   const { cols, rows, origin, worldSize, heightRange } = heightfield;
   const span = heightRange.max - heightRange.min;
@@ -1219,6 +1434,93 @@ function levelGround(
         if (d === 0 || d > reach) continue;
         const height = bankHeight(stage.bank, d - shoreLag, spill, rise);
         if (height !== Infinity) lower(r * cols + c, normalized(height));
+      }
+  }
+  if (shore !== undefined) {
+    const { spill, reach, window, pad } = seaShoreReach(heightfield, cell);
+    const wide = cols + 2 * pad,
+      deep = rows + 2 * pad;
+    const inside = new Uint8Array(wide * deep);
+    rasterize(
+      {
+        x0: origin[0] - pad * xStep,
+        z0: origin[1] - pad * zStep,
+        step: xStep,
+        zStep,
+        cols: wide,
+        rows: deep,
+      },
+      shore.polygons,
+      inside,
+      INSIDE,
+    );
+    const distance = distanceFrom(inside, wide, deep, xStep, zStep);
+    // Unleveled ground, each sample from the field of the tile that holds it, at its place within
+    // that tile: the sea's own along its edge, and the dry ground behind the spill. Elsewhere, or
+    // where that tile could not be read, nothing.
+    const ground = (c: number, r: number): number => {
+      const fc = c - pad,
+        fr = r - pad;
+      const dx = fc < 0 ? -1 : fc > cols - 1 ? 1 : 0,
+        dz = fr < 0 ? -1 : fr > rows - 1 ? 1 : 0;
+      const field = shore.fields.get((dz + 1) * 3 + dx + 1);
+      return field === undefined
+        ? Number.NEGATIVE_INFINITY
+        : field.sampleHeight(
+            field.origin[0] + ((fc - dx * (cols - 1)) / (cols - 1)) * field.worldSize[0],
+            field.origin[1] + ((fr - dz * (rows - 1)) / (rows - 1)) * field.worldSize[1],
+          );
+    };
+    // The dry ground behind the spill, and the sea's own samples along its edge.
+    const edge = new Float32Array(wide * deep).fill(Number.NEGATIVE_INFINITY);
+    const dry = new Float32Array(wide * deep).fill(Number.NEGATIVE_INFINITY);
+    let fill = Number.NEGATIVE_INFINITY;
+    let land = false;
+    for (let r = 0; r < deep; r++)
+      for (let c = 0; c < wide; c++) {
+        const i = r * wide + c;
+        const d = distance[i] as number;
+        if (d > spill && d <= reach) {
+          dry[i] = ground(c, r);
+          land = true;
+        } else if (
+          d === 0 &&
+          ((c > 0 && distance[i - 1] !== 0) ||
+            (c < wide - 1 && distance[i + 1] !== 0) ||
+            (r > 0 && distance[i - wide] !== 0) ||
+            (r < deep - 1 && distance[i + wide] !== 0))
+        ) {
+          const height = ground(c, r);
+          edge[i] = height;
+          if (height > fill) fill = height;
+        }
+      }
+    // The highest of each within `window` samples of every sample, across and then down: the dry
+    // ground behind the shore, and (only where some of it is a fill) the sea's edge.
+    const most = (values: Float32Array): Float32Array =>
+      slidingMax(slidingMax(values, deep, wide, wide, 1, window), wide, deep, 1, wide, window);
+    const highest = land ? most(dry) : undefined;
+    const filled = fill > shore.level + SEA_FILL ? most(edge) : undefined;
+    const level = normalized(shore.level);
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++) {
+        const i = (r + pad) * wide + c + pad;
+        const d = distance[i] as number;
+        if (d > spill) continue;
+        const behind = highest === undefined ? Number.NEGATIVE_INFINITY : (highest[i] as number);
+        const cap =
+          behind === Number.NEGATIVE_INFINITY ? level : normalized(Math.max(shore.level, behind));
+        // The sea: no higher than the land behind its shore, and out of its reach at its level.
+        if (d === 0) lower(r * cols + c, cap);
+        // The spill, beside a sea filled there: no higher than the land behind it. Beside a sea
+        // the data holds at its level (the survey's own shore), or with nothing dry behind it (a
+        // spit, a stack), the land is left as it is.
+        else if (
+          filled !== undefined &&
+          (filled[i] as number) > shore.level + SEA_FILL &&
+          behind !== Number.NEGATIVE_INFINITY
+        )
+          lower(r * cols + c, cap);
       }
   }
   return moved

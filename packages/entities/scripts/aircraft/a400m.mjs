@@ -3,7 +3,7 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { smoothSurface } from '../surface-normals.mjs';
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import { cockpitBulkhead, cockpitLiner, dashboardCover } from './cockpit-fit.mjs';
 import {
   bar,
   flapSelectorGeometry,
@@ -384,6 +384,7 @@ export function buildA400M(s) {
     return { at, normal };
   };
   // Six continuous window panes. Construction facets do not become extra frames.
+  const sill = [];
   for (const side of [-1, 1]) {
     // Front and angled windscreen panes, then two side windows, all in one band under the roof
     // line as in the photographs.
@@ -411,6 +412,16 @@ export function buildA400M(s) {
         [0.82, 0.28],
       ],
     ]);
+    // Carry the glass's lower edge into the flight deck, just inside its 22 mm trim.
+    for (const [u, v] of [
+      [0.12, 0.34],
+      [0.98, 0.58],
+      [1.06, 0.6],
+      [1.82, 0.86],
+    ]) {
+      const [x, y, z] = front.at(u, v);
+      sill.push([x * 0.994, y - 0.009, z - 0.014]);
+    }
     const wiper = (t) => {
       const q = lerp([0.12, 0.34], [0.98, 0.58], t);
       return new T.Vector3(...front.at(...q)).addScaledVector(front.normal(...q), 0.02).toArray();
@@ -1006,6 +1017,7 @@ export function buildA400M(s) {
     metal,
     glass,
     bulkhead,
+    sill,
   });
   cleanGeometry(root);
   return {
@@ -1259,16 +1271,14 @@ function cockpit(root, m) {
   }
   // Deep glare shield, FCU and two radio/HUD control banks. They slope back from just over the
   // displays, as in the ILA 2014 photograph, and leave the pilot's line over the nose clear.
-  sheet(
+  dashboardCover(
     d,
     [
       [-1.3, 5.2, 19.6],
       [1.3, 5.2, 19.6],
-      [1.05, 5.03, 20.1],
-      [-1.05, 5.03, 20.1],
     ],
+    m.sill,
     black,
-    [0, 1, 0.34],
   );
   const banks = group(cabin, 'A400-glareshield-controls', [0, 5.17, 19.53]);
   banks.rotation.x = 0.7;

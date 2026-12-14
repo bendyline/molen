@@ -5,6 +5,12 @@ import * as THREE from 'three';
 export interface AircraftDamageVisual {
   update(state: VehicleDamageState): void;
   reset(): void;
+  /**
+   * Where one of the model's nodes is drawn now: the node itself while its part is on, its copy
+   * on the part's debris while that is in flight, or undefined once the part has broken off and
+   * its debris is gone.
+   */
+  drawnAs(node: THREE.Object3D): THREE.Object3D | undefined;
 }
 
 export function createAircraftDamageVisual(
@@ -98,6 +104,8 @@ export function createAircraftDamageVisual(
   }
   const hidden = new Map<THREE.Object3D, boolean>();
   const pieces = new Map<string, THREE.Group>();
+  /** Each piece's copies, by the model node each stands for. */
+  const copies = new Map<string, Map<THREE.Object3D, THREE.Object3D>>();
   const inverse = new THREE.Matrix4();
   const pose = new THREE.Matrix4();
   const position = new THREE.Vector3();
@@ -110,9 +118,22 @@ export function createAircraftDamageVisual(
     // Clones share the originals' geometry/materials, disposed with the complete model.
     for (const piece of pieces.values()) piece.removeFromParent();
     pieces.clear();
+    copies.clear();
   };
   return {
     reset,
+    drawnAs(node) {
+      if (hidden.size === 0) return node;
+      for (let at: THREE.Object3D | null = node; at !== null && at !== model; at = at.parent) {
+        if (!hidden.has(at)) continue;
+        for (const copied of copies.values()) {
+          const copy = copied.get(node);
+          if (copy !== undefined) return copy;
+        }
+        return undefined;
+      }
+      return node;
+    },
     update(state) {
       if (!state.damage && hidden.size === 0 && pieces.size === 0) return;
       for (const [node, visible] of hidden) {
@@ -135,6 +156,7 @@ export function createAircraftDamageVisual(
         if (!debris && group) {
           group.removeFromParent();
           pieces.delete(part.id);
+          copies.delete(part.id);
           group = undefined;
         }
         if (debris && !group) {
@@ -146,8 +168,17 @@ export function createAircraftDamageVisual(
             -part.center[1],
             -part.center[2],
           );
+          const copied = new Map<THREE.Object3D, THREE.Object3D>();
           for (const node of nodes) {
             const clone = node.clone(true);
+            // A clone walks in its original's order: pair each copy with the node it stands for.
+            const originals: THREE.Object3D[] = [];
+            node.traverse((original) => originals.push(original));
+            let next = 0;
+            clone.traverse((copy) => {
+              const original = originals[next++];
+              if (original !== undefined) copied.set(original, copy);
+            });
             // Independently breakable children own their own debris. Cloning a complete
             // wing/tail group must not resurrect its already separated propeller/rotor.
             const others = new Set(
@@ -160,7 +191,12 @@ export function createAircraftDamageVisual(
               if (child !== clone && others.has(child.userData.name ?? child.name))
                 remove.push(child);
             });
-            for (const child of remove) child.removeFromParent();
+            const dropped = new Set<THREE.Object3D>();
+            for (const child of remove) {
+              child.removeFromParent();
+              child.traverse((copy) => dropped.add(copy));
+            }
+            for (const [original, copy] of copied) if (dropped.has(copy)) copied.delete(original);
             clone.matrixAutoUpdate = false;
             clone.matrix.copy(offset).multiply(local).multiply(node.matrixWorld);
             clone.visible = hidden.get(node) ?? node.visible;
@@ -168,6 +204,7 @@ export function createAircraftDamageVisual(
           }
           model.add(group);
           pieces.set(part.id, group);
+          copies.set(part.id, copied);
         }
         if (debris && group) {
           group.matrixAutoUpdate = false;

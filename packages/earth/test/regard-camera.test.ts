@@ -11,6 +11,7 @@ import {
   REGARD_FOV,
   RegardCamera,
   RegardShotCamera,
+  regardDistance,
   shortSideFov,
 } from '../src/client/regard-camera';
 import type { EarthReplayRegardShot } from '../src/client/replay-camera';
@@ -104,6 +105,16 @@ describe('regard camera', () => {
       return Math.abs(((p[0] as number) - PLACE[0]) * dz - ((p[2] as number) - PLACE[2]) * dx) / n;
     };
     expect(offLine(tall.position)).toBeLessThan(offLine(wide.position));
+  });
+
+  it('stands back by the subject: an aircraft from 60 m at least, a boat or a walker closer', () => {
+    const subject = (length: number, span: number) =>
+      ({ size: { length, span, height: 2 } }) as Parameters<typeof regardDistance>[0];
+    expect(regardDistance(subject(8.2, 10.9))).toBe(60);
+    expect(regardDistance(subject(22, 30))).toBe(165);
+    expect(regardDistance(subject(6, 2.4))).toBeCloseTo(33, 5);
+    expect(regardDistance(subject(0.6, 0.6))).toBe(22);
+    expect(regardDistance(subject(400, 4))).toBe(320);
   });
 
   it('fits a lens to points and to the shorter side', () => {

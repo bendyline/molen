@@ -8,7 +8,8 @@
  * with the storefront signs' material), built when the car takes its model and kept while it
  * keeps it. Letters stop drawing once too small to read. A plate on a tailgate (a holder given in
  * a moving node's frame) follows the tailgate: while it is open its few vertices are moved, so a
- * hatchback still costs two draws.
+ * hatchback still costs two draws. A tailgate broken off in a crash takes its plate with it as it
+ * flies (`VehicleVisual.drawnAs`), and once its debris is gone the plate is drawn nowhere.
  *
  * Related: worldgen-earth's plates.ts (designs and serials), worldgen's plate-mesh.ts, the client's
  * `VehicleVisual.attach`, packages/entities/scripts/plate-mounts.mjs (where holders come from).
@@ -91,18 +92,28 @@ interface Dressed {
   triangles: number;
 }
 
-/** How far a tailgate swings a plate from where it stands shut, meters (for culling bounds). */
+/**
+ * How far a tailgate swings a plate from where it stands shut, meters (for culling bounds); also
+ * the margin round a plate flying off on a broken tailgate, which moves less than this a frame.
+ */
 const TAILGATE_REACH = 1.5;
 
 const scratch = new THREE.Matrix4();
 const step = new THREE.Matrix4();
 const point = new THREE.Vector3();
 
+/** A node's transform in its parent's frame: its own matrix where it keeps one (debris). */
+function localOf(node: THREE.Object3D, out: THREE.Matrix4): THREE.Matrix4 {
+  return node.matrixAutoUpdate
+    ? out.compose(node.position, node.quaternion, node.scale)
+    : out.copy(node.matrix);
+}
+
 /** A node's frame in `root`'s, from the nodes' own transforms (fresh before any render). */
 function frameIn(node: THREE.Object3D, root: THREE.Object3D, out: THREE.Matrix4): THREE.Matrix4 {
-  out.compose(node.position, node.quaternion, node.scale);
+  localOf(node, out);
   for (let parent = node.parent; parent && parent !== root; parent = parent.parent)
-    out.premultiply(step.compose(parent.position, parent.quaternion, parent.scale));
+    out.premultiply(localOf(parent, step));
   return out;
 }
 
@@ -203,7 +214,11 @@ export function createEarthPlates(options: EarthPlatesOptions): EarthPlates {
           const position = drawn.geometry.getAttribute('position') as THREE.BufferAttribute;
           let moved = false;
           for (const follower of followers) {
-            frameIn(follower.node, root, scratch);
+            // On the tailgate, or on its debris once broken off; with that gone too, all its
+            // vertices at one point (no triangle left to draw).
+            const carrier = visual.drawnAs(follower.node);
+            if (carrier === undefined) scratch.makeScale(0, 0, 0);
+            else frameIn(carrier, root, scratch);
             if (scratch.equals(follower.applied)) continue;
             follower.applied.copy(scratch);
             step.multiplyMatrices(scratch, follower.restInverse);
@@ -215,7 +230,14 @@ export function createEarthPlates(options: EarthPlatesOptions): EarthPlates {
             }
             moved = true;
           }
-          if (moved) position.needsUpdate = true;
+          if (!moved) return;
+          position.needsUpdate = true;
+          // Bounds round where the plates are now (all levels share the positions): debris
+          // carries a plate far past the shut car's.
+          for (const geometry of geometries) {
+            geometry.computeBoundingSphere();
+            if (geometry.boundingSphere) geometry.boundingSphere.radius += TAILGATE_REACH;
+          }
         };
       });
       const entry: Dressed = {

@@ -895,6 +895,12 @@ const CUT_IDLE_WINDOW_MS = 100;
  * transitions (see updateTransitions) share one budget a frame, whichever renews it first.
  */
 const CUT_FRAME_MS = 8;
+/**
+ * Longest a tile ready to take over waits for its water's cut into its ground, ms (see
+ * `holdForCut`): then it shows uncut, as every tile did before, rather than keep coarser ground
+ * up any longer.
+ */
+const CUT_AHEAD_PATIENCE_MS = 3000;
 /** Added to a layer job's priority outside the view: farther than any ground in it. */
 const OUT_OF_VIEW_PRIORITY = 1e9;
 
@@ -1739,6 +1745,13 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   /** When the current cut budget began, and the cutting it has paid for (see CUT_BUDGET_MS). */
   private cutWindowStart = Number.NEGATIVE_INFINITY;
   private cutWindowSpent = 0;
+  /**
+   * Tiles ready to take over but for their water's cut into their ground, by key: when each began
+   * to wait (see `holdForCut`). They are cut ahead, hidden, while the ground they replace stays.
+   */
+  private cutAhead = new Map<string, number>();
+  /** Of those, the tiles a cut pass has reached since they began to wait. */
+  private readonly cutAheadReached = new Set<string>();
   /**
    * A visibility pass requested by a publication. A fast flight publishes dozens of tiles and
    * layers in one admission flush, and each ran the whole pass (the selection against displayed
@@ -3037,6 +3050,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     this.queue = [];
     this.aheadQueue = [];
     this.ahead.clear();
+    this.cutAhead.clear();
+    this.cutAheadReached.clear();
     this.groundCutouts.dispose();
     this.layerFades.dispose();
     for (const key of [...this.resident.keys()]) this.evict(key);
@@ -3425,6 +3440,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     if (!this.visibilityQueued || this.disposed) return;
     this.updateVisibility();
     this.evictUnused();
+    // The last tile held for its cut may have taken over.
+    this.resolveIdleIfNeeded();
   }
 
   /**
@@ -3594,11 +3611,17 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     // intermediate fallbacks when a selected leaf is missing or still loading.
     this.replacementTiles = this.withoutCoveredDescendants(candidates);
     const prepared = new Set<string>();
+    const cutAhead = new Map<string, number>();
     for (const key of this.replacementTiles) {
       const tile = this.resident.get(key) as ResidentTile;
       // Or taking over out of view, as it is, from detail memory can no longer hold.
-      if (previousDisplayed.has(key) || this.layersReady(tile) || this.relieved.has(key)) {
+      if (previousDisplayed.has(key) || this.relieved.has(key)) {
         prepared.add(key);
+        continue;
+      }
+      if (this.layersReady(tile)) {
+        if (!this.holdForCut(key, tile, previousTiles, placeholders, prepared, cutAhead))
+          prepared.add(key);
         continue;
       }
       // Nothing left to wait for but layers that have given up (their retries are spent).
@@ -3625,6 +3648,11 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       // then publish water immediately and other enabled layers together once they settle.
       if (!retained) prepared.add(key);
     }
+    // Tiles newly held for their cut need a cut pass, which this pass ends with (cutGround).
+    for (const key of cutAhead.keys()) if (!this.cutAhead.has(key)) this.cutoutsDirty = true;
+    for (const key of this.cutAheadReached)
+      if (!cutAhead.has(key)) this.cutAheadReached.delete(key);
+    this.cutAhead = cutAhead;
     // A retained parent suppresses every replacement beneath it until all siblings are ready.
     const displayed = this.withoutCoveredDescendants(prepared);
     this.displayed = displayed;
@@ -3788,6 +3816,95 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         return true;
     }
     return false;
+  }
+
+  /**
+   * Whether `tile`, ready to take over, waits for its water to be cut into its ground: then the
+   * ground on screen over it stays (added to `prepared`), and it joins `held`, with when it began
+   * to wait.
+   *
+   * A tile's water cuts only its own ground and land cover (markTerrainGroundCutScope), and only
+   * ground on screen used to be cut: a tile took over with its land cover whole, and over a coast
+   * that land cover stood above its water, green patches across the bay, until its cut came, a
+   * median 0.9 s and up to 11 s on a flight across Elliott Bay, behind the cuts before it. Held, the
+   * tile is cut while hidden (cutGround's `ahead`) and takes over once the cut is in, or after
+   * CUT_AHEAD_PATIENCE_MS. Only tiles with water of their own wait, and only while something on
+   * screen stays over them (never a placeholder for far finer ground): unvisited ground shows at
+   * once, as before.
+   */
+  private holdForCut(
+    key: string,
+    tile: ResidentTile,
+    previousTiles: ReadonlyArray<{ key: string; address: TerrainPyramidTileAddress }>,
+    placeholders: ReadonlySet<string>,
+    prepared: Set<string>,
+    held: Map<string, number>,
+  ): boolean {
+    if (!this.showsOwnWater(tile)) return false;
+    const now = this.clock();
+    const since = this.cutAhead.get(key) ?? now;
+    if (now - since >= CUT_AHEAD_PATIENCE_MS) return false;
+    if (this.cutAheadReached.has(key) && !this.groundCutouts.cutPending(tile.object)) return false;
+    let retained = false;
+    for (const { key: previousKey, address } of previousTiles) {
+      if (placeholders.has(previousKey) || !pyramidAddressesOverlap(tile.address, address))
+        continue;
+      prepared.add(previousKey);
+      retained = true;
+    }
+    if (retained) held.set(key, since);
+    return retained;
+  }
+
+  /** Whether `tile` has water of its own to show, which cuts its ground and land cover. */
+  private showsOwnWater(tile: ResidentTile): boolean {
+    for (const id of tile.layers.keys()) {
+      const layer = this.layerById.get(id);
+      if (
+        layer?.category === 'hydrology' &&
+        this.layerVisibility.get(id) === true &&
+        this.layerEligible(layer, tile.address.level)
+      )
+        return true;
+    }
+    return false;
+  }
+
+  /**
+   * The hidden objects a cut pass treats as shown, for the tiles held for their cut: each tile, its
+   * surface and the layers it will show. Undefined when none is held.
+   */
+  private cutAheadObjects(): Set<THREE.Object3D> | undefined {
+    if (this.cutAhead.size === 0) return undefined;
+    const objects = new Set<THREE.Object3D>();
+    for (const key of this.cutAhead.keys()) {
+      const tile = this.resident.get(key);
+      if (tile === undefined) continue;
+      objects.add(tile.object);
+      objects.add(tile.surface);
+      for (const [id, object] of tile.layers) {
+        const layer = this.layerById.get(id);
+        if (
+          layer !== undefined &&
+          this.layerVisibility.get(id) === true &&
+          this.layerEligible(layer, tile.address.level)
+        )
+          objects.add(object);
+      }
+    }
+    return objects;
+  }
+
+  /** After a cut pass that reached the held tiles: those now cut take over in another pass. */
+  private reachCutAhead(): void {
+    let cut = false;
+    for (const key of this.cutAhead.keys()) {
+      const tile = this.resident.get(key);
+      if (tile === undefined) continue;
+      this.cutAheadReached.add(key);
+      if (!this.groundCutouts.cutPending(tile.object)) cut = true;
+    }
+    if (cut) this.requestVisibility();
   }
 
   /** Publish independent layers on their own; retain atomic detail and coverage during handoffs. */
@@ -4028,12 +4145,14 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     // sliver left would still cut a whole slice and gather every opening first.
     if (this.cutoutsDirty && this.cutWindowSpent <= CUT_BUDGET_MS - 1) {
       this.cutoutsDirty = false;
-      if (this.groundCutouts.update(this.object, CUT_BUDGET_MS - this.cutWindowSpent))
+      const ahead = this.cutAheadObjects();
+      if (this.groundCutouts.update(this.object, CUT_BUDGET_MS - this.cutWindowSpent, ahead))
         this.trackChangedAllocations(this.groundCutouts.changedMeshes);
       // The rest follow in later frames, a budget at a time; a pass requested now would only
       // run in this same task.
       if (this.groundCutouts.pending) this.cutoutsDirty = true;
       this.cutWindowSpent += performance.now() - now;
+      if (ahead !== undefined) this.reachCutAhead();
     }
   }
 
@@ -4855,6 +4974,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     return (
       this.pending.size === 0 &&
       this.pendingLayers.size === 0 &&
+      // Ready ground still held for its cut has yet to show (see holdForCut).
+      this.cutAhead.size === 0 &&
       this.queue.length === 0 &&
       this.retries.scheduledRetries() === 0 &&
       this.layerRetries.scheduledRetries() === 0 &&

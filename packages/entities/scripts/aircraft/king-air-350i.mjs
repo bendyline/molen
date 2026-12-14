@@ -4,7 +4,7 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { smoothSurface } from '../surface-normals.mjs';
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead, cockpitLiner } from './cockpit-fit.mjs';
+import { cockpitBulkhead, cockpitLiner, dashboardCover } from './cockpit-fit.mjs';
 import {
   bar,
   contour,
@@ -1767,36 +1767,10 @@ function kingAirCockpit(root, m) {
   liner(1.73, 2.795, 1.218, 1.24, 9, 1);
   liner(1.73, 2.795, 2.5, 2.66, 9, 3);
   liner(0.84, 2.795, 1.07, 1.218, 16, 2, m.dark);
-  const base = [
-      [0, 2.23],
-      [0.39, 2.205],
-      [0.5915, 2.07],
-      [0.65, 1.886],
-    ],
-    baseY = (x) => {
-      const ax = Math.abs(x);
-      for (let i = 0; i < base.length - 1; i++)
-        if (ax <= base[i + 1][0])
-          return (
-            base[i][1] +
-            ((base[i + 1][1] - base[i][1]) * (ax - base[i][0])) / (base[i + 1][0] - base[i][0])
-          );
-      return base.at(-1)[1];
-    };
   const shield = edge.filter((p) => p[1] > 2.12).map((p) => [p[0], p[1] - 0.01, 2.92]);
-  for (let i = 0; i < shield.length - 1; i++) {
-    const a = shield[i],
-      b = shield[i + 1];
-    quad(
-      d,
-      a,
-      b,
-      [b[0], baseY(b[0]) - 0.012, 3.245],
-      [a[0], baseY(a[0]) - 0.012, 3.245],
-      black,
-      [0, 1, 0],
-    );
-  }
+  // Include both shoulder corners even where the shield itself has a straight run.
+  const sill = m.windshieldFrame.slice(9).map(([x, y, z]) => [x * 0.985, y - 0.009, z - 0.008]);
+  dashboardCover(d, shield, sill, black);
   d.finish();
   // Where the 350's remaining controls are: the parking brake T-handle under the pilot's
   // subpanel, the battery switch at the head of the master switch gang (both generators beside

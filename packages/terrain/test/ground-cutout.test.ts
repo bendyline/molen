@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   cutTerrainGroundRequest,
   isTerrainGroundDrape,
+  markTerrainGroundCutScope,
   markTerrainGroundSurface,
   markTerrainPavementSurface,
   markTerrainTileSurface,
@@ -629,6 +630,170 @@ describe('model-owned ground openings', () => {
     expect(small.ground.geometry).not.toBe(grid);
     expect(landings).toHaveLength(0);
     unsent.dispose();
+  });
+  it('cuts a hidden tile ahead with its own openings, away, so the cut stands when it shows', async () => {
+    // A streamed tile about to take over: hidden, with its ground and its water layer.
+    const root = new THREE.Group(),
+      tile = new THREE.Group(),
+      layer = new THREE.Group(),
+      water = new THREE.Group(),
+      ground = new THREE.Mesh(plane());
+    markTerrainGroundCutScope(tile);
+    markTerrainGroundSurface(ground);
+    setTerrainGroundCutout(water, square, undefined, { withinScope: true });
+    layer.add(water);
+    tile.add(ground, layer);
+    // Ground on screen beside it, of another scope: the tile's water never reaches it.
+    const beside = new THREE.Mesh(plane());
+    markTerrainGroundSurface(beside);
+    root.add(tile, beside);
+    tile.visible = false;
+    layer.visible = false;
+    const source = ground.geometry,
+      besideSource = beside.geometry;
+    const landings: Array<() => void> = [];
+    const cut: TerrainGroundCutter = (request) =>
+      new Promise((resolve) => {
+        const copy = structuredClone(request) as TerrainGroundCutRequest;
+        landings.push(() => {
+          const { result, transfer } = cutTerrainGroundRequest(copy);
+          resolve(structuredClone(result, { transfer }) as TerrainGroundCutResult);
+        });
+      });
+    // The default size limit: ground this small on screen is cut here, never sent.
+    const controller = new TerrainGroundCutoutController({ cut });
+    const ahead = new Set<THREE.Object3D>([tile, layer]);
+    try {
+      // Hidden and not named ahead, nothing is cut and nothing waits.
+      expect(controller.update(root)).toBe(false);
+      expect(controller.cutPending(tile)).toBe(false);
+      expect(landings).toHaveLength(0);
+      // Named ahead, its ground is sent away, small as it is, and waits.
+      controller.update(root, Number.POSITIVE_INFINITY, ahead);
+      expect(landings).toHaveLength(1);
+      expect(controller.cutPending(tile)).toBe(true);
+      expect(ground.geometry).toBe(source);
+      landings.shift()?.();
+      await new Promise((done) => setTimeout(done, 0));
+      expect(controller.update(root, Number.POSITIVE_INFINITY, ahead)).toBe(true);
+      expect(controller.cutPending(tile)).toBe(false);
+      expect(area(ground.geometry)).toBeCloseTo(84, 5);
+      expect(beside.geometry).toBe(besideSource);
+      // Shown, the same openings reach it: the cut stands, made once.
+      const made = ground.geometry;
+      tile.visible = true;
+      layer.visible = true;
+      expect(controller.update(root)).toBe(false);
+      expect(ground.geometry).toBe(made);
+      expect(beside.geometry).toBe(besideSource);
+      expect(landings).toHaveLength(0);
+    } finally {
+      controller.dispose();
+      source.dispose();
+      besideSource.dispose();
+    }
+  });
+  it('opens no ground ahead for a model in a hidden tile, which would reach ground on screen', () => {
+    const root = new THREE.Group(),
+      tile = new THREE.Group(),
+      layer = new THREE.Group(),
+      landmark = new THREE.Group(),
+      ground = new THREE.Mesh(plane()),
+      shown = new THREE.Mesh(plane());
+    markTerrainGroundCutScope(tile);
+    markTerrainGroundSurface(ground);
+    markTerrainGroundSurface(shown);
+    // A model's opening (not kept to its scope) reaches any ground it overlaps once shown.
+    setTerrainGroundCutout(landmark, square);
+    layer.add(landmark);
+    tile.add(ground, layer);
+    root.add(tile, shown);
+    tile.visible = false;
+    layer.visible = false;
+    const sources = [ground.geometry, shown.geometry];
+    const controller = new TerrainGroundCutoutController();
+    try {
+      controller.update(root, Number.POSITIVE_INFINITY, new Set([tile, layer]));
+      expect(ground.geometry).toBe(sources[0]);
+      expect(shown.geometry).toBe(sources[1]);
+      expect(controller.cutPending(tile)).toBe(false);
+      tile.visible = true;
+      layer.visible = true;
+      controller.update(root);
+      expect(area(ground.geometry)).toBeCloseTo(84, 5);
+      expect(area(shown.geometry)).toBeCloseTo(84, 5);
+    } finally {
+      controller.dispose();
+      for (const geometry of sources) geometry.dispose();
+    }
+  });
+  it('still decides ground cut ahead when cuts on screen spend the whole budget', () => {
+    const root = new THREE.Group(),
+      shown = new THREE.Mesh(plane()),
+      opening = new THREE.Group(),
+      tile = new THREE.Group(),
+      layer = new THREE.Group(),
+      water = new THREE.Group(),
+      ground = new THREE.Mesh(plane());
+    markTerrainGroundSurface(shown);
+    setTerrainGroundCutout(opening, square);
+    markTerrainGroundCutScope(tile);
+    markTerrainGroundSurface(ground);
+    setTerrainGroundCutout(water, square, undefined, { withinScope: true });
+    layer.add(water);
+    tile.add(ground, layer);
+    tile.position.x = 40;
+    root.add(shown, opening, tile);
+    tile.visible = false;
+    layer.visible = false;
+    const sources = [shown.geometry, ground.geometry];
+    let sent = 0;
+    const cut: TerrainGroundCutter = () => {
+      sent++;
+      return new Promise(() => {});
+    };
+    let now = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => (now += 0.01));
+    const controller = new TerrainGroundCutoutController({ cut });
+    try {
+      // A budget of nothing: the cut on screen takes it all, and the tile waiting to show is
+      // still sent away in the same pass.
+      controller.update(root, 0, new Set([tile, layer]));
+      expect(shown.geometry).not.toBe(sources[0]);
+      expect(sent).toBe(1);
+      expect(controller.cutPending(tile)).toBe(true);
+    } finally {
+      clock.mockRestore();
+      controller.dispose();
+      for (const geometry of sources) geometry.dispose();
+    }
+  });
+  it('says which scopes still wait for a cut a pass ran out of time for', () => {
+    const root = new THREE.Group(),
+      scopes = [new THREE.Group(), new THREE.Group()];
+    let now = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => (now += 0.01));
+    const controller = new TerrainGroundCutoutController();
+    try {
+      for (const [index, scope] of scopes.entries()) {
+        const ground = new THREE.Mesh(plane()),
+          water = new THREE.Group();
+        markTerrainGroundCutScope(scope);
+        markTerrainGroundSurface(ground);
+        setTerrainGroundCutout(water, square, undefined, { withinScope: true });
+        scope.position.x = index * 20;
+        scope.add(ground, water);
+        root.add(scope);
+      }
+      // A budget of nothing: the first cut is made, the second waits for a later pass.
+      controller.update(root, 0);
+      expect(scopes.map((scope) => controller.cutPending(scope))).toEqual([false, true]);
+      controller.update(root, 0);
+      expect(scopes.map((scope) => controller.cutPending(scope))).toEqual([false, false]);
+    } finally {
+      clock.mockRestore();
+      controller.dispose();
+    }
   });
   it('spends at most its budget on cuts after the first, finishing in later updates', () => {
     const root = new THREE.Group(),

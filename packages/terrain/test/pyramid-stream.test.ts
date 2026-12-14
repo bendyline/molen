@@ -7,8 +7,11 @@ import {
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  cutTerrainGroundRequest,
   setTerrainGroundCutout,
   TerrainGroundCutoutController,
+  type TerrainGroundCutRequest,
+  type TerrainGroundCutResult,
   terrainGroundSourceGeometry,
 } from '../src/ground-cutout';
 import { Heightfield } from '../src/heightfield';
@@ -3378,6 +3381,157 @@ describe('screen-space terrain pyramid', () => {
     } finally {
       stream.dispose();
       for (const finish of pending.values()) finish();
+    }
+  });
+
+  it('keeps the parent on screen while its replacements are cut by their own water, then hands over', async () => {
+    // Shown before their cut, the children's ground stood whole over their water until it came:
+    // green land cover in the bay for up to seconds on a flight across Elliott Bay.
+    const d = descriptor({ maxLevel: 1 });
+    const requests: Array<{
+      request: TerrainGroundCutRequest;
+      resolve: (result: TerrainGroundCutResult) => void;
+    }> = [];
+    const now = 0;
+    const source: TerrainPyramidHeightSource = {
+      load: async (address) => flatTile(d, address),
+      cutGround: (request) =>
+        new Promise((resolve) =>
+          requests.push({ request: structuredClone(request) as TerrainGroundCutRequest, resolve }),
+        ),
+    };
+    const stream = createTerrainPyramidStream(d, source, {
+      initialView: VIEW,
+      now: () => now,
+      maxScreenSpaceError: 10_000,
+      viewDistance: 100,
+      maxSelectedTiles: 8,
+      maxResidentTiles: 16,
+      maxConcurrentLoads: 4,
+      maxConcurrentLayerLoads: 8,
+      layers: [
+        {
+          id: 'water',
+          category: 'hydrology',
+          createTile() {
+            const group = new THREE.Group();
+            const owner = new THREE.Object3D();
+            setTerrainGroundCutout(
+              owner,
+              [
+                [1, 1],
+                [3, 1],
+                [3, 3],
+                [1, 3],
+              ],
+              undefined,
+              { withinScope: true },
+            );
+            group.add(owner);
+            return group;
+          },
+        },
+      ],
+    });
+    const land = async (): Promise<void> => {
+      for (const { request, resolve } of requests.splice(0)) {
+        const { result, transfer } = cutTerrainGroundRequest(request);
+        resolve(structuredClone(result, { transfer }) as TerrainGroundCutResult);
+      }
+      await new Promise((done) => setTimeout(done, 0));
+      stream.updateTransitions();
+      await Promise.resolve();
+    };
+    const cut = (key: string): boolean => {
+      const surface = stream.object.getObjectByName(`surface:${key}`) as THREE.Mesh | undefined;
+      return surface !== undefined && surface.geometry !== terrainGroundSourceGeometry(surface);
+    };
+    const children = ['1/0/0', '1/0/1', '1/1/0', '1/1/1'];
+    try {
+      await stream.whenIdle();
+      await land();
+      expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);
+      // The children arrive, ready but for their cut: sent away while the parent stays.
+      stream.setBudget({ maxScreenSpaceError: 1 });
+      await vi.waitFor(() => expect(requests.length).toBeGreaterThanOrEqual(4));
+      expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);
+      expect(drawn(stream, 'layer:water:0/0/0')).toBe(true);
+      for (const key of children) expect(drawn(stream, `surface:${key}`)).toBe(false);
+      // In, they take over already cut, and their cuts stand.
+      await land();
+      await vi.waitFor(() =>
+        expect(stream.displayedTiles().map(terrainPyramidTileKey).sort()).toEqual(children),
+      );
+      for (const key of children) expect(cut(key)).toBe(true);
+      for (let frame = 0; frame < 4; frame++) stream.update(VIEW);
+      expect(requests).toHaveLength(0);
+      for (const key of children) expect(cut(key)).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('shows a ready tile uncut once its cut has kept it waiting past patience', async () => {
+    const d = descriptor({ maxLevel: 1 });
+    let now = 0;
+    let sent = 0;
+    const source: TerrainPyramidHeightSource = {
+      load: async (address) => flatTile(d, address),
+      // A cutter that never answers.
+      cutGround: () => {
+        sent++;
+        return new Promise(() => {});
+      },
+    };
+    const stream = createTerrainPyramidStream(d, source, {
+      initialView: VIEW,
+      now: () => now,
+      maxScreenSpaceError: 10_000,
+      viewDistance: 100,
+      maxSelectedTiles: 8,
+      maxResidentTiles: 16,
+      maxConcurrentLoads: 4,
+      maxConcurrentLayerLoads: 8,
+      layers: [
+        {
+          id: 'water',
+          category: 'hydrology',
+          createTile({ address }) {
+            const group = new THREE.Group();
+            // Only the children have water: the parent shows at once and is cut here.
+            if (address.level === 1) {
+              const owner = new THREE.Object3D();
+              setTerrainGroundCutout(
+                owner,
+                [
+                  [1, 1],
+                  [3, 1],
+                  [3, 3],
+                  [1, 3],
+                ],
+                undefined,
+                { withinScope: true },
+              );
+              group.add(owner);
+            }
+            return group;
+          },
+        },
+      ],
+    });
+    const children = ['1/0/0', '1/0/1', '1/1/0', '1/1/1'];
+    try {
+      await stream.whenIdle();
+      stream.setBudget({ maxScreenSpaceError: 1 });
+      await vi.waitFor(() => expect(sent).toBeGreaterThanOrEqual(4));
+      now += 2_000;
+      stream.update(VIEW);
+      expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);
+      now += 1_500;
+      stream.update(VIEW);
+      expect(stream.displayedTiles().map(terrainPyramidTileKey).sort()).toEqual(children);
+    } finally {
+      stream.dispose();
     }
   });
 

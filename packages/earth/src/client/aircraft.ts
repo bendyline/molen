@@ -267,8 +267,18 @@ export interface EarthFlightStatus {
 export interface EarthFlightHold {
   /** Compass heading of the nose, radians (0 north, PI/2 east), as `EarthFlightStatus.heading`. */
   heading: number;
-  /** Height above the ground, meters, as `EarthFlightStatus.altitudeAGL`. */
+  /**
+   * Height above the ground, meters, as `EarthFlightStatus.altitudeAGL`. With `altitude`, the
+   * least room it keeps over the ground ahead instead.
+   */
   height: number;
+  /**
+   * Meters above sea level to hold instead of a height over the ground: level over hills and
+   * valleys, climbing by the ground only where the ground ahead comes within `height` of it. A
+   * height over the ground follows the ground up a mountainside at the airplane's best climb, too
+   * slow for a peak that rises 600 m in a kilometre; an altitude flies past it at the summit's level.
+   */
+  altitude?: number;
 }
 
 /** Stick travel, 0..1, that takes the airplane back from its autopilot. */
@@ -277,6 +287,8 @@ const AUTOPILOT_OVERRIDE = 0.25;
 const AUTOPILOT_LOOK_AHEAD = [1.5, 3, 4.5, 6] as const;
 /** The lowest height above the ground an autopilot will hold, meters. */
 const AUTOPILOT_FLOOR = 30;
+/** The room an altitude keeps over the ground ahead by default, meters. */
+const AUTOPILOT_ALTITUDE_ROOM = 60;
 
 /** One frame of pilot intent. Axes are -1..1; switches are presses since the last frame. */
 export interface EarthPilotControls {
@@ -370,7 +382,9 @@ export class EarthAircraft {
   private readonly standing = new Map<string, { x: number; z: number; ground: number }>();
   private controls: AircraftInputData = { ...IDLE_AIRCRAFT_INPUT };
   /** The autopilot's hold and the aircraft it flies: it ends when the pilot is in another. */
-  private hold: { id: string; target: AircraftAutopilotTarget } | undefined;
+  private hold:
+    | { id: string; target: AircraftAutopilotTarget; altitude?: number | undefined }
+    | undefined;
   /** Works the flown aircraft's light switches; see `EarthAircraftOptions.autoLights`. */
   private readonly lightCrew: AircraftLightCrew;
   /** Artificial-light factor, 0 by day to 1 at night (`setNightFactor`). */
@@ -586,6 +600,7 @@ export class EarthAircraft {
     return {
       heading: (((Math.PI - hold.target.heading) % turn) + turn) % turn,
       height: hold.target.height,
+      ...(hold.altitude !== undefined ? { altitude: hold.altitude } : {}),
     };
   }
 
@@ -617,12 +632,18 @@ export class EarthAircraft {
         : 'The autopilot takes over in the air';
       return false;
     }
+    const altitude =
+      hold.altitude !== undefined && Number.isFinite(hold.altitude) ? hold.altitude : undefined;
     this.hold = {
       id,
       target: {
         heading: hold.heading !== undefined ? Math.PI - hold.heading : state.yaw,
-        height: Math.max(AUTOPILOT_FLOOR, hold.height ?? state.altitudeAGL),
+        height: Math.max(
+          AUTOPILOT_FLOOR,
+          hold.height ?? (altitude !== undefined ? AUTOPILOT_ALTITUDE_ROOM : state.altitudeAGL),
+        ),
       },
+      ...(altitude !== undefined ? { altitude } : {}),
     };
     this.message = '';
     return true;
@@ -669,6 +690,14 @@ export class EarthAircraft {
         if (ground !== undefined) clearance = Math.min(clearance, t.pos[1] - ground);
       }
     }
+    // An altitude is flown level while the ground ahead leaves room under it; nearer, the
+    // ground's own rule climbs it away.
+    if (hold.altitude !== undefined && t && clearance >= hold.target.height)
+      return aircraftAutopilot(
+        state,
+        { heading: hold.target.heading, height: hold.altitude },
+        { clearance: t.pos[1] },
+      );
     return aircraftAutopilot(state, hold.target, { clearance });
   }
 

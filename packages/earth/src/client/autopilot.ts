@@ -15,8 +15,17 @@
  * ambient network's road lanes, keeping to the street it is on where it goes straight on), steering
  * toward a point a little ahead on the lane (pure pursuit, the point farther ahead the faster it
  * goes) and holding a speed, slower through a turn. The car's physics stays the car's: this only
- * works the pedals and the wheel. It does not stop for traffic or signals: a host filming a drive
- * picks quiet streets or turns traffic down.
+ * works the pedals and the wheel. Given a way to see the traffic (`DriveAutopilotTraffic`), it
+ * keeps its distance from the cars ahead in its lane, slowing behind them and stopping where they
+ * stop, so it waits in a queue at a red light; it does not see the signals themselves, so first at
+ * a red light it drives on.
+ *
+ * At a boat's helm (`BoatAutopilot`): there are no lanes on water, so it reads the water itself.
+ * A few times a second it looks along a fan of ways ahead and takes the one with the most open
+ * water in it, leaning to straight on, so it follows the canal, river or channel it is in round
+ * its bends and goes straight over a crossing. On a straight reach it keeps to the middle. It
+ * slows where the water ahead runs out and, boxed in, stops and turns toward open water. It reads
+ * only the drawn water: moored boats, piers and bridge piers are not in it.
  *
  * In an aircraft the autopilot is the airplane's (`EarthAircraft.engageAutopilot`).
  */
@@ -122,6 +131,15 @@ const FULL_LOCK = 0.55;
 /** Meters ahead along the lane the car steers at, at least. */
 const AIM_AHEAD = 12;
 
+/**
+ * Whether anything (traffic) stands in the car's way between `near` and `far` meters ahead of its
+ * front, across a lane's width.
+ */
+export type DriveAutopilotTraffic = (near: number, far: number) => boolean;
+/** Meters ahead of its front the car stops for, slows to a crawl for, and eases off for. */
+const STOP_GAP = 7;
+const CRAWL_GAP = 14;
+
 export class DriveAutopilot {
   private network: TransportNetwork | undefined;
   private follower: LaneFollower | undefined;
@@ -139,6 +157,7 @@ export class DriveAutopilot {
     network: TransportNetwork | undefined,
     car: DriveAutopilotCar,
     dt: number,
+    traffic?: DriveAutopilotTraffic,
   ): DriveAutopilotInput {
     if (network !== this.network) {
       this.network = network;
@@ -157,13 +176,195 @@ export class DriveAutopilot {
     const angle = Math.atan2(ax * right[0] + az * right[1], ax * forward[0] + az * forward[1]);
     const steering = Math.max(-1, Math.min(1, angle / FULL_LOCK));
     // Slower through a turn: at full lock, about a third of the speed.
-    const target = this.speed * Math.max(0.35, 1 - Math.abs(angle) * 1.2);
+    let target = this.speed * Math.max(0.35, 1 - Math.abs(angle) * 1.2);
+    // Behind traffic: stopped close up, at a crawl a little farther, easing off within the
+    // distance it takes to stop from the speed it has.
+    if (traffic !== undefined) {
+      const ease = Math.max(CRAWL_GAP + 6, car.speed * 2.5);
+      if (traffic(0, STOP_GAP)) target = 0;
+      else if (traffic(STOP_GAP, CRAWL_GAP)) target = Math.min(target, 2);
+      else if (traffic(CRAWL_GAP, ease)) target = Math.min(target, Math.max(4, car.speed * 0.6));
+    }
     const gap = target - car.speed;
     return {
-      throttle: Math.max(0, Math.min(1, gap * 0.25)),
+      throttle: target === 0 ? 0 : Math.max(0, Math.min(1, gap * 0.25)),
       steering,
-      brake: gap < -2.5,
+      brake: gap < -2.5 || (target === 0 && car.speed > 0.3),
       driving: true,
     };
+  }
+}
+
+/**
+ * The water a boat's autopilot reads, as `EarthWater.sample` answers it: the surface where there
+ * is water, `null` on dry land, `undefined` where nothing has streamed yet.
+ */
+export type BoatAutopilotWater = (x: number, z: number) => { height: number } | null | undefined;
+
+/** Where the boat is (as {@link DriveAutopilotCar}), and how wide it is, meters. */
+export interface BoatAutopilotBoat extends DriveAutopilotCar {
+  beam?: number;
+}
+
+/** The speed a boat holds by default, m/s (about 9 knots). */
+export const BOAT_AUTOPILOT_SPEED = 4.5;
+/** Seconds between looks at the water ahead. */
+const BOAT_SCAN_SECONDS = 0.25;
+/** The fan of ways it looks along: this far either side of the bow, in these steps, radians. */
+const BOAT_FAN = (95 * Math.PI) / 180;
+const BOAT_FAN_STEP = (2.5 * Math.PI) / 180;
+/** Meters between the points read along a way, and the side of a cell of the water it remembers. */
+const BOAT_STEP = 3;
+const BOAT_CELL = 3;
+/** What a degree of turn costs a way, meters of open water, and a change of mind. */
+const BOAT_TURN_COST = 0.15;
+const BOAT_CHANGE_COST = 0.08;
+/** The helm angle off the bow, radians, that is full rudder. */
+const BOAT_FULL_LOCK = 0.6;
+/** Open water shorter than this ahead and the boat is boxed in, meters. */
+const BOAT_BOXED = 8;
+/** Cells of water remembered before the memory is cleared. */
+const BOAT_MEMORY = 40_000;
+
+export class BoatAutopilot {
+  /** The speed to hold, m/s. */
+  speed: number = BOAT_AUTOPILOT_SPEED;
+  /** The compass heading aimed at, from the last look. */
+  private aim: number | undefined;
+  /** Open water along the aim, meters. */
+  private open = Number.POSITIVE_INFINITY;
+  private since = Number.POSITIVE_INFINITY;
+  private boxed = false;
+  /** Water (1) and land (0) by cell: water does not move, and the boat reads the same cells again. */
+  private readonly cells = new Map<string, number>();
+  private water: BoatAutopilotWater | undefined;
+
+  /** Forget the way and the water: the next step looks again from where the boat is. */
+  reset(): void {
+    this.aim = undefined;
+    this.open = Number.POSITIVE_INFINITY;
+    this.since = Number.POSITIVE_INFINITY;
+    this.boxed = false;
+    this.cells.clear();
+  }
+
+  /** One frame at the helm: see the file comment. */
+  step(water: BoatAutopilotWater, boat: BoatAutopilotBoat, dt: number): DriveAutopilotInput {
+    if (water !== this.water) {
+      this.water = water;
+      this.cells.clear();
+    }
+    this.since += Math.max(0, dt);
+    if (this.aim === undefined || this.since >= BOAT_SCAN_SECONDS) {
+      this.since = 0;
+      this.look(boat);
+    }
+    const aim = this.aim;
+    if (aim === undefined) return { throttle: 0, steering: 0, brake: true, driving: false };
+    const off = wrapAngle(aim - boat.heading);
+    const steering = Math.max(-1, Math.min(1, off / BOAT_FULL_LOCK));
+    if (this.boxed) {
+      // Stopped, then round toward open water on a little power (the wash turns the hull).
+      if (Math.abs(boat.speed) > 0.8) return { throttle: 0, steering, brake: true, driving: true };
+      return { throttle: 0.3, steering: Math.sign(off) || 1, brake: false, driving: true };
+    }
+    // Slower where the open water ahead runs short, and through a turn.
+    const room = Math.max(0.3, Math.min(1, this.open / Math.max(20, this.speed * 7)));
+    const target = this.speed * room * Math.max(0.4, 1 - Math.abs(off) * 0.9);
+    const gap = target - boat.speed;
+    return {
+      throttle: Math.max(0, Math.min(1, 0.35 + gap * 0.3)),
+      steering,
+      // A boat has no brakes: this is reverse thrust, for a boat well over its speed.
+      brake: gap < -1.5,
+      driving: true,
+    };
+  }
+
+  /**
+   * Look along the fan ahead (all round when boxed in) and choose the way: the ray with the most
+   * open water for the least turn, then the middle of the open sector around it. The middle of the
+   * open sector lies along the channel and toward its middle, so a boat off to one side of a
+   * straight reach heads back in, and round a bend it aims round it.
+   */
+  private look(boat: BoatAutopilotBoat): void {
+    const reach = Math.min(120, Math.max(45, Math.abs(boat.speed) * 9 + 30));
+    const side = (boat.beam ?? 3) / 2 + 1.5;
+    const previous = this.aim !== undefined ? wrapAngle(this.aim - boat.heading) : 0;
+    const rays: { angle: number; open: number }[] = [];
+    for (let angle = -BOAT_FAN; angle <= BOAT_FAN + 1e-6; angle += BOAT_FAN_STEP)
+      rays.push({ angle, open: this.openWater(boat, boat.heading + angle, reach, side) });
+    let best = -1;
+    let bestScore = Number.NEGATIVE_INFINITY;
+    for (const [i, ray] of rays.entries()) {
+      const score =
+        ray.open -
+        BOAT_TURN_COST * Math.abs((ray.angle * 180) / Math.PI) -
+        BOAT_CHANGE_COST * Math.abs(((ray.angle - previous) * 180) / Math.PI);
+      if (score > bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    }
+    const chosen = rays[best];
+    if (chosen === undefined || chosen.open < BOAT_BOXED) {
+      // Nothing ahead: every way round, the most open water first.
+      let round: { angle: number; open: number } | undefined;
+      for (let angle = -Math.PI; angle < Math.PI; angle += BOAT_FAN_STEP * 2) {
+        const open = this.openWater(boat, boat.heading + angle, reach, side);
+        if (round === undefined || open > round.open) round = { angle, open };
+      }
+      if (round === undefined || round.open < BOAT_BOXED) {
+        this.aim = undefined;
+        this.boxed = false;
+        return;
+      }
+      this.boxed = true;
+      this.aim = boat.heading + round.angle;
+      this.open = round.open;
+      return;
+    }
+    this.boxed = false;
+    let lo = best;
+    let hi = best;
+    const floor = chosen.open * 0.9;
+    while (lo > 0 && (rays[lo - 1]?.open ?? 0) >= floor) lo--;
+    while (hi < rays.length - 1 && (rays[hi + 1]?.open ?? 0) >= floor) hi++;
+    const angle =
+      ((rays[lo] as { angle: number }).angle + (rays[hi] as { angle: number }).angle) / 2;
+    this.aim = boat.heading + angle;
+    this.open = chosen.open;
+  }
+
+  /** Meters of water along `heading` from the boat, `side` meters clear either side of the way. */
+  private openWater(boat: BoatAutopilotBoat, heading: number, reach: number, side: number): number {
+    const fx = Math.sin(heading);
+    const fz = -Math.cos(heading);
+    // From a step ahead of the boat's middle: the boat's own spot is water.
+    for (let s = BOAT_STEP; s <= reach; s += BOAT_STEP) {
+      const x = boat.x + fx * s;
+      const z = boat.z + fz * s;
+      if (
+        !this.wet(x, z) ||
+        !this.wet(x + fz * -side, z + fx * side) ||
+        !this.wet(x - fz * -side, z - fx * side)
+      )
+        return Math.max(0, s - BOAT_STEP);
+    }
+    return reach;
+  }
+
+  /** Water at X/Z, remembered by cell; land and water not yet streamed both say no. */
+  private wet(x: number, z: number): boolean {
+    const ix = Math.floor(x / BOAT_CELL);
+    const iz = Math.floor(z / BOAT_CELL);
+    const key = `${ix},${iz}`;
+    const known = this.cells.get(key);
+    if (known !== undefined) return known === 1;
+    const sample = this.water?.((ix + 0.5) * BOAT_CELL, (iz + 0.5) * BOAT_CELL);
+    if (sample === undefined) return false;
+    if (this.cells.size > BOAT_MEMORY) this.cells.clear();
+    this.cells.set(key, sample === null ? 0 : 1);
+    return sample !== null;
   }
 }

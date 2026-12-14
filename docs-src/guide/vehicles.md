@@ -82,7 +82,8 @@ export function setup(world) {
     // A third argument gives the vehicle's height, to tell stacked decks apart.
     groundHeight: (x, z) => 0,
     // Return undefined where terrain is unavailable.
-    // Add canOccupy(position, yaw, spec, entity) for static/dynamic collisions.
+    // Add canOccupy(position, yaw, spec, entity, pitch, roll) for static/dynamic collisions;
+    // pitch and roll (when given) are the road's plane under the wheels: tilt the body with it.
     // Add canExit(position, actor, vehicle) for safe person-sized exits.
   };
   installVehicles(world, environment);
@@ -636,6 +637,9 @@ a choice of route only where tracks really diverge. `nearest(x, z, radius, accep
 starting point by line tags and `tagsAt(pose)` reads a line's tags back.
 
 ### Trains in an Earth view
+
+The Earth view wires all of this up itself when mounted with `trains: true`: see
+[Trains](earth-view.md#trains) for `view.trains`. A host composing its own viewer does it by hand:
 
 `EarthRailNetwork` observes the human-features tiles: wrap the features renderer with
 `observeSemanticTiles(renderer, rail)`. It builds a `TrackNetwork` from their live railway lines

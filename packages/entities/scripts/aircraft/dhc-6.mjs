@@ -2,7 +2,7 @@
  * Hand-authored contours in metres; photo/reference calibration is in reference-review.json.
  */
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead } from './cockpit-fit.mjs';
+import { cockpitBulkhead, dashboardCover } from './cockpit-fit.mjs';
 import {
   bar,
   contour,
@@ -1261,18 +1261,17 @@ function twinOtterCockpit(root, m, sections) {
     [0, 0, 1],
   );
   outline(d, edge.slice(1, 11), 0.026, m.dark, false);
-  // The deep coaming joins the panel arch to the forward windshield sill, concealing
-  // the inside of the nose without blocking the pilot's horizontal sightline.
-  for (const side of [-1, 1])
-    quad(
-      d,
-      [0, 2.284, 5.28],
-      [side * 0.7, 2.18, 5.28],
-      [side * 0.7, 2.3, 5.84],
-      [0, 2.456, 5.84],
-      m.dark,
-      [0, 1, 0],
-    );
+  // Follow the flat centre and both breaks in the lower windscreen rail (ring 3).
+  const sill = sections[3];
+  dashboardCover(
+    d,
+    edge.slice(1, -1),
+    [3, 2, 1, 0, 13, 12, 11].map((j) => {
+      const [x, y] = sill.points[j];
+      return [x * 0.985, y - 0.006, sill.z - 0.009];
+    }),
+    m.dark,
+  );
   d.box([1.46, 0.14, 0.026], [0, 1.81, z - 0.006], face);
   for (const side of [-1, 1]) d.box([0.59, 0.07, 0.026], [side * 0.44, 1.9, z - 0.006], face);
   const sources = {};

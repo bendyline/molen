@@ -133,6 +133,87 @@ describe('Earth number plates', () => {
     visual.dispose();
   });
 
+  it('takes a tailgate plate with the tailgate when it breaks off', () => {
+    const model = car();
+    const visual = createVehicleVisual(model, {
+      visual: { wheelNodes: [], frontWheelNodes: [], paintMaterial: 'vehicle-paint-and-trim' },
+      spec: {
+        length: 4.6,
+        collisionParts: [
+          {
+            id: 'trunk',
+            role: 'panel',
+            center: [0, 1.1, -1.9],
+            probes: [[0, 0.5, -2.3]],
+            radius: 0.22,
+            massFraction: 0.01,
+            breakSpeed: 9,
+            nodes: ['trunk'],
+          },
+        ],
+      },
+    });
+    plates.dress(visual, mounts, { seed: 3, x: -1, z: 0 });
+    const [mesh] = platesIn(visual.object) as [THREE.Mesh];
+    const position = mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
+    const shut = Array.from(position.array as Float32Array);
+    const render = (): void =>
+      mesh.onBeforeRender(
+        undefined as never,
+        undefined as never,
+        undefined as never,
+        mesh.geometry,
+        mesh.material as THREE.Material,
+        null as never,
+      );
+    const vertices = (end: 'front' | 'rear'): THREE.Vector3[] => {
+      const found: THREE.Vector3[] = [];
+      for (let i = 0; i < shut.length; i += 3)
+        if ((shut[i + 2] as number) > 0 === (end === 'front'))
+          found.push(new THREE.Vector3().fromBufferAttribute(position, i / 3));
+      return found;
+    };
+    const centre = (points: THREE.Vector3[]): THREE.Vector3 =>
+      points.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(points.length);
+    const front = vertices('front');
+    const pose = (state: Parameters<typeof visual.update>[5]): void => {
+      visual.update(0, 0, undefined, 0, undefined, state);
+      render();
+    };
+    // Broken off and flying: the plate rides the debris, under it as it was under the tailgate.
+    const broken = { trunk: { integrity: 0, detached: true } };
+    pose({
+      damage: broken,
+      debris: [
+        {
+          part: 'trunk',
+          pos: [6, 1.1, -9],
+          rot: [0, 0, 0, 1],
+          velocity: [0, 0, 0],
+          angularVelocity: [0, 0, 0],
+          age: 1,
+        },
+      ],
+    });
+    const flying = centre(vertices('rear'));
+    expect(flying.x).toBeCloseTo(6, 1);
+    expect(flying.y).toBeCloseTo(1.1 - 0.5, 1);
+    expect(flying.z).toBeCloseTo(-9 - 0.42, 1);
+    expect(vertices('front')).toEqual(front);
+    // Its bounds follow it there.
+    expect(mesh.geometry.boundingSphere?.containsPoint(flying)).toBe(true);
+    // The debris gone: the plate is drawn nowhere (every vertex at one point).
+    pose({ damage: broken });
+    const gone = vertices('rear');
+    expect(gone.every((p) => p.equals(gone[0] as THREE.Vector3))).toBe(true);
+    expect(vertices('front')).toEqual(front);
+    // Repaired: back on the shut tailgate.
+    pose({});
+    for (let i = 0; i < shut.length; i++)
+      expect(position.array[i] as number).toBeCloseTo(shut[i] as number, 5);
+    visual.dispose();
+  });
+
   it('draws the region’s plate: Washington in Washington', () => {
     const visual = visualOf(car());
     plates.dress(visual, mounts, { seed: 11, x: -1, z: 0 });

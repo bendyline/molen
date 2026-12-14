@@ -254,6 +254,21 @@ of which a low flight over Seattle at High finished 48 in 50 seconds at 4 ms a f
 ground it passed waiting for its cut. The worker made some 250 in a minute of the same flight,
 and cutting fell from 7% of the main thread to under 2%.
 
+A tile that refines ground on screen is cut before it shows. A tile's water cuts only its own ground
+and land cover, and the controller cut only ground on screen, so each finer tile over a coast took
+over with its land cover whole, and the land cover stood green above the water until its cut came:
+on a 50-second flight across Elliott Bay at Auto, 180 to 210 meshes, a median 0.9 s each and up
+to 11 s, behind the cuts before them. (A 65-sample grid of land cover against a harbor's water is
+12 to 20 ms of clipping, up to 230 ms, not a few.) Now a tile ready to take over that shows water
+of its own waits, hidden, while the ground it replaces stays on screen: the stream passes it to
+`update` as `ahead`, whose ground is cut by the tile's own openings (never a model's, which would
+reach ground on screen) and always sent away, with half the pass's budget of its own after the
+ground on screen, and it takes over once `cutPending` says its cut is in, or after 3 s
+(`CUT_AHEAD_PATIENCE_MS`). The same flight showed 1 to 3 meshes before their cut; tiles waited a
+median 6 to 9 ms, none past half a second, with the same frame rate and refinement. Without its
+own share, the hidden tiles' ground waited behind a heavy cut on screen made here a slice at a
+time, and on a descent onto Alki Point 28 of 29 waited out their patience.
+
 Earth hosts admit more while frames have time to spare: `createEarthAdmissionGovernor(backend)`
 smooths each frame's main-thread work and, through `earthAdmission`, switches the queue to 8 MiB
 of uploads a frame (and 4 ms of work on WebGL) below 10 ms of work, back to the renderer's

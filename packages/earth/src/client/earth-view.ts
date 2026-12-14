@@ -109,6 +109,7 @@ import { Aircraft, AircraftState } from '@bendyline/molen-kernel/aircraft';
 import {
   Mountable,
   Mounted,
+  Vehicle,
   VehicleState,
   vehicleLocalPoint,
 } from '@bendyline/molen-kernel/vehicles';
@@ -232,7 +233,7 @@ import {
 import { type EarthCredit, earthCredits, regionalEarthAttribution } from './attribution';
 import { createEarthAudio, type EarthAudio, type EarthAudioOptions } from './audio';
 import { EarthAudioTerrain, type EarthAudioTerrainSample } from './audio-terrain';
-import { DriveAutopilot, WalkAutopilot } from './autopilot';
+import { BoatAutopilot, DriveAutopilot, WalkAutopilot } from './autopilot';
 import { type EarthAvatarFrame, figureSwimDepth, seatedPose } from './avatar';
 import { type EarthBuildingSearchSource, findEarthBuildings } from './building-search';
 import {
@@ -352,6 +353,7 @@ import {
   type EarthPrefetchStats,
 } from './prefetch';
 import { createEarthTilePreloader } from './preload';
+import { EarthRailNetwork } from './rail';
 import {
   createRegionalGrass,
   createRegionalGroundColor,
@@ -396,6 +398,13 @@ import {
 } from './stage';
 import type { StageShotSubject } from './stage-shots';
 import { SwimEffects } from './swim-effects';
+import {
+  type EarthTrain,
+  type EarthTrainCar,
+  type EarthTrainKind,
+  type EarthTrainStatus,
+  EarthTrains,
+} from './trains';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
 import {
@@ -452,6 +461,47 @@ export interface EarthObserver {
 }
 
 /** How {@link EarthView.setMode} enters or leaves a vehicle. */
+/** What {@link EarthViewTrains.spawn} is asked for. */
+export interface EarthTrainRequest {
+  /** What train (default `freight`): see {@link EarthTrains.makeUp}. */
+  kind?: EarthTrainKind;
+  /** Where: the nearest suitable track to this place within `radius` meters (default 2,500). */
+  latitude: number;
+  longitude: number;
+  radius?: number;
+  /** Compass radians the train faces (0 north, π/2 east); it takes the track's way nearest it. */
+  heading?: number;
+  /** The consist front to back, instead of one made up for `kind`. */
+  cars?: readonly EarthTrainCar[];
+  /** Seeds the made-up consist. */
+  seed?: number;
+}
+
+/**
+ * Trains on the mapped railways, for a view mounted with `trains: true`. A train is put on the
+ * nearest suitable track to a place once that track has streamed (until then `spawn` answers
+ * undefined, and a host asks again), and ridden in drive mode: as a passenger an engineer drives,
+ * keeping to line speed, slowing for curves, stopping at stations and turning back at the end of
+ * the line; as the driver the viewer's throttle and brake work it. Trains are not kept through a
+ * re-anchor of the view to a far place.
+ */
+export interface EarthViewTrains {
+  /** Put a train on the track: its id, or undefined with {@link message} saying why. */
+  spawn(request: EarthTrainRequest): Promise<string | undefined>;
+  /**
+   * Ride a train in drive mode: `passenger` (default), a seat in a coach or the cab while an
+   * engineer drives, or `driver`, at the controls. False with {@link message} when there is no seat.
+   */
+  ride(id: string, options?: { role?: 'driver' | 'passenger' }): boolean;
+  /** Take a train away (the viewer, aboard, steps off into walk mode). */
+  remove(id: string): void;
+  list(): EarthTrain[];
+  /** The train the viewer rides, for a HUD. */
+  status(): EarthTrainStatus | undefined;
+  /** Why the last `spawn` or `ride` did not work. */
+  readonly message: string;
+}
+
 export interface EarthModeOptions {
   /** Observe: the first pose (as {@link EarthObserver.set}); without one, the camera's own place. */
   observe?: EarthObserverPose;
@@ -917,6 +967,12 @@ export interface EarthViewOptions {
   water?: WaterSettings;
   /** Optional measured water coverage/depth in absolute metric coordinates of the current frame. */
   waterAt?: BoatEnvironment['waterAt'];
+  /**
+   * Trains a host puts on the mapped railways and rides ({@link EarthView.trains}): the view reads
+   * the railway lines of the feature tiles into a track network as they stream. Off by default
+   * (the network costs a little on every feature tile).
+   */
+  trains?: boolean;
   /**
    * Weather at mount: clouds, precipitation, visibility and wind, and the snow lying on the
    * ground (`snowCover`, with its snow line in meters above sea level). Change it with
@@ -1789,6 +1845,8 @@ export interface EarthView {
   readonly observer: EarthObserver;
   /** Vehicles the host owns. */
   readonly vehicles: EarthOwnedVehicles;
+  /** Trains on the mapped railways, when the view was mounted with `trains: true`. */
+  readonly trains: EarthViewTrains | undefined;
   /** Companions and NPCs: figures the host adds, steered by simple behaviours. */
   readonly actors: EarthActors;
   /** Runways and aerodromes from the streamed map around the viewer (see the Airfields guide). */
@@ -2182,6 +2240,8 @@ interface EarthStack {
   worldgen: EarthWorldgen | undefined;
   structures: StructureIndex | undefined;
   vehicles: EarthVehicles | undefined;
+  /** Trains on the railway lines of the feature tiles (`trains: true`). */
+  trains: EarthTrains | undefined;
   walkWater: EarthWater | undefined;
   aircraft: EarthAircraft | undefined;
   ambient: EarthAmbient | undefined;
@@ -2995,6 +3055,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         const locator = new EarthLocator();
         // Site surveys read every way and water of the same tiles, as the overrides left them.
         const siteSurvey = new EarthSiteSurvey();
+        // Trains: the railway lines of the feature tiles, as a track network (`trains: true`).
+        const rail = options.trains === true ? new EarthRailNetwork() : undefined;
         // The driven car's moving map reads the same road tiles.
         const movingMap =
           options.movingMap === false
@@ -3182,7 +3244,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   harborTiles === undefined
                     ? observed
                     : observeSemanticTiles(observed, harborTiles);
-                const located = observeSemanticTiles(
+                const surveyed = observeSemanticTiles(
                   observeSemanticTiles(
                     observeSemanticTiles(
                       ambientTiles !== undefined
@@ -3194,6 +3256,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                   ),
                   siteSurvey.observer,
                 );
+                const located =
+                  rail !== undefined ? observeSemanticTiles(surveyed, rail) : surveyed;
                 return {
                   visible: true,
                   renderer: withEarthAirports(
@@ -3456,9 +3520,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 // The people in a traffic car a walker takes step out onto the pavement.
                 occupants: () => ambient,
                 ...(plates !== undefined ? { plates } : {}),
+                ...(rail !== undefined ? { track: rail.network } : {}),
               })
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());
+        const trains =
+          rail !== undefined && vehicles !== undefined && content?.types !== undefined
+            ? new EarthTrains({ vehicles, rail, types: content.types })
+            : undefined;
+        if (trains !== undefined) parts.push(() => trains.dispose());
         // Boost is the viewer's own: it rides on their entity (spawned with the vehicles) and
         // reaches only what they drive or fly. Traffic, actors and other aircraft keep pace.
         if (world.exists(PLAYER_ID)) setWorldBoostMode(world, PLAYER_ID, boostMode);
@@ -3613,6 +3683,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           worldgen,
           structures: worldgenContent?.structures,
           vehicles,
+          trains,
           walkWater: vehicles
             ? undefined
             : new EarthWater(stream.object, (x, z) => stream.sampleSurfaceHeight(x, z)),
@@ -3864,6 +3935,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let autopilot = false;
     const walkAutopilot = new WalkAutopilot();
     const driveAutopilot = new DriveAutopilot();
+    // At a boat's helm the autopilot reads the water itself (no lanes on it).
+    const boatAutopilot = new BoatAutopilot();
     /** What the airplane was asked to hold, and by which stack's aircraft it is being held. */
     let flightHold: { hold: EarthFlightHold; aircraft: EarthAircraft } | undefined;
     /** The autopilot lets go: `why` is told to the viewer. */
@@ -3874,6 +3947,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       flightHold = undefined;
       walkAutopilot.reset();
       driveAutopilot.reset();
+      boatAutopilot.reset();
       emit('autopilotchange', { enabled: false });
       if (why !== undefined) emit('message', { text: why });
     };
@@ -3902,15 +3976,25 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         }
         walkAutopilot.reset();
       } else if (mode === 'drive') {
-        if (current?.ambient === undefined || current.vehicles?.mountedId === undefined) {
+        const mounted = current?.vehicles?.mountedId;
+        const boat = mounted !== undefined && current?.vehicles?.isBoat(mounted) === true;
+        if (mounted === undefined || (!boat && current?.ambient === undefined)) {
           emit('message', {
             text: 'The autopilot drives a car you are in, where the streets have lanes',
           });
           return false;
         }
-        driveAutopilot.reset();
-        if (hold?.speed !== undefined && Number.isFinite(hold.speed) && hold.speed > 0)
-          driveAutopilot.speed = Math.min(40, hold.speed);
+        const speed =
+          hold?.speed !== undefined && Number.isFinite(hold.speed) && hold.speed > 0
+            ? hold.speed
+            : undefined;
+        if (boat) {
+          boatAutopilot.reset();
+          if (speed !== undefined) boatAutopilot.speed = Math.min(20, speed);
+        } else {
+          driveAutopilot.reset();
+          if (speed !== undefined) driveAutopilot.speed = Math.min(40, speed);
+        }
       } else {
         emit('message', { text: 'The autopilot walks, drives and flies airplanes' });
         return false;
@@ -3921,13 +4005,47 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       }
       return true;
     };
+    /**
+     * The drive autopilot's view of the traffic: whether an ambient car stands in a lane-wide box
+     * from `near` to `far` meters ahead of the car's front.
+     */
+    const trafficAhead = (
+      current: EarthStack,
+      car: string,
+      at: readonly number[],
+      heading: number,
+    ): ((near: number, far: number) => boolean) | undefined => {
+      const ambient = current.ambient;
+      if (ambient === undefined) return undefined;
+      const half = (current.world.get(car, Vehicle)?.spec.length ?? 4.6) / 2;
+      const fx = Math.sin(heading);
+      const fz = -Math.cos(heading);
+      return (near, far) => {
+        const middle = half + (near + far) / 2;
+        return ambient.handle.blocks({
+          center: [(at[0] ?? 0) + fx * middle, (at[1] ?? 0) + 1, (at[2] ?? 0) + fz * middle],
+          halfSize: [1.2, 1.2, Math.max(0.5, (far - near) / 2)],
+          // Kernel yaw: 0 faces +Z (south); a compass heading 0 faces north.
+          yaw: Math.PI - heading,
+        });
+      };
+    };
     /** What the autopilot is doing, for the message that follows its key. */
     const autopilotText = (): string => {
       const hold = flightHold?.hold;
-      if (hold === undefined && mode === 'drive') return 'Autopilot on · driving the streets';
+      if (hold === undefined && mode === 'drive') {
+        const mounted = stack?.vehicles?.mountedId;
+        return mounted !== undefined && stack?.vehicles?.isBoat(mounted)
+          ? 'Autopilot on · following the water'
+          : 'Autopilot on · driving the streets';
+      }
       if (hold === undefined) return 'Autopilot on · walking the footways';
       const degrees = Math.round((hold.heading * 180) / Math.PI) % 360;
-      return `Autopilot on · heading ${String(degrees).padStart(3, '0')}° at ${Math.round(hold.height)} m above the ground`;
+      const height =
+        hold.altitude !== undefined
+          ? `${Math.round(hold.altitude)} m above sea level`
+          : `${Math.round(hold.height)} m above the ground`;
+      return `Autopilot on · heading ${String(degrees).padStart(3, '0')}° at ${height}`;
     };
     // Scanning every visible mesh each frame is the walk mode's largest fixed cost; 5 Hz rescans
     // still catch streamed changes, and placement below forces a scan.
@@ -7026,12 +7144,26 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         } else {
           const at = vehicles.position;
           const heading = vehicles.heading;
-          if (at !== undefined && heading !== undefined) {
-            const auto = driveAutopilot.step(
-              current.ambient?.handle.network,
-              { x: at[0], z: at[2], heading, speed: vehicles.speed },
-              dt,
-            );
+          const mounted = vehicles.mountedId;
+          if (at !== undefined && heading !== undefined && mounted !== undefined) {
+            const auto = vehicles.isBoat(mounted)
+              ? boatAutopilot.step(
+                  vehicles.boatEnvironment.waterAt,
+                  {
+                    x: at[0],
+                    z: at[2],
+                    heading,
+                    speed: vehicles.speed,
+                    beam: current.world.get(mounted, Vehicle)?.spec.width ?? 3,
+                  },
+                  dt,
+                )
+              : driveAutopilot.step(
+                  current.ambient?.handle.network,
+                  { x: at[0], z: at[2], heading, speed: vehicles.speed },
+                  dt,
+                  trafficAhead(current, mounted, at, heading),
+                );
             drive = { forward: auto.throttle, right: auto.steering, brake: auto.brake };
           }
         }
@@ -7046,6 +7178,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         : renderer.shadowTexelSize;
       // A mapped brake pedal brakes as hard as it is pressed; the brake key brakes fully.
       const pedal = frameInput.brakePedal ?? 0;
+      // Engineers drive the trains the viewer rides before the vehicles step.
+      current.trains?.update(dt);
       vehicles.update(
         dt,
         {
@@ -8410,10 +8544,87 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       });
       return current.prefetcher.enqueue(positions, prefetchSignal);
     };
+    // Trains (`trains: true`): put on the current stack's track, ridden in drive mode.
+    let trainMessage = '';
+    const trainOf = (id: string): EarthTrain | undefined =>
+      stack?.trains?.list().find((train) => train.id === id);
+    const trainsApi: EarthViewTrains | undefined =
+      options.trains === true
+        ? {
+            get message() {
+              return trainMessage;
+            },
+            async spawn(request) {
+              trainMessage = '';
+              const current = stack;
+              const trains = current?.trains;
+              const types = content?.types;
+              if (current === undefined || trains === undefined || types === undefined) {
+                trainMessage = 'This view has no trains yet (its vehicles have not loaded)';
+                return undefined;
+              }
+              const kind = request.kind ?? 'freight';
+              const seed = request.seed ?? 1;
+              const cars = request.cars ?? EarthTrains.makeUp(kind, types, seed);
+              // Rolling stock is read when a train is made up (a lazy library holds summaries).
+              const unread = [...new Set(cars.map((car) => car.type))].filter(
+                (type) => types.has(type) && !types.isLoaded(type),
+              );
+              if (unread.length) await types.ensure(unread);
+              if (stack !== current) {
+                trainMessage = 'The view moved while the train was made up';
+                return undefined;
+              }
+              const [x, z] = toWorld(request.latitude, request.longitude);
+              const train = trains.spawn(kind, x, z, {
+                cars,
+                seed,
+                ...(request.radius !== undefined ? { radius: request.radius } : {}),
+                // Kernel yaw 0 faces +Z (south); a compass heading 0 faces north.
+                ...(request.heading !== undefined ? { yaw: Math.PI - request.heading } : {}),
+              });
+              if (train === undefined)
+                trainMessage = trains.message || 'No train could be put on the track here';
+              return train?.id;
+            },
+            ride(id, rideOptions = {}) {
+              trainMessage = '';
+              const current = stack;
+              const train = trainOf(id);
+              if (current?.trains === undefined || train === undefined) {
+                trainMessage = 'No such train';
+                return false;
+              }
+              if (leaveVehicle(current, true) === false) return false;
+              if (!current.trains.board(train, rideOptions.role ?? 'passenger')) {
+                trainMessage = current.trains.message || 'No seat on this train';
+                if (mode === 'drive' || mode === 'fly') finishMode('walk');
+                return false;
+              }
+              (current.vehicles as EarthVehicles).view = 'chase';
+              return finishMode('drive');
+            },
+            remove(id) {
+              const current = stack;
+              const train = trainOf(id);
+              if (current?.trains === undefined || train === undefined) return;
+              if (mode === 'drive' && train.cars.includes(current.vehicles?.mountedId ?? ''))
+                setMode('walk', { force: true });
+              current.trains.remove(train);
+            },
+            list() {
+              return stack?.trains?.list() ?? [];
+            },
+            status() {
+              return stack?.trains?.status();
+            },
+          }
+        : undefined;
     const view: EarthView = {
       viewer,
       input,
       controls,
+      trains: trainsApi,
       get credits() {
         return earthCredits([
           ...pkg.attribution,

@@ -1,6 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { DoubleSide, Raycaster, Vector3 } from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
+import {
+  createAircraftInstrumentViews,
+  createAircraftVisual,
+} from '../../client/dist/aircraft.mjs';
+import { createModelSignalVisual, readModelSignals } from '../../client/dist/instruments.mjs';
 import { GLTFLoader } from './helpers/gltf-loader.mjs';
 
 const base = new URL('../../../content/entities/', import.meta.url);
@@ -33,11 +38,12 @@ function throughGlass(scene, eye, direction) {
 }
 
 describe.each(slugs)('%s flight-deck enclosure', (slug) => {
-  let scene, eye, width;
+  let scene, eye, width, components;
   beforeAll(async () => {
     const source = await json(`source/aircraft/${slug}/source.json`);
     const types = await json(`source/aircraft/${slug}/entity.types.json`);
-    const spec = types.types[source.id].components.aircraft.spec;
+    components = types.types[source.id].components;
+    const spec = components.aircraft.spec;
     eye = new Vector3(...spec.pilotEye);
     width = (await json(`source/aircraft/${slug}/models/airframe.json`)).width;
     const bytes = await readFile(
@@ -106,4 +112,88 @@ describe.each(slugs)('%s flight-deck enclosure', (slug) => {
         expect(hit?.object.name, `${x}/${z}`).toMatch(/^fuselage-(skin|belly)$/);
       }
   });
+
+  if (['citation-cj4', 'a220-300', 'dash-8-q400', 'gulfstream-g650er'].includes(slug)) {
+    it('covers the nose between the panel and the windscreen from both seats', () => {
+      for (const side of [-1, 1]) {
+        const seat = eye.clone();
+        seat.x *= side;
+        // Look just above the rolled lip, across the centre and under each front pane.
+        for (const x of [-0.16, 0, 0.16]) {
+          const hit = opaqueHits(scene, seat, new Vector3(x - seat.x, -0.3, 1))[0];
+          expect(hit?.object.material.name).toMatch(/coaming-padding|demister-trim/);
+          expect(hit.point.z - seat.z).toBeLessThan(1.1);
+        }
+      }
+    });
+
+    it('shares the live primary speed and altitude readouts with the chase camera', () => {
+      const spec = components.aircraft.spec;
+      const visual = createAircraftVisual(scene, spec);
+      const views = createAircraftInstrumentViews({ model: scene, spec });
+      expect(views.map((v) => [v.kind, v.unit])).toEqual([
+        ['speed', 'kt'],
+        ['altitude', 'ft'],
+      ]);
+      const digits = (root, name) => {
+        const values = [];
+        const glyph = new RegExp(`^${name}-([0-9])-([0-9])$`);
+        root.traverseVisible((node) => {
+          const match = node.name.match(glyph);
+          if (match) values.push(`${match[1]}${match[2]}`);
+        });
+        return values
+          .sort()
+          .map((v) => v[1])
+          .join('');
+      };
+      for (const [airspeed, altitude, knots, feet] of [
+        [0, 648.31, '0', '2127'],
+        [62.25, 661.42, '121', '2170'],
+        [200, 10668, '389', '35000'],
+        [35, -30.48, '68', '100'],
+      ]) {
+        // Alternate between seat and chase distances while the readings change.
+        visual.updateView(airspeed > 0 ? [0, 4, -25] : spec.pilotEye);
+        visual.update(
+          { ...components.aircraftState, airspeed, altitudeAGL: 7.62 },
+          components.aircraftInput,
+          altitude,
+        );
+        scene.updateMatrixWorld(true);
+        for (const name of [
+          'horizon-0',
+          slug === 'a220-300' || slug === 'dash-8-q400' ? 'horizon-4' : 'horizon-3',
+          'standby',
+        ]) {
+          expect(digits(scene, `${name}-speed`)).toBe(knots);
+          expect(digits(scene, `${name}-altitude`)).toBe(feet);
+          expect(scene.getObjectByName(`${name}-altitude-minus`).visible).toBe(altitude < 0);
+        }
+        for (const view of views) {
+          view.sync();
+          const name = `horizon-0-${view.kind}`;
+          expect(digits(view.scene, name)).toBe(view.kind === 'speed' ? knots : feet);
+          if (view.kind === 'altitude')
+            expect(view.scene.children.some((n) => n.visible && n.name.includes('-minus'))).toBe(
+              altitude < 0,
+            );
+        }
+      }
+      // A standalone scene has no aircraft camera. Its model bindings must still select
+      // just one glyph per place, with absolute altitude distinct from ground clearance.
+      const signals = components['model.signals'];
+      const snapshot = {
+        ...components,
+        aircraftState: { ...components.aircraftState, airspeed: 62.25, altitudeAGL: 7.62 },
+        transform: { pos: [0, 661.42, 0] },
+      };
+      createModelSignalVisual(scene, signals).update(
+        readModelSignals(signals.sources, (k) => snapshot[k]),
+      );
+      expect(digits(scene, 'horizon-0-speed')).toBe('121');
+      expect(digits(scene, 'horizon-0-altitude')).toBe('2170');
+      expect(digits(scene, 'horizon-0-radar-feet')).toBe('25');
+    });
+  }
 });
