@@ -7,7 +7,7 @@
  * which way it lies and how exposed it is, for the shallows, foam and surf the water shaders draw.
  */
 import * as THREE from 'three';
-import { pointInPolygon, polygonBounds, ringSignedArea } from './polygon';
+import { pointInPolygon, polygonBounds, polygonPointTest, ringSignedArea } from './polygon';
 import type { TerrainPyramidTileLayerContext } from './pyramid-stream';
 import { renderedGroundSampler } from './rendered-ground';
 import type {
@@ -469,6 +469,17 @@ export class WaterShore {
         for (let i = cellOf(box[0] as number); i <= cellOf(box[2] as number); i++)
           (waters[j * grid + i] as number[]).push(other);
     }
+    // Each water's point test, made when it is first asked (polygonPointTest: a canal network is
+    // one polygon of thousands of points).
+    const tests: ((point: [number, number]) => boolean)[] = [];
+    const inside = (other: number, u: number, v: number): boolean => {
+      let test = tests[other];
+      if (test === undefined) {
+        test = polygonPointTest((this.bodies[other] as WaterShoreBody).polygon);
+        tests[other] = test;
+      }
+      return test([u, v]);
+    };
     // Whether the land side of a shore's point at t lies in another of the tile's waters.
     const wetAt = (s: ShoreSegment, t: number): boolean => {
       // A metre onto the land side.
@@ -484,7 +495,7 @@ export class WaterShore {
           u <= (box[2] as number) &&
           v >= (box[1] as number) &&
           v <= (box[3] as number) &&
-          pointInPolygon([u, v], (this.bodies[other] as WaterShoreBody).polygon)
+          inside(other, u, v)
         )
           return true;
       }

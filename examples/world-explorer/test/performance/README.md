@@ -793,6 +793,87 @@ Left in the cuttings: finding the portals (`findTerrainTunnelPortals`, 7 ms/s), 
 profiles for them (8) and the tunnels' ways (3). The largest single cost on the main thread is now
 the P-51's ground contacts (`resolveAircraftContacts`, 120-144 ms/s profiled).
 
+### Micro stutters over Amsterdam, 2026-12-14
+
+Flying over Amsterdam showed small, steady stutters. Frames were grouped by how many vsyncs they
+missed (`.artifacts/probe/stutter-mix.mjs`), and each group's frames were split by where their
+main thread went. Half the frames came in on time and the rest came in runs: after a frame over
+40 ms, 87% of the next ones missed a vsync too. Three things grow from on-time frames to slow ones:
+
+- **The aircraft's physics feeds its own slow frames.** The world steps fixed 60 Hz ticks, up to
+  three a frame, so a frame after a slow one steps two or three ticks: the vehicle update took 4.4,
+  7.5, 10.6 and 13.3 ms in frames that missed none, one, two and more vsyncs. Most of a tick was
+  the P-51's ground contacts. Every collision substep (six a tick at cruise speed) asked the ground
+  under about 95 probe points, and each answer checked every segment of any tunnel bore whose tile
+  held the point, and every pavement mesh, with a clock read each time.
+- **Rendering**, which grows with the city in view (draw calls 3 to 10 ms, scene traversal 1 to
+  3 ms), and is left for another pass.
+- **Indivisible jobs in the admission queue.** Building a semantic tile's objects was the worst:
+  of 2,711 jobs in a flight, 53 took over 16 ms and one 477 ms. Most of that was water: finding
+  which shores lie in another water (`shores`) tested every point against every water of the tile,
+  and Amsterdam's canals are one polygon of thousands of points.
+
+What changed, each giving the same answers as before:
+
+- **A broad phase for aircraft ground contacts.** An aircraft's contact environment may offer
+  `groundCeiling(rect)` (kernel, aircraft-collision.ts): an upper bound on the ground anywhere under
+  a rectangle, and a promise that it is defined there. When every probe stands above it, no probe
+  can touch the ground, and none is asked about. The explorer's ceiling is built from the terrain
+  stream's `sampleHeightCeiling` (the highest sample of the tile that answers in each of the finest
+  cells under the footprint, only where that tile has no gaps), any tunnel bore's top there
+  (`terrainTunnelCeiling`), and pavement's reach above the ground. A kernel test flies cruise and a
+  belly landing with and without a ceiling to identical states; a broad phase that ignores height
+  fails it.
+- **Tunnel bores keep their extent** (plan bounds and height range, `sampleTerrainTunnel`), so a
+  point beside or above a bore skips its segments. Compared with HEAD's code on the same bores at
+  8,075,376 points: none differ. The pavement sampler reads the clock only while meshes wait to be
+  placed.
+- **Shores find the waters near them through a grid**, and test large polygons by bands of rows
+  (`polygonPointTest`, polygon.ts: an edge that does not cross a point's row never changes the
+  count). Compared with HEAD's `shores()` on 500 random tiles (1.4 million shore pieces): none
+  differ. A test checks the banded test against `pointInPolygon` on rings of up to 3,000 points,
+  including their vertices and rows; dropping an edge's top band fails it.
+- **Water caps read on the main thread alone** (a tunnel's approaches, over a box 1.5 km across)
+  work out each block as it is first read (`readOnly` in `TerrainRoadGroundCorrection`; earth's
+  site grades are now asked with the area alone, as their own third argument is a spacing).
+
+Main thread in profiled flights, ms of each second, before and after:
+
+| | Before | After |
+|---|---|---|
+| Aircraft step (`stepAircraft`) | 193 | 75-76 |
+| Its ground contacts (`resolveAircraftContacts`) | 141 | 26-27 |
+| Ground questions from them | 130 | 18 |
+| Tunnel check in those | 48 | 2 |
+| Pavement check in those | 49 | 10 |
+
+The aircraft step's runs over 16 ms went from 141 a flight to 4, and the vehicle update in frames
+that missed none, one, two and more vsyncs from 4.4, 7.5, 10.6 and 13.3 ms to 2.4, 3.7, 5.7 and
+7.4. The longest run in `shores` went from 127 ms to 11, and in a water mesh's steps from 127 to 27.
+
+Frames, from flights alternating between the two builds (the old one served with its old paths
+restored by `--strip`). Other sessions loaded the machine throughout, so the pairs differ a lot:
+
+| Flight, 120 s | fps | On time (<= 20 ms) | 60-120 ms | Over 120 ms | Slow after slow |
+|---|---|---|---|---|---|
+| Pair 1: before, after | 17.4, 42.2 | 295, 3,808 | 602, 138 | 121, 21 | 90%, 53% |
+| Pair 2: before, after | 22.7, 26.5 | 500, 1,073 | 447, 364 | 43, 44 | 87%, 77% |
+| Profiled: before, after | 18.4, 21.9 | 163, 529 | 630, 538 | 79, 59 | 94%, 86% |
+
+What is left, from the last profile, in order of what grows in slow frames:
+
+- Rendering: 5.6 ms in on-time frames, 11-19 ms in slow ones (draw calls and the scene's walk).
+- The admission queue: 46 runs over 16 ms a flight. Its jobs cannot be split, and some are long:
+  building assembly (48 jobs over 8 ms, up to 46 ms), geometry uploads (up to 36 ms), a water
+  tile's banks (up to 33 ms), a shader warm-up (90 ms once).
+- Tunnel approach cuttings on the main thread (finding portals and their profiles), up to 22 ms
+  in the longest frames.
+- Garbage collection: 41 ms of each second, 18 ms in each of the longest frames.
+- Water staging's `measure`: once for each body, but runs of up to 40 ms.
+
+`stutter-mix.mjs` groups a profiled run's frames by vsyncs missed (`--under=frame` and `--depth`
+to go deeper), and `stutter-table.mjs` prints the table above.
+
 # Landmark performance evaluation
 
 **Decision, 2026-10-03:** keep the high-detail source masters, but develop separately

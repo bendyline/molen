@@ -8,6 +8,7 @@ import {
   pointInPolygon,
   polygonArea,
   polygonBounds,
+  polygonPointTest,
   ringArea,
   ringSignedArea,
 } from '../src/polygon';
@@ -81,6 +82,50 @@ describe('semantic polygon helpers', () => {
     expect(waterwayWidth('ditch')).toBe(1);
     expect(waterwayWidth('moat')).toBe(4);
     expect(waterwayWidth('canal', 18)).toBe(18);
+  });
+});
+
+describe('polygonPointTest', () => {
+  it('answers as pointInPolygon for long rings, holes, vertices and their rows', () => {
+    let state = 7;
+    const next = (): number => {
+      state = (state * 1103515245 + 12345) % 2147483648;
+      return state / 2147483648;
+    };
+    const ringOf = (cx: number, cz: number, r: number, count: number, snap: boolean) =>
+      Array.from({ length: count }, (_, i): [number, number] => {
+        const a = ((i + next() * 0.9) / count) * Math.PI * 2,
+          d = r * (0.3 + 0.7 * next());
+        const x = cx + Math.cos(a) * d,
+          z = cz + Math.sin(a) * d;
+        // On a grid an eighth of a unit across, as map outlines are: rows shared by many points.
+        return snap ? [Math.round(x * 8) / 8, Math.round(z * 8) / 8] : [x, z];
+      });
+    let tested = 0,
+      inside = 0;
+    for (let c = 0; c < 60; c++) {
+      const snap = c % 2 === 0;
+      const polygon = {
+        outer: ringOf(0, 0, 10, 20 + Math.floor(next() * 3000), snap),
+        ...(c % 3 === 0 ? { holes: [ringOf(1, -1, 3, 40 + Math.floor(next() * 400), snap)] } : {}),
+      };
+      const test = polygonPointTest(polygon);
+      const points: [number, number][] = [];
+      for (let k = 0; k < 400; k++) points.push([next() * 24 - 12, next() * 24 - 12]);
+      // Its own vertices, points on their rows, and the rows of its top and bottom.
+      for (const [x, z] of polygon.outer.slice(0, 200))
+        points.push([x, z], [x + 0.01, z], [-11, z]);
+      const ys = polygon.outer.map(([, z]) => z);
+      points.push([0, Math.min(...ys)], [0, Math.max(...ys)], [Number.NaN, 0], [0, Number.NaN]);
+      for (const point of points) {
+        const want = pointInPolygon(point, polygon);
+        expect(test(point)).toBe(want);
+        tested++;
+        if (want) inside++;
+      }
+    }
+    expect(tested).toBeGreaterThan(40_000);
+    expect(inside).toBeGreaterThan(tested / 10);
   });
 });
 

@@ -592,6 +592,8 @@ const MODEL_PATHS: Record<MolenEntityId, string> = {
   'molen.entities.cycle.skis': 'assets/molen/entities/cycle/skis/model.glb',
   'molen.entities.cycle.snowboard': 'assets/molen/entities/cycle/snowboard/model.glb',
   'molen.entities.watercraft.speedboat': 'assets/molen/entities/watercraft/speedboat/model.glb',
+  'molen.entities.watercraft.canal_launch':
+    'assets/molen/entities/watercraft/canal_launch/model.glb',
   'molen.entities.watercraft.sailboat': 'assets/molen/entities/watercraft/sailboat/model.glb',
   'molen.entities.watercraft.fishing_boat':
     'assets/molen/entities/watercraft/fishing_boat/model.glb',

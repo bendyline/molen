@@ -337,6 +337,18 @@
       }
     },
     {
+      "profile": "boat.electric",
+      "when": {
+        "renderable.ref": ["molen.entities.watercraft.canal_launch"]
+      }
+    },
+    {
+      "profile": "boat.electric",
+      "when": {
+        "ambientAgent.type": ["molen.entities.watercraft.canal_launch"]
+      }
+    },
+    {
       "profile": "boat.inboard",
       "when": {
         "renderable.ref": [
@@ -3465,6 +3477,60 @@
           "spatial": {
             "refDistance": 9,
             "maxDistance": 1200,
+            "rolloff": 0.8
+          },
+          "gainFrom": {
+            "signal": "self.speed",
+            "curve": [[0.5, 0], [4, 0.6], [15, 1]]
+          },
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[1, 0.8], [15, 1.2]]
+          }
+        },
+        {
+          "name": "lapping",
+          "sound": "boat.lapping",
+          "perspective": "any",
+          "when": {
+            "self.occupied": true
+          },
+          "gainFrom": {
+            "signal": "self.speed",
+            "curve": [[0, 1], [2, 0.6], [5, 0]]
+          }
+        }
+      ]
+    },
+    "boat.electric": {
+      "description": "An electric launch: a soft motor whine over its wash, no engine.",
+      "cabin": {
+        "isolationDb": 0,
+        "cutoffHz": 20000
+      },
+      "horn": "boat.horn",
+      "maxDistance": 200,
+      "layers": [
+        {
+          "name": "motor",
+          "sound": "vehicle.electric.motor",
+          "perspective": "any",
+          "gain": 0.3,
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[0, 0.8], [4, 1.3]]
+          },
+          "gainFrom": {
+            "signal": "self.speed",
+            "curve": [[0.5, 0], [1.5, 0.6], [4, 1]]
+          }
+        },
+        {
+          "name": "wash",
+          "sound": "boat.wash",
+          "spatial": {
+            "refDistance": 6,
+            "maxDistance": 800,
             "rolloff": 0.8
           },
           "gainFrom": {

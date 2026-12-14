@@ -35,7 +35,7 @@ describe('Earth boats', () => {
   it('resolves all authored boats, boards, drives, carries a passenger and retains owned hulls', async () => {
     const h = host();
     try {
-      expect(EarthVehicles.boatTypeIds(types)).toHaveLength(8);
+      expect(EarthVehicles.boatTypeIds(types)).toHaveLength(9);
       expect(EarthVehicles.typeIds(types)).toEqual([]);
       const id = h.spawn(kind, [0, -10, 0], 0, { retain: true }) as string;
       expect(id).toBeTruthy();
