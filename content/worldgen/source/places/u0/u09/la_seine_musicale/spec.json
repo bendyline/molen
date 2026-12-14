@@ -6,25 +6,25 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 2.22996,
-    "latitude": 48.82593
+    "longitude": 2.229855,
+    "latitude": 48.825992066666686
   },
-  "visualBrief": "Tapered concrete island venue with planted roof terraces, a honey-colored timber-grid egg and a single dark crescent photovoltaic sail.",
+  "visualBrief": "A tapering pale concrete hull on Île Seguin with a glazed 70 m timber-grid auditorium, a curved photovoltaic sail, broad entrance steps and the landscaped Jardin Bellini.",
   "size": [
-    80.48011016845703,
-    45.439999997615814,
-    283.5630645751953
+    102.06141662597656,
+    52.65391302108765,
+    325.3999938964844
   ],
   "actualBounds": {
     "min": [
-      -40.240055084228516,
-      -0.4399999976158142,
-      -140.11306762695312
+      -48.980506896972656,
+      -7.599999904632568,
+      -181.5
     ],
     "max": [
-      40.240055084228516,
-      45,
-      143.4499969482422
+      53.080909729003906,
+      45.05391311645508,
+      143.89999389648438
     ]
   },
   "nativeAxes": {
@@ -33,8 +33,9 @@
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "Setec identifies a 45 m exterior solar sail. The département gives an overall development around 280 m and Bouygues gives a 230 m internal public covered street.",
-    "The egg is a wood grid shell with a glass envelope, the sail moves on rails. A concrete edge follows the island."
+    "The regional planning study sets the low bank at 29 m NGF, the main forecourt and podium datum at 36 m NGF, the long roof at 54.1 m NGF and the planted hill at 60 m NGF. The solar sail reaches 81 m NGF.",
+    "HESS TIMBER construction documentation gives a 70 m by 45 m glazed timber shell, 27.5 m high. The structure has 15 horizontal rings and 42 diagonals in each direction.",
+    "The exterior sail rotates around the shell on a rail. The model captures one observed daylight position."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -57,6 +58,11 @@
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
@@ -65,68 +71,89 @@
     "https://www.bouygues-construction.com/en/sectors/sports-tourism-and-leisure/sport-tourism-leisure/la-seine-musicale",
     "https://destination.hauts-de-seine.fr/la-seine-musicale-concerts-spectacles-hauts-de-seine.html",
     "https://mapcarta.com/W547024399",
-    "https://mapcarta.com/W487605450"
+    "https://mapcarta.com/W487605450",
+    "https://www.drieat.ile-de-france.developpement-durable.gouv.fr/IMG/pdf/Avis_de_l_AE_sur_le_projet_de_construction_de_la_cite_Musicale_sur_l_ile_Seguin_07_novembre_2013_cle1f98d1.pdf#page=4",
+    "https://hess-timber.com/wp-content/uploads/2025/07/IHF_2017_HESS_TIMBER_Hofmann_La_Seine_Musicale_-_Das_neue_Musikkulturzentrum_an_der_Seine.pdf#page=6",
+    "https://jdg-architectes.com/en/seine-musicale/",
+    "https://www.laseinemusicale.com/infos-pratiques/comment-venir/",
+    "https://www.data.gouv.fr/dataservices/api-geoplateforme-calcul-altimetrique",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://build.protomaps.com/20261208.pmtiles"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      2.22996,
-      48.82593
+      2.229855,
+      48.825992066666686
     ],
-    "heading": 1.094653,
+    "heading": 0.7109606448830519,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W547024399",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Mapped main venue way 547024399 and Seguin Island center establish the draft inland approach. Exact perimeter, floodwall-to-grade offset and nearby riverbank integration remain pending."
+    "source": "https://www.openstreetmap.org/way/547024399",
+    "orientationPolicy": "fixed",
+    "note": "The signed downstream to landward axis follows the existing theater and roof-garden aerial. The main public threshold is at 36 m NGF and the low island point is approximately 29 m NGF."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "One fixed observed solar-sail position and representative roof terrace planting are modeled.",
-    "Site geometry does not include the upstream island, bridges, riverbed, interior halls or floodwall terrain assignment."
+    "The glass reflections, roof planting and exposed timber scaling are simplified at medium fidelity.",
+    "The fixed solar-sail pose represents one photographed time of day. Interiors and the remainder of Île Seguin are outside this model."
   ],
   "qaCameras": [
     {
-      "name": "island-venue",
+      "name": "sail-from-the-river",
       "position": [
-        171,
-        106,
-        -214
+        149,
+        72,
+        -178
       ],
       "lookAt": [
-        0,
-        12,
-        -9
+        -8,
+        15,
+        -27
       ],
-      "fov": 47
+      "fov": 49
     },
     {
-      "name": "wood-and-solar-sail",
+      "name": "roof-garden-and-oval-shell",
       "position": [
-        158,
-        36,
-        -175
+        157,
+        151,
+        -96
       ],
       "lookAt": [
-        0,
-        18,
-        -65
+        -4,
+        10,
+        0
       ],
-      "fov": 47
+      "fov": 48
     },
     {
-      "name": "upstream-stairs",
+      "name": "main-public-approach",
       "position": [
-        -169,
-        91,
-        228
+        5,
+        10,
+        184
       ],
       "lookAt": [
         0,
-        14,
-        6
+        10,
+        121
       ],
-      "fov": 47
+      "fov": 57
+    },
+    {
+      "name": "downstream-quay",
+      "position": [
+        5,
+        8,
+        -216
+      ],
+      "lookAt": [
+        -3,
+        2,
+        -161
+      ],
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -144,6 +171,11 @@
         "slot": "roof",
         "graph": "membrane",
         "roughness": 0.91
+      },
+      "pavers": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.89
       },
       "wood": {
         "slot": "trim",
@@ -177,6 +209,11 @@
             "slot": "roof",
             "graph": "membrane",
             "roughness": 0.91
+          },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
           },
           "wood": {
             "slot": "trim",
@@ -212,6 +249,11 @@
             "graph": "membrane",
             "roughness": 0.91
           },
+          "pavers": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.89
+          },
           "wood": {
             "slot": "trim",
             "graph": "wood_plain",
@@ -239,10 +281,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 16800,
-    "vertices": 35976,
-    "materials": 5,
-    "bytes": 1500008,
-    "sha256": "sha256:12f2ea34040e630c1a390b10c99cb5e5758a422b264ffc16c472dde13bb46876"
+    "triangles": 30326,
+    "vertices": 63846,
+    "materials": 6,
+    "bytes": 2666112,
+    "sha256": "sha256:da94415f43acad294e5b677a60dd3c6545d45a207f57a717318b682f9a5c2794"
   }
 }

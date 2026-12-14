@@ -1,16 +1,16 @@
 # Yangsigang Yangtze River Bridge geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The full-span and tower views check the double yellow decks, open Warren diagonals, H-portal towers, continuous catenaries and vertical suspenders. Approach viaducts beyond the modeled cable anchorage limits require separate site fitting.
+The two autumn-gold pylons, their parallel main cables and the open steel truss reproduce the documented 1,700 m suspended crossing. The upper road is 34.3 m wide and the lower road is 32.5 m wide. The upper walk is raised 0.6 m. A separate lower cycleway runs inside the truss and the lower footpath runs outside it.
 
-Engineering publications report a 1,700 m suspended navigation span, 465 m cable backspans, 28 m cable spacing and 32.5 m double deck width. The published 4,134 m route includes additional viaduct approaches. The model covers the central span and backspans to their anchor structures. Tower envelope, abutment/foundation elevations and connection levels remain interpretive.
+The two short edges of the mapped bridge outline fix the corrected axis. The rest of the bridge route joins at measured native waypoint elevations on both banks. Six settled native views verified the deck contacts and nearby independent waterfront roads. Absolute approach elevations are approximate.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 968 | 1000 | 1 |
-| district | 2744 | 4000 | 3 |
-| street | 7724 | 16000 | 3 |
-| closeup | 7724 | 64000 | 3 |
+| Runtime level | Triangles | SHA-256 |
+|---|---:|---|
+| skyline | 992 | sha256:4a59b370c7792d09d5027593214a5fc7d8c63d2bfc40e31a368c328a539a7ad4 |
+| district | 3,906 | sha256:bee860a45c1ab5d574143715341bdca19efc843298d40859a5ed5b224fc18143 |
+| street | 15,944 | sha256:806a1ed9047a894c3778542811d6696ec9f6681714b81ea5316366a94e2f6d37 |
+| closeup | 15,944 | sha256:806a1ed9047a894c3778542811d6696ec9f6681714b81ea5316366a94e2f6d37 |
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:73ceab380c9c5bee3e6762b7b1f18eff807663723145ef0f26ce14e5d1f7d149. Canonical runtime sha256:28b95b1ddb60093710865a80cc5d47ea90196719f9fb115594316c5f9a6f22d0.
+Deterministic generation, all runtime hashes, the portable scene and a 30-tick simulation passed.
 
-The public OSM bridge center and separate Bridgemeister point lie on the crossing axis about 480 m apart. Placement anchor uses the OSM label center and the signed heading follows their alignment toward Wuchang. Tower bases, bank abutments and river clearance require geographic checks. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://mapcarta.com/W1060275316)
+[Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)

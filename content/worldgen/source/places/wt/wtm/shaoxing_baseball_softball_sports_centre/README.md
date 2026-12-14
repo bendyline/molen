@@ -1,7 +1,7 @@
 # Shaoxing Baseball & Softball Sports Centre
 
-Baseball and softball field pairs with cloud-like white grandstand roofs, gold woven screens and elevated linking paths.
+UAD’s 2022 sports centre occupies two parcels on either side of a canal and road interchange. The model includes the four competition fields, three white canopies, training hotel, gymnasium and visible public circulation.
 
-The project documentation shows four fields in two venue areas, white folded canopies and woven screens. The medium-fi model shows distinct diamonds and a reduced interpretation of the linking decks. Field and site geometry are approximations.
+The exterior and native placement reviews record the field orientations, ground contacts and nearby infrastructure. [Geometry review](geometry-review.md) · [Native placement review](native-placement-review.json) · [Source locations](site-reference.json)
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+`node content/worldgen/source/places/wt/wtm/shaoxing_baseball_softball_sports_centre/models/generate.mjs --check`

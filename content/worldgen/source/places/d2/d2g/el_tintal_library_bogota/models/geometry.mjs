@@ -1,204 +1,373 @@
-/** El Tintal's reused industrial hall, retained viaduct and seven north-facing roof monitors. */
+/** The converted hall, seven north-light volumes, and retained public viaduct. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import {
-  loft,
+  beam,
   normalFor,
-  radialRing,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import {
+  abox,
+  rgb,
+  tri,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 export const surfaces = {
   base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
   gray: { slot: 'wall', graph: 'concrete_boardformed', roughness: 0.86, metallic: 0 },
-  lime: { slot: 'wall', graph: 'concrete_panel', roughness: 0.83, metallic: 0 },
+  lime: { slot: 'wall', graph: 'concrete_plain', roughness: 0.83, metallic: 0 },
   roof: { slot: 'roof', graph: 'membrane', roughness: 0.83, metallic: 0 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.59, metallic: 0.12 },
-  glass: {
-    slot: 'window',
-    localRef: 'palette:#849c99',
-    name: 'daylight and reading room glazing',
-    roughness: 0.28,
-    metallic: 0.14,
-  },
-  dark: {
-    slot: 'window',
-    localRef: 'palette:#586462',
-    name: 'shadowed openings in the retained shell',
-    roughness: 0.55,
-    metallic: 0.08,
-  },
+  glass: { slot: 'window', localRef: 'palette:#849c99', roughness: 0.28, metallic: 0.14 },
+  dark: { slot: 'window', localRef: 'palette:#586462', roughness: 0.55, metallic: 0.08 },
 };
-const old = [0.52, 0.53, 0.48];
-const cream = [0.76, 0.74, 0.65];
-const roof = [0.62, 0.63, 0.59];
-const dark = [0.25, 0.32, 0.31];
-const sage = [0.42, 0.53, 0.51];
-const steel = [0.57, 0.61, 0.59];
 
-function face(out, slot, p, c) {
-  quad(out, slot, p, normalFor(...p.slice(0, 3)), c);
+const old = rgb('c9c0b3');
+const chalk = rgb('f4f0e6');
+const roof = rgb('d8d7ce');
+const glazing = rgb('617372');
+const steel = rgb('838b86');
+const brick = rgb('b69f87');
+const sill = 0.09;
+const upperEntry = 7.23;
+const eaves = 15.05;
+const top = 19.84;
+const canopyOutline = [
+  [-10.0, 11.4],
+  [10.8, 11.4],
+  [14.0, 13.7],
+  [16.0, 17.6],
+  [16.05, 21.4],
+  [14.05, 24.9],
+  [10.8, 27.2],
+  [-10.0, 27.2],
+];
+const monitors = [
+  [-39.2, -31.0],
+  [-31.05, -23.2],
+  [-23.17, -15.4],
+  [14.05, 21.6],
+  [21.67, 29.2],
+  [29.29, 37.09],
+  [37.12, 44.95],
+];
+const bayEdges = [-49.3, -41.1, -33.0, -24.8, -16.9, -8.7, 8.9, 16.9, 24.9, 33.0, 41.2, 49.4];
+
+function quad(out, slot, [a, b, c, d], color) {
+  tri(out, slot, a, b, c, color);
+  tri(out, slot, a, c, d, color);
 }
 
-function hall(out, detail) {
-  box(out, 'base', [-52.5, 0, -19.7], [42.8, 0.49, 38.6], old);
-  box(out, 'gray', [-36, 0.45, -12.5], [36, 11.6, 12.5], old);
-  box(out, 'lime', [-35.7, 10.78, -12.32], [35.7, 12.83, 12.32], cream);
-  box(out, 'roof', [-36.3, 12.79, -12.67], [36.36, 13.24, 12.69], roof);
-  box(out, 'lime', [-28.8, 0.45, -17.7], [18.2, 4.52, -11.15], cream);
-  box(out, 'roof', [-29.1, 4.48, -18.05], [18.53, 4.82, -10.87], roof);
-  for (const [x0, x1] of [
-    [-35.5, -25.4],
-    [22.4, 35.55],
-  ]) {
-    face(
-      out,
-      'glass',
-      [
-        [x0, 5.6, 12.56],
-        [x1, 5.6, 12.56],
-        [x1, 10.35, 12.56],
-        [x0, 10.35, 12.56],
-      ],
-      sage,
-    );
+function horizontal(out, slot, outline, level, color) {
+  const indices = earcut(outline.flat());
+  for (let i = 0; i < indices.length; i += 3) {
+    const [a, b, c] = indices
+      .slice(i, i + 3)
+      .map((index) => [outline[index][0], level, outline[index][1]]);
+    if (normalFor(a, b, c)[1] > 0) tri(out, slot, a, b, c, color);
+    else tri(out, slot, a, c, b, color);
   }
-  for (const sign of [-1, 1]) {
-    const x = sign * 36.04;
-    const q = [
-      [x, 2.1, -8.6],
-      [x, 2.1, 9.24],
-      [x, 10.58, 9.24],
-      [x, 10.58, -8.6],
-    ];
-    face(out, 'glass', sign < 0 ? q : q.reverse(), dark);
-  }
-  const bays = detail === 'master' ? 18 : detail === 'district' ? 8 : 4;
-  for (let i = 0; i < bays; i++) {
-    const x = -33.8 + (i * 68) / bays,
-      w = 68 / bays - 0.38;
-    face(
-      out,
-      'glass',
-      [
-        [x, 1.11, 12.56],
-        [x + w, 1.11, 12.56],
-        [x + w, 4.39, 12.56],
-        [x, 4.39, 12.56],
-      ],
-      sage,
-    );
-    if (detail === 'skyline') continue;
-    box(out, 'trim', [x - 0.043, 1.08, 12.54], [x + 0.072, 4.43, 12.64], steel);
-  }
+}
+
+function windowWall(out, x0, x1, z, bottom, head, detail, side = 1) {
+  const points = [
+    [x0, bottom, z],
+    [x1, bottom, z],
+    [x1, head, z],
+    [x0, head, z],
+  ];
+  quad(out, 'glass', side === 1 ? points : points.toReversed(), glazing);
   if (detail === 'skyline') return;
-  for (const x of [-30.5, -25.1, 25.4, 30.8]) {
-    const a = radialRing(0, 1.16, 1.16, detail === 'master' ? 16 : 10);
-    const uv = [
-      [0, 0],
-      [1, 0],
-      [0.5, 1],
+  const count = Math.ceil((x1 - x0) / (detail === 'district' ? 3.2 : 1.45));
+  for (let pane = 1; pane < count; pane++) {
+    const x = x0 + ((x1 - x0) * pane) / count;
+    const ahead = z + side * 0.045;
+    beam(out, 'trim', [x, bottom, ahead], [x, head, ahead], 0.08, 0.1, steel);
+  }
+  if (detail === 'master') {
+    const transom = bottom + (head - bottom) * 0.65;
+    const ahead = z + side * 0.06;
+    beam(out, 'trim', [x0, transom, ahead], [x1, transom, ahead], 0.075, 0.09, steel);
+  }
+}
+
+function porthole(out, x, z, side, detail) {
+  const segments = detail === 'district' ? 10 : 22;
+  const center = [x, 3.03, z];
+  const circle = (a, r) => [x + r * Math.cos(a), 3.03 + r * Math.sin(a), z];
+  for (let i = 0; i < segments; i++) {
+    const a = (side * i * 2 * Math.PI) / segments,
+      b = (side * (i + 1) * 2 * Math.PI) / segments;
+    const p = circle(a, 2.05),
+      q = circle(b, 2.05);
+    const r = circle(a, 2.35),
+      s = circle(b, 2.35);
+    tri(out, 'dark', center, p, q, glazing);
+    quad(out, 'lime', [p, r, s, q], chalk);
+  }
+  if (detail === 'master') {
+    const at = z + side * 0.035;
+    beam(out, 'trim', [x - 2.02, 3.03, at], [x + 2.02, 3.03, at], 0.08, 0.09, steel);
+    beam(out, 'trim', [x, 1.01, at], [x, 5.04, at], 0.08, 0.09, steel);
+  }
+}
+
+function lightPocket(out, x0, x1, side, detail) {
+  const profile = [
+    [8.0, 12.54],
+    [9.0, 13.86],
+    [10.8, 14.93],
+    [13.1, 15.59],
+    [15.4, 15.69],
+  ];
+  const points = detail === 'skyline' ? [profile[0], profile[2], profile[4]] : profile;
+  for (let i = 1; i < points.length; i++) {
+    const [y, z] = points[i - 1],
+      [hi, far] = points[i];
+    const face = [
+      [x0, y, side * z],
+      [x1, y, side * z],
+      [x1, hi, side * far],
+      [x0, hi, side * far],
     ];
-    const c = [x, 3.1, -12.573];
-    for (let j = 0; j < a.length; j++) {
-      const point = (p) => [x + p[0], 3.1 + p[2], c[2]];
-      const t = [c, point(a[j]), point(a[(j + 1) % a.length])];
-      out.addTriangle('dark', '', t, normalFor(...t), uv, dark);
+    quad(out, 'lime', side === 1 ? face : face.toReversed(), chalk);
+  }
+  const mouth = [
+    [x0, 15.4, side * 15.69],
+    [x1, 15.4, side * 15.69],
+    [x1, 14.9, side * 9.06],
+    [x0, 14.9, side * 9.06],
+  ];
+  quad(out, 'roof', side === 1 ? mouth : mouth.toReversed(), roof);
+  if (detail === 'skyline') return;
+  for (const [x, sign] of [
+    [x0, -1],
+    [x1, 1],
+  ]) {
+    for (let i = 1; i < points.length; i++) {
+      const [y, z] = points[i - 1],
+        [hi, far] = points[i];
+      const edge = [
+        [x, y, side * 11.95],
+        [x, y, side * z],
+        [x, hi, side * far],
+        [x, hi, side * 11.95],
+      ];
+      quad(out, 'lime', side * sign === 1 ? edge : edge.toReversed(), chalk);
     }
   }
 }
 
-function monitors(out, detail) {
-  for (let i = 0; i < 7; i++) {
-    const a = -32.1 + i * 9.14,
-      b = a + 8.1;
-    const lo = -9.8,
-      hi = 7.2,
-      base = 13.05,
-      top = 16.95;
-    face(
-      out,
-      'roof',
-      [
-        [a, base, lo],
-        [a, top, hi],
-        [b, top, hi],
-        [b, base, lo],
-      ],
-      cream,
-    );
-    const uv = [
-      [0, 0],
-      [1, 0],
-      [0.5, 1],
+function hall(out, detail) {
+  abox(out, 'base', [-53.5, -0.62, -13.2], [54.9, sill, 13.15], old);
+  abox(out, 'gray', [-53.3, sill, -12.55], [54.7, 7.4, 12.55], old);
+  abox(out, 'lime', [-53.55, 7.12, -12.58], [54.9, 14.96, 12.58], chalk);
+  abox(out, 'roof', [-53.63, 14.92, -12.7], [55.02, eaves, 12.77], roof);
+  for (const side of [-1, 1]) {
+    const z = side * 12.63;
+    if (detail !== 'skyline') {
+      for (const [x0, x1] of [
+        [-49.8, -43.5],
+        [-12.3, -7.2],
+        [8.8, 13.51],
+        [45.1, 53.4],
+      ])
+        windowWall(out, x0, x1, z, 1.11, 5.54, detail, side);
+      for (const x of [-38.8, -30.62, -22.4, 17.6, 25.75, 33.61]) porthole(out, x, z, side, detail);
+    }
+    for (let i = 1; i < bayEdges.length; i++) {
+      const width = bayEdges[i] - bayEdges[i - 1];
+      if (width > 10) continue;
+      lightPocket(out, bayEdges[i - 1] + 0.45, bayEdges[i] - 0.55, side, detail);
+    }
+  }
+  for (const x of [-53.62, 55.0]) {
+    const z0 = -7.1,
+      z1 = 7.9,
+      y0 = 6.45,
+      y1 = 12.9;
+    const panes = [
+      [x, y0, z0],
+      [x, y0, z1],
+      [x, y1, z1],
+      [x, y1, z0],
     ];
-    const left = [
-      [a, base, lo],
-      [a, base, hi],
-      [a, top, hi],
-    ];
-    const right = [
-      [b, base, hi],
-      [b, base, lo],
-      [b, top, hi],
-    ];
-    for (const tri of [left, right]) out.addTriangle('lime', '', tri, normalFor(...tri), uv, cream);
-    face(
-      out,
-      'glass',
-      [
-        [a, base, hi],
-        [b, base, hi],
-        [b, top, hi],
-        [a, top, hi],
-      ],
-      sage,
-    );
+    quad(out, 'glass', x < 0 ? panes : panes.toReversed(), glazing);
+    if (detail === 'master')
+      for (let i = 1; i <= 7; i++) {
+        const z = z0 + ((z1 - z0) * i) / 8;
+        beam(
+          out,
+          'trim',
+          [x + Math.sign(x) * 0.05, y0, z],
+          [x + Math.sign(x) * 0.05, y1, z],
+          0.085,
+          0.1,
+          steel,
+        );
+      }
+  }
+}
+
+function lobbyClerestory(out, detail) {
+  const segments = detail === 'skyline' ? 10 : 24;
+  const ring = Array.from({ length: segments }, (_, i) => {
+    const angle = (i * 2 * Math.PI) / segments;
+    return [6.2 * Math.cos(angle), 1.6 + 8.0 * Math.sin(angle)];
+  });
+  for (let i = 0; i < segments; i++) {
+    const [x0, z0] = ring[i], [x1, z1] = ring[(i + 1) % segments];
+    quad(out, 'glass', [[x0, 15.02, z0], [x0, 17.08, z0], [x1, 17.08, z1], [x1, 15.02, z1]], glazing);
+    quad(out, 'lime', [[x0, 17.08, z0], [x0, 17.62, z0], [x1, 17.62, z1], [x1, 17.08, z1]], chalk);
+  }
+  horizontal(out, 'roof', ring, 17.62, roof);
+}
+
+function roofLights(out, detail) {
+  for (const [a, b] of monitors) {
+    const crest = a + (b - a) * 0.77;
+    const lowLeft = [a, eaves, -6.2],
+      lowRight = [a, eaves, 6.2];
+    const highLeft = [crest, top, -4.5],
+      highRight = [crest, top, 4.5];
+    const endLeft = [b, top, -4.5],
+      endRight = [b, top, 4.5];
+    const baseLeft = [b, eaves, -6.2],
+      baseRight = [b, eaves, 6.2];
+    quad(out, 'roof', [lowLeft, lowRight, highRight, highLeft], chalk);
+    quad(out, 'roof', [highLeft, highRight, endRight, endLeft], chalk);
+    quad(out, 'lime', [lowLeft, highLeft, endLeft, baseLeft], chalk);
+    quad(out, 'lime', [baseRight, endRight, highRight, lowRight], chalk);
+    quad(out, 'glass', [baseLeft, endLeft, endRight, baseRight], glazing);
     if (detail === 'skyline') continue;
-    for (const x of [a + 1.2, (a + b) * 0.5, b - 1.2])
-      box(out, 'trim', [x - 0.067, base, hi - 0.033], [x + 0.061, top, hi + 0.042], steel);
+    const count = detail === 'master' ? 7 : 3;
+    for (let i = 1; i < count; i++) {
+      const f = i / count;
+      beam(
+        out,
+        'trim',
+        [b + 0.05, eaves, -6.2 + 12.4 * f],
+        [b + 0.05, top, -4.5 + 9 * f],
+        0.085,
+        0.12,
+        steel,
+      );
+    }
+  }
+}
+
+function entry(out, detail) {
+  const cap = 12.78;
+  horizontal(out, 'roof', canopyOutline, cap, roof);
+  for (let i = 1; i < canopyOutline.length - 1; i++) {
+    const [a, b] = [canopyOutline[i], canopyOutline[i + 1]];
+    if (i === canopyOutline.length - 2) continue;
+    const wall = [
+      [a[0], sill, a[1]],
+      [a[0], cap, a[1]],
+      [b[0], cap, b[1]],
+      [b[0], sill, b[1]],
+    ];
+    quad(out, 'lime', wall, chalk);
+  }
+  abox(out, 'lime', [-10.0, sill, 11.4], [-8.8, cap, 27.19], chalk);
+  abox(out, 'lime', [-10.02, cap - 0.36, 26.9], [10.82, cap, 27.37], chalk);
+  abox(out, 'base', [-9.91, -0.32, 11.6], [10.78, sill, 27.42], old);
+  abox(out, 'base', [-9.8, upperEntry - 0.44, 11.6], [10.74, upperEntry, 27.41], old);
+  windowWall(out, -8.7, 10.72, 27.22, sill, 6.88, detail);
+  windowWall(out, -8.7, 10.72, 27.23, upperEntry, 12.42, detail);
+  if (detail === 'master') {
+    for (const y of [sill, upperEntry]) {
+      for (const x of [-2.1, 1.82]) {
+        beam(out, 'trim', [x, y, 27.29], [x, y + 3.35, 27.29], 0.15, 0.16, steel);
+        beam(
+          out,
+          'trim',
+          [x + 0.32, y + 1.09, 27.3],
+          [x + 0.32, y + 1.44, 27.3],
+          0.065,
+          0.075,
+          steel,
+        );
+      }
+    }
   }
 }
 
 function accessViaduct(out, detail) {
-  const a = [-40.9, 0.56, 30.9],
-    b = [33.6, 5.71, 25.1];
-  const offset = 2.55;
-  const w = (p, d) => [p[0], p[1], p[2] + d];
-  const down = ([x, y, z]) => [x, Math.max(0, y - 0.64), z];
-  const shape = [w(a, -offset), w(a, offset), w(b, offset), w(b, -offset)];
-  face(out, 'base', shape, old);
-  face(out, 'gray', [down(shape[1]), down(shape[2]), shape[2], shape[1]], old);
-  face(out, 'gray', [down(shape[3]), down(shape[0]), shape[0], shape[3]], old);
-  box(out, 'gray', [27.1, 5.02, 11.8], [34.5, 5.9, 27.4], old);
-  const supports = detail === 'master' ? 8 : detail === 'district' ? 6 : 3;
-  for (let i = 1; i <= supports; i++) {
-    const t = i / (supports + 1);
-    const [x, y, z] = a.map((value, index) => value + (b[index] - value) * t);
-    box(out, 'gray', [x - 0.39, 0.49, z - 1.83], [x + 0.39, y - 0.52, z - 1.13], old);
-    box(out, 'gray', [x - 0.39, 0.49, z + 1.13], [x + 0.39, y - 0.52, z + 1.83], old);
-    if (detail === 'skyline') continue;
-    for (const s of [-1, 1])
-      box(
+  const axis = [
+    [-1.42, upperEntry, 27.41],
+    [-1.7, 6.74, 37.5],
+    [-2.14, 5.91, 53.4],
+    [-2.58, 4.93, 69.3],
+    [-3.13, 3.93, 89.7],
+  ];
+  const width = 5.84;
+  const walk = (p, side) => [p[0] + side * width, p[1], p[2]];
+  const bottom = ([x, y, z]) => [x, y - 0.55, z];
+  for (let i = 1; i < axis.length; i++) {
+    const a = axis[i - 1],
+      b = axis[i];
+    const al = walk(a, -1),
+      ar = walk(a, 1),
+      bl = walk(b, -1),
+      br = walk(b, 1);
+    quad(out, 'base', [al, bl, br, ar], brick);
+    quad(out, 'gray', [bottom(al), al, bl, bottom(bl)], old);
+    quad(out, 'gray', [bottom(br), br, ar, bottom(ar)], old);
+    quad(out, 'gray', [bottom(ar), bottom(br), bottom(bl), bottom(al)], old);
+    const guard = (p, side, lift) => [p[0] + side * (width - 0.13), p[1] + lift, p[2]];
+    for (const side of [-1, 1]) {
+      beam(out, 'lime', guard(a, side, 0.16), guard(b, side, 0.16), 0.61, 0.34, chalk);
+      if (detail === 'skyline') continue;
+      beam(out, 'trim', guard(a, side, 0.92), guard(b, side, 0.92), 0.1, 0.095, steel);
+      const posts = detail === 'district' ? 2 : 5;
+      for (let j = 0; j < posts; j++) {
+        const t = (j + 0.35) / posts;
+        const p = a.map((v, index) => v + (b[index] - v) * t);
+        beam(out, 'trim', guard(p, side, 0.44), guard(p, side, 0.91), 0.079, 0.071, steel);
+      }
+    }
+    if (i < axis.length - 1) {
+      for (const side of [-1, 1]) {
+        const x = b[0] + side * 3.4;
+        abox(
+          out,
+          'gray',
+          [x - 0.64, -0.48, b[2] - 0.81],
+          [x + 0.64, b[1] - 0.53, b[2] + 0.81],
+          old,
+        );
+      }
+      abox(
         out,
-        'trim',
-        [x - 0.062, y, z + s * 2.43 - 0.07],
-        [x + 0.062, y + 0.82, z + s * 2.43 + 0.07],
-        steel,
+        'gray',
+        [b[0] - 4.74, b[1] - 0.91, b[2] - 0.58],
+        [b[0] + 4.74, b[1] - 0.51, b[2] + 0.58],
+        old,
       );
+    }
   }
-  for (const z of [-2.43, 2.43]) {
-    const t = (v) => [v[0], v[1] + 0.86, v[2] + z];
-    const p = t(a),
-      q = t(b);
-    face(out, 'trim', [[p[0], p[1] - 0.095, p[2]], [q[0], q[1] - 0.095, q[2]], q, p], steel);
+  const end = axis.at(-1);
+  const shoulder = [-2.93, 4.31, 82.1];
+  for (const side of [-1, 1]) {
+    const a = walk(shoulder, side), b = walk(end, side);
+    beam(out, 'lime', [a[0], a[1] + 0.41, a[2]], [b[0], b[1] + 0.41, b[2]], 0.68, 0.82, chalk);
+  }
+  for (const [x, y, z] of [[-1.89, 6.39, 44.2], [-2.31, 5.53, 59.6], [-2.78, 4.58, 76.0]]) {
+    abox(out, 'lime', [x - 1.12, y - 0.14, z - 1.13], [x + 1.12, y + 0.59, z + 1.13], chalk);
+    if (detail !== 'skyline')
+      abox(out, 'base', [x - 0.9, y + 0.58, z - 0.9], [x + 0.9, y + 0.63, z + 0.9], old);
   }
 }
 
 function library(out, detail) {
   hall(out, detail);
-  monitors(out, detail);
+  roofLights(out, detail);
+  lobbyClerestory(out, detail);
+  entry(out, detail);
   accessViaduct(out, detail);
 }
+
 export const buildModel = (out) => library(out, 'master');
 export const buildDistrict = (out) => library(out, 'district');
 export const buildSkyline = (out) => library(out, 'skyline');

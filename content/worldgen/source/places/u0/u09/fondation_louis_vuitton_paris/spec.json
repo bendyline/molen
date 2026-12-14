@@ -6,42 +6,38 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 2.26333,
-    "latitude": 48.87666
+    "longitude": 2.263400455696203,
+    "latitude": 48.87666473660817
   },
-  "visualBrief": "Overlapping translucent blue and silver sails with warm timber ribs, wrapping irregular white gallery blocks and a shadowed south entry.",
+  "visualBrief": "Twelve asymmetric silver-blue glazing sails with warm timber and pale steel supports over off-white galleries. Two public approaches, the recessed grotto edge and the slate cascade are visible from the immediate site.",
   "size": [
-    130,
-    46.334357142448425,
-    86.0999984741211
+    220.3000030517578,
+    52.98880481719971,
+    94.70000076293945
   ],
   "actualBounds": {
     "min": [
-      -64.69999694824219,
-      -0.3799999952316284,
-      -39
+      -80.80000305175781,
+      -6.800000190734863,
+      -55
     ],
     "max": [
-      65.30000305175781,
-      45.9543571472168,
-      47.099998474121094
+      139.5,
+      46.188804626464844,
+      39.70000076293945
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the documented south entrance on Avenue du Mahatma Gandhi",
+    "front": "+Z toward Avenue du Mahatma Gandhi; local +X follows the long museum frontage toward the cascade",
     "origin": "Building center at assumed grade"
   },
   "sourceFacts": [
-    "The Fondation reports 12 curved glass sails with an enveloped white gallery mass. Setec documents a 46 m sail crest and inclined support columns."
+    "The Fondation, architect and engineering sources document twelve separately folded glass sails over irregular white Ductal-clad gallery bodies.",
+    "Setec records a 46 m maximum sail crest. The operator plan shows the separate avenue and Jardin approaches, outdoor upper terraces and recessed grotto."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
@@ -50,6 +46,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -60,68 +61,88 @@
     "https://www.fondationlouisvuitton.fr/en/visiter",
     "https://accessible.net/usr/l/m/plan_acces_flv.pdf",
     "https://www.lemoniteur.fr/article/frank-gehry-fondation-vuitton-paris-xvie.1475859",
-    "https://mapcarta.com/fr/W309626332"
+    "https://mapcarta.com/fr/W309626332",
+    "https://www.archdaily.com/555694/fondation-louis-vuitton-gehry-partners",
+    "https://www.bauwelt.de/dl/956892/50_bis_55_Praxis_Louis_Vuitton.pdf",
+    "https://www.architecturalrecord.com/articles/7525-fondation-louis-vuitton",
+    "https://sites.fondationlouisvuitton.fr/digital/ressources/EXE_BIENVENUE-NUM-ACCESS_GF-EN.pdf",
+    "https://www.data.gouv.fr/datasets/referentiel-a-grande-echelle-rge"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      2.26333,
-      48.87666
+      2.263400455696203,
+      48.87666473660817
     ],
-    "heading": 0,
+    "heading": 0.298,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W309626332",
+    "elevation": 36.18,
+    "datum": "sea-level",
+    "source": "https://www.fondationlouisvuitton.fr/en/fondation/the-building",
     "orientationPolicy": "approximate-visualization",
-    "note": "Mapped museum way 309626332 supplies a draft center and the public access plan signs the south-facing entrance. The curved outline, terrace datum and grade contact remain pending."
+    "note": "The avenue lobby and Jardin entrance are separate public grade contacts. The glass sails extend beyond the white museum body and its mapped footprint. The connected grotto and eastern slate cascade meet the park terraces."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The twelve sail curves, ribs, glass hue and gallery blocks are original visual approximations.",
-    "No interior gallery, artwork, pond geometry or adjacent Jardin d’Acclimatation buildings are included."
+    "Medium-fi exterior with the two ground-floor public approaches, visible roof terraces and two attached water courts. The panel spacing, low water stages and discrete sail curves follow the published engineering, terrain and daylight evidence at scene scale. Interior galleries, art installations and temporary events are outside the modeled scope."
   ],
   "qaCameras": [
     {
-      "name": "sails-and-galleries",
+      "name": "avenue-and-sails",
       "position": [
-        101,
-        75,
-        111
+        62,
+        46,
+        137
       ],
       "lookAt": [
-        0,
-        17,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "mahatma-gandhi-entry",
-      "position": [
-        0,
-        7,
-        102
-      ],
-      "lookAt": [
-        0,
         16,
-        0
+        17,
+        -2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "avenue-entrance",
+      "position": [
+        -12.7,
+        2.22,
+        38.9
+      ],
+      "lookAt": [
+        -8.5,
+        6.3,
+        24
+      ],
+      "fov": 51
+    },
+    {
+      "name": "garden-and-terraces",
+      "position": [
+        -5,
+        23,
+        -133
+      ],
+      "lookAt": [
+        3,
+        17,
+        -11
       ],
       "fov": 47
     },
     {
-      "name": "garden-terraces",
+      "name": "east-bow-and-water-court",
       "position": [
-        -132,
-        75,
-        -106
+        125,
+        7.1,
+        23
       ],
       "lookAt": [
-        0,
+        55,
         14,
-        0
+        8
       ],
-      "fov": 47
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -132,41 +153,69 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.83
+        "localRef": "palette:#f6f3ee",
+        "name": "Ivory Ductal gallery panels",
+        "roughness": 0.82
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.88
+      },
+      "chute": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "Wet slate of the water cascade",
+        "metallic": 0.13,
+        "roughness": 0.48
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.45,
-        "roughness": 0.41
+        "metallic": 0.42,
+        "roughness": 0.43
       },
       "timber": {
         "slot": "trim",
         "graph": "wood_plain",
-        "roughness": 0.74
+        "roughness": 0.67
       },
-      "glass": {
+      "clear": {
         "slot": "window",
-        "localRef": "palette:#adc8d5",
-        "name": "Curved blue-silver glazing",
+        "localRef": "palette:#d0dce0",
+        "name": "Silvery curved glazing",
         "alphaMode": "BLEND",
         "baseColorFactor": [
-          0.86,
-          0.97,
+          0.95,
+          0.98,
           1,
-          0.84
+          0.73
         ],
-        "roughness": 0.32,
+        "roughness": 0.27,
+        "metallic": 0.14,
+        "doubleSided": true
+      },
+      "frit": {
+        "slot": "window",
+        "localRef": "palette:#e2e8e8",
+        "name": "Pale fritted sail glazing",
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.96,
+          0.98,
+          1,
+          0.87
+        ],
+        "roughness": 0.33,
         "metallic": 0.22,
         "doubleSided": true
       },
       "window": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Recessed gallery entry glazing",
-        "roughness": 0.45,
-        "metallic": 0.2
+        "name": "Shadowed lobby glazing",
+        "roughness": 0.38,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -175,41 +224,69 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.83
+            "localRef": "palette:#f6f3ee",
+            "name": "Ivory Ductal gallery panels",
+            "roughness": 0.82
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "chute": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Wet slate of the water cascade",
+            "metallic": 0.13,
+            "roughness": 0.48
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.45,
-            "roughness": 0.41
+            "metallic": 0.42,
+            "roughness": 0.43
           },
           "timber": {
             "slot": "trim",
             "graph": "wood_plain",
-            "roughness": 0.74
+            "roughness": 0.67
           },
-          "glass": {
+          "clear": {
             "slot": "window",
-            "localRef": "palette:#adc8d5",
-            "name": "Curved blue-silver glazing",
+            "localRef": "palette:#d0dce0",
+            "name": "Silvery curved glazing",
             "alphaMode": "BLEND",
             "baseColorFactor": [
-              0.86,
-              0.97,
+              0.95,
+              0.98,
               1,
-              0.84
+              0.73
             ],
-            "roughness": 0.32,
+            "roughness": 0.27,
+            "metallic": 0.14,
+            "doubleSided": true
+          },
+          "frit": {
+            "slot": "window",
+            "localRef": "palette:#e2e8e8",
+            "name": "Pale fritted sail glazing",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.96,
+              0.98,
+              1,
+              0.87
+            ],
+            "roughness": 0.33,
             "metallic": 0.22,
             "doubleSided": true
           },
           "window": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Recessed gallery entry glazing",
-            "roughness": 0.45,
-            "metallic": 0.2
+            "name": "Shadowed lobby glazing",
+            "roughness": 0.38,
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -219,41 +296,69 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.83
+            "localRef": "palette:#f6f3ee",
+            "name": "Ivory Ductal gallery panels",
+            "roughness": 0.82
+          },
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.88
+          },
+          "chute": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Wet slate of the water cascade",
+            "metallic": 0.13,
+            "roughness": 0.48
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.45,
-            "roughness": 0.41
+            "metallic": 0.42,
+            "roughness": 0.43
           },
           "timber": {
             "slot": "trim",
             "graph": "wood_plain",
-            "roughness": 0.74
+            "roughness": 0.67
           },
-          "glass": {
+          "clear": {
             "slot": "window",
-            "localRef": "palette:#adc8d5",
-            "name": "Curved blue-silver glazing",
+            "localRef": "palette:#d0dce0",
+            "name": "Silvery curved glazing",
             "alphaMode": "BLEND",
             "baseColorFactor": [
-              0.86,
-              0.97,
+              0.95,
+              0.98,
               1,
-              0.84
+              0.73
             ],
-            "roughness": 0.32,
+            "roughness": 0.27,
+            "metallic": 0.14,
+            "doubleSided": true
+          },
+          "frit": {
+            "slot": "window",
+            "localRef": "palette:#e2e8e8",
+            "name": "Pale fritted sail glazing",
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.96,
+              0.98,
+              1,
+              0.87
+            ],
+            "roughness": 0.33,
             "metallic": 0.22,
             "doubleSided": true
           },
           "window": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Recessed gallery entry glazing",
-            "roughness": 0.45,
-            "metallic": 0.2
+            "name": "Shadowed lobby glazing",
+            "roughness": 0.38,
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -264,10 +369,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 23106,
-    "vertices": 50382,
-    "materials": 5,
-    "bytes": 2094200,
-    "sha256": "sha256:a262bb1911acdddd4b3a122040be1abf09b57671603978194ce71c623d62ed47"
+    "triangles": 50869,
+    "vertices": 107835,
+    "materials": 8,
+    "bytes": 4496764,
+    "sha256": "sha256:730d528e4e2a440de7217c8741b6a9b8f6ca24a32c11a7163c535158cba6d13d"
   }
 }

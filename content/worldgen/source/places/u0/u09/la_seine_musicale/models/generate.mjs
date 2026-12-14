@@ -30,6 +30,7 @@ const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const check = process.argv.includes('--check');
+const state = meta.state ?? 'draft';
 
 function meshFor(build, label, cap) {
   const builder = new MeshBufferBuilder();
@@ -101,16 +102,16 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: state,
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    orientationPolicy: frame.orientationControl.status === 'reviewed-native-fit' ? 'fixed' : 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: state === 'preview' ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -187,6 +188,7 @@ await emit('source.json', {
     generators: [
       { id: 'generate', path: 'models/generate.mjs' },
       { id: 'geometry', path: 'models/geometry.mjs' },
+      { id: 'registered-plan', path: 'models/registered-plan.mjs' },
     ],
     scripts: [],
     textures: [],
@@ -199,6 +201,7 @@ await emit('source.json', {
         'reference-rights/sources.json',
         'geometry-review.md',
         'preview.png',
+        ...(state === 'preview' ? ['native-placement-review.json'] : []),
         ...(source?.files.documents ?? []),
       ]),
     ],

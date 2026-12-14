@@ -1,0 +1,66 @@
+{
+  "reviewedOn": "2026-12-11",
+  "status": "placement-review-blocked",
+  "asset": "molen.worldgen.structure.chennai_airport_terminal_2",
+  "scope": "The completed 2023 Terminal 2, its lower east connector, and the arrival and departure thresholds",
+  "canonicalPlacement": "content/earth/source/placements/tf/tf3/chennai.airport.terminal.2.json",
+  "reviewBlocker": "The native departure road reaches 25.52 m across the 21.61 m terminal apron, and the current local surface controls cannot correct the rendered deck and vehicle routes together while retaining the other airport roads.",
+  "recommendation": "Keep the canonical placement in draft until the departure frontage has a continuous deck at the terminal threshold, with consistent elevations for road rendering and vehicles and both public ramps and the lower Arrivals Level Road intact.",
+  "placement": {
+    "testedCandidate": ".artifacts/structure-final-reviews/chennai-terminal-2/trial.json",
+    "candidateHash": "sha256:89e69e9d12c6611cfac47d6432759624f4bae069499601468aafc76fc30b0d1c",
+    "anchor": [80.16404232044437, 12.982645672053033],
+    "heading": 0.37363441221386573,
+    "datum": "sea-level",
+    "elevation": 14.7,
+    "footprint": "OSM way/1061239870, native ID 35185433328702, two building fragments. The cutout preserves the neighboring airport buildings."
+  },
+  "model": {
+    "status": "revised-candidate-verified-offline",
+    "fixture": ".artifacts/structure-final-reviews/chennai-terminal-2/trial-model-exact",
+    "sourceHash": "sha256:abdf7797cd7a971a994bccc2323084ac9f47518d358faae2d974e56ab423d710",
+    "runtimeHash": "sha256:8ec424656ebee8b444013c778d606484c7ffbb6b472afe7f6a2f74d807e784d2",
+    "runtimeTriangles": [963, 3756, 10933, 10933],
+    "changes": "Rebuilt the transverse silver roof folds and continuous glazed frontage. The offline revision adds footings and separately sloped landings with rail openings for both mapped pedestrian links."
+  },
+  "nativeBaseline": {
+    "capture": ".artifacts/structure-final-reviews/chennai-terminal-2/native/capture.json",
+    "captureHash": "sha256:2415c76e44d31116d96711d731743a76a06dbbc056b61f5ad818df89df6acf1f",
+    "sourceHash": "sha256:25f0a7aed2ce247d8b328a4094374908009c21dadd22fb03c15bfe0708b4cc71",
+    "runtimeHash": "sha256:0eabd11ac5c4b495c573e028ac51470647a048a3cad56f6a168f3f58a00f6563",
+    "settledViews": 4,
+    "departureImage": ".artifacts/structure-final-reviews/chennai-terminal-2/native/upper-departure-curb-and-column-join.png",
+    "departureImageHash": "sha256:57dc14258ba9d2d3390712a77ce972b1e8501cdbfcd36e9bc4edba37dc05e3a1"
+  },
+  "map": {
+    "source": "Protomaps 2026-12-08 and Mapzen z15 retained Chennai packages",
+    "vectorHash": "sha256:74a3bd08b784676877714f0bf6353bf3ac42022460dc4c70c06a2922e5e5f51d",
+    "demHash": "sha256:70eb0def1b8d87dde9da3656ef2635927928ef3ce66f758134af1cdfcad07ec2",
+    "overlappingTransportTile": [15, 23680, 15192],
+    "departureRoadId": 35184821363970,
+    "arrivalsRoadId": 35185721044040,
+    "departureRampId": 35184868934530,
+    "preservedFootwayIds": [35184400005740, 35185433328703]
+  },
+  "roadDiagnostic": {
+    "method": "Cast vertical rays through the retained roads after native road fitting and site grading. Coordinates are placement-local meters, with absolute surface elevations.",
+    "script": ".artifacts/structure-final-reviews/chennai-terminal-2/departure-deck-full.mjs",
+    "resultHash": "sha256:11919a58e08e836070aad0918db3354689e7f7a465f0d2d1ddd1330f8eb0cc20",
+    "departureRoadSamples": [
+      { "local": [-145, 57.5653], "elevation": 22.2038 },
+      { "local": [-57, 58.4387], "elevation": 25.5247 },
+      { "local": [25, 59.2525], "elevation": 21.0139 },
+      { "local": [90, 59.8976], "elevation": 19.2367 }
+    ],
+    "proposedApronElevation": 21.61,
+    "footwayThresholdElevations": [20.7661, 21.1212],
+    "footwayAuditHash": "sha256:91f340d4b45160ee7db86dd443f37b7eb09dd6b0643ef0e15b9dfca1bcbc3e11",
+    "unresolved": "The native viaduct rises nearly 4 m above the terminal floor and crosses the public departure façade. Existing road grade records require the original line vertices, and a single straight source segment spans the frontage and adjacent terminals. Landmark surface replacement leaves route elevations intact upstream. A ground correction here would affect the arrivals roadway beneath it."
+  },
+  "references": [
+    "https://www.aai.aero/en/services/domestic-projects",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1917709&lang=2&reg=3",
+    "https://moodiedavittreport.com/new-era-to-begin-at-chennai-international-airport-with-inauguration-of-integrated-terminal-building/",
+    "https://www.openstreetmap.org/way/1061239870"
+  ]
+}

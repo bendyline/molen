@@ -6,39 +6,47 @@
     "source": "https://cd.geoview.info/palais_du_peuple%2C7335461r"
   },
   "heading": {
-    "radians": 0,
-    "modelForward": "Approximately south toward Boulevard Triomphal",
-    "modelRight": "Approximately east",
-    "basis": "The parliamentary complex relation and published center locate the palace. The formal forecourt faces Boulevard Triomphal on the south, providing the signed approximate +Z axis.",
-    "uncertaintyDegrees": 30,
+    "radians": 0.2994153098176832,
+    "modelForward": "South-southeast toward the formal forecourt, 162.85° true",
+    "modelRight": "East-northeast along the ceremonial facade, 72.85° true",
+    "basis": "Public south facade axis furnished by way 4402522 of relation 7335461. The named facade and two open courtyards match its mapped outline; the plaza and independently mapped structures stay separate.",
+    "alignmentControlNodes": [
+      3665429628,
+      3665429630
+    ],
     "sources": [
-      "https://www.expobetonrdc.com/documentation/2021/Brochure_ExpoBeton_RDC_2021.pdf#page=27",
+      "https://www.openstreetmap.org/relation/7335461",
+      "https://www.openstreetmap.org/way/4402522",
       "https://www.senat.cd/wp-content/uploads/2022/03/magazine2017.pdf#page=72"
     ]
   },
   "excludedControls": "OSM way 4421991 names a tertiary road. An older Wikidata point is several hundred metres west of the building relation.",
-  "review": "Named Palais du Peuple main building. Local standard vector footprint, approach and terrain remain unverified.",
-  "status": "draft",
+  "review": "Exact exterior outline and two open court holes reviewed against the retained Protomaps building layer and ground in World Explorer.",
+  "status": "preview",
   "nativeCoverage": {
-    "searchedTerrariumZXY": [
-      [
-        13,
-        4444,
-        4194
-      ],
-      [
-        14,
-        8888,
-        8389
-      ],
-      [
-        15,
-        17776,
-        16778
-      ]
+    "standardLocalTerrainAvailable": true,
+    "standardLocalFootprintAvailable": true,
+    "terrainTiles": [
+      "15/17776/16778",
+      "15/17777/16778"
     ],
-    "standardLocalTerrainAvailable": false,
-    "standardLocalFootprintAvailable": false
+    "vectorTiles": [
+      "15/17776/16778",
+      "15/17777/16778",
+      "15/17776/16779",
+      "15/17777/16779"
+    ],
+    "removedFeatureIds": [
+      52776565468709
+    ]
   },
-  "replaceFootprint": false
+  "replaceFootprint": true,
+  "anchor": [
+    15.3031,
+    -4.3322
+  ],
+  "terrainPlacement": {
+    "datum": "sea-level",
+    "elevationMeters": 286.85
+  }
 }

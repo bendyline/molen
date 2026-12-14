@@ -6,41 +6,49 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 106.71143,
-    "latitude": 10.77789
+    "longitude": 106.71378672122958,
+    "latitude": 10.777925194455607
   },
-  "visualBrief": "A pale blue-green glass slab with dense vertical stainless framing, a multi-storey glazed base, deep arrival canopy and slight podium terrace.",
+  "visualBrief": "A blue-grey mirror-glass office tower with stepped corner cuts, dark horizontal spandrels, slim stainless mullions, a landscaped podium terrace and a signed courtyard lobby canopy.",
   "sourceFacts": {
     "heightMeters": 120,
     "aboveGroundFloors": 30,
     "typicalFloorAreaSquareMeters": [
       1600,
       2300
+    ],
+    "mappedTowerPlanEnvelopeMeters": [
+      66.1,
+      35.46
+    ],
+    "mappedPodiumPlanEnvelopeMeters": [
+      78.75,
+      41.43
     ]
   },
   "actualBounds": {
     "min": [
-      -28.200000762939453,
-      0,
-      -26.700000762939453
+      -39.19097900390625,
+      -1.4800000190734863,
+      -29.290149688720703
     ],
     "max": [
-      28.200000762939453,
+      42,
       120,
-      31.399999618530273
+      15.809782981872559
     ]
   },
   "size": [
-    56.400001525878906,
-    120,
-    58.10000038146973
+    81.19097900390625,
+    121.48000001907349,
+    45.09993267059326
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
+    "front": "+X faces Trần Bạch Đằng. -Z faces the north courtyard lobby.",
     "origin": "Ground datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior based on retained map footprints, published sections and credited views.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -65,24 +73,33 @@
     }
   ],
   "referencePages": [
-    "https://thehallmark.vn/lien-he/",
     "https://thehallmark.vn/the-hallmark-creates-a-high-end-office-highlight-in-thu-thiem-en/",
     "https://saigonoffice.com.vn/en/an-khanh-ward/the-hallmark-building.html",
     "https://www.savills.com.vn/services/leasing/office/ho-chi-minh/the-hallmark.aspx",
     "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Ho_Chi_Minh_City",
     "https://the-mett.com/cat-service/location/",
-    "https://vietcetera.com/en/the-hallmark-office-building-to-open-in-thu-thiem-new-urban-area"
+    "https://thehallmark.vn/location/",
+    "https://thehallmark.vn/wp-content/uploads/2023/06/Hinh-1-1.png.webp",
+    "https://thehallmark.vn/floor-plate/",
+    "https://thehallmark.vn/wp-content/uploads/2023/06/toa-nha-the-hallmark-e1686310747136.jpg.webp",
+    "https://thehallmark.vn/wp-content/uploads/2023/06/Hinh-4-1024x576.jpg.webp",
+    "https://the-mett.com/the-building/",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      106.71143,
-      10.77789
+      106.71378672122958,
+      10.777925194455607
     ],
-    "heading": -0.47,
+    "heading": -0.5125949679024522,
+    "elevation": 4.12,
+    "datum": "sea-level",
     "groundModelY": 0,
-    "source": "https://thehallmark.vn/lien-he/",
-    "note": "The two independent Hallmark-specific map views and the 15 Trần Bạch Đằng address support an approximate Tower A position. The lobby axis toward the street is a provisional south-southwest visualization."
+    "source": "https://thehallmark.vn/location/",
+    "note": "The owner’s view from Trần Bạch Đằng identifies The Hallmark directly north of the Ba Son Bridge approach. Two owned native polygons set the podium and notched office slab. The southeast pedestrian entrance and north courtyard drop-off follow their independent native sill levels."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -93,32 +110,29 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.3,
-        "roughness": 0.25
+        "roughness": 0.3,
+        "metallic": 0.2
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_stainless",
-        "metallic": 0.39,
-        "roughness": 0.43
+        "metallic": 0.37,
+        "roughness": 0.5
       },
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "metallic": 0,
-        "roughness": 0.87
+        "roughness": 0.86
       },
       "foundation": {
         "slot": "foundation",
         "graph": "stone_granite",
-        "metallic": 0,
-        "roughness": 0.83
+        "roughness": 0.87
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "metallic": 0,
-        "roughness": 0.82
+        "roughness": 0.87
       }
     },
     "authoredLevels": {
@@ -129,32 +143,29 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.3,
-            "roughness": 0.25
+            "roughness": 0.3,
+            "metallic": 0.2
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_stainless",
-            "metallic": 0.39,
-            "roughness": 0.43
+            "metallic": 0.37,
+            "roughness": 0.5
           },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.86
           },
           "foundation": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.87
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.87
           }
         }
       },
@@ -165,32 +176,29 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.3,
-            "roughness": 0.25
+            "roughness": 0.3,
+            "metallic": 0.2
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_stainless",
-            "metallic": 0.39,
-            "roughness": 0.43
+            "metallic": 0.37,
+            "roughness": 0.5
           },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.86
           },
           "foundation": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.87
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.87
           }
         }
       },
@@ -201,110 +209,107 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.3,
-            "roughness": 0.25
+            "roughness": 0.3,
+            "metallic": 0.2
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_stainless",
-            "metallic": 0.39,
-            "roughness": 0.43
+            "metallic": 0.37,
+            "roughness": 0.5
           },
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.86
           },
           "foundation": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.87
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "metallic": 0,
-            "roughness": 0.82
+            "roughness": 0.87
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The 120 m roof elevation is approximate. Published floor counts and area control the reconstructed envelope.",
-    "This asset models The Hallmark, Tower A of the office group. The METT, The Crest and nearby residential towers belong to separate buildings.",
-    "Named map embeds provide only approximate locations and the signed entry direction is provisional. Exact native footprint, pose and grade are pending."
+    "The 120 m roof height is a published approximation cross-checked against the 30-floor section and the 96 m neighboring METT from the same daylight view.",
+    "This asset represents Tower A and its podium. The METT, The Crest and their separately mapped structures stay independent.",
+    "Sills follow retained terrain and visible approaches. Interior details, reflection patterns and individual tenant fit-out are simplified."
   ],
   "qaCameras": [
     {
-      "name": "street-quarter",
+      "name": "bridge-and-street-side",
       "position": [
-        105,
-        81,
-        204
+        202,
+        120,
+        74
       ],
       "lookAt": [
-        0,
-        58,
-        1
+        1,
+        55,
+        -9
       ],
-      "fov": 38
+      "fov": 37
     },
     {
-      "name": "back-quarter",
+      "name": "notched-river-side",
       "position": [
-        -122,
-        82,
-        -191
+        -157,
+        109,
+        109
       ],
       "lookAt": [
         0,
-        57,
-        0
+        55,
+        -10
       ],
-      "fov": 39
+      "fov": 43
     },
     {
-      "name": "glazed-entry",
+      "name": "north-lobby",
       "position": [
-        27,
-        6,
-        67
+        13,
+        1.63,
+        -38
       ],
       "lookAt": [
-        0,
-        11,
-        14
+        8,
+        3.35,
+        -25
       ],
-      "fov": 49
+      "fov": 50
     },
     {
-      "name": "vertical-grid",
+      "name": "east-podium",
       "position": [
-        76,
-        94,
-        101
+        53,
+        2.83,
+        -4
       ],
       "lookAt": [
-        0,
-        76,
-        0
+        39,
+        3.5,
+        -4
       ],
-      "fov": 40
+      "fov": 53
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 2788,
-    "vertices": 5328,
+    "triangles": 4300,
+    "vertices": 8596,
     "materials": 5,
-    "bytes": 228484,
-    "sha256": "sha256:42661442abe31d74a4fb2d47c36034b1d9110ddc05d0aca03b9fb6c8b1772d75"
+    "bytes": 364280,
+    "sha256": "sha256:99c47860b76ad5965c926d587c083466620f65c5119c0f534e1ae20fa368c39d"
   }
 }

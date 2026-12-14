@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 117.71908,
-    "latitude": 39.03032
+    "longitude": 117.7189666229491,
+    "latitude": 39.03042146564247
   },
-  "visualBrief": "A silver oval canopy rings the open football pitch. Tall bow-shaped trusses and cable stays rise above it, with a broad entrance staircase toward the light rail station.",
+  "visualBrief": "Four pale grandstand roofs ring a green football pitch within a blue and yellow seating bowl. Twenty-two curved roof trusses flank the glazed aluminum shell. Four floodlights rise beside the rounded pavilions and the diamond canopy shelters the east steps.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces approximately east-southeast toward the Convention and Exhibition Center light rail approach.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces east-southeast toward the station plaza.",
+    "origin": "3.90 m local stadium datum below the fitted pitch center"
   },
   "sourceFacts": {
     "principalBuildingHeightMeters": 33,
@@ -21,9 +21,15 @@
     "roofSpanMeters": 29,
     "mainStairApproximateWidthMeters": 80,
     "opened": 2004,
-    "reopenedAfterUpgrade": 2023
+    "reopenedAfterUpgrade": 2023,
+    "floodlightHeightMeters": 64,
+    "exteriorRoofTrussCount": 22,
+    "pitchMeters": [
+      105,
+      68
+    ]
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale stadium geometry registered to the existing building relation, aerial imagery and finished exterior photographs.",
   "referencePages": [
     "https://www.tadi.net.cn/zuopin/m-B3147B.html",
     "https://www.aurecongroup.com/projects/property/teda-soccer-stadium",
@@ -32,19 +38,25 @@
     "https://sports.enorth.com.cn/system/2007/12/11/002462982.shtml",
     "https://mapcarta.com/W365404952",
     "https://mapcarta.com/N11060847638",
-    "https://whc.unesco.org/en/list/1443/maps/"
+    "https://whc.unesco.org/en/list/1443/maps/",
+    "https://www.teda.gov.cn/contents/21/25810.html",
+    "https://invest.teda.gov.cn/contents/2813/103661.html",
+    "https://gs.elaba.lt/object/elaba%3A1877156/1877156.pdf#page=33",
+    "https://www.openstreetmap.org/relation/9073797",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      117.71908,
-      39.03032
+      117.7189666229491,
+      39.03042146564247
     ],
-    "heading": 1.33,
+    "heading": 1.3775019615300148,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W365404952",
+    "source": "https://www.openstreetmap.org/relation/9073797",
     "sourceDocument": "site-reference.json",
-    "note": "The named stadium way supplies the draft center. The described stepped entrance facing the light rail and the mapped station east-southeast inform the provisional bearing. The pitch azimuth, swept footprint and grade await native verification."
+    "note": "The exact stadium relation and aerial field edges fix its WGS84 center and 78.925° heading. The 2023 stadium shows four separate grandstand canopies, 22 roof trusses on the two flanks, four curved circulation pavilions and four 64 m floodlight towers. The east station canopy and stepped landings sit on a local stadium grade tied to independent terrain and the structure section."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,16 +81,31 @@
             "metallic": 0.19
           },
           "fabric": {
-            "graph": "membrane",
+            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.82,
-            "metallic": 0
+            "roughness": 0.8,
+            "metallic": 0.08
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
             "roughness": 0.31,
             "metallic": 0.14
+          },
+          "entranceGlass": {
+            "name": "translucent east entrance canopy",
+            "localRef": "palette:#eef5f1",
+            "slot": "window",
+            "roughness": 0.34,
+            "metallic": 0.03,
+            "baseColorFactor": [
+              0.91,
+              0.96,
+              0.95,
+              0.7
+            ],
+            "alphaMode": "BLEND",
+            "doubleSided": true
           },
           "grass": {
             "localRef": "palette:#ffffed",
@@ -91,92 +118,92 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The 2023 stadium model uses the documented major height and span relationships. Exact roof bays, truss counts and cable attachments are photo-based exterior approximations.",
-    "Seat colors and heads, gates, pitch markings and the diamond canopy are simplified. Surrounding plazas and ancillary facilities are outside the model."
+    "The existing renovated stadium exterior and landings follow aerial photography and public engineering records. Seat blocks, roof underside framing and utility wall details are simplified.",
+    "The approximate 3.90 m datum combines the structural section and bare-earth terrain around the site. Individual pavement heights and stair details are estimates."
   ],
   "qaCameras": [
     {
-      "name": "canopy-and-pitch",
+      "name": "stadium-and-station-district",
       "position": [
-        147,
-        138,
-        199
+        183,
+        154,
+        223
       ],
       "lookAt": [
         0,
+        18,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "pitch-four-roofs-and-corner-towers",
+      "position": [
+        -115,
+        235,
+        -96
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 53
+    },
+    {
+      "name": "east-diamond-canopy-and-stairs",
+      "position": [
         14,
-        0
-      ],
-      "fov": 60
-    },
-    {
-      "name": "oval-roof-plan",
-      "position": [
-        34,
-        268,
-        59
+        2.5,
+        139
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        2,
+        6.2,
+        106
       ],
-      "fov": 57
+      "fov": 53
     },
     {
-      "name": "station-entrance",
+      "name": "west-bowed-trusses-and-landing",
       "position": [
-        -36,
-        9,
-        127
+        -40,
+        4.7,
+        -137
       ],
       "lookAt": [
-        0,
-        17,
-        55
+        -25,
+        21,
+        -90
       ],
-      "fov": 68
-    },
-    {
-      "name": "west-trusses",
-      "position": [
-        188,
-        73,
-        -156
-      ],
-      "lookAt": [
-        0,
-        17,
-        0
-      ],
-      "fov": 57
+      "fov": 55
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    217.81741333007812,
-    50.065521240234375,
-    177.4623794555664
+    316.6699981689453,
+    63.959999084472656,
+    232.47076416015625
   ],
   "actualBounds": {
     "min": [
-      -108.9000015258789,
+      -153.75999450683594,
       0,
-      -86.9623794555664
+      -108.78883361816406
     ],
     "max": [
-      108.91741180419922,
-      50.065521240234375,
-      90.5
+      162.91000366210938,
+      63.959999084472656,
+      123.68193054199219
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -192,10 +219,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6308,
-    "vertices": 13256,
-    "materials": 5,
-    "bytes": 556052,
-    "sha256": "sha256:87a6bdcbdf92c14d5e6f265ddb458ffea35aec08a20009ca390a49559def285b"
+    "triangles": 15051,
+    "vertices": 35483,
+    "materials": 6,
+    "bytes": 1461556,
+    "sha256": "sha256:d1253c1690febe8804bfb46d82bb8cf89a656123f56cb17c78ba9cb4a4c219b5"
   }
 }

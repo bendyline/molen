@@ -58,7 +58,8 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] <= 0 && Math.abs(max[1] - meta.targetHeight) < 0.25);
+assert.equal(min[1], 0, 'Circular footing reaches the authored datum');
+assert.equal(max[1], meta.targetHeight, 'Published architectural height');
 const olderMaster = await readFile(resolve(dir, modelPath)).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -90,24 +91,25 @@ await emit('spec.json', {
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z toward the reference-facing facade',
-    origin: 'Building center at assumed grade',
+    front: '+Z toward the south-southwest circular terrace approach',
+    origin: 'Mapped center of the UB Tower shaft at the lower podium datum',
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status ?? 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    ...(frame.datum ? { datum: frame.datum, elevation: frame.elevation } : {}),
+    orientationPolicy: 'matched to the mapped shaft edges',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: meta.fidelityStatus ?? 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

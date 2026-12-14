@@ -1,22 +1,20 @@
 # Grand Jamia Mosque, Bahria Town geometry review
 
-The overhead view shows one dominant dome and the twenty smaller ones. The lower approach view shows the stairs and green trim around the pointed opening. Each runtime tier keeps the circular drum, red roof and four minarets.
+Reviewed the existing mosque exterior on December 11, 2026. The rebuilt model follows the surveyed round prayer hall, four square minarets and the garden’s long north-northwest axis. Five settled World Explorer views cover the district, public forecourt, garden and fountain, round hall and stair contact.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The retuned shared surfaces read as muted terracotta brick, pink-brown clay domes, pale roof and stone landings, and restrained green trim. The north gate opens onto the garden. The pale stair closes onto the prayer hall’s entrance recesses. The garden keeps the street, native fountain water and adjacent vegetation.
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 7,496 triangles. Byte-exact regeneration passed. `sha256:ef25d6f1e13c39becdc8e041ee61b4da2fa1528a4424f19da788e29e8cdec499`. |
-| Imported model | Molen hash verification passed. `sha256:6e38c548eeb5ebba935faf1c074c8de49df01ef4337cd6b4d3116f7338f1fd31`. |
-| Skyline | 972 triangles. File hash and budget verified. `sha256:655b750382faf4d419cac163947e54c4cee2c22a8bfab166caccc65f1e5e63b8`. |
-| District | 3,916 triangles. File hash and budget verified. `sha256:c3bb293d0153010e9bb2caa20ba5377c0ca8df52d3be00cf1f55aa332c868716`. |
-| Street | 7,496 triangles. File hash and budget verified. `sha256:d73ee8893724bf8b87ac8b3b771f043a64340f761aca30ff9928bf01bb88e605`. |
-| Closeup | 7,496 triangles. File hash and budget verified. `sha256:d73ee8893724bf8b87ac8b3b771f043a64340f761aca30ff9928bf01bb88e605`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:edd70cdbbaf07133f7bdf70b763b65e39475b5a4849e9a0bfd2ab58b4db5bb90`. |
+| Geometry | Triangles | SHA-256 |
+| --- | ---: | --- |
+| Source | 11,601 | `sha256:3c0129fe3473a72b286ff47e4d6c60642e9f8e63186b5fd8708067bdda07b111` |
+| Imported | 11,601 | `sha256:4adbb21e5ea91cc83f3819631817f3a480041ab8cb4c505dec259e4cbb38c9e3` |
+| skyline | 925 | `sha256:90f8f040cedaf88ee299083f94b7f42b42d6632e87790fd00b7519f468ebe92a` |
+| district | 3,743 | `sha256:1f3345e1eeef6e6158748ef06cb209c10194b570a8249446d2bf825dc2fd4e7e` |
+| street | 11,601 | `sha256:a37eba34f42d8a096dd94e85b6097e88677e9e9a9941c44e4570ed7527192eb3` |
+| closeup | 11,601 | `sha256:a37eba34f42d8a096dd94e85b6097e88677e9e9a9941c44e4570ed7527192eb3` |
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+The fitted circular platform radius is 47.11 m and the mapped outer prayer hall radius is 39.29 m. The minarets use the contractor’s reported 165 ft height. Roof and dome proportions follow aerial and daylight visual controls. The exact mask replaces the two overlapping hall polygons, four minarets and three gates.
 
-The named mosque building way and Wikidata Q18206214 identify the Lahore monument. The Al Fozan site plan and a geolocated photograph from south of the building support the approximate front bearing. The individual circular outline, dome locations and grade need native fit.
+The target generator, runtime integrity check, scene schema and 30 headless simulation ticks passed. See the [native placement review](native-placement-review.json) for view hashes and terrain contacts and the [source notes](reference-rights/sources.json) for evidence and attribution.
 
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+[World Explorer summary preview](preview.png) `sha256:9d13a8e148d8c2002753090f09de32e3d405413f70b6f51c0e449d9c2f294ba0`.

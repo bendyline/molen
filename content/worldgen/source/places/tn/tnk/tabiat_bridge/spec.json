@@ -9,28 +9,28 @@
     "longitude": 51.4205,
     "latitude": 35.75442
   },
-  "visualBrief": "Two curved pedestrian decks above a three-dimensional red-brown steel truss. Three branching piers support short upper overlooks and wide platforms.",
+  "visualBrief": "Two curved timber-tone pedestrian decks and pale neutral steel lattice on three branching piers, with open overlooks and park ramps.",
   "size": [
-    281.9077453613281,
-    28.431915283203125,
-    36.50152015686035
+    312,
+    40.66362190246582,
+    87.39590644836426
   ],
   "actualBounds": {
     "min": [
-      -148.77667236328125,
-      -6,
-      -15.992692947387695
+      -177.6999969482422,
+      -21.799999237060547,
+      -18.44590950012207
     ],
     "max": [
-      133.13107299804688,
-      22.431915283203125,
-      20.508827209472656
+      134.3000030517578,
+      18.863622665405273,
+      68.94999694824219
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+X east toward Taleghani Park; +Z south on the outer truss face",
-    "origin": "Published landmark point at the crossing, referenced to provisional terrain"
+    "origin": "Fixed 1,406.0 m bridge model datum at the mapped crossing in WGS84"
   },
   "sourceFacts": {
     "documentedLengthMeters": 270,
@@ -39,11 +39,13 @@
     "opened": 2014
   },
   "referencePages": [
-    "https://the.akdn/en/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/tabiat-pedestrian-bridge",
-    "https://www.archdaily.com/783702/tabiat-pedestrian-bridge-diba-tensile-architecture",
-    "https://en.wikipedia.org/wiki/Tabiat_Bridge"
+    "https://dibats.com/wp-content/uploads/2017/10/Tabiat-Bridge-Edit.pdf",
+    "https://www.archnet.org/sites/15126?media_content_id=113065",
+    "https://www.openstreetmap.org/relation/6695059",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
-  "materialMethod": "Metric shared concrete and metal surfaces with vertex tints. The observation glazing is local color.",
+  "materialMethod": "Shared wood grain, metal and boardformed concrete with metric UVs and daylight vertex tints.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
@@ -51,12 +53,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -67,21 +69,21 @@
     }
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       51.4205,
       35.75442
     ],
     "heading": 0,
-    "elevationMeters": 0,
-    "source": "https://en.wikipedia.org/wiki/Tabiat_Bridge",
-    "note": "Published crossing point and the location of the east and west parks provide the draft frame. The measured deck centerline, land connections, terrain and expressway clearance need native review."
+    "elevationMeters": 1406,
+    "source": "https://dibats.com/wp-content/uploads/2017/10/Tabiat-Bridge-Edit.pdf",
+    "note": "The curved deck, three branching supports and park approaches follow the mapped outline, architect’s plans and independent bare-earth check. Modarres Expressway remains mapped underneath."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The section is reconstructed from the architect’s published project and award photographs. Exact level transitions, restaurant volumes, planting and helical stairs are simplified or outside scope.",
-    "Native roadway range, grade at the three piers and transitions into both parks require in-world comparison."
+    "Approach grades follow the architect’s park plans, mapped paths, global bare-earth comparison and settled renderer. The corrections support the modeled connections without changing the expressway terrain.",
+    "The public walkways, railings, viewing platforms and concrete landing abutments are exterior medium-fi estimates. Individual stairs and restaurants are outside this modeled scope."
   ],
   "qaCameras": [
     {
@@ -164,8 +166,8 @@
           },
           "deck": {
             "slot": "trim",
-            "graph": "concrete_panel",
-            "roughness": 0.98,
+            "graph": "wood_plain",
+            "roughness": 0.92,
             "metallic": 0
           },
           "steel": {
@@ -201,10 +203,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5600,
-    "vertices": 13168,
+    "triangles": 6724,
+    "vertices": 15776,
     "materials": 4,
-    "bytes": 544156,
-    "sha256": "sha256:22413892506ea5002b9e3b2dca9ad31df7e18d3790fa9f004e6b59d1d83a2929"
+    "bytes": 651536,
+    "sha256": "sha256:ffe48588128eadc5a0d9fc0c5a392bd6eacb0cd09faa15d932d0d97627195d94"
   }
 }

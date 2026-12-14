@@ -30,6 +30,7 @@ const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const check = process.argv.includes('--check');
+const nativeReviewed = frame.orientationControl?.status === 'native-reviewed';
 
 function meshFor(build, label, cap) {
   const builder = new MeshBufferBuilder();
@@ -98,16 +99,16 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: nativeReviewed ? 'approved-preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    orientationPolicy: nativeReviewed ? 'fixed-native-roof-lips' : 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: nativeReviewed ? 'approved-preview' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

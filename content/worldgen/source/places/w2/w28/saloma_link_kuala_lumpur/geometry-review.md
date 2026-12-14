@@ -1,16 +1,16 @@
 # Saloma Link geometry review
 
-Reviewed December 1, 2026. Both oblique views show the 69 m arch and alternating pale geometric facets. The entry view confirms a continuous narrow deck, railings and repeated framing at walking height. All LODs preserve the long taper; offline glass appears opaque. Native clearance, surface transitions and nighttime appearance remain unreviewed.
+The 69 m folded canopy spans the Klang River and both AKLEH carriageways. The bridge carries a 4 m walk, a Kampong Bharu lift and staircase, and the southeast ramp toward KLCC. The daylight finish uses silver aluminum, perforations and muted blue-green glazing.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 648 |
-| District | 2,224 |
-| Street | 6,496 |
-| Closeup | 9,888 |
+Six settled native views verified the canopy and ground interfaces. Roadway raycasts found 6.21 m minimum clearance under the modeled deck at the sampled lane centers. The elevations are approximate.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral water plane.
+| Runtime level | Triangles | SHA-256 |
+|---|---:|---|
+| skyline | 972 | sha256:05d3e9af8233346d593d43adfc1ccc3a1ca4367a0a6e1bf5f29f7eeb908e039e |
+| district | 3,938 | sha256:30977fc3daf1b8560fb03c5126da7410877e0f770fdadbc2809164383baa6672 |
+| street | 11,300 | sha256:a5527cf9c257e041957f506e19aec343b997067fc1378e778ae9b9c214e40791 |
+| closeup | 15,684 | sha256:11cc342370938f2452cac1db5afb2623ac887d9dcefb66962c4fb1fd9e59da7a |
 
-Public bridge coordinate and two geotagged views support a draft crossing axis. The 8 m terrain offset under the deck is provisional. Exact cover ends, highway clearance and abutment contact remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+Deterministic geometry generation, imported asset hashes, scene validation and a 30-tick simulation passed.
 
-Master hash `sha256:6fd93bc6d4ba189c7e072476a0a4861d338222dc11dc439e6966249bc604eaaa`.
+[Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json)

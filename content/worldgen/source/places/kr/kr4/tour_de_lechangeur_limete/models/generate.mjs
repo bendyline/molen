@@ -43,6 +43,7 @@ const {
   limits,
   cameras,
   mapSource,
+  state,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -80,7 +81,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] < -5 && min[1] > -13, 'Approach and base extend to surveyed site levels');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -120,17 +121,17 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    front: '+Z points southeast along the visitor viaduct',
+    origin: 'Model datum at the fitted round tower podium',
   },
   geometrySource:
-    'Original deterministic exterior based on the architect dimensions and credited views.',
+    'Original deterministic exterior based on retained aerial plan controls, the reported as-built height and credited daylight photographs.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: state === 'approved-preview' ? 'preview' : 'draft',
     anchor,
     heading,
     groundModelY: 0,
@@ -150,7 +151,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: state === 'approved-preview' ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -180,7 +181,7 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [340, 0.2, 340] },
+        transform: { pos: [0, -4.2, 123], rot: [Math.sin(0.01), 0, 0, Math.cos(0.01)], scale: [510, 0.2, 590] },
         renderable: {
           kind: 'primitive',
           ref: 'box',

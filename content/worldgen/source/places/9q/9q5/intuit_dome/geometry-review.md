@@ -1,16 +1,16 @@
-# Intuit Dome geometry review
+# Intuit Dome model and placement review
 
-Reviewed December 1, 2026. I inspected the main arena oblique, the glazed plaza approach and solar roof, and all runtime variants. The diagonal structural net wraps the oval volume and opens over the entrance. Roof panels, entrance canopy and northwestern glazing remain visible at street and district distances.
+Reviewed December 11, 2026. The pale silvery shell spans about 235 m east to west and 149 m north to south. Its red exposed northwest structure leads to a recessed blue-grey entrance. Warm white membrane, slate solar rows and the muted blue roof medallion agree with daylight site photography. The arena entrance meets the native paved approach. The southern Players Garage and associated roads remain in place.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 560 |
-| District | 1,160 |
-| Street | 1,792 |
-| Closeup | 2,280 |
+The registered aerial sets the shell and open lobby extents. Roof profiles, construction details and vertical positions are visual estimates.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+The scope covers the arena shell, solar roof and ticketing doors. The outdoor trellis, concessions, public art, garage and interior remain outside the modeled scope.
 
-The mapped arena center and northwest plaza evidence support a draft pose. Exact polygon fit, terrain contact and live exterior review remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 932 | 5 |
+| district | 1908 | 5 |
+| street | 2806 | 5 |
+| closeup | 3732 | 5 |
 
-Master hash `sha256:bee037350187e400deed23df0f33344318dadea1f72e309094d9021b7fbb2839`.
+Source sha256:cf1fe8f4acc181001739b62254cbd08f82616f7ac194a1825e549bc6e4a365e2. Runtime sha256:2a2140faf848c4aa64a98df2b6a59a8c2ed56a4496d34a20df7c759878dc82e4. [Native World Explorer review](native-placement-review.json).

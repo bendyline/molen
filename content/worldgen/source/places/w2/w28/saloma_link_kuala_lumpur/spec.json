@@ -6,34 +6,35 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 101.70808,
-    "latitude": 3.16104
+    "longitude": 101.70823044996901,
+    "latitude": 3.161006736982129
   },
-  "visualBrief": "A 69 m enclosed pedestrian bridge with a bowed and tapered geometric canopy, alternating translucent facets and a narrow deck.",
+  "visualBrief": "A 69 m pedestrian bridge with overlapping silver steel leaves, perforated panels, teal glazing, a Kampong Bharu lift and a descending KLCC ramp.",
   "size": [
-    7.869161128997803,
-    8.988084852695465,
-    69.13999938964844
+    197.43971252441406,
+    21.141661167144775,
+    71.18871641159058
   ],
   "actualBounds": {
     "min": [
-      -3.9345805644989014,
-      -0.5799999833106995,
-      -34.56999969482422
+      -73.30449676513672,
+      -13.699999809265137,
+      -63.82871627807617
     ],
     "max": [
-      3.9345805644989014,
-      8.408084869384766,
-      34.56999969482422
+      124.13521575927734,
+      7.441661357879639,
+      7.360000133514404
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the southeastern KLCC side of the enclosed pedestrian crossing",
-    "origin": "Covered span center at the pedestrian deck surface"
+    "front": "+X southeast from Kampong Bharu toward KLCC",
+    "origin": "Pedestrian deck center at an estimated 42.7 m absolute elevation."
   },
   "sourceFacts": [
-    "VERITAS documents the local betel-leaf arrangement inspiration and the connection between Kampong Bharu and KLCC. The official report distinguishes the 69 m covered crossing from the 370 m total path."
+    "VERITAS records a 69 m covered span and 370 m total connection. The development corporation reports a 4 m clear pedestrian route.",
+    "The project engineer describes a three-dimensional truss carried by four bearings. The as-built plan shows a Kampong Bharu lift and stairs and the folded southeast viaduct."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -51,71 +52,76 @@
   "referencePages": [
     "https://www.theveritasdesigngroup.com/portfolio/saloma-link/",
     "https://www.parlimen.gov.my/ipms/eps/2022-08-01/ST.163.2022%20-%20ST%20163.2022.pdf#page=80",
-    "https://commons.wikimedia.org/wiki/File:Saloma_Link_Bridge_01.jpg",
-    "https://commons.wikimedia.org/wiki/File:Saloma_Link_Bridge_04.jpg",
-    "https://en.wikipedia.org/wiki/Saloma_Link",
-    "https://mapcarta.com/W775839625",
-    "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N03/N03E101.hgt.gz",
-    "https://whc.unesco.org/en/statesparties/my/"
+    "https://www.archdaily.com/972216/pintasan-saloma-bridge-veritas-design-group/61977c289a957a32d72c67a6-pintasan-saloma-bridge-veritas-design-group-site-plan",
+    "https://www.archdaily.com/972216/pintasan-saloma-bridge-veritas-design-group/61977c279a957a32d72c67a5-pintasan-saloma-bridge-veritas-design-group-axonometric",
+    "https://www.archdaily.com/972216/pintasan-saloma-bridge-veritas-design-group",
+    "https://structurae.net/en/literature/conference-paper/saloma-link-footbridge-the-kuala-lumpur-iconic-footbridge/preview-download",
+    "https://www.openstreetmap.org/way/775839625",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      101.70808,
-      3.16104
+      101.70823044996901,
+      3.161006736982129
     ],
-    "heading": 0.950825,
-    "groundModelY": -8,
-    "source": "https://en.wikipedia.org/wiki/Saloma_Link",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Public bridge coordinate and two geotagged views support a draft crossing axis. The 8 m terrain offset under the deck is provisional. Exact cover ends, highway clearance and abutment contact remain pending."
+    "heading": -0.8753352462336339,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/775839625",
+    "orientationPolicy": "as-built-axis",
+    "note": "The 69 m covered span follows the exact pedestrian axis and elevated ends in the architect’s plan and the current map. The separate highway and canal follow native features.",
+    "datum": "sea-level",
+    "elevation": 42.7
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "No ramps beyond the cover or ground interfaces are authored. Facet counts, end seats, roof height and nighttime color reproduction are approximate.",
-    "Geotags are approach controls only. The local deck clearance is provisional."
+    "The model covers the 69 m leaf canopy, elevated access on both banks and their connections to the mapped public paths. The remainder of the 370 m route stays native.",
+    "Absolute terrain and motorway elevations are medium-fi estimates from open bare-earth data and the documented relative clearances.",
+    "Daylight aluminum, perforated panels and teal glazing use a simplified pattern."
   ],
   "qaCameras": [
     {
       "name": "leaf-canopy-oblique",
       "position": [
-        42,
-        30,
-        65
+        53,
+        48,
+        92
       ],
       "lookAt": [
+        10,
         0,
-        2,
-        0
+        -16
       ],
       "fov": 46
     },
     {
       "name": "inside-covered-walk",
       "position": [
-        0.02,
-        2.15,
-        33.5
+        31,
+        2,
+        0
       ],
       "lookAt": [
-        0,
-        2.85,
-        5
+        -8,
+        2.2,
+        0
       ],
       "fov": 46
     },
     {
       "name": "opposite-end",
       "position": [
-        -37,
-        23,
-        -48
+        -88,
+        26,
+        37
       ],
       "lookAt": [
-        0,
-        3,
-        -6
+        -25,
+        -1,
+        0
       ],
       "fov": 46
     }
@@ -137,20 +143,32 @@
         "metallic": 0.38,
         "roughness": 0.43
       },
+      "panel": {
+        "slot": "wall",
+        "localRef": "palette:#a4c4c4",
+        "baseColorFactor": [
+          0.91,
+          0.97,
+          0.98,
+          1
+        ],
+        "doubleSided": true,
+        "roughness": 0.48,
+        "metallic": 0.35
+      },
       "facet": {
         "slot": "window",
         "localRef": "palette:#86aeb7",
-        "name": "Translucent geometric bridge panels",
         "baseColorFactor": [
-          0.95,
+          0.85,
+          0.98,
           0.99,
-          1,
-          0.79
+          0.58
         ],
         "alphaMode": "BLEND",
         "doubleSided": true,
-        "roughness": 0.37,
-        "metallic": 0.19
+        "roughness": 0.32,
+        "metallic": 0.18
       }
     },
     "authoredLevels": {
@@ -168,20 +186,32 @@
             "metallic": 0.38,
             "roughness": 0.43
           },
+          "panel": {
+            "slot": "wall",
+            "localRef": "palette:#a4c4c4",
+            "baseColorFactor": [
+              0.91,
+              0.97,
+              0.98,
+              1
+            ],
+            "doubleSided": true,
+            "roughness": 0.48,
+            "metallic": 0.35
+          },
           "facet": {
             "slot": "window",
             "localRef": "palette:#86aeb7",
-            "name": "Translucent geometric bridge panels",
             "baseColorFactor": [
-              0.95,
+              0.85,
+              0.98,
               0.99,
-              1,
-              0.79
+              0.58
             ],
             "alphaMode": "BLEND",
             "doubleSided": true,
-            "roughness": 0.37,
-            "metallic": 0.19
+            "roughness": 0.32,
+            "metallic": 0.18
           }
         },
         "errorMeters": 2.2
@@ -200,20 +230,32 @@
             "metallic": 0.38,
             "roughness": 0.43
           },
+          "panel": {
+            "slot": "wall",
+            "localRef": "palette:#a4c4c4",
+            "baseColorFactor": [
+              0.91,
+              0.97,
+              0.98,
+              1
+            ],
+            "doubleSided": true,
+            "roughness": 0.48,
+            "metallic": 0.35
+          },
           "facet": {
             "slot": "window",
             "localRef": "palette:#86aeb7",
-            "name": "Translucent geometric bridge panels",
             "baseColorFactor": [
-              0.95,
+              0.85,
+              0.98,
               0.99,
-              1,
-              0.79
+              0.58
             ],
             "alphaMode": "BLEND",
             "doubleSided": true,
-            "roughness": 0.37,
-            "metallic": 0.19
+            "roughness": 0.32,
+            "metallic": 0.18
           }
         },
         "errorMeters": 1.2
@@ -224,10 +266,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9888,
-    "vertices": 21840,
-    "materials": 3,
-    "bytes": 907256,
-    "sha256": "sha256:6fd93bc6d4ba189c7e072476a0a4861d338222dc11dc439e6966249bc604eaaa"
+    "triangles": 15684,
+    "vertices": 36168,
+    "materials": 4,
+    "bytes": 1492992,
+    "sha256": "sha256:49db9e15d4cf00dcff1d766c71b1f659763bebe561a49846e20406a7db6883f4"
   }
 }

@@ -26,6 +26,9 @@ const assetId = `molen.worldgen.structure.${id}`;
 const check = process.argv.includes('--check');
 const {
   title,
+  status = 'draft',
+  elevation,
+  datum,
   category = 'museum',
   wikidataId,
   module,
@@ -74,7 +77,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] > -0.35 && min[1] <= 0);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -114,7 +117,7 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
+    front: '+X faces the reception ramps',
     origin: 'Ground datum at the geographic anchor',
   },
   geometrySource:
@@ -124,9 +127,10 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status,
     anchor,
     heading,
+    ...(elevation === undefined ? {} : { elevation, datum }),
     groundModelY: 0,
     source: mapSource,
     note: headingBasis,
@@ -144,7 +148,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: status === 'preview' ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },

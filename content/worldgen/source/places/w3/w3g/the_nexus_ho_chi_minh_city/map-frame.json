@@ -82,29 +82,124 @@
     "modelRight": "North-northeast along the street",
     "basis": "The converted VN-2000 site centroid sets the origin for both towers. The Tôn Đức Thắng frontage boundary sets the signed southeast-facing +Z direction."
   },
-  "identity": "Phase-one paired above-ground towers. Adjacent 3C is a different site.",
-  "review": "The civic parcel and road frontage are supported by the published filing. Individual as-built roof polygons and terrain contact remain pending.",
-  "status": "draft",
+  "identity": "Phase one is Riverfront Financial Centre on the river and The Nexus inland. Separate hotel plots and adjacent 3C stand outside the phase-one site.",
+  "review": "The two exact native footprints, entrance thresholds and intervening paved square passed native World Explorer review.",
+  "status": "preview",
   "nativeCoverage": {
-    "searchedTerrariumZXY": [
-      [
-        13,
-        6524,
-        3849
-      ],
-      [
-        14,
-        13048,
-        7698
-      ],
-      [
-        15,
-        26096,
-        15396
-      ]
+    "source": "Protomaps Basemap 2026-12-08",
+    "tiles": [
+      {
+        "x": 26096,
+        "y": 15396,
+        "z": 15,
+        "sha256": "sha256:21427475226f47cbdd59f74922bd2d9356388d1cfdd4821a002d6483f1637682"
+      },
+      {
+        "x": 26097,
+        "y": 15396,
+        "z": 15,
+        "sha256": "sha256:fbed384ef588d9b37b4bc451f819ee66cc9a30099294e197c160151a41c77354"
+      },
+      {
+        "x": 26096,
+        "y": 15397,
+        "z": 15,
+        "sha256": "sha256:966b432de8023f6a6ae6ec3fb3f8dfcca05f99708b659ea6b6f69484be974963"
+      },
+      {
+        "x": 26097,
+        "y": 15397,
+        "z": 15,
+        "sha256": "sha256:d0275d3a5f867a7b53762fdf21fe0fc0d132b88fed81ff8acd0feb9bf35bb254"
+      }
     ],
-    "standardLocalTerrainAvailable": false,
-    "standardLocalFootprintAvailable": false
+    "elevationTiles": [
+      {
+        "key": "15/26096/15396",
+        "hash": "sha256:0ca7f26459d99152d7c892ba18981d08b39dcc6136f3114604cab756d64ce564"
+      },
+      {
+        "key": "15/26096/15397",
+        "hash": "sha256:03ae55d53c13b8c40a37a7f9ed88b74889293226c9f721a5ea664994670e58e4"
+      }
+    ],
+    "footprintAvailable": true
   },
-  "replaceFootprint": false
+  "replaceFootprint": false,
+  "format": "molen/source-map-frame@1",
+  "anchor": [
+    106.70685506529487,
+    10.779423551227088
+  ],
+  "heading": 1.299586643838237,
+  "elevation": 5.7,
+  "datum": "sea-level",
+  "axis": "+X runs north-northeast along the property frontage, and +Z faces east-southeast toward Tôn Đức Thắng.",
+  "coordinateSpace": "model-local-xz",
+  "source": "Phase-one property survey and the two separately named OpenStreetMap office outlines.",
+  "sourceUrl": "https://static1.cafeland.vn/cafelandnew/hinh-anh/2023/08/16/186/GPMT--The-Nexus.pdf#page=25",
+  "identityStatus": "reviewed-two-named-building-ways",
+  "mappedIdentity": {
+    "featureIds": [
+      "way/1116582923",
+      "way/1116582924"
+    ],
+    "names": [
+      "Riverfront Financial Center",
+      "The Nexus"
+    ]
+  },
+  "geometry": {
+    "polygons": [
+      [
+        [
+          20.331,
+          11.558
+        ],
+        [
+          12.89,
+          48.416
+        ],
+        [
+          -27.587,
+          49.319
+        ],
+        [
+          -17.603,
+          3.991
+        ]
+      ],
+      [
+        [
+          30.892,
+          -40.798
+        ],
+        [
+          -4.264,
+          -56.618
+        ],
+        [
+          -12.936,
+          -17.204
+        ],
+        [
+          24.533,
+          -9.315
+        ]
+      ]
+    ]
+  },
+  "terrainEvidence": {
+    "status": "approved-preview",
+    "datum": "sea-level",
+    "elevation": 5.7,
+    "macroGround": {
+      "source": "https://s3.opengeohub.org/global/edtm/filtered.dtm_edtm_m_30m_s_20060101_20151231_go_epsg.4326.3855_v20250619.tif",
+      "datum": "EGM2008 orthometric heights (EPSG:3855), WGS84 geographic (EPSG:4326)",
+      "citation": "https://doi.org/10.5281/zenodo.15645631"
+    },
+    "review": "native-placement-review.json",
+    "gradeHash": "sha256:0b804058d7db5273c2d9da0537a41c6ac306b543cf2c90f130fe8f9ca6e81ea8",
+    "pavingHash": "sha256:6b1b988f623c4a26f0876301fc4dcdc0e7be822272d8a07bc02c7c4dde66c315"
+  }
 }

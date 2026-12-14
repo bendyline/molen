@@ -1,7 +1,5 @@
 # Qintai Art Museum
 
-Low concrete galleries under terraced silver and stone roof contours, bending planked walks and planted areas beside Moon Lake.
+Atelier Deshaus’s Qintai museum uses silver and white-gravel terraces, roof courts and public walks to connect its galleries with Moon Lake. The reviewed model sits on the mapped north-shore site in Wuhan.
 
-Atelier Deshaus reports 43,080 m². Structural engineers report approximately 23.55 m to the highest point. Exterior reference images guide the contour geometry, depressed routes and broad lake terraces.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See the [geometry review](geometry-review.md), [site reference](site-reference.json) and [native placement review](native-placement-review.json).

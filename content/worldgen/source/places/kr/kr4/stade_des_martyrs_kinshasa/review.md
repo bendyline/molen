@@ -1,14 +1,14 @@
-# Stade des Martyrs geometry review
+# Stade des Martyrs model and placement review
 
-Reviewed 2026-12-01 in the offline GLB renderer. Aerial views show the open athletics bowl, red track, green pitch, blue and ochre seating sectors and single side canopy. The approach views show the repetitive pale concrete ribs and covered entrance. The final terrace view confirms that the canopy posts reach the bowl and that the perimeter ribs follow the curved exterior. The concrete base contacts local Y=0.
+Approved for medium-fi preview on 2026-12-11. Five settled World Explorer views cover the neighboring sports complex, continuous shade roof, athletics track and pitch, west concrete ribs and south public entrance. The aerial and the sports ministry’s daylight photographs support warm pale roof panels, repetitive concrete supports, red track, green synthetic turf and distinct blue, ochre and red seating. The model retains those colors at district distance, including on the risers seen from field level. [Aerial photograph](https://scooprdc.net/2023/04/15/autorisation-du-stade-de-martyrs-de-recevoir-les-prochains-matchs-de-la-caf-kabulo-mwana-kabulo-reussit-sa-premiere-mission-en-egypte/) · [September 2026 ministry photographs](https://sports.gouv.cd/actualites/rehabilitation-du-stade-des-martyrs-lengagement-du-ministre-didier-budimbu-porte-ses-fruits)
+
+The mapped pitch establishes heading `0.0877818845` at `[15.310376575, -4.33026575]`. The exact stadium relation replaces one duplicate building and leaves 438 other building records in the retained tile. The fixed `282.65 m` model datum uses a bounded bare-earth correction beneath the bowl and its immediate apron. The seven field samples settle at `282.46 m`, and the native football pitch classification remains in place. The south sill is at `288.70 m`; three modeled treads bridge the sloping approach seen in the settled street view. Heights, tread sizes and seating divisions remain medium-fi estimates. [Mapped stadium](https://www.openstreetmap.org/relation/2501887) · [GEDTM30 comparison](https://doi.org/10.5281/zenodo.15645631) · [Signed review](native-placement-review.json)
 
 | Level | Triangles | Observed detail |
 | --- | ---: | --- |
-| Skyline | 876 | Open oval, pitch, colored sectors and partial canopy |
-| District | 2,916 | Finer tiers, track divisions and more exterior ribs |
-| Street | 6,032 | Denser seating bands, supports and canopy structure |
-| Closeup | 9,776 | Full steps, track lanes, pitch lines and concrete ribs |
+| Skyline | 916 | Open oval, pitch, colored sectors and continuous canopy |
+| District | 3,148 | Finer tiers, track divisions and more exterior ribs |
+| Street | 6,712 | Denser seating bands, supports and canopy structure |
+| Closeup | 10,888 | Steps, track lanes, pitch lines and concrete ribs |
 
-The portable master reproduces byte-for-byte with `--check`. It and all four authored levels imported and passed hash verification. Concrete, painted trim, granite and roof membrane bind to shared graphs. The preview scene validates and completes 30 ticks. Browser material review remains open.
-
-The mapped main stadium way provides the draft origin. The race oval and south approach use approximate angles. Exact footprint, canopy bearing, grade and in-world review remain pending.
+The source regenerates byte-for-byte. The runtime master and all four authored levels match the captured asset hashes. The scene validated and ran for 30 ticks with hash `sha256:c3e6e6d2515d1b9a3652b6d907d63f45eb385d2e85254459ab84f026b3a3885f`. [Preview](preview.png)

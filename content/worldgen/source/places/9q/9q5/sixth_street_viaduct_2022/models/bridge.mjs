@@ -1,121 +1,298 @@
+/** Civil alignment, curved deck, concrete tied arches and three public approach ramps. */
 import {
   beam,
   beamPath,
+  loft,
+  normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import {
-  B,
-  rgb,
-} from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { alignment } from './alignment.mjs';
 
-const colors = {
-  concrete: rgb('c1c3bc'),
-  pier: rgb('b1b5ac'),
-  deck: rgb('6b7373'),
-  silver: rgb('8f9b9a'),
-  white: rgb('c4cccc'),
-};
-const joints = [-564, -465, -373, -270, -150, -7, 112, 204, 312, 408, 502.8];
-const spanRise = [10.3, 10.9, 12.4, 15.1, 18.3, 17.6, 12.7, 12.8, 11.4, 10.0];
-const deckY = 14;
-function span(out, x0, x1, rise, detail) {
-  const count = [4, 10, 24][detail];
-  const hangerCount = [0, 4, 10][detail];
-  const mid = (x0 + x1) / 2;
-  const path = (t, direction) => {
-    const u = Math.sin(Math.PI * t);
-    return [x0 + (x1 - x0) * t, deckY + rise * u, direction * (13.55 + u * rise * 0.22)];
-  };
-  for (const direction of [-1, 1]) {
-    const points = Array.from({ length: count + 1 }, (_, i) => path(i / count, direction));
-    beamPath(out, 'concrete', points, detail ? 2.55 : 3.08, detail ? 2.05 : 2.7, colors.concrete);
-    for (let i = 1; i <= hangerCount; i++) {
-      const t = i / (hangerCount + 1);
-      const at = path(t, direction);
-      if (Math.abs(at[0] - mid) > (x1 - x0) * 0.45) continue;
-      beam(
-        out,
-        'stays',
-        at,
-        [at[0], deckY + 0.13, direction * 12.65],
-        detail === 1 ? 0.27 : 0.155,
-        detail === 1 ? 0.27 : 0.155,
-        colors.white,
-      );
-    }
-  }
+const concrete = rgb('c5c6bf');
+const pier = rgb('b0b4ad');
+const travel = rgb('848681');
+const white = rgb('d9dbd2');
+const silver = rgb('879294');
+const yellow = rgb('d6b567');
+const cant = Math.tan((9 * Math.PI) / 180);
+const deckHalf = 15.24;
+const oldWest = -215.666;
+
+function evaluate(points, x) {
+  let next = points.findIndex(([station]) => station >= x);
+  if (next <= 0) next = next < 0 ? points.length - 1 : 1;
+  const [a, u] = points[next - 1],
+    [b, v] = points[next];
+  return u + ((v - u) * (x - a)) / (b - a);
 }
-function supports(out, detail) {
-  for (let i = 0; i < joints.length; i++) {
-    if (!detail && i % 2) continue;
-    const x = joints[i];
-    const bottom = i === 4 || i === 5 || i === 6 ? -7 : -3;
-    B(out, 'tower', x, bottom, 0, 4.8, 10.4 - bottom, 6.4, colors.pier);
-    if (!detail) continue;
-    for (const sign of [-1, 1])
-      beam(
-        out,
-        'tower',
-        [x, 6.6, sign * 2.13],
-        [x, deckY - 1.03, sign * 13.7],
-        4.02,
-        4.35,
-        colors.pier,
-      );
-    if (detail === 2) B(out, 'concrete', x, deckY - 2.4, 0, 4.75, 1.42, 28.1, colors.concrete);
-  }
-}
-function ramp(out, detail) {
-  if (!detail) return;
-  const x0 = 193;
-  const z0 = 32;
-  const rise = deckY - 0.2;
-  const n = detail === 2 ? 46 : 23;
-  const a0 = -Math.PI / 2;
-  const steps = 1.64;
-  const at = (t, r) => [
-    x0 + r * Math.cos(a0 + steps * 2 * Math.PI * t),
-    deckY - t * rise,
-    z0 + r * Math.sin(a0 + steps * 2 * Math.PI * t),
+
+export function deckPoint(x, offset = 0, lift = 0) {
+  const z = evaluate(alignment.points, x);
+  const direction = evaluate(alignment.points, x + 0.6) - evaluate(alignment.points, x - 0.6);
+  const slope = direction / 1.2;
+  const normal = offset / Math.hypot(1, slope);
+  return [
+    x - normal * slope,
+    evaluate(alignment.profile, x) - alignment.elevation + lift,
+    z + normal,
   ];
-  const rampPoints = Array.from({ length: n + 1 }, (_, i) => at(i / n, 15.4));
-  beamPath(out, 'concrete', rampPoints, 5.1, 0.85, colors.concrete);
-  if (detail === 2) {
-    for (const side of [-1, 1]) {
-      const railing = rampPoints.map(([, y], i) => {
-        const [x, , z] = at(i / n, 15.4 + 2.35 * side);
-        return [x, y + 1.1, z];
-      });
-      beamPath(out, 'trim', railing, 0.12, 0.12, colors.silver);
-    }
-  }
-  for (let i = 0; i < 6; i++) {
-    const [x, y, z] = at((i + 0.25) / 7, 15.4);
-    if (y > 2) beam(out, 'tower', [x, -1.0, z], [x, y - 0.18, z], 1.0, 1.08, colors.pier);
-  }
 }
-function build(out, detail) {
-  supports(out, detail);
-  for (let i = 0; i < spanRise.length; i++) {
-    const start = joints[i];
-    const end = joints[i + 1];
-    const center = (start + end) / 2;
-    const length = end - start;
-    B(out, 'concrete', center, deckY - 2.5, 0, length, 2.5, 30.48, colors.concrete);
-    if (detail) {
-      B(out, 'deck', center, deckY, 0, length, 0.11, 21.8, colors.deck);
-      for (const side of [-1, 1]) {
-        B(out, 'concrete', center, deckY, side * 12.7, length, 0.15, 3.62, colors.concrete);
+
+export function deckWidth(x) {
+  const t = Math.max(0, Math.min(1, (x - alignment.start) / (oldWest - alignment.start)));
+  return 11.65 + (deckHalf - 11.65) * t;
+}
+
+const sample = (start, end, count) =>
+  Array.from({ length: count + 1 }, (_, i) => start + ((end - start) * i) / count);
+const stations = [alignment.start, -319, -237, ...alignment.archStations];
+function pointsFor(detail) {
+  const intervals = [2, 3, 8][detail];
+  return stations
+    .slice(1)
+    .flatMap((end, i) => sample(stations[i], end, intervals).slice(0, -1))
+    .concat(stations.at(-1));
+}
+
+function face(out, slot, points, color) {
+  quad(out, slot, points, normalFor(...points), color);
+}
+
+function deck(out, detail) {
+  const points = pointsFor(detail);
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1],
+      b = points[i];
+    const upper = [
+      deckPoint(a, -deckWidth(a)),
+      deckPoint(a, deckWidth(a)),
+      deckPoint(b, deckWidth(b)),
+      deckPoint(b, -deckWidth(b)),
+    ];
+    const lower = upper.map(([x, y, z]) => {
+      const normal = y - 1.82;
+      const fill = Math.max(0, Math.min(1, (-211 - x) / 26));
+      return [x, normal + fill * (Math.min(normal, -0.42) - normal), z];
+    });
+    face(out, 'concrete', upper, concrete);
+    face(out, 'concrete', [...lower].reverse(), concrete);
+    face(out, 'concrete', [lower[0], upper[0], upper[3], lower[3]], concrete);
+    face(out, 'concrete', [lower[2], upper[2], upper[1], lower[1]], concrete);
+    if (!detail) continue;
+    const panel = [
+      deckPoint(a, -8.44, 0.02),
+      deckPoint(a, 8.44, 0.02),
+      deckPoint(b, 8.44, 0.02),
+      deckPoint(b, -8.44, 0.02),
+    ];
+    face(out, 'deck', panel, travel);
+    for (const side of [-1, 1]) {
+      const aWidth = side * (deckWidth(a) - 0.21),
+        bWidth = side * (deckWidth(b) - 0.21);
+      face(
+        out,
+        'trim',
+        [
+          deckPoint(a, aWidth, 0.12),
+          deckPoint(a, aWidth, 1.12),
+          deckPoint(b, bWidth, 1.12),
+          deckPoint(b, bWidth, 0.12),
+        ],
+        silver,
+      );
+      face(
+        out,
+        'trim',
+        [
+          deckPoint(b, bWidth + side * 0.05, 0.12),
+          deckPoint(b, bWidth + side * 0.05, 1.12),
+          deckPoint(a, aWidth + side * 0.05, 1.12),
+          deckPoint(a, aWidth + side * 0.05, 0.12),
+        ],
+        silver,
+      );
+      if (detail === 2) {
+        face(
+          out,
+          'concrete',
+          [
+            deckPoint(a, side * 8.6, 0.03),
+            deckPoint(a, side * 8.6, 0.74),
+            deckPoint(b, side * 8.6, 0.74),
+            deckPoint(b, side * 8.6, 0.03),
+          ],
+          concrete,
+        );
       }
     }
-    span(out, start, end, spanRise[i], detail);
   }
-  if (detail) {
-    const length = joints.at(-1) - joints[0];
-    const center = (joints.at(-1) + joints[0]) / 2;
-    for (const side of [-1, 1])
-      B(out, 'trim', center, deckY + 0.64, side * 15.03, length, 0.18, 0.27, colors.silver);
+  for (const [x, sign] of [
+    [alignment.start, -1],
+    [alignment.end, 1],
+  ]) {
+    const a = deckPoint(x, sign * deckWidth(x)),
+      b = deckPoint(x, -sign * deckWidth(x));
+    face(out, 'concrete', [a, b, [b[0], b[1] - 1.82, b[2]], [a[0], a[1] - 1.82, a[2]]], concrete);
   }
-  ramp(out, detail);
+  if (detail < 2) return;
+  for (const [offset, tint] of [
+    [-3.85, white],
+    [0, yellow],
+    [3.85, white],
+  ]) {
+    const interval = offset === 0 ? 12 : 13.1;
+    for (let x = alignment.start + 0.9; x < alignment.end - 5; x += interval) {
+      const end = Math.min(x + (offset === 0 ? interval : 3.45), alignment.end);
+      face(
+        out,
+        'trim',
+        [
+          deckPoint(x, offset - 0.075, 0.031),
+          deckPoint(x, offset + 0.075, 0.031),
+          deckPoint(end, offset + 0.075, 0.031),
+          deckPoint(end, offset - 0.075, 0.031),
+        ],
+        tint,
+      );
+    }
+  }
+}
+
+function arches(out, detail) {
+  const count = [3, 7, 25][detail];
+  const cables = [0, 4, 17][detail];
+  for (let i = 0; i < alignment.archRises.length; i++) {
+    const a = alignment.archStations[i],
+      b = alignment.archStations[i + 1],
+      rise = alignment.archRises[i];
+    for (const side of [-1, 1]) {
+      const at = (t) => {
+        const arch = rise * Math.sin(Math.PI * t);
+        return deckPoint(a + (b - a) * t, side * (13.32 + arch * cant), arch - 0.21);
+      };
+      beamPath(
+        out,
+        'concrete',
+        sample(0, 1, count).map(at),
+        detail === 0 ? 3.04 : 2.42,
+        detail === 0 ? 2.82 : 2.18,
+        concrete,
+      );
+      for (let k = 0; k < cables; k++) {
+        const t = (k + 1) / (cables + 1);
+        const toe = Math.min(0.94, Math.max(0.06, t + (k % 2 === 0 ? 0.18 : -0.18)));
+        beam(
+          out,
+          'stays',
+          at(t),
+          deckPoint(a + (b - a) * toe, side * 12.08, 0.09),
+          detail === 1 ? 0.148 : 0.081,
+          detail === 1 ? 0.143 : 0.081,
+          silver,
+        );
+      }
+    }
+  }
+}
+
+function piers(out, detail) {
+  for (const { x, feet } of alignment.piers) {
+    for (const [baseX, side, rawGround] of feet) {
+      const base = deckPoint(baseX, side * 10.54);
+      base[1] = rawGround - alignment.elevation;
+      const cap = deckPoint(x, side * 13.18, -1.02);
+      if (!detail) {
+        const ring = ([x, y, z]) =>
+          [
+            [-1.7, -1.7],
+            [-1.7, 1.7],
+            [1.7, 1.7],
+            [1.7, -1.7],
+          ].map(([a, b]) => [x + a, y, z + b]);
+        loft(out, 'tower', [ring(base), ring(cap)], pier, { cap: false });
+        continue;
+      }
+      const split = deckPoint(x, side * 12.36, -5.1);
+      beam(out, 'tower', base, split, 3.08, 3.56, pier);
+      for (const dx of [-4.7, 4.7])
+        beam(out, 'tower', split, deckPoint(x + dx, side * 13.42, -1.17), 2.76, 3.0, pier);
+    }
+  }
+}
+
+function approachTrack(plan, bottom, top) {
+  const lengths = [0];
+  for (let i = 1; i < plan.length; i++)
+    lengths.push(
+      lengths.at(-1) + Math.hypot(plan[i][0] - plan[i - 1][0], plan[i][1] - plan[i - 1][1]),
+    );
+  const total = lengths.at(-1);
+  return plan.map(([x, z], i) => [
+    x,
+    bottom + ((top - bottom) * lengths[i]) / total - alignment.elevation,
+    z,
+  ]);
+}
+
+function guardrail(out, points, width) {
+  for (const side of [-1, 1]) {
+    const line = points.map(([x, y, z], i) => {
+      const before = points[Math.max(i - 1, 0)],
+        after = points[Math.min(i + 1, points.length - 1)];
+      const dx = after[0] - before[0],
+        dz = after[2] - before[2],
+        f = (width * side) / Math.hypot(dx, dz) / 2;
+      return [x - f * dz, y + 1.03, z + f * dx];
+    });
+    beamPath(out, 'trim', line, 0.105, 0.13, silver);
+  }
+}
+
+function accessiblePaths(out, detail) {
+  if (!detail) return;
+  const info = alignment.eastHelix;
+  const top = evaluate(alignment.profile, info.deckJoin);
+  const helixEnd = deckPoint(info.deckJoin, -14.5).filter((_, i) => i !== 1);
+  const helix = approachTrack([...info.points, helixEnd], info.baseY, top);
+  const southEnd = alignment.southRamp.points.at(-1);
+  const merge =
+    helix.find(([x, , z]) => Math.hypot(x - southEnd[0], z - southEnd[1]) < 0.26) ?? helix[35];
+  const south = approachTrack(
+    alignment.southRamp.points,
+    evaluate(alignment.profile, alignment.southRamp.points[0][0]),
+    merge[1] + alignment.elevation,
+  );
+  const west = alignment.westRamp.centerline.map(([x, z, y]) => [x, y - alignment.elevation, z]);
+  for (const [sequence, width] of [
+    [helix, info.width],
+    [south, alignment.southRamp.width],
+    [west, 3.66],
+  ]) {
+    const points =
+      detail === 1 ? sequence.filter((_, i) => i % 3 === 0 || i === sequence.length - 1) : sequence;
+    beamPath(out, 'concrete', points, width, 0.54, concrete);
+    if (detail === 2) guardrail(out, points, width);
+  }
+  for (const i of [15, 29, 44, 58]) {
+    const [x, y, z] = helix[i];
+    beam(
+      out,
+      'tower',
+      [x, info.baseY - alignment.elevation - 0.5, z],
+      [x, y - 0.13, z],
+      1.0,
+      1.1,
+      pier,
+    );
+  }
+}
+
+function build(out, detail) {
+  deck(out, detail);
+  arches(out, detail);
+  piers(out, detail);
+  accessiblePaths(out, detail);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

@@ -1,36 +1,39 @@
 {
+  "format": "molen/source-map-frame@1",
+  "candidateId": "academy_museum_sphere_building",
   "anchor": [
-    -118.36078,
-    34.06382
+    -118.36077617430948,
+    34.06384436976652
   ],
-  "heading": -0.091787,
-  "axis": "+Z points approximately south toward the Saban link. +Y is up.",
-  "source": "OpenStreetMap's individual Sphere way supplies the draft building point. The neighboring Saban way and operator description identify the bridge direction.",
+  "heading": -0.1396020876560451,
+  "axis": "+Z points south toward the Saban north wall. +Y is up.",
+  "source": "The fitted canopy circle centers the sphere. The surveyed Saban frontage defines the east–west axis and the three pedestrian links fix the southern endpoints.",
   "sourceUrl": "https://www.openstreetmap.org/way/1360732450",
   "geometry": {
     "point": [
-      -118.36078,
-      34.06382
+      -118.36077617430948,
+      34.06384436976652
     ],
-    "pointScope": "Mapped Sphere Building point reported by Mapcarta for OpenStreetMap way 1360732450",
-    "axisMethod": "atan2(east, south) between the Sphere point and neighboring Saban point [-118.36084,34.06328]. Actual bridge bearing remains approximate."
+    "pointScope": "Least-squares circle fit to OpenStreetMap canopy part 1360732451, radius approximately 21.47 m.",
+    "axisMethod": "Use the bearing of the straight north Saban wall through the bridge endpoint control; overlay all three surveyed bridge parts."
   },
-  "note": "The named building point, neighboring building and operator's link description support the draft orientation. Bridge landings, native footprint correspondence, grade and live appearance remain pending.",
-  "format": "molen/source-map-frame@1",
-  "candidateId": "academy_museum_sphere_building",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable in the session. The offline review uses a neutral flat grade."
+    "status": "approved-reference",
+    "source": "Retained Mapzen elevation and Protomaps 2026-12-08 area extract, z15",
+    "gradeMeters": 51.17,
+    "note": "The public piazza is nearly flat across the pier bases. The native review verifies contact on the retained terrain."
   },
   "orientationControl": {
-    "uncertaintyDegrees": 12,
+    "uncertaintyDegrees": 1,
     "references": [
-      "https://mapcarta.com/W1360732450",
-      "https://mapcarta.com/W426357430",
-      "https://www.academymuseum.org/about/the-building"
+      "https://www.openstreetmap.org/way/1360732450",
+      "https://www.openstreetmap.org/way/1360732451",
+      "https://www.openstreetmap.org/way/426357430",
+      "https://assets.ctfassets.net/m3qyzuwrf176/1gYoaDZcp4aFn3Gkcay5m2/3848ea19d786a6f96c641af6d1e66664/210507_AMMP_Event_planner_One-sheet_v2.pdf#page=3"
     ],
     "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": -0.091787
-  }
+    "reviewDate": "2026-12-11",
+    "heading": -0.1396020876560451
+  },
+  "note": "The Sphere and its public terrace align to the surveyed dome center. The three covered links meet the independently mapped Saban north wall."
 }

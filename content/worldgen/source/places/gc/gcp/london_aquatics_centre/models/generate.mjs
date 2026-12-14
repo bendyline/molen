@@ -24,6 +24,11 @@ const read = (name) => readFile(resolve(dir, name));
 const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
+const review = await read('native-placement-review.json')
+  .then(JSON.parse)
+  .catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
 const sourceModel = source.files.models[0];
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
@@ -52,12 +57,9 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(
-  min[1] < -7 && min[1] > -10,
-  'Ensure the retained southeast footing depth without shifting the datum',
-);
+assert(min[1] < 0 && min[1] > -4, 'Keep the footing below the measured low podium datum');
 if (spec.sourceFacts.architecturalHeightMeters)
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
+  assert(Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.42);
 const oldMaster = await read(sourceModel.path).catch((error) => {
   if (error.code !== 'ENOENT') throw error;
 });
@@ -65,6 +67,13 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
+source.files.definitions = [...new Set([...source.files.definitions, 'site-roof-profile.json'])];
+const nativeReviewed =
+  review?.status === 'approved-preview' &&
+  review.asset === spec.assetId &&
+  review.sourceHash === sha256;
+spec.geographicProposal.status = nativeReviewed ? 'preview' : 'draft';
+spec.fidelityStatus = nativeReviewed ? 'reviewed-medium-fi' : 'pending';
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

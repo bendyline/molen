@@ -6,41 +6,63 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 116.7451666667,
-    "latitude": 23.3323333333
+    "longitude": 116.74494477596707,
+    "latitude": 23.332072884840834
   },
-  "visualBrief": "Pale portal towers and twin sagging suspension cables over the 452 m central span, with equal side spans and four short supported approach bays at each end.",
+  "visualBrief": "White concrete suspension portals, paired steel cables and the high gray-blue motorway over the southern navigation channel.",
   "size": [
-    34.41999816894531,
-    95.90999847650528,
-    963.4199829101562
+    963.719970703125,
+    98.72000002861023,
+    34.79999923706055
   ],
   "actualBounds": {
     "min": [
-      -17.209999084472656,
-      -0.8100000023841858,
-      -481.7099914550781
+      -481.8599853515625,
+      -0.7200000286102295,
+      -17.399999618530273
     ],
     "max": [
-      17.209999084472656,
-      95.0999984741211,
-      481.7099914550781
+      481.8599853515625,
+      98,
+      17.399999618530273
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the provisional southeast crossing direction.",
-    "origin": "Main span center at provisional sea level"
+    "front": "+X follows G15 toward the south shore.",
+    "origin": "The suspension midpoint at the scene representation of the navigation water datum."
   },
   "sourceFacts": {
     "openedYear": 1995,
     "publishedCrossingLengthMeters": 2400,
-    "modeledLengthMeters": 960,
+    "modeledLengthMeters": 959.12,
     "mainSpanMeters": 452,
     "sideSpanMeters": 154,
     "towerHeightMeters": 95.1,
     "mainCableSpacingMeters": 25.2,
-    "deckSurfaceWidthMeters": 24.2
+    "deckSurfaceWidthMeters": 24.2,
+    "structuralTowerHeightMeters": 95.1,
+    "modeledTowerCrestAboveSceneWaterMeters": 98,
+    "spansMeters": [
+      154,
+      452,
+      154
+    ],
+    "sideApproachesMeters": [
+      99.56,
+      99.56
+    ],
+    "roadwayWidthMeters": 24.2,
+    "mainGirderWidthMeters": 26.25,
+    "modeledPylonCenterSpacingMeters": 452,
+    "pylonSpacingMeasuredInAerialMeters": 453.9,
+    "navigationEnvelopeWidthMeters": 211.52,
+    "clearanceAboveNavigationWaterMeters": 46,
+    "maintenanceDrawingNavigationWaterElevationMeters": 1.32,
+    "deckJoinsAboveSceneWaterMeters": [
+      44.53,
+      44.53
+    ]
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -61,33 +83,36 @@
     "https://www.chaoshang.net/show.asp?id=201",
     "https://www.msa.gov.cn/public/documents/document/mdg1/odqy/~edisp/20230320085842590.pdf#page=49",
     "https://www.upc.pbs.bridgemeister.com/bridge.php?bid=492",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://www.fx361.com/page/2024/0407/23367482.shtml",
+    "https://doc.irasia.com/listco/hk/yuexiutransport/annual/2025/ar2025.pdf#page=11",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      116.7451666667,
-      23.3323333333
+      116.74494477596707,
+      23.332072884840834
     ],
-    "heading": 1.040612,
+    "heading": -1.9355724644605057,
     "groundModelY": 0,
-    "source": "https://www.msa.gov.cn/public/documents/document/mdg1/odqy/~edisp/20230320085842590.pdf#page=49",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The named navigation light and public bridge point establish a provisional corridor orientation. Anchor offset from the actual pylon midpoint, precise pylon bearing, real approach curves, native water and live appearance remain pending."
+    "source": "https://www.fx361.com/page/2024/0407/23367482.shtml",
+    "orientationPolicy": "registered-aerial-and-mapped-centerlines",
+    "note": "Aligned to the mapped G15 carriageways and aerial portal positions over Huangsha Bay south of Mayu Island. The 959.12 m authored suspension and approach unit follows the published engineering stations. The mask trims only the overlapping G15 lanes and the closed carriageway-edge lines. Mayu Island ramp loops, the north channel bridge and the extended expressway remain native."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Scope is the 154 + 452 + 154 m suspension unit and four documented 25 m near-approach bays at each end. The remaining expressway, curved ramps and islands are separate.",
-    "Engineering dimensions are attributed. Sea-level origin and deck elevations are provisional. Reference points constrain only a corridor bearing."
+    "Medium-fi exterior of the 959.12 m suspension and immediate approach unit. The remaining expressway and Mayu Island bridge segments use native geometry.",
+    "Deck profile and anchorage geometry use engineering drawings and georeferenced aerial observations. Heights follow the scene representation of the published navigation water plane."
   ],
   "qaCameras": [
     {
       "name": "harbor-suspension",
       "position": [
-        760,
+        272,
         219,
-        272
+        -760
       ],
       "lookAt": [
         0,
@@ -99,28 +124,28 @@
     {
       "name": "cable-and-portals",
       "position": [
-        171,
+        116,
         64,
-        116
+        -171
       ],
       "lookAt": [
-        0,
+        -91,
         46,
-        -91
+        0
       ],
       "fov": 57
     },
     {
       "name": "anchorage-and-piers",
       "position": [
-        150,
+        -520,
         78,
-        -520
+        -150
       ],
       "lookAt": [
-        0,
+        -342,
         28,
-        -342
+        0
       ],
       "fov": 54
     }
@@ -202,10 +227,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6656,
-    "vertices": 16176,
+    "triangles": 8656,
+    "vertices": 20304,
     "materials": 3,
-    "bytes": 664552,
-    "sha256": "sha256:d0837a66481310ed613e3a0db079e9b7bdf6a8643612a7f95dcc4290555cb215"
+    "bytes": 837144,
+    "sha256": "sha256:3b954dee83ecb308c22cccf46ac99cc8310570e753ceef3208d012a0ee8dbc9c"
   }
 }

@@ -1,16 +1,9 @@
-# Shantou Bay Bridge geometry review
+# Shantou Bay Bridge model and placement review
 
-Reviewed December 1, 2026. I inspected the full suspension span, two portal towers, shaped side cables, cable anchors and both groups of four near-approach bays. Repeated exact variant builds preserve the engineering profile. The neutral water plane is a review datum. Only the documented marine unit and short adjoining bays are included.
+The two main towers straddle the southern navigation channel between Mayu Island and the mainland. The current operator’s photographs show pale concrete portal towers, three crossbeams and a gray-blue deck lined by thin suspension cables. The 2024 maintenance elevation gives the 154 + 452 + 154 m suspension unit and the four approach bays totaling 99.56 m on each side. The model uses those stations, carries the side cables down to their anchors, and leaves about 46 m under the main girder along the marked navigation envelope. [Operator’s annual report, page 9](https://doc.irasia.com/listco/hk/yuexiutransport/annual/2025/ar2025.pdf#page=11) [Maintenance elevation, figure 1](https://www.fx361.com/page/2024/0407/23367482.shtml)
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 992 |
-| District | 3,208 |
-| Street | 5,216 |
-| Closeup | 6,656 |
+The portal midpoint and axis are fitted to the two photographed towers and the parallel native G15 carriageways. The independent aerial measurement gives 453.90 m between portal centers. The authored spacing is 452 m. The engineering elevation uses a marked 1.32 m navigation water plane. That level is represented at the World Explorer water datum. Part and approach elevations remain drawing-based approximations. The nearby terrain, shoreline and water follow the retained Mapzen and Protomaps archive. [University engineering account](https://civil.swjtu.edu.cn/info/1333/61512.htm) [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral water plane.
+The width-limited replacement tracks the authored deck. It replaces the two G15 carriageways and the two mapped carriageway-edge lines within the same cross-section. The exact zoom 12 through 15 audit preserves the Mayu ramp loops, independent roads, water and buildings. The retained bridge lines are joined at the two 44.53 m authored endpoints. [Named G15 way](https://www.openstreetmap.org/way/59139023) [Mapped carriageway edge](https://www.openstreetmap.org/way/1359110299)
 
-The named navigation light and public bridge point establish a provisional corridor orientation. Anchor offset from the actual pylon midpoint, precise pylon bearing, real approach curves, native water and live appearance remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:d0837a66481310ed613e3a0db079e9b7bdf6a8643612a7f95dcc4290555cb215`.
+The four geometry tiers, archive data, retained road checks and settled render receipts appear in [native-placement-review.json](native-placement-review.json).

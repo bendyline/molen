@@ -1,5 +1,5 @@
-# 1st Congress Tower (Banco Económico headquarters)
+# 1st Congress Tower
 
-Original exterior of Costa Lopes’ Torre 1º Congresso. It models the alternating white wave-shaped concrete cornices and recessed glazing, with a transparent three-storey public base behind cylindrical pilotis.
+The model shows Costa Lopes' Torre 1º Congresso with its pale undulating concrete courses, recessed blue-gray glazing and diagonal three-level podium. Round pilotis frame the public approach from Largo Lumeji. Banco Económico occupied the tower before selling it in June 2024.
 
-Run `node content/worldgen/source/places/kq/kq3/first_congress_tower_luanda/models/generate.mjs` to regenerate the portable master. Use `--check` to compare generated files. Native map and terrain review are pending.
+The [model review](review.md), [map frame](map-frame.json) and [native placement review](native-placement-review.json) document the exterior and ground fit. The [source generator](models/generate.mjs) reproduces the portable master.

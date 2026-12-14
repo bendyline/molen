@@ -6,34 +6,38 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 13.2289958,
-    "latitude": -8.8168783
+    "longitude": 13.229275792837143,
+    "latitude": -8.817030266781948
   },
-  "visualBrief": "Thin white horizontal undulating cornices across a 30 m square glass shaft, above a transparent three-level base and tall concrete pilotis.",
+  "visualBrief": "Deep white undulating cornices around the recessed glass shaft, a diagonal three-level glazed podium and the round pilotis above the forecourt.",
   "sourceFacts": {
     "heightMeters": 110,
     "nominalTowerSideMeters": 30,
     "architectReportedFloors": 27,
     "ctbuhAboveGroundFloors": 26,
     "publicBaseLevels": 3,
-    "completed": 2013
+    "completed": 2013,
+    "outerCornicePlanMeters": [
+      38.15,
+      38.05
+    ]
   },
   "actualBounds": {
     "min": [
-      -19.149999618530273,
-      0,
-      -18.100000381469727
+      -19.97710609436035,
+      -1.25,
+      -19.62605857849121
     ],
     "max": [
-      19.149999618530273,
+      25.841999053955078,
       110,
-      20.399999618530273
+      24.48423957824707
     ]
   },
   "size": [
-    38.29999923706055,
-    110,
-    38.5
+    45.81910514831543,
+    111.25,
+    44.11029815673828
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -69,18 +73,24 @@
     "https://www.skyscrapercenter.com/building/1o-congresso/38452",
     "https://www.world-architects.com/pt/costa-lopes-arq-luanda/project/1-congresso",
     "https://ao.near-place.com/bank-nearby-torre-sede-banco-economico-56mh6hx-avenida-do-1-congresso-do-mpla-luanda",
-    "https://mapcarta.com/pt/N9951534567"
+    "https://mapcarta.com/pt/N9951534567",
+    "https://www.archdaily.com/797696/1st-congress-tower-costa-lopes",
+    "https://www.archdaily.com/797696/1st-congress-tower-costa-lopes/5807417de58ece51fb00006a-1st-congress-tower-costa-lopes-site-plan",
+    "https://www.bancoeconomico.ao/media/3612/rc_2023_pt.pdf#page=324",
+    "https://www.bancoeconomico.ao/media/3760/rc-2025_banco_economico_pt.pdf#page=8",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      13.2289958,
-      -8.8168783
+      13.229275792837143,
+      -8.817030266781948
     ],
-    "heading": 2.204553981641366,
+    "heading": 1.085,
     "groundModelY": 0,
-    "source": "https://ao.near-place.com/bank-nearby-torre-sede-banco-economico-56mh6hx-avenida-do-1-congresso-do-mpla-luanda",
-    "note": "Building-specific bank tower locator and named Largo Lumeji square constrain the draft. The architect relates the transparent entrance to this public space. Model +Z faces northeast toward the square approximately."
+    "source": "https://www.costalopes.com/portfolio/006/",
+    "note": "Local +Z faces the Largo Lumeji approach from the southeast street. The main angled glazing, anchor, pilotis and low exterior apron follow the completed-project plans and published daylight views."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -231,78 +241,76 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The architect documents an approximately 30 m side and 110 m height. Individual slab wave shapes, floor locations and entrance glazing are reconstructed.",
-    "Subject is the completed 2013 tower historically associated with Banco Económico. Current bank offices, nearby high-rises, logo and interiors are outside scope.",
-    "The named tower locator and square establish an approximate position and approach. The exact bearings and native grade remain open."
+    "Exterior medium-fi. The traditional asset title identifies the former Banco Económico headquarters. Main street and garage grades are estimates with short terrain ties. Exact concrete cladding panel joints, signs, basement levels, interiors and roof markings are outside the model scope."
   ],
   "qaCameras": [
     {
       "name": "largo-lumeji",
       "position": [
-        85,
-        74,
-        176
+        136,
+        53,
+        110
       ],
       "lookAt": [
         0,
-        56,
-        0
+        53,
+        2
       ],
-      "fov": 39
+      "fov": 45
     },
     {
-      "name": "reverse-quarter",
+      "name": "public-pilotis",
       "position": [
-        -107,
-        69,
-        -159
+        5,
+        2.15,
+        33
       ],
       "lookAt": [
-        0,
-        56,
-        0
+        4,
+        3.6,
+        12
       ],
-      "fov": 39
+      "fov": 58
     },
     {
-      "name": "lifted-public-base",
+      "name": "garage-return",
       "position": [
-        33,
-        5.2,
-        58
+        -39,
+        3.85,
+        -7
       ],
       "lookAt": [
-        0,
-        18,
-        8
+        -16.4,
+        3.2,
+        -11.6
       ],
-      "fov": 50
+      "fov": 53
     },
     {
-      "name": "undulating-cornices",
+      "name": "high-cornices-and-crown",
       "position": [
-        40,
-        93,
-        51
-      ],
-      "lookAt": [
-        0,
+        96,
         79,
+        120
+      ],
+      "lookAt": [
+        0,
+        64,
         0
       ],
-      "fov": 46
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 6640,
-    "vertices": 13128,
+    "triangles": 9484,
+    "vertices": 18176,
     "materials": 5,
-    "bytes": 555556,
-    "sha256": "sha256:a39c9c608f630325c78b8e78d9111bd22d8484ec0cfb04f528c8aa971a02c6a8"
+    "bytes": 771416,
+    "sha256": "sha256:b36b6a110521f8e4b43d0df2466c8e75616e08c84b2c5f7b27d075f7fde9285b"
   }
 }

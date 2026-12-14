@@ -6,80 +6,92 @@
     34.038676
   ],
   "heading": -0.068,
-  "elevation": 0,
-  "origin": "California Water Board project reference, near the river crossing at provisional local terrain datum",
-  "axis": "+X approximately east toward Boyle Heights, +Z approximately south",
-  "source": "https://waterboards.ca.gov/losangeles/water_issues/programs/401_water_quality_certification/final_letters/Documents/2015/15-0166thStreetViaductReplacement.pdf#page=3",
-  "note": "The state project coordinate anchors the draft and the engineer’s west Arts District to east Boyle Heights description signs the deck. Actual bridge axis, span locations, grades, freeway clearance, ramp point and footings await the native standard map.",
+  "elevation": 77.03,
+  "origin": "Model height zero corresponds to the native Arts District approach at 77.03 m in World Explorer.",
+  "axis": "+X advances from Mateo Street toward Boyle Heights, +Z is roughly south, and the deck follows the mapped curve.",
+  "source": "https://engineering.lacity.gov/about-us/major-projects/sixth-street-viaduct-replacement-project",
+  "note": "Mapped East 6th Street and Whittier Boulevard, finished aerials and the engineer plan control the curved deck, arch order and public ramps. The modeled vertical profile follows approach grades and documented relative heights.",
+  "materialMethod": "Shared concrete and steel with vertex tints for exposed arch faces and forked piers. Authored asphalt panel and pale edge fittings follow the curved deck with metric texture scale.",
   "visualBrief": "Ten pairs of outward-leaning tied concrete arches, slender hangers, forked supports, a continuous deck and a helical pedestrian ramp.",
   "facts": {
     "bridgeLengthMeters": 1066.8,
     "nominalDeckWidthMeters": 30.48,
     "pairsOfArches": 10,
-    "opened": 2022
+    "opened": 2022,
+    "tiedArchBridgeLengthMeters": 932.69,
+    "approachRiseFeet": 63,
+    "archCantDegrees": 9,
+    "eastHelixLevels": 3.5
   },
   "limits": [
-    "The overall bridge dimensions and ten arch pairs are documented. The individual stations, arch profiles, site-grade differences and ramp placement are estimated.",
-    "The bridge lighting ribbons, traffic, surrounding park program and other roadways are outside the model. Individual pier and road elevations await native review."
+    "An engineering diagram and finished aerials control the bay stations. The deck profile ties the measured terrain approaches to the 45 ft helix and documented crossing relationships. Individual engineering levels are visual estimates.",
+    "The model covers the 2022 roadway, arches, forks and public ramp paths. The separate park build-out, stair fittings and illumination remain generalized."
   ],
   "skylineErrorMeters": 16,
   "districtErrorMeters": 3.2,
   "cameras": [
     {
-      "name": "paired-ribbon-arches",
+      "name": "full-ribbon",
       "position": [
-        -110,
-        190,
-        770
+        150,
+        192,
+        545
       ],
       "lookAt": [
-        -24,
-        14,
-        0
+        160,
+        8,
+        45
       ],
-      "fov": 52
+      "fov": 49
     },
     {
-      "name": "concrete-ties",
+      "name": "river-tracks-and-arches",
       "position": [
-        -130,
-        51,
-        -124
+        47,
+        37,
+        115
       ],
       "lookAt": [
-        -25,
-        15,
-        0
-      ],
-      "fov": 60
-    },
-    {
-      "name": "spiral-ramp",
-      "position": [
-        190,
-        39,
-        105
-      ],
-      "lookAt": [
-        190,
+        24,
         13,
-        6
+        20
       ],
-      "fov": 47
+      "fov": 57
     },
     {
-      "name": "arts-district-route",
+      "name": "east-helix",
       "position": [
-        -435,
-        46,
-        58
+        204,
+        18,
+        -84
       ],
       "lookAt": [
-        -40,
-        20,
-        0
+        169,
+        8,
+        -5
+      ],
+      "fov": 51
+    },
+    {
+      "name": "freeway-gateway",
+      "position": [
+        598,
+        21,
+        70
+      ],
+      "lookAt": [
+        644,
+        14,
+        155
       ],
       "fov": 56
+    }
+  ],
+  "nativeReview": true,
+  "sourceGenerators": [
+    {
+      "id": "alignment",
+      "path": "models/alignment.mjs"
     }
   ]
 }

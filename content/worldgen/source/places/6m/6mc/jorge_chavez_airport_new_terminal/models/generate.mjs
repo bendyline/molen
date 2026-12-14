@@ -13,6 +13,7 @@ import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
+  readOptionalJson,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
 import { buildDistrict, buildMaster, buildSkyline, surfaces } from './new-terminal.mjs';
@@ -25,6 +26,7 @@ const [spec, source] = await Promise.all(
   ['spec.json', 'source.json'].map(async (name) => JSON.parse(await read(name))),
 );
 const sourceModel = source.files.models[0];
+const review = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
 const meshFor = (build, maxTriangles) => {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   const builder = new MeshBufferBuilder();
@@ -52,7 +54,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert(min[1] < 0 && min[1] > -10, 'Foundation must extend below apron datum');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -62,6 +64,16 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
+const reviewed =
+  review?.status === 'approved-preview' &&
+  review.asset === spec.assetId &&
+  review.sourceHash === sha256;
+spec.geographicProposal.status = reviewed ? 'preview' : 'draft';
+spec.fidelityStatus = reviewed ? 'reviewed-medium-fi' : 'pending';
+if (review)
+  source.files.documents = [
+    ...new Set([...source.files.documents, 'native-placement-review.json']),
+  ];
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

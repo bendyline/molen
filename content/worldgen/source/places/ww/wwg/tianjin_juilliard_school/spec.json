@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 117.67327,
-    "latitude": 39.00217
+    "longitude": 117.67299249999998,
+    "latitude": 39.00206
   },
-  "visualBrief": "Four faceted concrete pavilions frame an open ground-level foyer. Five glazed, steel-truss bridges span the gaps above.",
+  "visualBrief": "Four individually faceted concrete pavilions frame a glazed public lobby. Five two-storey pale steel trusses connect them above the entrance courts.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the westward Haihe riverside park. The railway station side is opposite.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the Hai River park. Local +X runs along the school towards the town square.",
+    "origin": "The floor datum is beneath the central lobby in the registered campus plan."
   },
   "sourceFacts": {
     "pavilions": 4,
@@ -22,8 +22,10 @@
     "publishedGrossSquareFeet": 350000,
     "campusOpened": 2020
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from the registered aerial, completed daylight photography, first floor plan and published concert hall section.",
   "referencePages": [
+    "https://dsrny.com/project/tianjin-juilliard",
+    "https://www.gooood.cn/tianjin-juilliard-school-china-by-diller-scofidio-renfro.htm",
     "https://www.tianjinjuilliard.edu.cn/school/campus",
     "https://www.tianjinjuilliard.edu.cn/school/campus/classrooms-and-practice-rooms",
     "https://fda-online.com/wp-content/uploads/2021/04/210317_TJS-Architecture-Fact-Sheet.pdf#page=1",
@@ -33,16 +35,16 @@
     "https://whc.unesco.org/en/list/1443/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      117.67327,
-      39.00217
+      117.67299249999998,
+      39.00206
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.6009082818430207,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1215905848",
+    "source": "https://dsrny.com/project/tianjin-juilliard",
     "sourceDocument": "site-reference.json",
-    "note": "The named OpenStreetMap university way supplies the draft site center. The school documents the riverside park to the west and train station to the east, informing the signed heading. Exact orientation, individual pavilion footprints and grade still need standard-map verification."
+    "note": "Four performance and academic pavilions with the tall link bridges and public central lobby. The waterfront, station side and town square meet the mapped site around the campus."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,7 +57,7 @@
         "errorMeters": 3,
         "surfaces": {
           "panel": {
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "slot": "wall",
             "roughness": 0.89,
             "metallic": 0
@@ -81,8 +83,14 @@
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.31,
-            "metallic": 0.14
+            "roughness": 0.26,
+            "metallic": 0.17
+          },
+          "water": {
+            "localRef": "palette:#fffffe",
+            "slot": "foundation",
+            "roughness": 0.18,
+            "metallic": 0.3
           }
         }
       }
@@ -156,25 +164,25 @@
     "optimize": false
   },
   "size": [
-    136.5,
-    34.1879997253418,
-    102.67584991455078
+    130.78400039672852,
+    31.690000534057617,
+    137.48245239257812
   ],
   "actualBounds": {
     "min": [
-      -71.69999694824219,
+      -70.75,
       0,
-      -49.97584915161133
+      -56.159454345703125
     ],
     "max": [
-      64.80000305175781,
-      34.1879997253418,
-      52.70000076293945
+      60.034000396728516,
+      31.690000534057617,
+      81.322998046875
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -195,10 +203,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3518,
-    "vertices": 7068,
-    "materials": 5,
-    "bytes": 299908,
-    "sha256": "sha256:84cb5242c89240bc5be078e4cc1c961803b2d7b5ffff3fc74a34bdafa36c4a9c"
+    "triangles": 3982,
+    "vertices": 8028,
+    "materials": 6,
+    "bytes": 340388,
+    "sha256": "sha256:7b63d5675af7bb37c815a675ed43fe3b69c1845878439472934c86ee92224e2e"
   }
 }

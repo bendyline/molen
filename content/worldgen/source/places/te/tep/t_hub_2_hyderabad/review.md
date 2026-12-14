@@ -1,14 +1,7 @@
-# T-Hub 2.0 geometry review
+# T-Hub 2.0 model review
 
-Reviewed 2026-12-01 in the offline GLB renderer. Both full-building views show the stacked, alternating office slabs, open spaces beneath the wings and projecting outer edges. Ground and upper detail views show the glazed entrance, checker-panel rainscreen and dark recessed window bands. The approach slab meets local Y=0.
+ASURE and Space Group show two deep cantilevers almost the full length of the building around the planted horizontal terrace. The main checker-panel upper band continues to its return elevations. The model includes the smaller roof enclosure and its open southern screen. The upper structural roof line and mechanical housings remain photo-based estimates. The architect's drawings and 2025 street photo support the pale silver cladding, subtle panel contrast, blue-gray glass, dark soffits and muted circular facade markers. [ASURE](https://asure.in/projects/t-hub) [Envelope Technik](https://envelopetechnik.com/t-hub-phase-2/) [2025 street photo by Kavali Chandrakanth KCK](https://commons.wikimedia.org/wiki/File:HDFC_Bank_T-hub_branch.jpg)
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 384 | Distinct stacked cantilevers and the narrowed glazed base |
-| District | 1,156 | Color variation and a first pass at the panel rhythm |
-| Street | 2,528 | Finer checker panels, soffit supports and entrance canopy |
-| Closeup | 3,548 | More closely spaced panel joints, mullions and roof detailing |
+The four reinforced-concrete cores carry the steel office floors. The published cantilever reaches are 34 m north, 26 m south and 9 m on each side. The site plan aligns the long axis with these projections and the reception with the east-facing longitudinal open drive. Closely spaced railings, approximate polished stone landings and cobalt-gray glazing identify the principal reception. The northern event court has a distinct glass-lined soffit recess and its own outward door. [IIM Kozhikode case study](https://gyanodaya.iimk.ac.in/site/assets/docs/T-HubCaseStudy-Gyanodaya.pdf#page=9) [Cérge visual story](https://www.cerge.app/inclusive-venues/t-hub/visual-story)
 
-The master regenerates byte-for-byte. The master and four detail levels passed import and hash verification. The isolated scene validates and runs for 30 ticks. Concrete, painted metal, paving and roof membrane reference shared graphs. Browser material evaluation remains open.
-
-The published cantilever lengths inform the directional masses. Height and exact cladding patterns are estimated. The building-specific map point and sourced longer northern projection support the draft. The signed entrance approach, native footprint and terrain contact remain unverified.
+The bounded site grade combines an independent 30 m EGM2008 bare-earth trend, exact native road edges, and the photographed low entry step and ramps. The absolute ground and thresholds are medium-fi estimates. The placement cutout removes the two tile fragments of the Phase II building proxy. The paved arrival replaces a straight 99.8 m portion of the private driveway surface and joins the retained route at both ends. The viewer's native lot finish blends over much of the authored cobblestone banding. The separate facilities beside the hub and the public road remain part of the native scene. [GEDTM30](https://doi.org/10.5281/zenodo.15645631) [Native placement review](native-placement-review.json)

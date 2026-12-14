@@ -1,16 +1,14 @@
 # Wuhan Railway Station geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The front and elevated views check the raised central glazing, long silver train sheds and nine transverse roof elements. The exterior study has simplified platforms and no separately modeled trains.
+Reviewed in World Explorer on 2026-12-11. The building heading and anchor follow 35 archived rail alignment segments and the visible roof corners in the Esri ortho. The model preserves the 116 m central arch, nine silver roof segments and 58 m crown. The rail plate carries 11 platform islands above the open ground transfer. Daylight references support pale silver-white roof cladding, blue-gray glazing, warm gray concrete and a subdued red sign band. [AREP project book](https://www.arep.fr/app/uploads/2025/03/20250225_AREP_BOOK-INTERNATIONAL_AREP_VA_maj.pdf#page=42) · [Construction drawings and description](https://m.fx361.com/news/2011/0116/18989811.html) · [Exterior photography](https://www.batiactu.com/edito/gare-wuhan-deploie-ses-ailes-diaporama-25341.php)
 
-AREP reports the handover in 2009 and 240,000 m² including multiple levels. Architect Atlas reports a 116 m central arch span and 58 m height above grade. Other roof and platform lengths are simplified exterior estimates.
+The two station-side drop-off strips meet their entry curbs at 39.92 m against a 40.10 m departure floor. The render retains both outer approach routes, the ground transfer, water, parks and parallel railway alignments. A localized east forecourt ground grid clears the undercroft. Exact vertical road and rail controls reconnect the extracted approaches to the fitted station datum. Independent outer routes remain native. [Municipal description of the elevated entrances](https://gaj.wuhan.gov.cn/jmzx/jfts/202409/t20240909_2452148.html) · [Open bare-earth elevation source](https://doi.org/10.5281/zenodo.15645631)
 
 | Level | Triangles | Budget | Draw calls |
 | --- | ---: | ---: | ---: |
-| skyline | 560 | 1000 | 1 |
-| district | 3476 | 4000 | 5 |
-| street | 14572 | 16000 | 5 |
-| closeup | 14572 | 64000 | 5 |
+| skyline | 984 | 1000 | 4 |
+| district | 3992 | 4000 | 5 |
+| street | 15832 | 16000 | 5 |
+| closeup | 15832 | 64000 | 5 |
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:67fbeb66e54d335877de915ea4a62fa42a33fa77a8dbacc58a0c9e4ef04a98f0. Canonical runtime sha256:8c071d7dcd97d5fed41ef6cba01c5f211e2d5640fde98b4433763d48dcddf9af.
-
-The building coordinate matches the high-speed railway station architect listing. The OSM ID names a railway stop roughly 75 m off the building anchor. The west exterior and aligned track-view geotags support the approximate signed frontage. Native platform extents, grade and surrounding road clearances remain open. Native placement remains a draft pending footprint, elevation, overlap and live clearance review. [Map feature](https://mapcarta.com/29604232)
+Exact captures and source, runtime and placement digests are recorded in [the native placement review](native-placement-review.json).

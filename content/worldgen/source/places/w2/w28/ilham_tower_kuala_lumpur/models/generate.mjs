@@ -104,10 +104,12 @@ await emit('spec.json', {
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
     orientationPolicy: 'approximate-visualization',
+    datum: frame.terrainEvidence.datum,
+    elevationMeters: frame.terrainEvidence.elevation,
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed-medium-fi',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

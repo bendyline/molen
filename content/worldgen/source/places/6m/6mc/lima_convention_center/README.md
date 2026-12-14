@@ -1,9 +1,13 @@
 # Lima Convention Center
 
-Pale concrete halls frame a shaded public plaza and step upward to a glazed meeting hall with an exposed steel truss.
+The concrete convention halls frame civic passages and stepped terraces.
+The pale green glazed plenary room spans the roof with exposed steel bracing.
+The short north entrance opens toward Calle del Comercio. The east frontage
+follows Avenida de la Arqueología.
 
-The model represents the stand-alone convention center in San Borja. The Museo de la Nación, bank tower and streets are separate site context.
+Regenerate with `node content/worldgen/source/places/6m/6mc/lima_convention_center/models/generate.mjs`.
+Add `--check` for byte verification.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/6m/6mc/lima_convention_center/models/generate.mjs`
+See [geometry-review.md](geometry-review.md) and
+[native-placement-review.json](native-placement-review.json) for the
+architectural evidence, placement scope and runtime checks.

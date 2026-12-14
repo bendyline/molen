@@ -27,6 +27,8 @@ const check = process.argv.includes('--check');
 const {
   title,
   category = 'museum',
+  placementStatus = 'draft',
+  fidelityStatus = 'pending',
   wikidataId,
   module,
   anchor,
@@ -124,7 +126,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: placementStatus,
     anchor,
     heading,
     groundModelY: 0,
@@ -144,7 +146,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus,
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },

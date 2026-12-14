@@ -37,6 +37,10 @@ const {
   limits,
   cameras,
   mapSource,
+  status = 'draft',
+  datum,
+  elevation,
+  fidelityStatus = 'pending',
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -114,8 +118,8 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    front: '+Z toward the Saigon River and the podium pool terrace',
+    origin: 'Midpoint between the measured tower plates at the ground datum',
   },
   geometrySource:
     'Original deterministic exterior based on the architect dimensions and credited views.',
@@ -124,10 +128,11 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status,
     anchor,
     heading,
     groundModelY: 0,
+    ...(datum ? { datum, elevation } : {}),
     source: mapSource,
     note: headingBasis,
   },
@@ -144,7 +149,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus,
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },

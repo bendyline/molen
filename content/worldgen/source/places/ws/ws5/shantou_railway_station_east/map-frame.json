@@ -1,35 +1,161 @@
 {
+  "format": "molen/source-map-frame@1",
+  "candidateId": "shantou_railway_station_east",
   "anchor": [
     116.75314,
     23.37471
   ],
-  "heading": 1.5707963267948966,
-  "axis": "+Z faces the official east portal. +Y is up.",
-  "source": "The mapped East Hall building is distinct from the West Hall. The city report identifies the eastern façade and eastern roof sign, and photographs show the east entrance.",
+  "heading": 1.567393940765109,
+  "axis": "+Z faces the east square and lower-level public exit. +X points north along the rail axis. +Y is up.",
+  "source": "The longest OSM East Hall frontage establishes the heading. As-built exterior and the georeferenced aerial establish the visible eaves and track-side outline.",
   "sourceUrl": "https://www.openstreetmap.org/way/1316907807",
   "geometry": {
     "point": [
       116.75314,
       23.37471
     ],
-    "pointScope": "Mapped East Hall building point from OpenStreetMap way 1316907807, as reported by Mapcarta",
-    "axisMethod": "Due-east initial draft heading +π/2 from public East Hall identity and named East Entrance."
+    "pointScope": "Stable station center within the named East Hall footprint",
+    "axisMethod": "East façade edge from OSM nodes 12188042080 to 12188042079; corresponding east normal in the Molen local frame.",
+    "footprint": [
+      [
+        169.691,
+        129.176
+      ],
+      [
+        -157.668,
+        129.176
+      ],
+      [
+        -157.663,
+        75.08
+      ],
+      [
+        -169.04,
+        75.078
+      ],
+      [
+        -168.987,
+        -128.575
+      ],
+      [
+        -125.261,
+        -128.571
+      ],
+      [
+        -125.262,
+        -106.162
+      ],
+      [
+        117.327,
+        -106.119
+      ],
+      [
+        117.328,
+        -128.661
+      ],
+      [
+        169.693,
+        -128.655
+      ],
+      [
+        167.841,
+        69.65
+      ]
+    ],
+    "protectedNorthCanopy": [
+      [
+        167.841,
+        69.65
+      ],
+      [
+        169.693,
+        -128.655
+      ],
+      [
+        169.01,
+        -133.016
+      ],
+      [
+        244.982,
+        -127.613
+      ],
+      [
+        249.992,
+        -107.735
+      ],
+      [
+        264.458,
+        -106.344
+      ],
+      [
+        264.644,
+        -51.614
+      ],
+      [
+        250.3,
+        -49.992
+      ],
+      [
+        247.43,
+        68.204
+      ]
+    ],
+    "aerialRoof": [
+      [
+        111.492,
+        -117.12
+      ],
+      [
+        112.038,
+        43.231
+      ],
+      [
+        119.491,
+        64.285
+      ],
+      [
+        119.634,
+        106.443
+      ],
+      [
+        116.39,
+        116.993
+      ],
+      [
+        -139.491,
+        117.864
+      ],
+      [
+        -146.075,
+        111.111
+      ],
+      [
+        -144.586,
+        66.689
+      ],
+      [
+        -134.818,
+        44.823
+      ],
+      [
+        -135.366,
+        -116.28
+      ]
+    ]
   },
-  "note": "The named East Hall and documented East Entrance establish a draft point and yaw. Exact terminal footprint, terrain grade, railway-side extent and live external review remain pending.",
-  "format": "molen/source-map-frame@1",
-  "candidateId": "shantou_railway_station_east",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable. Offline review uses a neutral flat grade."
+    "status": "reviewed-approximation",
+    "note": "Mapzen z15 native scene sample and frontage control. The modeled lower threshold is 6.8 m above scene sea level. Elevated entries and decks use approximate geometry from operational level descriptions and daylight photos."
   },
   "orientationControl": {
-    "uncertaintyDegrees": 16,
+    "uncertaintyDegrees": 0.4,
     "references": [
-      "https://mapcarta.com/W1316907807",
+      "https://www.openstreetmap.org/way/1316907807",
       "https://www.shantou.gov.cn/cnst/ywdt/styw/content/post_2370878.html"
     ],
     "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 1.5707963267948966
-  }
+    "reviewDate": "2026-12-11",
+    "heading": 1.567393940765109
+  },
+  "note": "The completed 2024 East Hall follows the mapped north–south façade axis. Its white over-track roof, diamond skylights, 22 pale curved supports, central glazings and east public exit are independent of the north canopy, ongoing western phase and neighboring square structures."
 }

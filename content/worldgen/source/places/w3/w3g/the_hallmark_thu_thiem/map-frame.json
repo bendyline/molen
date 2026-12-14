@@ -1,51 +1,50 @@
 {
-  "anchorSource": "https://thehallmark.vn/lien-he/",
+  "anchorSource": "https://thehallmark.vn/location/",
   "mapControls": [
     {
-      "source": "https://thehallmark.vn/lien-he/",
-      "viewportCenter": [
-        106.7114710744,
-        10.7779772894
-      ]
+      "source": "https://build.protomaps.com/20261208.pmtiles",
+      "retainedFootprints": [35185890885484, 35185890885483]
     },
     {
-      "source": "https://saigonoffice.com.vn/en/an-khanh-ward/the-hallmark-building.html",
-      "viewportCenter": [
-        106.7113776748,
-        10.7777945592
-      ]
+      "source": "https://thehallmark.vn/wp-content/uploads/2023/06/Hinh-1-1.png.webp",
+      "basis": "Confirms the Hallmark parcel immediately north of Ba Son Bridge and the separate METT north of Tower A."
     }
   ],
   "identity": "The Hallmark, Tower A, Plot 1-13, distinct from Tower B The Mett and Tower C The Crest.",
   "heading": {
-    "radians": -0.47,
-    "modelForward": "South-southwest approximate approach",
-    "modelRight": "East-southeast",
-    "basis": "The two independent Hallmark-specific map views and the 15 Trần Bạch Đằng address support an approximate Tower A position. The lobby axis toward the street is a provisional south-southwest visualization.",
-    "uncertaintyDegrees": 60
+    "radians": -0.5125949679024522,
+    "modelForward": "South-southwest toward the Ba Son Bridge approach",
+    "modelRight": "East-southeast toward Trần Bạch Đằng",
+    "basis": "The owner’s view from Trần Bạch Đằng identifies The Hallmark directly north of the Ba Son Bridge approach. Two owned native polygons set the podium and notched office slab. The southeast pedestrian entrance and north courtyard drop-off follow their independent native sill levels.",
+    "uncertaintyDegrees": 1.2
   },
-  "review": "Native footprint, heading, ground attachment and in-world review remain open. Embedded map coordinates are viewport centers.",
-  "status": "draft",
+  "review": "Approved preview after four settled native World Explorer views, including the north drop-off and the higher east pedestrian approach.",
+  "status": "preview",
   "nativeCoverage": {
-    "searchedTerrariumZXY": [
-      [
-        13,
-        6524,
-        3849
-      ],
-      [
-        14,
-        13048,
-        7698
-      ],
-      [
-        15,
-        26097,
-        15397
-      ]
-    ],
-    "standardLocalTerrainAvailable": false,
-    "standardLocalFootprintAvailable": false
+    "matchedTiles": [[15, 26097, 15397]],
+    "standardLocalTerrainAvailable": true,
+    "standardLocalFootprintAvailable": true
   },
-  "replaceFootprint": false
+  "replaceFootprint": true,
+  "anchor": [106.71378672122958, 10.777925194455607],
+  "elevation": 4.12,
+  "datum": "sea-level",
+  "axis": "+X points toward Trần Bạch Đằng, +Z toward the Ba Son approach, +Y up.",
+  "note": "The owner’s view from Trần Bạch Đằng identifies The Hallmark directly north of the Ba Son Bridge approach. Two owned native polygons set the podium and notched office slab. The southeast pedestrian entrance and north courtyard drop-off follow their independent native sill levels.",
+  "sourceUrl": "https://thehallmark.vn/location/",
+  "geometry": {
+    "point": [106.71378672122958, 10.777925194455607],
+    "pointScope": "Local centre of the occupied Tower A podium",
+    "axisMethod": "Long retained podium edge parallel to the adjoining road, cross-checked against daylight oblique and rectified imagery."
+  },
+  "terrainEvidence": {
+    "status": "reviewed",
+    "note": "Mean retained grade at the courtyard and bridge edges is about 4.0 m. The streamed east street apron approaches the raised 6.08 m entrance sill."
+  },
+  "orientationControl": {
+    "heading": -0.5125949679024522,
+    "uncertaintyDegrees": 1.2,
+    "status": "reviewed-approximation",
+    "reviewDate": "2026-12-11"
+  }
 }

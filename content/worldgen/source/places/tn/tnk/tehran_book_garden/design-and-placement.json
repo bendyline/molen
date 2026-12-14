@@ -4,33 +4,58 @@
   "module": "book-garden.mjs",
   "anchor": [51.43197, 35.75223],
   "heading": -1.2344573184933312,
-  "headingBasis": "The architect's plans identify the glazed west front toward the exhibition garden and lake. The chord from OSM site node 11716477442 to node 11716477420 signs the curving long axis. Local +Z faces approximately 250.7 degrees compass, west-southwest into the public garden.",
-  "brief": "Long, low stepped exhibit halls under angled lawns and pale overhangs. Blue-green glazing follows the public garden curve, with a cross-site path and broad stairs on the roof.",
+  "headingBasis": "The native building polygons and registered completed imagery fix the existing west-southwest-facing local frame. The long public gallery faces the garden and lake. The main Culture Path crosses it approximately 80 m north of the anchor.",
+  "brief": "A long glazed garden gallery on the Abbasabad hillside. Pale angular steps and planted roof wedges on either side of the broad central stair support the public Culture Path. Twin pale rooftop shafts mark the crossing.",
   "facts": {
-    "heightMeters": 21.8,
     "publishedWestFacadeLengthMeters": 550,
     "publishedWestFacadeHeightMeters": 13,
     "publishedRoofGardenSquareMeters": 25000,
     "publishedBuiltAreaSquareMeters": 65000,
     "publishedExhibitBlocks": 13,
-    "openingYear": 2017
+    "openingYear": 2017,
+    "projectedNativeFootprintLengthMeters": 485.995,
+    "nativeReplacementIds": [
+      35185215842978, 35185256040710, 35185215841535, 35185215841546, 35185215841548
+    ]
   },
   "limits": [
-    "The published 550 m describes the curving west frontage. The model's projected length and ground outline approximate the mapped attraction boundary and the architect's plans.",
-    "The 21.8 m planted-roof crest, roof garden depths and terrain interfaces are visual estimates. The west facade uses the published 13 m height.",
-    "The model covers the building and immediate circulation. The artificial lake, neighbouring National Library and broader parks remain outside the asset.",
-    "The anchor and signed frontage await verified terrain height and a footprint alignment pass."
+    "The architect’s 550 m describes the full curving west frontage. The retained native building envelope projects approximately 486 m in the local frame.",
+    "The published west gallery façade is 13 m high. Roof terraces, glazing mullions, theater and rooftop shafts are modeled from the architect’s sections and completed photographs at medium fidelity.",
+    "The regional bare-earth dataset establishes the local profile. Individual landings and visible stair geometry are fitted from public sources.",
+    "The building exterior and immediate Culture Path circulation are covered. The artificial lake, National Library, separate pavilion and broader cultural grounds remain in the native scene."
   ],
   "cameras": [
-    { "name": "western-garden", "position": [-183, 153, 481], "lookAt": [0, 8, 28], "fov": 52 },
-    { "name": "roof-terraces", "position": [234, 282, 285], "lookAt": [0, 8, 10], "fov": 54 },
-    { "name": "culture-plaza-side", "position": [-209, 171, -436], "lookAt": [0, 8, -3], "fov": 56 },
-    { "name": "glazed-exhibition-halls", "position": [-34, 8, 153], "lookAt": [12, 9.5, 82], "fov": 68 }
+    {
+      "name": "whole-west-gallery",
+      "position": [-145, 181, 330],
+      "lookAt": [-28, 7, 25],
+      "fov": 54
+    },
+    {
+      "name": "roof-gardens-and-culture-path",
+      "position": [80, 145, -265],
+      "lookAt": [-27, 7, 23],
+      "fov": 55
+    },
+    {
+      "name": "west-glass-and-stair",
+      "position": [18, 19, 146],
+      "lookAt": [44, 5, 51],
+      "fov": 55
+    },
+    {
+      "name": "west-culture-path-landing",
+      "position": [-92, 4.75, 104],
+      "lookAt": [-80, 6.4, 69],
+      "fov": 58
+    }
   ],
   "terrain": {
-    "source": "Standard Terrarium z15/21065/12895",
-    "limit": "The exact local raster and native building vector are absent. Public site nodes approximate orientation and projected extent."
+    "source": "Retained Mapzen Terrarium and scoped GEDTM30 estimated bare-earth profile (EGM2008).",
+    "elevationMeters": 1392.6,
+    "datum": "sea-level",
+    "evidence": "native-placement-review.json"
   },
-  "mapSource": "https://www.openstreetmap.org/way/1260570338",
-  "state": "draft"
+  "mapSource": "https://www.archdaily.com/884124/tehran-book-garden-design-core-4s-architects-and-urban-designers",
+  "state": "approved-preview"
 }

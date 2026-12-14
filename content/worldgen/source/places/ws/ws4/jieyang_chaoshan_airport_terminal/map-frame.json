@@ -1,42 +1,37 @@
 {
   "anchor": [
-    116.51003424,
-    23.54897129
+    116.50967924528307,
+    23.549226415094342
   ],
-  "heading": 0.97277,
-  "axis": "+Z follows the approximate southeast public-side approach toward the airport rail station. +Y is up.",
-  "source": "Amap's published domestic departures point was approximately converted from GCJ-02 to WGS84. The named airport station and public terminal frontage constrain a landside axis.",
-  "sourceUrl": "https://ditu.amap.com/place/B02970NDKM",
+  "heading": 0.946993411130655,
+  "axis": "+Z faces the public landside curb and separate transport center; +X runs toward the international concourse.",
+  "source": "Registered Esri aerial and native detailed polygons for the original, southwest and northeast passenger halls.",
+  "sourceUrl": "https://www.cscec.com.cn/xwzx_new/zqydt_new/202301/3613318.html",
   "geometry": {
     "point": [
-      116.51003424,
-      23.54897129
+      116.50967924528307,
+      23.549226415094342
     ],
-    "pointScope": "Converted public departures point, used as provisional terminal reference rather than runway datum",
-    "axisMethod": "atan2(east,south) from converted terminal point to published rail-station point [116.5122611,23.5475806]. The exact facade normal remains unverified.",
-    "inputCoordinate": {
-      "datum": "GCJ-02",
-      "longitude": 116.514528,
-      "latitude": 23.546377
-    },
-    "conversion": "Iterative inverse of the published coordtransform forward formula"
+    "pointScope": "Original terminal central roof",
+    "axisMethod": "The public curb and public façade establish the forward axis on the same georeferenced aerial."
   },
-  "note": "The public departures and rail-station points establish a draft landside axis. Exact shell polygon, elevation, grade contact and live appearance remain pending.",
+  "note": "The fit covers the joined passenger terminal, southwest domestic extension, international finger and inner public drop-off alongside the terminal doors. The separate transport center, adjacent main carriageway and operational surfaces remain mapped.",
   "format": "molen/source-map-frame@1",
   "candidateId": "jieyang_chaoshan_airport_terminal",
   "terrainEvidence": {
-    "status": "pending",
-    "note": "Native map tiles and terrain samples were unavailable. Offline review uses a neutral flat grade."
+    "status": "reviewed",
+    "note": "The ground is fitted to the placed terrain near the façade and concourses."
   },
   "orientationControl": {
-    "uncertaintyDegrees": 27,
+    "status": "registered",
+    "reviewDate": "2026-12-11",
+    "heading": 0.946993411130655,
     "references": [
-      "https://ditu.amap.com/place/B02970NDKM",
-      "https://zh.wikipedia.org/wiki/揭阳机场站",
-      "https://3b3.cscec.com/xwzx/gsxw/202301/3617278.html"
-    ],
-    "status": "reviewed-approximation",
-    "reviewDate": "2026-12-01",
-    "heading": 0.97277
-  }
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "https://build.protomaps.com/20261208.pmtiles"
+    ]
+  },
+  "origin": "The registered public terminal footprint at the modeled local ground datum.",
+  "status": "preview",
+  "orientationPolicy": "registered-terminal-outline"
 }

@@ -1,145 +1,188 @@
-/** The curved Madureira performance hall, blue lobby and low flanking annexes. */
-import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
-import {
-  beamPath,
-  normalFor,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+/** The renewed faceted Madureira hall, exposed blue egress and detached entrance portal. */
+import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { abox, extrude, fbox, outwardRing, quad4, rgb, tri, wallFace } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  base: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.94, metallic: 0 },
-  wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.82, metallic: 0 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.8, metallic: 0 },
-  trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.58, metallic: 0.14 },
-  blue: {
-    slot: 'wall',
-    localRef: 'palette:#4c779b',
-    name: 'blue entrance panels',
-    roughness: 0.82,
-    metallic: 0,
-  },
-  shade: {
-    slot: 'window',
-    localRef: 'palette:#536468',
-    name: 'shadowed open stage and foyer',
-    roughness: 0.68,
-    metallic: 0,
-  },
-  planted: {
-    slot: 'foundation',
-    localRef: 'palette:#698357',
-    name: 'terrace planters',
-    roughness: 0.95,
-    metallic: 0,
-  },
+  base: { slot: 'foundation', graph: 'concrete_plain', roughness: .93 },
+  wall: { slot: 'wall', graph: 'plaster_lime', roughness: .84 },
+  roof: { slot: 'roof', graph: 'membrane', roughness: .85 },
+  trim: { slot: 'trim', graph: 'metal_painted', roughness: .59, metallic: .14 },
+  blue: { slot: 'wall', localRef: 'palette:#ffffff', name: 'painted cobalt panels', roughness: .78 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', name: 'recessed arena doors and upper windows', roughness: .43, metallic: .1 },
 };
-const gray = [0.55, 0.55, 0.52];
-const white = [0.73, 0.74, 0.68];
-const pale = [0.66, 0.68, 0.64];
-const navy = [0.24, 0.39, 0.54];
-const skyBlue = [0.26, 0.48, 0.65];
-const dark = [0.17, 0.21, 0.23];
-const growth = [0.33, 0.4, 0.27];
+const white = rgb('ececea');
+const sideWhite = rgb('e5e5e0');
+const capWhite = rgb('eeede5');
+const roof = rgb('c8c7bd');
+const pale = rgb('bcb9ad');
+const blue = rgb('23539c');
+const brightBlue = rgb('295da3');
+const steelBlue = rgb('214787');
+const darkBlue = rgb('123373');
+const glass = rgb('4d6067');
+const silhouette = outwardRing([
+  [-7.41,-12.98], [9.73,-12.36], [16.64,1.05], [8.53,14.47], [-5.83,14.47], [-15.63,-1.12],
+]);
+const foundation = outwardRing([
+  [-10.14,-14.75],[-7.41,-12.98],[9.73,-12.36],[16.64,1.05],[8.53,14.47],[-5.83,14.47],[-15.63,-1.12],[-17.65,-2.65],
+]);
+const ticketHouse = outwardRing([
+  [-25.35,14.77],[-25.8,23.5],[-34.12,22.6],[-34.15,20.25],[-37.57,19.8],[-37.28,16.74],[-39.47,16.41],[-39.28,13.09],
+]);
 
-function face(out, slot, p, c, reverse = false) {
-  const q = reverse ? [...p].reverse() : p;
-  quad(out, slot, q, normalFor(...q.slice(0, 3)), c);
+function rect(out, slot, wall, u0, u1, y0, y1, d, color) {
+  const P=(u,y)=>wall.P(u,y,d);
+  quad4(out,slot,P(u0,y0),P(u1,y0),P(u1,y1),P(u0,y1),color);
 }
 
-function footing(out, detail) {
-  box(out, 'base', [-31.9, 0, -22.9], [31.9, 0.46, 27.4], gray);
-  box(out, 'base', [-23.6, 0.43, 19.1], [23.6, 0.87, 26.7], gray);
-  box(out, 'base', [-17.8, 0.42, 25.8], [17.8, 0.445, 31.4], pale);
-  const steps = detail === 'master' ? 5 : detail === 'district' ? 4 : 2;
-  for (let i = 0; i < steps; i++) {
-    const rise = 0.43 + (0.52 * i) / steps;
-    const rear = 30.8 - (1.91 * i) / steps;
-    box(out, 'base', [-12.2, 0.4, 25.62], [12.2, rise + 0.085, rear], pale);
-  }
-  if (detail === 'skyline') return;
-  for (const x of [-27.5, 20.1]) {
-    box(out, 'wall', [x, 0.44, 23.5], [x + 7.25, 0.94, 28.8], gray);
-    box(out, 'planted', [x + 0.3, 0.93, 23.81], [x + 6.95, 0.99, 28.52], growth);
-  }
-}
-
-function dome(x, z) {
-  return 6.83 + 6.6 * (1 - (x / 24.7) * (x / 24.7)) + 0.55 * Math.cos((z / 21) * Math.PI * 0.55);
-}
-
-function cover(out, detail) {
-  const n = { master: 44, district: 22, skyline: 10 }[detail];
-  const z0 = -20.5,
-    z1 = 20.43;
-  for (let i = 0; i < n; i++) {
-    const x0 = -24.7 + (49.4 * i) / n,
-      x1 = -24.7 + (49.4 * (i + 1)) / n;
-    const point = (x, z) => [x, dome(x, z), z];
-    const a = point(x0, z0),
-      b = point(x0, z1),
-      c = point(x1, z1),
-      d = point(x1, z0);
-    face(out, 'roof', [a, b, c, d], white);
-    const down = ([x, y, z]) => [x, y - 0.39, z];
-    face(out, 'trim', [down(b), down(c), c, b], pale);
-    face(out, 'trim', [down(d), down(a), a, d], pale);
-    if (detail !== 'skyline') face(out, 'roof', [a, b, c, d].map(down), pale, true);
-    const top0 = [x0, dome(x0, 19.67) - 0.54, 19.67];
-    const top1 = [x1, dome(x1, 19.67) - 0.54, 19.67];
-    face(
-      out,
-      i / n > 0.19 && i / n < 0.81 ? 'blue' : 'wall',
-      [[x0, 5.45, 19.67], [x1, 5.45, 19.67], top1, top0],
-      i % 5 === 0 ? skyBlue : navy,
-    );
-    const end0 = [x0, dome(x0, -19.71) - 0.45, -19.71];
-    const end1 = [x1, dome(x1, -19.71) - 0.45, -19.71];
-    face(out, 'wall', [[x0, 2.08, -19.71], end0, end1, [x1, 2.08, -19.71]], pale);
-  }
-  if (detail === 'skyline') return;
-  for (const z of [-13, -4.4, 4.2, 12.8, 18.1]) {
-    const points = Array.from({ length: 17 }, (_, i) => {
-      const x = -24.57 + i * (49.14 / 16);
-      return [x, dome(x, z) + 0.11, z];
-    });
-    beamPath(out, 'trim', points, 0.08, 0.13, pale);
+function topCap(out,slot,ring,y,color) {
+  const center=ring.reduce(([x,z],[a,b])=>[x+a/ring.length,z+b/ring.length],[0,0]);
+  for (const [i,[x,z]] of ring.entries()) {
+    const [a,b]=ring[(i+1)%ring.length];
+    tri(out,slot,[center[0],y,center[1]],[x,y,z],[a,y,b],color);
   }
 }
 
-function theatre(out, detail) {
-  box(out, 'wall', [-23.4, 0.44, -19.72], [23.4, 5.61, 19.6], gray);
-  box(out, 'wall', [-23.65, 4.92, -19.75], [-23.31, 7.33, 19.7], gray);
-  box(out, 'wall', [23.31, 4.92, -19.75], [23.65, 7.33, 19.7], gray);
-  box(out, 'blue', [-17, 0.61, 19.45], [-9.63, 5.45, 20.63], navy);
-  box(out, 'blue', [9.63, 0.61, 19.45], [17, 5.45, 20.63], navy);
-  box(out, 'blue', [-9.63, 4.75, 19.45], [9.63, 5.45, 20.63], navy);
-  box(out, 'shade', [-9.63, 0.69, 19.62], [9.63, 4.75, 19.71], dark);
-  box(out, 'trim', [-12.1, 4.75, 20.31], [12.1, 5.06, 22.05], pale);
-  for (const side of [-1, 1]) {
-    const x = side * 27;
-    box(out, 'wall', [x - 4.35, 0.45, -13.2], [x + 4.35, 3.88, 14.8], pale);
-    box(out, 'roof', [x - 4.68, 3.82, -13.55], [x + 4.68, 4.18, 15.12], white);
-    if (detail === 'skyline') continue;
-    box(out, 'blue', [x - 3.9, 0.73, 14.8], [x + 3.9, 3.27, 14.93], navy);
-    box(out, 'shade', [x - 2.8, 0.72, 14.9], [x + 2.0, 2.89, 15.04], dark);
-  }
-  if (detail === 'skyline') return;
-  for (const x of [-9.65, -4.8, 0, 4.8, 9.65])
-    box(out, 'trim', [x - 0.072, 0.69, 19.72], [x + 0.072, 4.81, 19.82], pale);
-  const n = detail === 'master' ? 7 : 4;
-  for (const s of [-1, 1])
-    for (let i = 0; i < n; i++) {
-      const x = s * 23.47;
-      const z = -17.7 + (i * 34) / n;
-      box(out, 'shade', [x - 0.065, 1.18, z], [x + 0.065, 4.27, z + (34 / n) * 0.48], dark);
+function slab(out,slot,ring,bottom,top,color) {
+  extrude(out,slot,ring,bottom,top,color,{top:false});
+  topCap(out,slot,ring,top,color);
+}
+
+function elevations(out, detail) {
+  for (const [i,a] of silhouette.entries()) {
+    const b=silhouette[(i+1)%silhouette.length], wall=wallFace(a,b), w=wall.length;
+    const front=wall.normal[1]>.91;
+    rect(out,'wall',wall,0,w,4.32,12.8,0,i%2===0?white:sideWhite);
+    rect(out,'wall',wall,0,w,12.69,13.11,.046,capWhite);
+    rect(out,'blue',wall,0,w,4.21,4.37,.072,steelBlue);
+    if(front){
+      const left=4.31,right=8.03;
+      rect(out,'blue',wall,0,left,.22,4.22,0,blue);
+      rect(out,'blue',wall,right,w,.22,4.22,0,blue);
+      rect(out,'blue',wall,left,right,3.2,4.22,0,brightBlue);
+      fbox(out,'blue',wall,left-.19,left,.21,3.27,-.35,.16,steelBlue);
+      fbox(out,'blue',wall,right,right+.19,.21,3.27,-.35,.16,steelBlue);
+      rect(out,'glass',wall,left,right,.22,3.21,-.34,glass);
+      if(detail) {
+        for(const u of [left,left+.92,left+1.85,left+2.78,right]) {
+          fbox(out,'trim',wall,u-.025,u+.025,.22,3.2,-.32,-.29,steelBlue);
+        }
+      }
+    } else {
+      rect(out,'blue',wall,0,w,.22,4.22,0,i%2===0?brightBlue:blue);
+      if(detail && (wall.normal[0]>.55 || wall.normal[1]<-.85)) {
+        rect(out,'wall',wall,w*.17,w*.55,.22,3.92,.052,sideWhite);
+        rect(out,'glass',wall,w*.56,w*.87,1.31,2.49,.06,glass);
+      }
     }
+    if(detail) {
+      const divider=front?3.4:w*.61;
+      rect(out,'blue',wall,divider-.075,divider+.075,4.38,11.86,.069,steelBlue);
+      fbox(out,'trim',wall,0,w,4.24,4.32,.01,.12,steelBlue);
+    }
+  }
+  slab(out,'roof',silhouette,12.02,12.42,roof);
+  if(!detail)return;
+  for(const [name,lo,hi] of [
+    ['access',[-4.78,12.42,-7.2],[-2.42,12.91,-5.42]],
+    ['duct',[-5.2,12.42,1.2],[-2.45,12.73,1.94]],
+    ['return',[.72,12.42,3.35],[2.53,12.86,4.55]],
+  ]) {
+    abox(out,name==='access'?'roof':'trim',lo,hi,name==='access'?roof:pale);
+  }
 }
 
-function arena(out, detail) {
-  footing(out, detail);
-  theatre(out, detail);
-  cover(out, detail);
+function staircase(out, wall, start, end, bottom, top, d0, d1, detail) {
+  const at=(offset,y,d)=>wall.P(offset,y,d);
+  const count=detail>1?15:8;
+  const low=Math.min(start,end),high=Math.max(start,end);
+  for(let i=0;i<count;i++){
+    const a=start+(end-start)*i/count,b=start+(end-start)*(i+1)/count,y=bottom+(top-bottom)*(i+1)/count;
+    fbox(out,'trim',wall,Math.min(a,b),Math.max(a,b),y-.085,y,d0,d1,steelBlue);
+  }
+  for(const d of [d0,d1]){
+    beam(out,'trim',at(start,bottom-.13,d),at(end,top-.13,d),.16,.22,steelBlue);
+    beam(out,'trim',at(start,bottom+.91,d),at(end,top+.91,d),.06,.055,steelBlue);
+    for(let i=0;i<=3;i++){
+      const t=i/3,u=start+(end-start)*t,y=bottom+(top-bottom)*t;
+      beam(out,'trim',at(u,y,d),at(u,y+.9,d),.068,.068,steelBlue);
+    }
+  }
+  fbox(out,'trim',wall,end<start?low-1.22:high,end<start?low:high+1.22,top-.12,top,.14,d1,steelBlue);
+  for(const u of [low,high])fbox(out,'trim',wall,u-.11,u+.11,-.74,top-.11,d1-.22,d1,steelBlue);
 }
-export const buildModel = (out) => arena(out, 'master');
-export const buildDistrict = (out) => arena(out, 'district');
-export const buildSkyline = (out) => arena(out, 'skyline');
+
+function egress(out, detail) {
+  const east = wallFace([8.53,14.47],[16.64,1.05]);
+  const west = wallFace([-15.63,-1.12],[-5.83,14.47]);
+  if(detail===0){
+    beam(out,'trim',east.P(.75,.22,1.2),east.P(7.8,4.16,1.2),1.35,.24,steelBlue);
+    beam(out,'trim',west.P(2,.22,1.16),west.P(9,4.16,1.16),1.35,.24,steelBlue);
+    return;
+  }
+  staircase(out,east,1.08,7.82,.21,4.18,.31,1.86,detail);
+  staircase(out,west,2.11,9.15,.19,4.18,.34,1.91,detail);
+  if(detail>1){
+    rect(out,'glass',east,7.57,9.15,4.18,6.28,.025,glass);
+    rect(out,'glass',west,8.86,10.42,4.18,6.28,.025,glass);
+  }
+}
+
+function approachSlab(out, corners) {
+  quad4(out, 'base', ...corners, pale);
+  for (const [index, point] of corners.entries()) {
+    const next = corners[(index + 1) % corners.length];
+    const under = ([x, y, z]) => [x, y - .28, z];
+    quad4(out, 'base', point, under(point), under(next), next, pale);
+  }
+}
+
+function entrancePortal(out, detail) {
+  const gate=wallFace([-28.93,24.14],[-19.24,24.62]);
+  const w=gate.length;
+  fbox(out,'blue',gate,0,.91,-.94,4.07,-1.43,.14,darkBlue);
+  fbox(out,'blue',gate,w-.91,w,-.94,4.07,-1.43,.14,darkBlue);
+  fbox(out,'blue',gate,0,w,3.19,4.23,-1.46,.17,darkBlue);
+  fbox(out,'wall',gate,-.08,w+.08,3.43,4.34,-1.63,.20,capWhite);
+  const paving = [gate.P(.12,-.07,6.05),gate.P(w-.12,-.07,6.05),gate.P(w-.12,-.055,-1.40),gate.P(.12,-.055,-1.40)];
+  approachSlab(out, paving);
+  if(detail){
+    fbox(out,'base',gate,.98,w-.89,-.73,-.34,-1.42,.96,pale);
+    for(const u of [2.28,5.31,8.22])fbox(out,'trim',gate,u-.045,u+.045,-.32,2.11,-1.48,-1.37,steelBlue);
+  }
+}
+
+function ticketAnnex(out, detail) {
+  const [front,west,outer,notch,end,far,returnCorner,back] = [
+    [-25.35,14.77],[-25.8,23.5],[-34.12,22.6],[-34.15,20.25],[-37.57,19.8],[-37.28,16.74],[-39.47,16.41],[-39.28,13.09],
+  ];
+  const jointA=[-34.15,13.71],jointB=[-37.28,13.33];
+  extrude(out,'blue',ticketHouse,-.96,2.4,brightBlue,{top:false});
+  extrude(out,'wall',ticketHouse,2.22,2.72,capWhite,{top:false});
+  for(const polygon of [[front,west,outer,jointA],[jointA,notch,end,far,jointB],[jointB,far,returnCorner,back]]){
+    topCap(out,'roof',outwardRing(polygon),2.72,capWhite);
+  }
+  const gateSide=wallFace(outer,west);
+  rect(out,'glass',gateSide,1.46,2.91,.84,1.47,.055,glass);
+  if(!detail)return;
+  for(const u of [3.64,4.95,6.25]) {
+    fbox(out,'blue',gateSide,u,u+1.07,-.42,1.41,.034,.087,steelBlue);
+    for(const y of [.1,.28,.46,.64,.82,1.0,1.18])rect(out,'blue',gateSide,u+.08,u+.99,y,y+.047,.094,brightBlue);
+  }
+}
+
+function arena(out,detail) {
+  slab(out,'base',foundation,-.96,.24,pale);
+  abox(out,'base',[-7.4,-.69,14.14],[9.8,.21,17.08],pale);
+  abox(out,'base',[-2.55,-.62,17.05],[4.23,.08,17.72],pale);
+  abox(out,'base',[-2.55,-.62,17.72],[4.23,-.045,18.23],pale);
+  approachSlab(out, [[-2.55,.105,21.31],[4.23,.105,21.31],[4.23,.21,17.86],[-2.55,.21,17.86]]);
+  elevations(out,detail);
+  egress(out,detail);
+  ticketAnnex(out,detail);
+  entrancePortal(out,detail);
+}
+
+export const buildModel = out => arena(out,2);
+export const buildDistrict = out => arena(out,1);
+export const buildSkyline = out => arena(out,0);

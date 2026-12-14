@@ -1,6 +1,7 @@
 /** Single-plane extradosed span and the two sculptural concrete pylons. */
 import {
   loft,
+  normalize,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
@@ -29,8 +30,31 @@ const yellow = rgb('c5a64d');
 const deckY = 19;
 const deckHalf = 12.98;
 const pylonZ = 233.85 / 2;
-const southEnd = pylonZ + 96;
-const northEnd = -pylonZ - 97.66;
+export const eastJoint = pylonZ + 96;
+export const westJoint = -pylonZ - 97.66;
+
+export const placementElevation = 560.21;
+const westDeckElevation = 577.69;
+const eastDeckElevation = 580.71;
+const crossGrade = (eastDeckElevation - westDeckElevation) / (eastJoint - westJoint);
+
+export function roadY(station) {
+  return westDeckElevation - placementElevation + (station - westJoint) * crossGrade;
+}
+
+// Keep the section-building coordinates above the published centre plane and use +X as
+// the longitudinal placement axis. The gentle grade joins the retained road pair.
+function placementFrame(out) {
+  const point = ([x, y, station]) => [station, y + roadY(station) - deckY, -x];
+  const normal = ([nx, ny, nz]) => normalize([nz - crossGrade * ny, ny, -nx]);
+  const draw = (method) => (surface, ref, points, n, uv, color) =>
+    out[method](surface, ref, points.map(point), normal(n), uv, color);
+  return {
+    addTriangle: draw('addTriangle'),
+    addQuad: draw('addQuad'),
+    addConvexPolygon: draw('addConvexPolygon'),
+  };
+}
 
 function rectangle(y, halfWidth, centerZ, halfLength) {
   return [
@@ -42,7 +66,7 @@ function rectangle(y, halfWidth, centerZ, halfLength) {
 }
 
 function support(out, z, direction) {
-  const footing = direction > 0 ? 0 : 3.22;
+  const footing = direction > 0 ? 0 : 1.55;
   box(out, 'concrete', [-4.6, footing, z - 3.55], [4.6, footing + 1.2, z + 3.55], soffit);
   loft(
     out,
@@ -84,7 +108,7 @@ function deckSection(z) {
 const curb = (width, side) => Math.min(width * side, (width + 0.43) * side);
 
 function deck(out, detail) {
-  const samples = [northEnd, -pylonZ, 0, pylonZ, southEnd];
+  const samples = [westJoint, -pylonZ, 0, pylonZ, eastJoint];
   const sections = samples.flatMap((a, i) =>
     i === samples.length - 1
       ? [a]
@@ -132,11 +156,11 @@ function deck(out, detail) {
     }
     box(out, 'concrete', [-0.7, 18.76, firstZ], [0.7, 19.84, nextZ], soffit);
   }
-  for (const z of [northEnd, southEnd]) {
+  for (const z of [westJoint, eastJoint]) {
     const profile = deckSection(z);
     for (let i = 1; i < profile.length - 1; i++) {
       const points =
-        z === southEnd
+        z === eastJoint
           ? [profile[0], profile[i], profile[i + 1]]
           : [profile[0], profile[i + 1], profile[i]];
       out.addTriangle(
@@ -156,11 +180,11 @@ function deck(out, detail) {
   for (const direction of [-1, 1]) {
     const outer = curb(12.5, direction);
     const inner = curb(10.8, direction);
-    for (let z = northEnd + 3; z < southEnd; z += detail.railStep) {
+    for (let z = westJoint + 3; z < eastJoint; z += detail.railStep) {
       box(out, 'rails', [outer, 19.55, z - 0.07], [outer + 0.19, 20.34, z + 0.07], steel);
     }
     if (detail.markings === 0) continue;
-    for (let z = northEnd + 2; z < southEnd - 5; z += detail.markings) {
+    for (let z = westJoint + 2; z < eastJoint - 5; z += detail.markings) {
       box(out, 'lines', [inner + 0.015, 19.31, z], [inner + 0.4, 19.564, z + 2.6], yellow);
       for (const link of [4.0, 7.33]) {
         const x = link * direction;
@@ -168,7 +192,7 @@ function deck(out, detail) {
       }
     }
   }
-  for (const z of [northEnd + 2.8, southEnd - 2.8]) {
+  for (const z of [westJoint + 2.8, eastJoint - 2.8]) {
     box(out, 'concrete', [-8.5, 4.2, z - 2.6], [8.5, 16.9, z + 2.6], soffit);
     box(out, 'concrete', [-11.8, 16.7, z - 3.0], [11.8, 18.35, z + 3.0], concrete);
   }
@@ -201,8 +225,9 @@ function cableFans(out, detail) {
 }
 
 function build(out, detail) {
-  deck(out, detail);
-  cableFans(out, detail);
+  const frame = placementFrame(out);
+  deck(frame, detail);
+  cableFans(frame, detail);
 }
 
 export const buildSkyline = (out) =>

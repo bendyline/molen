@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -77.00069,
-    "latitude": -12.08632
+    "longitude": -77.00066797435284,
+    "latitude": -12.086220162045688
   },
-  "visualBrief": "Pale concrete halls frame a shaded public plaza and step upward to a glazed meeting hall with an exposed steel truss.",
+  "visualBrief": "Warm light gray exposed concrete, sheltered public terraces and a gray-green glazed plenary room with visible steel diagonals.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the Arqueología entrance end of the rectangular building.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +X faces Calle del Comercio and the short north entrance. Local +Z faces Arqueología.",
+    "origin": "Orthometric site datum below the raised public threshold."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 47,
@@ -34,19 +34,27 @@
     "https://www.imfconnect.org/content/dam/imf/Spring-Annual%20Meetings/AM15/LimaHome/CAMPUS%20GUIDE.pdf#page=7",
     "https://mapcarta.com/W151308528",
     "https://mapcarta.com/es/W391699962",
-    "https://whc.unesco.org/en/list/0500/maps/"
+    "https://whc.unesco.org/en/list/0500/maps/",
+    "https://oa.upm.es/53588/",
+    "https://info.investinperu.pe/wp-content/uploads/2024/08/BROCHURE-LIMA-CONVENTION-CENTER-ENG.pdf",
+    "https://www.imfconnect.org/content/dam/imf/Spring-Annual%20Meetings/AM15/LimaHome/CAMPUS%20GUIDE.pdf",
+    "https://www.plazatio.com/es/proyecto/lima-centro-de-convenciones/arquitectura/ar-04-cotas-planta-primera-actualizacion-feb2022/437",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -77.00069,
-      -12.08632
+      -77.00066797435284,
+      -12.086220162045688
     ],
-    "heading": 1.9,
+    "heading": 1.7109994248036282,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W151308528",
+    "source": "https://www.idom.com/en/project/lima-convention-centre/",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap way 151308528 and Wikidata Q18643986 identify the convention hall. IDOM places the entrance on its north end. The IMF venue plan shows Arqueología along that face and the Museo de la Nación opposite it. The draft entrance heading uses the approximate building-to-building axis away from the museum, about 71 degrees east of true north. Exact wall alignment and grade await native review."
+    "note": "Local +X faces the north entrance on Calle del Comercio and local +Z the Arqueología frontage. The sheltered public passage, lower civic walkway and raised terraces follow the architect’s as-built views.",
+    "elevation": 165.93,
+    "datum": "sea-level"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -82,111 +90,181 @@
             "roughness": 0.48,
             "metallic": 0.14
           },
+          "terrace": {
+            "graph": "stone_limestone",
+            "slot": "foundation",
+            "roughness": 0.89,
+            "metallic": 0
+          },
           "glass": {
-            "localRef": "palette:#ffffff",
+            "localRef": "palette:#e1ece7",
             "slot": "window",
             "roughness": 0.36,
-            "metallic": 0.15
+            "metallic": 0.13
           },
           "clear": {
-            "localRef": "palette:#ffffff",
+            "localRef": "palette:#c9d8d2",
             "slot": "window",
             "roughness": 0.32,
-            "metallic": 0,
+            "metallic": 0.14,
             "alphaMode": "BLEND",
             "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.69
-            ]
+              0.93,
+              0.98,
+              0.96,
+              0.75
+            ],
+            "doubleSided": true
+          },
+          "grass": {
+            "localRef": "palette:#516141",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "foundation": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.87,
+        "metallic": 0
+      },
+      "wall": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "rail": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.48,
+        "metallic": 0.14
+      },
+      "terrace": {
+        "graph": "stone_limestone",
+        "slot": "foundation",
+        "roughness": 0.89,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#e1ece7",
+        "slot": "window",
+        "roughness": 0.36,
+        "metallic": 0.13
+      },
+      "clear": {
+        "localRef": "palette:#c9d8d2",
+        "slot": "window",
+        "roughness": 0.32,
+        "metallic": 0.14,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.93,
+          0.98,
+          0.96,
+          0.75
+        ],
+        "doubleSided": true
+      },
+      "grass": {
+        "localRef": "palette:#516141",
+        "slot": "roof",
+        "roughness": 0.9,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model represents the stand-alone convention center in San Borja. The Museo de la Nación, bank tower and streets are separate site context.",
-    "The 100 × 60 m plan and 47 m grade-to-roof height follow the structural team. The terrace profiles, stone tone and room divisions are visual estimates."
+    "Medium-fi exterior including the permanent frontage, arrival stairs, glazed plenary room and open-air terraces. Finished grades use photo and macro terrain controls at scene scale. Interiors and underground service facilities are outside the modeled scope."
   ],
   "qaCameras": [
     {
-      "name": "entry-and-glazed-hall",
+      "name": "comercio-and-glazed-hall",
       "position": [
-        106,
-        73,
-        134
+        123,
+        60,
+        -120
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        -4,
+        20,
+        1
       ],
-      "fov": 47
+      "fov": 48
     },
     {
-      "name": "lima-lounge-terraces",
+      "name": "comercio-public-threshold",
       "position": [
-        -75,
-        80,
-        100
+        60.1,
+        2.3,
+        -20.65
       ],
       "lookAt": [
-        -3,
-        24,
-        6
+        42.2,
+        3.53,
+        -27.1
       ],
-      "fov": 47
+      "fov": 65
     },
     {
-      "name": "covered-plaza",
+      "name": "arqueologia-long-frontage",
       "position": [
-        -29,
-        7,
-        57
+        4.8,
+        43.5,
+        125.3
       ],
       "lookAt": [
-        1,
-        10,
-        12
+        -8,
+        19.5,
+        19
       ],
-      "fov": 72
+      "fov": 50
     },
     {
-      "name": "south-stack",
+      "name": "museum-facing-huaca-terraces",
       "position": [
-        84,
-        46,
-        -112
+        -3.4,
+        44.8,
+        -79.2
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        -6.3,
+        22.1,
+        -16.4
       ],
-      "fov": 55
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    100,
-    47,
-    60.02799987792969
+    130.70000076293945,
+    48.549999952316284,
+    84.35000228881836
   ],
   "actualBounds": {
     "min": [
-      -50,
-      0,
-      -30.013999938964844
+      -69,
+      -1.5499999523162842,
+      -42.900001525878906
     ],
     "max": [
-      50,
+      61.70000076293945,
       47,
-      30.013999938964844
+      41.45000076293945
     ]
   },
   "sharedSurfaces": [
@@ -209,13 +287,18 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4484,
-    "vertices": 8968,
-    "materials": 5,
-    "bytes": 379860,
-    "sha256": "sha256:f3c2e96b2677b6ba906348747229182363a8a1fd76704ced4402ba438e0b3951"
+    "triangles": 9942,
+    "vertices": 19884,
+    "materials": 8,
+    "bytes": 839580,
+    "sha256": "sha256:fe33b3570f8fbedcfd3bbebed202b68cbed9e4ed1d1b46ce4ed03d853f8d4175"
   }
 }

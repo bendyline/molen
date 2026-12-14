@@ -52,7 +52,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], 0, 'Source model must touch authored grade');
+assert.equal(min[1], -6, 'The ravine retaining foot extends below the upper entry datum');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], spec.sourceFacts.architecturalHeightMeters);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -67,7 +67,10 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
+spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+if (!source.files.generators.some((item) => item.path === 'models/campus-profile.mjs'))
+  source.files.generators.push({ id: 'campus-profile', path: 'models/campus-profile.mjs' });
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,

@@ -6,37 +6,43 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -118.36078,
-    "latitude": 34.06382
+    "longitude": -118.36077617430948,
+    "latitude": 34.06384436976652
   },
-  "visualBrief": "Raised precast concrete theater bowl on four piers, open Dolby terrace under a blue-gray glass dome, and twin glazed walkways toward the Saban Building.",
+  "visualBrief": "Raised warm-gray precast theater bowl on four isolated piers, the open north Dolby Terrace under a blue-gray glazed canopy, two freestanding stair towers and three steel-and-glass Saban links.",
   "size": [
-    45.86000061035156,
-    40.22889205813408,
-    57.630001068115234
+    45.78200149536133,
+    40.25000077486038,
+    60.5575008392334
   ],
   "actualBounds": {
     "min": [
-      -22.93000030517578,
-      -0.4699999988079071,
-      -22.93000030517578
+      -22.891000747680664,
+      -0.550000011920929,
+      -22.899999618530273
     ],
     "max": [
-      22.93000030517578,
-      39.75889205932617,
-      34.70000076293945
+      22.891000747680664,
+      39.70000076293945,
+      37.657501220703125
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward the Saban frontage",
+    "origin": "Fitted canopy center at local piazza grade"
   },
   "sourceFacts": {
     "architect": "Renzo Piano Building Workshop",
     "concreteDiameterFeet": 150,
     "supportingConcretePiers": 4,
-    "publishedHeightFeet": 130
+    "publishedHeightFeet": 130,
+    "seismicBearings": 8,
+    "bearingElevationFeet": 15,
+    "glassBridgeCount": 3,
+    "bridgeClearHeightFeet": 8.5,
+    "canopyMapFitDiameterMeters": 42.94,
+    "podiumDeckMeters": 24.82
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -63,66 +69,71 @@
     "https://assets.ctfassets.net/m3qyzuwrf176/1gYoaDZcp4aFn3Gkcay5m2/3848ea19d786a6f96c641af6d1e66664/210507_AMMP_Event_planner_One-sheet_v2.pdf#page=3",
     "https://mapcarta.com/W1360732450",
     "https://mapcarta.com/W426357430",
-    "https://whc.unesco.org/en/list/1496/maps/"
+    "https://www.rpbw.com/project/academy-museum-of-motion-pictures",
+    "https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2022/09/in-los-angeles-innovative-structures-celebrate-movie-innovators",
+    "https://www.structuremag.org/article/the-academy-museum-of-motion-pictures/",
+    "https://www.permasteelisagroup.com/project/academy-museum-of-motion-pictures/",
+    "https://cityclerk.lacity.org/onlinedocs/2015/15-0721_misc_a_6-23-15.pdf#page=4",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -118.36078,
-      34.06382
+      -118.36077617430948,
+      34.06384436976652
     ],
-    "heading": -0.091787,
+    "heading": -0.1396020876560451,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1360732450",
     "orientationPolicy": "approximate-visualization",
-    "note": "The named building point, neighboring building and operator's link description support the draft orientation. Bridge landings, native footprint correspondence, grade and live appearance remain pending."
+    "note": "The Sphere and its public terrace align to the surveyed dome center. The three covered links meet the independently mapped Saban north wall."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Includes the Sphere and its glazed link spans. The Saban Building is separate. Bridge landings must be aligned against native geometry before activation.",
-    "Glazing uses opaque tinted material in the portable preview, with open terrace slots."
+    "Includes the Sphere, two external stair towers and three glazed links to the north wall of the separate Saban Building. Documentary section proportions approximate bridge deck heights.",
+    "The open roof terrace is modeled as an exterior. The Geffen Theater interior and Saban interior are outside this asset."
   ],
   "qaCameras": [
     {
-      "name": "sphere-and-bridges",
+      "name": "fairfax-and-dolby-terrace",
       "position": [
-        58,
-        46,
-        82
+        -75,
+        49,
+        -81
       ],
       "lookAt": [
         0,
         19,
-        6
+        4
       ],
-      "fov": 43
+      "fov": 46
     },
     {
       "name": "piazza-and-piers",
       "position": [
-        -39,
-        7,
-        62
+        -26,
+        3.3,
+        -27
       ],
       "lookAt": [
         0,
-        15,
+        7,
         4
       ],
-      "fov": 50
+      "fov": 53
     },
     {
-      "name": "dolby-terrace",
+      "name": "three-saban-bridges",
       "position": [
-        48,
-        63,
-        -53
+        -51,
+        20,
+        40
       ],
       "lookAt": [
-        0,
-        23,
-        0
+        -2,
+        12,
+        24
       ],
       "fov": 50
     }
@@ -142,19 +153,47 @@
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.53,
-        "metallic": 0.28
+        "metallic": 0.25
       },
-      "roof": {
+      "deck": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.78
+        "roughness": 0.77
       },
-      "glass": {
+      "domeGlass": {
+        "slot": "window",
+        "localRef": "palette:#a0afb8",
+        "name": "Translucent blue-gray terrace canopy",
+        "roughness": 0.36,
+        "metallic": 0.1,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.47
+        ],
+        "doubleSided": true
+      },
+      "linkGlass": {
+        "slot": "window",
+        "localRef": "palette:#adbbc0",
+        "name": "Clear bridge glazing",
+        "roughness": 0.37,
+        "metallic": 0.04,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.27
+        ],
+        "doubleSided": true
+      },
+      "foldedGlass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Pale museum terrace glazing",
-        "roughness": 0.34,
-        "metallic": 0.18
+        "roughness": 0.47
       }
     },
     "authoredLevels": {
@@ -170,19 +209,47 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.53,
-            "metallic": 0.28
+            "metallic": 0.25
           },
-          "roof": {
+          "deck": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.78
+            "roughness": 0.77
           },
-          "glass": {
+          "domeGlass": {
+            "slot": "window",
+            "localRef": "palette:#a0afb8",
+            "name": "Translucent blue-gray terrace canopy",
+            "roughness": 0.36,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.47
+            ],
+            "doubleSided": true
+          },
+          "linkGlass": {
+            "slot": "window",
+            "localRef": "palette:#adbbc0",
+            "name": "Clear bridge glazing",
+            "roughness": 0.37,
+            "metallic": 0.04,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.27
+            ],
+            "doubleSided": true
+          },
+          "foldedGlass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Pale museum terrace glazing",
-            "roughness": 0.34,
-            "metallic": 0.18
+            "roughness": 0.47
           }
         },
         "errorMeters": 2.2
@@ -199,19 +266,47 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.53,
-            "metallic": 0.28
+            "metallic": 0.25
           },
-          "roof": {
+          "deck": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.78
+            "roughness": 0.77
           },
-          "glass": {
+          "domeGlass": {
+            "slot": "window",
+            "localRef": "palette:#a0afb8",
+            "name": "Translucent blue-gray terrace canopy",
+            "roughness": 0.36,
+            "metallic": 0.1,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.47
+            ],
+            "doubleSided": true
+          },
+          "linkGlass": {
+            "slot": "window",
+            "localRef": "palette:#adbbc0",
+            "name": "Clear bridge glazing",
+            "roughness": 0.37,
+            "metallic": 0.04,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.27
+            ],
+            "doubleSided": true
+          },
+          "foldedGlass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Pale museum terrace glazing",
-            "roughness": 0.34,
-            "metallic": 0.18
+            "roughness": 0.47
           }
         },
         "errorMeters": 1.2
@@ -222,10 +317,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3738,
-    "vertices": 7628,
-    "materials": 4,
-    "bytes": 322268,
-    "sha256": "sha256:c8a462a2e6671f30882194ad2c8baab64b8f1bbf1bbcdd79bcf80a9624aa95a0"
+    "triangles": 26806,
+    "vertices": 54654,
+    "materials": 5,
+    "bytes": 2292404,
+    "sha256": "sha256:1c809e17706b58ed86f232419d03d88d9396cfd810a3a59283560bf48bdb599b"
   }
 }

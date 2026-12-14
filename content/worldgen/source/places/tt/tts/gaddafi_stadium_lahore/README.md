@@ -1,9 +1,9 @@
 # Gaddafi Stadium
 
-Open cricket bowl with stepped green seating, glazed end pavilions and four elevated floodlight arrays, based on the 2025 redevelopment.
+Open cricket bowl with stepped green seating, glazed end pavilions and six elevated floodlight arrays, based on the 2025 redevelopment.
 
-The model depicts the post-renovation exterior and open field. Seating colors, tower elevations, stairs, pavilion footprints and the slight roof curves are estimated from public photos.
+The footprints, pitch axis and light bases follow the registered aerial and mapped site. The model uses public photos for the seating palette, pavilion ledges and light racks.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The standalone scene uses shared Molen surfaces. The Earth placement passed in World Explorer using the retained Lahore basemap and a terrain correction bounded to the stadium precinct. [Site reference](site-reference.json) · [Model and placement review](geometry-review.md)
 
 `node content/worldgen/source/places/tt/tts/gaddafi_stadium_lahore/models/generate.mjs`

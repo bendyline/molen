@@ -1,9 +1,7 @@
 # TEDA Football Stadium
 
-A silver oval canopy rings the open football pitch. Tall bow-shaped trusses and cable stays rise above it, with a broad entrance staircase toward the light rail station.
+The renovated Tianjin stadium has separate pale canopies on the four stands, curved support trusses along the lower façade, rounded pavilions, four floodlight towers and a diamond-shaped canopy above its east public stair.
 
-The 2023 stadium model uses the documented major height and span relationships. Exact roof bays, truss counts and cable attachments are photo-based exterior approximations.
+The site review records the footprint orientation and public landing fit. [Geometry review](geometry-review.md) · [Native placement review](native-placement-review.json) · [Site reference](site-reference.json)
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/ww/wwg/teda_football_stadium/models/generate.mjs`
+`node content/worldgen/source/places/ww/wwg/teda_football_stadium/models/generate.mjs --check`

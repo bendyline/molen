@@ -1,14 +1,11 @@
-# Luanda Multisports Pavilion geometry review
+# Luanda Multisports Pavilion geometry and placement review
 
-Reviewed 2026-12-01 in the offline GLB renderer. The roof view shows the low enclosed oval and continuous roof edge. Street and closeup views show the alternating inward and outward facets, dark recessed glazing and the continuous skirt above the pale approach. The slab meets local Y=0.
+Reviewed December 11, 2026 in World Explorer. The site plan, longitudinal section and completed photographs guided the existing Kilamba arena exterior. The rounded 100 × 130 m footprint fits the registered aerial. The north public stair leads to the glazed entrance ring and the ochre western entrance faces the circular drop-off. The nearby national stadium remains a separate landmark.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 732 | Low oval mass, broad fabric band and dark recessed base |
-| District | 1,800 | Visible alternating facets and roof edge |
-| Street | 2,752 | Denser facet rhythm and base glazing divisions |
-| Closeup | 5,100 | Full authored 32-facet façade and recessed base |
+The 156 sails read as pale warm grey panels in daylight. The closed faces preserve the form with dark open slots from oblique angles. The 24 rooflights follow the four-by-six pattern in the architect's site plan and current aerial. The supplier's published count differs. The rooflights, fabric and indoor circulation are represented at the detail needed for exterior viewing.
 
-The master regenerates byte-for-byte. The master and four levels passed import and hash verification. The isolated preview scene validates and runs for 30 ticks. The cloth, glass, metal and stone retain their shared graph references. Browser evaluation of the translucent facade remains open.
+The local scene datum is 87.05 m. Four grade records seat the stairs and service landing in the native terrain. Three live north stair-toe samples are within 0.104 m of the first tread. The 3,916 nearby transport grade controls changed by at most 0.065 m near the west drop-off. None of the 576 drainage samples changed. Only the pavilion's native building record was removed. All 123 unrelated detailed building records remain.
 
-The model represents the 2013 indoor arena on the Kilamba sports grounds. Its roof estimate uses the contractor's published deck area and architect's façade proportions. The authored height and exact fold depths are estimates. A named building way establishes the draft center. The visitor-side heading, footprint and terrain contact remain unverified.
+Five settled WebGL views verify the exterior, north and west entrances, roof and adjoining roads. The four runtime detail levels verified at 944, 2,936, 13,268 and 17,020 triangles. The portable scene validated and ran for 30 headless ticks.
+
+[Signed native placement review](native-placement-review.json) · [World Explorer preview](preview.png)

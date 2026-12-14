@@ -12,3 +12,7 @@ Inspected the whole signed overview, cloverleaf plan, public-road approach and r
 | [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `e279fd9674879b2a2d02035b391f30882318a639be715d4ec659ee25e6fe7c22`. |
 
 Approximate central junction reference. Signed +X follows the Anna Salai arm toward Guindy. The upper Inner Ring–GST flyover, lower crossing, loop ramps and existing Alandur–Guindy metro approach are reconstructed using named road and station connections. Native centerlines, piers, lane-level merge endpoints and grade remain unverified. The standard-viewer tile 15/23684/15189 is absent from local cache. Earth terrain and generated-road replacement are pending.
+
+## December 11, 2026 native review
+
+The retained terrain and vector tile now support a fitted model candidate. Its four loops follow nine mapped elevated paths, and eight local handoffs meet the adjoining native roads. The [placement diagnostic](native-placement-diagnostic.json) records the captured candidate, exact feature masks and inherited grade errors on nearby native streets. Placement remains on hold until those grades can be recomputed and visually checked.

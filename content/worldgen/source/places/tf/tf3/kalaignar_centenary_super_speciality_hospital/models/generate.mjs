@@ -112,7 +112,7 @@ await outputJson('spec.json', {
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: geographic,
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: profile.fidelityStatus ?? 'pending',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 77.4753972,
-    "latitude": 13.0559028
+    "longitude": 77.473838,
+    "latitude": 13.062182
   },
-  "visualBrief": "Five large green-roof halls, repeated shallow lattice-roof curves, glazed arrival bars, low pedestrian connectors and the white tensile entry plaza.",
+  "visualBrief": "Five exhibition halls with three distinct shallow barrel-roof treatments, original glazed and ochre hall entries, two green conference roofs and a freestanding scalloped white arrival canopy.",
   "size": [
-    415.04998779296875,
-    16.60499906539917,
-    444.0199890136719
+    615.8896789550781,
+    30.700000286102295,
+    365.5926208496094
   ],
   "actualBounds": {
     "min": [
-      -252.02499389648438,
-      -0.5199999809265137,
-      -286.0199890136719
+      -321.48968505859375,
+      -5.599999904632568,
+      -185.8926239013672
     ],
     "max": [
-      163.02499389648438,
-      16.084999084472656,
-      158
+      294.3999938964844,
+      25.100000381469727,
+      179.6999969482422
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "front": "+Z south toward the public campus approach",
+    "origin": "Campus reference in the south-facing ENU frame at 858 m"
   },
   "sourceFacts": {
     "operator": "Indian Machine Tool Manufacturers' Association",
@@ -38,13 +38,50 @@
     "publishedCeilingHeightsMeters": {
       "center": 15,
       "sides": 9
-    }
+    },
+    "publishedHallFourExhibitionSpaceMeters": [
+      235,
+      75
+    ],
+    "mappedHallOutsideRoofSpansMeters": [
+      {
+        "hall": 1,
+        "width": 60.724,
+        "length": 175.147
+      },
+      {
+        "hall": 2,
+        "width": 60.375,
+        "length": 171.499
+      },
+      {
+        "hall": 3,
+        "width": 58.337,
+        "length": 281.95
+      },
+      {
+        "hall": 4,
+        "width": 90.137,
+        "length": 239.773
+      },
+      {
+        "hall": 5,
+        "width": 90.413,
+        "length": 239.681
+      }
+    ],
+    "exteriorModelScope": "Five original commissioned halls, conference centre and original tensile entrance canopy."
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -61,72 +98,77 @@
   "referencePages": [
     "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
     "https://www.biec.in/exhibition_complex",
+    "https://www.biec.in/images/PDF/hall_4.pdf#page=1",
     "https://www.biec.in/entrance_plaza",
+    "https://www.imtma.in/pages/142/exhibition-centre",
     "https://roofindia.com/useful-info/travel-venue/",
-    "https://en.wikipedia.org/wiki/Bangalore_International_Exhibition_Centre",
-    "https://www.imtex.in/pdf/imtex2013_manual.pdf#page=2",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://readybuild.tatasteel.com/content/readybuild/project.html",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      77.4753972,
-      13.0559028
+      77.473838,
+      13.062182
     ],
-    "heading": -0.785398,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.biec.in/images/PDF/BIEC%20Site%20Plan.pdf#page=1",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The published campus point and venue layout support a draft whole-campus pose. The native alignment of the five halls and the site's relief remain pending, together with live appearance."
+    "elevation": 858,
+    "datum": "sea-level",
+    "orientationPolicy": "mapped-site-and-photographic-axes",
+    "note": "The five commissioned hall groups, conference centre and entrance canopy sit on their photographed and mapped axes. Individual doorway levels follow the retained terrain and the existing paved approaches."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The five hall groups, conference entry and plaza are reconstructed from the published site plan, using estimated exterior positions and roof profiles.",
-    "Roads, landscape, terrain grading and later auxiliary event space are outside the model."
+    "Doorway and plinth levels use terrain samples and the visible exterior approaches. Heights above those levels and the canopy framework use photographic estimates.",
+    "Exhibition interiors, service annex details and individual signs are simplified. Independent buildings, campus roads, ponds and landscape use the Earth view."
   ],
   "qaCameras": [
     {
-      "name": "campus-oblique",
+      "name": "five-hall-campus",
       "position": [
-        300,
-        260,
-        440
+        455,
+        238,
+        446
       ],
       "lookAt": [
-        -47,
-        8,
-        -66
+        4,
+        10,
+        -21
       ],
-      "fov": 39
+      "fov": 40
     },
     {
-      "name": "hall-arrival",
+      "name": "entrance-and-conference",
       "position": [
-        103,
-        21,
-        230
+        328,
+        22,
+        226
       ],
       "lookAt": [
-        67,
-        9,
-        38
+        199,
+        5,
+        108
       ],
-      "fov": 52
+      "fov": 51
     },
     {
-      "name": "five-roof-profiles",
+      "name": "barrel-roofs-and-monitor-rows",
       "position": [
-        -350,
-        410,
-        -485
+        -382,
+        213,
+        -375
       ],
       "lookAt": [
-        -33,
-        7,
-        -47
+        0,
+        16,
+        -17
       ],
-      "fov": 53
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -143,19 +185,26 @@
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.85
+        "roughness": 0.83
+      },
+      "canvas": {
+        "slot": "roof",
+        "graph": "fabric_canvas",
+        "roughness": 0.83,
+        "doubleSided": true
       },
       "steel": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.34,
-        "roughness": 0.52
+        "metallic": 0.28,
+        "roughness": 0.53
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
         "name": "Opaque exhibit frontage glazing",
-        "roughness": 0.36
+        "metallic": 0.09,
+        "roughness": 0.41
       }
     },
     "authoredLevels": {
@@ -170,19 +219,26 @@
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.85
+            "roughness": 0.83
+          },
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.83,
+            "doubleSided": true
           },
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.34,
-            "roughness": 0.52
+            "metallic": 0.28,
+            "roughness": 0.53
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "name": "Opaque exhibit frontage glazing",
-            "roughness": 0.36
+            "metallic": 0.09,
+            "roughness": 0.41
           }
         },
         "errorMeters": 2.2
@@ -198,19 +254,26 @@
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.85
+            "roughness": 0.83
+          },
+          "canvas": {
+            "slot": "roof",
+            "graph": "fabric_canvas",
+            "roughness": 0.83,
+            "doubleSided": true
           },
           "steel": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.34,
-            "roughness": 0.52
+            "metallic": 0.28,
+            "roughness": 0.53
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "name": "Opaque exhibit frontage glazing",
-            "roughness": 0.36
+            "metallic": 0.09,
+            "roughness": 0.41
           }
         },
         "errorMeters": 1.2
@@ -221,10 +284,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3968,
-    "vertices": 8652,
-    "materials": 4,
-    "bytes": 361892,
-    "sha256": "sha256:461426bba1f4b64219e38c2d9c4159dbcfa786f13e64780949301a569f3d7c00"
+    "triangles": 5120,
+    "vertices": 12168,
+    "materials": 5,
+    "bytes": 502772,
+    "sha256": "sha256:64e4d6f150a36d6efe486291540ff60f79d6b6dff2775aa45a4b047638a4155f"
   }
 }

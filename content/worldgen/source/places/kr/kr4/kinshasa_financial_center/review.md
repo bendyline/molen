@@ -1,14 +1,9 @@
-# Kinshasa Financial Center geometry review
+# Kinshasa Financial Center review
 
-Reviewed 2026-12-01 using the offline GLB renderer. The front view shows both blue-glass towers and their pale vertical frames above a continuous glazed arrival. The reverse view reveals the two lower government wings. The close views show the entrance court and reflecting pool, tower crowns and curtain-wall divisions. The granite forecourt base meets local Y=0.
+The original model placed the paired towers about 64 m behind their mapped roofs and gave them similar heights. The four authored building volumes now follow the native tower and wing polygons. The west tower uses the nominal 90 m height and the taller east tower the nominal 107 m height, following their order in the architect’s completed opening photograph. The front portal, lower government wings, landscaped patio and elongated public fountain follow the completed site. [Tabanlıoğlu project and views](https://www.tabanlioglu.com/project/kinshasa-congress-finance-center/) [Published height pair](https://lepotentiel.cd/2023/12/26/centre-financier-de-kinshasa-un-pilier-economique-au-coeur-de-lafrique-centrale/)
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 972 | Twin tower silhouette and connecting low volume |
-| District | 2,048 | More glass divisions, forecourt and low wings |
-| Street | 2,768 | Denser tower bands and lobby frames |
-| Closeup | 3,744 | Full curtain-wall grid and court detail |
+The native daylight review checked the towers’ blue curtain walls and silver fins, the pale concrete and granite of the lower wings and portal, and the forecourt at street height. The relative heights and two roof silhouettes remain readable at district distance. The close views show the framed entrance, grounded steps and the fountain coping. The fountain is static, and a short diagonal seam remains at its south coping in the close view. [Completed daylight façade](https://commons.wikimedia.org/wiki/File:Kinshasa_Financial_center.jpg) [Facade and approach drawings](https://laarchdesign.com/projects/kinshasa-finance-center/)
 
-The portable master reproduces byte-for-byte. It and the four authored levels imported and passed hash verification. Painted metal, concrete, granite and roof membrane bind to shared graphs. The isolated scene validates and completes 30 ticks. Browser evaluation of the shared graph appearance remains open.
+The sea-level model reference is 286.15 m. Retained Mapzen approach heights and regional GEDTM30 estimated bare earth informed the local grade. The grade audit sampled 5,200 road positions. The largest change was 1.011 m at the immediately adjacent road edge, and all six independent ground checks matched their original elevations. The native cutout replaces the two ministry towers and two government wings. The nearby Congress Hall, courthouse and other campus roofs remain present. Finished portal, patio and fountain levels are approximations from the public views and retained ground data. [GEDTM30 dataset](https://doi.org/10.5281/zenodo.15645631)
 
-The draft identifies the named finance parcel and approximate approach facing the courthouse. The towers’ selected footprint and height are reconstructions. The neighboring Congress Center has its own buildings. Native footprint, terrain and actual in-world review remain open.
+Runtime skyline, district, street and closeup use 787, 3,961, 5,173 and 5,173 triangles. The reviewed hashes and five settled native render receipts are recorded in [native-placement-review.json](native-placement-review.json).

@@ -1,5 +1,6 @@
-/** Circular brick prayer hall, Mughal-revival domes and its four minarets. */
+/** Lahore's circular prayer hall, square minarets and arcaded Charbagh. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import {
   box,
   profile,
@@ -7,242 +8,526 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  brick: { graph: 'brick', slot: 'wall', roughness: 0.89, metallic: 0 },
-  tile: { graph: 'clay_fired', slot: 'roof', roughness: 0.88, metallic: 0 },
-  stone: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
-  trim: { graph: 'brick_glazed', slot: 'trim', roughness: 0.56, metallic: 0 },
-  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.48, metallic: 0 },
+  brick: { graph: 'brick_flemish', slot: 'wall', roughness: 0.87 },
+  tile: { graph: 'clay_fired', slot: 'roof', roughness: 0.77 },
+  roof: { graph: 'membrane', slot: 'roof', roughness: 0.82 },
+  stone: { graph: 'stone_travertine', slot: 'foundation', roughness: 0.89 },
+  trim: { graph: 'brick_glazed', slot: 'trim', roughness: 0.65 },
+  glass: { localRef: 'palette:#566469', slot: 'window', roughness: 0.48, metallic: 0.09 },
 };
 
 const tau = 2 * Math.PI;
-const ref = 'palette:#ffffff';
-const terracotta = [0.567, 0.337, 0.263];
-const matte = [0.502, 0.277, 0.21];
-const rim = [0.727, 0.532, 0.396];
-const shadow = [0.193, 0.224, 0.213];
-const tile = [0.278, 0.409, 0.347];
-const stone = [0.622, 0.577, 0.494];
-const brass = [0.702, 0.577, 0.4];
+const terracotta = rgb('ab8479');
+const matte = rgb('946f62');
+const rim = rgb('bd9780');
+const dark = rgb('4d4946');
+const tile = rgb('607b6d');
+const jade = rgb('537b6b');
+const stone = rgb('bcb6a5');
+const brass = rgb('b2935d');
+const roof = rgb('bfc1b8');
+const courtyardY = 1.64;
 
-function panel(out, slot, points, color) {
-  quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
-}
-
-function dome(out, center, y, r, h, tier, large = false) {
-  const master = tier === 'master';
-  const skyline = tier === 'skyline';
-  const sides = large ? (master ? 44 : skyline ? 14 : 26) : master ? 12 : skyline ? 5 : 8;
-  const full =
-    large || !skyline
-      ? [
-          [0, r, 'brick', matte],
-          [0.12, r, 'trim', rim],
-          [0.25, r * 1.065, 'tile', terracotta],
-          [0.44, r * 0.994, 'tile', terracotta],
-          [0.65, r * 0.791, 'tile', terracotta],
-          [0.83, r * 0.49, 'tile', rim],
-          [0.96, r * 0.105, 'tile', rim],
-        ]
-      : [
-          [0, r, 'brick', matte],
-          [0.49, r, 'tile', terracotta],
-        ];
-  const layers =
-    (large && skyline) || (!large && tier === 'district')
-      ? full.filter((_, index) => [0, 1, 3, 4, 6].includes(index))
-      : full;
-  const point = (theta, [f, radius]) => [
-    center[0] + radius * Math.cos(theta),
-    y + f * h,
-    center[1] + radius * Math.sin(theta),
-  ];
-  const tip = [center[0], y + h, center[1]];
-  const step = -tau / sides;
-  for (let i = 0; i < sides; i++) {
-    const a = i * step;
-    const b = a + step;
-    for (let j = 1; j < layers.length; j++) {
-      const [, , slot, color] = layers[j];
-      const lower = layers[j - 1];
-      const upper = layers[j];
-      panel(out, slot, [point(a, lower), point(b, lower), point(b, upper), point(a, upper)], color);
-    }
-    const points = [point(a, layers.at(-1)), point(b, layers.at(-1)), tip];
-    out.addTriangle(
-      'tile',
-      ref,
-      points,
-      normalFor(...points),
-      [
-        [0, 0],
-        [1, 0],
-        [0.5, 1],
-      ],
-      large ? brass : rim,
-    );
+function panel(out, key, points, color, preferred) {
+  let p = points;
+  let n = normalFor(...p);
+  if (preferred && n.reduce((sum, v, i) => sum + v * preferred[i], 0) < 0) {
+    p = [...p].reverse();
+    n = normalFor(...p);
   }
-  if (large && !skyline) {
-    profile(
-      out,
-      [
-        [y + h - 0.1, 0.22, 0.22, 'trim', brass],
-        [y + h + 0.73, 0.16, 0.16, 'trim', brass],
-        [y + h + 1.34, 0.033, 0.033, 'trim', brass],
-      ],
-      8,
-      center,
-    );
-  }
-}
-
-function minaret(out, x, z, tier) {
-  const sides = tier === 'master' ? 14 : tier === 'district' ? 9 : 4;
-  const rings = [
-    [0, 2.56, 'stone', stone],
-    [3.08, 2.56, 'brick', matte],
-    [5.52, 2.7, 'brick', rim],
-    [7.13, 1.96, 'brick', matte],
-    [25.9, 1.54, 'brick', terracotta],
-    [26.15, 2.05, 'trim', tile],
-    [27.17, 2.11, 'brick', rim],
-    [28.15, 1.52, 'brick', terracotta],
-    [40.61, 1.3, 'brick', matte],
-    [41.01, 1.84, 'trim', tile],
-    [42.07, 1.72, 'brick', rim],
-    [43.25, 1.16, 'brick', matte],
-    [45.94, 1.13, 'brick', matte],
-    [46.91, 1.3, 'tile', terracotta],
-    [48.86, 0.79, 'tile', terracotta],
-    [50.02, 0.18, 'tile', rim],
-    [50.292, 0.06, 'trim', brass],
-  ];
-  const shape =
-    tier === 'skyline' ? rings.filter((_, i) => [0, 2, 4, 6, 10, 13, 16].includes(i)) : rings;
-  profile(
-    out,
-    shape.map(([y, r, slot, clr]) => [y, r, r, slot, clr]),
-    sides,
-    [x, z],
-  );
-}
-
-function pointedOpening(out, point, half, bottom, shoulder, top, steps, trim, reverse = false) {
-  const outward = (points) => (reverse ? points.reverse() : points);
-  const center = point(0, shoulder, 0);
-  const opening = [
-    point(-half, bottom, 0),
-    point(half, bottom, 0),
-    point(half, shoulder, 0),
-    point(-half, shoulder, 0),
-  ];
-  panel(out, 'glass', outward(opening), shadow);
-  const arch = (fraction, offset = 0) => {
-    const u = 2 * fraction - 1;
-    return point(
-      u * (half + offset),
-      shoulder + (top - shoulder + offset) * Math.pow(Math.max(0, 1 - u * u), 0.77),
-      offset * 0.19,
-    );
-  };
-  for (let i = 0; i < steps; i++) {
-    const a = i / steps;
-    const b = (i + 1) / steps;
-    const face = outward([center, arch(b), arch(a)]);
+  if (p.length === 3)
     out.addTriangle(
-      'glass',
-      ref,
-      face,
-      normalFor(...face),
+      key,
+      'palette:#ffffff',
+      p,
+      n,
       [
         [0, 0],
         [1, 0],
         [1, 1],
       ],
-      shadow,
+      color,
     );
-    if (trim) {
-      panel(out, 'trim', outward([arch(b), arch(b, 0.23), arch(a, 0.23), arch(a)]), tile);
+  else quad(out, key, p, n, color);
+}
+
+function dome(out, center, y, r, h, tier, large = false) {
+  const sides = large
+    ? tier === 2
+      ? 44
+      : tier === 1
+        ? 22
+        : 12
+    : tier === 2
+      ? 13
+      : tier === 1
+        ? 6
+        : 5;
+  const full = [
+    [0, r * 0.96, 'brick', matte],
+    [0.12, r, 'trim', large ? jade : rim],
+    [0.29, r * 1.047, 'tile', terracotta],
+    [0.47, r * 0.986, 'tile', terracotta],
+    [0.65, r * 0.79, 'tile', terracotta],
+    [0.84, r * 0.495, 'tile', rim],
+    [0.96, r * 0.14, 'tile', rim],
+  ];
+  const simple =
+    tier === 2 || (large && tier)
+      ? full
+      : tier === 1
+        ? [full[0], full[2], full[4], full[6]]
+        : large
+          ? [full[0], full[2], full[4]]
+          : [full[0], full[3]];
+  const point = (a, [f, r]) => [
+    center[0] + r * Math.cos(a),
+    y + f * h,
+    center[1] + r * Math.sin(a),
+  ];
+  const tip = [center[0], y + h, center[1]];
+  for (let i = 0; i < sides; i++) {
+    const a = (-i * tau) / sides,
+      b = (-(i + 1) * tau) / sides;
+    for (let j = 1; j < simple.length; j++) {
+      const lower = simple[j - 1],
+        upper = simple[j],
+        [, , key, color] = upper;
+      panel(out, key, [point(a, lower), point(b, lower), point(b, upper), point(a, upper)], color);
+    }
+    panel(out, 'tile', [point(a, simple.at(-1)), point(b, simple.at(-1)), tip], rim);
+  }
+  if (large && tier)
+    profile(
+      out,
+      [
+        [y + h - 0.13, 0.22, 0.22, 'trim', brass],
+        [y + h + 0.72, 0.13, 0.13, 'trim', brass],
+        [y + h + 1.32, 0.039, 0.039, 'trim', brass],
+      ],
+      8,
+      center,
+    );
+}
+
+/** An arch tangent to the circular wall, or laid along a straight arcade. */
+function pointed(f, half, shoulder, top) {
+  const u = 2 * f - 1;
+  return [u * half, shoulder + (top - shoulder) * Math.pow(Math.max(0, 1 - u * u), 0.78)];
+}
+function recess(out, point, half, bottom, shoulder, top, segments, w, direction) {
+  panel(
+    out,
+    'glass',
+    [
+      point(-half, bottom, 0),
+      point(half, bottom, 0),
+      point(half, shoulder, 0),
+      point(-half, shoulder, 0),
+    ],
+    dark,
+    direction,
+  );
+  const center = point(0, shoulder, 0);
+  for (let i = 0; i < segments; i++) {
+    const p = pointed(i / segments, half, shoulder, top),
+      q = pointed((i + 1) / segments, half, shoulder, top);
+    panel(out, 'glass', [center, point(q[0], q[1], 0), point(p[0], p[1], 0)], dark, direction);
+    if (w > 0) {
+      const a = pointed(i / segments, half + w, shoulder, top + w),
+        b = pointed((i + 1) / segments, half + w, shoulder, top + w);
+      panel(
+        out,
+        'trim',
+        [
+          point(q[0], q[1], 0.014),
+          point(b[0], b[1], 0.014),
+          point(a[0], a[1], 0.014),
+          point(p[0], p[1], 0.014),
+        ],
+        jade,
+        direction,
+      );
     }
   }
 }
 
 function hall(out, tier) {
-  const count = tier === 'master' ? 50 : tier === 'district' ? 32 : 14;
+  const n = [13, 30, 58][tier];
+  const rings = [
+    [-4.05, 43.2, 'stone', stone],
+    [-1.05, 46.45, 'stone', stone],
+    [0.28, 46.75, 'stone', stone],
+    [1.25, 43.42, 'brick', rim],
+    [4.98, 42.7, 'brick', terracotta],
+    [5.77, 42.0, 'stone', stone],
+    [6.1, 39.2, 'brick', matte],
+    [21.82, 39.06, 'brick', terracotta],
+    [22.58, 39.39, 'trim', tile],
+    [23.11, 39.11, 'roof', roof],
+    [24.29, 39.22, 'roof', roof],
+    [27.59, 23.98, 'roof', roof],
+  ];
+  const shell = tier ? rings : rings.filter((_, i) => [0, 2, 5, 7, 10, 11].includes(i));
   profile(
     out,
-    [
-      [0, 45.2, 44.9, 'stone', stone],
-      [0.95, 45.2, 44.9, 'stone', stone],
-      [1.31, 43.8, 43.5, 'brick', rim],
-      [3.33, 43.2, 42.9, 'brick', terracotta],
-      [3.88, 42.54, 42.24, 'stone', stone],
-      [4.22, 38.83, 38.5, 'brick', matte],
-      [20.29, 38.54, 38.24, 'brick', terracotta],
-      [20.84, 39.12, 38.65, 'trim', tile],
-      [21.39, 38.72, 38.42, 'tile', rim],
-    ],
-    count,
+    shell.map(([y, r, k, t]) => [y, r, r, k, t]),
+    n,
   );
-  if (tier !== 'skyline') {
-    const openings = tier === 'master' ? 25 : 16;
+  dome(out, [-0.58, 0.15], 27.7, 15.63, 13.76, tier, true);
+  // The central octagon carries the satellite-visible inner row of small domes.
+  const smallDomes = 16;
+  for (let i = 0; i < smallDomes; i++) {
+    const angle = 0.14 + (tau * i) / smallDomes;
+    dome(
+      out,
+      [19.97 * Math.cos(angle) - 0.52, 19.74 * Math.sin(angle) + 0.18],
+      27.34,
+      3.01,
+      4.24,
+      tier,
+    );
+  }
+  const openings = tier === 2 ? 29 : 17;
+  if (tier)
     for (let i = 0; i < openings; i++) {
-      const angle = ((i + 0.5) * tau) / openings;
-      const x = Math.cos(angle);
-      const z = Math.sin(angle);
-      const point = (u, y, v) => [(38.98 + v) * x - u * z, y, (38.64 + v) * z + u * x];
-      pointedOpening(
+      const a = (tau * (i + 0.53)) / openings;
+      const x = Math.cos(a),
+        z = Math.sin(a);
+      const point = (u, y, v) => [(39.27 + v) * x - u * z, y, (39.27 + v) * z + u * x];
+      recess(out, point, 2.29, 8.36, 15.7, 19.88, tier === 2 ? 7 : 4, tier === 2 ? 0.16 : 0, [x, 0, z]);
+    }
+  const front = 41.78;
+  box(out, 'brick', [-18.2, 4.5, 34.3], [8.18, 23.7, front], matte);
+  box(out, 'brick', [-18.64, 23.69, 34.2], [8.7, 24.52, front + 0.19], rim);
+  box(out, 'stone', [-18.9, -0.68, 40.5], [8.82, 6.07, 45.56], stone);
+  const doors = tier >= 1 ? 3 : 1;
+  for (let i = 0; i < doors; i++) {
+    const x = doors === 1 ? -4.8 : -13.15 + i * 8.42;
+    const center = i === 1 || doors === 1;
+    const point = (u, y, v) => [x + u, y, front + 0.08 + v];
+    recess(
+      out,
+      point,
+      center ? 3.35 : 2.65,
+      6.08,
+      center ? 15.65 : 13.16,
+      center ? 20.27 : 18.48,
+      tier === 2 ? 10 : 5,
+      0.22,
+      [0, 0, 1],
+    );
+  }
+  const steps = [6, 11, 17][tier];
+  for (let i = 0; i < steps; i++) {
+    const from = 44.8 + (16.3 * i) / steps,
+      to = 44.8 + (16.3 * (i + 1)) / steps;
+    const high = 6.1 - ((6.1 - courtyardY) * (i + 1)) / steps;
+    box(out, 'stone', [-17.0, -0.68, from], [7.85, high, to + 0.018], stone);
+  }
+  // Red entrance corridor roof gives the garden-side gallery its visual termination.
+  box(out, 'brick', [-18.2, -0.68, 43.6], [-17.48, 13.03, 64.6], matte);
+  box(out, 'brick', [7.91, -0.68, 43.6], [8.62, 13.03, 65.21], matte);
+  box(out, 'roof', [-18.19, 12.38, 44], [8.59, 13.3, 64.96], roof);
+}
+
+const towerCenters = [
+  [-35.288, 25.358],
+  [-33.61, -30.256],
+  [29.313, 35.521],
+  [31.324, -31.899],
+];
+function minaret(out, [x, z], tier) {
+  const s = 2.23;
+  if (!tier) {
+    box(out, 'brick', [x - s, -1.8, z - s], [x + s, 40.84, z + s], matte);
+    box(out, 'brick', [x - 1.93, 40.84, z - 1.93], [x + 1.93, 47.68, z + 1.93], terracotta);
+    dome(out, [x, z], 47.59, 1.21, 2.702, tier);
+    return;
+  }
+  box(out, 'stone', [x - s, -2.45, z - s], [x + s, 1.27, z + s], stone);
+  box(out, 'brick', [x - s, 1.26, z - s], [x + s, 5.88, z + s], terracotta);
+  box(out, 'brick', [x - 1.93, 5.84, z - 1.93], [x + 1.93, 40.81, z + 1.93], matte);
+  box(out, 'brick', [x - 2.06, 40.5, z - 2.06], [x + 2.06, 42.06, z + 2.06], rim);
+  for (const a of [-1.51, 1.51])
+    for (const b of [-1.51, 1.51])
+      box(
         out,
-        point,
-        2.18,
-        7.24,
-        13.76,
-        17.2,
-        tier === 'master' ? 8 : 4,
-        tier === 'master',
-        true,
+        'brick',
+        [x + a - 0.355, 41.95, z + b - 0.355],
+        [x + a + 0.355, 47.21, z + b + 0.355],
+        terracotta,
+      );
+  box(out, 'trim', [x - 1.96, 47.07, z - 1.96], [x + 1.96, 47.65, z + 1.96], jade);
+  dome(out, [x, z], 47.59, 1.21, 2.702, tier);
+  if (tier < 2) return;
+  for (const s of [-1, 1]) {
+    for (const y of [8.65, 18.36, 28.09, 36.61]) {
+      box(
+        out,
+        'trim',
+        [x - 0.93, y, z + s * 1.936 - 0.026],
+        [x + 0.93, y + 3.1, z + s * 1.936 + 0.026],
+        tile,
+      );
+      box(
+        out,
+        'trim',
+        [x + s * 1.936 - 0.026, y, z - 0.93],
+        [x + s * 1.936 + 0.026, y + 3.1, z + 0.93],
+        tile,
+      );
+    }
+    box(
+      out,
+      'brick',
+      [x - 1.55, 9.35, z + s * 1.95 - 0.05],
+      [x - 1.44, 37.65, z + s * 1.95 + 0.05],
+      rim,
+    );
+    box(
+      out,
+      'brick',
+      [x + 1.44, 9.35, z + s * 1.95 - 0.05],
+      [x + 1.55, 37.65, z + s * 1.95 + 0.05],
+      rim,
+    );
+  }
+}
+
+function arcade(out, a, b, count, tier, entrance = false) {
+  const y = courtyardY, depth = 5.1, high = entrance ? 11.7 : 8.86;
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    span = length / count;
+  const ux = (b[0] - a[0]) / length,
+    uz = (b[1] - a[1]) / length,
+    nx = -uz,
+    nz = ux;
+  const p = (offset, height, d) => [
+    a[0] + offset * ux + d * nx,
+    height,
+    a[1] + offset * uz + d * nz,
+  ];
+  const face = (key, points, color, d) => panel(out, key, points, color, [nx * d, 0, nz * d]);
+  if (!tier) {
+    for (const side of [-1, 1]) {
+      const d = (side * depth) / 2;
+      face(
+        'brick',
+        [p(0, y, d), p(length, y, d), p(length, high, d), p(0, high, d)],
+        terracotta,
+        side,
+      );
+    }
+    panel(
+      out,
+      'roof',
+      [
+        p(0, high, -depth / 2),
+        p(length, high, -depth / 2),
+        p(length, high, depth / 2),
+        p(0, high, depth / 2),
+      ],
+      roof,
+      [0, 1, 0],
+    );
+    return;
+  }
+  for (let j = 0; j < count; j++) {
+    const center = span * (j + 0.5),
+      left = center - span * 0.5,
+      right = center + span * 0.5;
+    const half = span * 0.397,
+      shoulder = y + (entrance ? 3.7 : 2.1),
+      top = y + (entrance ? 7.7 : 4.44);
+    const arch = (z) => pointed(z, half, shoulder, top);
+    const segments = tier === 2 ? 6 : 2;
+    for (const side of [-1, 1]) {
+      const edge = (side * depth) / 2;
+      for (const [u, v] of [
+        [left, center - half],
+        [center + half, right],
+      ]) {
+        face(
+          'brick',
+          [p(u, y - 0.61, edge), p(v, y - 0.61, edge), p(v, high, edge), p(u, high, edge)],
+          terracotta,
+          side,
+        );
+      }
+      for (let i = 0; i < segments; i++) {
+        const [u, uy] = arch(i / segments),
+          [v, vy] = arch((i + 1) / segments);
+        const topU = p(center + u, uy, edge),
+          topV = p(center + v, vy, edge);
+        face(
+          'brick',
+          [topU, topV, p(center + v, high, edge), p(center + u, high, edge)],
+          terracotta,
+          side,
+        );
+        if (tier === 2)
+          face(
+            'trim',
+            [
+              p(center + u, uy, edge + 0.019 * side),
+              p(center + v, vy, edge + 0.019 * side),
+              p(center + v, vy + 0.16, edge + 0.019 * side),
+              p(center + u, uy + 0.16, edge + 0.019 * side),
+            ],
+            jade,
+            side,
+          );
+      }
+    }
+    panel(
+      out,
+      'roof',
+      [
+        p(left, high, -depth / 2),
+        p(right, high, -depth / 2),
+        p(right, high, depth / 2),
+        p(left, high, depth / 2),
+      ],
+      roof,
+      [0, 1, 0],
+    );
+    if (tier === 2) {
+      const l = center - half,
+        r = center + half,
+        d = depth / 2;
+      panel(
+        out,
+        'brick',
+        [p(l, y - 0.61, -d), p(l, shoulder, -d), p(l, shoulder, d), p(l, y - 0.61, d)],
+        matte,
+        [ux, 0, uz],
+      );
+      panel(
+        out,
+        'brick',
+        [p(r, y - 0.61, -d), p(r, shoulder, -d), p(r, shoulder, d), p(r, y - 0.61, d)],
+        matte,
+        [-ux, 0, -uz],
       );
     }
   }
-  const stairs = tier === 'master' ? 20 : tier === 'district' ? 12 : 5;
-  for (let i = 0; i < stairs; i++) {
-    const z = 40.4 + (i * 10.8) / stairs;
-    box(out, 'stone', [-5.8, 0, z], [5.8, 4.58 * (1 - i / stairs), z + 10.8 / stairs], stone);
+}
+
+function gate(out, [x, z], side, tier) {
+  const along = side === 'north';
+  const half = 6.7;
+  const to = (u, h, v) => (along ? [x + u, h, z + v] : [x + v, h, z + u]);
+  const top = 10.6;
+  if (!tier) {
+    box(out, 'brick', [x - half, courtyardY - 0.92, z - half], [x + half, top, z + half], matte);
+    return;
   }
-  box(out, 'brick', [-8.44, 4.23, 36.84], [8.44, 21.76, 41.9], matte);
-  box(out, 'brick', [-8.74, 21.64, 36.62], [8.74, 22.25, 42.15], rim);
-  if (tier !== 'skyline') {
-    const point = (u, y, v) => [u, y, 41.95 + v];
-    pointedOpening(out, point, 4.13, 4.66, 14.4, 19.5, tier === 'master' ? 12 : 8, true);
-    for (const x of [-5.2, 5.2])
-      box(out, 'trim', [x - 0.17, 4.66, 41.95], [x + 0.17, 19.7, 42.09], tile);
-  } else {
-    const point = (u, y, v) => [u, y, 41.95 + v];
-    pointedOpening(out, point, 4.13, 4.66, 14.4, 19.5, 4, false);
+  const portal = half * 0.63;
+  for (const s of [-1, 1]) {
+    const lo = along
+      ? [x + s * 4.75 - 1.8, courtyardY - 0.92, z - half]
+      : [x - half, courtyardY - 0.92, z + s * 4.75 - 1.8];
+    const hi = along ? [x + s * 4.75 + 1.8, top, z + half] : [x + half, top, z + s * 4.75 + 1.8];
+    box(out, 'brick', lo, hi, matte);
   }
+  box(out, 'roof', [x - half, top, z - half], [x + half, top + 0.57, z + half], roof);
+  for (const depth of [-half, half]) {
+    const steps = tier >= 2 ? 8 : tier ? 5 : 2;
+    for (let i = 0; i < steps; i++) {
+      const [a, ya] = pointed(i / steps, portal, courtyardY + 1.9, 9.45);
+      const [b, yb] = pointed((i + 1) / steps, portal, courtyardY + 1.9, 9.45);
+      panel(
+        out,
+        'brick',
+        [to(a, ya, depth), to(b, yb, depth), to(b, top, depth), to(a, top, depth)],
+        terracotta,
+        along ? [0, 0, Math.sign(depth)] : [Math.sign(depth), 0, 0],
+      );
+      if (tier)
+        panel(
+          out,
+          'trim',
+          [
+            to(a, ya, depth + Math.sign(depth) * 0.015),
+            to(b, yb, depth + Math.sign(depth) * 0.015),
+            to(b, yb + 0.19, depth + Math.sign(depth) * 0.016),
+            to(a, ya + 0.19, depth + Math.sign(depth) * 0.016),
+          ],
+          jade,
+          along ? [0, 0, Math.sign(depth)] : [Math.sign(depth), 0, 0],
+        );
+    }
+    if (tier === 2)
+      for (const x of [-5.35, 5.35]) {
+        const point = (u, y, v) => to(x + u, y, depth + Math.sign(depth) * (0.025 + v));
+        recess(
+          out,
+          point,
+          1.03,
+          courtyardY + 1.28,
+          courtyardY + 2.95,
+          courtyardY + 4.07,
+          5,
+          0.11,
+          along ? [0, 0, Math.sign(depth)] : [Math.sign(depth), 0, 0],
+        );
+      }
+  }
+  if (tier && along) {
+    for (let i = 0; i < 6; i++) {
+      const top = courtyardY - i * 0.225;
+      box(
+        out,
+        'stone',
+        [x - half + 0.14, courtyardY - 1.45, z + half + i * 0.69],
+        [x + half - 0.14, top, z + half + (i + 1) * 0.69],
+        stone,
+      );
+    }
+  }
+}
+
+function compound(out, tier) {
+  const north = [
+      [-49.43, 159.22],
+      [19.62, 162.86],
+    ],
+    south = [
+      [-49.23, 66.05],
+      [20.22, 69.39],
+    ];
+  const short = tier === 2 ? 4 : 3;
+  const long = tier === 2 ? 7 : 5;
+  const galleries = [
+    [north[0], [-22.02, 160.66], [-11.90, 161.20], north[1], short, short],
+    [south[0], [-18.12, 67.55], [8.18, 68.82], south[1], short + 1, 2],
+    [south[0], [-49.32, 109.57], [-49.35, 119.75], north[0], long, long],
+    [south[1], [19.96, 109.0], [19.90, 119.28], north[1], long, long],
+  ];
+  for (const [start, entryStart, entryEnd, end, before, after] of galleries) {
+    arcade(out, start, entryStart, before, tier);
+    const prayerEntrance = start === south[0];
+    arcade(out, entryStart, entryEnd, prayerEntrance ? 3 : 1, tier, prayerEntrance);
+    arcade(out, entryEnd, end, after, tier);
+  }
+  gate(out, [-16.96, 168.02], 'north', tier);
+  gate(out, [-60.58, 114.66], 'side', tier);
+  gate(out, [27.97, 114.14], 'side', tier);
+  // The native fountain stays inside this stone rim and either side is open to the garden walk.
+  const [left, right, low, high] = [-21.92, -10.23, 103.83, 124.05],
+    y = courtyardY + 0.18;
+  for (const z of [low, high])
+    box(out, 'stone', [left, y - 0.18, z - 0.24], [right, y + 0.17, z + 0.24], stone);
+  for (const x of [left, right])
+    box(out, 'stone', [x - 0.24, y - 0.18, low], [x + 0.24, y + 0.17, high], stone);
 }
 
 function mosque(out, tier) {
   hall(out, tier);
-  dome(out, [0, 0], 21.35, 7.6, 12.2, tier, true);
-  for (const [count, spread, base, offset] of [
-    [6, 14.5, 21.22, 0],
-    [14, 28.3, 21.01, 0.16],
-  ]) {
-    for (let i = 0; i < count; i++) {
-      const a = offset + (tau * i) / count;
-      dome(
-        out,
-        [spread * Math.cos(a), spread * Math.sin(a)],
-        base,
-        2.44,
-        count === 6 ? 4.83 : 4.35,
-        tier,
-      );
-    }
-  }
-  for (const x of [-26.5, 26.5]) for (const z of [-27, 27]) minaret(out, x, z, tier);
+  for (const p of towerCenters) minaret(out, p, tier);
+  compound(out, tier);
 }
-
-export const buildMaster = (out) => mosque(out, 'master');
-export const buildDistrict = (out) => mosque(out, 'district');
-export const buildSkyline = (out) => mosque(out, 'skyline');
+export const buildMaster = (out) => mosque(out, 2);
+export const buildDistrict = (out) => mosque(out, 1);
+export const buildSkyline = (out) => mosque(out, 0);

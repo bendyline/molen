@@ -67,6 +67,9 @@ const mesh = builder.finalize();
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const nativeReviewFile = 'native-placement-review.json';
+const nativeReview = await readOptionalJson(resolve(dir, nativeReviewFile));
+const reviewed = nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sha256;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const shared = materials.flatMap((material) =>
@@ -130,7 +133,7 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor,
     heading,
     groundModelY: 0,
@@ -150,7 +153,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -236,6 +239,7 @@ await json('source.json', {
         'preview.png',
         'review.md',
         'map-frame.json',
+        ...(nativeReview ? [nativeReviewFile] : []),
         ...(previous?.files.documents ?? []),
       ]),
     ],

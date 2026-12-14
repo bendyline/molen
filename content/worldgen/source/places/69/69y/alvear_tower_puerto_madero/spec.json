@@ -6,21 +6,26 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -58.36028,
-    "latitude": -34.61222
+    "longitude": -58.36029555645971,
+    "latitude": -34.612395629000446
   },
-  "visualBrief": "Slender blue glass and pale vertical framing rise to a stack of tapered residential terraces and a river-facing crown.",
+  "visualBrief": "Pale rounded residential floor belts and narrow blue glazed returns rise through stepped terraces to an open sloping river bow. A curved white canopy shelters the north forecourt.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z points roughly east-northeast toward the Río de la Plata. The approach canopy is on the opposite side.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z points east toward Río de la Plata. +X points toward the Azucena Villaflor arrival.",
+    "origin": "Local 6.10 m terrain review reference"
   },
   "sourceFacts": {
     "reportedArchitecturalHeightMeters": 235.2,
     "publishedResidentialFloorCount": 54,
-    "opened": 2019
+    "opened": 2019,
+    "approvedNativeOccupancyRingCount": 5,
+    "sourceFootprintEnvelopeMeters": [
+      32.57,
+      41.76
+    ]
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Retained individual footprints and levels, completed photographs, facade contractor imagery and the published 235.2 m height.",
   "referencePages": [
     "https://www.skyscrapercenter.com/building/id/13268",
     "https://www.cascio.com.ar/listado-de-obras/alvear-tower/",
@@ -28,19 +33,29 @@
     "https://www.cascio.com.ar/el-desafio-de-la-altura-en-alvear-tower-carpinterias-cascio-y-metra/",
     "https://es.wikipedia.org/wiki/Alvear_Tower",
     "https://mapcarta.com/W417051290",
-    "https://whc.unesco.org/en/list/1681/maps/"
+    "https://whc.unesco.org/en/list/1681/maps/",
+    "https://puertomadero.com/nuevo-sitio/alvear-tower/",
+    "https://www.batconsultores.com.ar/portfolio-item/alvear-tower/",
+    "https://wagg.com.ar/alvear-tower-puerto-madero/",
+    "https://images.skyscrapercenter.com/building/untitled-8.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://doi.org/10.5281/zenodo.15645631",
+    "https://data.buenosaires.gob.ar/dataset/elevacion-terreno"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -58.36028,
-      -34.61222
+      -58.36029555645971,
+      -34.612395629000446
     ],
-    "heading": 1.82,
+    "heading": 1.673176837040861,
     "groundModelY": 0,
-    "source": "https://es.wikipedia.org/wiki/Alvear_Tower",
+    "elevation": 6.1,
+    "datum": "sea-level",
+    "source": "https://www.skyscrapercenter.com/building/id/13268",
     "sourceDocument": "site-reference.json",
-    "note": "The published tower coordinate is used for the draft anchor, close to the named Alvear residential parcel. Pfeifer identifies the crown bow as river-facing, supporting the approximate signed heading. The individual tower footprint, street entrance and terrain grade need native fit."
+    "note": "The retained tower polygons and confirmed Azucena Villaflor approach establish the geographic fit. The curved wood-toned and white canopy opens north and the open crown rises east toward Río de la Plata."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,113 +70,205 @@
           "stone": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.83,
-            "metallic": 0
+            "roughness": 0.84
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.49,
-            "metallic": 0.16
+            "roughness": 0.51,
+            "metallic": 0.14
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.84,
-            "metallic": 0
+            "roughness": 0.86
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.3,
-            "metallic": 0.18
+            "roughness": 0.32,
+            "metallic": 0.15
+          },
+          "infill": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "name": "Translucent entrance screen",
+            "roughness": 0.76,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.53
+            ]
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.4,
+        "surfaces": {
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.84
+          },
+          "frame": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.51,
+            "metallic": 0.14
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.86
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.32,
+            "metallic": 0.15
+          },
+          "infill": {
+            "localRef": "palette:#ffffff",
+            "slot": "roof",
+            "name": "Translucent entrance screen",
+            "roughness": 0.76,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              1,
+              1,
+              1,
+              0.53
+            ]
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.84
+      },
+      "frame": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.51,
+        "metallic": 0.14
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.86
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.32,
+        "metallic": 0.15
+      },
+      "infill": {
+        "localRef": "palette:#ffffff",
+        "slot": "roof",
+        "name": "Translucent entrance screen",
+        "roughness": 0.76,
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "baseColorFactor": [
+          1,
+          1,
+          1,
+          0.53
+        ]
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The modeled crown uses the architectural height and visible setbacks. Individual setback dimensions, pale envelope framing, entrance positions and the podium footprint are approximations.",
-    "The model includes the glazed tower and its low base. Antennas, ancillary structures, estate grounds and neighboring residential buildings are outside its scope."
+    "The lower and intermediate terraces follow the mapped bands and published photographs. Exact balcony depth, decorative lighting and interior glazing are simplified.",
+    "The north arrival is graded on a visual datum anchored to the retained scene. The surrounding public realm and independently owned buildings use the native representation."
   ],
   "qaCameras": [
     {
-      "name": "river-bow-overview",
+      "name": "city-and-dique-two-terraces",
       "position": [
-        221,
-        149,
-        268
+        167,
+        229,
+        -379
       ],
       "lookAt": [
         0,
-        117,
+        105,
         0
       ],
-      "fov": 49
+      "fov": 46
     },
     {
-      "name": "crown-terraces",
+      "name": "river-bow-and-reserve-skyline",
       "position": [
-        94,
-        263,
-        117
+        -123,
+        168,
+        375
       ],
       "lookAt": [
         0,
-        207,
-        0
+        103,
+        4
       ],
-      "fov": 42
+      "fov": 44
     },
     {
-      "name": "base-and-vertical-frame",
+      "name": "crown-and-stepped-upper-plates",
       "position": [
-        39,
-        8,
-        -61
+        50,
+        278,
+        125
       ],
       "lookAt": [
-        0,
-        26,
+        2,
+        216,
         0
       ],
-      "fov": 62
+      "fov": 46
     },
     {
-      "name": "city-profile",
+      "name": "covered-lobby-threshold",
       "position": [
-        -242,
-        121,
-        -243
+        27,
+        1.85,
+        1.1
       ],
       "lookAt": [
-        0,
-        116,
-        0
+        13.8,
+        3.1,
+        0.3
       ],
-      "fov": 50
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    56.599998474121094,
-    235.1999969482422,
-    38.79999923706055
+    47.17900085449219,
+    236.99999690055847,
+    41.7599983215332
   ],
   "actualBounds": {
     "min": [
-      -28.299999237060547,
-      0,
-      -19.399999618530273
+      -16.284000396728516,
+      -1.7999999523162842,
+      -20.8799991607666
     ],
     "max": [
-      28.299999237060547,
+      30.895000457763672,
       235.1999969482422,
-      19.399999618530273
+      20.8799991607666
     ]
   },
   "sharedSurfaces": [
@@ -182,10 +289,10 @@
     }
   ],
   "mesh": {
-    "triangles": 10112,
-    "vertices": 20064,
-    "materials": 4,
-    "bytes": 846428,
-    "sha256": "sha256:8cde3f8c1e8f38c292698bd3155968d505040483659b3f38336f4bce38e15ede"
+    "triangles": 11136,
+    "vertices": 22478,
+    "materials": 5,
+    "bytes": 946004,
+    "sha256": "sha256:89bb797be672deea086d557208e13db74a0546613cdcd33d5101f23f56682124"
   }
 }

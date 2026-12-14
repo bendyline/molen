@@ -1,187 +1,378 @@
-/** Four faceted masonry pavilions and five glazed, steel-framed academic bridges. */
+/** The four faceted GFRC halls, glazed public lobby, and five two-storey link bridges. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import triangulate from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+import { joinedPath } from '../../../../../../../../packages/worldgen/scripts/joined-path.mjs';
 import {
   box,
   quad,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { campus } from './campus-plan.mjs';
 
 export const surfaces = {
-  panel: { graph: 'concrete_panel', slot: 'wall', roughness: 0.89, metallic: 0 },
+  panel: { graph: 'concrete_plain', slot: 'wall', roughness: 0.89, metallic: 0 },
   foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
   frame: { graph: 'metal_painted', slot: 'trim', roughness: 0.58, metallic: 0.13 },
   roof: { graph: 'membrane', slot: 'roof', roughness: 0.84, metallic: 0 },
-  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.31, metallic: 0.14 },
+  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.26, metallic: 0.17 },
+  water: { localRef: 'palette:#fffffe', slot: 'foundation', roughness: 0.18, metallic: 0.3 },
 };
 
-const panelColor = [0.695, 0.704, 0.663];
-const shadow = [0.573, 0.601, 0.58];
-const glazing = [0.214, 0.358, 0.408];
-const light = [0.679, 0.744, 0.736];
-const rail = [0.45, 0.51, 0.503];
-const pavement = [0.556, 0.553, 0.517];
-const roof = [0.564, 0.589, 0.566];
-const ref = 'palette:#ffffff';
-const tint = (color, k) => color.map((value) => value * k);
+const chalk = [0.895, 0.895, 0.86];
+const cream = [0.82, 0.818, 0.775];
+const grey = [0.735, 0.75, 0.751];
+const zinc = [0.69, 0.708, 0.7];
+const sill = [0.43, 0.48, 0.48];
+const glass = [0.159, 0.277, 0.31];
+const darkGlass = [0.113, 0.199, 0.228];
+const glassRoof = [0.225, 0.322, 0.34];
+const stone = [0.61, 0.598, 0.553];
+const roof = [0.514, 0.535, 0.52];
+const pool = [0.088, 0.148, 0.149];
+const poolHeight = 0.43;
+const tint = (color, scale) => color.map((value) => value * scale);
+const lerp = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t);
+const atHeight = ([x, z], y) => [x, y, z];
+const face = (out, slot, vertices, color) =>
+  quad(out, slot, vertices, normalFor(vertices[0], vertices[1], vertices[2]), color);
 
-function panel(out, slot, points, color) {
-  quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
-}
-
-const structures = [
-  { x: -42, z: 26, rx: 27, rz: 23, h: 27.1, roofAngle: 1.6, shift: 3.6 },
-  { x: 37, z: 28, rx: 24, rz: 21, h: 23.6, roofAngle: 0.5, shift: -3.1 },
-  { x: -44, z: -29, rx: 21, rz: 17.5, h: 20.7, roofAngle: -1.4, shift: -2.3 },
-  { x: 33.6, z: -29, rx: 24.3, rz: 19.8, h: 24.6, roofAngle: 0.9, shift: 4.5 },
-];
-
-const plan = [
-  [-1, -0.58],
-  [-0.8, -1],
-  [0.67, -1],
-  [1, -0.63],
-  [1, 0.7],
-  [0.66, 1],
-  [-0.72, 1],
-  [-1, 0.5],
-].reverse();
-const interpolate = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
-
-function pavilion(out, tier, d, number) {
-  const { x, z, rx, rz, h, roofAngle, shift } = d;
-  const master = tier === 'master';
-  const detail = tier !== 'skyline';
-  function corner(index, top) {
-    const [dx, dz] = plan[index % plan.length];
-    if (!top) return [x + rx * dx * 0.94, 0, z + rz * dz * 0.91];
-    return [
-      x + rx * dx + shift * dz,
-      h + (3.1 * dx + 1.9 * dz) * roofAngle,
-      z + rz * dz - shift * dx * 0.39,
-    ];
-  }
-  for (let i = 0; i < plan.length; i++) {
-    const a = corner(i, false);
-    const b = corner(i + 1, false);
-    const p = corner(i, true);
-    const q = corner(i + 1, true);
-    const outside = (u, v, offset = 0) => {
-      const base = interpolate(a, b, u);
-      const upper = interpolate(p, q, u);
-      const result = interpolate(base, upper, v);
-      const magnitude = Math.hypot(result[0] - x, result[2] - z);
-      return [
-        result[0] + (offset * (result[0] - x)) / magnitude,
-        result[1],
-        result[2] + (offset * (result[2] - z)) / magnitude,
-      ];
-    };
-    const faces = master ? 9 : detail ? 5 : 1;
-    const windows = (i + number * 2) % 5 < 2;
-    for (let j = 0; j < faces; j++) {
-      const u = j / faces;
-      const v = (j + 1) / faces;
-      panel(
-        out,
-        'foundation',
-        [outside(u, 0), outside(v, 0), outside(v, 0.053), outside(u, 0.053)],
-        pavement,
-      );
-      panel(
-        out,
-        'panel',
-        [outside(u, 0.053), outside(v, 0.053), outside(v, 1), outside(u, 1)],
-        tint(i % 2 === 1 ? panelColor : shadow, 0.9 + ((j * 7 + i * 19) % 9) * 0.018),
-      );
-      if (!windows) continue;
-      const gap = detail ? 0.28 / faces : 0.05;
-      const extent = i % 2 === 0 ? 0.9 : 0.66;
-      panel(
-        out,
-        'glass',
-        [
-          outside(u + gap, 0.064, 0.075),
-          outside(v - gap, 0.064, 0.075),
-          outside(v - gap, extent, 0.075),
-          outside(u + gap, extent, 0.075),
-        ],
-        tint(glazing, 0.9 + (j % 6) * 0.035),
-      );
-      if (detail) {
-        for (const row of [0.29, 0.54]) {
-          panel(
-            out,
-            'frame',
-            [
-              outside(u + gap, row, 0.095),
-              outside(v - gap, row, 0.095),
-              outside(v - gap, row + 0.008, 0.095),
-              outside(u + gap, row + 0.008, 0.095),
-            ],
-            rail,
-          );
-        }
-      }
-    }
-    const points = [p, q, [x, h + 0.4, z]];
+function top(out, slot, ring, heights, color) {
+  const triangles = triangulate(ring.flat());
+  for (let i = 0; i < triangles.length; i += 3) {
+    const vertices = triangles
+      .slice(i, i + 3)
+      .map((index) => atHeight(ring[index], heights[index]));
+    if (normalFor(...vertices)[1] < 0) vertices.reverse();
     out.addTriangle(
-      'roof',
-      ref,
-      points,
-      normalFor(...points),
+      slot,
+      'palette:#ffffff',
+      vertices,
+      normalFor(...vertices),
       [
         [0, 0],
         [1, 0],
-        [0.5, 1],
+        [0, 1],
       ],
-      roof,
+      color,
     );
   }
 }
 
-function bridge(out, tier, a, b, y, w, h) {
-  const dx = b[0] - a[0];
-  const dz = b[1] - a[1];
-  const len = Math.hypot(dx, dz);
-  const q = (u, v, k) => [
-    a[0] + dx * u - (dz * w * k) / len,
-    y + v,
-    a[1] + dz * u + (dx * w * k) / len,
-  ];
-  const panes = tier === 'master' ? 10 : tier === 'district' ? 5 : 3;
-  const detail = tier !== 'skyline';
-  for (let i = 0; i < panes; i++) {
-    const u = i / panes;
-    const v = (i + 1) / panes;
-    for (const side of [-1, 1]) {
-      const panelPoints = [q(u, 0, side), q(v, 0, side), q(v, h, side), q(u, h, side)];
-      panel(
-        out,
+function clad(out, tier, hall, index) {
+  const { base, roof: outline, heights, windows } = hall;
+  const center = outline[0].map(
+    (_, axis) => outline.reduce((sum, point) => sum + point[axis], 0) / outline.length,
+  );
+  const palette = [cream, grey, chalk, zinc];
+  for (let i = 0; i < outline.length; i++) {
+    const j = (i + 1) % outline.length;
+    const foot = atHeight(base[i], 0);
+    const nextFoot = atHeight(base[j], 0);
+    const high = atHeight(outline[i], heights[i]);
+    const nextHigh = atHeight(outline[j], heights[j]);
+    const middle = lerp(foot, nextFoot, 0.5);
+    const dx = nextFoot[0] - foot[0];
+    const dz = nextFoot[2] - foot[2];
+    const length = Math.hypot(dx, dz);
+    const reverse = -dz * (middle[0] - center[0]) + dx * (middle[2] - center[1]) < 0;
+    const sign = reverse ? -1 : 1;
+    const surface = (u, v, offset = 0) => {
+      const position = lerp(lerp(foot, nextFoot, u), lerp(high, nextHigh, u), v);
+      position[0] -= (dz / length) * offset * sign;
+      position[2] += (dx / length) * offset * sign;
+      return position;
+    };
+    const region = (slot, u0, u1, l0, l1, h0, h1, color, offset = 0) => {
+      const vertices = [
+        surface(u0, l0, offset),
+        surface(u1, l1, offset),
+        surface(u1, h1, offset),
+        surface(u0, h0, offset),
+      ];
+      face(out, slot, reverse ? vertices.reverse() : vertices, color);
+    };
+    const color = tint(palette[index], [1, 0.967, 0.915][i % 3]);
+    const opening = windows.find(([edge]) => edge === i);
+    region('foundation', 0, 1, 0, 0, 0.035, 0.035, stone);
+    if (opening) {
+      const [, start, end, bottom, ceiling, low = bottom - 0.075, upper = ceiling - 0.11] = opening;
+      region('panel', 0, start, 0.035, 0.035, 1, 1, color);
+      region('panel', end, 1, 0.035, 0.035, 1, 1, color);
+      region('panel', start, end, 0.035, 0.035, low, bottom, color);
+      region('panel', start, end, ceiling, upper, 1, 1, color);
+      region(
         'glass',
-        side > 0 ? panelPoints : panelPoints.reverse(),
-        tint(glazing, 1.14 + (i % 4) * 0.05),
+        start,
+        end,
+        low,
+        bottom,
+        ceiling,
+        upper,
+        tint(glass, index === 2 ? 1.16 : 1),
+        -0.13,
       );
-      const k = side * 1.02;
-      if (!detail) continue;
-      const y1 = i % 2 === 0 ? 0.17 : h - 0.13;
-      const y2 = h - y1;
-      tube(out, 'frame', q(u, y1, k), q(v, y2, k), 0.071, light, 4);
-      const floor = [q(u, h * 0.49, k), q(v, h * 0.49, k), q(v, h * 0.51, k), q(u, h * 0.51, k)];
-      panel(out, 'frame', side > 0 ? floor : floor.reverse(), rail);
+      for (const [lower, left, right] of [
+        [true, low, bottom],
+        [false, ceiling, upper],
+      ]) {
+        const a = surface(start, left);
+        const b = surface(end, right);
+        const c = surface(end, right, -0.14);
+        const d = surface(start, left, -0.14);
+        const vertices = [a, b, c, d];
+        face(out, 'frame', lower === reverse ? vertices.reverse() : vertices, zinc);
+      }
+      const divisions =
+        tier === 'master' ? Math.max(3, Math.ceil((length * (end - start)) / 2.2)) : 4;
+      for (let pane = 1; pane < divisions; pane++) {
+        const t = pane / divisions;
+        const u = start + (end - start) * t;
+        const y0 = low + (bottom - low) * t;
+        const y1 = ceiling + (upper - ceiling) * t;
+        const half = 0.077 / length;
+        region('frame', u - half, u + half, y0, y0, y1, y1, sill, -0.105);
+        if (tier === 'master' && i !== 1) {
+          const fin = [
+            surface(u, y0, -0.1),
+            surface(u + 0.19 / length, y0 + 0.025, 0.16),
+            surface(u - 0.08 / length, y1 - 0.024, 0.23),
+            surface(u, y1, -0.1),
+          ];
+          face(out, 'frame', fin, chalk);
+          face(out, 'frame', fin.reverse(), tint(chalk, 0.85));
+        }
+      }
+    } else {
+      region('panel', 0, 1, 0.035, 0.035, 1, 1, color);
+    }
+    if (tier === 'master' && !opening) {
+      const bays = Math.ceil(length / 3.3);
+      for (let k = 1; k < bays; k++) {
+        const u = k / bays;
+        region(
+          'panel',
+          u - 0.025 / length,
+          u + 0.025 / length,
+          0.037,
+          0.037,
+          0.997,
+          0.997,
+          tint(color, 0.87),
+          0.018,
+        );
+      }
+      for (const row of [0.16, 0.28, 0.4, 0.52, 0.64, 0.76, 0.88])
+        region(
+          'panel',
+          0.003,
+          0.997,
+          row - 0.001,
+          row - 0.001,
+          row + 0.001,
+          row + 0.001,
+          tint(color, 0.88),
+          0.016,
+        );
     }
   }
-  panel(out, 'roof', [q(0, h, -1), q(1, h, -1), q(1, h, 1), q(0, h, 1)].reverse(), roof);
-  panel(out, 'panel', [q(0, 0, -1), q(1, 0, -1), q(1, 0, 1), q(0, 0, 1)], shadow);
+  top(out, 'roof', outline, heights, cream);
+  const inner = outline.map((point) => lerp(point, center, 0.17));
+  top(
+    out,
+    'roof',
+    inner,
+    heights.map((y) => y + 0.09),
+    roof,
+  );
+  if (tier === 'master') {
+    const crown = heights.reduce((sum, value) => sum + value, 0) / heights.length;
+    for (const dx of [-4.2, 1.8]) {
+      box(
+        out,
+        'frame',
+        [center[0] + dx, crown - 0.45, center[1] - 3.3],
+        [center[0] + dx + 2.6, crown + 0.68, center[1] + 2.1],
+        zinc,
+      );
+    }
+  }
+}
+
+function miteredSides(stations, width) {
+  const half = width / 2;
+  const section = [
+    [half, 0],
+    [0, 1],
+    [-half, 0],
+    [0, -1],
+  ];
+  const { rings } = joinedPath(
+    stations.map((station) => atHeight(station, 0)),
+    half,
+    4,
+    false,
+    section,
+  );
+  return rings.map(([left, , right]) => ({
+    left: [left[0], left[2]],
+    right: [right[0], right[2]],
+  }));
+}
+
+function bridge(out, tier, link) {
+  const { stations, width, bottom, height } = link;
+  const edges = miteredSides(stations, width);
+  for (let i = 0; i < stations.length - 1; i++) {
+    const a = edges[i];
+    const b = edges[i + 1];
+    const centerLength = Math.hypot(
+      stations[i + 1][0] - stations[i][0],
+      stations[i + 1][1] - stations[i][1],
+    );
+    const panels = Math.max(1, Math.round(centerLength / 5.7));
+    for (const side of ['left', 'right']) {
+      const pick = (u, y, inset = 0) => {
+        const p = lerp(a[side], b[side], u);
+        const c = lerp(stations[i], stations[i + 1], u);
+        return atHeight(lerp(p, c, inset), bottom + y);
+      };
+      const skin = (u0, u1, lo, hi, offset, slot, color) => {
+        const points = [
+          pick(u0, lo, offset),
+          pick(u1, lo, offset),
+          pick(u1, hi, offset),
+          pick(u0, hi, offset),
+        ];
+        face(out, slot, side === 'left' ? points : points.reverse(), color);
+      };
+      skin(0, 1, 0.5, height - 0.6, 0.035, 'glass', glass);
+      skin(0, 1, 0, 0.54, 0, 'frame', chalk);
+      skin(0, 1, height - 0.62, height, 0, 'frame', chalk);
+      skin(0, 1, height * 0.44, height * 0.49, 0.026, 'frame', grey);
+      for (let panel = 0; panel < panels; panel++) {
+        const u = panel / panels;
+        const v = (panel + 1) / panels;
+        const exterior = link.name === 'river bridge' || link.name === 'station bridge';
+        const flip = exterior ? side === 'left' : (panel + i) % 2 === 0;
+        const lo = 0.62;
+        const hi = height - 0.64;
+        const thick = Math.min((exterior ? 0.62 : 0.47) / centerLength, (v - u) / 6);
+        const truss = [
+          pick(u, flip ? lo : hi),
+          pick(u + thick, flip ? lo : hi),
+          pick(v, flip ? hi : lo),
+          pick(v - thick, flip ? hi : lo),
+        ];
+        face(out, 'frame', (side === 'left') === flip ? truss : truss.reverse(), chalk);
+        if (exterior) skin(u, u + thick * 0.76, lo, hi, 0, 'frame', chalk);
+        if (tier !== 'skyline') {
+          const mid = (u + v) / 2;
+          const half = 0.055 / centerLength;
+          skin(mid - half, mid + half, lo, hi, 0.028, 'frame', sill);
+          if (tier === 'master') {
+            const rail = 0.085 / centerLength;
+            skin(v - rail, v, lo, hi, 0.024, 'frame', grey);
+          }
+        }
+      }
+    }
+    top(out, 'roof', [a.left, b.left, b.right, a.right], Array(4).fill(bottom + height), cream);
+    const soffit = [a.left, b.left, b.right, a.right]
+      .reverse()
+      .map((point) => atHeight(point, bottom));
+    if (normalFor(...soffit.slice(0, 3))[1] > 0) soffit.reverse();
+    face(out, 'panel', soffit, zinc);
+  }
+}
+
+function lobby(out, tier) {
+  const topHeight = 7.38;
+  for (const ring of campus.lowerLobby) {
+    top(
+      out,
+      'foundation',
+      ring,
+      ring.map(() => 0.14),
+      stone,
+    );
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % ring.length];
+      const size = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const count = tier === 'master' ? Math.ceil(size / 2.6) : Math.ceil(size / 7.5);
+      const edge = Array.from({ length: count + 1 }, (_, j) => lerp(a, b, j / count));
+      for (let j = 0; j < count; j++) {
+        const p = edge[j];
+        const q = edge[j + 1];
+        face(
+          out,
+          'glass',
+          [atHeight(q, 0.14), atHeight(p, 0.14), atHeight(p, topHeight), atHeight(q, topHeight)],
+          tint(darkGlass, 0.95 + ((3 * j + i) % 5) * 0.09),
+        );
+        if (tier !== 'skyline') {
+          tube(out, 'frame', atHeight(p, 0.14), atHeight(p, topHeight), 0.048, zinc, 4);
+          const node = lerp(p, q, 0.96);
+          face(
+            out,
+            'frame',
+            [atHeight(q, 3.52), atHeight(p, 3.52), atHeight(p, 3.62), atHeight(q, 3.62)],
+            sill,
+          );
+          if (tier === 'master' && j === Math.floor(count / 2)) {
+            tube(out, 'frame', atHeight(node, 0.16), atHeight(node, 2.59), 0.075, zinc, 4);
+          }
+        }
+      }
+    }
+  }
+  for (const ring of campus.roofGlazing) {
+    top(
+      out,
+      'glass',
+      ring,
+      ring.map(() => topHeight + 0.25),
+      glassRoof,
+    );
+    if (tier === 'skyline') continue;
+    for (let rail = 1; rail < 8; rail++) {
+      const where = rail / 8;
+      const a = lerp(ring[1], ring[0], where);
+      const b = lerp(ring[1], ring[ring.length - 1], where);
+      tube(
+        out,
+        'frame',
+        atHeight(a, topHeight + 0.29),
+        atHeight(b, topHeight + 0.29),
+        0.089,
+        zinc,
+        4,
+      );
+    }
+  }
 }
 
 function juilliard(out, tier) {
-  box(out, 'foundation', [-71.7, 0, -48.7], [64.8, 0.41, 52.7], pavement);
-  structures.forEach((entry, i) => pavilion(out, tier, entry, i));
-  bridge(out, tier, [-19, 26], [18, 31], 13.95, 4.1, 6.28);
-  bridge(out, tier, [-28, -26], [13, -30], 13.7, 4.38, 6.74);
-  bridge(out, tier, [-43, -12], [-48, 7], 12.4, 3.1, 5.38);
-  bridge(out, tier, [39, -12], [42, 13], 13, 3.5, 6.24);
-  bridge(out, tier, [-24, 17], [17, -14], 11.05, 3.75, 6.36);
+  campus.roofs.forEach((hall, index) => clad(out, tier, hall, index));
+  campus.links.forEach((link) => bridge(out, tier, link));
+  lobby(out, tier);
+  for (const ring of campus.poolEdges) {
+    top(
+      out,
+      'water',
+      ring,
+      ring.map(() => poolHeight),
+      pool,
+    );
+    for (const [i, a] of ring.entries()) {
+      const b = ring[(i + 1) % ring.length];
+      face(
+        out,
+        'foundation',
+        [atHeight(b, 0), atHeight(a, 0), atHeight(a, poolHeight), atHeight(b, poolHeight)],
+        stone,
+      );
+    }
+  }
 }
 
 export const buildMaster = (out) => juilliard(out, 'master');

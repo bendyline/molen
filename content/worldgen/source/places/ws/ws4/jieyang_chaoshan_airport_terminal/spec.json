@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 116.51003424,
-    "latitude": 23.54897129
+    "longitude": 116.50967924528307,
+    "latitude": 23.549226415094342
   },
-  "visualBrief": "White wing-like roof with a blue-glazed central public hall, long terminal arms, shorter boarding links and a stepped landside canopy.",
+  "visualBrief": "One connected silver-roofed terminal with an undulating public front, blue-grey glazing, a long L-shaped domestic expansion, and two narrower original and international wings.",
   "size": [
-    310.0800018310547,
-    24.562087655067444,
-    168.14395904541016
+    590.5500030517578,
+    26.2852885723114,
+    332.4282913208008
   ],
   "actualBounds": {
     "min": [
-      -142.0800018310547,
-      -0.6000000238418579,
-      -103.5339584350586
+      -343.7200012207031,
+      -2.299999952316284,
+      -238.94000244140625
     ],
     "max": [
-      168,
-      23.962087631225586,
-      64.61000061035156
+      246.8300018310547,
+      23.985288619995117,
+      93.48828887939453
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the approximate southeast public-side approach toward the airport rail station. +Y is up.",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the public landside curb and separate transport center; +X runs toward the international concourse.",
+    "origin": "The registered public terminal footprint at the modeled local ground datum."
   },
   "sourceFacts": {
     "expansionAcceptedYear": 2022,
@@ -46,13 +46,18 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -63,66 +68,70 @@
     "https://developer.amap.com/faq/advisory/others/39838",
     "https://github.com/wandergis/coordtransform",
     "https://zh.wikipedia.org/wiki/揭阳机场站",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://whc.unesco.org/en/statesparties/cn/",
+    "https://www.cscec.com.cn/xwzx_new/zqydt_new/202301/3613318.html",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://commons.wikimedia.org/wiki/File:Jieyang_Chaoshan_Airport.JPG",
+    "https://in.trip.com/hotels/jieyang-chaoshan-airport/hotels-c956a4324852/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      116.51003424,
-      23.54897129
+      116.50967924528307,
+      23.549226415094342
     ],
-    "heading": 0.97277,
+    "heading": 0.946993411130655,
     "groundModelY": 0,
-    "source": "https://ditu.amap.com/place/B02970NDKM",
-    "orientationPolicy": "approximate-visualization",
-    "note": "The public departures and rail-station points establish a draft landside axis. Exact shell polygon, elevation, grade contact and live appearance remain pending."
+    "source": "https://www.cscec.com.cn/xwzx_new/zqydt_new/202301/3613318.html",
+    "orientationPolicy": "registered-terminal-outline",
+    "note": "The fit covers the joined passenger terminal, southwest domestic extension, international finger and inner public drop-off alongside the terminal doors. The separate transport center, adjacent main carriageway and operational surfaces remain mapped."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The original and expanded passenger frontage are reconstructed as one exterior complex. Separate transportation centre, utility buildings, airport surfaces and operating detail remain outside the asset.",
-    "The boarding links are representative exterior forms. Roof, forecourt and extension proportions are approximate."
+    "The asset models the public exterior of the connected terminal and the adjacent inner drop-off. The independent transport center, through road, support buildings, airport surfaces and operational installations remain native.",
+    "Individual roof vents, panel sizes, curtain wall details, gate fittings and the absolute elevations under the exterior are representative medium-fi work."
   ],
   "qaCameras": [
     {
-      "name": "terminal-and-wings",
+      "name": "passenger-terminal-wings",
       "position": [
-        228,
-        150,
-        300
+        -20,
+        265,
+        295
       ],
       "lookAt": [
+        -45,
+        11,
+        -48
+      ],
+      "fov": 53
+    },
+    {
+      "name": "landside-curb",
+      "position": [
+        56,
+        13,
+        148
+      ],
+      "lookAt": [
+        30,
+        10,
+        72
+      ],
+      "fov": 60
+    },
+    {
+      "name": "asymmetric-extension",
+      "position": [
+        -87,
+        225,
+        -317
+      ],
+      "lookAt": [
+        -42,
         14,
-        11,
-        -12
-      ],
-      "fov": 49
-    },
-    {
-      "name": "public-arrival",
-      "position": [
-        13,
-        10,
-        173
-      ],
-      "lookAt": [
-        3,
-        13,
-        32
-      ],
-      "fov": 57
-    },
-    {
-      "name": "asymmetric-arms",
-      "position": [
-        203,
-        177,
-        -248
-      ],
-      "lookAt": [
-        10,
-        11,
-        -18
+        -48
       ],
       "fov": 51
     }
@@ -136,25 +145,37 @@
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.84
+        "roughness": 0.81
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.83
+        "graph": "metal_painted",
+        "metallic": 0.22,
+        "roughness": 0.68
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.37,
-        "roughness": 0.5
+        "metallic": 0.36,
+        "roughness": 0.56
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Opaque blue terminal glazing",
-        "metallic": 0.24,
-        "roughness": 0.34
+        "name": "Blue-grey terminal curtain wall",
+        "metallic": 0.13,
+        "roughness": 0.29
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.83
+      },
+      "asphalt": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "Terminal drop-off carriageway",
+        "roughness": 0.94
       }
     },
     "authoredLevels": {
@@ -164,25 +185,37 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.81
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.83
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.68
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.37,
-            "roughness": 0.5
+            "metallic": 0.36,
+            "roughness": 0.56
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque blue terminal glazing",
-            "metallic": 0.24,
-            "roughness": 0.34
+            "name": "Blue-grey terminal curtain wall",
+            "metallic": 0.13,
+            "roughness": 0.29
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "asphalt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Terminal drop-off carriageway",
+            "roughness": 0.94
           }
         },
         "errorMeters": 2.2
@@ -193,25 +226,37 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.84
+            "roughness": 0.81
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.83
+            "graph": "metal_painted",
+            "metallic": 0.22,
+            "roughness": 0.68
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.37,
-            "roughness": 0.5
+            "metallic": 0.36,
+            "roughness": 0.56
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Opaque blue terminal glazing",
-            "metallic": 0.24,
-            "roughness": 0.34
+            "name": "Blue-grey terminal curtain wall",
+            "metallic": 0.13,
+            "roughness": 0.29
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.83
+          },
+          "asphalt": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "Terminal drop-off carriageway",
+            "roughness": 0.94
           }
         },
         "errorMeters": 1.2
@@ -222,10 +267,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1858,
-    "vertices": 3966,
-    "materials": 4,
-    "bytes": 167876,
-    "sha256": "sha256:73e882668995fe47a289d6e0066c33b7b13f15746288ec7fd02627c2db544bc7"
+    "triangles": 8043,
+    "vertices": 19365,
+    "materials": 6,
+    "bytes": 797336,
+    "sha256": "sha256:091623c86fc251994e2554e00cc60d0090cad4a6c4e4e07d43f7e41dfc49d1e8"
   }
 }

@@ -36,6 +36,7 @@ const {
   module,
   anchor,
   heading,
+  elevation,
   headingBasis,
   brief,
   facts,
@@ -44,9 +45,16 @@ const {
   mapSource,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
+const review = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
 const levels = [
   { name: 'skyline', fn: buildSkyline, export: 'buildSkyline', cap: 1000, errorMeters: 2.8 },
-  { name: 'district', fn: buildDistrict, export: 'buildDistrict', cap: 4000, errorMeters: 0.9 },
+  {
+    name: 'district',
+    fn: buildDistrict,
+    export: 'buildDistrict',
+    cap: 4000,
+    errorMeters: 0.9,
+  },
   { name: 'street', fn: buildStreet, export: 'buildStreet', cap: 16000, errorMeters: 0 },
   { name: 'closeup', fn: buildCloseup, export: 'buildCloseup', cap: 64000, errorMeters: 0 },
 ];
@@ -66,6 +74,7 @@ const mesh = builder.finalize();
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const reviewed = review?.status === 'approved-preview' && review.sourceHash === sha256;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const shared = materials.flatMap((material) =>
@@ -79,7 +88,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] <= 0 && min[1] >= -14, 'The podium supports must reach below the native slope');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -101,7 +110,8 @@ async function emit(file, contents) {
   if (check) assert(before?.equals(contents), `${id}/${file}: stale generated output`);
   else if (!before?.equals(contents)) await writeIndex(path, contents);
 }
-const json = (file, value) => emit(file, Buffer.from(biomeJson(value, `${sourcePath}/${file}`)));
+const json = (file, value) =>
+  emit(file, Buffer.from(biomeJson(value, `${sourcePath}/${file}`)));
 
 await emit(master, bytes);
 await json('spec.json', {
@@ -129,10 +139,11 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor,
     heading,
     groundModelY: 0,
+    elevationMeters: elevation,
     source: mapSource,
     note: headingBasis,
   },
@@ -145,11 +156,14 @@ await json('spec.json', {
     authoredLevels: Object.fromEntries(
       levels
         .slice(1)
-        .map(({ name, export: fn, errorMeters }) => [name, { export: fn, errorMeters, surfaces }]),
+        .map(({ name, export: fn, errorMeters }) => [
+          name,
+          { export: fn, errorMeters, surfaces },
+        ]),
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -224,6 +238,7 @@ await json('source.json', {
     generators: [
       { id: 'master', path: 'models/generate.mjs' },
       { id: 'geometry', path: `models/${module}` },
+      { id: 'alignment', path: 'models/alignment.mjs' },
     ],
     scripts: [],
     textures: [],
@@ -234,6 +249,7 @@ await json('source.json', {
         'reference-rights/sources.json',
         'preview.png',
         'review.md',
+        ...(review ? ['native-placement-review.json'] : []),
         ...(previous?.files.documents ?? []),
       ]),
     ],

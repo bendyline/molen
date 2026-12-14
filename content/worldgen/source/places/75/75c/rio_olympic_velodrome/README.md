@@ -1,3 +1,5 @@
 # Rio Olympic Velodrome
 
-Original exterior geometry of the Barra cycling hall, softly curved roof, dark exterior shell and glazed public entrance. `models/generate.mjs` builds the source geometry, inventory and portable scene. [Geometry review](geometry-review.md) and [reference record](reference-rights/sources.json).
+The Barra Olympic Park cycling hall has a white helmet-like roof over a graphite ellipse. Its west side faces Parque Rita Lee and the colorful spiral ramp of the Rio Olympic Museum.
+
+The deterministic recipe generates the exterior source master, skyline and district models. The [native placement review](native-placement-review.json) records the post-fire roof observation, approach grades and World Explorer render receipts.

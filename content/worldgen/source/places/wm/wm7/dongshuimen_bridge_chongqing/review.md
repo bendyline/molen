@@ -1,5 +1,13 @@
 # Dongshuimen Bridge review
 
+## Native review, 2026-12-11
+
+The revised model candidate matches the engineering span lengths, the registered pylon positions and the separate road and rail decks. Its four runtime levels passed import and were checked against settled World Explorer renders. The candidate remains in the local review fixture while its placement is pending.
+
+At Nan’an the named carriageways match the authored upper deck near 235.06 m. A mapped transverse connector crosses the joint at 245.51–246.39 m and obstructs the roadway. At the lower Line 6 entrances, road earthworks raise the corrected terrain above both rail levels. The [native placement diagnostic](native-placement-diagnostic.json) records the exact feature IDs, the two sampled rail floors, and the four rounds of native evidence.
+
+## Initial model review
+
 Inspected an upstream elevation, Nan’an aerial, the shuttle-shaped pylon and a close view of the truss. The twin pale pylons, red centerline cable plane and open truss remain distinct. The near view shows the upper deck, lower rail deck and the tapered legs passing around them. The initial review exposed a cable-to-pylon gap and the loss of unsegmented deck faces near the CPU camera. The final views show connected stays and both decks.
 
 The skyline, district, street and closeup contain 952, 3,328, 7,884 and 12,552 triangles. Each passed mesh validation and was rendered and inspected. The skyline keeps the twin pylon pair and sparse cable fans. The detailed tiers retain the full ten stays on each side of each pylon, the second deck and all truss panels. Live graph shading, support contacts and transitions await Earth review.

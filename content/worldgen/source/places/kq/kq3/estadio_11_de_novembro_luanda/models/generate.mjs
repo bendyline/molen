@@ -32,6 +32,7 @@ const {
   anchor,
   heading,
   headingBasis,
+  geographicStatus = 'draft',
   brief,
   facts,
   limits,
@@ -74,7 +75,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(Math.abs(min[1] - (facts.fieldModelY ?? 0)) < 0.01);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -115,16 +116,16 @@ await json('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    origin: 'Public apron datum; the open pitch sits below it',
   },
   geometrySource:
-    'Original deterministic exterior based on the architect dimensions and credited views.',
+    'Original meter-scale shell and bowl from the mapped stadium relation and completed rehabilitation photographs.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: geographicStatus,
     anchor,
     heading,
     groundModelY: 0,
@@ -144,7 +145,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: geographicStatus === 'preview' ? 'reviewed' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -171,18 +172,24 @@ await json('scene.json', {
         renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
       },
     },
-    {
-      id: 'ground',
+    ...[
+      { id: 'field-ground', position: [0, -3.92, 0], size: [199, 0.2, 129] },
+      { id: 'east-apron', position: [0, -0.11, 126], size: [382, 0.2, 125] },
+      { id: 'west-apron', position: [0, -0.11, -126], size: [382, 0.2, 125] },
+      { id: 'north-apron', position: [143, -0.11, 0], size: [96, 0.2, 127] },
+      { id: 'south-apron', position: [-143, -0.11, 0], size: [96, 0.2, 127] },
+    ].map(({ id, position, size }) => ({
+      id,
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [340, 0.2, 340] },
+        transform: { pos: position, rot: [0, 0, 0, 1], scale: size },
         renderable: {
           kind: 'primitive',
           ref: 'box',
-          materialRef: 'palette:#b1b1a1',
+          materialRef: 'palette:#b1a18a',
           shadows: { receive: true },
         },
       },
-    },
+    })),
     {
       id: 'environment',
       components: {
@@ -230,6 +237,7 @@ await json('source.json', {
         'preview.png',
         'review.md',
         'map-frame.json',
+        'native-placement-review.json',
         ...(previous?.files.documents ?? []),
       ]),
     ],

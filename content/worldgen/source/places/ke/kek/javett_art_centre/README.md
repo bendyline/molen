@@ -1,7 +1,7 @@
 # Javett Art Centre
 
-Angular concrete art galleries, a high faceted gallery vault and a skybridge with geometric perforated screens across Lynnwood Road.
+![Javett Art Centre Bridge Gallery in World Explorer](preview.png)
 
-The architect describes a faceted Mapungubwe vault and a permeable pedestrian gallery bridge. Building envelope, corridor width and bridge heights are estimates from the published elevations and ground views.
+The Mapungubwe vault sits beside Museum Square. The perforated Bridge Gallery crosses Lynnwood Road to a pointed canopy and stair at the Hatfield Art Square.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The [geometry review](geometry-review.md) describes the reconstruction and reference dimensions. The [native placement review](native-placement-review.json) records the road clearance, both campus approaches and the exact hashes.

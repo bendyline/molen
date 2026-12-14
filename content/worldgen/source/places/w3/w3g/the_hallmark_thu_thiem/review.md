@@ -1,14 +1,20 @@
 # The Hallmark geometry review
 
-Reviewed 2026-12-01 offline. The front and reverse quarter views show the uninterrupted pale blue-green slab and fine stainless façade framing. The near entrance view shows the broad canopy above a glazed multi-storey base, with the street columns and terrace edging. The granite base meets local Y=0. The long thin fins resolve cleanly in detail and produce some sampling patterns in the distant CPU views.
+Reviewed December 11, 2026 using the owner’s daylight and night exterior photographs, the published building section, retained Protomaps z15 geometry and the World Explorer native terrain.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 744 | Regular glass tower, base and arrival canopy |
-| District | 1,308 | More vertical fins and bands |
-| Street | 2,016 | More glazing divisions and canopy ribs |
-| Closeup | 2,788 | Full vertical fins and street detail |
+The draft pin came from the map viewport and placed the tower 258 m west in the riverside park. The tall tower in the owner’s daylight photo sits at the east end of Ba Son Bridge, with The METT and The Crest on separate plots north of it. Tower A now uses the retained 66.1 × 35.5 m notched upper plate and 78.7 × 41.4 m podium. The footprint audit cleared two owned IDs, preserved 19 independent structures and left native water and transportation intact.
 
-The master regenerates byte-for-byte. It and four individually staged detail levels were imported and hash-verified. Stainless, concrete, granite and roof membrane bind to shared graphs. The isolated scene validates and runs for 30 ticks. The shared graph browser render remains open.
+The blue-grey glazing, charcoal bands, slim stainless dividers and brighter recessed glass follow the published daylight views. Amber signage identifies the tower and north entrance. Two separate pedestrian sill levels meet the retained ground, with a covered north courtyard lobby and a higher Trần Bạch Đằng approach.
 
-The independently named Hallmark address maps support an approximate Tower A origin. The Hallmark remains distinct from The METT and The Crest. The approximate local entrance axis is provisional, and native footprint fit and terrain contact remain unverified.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 934 |
+| District | 2,324 |
+| Street | 3,808 |
+| Closeup | 4,300 |
+
+The 120 m exterior height is a published approximation. The neighboring METT owner lists 96 m, consistent with the visible relative scale. Interior fit-out, tenant logos and dynamic glass reflections are simplified. Surrounding buildings and the bridge retain their native styling.
+
+The final east sill meets the streamed sidewalk at approximately 6 m. The narrow correction changed only east entrance triangles across the four levels. The [native placement record](native-placement-review.json) binds the focused final view and the earlier tower and north-entrance views to their respective asset hashes.
+
+Master `sha256:99c47860b76ad5965c926d587c083466620f65c5119c0f534e1ae20fa368c39d`.

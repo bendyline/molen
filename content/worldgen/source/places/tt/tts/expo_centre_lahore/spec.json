@@ -6,14 +6,14 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 74.2599,
-    "latitude": 31.4637
+    "longitude": 74.2607716843486,
+    "latitude": 31.46531695333102
   },
-  "visualBrief": "Two long exhibition halls with stepped pale roofs and repeated white diagonal supports over dark glazed entrances.",
+  "visualBrief": "Two silver-roofed exhibition halls turn independently around the Johar Town ring. Hall 1 has paired glazed vestibules. Hall 2 has the distinctive projecting three-bay lobby.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the approximate south-southeast exhibition approaches and Hall 1 sits east of Hall 2.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the outside Hall 2 public drive. Hall 1 turns independently 46.49 degrees counterclockwise from the Hall 2 long axis.",
+    "origin": "213.60 m elevation at the center of the two retained halls."
   },
   "sourceFacts": {
     "principalExhibitionHallsModeled": [
@@ -22,30 +22,39 @@
     ],
     "site": "Johar Town",
     "reportedHallLengthMeters": 100,
-    "reportedHallWidthMeters": 52
+    "reportedHallWidthMeters": 52,
+    "reportedHallHeightMeters": 23,
+    "hallNativeIds": [
+      35184992566898,
+      35184992566901
+    ],
+    "hallHeadings": [
+      2.6175789172933444,
+      1.8061483318487093
+    ]
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Operator photos and plans, registered aerial imagery and the retained native Protomaps hall polygons.",
   "referencePages": [
-    "https://admin.umt.edu.pk/Media/Site/ibce/FileManager/Schedule/IBCE-Brochure-lr.pdf#page=28",
-    "https://admin.umt.edu.pk/Media/Site/ibce/FileManager/Schedule/IBCE-Brochure-lr.pdf#page=24",
+    "https://www.pakexcel.com/exhibition-hall-1",
+    "https://www.pakexcel.com/exhibition-hall-2",
     "https://pac-agriexpo.pk/application/views/themes/PAPS/documents/Gold%20Sponsor.pdf#page=4",
-    "https://commons.wikimedia.org/wiki/File:Expo_Center_Lahore.JPG",
-    "https://mapcarta.com/W623002099",
-    "https://wexnet.tdap.gov.pk/how-to-reach-expo-center/",
-    "https://lahorewale.pk/lahore/expo-centre/?view=map",
-    "https://whc.unesco.org/en/list/171/maps/"
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://doi.org/10.5281/zenodo.15645631",
+    "https://build.protomaps.com/20261208.pmtiles"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      74.2599,
-      31.4637
+      74.2607716843486,
+      31.46531695333102
     ],
-    "heading": 0.28,
+    "heading": 1.8061483318487093,
     "groundModelY": 0,
-    "source": "https://pac-agriexpo.pk/application/views/themes/PAPS/documents/Gold%20Sponsor.pdf#page=4",
+    "elevation": 213.6,
+    "datum": "sea-level",
+    "source": "https://www.pakexcel.com/exhibition-hall-2",
     "sourceDocument": "site-reference.json",
-    "note": "The event site plan places the modeled Hall 1 and Hall 2 south of the convention auditorium. The draft point approximates the hall group from the published Trade Development Authority locality and the mapped Expo precinct and nearby building points. The heading follows the south/east approach inferred from the plan. Hall polygons and grade need native fit."
+    "note": "The two authored halls follow their measured positions and independent orientations in Johar Town. Hall 2 has the broad projecting visitor lobby. Verified approach elevations use locally corrected native terrain."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -60,113 +69,173 @@
           "concrete": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.89,
+            "roughness": 0.88,
             "metallic": 0
           },
           "facade": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.52,
-            "metallic": 0.12
+            "roughness": 0.72,
+            "metallic": 0.1
           },
           "roof": {
             "graph": "metal_standing_seam",
             "slot": "roof",
-            "roughness": 0.74,
-            "metallic": 0.09
+            "roughness": 0.89,
+            "metallic": 0.05
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.31,
-            "metallic": 0.14
+            "roughness": 0.38,
+            "metallic": 0.15
+          },
+          "silhouette": {
+            "localRef": "palette:#ffffff",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.4,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "facade": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.72,
+            "metallic": 0.1
+          },
+          "roof": {
+            "graph": "metal_standing_seam",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0.05
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.38,
+            "metallic": 0.15
+          },
+          "silhouette": {
+            "localRef": "palette:#ffffff",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "concrete": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "facade": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.72,
+        "metallic": 0.1
+      },
+      "roof": {
+        "graph": "metal_standing_seam",
+        "slot": "roof",
+        "roughness": 0.89,
+        "metallic": 0.05
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "slot": "window",
+        "roughness": 0.38,
+        "metallic": 0.15
+      },
+      "silhouette": {
+        "localRef": "palette:#ffffff",
+        "slot": "wall",
+        "roughness": 0.89,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "The model focuses on the connected glazed exhibition halls identified in the conference brochure and site plan. The brick auditorium, other site structures and surrounding grounds are outside its scope.",
-    "Roof pitch, hall widths and heights, connector positions, exterior glass and the regularly repeated white bracing are approximate."
+    "Hall interiors, event signage and exact glazing reflections are outside the authored exterior.",
+    "The regional bare-earth elevation establishes surrounding height and broad slope. Modeled short entrance connections follow the photographed steps and grades."
   ],
   "qaCameras": [
     {
-      "name": "hall-frontage",
+      "name": "two-angled-halls-and-campus",
       "position": [
+        163,
         115,
-        54,
-        178
+        173
       ],
       "lookAt": [
-        0,
-        7,
-        4
+        1,
+        9,
+        8
       ],
-      "fov": 57
+      "fov": 47
     },
     {
-      "name": "two-hall-layout",
+      "name": "two-hall-roof-and-corner-tie",
       "position": [
-        55,
-        247,
-        57
+        35,
+        77,
+        -151
       ],
       "lookAt": [
         0,
-        7,
+        9,
         0
       ],
-      "fov": 57
+      "fov": 49
     },
     {
-      "name": "diagonal-supports",
+      "name": "hall-two-public-lobby",
       "position": [
-        -65,
-        6,
-        70
+        -55.9,
+        4.8,
+        112.5
       ],
       "lookAt": [
-        -47,
-        7,
-        35
+        -54.9,
+        7.1,
+        61.4
       ],
-      "fov": 62
-    },
-    {
-      "name": "roof-and-connector",
-      "position": [
-        -143,
-        55,
-        -112
-      ],
-      "lookAt": [
-        0,
-        7,
-        0
-      ],
-      "fov": 62
+      "fov": 51
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    203.17999267578125,
-    18.718679428100586,
-    68.05999755859375
+    219.7282943725586,
+    25.885000109672546,
+    165.34764099121094
   ],
   "actualBounds": {
     "min": [
-      -102.33999633789062,
-      0,
-      -29.209999084472656
+      -108.68933868408203,
+      -1.4199999570846558,
+      -92.14664459228516
     ],
     "max": [
-      100.83999633789062,
-      18.718679428100586,
-      38.849998474121094
+      111.03895568847656,
+      24.46500015258789,
+      73.20099639892578
     ]
   },
   "sharedSurfaces": [
@@ -187,10 +256,10 @@
     }
   ],
   "mesh": {
-    "triangles": 1744,
-    "vertices": 3500,
+    "triangles": 4162,
+    "vertices": 8328,
     "materials": 4,
-    "bytes": 149732,
-    "sha256": "sha256:055ec68a16a797e374f6d690466108db60428d59386cb7bf69a3647c936ca0e2"
+    "bytes": 352572,
+    "sha256": "sha256:67dd4ed92bdbebd4dab9e37b6a42bfed5b73e29920f16696ec9b509187e9dade"
   }
 }

@@ -15,17 +15,21 @@
         "assetId": "molen.worldgen.structure.hangzhou_international_expo_center",
         "output": "assets/places/wt/wtm/hangzhou_international_expo_center/asset.json",
         "pipeline": "import",
-        "sha256": "sha256:0f24429dc5cb36439764891ca4bca4fd48d3528d6a02b39a37117bf0a30875a3"
+        "sha256": "sha256:50d1faa3b97991a1a2b3609c976320235d84554122b12e2840b37ad2f4ca8e5b"
       }
     ],
     "generators": [
+      {
+        "id": "master",
+        "path": "models/generate.mjs"
+      },
       {
         "id": "geometry",
         "path": "models/expo-garden-roof.mjs"
       },
       {
-        "id": "master",
-        "path": "models/generate.mjs"
+        "id": "alignment",
+        "path": "models/alignment.mjs"
       }
     ],
     "scripts": [],
@@ -36,7 +40,8 @@
       "reference-rights/sources.json",
       "geometry-review.md",
       "preview.png",
-      "import-report.json"
+      "import-report.json",
+      "native-placement-review.json"
     ]
   }
 }

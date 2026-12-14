@@ -66,6 +66,8 @@ const { mesh: skyline } = geometry(buildSkyline, 'skyline', 1000);
 const { mesh: district } = geometry(buildDistrict, 'district', 4000);
 const glb = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(glb);
+const nativeReview = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
+const reviewed = nativeReview?.status === 'approved-preview' && nativeReview.sourceHash === sha256;
 const gltf = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0, 'Unexpected private textures');
 const sharedSurfaces = materials.flatMap((material) =>
@@ -84,7 +86,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(Math.abs(min[1] + 3.2) < 0.0001, `${id}: foundation depth under the field datum`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -112,7 +114,7 @@ await outputJson('spec.json', {
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: geographic,
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -202,6 +204,7 @@ await outputJson('source.json', {
         'README.md',
         'reference-rights/sources.json',
         ...documents,
+        ...(reviewed ? ['native-placement-review.json'] : []),
         ...(prior?.files.documents ?? []),
       ]),
     ],

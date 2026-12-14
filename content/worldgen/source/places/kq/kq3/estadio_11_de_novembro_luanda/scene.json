@@ -31,11 +31,104 @@
       }
     },
     {
-      "id": "ground",
+      "id": "field-ground",
       "components": {
         "transform": {
           "pos": [
             0,
+            -3.92,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            199,
+            0.2,
+            129
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b1a18a",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "east-apron",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.11,
+            126
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            382,
+            0.2,
+            125
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b1a18a",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "west-apron",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -0.11,
+            -126
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            382,
+            0.2,
+            125
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b1a18a",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "north-apron",
+      "components": {
+        "transform": {
+          "pos": [
+            143,
             -0.11,
             0
           ],
@@ -46,15 +139,46 @@
             1
           ],
           "scale": [
-            340,
+            96,
             0.2,
-            340
+            127
           ]
         },
         "renderable": {
           "kind": "primitive",
           "ref": "box",
-          "materialRef": "palette:#b1b1a1",
+          "materialRef": "palette:#b1a18a",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "south-apron",
+      "components": {
+        "transform": {
+          "pos": [
+            -143,
+            -0.11,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            96,
+            0.2,
+            127
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#b1a18a",
           "shadows": {
             "receive": true
           }
@@ -91,16 +215,16 @@
   "camera": {
     "mode": "fixed",
     "position": [
-      186,
-      164,
-      262
+      284,
+      133,
+      -240
     ],
     "lookAt": [
       0,
       13,
       0
     ],
-    "fov": 56
+    "fov": 54
   },
   "physics": {
     "engine": "none"

@@ -1,22 +1,20 @@
 # Alvear Tower geometry review
 
-The river and city views show the pale frame lines over blue glazing, with curved offsets at the crown. The upper camera separates the terrace steps and the ground camera shows the canopy against the taller lobby. Each detail level retains the tiered silhouette.
+Reviewed December 11, 2026 using the completed façade and entrance photographs, the published 235.2 m height, native z15 footprint and World Explorer.
 
-Reviewed the master from four cameras and each runtime tier from the overall camera. The offline triangle renderer displays vertex colors and geometry shading. Molen browser lighting and native Earth grade remain pending.
+The draft anchor lay 19.6 m north of the tower’s retained centre. The corrected pose aligns with Azucena Villaflor. Five nested mapped building polygons set its podium, lower wings and upper envelope. A native mask clears those five features and preserves 107 independent structures, all water features and the transportation geometry.
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 10,112 triangles. Byte-exact regeneration passed. `sha256:8cde3f8c1e8f38c292698bd3155968d505040483659b3f38336f4bce38e15ede`. |
-| Imported model | Molen hash verification passed. `sha256:4edf79495ad3732687b2190357f90ebcccb25f58f1ba0ee70e3ab14523abcd40`. |
-| Skyline | 640 triangles. File hash and budget verified. `sha256:28dda921186518af9279c2c8d62b43a5de62d9a27d27bcecdf9925fa109e9ad6`. |
-| District | 2,944 triangles. File hash and budget verified. `sha256:bd83e5990435b3753012051e8df9aa3ddec4ca70394e755a195755e1231077cb`. |
-| Street | 10,112 triangles. File hash and budget verified. `sha256:4a79d2bbffc5b0a21b546d4bf56b454cadae00a38bfae668113afb1ed04acf75`. |
-| Closeup | 10,112 triangles. File hash and budget verified. `sha256:4a79d2bbffc5b0a21b546d4bf56b454cadae00a38bfae668113afb1ed04acf75`. |
-| Portable scene | Manifest validated and simulation ran for 30 headless ticks. |
-| [Preview](preview.png) | CPU review view. `sha256:6e34fd81433646597444a4bce0f281e84ad6432172500d19f42428a9900ce0ff`. |
+The completed façade has broad curved white spandrels, pale reflective glass and narrow blue glazed stacks. The distinct terrace plates lead up to an open bow with a raised river end. The curving entrance canopy projects north over the main drive and uses pale metal, warm translucent inserts and a recessed lobby front.
 
-The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 791 |
+| District | 3,006 |
+| Street | 9,331 |
+| Closeup | 11,136 |
 
-The published tower coordinate is used for the draft anchor, close to the named Alvear residential parcel. Pfeifer identifies the crown bow as river-facing, supporting the approximate signed heading. The individual tower footprint, street entrance and terrain grade need native fit.
+The local driveway grade follows the gentle relative slope seen in the construction manager’s photos and the independent GEDTM30 ground surface. The visual reference is tied to the retained World Explorer scene. The grade audit checked 594 road samples. The immediate Azucena Villaflor tie changes no more than 0.171 m, and other sampled roads have no measured change. The paving patch covers the original cobbled lane near the canopy and stops inside its documented forecourt.
 
-The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+The [native placement review](native-placement-review.json) records two skyline views, the crown and two ground approaches. The balcony details, tenant fittings, and the adjacent buildings use medium-fi geometry and native surroundings.
+
+Master `sha256:89bb797be672deea086d557208e13db74a0546613cdcd33d5101f23f56682124`.

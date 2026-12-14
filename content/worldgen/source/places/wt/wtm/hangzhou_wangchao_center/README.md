@@ -1,7 +1,5 @@
 # Hangzhou Wangchao Center (One Century)
 
-Rounded rectangular glazed tower, gently tapering upper envelope and eight continuous curved exterior columns.
+The completed 280 m Hangzhou tower has two rounded sweeps of blue-gray glass, eight curved champagne aluminum columns and a four-sided public lobby.
 
-SOM’s completed project record reports 280 m and 57 stories. The older concept’s 288 m figure and its rendering are distinct from the final envelope. Floorplate outlines and transitions follow a medium-fi reading of the project imagery.
-
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See the [geometry and placement review](geometry-review.md), [photo and map sources](reference-rights/sources.json) and [exact review receipts](native-placement-review.json).

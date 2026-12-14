@@ -6,24 +6,29 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 114.4186639,
-    "latitude": 30.6101917
+    "longitude": 114.41882763499613,
+    "latitude": 30.609602191594934
   },
-  "visualBrief": "Symmetrical passenger station with a high blue-glazed central arch and repeating crane-wing roofs over long platforms.",
+  "visualBrief": "Nine folded silver station roofs around a large glazed arch, raised departure terraces and ground-level transfer passages beneath the platform deck.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z points to the west entrance approach. Local +X runs approximately south-southwest along the platform alignment."
+    "front": "+Z toward the west entrance",
+    "length": "+X along the tracks toward Guangzhou",
+    "origin": "Local transfer floor reference from the forecourt at 22.9 m"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 58,
     "mainArchSpanMeters": 116,
     "projectAreaSquareMeters": 240000,
     "nineRoofParts": 9,
-    "completed": 2009
+    "completed": 2009,
+    "railPlatforms": 11,
+    "runningTracks": 20,
+    "transferDatumMeters": 22.9,
+    "departureLevelAboveTransfer": 17.2,
+    "modeledPlatformAboveTransfer": 11.25
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale mesh fitted to the architect’s roof form, survey imagery, and mapped railway and passenger access.",
   "referencePages": [
     "https://www.arep.fr/app/uploads/2025/03/20250225_AREP_BOOK-INTERNATIONAL_AREP_VA_maj.pdf#page=42",
     "https://architect-atlas.com/buildings/wuhan-railway-station/",
@@ -31,19 +36,32 @@
     "https://commons.wikimedia.org/wiki/File:Station_Tracks_(East_side)_of_Wuhan_Railway_Station.jpg",
     "https://wikipedia.cvstech.com/content/wikipedia_en_all_maxi_2024-01/A/Wuhan_railway_station",
     "https://mapcarta.com/29604232",
-    "https://whc.unesco.org/en/statesparties/cn"
+    "https://whc.unesco.org/en/statesparties/cn",
+    "https://www.wuchang.gov.cn/zjwc/wcly/xing/hcz/202005/t20200507_1240996.html",
+    "https://m.fx361.com/news/2011/0116/18989811.html",
+    "https://www.batiactu.com/edito/gare-wuhan-deploie-ses-ailes-diaporama-25341.php",
+    "https://www.competitionline.com/de/news/ergebnisse/international-architecture-awards-2012-114493/prizegroup/auszeichnung-39462.html",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "https://doi.org/10.5281/zenodo.15645631",
+    "https://gaj.wuhan.gov.cn/jmzx/jfts/202409/t20240909_2452148.html",
+    "https://jtj.wuhan.gov.cn/jtzx/zwdt/202609/t20260922_2852539.shtml",
+    "https://3g.wuhan.gov.cn/hdjl/rdhy/202610/t20261031_2871820.shtml",
+    "https://www.hongshan.gov.cn/hdjl/hygq_1/202611/t20261116_2879987.shtml",
+    "https://www.wuhan.gov.cn/sy/whyw/202312/t20231229_2332823.shtml"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      114.4186639,
-      30.6101917
+      114.41882763499613,
+      30.609602191594934
     ],
-    "heading": -1.81,
+    "heading": -1.2855264516024734,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/1863926720",
     "sourceDocument": "site-reference.json",
-    "note": "The building coordinate matches the high-speed railway station architect listing. The OSM ID names a railway stop roughly 75 m off the building anchor. The west exterior and aligned track-view geotags support the approximate signed frontage. Native platform extents, grade and surrounding road clearances remain open."
+    "note": "The rail corridors and orthophoto align the nine roof bands. Exact drop-off grades and the two inboard frontages connect to the departure curbs. The ground transfer remains open beneath the independent running tracks.",
+    "datum": "sea-level",
+    "referenceElevation": 22.9
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -88,76 +106,111 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "shell": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "metallic": 0.35,
+        "roughness": 0.57
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.24,
+        "roughness": 0.62
+      },
+      "base": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "wall": {
+        "graph": "concrete_plain",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.89
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Wuhan blue structural glazing",
+        "slot": "window",
+        "metallic": 0.23,
+        "roughness": 0.27
+      }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior station roofs, public entrances, platform support exterior and the two station-owned inboard drop-off strips are modeled at medium fidelity.",
+    "The published departure level and sampled local terrain establish the approximate elevation fit.",
+    "The native world supplies independent roads, lower forecourt paths, Metro, running rails and associated operations.",
+    "December 2026 operating geometry precedes the planned 2027 widening of the elevated drop-offs."
   ],
   "qaCameras": [
     {
       "name": "nine-roofs-and-platforms",
       "position": [
         355,
-        165,
-        304
+        170,
+        404
       ],
       "lookAt": [
-        0,
-        21,
+        10,
+        23,
         0
       ],
-      "fov": 49
+      "fov": 53
     },
     {
-      "name": "west-entry-arch",
+      "name": "west-departure",
       "position": [
-        74,
-        12,
-        143
+        -47,
+        30,
+        208
       ],
       "lookAt": [
         0,
-        25,
+        27,
+        140
+      ],
+      "fov": 54
+    },
+    {
+      "name": "north-track-span",
+      "position": [
+        -343,
+        38,
         36
       ],
-      "fov": 62
-    },
-    {
-      "name": "crane-wings",
-      "position": [
-        -241,
-        197,
-        -302
-      ],
       "lookAt": [
-        0,
-        25,
-        0
+        -165,
+        20,
+        13
       ],
-      "fov": 52
+      "fov": 51
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    424.20001220703125,
-    58,
-    243
+    474.3311767578125,
+    61.5,
+    318.1122131347656
   ],
   "actualBounds": {
     "min": [
-      -212.10000610351562,
-      0,
-      -121.5
+      -237.16558837890625,
+      -3.5,
+      -163.01220703125
     ],
     "max": [
-      212.10000610351562,
+      237.16558837890625,
       58,
-      121.5
+      155.10000610351562
     ]
   },
   "sharedSurfaces": [
@@ -183,10 +236,10 @@
     }
   ],
   "mesh": {
-    "triangles": 14572,
-    "vertices": 29144,
+    "triangles": 15832,
+    "vertices": 31664,
     "materials": 5,
-    "bytes": 1227284,
-    "sha256": "sha256:67fbeb66e54d335877de915ea4a62fa42a33fa77a8dbacc58a0c9e4ef04a98f0"
+    "bytes": 1333152,
+    "sha256": "sha256:f339f2ad3a3e99487a773818ba4ebed44f1a0e605c21bd49658a8f750ed1625b"
   }
 }

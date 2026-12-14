@@ -10,6 +10,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { hashEvidenceText } from '../../../../../../../../packages/worldgen/scripts/evidence-text-hash.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -31,6 +32,8 @@ const {
   module,
   anchor,
   heading,
+  elevation,
+  datum,
   headingBasis,
   brief,
   facts,
@@ -39,6 +42,9 @@ const {
   mapSource,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
+const frameBytes = await readFile(resolve(dir, 'map-frame.json'));
+const nativeReviewPath = 'native-placement-review.json';
+const nativeReview = await readOptionalJson(resolve(dir, nativeReviewPath));
 const levels = [
   { name: 'skyline', fn: buildSkyline, export: 'buildSkyline', cap: 1000, errorMeters: 3.2 },
   { name: 'district', fn: buildDistrict, export: 'buildDistrict', cap: 4000, errorMeters: 2.5 },
@@ -61,6 +67,15 @@ const mesh = builder.finalize();
 const materials = authoring.materials(mesh.groups);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const reviewed =
+  nativeReview?.status === 'approved-preview' &&
+  nativeReview.asset === assetId &&
+  nativeReview.sourceHash === sha256 &&
+  nativeReview.site?.anchor?.length === anchor.length &&
+  nativeReview.site.anchor.every((coordinate, axis) => coordinate === anchor[axis]) &&
+  nativeReview.site.heading === heading &&
+  nativeReview.site.elevation === elevation &&
+  nativeReview.site.datum === datum;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const shared = materials.flatMap((material) =>
@@ -74,7 +89,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert.equal(min[1], -2.5);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -124,11 +139,15 @@ await json('spec.json', {
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor,
     heading,
+    ...(elevation === undefined ? {} : { elevation }),
+    ...(datum === undefined ? {} : { datum }),
     groundModelY: 0,
     source: mapSource,
+    mapGeometrySource: 'map-frame.json',
+    mapGeometryHash: hashEvidenceText(frameBytes),
     note: headingBasis,
   },
   runtimeLodOverlay: {
@@ -144,7 +163,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -230,6 +249,7 @@ await json('source.json', {
         'preview.png',
         'review.md',
         'map-frame.json',
+        ...(nativeReview ? [nativeReviewPath] : []),
         ...(previous?.files.documents ?? []),
       ]),
     ],

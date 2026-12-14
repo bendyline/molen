@@ -7,10 +7,10 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 15.34544,
-    "latitude": -4.37435
+    "longitude": 15.3454076505962,
+    "latitude": -4.374371556568413
   },
-  "visualBrief": "Four concrete pylons with exposed intervals, rising above a round base and broad curved approach to a floret of projecting observation pods.",
+  "visualBrief": "Four tied concrete shafts, three stacked ochre observation petals and a long mast. The round platform meets four sweeping radial wings and a southeast viaduct with curved supports.",
   "sourceFacts": {
     "heightMeters": 150,
     "tourismReportedBuiltHeightMeters": 150,
@@ -19,31 +19,34 @@
     "structuralWorkYears": [
       1970,
       1974
-    ]
+    ],
+    "approximateBuiltHeightMeters": 150,
+    "approximatePlatformRadiusMeters": 36.5,
+    "approximateMainViaductLengthMeters": 250
   },
   "actualBounds": {
     "min": [
-      -22.183853149414062,
-      0,
-      -12.899999618530273
+      -68.8592529296875,
+      -9.550204277038574,
+      -71.17825317382812
     ],
     "max": [
-      12.899999618530273,
+      69.3210220336914,
       150,
-      47.383602142333984
+      277.4859619140625
     ]
   },
   "size": [
-    35.083852767944336,
-    150,
-    60.28360176086426
+    138.1802749633789,
+    159.55020427703857,
+    348.6642150878906
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z points southeast along the visitor viaduct",
+    "origin": "Model datum at the fitted round tower podium"
   },
-  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior based on retained aerial plan controls, the reported as-built height and credited daylight photographs.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -73,18 +76,21 @@
     "https://commons.wikimedia.org/wiki/File:%C3%89changeur_de_limete.jpg",
     "https://www.sisiafrika.com/congo-style-how-two-dictators-shaped-the-drcs-art-architecture-and-monuments/",
     "https://www.fulcrum.org/concern/monographs/bv73c281q",
-    "https://www.openstreetmap.org/way/57890331"
+    "https://www.openstreetmap.org/way/57890331",
+    "https://drcongo-emb.rs/en/the-d-r-congo/settling-in-the-drc/",
+    "https://commons.wikimedia.org/wiki/File:Viaduc_de_la_tour_de_l%27%C3%89changeur.jpg",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      15.34544,
-      -4.37435
+      15.3454076505962,
+      -4.374371556568413
     ],
-    "heading": 1.5707963267948966,
+    "heading": 0.6543644581966482,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/57890331",
-    "note": "The named tower way supplies the draft centroid. The photographed walkway and published eastern entrance relationship support an approximate easterly +Z."
+    "note": "The aerial center of the round podium and the diagonal southeast visitor viaduct align the existing tower. Native W57890331 outlines the radial wings and core. The bridge overlay replaces W309858151, the matching visitor viaduct. The highway, interchange ramps, independent buildings, park and three reflecting basins retain their mapped geometry."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -235,66 +241,65 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Uses the 150 m built-height estimate. Several sources quote 210 m, which the national news agency describes as the initial project height. A physical survey is unavailable.",
-    "Pod sizes, tower-base diameter, ties and walkway reconstruction are approximate. The wider park, plaza sculpture, junction ramps and interiors are outside scope.",
-    "Mapped center and approximate approach direction are provisional until native footprint and terrain checks."
+    "The 150 m figure follows the tourism authority’s as-built estimate. The national news agency describes 210 m as the planned height. A physical survey is unavailable.",
+    "Aerial controls fix the extents of the podium, radial limbs and attached visitor viaduct. Crown tiers, vertical proportions and rail detail use published photographs. The wider city park, independent roads, sculptures and interiors are outside the authored tower."
   ],
   "qaCameras": [
     {
-      "name": "plaza-and-crown",
+      "name": "tower-and-viaduct",
       "position": [
-        110,
-        72,
-        239
+        -215,
+        190,
+        320
       ],
       "lookAt": [
         0,
-        71,
-        9
+        60,
+        64
       ],
-      "fov": 36
+      "fov": 48
     },
     {
-      "name": "four-shafts",
+      "name": "petals-and-mast",
       "position": [
-        2,
-        91,
-        -244
-      ],
-      "lookAt": [
-        0,
         72,
-        2
-      ],
-      "fov": 38
-    },
-    {
-      "name": "floret-crown",
-      "position": [
-        38,
-        139,
-        62
+        111,
+        -106
       ],
       "lookAt": [
         0,
-        135,
+        104,
         0
       ],
-      "fov": 34
+      "fov": 40
     },
     {
-      "name": "sweeping-approach",
+      "name": "podium-and-piers",
       "position": [
-        -44,
-        11,
-        62
+        44,
+        12,
+        93
       ],
       "lookAt": [
+        0,
+        7,
+        53
+      ],
+      "fov": 51
+    },
+    {
+      "name": "viaduct-landing",
+      "position": [
+        8,
         -3,
-        12,
-        15
+        284
+      ],
+      "lookAt": [
+        1,
+        -5.4,
+        257
       ],
       "fov": 51
     }
@@ -303,10 +308,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7180,
-    "vertices": 13228,
+    "triangles": 10566,
+    "vertices": 20438,
     "materials": 5,
-    "bytes": 565620,
-    "sha256": "sha256:86da91b72fadf39eac0b3a13813a61ac2c05eb1c7419d5548f4f7df01d465d65"
+    "bytes": 865824,
+    "sha256": "sha256:e00f7409655267d51bf080a29150b549cc3dc80296a3871fd345aee508b31af6"
   }
 }

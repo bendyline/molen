@@ -2,6 +2,6 @@
 
 Post-Games glazed aquatics hall under a double-curvature aluminum wave, with timber soffit and broad cantilevered ends.
 
-Royal Park reports 160 m roof length, 80 m maximum roof width and 45 m building height. The modeled roof derives from published legacy views, including the profile gap between its two pool volumes. The low podium and support heights are geometric estimates.
+The surveyed roof sections follow the compound curve between the two pool volumes. The Environment Agency's 1 m surface and terrain data place the entrance branch at about 13.64 m above Ordnance Datum Newlyn and the lower ground beneath it near 6 m.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The [native placement review](native-placement-review.json) records the final approach, terrain and four runtime levels. The [geometry review](geometry-review.md) and [site reference](site-reference.json) retain the architectural and placement details.

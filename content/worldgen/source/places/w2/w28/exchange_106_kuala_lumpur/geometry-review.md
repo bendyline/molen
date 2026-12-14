@@ -1,16 +1,14 @@
 # The Exchange 106 geometry review
 
-Reviewed December 1, 2026. The full-height views verify the slim clipped-corner tower and contrasting folded crown in all four levels. The high oblique view resolves the triangulated crown and the eye-level view verifies the glass lobby and connected canopy columns. Offline crown color shows form rather than live translucency or facade lighting.
+Reviewed 2026-12-11 in World Explorer. The revised heading follows the known tower sides and the attached podium plan. Three curved annexes and the near-southeast Gallery canopy are fitted to their individual map polygons. The dark reflective blue shaft, silver stainless steel details and lighter facets in the 48 m crown follow the built daylight reference. [Mulia Land exterior](https://www.mulialand.com/commercial-properties/exchange-106) · [Council on Vertical Urbanism height](https://www.skyscrapercenter.com/building/id/24971) · [Institute of Engineers Malaysia](https://www.myiem.org.my/download/downloadlink.aspx?fn=14453_Visit+The+Exchange+106.pdf&id=14453)
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 868 |
-| District | 3,132 |
-| Street | 5,348 |
-| Closeup | 8,164 |
+The native review confirms the west covered drive, lower Gallery and south podium footway. The exact z15 mask suppresses five site-owned proxies while retaining the mall, other buildings and independent circulation. Lower zooms use the existing native large-building geometry. Three small terrain corrections seat the entrances. [Exchange 106 facilities](https://exchange106.my/facilities) · [Native placement and elevation review](native-placement-review.json)
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+| Runtime level | Triangles | Draw calls |
+| --- | ---: | ---: |
+| skyline | 957 | 4 |
+| district | 3550 | 4 |
+| street | 8196 | 4 |
+| closeup | 10940 | 4 |
 
-The mapped office way fixes a draft center. The gallery canopy point signs the pedestrian approach. Native tower base, podium edges and park coordination remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:001e0e65996ccfbca3dba2cdf487ad68d8bfab70a13b01495b3faa320ebba31e`.
+The signed review records the compared source and runtime bytes and the capture poses.

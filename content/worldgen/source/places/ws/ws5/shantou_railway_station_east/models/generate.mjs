@@ -29,6 +29,7 @@ const modelPath = 'models/source.glb';
 const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
+const nativeReview = await readOptionalJson(resolve(dir, 'native-placement-review.json'));
 const check = process.argv.includes('--check');
 
 function meshFor(build, label, cap) {
@@ -49,6 +50,10 @@ const district = meshFor(buildDistrict, 'district', 4000);
 const street = meshFor(buildStreet, 'street', 16000);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
+const reviewed =
+  nativeReview?.status === 'approved-preview' &&
+  nativeReview.asset === assetId &&
+  nativeReview.sourceHash === sha256;
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0);
 const min = [Infinity, Infinity, Infinity];
@@ -94,23 +99,23 @@ await emit('spec.json', {
     origin:
       meta.category === 'bridge'
         ? 'Main span center at provisional sea level'
-        : 'Building center at assumed grade',
+        : 'Building center at the model reference grade',
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: reviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
+    orientationPolicy: reviewed ? 'reviewed-native-preview' : 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -198,6 +203,7 @@ await emit('source.json', {
         'design.json',
         'reference-rights/sources.json',
         'geometry-review.md',
+        ...(reviewed ? ['native-placement-review.json'] : []),
         'preview.png',
         ...(source?.files.documents ?? []),
       ]),

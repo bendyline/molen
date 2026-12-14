@@ -1,5 +1,9 @@
-/** Natural-stone museum with stepped glazed portals and the adjacent concourse bay. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/** Five-floor stone art museum and the concourse bays immediately in front of it. */
+import {
+  beam,
+  normalFor,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import {
   box,
   quad,
@@ -8,221 +12,280 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  stone: { graph: 'stone_ashlar', slot: 'wall', roughness: 0.88, metallic: 0 },
-  foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.9, metallic: 0 },
-  frame: { graph: 'metal_painted', slot: 'trim', roughness: 0.54, metallic: 0.15 },
-  roof: { graph: 'membrane', slot: 'roof', roughness: 0.84, metallic: 0 },
-  glass: {
+  stone: { graph: 'concrete_plain', slot: 'wall', roughness: 0.87 },
+  foundation: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.89 },
+  frame: { graph: 'metal_painted', slot: 'trim', roughness: 0.55, metallic: 0.25 },
+  roof: { graph: 'membrane', slot: 'roof', roughness: 0.84 },
+  glazing: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.38, metallic: 0.16 },
+  canopy: {
     localRef: 'palette:#ffffff',
-    slot: 'window',
-    roughness: 0.29,
-    metallic: 0.13,
+    slot: 'roof',
+    roughness: 0.42,
+    metallic: 0.19,
     alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.61],
+    baseColorFactor: [1, 1, 1, 0.79],
   },
-  dark: { localRef: 'palette:#ffffff', slot: 'wall', roughness: 0.43, metallic: 0.13 },
+  patio: { localRef: 'palette:#ffffff', slot: 'roof', roughness: 0.91 },
 };
+const stone = rgb('e4e5e0');
+const stoneShade = rgb('dbded9');
+const foundation = rgb('b5b3a7');
+const sill = rgb('c4c4b8');
+const frame = rgb('586065');
+const glass = [rgb('435765'), rgb('586d78'), rgb('536775'), rgb('627683')];
+const clearRoof = rgb('91a2a6');
+const roof = rgb('a1a6a2');
+const planter = rgb('778169');
+const bronze = rgb('71695a');
+const half = 54.78;
+const depth = 28.5;
+const deck = 5.62;
+const floors = [0.11, deck, 12.35, 19.05, 25.68, 31.12];
+const portalWest = [30.8, 29.2, 25, 19.2, 0];
+const portalEast = [13.4, 29.4, 25.5, 20.1, 0];
+const recess = [0.32, 2.18, 4.33, 6.49, 0];
 
-const tau = 2 * Math.PI;
-const limestone = [0.782, 0.775, 0.718];
-const pale = [0.806, 0.792, 0.734];
-const base = [0.603, 0.618, 0.592];
-const trim = [0.438, 0.503, 0.489];
-const dark = [0.274, 0.361, 0.386];
-const glass = [0.344, 0.478, 0.501];
-const roof = [0.591, 0.617, 0.588];
-const paving = [0.637, 0.643, 0.614];
-const garden = [0.372, 0.46, 0.308];
-const tint = (color, value) => color.map((v) => v * value);
-
-function panel(out, slot, points, color) {
-  quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
+function panel(out, slot, points, tint) {
+  quad(out, slot, points, normalFor(points[0], points[1], points[2]), tint);
 }
 
-const levels = [0.44, 6.22, 12.5, 19.07, 25.42, 30.4];
+function glassFace(out, detail, floor, side, lo, hi, x0, x1, setback, columns) {
+  const z = side * (depth - setback);
+  const count = [2, Math.ceil(columns / 2), Math.ceil(columns * 0.77), columns][detail];
+  for (let i = 0; i < count; i++) {
+    const x = x0 + ((x1 - x0) * i) / count;
+    const next = x0 + ((x1 - x0) * (i + 1)) / count;
+    const points = [
+      [x, lo, z],
+      [next, lo, z],
+      [next, hi, z],
+      [x, hi, z],
+    ];
+    panel(out, 'glazing', side > 0 ? points : points.reverse(), glass[(floor + i) % glass.length]);
+    if (detail && i)
+      beam(out, 'frame', [x, lo, z + side * 0.11], [x, hi, z + side * 0.11], 0.13, 0.17, frame);
+  }
+  if (detail > 1)
+    beam(
+      out,
+      'frame',
+      [x0, lo + 0.29, z + side * 0.12],
+      [x1, lo + 0.29, z + side * 0.12],
+      0.12,
+      0.11,
+      bronze,
+    );
+}
 
-function portals(out, tier, side) {
-  const detail = tier !== 'skyline';
-  const w = side > 0 ? 13.7 : 16.5;
-  const window = tier === 'skyline' ? 'dark' : 'glass';
-  for (let floor = 0; floor < levels.length - 1; floor++) {
-    const lo = levels[floor];
-    const hi = levels[floor + 1];
-    const opening = w + 1.62 * floor;
-    const recess = side * (29.2 - 2.32 * floor);
-    const color = tint(limestone, 0.955 + (floor % 3) * 0.032);
-    for (const x of [-1, 1]) {
-      const a = Math.min(x * 37.8, x * opening);
-      const b = Math.max(x * 37.8, x * opening);
+function slots(out, detail, floor, low, high, at, sideways) {
+  if (!detail || high - low < 2) return;
+  const targets = Math.ceil((high - low) / [6.5, 5.1, 5.05, 3.0, 2.38][floor]);
+  const tint = glass[floor % glass.length];
+  for (let i = 0; i < targets; i++) {
+    const p = low + ((high - low) * (i + 0.47 + (floor % 2) * 0.21)) / targets;
+    const a = p - 0.35 - (i % 5) * 0.025,
+      b = p + 0.35;
+    const lo = floors[floor] + 0.57,
+      hi = floors[floor + 1] - (floor === 4 ? 0.32 : 0.38);
+    const q = at < 0 ? at - 0.018 : at + 0.018;
+    const points = sideways
+      ? [
+          [q, lo, a],
+          [q, hi, a],
+          [q, hi, b],
+          [q, lo, b],
+        ]
+      : [
+          [a, lo, q],
+          [b, lo, q],
+          [b, hi, q],
+          [a, hi, q],
+        ];
+    panel(out, 'glazing', at > 0 ? points : points.reverse(), tint);
+  }
+}
+
+function elevations(out, detail) {
+  for (const side of [-1, 1]) {
+    const widths = side > 0 ? portalWest : portalEast;
+    for (let j = 0; j < widths.length; j++) {
+      const width = widths[j],
+        lo = floors[j],
+        hi = floors[j + 1];
+      const z0 = Math.min(0, side * depth),
+        z1 = Math.max(0, side * depth);
+      const setback = recess[j],
+        face = side * (depth - setback);
+      if (width === 0) {
+        const edge = side > 0 ? 12.8 : -12.4;
+        box(
+          out,
+          'stone',
+          [-half, lo, Math.min(edge, side * depth)],
+          [half, hi, Math.max(edge, side * depth)],
+          stone,
+        );
+        for (const [a, b] of [
+          [-half, -44],
+          [-19, 16],
+          [42, half],
+        ])
+          box(out, 'stone', [a, lo, Math.min(0, edge)], [b, hi, Math.max(0, edge)], stone);
+        slots(out, detail, j, -half + 1.2, half - 1.2, side * depth, false);
+        continue;
+      }
+      for (const [a, b] of [
+        [-half, -width],
+        [width, half],
+      ]) {
+        box(out, 'stone', [a, lo, z0], [b, hi, z1], j % 2 ? stone : stoneShade);
+        if (j === 0 && detail)
+          glassFace(out, detail, j, side, lo + 0.1, hi - 0.15, a + 0.9, b - 0.9, -0.02, 6);
+        else slots(out, detail, j, a + 0.8, b - 0.8, side * depth, false);
+      }
+      const floorY = j === 0 && side > 0 ? 0.08 : lo + 0.1;
+      glassFace(out, detail, j, side, floorY, hi - 0.31, -width, width, setback, j > 0 ? 16 : 12);
       box(
         out,
         'stone',
-        [a, lo, Math.min(side * 29.22, -0.2)],
-        [b, hi, Math.max(side * 29.22, 0.2)],
-        color,
+        [-width - 0.02, hi - 0.36, Math.min(face, side * depth)],
+        [width + 0.02, hi - 0.034, Math.max(face, side * depth)],
+        stone,
       );
-      if (!detail) continue;
-      const slits = 3 + floor;
-      const z = side * 29.26;
-      for (let i = 0; i < slits; i++) {
-        const m = (i + 0.51) / slits;
-        const u = a + (b - a) * m;
-        const half = 0.25 + ((i + floor) % 3) * 0.098;
-        box(out, 'dark', [u - half, lo + 0.58, z - 0.065], [u + half, hi - 0.44, z + 0.065], dark);
-      }
-    }
-    const plane = (slot, x0, x1, y0, y1, z, clr) => {
-      const points = [
-        [x0, y0, z],
-        [x1, y0, z],
-        [x1, y1, z],
-        [x0, y1, z],
-      ];
-      panel(out, slot, side === 1 ? points : points.reverse(), clr);
-    };
-    const lower = floor === 0 ? lo + 0.53 : lo + 0.27;
-    const cluster = detail ? 8 : 3;
-    for (let i = 0; i < cluster; i++) {
-      const a = -opening + (2 * opening * i) / cluster;
-      const b = -opening + (2 * opening * (i + 1)) / cluster;
-      const door = floor === 0 && side > 0 && a < 0.1 && b > -0.1;
-      const sill = door ? 3.92 : lower;
-      plane(window, a, b, sill, hi - 0.31, recess, tint(glass, 0.91 + (i % 5) * 0.047));
-      if (detail)
-        plane(
-          'frame',
-          a - 0.045,
-          a + 0.045,
-          door && a > -0.1 ? sill : lower,
-          hi - 0.29,
-          recess + side * 0.027,
-          trim,
-        );
-    }
-    const setback = floor === 0 ? 29.38 : 31.68 - 2.32 * floor;
-    box(
-      out,
-      'stone',
-      [-opening - 0.015, hi - 0.41, Math.min(recess, side * setback)],
-      [opening + 0.015, hi - 0.025, Math.max(recess, side * setback)],
-      pale,
-    );
-    box(
-      out,
-      'foundation',
-      [-opening, lo, Math.min(recess, 0)],
-      [opening, lo + 0.19, Math.max(recess, 0)],
-      paving,
-    );
-    if (detail)
-      box(
-        out,
-        'frame',
-        [-opening + 0.04, hi - 0.49, recess - 0.115],
-        [opening - 0.04, hi - 0.38, recess + 0.115],
-        trim,
-      );
-  }
-}
-
-function sideWalls(out, tier) {
-  for (const side of [-1, 1]) {
-    const x = side * 37.55;
-    box(out, 'stone', [x - 0.26, 0.44, -29.2], [x + 0.26, 30.4, 29.2], limestone);
-    if (tier === 'skyline') continue;
-    for (let floor = 0; floor < levels.length - 1; floor++) {
-      const slots = 5 + floor * 2;
-      const shift = floor % 2 === 0 ? 0.12 : 0.06;
-      for (let i = 0; i < slots; i++) {
-        const z = -27.3 + (54.5 * (i + shift + 0.22)) / slots;
-        const gap = 0.29 + (i % 3) * 0.04;
-        const y = levels[floor] + 0.65;
-        box(
+      if (detail > 1 && j === (side > 0 ? 0 : 1)) {
+        for (const x of [-4.4, -2.2, 0, 2.2, 4.4])
+          beam(
+            out,
+            'frame',
+            [x, floorY, face + side * 0.18],
+            [x, floorY + 3.95, face + side * 0.18],
+            0.085,
+            0.092,
+            bronze,
+          );
+        beam(
           out,
-          'dark',
-          [side * 37.841 - 0.033, y, z - gap],
-          [side * 37.841 + 0.033, levels[floor + 1] - 0.39, z + gap],
-          dark,
+          'frame',
+          [-4.4, floorY + 3.95, face + side * 0.18],
+          [4.4, floorY + 3.95, face + side * 0.18],
+          0.1,
+          0.13,
+          bronze,
         );
       }
     }
   }
+  // Blind side-wall areas still express the documented floor-by-floor slit rhythm.
+  for (const side of [-1, 1])
+    for (let floor = 1; floor < floors.length - 1; floor++)
+      slots(out, detail, floor, -depth + 1.0, depth - 1.0, side * half, true);
 }
 
-function crown(out, tier) {
-  box(out, 'roof', [-38.02, 30.38, -29.47], [38.02, 30.81, -13.5], roof);
-  box(out, 'roof', [-38.02, 30.38, 13.5], [38.02, 30.81, 29.47], roof);
+function roofCourts(out, detail) {
+  box(out, 'roof', [-half - 0.12, 31.1, -depth - 0.06], [half + 0.12, 31.53, -12.4], roof);
+  box(out, 'roof', [-half - 0.12, 31.1, 12.8], [half + 0.12, 31.53, depth + 0.06], roof);
   for (const [a, b] of [
-    [-38.02, -28],
-    [-7.7, 7.7],
-    [28, 38.02],
+    [-half, -44],
+    [-19, 16],
+    [42, half],
+  ])
+    box(out, 'roof', [a, 31.1, -12.43], [b, 31.53, 12.84], roof);
+  for (const [a, b] of [
+    [-44, -19],
+    [16, 42],
   ]) {
-    box(out, 'roof', [a, 30.38, -13.55], [b, 30.81, 13.55], roof);
-  }
-  if (tier === 'skyline') return;
-  for (const x of [-17.85, 17.85]) {
-    box(out, 'foundation', [x - 10.31, 28.19, -13.58], [x + 10.31, 28.57, 13.58], paving);
-    box(out, 'foundation', [x - 9.63, 28.53, -12.64], [x + 9.63, 28.79, 12.64], garden);
+    box(out, 'foundation', [a, 28.65, -12.35], [b, 28.92, 12.73], sill);
+    if (detail) box(out, 'patio', [a + 0.9, 28.92, -10.75], [b - 0.9, 29.03, 11.17], planter);
   }
 }
 
-function concourse(out, tier) {
-  const sky = tier === 'skyline';
-  const sides = tier === 'master' ? 12 : sky ? 6 : 8;
-  box(out, 'foundation', [-24, 5.53, -48.8], [24, 6.23, -27.2], paving);
-  for (const x of [-22, 22])
-    box(out, 'stone', [x - 0.56, 0, -45.58], [x + 0.56, 5.57, -44.42], base);
-  const center = [3.8, 0, -46.8];
-  tube(out, 'frame', center, [center[0], 24.24, center[2]], 0.54, trim, sky ? 4 : 8);
-  const step = -tau / sides;
-  const point = (t, position) => [
-    center[0] + (1.49 + 14.84 * position) * Math.cos(t),
-    24.2 + 5.8 * position,
-    center[2] + (1.49 + 14.84 * position) * Math.sin(t),
+function concourse(out, detail) {
+  const west = -28.55,
+    east = -72.3;
+  box(out, 'foundation', [-53.4, deck - 0.68, east], [53.4, deck, west + 1.8], sill);
+  for (const [x, z] of [
+    [-49, -39],
+    [50, -39],
+    [-49, -66],
+    [50, -66],
+  ])
+    box(out, 'stone', [x - 0.65, -2.0, z - 0.65], [x + 0.65, deck - 0.63, z + 0.65], foundation);
+  // The near pair frames the east doorway. The end bays finish within the museum's frontage.
+  const groups = [-49.95, -16.65, 16.65, 49.95];
+  const corners = [
+    [-1, -1],
+    [0, -1],
+    [1, -1],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+    [-1, 1],
+    [-1, 0],
   ];
-  for (let i = 0; i < sides; i++) {
-    const a = i * step;
-    const b = a + step;
-    panel(out, sky ? 'dark' : 'glass', [point(a, 1), point(b, 1), point(b, 0), point(a, 0)], glass);
-    if (!sky)
+  const split = detail > 1 ? [0.18, 0.36, 0.58, 0.79, 1] : [0.24, 0.6, 1];
+  for (const x of groups) {
+    const center = [x, 0, -50.75];
+    const point = ([u, v], t) => {
+      const span = Math.min(16.65, u < 0 ? x + 54.55 : 54.55 - x);
+      return [
+        x + u * (1.28 + (span - 1.28) * t),
+        20.4 + 9.55 * Math.sqrt(t),
+        center[2] + v * (1.28 + 20.32 * t),
+      ];
+    };
+    tube(out, 'frame', [x, -2.18, center[2]], [x, 23.0, center[2]], 0.6, bronze, detail ? 8 : 4);
+    if (!detail) {
+      const a = point(corners[0], 1),
+        b = point(corners[2], 1),
+        c = point(corners[4], 1),
+        d = point(corners[6], 1);
+      panel(out, 'roof', [a, d, c, b], clearRoof);
+      continue;
+    }
+    for (let i = 0; i < corners.length; i++) {
+      const a = corners[i],
+        b = corners[(i + 1) % corners.length];
+      for (const [low, high] of [
+        [0.21, 0.53],
+        [0.53, 0.76],
+        [0.76, 1],
+      ]) {
+        panel(
+          out,
+          'canopy',
+          [point(a, low), point(b, low), point(b, high), point(a, high)],
+          clearRoof,
+        );
+        panel(
+          out,
+          'canopy',
+          [point(a, high), point(b, high), point(b, low), point(a, low)],
+          clearRoof,
+        );
+      }
       tubePath(
         out,
         'frame',
-        [[center[0], 23.82, center[2]], point(a, 0), point(a, 0.47), point(a, 1)],
-        0.074,
-        trim,
+        split.map((t) => point(a, t)),
+        0.14,
+        bronze,
         4,
       );
-  }
-  if (!sky) {
-    const rows = tier === 'master' ? 18 : 9;
-    for (let i = 0; i < rows; i++) {
-      const z = -28.9 - (i * 12.1) / rows;
-      box(
-        out,
-        'foundation',
-        [-8.08, 0, z - 10.42 / rows],
-        [8.08, 5.51 * (1 - i / rows), z],
-        paving,
-      );
+      beam(out, 'frame', point(a, 1), point(b, 1), 0.19, 0.21, frame);
+      if (detail >= 2) beam(out, 'frame', point(a, 0.76), point(b, 0.76), 0.14, 0.15, frame);
     }
   }
 }
 
-function museum(out, tier) {
-  box(out, 'foundation', [-38.1, 0, -29.55], [38.1, 0.44, 29.55], base);
-  portals(out, tier, 1);
-  portals(out, tier, -1);
-  sideWalls(out, tier);
-  crown(out, tier);
-  concourse(out, tier);
-  const rows = tier === 'master' ? 19 : tier === 'district' ? 10 : 4;
-  for (let i = 0; i < rows; i++) {
-    const z = 32.8 - (i * 13.3) / rows;
-    box(out, 'foundation', [-8.6, 0, z - 13.3 / rows], [8.6, (6.05 * (i + 1)) / rows, z], paving);
-  }
+function museum(out, detail) {
+  box(out, 'foundation', [-half, -3.1, -depth], [half, 0.12, depth], foundation);
+  elevations(out, detail);
+  roofCourts(out, detail);
+  concourse(out, detail);
+  box(out, 'foundation', [-15, -1.65, depth - 3], [15, 0.13, depth + 4.6], sill);
 }
 
-export const buildMaster = (out) => museum(out, 'master');
-export const buildDistrict = (out) => museum(out, 'district');
-export const buildSkyline = (out) => museum(out, 'skyline');
+export const buildSkyline = (out) => museum(out, 0);
+export const buildDistrict = (out) => museum(out, 1);
+export const buildStreet = (out) => museum(out, 2);
+export const buildMaster = (out) => museum(out, 3);

@@ -1,4 +1,4 @@
-/** Original model of the Geffen Theater sphere and its glazed rooftop terrace. */
+/** Academy Museum Sphere Building, circulation bridges and freestanding stairs. */
 import {
   beam,
   loft,
@@ -10,125 +10,220 @@ import { box } from '../../../../../../../../packages/worldgen/scripts/structure
 
 export const surfaces = {
   concrete: { slot: 'wall', graph: 'concrete_plain', roughness: 0.86 },
-  frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.53, metallic: 0.28 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.78 },
-  glass: {
+  frame: { slot: 'trim', graph: 'metal_painted', roughness: 0.53, metallic: 0.25 },
+  deck: { slot: 'roof', graph: 'membrane', roughness: 0.77 },
+  domeGlass: {
     slot: 'window',
-    localRef: 'palette:#ffffff',
-    name: 'Pale museum terrace glazing',
-    roughness: 0.34,
-    metallic: 0.18,
+    localRef: 'palette:#a0afb8',
+    name: 'Translucent blue-gray terrace canopy',
+    roughness: 0.36,
+    metallic: 0.10,
+    alphaMode: 'BLEND',
+    baseColorFactor: [1, 1, 1, 0.47],
+    doubleSided: true,
   },
+  linkGlass: {
+    slot: 'window',
+    localRef: 'palette:#adbbc0',
+    name: 'Clear bridge glazing',
+    roughness: 0.37,
+    metallic: 0.04,
+    alphaMode: 'BLEND',
+    baseColorFactor: [1, 1, 1, 0.27],
+    doubleSided: true,
+  },
+  foldedGlass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.47 },
 };
-const shell = rgb('cfccc1');
-const pale = rgb('e0ddd2');
-const seam = rgb('b5b4aa');
-const shadow = rgb('747a75');
-const metal = rgb('a5afab');
-const glass = ['8ba4a4', '98aeb0', '93a9a8', '7d999d', 'a5b6b6'].map(rgb);
+const shell = rgb('d1cec7');
+const pale = rgb('dedbd3');
+const seam = rgb('bdb9b1');
+const shadow = rgb('686a66');
+const rods = rgb('a5aaa9');
+const steel = rgb('b0b0aa');
+const glass = ['94a7b3', 'a1b0b9', '8c9fac', 'a5b3ba'].map(rgb);
+const linkTint = rgb('aebdc2');
+const red = rgb('a34235');
+const deckY = 24.82;
+const crownY = 39.7;
 
-function face(out, slot, pts, shade) {
-  out.addTriangle(
-    slot,
-    'palette:#ffffff',
-    pts,
-    normalFor(...pts),
-    [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-    ],
-    shade,
-  );
+function triangle(out, slot, pts, shade) {
+  out.addTriangle(slot, 'palette:#ffffff', pts, normalFor(...pts), [[0, 0], [1, 0], [1, 1]], shade);
+}
+
+function panel(out, slot, a, b, c, d, shade) {
+  triangle(out, slot, [a, b, c], shade);
+  triangle(out, slot, [a, c, d], shade);
 }
 
 function bowl(out, detail, n) {
-  const points = [
-    [7.21, 9.1],
-    [9.02, 12.44],
-    [11.4, 16.0],
-    [15.5, 19.96],
-    [20.1, 22.18],
-    [24.35, 22.86],
-    [27.76, 22.56],
-    [29.58, 22.02],
+  const profile = [
+    [4.92, 9.35],
+    [6.36, 13.48],
+    [8.82, 17.0],
+    [12.36, 19.82],
+    [16.91, 22.05],
+    [21.42, 22.86],
+    [24.38, 22.56],
   ];
-  const selected = detail ? points : points.filter((_, i) => i !== 1 && i !== 4);
-  const rings = selected.map(([y, r]) => radialRing(y, r, r, n));
-  loft(out, 'concrete', rings, shell);
-  const ledge = (y, r) => radialRing(y, r, r, n);
-  loft(out, 'concrete', [ledge(28.82, 22.16), ledge(29.76, 22.19), ledge(30.03, 21.86)], pale);
+  const selected = detail ? profile : profile.filter((_, i) => i !== 1 && i !== 3);
+  loft(out, 'concrete', selected.map(([y, r]) => radialRing(y, r, r, n)), shell);
+  loft(out, 'concrete', [[24.35, 22.56], [deckY, 22.4]]
+    .map(([y, r]) => radialRing(y, r, r, n)), pale);
   if (detail >= 2) {
-    for (const index of [2, 3, 4, 5, 6]) {
-      const [y, r] = points[index];
-      loft(out, 'concrete', [ledge(y - 0.044, r + 0.06), ledge(y + 0.044, r + 0.07)], seam, {
-        cap: false,
-      });
+    for (const [y, r] of profile.slice(2, 6)) {
+      const ring = y => radialRing(y, r + .031, r + .031, n);
+      loft(out, 'concrete', [ring(y - .03), ring(y + .025)], seam, { cap: false });
+    }
+  }
+  for (const x of [-7.1, 7.1]) {
+    for (const z of [-4.2, 4.2]) {
+      box(out, 'concrete', [x - 1.22, -.38, z - 3.05], [x + 1.22, 4.58, z + 3.05], pale);
+      for (const offset of [-1.53, 1.53]) {
+        const top = 5.17;
+        box(out, 'frame', [x - 1.02, 4.55, z + offset - 1.04], [x + 1.02, top, z + offset + 1.04], shadow);
+      }
+    }
+  }
+  box(out, 'concrete', [-5.75, 13.3, -22.8], [5.52, 19.72, -19.84], shell);
+  if (detail) {
+    box(out, 'deck', [-4.37, 13.47, -22.84], [4.37, 18.08, -22.74], shadow);
+    for (const x of [-2.89, 0, 2.89]) {
+      box(out, 'frame', [x - 1.17, 13.54, -22.9], [x + 1.17, 17.7, -22.83], red);
     }
   }
 }
 
 function canopy(out, detail, n) {
-  const radii = [
-    [30.96, 21.63],
-    [33.15, 19.85],
-    [35.94, 15.74],
-    [38.31, 9.26],
-    [39.7, 2.13],
-  ];
-  const levels = radii.map(([y, r]) => radialRing(y, r, r, n));
-  for (let j = 0; j < levels.length - 1; j++) {
-    const a = levels[j],
-      b = levels[j + 1];
+  const baseR = 21.48;
+  const height = crownY - deckY;
+  const ringCount = [4, 6, 9, 12][detail];
+  // The lower canopy edge is cut back above the north-facing public terrace.
+  function surface(i, u) {
+    const a = -(i / n) * Math.PI * 2;
+    const north = Math.max(0, -Math.sin(a));
+    const edge = 0.022 + 0.464 * north * north * north;
+    const t = edge + (Math.PI / 2 - .064 - edge) * u;
+    const r = baseR * Math.cos(t);
+    return [r * Math.cos(a), deckY + height * Math.sin(t), r * Math.sin(a)];
+  }
+  const rows = Array.from({ length: ringCount + 1 }, (_, j) =>
+    Array.from({ length: n }, (_, i) => surface(i, j / ringCount)));
+  const handrail = radialRing(deckY + 1.05, 22.12, 22.12, n);
+  const pane = detail ? 'domeGlass' : 'foldedGlass';
+  for (let j = 0; j < ringCount; j++) {
+    const lower = rows[j], upper = rows[j + 1];
     for (let i = 0; i < n; i++) {
       const k = (i + 1) % n;
-      const tint = glass[detail ? (i + j * 3) % glass.length : j % glass.length];
-      face(out, 'glass', [a[i], a[k], b[k]], tint);
-      face(out, 'glass', [a[i], b[k], b[i]], tint);
-      if (detail >= 2 && i % 2 === 0) beam(out, 'frame', a[i], b[i], 0.14, 0.12, metal);
+      panel(out, pane, lower[i], lower[k], upper[k], upper[i], glass[detail ? (i * 3 + j) % 4 : 1]);
+      if (detail >= 2) {
+        beam(out, 'frame', lower[i], upper[i], .055, .045, rods);
+        if (j % 2 === 0 || detail === 3) beam(out, 'frame', lower[i], lower[k], .055, .043, rods);
+        if ((i + j) % 2 === 0) beam(out, 'frame', lower[i], upper[k], .032, .028, rods);
+      }
     }
   }
-  const top = levels.at(-1);
-  out.addConvexPolygon('glass', 'palette:#ffffff', top, [0, 1, 0], ([x, , z]) => [x, z], glass[1]);
-  for (let i = 0; i < n; i += detail ? 2 : 3) {
-    const [x, , z] = levels[0][i];
-    beam(out, 'frame', [x * 1.016, 29.63, z * 1.016], [x, 30.96, z], 0.2, 0.23, metal);
+  for (let i = 0; i < n; i++) {
+    const top = rows.at(-1);
+    triangle(out, pane, [top[i], top[(i + 1) % n], [0, crownY, 0]], glass[i % 4]);
+    if (detail) {
+      const k = (i + 1) % n;
+      beam(out, 'frame', rows[0][i], rows[0][k], .136, .103, rods);
+      if (i % 3 === 0 && rows[0][i][1] > deckY + .75) {
+        const [x,,z] = rows[0][i];
+        beam(out, 'frame', [x, deckY, z], rows[0][i], .077, .087, rods);
+      }
+      const [x, y, z] = handrail[i];
+      beam(out, 'frame', [x, y, z], handrail[k], .072, .063, rods);
+      if (i % 2 === 0) beam(out, 'frame', [x, deckY, z], [x, y, z], .055, .056, rods);
+    }
   }
 }
 
-function links(out, detail) {
-  for (const [offset, y, begin, end] of [
-    [-5.45, 14.65, 16.5, 33.4],
-    [5.3, 24.65, 20.0, 34.7],
-  ]) {
-    const w = 2.45;
-    box(out, 'concrete', [offset - w, y - 0.67, begin], [offset + w, y, end], pale);
-    box(out, 'roof', [offset - w, y + 3.33, begin], [offset + w, y + 3.54, end], metal);
-    box(out, 'glass', [offset - w, y, begin], [offset - w + 0.09, y + 3.28, end], glass[2]);
-    box(out, 'glass', [offset + w - 0.09, y, begin], [offset + w, y + 3.28, end], glass[3]);
-    const n = detail ? 9 : 4;
-    for (const x of [offset - w, offset + w])
-      for (let j = 0; j < n; j++) {
-        const z = begin + 1.3 + ((end - begin - 1.85) * j) / (n - 1);
-        beam(out, 'frame', [x, y, z], [x, y + 3.42, z], 0.12, 0.16, metal);
+// Surveyed plan centerlines are parallel to the Saban north wall.
+const bridgeParts = [
+  { x: -1.32, y: 3.58, begin: 24.12, end: 37.44, width: 4.25, portal: 18.25 },
+  { x: -15.96, y: 7.47, begin: 24.34, end: 37.60, width: 2.63, portal: 14.1 },
+  { x: .59, y: deckY, begin: 19.16, end: 37.52, width: 4.32, portal: 19.16 },
+];
+
+function bridges(out, detail) {
+  for (const {x, y, begin, end, width, portal} of bridgeParts) {
+    const left = x - width / 2, right = x + width / 2, topY = y + 2.59;
+    const frames = detail >= 2 ? 5 : 3;
+    box(out, 'frame', [left, y - .32, portal], [right, y, end], steel);
+    if (!detail) {
+      box(out, 'foldedGlass', [left, y, begin], [right, topY, end], glass[2]);
+      continue;
+    }
+    panel(out, 'linkGlass', [left, topY, begin], [left, topY, end], [right, topY, end], [right, topY, begin], linkTint);
+    for (const side of [left, right]) {
+      panel(out, 'linkGlass', [side, y, begin], [side, y, end], [side, topY, end], [side, topY, begin], linkTint);
+      beam(out, 'frame', [side, topY, begin], [side, topY, end], .11, .12, rods);
+      for (let i = 0; i <= frames; i++) {
+        const z = begin + (end - begin) * i / frames;
+        beam(out, 'frame', [side, y, z], [side, topY, z], .115, .12, steel);
+        if (i < frames) {
+          const next = begin + (end - begin) * (i + 1) / frames;
+          beam(out, 'frame', [side, i % 2 ? topY : y, z], [side, i % 2 ? y : topY, next], .119, .11, steel);
+        }
       }
+    }
+  }
+  // Solid low portal pods attach the two shorter spans to the lower theater.
+  box(out, 'concrete', [-4.15, 3.22, 16.7], [1.24, 6.22, 25.95], shell);
+  box(out, 'concrete', [-17.34, 7.1, 12.81], [-14.48, 10.18, 26.13], shell);
+}
+
+function stairs(out, detail) {
+  const levels = [0, 4.13, 8.27, 12.42, 16.56, 20.69, deckY];
+  for (const [left, right] of [[-21.44, -15.38], [15.5, 21.56]]) {
+    const front = 14.85, back = 22.8;
+    for (const x of [left, right]) {
+      for (const z of [front, back]) {
+        box(out, 'frame', [x - .13, -.55, z - .13], [x + .13, deckY + 3, z + .13], steel);
+      }
+    }
+    if (!detail) continue;
+    const middle = (left + right) / 2;
+    for (let i = 1; i < levels.length; i++) {
+      const lower = levels[i - 1], top = levels[i], halfway = (lower + top) / 2;
+      box(out, 'frame', [left, top - .27, back - 1.73], [right, top, back + .11], steel);
+      box(out, 'frame', [left, halfway - .25, front - .05], [right, halfway, front + 1.58], steel);
+      for (const [start, end, y1, y2] of [
+        [back - 1.66, front + 1.51, lower, halfway],
+        [front + 1.51, back - 1.66, halfway, top],
+      ]) {
+        const x = start > end ? middle - 1.41 : middle + 1.41;
+        beam(out, 'frame', [x, y1 - .08, start], [x, y2 - .08, end], 2.52, .21, steel);
+        if (detail >= 2) {
+          for (const side of [-1, 1]) {
+            const xx = x + side * 1.22;
+            beam(out, 'frame', [xx, y1 + .98, start], [xx, y2 + .98, end], .057, .064, rods);
+          }
+          for (let step = 1; step < 12; step++) {
+            const y = y1 + (y2 - y1) * step / 12;
+            const z = start + (end - start) * step / 12;
+            box(out, 'frame', [x - 1.18, y - .095, z - .204], [x + 1.18, y, z + .204], rods);
+          }
+        }
+      }
+    }
+    const west = left < 0;
+    const inside = west ? right : left;
+    const deckEnd = west ? -12.1 : 12.1;
+    box(out, 'frame', [Math.min(inside, deckEnd), deckY - .22, 16.2], [Math.max(inside, deckEnd), deckY, 18.23], steel);
   }
 }
 
 function buildSphere(out, detail) {
-  const n = [12, 22, 34, 44][detail];
-  for (const x of [-7.8, 7.8]) {
-    for (const z of [-4.52, 4.52]) {
-      box(out, 'concrete', [x - 1.22, -0.47, z - 3.05], [x + 1.22, 7.32, z + 3.05], pale);
-      box(out, 'frame', [x - 1.37, 7.07, z - 3.08], [x + 1.37, 7.43, z + 3.08], shadow);
-    }
-  }
+  const n = [12, 20, 34, 48][detail];
   bowl(out, detail, n);
   canopy(out, detail, n);
-  links(out, detail);
+  bridges(out, detail);
+  stairs(out, detail);
 }
 
-export const buildSkyline = (out) => buildSphere(out, 0);
-export const buildDistrict = (out) => buildSphere(out, 1);
-export const buildStreet = (out) => buildSphere(out, 2);
-export const buildCloseup = (out) => buildSphere(out, 3);
+export const buildSkyline = out => buildSphere(out, 0);
+export const buildDistrict = out => buildSphere(out, 1);
+export const buildStreet = out => buildSphere(out, 2);
+export const buildCloseup = out => buildSphere(out, 3);

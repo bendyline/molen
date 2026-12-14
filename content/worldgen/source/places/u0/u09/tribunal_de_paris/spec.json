@@ -6,35 +6,37 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 2.31,
-    "latitude": 48.89485
+    "longitude": 2.31035,
+    "latitude": 48.89505
   },
-  "visualBrief": "Three progressively shorter glazed work blocks above a long low courthouse, green sky terraces, and a slender external circulation and mullion system.",
+  "visualBrief": "Three garden-separated glass office volumes rise above the public socle and attached Bastion. Paired panoramic lift fins and a projecting canopy mark the east-facing courthouse.",
   "size": [
-    162,
-    160.40000000596046,
-    77.70000076293945
+    177.66468811035156,
+    161.37999999523163,
+    176.4700050354004
   ],
   "actualBounds": {
     "min": [
-      -80,
-      -0.4000000059604645,
-      -43.5
+      -83.19219207763672,
+      -1.3799999952316284,
+      -146.3800048828125
     ],
     "max": [
-      82,
+      94.47249603271484,
       160,
-      34.20000076293945
+      30.09000015258789
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the documented east public entrance",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the east forecourt along a 26.46 degree north-of-east axis",
+    "origin": "Center of the public socle at the surveyed east door floor"
   },
   "sourceFacts": [
-    "RFR documents 160 m height, approximately 22 m tower breadth, three diminishing tower blocks and the court podium.",
-    "Public arrival is from Parvis Robert Badinter."
+    "Renzo Piano Building Workshop documents a 160 m height, three setback office blocks, a public 28 m atrium and an east visitor canopy.",
+    "The architect’s section gives the three terraces at 59.23, 99.55 and 138.91 m NVP and the façade headline at 185.15 m NVP. The 192 m NVP maximum applies to the thin rooftop masts.",
+    "The Paris land-use code gives a +0.33 m conversion from NVP to IGN69. IGN’s 32.54–32.56 m ground observations at the current east door set the as-built floor estimate at 32.56 m IGN69.",
+    "The published as-built orthoimage, building footprint and IGN MNS confirm all three masses and the footprint of the attached Bastion."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -55,72 +57,78 @@
     }
   ],
   "referencePages": [
-    "https://www.rfr.fr/en/projets/paris-law-courts",
+    "https://www.rpbw.com/project/paris-courthouse",
+    "https://www.archdaily.com/884074/paris-courthouse-renzo-piano-building-workshop",
+    "https://www.rfr.fr/projets/tribunal-de-paris",
+    "https://www.tribunal-de-paris.justice.fr/75/accessibilite-du-tribunal-de-paris",
     "https://www.tribunal-de-paris.justice.fr/75/se-rendre-au-tribunal-de-paris",
-    "https://www.tribunal-de-paris.justice.fr/sites/default/files/2020-06/22TDP%20et%20cit%C3%A9%20acc%C3%A8s%20public.pdf",
-    "https://www.archdaily.com/921741/renzo-pianos-paris-courthouse-through-the-lens-of-marwan-harmouche",
-    "https://mapcarta.com/es/W481196425"
+    "https://parisplu.paris.fr/LEXIQUE_URBANISME.pdf#page=39",
+    "https://data.geopf.fr/altimetrie/resources/ign_rge_alti_wld",
+    "https://www.data.gouv.fr/datasets/referentiel-a-grande-echelle-rge",
+    "https://www.openstreetmap.org/way/481196425"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      2.31,
-      48.89485
+      2.31035,
+      48.89505
     ],
-    "heading": 1.570796,
+    "heading": 2.032587196165286,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W481196425",
-    "orientationPolicy": "approximate-visualization",
-    "note": "Mapped courthouse way 481196425 supplies the draft center. The official public-access plan identifies the east portal. Exact slab alignment, podium contact and adjacent mass conflicts remain pending."
+    "datum": "sea-level",
+    "elevation": 32.56,
+    "source": "https://www.openstreetmap.org/way/481196425",
+    "orientationPolicy": "survey-aligned",
+    "note": "Fit to the Renzo Piano Building Workshop podium and tower axes, the built Parvis Robert Badinter threshold and the published levels of the setbacks. The connected Bastion, level east portal and overhanging canopy share the courthouse placement."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Tier lengths, setbacks, facade bay spacing and landscaping are visual estimates.",
-    "This model covers the connected podium and tower with the adjacent bastion mass only. The parvis and adjacent Maison de l’Ordre des avocats remain outside the asset."
+    "Medium-fi representation of the double-skin glass, glazing joints, exterior photovoltaic vanes, planted terraces and rooftop equipment.",
+    "The model describes the courthouse exterior, public entry and connected Bastion. The attached base uses a simplified envelope over the surveyed footprint."
   ],
   "qaCameras": [
     {
-      "name": "stepped-skyline",
+      "name": "clichy-tiered-skyline",
       "position": [
-        237,
-        201,
-        302
+        -197,
+        137,
+        270
       ],
       "lookAt": [
-        0,
-        77,
-        0
+        5,
+        80,
+        -34
       ],
-      "fov": 47
+      "fov": 45
     },
     {
-      "name": "parvis-and-podium",
+      "name": "parvis-east-door",
       "position": [
-        88,
-        8,
-        156
+        39,
+        4.2,
+        52
       ],
       "lookAt": [
-        0,
-        47,
-        0
+        36,
+        5.6,
+        20
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "terraces",
+      "name": "bastion-and-terrace-plan",
       "position": [
-        -140,
-        211,
-        -193
+        -75,
+        210,
+        -169
       ],
       "lookAt": [
-        0,
-        85,
-        0
+        19,
+        63,
+        -31
       ],
-      "fov": 47
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -149,8 +157,8 @@
         "slot": "window",
         "localRef": "palette:#ffffff",
         "name": "Muted double-skin curtain wall",
-        "metallic": 0.29,
-        "roughness": 0.34
+        "metallic": 0.24,
+        "roughness": 0.32
       }
     },
     "authoredLevels": {
@@ -177,8 +185,8 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "name": "Muted double-skin curtain wall",
-            "metallic": 0.29,
-            "roughness": 0.34
+            "metallic": 0.24,
+            "roughness": 0.32
           }
         },
         "errorMeters": 2.2
@@ -206,8 +214,8 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "name": "Muted double-skin curtain wall",
-            "metallic": 0.29,
-            "roughness": 0.34
+            "metallic": 0.24,
+            "roughness": 0.32
           }
         },
         "errorMeters": 1.2
@@ -218,10 +226,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7872,
-    "vertices": 15744,
+    "triangles": 7409,
+    "vertices": 18819,
     "materials": 4,
-    "bytes": 663992,
-    "sha256": "sha256:dea35e7a287ee8067b2395c0fbeb15f9e25ff53ffe107ac20811ed9385a0d514"
+    "bytes": 769180,
+    "sha256": "sha256:e51c45abd55619fdc2b284b07ca66adb76ee0422b6bf6bbf29f82b83107f3607"
   }
 }

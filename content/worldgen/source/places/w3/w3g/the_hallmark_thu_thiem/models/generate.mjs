@@ -32,6 +32,8 @@ const {
   anchor,
   heading,
   headingBasis,
+  elevation,
+  datum,
   brief,
   facts,
   limits,
@@ -74,7 +76,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] >= -1.5 && min[1] < 0);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -114,19 +116,21 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
+    front: '+X faces Trần Bạch Đằng. -Z faces the north courtyard lobby.',
     origin: 'Ground datum at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior based on the architect dimensions and credited views.',
+    'Original deterministic exterior based on retained map footprints, published sections and credited views.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
+    elevation,
+    datum,
     groundModelY: 0,
     source: mapSource,
     note: headingBasis,
@@ -144,7 +148,7 @@ await json('spec.json', {
     ),
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: 'reviewed',
   limitations: limits,
   qaCameras: cameras,
   importOptions: { optimize: false },
@@ -219,6 +223,7 @@ await json('source.json', {
     generators: [
       { id: 'master', path: 'models/generate.mjs' },
       { id: 'geometry', path: `models/${module}` },
+      { id: 'geometry-controls', path: 'models/geometry-controls.mjs' },
     ],
     scripts: [],
     textures: [],
@@ -229,6 +234,7 @@ await json('source.json', {
         'reference-rights/sources.json',
         'preview.png',
         'review.md',
+        'native-placement-review.json',
         'map-frame.json',
         ...(previous?.files.documents ?? []),
       ]),

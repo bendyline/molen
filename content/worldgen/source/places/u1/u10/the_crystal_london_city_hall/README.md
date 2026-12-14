@@ -1,3 +1,5 @@
 # City Hall at The Crystal
 
-The folded glazed volumes and low entry represent London’s current City Hall in Royal Victoria Dock. See [the reference record](reference-rights/sources.json) for project and geographic evidence. The floor levels and dock fit remain approximate.
+The existing Royal Victoria Dock City Hall includes two sharply folded glazed wings and a level entrance facing the water.
+
+[Geometry review](geometry-review.md) · [Native placement review](native-placement-review.json)

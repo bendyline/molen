@@ -1,16 +1,18 @@
 # Shaoxing Baseball & Softball Sports Centre geometry review
 
-Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The overhead views check four open diamonds and distinct canopies. The ground view reviews the woven exterior and raised circulation. The field footprints and connecting decks are a reduced exterior interpretation of the published campus plan.
+Reviewed the four competition diamonds, steel canopies and public approaches on December 11, 2026. The two baseball fields sit in Lot A beside the training hotel and gymnasium. Both softball fields sit across the canal and Xingyue Road in Lot E. The main cross-shaped membrane grades down to four thin eaves. A folded L protects the auxiliary baseball stands and another shelters the main softball stands. The secondary softball field has exposed stands and two small white utility roofs.
 
-The project documentation shows four fields in two venue areas, white folded canopies and woven screens. The medium-fi model shows distinct diamonds and a reduced interpretation of the linking decks. Field and site geometry are approximations.
+The architect’s plans, finished photographs and aerial imagery establish the outlines and pavilion arrangement. The main under-canopy lattice follows the engineers’ 9 m primary grid. Daytime references show warm brown screens, white membranes and column supports, charcoal green outfields, and warm clay infields. The four exact views check these colors, the roof profiles, the raised public ribbon, and the surrounding interchange in World Explorer.
 
-| Level | Triangles | Budget | Draw calls |
-| --- | ---: | ---: | ---: |
-| skyline | 776 | 1000 | 1 |
-| district | 3536 | 4000 | 4 |
-| street | 13172 | 16000 | 4 |
-| closeup | 13172 | 64000 | 4 |
+The placement uses a 4.70 m datum and replaces six native tile fragments belonging to five matching venue buildings. The independent northeastern training buildings and pitches, canal, and roads remain native. Bare-earth GEDTM30 estimates and local native grade correction put the centers of the baseball fields at 6.60 and 6.20 m and the softball fields at 4.95 and 5.30 m. The narrow correction at the secondary softball foul ground follows the existing fence edge. An offline z15 audit verifies clearance at 3,386 points on the four playing surfaces and a maximum 0.137 m difference across 2,562 road and water tests. The terrain and architectural profiles remain estimates.
 
-Source generation reproduced the same bytes under `--check`. Canonical import and all four runtime hashes verified. District, street and closeup preserve the source shared-surface bindings. Source sha256:9e417b438bb0998014912b5fbd854f4d1a035d14d9ff9596ce78d10bf537ce28. Canonical runtime sha256:d6419682434e029671f97614ed60456c3ec13b6d8ff2184ecdc3c2caa1b31771.
+| Geometry | Triangles | SHA-256 |
+| --- | ---: | --- |
+| Source | 9,915 | `sha256:c25aee1f86b7d81188899f322d4f22226c4511e5473924d47faee7b6277a4dbb` |
+| Imported | 9,915 | `sha256:78b958a440dec0527e8a4ca530afacd83e6f24a3dab259f0a612d01d5980ea12` |
+| skyline | 992 | `sha256:29a55f17263f55f1342170010a3d230080cb5b3f0ab49e4890c552820a537b8e` |
+| district | 3,173 | `sha256:d99ebe1ed4b57bfb601e52d0a29568cef015d2a97f354953b88a155b5e75dc3b` |
+| street | 9,915 | `sha256:fed545e9c1e95a13e9437b52b1af5f45267e8dbb20a040b54d2201fc1228ff46` |
+| closeup | 9,915 | `sha256:fed545e9c1e95a13e9437b52b1af5f45267e8dbb20a040b54d2201fc1228ff46` |
 
-The published Games venue list provides this draft point near the Jinghu interchange. The official Games site locates the compound east of Jingshui Road and north of Xingyue Road, and Amap lists the property at 916 Xingyue Road in its separate GCJ-02 datum. The draft uses the venue-list WGS84 point. Exact fields, footprint, raised circulation and bearing remain open. Native placement remains a draft pending footprint, elevation, overlap and live visual review. [Map feature](https://en.wikipedia.org/wiki/Venues_of_the_2022_Asian_Games)
+The deterministic generator, canonical asset, four runtime levels, portable scene schema and 30-tick simulation passed. [Native placement review](native-placement-review.json) · [Credited references](reference-rights/sources.json) · [Summary preview](preview.png)

@@ -1,0 +1,176 @@
+{
+  "status": "approved-preview",
+  "reviewedOn": "2026-12-11",
+  "asset": "molen.worldgen.structure.rio_olympic_velodrome",
+  "sourceHash": "sha256:ac6d0f4c7f7a59cd65ac7601dbf3d7855f190b50b8ec97a5ddd0268d94ce40c5",
+  "runtimeHash": "sha256:9f866a4974a3fa3c8e3c55f6c641ad35759d5570c9a654d1ba158bd885ebca45",
+  "runtimeLevels": [
+    {
+      "name": "skyline",
+      "hash": "sha256:ace00ae2e5f5d2780324812b02088dd5407460a20450d82e8155911fe85dd560",
+      "triangles": 784,
+      "drawCalls": 6
+    },
+    {
+      "name": "district",
+      "hash": "sha256:3095351dc80df3cea347a548c97ac4ee18d4016b5b9dcb30cbb057d75cd2f160",
+      "triangles": 3814,
+      "drawCalls": 6
+    },
+    {
+      "name": "street",
+      "hash": "sha256:fe8c97c87f63b7be1763c4049bc474518aa6aa85b831183935dae419943aadc2",
+      "triangles": 6300,
+      "drawCalls": 6
+    },
+    {
+      "name": "closeup",
+      "hash": "sha256:fe8c97c87f63b7be1763c4049bc474518aa6aa85b831183935dae419943aadc2",
+      "triangles": 6300,
+      "drawCalls": 6
+    }
+  ],
+  "placement": {
+    "anchor": [-43.3923402428627, -22.97516062372125],
+    "heading": -1.5707963267948966,
+    "datum": "sea-level",
+    "elevation": 4.91,
+    "reviewedHash": "sha256:46d670798e8105e5eca090fa34e02e13809e4ddb6fce3feef7f4a213fe160eae",
+    "runtimeRecordHash": "sha256:70cd44e8c59aeb7f517904da04296ff99f79ed0cba1891ca21af3dfa92cf2401"
+  },
+  "evidence": {
+    "vectorArchive": "sha256:9bf0768d358e7f9ef313af34a62c40c7a2254e1bbf26c3c4ab4c69759ea3c88e",
+    "terrainArchive": "sha256:7091adff857218aaa1a516c72fdbba4f70f7ad7462acdadb8d9ef7102dbe7051",
+    "completedMuseumReference": "https://prefeitura.rio/cidade/rio-museu-olimpico-e-inaugurado-na-comemoracao-dos-9-anos-da-realizacao-dos-jogos-de-2016/",
+    "independentElevation": {
+      "source": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Cartografia/Modelo_Digital_de_Terreno__Lidar_2019__escala_1_10_000_/MapServer/0",
+      "product": "Rio de Janeiro 2019 municipal LiDAR bare earth resampled at 5 m",
+      "coordinateReference": "WGS84 samples queried from SIRGAS 2000 / UTM 23S raster",
+      "windowHash": "sha256:e349ce8ff4799093f48743f3d1123db1711bb6b05dfd87b04a7168815e3f731c"
+    },
+    "nativeAxisDimensionsMeters": [134.97, 112.16],
+    "municipalBuilding": {
+      "source": "https://pgeo3.rio.rj.gov.br/arcgis/rest/services/CadLog/Edificacoes_2019/FeatureServer/0",
+      "objectId": 2101023,
+      "basis": "2019 cadastral outline supports the envelope. The cadastral altitude field does not resolve roof crest."
+    },
+    "retainedTiles": [
+      {
+        "address": {
+          "level": 15,
+          "x": 12434,
+          "z": 18533
+        },
+        "replacedNativeBuildings": [35184751965763],
+        "preservedNativeRecords": 113
+      }
+    ],
+    "transportationReplacement": {
+      "ownedNativeBridgeId": 35184928387350,
+      "address": {
+        "level": 15,
+        "x": 12434,
+        "z": 18533
+      },
+      "overlappingBridgeMeters": 132.748,
+      "retainedTargetLengthMeters": 185.894,
+      "unaffectedLineRecords": 4849,
+      "otherTransportationAndWaterUnchanged": true,
+      "basis": "Two closely stacked bridge turns are represented by one native grouped bridge. Trim the duplicated geometry only within the museum ramp and its attached deck."
+    },
+    "roofObservation": {
+      "datetime": "2026-11-23T13:08:38.704000Z",
+      "stacId": "S2B_23KPQ_20261123_0_L2A",
+      "quadrantsNorthwestNortheastSouthwestSoutheast": [
+        {
+          "count": 17,
+          "medianRGB": [0.658, 0.655, 0.661],
+          "rangeGreen": [0.569, 0.741]
+        },
+        {
+          "count": 17,
+          "medianRGB": [0.677, 0.676, 0.668],
+          "rangeGreen": [0.622, 0.736]
+        },
+        {
+          "count": 17,
+          "medianRGB": [0.534, 0.516, 0.5],
+          "rangeGreen": [0.442, 0.606]
+        },
+        {
+          "count": 18,
+          "medianRGB": [0.565, 0.541, 0.53],
+          "rangeGreen": [0.458, 0.691]
+        }
+      ],
+      "pixelSizeMeters": 10,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_23KPQ_20261123_0_L2A",
+      "basis": "The measured footprint is bright across the four rooftop quadrants and the full oval is visible in the 2026-11-23 image. The low-resolution evidence supports membrane coverage and coarse appearance."
+    }
+  },
+  "approaches": {
+    "siteGrades": "sha256:765ac52fe40d406acb9622fa75b049cc6a1ae605b433459946d924404c1bd06c",
+    "paving": "sha256:15089e0b4cfff0445c7234a932e71997e7ae78d04c08bd5f57e1e49ab5fab48d",
+    "westLowerApproachMeters": 4.344,
+    "eastLowerApproachMeters": 4.534,
+    "transportationSamples": 13696,
+    "sampledWaterBoundariesUnchanged": 147,
+    "independentGroundControlsUnchanged": 6,
+    "maximumMajorRoadGroundCorrectionMeters": 0,
+    "maximumMinorRoadGroundCorrectionMeters": 0.475,
+    "basis": "2019 municipal LiDAR and completed photos guide the two approach patches. The museum bridge and associated rotunda form the documented permanent setting on the west of the venue."
+  },
+  "captures": [
+    {
+      "name": "oval-roof-and-olympic-park",
+      "imageHash": "sha256:964a82c0daadf7c8a5f5aac1e4a4f31961350c6444a65446a568c962eaa58633",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6300,
+      "groundRangeMeters": [3.945, 7.373],
+      "observation": "The oval white membrane occupies the fitted footprint. The dark façade and gently sloped roof give the helmet profile. The nearby arena and tennis structures remain distinct."
+    },
+    {
+      "name": "museum-ramp-and-west-graphite-facade",
+      "imageHash": "sha256:88293e28fbaca7599793976bcbadc930df0d14a8173c4a7a479bc14eed1b9369",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6300,
+      "groundRangeMeters": [4.141, 6.073],
+      "observation": "Graphite cladding sits above the pale lower façade. The curved concrete ramp and colored pierced cladding sit in front of the upper museum connection."
+    },
+    {
+      "name": "museum-raised-bridge-and-public-landing",
+      "imageHash": "sha256:85815405dc4a0406f322ef3e6f9ae17222e802cbdb88d5c5cbeeb7af2cbe4e35",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6300,
+      "groundRangeMeters": [4.141, 5.12],
+      "observation": "The museum bridge reaches the raised west entrance. The adjacent pale apron meets the foot of the spiral approach."
+    },
+    {
+      "name": "west-concourse-ramp-and-base",
+      "imageHash": "sha256:abf6152e32b9bdc230ed710dcf5200402fa4470b0cabf7eff86ff7f9e2b19734",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6300,
+      "groundRangeMeters": [4.444, 6.073],
+      "observation": "The west concourse meets the façade above the lower service level and has a separate rise from the park sidewalk."
+    },
+    {
+      "name": "east-access-and-helmet-profile",
+      "imageHash": "sha256:9495ddcda0142797b131e755b41124a5665c32fc9c7d40e4b4daa7e7f02e31e6",
+      "renderer": "webgl",
+      "localAreaReady": true,
+      "terrainFailures": 0,
+      "triangles": 6300,
+      "groundRangeMeters": [4.436, 4.771],
+      "observation": "The modest existing east approach ties into the local ground, facing the independently mapped structures. The white canopy and charcoal wall remain legible."
+    }
+  ],
+  "limits": "Medium-fi exterior. The November 23, 2026 roof evidence supports the gross membrane appearance. Individual crest heights, museum ribbon openings, rail details and sill elevations are modeled visual estimates."
+}

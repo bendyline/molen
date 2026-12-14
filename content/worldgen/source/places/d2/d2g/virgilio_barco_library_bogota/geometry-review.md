@@ -1,14 +1,7 @@
 # Virgilio Barco Library geometry review
 
-Inspected the whole exterior, near-overhead concentric plan, rear terraces, low water-and-brick view and district and skyline silhouettes. The recessed court and partially open arcs stay readable, and the blue water bands distinguish the approach from the reading terraces. Details and landscape border are interpretive. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+Eight settled World Explorer views cover the stepped roof and oculus, the library's two public approaches, the recessed entry court and both sides of the exterior pools. The aerial and district views show the library's relationship to Simón Bolívar Park. The roof rings sit on the mapped center, with the main approach facing southwest. [Salmona Foundation project and plan](https://www.fundacionrogeliosalmona.org/proyectos/biblioteca-p%C3%BAblica-virgilio-barco)
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 3,720 triangles. Model extents 154.00 × 10.52 × 150.73 m in X × Y × Z. Deterministic rebuild verified SHA-256 `7134cc0799ac1e79b8bb87910c62926c031a05c38e8116f594d0a5d2b247df85`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `c00991a55a77ba7fe9fa2c61ffd253c2e0e1fa4b600b45469cd1778cc791bde4`. |
-| Authored skyline and district | 968 and 2,324 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 3,720 triangles at 6 draws. SHA-256 `87f5147dbb3409f926ad7904fa8708a150bbedabcac695d266dc20e2b8f29f71`. Closeup has 3,720 triangles at 6 draws. SHA-256 `87f5147dbb3409f926ad7904fa8708a150bbedabcac695d266dc20e2b8f29f71`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `bccced6ea85fe6ef9cc8b6f83cbd76ebf880a60677dbd422fe96f27b6d6f5775`. |
+Daylight views show terracotta brick, pale concrete copings, gray-green glazing and water surrounded by brick and pale stone paving. The model uses those relative tones and keeps the principal stairs, arches and raised walks legible at distance. Roof terraces and operating water levels use municipal surface controls and visible retaining edges. The water heights are approximate. [BibloRed library and exterior photographs](https://www.biblored.gov.co/sites/default/files/servicios/BROCHURE-ESPACIOS-2024.pdf#page=5)
 
-BibloRed's public library point. Front approximated toward the water-side geotagged photograph, with the campus east–west path documented by the architect. Exact curves, channel heights and surrounding sunken levels need native fitting. Standard-viewer terrain tile 15/9640/15959 is absent from the local cache. Sunken ground and water contacts must be reviewed in native Earth.
+The south plaza is within 12 cm of the native path across four sampled points. The west ramp toe meets the native paving within 3 cm, and its upper landing joins the separate roof ramp. One native building proxy and three overlapping basin polygons are replaced locally. The south arrival uses the surveyed grade across the mapped canal, which retains its route. The checks found no height change to other park water or public roads. [Bogotá municipal ground model](https://serviciosgis.catastrobogota.gov.co/image/rest/services/Imagenes/modelodigitalterreno2025funcion/ImageServer) [Placement evidence](native-placement-review.json)

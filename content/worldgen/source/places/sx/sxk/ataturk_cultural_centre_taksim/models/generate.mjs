@@ -30,6 +30,7 @@ const source = await readOptionalJson(resolve(dir, 'source.json'));
 const frame = await readOptionalJson(resolve(dir, 'map-frame.json'));
 const rights = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const check = process.argv.includes('--check');
+const placementReviewed = frame.terrainEvidence?.status === 'approved-reference';
 
 function meshFor(build, label, cap) {
   const builder = new MeshBufferBuilder();
@@ -90,15 +91,15 @@ await emit('spec.json', {
   actualBounds: { min, max },
   nativeAxes: {
     up: '+Y',
-    front: '+Z toward the reference-facing facade',
-    origin: 'Building center at assumed grade',
+    front: '+Z toward Taksim Square',
+    origin: 'Surveyed midpoint of the opera frontage at native forecourt grade',
   },
   sourceFacts: meta.facts,
   materialMethod: 'Shared architectural surfaces with tinted local accents.',
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: placementReviewed ? 'preview' : 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: 0,
@@ -107,7 +108,7 @@ await emit('spec.json', {
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'pending',
+  fidelityStatus: placementReviewed ? 'reviewed-medium-fi' : 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

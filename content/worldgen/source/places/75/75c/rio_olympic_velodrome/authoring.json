@@ -1,11 +1,71 @@
 {
- "id":"rio_olympic_velodrome","title":"Rio Olympic Velodrome","category":"stadium",
- "visualBrief":"A long, low silver roof rounds off over graphite wall cladding. An extended glass entrance fronts the Barra Olympic Park concourse.",
- "axes":{"up":"+Y up","longitudinal":"+X along the arena length roughly north","front":"+Z roughly east-southeast toward the modeled Olympic Park public approach","origin":"Ground at the venue reference point"},
- "facts":{"openedYear":2016,"publishedBuiltAreaSquareMeters":24837.39,"publishedOlympicSeatCountApprox":5000,"publishedTrackLengthMeters":250},
- "geographic":{"status":"draft","anchor":[-43.3925144,-22.9752301],"heading":1.36,"groundModelY":0,"source":"https://www.olympedia.org/venues/906","note":"Olympic venue point. The competition park plan and the built aerial support a roughly northward long axis and east-side arrival. Exact glazing line and the footprint need a native fit."},
- "limitations":["The roof geometry, metal seams, roof lights and glass entrance are exterior approximations based on plans and imagery. The published area is total built space.","Original architectural shell only. The cycling track, Olympic imagery, signs and later museum entrance exhibits are outside this model.","The standard-viewer terrain tile 15/12434/18533 is absent from the local cache. Native ground and exact orientation are pending."],
- "documents":["geometry-review.md","preview.png"],
- "preview":{"position":[157,102,187],"lookAt":[0,10,2],"fov":41},
- "cameras":[{"name":"entry-transition","position":[30,5.4,98],"lookAt":[-3,9,6],"fov":55},{"name":"oval-roof","position":[111,169,-133],"lookAt":[0,12,0],"fov":43},{"name":"cladding-profile","position":[144,19,-26],"lookAt":[0,13,0],"fov":44}]
+  "id": "rio_olympic_velodrome",
+  "title": "Rio Olympic Velodrome",
+  "category": "stadium",
+  "visualBrief": "A white, helmet-like membrane curves over the graphite ellipse. On its west side, the public concourse and a colorful pierced spiral ramp lead to the museum bridge.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "Local +X follows the long axis south",
+    "front": "Local +Z faces west toward Parque Rita Lee and the museum approach",
+    "origin": "4.91 m reviewed entrance-region datum"
+  },
+  "facts": {
+    "openedYear": 2016,
+    "publishedBuiltAreaSquareMeters": 24837.39,
+    "publishedOlympicSeatCountApprox": 5000,
+    "publishedTrackLengthMeters": 250,
+    "retainedMainFootprintMeters": [134.97, 112.16],
+    "publishedProjectAxisMeters": [135.3, 113.3],
+    "museumOpenedYear": 2025,
+    "roofObservedOn": "2026-11-23",
+    "roofObservationProduct": "Copernicus Sentinel-2B L2A 10 m",
+    "nativeShellId": 35184751965763
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [-43.3923402428627, -22.97516062372125],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "datum": "sea-level",
+    "elevation": 4.91,
+    "source": "https://prefeitura.rio/cidade/rio-museu-olimpico-e-inaugurado-na-comemoracao-dos-9-anos-da-realizacao-dos-jogos-de-2016/",
+    "note": "The fitted long axis runs north–south, with local +Z facing the west park approach and associated museum ramp. The pale connected roof follows the permanent silhouette visible on November 23, 2026."
+  },
+  "limitations": [
+    "The permanent white membrane and its silhouette are visible in the November 23, 2026 satellite observation. That resolution supports coverage and plan shape. The crest height, seams and material finish follow published building references as medium-fi estimates.",
+    "The 2025 museum approach is a simplified reconstruction of the concrete helix, perforated color cladding and raised connection. The interior exhibits, branding and cycling track are outside this exterior model.",
+    "Municipal 2019 LiDAR gives the absolute plaza profile. Short transitions and stair or bridge dimensions are visual estimates. The graded visualization represents the built approach and carries no operating-status or access assurance."
+  ],
+  "documents": ["geometry-review.md", "preview.png", "native-placement-review.json"],
+  "preview": {
+    "position": [-116, 127, 159],
+    "lookAt": [0, 12, 15],
+    "fov": 46
+  },
+  "cameras": [
+    {
+      "name": "oval-roof-and-olympic-park",
+      "position": [-116, 132, 166],
+      "lookAt": [-6, 11, 18],
+      "fov": 48
+    },
+    {
+      "name": "museum-ramp-and-west-graphite-facade",
+      "position": [14.2, 14.3, 102],
+      "lookAt": [39, 8.6, 50],
+      "fov": 58
+    },
+    {
+      "name": "museum-raised-bridge-and-public-landing",
+      "position": [70, 3.1, 84],
+      "lookAt": [49, 5.4, 58],
+      "fov": 58
+    },
+    {
+      "name": "east-access-and-helmet-profile",
+      "position": [17, 3.7, -86],
+      "lookAt": [1, 8.6, -51],
+      "fov": 58
+    }
+  ]
 }

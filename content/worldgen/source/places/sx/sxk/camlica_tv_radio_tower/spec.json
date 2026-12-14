@@ -6,31 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 29.06554,
-    "latitude": 41.01637
+    "longitude": 29.065540902941176,
+    "latitude": 41.01637240882352
   },
-  "visualBrief": "Tapering pale concrete tower with a twisted upper volume, blue-gray observation and restaurant bands and a slender 369 m broadcast silhouette.",
+  "visualBrief": "Tapered pale, layered shell around the paired dark elevator strips and blue-gray decks, with a graphite mast and a sweeping hillside visitor podium.",
   "size": [
-    47.79999923706055,
-    369.6399999856949,
-    50.43368721008301
+    98.49999618530273,
+    371.6099998950958,
+    103.5
   ],
   "actualBounds": {
     "min": [
-      -23.899999618530273,
-      -0.6399999856948853,
-      -17.743688583374023
+      -72.19999694824219,
+      -2.609999895095825,
+      -46.400001525878906
     ],
     "max": [
-      23.899999618530273,
+      26.299999237060547,
       369,
-      32.689998626708984
+      57.099998474121094
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the reference-facing facade",
-    "origin": "Building center at assumed grade"
+    "front": "+Z toward the public forecourt",
+    "origin": "Surveyed shaft center at the published podium datum"
   },
   "sourceFacts": {
     "architect": "Melike Altınışık Architects",
@@ -43,23 +43,37 @@
     "restaurantLevelsMeters": [
       175.5,
       180
-    ]
+    ],
+    "operationDatumMeters": 218,
+    "tipElevationMeters": 587,
+    "shaftFootprintSquareMeters": 404.24,
+    "externalMastHeightMeters": 165.5
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
       "slot": "roof",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -68,68 +82,85 @@
     "https://www.rtuk.gov.tr/flipbook/iletisimdergisi/pdf/Sayi1.pdf#page=36",
     "https://commons.wikimedia.org/wiki/File:Çamlıca_Tower.jpg",
     "https://mapcarta.com/36779686/Map",
-    "https://whc.unesco.org/en/list/0356/maps/"
+    "https://whc.unesco.org/en/list/0356/maps/",
+    "https://camlicakule.istanbul/en/corporate/camlica-tower",
+    "https://www.archdaily.com/1017063/camlica-tower-melike-altinisik-architects",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      29.06554,
-      41.01637
+      29.065540902941176,
+      41.01637240882352
     ],
-    "heading": 2.873823,
+    "heading": 0.5766339422976352,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/722961117",
     "orientationPolicy": "approximate-visualization",
-    "note": "The mapped tower and exterior camera establish a draft side alignment. The ridge datum, exact ground contact and local entrance alignment remain pending with native appearance."
+    "note": "The mapped shaft circle locates the tower, and the public approach faces the lower hillside plaza. The operator’s 218 m datum preserves its published 587 m tip elevation."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Profiles, exact facade seam positions and strut dimensions are visual reconstructions. The model covers the main tower and immediate approach.",
-    "The actual hill and its slope fitting remain outside the neutral-grade offline renders."
+    "The public deck elevations are the operator’s published values. The window cuts, shell controls, mast profiles and plaza detail are medium-fi reconstructions.",
+    "The asset covers the tower and public podium. The surrounding groves, roads and independent park buildings use the standard map."
   ],
   "qaCameras": [
     {
       "name": "hill-tower-oblique",
       "position": [
-        147,
-        182,
-        493
+        390,
+        187,
+        490
       ],
       "lookAt": [
         0,
-        178,
+        181,
         0
       ],
-      "fov": 43
+      "fov": 47
     },
     {
       "name": "public-pavilion",
       "position": [
-        24,
-        10,
-        93
+        -11.8,
+        0.5,
+        55.3
       ],
       "lookAt": [
-        0,
-        34,
-        6
+        -2,
+        2.4,
+        23
       ],
-      "fov": 58
+      "fov": 53
     },
     {
-      "name": "twisted-observation-bands",
+      "name": "stacked-observation-bands",
       "position": [
-        55,
-        175,
-        94
+        100,
+        176,
+        119
       ],
       "lookAt": [
         0,
-        159,
+        161,
         0
       ],
-      "fov": 42
+      "fov": 46
+    },
+    {
+      "name": "arrival-path",
+      "position": [
+        65,
+        23,
+        77
+      ],
+      "lookAt": [
+        -23,
+        3.1,
+        19
+      ],
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -139,27 +170,45 @@
     "errorMeters": 5,
     "surfaces": {
       "concrete": {
-        "slot": "wall",
+        "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.72
+        "roughness": 0.88
       },
-      "roof": {
-        "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.81
+      "cladding": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.1
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.33,
-        "roughness": 0.54
+        "roughness": 0.55,
+        "metallic": 0.26
+      },
+      "paving": {
+        "slot": "roof",
+        "graph": "stone_travertine",
+        "roughness": 0.82
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.82
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#ffffff",
-        "name": "Opaque tinted tower glazing",
-        "roughness": 0.37,
-        "metallic": 0.26
+        "localRef": "palette:#455a70",
+        "name": "Recessed blue-gray tower glazing",
+        "roughness": 0.36,
+        "metallic": 0.18
+      },
+      "foyer": {
+        "slot": "window",
+        "localRef": "palette:#50636d",
+        "name": "Charcoal glass podium",
+        "roughness": 0.38,
+        "metallic": 0.17
       }
     },
     "authoredLevels": {
@@ -167,27 +216,45 @@
         "export": "buildDistrict",
         "surfaces": {
           "concrete": {
-            "slot": "wall",
+            "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.72
+            "roughness": 0.88
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.81
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.33,
-            "roughness": 0.54
+            "roughness": 0.55,
+            "metallic": 0.26
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "stone_travertine",
+            "roughness": 0.82
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "name": "Opaque tinted tower glazing",
-            "roughness": 0.37,
-            "metallic": 0.26
+            "localRef": "palette:#455a70",
+            "name": "Recessed blue-gray tower glazing",
+            "roughness": 0.36,
+            "metallic": 0.18
+          },
+          "foyer": {
+            "slot": "window",
+            "localRef": "palette:#50636d",
+            "name": "Charcoal glass podium",
+            "roughness": 0.38,
+            "metallic": 0.17
           }
         },
         "errorMeters": 2.2
@@ -196,27 +263,45 @@
         "export": "buildStreet",
         "surfaces": {
           "concrete": {
-            "slot": "wall",
+            "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.72
+            "roughness": 0.88
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.81
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.33,
-            "roughness": 0.54
+            "roughness": 0.55,
+            "metallic": 0.26
+          },
+          "paving": {
+            "slot": "roof",
+            "graph": "stone_travertine",
+            "roughness": 0.82
+          },
+          "wood": {
+            "slot": "trim",
+            "graph": "wood_plain",
+            "roughness": 0.82
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "name": "Opaque tinted tower glazing",
-            "roughness": 0.37,
-            "metallic": 0.26
+            "localRef": "palette:#455a70",
+            "name": "Recessed blue-gray tower glazing",
+            "roughness": 0.36,
+            "metallic": 0.18
+          },
+          "foyer": {
+            "slot": "window",
+            "localRef": "palette:#50636d",
+            "name": "Charcoal glass podium",
+            "roughness": 0.38,
+            "metallic": 0.17
           }
         },
         "errorMeters": 1.2
@@ -227,10 +312,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2080,
-    "vertices": 4144,
-    "materials": 4,
-    "bytes": 176932,
-    "sha256": "sha256:9c063aa930e96380a7e90bdb3492856fb70153e57fa62d548d6baba48024c692"
+    "triangles": 12764,
+    "vertices": 25364,
+    "materials": 7,
+    "bytes": 1070380,
+    "sha256": "sha256:073ebab299753c00324f6395612c9f31371968e0e31e6e9487b81bba8bea3409"
   }
 }

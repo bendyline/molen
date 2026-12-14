@@ -6,40 +6,47 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 28.2283444,
-    "latitude": -25.7562194
+    "longitude": 28.228421688079862,
+    "latitude": -25.756493301849172
   },
-  "visualBrief": "Angular concrete art galleries, a high faceted gallery vault and a skybridge with geometric perforated screens across Lynnwood Road.",
+  "visualBrief": "Faceted concrete Mapungubwe vault with low gallery wings, a shweshwe-patterned bridge across Lynnwood Road and a pointed canopy over the Hatfield Art Square stair.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z runs from the south gallery over Lynnwood Road toward the north campus."
+    "origin": "Grade below the South Campus bridge portal",
+    "note": "Local +Z follows the fitted northwest axis of the Bridge Gallery from the South Campus over Lynnwood Road to the Hatfield Campus."
   },
   "sourceFacts": {
     "opened": 2019,
-    "documentedAreaSquareMeters": 12989
+    "documentedAreaSquareMeters": 12989,
+    "architecturalHeightMeters": 17.65,
+    "heightBasis": "The published east elevation, scaled to the surveyed length of the enclosed Bridge Gallery.",
+    "bridgeGalleryMeters": 35.5,
+    "bridgeDeckWidthMeters": 17.8
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale exterior from the published architect plan and east elevation, independent mapped envelope and aerial bridge trace.",
   "referencePages": [
     "https://maaa.co.za/javett-art-centre-at-up/",
     "https://www.up.ac.za/research-matters/news/javett-now-open-public-0",
     "https://www.archdaily.com/933065/javett-art-centre-mathews-plus-associates-architects",
     "https://maaa.co.za/wp-content/uploads/2019/09/Leading-Architecture-August-September-2019-Javett-Art-Centre-at-UP.pdf#page=2",
     "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15394",
-    "https://whc.unesco.org/en/list/1676/maps/"
+    "https://www.openstreetmap.org/way/776974434",
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      28.2283444,
-      -25.7562194
+      28.228421688079862,
+      -25.756493301849172
     ],
-    "heading": 3.141592653589793,
+    "heading": 3.377616039987097,
     "groundModelY": 0,
-    "source": "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15394",
+    "source": "https://www.openstreetmap.org/way/776974434",
     "sourceDocument": "site-reference.json",
-    "note": "The Artefacts architectural inventory locates the building and publishes the site plan. Architect and venue identify the bridge crossing between the South and Hatfield campuses. The northward bridge extent, grade and lane clearance are unverified."
+    "note": "The architect plan and aerial tie the gallery roof and doors to Museum Square. The measured bridge axis leads northwest to the raised Art Square and Tukkielaan.",
+    "datum": "sea-level",
+    "elevation": 1366.35
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,109 +61,125 @@
           "gallery": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "metallic": 0,
             "roughness": 0.88
           },
           "screen": {
-            "graph": "concrete_plain",
+            "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0,
-            "roughness": 0.79
+            "roughness": 0.63,
+            "metallic": 0.28
           },
-          "floor": {
-            "graph": "stone_travertine",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.86
+          "brick": {
+            "graph": "brick_flemish",
+            "slot": "wall",
+            "roughness": 0.93
           },
           "roof": {
             "graph": "membrane",
             "slot": "roof",
-            "metallic": 0,
             "roughness": 0.84
           },
           "glazing": {
-            "localRef": "palette:#ffffff",
-            "name": "gallery glass",
+            "localRef": "palette:#66858c",
+            "name": "Steel-blue gallery glazing",
             "slot": "window",
             "metallic": 0.11,
-            "roughness": 0.24
+            "roughness": 0.37
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Architectural height is scaled from the published east elevation. The museums’ interiors and neighboring campus buildings remain independent.",
+    "Clay-toned paved areas and the light steel screen motifs are represented at medium-fi. The road and grade use the retained native terrain."
   ],
   "qaCameras": [
     {
-      "name": "bridge-and-galleries",
+      "name": "bridge-and-both-campuses",
       "position": [
-        87,
-        40,
-        104
+        116,
+        71.65,
+        96
       ],
       "lookAt": [
-        0,
-        9,
-        10
+        -9,
+        6.65,
+        -1
       ],
       "fov": 49
     },
     {
       "name": "perforated-bridge-screen",
       "position": [
-        33,
-        5,
-        37
+        49,
+        4.25,
+        38
       ],
       "lookAt": [
         0,
-        9,
-        29
+        7.75,
+        22
       ],
-      "fov": 64
+      "fov": 58
     },
     {
-      "name": "faceted-vault-and-roof",
+      "name": "mapungubwe-vault-and-museum-square",
       "position": [
-        -52,
-        65,
-        -71
+        -60,
+        6.95,
+        -48
       ],
       "lookAt": [
-        0,
-        10,
-        9
+        -23,
+        7.25,
+        -21
       ],
-      "fov": 51
+      "fov": 52
+    },
+    {
+      "name": "art-square-and-north-landing",
+      "position": [
+        -22,
+        5.35,
+        74
+      ],
+      "lookAt": [
+        -3,
+        7.05,
+        51
+      ],
+      "fov": 55
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    75,
-    26.399999618530273,
-    108
+    64.10999870300293,
+    17.649999618530273,
+    124.77000045776367
   ],
   "actualBounds": {
     "min": [
-      -36,
+      -38.599998474121094,
       0,
-      -42
+      -64.76000213623047
     ],
     "max": [
-      39,
-      26.399999618530273,
-      66
+      25.510000228881836,
+      17.649999618530273,
+      60.0099983215332
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
@@ -168,21 +191,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_travertine",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4248,
-    "vertices": 11710,
+    "triangles": 9943,
+    "vertices": 19931,
     "materials": 5,
-    "bytes": 475712,
-    "sha256": "sha256:3bdd3b4a8d0639bb4d9d3e3e5b09de50e3eecd6cfe071b26c5268b941d15ffbb"
+    "bytes": 840072,
+    "sha256": "sha256:3027982d328e263de681320cc4e4af3ae1750fe80e5a8b69ef4a5b9da0584306"
   }
 }

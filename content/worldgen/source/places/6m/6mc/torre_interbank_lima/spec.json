@@ -12,8 +12,8 @@
   "visualBrief": "A curved titanium-screened tower leans over a heavy stone podium beside a low, glazed wing and its cantilevered cube.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces west toward the Paseo de la República interchange and follows the direction of the tower’s lean.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +X is geographic south along the main screen. Local +Z is west toward the Vía Expresa.",
+    "origin": "First-floor arrival datum, 8 m above the expressway."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 88,
@@ -23,29 +23,34 @@
     "publicOwnerReportedTiltMeters": 5,
     "contractorReportedFloorOffsetMeters": 3.4,
     "projectedCubeSideMeters": 16,
-    "opening": "2001-01-30"
+    "opening": "2001-01-30",
+    "firstFloorAboveExpresswayMeters": 8,
+    "helipadDiameterMeters": 20,
+    "helipadHeightAboveRoofMeters": 10
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
     "https://hollein.com/eng/Architecture/Typology/office-commercial-buildings/Torre-Interbank",
-    "https://ifs.com.pe/web/guest/blog/sala-de-prensa/25-anos-torre-interbank-icono-arquitectonico",
+    "https://interbank.pe/blog/sala-de-prensa/25-anos-torre-interbank-icono-arquitectonico",
     "https://www.cosapi.com.pe/Upload/boletin/archivo/cuadrilla121-1999.pdf#page=12",
+    "https://www.cosapi.com.pe/Upload/boletin/archivo/cuadrilla_126-baja.pdf#page=11",
     "https://ramirodelcarpio.com/intercorp-corporate-exteriors",
     "https://www.corrientealterna.edu.pe/sites/default/files/brochure/Fundamentos%20del%20dibujo%202025.pdf#page=3",
     "https://www.wikidata.org/wiki/Q5818145",
-    "https://whc.unesco.org/en/list/0500/maps/"
+    "https://build.protomaps.com/20261208.pmtiles",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -77.0227,
       -12.08945
     ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q5818145",
+    "source": "https://hollein.com/eng/Architecture/Typology/office-commercial-buildings/Torre-Interbank",
     "sourceDocument": "site-reference.json",
-    "note": "The named tower point is recorded on Wikidata Q5818145. Hollein aligns the curved facade with the Paseo de la República loop, and Cosapi describes the tower leaning toward the expressway. The public vicinity map locates the tower east of that road. The draft fixes a nominal westward heading. Exact pod­ium wall alignment, access grade and roadway offsets await native verification."
+    "note": "Eight z15 mapped components fix the parcel fit. The estimated first-floor datum is 132.5 m above sea level and follows the separate Villarán and Vía Expresa levels documented by Cosapi."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -92,87 +97,88 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The model shows the visible 2001 headquarters complex with its metal screen, stone podium, glazed wing and roof landing platform.",
-    "The tower reaches the owner’s published 88 m and uses its reported 5 m facade lean. The architect rounds the height to 90 m. Cosapi’s construction-period floor offset uses a different reference and totals 3.40 m. Plan dimensions, screen density and podium details are approximate."
+    "The visible exterior includes the curved screen and caps, linked wing and cube, Villarán lobby and photographed stone retaining walls. Interior and below-grade building areas are outside the model.",
+    "The 88 m helipad is measured above first-floor level. The office body uses Cosapi’s 3.4 m floor shift and the screen approximates the owner’s 5 m outline lean.",
+    "The absolute plaza datum is inferred from independent 30 m bare-earth samples. The surveyed relationship used in the model is Cosapi’s 8 m datum difference between the expressway and first floor."
   ],
   "qaCameras": [
     {
       "name": "expressway-curve",
       "position": [
-        60,
-        56,
-        129
+        138,
+        40,
+        70
       ],
       "lookAt": [
-        5,
-        37,
-        0
+        1,
+        38,
+        6
       ],
       "fov": 45
     },
     {
-      "name": "tilt-profile",
+      "name": "villaran-arrival",
       "position": [
-        123,
-        61,
-        42
+        -57,
+        10,
+        27
       ],
       "lookAt": [
-        7,
-        42,
-        -3
+        -10,
+        11,
+        15
       ],
-      "fov": 44
+      "fov": 47
     },
     {
       "name": "cantilever-and-podium",
       "position": [
-        77,
-        10,
-        46
+        70,
+        13,
+        -58
       ],
       "lookAt": [
-        15,
-        20,
-        -5
+        11,
+        17,
+        -24
       ],
-      "fov": 58
+      "fov": 50
     },
     {
-      "name": "landing-platform",
+      "name": "circular-landing-platform",
       "position": [
-        -68,
-        122,
-        -84
+        55,
+        116,
+        -92
       ],
       "lookAt": [
-        6,
-        46,
-        -4
+        4,
+        61,
+        7
       ],
-      "fov": 52
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    70.65999984741211,
-    88,
-    53.235008239746094
+    53.19999885559082,
+    96,
+    98.86502075195312
   ],
   "actualBounds": {
     "min": [
-      -23.84000015258789,
-      0,
-      -30.795000076293945
+      -24.899999618530273,
+      -8,
+      -44
     ],
     "max": [
-      46.81999969482422,
+      28.299999237060547,
       88,
-      22.44000816345215
+      54.865020751953125
     ]
   },
   "sharedSurfaces": [
@@ -198,10 +204,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4360,
-    "vertices": 8696,
+    "triangles": 5254,
+    "vertices": 10778,
     "materials": 5,
-    "bytes": 368600,
-    "sha256": "sha256:d40ed2c1352b4f51353aa674fa61043a73904475db77c2d5eb7d5bcca9bd1161"
+    "bytes": 454276,
+    "sha256": "sha256:fc1cfeed4306661f2bbc159ecd2f1996afbd8768cbb46938d9873b379720c6ee"
   }
 }

@@ -6,15 +6,15 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 120.248903,
-    "latitude": 30.239841
+    "longitude": 120.24878328374061,
+    "latitude": 30.239688945154917
   },
-  "visualBrief": "Rounded rectangular glazed tower, gently tapering upper envelope and eight continuous curved exterior columns.",
+  "visualBrief": "Blue-gray glazed office tower with two rounded outward sweeps, eight champagne aluminum ribbons, and a four-sided glazed public lobby.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the modeled office lobby. The signed frontage is unknown."
+    "origin": "Center of the level public lobby at the local scene grade",
+    "note": "Local +Z faces the southeast plaza beside Yingfeng Road exit D. The four glazed lobby faces follow the site plan’s aligned axes."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 280,
@@ -29,18 +29,21 @@
     "https://www.skyscrapercenter.com/building/hangzhou-wangchao-center/32891",
     "https://en.wikipedia.org/wiki/Hangzhou_Wangchao_Center",
     "https://www.scraperbase.com/x/China/Hangzhou/Hangzhou_Wangchao_Center",
-    "https://whc.unesco.org/en/list/1443/maps/"
+    "https://whc.unesco.org/en/list/1443/maps/",
+    "https://www.gooood.cn/hangzhou-wangchao-center-china-by-som.htm",
+    "https://tidenews.com.cn/tmh_news.html?id=67cf7e54058d1200010956e3"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      120.248903,
-      30.239841
+      120.24878328374061,
+      30.239688945154917
     ],
+    "heading": -0.5008926246711392,
     "groundModelY": 0,
-    "source": "https://www.scraperbase.com/x/China/Hangzhou/Hangzhou_Wangchao_Center",
+    "source": "https://www.som.com/projects/one-century/",
     "sourceDocument": "site-reference.json",
-    "note": "Scraperbase’s tower point and a published reference approximately 14 m to the south identify the stand-alone tower. The draft excludes the distinct twin-tower Hangzhou Century Center site. Native polygon, orientation and street-level grade remain open."
+    "note": "The finished 280 m tower follows the 46.96 × 48.79 m native footprint. The plaza, metro entrances and separate 10-story companion building remain in their mapped relationships."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -56,19 +59,19 @@
             "graph": "metal_painted",
             "slot": "wall",
             "metallic": 0.23,
-            "roughness": 0.63
+            "roughness": 0.55
           },
           "divisions": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.28,
-            "roughness": 0.59
+            "metallic": 0.25,
+            "roughness": 0.57
           },
           "plinth": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.81
           },
           "roof": {
             "graph": "membrane",
@@ -80,18 +83,79 @@
             "localRef": "palette:#ffffff",
             "name": "Wangchao planar glazing",
             "slot": "window",
-            "metallic": 0.19,
-            "roughness": 0.25
+            "metallic": 0.22,
+            "roughness": 0.28
+          },
+          "lobby": {
+            "localRef": "palette:#edf5ff",
+            "name": "Wangchao clear lobby glazing",
+            "slot": "window",
+            "metallic": 0.15,
+            "roughness": 0.23,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.94,
+              0.98,
+              1,
+              0.39
+            ]
           }
         }
+      }
+    },
+    "surfaces": {
+      "columns": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "metallic": 0.23,
+        "roughness": 0.55
+      },
+      "divisions": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.25,
+        "roughness": 0.57
+      },
+      "plinth": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.81
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Wangchao planar glazing",
+        "slot": "window",
+        "metallic": 0.22,
+        "roughness": 0.28
+      },
+      "lobby": {
+        "localRef": "palette:#edf5ff",
+        "name": "Wangchao clear lobby glazing",
+        "slot": "window",
+        "metallic": 0.15,
+        "roughness": 0.23,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.94,
+          0.98,
+          1,
+          0.39
+        ]
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "approved-preview",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Medium-fi exterior. The lobby shell and visible travertine treatment approximate the completed photographs.",
+    "The local site datum sets the entrances flush with the adjacent plaza."
   ],
   "qaCameras": [
     {
@@ -141,20 +205,20 @@
     "optimize": false
   },
   "size": [
-    56.5533332824707,
+    55.439998626708984,
     280,
-    51.60000038146973
+    57.06999969482422
   ],
   "actualBounds": {
     "min": [
-      -28.053333282470703,
+      -27.719999313354492,
       0,
-      -24.700000762939453
+      -28.53499984741211
     ],
     "max": [
-      28.5,
+      27.719999313354492,
       280,
-      26.899999618530273
+      28.53499984741211
     ]
   },
   "sharedSurfaces": [
@@ -180,10 +244,10 @@
     }
   ],
   "mesh": {
-    "triangles": 14628,
-    "vertices": 29304,
-    "materials": 5,
-    "bytes": 1233728,
-    "sha256": "sha256:c46a8b405178fa86a2a48a7e8f3eea2f71aab3757482a0c76d97b29f69619c13"
+    "triangles": 15756,
+    "vertices": 31616,
+    "materials": 6,
+    "bytes": 1330888,
+    "sha256": "sha256:88b2a2a635faefa16e5f3b8afd630e32e56e7dbb378e48074189a767f12baf9a"
   }
 }

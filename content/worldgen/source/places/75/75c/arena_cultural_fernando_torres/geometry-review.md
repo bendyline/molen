@@ -1,14 +1,18 @@
 # Arena Cultural Fernando Torres geometry review
 
-Inspected the complete venue, blue approach at eye height, shell and annexes from behind, and the stepped plaza from the side. Refined the front doorway recess and removed an overlapping grade plane so the entry treads show in the final renders. The distinct curved canopy and contrasting blue frontage survive all tiers. The views were rendered with CPU triangle depth, vertex colors and embedded material factors. Packed shared surfaces and native Earth placement await browser review.
+Reviewed the existing exterior and public entrance on December 11, 2026. The renewed venue has a faceted white upper hall, cobalt lower panels, two exposed blue egress flights and a shallow roof enclosed by a white parapet. The detached blue-and-white entrance portal faces the paved Parque Madureira approach beside its low ticket office.
 
-| Model or evidence | Review result |
-| --- | --- |
-| Master | 1,772 triangles. Model extents 63.80 × 14.12 × 54.30 m in X × Y × Z. Deterministic rebuild verified SHA-256 `bfdf500d93845f3e7103901de0eb0a9a54762e996bc9c48e089526b23c4ad0b9`. |
-| Imported model | CLI import and file hash verification passed. SHA-256 `b514bc76c4932ddcea236d4c39d7904b8923b48f8e72aaa78bfe8835afc66dde`. |
-| Authored skyline and district | 304 and 1,424 triangles. Both passed geometry validation and visual inspection. |
-| Street and closeup | Street has 1,772 triangles at 7 draws. SHA-256 `1a06de8561d509b8b3154c3a56e949a24e23f8efe52c126fba3d3c85fce85db4`. Closeup has 1,772 triangles at 7 draws. SHA-256 `1a06de8561d509b8b3154c3a56e949a24e23f8efe52c126fba3d3c85fce85db4`. |
-| Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
-| [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `e86cb847eeb35bd108c76912229018515a142cce0e15dbb72742e19b5464bec7`. |
+The exact mapped arena and gate-side annex supply the two replacement outlines. Aerial and 2024 photographic references locate the exterior portal and stairs. Municipal 2019 bare-earth LiDAR supports the 17.80 m model datum, public threshold and local apron adjustments. Roof height and the portal dimensions are photographed estimates.
 
-The OSM-derived arena center is supported by two geotagged entrance photographs taken from the southeast. Their camera headings toward the building are 311.7° and 306.2°. The reciprocal bearings support the signed draft, while the surveyed facade and adjacent ground remain pending. The standard-viewer tile 15/12438/18522 is absent from the local cache. Exact entrance line and grade remain pending.
+Five settled World Explorer poses verify the building and park context, post-renovation façade, public gate, roof and rear facets, and main sill. The final two close views show the raised pavement at the gate and foyer against the drawn native ground. The pale plaster and saturated cobalt panels follow the 2024 exterior photographs. The semantic audit confirms that 205 independent buildings and 675 transport lines remain native.
+
+| Geometry | Triangles | SHA-256 |
+| --- | ---: | --- |
+| Source | 1,193 | `sha256:c14ad4ffa4ad5bd11961c7af726f860ea8d64e0fd226109159eeba55365df9e2` |
+| Imported | 1,193 | `sha256:378000c1e5a169723cff933ac025e97bd807b68ad235b5ed7c3d4df25c4c34b8` |
+| skyline | 283 | `sha256:862811dcb1cc6d16ed7185754779b6475c81d133ad1cc1523371f0b64e5806e4` |
+| district | 1,049 | `sha256:e2f2102dbacde404037067a4dfaeb183e9a60146de91c15a9d258ca369a409f2` |
+| street | 1,193 | `sha256:6cfbe7410a45156ce71dfc55e8081c2f0414b037f5ff7b52198c5e7bf2ab4465` |
+| closeup | 1,193 | `sha256:6cfbe7410a45156ce71dfc55e8081c2f0414b037f5ff7b52198c5e7bf2ab4465` |
+
+The targeted generator, canonical asset and four runtime detail levels, scene schema and 30-tick simulation passed. See the [native placement review](native-placement-review.json), [credited references](reference-rights/sources.json) and [summary preview](preview.png).

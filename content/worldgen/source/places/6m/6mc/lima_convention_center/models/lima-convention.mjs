@@ -1,5 +1,9 @@
-/** Exposed concrete halls with a north plaza, stepped terraces and a glazed convention room. */
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/** Board-formed concrete halls, a civic passage and the glazed plenary room. */
+import {
+  beam,
+  normalFor,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import {
   box,
   quad,
@@ -11,24 +15,31 @@ export const surfaces = {
   wall: { graph: 'concrete_plain', slot: 'wall', roughness: 0.9, metallic: 0 },
   roof: { graph: 'membrane', slot: 'roof', roughness: 0.85, metallic: 0 },
   rail: { graph: 'metal_painted', slot: 'trim', roughness: 0.48, metallic: 0.14 },
-  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.36, metallic: 0.15 },
+  terrace: { graph: 'stone_limestone', slot: 'foundation', roughness: 0.89, metallic: 0 },
+  glass: { localRef: 'palette:#e1ece7', slot: 'window', roughness: 0.36, metallic: 0.13 },
   clear: {
-    localRef: 'palette:#ffffff',
+    localRef: 'palette:#c9d8d2',
     slot: 'window',
     roughness: 0.32,
-    metallic: 0,
+    metallic: 0.14,
     alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.69],
+    baseColorFactor: [0.93, 0.98, 0.96, 0.75],
+    doubleSided: true,
   },
+  grass: { localRef: 'palette:#516141', slot: 'roof', roughness: 0.9, metallic: 0 },
 };
 
-const concrete = [0.674, 0.671, 0.632];
-const pale = [0.803, 0.794, 0.734];
-const paving = [0.641, 0.633, 0.592];
-const roof = [0.623, 0.632, 0.604];
-const window = [0.209, 0.34, 0.365];
-const steel = [0.372, 0.429, 0.418];
-const leaves = [0.313, 0.4, 0.283];
+const concrete = rgb('c2baac');
+const pale = rgb('d1cbbe');
+const paving = rgb('aaa7a0');
+const roof = rgb('626961');
+const window = rgb('a0b2ab');
+const steel = rgb('a5aeaa');
+const leaves = rgb('56684d');
+const chevron = rgb('879e93');
+const frit = rgb('a3b8aa');
+const lobbyGlass = rgb('516664');
+const railSign = rgb('f1f2e9');
 const tint = (c, s) => c.map((v) => v * s);
 
 function wallPanel(out, points, slot, color) {
@@ -42,7 +53,7 @@ function glazing(out, x0, x1, z0, z1, y0, y1, tier, upper) {
     [x1, z0],
     [x0, z0],
   ];
-  const glass = upper && tier !== 'skyline' ? 'clear' : 'glass';
+  const glass = upper ? 'clear' : 'glass';
   const points = ([x, z], y) => [x, y, z];
   for (let k = 0; k < sizes.length; k++) {
     const a = sizes[k],
@@ -50,7 +61,7 @@ function glazing(out, x0, x1, z0, z1, y0, y1, tier, upper) {
     const span = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const count = Math.max(
       1,
-      Math.round(span / (tier === 'master' ? 4.1 : tier === 'district' ? 8.1 : 100)),
+      Math.round(span / (tier === 'master' ? 2.8 : tier === 'district' ? 14 : 100)),
     );
     const between = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     for (let i = 0; i < count; i++) {
@@ -60,15 +71,16 @@ function glazing(out, x0, x1, z0, z1, y0, y1, tier, upper) {
         out,
         [points(p, y0), points(q, y0), points(q, y1), points(p, y1)],
         glass,
-        tint(window, 0.94 + (i % 7) * 0.035),
+        tint(upper ? window : lobbyGlass, 0.95 + (i % 7) * 0.024),
       );
       if (tier === 'skyline') continue;
       box(out, 'rail', [p[0] - 0.08, y0, p[1] - 0.08], [p[0] + 0.08, y1, p[1] + 0.08], steel);
     }
   }
   if (tier === 'skyline') return;
-  for (let i = 1; i < 3; i++) {
-    const y = y0 + (i * (y1 - y0)) / 3;
+  const rails = tier === 'master' ? 3 : 2;
+  for (let i = 1; i < rails; i++) {
+    const y = y0 + (i * (y1 - y0)) / rails;
     for (const z of [z0, z1])
       box(out, 'rail', [x0, y, z - 0.075], [x1, y + 0.09, z + 0.075], steel);
     for (const x of [x0, x1])
@@ -79,7 +91,7 @@ function glazing(out, x0, x1, z0, z1, y0, y1, tier, upper) {
 function hall(out, [x0, y0, z0, x1, y1, z1], tier, color) {
   box(out, 'wall', [x0, y0, z0], [x1, y1, z1], color);
   if (tier === 'skyline') return;
-  const strips = tier === 'master' ? 3 : 2;
+  const strips = tier === 'master' ? 2 : 1;
   for (let i = 1; i <= strips; i++) {
     const y = y0 + (y1 - y0) * (i / (strips + 1));
     for (const z of [z0, z1])
@@ -93,69 +105,279 @@ function hall(out, [x0, y0, z0, x1, y1, z1], tier, color) {
   }
 }
 
-function terrace(out, tier) {
-  const flights = [
-    [-43, -30, 10.46, 16.32, 16.4, 29.4],
-    [-29.7, -16.2, 16.32, 22.58, 10.5, 27.3],
-    [-15.9, -3, 22.58, 29.26, 3.6, 20.5],
-  ];
-  for (const [x0, x1, y0, y1, z0, z1] of flights) {
-    const rows = tier === 'master' ? 13 : tier === 'district' ? 7 : 3;
-    const dx = (x1 - x0) / rows;
-    for (let i = 0; i < rows; i++) {
-      const x = x0 + i * dx;
-      const y = y0 + ((y1 - y0) * (i + 1)) / rows;
-      box(out, 'wall', [x, y0 - 0.82, z0], [x + dx, y, z1], tint(concrete, 0.95 + i * 0.007));
+function stair(out, tier, x0, x1, z0, z1, y0, y1, count) {
+  const steps =
+    tier === 'master' ? count : tier === 'district' ? Math.min(count, 8) : Math.min(count, 2);
+  for (let i = 0; i < steps; i++) {
+    const a = x0 + ((x1 - x0) * i) / steps,
+      b = x0 + ((x1 - x0) * (i + 1)) / steps;
+    const y = y0 + ((y1 - y0) * (i + 1)) / steps;
+    box(
+      out,
+      'terrace',
+      [Math.min(a, b), Math.min(y0, y1) - 0.32, z0],
+      [Math.max(a, b), y, z1],
+      paving,
+    );
+  }
+  if (tier === 'skyline') return;
+  for (const z of [z0 + 0.13, z1 - 0.13]) {
+    beam(out, 'rail', [x0, y0 + 1.02, z], [x1, y1 + 1.02, z], 0.072, 0.073, steel);
+    for (const t of tier === 'master' ? [0.1, 0.44, 0.8, 0.97] : [0.1, 0.97]) {
+      const x = x0 + (x1 - x0) * t,
+        y = y0 + (y1 - y0) * t;
+      beam(out, 'rail', [x, y + 0.16, z], [x, y + 1.05, z], 0.055, 0.055, steel);
     }
+  }
+}
+
+function staircaseAndTerraces(out, tier) {
+  const plazas = [
+    [-65.8, -31.3, -52.4, -18.1, 16.1],
+    [-55.7, -32.0, -44.0, -17.5, 21.9],
+    [-44.0, -30.7, -33.7, -17.3, 27.5],
+    [-33.75, -31.8, -22.3, -17.25, 33.2],
+  ];
+  for (const [a, c, b, d, y] of plazas) {
+    box(out, 'wall', [a, y - 2.0, c], [b, y, d], concrete);
+    if (tier !== 'skyline') {
+      box(out, 'foundation', [a + 0.7, y, d - 2.15], [b - 0.8, y + 0.4, d - 0.65], concrete);
+      box(out, 'grass', [a + 0.83, y + 0.4, d - 2.02], [b - 0.93, y + 0.43, d - 0.78], leaves);
+    }
+  }
+  stair(out, tier, -64.0, -46.4, -34.8, -31.9, 16.12, 22.0, 32);
+  stair(out, tier, -51.2, -34.0, -30.7, -27.5, 21.91, 27.5, 32);
+  stair(out, tier, -39.2, -22.5, -23.3, -19.85, 27.5, 33.2, 32);
+  box(out, 'terrace', [-67.6, 0.15, -42.0], [-62.9, 0.28, -34.5], paving);
+  stair(out, tier, -65.1, -49.0, -39.7, -36.85, -0.85, 5.25, 31);
+  stair(out, tier, -20.2, -7.1, -37.2, -33.75, 0.01, 4.35, 25);
+  stair(out, tier, 11.0, 26.0, -33.9, -29.6, 15.7, 22.2, 35);
+}
+
+function entryWindows(out, tier) {
+  const y0 = 0.57,
+    y1 = 8.32;
+  for (const [a, b] of [
+    [-36.6, -23.9],
+    [23.8, 36.6],
+  ]) {
+    wallPanel(
+      out,
+      [
+        [50.05, y0, a],
+        [50.05, y0, b],
+        [50.05, y1, b],
+        [50.05, y1, a],
+      ].reverse(),
+      'glass',
+      window,
+    );
     if (tier === 'skyline') continue;
-    box(out, 'foundation', [x1 - 2.4, y1, z0 + 0.7], [x1 - 0.38, y1 + 0.48, z0 + 5.1], concrete);
-    box(out, 'roof', [x1 - 2.25, y1 + 0.48, z0 + 0.83], [x1 - 0.51, y1 + 0.62, z0 + 4.97], leaves);
+    const n = tier === 'master' ? 5 : 2;
+    for (let i = 0; i < n; i++) {
+      const z = a + ((b - a) * i) / n,
+        w = ((b - a) / n) * 0.55;
+      const x = 50.078;
+      const q = (dz, y) => [x, y, z + dz];
+      wallPanel(out, [q(0, y1), q(w, y1), q(w * 1.65, 4.4), q(w * 0.7, 4.4)], 'glass', frit);
+      wallPanel(out, [q(w * 0.7, 4.4), q(w * 1.65, 4.4), q(w, y0), q(0, y0)], 'glass', chevron);
+    }
+    const mullions = tier === 'master' ? 9 : 4;
+    for (let i = 0; i <= mullions; i++) {
+      const z = a + ((b - a) * i) / mullions;
+      beam(out, 'rail', [50.088, y0, z], [50.088, y1, z], 0.047, 0.047, steel);
+    }
+  }
+  for (const [a, b] of [
+    [-34, -23],
+    [23, 34],
+  ]) {
+    wallPanel(
+      out,
+      [
+        [41, 0.58, a],
+        [41, 8.22, a],
+        [41, 8.22, b],
+        [41, 0.58, b],
+      ],
+      'glass',
+      lobbyGlass,
+    );
+    if (tier === 'skyline') continue;
+    const center = (a + b) / 2;
+    for (const z of [center - 2.05, center, center + 2.05, a, b]) {
+      beam(out, 'rail', [41.03, 0.59, z], [41.03, 8.22, z], 0.105, 0.11, steel);
+    }
+    beam(out, 'rail', [41.03, 2.78, center - 2.05], [41.03, 2.78, center + 2.05], 0.1, 0.11, steel);
+    if (tier === 'master') {
+      for (const z of [center - 0.19, center + 0.19])
+        beam(out, 'rail', [41.08, 1.67, z], [41.08, 2.02, z], 0.045, 0.045, steel);
+    }
+  }
+}
+
+function grounds(out, tier) {
+  box(out, 'foundation', [-68.2, -1.55, -36.48], [49.97, 0.57, 36.58], paving);
+  box(out, 'terrace', [49.9, -0.98, -42.9], [61.7, -0.13, 41.45], paving);
+  box(out, 'terrace', [-68.3, -1.53, -42.5], [49.9, -0.06, -36.55], paving);
+  box(out, 'terrace', [-65, -1.23, 36.57], [49.82, -0.03, 40.4], paving);
+  stair(out, tier, 55.1, 49.88, -22.4, 22.7, -0.13, 0.57, 5);
+  const ramp = [
+    [55.1, -0.13, 23.05],
+    [55.1, -0.13, 24.96],
+    [49.88, 0.57, 24.96],
+    [49.88, 0.57, 23.05],
+  ];
+  wallPanel(out, ramp.reverse(), 'terrace', paving);
+  box(out, 'wall', [42.6, 0.54, -19.8], [49.99, 8.77, 20.1], pale);
+  if (tier !== 'skyline') {
+    for (const z of [-31.2, -16.1, 4, 20.0, 33.8]) {
+      box(out, 'foundation', [56.2, -0.13, z - 1.14], [58.5, 0.4, z + 1.14], concrete);
+      box(out, 'grass', [56.31, 0.4, z - 0.99], [58.37, 0.44, z + 0.99], leaves);
+    }
+  }
+  entryWindows(out, tier);
+}
+
+function upperHall(out, tier) {
+  const y = 34.75;
+  box(out, 'wall', [-50, 33.1, -36.62], [50, y, 36.62], concrete);
+  box(out, 'roof', [-50, 46.14, -36.64], [50, 47, 36.64], roof);
+  glazing(out, -49.96, 49.96, -36.61, 36.61, y, 46.15, tier, true);
+  for (const z of [-35.57, 35.57]) {
+    const count = tier === 'skyline' ? 4 : 8;
+    for (let i = 0; i < count; i++) {
+      const span = 94.96 / count,
+        a = -47.5 + i * span,
+        b = a + span;
+      const [ya, yb] = i % 2 === 0 ? [y + 0.25, 45.75] : [45.75, y + 0.25];
+      tube(out, 'rail', [a, ya, z], [b, yb, z], 0.3, steel, 4);
+    }
+  }
+  for (const x of [-49, 49]) {
+    const count = tier === 'skyline' ? 3 : 6;
+    for (let i = 0; i < count; i++) {
+      const span = 68.04 / count,
+        a = -34 + i * span,
+        b = a + span;
+      const [ya, yb] = i % 2 === 0 ? [y + 0.25, 45.75] : [45.75, y + 0.25];
+      tube(out, 'rail', [x, ya, a], [x, yb, b], 0.29, steel, 4);
+    }
+  }
+  if (tier === 'skyline') return;
+  if (tier === 'master') {
+    for (const x of [-36, -25, -14, 2, 13, 25, 36]) {
+      for (const z of [-15.5, -4.5, 6.0]) {
+        box(out, 'roof', [x - 0.65, 46.96, z - 0.74], [x + 0.65, 47, z + 0.74], pale);
+      }
+    }
+  }
+  const outlines = [
+    [
+      [0, 1],
+      [0, 0],
+      [0.67, 0],
+    ],
+    [
+      [0.76, 0.82],
+      [0.6, 1],
+      [0.3, 1],
+      [0.08, 0.78],
+      [0, 0.51],
+      [0.09, 0.21],
+      [0.3, 0],
+      [0.6, 0],
+      [0.76, 0.18],
+    ],
+    [
+      [0.76, 0.82],
+      [0.6, 1],
+      [0.3, 1],
+      [0.08, 0.78],
+      [0, 0.51],
+      [0.09, 0.21],
+      [0.3, 0],
+      [0.6, 0],
+      [0.76, 0.18],
+    ],
+  ];
+  for (let i = 0; i < outlines.length; i++) {
+    const points = outlines[i].map(([u, v]) => [
+      47.25 - i * 6.0 - u * 5.3,
+      37.1 + v * 7.04,
+      -36.67,
+    ]);
+    for (let j = 1; j < points.length; j++)
+      beam(out, 'rail', points[j - 1], points[j], 0.43, 0.25, railSign);
   }
 }
 
 function convention(out, tier) {
-  box(out, 'foundation', [-50, 0, -30], [50, 0.37, 30], paving);
-  box(out, 'foundation', [-48, 0.37, -29], [47, 2.2, -5], concrete);
+  grounds(out, tier);
   for (const [x, z] of [
-    [-44, 23],
-    [-26, 23],
-    [31, 23],
-    [44, 23],
-    [-45, -16],
-    [44, -18],
+    [-65, -31],
+    [-41, -30],
+    [21, -30],
+    [45, -35],
+    [-54, 28],
+    [-13, 28],
+    [33, 29],
+    [44, 32],
   ]) {
-    box(out, 'wall', [x - 0.85, 0.37, z - 0.84], [x + 0.85, 11.55, z + 0.84], concrete);
+    box(out, 'wall', [x - 1.0, 0.57, z - 0.88], [x + 1.0, 8.68, z + 0.88], concrete);
   }
-  glazing(out, -41, 42, -26, 14, 0.39, 10.38, tier, false);
-  hall(out, [-50, 10.38, 4, 49.9, 11.62, 30], tier, pale);
-  hall(out, [-50, 11.62, -30, -22.7, 26.94, 13.2], tier, tint(concrete, 1.014));
-  hall(out, [5.4, 11.62, -29.9, 50, 20.04, 30], tier, pale);
-  hall(out, [-23, 20.04, -30, 50, 29, 1.35], tier, concrete);
-  hall(out, [13.1, 20.04, 1.35, 50, 27.88, 24.65], tier, tint(concrete, 1.04));
-  hall(out, [-46, 27.05, -23.8, -20, 35.35, 8.3], tier, tint(concrete, 0.98));
-  hall(out, [-19.98, 29.1, -29.1, 49.65, 35.8, 5.2], tier, tint(concrete, 0.97));
-  hall(out, [20.87, 27.86, 14.2, 49.45, 35.86, 29.5], tier, pale);
-  glazing(out, -19.96, 13.2, -19.2, 3.8, 11.6, 20.02, tier, false);
-  glazing(out, -14, 20.8, 2.8, 12.1, 27.94, 34.96, tier, false);
-  terrace(out, tier);
-  const y = 35.85;
-  box(out, 'wall', [-48.55, 34.9, -29.7], [49.6, y, 29.65], concrete);
-  box(out, 'roof', [-49.5, 45.59, -29.9], [50, 47, 30], roof);
-  glazing(out, -48.75, 49.38, -29.4, 29.45, y, 45.61, tier, true);
-  for (const z of [-28.74, 28.8]) {
-    const panels = tier === 'skyline' ? 3 : 6;
-    for (let i = 0; i < panels; i++) {
-      const a = -47.4 + (i * 95.5) / panels,
-        b = -47.4 + ((i + 1) * 95.5) / panels;
-      const h0 = i % 2 === 0 ? y + 0.1 : 45.3;
-      const h1 = i % 2 === 0 ? 45.3 : y + 0.1;
-      tube(out, 'rail', [a, h0, z], [b, h1, z], 0.26, steel, 4);
+  glazing(out, -64, 35, 25.9, 36.1, 0.58, 8.65, tier, false);
+  glazing(out, 29, 45, -35.74, -26.1, 0.57, 8.6, tier, false);
+  glazing(out, -67, -25, -36.1, -26.0, 0.57, 8.63, tier, false);
+  for (const [b, color] of [
+    [[-68.1, 8.65, -36.64, 50, 15.45, 36.64], concrete],
+    [[-69.0, 15.46, 1.9, -50.03, 32.85, 36.64], concrete],
+    [[-54.6, 15.46, -36.65, -24.0, 31.5, -15.7], pale],
+    [[28.65, 15.46, -36.65, 50.0, 28.1, -14], concrete],
+    [[-51.4, 15.46, 10.0, 39.5, 33.1, 36.6], pale],
+    [[36.8, 15.46, -14.0, 50.0, 21.24, 21.14], pale],
+    [[46.0, 15.46, 28.0, 50.0, 26.0, 36.64], concrete],
+    [[-50, 29.23, -36.62, 50, 33.1, 36.64], concrete],
+  ])
+    hall(out, b, tier, color);
+  box(out, 'terrace', [-24.0, 15.42, -36.55], [28.65, 15.74, -10.5], paving);
+  box(out, 'wall', [-24, 15.75, -12.7], [28.66, 23.14, -10.5], concrete);
+  glazing(out, -17.8, 19.8, -12.73, -10.7, 15.79, 20.68, tier, false);
+  box(out, 'grass', [-19.5, 15.745, -31.1], [-1.8, 15.81, -14.77], leaves);
+  box(out, 'terrace', [40.4, 21.24, -15.0], [49.25, 21.45, 26.0], paving);
+  box(out, 'grass', [41, 21.45, 14.73], [48.8, 21.51, 23.6], leaves);
+  for (const [a, b] of [
+    [-64, -57],
+    [-43, -25],
+    [3, 22],
+  ]) {
+    for (const y of [10.2, 14.85, 19.46, 24.03, 28.52]) {
+      wallPanel(
+        out,
+        [
+          [a, y, 36.655],
+          [b, y, 36.655],
+          [b, y + 2.6, 36.655],
+          [a, y + 2.6, 36.655],
+        ],
+        'glass',
+        lobbyGlass,
+      );
     }
   }
-  if (tier === 'skyline') return;
-  for (const x of [-25, -7, 12, 30]) {
-    box(out, 'roof', [x, 46.85, -18.1], [x + 5.2, 46.99, -8.9], tint(roof, 0.79));
-  }
+  wallPanel(
+    out,
+    [
+      [-24, 30.58, -36.665],
+      [-24, 32.81, -36.665],
+      [28.66, 32.81, -36.665],
+      [28.66, 30.58, -36.665],
+    ],
+    'glass',
+    lobbyGlass,
+  );
+  staircaseAndTerraces(out, tier);
+  upperHall(out, tier);
 }
 
 export const buildMaster = (out) => convention(out, 'master');

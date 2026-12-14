@@ -3,29 +3,108 @@
   "category": "performing arts center",
   "module": "guotai-arts.mjs",
   "placementId": "chongqing.guotai.arts.center",
-  "mapIdentity": { "names": ["Cathay Arts Centre", "Guotai Artistic Center", "重庆国泰艺术中心"] },
-  "axis": "+Z faces the public footbridge and Hongyadong approach",
-  "anchor": [106.57349, 29.56285],
-  "heading": 2.728858573688219,
-  "headingBasis": "OpenStreetMap way 412612156 maps the center as Cathay Arts Centre. The long eastern edge from node 4139951950 to node 4139951951 establishes an approximately 23.65-degree-compass axis. The documented Hongyadong footbridge approach fixes its north-northeast sign.",
-  "brief": "Deep red and dark rectangular steel members cross in stacked tiers over a recessed glazed entrance. Long cantilevers and visible gaps carry the bracket-like form over the plaza.",
-  "facts": { "heightMeters": 51, "publishedPlotSquareMeters": 9600, "publishedGrossAreaSquareMeters": 36170, "openingYear": 2013 },
+  "mapIdentity": {
+    "names": [
+      "Cathay Arts Centre",
+      "Guotai Artistic Center",
+      "重庆国泰艺术中心"
+    ]
+  },
+  "axis": "Local +Z follows the red box runs toward Hongyadong.",
+  "anchor": [
+    106.57349,
+    29.56285
+  ],
+  "heading": 1.976,
+  "headingBasis": "Red structural tubes run along the aerial northeast to southwest axis. Local +Z is northeast. Local +X points northwest toward the sunken plaza.",
+  "brief": "Slender red box members interweave with dark transverse tiers around an open roof court. The lower theatre, glazed lift and terraced red museum portal meet separate public landings.",
+  "facts": {
+    "heightMeters": 51,
+    "publishedPlotSquareMeters": 9600,
+    "publishedGrossAreaSquareMeters": 36170,
+    "openingYear": 2013
+  },
   "limits": [
-    "The architect's documented 51 m height constrains the geometry. Individual beam lengths, openings and the roof dimensions are approximated from the built views.",
-    "The model includes the entrance platform and exterior staging only. The art museum and theatre interiors and adjoining streets remain outside the recipe.",
-    "The mapped edge and Hongyadong approach identify a signed north-northeast façade. Exact surveyed yaw and landings need native Earth review."
+    "Medium-fi exterior. Scene levels and individual steel-box lengths are reconstructed from the architect’s dimensions, mapped city relief and as-built visuals. The venue-side exterior approaches are included. The adjacent shopping development and raised links remain native. Interior rooms, temporary barriers and graphics are omitted."
   ],
   "cameras": [
-    { "name": "hongyadong-approach", "position": [91, 42, 137], "lookAt": [0, 20, 0], "fov": 52 },
-    { "name": "canopy-interlace", "position": [-60, 107, 108], "lookAt": [0, 22, 0], "fov": 51 },
-    { "name": "opposite-plaza", "position": [-85, 45, -126], "lookAt": [0, 20, 0], "fov": 51 },
-    { "name": "recessed-lobby", "position": [15, 5.4, 78], "lookAt": [0, 11, 25], "fov": 67 }
+    {
+      "name": "hongyadong-cantilevers",
+      "position": [
+        75,
+        73,
+        128
+      ],
+      "lookAt": [
+        0,
+        22,
+        25
+      ],
+      "fov": 49
+    },
+    {
+      "name": "east-theatre-apron",
+      "position": [
+        -57,
+        2.8,
+        4
+      ],
+      "lookAt": [
+        -34,
+        4.2,
+        3
+      ],
+      "fov": 54
+    },
+    {
+      "name": "east-lift-landing",
+      "position": [
+        -42,
+        12.25,
+        36.8
+      ],
+      "lookAt": [
+        -31.89,
+        11.65,
+        35.9
+      ],
+      "fov": 56
+    },
+    {
+      "name": "west-red-museum-portal",
+      "position": [
+        20,
+        9.65,
+        -77.5
+      ],
+      "lookAt": [
+        20,
+        16.7,
+        -48
+      ],
+      "fov": 67
+    },
+    {
+      "name": "roof-and-adjoining-plaza",
+      "position": [
+        111,
+        119,
+        -139
+      ],
+      "lookAt": [
+        1,
+        19,
+        1
+      ],
+      "fov": 53
+    }
   ],
-  "reviewGround": 180,
+  "reviewGround": 268.5,
   "terrain": {
-    "source": "Standard Terrarium z15/26084/13565",
-    "limit": "The local Terrarium and vector tiles were unavailable. Native grade, narrow street clearances and footbridge fit are unverified."
+    "source": "Dec 8, 2026 Protomaps and Mapzen Terrarium archives with independent GEDTM30 controls.",
+    "gradeBasis": "The raw terrain dips sharply below the building envelope. Short grade corrections recover the recorded theatre, lift, lower court and museum approaches."
   },
-  "mapSource": "https://www.openstreetmap.org/way/412612156",
-  "state": "draft"
+  "mapSource": "https://cadg.com.cn/cn/works/572/",
+  "state": "preview",
+  "placementReviewed": true
 }

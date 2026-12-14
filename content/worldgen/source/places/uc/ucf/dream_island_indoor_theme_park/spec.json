@@ -6,10 +6,10 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.676692,
-    "latitude": 55.69505
+    "longitude": 37.67669838,
+    "latitude": 55.69351622
   },
-  "visualBrief": "A long pale castle entrance with clustered slate-blue spires stands in front of an enormous low hall. Seven raised blue-glass skylights cover the public indoor streets.",
+  "visualBrief": "A warm limestone castle entrance with red hipped roofs and a square clock tower fronts an asymmetrical indoor hall. Seven blue skylights follow the promenade behind it.",
   "size": [
     425.47999572753906,
     80.5,
@@ -29,9 +29,9 @@
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X south along the entrance facade",
-    "front": "+Z roughly west toward the Andropov Avenue approach",
-    "origin": "Ground at the provisional indoor complex center"
+    "longitudinal": "+X south along the mapped castle facade",
+    "front": "+Z west toward the public forecourt",
+    "origin": "Design grade 300 m inboard of the midpoint of the mapped west facade"
   },
   "sourceFacts": {
     "openedYear": 2020,
@@ -77,26 +77,30 @@
     "https://archstr.ru/work/dreamisland-ext/",
     "https://www.interfax-russia.ru/realty/news/gigantskie-kupola-iz-stekla-nakroyut-park-razvlecheniy-v-nagatinskoy-poyme",
     "https://blog.idn500.ru/obustroystvo-parkinga-ostrov-mechty/",
+    "https://commons.wikimedia.org/wiki/File:Dream_Island_amusement_park43.jpg",
+    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+    "https://www.openstreetmap.org/way/589096510",
     "https://en.wikipedia.org/wiki/Dream_Island_(amusement_park)",
     "https://whc.unesco.org/en/statesparties/RU/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      37.676692,
-      55.69505
+      37.67669838,
+      55.69351622
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.6182466045047714,
+    "elevation": 125.95,
+    "datum": "sea-level",
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Dream_Island_(amusement_park)",
-    "note": "Published venue coordinate is a provisional hall center. Signed west orientation points the modeled castle toward the public approach from Andropov Avenue. The huge envelope and seven skylight centers require native polygon fitting and grade review."
+    "source": "https://www.openstreetmap.org/way/589096510",
+    "note": "The west castle line and irregular indoor hall match the mapped building. The seven glazed modules follow observed positions behind the entry. The pools, waterfront and outdoor park use separate native context."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The indoor campus area and seven glazing volumes follow published facts. Overall building dimensions, turret sizes and skylight centers/profile are approximations from the published exterior and plan.",
-    "Only the castle exterior, indoor hall envelope and skylights are modeled. Rides, themed sets, branding, copyrighted character imagery and other park structures are outside the reconstruction.",
-    "Standard-viewer terrain tile 15/19813/10253 is absent from the local cache."
+    "Turret sizes, skylight radii and entrance levels are visual fits from the public exterior and native map.",
+    "The model covers the castle exterior, indoor hall envelope, public entry platform and skylights. The rest of the park uses the native map."
   ],
   "qaCameras": [
     {
@@ -104,40 +108,40 @@
       "position": [
         37,
         11,
-        317
+        362
       ],
       "lookAt": [
         0,
         24,
-        198
+        299
       ],
       "fov": 59
     },
     {
       "name": "glazed-roof-plan",
       "position": [
-        165,
+        -110,
         794,
-        236
+        115
       ],
       "lookAt": [
-        0,
+        -110,
         20,
-        6
+        57
       ],
       "fov": 51
     },
     {
       "name": "facade-and-dome-row",
       "position": [
-        258,
+        -175,
         133,
-        425
+        516
       ],
       "lookAt": [
-        0,
+        -35,
         31,
-        148
+        235
       ],
       "fov": 53
     }
