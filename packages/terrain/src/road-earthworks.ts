@@ -12,6 +12,7 @@
  * its end, and the carriageways of a divided road share one bench.
  */
 import { bridgeDeckHeightFn } from './bridge-profile';
+import { cappedReferenceGround, type TerrainGroundCaps } from './ground-caps';
 import { Heightfield } from './heightfield';
 import { terrainLinePath } from './line-path';
 import { pointInPolygon, polygonBounds } from './polygon';
@@ -138,6 +139,8 @@ export interface RoadEarthworksRequest {
   reach: number;
   /** The ends of the ways that carry the lines on without being graded (`roadOpenEnds`). */
   open?: Float64Array;
+  /** What the reference ground is held down to, where it is corrected (ground-caps.ts). */
+  caps?: TerrainGroundCaps;
 }
 
 export interface RoadEarthworkOptions {
@@ -1248,7 +1251,7 @@ export async function gradeRoadEarthworksRequest(
   const origin = terrainPyramidTileOrigin(pyramid, address);
   const tileSize = terrainPyramidTileSize(pyramid, address.level);
   const { reach } = request;
-  const ground = await roadReferenceGround(
+  const read = await roadReferenceGround(
     pyramid,
     load,
     [
@@ -1259,7 +1262,8 @@ export async function gradeRoadEarthworksRequest(
     ],
     request.referenceLevel,
   );
-  if (!ground) return heightfield;
+  if (!read) return heightfield;
+  const ground = cappedReferenceGround(read, request.caps);
   const water = roadEarthworkWater(request.water, origin, tileSize);
   const pass = beginRoadEarthworks(heightfield, ground, {
     surfaceResolution: request.surfaceResolution,

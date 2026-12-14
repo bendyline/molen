@@ -446,6 +446,11 @@ export {
   createTerrainElevationWorkerSource,
   installTerrainElevationWorker,
 } from './elevation-worker';
+export {
+  type TerrainGroundCaps,
+  type TerrainGroundCorrection,
+  terrainGroundCapsCorrection,
+} from './ground-caps';
 export { retireTerrainObjects } from './retire';
 export {
   createTerrainRoadGrading,

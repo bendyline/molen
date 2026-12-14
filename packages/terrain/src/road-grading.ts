@@ -18,6 +18,7 @@
  * profile along the way, and the depth reached at each portal is what `tunnelPortalGround` tells
  * the bores, so a bore starts where its road comes down.
  */
+import type { TerrainGroundCorrection } from './ground-caps';
 import type { Heightfield } from './heightfield';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
 import {
@@ -83,13 +84,16 @@ import {
 } from './tunnel-portals';
 
 type ReferenceBounds = readonly [number, number, number, number];
-type ElevationCorrection = (x: number, z: number, elevation: number) => number;
 
-/** Return a correction for the requested area, or undefined where the stock source is sufficient. */
+/**
+ * Return a correction for the requested area, or undefined where the stock source is sufficient.
+ * A tile whose correction is a function alone is graded on the main thread; one that carries its
+ * `caps` (ground-caps.ts) is graded by the source off it, as an uncorrected tile is.
+ */
 export type TerrainRoadGroundCorrection = (
   pyramid: TerrainPyramidDescriptor,
   bounds: ReferenceBounds,
-) => ElevationCorrection | undefined;
+) => TerrainGroundCorrection | undefined;
 
 export interface TerrainRoadGradingOptions {
   /** Road tiles; neighbors are read from it too (it should share the layer's decoded tiles). */
@@ -497,7 +501,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     source: TerrainPyramidHeightSource,
     bounds: ReferenceBounds,
     level: number,
-    correction?: ElevationCorrection,
+    correction?: TerrainGroundCorrection,
   ): Promise<((x: number, z: number) => number) | undefined> => {
     const ground = await roadReferenceGround(
       pyramid,
@@ -735,15 +739,20 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       });
     let result: RoadSeparationResult | undefined;
     const elsewhere = separator();
-    // The worker samples its own unmodified source. Use it where the reference is unchanged.
-    if (!correction && elsewhere?.gradeSeparations) {
+    // The worker samples its own source: it grades where the reference is unchanged, or changed
+    // by caps it is handed with the request (ground-caps.ts), not by a host's function.
+    const caps = correction?.caps;
+    if ((!correction || caps) && elsewhere?.gradeSeparations) {
       // Off the main thread where the source can: an interchange and what surrounds it is
       // tens of thousands of stations, 139 ms of each second of a flight over a city of
       // viaducts when taken here between frames.
       let answer: RoadSeparationResult | null | undefined;
       let failed = false;
       try {
-        answer = await elsewhere.gradeSeparations(request(), signal);
+        answer = await elsewhere.gradeSeparations(
+          caps ? { ...request(), caps } : request(),
+          signal,
+        );
       } catch {
         // Whoever was to grade it cannot: graded here, as without them.
         failed = true;
@@ -1271,7 +1280,9 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       const lakes = (
         around.find((tile) => tile.dx === 0 && tile.dz === 0)?.roads.water ?? []
       ).flatMap((feature) => feature.polygons ?? []);
-      if (!correction && source.gradeEarthworks) {
+      // As for bridges (see `solve`): a correction by caps goes with the request.
+      const caps = correction?.caps;
+      if ((!correction || caps) && source.gradeEarthworks) {
         // Off the main thread where the source can: a town tile's thousands of stations were
         // 4-9% of it in a low flight over a city, taken between frames a slice at a time.
         const reaching = lines.filter((line) =>
@@ -1289,6 +1300,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
             referenceLevel: referenceLevel(pyramid, address.level),
             reach,
             open: Float64Array.from(open),
+            ...(caps ? { caps } : {}),
           },
           signal,
         );

@@ -2,6 +2,7 @@
  * cuts behind a transferable worker boundary. Archive I/O stays on the host, including
  * synthetic/native archives; decoded caches stay here.
  */
+import type { TerrainGroundCaps } from './ground-caps';
 import {
   cutTerrainGroundRequest,
   type TerrainGroundCutRequest,
@@ -93,6 +94,7 @@ interface EarthworksMessage {
   referenceLevel: number;
   reach: number;
   open?: Float64Array;
+  caps?: TerrainGroundCaps;
 }
 type Request =
   | {

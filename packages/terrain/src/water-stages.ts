@@ -95,6 +95,7 @@
  * - Feature ids are not unique to one body (a multipolygon can hold several lakes), so a body is
  *   the polygons whose bounds touch, not the id.
  */
+import { terrainGroundCapsCorrection } from './ground-caps';
 import { Heightfield } from './heightfield';
 import type { TerrainPackageSemanticSource } from './package-client';
 import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
@@ -1089,8 +1090,9 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       if (filled.size === 0) return undefined;
       // The stream's frame to this pyramid's: both tile the same world.
       const scale = pyramid.rootSize / streamPyramid.rootSize;
-      const toX = (x: number): number => pyramid.origin[0] + (x - streamPyramid.origin[0]) * scale;
-      const toZ = (z: number): number => pyramid.origin[1] + (z - streamPyramid.origin[1]) * scale;
+      const from = streamPyramid.origin;
+      const toX = (x: number): number => pyramid.origin[0] + (x - from[0]) * scale;
+      const toZ = (z: number): number => pyramid.origin[1] + (z - from[1]) * scale;
       const box = [toX(bounds[0]), toZ(bounds[1]), toX(bounds[2]), toZ(bounds[3])];
       const spill = SPILL_CELLS * finestCell;
       const rise = BANK_RISE_CELLS * finestCell;
@@ -1103,18 +1105,18 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       const step = finestCell / 2;
       const pad = Math.ceil(reach / step) + 1;
       const lattice = latticeOver(box, step, pad);
-      const { x0, z0 } = lattice;
       const capped = terrainWaterBankCaps(lattice, near, spill, rise);
-      // A body near the box is a correction even where it caps nothing, as it always was: whether
-      // there is one decides where road grading reads its ground.
-      if (capped === undefined) return (_x, _z, elevation) => elevation;
-      const { c0, r0, cols, rows, caps } = capped;
-      return (x, z, elevation) => {
-        const c = Math.round((toX(x) - x0) / step) - c0;
-        const r = Math.round((toZ(z) - z0) / step) - r0;
-        if (c < 0 || r < 0 || c >= cols || r >= rows) return elevation;
-        return Math.min(elevation, caps[r * cols + c] as number);
-      };
+      if (capped === undefined) return undefined;
+      // As data, so road grading can hand the correction to the elevation worker (ground-caps.ts).
+      return terrainGroundCapsCorrection({
+        origin: [pyramid.origin[0], pyramid.origin[1]],
+        from: [from[0], from[1]],
+        scale,
+        x0: lattice.x0,
+        z0: lattice.z0,
+        step,
+        ...capped,
+      });
     },
     dispose() {
       disposed = true;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { type TerrainGroundCaps, terrainGroundCapsCorrection } from '../src/ground-caps';
 import { Heightfield } from '../src/heightfield';
 import type { TerrainPackageSemanticSource } from '../src/package-client';
 import type {
@@ -318,6 +319,14 @@ describe('createTerrainWaterStages', () => {
     expect(ground?.(1152, 876, 70.2)).toBeCloseTo(20, 3);
     expect(ground?.(1100, 876, 62)).toBeCloseTo(20, 3);
     expect(ground?.(1250, 1000, 20)).toBe(20);
+    // As data too, which road grading hands the elevation worker: read there, the same.
+    const caps = ground?.caps;
+    expect(caps).toBeDefined();
+    const crossed = terrainGroundCapsCorrection(structuredClone(caps) as TerrainGroundCaps);
+    for (let z = 760; z <= 1030; z += 3.7)
+      for (let x = 1015; x <= 1290; x += 4.3)
+        for (const elevation of [15, 20.5, 40, 70.2])
+          expect(crossed(x, z, elevation)).toBe(ground?.(x, z, elevation));
     expect(stages.correctReferenceGround(pyramid, [3000, 3000, 3200, 3200])).toBeUndefined();
   });
 
