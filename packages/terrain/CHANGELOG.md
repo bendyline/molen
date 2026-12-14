@@ -1,3 +1,26 @@
+## @bendyline/molen-terrain [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.23...@bendyline/molen-terrain@0.0.24) (2026-12-14)
+
+### Bug Fixes
+
+* Engine fixes and building rendering improvements ([680aa0b](https://github.com/bendyline/molen/commit/680aa0b2efb143ed409172bf58952d9d317ed765))
+* Improve aircraft HUD fit and Earth staging film ([31916a2](https://github.com/bendyline/molen/commit/31916a2cc09bbaa9cf6698815dfa944c8eb82b40))
+* Improve Earth driving and release flow ([767abfc](https://github.com/bendyline/molen/commit/767abfc48184f7df14014aa0a631d2d2027db267))
+* Improve sky and terrain rendering ([8a08aaa](https://github.com/bendyline/molen/commit/8a08aaabc5c0310a89af6aff38f94ace9ba10d87))
+* Perf improvements ([7142cc2](https://github.com/bendyline/molen/commit/7142cc295cb26f45111537004901824b113805a3))
+* Perf work ([7359ca2](https://github.com/bendyline/molen/commit/7359ca273056b7d61b3b81f9c46a29ab9a38084f))
+* Recover terrain reads and refresh missing detail ([c230567](https://github.com/bendyline/molen/commit/c230567f488f499b562c1a5304058ab8ea2de69e))
+* Stabilize terrain test and regen env types ([bb28e91](https://github.com/bendyline/molen/commit/bb28e9112a8c97c0cdcef7daf906481ffe580b76))
+* Tune water calmness, camera, and portal covers ([3569dab](https://github.com/bendyline/molen/commit/3569dab8c7593258374210975cc0fd4c0249c46a))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.17
+* **@bendyline/molen-pack:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-client:** upgraded to 0.0.23
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+
 ## @bendyline/molen-terrain [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.22...@bendyline/molen-terrain@0.0.23) (2026-12-11)
 
 ### Bug Fixes

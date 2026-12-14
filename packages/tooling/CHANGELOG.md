@@ -1,3 +1,25 @@
+## @bendyline/molen-tooling [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.23...@bendyline/molen-tooling@0.0.24) (2026-12-14)
+
+### Bug Fixes
+
+* Improve Earth driving and release flow ([767abfc](https://github.com/bendyline/molen/commit/767abfc48184f7df14014aa0a631d2d2027db267))
+* Improve sky and terrain rendering ([8a08aaa](https://github.com/bendyline/molen/commit/8a08aaabc5c0310a89af6aff38f94ace9ba10d87))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.25
+* **@bendyline/molen-client:** upgraded to 0.0.23
+* **@bendyline/molen-figures:** upgraded to 0.0.23
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+* **@bendyline/molen-materials:** upgraded to 0.0.17
+* **@bendyline/molen-pack:** upgraded to 0.0.17
+* **@bendyline/molen-physics-rapier:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-terrain:** upgraded to 0.0.24
+* **@bendyline/molen-worldgen:** upgraded to 0.0.23
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.24
+
 ## @bendyline/molen-tooling [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.22...@bendyline/molen-tooling@0.0.23) (2026-12-11)
 
 ### Bug Fixes

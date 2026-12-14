@@ -1,3 +1,22 @@
+## @bendyline/molen-worldgen [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.22...@bendyline/molen-worldgen@0.0.23) (2026-12-14)
+
+### Bug Fixes
+
+* Clarify landmark lamp host doc references ([0436556](https://github.com/bendyline/molen/commit/0436556465d8fdc29864754c640605316ae1a09b))
+* Engine fixes and building rendering improvements ([680aa0b](https://github.com/bendyline/molen/commit/680aa0b2efb143ed409172bf58952d9d317ed765))
+* Improve aircraft HUD fit and Earth staging film ([31916a2](https://github.com/bendyline/molen/commit/31916a2cc09bbaa9cf6698815dfa944c8eb82b40))
+* Improve sky and terrain rendering ([8a08aaa](https://github.com/bendyline/molen/commit/8a08aaabc5c0310a89af6aff38f94ace9ba10d87))
+* Perf improvements ([7142cc2](https://github.com/bendyline/molen/commit/7142cc295cb26f45111537004901824b113805a3))
+* Tune water calmness, camera, and portal covers ([3569dab](https://github.com/bendyline/molen/commit/3569dab8c7593258374210975cc0fd4c0249c46a))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+* **@bendyline/molen-materials:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-client:** upgraded to 0.0.23
+
 ## @bendyline/molen-worldgen [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.21...@bendyline/molen-worldgen@0.0.22) (2026-12-11)
 
 ### Bug Fixes

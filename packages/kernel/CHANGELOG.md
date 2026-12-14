@@ -1,3 +1,16 @@
+## @bendyline/molen-kernel [0.0.17](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.16...@bendyline/molen-kernel@0.0.17) (2026-12-14)
+
+### Bug Fixes
+
+* Add on-location set pieces and directed staging ([1c9c8a6](https://github.com/bendyline/molen/commit/1c9c8a6bcca75d8e083c5e8123d50a5bdf3fbe0c))
+* Expand Earth replay, filming, and autopilot ([52cf0b2](https://github.com/bendyline/molen/commit/52cf0b24a701db6c2bc84726a2ddb30bbae0de26))
+* Improve Earth driving and release flow ([767abfc](https://github.com/bendyline/molen/commit/767abfc48184f7df14014aa0a631d2d2027db267))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+
 ## @bendyline/molen-kernel [0.0.16](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.15...@bendyline/molen-kernel@0.0.16) (2026-12-11)
 
 ### Bug Fixes

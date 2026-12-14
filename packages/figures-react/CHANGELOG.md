@@ -1,3 +1,14 @@
+## @bendyline/molen-figures-react [0.0.6](https://github.com/bendyline/molen/compare/@bendyline/molen-figures-react@0.0.5...@bendyline/molen-figures-react@0.0.6) (2026-12-14)
+
+### Bug Fixes
+
+* Add stylized1 figures and depth fixes ([3f1cee8](https://github.com/bendyline/molen/commit/3f1cee80135103712bfc5a664df68c0d7d769b67))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.23
+
 ## @bendyline/molen-figures-react [0.0.5](https://github.com/bendyline/molen/compare/@bendyline/molen-figures-react@0.0.4...@bendyline/molen-figures-react@0.0.5) (2026-12-11)
 
 

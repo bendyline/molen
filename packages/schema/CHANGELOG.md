@@ -1,3 +1,9 @@
+## @bendyline/molen-schema [0.0.16](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.15...@bendyline/molen-schema@0.0.16) (2026-12-14)
+
+### Bug Fixes
+
+* Improve sky and terrain rendering ([8a08aaa](https://github.com/bendyline/molen/commit/8a08aaabc5c0310a89af6aff38f94ace9ba10d87))
+
 ## @bendyline/molen-schema [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.14...@bendyline/molen-schema@0.0.15) (2026-12-11)
 
 ### Bug Fixes

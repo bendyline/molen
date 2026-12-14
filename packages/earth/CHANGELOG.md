@@ -1,3 +1,36 @@
+## @bendyline/molen-earth [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.24...@bendyline/molen-earth@0.0.25) (2026-12-14)
+
+### Bug Fixes
+
+* Add marked replay spans and filming cut tracking ([1bf0d1a](https://github.com/bendyline/molen/commit/1bf0d1a841725a07b52d932f42aa6b895dcfa8aa))
+* Add on-location set pieces and directed staging ([1c9c8a6](https://github.com/bendyline/molen/commit/1c9c8a6bcca75d8e083c5e8123d50a5bdf3fbe0c))
+* Add stylized1 figures and depth fixes ([3f1cee8](https://github.com/bendyline/molen/commit/3f1cee80135103712bfc5a664df68c0d7d769b67))
+* Adjust cockpit yoke depth across aircraft ([7132c32](https://github.com/bendyline/molen/commit/7132c32465b1ae2b9682bf56149cb0e85b2826c4))
+* Engine fixes and building rendering improvements ([680aa0b](https://github.com/bendyline/molen/commit/680aa0b2efb143ed409172bf58952d9d317ed765))
+* Expand Earth replay, filming, and autopilot ([52cf0b2](https://github.com/bendyline/molen/commit/52cf0b24a701db6c2bc84726a2ddb30bbae0de26))
+* Improve aircraft HUD fit and Earth staging film ([31916a2](https://github.com/bendyline/molen/commit/31916a2cc09bbaa9cf6698815dfa944c8eb82b40))
+* Improve Earth driving and release flow ([767abfc](https://github.com/bendyline/molen/commit/767abfc48184f7df14014aa0a631d2d2027db267))
+* Improve sky and terrain rendering ([8a08aaa](https://github.com/bendyline/molen/commit/8a08aaabc5c0310a89af6aff38f94ace9ba10d87))
+* Perf improvements ([7142cc2](https://github.com/bendyline/molen/commit/7142cc295cb26f45111537004901824b113805a3))
+* Recover terrain reads and refresh missing detail ([c230567](https://github.com/bendyline/molen/commit/c230567f488f499b562c1a5304058ab8ea2de69e))
+* Swim wake orientation and origin position ([cb6cac3](https://github.com/bendyline/molen/commit/cb6cac3c40d7fecfaf2ca6b8183e23225b2cf987))
+* Tune cockpit zoom and Earth bundles ([064e974](https://github.com/bendyline/molen/commit/064e974450fd661c42c8cc1d85266a596338f101))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.25
+* **@bendyline/molen-figures:** upgraded to 0.0.23
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+* **@bendyline/molen-materials:** upgraded to 0.0.17
+* **@bendyline/molen-pack:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-terrain:** upgraded to 0.0.24
+* **@bendyline/molen-worldgen:** upgraded to 0.0.23
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.24
+* **@bendyline/molen-dioramas:** upgraded to 0.0.16
+* **@bendyline/molen-client:** upgraded to 0.0.23
+
 ## @bendyline/molen-earth [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.23...@bendyline/molen-earth@0.0.24) (2026-12-11)
 
 ### Bug Fixes

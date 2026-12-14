@@ -1,3 +1,20 @@
+## @bendyline/molen-entities [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.21...@bendyline/molen-entities@0.0.22) (2026-12-14)
+
+### Bug Fixes
+
+* Adjust cockpit yoke depth across aircraft ([7132c32](https://github.com/bendyline/molen/commit/7132c32465b1ae2b9682bf56149cb0e85b2826c4))
+* Cockpit updates ([da0c0d3](https://github.com/bendyline/molen/commit/da0c0d3ec1d28eed0d1127e56866cc557784b4d6))
+* Improve aircraft HUD fit and Earth staging film ([31916a2](https://github.com/bendyline/molen/commit/31916a2cc09bbaa9cf6698815dfa944c8eb82b40))
+* More cockpit updates ([cba4c1c](https://github.com/bendyline/molen/commit/cba4c1c3cb88a7cb762eb7c0abfc24a2aa01c3e4))
+* More yoke work ([7a81dda](https://github.com/bendyline/molen/commit/7a81dda99f41426078d955e29b2ff84005406dc6))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-pack:** upgraded to 0.0.17
+
 ## @bendyline/molen-entities [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.20...@bendyline/molen-entities@0.0.21) (2026-12-11)
 
 ### Bug Fixes

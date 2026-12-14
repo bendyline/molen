@@ -1,3 +1,18 @@
+## @bendyline/molen-figures [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.22...@bendyline/molen-figures@0.0.23) (2026-12-14)
+
+### Bug Fixes
+
+* Add stylized1 figures and depth fixes ([3f1cee8](https://github.com/bendyline/molen/commit/3f1cee80135103712bfc5a664df68c0d7d769b67))
+* Boost face expressions and add face framing ([cf36c3d](https://github.com/bendyline/molen/commit/cf36c3d2c2902c180ebedfd48713a9bac511bd03))
+* Engine fixes and building rendering improvements ([680aa0b](https://github.com/bendyline/molen/commit/680aa0b2efb143ed409172bf58952d9d317ed765))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-client:** upgraded to 0.0.23
+
 ## @bendyline/molen-figures [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.21...@bendyline/molen-figures@0.0.22) (2026-12-11)
 
 ### Bug Fixes

@@ -1,3 +1,20 @@
+## @bendyline/molen-stage [0.0.4](https://github.com/bendyline/molen/compare/@bendyline/molen-stage@0.0.3...@bendyline/molen-stage@0.0.4) (2026-12-14)
+
+### Bug Fixes
+
+* Add on-location set pieces and directed staging ([1c9c8a6](https://github.com/bendyline/molen/commit/1c9c8a6bcca75d8e083c5e8123d50a5bdf3fbe0c))
+* Add stylized1 figures and depth fixes ([3f1cee8](https://github.com/bendyline/molen/commit/3f1cee80135103712bfc5a664df68c0d7d769b67))
+* Boost face expressions and add face framing ([cf36c3d](https://github.com/bendyline/molen/commit/cf36c3d2c2902c180ebedfd48713a9bac511bd03))
+* Improve aircraft HUD fit and Earth staging film ([31916a2](https://github.com/bendyline/molen/commit/31916a2cc09bbaa9cf6698815dfa944c8eb82b40))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.23
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-client:** upgraded to 0.0.23
+
 ## @bendyline/molen-stage [0.0.3](https://github.com/bendyline/molen/compare/@bendyline/molen-stage@0.0.2...@bendyline/molen-stage@0.0.3) (2026-12-11)
 
 

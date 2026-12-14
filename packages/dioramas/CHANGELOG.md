@@ -1,3 +1,13 @@
+## @bendyline/molen-dioramas [0.0.16](https://github.com/bendyline/molen/compare/@bendyline/molen-dioramas@0.0.15...@bendyline/molen-dioramas@0.0.16) (2026-12-14)
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.23
+* **@bendyline/molen-kernel:** upgraded to 0.0.17
+* **@bendyline/molen-schema:** upgraded to 0.0.16
+* **@bendyline/molen-client:** upgraded to 0.0.23
+
 ## @bendyline/molen-dioramas [0.0.15](https://github.com/bendyline/molen/compare/@bendyline/molen-dioramas@0.0.14...@bendyline/molen-dioramas@0.0.15) (2026-12-11)
 
 ### Bug Fixes
