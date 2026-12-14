@@ -448,6 +448,7 @@ export {
 } from './elevation-worker';
 export {
   type TerrainGroundCaps,
+  type TerrainGroundCapWindow,
   type TerrainGroundCorrection,
   terrainGroundCapsCorrection,
 } from './ground-caps';

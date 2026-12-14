@@ -19,6 +19,7 @@ import {
   type TerrainWaterFeature,
 } from '../src/semantic-types';
 import {
+  createTerrainWaterCapBlocks,
   createTerrainWaterStages,
   isTerrainStandingWater,
   slidingMax,
@@ -663,4 +664,101 @@ describe('road grading caps beside filled bodies', () => {
     expect(capped).toBeGreaterThan(points / 20);
     expect(windowed).toBeGreaterThan(24);
   });
+
+  it('gives every box the whole lattice caps, kept a block at a time', () => {
+    let points = 0;
+    let capped = 0;
+    for (let seed = 1; seed <= 24; seed++) {
+      const next = random(seed * 7919);
+      // Steps whose lattice points stand at exact multiples, which may be read in any frame and
+      // shores snapped onto them; and Amsterdam's.
+      const amsterdam = seed % 3 === 0;
+      const step = amsterdam
+        ? 1.459078568373076
+        : ([0.75, 1.5, 2][seed % 3 === 1 ? 0 : 1 + (seed % 2)] as number);
+      const spill = 12 * step;
+      const rise = 12 * step;
+      const reach = spill + rise;
+      const area: [number, number, number, number] = [-700, -600, 900, 1000];
+      const bodyOf = (b: number): ReferenceBody & { bounds: number[] } => {
+        const radius = seed % 5 === 0 && b === 0 ? 650 : 8 + next() * 180;
+        const centre: [number, number] = [
+          area[0] + next() * (area[2] - area[0]),
+          area[1] + next() * (area[3] - area[1]),
+        ];
+        const snap = !amsterdam && seed % 2 === 0 ? step : undefined;
+        const polygons = [
+          polygonOf(
+            next() < 0.4
+              ? [
+                  ring(next, centre, radius, 3 + Math.floor(next() * 18), snap),
+                  ring(next, centre, radius * 0.3, 3 + Math.floor(next() * 6), snap),
+                ]
+              : [ring(next, centre, radius, 3 + Math.floor(next() * 18), snap)],
+          ),
+        ];
+        const level = -2 + next() * 7;
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const polygon of polygons)
+          for (let k = 0; k < 4; k++)
+            bounds[k] = (k < 2 ? Math.min : Math.max)(
+              bounds[k] as number,
+              polygon.bounds[k] as number,
+            );
+        return { stage: { level, sea: false, bank: level + next() * 3 }, polygons, bounds };
+      };
+      const bodies = Array.from({ length: 2 + Math.floor(next() * 4) }, (_, b) => bodyOf(b));
+      const late = bodyOf(9);
+      // Few blocks kept, so boxes read blocks worked out again as well as kept ones.
+      const blocks = createTerrainWaterCapBlocks(step, spill, rise, 6);
+      const pad = Math.ceil(reach / step) + 1;
+      const check = (all: readonly (ReferenceBody & { bounds: number[] })[]) => {
+        for (let box = 0; box < 3; box++) {
+          // Around a body, often across its shore.
+          const near = all[Math.floor(next() * all.length)] as { bounds: number[] };
+          const x = (near.bounds[0] as number) - 250 + next() * 300;
+          const z = (near.bounds[1] as number) - 250 + next() * 300;
+          const i0 = Math.floor(x / step),
+            j0 = Math.floor(z / step);
+          const i1 = i0 + 20 + Math.floor((next() * 300) / step),
+            j1 = j0 + 20 + Math.floor((next() * 300) / step);
+          const got = blocks.over(i0, j0, i1, j1, all);
+          // The old computation over this box with every body: each of the box's points read
+          // from all that can cap it, its true cap.
+          const lattice = referenceLatticeOver(
+            [i0 * step, j0 * step, i1 * step, j1 * step],
+            step,
+            pad,
+          );
+          const truth = referenceBankCaps(lattice, all, spill, rise);
+          const li = Math.round(lattice.x0 / step),
+            lj = Math.round(lattice.z0 / step);
+          expect(li + pad).toBeLessThanOrEqual(i0 + 1);
+          expect(lj + pad).toBeLessThanOrEqual(j0 + 1);
+          for (let j = j0; j <= j1; j++)
+            for (let i = i0; i <= i1; i++) {
+              const want = truth[(j - lj) * lattice.cols + i - li] as number;
+              const window = got?.find(
+                (w) => i >= w.i0 && j >= w.j0 && i < w.i0 + w.cols && j < w.j0 + w.rows,
+              );
+              const have = window
+                ? (window.caps[(j - window.j0) * window.cols + i - window.i0] as number)
+                : Infinity;
+              if (!Object.is(have, want))
+                throw new Error(
+                  `seed ${seed}: point ${i},${j} capped ${have}, whole lattice ${want}`,
+                );
+              points++;
+              if (want !== Infinity) capped++;
+            }
+        }
+      };
+      check(bodies);
+      // A body staged later: the blocks near it are worked out again with it.
+      blocks.forget(late.bounds);
+      check([...bodies, late]);
+    }
+    expect(points).toBeGreaterThan(1_000_000);
+    expect(capped).toBeGreaterThan(points / 20);
+  }, 60_000);
 });

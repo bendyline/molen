@@ -286,16 +286,28 @@ describe('road grading across tiles', () => {
     // A filled pond's caps, as water staging gives them: the ground held down by up to 8 m within
     // 160 m of (1480, 1420), on a lattice in a frame of its own, held only in part.
     const frame = { origin: [5, -3] as const, from: [0, 0] as const, scale: 1 };
-    const lattice = { x0: 1200, z0: 1150, step: 2.5, c0: 20, r0: 8, cols: 240, rows: 180 };
+    const lattice = { step: 2.5, i0: 500, j0: 468, cols: 240, rows: 180 };
     const values = new Float32Array(lattice.cols * lattice.rows);
     for (let r = 0; r < lattice.rows; r++)
       for (let c = 0; c < lattice.cols; c++) {
-        const x = lattice.x0 + (c + lattice.c0) * lattice.step - frame.origin[0];
-        const z = lattice.z0 + (r + lattice.r0) * lattice.step - frame.origin[1];
+        const x = (c + lattice.i0) * lattice.step - frame.origin[0];
+        const z = (r + lattice.j0) * lattice.step - frame.origin[1];
         const d = Math.hypot(x - 1480, z - 1420);
         values[r * lattice.cols + c] = d < 160 ? 62 + d * 0.05 : Number.POSITIVE_INFINITY;
       }
-    const capsOf = (): TerrainGroundCaps => ({ ...frame, ...lattice, caps: values });
+    const capsOf = (): TerrainGroundCaps => ({
+      ...frame,
+      step: lattice.step,
+      i0: lattice.i0,
+      j0: lattice.j0,
+      i1: lattice.i0 + lattice.cols - 1,
+      j1: lattice.j0 + lattice.rows - 1,
+      // One block holds them all.
+      block: 1024,
+      windows: [
+        { i0: lattice.i0, j0: lattice.j0, cols: lattice.cols, rows: lattice.rows, caps: values },
+      ],
+    });
     const corrected = terrainGroundCapsCorrection(capsOf());
     // The same correction as a function alone, which only the main thread can read.
     const plain = (x: number, z: number, elevation: number): number => corrected(x, z, elevation);
@@ -343,7 +355,7 @@ describe('road grading across tiles', () => {
     expect(inWorker.tile).toStrictEqual(onMain.tile);
     expect(inWorker.tile.transportation.some((f) => f.bridgeApproachProfile?.length)).toBe(true);
     // The caps went as a copy: the correction here still reads them.
-    expect(corrected.caps?.caps.length).toBe(lattice.cols * lattice.rows);
+    expect(corrected.caps?.windows[0]?.caps.length).toBe(lattice.cols * lattice.rows);
     // And they changed what was graded: the ground under the pond's edge, and the approaches.
     const uncorrected = await gradeWith();
     expect(uncorrected.field.copySamples()).not.toEqual(onMain.field.copySamples());

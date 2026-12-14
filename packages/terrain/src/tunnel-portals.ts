@@ -920,6 +920,10 @@ export function terrainTunnelCuttingLines(
   spacing?: number,
 ): RoadEarthworkLine[] {
   const lines: RoadEarthworkLine[] = [];
+  // Where each cutting begins to dig, once: asked for every station against every other cutting,
+  // it was most of this (17 of 21 ms each second of a flight over Amsterdam's tunnels).
+  const starts =
+    spacing === undefined ? [] : cuttings.map((cutting) => terrainTunnelCutStart(cutting, spacing));
   for (const cutting of cuttings) {
     if (cutting.depth <= 0 || isRoadEarthworkGraded(cutting.approach)) continue;
     const reach = cutting.depth / cutting.grade;
@@ -954,10 +958,10 @@ export function terrainTunnelCuttingLines(
           z = stations[i + 1] as number;
         if (
           cuttings.some(
-            (other) =>
+            (other, k) =>
               other !== cutting &&
-              (alongApproach(other, x, z, terrainTunnelCutStart(other, spacing)) ?? Infinity) <
-                terrainTunnelCutStart(other, spacing) - 1e-6,
+              (alongApproach(other, x, z, starts[k] as number) ?? Infinity) <
+                (starts[k] as number) - 1e-6,
           )
         ) {
           stations.length = i;

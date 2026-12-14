@@ -11,27 +11,39 @@
  * out as it would have here.
  */
 
+/** Caps over part of a lattice: `cols` x `rows` of its points from column `i0`, row `j0`. */
+export interface TerrainGroundCapWindow {
+  i0: number;
+  j0: number;
+  cols: number;
+  rows: number;
+  /** The cap at each point, row after row: Infinity where nothing caps it. */
+  caps: Float32Array;
+}
+
 /**
  * The reference ground held down to caps on a lattice, each position read at its nearest lattice
  * point. Positions are first taken into the lattice's frame: `origin + (x - from) * scale` on
- * each axis. Only the part of the lattice that caps anything is held; the ground elsewhere stands.
+ * each axis, where the lattice's point (i, j) stands at (i * step, j * step). The caps are kept in
+ * square blocks of the lattice, and only the parts of them that cap anything are held: the ground
+ * elsewhere stands, as it does beyond the points the caps answer for.
  */
 export interface TerrainGroundCaps {
   /** The lattice's frame: x' = origin[0] + (x - from[0]) * scale, and z' likewise. */
   origin: readonly [number, number];
   from: readonly [number, number];
   scale: number;
-  /** The lattice's first point, in its frame, and the distance between its points. */
-  x0: number;
-  z0: number;
+  /** The distance between the lattice's points, in its frame. */
   step: number;
-  /** The part of the lattice held: from column `c0` and row `r0`, `cols` by `rows` points. */
-  c0: number;
-  r0: number;
-  cols: number;
-  rows: number;
-  /** The cap at each point held, row after row: Infinity where nothing caps it. */
-  caps: Float32Array;
+  /** The points the caps answer for: the lattice's columns `i0`..`i1` and rows `j0`..`j1`. */
+  i0: number;
+  j0: number;
+  i1: number;
+  j1: number;
+  /** Points along a side of the blocks the caps are kept in: each of `windows` lies within one. */
+  block: number;
+  /** The capped part of each block held, at most one a block. */
+  windows: readonly TerrainGroundCapWindow[];
 }
 
 /**
@@ -48,20 +60,35 @@ export function terrainGroundCapsCorrection(caps: TerrainGroundCaps): TerrainGro
     origin: [ox, oz],
     from: [fx, fz],
     scale,
-    x0,
-    z0,
     step,
-    c0,
-    r0,
-    cols,
-    rows,
-    caps: values,
+    i0,
+    j0,
+    i1,
+    j1,
+    block,
+    windows,
   } = caps;
+  // The windows by block, over the blocks the points answered for lie in.
+  const bi0 = Math.floor(i0 / block),
+    bj0 = Math.floor(j0 / block);
+  const across = Math.floor(i1 / block) - bi0 + 1,
+    down = Math.floor(j1 / block) - bj0 + 1;
+  const grid: (TerrainGroundCapWindow | undefined)[] = new Array(Math.max(0, across * down));
+  for (const window of windows) {
+    const bi = Math.floor(window.i0 / block) - bi0,
+      bj = Math.floor(window.j0 / block) - bj0;
+    if (bi >= 0 && bj >= 0 && bi < across && bj < down) grid[bj * across + bi] = window;
+  }
   const correct = (x: number, z: number, elevation: number): number => {
-    const c = Math.round((ox + (x - fx) * scale - x0) / step) - c0;
-    const r = Math.round((oz + (z - fz) * scale - z0) / step) - r0;
-    if (c < 0 || r < 0 || c >= cols || r >= rows) return elevation;
-    return Math.min(elevation, values[r * cols + c] as number);
+    const i = Math.round((ox + (x - fx) * scale) / step),
+      j = Math.round((oz + (z - fz) * scale) / step);
+    if (i < i0 || j < j0 || i > i1 || j > j1) return elevation;
+    const window = grid[(Math.floor(j / block) - bj0) * across + Math.floor(i / block) - bi0];
+    if (!window) return elevation;
+    const c = i - window.i0,
+      r = j - window.j0;
+    if (c < 0 || r < 0 || c >= window.cols || r >= window.rows) return elevation;
+    return Math.min(elevation, window.caps[r * window.cols + c] as number);
   };
   return Object.assign(correct, { caps });
 }

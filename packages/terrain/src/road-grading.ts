@@ -285,6 +285,11 @@ interface Solve {
    */
   ground?: RoadGround;
   groundLoad?: Promise<RoadGround | undefined>;
+  /**
+   * The correction a grading done elsewhere read its ground through (ground-caps.ts), for
+   * `groundOf`: a grading done here holds it in its `ground`.
+   */
+  correction?: TerrainGroundCorrection;
 }
 
 /**
@@ -762,6 +767,8 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         // Called off, or no reference ground to grade over: asked again by the next caller.
         if (!answer) return undefined;
         result = answer;
+        // The blend may read this ground here (`groundOf`): the caps are not worked out twice.
+        if (correction) solved.correction = correction;
       }
     }
     if (result === undefined) {
@@ -837,7 +844,7 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
         source,
         bounds,
         referenceLevel(pyramid, address.level),
-        options.correctReferenceGround?.(pyramid, bounds),
+        solved.correction ?? options.correctReferenceGround?.(pyramid, bounds),
       ).catch(() => undefined);
       if (ground)
         solved.ground = (x, z, dx, dz) =>
