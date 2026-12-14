@@ -634,6 +634,65 @@ it spawns the car on the named road's lane, keeps right, waits behind traffic, p
 for 4 s and backs off whatever it hits, and logs every program linked inside a reflection face
 with what the guard had built). `alloc-sites.mjs` compares two heap profiles by source.
 
+### Flying over Amsterdam, 2026-12-13
+
+Flying around Amsterdam stuttered. A P-51 was air-started 1.5 km down Schiphol's runway 04
+(which points at the old centre), 250 m up at 100 m/s, flown level toward the city for 60 s and
+then in a banked circle over it, in the chase view (headless Edge, WebGL, 1440 x 900, Auto, which
+chose level 3; 21:00 in Amsterdam, the explorer's default sky for a viewer on Pacific time).
+Every frame interval was recorded, with a main-thread profile in separate flights.
+
+- The stutter ran through the whole flight, not in bursts, and half the main thread went to one
+  thing: the ground beside water that road grading reads (`correctReferenceGround`,
+  water-stages.ts), 509 ms of every second, and 63% of the time in frames over 100 ms. Where a
+  body of water's data is not level (a fill), the ground around it is held down to its bank, and
+  road grading asks for that ground in several boxes around every tile it grades. Each answer
+  laid a lattice 1.46 m apart (half a finest elevation cell) over the whole box and its reach,
+  and for each filled body near it rasterized the body and ran a distance transform over all of
+  it: a median of 1.4 M points a body, up to 3.9 M, though the 21 filled bodies in the region
+  are ponds and lakes 30 m to 1.6 km across and the boxes are tiles at every graded level. Over
+  110 s, 271 answers took 22.4 s: 47 ms each at the median, 188 ms at p90, 705 ms at worst.
+- Each body is now read only in its own window of the lattice: its outline, its reach and two
+  points more (`terrainWaterBankCaps`), 7.4% of the points read before. This is the whole
+  lattice's answer: a point outside the window is beyond the body's reach either way, and the
+  transform's shortest paths to a point inside it stay in the box of their ends. The old
+  computation is kept in `test/water-bank-caps-reference.ts` and compared point for point on
+  random bodies (with holes, on lattice points, wider than the box), and on 120 answers captured
+  in flight over Amsterdam: 237 M points, 18.8 M of them capped, none differ. Those 120 took
+  9.4 s before and 0.82 s after, in Node.
+
+Flights alternated between the two builds of the terrain package in one session (old, new, old,
+new; `--terrainDist` serves the old build from a copy):
+
+| Flight, 120 s | Frames a second | Median | p90 | p99 | Over 100 ms | Over 200 ms |
+|---|---|---|---|---|---|---|
+| Before (two flights) | 19.1, 17.5 | 25 ms | 142, 150 ms | 342, 350 ms | 332, 334 | 116, 118 |
+| After (two flights) | 31.5, 34.8 | 25 ms | 58, 50 ms | 150, 133 ms | 124, 115 | 11, 8 |
+
+The simulation keeps up with the clock now (before, slow frames left it behind), so in the same
+120 s the aircraft gets further along the same path. It is still not smooth: frames over 50 ms fell only from 566-580 to 449-465. What is left, from a
+profiled flight after the change (profiling slows the page, so these are high):
+
+- Road grading still runs on the main thread over Amsterdam, about 120 ms of each second, and
+  leads the frames over 120 ms. Where water's ground correction reaches a tile, its earthworks and
+  bridges are graded there instead of in the elevation worker, because the correction is a
+  function the worker cannot be handed. The correction is now a small typed array, which could
+  travel with the request; a host's own grades composed with it could not. Tunnel approach
+  cuttings are on the main thread everywhere (`withCuttings` 31 ms/s, their road profiles 28).
+- The P-51's ground contacts ask the ground about 35,000 times a second: 80-97 ms of each second,
+  the terrain's height with its tunnel check about 55 and Schiphol's pavement 25-38. The region
+  registers only 13 tunnel bores and 63 pavements, so the lists are short; the number of questions
+  is the cost (33 points on each propeller disc on every collision substep, in the kernel). An
+  index of the pavements by cell saved 13 ms/s and was left out.
+- The page's heap grew from about 1 GiB to 3.6-4.5 GiB over the two minutes in both builds. Not
+  looked into.
+
+The probe is `.artifacts/probe/amsterdam-flight.mjs` (`--profile=1`; `--terrainDist=<dir>`;
+`--strip` and `--dump` to count inside a served module; its own Vite cache,
+`node_modules/.vite-amsterdam`). `chunks.mjs` reads a profile for how long each run inside the
+named functions held the thread. In `packages/terrain/.artifacts/bank-caps`, `compare.mjs` checks
+captured answers against the reference.
+
 # Landmark performance evaluation
 
 **Decision, 2026-10-03:** keep the high-detail source masters, but develop separately

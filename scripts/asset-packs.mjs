@@ -9,12 +9,13 @@
 // molen/pack@1 pipeline still builds the runtime packs.
 import { execFileSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { createReadStream, createWriteStream } from 'node:fs';
+import { createReadStream } from 'node:fs';
 import {
   copyFile,
   lstat,
   mkdir,
   mkdtemp,
+  open,
   readdir,
   readFile,
   rename,
@@ -24,14 +25,12 @@ import {
 } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { dirname, join, posix, relative, resolve, sep } from 'node:path';
-import { Readable, Transform } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import * as tar from 'tar';
 import { assetInputs, changedInputs } from './asset-inputs.mjs';
 import { listReleases } from './github-releases.mjs';
-import { httpError, retryTransient } from './release-download.mjs';
+import { httpError, isTransient, retryableError, retryTransient } from './release-download.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = 'asset-manifest.json';
@@ -789,32 +788,73 @@ export async function checkAssets({
   return { stamp, repository: current.repository };
 }
 
-/** One attempt at an archive: a dropped connection leaves nothing behind for the next one. */
-async function download(url, path, expected, fetchImpl) {
-  const temporary = `${path}.${randomUUID()}.part`;
-  try {
-    const response = await fetchImpl(url, { signal: AbortSignal.timeout(600_000) });
-    if (!response.ok || !response.body)
-      throw httpError(`Asset download failed: HTTP ${response.status} ${url}`, response.status);
-    let count = 0;
-    await pipeline(
-      Readable.fromWeb(response.body),
-      new Transform({
-        transform(chunk, _encoding, done) {
+const megabytes = (bytes) => (bytes / 1e6).toFixed(1);
+
+/** Where a 206 response's bytes start in a file of `size` bytes, when they run to its end. */
+function rangeStart(response, size) {
+  const range = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(response.headers.get('content-range') ?? '');
+  if (range && Number(range[3]) === size && Number(range[2]) === size - 1) return Number(range[1]);
+}
+
+/**
+ * Download an archive to `path`. A connection that drops mid-body keeps the bytes it delivered and
+ * the next attempt asks for the rest (GitHub serves release attachments in byte ranges), so a
+ * large archive on a connection that keeps being cut gets further each time instead of starting
+ * over; see `progress` in retryTransient. Bytes are written as they arrive, so what a dropped
+ * attempt received is on disk when the next one starts.
+ */
+async function download(url, path, expected, fetchImpl, retry) {
+  const partial = `${path}.${randomUUID()}.part`;
+  let kept = 0; // Bytes of `partial` that the next attempt continues from.
+  let joined = false; // Whether `partial` holds bytes of more than one response.
+  const attempt = async () => {
+    if (kept < expected.size) {
+      const response = await fetchImpl(url, {
+        headers: kept ? { Range: `bytes=${kept}-` } : {},
+        signal: AbortSignal.timeout(600_000),
+      });
+      if (!response.ok || !response.body)
+        throw httpError(`Asset download failed: HTTP ${response.status} ${url}`, response.status);
+      // A server that ignores the range sends the whole archive: write it from the start.
+      const start = response.status === 206 ? rangeStart(response, expected.size) : 0;
+      if (start !== 0 && start !== kept) {
+        await response.body.cancel();
+        await rm(partial, { force: true });
+        kept = 0;
+        throw retryableError(`Asset download sent an unexpected range: ${url}`);
+      }
+      if (start) joined = true;
+      let count = start;
+      const file = await open(partial, start ? 'a' : 'w');
+      try {
+        for await (const chunk of response.body) {
           count += chunk.length;
-          done(
-            count > expected.size ? new Error('Asset download exceeds its declared size.') : null,
-            chunk,
-          );
-        },
-      }),
-      createWriteStream(temporary, { flags: 'wx' }),
-    );
-    if (!same(await fileInfo(temporary), expected))
-      throw new Error(`Archive checksum mismatch: ${url}`);
-    await rename(temporary, path);
+          if (count > expected.size) throw new Error('Asset download exceeds its declared size.');
+          for (let at = 0; at < chunk.length; ) at += (await file.write(chunk, at)).bytesWritten;
+        }
+      } catch (error) {
+        if (count <= start || !isTransient(error)) throw error;
+        throw new Error(`cut off at ${megabytes(count)} of ${megabytes(expected.size)} MB`, {
+          cause: error,
+        });
+      } finally {
+        await file.close();
+        kept = (await maybeStat(partial))?.size ?? 0;
+      }
+    }
+    if (same(await fileInfo(partial), expected)) return;
+    if (!joined) throw new Error(`Archive checksum mismatch: ${url}`);
+    // The pieces do not make the archive (it changed between responses?): fetch it whole.
+    await rm(partial, { force: true });
+    kept = 0;
+    joined = false;
+    throw retryableError(`Resumed download did not match its checksum; fetching it whole: ${url}`);
+  };
+  try {
+    await retryTransient(attempt, { ...retry, progress: () => kept });
+    await rename(partial, path);
   } finally {
-    await rm(temporary, { force: true });
+    await rm(partial, { force: true });
   }
 }
 
@@ -964,7 +1004,7 @@ async function localAttachment(
     { repository: manifest.repository, release: attachment.release ?? manifest.release },
     attachment.file,
   );
-  await retryTransient(() => download(url, path, attachment, fetchImpl), {
+  await download(url, path, attachment, fetchImpl, {
     what: `Download of ${attachment.file}`,
     log,
     ...retry,

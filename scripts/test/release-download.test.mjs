@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { httpError, isTransient, reason, retryTransient } from '../release-download.mjs';
+import {
+  httpError,
+  isTransient,
+  reason,
+  retryableError,
+  retryTransient,
+} from '../release-download.mjs';
 
 /** What Node's fetch throws for a connection the network dropped. */
 const dropped = (code = 'ECONNRESET') =>
@@ -17,6 +23,7 @@ test('the network and a busy server are worth another try; the file itself is no
     new DOMException('The operation timed out.', 'TimeoutError'),
     httpError('Asset download failed: HTTP 503', 503),
     httpError('Asset download failed: HTTP 429', 429),
+    retryableError('Resumed download did not match its checksum; fetching it whole: a.tar.gz'),
   ])
     assert.equal(isTransient(error), true, reason(error));
   for (const error of [
@@ -90,4 +97,42 @@ test('gives up after four attempts, saying why, and never repeats a permanent fa
   );
   assert.equal(calls, 1);
   assert.equal(waits.length, 3, 'no pause before giving up on a missing file');
+});
+
+test('work that gets further each time keeps going; four failures in a row without progress end it', async () => {
+  const waits = [];
+  const options = { what: 'Download of a.tar.gz', wait: async (ms) => waits.push(ms), log() {} };
+  // Cut off seven times, each after more bytes than the last, then whole: no failure counts.
+  let bytes = 0;
+  let calls = 0;
+  const result = await retryTransient(
+    async () => {
+      if (++calls <= 7) {
+        bytes += 10;
+        throw new TypeError('terminated');
+      }
+      return 'whole';
+    },
+    { ...options, progress: () => bytes },
+  );
+  assert.equal(result, 'whole');
+  assert.equal(calls, 8);
+  assert.deepEqual(waits, Array(7).fill(2_000));
+  // Two cuts that advance, then three that do not: an advance counts like a first attempt, with
+  // the usual three tries after it.
+  waits.length = 0;
+  bytes = 0;
+  calls = 0;
+  await assert.rejects(
+    retryTransient(
+      async () => {
+        if (++calls <= 2) bytes += 10;
+        throw new TypeError('terminated');
+      },
+      { ...options, progress: () => bytes },
+    ),
+    /^Error: Download of a\.tar\.gz failed 4 times in a row: terminated$/,
+  );
+  assert.equal(calls, 5);
+  assert.deepEqual(waits, [2_000, 2_000, 8_000, 30_000]);
 });
