@@ -8,7 +8,7 @@ import type { RailVehicleProfile, VehicleData } from '@bendyline/molen-schema';
 
 import type { SceneAdmission } from '@bendyline/molen-client';
 import type { VehicleLamps } from '@bendyline/molen-client/vehicles';
-import { cycleRiderPose, type FigureData } from '@bendyline/molen-figures/client';
+import { cycleRiderPose, type FigureData, type FigureStyle } from '@bendyline/molen-figures/client';
 import type { SeatData, VehicleStateData } from '@bendyline/molen-kernel/vehicles';
 import { componentHandle, Transform, type World } from '@bendyline/molen-kernel/world';
 import * as THREE from 'three';
@@ -58,6 +58,8 @@ export interface AmbientRenderBudget {
 }
 
 export interface AmbientRendererOptions {
+  /** Default style for pedestrians, riders and car occupants. */
+  figureStyle?: FigureStyle;
   world: World;
   /** Parent in absolute world coordinates (e.g. the terrain stream object). */
   parent: THREE.Object3D;
@@ -196,7 +198,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
   // People are drawn only in cars that hold a model, so without models there is nobody to draw.
   const occupants =
     detail !== undefined && options.occupants !== undefined
-      ? new OccupantBatches(options.prepare)
+      ? new OccupantBatches(options.prepare, undefined, options.figureStyle)
       : undefined;
   if (occupants !== undefined) object.add(occupants.group);
   const seated = new Map<string, Seated>();
@@ -210,7 +212,7 @@ export function createAmbientRenderer(options: AmbientRendererOptions): AmbientR
           ...(options.prepare !== undefined ? { prepare: options.prepare } : {}),
         })
       : undefined;
-  const figures = new AmbientFigures(options.prepare);
+  const figures = new AmbientFigures(options.prepare, options.figureStyle);
   object.add(figures.group);
   const aircraft =
     options.aircraft !== undefined

@@ -1,8 +1,8 @@
 name: Site
 
-# molen.dev and the runtime content packs, from one commit of main that CI passed. Release starts
-# this with the commit that records its versions; run it by hand to refresh the site without a
-# package release.
+# molen.dev and the runtime content packs, from one commit of main. Release starts this with the
+# commit that records its versions, once its own CI run passed; run it by hand to refresh the site
+# without a package release. It reads no other run's result and repeats no CI check.
 on:
   workflow_dispatch:
     inputs:
@@ -29,25 +29,19 @@ jobs:
       # The rolling `packs` release.
       contents: write
       pages: read
-      # Read CI's result.
-      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.commit || github.sha }}
-          # Enough to step back over release metadata commits to the one CI ran on.
+          # VitePress dates pages (`lastUpdated`) from this history.
           fetch-depth: 20
-      - name: Require green CI
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/require-green-ci.mjs
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # CI published this commit's bundle before it went green. Nothing here builds a GLB.
+      # CI's Assets job published this commit's bundle. Nothing here builds a GLB.
       - uses: ./.github/actions/restore-assets
       # Fails while Pages is not enabled, before the long build.
       - uses: actions/configure-pages@v5

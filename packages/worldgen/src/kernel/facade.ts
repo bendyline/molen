@@ -26,7 +26,7 @@ import {
   stoopCovers,
   stoopReach,
 } from './stoops';
-import type { Vec2, Vec3 } from './types';
+import type { RGB, Vec2, Vec3 } from './types';
 import type { WallSurface } from './walls';
 
 export interface FacadeWindows {
@@ -207,6 +207,7 @@ function wallQuad(
   uv: readonly [Vec2, Vec2, Vec2, Vec2],
   surface: WallSurface,
   out: MeshBufferBuilder,
+  sill?: RGB,
 ): void {
   const ox = edge.normal[0] * proud;
   const oz = edge.normal[2] * proud;
@@ -221,8 +222,18 @@ function wallQuad(
     [p(s0, y0), p(s1, y0), p(s1, y1), p(s0, y1)],
     edge.normal,
     uv,
+    sill ?? surface.color,
     surface.color,
   );
+}
+
+/** A display or curtain catches warm light below a cooler reflection. The glass stays
+ * in its existing material group and the four vertices continue to form one night pane. */
+function windowSill(color: RGB, pick: number): RGB {
+  const [r, g, b] = color;
+  return pick < 0.33
+    ? recessed(color, 0.68)
+    : [Math.min(1, r * (1.16 + 0.32 * pick)), g * (0.94 + 0.14 * pick), b * 0.77];
 }
 
 const UNIT_UV: readonly [Vec2, Vec2, Vec2, Vec2] = [
@@ -239,6 +250,11 @@ function metricUv(s0: number, s1: number, y0: number, y1: number): [Vec2, Vec2, 
     [s1, y1],
     [s0, y1],
   ];
+}
+
+/** Contact shade baked into existing trim vertices, preserving the style's own paint. */
+function recessed([r, g, b]: RGB, amount: number): RGB {
+  return [r * amount, g * amount, b * amount];
 }
 
 /** Front plus exposed returns of a rectangular moulding; no hidden back face. */
@@ -268,7 +284,7 @@ function moulding(
       [p(s0, y, 0), p(s1, y, 0), p(s1, y, depth), p(s0, y, depth)],
       [0, sign, 0],
       metricUv(s0, s1, 0, depth),
-      surface.color,
+      sign < 0 ? recessed(surface.color, 0.68) : surface.color,
     );
 }
 
@@ -285,7 +301,7 @@ function windowFrame(
   door = false,
 ): void {
   const width = 0.1;
-  const depth = relief ? 0.14 : 0.045;
+  const depth = relief ? (door ? 0.22 : 0.14) : 0.045;
   const strips = [
     [s0 - width, s0, y0, y1],
     [s1, s1 + width, y0, y1],
@@ -300,6 +316,7 @@ function windowFrame(
     y,
     edge.a[1] + edge.dir[1] * s + edge.normal[2] * forward,
   ];
+  const reveal = recessed(surface.color, door ? 0.62 : 0.78);
   for (const [s, sign] of [
     [s0, 1],
     [s1, -1],
@@ -310,7 +327,7 @@ function windowFrame(
       [p(s, y0, 0), p(s, y1, 0), p(s, y1, depth), p(s, y0, depth)],
       [edge.dir[0] * sign, 0, edge.dir[1] * sign],
       metricUv(0, depth, y0, y1),
-      surface.color,
+      reveal,
     );
   out.addQuad(
     surface.slot,
@@ -318,7 +335,7 @@ function windowFrame(
     [p(s0, y1, 0), p(s1, y1, 0), p(s1, y1, depth), p(s0, y1, depth)],
     [0, -1, 0],
     metricUv(s0, s1, 0, depth),
-    surface.color,
+    recessed(reveal, 0.8),
   );
   if (!door)
     out.addQuad(
@@ -371,11 +388,37 @@ function glazingFrame(
   y0: number,
   y1: number,
   panes = 1,
+  storefront = false,
 ): void {
   if (!input.relief) return;
   windowFrame(edge, s0, s1, y0, y1, input.trim, out, true);
   // Bound long retail ribbons; repeat the original pane grid rather than rescaling glazing.
-  const stride = Math.max(1, Math.ceil(panes / 24));
+  // A high transom above the display and a painted kick plate below. Trade
+  // alternate mullions for these two quads, keeping the original vertex ceiling.
+  const grid = Math.max(1, Math.ceil(panes / 24));
+  const display = storefront && panes > grid * 4 && y1 - y0 >= 1.15;
+  const stride = display ? grid * 2 : grid;
+  if (display) {
+    const height = y1 - y0;
+    const bar = y1 - Math.min(0.5, height * 0.21);
+    const plinth = y0 + Math.min(0.32, height * 0.14);
+    const accent: WallSurface = {
+      ...input.trim,
+      color: input.paint ? [...input.paint] : recessed(input.trim.color, 0.58),
+    };
+    wallQuad(
+      edge,
+      0.078,
+      s0,
+      s1,
+      bar - 0.035,
+      bar + 0.035,
+      metricUv(0, s1 - s0, 0, 0.07),
+      input.trim,
+      out,
+    );
+    wallQuad(edge, 0.078, s0, s1, y0, plinth, metricUv(0, s1 - s0, y0, plinth), accent, out);
+  }
   for (let pane = stride; pane < panes; pane += stride) {
     const s = s0 + ((s1 - s0) * pane) / panes;
     wallQuad(edge, 0.09, s - 0.035, s + 0.035, y0, y1, metricUv(0, 0.07, y0, y1), input.trim, out);
@@ -451,10 +494,13 @@ function buildWindows(
         ],
         input.window,
         out,
+        input.relief
+          ? windowSill(input.window.color, unit01(input.salt, 91 + edge.key))
+          : undefined,
       );
       stats.storefronts++;
       if (input.details) layout.push({ s0, s1, y0, y1, floor, bay: 0, storefront: true });
-      glazingFrame(edge, input, out, s0, s1, y0, y1, panes);
+      glazingFrame(edge, input, out, s0, s1, y0, y1, panes, true);
       return;
     }
     if (windows.style === 'none' || bays <= 0) return;
@@ -549,6 +595,9 @@ function buildWindows(
         UNIT_UV,
         input.window,
         out,
+        input.relief && floor === 0 && !grid
+          ? windowSill(input.window.color, unit01(hash, 37))
+          : undefined,
       );
       stats.windows++;
       if (input.details)
@@ -575,7 +624,8 @@ function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stat
     bands.baseHeight > 0 &&
     edge.top - y > bands.baseHeight + 0.5
   ) {
-    moulding(edge, 0, edge.length, y, y + bands.baseHeight, 0.09, input.trim, out);
+    const foot = { ...input.trim, color: recessed(input.trim.color, 0.79) };
+    moulding(edge, 0, edge.length, y, y + bands.baseHeight, 0.09, foot, out);
     stats.bands++;
   }
   if (bands.floorLines) {

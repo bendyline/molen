@@ -19,10 +19,51 @@ const view = await mountEarthView({ canvas, terrain, content, camera, recording:
 const clip = view.recorder?.snapshot();
 ```
 
-`recording` keeps the window you ask for (30 seconds by default, at most 120) and stays under
-`maxBytes` (96 MiB by default; `EARTH_LOW_MEMORY_RECORDING_BYTES`, 24 MiB, in the low-memory
-profile) by shortening it. A clip is a frozen copy: play goes on recording after a snapshot, and
-the clip does not change. `recorder.seconds` says how much is held.
+`recording` keeps the window you ask for (30 seconds by default, at most
+`EARTH_RECORDER_MAX_SECONDS`, 300) and stays under `maxBytes` (96 MiB by default;
+`EARTH_LOW_MEMORY_RECORDING_BYTES`, 24 MiB, in the low-memory profile) by shortening it. A clip is
+a frozen copy: play goes on recording after a snapshot, and the clip does not change.
+`recorder.seconds` says how much is held.
+
+### Marking a span
+
+A host that knows when something worth keeping starts (a scripted flight, a take for a video)
+marks it, and freezes it when it is over:
+
+```ts
+const span = view.recorder.mark();
+// ... the flight ...
+const clip = span.whole ? span.snapshot() : undefined;
+span.release();
+```
+
+The window never trims a marked span, however long it runs. The byte cap still holds: a span that
+would pass `maxBytes` is cut instead (`span.whole` false, `span.lost === 'bytes'`), so mount with a
+larger `maxBytes` for long takes (a minute over a city is about 30 MB). A re-anchor (`'restart'`),
+a detach or a failure end a span the same way. Several spans may run at once.
+
+### Clip files
+
+A recorded clip can be written to bytes and read back in another page or process, so a take
+recorded once is played or filmed again later, with another camera, without playing it again:
+
+```ts
+import { decodeEarthClip, encodeEarthClip } from '@bendyline/molen-earth/client';
+
+const bytes = encodeEarthClip(clip); // a Uint8Array: save it
+const again = decodeEarthClip(bytes); // a clip that answers as the recorded one did
+```
+
+The file (`molen/earth-clip-file@1`) stores every object of the clip once however often it is
+referred to (a component that did not change, a vehicle's `spec` shared by all its states), and the
+traffic's packed poses raw: a minute over a city is a few megabytes. Only recorded clips are written
+(`recorder.snapshot()`, a span's `snapshot()`); `EARTH_REPLAY_FEATURES.files` says this molen can.
+The world tape underneath has the same pair (`slice.toData()`, `worldTapeSliceFromData` in
+`@bendyline/molen-kernel/world`).
+
+A recording marks a cut (playback does not blend across it) whenever the camera rig changes, and
+whenever a filming (`view.stage.film`) begins a shot or cuts into or out of a regard
+(`filming.cuts`).
 
 The recorder captures, 30 times a second (`clip.sampleRate`), everything in the world the view's
 vehicles, aircraft and traffic share: the player and what they ride, parked and driven cars,
@@ -117,6 +158,51 @@ the plan a playback uses: the shots, with fly-bys compiled to standing shots, an
 Every camera is a function of clip time: an eased shot camera steps on its own grid from the
 shot's start and is warmed from a second and a half earlier after a jump, so the frame after a
 seek is the one playing would have reached, and an export agrees with the preview.
+
+A shot may carry its own lens (`fov`, degrees in a wide frame; `zoom` narrows it further).
+
+### Tall and square frames
+
+A playback and an export know their frame's shape (`aspect`, width over height), and a spec says
+how lenses meet it: `lens: 'vertical'` (the default) keeps every shot's vertical field of view, so a
+tall frame is the wide shot with its sides cut off; `lens: 'short'` keeps it across the frame's
+shorter side, so a 1080 × 1920 video shows the subject the size a 1920 × 1080 one does
+(`shortSideFov`).
+
+A **regard** shot keeps the subject in frame while looking at a place past it (an airplane passing
+the Space Needle), framed for the frame it draws: in a tall frame the camera slides less and rises
+more, and the lens opens only as far as it must to hold both (`fitFov`, never past 90°). It eases in
+from a staging shot and out to another, as a live film's regard does:
+
+```ts
+{ kind: 'regard', at: 8, place: { latitude: 47.6205, longitude: -122.3493, altitude: 92 },
+  from: { kind: 'follow', on: EARTH_CLIP_PLAYER, at: 0, distance: 26, height: 5, fov: 55 }, easeIn: 2.2,
+  outAt: 15, to: { kind: 'follow', on: EARTH_CLIP_PLAYER, at: 0, distance: 26, height: 5, angle: 80 }, easeOut: 2.2 }
+```
+
+### Filming a take again
+
+A take filmed live (`view.stage.film`, see [Filming](earth-staging.md)) and recorded can be filmed
+again for any frame: pass the film the recording's clock, and turn its log into a shot list.
+
+```ts
+const span = view.recorder.mark();
+const film = view.stage.film({ clock: () => span.seconds });
+// ... the flight ...
+const clip = span.snapshot();
+const camera = earthFilmReplaySpec(film.log, clip); // { shots, lens: 'short' }
+await controller.export({ width: 1080, height: 1920, quality: 'ultra' }); // with setCamera(camera)
+```
+
+Each shot the director ran becomes the staging shot it was, sized as the subject was then; an orbit
+the replay's orbit from where the film's began; each regard a `regard` shot, easing as the film
+eased or cutting where it cut. The shot list is plain data a host can keep with the take, edit and
+film again (`earthFilmReplayShots` alone).
+
+A playback draws with the live view's near plane for the moment shown (`PLAYBACK_NEAR`): 5 cm
+while the player is on foot or aboard (or a shot watches someone else who is), as walk, drive and
+fly draw, so a seat shot sees the cockpit's panel under a meter from the pilot's eye; 1 m over the
+orbit camera's stretches.
 
 ### The cinematic cut
 

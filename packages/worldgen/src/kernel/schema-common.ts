@@ -26,6 +26,7 @@ export const BUILTIN_MODELS: readonly string[] = [
   'builtin:box',
   'builtin:box.gable',
   'builtin:box.walls',
+  'builtin:box.containers',
   'builtin:roof.gable',
   'builtin:roof.flat',
   'builtin:tree.mapped.broadleaf',

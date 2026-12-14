@@ -1,8 +1,10 @@
 name: Release
 
-# npm packages only. They hold the code tsdown compiles and no content, so this reads no GLB, builds
-# no content pack and repeats no check: CI is the gate (scripts/require-green-ci.mjs). molen.dev and
-# the content packs are the Site workflow's, which the last step starts.
+# npm packages only. The `ci` job runs CI (ci.yml) on the commit to release, the same checks a pull
+# request gets, and nothing tags or publishes until that run passes. It reads no other run's result.
+# The packages hold the code tsdown compiles and no content, so the release job reads no GLB, builds
+# no content pack and repeats no check. molen.dev and the content packs are the Site workflow's,
+# which the last step starts.
 on:
   workflow_dispatch:
 
@@ -14,7 +16,16 @@ permissions:
   contents: read
 
 jobs:
+  # This run's own CI, on the commit this releases.
+  ci:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      # Its Assets job publishes this commit's GLB bundle when none is published yet.
+      contents: write
+
   release:
+    needs: ci
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # About ten minutes of work. A hang must not hold the tags it pushed for GitHub's six hours.
@@ -24,16 +35,12 @@ jobs:
       contents: write
       # npm trusted publishing. Its publisher names this file, so packages publish from here only.
       id-token: write
-      # Read CI's result; start the Site workflow.
+      # Start the Site workflow.
       actions: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Require green CI
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/require-green-ci.mjs
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -44,6 +51,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Nothing is tagged until the packages compile here.
       - run: pnpm -r --filter './packages/**' exec tsdown
+      # CI took an hour or more. semantic-release tags nothing from a commit that is no longer
+      # main's tip and only logs it, so the run would end green with nothing released.
+      - name: Require main unmoved
+        run: |
+          head=$(git rev-parse HEAD)
+          tip=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$tip" != "$head" ]; then
+            echo "::error::main moved to $tip while CI checked $head. Nothing tagged; rerun Release."
+            exit 1
+          fi
       # Each package has its own version line. multi-semantic-release stamps, changelogs and
       # tags every package with releasable commits, and every package whose Molen dependencies
       # release (see .releaserc.cjs and scripts/semantic-release-molen.mjs). Nothing publishes

@@ -1334,6 +1334,7 @@ function cockpit(root, m) {
     outline(cd, [low, high, far], 0.005, black, false);
     outline(cd, [rim[0], rim[1]], 0.002, m.dark, false);
     outline(cd, [far, side > 0 ? rim[0] : rim[1]], 0.002, m.dark, false);
+    cd.box([0.115, 0.192, 0.095], [x, 4.49, eye.z - 0.04], m.dark);
     beveledBox(cd, [0.14, 0.09, 0.3], [x, 4.36, eye.z + 0.08], m.dark, 0.015);
     cd.box([0.05, 0.05, 0.05], [outboard, 4.3, eye.z + 0.22], m.dark);
     outline(
@@ -1371,6 +1372,8 @@ function cockpit(root, m) {
         scale: -Math.sign(dx) * 0.045,
       });
     }
+    cd.box([0.47, 0.055, 0.5], [x, 3.02, 10.5], m.dark);
+    for (const dx of [-0.16, 0.16]) cd.box([0.07, 0.065, 0.26], [x + dx, 2.768, 11.47], m.dark);
     cd.box([0.43, 0.24, 0.48], [x, 2.88, 10.5], m.metal);
     beveledBox(cd, [0.5, 0.14, 0.56], [x, 3.11, 10.5], seat, 0.04);
     const sg = group(deck, `C130J-seat-back-${side}`, [x, 3.57, 10.23]);
@@ -1389,9 +1392,13 @@ function cockpit(root, m) {
       beveledBox(cd, [0.07, 0.08, 0.37], [x + dx, 3.38, 10.42], seat, 0.016);
     // Side consoles, wall stowage and the nose wheel tiller at the pilot's left hand.
     cd.box([0.13, 0.5, 1.5], [side * 1.28, 3.1, 10.1], face);
+    cd.box([0.105, 0.116, 1.42], [side * 1.28, 2.799, 10.1], m.dark);
+    cd.box([0.105, 0.165, 0.36], [side * 1.25, 3.422, 10.095], face);
+    cd.box([0.055, 0.13, 0.29], [side * 1.26, 3.56, 10.236], m.dark);
     cd.box([0.1, 0.21, 0.22], [side * 1.23, 3.6, 10.02], black);
     cd.rod([side * 1.25, 3.65, 10.17], [side * 1.22, 3.38, 10.28], 0.014, m.dark);
     if (side > 0) {
+      cd.box([0.24, 0.089, 0.28], [1.135, 3.305, 10.918], face);
       // A small hand wheel (about 17 cm across, Lockheed flight-station photographs), not a car
       // steering wheel: a rim on a hub with a spinner knob.
       cd.ring(0.075, 0.009, [1.02, 3.47, 10.95], black, 'y');
@@ -1481,6 +1488,10 @@ function cockpit(root, m) {
   sheet(hold, m.bulkhead, liner, [0, 0, 1], [rectangle(0, 2.13, 0.68, 1.9, 8.6)]);
   for (let i = 0; i < 4; i++)
     hold.box([0.64, 0.08, 0.28], [0, 2.5 - i * 0.35, 8.55 - i * 0.28], m.dark);
+  for (const side of [-1, 1]) {
+    hold.rod([side * 0.297, 1.1, 7.43], [side * 0.297, 2.75, 8.81], 0.038, m.metal);
+    hold.box([0.055, 0.16, 0.18], [side * 0.28, 4.522, 11.955], m.dark);
+  }
   hold.box([2.95, 0.04, 10.75], [0, 1.1, 2.775], liner);
   // Sidewall liners from the flight-deck floor to the side-window sill, so the painted skin does
   // not show beside the seats, consoles and foot wells.

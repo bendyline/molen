@@ -8,6 +8,7 @@ import {
   earthDomeSky,
   earthStreamDistance,
   earthSunDirection,
+  earthWeatherHaze,
   updateEarthFog,
 } from '../src/client/atmosphere';
 import { earthEnvironment } from '../src/client/earth-view';
@@ -15,6 +16,18 @@ import { EARTH_LIGHTING, EARTH_SKY_DOME, EARTH_SKY_PALETTE } from '../src/client
 import { earthPerformanceTier } from '../src/client/performance';
 
 describe('earth horizon visibility', () => {
+  it('softens humid ridges and warms dry sun without extending either fog limit', () => {
+    const humid = earthWeatherHaze({ atmosphere: { relativeHumidity: 0.92 } });
+    const arid = earthWeatherHaze({ atmosphere: { relativeHumidity: 0.2, temperatureK: 310 } });
+    expect(humid.density).toBeGreaterThan(earthWeatherHaze().density);
+    expect(arid.warmth).toBeGreaterThan(humid.warmth);
+    const fog = createEarthFog('webgpu');
+    updateEarthFog(fog, 24_000, 150, false, 0.92);
+    const { near, far } = fog;
+    updateEarthFog(fog, 24_000, 150, false, 0.2);
+    expect(fog.near).toBeGreaterThan(near);
+    expect(fog.far).toBe(far);
+  });
   it('keeps neighborhoods clear and reserves stronger haze for the distance across device tiers', () => {
     const fog = createEarthFog('webgl');
     const visibility: number[] = [];

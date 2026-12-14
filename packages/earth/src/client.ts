@@ -33,6 +33,7 @@ export {
 export type {
   EarthActorBehaviour,
   EarthActorChange,
+  EarthActorIk,
   EarthActorLookTarget,
   EarthActorPose,
   EarthActorSettings,
@@ -98,6 +99,7 @@ export {
   earthDomeSky,
   earthHazeHorizon,
   earthStreamDistance,
+  earthWeatherHaze,
   updateEarthFog,
 } from './client/atmosphere';
 export {
@@ -156,19 +158,28 @@ export {
   type EarthClipVideoSource,
 } from './client/clip-export';
 export {
+  decodeEarthClip,
+  EARTH_CLIP_FILE_FORMAT,
+  encodeEarthClip,
+} from './client/clip-file';
+export {
   EARTH_PLAYBACK_CAMERAS,
   type EarthPlayback,
   type EarthPlaybackCamera,
   type EarthPlaybackOptions,
   earthClipStart,
+  PLAYBACK_NEAR,
   type PlaybackReadiness,
 } from './client/clip-playback';
 export {
   createEarthRecorder,
   EARTH_LOW_MEMORY_RECORDING_BYTES,
+  EARTH_RECORDER_MAX_SECONDS,
   type EarthRecorder,
   type EarthRecorderFrame,
   type EarthRecorderOptions,
+  type EarthRecorderSpan,
+  type EarthRecorderSpanLoss,
 } from './client/clip-recorder';
 export {
   EARTH_PACK_IDS,
@@ -214,6 +225,8 @@ export {
   type EarthRiding,
   type EarthTerrainSource,
   type EarthVehicleDamage,
+  type EarthVehicleDamageState,
+  type EarthVehiclePartDamage,
   type EarthVehiclePose,
   type EarthVehicleSpec,
   type EarthVehicleStatus,
@@ -230,9 +243,21 @@ export {
   earthOrbitMaxRange,
   mountEarthView,
 } from './client/earth-view';
+// Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
+export {
+  type EarthFilmReplayOptions,
+  earthFilmReplayShots,
+  earthFilmReplaySpec,
+} from './client/film-replay';
 export type { EarthFleet, EarthFleetContent, EarthFleetOptions } from './client/fleet';
 export { createEarthFleet } from './client/fleet';
 export { composeEarthGroundGrading } from './client/ground-grading';
+export {
+  EarthGroundSurface,
+  type EarthGroundSurfaceOptions,
+  landGround,
+  roadGround,
+} from './client/ground-surface';
 export {
   EARTH_GUIDEWAY_BEAM,
   type EarthGuidewayStation,
@@ -362,12 +387,15 @@ export {
   earthFixedPixelRatio,
   earthFixedPreset,
   earthInitialQualityLevel,
+  earthLowMemoryAdmission,
   earthLowMemoryDevice,
   earthMemoryBudget,
   earthNightBudget,
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthShadowCeiling,
+  earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
   earthWorldgenCacheBytes,
@@ -421,8 +449,27 @@ export {
   isMonorailTrack,
   isRunningTrack,
 } from './client/rail';
-export { createRegionalGroundColor } from './client/regional-ground';
-// Replays: cameras, the cinematic cut, and a controller for a host's panel (see replay-*.ts).
+export {
+  fitFov,
+  REGARD_FOV,
+  type RegardBaseShot,
+  RegardCamera,
+  type RegardCameraOptions,
+  type RegardShot,
+  RegardShotCamera,
+  regardDistance,
+  shortSideFov,
+} from './client/regard-camera';
+export {
+  createRegionalGrass,
+  createRegionalGroundColor,
+  earthRegionalLook,
+} from './client/regional-ground';
+export {
+  createRegionalWaterTint,
+  type RegionalWaterTint,
+  type RegionalWaterTintOptions,
+} from './client/regional-water';
 export {
   EARTH_REPLAY_FOV,
   EARTH_REPLAY_PROFILES,
@@ -437,6 +484,7 @@ export {
   type EarthReplayPose,
   type EarthReplayProfile,
   type EarthReplayRecordedShot,
+  type EarthReplayRegardShot,
   type EarthReplayScene,
   type EarthReplaySeatShot,
   type EarthReplayShot,
@@ -470,6 +518,11 @@ export {
   type EarthClipSubjectKind,
   earthClipSubject,
 } from './client/replay-subject';
+export {
+  type EarthResourceReport,
+  earthResourceReport,
+  updateEarthDetail,
+} from './client/resource-report';
 export {
   type EarthRideEnd,
   type EarthRideFrame,
@@ -552,6 +605,11 @@ export {
   soundscapeLevel,
 } from './client/soundscape-catalog';
 export {
+  type EarthDirectedPoint,
+  type EarthDirectedScene,
+  type EarthDirectedShot,
+  type EarthDirection,
+  type EarthDirectionOutcome,
   EarthStage,
   type EarthStageEvent,
   type EarthStageFrame,
@@ -575,6 +633,23 @@ export {
   type StageCastFrame,
   type StageCastHost,
 } from './client/stage-cast';
+export {
+  EARTH_FILM_REGARD_EASE,
+  EARTH_FILM_SHOTS,
+  EARTH_STAGE_FEATURES,
+  type EarthFilming,
+  type EarthFilmLogEntry,
+  type EarthFilmOptions,
+  type EarthFilmOutcome,
+  type EarthFilmRegard,
+  type EarthFilmRegardState,
+  type EarthFilmShot,
+  type EarthFilmShotName,
+  earthFilmDistance,
+  earthFilmSequenceShot,
+  earthFilmShot,
+  StageFilm,
+} from './client/stage-film';
 export {
   createStagePath,
   type MonotoneCurve,

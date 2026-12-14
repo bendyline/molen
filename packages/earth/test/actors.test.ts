@@ -161,6 +161,7 @@ describe('Earth view actors', () => {
     });
     director.attach({ world, root, isAreaReady: () => ready });
     director.api.add({ id: 'newcomer', figure: PERSON, latitude: 0, longitude: 0 });
+    expect(director.api.figure('newcomer')).toEqual(PERSON);
     const frame = () =>
       director.update(
         1 / 60,
@@ -195,6 +196,44 @@ describe('Earth view actors', () => {
     director.dispose();
     ground.geometry.dispose();
     car.geometry.dispose();
+  });
+
+  it("draws a host's hand goals on an actor (a gesture) until let go", () => {
+    const world = new World({ tickRate: 60, seed: 'actor-gesture' });
+    const root = new THREE.Group();
+    const ground = new THREE.Mesh(new THREE.BoxGeometry(100, 1, 100));
+    ground.position.y = 99.5;
+    root.add(ground);
+    root.updateMatrixWorld(true);
+    const director = new EarthActorDirector({
+      toWorld: (latitude, longitude) => [longitude, latitude],
+      toGeo: (x, z) => ({ latitude: z, longitude: x }),
+      groundHeight: () => 100,
+      emit: () => {},
+    });
+    director.attach({ world, root, isAreaReady: () => true });
+    director.api.add({ id: 'chief', figure: PERSON, latitude: 2, longitude: 2 });
+    const frame = () =>
+      director.update(
+        1 / 60,
+        0,
+        [0, 102, 0],
+        { position: [0, 100, 0], heading: 0, vehicle: undefined, eye: [0, 101.7, 0] },
+        { visible: false },
+      );
+    for (let i = 0; i < 5; i++) frame();
+    const wave = { 'hand.r': [-0.5, 1.7, 0.08] as [number, number, number] };
+    const bend = { 'hand.r': [-0.55, -0.83, 0.05] as [number, number, number] };
+    director.api.setIk('chief', wave, bend);
+    frame();
+    const drawn = () => director.drawn().find((walker) => walker.id === 'chief');
+    expect(drawn()?.ik).toEqual(wave);
+    expect(drawn()?.ikBend).toEqual(bend);
+    director.api.setIk('chief', null);
+    frame();
+    expect(drawn()?.ik).toBeUndefined();
+    director.dispose();
+    ground.geometry.dispose();
   });
 
   it('wades into water from the shore, swims where it is deep, and is drawn at the surface', () => {
@@ -669,7 +708,12 @@ describe('EarthActorDirector with ambient life', () => {
     };
     const first = pedestrians[0] as string;
     const before = [...(world.get(first, Transform)?.pos ?? [])];
+    const body = world.get(first, componentHandle('figure'));
     expect(director.api.adopt(first)).toBe(first);
+    // The adopted actor keeps the pedestrian's body, and says what it is (as a copy).
+    const figure = director.api.figure(first);
+    expect(figure).toEqual(body);
+    expect(figure).not.toBe(body);
     expect(world.has(first, AmbientAgent)).toBe(false);
     expect(world.has(first, Marker)).toBe(true);
     frames(60);
@@ -708,6 +752,7 @@ describe('EarthActorDirector with ambient life', () => {
     // A pedestrian that is gone (or never was) cannot be adopted.
     expect(director.api.adopt('ambient:pedestrian:nobody')).toBeUndefined();
     expect(director.api.adopt('stroller')).toBeUndefined();
+    expect(director.api.figure('ambient:pedestrian:nobody')).toBeUndefined();
     director.dispose();
     ambient.dispose();
   });

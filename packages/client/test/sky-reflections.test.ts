@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
-import { SkyVisual } from '../src/sky/visual';
+import { circumsolarShare, SkyVisual } from '../src/sky/visual';
 import {
   luminance,
   reflectionStateFromLights,
@@ -27,6 +27,26 @@ function irradiance(state: SkyReflectionState, normal: readonly number[]): numbe
     }
   }
   return (sum * 4 * Math.PI) / (steps * steps);
+}
+
+/** As `irradiance`, per channel. */
+function irradianceRgb(state: SkyReflectionState, normal: readonly number[]): THREE.Color {
+  const color = new THREE.Color();
+  const sum = new THREE.Color(0, 0, 0);
+  const steps = 96;
+  for (let i = 0; i < steps; i++) {
+    const y = -1 + (2 * (i + 0.5)) / steps;
+    const r = Math.sqrt(1 - y * y);
+    for (let j = 0; j < steps; j++) {
+      const angle = (2 * Math.PI * (j + 0.5)) / steps;
+      const x = r * Math.cos(angle);
+      const z = r * Math.sin(angle);
+      const cosine =
+        x * (normal[0] as number) + y * (normal[1] as number) + z * (normal[2] as number);
+      if (cosine > 0) sum.add(sampleSkyReflection(state, x, y, z, color).multiplyScalar(cosine));
+    }
+  }
+  return sum.multiplyScalar((4 * Math.PI) / (steps * steps));
 }
 
 function setup() {
@@ -218,5 +238,104 @@ describe('shared sky reflections', () => {
     reflections.dispose();
     expect(scene.environment).toBeNull();
     sky.dispose();
+  });
+});
+
+describe('circumsolar sky light', () => {
+  const RAD = Math.PI / 180;
+  /** A clear custom sky with the sun `altitude` degrees up, lit like the Earth view's rig. */
+  const skyAt = (altitude: number, circumsolar?: number): SkyVisual => {
+    const sky = new SkyVisual({
+      mode: 'custom',
+      sunBody: { direction: [Math.cos(altitude * RAD), Math.sin(altitude * RAD), 0] },
+      lighting: {
+        sunIntensity: 4.9,
+        dayAmbient: 1.4,
+        referenceElevation: 26,
+        ...(circumsolar === undefined ? {} : { circumsolar }),
+      },
+    });
+    sky.update(0);
+    return sky;
+  };
+  /** Light on level ground from the sky alone (in a cast shadow), and in sun as well. */
+  const level = (sky: SkyVisual, altitude: number) => {
+    const shade = sky.ambientLight.intensity * luminance(sky.ambientLight.color);
+    const sun = sky.sunLight.intensity * luminance(sky.sunLight.color) * Math.sin(altitude * RAD);
+    return { shade, lit: shade + sun };
+  };
+
+  it('casts its share of the sky with the sun: shadowed ground darker, sunlit ground the same', () => {
+    for (const altitude of [26, 50, 70]) {
+      const even = skyAt(altitude);
+      const cast = skyAt(altitude, 0.6);
+      const a = level(even, altitude);
+      const b = level(cast, altitude);
+      expect(b.lit).toBeCloseTo(a.lit, 6);
+      expect(b.shade).toBeCloseTo(a.shade * 0.4, 6);
+      // In the same color as the map lights it: the moved light is skylight, not the sun's
+      // warmer light (which turned grey paving tan from the air).
+      const litColor = (sky: SkyVisual): THREE.Color =>
+        sky.sunLight.color
+          .clone()
+          .multiplyScalar(sky.sunLight.intensity * Math.sin(altitude * RAD))
+          .add(irradianceRgb(sky.reflectionState, [0, 1, 0]));
+      const [ra, rb] = [litColor(even), litColor(cast)];
+      expect(rb.r).toBeCloseTo(ra.r, 2);
+      expect(rb.g).toBeCloseTo(ra.g, 2);
+      expect(rb.b).toBeCloseTo(ra.b, 2);
+      expect(rb.b / rb.r).toBeCloseTo(ra.b / ra.r, 2);
+      // The reflection map, which replaces the hemisphere while it is on, agrees on both.
+      expect(irradiance(cast.reflectionState, [0, 1, 0])).toBeCloseTo(
+        irradiance(even.reflectionState, [0, 1, 0]) * 0.4,
+        2,
+      );
+      even.dispose();
+      cast.dispose();
+    }
+  });
+
+  it('keeps the light from sunlit ground below, in the hemisphere and in the map', () => {
+    const even = skyAt(50);
+    const cast = skyAt(50, 0.6);
+    const ground = (sky: SkyVisual): number =>
+      sky.ambientLight.intensity * luminance(sky.ambientLight.groundColor);
+    expect(ground(cast)).toBeCloseTo(ground(even), 6);
+    expect(cast.reflectionState.ground).toEqual(even.reflectionState.ground);
+    // A face turned down sees ground and a band of sky under the horizon blending into it: it
+    // keeps most of its light (0.85 with this share), where level ground in shade keeps 0.4.
+    expect(irradiance(cast.reflectionState, [0, -1, 0])).toBeGreaterThan(
+      irradiance(even.reflectionState, [0, -1, 0]) * 0.8,
+    );
+    even.dispose();
+    cast.dispose();
+  });
+
+  it('casts none from a low sun or through cloud that takes the beam', () => {
+    expect(circumsolarShare(0.6, 5, 1, 1)).toBe(0);
+    expect(circumsolarShare(0.6, 14, 1, 1)).toBeCloseTo(0.3, 6);
+    expect(circumsolarShare(0.6, 40, 1, 1)).toBeCloseTo(0.6, 6);
+    expect(circumsolarShare(0.6, 40, 1, 0.25)).toBeCloseTo(0.15, 6);
+    expect(circumsolarShare(undefined, 40, 1, 1)).toBe(0);
+    expect(circumsolarShare(2, 40, 1, 1)).toBe(0.9);
+    // At 5° the rig is unchanged, twilight and night fill included.
+    const even = skyAt(5);
+    const cast = skyAt(5, 0.6);
+    expect(cast.sunLight.intensity).toBe(even.sunLight.intensity);
+    expect(cast.ambientLight.intensity).toBe(even.ambientLight.intensity);
+    even.dispose();
+    cast.dispose();
+    // Overcast: the beam is nearly gone, and so is the share.
+    const overcast = (circumsolar?: number): SkyVisual => {
+      const sky = skyAt(50, circumsolar);
+      sky.setCloudAttenuation(1);
+      sky.update(0);
+      return sky;
+    };
+    const grey = overcast();
+    const greyCast = overcast(0.6);
+    expect(level(greyCast, 50).shade).toBeGreaterThan(level(grey, 50).shade * 0.94);
+    grey.dispose();
+    greyCast.dispose();
   });
 });

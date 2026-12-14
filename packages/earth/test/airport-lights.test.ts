@@ -110,3 +110,65 @@ it('builds an airport’s lit runways once its ground has loaded, and shows them
   lights.dispose();
   now.mockRestore();
 });
+
+it('re-places an airport’s lights when finer ground loads under them after they were built', async () => {
+  const airport: EarthAirport = {
+    id: 'KTEST',
+    name: 'Test Field',
+    runways: [
+      {
+        id: '09/27',
+        ends: [
+          [0, 0],
+          [0.03, 0],
+        ],
+        width: 45,
+        surface: 'ASP',
+        lighted: true,
+      },
+    ],
+  };
+  // A coarse tile first: the ground rises 20 m along the runway; then the graded runway, level at
+  // 100 m, except where it has not loaded (the far approach).
+  let ground: (x: number) => number | undefined = (x) => 100 + (x / 3000) * 20;
+  const now = vi.spyOn(performance, 'now');
+  const lights = new EarthAirportLights({
+    airports: { inBounds: async () => [airport] },
+    material: new THREE.MeshBasicMaterial(),
+    project: (longitude, latitude) => [longitude * 100_000, -latitude * 100_000],
+    unproject: (x, z) => [x / 100_000, -z / 100_000],
+    sampleHeight: (x) => ground(x),
+  });
+  const drawn = (): { x: number; y: number }[] => {
+    const mesh = lights.object.children[0] as THREE.Mesh;
+    const at = mesh.geometry.getAttribute('glowAt');
+    return Array.from({ length: at.count }, (_, i) => ({
+      x: mesh.position.x + at.getX(i),
+      y: mesh.position.y + at.getY(i),
+    }));
+  };
+  now.mockReturnValue(0);
+  lights.update([0, 500, 0], 1);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(Math.max(...drawn().map(({ y }) => y))).toBeGreaterThan(120);
+  ground = (x) => (x > 3100 ? undefined : 100);
+  // The next look finds the airport built; the frame after it re-places its lights.
+  now.mockReturnValue(10_000);
+  lights.update([0, 500, 0], 1);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  now.mockReturnValue(10_016);
+  lights.update([0, 500, 0], 1);
+  const placed = drawn();
+  // Within 5 cm of the ground (a light nearer than that is left), or where it was if unknown.
+  for (const { x, y } of placed)
+    if (x <= 3100) expect(Math.abs(y - 100.4)).toBeLessThanOrEqual(0.05);
+    else expect(y).toBeCloseTo(100.4 + (x / 3000) * 20, 4);
+  // The batch's bounds follow its lights, so it is not culled where it now is.
+  const mesh = lights.object.children[0] as THREE.Mesh;
+  const box = mesh.geometry.boundingBox as THREE.Box3;
+  // Its lowest light, once the near approach 6 m down, is now on the runway's level.
+  expect(Math.abs(box.min.y + mesh.position.y - (100.4 - 0.6))).toBeLessThanOrEqual(0.05);
+  expect(lights.stats().lights).toBe(placed.length);
+  lights.dispose();
+  now.mockRestore();
+});

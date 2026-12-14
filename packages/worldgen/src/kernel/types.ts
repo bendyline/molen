@@ -426,6 +426,8 @@ export interface BuildingRequest {
   priority?: number;
   /** Caller-owned stable identity, e.g. `f:123456` or `room:hall-1`; seeds every look choice. */
   identity: string;
+  /** Shared construction choices within one style. Dimensions and finishes remain individual. */
+  streetIdentity?: string;
   /** Opaque category labels, most specific first (e.g. `['house', 'building']`). */
   labels: string[];
   /** Opaque surrounding label (e.g. the land class the outline sits in). */

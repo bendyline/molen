@@ -21,11 +21,14 @@
  */
 import { LOD_FADE_MILLISECONDS, LodFade, lodFadeReady } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
+import type { BuildingDetailBudget } from './building-detail';
 
 /** Shared mutable rendering policy. Mutations affect resident LODs without regenerating geometry. */
 export interface ScreenSpaceLodPolicy {
   /** Actual drawing-buffer height, not CSS height. */
   viewportHeight: number;
+  /** Optional independently adjustable generated facades and window lighting. */
+  buildings?: BuildingDetailBudget;
   /** Maximum projected geometric/detail error, in rendered pixels. */
   maxPixelError: number;
   /**
@@ -57,6 +60,8 @@ const WARM_EVERY_MS = 500;
 export class ScreenSpaceLod extends THREE.LOD {
   private readonly errors: number[] = [];
   private selectedLevel = 0;
+  /** Only generated building cells can shed trim under memory pressure. */
+  buildingCell: boolean = false;
   /** The level drawn outside a fade: the one a fade starts from. */
   private shownLevel = 0;
   private crossFade: { from: number; to: number; fadeOut: LodFade; fadeIn: LodFade } | undefined;
@@ -93,11 +98,19 @@ export class ScreenSpaceLod extends THREE.LOD {
     const perspective = camera as THREE.PerspectiveCamera;
     if (perspective.isPerspectiveCamera) {
       const focal = height / (2 * Math.tan((perspective.fov * Math.PI) / 360));
+      const limited = this.buildingCell && this.policy.buildings?.pressured;
       for (let i = 1; i < this.levels.length; i++) {
         const level = this.levels[i];
-        if (level)
-          level.distance =
-            scale * (this.radius / perspective.zoom + ((this.errors[i] as number) * focal) / error);
+        if (!level) continue;
+        const normal = ((this.errors[i] as number) * focal) / error;
+        // Keep the ordinary choice within 60 m of the cell, even allowing for hysteresis.
+        const distance = limited
+          ? Math.min(
+              normal,
+              Math.max(((this.radius + 60) / 0.85 - this.radius) / perspective.zoom, normal * 0.7),
+            )
+          : normal;
+        level.distance = scale * (this.radius / perspective.zoom + distance);
       }
       // THREE.LOD divides camera distance by zoom. Compensating the bounds term preserves
       // the near region while geometric error naturally follows magnification.

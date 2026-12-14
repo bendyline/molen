@@ -71,6 +71,45 @@ describe('the grass a tile grows', () => {
     expect(turfRequestFromTile(tile, 1000, GREEN, [], false)).toBeUndefined();
   });
 
+  it('grows no airfield grass on the paved part of an airport, as the land cover paints it', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.landcover = [
+      { class: 'aerodrome', polygons: [{ outer: rect(0, 0, 1, 1) }] },
+      // A mapped apron, its margin paved too (terrain's terrainAirfieldPaving).
+      { class: 'apron', polygons: [{ outer: rect(0.4, 0.1, 0.6, 0.2) }] },
+    ];
+    tile.transportation = [
+      {
+        class: 'aeroway',
+        subclass: 'runway',
+        width: 45,
+        lines: [
+          [
+            [0, 0.8],
+            [1, 0.8],
+          ],
+        ],
+      },
+    ];
+    const request = turfRequestFromTile(tile, 1000, GREEN, [], false) as TurfRequest;
+    expect(labels(request)).toEqual(['aerodrome']);
+    const cleared = (x: number, z: number) =>
+      request.clear.some(
+        (exclusion) =>
+          exclusion.ring !== undefined &&
+          x >= (exclusion.ring[0]?.[0] ?? 0) &&
+          x <= (exclusion.ring[1]?.[0] ?? 0) &&
+          z >= (exclusion.ring[0]?.[1] ?? 0) &&
+          z <= (exclusion.ring[2]?.[1] ?? 0),
+      );
+    expect(cleared(500, 150)).toBe(true);
+    // The runway's strip and the open field beyond keep their grass.
+    expect(cleared(500, 780)).toBe(false);
+    expect(cleared(100, 500)).toBe(false);
+    // Rows of paved cells, not a rectangle a cell.
+    expect(request.clear.length).toBeLessThan(48);
+  });
+
   it('grows unmapped ground and yards only where the region paints them green', () => {
     const tile = createEmptyTerrainSemanticTile();
     tile.landcover = [

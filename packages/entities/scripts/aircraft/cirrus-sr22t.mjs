@@ -921,6 +921,8 @@ function cockpit(root, m) {
   d.rod([0, 1.014, 0.27], [0.026, 1.014, 0.28], 0.007, red);
   for (const side of [-1, 1]) {
     // A Cirrus side yoke translates for pitch and rotates about its shaft for roll.
+    // A fixed sleeve on the outboard ledge accepts the sliding shaft.
+    d.box([0.139, 0.094, 0.12], [side * 0.589, 1.25, 1.058], m.dark);
     // Side yoke: a chrome tube sliding out of the side panel, ending in a swept handle that
     // rises inboard to a switch head (trim hat, red autopilot disconnect).
     const g = group(cabin, `Cirrus-side-yoke-${side}`, [side * 0.56, 1.25, 0.86]),

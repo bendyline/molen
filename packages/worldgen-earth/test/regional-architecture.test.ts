@@ -1,6 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
-import { createEmptyTerrainSemanticTile } from '@bendyline/molen-terrain/kernel';
+import {
+  createEmptyTerrainSemanticTile,
+  webMercatorScaleAtLatitude,
+  wgs84ToWebMercator,
+} from '@bendyline/molen-terrain/kernel';
 import {
   type BuildingMetrics,
   FLAT_GROUND,
@@ -10,6 +14,8 @@ import {
 } from '@bendyline/molen-worldgen/kernel';
 import { Color, SRGBColorSpace } from 'three';
 import { describe, expect, it } from 'vitest';
+import { streetCellAt } from '../src/kernel/building-identity';
+import { createRegionResolver } from '../src/kernel/region';
 import { createRegionalLibrary } from '../src/kernel/regional-content';
 import { regionalCatalogSchema } from '../src/kernel/regional-content-schema';
 import { createRegionalEnvironment } from '../src/kernel/regional-environment';
@@ -44,7 +50,120 @@ const selected = (
     'same-building',
   ).style.replace(/\.(compact|open)$/, '');
 
+/** A 200 m tile whose north-west corner is that of the street cell holding (lon, lat). */
+function streetCellTile(lon: number, lat: number, metersPerUnit: number, size = 200) {
+  const cell = streetCellAt(lon, lat);
+  const [mx, mz] = wgs84ToWebMercator(cell.west, cell.north);
+  return {
+    level: 15,
+    x: 0,
+    z: 0,
+    originX: mx * metersPerUnit,
+    originZ: mz * metersPerUnit,
+    size,
+    metersPerUnit,
+    levelBelowMax: 0,
+  };
+}
+
+/** 36 detached homes on a 135 x 85 m block, in a tile's units. */
+function streetOfHomes() {
+  const tile = createEmptyTerrainSemanticTile();
+  for (let i = 0; i < 36; i++) {
+    const x = 0.03 + (i % 9) * 0.075,
+      z = 0.03 + Math.floor(i / 9) * 0.11;
+    tile.buildings.push({
+      id: i + 1,
+      class: 'house',
+      levels: 2,
+      polygons: [
+        {
+          outer: [
+            [x, z],
+            [x + 0.04, z],
+            [x + 0.04, z + 0.06],
+            [x, z + 0.06],
+          ],
+        },
+      ],
+    });
+  }
+  return tile;
+}
+
 describe('ordinary regional architecture', () => {
+  it('groups the same homes into the same streets whatever latitude the view is anchored at', () => {
+    // Amsterdam, drawn in a frame anchored at the city and in one anchored a degree north of it
+    // (a session started elsewhere, or a re-anchor): world meters differ by about 2%, which put
+    // every home of a world-meter grid in a different street.
+    const [lon, lat] = [4.8867, 52.3726];
+    const streets = (frameLatitude: number) => {
+      const metersPerUnit = webMercatorScaleAtLatitude(frameLatitude);
+      const regions = createRegionResolver(atlas, { metersPerUnit });
+      const environment = createRegionalEnvironment({ catalogs: [doc] }, metersPerUnit, regions);
+      // The same ground: the tile spans the same Web Mercator meters in either frame.
+      const geom = streetCellTile(
+        lon,
+        lat,
+        metersPerUnit,
+        (200 * metersPerUnit) / webMercatorScaleAtLatitude(lat),
+      );
+      return semanticTileToBatch(streetOfHomes(), geom, {
+        pack,
+        environment,
+        regions,
+      }).buildings.map((building) => building.streetIdentity);
+    };
+    const home = streets(lat);
+    expect(home.filter((street) => street !== undefined).length).toBeGreaterThan(12);
+    expect(streets(lat + 1)).toEqual(home);
+    expect(streets(lat - 0.37)).toEqual(home);
+  });
+
+  it.each([
+    ['Amsterdam', 4.8867, 52.3726, 'lowland'],
+    ['Breda', 4.776, 51.588, 'lowland'],
+    ['Kyoto', 135.768, 35.01, 'east_asian'],
+  ] as const)('groups homes within the mapped family in %s across tile levels', (_, lon, lat, family) => {
+    const metersPerUnit = webMercatorScaleAtLatitude(lat);
+    const regions = createRegionResolver(atlas, { metersPerUnit });
+    const environment = createRegionalEnvironment({ catalogs: [doc] }, metersPerUnit, regions);
+    // The tile's corner on the north-west corner of a street cell, so every home is in it.
+    const geom = streetCellTile(lon, lat, metersPerUnit);
+    const tile = streetOfHomes();
+    const options = { pack, environment, regions };
+    const homes = semanticTileToBatch(tile, geom, options).buildings;
+    const shared = homes.filter((b) => b.streetIdentity !== undefined);
+    expect(homes).toHaveLength(36);
+    expect(homes.every((b) => b.style?.includes(`.${family}.detached`) && b.levels === 2)).toBe(
+      true,
+    );
+    expect(shared.length).toBeGreaterThan(12);
+    expect(shared.length).toBeLessThan(33);
+    expect(new Set(shared.map((b) => b.streetIdentity)).size).toBe(1);
+    expect(new Set(shared.map((b) => b.style)).size).toBe(1);
+    expect(new Set(homes.map((b) => b.style)).size).toBeGreaterThan(1);
+    const coarse = semanticTileToBatch(tile, { ...geom, levelBelowMax: 1 }, options).buildings;
+    expect(coarse.map((b) => b.streetIdentity)).toEqual(homes.map((b) => b.streetIdentity));
+    const recipes = shared.map((request) => {
+      const style = pack.archstyles[request.style ?? ''];
+      if (!style) throw new Error('Missing regional style');
+      return generateBuilding(
+        {
+          request,
+          style,
+          pack: { name: pack.id, version: pack.version },
+          ground: FLAT_GROUND,
+          tier: 3,
+        },
+        new MeshBufferBuilder(),
+      ).recipe;
+    });
+    expect(new Set(recipes.map((r) => r?.bayWidth)).size).toBe(1);
+    expect(new Set(recipes.map((r) => r?.parts.roof.ref)).size).toBe(1);
+    expect(new Set(recipes.map((r) => r?.seed)).size).toBe(shared.length);
+    expect(new Set(recipes.map((r) => r?.parts.wall.color.join())).size).toBeGreaterThan(1);
+  });
   it('chooses regional lot plans, garages and materials for inferred homes, and shops for commercial land', () => {
     const tile = createEmptyTerrainSemanticTile();
     tile.transportation = [

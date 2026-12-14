@@ -448,6 +448,23 @@ describe('the tuft model', () => {
     }
   });
 
+  it('keeps the heart upright with varied shoulders and bowed outer blades', () => {
+    const geometry = createTuftGeometry(0);
+    const position = geometry.getAttribute('position');
+    const bends = new Set<number>();
+    let bowed = 0;
+    for (let i = 0; i < position.count; i += 18) {
+      const shoulder = position.getY(i + 2);
+      const tip = position.getY(i + 14);
+      bends.add(Math.round(shoulder * 100));
+      if (shoulder > tip) bowed++;
+    }
+    expect(bends.size).toBeGreaterThan(9);
+    expect(bowed).toBeGreaterThan(0);
+    expect(bowed).toBeLessThan(11);
+    geometry.dispose();
+  });
+
   it('is a library builtin with a near, a middle and a far level', async () => {
     const library = new ModelLibrary();
     const close = await library.prepare(TURF_TUFT_MODEL, false);

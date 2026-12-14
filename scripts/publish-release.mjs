@@ -5,7 +5,7 @@
 // partway, rerun the Release workflow: there is nothing new to version, and this publishes the
 // versions still missing from npm.
 //
-// CI already checked this source (scripts/require-green-ci.mjs), and the tarballs hold only what
+// The Release run's own CI checked this source (its `ci` job), and the tarballs hold only what
 // tsdown writes, so this compiles the stamped packages and reads no content: no GLBs, no content
 // packs, no site. packRelease checks every tarball before anything is published.
 import { execFileSync } from 'node:child_process';

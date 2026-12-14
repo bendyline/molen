@@ -133,6 +133,21 @@ function tileAt(
   };
 }
 
+/** The tile with canopy evidence of one share over all of it (canopy-grid.ts). */
+function withCanopy(tile: TerrainSemanticTile, share: number): TerrainSemanticTile {
+  return {
+    ...tile,
+    canopy: {
+      source: 'fixture',
+      year: 2024,
+      columns: 1,
+      rows: 1,
+      box: [0, 0, 1, 1],
+      values: [share],
+    },
+  };
+}
+
 function world(sites: StreetTreeSite[], origin: [number, number]): [number, number][] {
   return sites.map((site) => [site.x + origin[0], site.z + origin[1]]);
 }
@@ -339,15 +354,81 @@ describe('planStreetTrees', () => {
     ).toEqual([]);
   });
 
+  it('plants no street tree where no canopy was seen', () => {
+    const origin: [number, number] = [0, 0];
+    const frame = { tileSize: 400, origin };
+    for (const extra of [{}, { front: 6.5, half: 7.5 }])
+      for (const options of [{ rows: 1, fill: 1 }, { rows: 0, yards: 1 }, {}]) {
+        const tile = tileAt(origin, 400, extra);
+        expect(planStreetTrees(tile, frame, options).length).toBeGreaterThan(3);
+        // A whole-percent grid reads 0 where a cell holds a tree or two at most.
+        expect(planStreetTrees(withCanopy(tile, 0), frame, options)).toEqual([]);
+      }
+  });
+
+  it("plants a town centre's street as a row where canopy was seen, else leaves it bare", () => {
+    const origin: [number, number] = [0, 0];
+    const frame = { tileSize: 400, origin };
+    const core = tileAt(origin, 400, { front: 6.5, half: 7.5 });
+    // Elm's terrace, away from its open ends and the corner lots by Oak Avenue (yards, so the prior).
+    const elm = (sites: StreetTreeSite[]) =>
+      sites.filter(
+        (site) =>
+          Math.abs(site.dx) > 0.9 && Math.abs(site.x - CROSS_X) > 25 && site.x > 25 && site.x < 375,
+      );
+    // Canopy over CANOPY_ROW: every stretch a row (in pits), whatever the prior says, and the
+    // same trees a row would have had.
+    const planted = elm(planStreetTrees(withCanopy(core, 0.08), frame, { rows: 0 }));
+    const rows = elm(planStreetTrees(core, frame, { rows: 1 }));
+    expect(planted.length).toBeGreaterThan(20);
+    expect(planted.map((site) => site.identity)).toEqual(rows.map((site) => site.identity));
+    expect(planted.every((site) => site.planting === 'pit')).toBe(true);
+    // Between the trace and CANOPY_ROW, some stretches are rows and the rest bare: no yard share.
+    let rowed = 0;
+    let bare = 0;
+    for (let i = 0; i < 60; i++) {
+      const tile = withCanopy(
+        tileAt(origin, 400, { front: 6.5, half: 7.5, name: `Street ${i}` }),
+        0.02,
+      );
+      const sites = elm(planStreetTrees(tile, frame, { rows: 1 }));
+      if (sites.length === 0) bare++;
+      else {
+        rowed++;
+        // A row's trees, in its patches (each street its own), not a yard's fifth.
+        expect(sites.length).toBeGreaterThan(planted.length * 0.3);
+      }
+    }
+    // A chance of (0.02 - 0.005) / (0.03 - 0.005) = 0.6 per stretch.
+    expect(rowed).toBeGreaterThan(60 * 0.4);
+    expect(bare).toBeGreaterThan(60 * 0.2);
+  });
+
+  it('keeps the prior where a yard may hold the canopy seen', () => {
+    const origin: [number, number] = [0, 0];
+    const frame = { tileSize: 400, origin };
+    // Houses behind front yards: canopy there may be the owners' trees, so it decides nothing.
+    for (const options of [{ rows: 1, fill: 0.7 }, { rows: 0, yards: 1 }, {}]) {
+      const suburb = tileAt(origin, 400);
+      expect(planStreetTrees(withCanopy(suburb, 0.3), frame, options)).toEqual(
+        planStreetTrees(suburb, frame, options),
+      );
+    }
+  });
+
   it('is the same planting whichever way the world is cut into tiles', () => {
     const cases = [{ rows: 1, fill: 0.7 }, { rows: 0, yards: 1 }, {}].flatMap((options) => [
       { options, extra: {} },
       // A town centre, where trees stand in pits.
       { options, extra: { front: 6.5, half: 7.5 } },
+      // A town centre whose canopy makes some stretches rows (uniform, so every cut sees it).
+      { options, extra: { front: 6.5, half: 7.5 }, canopy: 0.02 },
     ]);
-    for (const { options, extra } of cases) {
+    for (const { options, extra, canopy } of cases) {
+      const cut = (tile: TerrainSemanticTile) =>
+        canopy === undefined ? tile : withCanopy(tile, canopy);
       const whole = planStreetTrees(
-        tileAt([0, 0], 400, extra),
+        cut(tileAt([0, 0], 400, extra)),
         { tileSize: 400, origin: [0, 0] },
         options,
       );
@@ -358,7 +439,7 @@ describe('planStreetTrees', () => {
         [200, 200],
       ].flatMap(([x, z]) =>
         planStreetTrees(
-          tileAt([x as number, z as number], 200, extra),
+          cut(tileAt([x as number, z as number], 200, extra)),
           { tileSize: 200, origin: [x as number, z as number] },
           options,
         ),

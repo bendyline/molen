@@ -15,6 +15,8 @@ export interface AmbientClassPolicy {
   far: number;
   /** Remove beyond this distance (metres). */
   keep: number;
+  /** Prefer short approaches to nearby junctions within the same ring and cap. */
+  preferJunctions?: boolean;
   /** Target agents per kilometre of lane within `far`. */
   perLaneKm: number;
   /** Hard cap on live agents of the class (consists for trains). */

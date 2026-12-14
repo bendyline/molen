@@ -69,6 +69,8 @@ export interface PoseEvalOptions {
   overrides?: Record<string, Quat>;
   /** Figure-local effector goals solved after the gait. */
   ik?: Partial<Record<FigureIkEffector, Vec3>>;
+  /** The way each `ik` limb's elbow or knee bends, figure-local, instead of the chain's own. */
+  ikBend?: Partial<Record<FigureIkEffector, Vec3>>;
   /** Re-anchor the root so this point sits at the figure origin (seats, saddles). */
   anchor?: FigureAnchor;
   /**
@@ -529,7 +531,7 @@ export function evaluatePose(
     poseModelSpace(pose, model);
     for (const effector of ['hand.l', 'hand.r', 'foot.l', 'foot.r'] as const) {
       const goal = opts.ik[effector];
-      if (goal !== undefined) applyIk(rig, cur, model, effector, goal);
+      if (goal !== undefined) applyIk(rig, cur, model, effector, goal, 0, opts.ikBend?.[effector]);
     }
     writeLocals(rig, cur, pose.local);
   }

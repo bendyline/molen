@@ -1,0 +1,169 @@
+{
+  "format": "molen/experience-play@1",
+  "name": "qualla-place-review",
+  "viewport": [1280, 720],
+  "path": "/?region=oahu&mode=human&figure=ada&progressive=0&hud=0&lat=21.2765837&lon=-157.8276946&alt=2.74&yaw=1.867&pitch=-0.1&date=2026-06-20T20:00:00Z&weather=sunny&tier=3&navigation=walk&walkView=first&month=12",
+  "probes": [
+    { "name": "navigation-status", "selector": "#navigation-status" },
+    { "name": "location", "selector": "#location" },
+    { "name": "performance-status", "selector": "#performance-status" },
+    { "name": "status", "selector": "#status" },
+    { "name": "sky-status", "selector": "#sky-status" },
+    { "name": "weather-status", "selector": "#weather-status" }
+  ],
+  "actions": [
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "waikiki-beach", "settleMs": 800, "timeoutMs": 90000 },
+    {
+      "type": "navigate",
+      "path": "/?region=oahu&mode=human&figure=ada&progressive=0&hud=0&lat=21.2765837&lon=-157.8276946&alt=2.74&yaw=1.867&pitch=-0.1&date=2026-06-20T20:00:00Z&weather=sunny&tier=3&navigation=walk&walkView=first&shadows=0&month=12"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "waikiki-shadow-control", "settleMs": 800, "timeoutMs": 90000 },
+    {
+      "type": "navigate",
+      "path": "/?region=seattle-bellevue-sammamish&mode=human&figure=ada&progressive=0&hud=0&lat=47.6095474&lon=-122.3419972&alt=52&yaw=-2.415&pitch=-0.1&date=2026-06-20T22:00:00Z&weather=rain&tier=3&navigation=walk&walkView=first&month=12"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "pike-place-rain", "settleMs": 800, "timeoutMs": 90000 },
+    { "type": "keys", "keys": ["w"], "durationMs": 4600 },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "pike-place-forward", "settleMs": 800, "timeoutMs": 90000 },
+    {
+      "type": "navigate",
+      "path": "/?region=seattle-bellevue-sammamish&mode=human&figure=ada&progressive=0&hud=0&lat=47.6095474&lon=-122.3419972&alt=52&yaw=-2.415&pitch=-0.1&date=2026-06-20T22:00:00Z&weather=sunny&tier=3&navigation=walk&walkView=first&month=12"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "pike-place-sun", "settleMs": 800, "timeoutMs": 90000 },
+    {
+      "type": "navigate",
+      "path": "/?region=new-delhi&mode=human&figure=ada&progressive=0&hud=0&lat=28.63145&lon=77.2189&alt=240&yaw=-1.7&pitch=-0.1&date=2026-06-20T10:00:00Z&weather=fair&tier=3&navigation=walk&walkView=first&month=12"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "connaught-place", "settleMs": 800, "timeoutMs": 90000 },
+    {
+      "type": "navigate",
+      "path": "/?region=new-delhi&mode=human&figure=ada&progressive=0&hud=0&lat=28.63145&lon=77.2189&alt=240&yaw=-1.7&pitch=-0.1&date=2026-06-20T10:00:00Z&weather=fair&tier=0&navigation=walk&walkView=first&memory=64&month=12"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "screenshot",
+      "name": "connaught-place-minimum",
+      "settleMs": 800,
+      "timeoutMs": 90000
+    },
+    {
+      "type": "navigate",
+      "path": "/?region=oahu&mode=human&lat=21.22&lon=-157.94&alt=6100&yaw=-0.8&pitch=-.61&date=2026-06-20T22:00:00Z&weather=fair&tier=3&hud=0&month=12"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "oahu-above-clouds", "settleMs": 800, "timeoutMs": 90000 },
+    {
+      "type": "navigate",
+      "path": "/?region=amsterdam&mode=human&figure=ada&progressive=0&hud=0&lat=52.3726&lon=4.8867&alt=9&yaw=-0.72&pitch=-0.1&date=2026-06-20T17:30:00Z&weather=fair&tier=3&navigation=walk&walkView=first&month=12"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "screenshot",
+      "name": "amsterdam-december-foliage",
+      "settleMs": 800,
+      "timeoutMs": 90000
+    },
+    {
+      "type": "navigate",
+      "path": "/?region=amsterdam&mode=human&figure=ada&progressive=0&hud=0&lat=52.3726&lon=4.8867&alt=9&yaw=-0.72&pitch=-0.1&date=2026-06-20T17:30:00Z&weather=fair&tier=3&navigation=walk&walkView=first&month=6"
+    },
+    {
+      "type": "wait-for",
+      "selector": "#navigation-status[data-state=\"grounded\"]",
+      "timeoutMs": 180000
+    },
+    {
+      "type": "wait-for",
+      "selector": "#performance-status",
+      "text": "streaming 0 tiles · 0 layers",
+      "timeoutMs": 180000
+    },
+    { "type": "screenshot", "name": "amsterdam-june-foliage", "settleMs": 800, "timeoutMs": 90000 }
+  ]
+}

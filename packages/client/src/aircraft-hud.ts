@@ -21,9 +21,8 @@
  * No shader, texture or render pass of its own: one dynamic mesh under the model, drawn after the
  * glass, depth-tested against the cockpit so a canopy bow in front still hides it.
  *
- * Gotchas: hosts pass the camera through `AircraftVisual.updateView` before `update`, so the eye is
- * current. The helmet's head orientation is read from the camera that last drew the mesh
- * (`onBeforeRender`), a frame late; until then its window faces the boresight.
+ * Hosts pass the camera through `AircraftVisual.updateView` before `update`. For older hosts
+ * supplying position alone, the helmet falls back to the last camera that drew the mesh.
  */
 import type {
   AircraftHudProfile,
@@ -171,6 +170,8 @@ export interface AircraftHudFrame {
   state: AircraftStateData;
   /** The camera in model coordinates; undefined hides the display. */
   eye: THREE.Vector3 | undefined;
+  /** Camera quaternion in the same frame as the aircraft's orientation (camera looks down −Z). */
+  rotation?: readonly [number, number, number, number] | undefined;
   /** Altitude above sea level, m. */
   altitude: number;
   /** True heading, radians clockwise from north. */
@@ -302,24 +303,30 @@ export function createAircraftHud(
     });
     return low <= high ? [low, high] : [0, 0];
   };
-  const dataY = -1.5 * DEG,
-    row = 1.7 * DEG;
-  const reach = Math.min(
-    ...[dataY + row * 1.4, dataY, dataY - row * 2.4].map((y) => {
-      const [low, high] = extent(design, y, false);
-      return Math.min(-low, high);
-    }),
+  // Fit the full height of each row, including the top corners of the heading digits on a
+  // round field. Keep this layout fixed in angle as the eye moves and the aperture changes.
+  const halfWidth = (y: number): number => {
+    const [low, high] = extent(design, y, false);
+    return Math.min(-low, high);
+  };
+  const dataY = -1.6 * DEG,
+    upperY = 0.85 * DEG,
+    lowerY = -3.65 * DEG,
+    // Keep the load reading above the high brow on the F-22.
+    loadY = (!helmet && hud.profile === 'us-gen5' ? -5.25 : -6.25) * DEG;
+  const reach = Math.min(halfWidth(dataY + DEG), halfWidth(dataY - DEG));
+  // Leave room for a five-digit altitude with its thousands separator and box.
+  const wide = Math.max(
+    3.5 * DEG,
+    Math.min(side * 0.6, reach - 3.9 * DEG, helmet ? side : 8.3 * DEG),
   );
-  // Speed box centered at -wide, altitude at +wide, each with its column inside the reach.
-  const wide = Math.max(3.5 * DEG, Math.min(side * 0.58, reach - 3.3 * DEG));
+  const upperWide = Math.max(0, Math.min(wide, halfWidth(upperY + 0.45 * DEG) - 2.5 * DEG));
   const [visibleBottom, visibleTop] = extent(design, 0, true);
-  const tapeY = visibleTop - 1.5 * DEG,
-    tapeReach = extent(design, tapeY, false),
-    tapeHalf = Math.max(
-      2 * DEG,
-      Math.min(side * 0.42, Math.min(-tapeReach[0], tapeReach[1]) - 0.8 * DEG),
-    ),
-    bankY = visibleBottom + 4.7 * DEG;
+  const tapeY = visibleTop - 1.8 * DEG,
+    tapeHalf = Math.max(0, Math.min(side * 0.42, halfWidth(tapeY + 1.2 * DEG) - 0.9 * DEG)),
+    bankY = visibleBottom + 5.1 * DEG;
+  // Keep the ladder and its end labels between the readouts. Pitch spacing stays conformal.
+  const rung = Math.min((helmet ? 3.6 : 2.75) * DEG, wide * 0.43);
 
   let capacity = 6144;
   let positions = new Float32Array(capacity * 3);
@@ -352,17 +359,20 @@ export function createAircraftHud(
   mesh.receiveShadow = false;
   mesh.visible = false;
   mesh.userData.walkIgnore = true;
-  // A helmet's window turns with the head: the orientation of the camera that drew it.
+  // Position-only hosts can still turn the helmet. Compare in render space, including any
+  // floating-origin translation on the model's ancestors.
   const head = new THREE.Quaternion();
   let headKnown = false;
   const worldEye = new THREE.Vector3();
   const cameraAt = new THREE.Vector3();
-  mesh.onBeforeRender = (_renderer, _scene, camera) => {
-    if (!helmet || !(camera as THREE.PerspectiveCamera).isPerspectiveCamera) return;
-    if (camera.getWorldPosition(cameraAt).distanceTo(worldEye) > 1) return;
-    camera.getWorldQuaternion(head);
-    headKnown = true;
-  };
+  if (helmet)
+    mesh.onBeforeRender = (_renderer, _scene, camera) => {
+      if (!(camera as THREE.PerspectiveCamera).isPerspectiveCamera) return;
+      worldEye.copy(eye).applyMatrix4(mesh.matrixWorld);
+      if (camera.getWorldPosition(cameraAt).distanceTo(worldEye) > 1) return;
+      camera.getWorldQuaternion(head);
+      headKnown = true;
+    };
   model.add(mesh);
 
   const right = new THREE.Vector3(),
@@ -517,17 +527,16 @@ export function createAircraftHud(
   };
   return {
     mesh,
-    update({ state, eye: camera, altitude, heading, night }) {
+    update({ state, eye: camera, rotation, altitude, heading, night }) {
       if (camera === undefined || camera.distanceTo(pilotEye) > EYE_REACH) return hide();
       eye.copy(camera);
       depth = offset.subVectors(anchor, eye).dot(normal);
-      worldEye
-        .copy(eye)
-        .multiply(model.scale)
-        .applyQuaternion(model.quaternion)
-        .add(model.position);
       inverse.copy(model.quaternion).invert();
       // The display's frame: the boresight's, or the head's on a helmet.
+      if (helmet && rotation) {
+        head.fromArray(rotation);
+        headKnown = true;
+      }
       if (helmet && headKnown) {
         turn.copy(inverse).multiply(head);
         right.set(1, 0, 0).applyQuaternion(turn);
@@ -558,15 +567,17 @@ export function createAircraftHud(
       path.set(v[0], v[1], v[2]).applyQuaternion(inverse);
       const moving = path.length() > PATH_SPEED;
       if (moving) path.normalize();
-      level.copy(moving ? path : direction.set(0, 0, 1));
+      // A helmet needs the horizon in the direction of gaze even looking over a wing. Keep
+      // the actual velocity vector independent so the flight path never follows the head.
+      level.copy(!helmet && moving ? path : ahead);
       level.addScaledVector(worldUp, -level.dot(worldUp));
       if (level.lengthSq() < 1e-6) level.set(0, 0, 1).addScaledVector(worldUp, -worldUp.z);
       if (level.lengthSq() < 1e-6) level.set(0, -1, 0);
       level.normalize();
       across.crossVectors(level, worldUp).normalize();
-      if (!moving) path.copy(level);
+      if (!moving) path.set(0, 0, 1).addScaledVector(worldUp, -worldUp.z).normalize();
 
-      // Pitch ladder, centered on the flight path's azimuth, with the horizon line.
+      // Pitch ladder and horizon, centered on the flight path's azimuth or the helmet's gaze.
       const step = profile.ladderStep;
       for (let pitch = -90 + step; pitch < 90; pitch += step) {
         const p = pitch * DEG;
@@ -596,9 +607,15 @@ export function createAircraftHud(
           }
           continue;
         }
-        const gap = 2 * DEG,
-          rung = 4.5 * DEG,
-          tick = 1 * DEG,
+        // Suppress partial rungs at the top and bottom of the field and keep the two scales
+        // legible. Use fixed display angles here: leaning still clips individual strokes.
+        if (
+          c[1] > tapeY - 1.3 * DEG ||
+          c[1] < (profile.bankScale ? bankY - 1.5 * DEG : fieldBottom + 0.5 * DEG)
+        )
+          continue;
+        const gap = 1.45 * DEG,
+          tick = 0.7 * DEG,
           toward = pitch > 0 ? -1 : 1;
         for (const s of [-1, 1]) {
           const inner = along(s, gap);
@@ -628,7 +645,7 @@ export function createAircraftHud(
           }
           if (s === -1 && profile.numbers === 'right') continue;
           const label = String(Math.abs(pitch)),
-            at = along(s, gap + rung + 1.9 * DEG);
+            at = along(s, gap + rung + 1.2 * DEG);
           text(label, at[0], at[1], 0.75 * DEG, 'center', Math.atan2(uy, ux));
         }
       }
@@ -697,35 +714,28 @@ export function createAircraftHud(
         );
         box(wide, dataY, textWidth(altitudeText, DIGITS) + DEG, boxHigh);
       }
-      const small = 0.72 * DEG,
-        leftEdge = -wide - textWidth('000', DIGITS) / 2 - 0.5 * DEG;
+      const small = 0.72 * DEG;
       if (profile.alpha && state.angleOfAttack !== undefined && !state.grounded)
-        text(
-          `α${(state.angleOfAttack / DEG).toFixed(1)}`,
-          leftEdge,
-          dataY + row * 1.4,
-          small,
-          'left',
-        );
-      if (state.mach !== undefined)
-        text(`M ${state.mach.toFixed(2)}`, leftEdge, dataY - row * 1.4, small, 'left');
+        text(`α${(state.angleOfAttack / DEG).toFixed(1)}`, -upperWide, upperY, small);
+      if (state.mach !== undefined) text(`M ${state.mach.toFixed(2)}`, -wide, lowerY, small);
       if (state.loadFactor !== undefined)
-        text(`G ${state.loadFactor.toFixed(1)}`, leftEdge, dataY - row * 2.4, small, 'left');
+        text(`G ${state.loadFactor.toFixed(1)}`, -wide, loadY, small);
       if (profile.verticalSpeed) {
         const vv = Math.round((state.verticalSpeed * feet * 60) / 10) * 10;
-        text(String(vv), wide, dataY + row * 1.4, small);
+        text(String(vv), upperWide, upperY, small);
       }
       const radar = state.altitudeAGL * (profile.metric ? 1 : feet);
       if (radar < (profile.metric ? 500 : 1500))
-        text(`R ${Math.round(radar)}`, wide, dataY - row * 1.4, small);
+        text(`R ${Math.round(radar)}`, wide, lowerY, small);
 
-      // Heading tape under the glass's top: ticks every 5°, two-digit tens every 10°, ±15° across.
-      const perDegree = tapeHalf / 15,
+      // Show fewer ticks under a narrow crown instead of squeezing the numbers together.
+      const perDegree = Math.max(tapeHalf / 15, 0.25 * DEG),
+        span = tapeHalf / perDegree,
         current = (((heading / DEG) % 360) + 360) % 360;
-      for (let mark = Math.ceil((current - 15) / 5) * 5; mark <= current + 15; mark += 5) {
+      for (let mark = Math.ceil((current - span) / 5) * 5; mark <= current + span; mark += 5) {
         const x = (mark - current) * perDegree,
           major = mark % 10 === 0;
-        line(x, tapeY, x, tapeY - (major ? 0.9 : 0.5) * DEG);
+        line(x, tapeY, x, tapeY - (major ? 0.55 : 0.3) * DEG);
         if (major) {
           const tens = (((mark / 10) % 36) + 36) % 36 || 36;
           text(String(tens).padStart(2, '0'), x, tapeY + 0.75 * DEG, 0.7 * DEG);
@@ -733,11 +743,11 @@ export function createAircraftHud(
       }
       line(-tapeHalf, tapeY, tapeHalf, tapeY);
       // The caret under the scale's center.
-      const caretY = tapeY - 1.4 * DEG;
+      const caretY = tapeY - 0.75 * DEG;
       polyline([
-        [-0.45 * DEG, caretY - 0.6 * DEG],
+        [-0.35 * DEG, caretY - 0.42 * DEG],
         [0, caretY],
-        [0.45 * DEG, caretY - 0.6 * DEG],
+        [0.35 * DEG, caretY - 0.42 * DEG],
       ]);
 
       // Bank scale at the field's foot: fixed ticks and a pointer toward the ground.

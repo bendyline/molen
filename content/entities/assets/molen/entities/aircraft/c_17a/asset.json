@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:3e97ec269540202178cff7dba3699bbddf9a97b2f7fbf3a1c498b1b86f30ff33",
-  "sourceHash": "sha256:0c0c19364c3941dbd480dc2a47319063fa945b5d9c58839c695ac7cda4369fe4",
+  "hash": "sha256:585e5c8609088a2cc741d6c4e501bd31582542cb006e0686f11298171bb842eb",
+  "sourceHash": "sha256:f8e1d1fcbb1ec1575293d788b48d9fc2e5e6ec1b70cc2aa5940c9583957a50c7",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 64455,
-    "vertices": 60953,
-    "meshes": 173,
-    "primitives": 173,
-    "materials": 41,
+    "triangles": 65139,
+    "vertices": 62346,
+    "meshes": 176,
+    "primitives": 176,
+    "materials": 43,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 2072828
+    "sizeBytes": 2110084
   },
   "nodes": [
     {
@@ -68,10 +68,6 @@
     {
       "name": "C17-exterior-detail-red",
       "triangles": 484
-    },
-    {
-      "name": "C17-exterior-C17-airframe-lining",
-      "triangles": 20
     },
     {
       "name": "C17-flap--1-0-C17-airframe",
@@ -195,7 +191,7 @@
     },
     {
       "name": "C17-cabin-C17-trim",
-      "triangles": 1444
+      "triangles": 1540
     },
     {
       "name": "C17-cabin-detail-alloy",
@@ -223,7 +219,7 @@
     },
     {
       "name": "C17-cabin-C17-alloy",
-      "triangles": 288
+      "triangles": 348
     },
     {
       "name": "C17-cabin-C17-seat-cushion",
@@ -239,7 +235,7 @@
     },
     {
       "name": "C17-cabin-C17-liner",
-      "triangles": 20
+      "triangles": 56
     },
     {
       "name": "C17-cabin-C17-green-display",
@@ -552,6 +548,10 @@
     {
       "name": "C17-pilot-vertical-0-3-C17-instrument-ink",
       "triangles": 12
+    },
+    {
+      "name": "C17-pilot-vertical-0-4-C17-instrument-ink",
+      "triangles": 12
     }
   ],
   "nodesTruncated": true,
@@ -607,14 +607,6 @@
     },
     {
       "name": "detail-red",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
-      "name": "cockpit-frame-lining",
       "slots": [
         "baseColor"
       ],
@@ -901,6 +893,36 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "sill-edge",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-inset-rubber",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-finish-satin",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "C17-panel",
       "slots": [
         "baseColor"
@@ -1112,35 +1134,6 @@
           25.925,
           7.6256,
           10.6805
-        ]
-      },
-      {
-        "node": "C17-exterior-C17-airframe-lining",
-        "points": [
-          -1.286,
-          6.18,
-          21.96,
-          -1.286,
-          6.18,
-          23.342,
-          -1.286,
-          6.9757,
-          21.96,
-          -1.286,
-          6.9757,
-          23.342,
-          1.286,
-          6.18,
-          21.96,
-          1.286,
-          6.18,
-          23.342,
-          1.286,
-          6.9757,
-          21.96,
-          1.286,
-          6.9757,
-          23.342
         ]
       },
       {
@@ -2017,28 +2010,28 @@
         "node": "C17-cabin-C17-trim",
         "points": [
           -1.73,
-          1.96,
+          1.9597,
           17.385,
           -1.73,
-          1.96,
+          1.9597,
           23.75,
           -1.73,
-          5.638,
+          6.8073,
           17.385,
           -1.73,
-          5.638,
+          6.8073,
           23.75,
           1.7,
-          1.96,
+          1.9597,
           17.385,
           1.7,
-          1.96,
+          1.9597,
           23.75,
           1.7,
-          5.638,
+          6.8073,
           17.385,
           1.7,
-          5.638,
+          6.8073,
           23.75
         ]
       },
@@ -2219,29 +2212,29 @@
       {
         "node": "C17-cabin-C17-alloy",
         "points": [
-          -1.2716,
-          4.245,
-          20.15,
-          -1.2716,
-          4.245,
+          -1.7601,
+          1.7016,
+          17.2856,
+          -1.7601,
+          1.7016,
           23.03,
-          -1.2716,
-          4.8135,
-          20.15,
-          -1.2716,
-          4.8135,
+          -1.7601,
+          4.8134,
+          17.2856,
+          -1.7601,
+          4.8134,
           23.03,
-          1.2716,
-          4.245,
-          20.15,
-          1.2716,
-          4.245,
+          1.2717,
+          1.7016,
+          17.2856,
+          1.2717,
+          1.7016,
           23.03,
-          1.2716,
-          4.8135,
-          20.15,
-          1.2716,
-          4.8135,
+          1.2717,
+          4.8134,
+          17.2856,
+          1.2717,
+          4.8134,
           23.03
         ]
       },
@@ -2335,30 +2328,30 @@
       {
         "node": "C17-cabin-C17-liner",
         "points": [
-          -2.7003,
-          1.6948,
+          -2.7005,
+          1.6952,
           -1.5,
-          -2.7003,
-          1.6948,
-          19.2,
-          -2.7003,
-          5.9502,
+          -2.7005,
+          1.6952,
+          23.3,
+          -2.7005,
+          6.5148,
           -1.5,
-          -2.7003,
-          5.9502,
-          19.2,
-          2.7003,
-          1.6948,
+          -2.7005,
+          6.5148,
+          23.3,
+          2.7005,
+          1.6952,
           -1.5,
-          2.7003,
-          1.6948,
-          19.2,
-          2.7003,
-          5.9502,
+          2.7005,
+          1.6952,
+          23.3,
+          2.7005,
+          6.5148,
           -1.5,
-          2.7003,
-          5.9502,
-          19.2
+          2.7005,
+          6.5148,
+          23.3
         ]
       },
       {
@@ -4620,6 +4613,35 @@
           23.5776,
           0.6893,
           4.8785,
+          23.5784
+        ]
+      },
+      {
+        "node": "C17-pilot-vertical-0-4-C17-instrument-ink",
+        "points": [
+          0.6893,
+          4.8788,
+          23.5776,
+          0.6893,
+          4.8788,
+          23.5784,
+          0.6893,
+          4.8817,
+          23.5776,
+          0.6893,
+          4.8817,
+          23.5784,
+          0.6899,
+          4.8788,
+          23.5776,
+          0.6899,
+          4.8788,
+          23.5784,
+          0.6899,
+          4.8817,
+          23.5776,
+          0.6899,
+          4.8817,
           23.5784
         ]
       }

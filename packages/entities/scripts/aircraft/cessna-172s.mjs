@@ -1047,9 +1047,12 @@ function cockpit(root, m) {
   d.box([0.13, 0.022, 0.015], at(1110, 250, -0.01), black);
   d.text('ELT', at(1080, 112, -0.012), 0.006, Math.PI, ink);
   // Ram's-horn yokes on round columns out of the panel. The Skyhawk SP hub wears a padded cover
-  // that hangs below the arms, with an oval emblem (Marostegui's 172S photograph).
+  // that hangs below the arms, with an oval emblem (Marostegui's 172S photograph). In flight the
+  // wheel rides close to the panel, the cover hiding most of the column from the seat (the C172S
+  // G1000 in-flight photograph): the hub stands 13.5 cm out, and the column runs 13 cm on into
+  // the panel so full back stick never draws its end out into the cabin.
   for (const u of [405, 995]) {
-    const g = group(cabin, `Skyhawk-yoke-${u}`, at(u, 428, -0.17)),
+    const g = group(cabin, `Skyhawk-yoke-${u}`, at(u, 428, -0.05)),
       dd = detailKit(g, g.name);
     yokeGeometry(placedKit(dd, [0, 0, -0.085]), {
       style: 'cessna',
@@ -1186,20 +1189,8 @@ function cockpit(root, m) {
       m.dark,
       0.004,
     );
-    beveledBox(
-      d,
-      [0.02, 0.02, 0.09],
-      [side * (0.505 + 0.005), 1.03 + 0.09, 0.1 + 0.34],
-      m.metal,
-      0.005,
-    );
-    beveledBox(
-      d,
-      [0.03, 0.025, 0.012],
-      [side * (0.505 + 0.005), 1.03 + 0.09, 0.1 + 0.39],
-      m.dark,
-      0.004,
-    );
+    beveledBox(d, [0.02, 0.02, 0.09], [side * 0.487, 1.03 + 0.09, 0.1 + 0.34], m.metal, 0.005);
+    beveledBox(d, [0.03, 0.025, 0.012], [side * 0.487, 1.03 + 0.09, 0.1 + 0.39], m.dark, 0.004);
     beveledBox(
       d,
       [0.025, 0.12, 0.34],

@@ -73,7 +73,7 @@ function context(ground: (z: number) => number): TerrainPyramidTileLayerContext 
     }),
   } as TerrainPyramidTileLayerContext;
 }
-function scene(ramp: number) {
+function scene(ramp: number, surfaceAt?: (x: number, z: number) => string | undefined) {
   const shape = hill(ramp);
   const root = new THREE.Group();
   const geometry = new THREE.PlaneGeometry(SIZE, SIZE, 40, 40)
@@ -115,6 +115,7 @@ function scene(ramp: number) {
     sampleHeight: (_x, z) => shape(z),
     loadModel: async () => new THREE.Group(),
     types: ENTITY_TYPES,
+    ...(surfaceAt !== undefined ? { surfaceAt } : {}),
   });
   return {
     root,
@@ -183,6 +184,29 @@ describe('cars in road tunnels', () => {
         expect(vehicles.world.get(id, Transform)?.pos[1]).toBeCloseTo(80, 0);
       }
       expect(vehicles.world.get(id, Transform)?.pos[2] ?? 0).toBeGreaterThan(50);
+    } finally {
+      dispose();
+    }
+  }, 60_000);
+
+  it('rolls on the road in the bore, not on the field over the hill above it', () => {
+    // The map's ground is a ploughed field everywhere, the hill over the tunnel included.
+    const { vehicles, dispose } = scene(5, () => 'field');
+    try {
+      const inside = vehicles.spawn(SEDAN, [ROAD_X, 10.32, 60], 0);
+      const above = vehicles.spawn(SEDAN, [ROAD_X + 30, 80, 60], 0);
+      if (inside === undefined || above === undefined) throw new Error('cars not placed');
+      expect(vehicles.board(inside)).toBe(true);
+      for (let frame = 0; frame < 60 * 2; frame++)
+        vehicles.update(1 / 60, { throttle: 0.5, steering: 0, brake: false });
+      expect(vehicles.world.get(inside, Transform)?.pos[1]).toBeCloseTo(10.32, 1);
+      // Pavement: no surface reported, full grip.
+      expect(vehicles.world.get(inside, VehicleState)?.surfaceGrip).toBeUndefined();
+      expect(vehicles.release()).toBeDefined();
+      expect(vehicles.board(above)).toBe(true);
+      for (let frame = 0; frame < 60 * 2; frame++)
+        vehicles.update(1 / 60, { throttle: 0.5, steering: 0, brake: false });
+      expect(vehicles.world.get(above, VehicleState)?.surfaceGrip).toBeCloseTo(0.5, 6);
     } finally {
       dispose();
     }

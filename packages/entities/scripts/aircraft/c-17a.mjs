@@ -1250,6 +1250,7 @@ function cockpit(root, m) {
   // Separate glareshield: AFCS controls between two radio-management modules, four fire handles above.
   // The strip stands just over the displays, so they sit under it in the pilot's line of sight, and
   // its top stays under the view over the nose. Heights are cabin-local: world plus 0.5.
+  d.box([0.73, 0.039, 0.036], [0, 5.823, 23.546], m.dark);
   const gy = 0.13,
     gz = 0.31;
   d.box([2.7, 0.11, 0.2], [0, 5.755, 23.65], m.dark);
@@ -1413,7 +1414,7 @@ function cockpit(root, m) {
   // Flap/slat handle right of centre and the spoiler handle left of it (a control station), each
   // in a gated slot.
   for (const xx of [-0.12, 0.12]) td.box([0.018, 0.3, 0.006], [xx, -0.42, -0.044], black);
-  const flap = group(ped, 'C17-flap-lever', [-0.12, -0.47, -0.075]),
+  const flap = group(ped, 'C17-flap-lever', [-0.12, -0.47, -0.044]),
     fu = group(flap, `${flap.name}-upright`);
   fu.rotation.x = -Math.PI / 2;
   const fd = detailKit(fu, flap.name);
@@ -1480,7 +1481,7 @@ function cockpit(root, m) {
   for (const side of [-1, 1]) {
     const x = side * 0.87;
     // The centre stick: a floor housing, a rubber boot and the Globemaster grip.
-    beveledBox(d, [0.17, 0.2, 0.19], [x, 4.88, 23.12], m.dark, 0.02);
+    beveledBox(d, [0.17, 0.236, 0.19], [x, 4.862, 23.12], m.dark, 0.02);
     const sg = group(cabin, `C17-stick-${side}`, [x, 4.99, 23.12]),
       sd = detailKit(sg, sg.name);
     globemasterStick(sd, P, side);
@@ -1490,6 +1491,7 @@ function cockpit(root, m) {
       { node: sg.name, source: 'rollInput', property: 'rotation', axis: 'z', scale: 0.2 },
     );
     for (const dx of [-0.16, 0.16]) {
+      d.box([0.083, 0.048, 0.245], [x + dx, 4.772, 23.538], m.dark);
       const pg = group(cabin, `C17-pedal-${side}-${Math.sign(dx)}`, [x + dx, 4.9, 23.55]),
         pd = detailKit(pg, pg.name);
       globemasterPedal(pd, P);
@@ -1507,7 +1509,7 @@ function cockpit(root, m) {
       const sx = zz < 21 ? side * 1.03 : x;
       for (const dx of [-0.22, 0.22])
         d.rod([sx + dx, 4.77, zz - 0.45], [sx + dx, 4.77, zz + 0.45], 0.025, m.metal);
-      d.box([0.44, 0.3, 0.5], [sx, 4.94, zz], m.metal);
+      d.box([0.44, 0.368, 0.5], [sx, 4.928, zz], m.metal);
       beveledBox(d, [0.63, 0.16, 0.64], [sx, 5.19, zz], cushion, 0.035);
       const back = group(cabin, `C17-seat-${side}-${zz < 21 ? 'observer' : 'pilot'}`, [
         sx,
@@ -1531,6 +1533,16 @@ function cockpit(root, m) {
     d.box([0.15, 0.2, 0.22], [side * 1.53, 5.43, 22.39], black);
     d.rod([side * 1.54, 5.52, 22.47], [side * 1.51, 5.33, 22.54], 0.014, m.dark);
   }
+  // Service chase behind the overhead, outboard roof returns and pedestal skirt.
+  d.box([1.11, 0.33, 1.92], [0, 6.85, 22.34], liner);
+  for (const side of [-1, 1]) {
+    d.box([0.59, 0.23, 0.72], [side * 0.83, 6.765, 22.48], liner);
+    d.box([0.07, 0.39, 0.15], [side * 0.5, 7.112, 21.62], m.dark);
+    const x = -1.35 + side * 0.35;
+    d.rod([x, 2.224, 17.315], [x, 4.747, 19.24], 0.037, m.metal);
+  }
+  d.box([0.748, 0.105, 1.84], [0, 4.79, 22.27], m.dark);
+  d.box([0.88, 0.09, 0.32], [-1.32, 4.702, 19.285], m.metal);
   d.box([3.4, 0.07, 4.4], [0, 4.72, 21.55], m.dark);
   sheet(d, rect(0, 4.95, 4.4, 3.0, 19.2), liner, [0, 0, 1], [rect(-1.35, 4.84, 0.8, 1.7, 19.2)]);
   for (let j = 0; j < 7; j++)

@@ -21,6 +21,13 @@
  * A paused view steps no world and draws no frame, so it records nothing: pausing the recorder
  * as well is only needed while the view keeps running.
  *
+ * A host that knows when something worth keeping starts (a scripted flight, a take for a video)
+ * marks it: `mark()` starts a span that the window never trims, however long it runs, and
+ * `span.snapshot()` freezes it from the mark. The byte cap still holds: a span that would pass it
+ * is cut (`whole` false, `lost: 'bytes'`) rather than letting the page run out of memory, so a
+ * host asks for a larger `maxBytes` for long takes. A restart, a detach or a failure ends a span
+ * the same way. Spans cost nothing until the window would have trimmed them.
+ *
  * Related: clip.ts (the clip), clip-ambient.ts (the ambient lane), packages/kernel/src/tape.ts.
  */
 
@@ -45,7 +52,7 @@ import { AmbientTape, ambientBlockBytes } from './clip-ambient';
 
 /** `createEarthRecorder` options. */
 export interface EarthRecorderOptions {
-  /** Seconds kept (default 30, between 1 and 120). */
+  /** Seconds kept (default 30, between 1 and {@link EARTH_RECORDER_MAX_SECONDS}). */
   seconds?: number;
   /** The most heap the recording may hold; the window shortens to stay under it (96 MiB). */
   maxBytes?: number;
@@ -103,18 +110,52 @@ export interface EarthRecorder {
   readonly bytes: number;
   /** The window asked for, seconds. */
   readonly window: number;
-  /** Change the window (1 to 120 seconds); a shorter one trims at once. */
+  /** Change the window (1 to {@link EARTH_RECORDER_MAX_SECONDS}); a shorter one trims at once. */
   setWindow(seconds: number): void;
   /**
    * Freeze the last `seconds` (default everything held) into a clip, or undefined with less than
    * two samples. The clip does not change as recording goes on.
    */
   snapshot(options?: { seconds?: number }): EarthClip | undefined;
+  /**
+   * Start a span here: nothing from now on is trimmed by the window until the span is released
+   * (the byte cap still applies; see the file comment). Several spans may run at once.
+   */
+  mark(): EarthRecorderSpan;
   dispose(): void;
 }
 
+/** Why a span stopped being whole. */
+export type EarthRecorderSpanLoss = 'bytes' | 'restart' | 'detached' | 'failed';
+
+/** A marked span of a recording: see {@link EarthRecorder.mark}. */
+export interface EarthRecorderSpan {
+  /** Seconds recorded since the mark (0 once it is no longer whole). */
+  readonly seconds: number;
+  /** Whether everything since the mark is still held. */
+  readonly whole: boolean;
+  /** Why it is not whole, once it is not. */
+  readonly lost: EarthRecorderSpanLoss | undefined;
+  /**
+   * Freeze everything since the mark into a clip (undefined with less than two samples, or once
+   * the span is not whole). The clip does not change as recording goes on.
+   */
+  snapshot(): EarthClip | undefined;
+  /** Let the window trim it again. A released span freezes nothing more. */
+  release(): void;
+}
+
+interface SpanState {
+  /** The tick it starts at. */
+  tick: number;
+  lost: EarthRecorderSpanLoss | undefined;
+  released: boolean;
+}
+
+/** The longest window a recorder keeps (a marked span may run longer). */
+export const EARTH_RECORDER_MAX_SECONDS = 300;
 const DEFAULT_SECONDS = 30;
-const MAX_SECONDS = 120;
+const MAX_SECONDS = EARTH_RECORDER_MAX_SECONDS;
 const DEFAULT_MAX_BYTES = 96 * 1024 * 1024;
 /**
  * The byte cap a view in the low-memory profile records under unless told otherwise (about half a
@@ -141,10 +182,24 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
   let failed = false;
   let restarts = 0;
   let previous: EarthClip | undefined;
+  /** Spans marked and still whole. */
+  const spans = new Set<SpanState>();
+
+  const loseSpans = (reason: EarthRecorderSpanLoss): void => {
+    for (const span of spans) span.lost = reason;
+    spans.clear();
+  };
+  /** The tick the earliest whole span starts at. */
+  const markedFrom = (): number | undefined => {
+    let from: number | undefined;
+    for (const span of spans) if (from === undefined || span.tick < from) from = span.tick;
+    return from;
+  };
 
   const fail = (error: unknown): void => {
     if (failed) return;
     failed = true;
+    loseSpans('failed');
     try {
       options.onError?.(error);
     } catch {
@@ -165,13 +220,26 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
     let keep = first;
     // A second of slack, so trimming is not a per-sample cost.
     if (last - first > span + world.tickRate) keep = last - span;
+    // A marked span is never trimmed by the window.
+    const marked = markedFrom();
+    if (marked !== undefined) keep = Math.min(keep, marked);
     if (keep > first) cut(keep);
-    // Over the cap: drop the oldest quarter at a time, down to two seconds.
+    // Over the cap: drop the oldest quarter at a time, down to two seconds. What is before a span
+    // goes first; a span that still does not fit is cut and stops being whole.
     const floor = last - 2 * world.tickRate;
-    for (let guard = 0; guard < 8 && heldBytes() > maxBytes; guard++) {
+    for (let guard = 0; guard < 12 && heldBytes() > maxBytes; guard++) {
       const from = tape.first ?? last;
-      if (from >= floor) break;
-      cut(Math.min(floor, from + Math.ceil((last - from) / 4)));
+      let limit = floor;
+      const spanFrom = markedFrom();
+      if (spanFrom !== undefined) {
+        if (from >= spanFrom) {
+          loseSpans('bytes');
+          continue;
+        }
+        limit = Math.min(floor, spanFrom);
+      }
+      if (from >= limit) break;
+      cut(Math.min(limit, from + Math.ceil((last - from) / 4)));
     }
   };
   const cut = (tick: number): void => {
@@ -221,6 +289,7 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
       // A re-anchor: what was held becomes `last`, and recording starts again in the new frame.
       const before = world !== undefined && !failed ? recorder.snapshot() : undefined;
       const restarted = world !== undefined;
+      loseSpans('restart');
       recorder.detach();
       if (restarted) restarts++;
       previous = before;
@@ -232,6 +301,7 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
     },
 
     detach() {
+      loseSpans('detached');
       if (world !== undefined) world.removeSystem(SYSTEM);
       world = undefined;
       frameOfReference = undefined;
@@ -306,9 +376,7 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
     },
 
     snapshot(snapshotOptions = {}) {
-      if (world === undefined || tape === undefined || frameOfReference === undefined) {
-        return undefined;
-      }
+      if (world === undefined || tape === undefined) return undefined;
       const first = tape.first;
       const last = tape.last;
       if (first === undefined || last === undefined || last <= first) return undefined;
@@ -317,38 +385,79 @@ export function createEarthRecorder(options: EarthRecorderOptions = {}): EarthRe
       if (wanted !== undefined && Number.isFinite(wanted) && wanted > 0) {
         from = Math.max(first, last - Math.round(wanted * world.tickRate));
       }
-      // Start on a sample, so the first frame shows a captured state.
-      from = Math.ceil(from / stride) * stride;
-      if (from >= last) return undefined;
-      const blocks = ambient.slice(from, last);
-      let ambientBytes = 0;
-      for (const block of blocks) ambientBytes += ambientBlockBytes(block);
-      const spanFrames: RecordedFrame[] = [];
-      for (let i = frameHead; i < frames.length; i++) {
-        const frame = frames[i] as RecordedFrame;
-        const next = frames[i + 1];
-        // From the last frame at or before `from`, to the last at or before `last`.
-        if (next !== undefined && next.at <= from) continue;
-        if (frame.at > last) break;
-        spanFrames.push(frame);
-      }
-      return recordedClip({
-        frame: frameOfReference,
-        tickRate: world.tickRate,
-        stride,
-        first: from,
-        last,
-        tape: tape.slice(from, last),
-        ambient: blocks,
-        frames: spanFrames,
-        ambientBytes,
-      });
+      return freeze(from);
+    },
+
+    mark() {
+      const state: SpanState = {
+        tick: tape?.last ?? world?.tick ?? 0,
+        lost: world === undefined || failed ? 'detached' : undefined,
+        released: false,
+      };
+      if (state.lost === undefined) spans.add(state);
+      const span: EarthRecorderSpan = {
+        get seconds() {
+          if (state.lost !== undefined || world === undefined || tape?.last === undefined) return 0;
+          return Math.max(0, (tape.last - state.tick) / world.tickRate);
+        },
+        get whole() {
+          return state.lost === undefined;
+        },
+        get lost() {
+          return state.lost;
+        },
+        snapshot() {
+          if (state.lost !== undefined || state.released) return undefined;
+          return freeze(Math.max(state.tick, tape?.first ?? state.tick));
+        },
+        release() {
+          state.released = true;
+          spans.delete(state);
+        },
+      };
+      return span;
     },
 
     dispose() {
       recorder.detach();
     },
   };
+
+  /** Freeze from `from` (a tick) to the last sample into a clip. */
+  function freeze(from: number): EarthClip | undefined {
+    if (world === undefined || tape === undefined || frameOfReference === undefined) {
+      return undefined;
+    }
+    const last = tape.last;
+    if (last === undefined) return undefined;
+    // Start on a sample, so the first frame shows a captured state.
+    const start = Math.ceil(from / stride) * stride;
+    if (start >= last) return undefined;
+    const blocks = ambient.slice(start, last);
+    let ambientBytes = 0;
+    for (const block of blocks) ambientBytes += ambientBlockBytes(block);
+    const spanFrames: RecordedFrame[] = [];
+    for (let i = frameHead; i < frames.length; i++) {
+      const frame = frames[i] as RecordedFrame;
+      const next = frames[i + 1];
+      // From the last frame at or before `start`, to the last at or before `last`.
+      if (next !== undefined && next.at <= start) continue;
+      if (frame.at > last) break;
+      spanFrames.push(frame);
+    }
+    return recordedClip({
+      frame: frameOfReference,
+      tickRate: world.tickRate,
+      stride,
+      first: start,
+      last,
+      tape: tape.slice(start, last),
+      ambient: blocks,
+      frames: spanFrames,
+      ambientBytes,
+    });
+  }
+
   return recorder;
 }
 

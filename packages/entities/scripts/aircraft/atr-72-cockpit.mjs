@@ -121,13 +121,21 @@ function atrPedal(d, P, tread) {
   d.add(place(roundedBox([0.12, 0.2, 0.018], 0.016, 1), [0, 0, 0], lean), P.grip);
   for (let j = 0; j < 5; j++)
     d.add(
-      place(new T.BoxGeometry(0.09, 0.008, 0.003), [0, -0.07 + j * 0.035, -0.0095], lean),
+      place(
+        new T.BoxGeometry(0.09, 0.008, 0.003),
+        [
+          0,
+          (-0.07 + j * 0.035) * Math.cos(lean[0]),
+          -0.0095 + (-0.07 + j * 0.035) * Math.sin(lean[0]),
+        ],
+        lean,
+      ),
       tread,
     );
   d.add(
     tube(
       [
-        [0, -0.08, 0.02],
+        [0, -0.055, -0.009],
         [0, -0.12, 0.06],
         [0, -0.15, 0.12],
       ],
@@ -459,6 +467,7 @@ export function buildATR72Cockpit(root, m, sections) {
   for (const side of [-1, 1]) {
     const pilotX = side * eye[0];
     // The column: a tapering grey post rising from the floor and bending aft to the wheel hub.
+    cd.box([0.142, 0.043, 0.173], [pilotX, floor + 0.017, panelZ - 0.2], m.dark);
     const column = group(cabin, `ATR72-column-${side}`, [pilotX, floor + 0.065, panelZ - 0.2]),
       kit = detailKit(column, column.name);
     kit.add(
@@ -498,6 +507,7 @@ export function buildATR72Cockpit(root, m, sections) {
       });
     }
     // Side shelf, oxygen mask, sill, chart holder and tiller on the captain's side.
+    for (const z of [10.61, 11.39]) cd.box([0.114, 0.54, 0.046], [side * 1.045, 2.044, z], face);
     cd.box([0.22, 0.05, 1.0], [side * 1.06, 2.33, 11.0], face);
     cd.box([0.15, 0.15, 0.06], [side * 1.08, 2.42, 11.42], m.dark);
     cd.rod([side * 1.1, 2.4, 11.4], [side * 1.04, 2.46, 11.27], 0.018, m.accent);
@@ -510,11 +520,14 @@ export function buildATR72Cockpit(root, m, sections) {
         ink,
       );
     if (side > 0) {
+      cd.rod([0.955, 2.43, 11.1], [1.105, 2.43, 11.1], 0.009, black);
       cd.ring(0.075, 0.014, [side * 1.03, 2.43, 11.1], black, 'y');
       cd.rod([side * 1.03, 2.36, 11.1], [side * 1.03, 2.43, 11.1], 0.013, black);
     }
   }
   // Front sloping avionics pedestal: two FMS keyboards and central weather radar panel.
+  cd.box([0.39, 0.14, 0.25], [0, 2.162, 11.4], face);
+  cd.box([1.25, 0.045, 0.055], [0, 2.65, 11.699], face);
   const fms = group(cabin, 'ATR72-FMS', [0, 2.3, panelZ - 0.18]);
   fms.rotation.x = 0.6;
   fms.scale.setScalar(0.7);
@@ -799,6 +812,9 @@ export function buildATR72Cockpit(root, m, sections) {
   for (const [x, zz, pilot] of seats) {
     const w = pilot ? 0.47 : 0.44,
       lift = pilot ? floor - 1.53 : 0;
+    if (pilot)
+      for (const dx of [-1, 1])
+        cd.box([0.053, 0.053, 0.48], [x + dx * w * 0.4, floor + 0.023, zz], m.dark);
     beveledBox(cd, [w, 0.1, 0.44], [x, 1.94 + lift, zz], seat, 0.025);
     beveledBox(cd, [w, 0.64, 0.1], [x, 2.28 + lift, zz - 0.21], seat, 0.025);
     beveledBox(cd, [w * 0.72, 0.16, 0.11], [x, 2.67 + lift, zz - 0.21], seat, 0.025);

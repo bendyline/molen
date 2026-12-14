@@ -10,6 +10,7 @@ import {
   groundBounce,
   luminance,
   type SkyReflectionState,
+  skyFillColor,
   skyFillRadiance,
 } from '../three/sky-reflections';
 import {
@@ -41,6 +42,33 @@ const rgb = (color: THREE.Color): [number, number, number] => [color.r, color.g,
 function smooth(a: number, b: number, x: number): number {
   const t = clamp((x - a) / (b - a));
   return t * t * (3 - 2 * t);
+}
+
+/** Below this sun elevation (degrees) the circumsolar share is off; it is full 12° higher. */
+const CIRCUMSOLAR_FROM = 8;
+/** The largest circumsolar share: the hemisphere's ground half is divided by `1 - share`. */
+const CIRCUMSOLAR_MAX = 0.9;
+
+/**
+ * The share of the sky's light that comes from around the sun and is cast with it
+ * (`lighting.circumsolar`), for a sun at `altitude` degrees whose beam cloud has dimmed from
+ * `clearSun` to `sun` (light intensities): none from a low sun, where daylight fades and shadows
+ * run long, and less as cloud takes the beam, since an overcast sky lights evenly from everywhere.
+ * Daylight is full above 8°, so twilight and the night fill never see it.
+ */
+export function circumsolarShare(
+  share: number | undefined,
+  altitude: number,
+  clearSun: number,
+  sun: number,
+): number {
+  if (!(share !== undefined && share > 0) || !(clearSun > 0)) return 0;
+  const beam = clamp(sun / clearSun);
+  return (
+    Math.min(CIRCUMSOLAR_MAX, share) *
+    beam *
+    smooth(CIRCUMSOLAR_FROM, CIRCUMSOLAR_FROM + 12, altitude)
+  );
 }
 
 /** Add `weight` of the dome's color at `vertex` to `target` (see SkyVisual.domeColor). */
@@ -532,6 +560,8 @@ export class SkyVisual {
       this.sunLight.intensity *= scale;
       this.ambientLight.intensity *= scale;
     }
+    // The sun before cloud dims its beam: what survives is how much circumsolar sky there is.
+    const clearSun = this.sunLight.intensity;
     let cover = this.cloudAttenuation;
     this.currentCloudLight =
       this.cloudLayers === undefined
@@ -556,12 +586,14 @@ export class SkyVisual {
       this.ambientLight.intensity *= 1 - this.cloudAttenuation * 0.2;
       this.ambientLight.color.lerp(CLOUD_GREY, this.cloudAttenuation * daylight * 0.6);
     }
-    // While the filtered map is active it replaces the hemisphere's diffuse light (see the
-    // renderer), so it must carry the same irradiance: the PBR shader integrates radiance over the
-    // hemisphere (π), as in reflectionStateFromLights. Unscaled palette radiance made the sky
-    // light about three times `dayAmbient`, a flat blue fill that washed out sunlit contrast, and
-    // radiance graded to the palette's dark zenith less than half of it (see skyFillRadiance).
-    const radiance = this.ambientLight.intensity / Math.PI;
+    // Ground bounce comes from sunlit ground, whose light the circumsolar share below does not
+    // change: measure it, and the map's ground half, before the share moves.
+    const bounce = groundBounce(
+      this.ambientLight.intensity,
+      this.sunLight.intensity,
+      Math.sin(altitude * RAD),
+    );
+    const groundRadiance = this.ambientLight.intensity / Math.PI;
     // The dome keeps its art-directed colors; the light it casts can be less saturated, since a
     // deep zenith blue would otherwise tint every face in shade (most of all roofs) navy.
     const saturation = Math.max(0, Math.min(1, light?.skyLightSaturation ?? 1));
@@ -573,21 +605,29 @@ export class SkyVisual {
         grey + (color.b - grey) * saturation,
       );
     };
-    const sky = skyFillRadiance(
-      cast(this.palette.nightZenith.clone().lerp(this.palette.dayZenith, daylight)),
-      cast(this.palette.nightHorizon.clone().lerp(this.palette.dayHorizon, daylight)),
-      radiance,
+    const skyZenith = cast(this.palette.nightZenith.clone().lerp(this.palette.dayZenith, daylight));
+    const skyHorizon = cast(
+      this.palette.nightHorizon.clone().lerp(this.palette.dayHorizon, daylight),
     );
-    const bounce = groundBounce(
-      this.ambientLight.intensity,
-      this.sunLight.intensity,
-      Math.sin(altitude * RAD),
+    this.moveCircumsolarSky(
+      circumsolarShare(light?.circumsolar, altitude, clearSun, this.sunLight.intensity),
+      altitude,
+      skyFillColor(skyZenith, skyHorizon),
     );
+    // While the filtered map is active it replaces the hemisphere's diffuse light (see the
+    // renderer), so it must carry the same irradiance: the PBR shader integrates radiance over the
+    // hemisphere (π), as in reflectionStateFromLights. Unscaled palette radiance made the sky
+    // light about three times `dayAmbient`, a flat blue fill that washed out sunlit contrast, and
+    // radiance graded to the palette's dark zenith less than half of it (see skyFillRadiance).
+    const radiance = this.ambientLight.intensity / Math.PI;
+    const sky = skyFillRadiance(skyZenith, skyHorizon, radiance);
     this.currentReflections = {
       zenith: sky.zenith,
       horizon: sky.horizon,
       ground: rgb(
-        this.palette.ground.clone().multiplyScalar((0.08 + daylight * 0.92) * bounce * radiance),
+        this.palette.ground
+          .clone()
+          .multiplyScalar((0.08 + daylight * 0.92) * bounce * groundRadiance),
       ),
       twilight: rgb(this.palette.twilight.clone().multiplyScalar(radiance)),
       twilightStrength: smooth(-18, -4, altitude) * (1 - smooth(0, 16, altitude)),
@@ -598,6 +638,37 @@ export class SkyVisual {
     };
     if (daylight < 1) this.addNightFill(daylight, moonUp * (1 - 0.85 * cover), cover);
     return this.currentFrame;
+  }
+
+  /**
+   * `lighting.circumsolar`: move `share` of the sky's light on a level surface into the sunlight,
+   * which casts shadows, so whatever shadows the sun shadows the bright sky around it too. Level
+   * ground in sun receives the same light as before, in the same color while the reflection map
+   * lights the scene: the moved light keeps `skyColor`, the color the map's sky lights a level
+   * surface with (`skyFillColor`), so the sun's color becomes a blend of its own and the sky's, at
+   * the sun's luminance. Ground in a cast shadow, and a face turned from the sun, keep
+   * `1 - share` of the sky's light. The hemisphere's ground half (light from sunlit ground below)
+   * is kept as it was, in the hemisphere light and in the reflection map.
+   */
+  private moveCircumsolarSky(share: number, altitude: number, skyColor: THREE.Color): void {
+    if (!(share > 0)) return;
+    const sinAltitude = Math.sin(altitude * RAD);
+    const sun = this.sunLight;
+    const sunLuminance = luminance(sun.color);
+    const ambient = this.ambientLight;
+    const sky = ambient.intensity * luminance(ambient.color);
+    const skyLuminance = luminance(skyColor);
+    if (!(sinAltitude > 0) || !(sunLuminance > 0) || !(skyLuminance > 0)) return;
+    // The moved light per unit of N·L (on a face square to the sun), as luminance and as a color.
+    const moved = (share * sky) / sinAltitude;
+    const light = sun.color
+      .clone()
+      .multiplyScalar(sun.intensity)
+      .add(skyColor.clone().multiplyScalar(moved / skyLuminance));
+    sun.intensity += moved / sunLuminance;
+    sun.color.copy(light.multiplyScalar(1 / sun.intensity));
+    ambient.intensity *= 1 - share;
+    ambient.groundColor.multiplyScalar(1 / (1 - share));
   }
 
   /**

@@ -416,6 +416,32 @@ export function cabInterior(
     for (const s of [1, -1])
       box([0.06, 0.05, 0.36], [x + s * 0.27, floor + 0.76, z - 0.02], d.dark);
   }
+  // Sliding window channels, pull handle and document pocket under the sill.
+  // End the fittings before the forward desk on the shorter cab cars.
+  const end = Math.min(zFront - 0.76, eye[2] + 0.45);
+  const start = Math.max(back + 0.06, eye[2] - 0.53);
+  for (const side of [-1, 1]) {
+    const at = (inset, drop, z) => [side * (hw - 0.08 - inset), eye[1] - 0.28 - drop, z];
+    const mid = (end + start) / 2;
+    const span = end - start;
+    if (span < 0.4) continue;
+    box([0.072, 0.043, span], at(0.034, 0.021, mid));
+    box([0.02, 0.006, span], at(0.038, 0, mid), d.metal);
+    box([0.035, 0.207, 0.352], at(0.014, 0.282, mid), d.dark);
+    box([0.049, 0.17, 0.368], at(0.033, 0.303, mid), liner);
+    box([0.021, 0.044, 0.283], at(0.024, 0.196, mid), d.ivory);
+    box([0.011, 0.016, 0.365], at(0.06, 0.227, mid), d.metal);
+    d.path(
+      [
+        at(0, 0.114, mid - 0.122),
+        at(0.054, 0.114, mid - 0.096),
+        at(0.054, 0.114, mid + 0.096),
+        at(0, 0.114, mid + 0.122),
+      ],
+      0.012,
+      d.metal,
+    );
+  }
   const deskTop = floor + 0.86;
   if (style === 'desktop') {
     // Engineer's desktop console: knee recess, desk slab, sloped display panel to the screen.
@@ -423,13 +449,46 @@ export function cabInterior(
       x1 = -0.1;
     box([x1 - x0, 0.84, 0.3], [(x0 + x1) / 2, floor + 0.42, zFront - 0.24]);
     box([x1 - x0, 0.05, 0.62], [(x0 + x1) / 2, deskTop, zFront - 0.42]);
-    const panel = d.box([x1 - x0, 0.36, 0.05], [(x0 + x1) / 2, deskTop + 0.17, zFront - 0.12]);
-    panel.rotation.x = -0.55;
-    cab.display(-1.02, deskTop + 0.2, zFront - 0.22, 0.32, 0.2, 'driver');
-    cab.display(-0.55, deskTop + 0.2, zFront - 0.22, 0.32, 0.2, 'map');
-    cab.gauge(-0.79, deskTop + 0.22, zFront - 0.2, 0.06);
-    cab.buttons(-0.8, deskTop + 0.06, zFront - 0.42, 6, 0.04);
-    cab.buttons(-0.55, deskTop + 0.06, zFront - 0.52, 4, 0.04);
+    // Mount the screens and gauge in the fascia's local plane so the backs
+    // remain flush and the bezels don't cut into the desk as it slopes away.
+    const face = group('instrument-panel', [0, deskTop + 0.19, zFront - 0.219]);
+    face.rotation.x = 0.31;
+    d.root.add(face);
+    const k = detailKit(face, 'fascia');
+    const instruments = panelTools(k);
+    k.box([x1 - x0, 0.36, 0.056], [(x0 + x1) / 2, 0, 0.028], liner);
+    k.box([x1 - x0, 0.017, 0.115], [(x0 + x1) / 2, 0.177, -0.002], k.dark);
+    instruments.display(-1.02, 0.02, -0.021, 0.32, 0.2, 'driver');
+    instruments.display(-0.55, 0.02, -0.021, 0.32, 0.2, 'map');
+    instruments.gauge(-0.785, 0.035, -0.003, 0.054);
+    for (const x of [-1.02, -0.55]) {
+      instruments.buttons(x, -0.119, -0.003, 6, 0.039);
+      instruments.knob(x + 0.139, -0.119, -0.005, 0.016);
+    }
+    k.finish();
+    for (const [x, count, z] of [
+      [-0.815, 6, -0.428],
+      [-0.67, 4, -0.546],
+    ]) {
+      box([count * 0.045 + 0.024, 0.014, 0.086], [x, deskTop + 0.031, zFront + z], liner);
+      for (let i = 0; i < count; i++) {
+        const sx = x + (i - (count - 1) / 2) * 0.045;
+        box([0.036, 0.017, 0.049], [sx, deskTop + 0.044, zFront + z], d.dark).rotation.x = 0.16;
+        box(
+          [0.016, 0.003, 0.005],
+          [sx, deskTop + 0.056, zFront + z + 0.013],
+          i ? d.ivory : d.amber,
+        );
+      }
+    }
+    box([0.134, 0.02, 0.24], [-0.3, deskTop + 0.032, zFront - 0.5], liner);
+    box([0.039, 0.006, 0.204], [-0.3, deskTop + 0.043, zFront - 0.5], d.dark);
+    for (let i = -4; i <= 4; i++)
+      box(
+        [0.025, 0.003, 0.005],
+        [-0.256, deskTop + 0.043, zFront - 0.5 + i * 0.021],
+        i ? d.dark : d.red,
+      );
     d.text('THROTTLE', [-0.32, deskTop + 0.03, zFront - 0.72], 0.018, Math.PI);
     d.text('AUTO', [-1.2, deskTop + 0.03, zFront - 0.72], 0.018, Math.PI);
     d.text('IND', [-1.33, deskTop + 0.03, zFront - 0.66], 0.018, Math.PI);
@@ -460,6 +519,16 @@ export function cabInterior(
     box([0.3, 1.02, 0.62], [sx, floor + 0.51, eye[2] + 0.38]);
     const top = d.box([0.32, 0.05, 0.64], [sx, floor + 1.05, eye[2] + 0.38]);
     top.rotation.z = 0.25;
+    for (const [offset, z] of [
+      [-0.06, 0.2],
+      [0.04, 0.34],
+      [-0.02, 0.52],
+    ]) {
+      const y = floor + 1.078 + offset * Math.tan(0.25);
+      box([0.092, 0.009, 0.13], [sx + offset, y, eye[2] + z], liner).rotation.z = 0.25;
+      box([0.032, 0.005, 0.114], [sx + offset, y + 0.006, eye[2] + z], d.dark).rotation.z = 0.25;
+    }
+    box([0.62, 0.023, 0.16], [sx - 0.05, floor + 1.325, zFront - 0.16]);
     for (let i = 0; i < 2; i++) {
       d.rod(
         [sx - 0.06 + i * 0.1, floor + 1.06, eye[2] + 0.2 + i * 0.14],
@@ -534,6 +603,12 @@ export function cabInterior(
     style === 'desktop'
       ? [-1.18, deskTop + 0.03, zFront - 0.52]
       : [eye[0] - 0.02, floor + 1.04, zFront - 0.42];
+  d.add(new T.CylinderGeometry(0.069, 0.083, 0.032, 20), d.metal, brakeAt);
+  d.add(new T.CylinderGeometry(0.055, 0.055, 0.012, 20), d.dark, [
+    brakeAt[0],
+    brakeAt[1] + 0.02,
+    brakeAt[2],
+  ]);
   const brake = group('brake-handle', brakeAt);
   root.add(brake);
   const b = detailKit(brake, 'brake-lever');

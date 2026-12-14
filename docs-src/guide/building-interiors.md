@@ -194,7 +194,7 @@ stalls to the lazy plan.
 - **Doors** sit on the walls with mapped entrances, or else the walls easiest to reach from the
   ground. A door may line up with the first ramp lane, so a driver goes straight in and up.
 - **Walls** open in bays between piers on every storey. Openings use the `open` kind, which has no
-  glass and no frame, and a dark cover stands in for them until the interior loads.
+  glass and no frame, and a grey cover stands in for them until the interior loads.
 - **Cars** come from named coordinate draws, as `plan.parking.cars`, thinning with height. A stall
   keeps its car however low `maxParkedCars` is set, up to 3,000 across a garage.
 
@@ -245,7 +245,9 @@ candidate modules and 160 fixtures (hard ceilings 4,096 and 512). The work budge
 budget, not a hard deadline: triangulation and final buffer upload are indivisible operations.
 
 One opaque portal batch covers unready windows per region; a shut door closes its own doorway
-(see [Doors](#doors)). Publication attaches the
+(see [Doors](#doors)). A cover is drawn as the room behind it reads from the street: a dim grey,
+lit from above by the same sky and taking no shadow, so a window keeps its color as its interior
+loads and covers on either side of a street match. Publication attaches the
 complete interior and removes those covers atomically. Eviction restores covers and disposes
 owned geometry; shared materials survive until streamer disposal. Hidden layers, region
 disposal and moving out of range cancel pending work. There is no unbounded interior cache:

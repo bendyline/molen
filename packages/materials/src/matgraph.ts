@@ -106,10 +106,27 @@ function subSeed(graphSeed: number, id: string): number {
   return a >>> 0;
 }
 
+interface RampStop {
+  t: number;
+  color: Vec4;
+}
+
+interface Operation {
+  node: Node;
+  seed: number;
+  input?: Operation | undefined;
+  b?: Operation | undefined;
+  ramp?: RampStop[];
+  epoch: number;
+  samples: { u: number; v: number; value: NodeValue }[];
+  used: number;
+}
+
 class GraphEvaluator {
   private readonly byId = new Map<string, Node>();
-  private readonly seeds = new Map<string, number>();
-  private readonly memo = new Map<string, NodeValue>();
+  private readonly operations = new Map<string, Operation>();
+  private epoch = 0;
+  private overflow?: Map<string, NodeValue>;
 
   constructor(private readonly doc: MatGraphDoc) {
     if (!Array.isArray(doc.nodes) || doc.nodes.length < 1 || doc.nodes.length > MAX_GRAPH_NODES) {
@@ -126,9 +143,30 @@ class GraphEvaluator {
     for (const n of doc.nodes) {
       assertNodeParams(n);
       this.byId.set(n.id, n);
-      this.seeds.set(n.id, subSeed(doc.seed, n.id));
     }
     this.detectCycles();
+    // Compile the graph once. Neither strips of pixels nor workers mutate the input document.
+    for (const node of this.byId.values()) {
+      const op: Operation = {
+        node,
+        seed: subSeed(doc.seed, node.id),
+        samples: [],
+        used: 0,
+        epoch: 0,
+      };
+      if (node.type === 'ramp') {
+        op.ramp = node.params.stops
+          .map(({ t, color }) => ({ t, color: parseColor(color) }))
+          .sort((a, b) => a.t - b.t);
+      }
+      this.operations.set(node.id, op);
+    }
+    for (const op of this.operations.values()) {
+      const a = op.node.input ?? op.node.inputs?.a;
+      const b = op.node.inputs?.b;
+      if (a !== undefined) op.input = this.operations.get(a);
+      if (b !== undefined) op.b = this.operations.get(b);
+    }
   }
 
   private detectCycles(): void {
@@ -165,33 +203,54 @@ class GraphEvaluator {
     return deps;
   }
 
-  /** The primary upstream value: `input`, or `inputs.a` for multi-input nodes such as blend. */
-  private input(node: Node, u: number, v: number): NodeValue | undefined {
-    const id = node.input ?? node.inputs?.a;
-    if (id === undefined) return undefined;
-    return this.eval(id, u, v);
-  }
-
-  /** Clear the per-output-pixel memo while retaining graph structure and seeds. */
   beginSample(): void {
-    this.memo.clear();
+    this.epoch++;
+    this.overflow?.clear();
   }
 
-  /** Evaluate a node's value at uv (u,v), sharing dependency work within one output pixel. */
   eval(id: string, u: number, v: number): NodeValue {
-    const key = `${id}\u0000${u}\u0000${v}`;
-    const cached = this.memo.get(key);
-    if (cached !== undefined) return cached;
-    const value = this.evalUncached(id, u, v);
-    this.memo.set(key, value);
+    const op = this.operations.get(id);
+    return op ? this.sample(op, u, v) : { t: 's', v: 0 };
+  }
+
+  private input(op: Operation, u: number, v: number): NodeValue | undefined {
+    return op.input && this.sample(op.input, u, v);
+  }
+
+  // Most graphs need one coordinate per operation, or five with the normal stencil.
+  // Keep these slots across pixels. Nested normal maps can sample more coordinates.
+  // Memoize those too so a shared subgraph never expands exponentially.
+  private sample(op: Operation, u: number, v: number): NodeValue {
+    if (op.epoch !== this.epoch) {
+      op.epoch = this.epoch;
+      op.used = 0;
+    }
+    for (let i = 0; i < op.used; i++) {
+      const hit = op.samples[i];
+      if (hit && hit.u === u && hit.v === v) return hit.value;
+    }
+    if (op.used === 5) {
+      const key = `${op.node.id}\u0000${u}\u0000${v}`;
+      this.overflow ??= new Map();
+      const memo = this.overflow;
+      const hit = memo.get(key);
+      if (hit) return hit;
+      const value = this.evalUncached(op, u, v);
+      memo.set(key, value);
+      return value;
+    }
+    const value = this.evalUncached(op, u, v);
+    const slot = op.samples[op.used++];
+    if (slot) {
+      slot.u = u;
+      slot.v = v;
+      slot.value = value;
+    } else op.samples.push({ u, v, value });
     return value;
   }
 
-  private evalUncached(id: string, u: number, v: number): NodeValue {
-    const node = this.byId.get(id);
-    if (node === undefined) return { t: 's', v: 0 };
-    const seed = this.seeds.get(id) ?? 0;
-
+  private evalUncached(op: Operation, u: number, v: number): NodeValue {
+    const { node, seed } = op;
     switch (node.type) {
       case 'const': {
         const val = node.params.value;
@@ -200,7 +259,7 @@ class GraphEvaluator {
       case 'uv':
         return { t: 'uv', v: [u, v] };
       case 'uv-transform': {
-        const base = this.input(node, u, v);
+        const base = this.input(op, u, v);
         const [iu, iv] = base !== undefined ? asUV(base) : [u, v];
         const { scale, offset, rotateDeg } = node.params;
         const rad = (rotateDeg * Math.PI) / 180;
@@ -211,7 +270,7 @@ class GraphEvaluator {
         return { t: 'uv', v: [(rx + 0.5) * scale + offset[0], (ry + 0.5) * scale + offset[1]] };
       }
       case 'noise': {
-        const coord = this.input(node, u, v);
+        const coord = this.input(op, u, v);
         const [cu, cv] = coord !== undefined ? asUV(coord) : [u, v];
         const base = node.params.kind === 'value' ? valueNoise : gradientNoise;
         const n = fbm(
@@ -226,7 +285,7 @@ class GraphEvaluator {
         return { t: 's', v: clamp01(n) };
       }
       case 'worley': {
-        const coord = this.input(node, u, v);
+        const coord = this.input(op, u, v);
         const [cu, cv] = coord !== undefined ? asUV(coord) : [u, v];
         return {
           t: 's',
@@ -276,17 +335,16 @@ class GraphEvaluator {
         return { t: 's', v: ((h ^ (h >>> 16)) >>> 0) / 4294967296 };
       }
       case 'ramp': {
-        const t = clamp01(asScalar(this.input(node, u, v) ?? { t: 's', v: 0 }));
-        return { t: 'c', v: sampleRamp(node.params.stops, t) };
+        const t = clamp01(asScalar(this.input(op, u, v) ?? { t: 's', v: 0 }));
+        return { t: 'c', v: sampleRamp(op.ramp as RampStop[], t) };
       }
       case 'blend': {
-        const a = asColor(this.input(node, u, v) ?? { t: 's', v: 0 });
-        const bId = node.inputs?.b;
-        const b = bId !== undefined ? asColor(this.eval(bId, u, v)) : ([0, 0, 0, 1] as Vec4);
+        const a = asColor(this.input(op, u, v) ?? { t: 's', v: 0 });
+        const b = op.b ? asColor(this.sample(op.b, u, v)) : ([0, 0, 0, 1] as Vec4);
         return { t: 'c', v: blend(a, b, node.params.mode, node.params.factor) };
       }
       case 'threshold': {
-        const x = asScalar(this.input(node, u, v) ?? { t: 's', v: 0 });
+        const x = asScalar(this.input(op, u, v) ?? { t: 's', v: 0 });
         const { edge, smoothness } = node.params;
         const lo = edge - smoothness;
         const hi = edge + smoothness;
@@ -294,12 +352,12 @@ class GraphEvaluator {
         return { t: 's', v: t * t * (3 - 2 * t) };
       }
       case 'invert': {
-        const nv = this.input(node, u, v) ?? { t: 's', v: 0 };
+        const nv = this.input(op, u, v) ?? { t: 's', v: 0 };
         if (nv.t === 'c') return { t: 'c', v: [1 - nv.v[0], 1 - nv.v[1], 1 - nv.v[2], nv.v[3]] };
         return { t: 's', v: 1 - asScalar(nv) };
       }
       case 'levels': {
-        const x = asScalar(this.input(node, u, v) ?? { t: 's', v: 0 });
+        const x = asScalar(this.input(op, u, v) ?? { t: 's', v: 0 });
         const { inMin, inMax, gamma, outMin, outMax } = node.params;
         const t = inMax > inMin ? clamp01((x - inMin) / (inMax - inMin)) : 0;
         const g = gamma > 0 ? t ** (1 / gamma) : t;
@@ -309,7 +367,7 @@ class GraphEvaluator {
         const du = 1 / this.doc.size[0];
         const dv = 1 / this.doc.size[1];
         const h = (uu: number, vv: number): number =>
-          asScalar(this.input(node, uu, vv) ?? { t: 's', v: 0 });
+          asScalar(this.input(op, uu, vv) ?? { t: 's', v: 0 });
         const hx = ((h(u + du, v) - h(u - du, v)) / (2 * du)) * node.params.strength;
         const hy = ((h(u, v + dv) - h(u, v - dv)) / (2 * dv)) * node.params.strength;
         const nx = -hx;
@@ -327,19 +385,18 @@ class GraphEvaluator {
   }
 }
 
-function sampleRamp(stops: { t: number; color: string }[], t: number): Vec4 {
-  const sorted = [...stops].sort((a, b) => a.t - b.t);
-  if (t <= (sorted[0] as { t: number; color: string }).t)
-    return parseColor((sorted[0] as { color: string }).color);
-  const last = sorted[sorted.length - 1] as { t: number; color: string };
-  if (t >= last.t) return parseColor(last.color);
+function sampleRamp(sorted: RampStop[], t: number): Vec4 {
+  const first = sorted[0] as RampStop;
+  if (t <= first.t) return first.color;
+  const last = sorted[sorted.length - 1] as RampStop;
+  if (t >= last.t) return last.color;
   for (let i = 0; i < sorted.length - 1; i++) {
-    const a = sorted[i] as { t: number; color: string };
-    const b = sorted[i + 1] as { t: number; color: string };
+    const a = sorted[i] as RampStop;
+    const b = sorted[i + 1] as RampStop;
     if (t >= a.t && t <= b.t) {
       const f = b.t > a.t ? (t - a.t) / (b.t - a.t) : 0;
-      const ca = parseColor(a.color);
-      const cb = parseColor(b.color);
+      const ca = a.color;
+      const cb = b.color;
       return [
         ca[0] + (cb[0] - ca[0]) * f,
         ca[1] + (cb[1] - ca[1]) * f,
@@ -348,7 +405,7 @@ function sampleRamp(stops: { t: number; color: string }[], t: number): Vec4 {
       ];
     }
   }
-  return parseColor(last.color);
+  return last.color;
 }
 
 function blend(a: Vec4, b: Vec4, mode: string, factor: number): Vec4 {

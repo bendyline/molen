@@ -1,5 +1,5 @@
-// Release publishes npm packages from a commit CI passed and nothing else; Site builds molen.dev and
-// the content packs from such a commit. Neither repeats CI's checks or reads what it does not ship.
+// Release runs CI on the commit it releases, then publishes npm packages from it and nothing else;
+// Site builds molen.dev and the content packs. Neither repeats a check or reads what it does not ship.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,13 +7,6 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 import { pushReleaseCommit } from '../push-release-commit.mjs';
-import {
-  checkedCommit,
-  ciRuns,
-  isReleaseMetadata,
-  objection,
-  requireGreenCi,
-} from '../require-green-ci.mjs';
 
 const read = (path) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
@@ -85,114 +78,6 @@ const RELEASED = {
   'packages/kernel/src/version.ts': "export const ENGINE_VERSION = '0.0.2';\n",
   'docs-src/llms.txt': 'Engine version: 0.0.2\n',
 };
-
-test('release metadata is a changelog or nothing but a version', () => {
-  const path = 'packages/kernel/package.json';
-  assert.ok(isReleaseMetadata(path, manifest('0.0.1'), manifest('0.0.2')));
-  assert.ok(isReleaseMetadata(path, manifest('0.0.1'), manifest('0.0.2').replaceAll('\n', '\r\n')));
-  assert.ok(
-    !isReleaseMetadata(path, manifest('0.0.1'), manifest('0.0.2', { dependencies: { a: '1' } })),
-  );
-  assert.ok(!isReleaseMetadata(path, manifest('0.0.1'), manifest('0.0.1')));
-  assert.ok(!isReleaseMetadata(path, undefined, manifest('0.0.1')), 'a new package is not checked');
-  assert.ok(!isReleaseMetadata(path, manifest('0.0.1'), '{'));
-  assert.ok(isReleaseMetadata('packages/kernel/CHANGELOG.md', undefined, '## 0.0.2\n'));
-  assert.ok(!isReleaseMetadata('packages/kernel/CHANGELOG.md', '## 0.0.2\n', undefined));
-  const engine = 'packages/kernel/src/version.ts';
-  const stamped = (version) => `export const ENGINE_VERSION = '${version}';\n`;
-  assert.ok(isReleaseMetadata(engine, stamped('0.0.1'), stamped('0.0.2')));
-  assert.ok(!isReleaseMetadata(engine, stamped('0.0.1'), `${stamped('0.0.2')}evil();\n`));
-  assert.ok(!isReleaseMetadata('packages/kernel/src/world.ts', 'a', 'b'));
-});
-
-test('a release commit inherits the CI result of the commit it records', () => {
-  const { git, commit } = repository().clone('work');
-  const source = commit('feat: kernel', KERNEL);
-  assert.equal(checkedCommit(git, source), source, 'a root commit is its own');
-  const release = commit('chore(release): update package versions [skip ci]', RELEASED);
-  assert.equal(checkedCommit(git, release), source);
-  // Two releases in a row, the second of which had only publishing left to record.
-  const again = commit('chore(release): update package versions [skip ci]', {
-    'packages/kernel/CHANGELOG.md': '## 0.0.2\n\nmore\n',
-  });
-  assert.equal(checkedCommit(git, again), source);
-});
-
-test('a commit that smuggles anything else beside the stamps needs its own CI run', () => {
-  const { git, commit } = repository().clone('work');
-  commit('feat: kernel', KERNEL);
-  const release = commit('chore(release): update package versions [skip ci]', {
-    ...RELEASED,
-    'packages/kernel/src/world.ts': 'export {};\n',
-  });
-  assert.equal(checkedCommit(git, release), release);
-  // A merge has two parents: neither's result says anything about the merged tree.
-  git('checkout', '-q', '-b', 'side', 'HEAD^');
-  commit('docs: side', { 'docs/side.md': 'side\n' });
-  git('checkout', '-q', 'main');
-  git('merge', '-q', '--no-ff', '-m', 'Merge side', 'side');
-  const merge = git('rev-parse', 'HEAD');
-  assert.equal(checkedCommit(git, merge), merge);
-});
-
-test('only a finished, successful newest CI run on main clears a commit', () => {
-  const run = (id, status, conclusion, branch = 'main') => ({
-    id,
-    status,
-    conclusion,
-    html_url: `https://example.com/${id}`,
-    head_branch: branch,
-    created_at: `2026-11-2${id}T00:00:00Z`,
-  });
-  assert.match(objection([]), /has not run/);
-  assert.match(objection([run(1, 'in_progress', null)]), /still running: https/);
-  assert.match(objection([run(1, 'completed', 'failure')]), /finished with "failure"/);
-  assert.match(objection([run(1, 'completed', 'cancelled')]), /finished with "cancelled"/);
-  assert.equal(objection([run(1, 'completed', 'success')]), undefined);
-  const listed = [
-    run(1, 'completed', 'success'),
-    run(3, 'completed', 'success', 'other'),
-    run(2, 'completed', 'failure'),
-  ];
-  const calls = [];
-  const gh = (args) => {
-    calls.push(args);
-    return listed.map((item) => JSON.stringify(item)).join('\n');
-  };
-  const sha = 'a'.repeat(40);
-  const runs = ciRuns(gh, 'bendyline/molen', sha);
-  assert.deepEqual(
-    runs.map((item) => item.id),
-    [2, 1],
-    'newest first, main only',
-  );
-  assert.match(calls[0].at(-1), new RegExp(`workflows/ci\\.yml/runs\\?head_sha=${sha}&event=push`));
-  assert.match(objection(runs), /failure/, 'an older success does not clear a newer failure');
-});
-
-test('the gate names the commit it looked for and what to do', () => {
-  const { git, commit } = repository().clone('work');
-  const source = commit('feat: kernel', KERNEL);
-  const release = commit('chore(release): update package versions [skip ci]', RELEASED);
-  const gate = (gh) => requireGreenCi({ git, gh, repository: 'bendyline/molen', commit: release });
-  assert.throws(
-    () => gate(() => ''),
-    new RegExp(
-      `Refusing ${release} \\(CI runs on ${source}\\): CI has not run on it\\. Start this again`,
-    ),
-  );
-  const success = JSON.stringify({
-    id: 1,
-    status: 'completed',
-    conclusion: 'success',
-    head_branch: 'main',
-    created_at: '2026-11-24T00:00:00Z',
-  });
-  assert.equal(
-    gate(() => success),
-    source,
-  );
-});
 
 test('the metadata commit lands on main as it is, or replayed when main moved', () => {
   const { clone } = repository();
@@ -281,16 +166,20 @@ test('a conflicting change on main and a refused push both fail instead of guess
   assert.equal(pushes, 3);
 });
 
-test('Release compiles, versions, records and publishes; it restores and repeats nothing', () => {
+test('Release runs CI, then compiles, versions, records and publishes; it restores nothing', () => {
+  // Its own CI run on this commit, not CI's result elsewhere: the job that tags waits for it.
+  assert.match(steps('release.yml', 'ci').job, /^ {4}uses: \.\/\.github\/workflows\/ci\.yml$/m);
   const { job, list } = steps('release.yml', 'release');
+  assert.match(job, /^ {4}needs: ci$/m);
   const at = (text) => {
     const index = list.findIndex((step) => step.includes(text));
     assert.ok(index >= 0, `release.yml runs ${text}`);
     return index;
   };
   const order = [
-    'node scripts/require-green-ci.mjs',
     "pnpm -r --filter './packages/**' exec tsdown",
+    // semantic-release would otherwise end green and tag nothing.
+    'git ls-remote origin refs/heads/main',
     'pnpm exec multi-semantic-release',
     'node scripts/stage-release-metadata.mjs',
     'node scripts/publish-release.mjs',
@@ -316,10 +205,9 @@ test('Release compiles, versions, records and publishes; it restores and repeats
   assert.match(publish, /'tsdown'/);
 });
 
-test('the Site workflow checks the gate first and never builds a GLB', () => {
+test('the Site workflow builds once from the published bundle and never builds a GLB', () => {
   const { job, list } = steps('site.yml', 'build');
   const order = [
-    'node scripts/require-green-ci.mjs',
     'uses: ./.github/actions/restore-assets',
     'pnpm docs:site:build',
     'node scripts/publish-pack-release.mjs',

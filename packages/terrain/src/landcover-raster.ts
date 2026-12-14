@@ -123,10 +123,16 @@ export function landcoverCanopyTint(
   const cover = Math.min(1, Math.max(0, canopy.cover ?? DEFAULT_CANOPY_COVER));
   // The finer octave only where a texel resolves it; past that it would alias into speckle.
   const fine = Math.min(1, Math.max(0, 2 - (2 * texel) / CLUMP_FINE));
+  // Unresolved clumps still cover ground. Fade each octave toward its mean
+  // instead of zero so the woods keep their mass across tile changes. Skip
+  // the fine lattice entirely once a texel is wider than a clump.
+  const coarse = Math.min(1, Math.max(0, 2 - (2 * texel) / CLUMP_COARSE));
   const step = Math.max(1, texel * 0.5);
   const height = (x: number, z: number): number =>
-    valueNoise(x / CLUMP_COARSE, z / CLUMP_COARSE) * 0.65 +
-    valueNoise(x / CLUMP_FINE + 17.3, z / CLUMP_FINE - 4.1) * 0.35 * fine;
+    0.5 +
+    (coarse > 0 ? (valueNoise(x / CLUMP_COARSE, z / CLUMP_COARSE) - 0.5) * 0.65 * coarse : 0) +
+    (fine > 0 ? (valueNoise(x / CLUMP_FINE + 17.3, z / CLUMP_FINE - 4.1) - 0.5) * 0.35 * fine : 0);
+  if (coarse === 0) return (color) => color.lerp(crown, cover);
   return (color, worldX, worldZ) => {
     // Clumps of crowns and gaps: 0.7 to 1.3 of the cover where the canopy stands higher.
     const h = height(worldX, worldZ);
@@ -382,8 +388,9 @@ function paintRoofs(
         r = 0,
         g = 0,
         b = 0;
-      for (const cell of [base, base + 1, base + fine, base + fine + 1]) {
-        const pick = cells[cell] as number;
+      // Four subtexels per roof pixel, without a temporary array at every texel.
+      for (let sample = 0; sample < 4; sample++) {
+        const pick = cells[base + (sample & 1) + (sample >> 1) * fine] as number;
         if (pick < 0) continue;
         const roof = palette[pick] as readonly [number, number, number];
         r += roof[0];

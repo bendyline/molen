@@ -19,8 +19,9 @@ import {
   legwearSection,
   topSpec,
 } from './body-human-garments';
-import { buildHumanHead, humanHeadFrame, tint } from './body-human-head';
+import { buildHumanHead, tint } from './body-human-head';
 import { parseColor, type RGB } from './color';
+import type { FigureFaceFrame } from './face';
 import { forearmRoll, REST_FOREARM_ROLL } from './hand-rest';
 import { FIGURE_FORMS } from './proportions';
 import { type FigureRig, mirrorName, rigBindModel } from './rig';
@@ -102,7 +103,7 @@ export function buildBipedBody(
   rig: FigureRig,
   tier: FigureTier,
   b: SkinnedMeshBuilder,
-): void {
+): FigureFaceFrame {
   const m = rig.metrics;
   const H = d.height;
   const near = tier === 0;
@@ -816,7 +817,7 @@ export function buildBipedBody(
     // Long hair continues down the back as its own sheet: it starts inside the head's hair
     // shell, follows the neck, shoulders and back 1.2 cm off the surface, and ends below the
     // shoulder blades. Its top rides the head and its tip the chest.
-    const { W, L, baseY } = humanHeadFrame(m, head, d.head);
+    const { W, L, baseY } = headSurface;
     const hairColor = parseColor(d.palette.hair);
     // Over a backpack the sheet lies on the pack below its top.
     const hairBack = pack
@@ -1662,4 +1663,5 @@ export function buildBipedBody(
       hipRz: dmath.max(hipsDrape[1], hipsDrape[2]) * garmentEase,
     });
   }
+  return headSurface.face;
 }

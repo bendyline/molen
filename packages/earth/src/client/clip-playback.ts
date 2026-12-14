@@ -19,6 +19,11 @@
  * and is not interpolated, so the camera, the figures and the clocks are taken at the same
  * instant as the entities (a cockpit no longer runs half a sample ahead of its aircraft).
  *
+ * The near plane is the live view's (`ClipPlayer.near`): 5 cm while someone is watched, 1 m over
+ * the orbit camera's stretches. A playback view never changes mode, and at the orbit's 1 m a seat
+ * shot lost everything within a meter of the pilot's eye: the P-51's whole panel, leaving an
+ * empty tub.
+ *
  * Related: clip.ts (the clip), replay-camera.ts (cameras), replay-subject.ts (what is watched),
  * replay-director.ts (the cinematic cut), earth-view.ts (the view's side), clip-export.ts.
  */
@@ -42,10 +47,16 @@ import {
   planEarthReplay,
 } from './replay-camera';
 import { directEarthReplay } from './replay-director';
-import { EARTH_CLIP_PLAYER } from './replay-subject';
+import { EARTH_CLIP_PLAYER, earthClipSubjectBody } from './replay-subject';
 
 /** How a playback is watched: a replay profile (see replay-camera.ts). */
 export type EarthPlaybackCamera = EarthReplayProfile;
+
+/**
+ * The near planes a playback draws with, meters: the live view's for walk, drive and fly (a camera
+ * at a pilot's or driver's eye, a cockpit's panel under a meter from it), and for orbit.
+ */
+export const PLAYBACK_NEAR = { watched: 0.05, orbit: 1 } as const;
 
 /** The playback cameras, in the order a host offers them. */
 export const EARTH_PLAYBACK_CAMERAS: readonly EarthPlaybackCamera[] = EARTH_REPLAY_PROFILES;
@@ -260,6 +271,23 @@ export class ClipPlayer implements EarthPlayback {
     return Math.min(this.clip.duration, Math.floor(this.t * rate + 1e-6) / rate);
   }
 
+  /**
+   * The near plane at the pose time, meters (`PLAYBACK_NEAR`): `watched` while the player is on
+   * foot or aboard, or the shot in force watches someone else who is in the clip then, as the
+   * live view drew walk, drive and fly; `orbit` otherwise, as it drew the orbit camera.
+   */
+  get near(): number {
+    const t = this.poseTime;
+    if (earthClipSubjectBody(this.clip, t) !== undefined) return PLAYBACK_NEAR.watched;
+    const shot = earthReplayShotAt(this.plan.shots, t)?.shot;
+    const on = shot !== undefined && 'on' in shot ? shot.on : undefined;
+    return typeof on === 'string' &&
+      on !== EARTH_CLIP_PLAYER &&
+      earthClipSubjectBody(this.clip, t, on) !== undefined
+      ? PLAYBACK_NEAR.watched
+      : PLAYBACK_NEAR.orbit;
+  }
+
   play(): void {
     // Playing from the end of the span, or from outside it, starts at its beginning.
     if (this.t >= this.span.to - 1e-9 || this.t < this.span.from - 1e-9) this.seek(this.span.from);
@@ -392,9 +420,11 @@ const PELVIS_EYE = 0.75;
 const IN_THE_HEAD = 0.9;
 
 /**
- * The figures to draw from `camera`: the player's body, listed hidden where the view did not
- * draw it (first person, a cockpit), shown again unless the camera is in its head. Figures in
- * `keepHidden` stay hidden (someone seated in a vehicle whose model is not drawn yet).
+ * The figures to draw from `camera`: the player's body is drawn to an outside camera, even where
+ * the view did not draw it (first person, a cockpit), and never from inside its head, even where
+ * the view did (a seat shot of a flight recorded in the chase view, which put the pilot's torso
+ * and arms around the camera). Figures in `keepHidden` stay hidden (someone seated in a vehicle
+ * whose model is not drawn yet).
  */
 export function playbackFigureViews(
   figures: readonly WalkerView[],
@@ -408,16 +438,17 @@ export function playbackFigureViews(
       changed = true;
       return { ...view, hidden: true };
     }
-    if (!view.hidden || view.id !== EARTH_CLIP_PLAYER) return view;
+    if (view.id !== EARTH_CLIP_PLAYER) return view;
     const lift = view.anchor === 'eye' ? 0 : view.anchor === 'pelvis' ? PELVIS_EYE : FIGURE_EYE;
     const distance = Math.hypot(
       camera[0] - view.pos[0],
       camera[1] - (view.pos[1] + lift),
       camera[2] - view.pos[2],
     );
-    if (distance < IN_THE_HEAD) return view;
+    const hidden = distance < IN_THE_HEAD;
+    if (view.hidden === hidden) return view;
     changed = true;
-    return { ...view, hidden: false };
+    return { ...view, hidden };
   });
   return changed ? out : figures;
 }

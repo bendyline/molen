@@ -7,7 +7,7 @@
  */
 import * as T from 'three';
 import { SNOW_VEHICLES } from './snow-vehicles.mjs';
-import { detailKit } from './vehicle-detail.mjs';
+import { detailKit, switchPod } from './vehicle-detail.mjs';
 import { panelTools } from './vehicle-interiors.mjs';
 
 /** A detail group tilted about x at `at` (an instrument face reading up toward the rider). */
@@ -1142,7 +1142,7 @@ function mopedDetail(root, s) {
   const [gx, gy, gz] = G.grip;
   for (const side of [-1, 1]) {
     const x = side * gx;
-    controls.box([0.05, 0.035, 0.04], [x - side * 0.09, gy, gz + 0.012], controls.dark);
+    switchPod(controls, side, x - side * 0.09, gy, gz + 0.012);
     controls.box([0.04, 0.025, 0.03], [x - side * 0.085, gy + 0.012, gz + 0.04], controls.metal);
     controls.rod(
       [x - side * 0.07, gy + 0.008, gz + 0.05],
@@ -1657,7 +1657,7 @@ function autoRickshawDetail(root, s) {
   const [gx, gy, gz] = G.grip;
   for (const side of [-1, 1]) {
     const x = side * gx;
-    controls.box([0.05, 0.035, 0.04], [x - side * 0.09, gy, gz + 0.012], controls.dark);
+    switchPod(controls, side, x - side * 0.09, gy, gz + 0.012);
     controls.rod(
       [x - side * 0.07, gy + 0.008, gz + 0.05],
       [x + side * 0.06, gy - 0.004, gz + 0.08],

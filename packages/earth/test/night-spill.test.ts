@@ -463,6 +463,59 @@ it('measures a city’s glow from lamps a resident tile, and eases toward it', (
   lighting.dispose();
 });
 
+it('lights the field with street lamps placed as models beside the surface’s own', () => {
+  const now = vi.spyOn(performance, 'now');
+  const root = new THREE.Group();
+  const surfaceTile = new THREE.Group();
+  const propTile = new THREE.Group();
+  root.add(surfaceTile, propTile);
+  const lamp = (x: number, post?: boolean) => ({
+    x,
+    y: 8,
+    z: 2012,
+    yaw: 0,
+    groundLift: 0.5,
+    ...(post ? { post } : {}),
+  });
+  const surfaceLamps = [lamp(1000), lamp(1030)];
+  // A mapped street's lamps, drawn as models: the surface left its own out there.
+  const placed = [lamp(1060, true), lamp(1090, true), lamp(1120)];
+  const { field, record } = recordingField();
+  const lighting = new EarthNightLighting({
+    root,
+    world: new World(),
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: {
+      visitStreetLights: (visit) => {
+        for (const light of surfaceLamps) visit(light, surfaceTile);
+      },
+      streetLightCount: () => ({ lamps: 0, tiles: 1 }),
+    },
+    lamps: {
+      visitStreetLights: (visit, wanted) => {
+        if (wanted === undefined || wanted(placed, propTile))
+          for (const light of placed) visit(light, propTile);
+      },
+      streetLightCount: () => ({ lamps: 240, tiles: 1 }),
+    },
+  });
+  now.mockReturnValue(1_000);
+  lighting.update(frame);
+  expect(lighting.streetLamps).toBe(5);
+  expect(record.lamps.map((l) => lampAt(record, l)[0])).toEqual([1000, 1030, 1060, 1090, 1120]);
+  // A post-top lantern is a warmer kind than a mast arm's LED, whoever placed it.
+  const kind = (l: number[]) => Math.floor((l[3] as number) / LAMP_FIELD_KIND_STEP);
+  const kinds = record.lamps.map(kind);
+  expect(kinds[2]).toBe(kinds[3]);
+  expect(kinds[2]).not.toBe(kinds[4]);
+  expect(kinds[4]).toBe(kinds[0]);
+  // A city whose lamps are all mapped still glows: they count with the surface's tiles.
+  expect(lighting.cityGlow).toBeCloseTo(1, 2);
+  now.mockRestore();
+  lighting.dispose();
+});
+
 it('adds the open lit signs in reach as coloured accents, nearest first, within the budget', () => {
   const root = new THREE.Group();
   const tile = new THREE.Group();
@@ -591,6 +644,32 @@ it('draws no lamps for traffic drawn in full, and lamps where its model has them
   expect(at(rear, 0).z).toBeCloseTo(2000 - 2.3 - 0.055, 3);
   // Both cars still light the road: the one drawn in full from where its lamps are.
   expect(record.beams).toHaveLength(4);
+  lighting.dispose();
+});
+
+it('focuses the existing lamp field ahead of the driver and restores the view on exit', () => {
+  const world = new World();
+  world.spawnRaw({ vehicleState: { speed: 0 } }, 'car');
+  const { field, record } = recordingField();
+  const lighting = new EarthNightLighting({
+    root: new THREE.Group(),
+    world,
+    sampleHeight: () => 0,
+    lampField: field,
+    surface: { visitStreetLights: () => {} },
+  });
+  const level = { ...frame, direction: [0, 0, 1] } as const;
+  for (const [speed, reach] of [
+    [0, 16],
+    [12, 30],
+    [40, 60],
+  ] as const) {
+    world.patch('car', VehicleState, { speed });
+    lighting.update({ ...level, drivenVehicleId: 'car' });
+    expect(record.view?.focus).toEqual([1000, 0, 2000 + reach]);
+  }
+  lighting.update(level);
+  expect(record.view?.focus).toEqual([1000, 0, 2060]);
   lighting.dispose();
 });
 

@@ -242,7 +242,11 @@ const GLSL_FRAGMENT = /* glsl */ `
     float frame = smoothstep(0.05, 0.05 + fw.x, edge.x) * smoothstep(0.06, 0.06 + fw.y, edge.y);
     float span = max(fw.x, fw.y);
     float far = smoothstep(0.35, 1.0, span);
-    vec3 near = tint * intensity * lit * frame;
+    // Partly lowered blinds in resolved bays. Never shade a lamp or a single
+    // point sample, and dissolve the blind before the frame is a pixel wide.
+    float blind = (1.0 - smoothstep(0.04, 0.12, span)) * step(0.00002, span) *
+      (1.0 - step(0.75, vNightTint.a)) * smoothstep(0.48 + pick, 0.54 + pick, f.y);
+    vec3 near = tint * intensity * lit * frame * (1.0 - 0.58 * blind);
     // Far off: the windows' mean, dimmer, in patches of four windows, then of sixteen.
     float patch4 = ${FAR_PATCH[0].toFixed(3)} + ${FAR_PATCH[1].toFixed(3)} * molenNightPcg(molenNightKey(seed, floor(c / 4.0)) + 3u);
     float patch16 = ${FAR_PATCH[0].toFixed(3)} + ${FAR_PATCH[1].toFixed(3)} * molenNightPcg(molenNightKey(seed, floor(c / 16.0)) + 4u);
@@ -279,7 +283,7 @@ export function createNightWindowMaterial(
        diffuseColor.rgb *= molenNightWindow();`,
     );
   };
-  material.customProgramCacheKey = (): string => 'worldgen-night-windows@4';
+  material.customProgramCacheKey = (): string => 'worldgen-night-windows@5';
   return material;
 }
 
@@ -321,6 +325,7 @@ export async function createNightWindowMaterialAsync(
     select,
     sin,
     smoothstep,
+    step,
     uint,
     uniform,
     uniformArray,
@@ -383,7 +388,12 @@ export async function createNightWindowMaterialAsync(
   );
   const span = max(fw.x, fw.y) as unknown as F;
   const far = smoothstep(0.35, 1, span);
-  const near = tint.mul(intensity).mul(lit).mul(frame);
+  const blind = smoothstep(0.04, 0.12, span)
+    .oneMinus()
+    .mul(step(0.00002, span))
+    .mul(step(0.75, tintIn.w).oneMinus())
+    .mul(smoothstep(pick.add(0.48), pick.add(0.54), f.y));
+  const near = tint.mul(intensity).mul(lit).mul(frame).mul(blind.mul(0.58).oneMinus());
   // Far off: the windows' mean, dimmer, in patches of four windows, then of sixteen.
   const patchAt = (size: number, salt: number): F =>
     pcg(keyOf(floor(c.div(size)) as unknown as Node<'vec2'>).add(uint(salt)))

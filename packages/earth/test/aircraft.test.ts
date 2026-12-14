@@ -180,6 +180,31 @@ describe('earth aircraft', () => {
     aircraft.dispose();
     vehicles.dispose();
   });
+  it('keeps a parked aircraft whole when finer terrain streams in before its first tick', () => {
+    // A TourCo base after a reload: placed on coarse terrain, then finer terrain 17 m higher
+    // (or 9 m lower) before the flight model first stepped it. It was thrown into the air, or
+    // dropped, and came down a wreck.
+    for (const step of [17, -9]) {
+      let ground = 12;
+      const { aircraft, vehicles, fly } = setup(undefined, () => ground);
+      const id = aircraft.spawn(
+        P51,
+        { position: [0, 12, 0], heading: 0 },
+        { id: 'a', retain: true },
+      );
+      ground += step;
+      fly(1);
+      aircraft.render();
+      fly(1);
+      aircraft.render();
+      const state = vehicles.world.get(id, AircraftState);
+      expect(state?.crashed).toBe(false);
+      expect(state?.damage).toBeUndefined();
+      expect(aircraft.pose(id)?.position[1]).toBeCloseTo(ground, 6);
+      aircraft.dispose();
+      vehicles.dispose();
+    }
+  });
   it('leaves an aircraft at rest above the terrain where it stands when the terrain changes', () => {
     let ground = 12;
     const { aircraft, vehicles } = setup(undefined, () => ground);
@@ -266,6 +291,47 @@ describe('earth aircraft', () => {
     expect(aircraft.damage(flying)).toEqual({ broken: 1, crashed: false });
     expect(aircraft.repair(flying)).toBe(false);
     expect(aircraft.damage('no-such-aircraft')).toBeUndefined();
+    aircraft.dispose();
+    vehicles.dispose();
+  });
+  it("hands back an aircraft's damage and puts it on a new one, parked or flying", async () => {
+    const { vehicles, aircraft, fly } = setup(async () => new THREE.Group());
+    const id = aircraft.spawn(P51, { position: [0, 12, 0], heading: 0 });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    // Whole: nothing to keep.
+    expect(aircraft.damageState(id)).toBeUndefined();
+    vehicles.world.set(id, AircraftState, {
+      ...(vehicles.world.get(id, AircraftState) as AircraftStateData),
+      crashed: true,
+      damage: { 'left-wing': { integrity: 0, detached: true } },
+    });
+    const saved = aircraft.damageState(id);
+    expect(saved).toEqual({
+      parts: { 'left-wing': { integrity: 0, detached: true } },
+      crashed: true,
+    });
+    // A new aircraft where the wreck lay (a reload): a wing off and down, so it stays down.
+    const wreck = aircraft.spawn(P51, { position: [60, 12, 0], heading: 0 });
+    expect(
+      aircraft.restoreDamage(wreck, {
+        ...saved,
+        parts: { ...saved?.parts, 'no-such-part': { integrity: 0, detached: true } },
+      }),
+    ).toBe(true);
+    expect(aircraft.damage(wreck)).toEqual({ broken: 1, crashed: true });
+    expect(aircraft.damageState(wreck)).toEqual(saved);
+    expect(aircraft.board(wreck)).toBe(true);
+    fly(2, { throttle: 1 });
+    expect(aircraft.damage(wreck)).toEqual({ broken: 1, crashed: true });
+    expect(aircraft.status()?.crashed).toBe(true);
+    // Repaired, it is whole as any other.
+    expect(aircraft.repair(wreck)).toBe(true);
+    expect(aircraft.damageState(wreck)).toBeUndefined();
+    // In the air with a part off and not down: it flies on.
+    const flying = aircraft.spawn(P51, { position: [0, 300, 200], heading: 0, airborne: {} });
+    aircraft.restoreDamage(flying, { parts: { 'left-wing': { integrity: 0, detached: true } } });
+    expect(aircraft.damage(flying)).toEqual({ broken: 1, crashed: false });
+    expect(aircraft.restoreDamage('no-such-aircraft', {})).toBe(false);
     aircraft.dispose();
     vehicles.dispose();
   });

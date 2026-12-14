@@ -1080,6 +1080,7 @@ type MolenEnvironmentData = {
       glowFill?: number;
       skyLightSaturation?: number;
       referenceElevation?: number;
+      circumsolar?: number;
       castShadow?: boolean;
     };
     dome?: {
@@ -1135,6 +1136,7 @@ type MolenEnvironmentData = {
       glowFill?: number;
       skyLightSaturation?: number;
       referenceElevation?: number;
+      circumsolar?: number;
       castShadow?: boolean;
     };
     dome?: {
@@ -1188,9 +1190,10 @@ type MolenEnvironmentData = {
   exposure?: number;
   shadows?: 'off' | 'low' | 'medium' | 'high';
 };
-/** What a figure is: a preset plus descriptor overrides (height, build, proportions, features, palette) and how it faces its motion. Pair with renderable.kind "figure". */
+/** The figure preset, style, height, build, proportions, features, palette and facing behaviour. Pair with renderable.kind "figure". */
 type MolenFigureData = {
   preset: 'human.adult' | 'human.child' | 'human.elder' | 'dog' | 'cat' | 'horse' | 'deer' | 'cow' | 'sheep';
+  style?: 'classic' | 'stylized1';
   height?: number;
   build?: number;
   age?: 'child' | 'adult' | 'elder';
@@ -1300,6 +1303,7 @@ type MolenFigureIntentData = {
   };
   overrides?: Record<string, [number, number, number, number]>;
   ik?: Record<string, [number, number, number]>;
+  ikBend?: Record<string, [number, number, number]>;
   footIk?: boolean;
 };
 /** Kernel-owned locomotion state of a figure (mode, quantized speed, tick-anchored gait phase). Read it; the figures systems write it. */
@@ -2271,7 +2275,7 @@ interface MolenComponentData {
   'cues': MolenCuesData;
   /** Singleton scene environment: optional Earth/custom sky, ambient/sun lighting, background, fog, tone mapping, shadow quality tier. */
   'environment': MolenEnvironmentData;
-  /** What a figure is: a preset plus descriptor overrides (height, build, proportions, features, palette) and how it faces its motion. Pair with renderable.kind "figure". */
+  /** The figure preset, style, height, build, proportions, features, palette and facing behaviour. Pair with renderable.kind "figure". */
   'figure': MolenFigureData;
   /** Follow a named socket of the parent figure (with `parent`): the figures systems write localTransform from the evaluated pose each tick. */
   'figureAttachment': MolenFigureAttachmentData;

@@ -24,6 +24,38 @@ function box(
   return mesh;
 }
 
+it('keeps a physical LOD while the camera switches, fades and leaves the tile', () => {
+  const root = new THREE.Group();
+  const cell = new THREE.LOD();
+  root.add(cell);
+  const stairs = box(2, 2, 2, 0, 1, 0);
+  const shell = box(2, 5, 2, 0, 2.5, 0);
+  cell.addLevel(stairs, 0);
+  cell.addLevel(shell, 15);
+  cell.userData.walkCollisionLevel = 0;
+  const collision = new WalkCollision();
+  const ray = new THREE.Ray(new THREE.Vector3(0, 10, 0), new THREE.Vector3(0, -1, 0));
+  const distance = () => {
+    collision.invalidate();
+    collision.update(root, 0, 0);
+    const hit = collision.octree.rayIntersect(ray);
+    return hit ? hit.distance : undefined;
+  };
+  expect(distance()).toBe(8);
+  stairs.visible = false;
+  expect(distance()).toBe(8);
+  delete cell.userData.walkCollisionLevel;
+  expect(distance()).toBe(5);
+  cell.userData.walkCollisionLevel = 0;
+  cell.visible = false;
+  expect(distance()).toBeFalsy();
+  cell.visible = true;
+  cell.position.y = 1;
+  expect(distance()).toBe(7);
+  cell.removeFromParent();
+  expect(distance()).toBeFalsy();
+});
+
 function scene(): { root: THREE.Group; collision: WalkCollision; walker: WalkController } {
   const root = new THREE.Group();
   root.add(box(200, 1, 200, 0, -0.5, 0));
@@ -47,6 +79,17 @@ function advance(
 }
 
 describe('walk physics', () => {
+  it('suggests a clear arrival heading without displacing the walker or turning a clear view', () => {
+    const { root, walker, collision } = scene();
+    root.add(box(0.25, 4, 18, 1, 2, 0));
+    collision.invalidate();
+    collision.update(root, 0, 0);
+    const feet = walker.feet.clone();
+    expect(walker.openHeading(collision, 0)).toBeCloseTo(Math.PI / 2);
+    expect(walker.openHeading(collision, Math.PI)).toBe(Math.PI);
+    expect(walker.feet).toEqual(feet);
+  });
+
   it.each([
     false,
     true,

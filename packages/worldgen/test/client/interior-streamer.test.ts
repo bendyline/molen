@@ -107,6 +107,42 @@ describe('lazy interior lifecycle', () => {
     stream.dispose();
   });
 
+  it('draws window covers as the grey of a room behind glass, lit from above, facing the street', () => {
+    const region = new THREE.Group();
+    const site = fixture('grey');
+    const stream = new InteriorStreamer({ catalog: INTERIORS, frameBudgetMs: 50 });
+    stream.register(region, [site]);
+    const portals = region.getObjectByName('worldgen:interior-portals') as THREE.Mesh;
+    const material = [portals.material].flat()[0] as THREE.MeshStandardMaterial;
+    // Lit, so it dims with the rooms at dusk; grey, as no channel stands out (blue read as glass).
+    expect(material.isMeshStandardMaterial).toBe(true);
+    const { r, g, b } = material.color;
+    expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThan(0.01);
+    expect(portals.castShadow).toBe(true);
+    expect(portals.receiveShadow).toBe(false);
+    const geometry = portals.geometry;
+    const normal = geometry.getAttribute('normal');
+    for (let i = 0; i < normal.count; i++)
+      expect([normal.getX(i), normal.getY(i), normal.getZ(i)]).toEqual([0, 1, 0]);
+    // Every window's front face still looks out of the building, so the street sees its lit side.
+    const position = geometry.getAttribute('position');
+    const index = geometry.index as THREE.BufferAttribute;
+    const centre = new THREE.Vector3(10, 0, 10);
+    const [p, q, s] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    let walls = 0;
+    for (let i = 0; i < index.count; i += 3) {
+      p.fromBufferAttribute(position, index.getX(i));
+      q.fromBufferAttribute(position, index.getX(i + 1)).sub(p);
+      s.fromBufferAttribute(position, index.getX(i + 2)).sub(p);
+      const face = q.cross(s);
+      if (Math.abs(face.y) > 1e-6) continue;
+      walls++;
+      expect(face.dot(p.clone().sub(centre).setY(0))).toBeGreaterThan(0);
+    }
+    expect(walls).toBe(site.openings.filter((opening) => opening.kind === 'window').length * 2);
+    stream.dispose();
+  });
+
   it('keeps an interior whose host cannot furnish it, and does not retry forever', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const scene = new THREE.Group();

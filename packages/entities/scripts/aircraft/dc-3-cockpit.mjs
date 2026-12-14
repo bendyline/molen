@@ -206,10 +206,10 @@ export function dc3Cockpit(root, m) {
     z = 8.15,
     at = (u, v, dz = 0) => [x(u), y(v), z + dz];
   const edge = [
-    [395, 500],
+    [414, 500],
     [778, 415],
     [1095, 415],
-    [1490, 492],
+    [1431, 500],
     [1490, 807],
     [1115, 807],
     [1115, 870],
@@ -403,10 +403,10 @@ export function dc3Cockpit(root, m) {
       d.text('PRESS --', at(u, v + 13, -0.02), 0.006, Math.PI, ink);
     }
   for (const [u, v] of [
-    [395, 511],
+    [425, 516],
     [772, 441],
     [1107, 443],
-    [1497, 507],
+    [1418, 515],
     [399, 804],
     [749, 804],
     [1124, 784],
@@ -435,6 +435,7 @@ export function dc3Cockpit(root, m) {
   const q = group(cabin, 'DC3-quadrant', [0, 3.16, 7.65]),
     qd = detailKit(q, q.name),
     knobRed = P.red;
+  qd.box([0.395, 0.03, 0.615], [0, -0.245, 0], m.dark);
   beveledBox(qd, [0.43, 0.48, 0.66], [0, 0, 0], m.dark, 0.025);
   for (const [i, xx, label, color, signal] of [
     [0, 0.175, 'P', liner, null],
@@ -599,7 +600,7 @@ export function dc3Cockpit(root, m) {
     beveledBox(d, [0.57, 0.15, 0.62], [side * 0.58, 3.345, 7.42], cloth, 0.055);
     beveledBox(d, [0.57, 0.75, 0.16], [side * 0.58, 3.745, 7.15], cloth, 0.06);
     for (const xx of [-0.22, 0.22])
-      d.rod([side * 0.58 + xx, deck, 7.44], [side * 0.58 + xx, 3.25, 7.44], 0.022, m.metal);
+      d.rod([side * 0.58 + xx, deck, 7.44], [side * 0.58 + xx, 3.275, 7.44], 0.022, m.metal);
     d.rod([side * 0.58 - 0.23, 3.445, 7.34], [side * 0.58 + 0.23, 3.445, 7.59], 0.018, liner);
     d.box([0.055, 0.019, 0.04], [side * 0.58, 3.455, 7.47], m.metal);
   }
@@ -609,7 +610,7 @@ export function dc3Cockpit(root, m) {
   // It lies along the sloping roof behind the header, narrowed to fit under the curved ceiling.
   const oh = group(cabin, 'DC3-overhead', [0, 4.43, 7.77]);
   oh.rotation.x = -1.314;
-  oh.scale.x = 0.72;
+  oh.scale.x = 0.667;
   const od = detailKit(oh, oh.name);
   sheet(
     od,

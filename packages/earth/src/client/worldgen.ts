@@ -99,7 +99,7 @@ export interface EarthViewWorkers {
 }
 
 export interface EarthWorldgen extends WorldgenSemanticRenderers {
-  /** Fade building/model lights with a 0 (day) to 1 (night) factor. */
+  /** Fade building/model lights and placed street lamps with a 0 (day) to 1 (night) factor. */
   setNightFactor(factor: number): void;
   readonly environment: RegionalEnvironment | undefined;
   /** Wait for the initial requested surfaces; later visible buildings request textures on demand. */
@@ -590,7 +590,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
   });
   return {
     ...renderers,
-    setNightFactor: (factor) => nightWindows.setNightFactor(factor),
+    setNightFactor: (factor) => {
+      nightWindows.setNightFactor(factor);
+      renderers.setNightFactor(factor);
+    },
     environment,
     prepareMaterials,
     updateStructures: (view) => streamingStructures?.update(view),

@@ -902,6 +902,8 @@ function cockpit(root, m, shell, apertures) {
   d.box([0.095, 0.07, 0.06], [0, 1.56, 1.46], m.trim);
   d.rod([0, 1.6, 1.46], [0, 1.72, 1.4], 0.009, m.trim);
   for (const side of [-1, 1]) {
+    for (const z of [0.1, 0.22])
+      d.rod([side * 0.52, 1.12, z], [side * 0.631, 1.12, z], 0.008, m.trim);
     d.rod([side * 0.52, 1.12, 0.1], [side * 0.52, 1.12, 0.22], 0.009, m.metal);
     d.box([0.025, 0.1, 0.08], [side * 0.53, 0.68, 0.55], m.trim);
   }

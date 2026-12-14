@@ -52,6 +52,11 @@ export interface TerrainRoadDetailOptions {
   tileSize: number;
   /** Recently loaded detail tiles kept for overlapping requests (default 48). */
   cacheSize?: number;
+  /**
+   * A detail tile could not be read: the tiles under it keep their own roads, and are not built
+   * again by the source (see the building detail source's `onMissing`).
+   */
+  onMissing?: (address: TerrainPyramidTileAddress, error: unknown) => void;
 }
 
 interface DetailRoads {
@@ -120,7 +125,10 @@ export function createRoadDetailTerrainSemanticSource(
       const [tile, roads] = await Promise.all([
         base.load(address, signal),
         // A detail tile that fails to load leaves the feature tile's roads.
-        roadsAt(from.x, from.z).catch(() => undefined),
+        roadsAt(from.x, from.z).catch((error: unknown) => {
+          options.onMissing?.(from, error);
+          return undefined;
+        }),
       ]);
       if (signal.aborted) return undefined;
       if (tile === undefined || roads === undefined) return tile;

@@ -908,6 +908,43 @@ part poking out (the F-22 and Typhoon tops were trimmed for that); the remaining
 existing cockpit tub and trim, below the 2026-11-25 baseline. The F-14's seating took its entry
 off the attachment list (ceiling 288 → 287).
 
+### HUD fit at the pilot eye (2026-12-12)
+
+The F-15C seat capture showed the heading scale, both boxes and the bank scale escaping the
+glass. Its builder took the outline before shifting the body 0.22 m forward. The earlier 20°
+measurement described that outline. The imported glass actually spanned 14°. Resolve the
+outline after the shift, bring the plates aft on a deeper housing and widen them under the bow.
+The imported-aircraft test now matches every outline corner to transparent geometry within
+1 mm and checks angular size from the seat.
+
+These are fits to the existing cockpits and the reference observations above. The pilot eyes,
+seats, shared materials and textures stay in place. Dimensions are estimates. The first two
+numeric columns give the outer glass angles in degrees, before and after, measured horizontally
+and vertically from the design eye. A round optical field or a hood can hide some of the glass.
+
+| Aircraft | Before | After | Fit | Source / runtime SHA-256 prefixes |
+| --- | --- | --- | --- | --- |
+| F-15C | 14 × 14 | 23 × 19 | Lower chamfered crown clear of bow, brackets meet lens housing | 4efa58483b9d / 5dc632a92e66 |
+| F-14D | 17.5 × 21.4 | 22.2 × 23.1 | Wider dual plates on splayed feet between windscreen posts | 95e2c699a7ef / 8adc574f17a3 |
+| F-16B | 18.9 × 14.8 | 23.3 × 18.6 | Rounded frame closer to pilot, open above projector | 3d99d35413dd / 85383b7240c9 |
+| F/A-18C | 21.5 × 23.5 | 24.8 × 26 | Broader chamfered plates, posts and camera on one base | d087573f44d7 / 8ef21498e695 |
+| F-22A | 22.5 × 18.1 | 27.1 × 21.8 | Arch moved aft on the hood. The panel still hides the bottom | fcd45cb961f1 / 0c3cc6b07d6e |
+| Gripen C | 22.6 × 19.3 | 28.3 × 19.1 | Raked supports bring the shield aft. The bow and keypad limit its height | e1dad9bd00b6 / cc6a9a067e4c |
+| Typhoon | 21.9 × 15.8 | 28.1 × 20.4 | Projector seated above the keypad, clamps kept at mid-height | 008eeede9690 / c2f33d37e46b |
+| MiG-29A | 21.5 × 18.7 | 24.9 × 21.4 | Hood, posts and switch box moved aft together | 883aa5ae41ee / f0ce05fe83d0 |
+| AV-8B | 22.5 × 22 | 24.9 × 23.7 | Room around the circular field, seam between rows | 5cfeb9e3dab8 / 1408e13bcc9a |
+
+The Rafale retained its 26.8° × 24° outline. The F-35A has no glass. Reviewed all eleven in the
+Molen WebGL renderer with live flight symbols at 960 × 720, 40° vertical field, looking down
+0.065 rad. Compared the F-15C at 75° straight ahead and from both sides of the seat, and the
+F-35A looking 1.5 rad to the side. Checked the assemblies from ahead and to one side through
+the canopy. The heading digits fit under the crowns. Moving the eye left clips the left column
+as the rim moves right across the symbols. The visor keeps the
+readouts in view and shows the horizon over the wing. Local evidence is in
+`.artifacts/hud-fit/`. Recheck using `node packages/entities/scripts/cockpit-sweep.mjs --runtime`
+and the aircraft expansion and client HUD tests. The F-22A's existing short panel distance
+remains flagged.
+
 ### Windscreen floor and frames (2026-12-01)
 
 The owner flew the F/A-18 in the Earth view and asked why the cockpit came to a point ahead of

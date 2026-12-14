@@ -141,6 +141,14 @@ export interface RecordedSpan {
 
 const FRAME_BYTES = 200;
 
+/** Where a recorded clip keeps its span, for clip-file.ts to write it out. */
+export const RECORDED_SPAN: unique symbol = Symbol('molen.earth.recordedSpan');
+
+/** The span a clip was made from, when it is a recording (clip-file.ts). */
+export function recordedSpanOf(clip: EarthClip): RecordedSpan | undefined {
+  return (clip as { [RECORDED_SPAN]?: RecordedSpan })[RECORDED_SPAN];
+}
+
 /** A clip over a recorder's frozen span. */
 export function recordedClip(span: RecordedSpan): EarthClip {
   const { tape, ambient, frames, tickRate, first, last } = span;
@@ -191,7 +199,7 @@ export function recordedClip(span: RecordedSpan): EarthClip {
   let frameBytes = frames.length * FRAME_BYTES;
   for (const frame of frames) frameBytes += (frame.figures?.length ?? 0) * 160;
 
-  return {
+  const clip: EarthClip = {
     format: EARTH_CLIP_FORMAT,
     kind: 'recording',
     duration,
@@ -258,6 +266,8 @@ export function recordedClip(span: RecordedSpan): EarthClip {
         .map((e) => ({ time: toTime(e.tick), event: e.event }));
     },
   };
+  Object.defineProperty(clip, RECORDED_SPAN, { value: span, enumerable: false });
+  return clip;
 }
 
 function copyCamera(camera: EarthClipCamera): EarthClipCamera {

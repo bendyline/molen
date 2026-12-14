@@ -16,6 +16,12 @@
  * lower surface. An edge with a face under it, a curb's riser or a wall, is a real step and stays
  * one, as does anything taller than the drape's lifts (`maxRise`).
  *
+ * Only ground is graded toward (`ground`): what stands on the ground is not an edge of it. Any
+ * level face did once, and the top of a hydrant or a bollard 40 to 50 cm up, a bike rack, a bench,
+ * a desk seen through a shop's door, raised the open street round it for five meters, a mound
+ * nobody could see that threw a car up as it drove past (Pike Place, Seattle). Their sides did not
+ * stop it: the way to the edge is checked just above the street, under a cap or a seat.
+ *
  * Used by EarthVehicles' `support`, over the collision neighborhood its contacts use. Aircraft
  * stand on airport pavement through molen-terrain's `sampleAirportSupport`, which grades the
  * pavement's edge the same way.
@@ -113,9 +119,11 @@ const near = { x: 0, z: 0, y: 0, d: 0 };
 /**
  * The ground under a wheel at (x, z), in `tree`'s frame, where the surface under it is `height`:
  * raised toward any open edge of a higher draped surface within reach, at `edges.grade`.
- * `slope` is the terrain's gradient there (rise per meter along x and z), so that a surface
- * uphill is not taken for a step; `ceiling` is the highest surface that may count (a deck
- * overhead does not). Returns `height` where no edge is near.
+ * `slope` is the gradient of the ground the wheel is on (rise per meter along x and z), so that a
+ * surface uphill is not taken for a step; `ceiling` is the highest surface that may count (a deck
+ * overhead does not). `ground` picks the level faces that are ground, whose edges are graded
+ * toward (default: every level face); every upright face still counts as a riser. Returns
+ * `height` where no edge is near.
  */
 export function gradedSupport(
   tree: CollisionTree,
@@ -125,6 +133,7 @@ export function gradedSupport(
   ceiling: number,
   slope: readonly [number, number],
   edges: PavementEdgeGrade = VEHICLE_PAVEMENT_EDGES,
+  ground?: (triangle: THREE.Triangle) => boolean,
 ): number {
   const [gx, gz] = slope;
   const steep = Math.hypot(gx, gz);
@@ -165,6 +174,7 @@ export function gradedSupport(
       return;
     }
     if (up < LEVEL_NORMAL) return;
+    if (ground !== undefined && !ground(triangle)) return;
     if (!nearestInPlan(triangle, x, z, near) || near.d > reach) return;
     if (near.y > ceiling) return;
     const dx = near.x - x,

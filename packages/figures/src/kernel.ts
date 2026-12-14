@@ -38,6 +38,7 @@ export {
   figureDescriptorSchema,
   resolveFigureDescriptor,
 } from './kernel/descriptor';
+export type { FigureFaceFrame } from './kernel/face';
 export {
   bipedRunFor,
   bipedStrideRateFor,
@@ -126,6 +127,7 @@ export type {
   FigureProportions,
   FigureSleeveStyle,
   FigureSpecies,
+  FigureStyle,
   FigureTailStyle,
   ResolvedFigureDescriptor,
 } from './kernel/types';
@@ -134,6 +136,7 @@ export {
   FIGURE_HAIR_TEXTURES,
   FIGURE_HEAD_PRESET_IDS,
   FIGURE_PRESET_IDS,
+  FIGURE_STYLES,
 } from './kernel/types';
 
 import { registerFiguresComponents } from './kernel/components';

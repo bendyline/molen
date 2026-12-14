@@ -77,6 +77,13 @@ it('designs a character with the mouse and the keyboard, drawn in 3D', async () 
     expect(light.mean - deep.mean).toBeGreaterThan(15);
     expect(await page.evaluate(() => window.look.person.skin)).toBe('#f6dcc8');
 
+    // The two styles draw the same person. Switching back via undo restores the original look.
+    const initial = await page.evaluate(() => window.look);
+    await page.getByRole('radio', { name: 'Stylized 1', exact: true }).check();
+    expect(await page.evaluate(() => window.look)).toEqual({ ...initial, style: 'stylized1' });
+    await page.getByRole('button', { name: 'Undo' }).click();
+    expect(await page.evaluate(() => window.look)).toEqual(initial);
+
     // Hair by keyboard: the native radio group moves with the arrow keys.
     const before = await page.evaluate(() => window.look.person.hair);
     await page.getByRole('radio', { name: 'Bun', exact: true }).focus();

@@ -13,6 +13,7 @@ import {
 } from '../packages/figures/dist/client.mjs';
 import {
   evaluatePose,
+  FIGURE_STYLES,
   generateFigureBody,
   resolveFigureDescriptor,
 } from '../packages/figures/dist/kernel.mjs';
@@ -24,7 +25,10 @@ import {
 } from '../packages/tooling/dist/index.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const { values } = parseArgs({ options: { out: { type: 'string' } } });
+const { values } = parseArgs({ options: { out: { type: 'string' }, style: { type: 'string' } } });
+if (values.style !== undefined && !FIGURE_STYLES.includes(values.style))
+  throw new Error(`Use --style ${FIGURE_STYLES.join(' or ')}`);
+const style = values.style ? { style: values.style } : {};
 const out = resolve(ROOT, values.out ?? '.artifacts/human-review');
 await mkdir(out, { recursive: true });
 const writeJson = (name, data) => writeFile(join(out, name), `${JSON.stringify(data, null, 2)}\n`);
@@ -78,7 +82,7 @@ const figure = (d, i) => ({
   id: `person-${i}`,
   components: {
     transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
-    figure: { ...d, facing: 'manual', speedSource: 'none' },
+    figure: { ...d, ...style, facing: 'manual', speedSource: 'none' },
     figureIntent: { mode: 'idle' },
     renderable: {
       kind: 'figure',
@@ -198,7 +202,7 @@ await shot('hair-rear', hair, [1.4, 1.65, -2], [0, 1.4, 0]);
 
 // A review export proves the generated buffers are an ordinary skinned glTF model.
 // Runtime humans continue to use their procedural mesh and shared deterministic pose evaluator.
-const descriptor = resolveFigureDescriptor({ preset: 'human.adult' });
+const descriptor = resolveFigureDescriptor({ preset: 'human.adult', ...style });
 const body = generateFigureBody(descriptor, 0);
 const geometry = figureGeometry(body.buffers);
 const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 });

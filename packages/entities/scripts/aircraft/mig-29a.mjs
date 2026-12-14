@@ -1005,11 +1005,11 @@ function mig29Cockpit(root, m) {
       d.text(t, [x, y, z + dz], h, Math.PI, color);
   const edge = [
     [-0.4, 2.12],
-    [-0.43, 2.57],
+    [-0.398, 2.57],
     [-0.28, 2.73],
     [0, 2.79],
     [0.28, 2.73],
-    [0.43, 2.57],
+    [0.398, 2.57],
     [0.4, 2.12],
   ];
   sheet(
@@ -1229,10 +1229,10 @@ function mig29Cockpit(root, m) {
     );
   d.box([0.21, 0.02, 0.13], [-0.235, 2.765, z - 0.09], trim);
   // ILS-31 HUD (Ukrainian Air Force in-flight frames from the seat, CC BY 4.0): one glass a little
-  // wider than tall, about 21° by 19° from the eye, between heavy lattice side frames under a wide
+  // wider than tall, about 25° by 22° from the eye, between heavy lattice side frames under a wide
   // curved black hood that droops past the frames. The projector's round lens shows below the
   // glass. The offset control box stands in the windscreen beside it.
-  const hud = group(cabin, 'MiG29-HUD', [0, 2.73, 5.04]),
+  const hud = group(cabin, 'MiG29-HUD', [0, 2.73, z]),
     hd = detailKit(hud, hud.name);
   hud.rotation.x = -0.14;
   const hp = [
@@ -1252,7 +1252,7 @@ function mig29Cockpit(root, m) {
   hd.add(
     new T.CylinderGeometry(0.105, 0.105, 0.012, 32),
     mat('MiG29-HUD-lens', '#2f4a40', { metalness: 0.3, roughness: 0.25 }),
-    [0, 0.011, 0.07],
+    [0, 0.011, 0.15],
   );
   for (const side of [-1, 1]) {
     hd.rod([side * 0.175, -0.035, 0.04], [side * 0.175, 0.385, 0], 0.013, trim);
@@ -1272,14 +1272,14 @@ function mig29Cockpit(root, m) {
   );
   hd.finish();
   // The photographs put this box in the windscreen beside the right combiner post, on a bracket.
-  d.box([0.13, 0.18, 0.07], [-0.24, 2.9, z + 0.125], trim);
-  d.box([0.05, 0.03, 0.03], [-0.16, 2.87, z + 0.13], trim);
+  d.box([0.13, 0.18, 0.07], [-0.24, 2.9, z + 0.005], trim);
+  d.box([0.05, 0.03, 0.03], [-0.16, 2.87, z + 0.01], trim);
   for (let i = 0; i < 3; i++)
     for (let j = 0; j < 3; j++)
       d.add(new T.CylinderGeometry(0.009, 0.011, 0.014, 10).rotateX(Math.PI / 2), black, [
         -0.28 + i * 0.04,
         2.96 - j * 0.05,
-        z + 0.085,
+        z - 0.035,
       ]);
   // Lower switch strips and gray consoles are angled toward the pilot.
   for (const side of [-1, 1]) {
@@ -1417,7 +1417,7 @@ function mig29Cockpit(root, m) {
     const pg = group(cabin, `MiG29-pedal-${side}`, [side * 0.15, 1.8, 4.78]),
       pd = detailKit(pg, pg.name);
     // Stirrup pedals with toe straps, as Soviet fighters have.
-    pedalGeometry(pd, { style: 'warbird', side, drop: 0.07, scale: 1.1, lean: 0.3 });
+    pedalGeometry(pd, { style: 'warbird', side, drop: 0.026, scale: 1.1, lean: 0.3 });
     pd.finish();
     bindings.push({
       node: pg.name,

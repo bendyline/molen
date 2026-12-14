@@ -172,9 +172,9 @@ const caravanHorn = (h) =>
 /** Caravan control wheel in its yoke group (wheel plane at z, hub at the origin): a tall squared
  * hub with the chrome name plate, arms sweeping down and out to ram's-horn grips canted outward,
  * the electric trim and autopilot disconnect on the left horn, push-to-talk on the right, all on
- * a chrome tube running forward into the panel. */
-function caravanYoke(d, P, z) {
-  d.add(bar([0, -0.008, 0.25], [0, -0.008, z + 0.02], 0.0145, 16), P.alloy);
+ * a chrome tube running forward into the panel to `column`. */
+function caravanYoke(d, P, z, column) {
+  d.add(bar([0, -0.008, column], [0, -0.008, z + 0.02], 0.0145, 16), P.alloy);
   d.add(
     place(
       loftUp([
@@ -351,7 +351,7 @@ export const caravanFrame = () => ({
   ry: 0.85,
   cabinZ: 1.65,
   cabinWidth: 1.63,
-  eye: [0.4, 2.5, 1.65],
+  eye: [0.39, 2.48, 1.65],
   panelZ: 2.45,
   floor: 1.32,
 });
@@ -1376,6 +1376,7 @@ function cockpit(root, m) {
   const td = detailKit(ped, ped.name);
   // The quadrant and trim housing are dark grey, not the panel paint (FedEx Caravan photo).
   const pedFace = mat('Caravan-pedestal', '#3d4446');
+  d.box([0.24, 0.43, 0.29], [0, 1.516, 2.218], pedFace);
   beveledBox(td, [0.28, 0.44, 0.09], [0, 0, 0], pedFace);
   // Power lever with its broad grip and reverse latch, the ribbed blue propeller knob, the fuel
   // condition lever's banded red knob and the flap selector's wing-shaped knob (EX pedestal).
@@ -1442,11 +1443,14 @@ function cockpit(root, m) {
   ])
     td.text(label, [0.035, y, -0.0465], label === 'ELEV TRIM' ? 0.006 : 0.005, Math.PI, ink);
   td.finish();
+  // The wheels ride about 19 cm aft of their rubber boots (FedEx 208B cockpit photograph: 10 to
+  // 20 cm of tube between boot and hub): any closer and the pilot's left horn hides the starter
+  // from the seat. The tube runs 14 cm on into the panel so full back stick never draws it out.
   for (const u of [480, 1230]) {
     const x = px(u),
-      g = group(cabin, `Caravan-yoke-${u}`, [x, 2.11, 2.2]),
+      g = group(cabin, `Caravan-yoke-${u}`, [x, 2.11, 2.42]),
       dd = detailKit(g, g.name);
-    caravanYoke(dd, { ...P, red: dd.red }, -0.23);
+    caravanYoke(dd, { ...P, red: dd.red }, -0.23, 0.17);
     // The rubber boot where the control tube leaves the panel.
     d.add(
       place(

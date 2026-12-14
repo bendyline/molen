@@ -16,6 +16,10 @@
  * `slice` freezes a span for playback, and `WorldTapeSlice.applyTo` puts the state at any tick
  * into another world (a passive one nobody steps), adopting the recorded objects by reference, so
  * code that reads a live world draws a recorded one unchanged.
+ *
+ * A slice can leave the process: `slice.toData()` is its content as plain data (the recorded
+ * objects themselves, by reference, so a writer can store an object shared across ticks once),
+ * and `worldTapeSliceFromData` makes a slice of such data again (molen-earth's clip files).
  */
 
 import type { EngineEvent, EntityId, JsonObject, JsonValue } from '@bendyline/molen-schema';
@@ -101,6 +105,66 @@ export interface WorldTapeSlice {
   applyTo(world: World, tick: number, options?: WorldTapeApplyOptions): void;
   /** An estimate of the heap the slice holds, in bytes. */
   readonly bytes: number;
+  /**
+   * The slice as plain data (see the file comment): its recorded objects by reference, for a
+   * writer to store, and `worldTapeSliceFromData` to read back.
+   */
+  toData(): WorldTapeData;
+}
+
+/** A slice's content as plain data (`WorldTapeSlice.toData`). */
+export interface WorldTapeData {
+  first: number;
+  last: number;
+  tickRate: number;
+  captures: number[];
+  events: WorldTapeEvent[];
+  lives: WorldTapeLifeData[];
+  /** Each component's estimated size in bytes (for `bytes`). */
+  sizes: [string, number][];
+}
+
+/** One entity life in `WorldTapeData`. */
+export interface WorldTapeLifeData {
+  id: EntityId;
+  seq: number;
+  born: number;
+  died: number;
+  tracks: { name: string; ticks: number[]; values: (JsonObject | null)[] }[];
+}
+
+/** A slice of data from `WorldTapeSlice.toData` (read from a file, say). */
+export function worldTapeSliceFromData(data: WorldTapeData): WorldTapeSlice {
+  const lives: Life[] = data.lives.map((life) => ({
+    id: life.id,
+    seq: life.seq,
+    born: life.born,
+    died: life.died,
+    skip: false,
+    seen: 0,
+    tracks: new Map(
+      life.tracks.map((track) => [
+        track.name,
+        {
+          name: track.name,
+          ticks: [...track.ticks],
+          // null stands for a removal (JSON has no undefined).
+          values: track.values.map((value) => (value === null ? undefined : value)),
+          head: 0,
+          seen: 0,
+        },
+      ]),
+    ),
+  }));
+  return createSlice(
+    lives,
+    data.first,
+    data.last,
+    data.tickRate,
+    [...data.captures],
+    [...data.events],
+    new Map(data.sizes),
+  );
 }
 
 /** One component of one entity life: its value from each change on. */
@@ -421,6 +485,28 @@ function createSlice(
 
     events(from, to) {
       return events.filter((e) => e.tick > from && e.tick <= to);
+    },
+
+    toData() {
+      return {
+        first,
+        last,
+        tickRate,
+        captures: [...captures],
+        events: events.map((event) => ({ tick: event.tick, event: event.event })),
+        sizes: [...sizes],
+        lives: lives.map((life) => ({
+          id: life.id,
+          seq: life.seq,
+          born: life.born,
+          died: life.died,
+          tracks: [...life.tracks.values()].map((track) => ({
+            name: track.name,
+            ticks: track.ticks.slice(track.head),
+            values: track.values.slice(track.head).map((value) => value ?? null),
+          })),
+        })),
+      };
     },
 
     applyTo(world, tick, options = {}) {

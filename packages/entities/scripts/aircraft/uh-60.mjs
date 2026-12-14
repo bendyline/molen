@@ -1073,7 +1073,7 @@ function cockpit(root, m) {
   pd.text('PARK BRK', [0, -0.355, -0.021], 0.008, Math.PI, pd.ivory);
   pd.finish();
   // Cabin floor, stopping short of the nose where the belly narrows (it showed through at z 3.3).
-  d.box([1.94, 0.045, 4.95], [0, 0.56, 0.695], m.trim);
+  d.box([1.94, 0.045, 5.15], [0, 0.56, 0.595], m.trim);
   const addSeat = (parent, x, y, z, armored = false) => {
     const sd = detailKit(parent, 'UH60-seat');
     beveledBox(sd, [0.48, 0.12, 0.49], [x, y, z], seat);
@@ -1081,7 +1081,7 @@ function cockpit(root, m) {
     beveledBox(sd, [0.26, 0.18, 0.14], [x, y + 0.72, z - 0.24], seat);
     for (const side of [-1, 1]) {
       sd.rod(
-        [x + side * 0.19, 0.6, z - 0.13],
+        [x + side * 0.19, 0.579, z - 0.13],
         [x + side * 0.19, y - 0.07, z - 0.13],
         0.019,
         m.metal,

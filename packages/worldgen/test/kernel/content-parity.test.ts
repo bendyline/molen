@@ -22,7 +22,7 @@ function digest(value: unknown): string {
 describe('worldgen content parity', () => {
   it('keeps the landmark catalog hash', () => {
     expect(LANDMARKS.hash).toBe(
-      'sha256:2832c42f43f643cbcf53391ae225482b3ed6f4e6d25818de805fd733a0e10bfe',
+      'sha256:24c7ba6c6b0e73a699d9d8f6d5c64beec23d4415944a6d44aefd9b8b7bbcb791',
     );
   });
 
@@ -35,8 +35,9 @@ describe('worldgen content parity', () => {
       interiors: digest(validateInteriorCatalog(INTERIORS)),
     }).toEqual({
       // 79 since 2026-12-09: casino, hotel, nightlife and theatre signs joined the 75 (75 since
-      // 2026-12-02, when 14 park, market, sport, pool and farm props joined the 61).
-      definitions: 'ecec85ad4339c845',
+      // 2026-12-02, when 14 park, market, sport, pool and farm props joined the 61). The street
+      // lamps' lenses are lit parts since 2026-12-12.
+      definitions: 'd88b8dd64d4fd1af',
       signs: 'c26da085edff959a',
       interiors: '34ea2d69750909d9',
     });

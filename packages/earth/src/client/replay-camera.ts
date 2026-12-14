@@ -45,6 +45,7 @@ import { vehicleCameraPose } from '@bendyline/molen-client/vehicles';
 import type { AircraftSpec, VehicleSpec } from '@bendyline/molen-schema';
 import { worldToWgs84 } from '@bendyline/molen-terrain/kernel';
 import type { EarthClip, EarthClipCamera } from './clip';
+import { type RegardShot, RegardShotCamera, shortSideFov } from './regard-camera';
 import {
   EARTH_CLIP_PLAYER,
   type EarthClipSubjectKind,
@@ -52,8 +53,8 @@ import {
   earthClipSubjectBody,
   rotateZ,
 } from './replay-subject';
-import type { EarthSequenceShot } from './stage-sequence';
-import { StageShotCamera, type StageShotScene } from './stage-shots';
+import type { EarthSequencePlace, EarthSequenceShot } from './stage-sequence';
+import { type StageCameraPose, StageShotCamera, type StageShotScene } from './stage-shots';
 
 /** A named way of watching a replay (see the module comment). */
 export type EarthReplayProfile =
@@ -95,6 +96,11 @@ interface ReplayShotTiming {
   until?: number;
   /** Lens magnification over the shot's own default (2 is twice as close). */
   zoom?: number;
+  /**
+   * The shot's own vertical field of view in a wide frame, degrees (default the view's 60, a
+   * seat's 80); `zoom` narrows it further. Filmed takes keep their shots' lenses this way.
+   */
+  fov?: number;
 }
 
 /** The camera the player saw. */
@@ -131,13 +137,35 @@ export interface EarthReplayOrbitShot extends ReplayShotTiming {
   elevation?: number;
 }
 
+/**
+ * Keeping the subject in frame while looking at a place past it (regard-camera.ts), easing in
+ * from a staging shot and out to another as the live film does: a filmed take's regards, filmed
+ * again for any frame's shape.
+ */
+export interface EarthReplayRegardShot extends ReplayShotTiming {
+  kind: 'regard';
+  on?: string;
+  place: EarthSequencePlace;
+  /** Meters the camera stands back from the subject (default by its size). */
+  distance?: number;
+  side?: 'left' | 'right';
+  /** The staging shot it eases in from, over `easeIn` seconds (absent: it cuts in). */
+  from?: EarthSequenceShot & { fov?: number };
+  easeIn?: number;
+  /** Clip second it eases out to `to`, over `easeOut` seconds. */
+  outAt?: number;
+  to?: EarthSequenceShot & { fov?: number };
+  easeOut?: number;
+}
+
 /** A shot of a replay: the replay's own, or any staging shot. */
 export type EarthReplayShot =
   | EarthReplayRecordedShot
   | EarthReplaySeatShot
   | EarthReplayChaseShot
   | EarthReplayOrbitShot
-  | (EarthSequenceShot & { zoom?: number });
+  | EarthReplayRegardShot
+  | (EarthSequenceShot & { zoom?: number; fov?: number });
 
 /** `directEarthReplay` options (see replay-director.ts). */
 export interface EarthCinematicOptions {
@@ -161,6 +189,12 @@ export interface EarthReplayCameraSpec {
   adjust?: EarthReplayAdjust;
   /** The director's options, for the `cinematic` profile. */
   cinematic?: EarthCinematicOptions;
+  /**
+   * How shots' lenses meet the frame: `vertical` (default) keeps their vertical field of view;
+   * `short` keeps it across the frame's shorter side, so a tall video shows the subject the size a
+   * wide one does. Regards always fit both subject and place to the frame.
+   */
+  lens?: 'vertical' | 'short';
 }
 
 /** A clip time span, seconds. */
@@ -184,10 +218,12 @@ export interface EarthReplayPose {
   rotation?: [number, number, number, number];
   /** Vertical field of view, degrees. */
   fov: number;
+  /** The lens was fitted to the frame (a regard's): no further lens fit. */
+  fitted?: boolean;
 }
 
-/** What a replay camera reads from the view: the frame's projection and the ground. */
-export type EarthReplayScene = Pick<StageShotScene, 'toWorld' | 'groundHeight'>;
+/** What a replay camera reads from the view: the frame's projection, the ground and its shape. */
+export type EarthReplayScene = Pick<StageShotScene, 'toWorld' | 'groundHeight' | 'aspect'>;
 
 /** The lens every view draws with at 1× (the Earth view's). */
 export const EARTH_REPLAY_FOV = 60;
@@ -416,7 +452,7 @@ export function earthReplayShotAt(
 export class EarthReplayCamera {
   readonly plan: EarthReplayPlan;
   private shotIndex = -2;
-  private shotCamera: StageShotCamera | undefined;
+  private shotCamera: ShotCamera | undefined;
   private lastTime: number | undefined;
   private readonly step: number;
 
@@ -446,10 +482,18 @@ export class EarthReplayCamera {
     const found = earthReplayShotAt(this.plan.shots, time);
     const pose =
       found === undefined ? undefined : this.shotPose(found.shot, found.index, time, scene, adjust);
-    if (pose !== undefined) return pose;
+    if (pose !== undefined) return this.fitted(pose, scene);
     // No shot, or its subject is not in the clip then: the camera the player saw.
     const recorded = this.clip.camera(time);
-    return recorded === undefined ? undefined : recordedPose(recorded, adjust?.zoom ?? 1);
+    return recorded === undefined
+      ? undefined
+      : this.fitted(recordedPose(recorded, adjust?.zoom ?? 1), scene);
+  }
+
+  /** The lens fitted to the frame's shorter side, when the spec asks (`lens: 'short'`). */
+  private fitted(pose: EarthReplayPose, scene: EarthReplayScene): EarthReplayPose {
+    if (this.spec.lens !== 'short' || pose.fitted === true) return pose;
+    return { ...pose, fov: shortSideFov(pose.fov, scene.aspect ?? 16 / 9) };
   }
 
   private shotPose(
@@ -478,7 +522,7 @@ export class EarthReplayCamera {
 
   /** A staging shot through its own camera, warmed after a jump so it eases as if played. */
   private stagedPose(
-    shot: EarthSequenceShot,
+    shot: (EarthSequenceShot & { fov?: number }) | EarthReplayRegardShot,
     index: number,
     t: number,
     scene: EarthReplayScene,
@@ -490,6 +534,8 @@ export class EarthReplayCamera {
       toWorld: scene.toWorld,
       groundHeight: scene.groundHeight,
       subject: (id) => earthClipSubject(clip, time, id),
+      ...(scene.aspect !== undefined ? { aspect: scene.aspect } : {}),
+      ...(this.spec.lens !== undefined ? { lens: this.spec.lens } : {}),
     });
     // The camera eases on its own grid, a sample apart from the shot's start: played at any frame
     // rate, stepped by an export or warmed after a seek, it passes the same instants.
@@ -503,7 +549,7 @@ export class EarthReplayCamera {
       this.lastTime === undefined ||
       target < this.lastTime - 1e-9 ||
       target - this.lastTime > JUMP_SECONDS;
-    const camera = jumped ? new StageShotCamera(shot) : (this.shotCamera as StageShotCamera);
+    const camera = jumped ? shotCamera(shot) : (this.shotCamera as ShotCamera);
     let at = jumped ? grid(Math.max(shot.at, target - WARM_SECONDS)) : (this.lastTime as number);
     // At the same instant again, the camera holds (no time has passed for its ease).
     let pose = jumped || target - at < 1e-9 ? camera.pose(at, 0, sceneAt(at)) : undefined;
@@ -522,8 +568,37 @@ export class EarthReplayCamera {
       around ? orbitAdjust(pose.position, pose.lookAt, adjust) : pose.position,
       scene,
     );
-    return lookPose(position, pose.lookAt, zoomedFov(EARTH_REPLAY_FOV, zoom));
+    const fov = zoomedFov(pose.fov ?? shot.fov ?? EARTH_REPLAY_FOV, zoom);
+    return {
+      ...lookPose(position, pose.lookAt, fov),
+      ...(pose.fitted === true ? { fitted: true } : {}),
+    };
   }
+}
+
+/** A staging or regard shot's camera, stepped in clip time. */
+interface ShotCamera {
+  pose(t: number, dt: number, scene: StageShotScene): StageCameraPose | undefined;
+}
+
+function shotCamera(
+  shot: (EarthSequenceShot & { fov?: number }) | EarthReplayRegardShot,
+): ShotCamera {
+  if (shot.kind !== 'regard') return new StageShotCamera(shot);
+  const regard: RegardShot = {
+    at: shot.at,
+    on: shot.on ?? EARTH_CLIP_PLAYER,
+    place: shot.place,
+    ...(shot.distance !== undefined ? { distance: shot.distance } : {}),
+    ...(shot.fov !== undefined ? { fov: shot.fov } : {}),
+    ...(shot.side !== undefined ? { side: shot.side } : {}),
+    ...(shot.from !== undefined ? { from: shot.from } : {}),
+    ...(shot.easeIn !== undefined ? { easeIn: shot.easeIn } : {}),
+    ...(shot.outAt !== undefined ? { outAt: shot.outAt } : {}),
+    ...(shot.to !== undefined ? { to: shot.to } : {}),
+    ...(shot.easeOut !== undefined ? { easeOut: shot.easeOut } : {}),
+  };
+  return new RegardShotCamera(regard);
 }
 
 function clampZoom(zoom: number): number {
@@ -606,7 +681,7 @@ function chasePose(
   const body = earthClipSubjectBody(clip, t, on);
   if (body === undefined) return undefined;
   const angle = (shot.angle ?? 0) * RAD;
-  const fov = zoomedFov(EARTH_REPLAY_FOV, zoom);
+  const fov = zoomedFov(shot.fov ?? EARTH_REPLAY_FOV, zoom);
   let base: { position: Vec3; lookAt: Vec3; rotation?: [number, number, number, number] };
   if (body.kind === 'aircraft') {
     const spec = body.spec as AircraftSpec | undefined;
@@ -673,7 +748,7 @@ function orbitPose(
     ],
     scene,
   );
-  return lookPose(position, [...subject.center], zoomedFov(EARTH_REPLAY_FOV, zoom));
+  return lookPose(position, [...subject.center], zoomedFov(shot.fov ?? EARTH_REPLAY_FOV, zoom));
 }
 
 function adjusted(adjust: EarthReplayAdjust | undefined): boolean {

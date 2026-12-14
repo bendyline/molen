@@ -42,6 +42,8 @@ export interface TerrainSemanticTilePacket {
   };
   /** Built-up evidence attached after the tile was packed (see deriveBuiltUpTerrainSemanticTilePacket). */
   builtUp?: TerrainBuiltUpCoverage;
+  /** Canopy evidence attached after the tile was packed, the same way (canopy-grid.ts). */
+  canopy?: TerrainBuiltUpCoverage;
 }
 
 /**
@@ -223,14 +225,106 @@ export function rememberTerrainSemanticTilePacket(
 export function terrainSemanticTileFromPacket(
   packet: TerrainSemanticTilePacket,
 ): TerrainSemanticTile {
-  const skeleton = packet.json !== undefined ? JSON.parse(packet.json) : packet.tile;
-  let tile = unpackTerrainSemanticTile(skeleton, packet.points);
+  return readPacket(packet);
+}
+
+/** Options for {@link createTerrainSemanticReader}. */
+export interface TerrainSemanticReaderOptions {
+  /**
+   * Deep-freeze each tile it keeps (its arrays and records; typed arrays cannot be frozen), so
+   * a consumer that writes into a shared feature throws where it writes instead of changing what
+   * the next role reads. For tests and development builds; it costs a walk of every tile kept.
+   */
+  freeze?: boolean;
+}
+
+/** Freeze a decoded tile's records and arrays, skipping typed arrays and what is frozen. */
+function freezeTile(value: unknown): void {
+  if (value === null || typeof value !== 'object' || ArrayBuffer.isView(value)) return;
+  if (Object.isFrozen(value)) return;
+  Object.freeze(value);
+  for (const child of Object.values(value)) freezeTile(child);
+}
+
+/** A page's shared worker can serve the same source to several roles. Only the unedited
+ * geographic facts are shared. Consumers must treat nested features as read-only (`freeze`
+ * enforces it). The estimate includes the wire data and an allowance for expanded points and
+ * records. */
+export function createTerrainSemanticReader(
+  maxBytes: number = 8 * 1024 * 1024,
+  options: TerrainSemanticReaderOptions = {},
+): {
+  read: typeof terrainSemanticTileFromPacket;
+  stats(): { bytes: number; entries: number; peakBytes: number; hits: number; misses: number };
+  clear(): void;
+} {
+  if (!Number.isFinite(maxBytes) || maxBytes < 0)
+    throw new RangeError('Invalid semantic cache budget');
+  const recent: { json: string; points: Float64Array; tile: TerrainSemanticTile; bytes: number }[] =
+    [];
+  let bytes = 0;
+  let peakBytes = 0;
+  let hits = 0;
+  let misses = 0;
+  const base = (json: string, points: Float64Array): TerrainSemanticTile => {
+    const cost = 256 + json.length * 8 + points.buffer.byteLength + points.byteLength * 5;
+    // Multiple tiles can have identical structure but different coordinates. Check the
+    // actual content, including signed zeros. A hash or a tile address alone is insufficient.
+    for (let i = recent.length - 1; i >= 0; i--) {
+      const entry = recent[i];
+      if (!entry || entry.points.length !== points.length || entry.json !== json) continue;
+      if (!points.every((v, j) => Object.is(v, entry.points[j]))) continue;
+      hits++;
+      if (i !== recent.length - 1) {
+        recent.splice(i, 1);
+        recent.push(entry);
+      }
+      return entry.tile;
+    }
+    misses++;
+    const tile = unpackTerrainSemanticTile(JSON.parse(json), points);
+    if (options.freeze === true) freezeTile(tile);
+    if (cost <= maxBytes) {
+      while (recent.length >= 12 || bytes + cost > maxBytes) {
+        const old = recent.shift();
+        if (!old) break;
+        bytes -= old.bytes;
+      }
+      recent.push({ json, points, tile, bytes: cost });
+      bytes += cost;
+      peakBytes = Math.max(peakBytes, bytes);
+    }
+    return tile;
+  };
+  return {
+    read: (packet: TerrainSemanticTilePacket): TerrainSemanticTile => readPacket(packet, base),
+    stats: () => ({ bytes, entries: recent.length, peakBytes, hits, misses }),
+    clear(): void {
+      recent.length = 0;
+      bytes = 0;
+    },
+  };
+}
+
+function readPacket(
+  packet: TerrainSemanticTilePacket,
+  base?: (json: string, points: Float64Array) => TerrainSemanticTile,
+): TerrainSemanticTile {
+  // A fresh top-level record keeps land cover, replacement indices, and built-up
+  // evidence specific to this request. Object skeletons must be unpacked in place.
+  let tile =
+    base && packet.json !== undefined
+      ? { ...base(packet.json, packet.points) }
+      : unpackTerrainSemanticTile(
+          packet.json !== undefined ? JSON.parse(packet.json) : packet.tile,
+          packet.points,
+        );
   if (packet.overzoom !== undefined) {
     const { from, to, buffer } = packet.overzoom;
     tile = overzoomTerrainSemanticTile(tile, from, to, buffer === undefined ? {} : { buffer });
   }
   if (packet.landcover !== undefined) {
-    const land = terrainSemanticTileFromPacket(packet.landcover);
+    const land = readPacket(packet.landcover, base);
     tile.landcover = land.landcover;
     if (packet.landcoverPois && tile.pois === undefined && land.pois !== undefined)
       tile.pois = land.pois;
@@ -266,6 +360,7 @@ export function terrainSemanticTileFromPacket(
     }
   }
   if (packet.builtUp !== undefined) tile.builtUp = packet.builtUp;
+  if (packet.canopy !== undefined) tile.canopy = packet.canopy;
   return tile;
 }
 
@@ -358,23 +453,32 @@ export function deriveOverzoomTerrainSemanticTilePacket(
 }
 
 /**
- * Remember a packet for `derived`, which is `base` with built-up evidence attached
- * (`TerrainSemanticTile.builtUp`): `base`'s packet and the evidence, a few dozen numbers. Without
- * it every tile of a package with a built-up grid would be cloned whole to each worker. Nothing is
- * remembered when `base` has no packet or anything else differs.
+ * Remember a packet for `derived`, which is `base` with evidence attached
+ * (`TerrainSemanticTile.builtUp`, `canopy`): `base`'s packet and the evidence, a few dozen
+ * numbers each. Without it every tile of a package with an evidence grid would be cloned whole to
+ * each worker. Nothing is remembered when `base` has no packet or anything else differs.
  */
 export function deriveBuiltUpTerrainSemanticTilePacket(
   base: TerrainSemanticTile,
   derived: TerrainSemanticTile,
 ): void {
-  if (derived === base || derived.builtUp === undefined || packets.has(derived)) return;
+  if (
+    derived === base ||
+    (derived.builtUp === undefined && derived.canopy === undefined) ||
+    packets.has(derived)
+  )
+    return;
   const packet = packets.get(base);
   if (packet === undefined) return;
   const before = base as unknown as Record<string, unknown>;
   const after = derived as unknown as Record<string, unknown>;
   for (const key of new Set([...Object.keys(before), ...Object.keys(after)]))
-    if (key !== 'builtUp' && before[key] !== after[key]) return;
-  packets.set(derived, { ...packet, builtUp: derived.builtUp });
+    if (key !== 'builtUp' && key !== 'canopy' && before[key] !== after[key]) return;
+  packets.set(derived, {
+    ...packet,
+    ...(derived.builtUp !== undefined ? { builtUp: derived.builtUp } : {}),
+    ...(derived.canopy !== undefined ? { canopy: derived.canopy } : {}),
+  });
 }
 
 /** A feature's own arrays and objects, and one level within them (lines, polygons, rings). */

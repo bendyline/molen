@@ -20,6 +20,9 @@ export type FigureDesignerStringKey =
   | 'designer.label'
   | 'section.person'
   | 'section.outfit'
+  | 'style.label'
+  | 'style.classic'
+  | 'style.stylized1'
   | 'color.skin'
   | 'color.hairColor'
   | 'color.eyes'
@@ -61,6 +64,9 @@ export const FIGURE_DESIGNER_STRINGS_EN: Readonly<Record<FigureDesignerStringKey
   'designer.label': 'Character designer',
   'section.person': 'Character',
   'section.outfit': 'Clothing & accessories',
+  'style.label': 'Figure style',
+  'style.classic': 'Classic',
+  'style.stylized1': 'Stylized 1',
   'color.skin': 'Skin tone',
   'color.hairColor': 'Hair colour',
   'color.eyes': 'Eye colour',
@@ -224,6 +230,7 @@ export function describeFigureLook(
       hairColor: figureColorName('hair', person.hairColor, { ...options, catalog }),
     }),
   ];
+  if (look.style) parts.push(text(`style.${look.style}`));
   if (person.facialHair !== 'facial.none' && figureLookCategory('facialHair', catalog))
     parts.push(text(`option.${person.facialHair}`));
   const replaced = figureLookReplaced(outfit, catalog);

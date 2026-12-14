@@ -36,6 +36,12 @@ const STEP_EVERY = 0.55;
 const TRAIL_EVERY = 0.22;
 /** Faster than this through the water (m/s), a swimmer leaves a wake. */
 const WAKE_FROM = 0.4;
+/**
+ * Where a swimmer's wake starts, meters ahead of them: the chest, where the water parts. A
+ * swimmer's origin is at the collarbones with the neck a little ahead and the legs trailing
+ * (molen-figures' swim.ts).
+ */
+const WAKE_LEAD = 0.15;
 /** Over the surface, meters: clear of it without floating visibly. */
 const LIFT = 0.03;
 /** Swimmers whose wakes are drawn at once. */
@@ -177,7 +183,7 @@ export class SwimEffects {
           this.ring(subject.x, surface, subject.z, 0.35, 0.8, 0);
           tracked.wait = TREAD_EVERY;
         }
-        // Under way: small rings along the way behind, and a wedge of foam from the feet.
+        // Under way: small rings along the way behind, and a wedge of foam from the chest back.
         if (subject.speed > WAKE_FROM) {
           if (tracked.trail <= 0) {
             this.ring(subject.x - 1.1 * sin, surface, subject.z + 1.1 * cos, 0.3, 0.6, 0);
@@ -187,9 +193,14 @@ export class SwimEffects {
             const { mesh: wake, material } = this.wake(wakes);
             const length = Math.min(4, 1.5 + 1.4 * subject.speed);
             wake.visible = true;
-            wake.position.set(subject.x - 0.7 * sin, surface + LIFT, subject.z + 0.7 * cos);
-            // The wedge trails down its -Z: turn it to trail behind the heading.
-            wake.rotation.set(0, -subject.heading, 0);
+            wake.position.set(
+              subject.x + WAKE_LEAD * sin,
+              surface + LIFT,
+              subject.z - WAKE_LEAD * cos,
+            );
+            // The wedge trails down its -Z, and a heading goes down -Z at 0: a turn of π - heading
+            // trails it behind (-heading pointed it ahead, opening in front of the swimmer).
+            wake.rotation.set(0, Math.PI - subject.heading, 0);
             wake.scale.set(1.1 + 0.25 * subject.speed, 1, length);
             material.opacity = Math.min(0.75, 0.35 + 0.25 * subject.speed);
             wakes++;

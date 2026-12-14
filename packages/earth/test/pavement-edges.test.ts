@@ -11,13 +11,14 @@ function slab(
   z0: number,
   z1: number,
   y: number,
-): void {
+): THREE.Triangle[] {
   const a = new THREE.Vector3(x0, y, z0),
     b = new THREE.Vector3(x0, y, z1),
     c = new THREE.Vector3(x1, y, z1),
     d = new THREE.Vector3(x1, y, z0);
-  tree.addTriangle(new THREE.Triangle(a, b, c));
-  tree.addTriangle(new THREE.Triangle(a, c, d));
+  const faces = [new THREE.Triangle(a, b, c), new THREE.Triangle(a, c, d)];
+  for (const face of faces) tree.addTriangle(face);
+  return faces;
 }
 
 /** An upright face along x = at, from z0 to z1 and y0 to y1, both ways round. */
@@ -135,6 +136,32 @@ describe('pavement edges at grade', () => {
     expect(gradedSupport(tree, -0.5, 0, lawn, lawn + 0.65, slope)).toBeCloseTo(lawn + 0.09, 6);
     // On the street, uphill or down, the street.
     expect(gradedSupport(tree, 2, 0, 0.32 + 0.4, 0.32 + 1.05, slope)).toBeCloseTo(0.72, 6);
+  });
+
+  it('grades toward ground only: a hydrant’s cap beside the street is not an edge', () => {
+    // A street 0.32 m up, and on it a hydrant half a meter tall whose cap overhangs its body by
+    // 5 cm, as the street fixtures' boxes do. The cap's top is a level face 0.5 m over the
+    // street, within the drapes' lifts; the way to its edge, just above the street, runs under
+    // the cap and never meets the body's sides.
+    const hydrant = new CollisionTree();
+    const ground = new Set(slab(hydrant, -10, 10, -10, 10, 0.32));
+    const body = 0.1,
+      cap = 0.15,
+      top = 0.82;
+    slab(hydrant, 3 - cap, 3 + cap, -cap, cap, top);
+    riser(hydrant, 3 - body, -body, body, 0.32, top - 0.05);
+    riser(hydrant, 3 + body, -body, body, 0.32, top - 0.05);
+    hydrant.build();
+    // Any level face as an edge: the street rose toward the cap for five meters, 0.32 m a meter
+    // and a half from it, a mound nobody could see.
+    expect(gradedSupport(hydrant, 1.35, 0, 0.32, 0.97, level)).toBeGreaterThan(0.6);
+    // Ground only: the street is the street right up to the hydrant.
+    for (const x of [-2, 0, 1, 1.35, 2.5, 2.8])
+      expect(
+        gradedSupport(hydrant, x, 0, 0.32, 0.97, level, VEHICLE_PAVEMENT_EDGES, (t) =>
+          ground.has(t),
+        ),
+      ).toBeCloseTo(0.32, 6);
   });
 
   it('leaves a surface overhead out, and anything on steep ground', () => {

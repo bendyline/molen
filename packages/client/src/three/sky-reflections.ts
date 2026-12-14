@@ -67,6 +67,22 @@ export function skyFillRadiance(
   };
 }
 
+/**
+ * The color the map's sky (from `skyFillRadiance` with these colors) lights a level surface with,
+ * at the horizon's luminance: mostly the lifted zenith, which a level surface faces, so bluer than
+ * the horizon alone.
+ */
+export function skyFillColor(
+  zenith: THREE.Color,
+  horizon: THREE.Color,
+  out: THREE.Color = new THREE.Color(),
+): THREE.Color {
+  const lifted = zenith.clone().lerp(horizon, ZENITH_LIFT);
+  out.copy(horizon).lerp(lifted, SKY_GRADIENT_MEAN);
+  const mean = luminance(out);
+  return mean > 0 ? out.multiplyScalar(luminance(horizon) / mean) : out.copy(horizon);
+}
+
 /** The share of level ground that is in sun rather than in some building's or tree's shadow. */
 const GROUND_IN_SUN = 0.5;
 

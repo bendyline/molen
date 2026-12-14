@@ -694,6 +694,64 @@ describe('mapped tunnels', () => {
     expect(ahead.intersectObject(root, true)[0]?.distance).toBeCloseTo(5, 2);
   });
 
+  it.each([
+    false,
+    true,
+  ])('keeps a stair-fed pedestrian fork below the street (steps first=%s)', async (stepsFirst) => {
+    // Radial Road 6: two stairways lead to a passage with a branch under the road.
+    const input = createEmptyTerrainSemanticTile();
+    const line = (...points: [number, number][]) => points;
+    const stairs: TerrainTransportationFeature = {
+      class: 'path',
+      subclass: 'steps',
+      tunnel: true,
+      lines: [line([0.5, 0.3], [0.5, 0.4]), line([0.5, 0.6], [0.5, 0.7])],
+    };
+    const paths: TerrainTransportationFeature = {
+      class: 'path',
+      subclass: 'footway',
+      tunnel: true,
+      lines: [
+        line([0.5, 0.4], [0.5, 0.5], [0.5, 0.6]),
+        line([0.5, 0.5], [0.1, 0.5]),
+        // A separate, short ramp in the same tile must keep its gentle grade.
+        line([0.7, 0.8], [0.9, 0.8]),
+      ],
+    };
+    input.transportation.push(
+      ...(stepsFirst ? [stairs, paths] : [paths, stairs]),
+      { class: 'major_road', subclass: 'tertiary', lines: [line([0, 0.52], [1, 0.52])] },
+      {
+        class: 'path',
+        lines: [
+          line([0.5, 0.2], [0.5, 0.3]),
+          line([0.5, 0.7], [0.5, 0.8]),
+          line([0, 0.5], [0.1, 0.5]),
+          line([0.6, 0.8], [0.7, 0.8]),
+          line([0.9, 0.8], [1, 0.8]),
+        ],
+      },
+    );
+    const renderer = withTerrainTunnels(
+      { createTile: () => new THREE.Group() },
+      { load: async () => undefined },
+      { load: async () => undefined },
+      2,
+    );
+    const root = await renderer.createTile(
+      input,
+      context(0, 10, () => 10),
+    );
+    if (!root) throw new Error('Missing passage');
+    root.updateMatrixWorld(true);
+    expect(sampleTerrainTunnelFloor(root, 100, 60)).toBeCloseTo(10.43);
+    expect(sampleTerrainTunnelFloor(root, 100, 100)).toBeCloseTo(5);
+    expect(highestNear(root, 100, 100, 14)).toBeLessThan(10);
+    expect(sampleTerrainTunnel(root, 100, 7, 104)?.ceiling).toBeCloseTo(8.5);
+    expect(sampleTerrainTunnel(root, 100, 10, 104)).toBeUndefined();
+    expect(sampleTerrainTunnelFloor(root, 160, 160)).toBeGreaterThan(8.7);
+  });
+
   it('keeps a lid under a road that crosses an open stretch at grade', () => {
     const input = surfacing(tile(0.3, 0.7), [0, 0.3], [0.7, 1]);
     // A motorway across the bore's middle, on the ground.

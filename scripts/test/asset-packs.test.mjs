@@ -936,6 +936,79 @@ test('a dropped connection or a busy server costs a retry, not the restore', asy
   );
 });
 
+/** A body that delivers `bytes` and then drops, the way undici reports a socket the server closed. */
+const cutAfter = (bytes) =>
+  new ReadableStream({
+    pull(controller) {
+      if (bytes) controller.enqueue(bytes);
+      else controller.error(new TypeError('terminated'));
+      bytes = undefined;
+    },
+  });
+
+test('an archive cut off again and again resumes where it stopped until it is whole', async () => {
+  const seattle = 'content/worldgen/assets/places/c2/c23/seattle/model.glb';
+  const chicago = 'content/worldgen/assets/places/dp/dp3/chicago/model.glb';
+  const published = await publishedFixture([
+    [seattle, Buffer.from('seattle geometry')],
+    [chicago, Buffer.from('chicago geometry')],
+  ]);
+  const serve = releaseServer(published.source);
+  const ranges = { seattle: [], chicago: [] };
+  const waits = [];
+  const messages = [];
+  const fresh = await fixture();
+  await fetchAssets({
+    root: fresh,
+    // Every response for Seattle's archive stops after a sixth of it, and its server honors
+    // ranges. Chicago's first response stops the same way and its server then ignores the range.
+    fetchImpl: async (url, init) => {
+      if (url.endsWith('asset-manifest.json')) return serve(url);
+      const bytes = Buffer.from(await (await serve(url)).arrayBuffer());
+      const range = init?.headers?.Range;
+      const start = Number(range?.match(/^bytes=(\d+)-$/)?.[1] ?? 0);
+      const piece = Math.ceil(bytes.length / 6);
+      if (url.includes('-dp-')) {
+        ranges.chicago.push(range);
+        return ranges.chicago.length === 1
+          ? new Response(cutAfter(bytes.subarray(0, piece)))
+          : new Response(bytes);
+      }
+      ranges.seattle.push(range);
+      const end = Math.min(start + piece, bytes.length);
+      const body = bytes.subarray(start, end);
+      return new Response(end < bytes.length ? cutAfter(body) : body, {
+        status: start ? 206 : 200,
+        headers: start
+          ? { 'Content-Range': `bytes ${start}-${bytes.length - 1}/${bytes.length}` }
+          : {},
+      });
+    },
+    retry: { wait: async (ms) => waits.push(ms) },
+    log: (line) => messages.push(line),
+  });
+  // Six responses for Seattle, more than four attempts, each asking for the bytes after the last.
+  assert.equal(ranges.seattle.length, 6);
+  assert.equal(ranges.seattle[0], undefined);
+  const starts = ranges.seattle.slice(1).map((range) => Number(range.match(/\d+/)[0]));
+  assert.deepEqual(
+    starts,
+    starts.map((_, i) => (i + 1) * starts[0]),
+  );
+  assert.equal(ranges.chicago.length, 2);
+  assert.match(ranges.chicago[1], /^bytes=\d+-$/);
+  assert.deepEqual(waits, Array(6).fill(2_000));
+  assert.ok(messages.some((line) => /cut off at [\d.]+ of [\d.]+ MB: terminated;/.test(line)));
+  assert.equal(await readFile(join(fresh, seattle), 'utf8'), 'seattle geometry');
+  assert.equal(await readFile(join(fresh, chicago), 'utf8'), 'chicago geometry');
+  await checkAssets({ root: fresh, log: quiet });
+  const left = await readdir(join(fresh, '.artifacts/asset-packs'), { recursive: true });
+  assert.deepEqual(
+    left.filter((name) => name.endsWith('.part')),
+    [],
+  );
+});
+
 test('a connection that keeps dropping fails the restore after four tries, with the cause', async () => {
   const published = await publishedFixture([['assets/test/model.glb', Buffer.from('ok')]]);
   const serve = releaseServer(published.source);

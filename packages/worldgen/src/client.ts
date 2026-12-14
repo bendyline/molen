@@ -1,3 +1,4 @@
+export { BuildingDetailBudget, type BuildingDetailStats } from './client/building-detail';
 export { createBuildingCellLod, createBuildingDetailLod } from './client/building-lod';
 export type { BuildingObjectOptions } from './client/building-object';
 export { createBuildingObject } from './client/building-object';
@@ -6,6 +7,11 @@ export {
   createBuildingWeathering,
   createBuildingWeatheringAsync,
 } from './client/building-weathering';
+export {
+  CONTAINER_PAINTS,
+  containerStackMaterial,
+  TIER_OVER_WIDTH,
+} from './client/container-stacks';
 export type {
   WorldgenEntityClient,
   WorldgenEntityLayer,
@@ -97,6 +103,7 @@ export {
   createSignAtlasTexture,
   createSignMaterial,
   createSignMaterialAsync,
+  createStreamingSignMaterial,
   SIGN_INK_ATTRIBUTE,
   SIGN_PLATE_ATTRIBUTE,
   type SignAtlasPixels,

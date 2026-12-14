@@ -177,6 +177,114 @@ The `@bendyline/molen-earth/client` package exports the same as `validateEarthSe
 `@bendyline/molen-schema`'s registry as `earth-sequence`), and `EARTH_SEQUENCE_PRIMER`, a short
 primer for a language model writing one.
 
+## Directed scenes
+
+A host that cuts its own scene (a set piece filmed in the view: `@bendyline/molen-stage`'s
+`stageSetPieceOnLocation`, see [Set pieces](./set-pieces.md#on-location)) takes the camera frame by
+frame instead of handing over a document:
+
+```ts
+const scene = view.stage.direct({
+  camera: (now) => ({
+    from: { latitude: 47.5301, longitude: -122.3002, altitude: 1.7 },
+    look: { latitude: 47.5303, longitude: -122.2999, altitude: 1.5 },
+    fov: 35,
+  }),
+  player: 'hold',      // travel and look input swallowed, the walker stands (default)
+  showViewer: true,    // the player's body drawn in shot, even in first person (default)
+  markers: false,      // the host's pins and labels hidden meanwhile (default)
+  skippable: false,    // whether the view's own skip keys end it (default false)
+});
+view.stage.directing;  // true while it has the camera
+scene.end();           // or a sequence played, or another direct(): `finished` says how
+await scene.finished;  // 'ended' | 'skipped' | 'cancelled'
+```
+
+Each frame `camera(now)` returns where the camera stands and what it looks at, as points on the map
+with `altitude` metres over the ground there (default 1.7, eye height), and a field of view in
+degrees (10–100; default the view's lens). Returning `undefined` keeps the last pose. A camera put
+under the ground is lifted 0.3 m clear of it. The scene draws centred on the whole canvas, ignoring
+`setViewInsets` (a host hides its interface while it films). A sequence played, or another `direct`, ends the
+scene as `cancelled`.
+
+`view.stage.prepareShots(shots, { signal, timeoutMs })` streams the ground every `from` and `look`
+will see, as `prepare` does for a document's standing cameras, and resolves once it has, or after
+`timeoutMs` (10 s); it rejects only on abort.
+
+Two view calls help such a host: `view.project(point)` says where a point on the map is on the
+canvas (`{ x, y, visible }`, CSS pixels: a speech bubble over a head), and
+`view.lineOfSight(from, to)` whether nothing loaded (buildings, the ground) stands between two
+points, so a director keeps its cameras out of and in front of real buildings. Actors take hand
+goals for gestures with `view.actors.setIk(id, goals, bend)` ([The Earth view](./earth-view.md#actors-companions-and-npcs)).
+
+## Filming
+
+A sequence's cast has no physics. To film the real thing (the car or aircraft the viewer is in,
+flown or driven by the pilot, the autopilot or a host steering it) a host hands the camera to a
+director that cuts between outside shots of it, as a television director cuts a race. A
+screensaver over a city, an attract loop or a long-run test of the view are all this:
+
+```ts
+const film = view.stage.film({
+  shots: ['chase', 'side', 'front', 'quarter', 'high', 'low', 'flyby', 'orbit'], // the default
+  director: { seed: 7, minShot: 6, maxShot: 12 },  // or false: hold the first shot until cut()
+  controls: 'locked',  // travel, look and the view key swallowed (default): nothing overrides
+                       // the autopilot; 'free' leaves them alone
+  markers: false,      // the host's pins hidden meanwhile (default)
+  onShot: (shot) => {},
+  onRegard: (state, regard) => {}, // 'easing' | 'framed' | 'passed' | 'hidden' | 'ended'
+});
+film.cut('orbit');     // cut now, to a shot or (no argument) the director's next
+film.regard({ place: { latitude: 47.6205, longitude: -122.3493, altitude: 90 } });
+film.regard(null);     // ease back
+film.end();            // or a sequence, a directed scene or another film(): `finished` says how
+view.stage.features;   // { film: true, regard: true, filmShots, filmSubjects }: feature-detect
+```
+
+`film()` throws when the viewer is in no car or aircraft and not on foot. On foot the walker is
+filmed (their body drawn while the camera is outside, whatever the walk view), as a car is: a
+walk on the autopilot (`setAutopilot(true)`) filmed by the director. While it films, the vehicle is drawn
+whole from outside (its chase view, its driver seated in it; never the cockpit), its sound is heard
+from where it is, not at the camera, and the picture is composed for the whole canvas, as a directed
+scene's is.
+
+- **Shots** are named presets of three kinds: `follow` (riding with the vehicle at a distance,
+  height and angle around it: `chase` behind, `side`, `front`, `quarter`, `high` above, `low` below),
+  `flyby` (V's fly-by: standing beside the way ahead, moving on once it has gone by) and `orbit`
+  (circling it). A shot may be given as an object instead of a name (`{ kind: 'follow', angle: 120,
+  rise: 0.3, fov: 45 }`); distances default to the subject's size (`earthFilmDistance`): 2.4
+  lengths, 14–120 m, for a vehicle; four times the height, 5–14 m, for a person on foot, who
+  then fills about a quarter of the frame.
+- **The director** holds each shot `minShot` to `maxShot` seconds and cuts to another at random,
+  never the same twice running; a `seed` makes a run repeatable.
+- **A regard** keeps the vehicle in frame while looking at a place past it: the camera stands on the
+  far side of the vehicle from the place, raised and a little to the side, on a longer lens (34°),
+  so the vehicle sits toward the frame's edge with the place beyond it (an airplane passing the Space
+  Needle). `altitude` is metres over the ground there (aim at a tower's middle, not its foot). It
+  eases in from the shot on screen, or cuts when the two cameras stand far apart (`transition:
+  'cut'` always cuts), and the director holds meanwhile. It reports `framed` once in, then ends by
+  itself as `passed` when the place falls more than 115° behind the vehicle or out of `reach` (4.5
+  km), or `hidden` when the drawn ground stands between camera and place for a second and a half; on
+  the way out the director cuts to a fresh shot. Only the ground is tested for sight: buildings are
+  not.
+
+A regard is framed for the canvas's shape: in a tall one the camera slides less and rises more,
+and the lens opens as far as it must to hold the vehicle and the place (regard-camera.ts, shared
+with replays).
+
+`film.log` lists what the director did (each shot begun, each regard asked for and let go), on the
+host's `clock` when one is given (seconds since filming began otherwise). A host recording the take
+passes the recording's clock, and `earthFilmReplaySpec(film.log, clip)` films the clip again shot
+for shot, for any frame (see [Earth replays and video](earth-replay.md), "Filming a take again").
+
+`film.cuts` counts the camera's jumps (each shot begun, each regard that cut in or out instead of
+easing). A view mounted with `recording` marks every one as a clip cut, so a replay of a filmed
+take (the `recorded` camera) never blends two shots together; a host making videos of a take
+marks the span it keeps with `recorder.mark()` (see [Earth replays and video](earth-replay.md)).
+
+`StageFilm` in `@bendyline/molen-earth/client` is the same director for a host with its own frame
+loop: `pose(now, scene)` with a scene that answers for the subject.
+
 ## Runway departures and arrivals
 
 ```ts
@@ -232,7 +340,7 @@ await view.stage.play(arrival, { shade }).finished; // fades in, then hands back
 - The cast has no physics and no collision: it passes through anything on its path, and ambient
   traffic does not make way for it.
 - Engines are not heard: a staged aircraft is drawn, not voiced.
-- Shots cannot change the field of view.
+- A sequence's shots cannot change the field of view (a directed scene's can).
 - A sequence plays in one view at a time; a new `play` cancels the one running.
 
 `EarthStage` in `@bendyline/molen-earth/client` is the same player for a host that runs its own

@@ -26,6 +26,11 @@ export function httpError(message, status) {
   return Object.assign(new Error(message), { status });
 }
 
+/** A failure that is not the network's, though a fresh attempt is expected to avoid it. */
+export function retryableError(message) {
+  return Object.assign(new Error(message), { retryable: true });
+}
+
 const chain = (error) => {
   const errors = [];
   for (let e = error; e && errors.length < 5; e = e.cause) errors.push(e);
@@ -39,6 +44,7 @@ const chain = (error) => {
 export function isTransient(error) {
   return chain(error).some(
     (e) =>
+      e.retryable === true ||
       BUSY.has(e.status) ||
       e.name === 'TimeoutError' ||
       NETWORK.has(e.code) ||
@@ -62,24 +68,35 @@ export function reason(error) {
 
 /**
  * Run `work`, running it again after a pause when it fails for a transient reason. `work` must be
- * safe to repeat (a download writes its own temporary file each time). The error of the last
- * attempt is thrown with its causes spelled out.
+ * safe to repeat. The error of the last attempt is thrown with its causes spelled out.
+ *
+ * `progress`, when given, says how far the work has got (the bytes a resumable download holds).
+ * An attempt that got further than the one before counts like a first attempt, so work that
+ * resumes where it stopped keeps going while it advances, and ends after `delays.length` tries
+ * in a row that do not.
  */
 export async function retryTransient(
   work,
-  { what = 'Request', delays = DELAYS, wait = pause, log = console.log } = {},
+  { what = 'Request', delays = DELAYS, wait = pause, log = console.log, progress } = {},
 ) {
-  for (let attempt = 0; ; attempt++) {
+  let reached = progress?.() ?? 0;
+  for (let attempt = 1, failures = 0; ; attempt++, failures++) {
     try {
       return await work();
     } catch (error) {
       if (!isTransient(error)) throw error;
-      if (attempt >= delays.length)
-        throw new Error(`${what} failed ${attempt + 1} times: ${reason(error)}`, { cause: error });
+      const now = progress?.() ?? 0;
+      if (now > reached) failures = 0;
+      reached = now;
+      if (failures >= delays.length) {
+        const count =
+          attempt > failures + 1 ? `${failures + 1} times in a row` : `${attempt} times`;
+        throw new Error(`${what} failed ${count}: ${reason(error)}`, { cause: error });
+      }
       log(
-        `${what}: ${reason(error)}; trying again in ${Math.round(delays[attempt] / 1000)} seconds.`,
+        `${what}: ${reason(error)}; trying again in ${Math.round(delays[failures] / 1000)} seconds.`,
       );
-      await wait(delays[attempt]);
+      await wait(delays[failures]);
     }
   }
 }

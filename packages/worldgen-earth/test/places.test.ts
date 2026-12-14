@@ -72,9 +72,10 @@ describe('places content', () => {
   it('builds the default content from raw documents with the pinned hashes', () => {
     const places = createPlacesContent(docs);
     // The same landmark catalog hash worldgen's content-parity test pins: 79 definitions since
-    // 2026-12-09 (casino, hotel, nightlife and theatre signs joined the 75).
+    // 2026-12-09 (casino, hotel, nightlife and theatre signs joined the 75); the street lamps'
+    // lenses lit since 2026-12-12.
     expect(places.landmarks.hash).toBe(
-      'sha256:2832c42f43f643cbcf53391ae225482b3ed6f4e6d25818de805fd733a0e10bfe',
+      'sha256:24c7ba6c6b0e73a699d9d8f6d5c64beec23d4415944a6d44aefd9b8b7bbcb791',
     );
     expect(places.businesses.hash).toBe(
       'sha256:0e42d3eddfa8204b0272f8261154dbdd204c3473e845cf198d8e90129f7e3f95',

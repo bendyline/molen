@@ -914,6 +914,7 @@ function cockpit412(root, m, sections) {
     [626, 120, 'MASTER CAUTION'],
   ]) {
     const [x, y] = xy(u, v);
+    d.box([0.115, 0.016, 0.028], [x, y, z - 0.016], d.ivory);
     d.text(label, [x, y, z - 0.032], 0.01, Math.PI, m.seam);
   }
   d.finish();

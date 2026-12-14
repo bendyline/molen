@@ -287,12 +287,13 @@ export class MeshBufferBuilder {
     n: Vec3,
     uv: readonly [Vec2, Vec2, Vec2, Vec2],
     color: RGB,
+    topColor: RGB = color,
   ): void {
     const part = this.part(slot, ref);
     const a = this.pushVertex(part, p[0], n, uv[0], color);
     const b = this.pushVertex(part, p[1], n, uv[1], color);
-    const c = this.pushVertex(part, p[2], n, uv[2], color);
-    const d = this.pushVertex(part, p[3], n, uv[3], color);
+    const c = this.pushVertex(part, p[2], n, uv[2], topColor);
+    const d = this.pushVertex(part, p[3], n, uv[3], topColor);
     if (facesNormal(p[0], p[1], p[2], n)) part.indices.push(a, b, c, a, c, d);
     else part.indices.push(a, c, b, a, d, c);
   }

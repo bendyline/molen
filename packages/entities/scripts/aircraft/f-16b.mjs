@@ -1165,23 +1165,24 @@ function f16Cockpits(root, m) {
         );
       // The combiner is wider than it is tall: a rounded pillow of glass in a heavy frame, held by
       // a bracket at each lower corner (Marconi's in-flight photograph from the seat; the A/B HUD's
-      // instantaneous field is 13.4° by 9°). About 0.30 by 0.235 m, 19° by 15° from the eye, its top
-      // 4° above the boresight. Open below it between the brackets, over the projector.
+      // instantaneous field is 13.4° by 9°). Mount the frame at the near edge of the projector,
+      // about 23° by 19° from the eye. Leave the gap between the two corner brackets open.
+      const glassZ = 0.025;
       const hud = Array.from({ length: 28 }, (_, i) => {
         const t = (i / 28) * 2 * Math.PI,
           c = Math.cos(t),
           s = Math.sin(t);
         return at(
-          770.5 + 187.5 * Math.sign(c) * Math.pow(Math.abs(c), 0.55),
-          64 + 147 * Math.sign(s) * Math.pow(Math.abs(s), 0.55),
-          0.11,
+          769 + 210 * Math.sign(c) * Math.pow(Math.abs(c), 0.55),
+          71 + 168 * Math.sign(s) * Math.pow(Math.abs(s), 0.55),
+          glassZ,
         );
       });
       sheet(d, hud, m.glass, [0, 0, -1]);
       hudOutline = [d.root, hud];
       outline(d, hud, 0.008, m.dark);
       for (const side of [-1, 1])
-        d.box([0.016, 0.16, 0.022], at(770.5 + side * 180, 250, 0.11), m.dark);
+        d.box([0.016, 0.14, 0.025], at(769 + side * 198, 270, glassZ), m.dark);
       d.box([0.09, 0.035, 0.12], at(769, 360, 0.08), m.dark);
       d.box([0.27, 0.05, 0.1], at(770.5, 335, 0.1), m.dark);
       // The glare shield wraps the panel and closes the forward cockpit well.
@@ -1330,8 +1331,15 @@ function f16Cockpits(root, m) {
       base = rear ? 1.58 : 1.46;
     // The floor stays inside the narrowing belly (a full-width plate poked out below it).
     d.box([rear ? 0.86 : 0.56, 0.035, 1.34], [0, base, seatZ + 0.13], m.dark);
+    // Seat rails rise off the central floor. The aft fascia is supported by
+    // the two returns between the consoles and the rear instrument panel.
+    for (const side of [-1, 1]) {
+      d.box([0.046, 0.45, 0.32], [side * 0.16, base + 0.224, seatZ + (rear ? 0.45 : 0.32)], m.dark);
+      if (rear) d.box([0.046, 0.512, 0.33], [side * 0.37, base + 0.594, 3.644], panel);
+    }
     const deck = base + 0.396;
     for (const side of [-1, 1]) {
+      if (rear) d.box([0.1, 0.18, 1.01], [side * 0.37, base + 0.092, seatZ + 0.13], m.dark);
       d.box([0.155, 0.23, 1.08], [side * 0.39, base + 0.27, seatZ + 0.13], panel);
       for (let j = 0; j < 4; j++) {
         const pz = seatZ - 0.22 + j * 0.23;
@@ -1374,11 +1382,17 @@ function f16Cockpits(root, m) {
     const sg = group(cabin, `F16-${prefix}-seat`, [
       0,
       base + (rear ? 0.48 : 0.49),
-      seatZ + (rear ? 0.55 : 0.4),
+      seatZ + (rear ? 0.4 : 0.27),
     ]);
     sg.rotation.x = -Math.PI / 6;
     const sd = detailKit(sg, sg.name);
-    beveledBox(sd, [0.47, 0.1, 0.45], [0, 0, 0.12], seat);
+    // The seat pan rises only slightly towards the knees, independently of back rake.
+    beveledBox(sd, [0.47, 0.1, 0.45], [0, -0.045, 0.12], seat).rotation.x = 0.39;
+    for (const side of [-1, 1]) {
+      beveledBox(sd, [0.054, 0.075, 0.39], [side * 0.208, 0.004, 0.108], seat, 0.014).rotation.x =
+        0.39;
+      sd.rod([side * 0.18, 0.093, -0.05], [side * 0.18, -0.04, 0.271], 0.004, belt);
+    }
     beveledBox(sd, [0.49, 0.72, 0.1], [0, 0.39, -0.1], seat);
     beveledBox(sd, [0.29, 0.24, 0.15], [0, 0.88, -0.1], m.dark);
     for (const side of [-1, 1]) {

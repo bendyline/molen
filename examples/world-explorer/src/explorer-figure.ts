@@ -146,7 +146,9 @@ export function createExplorerFigure(options: ExplorerFigureOptions): ExplorerFi
   });
   document.getElementById('figure-design')?.addEventListener('click', () => void open());
   document.getElementById('figure-random')?.addEventListener('click', () => {
-    wear(randomLook(), designed ? 'visit' : 'random');
+    const next = randomLook();
+    if (look.style) next.style = look.style;
+    wear(next, designed ? 'visit' : 'random');
     options.focusTarget.focus();
   });
 

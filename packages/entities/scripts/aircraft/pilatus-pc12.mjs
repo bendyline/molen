@@ -334,7 +334,7 @@ export const pc12Frame = () => ({
   ry: 0.915,
   cabinZ: 2.05,
   cabinWidth: 1.52,
-  eye: [0.35, 2.62, 2.05],
+  eye: [0.325, 2.585, 2.05],
   panelZ: 2.84,
   floor: 1.25,
 });
@@ -1409,9 +1409,10 @@ function pc12Cockpit(root, m) {
     scale: 0.7,
   });
   // The PC-12's U yokes (pc12Yoke) with the silver checklist plate. Positive roll is right-bank,
-  // toward local -X.
+  // toward local -X. The hub stands 8 cm out of the panel, about 14 cm of column showing ahead of
+  // the plate, and the column runs 13 cm on into the panel, past the wheel's 6 cm of aft travel.
   for (const u of [375, 997]) {
-    const g = group(cabin, `PC12-yoke-${u}`, at(u, 414, -0.2)),
+    const g = group(cabin, `PC12-yoke-${u}`, at(u, 414, -0.08)),
       dd = detailKit(g, g.name);
     pc12Yoke(dd, P, { plate: m.metal });
     dd.text('PILATUS', [0, 0.045, -0.0875], 0.0065, Math.PI, black);
@@ -1425,6 +1426,7 @@ function pc12Cockpit(root, m) {
     pd = detailKit(pedestal, pedestal.name);
   beveledBox(pd, [0.29, 0.38, 1.25], [0, 0, 0], face, 0.025);
   // Touchscreen above the single power lever, followed by the cursor controller.
+  d.box([0.085, 0.115, 0.075], [0, 1.867, 2.68], black);
   const touch = group(cabin, 'PC12-touchscreen', [0, 1.93, 2.65]);
   touch.rotation.x = -0.35;
   const dd = detailKit(touch, touch.name);
@@ -1543,6 +1545,7 @@ function pc12Cockpit(root, m) {
   }
   const oh = group(cabin, 'PC12-overhead', [0, 2.72, 2.25]);
   oh.rotation.x = -1.1;
+  d.box([0.235, 0.115, 0.138], [0, 2.769, 2.215], liner);
   const od = detailKit(oh, oh.name);
   // A medium grey panel in the cream headliner (Apex photograph a.jpg), not the dark main-panel
   // paint.
@@ -1614,6 +1617,7 @@ function pc12Cockpit(root, m) {
       beveledBox(dd, [0.285, 0.35, 0.035], [0, 0.32, -0.15], liner, 0.011);
       for (const yy of [0.19, 0.42]) dd.rod([-0.13, yy, -0.13], [0.13, yy, -0.13], 0.0015, wood);
       for (const x of [-0.21, 0.21]) {
+        dd.rod([x, 0.06, -0.09], [x, 0.2, -0.09], 0.014, m.metal);
         dd.rod([x, 0.2, -0.13], [x, 0.2, 0.17], 0.026, leather);
         dd.rod([x, -0.22 - crew, -0.1], [x, -0.05, -0.1], 0.015, m.metal);
       }

@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:a73a7f3f6b9d60f1990af77d052b9ba5384dd4ce0dfc1d38fbdffa9f8be47e5a",
-  "sourceHash": "sha256:5b05143b5c246be2363825810ca4d49bb30800ad693a59990aa174190614c40b",
+  "hash": "sha256:f0b4295423e015694dab97589ba71b95a1c319f407d67d55d6e90bb791ef66ed",
+  "sourceHash": "sha256:1a58a678e330339a26428e4534b2299fdd18e06272a239ce47ba0d68f0452003",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 12360,
-    "vertices": 10155,
-    "meshes": 25,
-    "primitives": 25,
+    "triangles": 12584,
+    "vertices": 10391,
+    "meshes": 26,
+    "primitives": 26,
     "materials": 11,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 252788
+    "sizeBytes": 259208
   },
   "nodes": [
     {
@@ -99,11 +99,19 @@
     },
     {
       "name": "rider-controls-detail-alloy",
-      "triangles": 248
+      "triangles": 352
     },
     {
       "name": "rider-controls-detail-trim",
-      "triangles": 200
+      "triangles": 296
+    },
+    {
+      "name": "rider-controls-detail-red",
+      "triangles": 12
+    },
+    {
+      "name": "rider-controls-detail-amber",
+      "triangles": 92
     },
     {
       "name": "rider-controls-detail-alloy",
@@ -124,10 +132,6 @@
     {
       "name": "rider-controls-instrument-display",
       "triangles": 24
-    },
-    {
-      "name": "rider-controls-detail-amber",
-      "triangles": 80
     },
     {
       "name": "close-detail-detail-lettering",
@@ -202,14 +206,6 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "detail-lettering",
-      "slots": [
-        "baseColor"
-      ],
-      "doubleSided": false,
-      "alphaMode": "OPAQUE"
-    },
-    {
       "name": "detail-red",
       "slots": [
         "baseColor"
@@ -218,7 +214,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "instrument-display",
+      "name": "detail-amber",
       "slots": [
         "baseColor"
       ],
@@ -226,7 +222,15 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "detail-amber",
+      "name": "detail-lettering",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "instrument-display",
       "slots": [
         "baseColor"
       ],
@@ -646,29 +650,29 @@
         "node": "rider-controls-detail-alloy",
         "points": [
           -0.4576,
-          1.0903,
-          0.3425,
+          1.08,
+          0.3095,
           -0.4576,
-          1.0903,
-          0.4107,
-          -0.4576,
-          1.244,
-          0.3425,
+          1.08,
+          0.4106,
           -0.4576,
           1.244,
-          0.4107,
+          0.3095,
+          -0.4576,
+          1.244,
+          0.4106,
           0.4576,
-          1.0903,
-          0.3425,
+          1.08,
+          0.3095,
           0.4576,
-          1.0903,
-          0.4107,
+          1.08,
+          0.4106,
           0.4576,
           1.244,
-          0.3425,
+          0.3095,
           0.4576,
           1.244,
-          0.4107
+          0.4106
         ]
       },
       {
@@ -698,6 +702,64 @@
           0.4624,
           1.2471,
           0.5461
+        ]
+      },
+      {
+        "node": "rider-controls-detail-red",
+        "points": [
+          -0.285,
+          1.1127,
+          0.3227,
+          -0.285,
+          1.1127,
+          0.3413,
+          -0.285,
+          1.1253,
+          0.3227,
+          -0.285,
+          1.1253,
+          0.3413,
+          -0.255,
+          1.1127,
+          0.3227,
+          -0.255,
+          1.1127,
+          0.3413,
+          -0.255,
+          1.1253,
+          0.3227,
+          -0.255,
+          1.1253,
+          0.3413
+        ]
+      },
+      {
+        "node": "rider-controls-detail-amber",
+        "points": [
+          -0.2247,
+          0.774,
+          0.3095,
+          -0.2247,
+          0.774,
+          0.585,
+          -0.2247,
+          1.0995,
+          0.3095,
+          -0.2247,
+          1.0995,
+          0.585,
+          0.2805,
+          0.774,
+          0.3095,
+          0.2805,
+          0.774,
+          0.585,
+          0.2805,
+          1.0995,
+          0.3095,
+          0.2805,
+          1.0995,
+          0.585
         ]
       },
       {
@@ -843,35 +905,6 @@
           0.0776,
           1.0363,
           0.4038
-        ]
-      },
-      {
-        "node": "rider-controls-detail-amber",
-        "points": [
-          -0.2247,
-          0.774,
-          0.535,
-          -0.2247,
-          0.774,
-          0.585,
-          -0.2247,
-          0.826,
-          0.535,
-          -0.2247,
-          0.826,
-          0.585,
-          0.2247,
-          0.774,
-          0.535,
-          0.2247,
-          0.774,
-          0.585,
-          0.2247,
-          0.826,
-          0.535,
-          0.2247,
-          0.826,
-          0.585
         ]
       },
       {

@@ -10,26 +10,55 @@
  *
  * The tone is a factor in linear light, `2^(stops × s)` with `s` uniform in [-1, 1]: symmetric in
  * stops, so a surface's median (and geometric mean) stays its style color while its spread
- * widens. It is world-anchored: a road takes its tone from the cell of a turned lattice
- * (`TERRAIN_PAVING_STRETCH` meters, turned `TERRAIN_PAVING_TURN` radians so street grids running
- * north–south or east–west still cross its lines) that its centre line passes through. A street
- * changes tone where it crosses into the next cell, every 60–110 m along a straight street, and
- * the same street in the neighboring tile, or at a coarser level, takes the same tones. Parking
- * lots take one tone each, from their centroid.
+ * widens. It is world-anchored: a road takes its tone from the cell of a turned lattice (turned
+ * `TERRAIN_PAVING_TURN` radians so street grids running north–south or east–west still cross its
+ * lines) that its centre line passes through, so the same road in the neighboring tile, or at a
+ * coarser level, takes the same tones. Parking lots take one tone each, from their centroid.
+ *
+ * Roads are resurfaced by class (`TERRAIN_PAVING_CLASSES`, `terrainRoadPavingTone`): a freeway or
+ * an arterial is repaved in long contracts and kept to one standard, so it changes tone every
+ * kilometre or so and varies little; a side street or a service road is patched a block at a
+ * time and varies most. Each named road has tones of its own (seeded by its name or ref), so two
+ * streets crossing in one lattice cell differ while each keeps its tone along its length. A single
+ * 80 m lattice for every road (December 2026) made each major road change tone every 60–110 m,
+ * patchy where real arterials run one tone for blocks (Mike, 2026-12-12).
  *
  * Everything is computed while a tile's surfaces are built (the vertex color and a marking's
  * `beneath`), so the pavement material, either backend, pays nothing per frame.
  *
  * Related: `surface-client.ts` (roads, markings, turning circles and lots call it),
  * `linear-features.ts` (`appendTerrainLineBand`'s `tone` option, `terrainPaintBeneath`),
- * `surface-styles.ts` (`TerrainSurfaceStyle.pavingTone`), and the ground material's paved tone
- * for paved land cover (`ground-material.ts`, `PAVED_TONE`).
+ * `surface-styles.ts` (`TerrainSurfaceStyle.pavingTone`), and mapped paved land cover, one tone
+ * per area (`terrainPavedAreaTone`, painted by `semantic-client.ts`'s land cover painter).
  */
 
 /** Spread of the modern style's paving tone, in stops either way of its color. */
 export const TERRAIN_PAVING_TONE = 1;
-/** Side of the lattice cells roads take their tone from, meters. */
-export const TERRAIN_PAVING_STRETCH = 80;
+/**
+ * Side of the lattice cells a road takes its tone from when its class is not known, meters (a
+ * street's, `TERRAIN_PAVING_CLASSES[5]`).
+ */
+export const TERRAIN_PAVING_STRETCH = 240;
+
+/**
+ * How each class of road is resurfaced, indexed by road importance (freeways 0, trunk to
+ * tertiary 1–4, streets 5, service roads 6, the rest 7; `roadImportance` in surface-client.ts):
+ * the side of the lattice cells it takes its tones from, meters, and the share of the style's
+ * spread it varies by. A straight road changes tone about every 0.7–1.3 × its stretch.
+ */
+export const TERRAIN_PAVING_CLASSES: readonly {
+  readonly stretch: number;
+  readonly spread: number;
+}[] = [
+  { stretch: 1600, spread: 0.45 },
+  { stretch: 1000, spread: 0.55 },
+  { stretch: 900, spread: 0.6 },
+  { stretch: 650, spread: 0.7 },
+  { stretch: 450, spread: 0.8 },
+  { stretch: 240, spread: 1 },
+  { stretch: 140, spread: 1 },
+  { stretch: 140, spread: 1 },
+];
 /** The lattice's turn, radians (about 23°), off the north–south and east–west street grids. */
 export const TERRAIN_PAVING_TURN = 0.4;
 /**
@@ -50,6 +79,22 @@ function cellHash(i: number, j: number, salt: number): number {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
+/** A stable salt for a road's name or ref (FNV-1a); 0 for none. */
+export function terrainPavingSalt(key: string | undefined): number {
+  if (!key) return 0;
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 0x01000193);
+  return h | 0;
+}
+
+/** The lattice tone at world X/Z `x`, `z` for cells `stretch` meters across. */
+function latticeTone(x: number, z: number, stretch: number, stops: number, salt: number): number {
+  if (!(stops > 0) || !(stretch > 0) || !Number.isFinite(x) || !Number.isFinite(z)) return 1;
+  const u = Math.floor((x * COS + z * SIN) / stretch);
+  const v = Math.floor((z * COS - x * SIN) / stretch);
+  return terrainPavingFactor(cellHash(u, v, salt), stops);
+}
+
 /** The factor for a value `u` in [0, 1): `2^(stops × (2u − 1))`. */
 export function terrainPavingFactor(u: number, stops: number): number {
   return 2 ** (stops * (2 * u - 1));
@@ -61,10 +106,25 @@ export function terrainPavingFactor(u: number, stops: number): number {
  * tones on the same lattice.
  */
 export function terrainPavingTone(x: number, z: number, stops: number, salt = 0): number {
-  if (!(stops > 0) || !Number.isFinite(x) || !Number.isFinite(z)) return 1;
-  const u = Math.floor((x * COS + z * SIN) / TERRAIN_PAVING_STRETCH);
-  const v = Math.floor((z * COS - x * SIN) / TERRAIN_PAVING_STRETCH);
-  return terrainPavingFactor(cellHash(u, v, salt), stops);
+  return latticeTone(x, z, TERRAIN_PAVING_STRETCH, stops, salt);
+}
+
+/**
+ * Tone of a road of class `importance` (see `TERRAIN_PAVING_CLASSES`) whose centre line passes
+ * world X/Z `x`, `z`: the class's stretch and share of `stops`, seeded by the road's name or ref
+ * (`key`), so it keeps its tone for that stretch and differs from the street it crosses.
+ */
+export function terrainRoadPavingTone(
+  x: number,
+  z: number,
+  stops: number,
+  importance: number,
+  key?: string,
+): number {
+  const row = TERRAIN_PAVING_CLASSES[
+    Math.min(TERRAIN_PAVING_CLASSES.length - 1, Math.max(0, importance | 0))
+  ] ?? { stretch: TERRAIN_PAVING_STRETCH, spread: 1 };
+  return latticeTone(x, z, row.stretch, stops * row.spread, 2 ^ terrainPavingSalt(key));
 }
 
 /**
@@ -75,4 +135,46 @@ export function terrainPavingTone(x: number, z: number, stops: number, salt = 0)
  */
 export function terrainPavingAreaTone(x: number, z: number, stops: number): number {
   return terrainPavingTone(x, z, stops, 1);
+}
+
+/**
+ * Spread of a mapped paved area's tone (a yard, a works, a school ground, an apron), in stops
+ * either way of its class color (see `terrainPavedAreaTone`).
+ */
+export const TERRAIN_PAVED_AREA_TONE = 0.3;
+/**
+ * Saturation, in linear light, under which a land cover color is paving and takes its area's whole
+ * tone, and from which it takes none: sand, soil, tan rock, warm urban greiges and every green
+ * keep their color.
+ */
+export const TERRAIN_PAVED_CHROMA: readonly [number, number] = [0.12, 0.2];
+
+/**
+ * Tone of a mapped land cover area: one linear-light factor for the whole area, between
+ * `2^-stops` and `2^stops`, seeded by its map id (`key`) so the pieces a tile edge cuts it into,
+ * and the same area at every level, take one tone. An area without an id (unmapped ground,
+ * classified cover) takes none (1) and stays even.
+ *
+ * It replaced a tone the ground shader gave all near-neutral ground, cut into 32 m cells of a
+ * warped grid up to 0.7 stops apart: wavy, diagonal patches that no lot was ever paved in (Mike,
+ * 2026-12-12). A lot is paved and sealed as a whole, so it changes tone at its edge.
+ */
+export function terrainPavedAreaTone(
+  key: string | number | undefined,
+  stops: number = TERRAIN_PAVED_AREA_TONE,
+): number {
+  if (key === undefined || key === '' || !(stops > 0)) return 1;
+  return terrainPavingFactor(cellHash(terrainPavingSalt(String(key)), 0, 3), stops);
+}
+
+/**
+ * How much of its area's tone a land cover color takes, from its linear-light channels: 1 for
+ * near-neutral paving, falling to 0 at `TERRAIN_PAVED_CHROMA[1]` saturation.
+ */
+export function terrainPavedShare(r: number, g: number, b: number): number {
+  const hi = Math.max(r, g, b);
+  const saturation = (hi - Math.min(r, g, b)) / Math.max(hi, 0.001);
+  const [from, to] = TERRAIN_PAVED_CHROMA;
+  const t = Math.min(1, Math.max(0, (saturation - from) / (to - from)));
+  return 1 - t * t * (3 - 2 * t);
 }

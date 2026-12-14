@@ -156,12 +156,20 @@ patched grey (aerial photographs of Tokyo and Seattle spread their roads over L*
 where one flat road color drew a single peak at L* 40–50). Each stretch of paved road therefore
 takes a tone of its own, a linear-light factor `2^(s × pavingTone)` with `s` uniform in −1…1
 (`terrainPavingTone`): symmetric in stops, so the median stays the style's `road` color. A
-stretch is the part of the street inside one cell of a lattice of `TERRAIN_PAVING_STRETCH` (80 m)
-squares in world space, turned `TERRAIN_PAVING_TURN` (about 23°) off north so grids running
-north–south or east–west still cross its lines: a street changes tone at a quad joint every 60–110
-m, and the same street in the neighboring tile or at a coarser level takes the same tones. A
-stretch toned at or under `TERRAIN_PAVING_FRESH` (0.7) is fresh asphalt, drawn one wear grade
-better kept. Turning circles, a freeway's paved shoulders, lane paint and junction markings take
+stretch is the part of the road inside one cell of a lattice of squares in world space, turned
+`TERRAIN_PAVING_TURN` (about 23°) off north so grids running north–south or east–west still cross
+its lines, so the same road in the neighboring tile or at a coarser level takes the same tones.
+
+Roads are resurfaced by class (`TERRAIN_PAVING_CLASSES`, `terrainRoadPavingTone`): the lattice's
+side and the share of `pavingTone` a road varies by follow its importance, from a freeway (1.6 km,
+0.45 of the spread) through trunk, primary, secondary and tertiary roads (1 km to 450 m) to
+streets (240 m, the full spread) and service roads (140 m). A straight road changes tone about every
+0.7–1.3 lattice sides: a freeway every kilometre or two, an arterial every few blocks, a side street
+about every block. Each named road takes tones of its own (seeded by its name or ref,
+`terrainPavingSalt`), so two streets crossing in one cell differ while each keeps its tone along
+its length. One 80 m lattice for every road (December 2026) changed each major road's tone every
+60–110 m and read as patchy. A stretch toned at or under `TERRAIN_PAVING_FRESH` (0.7) is fresh
+asphalt, drawn one wear grade better kept. Turning circles, a freeway's paved shoulders, lane paint and junction markings take
 the tone of the stretch they lie on (a marking fading under a pixel fades into that tone:
 `terrainPaintBeneath(beneath, tone)`). Each parking lot takes one tone, from the lattice cell its
 middle lies in with tones of its own (`terrainPavingAreaTone`), and its fringe and bay lines fade
@@ -171,9 +179,17 @@ The tone is `pavingTone` on the surface style, in stops either way (0–2): 1
 (`TERRAIN_PAVING_TONE`) when unset, 0 for the 1910 style's dirt. It is computed while a tile's
 surfaces are built, into the vertex colors and a marking's `beneath`, so it costs nothing per frame
 on either backend. Your own bands take it with `appendTerrainLineBand(builder, path, band, { tone })`,
-a function of tile-local X/Z read at the line's centre halfway along each quad. Paved land cover
-drawn by the ground material (near-neutral grey ground) takes a lot-scale tone in the shader
-instead (see [medium-fi](medium-fi.md)).
+a function of tile-local X/Z read at the line's centre halfway along each quad.
+
+Mapped paved land cover (a yard, a works, a school ground, an apron: near-neutral class colors,
+under `TERRAIN_PAVED_CHROMA` saturation) takes one tone over its whole area, up to
+`TERRAIN_PAVED_AREA_TONE` (0.3) stops either way, seeded by the feature's map id
+(`terrainPavedAreaTone`), so the pieces a tile edge cuts it into, and its far raster, match. It is
+painted with the land cover's vertex colors, free per frame. A mapped area's built-up paving
+(`urbanGround`) takes the area's tone with it; ground with no id (unmapped ground, classified
+cover) stays even; green, warm and crop colors keep theirs. Until December 2026 the ground shader cut all near-neutral ground into 32 m
+cells of a warped grid, each up to 0.7 stops apart, which read from the air as wavy, diagonal
+patches no lot was ever paved in.
 
 Measured against aerial photographs of six dense sites each in Tokyo and Seattle (December
 2026), the distance between the World's and the photographs' color classes on land fell from
@@ -249,8 +265,10 @@ centimeters above the asphalt and is marked `walkIgnore`, so walkers and cars do
 it.
 
 Styles with streetlights also furnish their blocks: utility poles every 38 m on one side of each
-street with sidewalks, set back behind the sidewalk with a crossarm and a pair of sagging lines
-between neighbors, and a hydrant at the other curb about every 100 m. Residential streets that
+street with sidewalks, set back behind the sidewalk with a crossarm and a pair of lines
+between neighbors, and a hydrant at the other curb about every 100 m. Each line meets the same
+point on the crossarm from both directions, including on hills and bends. Where the tile has
+spare boxes, each span dips 30 cm in the middle. Residential streets that
 run through residential land also get a mailbox on a post behind the sidewalk every 22–30 m on
 both sides (on a mounting board, a top vaulted in stepped courses, a door with a handle facing the
 curb and a red flag), about a third of them with a pair of wheeled bins beside it. Poles and
@@ -489,6 +507,18 @@ const sites = planStreetTrees(tile, { tileSize: 400, origin, metersPerUnit }, { 
   (downtown Seattle: 12 trees from about 1,600 yard sites, December 2026). A yard tree that meets
   a house deeper in a yard whose verge is free is lost, as before: that is the owner's tree. The
   Earth worldgen gives a pit the row's species.
+- **Canopy evidence.** Where the terrain package declares a canopy grid (`canopy`, see
+  [terrain](terrain.md)), each tile carries the share of its ground seen under tree canopy
+  (`TerrainSemanticTile.canopy`), and the planner reads it at every site's point on the street.
+  Where no canopy was seen (under half a percent: a whole-percent grid reads 0 with a tree or two
+  in a cell about 100 m across), no street tree of either kind stands, so a bare street stays
+  bare (Tokyo's side streets). On a town centre's frontage, where a wall stands at the back of the
+  walk (or of the verge behind a mapped footway) and no yard can hold the canopy seen, the canopy
+  is the street's own: the stretch is a row with a chance rising from none at half a percent to
+  certain at 3%, and otherwise bare, with no yard share. Elsewhere a yard may hold the canopy, so
+  the prior stands. The thresholds are low on purpose: canopy maps that models make from
+  satellite imagery under-read city trees (Meta and WRI's read a quarter of the canopy that summer
+  aerial infrared shows in downtown Seattle). A tile without canopy evidence keeps the prior.
 - **Clearance.** Other streets by their half width plus 7.5 m (corners and sight lines),
   motorways 9 m, service roads and driveways 3.5 m, tracks 3 m. Mapped trees keep 5 m plus half a
   crown, lamps 2.5 m, signals 10 m, crossings 6 m and bus stops 7 m. No tree stands in water, on
@@ -936,6 +966,8 @@ motorway at grade was a box across the motorway. The inference, in
   grading) or, without one, on the ground. Between them it keeps its clear height and the cover
   under the ground, climbing and falling no faster than its grade: under a hill that is the
   straight grade between its portals, as before; under level ground it goes down and back up.
+  A pedestrian passage entered by mapped steps can descend immediately at up to 1 in 2.
+  This lets the passage at Rajiv Chowk Metro Gate 3 run beneath Radial Road 6 in New Delhi.
 - **Bridges into portals.** Tunnels take no part in grade separation, so a bridge that ends at a
   portal had nothing joined to its end there: it was a free end, held 6 m over the ground, and the
   deck stood as a wall over the tunnel's mouth (CA 1's Tom Lantos Tunnels, southbound off the
@@ -981,8 +1013,9 @@ motorway at grade was a box across the motorway. The inference, in
   another fork that does). A branch may leave partway along a line that runs straight on: the line
   is cut there. The floor at a fork is where a straight bore between the two portals that run most
   nearly through it would have it, raised no higher than the clear height and cover under the
-  ground allow and kept within each branch's grade of its portal, so every branch meets it at one
-  floor. No portal's face stands over a fork. A branch with no way out is left out, and the line
+  ground allow and within reach of the portals at the fork's grade. At a pedestrian fork with
+  stairs, the branches meet at a shared landing whose depth can use the steeper stair grade.
+  No portal's face stands over a fork. A branch with no way out is left out, and the line
   it leaves is built on through the fork.
 - **Platforms.** A railway bore widens over a platform the map has beside its track, one that
   begins within the bore or a meter past its wall, out to the platform's far edge. It draws the

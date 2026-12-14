@@ -11,7 +11,13 @@ import { createAgricultureTileEnricher } from './agriculture-client';
 import { withoutTerrainBridgeOutlines } from './bridge-outlines';
 import { withPlausibleTerrainBuildingHeights } from './building-heights';
 import { createBuiltUpTileEnricher } from './built-up-client';
+import { createCanopyTileEnricher } from './canopy-client';
 import { createClassifiedCoverTileEnricher } from './classified-cover';
+import {
+  createTerrainDetailRefresh,
+  type TerrainDetailRefresh,
+  type TerrainDetailRefreshOptions,
+} from './detail-refresh';
 import {
   createProtomapsTerrainMvtDecoder,
   PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL,
@@ -35,7 +41,10 @@ import {
   type TerrainRoadGroundCorrection,
   withTerrainRoadGrading,
 } from './road-grading';
-import { createBuildingDetailTerrainSemanticSource } from './semantic-building-detail';
+import {
+  createBuildingDetailTerrainSemanticSource,
+  TERRAIN_BUILDING_DETAIL_MAX_DEPTH,
+} from './semantic-building-detail';
 import {
   createDefaultTerrainSemanticRenderer,
   createTerrainSemanticPyramidLayer,
@@ -140,6 +149,19 @@ export interface CreateTerrainPackageSemanticLayersOptions
    */
   roadDetail?: boolean;
   /**
+   * A building- or road-detail tile could not be read: the tiles over it were built without it
+   * (their own buildings and roads there) until they are built again (`detailRefresh`). Called
+   * for every such tile, an outage's many alike; for reporting.
+   */
+  onDetailMissing?: (address: TerrainPyramidTileAddress, error: unknown) => void;
+  /**
+   * Build tiles that missed detail again, through every stream these layers are passed to
+   * (default on, with building or road detail: see detail-refresh.ts). The options tune its waits;
+   * `false` leaves the tiles as they were built, for a host that drives
+   * `createTerrainDetailRefresh` itself.
+   */
+  detailRefresh?: false | Pick<TerrainDetailRefreshOptions, 'delayMs' | 'maxDelayMs' | 'maxRounds'>;
+  /**
    * Fit streets the map gives no width to between the footprints that line them, cutting back
    * the odd footprint still standing in one (default true; see street-fit.ts). A basemap without
    * widths draws every street of a class alike, and a town of narrower streets (Singaraja, Bali:
@@ -177,6 +199,23 @@ export interface TerrainPackageSemanticLayers {
    * staged water.
    */
   waterStages?: TerrainWaterStages;
+  /**
+   * The feature tiles at the levels the layers read, decoded once and shared (the tiles road
+   * grading and tunnels read, before water staging and building detail join them), for a layer
+   * renderer that reads a tile's neighbours: `createTile` is handed the tile alone. Present when
+   * the package has feature tiles.
+   */
+  featureTiles?: TerrainPackageSemanticSource;
+  /**
+   * The coarsest level whose tiles read building or road detail, when either is on: a tile
+   * `onDetailMissing` names is built into tiles at this level and finer.
+   */
+  detailMinLevel?: number;
+  /**
+   * What builds tiles that missed detail again (`detailRefresh`), when detail is on: its
+   * `pending()` counts the groups waiting. The layers attach their streams to it themselves.
+   */
+  detailRefresh?: TerrainDetailRefresh;
 }
 
 export type CreateProfiledTerrainPackageSemanticLayersOptions = Omit<
@@ -263,8 +302,17 @@ export async function createTerrainPackageSemanticLayers(
     admission,
     distantCoverage = false,
     classifiedCover,
+    onDetailMissing,
+    detailRefresh: refreshOptions,
     ...unadmitted
   } = options;
+  // Misses go to the host and to the rebuilds, which exist once the coarsest detail level is
+  // known (below); nothing is built, so nothing missed, before a stream holds the layers.
+  let refresher: TerrainDetailRefresh | undefined;
+  const missed = (address: TerrainPyramidTileAddress, error: unknown): void => {
+    refresher?.missed(address);
+    onDetailMissing?.(address, error);
+  };
   const decodedTileCache = options.decodedTileCache;
   const openOptions: OpenTerrainPackageSemanticsOptions =
     admission === undefined
@@ -368,6 +416,7 @@ export async function createTerrainPackageSemanticLayers(
   // Tiles at the building-detail level or finer take their roads from it (the streets a basemap
   // keeps only at its last zoom), for every reader of the plain road tiles alike: grading, tunnels,
   // building detail and the layers. See semantic-road-detail.ts.
+  let detailMinLevel: number | undefined;
   const detailStreets = semantics.buildingDetail?.streets;
   if (
     featuresSource !== undefined &&
@@ -382,7 +431,9 @@ export async function createTerrainPackageSemanticLayers(
       level,
       tileSize: terrainPyramidTileSize(terrainPyramidDescriptorFromPackage(pkg), level),
       cacheSize: scaledTileCache(48, decodedTileCache),
+      onMissing: missed,
     });
+    detailMinLevel = level;
   }
   // Standing water is staged on the tiles the water and feature layers read (and the harbors and
   // wildlife that observe them), so they draw one level; road grading and tunnels read the
@@ -422,8 +473,22 @@ export async function createTerrainPackageSemanticLayers(
           ...(buildingDetail?.maxDepth !== undefined ? { maxDepth: buildingDetail.maxDepth } : {}),
           cacheSize: scaledTileCache(48, decodedTileCache),
           cacheBuildings: scaledTileCache(160_000, decodedTileCache),
+          onMissing: missed,
         })
       : featuresSource;
+  if (
+    detailedFeatures !== featuresSource &&
+    semantics.buildingDetail !== undefined &&
+    buildingDetail !== false
+  )
+    detailMinLevel = Math.min(
+      detailMinLevel ?? Number.POSITIVE_INFINITY,
+      Math.max(
+        0,
+        semantics.buildingDetail.level -
+          (buildingDetail?.maxDepth ?? TERRAIN_BUILDING_DETAIL_MAX_DEPTH),
+      ),
+    );
   // Enrich the completed joins, so retrieved cells cannot hide a separate mapped land-use
   // archive. Share the cache between visual layers and leave hydrology reads independent.
   const geospatialXyz =
@@ -438,6 +503,14 @@ export async function createTerrainPackageSemanticLayers(
     pkg.builtUp && geospatialXyz
       ? createBuiltUpTileEnricher(pkg.builtUp, options.baseUrl)
       : (source: TerrainPackageSemanticSource) => source;
+  // Canopy evidence rides on the same tiles too, after the built-up grid, so street trees read
+  // one tile whichever layer plants them (canopy-grid.ts).
+  const enrichCanopy =
+    pkg.canopy && geospatialXyz
+      ? createCanopyTileEnricher(pkg.canopy, options.baseUrl)
+      : (source: TerrainPackageSemanticSource) => source;
+  const enrichEvidence = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
+    enrichCanopy(enrichBuiltUp(source));
   // A bridge's mapped outline arrives as paved land (Protomaps files `man_made=bridge` as a
   // pedestrian area) and was paved on the ground under the deck. Dropped from the joined tiles
   // both visual layers read, so land colors, paved areas and scatter all go without it. A
@@ -454,7 +527,7 @@ export async function createTerrainPackageSemanticLayers(
       },
     });
   const enrich = (source: TerrainPackageSemanticSource): TerrainPackageSemanticSource =>
-    enrichBuiltUp(prepare(source));
+    enrichEvidence(prepare(source));
   // Imagery-classified cover goes beneath everything else a classification tile holds, retrieved
   // agriculture cells included (they are finer evidence), so it is joined after them.
   const classifiedLevel =
@@ -503,7 +576,7 @@ export async function createTerrainPackageSemanticLayers(
       createTerrainSemanticPyramidLayer({
         id: style.id ?? 'land-classification',
         category: 'classification',
-        source: enrichBuiltUp(enrichClassified(prepare(classificationSource))),
+        source: enrichEvidence(enrichClassified(prepare(classificationSource))),
         renderer:
           style.renderer ??
           createDefaultTerrainSemanticRenderer({
@@ -642,12 +715,21 @@ export async function createTerrainPackageSemanticLayers(
       }),
     );
   }
+  // Tiles that missed detail are built again through whichever streams hold these layers.
+  if (detailMinLevel !== undefined && refreshOptions !== false) {
+    const rebuilds = createTerrainDetailRefresh({ ...refreshOptions, minLevel: detailMinLevel });
+    refresher = rebuilds;
+    for (const layer of layers) layer.attach = (host) => rebuilds.attach(host);
+  }
   return {
     package: pkg,
     semantics,
     layers,
     ...(grading ? { roadGrading: grading } : {}),
     ...(staging ? { waterStages: staging } : {}),
+    ...(unstagedFeatures !== undefined ? { featureTiles: unstagedFeatures } : {}),
+    ...(detailMinLevel !== undefined ? { detailMinLevel } : {}),
+    ...(refresher !== undefined ? { detailRefresh: refresher } : {}),
   };
 }
 

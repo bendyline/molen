@@ -744,7 +744,8 @@ const GLSL = /* glsl */ `
   }
 
   // mass: 1 on a foliage mass (a crown drawn as one solid), 0 elsewhere.
-  float scatterFactor(float mass) {
+  float scatterFactor(vec2 atlas) {
+    float mass = step(0.94, atlas.x) * step(0.7, atlas.y);
     vec3 q = vScatterLocal;
     // A slanted plane through the model, so the pattern varies with height as well.
     vec2 p = q.xz + q.y * vec2(0.71, -0.53);
@@ -767,7 +768,8 @@ const GLSL = /* glsl */ `
       tier = pow(0.5 + 0.5 * cos(6.2831853 * (q.y / ${TIER.toFixed(1)} + wobble * 0.8)), 3.0) *
         tierFade;
     }
-    float occlusion = mix(1.0, mix(0.5, 1.08, smoothstep(0.0, 0.95, height)) * (1.0 - 0.16 * tier),
+    // Preserve reflected light in the lower crown, including under sun shadows.
+    float occlusion = mix(1.0, mix(0.72, 1.08, smoothstep(0.0, 0.95, height)) * (1.0 - 0.16 * tier),
       plant);
     float foliage = 1.0;
     if (mass > 0.5) {
@@ -798,7 +800,11 @@ const GLSL = /* glsl */ `
       foliage = mix(leafy, clumps, far);
       scatterSlope = mix(scatterUnturn(leafyTilt, ${FOLIAGE_FLAT.toFixed(2)}), scatterUnturn(clumpTilt, ${PUFF_FLAT.toFixed(2)}), far);
     }
-    return (1.0 + leaf * mix(0.12, 0.4, plant)) * occlusion * foliage;
+    // Light leaks through the thin foliage between tiers, especially under a
+    // crown. Exclude the solid bark texel and retire with the clump detail.
+    float leaves = plant * (mass + 1.0 - step(0.94, atlas.x));
+    float bounce = leaves * clumpFade * (1.0 - height) * (1.0 - tier);
+    return (1.0 + leaf * mix(0.12, 0.4, plant)) * (occlusion + 0.36 * bounce) * foliage;
   }
 
   // The sun a crown gets where the shadow map is not read (a tree's distant levels): its top
@@ -847,7 +853,7 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-       diffuseColor.rgb *= scatterFactor( step( 0.94, vMapUv.x ) * step( 0.7, vMapUv.y ) );`,
+       diffuseColor.rgb *= scatterFactor( vMapUv );`,
       )
       // A foliage mass's leaves tilt its normal; elsewhere the relief is zero and this is the
       // normal unchanged.
@@ -864,7 +870,7 @@ export function createScatterMaterial(): THREE.MeshStandardMaterial {
         `vDirectionalShadowCoord[ i ] ) : mix( 1.0, scatterStandShade( dot( directLight.direction, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) ) ), directionalLightShadow.shadowIntensity );`,
       );
   };
-  material.customProgramCacheKey = (): string => 'worldgen-scatter@6';
+  material.customProgramCacheKey = (): string => 'worldgen-scatter@8';
   return enableSnowCover(material, SCATTER_SNOW, SCATTER_SNOW_FACING);
 }
 
@@ -1122,7 +1128,7 @@ export async function createScatterMaterialAsync(
     });
     const occlusion = mix(
       1,
-      mix(0.5, 1.08, smoothstep(0, 0.95, height)).mul(tier.mul(0.16).oneMinus()),
+      mix(0.72, 1.08, smoothstep(0, 0.95, height)).mul(tier.mul(0.16).oneMinus()),
       plant,
     );
     const foliage = float(1).toVar();
@@ -1194,12 +1200,14 @@ export async function createScatterMaterialAsync(
       foliage.assign(mix(leafy, distant, far));
       slope.assign(mix(unturn(leafyTilt, FOLIAGE_FLAT), unturn(clumpTilt, PUFF_FLAT), far));
     });
+    const leaves = plant.mul(mass.add(step(0.94, uv().x).oneMinus()));
+    const bounce = leaves.mul(clumpFade).mul(height.oneMinus()).mul(tier.oneMinus());
     return vec4(
       slope,
       leaf
         .mul(mix(0.12, 0.4, plant))
         .add(1)
-        .mul(occlusion)
+        .mul(occlusion.add(bounce.mul(0.36)))
         .mul(foliage),
     );
   })().toVar() as unknown as Node<'vec4'>;

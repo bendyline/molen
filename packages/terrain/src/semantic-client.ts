@@ -4,7 +4,13 @@ import type { WaterWave } from '@bendyline/molen-schema';
 import { InstanceBatch, markUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshPhysicalNodeMaterial, Node } from 'three/webgpu';
-import { agricultureFarColor, appendAgricultureAttributes } from './agriculture-surface';
+import { agricultureRasterColor, appendAgricultureAttributes } from './agriculture-surface';
+import {
+  TERRAIN_AIRFIELD_GROUND_CLASSES,
+  type TerrainAirfieldPaving,
+  type TerrainAirfieldPavingOptions,
+  terrainAirfieldPaving,
+} from './airfield-ground';
 import {
   sampleTerrainBuildingCoverage,
   TERRAIN_URBAN_GROUND_CLASSES,
@@ -39,6 +45,7 @@ import {
 } from './landcover-raster';
 import { visibleLandcoverPolygons } from './landcover-surface';
 import { appendTerrainSurfaceArea, TerrainSurfaceMeshBuilder } from './linear-features';
+import { terrainPavedAreaTone, terrainPavedShare } from './paving-tone';
 import {
   clampBounds,
   convexTrianglePieces,
@@ -84,10 +91,12 @@ import {
 } from './water-ripples';
 import {
   openWaterShoreAttribute,
+  WATER_CALM_ATTRIBUTE,
   WATER_SHORE_ATTRIBUTE,
   WaterShore,
   type WaterShoreBody,
   WaterShoreSurfaceBuilder,
+  waterCalmAttribute,
 } from './water-shore';
 import { buildTerrainWaterBanks } from './water-shoreline';
 import { terrainWaterStageOf } from './water-stages';
@@ -95,6 +104,7 @@ import {
   updateWaterSurf,
   WATER_SURF_GLSL,
   WATER_SURF_VERTEX_GLSL,
+  WATER_SURF_VERTEX_MAIN_GLSL,
   type WaterSurfState,
   waterSurfNodes,
 } from './water-surf';
@@ -157,6 +167,7 @@ export type TerrainWaterMaterial = THREE.MeshPhysicalMaterial | MeshPhysicalNode
 interface TerrainWaterShaderState {
   waveScale: THREE.IUniform<number>;
   waveStrength: THREE.IUniform<number>;
+  dryStrength: number;
   waveSpeed: number;
   swells: readonly WaterWave[];
   areaOffset: THREE.IUniform<THREE.Vector2>;
@@ -239,7 +250,7 @@ export function createTerrainWaterMaterial(
       const k = (2 * Math.PI) / w.wavelength;
       const direction = `vec2(${literal(Math.sin(w.direction))}, ${literal(Math.cos(w.direction))})`;
       return `float swellPhase${index} = ${literal(k)} * dot(vTerrainWaterPosition, ${direction}) + terrainWaterSwellPhase${index};
-        slope += ${direction} * ${literal(w.amplitude * k)} * cos(swellPhase${index}) * (1.0 - smoothstep(0.5, 2.5, fwidth(swellPhase${index})));`;
+        swellSlope += ${direction} * ${literal(w.amplitude * k)} * cos(swellPhase${index}) * (1.0 - smoothstep(0.5, 2.5, fwidth(swellPhase${index})));`;
     })
     .join('\n');
   const material = new THREE.MeshPhysicalMaterial(terrainWaterParameters(options));
@@ -271,7 +282,7 @@ export function createTerrainWaterMaterial(
       '#include <begin_vertex>',
       `#include <begin_vertex>
        vTerrainWaterPosition = (modelMatrix * vec4(transformed, 1.0)).xz;
-       vTerrainWaterShore = ${WATER_SHORE_ATTRIBUTE};`,
+       ${WATER_SURF_VERTEX_MAIN_GLSL}`,
     );
     // Evaluate distance per fragment: a large water polygon can pass under the camera
     // even when all its corners are beyond the ripple fade distance.
@@ -287,16 +298,23 @@ export function createTerrainWaterMaterial(
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-         // Foam smooths the ripples it covers; surf rolls its swell in toward the shore.
-         vec2 slope = terrainWaterSurface.xy * (1.0 - 0.75 * terrainWaterShoreSurf.x);
+         // Foam smooths the ripples it covers; surf rolls its swell in toward the shore. Still
+         // water (a canal, a river, a narrow channel) carries no swell and gentler ripples.
+         float terrainWaterRippleKept = terrainWaterRippleShare();
+         vec2 slope = terrainWaterSurface.xy * terrainWaterRippleKept *
+           (1.0 - 0.75 * terrainWaterShoreSurf.x);
+         vec2 swellSlope = vec2(0.0);
          ${slopes}
+         slope += swellSlope * terrainWaterSwell();
          slope += terrainWaterShoreSurf.zw;
          slope *= terrainWaterDistanceFade;
          vec3 terrainWaterNormal = normalize(vec3(-slope.x, 1.0, -slope.y));
          normal = normalize(mat3(viewMatrix) * terrainWaterNormal);
-         // Ripples are faded by distance twice, so their variance by its fourth power.
+         // Ripples are faded by distance twice, so their variance by its fourth power; scaled
+         // ripples' variance goes by the square of their share.
          float terrainWaterVariance = terrainWaterNormalVariance(terrainWaterNormal) +
-           terrainWaterSurface.w * pow(terrainWaterDistanceFade, 4.0);
+           terrainWaterSurface.w * pow(terrainWaterDistanceFade, 4.0) *
+           terrainWaterRippleKept * terrainWaterRippleKept;
          roughnessFactor = terrainWaterRoughness(roughnessFactor, terrainWaterVariance);
          roughnessFactor = mix(roughnessFactor, 0.9, terrainWaterShoreSurf.x);`,
       )
@@ -336,7 +354,7 @@ export function createTerrainWaterMaterial(
          );`,
       );
   };
-  material.customProgramCacheKey = (): string => `terrain-water@5:${JSON.stringify(swells)}`;
+  material.customProgramCacheKey = (): string => `terrain-water@7:${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -352,6 +370,7 @@ function terrainWaterState(
   const state: TerrainWaterShaderState = {
     waveScale: scalar('terrainWaterWaveScale', options.waveScale ?? 0.035),
     waveStrength: scalar('terrainWaterWaveStrength', options.waveStrength ?? 0.035),
+    dryStrength: options.waveStrength ?? 0.035,
     waveSpeed: options.waveSpeed ?? 0.55,
     swells,
     areaOffset: vector('terrainWaterAreaOffset'),
@@ -458,8 +477,13 @@ export async function createTerrainWaterMaterialAsync(
   // 120 m and 1.6 km carried up to twice the ripple slope it does on WebGL.
   const rippleFade = distanceFade.mul(distanceFade).toVar();
   const shore = waterSurfNodes(tsl, state.surf, ripples, position, distanceFade);
-  // Foam smooths the ripples it covers (see the GLSL path).
-  const rippleSlope = detail.mul(gain).mul(rippleFade).mul(shore.foam.mul(-0.75).add(1)).toVar();
+  // Foam smooths the ripples it covers; still water keeps a share of them (see the GLSL path).
+  const rippleSlope = detail
+    .mul(gain)
+    .mul(rippleFade)
+    .mul(shore.rippleShare)
+    .mul(shore.foam.mul(-0.75).add(1))
+    .toVar();
   const variation = patch.b
     .mul(waveStrength)
     .mul(keep(WATER_RIPPLE_AREA.scale))
@@ -489,10 +513,12 @@ export async function createTerrainWaterMaterialAsync(
     const start = state.swellPhases[index];
     if (start === undefined) throw new Error('missing swell phase');
     const phase = position.x.mul(dx).add(position.y.mul(dz)).mul(k).add(scalarNode(start));
+    // Still water carries no swell (see the GLSL path).
     const slope = phase
       .cos()
       .mul(wave.amplitude * k)
       .mul(distanceFade)
+      .mul(shore.swell)
       .mul(smoothstep(0.5, 2.5, fwidth(phase)).oneMinus());
     slopeX = slopeX.add(slope.mul(dx));
     slopeZ = slopeZ.add(slope.mul(dz));
@@ -507,7 +533,13 @@ export async function createTerrainWaterMaterialAsync(
     .add(dy.dot(dy))
     .mul(WATER_NORMAL_VARIANCE.gain)
     .min(WATER_NORMAL_VARIANCE.max)
-    .add(lost.mul(gain.mul(gain)).mul(WATER_RIPPLE_SLOPE_VARIANCE).mul(rippleFade.mul(rippleFade)))
+    .add(
+      lost
+        .mul(gain.mul(gain))
+        .mul(WATER_RIPPLE_SLOPE_VARIANCE)
+        .mul(rippleFade.mul(rippleFade))
+        .mul(shore.rippleShare.mul(shore.rippleShare)),
+    )
     .toVar();
   const widen = (roughness: Node<'float'>): Node<'float'> =>
     roughness.pow(4).add(variance).clamp(0, 1).pow(0.25);
@@ -536,10 +568,14 @@ export function setTerrainWaterTime(
   material: THREE.Material,
   seconds: number,
   worldOrigin: readonly [number, number] = [0, 0],
+  rain = 0,
 ): void {
   const state = terrainWaterShaderStates.get(material);
   if (state === undefined)
     throw new Error('material was not created by a terrain water material factory');
+  // Disturb only the existing capillary ripples, including their filtered
+  // roughness. Swell and surf keep their phases when a shower starts or stops.
+  state.waveStrength.value = state.dryStrength * (1 + 0.55 * Math.min(1, Math.max(0, rain)));
   updateTerrainWaterState(state, seconds, worldOrigin);
 }
 
@@ -671,6 +707,23 @@ export interface TerrainUrbanGround {
   coverage?: TerrainBuildingCoverage;
 }
 
+/**
+ * Airfield ground (`TerrainSemanticMeshOptions.airfieldGround`): an airport's outline class is
+ * painted as paving where aircraft park and taxi and as grass elsewhere, by the paved share
+ * `terrainAirfieldPaving` decides (runway strips grass; mapped aprons, their margins, built
+ * ground and, beyond a runway's infield, the ground along taxiways paved; the rest grass). The paved part takes the class's own color where the palette
+ * names it (else the palette's `pavement`), the rest the color of `grass`.
+ */
+export interface TerrainAirfieldGround extends TerrainAirfieldPavingOptions {
+  /** Appearance whose color (and ground detail) the unpaved part takes; default `grass`. */
+  grass?: string;
+  /**
+   * Precomputed paved share, for a tile whose ways and buildings are not at hand (a land cover
+   * worker). Default `terrainAirfieldPaving` of the tile being painted.
+   */
+  paving?: TerrainAirfieldPaving;
+}
+
 export interface TerrainWaterFeatureStyle {
   /** Absolute rendered water elevation in the terrain frame. Used for polygon surfaces. */
   elevation?: number;
@@ -712,6 +765,12 @@ export interface TerrainSemanticMeshOptions {
    * block between its buildings reads as paving while suburban lawns stay green.
    */
   urbanGround?: TerrainUrbanGround;
+  /**
+   * Airfield ground (see `TerrainAirfieldGround`): an `aerodrome` outline painted as grass in its
+   * runway strips and wherever nothing paved is evidenced, and as paving round mapped aprons and
+   * built ground. Omitted, an airfield class takes one color, like any other.
+   */
+  airfieldGround?: TerrainAirfieldGround;
   treesPerSquareKilometer?: number;
   maxTreesPerTile?: number;
   maxTreeSlope?: number;
@@ -1050,8 +1109,10 @@ function createWaterwayMesh(
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
-  // Open water to the shaders: ribbons carry no shores of their own.
+  // Open water to the shaders: ribbons carry no shores of their own. Streams, ditches and canals
+  // drawn as lines are still: no swell.
   geometry.setAttribute(WATER_SHORE_ATTRIBUTE, openWaterShoreAttribute(positions.length / 3));
+  geometry.setAttribute(WATER_CALM_ATTRIBUTE, waterCalmAttribute(positions.length / 3, 1));
   geometry.setIndex(indices);
   const mesh = new THREE.Mesh(geometry, options.materials?.water ?? DEFAULT_WATER_MATERIAL);
   mesh.name = 'semantic:waterways';
@@ -1102,8 +1163,19 @@ interface LandcoverPaint {
 }
 
 /**
+ * `color` under a mapped area's paving tone (`terrainPavedAreaTone`), as much as its chroma lets
+ * it (`terrainPavedShare`): `color` itself when it takes none, else `out`.
+ */
+function pavedAreaColor(color: THREE.Color, tone: number, out: THREE.Color): THREE.Color {
+  if (tone === 1) return color;
+  const share = terrainPavedShare(color.r, color.g, color.b);
+  return share > 0 ? out.copy(color).multiplyScalar(tone ** share) : color;
+}
+
+/**
  * How each feature of `tile` is colored: its class or crop color, a world-space palette area's in
- * its place, and built-up ground blended toward paving. Shared by the draped mesh and the raster.
+ * its place, one tone per mapped paved area, and built-up ground blended toward paving. Shared by
+ * the draped mesh and the raster.
  */
 function landcoverPainter(
   tile: TerrainSemanticTile,
@@ -1121,6 +1193,16 @@ function landcoverPainter(
   );
   const urbanFrom = urban?.from ?? TERRAIN_URBAN_GROUND_COVERAGE.from;
   const urbanFull = Math.max(urbanFrom + 0.01, urban?.full ?? TERRAIN_URBAN_GROUND_COVERAGE.full);
+  const airfield = options.airfieldGround;
+  const airfieldClasses = new Set(airfield?.classes ?? TERRAIN_AIRFIELD_GROUND_CLASSES);
+  // Made on first use: most tiles hold no airfield.
+  let airfieldPaving: TerrainAirfieldPaving | undefined | null = airfield?.paving;
+  const pavingOf = (): TerrainAirfieldPaving | undefined => {
+    if (airfieldPaving === undefined)
+      airfieldPaving =
+        (airfield && terrainAirfieldPaving(tile, context.tileSize, airfield)) ?? null;
+    return airfieldPaving ?? undefined;
+  };
   return (feature) => {
     const appearance = landcoverAppearance(feature);
     const color = feature.cultivation
@@ -1129,13 +1211,14 @@ function landcoverPainter(
     const paint = (
       areas: readonly TerrainLandcoverPaletteArea[] | undefined,
       defaultDetail?: TerrainSemanticMeshOptions['landcoverDetail'],
+      as: string = appearance,
     ) =>
       areas?.map((area) => ({
         bounds: area.bounds,
-        color: landcoverColor(appearance, {
+        color: landcoverColor(as, {
           landcoverColors: { ...options.landcoverColors, ...area.colors },
         }),
-        detail: feature.cultivation ? undefined : (area.detail ?? defaultDetail)?.[appearance],
+        detail: feature.cultivation ? undefined : (area.detail ?? defaultDetail)?.[as],
       }));
     const palettes = paint(options.landcoverPaletteAreas, options.landcoverDetail);
     const nativePalettes = paint(feature.landcoverPaletteAreas);
@@ -1152,11 +1235,74 @@ function landcoverPainter(
       return undefined;
     };
     const ownDetail = feature.cultivation ? undefined : options.landcoverDetail?.[appearance];
+    // One paving tone for the whole mapped area, from its map id; near-neutral colors take it.
+    // Crops and classified cover keep their color, and unmapped ground (no id) stays even.
+    const tone =
+      feature.cultivation !== undefined || feature.evidence === 'classified'
+        ? 1
+        : terrainPavedAreaTone(feature.id);
+    const toned = new THREE.Color();
     const natural =
       (palettes === undefined && nativePalettes === undefined) || feature.cultivation !== undefined
-        ? color
+        ? pavedAreaColor(color, tone, new THREE.Color())
         : (x: number, z: number): THREE.Color =>
-            areaAt(nativePalettes, x, z)?.color ?? areaAt(palettes, x, z)?.color ?? color;
+            pavedAreaColor(
+              areaAt(nativePalettes, x, z)?.color ?? areaAt(palettes, x, z)?.color ?? color,
+              tone,
+              toned,
+            );
+    // Airfield ground: grass, paved by `terrainAirfieldPaving` (see `TerrainAirfieldGround`).
+    const airfieldPaint =
+      airfield !== undefined && feature.cultivation === undefined && airfieldClasses.has(appearance)
+        ? pavingOf()
+        : undefined;
+    if (airfieldPaint !== undefined) {
+      const grass = airfield?.grass ?? 'grass';
+      const grassColor = landcoverColor(grass, options);
+      const grassAreas = paint(options.landcoverPaletteAreas, options.landcoverDetail, grass);
+      const grassNative = paint(feature.landcoverPaletteAreas, undefined, grass);
+      const names = (colors: Readonly<Record<string, string>> | undefined) =>
+        colors !== undefined && Object.hasOwn(colors, appearance);
+      // The paved part is the class's own color where a palette names it, else paving.
+      // Either way it takes the airfield's own tone (`natural` already does).
+      const pavedColor =
+        names(options.landcoverColors) ||
+        options.landcoverPaletteAreas?.some((area) => names(area.colors)) === true ||
+        feature.landcoverPaletteAreas?.some((area) => names(area.colors)) === true
+          ? undefined
+          : pavedAreaColor(
+              new THREE.Color(
+                options.landcoverColors?.pavement ?? DEFAULT_LANDCOVER_COLORS.pavement,
+              ),
+              tone,
+              new THREE.Color(),
+            );
+      const out = new THREE.Color();
+      const grassDetail: [number, number] = [0, 0];
+      const pavedShare = (x: number, z: number): number =>
+        sampleTerrainBuildingCoverage(airfieldPaint, x / context.tileSize, z / context.tileSize);
+      return {
+        colorAt: (x, z) => {
+          const t = pavedShare(x, z);
+          out.copy(
+            areaAt(grassNative, x, z)?.color ?? areaAt(grassAreas, x, z)?.color ?? grassColor,
+          );
+          if (t <= 0) return out;
+          const paved = pavedColor ?? (typeof natural === 'function' ? natural(x, z) : natural);
+          return out.lerp(paved, t);
+        },
+        detailAt(x, z) {
+          const detail =
+            areaAt(grassNative, x, z)?.detail ??
+            areaAt(grassAreas, x, z)?.detail ??
+            options.landcoverDetail?.[grass];
+          const open = 1 - pavedShare(x, z);
+          grassDetail[0] = (detail?.[0] ?? 0) * open;
+          grassDetail[1] = (detail?.[1] ?? 0) * open;
+          return grassDetail;
+        },
+      };
+    }
     // Each feature paints into its own scratch color: both consumers copy it before the next
     // call for this feature, and the boundary blend reads two different features' colors.
     const paved = new THREE.Color();
@@ -1176,13 +1322,17 @@ function landcoverPainter(
               urbanFrom,
               urbanFull,
             );
+    // A mapped area's built-up paving is part of the area and takes its tone; unmapped ground's
+    // (no id) stays the even urban color.
+    const areaUrban =
+      pavedAt === undefined ? urbanColor : pavedAreaColor(urbanColor, tone, new THREE.Color());
     const colorAt =
       pavedAt === undefined
         ? natural
         : (x: number, z: number): THREE.Color => {
             const base = typeof natural === 'function' ? natural(x, z) : natural;
             const t = pavedAt(x, z);
-            return t > 0 ? paved.copy(base).lerp(urbanColor, t) : base;
+            return t > 0 ? paved.copy(base).lerp(areaUrban, t) : base;
           };
     // The feature's one detail pair, refilled on each call (see LandcoverPaint.detailAt).
     const pair: [number, number] = [0, 0];
@@ -1233,7 +1383,13 @@ export function createLandcoverRasterData(
   const colors = landcover.map((feature) => {
     const paint = painter(feature);
     const cultivation = feature.cultivation;
-    if (cultivation !== undefined) return agricultureFarColor(cultivation, new THREE.Color());
+    if (cultivation !== undefined)
+      return agricultureRasterColor(
+        cultivation,
+        context.origin,
+        context.tileSize,
+        context.tileSize / size,
+      );
     const { colorAt, detailAt } = paint;
     const wooded = canopy !== undefined && classMatches(landcoverAppearance(feature), woods);
     // A class without detail, a palette or a canopy keeps one color: resolved once, not per texel.

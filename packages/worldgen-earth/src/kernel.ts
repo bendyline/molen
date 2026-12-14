@@ -32,12 +32,17 @@ export {
 } from './kernel/business-names';
 export { associateBusinesses } from './kernel/businesses';
 export {
+  type ContainerFence,
   type ContainerQuay,
   type ContainerYardOptions,
   type ContainerYards,
+  type ContainerYardsAround,
   containerYards,
+  containerYardsAround,
+  mayHoldContainerYard,
   PORT_LAND_CLASSES,
   tileQuays,
+  tileYardFences,
 } from './kernel/container-yards';
 export type {
   EcologyArea,
@@ -55,7 +60,12 @@ export {
   FLOATING_HOME_STYLE,
   floatingWaterLevel,
 } from './kernel/floating-homes';
-export { buildingLabels, contextLabelAt, landcoverLabel } from './kernel/labels';
+export {
+  buildingLabels,
+  contextLabelAt,
+  isLandcoverDesignation,
+  landcoverLabel,
+} from './kernel/labels';
 export type { LandSiteOptions } from './kernel/land-sites';
 export { LAND_SITE_COLORS, landSiteProps, prepareLandSites } from './kernel/land-sites';
 export type { MapOverrideStructureOptions } from './kernel/map-override-structures';
@@ -306,6 +316,7 @@ export {
   generateWorldgenTileSteps,
   tileGroundSampler,
 } from './kernel/tile-generate';
+export { paintsGrass } from './kernel/turf';
 export type { WildlifeRangeResolver, WildlifeRangesDoc } from './kernel/wildlife-ranges';
 export { createWildlifeRangeResolver, wildlifeRangesSchema } from './kernel/wildlife-ranges';
 export type {

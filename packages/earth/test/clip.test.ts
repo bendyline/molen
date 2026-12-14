@@ -9,6 +9,7 @@ import {
 } from '@bendyline/molen-kernel/world';
 import { describe, expect, it } from 'vitest';
 import { blendCamera, type EarthClipCamera } from '../src/client/clip';
+import { decodeEarthClip, encodeEarthClip } from '../src/client/clip-file';
 import { createEarthRecorder, type EarthRecorder } from '../src/client/clip-recorder';
 
 const Speedo = defineComponent<{ speed: number }>('speedo');
@@ -295,6 +296,107 @@ describe('Earth recorder', () => {
     world.step();
     world.step();
     expect(recorder.snapshot()).toBeUndefined();
+  });
+
+  it('keeps a marked span past the window, and lets the window trim once released', () => {
+    const world = earthWorld();
+    const recorder = createEarthRecorder({ seconds: 3 });
+    recorder.attach(world, FRAME);
+    play(world, recorder, 2);
+    const span = recorder.mark();
+    expect(span.whole).toBe(true);
+    play(world, recorder, 8);
+    // Ten seconds held: two before the window would have trimmed, then the span's eight.
+    expect(span.seconds).toBeCloseTo(8, 1);
+    expect(recorder.seconds).toBeGreaterThanOrEqual(8);
+    const clip = span.snapshot();
+    expect(clip?.duration).toBeCloseTo(8, 1);
+    // The span's clip ends on the world's last state and starts at the mark.
+    const passive = new World({ tickRate: 60 });
+    clip?.apply(clip.duration, passive);
+    expect(passive.get('player', Transform)).toBe(world.get('player', Transform));
+    span.release();
+    expect(span.snapshot()).toBeUndefined();
+    play(world, recorder, 1);
+    expect(recorder.seconds).toBeLessThanOrEqual(4);
+  });
+
+  it('cuts a span that passes the byte cap, rather than the page', () => {
+    const world = earthWorld();
+    for (let i = 0; i < 200; i++) {
+      world.spawnRaw(
+        { ambientAgent: agent({ seed: i }), transform: { pos: [i, 0, 0], rot: [0, 0, 0, 1] } },
+        `crowd-${i}`,
+      );
+    }
+    const recorder = createEarthRecorder({ seconds: 60, maxBytes: 1024 * 1024 });
+    recorder.attach(world, FRAME);
+    const span = recorder.mark();
+    play(world, recorder, 20);
+    expect(span.whole).toBe(false);
+    expect(span.lost).toBe('bytes');
+    expect(span.snapshot()).toBeUndefined();
+    expect(recorder.bytes).toBeLessThanOrEqual(1024 * 1024);
+  });
+
+  it('ends a span when the recording starts again or stops', () => {
+    const world = earthWorld();
+    const recorder = createEarthRecorder();
+    recorder.attach(world, FRAME);
+    play(world, recorder, 1);
+    const span = recorder.mark();
+    play(world, recorder, 1);
+    recorder.attach(earthWorld(), FRAME);
+    expect(span.lost).toBe('restart');
+    const later = recorder.mark();
+    recorder.detach();
+    expect(later.lost).toBe('detached');
+    // Marked while nothing is attached: never whole.
+    expect(recorder.mark().whole).toBe(false);
+  });
+
+  it('writes a clip to bytes and reads it back, answering as before', () => {
+    const world = earthWorld();
+    const recorder = createEarthRecorder();
+    recorder.attach(world, FRAME);
+    play(world, recorder, 2, 60);
+    const clip = recorder.snapshot();
+    if (clip === undefined) throw new Error('no clip');
+    const bytes = encodeEarthClip(clip);
+    expect(new TextDecoder().decode(bytes.subarray(0, 8))).toBe('MOLENCLP');
+    const back = decodeEarthClip(bytes);
+    expect(back.format).toBe(clip.format);
+    expect(back.duration).toBeCloseTo(clip.duration, 9);
+    expect(back.sampleRate).toBe(clip.sampleRate);
+    expect(back.frame).toEqual(clip.frame);
+    expect(back.cuts).toEqual(clip.cuts);
+    expect(back.events(0, back.duration)).toEqual(clip.events(0, clip.duration));
+    const a = new World({ tickRate: 60, devFreeze: false });
+    const b = new World({ tickRate: 60, devFreeze: false });
+    for (const t of [0, 0.5, 1, 1.4, clip.duration]) {
+      clip.apply(t, a);
+      back.apply(t, b);
+      expect(back.tickAt(t)).toBe(clip.tickAt(t));
+      expect(b.get('player', Transform)).toEqual(a.get('player', Transform));
+      expect(b.get('amb-car', Transform)).toEqual(a.get('amb-car', Transform));
+      expect(b.exists('amb-ped')).toBe(a.exists('amb-ped'));
+      expect(back.camera(t)).toEqual(clip.camera(t));
+      expect(back.figures(t)).toEqual(clip.figures(t));
+      expect(back.environment(t)).toEqual(clip.environment(t));
+      expect(back.entitiesAt(t)).toEqual(clip.entitiesAt(t));
+    }
+    // An object shared across ticks is one object again (the weather never changes).
+    expect(back.get('earth-weather', 'weather', 0)).toBe(back.get('earth-weather', 'weather', 1));
+    // And it is read again from bytes alone: another copy, not the original objects.
+    expect(back.get('player', 'transform', 1)).not.toBe(clip.get('player', 'transform', 1));
+    expect(() => decodeEarthClip(new Uint8Array(32))).toThrow(/Not a molen clip file/);
+  });
+
+  it('keeps windows up to five minutes', () => {
+    const recorder = createEarthRecorder({ seconds: 600 });
+    expect(recorder.window).toBe(300);
+    recorder.setWindow(240);
+    expect(recorder.window).toBe(240);
   });
 });
 

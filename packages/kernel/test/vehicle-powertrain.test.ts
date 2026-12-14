@@ -9,12 +9,15 @@ import {
   installVehicles,
   mountEntity,
   powertrainWheelForce,
+  roughGroundDrag,
   stepVehicle,
+  surfaceWheelScale,
   VEHICLE_SURFACES,
   type VehicleEnvironment,
   type VehicleInputData,
   VehicleState,
   type VehicleStateData,
+  type VehicleSurface,
   vehicleMounts,
   vehicleSurface,
 } from '../src/vehicles';
@@ -25,6 +28,8 @@ const sedan = molenVehicle('molen.entities.vehicle.sedan').spec;
 const coupe = molenVehicle('molen.entities.vehicle.sports_coupe').spec;
 const electric = molenVehicle('molen.entities.vehicle.tesla_model_3_2025').spec;
 const offroad = molenVehicle('molen.entities.vehicle.offroad').spec;
+const skateboard = molenVehicle('molen.entities.cycle.skateboard').spec;
+const bicycle = molenVehicle('molen.entities.cycle.city_bicycle').spec;
 const flat: VehicleEnvironment = { groundHeight: () => 0 };
 type Drive = { transform: TransformData; state: VehicleStateData };
 const rolling = (speed: number): Drive => ({
@@ -360,7 +365,14 @@ describe('road surfaces', () => {
   it('stops longer, coasts shorter and shakes on grass', () => {
     const road = stopping(sedan, flat);
     expect(stopping(sedan, on('asphalt'))).toBeCloseTo(road, 6);
-    expect(stopping(sedan, on('grass'))).toBeGreaterThan(road * 1.5);
+    // The tires grip grass about half as well; its bumps take some of the speed themselves, more
+    // the faster the car goes (roughGroundDrag), so from 25 m/s it is not half again as far.
+    expect(stopping(sedan, on('grass'))).toBeGreaterThan(road * 1.2);
+    const smooth: VehicleEnvironment = {
+      ...flat,
+      surface: () => ({ ...VEHICLE_SURFACES.grass, roughness: 0 }) as VehicleSurface,
+    };
+    expect(stopping(sedan, smooth)).toBeGreaterThan(road * 1.5);
     expect(stopping(sedan, on('snow'))).toBeGreaterThan(stopping(sedan, on('grass')));
     const coast = (env: VehicleEnvironment): Drive => drive(3, coasting, rolling(15), { env });
     expect(coast(on('grass')).state.speed).toBeLessThan(coast(flat).state.speed - 1);
@@ -384,5 +396,73 @@ describe('road surfaces', () => {
     expect(stopping(offroad, on('mud'))).toBeLessThan(stopping(road, on('mud')) * 0.9);
     // On pavement the tread makes no difference.
     expect(stopping(offroad, flat)).toBeCloseTo(stopping(road, flat), 6);
+  });
+
+  /** km/h after a minute flat out from rest. */
+  const flatOut = (spec: VehicleSpec, env: VehicleEnvironment): number =>
+    drive(60, floored, rolling(0), { spec, env }).state.speed * 3.6;
+
+  it('holds a car well under its road speed off the road, rougher ground lower', () => {
+    const road = flatOut(sedan, flat);
+    expect(road).toBeGreaterThan(200);
+    const lawn = flatOut(sedan, on('lawn'));
+    const dirt = flatOut(sedan, on('dirt'));
+    const grass = flatOut(sedan, on('grass'));
+    const forest = flatOut(sedan, on('leaves'));
+    const field = flatOut(sedan, on('field'));
+    // Mown turf and a dirt track still let a car get along; a meadow holds it to a country
+    // road's pace, and a forest floor or a ploughed field to a crawl.
+    expect(dirt).toBeLessThan(110);
+    expect(lawn).toBeLessThan(110);
+    expect(grass).toBeGreaterThan(55);
+    expect(grass).toBeLessThan(85);
+    expect(grass).toBeLessThan(Math.min(lawn, dirt) - 15);
+    expect(forest).toBeLessThan(grass - 15);
+    expect(field).toBeLessThan(grass - 15);
+    expect(field).toBeGreaterThan(15);
+    // Cobbles shave speed rather than cap it.
+    expect(flatOut(sedan, on('stone'))).toBeGreaterThan(110);
+  });
+
+  it('spares a vehicle built for the rough', () => {
+    const road: VehicleSpec = { ...offroad };
+    delete road.looseSurfaceGrip;
+    for (const kind of ['grass', 'leaves', 'field']) {
+      const built = flatOut(offroad, on(kind));
+      expect(built).toBeGreaterThan(flatOut(road, on(kind)) + 10);
+      expect(built).toBeGreaterThan(flatOut(sedan, on(kind)) + 15);
+    }
+  });
+
+  it('costs nothing at a crawl and grows with the speed and the bumps', () => {
+    const drag = roughGroundDrag(VEHICLE_SURFACES.grass?.roughness ?? 0, sedan);
+    expect(drag).toBeGreaterThan(0.1);
+    expect(roughGroundDrag(0, sedan)).toBe(0);
+    // Twice the roughness, four times the drag: the springs' work goes as the bumps squared.
+    expect(roughGroundDrag(0.6, sedan)).toBeCloseTo(4 * roughGroundDrag(0.3, sedan), 9);
+    expect(roughGroundDrag(0.6, offroad)).toBeLessThan(roughGroundDrag(0.6, sedan) * 0.7);
+    expect(roughGroundDrag(0.6, { ...sedan, runners: { friction: 0.05, pushSpeed: 4 } })).toBe(0);
+    // A car rolled onto grass at walking pace comes to rest nearly where the soft ground alone
+    // would stop it: the bumps take under a fifth of the way.
+    const smooth: VehicleEnvironment = {
+      ...flat,
+      surface: () => ({ ...VEHICLE_SURFACES.grass, roughness: 0 }) as VehicleSurface,
+    };
+    const rolled = (env: VehicleEnvironment): number =>
+      drive(5, coasting, rolling(1), { env }).transform.pos[2];
+    expect(rolled(on('grass'))).toBeGreaterThan(rolled(smooth) * 0.8);
+    expect(rolled(on('grass'))).toBeLessThan(rolled(smooth));
+  });
+
+  it('stops small wheels in soft ground that a car rolls through', () => {
+    expect(surfaceWheelScale(sedan.wheelRadius)).toBeCloseTo(1, 1);
+    expect(surfaceWheelScale(skateboard.wheelRadius)).toBe(3);
+    expect(surfaceWheelScale(0.6)).toBe(0.8);
+    expect(flatOut(skateboard, flat)).toBeGreaterThan(18);
+    expect(flatOut(skateboard, on('grass'))).toBeLessThan(2);
+    expect(flatOut(skateboard, on('gravel'))).toBeLessThan(4);
+    // A bicycle's tires are a car's size: slower on grass, but it rides.
+    expect(flatOut(bicycle, on('grass'))).toBeGreaterThan(10);
+    expect(flatOut(bicycle, on('grass'))).toBeLessThan(flatOut(bicycle, flat) - 5);
   });
 });

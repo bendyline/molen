@@ -118,6 +118,14 @@ describe('replay subjects', () => {
     const body = walker([10, 0, 0], true);
     expect(playbackFigureViews([body], [10, 1.6, 0])[0]?.hidden).toBe(true);
     expect(playbackFigureViews([body], [0, 3, 0])[0]?.hidden).toBe(false);
+    // Drawn where it was recorded (a chase view), still not from inside its head: a seat shot.
+    const shown = walker([10, 0, 0], false);
+    expect(playbackFigureViews([shown], [10, 1.6, 0])[0]?.hidden).toBe(true);
+    const outside = [shown];
+    expect(playbackFigureViews(outside, [0, 3, 0])).toBe(outside);
+    // A seated pilot, anchored at the eye the seat shot looks from.
+    const pilot: WalkerView = { ...shown, anchor: 'eye', mode: 'sit', pos: [3, 2.3, -0.5] };
+    expect(playbackFigureViews([pilot], [3, 2.3, -0.5])[0]?.hidden).toBe(true);
   });
 });
 
@@ -160,7 +168,7 @@ describe('replay cameras', () => {
     expect((at('front', 1)?.position[0] ?? 0) - x).toBeGreaterThan(3);
     const orbit = at('orbit', 1);
     expect(Math.hypot((orbit?.position[0] ?? 0) - x, orbit?.position[2] ?? 0)).toBeGreaterThan(5);
-    // The cockpit lens is the live one's (0.75×: wider than 60°).
+    // The cockpit lens is the live one's (0.85×: wider than 60°).
     expect(seat?.fov).toBeGreaterThan(60);
   });
 

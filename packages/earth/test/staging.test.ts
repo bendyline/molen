@@ -561,3 +561,101 @@ describe('the staging player', () => {
     stage.dispose();
   });
 });
+
+describe('directed scenes', () => {
+  const FROM = { latitude: 47.5, longitude: -122.3, altitude: 2 };
+  const LOOK = { latitude: 47.5001, longitude: -122.3 };
+
+  it('takes the camera from the host each frame, holds the player, draws the viewer, and ends', async () => {
+    const { host, ended } = fakeHost();
+    const stage = new EarthStage(host);
+    const times: number[] = [];
+    const direction = stage.direct({
+      camera: (now) => {
+        times.push(now);
+        return { from: FROM, look: LOOK, fov: 32 };
+      },
+    });
+    expect(stage.directing).toBe(true);
+    expect(stage.holding).toBe(true);
+    expect(stage.showsViewer).toBe(true);
+    // Filmed without the host's pins unless it asks for them.
+    expect(stage.showsMarkers).toBe(false);
+    const walk = { ...idleNavigationInput(), move: { forward: 1, right: 0, up: 0 }, view: 1 };
+    // Held, and not skippable by default: a host has its own Skip.
+    expect(stage.input(walk).move.forward).toBe(0);
+    expect(direction.active).toBe(true);
+    const pose = stage.frame({ now: 1234, camera: [0, 0, 0], night: 0 });
+    expect(times).toEqual([1234]);
+    // Over the ground (100) by its altitude; the look point at a person's eyes.
+    expect(pose?.position[1]).toBeCloseTo(102, 6);
+    expect(pose?.lookAt[1]).toBeCloseTo(101.7, 6);
+    expect(pose?.fov).toBe(32);
+    direction.end();
+    await expect(direction.finished).resolves.toBe('ended');
+    expect(stage.directing).toBe(false);
+    expect(stage.showsViewer).toBe(false);
+    expect(stage.showsMarkers).toBe(true);
+    expect(stage.frame({ now: 1300, camera: [0, 0, 0], night: 0 })).toBeUndefined();
+    expect(stage.input(walk).move.forward).toBe(1);
+    expect(ended()).toBe(1);
+    stage.dispose();
+  });
+
+  it('skips on a key only when skippable, leaves a free player alone, and yields to a sequence', async () => {
+    const { host } = fakeHost();
+    const stage = new EarthStage(host);
+    const press = { ...idleNavigationInput(), interact: 1 };
+    const skippable = stage.direct({ camera: () => ({ from: FROM, look: LOOK }), skippable: true });
+    stage.input(press);
+    await expect(skippable.finished).resolves.toBe('skipped');
+    const free = stage.direct({ camera: () => undefined, player: 'free', showViewer: false });
+    expect(stage.holding).toBe(false);
+    expect(stage.showsViewer).toBe(false);
+    expect(
+      stage.input({ ...idleNavigationInput(), move: { forward: 1, right: 0, up: 0 } }).move.forward,
+    ).toBe(1);
+    // No camera from the host this frame: the view's own shows.
+    expect(stage.frame({ now: 0, camera: [0, 0, 0], night: 0 })).toBeUndefined();
+    const playback = stage.play(sequence());
+    await expect(free.finished).resolves.toBe('cancelled');
+    // And a direction cancels a sequence.
+    const next = stage.direct({ camera: () => ({ from: FROM, look: LOOK }) });
+    await expect(playback.finished).resolves.toBe('cancelled');
+    stage.dispose();
+    await expect(next.finished).resolves.toBe('cancelled');
+  });
+
+  it('prepares shots until their ground has streamed, or the allowance runs out', async () => {
+    vi.useFakeTimers();
+    // Ground that has not streamed (fakeHost's ground: undefined falls back to its default).
+    const base = fakeHost().host;
+    const unloaded = flatFrame();
+    const stage = new EarthStage({
+      ...base,
+      scene: () => ({
+        key: {},
+        root: new THREE.Group(),
+        toWorld: unloaded.toWorld,
+        groundHeight: () => undefined,
+      }),
+    });
+    let done = false;
+    void stage.prepareShots([{ from: FROM, look: LOOK }], { timeoutMs: 2_000 }).then(() => {
+      done = true;
+    });
+    // Their cameras feed the stream's look-ahead meanwhile.
+    expect(stage.preloadPoses()).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(1_100);
+    expect(done).toBe(true);
+    expect(stage.preloadPoses()).toHaveLength(0);
+    stage.dispose();
+    const ready = new EarthStage(fakeHost().host);
+    const prepared = ready.prepareShots([{ from: FROM, look: LOOK }]);
+    await vi.advanceTimersByTimeAsync(200);
+    await expect(prepared).resolves.toBeUndefined();
+    ready.dispose();
+  });
+});

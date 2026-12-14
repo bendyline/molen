@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:6ba48bb37751cee070ddd5679a3c6c7f94710db77d5d806f5f0b8aebd6004f7f",
-  "sourceHash": "sha256:c2142ace3f7c121796c1e8d7f0215fcdf528d8bdadf9c4848bafbcd9d2d5d9fa",
+  "hash": "sha256:1a2fbf9efd8ca6dc485399ec92cb6cc0c5a0a268ddee93443666fa9ff19eb506",
+  "sourceHash": "sha256:494f278ac546767583450491dc6bb8c3318d1ee2e1a0b04bbb941c5479235520",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 60941,
-    "vertices": 51606,
-    "meshes": 168,
-    "primitives": 168,
-    "materials": 43,
+    "triangles": 61717,
+    "vertices": 53166,
+    "meshes": 172,
+    "primitives": 172,
+    "materials": 46,
     "textures": 11,
     "animations": 0,
-    "sizeBytes": 1842516
+    "sizeBytes": 1885524
   },
   "nodes": [
     {
@@ -447,11 +447,11 @@
     },
     {
       "name": "A400-cabin-A400-panel",
-      "triangles": 98
+      "triangles": 122
     },
     {
       "name": "A400-cabin-A400-trim",
-      "triangles": 1252
+      "triangles": 1384
     },
     {
       "name": "A400-cabin-A400-instrument-black",
@@ -459,7 +459,7 @@
     },
     {
       "name": "A400-cabin-A400-alloy",
-      "triangles": 672
+      "triangles": 780
     },
     {
       "name": "A400-cabin-detail-alloy",
@@ -923,6 +923,36 @@
       "name": "flight-control-legend",
       "slots": [
         "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-edge",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-inset-rubber",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-finish-satin",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -3891,29 +3921,29 @@
       {
         "node": "A400-cabin-A400-trim",
         "points": [
-          -1.4999,
-          2.2099,
+          -1.55,
+          2.2101,
           14.325,
-          -1.4999,
-          2.2099,
+          -1.55,
+          2.2101,
           19.616,
-          -1.4999,
-          5.8751,
+          -1.55,
+          6.1374,
           14.325,
-          -1.4999,
-          5.8751,
+          -1.55,
+          6.1374,
           19.616,
-          1.4999,
-          2.2099,
+          1.55,
+          2.2101,
           14.325,
-          1.4999,
-          2.2099,
+          1.55,
+          2.2101,
           19.616,
-          1.4999,
-          5.8751,
+          1.55,
+          6.1374,
           14.325,
-          1.4999,
-          5.8751,
+          1.55,
+          6.1374,
           19.616
         ]
       },
@@ -3949,30 +3979,30 @@
       {
         "node": "A400-cabin-A400-alloy",
         "points": [
-          -1.18,
-          4.15,
-          18.325,
-          -1.18,
-          4.15,
-          19.587,
-          -1.18,
+          -1.52,
+          2.1642,
+          14.3882,
+          -1.52,
+          2.1642,
+          19.6425,
+          -1.52,
           5.013,
-          18.325,
-          -1.18,
+          14.3882,
+          -1.52,
           5.013,
-          19.587,
+          19.6425,
           1.18,
-          4.15,
-          18.325,
+          2.1642,
+          14.3882,
           1.18,
-          4.15,
-          19.587,
-          1.18,
-          5.013,
-          18.325,
+          2.1642,
+          19.6425,
           1.18,
           5.013,
-          19.587
+          14.3882,
+          1.18,
+          5.013,
+          19.6425
         ]
       },
       {

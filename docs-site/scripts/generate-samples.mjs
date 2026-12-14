@@ -107,6 +107,24 @@ const SAMPLES = [
     guides: [['Figures', '/guide/figures']],
   },
   {
+    dir: 'set-piece',
+    title: 'Set piece',
+    kind: 'capability',
+    tagline: 'A crew chief welcomes the new boss on an apron, cut by the director.',
+    body:
+      'A `molen/set-piece@1` document played with `mountSetPiece`: a building with a board, a ' +
+      'sedan and a Cessna from the content packs, two people and a visitor who walks on. Nothing ' +
+      'is timed or placed by hand: the compiler plans who stands where and the director chooses ' +
+      'every shot, from the establishing view to the last one behind the player. Speech bubbles ' +
+      'follow the speakers’ heads; Next, Space or a click moves on and Esc skips.',
+    concepts: ['Set pieces', 'The director', 'Gestures', 'Head anchors for bubbles'],
+    guides: [
+      ['Set pieces', '/guide/set-pieces'],
+      ['Figures', '/guide/figures'],
+      ['Liveries', '/guide/liveries'],
+    ],
+  },
+  {
     dir: 'dioramas',
     title: 'Dioramas',
     kind: 'capability',

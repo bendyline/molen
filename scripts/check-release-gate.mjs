@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// CI is the only gate between main and a release, and everything it checks can be run locally.
+// A release runs the checks a pull request runs, and everything they check can be run locally.
 //
-// The Release and Site workflows repeat none of CI's checks; they require that CI passed the commit
-// (scripts/require-green-ci.mjs). That is sound only while three things hold, and each is a pair of
-// hand-kept lists that drift the moment someone adds a step:
+// The Release workflow calls CI (ci.yml) on the commit it releases and tags nothing until that run
+// passes; neither it nor Site repeats a check of its own. That is sound only while three things
+// hold, and each is a pair of hand-kept lists that drift the moment someone adds a step:
 //
 //   - CI runs every check `pnpm verify` names, so nothing a release relied on went missing;
-//   - Release and Site refuse a commit CI has not passed before they tag, publish or deploy;
+//   - Release calls CI, and the job that tags waits for that call;
 //   - every root script CI, Release and Site run is reachable from `pnpm all`, so a green local
 //     `pnpm all` is a promise that none of them fails on a check you could have run yourself.
 //
@@ -23,12 +23,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WORKFLOWS = '.github/workflows';
 const CI = `${WORKFLOWS}/ci.yml`;
-/** Workflows that act on a commit CI passed, and the command that must come after the gate. */
-const GATED = {
-  [`${WORKFLOWS}/release.yml`]: 'multi-semantic-release',
-  [`${WORKFLOWS}/site.yml`]: 'publish-pack-release.mjs',
-};
-const GATE = 'node scripts/require-green-ci.mjs';
+const RELEASE = `${WORKFLOWS}/release.yml`;
+const SITE = `${WORKFLOWS}/site.yml`;
+/** The command in Release that tags; its job must wait for Release's own CI run. */
+const TAGS = 'multi-semantic-release';
 const ENTRY = 'all';
 const CHECKS = 'verify';
 /** Root scripts that make or publish the GLB bundle rather than check anything. */
@@ -129,9 +127,41 @@ function readWorkflow(path) {
   return { path, text, steps };
 }
 
-const gated = Object.keys(GATED).map(readWorkflow);
+/** A workflow's jobs, by id: each one's text, its id line first. */
+function jobsOf({ text }) {
+  const jobs = new Map();
+  for (const block of (text.split(/^jobs:\s*$/m)[1] ?? '').split(/^(?= {2}[\w-]+:\s*$)/m)) {
+    const id = block.match(/^ {2}([\w-]+):/)?.[1];
+    if (id) jobs.set(id, block);
+  }
+  return jobs;
+}
+
+/** The job ids a job's `needs:` names, in its scalar, flow or block form. */
+function needsOf(job) {
+  const match = job.match(/^ {4}needs:[ \t]*(.*)$/m);
+  if (!match) return [];
+  const value = match[1].trim();
+  if (value.startsWith('['))
+    return value
+      .slice(1, -1)
+      .split(',')
+      .map((id) => id.trim())
+      .filter(Boolean);
+  if (value) return [value];
+  const ids = [];
+  for (const line of job.slice(match.index).split('\n').slice(1)) {
+    const item = line.match(/^\s+- ([\w-]+)\s*$/);
+    if (!item) break;
+    ids.push(item[1]);
+  }
+  return ids;
+}
+
+const release = readWorkflow(RELEASE);
+const site = readWorkflow(SITE);
 const ci = readWorkflow(CI);
-for (const { path, steps } of [...gated, ci]) {
+for (const { path, steps } of [release, site, ci]) {
   if (steps.length === 0) {
     console.error(`check-release-gate: no \`run:\` steps found in ${path}.`);
     process.exit(1);
@@ -143,7 +173,7 @@ const called = [
 ].map(([, path]) => readWorkflow(path));
 
 const reachable = reachableFrom(ENTRY);
-for (const { path, steps } of [...gated, ci, ...called]) {
+for (const { path, steps } of [release, site, ci, ...called]) {
   for (const step of steps) {
     for (const name of scriptsInvokedBy(step)) {
       if (!reachable.has(name) && !ACTIONS.has(name))
@@ -155,13 +185,21 @@ for (const { path, steps } of [...gated, ci, ...called]) {
   }
 }
 
-for (const { path, steps } of gated) {
-  const gate = steps.findIndex((step) => step.includes(GATE));
-  const action = steps.findIndex((step) => step.includes(GATED[path]));
-  if (gate < 0) problems.push(`${path} never runs \`${GATE}\`; CI would not be its gate.`);
-  else if (action < 0) problems.push(`${path} does not run ${GATED[path]}; update this check.`);
-  else if (action < gate) problems.push(`${path} runs ${GATED[path]} before \`${GATE}\`.`);
-}
+// Release checks the commit itself: a job calls CI, and the job that tags waits for it.
+if (!/^\s+workflow_call:/m.test(ci.text))
+  problems.push(`${CI} cannot be called (no \`workflow_call\` trigger), so Release cannot run it.`);
+const jobs = [...jobsOf(release)];
+const checks = jobs.find(([, job]) =>
+  new RegExp(`^\\s+uses: \\./${CI.replaceAll('.', '\\.')}\\s*$`, 'm').test(job),
+)?.[0];
+const tags = jobs.find(([, job]) => job.includes(TAGS));
+if (!checks) problems.push(`${RELEASE} never calls ${CI}; it would release a commit unchecked.`);
+else if (!tags) problems.push(`${RELEASE} does not run ${TAGS}; update this check.`);
+else if (!needsOf(tags[1]).includes(checks))
+  problems.push(
+    `${RELEASE} runs ${TAGS} in job \`${tags[0]}\`, which does not wait for \`${checks}\` ` +
+      `(${CI}): add \`needs: ${checks}\`.`,
+  );
 
 const checked = new Set();
 for (const { steps } of [ci, ...called])
@@ -183,7 +221,6 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `check-release-gate: CI runs all ${required.size} checks of \`pnpm ${CHECKS}\`, ` +
-    `${gated.map(({ path }) => path.split('/').at(-1)).join(' and ')} require green CI, and every ` +
-    `script they run is reachable from \`pnpm ${ENTRY}\`.`,
+  `check-release-gate: CI runs all ${required.size} checks of \`pnpm ${CHECKS}\`, release.yml ` +
+    `runs CI before it tags, and every script the workflows run is reachable from \`pnpm ${ENTRY}\`.`,
 );

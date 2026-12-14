@@ -1,9 +1,63 @@
 import type { TerrainSurfaceColor } from '@bendyline/molen-terrain/client';
-import type { RegionalEnvironment } from '@bendyline/molen-worldgen-earth/kernel';
+import { paintsGrass, type RegionalEnvironment } from '@bendyline/molen-worldgen-earth/kernel';
 import { Color } from 'three';
+
+/** Inspect the profiles beneath a camera without exposing the catalogs or their rule arrays. */
+export function earthRegionalLook(
+  environment: RegionalEnvironment | undefined,
+  x: number,
+  z: number,
+): {
+  architectureProfile: string | undefined;
+  ecologyProfile: string | undefined;
+  agricultureProfile: string | undefined;
+  shoreProfile: string | undefined;
+  wildlifeProfile: string | undefined;
+} {
+  const { architectureProfile, ecologyProfile, agricultureProfile, shoreProfile, wildlifeProfile } =
+    environment?.at(x, z) ?? {};
+  return { architectureProfile, ecologyProfile, agricultureProfile, shoreProfile, wildlifeProfile };
+}
 
 /** Palette cells remembered at once (a few tiles' worth), then forgotten together. */
 const MAX_CELLS = 16_384;
+
+/** Meters a side of the cells `createRegionalGrass` reads one palette for. */
+const GRASS_CELL = 256;
+
+/**
+ * Whether the region paints a land-cover appearance as grass at a point, for the ground under a
+ * wheel (ground-surface.ts `grassAt`): its palette's color for the appearance, else its unmapped
+ * ground's (`open_ground`, the palette's `default`), read as the turf mask reads it
+ * (`paintsGrass`). A temperate town's verges and yards are grass; a desert's are bare. Undefined
+ * without regional ecology, and where none resolves. One palette per 256 m cell: ecoregions
+ * change over kilometres.
+ */
+export function createRegionalGrass(
+  environment: RegionalEnvironment | undefined,
+): ((x: number, z: number, appearance: string) => boolean | undefined) | undefined {
+  if (environment?.hasEcology !== true) return undefined;
+  const cells = new Map<string, Readonly<Record<string, string>> | null>();
+  return (x, z, appearance) => {
+    const cx = Math.floor(x / GRASS_CELL);
+    const cz = Math.floor(z / GRASS_CELL);
+    const key = `${cx},${cz}`;
+    let palette = cells.get(key);
+    if (palette === undefined) {
+      const px = (cx + 0.5) * GRASS_CELL;
+      const pz = (cz + 0.5) * GRASS_CELL;
+      const surface = environment.scatterAt(px, pz)?.surface;
+      palette =
+        surface === undefined || environment.ecology?.resolve(px, pz) === undefined
+          ? null
+          : { open_ground: surface.default, ...surface.colors };
+      if (cells.size >= 1024) cells.clear();
+      cells.set(key, palette);
+    }
+    if (palette === null) return undefined;
+    return paintsGrass(palette[appearance] ?? palette.open_ground);
+  };
+}
 
 /** Coarse ecology also colors bare/distant ground before semantic detail arrives. */
 export function createRegionalGroundColor(

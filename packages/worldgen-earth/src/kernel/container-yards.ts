@@ -20,10 +20,12 @@
  * inland from the apron (`APRON` deep, where the cranes stand) slot by slot: a mapped way or
  * building is a lane, `SLOTS` boxes without one are followed by a lane of the yard's own, and the
  * row ends at a public road (the terminal's fence) or past a stretch that is not yard. So blocks
- * fill the ground between the yard's own mapped ways. Each stack is one tinted `builtin:box` (a
- * block's level, 2-4 high, one up or down for three in ten; 40 ft or a pair of 20 ft) in one of a
- * dozen weathered line colors, so a block reads as a terminal's colored stripes from the air and
- * as walls of boxes from a truck lane. Cranes stand every `CRANE_PITCH` along a quay where the
+ * fill the ground between the yard's own mapped ways. Each stack is one tinted
+ * `builtin:box.containers` (a block's level, 2-4 high, one up or down for three in ten; 40 ft or a
+ * pair of 20 ft) in one of a dozen weathered line colors, so a block reads as a terminal's
+ * colored stripes from the air; worldgen's container-stacks.ts draws its tiers, rails, corner
+ * posts, doors and a paint per tier below the top, so from a truck lane it reads as containers
+ * rather than walls of color. Cranes stand every `CRANE_PITCH` along a quay where the
  * tile's own ground behind them is yard: a portal straddling the apron and a boom reaching
  * `CRANE_OUTREACH` over the water, all of `builtin:box` beams in one livery per stretch of quay
  * (placements lifted with `ModelPlacementRequest.lift`).
@@ -34,6 +36,15 @@
  * same rows, and every stack, crane and beam belongs to the tile its base (a crane's: its foot on
  * the quay) is in. A seed re-rolls fill, heights, colors and liveries.
  *
+ * Quays across a tile edge: a tile finds quays in its own water, which reaches only the source's
+ * clip buffer past its edges (about 15 m), so the yard behind a quay in the next tile had none.
+ * A host passes what the tiles around tell (`around`, `containerYardsAround`: each neighbour's own
+ * `tileQuays` and the public roads of `tileYardFences`, moved into this tile's frame), gathered
+ * only for a tile that may hold yard (`mayHoldContainerYard`). The quays are the very ones the
+ * neighbour lays its yard from, so its blocks carry on across the edge on the same lattice, and a
+ * walk inland from one ends at the terminal's fence even where that road lies wholly in the
+ * neighbour (Shinagawa's runs 20 m inside its tile, past the 15 m buffer the next tile sees).
+ *
  * Related files: land-sites.ts (golf courses and cemeteries, the same kind of layout),
  * semantic-adapter.ts (the caller; the blocks keep plants off as scatter exclusions), terrain's
  * building-coverage.ts (the evidence read over land), built-up-gate.ts (the same evidence for
@@ -42,8 +53,16 @@
  * Gotchas:
  * - The finest level only; coarser tiles draw a terminal as its paved ground.
  * - Boxes are drawn, not solid: a walker passes through containers and crane legs.
- * - A quay is found from the tile's own water polygons. A terminal whose quay lies wholly in a
- *   neighbouring tile beyond the clip buffer has no quay here, so its yard is left paved.
+ * - A quay is found from the tile's own water polygons, plus `around` when the host passes it.
+ *   Without it, a terminal whose quay lies wholly in a neighbouring tile beyond the clip buffer
+ *   has no quay here, so its yard is left paved. A quay two tiles away (past the eight around)
+ *   is never read: a yard reaches `YARD_REACH`, which a zoom-15 tile spans up to about 68 degrees
+ *   of latitude (Narvik's quays would need two).
+ * - Across the edge a tile knows a neighbour's quays and public roads, not its land use, buildings
+ *   or evidence: a walk from a neighbour's quay crosses that tile's ground as yard by this tile's
+ *   edge evidence (clamped) until a fence, so its rows enter this tile in the lattice's phase, and
+ *   a block straddling the edge may meet the neighbour's rows a few meters off where the
+ *   neighbour shifted them round its own buildings.
  * - A tile whose quay direction rounds to the other side of an `ANGLE_STEP` boundary from its
  *   neighbour's (rare: the two read the same shore within a few hundredths of a degree) draws its
  *   blocks on a lattice turned by one step; the seam is a lane, not an overlap of stacks.
@@ -59,6 +78,7 @@ import {
   type TerrainLandcoverFeature,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
+  type TerrainTransportationFeature,
   terrainBuildingCoverage,
   terrainUrbanGroundCoverage,
   WEB_MERCATOR_EARTH_RADIUS_METERS,
@@ -80,6 +100,27 @@ export interface ContainerYardOptions {
   seed?: number;
   /** Most container stacks a tile draws (never more than `MOST_STACKS`); past it whole blocks stay bare. */
   maxStacks?: number;
+  /**
+   * What the tiles around this one tell its yards, in this tile's frame (`containerYardsAround`):
+   * their quays, so yard here whose quay lies in a neighbouring tile is laid out too, on the
+   * lattice that tile lays its own blocks on, and their public roads, which end a yard as this
+   * tile's own do. Without it a wide terminal stops at the tile edge beyond its quay.
+   */
+  around?: ContainerYardsAround;
+}
+
+/** A public road's segment from a neighbouring tile, in a tile's local meters: a yard ends there. */
+export interface ContainerFence {
+  a: Vec2;
+  b: Vec2;
+  /** Half the road's width and the clearance kept from it, local units. */
+  clear: number;
+}
+
+/** What the tiles around a tile tell its container yards (see `ContainerYardOptions.around`). */
+export interface ContainerYardsAround {
+  quays: readonly ContainerQuay[];
+  fences: readonly ContainerFence[];
 }
 
 export interface ContainerYards {
@@ -264,6 +305,9 @@ const cover = (polygon: TerrainSemanticPolygon): Cover => ({
   bounds: polygonBounds(polygon),
 });
 
+const isPublicRoad = (road: TerrainTransportationFeature): boolean =>
+  PUBLIC_ROADS.has(road.class) || (road.subclass !== undefined && PUBLIC_ROADS.has(road.subclass));
+
 const isPort = (feature: TerrainLandcoverFeature): boolean =>
   PORT_LAND_CLASSES.includes(feature.class) ||
   (feature.subclass !== undefined && PORT_LAND_CLASSES.includes(feature.subclass));
@@ -291,7 +335,10 @@ const tiersOf = (value: number, mean: number): number => {
  * The quays of a tile: straight edges of its large water polygons with water at least
  * `QUAY_DEPTH` out, in tile-local meters, with the lattice each one lays its yard on.
  */
-export function tileQuays(tile: TerrainSemanticTile, geom: TileGeometry): ContainerQuay[] {
+export function tileQuays(
+  tile: Pick<TerrainSemanticTile, 'water'>,
+  geom: TileGeometry,
+): ContainerQuay[] {
   const { size, metersPerUnit: scale } = geom;
   const unit = groundUnit(geom);
   const water: Cover[] = [];
@@ -420,6 +467,84 @@ export function tileQuays(tile: TerrainSemanticTile, geom: TileGeometry): Contai
   return quays;
 }
 
+/**
+ * Whether a tile may hold container yard at all: ground it names a port, or built-up evidence
+ * of at least `YARD_EVIDENCE` somewhere in it. A cheap test (no footprints read) for a host
+ * deciding whether to gather what the tiles around it tell (`containerYardsAround`).
+ */
+export function mayHoldContainerYard(tile: TerrainSemanticTile): boolean {
+  if (tile.landcover.some(isPort)) return true;
+  return tile.builtUp?.values.some((value) => value >= YARD_EVIDENCE) === true;
+}
+
+/**
+ * The public roads of a tile (`PUBLIC_ROADS`, not tunnels or bridges), as segments in its local
+ * meters with the clearance a yard keeps from them: what a neighbouring tile's yard ends at
+ * (`containerYardsAround`).
+ */
+export function tileYardFences(
+  tile: Pick<TerrainSemanticTile, 'transportation'>,
+  geom: TileGeometry,
+): ContainerFence[] {
+  const { size } = geom;
+  const unit = groundUnit(geom);
+  const fences: ContainerFence[] = [];
+  for (const road of tile.transportation) {
+    if (road.tunnel || road.bridge || !isPublicRoad(road)) continue;
+    const clear = (roadWidth(road.class, road.width) / 2 + ROAD_CLEAR) * unit;
+    for (const line of road.lines)
+      for (let k = 1; k < line.length; k++)
+        fences.push({
+          a: [(line[k - 1] as Vec2)[0] * size, (line[k - 1] as Vec2)[1] * size],
+          b: [(line[k] as Vec2)[0] * size, (line[k] as Vec2)[1] * size],
+          clear,
+        });
+  }
+  return fences;
+}
+
+/**
+ * What the tiles around a tile tell its yards, in its frame, or undefined when no quay of theirs
+ * reaches it. Each neighbour's quays are its own `tileQuays` (what that tile lays its yard from,
+ * on the same lattice) and its fences its own `tileYardFences`, moved by the offset between the
+ * two tiles' corners; a quay is kept when its yard (`YARD_REACH`) can reach the tile, a fence
+ * when it lies within that reach of it. Pass the result to `containerYards` as `around`.
+ */
+export function containerYardsAround(
+  geom: TileGeometry,
+  neighbours: ReadonlyArray<{
+    geom: TileGeometry;
+    quays: readonly ContainerQuay[];
+    fences: readonly ContainerFence[];
+  }>,
+): ContainerYardsAround | undefined {
+  const reach = (YARD_REACH + 40) * groundUnit(geom);
+  const near = (a: Vec2, b: Vec2): boolean =>
+    Math.max(a[0], b[0]) >= -reach &&
+    Math.min(a[0], b[0]) <= geom.size + reach &&
+    Math.max(a[1], b[1]) >= -reach &&
+    Math.min(a[1], b[1]) <= geom.size + reach;
+  const quays: ContainerQuay[] = [];
+  const fences: ContainerFence[] = [];
+  for (const neighbour of neighbours) {
+    const dx = neighbour.geom.originX - geom.originX,
+      dz = neighbour.geom.originZ - geom.originZ;
+    if (dx === 0 && dz === 0) continue;
+    const move = (point: Vec2): Vec2 => [point[0] + dx, point[1] + dz];
+    for (const quay of neighbour.quays) {
+      const a = move(quay.a),
+        b = move(quay.b);
+      if (near(a, b)) quays.push({ ...quay, a, b });
+    }
+    for (const fence of neighbour.fences) {
+      const a = move(fence.a),
+        b = move(fence.b);
+      if (near(a, b)) fences.push({ a, b, clear: fence.clear });
+    }
+  }
+  return quays.length > 0 ? { quays, fences } : undefined;
+}
+
 /** World units per ground meter at the tile's middle. */
 function groundUnit(geom: TileGeometry): number {
   const northing =
@@ -446,7 +571,8 @@ export function containerYards(
     0,
     Math.floor(Math.min(MOST_STACKS, options.maxStacks ?? MOST_STACKS)),
   );
-  const quays = tileQuays(tile, geom);
+  // The tile's own quays, then those of the tiles around it that reach its ground.
+  const quays = [...tileQuays(tile, geom), ...(options.around?.quays ?? [])];
   if (quays.length === 0) return none;
   const { size, metersPerUnit: scale } = geom;
   const unit = groundUnit(geom);
@@ -496,11 +622,7 @@ export function containerYards(
           Math.max(a[1], b[1]) + clear,
         ];
         ways.add({ a, b, clear }, box);
-        if (
-          PUBLIC_ROADS.has(road.class) ||
-          (road.subclass !== undefined && PUBLIC_ROADS.has(road.subclass))
-        )
-          publicRoads.add({ a, b, clear }, box);
+        if (isPublicRoad(road)) publicRoads.add({ a, b, clear }, box);
         if (front) {
           const reach = FRONTAGE_REACH * unit;
           frontage.add({ a, b }, [
@@ -512,6 +634,15 @@ export function containerYards(
         }
       }
   }
+  // The neighbours' public roads end a yard here too: a walk inland from a quay across the edge
+  // stops at the terminal's fence as that tile's own does.
+  for (const fence of options.around?.fences ?? [])
+    publicRoads.add(fence, [
+      Math.min(fence.a[0], fence.b[0]) - fence.clear,
+      Math.min(fence.a[1], fence.b[1]) - fence.clear,
+      Math.max(fence.a[0], fence.b[0]) + fence.clear,
+      Math.max(fence.a[1], fence.b[1]) + fence.clear,
+    ]);
   let urban: TerrainBuildingCoverage | undefined;
   let mapped: TerrainBuildingCoverage | undefined;
   const inside = (list: readonly Cover[], u: number, v: number): boolean =>
@@ -646,6 +777,21 @@ export function containerYards(
       // Every row of the column measures inland from the quay line at the column's middle, so its
       // blocks keep one edge.
       const line = acrossAt(alongMid);
+      // A column wholly beyond the tile (most of a neighbour's quay) holds no stack it owns.
+      const reach = line + side * YARD_REACH * k;
+      const corners = [
+        toLocal(column * pitchAlong, line),
+        toLocal((column + 1) * pitchAlong, line),
+        toLocal(column * pitchAlong, reach),
+        toLocal((column + 1) * pitchAlong, reach),
+      ];
+      if (
+        corners.every(([x]) => x < 0) ||
+        corners.every(([x]) => x >= size) ||
+        corners.every(([, z]) => z < 0) ||
+        corners.every(([, z]) => z >= size)
+      )
+        continue;
       let deepest = 0,
         yardSlots = 0,
         fronted = false;
@@ -703,7 +849,9 @@ export function containerYards(
               const offset = pair ? (part === 0 ? -1 : 1) * (BOX_SHORT / 2 + 0.12) * unit : 0;
               requests.push({
                 identity: `port:box:${quay.bin}:${column}:${r}:${slot}${pair ? `:${part}` : ''}`,
-                model: 'builtin:box',
+                // Drawn as containers: tiers, rails, doors, a paint per tier (worldgen's
+                // container-stacks.ts reads the tiers from the box's height over its width).
+                model: 'builtin:box.containers',
                 at: [x + quay.land[0] * offset, z + quay.land[1] * offset],
                 // Local z (the box's length) runs across the quay, toward the land.
                 yaw: -quay.angle,

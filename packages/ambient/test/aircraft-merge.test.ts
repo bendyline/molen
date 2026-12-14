@@ -1,7 +1,28 @@
 import type { AircraftSpec } from '@bendyline/molen-schema';
 import * as THREE from 'three';
-import { describe, expect, it } from 'vitest';
-import { mergeStaticAircraftParts } from '../src/client/aircraft';
+import { describe, expect, it, vi } from 'vitest';
+import { AmbientAircraft, mergeStaticAircraftParts } from '../src/client/aircraft';
+
+it('keeps distant aircraft as proxies until the camera approaches in three dimensions', () => {
+  const aircraft = vi.fn(() => undefined);
+  const fleet = new AmbientAircraft({ aircraft, load: async () => undefined }, new THREE.Group());
+  const live = [
+    {
+      id: 'jet',
+      type: 'liner',
+      pos: [0, 2000, 0],
+      rot: [0, 0, 0, 1],
+      speed: 200,
+      descending: false,
+    },
+  ];
+  fleet.sync(live, 0, { camera: [0, 0, 0], time: 0, night: 0 });
+  expect(aircraft).not.toHaveBeenCalled();
+  expect(fleet.modelled('jet')).toBe(false);
+  fleet.sync(live, 1, { camera: [0, 1000, 0], time: 1, night: 0 });
+  expect(aircraft).toHaveBeenCalledWith('liner');
+  fleet.dispose();
+});
 
 const spec = {
   visual: {

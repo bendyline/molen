@@ -1,6 +1,8 @@
 import {
+  FIGURE_STYLES,
   type FigureDescriptor,
   type FigureLook,
+  type FigureStyle,
   figureFromLook,
   normalizeFigureLook,
   randomFigureLook,
@@ -21,6 +23,11 @@ export interface FigureLookChoice {
 export type FigureLookStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
 const STORAGE_KEY = 'molen.world-explorer.figure';
+
+/** The same style for the initial avatar and the people around it. */
+export function selectedFigureStyle(params: URLSearchParams): FigureStyle | undefined {
+  return FIGURE_STYLES.find((style) => style === params.get('figureStyle'));
+}
 
 /**
  * Whether the viewer has a figure: `?figure=0` leaves it out, and so do frozen captures
@@ -45,12 +52,14 @@ export function initialLook(
   storage: FigureLookStorage | undefined,
 ): FigureLookChoice {
   const seed = params.get('figure');
-  if (seed !== null && seed !== '' && seed !== '0' && seed !== '1')
-    return { look: randomFigureLook(seed), source: 'link' };
-  const saved = savedLook(storage);
-  return saved !== undefined
-    ? { look: saved, source: 'saved' }
-    : { look: randomLook(), source: 'random' };
+  const named = seed !== null && seed !== '' && seed !== '0' && seed !== '1';
+  const saved = named ? undefined : savedLook(storage);
+  const look = named ? randomFigureLook(seed) : (saved ?? randomLook());
+  const style = selectedFigureStyle(params);
+  return {
+    look: style ? { ...look, style } : look,
+    source: named ? 'link' : saved ? 'saved' : 'random',
+  };
 }
 
 function savedLook(storage: FigureLookStorage | undefined): FigureLook | undefined {

@@ -15,7 +15,9 @@
  * narrow its buffer by the same factor and neighbouring tiles still reach the same verdict.
  * Footprints without a source id cannot be matched across copies; each belongs to the descendant
  * holding its center. Descendants the sidecar lacks keep the coarse tile's own buildings in their
- * part of the tile, so coverage fades from detailed to generalized instead of leaving holes.
+ * part of the tile, so coverage fades from detailed to generalized instead of leaving holes. A
+ * descendant that cannot be read (the network, a server error) counts as one the sidecar lacks, and
+ * `onMissing` reports it; failing the whole tile took its land cover and roads with it.
  *
  * A tile two or more levels coarser is drawn as distant massing, a few hundred shells, yet its 16
  * detail tiles would hand it every footprint of 25 km2: 134,000 in central Bogotá, each one
@@ -55,6 +57,9 @@ import {
   terrainSemanticTileContentHash,
 } from './semantic-types';
 
+/** How many levels coarser than the detail level a tile is composed from it, by default. */
+export const TERRAIN_BUILDING_DETAIL_MAX_DEPTH = 2;
+
 export interface TerrainBuildingDetailOptions {
   /** The level the detail sidecar serves (e.g. 15 for Protomaps). */
   level: number;
@@ -76,6 +81,13 @@ export interface TerrainBuildingDetailOptions {
    * largest by footprint x height). `Infinity` keeps every footprint, as before.
    */
   coarseBuildingLimit?: number;
+  /**
+   * A detail tile could not be read. The tiles over it are composed without it, keeping their own
+   * buildings in its part as where the sidecar has no tile, and are not built again by the source:
+   * a host that wants the detail back builds them again later (`createTerrainDetailRefresh`). The
+   * failed read is not kept, so that rebuild reads the detail tile afresh.
+   */
+  onMissing?: (address: TerrainPyramidTileAddress, error: unknown) => void;
 }
 
 /**
@@ -468,7 +480,7 @@ export function createBuildingDetailTerrainSemanticSource(
   options: TerrainBuildingDetailOptions,
 ): TerrainSemanticTileLoader {
   const level = options.level;
-  const maxDepth = options.maxDepth ?? 2;
+  const maxDepth = options.maxDepth ?? TERRAIN_BUILDING_DETAIL_MAX_DEPTH;
   const cacheSize = options.cacheSize ?? 48;
   const coarseLimit = options.coarseBuildingLimit ?? 256;
   if (!(coarseLimit >= 0)) throw new RangeError('coarseBuildingLimit must not be negative');
@@ -520,6 +532,14 @@ export function createBuildingDetailTerrainSemanticSource(
     trim();
     return request;
   };
+  // A detail tile that fails to load is one the sidecar lacks, for this composition: the tile
+  // still draws, with its own buildings there. Failing it whole left its land cover, roads and
+  // trees unbuilt too, as bare ground, since land cover reads the same feature tiles.
+  const detailOrNone = (x: number, z: number): Promise<TerrainSemanticTile | undefined> =>
+    detailTile(x, z).catch((error: unknown) => {
+      options.onMissing?.({ level, x, z }, error);
+      return undefined;
+    });
   return {
     async load(address, signal) {
       const depth = level - address.level;
@@ -529,7 +549,7 @@ export function createBuildingDetailTerrainSemanticSource(
         const from = { level, x: Math.floor(address.x / scale), z: Math.floor(address.z / scale) };
         const [tile, covering] = await Promise.all([
           base.load(address, signal),
-          detailTile(from.x, from.z),
+          detailOrNone(from.x, from.z),
         ]);
         if (signal.aborted) return undefined;
         if (covering === undefined) return tile;
@@ -543,7 +563,7 @@ export function createBuildingDetailTerrainSemanticSource(
         for (let dx = 0; dx < scale; dx++) {
           const x = address.x * scale + dx;
           const z = address.z * scale + dz;
-          requests.push(detailTile(x, z).then((tile) => ({ x, z, tile })));
+          requests.push(detailOrNone(x, z).then((tile) => ({ x, z, tile })));
         }
       }
       const [tile, children] = await Promise.all([

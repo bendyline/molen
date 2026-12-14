@@ -12,9 +12,16 @@ export interface TerrainStreetLight {
   groundLift: number;
   /** A post-top lantern (glowing all round), not a mast arm's downward lens. */
   post?: boolean;
+  /**
+   * The lit head's size, m (across, up, along `yaw`), centred on the lamp, for a fixture that is
+   * not the surface's own (a placed lamp model's lens: molen-worldgen-earth's prop lamps). Absent,
+   * the surface's mast arm or post-top head.
+   */
+  head?: readonly [number, number, number];
 }
 
-const HEAD = new THREE.BoxGeometry(0.48, 0.12, 0.85);
+const HEAD_SIZE = [0.48, 0.12, 0.85] as const;
+const HEAD = new THREE.BoxGeometry(...HEAD_SIZE);
 /** The lens box stretched round a post-top lantern: just proud of its 0.38 m glass. */
 const POST_HEAD_SCALE = new THREE.Vector3(0.42 / 0.48, 0.46 / 0.12, 0.42 / 0.85);
 const UNIT_SCALE = new THREE.Vector3(1, 1, 1);
@@ -54,15 +61,19 @@ export function appendTerrainStreetLights(
   const tint = new THREE.Color(LIGHT_COLOR);
   const rotation = new THREE.Quaternion();
   const matrix = new THREE.Matrix4();
+  const headScale = new THREE.Vector3();
   for (const [i, light] of lights.entries()) {
     rotation.setFromAxisAngle(new THREE.Vector3(0, 1, 0), light.yaw);
+    if (light.head !== undefined)
+      headScale.set(
+        light.head[0] / HEAD_SIZE[0],
+        light.head[1] / HEAD_SIZE[1],
+        light.head[2] / HEAD_SIZE[2],
+      );
+    else headScale.copy(light.post ? POST_HEAD_SCALE : UNIT_SCALE);
     heads.setMatrixAt(
       i,
-      matrix.compose(
-        new THREE.Vector3(light.x, light.y, light.z),
-        rotation,
-        light.post ? POST_HEAD_SCALE : UNIT_SCALE,
-      ),
+      matrix.compose(new THREE.Vector3(light.x, light.y, light.z), rotation, headScale),
     );
     // Several rings, sampled separately, keep the pool soft and seated on sloping roads.
     const start = positions.length / 3;

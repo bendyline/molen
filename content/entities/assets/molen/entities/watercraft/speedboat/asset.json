@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:c9e67cd6b789cc8d972eae7999b0faff7f94c1be0a39712e4440fa4f507f2279",
-  "sourceHash": "sha256:2f854b14889f579a1ad691bfb71352a219b8de5786bd8e02801fd49718143154",
+  "hash": "sha256:28125dc9c809501ef7582e3da542f9455c354bb6a73f53f4348ddbede5d86aa1",
+  "sourceHash": "sha256:af2f6644422a510c81245f7a8cbb9ea0f3d2ec6f5852efe2cc111dfd3e0ca4c3",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 8586,
-    "vertices": 13313,
-    "meshes": 21,
-    "primitives": 21,
-    "materials": 15,
+    "triangles": 8579,
+    "vertices": 13365,
+    "meshes": 22,
+    "primitives": 22,
+    "materials": 16,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 281508
+    "sizeBytes": 283172
   },
   "nodes": [
     {
@@ -99,23 +99,27 @@
     },
     {
       "name": "helm-detail-trim",
-      "triangles": 1096
+      "triangles": 1180
     },
     {
       "name": "helm-instrument-display",
       "triangles": 84
     },
     {
-      "name": "helm-detail-alloy",
-      "triangles": 796
+      "name": "helm-detail-amber",
+      "triangles": 8
     },
     {
       "name": "helm-detail-lettering",
-      "triangles": 742
+      "triangles": 720
     },
     {
       "name": "helm-detail-red",
-      "triangles": 184
+      "triangles": 199
+    },
+    {
+      "name": "helm-detail-alloy",
+      "triangles": 704
     },
     {
       "name": "helm-wheel-trim-detail-trim",
@@ -243,6 +247,14 @@
     },
     {
       "name": "instrument-display",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "detail-amber",
       "slots": [
         "baseColor"
       ],
@@ -717,32 +729,32 @@
         ]
       },
       {
-        "node": "helm-detail-alloy",
+        "node": "helm-detail-amber",
         "points": [
-          0.0805,
-          0.325,
-          -0.7738,
-          0.0805,
-          0.325,
-          -0.04,
-          0.0805,
-          1.2512,
-          -0.7738,
-          0.0805,
-          1.2512,
-          -0.04,
-          0.8007,
-          0.325,
-          -0.7738,
-          0.8007,
-          0.325,
-          -0.04,
-          0.8007,
-          1.2512,
-          -0.7738,
-          0.8007,
-          1.2512,
-          -0.04
+          0.331,
+          1.1697,
+          -0.2051,
+          0.331,
+          1.1697,
+          -0.1314,
+          0.331,
+          1.2573,
+          -0.2051,
+          0.331,
+          1.2573,
+          -0.1314,
+          0.5624,
+          1.1697,
+          -0.2051,
+          0.5624,
+          1.1697,
+          -0.1314,
+          0.5624,
+          1.2573,
+          -0.2051,
+          0.5624,
+          1.2573,
+          -0.1314
         ]
       },
       {
@@ -778,29 +790,58 @@
         "node": "helm-detail-red",
         "points": [
           0.0855,
-          1.122,
-          -0.231,
+          1.1075,
+          -0.4115,
           0.0855,
-          1.122,
+          1.1075,
           -0.1457,
           0.0855,
           1.2231,
-          -0.231,
+          -0.4115,
           0.0855,
           1.2231,
           -0.1457,
           0.7879,
-          1.122,
-          -0.231,
+          1.1075,
+          -0.4115,
           0.7879,
-          1.122,
+          1.1075,
           -0.1457,
           0.7879,
           1.2231,
-          -0.231,
+          -0.4115,
           0.7879,
           1.2231,
           -0.1457
+        ]
+      },
+      {
+        "node": "helm-detail-alloy",
+        "points": [
+          0.0805,
+          0.325,
+          -0.7739,
+          0.0805,
+          0.325,
+          -0.04,
+          0.0805,
+          1.2381,
+          -0.7739,
+          0.0805,
+          1.2381,
+          -0.04,
+          0.8007,
+          0.325,
+          -0.7739,
+          0.8007,
+          0.325,
+          -0.04,
+          0.8007,
+          1.2381,
+          -0.7739,
+          0.8007,
+          1.2381,
+          -0.04
         ]
       },
       {

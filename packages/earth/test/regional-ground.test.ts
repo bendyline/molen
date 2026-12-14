@@ -7,7 +7,7 @@ import {
 } from '@bendyline/molen-worldgen-earth/kernel';
 import { Color } from 'three';
 import { describe, expect, it } from 'vitest';
-import { createRegionalGroundColor } from '../src/client/regional-ground';
+import { createRegionalGrass, createRegionalGroundColor } from '../src/client/regional-ground';
 
 const atlas = JSON.parse(
   await readFile(new URL('../../../content/ecology/ecoregions.json', import.meta.url), 'utf8'),
@@ -19,6 +19,22 @@ const catalog = JSON.parse(
   ),
 ) as RegionalCatalogDoc;
 const environment = createRegionalEnvironment({ atlas, catalogs: [catalog] }, 1);
+
+describe('regional grass under a wheel', () => {
+  it("takes a temperate town's open ground for grass and a desert's for bare earth", () => {
+    expect(createRegionalGrass(undefined)).toBeUndefined();
+    const grassAt = createRegionalGrass(environment);
+    const at = (lon: number, lat: number, appearance: string) => {
+      const [x, z] = wgs84ToWorld(1, lon, lat);
+      return grassAt?.(x, z, appearance);
+    };
+    expect(at(-122.01, 47.568, 'open_ground')).toBe(true);
+    expect(at(-111.094, 32.224, 'open_ground')).toBe(false);
+    // A class the palette does not name reads as its unmapped ground.
+    expect(at(-111.094, 32.224, 'no_such_class')).toBe(false);
+    expect(at(-122.01, 47.568, 'no_such_class')).toBe(true);
+  });
+});
 
 describe('regional bare terrain palette', () => {
   it('uses actual covered desert and forest palettes in linear RGB without depending on height', () => {

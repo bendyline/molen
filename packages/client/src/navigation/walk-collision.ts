@@ -90,6 +90,9 @@ function requireFinite(value: number, name: string, allowZero: boolean): number 
  * trunk (`userData.walkTrunk`) is only that trunk with `ignoreBranches`, as a vehicle's is too.
  * Land cover is a solid walking surface: its visible elevation can differ from bare terrain, and
  * full-tile land cover can replace the bare surface altogether.
+ * A LOD may specify a stable physical level in `userData.walkCollisionLevel`. Its position
+ * and index data supply collision through every visual level and both sides of a fade.
+ * Ancestor visibility, eviction, and the ordinary collision filters still apply.
  * A group whose contents lie within an X/Z rectangle of its own frame declares it as
  * `userData.walkFootprint` (`[minX, minZ, maxX, maxZ]`, like a terrain tile): a scan skips the
  * whole group when that rectangle is out of reach.
@@ -188,8 +191,12 @@ export class WalkCollision {
         (min.y > centerY + verticalReach || max.y < centerY - verticalReach));
     // A scan visited every visible object under the root; a fast aircraft scans many times a
     // second. Groups that declare their footprint are skipped whole when it is out of reach.
-    const visit = (object: THREE.Object3D, inspect: (object: THREE.Object3D) => void): void => {
-      if (!object.visible) return;
+    const visit = (
+      object: THREE.Object3D,
+      inspect: (object: THREE.Object3D) => void,
+      physical = false,
+    ): void => {
+      if (!object.visible && !physical) return;
       if (object !== root) object.updateWorldMatrix(false, false);
       const area = object.userData.walkFootprint as
         | readonly [number, number, number, number]
@@ -207,6 +214,17 @@ export class WalkCollision {
           return;
       }
       inspect(object);
+      if ((object as THREE.LOD).isLOD && Number.isInteger(object.userData.walkCollisionLevel)) {
+        const lod = object as THREE.LOD;
+        const collider = lod.levels[object.userData.walkCollisionLevel]?.object;
+        if (collider) {
+          visit(collider, inspect, true);
+          // Keep independently attached objects, e.g. an interactive doorway.
+          for (const child of lod.children)
+            if (!lod.levels.some((level) => level.object === child)) visit(child, inspect);
+          return;
+        }
+      }
       for (const child of object.children) visit(child, inspect);
     };
     visit(root, (object) => {

@@ -63,6 +63,8 @@ export interface WorldgenWorkerGenerate {
   tierOffset?: number;
   keep?: number;
   focus?: readonly [number, number];
+  /** What the tiles around tell its container yards (see SemanticAdapterOptions.yardsAround). */
+  yardsAround?: SemanticAdapterOptions['yardsAround'];
 }
 
 export interface WorldgenWorkerCancel {
@@ -118,7 +120,10 @@ function yieldToLoop(): Promise<void> {
   });
 }
 
-export function createWorldgenWorkerHandler(port: WorldgenWorkerPort): WorldgenWorkerHandler {
+export function createWorldgenWorkerHandler(
+  port: WorldgenWorkerPort,
+  readPacket: typeof terrainSemanticTileFromPacket = terrainSemanticTileFromPacket,
+): WorldgenWorkerHandler {
   let pack: ResolvedStylePack | undefined;
   let atlas: RegionAtlasDoc | undefined;
   let regions: RegionResolver | undefined;
@@ -153,9 +158,7 @@ export function createWorldgenWorkerHandler(port: WorldgenWorkerPort): WorldgenW
       const generationStart = performance.now();
       const steps = generateWorldgenTileSteps(
         {
-          tile:
-            request.tile ??
-            terrainSemanticTileFromPacket(request.packet as TerrainSemanticTilePacket),
+          tile: request.tile ?? readPacket(request.packet as TerrainSemanticTilePacket),
           ...(request.buildingInfill !== undefined
             ? { buildingInfill: request.buildingInfill }
             : {}),
@@ -178,6 +181,7 @@ export function createWorldgenWorkerHandler(port: WorldgenWorkerPort): WorldgenW
           ...(request.tierOffset !== undefined ? { tierOffset: request.tierOffset } : {}),
           ...(request.keep !== undefined ? { keep: request.keep } : {}),
           ...(request.focus !== undefined ? { focus: request.focus } : {}),
+          ...(request.yardsAround !== undefined ? { yardsAround: request.yardsAround } : {}),
         },
         STEP_EVERY_BUILDINGS,
       );

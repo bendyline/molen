@@ -12,6 +12,7 @@ import type {
   FigureHeadInput,
   FigurePalette,
   FigureProportions,
+  FigureStyle,
 } from '../kernel/types';
 
 /** The look document format envelope. */
@@ -142,6 +143,8 @@ export interface FigureLookOutfit extends JsonObject {
 /** A look document (molen/figure-look@1). */
 export interface FigureLook extends JsonObject {
   format: 'molen/figure-look@1';
+  /** Optional rendering preference, independent of the person and their outfit. */
+  style?: FigureStyle;
   /** The catalogue it was made with, as `<id>@<revision>`. */
   catalog: string;
   person: FigureLookPerson;

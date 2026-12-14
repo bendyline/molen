@@ -25,6 +25,12 @@ import { isAeroway } from './transport-features';
 
 /** Name of each surface tile's airside pavement mesh (aprons, taxiways, runways). */
 export const AIRPORT_PAVEMENT_MESH = 'surfaces:airport-pavement';
+/**
+ * Name of each surface tile's paved areas mesh (surface-client.ts): car parks, plazas and
+ * footway areas, 0.3 to 0.42 m above the terrain grid, a map override's `paved` ground among
+ * them. Aircraft stand on it as on airside pavement ({@link isAircraftPavementMesh}).
+ */
+export const PAVED_AREAS_MESH = 'surface:areas';
 // Pavement is draped 0.48-0.55 m above the terrain grid; a car's support ray starts as high.
 const PAVEMENT_REACH = 0.65;
 
@@ -60,6 +66,16 @@ const PAVEMENT_RETRY_MS = 100;
 /** A mesh built here or reassembled from a surface worker, for {@link sampleAirportPavement}. */
 export function tagAirportPavement(mesh: THREE.Mesh): void {
   tagTerrainObject(AIRPORT_PAVEMENT_MESH, mesh);
+}
+
+/**
+ * Whether a surface tile's mesh of this name is pavement aircraft stand on: airside pavement, and
+ * the paved areas drawn beside streets (a helicopter set down on a car park, an airplane parked
+ * on a host's paved ramp). Read as bare terrain, those areas' 0.3 to 0.42 m lift hid an aircraft's
+ * wheels under them while cars beside it stood on top. Roads, paint and land cover are not.
+ */
+export function isAircraftPavementMesh(name: string): boolean {
+  return name === AIRPORT_PAVEMENT_MESH || name === PAVED_AREAS_MESH;
 }
 
 interface PavementGrid {
@@ -210,7 +226,9 @@ function pavementIndex(root: THREE.Object3D): PavementIndex {
  * Height of the visible airport pavement at (x, z) in `root`'s frame (the terrain stream's
  * object) where it is drawn just above `ground`, otherwise undefined. Aprons, taxiways and runways
  * are draped about half a metre above the terrain, so whatever stands on them, such as a parked
- * aircraft, rests at this height rather than the terrain's.
+ * aircraft, rests at this height rather than the terrain's. Paved areas (car parks, plazas,
+ * footway areas: {@link isAircraftPavementMesh}) count too, drawn 0.3 to 0.42 m up; where they
+ * overlap airside pavement the higher surface is the one drawn, and the one returned.
  */
 export function sampleAirportPavement(
   root: THREE.Object3D,

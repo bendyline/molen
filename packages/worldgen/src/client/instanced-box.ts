@@ -15,12 +15,16 @@
  * lighter wall between, in proportions that keep the facade's mean, faded out once a storey spans
  * less than about a pixel, so a district of stand-ins does not read as blank blocks and keeps its
  * brightness.
+ *
+ * `builtin:box.containers` is the unit box drawn as a stack of shipping containers (tiers, rails,
+ * corner posts, doors and a paint per tier, in its material: see container-stacks.ts).
  */
 
 import { InstanceBatch } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { GABLE_BOX_EAVE } from '../kernel/building';
 import { PLACEMENT_STRIDE, type PlacementSet } from '../kernel/types';
+import { containerStackMaterial } from './container-stacks';
 
 let unitBox: THREE.BoxGeometry | undefined;
 let gableBox: THREE.BufferGeometry | undefined;
@@ -199,7 +203,7 @@ function unitShape(positions: number[], normals: number[]): THREE.BufferGeometry
 
 /** The shared stand-in geometry for a box placement set's model, or undefined for other models. */
 export function buildingBoxGeometry(modelRef: string): THREE.BufferGeometry | undefined {
-  if (modelRef === 'builtin:box') return unitBoxGeometry();
+  if (modelRef === 'builtin:box' || modelRef === 'builtin:box.containers') return unitBoxGeometry();
   if (modelRef === 'builtin:box.walls') return boxWallsGeometry();
   if (modelRef === 'builtin:roof.gable') return gableRoofGeometry();
   if (modelRef === 'builtin:roof.flat') return flatRoofGeometry();
@@ -315,9 +319,14 @@ export function createInstancedPlacements(
   material: THREE.Material,
   name = `worldgen:${set.setId}`,
 ): InstanceBatch {
-  // A building stand-in's walls show their storeys (see `standInWallMaterial`); a prop drawn as a
-  // box (hoarding, a crate) does not.
-  const drawn = standsInForBuildings(set) ? standInWallMaterial(material) : material;
+  // A building stand-in's walls show their storeys (see `standInWallMaterial`), a container stack
+  // its tiers and doors (`containerStackMaterial`); a prop drawn as a box (hoarding, a crate) is
+  // plain.
+  const drawn = standsInForBuildings(set)
+    ? standInWallMaterial(material)
+    : set.modelRef === 'builtin:box.containers'
+      ? containerStackMaterial(material)
+      : material;
   const mesh = new InstanceBatch(geometry, drawn, set.count);
   const matrix = new THREE.Matrix4();
   const position = new THREE.Vector3();

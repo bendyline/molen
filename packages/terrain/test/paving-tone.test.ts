@@ -11,12 +11,14 @@ import {
   terrainPaintBeneath,
 } from '../src/linear-features';
 import {
+  TERRAIN_PAVING_CLASSES,
   TERRAIN_PAVING_FRESH,
   TERRAIN_PAVING_STRETCH,
   TERRAIN_PAVING_TONE,
   terrainPavingAreaTone,
   terrainPavingFactor,
   terrainPavingTone,
+  terrainRoadPavingTone,
 } from '../src/paving-tone';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
 import { resolveTerrainSurfaceStyle, TERRAIN_SURFACE_STYLES } from '../src/surface-styles';
@@ -102,22 +104,67 @@ describe('paving tone', () => {
     expect(logs.at(-1)).toBeGreaterThan(0.95);
   });
 
-  it('changes tone every 60–150 m along a street, whichever way it runs', () => {
-    for (const heading of [0, Math.PI / 2, 0.9]) {
-      const dx = Math.cos(heading),
-        dz = Math.sin(heading);
-      let runs = 0,
-        changes = 0;
-      let last = terrainPavingTone(1000, 2000, 1);
-      for (let d = 1; d <= 20_000; d++) {
-        const tone = terrainPavingTone(1000 + dx * d, 2000 + dz * d, 1);
-        if (tone !== last) changes++;
-        last = tone;
-      }
-      runs = 20_000 / Math.max(1, changes);
-      expect(runs, `heading ${heading}`).toBeGreaterThan(55);
-      expect(runs, `heading ${heading}`).toBeLessThan(110);
+  /** Mean length of one tone along a straight road of class `importance`, meters. */
+  const meanRun = (importance: number, heading: number, key?: string): number => {
+    const dx = Math.cos(heading),
+      dz = Math.sin(heading);
+    let changes = 0;
+    let last = terrainRoadPavingTone(1000, 2000, 1, importance, key);
+    for (let d = 1; d <= 60_000; d += 1) {
+      const tone = terrainRoadPavingTone(1000 + dx * d, 2000 + dz * d, 1, importance, key);
+      if (tone !== last) changes++;
+      last = tone;
     }
+    return 60_000 / Math.max(1, changes);
+  };
+
+  it('changes tone by road class: a freeway every kilometre or so, a street every block', () => {
+    for (const heading of [0, Math.PI / 2, 0.9]) {
+      // An arterial keeps one tone for blocks: a single 80 m lattice for every road made each
+      // major road change tone every 60–110 m, patchy (Mike, 2026-12-12).
+      expect(meanRun(0, heading), `freeway ${heading}`).toBeGreaterThan(1000);
+      expect(meanRun(2, heading, 'Rainier Ave S'), `primary ${heading}`).toBeGreaterThan(550);
+      const street = meanRun(5, heading, 'S Main St');
+      expect(street, `street ${heading}`).toBeGreaterThan(150);
+      expect(street, `street ${heading}`).toBeLessThan(340);
+    }
+    // The class rows run from long and even to short and varied.
+    TERRAIN_PAVING_CLASSES.forEach((row, i) => {
+      const before = TERRAIN_PAVING_CLASSES[i - 1];
+      if (!before) return;
+      expect(row.stretch).toBeLessThanOrEqual(before.stretch);
+      expect(row.spread).toBeGreaterThanOrEqual(before.spread);
+    });
+  });
+
+  it('varies an arterial less than a side street, and gives each named road its own tones', () => {
+    const [freeway] = TERRAIN_PAVING_CLASSES;
+    if (!freeway) throw new Error('expected a freeway row');
+    let freewayMin = Infinity,
+      freewayMax = 0;
+    for (let i = 0; i < 400; i++) {
+      const tone = terrainRoadPavingTone(i * 1700, i * 900, 1, 0, 'I-5');
+      freewayMin = Math.min(freewayMin, tone);
+      freewayMax = Math.max(freewayMax, tone);
+    }
+    expect(freewayMin).toBeGreaterThanOrEqual(2 ** -freeway.spread - 1e-9);
+    expect(freewayMax).toBeLessThanOrEqual(2 ** freeway.spread + 1e-9);
+    // Two streets crossing in the same cells take different tones, each its own along its length.
+    let differ = 0;
+    for (let i = 0; i < 200; i++) {
+      const x = i * 333,
+        z = i * 777;
+      if (
+        terrainRoadPavingTone(x, z, 1, 5, '5th Ave') !==
+        terrainRoadPavingTone(x, z, 1, 5, 'Pike St')
+      )
+        differ++;
+    }
+    expect(differ).toBeGreaterThan(180);
+    expect(terrainRoadPavingTone(10, 20, 1, 5, 'Pike St')).toBe(
+      terrainRoadPavingTone(10, 20, 1, 5, 'Pike St'),
+    );
+    expect(terrainRoadPavingTone(10, 20, 0, 5, 'Pike St')).toBe(1);
   });
 
   it('gives lots their own tone, apart from the road lattice', () => {
@@ -141,8 +188,9 @@ describe('paving tone', () => {
       ],
       ctx.tileSize,
     );
+    // A service road's short stretches, so 900 m of it crosses several.
     const tone = (x: number, z: number): number =>
-      terrainPavingTone(ctx.origin[0] + x, ctx.origin[1] + z, TERRAIN_PAVING_TONE);
+      terrainRoadPavingTone(ctx.origin[0] + x, ctx.origin[1] + z, TERRAIN_PAVING_TONE, 6);
     appendTerrainLineBand(
       builder,
       path,
@@ -177,8 +225,8 @@ describe('paving tone', () => {
         expect(factor).toBeLessThanOrEqual(TERRAIN_PAVING_FRESH + 1e-4);
       }
     }
-    // 900 m of road crosses a dozen stretches.
-    expect(seen.size).toBeGreaterThan(5);
+    // 900 m of service road crosses several stretches.
+    expect(seen.size).toBeGreaterThan(3);
     expect(fresh).toBeGreaterThan(0);
   });
 
@@ -195,7 +243,7 @@ describe('paving tone', () => {
     );
     const beneath = { color: '#646766' };
     const tone = (x: number, z: number): number =>
-      terrainPavingTone(ctx.origin[0] + x, ctx.origin[1] + z, TERRAIN_PAVING_TONE);
+      terrainRoadPavingTone(ctx.origin[0] + x, ctx.origin[1] + z, TERRAIN_PAVING_TONE, 6);
     appendTerrainLineBand(
       builder,
       path,
@@ -218,7 +266,7 @@ describe('paving tone', () => {
       expect(colors.getX(i)).toBeCloseTo(1, 4);
       codes.add(Math.round(detail.getW(i)));
     }
-    expect(codes.size).toBeGreaterThan(3);
+    expect(codes.size).toBeGreaterThan(2);
     const tones = new Set<number>();
     for (let x = 50; x <= 950; x += 3) tones.add(terrainPaintBeneath(beneath, tone(x, 500)));
     for (const code of codes) expect(tones.has(code)).toBe(true);
@@ -240,7 +288,10 @@ describe('paving tone', () => {
     );
   });
 
-  it('tones near-neutral paved ground in the ground material, in stops about its color', () => {
+  it('leaves paved ground even in the ground material: mapped areas are toned whole', () => {
+    // The shader once cut near-neutral ground into 32 m cells of a warped grid, each its own
+    // tone: wavy, diagonal patches no lot was paved in. Paved areas are toned whole where land
+    // cover is painted (paved-area-tone.test.ts).
     const material = createTerrainGroundMaterial();
     const shader = {
       uniforms: {},
@@ -248,11 +299,9 @@ describe('paving tone', () => {
       fragmentShader: '#include <color_fragment>\n#include <normal_fragment_maps>',
     } as THREE.WebGLProgramParametersWithUniforms;
     material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
-    expect(shader.fragmentShader).toContain('float paved = (1.0 - green)');
-    // Lots with crisp edges: the nearest of the jittered centers around the cell.
-    expect(shader.fragmentShader).toContain('float terrainPavedLot(vec2 p)');
-    expect(shader.fragmentShader).toContain('paved *= terrainPavedLot(p) * 2.0 - 1.0;');
-    expect(shader.fragmentShader).toContain('exp2(paved * 0.70 * terrainGroundStrength)');
+    expect(shader.fragmentShader).not.toContain('terrainPavedLot');
+    expect(shader.fragmentShader).not.toContain('float paved =');
+    expect(shader.fragmentShader).toContain('return lum * tint;');
     material.dispose();
   });
 });

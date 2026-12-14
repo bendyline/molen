@@ -25,6 +25,9 @@ export function terrainBuildingCoverage(
   tile: Pick<TerrainSemanticTile, 'buildings' | 'buildingCoverage'>,
   size: number = TERRAIN_BUILDING_COVERAGE_SIZE,
 ): TerrainBuildingCoverage {
+  // A copy, never the tile's own cells: callers raise them in place (terrainUrbanGroundCoverage),
+  // and a page's shared worker hands one decoded tile to every role (createTerrainSemanticReader),
+  // whose typed arrays its `freeze` cannot protect.
   if (tile.buildingCoverage?.size === size)
     return { size, cells: Float32Array.from(tile.buildingCoverage.cells) };
   const sums = new Float32Array(size * size);

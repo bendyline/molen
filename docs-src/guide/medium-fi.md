@@ -141,7 +141,7 @@ exported from `@bendyline/molen-earth/client` as `EARTH_SKY_PALETTE`, `EARTH_LIG
 | Element | Value | What it means for an asset |
 | --- | --- | --- |
 | Sun | Near-neutral white `#fff8f0`, intensity 4.9, `referenceElevation` 26° | Sunlit horizontal faces render near their authored color at any time of day: above 26° the rig adapts as a camera's exposure would, so midday is not brighter than the palette |
-| Sky fill | `dayAmbient` 1.4 from the sky dome at `skyLightSaturation` 0.3, warm ground bounce `#9a8f70` that brightens with the sun on the ground | Level ground in shade gets a quarter of the light of the same ground in sun and shows at about 40% of its value (pale paving at half), gently cool rather than blue, so slopes, streets and darks read with photographic contrast and no face goes black |
+| Sky fill | `dayAmbient` 1.4 from the sky dome at `skyLightSaturation` 0.3, warm ground bounce `#9a8f70` that brightens with the sun on the ground; `circumsolar`: half of it cast with the sun | Level ground in open shade gets a quarter of the light of the same ground in sun and shows at about 40% of its value (pale paving at half), gently cool rather than blue. A cast shadow also hides the bright sky around the sun: ground in a building's shadow gets about an eighth of the light in sun, near black from the air as in aerial photographs, while faces turned from the sun keep the light from sunlit ground, so no face goes black |
 | Tone mapping | ACES filmic, exposure 1.05 | Authored colors keep their hue with a little mid-tone contrast; shade reads cool grey, not navy |
 | Cast shadows | On from the Medium tier up, in a shadow map that follows the camera | Do not bake shadows or ambient occlusion into colors or textures |
 | Sky | Saturated zenith `#2a6cc4` over a pale horizon `#b2cde4`, both lifted by ACES on screen | Large pure-white surfaces outshine it; prefer off-whites and creams |
@@ -609,14 +609,12 @@ gets variation from cheap sources rather than from per-polygon textures:
   The same noise raises a few centimeters of relief that catches the sun. Finer layers fade out
   before they fall below a pixel. It costs no geometry, texture or upload. The Earth view uses
   it by default; the World Explorer's `?ground=flat` turns it off for comparison.
-  Near-neutral grey ground (paved land cover: yards, works, aprons, the paving between a dense
-  block's buildings) is also cut into lots about 32 m across, the cells of a grid whose edges
-  wander a few meters, and each lot takes one tone, up to 0.7 stops lighter or darker, uniform
-  in stops so the median stays the palette's color: paving is laid and sealed lot by lot, and one
-  flat grey drew a single peak of lightness where aerial photographs spread from near-black fresh
-  asphalt to pale concrete. Lot edges are crisp: soft plateaus of value noise read as cloud
-  shadows or camouflage from the air. Warm greys, sand, soil and green ground keep their tone;
-  it is two noise lookups and a hash, skipped elsewhere.
+  Mapped paved ground (a yard, a works, a school ground, an apron) takes one tone over its whole
+  area, up to 0.3 stops lighter or darker than its class color, seeded by its map id so it holds
+  across tile edges ([paving tone](surface-rendering.md#paving-tone)): a lot is paved and sealed
+  as a whole and changes tone at its edge. Unmapped ground stays even. Until December 2026 the
+  shader cut all near-neutral ground into 32 m cells of a wandering grid, each up to 0.7 stops
+  apart: from the air, wavy diagonal patches of stark grey that no lot was ever paved in.
 - **Soft class boundaries.** Neighboring land classes interpenetrate over about 9 m along a
   ragged, noise-driven edge instead of meeting along a straight polygon edge, broken into
   half-meter tufts and then blade-scale specks close to the camera; within the last few meters
@@ -641,8 +639,8 @@ instead of ending on a ruled line: grass blades and tufts of lawn over cast pavi
 
 Variation is felt, not seen. Patch edges are gradual and patch contrast stays within about ±6%,
 so ground detail never reads as camouflage, craters or stripes from a few hundred meters up.
-Paving's tone is the exception: one lot or stretch of road differs from the next as much as real
-paving does, as one roof differs from its neighbor.
+Paving's tone is the exception: one stretch of road or one mapped lot differs from the next as
+real paving does, as one roof differs from its neighbor, but each is one tone across.
 
 ## Streets, lots and yards
 
@@ -782,7 +780,8 @@ A rain or snow frame is recognizable with its particles turned off.
   compact scene (`compact` on the semantic renderers): 320,000 building vertices and half the
   plant scatter. The regional shop
   and civic styles put a full-size rooftop unit on about every 150 m² of flat roof (2–14 a roof).
-- **Humans use polygonal realism.** Model facial relief, shaped hands and footwear, and clear
+- **Humans use polygonal realism by default.** The optional [Stylized 1](figures.md#figure-styles)
+  treatment uses a rounder face and simpler features. Model facial relief, shaped hands and footwear, and clear
   garment construction on the shared animated skeleton. Spend close-view triangles on these
   features and retain cheaper crowd tiers; see [figures](figures.md).
 

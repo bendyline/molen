@@ -30,6 +30,7 @@ import {
   type EarthClipVideoOptions,
 } from './clip-export';
 import type { EarthPlayback, EarthPlaybackCamera } from './clip-playback';
+import { EARTH_RECORDER_MAX_SECONDS } from './clip-recorder';
 import {
   EARTH_REPLAY_PROFILES,
   type EarthClipRange,
@@ -64,6 +65,10 @@ export interface EarthReplayFeatures {
   readonly inPlace: boolean;
   /** The longest recording window, seconds. */
   readonly maxSeconds: number;
+  /** `recorder.mark()`: spans the window never trims. */
+  readonly spans: boolean;
+  /** `encodeEarthClip` / `decodeEarthClip`: a recorded clip written to bytes and read back. */
+  readonly files: boolean;
 }
 
 export const EARTH_REPLAY_FEATURES: EarthReplayFeatures = {
@@ -76,7 +81,9 @@ export const EARTH_REPLAY_FEATURES: EarthReplayFeatures = {
   environment: true,
   controller: true,
   inPlace: false,
-  maxSeconds: 120,
+  maxSeconds: EARTH_RECORDER_MAX_SECONDS,
+  spans: true,
+  files: true,
 };
 
 /** The view a controller plays its clip in: an `EarthView` mounted with `playback`. */

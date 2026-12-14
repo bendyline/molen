@@ -13,7 +13,16 @@ import {
   PLACEMENT_STRIDE,
 } from '@bendyline/molen-worldgen/kernel';
 import { describe, expect, it } from 'vitest';
-import { APRON, containerYards, MOST_STACKS, tileQuays } from '../src/kernel/container-yards';
+import {
+  APRON,
+  containerYards,
+  containerYardsAround,
+  MOST_STACKS,
+  mayHoldContainerYard,
+  tileQuays,
+  tileYardFences,
+  YARD_REACH,
+} from '../src/kernel/container-yards';
 import { semanticTileToBatch, type TileGeometry } from '../src/kernel/semantic-adapter';
 import { loadDefaultPack } from './helpers/pack';
 
@@ -207,6 +216,89 @@ describe('container yards', () => {
     for (const stack of stacksOf(yards)) expect(stack.at[0]).toBeGreaterThan(0.45 * SIZE);
   });
 
+  it("lays out yard whose quay lies in the next tile, and ends it at that tile's fence", () => {
+    // The quay 150 m into the east tile; the west tile all land, read 45% built, with no water
+    // of its own: alone it finds no quay and stays bare.
+    const east = terminal({ shore: 0.15 });
+    const eastGeom = geometry(0, { x: 1, originX: 4_000_000 + SIZE });
+    const west = createEmptyTerrainSemanticTile();
+    west.builtUp = {
+      source: 'test',
+      year: 2020,
+      columns: 8,
+      rows: 8,
+      box: [0, 0, 1, 1],
+      values: new Array<number>(64).fill(0.45),
+    };
+    const westGeom = geometry(0);
+    expect(mayHoldContainerYard(west)).toBe(true);
+    expect(containerYards(west, westGeom).stacks).toBe(0);
+    const facts = (tile: TerrainSemanticTile, geom: TileGeometry) => ({
+      geom,
+      quays: tileQuays(tile, geom),
+      fences: tileYardFences(tile, geom),
+    });
+    const around = containerYardsAround(westGeom, [facts(east, eastGeom)]);
+    expect(around?.quays).toHaveLength(1);
+    // The east tile's quay in the west tile's frame: 150 m past its east edge.
+    expect(around?.quays[0]?.a[0]).toBeCloseTo(SIZE + 0.15 * SIZE, 6);
+    const yards = containerYards(west, westGeom, { around });
+    const stacks = stacksOf(yards);
+    expect(yards.stacks).toBeGreaterThan(200);
+    const quayX = SIZE + 0.15 * SIZE;
+    for (const stack of stacks) {
+      expect(stack.at[0]).toBeGreaterThanOrEqual(0);
+      expect(stack.at[0]).toBeLessThan(SIZE);
+      expect((quayX - stack.at[0]) / METER).toBeLessThanOrEqual(YARD_REACH);
+    }
+    // No cranes: the quay is the east tile's, and so are its cranes.
+    expect(yards.cranes).toBe(0);
+    // The rows carry on across the edge: the stacks either side share their rows (world z).
+    const eastYards = containerYards(east, eastGeom, {
+      around: containerYardsAround(eastGeom, [facts(west, westGeom)]),
+    });
+    const rows = (
+      list: ReturnType<typeof stacksOf>,
+      geom: TileGeometry,
+      near: (x: number) => boolean,
+    ) =>
+      new Set(
+        list
+          .filter((stack) => near(stack.at[0]))
+          .map((stack) => (geom.originZ + stack.at[1]).toFixed(3)),
+      );
+    const eastRows = rows(stacksOf(eastYards), eastGeom, (x) => x < 30);
+    const westRows = rows(stacks, westGeom, (x) => x > SIZE - 30);
+    expect(eastRows.size).toBeGreaterThan(20);
+    const shared = [...westRows].filter((row) => eastRows.has(row));
+    expect(shared.length).toBeGreaterThan(westRows.size * 0.8);
+    const ids = new Set(eastYards.props.map((prop) => prop.identity));
+    expect(yards.props.some((prop) => ids.has(prop.identity))).toBe(false);
+    // A public road 20 m inside the east tile, past the 15 m the west tile sees of it, is the
+    // terminal's fence: the west tile's yard ends there too.
+    east.transportation.push({
+      class: 'major_road',
+      subclass: 'primary',
+      lines: [
+        [
+          [(20 * METER) / SIZE, -0.02],
+          [(20 * METER) / SIZE, 1.02],
+        ],
+      ],
+    });
+    const fenced = containerYardsAround(westGeom, [facts(east, eastGeom)]);
+    expect(fenced?.fences.length).toBeGreaterThan(0);
+    expect(containerYards(west, westGeom, { around: fenced }).stacks).toBe(0);
+    // A tile with no evidence of building and no port is never asked.
+    expect(mayHoldContainerYard(createEmptyTerrainSemanticTile())).toBe(false);
+    // Nothing reaches a tile from quays out of reach.
+    expect(
+      containerYardsAround(geometry(0, { x: -2, originX: 4_000_000 - 2 * SIZE }), [
+        facts(east, eastGeom),
+      ]),
+    ).toBeUndefined();
+  });
+
   it('keeps to its share of the instances', () => {
     expect(containerYards(terminal(), geometry(), { maxStacks: 100 }).stacks).toBe(100);
     expect(containerYards(terminal(), geometry(), { maxStacks: 1e9 }).stacks).toBeLessThanOrEqual(
@@ -230,8 +322,13 @@ describe('container yards', () => {
       new Set(stacks.map((prop) => prop.identity.split(':').slice(0, 6).join(':'))).size,
     ).toBeLessThanOrEqual(800);
     const output = generateWorldgenBatch({ ...built, ground: FLAT_GROUND });
+    // Stacks are drawn as containers (tiers, doors), crane beams as plain boxes.
+    const containers = output.placements.find(
+      (set) => set.setId === 'mapped:builtin:box.containers',
+    );
     const boxes = output.placements.find((set) => set.setId === 'mapped:builtin:box');
-    expect(boxes?.count).toBe(port.length);
+    expect(containers?.count).toBe(stacks.length);
+    expect(boxes?.count).toBe(port.length - stacks.length);
     let highest = 0;
     for (let i = 0; i < (boxes?.count ?? 0); i++)
       highest = Math.max(highest, boxes?.data[i * PLACEMENT_STRIDE + 1] as number);

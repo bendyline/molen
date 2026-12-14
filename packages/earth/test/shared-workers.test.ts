@@ -54,7 +54,13 @@ function fakeSharedWorker() {
     inside.addEventListener('message', (event) => {
       const request = (event as MessageEvent).data?.molenShared;
       if (request === undefined || state.silent) return;
-      if (request.ping !== undefined) inside.postMessage({ molenShared: { pong: request.ping } });
+      if (request.ping !== undefined)
+        inside.postMessage({
+          molenShared: {
+            pong: request.ping,
+            semanticCache: { hits: 3, misses: 1, entries: 1, bytes: 30, peakBytes: 90 },
+          },
+        });
       if (request.close === true) state.closed++;
       if (request.role === undefined) return;
       state.roles.push(request.role);
@@ -160,13 +166,14 @@ describe('shared Earth workers', () => {
       onLost: (error) => lost.push(error),
     });
     const semantic = workers.semantic();
-    // Several checks go by; fewer than would count as lost even if none were answered.
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    await until(() => workers.semanticCache?.hits === 3);
+    expect(workers.semanticCache?.peakBytes).toBe(90);
     const answer = reply(semantic);
     semantic.postMessage('tile');
     expect(await answer).toEqual({ role: 'semantic', echo: 'tile' });
     expect(lost).toEqual([]);
     semantic.terminate();
+    expect(workers.semanticCache).toBeUndefined();
   });
 
   it('fails the roles of a SharedWorker that stops answering, and starts another', async () => {

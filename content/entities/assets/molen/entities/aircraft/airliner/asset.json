@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:df6f2de2aeb3efac0c5a973fcdc409654109fc247f9e0655a045678f306a8127",
-  "sourceHash": "sha256:960cdb447972c2ce92e28b2aff8a2c72e3243b2d57cf5f57c2a46d668b32043f",
+  "hash": "sha256:013bb9ecc275b03d207844a875b879de6b0703dd72b121ea6ca9c3a50d6f04f0",
+  "sourceHash": "sha256:83e7c8e39a9ca59448906e54245f8ce5d0d1a9a7728fcc8804550ab1abb93be1",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 62808,
-    "vertices": 66838,
-    "meshes": 133,
-    "primitives": 133,
-    "materials": 49,
+    "triangles": 64248,
+    "vertices": 69670,
+    "meshes": 138,
+    "primitives": 138,
+    "materials": 51,
     "textures": 10,
     "animations": 0,
-    "sizeBytes": 2072232
+    "sizeBytes": 2117856
   },
   "nodes": [
     {
@@ -280,6 +280,26 @@
     {
       "name": "close-detail-detail-trim",
       "triangles": 600
+    },
+    {
+      "name": "cockpit-side-trim-sill-edge",
+      "triangles": 600
+    },
+    {
+      "name": "cockpit-side-trim-detail-lettering",
+      "triangles": 600
+    },
+    {
+      "name": "cockpit-mounts-sill-edge",
+      "triangles": 96
+    },
+    {
+      "name": "cockpit-mounts-detail-alloy",
+      "triangles": 48
+    },
+    {
+      "name": "cockpit-mounts-sill-inset",
+      "triangles": 96
     },
     {
       "name": "pedestal-slope-units-detail-trim",
@@ -532,26 +552,6 @@
     {
       "name": "pedal-right-plate-flight-control-alloy",
       "triangles": 72
-    },
-    {
-      "name": "pedal-left-plate-flight-control-steel",
-      "triangles": 376
-    },
-    {
-      "name": "pedal-left-plate-flight-control-tread",
-      "triangles": 188
-    },
-    {
-      "name": "pedal-left-plate-flight-control-alloy",
-      "triangles": 72
-    },
-    {
-      "name": "control-column-right-post-flight-control-tread",
-      "triangles": 140
-    },
-    {
-      "name": "control-column-right-post-deck-panel",
-      "triangles": 160
     }
   ],
   "nodesTruncated": true,
@@ -764,7 +764,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "instrument-display",
+      "name": "sill-edge",
       "slots": [
         "baseColor"
       ],
@@ -773,6 +773,25 @@
     },
     {
       "name": "detail-lettering",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-inset-rubber",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "instrument-display",
       "slots": [
         "baseColor"
       ],
@@ -2706,6 +2725,151 @@
         ]
       },
       {
+        "node": "cockpit-side-trim-sill-edge",
+        "points": [
+          -1.42,
+          4.0556,
+          15.4321,
+          -1.42,
+          4.0556,
+          16.0679,
+          -1.42,
+          4.0684,
+          15.4321,
+          -1.42,
+          4.0684,
+          16.0679,
+          1.42,
+          4.0556,
+          15.4321,
+          1.42,
+          4.0556,
+          16.0679,
+          1.42,
+          4.0684,
+          15.4321,
+          1.42,
+          4.0684,
+          16.0679
+        ]
+      },
+      {
+        "node": "cockpit-side-trim-detail-lettering",
+        "points": [
+          -1.415,
+          4.0685,
+          15.4581,
+          -1.415,
+          4.0685,
+          16.0619,
+          -1.415,
+          4.0695,
+          15.4581,
+          -1.415,
+          4.0695,
+          16.0619,
+          1.415,
+          4.0685,
+          15.4581,
+          1.415,
+          4.0685,
+          16.0619,
+          1.415,
+          4.0695,
+          15.4581,
+          1.415,
+          4.0695,
+          16.0619
+        ]
+      },
+      {
+        "node": "cockpit-mounts-sill-edge",
+        "points": [
+          -1.3825,
+          3.4501,
+          15.828,
+          -1.3825,
+          3.4501,
+          17.2455,
+          -1.3825,
+          5.3249,
+          15.828,
+          -1.3825,
+          5.3249,
+          17.2455,
+          1.3825,
+          3.4501,
+          15.828,
+          1.3825,
+          3.4501,
+          17.2455,
+          1.3825,
+          5.3249,
+          15.828,
+          1.3825,
+          5.3249,
+          17.2455
+        ]
+      },
+      {
+        "node": "cockpit-mounts-detail-alloy",
+        "points": [
+          -0.695,
+          3.758,
+          17.063,
+          -0.695,
+          3.758,
+          17.237,
+          -0.695,
+          3.794,
+          17.063,
+          -0.695,
+          3.794,
+          17.237,
+          0.695,
+          3.758,
+          17.063,
+          0.695,
+          3.758,
+          17.237,
+          0.695,
+          3.794,
+          17.063,
+          0.695,
+          3.794,
+          17.237
+        ]
+      },
+      {
+        "node": "cockpit-mounts-sill-inset",
+        "points": [
+          -0.6621,
+          4.5262,
+          15.7678,
+          -0.6621,
+          4.5262,
+          15.9032,
+          -0.6621,
+          4.5748,
+          15.7678,
+          -0.6621,
+          4.5748,
+          15.9032,
+          0.6621,
+          4.5262,
+          15.7678,
+          0.6621,
+          4.5262,
+          15.9032,
+          0.6621,
+          4.5748,
+          15.7678,
+          0.6621,
+          4.5748,
+          15.9032
+        ]
+      },
+      {
         "node": "pedestal-slope-units-detail-trim",
         "points": [
           -0.218,
@@ -4530,151 +4694,6 @@
           0.431,
           3.795,
           17.181
-        ]
-      },
-      {
-        "node": "pedal-left-plate-flight-control-steel",
-        "points": [
-          0.617,
-          3.5132,
-          16.9255,
-          0.617,
-          3.5132,
-          17.0354,
-          0.617,
-          3.7153,
-          16.9255,
-          0.617,
-          3.7153,
-          17.0354,
-          0.743,
-          3.5132,
-          16.9255,
-          0.743,
-          3.5132,
-          17.0354,
-          0.743,
-          3.7153,
-          16.9255,
-          0.743,
-          3.7153,
-          17.0354
-        ]
-      },
-      {
-        "node": "pedal-left-plate-flight-control-tread",
-        "points": [
-          0.6283,
-          3.5562,
-          16.9682,
-          0.6283,
-          3.5562,
-          17.0174,
-          0.6283,
-          3.7049,
-          16.9682,
-          0.6283,
-          3.7049,
-          17.0174,
-          0.7317,
-          3.5562,
-          16.9682,
-          0.7317,
-          3.5562,
-          17.0174,
-          0.7317,
-          3.7049,
-          16.9682,
-          0.7317,
-          3.7049,
-          17.0174
-        ]
-      },
-      {
-        "node": "pedal-left-plate-flight-control-alloy",
-        "points": [
-          0.669,
-          3.6812,
-          17.026,
-          0.669,
-          3.6812,
-          17.181,
-          0.669,
-          3.795,
-          17.026,
-          0.669,
-          3.795,
-          17.181,
-          0.691,
-          3.6812,
-          17.026,
-          0.691,
-          3.6812,
-          17.181,
-          0.691,
-          3.795,
-          17.026,
-          0.691,
-          3.795,
-          17.181
-        ]
-      },
-      {
-        "node": "control-column-right-post-flight-control-tread",
-        "points": [
-          -0.6182,
-          3.47,
-          16.56,
-          -0.6182,
-          3.47,
-          16.7,
-          -0.6182,
-          3.56,
-          16.56,
-          -0.6182,
-          3.56,
-          16.7,
-          -0.4818,
-          3.47,
-          16.56,
-          -0.4818,
-          3.47,
-          16.7,
-          -0.4818,
-          3.56,
-          16.56,
-          -0.4818,
-          3.56,
-          16.7
-        ]
-      },
-      {
-        "node": "control-column-right-post-deck-panel",
-        "points": [
-          -0.578,
-          3.5393,
-          16.5182,
-          -0.578,
-          3.5393,
-          16.658,
-          -0.578,
-          4.1625,
-          16.5182,
-          -0.578,
-          4.1625,
-          16.658,
-          -0.522,
-          3.5393,
-          16.5182,
-          -0.522,
-          3.5393,
-          16.658,
-          -0.522,
-          4.1625,
-          16.5182,
-          -0.522,
-          4.1625,
-          16.658
         ]
       }
     ]

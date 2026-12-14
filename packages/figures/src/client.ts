@@ -6,6 +6,19 @@
 
 import { registerFiguresSchema } from './kernel/schema';
 
+export type {
+  FigureExpression,
+  FigureFaceChannel,
+  FigureFaceWeights,
+} from './client/face-morphs';
+export {
+  applyFaceWeights,
+  attachFaceMorphs,
+  FIGURE_EXPRESSIONS,
+  FIGURE_FACE_CHANNELS,
+  faceMorphDeltas,
+  faceWeightsOf,
+} from './client/face-morphs';
 export type { CachedFigureGeometry } from './client/geometry-cache';
 export { FigureGeometryCache } from './client/geometry-cache';
 export type { FigureKindOptions } from './client/kind';
@@ -17,6 +30,7 @@ export { applyPose, figureBodyToSkinnedMesh, figureGeometry } from './client/upl
 // (a main-thread world, where importing the kernel half would load the script host).
 export type { FigureAnchor, FigureData, FigureMode, FigureStateData } from './kernel/components';
 export { descriptorKey, resolveFigureDescriptor } from './kernel/descriptor';
+export type { FigureFaceFrame } from './kernel/face';
 export { figureStrideRate, strideRateFor } from './kernel/gait';
 export type { FigureHusk, FigureHuskOptions } from './kernel/husk';
 export { figureHusk } from './kernel/husk';
@@ -27,7 +41,8 @@ export type { FigureRig } from './kernel/rig';
 export { figureSeed } from './kernel/seed';
 export type { FigureTier } from './kernel/skinned-mesh-builder';
 export { FIGURE_STROKE_LENGTH, figureStrokeRate } from './kernel/swim';
-export type { ResolvedFigureDescriptor } from './kernel/types';
+export type { FigureStyle, ResolvedFigureDescriptor } from './kernel/types';
+export { FIGURE_STYLES } from './kernel/types';
 
 // A browser page validates scenes before it mounts: registering here means importing the
 // client half alone is enough for `validate('scene', ...)` to accept figures.

@@ -6,8 +6,8 @@
     "main": "model.glb",
     "variants": {}
   },
-  "hash": "sha256:c5cea72b60290928fdead5dc50fffe4ed8e8e6b217fd990403c1b87e14dfa926",
-  "sourceHash": "sha256:8b86c539682bdbcf65485d056827dcc1ed775fb94a6f768a381409b0891a8e50",
+  "hash": "sha256:330c977efa1cbead98a282d4038f4f1fee97ec0437c6f85060651acf7399db64",
+  "sourceHash": "sha256:fe6cd46cf19b8b48384fd5adb986ff21ed9fc923da09c20800404c78a022586b",
   "bounds": {
     "aabb": {
       "min": [
@@ -31,14 +31,14 @@
     }
   },
   "stats": {
-    "triangles": 73427,
-    "vertices": 48558,
-    "meshes": 262,
-    "primitives": 262,
-    "materials": 40,
+    "triangles": 74106,
+    "vertices": 49491,
+    "meshes": 271,
+    "primitives": 271,
+    "materials": 44,
     "textures": 22,
     "animations": 0,
-    "sizeBytes": 2296936
+    "sizeBytes": 2325528
   },
   "nodes": [
     {
@@ -232,6 +232,10 @@
     {
       "name": "swashplate-ring",
       "triangles": 384
+    },
+    {
+      "name": "swashplate-ring-lining",
+      "triangles": 216
     },
     {
       "name": "mast-boot",
@@ -548,10 +552,6 @@
     {
       "name": "altimeter-label",
       "triangles": 6
-    },
-    {
-      "name": "altimeter-units",
-      "triangles": 12
     }
   ],
   "nodesTruncated": true,
@@ -639,6 +639,14 @@
     },
     {
       "name": "machined-aluminum",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "cockpit-frame-lining",
       "slots": [
         "baseColor"
       ],
@@ -899,9 +907,42 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "cockpit-frame-lining",
+      "name": "sill-finish-panel",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-edge",
       "slots": [
         "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "sill-inset-rubber",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "detail-alloy-brushed",
+      "slots": [
+        "baseColor",
+        "roughness",
+        "metalness",
+        "normal"
       ],
       "doubleSided": false,
       "alphaMode": "OPAQUE"
@@ -2307,6 +2348,35 @@
           0.145,
           2.387,
           -0.105
+        ]
+      },
+      {
+        "node": "swashplate-ring-lining",
+        "points": [
+          -0.1456,
+          2.3211,
+          -0.3876,
+          -0.1456,
+          2.3211,
+          -0.103,
+          -0.1456,
+          2.3505,
+          -0.3876,
+          -0.1456,
+          2.3505,
+          -0.103,
+          0.1456,
+          2.3211,
+          -0.3876,
+          0.1456,
+          2.3211,
+          -0.103,
+          0.1456,
+          2.3505,
+          -0.3876,
+          0.1456,
+          2.3505,
+          -0.103
         ]
       },
       {
@@ -4598,35 +4668,6 @@
           -0.2155,
           1.568,
           1.0912
-        ]
-      },
-      {
-        "node": "altimeter-units",
-        "points": [
-          -0.2349,
-          1.5545,
-          1.0897,
-          -0.2349,
-          1.5545,
-          1.0903,
-          -0.2349,
-          1.56,
-          1.0897,
-          -0.2349,
-          1.56,
-          1.0903,
-          -0.2089,
-          1.5545,
-          1.0897,
-          -0.2089,
-          1.5545,
-          1.0903,
-          -0.2089,
-          1.56,
-          1.0897,
-          -0.2089,
-          1.56,
-          1.0903
         ]
       }
     ]

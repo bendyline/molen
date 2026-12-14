@@ -134,14 +134,18 @@ float cloudSurface(vec3 p, vec4 q, float wide, float soften, float t, bool wisps
   float near = 1.0 - smoothstep(40000.0, 100000.0, t);
   float amp = q.y * near;
   bool shallow = q.x + soften - ${CLOUD_CREASE_DEPTH.toFixed(2)} * amp * cloudDisplace.z < wide;
-  n = amp > 0.35 * wide && shallow ? cloudBillow(p) : cloudDisplace.z;
+  // Blend out a billow as the march stops resolving it. A hard threshold
+  // here cuts a horizontal shelf across the sunlit side on a shallow approach.
+  float resolved = smoothstep(0.35 * wide, 0.85 * wide, amp);
+  n = resolved > 0.0 && shallow ? mix(cloudDisplace.z, cloudBillow(p), resolved) : cloudDisplace.z;
   // Billows bulge out by the whole amplitude; the creases between them cut in less (see
   // CLOUD_CREASE_DEPTH), from the level where the two balance.
   float lift = n - cloudDisplace.z;
   float surface = q.x + soften + amp * lift * (lift > 0.0 ? 1.0 : ${CLOUD_CREASE_DEPTH.toFixed(2)});
   if (wisps && cloudDisplace.w > 0.0 && surface > 0.0 && t < 12000.0) {
     float wisp = textureLod(cloudDetail, p * cloudDetailUv.x + cloudDetailUv.yzw, 0.0).r;
-    surface -= cloudDisplace.w * (1.0 - wisp) * mix(1.0, 0.5, clamp(q.w, 0.0, 1.0));
+    surface -= cloudDisplace.w * (1.0 - wisp) * mix(1.0, 0.5, clamp(q.w, 0.0, 1.0)) *
+      (1.0 - smoothstep(8000.0, 12000.0, t));
   }
   return surface;
 }
@@ -368,7 +372,7 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
     // Where it faces down, a tenth of the whole column above counts too: under a tall tower even
     // a billow standing out from its base sees little sky. Its sides see the sky beside it.
     float overhead = max(column - hm, 0.0);
-    float above = min(0.75 * overhead, inside + 0.1 * overhead * smoothstep(0.3, -0.8, up));
+    float above = min(0.75 * overhead, inside + 0.1 * overhead * (1.0 - smoothstep(-0.8, 0.3, up)));
     float below = min(0.75 * hm, inside);
     float h = clamp(q.w, 0.0, 1.0);
     float sky = exp(-0.35 * density * above) * (0.45 + 0.55 * h);
@@ -441,7 +445,13 @@ void main() {
   float entry;
   vec4 cloud = cloudMarchRay(cameraPosition, rd, t0, vCloudRange, jitter, entry);
   if (cloud.a < 0.002) discard;
-  gl_FragColor = vec4(cloud.rgb / cloud.a, cloud.a);
+  // Compress only the bright end of the integrated light, before fog. Keep the
+  // sunward folds distinct and leave the grey underside and night sky alone.
+  vec3 radiance = cloud.rgb / cloud.a;
+  float peak = max(radiance.r, max(radiance.g, radiance.b));
+  float excess = max(0.0, peak - 0.6);
+  radiance *= 1.0 - (excess * excess) / ((0.85 + excess) * max(peak, 0.001));
+  gl_FragColor = vec4(radiance, cloud.a);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   // Where and how three fogs its own WebGL materials (after tone mapping, with the fog color in

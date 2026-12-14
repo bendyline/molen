@@ -19,16 +19,21 @@ import {
   type FigurePose,
   type FigureRig,
   type FigureStateData,
+  type FigureStyle,
   type FigureTier,
   figureBodyToSkinnedMesh,
   figureSeed,
   figureStrideRate,
   figureStrokeRate,
+  type PoseEvalOptions,
   type ResolvedFigureDescriptor,
   resolveFigureDescriptor,
   worldToFigure,
 } from '@bendyline/molen-figures/client';
 import * as THREE from 'three';
+
+/** A pose's IK goals or bends, as the figures' pose evaluator takes them. */
+type PoseIk = NonNullable<PoseEvalOptions['ik']>;
 
 export interface WalkerView {
   id: string;
@@ -69,6 +74,17 @@ export interface WalkerView {
   floor?: number;
   /** A world point the head turns toward (within the neck's reach). */
   lookAt?: readonly [number, number, number];
+  /**
+   * Figure-local hand (or foot) goals solved by two-bone IK over the gait, as a figure intent's
+   * `ik` (meters from the feet, +x the figure's left, +z ahead): a host's gesture.
+   */
+  ik?: Readonly<
+    Partial<Record<'hand.l' | 'hand.r' | 'foot.l' | 'foot.r', readonly [number, number, number]>>
+  >;
+  /** The way each `ik` limb bends its elbow or knee, figure-local, as a figure intent's `ikBend`. */
+  ikBend?: Readonly<
+    Partial<Record<'hand.l' | 'hand.r' | 'foot.l' | 'foot.r', readonly [number, number, number]>>
+  >;
 }
 
 /** How far a walker has gone from standing to swimming, 0..1. */
@@ -163,7 +179,10 @@ export class AmbientFigures {
   /** New bodies whose shaders are still being built; they stay hidden until then. */
   private readonly preparing = new WeakSet<FigureMesh>();
 
-  constructor(private readonly prepare?: (object: THREE.Object3D) => Promise<void> | void) {
+  constructor(
+    private readonly prepare?: (object: THREE.Object3D) => Promise<void> | void,
+    private readonly figureStyle: FigureStyle = 'classic',
+  ) {
     this.group.name = 'ambient:figures';
   }
 
@@ -230,7 +249,7 @@ export class AmbientFigures {
     let descriptor = this.descriptors.get(figure);
     if (descriptor !== undefined || this.unresolvable.has(figure)) return descriptor;
     try {
-      descriptor = resolveFigureDescriptor(figure);
+      descriptor = resolveFigureDescriptor(figure, this.figureStyle);
     } catch {
       this.unresolvable.add(figure);
       return undefined;
@@ -459,6 +478,8 @@ export class AmbientFigures {
           seed: entry.seed,
           riding: walker.riding,
           ...(lookTarget !== undefined ? { lookTarget } : {}),
+          ...(walker.ik !== undefined ? { ik: walker.ik as PoseIk } : {}),
+          ...(walker.ikBend !== undefined ? { ikBend: walker.ikBend as PoseIk } : {}),
           ...(walker.anchor !== undefined && walker.anchor !== 'origin'
             ? { anchor: walker.anchor }
             : {}),

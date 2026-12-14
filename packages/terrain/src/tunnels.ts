@@ -29,7 +29,8 @@
  * A tunnel may fork inside the hill. Its pieces then end at the fork as well as at portals. The
  * floor there is where a straight bore between the two portals that run most nearly through the
  * fork would have it, raised no higher than the clear height and cover under the ground allow,
- * and within each piece's grade of its portal. Every piece meeting there works it out alike, so
+ * and within reach of the portals at the fork's grade. A pedestrian fork served by steps can
+ * descend at stair grade. Every piece meeting there works it out alike, so
  * their floors meet, and no portal's face stands over a fork.
  *
  * Bores that run into each other are one space. A double-track railway is two ways a few meters
@@ -116,6 +117,11 @@ import {
 
 /** Meters of ground a roof needs over it to count as under cover rather than open to the sky. */
 const MIN_COVER = 0.3;
+/** A flight of steps can drop a meter in two, starting at the entrance itself. */
+const STAIR_GRADE = 0.5;
+function stairway(feature: TerrainTransportationFeature): boolean {
+  return !feature.tunnelOpen && (feature.subclass ?? feature.class) === 'steps';
+}
 /** Meters a retaining wall stands above the ground beside an open stretch: its parapet. */
 const PARAPET = 0.9;
 /** Meters below the ground a lid's top lies where a road crosses an open stretch at grade. */
@@ -668,7 +674,13 @@ export function createTerrainTunnelObject(
    * where a branch the route left out leaves (completeRoutes keeps a piece's fork only where
    * another piece goes on). Inside the hill, not a portal.
    */
-  const lineEnds: { x: number; z: number; trough: boolean; line: TerrainSemanticLine }[] = [];
+  const lineEnds: {
+    x: number;
+    z: number;
+    trough: boolean;
+    line: TerrainSemanticLine;
+    stairs: boolean;
+  }[] = [];
   for (const feature of tile.transportation) {
     if (!feature.tunnel) continue;
     for (const line of feature.lines)
@@ -678,6 +690,7 @@ export function createTerrainTunnelObject(
             x: p[0] * size,
             z: p[1] * size,
             trough: feature.tunnelOpen === true,
+            stairs: stairway(feature),
             line,
           });
   }
@@ -708,6 +721,7 @@ export function createTerrainTunnelObject(
       const envelope = ground - height - TERRAIN_TUNNEL_COVER;
       // The pieces that meet here and run to a portal: their floor there, length and direction.
       const arms: { floor: number; length: number; dx: number; dz: number }[] = [];
+      let forkGrade = grade;
       for (const end of lineEnds) {
         if (end.trough || Math.hypot(end.x - x, end.z - z) >= 0.5) continue;
         const line = end.line;
@@ -718,6 +732,9 @@ export function createTerrainTunnelObject(
         if (!next || inside(far[0] * size, far[1] * size, line)) continue;
         const floorThere = portalFloor(far[0] * size, far[1] * size, lift);
         if (floorThere === undefined) continue;
+        // All branches meet at the landing. A ramp's preferred grade would lift the
+        // landing through the street, but even stairs need enough room to descend.
+        if (end.stairs) forkGrade = STAIR_GRADE;
         const dx = next[0] * size - x,
           dz = next[1] * size - z,
           span = Math.hypot(dx, dz) || 1;
@@ -747,8 +764,8 @@ export function createTerrainTunnelObject(
       let low = Number.NEGATIVE_INFINITY,
         high = Number.POSITIVE_INFINITY;
       for (const arm of arms) {
-        low = Math.max(low, arm.floor - grade * arm.length);
-        high = Math.min(high, arm.floor + grade * arm.length);
+        low = Math.max(low, arm.floor - forkGrade * arm.length);
+        high = Math.min(high, arm.floor + forkGrade * arm.length);
       }
       if (low <= high) floor = Math.max(low, Math.min(high, floor));
     }
@@ -799,8 +816,8 @@ export function createTerrainTunnelObject(
         startFloor = start;
         endFloor = end;
         profile = terrainTunnelBoreProfile(path.length, groundAlong, startFloor, endFloor, {
-          grade,
           clearance: height,
+          ...(stairway(feature) ? { grade: STAIR_GRADE, zone: 0 } : { grade }),
         });
       }
       // A modeled entrance: the mouth is where the model has it, and the bore runs from there
@@ -2269,6 +2286,7 @@ async function completeRoutes(
     {
       feature: TerrainTransportationFeature;
       lines: TerrainSemanticLine[];
+      stairs: TerrainSemanticLine[];
       endpoints: TerrainSemanticPoint[];
       /** Troughs: stretches of approach, open to the sky (`tunnelOpen`). */
       trough: boolean;
@@ -2330,9 +2348,10 @@ async function completeRoutes(
       ]);
       let group = groups.get(key);
       if (!group) {
-        group = { feature: f, lines: [], endpoints: [], trough };
+        group = { feature: f, lines: [], stairs: [], endpoints: [], trough };
         groups.set(key, group);
       }
+      if (stairway(group.feature) && !stairway(f)) group.feature = f;
       for (const line of f.lines) {
         for (const p of [line[0], line.at(-1)] as TerrainSemanticPoint[]) {
           const q = map(p);
@@ -2341,12 +2360,14 @@ async function completeRoutes(
           );
           if (p[0] > 0 && p[0] < 1 && p[1] > 0 && p[1] < 1) group.endpoints.push(q);
         }
-        group.lines.push(...clipTerrainSemanticLine(line, [0, 0, 1, 1]).map((l) => l.map(map)));
+        const clipped = clipTerrainSemanticLine(line, [0, 0, 1, 1]).map((l) => l.map(map));
+        group.lines.push(...clipped);
+        if (stairway(f)) group.stairs.push(...clipped);
       }
     }
   }
   const result = createEmptyTerrainSemanticTile();
-  for (const { feature, lines, endpoints, trough } of groups.values()) {
+  for (const { feature, lines, stairs, endpoints, trough } of groups.values()) {
     await breathe();
     // Adjacent MVT tiles independently quantize their buffered geometry. Snap seam endpoints
     // within one source pixel, preserving distinct parallel bores and the authored interior bends.
@@ -2373,7 +2394,22 @@ async function completeRoutes(
     const complete = completeForks(joinTerrainLines(lines), realEnd).filter(
       (line) => clipTerrainSemanticLine(line, [0, 0, 1, 1]).length > 0,
     );
-    if (complete.length) result.transportation.push({ ...feature, lines: complete });
+    // Steps and footways must join before finding forks. Preserve which portals actually
+    // have stairs, regardless of which feature was read first in this group of paths.
+    if (stairs.length && !stairway(feature)) {
+      const stairEnds = new Set(stairs.flatMap((l) => [l[0], l.at(-1)]));
+      const onSteps = (p: TerrainSemanticPoint | undefined) =>
+        p !== undefined && stairEnds.has(p) && realEnd(p);
+      const stepped: TerrainSemanticLine[] = [],
+        plain: TerrainSemanticLine[] = [];
+      for (const line of complete) {
+        if (onSteps(line[0]) || onSteps(line.at(-1))) stepped.push(line);
+        else plain.push(line);
+      }
+      if (stepped.length)
+        result.transportation.push({ ...feature, subclass: 'steps', lines: stepped });
+      if (plain.length) result.transportation.push({ ...feature, lines: plain });
+    } else if (complete.length) result.transportation.push({ ...feature, lines: complete });
   }
   return result;
 }

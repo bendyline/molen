@@ -857,7 +857,7 @@ function cockpit(root, m) {
   sheet(d, contour, face, [0, 0, -1], holes);
   outline(d, contour, 0.014, m.dark);
   function rose(parent, name, x, y, r, dd) {
-    const g = group(parent, `C5-${name}-heading`, [x, y, -0.02]),
+    const g = group(parent, `C5-${name}-heading`, [x, y, 0.006]),
       rd = detailKit(g, g.name);
     for (let deg = 0; deg < 360; deg += 10) {
       const a = (deg * Math.PI) / 180,
@@ -1269,7 +1269,9 @@ function cockpit(root, m) {
         scale: -Math.sign(dx) * 0.055,
       });
     }
-    d.box([0.47, 0.35, 0.57], [x, 7.65, 31.07], m.metal);
+    for (const dx of [-0.37, 0.37])
+      d.rod([x + dx * 0.8, 7.98, 30.93], [x + dx, 8.18, 30.93], 0.02, m.metal);
+    d.box([0.49, 0.43, 0.57], [x, 7.656, 31.07], m.metal);
     beveledBox(d, [0.67, 0.17, 0.72], [x, 7.95, 31.07], cushion, 0.035);
     const back = group(cabin, `C5-seat-${side}`, [x, 8.48, 30.71]);
     back.rotation.x = -0.12;
@@ -1281,7 +1283,9 @@ function cockpit(root, m) {
     for (const dx of [-0.37, 0.37])
       beveledBox(d, [0.08, 0.08, 0.43], [x + dx, 8.18, 31.05], seat, 0.01);
     d.rod([x - 0.27, 8.05, 30.92], [x + 0.22, 8.05, 31.22], 0.027, belt);
+    d.box([0.026, 0.32, 0.38], [side * 1.466, 8.467, 30.375], liner);
     d.box([0.18, 0.55, 2.7], [side * 1.55, 8.05, 30.3], liner);
+    d.box([0.15, 0.344, 2.59], [side * 1.55, 7.612, 30.3], m.dark);
     for (let j = 0; j < 8; j++)
       d.rod(
         [side * 1.45, 8.4 + j * 0.027, 30.2],
@@ -1289,6 +1293,12 @@ function cockpit(root, m) {
         0.006,
         m.dark,
       );
+  }
+  d.box([0.794, 0.118, 2.34], [0, 7.49, 30.7], m.dark);
+  d.box([0.19, 0.524, 1.646], [-1.28, 7.685, 28.4], liner);
+  for (const side of [-1, 1]) {
+    d.box([0.083, 0.067, 0.235], [side * 1.04, 7.476, 31.945], m.dark);
+    d.box([0.096, 0.235, 1.87], [side * 0.644, 9.35, 29.45], liner);
   }
   d.box([3.15, 0.08, 5.3], [0, 7.41, 29.7], m.dark);
   // Aft engineer's station keeps the cabin volume and console mass visible from the crew seats.

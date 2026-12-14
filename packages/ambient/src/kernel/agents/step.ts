@@ -565,8 +565,11 @@ function stepWalker(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
       ? 1
       : snowWalkingPace(snowCoverAt(env.snowCover, edge.ys[0] ?? 0).depth * FOOTWAY_SNOW);
   const pace = (1.15 + 0.5 * unit01(a.seed, 2)) * snow;
+  const lively = env.policy.pedestrian.preferJunctions === true;
+  const lookout = q4(lane.length - 1.2);
   if (a.state === 'idle') {
-    const idleTicks = (3 + 15 * unit01(a.seed, 3000 + a.hops)) * tickRate;
+    const delay = unit01(a.seed, 3000 + a.hops);
+    const idleTicks = (lively && a.s === lookout ? 0.55 + delay : 3 + 15 * delay) * tickRate;
     if (tick - a.since < idleTicks) {
       w.speed = 0;
       return;
@@ -595,6 +598,24 @@ function stepWalker(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
       }
     }
   }
+  // Stop briefly to look before crossing, still on the pavement. Crossing
+  // permission is checked afresh at the kerb, including after this pause.
+  if (
+    lively &&
+    edge.class === 'road' &&
+    a.next !== undefined &&
+    a.s < lookout &&
+    s >= lookout &&
+    unit01(a.seed, 5000 + a.hops) < 0.42
+  ) {
+    const move = net.movement(a.lane, a.next);
+    if (move?.crosses?.length) {
+      w.s = lookout;
+      w.speed = 0;
+      setState(w, 'idle', tick);
+      return;
+    }
+  }
   if (s >= lane.length && a.next !== undefined) {
     const move = net.movement(a.lane, a.next);
     if (move !== undefined && !crossingClear(move, occupancy, env, pace)) {
@@ -608,7 +629,7 @@ function stepWalker(ref: Ref, occupancy: ReadonlyMap<string, Ref[]>, env: AgentE
   w.speed = v;
   const hops = w.hops;
   advanceLanes(ref, env);
-  if (w.hops !== hops && unit01(a.seed, 5000 + w.hops) < 0.05) {
+  if (!lively && w.hops !== hops && unit01(a.seed, 5000 + w.hops) < 0.05) {
     setState(w, 'idle', tick);
     w.speed = 0;
     return;

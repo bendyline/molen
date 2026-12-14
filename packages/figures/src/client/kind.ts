@@ -34,12 +34,14 @@ import { cycleRiderPose } from '../kernel/riding';
 import type { FigureRig } from '../kernel/rig';
 import { figureSeed } from '../kernel/seed';
 import type { FigureTier } from '../kernel/skinned-mesh-builder';
-import type { ResolvedFigureDescriptor } from '../kernel/types';
+import type { FigureStyle, ResolvedFigureDescriptor } from '../kernel/types';
 import { type CachedFigureGeometry, FigureGeometryCache } from './geometry-cache';
 import { createFigureMaterial } from './material';
 import { applyPose, type FigureMesh, figureBodyToSkinnedMesh } from './upload';
 
 export interface FigureKindOptions {
+  /** Default for human figures without an explicit style. */
+  figureStyle?: FigureStyle;
   /**
    * Camera distances (meters) beyond which tier 1 and tier 2 bodies are used on the live path;
    * default [0.35, 1] times the client's animation `distantDistance`.
@@ -111,7 +113,7 @@ class FigureHandle implements KindHandle {
       return true;
     }
     try {
-      const descriptor = resolveFigureDescriptor(figure);
+      const descriptor = resolveFigureDescriptor(figure, this.options.figureStyle);
       const changed =
         this.descriptor === undefined ||
         JSON.stringify(descriptor) !== JSON.stringify(this.descriptor);
@@ -257,6 +259,7 @@ class FigureHandle implements KindHandle {
         lookWeight,
         overrides: intent?.overrides,
         ik: intent?.ik,
+        ikBend: intent?.ikBend,
         anchor: this.anchor(),
         riding,
       },

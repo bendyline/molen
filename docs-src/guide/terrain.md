@@ -324,6 +324,14 @@ does the same for one source, and `terrainPackageArchiveEntry(pkg, source)` find
 archive's `files` record. The Earth view wires all of this from one `byteCache` option (see
 [the Earth view](earth-view.md)).
 
+An archive stays open for as long as its view does, and a PMTiles reader keeps a failed header or
+directory read: one dropped request would fail every later read of that archive. The default
+readers and `cachingArchiveOpener`'s archives therefore open a fresh reader on the next read after
+a failed one, at most once a second per archive (`reopen: { minReopenMs }`), reading the header
+again from the cache where there is one. A read its caller aborted does not count. An `openArchive`
+of your own should behave the same: `reopeningTerrainArchive(() => reader)` wraps a reader factory
+that way.
+
 Compilers write package archives with the portable PMTiles v3 writer in
 `@bendyline/molen-terrain/kernel` (Node, Workers and browsers). `writePmtilesArchive(tiles,
 { tileType: 'png', bounds })` builds a whole archive in memory; for archives too large for memory,
@@ -729,6 +737,25 @@ level's roads alone. The detail archive is optional: if it cannot be opened,
 `openTerrainPackageSemantics` reports `buildingDetailError` and the feature tiles carry on alone.
 Hosts with their own transport pass `buildingDetailArchive`.
 
+A detail tile that cannot be read (the network, a server error) counts as one the archive lacks:
+the tiles over it are built with their own buildings and roads in its part, where failing them
+whole took their land cover, trees and roads with them, since land cover reads the same feature
+tiles. The failed read is not kept. `onDetailMissing` on `createTerrainPackageSemanticLayers` (the
+sources' `onMissing`) names each such detail tile, for reporting, and `detailMinLevel` on the
+result is the coarsest level that reads detail.
+
+The layers get the detail back themselves, through any stream they are passed to (the stream
+hands itself to each layer's `attach`). Misses are grouped by their tile at `detailMinLevel`, and
+each group is built again with the stream's `refreshLayers({ bounds, minLevel })` after 4 s, then
+twice as long each time it misses again, up to 2 minutes, keeping what is on screen until the
+rebuild is ready. After eight rebuilds in a row (about eight minutes) a group waits for a miss
+from a fresh load before it tries again. Nothing is rebuilt while `navigator.onLine` is false, and
+every group still without its detail is rebuilt when the device comes back online. The result's
+`detailRefresh.pending()` counts the groups waiting. `detailRefresh` on the options tunes the waits
+(`delayMs`, `maxDelayMs`, `maxRounds`), and `false` turns this off for a host that drives
+`createTerrainDetailRefresh({ refresh, pyramid, minLevel })` itself, or `attach`es its own streams
+to one.
+
 **Road detail.** A basemap's regular zooms keep few roads: Protomaps' zoom 13 holds a city's main
 roads and drops nearly every residential street, footway and stair, which only its last zoom has.
 Where the package's pyramid reaches the detail level, tiles at that level (or finer) take their
@@ -777,7 +804,29 @@ when a download fails, a tile carries no evidence and readers behave as they do 
 Pick a level and a power-of-two resolution whose cells nest in the terrain tiles (level 11 with
 128 cells makes each cell a zoom-18 tile): a cell cut by a tile edge is compared with only part of
 its footprints. The grid is an observation, not a rendering recipe; worldgen's building infill is
-its reader (see [worldgen](worldgen.md)). Name the dataset's license in `attribution`.
+its reader (see [worldgen](worldgen.md)). Name the dataset's license in `attribution`. A release
+of separate areas (a few cities, for development) lists them as `areas`, an array of boxes in
+place of `bounds`: a tile is covered when it overlaps any of them.
+
+**Canopy evidence.** The map rarely carries trees and never says which streets a town planted. A
+package can carry an observation of tree canopy, such as a canopy height map turned into the share
+of each cell's ground under canopy:
+
+```json
+"canopy": {
+  "urlTemplate": "https://your-host.example/canopy/meta-wri-chm-v1-cover/{z}/{x}/{y}.json",
+  "level": 10,
+  "source": "meta-wri-chm-v1-cover",
+  "year": 2024
+}
+```
+
+It is the built-up grid's shape with format `molen/canopy-grid@1` (percent of the cell's ground
+under canopy), read the same way (`bounds` or `areas`, where a missing document means no canopy
+was seen; `maxTileBytes`) and attached as `TerrainSemanticTile.canopy`; `createCanopyTileEnricher`
+and `sampleTerrainCanopy` are its host-side and reading halves. Street trees are its reader: no
+street trees where no canopy was seen, and a town centre's streets planted as rows where it was
+(see [surface rendering](surface-rendering.md), "Street trees"). An older molen ignores the field.
 
 The ground reads it too. Urban ground (`urbanGround`: unmapped ground and the broad urban uses)
 paves over by `terrainUrbanGroundCoverage`, the footprints' coverage raised cell by cell to the
@@ -793,6 +842,27 @@ tiles' scatter agrees with the paint: the painted shrub crowns, the wild plants 
 unmapped ground all thin by the share paved. Evidence says how much is built, not how tall, so
 height priors stay on the footprints (`terrainBuildingCoverage`). Paved ground is drawn in the
 palette's `urban_ground` color.
+
+Airfield ground (`airfieldGround`, on in Earth views) splits an airport's outline (`aerodrome`,
+`airport`, `airfield`: `TERRAIN_AIRFIELD_GROUND_CLASSES`) into paving and grass. A map draws a whole
+airport as one `aerodrome` area, its aprons, runways and taxiways on top where it is mapped in
+detail; the grass strips between runways and taxiways, the ground beyond the field and at many
+fields the aprons themselves are that one class, and in one color they were all paving or all
+grass. `terrainAirfieldPaving` decides the paved share on a grid across the tile (48 cells): a
+runway's strip is grass (1.5 times its width plus 45 m either side of its centre line, 60 to
+150 m, `terrainRunwayStripHalfWidth`) except beyond a taxiway that runs within 25° of the runway
+between it and the point, where aprons begin; outside the strips, mapped aprons and the ground
+round them are paved (fully to 40 m, none past 100 m), and so is built ground on a lower ramp
+than a town's (3% to 12% of the urban ground coverage, so footprints and built-up evidence both
+count: a hangar stands alone on its apron). A runway's infield (within 300 m, on its side of its
+parallel taxiways) is otherwise grass; beyond it, the ground within half a taxiway's width plus
+30 m of its centre line is paved too (taxilanes, and the paving between a taxiway and its stands
+that maps leave out of the apron: Haneda's). The rest is grass. The paved part takes the class's own color where the palette
+names it, else the palette's `pavement`; the rest takes `grass` (and its seasons, ground detail
+and palette areas). At Boeing Field (Seattle), where Boeing's flight line has no apron mapped,
+the built-up evidence reads 36-49% under the flight line and 0-3% over the grass strips. Earth
+tiles' airfield turf grows only on the grass part. A land cover worker without the tile's ways
+and buildings takes the grid precomputed (`airfieldGround.paving`).
 
 The package elevation pyramid may be sparse. `createTerrainPackagePyramidHeightSource` walks to the
 nearest declared ancestor when an exact tile is absent, then crops and resamples that ancestor into

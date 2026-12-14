@@ -8,6 +8,7 @@
  */
 
 import { PMTiles, TileType } from 'pmtiles';
+import { reopeningTerrainArchive } from './archive-reopen';
 import {
   createTerrainArchiveSetRouter,
   type TerrainArchiveSetDescriptor,
@@ -47,8 +48,9 @@ export interface TerrainArchiveSetArchive extends TerrainTileArchive {
   openArchiveIds(): string[];
 }
 
+/** The official reader, given a fresh one after a failed read (archive-reopen.ts). */
 function defaultOpenArchive(url: string): TerrainTileArchive {
-  return new PMTiles(url);
+  return reopeningTerrainArchive(() => new PMTiles(url));
 }
 
 /** Open an archive set from its document URL or an already-loaded document. */

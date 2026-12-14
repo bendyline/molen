@@ -932,12 +932,14 @@ function cockpit(root, m) {
   d.box([0.174, 0.083, 0.009], at(1282, 482, -0.012), m.trim);
   d.text('CHEROKEE 180', at(1282, 479, -0.02), 0.012, Math.PI, d.ivory);
   // Twin Piper yokes: a squared U of black tube, the horns rising straight from a cross bar,
-  // on a chrome column with a round hub boss (PA-28 cockpit photograph, C-FGMX).
+  // on a chrome column with a round hub boss (PA-28 cockpit photograph, C-FGMX). The wheel rides
+  // about 15 cm out of the panel (the G-BOYH photograph), and the column runs 9 cm on into it,
+  // past the wheel's 4 cm of aft travel.
   const P = partPalette();
   for (const u of [409, 1084]) {
     const x = px(u),
       y = py(460),
-      g = group(cabin, `Cherokee-yoke-${u}`, [x, y, 0.89]),
+      g = group(cabin, `Cherokee-yoke-${u}`, [x, y, 1.05]),
       dd = detailKit(g, 'yoke'),
       w = 0.13,
       r = 0.025;
@@ -946,12 +948,12 @@ function cockpit(root, m) {
         lathe(
           [
             [0.0165, 0],
-            [0.0165, 0.35],
-            [0, 0.35],
+            [0.0165, 0.28],
+            [0, 0.28],
           ],
           16,
         ),
-        [0, 0, 0.15],
+        [0, 0, 0.08],
         [-Math.PI / 2, 0, 0],
       ),
       m.metal,

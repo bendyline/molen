@@ -55,7 +55,7 @@ with `registerComponent(name, zodSchema, meta)` from `@bendyline/molen-schema`. 
 | `coupled` | kernel/vehicles | A rail car in a consist: rides the leader's track trail at a fixed distance behind it, sharing its speed. Powered cars add their traction to the leader's (multiple-unit control); every car adds its mass and brakes. |
 | `cues` | kernel/gameplay | Timed actions: at a tick (optionally repeating every loop ticks), run actions such as path, figure, set or emit. |
 | `environment` | client | Singleton scene environment: optional Earth/custom sky, ambient/sun lighting, background, fog, tone mapping, shadow quality tier. |
-| `figure` | figures | What a figure is: a preset plus descriptor overrides (height, build, proportions, features, palette) and how it faces its motion. Pair with renderable.kind "figure". |
+| `figure` | figures | The figure preset, style, height, build, proportions, features, palette and facing behaviour. Pair with renderable.kind "figure". |
 | `figureAttachment` | figures | Follow a named socket of the parent figure (with `parent`): the figures systems write localTransform from the evaluated pose each tick. |
 | `figureIntent` | figures | Optional authored control of a figure: a forced mode, a look-at target, joint overrides, and IK goals. |
 | `figureState` | figures | Kernel-owned locomotion state of a figure (mode, quantized speed, tick-anchored gait phase). Read it; the figures systems write it. |
@@ -2027,6 +2027,12 @@ Required: none
                   "minimum": 1,
                   "maximum": 90
                 },
+                "circumsolar": {
+                  "description": "Share of the daytime sky light on a level surface that comes from the bright sky around the Sun and is cast with the sunlight, default 0. Whatever shadows the Sun then shadows that sky too, as it does outdoors: level ground in sun receives the same light, while ground in a cast shadow and faces turned from the Sun keep 1 − circumsolar of the sky light (light from the sunlit ground below is kept). Full from 20° of sun elevation, none below 8°, and less as cloud dims the beam. A clear sky sends roughly half to two thirds of its light from around the Sun.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.9
+                },
                 "castShadow": {
                   "description": "Sun shadows; also requires environment.shadows. Default true.",
                   "type": "boolean"
@@ -2297,6 +2303,12 @@ Required: none
                   "type": "number",
                   "minimum": 1,
                   "maximum": 90
+                },
+                "circumsolar": {
+                  "description": "Share of the daytime sky light on a level surface that comes from the bright sky around the Sun and is cast with the sunlight, default 0. Whatever shadows the Sun then shadows that sky too, as it does outdoors: level ground in sun receives the same light, while ground in a cast shadow and faces turned from the Sun keep 1 − circumsolar of the sky light (light from the sunlit ground below is kept). Full from 20° of sun elevation, none below 8°, and less as cloud dims the beam. A clear sky sends roughly half to two thirds of its light from around the Sun.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.9
                 },
                 "castShadow": {
                   "description": "Sun shadows; also requires environment.shadows. Default true.",
@@ -3986,7 +3998,7 @@ Required: `name`
 
 ### `figure`
 
-What a figure is: a preset plus descriptor overrides (height, build, proportions, features, palette) and how it faces its motion. Pair with renderable.kind "figure".
+The figure preset, style, height, build, proportions, features, palette and facing behaviour. Pair with renderable.kind "figure".
 
 Required: `preset`
 
@@ -4023,6 +4035,14 @@ Required: `preset`
         "sheep"
       ],
       "description": "Preset the descriptor starts from, e.g. 'human.adult' or 'horse'."
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "stylized1"
+      ],
+      "description": "Human rendering style. Classic uses anatomical features. Stylized 1 has a round face and larger eyes. Inherits the view default when omitted."
     },
     "height": {
       "type": "number",
@@ -4802,6 +4822,27 @@ Required: none
         }
       },
       "description": "Figure-local effector goals solved by two-bone IK after the gait."
+    },
+    "ikBend": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "hand.l",
+          "hand.r",
+          "foot.l",
+          "foot.r"
+        ]
+      },
+      "additionalProperties": {
+        "minItems": 3,
+        "maxItems": 3,
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "description": "Figure-local direction each `ik` limb bends its elbow or knee toward, instead of its own (elbows back, knees forward). A wave bends the elbow down and out."
     },
     "footIk": {
       "type": "boolean",

@@ -19,6 +19,7 @@ import {
   surfaceDescriptor,
   TERRAIN_COVERS_GROUND,
   type TerrainPyramidHeightSource,
+  type TerrainPyramidLayerHost,
   type TerrainPyramidTileLayer,
   terrainPyramidBudgetForQuality,
   terrainPyramidStreamRoot,
@@ -1599,6 +1600,55 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('reserves warm cache space during loads without changing what is displayed', async () => {
+    const admission = {
+      reservedBytes: 0,
+      pendingBytes: 0,
+      run: async <T>(task: () => T) => task(),
+    };
+    const d = descriptor({ rootSize: 256, maxLevel: 4 });
+    const view = { ...VIEW, position: [60, 10, 60] as [number, number, number] };
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: view,
+        maxScreenSpaceError: 1,
+        viewDistance: 120,
+        maxSelectedTiles: 64,
+        maxResidentTiles: 512,
+        maxResidentBytes: 1 << 30,
+        maxConcurrentLoads: 8,
+        maxHiddenBytes: 1 << 29,
+        reserveForLoads: true,
+        admission,
+      },
+    );
+    try {
+      await stream.whenIdle();
+      expect(stream.pressure().warmLimitBytes).toBe(1 << 29);
+      stream.update({ ...view, position: [200, 10, 200] });
+      const { displayedBytes, hiddenBytes, residentBytes } = stream.pressure();
+      expect(stream.loading().tiles).toBeGreaterThan(0);
+      expect(hiddenBytes + displayedBytes).toBe(residentBytes);
+      const before = stream.displayedTiles();
+      stream.setBudget({ maxResidentBytes: displayedBytes + 8192 });
+      expect(stream.pressure().warmLimitBytes).toBe(4096);
+      admission.reservedBytes = 4096;
+      admission.pendingBytes = 1024;
+      expect(stream.pressure().warmLimitBytes).toBe(1536);
+      admission.reservedBytes = 0;
+      admission.pendingBytes = 0;
+      expect(stream.pressure().peakResidentBytes).toBeGreaterThanOrEqual(residentBytes);
+      expect(stream.pressure().peakDisplayedBytes).toBeGreaterThanOrEqual(displayedBytes);
+      expect(stream.displayedTiles()).toEqual(before);
+      stream.setBudget({ reserveForLoads: false });
+      expect(stream.pressure().warmLimitBytes).toBe(1 << 29);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('holds ground the camera has left to maxHiddenBytes, never what is on screen', async () => {
     const d = descriptor({ rootSize: 256, maxLevel: 4 });
     const view = {
@@ -1788,8 +1838,17 @@ describe('screen-space terrain pyramid', () => {
       expect(trail).toBeGreaterThan(arrived * 0.5);
       const behind = (stream: Stream): Map<string, number> =>
         new Map([...detail(stream, 6_000)].filter(([, distance]) => distance > size));
+      // The finest tiles drawn ahead, each by its column and how far to the side of the flight
+      // line it lies. The line runs down the middle of a row, so the tiles either side of it pair
+      // off at equal distances; where the tile budget refines only one of a pair, which one turns
+      // on the heights of the coarser ground each flight happens to still hold.
       const ahead = (stream: Stream): string[] =>
-        [...detail(stream, 6_000)].filter(([, distance]) => distance < 0).map(([name]) => name);
+        [...detail(stream, 6_000)]
+          .filter(([, distance]) => distance < 0)
+          .map(([name]) => {
+            const [column, row] = name.split('/').slice(1).map(Number) as [number, number];
+            return `${column}:${Math.abs((row + 0.5) * size - 4_096)}`;
+          });
       const kept = behind(free);
       expect(kept.size).toBeGreaterThan(8);
 
@@ -3817,10 +3876,15 @@ describe('runtime terrain budgets', () => {
     expect(stream.pressure().residentBytes - original.residentBytes).toBe(
       changedBytes - original.geometryBytes,
     );
+    const peak = stream.pressure().residentBytes;
     layer.clear();
     geometry.dispose();
-    stream.refreshMemoryUsage();
-    expect(stream.pressure()).toEqual(original);
+    stream.refreshMemoryUsage(new Set([layer]));
+    expect(stream.pressure()).toEqual({
+      ...original,
+      peakResidentBytes: peak,
+      peakDisplayedBytes: peak,
+    });
     stream.dispose();
     expect(stream.pressure().residentBytes).toBe(0);
     material.dispose();
@@ -5307,6 +5371,94 @@ describe('refreshing resident layers', () => {
     } finally {
       stream.dispose();
     }
+  });
+
+  it('leaves tiles coarser than minLevel as they are', async () => {
+    const detail = numbered('detail');
+    const stream = await descended([detail.layer]);
+    try {
+      expect(() => stream.refreshLayers({ bounds: NEAR, minLevel: -1 })).toThrow(/minLevel/);
+      expect(() => stream.refreshLayers({ bounds: NEAR, minLevel: 0.5 })).toThrow(/minLevel/);
+      await stream.refreshLayers({ bounds: [0, 0, 16, 16], minLevel: 1 });
+      // The four children were built again; the hidden root kept the layer it had.
+      expect(Object.fromEntries(detail.builds)).toEqual({
+        '0/0/0': 1,
+        '1/0/0': 2,
+        '1/1/0': 2,
+        '1/0/1': 2,
+        '1/1/1': 2,
+      });
+      expect(names(detail.disposed)).not.toContain('detail:0/0/0:v1');
+      stream.update(HIGH);
+      await stream.whenIdle();
+      expect(drawn(stream, 'detail:0/0/0:v1')).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('counts objects attached under a tile and detached from it without walking the tile', async () => {
+    const detail = numbered('detail');
+    const stream = await descended([detail.layer]);
+    try {
+      const shown = stream.object.getObjectByName('detail:1/0/0:v1') as THREE.Object3D;
+      const before = stream.pressure();
+      const lights = new THREE.Mesh(new THREE.BufferGeometry());
+      lights.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(300), 3));
+      lights.geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(64), 1));
+      shown.add(lights);
+      expect(stream.trackObjects(shown, { attached: [lights] })).toBe(true);
+      const added = 300 * 4 + 64 * 2;
+      const after = stream.pressure();
+      expect(after.residentBytes - before.residentBytes).toBe(added);
+      expect(after.displayedBytes - before.displayedBytes).toBe(added);
+      // The same as walking every tile again.
+      stream.refreshMemoryUsage('all');
+      expect(stream.pressure()).toMatchObject({
+        residentBytes: after.residentBytes,
+        displayedBytes: after.displayedBytes,
+      });
+      // Counted again, it is not counted twice.
+      expect(stream.trackObjects(shown, { attached: [lights] })).toBe(true);
+      expect(stream.pressure().residentBytes).toBe(after.residentBytes);
+      expect(stream.trackObjects(lights, { detached: [lights] })).toBe(true);
+      lights.removeFromParent();
+      expect(stream.pressure()).toMatchObject({
+        residentBytes: before.residentBytes,
+        displayedBytes: before.displayedBytes,
+      });
+      // Nothing of the stream's: nothing counted.
+      expect(stream.trackObjects(new THREE.Group(), { attached: [lights] })).toBe(false);
+      expect(stream.pressure().residentBytes).toBe(before.residentBytes);
+    } finally {
+      stream.dispose();
+    }
+  });
+
+  it('hands itself to each layer that attaches, and lets go when disposed', async () => {
+    const detail = numbered('detail');
+    const hosts: TerrainPyramidLayerHost[] = [];
+    let detached = 0;
+    detail.layer.attach = (host) => {
+      hosts.push(host);
+      return () => {
+        detached++;
+      };
+    };
+    const stream = await descended([detail.layer]);
+    try {
+      expect(hosts).toHaveLength(1);
+      expect(hosts[0]?.descriptor.maxLevel).toBeGreaterThan(0);
+      // What a layer that missed detail does with it: the stream's own refresh.
+      await hosts[0]?.refreshLayers({ bounds: [0, 0, 16, 16], minLevel: 1 });
+      expect(detail.builds.get('1/0/0')).toBe(2);
+      expect(detail.builds.get('0/0/0')).toBe(1);
+    } finally {
+      stream.dispose();
+    }
+    expect(detached).toBe(1);
+    stream.dispose();
+    expect(detached).toBe(1);
   });
 
   it('starts a build under way over, and again when a second refresh overtakes the first', async () => {

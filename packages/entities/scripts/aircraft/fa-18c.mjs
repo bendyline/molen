@@ -1145,39 +1145,40 @@ function fa18Cockpit(root, m) {
   // HUD glass is a physical combiner; the client draws its collimated symbology (visual.hud).
   // A dual combiner shaped like a house (VFA-151 pilot's photograph on the catapult, US Navy):
   // near-vertical sides splaying slightly upward, then big 45° chamfers, each a third of the width,
-  // to a flat top a third as wide. About 21.5° across and 24° high from the eye, from 5° above the
+  // to a flat top a third as wide. About 25° across and 26° high from the eye, from 6° above the
   // boresight down to the coaming, with no frame of its own. Heavy black posts run up its sides to
   // where the chamfers start; the HUD body is under the coaming, only its camera dome above it.
+  const glassZ = -0.16;
   const hud = [
-    [553, 278],
-    [543, 14],
-    [652, -89],
-    [764, -89],
-    [873, 14],
-    [863, 278],
-  ].map((p) => at(...p, -0.1));
+    [539, 278],
+    [529, 12],
+    [647, -101],
+    [767, -101],
+    [885, 12],
+    [875, 278],
+  ].map((p) => at(...p, glassZ));
   sheet(d, hud, m.glass, [0, 0, -1]);
   outline(d, hud, 0.0012, m.metal);
   const hudOutline = [d.root, hud];
   // The rear plate's top edge, a little below the front one's.
   d.path(
     [
-      [560, 40],
-      [656, -63],
-      [760, -63],
-      [856, 40],
-    ].map((p) => at(...p, -0.098)),
+      [535, 38],
+      [651, -75],
+      [763, -75],
+      [879, 38],
+    ].map((p) => at(...p, glassZ + 0.002)),
     0.0008,
     black,
   );
-  box(707, 285, 203, 12, black, 0.12);
+  d.box([0.35, 0.012, 0.15], at(707, 285, -0.095), black);
   d.add(
     new T.SphereGeometry(0.034, 14, 7, 0, 2 * Math.PI, 0, Math.PI / 2),
     black,
-    at(708, 279, -0.1),
+    at(707, 279, glassZ),
   );
   for (const side of [-1, 1])
-    d.rod(at(708 + side * 155, 282, -0.104), at(708 + side * 165, 14, -0.104), 0.013, black);
+    d.rod(at(707 + side * 168, 282, glassZ), at(707 + side * 178, 12, glassZ), 0.013, black);
   for (const [u, v, r, label] of [
     [778, 990, 33, 'CLOCK'],
     [778, 1060, 33, 'CABIN'],
@@ -1308,6 +1309,7 @@ function fa18Cockpit(root, m) {
     );
     sd.box([0.13, 0.035, 0.23], [side * 0.17, 0.09, 0.17], belt);
   }
+  sd.box([0.251, 0.018, 0.047], [0, 0.097, 0.15], belt);
   sd.box([0.06, 0.04, 0.025], [0, 0.12, 0.15], m.metal);
   sd.ring(0.045, 0.009, [0, 0.13, 0.43], amber);
   sd.finish();

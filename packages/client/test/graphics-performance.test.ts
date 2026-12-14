@@ -42,6 +42,31 @@ describe('sparse graphics work', () => {
     expect(buffer.lastSampleVisited).toBe(1);
   });
 
+  it('accounts for promised bytes once through promotion, abort, completion and disposal', async () => {
+    const queue = new FrameAdmissionQueue({ schedule: () => {} });
+    const hold = queue.reserve(50);
+    const hold2 = queue.reserve(20);
+    const ctrl = new AbortController();
+    const a = queue.run(() => 1, { bytes: 3, priority: 'background' });
+    const b = queue.run(() => 2, { bytes: 6, signal: ctrl.signal });
+    queue.promote(a);
+    expect(queue.pendingBytes).toBe(9);
+    ctrl.abort();
+    await expect(b).rejects.toThrow('cancelled');
+    expect(queue.pendingBytes).toBe(3);
+    queue.flush();
+    expect(await a).toBe(1);
+    expect(queue.pendingBytes).toBe(0);
+    expect(queue.peakPendingBytes).toBe(9);
+    hold();
+    hold();
+    expect(queue.reservedBytes).toBe(20);
+    expect(() => queue.reserve(-1)).toThrow();
+    queue.dispose();
+    hold2();
+    expect(queue.reservedBytes).toBe(0);
+  });
+
   it('bounds admission by jobs, bytes and elapsed work; cancellation never publishes', async () => {
     let time = 0;
     const queue = new FrameAdmissionQueue({

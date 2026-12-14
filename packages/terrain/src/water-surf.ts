@@ -3,11 +3,13 @@
  * water-shore.ts): lighter water near the waterline, foam at the water's edge that swells as each
  * wave runs in, and on the open sea's shores lines of breaking surf that roll in parallel to the
  * shore. Crests follow lines of equal distance to the waterline, so they bend with every bay and
- * point. Lakes, ponds and rivers only lap at their edges.
+ * point. Lakes and ponds only lap at their edges; still water (canals, rivers, docks and anything
+ * narrow, see WATER_CALM_ATTRIBUTE) neither laps nor carries the swell.
  */
 import type * as THREE from 'three';
 import type { Node } from 'three/webgpu';
 import {
+  WATER_CALM_ATTRIBUTE,
   WATER_SHORE_ATTRIBUTE,
   WATER_SHORE_DETAIL,
   WATER_SHORE_RANGE,
@@ -28,6 +30,10 @@ const FOAM_COLOR = [0.8, 0.84, 0.86] as const;
 /** Shallow water: the water's own color, lighter and greener over sand, at most this strong. */
 const SHALLOW_TINT = [1.18, 1.38, 1.28] as const;
 const SHALLOW_LIFT = [0.015, 0.04, 0.035] as const;
+// Retain the regional base. Sheltered margins reflect a darker bank, while
+// exposed shallows keep their luminous sand. Both occur on one shoreline.
+const BANK_TINT = [0.83, 0.96, 0.88] as const;
+const BANK_LIFT = [0.007, 0.013, 0.008] as const;
 /** Crest height of the swell surf raises near a beach, metres. */
 const SURF_HEIGHT = 0.3;
 /**
@@ -54,6 +60,11 @@ const BREAKS = [WATER_SHORE_SURF.beach, WATER_SHORE_SURF.sea] as const;
  * much as far as the sea's as each wave arrives.
  */
 const LAP = { foam: 0.6, wash: 0.35 } as const;
+/**
+ * The share of the wind ripples' slope still water keeps: a canal is near glassy, its fine
+ * ripples showing the facades it mirrors rather than a sea's chop.
+ */
+export const WATER_STILL_RIPPLES = 0.45;
 
 const fract = (value: number): number => value - Math.floor(value);
 const literal = (value: number): string => value.toFixed(6);
@@ -82,22 +93,39 @@ export function updateWaterSurf(
   );
 }
 
+/** Declarations, and the assignments to make after `#include <begin_vertex>`. */
 export const WATER_SURF_VERTEX_GLSL: string = /* glsl */ `
   attribute vec4 ${WATER_SHORE_ATTRIBUTE};
+  attribute float ${WATER_CALM_ATTRIBUTE};
   varying vec4 vTerrainWaterShore;
+  varying float vTerrainWaterCalm;
+`;
+export const WATER_SURF_VERTEX_MAIN_GLSL: string = /* glsl */ `
+  vTerrainWaterShore = ${WATER_SHORE_ATTRIBUTE};
+  vTerrainWaterCalm = ${WATER_CALM_ATTRIBUTE};
 `;
 
 /**
  * Needs WATER_RIPPLES_GLSL (its texture) first. `terrainWaterSurf` returns foam cover, the
- * shallows' strength, and the surf's slope (world X/Z) to add to the water's.
+ * shallows' strength, and the surf's slope (world X/Z) to add to the water's;
+ * `terrainWaterSwell` how much of the swell the water carries (none where it is still), and
+ * `terrainWaterRippleShare` how much of the wind ripples' slope.
  */
 export const WATER_SURF_GLSL: string = /* glsl */ `
   uniform float terrainWaterSurfTime;
   uniform vec4 terrainWaterFoamOffset;
   varying vec4 vTerrainWaterShore;
+  varying float vTerrainWaterCalm;
+  float terrainWaterSwell() {
+    return 1.0 - clamp(vTerrainWaterCalm, 0.0, 1.0);
+  }
+  float terrainWaterRippleShare() {
+    return mix(1.0, ${literal(WATER_STILL_RIPPLES)}, clamp(vTerrainWaterCalm, 0.0, 1.0));
+  }
   vec4 terrainWaterSurf(vec2 position, float distanceFade) {
     float d = (1.0 - vTerrainWaterShore.x) * ${literal(WATER_SHORE_RANGE)};
     float surf = vTerrainWaterShore.y;
+    float swell = terrainWaterSwell();
     vec2 away = vTerrainWaterShore.zw;
     float awayLength = length(away);
     away = awayLength > 0.001 ? away / awayLength : vec2(0.0);
@@ -117,25 +145,33 @@ export const WATER_SURF_GLSL: string = /* glsl */ `
     float envelope = (1.0 - smoothstep(zone * 0.4, zone, d)) * smoothstep(0.5, 3.0, d);
     float breaking = smoothstep(${literal(CREST.breakLow)}, ${literal(CREST.breakHigh)},
       patches + surf * 0.12);
-    // 1 on the open sea's shores, 0 on a lake's: only the sea breaks and rolls its swell in.
-    float openSea = smoothstep(${literal(BREAKS[0])}, ${literal(BREAKS[1])}, surf);
+    // 1 on the open sea's shores, 0 on a lake's: only the sea breaks and rolls its swell in, and
+    // not into a channel narrower than the swell.
+    float openSea = smoothstep(${literal(BREAKS[0])}, ${literal(BREAKS[1])}, surf) * swell;
     float waves = lines * envelope * breaking * (0.3 + 0.7 * surf) * openSea;
-    // The water's edge, its foam swelling as each crest arrives there (a lake's, a little).
+    // The water's edge, its foam swelling as each crest arrives there (a lake's, a little; still
+    // water's not at all).
     float wash = exp(-fract(terrainWaterSurfTime + (patches - 0.5) * ${literal(CREST.bend * 2)}) * 2.5) *
       mix(${literal(LAP.wash)}, 1.0, openSea);
     float edge = (1.0 - smoothstep(0.0, max(0.7 + surf * (1.0 + 3.0 * wash), fwidth(d) * 1.5), d)) *
-      mix(${literal(LAP.foam)}, 1.0, openSea);
+      mix(${literal(LAP.foam)}, 1.0, openSea) * swell;
+    // Let the swash break into patches as it drains. The shallows show
+    // through the retreating edge. Keep narrow sheltered shores unchanged.
+    float retreat = openSea * (1.0 - wash) * resolved;
+    edge *= 1.0 - retreat * (1.0 - smoothstep(0.25, 0.72, grain));
     float foam = clamp(max(waves, edge) * mix(0.6, 1.15, grain), 0.0, 1.0);
     // Sheltered shores' foam fades with distance like the ripples; open beaches keep their surf.
     foam *= mix(distanceFade, 1.0, surf * surf);
     float shallow = (1.0 - smoothstep(0.0, mix(16.0, ${literal(WATER_SHORE_DETAIL)}, surf), d)) *
-      (0.25 + 0.45 * surf);
+      (0.25 + 0.45 * surf + 0.16 * retreat * (1.0 - smoothstep(1.0, 6.0, d)));
     vec2 slope = away * (-${literal(SURF_HEIGHT * ((2 * Math.PI) / WATER_SURF_SPACING))} *
       sin(phase * 6.2831853) * envelope * surf * resolved * openSea);
     return vec4(foam, shallow, slope);
   }
   vec3 terrainWaterShoreColor(vec3 color, vec4 surf) {
-    color = mix(color, color * ${vec3Literal(SHALLOW_TINT)} + ${vec3Literal(SHALLOW_LIFT)}, surf.y);
+    vec3 bank = color * ${vec3Literal(BANK_TINT)} + ${vec3Literal(BANK_LIFT)};
+    vec3 sand = color * ${vec3Literal(SHALLOW_TINT)} + ${vec3Literal(SHALLOW_LIFT)};
+    color = mix(color, mix(bank, sand, vTerrainWaterShore.y), surf.y);
     return mix(color, ${vec3Literal(FOAM_COLOR)}, surf.x);
   }
 `;
@@ -145,18 +181,26 @@ type F = Node<'float'>;
 type V2 = Node<'vec2'>;
 type V3 = Node<'vec3'>;
 
-/** The TSL of WATER_SURF_GLSL: foam, shallows and slope, plus the shore color function. */
+/**
+ * The TSL of WATER_SURF_GLSL: foam, shallows and slope, the shares of the swell and of the wind
+ * ripples' slope the water carries, plus the shore color function.
+ */
 export function waterSurfNodes(
   tsl: Tsl,
   state: WaterSurfState,
   ripples: THREE.Texture,
   position: V2,
   distanceFade: F,
-): { foam: F; shallow: F; slope: V2; color: (color: V3) => V3 } {
+): { foam: F; shallow: F; slope: V2; swell: F; rippleShare: F; color: (color: V3) => V3 } {
   const { attribute, exp, fract, fwidth, max, mix, smoothstep, texture, vec2, vec3, select } = tsl;
   const time = state.time as unknown as F;
   const offset = state.foam as unknown as Node<'vec4'>;
   const shore = attribute(WATER_SHORE_ATTRIBUTE, 'vec4') as unknown as Node<'vec4'>;
+  const calm = (attribute(WATER_CALM_ATTRIBUTE, 'float') as unknown as F)
+    .clamp(0, 1)
+    .toVar() as unknown as F;
+  const swell = calm.oneMinus().toVar() as unknown as F;
+  const rippleShare = mix(1, WATER_STILL_RIPPLES, calm).toVar() as unknown as F;
   const d = shore.x.oneMinus().mul(WATER_SHORE_RANGE).toVar() as unknown as F;
   const surf = shore.y.toVar() as unknown as F;
   const awayLength = shore.zw.length();
@@ -192,20 +236,28 @@ export function waterSurfNodes(
     .mul(smoothstep(0.5, 3, d))
     .toVar() as unknown as F;
   const breaking = smoothstep(CREST.breakLow, CREST.breakHigh, patches.add(surf.mul(0.12)));
-  const openSea = smoothstep(BREAKS[0], BREAKS[1], surf).toVar() as unknown as F;
+  const openSea = smoothstep(BREAKS[0], BREAKS[1], surf).mul(swell).toVar() as unknown as F;
   const waves = lines.mul(envelope).mul(breaking).mul(surf.mul(0.7).add(0.3)).mul(openSea);
   const wash = exp(fract(time.add(bend)).mul(-2.5)).mul(mix(LAP.wash, 1, openSea));
   const edge = smoothstep(0, max(surf.mul(wash.mul(3).add(1)).add(0.7), fwidth(d).mul(1.5)), d)
     .oneMinus()
-    .mul(mix(LAP.foam, 1, openSea)) as unknown as F;
-  const foam = max(waves, edge)
+    .mul(mix(LAP.foam, 1, openSea))
+    .mul(swell) as unknown as F;
+  const retreat = openSea.mul(wash.oneMinus()).mul(resolved).toVar();
+  const draining = edge.mul(retreat.mul(smoothstep(0.25, 0.72, grain).oneMinus()).oneMinus());
+  const foam = max(waves, draining)
     .mul(mix(0.6, 1.15, grain))
     .clamp(0, 1)
     .mul(mix(distanceFade, 1, surf.mul(surf)))
     .toVar() as unknown as F;
   const shallow = smoothstep(0, mix(16, WATER_SHORE_DETAIL, surf), d)
     .oneMinus()
-    .mul(surf.mul(0.45).add(0.25))
+    .mul(
+      surf
+        .mul(0.45)
+        .add(0.25)
+        .add(retreat.mul(0.16).mul(smoothstep(1, 6, d).oneMinus())),
+    )
     .toVar() as unknown as F;
   const slope = away
     .mul(
@@ -221,7 +273,12 @@ export function waterSurfNodes(
     .toVar() as unknown as V2;
   const color = (base: V3): V3 => {
     const shallowColor = base.mul(vec3(...SHALLOW_TINT)).add(vec3(...SHALLOW_LIFT));
-    return mix(mix(base, shallowColor, shallow), vec3(...FOAM_COLOR), foam) as unknown as V3;
+    const bank = base.mul(vec3(...BANK_TINT)).add(vec3(...BANK_LIFT));
+    return mix(
+      mix(base, mix(bank, shallowColor, surf), shallow),
+      vec3(...FOAM_COLOR),
+      foam,
+    ) as unknown as V3;
   };
-  return { foam, shallow, slope, color };
+  return { foam, shallow, slope, swell, rippleShare, color };
 }

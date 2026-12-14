@@ -63,21 +63,14 @@ export function createBuildingCellLod(
   const fullIndex = new THREE.BufferAttribute(cell.indices, 1);
   const lod = new ScreenSpaceLod(policy, radius);
   lod.name = `${name}:${cell.key}`;
+  // The full index preserves doorway openings, steps and balconies even when a
+  // camera is far away. The collision tree only reads nearby positions and faces.
+  lod.userData.walkCollisionLevel = 0;
+  lod.buildingCell = true;
   lod.position.copy(center);
   lod.updateMatrix();
   lod.matrixAutoUpdate = false;
-  const nightSource = new THREE.BufferGeometry();
-  nightSource.setAttribute('position', attributes.position);
-  // Facade glass UVs count bays and floors: the night layer's window cells.
-  nightSource.setAttribute('uv', attributes.uv);
-  nightSource.setIndex(fullIndex);
-  // The colors' pad component is each vertex's night row (kernel building-cells.ts).
-  const colors = cell.colors;
-  const night = materials.nightWindows?.createGeometry(
-    nightSource,
-    cell.groups.filter((g) => g.slot === 'window'),
-    { rowOf: (vertex) => colors[vertex * 4 + 3] as number },
-  );
+  const levels: THREE.Mesh[] = [];
   for (let detail = 0; detail < 3; detail++) {
     const geometry = new THREE.BufferGeometry();
     for (const [key, value] of Object.entries(attributes)) geometry.setAttribute(key, value);
@@ -98,13 +91,35 @@ export function createBuildingCellLod(
     // anyway, but rebuilt cells kept this flag, leaving shadowless holes in a downtown.
     mesh.castShadow = true;
     mesh.userData.worldgenOwnedGeometry = true;
-    if (night && materials.nightWindows) {
-      const light = materials.nightWindows.mesh(night);
-      // All levels share the same glass layer, including the structural far level.
-      light.userData.worldgenOwnedGeometry = detail === 0;
-      mesh.add(light);
-    }
+    levels.push(mesh);
     lod.addDetail(mesh, [0, 0.35, 0.9][detail] as number);
+  }
+  const lighting = materials.nightWindows;
+  const owner = levels[0]?.geometry;
+  // Level 1 retains the original index order even when batching reordered level 0.
+  // Reuse its position, UV and index. The color pad stores the night row.
+  const source = levels[1]?.geometry;
+  if (lighting && owner && source) {
+    const ranges = cell.groups.filter((g) => g.slot === 'window');
+    if (ranges.length > 0) {
+      const colors = cell.colors;
+      const build = (): THREE.Mesh[] | undefined => {
+        const night = lighting.createGeometry(source, ranges, {
+          rowOf: (vertex) => colors[vertex * 4 + 3] as number,
+        });
+        if (!night) return undefined;
+        return levels.map((mesh, detail) => {
+          const light = lighting.mesh(night);
+          light.userData.worldgenOwnedGeometry = detail === 0;
+          light.updateMatrix();
+          light.matrixAutoUpdate = false;
+          mesh.add(light);
+          return light;
+        });
+      };
+      if (policy.buildings) policy.buildings.register(lod, owner, build);
+      else build();
+    }
   }
   return lod;
 }

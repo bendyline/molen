@@ -96,6 +96,11 @@ const buildingRequest = z.strictObject({
     .string()
     .min(1)
     .describe("Caller-owned stable identity, e.g. 'f:123' or 'room:hall-1'."),
+  streetIdentity: z
+    .string()
+    .min(1)
+    .optional()
+    .describe('Optional shared roof, wall and bay choices within one style.'),
   labels: z.array(z.string().min(1)).min(1).describe('Category labels, most specific first.'),
   context: z.string().min(1).describe('Surrounding label (e.g. land class).').optional(),
   appearance: buildingAppearanceSchema.optional(),

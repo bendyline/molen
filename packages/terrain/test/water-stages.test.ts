@@ -20,9 +20,16 @@ import {
 import {
   createTerrainWaterStages,
   isTerrainStandingWater,
+  terrainWaterBankCaps,
   terrainWaterStageFromSamples,
   terrainWaterStageOf,
 } from '../src/water-stages';
+import {
+  type ReferenceBody,
+  type ReferencePolygon,
+  referenceBankCaps,
+  referenceLatticeOver,
+} from './water-bank-caps-reference';
 
 const RANGE = { min: -500, max: 500 };
 const LEVEL = 4;
@@ -318,6 +325,31 @@ describe('createTerrainWaterStages', () => {
     expect(leveled.sampleHeight(1162, 876)).toBeCloseTo(31.5, 1);
   });
 
+  it("levels a stream's first tiles before the host's stand-in heights can load", async () => {
+    // An Earth view's stand-in loads only once its stream exists, and the stream is made by
+    // loading its first tiles: read through the stand-in, their ground waited forever.
+    const heights = heightsFor(domed);
+    let open!: () => void;
+    const opened = new Promise<void>((resolve) => {
+      open = resolve;
+    });
+    const standIn: TerrainPyramidHeightSource = {
+      async load(address, signal) {
+        await opened;
+        return heights.load(address, signal);
+      },
+    };
+    const stages = stagesFor(domed, featuresFor(), { heights: standIn });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 4, z: 3 });
+    const leveled = await Promise.race([
+      stages.transformHeightfield(ctx, heights),
+      new Promise<'stuck'>((resolve) => setTimeout(() => resolve('stuck'), 3000)),
+    ]);
+    open();
+    expect(leveled).not.toBe('stuck');
+    expect((leveled as Heightfield).sampleHeight(1100, 876)).toBeCloseTo(20, 1);
+  });
+
   it('leaves a field alone when no ground under its water stands above the level', async () => {
     const flat = (x: number, z: number): number => (inLake(x, z) ? 12 : 15);
     const heights = heightsFor(flat);
@@ -335,5 +367,126 @@ describe('createTerrainWaterStages', () => {
       3,
     );
     expect(terrainWaterStageOf(authored)).toBeUndefined();
+  });
+});
+
+describe('road grading caps beside filled bodies', () => {
+  /** A deterministic stream of numbers in [0, 1). */
+  const random = (seed: number): (() => number) => {
+    let state = seed >>> 0;
+    return () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  /** A ring of `count` points around a centre, each `radius` scaled by 0.4-1, in order of angle. */
+  const ring = (
+    next: () => number,
+    centre: readonly [number, number],
+    radius: number,
+    count: number,
+    snap?: number,
+  ): Float64Array => {
+    const flat = new Float64Array(count * 2);
+    for (let i = 0; i < count; i++) {
+      const angle = ((i + next() * 0.8) / count) * Math.PI * 2;
+      const r = radius * (0.4 + 0.6 * next());
+      let x = centre[0] + Math.cos(angle) * r;
+      let z = centre[1] + Math.sin(angle) * r;
+      // On lattice points: shores that cross rows and columns exactly at a point.
+      if (snap !== undefined) {
+        x = Math.round(x / snap) * snap;
+        z = Math.round(z / snap) * snap;
+      }
+      flat[i * 2] = x;
+      flat[i * 2 + 1] = z;
+    }
+    return flat;
+  };
+  const polygonOf = (rings: Float64Array[]): ReferencePolygon => {
+    const bounds: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const flat of rings)
+      for (let i = 0; i < flat.length; i += 2) {
+        bounds[0] = Math.min(bounds[0], flat[i] as number);
+        bounds[1] = Math.min(bounds[1], flat[i + 1] as number);
+        bounds[2] = Math.max(bounds[2], flat[i] as number);
+        bounds[3] = Math.max(bounds[3], flat[i + 1] as number);
+      }
+    return { rings, bounds };
+  };
+
+  it('reads each body in its own window and matches the whole lattice value for value', () => {
+    let points = 0;
+    let capped = 0;
+    let windowed = 0;
+    for (let seed = 1; seed <= 48; seed++) {
+      const next = random(seed);
+      // Amsterdam's lattice step, and others either side of it.
+      const step = seed % 3 === 0 ? 1.459078568373076 : 0.75 + next() * 2.5;
+      const cell = step * 2;
+      const spill = 6 * cell;
+      const rise = 6 * cell;
+      const reach = spill + rise;
+      const x = -500 + next() * 1000;
+      const z = -500 + next() * 1000;
+      const box: [number, number, number, number] = [
+        x,
+        z,
+        x + 60 + next() * 340,
+        z + 60 + next() * 340,
+      ];
+      const lattice = referenceLatticeOver(box, step, Math.ceil(reach / step) + 1);
+      const bodies: ReferenceBody[] = [];
+      for (let b = 0, count = 1 + Math.floor(next() * 4); b < count; b++) {
+        // Small ponds to bodies wider than the box, near it or across it.
+        const radius = seed % 7 === 0 && b === 0 ? 600 : 8 + next() * 160;
+        const centre: [number, number] = [
+          box[0] - radius - reach + next() * (box[2] - box[0] + 2 * (radius + reach)),
+          box[1] - radius - reach + next() * (box[3] - box[1] + 2 * (radius + reach)),
+        ];
+        const snap = seed % 4 === 0 ? step : undefined;
+        const polygons = [
+          polygonOf(
+            next() < 0.4
+              ? [
+                  ring(next, centre, radius, 3 + Math.floor(next() * 18), snap),
+                  // A hole (crossings are counted, so its winding does not matter).
+                  ring(next, centre, radius * 0.3, 3 + Math.floor(next() * 6), snap),
+                ]
+              : [ring(next, centre, radius, 3 + Math.floor(next() * 18), snap)],
+          ),
+        ];
+        if (next() < 0.3) {
+          const beside: [number, number] = [centre[0] + radius * 1.5, centre[1]];
+          polygons.push(polygonOf([ring(next, beside, radius * 0.5, 5, snap)]));
+        }
+        const level = -2 + next() * 7;
+        bodies.push({ stage: { level, sea: false, bank: level + next() * 3 }, polygons });
+      }
+      const expected = referenceBankCaps(lattice, bodies, spill, rise);
+      const got = terrainWaterBankCaps(lattice, bodies, spill, rise);
+      if (got && got.cols * got.rows < lattice.cols * lattice.rows) windowed++;
+      for (let r = 0; r < lattice.rows; r++)
+        for (let c = 0; c < lattice.cols; c++) {
+          const want = expected[r * lattice.cols + c] as number;
+          const wc = c - (got?.c0 ?? 0),
+            wr = r - (got?.r0 ?? 0);
+          const have =
+            got && wc >= 0 && wr >= 0 && wc < got.cols && wr < got.rows
+              ? (got.caps[wr * got.cols + wc] as number)
+              : Infinity;
+          if (!Object.is(have, want))
+            throw new Error(`seed ${seed}: point ${c},${r} capped ${have}, whole lattice ${want}`);
+          points++;
+          if (want !== Infinity) capped++;
+        }
+    }
+    // The cases exercised the caps and the windows both.
+    expect(points).toBeGreaterThan(1_000_000);
+    expect(capped).toBeGreaterThan(points / 20);
+    expect(windowed).toBeGreaterThan(24);
   });
 });

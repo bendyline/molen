@@ -274,7 +274,9 @@ It is a car on the road again once it is back on at least three wheels, upright,
 still in roll and pitch, and on ground it could drive on. A car that has stopped off its
 wheels stays there: its driver can get out beside it, and `rightVehicle(world, id, env)` from
 `kernel/vehicles` sets a stopped car back on its wheels where it lies. Earth view and World Explorer do that on **Backspace**, with
-the repair. `vehicleState.freeBody` carries the body's velocity and angular velocity while
+the repair; `placeVehicle(world, id, env, x, z, yaw)` sets a stopped car down upright and at rest
+somewhere else (Earth view puts a stuck or wrecked car on the nearest road lane with it: the caller
+checks the spot is clear). `vehicleState.freeBody` carries the body's velocity and angular velocity while
 it is free, and is absent on the road, so a keyframe taken in mid-air resumes there. A free
 body the host's `canOccupy` blocks stays at its last free pose and keeps no vertical speed, so a
 wreck caught in a tree reports the stillness it has. A
@@ -357,22 +359,33 @@ and snow up to 60% (`weatherGrip(weather)`).
 
 Give the vehicle environment a `surface(x, z, y)` callback and the ground matters. It returns
 a `VehicleSurface`: `grip` relative to dry pavement, `drag` (extra rolling resistance in m/s²)
-and `roughness` (0–1, which works the springs as the car moves). `VEHICLE_SURFACES` holds stock
-values by the names map data uses, and `vehicleSurface(name)` looks one up (undefined, which is
-pavement, for names it does not know):
+and `roughness` (0–1, which works the springs as the car moves and costs speed).
+`VEHICLE_SURFACES` holds stock values by the names map data uses, and `vehicleSurface(name)`
+looks one up (undefined, which is pavement, for names it does not know). The last column is how
+fast the stock sedan goes flat out on each:
 
-| Surface | Grip | Drag (m/s²) | Roughness |
-|---|---|---|---|
-| `asphalt`, `concrete`, `paved` | 1 | 0 | 0 |
-| `stone` (cobbles, setts) | 0.9 | 0.05 | 0.35 |
-| `wood`, `metal` | 0.85, 0.75 | 0.05, 0 | 0.2, 0.1 |
-| `dirt` | 0.68 | 0.3 | 0.5 |
-| `gravel` | 0.62 | 0.35 | 0.45 |
-| `grass` | 0.55 | 0.6 | 0.6 |
-| `leaves` (forest floor) | 0.5 | 0.7 | 0.75 |
-| `sand` | 0.5 | 1.6 | 0.4 |
-| `mud` | 0.42 | 1.4 | 0.55 |
-| `snow` | 0.35 | 0.6 | 0.3 |
+| Surface | Grip | Drag (m/s²) | Roughness | Sedan, flat out |
+|---|---|---|---|---|
+| `asphalt`, `concrete`, `paved` | 1 | 0 | 0 | 214 km/h (its top speed) |
+| `stone` (cobbles, setts) | 0.9 | 0.05 | 0.35 | 127 km/h |
+| `wood`, `metal` | 0.85, 0.75 | 0.05, 0 | 0.2, 0.1 | |
+| `dirt` | 0.68 | 0.3 | 0.5 | 94 km/h |
+| `gravel` | 0.62 | 0.35 | 0.45 | 98 km/h |
+| `lawn` (mown turf) | 0.6 | 0.45 | 0.45 | 95 km/h |
+| `grass` (rough grass, a meadow) | 0.55 | 0.6 | 0.6 | 68 km/h |
+| `field` (ploughed or in a crop) | 0.5 | 0.9 | 0.8 | 30 km/h |
+| `scrub` (brush, heath) | 0.5 | 0.9 | 0.85 | 27 km/h |
+| `leaves` (forest floor) | 0.5 | 0.7 | 0.75 | 37 km/h |
+| `sand` | 0.5 | 1.6 | 0.4 | 70 km/h |
+| `mud` | 0.42 | 1.4 | 0.55 | 31 km/h |
+| `snow` | 0.35 | 0.6 | 0.3 | 116 km/h |
+
+Rough ground also drags in proportion to the speed: `roughGroundDrag(roughness, spec)` m/s² for
+each m/s, `ROUGH_GROUND_DRAG` (0.35) times the roughness squared. That is the springs' and
+dampers' work over the bumps, which comes faster the faster the car goes: nothing at a crawl, and
+the cap on its speed off the road, where a constant drag only shaved a powerful car's. Small wheels
+suffer more of both drags (`surfaceWheelScale(wheelRadius)`, √(0.33 / r) between 0.8 and 3): a
+skateboard stops in grass a car rolls through.
 
 ```js
 import { installVehicles, vehicleSurface } from '@bendyline/molen-kernel/vehicles';
@@ -390,10 +403,11 @@ solver adds the snow itself, whatever the surface: grip falls toward the `snow` 
 drags at the wheels, and deep enough it holds the car fast (`vehicleState.snowDepth`, `stuck`).
 [Snow cover](snow.md#on-wheels) has the numbers.
 
-`looseSurfaceGrip` (0–1, off-road tread) wins back up to half the grip a loose surface takes
-and 40% of its drag. Surface and weather multiply: wet grass is worse than either. The callback
-is asked once per step for each moving car; `vehicleState.surfaceGrip` reports the result. In
-an Earth view the mapped roads and land cover answer it (see below).
+`looseSurfaceGrip` (0–1, off-road tread) wins back up to half the grip a loose surface takes,
+40% of its drag and half of the drag its bumps add: the stock off-road truck does about 90 km/h
+on grass and 80 on a forest floor. Surface and weather multiply: wet grass is worse than either.
+The callback is asked once per step for each moving car; `vehicleState.surfaceGrip` reports the
+result. In an Earth view the ground drawn under the car answers it (see below).
 
 Top and reverse speeds, rolling resistance, mass, wheel geometry and terrain tolerances come
 from `vehicle.spec` as before, and `yawInertia` defaults from the body size.
@@ -491,12 +505,19 @@ ground (under open sky, never a roof or deck), `board(id)` without walking to th
 in. The entity's `vehicle.color`, when set, paints the model's `paintMaterial`; without one the
 authored paint stays.
 
-Cars feel the mapped ground under them: paved roads are pavement, tracks and unpaved roads
-dirt or gravel, and off the road the land cover decides (grass, forest floor, sand, snow,
-wetland). `mountEarthView` wires this itself. A host composing its own view passes
-`surfaceAt: (x, z) => audioTerrain.sample(x, z).surface` to `EarthVehicles` (an
-`EarthAudioTerrain` observing the semantic tiles); lookups are cached per two-meter cell, and
-unmapped ground is pavement. `EarthVehicles.driveline` reports the driven car's `gear` (of
+Cars feel the ground drawn under them. A road is its mapped surface out to the sidewalk or
+shoulder its kind keeps (pavement unless tagged otherwise; a track or a trail dirt, a railway's
+ballast gravel), and a street crossing a railway is the street. Off the road the land cover the
+ground is painted with decides, topmost first: a forest floor, a field, scrub, sand, wetland, a
+lawn, a car park. A broad land use (a residential area, a school's grounds) and unmapped ground
+are the region's open ground: paving where the worldgen painter paves built-up ground, else grass
+where the region paints it green (a lawn under a land use) and bare dirt where it does not. Inside
+a tunnel's bore a car is on its road, whatever lies over it. `mountEarthView` wires this itself.
+A host composing its own view passes `surfaceAt: (x, z) => ground.at(x, z)` to `EarthVehicles`,
+where `ground` is an `EarthGroundSurface` observing the land-cover (classification) layer's
+tiles, given `grassAt: createRegionalGrass(environment)` for a regional palette; lookups are
+cached per two-meter cell, and until a fine tile covers a point it is pavement.
+`EarthVehicles.driveline` reports the driven car's `gear` (of
 `gears`), `rpm`, `assist`, `surfaceGrip` and `skid` for a HUD, and `view.vehicleStatus()` carries `gear`, `rpm`,
 `assist` and `surfaceGrip` for a car with a powertrain.
 
@@ -881,7 +902,10 @@ is used in portals), so a primary flight display is never covered and a G1000 MF
 pane beside its live engine strip. Parts that only follow heading, or are shown only while their
 system is available (a binding on a source ending `.available`), do not count. A black sheet counts as a screen only in a glass cockpit (one with a node named for a
 display, such as `PFD` or `DDI`, or an airframe's own display material), so a cockpit of round
-gauges has none. `findHelmChartDisplay(model, { eye: boatSpec.driverEye })` finds a boat's chart
+gauges has none. The F-15C shares its black panel backing with both left instrument faces.
+The moving map leaves all three clear.
+
+`findHelmChartDisplay(model, { eye: boatSpec.driverEye })` finds a boat's chart
 plotter: the helm's screens facing its eye within 1.4 m, at least 15 by 8 cm (a sailboat's engine
 heads and a VHF strip are smaller). They may lie off the centre line and in a sloped desk. Where
 a ship's console stands several of one size (radar, chart and engine pages), the one whose

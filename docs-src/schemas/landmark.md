@@ -276,6 +276,27 @@ Reusable sign or furniture geometry recipe, with colors, facade appearance and d
                     }
                   ]
                 }
+              },
+              "light": {
+                "description": "Lights the part after dark: a lamp's lens, lit on its underside (aim down, the default) or all round (aim around, a post-top lantern).",
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "lamp"
+                  },
+                  "aim": {
+                    "type": "string",
+                    "enum": [
+                      "down",
+                      "around"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [

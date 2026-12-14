@@ -43,6 +43,14 @@ A figure descriptor document: a preset plus overrides, the same shape as the `fi
       ],
       "description": "Preset the descriptor starts from, e.g. 'human.adult' or 'horse'."
     },
+    "style": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "stylized1"
+      ],
+      "description": "Human rendering style. Classic uses anatomical features. Stylized 1 has a round face and larger eyes. Inherits the view default when omitted."
+    },
     "height": {
       "type": "number",
       "minimum": 0.2,

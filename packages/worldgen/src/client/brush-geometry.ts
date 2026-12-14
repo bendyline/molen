@@ -461,8 +461,8 @@ export function addBrushGeometry(
           sprigs(
             mesh,
             center,
-            lobe[0] * 1.15,
-            lobe[1] * 0.5,
+            lobe[0] * (thorn ? 1.15 : 1.32),
+            lobe[1] * (thorn ? 0.5 : 0.56),
             p.foliage,
             0.86 + 0.22 * rnd(i * 7 + j + 90),
             thorn ? 2 : 3,
@@ -517,9 +517,25 @@ export function addBrushGeometry(
       const root = at(clump, r * (0.15 + rnd(clump + 10) * 0.5), 0.01);
       for (let i = 0; i < (fern ? 3 : 7); i++) {
         const a = i * 2.39996 + rnd(clump + 30) * 6;
-        const reach = r * (fern ? 0.42 : 0.2) * (0.7 + rnd(i + clump * 9) * 0.6);
-        const rise = h * (0.4 + rnd(i + clump * 11 + 50) * 0.6);
-        mesh.leaf(root, a, reach, rise, r * (fern ? 0.012 : 0.018), p.foliage, true);
+        // Woollier grass clumps have a tall heart and a skirt of wider leaves.
+        // Reeds retain their narrow, upright habit, even in a mixed wetland.
+        const grass = p.family === 'grass';
+        const fan = grass ? i / 6 : 0;
+        const reach = r * (fern ? 0.42 : 0.2 + 0.16 * fan) * (0.7 + rnd(i + clump * 9) * 0.6);
+        const rise =
+          h *
+          (grass
+            ? 0.75 - 0.31 * fan + rnd(i + clump * 11 + 50) * 0.25
+            : 0.4 + rnd(i + clump * 11 + 50) * 0.6);
+        mesh.leaf(
+          root,
+          a,
+          reach,
+          rise,
+          r * (fern ? 0.016 : grass ? 0.024 + 0.01 * fan : 0.018),
+          p.foliage,
+          true,
+        );
         if (fern)
           for (const t of [0.35, 0.65])
             for (const side of [-1, 1]) {
@@ -531,9 +547,9 @@ export function addBrushGeometry(
               mesh.leaf(
                 leaf,
                 a + side,
-                reach * (0.7 - t * 0.4),
-                h * 0.12,
-                r * 0.05,
+                reach * (0.77 - t * 0.4),
+                h * (0.22 - t * 0.17),
+                r * 0.068,
                 p.foliage,
                 true,
               );
@@ -562,9 +578,9 @@ export function addBrushGeometry(
         mesh.leaf(
           [root[0], y, root[2]],
           i * 2.4 + j * 2,
-          r * (p.patch ? 0.26 : 0.4),
-          h * 0.15,
-          r * (p.patch ? 0.1 : 0.14),
+          r * (p.patch ? 0.31 : 0.47),
+          h * (0.11 + 0.2 * rnd(300 + i * 4 + j)),
+          r * (p.patch ? 0.13 : 0.19),
           p.foliage,
           true,
         );

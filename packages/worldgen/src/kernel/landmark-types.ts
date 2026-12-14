@@ -37,12 +37,29 @@ export interface SignLandmarkDoc extends LandmarkBase {
   appearance: { wall: string; accent: string };
   storefront: { width: number; sharedWidth: number; style?: string };
 }
+/**
+ * A box part that gives light after dark: a street lamp's lens. `aim: 'down'` (the default) is a
+ * mast arm's downward lens, lit on its underside; `'around'` a post-top lantern, lit all round.
+ * The part keeps its colour by day; a host that lights lamps reads it (`landmarkLamps`).
+ */
+export interface LandmarkPartLight {
+  kind: 'lamp';
+  aim?: 'down' | 'around';
+}
 export interface LandmarkBoxPart {
   center: Vec3;
   size: Vec3;
   color: string;
   yaw?: number;
   tiers?: Array<0 | 1 | 2>;
+  light?: LandmarkPartLight;
+}
+/** A lit part of a box landmark in its model's frame (base Y = 0), as `landmarkLamps` gives it. */
+export interface LandmarkLamp {
+  center: Vec3;
+  size: Vec3;
+  yaw: number;
+  aim: 'down' | 'around';
 }
 export interface BoxLandmarkDoc extends LandmarkBase {
   generator: 'boxes';

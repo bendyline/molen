@@ -7,8 +7,8 @@
 import type { FontLibrary } from '@bendyline/molen-materials/text';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { generateLandmarkModel } from '../kernel/landmark-models';
-import type { LandmarkDefinitions } from '../kernel/landmark-types';
+import { generateLandmarkModel, landmarkLamps } from '../kernel/landmark-models';
+import type { LandmarkDefinitions, LandmarkLamp } from '../kernel/landmark-types';
 import { isSoftPlant, type PlantPreset } from '../kernel/plant-types';
 import { packedColorAttribute } from './color-attribute';
 import { createPlantModel } from './plant-geometry';
@@ -54,6 +54,12 @@ export interface PreparedModel {
    * Absent for soft plants and for everything that collides as drawn.
    */
   trunk?: THREE.BufferGeometry;
+  /**
+   * The model's lit parts (`landmarkLamps`: a street lamp's lens), in its own frame, at every
+   * detail level. Absent for models without any. Drawing nothing itself, it tells a host where
+   * each placement's lamps are (see the real-world binding's prop lamps).
+   */
+  lamps?: readonly LandmarkLamp[];
 }
 
 export type ModelLoader = (ref: string) => Promise<THREE.Object3D>;
@@ -360,12 +366,14 @@ export class ModelLibrary {
         geometry,
         /^(tree|shrub|bush|hedge|turf)/.test(ref.slice('builtin:'.length)),
       );
+      const lamps = landmarkLamps(ref.slice('builtin:'.length), this.landmarks);
       return {
         ref,
         geometry,
         material: this.material,
         bounds: geometry.boundingBox ?? new THREE.Box3(),
         builtin: true,
+        ...(lamps.length > 0 ? { lamps } : {}),
       };
     }
     if (this.loadModel === undefined) {

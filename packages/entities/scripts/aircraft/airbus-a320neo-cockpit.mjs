@@ -342,15 +342,22 @@ export function buildA320Cockpit(ctx) {
   // Crew stations: side-sticks on the outboard consoles, tillers outboard and forward of them.
   for (const side of [1, -1]) {
     const x = side * ex;
-    k.seat(x, { z: ez, cushion: 0.82, back: 0.3, width: 0.5 });
+    k.seat(x, { z: ez, cushion: 0.82, back: 0.3, width: 0.5, consoleArmrest: true });
     k.pedals(x, ez + 0.86, { variant: 'airbus' });
     const inboard = ex + 0.27,
       C = k.sideConsole(side, { z0: ez - 0.45, z1: ez + 0.5, y: ey - 0.62, inboard });
     k.sideStick(side * (ex + 0.36), { base: [ey - 0.618, ez + 0.2] });
     k.tiller(C, side * 0.02, 0.38);
-    C.d.box([0.12, 0.09, 0.07], [0, -0.3, -0.035], k.m.grip);
-    // Armrest behind the stick.
-    C.d.box([0.08, 0.3, 0.06], [-side * 0.02, -0.02, -0.03], k.m.seatTrim);
+    // Align the padded support with the stick and leave its gaiter clear.
+    const rest = side * (ex + 0.36) - C.g.position.x;
+    C.d.add(
+      place(roundedBox([0.095, 0.27, 0.047], 0.012, 1), [rest, -0.061, -0.045]),
+      k.m.seatTrim,
+    );
+    C.d.add(place(roundedBox([0.073, 0.19, 0.027], 0.006, 1), [rest, -0.085, -0.013]), k.m.grip);
+    C.d.box([0.064, 0.105, 0.008], [rest, -0.296, -0.004], k.m.grip);
+    for (let j = 0; j < 5; j++)
+      C.d.box([0.052, 0.006, 0.007], [rest, -0.332 + j * 0.018, -0.01], k.m.panel);
   }
   const oh = k.overhead({ zF: ez + 0.45, zA: ez - 0.55, halfWidth: 0.3 });
   for (let c = 0; c < 3; c++)

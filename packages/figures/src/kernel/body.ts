@@ -14,6 +14,7 @@ import {
 import { buildBipedBody } from './body-biped';
 import { buildQuadrupedBody } from './body-quadruped';
 import { descriptorKey } from './descriptor';
+import type { FigureFaceFrame } from './face';
 import { deriveRig, type FigureJoint, type FigureRig, rigBindModel } from './rig';
 import {
   type FigureTier,
@@ -34,6 +35,8 @@ export interface FigureBody {
   /** 16 floats (column-major) per joint: the inverse of its rest-pose figure-space transform. */
   inverseBind: Float32Array;
   bounds: FigureBounds;
+  /** A human head's face as built (landmarks and vertex ranges), for expressions; see face.ts. */
+  face?: FigureFaceFrame;
 }
 
 /** Content key of one body: descriptor key plus tier. */
@@ -119,10 +122,17 @@ export function generateFigureBody(
   rig: FigureRig = deriveRig(descriptor),
 ): FigureBody {
   const builder = new SkinnedMeshBuilder();
-  if (descriptor.archetype === 'biped') buildBipedBody(descriptor, rig, tier, builder);
+  let face: FigureFaceFrame | undefined;
+  if (descriptor.archetype === 'biped') face = buildBipedBody(descriptor, rig, tier, builder);
   else buildQuadrupedBody(descriptor, rig, tier, builder);
   const buffers = builder.finalize(tier, tier !== 2);
-  return { buffers, rig, inverseBind: rigInverseBind(rig), bounds: boundsOf(buffers.positions) };
+  return {
+    buffers,
+    rig,
+    inverseBind: rigInverseBind(rig),
+    bounds: boundsOf(buffers.positions),
+    ...(face !== undefined ? { face } : {}),
+  };
 }
 
 /** Joint index by name (throws on a missing joint: a rig/body mismatch is a programming error). */

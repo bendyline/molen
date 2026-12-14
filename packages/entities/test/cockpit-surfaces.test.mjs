@@ -85,6 +85,32 @@ it.each(
     '',
   );
   const cabins = new Set([...interior.nodes, 'flight-controls']);
+  // The Mustang has a dedicated tub. The other models fit their side trim in
+  // the model frame, then reparent it to an interior that can have its own datum.
+  // Check the imported, transformed positions on both sides of the cabin.
+  if (slug !== 'p-51') {
+    const spec = definition.types[source.id].components.aircraft.spec;
+    const [, eyeY, eyeZ] = spec.pilotEye;
+    const trim = scene.getObjectByName('cockpit-side-trim');
+    expect(trim?.parent?.name).toBe(interior.nodes[0]);
+    scene.updateMatrixWorld(true);
+    const sides = new Set();
+    const point = new Vector3();
+    let highest = -Infinity;
+    trim.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      const positions = mesh.geometry.attributes.position;
+      for (let i = 0; i < positions.count; i++) {
+        point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld);
+        if (Math.abs(point.z - eyeZ) > 0.6) continue;
+        highest = Math.max(highest, point.y);
+        if (Math.abs(point.x) > Math.abs(spec.pilotEye[0]) + 0.08 && point.y > eyeY - 1.15)
+          sides.add(Math.sign(point.x));
+      }
+    });
+    expect(sides, 'in reach on both sides of the forward cabin').toEqual(new Set([-1, 1]));
+    expect(highest, 'side trim below the eye line').toBeLessThan(eyeY - 0.18);
+  }
   let printed = 0;
   scene.traverse((mesh) => {
     const font = mesh.material?.userData.molenCockpitLettering;

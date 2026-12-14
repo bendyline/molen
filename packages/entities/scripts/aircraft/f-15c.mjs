@@ -915,7 +915,7 @@ export function buildF15C(s) {
   d.finish();
   const {
     stations: controlStations,
-    hud,
+    hudOutline,
     ...interior
   } = f15Cockpit(root, {
     paint,
@@ -950,7 +950,8 @@ export function buildF15C(s) {
       ailerons: [],
       animation: { bindings: [...bindings, ...nozzleBindings] },
       interior,
-      hud,
+      // Resolve the glass only after the complete cockpit has moved into the gear datum.
+      hud: hudSpec(...hudOutline, { profile: 'us-gen4', field: [20, 19], center: -5 }),
     },
     modelSignals: {
       sources: interior.sources,
@@ -1345,35 +1346,37 @@ function f15Cockpit(root, m) {
   text('--', 1082, 280, 5, amber, 'display');
   // The combiner keeps its height above the lowered panel: only its solid mount sits below the
   // over-the-nose line. Clear glass is fine in the sightline.
-  // Two plates with bare edges, about as tall as wide (front views through the windscreen and the
-  // bench unit; no seat photo found): 0.19 m high, the rear plate's top a step below the front's.
-  // Thin black truss brackets stand beside it; a low lens housing fills the space below.
+  // Bare-edged plates, the rear lip a step below the front one. The lens projects back over
+  // the centre stack. At 0.62 m from the eye the plate spans 23° and clears the windscreen bow.
+  const glassZ = -0.25;
   const hud = [
-    [1030, 179],
-    [1034, 105],
-    [1052, 95],
-    [1099, 95],
-    [1110, 108],
-    [1113, 178],
-  ].map((p) => at(...p, -0.12));
+    [1015, 190],
+    [1019, 107],
+    [1042, 97],
+    [1100, 97],
+    [1123, 107],
+    [1127, 190],
+  ].map((p) => at(...p, glassZ));
   sheet(d, hud, m.glass, [0, 0, -1]);
   outline(d, hud, 0.0012, m.metal);
   const hudOutline = [d.root, hud];
   d.path(
     [
-      [1032, 140],
-      [1041, 129],
-      [1102, 129],
-      [1111, 140],
-    ].map((p) => at(...p, -0.118)),
+      [1018, 146],
+      [1031, 133],
+      [1111, 133],
+      [1124, 146],
+    ].map((p) => at(...p, glassZ + 0.002)),
     0.0008,
     black,
   );
   for (const side of [-1, 1]) {
-    const u = 1071.5 + side * 44.5;
-    d.rod(at(u, 212, -0.12), at(u + side * -1, 101, -0.12), 0.004, black);
+    const foot = at(1071 + side * 57, 194, glassZ);
+    d.rod(foot, at(1071 + side * 54, 107, glassZ), 0.004, black);
+    d.rod(foot, at(1071 + side * 37, 210, -0.035), 0.006, black);
   }
-  box(1071, 192, 76, 26, black, 0.12);
+  d.box([0.26, 0.024, 0.04], at(1071, 195, glassZ + 0.01), black);
+  d.box([0.18, 0.044, 0.23], at(1071, 201, -0.14), black);
   box(1071, 210, 81, 17, black, 0.13);
   box(1071, 520, 80, 65);
   for (let j = 0; j < 6; j++) box(1071, 498 + j * 9, 52, 4, panel);
@@ -1678,6 +1681,6 @@ function f15Cockpit(root, m) {
     derived,
     bindings,
     stations,
-    hud: hudSpec(...hudOutline, { profile: 'us-gen4', field: [20, 19], center: -5 }),
+    hudOutline,
   };
 }

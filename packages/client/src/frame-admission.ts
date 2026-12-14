@@ -26,6 +26,10 @@ export interface SceneAdmission {
   run<T>(task: () => T, options?: AdmissionOptions): Promise<T>;
   /** Jobs waiting, where the queue can say, so optional work can hold off behind a backlog. */
   readonly pending?: number;
+  /** Declared work waiting to run. May overlap with retained resources. */
+  readonly pendingBytes?: number;
+  /** Temporary headroom requested by the host, independent of queue order. */
+  readonly reservedBytes?: number;
 }
 /**
  * A larger frame budget for work that is backing up. Once the oldest waiting job (not a
@@ -64,6 +68,7 @@ interface Job {
   resolve: (result: unknown) => void;
   reject: (error: unknown) => void;
   options: AdmissionOptions;
+  bytes: number;
   queued: number;
   abort?: () => void;
   /** A queued background job's promise, the key `promote` finds it by. */
@@ -96,6 +101,32 @@ export function slowFrameBudget(recentFrames: readonly number[], budget: number)
 }
 export class FrameAdmissionQueue implements SceneAdmission {
   private jobs: Job[] = [];
+  private queuedBytes = 0;
+  private highWaterBytes = 0;
+  private hostBytes = 0;
+  get pendingBytes(): number {
+    return this.queuedBytes;
+  }
+  get peakPendingBytes(): number {
+    return this.highWaterBytes;
+  }
+  get reservedBytes(): number {
+    return this.hostBytes;
+  }
+
+  /** Reserve capacity for a temporary host allocation (for instance, decoding a photo).
+   * Release once the burst ends. This is a hint to caches, never a block on urgent work. */
+  reserve(bytes: number): () => void {
+    if (!Number.isSafeInteger(bytes) || bytes < 0 || !Number.isSafeInteger(this.hostBytes + bytes))
+      throw new RangeError('Reserve a nonnegative whole number of bytes');
+    if (this.disposed || bytes === 0) return () => {};
+    this.hostBytes += bytes;
+    let released = false;
+    return () => {
+      if (!released && !this.disposed) this.hostBytes -= bytes;
+      released = true;
+    };
+  }
   private background: Job[] = [];
   private readonly queuedBackground = new WeakMap<Promise<unknown>, Job>();
   private scheduled = false;
@@ -199,12 +230,16 @@ export class FrameAdmissionQueue implements SceneAdmission {
         reject,
         options,
         queued: this.clock(),
+        bytes: options.bytes ?? 0,
       };
+      this.queuedBytes += job.bytes;
+      this.highWaterBytes = Math.max(this.highWaterBytes, this.queuedBytes);
       job.abort = () => {
         const lane = this.jobs.includes(job) ? this.jobs : this.background;
         const index = lane.indexOf(job);
         if (index >= 0) {
           lane.splice(index, 1);
+          this.queuedBytes -= job.bytes;
           this.forget(job);
           reject(new DOMException('Admission cancelled', 'AbortError'));
         }
@@ -339,7 +374,7 @@ export class FrameAdmissionQueue implements SceneAdmission {
       }
       const next = lane[index];
       if (next === undefined) break;
-      const cost = next.options.bytes ?? 0;
+      const cost = next.bytes;
       const label = next.options.label ?? 'admission';
       // A frame's first job always runs, however long. After it, a job of a kind that has taken
       // longer than the budget left waits to open the next frame: a town tile's 10-25 ms request
@@ -352,6 +387,7 @@ export class FrameAdmissionQueue implements SceneAdmission {
       )
         break;
       lane.splice(index, 1);
+      this.queuedBytes -= next.bytes;
       this.forget(next);
       if (next.abort) next.options.signal?.removeEventListener('abort', next.abort);
       if (next.options.signal?.aborted) {
@@ -413,5 +449,7 @@ export class FrameAdmissionQueue implements SceneAdmission {
     }
     this.jobs = [];
     this.background = [];
+    this.queuedBytes = 0;
+    this.hostBytes = 0;
   }
 }

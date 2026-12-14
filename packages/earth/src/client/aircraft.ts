@@ -45,6 +45,7 @@ import {
   AircraftInput,
   AircraftState,
   aircraftAutopilot,
+  aircraftCollisionParts,
   aircraftCollisionProbes,
   aircraftTotalFuelFlow,
   flyAircraft,
@@ -76,6 +77,7 @@ import {
   type AircraftData,
   type AircraftInputData,
   type AircraftLightGroup,
+  type AircraftPartDamage,
   type AircraftSpec,
   type AircraftStateData,
   aircraftLightGroupOn,
@@ -516,8 +518,9 @@ export class EarthAircraft {
   };
 
   /**
-   * Airport pavement is drawn about half a metre above the terrain: aircraft stand on top of it,
-   * and beside it the ground rises to its edge over a few meters instead of meeting it as a ledge
+   * Airport pavement is drawn about half a metre above the terrain, and paved areas (car parks,
+   * plazas, a host's paved ramp) 0.3 to 0.42 m: aircraft stand on top of them, and beside them
+   * the ground rises to the edge over a few meters instead of meeting it as a ledge
    * (`sampleAirportSupport`). A wheel well above the ground (flying) has no shoulder to ride.
    */
   private support(x: number, z: number, y?: number): number | undefined {
@@ -887,26 +890,29 @@ export class EarthAircraft {
         options.markings,
       );
     const [x, y, z] = placement.position;
-    components.transform = {
-      // A parked placement on the terrain stands on the airport pavement drawn just above it.
-      pos: [
-        x,
-        placement.airborne !== undefined ? y : (sampleAirportPavement(this.root, x, z, y) ?? y),
-        z,
-      ],
-      rot: vehicleRotation(yaw, 0, 0),
-    };
+    const parked = placement.airborne === undefined;
+    // A parked placement on the terrain stands on the airport pavement drawn just above it.
+    const height = parked ? (sampleAirportPavement(this.root, x, z, y) ?? y) : y;
+    // The ground under a parked placement as `followGround` reads it, when it stands on it (not
+    // on a rooftop or a deck above it).
+    const support = parked ? this.support(x, z) : undefined;
+    const onGround = support !== undefined && Math.abs(height - support) <= STANDING_TOLERANCE;
+    components.transform = { pos: [x, height, z], rot: vehicleRotation(yaw, 0, 0) };
     const parkedVector = (components.aircraftInput as AircraftInputData | undefined)?.thrustVector;
     const input: AircraftInputData = {
       ...IDLE_AIRCRAFT_INPUT,
       ...(parkedVector === undefined ? {} : { thrustVector: parkedVector }),
     };
-    // An airport stand's aircraft starts at rest: gear down, flaps and actuators where its
-    // controls leave them, so the flight model leaves it alone from its first tick and `render`
-    // alone seats it on the ground. Settling on its struts instead took the first ticks, and
-    // pavement or finer terrain streaming in under it then (the busiest time) was a fall or a
-    // step the model counted as a crash: the wreck then sank to its strut ends.
-    const atRest = placement.airborne === undefined && id.startsWith('apron:');
+    // An aircraft parked on the ground starts at rest: gear down, flaps and actuators where its
+    // controls leave them, so the flight model leaves it alone from its first tick, and `render`
+    // (an airport stand's) or `followGround` (any other) alone seats it on the ground. Settling on
+    // its struts instead took the first ticks, and pavement or finer terrain streaming in under it
+    // then (the busiest time) was a fall or a step the model counted as a crash: the wreck then
+    // sank to its strut ends, or a host's aircraft placed on coarse terrain that finer terrain
+    // then put 17 m underground was thrown into the air and came down on its back (a TourCo base
+    // after a reload). One placed above the ground (a rooftop, a deck) settles on its own contacts.
+    const apron = id.startsWith('apron:');
+    const atRest = parked && (apron || onGround);
     components.aircraftState = {
       ...initialAircraftState(yaw),
       ...(parkedVector === undefined ? {} : { thrustVectorPosition: parkedVector }),
@@ -923,6 +929,8 @@ export class EarthAircraft {
     components.aircraftInput = input;
     this.world.spawnRaw(components, id);
     this.spawned.add(id);
+    // It stands on this ground from now: whatever streams in before the first frame is followed.
+    if (atRest && !apron && support !== undefined) this.standing.set(id, { x, z, ground: support });
     const modelLoad = {};
     this.modelLoads.set(id, modelLoad);
     if (placement.airborne !== undefined) this.launch(id, data.spec, yaw, placement.airborne);
@@ -1289,6 +1297,56 @@ export class EarthAircraft {
   }
 
   /**
+   * What is wrong with an aircraft, part by part, in the form {@link restoreDamage} takes back:
+   * each damaged part's integrity and whether it broke off, and whether it has come down.
+   * Undefined for no such aircraft, and for one that is whole.
+   */
+  damageState(
+    id: string,
+  ): { parts: Record<string, AircraftPartDamage>; crashed: boolean } | undefined {
+    const state = this.world.get(id, AircraftState);
+    if (state === undefined) return undefined;
+    const parts: Record<string, AircraftPartDamage> = {};
+    for (const [part, damage] of Object.entries(state.damage ?? {}))
+      parts[part] = { integrity: damage.integrity, detached: damage.detached };
+    if (Object.keys(parts).length === 0 && !state.crashed) return undefined;
+    return { parts, crashed: state.crashed };
+  }
+
+  /**
+   * Put damage a host saved ({@link damageState}) back on an aircraft, as it was when the host
+   * last saw it: each named part its integrity, those that broke off left off (no debris falls),
+   * and `crashed` an aircraft that has come down, which cannot fly until it is recovered or
+   * repaired. Parts its type does not have are ignored. False for no such aircraft.
+   */
+  restoreDamage(
+    id: string,
+    saved: { parts?: Readonly<Record<string, AircraftPartDamage>>; crashed?: boolean },
+  ): boolean {
+    const state = this.world.get(id, AircraftState);
+    const spec = this.world.get(id, Aircraft)?.spec;
+    if (state === undefined || spec === undefined) return false;
+    const known = new Set(aircraftCollisionParts(spec).map((part) => part.id));
+    const damage: Record<string, AircraftPartDamage> = {};
+    for (const [part, value] of Object.entries(saved.parts ?? {})) {
+      if (!known.has(part) || !Number.isFinite(value.integrity)) continue;
+      damage[part] = {
+        integrity: Math.min(1, Math.max(0, value.integrity)),
+        detached: value.detached === true,
+      };
+    }
+    const damaged = Object.keys(damage).length > 0;
+    if (!damaged && saved.crashed !== true) return true;
+    this.world.set(id, AircraftState, {
+      ...state,
+      ...(damaged ? { damage: { ...state.damage, ...damage } } : {}),
+      ...(saved.crashed === true ? { crashed: true } : {}),
+    });
+    this.render();
+    return true;
+  }
+
+  /**
    * Make an aircraft whole where it is, as {@link spawn} parks one: its parts back on, standing
    * at rest on the ground (or pavement) under it, gear down, engine off. A wreck is righted where
    * it lies; whoever is aboard stays aboard. False when nothing is wrong, when it is flying, or
@@ -1507,7 +1565,12 @@ export class EarthAircraft {
    * (`Renderer.shadowTexelSize`) takes the flown aircraft out of a sun shadow map too coarse for it;
    * leave it `undefined` while the aircraft casts from a map of its own ({@link shadowSubject}).
    */
-  render(camera?: readonly [number, number, number], shadowTexel?: number, zoom = 1): void {
+  render(
+    camera?: readonly [number, number, number],
+    shadowTexel?: number,
+    zoom = 1,
+    rotation?: AircraftCameraPose['rotation'],
+  ): void {
     if (!this.presenting) this.followGround();
     for (const [id, visual] of this.visuals) {
       let t = this.world.get(id, Transform);
@@ -1538,7 +1601,7 @@ export class EarthAircraft {
           apron &&
           id !== this.mountedId &&
           Math.hypot(t.pos[0] - camera[0], t.pos[1] - camera[1], t.pos[2] - camera[2]) > 12;
-        visual.updateView(distantApron ? [Infinity, Infinity, Infinity] : camera, zoom);
+        visual.updateView(distantApron ? [Infinity, Infinity, Infinity] : camera, zoom, rotation);
       }
       visual.updateShadows(id === this.mountedId ? shadowTexel : undefined);
       const channels = this.world.get(id, Aircraft)?.spec.visual;
@@ -1570,7 +1633,11 @@ export class EarthAircraft {
    * names), others lose theirs, and every model is posed from the world. Call it each frame after
    * the clip is applied, in place of the flight and `render`.
    */
-  present(camera: readonly [number, number, number], shadowTexel?: number): void {
+  present(
+    camera: readonly [number, number, number],
+    shadowTexel?: number,
+    rotation?: AircraftCameraPose['rotation'],
+  ): void {
     if (this.disposed) return;
     this.presenting = true;
     const wanted = [...this.world.query(Transform, Aircraft)]
@@ -1629,7 +1696,7 @@ export class EarthAircraft {
         },
       );
     }
-    this.render(camera, shadowTexel);
+    this.render(camera, shadowTexel, 1, rotation);
   }
 
   /** Aircraft models a playback is still loading (it waits for them before a frame is final). */

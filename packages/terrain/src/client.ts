@@ -38,6 +38,11 @@ export {
   cachingArchiveOpener,
 } from './archive-cache';
 export {
+  reopeningTerrainArchive,
+  TerrainArchiveReaders,
+  type TerrainArchiveReopenOptions,
+} from './archive-reopen';
+export {
   createTerrainArchiveSetArchive,
   type TerrainArchiveSetArchive,
   type TerrainArchiveSetArchiveOptions,
@@ -51,6 +56,12 @@ export {
   terrainUrbanGroundCoverage,
 } from './building-coverage';
 export {
+  createTerrainDetailRefresh,
+  type TerrainDetailRefresh,
+  type TerrainDetailRefreshNetwork,
+  type TerrainDetailRefreshOptions,
+} from './detail-refresh';
+export {
   cloneTerrainGroundMaterial,
   createTerrainGroundMaterial,
   createTerrainGroundMaterialAsync,
@@ -62,6 +73,7 @@ export {
   setTerrainGroundCrownReach,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRain,
   type TerrainGroundCrownReach,
   type TerrainGroundMaterial,
   type TerrainGroundMaterialOptions,
@@ -166,13 +178,20 @@ export type {
   TerrainTileArchive,
 } from './package-types';
 export {
+  TERRAIN_PAVED_AREA_TONE,
+  TERRAIN_PAVED_CHROMA,
+  TERRAIN_PAVING_CLASSES,
   TERRAIN_PAVING_FRESH,
   TERRAIN_PAVING_STRETCH,
   TERRAIN_PAVING_TONE,
   TERRAIN_PAVING_TURN,
+  terrainPavedAreaTone,
+  terrainPavedShare,
   terrainPavingAreaTone,
   terrainPavingFactor,
+  terrainPavingSalt,
   terrainPavingTone,
+  terrainRoadPavingTone,
 } from './paving-tone';
 export {
   createTerrainPyramidStream,
@@ -181,9 +200,11 @@ export {
   type TerrainPyramidBudget,
   type TerrainPyramidCoverageBand,
   type TerrainPyramidHeightSource,
+  type TerrainPyramidLayerHost,
   type TerrainPyramidLayerRefresh,
   type TerrainPyramidLayerTiming,
   type TerrainPyramidLookAheadOptions,
+  type TerrainPyramidObjectChange,
   type TerrainPyramidSelection,
   type TerrainPyramidSelectionOptions,
   type TerrainPyramidStatsOptions,
@@ -222,6 +243,7 @@ export {
   type DefaultTerrainSemanticRendererOptions,
   disposeTerrainSemanticObject,
   setTerrainWaterTime,
+  type TerrainAirfieldGround,
   type TerrainSemanticMeshMaterials,
   type TerrainSemanticMeshOptions,
   type TerrainSemanticPyramidLayerOptions,
@@ -384,15 +406,28 @@ export {
 export { createBuiltUpTileEnricher } from './built-up-client';
 export {
   decodeBuiltUpGrid,
+  decodeTerrainShareGrid,
   emptyTerrainBuiltUpCoverage,
   sampleTerrainBuiltUp,
   type TerrainBuiltUpCoverage,
   type TerrainBuiltUpGrid,
   type TerrainBuiltUpSource,
+  type TerrainShareGrid,
   terrainBuiltUpCoverage,
   terrainBuiltUpCovers,
   withTerrainBuiltUp,
 } from './built-up-grid';
+export { createCanopyTileEnricher } from './canopy-client';
+export {
+  decodeCanopyGrid,
+  emptyTerrainCanopyCoverage,
+  sampleTerrainCanopy,
+  type TerrainCanopyCoverage,
+  type TerrainCanopyGrid,
+  type TerrainCanopySource,
+  terrainCanopyCoverage,
+  withTerrainCanopy,
+} from './canopy-grid';
 export {
   CLASSIFIED_COVER_CLASSES,
   createClassifiedCoverTileEnricher,
@@ -448,11 +483,13 @@ export {
   type TerrainSemanticDecoderWorker,
 } from './semantic-decoder-worker';
 export {
+  createTerrainSemanticReader,
   deriveOverzoomTerrainSemanticTilePacket,
   deriveTerrainSemanticTileContentHash,
   deriveTerrainSemanticTilePacket,
   keepTerrainSemanticTile,
   packTerrainSemanticTile,
+  type TerrainSemanticReaderOptions,
   type TerrainSemanticTileEdit,
   type TerrainSemanticTilePacket,
   terrainSemanticTileFromPacket,
@@ -461,6 +498,7 @@ export {
 } from './semantic-packet';
 export {
   appendTerrainStreetLights,
+  createTerrainLampGlow,
   type TerrainStreetLight,
   updateTerrainStreetLights,
 } from './surface-lights';

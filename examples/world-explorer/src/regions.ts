@@ -257,6 +257,64 @@ export function regionUrl(current: URL, region: WorldRegion): URL {
   return next;
 }
 
+/** Curated walks are ordinary deep links. The URL carries the complete pose so a
+ * shared view still works after the suggested walks change. Times are UTC. */
+export const REGION_WALKS = [
+  {
+    label: 'Waikīkī · midday surf',
+    region: 'oahu',
+    lat: 21.2765837,
+    lon: -157.8276946,
+    alt: 2.74,
+    yaw: 0.78,
+    date: '2026-06-20T22:30:00Z',
+    weather: 'sunny',
+  },
+  {
+    label: 'Pike Place · afternoon rain',
+    region: DEFAULT_WORLD_REGION.id,
+    lat: 47.6095474,
+    lon: -122.3419972,
+    alt: 52,
+    yaw: -2.415,
+    date: '2026-06-20T22:00:00Z',
+    weather: 'rain',
+  },
+  {
+    label: 'Connaught Place · afternoon',
+    region: 'new-delhi',
+    lat: 28.633615,
+    lon: 77.218941,
+    alt: 240,
+    yaw: 2.466,
+    date: '2026-06-20T10:00:00Z',
+    weather: 'fair',
+  },
+] as const;
+
+export function regionWalkUrl(current: URL, walk: (typeof REGION_WALKS)[number]): URL {
+  const region = WORLD_REGIONS.find((entry) => entry.id === walk.region);
+  if (!region) throw new Error(`Unknown walk region: ${walk.region}`);
+  const next = regionUrl(current, region);
+  const { lat, lon, alt, yaw, date, weather } = walk;
+  for (const key of ['stop', 'autopilot', 'aerialOrtho', 'sky', 'month', 'freeze'])
+    next.searchParams.delete(key);
+  for (const [key, value] of Object.entries({
+    lat,
+    lon,
+    alt,
+    yaw,
+    pitch: 0,
+    date,
+    weather,
+    mode: 'human',
+    navigation: 'walk',
+    walkView: 'first',
+  }))
+    next.searchParams.set(key, String(value));
+  return next;
+}
+
 export function createRegionControls(select: HTMLSelectElement): void {
   const params = new URLSearchParams(location.search);
   const selected = selectedRegion(params);
@@ -266,8 +324,17 @@ export function createRegionControls(select: HTMLSelectElement): void {
     select.add(option);
   }
   for (const region of WORLD_REGIONS) select.add(new Option(region.label, region.id));
+  const walks = document.createElement('optgroup');
+  walks.label = 'Walks';
+  for (const walk of REGION_WALKS) walks.append(new Option(walk.label, `walk-${walk.region}`));
+  select.append(walks);
   select.value = selected?.id ?? '';
   select.addEventListener('change', () => {
+    const walk = REGION_WALKS.find((entry) => select.value === `walk-${entry.region}`);
+    if (walk) {
+      location.assign(regionWalkUrl(new URL(location.href), walk));
+      return;
+    }
     const region = WORLD_REGIONS.find((candidate) => candidate.id === select.value);
     if (region) location.assign(regionUrl(new URL(location.href), region));
   });

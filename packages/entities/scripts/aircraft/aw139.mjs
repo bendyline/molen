@@ -741,7 +741,7 @@ function cockpit(root, m, shell, apertures) {
   }
   pt.gauge(px(552), py(1381), z - 0.019, 0.022, undefined, false);
   for (const u of [372, 483, 855, 967]) {
-    d.box([0.06, 0.012, 0.008], at(u, 1384, -0.025), d.dark);
+    d.box([0.06, 0.012, 0.029], at(u, 1384, -0.014), d.dark);
     d.text('AW139', at(u, 1384, -0.032), 0.005, Math.PI, d.ivory);
   }
   // Landing-gear panel under the standby instrument, right of the chart display (Ahunt CC0 panel

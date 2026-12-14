@@ -34,6 +34,7 @@ import {
   type TransportJunction,
 } from '@bendyline/molen-ambient/kernel';
 import type { SceneAdmission } from '@bendyline/molen-client';
+import type { FigureStyle } from '@bendyline/molen-figures/client';
 import { World } from '@bendyline/molen-kernel/world';
 import type { AircraftSpec, RailVehicleProfile, VehicleData } from '@bendyline/molen-schema';
 import type {
@@ -152,6 +153,8 @@ export interface EarthAmbientContent {
 }
 
 export interface EarthAmbientOptions {
+  /** Default style for people in traffic and on foot. */
+  figureStyle?: FigureStyle;
   /** Road rule at a terrain tile's centre, in the same world frame as surface generation. */
   drivingSideAt?: (x: number, z: number) => 'right' | 'left';
   /** A world to share (the Earth vehicles world); a private one is stepped otherwise. */
@@ -213,8 +216,8 @@ export function ambientDensity(settings: EarthAmbientSettings): number {
 /** The kernel's spawn rates at a density. */
 function densityPolicy(density: number) {
   return {
-    car: { perLaneKm: BASE_DENSITY.car * density },
-    pedestrian: { perLaneKm: BASE_DENSITY.pedestrian * density },
+    car: { perLaneKm: BASE_DENSITY.car * density, preferJunctions: true },
+    pedestrian: { perLaneKm: BASE_DENSITY.pedestrian * density, preferJunctions: true },
     train: { perLaneKm: BASE_DENSITY.train * density },
     boat: { perLaneKm: BASE_DENSITY.boat * density },
   };
@@ -445,6 +448,7 @@ export class EarthAmbient implements SemanticTileObserver {
     this.content = content;
     this.occupantsOn = settings.occupants !== false;
     this.renderer = createAmbientRenderer({
+      ...(options.figureStyle ? { figureStyle: options.figureStyle } : {}),
       budget: {
         ...(this.occupantsOn ? {} : { occupantsPerCar: 0 }),
         ...(settings.idleVehicleModels !== undefined

@@ -9,6 +9,7 @@ import {
   setParkedVehicleHidden,
   threeWheelerProxyGeometry,
   twoWheelerProxyGeometry,
+  vehicleCameraPose,
   vehicleProxyGeometry,
   wheelTravelSignals,
 } from '../src/vehicles';
@@ -491,5 +492,32 @@ describe('instanced parked vehicles', () => {
     mesh.getMatrixAt(1, restored);
     expect(restored.equals(before)).toBe(true);
     expect(setParkedVehicleHidden(mesh, 9, true)).toBe(false);
+  });
+});
+
+describe('vehicle chase camera', () => {
+  // A vehicle at the origin facing +Z: the chase camera sits on -Z.
+  const chase = (eyeHeight: number, length: number) =>
+    vehicleCameraPose(
+      { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
+      { driverEye: [0.4, eyeHeight, 0.2], length },
+      { view: 'chase' },
+    );
+
+  it('sits low behind a car so the road ahead fills the view', () => {
+    // A compact hatchback (the Clio's eye and length): about 3 m up, 14° down.
+    const pose = chase(1.17, 4.233);
+    expect(pose.position[1]).toBeCloseTo(2.97, 2);
+    expect(pose.position[2]).toBeCloseTo(-7.233, 3);
+    expect(pose.pitch).toBeCloseTo(-0.2527, 3);
+    // A low sports car keeps the same floor.
+    expect(chase(0.855, 4.643).position[1]).toBeCloseTo(2.95, 2);
+  });
+
+  it('rises over a tall roof, no higher than the old fixed chase', () => {
+    // A city bus's camera stays above its ~3.2 m roof.
+    expect(chase(1.95, 12).position[1]).toBeCloseTo(3.75, 2);
+    expect(chase(2.27, 13.24).position[1]).toBeCloseTo(3.9, 2);
+    expect(chase(25.8, 150.2).position[1]).toBeCloseTo(3.9, 2);
   });
 });

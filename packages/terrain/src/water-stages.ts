@@ -130,8 +130,8 @@ export interface TerrainWaterStagesOptions {
   sourceMinLevel: number;
   sourceMaxLevel: number;
   /**
-   * The elevation levels are read from. Optional: without it, the first `transformHeightfield`
-   * call's source is used, and staging waits for it.
+   * The elevation levels are read from until `transformHeightfield` is first called, whose source
+   * is used from then on. Optional: without it, staging waits for that call.
    */
   heights?: TerrainPyramidHeightSource;
   /** Height of the sea, for projected-Earth terrain (see `TerrainSemanticMeshOptions.seaLevel`). */
@@ -400,27 +400,47 @@ function latticeOver(bounds: readonly number[], step: number, pad: number): Latt
   };
 }
 
-/** Mark the lattice points inside any of `polygons` with `mark`. */
+/** A part of a lattice: `cols` x `rows` of its points from its column `c0` and row `r0`. */
+interface LatticeWindow {
+  c0: number;
+  r0: number;
+  cols: number;
+  rows: number;
+}
+
+/**
+ * Mark the lattice points inside any of `polygons` with `mark`. Given a `window`, only its points,
+ * into `cells` the window's size: each point is placed as the whole lattice places it, so it is
+ * marked exactly as it would be there.
+ */
 function rasterize(
   lattice: Lattice,
   polygons: readonly WorldPolygon[],
   cells: Uint8Array,
   mark: number,
+  window?: LatticeWindow,
 ): void {
   const { x0, z0, step, cols, rows } = lattice;
   const zStep = lattice.zStep ?? step;
+  const left = window?.c0 ?? 0,
+    top = window?.r0 ?? 0,
+    across = window?.cols ?? cols,
+    down = window?.rows ?? rows;
   const crossings: number[] = [];
   for (const polygon of polygons) {
     const [minX, minZ, maxX, maxZ] = polygon.bounds;
     if (maxX < x0 || maxZ < z0 || minX > x0 + cols * step || minZ > z0 + rows * zStep) continue;
-    const r0 = Math.max(0, Math.ceil((minZ - z0) / zStep));
-    const r1 = Math.min(rows - 1, Math.floor((maxZ - z0) / zStep));
+    const r0 = Math.max(top, Math.ceil((minZ - z0) / zStep));
+    const r1 = Math.min(top + down - 1, Math.floor((maxZ - z0) / zStep));
     for (let r = r0; r <= r1; r++) {
       rowCrossings(polygon, z0 + r * zStep, crossings);
       for (let k = 0; k + 1 < crossings.length; k += 2) {
-        const c0 = Math.max(0, Math.ceil(((crossings[k] as number) - x0) / step));
-        const c1 = Math.min(cols - 1, Math.floor(((crossings[k + 1] as number) - x0) / step));
-        for (let c = c0; c <= c1; c++) cells[r * cols + c] = mark;
+        const c0 = Math.max(left, Math.ceil(((crossings[k] as number) - x0) / step));
+        const c1 = Math.min(
+          left + across - 1,
+          Math.floor(((crossings[k + 1] as number) - x0) / step),
+        );
+        for (let c = c0; c <= c1; c++) cells[(r - top) * across + c - left] = mark;
       }
     }
   }
@@ -515,13 +535,17 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     throw new RangeError('water staging cacheScale must be a positive number');
   const kept = (size: number): number => Math.max(12, Math.round(size * cacheScale));
   let disposed = false;
-  let provideHeights: ((source: TerrainPyramidHeightSource) => void) | undefined;
-  const heights: Promise<TerrainPyramidHeightSource> =
-    options.heights !== undefined
-      ? Promise.resolve(options.heights)
-      : new Promise((resolve) => {
-          provideHeights = resolve;
-        });
+  /**
+   * The stream's own source, as `transformHeightfield` is handed it. A host's `heights` is often
+   * a stand-in that loads only once the stream exists (an Earth view's), and a stream's first
+   * tiles are transformed before it does: their ground waited for their water, their water for
+   * the stand-in, and the view never opened.
+   */
+  let streamSource: TerrainPyramidHeightSource | undefined;
+  let provideStream!: (source: TerrainPyramidHeightSource) => void;
+  const streamReady = new Promise<TerrainPyramidHeightSource>((resolve) => {
+    provideStream = resolve;
+  });
   /** Each native tile's water in world X/Z, kept for the tiles around it. */
   const waters = new Map<string, Promise<WorldFeature[] | undefined>>();
   const fields = new Map<string, Promise<Heightfield | undefined>>();
@@ -659,14 +683,20 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     return remember(walks, key, walk, kept(256));
   };
 
-  const fieldOf = (
-    source: TerrainPyramidHeightSource,
-    address: TerrainPyramidTileAddress,
-  ): Promise<Heightfield | undefined> => {
+  /** An elevation field: from the stream's source once known, until then whichever answers. */
+  const fieldOf = (address: TerrainPyramidTileAddress): Promise<Heightfield | undefined> => {
     const key = terrainPyramidTileKey(address);
     const known = fields.get(key);
     if (known) return remember(fields, key, known, kept(48));
-    const pending = source.load(address, NEVER).catch(() => undefined);
+    const fromStream = (): Promise<Heightfield | undefined> =>
+      streamReady.then((source) => source.load(address, NEVER));
+    const pending = (
+      streamSource !== undefined
+        ? streamSource.load(address, NEVER)
+        : options.heights !== undefined
+          ? Promise.race([fromStream(), options.heights.load(address, NEVER)])
+          : fromStream()
+    ).catch(() => undefined);
     void pending.then((value) => {
       if (value === undefined && fields.get(key) === pending) fields.delete(key);
     });
@@ -683,7 +713,6 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     bounds: readonly number[],
     level: number,
   ): Promise<((x: number, z: number) => number) | undefined> => {
-    const source = await heights;
     const size = terrainPyramidTileSize(pyramid, level);
     const count = terrainPyramidTileCount(level);
     const column = (x: number): number =>
@@ -695,7 +724,7 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     for (let z = row(bounds[1] as number); z <= row(bounds[3] as number); z++)
       for (let x = column(bounds[0] as number); x <= column(bounds[2] as number); x++)
         wanted.push(
-          fieldOf(source, { level, x, z }).then((field) => {
+          fieldOf({ level, x, z }).then((field) => {
             if (field) tiles.set(z * count + x, field);
           }),
         );
@@ -876,8 +905,10 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
   return {
     source,
     async transformHeightfield(context, heightSource) {
-      provideHeights?.(heightSource);
-      provideHeights = undefined;
+      if (streamSource === undefined) {
+        streamSource = heightSource;
+        provideStream(heightSource);
+      }
       const { heightfield, address, origin, tileSize, signal } = context;
       // From the feature tiles' finest level on: a terrain tile waits here for its feature tile,
       // and coarser ones, a city's dense tiles a view loads first, waited up to 2.7 s each over
@@ -942,30 +973,20 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
       const near = [...filled.values()].filter((body) => boundsTouch(body.bounds, box, reach));
       if (near.length === 0) return undefined;
       // Caps on a lattice half a finest cell apart, reaching past the box so a shore beyond it
-      // counts; read at the nearest point.
+      // counts; read at the nearest point. Only the part the bodies reach is kept: elsewhere the
+      // ground stands as it is.
       const step = finestCell / 2;
       const pad = Math.ceil(reach / step) + 1;
       const lattice = latticeOver(box, step, pad);
-      const { x0, z0, cols, rows } = lattice;
-      const caps = new Float32Array(cols * rows).fill(Infinity);
-      for (const { stage, polygons } of near) {
-        const inside = new Uint8Array(cols * rows);
-        rasterize(lattice, polygons, inside, INSIDE);
-        const distance = distanceFrom(inside, cols, rows, step, step);
-        for (let i = 0; i < caps.length; i++) {
-          const d = distance[i] as number;
-          const cap =
-            d === 0
-              ? stage.level
-              : d <= reach + step && stage.bank !== undefined
-                ? bankHeight(stage.bank, d - step, spill, rise)
-                : Infinity;
-          if (cap < (caps[i] as number)) caps[i] = cap;
-        }
-      }
+      const { x0, z0 } = lattice;
+      const capped = terrainWaterBankCaps(lattice, near, spill, rise);
+      // A body near the box is a correction even where it caps nothing, as it always was: whether
+      // there is one decides where road grading reads its ground.
+      if (capped === undefined) return (_x, _z, elevation) => elevation;
+      const { c0, r0, cols, rows, caps } = capped;
       return (x, z, elevation) => {
-        const c = Math.round((toX(x) - x0) / step);
-        const r = Math.round((toZ(z) - z0) / step);
+        const c = Math.round((toX(x) - x0) / step) - c0;
+        const r = Math.round((toZ(z) - z0) / step) - r0;
         if (c < 0 || r < 0 || c >= cols || r >= rows) return elevation;
         return Math.min(elevation, caps[r * cols + c] as number);
       };
@@ -1032,6 +1053,100 @@ function bankHeight(bank: number, out: number, spill: number, rise: number): num
   if (past <= 0) return bank;
   if (past >= rise) return Infinity;
   return bank + (BANK_SLOPE * past) / (1 - past / rise);
+}
+
+/** Where road grading's ground stands capped beside filled bodies (`terrainWaterBankCaps`). */
+interface BankCaps {
+  /** The window of the lattice the bodies reach; every point outside it is uncapped. */
+  c0: number;
+  r0: number;
+  cols: number;
+  rows: number;
+  /** The highest the ground may stand at each point of the window, row by row (Infinity: any). */
+  caps: Float32Array;
+}
+
+/**
+ * The most the ground may stand at the points of `lattice` beside `bodies`: a body's level inside
+ * it, and its `bankHeight` within `spill + rise` of its shore (distances by `distanceFrom`, from
+ * the points inside it), the lowest where bodies meet. Undefined when no body reaches the lattice.
+ *
+ * Each body is read only in its own window of the lattice: its outline, with `spill + rise` and
+ * two points more around it. This is the whole lattice's answer, not an approximation of it. A
+ * point outside the window is farther from every point inside the body than its reach, so it is
+ * uncapped either way. A point inside it takes its distance from a shortest path, and the
+ * transform's shortest paths run within the box of their two ends, which the window holds: a path
+ * that leaves it is longer by most of a step, far beyond the transform's rounding. Read whole, a
+ * tile's box was 1-4 M points for each pond or canal near it, and road grading asks for one in each
+ * of several boxes around every tile: half the main thread of a flight over Amsterdam.
+ * @internal Exported for its reference test.
+ */
+export function terrainWaterBankCaps(
+  lattice: Lattice,
+  bodies: readonly { stage: TerrainWaterStage; polygons: readonly WorldPolygon[] }[],
+  spill: number,
+  rise: number,
+): BankCaps | undefined {
+  const { x0, z0, step, cols, rows } = lattice;
+  const reach = spill + rise;
+  const margin = reach + 2 * step;
+  const windows: {
+    stage: TerrainWaterStage;
+    polygons: readonly WorldPolygon[];
+    window: LatticeWindow;
+  }[] = [];
+  let c0 = cols,
+    r0 = rows,
+    c1 = -1,
+    r1 = -1;
+  for (const { stage, polygons } of bodies) {
+    let minX = Infinity,
+      minZ = Infinity,
+      maxX = -Infinity,
+      maxZ = -Infinity;
+    for (const { bounds } of polygons) {
+      if (bounds[0] < minX) minX = bounds[0];
+      if (bounds[1] < minZ) minZ = bounds[1];
+      if (bounds[2] > maxX) maxX = bounds[2];
+      if (bounds[3] > maxZ) maxZ = bounds[3];
+    }
+    const left = Math.max(0, Math.floor((minX - margin - x0) / step));
+    const top = Math.max(0, Math.floor((minZ - margin - z0) / step));
+    const right = Math.min(cols - 1, Math.ceil((maxX + margin - x0) / step));
+    const bottom = Math.min(rows - 1, Math.ceil((maxZ + margin - z0) / step));
+    if (!(left <= right && top <= bottom)) continue;
+    windows.push({
+      stage,
+      polygons,
+      window: { c0: left, r0: top, cols: right - left + 1, rows: bottom - top + 1 },
+    });
+    c0 = Math.min(c0, left);
+    r0 = Math.min(r0, top);
+    c1 = Math.max(c1, right);
+    r1 = Math.max(r1, bottom);
+  }
+  if (windows.length === 0) return undefined;
+  const across = c1 - c0 + 1;
+  const caps = new Float32Array(across * (r1 - r0 + 1)).fill(Infinity);
+  for (const { stage, polygons, window } of windows) {
+    const inside = new Uint8Array(window.cols * window.rows);
+    rasterize(lattice, polygons, inside, INSIDE, window);
+    const distance = distanceFrom(inside, window.cols, window.rows, step, step);
+    for (let r = 0; r < window.rows; r++) {
+      const row = (r + window.r0 - r0) * across + window.c0 - c0;
+      for (let c = 0; c < window.cols; c++) {
+        const d = distance[r * window.cols + c] as number;
+        const cap =
+          d === 0
+            ? stage.level
+            : d <= reach + step && stage.bank !== undefined
+              ? bankHeight(stage.bank, d - step, spill, rise)
+              : Infinity;
+        if (cap < (caps[row + c] as number)) caps[row + c] = cap;
+      }
+    }
+  }
+  return { c0, r0, cols: across, rows: r1 - r0 + 1, caps };
 }
 
 const stageKey = (stage: TerrainWaterStage): string => `${stage.level}/${stage.bank}/${stage.sea}`;

@@ -983,37 +983,39 @@ function gripenCockpit(root, m) {
   sheet(d, rect(-0.075, 2.37, 0.061, 0.122, -0.032), black, [0, 0, -1]);
   for (const [i, l] of ['MENU', 'COM', 'NAV', 'SYS'].entries())
     txt(l, -0.075, 2.41 - i * 0.028, 0.006, green, -0.037);
-  const hud = group(cabin, 'Gripen-HUD', [0, 2.21, 3.95]),
+  const hud = group(cabin, 'Gripen-HUD', [0, 2.28, 3.73]),
     hd = detailKit(hud, hud.name);
   hud.rotation.x = -0.18;
   // A shield of glass (Czech pilot's in-flight seat photograph; ADAS 2018 seat view): a gently
   // arched top with small chamfers, straight sides, the lower 40% tapering to a foot three
   // quarters as wide, with a thin gold edge and no frame. Black posts rise from the coaming
-  // outboard of the foot to clamps at mid-height. Its top stands 5° above the boresight.
+  // outboard of the foot to clamps at mid-height. Rake them back over the keypad so the
+  // shield fills more of the windscreen without widening the glass into the bow.
   const hc = [
     [-0.15, 0, 0],
-    [-0.2, 0.145, 0],
-    [-0.2, 0.28, 0],
-    [-0.155, 0.33, 0],
-    [-0.1162, 0.3431, 0],
-    [-0.0775, 0.3525, 0],
-    [-0.0388, 0.3581, 0],
-    [0.0, 0.36, 0],
-    [0.0388, 0.3581, 0],
-    [0.0775, 0.3525, 0],
-    [0.1162, 0.3431, 0],
-    [0.155, 0.33, 0],
-    [0.2, 0.28, 0],
-    [0.2, 0.145, 0],
+    [-0.2, 0.12, 0],
+    [-0.2, 0.2, 0],
+    [-0.14, 0.25, 0],
+    [-0.105, 0.2631, 0],
+    [-0.07, 0.2725, 0],
+    [-0.035, 0.2781, 0],
+    [0.0, 0.28, 0],
+    [0.035, 0.2781, 0],
+    [0.07, 0.2725, 0],
+    [0.105, 0.2631, 0],
+    [0.14, 0.25, 0],
+    [0.2, 0.2, 0],
+    [0.2, 0.12, 0],
     [0.15, 0, 0],
   ];
   sheet(hd, hc, m.glass, [0, 0, -1]);
   const hudOutline = [hud, hc];
   outline(hd, hc, 0.0022, mat('Gripen-HUD-edge', '#b08d4a', { metalness: 0.6, roughness: 0.35 }));
   for (const side of [-1, 1]) {
-    hd.rod([side * 0.17, -0.035, 0.015], [side * 0.205, 0.17, 0], 0.009, button);
-    hd.box([0.014, 0.022, 0.01], [side * 0.203, 0.17, 0], button);
+    hd.rod([side * 0.17, -0.07, 0.16], [side * 0.205, 0.14, 0], 0.009, button);
+    hd.box([0.014, 0.022, 0.01], [side * 0.203, 0.14, 0], button);
   }
+  hd.box([0.31, 0.018, 0.16], [0, -0.009, 0.077], button);
   hd.finish();
   const lamp = group(panelMount, 'Gripen-gear-lamp', [0.34, 2.02, z - 0.027]),
     ld = detailKit(lamp, lamp.name);

@@ -7416,6 +7416,7 @@ export function roadVehicleModel(s) {
   // cushion and backrest, `seatAccent` the side bolsters (black without it), `seatStitch` contrast
   // stitching down the panels' edges (a GTI's tartan centres, a Civic Sport's red stitching).
   const seatProfile = interiorProfile(s.id);
+  const release = mat('upholstery-buckle', '#b74338', 0, 0.7);
   const seatInsert = seatProfile.seatInsert
     ? mat('upholstery-insert', seatProfile.seatInsert, 0, 0.92)
     : undefined;
@@ -7433,6 +7434,7 @@ export function roadVehicleModel(s) {
       seatRoot.name = `seat-${row}-${x > 0 ? 'left' : 'right'}`;
       root.add(seatRoot);
       const upholstery = detailKit(seatRoot, 'upholstery');
+      const rearBench = row > 0 && f.rows >= 5;
       const ceiling =
         Math.min(
           ...[-0.215, 0.215].flatMap((dx) =>
@@ -7446,12 +7448,22 @@ export function roadVehicleModel(s) {
       upholstery.box([0.43, 0.1, 0.45], [x, 0, z], seat);
       const back = upholstery.box([0.43, 0.48, 0.08], [x, 0.25, z - 0.2], seat);
       back.rotation.x = -0.13;
-      for (const dx of [-0.17, 0.17])
-        upholstery.box([0.045, 0.4, 0.11], [x + dx, 0.25, z - 0.16], seatAccent ?? black);
-      if (seatAccent)
-        // Raised side rolls on the cushion in the bolsters' colour.
-        for (const dx of [-0.19, 0.19])
-          upholstery.box([0.05, 0.03, 0.4], [x + dx, 0.062, z + 0.005], seatAccent);
+      for (const dx of [-0.17, 0.17]) {
+        // A tapered shoulder bolster follows the back rake. The lower rolls
+        // stop short of the cushion edge, leaving a clear seam around the pad.
+        const roll = upholstery.add(
+          new T.CylinderGeometry(0.032, 0.041, 0.397, rearBench ? 6 : 8),
+          seatAccent ?? seat,
+          [x + dx, 0.257, z - 0.16],
+        );
+        roll.scale.z = 1.31;
+        roll.rotation.x = -0.13;
+        upholstery.box(
+          [0.054, 0.037, 0.383],
+          [x + dx, 0.051, z + 0.005],
+          seatAccent ?? seat,
+        ).rotation.z = Math.sign(dx) * 0.19;
+      }
       // The backrest's panels lie on its reclined face: centre 4.2 cm ahead of its middle.
       const onBack = (size, dx, dy, m) => {
         const panel = upholstery.box(
@@ -7477,14 +7489,20 @@ export function roadVehicleModel(s) {
       upholstery.box([0.25, 0.16, 0.09], [x, 0.59, z - 0.22], seat);
       for (const dx of [-0.075, 0.075])
         upholstery.rod([x + dx, 0.42, z - 0.22], [x + dx, 0.55, z - 0.22], 0.008, chrome);
-      for (const dx of [-0.11, 0.11])
-        upholstery.rod([x + dx, 0.065, z - 0.16], [x + dx, 0.065, z + 0.17], 0.0025, chrome);
-      upholstery.rod(
-        [x + Math.sign(x) * 0.15, 0.45, z - 0.16],
-        [x - Math.sign(x) * 0.15, 0.07, z + 0.08],
-        0.013,
-        black,
-      );
+      // Empty seat. Stow the webbing down the outer shoulder, with a sliding
+      // tongue. The recessed buckle is on the tunnel side, beside the hip.
+      const out = Math.sign(x);
+      const shoulder = x + out * 0.201;
+      upholstery.box([0.014, 0.413, 0.046], [shoulder, 0.26, z - 0.151], black).rotation.x = -0.13;
+      upholstery.box([0.025, 0.036, 0.061], [shoulder, 0.45, z - 0.176], black);
+      if (!rearBench) upholstery.box([0.021, 0.029, 0.048], [shoulder, 0.293, z - 0.15], chrome);
+      upholstery.box([0.032, 0.074, 0.049], [x - out * 0.192, 0.081, z - 0.062], black).rotation.x =
+        0.25;
+      upholstery.box(
+        [0.023, 0.009, 0.031],
+        [x - out * 0.192, 0.117, z - 0.053],
+        release,
+      ).rotation.x = 0.25;
       upholstery.finish();
       seatRoot.updateMatrixWorld(true);
       seatRoot.traverse((mesh) => {

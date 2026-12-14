@@ -6,6 +6,7 @@ import {
   installVehicles,
   Mounted,
   mountEntity,
+  placeVehicle,
   rightVehicle,
   stepVehicle,
   unmountEntity,
@@ -455,6 +456,27 @@ describe('a car lying off its wheels', () => {
     // On its wheels there is nothing to right, and it can be driven away.
     expect(rightVehicle(world, 'car', env)).toBe(false);
     expect(mountEntity(world, 'driver', 'car')).toBe(true);
+  });
+
+  it('can be set down elsewhere, upright and at rest along a road, its driver still aboard', () => {
+    const world = overturned();
+    // A road 1.2 m higher, 30 m away, running east (yaw π/2).
+    const env: VehicleEnvironment = { groundHeight: (x) => (x > 20 ? 1.2 : 0) };
+    for (let tick = 0; tick < 180; tick++) world.step();
+    expect(placeVehicle(world, 'car', env, 30, 5, Math.PI / 2)).toBe(true);
+    const placed = world.get('car', VehicleState);
+    const at = world.get('car', Transform);
+    expect(placed?.freeBody).toBeUndefined();
+    expect(placed?.yaw).toBeCloseTo(Math.PI / 2, 6);
+    expect(placed?.speed).toBe(0);
+    expect(at?.pos).toEqual([30, 1.2, 5]);
+    expect(quatRotateVec3(at?.rot ?? [0, 0, 0, 1], [0, 1, 0])[1]).toBeCloseTo(1, 6);
+    expect(world.get('driver', Mounted)?.vehicle).toBe('car');
+    // Not while it is moving, nor where there is no ground.
+    world.patch('car', VehicleState, { speed: 6 });
+    expect(placeVehicle(world, 'car', env, 40, 5, 0)).toBe(false);
+    world.patch('car', VehicleState, { speed: 0 });
+    expect(placeVehicle(world, 'car', { groundHeight: () => undefined }, 40, 5, 0)).toBe(false);
   });
 
   it('is not righted while it is still moving', () => {

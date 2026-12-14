@@ -251,6 +251,36 @@ export function earthArrivalAdmission(backend: 'auto' | 'webgl' | 'webgpu' | und
   };
 }
 
+/**
+ * The shadow map to reserve before any shader is built: it stays resident even on tiers that park
+ * shadows. WebGL builds it again at a new size, so a page short of memory starts at Low (1024
+ * squared, 8 MiB). WebGPU keeps its first allocation for good, so it reserves the most the view
+ * will draw, `maxShadows` (the shadows of its highest level; default High): Medium (2048 squared,
+ * 32 MiB) where that is Medium or none, rather than High's 4096 squared and 128 MiB. A WebGPU view
+ * then draws no finer shadows than it reserved (`earthShadowCeiling`).
+ */
+export function earthShadowReservation(
+  backend: 'webgl' | 'webgpu',
+  lowMemory: boolean,
+  maxShadows: 'off' | 'medium' | 'high' = 'high',
+): 'low' | 'medium' | 'high' {
+  if (backend === 'webgl') return lowMemory ? 'low' : 'high';
+  return maxShadows === 'high' ? 'high' : 'medium';
+}
+
+/**
+ * The shadows a view draws at a tier, held to what its backend can draw from the map it reserved
+ * (`earthShadowReservation`): WebGPU never grows its map, so a view that reserved Medium draws
+ * Medium where the tier asks for High. WebGL rebuilds its map at any size.
+ */
+export function earthShadowCeiling(
+  wanted: 'off' | 'medium' | 'high',
+  backend: 'webgl' | 'webgpu',
+  reserved: 'low' | 'medium' | 'high',
+): 'off' | 'medium' | 'high' {
+  return backend === 'webgpu' && reserved !== 'high' && wanted === 'high' ? 'medium' : wanted;
+}
+
 /** Main-thread work per frame (ms, smoothed) below which a frame has time to spare, and above
  * which it has none; between the two the choice stands. */
 const SPARE_WORK_MS = 10;
@@ -260,16 +290,30 @@ const BUSY_WORK_MS = 13;
  * Chooses `earthAdmission`'s budget from the main-thread work each frame measures (not the frame
  * interval, which a 60 Hz display holds at 16.7 ms whatever the work). `sample` returns the new
  * limits when the choice changes; pass them to `renderer.admission.setLimits`. Starts busy.
+ * On constrained devices start with `earthLowMemoryAdmission` and pace that budget throughout
+ * arrival and motion. This avoids an extra burst of allocations as queues fill up.
  */
-export function createEarthAdmissionGovernor(backend: 'auto' | 'webgl' | 'webgpu' | undefined): {
+export function createEarthAdmissionGovernor(
+  backend: 'auto' | 'webgl' | 'webgpu' | undefined,
+  lowMemory = false,
+): {
   sample(workMs: number, frameMs: number): EarthAdmissionLimits | undefined;
   readonly spare: boolean;
 } {
   let smoothed: number | undefined;
+  let pacedFrameMs = 1000 / 60;
+  let pacedMilliseconds: number | undefined = 2;
   let spare = false;
   return {
     sample(workMs, frameMs) {
       if (!Number.isFinite(workMs) || workMs < 0 || !(frameMs > 0)) return undefined;
+      if (lowMemory) {
+        pacedFrameMs += (Math.min(250, frameMs) - pacedFrameMs) * 0.1;
+        const paced = earthLowMemoryAdmission(backend, pacedFrameMs);
+        if (paced.maxMilliseconds === pacedMilliseconds) return undefined;
+        pacedMilliseconds = paced.maxMilliseconds;
+        return paced;
+      }
       // About a second of frames, whatever the refresh rate.
       const alpha = 1 - Math.exp(-Math.min(frameMs, 250) / 1000);
       smoothed = smoothed === undefined ? workMs : smoothed + alpha * (workMs - smoothed);
@@ -528,6 +572,7 @@ export function earthTerrainBudget(
       : {}),
     maxResidentBytes: Math.max(base.maxResidentBytes ?? 0, memoryBudget),
     maxHiddenBytes: Math.round(memoryBudget * (lowMemory ? LOW_MEMORY_WARM_SHARE : WARM_SHARE)),
+    ...(lowMemory ? { reserveForLoads: true } : {}),
     maxResidentTiles: Math.max(
       base.maxResidentTiles,
       Math.min(MAX_RESIDENT_TILES, Math.round(memoryBudget / MIB)),

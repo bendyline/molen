@@ -21,6 +21,7 @@ import {
   FIGURE_LEGWEAR_STYLES,
   FIGURE_NECKWEAR_STYLES,
   FIGURE_PRESET_IDS,
+  FIGURE_STYLES,
   FIGURE_TOP_STYLES,
   FIGURE_WRISTWEAR_STYLES,
   type FigureDescriptor,
@@ -28,6 +29,7 @@ import {
   type FigureHeadInput,
   type FigurePalette,
   type FigureProportions,
+  type FigureStyle,
   type ResolvedFigureDescriptor,
 } from './types';
 
@@ -227,6 +229,7 @@ const paletteSchema = z
 /** The descriptor fields (no envelope): shared by the component and the file format. */
 export const figureDescriptorFields: {
   preset: z.ZodType<FigureDescriptor['preset']>;
+  style: z.ZodType<FigureDescriptor['style']>;
   height: z.ZodType<number | undefined>;
   build: z.ZodType<number | undefined>;
   age: z.ZodType<FigureDescriptor['age']>;
@@ -239,6 +242,12 @@ export const figureDescriptorFields: {
   preset: z
     .enum(FIGURE_PRESET_IDS)
     .describe("Preset the descriptor starts from, e.g. 'human.adult' or 'horse'."),
+  style: z
+    .enum(FIGURE_STYLES)
+    .describe(
+      'Human rendering style. Classic uses anatomical features. Stylized 1 has a round face and larger eyes. Inherits the view default when omitted.',
+    )
+    .optional(),
   height: z
     .number()
     .min(0.2)
@@ -279,11 +288,16 @@ function definedEntries<T extends JsonObject>(patch: Partial<T> | undefined): Pa
 }
 
 /** Fill a descriptor from its preset; throws on an unknown preset. Extra keys are ignored. */
-export function resolveFigureDescriptor(descriptor: FigureDescriptor): ResolvedFigureDescriptor {
+export function resolveFigureDescriptor(
+  descriptor: FigureDescriptor,
+  defaultStyle: FigureStyle = 'classic',
+): ResolvedFigureDescriptor {
   const preset = FIGURE_PRESETS[descriptor.preset];
   if (preset === undefined) throw new Error(`unknown figure preset "${descriptor.preset}"`);
+  const style = descriptor.style ?? defaultStyle;
   return {
     preset: descriptor.preset,
+    ...(preset.species === 'human' && style === 'stylized1' ? { style } : {}),
     archetype: preset.archetype,
     species: preset.species,
     height: descriptor.height ?? preset.height,

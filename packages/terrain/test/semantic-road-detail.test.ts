@@ -124,18 +124,26 @@ describe('createRoadDetailTerrainSemanticSource', () => {
   it('keeps the feature tile’s roads where the detail tile is missing, has no roads, or fails', async () => {
     const base = featureSource();
     const detail = detailSource();
+    const missed: string[] = [];
     const source = createRoadDetailTerrainSemanticSource(base, detail, {
       level: 15,
       tileSize: 1000,
+      onMissing: (address, error) =>
+        missed.push(`${address.level}/${address.x}/${address.z} ${(error as Error).message}`),
     });
     for (const x of [1, 2, 3]) {
       const tile = await source.load({ level: 15, x, z: 0 }, signal);
       expect(tile?.transportation.map((r) => r.name)).toEqual(['Main Road']);
     }
+    // Only the failure is reported: a missing tile, or one without roads, is not one.
+    expect(missed).toEqual(['15/2/0 network']);
     // A failed detail tile is asked for again; a loaded one is not.
     await source.load({ level: 15, x: 2, z: 0 }, signal);
     await source.load({ level: 15, x: 1, z: 0 }, signal);
     expect(detail.loads.filter((key) => key === '15/2/0')).toHaveLength(2);
     expect(detail.loads.filter((key) => key === '15/1/0')).toHaveLength(1);
+    // A finer tile under it names the detail tile, not itself.
+    await source.load({ level: 16, x: 5, z: 1 }, signal);
+    expect(missed.at(-1)).toBe('15/2/0 network');
   });
 });

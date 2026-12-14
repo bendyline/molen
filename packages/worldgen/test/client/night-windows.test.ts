@@ -1,6 +1,7 @@
 import { NIGHT_SCHEDULE_CLASSES } from '@bendyline/molen-client';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
+import { BuildingDetailBudget } from '../../src/client/building-detail';
 import { createBuildingDetailLod } from '../../src/client/building-lod';
 import { createVertexColorMaterialSet } from '../../src/client/materials';
 import {
@@ -64,6 +65,170 @@ function windows() {
 }
 
 describe('night window layers', () => {
+  it('lets constrained views release distant glass without replacing a single building', () => {
+    const materials = createVertexColorMaterialSet();
+    const night = new NightWindowLighting();
+    materials.nightWindows = night;
+    const buildings = new BuildingDetailBudget();
+    const root = createBuildingDetailLod(windows(), materials, materials.materialFor('wall', ''), {
+      buildings,
+      viewportHeight: 1080,
+      maxPixelError: 1,
+      fadeMilliseconds: 0,
+    });
+    root.updateMatrixWorld(true);
+    // The wall sits just across z=0 in a neighboring cell without windows.
+    const lod = root.children.find((child) => child.position.z === 0) as THREE.LOD;
+    const local = lod.children[0] as THREE.Mesh;
+    const geometry = local.geometry;
+    const camera = new THREE.PerspectiveCamera(60);
+    camera.position.copy(lod.position).add(new THREE.Vector3(0, 0, 300));
+    camera.updateMatrixWorld();
+    lod.update(camera);
+    expect(lod.getCurrentLevel()).toBe(0);
+    expect(lod.userData.walkCollisionLevel).toBe(0);
+    expect(buildings.update(0, 0, 0, root).size).toBe(0);
+    expect(local.children).toHaveLength(0);
+    buildings.update(1, 1, 10, root);
+    expect(buildings.stats().litCells).toBe(1);
+    const emitted = (local.children[0] as THREE.Mesh).geometry;
+    const disposed = vi.spyOn(emitted, 'dispose');
+    buildings.update(1, 1, 100, root);
+    expect(buildings.pressured).toBe(false);
+    buildings.update(1, 1, 300, root);
+    lod.update(camera);
+    expect(lod.getCurrentLevel()).toBe(1);
+    buildings.update(1, 1, 320, root);
+    buildings.update(1, 1, 340, root);
+    expect(disposed).toHaveBeenCalledTimes(1);
+    expect(local.children).toHaveLength(0);
+    expect(local.geometry).toBe(geometry);
+    buildings.update(0.6, 1, 400, root);
+    buildings.update(0.8, 1, 2400, root);
+    expect(buildings.pressured).toBe(true);
+    buildings.update(0.5, 1, 2500, root);
+    buildings.update(0.5, 1, 4501, root);
+    buildings.update(0.5, 1, 4517, root);
+    expect(buildings.stats()).toMatchObject({
+      litCells: 1,
+      built: 2,
+      released: 1,
+      pressured: false,
+    });
+    expect((local.children[0] as THREE.Mesh).geometry).not.toBe(emitted);
+    disposeWorldgenObject(root);
+    expect(buildings.stats().windowCells).toBe(0);
+    expect(buildings.stats().litCells).toBe(0);
+    expect(disposed).toHaveBeenCalledTimes(1);
+    materials.dispose?.();
+    night.dispose();
+  });
+
+  /** Three blocks of windows 400 m apart along X, under one root, for one budget. */
+  function street(buildings: BuildingDetailBudget) {
+    const materials = createVertexColorMaterialSet();
+    const night = new NightWindowLighting();
+    materials.nightWindows = night;
+    const scene = new THREE.Group();
+    const cells: THREE.LOD[] = [];
+    for (const x of [0, 400, 800]) {
+      const block = createBuildingDetailLod(
+        windows(),
+        materials,
+        materials.materialFor('wall', ''),
+        {
+          buildings,
+          viewportHeight: 1080,
+          maxPixelError: 1,
+          fadeMilliseconds: 0,
+        },
+      );
+      block.position.x = x;
+      scene.add(block);
+      cells.push(block.children.find((child) => child.position.z === 0) as THREE.LOD);
+    }
+    scene.updateMatrixWorld(true);
+    const lit = (cell: THREE.LOD) => (cell.children[0] as THREE.Mesh).children.length > 0;
+    const dispose = () => {
+      disposeWorldgenObject(scene);
+      materials.dispose?.();
+      night.dispose();
+    };
+    return { scene, cells, lit, dispose };
+  }
+
+  it('lights the cells nearest the camera first', () => {
+    const buildings = new BuildingDetailBudget();
+    const { scene, cells, lit, dispose } = street(buildings);
+    const camera = { x: 830, y: 0, z: 40 };
+    buildings.update(0, 1, 0, scene, { camera });
+    expect(cells.map(lit)).toEqual([false, false, true]);
+    buildings.update(0, 1, 16, scene, { camera });
+    expect(cells.map(lit)).toEqual([false, true, true]);
+    buildings.update(0, 1, 33, scene, { camera });
+    expect(cells.map(lit)).toEqual([true, true, true]);
+    dispose();
+  });
+
+  it('counts lights through the stream as they come and go, walking no tile', () => {
+    const buildings = new BuildingDetailBudget();
+    const { scene, cells, dispose } = street(buildings);
+    const calls: string[] = [];
+    let tracked = true;
+    const allocations = {
+      trackObjects(
+        owner: THREE.Object3D,
+        change: { attached?: readonly THREE.Object3D[]; detached?: readonly THREE.Object3D[] },
+      ) {
+        calls.push(
+          `${cells.indexOf(owner as THREE.LOD)}:${change.attached?.length ?? 0}+${change.detached?.length ?? 0}-`,
+        );
+        return tracked;
+      },
+    };
+    // Each cell's three levels carry a light mesh, counted in as one change.
+    expect(buildings.update(0, 1, 0, scene, { allocations }).size).toBe(0);
+    expect(calls).toEqual(['0:3+0-']);
+    // Daylight lets them go, counted out while still under the tile.
+    buildings.update(0, 1, 16, scene, { allocations });
+    buildings.update(0, 1, 33, scene, { allocations });
+    calls.length = 0;
+    expect(buildings.update(0, 0, 50, scene, { allocations }).size).toBe(0);
+    expect(calls).toEqual(['0:0+3-', '1:0+3-', '2:0+3-']);
+    // A stream that cannot place them leaves them to a walk of their tiles.
+    tracked = false;
+    expect([...buildings.update(0, 1, 400, scene, { allocations })]).toEqual([cells[0]]);
+    dispose();
+  });
+
+  it('builds lights with the cell when asked to always, and lets them go only under pressure', () => {
+    const buildings = new BuildingDetailBudget({ lights: 'always' });
+    const { scene, cells, lit, dispose } = street(buildings);
+    // Built with the cells, kept through the day.
+    expect(cells.map(lit)).toEqual([true, true, true]);
+    for (let now = 0; now < 200; now += 16) buildings.update(0, 0, now, scene);
+    expect(buildings.stats()).toMatchObject({ litCells: 3, built: 0, released: 0 });
+    // Under pressure, a cell drawn at a coarser level lets its lights go; the finest keeps them.
+    const camera = new THREE.PerspectiveCamera(60);
+    camera.position.set(830, 0, 300);
+    camera.updateMatrixWorld();
+    for (const cell of cells) cell.update(camera);
+    expect(cells.map((cell) => cell.getCurrentLevel())).toEqual([2, 1, 0]);
+    buildings.update(1, 0, 1000, scene);
+    buildings.update(1, 0, 1300, scene);
+    expect(buildings.pressured).toBe(true);
+    buildings.update(1, 0, 1316, scene);
+    expect(cells.map(lit)).toEqual([false, false, true]);
+    // Pressure over: built again, nearest first, a cell a frame, daylight or not.
+    buildings.update(0.5, 0, 2000, scene);
+    buildings.update(0.5, 0, 4000, scene, { camera: camera.position });
+    expect(buildings.pressured).toBe(false);
+    expect(cells.map(lit)).toEqual([false, true, true]);
+    buildings.update(0.5, 0, 4016, scene, { camera: camera.position });
+    expect(cells.map(lit)).toEqual([true, true, true]);
+    expect(buildings.stats()).toMatchObject({ litCells: 3, built: 2, released: 2 });
+    dispose();
+  });
   it('recognizes existing shared glass metadata before replacing its daytime material', async () => {
     const night = new NightWindowLighting();
     const materials = createVertexColorMaterialSet();
@@ -477,7 +642,7 @@ describe('night window layers', () => {
     const material = night.material as THREE.MeshBasicMaterial;
     expect(material.defines).toEqual({ MOLEN_FOG_DIMS: '' });
     expect(material.blending).toBe(THREE.AdditiveBlending);
-    expect(material.customProgramCacheKey()).toBe('worldgen-night-windows@4');
+    expect(material.customProgramCacheKey()).toBe('worldgen-night-windows@5');
     const shader = {
       uniforms: {},
       vertexShader: '#include <begin_vertex>',

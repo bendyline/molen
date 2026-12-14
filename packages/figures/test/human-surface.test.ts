@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   deriveRig,
   FIGURE_HEAD_PRESET_IDS,
+  FIGURE_STYLES,
   generateFigureBody,
   resolveFigureDescriptor,
   rigBindModel,
@@ -239,13 +240,16 @@ describe('triangles a statue can be carved from', () => {
   // Lips and lids taper to a point at their corners. Each cell there once kept a second
   // triangle with two corners on that point, and the Louisville Water Tower's statues, which
   // are carved from this body, failed their export on it.
-  it('draws no triangle without area on any face, at any age, tier or head', () => {
+  it.each(
+    FIGURE_STYLES,
+  )('draws no flat triangles on %s faces at any age, tier or head', (style) => {
     for (const preset of ['human.adult', 'human.child', 'human.elder'] as const)
       for (const tier of [0, 1, 2] as const)
         for (const head of FIGURE_HEAD_PRESET_IDS)
           for (const facialHair of ['none', 'stubble', 'mustache', 'beard'] as const) {
             const d = resolveFigureDescriptor({
               preset,
+              style,
               head: { preset: head },
               features: { facialHair },
             });
