@@ -88,6 +88,41 @@ describe('swim effects', () => {
     effects.dispose();
   });
 
+  it('starts the wake at the chest and spreads it behind the swimmer, whatever the heading', () => {
+    // Compass headings: 0 north (-Z), π/2 east (+X). The wedge once opened ahead of the swimmer.
+    for (const heading of [0, Math.PI / 2, Math.PI, 4.2]) {
+      const effects = new SwimEffects();
+      const forward = new THREE.Vector3(Math.sin(heading), 0, -Math.cos(heading));
+      run(effects, 1, (t) =>
+        subject({
+          water: 'swimming',
+          surface: 0,
+          speed: 1.2,
+          heading,
+          x: forward.x * 1.2 * t,
+          z: forward.z * 1.2 * t,
+          stroke: (0.6 * t) % 1,
+        }),
+      );
+      expect(effects.wakesShown).toBe(1);
+      // Rings scale evenly; the wake is narrower than it is long.
+      const wake = effects.group.children.find(
+        (child) => child.visible && child.scale.z > child.scale.x,
+      ) as THREE.Mesh;
+      wake.updateMatrixWorld(true);
+      const at = new THREE.Vector3(forward.x * 1.2 * (1 - DT), 0, forward.z * 1.2 * (1 - DT));
+      // The point, at the chest: a little ahead of the swimmer's origin, never behind it.
+      const point = wake.localToWorld(new THREE.Vector3(0, 0, 0)).sub(at);
+      expect(point.dot(forward)).toBeGreaterThan(0);
+      expect(point.dot(forward)).toBeLessThan(0.4);
+      // The far, wide end, metres behind.
+      const far = wake.localToWorld(new THREE.Vector3(0, 0, -1)).sub(at);
+      expect(far.dot(forward)).toBeLessThan(-1.5);
+      expect(Math.abs(far.x * forward.z - far.z * forward.x)).toBeLessThan(1e-6);
+      effects.dispose();
+    }
+  });
+
   it('rings a wader’s steps, and forgets everyone on a clear', () => {
     const effects = new SwimEffects();
     run(effects, 0.2, () => subject());
