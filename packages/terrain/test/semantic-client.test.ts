@@ -243,7 +243,7 @@ describe('normalized semantic mesh adapter', () => {
     tile.buildings = [
       // A courtyard block (hole wound like the outer ring) and a raised part.
       { height: 12, polygons: [{ outer: ring(0.2, 0.2, 0.2), holes: [ring(0.25, 0.25, 0.1)] }] },
-      { height: 4, minHeight: 6, polygons: [{ outer: ring(0.6, 0.6, 0.1).reverse() }] },
+      { height: 10, minHeight: 6, polygons: [{ outer: ring(0.6, 0.6, 0.1).reverse() }] },
     ];
     const ctx = context();
     const object = createTerrainSemanticObject(tile, ctx, { buildingColors: undefined });
@@ -283,6 +283,54 @@ describe('normalized semantic mesh adapter', () => {
     expect(roof).toBeCloseTo((0.04 - 0.01 + 0.01) * tileArea, 3);
     // Only the raised part shows its underside.
     expect(floor).toBeCloseTo(0.01 * tileArea, 3);
+  });
+
+  it('stands a raised part from its base to its mapped top, not its height past the base', () => {
+    const square = (x: number, w: number): [number, number][] => [
+      [x, 0.4],
+      [x + w, 0.4],
+      [x + w, 0.4 + w],
+      [x, 0.4 + w],
+    ];
+    const tile = semanticTile();
+    tile.buildings = [
+      // One World Trade Center as Protomaps maps it: the shaft, then its crown, 417 to 420 m.
+      { height: 417, polygons: [{ outer: square(0.1, 0.1) }] },
+      {
+        class: 'building_part',
+        height: 420,
+        minHeight: 417,
+        polygons: [{ outer: square(0.4, 0.05) }],
+      },
+      // A height not above its base measures nothing: the default height stands on the base.
+      { height: 4, minHeight: 6, polygons: [{ outer: square(0.7, 0.05) }] },
+    ];
+    const object = createTerrainSemanticObject(tile, context(), {
+      buildingColors: undefined,
+      defaultBuildingHeight: 9,
+    });
+    const geometry = (object.getObjectByName('semantic:buildings') as THREE.Mesh).geometry;
+    const position = geometry.getAttribute('position');
+    const size = context().tileSize;
+    const span = (x0: number, x1: number): [number, number] => {
+      let low = Number.POSITIVE_INFINITY;
+      let high = Number.NEGATIVE_INFINITY;
+      for (let i = 0; i < position.count; i++) {
+        const x = position.getX(i) / size;
+        if (x < x0 - 1e-6 || x > x1 + 1e-6) continue;
+        low = Math.min(low, position.getY(i));
+        high = Math.max(high, position.getY(i));
+      }
+      return [low, high];
+    };
+    const [ground, shaft] = span(0.1, 0.2);
+    expect(shaft - ground).toBeCloseTo(417);
+    const [crownBase, crownTop] = span(0.4, 0.45);
+    expect(crownBase - ground).toBeCloseTo(417);
+    expect(crownTop - ground).toBeCloseTo(420);
+    const [slipBase, slipTop] = span(0.7, 0.75);
+    expect(slipBase - ground).toBeCloseTo(6);
+    expect(slipTop - ground).toBeCloseTo(15);
   });
 
   it("paints a building in the host's own colors, and the palette's where the host has none", () => {

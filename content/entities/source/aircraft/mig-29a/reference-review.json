@@ -219,7 +219,7 @@
       "Exterior drawings are an illustrator reconstruction cross-checked against a manufacturer-derived service manual and museum photo; intake cross-sections and body stations remain approximations.",
       "Cockpit layout follows circa-1995 analog MiG-29 photographs with estimated dimensions and perspective/occlusion. English labels, dial calibrations and the blue/brown artificial horizon are simulator adaptations.",
       "Displays use true airspeed, geometric altitude and true heading; no pitot/static, magnetic compass, radar, fuel, engine-temperature/RPM, hydraulic, oxygen or failure-system simulation is implied. Unsupported readings are blank/INOP.",
-      "HUD is physical structure without collimated symbology. Intake geometry is the fixed open-main-inlet/closed-upper-louver flight configuration; FOD ramps do not transition with ground operations.",
+      "The original overlay review predates the animated inlet doors and the client HUD.",
       "Gear and controls are simplified visual mechanisms. Seams and rivets are selective approximations, not a manufacturing fastener schedule. No external weapons, stores or unit markings."
     ]
   },
@@ -229,9 +229,31 @@
     "Exterior drawings are an illustrator reconstruction cross-checked against a manufacturer-derived service manual and museum photo; intake cross-sections and body stations remain approximations.",
     "Cockpit layout follows circa-1995 analog MiG-29 photographs with estimated dimensions and perspective/occlusion. English labels, dial calibrations and the blue/brown artificial horizon are simulator adaptations.",
     "Displays use true airspeed, geometric altitude and true heading; no pitot/static, magnetic compass, radar, fuel, engine-temperature/RPM, hydraulic, oxygen or failure-system simulation is implied. Unsupported readings are blank/INOP.",
-    "HUD is physical structure without collimated symbology. Intake geometry is the fixed open-main-inlet/closed-upper-louver flight configuration; FOD ramps do not transition with ground operations.",
+    "The client draws HUD symbology. The inlet doors and upper louvers follow the gear signal as a visual approximation.",
     "Gear and controls are simplified visual mechanisms. Seams and rivets are selective approximations, not a manufacturing fastener schedule. No external weapons, stores or unit markings."
   ],
+  "intakeAndCoamingReview": {
+    "date": "2026-12-13",
+    "sourceHash": "sha256:a18d73413a1b19a4a92014b15b8c728a2ec4d066b87659ca78357c9dd8123961",
+    "runtimeHash": "sha256:deeeeb9be9a19e21e49b2eb81d79f9e9b651b8960aac5eea2a948db1233b5afd",
+    "scope": "Compared the two reported game views with before and after renders at identical camera settings. The hood fits the model's canopy and pilot eye. No new photographic calibration or change to the original overlay measurements.",
+    "cameras": [
+      { "name": "inlets", "position": [0, 0.47, 7.8], "lookAt": [0, 1.65, 1.8], "fov": 18 },
+      { "name": "panel", "position": [0, 3.05, 3.4], "lookAt": [0, 2.63, 4.2], "fov": 46 }
+    ],
+    "observations": [
+      "The wide belly crossed both ducts. Narrowing the keel and separating the liners from the outer skin leaves the dark openings clear to the recessed fans. The ribbed doors tuck above the liners in flight and remain visible at half and full gear extension.",
+      "The dark coaming hides the V where the rails meet. The side consoles join the instrument panel, the upper left gauge clears its rim and the forward sightline remains open. The gray-green exterior and blue-gray panel retain their existing finishes."
+    ],
+    "checks": [
+      "node packages/entities/scripts/generate-aircraft.mjs --ids=mig-29a",
+      "node packages/tooling/dist/cli.mjs asset import content/entities/source/aircraft/mig-29a/models/source.glb --project content/entities/project.json --id molen.entities.aircraft.mig_29a --force",
+      "node packages/tooling/dist/cli.mjs asset inspect molen.entities.aircraft.mig_29a --project content/entities/project.json --verify",
+      "node packages/entities/scripts/capture-fleet.mjs --ids=mig-29a --report=.artifacts/mig29/capture.json",
+      "node packages/entities/scripts/model-sheet.mjs --ids=mig-29a --runtime --views= --cameras=.artifacts/mig29/pair.json --tile=830x468 --cols=2 --ground=-12 --signals=gear:0 --out=.artifacts/mig29/comparison"
+    ],
+    "result": "Rebuild matched byte for byte. Eight targeted tests passed, both contact scans passed and no new daylight gaps appeared. Reviewed the turntable, placed exterior, banked 30-tick scene, operator and cabin views. The importer kept repeating UV coordinates unquantized. Preview in preview.png."
+  },
   "proportionReview": {
     "date": "2026-11-06",
     "outcome": "Measured and left alone.",

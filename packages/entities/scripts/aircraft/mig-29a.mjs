@@ -3,7 +3,7 @@
  * +Y up, +Z forward, +X pilot left. Ground-contact datum.
  */
 
-import { cockpitBulkhead } from './cockpit-fit.mjs';
+import { cockpitBulkhead, windscreenHood } from './cockpit-fit.mjs';
 import {
   bar,
   contour,
@@ -273,12 +273,14 @@ export function buildMiG29A(s) {
   d.add(new T.SphereGeometry(0.085, 12, 8), glass, [-0.2, 2.65, z(245)]);
   beveledBox(d, [0.25, 0.11, 0.3], [-0.2, 2.55, z(253)], paint, 0.025);
   d.rod([0.67, 2.18, 3.5], [0.67, 2.18, 3.85], 0.038, dark);
-  // Broad center lifting body and LERX, with narrow 9.12 spine above it.
+  // The last column holds the underside above each inlet, from ahead of the lip to
+  // just behind the recessed fan. Only the narrow keel between the ducts drops to b.
   const broad = [
     [270, 0.44, 2.3, 1.65],
-    [360, 0.88, 2.38, 1.69],
-    [445, 1.28, 2.36, 1.66],
-    [550, 1.64, 2.29, 1.66],
+    [360, 0.88, 2.38, 1.67, 2.13],
+    [445, 1.28, 2.36, 1.66, 2.13],
+    [550, 1.64, 2.29, 1.66, 2.17],
+    [614, 1.65, 2.23, 1.664, 2.16],
     [720, 1.67, 2.13, 1.67],
     [840, 1.5, 2.02, 1.69],
     // Ends ahead of the nozzle bulkhead so no lifting-body skin shows inside the exhausts.
@@ -287,25 +289,25 @@ export function buildMiG29A(s) {
   ];
   // The LERX underside is a thin, nearly flat blade that curves down into the body, not one
   // flat wedge facet from the leading edge to the belly.
-  const br = broad.map(([u, w, t, b]) => ({
-    z: z(u),
-    points: [
-      [0, t + 0.07],
+  const br = broad.map(([u, w, t, b, roof]) => {
+    const flank = [
       [w * 0.6, t + 0.02],
       [w, t - 0.03],
       [w, t - 0.065],
-      [w * 0.84, t - 0.1 - (t - b) * 0.05],
-      [w * 0.68, t - 0.065 - (t - 0.065 - b) * 0.45],
-      [w * 0.6, b],
-      [0, b - 0.02],
-      [-w * 0.6, b],
-      [-w * 0.68, t - 0.065 - (t - 0.065 - b) * 0.45],
-      [-w * 0.84, t - 0.1 - (t - b) * 0.05],
-      [-w, t - 0.065],
-      [-w, t - 0.03],
-      [-w * 0.6, t + 0.02],
-    ],
-  }));
+      [w * 0.84, Math.max(roof ?? b, t - 0.1 - (t - b) * 0.05)],
+      roof ? [0.45, roof] : [w * 0.68, t - 0.065 - (t - 0.065 - b) * 0.45],
+      [roof ? 0.38 : w * 0.6, b],
+    ];
+    return {
+      z: z(u),
+      points: [
+        [0, t + 0.07],
+        ...flank,
+        [0, b - 0.02],
+        ...flank.toReversed().map(([x, y]) => [-x, y]),
+      ],
+    };
+  });
   // Do not lay a center roof across the cockpit aperture: front sections are separate shoulders.
   loft(d, br, paint, { caps: false, skip: (i, j) => i < 3 && (j === 0 || j === 13) });
   // Height of the lifting body's upper skin at |x| and station z (its three upper facets).
@@ -375,13 +377,19 @@ export function buildMiG29A(s) {
       [1.46, 1.03, -0.15],
       [0.47, 0.97, -0.15],
     ].map(([xx, yy, zz]) => [xx * side, yy, zz]);
-    const lipCenter = mouth.reduce(
-      (sum, p) => sum.map((v, i) => v + p[i] / mouth.length),
-      [0, 0, 0],
-    );
-    const innerMouth = mouth.map((p) =>
-      p.map((v, i) => lipCenter[i] + (v - lipCenter[i]) * 0.97 - (i === 2 ? 0.015 : 0)),
-    );
+    // Carry the lip thickness through the throat. Sharing the back edge let the
+    // painted pod cut through the dark liner where the rectangle rounds off.
+    const inset = (corners, setback) => {
+      const center = corners.reduce(
+        (sum, p) => sum.map((v, i) => v + p[i] / corners.length),
+        [0, 0, 0],
+      );
+      return corners.map((p) =>
+        p.map((v, i) => center[i] + (v - center[i]) * 0.97 - (i === 2 ? setback : 0)),
+      );
+    };
+    const innerMouth = inset(mouth, 0.015),
+      innerBack = inset(back, 0);
     for (let j = 0; j < 4; j++) {
       const k = (j + 1) % 4,
         n = new T.Vector3(...mouth[k])
@@ -389,20 +397,19 @@ export function buildMiG29A(s) {
           .cross(new T.Vector3(...back[j]).sub(new T.Vector3(...mouth[j])))
           .toArray();
       quad(d, mouth[j], mouth[k], back[k], back[j], paint, n);
-      quad(d, innerMouth[j], innerMouth[k], back[k], back[j], dark, n);
+      quad(d, innerMouth[j], innerMouth[k], innerBack[k], innerBack[j], dark, n);
       quad(d, mouth[j], mouth[k], innerMouth[k], innerMouth[j], paint, [0, 0, 1]);
     }
     outline(d, mouth, 0.015, paint);
-    // Both the outer transition and inner duct start on the exact intake edges.
-    const throat = {
-      z: -0.15,
+    const throat = (corners) => ({
+      z: corners[0][2],
       points: Array.from({ length: 28 }, (_, j) => {
-        const a = back[Math.floor(j / 7)],
-          b = back[(Math.floor(j / 7) + 1) % 4],
+        const a = corners[Math.floor(j / 7)],
+          b = corners[(Math.floor(j / 7) + 1) % 4],
           t = (j % 7) / 7;
         return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
       }),
-    };
+    });
     const angle = (j) => -Math.PI / 4 + (j * Math.PI) / 14;
     const compressor = {
       z: -0.65,
@@ -411,7 +418,7 @@ export function buildMiG29A(s) {
         1.74 + Math.cos(angle(j)) * 0.37,
       ]),
     };
-    loft(d, [throat, compressor], dark, { caps: false });
+    loft(d, [throat(innerBack), compressor], dark, { caps: false });
     // Recessed compressor, inaccessible until the open duct is viewed from ahead.
     sheet(
       d,
@@ -432,27 +439,28 @@ export function buildMiG29A(s) {
     // Perforated FOD door: on the ground it hangs from the duct roof and closes the main
     // inlet (air then enters through the LERX louvers), so the inlets read as recessed grey
     // panels, not open black holes; it folds flat against the roof as the gear retracts.
+    // Recess the hinge far enough for the ribs to tuck behind the dark roof in flight.
     const door = group(root, `MiG29-intake-door-${side === 1 ? 'left' : 'right'}`, [
-        side * 0.925,
-        2.09,
+        side * 0.9,
+        2.168,
         1.0,
       ]),
       dd = detailKit(door, door.name);
     sheet(
       dd,
       [
-        [-0.37, 0, 0],
-        [0.37, 0, 0],
-        [0.37, -1.0, -0.4],
-        [-0.37, -1.0, -0.4],
+        [-0.395, 0, 0],
+        [0.395, 0, 0],
+        [0.395, -1.08, -0.44],
+        [-0.395, -1.08, -0.44],
       ],
       paint,
       [0, -0.37, 0.93],
     );
     for (let j = 1; j < 8; j++)
       dd.rod(
-        [-0.31, -0.125 * j - 0.004, -0.05 * j + 0.011],
-        [0.31, -0.125 * j - 0.004, -0.05 * j + 0.011],
+        [-0.33, -0.135 * j - 0.004, -0.055 * j + 0.011],
+        [0.33, -0.135 * j - 0.004, -0.055 * j + 0.011],
         0.012,
         dark,
       );
@@ -483,7 +491,7 @@ export function buildMiG29A(s) {
         cy + Math.cos(angle(j)) * ry,
       ]),
     }));
-    loft(d, [throat, ...pr.slice(0, 5)], paint, { caps: false });
+    loft(d, [throat(back), ...pr.slice(0, 5)], paint, { caps: false });
     loft(d, pr.slice(4, 6), hot, { caps: false });
     // Fourteen flat convergent petals (double-sided), each ending in a shallow point so the
     // exit reads serrated, as on the RD-33, instead of a smooth cone.
@@ -908,7 +916,12 @@ export function buildMiG29A(s) {
     d.rod([side * 1.7, 2.12, -4.1], [side * 1.7, 2.12, -4.5], 0.007, metal);
   }
   d.finish();
-  const { stations: controlStations, hud, ...interior } = mig29Cockpit(root, { metal, glass });
+  const glassSections = canopy.map(([u, w, b, t]) => [z(u), w, y(b), y(t)]);
+  const {
+    stations: controlStations,
+    hud,
+    ...interior
+  } = mig29Cockpit(root, { metal, glass }, glassSections);
   Object.assign(interior.derived, {
     tailPitch: { op: 'multiply', args: ['pitchInput', 0.29] },
     tailRoll: { op: 'multiply', args: ['rollInput', 0.13] },
@@ -940,7 +953,7 @@ export function buildMiG29A(s) {
   };
 }
 
-function mig29Cockpit(root, m) {
+function mig29Cockpit(root, m, canopy) {
   const cabin = group(root, 'cockpit', [0, 0, -0.72]),
     ins = instrumentGeometry(cabin, 'MiG29'),
     { bindings, derived, ink, black, amber } = ins;
@@ -1005,11 +1018,11 @@ function mig29Cockpit(root, m) {
       d.text(t, [x, y, z + dz], h, Math.PI, color);
   const edge = [
     [-0.4, 2.12],
-    [-0.398, 2.57],
-    [-0.28, 2.73],
+    [-0.398, 2.66],
+    [-0.335, 2.735],
     [0, 2.79],
-    [0.28, 2.73],
-    [0.398, 2.57],
+    [0.335, 2.735],
+    [0.398, 2.66],
     [0.4, 2.12],
   ];
   sheet(
@@ -1025,20 +1038,30 @@ function mig29Cockpit(root, m) {
     0.008,
     trim,
   );
-  // Coaming wraps above the gray panel without covering the analogue apertures.
-  for (let i = 1; i < 5; i++) {
-    const a = edge[i],
-      b = edge[i + 1];
-    quad(
-      d,
-      [...a, z],
-      [...b, z],
-      [b[0] * 0.72, b[1] - 0.12, z + 0.28],
-      [a[0] * 0.72, a[1] - 0.12, z + 0.28],
-      trim,
-      [0, 1, 0],
-    );
-  }
+  // Follow the sill rails all the way to the nose. The crest hides their junction
+  // from the seat. Convert the airframe's glass stations to the cabin frame.
+  windscreenHood(
+    d,
+    canopy.map(([zz, ...section]) => [zz - cabin.position.z, ...section]),
+    [
+      [z, 2.798],
+      [z + 0.06, 2.75],
+      [z + 0.25, 2.757],
+      [z + 0.38, 2.803],
+      [z + 0.45, 2.794],
+      [z + 0.6, 2.77],
+      [z + 0.75, 2.715],
+      [z + 0.9, 2.66],
+    ],
+    trim,
+    {
+      brow: edge
+        .slice(1, -1)
+        .toReversed()
+        .map((p) => [...p, z]),
+      deck: 2.6,
+    },
+  );
   // HUD controls and upper flight-warning modules fill the stepped upper panel seen in the photo.
   sheet(d, rect(0.035, 2.68, 0.205, 0.16, -0.017), trim, [0, 0, -1]);
   text('HUD', 0.035, 2.736, 0.008);
@@ -1248,11 +1271,12 @@ function mig29Cockpit(root, m) {
   sheet(hd, hp, m.glass, [0, 0, -1]);
   const hudOutline = [hud, hp];
   outline(hd, hp, 0.006, trim);
-  hd.box([0.27, 0.09, 0.28], [0, -0.04, 0.13], trim);
+  // Seat the projector on the coaming, with the lens clear of its curved surface.
+  hd.box([0.27, 0.09, 0.28], [0, -0.022, 0.13], trim);
   hd.add(
     new T.CylinderGeometry(0.105, 0.105, 0.012, 32),
     mat('MiG29-HUD-lens', '#2f4a40', { metalness: 0.3, roughness: 0.25 }),
-    [0, 0.011, 0.15],
+    [0, 0.029, 0.15],
   );
   for (const side of [-1, 1]) {
     hd.rod([side * 0.175, -0.035, 0.04], [side * 0.175, 0.385, 0], 0.013, trim);
@@ -1319,7 +1343,29 @@ function mig29Cockpit(root, m) {
           gd.add(new T.SphereGeometry(0.0035, 6, 4), m.metal, [xx, yy + vv, -0.017]);
     }
     gd.finish();
+    // Join the forward ends of the consoles to the warning strips. The inner
+    // edges sweep outwards so the lower dials stay clear from the seat.
+    const shoulder = (zz, inner, top) => ({
+      z: zz,
+      points: [
+        [side * inner, top - 0.012],
+        [side * (inner + 0.012), top],
+        [side * 0.423, top],
+        [side * 0.423, 2.22],
+        [side * inner, 2.22],
+      ],
+    });
+    loft(
+      d,
+      [
+        shoulder(z - 0.305, 0.28, 2.25),
+        shoulder(z - 0.025, 0.392, 2.417),
+        shoulder(z, 0.392, 2.417),
+      ],
+      trim,
+    );
     // Vertical shoulder warning strips alongside the instrument panel.
+    beveledBox(d, [0.054, 0.224, 0.025], [side * 0.394, 2.526, z - 0.009], trim, 0.005);
     for (let j = 0; j < 8; j++) {
       d.box([0.047, 0.018, 0.005], [side * 0.394, 2.62 - j * 0.027, z - 0.024], trim);
       d.box(
@@ -1351,8 +1397,8 @@ function mig29Cockpit(root, m) {
   cockpitBulkhead(fit, root, { z: 4.215, yFrom: 2.0, yTo: 2.66, material: trim });
   cockpitBulkhead(fit, root, { z: 4.495, yFrom: 1.66, yTo: 2.06, material: trim });
   fit.finish();
-  d.box([0.68, 0.035, 1.9], [0, 1.7, 3.98], panel);
-  d.box([0.68, 0.32, 0.025], [0, 1.86, 5.2], panel);
+  d.box([0.6, 0.035, 1.9], [0, 1.7, 3.98], panel);
+  d.box([0.6, 0.32, 0.025], [0, 1.86, 5.2], panel);
   for (const side of [-1, 1]) {
     quad(
       d,
@@ -1360,19 +1406,19 @@ function mig29Cockpit(root, m) {
       [side * 0.42, 2.02, 5.1],
       [side * 0.42, 2.5, 5.1],
       [side * 0.42, 2.5, 3.02],
-      panel,
+      trim,
       [-side, 0, 0],
     );
     quad(
       d,
-      [side * 0.33, 1.7, 3.02],
-      [side * 0.33, 1.7, 5.1],
+      [side * 0.3, 1.7, 3.02],
+      [side * 0.3, 1.7, 5.1],
       [side * 0.42, 2.02, 5.1],
       [side * 0.42, 2.02, 3.02],
       panel,
       [-side, 1, 0],
     );
-    d.box([0.18, 0.28, 1.5], [side * 0.37, 2.08, 3.94], panel);
+    d.box([0.13, 0.28, 1.5], [side * 0.345, 2.08, 3.94], panel);
   }
   // K-36 style seat, prominent side head supports and two red lower ejection handles.
   const seat = group(cabin, 'MiG29-K36-seat', [0, 2.03, 4.06]),

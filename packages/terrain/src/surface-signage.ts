@@ -48,7 +48,7 @@ export interface SurfaceFacade {
   /** Unit normal out of the building. */
   nx: number;
   nz: number;
-  /** Building height above its base, when mapped. */
+  /** The building's mapped height, ground to top. */
   height?: number;
 }
 

@@ -153,6 +153,97 @@ describe('terrain layer fades', () => {
     }
   });
 
+  it('keeps bare ground undrawn while one level of ground cover dissolves into another', async () => {
+    const real = performance.now.bind(performance);
+    let offset = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => real() + offset);
+    const pyramid: TerrainPyramidDescriptor = { ...d, rootSize: 64, minLevel: 0, maxLevel: 1 };
+    const material = new THREE.MeshBasicMaterial();
+    const covers = new Map<string, THREE.Group>();
+    const stream = createTerrainPyramidStream(
+      pyramid,
+      {
+        load: async (address) => {
+          const size = terrainPyramidTileSize(pyramid, address.level);
+          // Each level at its own height: a finer tile's ground stands above its parent's.
+          return new Heightfield(new Float32Array(9).fill(0.1 + address.level * 0.1), 3, 3, {
+            origin: terrainPyramidTileOrigin(pyramid, address),
+            worldSize: [size, size],
+            height: pyramid.height,
+          });
+        },
+      },
+      {
+        maxScreenSpaceError: 100,
+        viewDistance: 400,
+        maxSelectedTiles: 16,
+        maxResidentTiles: 40,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 4,
+        prepareObject: prepare,
+        layers: [
+          {
+            id: 'landcover',
+            category: 'classification',
+            createTile({ address }) {
+              const cover = new THREE.Group();
+              cover.userData[TERRAIN_COVERS_GROUND] = true;
+              cover.add(new THREE.Mesh(new THREE.BoxGeometry(), material));
+              covers.set(terrainPyramidTileKey(address), cover);
+              return cover;
+            },
+          },
+        ],
+      },
+    );
+    const far = { ...VIEW, position: [32, 300, 32] as [number, number, number] };
+    const near = { ...VIEW, position: [32, 4, 32] as [number, number, number] };
+    const surfaceMask = (key: string): number | undefined =>
+      (stream.object.getObjectByName(`surface:${key}`) as THREE.Mesh | undefined)?.layers.mask;
+    const fading = (key: string): boolean =>
+      isLodFading(covers.get(key)?.children[0] as THREE.Mesh);
+    try {
+      stream.update(far);
+      await stream.whenIdle();
+      expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);
+      // Dissolving in onto bare ground, which shows through it until it is whole.
+      expect(fading('0/0/0')).toBe(true);
+      expect(surfaceMask('0/0/0')).toBe(1);
+      offset += 1_000;
+      stream.updateTransitions();
+      expect(surfaceMask('0/0/0')).toBe(0);
+
+      // Refined: the root's cover dissolves out through exactly the pixels its children's leave.
+      stream.update(near);
+      await stream.whenIdle();
+      const children = stream.displayedTiles().map(terrainPyramidTileKey);
+      expect(children).toHaveLength(4);
+      expect(children.every((key) => key.startsWith('1/'))).toBe(true);
+      expect(fading('0/0/0')).toBe(true);
+      for (const key of children) {
+        expect(fading(key)).toBe(true);
+        // The children's bare ground stands above the root's cover: drawn, it would show in every
+        // pixel left to that cover.
+        expect(surfaceMask(key)).toBe(0);
+      }
+      offset += 1_000;
+      stream.updateTransitions();
+      for (const key of children) {
+        expect(fading(key)).toBe(false);
+        expect(surfaceMask(key)).toBe(0);
+      }
+
+      // Coarsened: the four children's covers together hand the whole root back.
+      stream.update(far);
+      await stream.whenIdle();
+      expect(stream.displayedTiles().map(terrainPyramidTileKey)).toEqual(['0/0/0']);
+      expect(fading('0/0/0')).toBe(true);
+      expect(surfaceMask('0/0/0')).toBe(0);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('changes at once without a preparing renderer', async () => {
     const objects = new Map<string, THREE.Group>();
     const stream = createTerrainPyramidStream(

@@ -103,7 +103,7 @@ export interface MapOverrideBuilding {
     /** Compass heading added to the area's, radians (default 0). */
     heading?: number;
   };
-  /** Meters above its base, up to 1000. */
+  /** Meters from the ground to its top (above any `minHeight`), up to 1000. */
   height?: number;
   /** Floors, 1 to 200 (default 1 when there is no height). */
   levels?: number;

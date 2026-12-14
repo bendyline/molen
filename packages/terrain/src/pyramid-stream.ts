@@ -3957,8 +3957,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (
         object.userData[TERRAIN_COVERS_GROUND] === true &&
         this.displayedLayers.get(id)?.has(key) === true &&
-        // Still dissolving in: the surface shows through it until it is whole.
-        !this.layerFades.fadingIn(object)
+        // Still dissolving in onto bare ground, the surface shows through it until it is whole;
+        // taking over from covers dissolving out, they fill what it leaves.
+        (!this.layerFades.fadingIn(object) || this.coverHandedOver(tile, id, object))
       )
         covered = true;
     }
@@ -3968,8 +3969,13 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const surface = tile.surface;
     surface.userData.terrainLayerMask ??= surface.layers.mask;
     const mask = covered ? 0 : (surface.userData.terrainLayerMask as number);
-    // Covered ground is not cut (see TerrainGroundCutoutController.update); uncovered, it is.
-    if (surface.layers.mask !== mask) this.cutoutsDirty = true;
+    if (surface.layers.mask !== mask) {
+      // Covered ground is not cut (see TerrainGroundCutoutController.update); uncovered, it is.
+      this.cutoutsDirty = true;
+      // Drawn from a kept list, the tile would go on drawing the surface, or leave it out, until
+      // its next walk.
+      tile.object.userData[RENDER_MATRICES_STALE] = true;
+    }
     surface.layers.mask = mask;
     // A warm tile can contain hundreds of LOD groups. Hide its root too, so renderer
     // traversal and WebGPU command inspection stop before visiting that cached subtree.
@@ -3977,6 +3983,32 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     if (tile.object.visible !== retained) this.cutoutsDirty = true;
     tile.object.visible = retained;
     this.setAttached(tile, retained);
+  }
+
+  /**
+   * Whether the ground cover `object` (layer `id` of `tile`), dissolving in, takes over from
+   * covers of that layer dissolving out over the whole of its tile. Their screen doors are
+   * complementary, so between them they draw every pixel of the ground and the tile's bare surface
+   * has none to fill. Drawn through such a handoff, the bare surface stood at its own heights in
+   * front of the leaving cover wherever its ground rose above that cover's (a finer tile's ridges
+   * over its parent's smoother ones), and flashed its colors there, the region's open ground and
+   * rock on steep slopes, across every hillside for the length of the fade.
+   */
+  private coverHandedOver(tile: ResidentTile, id: string, object: THREE.Object3D): boolean {
+    let share = 0;
+    for (const leaving of this.layerFades.leavingWith(object)) {
+      const other = this.resident.get(leaving.key);
+      if (
+        other?.layers.get(id) !== leaving.object ||
+        !pyramidAddressesOverlap(tile.address, other.address)
+      )
+        continue;
+      // An ancestor's cover spans the whole tile; each descendant's a quarter of it per level.
+      if (other.address.level <= tile.address.level) return true;
+      share += 4 ** (tile.address.level - other.address.level);
+      if (share >= 1) return true;
+    }
+    return false;
   }
 
   private renewCutWindow(now: number): void {

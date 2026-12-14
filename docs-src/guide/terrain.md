@@ -493,7 +493,12 @@ shows both or neither. Nothing is sorted or blended, depth is written as usual, 
 runs both levels cast shadows.
 
 - A tile whose layer is fading out stays on screen until the fade ends.
-- A ground cover fading in does not hide the bare ground under it until it is whole.
+- A ground cover fading in onto bare ground does not hide that ground until the cover is whole.
+  A cover taking over from covers that fade out across its whole tile (a parent's landcover
+  giving way to its four children's, or theirs to the parent's) hides the bare ground at once,
+  because the leaving covers draw every pixel it leaves. Drawn through the handoff, the bare
+  ground would stand in front of the leaving cover wherever it rises above it, and flash its own
+  colors across hillsides.
 - A pass fades only when every layer it changes can fade. Otherwise all of its changes apply at
   once, so one level never draws whole over the other half drawn.
 - A layer wanted back while it fades out shows whole again at once. A layer that fades in and is
