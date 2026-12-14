@@ -320,6 +320,7 @@ import {
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
   earthFixedPreset,
+  earthFixedTerrainBudget,
   earthInitialQualityLevel,
   earthLowMemoryAdmission,
   earthLowMemoryDevice,
@@ -2382,7 +2383,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   const terrainBudget = (): TerrainPyramidBudget =>
     earthTerrainBudget(
       earthTerrainCacheBudget(
-        automatic ? worldTier.terrain : terrainPyramidBudgetForQuality(quality()),
+        automatic
+          ? worldTier.terrain
+          : earthFixedTerrainBudget(fixedQuality, terrainPyramidBudgetForQuality),
         memoryBudget,
         lowMemory,
       ),
@@ -3747,7 +3750,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       },
       {
         maxRange: earthOrbitMaxRange(
-          (automatic ? worldTier.terrain : terrainPyramidBudgetForQuality(quality())).viewDistance,
+          (automatic
+            ? worldTier.terrain
+            : earthFixedTerrainBudget(fixedQuality, terrainPyramidBudgetForQuality)
+          ).viewDistance,
         ),
       },
     );

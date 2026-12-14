@@ -388,6 +388,7 @@ export {
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
   earthFixedPreset,
+  earthFixedTerrainBudget,
   earthInitialQualityLevel,
   earthLowMemoryAdmission,
   earthLowMemoryDevice,

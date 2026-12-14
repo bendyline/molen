@@ -639,19 +639,58 @@ export function earthPixelRatio(
 
 /**
  * A fixed Earth view quality (`EarthViewOptions.quality` other than `'auto'`): one of the terrain
- * presets, or `'ultra'`, the high preset drawn sharper (see `earthFixedPixelRatio` and
- * `earthFixedObjectPixelError`).
+ * presets, `'ultra'`, the high preset drawn sharper (see `earthFixedPixelRatio` and
+ * `earthFixedObjectPixelError`), or `'cinema'`, Ultra with the finer detail kept much farther out
+ * (`earthFixedTerrainBudget`): for frames rendered offline, where no frame rate is at stake and a
+ * level of detail changing on screen (a pop) shows in every video.
  */
-export type EarthFixedQuality = TerrainQualityPreset | 'ultra';
+export type EarthFixedQuality = TerrainQualityPreset | 'ultra' | 'cinema';
 
-/** The performance level a fixed quality corresponds to (`'ultra'`, like `'high'`, is the top). */
+/** The performance level a fixed quality corresponds to (`'ultra'` and `'cinema'`, like `'high'`, are the top). */
 export function earthQualityLevel(quality: EarthFixedQuality): number {
-  return quality === 'economy' ? 1 : quality === 'high' || quality === 'ultra' ? 5 : 3;
+  return quality === 'economy'
+    ? 1
+    : quality === 'high' || quality === 'ultra' || quality === 'cinema'
+      ? 5
+      : 3;
 }
 
-/** The terrain preset a fixed quality streams and builds with: `'ultra'` builds as `'high'`. */
+/** The terrain preset a fixed quality streams and builds with: `'ultra'` and `'cinema'` build as `'high'`. */
 export function earthFixedPreset(quality: EarthFixedQuality): TerrainQualityPreset {
-  return quality === 'ultra' ? 'high' : quality;
+  return quality === 'ultra' || quality === 'cinema' ? 'high' : quality;
+}
+
+/**
+ * How far `'cinema'` keeps detail out, against the high preset: tiles refined to a little over half
+ * the screen error, ground drawn half as far again, and room for two and a half times the tiles in
+ * view and twice the tiles held.
+ */
+const CINEMA_TERRAIN = {
+  screenError: 0.55,
+  viewDistance: 1.5,
+  selected: 2.5,
+  resident: 2,
+} as const;
+/** `'cinema'` draws models at this share of Ultra's screen error before a finer level loads. */
+const CINEMA_OBJECT_ERROR = 0.5;
+
+/**
+ * The terrain budget a fixed quality streams with: its preset's (`high`'s for `'ultra'`), and for
+ * `'cinema'` the high preset with its detail kept farther out (`CINEMA_TERRAIN`).
+ */
+export function earthFixedTerrainBudget(
+  quality: EarthFixedQuality,
+  presetBudget: (preset: TerrainQualityPreset) => TerrainPyramidBudget,
+): TerrainPyramidBudget {
+  const base = presetBudget(earthFixedPreset(quality));
+  if (quality !== 'cinema') return base;
+  return {
+    ...base,
+    maxScreenSpaceError: base.maxScreenSpaceError * CINEMA_TERRAIN.screenError,
+    viewDistance: base.viewDistance * CINEMA_TERRAIN.viewDistance,
+    maxSelectedTiles: Math.round(base.maxSelectedTiles * CINEMA_TERRAIN.selected),
+    maxResidentTiles: Math.round(base.maxResidentTiles * CINEMA_TERRAIN.resident),
+  };
 }
 
 /** Screen error, px, a model may show before a finer level loads at the presets' fixed quality. */
@@ -662,6 +701,7 @@ const FIXED_OBJECT_PIXEL_ERROR = 2;
  * terrain presets, and the Ultra tier's finer error at `'ultra'`.
  */
 export function earthFixedObjectPixelError(quality: EarthFixedQuality): number {
+  if (quality === 'cinema') return earthPerformanceTier(5).objectPixelError * CINEMA_OBJECT_ERROR;
   return quality === 'ultra' ? earthPerformanceTier(5).objectPixelError : FIXED_OBJECT_PIXEL_ERROR;
 }
 
@@ -679,7 +719,7 @@ export function earthFixedPixelRatio(
   height: number,
   deviceRatio: number,
 ): number {
-  if (quality !== 'ultra') return deviceRatio;
+  if (quality !== 'ultra' && quality !== 'cinema') return deviceRatio;
   if (
     !Number.isFinite(width) ||
     width < 0 ||

@@ -70,9 +70,11 @@ export interface EarthClipVideoOptions {
   to?: number;
   /**
    * The view's quality while it is filmed (default its own): `'ultra'` draws the finest models,
-   * supersampled. Put back by `dispose`. Leave it out on a device short of memory.
+   * supersampled; `'cinema'` is Ultra with that detail kept much farther out (finer ground, models
+   * refined sooner), so fewer levels change on screen. Put back by `dispose`. Leave it out on a
+   * device short of memory.
    */
-  quality?: 'auto' | 'economy' | 'balanced' | 'high' | 'ultra';
+  quality?: 'auto' | 'economy' | 'balanced' | 'high' | 'ultra' | 'cinema';
   /** The longest a frame waits for its scene before it is drawn as it is, ms (default 20 000). */
   frameTimeoutMs?: number;
   /**

@@ -9,6 +9,7 @@ import {
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
   earthFixedPreset,
+  earthFixedTerrainBudget,
   earthInitialQualityLevel,
   earthLowMemoryAdmission,
   earthMemoryBudget,
@@ -276,6 +277,22 @@ describe('earth device detail policy', () => {
     expect(earthQualityLevel('ultra')).toBe(earthQualityLevel('high'));
     expect(earthFixedObjectPixelError('ultra')).toBe(earthPerformanceTier(5).objectPixelError);
     expect(earthFixedObjectPixelError('ultra')).toBeLessThan(earthFixedObjectPixelError('high'));
+  });
+
+  it('keeps cinema’s detail farther out than ultra’s, on the high preset', () => {
+    const high = terrainPyramidBudgetForQuality('high');
+    expect(earthFixedPreset('cinema')).toBe('high');
+    expect(earthQualityLevel('cinema')).toBe(earthQualityLevel('ultra'));
+    expect(earthFixedTerrainBudget('ultra', terrainPyramidBudgetForQuality)).toEqual(high);
+    const cinema = earthFixedTerrainBudget('cinema', terrainPyramidBudgetForQuality);
+    expect(cinema.maxScreenSpaceError).toBeLessThan(high.maxScreenSpaceError);
+    expect(cinema.viewDistance).toBeGreaterThan(high.viewDistance);
+    expect(cinema.maxSelectedTiles).toBeGreaterThan(high.maxSelectedTiles);
+    expect(cinema.maxResidentTiles).toBeGreaterThan(high.maxResidentTiles);
+    expect(earthFixedObjectPixelError('cinema')).toBeLessThan(earthFixedObjectPixelError('ultra'));
+    expect(earthFixedPixelRatio('cinema', 1920, 1080, 1)).toBe(
+      earthFixedPixelRatio('ultra', 1920, 1080, 1),
+    );
   });
 
   it.each([
