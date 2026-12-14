@@ -2,7 +2,7 @@
  * Manufacturer three-view and panel diagram, with exterior/cabin photographic checks.
  */
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead } from './cockpit-fit.mjs';
+import { cockpitBulkhead, dashboardCover } from './cockpit-fit.mjs';
 import {
   bar,
   flapSelectorGeometry,
@@ -957,20 +957,17 @@ function cockpit(root, m) {
     quad(d, lip[i], lip[i + 1], brow[i + 1], brow[i], m.dark, [0, -1, 0]);
   }
   outline(d, lip, 0.014, m.dark, false);
-  // The glareshield runs forward under the windscreen and stops behind its base.
-  for (let i = 0; i < brow.length - 1; i++) {
-    const a = brow[i],
-      b = brow[i + 1];
-    quad(
-      d,
-      a,
-      b,
-      [b[0] * 0.96, 1.66 - Math.abs(b[0]) * 0.1, 1.38],
-      [a[0] * 0.96, 1.66 - Math.abs(a[0]) * 0.1, 1.38],
-      m.dark,
-      [0, 1, 0],
-    );
-  }
+  // Carry the brow to the curved windscreen base on the second station of the dome.
+  const sill = m.ring(2);
+  dashboardCover(
+    d,
+    brow,
+    [3, 2, 1, 0, 21, 20, 19].map((j) => {
+      const [x, y] = sill.points[j];
+      return [x * 0.99, y - 0.007, sill.z - 0.008];
+    }),
+    m.dark,
+  );
   addG1000Bezels(d, centers, z, black, m.dark);
   const sources = addG1000Readouts({
     cabin,

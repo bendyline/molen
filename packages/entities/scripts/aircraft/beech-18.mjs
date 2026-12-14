@@ -878,6 +878,11 @@ export function buildBeech18(s) {
     ...interior
   } = beech18Cockpit(body, {
     ...m,
+    // Lower windscreen ring, just inside the frame, in the cockpit's local coordinates.
+    sill: [3, 2, 1, 0, 13, 12, 11].map((j) => {
+      const [x, y] = rings[3].points[j];
+      return [x * 0.985, y - 0.55 - 0.008, rings[3].z - 0.55 - 0.008];
+    }),
     skin: (z, y) => skinX(z + 0.55, y + 0.55),
   });
   const cabin = body.getObjectByName('cockpit');

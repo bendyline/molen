@@ -176,6 +176,12 @@ interface Track {
   head: number;
   /** Capture serial that last saw the component present. */
   seen: number;
+  /**
+   * The estimated size of this entity's component, measured from its first value: an entity's
+   * own, since one name's values differ by entity (a train's lead keeps a trail of track a
+   * thousand points long that its cars' states lack).
+   */
+  size?: number;
 }
 
 /** One lifetime of an entity id: from the first capture it was alive to the first it was not. */
@@ -220,20 +226,25 @@ export function createWorldTape(world: World, options: WorldTapeOptions = {}): W
   let valueBytes = 0;
   const sizes = new Map<string, number>();
 
-  const sizeOf = (name: string, value: JsonObject): number => {
-    let size = sizes.get(name);
-    if (size === undefined) {
-      size = estimateJsonBytes(value, 6);
-      sizes.set(name, size);
+  /**
+   * A track's value size, measured once from its first value. Measured once per component name
+   * instead, a 40-car train counted each car's small state at its lead's size, 25 times too much,
+   * and a recorder cut the take short at its byte cap. `sizes` keeps the first size per name for
+   * slices.
+   */
+  const sizeOf = (track: Track, value: JsonObject): number => {
+    if (track.size === undefined) {
+      track.size = estimateJsonBytes(value, 6);
+      if (!sizes.has(track.name)) sizes.set(track.name, track.size);
     }
-    return size;
+    return track.size;
   };
 
   const push = (track: Track, tick: number, value: JsonObject | undefined): void => {
     track.ticks.push(tick);
     track.values.push(value);
     entries++;
-    valueBytes += ENTRY_BYTES + (value === undefined ? 0 : sizeOf(track.name, value));
+    valueBytes += ENTRY_BYTES + (value === undefined ? 0 : sizeOf(track, value));
   };
 
   const unsubscribe =
@@ -620,7 +631,7 @@ function countValues(
   to: number,
   sizes: ReadonlyMap<string, number>,
 ): number {
-  const size = sizes.get(track.name) ?? 0;
+  const size = track.size ?? sizes.get(track.name) ?? 0;
   let n = 0;
   for (let i = from; i < to; i++) if (track.values[i] !== undefined) n++;
   return n * size;

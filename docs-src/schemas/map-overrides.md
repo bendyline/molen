@@ -339,7 +339,7 @@ Rectangles of the mapped world to clear, with the buildings, models and props a 
                   "type": "number",
                   "exclusiveMinimum": 0,
                   "maximum": 1000,
-                  "description": "Meters above its base."
+                  "description": "Meters from the ground to its top, above any minHeight."
                 },
                 "levels": {
                   "type": "integer",

@@ -260,7 +260,8 @@ scene's is.
 - **A regard** keeps the vehicle in frame while looking at a place past it: the camera stands on the
   far side of the vehicle from the place, raised and a little to the side, on a longer lens (34°),
   so the vehicle sits toward the frame's edge with the place beyond it (an airplane passing the Space
-  Needle). `altitude` is metres over the ground there (aim at a tower's middle, not its foot). It
+  Needle). It stands back 5.5 times the subject's size (`regardDistance`): at least 60 m from an
+  aircraft and 16 m from anything smaller, so a boat or a car is not a speck in front of the place. `altitude` is metres over the ground there (aim at a tower's middle, not its foot). It
   eases in from the shot on screen, or cuts when the two cameras stand far apart (`transition:
   'cut'` always cuts), and the director holds meanwhile. It reports `framed` once in, then ends by
   itself as `passed` when the place falls more than 115° behind the vehicle or out of `reach` (4.5

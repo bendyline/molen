@@ -108,6 +108,36 @@ export function cockpitBulkhead(
   return outline;
 }
 /**
+ * Bridge an instrument panel's upper edge to the actual windscreen sill. Both contours run
+ * across the aircraft, but their corners seldom line up. Split the strip at every corner of
+ * either contour so it cannot cut across a bend and expose the nose between two vertices.
+ */
+export function dashboardCover(d, panel, sill, material) {
+  const contour = (points) => {
+    const row = points.toSorted((a, b) => a[0] - b[0]);
+    const span = row.at(-1)[0] - row[0][0];
+    const stops = row.map(([x]) => (x - row[0][0]) / span);
+    const at = (t) => {
+      const i = Math.max(
+        1,
+        stops.findIndex((s) => s >= t),
+      );
+      const f = (t - stops[i - 1]) / (stops[i] - stops[i - 1]);
+      return row[i - 1].map((v, k) => v + f * (row[i][k] - v));
+    };
+    return { stops, at };
+  };
+  const a = contour(panel),
+    b = contour(sill);
+  const steps = [...new Set([...a.stops, ...b.stops])].sort((x, y) => x - y);
+  for (let i = 1; i < steps.length; i++) {
+    const lo = steps[i - 1],
+      hi = steps[i];
+    if (hi - lo > 1e-6) quad(d, a.at(lo), a.at(hi), b.at(hi), b.at(lo), material, [0, 1, 0]);
+  }
+}
+
+/**
  * A glareshield hood over the windscreen floor ahead of the instrument panel. From the seat a
  * real hood's edge is the lowest thing ahead and the outside shows straight beyond it. A panel
  * brow set low under a long windscreen showed the sill rails meeting in a V at the windscreen

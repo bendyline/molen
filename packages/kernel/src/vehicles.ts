@@ -521,11 +521,19 @@ export interface VehicleEnvironment {
   boostMode?: boolean;
   /** Surface under X/Z. `y` is the vehicle's height: stacked decks are told apart by it. */
   groundHeight(x: number, z: number, y?: number): number | undefined;
+  /**
+   * Whether the vehicle's body fits at `position`, nose along `yaw`. `pitch` and `roll` (rad,
+   * nose down and right side up positive, as {@link vehicleRotation}) are the plane of the road
+   * under its wheels there, when the solver knows it: a body kept level on a steep street has
+   * its low end down at the paving. Omitted (level) for a free body and by older callers.
+   */
   canOccupy?(
     position: [number, number, number],
     yaw: number,
     spec: VehicleSpec,
     entity: string,
+    pitch?: number,
+    roll?: number,
   ): boolean;
   canExit?(position: [number, number, number], actor: string, vehicle: string): boolean;
   /** Weather for wet or snowy grip and wind; installVehicles reads the world's weather. */
@@ -685,6 +693,8 @@ function contactNormal(
   spec: VehicleSpec,
   id: string,
   reach: number,
+  pitch: number,
+  roll: number,
 ): { normal: [number, number]; blocked: number } {
   let nx = 0;
   let nz = 0;
@@ -693,8 +703,8 @@ function contactNormal(
     const angle = (i * m.TAU) / 8;
     const dx = m.cos(angle);
     const dz = m.sin(angle);
-    if (env.canOccupy?.([pos[0] + dx * reach, pos[1], pos[2] + dz * reach], yaw, spec, id) ?? true)
-      continue;
+    const at: [number, number, number] = [pos[0] + dx * reach, pos[1], pos[2] + dz * reach];
+    if (env.canOccupy?.(at, yaw, spec, id, pitch, roll) ?? true) continue;
     nx -= dx;
     nz -= dz;
     blocked++;
@@ -2131,11 +2141,14 @@ export function stepVehicle(
         if (partImpact > 0 && m.hypot(u, v) < 0.01 && m.abs(r) < 0.01) u = v = r = 0;
       }
     }
-    if (env.canOccupy && !env.canOccupy(candidate, yaw, spec, id)) {
+    // The body is asked about in the plane of the road under its wheels. Asked about level, on
+    // a 12% street a pickup's low end stood at the paving, and the 15 cm edge of a band drawn on
+    // it held the car where it would pass under the sills on the flat (Magnolia, Seattle).
+    if (env.canOccupy && !env.canOccupy(candidate, yaw, spec, id, pitch, roll)) {
       // Stay at the last free position and answer the hit with an impulse at the corner that
       // struck: a bounce that grows with impact speed, scraping friction, and a spin.
       const reach = m.max(0.15, m.hypot(u, v) * h * travel * 2);
-      const contact = contactNormal(env, pos, next.yaw, spec, id, reach);
+      const contact = contactNormal(env, pos, next.yaw, spec, id, reach, next.pitch, next.roll);
       const sy = m.sin(next.yaw);
       const cy = m.cos(next.yaw);
       let vx = sy * u + cy * v;

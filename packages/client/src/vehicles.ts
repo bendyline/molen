@@ -143,6 +143,12 @@ export interface VehicleVisual {
    * (without calling `release`).
    */
   attach(object: THREE.Object3D, release?: () => void): () => void;
+  /**
+   * Where one of the model's nodes is drawn now, for a host's object that moves with it (a number
+   * plate on a tailgate): the node itself, its copy on the debris of a part broken off it
+   * (`damageState`) while that is in flight, or undefined once the part's debris is gone.
+   */
+  drawnAs(node: THREE.Object3D): THREE.Object3D | undefined;
   dispose(): void;
 }
 
@@ -339,6 +345,7 @@ export function createVehicleVisual(
         object.removeFromParent();
       };
     },
+    drawnAs: (node) => damage.drawnAs(node),
     setLivery(data) {
       appearance?.dispose();
       damage.reset();

@@ -20,6 +20,7 @@ import {
 import {
   createTerrainWaterStages,
   isTerrainStandingWater,
+  slidingMax,
   terrainWaterBankCaps,
   terrainWaterStageFromSamples,
   terrainWaterStageOf,
@@ -49,7 +50,6 @@ const SIZE = terrainPyramidTileSize(pyramid, LEVEL);
 /** One lake, 250 x 150 units, across the seam between tiles 3/3 and 4/3 at level 4. */
 // Its edges lie between the fields' samples (1 unit apart), as mapped shores do.
 const LAKE = { west: 902.5, north: 802.5, east: 1150.5, south: 950.5 };
-const BUFFER = SIZE / 64;
 
 const inLake = (x: number, z: number): boolean =>
   x > LAKE.west && x < LAKE.east && z > LAKE.north && z < LAKE.south;
@@ -87,16 +87,18 @@ function heightsFor(
   };
 }
 
-/** The lake's piece in a tile at level 4, clipped to the tile and its buffer as decoders keep. */
-function piece(x: number, z: number): TerrainSemanticPolygon | undefined {
-  const [ox, oz] = terrainPyramidTileOrigin(pyramid, { level: LEVEL, x, z });
-  const west = Math.max(LAKE.west, ox - BUFFER);
-  const east = Math.min(LAKE.east, ox + SIZE + BUFFER);
-  const north = Math.max(LAKE.north, oz - BUFFER);
-  const south = Math.min(LAKE.south, oz + SIZE + BUFFER);
+/** The lake's piece in a tile (at level 4), clipped to the tile and its buffer as decoders keep. */
+function piece(x: number, z: number, level = LEVEL): TerrainSemanticPolygon | undefined {
+  const size = terrainPyramidTileSize(pyramid, level);
+  const buffer = size / 64;
+  const [ox, oz] = terrainPyramidTileOrigin(pyramid, { level, x, z });
+  const west = Math.max(LAKE.west, ox - buffer);
+  const east = Math.min(LAKE.east, ox + size + buffer);
+  const north = Math.max(LAKE.north, oz - buffer);
+  const south = Math.min(LAKE.south, oz + size + buffer);
   if (west >= east || north >= south) return undefined;
-  const u = (value: number): number => (value - ox) / SIZE;
-  const v = (value: number): number => (value - oz) / SIZE;
+  const u = (value: number): number => (value - ox) / size;
+  const v = (value: number): number => (value - oz) / size;
   return {
     outer: [
       [u(west), v(north)],
@@ -161,10 +163,29 @@ async function contextFor(
     heightfield: (await heights.load(address, signal)) as Heightfield,
     surfaceResolution: 257,
     origin: terrainPyramidTileOrigin(pyramid, address),
-    tileSize: SIZE,
+    tileSize: terrainPyramidTileSize(pyramid, address.level),
     signal,
   };
 }
+
+/** Feature tiles holding the lake's rectangle as mapped sea, at every level; `loads` logs asks. */
+function seaFor(loads: TerrainPyramidTileAddress[] = []): TerrainPackageSemanticSource {
+  return {
+    async load(address) {
+      loads.push(address);
+      const tile = createEmptyTerrainSemanticTile();
+      const polygon = piece(address.x, address.z, address.level);
+      if (polygon) tile.water = [{ id: 9, class: 'ocean', polygons: [polygon] }];
+      return tile;
+    },
+  };
+}
+
+/**
+ * Land at 1 m; under the mapped sea a fill of 48 m along its west shore, and the open sea at 0 m
+ * east of x 1100, as Terrarium holds the sea off Lanikai, Oʻahu.
+ */
+const coast = (x: number, z: number): number => (inLake(x, z) ? (x < 1100 ? 48 : 0) : 1);
 
 /** Land at 20 m; inside the lake, data rising from 30 m in the west to 70 m in the east. */
 const domed = (x: number, z: number): number =>
@@ -367,6 +388,150 @@ describe('createTerrainWaterStages', () => {
       3,
     );
     expect(terrainWaterStageOf(authored)).toBeUndefined();
+  });
+
+  it('brings the ground under the sea down to its level, in every tile, and leaves the land', async () => {
+    const heights = heightsFor(coast);
+    const stages = stagesFor(coast, seaFor(), { seaLevel: 0 });
+    // A tile of the finest feature level, and one a level coarser.
+    for (const address of [
+      { level: LEVEL, x: 3, z: 3 },
+      { level: LEVEL - 1, x: 1, z: 1 },
+    ]) {
+      const ctx = await contextFor(heights, address);
+      const leveled = await stages.transformHeightfield(ctx, heights);
+      expect(ctx.heightfield.sampleHeight(1000, 876)).toBeCloseTo(48, 1);
+      expect(leveled.sampleHeight(1000, 876)).toBeCloseTo(0, 1);
+      // The beach beside it, which every ground triangle across the shore climbed from.
+      expect(leveled.sampleHeight(850, 876)).toBeCloseTo(1, 1);
+    }
+  });
+
+  it("brings the sea's fill spilled onto the beach down to the land behind it", async () => {
+    // The fill runs on 2 units past the sea's west and north shores, as Lanikai's does past the
+    // mapped shore; the land is at 1 m.
+    const spilled = (x: number, z: number): number =>
+      x > LAKE.west - 2 && x < LAKE.east && z > LAKE.north - 2 && z < LAKE.south ? 48 : 1;
+    const heights = heightsFor(spilled);
+    const stages = stagesFor(spilled, seaFor(), { seaLevel: 0 });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    const leveled = await stages.transformHeightfield(ctx, heights);
+    expect(ctx.heightfield.sampleHeight(LAKE.west - 1.5, 876)).toBeCloseTo(48, 1);
+    expect(leveled.sampleHeight(LAKE.west - 1.5, 876)).toBeCloseTo(1, 1);
+    expect(leveled.sampleHeight(LAKE.west - 0.5, 876)).toBeLessThan(1.01);
+    // The sea by the shore no higher than the beach, and out of its reach at the sea's level.
+    expect(leveled.sampleHeight(LAKE.west + 5, 876)).toBeCloseTo(1, 1);
+    expect(leveled.sampleHeight(LAKE.west + 40, 876)).toBeCloseTo(0, 1);
+    expect(leveled.sampleHeight(LAKE.west - 20, 876)).toBeCloseTo(1, 1);
+  });
+
+  it('keeps a cliff at the shore, whose ground behind stands as high', async () => {
+    // A plateau at 30 m to the sea's west shore, the fill at 48 m in the sea.
+    const cliff = (x: number, z: number): number => (inLake(x, z) ? 48 : x < LAKE.west ? 30 : 1);
+    const heights = heightsFor(cliff);
+    const stages = stagesFor(cliff, seaFor(), { seaLevel: 0 });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    const leveled = await stages.transformHeightfield(ctx, heights);
+    expect(leveled.sampleHeight(LAKE.west - 1.5, 876)).toBeCloseTo(30, 1);
+    expect(leveled.sampleHeight(LAKE.west + 5, 876)).toBeCloseTo(30, 1);
+    expect(leveled.sampleHeight(LAKE.west + 40, 876)).toBeCloseTo(0, 1);
+  });
+
+  it('keeps the foot of a cliff the map puts in the sea, and levels the sea past it', async () => {
+    // As along Ulupaʻu Head: the cliff rises 20 m a unit from 3 units inside the mapped sea, whose
+    // samples further out are a low fill at 6 m.
+    const face = LAKE.west + 3;
+    const foot = (x: number, z: number): number =>
+      inLake(x, z) && x > face ? 6 : 6 + 20 * Math.max(0, face - x);
+    const heights = heightsFor(foot);
+    const stages = stagesFor(foot, seaFor(), { seaLevel: 0 });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    const leveled = await stages.transformHeightfield(ctx, heights);
+    for (const x of [LAKE.west + 0.5, LAKE.west + 1.5, LAKE.west + 2.5])
+      expect(leveled.sampleHeight(x, 876)).toBeCloseTo(ctx.heightfield.sampleHeight(x, 876), 3);
+    expect(leveled.sampleHeight(LAKE.west + 40, 876)).toBeCloseTo(0, 1);
+  });
+
+  it('keeps a dune higher than the land behind it beside a sea held at its level', async () => {
+    // The survey's own shore: the sea at 0 m, a 20 m dune along it, a polder at 1 m behind.
+    const dune = (x: number, z: number): number =>
+      inLake(x, z) ? 0 : x > LAKE.west - 4 && x < LAKE.west ? 20 : 1;
+    const heights = heightsFor(dune);
+    const stages = stagesFor(dune, seaFor(), { seaLevel: 0 });
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    expect(await stages.transformHeightfield(ctx, heights)).toBe(ctx.heightfield);
+  });
+
+  it('finds the greatest value within a radius along each line, as a brute force does', () => {
+    // Mostly nothing, as the shore band's grids are, with a run of values and a lone one.
+    const lines = 7,
+      length = 61;
+    const values = new Float32Array(lines * length).fill(Number.NEGATIVE_INFINITY);
+    for (let i = 0; i < values.length; i++)
+      if (i % length > 20 && i % length < 33) values[i] = Math.sin(i * 1.7) * 50;
+    values[3 * length + 58] = 99;
+    values[5 * length] = -7;
+    for (const radius of [1, 4, 9, 40]) {
+      const across = slidingMax(values, lines, length, length, 1, radius);
+      const down = slidingMax(values, length, lines, 1, length, radius);
+      for (let line = 0; line < lines; line++)
+        for (let i = 0; i < length; i++) {
+          let row = Number.NEGATIVE_INFINITY,
+            column = Number.NEGATIVE_INFINITY;
+          for (let k = Math.max(0, i - radius); k <= Math.min(length - 1, i + radius); k++)
+            row = Math.max(row, values[line * length + k] as number);
+          for (let k = Math.max(0, line - radius); k <= Math.min(lines - 1, line + radius); k++)
+            column = Math.max(column, values[k * length + i] as number);
+          expect(across[line * length + i]).toBe(row);
+          expect(down[line * length + i]).toBe(column);
+        }
+    }
+  });
+
+  it('caps the shore band alike on both sides of a seam', async () => {
+    // The north shore's spill crosses the seam between tiles 3/3 and 4/3 at x 1024, with land
+    // behind it that rises toward the east.
+    const spilled = (x: number, z: number): number =>
+      x > LAKE.west && x < LAKE.east && z > LAKE.north - 2 && z < LAKE.south
+        ? 48
+        : 1 + (x - 900) / 50;
+    const heights = heightsFor(spilled);
+    const stages = stagesFor(spilled, seaFor(), { seaLevel: 0 });
+    const west = await stages.transformHeightfield(
+      await contextFor(heights, { level: LEVEL, x: 3, z: 3 }),
+      heights,
+    );
+    const east = await stages.transformHeightfield(
+      await contextFor(heights, { level: LEVEL, x: 4, z: 3 }),
+      heights,
+    );
+    for (let z = LAKE.north - 12.5; z < LAKE.north + 3; z += 1) {
+      expect(west.sampleHeight(1024, z)).toBe(east.sampleHeight(1024, z));
+      expect(west.sampleHeight(1024, z)).toBeLessThan(8);
+    }
+  });
+
+  it('waits for no feature tile where a coarser tile never reaches the sea', async () => {
+    const highland = (x: number, z: number): number => coast(x, z) + 100;
+    const loads: TerrainPyramidTileAddress[] = [];
+    const heights = heightsFor(highland);
+    const stages = stagesFor(highland, seaFor(loads), { seaLevel: 0 });
+    const ctx = await contextFor(heights, { level: LEVEL - 1, x: 1, z: 1 });
+    expect(await stages.transformHeightfield(ctx, heights)).toBe(ctx.heightfield);
+    expect(loads).toEqual([]);
+  });
+
+  it('levels the sea whatever the host stages by its id, and only given a sea level', async () => {
+    const heights = heightsFor(coast);
+    const ctx = await contextFor(heights, { level: LEVEL, x: 3, z: 3 });
+    expect(await stagesFor(coast, seaFor()).transformHeightfield(ctx, heights)).toBe(
+      ctx.heightfield,
+    );
+    // Protomaps' sea is one feature everywhere: a stage authored for one stretch of it (the
+    // Saint Petersburg flood barrier's) matched the sea around Oʻahu.
+    const authored = stagesFor(coast, seaFor(), { seaLevel: 0, exclude: (f) => f.id === 9 });
+    const leveled = await authored.transformHeightfield(ctx, heights);
+    expect(leveled.sampleHeight(1000, 876)).toBeCloseTo(0, 1);
   });
 });
 

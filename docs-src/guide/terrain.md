@@ -493,7 +493,12 @@ shows both or neither. Nothing is sorted or blended, depth is written as usual, 
 runs both levels cast shadows.
 
 - A tile whose layer is fading out stays on screen until the fade ends.
-- A ground cover fading in does not hide the bare ground under it until it is whole.
+- A ground cover fading in onto bare ground does not hide that ground until the cover is whole.
+  A cover taking over from covers that fade out across its whole tile (a parent's landcover
+  giving way to its four children's, or theirs to the parent's) hides the bare ground at once,
+  because the leaving covers draw every pixel it leaves. Drawn through the handoff, the bare
+  ground would stand in front of the leaving cover wherever it rises above it, and flash its own
+  colors across hillsides.
 - A pass fades only when every layer it changes can fade. Otherwise all of its changes apply at
   once, so one level never draws whole over the other half drawn.
 - A layer wanted back while it fades out shows whole again at once. A layer that fades in and is
@@ -514,7 +519,11 @@ coarse fallback and horizon tiles. Layer objects become visible only with their 
 remain cached briefly across LOD transitions, and are disposed with their resident height tile.
 Hydrology is queued ahead of other visible layer work and appears as soon as it is prepared,
 without waiting for buildings or vegetation. Refinement still retains parent water until its
-replacement family is ready, avoiding gaps or overlapping parent/child shorelines.
+replacement family is ready, avoiding gaps or overlapping parent/child shorelines. A replacement
+with water of its own also waits for that water's cut into its ground and land cover, made while
+it is hidden and the ground it replaces stays on screen (for at most 3 s): shown first, its land
+cover stood above the water, green across a bay, until the cut came (see
+[graphics performance](graphics-performance.md)). Ground nothing on screen covers shows at once.
 A layer object that drapes its whole tile with opaque ground (landcover over a full-tile
 background, as the regional worldgen classification layer builds) can set
 `userData[TERRAIN_COVERS_GROUND] = true`. While it is displayed, the stream stops drawing that
@@ -677,6 +686,27 @@ tunnels read that same ground (`waterStages.correctReferenceGround`, composed fo
 shore road would climb the fill again. `terrainWaterStageOf(polygon)` returns the level staged for
 a polygon of a staged tile, and `terrainWaterSurfaceHeight` draws it. `exclude` leaves water a host
 stages itself as it is, as the Earth view does for the `water-features` document's entries.
+
+Given `seaLevel`, the same transform also brings down the ground under the mapped sea (`ocean` and
+`sea`), in every tile it reaches. Where the survey of the land stops at the coast, Terrarium fills
+the sea from a far coarser grid that takes in the hills beside it. Off Lanikai, Oʻahu, it read
+48 m one sample past a 1 m beach, and the ground across the shore rose in a wall of sand. The
+map's shore and the survey's also disagree by tens of metres in either direction: a fill spills
+onto the beach, or the mapped sea covers the foot of a cliff. So both are read against the dry
+ground just behind the shore, fifteen finest elevation cells in:
+
+- The sea within eight cells of its shore stands no higher than the highest of that ground
+  nearby. Further out it stands at `seaLevel`.
+- Where the sea's own samples along the shore stand more than 5 m above `seaLevel` (a fill), the
+  land within fifteen cells of the shore stands no higher than that ground either. Beside a sea
+  the data holds at its level, the land is the survey's and keeps its dunes.
+
+A fill comes down to the beach it lies on, and a cliff keeps its height because the ground behind
+it stands as high. Each tile reads the sea and that ground from the tiles beside it too, so both
+sides of a seam agree. Tiles coarser than the feature tiles' finest read the sea unstaged, and
+only where their ground comes within 2 m of `seaLevel`. `exclude` does not apply to the sea:
+Protomaps gives the whole ocean one feature id, and the sea's ground belongs at or below its level
+whatever a host draws it at.
 
 The opposite split works too: when the terrain refines past a sidecar's last level (a zoom-13 vector
 archive under zoom-14 elevation), the finer tiles overzoom the sidecar's finest tiles by default.

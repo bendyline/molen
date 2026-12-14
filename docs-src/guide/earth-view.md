@@ -645,6 +645,39 @@ board: id })` is the same boarding through the mode API. The entities pack's car
 carry a `passenger` seat and the P-51D a rear seat, so a companion can ride along (see
 [Actors](#actors-companions-and-npcs)).
 
+### Trains
+
+Mounted with `trains: true`, the view reads the railway lines of the feature tiles into a track
+network as they stream (`EarthRailNetwork`, the one [trains](vehicles.md#trains-in-an-earth-view)
+run on in World Explorer), and `view.trains` puts trains on it. Without the option `view.trains` is
+undefined.
+
+```ts
+const view = await mountEarthView({ ...options, trains: true });
+view.jumpTo({ latitude: 35.2078, longitude: -118.5405, range: 600 });
+// Ask again until the track there has streamed: undefined, with `message`, until then.
+const id = await view.trains.spawn({
+  kind: 'freight',
+  latitude: 35.2078,
+  longitude: -118.5405,
+  heading: Math.PI / 2,
+  radius: 400,
+});
+if (id) view.trains.ride(id); // as a passenger: an engineer drives
+view.trains.status(); // the train ridden: speed, line, next stop
+```
+
+`spawn` takes the nearest suitable track within `radius` meters (default 2,500) of the place, the
+way along it nearest `heading`, and makes up a consist for `kind` (`freight`, `passenger`,
+`light-rail`), or takes `cars` front to back (`{ type, color }`, rail entity types). Rolling stock a
+lazy type library has not read yet is read first. `ride(id)` switches to drive mode in a passenger
+seat while the train's engineer drives at line speed, slowing for curves, stopping at stations and
+turning back at the end of the line (a freight train's passenger rides in the lead cab);
+`ride(id, { role: 'driver' })` puts the viewer at the controls. The director films the train the
+viewer rides like any vehicle (`view.stage.film`), framed by its lead unit, and recordings keep
+every car. `remove(id)` takes a train away. Trains are not kept through a re-anchor of the view to a
+far place.
+
 ### Actors: companions and NPCs
 
 ```ts

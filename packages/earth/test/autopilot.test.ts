@@ -1,6 +1,13 @@
 import { TransportNetwork, type TransportNetworkDocument } from '@bendyline/molen-ambient/kernel';
 import { describe, expect, it } from 'vitest';
-import { DRIVE_AUTOPILOT_SPEED, DriveAutopilot, WalkAutopilot } from '../src/client/autopilot';
+import {
+  BOAT_AUTOPILOT_SPEED,
+  BoatAutopilot,
+  type BoatAutopilotWater,
+  DRIVE_AUTOPILOT_SPEED,
+  DriveAutopilot,
+  WalkAutopilot,
+} from '../src/client/autopilot';
 
 /** Streets 80 m apart with footways, three blocks each way. */
 function town(): TransportNetwork {
@@ -161,5 +168,102 @@ describe('drive autopilot', () => {
       brake: true,
       driving: false,
     });
+  });
+});
+
+/** Water as rectangles [x0, z0, x1, z1]: inside one is water, elsewhere land. */
+function waters(...areas: [number, number, number, number][]): BoatAutopilotWater {
+  return (x, z) =>
+    areas.some(([x0, z0, x1, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1)
+      ? { height: 0 }
+      : null;
+}
+
+/** Steer a simple hull with the autopilot: speed from thrust and drag, turn rate from the helm. */
+function sail(
+  water: BoatAutopilotWater,
+  start: { x: number; z: number; heading: number },
+  seconds: number,
+) {
+  const pilot = new BoatAutopilot();
+  const boat = { ...start, speed: 0, beam: 2.5 };
+  const dt = 1 / 30;
+  let ashore = 0;
+  let minSpeed = Number.POSITIVE_INFINITY;
+  for (let t = 0; t < seconds; t += dt) {
+    const helm = pilot.step(water, boat, dt);
+    boat.speed += (helm.throttle * 2.2 - (helm.brake ? 2 : 0) - boat.speed * 0.3) * dt;
+    boat.heading += helm.steering * 0.7 * Math.min(1, Math.abs(boat.speed) / 2 + 0.2) * dt;
+    boat.x += Math.sin(boat.heading) * boat.speed * dt;
+    boat.z += -Math.cos(boat.heading) * boat.speed * dt;
+    if (water(boat.x, boat.z) === null) ashore++;
+    if (t > 10) minSpeed = Math.min(minSpeed, boat.speed);
+  }
+  return { boat, ashore, minSpeed };
+}
+
+describe('DriveAutopilot behind traffic', () => {
+  it('stops close behind a car, crawls a little farther back and eases off farther still', () => {
+    const net = town();
+    const car = { x: -100, z: -36, heading: Math.PI / 2, speed: 10 };
+    const pilot = new DriveAutopilot();
+    const free = pilot.step(net, car, 1 / 30, () => false);
+    expect(free.driving).toBe(true);
+    const stop = pilot.step(net, car, 1 / 30, (near) => near === 0);
+    expect(stop.throttle).toBe(0);
+    expect(stop.brake).toBe(true);
+    const crawl = pilot.step(net, car, 1 / 30, (near) => near > 0 && near < 10);
+    expect(crawl.throttle).toBe(0);
+    expect(crawl.brake).toBe(true);
+    // Farther ahead: off the throttle, no hard braking.
+    const ease = pilot.step(net, { ...car, speed: 6 }, 1 / 30, (near) => near >= 14);
+    expect(ease.throttle).toBeLessThan(free.throttle + 1e-9);
+    expect(ease.brake).toBe(false);
+    // Stopped behind a car, it waits.
+    const wait = pilot.step(net, { ...car, speed: 0 }, 1 / 30, (near) => near === 0);
+    expect(wait.throttle).toBe(0);
+  });
+});
+
+describe('BoatAutopilot', () => {
+  it('follows a canal round a right-angle bend without touching the banks', () => {
+    // North up a canal 24 m wide, then east along another from its head.
+    const canal = waters([-12, -12, 12, 300], [-12, -12, 600, 12]);
+    const { boat, ashore } = sail(canal, { x: 4, z: 280, heading: 0 }, 150);
+    expect(ashore).toBe(0);
+    expect(boat.x).toBeGreaterThan(200);
+    expect(Math.abs(boat.z)).toBeLessThan(12);
+  });
+
+  it('keeps to the middle of a straight reach and holds its speed', () => {
+    const canal = waters([-15, -2000, 15, 300]);
+    const { boat, ashore, minSpeed } = sail(canal, { x: 9, z: 250, heading: 0.15 }, 60);
+    expect(ashore).toBe(0);
+    expect(Math.abs(boat.x)).toBeLessThan(5);
+    expect(minSpeed).toBeGreaterThan(BOAT_AUTOPILOT_SPEED * 0.6);
+  });
+
+  it('goes straight over a crossing', () => {
+    const crossing = waters([-12, -1000, 12, 300], [-400, -112, 400, -88]);
+    const { boat, ashore } = sail(crossing, { x: 0, z: 250, heading: 0 }, 110);
+    expect(ashore).toBe(0);
+    // Past the crossing (88–112 m north of the start's 0) and on up the same canal.
+    expect(boat.z).toBeLessThan(-150);
+    expect(Math.abs(boat.x)).toBeLessThan(12);
+  });
+
+  it('turns round toward open water when it starts facing a bank', () => {
+    const canal = waters([-12, -1000, 12, 300]);
+    // Across the canal, its bow a few meters off the east bank.
+    const { boat, ashore } = sail(canal, { x: 4, z: 200, heading: Math.PI / 2 }, 90);
+    expect(ashore).toBe(0);
+    expect(Math.abs(200 - boat.z)).toBeGreaterThan(100);
+  });
+
+  it('waits where no water has streamed', () => {
+    const pilot = new BoatAutopilot();
+    const helm = pilot.step(() => undefined, { x: 0, z: 0, heading: 0, speed: 0 }, 1 / 30);
+    expect(helm.driving).toBe(false);
+    expect(helm.throttle).toBe(0);
   });
 });

@@ -2,7 +2,13 @@
  * Panel width checked against Beech Detail Specification 131: 45.75 inches.
  * Photograph is a perspective reference, not a surveyed orthographic drawing. */
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
-import { cockpitBulkhead, cockpitLiner, skinSection, wallAt } from './cockpit-fit.mjs';
+import {
+  cockpitBulkhead,
+  cockpitLiner,
+  dashboardCover,
+  skinSection,
+  wallAt,
+} from './cockpit-fit.mjs';
 import {
   bar,
   lathe,
@@ -243,6 +249,7 @@ export function beech18Cockpit(root, m) {
   );
   outline(d, edge, 0.009, green);
   d.box([1.14, 0.027, 0.23], [0, 1.79, 3.11], m.dark);
+  dashboardCover(d, edge.slice(2, -2), m.sill, m.dark);
   const sources = {};
   for (const [name, component, path] of [
     ['trueAirspeed', 'aircraftState', ['airspeed']],

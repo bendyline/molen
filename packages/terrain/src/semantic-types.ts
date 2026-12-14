@@ -191,9 +191,12 @@ export interface TerrainBuildingFeature extends TerrainStructureIdentity {
   /** Finer source category when the schema carries one (e.g. Protomaps `kind_detail`). */
   subclass?: string;
   polygons: TerrainSemanticPolygon[];
-  /** World-space height above the building base. */
+  /**
+   * World-space height of the top above the terrain, as OpenStreetMap and Protomaps map it: a
+   * raised part's too, so it reaches from `minHeight` to `height`, not `height` past its base.
+   */
   height?: number;
-  /** World-space offset of the building base above terrain. */
+  /** World-space height of the building base above the terrain (a raised part's underside). */
   minHeight?: number;
   levels?: number;
   /** Source stacking layer (negative = underground); informational. */

@@ -1,8 +1,9 @@
 # Autopilot
 
 The autopilot travels for you. On foot it walks the footways; at the wheel of a car it drives the
-streets; in an airplane it holds a heading and a height above the ground. It is for watching the world go by, and for tests and measuring
-runs that need a long, steady journey nobody has to steer.
+streets; at a boat's helm it follows the water it is on; in an airplane it holds a heading and a
+height above the ground. It is for watching the world go by, for filming it, and for tests and
+measuring runs that need a long, steady journey nobody has to steer.
 
 In Earth view, press **X** on foot or in an airplane to hand over, and again to take back. The
 host API does the same:
@@ -17,11 +18,14 @@ view.setAutopilot(true, { heading: Math.PI / 2, height: 300 });
 
 // At the wheel: drive the streets at 8 m/s.
 view.setAutopilot(true, { speed: 8 });
+
+// At a boat's helm: follow the canal at 4 m/s.
+view.setAutopilot(true, { speed: 4 });
 ```
 
 `setAutopilot(true)` returns `false`, with a `message` event saying why, where there is nothing
-for it to do: in orbit, in a boat, in a helicopter, in an airplane on the ground, or on foot or at
-the wheel in a view mounted without ambient life. A software control can fire the same toggle with the
+for it to do: in orbit, in a helicopter, in an airplane on the ground, or on foot or at the wheel
+of a car in a view mounted without ambient life. A software control can fire the same toggle with the
 `nav-autopilot` navigation action (`NAVIGATION_ACTIONS.autopilot`), which arrives as the
 edge-triggered `autopilot` press count of a `NavigationInput`.
 
@@ -50,8 +54,26 @@ The car follows the ambient network's road lanes, the ones the street's own traf
 along the street it is on for as long as it goes straight on (`DriveAutopilot`). It steers for a
 point 12 m ahead on its lane (pure pursuit) and works the pedals to hold `speed` (m/s, default 11,
 about 40 km/h), down to a third of it at full lock through a turn. Where no road lane is in reach
-it brakes and waits. It does not stop for traffic or signals: a host filming a drive turns traffic
-down or picks quiet streets. Steering, the pedals or the brake take it back.
+it brakes and waits. It keeps its distance from the traffic ahead in its lane: it stops 7 m or
+less behind a car, creeps up to 14 m, and eases off within the distance it would take to stop, so
+it waits in the queue at a red light and moves off with it. It does not see the signals
+themselves: first in line at a red light, it drives on, so a host filming a drive picks streets
+with few signals or turns traffic down. Steering, the pedals or the brake take it back.
+
+## At the helm
+
+There are no lanes on water, so a boat's autopilot reads the water itself (`BoatAutopilot`). Four
+times a second it looks along a fan of ways from 95° to port to 95° to starboard, each a strip as
+wide as the hull and a meter and a half either side, and measures how far each runs in the drawn
+water. It takes the way with the most water for the least turn, then aims at the middle of the open
+sector around it: along a canal that is straight down its middle, so a boat set off to one side
+heads back in; round a bend it aims round it; at a crossing straight on runs farthest and wins. It
+holds `speed` (m/s, default 4.5, about 9 knots), slower where the open water ahead runs short and
+through a turn. Boxed in (less than 8 m ahead), it stops and turns on a little power toward the
+most open water all round. Where no water has streamed it waits.
+
+It reads only the drawn water: moored boats, piers and bridge piers are not in it, so on a busy
+quay keep `speed` low. Steering or the throttle takes it back.
 
 ## In an airplane
 
@@ -72,7 +94,7 @@ in both assisted and direct control. Power, gear and flaps stay yours.
   or is wrecked, and on any change of mode. The rudder pedals stay yours without ending it.
 - It carries on through the view's re-anchoring on a long flight.
 
-There is no autopilot for helicopters, cars or boats.
+There is no autopilot for helicopters.
 
 ## The parts, for your own hosts
 

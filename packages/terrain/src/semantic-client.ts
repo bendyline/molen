@@ -1690,12 +1690,17 @@ function* buildingMeshSteps(
   for (const feature of tile.buildings) {
     if ((feature.layer ?? 0) < 0) continue;
     yield* pauseWhenDue(clock);
+    // A mapped height is the top's, from the ground, as for a raised part's base: One World
+    // Trade Center's crown (OSM 417 to 420 m) once stood 420 m on its base, a shaft to 841 m.
+    // A height not above the base measures nothing, as worldgen-earth reads it too.
+    const base = feature.minHeight ?? 0;
     const height = Math.max(
       0.5,
-      feature.height ??
-        (feature.levels !== undefined
+      feature.height !== undefined && feature.height > base
+        ? feature.height - base
+        : feature.levels !== undefined
           ? feature.levels * (options.defaultLevelHeight ?? 3.1)
-          : (options.defaultBuildingHeight ?? 9)),
+          : (options.defaultBuildingHeight ?? 9),
     );
     for (const [polygonIndex, polygon] of feature.polygons.entries()) {
       // Between footprints too: a coarse tile merges hundreds of buildings into one feature,
@@ -1712,7 +1717,7 @@ function* buildingMeshSteps(
       });
       const outer = plan[0] as THREE.Vector2[];
       const holes = plan.slice(1);
-      const floor = averageGroundHeight(polygon, context) + (feature.minHeight ?? 0);
+      const floor = averageGroundHeight(polygon, context) + base;
       const top = floor + height;
       let roof: THREE.Color | undefined;
       let wall: THREE.Color | undefined;
@@ -1730,7 +1735,7 @@ function* buildingMeshSteps(
       // triangulateShape drops a repeated end point in place: index the rings after it.
       const triangles = THREE.ShapeUtils.triangulateShape(outer, holes);
       const all = plan.flat();
-      const caps = (feature.minHeight ?? 0) > 0 ? [top, floor] : [top];
+      const caps = base > 0 ? [top, floor] : [top];
       for (const y of caps) {
         const up = y === top;
         for (const [a = 0, b = 0, c = 0] of triangles) {

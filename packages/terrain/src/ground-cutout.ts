@@ -1209,6 +1209,17 @@ function unionBounds(cutters: readonly Cutter[]): [number, number, number, numbe
 }
 const ownerCutters = new WeakMap<THREE.Object3D, OwnerCutters>();
 
+/** How a cut pass sees an object (see `TerrainGroundCutoutController.update`'s `ahead`). */
+const HIDDEN = 0;
+const SHOWN = 1;
+const AHEAD = 2;
+type Shown = typeof HIDDEN | typeof SHOWN | typeof AHEAD;
+/**
+ * The share of an update's budget that ground cut ahead of showing has after the ground on screen
+ * has had the whole of it. Its cuts are sent away, so it spends the share on deciding them.
+ */
+const AHEAD_BUDGET_SHARE = 0.5;
+
 /**
  * An object's placement in `root`'s frame: the product of the local matrices between them.
  * Hosts move the world under a moving camera (a floating origin) every frame, and world matrices
@@ -1404,9 +1415,12 @@ export interface TerrainGroundCutoutOptions {
    */
   cut?: TerrainGroundCutter;
   /**
-   * Fewest vertices a mesh has for its cut to be sent away (default 5,000, a 65-sample grid and
-   * its skirts). A smaller one is a few milliseconds to cut here, in the pass that first shows
-   * it; away, its ground would stand uncut over its water for the frames the trip takes.
+   * Fewest vertices a mesh on screen has for its cut to be sent away (default 5,000, a 65-sample
+   * grid and its skirts). A smaller one is cut here, in the pass that first shows it; away, its
+   * ground would stand uncut over its water for the frames the trip takes. Ground cut ahead of
+   * showing (`update`'s `ahead`) is always sent away: nothing waits on screen for it, and over a
+   * shoreline a 65-sample grid of land cover is no few milliseconds (hundreds of milliseconds of
+   * 4 ms slices over Elliott Bay, each tile behind the last).
    */
   cutVertices?: number;
   /** A cut sent away has come back: `pending` is true, and an `update` applies it. */
@@ -1440,6 +1454,18 @@ export class TerrainGroundCutoutController {
   }
   private deferred = false;
   private arrived = false;
+  /** Cut scopes the last `update` left ground in waiting for its cut (see `cutPending`). */
+  private readonly waiting = new Set<THREE.Object3D>();
+
+  /**
+   * Whether ground within the cut scope `scope` (a streamed tile, see markTerrainGroundCutScope)
+   * still waits for its cut after the last `update`: a cut deferred for want of time, or one under
+   * way here or away. Ground that update did not reach (hidden, and not cut `ahead`) is not
+   * counted, and neither is ground whose cut stands or that needs none.
+   */
+  cutPending(scope: THREE.Object3D): boolean {
+    return this.waiting.has(scope);
+  }
 
   /** Send a cut away; its job reads the result (or the failure) in a later update. */
   private send(
@@ -1486,20 +1512,39 @@ export class TerrainGroundCutoutController {
    * that update. Each update advances at least one cut a slice. Several tiles arriving together
    * each needed their own cut, and made in one pass they held a frame for 20-40 ms; a coarse
    * tile under open water took 300 ms on its own.
+   *
+   * `ahead` names hidden objects to cut as though shown: a streamed tile about to take over, its
+   * ground and the layers it will show (see the pyramid stream's cut-ahead handoff). Its ground is
+   * cut by the openings it will be cut by once shown, so the cut stands when it shows; until then
+   * only openings confined to their own scope count (a tile's water), never a model's, which would
+   * open ground on screen before its model is. Ground on screen is cut first; ground cut ahead
+   * then has a share of the budget of its own (AHEAD_BUDGET_SHARE, at least one decision a pass)
+   * and is sent away whatever its size (see `cutVertices`). `cutPending` says which scopes still
+   * wait.
    */
-  update(root: THREE.Object3D, budgetMs: number = Number.POSITIVE_INFINITY): boolean {
+  update(
+    root: THREE.Object3D,
+    budgetMs: number = Number.POSITIVE_INFINITY,
+    ahead?: ReadonlySet<THREE.Object3D>,
+  ): boolean {
     this.changed.clear();
     this.deferred = false;
     this.arrived = false;
+    this.waiting.clear();
     let started = performance.now();
     let stepped = false;
     // Weak registries avoid walking every building in regions with no ground openings.
-    const visibleWithin = (object: THREE.Object3D): boolean => {
+    // HIDDEN, SHOWN, or AHEAD: hidden but for objects `ahead` names.
+    const shownWithin = (object: THREE.Object3D): Shown => {
+      let shown: Shown = SHOWN;
       for (let cursor: THREE.Object3D | null = object; cursor; cursor = cursor.parent) {
-        if (!cursor.visible) return false;
-        if (cursor === root) return true;
+        if (!cursor.visible) {
+          if (ahead?.has(cursor) !== true) return HIDDEN;
+          shown = AHEAD;
+        }
+        if (cursor === root) return shown;
       }
-      return false;
+      return HIDDEN;
     };
     const scopeOf = (object: THREE.Object3D): THREE.Object3D | undefined => {
       for (let cursor: THREE.Object3D | null = object; cursor; cursor = cursor.parent) {
@@ -1526,7 +1571,12 @@ export class TerrainGroundCutoutController {
         ownerRefs.delete(ref);
         continue;
       }
-      if (!visibleWithin(object)) continue;
+      const shown = shownWithin(object);
+      if (shown === HIDDEN) continue;
+      const confined = shorelineOwners.has(object) || scopedOwners.has(object);
+      const scope = confined ? scopeOf(object) : undefined;
+      // Cut ahead, only openings kept to their own scope: any other would reach ground on screen.
+      if (shown === AHEAD && scope === undefined) continue;
       // A water mesh's hundreds of triangles were placed into world space again on every pass.
       const placement = placementIn(root, object, ownerPlacement, parentPlacements);
       let cached = ownerCutters.get(object);
@@ -1547,8 +1597,6 @@ export class TerrainGroundCutoutController {
         cached.bounds = unionBounds(cached.cutters);
         ownerCutters.set(object, cached);
       }
-      const scope =
-        shorelineOwners.has(object) || scopedOwners.has(object) ? scopeOf(object) : undefined;
       let list = unscoped;
       if (scope !== undefined) {
         list = scoped.get(scope) ?? [];
@@ -1565,6 +1613,8 @@ export class TerrainGroundCutoutController {
     }
     if (!cutterCount && !this.active.size && !this.jobs.size) return false;
     const targets: THREE.Mesh[] = [];
+    // Ground cut ahead of showing: after the ground on screen, and always sent away.
+    const aheadTargets = new Set<THREE.Mesh>();
     if (cutterCount)
       for (const ref of surfaceRefs) {
         const mesh = ref.deref();
@@ -1573,14 +1623,30 @@ export class TerrainGroundCutoutController {
           continue;
         }
         // Ground a covering layer hides (render layers off) is cut once it shows again.
-        if (mesh.layers.mask !== 0 && visibleWithin(mesh)) targets.push(mesh);
+        if (mesh.layers.mask === 0) continue;
+        const shown = shownWithin(mesh);
+        if (shown === SHOWN) targets.push(mesh);
+        else if (shown === AHEAD) aheadTargets.add(mesh);
       }
+    for (const mesh of aheadTargets) targets.push(mesh);
     // The budget is for cutting: the pass's fixed work (gathering openings) does not spend it.
     started = performance.now();
     const seen = new Set<THREE.Mesh>();
     let changed = false;
+    let allowance = budgetMs;
+    let aheadPhase = false;
 
     for (const mesh of targets) {
+      // Ground cut ahead has a share of its own after the ground on screen has had the budget, and
+      // at least one decision a pass: cuts on screen made here a slice at a time left it none, and
+      // on a descent onto Alki Point 28 of 29 tiles waiting to take over never had their ground
+      // looked at before their wait ran out.
+      if (!aheadPhase && aheadTargets.has(mesh)) {
+        aheadPhase = true;
+        started = performance.now();
+        stepped = false;
+        allowance = budgetMs * AHEAD_BUDGET_SHARE;
+      }
       const source = terrainGroundSourceGeometry(mesh);
       const placement = placementIn(root, mesh, new THREE.Matrix4(), parentPlacements);
       const scope = scopeOf(mesh);
@@ -1617,7 +1683,11 @@ export class TerrainGroundCutoutController {
       const settle = (cut: boolean): void => {
         this.settled.set(mesh, { inputs, cut });
       };
-      const spent = (): boolean => stepped && performance.now() - started > budgetMs;
+      const spent = (): boolean => stepped && performance.now() - started > allowance;
+      // This ground's cut is still to come: deferred, or under way.
+      const wait = (): void => {
+        if (scope !== undefined) this.waiting.add(scope);
+      };
       let job = this.jobs.get(mesh);
       // A cut in progress from unchanged inputs resumes at once: refiltering a harbor's openings
       // for every pending cut, every pass, was most of a flight's cutout time.
@@ -1626,6 +1696,7 @@ export class TerrainGroundCutoutController {
         // Out of time before the openings' filter: decided in a later pass, current cut kept.
         seen.add(mesh);
         this.deferred = true;
+        wait();
         continue;
       }
       if (!quick) {
@@ -1685,6 +1756,7 @@ export class TerrainGroundCutoutController {
           // Out of time: whether this ground needs a new cut is decided in a later pass.
           seen.add(mesh);
           this.deferred = true;
+          wait();
           continue;
         }
         if (!resuming || job === undefined) {
@@ -1736,8 +1808,10 @@ export class TerrainGroundCutoutController {
             this.abandon(job);
             const make = (): Generator<void, THREE.BufferGeometry> =>
               terrainGroundCutSteps(source, outlines, maxHeights, minHeights);
-            // Small ground is cut here, as soon as it shows (see `cutVertices`).
+            // Small ground is cut here, as soon as it shows (see `cutVertices`); ground cut ahead
+            // of showing, away.
             const cutter =
+              aheadTargets.has(mesh) ||
               (source.getAttribute('position')?.count ?? 0) >= (this.options.cutVertices ?? 5000)
                 ? this.options.cut
                 : undefined;
@@ -1767,7 +1841,10 @@ export class TerrainGroundCutoutController {
         job.steps = job.make();
       } else if (remote !== undefined) {
         // Still away: nothing to do until it lands, which `onResult` and `pending` report.
-        if (remote.result === undefined) continue;
+        if (remote.result === undefined) {
+          wait();
+          continue;
+        }
         rendered = remote.result;
       }
       const steps = job.steps;
@@ -1784,6 +1861,7 @@ export class TerrainGroundCutoutController {
         }
       if (rendered === undefined) {
         this.deferred = true;
+        wait();
         continue;
       }
       this.jobs.delete(mesh);

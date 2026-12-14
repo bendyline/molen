@@ -1311,6 +1311,41 @@ describe('a stuck car', () => {
   });
 });
 
+describe('a car on a steep street', () => {
+  it('drives down a 12% street over a band low enough to pass under its sills', () => {
+    // The street falls 12% toward +z. A band 15 cm high and 30 cm wide runs down its middle from
+    // 4 m ahead, between the wheels. Its body asked about level, the sedan's back end stood 4 cm
+    // over the paving, and the band's edge held it once it was under it (Magnolia, Seattle).
+    const root = new THREE.Group();
+    const street = new THREE.Group();
+    const material = new THREE.MeshBasicMaterial();
+    street.add(new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), material));
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.15, 16), material);
+    band.position.set(0, 0.075, 12);
+    street.add(band);
+    street.rotation.x = Math.atan(0.12);
+    root.add(street);
+    root.updateMatrixWorld(true);
+    const vehicles = new EarthVehicles({
+      root,
+      sampleHeight: (_x, z) => -0.12 * z,
+      loadModel: async () => new THREE.Group(),
+      types: ENTITY_TYPES,
+    });
+    try {
+      const id = vehicles.spawn(SEDAN, [0, 0, 0], 0) as string;
+      expect(vehicles.board(id)).toBe(true);
+      for (let i = 0; i < 300; i++)
+        vehicles.update(1 / 60, { throttle: 1, steering: 0, brake: false });
+      // Past the band's far end, 20 m down the street, and never held on the way.
+      expect(vehicles.world.get(id, Transform)?.pos[2]).toBeGreaterThan(20);
+      expect(vehicles.world.get(id, VehicleState)?.held ?? 0).toBe(0);
+    } finally {
+      vehicles.dispose();
+    }
+  });
+});
+
 it("hands back a car's part damage and puts it on a new car, on its wheels", () => {
   const vehicles = new EarthVehicles({
     root: new THREE.Group(),

@@ -18,8 +18,11 @@
  *
  * Related: pyramid-stream.ts (the visibility passes and `updateTransitions`, which calls `step`),
  * molen-client's three/lod-fade.ts (the twins and the shader test), docs-src/guide/terrain.md.
- * Gotcha: ground covers (`TERRAIN_COVERS_GROUND`) fading in must not hide the bare surface under
- * them yet; the stream asks `fadingIn` before masking it.
+ * Gotcha: a ground cover (`TERRAIN_COVERS_GROUND`) fading in onto bare ground must not hide the
+ * bare surface under it yet, or the pixels it leaves are holes; the stream asks `fadingIn` before
+ * masking it. One taking over from covers fading out (`leavingWith`) must hide it at once: the
+ * leaving covers draw those pixels, and the bare surface, at its own heights, would stand in front
+ * of them wherever its ground rises above theirs.
  */
 import {
   LodFade,
@@ -48,7 +51,12 @@ export class TerrainLayerFades {
   /** Objects fading out, by tile key. */
   private readonly leaving = new Map<string, number>();
   /** Objects each fade still draws: a fade left with none gives its twins back. */
-  private readonly members = new Map<LodFade, number>();
+  private readonly members = new Map<LodFade, Set<THREE.Object3D>>();
+  /**
+   * A pass's fade in and fade out, each keyed to the other: started together over the same
+   * length, their screen doors are complementary, sharing no pixel and leaving none.
+   */
+  private readonly partners = new Map<LodFade, LodFade>();
   private pending: Change[] = [];
 
   constructor(readonly durationMs: number) {}
@@ -81,6 +89,25 @@ export class TerrainLayerFades {
   /** Whether `object` is fading in. */
   fadingIn(object: THREE.Object3D): boolean {
     return this.active.get(object)?.fade.direction === 'in';
+  }
+
+  /**
+   * The objects, with their tile keys, fading out in the pass `object` is fading in with: they
+   * draw exactly the pixels its screen door leaves. Empty unless `object` is fading in beside
+   * layers leaving.
+   */
+  leavingWith(object: THREE.Object3D): Array<{ object: THREE.Object3D; key: string }> {
+    const fade = this.active.get(object)?.fade;
+    if (fade?.direction !== 'in') return [];
+    const partner = this.partners.get(fade);
+    const leaving = partner === undefined ? undefined : this.members.get(partner);
+    if (leaving === undefined) return [];
+    const result: Array<{ object: THREE.Object3D; key: string }> = [];
+    for (const other of leaving) {
+      const entry = this.active.get(other);
+      if (entry !== undefined) result.push({ object: other, key: entry.key });
+    }
+    return result;
   }
 
   /** Ask for `object` (a layer of tile `key`, under `root`) to be shown or hidden by `commit`. */
@@ -128,9 +155,18 @@ export class TerrainLayerFades {
       // Meshes that can never fade (added after the layer was prepared) draw whole meanwhile.
       fade.attach(object, { builtOnly: true });
       this.active.set(object, { fade, key, root });
-      this.members.set(fade, (this.members.get(fade) ?? 0) + 1);
+      let members = this.members.get(fade);
+      if (members === undefined) {
+        members = new Set();
+        this.members.set(fade, members);
+      }
+      members.add(object);
       // Drawn from a kept list, the tile would show its old materials until its next walk.
       root.userData[RENDER_MATRICES_STALE] = true;
+    }
+    if (fadeIn !== undefined && fadeOut !== undefined) {
+      this.partners.set(fadeIn, fadeOut);
+      this.partners.set(fadeOut, fadeIn);
     }
     return true;
   }
@@ -158,10 +194,12 @@ export class TerrainLayerFades {
     this.active.delete(object);
     entry.fade.release(object);
     entry.root.userData[RENDER_MATRICES_STALE] = true;
-    const left = (this.members.get(entry.fade) ?? 1) - 1;
-    if (left > 0) this.members.set(entry.fade, left);
-    else {
+    const members = this.members.get(entry.fade);
+    members?.delete(object);
+    if (members === undefined || members.size === 0) {
       this.members.delete(entry.fade);
+      // Its partner, if still running, finds no one left beside it.
+      this.partners.delete(entry.fade);
       entry.fade.detach();
     }
     if (entry.fade.direction === 'out') {

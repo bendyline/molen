@@ -945,6 +945,43 @@ readouts in view and shows the horizon over the wing. Local evidence is in
 and the aircraft expansion and client HUD tests. The F-22A's existing short panel distance
 remains flagged.
 
+### Dashboard covers and Citation CJ4 flight displays (2026-12-13)
+
+The CJ4 seat view showed the inside of the nose past a 20 cm shelf. Reviewed all 54 imported
+aircraft from the pilot's eye at 14° down and checked shallow forward rays for the inside of
+exterior paint. The CJ4, A220, Q400 and G650 now have a padded hood shaped to the inner glazing
+from the rolled lip to the centre post. The A400M, Baron, Beech 18, Twin Otter and King Air
+needed a strip following both the panel arch and the bends of the lower window frame. The dark
+grey and blue-black surfaces match each model's existing glare shield. The nine seat views,
+repeated 6 cm higher, show continuous covers with the horizon clear. The original window
+openings, pilot positions and exterior finishes are unchanged. These are fit checks against
+the reported views and model geometry, without a new photographic overlay.
+
+The four shared decks now use the live attitude page on both primary displays and the standby.
+The external camera crops the primary digit frames, including their KT and FT labels and the
+altitude sign. At 62.25 m/s, 661.42 m elevation and 7.62 m ground clearance the CJ4 showed
+121 kt true airspeed, 2,170 ft geometric altitude and a separate 25 ft RA. The scene renderer
+and aircraft renderer agree. The displays use simulation telemetry without pressure correction.
+
+| Model | Source SHA-256 prefix | Imported SHA-256 prefix | Imported triangles |
+| --- | --- | --- | ---: |
+| citation-cj4 | 169976fdea89 | f7552814f1fa | 33,372 |
+| a220-300 | 5babec5edc85 | ac4f899895ee | 38,622 |
+| dash-8-q400 | e309805fd4fe | b0e9d120b755 | 39,399 |
+| gulfstream-g650er | f5fd1902b17e | 54f5013a7d63 | 44,931 |
+| a400m | 5a125440ff0c | fafd893c1856 | 61,729 |
+| baron-g58 | f9cec4318827 | 7cbee1799e99 | 51,861 |
+| beech-18 | 2aa927ba37da | ce291ba16bf7 | 55,269 |
+| dhc-6 | 3f95c838f097 | 6e2553695e50 | 41,877 |
+| king-air-350i | 5f0fb0b06730 | ac6067bf427e | 59,679 |
+
+Rebuild with `generate-aircraft.mjs --ids=<slugs>`, import and verify each bundle, then run
+`generate-models.mjs`, `capture-fleet.mjs --ids=<slugs>` and `preview-fleet.mjs --ids=<slugs>`.
+The source and imported contact checks and the source daylight check passed. Imported daylight
+sites matched the previous imports exactly, including the A400M wing site that differs from the
+source list. The scene passed validation and a 30-tick run. See `transport-enclosure.test.mjs`
+for the seat, chase and scene readings and `aircraft-joins.test.mjs` for the sill rays.
+
 ### Windscreen floor and frames (2026-12-01)
 
 The owner flew the F/A-18 in the Earth view and asked why the cockpit came to a point ahead of

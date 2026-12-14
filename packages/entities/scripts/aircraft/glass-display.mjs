@@ -131,17 +131,17 @@ export function glassDisplay(d, x, y, z, w, h, kind, live) {
 /** The live attitude page; see the file comment. `d` builds in `parent`, facing local -Z.
  * `bezel` narrows the frame beyond any screen edge, metres beyond the screen: left and right as
  * the crew sees them (+X, -X), for a page sharing one unit with a neighbour (the H125's TXi). */
-function flightDisplay(
+export function flightDisplay(
   d,
   x,
   y,
   z,
   w,
   h,
-  { parent, name, bindings, derived, bezel = {}, font = 'modern' },
+  { parent, name, bindings, derived, bezel = {}, font = 'modern', boxedUnits = false },
   m,
 ) {
-  const ink = d.ivory,
+  const ink = m.ink ?? d.ivory,
     signal = sharedSignals(derived),
     rectangle = (cx, cy, a, b, depth) => [
       [cx - a / 2, cy - b / 2, z - depth],
@@ -333,7 +333,7 @@ function flightDisplay(
   // stay inside the bezel.
   const step = 0.07 * h,
     tickH = Math.max(0.0004, 0.006 * h),
-    digit = Math.min(0.042 * h, 0.038 * w),
+    digit = boxedUnits ? Math.min(0.048 * h, 0.049 * w) : Math.min(0.042 * h, 0.038 * w),
     cell = CELL * digit,
     boxH = 1.6 * digit;
   for (const t of tapes) {
@@ -354,7 +354,8 @@ function flightDisplay(
       scale: -step / t.per,
       offset: step,
     });
-    d.text(t.unit, [t.x, y + 0.47 * h, z - PRINT], 0.026 * h, Math.PI, ink, 'display');
+    if (!boxedUnits)
+      d.text(t.unit, [t.x, y + 0.47 * h, z - PRINT], 0.026 * h, Math.PI, ink, 'display');
   }
   // Digit readouts: one glyph node per value, each lit by its own visibility key. Glyphs print in
   // the display font directly (as cockpit-controls' legends do) so equal ones share a geometry.
@@ -395,6 +396,7 @@ function flightDisplay(
         });
       }
     });
+    return frame;
   };
   const outlinedBox = (kit, bx, by, width, height, base) => {
     plate(kit, [width, height], [bx, by, base - 0.0162], m.black);
@@ -409,13 +411,34 @@ function flightDisplay(
     speedW = 3 * cell + 0.7 * digit,
     altitudeW = 5 * cell + 0.7 * digit,
     sx = speedTape.x + tapeW / 2 - speedW / 2,
-    ax = altitudeTape.x - tapeW / 2 + altitudeW / 2;
-  outlinedBox(d, sx, tapeY, speedW, boxH, z);
-  readout(parent, `${name}-speed`, [sx, tapeY, z - PRINT], signal.speed, digit);
-  outlinedBox(d, ax, tapeY, altitudeW, boxH, z);
-  readout(parent, `${name}-altitude`, [ax, tapeY, z - PRINT], signal.altitude, digit);
+    ax = (boxedUnits ? x - 0.48 * w : altitudeTape.x - tapeW / 2) + altitudeW / 2;
+  // External views crop the digit frame. Keep the label, surround and sign in that same
+  // frame on displays with units printed beside the value.
+  const tapeBox = (tape, x, width) => {
+    const frame = readout(
+      parent,
+      `${name}-${tape.label}`,
+      [x, tapeY, z - PRINT],
+      signal[tape.label],
+      digit,
+    );
+    if (boxedUnits) {
+      const kit = detailKit(frame, `${frame.name}-box`);
+      outlinedBox(kit, 0, 0, width, boxH, PRINT);
+      plate(kit, [width, digit], [0, 1.3 * digit, PRINT - 0.0162], m.black);
+      kit.text(tape.unit, [0, 1.3 * digit, 0], 0.62 * digit, Math.PI, m.cyan, 'display');
+      kit.finish();
+    } else outlinedBox(d, x, tapeY, width, boxH, z);
+    return frame;
+  };
+  tapeBox(speedTape, sx, speedW);
+  const altitudeFrame = tapeBox(altitudeTape, ax, altitudeW);
   // Below sea level the minus takes the ten-thousands cell, blank at any altitude a sign needs.
-  const minus = group(parent, `${name}-altitude-minus`, [ax + 2 * cell, tapeY, z - PRINT]),
+  const minus = group(
+      boxedUnits ? altitudeFrame : parent,
+      `${name}-altitude-minus`,
+      boxedUnits ? [2 * cell, 0, 0] : [ax + 2 * cell, tapeY, z - PRINT],
+    ),
     md = detailKit(minus, `${minus.name}-bar`);
   plate(md, [0.5 * digit, 0.11 * digit], [0, 0, 0], ink);
   md.finish();

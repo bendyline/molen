@@ -105,7 +105,11 @@ const building = z.strictObject({
     })
     .describe('A rectangular footprint instead of outline.')
     .optional(),
-  height: finite.gt(0).max(1000).describe('Meters above its base.').optional(),
+  height: finite
+    .gt(0)
+    .max(1000)
+    .describe('Meters from the ground to its top, above any minHeight.')
+    .optional(),
   levels: z.int().min(1).max(200).describe('Floors; default 1 when there is no height.').optional(),
   minHeight: finite.min(0).max(500).describe('Meters its base stands above the ground.').optional(),
   use: z

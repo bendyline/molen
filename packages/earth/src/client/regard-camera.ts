@@ -64,10 +64,15 @@ const cross = (a: Vec3, b: Vec3): Vec3 => [
 ];
 const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
-/** Meters a regard's camera stands back from the subject by default. */
+/**
+ * Meters a regard's camera stands back from the subject by default: 5.5 times its size, at least
+ * 60 m for an aircraft (10 m and more) and 16 m for anything smaller (a boat, a car, a walker),
+ * which from 60 m was a speck in front of the place.
+ */
 export function regardDistance(subject: StageShotSubject): number {
   const size = Math.max(subject.size.length, subject.size.span);
-  return Math.max(60, Math.min(320, 5.5 * Math.max(4, size)));
+  const least = size < 10 ? 16 : 60;
+  return Math.max(least, Math.min(320, 5.5 * Math.max(4, size)));
 }
 
 /** One regard's camera, eased from frame to frame (make one per regard). */

@@ -6,6 +6,7 @@
  * transport-kit: +X pilot left, +Y up, +Z forward; panel parts face the pilot (-Z).
  */
 import { aircraftPanelTools as panelTools } from '../vehicle-interiors.mjs';
+import { cockpitFontProfiles } from './cockpit-lettering.mjs';
 import {
   bar,
   contour,
@@ -17,6 +18,7 @@ import {
   roundedBox,
   tube,
 } from './cockpit-parts.mjs';
+import { flightDisplay } from './glass-display.mjs';
 import { detailKit, group, sheet, T } from './mesh-kit.mjs';
 
 const pi = Math.PI;
@@ -151,10 +153,16 @@ export function transportDeck(root, s, f) {
     magenta: mat('display-magenta', '#c45ac8', 0.4),
     amber: mat('display-amber', '#e0a23a', 0.4),
   };
+  // Retain the contrast of backlit symbology when the nose puts the whole panel in shadow.
+  for (const ink of [m.symbol, m.cyan, m.sky, m.ground]) {
+    ink.emissive.copy(ink.color);
+    ink.emissiveIntensity = ink === m.symbol || ink === m.cyan ? 0.7 : 0.35;
+  }
   m.console ??= m.panel;
   const P = partPalette({ panel: m.console });
   const tools = panelTools(d, { screen: m.screen }),
-    bindings = [];
+    bindings = [],
+    derived = {};
   const [ex, ey, ez] = f.eye,
     { floor, deck, shell } = f,
     sy = ey - 0.48,
@@ -188,52 +196,45 @@ export function transportDeck(root, s, f) {
     };
     return k;
   };
-  /** A display: bezel, glass and simple original symbology by kind. A `horizon` name adds the
-   * bound attitude cue (roll and pitch) over a PFD. */
+  // Both crew stations and the integrated standby share the same telemetry. Keep the primary
+  // station first in binding order so external views find its labelled speed and altitude boxes.
   const screen = (k, x, y, z, w, h, kind, { horizon, parent = cabin, bezel = m.bezel } = {}) => {
-    k.box([w + 0.024, h + 0.024, 0.02], [x, y, z + 0.009], bezel);
+    const rim = kind === 'standby' ? 0.01 : 0.012;
+    k.box([w + 2 * rim, h + 2 * rim, 0.02], [x, y, z + 0.009], bezel);
+    if (kind === 'pfd' || kind === 'standby') {
+      flightDisplay(
+        k,
+        x,
+        y,
+        z + 0.005,
+        w,
+        h,
+        {
+          parent,
+          name: horizon,
+          bindings,
+          derived,
+          boxedUnits: true,
+          font: cockpitFontProfiles[s.slug].display,
+          bezel: { left: rim, right: rim, top: rim, bottom: rim },
+        },
+        { black: m.screen, blue: m.sky, earth: m.ground, cyan: m.cyan, ink: m.symbol },
+      );
+      return;
+    }
     k.box([w, h, 0.003], [x, y, z - 0.0025], m.screen);
     const front = z - 0.0045,
       at = (u, v) => [x + u * w, y + v * h, front],
       flat = (u, v, sw, sh, material, lift = 0) =>
         k.box([sw * w, sh * h, 0.001], [x + u * w, y + v * h, front - lift], material);
-    if (kind === 'pfd') {
-      flat(0, 0.2, 0.5, 0.36, m.sky);
-      flat(0, -0.12, 0.5, 0.28, m.ground);
-      flat(-0.36, 0.1, 0.12, 0.6, d.dark, 0.0005);
-      flat(0.36, 0.1, 0.12, 0.6, d.dark, 0.0005);
-      flat(0, 0.04, 0.16, 0.012, m.amber, 0.001);
-      dial(k, h * 0.17, 0.0012, at(0, -0.36), m.symbol);
-      flat(0, -0.36, 0.01, 0.07, m.symbol, 0.0008);
-      flat(-0.36, 0.1, 0.1, 0.05, m.symbol, 0.001);
-      flat(0.36, 0.1, 0.1, 0.05, m.symbol, 0.001);
-      if (horizon) {
-        const g = group(parent, horizon, [x, y + h * 0.04, front - 0.0016]);
-        const cue = detailKit(g, 'horizon-line');
-        cue.box([w * 0.48, 0.0025, 0.001], [0, 0, 0], m.symbol);
-        for (const v of [-2, -1, 1, 2])
-          cue.box([w * (v % 2 ? 0.12 : 0.2), 0.0012, 0.001], [0, v * h * 0.07, 0], m.symbol);
-        cue.finish();
-        // Faces look along -Z, where +Z rotation is clockwise: the horizon turns against the bank.
-        bindings.push(
-          { node: horizon, source: 'roll', property: 'rotation', axis: 'z', scale: -1 },
-          {
-            node: horizon,
-            source: 'pitch',
-            property: 'position',
-            axis: 'y',
-            scale: -0.09,
-            min: -h * 0.22,
-            max: h * 0.22,
-          },
-        );
-      }
-    } else if (kind === 'map') {
-      dial(k, h * 0.36, 0.0012, at(0, -0.28), m.symbol);
-      dial(k, h * 0.2, 0.001, at(0, -0.28), m.cyan);
-      k.rod(at(0, -0.28), at(0.12, 0.25), 0.0012, m.magenta);
+    if (kind === 'map') {
+      // Keep the full range ring inside the glass, including on portrait displays.
+      const origin = at(0, -0.12);
+      dial(k, h * 0.36, 0.0012, origin, m.symbol);
+      dial(k, h * 0.2, 0.001, origin, m.cyan);
+      k.rod(origin, at(0.12, 0.25), 0.0012, m.magenta);
       k.rod(at(0.12, 0.25), at(-0.1, 0.4), 0.0012, m.magenta);
-      flat(0, -0.28, 0.03, 0.03, m.symbol, 0.0008);
+      flat(0, -0.12, 0.03, 0.03, m.symbol, 0.0008);
       flat(-0.38, 0.42, 0.14, 0.04, m.green);
       flat(0.38, 0.42, 0.14, 0.04, m.cyan);
     } else if (kind === 'eicas') {
@@ -259,35 +260,8 @@ export function transportDeck(root, s, f) {
       for (let i = 0; i < 4; i++) flat(0, 0.3 - i * 0.18, 0.6, 0.025, i % 2 ? m.cyan : m.symbol);
     }
   };
-  /** An integrated standby display, with the standby airspeed and altitude pointers bound. */
-  const standby = (k, x, y, z, size, parent = cabin) => {
-    k.box([size + 0.02, size + 0.02, 0.02], [x, y, z + 0.009], m.bezel);
-    k.box([size, size, 0.003], [x, y, z - 0.0025], m.screen);
-    k.box([size * 0.46, size * 0.26, 0.001], [x, y + size * 0.13, z - 0.0045], m.sky);
-    k.box([size * 0.46, size * 0.26, 0.001], [x, y - size * 0.13, z - 0.0045], m.ground);
-    for (const [i, u, source, scale] of [
-      [0, -0.37, 'airspeed', 0.04],
-      [1, 0.37, 'altitude', 0.02],
-    ]) {
-      const r = size * 0.1,
-        at = [x + u * size, y + size * 0.15, z - 0.0045];
-      dial(k, r, 0.001, at, m.symbol);
-      const needle = group(parent, `needle-standby-${i}`, [at[0], at[1], at[2] - 0.001]),
-        n = detailKit(needle, `standby-${i}-pointer`);
-      n.box([0.0016, r * 0.85, 0.0008], [0, r * 0.4, 0], m.symbol);
-      n.finish();
-      bindings.push({
-        node: needle.name,
-        source,
-        property: 'rotation',
-        axis: 'z',
-        scale,
-        offset: 0,
-      });
-    }
-    for (const u of [-1, 1])
-      k.box([0.006, 0.006, 0.004], [x + u * size * 0.38, y - size * 0.42, z - 0.004], d.dark);
-  };
+  const standby = (k, x, y, z, size, parent = cabin) =>
+    screen(k, x, y, z, size, size, 'standby', { horizon: 'standby', parent });
   /** An outboard console from `inner` (|x|) out to the lined wall, its top at `top`, between `aft`
    * and `fore`; the outboard edge follows the skin. Returns the narrowest wall it met. */
   const sideConsole = (side, { inner, top, aft, fore, material = m.console }) => {
@@ -410,24 +384,54 @@ export function transportDeck(root, s, f) {
     sy,
     sz + 0.015,
   ]);
-  // A thin padded hood running forward to the sill, narrowing with the nose, with a rolled lip.
-  const { near, far } = deck.hood,
-    lip = sz - 0.07,
+  // The sill curves up to the foot of the centre post. Carry the brow all the way there.
+  // Sample each cross-section on the inside of the actual glazing, flatten its centre and
+  // roll the shoulders down into the sill rails. The crest masks the join from either seat.
+  const lip = sz - 0.07,
     hoodY = sy + 0.262,
-    plan = new T.Shape([
-      new T.Vector2(-near, 0),
-      new T.Vector2(near, 0),
-      new T.Vector2(far, 0.2),
-      new T.Vector2(-far, 0.2),
-    ]);
-  // Falls away from the pilot, so the lip and not the far edge sets the view over the nose.
-  d.add(
-    new T.ExtrudeGeometry(plan, { depth: 0.022, bevelEnabled: false }).rotateX(pi / 2 + 0.24),
+    near = deck.hood.near,
+    front = shell.glass[1],
+    tip = shell.crown(front) - 0.018,
+    crestZ = lerp(lip, front, 0.5),
+    crestY = Math.max(hoodY, ey - ((ey - tip) * (crestZ - ez)) / (front - ez) + 0.018),
+    rows = steps(lip, front, 18).map((z) => {
+      const t = (z - lip) / (front - lip),
+        rise = Math.min(1, 2 * t),
+        fall = Math.max(0, 2 * t - 1),
+        blend = Math.min(1, 6 * t),
+        top = lerp(lerp(hoodY, crestY, rise * (2 - rise)), tip, fall * fall),
+        angle = shell.angle(z, shell.sill(z));
+      return steps(-1, 1, 24).map((u) => {
+        const [x, y] = shell.point(z, angle * Math.abs(u), Math.sign(u), -0.023);
+        const shoulder = Math.pow(u, 6);
+        return [
+          lerp(u * near, x, blend),
+          lerp(hoodY, Math.min(y, lerp(top, shell.sill(z), shoulder)), blend),
+          z,
+        ];
+      });
+    });
+  grid(d, rows, m.padded, () => new T.Vector3(0, 1, 0));
+  // Two demister grilles follow the curvature of the padding under the windscreen.
+  const vent = mat('demister-trim', '#373d40', 0.85);
+  for (const start of [4, 15]) {
+    const strip = (t, lift) =>
+      rows[5]
+        .slice(start, start + 6)
+        .map((p, j) => p.map((v, i) => lerp(v, rows[6][start + j][i], t) + (i === 1 ? lift : 0)));
+    grid(d, [strip(0, 0.002), strip(1, 0.002)], vent, () => new T.Vector3(0, 1, 0));
+    for (const t of [0.15, 0.6])
+      grid(d, [strip(t, 0.003), strip(t + 0.25, 0.003)], m.padded, () => new T.Vector3(0, 1, 0));
+  }
+  // Close the short overhang beneath the rolled edge, down to the instrument board.
+  const brow = [-1, 1].map((side) => [side * near, hoodY - 0.025, lip]);
+  grid(
+    d,
+    [brow, [-1, 1].map((side) => [side * deck.panelTop, sy + 0.21, sz + 0.025])],
     m.padded,
-    [0, hoodY, lip],
+    () => new T.Vector3(0, -1, 0),
   );
   d.rod([-near, hoodY - 0.012, lip], [near, hoodY - 0.012, lip], 0.017, m.padded);
-
   // Seats, rudder pedals and the two control wheels or side-sticks (bound control-N, pedal-N-S).
   for (const [seatIndex, x] of [Math.abs(ex), -Math.abs(ex)].entries()) {
     crewSeat(d, m, x, ey - 0.8, ez - 0.18, floor, L.seat);
@@ -499,7 +503,18 @@ export function transportDeck(root, s, f) {
   L.build?.({ ...ctx, overhead });
   for (const k of kits) k.finish();
   d.finish();
-  return { nodes: ['cockpit'], bindings };
+  // The aircraft renderer supplies telemetry directly. The ordinary scene renderer reads
+  // model.signals from components and needs the same sources to select a single lit digit.
+  const sources = {
+    altitude: { component: 'transform', path: ['pos', 1] },
+    heading: { component: 'aircraftState', path: ['yaw'] },
+    power: { component: 'aircraftInput', path: ['power'] },
+  };
+  for (const field of ['airspeed', 'altitudeAGL', 'pitch', 'roll'])
+    sources[field] = { component: 'aircraftState', path: [field] };
+  for (const axis of ['pitch', 'roll', 'yaw'])
+    sources[`${axis}Input`] = { component: 'aircraftInput', path: [axis] };
+  return { nodes: ['cockpit'], sources, derived, bindings };
 }
 
 /**

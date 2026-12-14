@@ -207,6 +207,35 @@ describe('world tape', () => {
     expect(passive.query(Temp).ids()).toEqual(['a']);
   });
 
+  it('sizes each entity by its own values, not by the first of the same name', () => {
+    // A train: a lead that keeps a long trail, and cars whose states of the same name are small.
+    const Rail = defineComponent<{ v: number; trail?: number[] }>('rail');
+    const world = new World({ tickRate: 60 });
+    world.spawnRaw({ rail: { v: 0, trail: Array.from({ length: 3000 }, (_, i) => i) } }, 'lead');
+    for (let i = 0; i < 40; i++) world.spawnRaw({ rail: { v: 0 } }, `car-${i}`);
+    world.addSystem(
+      (w) => {
+        const lead = w.get('lead', Rail);
+        if (lead) w.set('lead', Rail, { ...lead, v: lead.v + 1 });
+        for (let i = 0; i < 40; i++) w.set(`car-${i}`, Rail, { v: w.tick });
+      },
+      { name: 'run' },
+    );
+    const tape = createWorldTape(world);
+    tape.capture();
+    const before = tape.bytes;
+    for (let i = 0; i < 60; i++) {
+      world.step();
+      tape.capture();
+    }
+    const perTick = (tape.bytes - before) / 60;
+    const lead = estimateJsonBytes({ v: 1, trail: Array.from({ length: 3000 }, (_, i) => i) }, 6);
+    const car = estimateJsonBytes({ v: 1 }, 6);
+    // The lead's size once and the cars' own, plus each entry's bookkeeping: not 41 leads.
+    expect(perTick).toBeLessThan(lead + 40 * (car + 200));
+    expect(perTick).toBeGreaterThan(lead);
+  });
+
   it('trims what only earlier ticks need and keeps later ones exact', () => {
     const { tape, states } = record(script(), 40);
     const entries = tape.entries;

@@ -483,6 +483,40 @@ describe('earth aircraft', () => {
     expect(Math.abs(position[2])).toBeLessThan(20);
   });
 
+  it('holds an altitude above sea level over a valley and climbs by the ground only at a ridge', () => {
+    // A valley floor at 12 m, then a ridge rising 590 m in a kilometre (Corcovado's north face).
+    const ridge = (x: number) => (x < 1500 ? 12 : x < 2500 ? 12 + ((x - 1500) / 1000) * 590 : 602);
+    // setup's ground takes no position: it is read where the airplane is.
+    let at = 0;
+    const { aircraft: flown, fly: flyOver } = setup(undefined, () => ridge(at));
+    const id = flown.spawn(P51, { position: [0, 700, 0], heading: Math.PI / 2, airborne: {} });
+    expect(flown.board(id)).toBe(true);
+    expect(flown.engageAutopilot({ heading: Math.PI / 2, altitude: 700, height: 80 })).toBe(true);
+    expect(flown.autopilot?.altitude).toBe(700);
+    let lowest = Number.POSITIVE_INFINITY;
+    let highest = Number.NEGATIVE_INFINITY;
+    let clearance = Number.POSITIVE_INFINITY;
+    for (let second = 0; second < 30; second++) {
+      for (let tick = 0; tick < 30; tick++) {
+        at = (flown.position as number[] | undefined)?.[0] ?? 0;
+        flyOver(1 / 30);
+      }
+      const position = flown.position as number[];
+      const status = flown.status();
+      expect(status?.crashed).toBe(false);
+      clearance = Math.min(clearance, (position[1] as number) - ridge(position[0] as number));
+      if ((position[0] as number) < 1200) {
+        lowest = Math.min(lowest, position[1] as number);
+        highest = Math.max(highest, position[1] as number);
+      }
+    }
+    // Level over the valley, not down at a height over its floor; never near the ridge.
+    expect(lowest).toBeGreaterThan(650);
+    expect(highest).toBeLessThan(760);
+    expect(clearance).toBeGreaterThan(40);
+    expect((flown.position as number[])[0]).toBeGreaterThan(2600);
+  });
+
   it('climbs on back pressure and adds power with the throttle lever', () => {
     const { aircraft, fly } = setup();
     aircraft.board(aircraft.spawn(P51, { position: [0, 512, 0], heading: 0, airborne: {} }));
