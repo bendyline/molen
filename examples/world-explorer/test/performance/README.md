@@ -1,5 +1,19 @@
 # Performance evaluation
 
+See the [December Earth graphics review](../../GRAPHICS-REVIEW.md) and
+[implementation measurements](../../GRAPHICS-IMPLEMENTATION.md) for WebGL and WebGPU flights,
+shadow and visibility trials, low-memory street comparisons, lighting checks and commands for
+`run-graphics-review.mjs`. Run `--census` separately on the street case. Sampling attached scene
+allocations during arrival adds work to each poll.
+
+The [P2 visual study](../../GRAPHICS-P2.md) adds fair and regional flight comparisons,
+fixed cloud poses and a local reflection check. From this example's directory, run
+`node test/performance/run-graphics-review.mjs gpu gl --fair` for the composed preview.
+Use `node test/performance/run-style-review.mjs` for the synthetic WebGL and WebGPU pairs.
+Add `--compute` to the latter for the isolated reduced-resolution experiment. It uses
+the WebGPU device and the active renderer's volume shader. None of its buffers or controls
+are present in the viewer.
+
 ## Scoreboard
 
 `run-scoreboard.mjs` measures one settled view and one flight in the real explorer and checks

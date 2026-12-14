@@ -16,6 +16,7 @@ import {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthRenderProfile,
   earthShadowCeiling,
   earthShadowReservation,
   earthTerrainBudget,
@@ -444,6 +445,44 @@ describe('earth memory guard', () => {
 });
 
 describe('earth low-memory admission', () => {
+  it.each([
+    'webgl',
+    'webgpu',
+  ] as const)('resolves one constrained profile on %s before allocating any tiles', (backend) => {
+    const profile = earthRenderProfile({ backend, lowMemory: true });
+    expect(profile).toMatchObject({
+      initialLevel: 1,
+      qualityCeiling: 2,
+      memoryBudget: 128 * MIB,
+      releaseUploads: true,
+      admission: { maxMilliseconds: 2 },
+      semanticCache: { decodedTileCache: 0.25 },
+      heightCache: { maxDecodedArchiveTiles: 12 },
+    });
+    const custom = earthRenderProfile({
+      backend,
+      lowMemory: true,
+      maxQualityLevel: 0,
+      memoryBudget: 64 * MIB,
+      releaseUploadedGeometry: false,
+    });
+    expect(custom).toMatchObject({
+      initialLevel: 0,
+      qualityCeiling: 0,
+      memoryBudget: 64 * MIB,
+      releaseUploads: false,
+    });
+    for (const level of [0, 1, 2, 3, 4, 5]) {
+      const tier = earthPerformanceTier(level).terrain;
+      const base = earthTerrainCacheBudget(tier, profile.memoryBudget, true);
+      expect(earthTerrainBudget(base, profile.memoryBudget, true)).toMatchObject({
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 6,
+        maxPendingBytes: 16 * MIB,
+        maxSelectedTiles: tier.maxSelectedTiles,
+      });
+    }
+  });
   it('admits a share of the frame, between 2 and 6 ms, and never an arrival budget', () => {
     expect(earthLowMemoryAdmission('webgl', 1000 / 60).maxMilliseconds).toBe(2);
     expect(earthLowMemoryAdmission('webgl', 1000 / 30).maxMilliseconds).toBe(4);
@@ -451,7 +490,6 @@ describe('earth low-memory admission', () => {
     expect(earthLowMemoryAdmission('webgl', 250).maxMilliseconds).toBe(6);
     expect(earthLowMemoryAdmission('webgl', Number.NaN).maxMilliseconds).toBe(2);
     expect(earthLowMemoryAdmission('webgl', 16).backlog).toBeUndefined();
-    // WebGPU's preparation is indivisible: bytes alone bound it there.
-    expect(earthLowMemoryAdmission('webgpu', 16).maxMilliseconds).toBeUndefined();
+    expect(earthLowMemoryAdmission('webgpu', 16).maxMilliseconds).toBe(2);
   });
 });

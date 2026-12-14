@@ -45,7 +45,6 @@ import {
   createRegionalWaterTint,
   createSnowPace,
   EARTH_INDEPENDENT_LAYERS,
-  EARTH_LOW_MEMORY_BUDGET,
   EARTH_PLAYBACK_CAMERAS,
   EARTH_SHADOW_CASTER_HEIGHT,
   EARTH_WATER_COLOR,
@@ -68,12 +67,8 @@ import {
   type EarthWalkerWater,
   EarthWildlife,
   type EarthWorldgen,
-  earthAdmission,
   earthClipStart,
   earthDetailPackage,
-  earthInitialQualityLevel,
-  earthLowMemoryDevice,
-  earthMemoryBudget,
   earthNightBudget,
   earthNightFactor,
   earthPerformanceTier,
@@ -81,7 +76,9 @@ import {
   earthPrevailingWind,
   earthQualityLevel,
   earthRegionalLook,
+  earthRenderProfile,
   earthResourceReport,
+  earthShadowCeiling,
   earthShadowFocus,
   earthShadowReservation,
   earthStreamDistance,
@@ -134,6 +131,7 @@ import {
   terrainPyramidBudgetForQuality,
   terrainStreamBudgetForQuality,
   terrainTunnelCeiling,
+  updateTerrainTunnelFittings,
 } from '@bendyline/molen-terrain/client';
 import {
   encodePng16,
@@ -598,6 +596,7 @@ async function loadWorldgen(options: {
   quality: TerrainQualityPreset;
   /** Compact scene for renderers without the WebGPU path's draw optimizations (WebGL). */
   compact: boolean;
+  lowMemory: boolean;
   lodPolicy: ScreenSpaceLodPolicy;
   /** Generate tiles in a Worker by default; `?worker=0` enables in-thread diagnostics. */
   worker: boolean;
@@ -644,6 +643,7 @@ async function loadWorldgen(options: {
     metersPerUnit: options.metersPerUnit,
     quality: options.quality,
     compact: options.compact,
+    lowMemory: options.lowMemory,
     lodPolicy: options.lodPolicy,
     ...(options.prepareObject ? { prepareObject: options.prepareObject } : {}),
     ...(options.prepareMaterialChange
@@ -949,7 +949,14 @@ async function main(): Promise<void> {
     !params.has('level') && (!params.has('quality') || params.get('quality') === 'auto');
   // Auto's level is a guess from what the device reports, made once and kept (see
   // ExplorerQualityController).
-  const guessedLevel = earthInitialQualityLevel();
+  const profile = earthRenderProfile({
+    backend: selectedRendererBackend(params),
+    ...(params.has('lowMemory') ? { lowMemory: params.get('lowMemory') === '1' } : {}),
+    ...(Number(params.get('memory')) > 0
+      ? { memoryBudget: Number(params.get('memory')) * 1024 * 1024 }
+      : {}),
+  });
+  const { lowMemory, memoryBudget, initialLevel: guessedLevel } = profile;
   let performanceLevel = automaticQuality ? guessedLevel : earthQualityLevel(quality);
   // `?tier=N` holds one adaptive tier, for measurements that compare like with like.
   const pinnedTier = params.has('tier') ? Number(params.get('tier')) : undefined;
@@ -959,18 +966,6 @@ async function main(): Promise<void> {
     pinnedTier ?? guessedLevel,
     pinnedTier !== undefined,
   );
-  // Share Earth's terrain cache policy on constrained devices. Explorer still
-  // owns its worker layout. The URL override lets desktop probes exercise both paths.
-  const lowMemory = params.has('lowMemory')
-    ? params.get('lowMemory') === '1'
-    : earthLowMemoryDevice();
-  // ?memory=<MiB> sets the terrain and layer memory budget, past what the browser reports.
-  const memoryBudget =
-    Number(params.get('memory')) > 0
-      ? Number(params.get('memory')) * 1024 * 1024
-      : lowMemory
-        ? EARTH_LOW_MEMORY_BUDGET
-        : earthMemoryBudget();
   // The tier's object error; the frame loop scales it with height above the ground.
   let objectPixelError = automaticQuality
     ? earthPerformanceTier(performanceLevel).objectPixelError
@@ -1032,8 +1027,9 @@ async function main(): Promise<void> {
   let deviceLost = false;
   const viewer = await createViewer({
     reflections: true,
+    releaseUploadedGeometry: adaptive && profile.releaseUploads,
     admission: {
-      ...earthAdmission(selectedRendererBackend(params), false),
+      ...profile.admission,
       onSample: (sample) => {
         graphics.total('admission-jobs', 1);
         graphics.total('admission-work-ms', sample.workMs);
@@ -1048,12 +1044,12 @@ async function main(): Promise<void> {
     },
     backend: selectedRendererBackend(params),
     optimizeWebGpu: params.get('gpuOptimizations') !== '0',
-    // `?cull=0` walks every tile on show every frame, in view or not, for comparison (WebGL).
+    // `?cull=0` walks every tile on show every frame, in view or not, for comparison.
     cullRenderGroups: params.get('cull') !== '0',
     // `?drawLists=0` has three walk every tile in view every frame, instead of drawing settled
     // ones from the draws it last made of them, for comparison (WebGL).
     listRenderGroups: params.get('drawLists') !== '0',
-    // `?shadowHold=0` draws the sun's shadow map every frame, however coarse or dark (WebGL).
+    // `?shadowHold=0` draws the sun's shadow map every frame, however coarse or dark.
     holdShadows: params.get('shadowHold') !== '0',
     // Keep silhouette and surface-marking edges smooth when adaptive quality renders below the
     // display resolution. Three uses 4x MSAA on WebGPU and requests context MSAA on WebGL.
@@ -1100,7 +1096,7 @@ async function main(): Promise<void> {
     selectedRegion(params)?.water === undefined
       ? createRegionalWaterTint(waterMaterial.color, EARTH_WATER_COLOR)
       : undefined;
-  const hazed = viewer.renderer.backend === 'webgl' && params.get('sky') !== 'daylight';
+  const hazed = params.get('sky') !== 'daylight';
   startupStage('water-material');
   // One ground material for terrain and landcover, with world-space variation; `?ground=flat`
   // keeps the solid vertex colors for comparison.
@@ -1230,9 +1226,10 @@ async function main(): Promise<void> {
         quality,
         // WebGL pays full price for every building and plant draw, so it keeps a compact scene.
         // `?compact=0` or `1` sets it on either backend, to compare them drawing the same scene.
+        lowMemory,
         compact: params.has('compact')
           ? params.get('compact') !== '0'
-          : viewer.renderer.backend === 'webgl',
+          : lowMemory || viewer.renderer.backend === 'webgl',
         worker: useWorker,
         ...(landcoverPatches ? { landcoverColors: landcoverPatches.colors } : {}),
         ...(fieldMaterial ? { groundMaterial: fieldMaterial } : {}),
@@ -1333,6 +1330,7 @@ async function main(): Promise<void> {
   if (adaptive && !semanticDemo && declaredSemantics.length > 0) {
     try {
       const opened = await createProfiledTerrainPackageSemanticLayers(loaded.descriptor, {
+        ...profile.semanticCache,
         ...(roadAlignments ? { transformFeatures: roadAlignments.transformFeatures } : {}),
         admission: viewer.renderer.admission,
         // Map tiles decode in a worker: on the main thread a town tile took 10-18 ms of a frame.
@@ -1345,6 +1343,7 @@ async function main(): Promise<void> {
           : {}),
         distantCoverage: worldgen !== undefined,
         tunnels: {
+          deferFittings: lowMemory && adaptive,
           heights: {
             load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
           },
@@ -1648,6 +1647,7 @@ async function main(): Promise<void> {
         ...(loaded.baseUrl !== undefined ? { baseUrl: loaded.baseUrl } : {}),
         ...(loaded.archive !== undefined ? { archive: loaded.archive } : {}),
         ...pyramidBudget,
+        ...profile.heightCache,
         viewDistance: streamReach,
         maxSelectedTiles: hazedTiles(
           pyramidBudget.maxSelectedTiles,
@@ -1813,8 +1813,13 @@ async function main(): Promise<void> {
   // Shadows on once, now that the sky's sun exists: lit shaders are then built for them from the
   // start, and a tier without shadows parks the map instead of rebuilding every shader in view.
   // WebGPU retains its first allocation. Constrained WebGL views can start small.
+  const shadowReserve = earthShadowReservation(
+    viewer.renderer.backend,
+    lowMemory,
+    earthPerformanceTier(Math.max(profile.qualityCeiling, performanceLevel)).shadows,
+  );
   if (shadowsWanted) {
-    viewer.renderer.setShadowQuality(earthShadowReservation(viewer.renderer.backend, lowMemory));
+    viewer.renderer.setShadowQuality(shadowReserve);
     viewer.renderer.setShadowQuality('off');
     appliedShadowQuality = 'off';
   }
@@ -1876,7 +1881,13 @@ async function main(): Promise<void> {
         harbors?.setBudget(earthPerformanceTier(level).ambient);
       },
       () => {
-        shadowQuality = shadowsWanted ? earthPerformanceTier(level).shadows : 'off';
+        shadowQuality = shadowsWanted
+          ? earthShadowCeiling(
+              earthPerformanceTier(level).shadows,
+              viewer.renderer.backend,
+              shadowReserve,
+            )
+          : 'off';
         surroundingReflections =
           earthPerformanceTier(level).reflections === 'surroundings' &&
           params.get('vehicleReflections') !== '0';
@@ -2940,9 +2951,7 @@ async function main(): Promise<void> {
   let frameCount = 0;
   let frameMax = 0;
   let previousCpuMs = 0;
-  // Independent workers can queue a whole neighborhood together. Keep adaptive admission
-  // here even with small caches so those waiting layers can reach the street promptly.
-  const admissionGovernor = createEarthAdmissionGovernor(viewer.renderer.backend);
+  const admissionGovernor = createEarthAdmissionGovernor(viewer.renderer.backend, lowMemory);
   // `?admissionMs=<ms>` (with `admissionMiB=`, default 16) holds one streaming budget a frame,
   // for measuring what a budget costs and buys; without it the governor chooses, and the budget
   // grows while work backs up (see earthAdmission).
@@ -3009,6 +3018,14 @@ async function main(): Promise<void> {
   canvas.addEventListener('webglcontextlost', () => {
     lastGpuMs = undefined;
   });
+  if (profile.releaseUploads && pyramidEarth && viewer.renderer.backend === 'webgl') {
+    // Rebuild the released shading attributes after context loss.
+    canvas.addEventListener('webglcontextrestored', () => {
+      void pyramidEarth.stream
+        .refreshLayers({ bounds: [-1e12, -1e12, 1e12, 1e12] })
+        .catch(() => undefined);
+    });
+  }
   let pageActive = true;
   let frameHandle = 0;
   let frameDisposed = false;
@@ -3717,6 +3734,8 @@ async function main(): Promise<void> {
       seconds: params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt,
     });
     worldgen?.setNightFactor(night);
+    if (lowMemory && pyramidEarth)
+      updateTerrainTunnelFittings(pyramidEarth.stream, camera.pos, vehicles.speed);
     if (lodPolicy.buildings && worldgen && pyramidEarth)
       updateEarthDetail(
         lodPolicy.buildings,

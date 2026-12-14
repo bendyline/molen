@@ -4,9 +4,10 @@ import { type Browser, chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import { type PreviewServer, preview } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { graphicsBrowser, graphicsOutput } from './graphics-browser';
 
 let server: PreviewServer, browser: Browser, url: string;
-const out = join(process.cwd(), 'test/golden/__output__/weather');
+const out = join(graphicsOutput, 'weather');
 // SwiftShader can spend more than 30 seconds rendering/capturing a cloudy frame on CI.
 // Use the same bounded budget for readiness, screenshots and the other browser operations.
 const weatherTimeout = 180_000;
@@ -19,15 +20,7 @@ beforeAll(async () => {
   const address = server.httpServer.address();
   if (!address || typeof address === 'string') throw new Error('Missing preview address');
   url = `http://127.0.0.1:${address.port}`;
-  browser = await chromium.launch({
-    headless: true,
-    args: [
-      '--enable-unsafe-webgpu',
-      '--use-webgpu-adapter=swiftshader',
-      '--use-angle=swiftshader',
-      '--enable-unsafe-swiftshader',
-    ],
-  });
+  browser = await chromium.launch(graphicsBrowser);
 });
 afterAll(async () => {
   await browser?.close();

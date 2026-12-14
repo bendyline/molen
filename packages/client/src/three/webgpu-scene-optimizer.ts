@@ -34,8 +34,8 @@ export class WebGpuSceneOptimizer {
   private readonly renderHook: NonNullable<ReturnType<WebGPURenderer['getRenderObjectFunction']>>;
   private readonly groups = new WeakSet<THREE.Object3D>();
   private active: RenderGroup[] = [];
-  /** Bundled groups set aside between frames; see `finish`. */
-  private suspended: RenderGroup[] = [];
+  // During motion Three handles the whole walk, including LOD and instance uploads.
+  private recording = false;
   private frame = 0;
   private stableCameraFrames = 0;
   private cameraState: (number | THREE.Camera)[] = [];
@@ -86,6 +86,7 @@ export class WebGpuSceneOptimizer {
     nodes.needsRefresh = (object): boolean => {
       const group = object.bundle as RenderGroup | null;
       if (
+        this.recording &&
         group !== null &&
         this.groups.has(group) &&
         group.eligible &&
@@ -111,6 +112,10 @@ export class WebGpuSceneOptimizer {
       nodes.needsRefresh = refresh;
     };
     this.renderHook = (...args) => {
+      if (!this.recording) {
+        renderer.renderObject(...args);
+        return;
+      }
       const object = args[0];
       let parent: THREE.Object3D | null = object.parent;
       while (parent !== null && !this.groups.has(parent)) parent = parent.parent;
@@ -133,20 +138,17 @@ export class WebGpuSceneOptimizer {
 
   createGroup(): THREE.Group {
     const group = new RenderGroup();
+    // A newly published group may first draw while moving or during shader warm-up.
+    Object.assign(group, { isBundleGroup: false });
     this.groups.add(group);
     return group;
   }
 
-  /** Update matrices once; Renderer suppresses Three's duplicate scene traversal for this frame. */
-  prepare(scene: THREE.Scene, camera: THREE.Camera): void {
+  /** True when we updated the scene matrices and the caller must finish the bundle pass. */
+  prepare(scene: THREE.Scene, camera: THREE.Camera): boolean {
     this.frame++;
-    // Back to the state the last frame recorded in, without a version change: unchanged
-    // groups replay their bundles, and the walk below re-records the ones that changed.
-    for (const group of this.suspended) Object.assign(group, { isBundleGroup: true });
-    this.suspended = [];
-    this.active = [];
-    this.materialSamples.clear();
-    if (scene.matrixWorldAutoUpdate) scene.updateMatrixWorld();
+    // Also recover from an interrupted prepare. No host may replay a bundle between frames.
+    if (this.recording) this.finish();
     if (camera.parent === null && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
     const cameraState = [
       camera,
@@ -170,12 +172,19 @@ export class WebGpuSceneOptimizer {
     // to cover a 30 Hz simulation on a 240 Hz display before treating the view as settled.
     const cacheView = this.stableCameraFrames >= STABLE_CAMERA_FRAMES;
     this.cameraState = cameraState;
+    // Do not walk the scene just to mark every bundle ineligible. The next stationary
+    // frame compares the full snapshot, including edits made while the camera was moving.
+    this.instances.active = cacheView;
+    if (!cacheView) return false;
+    this.recording = true;
+    if (scene.matrixWorldAutoUpdate) scene.updateMatrixWorld();
     this.renderer.getDrawingBufferSize(this.frameSize);
     const view: Sample[] = [
       camera,
       camera.layers.mask,
       scene.overrideMaterial,
       scene.fog,
+      scene.fogNode,
       scene.environment,
       scene.environmentIntensity,
       this.renderer.toneMapping,
@@ -208,7 +217,7 @@ export class WebGpuSceneOptimizer {
     );
     const lights: Sample[] = [];
     const visit = (object: THREE.Object3D, group?: RenderGroup): void => {
-      if (group !== undefined && cacheView) {
+      if (group?.eligible) {
         group.write(object);
         group.write(object.visible);
         group.write(object.layers.mask);
@@ -233,6 +242,9 @@ export class WebGpuSceneOptimizer {
         // Three does not recursively execute nested bundles. Disable the outer cache.
         if (group !== undefined) this.disable(group);
         group = own;
+        // Reactivate only groups encountered in this visible walk. A culled or retired
+        // group stays suspended, without a strong reference from the optimizer.
+        if (own.recordedVersion === own.version) Object.assign(own, { isBundleGroup: true });
         own.cursor = 0;
         own.changed = false;
         own.writeArray(view);
@@ -242,14 +254,13 @@ export class WebGpuSceneOptimizer {
         // see needsRefresh). Light matrices are sampled above, so a moving sun or shadow focus
         // re-records.
         own.eligible =
-          cacheView &&
           scene.overrideMaterial === null &&
           scene.onBeforeRender === THREE.Object3D.prototype.onBeforeRender &&
           this.renderer.getRenderObjectFunction() === this.renderHook &&
           this.renderer.xr?.isPresenting !== true;
         this.active.push(own);
       }
-      if (group !== undefined && cacheView) {
+      if (group?.eligible) {
         group.write(object.renderOrder);
         group.write(object.frustumCulled);
         group.write(object.matrixWorld);
@@ -321,6 +332,7 @@ export class WebGpuSceneOptimizer {
       if (group.changed || group.cursor !== group.samples.length) group.needsUpdate = true;
       group.samples.length = group.cursor;
     }
+    return true;
   }
 
   /** Three counts command recording, not cached execution; retain the actual recorded workload. */
@@ -342,8 +354,11 @@ export class WebGpuSceneOptimizer {
     for (const group of this.active) {
       if (!group.isBundleGroup) continue;
       Object.assign(group, { isBundleGroup: false });
-      this.suspended.push(group);
     }
+    this.recording = false;
+    this.instances.active = false;
+    this.active.length = 0;
+    this.materialSamples.clear();
   }
 
   private sampleMatrix(matrix: THREE.Matrix4): number {
@@ -419,7 +434,7 @@ export class WebGpuSceneOptimizer {
     this.restoreRefresh();
     this.instances.dispose();
     this.active = [];
-    this.suspended = [];
+    this.recording = false;
     this.materialSamples.clear();
   }
 }

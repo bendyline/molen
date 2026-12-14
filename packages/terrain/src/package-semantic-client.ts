@@ -94,6 +94,8 @@ export interface CreateTerrainPackageSemanticLayersOptions
   ) => TerrainSemanticTile;
   /** Render inferred underground corridors in the finest feature levels. Share the stream's elevation source. */
   tunnels?: {
+    /** Call updateTerrainTunnelFittings to draw nearby tunnel decoration. */
+    deferFittings?: boolean;
     heights: TerrainPyramidHeightSource;
     minLevel?: number;
     correctReferenceGround?: TerrainRoadGroundCorrection;
@@ -691,6 +693,7 @@ export async function createTerrainPackageSemanticLayers(
           {
             ...(grading ? { portals: grading } : {}),
             ...(boreGround ? { correctReferenceGround: boreGround } : {}),
+            ...(tunnels.deferFittings ? { deferFittings: true } : {}),
             ...(tunnels.portalAt ? { portalAt: tunnels.portalAt } : {}),
           },
         )

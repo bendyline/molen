@@ -166,7 +166,12 @@ half of the tiles on show lay outside the view of a low flight, and leaving them
 main thread's time in a frame's render from 17-22 ms to 12-13 ms with the same draws.
 `cullRenderGroups: false` turns it off (`?cull=0` in World Explorer).
 
-A group in view is not walked every frame either, once it has settled. Three's walk of a tile
+WebGPU also skips groups outside the camera view on frames that reuse the sun map. When a shadow
+update is due it keeps the full set of casters for Three's nested pass. Moving the camera bypasses
+bundle preparation. After eight stable frames the renderer checks current transforms, materials,
+lighting and instance data before using cached commands.
+
+A group in view can also skip walks once it has settled. Three's walk of a tile
 finds the same draws frame after frame, so on WebGL the renderer keeps what a walk found (every
 drawable on show in the group, with its bounds in the world) and on later frames lists those
 draws again itself: the group is hidden from three for the view's walks, as a group out of view

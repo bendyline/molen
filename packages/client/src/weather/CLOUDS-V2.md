@@ -128,8 +128,8 @@ milky sky. Open: the 22° halo of cirrostratus does not show yet (the term is in
 uniforms are set; not found why); altocumulus puffs are too even and lack grey centres.
 
 **Phase 6 (formations), in part.** Fog with a top (`fogTop`): only the stretch of a view below
-the top is fogged, in the shared fog chunk of every lit WebGL shader (`three/haze.ts`
-`molenFogTop`), so valleys fill and ground and sky above stand clear; the veil is as deep as the
+the top is fogged in the WebGL shader chunk and WebGPU fog node (`molenFogTop`),
+so valleys fill and ground and sky above stand clear. The veil is as deep as the
 fog overhead and gone above it; clouds seen from above it are not hazed; the light budget's murk is
 shallow. Anvils are in the march (phase 3). Rain shafts and virga (`cloud-formations.ts`): one
 instanced draw of streaked curtains under up to 16 mature cells within 40 km
@@ -138,7 +138,7 @@ ground, virga stops half way. Cap clouds: `Renderer.setCloudPeaks(peaks)` names 
 X, Z, height); with `clouds.caps` above 0 each gets three stacked lenses, one instanced draw. Both
 are stock materials, so WebGPU draws them too. Open: shafts read pale against a dark storm base
 (fogged to the haze color; a first cut); the explorer names no peaks yet; fog tops read blue-grey
-from above rather than sunlit white; fog tops on WebGPU (uniform fog there).
+from above.
 
 **Phase 7 (flight feel), done.** `packages/kernel/src/wind.ts`: with `wind.convection` and a
 convective main layer, the wind sample adds lift under each cumulus (0 at the ground, 0.8 of the
@@ -350,10 +350,12 @@ UTC time and a seed; every parameter changes smoothly through the day. Hosts opt
 
 In rough order of what each would buy:
 
-1. **Phase 10, the WebGPU port.** WebGPU draws the v1 volume, baked sheets and v1 shadows; the
-   light budget, presets, formations, flight feel and typical skies already work there. Port
-   `cloud-volume.ts`, the sheet shader, the shadow lookup and the fog top to TSL once the WebGL look
-   is settled, so the look is ported once.
+1. **Phase 10, WebGPU port, complete 2026-12-14.** The native WGSL functions in
+   `three/webgpu-cloud-volume.ts` and `three/webgpu-cloud-sheets.ts` share the WebGL noise,
+   uniforms, light budget and quality tables. The directional light node uses the same footprint
+   thresholds with a permanently bound 64² half-float level. Both renderers bound the lift of
+   the base at the footprint edge, fade distant small cumulus and roll off sheet highlights.
+   See the fixed poses in `examples/world-explorer/test/performance/run-style-review.mjs`.
 2. The owner's look review at the medium-fi standard views (`docs-src/guide/medium-fi.md`), with
    the tuning it brings: cloud base values (storm bases read near black), sun gain, shaft color.
 3. The cirrostratus halo (in the shader, uniforms verified, not visible: unexplained).
@@ -383,8 +385,8 @@ In rough order of what each would buy:
 - The cell field is in the schema package and passes `check-dmath`.
 - Schema additions are optional fields; no format version bump (as `wind` and `snowCover`). They
   need `pnpm docs:gen` and `types gen` for the examples and content projects.
-- WebGPU reads the same uniform objects as WebGL until the port: no uniform the TSL deck reads
-  may change meaning before then.
+- Keep the paired WebGL and WebGPU material inputs in sync. Run the fixed poses after changing
+  either shader.
 
 ## References
 

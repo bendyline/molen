@@ -19,6 +19,7 @@ import {
   sampleTerrainTunnelFloor,
   setTerrainSurfacePassages,
   terrainTunnelCeiling,
+  updateTerrainTunnelFittings,
   withTerrainTunnels,
 } from '../src/tunnels';
 
@@ -118,6 +119,49 @@ function ground(shape: (x: number) => number = plateau(10)) {
 }
 
 describe('mapped tunnels', () => {
+  it('keeps collision while streaming fittings in translated tiles and releasing their buffers', () => {
+    const object = new THREE.Group();
+    const bore = createTerrainTunnelObject(tile(), context(), undefined, { deferFittings: true });
+    bore.position.x = 500;
+    object.add(bore);
+    const stream = { object, trackObjects: vi.fn(() => true), refreshMemoryUsage: vi.fn() };
+    const lamps = () => bore.getObjectByName(TERRAIN_TUNNEL_MESHES.lamps) as THREE.Mesh | undefined;
+    const floor = () => sampleTerrainTunnel(object, 600, 12, 100)?.floor;
+    const approach = (z: number, y = 12) => updateTerrainTunnelFittings(stream, [600, y, z]);
+    expect(floor()).toBeCloseTo(10.32);
+    approach(100, 82);
+    expect(lamps()).toBeUndefined();
+    approach(100);
+    const light = lamps();
+    expect(light).toBeDefined();
+    const dispose = vi.spyOn((light as THREE.Mesh).geometry, 'dispose');
+    expect(stream.trackObjects).toHaveBeenCalledTimes(1);
+    approach(190);
+    expect(lamps()).toBe(light);
+    approach(300);
+    expect(dispose).toHaveBeenCalledOnce();
+    expect(lamps()).toBeUndefined();
+    expect(floor()).toBeCloseTo(10.32);
+    updateTerrainTunnelFittings(stream, [600, 12, 190], 25);
+    expect(lamps()).toBeDefined();
+    bore.visible = false;
+    approach(100);
+    expect(lamps()).toBeUndefined();
+    expect(stream.refreshMemoryUsage).not.toHaveBeenCalled();
+  });
+  it('matches the eager fittings after approaching all parts of a bore', () => {
+    const eager = createTerrainTunnelObject(tile(), context());
+    const object = createTerrainTunnelObject(tile(), context(), undefined, { deferFittings: true });
+    const stream = { object, trackObjects: () => true, refreshMemoryUsage: vi.fn() };
+    for (let i = 0; i < 12; i++) updateTerrainTunnelFittings(stream, [100, 12, 100], 50);
+    const counts = (root: THREE.Object3D) =>
+      root.children.reduce<Record<string, number>>((n, m) => {
+        if (m instanceof THREE.Mesh)
+          n[m.name] = (n[m.name] ?? 0) + m.geometry.attributes.position.count;
+        return n;
+      }, {});
+    expect(counts(object)).toEqual(counts(eager));
+  });
   it('fits a modeled portal and keeps the bore lining as an asset-load fallback', () => {
     const resolvePortal: TerrainTunnelPortalResolver = () => ({
       end: 0,

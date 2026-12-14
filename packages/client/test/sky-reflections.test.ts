@@ -103,6 +103,9 @@ describe('shared sky reflections', () => {
     for (let i = 0; i < 30; i++) expect(reflections.update(sky.reflectionState)).toBe(false);
     expect(source.version).toBe(version);
     expect(filter.update).toHaveBeenCalledTimes(1);
+    reflections.invalidate();
+    expect(reflections.update(sky.reflectionState)).toBe(true);
+    expect(filter.update).toHaveBeenCalledTimes(2);
     sky.setCloudAttenuation(1);
     sky.update(0);
     expect(reflections.update(sky.reflectionState)).toBe(true);
@@ -112,6 +115,25 @@ describe('shared sky reflections', () => {
     const color = sampleSkyReflection(sky.reflectionState, 0, 1, 0, new THREE.Color());
     expect(color.r).toBeCloseTo(color.g);
     expect(color.g).toBeCloseTo(color.b);
+    reflections.dispose();
+    sky.dispose();
+  });
+
+  it('puts a broad band on glossy horizons while preserving level diffuse fill', () => {
+    const { sky, reflections } = setup();
+    const state = { ...sky.reflectionState, clouds: 0.3, sunDirection: [0.8, 0.6, 0] as const };
+    const sample = (x: number, y: number) =>
+      luminance(sampleSkyReflection(state, x, y, 0, new THREE.Color()));
+    expect(sample(1, 0)).toBeGreaterThan(sample(-1, 0));
+    expect(sample(-1, 0)).toBeGreaterThan(sample(0, 1));
+    const baseline = irradiance({ ...state, sunGlow: 0 }, [0, 1, 0]);
+    const fill = irradiance(state, [0, 1, 0]);
+    expect(Math.abs(fill / baseline - 1)).toBeLessThan(0.02);
+    const overcast = { ...state, clouds: 1 };
+    expect(sampleSkyReflection(overcast, 1, 0, 0, new THREE.Color()).r).toBeCloseTo(
+      sampleSkyReflection(overcast, -1, 0, 0, new THREE.Color()).r,
+      5,
+    );
     reflections.dispose();
     sky.dispose();
   });

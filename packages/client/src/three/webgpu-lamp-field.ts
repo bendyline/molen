@@ -94,7 +94,10 @@ export function installWebGpuLampField(
   const light = Fn(() => {
     const total = vec3(0).toVar();
     const local = positionWorld.sub(anchor.xyz).toVar();
-    const normal = normalWorld;
+    // Material normals are shared by the sun, sky reflections and lamps. Force the first
+    // evaluation outside the conditional loops: r184 otherwise initializes normalView
+    // only for fragments hit by a lamp, leaving a zero normal across daylight surfaces.
+    const normal = normalWorld.toVar();
     If(anchor.w.greaterThan(0), () => {
       const cellAt = floor(local.xz.sub(grid.xy).div(grid.z)).toVar();
       If(

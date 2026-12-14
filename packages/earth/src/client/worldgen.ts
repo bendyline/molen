@@ -155,6 +155,8 @@ export interface CreateEarthWorldgenOptions {
   quality: TerrainQualityPreset;
   /** A compact scene (see `compact` on the semantic renderers); for WebGL. */
   compact?: boolean;
+  /** Keep the closest furnished rooms on constrained devices. */
+  lowMemory?: boolean;
   lodPolicy: ScreenSpaceLodPolicy;
   workers?: EarthViewWorkers;
   /**
@@ -548,7 +550,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     lodPolicy: options.lodPolicy,
     interiors:
       (options.interiors ?? true)
-        ? { furnish: createGarageFurnisher(options.content.parkedVehicles ?? []) }
+        ? {
+            ...(options.lowMemory ? { loadDistance: 25, unloadDistance: 40, maxResident: 4 } : {}),
+            furnish: createGarageFurnisher(options.content.parkedVehicles ?? []),
+          }
         : false,
     ...(options.viewerFocus === false ? { viewerFocus: false } : {}),
     propLod: options.propLod ?? true,

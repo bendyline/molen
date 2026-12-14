@@ -208,7 +208,7 @@ export function earthAdmission(
  * starved by its own frame rate; the time limit is what matters, not the bytes.
  */
 export function earthLowMemoryAdmission(
-  backend: 'auto' | 'webgl' | 'webgpu' | undefined,
+  _backend: 'auto' | 'webgl' | 'webgpu' | undefined,
   frameMs: number,
 ): EarthAdmissionLimits {
   const share = Number.isFinite(frameMs) && frameMs > 0 ? frameMs * 0.12 : 2;
@@ -216,7 +216,7 @@ export function earthLowMemoryAdmission(
   const milliseconds = Math.round(Math.max(2, Math.min(6, share)) * 2) / 2;
   return {
     maxBytes: 8 * MIB,
-    ...(backend === 'webgl' ? { maxMilliseconds: milliseconds } : {}),
+    maxMilliseconds: milliseconds,
   };
 }
 
@@ -394,11 +394,14 @@ export function earthTerrainCacheBudget(
 ): TerrainPyramidBudget {
   if (!(memoryBytes > 0) || !Number.isFinite(memoryBytes))
     throw new RangeError('Terrain memory budget must be finite and positive');
-  const floors = lowMemory ? LOW_MEMORY_LOADS : { tiles: 12, layers: 24 };
   return {
     ...budget,
-    maxConcurrentLoads: Math.max(floors.tiles, budget.maxConcurrentLoads),
-    maxConcurrentLayerLoads: Math.max(floors.layers, budget.maxConcurrentLayerLoads),
+    maxConcurrentLoads: lowMemory
+      ? LOW_MEMORY_LOADS.tiles
+      : Math.max(12, budget.maxConcurrentLoads),
+    maxConcurrentLayerLoads: lowMemory
+      ? LOW_MEMORY_LOADS.layers
+      : Math.max(24, budget.maxConcurrentLayerLoads),
     maxResidentBytes: Math.max(budget.maxResidentBytes ?? 0, memoryBytes),
     maxResidentTiles: Math.max(
       budget.maxResidentTiles,
@@ -572,7 +575,15 @@ export function earthTerrainBudget(
       : {}),
     maxResidentBytes: Math.max(base.maxResidentBytes ?? 0, memoryBudget),
     maxHiddenBytes: Math.round(memoryBudget * (lowMemory ? LOW_MEMORY_WARM_SHARE : WARM_SHARE)),
-    ...(lowMemory ? { reserveForLoads: true } : {}),
+    ...(lowMemory
+      ? {
+          reserveForLoads: true,
+          maxPendingBytes: Math.max(1, Math.floor(memoryBudget / 8)),
+          // Keep street contact at Low's density. With 17 samples the ground can swallow
+          // entrance steps even though the building and its interior are present.
+          finestSurfaceTileResolution: Math.max(33, base.maxSurfaceTileResolution),
+        }
+      : {}),
     maxResidentTiles: Math.max(
       base.maxResidentTiles,
       Math.min(MAX_RESIDENT_TILES, Math.round(memoryBudget / MIB)),
@@ -609,6 +620,47 @@ export function earthInitialQualityLevel(
   if (touch === true || (deviceMemory !== undefined && deviceMemory <= 2)) return 1;
   if (deviceMemory !== undefined && deviceMemory <= 4) return 2;
   return 3;
+}
+
+/** Resolve startup and streaming policy before opening any terrain or allocating the first shadow map.
+ * Explicit quality choices are independent of Auto's starting level and ceiling. */
+export function earthRenderProfile(
+  options: {
+    lowMemory?: boolean;
+    memoryBudget?: number;
+    maxQualityLevel?: number;
+    releaseUploadedGeometry?: boolean;
+    backend?: 'auto' | 'webgl' | 'webgpu';
+  } = {},
+): {
+  lowMemory: boolean;
+  initialLevel: number;
+  qualityCeiling: number;
+  memoryBudget: number;
+  releaseUploads: boolean;
+  semanticCache: { decodedTileCache?: number };
+  heightCache: { maxDecodedArchiveTiles?: number };
+  admission: EarthAdmissionLimits;
+} {
+  const lowMemory = options.lowMemory ?? earthLowMemoryDevice();
+  const backend = options.backend ?? 'webgl';
+  const qualityCeiling = Math.max(
+    0,
+    Math.min(5, Math.floor(options.maxQualityLevel ?? (lowMemory ? 2 : 3))),
+  );
+  return {
+    lowMemory,
+    qualityCeiling,
+    initialLevel: Math.min(qualityCeiling, earthInitialQualityLevel(), lowMemory ? 1 : 3),
+    memoryBudget:
+      options.memoryBudget ?? (lowMemory ? EARTH_LOW_MEMORY_BUDGET : earthMemoryBudget()),
+    releaseUploads: options.releaseUploadedGeometry ?? lowMemory,
+    semanticCache: lowMemory ? { decodedTileCache: LOW_MEMORY_TILE_CACHE } : {},
+    heightCache: lowMemory ? { maxDecodedArchiveTiles: LOW_MEMORY_HEIGHT_TILES } : {},
+    admission: lowMemory
+      ? earthLowMemoryAdmission(backend, 1000 / 60)
+      : earthAdmission(backend, false),
+  };
 }
 
 /** Cap total pixels as well as pixel ratio, including ultrawide and high-DPI screens. */

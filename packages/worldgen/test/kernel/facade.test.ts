@@ -757,7 +757,9 @@ describe('facades on falling ground', () => {
         .filter(
           (i) =>
             stone === undefined ||
-            (buffers.colors[i * 3] === Math.round(STOOP_STONE[0] * 255)) === stone,
+            // A shaded reveal can share the stone's red channel. Match all three.
+            STOOP_STONE.every((c, k) => buffers.colors[i * 3 + k] === Math.round(c * 255)) ===
+              stone,
         )
         .map((i) => [...buffers.positions.subarray(i * 3, i * 3 + 3)]);
     };

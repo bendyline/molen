@@ -148,13 +148,14 @@ sunlight, the sky's light on the ground and its reflections then all come from t
 the fog takes its horizon color. A host that keeps the rig and leans on it this way keeps the
 medium-fi guide's [signature](medium-fi.md#the-signature); see `earthDomeSky`.
 
-On WebGL, distance haze is aerial perspective: it builds with distance, thins with height and warms
+On both backends, haze builds with distance, thins with height and warms
 toward the sun, so a far ridge stands clear of the valley under it and an airliner's view of the
 ground is veiled far less than its distance alone would say. `style.haze` tunes it (`EARTH_HAZE`:
 `density` per meter at sea level, `scaleHeight` in meters, `warmth` 0 to 1), and `false` leaves only
 the linear fog. With haze on, that fog closes only the last 30% of what streams, to hide its edge.
-WebGPU draws the linear fog alone. Humidity brings its onset closer without extending the
-streaming distance. On WebGL, `earthWeatherHaze(weather)` adjusts the default density for
+WebGPU mixes haze before tone mapping and can draw brighter distant surfaces.
+Humidity brings the onset closer without extending the streaming distance.
+`earthWeatherHaze(weather)` adjusts the default density for
 humidity and sunward warmth for temperature. A host's explicit `style.haze` fields take
 precedence. Custom hosts can pass the result to `Renderer.setHaze` at weather changes.
 

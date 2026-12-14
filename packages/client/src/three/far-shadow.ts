@@ -180,13 +180,20 @@ export class FarShadow {
   private origin: readonly [number, number, number] = [0, 0, 0];
   private readonly wanted = new THREE.Vector3();
   private readonly shift = new THREE.Matrix4();
-  private readonly release: () => void;
+  private release: () => void = () => {};
   private draws = 0;
   private lastDrawMs = 0;
 
   constructor(renderer: THREE.WebGLRenderer) {
     this.light.name = 'molen:far-shadow';
     this.light.shadow.autoUpdate = false;
+    this.install(renderer);
+  }
+
+  /** Three replaces the shadow pass when a WebGL context is restored. */
+  install(renderer: THREE.WebGLRenderer): void {
+    this.release();
+    this.drawn = false;
     // three draws shadow maps inside render(), once the scene's own are done: the far map joins
     // them there, from the static root alone.
     const shadowMap = renderer.shadowMap as unknown as {

@@ -4,11 +4,12 @@ import { type Browser, chromium } from 'playwright';
 import { PNG } from 'pngjs';
 import { type PreviewServer, preview } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { graphicsBrowser, graphicsOutput } from './graphics-browser';
 
 let server: PreviewServer;
 let browser: Browser;
 let url: string;
-const out = join(process.cwd(), 'test/golden/__output__/sky-slider');
+const out = join(graphicsOutput, 'sky-slider');
 // CI sets MOLEN_SKIP_WEBGPU=1: its CPU-only runners lose the SwiftShader WebGPU device on this
 // scene, so the WebGPU case skips as if no adapter existed and the WebGL cases still run.
 const skipWebGpu = process.env.MOLEN_SKIP_WEBGPU === '1';
@@ -19,15 +20,7 @@ beforeAll(async () => {
   const address = server.httpServer.address();
   if (!address || typeof address === 'string') throw new Error('Missing preview address');
   url = `http://127.0.0.1:${address.port}`;
-  browser = await chromium.launch({
-    headless: true,
-    args: [
-      '--enable-unsafe-webgpu',
-      '--use-webgpu-adapter=swiftshader',
-      '--use-angle=swiftshader',
-      '--enable-unsafe-swiftshader',
-    ],
-  });
+  browser = await chromium.launch(graphicsBrowser);
 });
 afterAll(async () => {
   await browser?.close();

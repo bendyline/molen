@@ -269,6 +269,89 @@ const RAIL_HEAD = 0.036;
 const RAIL_FOOT = 0.065;
 const RAIL_DEPTH = 0.17;
 
+type SectionPair = [TerrainTunnelFittingSection, TerrainTunnelFittingSection];
+type FittedBore = Pick<TerrainTunnelFittingBore, 'feature' | 'family' | 'half' | 'height'> & {
+  sections: SectionPair[];
+};
+
+function visitFittingSpans(
+  size: number,
+  bore: TerrainTunnelFittingBore,
+  fit: (...pair: SectionPair) => void,
+): void {
+  bore.spans.forEach(([from, to], span) => {
+    const a = bore.section(span, from),
+      b = bore.section(span, to);
+    // Off the tile altogether: nothing of the stretch is this tile's.
+    const corners = [
+      at(a, -bore.half, 0),
+      at(a, bore.half, 0),
+      at(b, -bore.half, 0),
+      at(b, bore.half, 0),
+    ];
+    if (
+      Math.max(...corners.map((p) => p[0])) < 0 ||
+      Math.min(...corners.map((p) => p[0])) > size ||
+      Math.max(...corners.map((p) => p[2])) < 0 ||
+      Math.min(...corners.map((p) => p[2])) > size
+    )
+      return;
+    const whole = (s: TerrainTunnelSection): boolean =>
+      !s.gone && s.lo <= -bore.half + 1e-6 && s.hi >= bore.half - 1e-6;
+    if (whole(a) && whole(b)) {
+      fit(a, b);
+      return;
+    }
+    // Beside another bore the shared edge wanders: shorter stretches follow it.
+    const parts = Math.max(1, Math.ceil((to - from) / 2));
+    let previous = a;
+    for (let k = 1; k <= parts; k++) {
+      const next = k === parts ? b : bore.section(span, from + ((to - from) * k) / parts);
+      fit(previous, next);
+      previous = next;
+    }
+  });
+}
+
+/** Keep the clipped cross-sections, never the closure over the original grading and cutting work. */
+export function prepareTunnelFittings(
+  size: number,
+  bores: readonly TerrainTunnelFittingBore[],
+): Array<{ bounds: THREE.Box3; bores: FittedBore[]; meshes: THREE.Mesh[] | undefined }> {
+  const cells = new Map<string, { bounds: THREE.Box3; bores: FittedBore[] }>();
+  const point = new THREE.Vector3();
+  for (const bore of bores) {
+    const { height, half, feature, family } = bore;
+    const portions = new Map<string, FittedBore>();
+    visitFittingSpans(size, bore, (a, b) => {
+      // Divide at existing lining stations. This preserves the spacing of lamps and track.
+      const key = [a.x + b.x, a.y + b.y, a.z + b.z]
+        .map((n, i) => Math.floor(n / (i === 1 ? 24 : 160)))
+        .join('/');
+      let cell = cells.get(key);
+      if (!cell) {
+        cell = { bounds: new THREE.Box3(), bores: [] };
+        cells.set(key, cell);
+      }
+      let portion = portions.get(key);
+      if (!portion) {
+        portion = { height, half, feature, family, sections: [] };
+        cell.bores.push(portion);
+        portions.set(key, portion);
+      }
+      portion.sections.push([a, b]);
+      for (const s of [a, b]) {
+        cell.bounds.expandByPoint(point.set(s.x - half, s.y, s.z - half));
+        cell.bounds.expandByPoint(point.set(s.x + half, Math.min(s.top, s.y + height), s.z + half));
+      }
+    });
+  }
+  return [...cells.values()].map((cell) => ({
+    ...cell,
+    meshes: undefined as THREE.Mesh[] | undefined,
+  }));
+}
+
 /**
  * The fittings of a tile's bores: up to three meshes (what stands in them, their lamps, and the
  * light the lamps throw), none solid. Everything is clipped to the tile or stands wholly in it, so
@@ -276,7 +359,7 @@ const RAIL_DEPTH = 0.17;
  */
 export function appendTerrainTunnelFittings(
   context: TerrainPyramidTileLayerContext,
-  bores: readonly TerrainTunnelFittingBore[],
+  bores: readonly (TerrainTunnelFittingBore | FittedBore)[],
 ): THREE.Mesh[] {
   const size = context.tileSize;
   const solid = new TerrainSurfaceMeshBuilder(context);
@@ -581,38 +664,9 @@ export function appendTerrainTunnelFittings(
       }
       if (lit) every(a, b, 6, 3, (s) => roofLamp(s, 0, 0.45, 0.1, 4.2, bore.half - 0.1));
     };
-    bore.spans.forEach(([from, to], span) => {
-      const a = bore.section(span, from),
-        b = bore.section(span, to);
-      // Off the tile altogether: nothing of the stretch is this tile's.
-      const corners = [
-        at(a, -bore.half, 0),
-        at(a, bore.half, 0),
-        at(b, -bore.half, 0),
-        at(b, bore.half, 0),
-      ];
-      if (
-        Math.max(...corners.map((p) => p[0])) < 0 ||
-        Math.min(...corners.map((p) => p[0])) > size ||
-        Math.max(...corners.map((p) => p[2])) < 0 ||
-        Math.min(...corners.map((p) => p[2])) > size
-      )
-        return;
-      const whole = (s: TerrainTunnelSection): boolean =>
-        !s.gone && s.lo <= -bore.half + 1e-6 && s.hi >= bore.half - 1e-6;
-      if (whole(a) && whole(b)) {
-        fit(a, b);
-        return;
-      }
-      // Beside another bore the shared edge wanders: shorter stretches follow it.
-      const parts = Math.max(1, Math.ceil((to - from) / 2));
-      let previous = a;
-      for (let k = 1; k <= parts; k++) {
-        const next = k === parts ? b : bore.section(span, from + ((to - from) * k) / parts);
-        fit(previous, next);
-        previous = next;
-      }
-    });
+    if ('sections' in bore) {
+      for (const [a, b] of bore.sections) fit(a, b);
+    } else visitFittingSpans(size, bore, fit);
   }
 
   const meshes: THREE.Mesh[] = [];

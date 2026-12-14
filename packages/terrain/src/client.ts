@@ -346,6 +346,7 @@ export {
   type TerrainTunnelObjectOptions,
   type TerrainTunnelOptions,
   terrainTunnelCeiling,
+  updateTerrainTunnelFittings,
   withTerrainTunnels,
 } from './tunnels';
 

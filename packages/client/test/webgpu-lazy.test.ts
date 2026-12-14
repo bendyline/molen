@@ -12,14 +12,25 @@ import { describe, expect, it } from 'vitest';
 // The rule: WebGPU value imports live in leaf modules, and nothing reaches those leaves except
 // through `await import(...)`. Type-only imports are free — they erase.
 
-const WEBGPU_LEAVES = [
+const WEBGPU_ENTRIES = [
   'webgpu-clouds.ts',
   'webgpu-driver.ts',
+  'webgpu-haze.ts',
   'webgpu-lamp-field.ts',
   'webgpu-scene-optimizer.ts',
   'webgpu-sky-reflections.ts',
   'webgpu-snow-cover.ts',
 ];
+// Both cloud helpers are part of the lazy cloud chunk. Guard their imports
+// and re-exports too, including TSL, which itself loads three/webgpu.
+const WEBGPU_LEAVES = [...WEBGPU_ENTRIES, 'webgpu-cloud-sheets.ts', 'webgpu-cloud-volume.ts'];
+
+function hasStaticValueImport(text: string, specifier: string): boolean {
+  return new RegExp(
+    `^(?:import|export)\\s+(?!type\\b)[^;]*?from\\s+['"]${specifier}['"]`,
+    'm',
+  ).test(text);
+}
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -34,15 +45,15 @@ describe('the WebGPU backend stays lazy', () => {
   const srcDir = new URL('../src', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
   const files = walk(srcDir);
 
-  it('takes runtime values from three/webgpu only in the lazily imported leaves', () => {
+  it('takes runtime values from three/webgpu and three/tsl only in the lazy graph', () => {
     for (const file of files) {
       const text = readFileSync(file, 'utf8');
       // `import type { … } from 'three/webgpu'` erases; a value import does not.
-      const valueImport = /^import\s+(?!type\b)[^;]*?from\s+['"]three\/webgpu['"]/m.test(text);
+      const valueImport = hasStaticValueImport(text, 'three/(?:webgpu|tsl)');
       if (!valueImport) continue;
       expect(
         WEBGPU_LEAVES.includes(basename(file)),
-        `${basename(file)} imports runtime values from three/webgpu. Only ${WEBGPU_LEAVES.join(
+        `${basename(file)} imports runtime WebGPU values. Only ${WEBGPU_LEAVES.join(
           ' and ',
         )} may, because only they are reached through await import().`,
       ).toBe(true);
@@ -57,12 +68,8 @@ describe('the WebGPU backend stays lazy', () => {
         const specifier = leaf.replace(/\.ts$/, '');
         // A static `from './webgpu-driver'` pulls three/webgpu into the eager graph; a
         // `import type` does not, and neither does `await import('./webgpu-driver')`.
-        const staticValueImport = new RegExp(
-          `^import\\s+(?!type\\b)[^;]*?from\\s+['"][^'"]*${specifier}['"]`,
-          'm',
-        );
         expect(
-          staticValueImport.test(text),
+          hasStaticValueImport(text, `[^'"]*${specifier}(?:\\.[jt]s)?`),
           `${basename(file)} statically imports ${leaf}, which makes the WebGPU build eager for ` +
             'every consumer. Load it with await import() instead.',
         ).toBe(false);
@@ -70,9 +77,9 @@ describe('the WebGPU backend stays lazy', () => {
     }
   });
 
-  it('loads each leaf through await import() in the backend factory', () => {
+  it('loads each entry through await import() in the backend factory', () => {
     const renderer = readFileSync(join(srcDir, 'three', 'renderer.ts'), 'utf8');
-    for (const leaf of WEBGPU_LEAVES) {
+    for (const leaf of WEBGPU_ENTRIES) {
       const specifier = leaf.replace(/\.ts$/, '');
       expect(
         renderer.includes(`await import('./${specifier}')`),

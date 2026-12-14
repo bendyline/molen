@@ -40,6 +40,7 @@ import {
   landcoverRasterSize,
   paintLandcoverFeatures,
   paintLandcoverRaster,
+  rasterCover,
   type TerrainLandcoverRasterData,
   type TerrainLandcoverRasterOptions,
 } from './landcover-raster';
@@ -1380,6 +1381,13 @@ export function createLandcoverRasterData(
     context.tileSize / size,
   );
   const woods = options.forestClasses ?? DEFAULT_FOREST_CLASSES;
+  // Carry the mean of unmodelled roofs and trees across the loss of geometry.
+  // A tile with real footprints paints those separately, never count them twice.
+  const built =
+    options.landcoverRaster?.features !== false && tile.buildings.length === 0
+      ? tile.builtUp
+      : undefined;
+  const roof = new THREE.Color(options.landcoverRaster?.roofColor ?? '#75736c');
   const colors = landcover.map((feature) => {
     const paint = painter(feature);
     const cultivation = feature.cultivation;
@@ -1391,13 +1399,21 @@ export function createLandcoverRasterData(
         context.tileSize / size,
       );
     const { colorAt, detailAt } = paint;
-    const wooded = canopy !== undefined && classMatches(landcoverAppearance(feature), woods);
+    const appearance = landcoverAppearance(feature);
+    const wooded = canopy !== undefined && classMatches(appearance, woods);
+    const settled =
+      TERRAIN_URBAN_GROUND_CLASSES.includes(appearance) ||
+      (feature.evidence === 'classified' && URBAN_CLASSIFIED.has(appearance));
+    const crowns = (wooded || settled) && canopy ? tile.canopy : undefined;
+    const roofs = settled ? built : undefined;
     // A class without detail, a palette or a canopy keeps one color: resolved once, not per texel.
     if (
       typeof colorAt !== 'function' &&
       detailAt(0, 0)[0] === 0 &&
       !options.landcoverPaletteAreas &&
-      !wooded
+      !wooded &&
+      !crowns &&
+      !roofs
     )
       return colorAt;
     return (u: number, v: number): THREE.Color => {
@@ -1405,9 +1421,13 @@ export function createLandcoverRasterData(
         z = v * context.tileSize;
       scratch.copy(typeof colorAt === 'function' ? colorAt(x, z) : colorAt);
       terrainGroundFarDetail(scratch, detailAt(x, z)[0]);
-      return wooded && canopy !== undefined
-        ? canopy(scratch, context.origin[0] + x, context.origin[1] + z)
-        : scratch;
+      const structures = roofs ? rasterCover(roofs, u, v) : 0;
+      if (structures > 0) scratch.lerp(roof, structures * 0.8);
+      if (canopy && (wooded || crowns)) {
+        const share = crowns ? rasterCover(crowns, u, v) : undefined;
+        canopy(scratch, context.origin[0] + x, context.origin[1] + z, share);
+      }
+      return scratch;
     };
   });
   const { pixels, opaque } = paintLandcoverRaster(landcover, size, colors);

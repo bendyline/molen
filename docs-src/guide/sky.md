@@ -143,7 +143,7 @@ main thread each time it is drawn. `renderer.farShadowInfo` reports its radius, 
 been drawn and how long the last drawing took.
 The focused map itself is drawn every frame only while its texels are fine. Drawing it is a
 second pass over everything inside it, and from 1,400 m over a city that pass was a fifth of the
-frame, 350 draws and 3.9 million triangles, for shadows that had not changed. On WebGL a map whose
+frame, 350 draws and 3.9 million triangles, for shadows that had not changed. On both backends a map whose
 texels are over 0.3 m (a flying view above about 150 m at the high quality) stands between
 drawings, longer the coarser it is, up to a quarter of a second from 1.2 m texels; and a map whose
 sun gives no light stands all night. A standing map keeps the box it was drawn for, so lookups go
@@ -232,13 +232,19 @@ surface gets the same light from the map as from the hemisphere, however dark th
 zenith is drawn: the gradient lights from a zenith half way to the horizon's brightness, scaled
 to the hemisphere's total. The map's ground half is brighter than the ground color under the sky
 alone, by the sunlight on the ground, so a wall under a high sun is lit from the street.
-A host-supplied `renderer.scene.environment` takes precedence; the host retains ownership of that
+Daylight adds a broad horizon reflection to glossy surfaces. A softer band above balances its
+contribution to the light falling on level ground. Under broken clouds the sunward sky brightens
+and the opposite side dims. This captures the directional light of the deck without tracing
+individual clouds in the reflection.
+A host-supplied `renderer.scene.environment` takes precedence. The host retains ownership of that
 texture and control of its light balance.
 
 One object can reflect its real surroundings instead: `renderer.setReflectionSubject({ object,
 center, radius })`, measured with `measureShadowSubject` as for its own sun shadow, on WebGL and
 WebGPU. After a visible frame the renderer draws one face of a 128-texel cube around the
 subject's middle, a face every fourth frame, and filters the finished cube as it does the sky map.
+During travel along a street the last faces drawn are those looking sideways, where nearby
+facades move fastest across the reflection. A jump beyond the capture range restarts the cube.
 The subject's metal, clear glass and clearcoated paint take it as their environment, while
 everything else keeps the sky map. What the cube shows is everything within 350 m, with the
 subject hidden, the sky map behind it and the frame's own shadow maps. Its near plane is a third

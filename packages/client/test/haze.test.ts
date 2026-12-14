@@ -7,6 +7,33 @@ import {
   resolveHaze,
   writeHaze,
 } from '../src/three/haze';
+import { createWebGpuHaze } from '../src/three/webgpu-haze';
+
+it('updates WebGPU haze without replacing host fog nodes or recompiling on moves', () => {
+  const scene = new THREE.Scene();
+  const uniforms = createHazeUniforms();
+  const update = createWebGpuHaze(scene, uniforms);
+  scene.fog = new THREE.Fog('#889abc', 100, 300);
+  writeHaze(uniforms, HAZE_DEFAULTS, 5, undefined);
+  update();
+  const node = scene.fogNode;
+  expect(node).toBeTruthy();
+  scene.fog = new THREE.FogExp2('#6789ab', 0.1);
+  writeHaze(uniforms, HAZE_DEFAULTS, 100, undefined);
+  update();
+  expect(scene.fogNode).toBe(node);
+  writeHaze(uniforms, undefined, 0, undefined);
+  update();
+  expect(scene.fogNode).toBeNull();
+  uniforms.molenFogTop.value.z = 1;
+  update();
+  expect(scene.fogNode).toBe(node);
+  const host = {} as NonNullable<typeof scene.fogNode>;
+  scene.fogNode = host;
+  scene.fog = null;
+  update();
+  expect(scene.fogNode).toBe(host);
+});
 
 /** What the shader computes, in plain numbers: the haze over a ray from height hc to hp. */
 function hazeAlong(distance: number, hc: number, hp: number, density = HAZE_DEFAULTS.density) {

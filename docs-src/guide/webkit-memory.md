@@ -120,6 +120,9 @@ options win over its defaults.
 | `memoryBudget` | 192 to 2,048 MiB by device | 128 MiB | Less ground kept out of sight |
 | `maxQualityLevel` | 3 (Balanced) | 2 (Medium) | — |
 | Tile and layer loads in flight | 12 and 24 | 4 and 6 | Slower arrival |
+| Queued and reserved bytes | No additional throttle | From one eighth of the budget, one new request per lane as existing work drains | A single job can exceed this threshold |
+| Building interiors | 65 m in, 90 m out, up to 12 | 25 m in, 40 m out, up to four | Rooms farther away wait |
+| Tunnel decoration | Arrives with the lining | Nearest cells first, one per update, with extra lead at speed | Track and lamps can appear later |
 | Ground past the view | 20°, at 0.4 of the view's detail, plus a 12 km surround | 10° at 0.25, no surround | A fast turn shows coarser ground first |
 | Warm cache's share of the budget | 0.5 | 0.25, capped during loads at half the space left after displayed buffers, queued work and host reservations | A return rebuilds sooner |
 | Generated window lights | Built alongside the cell, let go only under memory pressure | Built when needed at night, one cell a frame, nearest the camera first | Some windows come on after their building arrives |
@@ -136,9 +139,16 @@ options win over its defaults.
 
 ### Recovering detail without reloading a tile
 
-Earth View and World Explorer share the shadow reservation and generated-building detail
-policy, on every device. Earth View uses the governor's paced mode on constrained devices.
-Explorer uses adaptive admission with its independent workers. At 90% of the displayed budget
+Earth View and World Explorer call `earthRenderProfile` before allocating the first view.
+Both pace admission on constrained devices, including WebGPU. Explorer keeps independent workers.
+Its fixed-grid diagnostic mode keeps upload arrays and builds tunnel decoration eagerly.
+
+In `view.stats({resources:true}).resources`, `peakInFlightByLabel` breaks down the queue and
+reservations at the instant their sum was highest. `peakDetailBytes` samples that sum plus
+displayed geometry at detail updates and reports. These counters can overlap attached allocations.
+The owner table describes the current scene. Measure process peaks separately.
+
+At 90% of the displayed budget
 for 250 ms, counting the queue's declared bytes and host reservations, the detail policy
 starts handing off distant
 facades earlier. It preserves the usual choices within 60 m of the cell. Distant cells can

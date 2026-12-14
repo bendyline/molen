@@ -328,6 +328,8 @@ export interface TerrainPyramidStreamOptions
   layers?: TerrainPyramidTileLayer[];
   /** Maximum vertices along one surface-tile edge; height sampling remains full resolution. */
   maxSurfaceTileResolution?: number;
+  /** Optional separate surface cap at the finest level, for contact with nearby features. */
+  finestSurfaceTileResolution?: number | undefined;
   maxConcurrentLoads: number;
   /** Independent ceiling for semantic tile decodes and mesh construction. */
   maxConcurrentLayerLoads?: number;
@@ -340,6 +342,8 @@ export interface TerrainPyramidStreamOptions
   maxHiddenBytes?: number | undefined;
   /** Leave room for incoming geometry on constrained devices (see TerrainPyramidBudget). */
   reserveForLoads?: boolean;
+  /** See TerrainPyramidBudget.maxPendingBytes. */
+  maxPendingBytes?: number | undefined;
   initialView?: TerrainPyramidView;
   /**
    * Build ahead of a moving camera (on by default). The stream follows the camera's track through
@@ -643,6 +647,8 @@ export interface TerrainPyramidStream {
 
 export interface TerrainPyramidBudget extends TerrainPyramidSelectionOptions {
   maxSurfaceTileResolution: number;
+  /** Override maxSurfaceTileResolution on newly loaded tiles at the finest level. */
+  finestSurfaceTileResolution?: number | undefined;
   maxConcurrentLoads: number;
   maxConcurrentLayerLoads: number;
   maxResidentTiles: number;
@@ -658,6 +664,10 @@ export interface TerrainPyramidBudget extends TerrainPyramidSelectionOptions {
   /** While loading, leave half the room above displayed buffers for incoming work.
    * Only stale ground can be evicted for this. Requires both byte caps. Default false. */
   reserveForLoads?: boolean;
+  /** Constrain simultaneous preparation. Count stale requests in the layer limit.
+   * Above this many waiting and reserved bytes, start at most one load in each lane.
+   * Existing loads can exceed the threshold. Completion always lets the next one start. */
+  maxPendingBytes?: number | undefined;
 }
 
 export interface TerrainPyramidStreamPressure {
@@ -833,6 +843,11 @@ function requireBudget(budget: TerrainPyramidBudget): void {
       throw new Error(`terrain pyramid ${name} must be a positive safe integer`);
     }
   }
+  const finest = budget.finestSurfaceTileResolution;
+  if (finest !== undefined && (!Number.isSafeInteger(finest) || finest < 2))
+    throw new RangeError(
+      'terrain pyramid finestSurfaceTileResolution must be a safe integer of at least 2',
+    );
   if (
     !Number.isSafeInteger(budget.maxSurfaceTileResolution) ||
     budget.maxSurfaceTileResolution < 2
@@ -852,6 +867,11 @@ function requireBudget(budget: TerrainPyramidBudget): void {
   ) {
     throw new Error('terrain pyramid maxResidentBytes must be a positive safe integer');
   }
+  if (
+    budget.maxPendingBytes !== undefined &&
+    (!Number.isSafeInteger(budget.maxPendingBytes) || budget.maxPendingBytes < 1)
+  )
+    throw new Error('terrain pyramid maxPendingBytes must be a positive safe integer');
   if (
     budget.maxHiddenBytes !== undefined &&
     (!Number.isSafeInteger(budget.maxHiddenBytes) || budget.maxHiddenBytes < 0)
@@ -1870,6 +1890,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       viewDistance: options.viewDistance,
       maxSelectedTiles: options.maxSelectedTiles,
       maxSurfaceTileResolution: options.maxSurfaceTileResolution ?? 65,
+      ...(options.finestSurfaceTileResolution === undefined
+        ? {}
+        : { finestSurfaceTileResolution: options.finestSurfaceTileResolution }),
       maxConcurrentLoads: options.maxConcurrentLoads,
       maxConcurrentLayerLoads: options.maxConcurrentLayerLoads ?? options.maxConcurrentLoads,
       maxResidentTiles: options.maxResidentTiles,
@@ -1877,6 +1900,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         ? {}
         : { maxResidentBytes: options.maxResidentBytes }),
       ...(options.maxHiddenBytes === undefined ? {} : { maxHiddenBytes: options.maxHiddenBytes }),
+      ...(options.maxPendingBytes === undefined
+        ? {}
+        : { maxPendingBytes: options.maxPendingBytes }),
       ...(options.reserveForLoads === undefined
         ? {}
         : { reserveForLoads: options.reserveForLoads }),
@@ -3104,8 +3130,21 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     this.resolveIdleIfNeeded();
   }
 
+  private preparationFull(): boolean {
+    const limit = this.budget.maxPendingBytes;
+    const queue = this.options.admission;
+    return limit !== undefined && (queue?.pendingBytes ?? 0) + (queue?.reservedBytes ?? 0) >= limit;
+  }
+
+  private layerRoom(): number {
+    if (this.budget.maxPendingBytes === undefined)
+      return this.budget.maxConcurrentLayerLoads * (1 + STALE_LAYER_ROOM);
+    return this.preparationFull() ? 1 : this.budget.maxConcurrentLayerLoads;
+  }
+
   private startQueuedLoads(): void {
-    while (this.pending.size < this.budget.maxConcurrentLoads && this.queue.length > 0) {
+    const slots = this.preparationFull() ? 1 : this.budget.maxConcurrentLoads;
+    while (this.pending.size < slots && this.queue.length > 0) {
       // A quality reduction can put old displayed descendants above the new cap. Permit one
       // replacement parent at a time; removing children first would expose a hole or deadlock.
       if (
@@ -3136,7 +3175,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.startLoad(wanted.address);
     }
     // Then tiles ahead of the camera, keeping a load free for anything the camera turns to see.
-    const aheadLoads = Math.max(1, this.budget.maxConcurrentLoads - 1);
+    const aheadLoads = Math.max(1, slots - 1);
     while (
       this.queue.length === 0 &&
       this.pending.size < aheadLoads &&
@@ -3160,7 +3199,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const key = terrainPyramidTileKey(address);
     const controller = new AbortController();
     this.pending.set(key, { address, controller });
-    const resolution = this.budget.maxSurfaceTileResolution;
+    const resolution =
+      address.level === this.descriptor.maxLevel
+        ? (this.budget.finestSurfaceTileResolution ?? this.budget.maxSurfaceTileResolution)
+        : this.budget.maxSurfaceTileResolution;
     const request = loadTerrainTileWithTimeout<PreparedTile | undefined>(
       async (signal): Promise<PreparedTile | undefined> => {
         const prepared = this.source.loadPrepared
@@ -4326,7 +4368,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.layerRetries.isBlocked(key) ||
       !this.layerEligible(layer, tile.address.level) ||
       // The caller counts the slots in use; this bounds what is under way altogether.
-      this.pendingLayers.size >= this.budget.maxConcurrentLayerLoads * (1 + STALE_LAYER_ROOM)
+      this.pendingLayers.size >= this.layerRoom()
     ) {
       return;
     }
@@ -4529,7 +4571,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       if (this.replacementTiles.has(tileKey) && !this.displayed.has(tileKey)) handoffLive++;
       layerCounts.set(layer.id, (layerCounts.get(layer.id) ?? 0) + 1);
     }
-    const room = this.budget.maxConcurrentLayerLoads * (1 + STALE_LAYER_ROOM);
+    const room = this.layerRoom();
     if (this.pendingLayers.size >= room) return;
     // A full window still starts what releases a parent already on screen (see the handoff pass).
     const handoffOpen = handoffLive < this.budget.maxConcurrentLayerLoads;

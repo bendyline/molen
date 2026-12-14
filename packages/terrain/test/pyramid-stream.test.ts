@@ -1684,6 +1684,46 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('keeps one preparation slot live under byte pressure and restores throughput after release', async () => {
+    const d = descriptor();
+    const admission = {
+      pendingBytes: 6,
+      reservedBytes: 4,
+      run: async <T>(task: () => T) => task(),
+    };
+    const pending: Array<() => void> = [];
+    const stream = createTerrainPyramidStream(
+      d,
+      {
+        load: async (address) => {
+          await new Promise<void>((resolve) => pending.push(resolve));
+          return flatTile(d, address);
+        },
+      },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 32,
+        maxResidentTiles: 64,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 6,
+        maxPendingBytes: 10,
+        admission,
+      },
+    );
+    try {
+      await expect.poll(() => pending.length).toBe(1);
+      admission.reservedBytes = 0;
+      pending.shift()?.();
+      await expect.poll(() => pending.length).toBe(4);
+      expect(() => stream.setBudget({ maxPendingBytes: 0 })).toThrow(/maxPendingBytes/);
+    } finally {
+      stream.dispose();
+      for (const finish of pending) finish();
+    }
+  });
+
   it('reserves warm cache space during loads without changing what is displayed', async () => {
     const admission = {
       reservedBytes: 0,
@@ -4130,6 +4170,38 @@ describe('runtime terrain budgets', () => {
     stream.dispose();
     expect(stream.pressure().residentBytes).toBe(0);
     material.dispose();
+  });
+
+  it('can keep the finest surface precise while conserving vertices on coarser ground', async () => {
+    const d = descriptor({ tileResolution: 129, maxLevel: 1, skirts: false });
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 10000,
+        maxSurfaceTileResolution: 17,
+        finestSurfaceTileResolution: 33,
+        viewDistance: 100,
+        maxSelectedTiles: 4,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+      },
+    );
+    try {
+      const vertices = (id: string) =>
+        (stream.object.getObjectByName(`surface:${id}`) as THREE.Mesh).geometry.getAttribute(
+          'position',
+        ).count;
+      await stream.whenIdle();
+      expect(vertices('0/0/0')).toBe(17 * 17);
+      stream.setBudget({ maxScreenSpaceError: 1 });
+      await stream.whenIdle();
+      expect(vertices('1/0/0')).toBe(33 * 33);
+      expect(() => stream.setBudget({ finestSurfaceTileResolution: 1 })).toThrow(/finestSurface/);
+    } finally {
+      stream.dispose();
+    }
   });
 
   it('changes surface density lazily and keeps resident layer draping aligned', async () => {

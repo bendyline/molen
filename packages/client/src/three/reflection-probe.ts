@@ -72,6 +72,14 @@ const SIZE = 128;
  * beside a P-51 at Balanced, 2026-12-07): the tile layers there are drawn whatever the range.
  */
 const FACE_EVERY = 4;
+
+// The map is published only after all six faces. Leave the transverse street
+// views (largest parallax) until last, just before filtering. Face pairs use
+// the same axis on both backends even though their orientations differ.
+const STILL = [0, 1, 2, 3, 4, 5] as const;
+const ALONG_X = [2, 0, 1, 3, 4, 5] as const;
+const ALONG_Z = [2, 4, 5, 3, 0, 1] as const;
+const VERTICAL = [2, 3, 0, 1, 4, 5] as const;
 /** Seconds a map stands while the subject is still: light, traffic and people move on. */
 const IDLE_REFRESH_SECONDS = 2;
 /** Seconds between a moving subject's maps: a quarter second's gap after each. */
@@ -131,11 +139,14 @@ export class ReflectionProbe {
   private subject: ReflectionSubject | undefined;
   private target: THREE.RenderTarget | undefined;
   private filtered: THREE.Texture | undefined;
-  private readonly camera = new THREE.PerspectiveCamera(90, 1, 0.5, RANGE);
+  // Match CubeCamera's projection as well as its quaternions. A positive
+  // FOV rotates each face by 180 degrees and breaks every edge of the cube.
+  private readonly camera = new THREE.PerspectiveCamera(-90, 1, 0.5, RANGE);
   private faces: THREE.Quaternion[] = [];
   private facesFor = Number.NaN;
   /** The face drawn next in the map under way, or -1 between maps. */
   private face = -1;
+  private order: readonly number[] = STILL;
   private frame = 0;
   /** Whether the map holds the current subject's surroundings. */
   private ready = false;
@@ -158,6 +169,13 @@ export class ReflectionProbe {
 
   get active(): boolean {
     return this.subject !== undefined && !this.disposed;
+  }
+
+  /** Restart the cube after context loss. Never mix restored and lost faces. */
+  invalidate(): void {
+    const subject = this.subject;
+    this.setSubject(undefined);
+    this.setSubject(subject);
   }
 
   /** Begin with a new subject, or carry on with the same one; `undefined` lets go. */
@@ -186,17 +204,31 @@ export class ReflectionProbe {
     if (background === undefined) return;
     this.frame++;
     this.center.fromArray(subject.center).applyMatrix4(subject.object.matrixWorld);
+    const displacement = this.center.distanceTo(this.begunAt);
+    if (displacement > RANGE && (this.ready || this.face >= 0)) {
+      // A jump or rebase during capture must not splice two places into one cube.
+      this.release();
+      this.ready = false;
+      this.face = -1;
+      this.refreshedAt = Number.NEGATIVE_INFINITY;
+    }
     if (this.face < 0) {
-      const moved =
-        this.center.distanceTo(this.begunAt) > Math.max(0.25, subject.radius * MOVE_SHARE);
+      const moved = displacement > Math.max(0.25, subject.radius * MOVE_SHARE);
       const since = seconds - this.refreshedAt;
       if (since < (moved ? MOVING_REFRESH_SECONDS : IDLE_REFRESH_SECONDS)) return;
       this.face = 0;
       this.frame = 0;
+      this.order = STILL;
+      if (moved && this.ready) {
+        const dx = Math.abs(this.center.x - this.begunAt.x);
+        const dy = Math.abs(this.center.y - this.begunAt.y);
+        const dz = Math.abs(this.center.z - this.begunAt.z);
+        this.order = dy > Math.max(dx, dz) ? VERTICAL : dx > dz ? ALONG_X : ALONG_Z;
+      }
       this.begunAt.copy(this.center);
     } else if (this.frame % FACE_EVERY !== 0) return;
     const started = performance.now();
-    this.draw(this.face, subject, background, view);
+    this.draw(this.order[this.face] as number, subject, background, view);
     this.info.lastFaceMs = performance.now() - started;
     this.info.faces++;
     this.face++;

@@ -1382,6 +1382,41 @@ describe('renderer backend selection', () => {
     now.mockRestore();
   });
 
+  it('retains off-camera WebGPU casters on a refresh and culls them on held frames', async () => {
+    const renderer = await Renderer.create({ backend: 'webgpu', optimizeWebGpu: false });
+    applyEnvironment(renderer, { sun: { direction: [0, 1, 1] } });
+    const sun = renderer.scene
+      .getObjectByName('$environment')
+      ?.children.find(
+        (o): o is THREE.DirectionalLight => o instanceof THREE.DirectionalLight,
+      ) as THREE.DirectionalLight;
+    renderer.setShadowQuality('high');
+    renderer.setShadowFocus({ center: [0, 0, 0], radius: 5000 });
+    const group = renderer.createRenderGroup();
+    group.userData.renderBounds = new THREE.Box3(
+      new THREE.Vector3(900, 0, 0),
+      new THREE.Vector3(901, 1, 1),
+    );
+    renderer.worldRoot.add(group);
+    const seen: boolean[] = [];
+    webgpu.render.mockImplementation(() => {
+      seen.push(group.visible);
+      sun.shadow.needsUpdate = false;
+    });
+    renderer.render();
+    renderer.render();
+    expect(group.visible).toBe(true);
+    sun.shadow.needsUpdate = true;
+    renderer.render();
+    renderer.setWorldOrigin([1, 0, 0]);
+    renderer.render();
+    renderer.setShadowFocus(undefined);
+    renderer.render();
+    expect(seen).toEqual([true, false, true, true, true]);
+    expect(sun.shadow.autoUpdate).toBe(true);
+    renderer.dispose();
+  });
+
   it('keeps ambient occlusion to the WebGPU backend and draws WebGL frames directly', () => {
     const renderer = new Renderer();
     expect(renderer.backend).toBe('webgl');
@@ -1568,6 +1603,25 @@ describe('renderer backend selection', () => {
     renderer.dispose();
   });
 
+  it('wraps a restored WebGL shadow pass once and releases the new hooks on disposal', () => {
+    const canvas = new EventTarget() as HTMLCanvasElement;
+    webgl.domElement = canvas;
+    const renderer = new Renderer();
+    const draw = vi.fn();
+    const next = { ...webgl.shadowMap, render: draw };
+    webgl.shadowMap = next;
+    canvas.dispatchEvent(new Event('webglcontextrestored'));
+    const wrapped = next.render;
+    expect(wrapped).not.toBe(draw);
+    canvas.dispatchEvent(new Event('webglcontextrestored'));
+    expect(next.render).toBe(wrapped);
+    renderer.dispose();
+    expect(next.render).toBe(draw);
+    const final = { ...next, render: draw };
+    webgl.shadowMap = final;
+    canvas.dispatchEvent(new Event('webglcontextrestored'));
+    expect(final.render).toBe(draw);
+  });
   it('leaves render groups out of the scene walk and the shadow maps they cannot reach', () => {
     // What a shadow map's own walk finds on show, as three's shadow pass would.
     const shadowWalks: boolean[][] = [];

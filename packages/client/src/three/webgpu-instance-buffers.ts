@@ -15,6 +15,8 @@ interface InstanceBinding {
  * Other uniforms (camera, materials, time), initial uploads and normal needsUpdate writes pass through.
  */
 export class WebGpuInstanceBuffers {
+  /** A moving view bypasses the traversal that detects newly aliased attributes. */
+  active = true;
   private readonly attributes = new WeakMap<ArrayBufferView, InstancedBufferAttribute | false>();
   private readonly uploaded = new WeakMap<
     object,
@@ -29,6 +31,11 @@ export class WebGpuInstanceBuffers {
     };
     const update = backend.updateBinding;
     backend.updateBinding = (binding): void => {
+      if (!this.active) {
+        this.uploaded.delete(binding);
+        update.call(backend, binding);
+        return;
+      }
       const attribute = binding.isNodeUniformBuffer
         ? this.attributes.get(binding.buffer)
         : undefined;

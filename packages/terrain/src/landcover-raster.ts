@@ -22,6 +22,7 @@ import { rasterizeLandcoverFeatures } from './landcover-blend';
 import { chunkNormalAt, terrainSurfaceTopology } from './mesh';
 import type {
   TerrainBuildingFeature,
+  TerrainBuiltUpCoverage,
   TerrainLandcoverFeature,
   TerrainSemanticPolygon,
   TerrainTransportationFeature,
@@ -110,17 +111,21 @@ const RELIEF_LIGHT: readonly [number, number] = [-0.6, -0.8];
 /**
  * The canopy tint for a tile `depth` levels coarser than the finest: a function blending a wooded
  * class's color toward the canopy at a world position, or undefined where woods keep their color.
+ * A measured cover overrides the fallback blend in the absence of an authored cover.
  * Changes and returns the color it is given.
  */
 export function landcoverCanopyTint(
   raster: TerrainLandcoverRasterOptions | undefined,
   depth: number,
   texel = 0,
-): ((color: THREE.Color, worldX: number, worldZ: number) => THREE.Color) | undefined {
+):
+  | ((color: THREE.Color, worldX: number, worldZ: number, observed?: number) => THREE.Color)
+  | undefined {
   const canopy = raster?.canopy;
   if (canopy === undefined || depth < canopy.minDepth) return undefined;
   const crown = new THREE.Color(canopy.color ?? DEFAULT_CANOPY);
-  const cover = Math.min(1, Math.max(0, canopy.cover ?? DEFAULT_CANOPY_COVER));
+  const coverage = (observed?: number) =>
+    Math.min(1, Math.max(0, canopy.cover ?? observed ?? DEFAULT_CANOPY_COVER));
   // The finer octave only where a texel resolves it; past that it would alias into speckle.
   const fine = Math.min(1, Math.max(0, 2 - (2 * texel) / CLUMP_FINE));
   // Unresolved clumps still cover ground. Fade each octave toward its mean
@@ -132,8 +137,10 @@ export function landcoverCanopyTint(
     0.5 +
     (coarse > 0 ? (valueNoise(x / CLUMP_COARSE, z / CLUMP_COARSE) - 0.5) * 0.65 * coarse : 0) +
     (fine > 0 ? (valueNoise(x / CLUMP_FINE + 17.3, z / CLUMP_FINE - 4.1) - 0.5) * 0.35 * fine : 0);
-  if (coarse === 0) return (color) => color.lerp(crown, cover);
-  return (color, worldX, worldZ) => {
+  if (coarse === 0) return (color, _x, _z, observed) => color.lerp(crown, coverage(observed));
+  return (color, worldX, worldZ, observed) => {
+    const cover = coverage(observed);
+    if (cover === 0) return color;
     // Clumps of crowns and gaps: 0.7 to 1.3 of the cover where the canopy stands higher.
     const h = height(worldX, worldZ);
     const tinted = color.lerp(crown, Math.min(1, cover * (0.7 + 0.6 * h)));
@@ -143,6 +150,29 @@ export function landcoverCanopyTint(
     const slope = (dx * RELIEF_LIGHT[0] + dz * RELIEF_LIGHT[1]) * CLUMP_FINE;
     return tinted.multiplyScalar(1 + RELIEF * Math.max(-1, Math.min(1, slope)) * cover);
   };
+}
+
+/** Interpolate evidence between cell centres for the far raster. Point decisions
+ * such as planting keep using the source cell, without this display filter. */
+export function rasterCover(grid: TerrainBuiltUpCoverage, u: number, v: number): number {
+  const { box, columns, rows, values } = grid;
+  const x = Math.max(0, Math.min(columns - 1, ((u - box[0]) * columns) / (box[2] - box[0]) - 0.5));
+  const z = Math.max(0, Math.min(rows - 1, ((v - box[1]) * rows) / (box[3] - box[1]) - 0.5));
+  const left = Math.floor(x);
+  const right = Math.min(left + 1, columns - 1);
+  const top = Math.floor(z);
+  const bottom = Math.min(top + 1, rows - 1);
+  const a = THREE.MathUtils.lerp(
+    values[top * columns + left] ?? 0,
+    values[top * columns + right] ?? 0,
+    x - left,
+  );
+  const b = THREE.MathUtils.lerp(
+    values[bottom * columns + left] ?? 0,
+    values[bottom * columns + right] ?? 0,
+    x - left,
+  );
+  return THREE.MathUtils.lerp(a, b, z - top);
 }
 
 /** Smooth value noise in 0..1 over a unit lattice (deterministic, no state). */

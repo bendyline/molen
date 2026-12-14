@@ -170,7 +170,7 @@ fields in rows, altostratus as a grey sheet with the sun a blurred glow, cirrus 
 along the wind, cirrocumulus as fine ripples, cirrostratus as a milky veil. Clouds drift with the
 mean wind, cumulus slowly boil, high layers ride faster, and all of them occlude celestial bodies,
 tint through dusk and night and take the scene's haze (less of it looking up). Fog with a `fogTop`
-fogs only the stretch of each view below the top (WebGL). Under mature convective cells with
+fogs only the stretch of each surface view below the top on both backends. Under mature convective cells with
 precipitation, or with `clouds.virga`, soft curtains of rain or virga hang from the base, leaning
 downwind; `viewer.renderer.setCloudPeaks([{ x, z, height }])` names summits (absolute world
 coordinates) that cap clouds stand over while `clouds.caps` is above 0. Rain and snow share a
@@ -201,9 +201,12 @@ shells around a camera inside it, so nearer geometry hides it through the ordina
 each middle or high layer one more, and precipitation one. The noise is generated once per page, a
 few milliseconds per frame, and the clouds appear when it is ready (about a second); sunny startup
 generates no cloud noise and allocates no particle batch. Animation follows simulation time
-independently of a sky-time preview override, so pauses and captures remain repeatable. On
-WebGPU the main layer, middle and high layers and shadows are drawn by the earlier model: a cloud
-volume shaped by the weather map alone, and baked sheets.
+independently of a sky-time preview override, so pauses and captures remain repeatable.
+Both backends draw the same volume and wind-aligned sheets. Scattered cumulus fade out after
+several cells, with a wider radius when viewed from well above or below. A storm keeps its long
+view. The layer remains in the simulation beyond that visual limit. WebGPU shadows sample a
+bilinear 64² copy of the cell field, one level coarser than WebGL. The main rays on both backends
+run at drawing-buffer resolution and retain no history from earlier frames.
 
 On WebGL, cloud shadows reach a lit material through three's lighting chunks. A material that
 installs its own `onBeforeCompile` keeps them by calling the prototype's first:

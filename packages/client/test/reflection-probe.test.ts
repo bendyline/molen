@@ -163,6 +163,11 @@ describe('reflection probe', () => {
     probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
     for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
     expect(renderer.draws.map((draw) => draw.face)).toEqual([0, 1, 2, 3, 4, 5]);
+    const reference = new THREE.CubeCamera(0.5, 350, new THREE.WebGLCubeRenderTarget(1));
+    expect((renderer.draws[0]?.camera as THREE.PerspectiveCamera).fov).toBe(
+      (reference.children[0] as THREE.PerspectiveCamera).fov,
+    );
+    reference.renderTarget.dispose();
     expect(driver.filter).toHaveBeenCalledTimes(1);
     expect(driver.filter).toHaveBeenCalledWith(cube.texture);
     for (const draw of renderer.draws) {
@@ -216,6 +221,28 @@ describe('reflection probe', () => {
     expect(renderer.draws).toHaveLength(12);
     probe.capture(finished + 0.3, view);
     expect(renderer.draws).toHaveLength(13);
+  });
+
+  it('publishes the fastest changing faces freshest, and restarts across a jump', () => {
+    const { probe, renderer, subject, view, materials } = setup();
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let i = 0; i < 21; i++) probe.capture(i / 60, view);
+    subject.position.z += 10;
+    subject.updateMatrixWorld(true);
+    for (let i = 0; i < 21; i++) probe.capture(1 + i / 60, view);
+    expect(renderer.draws.slice(-6).map((d) => d.face)).toEqual([2, 4, 5, 3, 0, 1]);
+    expect(probe.info.refreshes).toBe(2);
+    subject.position.x += 10;
+    subject.updateMatrixWorld(true);
+    probe.capture(2, view);
+    subject.position.x += 1000;
+    subject.updateMatrixWorld(true);
+    probe.capture(2.01, view);
+    expect(materials.metal.envMap).toBeNull();
+    for (let i = 1; i <= 20; i++) probe.capture(2.01 + i / 60, view);
+    expect(renderer.draws.slice(-6).map((d) => d.face)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(probe.info.refreshes).toBe(3);
+    expect(materials.metal.envMap).not.toBeNull();
   });
 
   it('hands the materials back when the subject changes or goes', () => {

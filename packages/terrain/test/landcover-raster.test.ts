@@ -5,6 +5,7 @@ import {
   landcoverCanopyTint,
   landcoverRoofPick,
   paintLandcoverFeatures,
+  rasterCover,
   TERRAIN_FAR_ROOF_COLORS,
 } from '../src/landcover-raster';
 import type { TerrainBuildingFeature } from '../src/semantic-types';
@@ -118,6 +119,23 @@ describe('far land cover features', () => {
 });
 
 describe('far canopy', () => {
+  it('blends measured crowns across coarse grid cells with no residual tint at zero cover', () => {
+    const coverage = {
+      source: 'test',
+      year: 2026,
+      columns: 2,
+      rows: 2,
+      box: [0, 0, 1, 1] as [number, number, number, number],
+      values: [0, 0.25, 0.75, 1],
+    };
+    expect(rasterCover(coverage, 0.5, 0.5)).toBeCloseTo(0.5);
+    expect(rasterCover(coverage, -1, 0)).toBe(0);
+    expect(rasterCover(coverage, 1, 1)).toBe(1);
+    const tint = landcoverCanopyTint({ canopy: { minDepth: 3, color: '#000000' } }, 3, 200);
+    expect(tint?.(new THREE.Color(1, 1, 1), 0, 0, 0).r).toBe(1);
+    expect(tint?.(new THREE.Color(1, 1, 1), 0, 0, 0.7).r).toBeCloseTo(0.3);
+  });
+
   it('keeps the mean crown cover when even broad clumps become subpixel', () => {
     const tint = landcoverCanopyTint(
       { canopy: { minDepth: 3, cover: 0.6, color: '#000000' } },

@@ -267,8 +267,9 @@ function moulding(
   depth: number,
   surface: WallSurface,
   out: MeshBufferBuilder,
+  foot?: RGB,
 ): void {
-  wallQuad(edge, depth, s0, s1, y0, y1, metricUv(s0, s1, y0, y1), surface, out);
+  wallQuad(edge, depth, s0, s1, y0, y1, metricUv(s0, s1, y0, y1), surface, out, foot);
   const p = (s: number, y: number, d: number): Vec3 => [
     edge.a[0] + edge.dir[0] * s + edge.normal[0] * d,
     y,
@@ -284,7 +285,9 @@ function moulding(
       [p(s0, y, 0), p(s1, y, 0), p(s1, y, depth), p(s0, y, depth)],
       [0, sign, 0],
       metricUv(s0, s1, 0, depth),
-      sign < 0 ? recessed(surface.color, 0.68) : surface.color,
+      // Vertices 0/1 meet the wall, 2/3 face open sky.
+      recessed(surface.color, sign < 0 ? 0.52 : 0.8),
+      sign < 0 ? recessed(surface.color, 0.78) : surface.color,
     );
 }
 
@@ -327,6 +330,7 @@ function windowFrame(
       [p(s, y0, 0), p(s, y1, 0), p(s, y1, depth), p(s, y0, depth)],
       [edge.dir[0] * sign, 0, edge.dir[1] * sign],
       metricUv(0, depth, y0, y1),
+      recessed(reveal, 0.76),
       reveal,
     );
   out.addQuad(
@@ -335,7 +339,8 @@ function windowFrame(
     [p(s0, y1, 0), p(s1, y1, 0), p(s1, y1, depth), p(s0, y1, depth)],
     [0, -1, 0],
     metricUv(s0, s1, 0, depth),
-    recessed(reveal, 0.8),
+    recessed(reveal, 0.62),
+    recessed(reveal, 0.88),
   );
   if (!door)
     out.addQuad(
@@ -349,6 +354,7 @@ function windowFrame(
       ],
       [0, 1, 0],
       metricUv(s0, s1, 0, depth + 0.06),
+      recessed(surface.color, 0.76),
       surface.color,
     );
 }
@@ -625,7 +631,17 @@ function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stat
     edge.top - y > bands.baseHeight + 0.5
   ) {
     const foot = { ...input.trim, color: recessed(input.trim.color, 0.79) };
-    moulding(edge, 0, edge.length, y, y + bands.baseHeight, 0.09, foot, out);
+    moulding(
+      edge,
+      0,
+      edge.length,
+      y,
+      y + bands.baseHeight,
+      0.09,
+      foot,
+      out,
+      recessed(foot.color, 0.72),
+    );
     stats.bands++;
   }
   if (bands.floorLines) {

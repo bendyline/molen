@@ -19,8 +19,7 @@
 // the warmth applied to it. The uniforms are one shared object: `writeHaze` once a frame updates
 // every program.
 //
-// WebGPU is not covered here: node materials build fog from the scene's `Fog` alone, and keep the
-// linear curve (see docs-src/guide/sky.md, "Haze").
+// WebGPU reads the same uniforms in webgpu-haze.ts, before tone mapping.
 //
 // Related: renderer.ts (`setHaze`, the per-frame write), weather/clouds.ts (the cloud deck's own
 // copy of the same curve), packages/earth/src/client/atmosphere.ts (the Earth view's settings).

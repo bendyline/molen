@@ -1,7 +1,7 @@
 // Volumetric cloud deck shared by both graphics backends: the cloud model (types, quality
 // levels, uniform values computed on the CPU each frame), the textures it samples, the proxy
 // geometry it is drawn on and the WebGL material. The WebGPU material builds the same model
-// from TSL nodes in three/webgpu-clouds.ts, reading these same uniform objects.
+// in three/webgpu-cloud-volume.ts, reading these same uniform objects.
 //
 // The deck is ray-marched through a slab between the cloud base and top. It is drawn on proxy
 // geometry where a view ray first enters the slab (a camera-centred plane at the base from
@@ -140,7 +140,7 @@ const TYPES: Record<CloudType, TypeShape> = {
     detailErosion: 0.1,
     shapeTile: 4500,
   },
-  // v1 (WebGPU until it is ported) draws nimbostratus as a deep, even stratus.
+  // The reference v1 material draws nimbostratus as a deep, even stratus.
   nimbostratus: {
     mix: [0.5, 0, 0.5, 0],
     frequency: 0.5,
@@ -170,7 +170,7 @@ const TYPES: Record<CloudType, TypeShape> = {
 };
 
 /**
- * The v2 volume per type (WebGL): an undisplaced body over the footprints, a dome whose shoulder
+ * The v2 volume per type: an undisplaced body over the footprints, a dome whose shoulder
  * radius is `aspect` times the column's height, cut flat at the base, then displaced by the shape
  * noise. See CLOUDS-V2.md, "Density".
  */
@@ -350,8 +350,8 @@ function hash(seed: number, salt: number): number {
 export class CloudTextures {
   readonly weather: THREE.DataTexture;
   /**
-   * The weather map at a sixteenth of its texels (about 250 m each at the default scale), for
-   * cloud shadows: plain bilinear filtering of it gives their soft edges with one lookup.
+   * A permanently bound, filtered level of the cell field for WebGPU shadow receivers.
+   * Its half floats preserve negative distances outside a convective footprint.
    */
   readonly shadow: THREE.DataTexture;
   readonly shape: THREE.Data3DTexture;
@@ -359,7 +359,7 @@ export class CloudTextures {
   /** Cirrus RGBA; its alpha is rewritten for each coverage (see WeatherVisual). */
   readonly cirrus: THREE.DataTexture;
   /**
-   * The v2 volume's map (WebGL): for convective types the cell field (R distance, G top, B the
+   * The v2 volume's map: for convective types the cell field (R distance, G top, B the
    * stratiform field, A stage; see noise.ts `cellMap`), for layer types the v1 weather map.
    */
   readonly cells: THREE.DataTexture;
@@ -393,9 +393,11 @@ export class CloudTextures {
     this.weather.name = 'molen:cloud-weather';
     const shadowSize = CLOUD_WEATHER_SIZE / 4;
     this.shadow = new THREE.DataTexture(
-      new Uint8Array(shadowSize ** 2 * 4),
+      new Uint16Array(shadowSize ** 2 * 4),
       shadowSize,
       shadowSize,
+      THREE.RGBAFormat,
+      THREE.HalfFloatType,
     );
     this.shadow.wrapS = this.shadow.wrapT = THREE.RepeatWrapping;
     this.shadow.magFilter = this.shadow.minFilter = THREE.LinearFilter;
@@ -481,6 +483,9 @@ export class CloudTextures {
     };
     this.cells.mipmaps = levels as unknown as THREE.CompressedTextureMipmap[];
     this.cells.needsUpdate = true;
+    // The level's backing store is shared. Only the GPU copy is additional (32 KiB).
+    this.shadow.image.data = levels[2]?.data as Uint16Array;
+    this.shadow.needsUpdate = true;
     this.cellsHeld = count;
     return true;
   }
@@ -496,8 +501,6 @@ export class CloudTextures {
         if (texture === this.weather) {
           const levels = mipChain(this.noise.weather, CLOUD_WEATHER_SIZE);
           this.weather.mipmaps = levels as unknown as THREE.CompressedTextureMipmap[];
-          (this.shadow.image.data as Uint8Array).set(levels[2]?.data as Uint8Array);
-          this.shadow.needsUpdate = true;
           this.stratiformSlope = medianSlope(this.noise.weather, CLOUD_WEATHER_SIZE, 2);
         }
         if (texture === this.shape)
@@ -676,11 +679,11 @@ export class CloudUniforms {
   /** Fog color, and how far haze also fades a cloud out (see setFog). */
   readonly fogColor: THREE.Vector4 = new THREE.Vector4();
   /**
-   * The renderer's aerial perspective (three/haze.ts) for the WebGL deck: density, 1 / scale
+   * The renderer's aerial perspective (three/haze.ts) for both decks, with density, 1 / scale
    * height, the camera's height, and 1 when on. Combined with `fog` as ground is: the stronger wins.
    */
   readonly haze: THREE.Vector4 = new THREE.Vector4();
-  // v2 volume (WebGL; see VOLUME and the march in cloud-volume.ts).
+  // v2 volume (see VOLUME and the marches in cloud-volume.ts and webgpu-cloud-volume.ts).
   /** Map repeats per meter, wrapped map offset, and twice the angle of one pixel (radians). */
   readonly map: THREE.Vector4 = new THREE.Vector4();
   /**
@@ -702,20 +705,20 @@ export class CloudUniforms {
   readonly round: THREE.Vector4 = new THREE.Vector4(0, 1, 1, 0);
   /** Billow noise repeats per meter and wrapped offset, in texture units (v2's own scale). */
   readonly billow: THREE.Vector4 = new THREE.Vector4();
-  /** The v2 volume's iterations (x); the rest spare. */
+  /** Iterations (x), radius of the fair-weather fade at the layer in metres (y, 0 off). */
   readonly volumeMarch: THREE.Vector4 = new THREE.Vector4();
   /** Phases (0–1) of the three slow coverage waves at the rendered origin. */
   readonly waves: THREE.Vector4 = new THREE.Vector4();
   /** Anvil: start height fraction, spread (m), downwind shift at full spread (m, X and Z). */
   readonly anvil: THREE.Vector4 = new THREE.Vector4();
   /** Crease shading floor, sun gain, liquid water at the base (fraction of the top's), ground light. */
-  readonly scatter: THREE.Vector4 = new THREE.Vector4(0.6, 1, 0.35, 0.8);
+  readonly scatter: THREE.Vector4 = new THREE.Vector4(0.62, 0.92, 0.35, 0.85);
   /**
    * Exposure of the cloud's light (the light budget's adaptation, for a camera under the layer),
    * weight of the sunlight diffused down through a column, the light's height (its sine), and
    * how the light toward the sun is found (QualitySettings.volumeLight).
    */
-  readonly lighting: THREE.Vector4 = new THREE.Vector4(1, 0.25, 1, 0);
+  readonly lighting: THREE.Vector4 = new THREE.Vector4(1, 0.16, 1, 0);
   /** Convective cells per tile for the current type (0 for layer clouds). */
   cells = 0;
   /** Shadow opacity of a fully cloudy column: -ln of the sunlight it lets through. */
@@ -901,6 +904,12 @@ export class CloudUniforms {
     // A deep layer (towering cumulonimbus) needs somewhat more iterations, up to half again.
     const deep = Math.min(1.5, Math.max(1, Math.sqrt(clouds.thickness / 1200)));
     this.volumeMarch.x = Math.min(CLOUD_MAX_STEPS, Math.round(settings.volumeSteps * deep));
+    // Past a few cells an unresolved cumulus edge breaks into horizontal terraces.
+    // Both shaders extend this radius by three times the distance to the layer.
+    this.volumeMarch.y =
+      clouds.type === 'cumulus'
+        ? Math.min(MAX_PATH, Math.max(6000, 11 * clouds.thickness, (4 * tile) / this.cells))
+        : 0;
     this.displace.set(
       blend(shape.displacement, BROKEN.displacement),
       blend(shape.displacementCap, BROKEN.displacementCap),
