@@ -75,8 +75,11 @@
  * level; not the sea, whose ground is leveled whatever it is drawn at), and small ponds wholly
  * inside one tile (a few elevation samples across).
  * Bodies too large to read within nine tiles three levels up (large lakes, which the data holds
- * level), and every body in tiles more than two levels coarser than the finest feature tiles (a
- * distant view), take a level read from the tile's own piece by the same rules.
+ * level, and a city's canals joined to its harbour and river) take a level read the same way from
+ * their pieces in one coarse tile, the coarsest they were too large at, so every tile inside it
+ * agrees (`windowed`): read from each tile's own piece, Amsterdam's canals stood anywhere from 3 to
+ * 10 m, stepping at every tile seam. Every body in tiles more than two levels coarser than the
+ * finest feature tiles (a distant view) takes a level read from the tile's own piece.
  *
  * Related files: semantic-client.ts (`terrainWaterSurfaceHeight`, the water mesh),
  * package-semantic-client.ts (wires this into the feature tiles), road-grading.ts (the same
@@ -902,15 +905,20 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     if (id === undefined || address.level < sourceMaxLevel - COARSE_GAP) return own();
     // The body as the finest feature tiles have it, or a level up while it spans too many.
     let found: Body | undefined;
+    let largeAt: number | undefined;
     let level = sourceMaxLevel;
     for (; level >= Math.max(sourceMinLevel, sourceMaxLevel - MAX_CLIMB); level--) {
       const body = await bodyFrom(id, level, seed);
       if (body === undefined) break;
-      if (body === 'large') continue;
+      if (body === 'large') {
+        largeAt = level;
+        continue;
+      }
       found = body;
       break;
     }
-    if (found === undefined) return own();
+    if (found === undefined)
+      return (largeAt === undefined ? undefined : await windowed(id, seed, largeAt)) ?? own();
     const whole = found;
     const key = `${id}@${level}:${whole.bounds.map((v) => Math.round(v)).join(',')}`;
     const known = levels.get(key);
@@ -919,6 +927,60 @@ export function createTerrainWaterStages(options: TerrainWaterStagesOptions): Te
     void pending.then((stage) => {
       if (stage?.bank !== undefined && !disposed)
         fill(key, { stage, polygons: whole.polygons, bounds: whole.bounds });
+    });
+    void pending.then((value) => {
+      if (value === undefined && levels.get(key) === pending) levels.delete(key);
+    });
+    return remember(levels, key, pending, kept(512));
+  };
+
+  /**
+   * A body too large to stage whole (a city's canals joined to its harbour and river, a delta's
+   * waterways), read from its pieces in one coarse tile: the tile at `level` holding `seed`, the
+   * coarsest level the walk found the body too large at (its water read already). Every tile of
+   * the body inside that coarse tile reads the same level, from far more of it than one tile
+   * holds. Read from each tile's own piece instead, Amsterdam's canals, which Terrarium holds at
+   * anything from 3 to 10 m, stood at a different level in every tile near the camera: strips of
+   * water stepping up and down at each tile seam along and across them. Undefined when the coarse
+   * tile holds none of it.
+   */
+  const windowed = async (
+    id: string | number,
+    seed: readonly [number, number],
+    level: number,
+  ): Promise<TerrainWaterStage | undefined> => {
+    const size = terrainPyramidTileSize(pyramid, level);
+    const sx = Math.floor((seed[0] - pyramid.origin[0]) / size);
+    const sz = Math.floor((seed[1] - pyramid.origin[1]) / size);
+    const key = `${id}@${level}/${sx}/${sz}:window`;
+    const known = levels.get(key);
+    if (known) return remember(levels, key, known, kept(512));
+    const water = (await waterOf(level, sx, sz)) ?? [];
+    const polygons = water.filter((feature) => feature.id === id).flatMap((f) => f.polygons);
+    if (polygons.length === 0) return undefined;
+    const others = water.filter((feature) => feature.id !== id).flatMap((f) => f.polygons);
+    const west = pyramid.origin[0] + sx * size,
+      north = pyramid.origin[1] + sz * size;
+    const bounds: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const { bounds: b } of polygons) {
+      bounds[0] = Math.min(bounds[0], b[0]);
+      bounds[1] = Math.min(bounds[1], b[1]);
+      bounds[2] = Math.max(bounds[2], b[2]);
+      bounds[3] = Math.max(bounds[3], b[3]);
+    }
+    bounds[0] = Math.max(bounds[0], west);
+    bounds[1] = Math.max(bounds[1], north);
+    bounds[2] = Math.min(bounds[2], west + size);
+    bounds[3] = Math.min(bounds[3], north + size);
+    const inset = size / 64;
+    const pending = measure(polygons, others, bounds, level, [
+      west + inset,
+      north + inset,
+      west + size - inset,
+      north + size - inset,
+    ]);
+    void pending.then((stage) => {
+      if (stage?.bank !== undefined && !disposed) fill(key, { stage, polygons, bounds });
     });
     void pending.then((value) => {
       if (value === undefined && levels.get(key) === pending) levels.delete(key);

@@ -249,7 +249,72 @@ describe('water stage rules', () => {
   });
 });
 
+/**
+ * A city's canals joined into one body too large to stage whole: a canal across the whole pyramid
+ * and one down from it, as feature `id` 11 at every level, clipped to each tile and its buffer.
+ */
+const CANALS = [
+  { west: 10.5, north: 800.5, east: 4085.5, south: 830.5 },
+  { west: 2000.5, north: 830.5, east: 2030.5, south: 4085.5 },
+];
+const inCanals = (x: number, z: number): boolean =>
+  CANALS.some((c) => x > c.west && x < c.east && z > c.north && z < c.south);
+function canalsFor(): TerrainPackageSemanticSource {
+  return {
+    async load(address) {
+      const tile = createEmptyTerrainSemanticTile();
+      const size = terrainPyramidTileSize(pyramid, address.level);
+      const buffer = size / 64;
+      const [ox, oz] = terrainPyramidTileOrigin(pyramid, address);
+      const polygons: TerrainSemanticPolygon[] = [];
+      for (const canal of CANALS) {
+        const west = Math.max(canal.west, ox - buffer);
+        const east = Math.min(canal.east, ox + size + buffer);
+        const north = Math.max(canal.north, oz - buffer);
+        const south = Math.min(canal.south, oz + size + buffer);
+        if (west >= east || north >= south) continue;
+        const u = (value: number): number => (value - ox) / size;
+        const v = (value: number): number => (value - oz) / size;
+        polygons.push({
+          outer: [
+            [u(west), v(north)],
+            [u(east), v(north)],
+            [u(east), v(south)],
+            [u(west), v(south)],
+          ],
+        });
+      }
+      if (polygons.length) tile.water = [{ id: 11, class: 'water', polygons }];
+      return tile;
+    },
+  };
+}
+
 describe('createTerrainWaterStages', () => {
+  it('gives the tiles of a body too large to stage whole the level of their coarse tile', async () => {
+    // The data under the canals rises eastward from 2 m to 8 m, as Terrarium holds Amsterdam's
+    // anywhere from 3 to 10 m: each tile's own piece read its own level, stepping at every seam.
+    const ground = (x: number, z: number): number => (inCanals(x, z) ? 2 + (6 * x) / 4096 : 12);
+    const features = canalsFor();
+    const stages = createTerrainWaterStages({
+      native: features,
+      tiles: features,
+      pyramid,
+      // The walk climbs from level 4 to 3; the canals span more than nine tiles at both.
+      sourceMinLevel: LEVEL - 1,
+      sourceMaxLevel: LEVEL,
+      heights: heightsFor(ground),
+    });
+    // Level-4 tiles 2 and 3 lie in level-3 tile 1; tile 4 in the next one east.
+    const [west, east, beyond] = await Promise.all([2, 3, 4].map((x) => stagedPolygon(stages, x)));
+    const level = terrainWaterStageOf(west)?.level as number;
+    expect(level).toBeGreaterThan(2.7);
+    expect(level).toBeLessThan(3.6);
+    expect(terrainWaterStageOf(east)?.level).toBe(level);
+    // The next coarse tile reads its own pieces, the canal's rise across it included.
+    expect(terrainWaterStageOf(beyond)?.level).toBeGreaterThan(level);
+  });
+
   it('gives every tile of a lake the level of the whole lake', async () => {
     // Each tile's own piece would read 36 m in the west tile and 55 m in the east one.
     const west = await stagedPolygon(stagesFor(domed), 3);
