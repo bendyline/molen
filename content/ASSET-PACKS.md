@@ -261,6 +261,12 @@ so split the build across jobs before it outgrows the limit.
 
 ## Change a model
 
+Once a change is ready, `pnpm content` brings everything that depends on it up to date in one
+command: it restores or builds the bundle as `pnpm assets:fetch` does, then reruns only the stale
+derived steps (entity metadata measured from models, aircraft liveries, type catalogs, livery
+preview sheets, structure indexes and catalogs). `pnpm all` runs it first. See CONVENTIONS.md
+"Derived content".
+
 ### Fast authoring loop
 
 Use the existing package builds until a generator dependency or runtime package changes.

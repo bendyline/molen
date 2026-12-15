@@ -155,6 +155,18 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   builds run on the Node major `asset-build.json` pins.
   Models share textures through material graphs (`extras.molenSurface`) rather than embedding
   copies. See [content/ASSET-PACKS.md](content/ASSET-PACKS.md).
+- **Derived content: `pnpm content`.** After a change to a model, a livery design, an entity
+  definition or other source data, `pnpm content` brings every committed file derived from it up
+  to date, in dependency order: the GLB bundle (`assets:fetch`, which builds what is unpublished),
+  the entity metadata measured from models (collision, lamps, flight and driving profiles),
+  aircraft liveries, the type catalogs, the livery preview sheets, the structure indexes, the
+  ecology, wildlife and atlas catalogs, and the sign fonts. Each step records the repository files
+  it read and wrote (`.artifacts/content/`) and is skipped while they are unchanged, so a run with
+  nothing to do costs about half a minute. `pnpm all` runs it first; `pnpm content:check` names the
+  stale steps without writing. The package builds and `verify` still run each step's `--check`; a
+  new generator of committed files with a `--check` belongs in the step list in
+  `scripts/content.mjs` too. Model review sheets (`model-sheet.mjs`) are local evidence under
+  `shots/` and stay out of it.
 - Generated script types: `molen-scripts.d.ts` + `tsconfig.json` beside a scripts directory come
   from `molen types gen` (scene + registry). Never edit them by hand — change the scene or the
   component schema and regenerate; `molen types gen --check` flags staleness and

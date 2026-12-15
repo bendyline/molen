@@ -243,7 +243,6 @@ const folds = [
     [2.324, 0.463, -0.98, 0.282, 0.235],
     [1.846, 1.005, -1.29, 0.263, 0.163],
     [1.338, 1.631, -1.47, 0.25, 0.171],
-    // biome-ignore lint/suspicious/noApproximativeNumericConstant: Sculpted section position in metres.
     [0.859, 2.303, -1.291, 0.216, 0.162],
     [0.307, 2.809, -1.063, 0.184, 0.159],
     [-0.269, 3.384, -0.568, 0.179, 0.118],

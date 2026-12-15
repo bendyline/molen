@@ -81,6 +81,37 @@ export function instrumentParts(api) {
     box(parent, name, [width, 0.026, 0.003], position, dial);
     text(parent, `${name}-print`, label, position[0], position[1], position[2] - 0.002, pixel);
   }
+  /** A flat triangle facing the pilot, one point along +Y (outward) or -Y (toward the hub). */
+  function pip(parent, name, circumradius, y, outward) {
+    const geometry = new T.CircleGeometry(circumradius, 3)
+      .rotateZ(outward ? Math.PI / 2 : -Math.PI / 2)
+      .rotateY(Math.PI);
+    return mesh(parent, name, geometry, paper, [0, y, 0]);
+  }
+  /** The sensitive altimeter's two slower hands, each its own pivot so it turns independently
+   * of the long 100 ft pointer (`needle-altimeter`): a short broad 1,000 ft hand
+   * (`needle-altimeter-thousands`) and a thin 10,000 ft hand with a triangle at the rim
+   * (`needle-altimeter-ten-thousands`). They stack behind the long pointer and its hub. */
+  function altimeterHands(instrument, r) {
+    const thousands = group(instrument, 'needle-altimeter-thousands', [0, 0, -0.0125]);
+    box(
+      thousands,
+      'altimeter-thousands-pointer',
+      [r * 0.075, r * 0.36, 0.002],
+      [0, r * 0.16, 0],
+      paper,
+    );
+    pip(thousands, 'altimeter-thousands-tip', r * 0.0433, r * 0.3617, true);
+    const tenThousands = group(instrument, 'needle-altimeter-ten-thousands', [0, 0, -0.0105]);
+    box(
+      tenThousands,
+      'altimeter-ten-thousands-pointer',
+      [r * 0.014, r * 0.8, 0.0015],
+      [0, r * 0.4, 0],
+      paper,
+    );
+    pip(tenThousands, 'altimeter-ten-thousands-tip', r * 0.06, r * 0.83, false);
+  }
   function gauge(parent, spec) {
     const {
       id,
@@ -222,9 +253,12 @@ export function instrumentParts(api) {
         ? 0
         : (spec.angle ?? -0.65);
       box(needle, `${id}-pointer`, [r * 0.035, r * 0.79, 0.002], [0, r * 0.29, 0], paper);
-      box(needle, `${id}-counterweight`, [r * 0.07, r * 0.23, 0.002], [0, -r * 0.17, 0], paper);
+      // The altimeter's broad counterweight read as a fourth hand; its pointer keeps a slim tail.
+      if (id !== 'altimeter')
+        box(needle, `${id}-counterweight`, [r * 0.07, r * 0.23, 0.002], [0, -r * 0.17, 0], paper);
       sphere(needle, `${id}-hub`, [r * 0.085, r * 0.085, 0.003], [0, 0, -0.002], bezel);
-      if (id === 'altimeter' || spec.dual) {
+      if (id === 'altimeter') altimeterHands(instrument, r);
+      else if (spec.dual) {
         const second = group(needle, `${id}-second-hand`);
         second.rotation.z = 1.3;
         box(

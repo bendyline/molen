@@ -802,7 +802,9 @@ export function earthFixedFarShadow(
   quality: EarthFixedQuality,
   offline: boolean,
 ): { radius: number; mapSize: number } | undefined {
-  return quality === 'cinema' || (offline && quality === 'ultra') ? EARTH_WIDE_FAR_SHADOW : undefined;
+  return quality === 'cinema' || (offline && quality === 'ultra')
+    ? EARTH_WIDE_FAR_SHADOW
+    : undefined;
 }
 
 /**

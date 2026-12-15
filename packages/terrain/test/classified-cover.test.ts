@@ -185,9 +185,9 @@ describe('classified cover beneath unmapped ground', () => {
     expect(fill.map((f) => f.class)).toEqual(['forest']);
     expect(maxU(fill[0])).toBeCloseTo(13 / 16);
     // In the last column every cell is nearer the town.
-    expect(terrainClassifiedFillFor(prepared, { level: 9, x: 43, z: 80 }, [], { reach: 1 })).toEqual(
-      [],
-    );
+    expect(
+      terrainClassifiedFillFor(prepared, { level: 9, x: 43, z: 80 }, [], { reach: 1 }),
+    ).toEqual([]);
   });
 
   it('fills beneath the clipped cover in the enricher unless turned off', async () => {

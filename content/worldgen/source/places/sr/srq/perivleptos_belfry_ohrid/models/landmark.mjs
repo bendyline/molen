@@ -140,7 +140,6 @@ function shaft(out, level) {
     if (level > 1)
       for (const left of [0.02, f.length - 0.32])
         for (let j = 0; j < 17; j++) {
-          // biome-ignore lint/suspicious/noApproximativeNumericConstant: masonry course spacing in metres.
           const y = 0.92 + j * 0.434;
           const len = 0.28 + ((j * 7 + i * 3) % 4) * 0.033;
           band(

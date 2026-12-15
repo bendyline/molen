@@ -18,7 +18,9 @@
  * Options: --views=q3f,q3r,side,front,rear,top,clay,far,claySide (default all but claySide),
  * --tile=420x280, --cols=4 (views per line), --grid=N (family sheets: N models per line),
  * --out=shots/model-sheets (ignored by Git), --gpu (hardware GPU instead of SwiftShader).
- * --signals=gear:0.4,canopy:1 poses the model's actual runtime signal bindings.
+ * --signals=gear:0.4,canopy:1 poses the model's actual runtime signal bindings: its exterior
+ * articulation and its cockpit's gauges and controls (visual.interior), in runtime units, e.g.
+ * --signals=altitude:1219.2,airspeed:90 (meters, m/s). Pair with --operator or --cameras.
  * --runtime loads each --ids bundle's imported asset instead of its source GLB.
  * --operator shows left, entry, instruments and right from each vehicle's authored eye.
  * Combine with --views=... to include exterior views on the same sheet.
@@ -150,7 +152,16 @@ async function bundle(slug) {
       components.aircraft?.spec.pilotEye ??
       components.vehicle?.spec.driverEye ??
       components.boat?.spec.driverEye;
-    return { slug, category, label: manifest.title ?? slug, glb, dims, articulation, eye };
+    return {
+      slug,
+      category,
+      label: manifest.title ?? slug,
+      glb,
+      dims,
+      articulation,
+      interior: visual?.interior,
+      eye,
+    };
   }
   throw new Error(`No source bundle named ${slug}`);
 }
@@ -333,6 +344,7 @@ try {
         label: row.label + (signalValues ? ` [${arg('signals')}]` : ''),
         dims: row.dims,
         articulation: row.articulation,
+        interior: row.interior,
         signals: signalValues,
         water: row.category === 'watercraft',
         cameras,
