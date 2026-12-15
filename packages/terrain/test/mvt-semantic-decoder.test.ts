@@ -846,3 +846,63 @@ it('preserves windmill and named structure identity without copying arbitrary ma
     bridge: true,
   });
 });
+
+it('reads Protomaps level counts back out of zoom-15 heights, keeping the height', () => {
+  const square = (x: number): TestPoint[] => [
+    { x, y: 100 },
+    { x: x + 200, y: 100 },
+    { x: x + 200, y: 300 },
+    { x, y: 300 },
+  ];
+  const building = (id: number, properties: Record<string, string | number>): TestFeature => ({
+    id,
+    type: 3,
+    properties: { kind: 'building', ...properties },
+    geometry: [square(id * 250)],
+  });
+  const bytes = encodeTile([
+    {
+      name: 'buildings',
+      features: [
+        building(1, { height: 8 }),
+        building(2, { height: 5 }),
+        building(3, { height: 98 }),
+        // Not the basemap's shape: a measurement, or past the last count read back.
+        building(4, { height: 9.5 }),
+        building(5, { height: 101 }),
+        building(6, { height: 2 }),
+        // A part and a raised piece keep what the map says.
+        building(7, { kind: 'building_part', height: 11, min_height: 5 }),
+        building(8, { height: 11, min_height: 3 }),
+      ],
+    },
+  ]);
+  const decode = (level: number, scale = 1) =>
+    createProtomapsTerrainMvtDecoder({ linearUnitScale: scale }).decode(bytes, {
+      address: { level, x: 0, z: 0 },
+      encoding: 'mvt',
+      content: 'features',
+      layers: ['building'],
+    });
+  const fine = decode(15);
+  const read = (id: number) => fine.buildings.find((feature) => feature.id === id);
+  expect(fine.buildingsGeneralized).toBeUndefined();
+  expect(read(1)).toMatchObject({
+    height: 8,
+    levels: 2,
+    tags: { 'molen:levels-from-height': 'protomaps' },
+  });
+  expect(read(2)).toMatchObject({ height: 5, levels: 1 });
+  expect(read(3)).toMatchObject({ height: 98, levels: 32 });
+  for (const id of [4, 5, 6, 7, 8]) {
+    expect(read(id)?.levels).toBeUndefined();
+    expect(read(id)?.tags).toBeUndefined();
+  }
+  // A package in other units: the basemap's meters are read before they are scaled.
+  const scaled = decode(15, 2).buildings.find((feature) => feature.id === 1);
+  expect(scaled).toMatchObject({ height: 16, levels: 2 });
+  // Coarser tiles round their heights: nothing is read back.
+  const coarse = decode(14);
+  expect(coarse.buildingsGeneralized).toBe(true);
+  expect(coarse.buildings.every((feature) => feature.levels === undefined)).toBe(true);
+});

@@ -606,8 +606,10 @@ export {
   loadSoundscapeCatalog,
   type SoundscapeContext,
   type SoundscapeEntry,
+  type SoundscapeSettlement,
   selectSoundscape,
   soundscapeLevel,
+  soundscapeSettlement,
 } from './client/soundscape-catalog';
 export {
   type EarthDirectedPoint,

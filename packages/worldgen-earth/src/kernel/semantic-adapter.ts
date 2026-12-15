@@ -9,6 +9,7 @@ import {
   polygonArea,
   polygonBounds,
   roadWidth,
+  TERRAIN_LEVELS_FROM_HEIGHT_TAG,
   type TerrainBuildingFeature,
   type TerrainSemanticPolygon,
   type TerrainSemanticTile,
@@ -744,18 +745,25 @@ export function semanticTileToBatch(
       // A cut piece's edges are not the source's; it has seams and a flat roof instead.
       const walls = decision.mode === 'clipped' ? undefined : partyWalls.get(piece);
       const areaM2 = polygonArea(polygon) * size * size;
+      // A storey count read back out of the height (TERRAIN_LEVELS_FROM_HEIGHT_TAG): a shaft's
+      // and a tower's stages are still tiered by their height, as when the count was unknown.
+      const recovered = feature.tags?.[TERRAIN_LEVELS_FROM_HEIGHT_TAG] !== undefined;
+      let levelsFromHeight = recovered && request.levels !== undefined;
       // A mapped height on a sliver of ground is a tower: tiers of openings, not floors of flats.
       if (
         !host &&
         feature.height !== undefined &&
-        feature.levels === undefined &&
+        (feature.levels === undefined || recovered) &&
         feature.class !== 'building_part' &&
         piece.remainder === undefined &&
         piece.groundPolygon === undefined &&
         (feature.minHeight ?? 0) === 0
       ) {
         const tiers = shaftLevels(feature.height, areaM2);
-        if (tiers !== undefined) request.levels = tiers;
+        if (tiers !== undefined) {
+          request.levels = tiers;
+          levelsFromHeight = false;
+        }
       }
       const attached = isAttached(walls, areaM2);
       if (walls !== undefined) {
@@ -866,6 +874,7 @@ export function semanticTileToBatch(
           request,
           area: areaM2,
           ...(worship && use?.detail !== undefined ? { religion: use.detail } : {}),
+          ...(levelsFromHeight ? { levelsFromHeight } : {}),
         });
     }
     // A tower's stages and a church's parts are each one building (building-stacks.ts).

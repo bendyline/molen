@@ -746,5 +746,13 @@ export function gardenComposition(name) {
       ...lists,
       yardTrees: [['arborvitae', 2], 'dogwood', 'purple_plum', 'laurel_screen', 'mugo'],
     };
+  // The Sonoran desert's yards (Yuma, Phoenix, Tucson) grow citrus and olive, not the Italian
+  // cypress of the desert zone's list: no conifer stands in them.
+  if (name === 'sonoran')
+    return {
+      zone,
+      ...lists,
+      yardTrees: [['citrus', 2], 'olive', 'crape_myrtle', 'clipped_hedge'],
+    };
   return { zone, ...lists };
 }

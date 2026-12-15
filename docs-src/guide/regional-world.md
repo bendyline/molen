@@ -484,6 +484,13 @@ to five in the North American Northeast. The upper figure is also the most the E
 lets any unmeasured building of the region be guessed at; see
 [how tall an unmeasured building is](worldgen.md#how-tall-an-unmeasured-building-is).
 
+The US Southwest is built low: its ranch houses are one storey and only some (about one in six,
+one in three of the largest) have a second; its strip shops and untyped buildings are one storey
+with a few of two, its duplexes one or two and its garden apartments two, a block in six three.
+Nothing unmeasured there is guessed over three storeys, and one invented house in eight has a
+second storey (three in ten elsewhere). Before this, Yuma's 4th Avenue drew half its houses and
+shops with two floors and its apartment blocks with up to five.
+
 A building is its region's before it is anything else. The basemap does not keep a building's
 type, and most towns have no land-use polygon, so each profile ends in rules for footprints
 that are neither typed nor on labelled land: small ones are the family's houses, ones that share

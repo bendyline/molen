@@ -34,8 +34,9 @@
     },
     {
       "type": "navigate",
-      "note": "The same view with the Box sample where the courtyard block stands, given in the page address: it is in place before the first tile is built.",
-      "path": "/?synthetic=1&lineup=1&mode=human&quality=economy&freeze=1&hud=0&style=none&lat=47.62134000&lon=-122.01290236&alt=373&yaw=-1.5708&pitch=-0.95&date=2026-11-11T20:00:00Z&override=box&overrideAt=47.62170200,-122.01290236"
+      "note": "The same view with the Box sample where the courtyard block stands, given in the page address: it is in place before the first tile is built. The new page commits only once the old one lets go, after the frame it is drawing, so this waits as long as a screenshot may: on CI the 30 s default once ran out.",
+      "path": "/?synthetic=1&lineup=1&mode=human&quality=economy&freeze=1&hud=0&style=none&lat=47.62134000&lon=-122.01290236&alt=373&yaw=-1.5708&pitch=-0.95&date=2026-11-11T20:00:00Z&override=box&overrideAt=47.62170200,-122.01290236",
+      "timeoutMs": 120000
     },
     {
       "type": "wait-for-stable",

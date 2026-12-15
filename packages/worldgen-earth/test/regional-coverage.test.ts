@@ -289,8 +289,9 @@ describe('shipped global ecological coverage', () => {
     if (!palm) throw new Error('Missing coconut palm');
     expect(result[0]?.model).toBe(palm.id);
     expect(result[0]?.scale).toEqual([9 / palm.width, 18 / palm.height, 9 / palm.width]);
-    expect(result[1]?.model?.replace(/\.(spreading|slender)$/, '')).toBe(
-      'molen.ecology.plant.mesquite',
+    // An unknown tree is one of the Sonoran parks' own: fan palm, mesquite or date palm.
+    expect(result[1]?.model?.replace(/\.(spreading|slender)$/, '')).toMatch(
+      /^molen\.ecology\.plant\.(fan_palm|mesquite|date_palm)$/,
     );
     expect(result[2]?.model).toBe('builtin:tree.mapped.needleleaf');
     expect(result[2]?.scale).toEqual([5, 12, 5]);
@@ -394,6 +395,36 @@ describe('shipped global ecological coverage', () => {
       }
     }
     expect(library.select({}).scatter).toBeUndefined();
+  });
+
+  it('grows no conifer in Sonoran towns, leads their planted trees with palms and plants streets sparsely', () => {
+    for (const [name, lon, lat] of [
+      ['Yuma', -114.62, 32.7],
+      ['Tucson', -111.05, 32.25],
+    ] as const) {
+      const ecoregion = geography.at(lon, lat);
+      if (ecoregion === undefined) throw new Error(`No geography at ${name}`);
+      const scatter = library.select({ ecoregion }).scatter;
+      expect(scatter?.id, name).toBe('molen.ecology.scatter.sonoran');
+      const rules = scatter?.rules ?? [];
+      // Neither the yards' pines nor the desert zone's Italian cypress: the low desert grows none.
+      const conifers = rules
+        .flatMap((rule) => rule.populations)
+        .flatMap((p) => [p.model, ...(p.variants ?? []).map((variant) => variant.model)])
+        .filter((model) => library.plants[model]?.family === 'conifer');
+      expect(conifers, name).toEqual([]);
+      // Parks (and so the planted rows of streets) and yards: palms more than half the trees.
+      for (const id of ['park', 'home_canopy']) {
+        const populations = rules.find((rule) => rule.id === id)?.populations ?? [];
+        const total = populations.reduce((sum, p) => sum + p.weight, 0);
+        const palms = populations
+          .filter((p) => library.plants[p.model]?.family === 'palm')
+          .reduce((sum, p) => sum + p.weight, 0);
+        expect(palms / total, `${name} ${id}`).toBeGreaterThan(0.5);
+      }
+      // About half the default street tree plan's trees.
+      expect(scatter?.streetTrees, name).toEqual({ rowTrees: 0.55, yardTrees: 0.5 });
+    }
   });
 
   it('plants clustered groves on open ground in temperate and wet habitats, never in deserts', () => {

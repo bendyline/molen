@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import {
   createEmptyTerrainSemanticTile,
+  TERRAIN_LEVELS_FROM_HEIGHT_TAG,
   type TerrainBuildingFeature,
   type TerrainSemanticPoint,
   type TerrainSemanticTile,
@@ -256,6 +257,46 @@ describe('a building is its region’s before it is anything else', () => {
     expect(pencil?.levels).toBeUndefined();
     // A level count the map gives is the building's own.
     expect(surveyed?.levels).toBe(30);
+  });
+
+  it('draws storeys read back out of a basemap height as its floors, a shaft still as tiers', () => {
+    const recovered = { [TERRAIN_LEVELS_FROM_HEIGHT_TAG]: 'protomaps' };
+    const floorsOf = (regionId: string, extra: Partial<TerrainBuildingFeature>) => {
+      const tile = createEmptyTerrainSemanticTile();
+      tile.buildings = [building(1, rect(100, 100, 12, 10), extra)];
+      const built = adapt(tile, regionId)[0];
+      if (!built) throw new Error('no building');
+      const style = pack.archstyles[built.style as string];
+      if (!style) throw new Error(`no style ${built.style}`);
+      const result = generateBuilding(
+        {
+          request: built,
+          style,
+          pack: { name: 'test', version: '1' },
+          ground: FLAT_GROUND,
+          tier: 0,
+        },
+        new MeshBufferBuilder(),
+      );
+      return { request: built, floors: result.recipe?.floors ?? 0 };
+    };
+    // Two and three mapped levels, as the basemap writes them (8 and 11 m): the height alone
+    // read as 3 and 4 of the Southwest's floors.
+    for (const [height, levels] of [
+      [8, 2],
+      [11, 3],
+    ] as const)
+      for (const regionId of ['us.southwest', 'us.pnw', 'library.britain']) {
+        const drawn = floorsOf(regionId, { height, levels, tags: recovered });
+        expect(drawn.request).toMatchObject({ height, levels });
+        expect(drawn.floors, `${regionId} ${height} m`).toBe(levels);
+      }
+    // A sliver as tall is tiered by its height, as when the count was unknown.
+    const tile = createEmptyTerrainSemanticTile();
+    tile.buildings = [
+      building(1, rect(100, 100, 4.6, 4.6), { height: 98, levels: 32, tags: recovered }),
+    ];
+    expect(adapt(tile, 'it.central')[0]).toMatchObject({ height: 98, levels: 9 });
   });
 });
 

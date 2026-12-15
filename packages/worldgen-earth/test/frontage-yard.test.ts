@@ -108,8 +108,10 @@ describe('inferred driveways and yards', () => {
     const b = inferBuildingFootprints(tile, geom, { seed: 9, density: 0.4 });
     expect(b.length).toBeGreaterThan(5);
     for (const home of b) expect(home).toEqual(a.find((f) => f.id === home.id));
+    // Decoration only: the style's own street pattern (`lots`, storeys) is another test's.
     const withStyles = inferBuildingFootprints(tile, geom, { seed: 9 }, undefined, [], () => ({
       ...style,
+      lots: undefined,
       lotPlans: undefined,
       lotFences: [{ kind: 'rail', weight: 1 }],
     }));
@@ -118,6 +120,26 @@ describe('inferred driveways and yards', () => {
     expect(footprint(withStyles)).toEqual(footprint(a));
     expect(a.some((f) => !f.infill.yard?.fence)).toBe(true);
     expect(a.some((f) => f.infill.yard?.fence)).toBe(true);
+  });
+
+  it("gives invented houses in yards the style's share of second storeys", () => {
+    const homes = (lots: ArchStyleDoc['lots']) =>
+      inferBuildingFootprints(fixture(), geom, { seed: 9 }, undefined, [], () => ({
+        ...style,
+        lots,
+        lotPlans: undefined,
+      })).filter((home) => home.infill.part === 'home');
+    const upper = (list: ReturnType<typeof homes>) =>
+      list.filter((home) => home.levels === 2).length / list.length;
+    const plain = homes(undefined);
+    expect(plain.length).toBeGreaterThan(20);
+    expect(upper(plain)).toBeGreaterThan(0.1);
+    // None means none, all means all, and the default share is the old one exactly.
+    expect(homes({ upper: 0 }).every((home) => home.levels === 1)).toBe(true);
+    expect(homes({ upper: 1 }).every((home) => home.levels === 2)).toBe(true);
+    expect(upper(homes({ upper: 0.12 }))).toBeLessThan(upper(plain));
+    // The US Southwest's ranch houses: one in eight with a second storey.
+    expect(style.lots?.upper).toBe(0.12);
   });
 
   it('suppresses blocked decoration and excludes vegetation from new driveways and fence lines', () => {

@@ -126,6 +126,19 @@ export interface ScatterSurfaceSeason {
   colors: Record<string, string>;
 }
 
+/**
+ * How sparsely a region's towns plant their streets (`ScatterDoc.streetTrees`): the share of the
+ * street tree plan's trees (`planStreetTrees` in molen-terrain) kept where this rule set applies.
+ * A share only drops trees of the default plan, never moves one, so the surface, which keeps its
+ * furniture clear of that plan, still clears every tree.
+ */
+export interface ScatterStreetTrees {
+  /** Share of a planted row's trees kept (whole 80 m patches; a pit in a row's place too). Default 1. */
+  rowTrees?: number;
+  /** Share of the front-yard trees by the street kept (a pit in a yard's place too). Default 1. */
+  yardTrees?: number;
+}
+
 export interface ScatterDoc {
   format: 'molen/scatter@1';
   id: string;
@@ -162,4 +175,6 @@ export interface ScatterDoc {
   };
   defaults: { avoid: ScatterAvoid; slopeMax: number; lod: ScatterLod };
   rules: ScatterRule[];
+  /** How this region's towns plant their streets; absent, the plan's defaults. */
+  streetTrees?: ScatterStreetTrees;
 }

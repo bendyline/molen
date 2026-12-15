@@ -557,8 +557,11 @@ lets an invented format implement the same `TerrainSemanticTileSource` contract.
 MVT packages can explicitly declare `"profile": "protomaps-basemap@1"` on each semantic section.
 `createProtomapsTerrainMvtDecoder` maps the observed Protomaps `landcover`, `landuse`, `water`,
 `roads`, and `buildings` layers into that normalized contract, including buffered coordinates,
-polygon holes, waterways, bridge/tunnel flags, and building height/level fallbacks. Unknown profiles
-are never guessed. `createTerrainMvtSemanticDecoder` exposes source-layer/property mappings and
+polygon holes, waterways, bridge/tunnel flags, and building height/level fallbacks. The basemap
+writes a building's floor count as `levels × 3 + 2` m of height and drops the count; from zoom 15,
+where heights are unrounded, the preset reads a whole building's height of that shape (one to 32
+levels, under 100 m) back into `levels`, keeps the height, and tags the building
+`TERRAIN_LEVELS_FROM_HEIGHT_TAG` (`molen:levels-from-height`). Unknown profiles are never guessed. `createTerrainMvtSemanticDecoder` exposes source-layer/property mappings and
 per-tile feature/point limits for other MVT producers.
 
 Land cover comes in two kinds. Mapped land use (OpenStreetMap outlines) is precise but only as

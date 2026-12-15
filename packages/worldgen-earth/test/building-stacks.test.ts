@@ -121,6 +121,19 @@ describe('a tower mapped as stages', () => {
     expect(shaft.stack).toEqual({ capped: true, tower: true });
     expect(belfry.stack).toEqual({ tower: true });
     expect(belfry.levels).toBe(1);
+    // Storeys a basemap's height was written from are tiered as if unknown; a mapped count stays.
+    const written = building('written', square(0, 0, 5), { height: 26, levels: 8 });
+    const counted = building('counted', square(20, 0, 5), { height: 26, levels: 8 });
+    const top = (x: number) =>
+      building(`top:${x}`, square(x + 0.5, 0.5, 4), { minHeight: 26, height: 35 });
+    joinBuildingStacks([
+      { request: written, area: 25, levelsFromHeight: true },
+      ...candidates(counted, top(0), top(20)),
+    ]);
+    expect(written.stack?.tower).toBe(true);
+    expect(written.levels).toBe(2);
+    expect(counted.stack?.tower).toBe(true);
+    expect(counted.levels).toBe(8);
   });
 
   it('joins a stage reaching past the one under it, and what stands under it, as one building', () => {

@@ -84,6 +84,9 @@ const row = (share, units, setback, depth, levels, gap = 0.08) => ({
 const patterns = {
   // Japanese lots fill their frontage close to the street, house by house.
   east_asian: { compact: true },
+  // Ranch houses in yards: about one invented house in eight has a second storey (elsewhere
+  // three in ten), as the region's mapped houses are guessed (houseLevels).
+  southwestern: { upper: 0.12 },
   atlantic: row(0.65, [2, 3], [1, 3.5], [8, 10], [2, 2]),
   cotswold: row(0.55, [2, 3], [0.5, 2.5], [7, 9], [2, 2]),
   lowland: row(0.85, [2, 3], [0, 1.5], [9, 12], [2, 4]),

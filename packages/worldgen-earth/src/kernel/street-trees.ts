@@ -15,6 +15,11 @@
  * species to a block cost a street view hundreds of draws. Where the scatter plants the same model
  * in the tile, worldgen draws both as one batch (batch.ts).
  *
+ * Density: the share of the plan's row trees and of its yard trees a region keeps is its
+ * ecology's (`streetTrees` on its scatter rule set, read where the species is), else all of them:
+ * the Sonoran desert's towns keep about half. A share only drops trees of the default plan, so
+ * the surface, which keeps its furniture clear of that plan, still clears every tree.
+ *
  * Budget: street trees are placed ahead of scatter (they are `ModelPlacementRequest`s, as mapped
  * trees are), so they take at most `STREET_TREE_SHARE` of the tile's `maxInstances` and the
  * forests and yards keep the rest. A tile with more sites than that keeps an even sample (the
@@ -33,6 +38,8 @@ import { dmath } from '@bendyline/molen-kernel/determinism';
 import {
   planStreetTrees,
   pointInPolygon,
+  STREET_TREE_DEFAULTS,
+  type StreetTreeOptions,
   type StreetTreeSite,
   type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
@@ -41,6 +48,7 @@ import {
   type ModelPlacementRequest,
   type PlantPreset,
   type ScatterExclusion,
+  type ScatterStreetTrees,
   unit01,
 } from '@bendyline/molen-worldgen/kernel';
 import type { InferredBuildingFeature } from './frontage-infill';
@@ -184,6 +192,74 @@ function onInventedLot(
 }
 
 /**
+ * The plan's sites under each finest tile's own planting: how sparsely the towns there plant
+ * their streets (the `streetTrees` of the ecology's rule set, read where its species is read),
+ * as lower `fill` and `yards` (never `rows`, whose trees stand elsewhere), and the caller's shares
+ * over them. Those only drop sites, which stand where they stand whatever the shares, so a
+ * coarser tile plans once for each planting among its finest tiles and keeps each site under its
+ * own: the same trees they plant.
+ */
+function plannedSites(
+  tile: TerrainSemanticTile,
+  geom: TileGeometry,
+  environment: RegionalEnvironment,
+  options: StreetTreeRequestOptions,
+  cellOf: (x: number, z: number) => number,
+): StreetTreeSite[] {
+  const across = 2 ** geom.levelBelowMax;
+  const finest = geom.size / across;
+  const plannings = new Map<string, { shares: StreetTreeOptions; cells: Set<number> }>();
+  for (let fz = 0; fz < across; fz++)
+    for (let fx = 0; fx < across; fx++) {
+      let streetTrees: ScatterStreetTrees | undefined;
+      for (const [u, v] of SPECIES_PROBES) {
+        const scatter = environment.scatterAt(
+          geom.originX + (fx + u) * finest,
+          geom.originZ + (fz + v) * finest,
+        );
+        if (scatter === undefined) continue;
+        streetTrees = scatter.streetTrees;
+        break;
+      }
+      const rows = options.rows;
+      const yards =
+        options.yards ??
+        (streetTrees?.yardTrees !== undefined
+          ? STREET_TREE_DEFAULTS.yards * streetTrees.yardTrees
+          : undefined);
+      const fill =
+        options.fill ??
+        (streetTrees?.rowTrees !== undefined
+          ? STREET_TREE_DEFAULTS.fill * streetTrees.rowTrees
+          : undefined);
+      const shares: StreetTreeOptions = {
+        ...(rows !== undefined ? { rows } : {}),
+        ...(yards !== undefined ? { yards } : {}),
+        ...(fill !== undefined ? { fill } : {}),
+      };
+      const key = `${rows}|${yards}|${fill}`;
+      const planning = plannings.get(key);
+      if (planning) planning.cells.add(fz * across + fx);
+      else plannings.set(key, { shares, cells: new Set([fz * across + fx]) });
+    }
+  const frame = {
+    tileSize: geom.size,
+    origin: [geom.originX, geom.originZ] as [number, number],
+    metersPerUnit: geom.metersPerUnit,
+  };
+  const sites: StreetTreeSite[] = [];
+  for (const { shares, cells } of plannings.values()) {
+    const planned = planStreetTrees(tile, frame, {
+      ...(options.sidewalkWidth !== undefined ? { sidewalkWidth: options.sidewalkWidth } : {}),
+      ...shares,
+    });
+    if (plannings.size === 1) return planned;
+    for (const site of planned) if (cells.has(cellOf(site.x, site.z))) sites.push(site);
+  }
+  return sites.sort((a, b) => (a.identity < b.identity ? -1 : a.identity > b.identity ? 1 : 0));
+}
+
+/**
  * Street trees for a tile at most one level coarser than the finest: placement requests with
  * regional species, and the clearings the scatter keeps round them. `tile` is the mapped tile,
  * before frontage infill.
@@ -196,20 +272,13 @@ export function streetTreeRequests(
 ): StreetTreeRequests {
   const share = STREET_TREE_SHARE[geom.levelBelowMax];
   if (environment === undefined || share === undefined) return { props: [], exclusions: [] };
-  let sites = planStreetTrees(
-    tile,
-    {
-      tileSize: geom.size,
-      origin: [geom.originX, geom.originZ],
-      metersPerUnit: geom.metersPerUnit,
-    },
-    {
-      ...(options.sidewalkWidth !== undefined ? { sidewalkWidth: options.sidewalkWidth } : {}),
-      ...(options.rows !== undefined ? { rows: options.rows } : {}),
-      ...(options.yards !== undefined ? { yards: options.yards } : {}),
-      ...(options.fill !== undefined ? { fill: options.fill } : {}),
-    },
-  );
+  const across = 2 ** geom.levelBelowMax;
+  const finest = geom.size / across;
+  /** The finest tile a tile-local point falls in, as its index within this tile. */
+  const cellOf = (x: number, z: number): number =>
+    Math.min(across - 1, Math.max(0, Math.floor(z / finest))) * across +
+    Math.min(across - 1, Math.max(0, Math.floor(x / finest)));
+  let sites = plannedSites(tile, geom, environment, options, cellOf);
   if (geom.levelBelowMax > 0) sites = sites.filter((site) => site.seed < COARSE_KEEP);
   if (options.inferred !== undefined && options.inferred.length > 0) {
     const inferred = options.inferred;
@@ -231,8 +300,6 @@ export function streetTreeRequests(
   // every species is a batch of its own (and up to 64 draws within reach of its leaf cards), so a
   // finest tile adds two at most, and the yards' is often the yard scatter's own. A coarser tile
   // gives each site its finest tile's species, the tree it shows up close.
-  const across = 2 ** geom.levelBelowMax;
-  const finest = geom.size / across;
   const species = new Map<string, PlantPreset | null>();
   for (const site of sites) {
     const wx = geom.originX + site.x,

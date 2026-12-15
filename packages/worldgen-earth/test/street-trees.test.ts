@@ -7,12 +7,17 @@ import { readFile } from 'node:fs/promises';
 import {
   createEmptyTerrainSemanticTile,
   planStreetTrees,
+  STREET_TREE_DEFAULTS,
   type TerrainSemanticTile,
 } from '@bendyline/molen-terrain/kernel';
+import type { ScatterStreetTrees } from '@bendyline/molen-worldgen/kernel';
 import { describe, expect, it } from 'vitest';
 import { projectWgs84 } from '../src/kernel/projection';
 import { regionalCatalogSchema } from '../src/kernel/regional-content-schema';
-import { createRegionalEnvironment } from '../src/kernel/regional-environment';
+import {
+  createRegionalEnvironment,
+  type RegionalEnvironment,
+} from '../src/kernel/regional-environment';
 import { semanticTileToBatch, type TileGeometry } from '../src/kernel/semantic-adapter';
 import { STREET_TREE_SHARE, streetTreeRequests } from '../src/kernel/street-trees';
 import { loadDefaultPack } from './helpers/pack';
@@ -168,6 +173,67 @@ describe('street trees', () => {
     expect(coarse.length).toBeLessThan(fine.props.length);
     for (const prop of coarse) expect(fine.props).toContainEqual(prop);
     expect(streetTreeRequests(street(1600), geometry(2), environment, rows).props).toEqual([]);
+  });
+
+  it("plants a region's own shares, a subset of the default plan, by each finest tile's ecology", () => {
+    const { originX, originZ } = geometry();
+    const base = environment.scatterAt(originX + 200, originZ + 200);
+    if (base === undefined) throw new Error('No ecology at the test street');
+    // An ecology whose towns plant `west` in the finest tile of the street and `east` beyond it.
+    const planting = (
+      west: ScatterStreetTrees | undefined,
+      east: ScatterStreetTrees | undefined = west,
+    ): RegionalEnvironment => ({
+      ...environment,
+      scatterAt: (x: number) => {
+        const streetTrees = x < originX + 400 ? west : east;
+        return streetTrees === undefined ? base : { ...base, streetTrees };
+      },
+    });
+    const frame = { tileSize: 400, origin: [originX, originZ] as [number, number] };
+    const ids = (props: readonly { identity: string }[]) => props.map((prop) => prop.identity);
+    // Rows on both sides and every yard site, so both shares have trees to keep.
+    for (const options of [{ rows: 1 }, { rows: 0, yards: 1 }]) {
+      const defaults = planStreetTrees(street(), frame, options);
+      const half = { rowTrees: 0.5, yardTrees: 0.5 };
+      const planted = streetTreeRequests(street(), geometry(), planting(half), {
+        rows: options.rows,
+      }).props;
+      // The ecology's shares scale the plan's `fill` and `yards`, and only drop its sites.
+      expect(ids(planted)).toEqual(
+        ids(
+          planStreetTrees(street(), frame, {
+            rows: options.rows,
+            fill: STREET_TREE_DEFAULTS.fill * 0.5,
+            yards: STREET_TREE_DEFAULTS.yards * 0.5,
+          }),
+        ),
+      );
+      expect(planted.length).toBeGreaterThan(0);
+      expect(planted.length).toBeLessThan(defaults.length);
+      for (const id of ids(planted)) expect(ids(defaults)).toContain(id);
+      // No shares, the default plan; a caller's own share wins over the ecology's.
+      expect(
+        ids(streetTreeRequests(street(), geometry(), planting(undefined), options).props),
+      ).toEqual(ids(defaults));
+      expect(ids(streetTreeRequests(street(), geometry(), planting(half), options).props)).toEqual(
+        ids(
+          planStreetTrees(street(), frame, {
+            ...options,
+            ...(options.yards === undefined ? { yards: STREET_TREE_DEFAULTS.yards * 0.5 } : {}),
+            fill: STREET_TREE_DEFAULTS.fill * 0.5,
+          }),
+        ),
+      );
+    }
+    // A coarser tile reads each finest tile's planting, not its own middle's (the corner of
+    // four, here on the planted side): a bare west plants nothing there.
+    const bare = planting({ rowTrees: 0, yardTrees: 0 }, undefined);
+    expect(streetTreeRequests(street(), geometry(), bare, { rows: 1 }).props).toEqual([]);
+    const coarse = streetTreeRequests(street(800), geometry(1), bare, { rows: 1 }).props;
+    expect(coarse.filter((prop) => prop.at[0] < 400)).toEqual([]);
+    const full = streetTreeRequests(street(800), geometry(1), planting(undefined), { rows: 1 });
+    expect(full.props.filter((prop) => prop.at[0] < 400).length).toBeGreaterThan(0);
   });
 
   it('varies the species from one finest tile to the next', () => {

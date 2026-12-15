@@ -37,6 +37,11 @@ export interface StackCandidate {
   area: number;
   /** A place of worship's religion, from its POI (`worshipCrowns`' word). */
   religion?: string;
+  /**
+   * The request's `levels` were read back out of its height (`TERRAIN_LEVELS_FROM_HEIGHT_TAG`),
+   * not mapped: in a tower they are tiered by height like a count the map leaves out.
+   */
+  levelsFromHeight?: boolean;
 }
 
 export interface StackOptions {
@@ -264,7 +269,10 @@ function unitsOf(pieces: readonly Piece[]): Unit[] {
 function makeTower(unit: Unit): void {
   for (const piece of unit.pieces) {
     piece.request.stack = { ...piece.request.stack, tower: true };
-    if (piece.request.levels === undefined && piece.top !== undefined)
+    if (
+      (piece.request.levels === undefined || piece.candidate.levelsFromHeight === true) &&
+      piece.top !== undefined
+    )
       piece.request.levels = shaftTiers(piece.top - piece.base);
   }
 }

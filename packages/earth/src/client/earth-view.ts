@@ -386,6 +386,7 @@ import {
   skyObserverAt,
 } from './sky-clock';
 import { createSnowPace } from './snow';
+import { type SoundscapeSettlement, soundscapeSettlement } from './soundscape-catalog';
 import {
   type EarthDirectedPoint,
   EarthStage,
@@ -7319,6 +7320,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let audioStack: EarthStack | undefined;
     let audioTerrainSample: EarthAudioTerrainSample | undefined;
     let audioTerrainAt = -Infinity;
+    /** Whether the camera is in a city, town or village, for city-only street beds. */
+    let audioSettlement: SoundscapeSettlement | undefined;
+    let audioSettlementAt = -Infinity;
     /** The camera is inside a tunnel bore: its walls ring. */
     let audioInTunnel = false;
     let audioSilentAt = Number.NEGATIVE_INFINITY;
@@ -8346,6 +8350,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           audioStack = current;
           audio.attachWorld(current?.world);
           audioTerrainAt = -Infinity;
+          audioSettlementAt = -Infinity;
+        }
+        // The locator scans its place labels: a slow poll, as for a HUD.
+        if (now - audioSettlementAt >= 1000) {
+          audioSettlement = current
+            ? soundscapeSettlement(
+                current.locator.locate(pose.position[0], pose.position[2], { street: false })
+                  .locality,
+              )
+            : undefined;
+          audioSettlementAt = now;
         }
         if (now - audioTerrainAt >= 250) {
           audioTerrainSample = current?.audioTerrain.sample(pose.position[0], pose.position[2]);
@@ -8402,6 +8417,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(frameInput.horn ? { horn: true } : {}),
           ...(audioInTunnel ? { reverb: 'tunnel' as const } : {}),
           ...(audioTerrainSample ? { terrain: audioTerrainSample } : {}),
+          ...(audioSettlement !== undefined ? { settlement: audioSettlement } : {}),
           surfaceAt: (x, z) => current?.audioTerrain.sample(x, z).surface,
           ...(skyUtc !== undefined
             ? { solarHour: (((skyUtc / 3600000 + audioLocation.longitude / 15) % 24) + 24) % 24 }

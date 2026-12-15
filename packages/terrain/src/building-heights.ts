@@ -46,6 +46,13 @@ export const TERRAIN_BUILDING_MAX_HEIGHT = 1000;
 /** The most storeys a map may give a building: the Burj Khalifa has 163. */
 export const TERRAIN_BUILDING_MAX_LEVELS = 200;
 /**
+ * Tag on a building whose `levels` a decoder read back out of its height rather than off the
+ * map, valued with the source's name (`'protomaps'`: see `createProtomapsTerrainMvtDecoder`).
+ * Its height is as the source wrote it, a storey count times a nominal storey plus a roof, so a
+ * rule tuned on that height (a shaft's tiers of openings) still reads the count as unmapped.
+ */
+export const TERRAIN_LEVELS_FROM_HEIGHT_TAG = 'molen:levels-from-height';
+/**
  * The most a whole building's height may be over its footprint's longest extent. Measured over
  * Protomaps zoom-15 tiles round fifteen city centres (Manhattan, Dubai, Hong Kong, Shanghai,
  * Chicago, Siena, Istanbul and others: 330,346 buildings, 14,373 of them over 50 m), the real

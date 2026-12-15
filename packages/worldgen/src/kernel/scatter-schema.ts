@@ -297,6 +297,23 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
     lod,
   }),
   rules: z.array(rule).describe('Placement rules, all matching rules apply.').default([]),
+  streetTrees: z
+    .strictObject({
+      rowTrees: unit
+        .describe(
+          "Share of the plan's planted-row trees kept, by whole 80 m patches of frontage (and the pits that stand in a row's place). Default 1.",
+        )
+        .optional(),
+      yardTrees: unit
+        .describe(
+          "Share of the plan's front-yard trees by the street kept (and the pits that stand in a yard's place). Default 1.",
+        )
+        .optional(),
+    })
+    .optional()
+    .describe(
+      "How sparsely this region's towns plant their streets: shares of the street tree plan's trees kept where this rule set applies (a desert town waters fewer than a leafy one). A share only drops trees of the default plan, never moves one, so the surface, which keeps its furniture clear of that plan, still clears every tree. Absent, all of them.",
+    ),
 });
 
 export function validateScatter(data: unknown): ValidationIssue[] {

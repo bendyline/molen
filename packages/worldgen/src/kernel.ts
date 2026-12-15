@@ -161,6 +161,7 @@ export type {
   ScatterLod,
   ScatterPopulation,
   ScatterRule,
+  ScatterStreetTrees,
   ScatterSurfaceSeason,
   ScatterTint,
 } from './kernel/scatter-types';

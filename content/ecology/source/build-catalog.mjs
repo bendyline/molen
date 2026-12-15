@@ -685,6 +685,9 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
     inlandTrees = [],
     inlandShrubs = [],
     inlandDensity = forestDensity,
+    // How sparsely the habitat's towns plant their streets (ScatterDoc.streetTrees): the shares
+    // of the street tree plan's row trees and yard trees kept. Absent, all of them.
+    streetTrees,
   } = settings;
   const brush = brushComposition(
     name,
@@ -1053,6 +1056,7 @@ function habitat(name, title, match, trees, shrubs, cover, settings = {}) {
       lod: { keepByTier: [1, 0.5, 0.2, 0.065], maxInstancesPerBatch: 9000, coverGrowth: 2.2 },
     },
     rules,
+    ...(streetTrees ? { streetTrees } : {}),
   });
   profiles.push({
     id: `molen.ecology.habitat.${name}`,
@@ -1628,15 +1632,26 @@ habitat(
     forestDensity: 40,
     scrubDensity: 38,
     openDensity: 1.2,
-    parkTrees: ['mesquite'],
-    // Irrigated yards: mesquite and palo verde-like crowns, fan and date palms, citrus, pine.
-    homeTrees: [['mesquite', 3], ['fan_palm', 2], 'date_palm', ['fruit_tree', 2], 'pine'],
+    // Parks and planted streets: Washingtonia fan palms lead, with mesquite and date palms (a
+    // planted row takes these). No conifers: the low desert grows none.
+    parkTrees: [['fan_palm', 3], ['mesquite', 2], 'date_palm'],
+    // Irrigated yards: fan and date palms, mesquite and palo verde-like crowns, fruit trees.
+    homeTrees: [
+      ['fan_palm', 3],
+      ['mesquite', 2],
+      ['date_palm', 2],
+      ['fruit_tree', 2],
+    ],
     riparian: [
       ['willow', 3],
       ['mesquite', 2],
     ],
     crownScale: 1.2,
     orchard: [],
+    // Desert towns water few street trees: Yuma's 4th Avenue is mostly bare frontage with a palm
+    // or a mesquite at a business. About half the default plan: gappier rows, fewer yard trees
+    // by the street.
+    streetTrees: { rowTrees: 0.55, yardTrees: 0.5 },
   },
 );
 habitat(

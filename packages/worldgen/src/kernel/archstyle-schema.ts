@@ -492,6 +492,11 @@ const archStyleSchema = z.strictObject({
       gap: unit
         .describe('Share of row frontages left open: a yard, a lane, a vacant plot.')
         .optional(),
+      upper: unit
+        .describe(
+          'Share of invented houses in yards with a second storey; a block leans one way by up to 0.15 either side. Default 0.3.',
+        )
+        .optional(),
     })
     .describe(
       'How the style lays out lots it invents along a street where no building is mapped. Supplied outlines remain authoritative.',

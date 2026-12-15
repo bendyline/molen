@@ -46,7 +46,7 @@ export type ExperiencePlayAction = ExperiencePlayActionBase &
       }
     | { type: 'click'; selector: string }
     | { type: 'select'; selector: string; value: string }
-    | { type: 'navigate'; path: string }
+    | { type: 'navigate'; path: string; timeoutMs?: number }
     | {
         type: 'screenshot';
         name: string;
@@ -114,7 +114,15 @@ const actionSchema: z.ZodType<ExperiencePlayAction> = z.discriminatedUnion('type
     value: z.string(),
     ...baseAction,
   }),
-  z.object({ type: z.literal('navigate'), path: z.string().min(1), ...baseAction }),
+  z.object({
+    type: z.literal('navigate'),
+    path: z.string().min(1),
+    // Leaving a running page waits for it to let go, and a page drawing through the software
+    // rasterizer lets go only after the frame it is drawing: on a busy machine that can outlast
+    // the 30 s default, so heavy scenarios raise this as they do a screenshot's.
+    timeoutMs: z.number().int().positive().optional(),
+    ...baseAction,
+  }),
   z.object({
     type: z.literal('screenshot'),
     name: z.string().regex(safeFrameName),
@@ -572,7 +580,10 @@ export async function playExperience(input: ExperiencePlayInput): Promise<Experi
       } else if (action.type === 'select') {
         await page.locator(action.selector).first().selectOption(action.value);
       } else if (action.type === 'navigate') {
-        await page.goto(new URL(action.path, server.url).href, { waitUntil: 'domcontentloaded' });
+        await page.goto(new URL(action.path, server.url).href, {
+          waitUntil: 'domcontentloaded',
+          timeout: action.timeoutMs ?? 30_000,
+        });
       } else {
         if (action.settleMs !== undefined) await page.waitForTimeout(action.settleMs);
         const path = join(input.outDir, `${action.name}.png`);

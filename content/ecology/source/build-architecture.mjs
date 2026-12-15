@@ -335,6 +335,25 @@ for (const family of architectureFamilies) {
         { levels: range(...levels) },
       ];
     }
+    // Where a region builds its houses on one floor (the ranch houses of the US Southwest), an
+    // unmeasured house is one storey and only some, more of the larger, have a second. A range is
+    // drawn and rounded, so [1, 1.6] is one house in six with two.
+    if (type === 'detached' && family.houseLevels) {
+      const [mid, large] = family.houseLevels;
+      style.massing.heightFallback = [
+        { when: { areaMax: 90 }, levels: range(1) },
+        { when: { areaMax: 220 }, levels: range(...mid) },
+        { levels: range(...large) },
+      ];
+    }
+    // A shop or an untyped building where the region's are mostly single-storey: the strip's
+    // stores, not the generic recipe's even mix of one and two floors.
+    if (type === 'commercial' && family.shopLevels)
+      style.massing.heightFallback = style.massing.heightFallback.map((rule) =>
+        rule.when?.class?.includes('retail')
+          ? { ...rule, levels: range(...family.shopLevels) }
+          : rule,
+      );
     if (type === 'civic')
       style.massing.heightFallback = [
         { when: { class: ['hospital', 'university'] }, levels: range(2, 4) },

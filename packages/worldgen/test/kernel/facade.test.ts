@@ -803,3 +803,113 @@ describe('facades on falling ground', () => {
     expect(Math.min(...climbing.leaf)).toBeGreaterThan(9);
   });
 });
+
+describe('bands at corners', () => {
+  // Twice the area of a convex polygon in x/z, signed by its winding.
+  const area2 = (p: readonly Vec2[]): number =>
+    p.reduce((sum, [x, z], i) => {
+      const [nx, nz] = p[(i + 1) % p.length] as Vec2;
+      return sum + x * nz - nx * z;
+    }, 0);
+  // Area shared by two triangles in plan (Sutherland-Hodgman, both wound counterclockwise).
+  const shared = (a: Vec2[], b: Vec2[]): number => {
+    let poly = area2(a) < 0 ? [...a].reverse() : a;
+    const clip = area2(b) < 0 ? [...b].reverse() : b;
+    for (let i = 0; i < clip.length && poly.length > 0; i++) {
+      const [ax, az] = clip[i] as Vec2;
+      const [bx, bz] = clip[(i + 1) % clip.length] as Vec2;
+      const side = ([x, z]: Vec2) => (bx - ax) * (z - az) - (bz - az) * (x - ax);
+      const next: Vec2[] = [];
+      poly.forEach((p, j) => {
+        const q = poly[(j + 1) % poly.length] as Vec2;
+        const sp = side(p);
+        const sq = side(q);
+        if (sp > 0) next.push(p);
+        if (sp > 0 !== sq > 0) {
+          const t = sp / (sp - sq);
+          next.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+        }
+      });
+      poly = next;
+    }
+    return poly.length < 3 ? 0 : Math.abs(area2(poly)) / 2;
+  };
+  const facade = (ring: Vec2[]) => {
+    const out = new MeshBufferBuilder();
+    buildFacade(
+      {
+        rings: [ring],
+        base: 0,
+        topAt: () => 9.5,
+        floorHeight: 3,
+        groundFloorHeight: 3.5,
+        bayWidth: 3,
+        cornerMargin: 0.5,
+        salt: 3,
+        bands: { baseHeight: 0.5, floorLines: true, corniceHeight: 0.6 },
+        window: { slot: 'window', ref: 'palette:#ffffff', color: [0.3, 0.4, 0.5] },
+        trim: { slot: 'trim', ref: 'palette:#ffffff', color: [0.9, 0.9, 0.9] },
+      },
+      out,
+    );
+    const buffers = out.finalize();
+    // Every level face of the bands: its height, which way it faces, and its plan.
+    const faces: { y: number; up: boolean; plan: Vec2[] }[] = [];
+    for (const group of buffers.groups) {
+      if (group.slot !== 'trim') continue;
+      for (let i = group.start; i < group.start + group.count; i += 3) {
+        const v = [0, 1, 2].map((k) => buffers.indices[i + k] as number);
+        const ys = v.map((n) => buffers.positions[n * 3 + 1] as number);
+        if (Math.abs((ys[0] as number) - (ys[1] as number)) > 1e-6) continue;
+        if (Math.abs((ys[0] as number) - (ys[2] as number)) > 1e-6) continue;
+        faces.push({
+          y: ys[0] as number,
+          up: (buffers.normals[(v[0] as number) * 3 + 1] as number) > 0,
+          plan: v.map(
+            (n): Vec2 => [
+              buffers.positions[n * 3] as number,
+              buffers.positions[n * 3 + 2] as number,
+            ],
+          ),
+        });
+      }
+    }
+    return faces;
+  };
+  const overlaps = (faces: ReturnType<typeof facade>) => {
+    let worst = 0;
+    faces.forEach((a, i) => {
+      for (const b of faces.slice(i + 1))
+        if (a.up === b.up && Math.abs(a.y - b.y) < 1e-6)
+          worst = Math.max(worst, shared(a.plan, b.plan));
+    });
+    return worst;
+  };
+  const planArea = (faces: ReturnType<typeof facade>, y: number) =>
+    faces
+      .filter((f) => f.up && Math.abs(f.y - y) < 1e-6)
+      .reduce((sum, f) => sum + Math.abs(area2(f.plan)) / 2, 0);
+
+  it('mitres the bands of two walls at an inner corner instead of laying one over the other', () => {
+    // At the L's inner corner each wall's base band, floor lines and cornice ran on over its
+    // neighbour's at exactly its height, and the two faces flickered against each other.
+    for (const shape of ['L', 'T', 'U'] as const) {
+      const faces = facade(SHAPES[shape] as Vec2[]);
+      expect(faces.length).toBeGreaterThan(0);
+      expect(overlaps(faces)).toBeLessThan(1e-6);
+    }
+  });
+
+  it('leaves the bands of a box, which has no inner corner, as they were', () => {
+    const box = SHAPES.box as Vec2[];
+    // Four plain strips 0.24 m deep along a 12 x 8 m box: no corner trimmed.
+    expect(planArea(facade(box), 9.5)).toBeCloseTo(0.24 * 2 * (12 + 8), 4);
+    // The L's cornice gives up one 0.24 m square, half from each wall at its inner corner.
+    const ring = SHAPES.L as Vec2[];
+    const perimeter = ring.reduce((sum, a, i) => {
+      const b = ring[(i + 1) % ring.length] as Vec2;
+      return sum + Math.hypot(b[0] - a[0], b[1] - a[1]);
+    }, 0);
+    expect(planArea(facade(ring), 9.5)).toBeCloseTo(0.24 * perimeter - 0.24 * 0.24, 4);
+  });
+});

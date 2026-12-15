@@ -489,8 +489,13 @@ building of its own: its own roof, plinth band, brick and house windows.
 Stock Protomaps buildings should be extracted through zoom 15. At zoom 14 and below the
 basemap merges footprints and rounds heights; zoom 15 retains individual features and the
 available unrounded heights. The adapter consumes height, minimum height, and building parts.
-The basemap derives some heights from floor counts, but does not retain raw floor counts, roof
-shape, roof material, or the original building type for ordinary outlines. Missing attributes
+The basemap writes a floor count it was given without a height as `levels × 3 + 2` m and drops
+the count: most of the heights it carries are counts (70% of a central Seattle tile's, 96% of
+Sydney's). From zoom 15 the Protomaps decoder reads a whole building's height of that shape
+back into `levels`, keeping the height, and tags it `molen:levels-from-height`
+(`TERRAIN_LEVELS_FROM_HEIGHT_TAG`); heights of 100 m and more are left as measurements (see
+[How tall an unmeasured building is](#how-tall-an-unmeasured-building-is)). The basemap keeps
+no roof shape, roof material, or original building type for ordinary outlines. Missing attributes
 remain estimates; residential land use is evidence of likely use, not a zoning or floor-count
 record.
 
@@ -559,7 +564,10 @@ for none (of 37 town tiles surveyed in November 2026, 21 had heights on 2% of th
 fewer). Storeys therefore come from four places, in this order:
 
 1. **A mapped height.** The wall and roof fill it exactly; the style's storey height decides how
-   many rows of windows that is, and the rows are stretched to fit.
+   many rows of windows that is, and the rows are stretched to fit. With levels besides (mapped,
+   or read back out of a Protomaps height), the levels are the rows. Read as a measurement, the
+   8 m the basemap writes for two levels was three of a Southwest house style's floors, and the
+   11 m for three was four.
 2. **Mapped levels.** That many rows, at the style's storey height.
 3. **A dense-district prior** (`districtLevels`): an unmeasured block of 250 m² or more on ground
    that footprints cover by a third or more, on commercial land or none, rises from 3 toward 10
@@ -569,7 +577,9 @@ fewer). Storeys therefore come from four places, in this order:
 The last two are guesses, and a guess is bounded by its surroundings. `measuredStoreys(tile,
 size)` reads how tall a place is built from its own map: the storeys four in five of its
 measured buildings stay within, once at least eight footprints of 60 m² or more carry a height
-or a level count (a smaller one is a mast or a minaret). `guessCeiling` is that figure or the
+or a level count (a smaller one is a mast or a minaret). A level count is read as it is and a
+height alone at 3.2 m a storey, so a street of two-level houses the basemap wrote as 8 m counts
+as two storeys, not three. `guessCeiling` is that figure or the
 region's ordinary block of flats, whichever is greater: the upper end of the fallback of the
 style the region's rules give a block of flats, three storeys in the Cyclades and five in
 Naples. The district prior stops at the ceiling, and every mapped building with neither a height
@@ -587,8 +597,10 @@ tower style) standing 20 m or more and five and a half times its footprint's sid
 tower, a tower house, a minaret, a chimney or a lighthouse does. It is drawn with a tier of
 openings every 11 m in its region's masonry. Divided into storeys, the Torre del Mangia (102 m
 on 21 m²) was 29 floors of flats. A slender part of a larger tower is that tower's and keeps
-its storeys, and so does a building whose levels the map counts. A stack of stages is tested as
-one shaft, from its top down to the base stage's plan.
+its storeys, and so does a building whose levels the map counts. Levels read back out of a
+Protomaps height do not count: they are tiered like a height alone, which is how most mapped
+shafts arrive. A stack of stages is tested as one shaft, from its top down to the base stage's
+plan.
 
 A place of worship takes its region's `worship` style and a crown from its religion, which the
 basemap carries as the POI's `kind_detail`: `worshipCrowns(religion, regionId, areaM2)` returns a
@@ -681,8 +693,10 @@ A house in a yard is one street pattern among several. The regional house style'
 `lots` says how the lots it invents line a street: `rows` is the share of blocks built as rows,
 fronts wall to wall at the back of the footway; `units` how many fronts stand to each 16 m of
 frontage (three is a 5.3 m tube house, one a 16 m front); `setback`, `depth` and `levels` their
-ranges; `gap` the share of frontages left open; and `compact` fills a detached lot's frontage
-close to the street. A block of 128 m is rows or yards as a whole, so one street keeps one
+ranges; `gap` the share of frontages left open; `compact` fills a detached lot's frontage
+close to the street; and `upper` is the share of houses in yards with a second storey (default
+0.3; a block leans one way by up to 0.15 either side, and the US Southwest's is 0.12). A block
+of 128 m is rows or yards as a whole, so one street keeps one
 pattern, and within a row the storeys and rear walls step from house to house while the fronts
 hold the street line. Each front is its own building with its own door and path, its side walls
 are party walls (`partyEdges`), and its style is the one the region's rules give the label
