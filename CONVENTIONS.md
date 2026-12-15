@@ -156,11 +156,13 @@ Conventions for working in the Molen monorepo. Start at [AGENTS.md](AGENTS.md).
   Models share textures through material graphs (`extras.molenSurface`) rather than embedding
   copies. See [content/ASSET-PACKS.md](content/ASSET-PACKS.md).
 - **Derived content: `pnpm content`.** After a change to a model, a livery design, an entity
-  definition or other source data, `pnpm content` brings every committed file derived from it up
-  to date, in dependency order: the GLB bundle (`assets:fetch`, which builds what is unpublished),
-  the entity metadata measured from models (collision, lamps, flight and driving profiles),
-  aircraft liveries, the type catalogs, the livery preview sheets, the structure indexes, the
-  ecology, wildlife and atlas catalogs, and the sign fonts. Each step records the repository files
+  definition or other source data, `pnpm content` brings every committed file derived from it up to
+  date, in dependency order: the GLB bundle (`assets:fetch`, which builds what is unpublished), the
+  entity metadata measured from models (collision, lamps, flight and driving profiles), aircraft
+  liveries, the type catalogs, the livery preview sheets, the structure indexes, the ecology,
+  wildlife and atlas catalogs, and the sign fonts. When the bundle build reports that generators
+  would change committed metadata (an edit to a structure's model script changes its `spec.json`
+  pins), it regenerates them, as CI's build would see them. Each step records the repository files
   it read and wrote (`.artifacts/content/`) and is skipped while they are unchanged, so a run with
   nothing to do costs about half a minute. `pnpm all` runs it first; `pnpm content:check` names the
   stale steps without writing. The package builds and `verify` still run each step's `--check`; a

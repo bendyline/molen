@@ -10,16 +10,20 @@
  *
  * First the packages compile (the steps import their `dist`). Then the GLBs: `assets` restores the
  * published bundle for these inputs or builds the missing one from source, rerunning only the
- * generators whose recorded inputs changed (content/ASSET-PACKS.md). Then the files derived from
- * models and source data, in the order below. Each of those steps runs its script in write mode
- * under a tracer (scripts/trace-content-step.mjs) that records every repository file it read,
- * listed, probed and wrote, kept in `.artifacts/content/steps/`. The next run skips a step while
- * those files are unchanged (same size and mtime, else same SHA-256), and so are its command, the
- * tracer, Node's version, the lockfile and biome.json. A step that writes an asset input (an entity
- * definition, the livery catalog) changes the bundle's inputs, so the bundle is brought up to date
- * again and the steps are looked at again, until a pass runs nothing.
+ * generators whose recorded inputs changed (content/ASSET-PACKS.md). When that build reports that
+ * generators would change committed metadata (a structure's spec.json after an edit to its model
+ * script), the metadata is regenerated and the bundle built again: a build that runs those
+ * generators, as CI's does, derives the runtime sidecars from what they write. Then the files
+ * derived from models and source data, in the order below. Each of those steps runs its script in
+ * write mode under a tracer (scripts/trace-content-step.mjs) that records every repository file it
+ * read, listed, probed and wrote, kept in `.artifacts/content/steps/`. The next run skips a step
+ * while those files are unchanged (same size and mtime, else same SHA-256), and so are its command,
+ * the tracer, Node's version, the lockfile and biome.json. A step that writes an asset input (an
+ * entity definition, the livery catalog) changes the bundle's inputs, so the bundle is brought up
+ * to date again and the steps are looked at again, until a pass runs nothing.
  *
- * `--check` runs no write: a step whose record is current passes, any other runs its own `--check`.
+ * `--check` runs no write: a step whose record is current passes, any other runs its own `--check`,
+ * and the bundle fails when the build that installed it reported such metadata.
  * The package builds and `pnpm verify` still run their checks; this makes them pass.
  */
 import { spawnSync } from 'node:child_process';
@@ -29,7 +33,9 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { readStamp } from './asset-packs.mjs';
 import { spawnCommand } from './exec-command.mjs';
+import { regenerateMetadata } from './regenerate-metadata.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Bump when the record or its comparison changes meaning: every step then runs once.
@@ -37,6 +43,7 @@ const FORMAT = 'molen/content-step@1';
 const TRACER = fileURLToPath(new URL('./trace-content-step.mjs', import.meta.url));
 const RECORDS = '.artifacts/content/steps';
 const TRACES = '.artifacts/content/traces';
+const BUILD_REPORT = '.artifacts/asset-build/report.json';
 /** Inputs no trace sees: dependencies (node_modules is not traced) and Biome's native reads. */
 const SHARED_INPUTS = ['pnpm-lock.yaml', 'biome.json'];
 const PASSES = 3;
@@ -279,6 +286,45 @@ async function assetInputRoots(root) {
   }
 }
 
+/**
+ * Committed metadata that the generators of the installed bundle wrote differently and its build
+ * kept as committed (the build's "would change" list). Nothing when the bundle was fetched, or
+ * when the last build report is for other inputs than the installed bundle's.
+ */
+export async function metadataDrift(root = ROOT) {
+  let report;
+  try {
+    report = JSON.parse(await readFile(join(root, BUILD_REPORT), 'utf8'));
+  } catch (error) {
+    if (gone(error) || error instanceof SyntaxError) return [];
+    throw error;
+  }
+  const stamp = await readStamp(root);
+  if (stamp?.from !== 'build' || !stamp.key || report?.bundle?.key !== stamp.key) return [];
+  return Array.isArray(report.metadata?.changed) ? report.metadata.changed : [];
+}
+
+function describeDrift(drift) {
+  return `generators would change ${drift.length} committed metadata files that the asset build kept as committed:\n  ${drift.join('\n  ')}`;
+}
+
+/**
+ * Restore or build the bundle for these inputs. Metadata its build reports stale is regenerated
+ * (scripts/regenerate-metadata.mjs reruns their generators), which changes the inputs, so the
+ * bundle is brought up to date once more, and then has to report none.
+ */
+async function updateBundle(root, log, { regenerate = true } = {}) {
+  if (!run(root, process.execPath, ['scripts/asset-packs.mjs', 'fetch']))
+    throw new Error('The GLB bundle could not be restored or built.');
+  const drift = await metadataDrift(root);
+  if (!drift.length) return;
+  if (!regenerate)
+    throw new Error(`After regenerating, ${describeDrift(drift)}\nIs the generator deterministic?`);
+  log(`content: ${describeDrift(drift)}\ncontent: regenerating them`);
+  await regenerateMetadata(root, drift, { log });
+  await updateBundle(root, log, { regenerate: false });
+}
+
 function run(root, command, args, options = {}) {
   const result = spawnCommand(command, args, { cwd: root, stdio: 'inherit', ...options });
   if (result.error) throw result.error;
@@ -317,8 +363,14 @@ export async function runContent({
   if (build) compile(root, log);
   if (check) {
     const stale = [];
-    if (assets && !run(root, process.execPath, ['scripts/asset-packs.mjs', 'check']))
-      stale.push('assets');
+    if (assets) {
+      const drift = await metadataDrift(root);
+      if (!run(root, process.execPath, ['scripts/asset-packs.mjs', 'check'])) stale.push('assets');
+      else if (drift.length) {
+        log(`content: ${describeDrift(drift)}`);
+        stale.push('assets');
+      }
+    }
     for (const s of chosen) {
       if (!force && (await current(root, s, recordPath(root, s.id)))) continue;
       log(`content: checking ${s.id}`);
@@ -343,8 +395,7 @@ export async function runContent({
   let refreshAssets = assets,
     rerunAll = force;
   for (let pass = 1; ; pass++) {
-    if (refreshAssets && !run(root, process.execPath, ['scripts/asset-packs.mjs', 'fetch']))
-      throw new Error('The GLB bundle could not be restored or built.');
+    if (refreshAssets) await updateBundle(root, log);
     const ranThisPass = [];
     refreshAssets = false;
     for (const s of chosen) {

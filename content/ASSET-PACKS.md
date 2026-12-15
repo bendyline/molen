@@ -526,8 +526,12 @@ checkpoint exposes a relevant change or failure.
 3. Review the diff: generator code and regenerated metadata (`source.json`, `spec.json`,
    sidecars, README). Commit them together. Never commit a built GLB, and there is nothing to
    upload. When the build reports that generators "would change" committed metadata it kept,
-   those bundles' pins no longer match what their generator produces; regenerate them with their
-   own command and review them before committing.
+   those bundles' pins no longer match what their generator produces, and a build that runs the
+   generator (CI's, seeded from an older bundle) derives the runtime sidecars from what it
+   writes, so `--committed` fails there. Even a comment-only edit to a model script changes its
+   pins. Regenerate them with their own command, or with `node scripts/regenerate-metadata.mjs
+   <path>…`, which reruns the generators that wrote them, then build again and review them before
+   committing. `pnpm content` does this for what its build reports.
 4. The pull request's Assets workflow finds no published bundle for the new inputs, builds what
    changed and publishes it as the release those inputs name. Its other jobs, the merge to `main` and
    a release all restore that bundle.
