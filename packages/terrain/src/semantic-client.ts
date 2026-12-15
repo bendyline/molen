@@ -40,6 +40,7 @@ import {
   landcoverRasterSize,
   paintLandcoverFeatures,
   paintLandcoverRaster,
+  rasterCover,
   type TerrainLandcoverRasterData,
   type TerrainLandcoverRasterOptions,
 } from './landcover-raster';
@@ -108,6 +109,7 @@ import {
   type WaterSurfState,
   waterSurfNodes,
 } from './water-surf';
+import type { WaterWakeField } from './water-wakes';
 import { weldVertices } from './weld-vertices';
 
 export interface TerrainSemanticTileSource {
@@ -141,6 +143,8 @@ export interface TerrainSemanticPyramidLayerOptions {
 }
 
 export interface TerrainWaterMaterialOptions {
+  /** Optional view-owned field of local surface disturbances. */
+  wakes?: WaterWakeField;
   color?: THREE.ColorRepresentation;
   roughness?: number;
   clearcoat?: number;
@@ -260,6 +264,12 @@ export function createTerrainWaterMaterial(
     // Renderer-wide hooks (a Molen renderer's cloud shadows) live on the prototype.
     THREE.Material.prototype.onBeforeCompile.call(material, shader, renderer);
     Object.assign(shader.uniforms, {
+      ...(options.wakes
+        ? {
+            terrainWake: { value: options.wakes.texture },
+            terrainWakeFrame: { value: options.wakes.frame },
+          }
+        : {}),
       terrainWaterWaveScale: state.waveScale,
       terrainWaterWaveStrength: state.waveStrength,
       terrainWaterAreaOffset: state.areaOffset,
@@ -288,6 +298,7 @@ export function createTerrainWaterMaterial(
     // even when all its corners are beyond the ripple fade distance.
     shader.fragmentShader = `
       varying vec2 vTerrainWaterPosition;
+      ${options.wakes ? 'uniform sampler2D terrainWake; uniform vec4 terrainWakeFrame;' : ''}
       uniform float terrainWaterWaveScale;
       uniform float terrainWaterWaveStrength;
       ${swells.map((_, index) => `uniform float terrainWaterSwellPhase${index};`).join('\n')}
@@ -307,6 +318,14 @@ export function createTerrainWaterMaterial(
          ${slopes}
          slope += swellSlope * terrainWaterSwell();
          slope += terrainWaterShoreSurf.zw;
+         ${
+           options.wakes
+             ? `if(terrainWakeFrame.w > 0.0) {
+           vec2 uv=(vTerrainWaterPosition-terrainWakeFrame.xy)*terrainWakeFrame.z;
+           slope += (textureLod(terrainWake,uv,0.0).rg*255.0-128.0)/254.0;
+         }`
+             : ''
+}
          slope *= terrainWaterDistanceFade;
          vec3 terrainWaterNormal = normalize(vec3(-slope.x, 1.0, -slope.y));
          normal = normalize(mat3(viewMatrix) * terrainWaterNormal);
@@ -354,7 +373,8 @@ export function createTerrainWaterMaterial(
          );`,
       );
   };
-  material.customProgramCacheKey = (): string => `terrain-water@7:${JSON.stringify(swells)}`;
+  material.customProgramCacheKey = (): string =>
+    `terrain-water@7:${options.wakes ? 'wakes:' : ''}${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -523,6 +543,19 @@ export async function createTerrainWaterMaterialAsync(
     slopeX = slopeX.add(slope.mul(dx));
     slopeZ = slopeZ.add(slope.mul(dz));
   });
+  if (options.wakes) {
+    const frame = uniform(options.wakes.frame);
+    const uv = position.sub(frame.xy).mul(frame.z);
+    const wake = (texture(options.wakes.texture, uv).level(float(0)) as unknown as Node<'vec4'>).rg
+      .mul(255)
+      .sub(128)
+      .div(254)
+      .mul(distanceFade)
+      .mul(frame.w)
+      .toVar();
+    slopeX = slopeX.add(wake.x);
+    slopeZ = slopeZ.add(wake.y);
+  }
   const normal = vec3(slopeX.negate(), 1, slopeZ.negate()).normalize().toVar();
   const dx = dFdx(normal);
   const dy = dFdy(normal);
@@ -733,6 +766,18 @@ export interface TerrainWaterFeatureStyle {
   hidePolygons?: boolean;
 }
 
+/**
+ * One footprint's walls in a tile's plain building mesh (`TerrainSemanticMeshOptions.onBuildingWalls`):
+ * the mesh's vertices from `start`, `count` of them, three a triangle and unindexed. Their UVs
+ * are meters along the footprint's rings (continuing round each corner) and up from its floor.
+ */
+export interface TerrainBuildingWalls {
+  feature: TerrainBuildingFeature;
+  polygonIndex: number;
+  start: number;
+  count: number;
+}
+
 export interface TerrainSemanticMeshOptions {
   /** Shared controller for live style changes across resident tiles. */
   surfaceRenderer?: TerrainSurfaceRenderer;
@@ -796,6 +841,13 @@ export interface TerrainSemanticMeshOptions {
       | { roof: readonly [number, number, number]; wall: readonly [number, number, number] }
       | undefined;
   };
+  /**
+   * Told of every footprint's walls once the plain building extrusions are built: the
+   * `semantic:buildings` mesh, before it joins the tile, and where in it each footprint's walls
+   * are (`TerrainBuildingWalls`). A host lays faces of its own over them: worldgen-earth lights
+   * the windows of distant shells at night.
+   */
+  onBuildingWalls?: (mesh: THREE.Mesh, walls: readonly TerrainBuildingWalls[]) => void;
   waterOffset?: number;
   /** Supply consistent water levels across tiles and control duplicate waterway ribbons. */
   waterFeatureStyle?: (
@@ -1380,6 +1432,13 @@ export function createLandcoverRasterData(
     context.tileSize / size,
   );
   const woods = options.forestClasses ?? DEFAULT_FOREST_CLASSES;
+  // Carry the mean of unmodelled roofs and trees across the loss of geometry.
+  // A tile with real footprints paints those separately, never count them twice.
+  const built =
+    options.landcoverRaster?.features !== false && tile.buildings.length === 0
+      ? tile.builtUp
+      : undefined;
+  const roof = new THREE.Color(options.landcoverRaster?.roofColor ?? '#75736c');
   const colors = landcover.map((feature) => {
     const paint = painter(feature);
     const cultivation = feature.cultivation;
@@ -1391,13 +1450,21 @@ export function createLandcoverRasterData(
         context.tileSize / size,
       );
     const { colorAt, detailAt } = paint;
-    const wooded = canopy !== undefined && classMatches(landcoverAppearance(feature), woods);
+    const appearance = landcoverAppearance(feature);
+    const wooded = canopy !== undefined && classMatches(appearance, woods);
+    const settled =
+      TERRAIN_URBAN_GROUND_CLASSES.includes(appearance) ||
+      (feature.evidence === 'classified' && URBAN_CLASSIFIED.has(appearance));
+    const crowns = (wooded || settled) && canopy ? tile.canopy : undefined;
+    const roofs = settled ? built : undefined;
     // A class without detail, a palette or a canopy keeps one color: resolved once, not per texel.
     if (
       typeof colorAt !== 'function' &&
       detailAt(0, 0)[0] === 0 &&
       !options.landcoverPaletteAreas &&
-      !wooded
+      !wooded &&
+      !crowns &&
+      !roofs
     )
       return colorAt;
     return (u: number, v: number): THREE.Color => {
@@ -1405,12 +1472,16 @@ export function createLandcoverRasterData(
         z = v * context.tileSize;
       scratch.copy(typeof colorAt === 'function' ? colorAt(x, z) : colorAt);
       terrainGroundFarDetail(scratch, detailAt(x, z)[0]);
-      return wooded && canopy !== undefined
-        ? canopy(scratch, context.origin[0] + x, context.origin[1] + z)
-        : scratch;
+      const structures = roofs ? rasterCover(roofs, u, v) : 0;
+      if (structures > 0) scratch.lerp(roof, structures * 0.8);
+      if (canopy && (wooded || crowns)) {
+        const share = crowns ? rasterCover(crowns, u, v) : undefined;
+        canopy(scratch, context.origin[0] + x, context.origin[1] + z, share);
+      }
+      return scratch;
     };
   });
-  const { pixels, opaque } = paintLandcoverRaster(landcover, size, colors);
+  const { pixels, opaque } = paintLandcoverRaster(landcover, size, colors, context);
   if (options.landcoverRaster?.features !== false)
     paintLandcoverFeatures(
       pixels,
@@ -1628,6 +1699,7 @@ function* buildingMeshSteps(
 ): Generator<void, THREE.Mesh | undefined> {
   const palette = options.buildingColors;
   const size = context.tileSize;
+  const walls: TerrainBuildingWalls[] | undefined = options.onBuildingWalls ? [] : undefined;
   // Written straight into typed arrays, grown by doubling: number arrays, and their copies into
   // attributes, were most of the garbage a coarse tile's shells made. The working arrays are
   // scratch (scratch.ts), given back once the exact-size attributes are copied out: this runs on
@@ -1748,6 +1820,7 @@ function* buildingMeshSteps(
           for (const q of [pa, pb, pc]) vertex(q.x, y, q.y, 0, up ? 1 : -1, 0, q.x, -q.y, roof);
         }
       }
+      const wallStart = count;
       for (const [index, ring] of plan.entries()) {
         let area = 0;
         for (let i = 0; i < ring.length; i++) {
@@ -1782,6 +1855,8 @@ function* buildingMeshSteps(
           along += length;
         }
       }
+      if (walls !== undefined && count > wallStart)
+        walls.push({ feature, polygonIndex, start: wallStart, count: count - wallStart });
     }
   }
   const release = (): void => {
@@ -1810,6 +1885,7 @@ function* buildingMeshSteps(
   );
   mesh.name = 'semantic:buildings';
   mesh.userData.terrainOwnedGeometry = true;
+  if (walls !== undefined && walls.length > 0) options.onBuildingWalls?.(mesh, walls);
   return mesh;
 }
 

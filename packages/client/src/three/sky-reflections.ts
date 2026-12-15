@@ -112,6 +112,22 @@ export function sampleSkyReflection(
   // atmospheric scattering, avoiding both a second hard sun and low-resolution sparkles.
   const glow = clamp(dot) ** 96 * state.sunGlow;
   const cloud = clamp(state.clouds) * (1 - ground);
+  // A wide reflection of the bright horizon gives curved paint and glass a
+  // readable edge. Balance its energy with the shoulder above, away from
+  // the zenith. The derivative of y²(1-y)^8 integrates to zero over the
+  // hemisphere after division by the cosine weight y.
+  const elevation = clamp(y);
+  const rim = (1 - 5 * elevation) * (1 - elevation) ** 7;
+  // Broken cloud bounces more light from the sunward sky. Its opposite
+  // half cools by the same amount. Zero mean in azimuth at every latitude.
+  const facing = x * state.sunDirection[0] + z * state.sunDirection[2];
+  const daylight = clamp(state.sunGlow / 0.22);
+  const band =
+    daylight * (1 - smooth(-y / 0.065)) * (1 - cloud) * (0.62 * rim + 0.85 * cloud * facing);
+  // The ground is brighter on its sunward side. Opposite azimuths
+  // cancel, keeping total fill unchanged. A muted warm lobe lights
+  // downward-facing eaves and gives curved paint a cool/warm turn.
+  const bounce = ground * facing * daylight * (1 - clamp(state.clouds)) * 0.32;
   const grey =
     (state.horizon[0] * 0.2126 + state.horizon[1] * 0.7152 + state.horizon[2] * 0.0722) *
     (0.8 + 0.2 * sky);
@@ -119,8 +135,9 @@ export function sampleSkyReflection(
     let v = state.horizon[i] + (state.zenith[i] - state.horizon[i]) * sky;
     v += (state.twilight[i] - v) * sunset;
     v += (state.ground[i] - v) * ground;
+    v += state.ground[i] * bounce * (i === 0 ? 1 : i === 1 ? 0.7 : 0.34);
     v += (state.sunColor[i] - v) * glow * (1 - ground);
-    return Math.max(0, v + (grey - v) * cloud);
+    return Math.max(0, v + (grey - v) * cloud + state.horizon[i] * band);
   };
   return out.setRGB(channel(0), channel(1), channel(2));
 }
@@ -200,6 +217,11 @@ export class SkyReflections {
         this.directions[index + 2] = Math.cos(latitude) * Math.sin(longitude);
       }
     }
+  }
+
+  /** The filtered render target lost its contents, even if the sky is unchanged. */
+  invalidate(): void {
+    this.key = undefined;
   }
 
   update(state: SkyReflectionState): boolean {

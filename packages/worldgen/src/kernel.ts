@@ -161,6 +161,7 @@ export type {
   ScatterLod,
   ScatterPopulation,
   ScatterRule,
+  ScatterStreetTrees,
   ScatterSurfaceSeason,
   ScatterTint,
 } from './kernel/scatter-types';
@@ -198,6 +199,7 @@ export type {
   BuildingRecord,
   BuildingRequest,
   BuildingSignage,
+  BuildingStack,
   BuildingYard,
   HeightSampler,
   MaterialSlot,
@@ -260,7 +262,7 @@ export {
   WORLDGEN_BUILDING_COMPONENT,
   WorldgenBuilding,
 } from './kernel/components';
-export type { DistantLook, DistantPitch } from './kernel/distant-look';
+export type { DistantLook, DistantPitch, DistantWindows } from './kernel/distant-look';
 export {
   BUILDING_MATERIAL_MEANS,
   distantBuildingLook,

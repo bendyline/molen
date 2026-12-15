@@ -303,14 +303,15 @@ for (const family of architectureFamilies) {
             style: home ? 'single' : 'double',
           };
     // Shops, offices and public buildings have taller storeys than dwellings, so a mapped height
-    // gives them fewer floors; an old town's are a little lower than a modern block's.
+    // gives them fewer floors; an old town's are a little lower than a modern block's. A place of
+    // worship has no floors: a hall's tier of tall windows, and a clerestory where it rises higher.
     const workplace = type === 'commercial' || type === 'civic';
     // A masonry block of an old town: its rooms are taller than a modern flat's, so a mapped
     // height holds fewer storeys of them (a 21 m palazzo is five floors, not seven).
     const oldBlock = urbanType && traditional;
     style.massing.floorHeight = range(
-      shed ? 4.5 : worship ? 4.6 : workplace ? (traditional ? 3.2 : 3.5) : oldBlock ? 3.15 : 2.85,
-      shed ? 6 : worship ? 4.6 : workplace ? (traditional ? 3.6 : 4) : oldBlock ? 3.5 : 3.1,
+      shed ? 4.5 : worship ? 9.5 : workplace ? (traditional ? 3.2 : 3.5) : oldBlock ? 3.15 : 2.85,
+      shed ? 6 : worship ? 11 : workplace ? (traditional ? 3.6 : 4) : oldBlock ? 3.5 : 3.1,
     );
     // Shops, a carriage door and a hall stand under the first floor of such a block.
     if (oldBlock) style.massing.groundFloorHeight = range(3.7, 4.3);
@@ -334,18 +335,38 @@ for (const family of architectureFamilies) {
         { levels: range(...levels) },
       ];
     }
+    // Where a region builds its houses on one floor (the ranch houses of the US Southwest), an
+    // unmeasured house is one storey and only some, more of the larger, have a second. A range is
+    // drawn and rounded, so [1, 1.6] is one house in six with two.
+    if (type === 'detached' && family.houseLevels) {
+      const [mid, large] = family.houseLevels;
+      style.massing.heightFallback = [
+        { when: { areaMax: 90 }, levels: range(1) },
+        { when: { areaMax: 220 }, levels: range(...mid) },
+        { levels: range(...large) },
+      ];
+    }
+    // A shop or an untyped building where the region's are mostly single-storey: the strip's
+    // stores, not the generic recipe's even mix of one and two floors.
+    if (type === 'commercial' && family.shopLevels)
+      style.massing.heightFallback = style.massing.heightFallback.map((rule) =>
+        rule.when?.class?.includes('retail')
+          ? { ...rule, levels: range(...family.shopLevels) }
+          : rule,
+      );
     if (type === 'civic')
       style.massing.heightFallback = [
         { when: { class: ['hospital', 'university'] }, levels: range(2, 4) },
         { levels: range(1, 2) },
       ];
     if (shed) style.massing.heightFallback = [{ levels: range(1) }];
-    // A chapel is a room; a parish church is a tall one; a cathedral has an upper tier of windows.
+    // A chapel is a room; a parish church is a tall one; a large church's walls rise higher, some
+    // to an upper tier of windows.
     if (worship)
       style.massing.heightFallback = [
         { when: { areaMax: 90 }, height: range(4.2, 5) },
         { when: { areaMax: 400 }, height: range(6.5, 8.5) },
-        { height: range(9.5, 12.5) },
+        { height: range(12, 17) },
       ];
     style.massing.wings.secondaryHeightScale = range(1);
     // A block of flats' own footing is concrete like its neighbours', not the source recipe's
@@ -517,8 +538,8 @@ for (const family of architectureFamilies) {
       delete style.materials.flatRoof;
     }
     style.facade.bays.width = range(
-      shed ? 5.5 : worship ? 3.4 : family.bay,
-      shed ? 7 : worship ? 3.8 : family.bay + 0.25,
+      shed ? 5.5 : worship ? 4.2 : family.bay,
+      shed ? 7 : worship ? 4.8 : family.bay + 0.25,
     );
     style.facade.windows.width = range(family.window, family.window + 0.2);
     style.facade.windows.height = range(1.3, 1.55);
@@ -532,10 +553,11 @@ for (const family of architectureFamilies) {
       style.facade.windows.sill = range(2.5, 2.9);
     }
     if (worship) {
-      // Tall narrow lights, one tier to a chapel and two to a nave.
-      style.facade.windows.width = range(0.85, 1);
-      style.facade.windows.height = range(2.4, 2.7);
-      style.facade.windows.sill = range(1.4, 1.6);
+      // Tall lights high in the wall, one to a bay: a tier to an aisle or a chapel (as tall as its
+      // wall lets them be), another to a clerestory.
+      style.facade.windows.width = range(1.1, 1.4);
+      style.facade.windows.height = range(5.5, 7);
+      style.facade.windows.sill = range(1.8, 2.4);
       style.facade.windows.probabilityPerBay = 1;
       style.facade.bands = { base: { height: range(0.5, 0.7) }, floorLines: false };
     }

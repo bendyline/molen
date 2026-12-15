@@ -48,6 +48,8 @@ export interface Listening {
   terrain?: Partial<EarthAudioTerrainSample>;
   habitat?: string;
   heightAboveGround?: number;
+  /** The kind of place, as the Earth view reports it; absent means unknown. */
+  settlement?: EarthAudioFrame['settlement'];
 }
 
 /** The sun's altitude, degrees: declination by month and the hour angle. */
@@ -98,6 +100,7 @@ export async function listen(place: Place, at: Listening): Promise<Heard> {
     solarHour: at.hour,
     ...(at.weather ? { weather: at.weather } : {}),
     ...(at.inVehicle !== undefined ? { inVehicle: at.inVehicle } : {}),
+    ...(at.settlement !== undefined ? { settlement: at.settlement } : {}),
     terrain: {
       streetDistance: Infinity,
       coastDistance: Infinity,

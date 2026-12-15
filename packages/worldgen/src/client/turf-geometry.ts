@@ -1,7 +1,7 @@
 /**
- * A tuft of grass: pointed blades fanned from one root, for the turf a host stands round its
- * camera (`./turf`). One unit tall and about one unit from root to the farthest tip (the far
- * level a little more), so an instance's scale is its height and its spread in meters.
+ * A tuft of grass: pointed blades fanned from a narrow patch, for the turf a host stands round its
+ * camera (`./turf`). One unit tall, with outer blades reaching up to 1.38 units
+ * from the center. An instance scales its height and spread independently.
  *
  * Three levels, because a blade is a finger wide and a tuft is seen from an arm's length to the
  * far side of a field. Near, a tuft is two dozen narrow blades, each bent once so it arches;
@@ -53,7 +53,7 @@ interface Level {
 const LEVELS: readonly [Level, Level, Level] = [
   {
     blades: 22,
-    width: 0.064,
+    width: 0.082,
     bent: true,
     spread: 1,
     root: [0.63, 0.65, 0.66],
@@ -61,7 +61,7 @@ const LEVELS: readonly [Level, Level, Level] = [
   },
   {
     blades: 14,
-    width: 0.09,
+    width: 0.107,
     bent: false,
     spread: 1,
     root: [0.86, 0.88, 0.85],
@@ -108,8 +108,16 @@ export function createTuftGeometry(level: TuftLevel): THREE.BufferGeometry {
     const length = 1 - (bent ? 0.48 : 0.55) * order * (0.55 + 0.45 * unit01(SEED, i + 20));
     const reach = (0.12 + 0.78 * order) * (0.7 + 0.3 * unit01(SEED, i + 40)) * spread;
     const half = (width * (0.8 + 0.4 * unit01(SEED, i + 60)) * spread) / 2;
-    const out = (0.03 + 0.09 * unit01(SEED, i + 80)) * (0.4 + 0.6 * order) * (bent ? 1.35 : 1);
-    const root: Point = [cos * out, -ROOT_DEPTH, sin * out];
+    // Open out the lower blades instead of making every blade meet
+    // at a point. Keep the upright heart and sink the outer roots a
+    // little deeper so the fan still meets sloping ground.
+    const skirt = order * (0.37 + 0.39 * unit01(SEED, i + 160));
+    // Respect the same 1.4-unit envelope near paths and field edges at every level.
+    const out = Math.min(
+      1.38 - reach,
+      (0.03 + 0.09 * unit01(SEED, i + 80)) * (0.4 + 0.6 * order) * (bent ? 1.35 : 1) + skirt,
+    );
+    const root: Point = [cos * out, -ROOT_DEPTH - skirt * 0.28, sin * out];
     const tip: Point = [cos * (out + reach), length, sin * (out + reach)];
     const side = (at: Point, across: number, sign: number): Point => [
       at[0] - sin * across * sign,
@@ -137,7 +145,7 @@ export function createTuftGeometry(level: TuftLevel): THREE.BufferGeometry {
     // Vary the shoulders on the existing bend. The outer blades bow across
     // one another and curl over, leaving an upright heart to each tuft.
     const bendAt = 0.54 + 0.19 * unit01(SEED, i + 100);
-    const radius = out + reach * (0.28 + order * 0.14);
+    const radius = out + reach * (0.28 + order * 0.22);
     const curl = (unit01(SEED, i + 130) - 0.5) * reach * 0.32;
     const bend: Point = [
       cos * radius - sin * curl,

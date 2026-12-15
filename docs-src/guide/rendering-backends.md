@@ -131,7 +131,31 @@ specific to one backend, such as a WebGL context.
 before capturing in the same task, or use a render target and explicit readback. CLI reference
 captures stay on WebGL by pinning `backend: 'webgl'`.
 
+For nearby wakes, pass a view-owned `WaterWakeField` from `@bendyline/molen-terrain/client`
+as the water option `wakes`. Each frame, call `wakes.disturb(x, z, strength)` for moving
+sources before `wakes.update(seconds, eyeX, eyeZ, [originX, originZ])`. Supply absolute
+coordinates in metres and strength from 0 to 1. Use the same time and origin as
+`setTerrainWaterTime`. The field perturbs surface normals across tile boundaries and leaves
+simulation height unchanged. Call `wakes.dispose()` when the view closes. Omitting the
+field skips the extra sampler, grid and uploads.
+
+A reflection subject can lend its filtered map to one nearby `companion` with its own
+materials. Pass both in the object given to `renderer.setReflectionSubject`. Both objects
+stay out of the capture. Removing the companion returns its materials to the previous
+environment. Keep this local to avoid a distant surface reflecting the wrong street.
+
 ## WebGPU performance
+
+For an isolated, dense stand of identical objects in one view, the experimental
+`createStaticVisibility(renderer, source)` from `@bendyline/molen-client/instancing` can
+compact visible transforms on the GPU and issue an indirect draw. Await the result.
+On `undefined`, draw the source `InstanceBatch` normally. Otherwise put the returned
+`mesh` in the source's place, call `update(camera)` before each draw and `dispose()` it
+before the source. Keep the source for picking. Use only a fixed model and transforms
+with one opaque material, no per-instance colors, no shadow casting and no other cameras
+or probe captures. A different view needs its own visibility list. The extra GPU storage
+is about 80 bytes per instance and two dispatches per batch cost time even when every
+instance is visible. Ordinary Earth streaming keeps its CPU-selected batches.
 
 `backend: 'auto'` prefers WebGPU. WebGPU optimization is enabled by default too;
 pass `optimizeWebGpu: false` to disable the instance-upload and command-cache optimizations
@@ -151,11 +175,11 @@ of the scene walks and shadow maps its stated bounds cannot reach (see
 [graphics performance](graphics-performance.md#staged-preparation-and-admission)). The pyramid
 terrain stream accepts `createTileGroup: () => renderer.createRenderGroup()` and keeps each
 tile's bounds; World Explorer already uses it.
-The renderer checks command state on every frame, updating LOD and re-recording when the
+The renderer checks command state on settled frames, updating LOD and re-recording when the
 camera, hierarchy, visibility, transforms, draw counts, geometry, materials or lighting change.
 During camera motion it uses normal draw submission and skips command snapshots, retaining
 Three's frustum and LOD decisions without rebuilding bundles on every frame. Caching resumes
-when the view settles.
+after eight stable frames. The first two frames initialize the camera.
 Statistics include draws executed from cached bundles, not just newly recorded commands.
 The pinned renderer also refreshes every instance's material observer even in a static bundle.
 Molen skips that refresh only for an initialized, verified unchanged render object without
@@ -172,21 +196,20 @@ The world explorer also accepts `gpuOptimizations=0` for an uncached WebGPU comp
 
 ## What differs between the backends
 
-The same scene is not pixel-identical on the two. Sky and haze match to within a level or two of
-255, and from the air the ground and far water come out a few levels brighter on WebGPU. The
-differences with a known cause:
+Both backends integrate the same height-dependent haze along the view ray. WebGPU mixes it
+in scene space before tone mapping. Distant water and terrain can look brighter than on WebGL.
 
 | | WebGL | WebGPU |
 | --- | --- | --- |
 | Far sun shadows (`setFarShadowCasters`) | A second, wider shadow map | None: scenery past the focused map stays sunlit |
-| The focused sun map from high up, and at night (`holdShadows`) | Stands between drawings while its texels are coarse or its sun is dark | Drawn every frame |
+| The focused sun map from high up, and at night (`holdShadows`) | Stands between drawings while its texels are coarse or its sun is dark | Same schedule, with all casters available on redraws |
 | The driven car's or flown aircraft's sun shadow (`setShadowSubject`) | A map of its own that travels with it: the shadow holds its shape | The focused map: the shadow's outline changes as it moves; from a car's driver's seat the car casts none, and an aircraft casts none once the map's texels pass 0.15 m |
 | Sun shadow filter | PCF | Soft PCF, except at the low shadow quality |
 | Ambient occlusion | None | `setAmbientOcclusion`, off by default |
 | Cloud deck haze | Mixed in after tone mapping | Mixed in before it, so distant clouds are brighter |
-| Earth view scene | Compact: half the plant scatter, and at High under half the building vertices | Full |
+| Earth view scene | Compact: half the plant scatter, and at High under half the building vertices | Compact on the low-memory profile, otherwise full |
 | Depth over a large view range (`reverseDepthBuffer`) | A reversed float buffer: the canvas's where it has one, else a frame target of the renderer's own ([terrain](terrain.md)) | A reversed float buffer |
-| Render groups (terrain tiles) out of view | Left out of the scene's walks and of shadow maps they cannot reach (`cullRenderGroups`) | Walked every frame |
+| Render groups (terrain tiles) out of view | Left out of the scene's walks and of shadow maps they cannot reach (`cullRenderGroups`) | Skipped outside the camera view between shadow redraws |
 | Settled render groups in view | Drawn from kept draw lists between walks (`listRenderGroups`) | Recorded as bundles while the camera is still, and only groups with no see-through part |
 
 In World Explorer the main-thread work of a frame is higher on WebGPU for the same scene, and the
@@ -267,6 +290,5 @@ world explorer's scenes, which leaves a blank canvas and "Instance dropped" erro
 therefore comes from local runs and from GPU runners with `MOLEN_REQUIRE_WEBGPU=1`. The two
 switches contradict each other; with both set, the suites fail.
 
-This backend integration does not add GPU-driven terrain selection, compute culling, indirect
-draws or a new lighting pipeline. Those are separate optimizations to evaluate after measuring
-the shared rendering path.
+Earth selects terrain on the CPU on both backends. Only the opt-in single-camera
+`createStaticVisibility` path uses compute culling and indirect draws.

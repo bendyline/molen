@@ -614,15 +614,21 @@ function cutReach(spacing: number, halfWidth: number): number {
   return EARTHWORK_STATION + holds + spacing * Math.SQRT2 + 1;
 }
 
+/** The longest trough at any portal, meters: past that the grid is seen from too far to tell. */
+export const TERRAIN_TUNNEL_TROUGH_MAX = 96;
+
 /**
  * Meters of trough at a portal in ground drawn `spacing` meters between vertices, for an approach
  * `halfWidth` meters either side of its centerline, where the cutting is long enough to need it
  * all: as far as the cutting stops short of the portal (`terrainTunnelCutStart`), and a cell and
- * a half more, over which the ground comes down to the cutting's floor. Never more than 96 m: past
- * that the grid is seen from too far to tell.
+ * a half more, over which the ground comes down to the cutting's floor. Never more than
+ * {@link TERRAIN_TUNNEL_TROUGH_MAX}.
  */
 export function terrainTunnelTroughLength(spacing: number, halfWidth = 0): number {
-  return Math.min(96, Math.max(10, cutReach(spacing, halfWidth) + TROUGH_OVERLAP * spacing));
+  return Math.min(
+    TERRAIN_TUNNEL_TROUGH_MAX,
+    Math.max(10, cutReach(spacing, halfWidth) + TROUGH_OVERLAP * spacing),
+  );
 }
 
 /**

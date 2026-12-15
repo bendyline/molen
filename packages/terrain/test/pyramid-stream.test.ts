@@ -1050,6 +1050,43 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('reserves room for a turn by releasing forecast tiles before the resident limit', async () => {
+    const d = descriptor({ rootSize: 512, minLevel: 4, maxLevel: 4 });
+    const stream = createTerrainPyramidStream(
+      d,
+      {
+        load: async (address) => flatTile(d, address),
+      },
+      {
+        maxScreenSpaceError: 1,
+        viewDistance: 12,
+        maxSelectedTiles: 4,
+        maxResidentTiles: 12,
+        maxConcurrentLoads: 1,
+        reserveForLoads: true,
+        maxSpeculativeTiles: 4,
+      },
+    );
+    const current = { ...VIEW, position: [80, 10, 80] as [number, number, number] };
+    const future = { ...VIEW, position: [304, 10, 80] as [number, number, number] };
+    try {
+      stream.update(current, [future]);
+      await stream.whenIdle();
+      expect(stream.stats().preloaded).toBe(4);
+      const cap = stream.pressure().residentBytes;
+      stream.setBudget({ maxResidentBytes: cap });
+      await stream.whenIdle();
+      expect(stream.pressure().residentBytes).toBeLessThanOrEqual(cap * 0.75);
+      expect(stream.stats().preloaded).toBeGreaterThan(0);
+      expect(stream.isAreaReady(80, 80, 1)).toBe(true);
+      stream.update(future);
+      await stream.whenIdle();
+      expect(stream.isAreaReady(304, 80, 1)).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('reclaims redundant ancestors before displacing prepared flight-route tiles', async () => {
     const d = descriptor({ rootSize: 4096, minLevel: 0, maxLevel: 7 });
     const current = { ...VIEW, position: [80, 10, 80] as [number, number, number] };
@@ -1681,6 +1718,95 @@ describe('screen-space terrain pyramid', () => {
       expect(tile.children.every((child) => !child.matrixAutoUpdate)).toBe(true);
     } finally {
       stream.dispose();
+    }
+  });
+
+  it('tapers layer starts before the queue is full and uses the released slots again', async () => {
+    const d = descriptor({ maxLevel: 1 });
+    const admission = {
+      pendingBytes: 3,
+      reservedBytes: 2,
+      run: async <T>(task: () => T) => task(),
+    };
+    const pending: (() => void)[] = [];
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 32,
+        maxResidentTiles: 64,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 4,
+        maxPendingBytes: 10,
+        admission,
+        layers: [
+          {
+            id: 'human',
+            category: 'human-feature',
+            minLevel: 1,
+            createTile: () =>
+              new Promise<THREE.Object3D>((resolve) =>
+                pending.push(() => resolve(new THREE.Group())),
+              ),
+          },
+        ],
+      },
+    );
+    try {
+      await expect.poll(() => pending.length).toBe(2);
+      expect(stream.stats().loadingLayers).toBe(2);
+      admission.pendingBytes = admission.reservedBytes = 0;
+      pending.shift()?.();
+      await expect.poll(() => pending.length).toBe(3);
+      for (const finish of pending.splice(0)) finish();
+      await stream.whenIdle();
+      expect(stream.displayedTiles()).toHaveLength(4);
+    } finally {
+      stream.dispose();
+      for (const finish of pending) finish();
+    }
+  });
+
+  it('keeps one preparation slot live under byte pressure and restores throughput after release', async () => {
+    const d = descriptor();
+    const admission = {
+      pendingBytes: 6,
+      reservedBytes: 4,
+      run: async <T>(task: () => T) => task(),
+    };
+    const pending: Array<() => void> = [];
+    const stream = createTerrainPyramidStream(
+      d,
+      {
+        load: async (address) => {
+          await new Promise<void>((resolve) => pending.push(resolve));
+          return flatTile(d, address);
+        },
+      },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 32,
+        maxResidentTiles: 64,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 6,
+        maxPendingBytes: 10,
+        admission,
+      },
+    );
+    try {
+      await expect.poll(() => pending.length).toBe(1);
+      admission.reservedBytes = 0;
+      pending.shift()?.();
+      await expect.poll(() => pending.length).toBe(4);
+      expect(() => stream.setBudget({ maxPendingBytes: 0 })).toThrow(/maxPendingBytes/);
+    } finally {
+      stream.dispose();
+      for (const finish of pending) finish();
     }
   });
 
@@ -4132,6 +4258,38 @@ describe('runtime terrain budgets', () => {
     material.dispose();
   });
 
+  it('can keep the finest surface precise while conserving vertices on coarser ground', async () => {
+    const d = descriptor({ tileResolution: 129, maxLevel: 1, skirts: false });
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 10000,
+        maxSurfaceTileResolution: 17,
+        finestSurfaceTileResolution: 33,
+        viewDistance: 100,
+        maxSelectedTiles: 4,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+      },
+    );
+    try {
+      const vertices = (id: string) =>
+        (stream.object.getObjectByName(`surface:${id}`) as THREE.Mesh).geometry.getAttribute(
+          'position',
+        ).count;
+      await stream.whenIdle();
+      expect(vertices('0/0/0')).toBe(17 * 17);
+      stream.setBudget({ maxScreenSpaceError: 1 });
+      await stream.whenIdle();
+      expect(vertices('1/0/0')).toBe(33 * 33);
+      expect(() => stream.setBudget({ finestSurfaceTileResolution: 1 })).toThrow(/finestSurface/);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('changes surface density lazily and keeps resident layer draping aligned', async () => {
     const d = descriptor({ tileResolution: 129, maxLevel: 1 });
     const layerResolutions: Array<[number, number | undefined]> = [];
@@ -4587,6 +4745,25 @@ describe('building ahead of a moving camera', () => {
     };
   }
 
+  it('shares a forecast window with route targets and never charges the current view', async () => {
+    const { stream, fly } = rig({ maxSpeculativeTiles: 5 });
+    try {
+      await fly(100, 2);
+      expect(stream.stats().aheadTiles).toBe(5);
+      stream.update(view(2248), [view(3700), view(5000)]);
+      await stream.whenIdle();
+      const s = stream.stats();
+      expect(s.preloading).toBeGreaterThan(0);
+      expect(s.preloading + s.aheadTiles).toBeLessThanOrEqual(5);
+      expect(() => stream.setBudget({ maxSpeculativeTiles: -1 })).toThrow(/maxSpeculativeTiles/);
+      stream.setBudget({ maxSpeculativeTiles: 0 });
+      await stream.whenIdle();
+      expect(stream.stats()).toMatchObject({ aheadTiles: 0, preloading: 0, fallbackLeaves: 0 });
+      expect(stream.displayedTiles().length).toBeGreaterThan(0);
+    } finally {
+      stream.dispose();
+    }
+  });
   it('builds ground the track reaches before the camera selects it, then shows it finished', async () => {
     const { stream, built, fly } = rig();
     try {

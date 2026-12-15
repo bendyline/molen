@@ -1,5 +1,5 @@
 // Street lamps and car beams as a lighting field. Every lit surface near the camera takes the
-// diffuse light of each nearby street lamp, and of a few car headlight beams, without a three
+// light of each nearby street lamp, and of a few car headlight beams, without a three
 // light for any of them.
 //
 // Three lights every lit fragment with every light in the scene, through a full physical BRDF.
@@ -265,6 +265,14 @@ export class LampField {
     }
   }
 
+  /** Closest lamps per cell and leading moving beams allowed a glossy response.
+   * Off for existing hosts. Earth chooses the cap from its live quality level. */
+  setHighlights(limit: number): void {
+    this.uniforms.molenLampFade.value.w = Number.isFinite(limit)
+      ? Math.max(0, Math.min(6, Math.floor(limit)))
+      : 0;
+  }
+
   /** Lamps held by the last setLamps. */
   get lamps(): number {
     return this.lampCount;
@@ -525,11 +533,24 @@ float molenLampFalloff( float distanceSquared, float reach, float nearSquared ) 
 }
 // Light (irradiance) from the street lamps and beams near a view-space point facing a view-space
 // normal.
-vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal ) {
+// A bounded microfacet lobe. Broaden pin lights on very smooth surfaces
+// and fade out before matte. Reuse the diffuse pass's cell, cone and falloff.
+vec3 molenGlint(vec3 V, vec3 N, vec3 L, vec3 f0, float rough) {
+  vec3 h=V+L;
+  float nh=max(0.0,dot(N,h))*inversesqrt(max(dot(h,h),0.0001));
+  float a=max(rough*rough,0.055);
+  float d=max(0.0,1.0-nh*nh)+a*a;
+  float fresnel=pow(1.0-clamp(dot(V,N),0.0,1.0),4.0);
+  return mix(f0,vec3(1.0),fresnel*0.56) *
+    (min(6.0,0.10*a*a/(d*d))*(1.0-smoothstep(0.38,0.72,rough)));
+}
+vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal, float rough, vec3 f0, inout vec3 glints ) {
 	vec3 light = vec3( 0.0 );
 	if ( molenLampAnchor.w <= 0.0 && molenLampBeams[ 0 ].w <= 0.0 ) return light;
 	vec3 local = cameraPosition + ( vec4( viewPosition, 0.0 ) * viewMatrix ).xyz - molenLampAnchor.xyz;
 	vec3 normal = ( vec4( viewNormal, 0.0 ) * viewMatrix ).xyz;
+  vec3 eye = normalize(cameraPosition - molenLampAnchor.xyz - local);
+  float cap = rough < 0.72 ? molenLampFade.w : 0.0;
 	vec2 cellAt = floor( ( local.xz - molenLampGrid.xy ) / molenLampGrid.z );
 	if ( molenLampAnchor.w > 0.0 && all( greaterThanEqual( cellAt, vec2( 0.0 ) ) ) &&
 		all( lessThan( cellAt, vec2( ${LAMP_FIELD_CELLS}.0 ) ) ) ) {
@@ -554,9 +575,11 @@ vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal ) {
 				vec2 fromFocus = ( lamp.xz - molenLampView.zw ) * molenLampFade.z;
 				float away = sqrt( min( dot( fromEye, fromEye ), dot( fromFocus, fromFocus ) ) );
 				float facing = max( dot( normal, toLamp ), 0.0 ) * inversesqrt( max( distanceSquared, 0.0001 ) );
-				lamps += hue * ( ( lamp.w - kind * ${LAMP_FIELD_KIND_STEP}.0 ) * facing *
+				vec3 incident = hue * ( ( lamp.w - kind * ${LAMP_FIELD_KIND_STEP}.0 ) * facing *
 					molenLampFalloff( distanceSquared, reach, kind >= ${LAMP_FIELD_FIRST_ACCENT}.0 ? ${LAMP_FIELD_ACCENT_NEAR * LAMP_FIELD_ACCENT_NEAR}.0 : 0.01 ) *
 					( 1.0 - smoothstep( molenLampFade.x, molenLampFade.y, away ) ) );
+        lamps += incident;
+        if(float(t*4+s)<cap && facing>0.0) glints+=incident*molenLampAnchor.w*molenGlint(eye,normal,toLamp*inversesqrt(max(distanceSquared,0.0001)),f0,rough);
 			}
 		}
 		light += lamps * molenLampAnchor.w;
@@ -574,7 +597,9 @@ vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal ) {
 		// a lamp without a cone lights all round.
 		float cone = axis.w <= -1.0 ? 1.0 : smoothstep( axis.w, 1.0, - dot( toLamp, axis.xyz ) * inverse );
 		float facing = max( dot( normal, toLamp ), 0.0 ) * inverse;
-		light += tint.rgb * ( cone * facing * molenLampFalloff( distanceSquared, tint.w, beam.w * beam.w ) );
+    vec3 incident=tint.rgb * ( cone * facing * molenLampFalloff( distanceSquared, tint.w, beam.w * beam.w ) );
+    light+=incident;
+    if(float(b)<cap && facing>0.0) glints+=incident*molenGlint(eye,normal,toLamp*inverse,f0,rough);
 	}
 	return light;
 }
@@ -588,8 +613,7 @@ const INCLUDE = '#include <lights_fragment_maps>';
 
 /**
  * Add the lamp field to a WebGL shader built from three's lit chunks (standard, physical,
- * Lambert, Phong, toon); false if it has none. Diffuse only: the lamps' light joins the direct
- * diffuse light, as a point light's would without its highlight.
+ * Lambert, Phong, toon). Only physical and standard materials take highlights.
  */
 export function injectLampField(
   shader: THREE.WebGLProgramParametersWithUniforms,
@@ -599,7 +623,18 @@ export function injectLampField(
   if (!fragment.includes(INCLUDE)) return false;
   shader.fragmentShader = `${LAMP_FIELD_GLSL}\n${fragment.replace(
     INCLUDE,
-    `reflectedLight.directDiffuse += molenLampLight( geometryPosition, geometryNormal ) * BRDF_Lambert( material.diffuseColor );\n${INCLUDE}`,
+    `vec3 molenSpecular = vec3(0.0);
+float molenRough = 1.0;
+vec3 molenF0 = vec3(0.0);
+#ifdef STANDARD
+  molenRough = material.roughness;
+  molenF0 = material.specularColor;
+  #ifdef USE_CLEARCOAT
+    molenRough = mix(molenRough, min(molenRough,material.clearcoatRoughness),material.clearcoat*0.6);
+  #endif
+#endif
+reflectedLight.directDiffuse += molenLampLight( geometryPosition, geometryNormal, molenRough,molenF0,molenSpecular ) * BRDF_Lambert( material.diffuseColor );
+reflectedLight.directSpecular += molenSpecular;\n${INCLUDE}`,
   )}`;
   Object.assign(shader.uniforms, uniforms);
   return true;

@@ -51,6 +51,7 @@ export {
   TERRAIN_BUILDING_MAX_HEIGHT,
   TERRAIN_BUILDING_MAX_LEVELS,
   TERRAIN_BUILDING_MAX_SLENDERNESS,
+  TERRAIN_LEVELS_FROM_HEIGHT_TAG,
   type TerrainBuildingMeasure,
   withPlausibleTerrainBuildingHeights,
 } from './building-heights';
@@ -307,6 +308,7 @@ export {
 } from './street-frontage';
 export {
   planStreetTrees,
+  STREET_TREE_DEFAULTS,
   type StreetTreeClass,
   type StreetTreeFrame,
   type StreetTreeOptions,

@@ -1,7 +1,7 @@
 /**
  * Street life as events, not beds: horns, sirens, a motorcycle going by, a bus pulling away, a
  * dog, thunder in a storm. Each kind has a rate per minute that depends on how traffic behaves in
- * the country (the horn rates below differ a hundredfold between Delhi and Tokyo), the local hour,
+ * the country (the horn rates below differ twentyfold between Delhi and Tokyo), the local hour,
  * how near a street the listener is, and the weather. Road beds therefore carry no horns, and the
  * same Bengaluru recording no longer honks in Japan.
  *
@@ -31,7 +31,10 @@ type Box = [number, number, number, number];
 /**
  * Ordered: the first box that holds a place wins, so the small specific ones come first. Rates
  * are authored estimates of how often each is heard, not measurements; they set the character of
- * a place (constant horns in Delhi and Cairo, scooter swarms in Hanoi, near silence in Tokyo).
+ * a place (frequent horns in Delhi and Cairo, scooter swarms in Hanoi, near silence in Tokyo).
+ * The busiest places are held to a few horns a minute rather than a realistic count: these are
+ * loud, near one-shot sounds (and South Asia's Delhi street bed is itself full of horns), and a
+ * realistic rate (Delhi was 16 a minute, answered a third of the time) made listening unpleasant.
  */
 const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
   {
@@ -71,7 +74,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[60, 5, 97.5, 37.5]],
     culture: {
       id: 'south-asia',
-      horns: 16,
+      horns: 4,
       motorbikes: 5,
       sirens: 0.06,
       siren: 'north-america',
@@ -82,7 +85,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[97.5, 18, 135, 54]],
     culture: {
       id: 'china',
-      horns: 3,
+      horns: 2,
       motorbikes: 3,
       sirens: 0.08,
       siren: 'north-america',
@@ -93,7 +96,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[92, -11, 141, 24]],
     culture: {
       id: 'southeast-asia',
-      horns: 6,
+      horns: 3,
       motorbikes: 8,
       sirens: 0.06,
       siren: 'north-america',
@@ -104,7 +107,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[24.5, 21.5, 37, 32]],
     culture: {
       id: 'egypt',
-      horns: 12,
+      horns: 3.5,
       motorbikes: 2,
       sirens: 0.06,
       siren: 'europe',
@@ -115,7 +118,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[34, 12, 63, 42]],
     culture: {
       id: 'middle-east',
-      horns: 5,
+      horns: 2.5,
       motorbikes: 1,
       sirens: 0.08,
       siren: 'europe',
@@ -126,7 +129,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[-18, 4, 16, 18]],
     culture: {
       id: 'west-africa',
-      horns: 9,
+      horns: 3,
       motorbikes: 5,
       sirens: 0.04,
       siren: 'europe',
@@ -137,7 +140,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[-20, -36, 52, 37]],
     culture: {
       id: 'africa',
-      horns: 4,
+      horns: 2,
       motorbikes: 2,
       sirens: 0.05,
       siren: 'europe',
@@ -211,7 +214,7 @@ const CULTURES: { boxes: Box[]; culture: TrafficCulture }[] = [
     boxes: [[-120, -56, -30, 32.5]],
     culture: {
       id: 'latin-america',
-      horns: 4,
+      horns: 2,
       motorbikes: 3,
       sirens: 0.1,
       siren: 'north-america',
@@ -458,8 +461,8 @@ export class StreetLife {
       const sound = small ? 'street.horn.scooter' : truck ? 'street.horn.truck' : 'street.horn.car';
       const pos = this.car(f, b);
       this.fire(sound, pos, 0.55 + 0.35 * unitRandom(this.seed, 'horn-gain', b));
-      // Where horns are a language, one is often answered.
-      if (c.horns > 4 && unitRandom(this.seed, 'horn-reply', b) < 0.35)
+      // Where horns are a language, one is sometimes answered.
+      if (c.horns >= 3 && unitRandom(this.seed, 'horn-reply', b) < 0.2)
         this.pending.push({
           atMs: (b + 0.4 + 0.5 * unitRandom(this.seed, 'horn-delay', b)) * 1000,
           sound: small ? 'street.horn.car' : 'street.horn.scooter',

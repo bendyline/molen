@@ -27,6 +27,7 @@ export {
   terrainGroundSourceGeometry,
   terrainGroundSurfaceKind,
 } from './ground-cutout';
+export { WaterWakeField } from './water-wakes';
 
 import * as THREE from 'three';
 import type { TerrainDescriptor } from './descriptor-types';
@@ -245,6 +246,7 @@ export {
   disposeTerrainSemanticObject,
   setTerrainWaterTime,
   type TerrainAirfieldGround,
+  type TerrainBuildingWalls,
   type TerrainSemanticMeshMaterials,
   type TerrainSemanticMeshOptions,
   type TerrainSemanticPyramidLayerOptions,
@@ -346,6 +348,7 @@ export {
   type TerrainTunnelObjectOptions,
   type TerrainTunnelOptions,
   terrainTunnelCeiling,
+  updateTerrainTunnelFittings,
   withTerrainTunnels,
 } from './tunnels';
 

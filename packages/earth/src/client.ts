@@ -397,10 +397,12 @@ export {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthRenderProfile,
   earthShadowCeiling,
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTerrainFades,
   earthWorldgenCacheBytes,
 } from './client/performance';
 export {
@@ -604,8 +606,10 @@ export {
   loadSoundscapeCatalog,
   type SoundscapeContext,
   type SoundscapeEntry,
+  type SoundscapeSettlement,
   selectSoundscape,
   soundscapeLevel,
+  soundscapeSettlement,
 } from './client/soundscape-catalog';
 export {
   type EarthDirectedPoint,
@@ -743,6 +747,11 @@ export {
   EarthVehicles,
   type EarthVehiclesOptions,
 } from './client/vehicles';
+export {
+  EarthViewEffects,
+  type EarthViewEffectsOptions,
+  type EarthWakeTarget,
+} from './client/view-effects';
 export {
   type EarthViewInsets,
   type EarthViewInsetsOptions,

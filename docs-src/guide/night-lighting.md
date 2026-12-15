@@ -26,7 +26,14 @@ floating-origin shifts. Where a window is smaller than a pixel, the facade shows
 half the windows' mean instead, so a distant tower does not sparkle, in patches of four windows
 and then of sixteen lit more or less (as whole floors and wings are) until those too are under a
 pixel: an even glow at the full mean read as a lit slab. The same layer follows all three
-resident building detail levels. Silhouette boxes without windows stay unlit.
+resident building detail levels.
+
+Far off, where the Earth view draws buildings as plain shells until finer tiles replace them,
+each shell's walls carry the same layer, cut into windows a bay wide and a storey high. A shell
+lights the share of its walls its style glazes, at its building's hours (an office keeps office
+hours), a little dimmer than the panes themselves: they show as an even glow, which reads
+brighter than the same light in separate windows. So a far district glows about as it will once
+its buildings are generated, rather than standing dark until then. Box stand-ins stay unlit.
 
 The hour and the schedules come from the renderer's night uniforms, `Renderer.night`: call
 `renderer.setNight({ factor })` once a frame (it reads the Earth sky's `solarHour`, or takes
@@ -183,8 +190,13 @@ smoothly between 210 and 300 m, so none switches on as the camera approaches; pa
 keep their batched glow and pavement pools. From the air the lit lamps reach farther: 300 m plus
 the camera's height above the ground, up to 900 m, fewer where a city has more lamps in that
 reach than the tier keeps (1,024, or 1,536 at High and Ultra). A mast arm's light is a near-white
-LED's, a post-top lantern's a warmer one. The light is diffuse only and casts no shadows; walls
-do not occlude it.
+LED's, a post-top lantern's a warmer one. The field casts no shadows. Walls do not occlude it.
+
+The field supplies diffuse light by default. On both backends, `renderer.lampField.setHighlights(2)`
+also lets the first two lamp slots per cell and the first two beams glint on smooth standard
+and physical materials. It uses their existing surface normals, roughness and specular color.
+The limit ranges from zero to six. Earth disables this at the two lowest levels and caps the
+low-memory profile at one. Wet pavement, metal, glazing and water can all use the same grid.
 
 Lit signs and boards light their surroundings too. Each lit sign carries one emitter
 (`SignMeshBuffers.emitters`: where its lit faces are, the way it faces, its lit area, colour and

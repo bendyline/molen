@@ -15,13 +15,16 @@
  * gentle relief, lit from a fixed sun, so a forest reads as a mass of crowns and not flat paint.
  */
 import * as THREE from 'three';
+import { compactAttribute } from './compact-attributes';
 import { cloneTerrainGroundMaterial } from './ground-material';
 import type { Heightfield } from './heightfield';
 import { hypot2 } from './hypot';
-import { rasterizeLandcoverFeatures } from './landcover-blend';
+import { crispLandcover, landcoverAppearance } from './landcover-appearance';
+import { nearBoundary, rasterizeLandcoverFeatures } from './landcover-blend';
 import { chunkNormalAt, terrainSurfaceTopology } from './mesh';
 import type {
   TerrainBuildingFeature,
+  TerrainBuiltUpCoverage,
   TerrainLandcoverFeature,
   TerrainSemanticPolygon,
   TerrainTransportationFeature,
@@ -72,8 +75,9 @@ export interface TerrainLandcoverRasterData {
   /** Grid vertices per edge, then the grid itself in tile-local X/Z and world Y. */
   verts: number;
   positions: Float32Array;
-  normals: Float32Array;
-  uvs: Float32Array;
+  /** snorm8x4 and unorm16x2, aligned on both graphics backends. */
+  normals: Int8Array;
+  uvs: Uint16Array;
   height: [min: number, max: number];
 }
 
@@ -110,17 +114,21 @@ const RELIEF_LIGHT: readonly [number, number] = [-0.6, -0.8];
 /**
  * The canopy tint for a tile `depth` levels coarser than the finest: a function blending a wooded
  * class's color toward the canopy at a world position, or undefined where woods keep their color.
+ * A measured cover overrides the fallback blend in the absence of an authored cover.
  * Changes and returns the color it is given.
  */
 export function landcoverCanopyTint(
   raster: TerrainLandcoverRasterOptions | undefined,
   depth: number,
   texel = 0,
-): ((color: THREE.Color, worldX: number, worldZ: number) => THREE.Color) | undefined {
+):
+  | ((color: THREE.Color, worldX: number, worldZ: number, observed?: number) => THREE.Color)
+  | undefined {
   const canopy = raster?.canopy;
   if (canopy === undefined || depth < canopy.minDepth) return undefined;
   const crown = new THREE.Color(canopy.color ?? DEFAULT_CANOPY);
-  const cover = Math.min(1, Math.max(0, canopy.cover ?? DEFAULT_CANOPY_COVER));
+  const coverage = (observed?: number) =>
+    Math.min(1, Math.max(0, canopy.cover ?? observed ?? DEFAULT_CANOPY_COVER));
   // The finer octave only where a texel resolves it; past that it would alias into speckle.
   const fine = Math.min(1, Math.max(0, 2 - (2 * texel) / CLUMP_FINE));
   // Unresolved clumps still cover ground. Fade each octave toward its mean
@@ -132,8 +140,10 @@ export function landcoverCanopyTint(
     0.5 +
     (coarse > 0 ? (valueNoise(x / CLUMP_COARSE, z / CLUMP_COARSE) - 0.5) * 0.65 * coarse : 0) +
     (fine > 0 ? (valueNoise(x / CLUMP_FINE + 17.3, z / CLUMP_FINE - 4.1) - 0.5) * 0.35 * fine : 0);
-  if (coarse === 0) return (color) => color.lerp(crown, cover);
-  return (color, worldX, worldZ) => {
+  if (coarse === 0) return (color, _x, _z, observed) => color.lerp(crown, coverage(observed));
+  return (color, worldX, worldZ, observed) => {
+    const cover = coverage(observed);
+    if (cover === 0) return color;
     // Clumps of crowns and gaps: 0.7 to 1.3 of the cover where the canopy stands higher.
     const h = height(worldX, worldZ);
     const tinted = color.lerp(crown, Math.min(1, cover * (0.7 + 0.6 * h)));
@@ -143,6 +153,29 @@ export function landcoverCanopyTint(
     const slope = (dx * RELIEF_LIGHT[0] + dz * RELIEF_LIGHT[1]) * CLUMP_FINE;
     return tinted.multiplyScalar(1 + RELIEF * Math.max(-1, Math.min(1, slope)) * cover);
   };
+}
+
+/** Interpolate evidence between cell centres for the far raster. Point decisions
+ * such as planting keep using the source cell, without this display filter. */
+export function rasterCover(grid: TerrainBuiltUpCoverage, u: number, v: number): number {
+  const { box, columns, rows, values } = grid;
+  const x = Math.max(0, Math.min(columns - 1, ((u - box[0]) * columns) / (box[2] - box[0]) - 0.5));
+  const z = Math.max(0, Math.min(rows - 1, ((v - box[1]) * rows) / (box[3] - box[1]) - 0.5));
+  const left = Math.floor(x);
+  const right = Math.min(left + 1, columns - 1);
+  const top = Math.floor(z);
+  const bottom = Math.min(top + 1, rows - 1);
+  const a = THREE.MathUtils.lerp(
+    values[top * columns + left] ?? 0,
+    values[top * columns + right] ?? 0,
+    x - left,
+  );
+  const b = THREE.MathUtils.lerp(
+    values[bottom * columns + left] ?? 0,
+    values[bottom * columns + right] ?? 0,
+    x - left,
+  );
+  return THREE.MathUtils.lerp(a, b, z - top);
 }
 
 /** Smooth value noise in 0..1 over a unit lattice (deterministic, no state). */
@@ -195,8 +228,37 @@ export function paintLandcoverRaster(
   features: readonly TerrainLandcoverFeature[],
   size: number,
   colors: ReadonlyArray<THREE.Color | ((u: number, v: number) => THREE.Color)>,
+  frame?: { origin: readonly [number, number]; tileSize: number },
 ): { pixels: Uint8Array; opaque: boolean } {
-  const cells = rasterizeLandcoverFeatures(features, size, 0);
+  // Use the source's buffered polygons when available, without keeping a
+  // second texture or ever painting into an uncovered texel.
+  const texel = frame ? frame.tileSize / size : 0;
+  const radius = frame ? Math.min(4, Math.max(1, Math.ceil(16 / texel))) : 0;
+  const stride = size + radius * 2;
+  const cells = rasterizeLandcoverFeatures(features, stride, radius / size);
+  const natural = features.map(
+    (f) =>
+      !crispLandcover(f) &&
+      !['water', 'beach', 'wetland_water', 'runway', 'railway'].includes(landcoverAppearance(f)),
+  );
+  const boundary = frame && features.length > 1 ? nearBoundary(cells, stride, radius) : undefined;
+  const offsets: number[] = [];
+  const weights: number[] = [];
+  for (let dz = -radius; dz <= radius; dz++)
+    for (let dx = -radius; dx <= radius; dx++) {
+      const d = (dx * dx + dz * dz) / (radius + 0.5) ** 2;
+      if (d >= 1) continue;
+      offsets.push(dz * stride + dx);
+      weights.push((1 - d) ** 2);
+    }
+  const contributions = new Float64Array(features.length);
+  const touched: number[] = [];
+  const center = new THREE.Color();
+  const mixed = new THREE.Color();
+  const colorOf = (id: number, u: number, v: number) => {
+    const p = colors[id] as (typeof colors)[number];
+    return typeof p === 'function' ? p(u, v) : p;
+  };
   const pixels = new Uint8Array(size * size * 4);
   const fixed = colors.map((color) =>
     typeof color === 'function' ? undefined : [srgb(color.r), srgb(color.g), srgb(color.b)],
@@ -205,7 +267,8 @@ export function paintLandcoverRaster(
   for (let row = 0; row < size; row++)
     for (let col = 0; col < size; col++) {
       const index = row * size + col;
-      const feature = cells[index] as number;
+      const atCell = (row + radius) * stride + col + radius;
+      const feature = cells[atCell] as number;
       if (feature < 0) {
         opaque = false;
         continue;
@@ -226,6 +289,56 @@ export function paintLandcoverRaster(
         pixels[at + 2] = srgb(color.b);
       }
       pixels[at + 3] = 255;
+      if (!frame || !boundary?.[atCell] || !natural[feature]) continue;
+      const u = (col + 0.5) / size,
+        v = (row + 0.5) / size;
+      const x = frame.origin[0] + u * frame.tileSize,
+        z = frame.origin[1] + v * frame.tileSize;
+      // Broad variation can survive a change of level. Fade it to its mean
+      // when texels grow larger than the pattern.
+      const broad = (valueNoise(x / 114, z / 114) - 0.5) * 0.105 * Math.min(1, 64 / texel);
+      const fringe = (valueNoise(x / 18 + 9.2, z / 18 - 5.8) - 0.5) * Math.min(1, 12 / texel);
+      center.copy(colorOf(feature, u, v));
+      mixed.setRGB(0, 0, 0);
+      let others = 0,
+        own = 0;
+      for (let k = 0; k < offsets.length; k++) {
+        const id = cells[atCell + (offsets[k] as number)] as number;
+        const weight = weights[k] as number;
+        if (id === feature) {
+          own += weight;
+          continue;
+        }
+        if (id < 0 || !natural[id]) continue;
+        const previous = contributions[id] as number;
+        if (previous === 0) touched.push(id);
+        contributions[id] = previous + weight;
+        others += weight;
+      }
+      if (!others) continue;
+      for (const id of touched) {
+        const weight = contributions[id] as number;
+        contributions[id] = 0;
+        // Evaluate at this position, not the neighbour's, so cover evidence
+        // and canopy detail stay in place. A painter may reuse a scratch color.
+        const c = colorOf(id, u, v);
+        mixed.r += c.r * weight;
+        mixed.g += c.g * weight;
+        mixed.b += c.b * weight;
+      }
+      touched.length = 0;
+      {
+        const t = others / (own + others);
+        const sign = center.g - center.r > (mixed.g - mixed.r) / others ? 1 : -1;
+        const share = t * (1 + sign * 1.5 * fringe * (1 - t)) * Math.min(1, 24 / texel);
+        center.lerp(mixed.multiplyScalar(1 / others), share);
+      }
+      center.multiplyScalar(
+        1 + (broad + 0.036 * fringe) * Math.min(1, (4 * others) / (own + others)),
+      );
+      pixels[at] = srgb(center.r);
+      pixels[at + 1] = srgb(center.g);
+      pixels[at + 2] = srgb(center.b);
     }
   if (!opaque) bleed(pixels, size);
   return { pixels, opaque };
@@ -439,8 +552,8 @@ export function landcoverRasterGrid(
   offset: number,
 ): Pick<TerrainLandcoverRasterData, 'verts' | 'positions' | 'normals' | 'uvs' | 'height'> {
   const positions = new Float32Array(verts * verts * 3);
-  const normals = new Float32Array(verts * verts * 3);
-  const uvs = new Float32Array(verts * verts * 2);
+  const normals = new Int8Array(verts * verts * 4);
+  const uvs = new Uint16Array(verts * verts * 2);
   const cell = tileSize / (verts - 1);
   let min = Number.POSITIVE_INFINITY,
     max = Number.NEGATIVE_INFINITY;
@@ -450,9 +563,15 @@ export function landcoverRasterGrid(
       const x = col * cell,
         z = row * cell;
       const y = heightfield.sampleHeight(origin[0] + x, origin[1] + z) + offset;
-      positions.set([x, y, z], index * 3);
-      normals.set(chunkNormalAt(heightfield, origin[0] + x, origin[1] + z), index * 3);
-      uvs.set([col / (verts - 1), row / (verts - 1)], index * 2);
+      positions[index * 3] = x;
+      positions[index * 3 + 1] = y;
+      positions[index * 3 + 2] = z;
+      const n = chunkNormalAt(heightfield, origin[0] + x, origin[1] + z);
+      normals[index * 4] = Math.round(127 * n[0]);
+      normals[index * 4 + 1] = Math.round(127 * n[1]);
+      normals[index * 4 + 2] = Math.round(127 * n[2]);
+      uvs[index * 2] = Math.round((65535 * col) / (verts - 1));
+      uvs[index * 2 + 1] = Math.round((65535 * row) / (verts - 1));
       if (y < min) min = y;
       if (y > max) max = y;
     }
@@ -471,8 +590,8 @@ export function createLandcoverRasterMesh(
 ): THREE.Mesh {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(data.positions, 3));
-  geometry.setAttribute('normal', new THREE.BufferAttribute(data.normals, 3));
-  geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2));
+  geometry.setAttribute('normal', compactAttribute(data.normals));
+  geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2, true));
   // Split cell by cell as the ground beneath is (its heights less one offset choose alike).
   geometry.setIndex(
     new THREE.BufferAttribute(terrainSurfaceTopology(data.verts, false, data.positions), 1),

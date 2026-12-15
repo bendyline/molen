@@ -265,14 +265,24 @@ export class SubjectShadow {
   private readonly glass: DrawnGlass[] = [];
   private readonly glassDepth = glassDepthMaterial();
   private readonly middle = new THREE.Vector3();
-  private readonly release: () => void;
+  private release: () => void = () => {};
   private draws = 0;
   private drawnRadius = 0;
 
-  constructor(renderer: THREE.WebGLRenderer) {
+  /** `renderer`: wrap its shadow pass now; without one, `install` does it later. */
+  constructor(renderer?: THREE.WebGLRenderer) {
     this.light.name = 'molen:subject-shadow';
     this.light.shadow.autoUpdate = false;
     this.light.shadow.mapSize.set(MAP_SIZE, MAP_SIZE);
+    if (renderer) this.install(renderer);
+  }
+
+  /**
+   * Wrap `renderer`'s shadow pass, letting go of any pass wrapped before: three makes a new one
+   * when a WebGL context is restored.
+   */
+  install(renderer: THREE.WebGLRenderer): void {
+    this.release();
     const shadowMap = renderer.shadowMap as unknown as {
       type?: THREE.ShadowMapType;
       render(lights: THREE.Light[], scene: THREE.Object3D, camera: THREE.Camera): void;

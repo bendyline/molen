@@ -13,6 +13,7 @@ import {
   createTerrainWaterMaterial,
   disposeTerrainSemanticObject,
   setTerrainWaterTime,
+  type TerrainBuildingWalls,
   terrainLandcoverColor,
 } from '../src/semantic-client';
 import type { TerrainSemanticTile } from '../src/semantic-types';
@@ -283,6 +284,109 @@ describe('normalized semantic mesh adapter', () => {
     expect(roof).toBeCloseTo((0.04 - 0.01 + 0.01) * tileArea, 3);
     // Only the raised part shows its underside.
     expect(floor).toBeCloseTo(0.01 * tileArea, 3);
+  });
+
+  it("tells a host where each footprint's walls are, with meters along and up them", async () => {
+    const ring = (x: number, z: number, w: number): [number, number][] => [
+      [x, z],
+      [x + w, z],
+      [x + w, z + w],
+      [x, z + w],
+    ];
+    const tile = semanticTile();
+    tile.buildings = [
+      // A courtyard block: its walls are both rings'.
+      {
+        id: 'block',
+        height: 12,
+        polygons: [{ outer: ring(0.2, 0.2, 0.2), holes: [ring(0.25, 0.25, 0.1)] }],
+      },
+      // Two footprints of one feature, one of them raised.
+      {
+        id: 'pair',
+        height: 10,
+        minHeight: 6,
+        polygons: [{ outer: ring(0.6, 0.6, 0.1) }, { outer: ring(0.75, 0.6, 0.1) }],
+      },
+    ];
+    const ctx = context();
+    const reports: {
+      mesh: THREE.Mesh;
+      walls: { id: unknown; polygon: number; start: number; count: number }[];
+    }[] = [];
+    const options = {
+      buildingColors: undefined,
+      onBuildingWalls: (mesh: THREE.Mesh, walls: readonly TerrainBuildingWalls[]) =>
+        reports.push({
+          mesh,
+          walls: walls.map((w) => ({
+            id: w.feature.id,
+            polygon: w.polygonIndex,
+            start: w.start,
+            count: w.count,
+          })),
+        }),
+    };
+    const object = createTerrainSemanticObject(tile, ctx, options);
+    const mesh = object.getObjectByName('semantic:buildings') as THREE.Mesh;
+    // Once, with the mesh, before it is handed back.
+    expect(reports).toHaveLength(1);
+    expect(reports[0]?.mesh).toBe(mesh);
+    const walls = reports[0]?.walls ?? [];
+    expect(walls.map((w) => [w.id, w.polygon])).toEqual([
+      ['block', 0],
+      ['pair', 0],
+      ['pair', 1],
+    ]);
+    const geometry = mesh.geometry;
+    const position = geometry.getAttribute('position');
+    const normal = geometry.getAttribute('normal');
+    const uv = geometry.getAttribute('uv');
+    const size = ctx.tileSize;
+    // Six vertices a wall: eight walls round the block and its courtyard, four round each part.
+    expect(walls.map((w) => w.count)).toEqual([48, 24, 24]);
+    const inWalls = new Set<number>();
+    for (const w of walls) for (let v = w.start; v < w.start + w.count; v++) inWalls.add(v);
+    // Every wall vertex is in a reported run, and nothing else is.
+    for (let v = 0; v < position.count; v++)
+      expect(inWalls.has(v)).toBe(Math.abs(normal.getY(v)) < 0.5);
+    // U runs on round each ring, meters along it; V is meters up from the footprint's floor.
+    const block = walls[0] as (typeof walls)[number];
+    let longest = 0;
+    let highest = 0;
+    for (let v = block.start; v < block.start + block.count; v++) {
+      longest = Math.max(longest, uv.getX(v));
+      highest = Math.max(highest, uv.getY(v));
+    }
+    expect(longest).toBeCloseTo(4 * 0.2 * size, 4);
+    expect(highest).toBeCloseTo(12, 4);
+    const raised = walls[1] as (typeof walls)[number];
+    let low = Number.POSITIVE_INFINITY;
+    for (let v = raised.start; v < raised.start + raised.count; v++)
+      low = Math.min(low, uv.getY(v));
+    expect(low).toBeCloseTo(0, 6);
+    // A slice at a time, the same runs.
+    const sliced: typeof reports = [];
+    await createTerrainSemanticObjectSliced(
+      tile,
+      ctx,
+      {
+        ...options,
+        onBuildingWalls: (m: THREE.Mesh, w: readonly TerrainBuildingWalls[]) =>
+          sliced.push({
+            mesh: m,
+            walls: w.map((x) => ({
+              id: x.feature.id,
+              polygon: x.polygonIndex,
+              start: x.start,
+              count: x.count,
+            })),
+          }),
+      },
+      async (slice) => slice(),
+      0,
+    );
+    expect(sliced.map((r) => r.walls)).toEqual([walls]);
   });
 
   it('stands a raised part from its base to its mapped top, not its height past the base', () => {

@@ -433,6 +433,33 @@ describe('camera-distance instance LOD', () => {
       screenSpace: { viewportHeight: 900, maxPixelError: 2 },
     });
     expect(root.children).toHaveLength(4);
+    root.matrixAutoUpdate = false;
+    root.updateMatrixWorld(true);
+    const child = root.children[0] as THREE.Object3D;
+    const old = child.matrixWorld.elements[12] as number;
+    let updates = 0;
+    const update = child.updateMatrixWorld.bind(child);
+    child.updateMatrixWorld = (force) => {
+      updates++;
+      update(force);
+    };
+    root.updateMatrixWorld();
+    expect(updates).toBe(0);
+    child.position.x += 4;
+    child.updateMatrix();
+    root.updateMatrixWorld();
+    expect(child.matrixWorld.elements[12]).toBeCloseTo(old + 4);
+    root.position.x += 500;
+    root.updateMatrix();
+    root.updateMatrixWorld();
+    expect(child.matrixWorld.elements[12]).toBeCloseTo(old + 504);
+    const dynamic = new THREE.Group();
+    child.add(dynamic);
+    root.updateMatrixWorld();
+    dynamic.position.x = 7;
+    root.updateMatrixWorld();
+    expect(dynamic.matrixWorld.elements[12]).toBeCloseTo(old + 511);
+    child.remove(dynamic);
     material.dispose();
   });
 
@@ -724,6 +751,17 @@ describe('camera-distance instance LOD', () => {
       expect(holder.visible).toBe(false);
       expect(shown(mesh)).toBe(models[2].geometry);
 
+      // A divided stand may have dozens of dormant descendants. Keep
+      // rebases correct while skipping their ordinary hidden walks.
+      const part = partMeshes[0] as THREE.InstancedMesh;
+      root.matrixAutoUpdate = false; // As frozen by the terrain stream.
+      const walk = vi.spyOn(part, 'updateMatrixWorld');
+      root.updateMatrixWorld();
+      expect(walk).not.toHaveBeenCalled();
+      root.updateMatrixWorld(true);
+      expect(walk).toHaveBeenCalledOnce();
+      walk.mockClear();
+
       // At one corner the whole batch would be near detail (it is measured from its nearest
       // point): 400 crowns with cards. Its cells choose instead, as three updates them after it.
       camera.position.set(0, 3, 0);
@@ -732,6 +770,8 @@ describe('camera-distance instance LOD', () => {
       expect(lod.getCurrentLevel()).toBe(0);
       expect(mesh.visible).toBe(false);
       expect(holder.visible).toBe(true);
+      expect(walk).toHaveBeenCalledOnce();
+      walk.mockRestore();
       for (const part of parts) part.update(camera);
       const levels = parts.map((part) => part.getCurrentLevel());
       const plantsAt = (level: number): number =>

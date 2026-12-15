@@ -14,7 +14,7 @@ import { CONVECTION_WAVES } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 
 export interface CloudShadowUniforms {
-  /** The deck's weather map, blurred for soft shadow edges (CloudTextures.shadow). */
+  /** Level two of the cell field for WebGPU's fixed shadow binding (CloudTextures.shadow). */
   molenCloudMap: { value: THREE.Texture };
   /** The v2 volume's map (CloudTextures.cells), read by WebGL's shadows; WebGPU reads the above. */
   molenCloudCells: { value: THREE.Texture };

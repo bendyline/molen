@@ -13,7 +13,7 @@ import {
   validate,
 } from '@bendyline/molen-schema';
 import { describe, expect, it } from 'vitest';
-import { soundscapeEntryIssue } from '../src/client/soundscape-catalog';
+import { soundscapeEntryIssue, soundscapeSettlement } from '../src/client/soundscape-catalog';
 
 const read = <T>(path: string): T =>
   JSON.parse(readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8')) as T;
@@ -166,5 +166,20 @@ describe('every vehicle has a voice', () => {
       if (s.source.site === 'molen') expect(s.source.generator, id).toMatch(/^tools\/synth\.mjs /);
       else expect(s.source.url, id).toMatch(/^https:\/\//);
     }
+  });
+
+  it('tells a city from a town, a village and open country', () => {
+    expect(soundscapeSettlement({ kind: 'city', within: true })).toBe('city');
+    // A large place the map calls a town is still a city.
+    expect(soundscapeSettlement({ kind: 'town', population: 250_000, within: true })).toBe('city');
+    expect(soundscapeSettlement({ kind: 'town', population: 20_000, within: true })).toBe('town');
+    expect(soundscapeSettlement({ kind: 'village', within: true })).toBe('village');
+    expect(soundscapeSettlement({ kind: 'hamlet', within: true })).toBe('village');
+    // Near a city but outside it, or near nothing at all.
+    expect(soundscapeSettlement({ kind: 'city', within: false })).toBe('countryside');
+    expect(soundscapeSettlement(undefined)).toBe('countryside');
+    expect(soundscapeEntryIssue({ ...catalog.entries[0], settlements: ['metropolis'] })).toMatch(
+      /settlements/,
+    );
   });
 });

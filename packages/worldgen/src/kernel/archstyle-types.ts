@@ -242,6 +242,11 @@ export interface ArchLots {
   levels?: NumberRange;
   /** Share of row frontages left open (0..1). */
   gap?: number;
+  /**
+   * Share of invented houses in yards with a second storey (0..1); a block leans one way by up
+   * to 0.15 either side. Default 0.3.
+   */
+  upper?: number;
 }
 
 export interface ArchStyleDoc {

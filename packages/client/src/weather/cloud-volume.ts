@@ -1,7 +1,7 @@
 // The v2 cloud volume on WebGL (CLOUDS-V2.md, "Density", "March", "Lighting"). Drawn on the same
 // camera-centred proxies as v1 (a plane where view rays enter the layer, nested shells inside
 // it), reading the same uniform objects plus the v2 ones, so quality stays uniform-driven and no
-// shader is ever rebuilt. WebGPU keeps the v1 model (three/webgpu-clouds.ts) until it is ported.
+// shader is ever rebuilt. See three/webgpu-cloud-volume.ts for the matching WGSL.
 //
 // Each march iteration reads the cell map once. The map gives the distance into an undisplaced
 // body, a dome over each footprint whose base is level in the middle and curves up toward its
@@ -23,18 +23,18 @@ import {
 import { CLOUD_WEATHER_SIZE } from './noise';
 
 /** Floor-step relaxation early in the march: the floor is this many times smaller at first. */
-const FLOOR_EASE = 4;
+export const FLOOR_EASE = 4;
 /** How much of a distance bound a skip trusts. */
-const RELAXATION = 0.9;
+export const RELAXATION = 0.9;
 /** Growth of lit steps through a cloud. */
-const LIT_GROWTH = 1.5;
+export const LIT_GROWTH = 1.5;
 /**
  * Share of the distance to the displaced surface a near miss steps. Overshooting into a billow
  * is caught by the bisection that follows; creeping (0.28 at first) used every iteration up.
  */
-const NEAR_MISS_STEP = 0.6;
+export const NEAR_MISS_STEP = 0.6;
 /** Deepest shade, in optical depth, a billow casts on itself and its neighbours' creases. */
-const PUFF_SHADE = 2.5;
+export const PUFF_SHADE = 2.5;
 
 const waves = CONVECTION_WAVES.map(
   ([period, dx, dz]) =>
@@ -100,7 +100,10 @@ vec4 cloudMacroAt(vec3 p, float lod, float threshold) {
   // The base: level under the middle of the cloud, curving up into the sides toward the edge of
   // the footprint, so from below it is a rounded pad rather than a plate cut off at the margin.
   // Nothing above the layer.
-  float lift = cloudRound.x * height * edge * edge;
+  // Keep the curved base inside its footprint. Extrapolating the
+  // parabola into empty air made the skip grow quadratically and jump
+  // across entire distant clouds on rays near the horizon.
+  float lift = cloudRound.x * height * min(edge * edge, 1.0);
   d = min(d, min((hm - lift) * cloudColumn.z, cloudSlab.y - p.y));
   // Billows grow toward the top; the base is rippled less.
   float amp = min(max(cloudDisplace.x * height, 20.0), cloudDisplace.y) *
@@ -197,6 +200,11 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
   float a = max(t0, enter);
   entry = a;
   float b = min(min(leave, range.x), min(cloudSlab.w, a + cloudMarch.z));
+  // A camera well above or below the layer sees a wider footprint. Use the
+  // same radius on all four shells so crossing one cannot reset the fade.
+  float altitude = max(0.0, max(cloudSlab.x - ro.y, ro.y - cloudSlab.y));
+  float reach = cloudVolumeMarch.y + 3.0 * altitude;
+  if (cloudVolumeMarch.y > 0.0) b = min(b, reach);
   if (b <= a) return vec4(0.0);
   // The coverage threshold changes over tens of kilometers: once at each end of the ray.
   cloudRayStart = a;
@@ -205,6 +213,9 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
   cloudRayThreshold1 = cloudThreshold((ro + rd * b).xz);
   float steps = max(2.0, floor(cloudVolumeMarch.x * range.y + 0.5));
   float edge = cloudColumn.w;
+  // Reserve samples for the far side of a shallow broken layer. Spending
+  // them all at its base leaves widely spaced slices through distant tops.
+  float ease = cloudVolumeMarch.y > 0.0 ? 0.65 : ${(FLOOR_EASE - 1).toFixed(1)};
   float pix = cloudMap.w;
   float n0 = cloudDisplace.z;
   float horizontal = max(length(rd.xz), 1e-3);
@@ -220,8 +231,19 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
   float phase2 = 1.0;
   float phase3 = 1.0;
   float transmittance = 1.0;
+  // The broad shadow changes slowly inside a billow. Keep just the last
+  // integrated column on this ray. Never reuse across air or a silhouette.
+  float shadowAt = -1e6, shadowBody = 0.0, shadowDepth = 0.0;
   vec3 color = vec3(0.0);
-  float t = a + jitter * max(edge * 0.5, a * pix);
+  // Stagger a grazing ray within its first coarse interval. A fixed few metres
+  // of jitter left whole rows on the same march step at long distances.
+  // Grazing rays need the whole distribution. At close range with
+  // enough samples it breaks the contour into isolated bright pixels.
+  float scatterWidth = mix(1.0, 0.38, smoothstep(12.0, 22.0, steps) *
+    (1.0 - smoothstep(3000.0, 9000.0, a)));
+  jitter = 0.5 + (jitter - 0.5) * scatterWidth;
+  float initial = min(0.15 * (b - a) / steps, 1.5 * edge);
+  float t = a + jitter * max(max(edge * 0.5, a * pix), initial);
   float prevT = a;
   float prevD = -1.0;
   float ds = 0.0;
@@ -233,10 +255,11 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
     float left = steps - float(i);
     // The least step that still reaches b in the iterations left (geometric), eased early on.
     float reachStep = t * (pow(b / max(t, 1.0), 1.0 / left) - 1.0) /
-      (1.0 + ${(FLOOR_EASE - 1).toFixed(1)} * left / steps);
-    float floorStep = max(max(edge * 0.5, t * pix), reachStep);
+      (1.0 + ease * left / steps);
+    float stride = mix(0.935 + 0.13 * jitter, 1.0, step(left, 1.0));
+    float floorStep = max(max(edge * 0.5, t * pix), reachStep * stride);
     // Edges widen with distance and with coarse steps, so a far cloud is softened, not missed.
-    float wide = max(max(edge, 0.75 * t * pix), 0.6 * floorStep);
+    float wide = max(max(edge, 0.75 * t * pix), min(0.6 * floorStep, 2.0 * edge));
     float soften = 0.5 * (wide - edge);
     vec3 p = ro + rd * t;
     float lod = max(0.0, log2(max(t * texels, 1e-6)));
@@ -251,6 +274,7 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
       if (cloudAnvil.y > 0.0 && p.y < anvilY && rd.y > 0.0)
         skip = min(skip, (anvilY - p.y) / rd.y + q.y);
       prevT = t;
+      shadowAt = -1e6;
       prevD = reachOut;
       t += max(floorStep, skip);
       lit = false;
@@ -260,6 +284,7 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
     float surface = cloudSurface(p, q, wide, soften, t, true, n);
     if (surface <= 0.0) {
       prevT = t;
+      shadowAt = -1e6;
       prevD = surface;
       t += max(floorStep, -surface * ${NEAR_MISS_STEP.toFixed(2)});
       lit = false;
@@ -330,7 +355,17 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
     float inner = max(surface - soften, 0.0);
     float depth;
     if (cloudLighting.w > 1.5) {
-      depth = cloudLightDepth(p, lod, jitter, threshold);
+      // Lit steps start at 0.75 widths and grow by 1.5. Reuse at most
+      // one such step, and only if the body depth changes little.
+      if (t >= shadowAt && t - shadowAt < min(200.0, 1.65 * wide) &&
+          abs(q.x - shadowBody) < 0.45 * wide && q.x > wide && shadowBody > wide) {
+        depth = shadowDepth;
+      } else {
+        depth = cloudLightDepth(p, lod, jitter, threshold);
+        shadowAt=t;
+        shadowBody=q.x;
+        shadowDepth=depth;
+      }
       // Each billow shades itself; the march above sees only the undisplaced bodies. Read the
       // billows once more a little way toward the sun: on a billow's sunward side the light has
       // only just come in, on its far side and in the creases under its neighbours it came
@@ -384,7 +419,13 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
     float diffused = cloudLighting.y * cloudLighting.z / (1.0 + 0.075 * columnDepth);
     vec3 light = cloudSunColor * (sunlight * cloudScatter.y * mix(1.0, crease, 0.5) + diffused) +
       cloudAmbientTop * sky * crease + cloudAmbientBottom * ground;
-    light *= cloudLighting.x;
+    // Skylight reflected back into thick, shaded shoulders. It fades at
+    // the rim and under the deck where the warm ground bounce dominates.
+    light += cloudAmbientTop * (0.14 * (1.0-exp(-0.45*depth)) * h * crease);
+    // Keep a warm crown over a cool base. Height comes from the same
+    // weather column on every shell, including when viewed from above.
+    float base = (1.0 - smoothstep(0.0, 0.68, h)) * smoothstep(0.05, 0.55, cloudLighting.z);
+    light *= mix(vec3(1.0), vec3(0.68, 0.80, 1.02), base) * cloudLighting.x;
     float stepTransmittance = exp(-d * density * segment);
     color += transmittance * (1.0 - stepTransmittance) * light;
     transmittance *= stepTransmittance;
@@ -395,6 +436,7 @@ vec4 cloudMarchRay(vec3 ro, vec3 rd, float t0, vec2 range, float jitter, out flo
   }
   float alpha = (1.0 - transmittance) *
     (1.0 - smoothstep(cloudSlab.w * cloudPhase.w, cloudSlab.w, entry));
+  if (cloudVolumeMarch.y > 0.0) alpha *= 1.0 - smoothstep(reach * 0.55, reach, entry);
   return vec4(color * (alpha / max(1.0 - transmittance, 1e-4)), alpha);
 }
 

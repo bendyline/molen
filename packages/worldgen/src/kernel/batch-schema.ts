@@ -169,6 +169,32 @@ const buildingRequest = z.strictObject({
     .max(3)
     .describe('Towers and domes the building carries, in its style materials.')
     .optional(),
+  materialIdentity: z
+    .string()
+    .min(1)
+    .optional()
+    .describe(
+      'Seeds the materials and tints in place of identity: buildings sharing it are built of the same brick and roofing.',
+    ),
+  stack: z
+    .strictObject({
+      capped: z
+        .boolean()
+        .describe('Another stage stands on this one: a plain flat deck under it.')
+        .optional(),
+      tower: z
+        .boolean()
+        .describe('A stage of a tower: tiers of small plain openings, one to a level.')
+        .optional(),
+      spire: z
+        .number()
+        .gt(0)
+        .max(0.9)
+        .describe('A pointed roof over the whole outline, rising this share of the height.')
+        .optional(),
+    })
+    .describe('Where the building stands among mapped parts stacked on one another.')
+    .optional(),
   style: z
     .string()
     .regex(DOTTED_ID_RE)

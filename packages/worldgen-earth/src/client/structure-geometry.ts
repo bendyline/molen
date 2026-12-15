@@ -279,6 +279,8 @@ export function clipStructureObject(source: THREE.Object3D, size: number): THREE
       part.receiveShadow = mesh.userData.shadowCaster !== false;
       if (mesh.userData.shadowCaster === false) part.userData.shadowCaster = false;
       if (mesh.userData.walkIgnore === true) part.userData.walkIgnore = true;
+      // A clipped pool is still water to the walker (see `markModelWater`).
+      if (mesh.userData.modelWater === true) part.userData.modelWater = true;
       part.userData.worldgenOwnedGeometry = true;
       result.add(part);
     });

@@ -30,9 +30,9 @@ const profiles = [
 type ExplorerProfile = (typeof profiles)[number];
 
 /**
- * The explorer opens on a fair day: sunny conditions with scattered fair-weather cumulus (two
- * eighths of the sky, about as deep as they are wide, based at the sunny air's condensation
- * level), so a street-level sky is not a bare gradient. Scattered cloud dims the sun only a little.
+ * A composed fair day for previews, or the fallback when regional data is absent.
+ * Leave space between the crowns. Keep the base at the air's condensation level
+ * and give each cloud a sunlit shoulder that reads from a high camera.
  */
 function explorerProfile(
   profile: ExplorerProfile,
@@ -46,10 +46,10 @@ function explorerProfile(
     wind: { ...sunny.wind, convection: 0.6 },
     clouds: {
       type: 'cumulus',
-      coverage: 0.25,
+      coverage: 0.2,
       density: 0.5,
       baseAltitude: Math.round(cumulusBaseAltitude(sunny) / 50) * 50,
-      thickness: 450,
+      thickness: 720,
       scale: 24000,
     },
   };
@@ -114,8 +114,7 @@ export function createWeatherControls(
   const publish = (next: WeatherData): void => {
     data = next;
     renderer.setWeather(data);
-    if (renderer.backend === 'webgl' && params.get('sky') !== 'daylight')
-      renderer.setHaze(earthWeatherHaze(data));
+    if (params.get('sky') !== 'daylight') renderer.setHaze(earthWeatherHaze(data));
     if (first) {
       world.spawnRaw({ weather: data }, 'world-weather');
       first = false;

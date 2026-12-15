@@ -11,6 +11,7 @@ import {
   isSimpleRing,
   offsetRing,
   pointInRing,
+  ringCentroid,
   ringSignedArea,
   ringStrictlyInside,
   ringsOverlap,
@@ -1084,6 +1085,76 @@ export function buildDeckRoof(
     }
   }
   return deck;
+}
+
+export interface SpireRoofSpec {
+  /** Wall top the spire stands on. */
+  eave: number;
+  /** Tip above the eave, meters. */
+  height: number;
+  /** Drip edge past the walls, meters. */
+  overhang: number;
+  /** Detail tier: from 2 the spire stands flush on its walls. */
+  tier: number;
+}
+
+/**
+ * A spire over a whole outline: one face from each wall up to a tip over the plan's middle, so a
+ * square tower takes a four-sided spire and an octagonal one an eight-sided spire. Meant for the
+ * compact plan of a tower's stage. Returns the tip's height, or undefined for a plan with no
+ * area or a spire of no height.
+ */
+export function buildSpireRoof(
+  outline: readonly Vec2[],
+  spec: SpireRoofSpec,
+  surfaces: RoofSurfaces,
+  out: MeshBufferBuilder,
+): number | undefined {
+  const area = Math.abs(ringSignedArea(outline));
+  const perimeter = ringLength(outline);
+  if (area <= 0 || perimeter <= 0 || spec.height <= 0) return undefined;
+  const [cx, cz] = ringCentroid(outline);
+  const tip: Vec3 = [cx, spec.eave + spec.height, cz];
+  // Twice the area over the perimeter is how far a square's walls stand from its middle.
+  const slope = spec.height / ((2 * area) / perimeter);
+  const overhang = spec.tier >= 2 ? 0 : Math.max(0, spec.overhang);
+  const low = overhang > 0 ? offsetRing(outline, overhang) : outline;
+  const lowY = spec.eave - overhang * slope;
+  const roof = surfaces.roof;
+  for (let index = 0; index < low.length; index++) {
+    const a = low[index] as Vec2;
+    const b = low[(index + 1) % low.length] as Vec2;
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (length < 1e-6) continue;
+    const pa: Vec3 = [a[0], lowY, a[1]];
+    const pb: Vec3 = [b[0], lowY, b[1]];
+    const ab: Vec3 = [pb[0] - pa[0], 0, pb[2] - pa[2]];
+    const at: Vec3 = [tip[0] - pa[0], tip[1] - pa[1], tip[2] - pa[2]];
+    const cross: Vec3 = [
+      ab[1] * at[2] - ab[2] * at[1],
+      ab[2] * at[0] - ab[0] * at[2],
+      ab[0] * at[1] - ab[1] * at[0],
+    ];
+    // Every face looks up and out, whichever way the outline winds.
+    const normal = normalize3(cross[1] < 0 ? [-cross[0], -cross[1], -cross[2]] : cross);
+    const tx = ab[0] / length;
+    const tz = ab[2] / length;
+    const along = at[0] * tx + at[2] * tz;
+    const slant = Math.hypot(at[0] - along * tx, at[1], at[2] - along * tz);
+    out.addTriangle(
+      roof.slot,
+      roof.ref,
+      [pa, pb, tip],
+      normal,
+      [
+        [0, slant],
+        [length, slant],
+        [along, 0],
+      ],
+      roof.color,
+    );
+  }
+  return tip[1];
 }
 
 function ringLength(ring: readonly Vec2[]): number {

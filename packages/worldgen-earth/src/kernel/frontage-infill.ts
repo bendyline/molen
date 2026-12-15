@@ -117,6 +117,18 @@ const ROW_UNITS = { min: 2, max: 2 };
 const ROW_SETBACK = { min: 0.3, max: 1.2 };
 const ROW_DEPTH = { min: 9, max: 13 };
 const ROW_LEVELS = { min: 2, max: 3 };
+
+/**
+ * The chance an invented house in a yard has one storey, the rest two: one less the style's share
+ * with a second (`lots.upper`; three in ten where it names none), the whole block leaning one way
+ * by up to 0.15 (`lean`, 0..1, the block's own draw) and never past none or all, so the share is
+ * the mean and none means none.
+ */
+function oneStoreyChance(upper: number | undefined, lean: number): number {
+  if (upper === undefined) return 0.55 + lean * 0.3;
+  const spread = Math.min(0.15, upper, 1 - upper);
+  return 1 - upper - spread + 2 * spread * lean;
+}
 /** A row's setback is measured from the back of the footway a street carries beside it, m. */
 const ROW_WALK = 1.9;
 /**
@@ -764,7 +776,7 @@ export function inferBuildingFootprints(
               ? unit01(hash, 4) < 0.8
                 ? 2
                 : 3
-              : unit01(hash, 4) < 0.55 + unit01(blockHash, 4) * 0.3
+              : unit01(hash, 4) < oneStoreyChance(pattern?.upper, unit01(blockHash, 4))
                 ? 1
                 : 2,
           tags: {

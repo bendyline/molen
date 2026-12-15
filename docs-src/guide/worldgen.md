@@ -209,6 +209,16 @@ known by from a distance, in the style's own wall and roof materials: a square t
 a `minaret` at a corner, or a stepped `shikhara`. A crown is sized from the footprint, stands
 inside it, and is omitted on one narrower than 3.5 m.
 
+A request's `stack` says where it stands among mapped parts stacked on one another, as a tower's
+stages are. A `capped` stage has another standing on it: it ends in a plain deck, with no roof of
+its own, parapet or rooftop. A `tower` stage has tiers of small plain openings (punched, at most
+1.1 m by 2.6 m) in place of a storey's windows, and no storefront. `spire` gives the top stage a
+pointed roof over its whole outline, rising the given share of the stage's height: a spire, a
+belfry's low pyramid or a minaret's cone, which takes the mapped top. A request's
+`materialIdentity` seeds its wall, roof, trim and window materials and their tints in place of its
+own identity and street, so buildings that give the same value are built of one brick and one
+roofing. A stage standing on another (a `minHeight` above zero) has no plinth band.
+
 `props` attach pack or builtin models: `roof-ridge` walks the ridge of the dominant wing
 (chimneys), `roof-flat` fills a flat roof with `margin` from every edge (rooftop units),
 `roof-edge` lines the outer edges at the parapet (canales), and `ground-any` sets models on the
@@ -407,6 +417,13 @@ sidecar when the asset is first used and check it then with `checkAssetSidecar(d
 The default pack lists ~5,900 sidecars (~25 MB), so this is most of what a first load fetches. The
 Earth view resolves this way, and its landmark streaming checks each sidecar as it loads.
 
+The resolved pack's `hash` is a canonical hash over every document, which costs about 200 ms of
+the ~340 ms the default pack takes to resolve on a desktop. A runtime that already has an identity
+for the documents can pass it: `resolveStylePackDocuments(root, readDoc, { hash:
+pack.manifest.contentHash })` validates as before and takes that as the `hash`. Use it where the hash
+keys something within one engine version (the Earth view's tile cache does); leave it out where the
+hash must be reproduced from the documents alone.
+
 ## 7. Earth binding: `molen/region-atlas@1`
 
 An atlas lists prioritized regions (a lon/lat bbox and/or polygons) with ordered style rules and a
@@ -445,11 +462,40 @@ ends no higher) leaves the ground they share to that part and is generated as wh
 it. Of two parts spanning the same heights, the same one keeps the shared ground in every tile.
 Parts and outlines without a mapped height are left as mapped.
 
+An outline whose ground is three quarters its parts (counting the parts lying mostly in it, adopted
+or reaching past it) is all parts. It leaves every one of them its ground, lower ones too, and what
+it keeps round them stands no taller than the lowest of them, under their labels when it has none
+of its own. The Westerkerk's outline (35.2 m, untyped) and its parts were drawn on different nodes:
+the 15 m hall reached a few meters past the outline, so the outline did not take it, and what the
+outline kept round the tall nave stood as a 35 m block of flats over the hall's aisles.
+
+Once every piece has its request, the pieces that are one building are joined (`building-stacks.ts`).
+A raised part rests on another when its base meets the other's top (within 1.5 m) and the two
+share at least half of the smaller one's plan. That holds for a stage set back inside the one
+below, and for one reaching past it: a water tower's tank on its shaft, or the Hawaii State
+Capitol's slab over its office block, chambers and columns. Each set of pieces resting on one
+another is one stack. Its stages share the materials and street of its largest piece on the lowest
+ground. A stage the stages resting on it cover by at least 30% is `capped`, and a stack slender
+enough to be a shaft (below) is a `tower`. Stages the map does not type take the type and style of
+the first stage that has one. A part typed only as what it is (`roof`, `balcony`, `column` and the
+like) never gives its type to the rest. Where no stage is typed, every stage takes the style of
+the largest by volume: the style rules choose by each stage's own size, and gave the Capitol's
+stages three styles and three wall materials. A tower the map does not type at all
+(`building:part=yes`) standing against a place of worship is that place's tower, in its labels and
+style. The Westertoren is five such stages against the Westerkerk. The Oude Kerk's tower is a square
+base to 30 m under two octagons, to 40 m and to 58 m. Generated one by one, each stage was a
+building of its own: its own roof, plinth band, brick and house windows.
+
 Stock Protomaps buildings should be extracted through zoom 15. At zoom 14 and below the
 basemap merges footprints and rounds heights; zoom 15 retains individual features and the
 available unrounded heights. The adapter consumes height, minimum height, and building parts.
-The basemap derives some heights from floor counts, but does not retain raw floor counts, roof
-shape, roof material, or the original building type for ordinary outlines. Missing attributes
+The basemap writes a floor count it was given without a height as `levels × 3 + 2` m and drops
+the count: most of the heights it carries are counts (70% of a central Seattle tile's, 96% of
+Sydney's). From zoom 15 the Protomaps decoder reads a whole building's height of that shape
+back into `levels`, keeping the height, and tags it `molen:levels-from-height`
+(`TERRAIN_LEVELS_FROM_HEIGHT_TAG`); heights of 100 m and more are left as measurements (see
+[How tall an unmeasured building is](#how-tall-an-unmeasured-building-is)). The basemap keeps
+no roof shape, roof material, or original building type for ordinary outlines. Missing attributes
 remain estimates; residential land use is evidence of likely use, not a zoning or floor-count
 record.
 
@@ -518,7 +564,10 @@ for none (of 37 town tiles surveyed in November 2026, 21 had heights on 2% of th
 fewer). Storeys therefore come from four places, in this order:
 
 1. **A mapped height.** The wall and roof fill it exactly; the style's storey height decides how
-   many rows of windows that is, and the rows are stretched to fit.
+   many rows of windows that is, and the rows are stretched to fit. With levels besides (mapped,
+   or read back out of a Protomaps height), the levels are the rows. Read as a measurement, the
+   8 m the basemap writes for two levels was three of a Southwest house style's floors, and the
+   11 m for three was four.
 2. **Mapped levels.** That many rows, at the style's storey height.
 3. **A dense-district prior** (`districtLevels`): an unmeasured block of 250 m² or more on ground
    that footprints cover by a third or more, on commercial land or none, rises from 3 toward 10
@@ -528,7 +577,9 @@ fewer). Storeys therefore come from four places, in this order:
 The last two are guesses, and a guess is bounded by its surroundings. `measuredStoreys(tile,
 size)` reads how tall a place is built from its own map: the storeys four in five of its
 measured buildings stay within, once at least eight footprints of 60 m² or more carry a height
-or a level count (a smaller one is a mast or a minaret). `guessCeiling` is that figure or the
+or a level count (a smaller one is a mast or a minaret). A level count is read as it is and a
+height alone at 3.2 m a storey, so a street of two-level houses the basemap wrote as 8 m counts
+as two storeys, not three. `guessCeiling` is that figure or the
 region's ordinary block of flats, whichever is greater: the upper end of the fallback of the
 style the region's rules give a block of flats, three storeys in the Cyclades and five in
 Naples. The district prior stops at the ceiling, and every mapped building with neither a height
@@ -546,7 +597,10 @@ tower style) standing 20 m or more and five and a half times its footprint's sid
 tower, a tower house, a minaret, a chimney or a lighthouse does. It is drawn with a tier of
 openings every 11 m in its region's masonry. Divided into storeys, the Torre del Mangia (102 m
 on 21 m²) was 29 floors of flats. A slender part of a larger tower is that tower's and keeps
-its storeys, and so does a building whose levels the map counts.
+its storeys, and so does a building whose levels the map counts. Levels read back out of a
+Protomaps height do not count: they are tiered like a height alone, which is how most mapped
+shafts arrive. A stack of stages is tested as one shaft, from its top down to the base stage's
+plan.
 
 A place of worship takes its region's `worship` style and a crown from its religion, which the
 basemap carries as the POI's `kind_detail`: `worshipCrowns(religion, regionId, areaM2)` returns a
@@ -555,6 +609,18 @@ and a minaret for a mosque, a stepped tower for a Hindu or Jain temple, and noth
 traditions told by their roof and walls alone. A footprint from 25 m² is recognized when it
 carries the POI's id or holds its point alone; a hall up to 3,000 m² when the point is the only
 business in it. These are the commonest forms for a region, not a record of the building.
+
+The pieces of one place of worship are one building: those that touch, each labelled one by a POI
+or by the basemap's building kind (`church`, `mosque`, `temple` and the other `worship` classes),
+take the largest one's style, materials and street. A mapped tower among them carries the crown
+its use would have generated. That tower is a shaft, or a nearly square piece (no more oblong than
+about 2:1) rising higher than the largest one, at least two and a half times its plan's side.
+Its top stage gets a spire, a belfry's cap or a minaret's cone, by the same tradition and region
+as `worshipCrowns` (`towerSpireShare`), and no spire, belfry or minaret crown is generated beside
+it. A domed tradition's tower keeps its style's roof. A spire takes at most three fifths of a top
+stage and two fifths of a tower of one piece. The regional `worship` styles have no floors. A
+hall's storey is 9.5 to 11 m with one window to a bay, 5.5 to 7 m tall and 1.8 to 2.4 m up, so a
+church is a tier of tall lights, two where it rises to a clerestory, not four floors of flats.
 
 ### Inferred buildings where outlines are missing
 
@@ -627,8 +693,10 @@ A house in a yard is one street pattern among several. The regional house style'
 `lots` says how the lots it invents line a street: `rows` is the share of blocks built as rows,
 fronts wall to wall at the back of the footway; `units` how many fronts stand to each 16 m of
 frontage (three is a 5.3 m tube house, one a 16 m front); `setback`, `depth` and `levels` their
-ranges; `gap` the share of frontages left open; and `compact` fills a detached lot's frontage
-close to the street. A block of 128 m is rows or yards as a whole, so one street keeps one
+ranges; `gap` the share of frontages left open; `compact` fills a detached lot's frontage
+close to the street; and `upper` is the share of houses in yards with a second storey (default
+0.3; a block leans one way by up to 0.15 either side, and the US Southwest's is 0.12). A block
+of 128 m is rows or yards as a whole, so one street keeps one
 pattern, and within a row the storeys and rear walls step from house to house while the fronts
 hold the street line. Each front is its own building with its own door and path, its side walls
 are party walls (`partyEdges`), and its style is the one the region's rules give the label
@@ -1042,8 +1110,9 @@ screen-door twins of their materials. The twins draw complementary halves of a f
 pattern, so each pixel shows one level or the other, and nothing is sorted or blended. A level
 asks for its twins ahead, every half second until they are built, and a change before they are is
 a cut. A fade the camera turns back from ends at once on the level it wants. Instanced
-vegetation, which swaps its levels' geometry within one batch, still changes level at once, and
-under WebGPU every change is a cut.
+vegetation swaps geometry within one batch, so its individual changes remain cuts. Earth
+spreads those changes across cells with a deterministic 6% variation in the projected
+threshold. Prepared opaque standard materials can dissolve on WebGPU as well as WebGL.
 
 A shared `lodPolicy: ScreenSpaceLodPolicy` enables projected-screen-size LOD for vegetation and
 buildings. Instanced vegetation measures the camera's distance to each batch's bounds, not to its
@@ -1131,7 +1200,8 @@ changes and disposing when the entity goes away.
 - Party walls are found between separately mapped footprints. A terrace mapped as one long
   outline is still one building under one roof.
 - Crowns are five forms, placed by rule (a tower at one end, a dome over the middle), not where
-  the real building has them.
+  the real building has them, unless the map has the tower. A mapped tower's spire is one plain
+  pyramid over its top stage's outline, with no lantern, clock or openwork.
 - Tower tops are four forms chosen by seed and height, not the real building's crown, and
   setbacks follow the style, not the building's mapped stages. A cut piece at a tile edge gets
   neither, so a tower split by a tile seam keeps a plain roof.

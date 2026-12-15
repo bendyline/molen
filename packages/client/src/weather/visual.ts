@@ -12,7 +12,7 @@ import { SLOW_FRAMES, slowFrameBudget } from '../frame-admission';
 import type { SkyFrame } from '../sky/visual';
 import { CloudFormations, type CloudPeak } from './cloud-formations';
 import type { CloudShadowUniforms } from './cloud-shadows';
-import { CloudSheet, type SheetLight } from './cloud-sheets';
+import { CloudSheet, type SheetLight, type SheetMaterialFactory } from './cloud-sheets';
 import { createWebGlCloudVolumeMaterial } from './cloud-volume';
 import {
   type CloudQuality,
@@ -53,6 +53,8 @@ export interface WeatherVisualOptions {
   textures?: CloudTextures;
   /** The cloud deck's material for the renderer's backend; the WebGL material by default. */
   createCloudMaterial?: (uniforms: CloudUniforms, textures: CloudTextures) => THREE.Material;
+  /** Backend material for the middle and high layers. */
+  createSheetMaterial?: SheetMaterialFactory;
   /** Per-pixel cloud work; default 'medium'. See `setCloudQuality`. */
   quality?: CloudQuality;
   /**
@@ -81,6 +83,7 @@ export class WeatherVisual {
   private state: ResolvedWeather;
   private readonly textures: CloudTextures;
   private readonly ownsTextures: boolean;
+  private readonly createSheetMaterial: SheetMaterialFactory | undefined;
   private readonly createCloudMaterial: WeatherVisualOptions['createCloudMaterial'];
   private readonly noiseBudgetMs: number;
   /** This update's noise budget: `noiseBudgetMs`, grown for slow frames. */
@@ -135,6 +138,7 @@ export class WeatherVisual {
     this.ownsTextures = options.textures === undefined;
     this.textures = options.textures ?? new CloudTextures(cloudNoise());
     this.createCloudMaterial = options.createCloudMaterial;
+    this.createSheetMaterial = options.createSheetMaterial;
     this.quality = options.quality ?? 'medium';
     this.noiseBudgetMs = options.noiseBudgetMs ?? 3;
     this.frameNoiseBudgetMs = this.noiseBudgetMs;
@@ -264,7 +268,7 @@ export class WeatherVisual {
     uniforms.molenCloudField.value.copy(u.field);
     uniforms.molenCloudMix.value.copy(u.mix);
     uniforms.molenCloudFit.value.set(u.erode.z, u.shadowDepth, 0.35, u.relief.x);
-    // v2 (WebGL): the volume's own footprints.
+    // The volume's own footprints on both backends.
     uniforms.molenCloudCellMap.value.set(u.map.x, u.map.y, u.map.z, 80);
     uniforms.molenCloudBody.value.copy(u.body);
     uniforms.molenCloudWaves.value.copy(u.waves).setW(u.column.x);
@@ -500,7 +504,7 @@ export class WeatherVisual {
           i === 0 ? 'molen:cloud-middle' : 'molen:cloud-high',
           this.textures.sheets,
           this.textures.noise,
-          this.backend,
+          this.createSheetMaterial,
           this.uniforms.fog,
           this.uniforms.fogColor,
         );

@@ -211,6 +211,24 @@ describe('worldgen formats', () => {
       ),
     ).rejects.toThrow(/id_mismatch|declares id/);
   });
+
+  it('takes a supplied hash instead of hashing the documents, with the same result otherwise', async () => {
+    const read = async (path: string): Promise<unknown> => structuredClone(TEST_PACK_DOCS[path]);
+    const hashed = await resolveStylePackDocuments(structuredClone(TEST_PACK_ROOT), read);
+    const named = await resolveStylePackDocuments(structuredClone(TEST_PACK_ROOT), read, {
+      hash: 'sha256:pack-content-hash',
+    });
+    expect(named.hash).toBe('sha256:pack-content-hash');
+    expect({ ...named, hash: hashed.hash }).toEqual(hashed);
+    // Validation still runs: a supplied hash skips only the hashing.
+    const broken = structuredClone(TEST_PACK_ROOT) as Record<string, unknown> & {
+      defaults: { style: string };
+    };
+    broken.defaults.style = 'test.pack.hous';
+    await expect(
+      resolveStylePackDocuments(broken, read, { hash: 'sha256:pack-content-hash' }),
+    ).rejects.toThrow(/default_style_missing|did you mean "test.pack.house"/);
+  });
 });
 
 it('validates positive, ordered crown-width ranges', () => {

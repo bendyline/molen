@@ -276,8 +276,19 @@ stay lit late, an office empties after work, a mall closes.
 - Tests: the row from builder to cell to pane (`night-windows.test.ts`), and a hotel tile's
   building and the use mapping (`building-use.test.ts`). worldgen 508 and worldgen-earth 754 tests
   pass.
-- Landmarks take their row from night sheets (below). Facade floods for generated buildings and
-  a night tint for distant shells are not built.
+- Landmarks take their row from night sheets (below). Facade floods for generated buildings are
+  not built.
+- Distant shells light their windows (2026-12-14). Over Amsterdam at night the coarse tiles' shells
+  stood dark, and their districts lit up all at once as finer tiles replaced them. Now terrain's
+  `onBuildingWalls` reports each footprint's wall vertices, and worldgen's
+  `NightWindowLighting.shellGeometrySteps` lays the window layer over them, a building a pane, in
+  its look's bays and storeys (`DistantLook.windows`), on the row its use names. Its share is
+  `nightShellShare`: the glass share times the occupancy times 0.6. At the glass share alone, a band
+  of shells read a fifth brighter in mean luma than the generated band before it (an even wash
+  against separate lit panes); at 0.6 they meet (luma 28-31 against 29, from 270 m at 20:30).
+  Walls share corners, so the layer is indexed: 4.4 MB for 4,300 shells in that view instead of
+  9.7 MB, built in steps of at most 1.6 ms. Box stand-ins on the tiles next to the finest are still
+  unlit.
 
 **Phase 7 (landmarks).** The Strip's landmarks light as they are known for. From 330 m over
 Tropicana Avenue at 21:00 the Sphere is an animated screen of slow colour bands, the High

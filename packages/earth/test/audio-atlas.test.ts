@@ -55,25 +55,22 @@ describe('the soundscape atlas: what plays where, and when', () => {
     const tokyo = await listen(PLACES.tokyo, { month: 4, hour: 17, terrain: STREET });
     expect(category(tokyo.loops, 'traffic')).toEqual(['world.traffic.japan.75271']);
     const delhi = await listen(PLACES.delhi, { month: 4, hour: 17, terrain: STREET });
-    expect(category(delhi.loops, 'traffic')[0]).toMatch(/south-asia|asia\.439218/);
+    expect(category(delhi.loops, 'traffic')).toEqual(['world.traffic.asia.439218']);
     for (const place of [PLACES.telAviv, PLACES.london, PLACES.honolulu])
       expect(
         category((await listen(place, { month: 4, hour: 17, terrain: STREET })).loops, 'traffic'),
       ).not.toContain('world.traffic.asia.439218');
   });
 
-  it('honks constantly in Bengaluru and almost never in Tokyo', async () => {
-    const horns = async (place: { latitude: number; longitude: number }) => {
-      const { shots } = await listen(place, { month: 4, hour: 17, seconds: 300, terrain: STREET });
-      return Object.entries(shots)
-        .filter(([s]) => s.startsWith('street.horn.'))
-        .reduce((n, [, c]) => n + c, 0);
-    };
-    const bengaluru = await horns(PLACES.bengaluru);
-    const tokyo = await horns(PLACES.tokyo);
-    // Five minutes beside a street at the evening peak.
-    expect(bengaluru).toBeGreaterThan(40);
-    expect(tokyo).toBeLessThanOrEqual(3);
+  it('keeps the Bengaluru street recording in South Asian cities', async () => {
+    const traffic = async (settlement: 'city' | 'town' | 'village' | 'countryside') =>
+      category(
+        (await listen(PLACES.delhi, { month: 4, hour: 17, terrain: STREET, settlement })).loops,
+        'traffic',
+      );
+    expect(await traffic('city')).toEqual(['world.traffic.asia.439218']);
+    for (const elsewhere of ['town', 'village', 'countryside'] as const)
+      expect(await traffic(elsewhere), elsewhere).not.toContain('world.traffic.asia.439218');
   });
 
   it('muffles the world through a car cabin instead of switching it off', async () => {

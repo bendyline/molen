@@ -8,6 +8,14 @@ import type { BuildingDetailBudget, BuildingDetailStats } from '@bendyline/molen
 import type * as THREE from 'three';
 import type { SharedEarthWorkers } from './shared-workers';
 
+// A pressure signal, not a measure of unique allocations or of process memory.
+const peakDetail = new WeakMap<object, number>();
+function sampleDetail(admission: object, committed: number): number {
+  const peak = Math.max(peakDetail.get(admission) ?? 0, committed);
+  peakDetail.set(admission, peak);
+  return peak;
+}
+
 /** Both Earth hosts spend only the space left after waiting jobs and the host's next burst.
  * Hidden terrain can be evicted separately. Never trade local coverage for window lights.
  * `camera` (its world position, in the scene's frame) has lights built nearest it first.
@@ -26,6 +34,7 @@ export function updateEarthDetail(
   // terrain and may exceed the host's requested budget.
   const committed =
     stream.pressure().displayedBytes + admission.pendingBytes + admission.reservedBytes;
+  sampleDetail(admission, committed);
   const changed = buildings.update(
     memoryBudget > 0 ? committed / memoryBudget : 0,
     night,
@@ -43,6 +52,14 @@ interface ResourceOwner {
 }
 
 export interface EarthResourceReport extends ResourceOwner {
+  /** Distinct nonempty backing stores, potential uploads and referenced textures. */
+  allocations: {
+    cpuBuffers: number;
+    uploads: number;
+    textures: number;
+    uploadsUnder16KiB: number;
+    uploadsOver1MiB: number;
+  };
   /** Attached scene only. Each shared allocation goes to the first referring family. */
   owners: Record<string, ResourceOwner>;
   drawingBufferBytes: number;
@@ -50,6 +67,12 @@ export interface EarthResourceReport extends ResourceOwner {
   releasedUploadBytes: number;
   pendingBytes: number;
   peakPendingBytes: number;
+  /** Simultaneous queue + reservation high water. May overlap attached buffers. */
+  peakInFlightBytes: number;
+  /** The waiting job labels and host reservations at that same instant. */
+  peakInFlightByLabel: Record<string, number>;
+  /** Simultaneous displayed + queued + reserved high water sampled at detail updates. */
+  peakDetailBytes: number;
   reservedBytes: number;
   /** Independent counters. Terrain and caches can include the same scene arrays. */
   terrain?: TerrainPyramidStreamPressure;
@@ -68,6 +91,8 @@ interface ReportOptions {
 }
 
 function family(object: THREE.Object3D): string {
+  if (object.name.startsWith('semantic:tunnel')) return 'tunnels';
+  if (object.name.startsWith('worldgen:interior:')) return 'interiors';
   if (object.name === 'worldgen:night-windows') return 'windows';
   if (object.name.includes(':buildings:')) return 'buildings';
   if (object.userData.worldgenOwnedGeometry || object.name.startsWith('worldgen:'))
@@ -89,6 +114,9 @@ export function earthResourceReport(options: ReportOptions): EarthResourceReport
   const textures = new Set<THREE.Texture>();
   const materials = new Set<THREE.Material>();
   let shadowTargetBytes = 0;
+  let cpuBuffers = 0,
+    uploadsUnder16KiB = 0,
+    uploadsOver1MiB = 0;
   function attribute(
     owner: ResourceOwner,
     attr: THREE.BufferAttribute | THREE.InterleavedBufferAttribute | null | undefined,
@@ -97,12 +125,16 @@ export function earthResourceReport(options: ReportOptions): EarthResourceReport
     const array = attr.array;
     if (!cpu.has(array.buffer)) {
       cpu.add(array.buffer);
+      if (array.buffer.byteLength) cpuBuffers++;
       owner.cpuBufferBytes += array.buffer.byteLength;
     }
     const upload = 'data' in attr ? attr.data : attr;
     if (!gpu.has(upload)) {
       gpu.add(upload);
-      owner.gpuBufferBytes += array.byteLength || geometryBufferBytes(array.buffer);
+      const bytes = array.byteLength || geometryBufferBytes(array.buffer);
+      if (bytes < 16384) uploadsUnder16KiB++;
+      if (bytes > 1048576) uploadsOver1MiB++;
+      owner.gpuBufferBytes += bytes;
     }
   }
   function texture(owner: ResourceOwner, value: unknown): void {
@@ -169,12 +201,25 @@ export function earthResourceReport(options: ReportOptions): EarthResourceReport
   }
   return {
     ...total,
+    allocations: {
+      cpuBuffers,
+      uploads: gpu.size,
+      textures: textures.size,
+      uploadsUnder16KiB,
+      uploadsOver1MiB,
+    },
     owners,
     drawingBufferBytes: canvas.width * canvas.height * 8,
     shadowTargetBytes,
     releasedUploadBytes: renderer.uploadRelease.bytes,
     pendingBytes: admission.pendingBytes,
     peakPendingBytes: admission.peakPendingBytes,
+    peakInFlightBytes: admission.peakInFlightBytes,
+    peakInFlightByLabel: admission.peakInFlightByLabel,
+    peakDetailBytes: sampleDetail(
+      admission,
+      (terrain?.displayedBytes ?? 0) + admission.pendingBytes + admission.reservedBytes,
+    ),
     reservedBytes: admission.reservedBytes,
     ...(terrain ? { terrain } : {}),
     ...(worldgenCacheBytes !== undefined ? { worldgenCacheBytes } : {}),

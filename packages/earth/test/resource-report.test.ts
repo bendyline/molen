@@ -27,6 +27,13 @@ describe('Earth resource census', () => {
         canvas: { width: 16, height: 12 },
       });
     expect(sample()).toMatchObject({
+      allocations: {
+        cpuBuffers: 3,
+        uploads: 4,
+        textures: 1,
+        uploadsUnder16KiB: 4,
+        uploadsOver1MiB: 0,
+      },
       cpuBufferBytes: 206,
       gpuBufferBytes: 206,
       textureBytes: 32,
@@ -36,11 +43,13 @@ describe('Earth resource census', () => {
       },
       drawingBufferBytes: 1536,
       reservedBytes: 400,
+      peakInFlightBytes: 400,
+      peakInFlightByLabel: { 'host:reserved': 400 },
       releasedUploadBytes: 4,
     });
     scene.remove(second);
     release();
-    expect(sample()).toMatchObject({ cpuBufferBytes: 78, reservedBytes: 0 });
+    expect(sample()).toMatchObject({ cpuBufferBytes: 78, reservedBytes: 0, peakDetailBytes: 400 });
     scene.remove(mesh);
     expect(sample()).toMatchObject({ cpuBufferBytes: 0, gpuBufferBytes: 0, textureBytes: 0 });
     admission.dispose();

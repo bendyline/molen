@@ -124,6 +124,11 @@ mangrove, deadwood, shrub, thicket, forb, vine, mat, fallen-wood, clipped hedge,
 parks, yards, verges, orchards, and wetlands. Regional refinements keep American cacti out of Old World wild
 desert profiles and avoid applying Australian eucalyptus profiles to New Zealand.
 
+A scattered plant varies from 0.75 to 1.2 times its preset's size. Palms vary more, 0.4 to 1.15
+times: a park's or a yard's palms are of every age, so a coconut is drawn from about 6 to 22 m tall
+rather than never below 11 m. A mapped palm with no `height` tag gets the same spread. Plantation
+rows (`crop_*` rules) keep an even 0.85 to 1.05, as they were planted together.
+
 Three forms draw the Old World's dryland silhouettes. A broadleaf `bottle` swells its trunk a third
 of the way up and keeps it stout under a crown of a few thick limbs (baobabs, Australia's boab,
 Pachypodium). In the cactus family, `candelabra` holds a crown of upright candles on a short woody
@@ -252,6 +257,12 @@ tufts stand whenever a camera returns. Each takes the color of the ground under 
 the root and paler at the tip. Tufts draw at three levels: 22 narrow bent blades within 9 m, 14
 straight ones to 26 m, and 7 broad ones beyond. Short grass reaches less far than tall grass.
 They cast no shadows and take no part in walk collision.
+
+Earth varies the first two distances by up to about 14% between neighboring tufts.
+A whole ring of plants no longer changes shape at once. The same plants still stand
+in the same places. Set `stagger` on `createTurf` from 0 (the library default) to 0.2.
+The spread is stable across visits and preserves the mean area of each level.
+The blades spread outward at the base, joining short strokes on the ground between tufts.
 
 The nearest tuft has a tall center and broader outer blades that bend across one another.
 Its shoulder and tip share the same triangles at every bend, for 132, 28 and 14 triangles
@@ -472,6 +483,13 @@ two to three floors in the Cyclades and the Sahel, three to five around the Medi
 to five in the North American Northeast. The upper figure is also the most the Earth binding
 lets any unmeasured building of the region be guessed at; see
 [how tall an unmeasured building is](worldgen.md#how-tall-an-unmeasured-building-is).
+
+The US Southwest is built low: its ranch houses are one storey and only some (about one in six,
+one in three of the largest) have a second; its strip shops and untyped buildings are one storey
+with a few of two, its duplexes one or two and its garden apartments two, a block in six three.
+Nothing unmeasured there is guessed over three storeys, and one invented house in eight has a
+second storey (three in ten elsewhere). Before this, Yuma's 4th Avenue drew half its houses and
+shops with two floors and its apartment blocks with up to five.
 
 A building is its region's before it is anything else. The basemap does not keep a building's
 type, and most towns have no land-use polygon, so each profile ends in rules for footprints

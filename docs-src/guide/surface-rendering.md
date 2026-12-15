@@ -483,10 +483,10 @@ const sites = planStreetTrees(tile, { tileSize: 400, origin, metersPerUnit }, { 
   wherever each owner put one. Each stretch of a street (a 480 m cell anchored in the world, per
   street name) is a planted row on both sides with chance `rows` (default 0.2) for residential
   streets, twice that for arterials and half for unclassified roads; the rest are left to their
-  yards. `planting` says which (`pit` for either, in a town centre: below). The shares are a prior,
-  the same everywhere: the map does not say which streets a town planted (Protomaps' tiles carry
-  no `natural=tree`), so a centre whose streets are all planted and one whose streets are bare
-  draw the same share.
+  yards. `planting` says which (`pit` for either, in a town centre: below). The shares are a prior:
+  the map does not say which streets a town planted (Protomaps' tiles carry no `natural=tree`), so
+  a centre whose streets are all planted and one whose streets are bare draw the same share. The
+  Earth worldgen takes the region's own shares where its ecology gives them (below).
 - **Spacing.** Sites lie about 9.5 m apart on arterials, 11 m on residential streets and 13 m on
   unclassified roads. A row plants them, with about one site in twelve empty, and `fill` (default
   0.8) leaves whole 80 m patches of frontage unplanted, so a row has gaps as a real one does. A
@@ -543,6 +543,15 @@ instanced batch in each tile, and near the camera a batch divides into many draw
 to a planting keeps the cost to two batches at most; where the yards' scatter plants the same
 model, the street trees join its batch. A region
 whose ecology grows no such tree plants none, and neither does a view without regional ecology.
+How sparsely a region plants its streets is its ecology's too: a scatter rule set's `streetTrees`
+(see [scatter](../schemas/scatter.md)) keeps a share of the plan's row trees (`rowTrees`, as a
+lower `fill`) and of its yard trees (`yardTrees`, as a lower `yards`), read at each finest tile's
+middle as its species is. A share only drops trees of the default plan, never moves one (a
+different `rows` would turn stretches to yards, whose trees stand elsewhere), so the surface,
+which keeps its furniture clear of that plan, still clears every tree. The Sonoran desert's towns
+keep about half (`rowTrees` 0.55, `yardTrees` 0.5), and lead their parks, yards and planted rows
+with fan and date palms: 133 street trees along Yuma's 4th Avenue, three in four of them palms,
+where there were 236 mesquites and fan palms, nine in ten of them mesquite.
 Street trees are placed ahead of the scatter,
 so they take at most a quarter of a finest tile's instance budget (`maxInstances`) and the
 forests and yards keep the rest; one level coarser they take at most 15% and plant 40% of the

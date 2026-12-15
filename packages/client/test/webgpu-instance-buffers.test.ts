@@ -22,6 +22,14 @@ describe('r184 instance UBO upload adapter', () => {
     backend.updateBinding(unrelated);
     backend.updateBinding({ buffer: matrix.array });
     expect(update).toHaveBeenCalledTimes(5);
+    // A moving frame cannot validate ownership. Resume with a fresh upload.
+    adapter.active = false;
+    backend.updateBinding(binding);
+    backend.updateBinding(binding);
+    adapter.active = true;
+    backend.updateBinding(binding);
+    backend.updateBinding(binding);
+    expect(update).toHaveBeenCalledTimes(8);
     adapter.dispose();
     expect(backend.updateBinding).toBe(update);
   });

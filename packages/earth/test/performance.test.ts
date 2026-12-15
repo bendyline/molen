@@ -16,16 +16,23 @@ import {
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthRenderProfile,
   earthShadowCeiling,
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTerrainFades,
   earthWorldgenCacheBytes,
 } from '../src/client/performance';
 
 const MIB = 1024 * 1024;
 
 describe('earth device detail policy', () => {
+  it('starts with diffuse-only lamps and bounds the glossy slots at every tier', () => {
+    expect([0, 1, 2, 3, 4, 5].map((i) => earthPerformanceTier(i).lampHighlights)).toEqual([
+      0, 0, 2, 3, 4, 6,
+    ]);
+  });
   it('paces constrained frames and parks the smallest resizable shadow map', () => {
     expect(earthShadowReservation('webgl', true)).toBe('low');
     expect(earthShadowReservation('webgl', false)).toBe('high');
@@ -343,6 +350,16 @@ describe('earth terrain cache budget', () => {
     }
   });
 
+  it('fits a five-tile replacement alongside two finishing tiles with the low-memory cap', () => {
+    expect(earthTerrainFades(true)).toEqual({
+      maxFadingLayers: 18,
+      maxFadingTiles: 7,
+      fadeMilliseconds: 180,
+    });
+    expect(earthTerrainFades()).toEqual({ maxFadingLayers: 48, fadeMilliseconds: 340 });
+    expect(earthTerrainFades(true, true).fadeMilliseconds).toBe(0);
+  });
+
   it('reserves room for incoming layers only on the low-memory profile', () => {
     const base = earthPerformanceTier(0).terrain;
     const constrained = earthTerrainBudget(base, 128 * MIB, true);
@@ -444,6 +461,45 @@ describe('earth memory guard', () => {
 });
 
 describe('earth low-memory admission', () => {
+  it.each([
+    'webgl',
+    'webgpu',
+  ] as const)('resolves one constrained profile on %s before allocating any tiles', (backend) => {
+    const profile = earthRenderProfile({ backend, lowMemory: true });
+    expect(profile).toMatchObject({
+      initialLevel: 1,
+      qualityCeiling: 2,
+      memoryBudget: 128 * MIB,
+      releaseUploads: true,
+      admission: { maxMilliseconds: 2 },
+      semanticCache: { decodedTileCache: 0.25 },
+      heightCache: { maxDecodedArchiveTiles: 12 },
+    });
+    const custom = earthRenderProfile({
+      backend,
+      lowMemory: true,
+      maxQualityLevel: 0,
+      memoryBudget: 64 * MIB,
+      releaseUploadedGeometry: false,
+    });
+    expect(custom).toMatchObject({
+      initialLevel: 0,
+      qualityCeiling: 0,
+      memoryBudget: 64 * MIB,
+      releaseUploads: false,
+    });
+    for (const level of [0, 1, 2, 3, 4, 5]) {
+      const tier = earthPerformanceTier(level).terrain;
+      const base = earthTerrainCacheBudget(tier, profile.memoryBudget, true);
+      expect(earthTerrainBudget(base, profile.memoryBudget, true)).toMatchObject({
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 6,
+        maxPendingBytes: 4 * MIB,
+        maxSpeculativeTiles: 16,
+        maxSelectedTiles: tier.maxSelectedTiles,
+      });
+    }
+  });
   it('admits a share of the frame, between 2 and 6 ms, and never an arrival budget', () => {
     expect(earthLowMemoryAdmission('webgl', 1000 / 60).maxMilliseconds).toBe(2);
     expect(earthLowMemoryAdmission('webgl', 1000 / 30).maxMilliseconds).toBe(4);
@@ -451,7 +507,6 @@ describe('earth low-memory admission', () => {
     expect(earthLowMemoryAdmission('webgl', 250).maxMilliseconds).toBe(6);
     expect(earthLowMemoryAdmission('webgl', Number.NaN).maxMilliseconds).toBe(2);
     expect(earthLowMemoryAdmission('webgl', 16).backlog).toBeUndefined();
-    // WebGPU's preparation is indivisible: bytes alone bound it there.
-    expect(earthLowMemoryAdmission('webgpu', 16).maxMilliseconds).toBeUndefined();
+    expect(earthLowMemoryAdmission('webgpu', 16).maxMilliseconds).toBe(2);
   });
 });

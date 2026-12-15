@@ -312,7 +312,6 @@ import {
   createEarthMemoryGuard,
   EARTH_CALIBRATION_QUALITY,
   EARTH_INDEPENDENT_LAYERS,
-  EARTH_LOW_MEMORY_BUDGET,
   EARTH_QUALITY_CALIBRATION_MS,
   type EarthFixedQuality,
   earthAdmission,
@@ -322,20 +321,17 @@ import {
   earthFixedPreset,
   earthFixedTerrainBudget,
   earthInitialQualityLevel,
-  earthLowMemoryAdmission,
-  earthLowMemoryDevice,
-  earthMemoryBudget,
   earthNightBudget,
   earthPerformanceTier,
   earthPixelRatio,
   earthQualityLevel,
+  earthRenderProfile,
   earthShadowCeiling,
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTerrainFades,
   earthWorldgenCacheBytes,
-  LOW_MEMORY_HEIGHT_TILES,
-  LOW_MEMORY_TILE_CACHE,
 } from './performance';
 import { createEarthPlates } from './plates';
 import {
@@ -390,6 +386,7 @@ import {
   skyObserverAt,
 } from './sky-clock';
 import { createSnowPace } from './snow';
+import { type SoundscapeSettlement, soundscapeSettlement } from './soundscape-catalog';
 import {
   type EarthDirectedPoint,
   EarthStage,
@@ -408,6 +405,7 @@ import {
 } from './trains';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
+import { EarthViewEffects } from './view-effects';
 import {
   type EarthViewInsets,
   type EarthViewInsetsOptions,
@@ -659,10 +657,10 @@ export interface EarthViewStyle {
   /** Haze color (default the sky's horizon). */
   fog?: string;
   /**
-   * Aerial perspective (WebGL): haze from a few hundred meters that thins with height and warms
+   * Aerial perspective: haze from a few hundred meters that thins with height and warms
    * toward the sun, over `EARTH_HAZE`'s values, or false for the linear fog alone. Default on.
-   * Distances and heights are meters; weather still brings the haze closer. WebGPU keeps the
-   * linear fog.
+   * Distances and heights are meters; weather still brings the haze closer. The renderer uses the
+   * same atmospheric density on either backend.
    */
   haze?: Partial<typeof EARTH_HAZE> | false;
   /**
@@ -2325,7 +2323,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   // (`worldLevel`: how far the ground refines, how many tiles are held, building and surface
   // quality). The first changes in place. A change of the second gives up every tile in view for
   // a coarser one that has to be built first, so slow frames never lower it (see the frame loop).
-  let level = automatic ? earthInitialQualityLevel() : earthQualityLevel(fixedQuality);
+  const profile = earthRenderProfile(options);
+  const { lowMemory, memoryBudget, releaseUploads, qualityCeiling } = profile;
+  let level = automatic ? profile.initialLevel : earthQualityLevel(fixedQuality);
   let tier = earthPerformanceTier(level);
   let worldLevel = level;
   let worldTier = tier;
@@ -2334,7 +2334,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   const objectPixelError = (): number =>
     automatic ? tier.objectPixelError : earthFixedObjectPixelError(fixedQuality);
   const maxPixelRatio = options.maxPixelRatio ?? 2;
-  const lowMemory = options.lowMemory ?? earthLowMemoryDevice();
   // The low-memory profile runs every role in one shared worker where the host offers one
   // (`workers.shared`): in WebKit each worker is its own heap, with its own compiled code, its
   // own copy of the content it is sent and its own garbage. A flight over Sedona there loaded at
@@ -2352,8 +2351,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         })
       : undefined;
   const workers: EarthViewWorkers | undefined = sharedWorkers ?? options.workers;
-  const memoryBudget =
-    options.memoryBudget ?? (lowMemory ? EARTH_LOW_MEMORY_BUDGET : earthMemoryBudget());
   if (!(memoryBudget > 0) || !Number.isFinite(memoryBudget))
     throw new RangeError('memoryBudget must be a positive number of bytes');
   // Archives the view opens itself read through the byte cache. A set's base archive (the
@@ -2400,10 +2397,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   // The highest level Auto draws (`maxQualityLevel`), and the shadows the view may draw at most:
   // that level's, or a fixed quality's above it asked for at mount. WebGPU reserves its shadow map
   // once, at that size (earthShadowReservation), and never draws finer shadows than it reserved.
-  const qualityCeiling = Math.max(
-    0,
-    Math.min(5, Math.floor(options.maxQualityLevel ?? (lowMemory ? 2 : 3))),
-  );
   const ceilingShadows = earthPerformanceTier(
     automatic ? qualityCeiling : Math.max(qualityCeiling, level),
   ).shadows;
@@ -2433,15 +2426,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
   if (canvas.style.touchAction === '') canvas.style.touchAction = 'none';
   const [width, height] = viewport();
   // Shading data given up after upload: the low-memory profile's, unless the host says.
-  const releaseUploads = options.releaseUploadedGeometry ?? lowMemory;
   const viewer = await createViewer({
     canvas,
     width,
     height,
     backend: options.backend ?? 'webgl',
-    admission: lowMemory
-      ? earthLowMemoryAdmission(options.backend ?? 'webgl', 1000 / 60)
-      : earthAdmission(options.backend ?? 'webgl', false),
+    admission: profile.admission,
     reflections: options.reflections ?? true,
     antialias: true,
     preserveDrawingBuffer: false,
@@ -2464,7 +2454,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     worldLevel = level;
     worldTier = tier;
   }
-  const disposers: Array<() => void> = [() => viewer.dispose()];
+  // Wakes, the lamp-highlight cap and deferred tunnel fittings, as World Explorer has them.
+  const effects = new EarthViewEffects({ renderer, lowMemory, level });
+  const wakes = effects.wakes;
+  const disposers: Array<() => void> = [() => viewer.dispose(), () => effects.dispose()];
   disposers.push(() => {
     sourceAbort.abort();
     signal?.removeEventListener('abort', forwardAbort);
@@ -2549,7 +2542,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     );
     renderer.scene.fog = fog;
     // Aerial perspective over the linear fog, which then only closes the streamed edge.
-    const hazed = renderer.backend === 'webgl' && options.style?.haze !== false;
+    const hazed = options.style?.haze !== false;
     const applyHaze = (data: WeatherData | undefined): void =>
       renderer.setHaze(
         hazed ? { ...earthWeatherHaze(data), ...(options.style?.haze || {}) } : undefined,
@@ -2659,6 +2652,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       {
         color: options.style?.water ?? EARTH_WATER_COLOR,
         swells: (options.water ?? EARTH_WATER_CONDITIONS).waves ?? [],
+        ...(wakes ? { wakes } : {}),
         waveScale: 0.028,
         waveStrength: 0.045,
         waveSpeed: 0.5,
@@ -3002,9 +2996,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 surfaceRenderer: surface,
                 metersPerUnit,
                 quality: quality(),
-                // WebGL pays full price for every building and plant draw; the WebGPU path
-                // affords High's full scene, WebGL keeps a compact one.
-                compact: renderer.backend === 'webgl',
+                // WebGL and constrained WebGPU views keep a compact scene.
+                lowMemory,
+                compact: lowMemory || renderer.backend === 'webgl',
                 lodPolicy,
                 ...(options.landmarkStreaming !== undefined
                   ? { landmarkStreaming: options.landmarkStreaming }
@@ -3123,9 +3117,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               distantCoverage: worldgen !== undefined,
               admission: renderer.admission,
               // Fewer decoded map tiles kept as objects on the page (see performance.ts).
-              ...(lowMemory ? { decodedTileCache: LOW_MEMORY_TILE_CACHE } : {}),
+              ...profile.semanticCache,
               ...(decoderWorker !== undefined ? { decoderWorker } : {}),
               tunnels: {
+                deferFittings: effects.deferTunnelFittings,
                 heights: {
                   load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
                 },
@@ -3375,12 +3370,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
             ...(groundGrading ? { transformHeightfield: groundGrading } : {}),
             ...(elevationWorker !== undefined ? { elevationWorker } : {}),
             // Decoded height tiles gather over a flight (64 by default, megabytes each).
-            ...(lowMemory ? { maxDecodedArchiveTiles: LOW_MEMORY_HEIGHT_TILES } : {}),
+            ...profile.heightCache,
             admission: renderer.admission,
             prepareObject: (object, prepareSignal, parent) =>
               renderer.prepareObject(object, prepareSignal, parent),
             createTileGroup: () => renderer.createRenderGroup(),
             morphMilliseconds: 180,
+            ...earthTerrainFades(lowMemory),
             shadows: shadowsOn,
             shadowCasterHeight: EARTH_SHADOW_CASTER_HEIGHT,
             layers,
@@ -3645,6 +3641,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (harborTiles !== undefined && ambientContent !== undefined) {
           const types = content?.types;
           const created = new EarthHarbors({
+            ...(wakes ? { wakes } : {}),
             parent: stream.object,
             boats: ambientContent.types.boat ?? [],
             paints: (type) => {
@@ -4921,7 +4918,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const current = stack;
       if (!vehicleReflectionsOn || current === undefined || pending !== undefined) return undefined;
       if (earthPerformanceTier(level).reflections !== 'surroundings') return undefined;
-      if (mode === 'drive') return current.vehicles?.shadowSubject;
+      if (mode === 'drive') {
+        const vehicle = current.vehicles?.shadowSubject;
+        const companion =
+          vehicle && !lowMemory ? current.aircraft?.subjectNear(pose.position, 18) : undefined;
+        return vehicle && companion ? { ...vehicle, companion } : vehicle;
+      }
       if (mode === 'fly') return current.aircraft?.shadowSubject;
       if (mode === 'walk' && walker.ready)
         return current.aircraft?.subjectNear(walkerEye(), WALK_REFLECTION_REACH);
@@ -5613,6 +5615,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         });
         walkerFall = walker.water === 'dry' ? Math.max(0, -walker.velocity.y) : 0;
       }
+      for (const s of subjects)
+        if (s.water !== 'dry') effects.disturbSwimmer(s.x, s.z, s.speed, s.fall);
       swimEffects.update(subjects, dt);
     };
     const dioramaDirector = new EarthDioramaDirector(
@@ -6458,7 +6462,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           if (live()) renderer.setShadowQuality(shadowQuality());
         },
         () => {
-          if (live()) renderer.setCloudQuality(earthPerformanceTier(level).clouds);
+          if (live()) {
+            const next = earthPerformanceTier(level);
+            renderer.setCloudQuality(next.clouds);
+            effects.setLevel(level);
+          }
         },
         () => {
           if (live()) applyCameraLens();
@@ -6675,7 +6683,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         level = Math.min(
           renderer.softwareRasterizer
             ? earthInitialQualityLevel({ softwareRasterizer: true })
-            : earthInitialQualityLevel(),
+            : profile.initialLevel,
           maxQualityLevel,
         );
         controller = new AdaptiveQualityController({
@@ -7312,6 +7320,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let audioStack: EarthStack | undefined;
     let audioTerrainSample: EarthAudioTerrainSample | undefined;
     let audioTerrainAt = -Infinity;
+    /** Whether the camera is in a city, town or village, for city-only street beds. */
+    let audioSettlement: SoundscapeSettlement | undefined;
+    let audioSettlementAt = -Infinity;
     /** The camera is inside a tunnel bore: its walls ring. */
     let audioInTunnel = false;
     let audioSilentAt = Number.NEGATIVE_INFINITY;
@@ -7475,6 +7486,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Screens change slides on the signals' clock (which playback and frozen views hold).
       renderer.setNight({ factor: night, seconds: signalSeconds });
       current.worldgen?.setNightFactor(night);
+      effects.updateTunnels(current.stream, view.position, current.vehicles?.speed);
       if (lodPolicy.buildings && current.worldgen)
         updateEarthDetail(
           lodPolicy.buildings,
@@ -7524,6 +7536,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const rain = weather?.precipitation;
       const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
       const seconds = current ? current.world.tick * current.world.dt : 0;
+      effects.updateWater(seconds, pose.position, origin, current?.vehicles);
       setTerrainWaterTime(water, seconds, [origin[0], origin[2]], intensity);
       setTerrainPavementRain(pavementMaterial, intensity, seconds);
       for (const material of groundMaterials) {
@@ -8337,6 +8350,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           audioStack = current;
           audio.attachWorld(current?.world);
           audioTerrainAt = -Infinity;
+          audioSettlementAt = -Infinity;
+        }
+        // The locator scans its place labels: a slow poll, as for a HUD.
+        if (now - audioSettlementAt >= 1000) {
+          audioSettlement = current
+            ? soundscapeSettlement(
+                current.locator.locate(pose.position[0], pose.position[2], { street: false })
+                  .locality,
+              )
+            : undefined;
+          audioSettlementAt = now;
         }
         if (now - audioTerrainAt >= 250) {
           audioTerrainSample = current?.audioTerrain.sample(pose.position[0], pose.position[2]);
@@ -8393,6 +8417,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           ...(frameInput.horn ? { horn: true } : {}),
           ...(audioInTunnel ? { reverb: 'tunnel' as const } : {}),
           ...(audioTerrainSample ? { terrain: audioTerrainSample } : {}),
+          ...(audioSettlement !== undefined ? { settlement: audioSettlement } : {}),
           surfaceAt: (x, z) => current?.audioTerrain.sample(x, z).surface,
           ...(skyUtc !== undefined
             ? { solarHour: (((skyUtc / 3600000 + audioLocation.longitude / 15) % 24) + 24) % 24 }

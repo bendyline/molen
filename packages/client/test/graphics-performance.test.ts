@@ -58,6 +58,12 @@ describe('sparse graphics work', () => {
     expect(await a).toBe(1);
     expect(queue.pendingBytes).toBe(0);
     expect(queue.peakPendingBytes).toBe(9);
+    expect(queue.peakInFlightBytes).toBe(79);
+    expect(queue.peakInFlightByLabel).toEqual({ admission: 9, 'host:reserved': 70 });
+    const next = queue.run(() => 3, { bytes: 12, label: 'mesh' });
+    expect(queue.peakInFlightByLabel).toEqual({ mesh: 12, 'host:reserved': 70 });
+    queue.flush();
+    await next;
     hold();
     hold();
     expect(queue.reservedBytes).toBe(20);

@@ -1,11 +1,15 @@
 import * as THREE from 'three';
+import { keepViewLevels } from './lod-fade';
 import type { ShadowSubject } from './subject-shadow';
 
 /**
  * The object whose metal, glass and glossy paint reflect its real surroundings, measured as for its
  * own sun shadow (`measureShadowSubject`): the root, and a sphere that holds it in the root's frame.
  */
-export type ReflectionSubject = ShadowSubject;
+export type ReflectionSubject = ShadowSubject & {
+  /** One nearby object that can borrow this capture. Use independently owned materials. */
+  companion?: ShadowSubject;
+};
 
 /** How the reflection probe is getting on; see `Renderer.reflectionSubjectInfo`. */
 export interface ReflectionProbeInfo {
@@ -72,6 +76,14 @@ const SIZE = 128;
  * beside a P-51 at Balanced, 2026-12-07): the tile layers there are drawn whatever the range.
  */
 const FACE_EVERY = 4;
+
+// The map is published only after all six faces. Leave the transverse street
+// views (largest parallax) until last, just before filtering. Face pairs use
+// the same axis on both backends even though their orientations differ.
+const STILL = [0, 1, 2, 3, 4, 5] as const;
+const ALONG_X = [2, 0, 1, 3, 4, 5] as const;
+const ALONG_Z = [2, 4, 5, 3, 0, 1] as const;
+const VERTICAL = [2, 3, 0, 1, 4, 5] as const;
 /** Seconds a map stands while the subject is still: light, traffic and people move on. */
 const IDLE_REFRESH_SECONDS = 2;
 /** Seconds between a moving subject's maps: a quarter second's gap after each. */
@@ -131,11 +143,15 @@ export class ReflectionProbe {
   private subject: ReflectionSubject | undefined;
   private target: THREE.RenderTarget | undefined;
   private filtered: THREE.Texture | undefined;
-  private readonly camera = new THREE.PerspectiveCamera(90, 1, 0.5, RANGE);
+  // Match CubeCamera's projection as well as its quaternions. A positive
+  // FOV rotates each face by 180 degrees and breaks every edge of the cube. Levels of detail keep
+  // what the view chose: choosing for a face restarted the view's fades (see `keepViewLevels`).
+  private readonly camera = keepViewLevels(new THREE.PerspectiveCamera(-90, 1, 0.5, RANGE));
   private faces: THREE.Quaternion[] = [];
   private facesFor = Number.NaN;
   /** The face drawn next in the map under way, or -1 between maps. */
   private face = -1;
+  private order: readonly number[] = STILL;
   private frame = 0;
   /** Whether the map holds the current subject's surroundings. */
   private ready = false;
@@ -160,11 +176,38 @@ export class ReflectionProbe {
     return this.subject !== undefined && !this.disposed;
   }
 
+  /** Restart the cube after context loss. Never mix restored and lost faces. */
+  invalidate(): void {
+    const subject = this.subject;
+    this.setSubject(undefined);
+    this.setSubject(subject);
+  }
+
+  /**
+   * The scene's frame moved everything under `root` by `shift` (a floating-origin rebase): none
+   * of it moved in the world. A subject under it keeps its map, and a map under way its faces
+   * drawn so far, which show the same surroundings from the same place. Only where the map was
+   * begun moves with it, so a change of coordinates is not taken for the subject moving, or for a
+   * jump that starts the cube again.
+   */
+  shiftOrigin(root: THREE.Object3D, shift: readonly [number, number, number]): void {
+    const subject = this.subject;
+    if (subject === undefined || this.disposed) return;
+    let cursor: THREE.Object3D | null = subject.object;
+    while (cursor !== null && cursor !== root) cursor = cursor.parent;
+    if (cursor === null) return;
+    this.begunAt.x += shift[0];
+    this.begunAt.y += shift[1];
+    this.begunAt.z += shift[2];
+  }
+
   /** Begin with a new subject, or carry on with the same one; `undefined` lets go. */
   setSubject(subject: ReflectionSubject | undefined): void {
     if (this.disposed) return;
     if (subject !== undefined && subject.object === this.subject?.object) {
+      const changed = this.subject?.companion?.object !== subject.companion?.object;
       this.subject = subject;
+      if (changed) this.assign();
       return;
     }
     this.release();
@@ -186,17 +229,32 @@ export class ReflectionProbe {
     if (background === undefined) return;
     this.frame++;
     this.center.fromArray(subject.center).applyMatrix4(subject.object.matrixWorld);
+    const displacement = this.center.distanceTo(this.begunAt);
+    if (displacement > RANGE && (this.ready || this.face >= 0)) {
+      // A jump during capture must not splice two places into one cube. A rebase is no jump: the
+      // renderer moves begunAt with the world (shiftOrigin).
+      this.release();
+      this.ready = false;
+      this.face = -1;
+      this.refreshedAt = Number.NEGATIVE_INFINITY;
+    }
     if (this.face < 0) {
-      const moved =
-        this.center.distanceTo(this.begunAt) > Math.max(0.25, subject.radius * MOVE_SHARE);
+      const moved = displacement > Math.max(0.25, subject.radius * MOVE_SHARE);
       const since = seconds - this.refreshedAt;
       if (since < (moved ? MOVING_REFRESH_SECONDS : IDLE_REFRESH_SECONDS)) return;
       this.face = 0;
       this.frame = 0;
+      this.order = STILL;
+      if (moved && this.ready) {
+        const dx = Math.abs(this.center.x - this.begunAt.x);
+        const dy = Math.abs(this.center.y - this.begunAt.y);
+        const dz = Math.abs(this.center.z - this.begunAt.z);
+        this.order = dy > Math.max(dx, dz) ? VERTICAL : dx > dz ? ALONG_X : ALONG_Z;
+      }
       this.begunAt.copy(this.center);
     } else if (this.frame % FACE_EVERY !== 0) return;
     const started = performance.now();
-    this.draw(this.face, subject, background, view);
+    this.draw(this.order[this.face] as number, subject, background, view);
     this.info.lastFaceMs = performance.now() - started;
     this.info.faces++;
     this.face++;
@@ -265,6 +323,8 @@ export class ReflectionProbe {
     const previousLevel = renderer.getActiveMipmapLevel();
     const previousBackground = scene.background;
     const visible = subject.object.visible;
+    const companion = subject.companion?.object;
+    const companionVisible = companion?.visible;
     const autoUpdate = scene.matrixWorldAutoUpdate;
     const shadowMap = renderer.shadowMap;
     const mapAutoUpdate = shadowMap.autoUpdate;
@@ -279,6 +339,7 @@ export class ReflectionProbe {
       scene.matrixWorldAutoUpdate = false;
       scene.background = background;
       subject.object.visible = false;
+      if (companion) companion.visible = false;
       // The maps the frame drew stand: they are the light's, not the camera's.
       if (mapAutoUpdate !== undefined) shadowMap.autoUpdate = false;
       if (mapNeedsUpdate !== undefined) shadowMap.needsUpdate = false;
@@ -305,6 +366,7 @@ export class ReflectionProbe {
       if (mapAutoUpdate !== undefined) shadowMap.autoUpdate = mapAutoUpdate;
       if (mapNeedsUpdate !== undefined) shadowMap.needsUpdate = mapNeedsUpdate;
       subject.object.visible = visible;
+      if (companion && companionVisible !== undefined) companion.visible = companionVisible;
       scene.background = previousBackground;
       scene.matrixWorldAutoUpdate = autoUpdate;
       restore?.();
@@ -319,7 +381,7 @@ export class ReflectionProbe {
     const map = this.filtered;
     if (subject === undefined || map === undefined || !this.ready) return;
     const seen = new Set<THREE.Material>();
-    subject.object.traverse((object) => {
+    const assignObject = (object: THREE.Object3D) => {
       const mesh = object as THREE.Mesh;
       if (mesh.isMesh !== true) return;
       for (const material of materialsOf(mesh)) {
@@ -333,7 +395,9 @@ export class ReflectionProbe {
         standard.envMap = map;
         standard.needsUpdate = true;
       }
-    });
+    };
+    subject.object.traverse(assignObject);
+    subject.companion?.object.traverse(assignObject);
     // Materials the subject has let go of since (a livery changed, a part was replaced).
     for (const [material, previous] of this.assigned) {
       if (seen.has(material)) continue;

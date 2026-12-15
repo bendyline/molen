@@ -14,6 +14,24 @@ import { hash32 } from '@bendyline/molen-client/audio';
 import { warmth } from './climate';
 
 export type SoundscapeSetting = 'urban' | 'rural';
+/** The kind of place the listener is in, from the map's place labels. */
+export type SoundscapeSettlement = 'city' | 'town' | 'village' | 'countryside';
+
+const SETTLEMENTS: readonly string[] = ['city', 'town', 'village', 'countryside'];
+/** At or above this many inhabitants a settlement counts as a city whatever the map calls it. */
+const CITY_POPULATION = 100_000;
+
+/**
+ * The kind of place for the settlement the listener is in (`EarthView.locate`'s locality), or
+ * countryside when it is in none: a city by the map's word or by 100,000 inhabitants.
+ */
+export function soundscapeSettlement(
+  locality: { kind: string; population?: number; within: boolean } | undefined,
+): SoundscapeSettlement {
+  if (!locality?.within) return 'countryside';
+  if (locality.kind === 'city' || (locality.population ?? 0) >= CITY_POPULATION) return 'city';
+  return locality.kind === 'town' ? 'town' : 'village';
+}
 
 export interface SoundscapeEntry {
   sound: string;
@@ -31,6 +49,12 @@ export interface SoundscapeEntry {
   habitats?: string[];
   /** Urban: within a block of streets. Rural: away from them. Absent means either. */
   settings?: SoundscapeSetting[];
+  /**
+   * The kinds of place it belongs in (a city's street recording: `['city']`). Absent means any;
+   * a host that does not say where the listener is does not rule it out. Readers older than this
+   * field ignore it and play the bed wherever its other gates allow.
+   */
+  settlements?: SoundscapeSettlement[];
   /** Level multiplier for the bed, 0..2. */
   gain?: number;
   /** Where the facts behind the bounds, months and hours came from. */
@@ -49,6 +73,8 @@ export interface SoundscapeContext {
   temperatureC?: number;
   habitat?: string;
   urban: boolean;
+  /** The kind of place the listener is in; absent when the host does not know. */
+  settlement?: SoundscapeSettlement;
 }
 
 const unit = (n: unknown): n is number =>
@@ -99,6 +125,11 @@ export function soundscapeEntryIssue(value: unknown): string | undefined {
     (!Array.isArray(e.settings) || !e.settings.every((s) => s === 'urban' || s === 'rural'))
   )
     return 'settings are urban and/or rural';
+  if (
+    e.settlements !== undefined &&
+    (!Array.isArray(e.settlements) || !e.settlements.every((s) => SETTLEMENTS.includes(s)))
+  )
+    return 'settlements are city, town, village and/or countryside';
   if (e.gain !== undefined && (typeof e.gain !== 'number' || e.gain < 0 || e.gain > 2))
     return 'gain is 0..2';
   return undefined;
@@ -162,6 +193,8 @@ const clamp = (n: number): number => Math.max(0, Math.min(1, n));
 export function soundscapeLevel(e: SoundscapeEntry, c: SoundscapeContext): number {
   if (!within(e, c)) return 0;
   if (e.settings && !e.settings.includes(c.urban ? 'urban' : 'rural')) return 0;
+  if (e.settlements && c.settlement !== undefined && !e.settlements.includes(c.settlement))
+    return 0;
   // Unknown habitat (a built-up area, unloaded tiles) does not rule a bed out; other gates do.
   if (e.habitats && c.habitat !== undefined && !e.habitats.includes(c.habitat)) return 0;
   let level = e.gain ?? 1;

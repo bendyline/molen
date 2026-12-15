@@ -150,6 +150,19 @@ export interface DistantLook {
   pitched?: boolean;
   /** The pitched roof's slopes, which size a stand-in's roof ({@link distantRoofHeight}). */
   pitch?: DistantPitch;
+  /**
+   * Its windows at night: the share of an upper floor's facade that is window
+   * ({@link glazingFraction}), and the bay's width and the storey's height in metres. A plain
+   * shell lights its walls from them, so a district far off glows about as its buildings will.
+   */
+  windows?: DistantWindows;
+}
+
+/** A look's windows (see {@link DistantLook.windows}). */
+export interface DistantWindows {
+  glazing: number;
+  bay: number;
+  floor: number;
 }
 
 /** A pitched roof's proportions: enough to say how high it stands on a plan of any depth. */
@@ -349,6 +362,11 @@ export function recipeDistantLook(recipe: BuildingRecipe): DistantLook {
     wall: [mix(0), mix(1), mix(2)],
     roof: [encode(roof[0]), encode(roof[1]), encode(roof[2])],
     height: recipe.minHeight + recipe.totalHeight,
+    windows: {
+      glazing,
+      bay: recipe.bayWidth,
+      floor: recipe.floorHeight,
+    },
     pitched,
     ...(pitched
       ? {

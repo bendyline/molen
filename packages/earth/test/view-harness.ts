@@ -49,6 +49,7 @@ export function stubCreateViewer(actual: typeof Client) {
       night: actual.createNightUniforms(),
       setNight: () => {},
       setShadowQuality: () => {},
+      lampField: new actual.LampField(),
       setCloudQuality: () => {},
       setFarShadowCasters: () => {},
       setShadowFocus: () => {},

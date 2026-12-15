@@ -20,7 +20,7 @@ The five reports:
 | Outside sounds loud in a cabin | Everything outside goes through one enclosure filter: a car cuts it by about 24 dB with a 900 Hz low-pass, an airliner 28 dB, a Cessna 16 dB, a motorcycle nothing. The ridden vehicle plays interior layers (road noise, wind, cabin hum) past it. The chase view stays outside, with the vehicle held within 6 m |
 | Sounds don't change "depending on volume" | Volume follows loudness (half way is -10 dB); World and Vehicles sliders in the explorer; masking lowers beds under a loud engine; the space around the ears sets muffling and reverberation |
 | Cicadas in Seattle | Every bed has bounds near where it was recorded, months and a temperature range; insects follow a climate estimate, not the preset. The atlas test pins it: no cicadas in Seattle in any month, Pacific chorus frogs on a March night |
-| Honking in Japan and India | Bengaluru's bed plays only in South Asia; Tokyo has a Tokyo bed; horns are scheduled events by country (about 16 a minute beside a Delhi street at the peak, 0.15 in Tokyo). The atlas test pins the difference |
+| Honking in Japan and India | Bengaluru's bed plays only in South Asia; Tokyo has a Tokyo bed; horns are scheduled events by country (about 4 a minute beside a Delhi street at the peak, 0.15 in Tokyo; 16 at first, which was unbearable). The Delhi "constant horns" bed was dropped and Bengaluru's plays only in cities |
 | Aircraft without engines | All 54 aircraft and all 160 other types have a profile; the coverage test fails if a type is only caught by a fallback rule |
 
 The first in-app report the same day ("birds chirping and city noises" while an F-15 took off)

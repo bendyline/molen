@@ -163,6 +163,11 @@ describe('reflection probe', () => {
     probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
     for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
     expect(renderer.draws.map((draw) => draw.face)).toEqual([0, 1, 2, 3, 4, 5]);
+    const reference = new THREE.CubeCamera(0.5, 350, new THREE.WebGLCubeRenderTarget(1));
+    expect((renderer.draws[0]?.camera as THREE.PerspectiveCamera).fov).toBe(
+      (reference.children[0] as THREE.PerspectiveCamera).fov,
+    );
+    reference.renderTarget.dispose();
     expect(driver.filter).toHaveBeenCalledTimes(1);
     expect(driver.filter).toHaveBeenCalledWith(cube.texture);
     for (const draw of renderer.draws) {
@@ -218,6 +223,76 @@ describe('reflection probe', () => {
     expect(renderer.draws).toHaveLength(13);
   });
 
+  it('publishes the fastest changing faces freshest, and restarts across a jump', () => {
+    const { probe, renderer, subject, view, materials } = setup();
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let i = 0; i < 21; i++) probe.capture(i / 60, view);
+    subject.position.z += 10;
+    subject.updateMatrixWorld(true);
+    for (let i = 0; i < 21; i++) probe.capture(1 + i / 60, view);
+    expect(renderer.draws.slice(-6).map((d) => d.face)).toEqual([2, 4, 5, 3, 0, 1]);
+    expect(probe.info.refreshes).toBe(2);
+    subject.position.x += 10;
+    subject.updateMatrixWorld(true);
+    probe.capture(2, view);
+    subject.position.x += 1000;
+    subject.updateMatrixWorld(true);
+    probe.capture(2.01, view);
+    expect(materials.metal.envMap).toBeNull();
+    for (let i = 1; i <= 20; i++) probe.capture(2.01 + i / 60, view);
+    expect(renderer.draws.slice(-6).map((d) => d.face)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(probe.info.refreshes).toBe(3);
+    expect(materials.metal.envMap).not.toBeNull();
+  });
+
+  it('keeps its map, and the cube under way, across a floating-origin rebase', () => {
+    const { probe, renderer, scene, subject, view, materials } = setup();
+    // As the renderer's world root: a rebase moves everything in the world by moving this group.
+    const root = new THREE.Group();
+    scene.add(root);
+    root.add(subject);
+    scene.updateMatrixWorld(true);
+    const rebase = (meters: number): void => {
+      root.position.x -= meters;
+      root.updateMatrixWorld(true);
+      probe.shiftOrigin(root, [-meters, 0, 0]);
+    };
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    const map = materials.metal.envMap;
+    expect(map).not.toBeNull();
+    expect(probe.info.refreshes).toBe(1);
+    // Earth moves its origin a kilometre at a time, past the probe's 350 m range. The subject is
+    // still, so its map stands until the idle refresh: no restart, no faces drawn.
+    rebase(1000);
+    probe.capture(0.5, view);
+    expect(materials.metal.envMap).toBe(map);
+    expect(renderer.draws).toHaveLength(6);
+    // A rebase between faces of the next map: the cube carries on, in the still subject's order,
+    // and the map stays on the materials throughout.
+    probe.capture(3, view);
+    rebase(1000);
+    for (let frame = 1; frame <= 20; frame++) {
+      probe.capture(3 + frame / 60, view);
+      expect(materials.metal.envMap).toBe(map);
+    }
+    expect(renderer.draws.slice(-6).map((draw) => draw.face)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(probe.info.refreshes).toBe(2);
+  });
+
+  it('ignores a rebase of a root its subject is not under', () => {
+    const { probe, scene, subject, view, materials } = setup();
+    const elsewhere = new THREE.Group();
+    scene.add(elsewhere);
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    const map = materials.metal.envMap;
+    // The subject stands in the scene itself, which the rebase did not move.
+    probe.shiftOrigin(elsewhere, [-1000, 0, 0]);
+    probe.capture(0.5, view);
+    expect(materials.metal.envMap).toBe(map);
+  });
+
   it('hands the materials back when the subject changes or goes', () => {
     const { probe, subject, view, materials } = setup();
     probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
@@ -228,6 +303,24 @@ describe('reflection probe', () => {
     expect(materials.glass.envMap).toBeNull();
     expect(materials.authored.envMap).toBe(materials.ownMap);
     expect(probe.info.materials).toBe(0);
+  });
+
+  it('shares one capture with a nearby subject and hands its materials back separately', () => {
+    const { probe, subject, view, materials } = setup();
+    const borrower = new THREE.Mesh(
+      new THREE.BoxGeometry(),
+      new THREE.MeshStandardMaterial({ metalness: 1 }),
+    );
+    const primary = { object: subject, center: [0, 1, 0] as [number, number, number], radius: 5 };
+    probe.setSubject({ ...primary, companion: { ...primary, object: borrower } });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    expect(probe.info.faces).toBe(6);
+    expect(borrower.material.envMap).toBe(materials.metal.envMap);
+    expect(borrower.visible).toBe(true);
+    probe.setSubject(primary);
+    expect(borrower.material.envMap).toBeNull();
+    expect(materials.metal.envMap).not.toBeNull();
+    probe.dispose();
   });
 
   it('lets go of a material its subject no longer has', () => {

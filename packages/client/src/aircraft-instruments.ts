@@ -28,6 +28,7 @@
 import type { AircraftSpec, ModelSignalSpec } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import { installRendererListenerRelease } from './three/renderer-listeners';
+import { compileWebGlAsync } from './three/webgl-compile';
 
 /** A loaded aircraft: its model (as `createAircraftVisual` holds it) and its spec. */
 export interface AircraftInstrumentSource {
@@ -338,8 +339,9 @@ export function createAircraftInstrumentDisplay(
             if (compiling === pending) compiled = pending;
           };
           const target = renderer;
+          // Not three's compileAsync: views disposed while it polls made it throw from a timer.
           void Promise.all(
-            pending.map((view) => target.compileAsync(view.scene, view.camera)),
+            pending.map((view) => compileWebGlAsync(target, view.scene, view.camera)),
           ).then(done, done);
         }
         return false;

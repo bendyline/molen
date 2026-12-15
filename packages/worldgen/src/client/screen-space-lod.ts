@@ -11,7 +11,8 @@
  * time; meshes that can never fade draw whole through it); otherwise,
  * and while a preparing renderer still holds a level back (its guard wraps `update`), the level
  * changes at once as before. A fade cut short by the camera turning back ends on the level the
- * camera wants, at once.
+ * camera wants, at once. A camera that draws beside the view (molen-client's `keepViewLevels`)
+ * chooses nothing.
  *
  * Related: molen-client's three/lod-fade.ts (the twins and the shader test), building-lod.ts,
  * instanced-lod.ts (instanced batches, which swap materials through `setLodFadeMaterial`).
@@ -19,7 +20,12 @@
  * group-draw-lists.ts) is updated only when three walks it, so a fade there ends at the next walk
  * after its time, within half a second; its twins keep their own clock meanwhile.
  */
-import { LOD_FADE_MILLISECONDS, LodFade, lodFadeReady } from '@bendyline/molen-client/instancing';
+import {
+  keepsViewLevels,
+  LOD_FADE_MILLISECONDS,
+  LodFade,
+  lodFadeReady,
+} from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { BuildingDetailBudget } from './building-detail';
 
@@ -92,6 +98,9 @@ export class ScreenSpaceLod extends THREE.LOD {
   }
 
   override update(camera: THREE.Camera): void {
+    // A camera beside the view (a reflection probe's faces) draws the levels, and the fade, the
+    // view chose: choosing for it ended the view's fades and restarted them from its choice.
+    if (keepsViewLevels(camera)) return;
     const scale = this.matrixWorld.getMaxScaleOnAxis();
     const height = Math.max(1, this.policy.viewportHeight);
     const error = Math.max(0.1, this.policy.maxPixelError);

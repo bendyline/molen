@@ -7,6 +7,7 @@ import {
   type VectorTileLayer,
 } from '@mapbox/vector-tile';
 import Pbf from 'pbf';
+import { TERRAIN_LEVELS_FROM_HEIGHT_TAG } from './building-heights';
 import type { TerrainSemanticTileDecodeContext, TerrainSemanticTileDecoder } from './package-types';
 import {
   createEmptyTerrainSemanticTile,
@@ -749,7 +750,48 @@ export function createTerrainMvtSemanticDecoder(
  */
 export const PROTOMAPS_CLASSIFIED_LANDCOVER_MAX_LEVEL = 7;
 
-/** Preset matching the `world.pmtiles` Protomaps basemap this repo's sample package ships. */
+/** First zoom level at which the Protomaps basemap writes building heights unrounded. */
+const PROTOMAPS_EXACT_HEIGHT_LEVEL = 15;
+/** Meters to a storey and of roof that the Protomaps basemap turns a level count into. */
+const PROTOMAPS_STOREY = 3;
+const PROTOMAPS_ROOF = 2;
+/**
+ * The most storeys read back out of a height, the last under 100 m. Past it a height of the
+ * basemap's shape is mostly a mapped height that happens to have it: over 100 m, 10 of 52
+ * heights round the Las Vegas Strip had it and 7 of 22 in downtown Seattle, no more than chance
+ * gives a whole number of meters (one in three), where from 20 to 100 m 92 of 114 and 590 of 650
+ * did. (Sydney maps its towers in levels: 42 of 52 over 100 m.)
+ */
+const PROTOMAPS_LEVELS_MAX = 32;
+
+/**
+ * The level count a Protomaps height was written from, when it has that shape: a whole building
+ * standing on the ground, `height` (meters, once `scale` is taken out) exactly 3 per storey plus
+ * 2, from one storey to `PROTOMAPS_LEVELS_MAX`.
+ */
+function protomapsLevels(feature: TerrainBuildingFeature, scale: number): number | undefined {
+  if (feature.height === undefined || feature.levels !== undefined) return undefined;
+  if (feature.class === 'building_part' || (feature.minHeight ?? 0) > 0) return undefined;
+  const levels = (feature.height / scale - PROTOMAPS_ROOF) / PROTOMAPS_STOREY;
+  const whole = Math.round(levels);
+  if (whole < 1 || whole > PROTOMAPS_LEVELS_MAX || Math.abs(levels - whole) > 1e-6)
+    return undefined;
+  return whole;
+}
+
+/**
+ * Preset matching the `world.pmtiles` Protomaps basemap this repo's sample package ships.
+ *
+ * The basemap writes a building mapped with `building:levels` and no `height` as
+ * `height = levels * 3 + 2` meters and drops the count: most heights it carries are level counts
+ * (Seattle 70%, Las Vegas 79%, Sydney 96% of a city centre's). Read as a measurement, 8 m drew
+ * a two-storey house as three of a house style's 2.9 m floors. So from zoom 15, where heights
+ * are unrounded, a whole building's height of that shape gets its count back as `levels` and
+ * keeps the height (the roof is fitted within it), tagged `TERRAIN_LEVELS_FROM_HEIGHT_TAG`. A
+ * height mapped as such that happens to have the shape gets the count too: storeys of 3 m under
+ * a 2 m roof, as likely a reading as any. Coarser tiles' heights are rounded to 5 or 10 m and
+ * are left as they are.
+ */
 export function createProtomapsTerrainMvtDecoder(
   options: Omit<TerrainMvtSemanticDecoderOptions, 'layers'> & {
     layers?: Partial<TerrainMvtSemanticLayerNames>;
@@ -760,11 +802,21 @@ export function createProtomapsTerrainMvtDecoder(
     layers: { ...PROTOMAPS_LAYERS, ...options.layers },
     classifiedLandcoverLayers: options.classifiedLandcoverLayers ?? ['landcover'],
   });
+  const scale = options.linearUnitScale ?? 1;
   return {
     decode(data, context) {
       const result = decoder.decode(data, context);
-      if (context.address.level < 15 && result.buildings.length > 0)
+      if (result.buildings.length === 0) return result;
+      if (context.address.level < PROTOMAPS_EXACT_HEIGHT_LEVEL) {
         result.buildingsGeneralized = true;
+        return result;
+      }
+      for (const feature of result.buildings) {
+        const levels = protomapsLevels(feature, scale);
+        if (levels === undefined) continue;
+        feature.levels = levels;
+        feature.tags = { ...feature.tags, [TERRAIN_LEVELS_FROM_HEIGHT_TAG]: 'protomaps' };
+      }
       return result;
     },
   };

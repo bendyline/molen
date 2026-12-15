@@ -190,7 +190,6 @@ loudness-normalized and re-encoded as MP3 by `tools/build.mjs`.
 | [Parisian ring road #2](https://bigsoundbank.com/parisian-ring-road-2-s3027.html) | Joseph SARDIN | bigsoundbank | `world.highway.global.3027` |
 | [water lake waves light gentle lap at boats on beach.flac](https://freesound.org/people/kyles/sounds/637945/) | kyles | freesound | `boat.lapping` |
 | [Residential street - Weekend - Light traffic - Israel.wav](https://freesound.org/people/khenshom/sounds/481203/) | khenshom | freesound | `world.traffic.residential.481203` |
-| [SE 4CH DELHI ATMO cars horns traffic jam busy street (Binaural conversion & shorter version).mp3](https://freesound.org/people/SoundEnsemble/sounds/336468/) | SoundEnsemble | freesound | `world.traffic.south-asia.336468` |
 | [CuckooSignal.wav](https://freesound.org/people/hrhk/sounds/98154/) | hrhk | freesound | `world.crossing.japan.98154` |
 | [Pedestrian_Road_Crossing_Australia_Press_Button_Waiting_and_Go_Beep.wav](https://freesound.org/people/roisin.gleeson/sounds/699144/) | roisin.gleeson | freesound | `world.crossing.australia.699144` |
 | [Lovis ship sailboat metal deck rigging rattling.flac](https://freesound.org/people/kyles/sounds/450259/) | kyles | freesound | `boat.rigging` |

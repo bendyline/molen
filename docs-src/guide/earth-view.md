@@ -148,13 +148,14 @@ sunlight, the sky's light on the ground and its reflections then all come from t
 the fog takes its horizon color. A host that keeps the rig and leans on it this way keeps the
 medium-fi guide's [signature](medium-fi.md#the-signature); see `earthDomeSky`.
 
-On WebGL, distance haze is aerial perspective: it builds with distance, thins with height and warms
+On both backends, haze builds with distance, thins with height and warms
 toward the sun, so a far ridge stands clear of the valley under it and an airliner's view of the
 ground is veiled far less than its distance alone would say. `style.haze` tunes it (`EARTH_HAZE`:
 `density` per meter at sea level, `scaleHeight` in meters, `warmth` 0 to 1), and `false` leaves only
 the linear fog. With haze on, that fog closes only the last 30% of what streams, to hide its edge.
-WebGPU draws the linear fog alone. Humidity brings its onset closer without extending the
-streaming distance. On WebGL, `earthWeatherHaze(weather)` adjusts the default density for
+WebGPU mixes haze before tone mapping and can draw brighter distant surfaces.
+Humidity brings the onset closer without extending the streaming distance.
+`earthWeatherHaze(weather)` adjusts the default density for
 humidity and sunward warmth for temperature. A host's explicit `style.haze` fields take
 precedence. Custom hosts can pass the result to `Renderer.setHaze` at weather changes.
 
@@ -2111,8 +2112,11 @@ reduced runtime models; they are not a promise of every detail in the master.
 
 The streamer prioritizes nearby placements, limits concurrent requests, reserves memory before
 loading, verifies payload hashes, and cancels unused requests. Instances keep the old level while
-the replacement is prepared, then swap atomically. Placement, heading, elevation, ground cutouts
-and bridge clipping are reapplied before publication. A five-second warm cache avoids immediately
+the replacement is prepared, then swap atomically. Placement, heading, elevation, ground cutouts,
+bridge clipping and a model's still water (`molenWater`, which the walker swims in) are reapplied
+before publication. A host using `StructureLodStreamer` itself passes `retireObject` to take each
+level it drops out of whatever lists its `prepare` put it in (the Earth view passes
+`retireTerrainObjects`). A five-second warm cache avoids immediately
 reloading recently released models; memory pressure can evict unused models sooner. Shared
 geometry and materials are counted once. Procedural scatter uses its separate instanced path.
 

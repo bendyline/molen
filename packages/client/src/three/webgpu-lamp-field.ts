@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import {
   BRDF_Lambert,
   Break,
+  cameraPosition,
+  clamp,
+  clearcoat,
+  clearcoatRoughness,
   diffuseColor,
   dot,
   Fn,
@@ -14,11 +18,15 @@ import {
   Loop,
   max,
   min,
+  mix,
+  normalize,
   normalWorld,
   positionWorld,
   renderGroup,
+  roughness,
   select,
   smoothstep,
+  specularColor,
   sqrt,
   textureLoad,
   uniform,
@@ -91,111 +99,151 @@ export function installWebGpuLampField(
     const window = ratio.mul(ratio).oneMinus().clamp(0, 1);
     return window.mul(window).div(max(distanceSquared, nearSquared)) as F;
   };
-  const light = Fn(() => {
-    const total = vec3(0).toVar();
-    const local = positionWorld.sub(anchor.xyz).toVar();
-    const normal = normalWorld;
-    If(anchor.w.greaterThan(0), () => {
-      const cellAt = floor(local.xz.sub(grid.xy).div(grid.z)).toVar();
-      If(
-        cellAt.x
-          .greaterThanEqual(0)
-          .and(cellAt.y.greaterThanEqual(0))
-          .and(cellAt.x.lessThan(LAMP_FIELD_CELLS))
-          .and(cellAt.y.lessThan(LAMP_FIELD_CELLS)),
-        () => {
-          const cell = ivec2(cellAt).toVar();
-          const lamps = vec3(0).toVar();
-          Loop(LAMP_FIELD_CELL_TEXELS, ({ i: t }: { i: Node<'int'> }) => {
-            const slots = textureLoad(
-              data,
-              ivec2(cell.x.mul(LAMP_FIELD_CELL_TEXELS).add(t), cell.y),
-            ).toVar() as unknown as V4 & { element(index: unknown): F & Node<'float'> };
-            If(slots.x.lessThan(0), () => {
-              Break();
-            });
-            Loop(4, ({ i: s }: { i: Node<'int'> }) => {
-              const index = slots.element(s) as F;
-              If(index.lessThan(0), () => {
+  const light = (specular: V3 | undefined, coated: boolean) =>
+    Fn(() => {
+      const total = vec3(0).toVar();
+      // Keep the accumulator outside both loops. Referencing directSpecular
+      // first inside an If emits its initialization inside the loop in r184.
+      const highlights = vec3(0).toVar();
+      const local = positionWorld.sub(anchor.xyz).toVar();
+      // Material normals are shared by the sun, sky reflections and lamps. Force the first
+      // evaluation outside the conditional loops: r184 otherwise initializes normalView
+      // only for fragments hit by a lamp, leaving a zero normal across daylight surfaces.
+      const normal = normalWorld.toVar();
+      const eye = normalize(cameraPosition.sub(positionWorld)).toVar();
+      const rough = coated
+        ? mix(roughness, min(roughness, clearcoatRoughness), clearcoat.mul(0.6))
+        : roughness;
+      const highlight = (index: F, incident: V3, toLamp: V3, facing: F, inverse: F) => {
+        if (!specular) return;
+        If(index.lessThan(fade.w).and(rough.lessThan(0.72)).and(facing.greaterThan(0)), () => {
+          const h = eye.add(toLamp.mul(inverse)).toVar();
+          const nh = max(0, dot(normal, h)).mul(inverseSqrt(max(dot(h, h), 0.0001)));
+          const a = max(rough.mul(rough), 0.055);
+          const d = max(0, nh.mul(nh).oneMinus()).add(a.mul(a));
+          const fresnel = clamp(dot(eye, normal), 0, 1).oneMinus().pow(4).mul(0.56);
+          const lobe = min(6, a.mul(a).mul(0.1).div(d.mul(d))).mul(
+            smoothstep(0.38, 0.72, rough).oneMinus(),
+          );
+          const response = mix(specularColor, vec3(1), fresnel).mul(lobe);
+          highlights.addAssign(incident.mul(response));
+        });
+      };
+      If(anchor.w.greaterThan(0), () => {
+        const cellAt = floor(local.xz.sub(grid.xy).div(grid.z)).toVar();
+        If(
+          cellAt.x
+            .greaterThanEqual(0)
+            .and(cellAt.y.greaterThanEqual(0))
+            .and(cellAt.x.lessThan(LAMP_FIELD_CELLS))
+            .and(cellAt.y.lessThan(LAMP_FIELD_CELLS)),
+          () => {
+            const cell = ivec2(cellAt).toVar();
+            const lamps = vec3(0).toVar();
+            Loop(LAMP_FIELD_CELL_TEXELS, ({ i: t }: { i: Node<'int'> }) => {
+              const slots = textureLoad(
+                data,
+                ivec2(cell.x.mul(LAMP_FIELD_CELL_TEXELS).add(t), cell.y),
+              ).toVar() as unknown as V4 & { element(index: unknown): F & Node<'float'> };
+              If(slots.x.lessThan(0), () => {
                 Break();
               });
-              const i = (int as (value: unknown) => Node<'int'>)(index).toVar();
-              const lamp = textureLoad(
-                data,
-                ivec2(i.mod(LAMP_FIELD_WIDTH), i.div(LAMP_FIELD_WIDTH).add(LAMP_FIELD_CELLS)),
-              ).toVar() as unknown as V4;
-              // Its kind's colour and reach (kind 0, or a kind left unnamed: the field's own).
-              const kind = floor(lamp.w.div(LAMP_FIELD_KIND_STEP)).toVar() as unknown as F;
-              const tone = palette
-                .element((int as (value: unknown) => Node<'int'>)(kind))
-                .toVar() as V4;
-              const named = tone.w.greaterThan(0);
-              const hue = select(named, tone.xyz, color) as V3;
-              const reach = select(named, tone.w, grid.w) as F;
-              const strength = lamp.w.sub(kind.mul(LAMP_FIELD_KIND_STEP)) as F;
-              const toLamp = lamp.xyz.sub(local).toVar();
-              const distanceSquared = dot(toLamp, toLamp).toVar();
-              const fromEye = lamp.xz.sub(view.xy) as V2;
-              const fromFocus = lamp.xz.sub(view.zw).mul(fade.z) as V2;
-              const away = sqrt(min(dot(fromEye, fromEye), dot(fromFocus, fromFocus)));
-              const facing = max(dot(normal, toLamp), 0).mul(
-                inverseSqrt(max(distanceSquared, 0.0001)),
-              );
-              lamps.addAssign(
-                hue.mul(
-                  strength
-                    .mul(facing)
-                    .mul(
-                      falloff(
-                        distanceSquared as unknown as F,
-                        reach,
-                        select(
-                          kind.greaterThanEqual(LAMP_FIELD_FIRST_ACCENT),
-                          float(LAMP_FIELD_ACCENT_NEAR * LAMP_FIELD_ACCENT_NEAR),
-                          float(0.01),
-                        ) as unknown as F,
-                      ),
-                    )
-                    .mul(smoothstep(fade.x, fade.y, away).oneMinus()),
-                ),
-              );
+              // Nested TSL loops both emit a local i. Materialize the outer
+              // index here so the second slot is 1, not 4*i+i = 5.
+              const firstSlot = t.mul(4).toVar();
+              Loop(4, ({ i: s }: { i: Node<'int'> }) => {
+                const index = slots.element(s) as F;
+                If(index.lessThan(0), () => {
+                  Break();
+                });
+                const i = (int as (value: unknown) => Node<'int'>)(index).toVar();
+                const lamp = textureLoad(
+                  data,
+                  ivec2(i.mod(LAMP_FIELD_WIDTH), i.div(LAMP_FIELD_WIDTH).add(LAMP_FIELD_CELLS)),
+                ).toVar() as unknown as V4;
+                // Its kind's colour and reach (kind 0, or a kind left unnamed: the field's own).
+                const kind = floor(lamp.w.div(LAMP_FIELD_KIND_STEP)).toVar() as unknown as F;
+                const tone = palette
+                  .element((int as (value: unknown) => Node<'int'>)(kind))
+                  .toVar() as V4;
+                const named = tone.w.greaterThan(0);
+                const hue = select(named, tone.xyz, color) as V3;
+                const reach = select(named, tone.w, grid.w) as F;
+                const strength = lamp.w.sub(kind.mul(LAMP_FIELD_KIND_STEP)) as F;
+                const toLamp = lamp.xyz.sub(local).toVar();
+                const distanceSquared = dot(toLamp, toLamp).toVar();
+                const fromEye = lamp.xz.sub(view.xy) as V2;
+                const fromFocus = lamp.xz.sub(view.zw).mul(fade.z) as V2;
+                const away = sqrt(min(dot(fromEye, fromEye), dot(fromFocus, fromFocus)));
+                const facing = max(dot(normal, toLamp), 0).mul(
+                  inverseSqrt(max(distanceSquared, 0.0001)),
+                );
+                const incident = hue
+                  .mul(
+                    strength
+                      .mul(facing)
+                      .mul(
+                        falloff(
+                          distanceSquared as unknown as F,
+                          reach,
+                          select(
+                            kind.greaterThanEqual(LAMP_FIELD_FIRST_ACCENT),
+                            float(LAMP_FIELD_ACCENT_NEAR * LAMP_FIELD_ACCENT_NEAR),
+                            float(0.01),
+                          ) as unknown as F,
+                        ),
+                      )
+                      .mul(smoothstep(fade.x, fade.y, away).oneMinus()),
+                  )
+                  .toVar() as unknown as V3;
+                lamps.addAssign(incident);
+                highlight(
+                  float(firstSlot.add(s)) as F,
+                  incident.mul(anchor.w) as V3,
+                  toLamp as V3,
+                  facing as F,
+                  inverseSqrt(max(distanceSquared, 0.0001)) as F,
+                );
+              });
             });
-          });
-          total.addAssign(lamps.mul(anchor.w));
-        },
-      );
-    });
-    Loop(LAMP_FIELD_MAX_BEAMS, ({ i: b }: { i: Node<'int'> }) => {
-      const first = b.mul(LAMP_FIELD_BEAM_VECTORS);
-      const beam = beams.element(first).toVar() as V4;
-      If(beam.w.lessThanEqual(0), () => {
-        Break();
-      });
-      const toLamp = beam.xyz.sub(local).toVar();
-      const distanceSquared = dot(toLamp, toLamp).toVar();
-      const tint = beams.element(first.add(2)).toVar() as V4;
-      If(distanceSquared.lessThan(tint.w.mul(tint.w)), () => {
-        const axis = beams.element(first.add(1)).toVar() as V4;
-        const inverse = inverseSqrt(max(distanceSquared, 0.0001)).toVar();
-        // three's spot cone with a full penumbra: smoothstep( cos( angle ), 1, cos( off axis ) );
-        // a lamp without a cone lights all round.
-        const cone = select(
-          axis.w.lessThanEqual(-1),
-          float(1),
-          smoothstep(axis.w, 1, dot(toLamp, axis.xyz).negate().mul(inverse)),
-        );
-        const facing = max(dot(normal, toLamp), 0).mul(inverse);
-        total.addAssign(
-          tint.xyz.mul(
-            cone
-              .mul(facing)
-              .mul(falloff(distanceSquared as unknown as F, tint.w, beam.w.mul(beam.w) as F)),
-          ),
+            total.addAssign(lamps.mul(anchor.w));
+          },
         );
       });
-    });
-    return total;
-  });
+      Loop(LAMP_FIELD_MAX_BEAMS, ({ i: b }: { i: Node<'int'> }) => {
+        const first = b.mul(LAMP_FIELD_BEAM_VECTORS);
+        const beam = beams.element(first).toVar() as V4;
+        If(beam.w.lessThanEqual(0), () => {
+          Break();
+        });
+        const toLamp = beam.xyz.sub(local).toVar();
+        const distanceSquared = dot(toLamp, toLamp).toVar();
+        const tint = beams.element(first.add(2)).toVar() as V4;
+        If(distanceSquared.lessThan(tint.w.mul(tint.w)), () => {
+          const axis = beams.element(first.add(1)).toVar() as V4;
+          const inverse = inverseSqrt(max(distanceSquared, 0.0001)).toVar();
+          // three's spot cone with a full penumbra: smoothstep( cos( angle ), 1, cos( off axis ) );
+          // a lamp without a cone lights all round.
+          const cone = select(
+            axis.w.lessThanEqual(-1),
+            float(1),
+            smoothstep(axis.w, 1, dot(toLamp, axis.xyz).negate().mul(inverse)),
+          );
+          const facing = max(dot(normal, toLamp), 0).mul(inverse);
+          const incident = tint.xyz
+            .mul(
+              cone
+                .mul(facing)
+                .mul(falloff(distanceSquared as unknown as F, tint.w, beam.w.mul(beam.w) as F)),
+            )
+            .toVar() as unknown as V3;
+          total.addAssign(incident);
+          highlight(float(b) as F, incident, toLamp as V3, facing as F, inverse as F);
+        });
+      });
+      if (specular) (specular as V3 & { addAssign(node: unknown): void }).addAssign(highlights);
+      return total;
+    })();
   class LampFieldNode extends LightingNode {
     constructor(readonly light: THREE.Light | null = null) {
       super();
@@ -205,14 +253,27 @@ export function installWebGpuLampField(
     }
     override setup(builder: NodeBuilder): undefined {
       const reflected = (
-        builder as unknown as { context: { reflectedLight?: { directDiffuse: V3 } } }
+        builder as unknown as {
+          context: { reflectedLight?: { directDiffuse: V3; directSpecular?: V3 } };
+        }
       ).context.reflectedLight;
       if (reflected === undefined) return undefined;
       const lambert = (BRDF_Lambert as unknown as (inputs: { diffuseColor: unknown }) => V3)({
         diffuseColor: (diffuseColor as unknown as V4).rgb,
       });
+      const m = builder.material as unknown as {
+        isMeshStandardMaterial?: boolean;
+        isMeshStandardNodeMaterial?: boolean;
+        clearcoat?: number;
+      };
+      const glossy = m?.isMeshStandardMaterial || m?.isMeshStandardNodeMaterial;
       (reflected.directDiffuse as V3 & { addAssign(value: unknown): unknown }).addAssign(
-        (light() as unknown as V3).mul(lambert),
+        (
+          light(
+            glossy ? reflected.directSpecular : undefined,
+            (m?.clearcoat ?? 0) > 0,
+          ) as unknown as V3
+        ).mul(lambert),
       );
       return undefined;
     }

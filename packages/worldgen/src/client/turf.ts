@@ -25,7 +25,7 @@
  * says so and no tuft stands there: they stood on the cut-away hillside's height, in the bore.
  */
 
-import { InstanceBatch } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, keepsViewLevels } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { readTurfRow } from '../kernel/turf';
 import type { TurfCover } from '../kernel/types';
@@ -44,6 +44,8 @@ export interface TurfOptions {
   detail?: number;
   /** Meters past which a tuft draws as the far model, the middle one between (default 26). */
   plain?: number;
+  /** Spread level changes over a fraction of the distance (0 to 0.2, default 0). */
+  stagger?: number;
   /** Meters the camera moves before the tufts are chosen again (default 2). */
   step?: number;
   /** Multiplier on every sward's density (default 1): fewer, not smaller, tufts below 1. */
@@ -93,7 +95,7 @@ const STRIDE = 11;
 const JITTER = 0.9;
 /** Meters a tuft's root is set into the ground it stands on. */
 const SINK = 0.02;
-/** A tuft's spread (root to farthest tip) for its height: `SPREAD * sqrt(height)` meters. */
+/** A tuft's horizontal scale for its height: `SPREAD * sqrt(height)` meters. */
 const SPREAD = 0.68;
 /**
  * How much larger the tuft that reaches the far edge of the thinning band is than one that
@@ -169,6 +171,8 @@ export class TurfObject extends THREE.LOD {
   private readonly shrink: number;
   private readonly detail: number;
   private readonly plain: number;
+  private readonly stagger: number;
+  private readonly threshold: number;
   private readonly step: number;
   /** Lattice spacing, meters: one candidate tuft a cell, at the densest sward's density. */
   private readonly spacing: number;
@@ -210,6 +214,10 @@ export class TurfObject extends THREE.LOD {
     this.detail = Math.max(0, options.detail ?? 9);
     this.plain = Math.max(this.detail, options.plain ?? 26);
     this.step = Math.max(0, options.step ?? 2);
+    this.stagger = Math.min(0.2, Math.max(0, options.stagger ?? 0));
+    // The yaw cosine has mean 0 and mean square 1/2. Compensate for
+    // distance squared so staggering keeps the mean area of each level.
+    this.threshold = Math.sqrt(1 - 0.5 * this.stagger * this.stagger);
     const scale = Math.max(0, options.density ?? 1);
     const densest = cover.swards.reduce((most, sward) => Math.max(most, sward.density), 0) * scale;
     this.spacing = densest > 0 ? 1 / Math.sqrt(densest) : Number.POSITIVE_INFINITY;
@@ -294,7 +302,8 @@ export class TurfObject extends THREE.LOD {
   }
 
   override update(camera: THREE.Camera): void {
-    if (!(camera as THREE.PerspectiveCamera).isPerspectiveCamera) return;
+    // Not for a camera beside the view (a reflection probe's faces): it draws what the view chose.
+    if (!(camera as THREE.PerspectiveCamera).isPerspectiveCamera || keepsViewLevels(camera)) return;
     // The world matrix is current here, as THREE.LOD assumes.
     const local = cameraPosition
       .setFromMatrixPosition(camera.matrixWorld)
@@ -427,7 +436,13 @@ export class TurfObject extends THREE.LOD {
             const reach = this.full + (tufts[at + 10] as number) * span;
             if (distance2 >= reach * reach) continue;
             const distance = Math.sqrt(distance2);
-            const slot = this.slots[distance < this.detail ? 0 : distance < this.plain ? 1 : 2];
+            // A tuft keeps its yaw across rebases and revisits. Reuse it to
+            // vary thresholds without storing a second random per instance.
+            const threshold = this.threshold + this.stagger * (tufts[at + 3] as number);
+            const slot =
+              this.slots[
+                distance < this.detail * threshold ? 0 : distance < this.plain * threshold ? 1 : 2
+              ];
             if (slot.fill >= slot.room) this.grow(slot, slot.fill + 1);
             this.write(slot, tufts, at, Math.min(1, (reach - distance) / this.shrink));
             drawn++;

@@ -1,5 +1,24 @@
 # Performance evaluation
 
+See [World Explorer graphics](../../GRAPHICS.md) for what the graphics runners check today. The
+[December Earth graphics review](../../../../docs/graphics/1-review.md) and
+[implementation measurements](../../../../docs/graphics/2-p0-p1.md) record WebGL and WebGPU flights,
+shadow and visibility trials, low-memory street comparisons, lighting checks and commands for
+`run-graphics-review.mjs`. Run `--census` separately on the street case. Sampling attached scene
+allocations during arrival adds work to each poll.
+
+The [P2 visual study](../../../../docs/graphics/3-p2.md) adds fair and regional flight comparisons,
+fixed cloud poses and a local reflection check. From this example's directory, run
+`node test/performance/run-graphics-review.mjs gpu gl --fair` for the composed preview.
+Use `node test/performance/run-style-review.mjs` for the synthetic WebGL and WebGPU pairs.
+Add `--compute` to the latter for the isolated reduced-resolution experiment. It uses
+the WebGPU device and the active renderer's volume shader. None of its buffers or controls
+are present in the viewer. It flies the camera (a cruise and a pan), reprojects the reduced
+history through the cloud base, and scores full and reduced resolution against a 16-sample
+reference over the sky and over cloud edges. `compute.json` records the adapter, timings and
+errors, beside `reference.png`, `full.png` and `half.png`. The runner picks hardware ANGLE for
+the platform (D3D11 on Windows, Metal on macOS).
+
 ## Scoreboard
 
 `run-scoreboard.mjs` measures one settled view and one flight in the real explorer and checks

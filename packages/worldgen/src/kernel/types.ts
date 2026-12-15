@@ -467,6 +467,14 @@ export interface BuildingRequest {
   fallbackLevelsMax?: number;
   /** Towers and domes the building carries (a place of worship's, say), in the style's materials. */
   crown?: BuildingCrown[];
+  /**
+   * Seeds the materials and their tints in place of `identity` and `streetIdentity`: buildings
+   * that give the same value are built of the same brick, stone and roofing (a tower's stages,
+   * the parts of one church). Everything else stays the building's own.
+   */
+  materialIdentity?: string;
+  /** Where the building stands among mapped parts stacked on one another (see `BuildingStack`). */
+  stack?: BuildingStack;
   /** Bypass style rules with an explicit style id. */
   style?: string;
   /** Optional identity palette; explicit structural measurements still win. */
@@ -483,6 +491,30 @@ export interface BuildingRequest {
    * default), offices, shops, or places that keep late hours (hotels, casinos, hospitals).
    */
   night?: { row: NightRow };
+}
+
+/**
+ * A building drawn as one of a stack of mapped parts, each standing on the one below (a bell
+ * tower's shaft and the stages on it), or as a tower of one piece. A map gives each stage its
+ * outline and heights alone; these say what a stage is to the ones around it.
+ */
+export interface BuildingStack {
+  /**
+   * Another stage stands on this one over much of its roof: the roof is a plain flat deck under
+   * that stage, with no pitched roof inside it and no finished top.
+   */
+  capped?: boolean;
+  /**
+   * A stage of a tower: its openings come in tiers (one to each of `levels`) of small plain
+   * windows, never a hall's tall lights or a block's rows of them.
+   */
+  tower?: boolean;
+  /**
+   * The top stage of a tower ends in a pointed roof over its whole outline: a spire whose tip is
+   * the stage's top, rising this share of the stage's height (0 to 0.9). A low share is the
+   * shallow pyramid of a belfry.
+   */
+  spire?: number;
 }
 
 /**

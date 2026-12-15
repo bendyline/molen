@@ -79,6 +79,14 @@ export interface StructureStreamingOptions extends StructureModelLibraryOptions 
     signal: AbortSignal,
     parent: THREE.Object3D,
   ) => Promise<void>;
+  /**
+   * Called for each level of a placement the streamer drops (a level replaced by another, one
+   * prepared but never shown, a placement released or evicted), before it is disposed. Objects
+   * `prepare` registered with a host (water a walker swims in, ground openings) leave the host's
+   * lists here. A replaced level is no longer under the placement's parent, so whatever retires
+   * that parent never reaches it.
+   */
+  retireObject?: (object: THREE.Object3D) => void;
   clock?: () => number;
 }
 export interface StructureStreamingStats {
@@ -360,7 +368,7 @@ export class StructureLodStreamer implements StructureModelSource {
     slot.job?.controller.abort();
     slot.publication?.abort();
     for (const instance of slot.instances) {
-      disposeInstance(instance.child);
+      this.drop(instance.child);
       instance.root.clear();
     }
     slot.instances.clear();
@@ -535,6 +543,12 @@ export class StructureLodStreamer implements StructureModelSource {
     return this.library.instantiate(ready.model, options);
   }
 
+  /** Dispose a level of a placement this streamer made, after the host retires it. */
+  private drop(object: THREE.Object3D): void {
+    this.options.retireObject?.(object);
+    disposeInstance(object);
+  }
+
   private overBudget(): boolean {
     const totals = this.stats();
     return (
@@ -557,7 +571,7 @@ export class StructureLodStreamer implements StructureModelSource {
       // must not be culled by bounds that leave some of it out.
       markRenderBoundsChanged(instance.root);
       instance.root.userData.landmarkLod = this.level(slot, ready.level).name;
-      if (previous !== object) disposeInstance(previous);
+      if (previous !== object) this.drop(previous);
     }
     slot.current = ready.level;
     for (const [level, value] of slot.ready)
@@ -598,7 +612,7 @@ export class StructureLodStreamer implements StructureModelSource {
     // landmarks down to make room.
     root.userData.disposeTerrainSurfaces = (): void => {
       if (!slot.instances.delete(instance)) return;
-      disposeInstance(instance.child);
+      this.drop(instance.child);
       root.clear();
       this.remeasure();
     };
@@ -666,8 +680,7 @@ export class StructureLodStreamer implements StructureModelSource {
       this.upgrades++;
     } finally {
       if (slot.publication === controller) delete slot.publication;
-      for (const { instance, object } of prepared)
-        if (instance.child !== object) disposeInstance(object);
+      for (const { instance, object } of prepared) if (instance.child !== object) this.drop(object);
       this.remeasure();
       if (
         slot.current !== ready.level &&
@@ -848,7 +861,7 @@ export class StructureLodStreamer implements StructureModelSource {
       slot.job?.controller.abort();
       slot.publication?.abort();
       for (const instance of slot.instances) {
-        disposeInstance(instance.child);
+        this.drop(instance.child);
         instance.root.clear();
       }
     }

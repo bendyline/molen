@@ -22,6 +22,7 @@ import { sha256 } from '@bendyline/molen-pack';
 import type { AssetSidecar } from '@bendyline/molen-schema';
 import {
   createTerrainLandcoverWorkerBridge,
+  retireTerrainObjects,
   type TerrainLandcoverGenerator,
   type TerrainLandcoverRasterOptions,
   type TerrainQualityPreset,
@@ -155,6 +156,8 @@ export interface CreateEarthWorldgenOptions {
   quality: TerrainQualityPreset;
   /** A compact scene (see `compact` on the semantic renderers); for WebGL. */
   compact?: boolean;
+  /** Keep the closest furnished rooms on constrained devices. */
+  lowMemory?: boolean;
   lodPolicy: ScreenSpaceLodPolicy;
   workers?: EarthViewWorkers;
   /**
@@ -455,6 +458,9 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
             ...options.landmarkStreaming,
             nightWindows,
             ...(options.prepareObject ? { prepareObject: options.prepareObject } : {}),
+            // A level swapped out leaves the terrain's lists: its tagged pool water, its ground
+            // opening (see `retireTerrainObjects`).
+            retireObject: retireTerrainObjects,
             ownsImageBitmaps: (scene) => ownedImageScenes.has(scene),
             resolveSurface: ({ ref, slot }) =>
               sharedRefs.has(ref) ? materials.materialFor(slot, ref) : undefined,
@@ -548,7 +554,10 @@ export function createEarthWorldgen(options: CreateEarthWorldgenOptions): EarthW
     lodPolicy: options.lodPolicy,
     interiors:
       (options.interiors ?? true)
-        ? { furnish: createGarageFurnisher(options.content.parkedVehicles ?? []) }
+        ? {
+            ...(options.lowMemory ? { loadDistance: 25, unloadDistance: 40, maxResident: 4 } : {}),
+            furnish: createGarageFurnisher(options.content.parkedVehicles ?? []),
+          }
         : false,
     ...(options.viewerFocus === false ? { viewerFocus: false } : {}),
     propLod: options.propLod ?? true,

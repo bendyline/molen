@@ -173,6 +173,32 @@ describe('WebGPU persistent buffers and command invalidation', () => {
     expect(group.version).toBe(version);
   });
 
+  it('skips scanning a moving scene and validates changes before resuming', () => {
+    const { optimizer, group, scene, camera, mesh, prepare } = fixture();
+    prepare();
+    optimizer.finish();
+    prepare();
+    optimizer.finish();
+    const version = group.version;
+    const walk = vi.spyOn(scene, 'updateMatrixWorld');
+    camera.position.x++;
+    expect(prepare()).toBe(false);
+    expect(walk).not.toHaveBeenCalled();
+    const added = optimizer.createGroup() as BundleGroup;
+    expect(added.isBundleGroup).toBe(false);
+    scene.add(added);
+    mesh.visible = false;
+    camera.position.x--;
+    for (let i = 0; i < 8; i++) expect(prepare()).toBe(false);
+    expect(prepare()).toBe(true);
+    expect(group.version).toBeGreaterThan(version);
+    expect(added.isBundleGroup).toBe(true);
+    optimizer.finish();
+    group.visible = false;
+    prepare();
+    expect(group.isBundleGroup).toBe(false);
+  });
+
   it('draws bundled groups normally between frames and replays them unchanged after', () => {
     // A warm-up compile between frames runs the sun's shadow pass over the scene. A tile swapped
     // and disposed since the last prepare must not be replayed from its recorded bundle.

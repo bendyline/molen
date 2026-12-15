@@ -456,6 +456,17 @@ export const architectureFamilies = [
     title: 'US Southwest stucco and tile',
     regions: ['us.southwest'],
     shopShells: true,
+    // A low-rise region: ranch houses on one floor, strip shops on one, duplexes and townhomes
+    // of one or two, garden apartments of two (one block in six of three), so no unmeasured
+    // building is guessed over three storeys. Yuma's 4th Avenue drew half its houses and shops
+    // with two floors and its apartment blocks with three to five.
+    houseLevels: [
+      [1, 1.6],
+      [1, 1.75],
+    ],
+    shopLevels: [1, 1.6],
+    attachedLevels: [1, 2],
+    blockLevels: [2, 2.6],
     walls: [
       { material: 'stucco', weight: 1, colors: ['#e3cfaf', '#d4b99b', '#e8dcca', '#d7b5a1'] },
     ],

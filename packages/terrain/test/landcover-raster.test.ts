@@ -5,12 +5,45 @@ import {
   landcoverCanopyTint,
   landcoverRoofPick,
   paintLandcoverFeatures,
+  paintLandcoverRaster,
+  rasterCover,
   TERRAIN_FAR_ROOF_COLORS,
 } from '../src/landcover-raster';
 import type { TerrainBuildingFeature } from '../src/semantic-types';
 import { TERRAIN_SURFACE_STYLES } from '../src/surface-styles';
 
 const SIZE = 16;
+
+it('mixes natural cover in linear light across buffered tile edges but protects managed ground', () => {
+  const test = (x: number, kind: string) => {
+    const a = 0.5 - x / 64;
+    const features = ['grass', kind].map((name, i) => ({
+      class: name,
+      polygons: [
+        {
+          outer: [
+            [i ? a : -1, -1],
+            [i ? 2 : a, -1],
+            [i ? 2 : a, 2],
+            [i ? a : -1, 2],
+          ] as [number, number][],
+        },
+      ],
+    }));
+    return paintLandcoverRaster(
+      features,
+      32,
+      [new THREE.Color(0, 1, 0), new THREE.Color(1, 0, 0)],
+      { origin: [x, 0], tileSize: 64 },
+    ).pixels;
+  };
+  const pixels = test(0, 'barren');
+  expect(pixels[15 * 4]).toBeGreaterThan(0);
+  expect(pixels[3 * 4]).toBe(0);
+  expect(pixels[16 * 4 + 1]).toBeGreaterThan(0);
+  expect(test(0, 'farmland')[15 * 4]).toBe(0);
+  expect(test(-32, 'barren').slice(31 * 4, 32 * 4)).toEqual(pixels.slice(15 * 4, 16 * 4));
+});
 
 it('keeps crop passes in phase at tile seams and retires to the mean from high above', () => {
   const field = {
@@ -118,6 +151,23 @@ describe('far land cover features', () => {
 });
 
 describe('far canopy', () => {
+  it('blends measured crowns across coarse grid cells with no residual tint at zero cover', () => {
+    const coverage = {
+      source: 'test',
+      year: 2026,
+      columns: 2,
+      rows: 2,
+      box: [0, 0, 1, 1] as [number, number, number, number],
+      values: [0, 0.25, 0.75, 1],
+    };
+    expect(rasterCover(coverage, 0.5, 0.5)).toBeCloseTo(0.5);
+    expect(rasterCover(coverage, -1, 0)).toBe(0);
+    expect(rasterCover(coverage, 1, 1)).toBe(1);
+    const tint = landcoverCanopyTint({ canopy: { minDepth: 3, color: '#000000' } }, 3, 200);
+    expect(tint?.(new THREE.Color(1, 1, 1), 0, 0, 0).r).toBe(1);
+    expect(tint?.(new THREE.Color(1, 1, 1), 0, 0, 0.7).r).toBeCloseTo(0.3);
+  });
+
   it('keeps the mean crown cover when even broad clumps become subpixel', () => {
     const tint = landcoverCanopyTint(
       { canopy: { minDepth: 3, cover: 0.6, color: '#000000' } },

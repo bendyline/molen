@@ -39,10 +39,11 @@ export async function createWebGpuAmbientOcclusion(
   camera: THREE.Camera,
   options: AmbientOcclusionOptions = {},
 ): Promise<WebGpuAmbientOcclusion> {
-  const [webgpu, tsl, gtao] = await Promise.all([
+  const [webgpu, tsl, gtao, { presentDisplayFogTarget }] = await Promise.all([
     import('three/webgpu'),
     import('three/tsl'),
     import('three/addons/tsl/display/GTAONode.js'),
+    import('./webgpu-display-fog'),
   ]);
   const {
     abs,
@@ -161,6 +162,8 @@ export async function createWebGpuAmbientOcclusion(
     (cleaned.sample(screenUV) as unknown as Node<'vec4'>).r,
     fade.mul(options.strength ?? 0.85),
   );
+  // The world is drawn into `target` for the screen: its fog blends as a presented frame's does.
+  presentDisplayFogTarget(target);
   const pipeline = new webgpu.RenderPipeline(renderer);
   pipeline.outputNode = vec4(image.rgb.mul(shade), image.a);
   // Without occlusion: the same image, tone mapped and encoded the same way.

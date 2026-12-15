@@ -468,6 +468,16 @@ predicted along its arc. No host wiring is needed, and it works for whatever mov
 - Tiles the track reaches within `lookAhead.seconds` (default 3, 6, 12 and 20) are built hidden
   from spare capacity, with one layer slot kept free and only while the frame queue has no backlog.
   They appear finished when selected, and are the first thing given up under memory pressure.
+- `maxSpeculativeTiles` bounds the route and the predicted track together. Route targets
+  get the first slots. Zero turns off speculative tiles. Selected ground and replacements
+  stay eligible. Low-memory Earth views allow 4 to 16 speculative tiles according to the
+  memory budget. With `reserveForLoads` and a speculative limit, the stream can reclaim
+  hidden forecasts above three quarters of the resident byte budget. Visible families
+  can still use the remaining space.
+- `maxPendingBytes` slows layer starts as queued and reserved uploads fill the window.
+  At the threshold one load in each lane can still make progress. Builds already running
+  can overshoot. Low-memory Earth uses a threshold of at most 4 MiB and includes the queue
+  when checking how much hidden terrain it can afford.
 - Levels whose tiles the camera crosses in under `lookAhead.minTileSeconds` (default 5) refine
   only near the camera. Each takes `lookAhead.fastDetail` (default 0.25) of the work of a level
   built across the whole view, so the faster the camera, the nearer its finest detail stops.
@@ -499,14 +509,20 @@ runs both levels cast shadows.
   because the leaving covers draw every pixel it leaves. Drawn through the handoff, the bare
   ground would stand in front of the leaving cover wherever it rises above it, and flash its own
   colors across hillsides.
-- A pass fades only when every layer it changes can fade. Otherwise all of its changes apply at
-  once, so one level never draws whole over the other half drawn.
+- When a whole pass cannot fade, the stream splits it into independent changes. A parent
+  and its replacing descendants in the same layer always stay together, even across skipped
+  levels. An unprepared layer can switch instantly while a ready neighbour dissolves.
 - A layer wanted back while it fades out shows whole again at once. A layer that fades in and is
   then wanted hidden goes at once.
 
 Fades need `prepareObject`, the renderer's preparation, which builds each material's twin ahead
-of time. Until a twin is built, a change is a cut, and `fadeMilliseconds: 0` turns fades off. The
-twins are WebGL shaders, so under WebGPU every change is a cut.
+of time. Until a twin is built, a change is a cut, and `fadeMilliseconds: 0` turns fades off.
+WebGPU uses an opaque standard or physical material's node mask. Custom fragment nodes
+and transparent materials switch immediately. Set `maxFadingLayers` to bound simultaneous
+incoming and outgoing layers. `maxFadingTiles` separately limits distinct tile roots. When a
+group exceeds either remaining budget it changes at once. Earth budgets 48 layers for
+340 ms. Low-memory views allow up to 18 layers on at most seven tiles for 180 ms, so roads,
+vegetation and cover can share a parent and its four children.
 
 With `shadows: true` every tile surface and layer mesh receives sun shadows, and layer meshes
 taller than `shadowCasterHeight` (default 1.5 m: buildings, trees, landmarks) cast them. A layer
@@ -541,8 +557,11 @@ lets an invented format implement the same `TerrainSemanticTileSource` contract.
 MVT packages can explicitly declare `"profile": "protomaps-basemap@1"` on each semantic section.
 `createProtomapsTerrainMvtDecoder` maps the observed Protomaps `landcover`, `landuse`, `water`,
 `roads`, and `buildings` layers into that normalized contract, including buffered coordinates,
-polygon holes, waterways, bridge/tunnel flags, and building height/level fallbacks. Unknown profiles
-are never guessed. `createTerrainMvtSemanticDecoder` exposes source-layer/property mappings and
+polygon holes, waterways, bridge/tunnel flags, and building height/level fallbacks. The basemap
+writes a building's floor count as `levels × 3 + 2` m of height and drops the count; from zoom 15,
+where heights are unrounded, the preset reads a whole building's height of that shape (one to 32
+levels, under 100 m) back into `levels`, keeps the height, and tags the building
+`TERRAIN_LEVELS_FROM_HEIGHT_TAG` (`molen:levels-from-height`). Unknown profiles are never guessed. `createTerrainMvtSemanticDecoder` exposes source-layer/property mappings and
 per-tile feature/point limits for other MVT producers.
 
 Land cover comes in two kinds. Mapped land use (OpenStreetMap outlines) is precise but only as
@@ -987,6 +1006,19 @@ detail it was 1.9 of a view's 4.8 million triangles and 208 of its 671 MiB of vi
 and its slowest layer to build. With the texture on tiles from two levels down, the same view
 draws 2.5 million triangles and holds 276 MiB, and a flight that had filled its 2 GiB cache and
 evicted 79 tiles stayed at 1.2 GiB and evicted none. The worker bridge builds either form.
+
+Near ground with the agriculture attributes uses one shared 256² single-channel texture
+for grass and brush. Mapped meadows keep their strokes even in dry palettes. Verges use
+the local green coverage. Crop rows, paving and water keep their own surfaces. Two scales
+of the pattern tint and shade the ground between 3D plants. The pattern fades with the
+pixel footprint and distance, and snow covers it along with the ground. The map costs
+64 KiB of CPU storage and about 85 KiB including GPU mipmaps per renderer.
+
+The raster painter mixes neighbouring natural classes within a band of about 16 m, up to
+four texels on each side. World-space variation breaks up the boundary. Crops, water and
+tracks keep their edges, and uncovered texels stay uncovered. Buffered source polygons
+let the painter see across tile borders. The grid keeps full-precision positions and
+packs its normal and UV into eight more bytes, for 20 bytes per vertex before indices.
 
 The texture is painted to match the nearer ground it hands over to, so the change of form does
 not show as a change of color:

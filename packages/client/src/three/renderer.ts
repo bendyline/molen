@@ -9,6 +9,7 @@ import {
   createCloudShadowUniforms,
   installWebGlCloudShadows,
 } from '../weather/cloud-shadows';
+import type { SheetMaterialFactory } from '../weather/cloud-sheets';
 import { type CloudQuality, CloudTextures, type CloudUniforms } from '../weather/clouds';
 import {
   CLEAR_CLOUD_LIGHT,
@@ -47,7 +48,7 @@ import {
 } from './haze';
 import { injectLampField, LampField } from './lamp-field';
 import { type LensFrame, LensPass, type LensSettings, lensIsNeutral, resolveLens } from './lens';
-import { injectLodFade } from './lod-fade';
+import { injectLodFade, type LodMaskFactory, prepareLodMask } from './lod-fade';
 import { centroidLogDepth } from './log-depth';
 import {
   createNightUniforms,
@@ -101,14 +102,27 @@ export type RendererBackend = 'webgl' | 'webgpu';
 export type RendererBackendPreference = 'auto' | RendererBackend;
 export type ThreeRenderer = THREE.WebGLRenderer | WebGPURenderer;
 
-/** The backend's cloud deck material and lit-shader cloud shadows (WebGPU: webgpu-clouds.ts). */
-interface CloudBackend {
-  material(uniforms: CloudUniforms, textures: CloudTextures): THREE.Material;
-  installShadows(uniforms: CloudShadowUniforms): void;
-  /** Lying snow on marked materials (WebGPU: webgpu-snow-cover.ts). */
+/**
+ * What WebGPU builds as node materials and nodes where WebGL hooks its GLSL programs: the cloud
+ * deck and sheets, and the effects every lit material takes. Loaded with the WebGPU backend only;
+ * WebGL's halves are clouds.ts, cloud-sheets.ts, cloud-shadows.ts, snow-cover.ts, lamp-field.ts,
+ * lod-fade.ts and haze.ts.
+ */
+interface WebGpuMaterialHooks {
+  /** The cloud deck (webgpu-clouds.ts). */
+  cloudMaterial(uniforms: CloudUniforms, textures: CloudTextures): THREE.Material;
+  /** The middle and high cloud sheets (webgpu-cloud-sheets.ts). */
+  sheetMaterial: SheetMaterialFactory;
+  /** Cloud shadows on every lit material (webgpu-clouds.ts). */
+  installCloudShadows(uniforms: CloudShadowUniforms): void;
+  /** Lying snow on marked materials (webgpu-snow-cover.ts). */
   installSnowCover(uniforms: SnowCoverUniforms): void;
-  /** Street lamps and beams on every lit material (WebGPU: webgpu-lamp-field.ts). */
-  installLampField?(field: LampField, scene: THREE.Scene): void;
+  /** Street lamps and beams on every lit material (webgpu-lamp-field.ts). */
+  installLampField(field: LampField, scene: THREE.Scene): void;
+  /** Aerial perspective as the scene's fog node; returns the per-frame update (webgpu-haze.ts). */
+  installHaze(scene: THREE.Scene, uniforms: HazeUniforms): () => void;
+  /** Screen-door masks for fading levels of detail (webgpu-driver.ts). */
+  lodMask: LodMaskFactory;
 }
 
 interface InitializedRenderer {
@@ -118,7 +132,7 @@ interface InitializedRenderer {
   reflectionFilter?: SkyReflectionFilter;
   /** Makes the reflection probe's backend half when a subject first needs it (WebGPU). */
   reflectionProbe?: () => ReflectionProbeDriver;
-  clouds?: CloudBackend;
+  materialHooks?: WebGpuMaterialHooks;
   /** The WebGPU adapter is a fallback (software) adapter; see Renderer.softwareRasterizer. */
   softwareAdapter?: boolean;
 }
@@ -220,8 +234,8 @@ export interface RendererOptions {
   /** Persistent instance buffers and managed tile command caches. Defaults to true on WebGPU. */
   optimizeWebGpu?: boolean;
   /**
-   * WebGL: leave render groups that state their bounds (see `createRenderGroup`) out of each
-   * scene walk they cannot be seen in, and out of each shadow map they cannot cast into. Default
+   * Leave bounded render groups out of camera walks they cannot contribute to. WebGL also
+   * culls per shadow pass. WebGPU keeps all casters on shadow refresh frames. Default
    * true; false walks every group every frame, for comparison.
    */
   cullRenderGroups?: boolean;
@@ -234,7 +248,7 @@ export interface RendererOptions {
    */
   listRenderGroups?: boolean;
   /**
-   * WebGL: let the sun's focused shadow map stand between drawings while its texels are coarse
+   * Let the sun's focused shadow map stand between drawings while its texels are coarse
    * (a high view; see `shadowHoldMs`) or its sun gives no light (night), instead of drawing it
    * every frame. Default true; false draws it every frame, for comparison.
    */
@@ -407,12 +421,6 @@ export class Renderer {
   private readonly warmedMeshes = new WeakMap<THREE.Mesh, Promise<unknown>>();
   /** Per material, one prepared mesh of each kind it draws; see `prepareMaterialChange`. */
   private readonly materialMeshes = new WeakMap<THREE.Material, Map<string, WeakRef<THREE.Mesh>>>();
-  /** The scene's visible lights for warm-up builds, gathered once between rendered frames. */
-  /**
-   * WebGL render groups, for `cullRenderGroups`. Held weakly: a group is made before its owner
-   * attaches it (a tile's, several frames before) and may never be, and one its owner has let
-   * go of must not be kept alive here.
-   */
   /**
    * The render groups that have a parent now. Each joins as it is added to one and leaves as it
    * is removed, so the walks below touch only groups in use. They used to walk a weak reference
@@ -438,9 +446,11 @@ export class Renderer {
   /** Groups left out of the scene walk under way, to show again when it ends. */
   private readonly culledGroups: THREE.Object3D[] = [];
   private cullGroups = false;
-  /** `holdShadows`: the focused sun map may stand between drawings (WebGL). */
+  /** `holdShadows`: the focused sun map may stand between drawings. */
   private holdShadows = false;
   private releaseShadowCulling: (() => void) | undefined;
+  private releaseContextRestore?: () => void;
+  /** The scene's visible lights for warm-up builds, gathered once between rendered frames. */
   private preparationLights: THREE.Object3D[] | undefined;
   /** Every light the last walk of the scene found on show, and when it was (see `sceneLights`). */
   private foundLights: THREE.Object3D[] | undefined;
@@ -559,8 +569,9 @@ export class Renderer {
   );
   /** The weather's lying snow, read by every material marked with `enableSnowCover`. */
   private readonly snowCover: SnowCoverUniforms = createSnowCoverUniforms();
-  /** Aerial perspective every fogged WebGL shader reads (three/haze.ts); off until `setHaze`. */
+  /** Aerial perspective for both backends, off until `setHaze`. */
   private readonly hazeUniforms: HazeUniforms = createHazeUniforms();
+  private readonly updateWebGpuHaze: (() => void) | undefined;
   private hazeSettings: Required<HazeSettings> | undefined;
   private readonly hazeSun = new THREE.Vector3();
   /** The camera lens (lens.ts): its settings, this frame's focus, and its GL objects. */
@@ -583,7 +594,8 @@ export class Renderer {
    * every night-lit material to share. A host writes it once a frame with `setNight`.
    */
   readonly night: NightUniforms = createNightUniforms();
-  private readonly cloudBackend: CloudBackend | undefined;
+  /** WebGPU's node-material halves of the effects WebGL hooks into its shaders. */
+  private readonly materialHooks: WebGpuMaterialHooks | undefined;
   private releaseCloudShadows: (() => void) | undefined;
   private cloudQualityLevel: CloudQuality = 'medium';
   private cloudShadowMapVersion = -1;
@@ -754,6 +766,10 @@ export class Renderer {
     const enabled = quality !== 'off';
     let parked = false;
     for (const light of this.sunLights()) {
+      if (enabled && !light.shadow.intensity) {
+        this.heldShadows.delete(light);
+        light.shadow.needsUpdate = true;
+      }
       if (this.backend === 'webgpu' && this.shadowLights.has(light) && light.shadow.map !== null) {
         // three r184's WebGPU shadow node does not survive being switched off and on, resized or
         // retyped: render objects cached for the earlier state keep sampling its disposed depth
@@ -843,6 +859,8 @@ export class Renderer {
       const reversedPcf = this.backend === 'webgl' && this.webglReversedPcfShadows();
       for (const light of this.sunLights()) {
         if (!light.castShadow) continue;
+        if (!focus && this.heldShadows.delete(light) && light.shadow.intensity > 0)
+          light.shadow.autoUpdate = true;
         const direction =
           light === this.activeSky?.sunLight
             ? this.shadowDirection.fromArray(this.activeSky.frame.sunDirection)
@@ -900,7 +918,7 @@ export class Renderer {
   }
 
   /**
-   * Whether a sun's focused map is aimed and drawn this frame (WebGL). Every frame while its
+   * Whether a sun's focused map is aimed and drawn this frame. Every frame while its
    * texels are fine; a coarse map stands for `shadowHoldMs` between drawings, and a map whose sun
    * gives no light (night) stands until it does: drawn every frame, the night's map was a tenth
    * of a flight's main-thread time for a light of zero. A standing map keeps the light, the box
@@ -918,10 +936,7 @@ export class Renderer {
     const shadow = light.shadow;
     let held = this.heldShadows.get(light);
     const live =
-      this.backend === 'webgl' &&
-      this.holdShadows &&
-      shadow.intensity > 0 &&
-      (shadow.autoUpdate || held !== undefined);
+      this.holdShadows && shadow.intensity > 0 && (shadow.autoUpdate || held !== undefined);
     const dark = live && light.intensity <= 0;
     const hold = !live
       ? 0
@@ -992,7 +1007,7 @@ export class Renderer {
   /**
    * How often the sun's focused map was drawn while it could stand between drawings, since the
    * renderer was made: `frames` it could have stood, and `draws` among them. Both stay 0 while the
-   * map is drawn every frame (fine texels, WebGPU, or `holdShadows: false`).
+   * map is drawn every frame (fine texels or `holdShadows: false`).
    */
   get shadowHoldInfo(): { frames: number; draws: number } {
     return { frames: this.heldShadowFrames, draws: this.heldShadowDraws };
@@ -1004,11 +1019,11 @@ export class Renderer {
   }
 
   /**
-   * Aerial perspective (WebGL): haze that builds with distance, thins with height above 0 and
+   * Aerial perspective: haze that builds with distance, thins with height above 0 and
    * warms toward the sun, applied wherever the scene's fog applies and combined with it (the
    * stronger wins). Distances and heights are in scene units at the absolute world position, so
    * a floating origin does not move it. `undefined` turns it off, leaving the scene's fog alone.
-   * WebGPU ignores it. See three/haze.ts.
+   * See three/haze.ts and three/webgpu-haze.ts.
    */
   setHaze(settings: HazeSettings | undefined): void {
     this.hazeSettings = resolveHaze(settings);
@@ -1099,7 +1114,12 @@ export class Renderer {
             textures: this.cloudTextures,
             quality: this.cloudQualityLevel,
             backend: this.backend,
-            ...(this.cloudBackend ? { createCloudMaterial: this.cloudBackend.material } : {}),
+            ...(this.materialHooks
+              ? {
+                  createCloudMaterial: this.materialHooks.cloudMaterial,
+                  createSheetMaterial: this.materialHooks.sheetMaterial,
+                }
+              : {}),
           })
         : undefined;
       this.activeWeather?.dispose();
@@ -1190,7 +1210,7 @@ export class Renderer {
         'adapter request',
       );
       if (adapter === null) throw new Error('WebGPU reported no adapter for this device');
-      const { createWebGpuDriver } = await import('./webgpu-driver');
+      const { createWebGpuDriver, createLodMask } = await import('./webgpu-driver');
       const three = await withProbeTimeout(
         createWebGpuDriver(opts),
         probeMs,
@@ -1207,15 +1227,19 @@ export class Renderer {
         const clouds = await import('./webgpu-clouds');
         const snow = await import('./webgpu-snow-cover');
         const lamps = await import('./webgpu-lamp-field');
+        const haze = await import('./webgpu-haze');
         return new Renderer(opts, {
           three,
           backend: 'webgpu',
           softwareAdapter: softwareAdapter(adapter),
-          clouds: {
-            material: clouds.createWebGpuCloudMaterial,
-            installShadows: (uniforms) => clouds.installWebGpuCloudShadows(three, uniforms),
+          materialHooks: {
+            cloudMaterial: clouds.createWebGpuCloudMaterial,
+            sheetMaterial: clouds.createWebGpuSheetMaterial,
+            installCloudShadows: (uniforms) => clouds.installWebGpuCloudShadows(three, uniforms),
             installSnowCover: (uniforms) => snow.installWebGpuSnowCover(three, uniforms),
             installLampField: (field, scene) => lamps.installWebGpuLampField(three, field, scene),
+            installHaze: haze.createWebGpuHaze,
+            lodMask: createLodMask,
           },
           ...(optimizer ? { optimizer } : {}),
           ...(opts.reflections === true
@@ -1272,7 +1296,7 @@ export class Renderer {
     this.backend = initialized?.backend ?? 'webgl';
     if (this.backend === 'webgpu') this.software = initialized?.softwareAdapter === true;
     this.optimizer = initialized?.optimizer;
-    this.cloudBackend = initialized?.clouds;
+    this.materialHooks = initialized?.materialHooks;
     if (initialized?.three !== undefined) this.three = initialized.three;
     else {
       const webgl = createWebGlRenderer({
@@ -1291,20 +1315,33 @@ export class Renderer {
     // costs a uniform test) until weather with clouds and a 'high' cloud quality turn it on.
     // Lying snow rides the same hooks: marked materials whiten once weather with a snow cover
     // arrives (setWeather), and until then pay for a uniform test.
-    if (this.cloudBackend) {
-      this.cloudBackend.installShadows(this.cloudShadows);
-      this.cloudBackend.installSnowCover(this.snowCover);
+    this.cullGroups = opts.cullRenderGroups !== false;
+    this.holdShadows = opts.holdShadows !== false;
+    if (this.materialHooks) {
+      this.materialHooks.installCloudShadows(this.cloudShadows);
+      this.materialHooks.installSnowCover(this.snowCover);
     } else {
-      this.cullGroups = opts.cullRenderGroups !== false;
-      this.holdShadows = opts.holdShadows !== false;
-      // Innermost on the shadow pass: the subject's map is drawn from its own root, which the
-      // pruning of render groups has no part in.
-      const subject = new SubjectShadow(this.three as THREE.WebGLRenderer);
+      const gl = this.three as THREE.WebGLRenderer;
+      const subject = new SubjectShadow();
+      const far = new FarShadow();
       this.subjectShadow = subject;
-      // Before the far shadow wraps the same pass, so that its own drawing comes through here.
-      if (this.cullGroups) this.installShadowCulling(this.three as THREE.WebGLRenderer);
-      const far = new FarShadow(this.three as THREE.WebGLRenderer);
       this.farShadow = far;
+      this.wrapShadowPass(gl, subject, far);
+      let wrapped = gl.shadowMap;
+      const restore = (): void => {
+        // Three makes a new shadow pass on restoration: wrap it as at startup. Cached render
+        // targets no longer hold the sky or the shadow depths.
+        if (wrapped !== gl.shadowMap) {
+          wrapped = gl.shadowMap;
+          this.wrapShadowPass(gl, subject, far);
+        }
+        for (const light of this.sunLights()) if (light.castShadow) light.shadow.needsUpdate = true;
+        this.reflections?.invalidate();
+        this.reflectionProbe?.invalidate();
+      };
+      gl.domElement?.addEventListener?.('webglcontextrestored', restore);
+      this.releaseContextRestore = () =>
+        gl.domElement?.removeEventListener?.('webglcontextrestored', restore);
       this.releaseCloudShadows = installWebGlCloudShadows(
         this.three as THREE.WebGLRenderer,
         this.cloudShadows,
@@ -1332,11 +1369,12 @@ export class Renderer {
     this.three.setClearColor(this.defaultClearColor, 1);
 
     this.scene = new THREE.Scene();
+    this.updateWebGpuHaze = this.materialHooks?.installHaze(this.scene, this.hazeUniforms);
     // The scene never moves. Left to recompose each frame, it would mark itself dirty and force
     // every descendant's world matrix to recompute, static world included.
     this.scene.matrixAutoUpdate = false;
     // WebGPU: the lamp field's stand-in light (WebGL reads it through the lit-shader hook above).
-    this.cloudBackend?.installLampField?.(this.lampField, this.scene);
+    this.materialHooks?.installLampField(this.lampField, this.scene);
     this.reflections =
       opts.reflections === true
         ? new SkyReflections(
@@ -1375,6 +1413,7 @@ export class Renderer {
     this.scene.add(this.worldRoot);
     // Three's render lists are its own to fill: only a renderer that has them as r184–r186 do.
     this.listGroups =
+      this.backend === 'webgl' &&
       this.cullGroups &&
       opts.listRenderGroups !== false &&
       typeof (this.three as { renderLists?: { get?: unknown } }).renderLists?.get === 'function';
@@ -1501,11 +1540,19 @@ export class Renderer {
   }
 
   private applyWorldOrigin(origin: Vec3): void {
+    const previous = this.worldOrigin;
     this.worldOrigin = [...origin];
     this.worldRoot.position.set(-origin[0], -origin[1], -origin[2]);
     this.worldRoot.updateMatrix();
     // Every kept draw list places its draws by the old origin.
     this.drawLists?.reset();
+    // The subject's surroundings stand where they did: its reflection map stays good. Earth moves
+    // its origin a kilometre at a time, past the probe's range, which read it as a jump.
+    this.reflectionProbe?.shiftOrigin(this.worldRoot, [
+      previous[0] - origin[0],
+      previous[1] - origin[1],
+      previous[2] - origin[2],
+    ]);
   }
 
   /** Switch to a top-down orthographic camera looking straight down at a world point. */
@@ -1862,6 +1909,11 @@ export class Renderer {
    * change level, so a variant is built only once its mesh asks for it.
    */
   private prepareVariants(mesh: THREE.Mesh): void {
+    const factory = this.materialHooks?.lodMask;
+    if (factory) {
+      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material])
+        prepareLodMask(m, factory);
+    }
     let builds = this.warmedVariants.get(mesh);
     if (builds === undefined) {
       builds = new Map();
@@ -2356,25 +2408,20 @@ export class Renderer {
     }
     writeHaze(
       this.hazeUniforms,
-      this.backend === 'webgl' ? this.hazeSettings : undefined,
+      this.hazeSettings,
       this.camera.position.y + this.worldOrigin[1],
       hazeSun,
       light.beam,
     );
-    writeFogTop(
-      this.hazeUniforms,
-      this.backend === 'webgl' ? weather?.fogTop : undefined,
-      this.camera.position.y + this.worldOrigin[1],
-    );
+    writeFogTop(this.hazeUniforms, weather?.fogTop, this.camera.position.y + this.worldOrigin[1]);
     const baseFog = this.scene.fog;
     if (weather)
       this.scene.fog = weather.fogFor(
         baseFog,
         sky?.frame,
-        this.hazeSettings !== undefined && this.backend === 'webgl'
-          ? this.hazeUniforms.molenHaze.value
-          : undefined,
+        this.hazeSettings !== undefined ? this.hazeUniforms.molenHaze.value : undefined,
       );
+    this.updateWebGpuHaze?.();
     const occlusion = this.currentOcclusion();
     // A WebGL canvas without a float depth buffer: the frame is drawn into a target that has one.
     // So is every frame the lens shows on, which runs inside that target.
@@ -2716,6 +2763,15 @@ export class Renderer {
    */
   private cullOutOfView(): void {
     if (!this.cullGroups || this.renderGroups.size === 0) return;
+    // Three's WebGPU shadow node submits another walk inside the camera render.
+    // It has no WebGL-style shadow hook to restore offscreen casters for that walk.
+    if (this.backend === 'webgpu' && this.three.shadowMap.enabled) {
+      const due = (object: THREE.Object3D): boolean => {
+        const shadow = (object as THREE.DirectionalLight).shadow;
+        return object.castShadow && !!shadow && (shadow.autoUpdate || shadow.needsUpdate);
+      };
+      if (this.sunLights().some(due) || this.sceneLights().some(due)) return;
+    }
     const camera = this.camera;
     // As three's render will: the camera's world matrix and its inverse, current for this frame.
     if (camera.parent === null && camera.matrixWorldAutoUpdate) camera.updateMatrixWorld();
@@ -2760,6 +2816,21 @@ export class Renderer {
    * view tens of kilometers deep, and three walked every object of that view for it. Lights
    * other than directional ones keep every group, as before.
    */
+  /**
+   * Wrap a WebGL shadow pass none of these has wrapped yet (the renderer's first, or the one three
+   * makes when a context is restored), innermost first: the subject's map, drawn from its own
+   * root, which the pruning of render groups has no part in; then the pruning; then the far map,
+   * so that its own drawing comes through the pruning.
+   */
+  private wrapShadowPass(gl: THREE.WebGLRenderer, subject: SubjectShadow, far: FarShadow): void {
+    subject.install(gl);
+    if (this.cullGroups) {
+      this.releaseShadowCulling?.();
+      this.installShadowCulling(gl);
+    }
+    far.install(gl);
+  }
+
   private installShadowCulling(renderer: THREE.WebGLRenderer): void {
     const shadowMap = renderer.shadowMap as unknown as {
       render(lights: THREE.Light[], scene: THREE.Object3D, camera: THREE.Camera): void;
@@ -2919,14 +2990,17 @@ export class Renderer {
       draw();
       return;
     }
-    this.optimizer.prepare(this.scene, this.camera);
+    if (!this.optimizer.prepare(this.scene, this.camera)) {
+      draw();
+      return;
+    }
     const autoUpdate = this.scene.matrixWorldAutoUpdate;
     this.scene.matrixWorldAutoUpdate = false;
     try {
       draw();
-      this.optimizer.finish();
     } finally {
       this.scene.matrixWorldAutoUpdate = autoUpdate;
+      this.optimizer.finish();
     }
   }
 
@@ -2992,14 +3066,12 @@ export class Renderer {
 
   /**
    * Use for independent terrain/content chunks. WebGPU caches eligible opaque draw commands.
-   * WebGL leaves a group out of the scene walks it cannot be seen in, once its owner states its
+   * Both backends skip groups outside the camera when safe, once the owner states the group's
    * bounds in `userData.renderBounds` (see `RENDER_BOUNDS`) and keeps them true as its content
    * changes (`expandRenderBounds`, `markRenderBoundsChanged`): see `cullRenderGroups`.
    */
   createRenderGroup(): THREE.Group {
-    const optimized = this.optimizer?.createGroup();
-    if (optimized !== undefined) return optimized;
-    const group = new THREE.Group();
+    const group = this.optimizer?.createGroup() ?? new THREE.Group();
     if (this.cullGroups) {
       group.addEventListener('added', this.groupAdded);
       group.addEventListener('removed', this.groupRemoved);
@@ -3051,6 +3123,7 @@ export class Renderer {
     this.activeSky = undefined;
     this.activeWeather?.dispose();
     this.activeWeather = undefined;
+    this.releaseContextRestore?.();
     this.releaseCloudShadows?.();
     this.farShadow?.dispose();
     this.releaseShadowCulling?.();

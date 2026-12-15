@@ -13,6 +13,7 @@ import {
 import { buffersToObject3D, createBuildingDetailLod } from '@bendyline/molen-worldgen/client';
 import type { MeshBuffers } from '@bendyline/molen-worldgen/kernel';
 import { createEarthSky } from '../../../../packages/earth/src/client/atmosphere';
+import { EARTH_EXPOSURE, earthHazeColor } from '../../../../packages/earth/src/client/look';
 
 export interface BackendCaptureOptions {
   backend?: 'auto' | 'webgl' | 'webgpu';
@@ -59,6 +60,7 @@ declare global {
       }>;
       renderNodeWebGL(time: number): Promise<{ backend: string; drawCalls: number }>;
       renderWaterOverTerrain(backend: 'webgl' | 'webgpu', reversed: boolean): Promise<void>;
+      renderHazedPatches(backend: 'webgl' | 'webgpu'): Promise<{ x: number; y: number }[]>;
       optimizationStep(
         enabled: boolean,
         step: string,
@@ -531,6 +533,53 @@ window.__backendCapture = {
     await renderer.prepareObject(lake);
     renderer.render();
     await presented();
+  },
+  async renderHazedPatches(backend) {
+    dispose();
+    const renderer = own(
+      await Renderer.create({
+        backend,
+        canvas: canvas(),
+        width: 320,
+        height: 240,
+        pixelRatio: 1,
+        cameraNear: 1,
+        cameraFar: 100_000,
+      }),
+    );
+    // Earth's look: ACES at its exposure, haze alone (the linear fog stands past everything), and
+    // each backend's fog color for the same horizon (earthHazeColor).
+    renderer.three.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.three.toneMappingExposure = EARTH_EXPOSURE;
+    const fog = new THREE.Fog(0xffffff, 90_000, 95_000);
+    earthHazeColor(backend, new THREE.Color(0.42, 0.55, 0.68), fog.color);
+    renderer.scene.fog = fog;
+    const density = 4e-4;
+    renderer.setHaze({ density, scaleHeight: 1e7, warmth: 0 });
+    renderer.setCamera({ position: [0, 0, 0], lookAt: [0, 0, -1] });
+    renderer.camera.updateMatrixWorld();
+    // Dark, unlit ground at four depths of haze: none, 15%, 35% and 60%.
+    const material = own(
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.02, 0.025, 0.02) }),
+    );
+    const samples: { x: number; y: number }[] = [];
+    for (const [i, hazed] of [0, 0.15, 0.35, 0.6].entries()) {
+      const distance = hazed === 0 ? 5 : -Math.log(1 - hazed) / density;
+      const patch = new THREE.Mesh(
+        own(new THREE.PlaneGeometry(0.2 * distance, 0.2 * distance)),
+        material,
+      );
+      patch.position.set((i - 1.5) * 0.3 * distance, 0, -distance);
+      renderer.worldRoot.add(patch);
+      const at = patch.position.clone().project(renderer.camera);
+      samples.push({
+        x: Math.round(((at.x + 1) / 2) * 320),
+        y: Math.round(((1 - at.y) / 2) * 240),
+      });
+    }
+    renderer.render();
+    await presented();
+    return samples;
   },
   async optimizationStep(enabled, step) {
     if (optimizationStep) return optimizationStep(step);

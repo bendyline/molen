@@ -100,6 +100,15 @@ export interface StreetTreeOptions {
   spacing?: number;
 }
 
+/**
+ * The plan's shares where `StreetTreeOptions` names none. Lower `fill` and `yards` only drop
+ * sites of the default plan (a caller that keeps furniture clear of it still clears them); a
+ * different `rows` turns stretches from rows to yards or back, whose trees stand elsewhere.
+ */
+export const STREET_TREE_DEFAULTS: Readonly<
+  Required<Pick<StreetTreeOptions, 'rows' | 'yards' | 'fill'>>
+> = { rows: 0.2, yards: 0.2, fill: 0.8 };
+
 /** A street's planting class: arterials take bigger trees, closer together. */
 export type StreetTreeClass = 'local' | 'arterial';
 
@@ -270,9 +279,9 @@ export function planStreetTrees(
   const perUnit = frame.metersPerUnit ?? 1;
   const sidewalk = options.sidewalkWidth ?? 1.8;
   const widthScale = options.roadWidthScale ?? 1;
-  const fill = Math.max(0, Math.min(1, options.fill ?? 0.8));
-  const rows = Math.max(0, Math.min(1, options.rows ?? 0.2));
-  const yards = Math.max(0, Math.min(1, options.yards ?? 0.2));
+  const fill = Math.max(0, Math.min(1, options.fill ?? STREET_TREE_DEFAULTS.fill));
+  const rows = Math.max(0, Math.min(1, options.rows ?? STREET_TREE_DEFAULTS.rows));
+  const yards = Math.max(0, Math.min(1, options.yards ?? STREET_TREE_DEFAULTS.yards));
   const spacingScale = Math.max(0.25, options.spacing ?? 1);
   if (((fill === 0 || rows === 0) && yards === 0) || !(size > 0)) return [];
   const frontage = createStreetFrontage(tile, size);

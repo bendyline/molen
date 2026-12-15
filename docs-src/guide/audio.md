@@ -305,7 +305,7 @@ it off, and use `view.audio` for volume and the bus mix.
   covers is quiet in that category. So Seattle has Pacific chorus frogs in spring and no cicadas,
   and Tokyo's streets are not Bengaluru's. Packs without a catalog fall back to broad regions.
 - **Streets are beds plus events.** Road beds carry no horns (except South Asia, Hanoi and Cairo,
-  where horns are the street). Horns, sirens, motorcycles, buses, dogs, crows, level-crossing
+  where horns are the street; South Asia's plays only inside a city, by the map's place labels). Horns, sirens, motorcycles, buses, dogs, crows, level-crossing
   bells and thunder are scheduled events whose rates follow a traffic-culture table by country,
   the local hour and how near a street the listener is, chosen by hash so a replay hears the
   same street. Motorways, crowds, harbors and lakes have beds of their own.

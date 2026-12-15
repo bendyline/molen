@@ -104,6 +104,33 @@ export class FrameAdmissionQueue implements SceneAdmission {
   private queuedBytes = 0;
   private highWaterBytes = 0;
   private hostBytes = 0;
+  private peakInFlight = 0;
+  private readonly waitingBytes = new Map<string, number>();
+  private peakLabels: Record<string, number> = {};
+  private recordPeak(): void {
+    const total = this.queuedBytes + this.hostBytes;
+    if (total <= this.peakInFlight) return;
+    this.peakInFlight = total;
+    this.peakLabels = Object.fromEntries(this.waitingBytes);
+    if (this.hostBytes)
+      this.peakLabels['host:reserved'] = (this.peakLabels['host:reserved'] ?? 0) + this.hostBytes;
+  }
+  private removeBytes(job: Job): void {
+    this.queuedBytes -= job.bytes;
+    if (!job.bytes) return;
+    const label = job.options.label ?? 'admission';
+    const rest = (this.waitingBytes.get(label) ?? 0) - job.bytes;
+    if (rest > 0) this.waitingBytes.set(label, rest);
+    else this.waitingBytes.delete(label);
+  }
+  /** Declared bytes by job label at the simultaneous high water, including host reservations. */
+  get peakInFlightByLabel(): Record<string, number> {
+    return { ...this.peakLabels };
+  }
+  /** Largest simultaneous total of declared waiting work and host reservations. */
+  get peakInFlightBytes(): number {
+    return this.peakInFlight;
+  }
   get pendingBytes(): number {
     return this.queuedBytes;
   }
@@ -121,6 +148,7 @@ export class FrameAdmissionQueue implements SceneAdmission {
       throw new RangeError('Reserve a nonnegative whole number of bytes');
     if (this.disposed || bytes === 0) return () => {};
     this.hostBytes += bytes;
+    this.recordPeak();
     let released = false;
     return () => {
       if (!released && !this.disposed) this.hostBytes -= bytes;
@@ -233,13 +261,18 @@ export class FrameAdmissionQueue implements SceneAdmission {
         bytes: options.bytes ?? 0,
       };
       this.queuedBytes += job.bytes;
+      if (job.bytes) {
+        const label = options.label ?? 'admission';
+        this.waitingBytes.set(label, (this.waitingBytes.get(label) ?? 0) + job.bytes);
+        this.recordPeak();
+      }
       this.highWaterBytes = Math.max(this.highWaterBytes, this.queuedBytes);
       job.abort = () => {
         const lane = this.jobs.includes(job) ? this.jobs : this.background;
         const index = lane.indexOf(job);
         if (index >= 0) {
           lane.splice(index, 1);
-          this.queuedBytes -= job.bytes;
+          this.removeBytes(job);
           this.forget(job);
           reject(new DOMException('Admission cancelled', 'AbortError'));
         }
@@ -387,7 +420,7 @@ export class FrameAdmissionQueue implements SceneAdmission {
       )
         break;
       lane.splice(index, 1);
-      this.queuedBytes -= next.bytes;
+      this.removeBytes(next);
       this.forget(next);
       if (next.abort) next.options.signal?.removeEventListener('abort', next.abort);
       if (next.options.signal?.aborted) {
@@ -450,6 +483,7 @@ export class FrameAdmissionQueue implements SceneAdmission {
     this.jobs = [];
     this.background = [];
     this.queuedBytes = 0;
+    this.waitingBytes.clear();
     this.hostBytes = 0;
   }
 }

@@ -40,6 +40,7 @@ import {
   buildDeckRoof,
   buildFlatRoof,
   buildSkillionRoof,
+  buildSpireRoof,
   buildWingRoof,
   type RoofSurfaces,
   ridgeInset,
@@ -528,7 +529,15 @@ function generateBuildingGeometry(
   );
   const usableWings = wings.length > 0 ? wings : analysis.wings.slice(0, 1);
   const hipped = recipe.roof.fallback === 'hipped';
+  // A tower's top stage ends in a spire over its whole outline, square or octagonal alike.
+  const spireShare = input.request.stack?.spire;
+  const spired =
+    spireShare !== undefined &&
+    recipe.roof.type === 'pyramid' &&
+    keepRoofShape &&
+    input.request.clipped !== true;
   const pitched =
+    !spired &&
     kind !== undefined &&
     keepRoofShape &&
     input.request.clipped !== true &&
@@ -541,8 +550,14 @@ function generateBuildingGeometry(
   // Slopes up to a deck where no ridge fits: tried first, and a plan too thin for it falls
   // through to the skillion or flat roof it would have had.
   const decked =
-    !pitched && kind !== undefined && keepRoofShape && input.request.clipped !== true && hipped;
+    !spired &&
+    !pitched &&
+    kind !== undefined &&
+    keepRoofShape &&
+    input.request.clipped !== true &&
+    hipped;
   const skillion =
+    !spired &&
     !pitched &&
     kind !== undefined &&
     keepRoofShape &&
@@ -595,7 +610,22 @@ function generateBuildingGeometry(
       out,
     );
   }
-  if (deck !== undefined) {
+  const spireTip = spired
+    ? buildSpireRoof(
+        outline,
+        {
+          eave,
+          height: recipe.roof.rise * Math.max(0.5, Math.min(analysis.width, analysis.depth) / 2),
+          overhang: recipe.roof.overhang,
+          tier: geometryTier,
+        },
+        surfaces,
+        out,
+      )
+    : undefined;
+  if (spireTip !== undefined) {
+    record.roof = 'spire';
+  } else if (deck !== undefined) {
     record.roof = 'deck';
   } else if (skillion) {
     const plane = buildSkillionRoof(
@@ -750,7 +780,7 @@ function generateBuildingGeometry(
       garage === undefined &&
       waterline === undefined &&
       !(input.request.crown !== undefined && input.request.crown.length > 0);
-    const finishable = whole && input.roofCovered !== true;
+    const finishable = whole && input.roofCovered !== true && input.request.stack?.capped !== true;
     const steppable =
       whole &&
       party === undefined &&
@@ -795,7 +825,12 @@ function generateBuildingGeometry(
     // Reserve roof space within that envelope, limiting it so shallow parts retain walls.
     const oldEave = eave;
     const roofRise = Math.max(0, out.maxYSince(roofMark) - oldEave);
-    const roofReserve = Math.min(roofRise, recipe.totalHeight * MAPPED_ROOF_SHARE);
+    // A spire is most of its stage's height by design; any other roof keeps the walls their share.
+    const roofShare =
+      spireTip !== undefined && spireShare !== undefined
+        ? Math.max(MAPPED_ROOF_SHARE, Math.min(0.9, spireShare) + 0.01)
+        : MAPPED_ROOF_SHARE;
+    const roofReserve = Math.min(roofRise, recipe.totalHeight * roofShare);
     // A finished top's body stands inside the envelope too, at every tier: the top of its plant
     // room is the mapped top (a spire may rise past it, as an antenna would).
     const lift = top !== undefined ? Math.min(top.body, recipe.totalHeight * MAPPED_ROOF_SHARE) : 0;

@@ -1050,6 +1050,25 @@ Composable ecological and architectural channels with explicit dependency versio
               "additionalProperties": false
             },
             "description": "Placement rules, all matching rules apply."
+          },
+          "streetTrees": {
+            "description": "How sparsely this region's towns plant their streets: shares of the street tree plan's trees kept where this rule set applies (a desert town waters fewer than a leafy one). A share only drops trees of the default plan, never moves one, so the surface, which keeps its furniture clear of that plan, still clears every tree. Absent, all of them.",
+            "type": "object",
+            "properties": {
+              "rowTrees": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Share of the plan's planted-row trees kept, by whole 80 m patches of frontage (and the pits that stand in a row's place). Default 1."
+              },
+              "yardTrees": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Share of the plan's front-yard trees by the street kept (and the pits that stand in a yard's place). Default 1."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [

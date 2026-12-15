@@ -31,7 +31,10 @@ export type StylePackDocumentReader = (relativePath: string) => Promise<unknown>
 export interface ResolvedStylePack {
   id: string;
   version: string;
-  /** Content hash over every document; part of cache keys. */
+  /**
+   * Content hash over every document; part of cache keys. A caller that already has an identity
+   * for the documents passes it instead (`ResolveStylePackOptions.hash`).
+   */
   hash: string;
   root: StylePackDoc;
   archstyles: Readonly<Record<string, ArchStyleDoc>>;
@@ -54,10 +57,13 @@ function failed(label: string, issues: ValidationIssue[]): Error {
 }
 
 /**
- * Reads in flight at once. A pack references ~170 small documents, and over a network each read
- * is a round trip, so reading them one at a time dominated pack load time.
+ * Reads asked for at once. Over a network each read is a round trip, so reading the documents
+ * one at a time dominated pack load time. The default pack now references ~960 documents (its
+ * regional styles grew six-fold since this was 16, for ~170), and the reader's own limit decides
+ * what reaches the network: a zipped pack reads them from a few solid blocks, an unzipped one
+ * fetches each file within molen-pack's concurrency. Sixteen here kept that limit from filling.
  */
-const READ_CONCURRENCY = 16;
+const READ_CONCURRENCY = 64;
 
 type ReadResult = { ok: true; doc: unknown } | { ok: false; error: unknown };
 
@@ -113,6 +119,16 @@ export interface ResolveStylePackOptions {
    * front over a network, they were nearly all of a first visit's requests before anything drew.
    */
   assets?: 'read' | 'listed';
+  /**
+   * The resolved pack's `hash`, when the caller already has an identity for these documents: the
+   * `contentHash` of the content pack they were read from, which changes whenever any of its
+   * files does. Hashing every document is otherwise most of resolving: about 200 ms of the
+   * ~340 ms the default pack's ~960 documents take on a desktop, on the thread that is about to
+   * draw. Pass it where `hash` keys something within one engine version, such as an in-memory
+   * cache of generated output; leave it out where the hash must be reproduced from the documents
+   * alone.
+   */
+  hash?: string;
 }
 
 /** Load and validate every document a manifest references; throws on any blocking issue. */
@@ -183,13 +199,15 @@ export async function resolveStylePackDocuments(
   const pack: ResolvedStylePack = {
     id: root.name,
     version: root.version,
-    hash: hashJson({
-      root,
-      archstyles,
-      scatters,
-      materials,
-      ...(interiors !== undefined ? { interiors } : {}),
-    } as unknown as JsonValue),
+    hash:
+      options.hash ??
+      hashJson({
+        root,
+        archstyles,
+        scatters,
+        materials,
+        ...(interiors !== undefined ? { interiors } : {}),
+      } as unknown as JsonValue),
     root,
     archstyles,
     scatters,

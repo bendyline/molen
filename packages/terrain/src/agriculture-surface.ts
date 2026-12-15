@@ -1,6 +1,7 @@
 /** Field parameters preserve world row phase across tile clipping and floating-origin rebases. */
 import * as THREE from 'three';
 import { hypot2 } from './hypot';
+import { landcoverAppearance } from './landcover-appearance';
 import type { TerrainSurfaceMeshBuilder } from './linear-features';
 import type { TerrainCultivation, TerrainLandcoverFeature } from './semantic-types';
 
@@ -90,7 +91,7 @@ export function appendAgricultureAttributes(
   // Rows, then soil, as before: the builder keeps its attributes in the order they first came.
   const soilValues = [soil.r, soil.g, soil.b];
   if (!cultivation || cultivation.pattern === 'plain') {
-    builder.fillAttributeSince('agricultureRows', 4, start, NO_ROWS);
+    builder.fillAttributeSince('agricultureRows', 4, start, groundStrokes(feature));
     builder.fillAttributeSince('agricultureSoil', 3, start, soilValues);
     return;
   }
@@ -121,3 +122,31 @@ export function appendAgricultureAttributes(
 
 /** Crop rows where there are none: plain ground or no crop. */
 const NO_ROWS: readonly number[] = [0, 0, 0, 0];
+// When z=0 the crop branch ignores the margin and cover channels. Use
+// y for grass gated by the actual palette, w for mapped grass (even straw).
+// Keep this in the same four floats on both sides of the worker bridge.
+const LAWN = [0, 0, 0, 0.58] as const;
+const MEADOW = [0, 0, 0, 1] as const;
+const VERGE = [0, 0.78, 0, 0] as const;
+
+export function groundStrokes(feature: TerrainLandcoverFeature): readonly number[] {
+  if (feature.cultivation) return NO_ROWS;
+  switch (landcoverAppearance(feature)) {
+    case 'meadow':
+    case 'grassland':
+    case 'wetland':
+      return MEADOW;
+    case 'grass':
+    case 'park':
+    case 'garden':
+    case 'cemetery':
+      return LAWN;
+    case 'open_ground':
+    case 'residential':
+    case 'heath':
+    case 'scrub':
+      return VERGE;
+    default:
+      return NO_ROWS;
+  }
+}

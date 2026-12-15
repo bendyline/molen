@@ -1,12 +1,18 @@
 import {
   attribute,
+  dot,
+  fract,
   instanceIndex,
   mat4,
   normalLocal,
   objectGroup,
   positionLocal,
+  screenCoordinate,
+  select,
   transformNormal,
+  uniform,
   varyingProperty,
+  vec2,
 } from 'three/tsl';
 import * as WebGPU from 'three/webgpu';
 import {
@@ -16,6 +22,7 @@ import {
   WebGPUBackend,
   WebGPURenderer,
 } from 'three/webgpu';
+import type { LodMaskFactory } from './lod-fade';
 import type { RendererOptions } from './renderer';
 import { installRendererListenerRelease } from './renderer-listeners';
 import { installWebGpuDepthBiasGuard } from './webgpu-depth-bias';
@@ -23,6 +30,21 @@ import { installWebGpuTimestampGuard } from './webgpu-frame-timer';
 import { installWebGpuInstanceBatches } from './webgpu-instance-batches';
 import { installWebGpuRenderObjectRelease } from './webgpu-render-object-release';
 import { installWebGpuSharedInstancing } from './webgpu-shared-instancing';
+
+/** Complementary screen-door masks for node and converted standard materials.
+ * Refresh per render, including meshes whose transforms never change. */
+export const createLodMask: LodMaskFactory = (base, read) => {
+  const progress = uniform(1).onObjectUpdate((frame) => read(frame.material));
+  const pixel = screenCoordinate.xy.floor();
+  const threshold = fract(fract(dot(pixel, vec2(0.06711056, 0.00583715))).mul(52.9829189));
+  const keep = select(
+    progress.lessThanEqual(1),
+    threshold.lessThan(progress),
+    threshold.greaterThanEqual(progress.sub(2)),
+  );
+  const mask = (base as unknown as WebGPU.NodeMaterial).maskNode;
+  return mask ? (mask as WebGPU.Node<'bool'>).and(keep) : keep;
+};
 
 /** Loaded only by the asynchronous backend factory, never by a legacy WebGL-only viewer. */
 export async function createWebGpuDriver(options: RendererOptions): Promise<WebGPURenderer> {

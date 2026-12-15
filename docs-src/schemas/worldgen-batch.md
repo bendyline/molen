@@ -797,6 +797,32 @@ A serialized generation request: labeled building outlines, optional labeled pol
             },
             "description": "Towers and domes the building carries, in its style materials."
           },
+          "materialIdentity": {
+            "description": "Seeds the materials and tints in place of identity: buildings sharing it are built of the same brick and roofing.",
+            "type": "string",
+            "minLength": 1
+          },
+          "stack": {
+            "type": "object",
+            "properties": {
+              "capped": {
+                "type": "boolean",
+                "description": "Another stage stands on this one: a plain flat deck under it."
+              },
+              "tower": {
+                "type": "boolean",
+                "description": "A stage of a tower: tiers of small plain openings, one to a level."
+              },
+              "spire": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 0.9,
+                "description": "A pointed roof over the whole outline, rising this share of the height."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Where the building stands among mapped parts stacked on one another."
+          },
           "style": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",

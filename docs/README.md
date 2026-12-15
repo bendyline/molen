@@ -27,5 +27,10 @@ repository.
 | [10-networking-design.md](10-networking-design.md) | Networking (design only) |
 | [11-3d-model-assets.md](11-3d-model-assets.md) | 3D model assets |
 
+[`graphics/`](graphics) holds the dated journals of the December 2026 Earth graphics work, in
+order: the [review](graphics/1-review.md), [P0–P1](graphics/2-p0-p1.md), [P2](graphics/3-p2.md),
+[P3–P6](graphics/4-p3-p6.md) and [streaming](graphics/5-streaming.md). The current state is in
+[World Explorer's graphics notes](../examples/world-explorer/GRAPHICS.md).
+
 `molen docs search` leaves this folder out by default. Pass `--design` to include it; its hits are
 tagged as design-plan results.

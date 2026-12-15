@@ -63,6 +63,7 @@
  * approaches), tunnel-portal.ts (modeled entrances), underpasses.ts (tunnel ways that are only
  * streets under bridges), ground-cutout.ts.
  */
+import { markRenderBoundsChanged } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { setTerrainGroundCutouts } from './ground-cutout';
 import {
@@ -74,7 +75,11 @@ import {
 } from './line-path';
 import { TerrainSurfaceMeshBuilder } from './linear-features';
 import { pointInPolygon, ringSignedArea } from './polygon';
-import type { TerrainPyramidHeightSource, TerrainPyramidTileLayerContext } from './pyramid-stream';
+import type {
+  TerrainPyramidHeightSource,
+  TerrainPyramidStream,
+  TerrainPyramidTileLayerContext,
+} from './pyramid-stream';
 import { type TerrainPyramidTileAddress, terrainPyramidTileKey } from './pyramid-types';
 import { terrainRailTrack } from './rail-features';
 import type { TerrainRoadGroundCorrection } from './road-grading';
@@ -98,6 +103,7 @@ import {
 } from './transport-features';
 import {
   appendTerrainTunnelFittings,
+  prepareTunnelFittings,
   TERRAIN_TUNNEL_LINING,
   type TerrainTunnelFittingBore,
   type TerrainTunnelSection,
@@ -157,6 +163,8 @@ const CLAIM_OVERREACH = 0.5;
 const SECTION_TOLERANCE = 0.12;
 /** Side of the cells bore pieces are kept in for those questions, meters. */
 const CLAIM_CELL = 24;
+/** Cell size (meters) of the railway pieces `nearerBore` looks among. */
+const RAIL_CELL = 32;
 /** Meters past its own wall a railway bore looks for a platform beside its track. */
 const PLATFORM_REACH = 8;
 /** Meters across the tactile strip along a platform's edge beside a track. */
@@ -187,6 +195,14 @@ interface TunnelSegment extends TerrainTunnelClearance {
 /** How a stretch of bore is closed over: by its roof under cover, by a lid, or not at all. */
 type Over = 'covered' | 'lid' | 'open';
 /** One piece of a bore between two stations along it, as the builder keeps it. */
+/** A railway bore's piece as `nearerBore` finds it by cell; `seen` marks the last ask that did. */
+interface RailCandidate {
+  order: number;
+  bore: Bore;
+  piece: BorePiece;
+  seen: number;
+}
+
 interface BorePiece {
   bore: number;
   /** Meters along the bore at each end. */
@@ -305,6 +321,7 @@ export function forgetTerrainTunnel(object: THREE.Object3D): void {
   if (ref === undefined) return;
   objects.delete(ref);
   objectRefs.delete(object);
+  deferred.delete(object);
   objectsVersion++;
 }
 /** Changes whenever a bore is registered, so each root's list of them is gathered again. */
@@ -349,6 +366,80 @@ function boresUnder(root: THREE.Object3D): PlacedBore[] {
     boreLists.set(root, list);
   }
   return list.bores;
+}
+
+type DeferredCells = ReturnType<typeof prepareTunnelFittings>;
+const deferred = new WeakMap<
+  THREE.Object3D,
+  { context: TerrainPyramidTileLayerContext; cells: DeferredCells }
+>();
+
+/**
+ * Stream non-solid fittings in root coordinates, independent of the always-present lining,
+ * portals and collision. Fit one nearby cell per update, closest first, with extra lead at
+ * driving speeds. A street above a deep bore should not keep the track beneath it resident.
+ */
+export function updateTerrainTunnelFittings(
+  stream: Pick<TerrainPyramidStream, 'object' | 'trackObjects' | 'refreshMemoryUsage'>,
+  position: readonly number[],
+  speed = 0,
+): void {
+  const reach = 65 + Math.min(95, Math.abs(speed) * 2);
+  const root = stream.object;
+  let nearest:
+    | {
+        owner: THREE.Object3D;
+        context: TerrainPyramidTileLayerContext;
+        cell: DeferredCells[number];
+      }
+    | undefined;
+  let best = Infinity;
+  let recount = false;
+  for (const bore of boresUnder(root)) {
+    const owner = bore.ref.deref();
+    if (!owner) continue;
+    const detail = deferred.get(owner);
+    if (!detail) continue;
+    let visible = true;
+    let p: THREE.Object3D | null = owner;
+    while (p && p !== root) {
+      if (!p.visible) visible = false;
+      p = p.parent;
+    }
+    if (p !== root) continue;
+    const offset = bore.offset ?? terrainRootOffset(owner, root);
+    const local = scratchLocal.fromArray(position);
+    if (offset) {
+      bore.offset = offset;
+      local.sub(offset);
+    } else owner.worldToLocal(root.localToWorld(local));
+    for (const cell of detail.cells) {
+      const box = cell.bounds;
+      const vertical = Math.max(box.min.y - local.y, local.y - box.max.y);
+      const distance = visible ? box.distanceToPoint(local) : Infinity;
+      if (cell.meshes) {
+        if (distance <= reach + 35 && vertical <= 16) continue;
+        if (!stream.trackObjects(owner, { detached: cell.meshes })) recount = true;
+        for (const mesh of cell.meshes) {
+          owner.remove(mesh);
+          mesh.geometry.dispose();
+        }
+        cell.meshes = undefined;
+        markRenderBoundsChanged(owner);
+      } else if (distance <= reach && vertical <= 8 && distance < best) {
+        best = distance;
+        nearest = { owner, context: detail.context, cell };
+      }
+    }
+  }
+  if (nearest) {
+    const { owner, context, cell } = nearest;
+    cell.meshes = appendTerrainTunnelFittings(context, cell.bores);
+    for (const mesh of cell.meshes) owner.add(mesh);
+    if (!stream.trackObjects(owner, { attached: cell.meshes })) recount = true;
+    markRenderBoundsChanged(owner);
+  }
+  if (recount) stream.refreshMemoryUsage();
 }
 
 /** Query a visible bore in `root`'s coordinate frame. Above-ground observers retain DEM support. */
@@ -575,6 +666,8 @@ export interface TerrainTunnelObjectOptions {
   crossings?: readonly TerrainTransportationFeature[];
   /** Lay track, lane lines, walkways and lamps in the bores (default true); false for bare bores. */
   fittings?: boolean;
+  /** Build decoration near the camera with updateTerrainTunnelFittings. */
+  deferFittings?: boolean;
   /**
    * The tile's platforms (normalized tile coordinates, as `TerrainSemanticTile.landcover` has
    * them): a railway bore widens over one beside its track and draws it at track level.
@@ -1306,36 +1399,73 @@ export function createTerrainTunnelObject(
         });
       }
     }
+  // Railway bore pieces by cell, for `nearerBore`, numbered in the order the bores list them.
+  // Asked at every step across every platform section, a scan of every railway piece was most
+  // of a tile's build under a city's underground stations (190 ms in one frame over Sydney).
+  let railCells: Map<number, RailCandidate[]> | undefined;
+  const railCellsOf = (): Map<number, RailCandidate[]> => {
+    if (railCells) return railCells;
+    railCells = new Map();
+    let order = 0;
+    for (const bore of bores) {
+      if (bore.family !== 'rail') continue;
+      for (const piece of bore.pieces) {
+        const candidate: RailCandidate = { order: order++, bore, piece, seen: -1 };
+        const i0 = Math.floor(Math.min(piece.ax, piece.bx) / RAIL_CELL),
+          i1 = Math.floor(Math.max(piece.ax, piece.bx) / RAIL_CELL),
+          j0 = Math.floor(Math.min(piece.az, piece.bz) / RAIL_CELL),
+          j1 = Math.floor(Math.max(piece.az, piece.bz) / RAIL_CELL);
+        for (let i = i0; i <= i1; i++)
+          for (let j = j0; j <= j1; j++) {
+            const key = claimKey(i, j);
+            const list = railCells.get(key);
+            if (list) list.push(candidate);
+            else railCells.set(key, [candidate]);
+          }
+      }
+    }
+    return railCells;
+  };
+  const railFound: RailCandidate[] = [];
+  let railAsk = 0;
   /** The railway bore other than `self` whose centerline is nearer the point than `own`, there. */
   const nearerBore = (self: Bore, x: number, z: number, own: number): Claim | undefined => {
     let best: Claim | undefined;
     let nearest = own;
-    for (const other of bores) {
-      if (other === self || other.family !== 'rail') continue;
-      for (const piece of other.pieces) {
-        if (
-          x < Math.min(piece.ax, piece.bx) - nearest ||
-          x > Math.max(piece.ax, piece.bx) + nearest ||
-          z < Math.min(piece.az, piece.bz) - nearest ||
-          z > Math.max(piece.az, piece.bz) + nearest
-        )
-          continue;
-        const distance = segmentDistance(x, z, piece.ax, piece.az, piece.bx, piece.bz);
-        if (distance >= nearest) continue;
-        const dx = piece.bx - piece.ax,
-          dz = piece.bz - piece.az;
-        const span = dx * dx + dz * dz;
-        const t =
-          span > 0
-            ? Math.max(0, Math.min(1, ((x - piece.ax) * dx + (z - piece.az) * dz) / span))
-            : 0;
-        nearest = distance;
-        best = {
-          floor: piece.y0 + (piece.y1 - piece.y0) * t,
-          top: piece.c0 + (piece.c1 - piece.c0) * t,
-          open: piece.over === 'open',
-        };
-      }
+    // Every piece whose bounds come within `own` of the point shares a cell with the square
+    // `own` round it; taken in the bores' order, a tie keeps the piece a full scan kept.
+    const index = railCellsOf();
+    const ask = railAsk++;
+    railFound.length = 0;
+    for (let i = Math.floor((x - own) / RAIL_CELL); i <= Math.floor((x + own) / RAIL_CELL); i++)
+      for (let j = Math.floor((z - own) / RAIL_CELL); j <= Math.floor((z + own) / RAIL_CELL); j++)
+        for (const candidate of index.get(claimKey(i, j)) ?? []) {
+          if (candidate.seen === ask || candidate.bore === self) continue;
+          candidate.seen = ask;
+          railFound.push(candidate);
+        }
+    if (railFound.length > 1) railFound.sort((a, b) => a.order - b.order);
+    for (const { piece } of railFound) {
+      if (
+        x < Math.min(piece.ax, piece.bx) - nearest ||
+        x > Math.max(piece.ax, piece.bx) + nearest ||
+        z < Math.min(piece.az, piece.bz) - nearest ||
+        z > Math.max(piece.az, piece.bz) + nearest
+      )
+        continue;
+      const distance = segmentDistance(x, z, piece.ax, piece.az, piece.bx, piece.bz);
+      if (distance >= nearest) continue;
+      const dx = piece.bx - piece.ax,
+        dz = piece.bz - piece.az;
+      const span = dx * dx + dz * dz;
+      const t =
+        span > 0 ? Math.max(0, Math.min(1, ((x - piece.ax) * dx + (z - piece.az) * dz) / span)) : 0;
+      nearest = distance;
+      best = {
+        floor: piece.y0 + (piece.y1 - piece.y0) * t,
+        top: piece.c0 + (piece.c1 - piece.c0) * t,
+        open: piece.over === 'open',
+      };
     }
     return best;
   };
@@ -1989,14 +2119,24 @@ export function createTerrainTunnelObject(
           // A fitting stands against a wall, not against the open side toward another bore,
           // nor in a modeled entrance's lining.
           const walled = !isLined(bore, piece);
+          // Claims refer to other bores. Do not keep those graphs alive for later fitting.
+          const { left, right, ...geometry } = section;
           return {
-            ...section,
-            leftWall: walled && section.left === undefined,
-            rightWall: walled && section.right === undefined,
+            ...geometry,
+            leftWall: walled && left === undefined,
+            rightWall: walled && right === undefined,
           };
         },
       }));
-      for (const part of appendTerrainTunnelFittings(context, fitted)) group.add(part);
+      if (options.deferFittings) {
+        const { address, pyramid, descriptor, heightfield, origin, signal, tileSize } = context;
+        deferred.set(group, {
+          context: { address, pyramid, descriptor, heightfield, origin, signal, tileSize },
+          cells: prepareTunnelFittings(tileSize, fitted),
+        });
+      } else {
+        for (const part of appendTerrainTunnelFittings(context, fitted)) group.add(part);
+      }
     }
   }
   return group;
@@ -2018,6 +2158,8 @@ function isBoredTunnel(
 
 /** What `withTerrainTunnels` reads beyond the road tiles and the ground. */
 export interface TerrainTunnelOptions {
+  /** Build decoration near the camera with updateTerrainTunnelFittings. */
+  deferFittings?: boolean;
   /**
    * Where the approaches to portals were cut down (a road grading, see road-grading.ts): each
    * bore begins at the floor of its portals' cuttings. Without it a bore begins on the ground.
@@ -2174,6 +2316,7 @@ export function withTerrainTunnels(
           crossings: tile.transportation,
           platforms: tile.landcover.filter(isTerrainPlatform).flatMap((cover) => cover.polygons),
           ...(options.portalAt ? { portalAt: options.portalAt } : {}),
+          ...(options.deferFittings ? { deferFittings: true } : {}),
           // An entrance's lining is drawn where its placement's model is in this tile.
           liningIsVisible: (id) => inner?.getObjectByName(`structure:${id}`) !== undefined,
         });

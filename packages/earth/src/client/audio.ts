@@ -39,7 +39,11 @@ import {
 import type { EarthAudioTerrainSample } from './audio-terrain';
 import { type BirdsongLocation, birdsongLevel, loadBirdsongProfiles } from './birdsong';
 import { climateTemperatureC, warmth } from './climate';
-import { loadSoundscapeCatalog, selectSoundscape } from './soundscape-catalog';
+import {
+  loadSoundscapeCatalog,
+  type SoundscapeSettlement,
+  selectSoundscape,
+} from './soundscape-catalog';
 import { StreetLife, trafficByHour } from './street-life';
 import { VehicleAudio } from './vehicle-audio';
 
@@ -320,6 +324,12 @@ export interface EarthAudioFrame {
   solarHour?: number;
   /** Mapped surface, streets and water; sampled by the host at a modest cadence. */
   terrain?: EarthAudioTerrainSample;
+  /**
+   * The kind of place the listener is in (`soundscapeSettlement` of `EarthView.locate`'s
+   * locality), for beds the catalog keeps to cities. Leave it out when unknown: no bed is then
+   * ruled out by it.
+   */
+  settlement?: SoundscapeSettlement;
   /** Surface at a vehicle's contact point; used on touchdown, never inferred from the camera. */
   surfaceAt?: (x: number, z: number) => string | undefined;
   /** Override the mapped walking surface, e.g. an interior floor or a bridge deck. */
@@ -665,6 +675,7 @@ export async function createEarthAudio(
               ? { habitat: frame.regionalAmbience?.habitat ?? frame.terrain?.habitat }
               : {}),
             urban,
+            ...(frame.settlement !== undefined ? { settlement: frame.settlement } : {}),
           },
           seconds,
         );

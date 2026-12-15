@@ -10,6 +10,7 @@ import {
   type NightUniforms,
   nightScheduleIndex,
 } from '@bendyline/molen-client';
+import { markUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import type { MeshBasicNodeMaterial, Node } from 'three/webgpu';
 import type { ModelNight } from '../kernel/model-night';
@@ -53,6 +54,20 @@ export interface NightWindowGeometryOptions {
   glassTint?: string;
 }
 
+/** One building's walls in a mesh of plain shells (`NightWindowLighting.createShellGeometry`). */
+export interface NightShellWalls {
+  /** Its walls' first vertex in the mesh, and how many: three a triangle, unindexed. */
+  start: number;
+  count: number;
+  /** Share of its wall's cells lit at the evening peak, 0..1 (see `nightShellShare`). */
+  share: number;
+  /** Its night row (kernel `NIGHT_ROWS`, the renderer's schedule order). */
+  row: number;
+  /** A cell's width along the wall and height up it, meters (default 3 and 3.6). */
+  bay?: number;
+  floor?: number;
+}
+
 /** The overlay's per-vertex attributes. */
 export const NIGHT_CELL_ATTRIBUTE: 'nightCell' = 'nightCell';
 export const NIGHT_PANE_ATTRIBUTE: 'nightPane' = 'nightPane';
@@ -80,6 +95,29 @@ const FAR_SCALE = (INTENSITY.min + INTENSITY.span / 2) * 0.85;
  */
 const FAR_DIM = 0.55;
 const FAR_PATCH = [0.5, 1] as const;
+
+/**
+ * How much of its glass share a plain shell lights. A shell's cells cover its whole wall and are
+ * about a pixel where shells are drawn, so it shows their dimmed mean (`FAR_DIM`) as an even
+ * wash in patches. The buildings that replace it show most of their windows as panes of their
+ * own (punched and grid windows), lit whole at any distance: twice the mean in linear light,
+ * but in few pixels, which the tone curve and the display's encoding compress. Matched light for
+ * light, shells glowed as cream slabs beside the window-dotted buildings before them; at their
+ * glass share alone, a band of shells still read a fifth brighter than that band (mean luma
+ * over Amsterdam at 20:30 from 270 m). At this share the two meet.
+ */
+const SHELL_SHARE = 0.6;
+
+/**
+ * The share of a plain shell's wall cells to light at the evening peak, for a building whose
+ * upper floors are `glazing` window (worldgen `DistantLook.windows`): so that a district far off
+ * glows about as its buildings do once they are generated (see `SHELL_SHARE`).
+ */
+export function nightShellShare(glazing: number): number {
+  if (!(glazing > 0)) return 0;
+  return Math.min(1, WINDOW_OCCUPANCY * Math.min(1, glazing) * SHELL_SHARE);
+}
+
 /** A tint's alpha: its own colour (lamps, lit surfaces), or glass the windows' light comes through. */
 export const NIGHT_TINT_OWN = 255;
 export const NIGHT_TINT_GLASS = 128;
@@ -87,6 +125,10 @@ export const NIGHT_TINT_GLASS = 128;
 const SINGLE_PANE_AREA = 12;
 const DEFAULT_BAY = 3;
 const DEFAULT_FLOOR = 3.6;
+/** Share of a building's windows lit at the evening peak, where its glass names none. */
+const WINDOW_OCCUPANCY = 0.55;
+/** Shell vertices `shellGeometrySteps` works through between pauses: under a millisecond. */
+const SHELL_SLICE_VERTICES = 16_384;
 /** A single cell's coordinate: the middle of cell (0, 0), with no gradient to cut it. */
 const ONE_CELL = 0.5;
 
@@ -460,6 +502,23 @@ export async function createNightWindowMaterialAsync(
   return material;
 }
 
+/**
+ * Whether an attribute is a plain array of `size` numbers a vertex, all of them present: not
+ * interleaved, not normalized, and not let go once uploaded.
+ */
+function plainAttribute(
+  attribute: THREE.BufferAttribute | THREE.InterleavedBufferAttribute | undefined,
+  size: number,
+): attribute is THREE.BufferAttribute {
+  return (
+    attribute !== undefined &&
+    (attribute as THREE.BufferAttribute).isBufferAttribute === true &&
+    !attribute.normalized &&
+    attribute.itemSize === size &&
+    attribute.array.length >= attribute.count * size
+  );
+}
+
 /** What one pane becomes in the overlay. */
 interface PaneLayout {
   seed: number;
@@ -586,7 +645,7 @@ export class NightWindowLighting {
       normal = new THREE.Vector3();
     for (const range of ranges) {
       const light = range.light;
-      const occupancy = light?.occupancy ?? (light?.kind === 'lamp' ? 1 : 0.55);
+      const occupancy = light?.occupancy ?? (light?.kind === 'lamp' ? 1 : WINDOW_OCCUPANCY);
       if (!Number.isFinite(occupancy) || occupancy <= 0) continue;
       const share = Math.round(Math.min(1, occupancy) * 255);
       const schedule: NightScheduleClass = light?.kind === 'lamp' ? 'always' : 'home';
@@ -757,6 +816,145 @@ export class NightWindowLighting {
     );
     geometry.setIndex(indices);
     geometry.computeBoundingSphere();
+    return geometry;
+  }
+
+  /**
+   * Windows over plain shells: the walls of extruded footprints, whose UVs are meters along the
+   * wall and up from its foot (terrain's `onBuildingWalls`). Each building's walls are one pane,
+   * cut into cells a bay wide and a storey high and lit by its own share and night row. Where
+   * shells are drawn the cells are about a pixel, and the shader shows their dimmed mean in
+   * patches of four and sixteen windows, as it does a curtain wall's far off. Built from
+   * `source` before it is uploaded: a shell's UVs may be let go once they are on the GPU.
+   *
+   * A wall's two triangles repeat two of its corners, and it shares two more with the wall
+   * before it round the ring. Each vertex takes the place of an equal one among the five before
+   * it, so the overlay keeps about two vertices a wall and an index: over Amsterdam from 270 m,
+   * 4.4 MB for the 4,300 shells in view where their triangles' own vertices took 9.7 MB.
+   */
+  createShellGeometry(
+    source: THREE.BufferGeometry,
+    walls: readonly NightShellWalls[],
+  ): THREE.BufferGeometry | undefined {
+    const steps = this.shellGeometrySteps(source, walls);
+    for (;;) {
+      const step = steps.next();
+      if (step.done) return step.value;
+    }
+  }
+
+  /**
+   * `createShellGeometry` a piece at a time: it pauses after each `SHELL_SLICE_VERTICES` of the
+   * shells' vertices, so a host can spread a batch of shells across frames: a batch of 60,000
+   * took up to 6 ms in one go, and takes 1.6 ms at most a step. Its arrays are its own: an abandoned
+   * walk leaves nothing to release.
+   */
+  *shellGeometrySteps(
+    source: THREE.BufferGeometry,
+    walls: readonly NightShellWalls[],
+  ): Generator<void, THREE.BufferGeometry | undefined, void> {
+    const position = source.getAttribute('position');
+    const uv = source.getAttribute('uv');
+    // A shell's own arrays, read straight: tens of thousands of vertices a batch, on the page.
+    if (!plainAttribute(position, 3) || !plainAttribute(uv, 2)) return undefined;
+    const xyz = position.array;
+    const st = uv.array;
+    const vertices = Math.min(position.count, uv.count);
+    const share = (w: NightShellWalls): number =>
+      w.share > 0 ? Math.round(Math.min(1, w.share) * 255) : 0;
+    /** Its vertices to draw: whole triangles within the source, for walls with a share. */
+    const span = (w: NightShellWalls): number => {
+      const count =
+        w.start >= 0 && share(w) > 0
+          ? Math.max(0, Math.min(w.start + w.count, vertices) - w.start)
+          : 0;
+      return count - (count % 3);
+    };
+    let total = 0;
+    for (const w of walls) total += span(w);
+    if (total === 0) return undefined;
+    const index = total > 65535 ? new Uint32Array(total) : new Uint16Array(total);
+    let unique = 0;
+    let at = 0;
+    let due = SHELL_SLICE_VERTICES;
+    for (const w of walls) {
+      const count = span(w);
+      if (at >= due) {
+        yield;
+        due = at + SHELL_SLICE_VERTICES;
+      }
+      for (let k = 0; k < count; k++, at++) {
+        const v = w.start + k;
+        let place = -1;
+        for (let back = 1; back <= 5 && back <= k; back++) {
+          const u = v - back;
+          if (
+            xyz[u * 3] === xyz[v * 3] &&
+            xyz[u * 3 + 1] === xyz[v * 3 + 1] &&
+            xyz[u * 3 + 2] === xyz[v * 3 + 2] &&
+            st[u * 2] === st[v * 2] &&
+            st[u * 2 + 1] === st[v * 2 + 1]
+          ) {
+            place = index[at - back] as number;
+            break;
+          }
+        }
+        index[at] = place < 0 ? unique++ : place;
+      }
+    }
+    const positions = new Float32Array(unique * 3);
+    const cells = new Float32Array(unique * 2);
+    const panes = new Uint8Array(unique * 4);
+    // Places are handed out in order: a vertex is new where its place is the next one.
+    let next = 0;
+    at = 0;
+    due = 0;
+    for (const w of walls) {
+      const count = span(w);
+      if (count === 0) continue;
+      if (at >= due) {
+        yield;
+        due = at + SHELL_SLICE_VERTICES;
+      }
+      const lit = share(w);
+      const row = Math.max(0, Math.min(NIGHT_EFFECT_STRIDE - 1, Math.round(w.row) || 0));
+      const bay = w.bay !== undefined && w.bay > 0 ? w.bay : DEFAULT_BAY;
+      const floor = w.floor !== undefined && w.floor > 0 ? w.floor : DEFAULT_FLOOR;
+      const v0 = w.start;
+      const seed = nightPaneSeed(
+        v0,
+        0,
+        xyz[v0 * 3] as number,
+        xyz[v0 * 3 + 1] as number,
+        xyz[v0 * 3 + 2] as number,
+      );
+      for (let k = 0; k < count; k++, at++) {
+        if (index[at] !== next) continue;
+        const v = v0 + k;
+        positions[next * 3] = xyz[v * 3] as number;
+        positions[next * 3 + 1] = xyz[v * 3 + 1] as number;
+        positions[next * 3 + 2] = xyz[v * 3 + 2] as number;
+        cells[next * 2] = (st[v * 2] as number) / bay;
+        cells[next * 2 + 1] = (st[v * 2 + 1] as number) / floor;
+        panes[next * 4] = seed & 0xff;
+        panes[next * 4 + 1] = seed >>> 8;
+        panes[next * 4 + 2] = lit;
+        panes[next * 4 + 3] = row;
+        next++;
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute(NIGHT_CELL_ATTRIBUTE, new THREE.BufferAttribute(cells, 2));
+    geometry.setAttribute(NIGHT_PANE_ATTRIBUTE, new THREE.BufferAttribute(panes, 4, true));
+    geometry.setAttribute(
+      NIGHT_TINT_ATTRIBUTE,
+      new THREE.BufferAttribute(new Uint8Array(unique * 4), 4, true),
+    );
+    geometry.setIndex(new THREE.BufferAttribute(index, 1));
+    geometry.computeBoundingSphere();
+    // Only the shader reads them again.
+    markUploadOnly(geometry, [NIGHT_CELL_ATTRIBUTE, NIGHT_PANE_ATTRIBUTE, NIGHT_TINT_ATTRIBUTE]);
     return geometry;
   }
 

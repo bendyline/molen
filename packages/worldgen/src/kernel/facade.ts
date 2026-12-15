@@ -257,7 +257,10 @@ function recessed([r, g, b]: RGB, amount: number): RGB {
   return [r * amount, g * amount, b * amount];
 }
 
-/** Front plus exposed returns of a rectangular moulding; no hidden back face. */
+/**
+ * Front plus exposed returns of a rectangular moulding; no hidden back face. `mitre` shortens the
+ * outer edge of its top and bottom at the start and the end (see `bandMitre`).
+ */
 function moulding(
   edge: Edge,
   s0: number,
@@ -267,13 +270,17 @@ function moulding(
   depth: number,
   surface: WallSurface,
   out: MeshBufferBuilder,
+  foot?: RGB,
+  mitre: readonly [number, number] = [0, 0],
 ): void {
-  wallQuad(edge, depth, s0, s1, y0, y1, metricUv(s0, s1, y0, y1), surface, out);
+  wallQuad(edge, depth, s0, s1, y0, y1, metricUv(s0, s1, y0, y1), surface, out, foot);
   const p = (s: number, y: number, d: number): Vec3 => [
     edge.a[0] + edge.dir[0] * s + edge.normal[0] * d,
     y,
     edge.a[1] + edge.dir[1] * s + edge.normal[2] * d,
   ];
+  const o0 = s0 + mitre[0];
+  const o1 = s1 - mitre[1];
   for (const [y, sign] of [
     [y0, -1],
     [y1, 1],
@@ -281,11 +288,59 @@ function moulding(
     out.addQuad(
       surface.slot,
       surface.ref,
-      [p(s0, y, 0), p(s1, y, 0), p(s1, y, depth), p(s0, y, depth)],
+      [p(s0, y, 0), p(s1, y, 0), p(o1, y, depth), p(o0, y, depth)],
       [0, sign, 0],
-      metricUv(s0, s1, 0, depth),
-      sign < 0 ? recessed(surface.color, 0.68) : surface.color,
+      [
+        [s0, 0],
+        [s1, 0],
+        [o1, depth],
+        [o0, depth],
+      ],
+      // Vertices 0/1 meet the wall, 2/3 face open sky.
+      recessed(surface.color, sign < 0 ? 0.52 : 0.8),
+      sign < 0 ? recessed(surface.color, 0.78) : surface.color,
     );
+}
+
+/**
+ * How far short of the corner it shares with `other` the outer edge of a band `depth` proud of
+ * `edge` stops, so that the two walls' bands meet on the corner's bisector. At an inner corner
+ * each band ran on over the other's for `depth` (a 90° corner), their tops and undersides in one
+ * plane: the two faces fought for the same pixels, and with their contact shade running at right
+ * angles the corner of a flat roof's cornice flickered as the camera moved. An outer corner
+ * leaves the bands apart, as before: 0.
+ */
+function bandMitre(edge: Edge, other: Edge, depth: number, end: 'start' | 'end'): number {
+  // The outer edges, `depth` out from each wall, cross `t` along this edge from the corner:
+  // dir·t − other.dir·u = (other.normal − normal)·depth.
+  const [dx, dz] = edge.dir;
+  const [ox, oz] = other.dir;
+  const det = ox * dz - dx * oz;
+  // Walls running on in a straight line (or a degenerate edge) have no corner to meet at.
+  if (Math.abs(det) < 1e-3) return 0;
+  const nx = (other.normal[0] - edge.normal[0]) * depth;
+  const nz = (other.normal[2] - edge.normal[2]) * depth;
+  const t = (ox * nz - nx * oz) / det;
+  // Short of the end is before it along the edge; short of the start, after it.
+  return Math.max(0, end === 'end' ? -t : t);
+}
+
+/** A band along a wall: its heights, how far it stands proud, and its paint. */
+interface Band {
+  y0: number;
+  y1: number;
+  depth: number;
+  surface: WallSurface;
+  /** The foot of its front, where a base band meets the ground. */
+  foot?: RGB;
+}
+
+function sameBand(a: Band, b: Band): boolean {
+  return (
+    Math.abs(a.y0 - b.y0) < 1e-6 &&
+    Math.abs(a.y1 - b.y1) < 1e-6 &&
+    Math.abs(a.depth - b.depth) < 1e-6
+  );
 }
 
 /** A continuous surround with an open center. Simplified frames use only 3–4 front quads. */
@@ -327,6 +382,7 @@ function windowFrame(
       [p(s, y0, 0), p(s, y1, 0), p(s, y1, depth), p(s, y0, depth)],
       [edge.dir[0] * sign, 0, edge.dir[1] * sign],
       metricUv(0, depth, y0, y1),
+      recessed(reveal, 0.76),
       reveal,
     );
   out.addQuad(
@@ -335,7 +391,8 @@ function windowFrame(
     [p(s0, y1, 0), p(s1, y1, 0), p(s1, y1, depth), p(s0, y1, depth)],
     [0, -1, 0],
     metricUv(s0, s1, 0, depth),
-    recessed(reveal, 0.8),
+    recessed(reveal, 0.62),
+    recessed(reveal, 0.88),
   );
   if (!door)
     out.addQuad(
@@ -349,6 +406,7 @@ function windowFrame(
       ],
       [0, 1, 0],
       metricUv(s0, s1, 0, depth + 0.06),
+      recessed(surface.color, 0.76),
       surface.color,
     );
 }
@@ -614,9 +672,11 @@ function buildWindows(
   });
 }
 
-function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stats: FacadeStats) {
+/** The base band, floor lines and cornice a wall gets, bottom to top. */
+function bandsOf(edge: Edge, input: FacadeInput): Band[] {
   const bands = input.bands;
-  if (bands === undefined) return;
+  if (bands === undefined) return [];
+  const runs: Band[] = [];
   const y = input.from ?? input.base;
   if (
     input.from === undefined &&
@@ -625,8 +685,13 @@ function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stat
     edge.top - y > bands.baseHeight + 0.5
   ) {
     const foot = { ...input.trim, color: recessed(input.trim.color, 0.79) };
-    moulding(edge, 0, edge.length, y, y + bands.baseHeight, 0.09, foot, out);
-    stats.bands++;
+    runs.push({
+      y0: y,
+      y1: y + bands.baseHeight,
+      depth: 0.09,
+      surface: foot,
+      foot: recessed(foot.color, 0.72),
+    });
   }
   if (bands.floorLines) {
     const floors = floorsUnder(edge, input);
@@ -634,12 +699,54 @@ function buildBands(edge: Edge, input: FacadeInput, out: MeshBufferBuilder, stat
       // An upper stage's lowest line is the ledge it stands on.
       if (floor === 0 || floorBase < y + 0.01) return;
       const y0 = floorBase - FLOOR_LINE_HEIGHT / 2;
-      moulding(edge, 0, edge.length, y0, y0 + FLOOR_LINE_HEIGHT, 0.12, input.trim, out);
-      stats.bands++;
+      runs.push({ y0, y1: y0 + FLOOR_LINE_HEIGHT, depth: 0.12, surface: input.trim });
     });
   }
-  if (bands.corniceHeight > 0 && edge.flatTop && edge.top - y > bands.corniceHeight + 1) {
-    moulding(edge, 0, edge.length, edge.top - bands.corniceHeight, edge.top, 0.24, input.trim, out);
+  if (bands.corniceHeight > 0 && edge.flatTop && edge.top - y > bands.corniceHeight + 1)
+    runs.push({
+      y0: edge.top - bands.corniceHeight,
+      y1: edge.top,
+      depth: 0.24,
+      surface: input.trim,
+    });
+  return runs;
+}
+
+/**
+ * A wall's bands, each mitred against the same band on the walls before and after it (the
+ * neighbours that get bands at all), so that none runs over another at an inner corner.
+ */
+function buildBands(
+  edge: Edge,
+  input: FacadeInput,
+  out: MeshBufferBuilder,
+  stats: FacadeStats,
+  before: Edge | undefined,
+  after: Edge | undefined,
+) {
+  const runs = bandsOf(edge, input);
+  if (runs.length === 0) return;
+  const beforeRuns = before !== undefined ? bandsOf(before, input) : [];
+  const afterRuns = after !== undefined ? bandsOf(after, input) : [];
+  for (const run of runs) {
+    let start =
+      before !== undefined && beforeRuns.some((other) => sameBand(other, run))
+        ? bandMitre(edge, before, run.depth, 'start')
+        : 0;
+    let end =
+      after !== undefined && afterRuns.some((other) => sameBand(other, run))
+        ? bandMitre(edge, after, run.depth, 'end')
+        : 0;
+    // Two sharp inner corners on a short wall: the outer edge closes to a point, never crosses.
+    if (start + end > edge.length) {
+      const share = edge.length / (start + end);
+      start *= share;
+      end *= share;
+    }
+    moulding(edge, 0, edge.length, run.y0, run.y1, run.depth, run.surface, out, run.foot, [
+      start,
+      end,
+    ]);
     stats.bands++;
   }
 }
@@ -1006,17 +1113,31 @@ export function buildFacade(input: FacadeInput, out: MeshBufferBuilder): FacadeS
   const detailBudget = { remaining: 3600 };
   const lower: Edge[] = [];
   let remainingEdges = input.rings.reduce((count, ring) => count + ring.length, 0);
+  // A wall that is dressed at all: a cut seam, a party wall, a sliver or a wall too low gets
+  // nothing, and its neighbours' bands end square against it.
+  const dressed = (ring: readonly Vec2[], index: number, ringIndex: number): Edge | undefined => {
+    if (ringIndex === 0 && input.seamEdges?.has(index) === true) return undefined;
+    if (ringIndex === 0 && input.blindEdges?.has(index) === true) return undefined;
+    const edge = edgeOf(ring, index, ringIndex, input);
+    return edge.length < 0.5 || edge.top - input.base < 1.2 ? undefined : edge;
+  };
   input.rings.forEach((ring, ringIndex) => {
     for (let index = 0; index < ring.length; index++) {
       remainingEdges--;
-      if (ringIndex === 0 && input.seamEdges?.has(index) === true) continue;
-      if (ringIndex === 0 && input.blindEdges?.has(index) === true) continue;
-      const edge = edgeOf(ring, index, ringIndex, input);
-      if (edge.length < 0.5 || edge.top - input.base < 1.2) continue;
+      const edge = dressed(ring, index, ringIndex);
+      if (edge === undefined) continue;
       const layout: FacadeDetailWindow[] = [];
       buildWindows(edge, input, out, stats, layout);
       if (input.groundAt !== undefined) lower.push(edge);
-      buildBands(edge, input, out, stats);
+      const joined = input.bands !== undefined && ring.length > 2;
+      buildBands(
+        edge,
+        input,
+        out,
+        stats,
+        joined ? dressed(ring, (index + ring.length - 1) % ring.length, ringIndex) : undefined,
+        joined ? dressed(ring, (index + 1) % ring.length, ringIndex) : undefined,
+      );
       if (input.details) {
         // Share ornament across the whole perimeter, independent of which edge appears first.
         // Unspent shares from small/blank walls remain available to the later edges.

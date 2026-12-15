@@ -1,6 +1,7 @@
 /** Spatial batches keep instancing while giving the camera useful culling and detail bounds. */
 import {
   InstanceBatch,
+  keepsViewLevels,
   lodFadeOriginal,
   setLodFadeMaterial,
 } from '@bendyline/molen-client/instancing';
@@ -24,6 +25,8 @@ export interface InstancedPlacementLodOptions {
   distances?: [number, number];
   /** Projected-detail policy; when supplied it replaces fixed distance thresholds. */
   screenSpace?: ScreenSpaceLodPolicy;
+  /** Spread projected handovers by up to this fraction across cells (default 0, max 0.1). */
+  stagger?: number;
   /**
    * With `screenSpace`: hide a batch once its largest instance spans fewer pixels than this from
    * the batch's nearest point (default: drawn at every distance). For small props (signs, benches,
@@ -262,7 +265,7 @@ class InstancedDetailSwitch extends THREE.LOD {
    * The same plants as batches of their own in smaller cells, drawn in place of this batch while
    * it shows a level below `partsBelow` (see `InstancedPlacementLodOptions.detailCells`).
    */
-  private parts: THREE.Object3D | undefined;
+  private parts: DetailCells | undefined;
   private partsBelow = 0;
   constructor(
     readonly policy: ScreenSpaceLodPolicy,
@@ -293,7 +296,7 @@ class InstancedDetailSwitch extends THREE.LOD {
    * Draw `parts` (detail switches over the same plants, in this batch's frame) in place of this
    * batch while it shows a level below `below`.
    */
-  divide(parts: THREE.Object3D, below: number): void {
+  divide(parts: DetailCells, below: number): void {
     parts.visible = false;
     this.parts = parts;
     this.partsBelow = below;
@@ -329,6 +332,8 @@ class InstancedDetailSwitch extends THREE.LOD {
   }
 
   override update(camera: THREE.Camera): void {
+    // A camera beside the view (a reflection probe's faces) draws what the view chose.
+    if (keepsViewLevels(camera)) return;
     const perspective = camera as THREE.PerspectiveCamera;
     // WebGPU renders sun shadows by projecting the scene again from the light's orthographic
     // camera, mid-frame. Selecting for it would swap the geometry the main pass then draws, so
@@ -448,7 +453,7 @@ class InstancedDetailSwitch extends THREE.LOD {
     // comes to it after this (a level of detail is updated before its children are visited).
     const divided = this.parts !== undefined && level < this.partsBelow;
     this.mesh.visible = visible && !divided;
-    if (this.parts !== undefined) this.parts.visible = visible && divided;
+    this.parts?.setDrawn(visible && divided);
     if (geometry !== undefined && (this.mesh.sourceGeometry ?? this.mesh.geometry) !== geometry)
       this.mesh.geometry = geometry;
     // Through the fade the batch may be drawn by (a streamed layer dissolving in or out): its twin
@@ -525,6 +530,33 @@ class InstancedDetailSwitch extends THREE.LOD {
   }
 }
 /**
+ * A stand at distance uses its one combined mesh. Leave its finer cells
+ * out of ordinary matrix walks while hidden. A forced walk (including
+ * floating-origin shifts) still updates everything. Catch up on any
+ * intervening local edits before Three projects the first visible cell.
+ */
+class DetailCells extends THREE.Group {
+  private initialized = false;
+  override updateMatrixWorld(force?: boolean): void {
+    if (
+      this.initialized &&
+      !this.visible &&
+      !force &&
+      !this.matrixAutoUpdate &&
+      !this.matrixWorldNeedsUpdate
+    )
+      return;
+    super.updateMatrixWorld(force);
+    this.initialized = true;
+  }
+  setDrawn(drawn: boolean): void {
+    if (this.visible === drawn) return;
+    this.visible = drawn;
+    if (drawn) this.updateMatrixWorld(true);
+  }
+}
+
+/**
  * A set's batches, left out of the scene's walks while none of them can draw anything for the
  * view camera: each one too small to see (`vanishPixels`), or a model that is near detail only
  * and past its reach (ground cover, most of a garden's species). Such a batch hid its own mesh,
@@ -582,6 +614,8 @@ class InstancedSetSwitch extends THREE.LOD {
    * calls this for its sets before three visits them, the set leaves the walk too.
    */
   settle(camera: THREE.Camera, host?: THREE.Object3D): void {
+    // A camera beside the view (a reflection probe's faces) draws what the view chose.
+    if (keepsViewLevels(camera)) return;
     if (host !== undefined) this.host = host;
     const perspective = camera as THREE.PerspectiveCamera;
     if (!perspective.isPerspectiveCamera) {
@@ -631,10 +665,48 @@ class InstancedSetSwitch extends THREE.LOD {
     } else if (distance >= limit) this.prune(camera);
   }
 
+  // The common generated shape has exactly one leaf per cell. Use the
+  // existing cell array, with no cache or mutation observers per tree.
+  // Divided batches and host edits still get Three's ordinary walk.
+  private settled = false;
+
+  private current(): boolean {
+    if (
+      this.matrixAutoUpdate ||
+      this.matrixWorldNeedsUpdate ||
+      this.userData.dynamicTransform ||
+      this.children.length !== this.cells.length
+    )
+      return false;
+    for (let i = 0; i < this.cells.length; i++) {
+      const cell = this.cells[i] as InstancedDetailSwitch;
+      if (
+        this.children[i] !== cell ||
+        cell.matrixAutoUpdate ||
+        cell.matrixWorldNeedsUpdate ||
+        cell.userData.dynamicTransform ||
+        cell.children.length !== 1
+      )
+        return false;
+      const leaf = cell.mesh;
+      if (
+        cell.children[0] !== leaf ||
+        leaf.matrixAutoUpdate ||
+        leaf.matrixWorldNeedsUpdate ||
+        leaf.userData.dynamicTransform ||
+        leaf.children.length !== 0
+      )
+        return false;
+    }
+    return true;
+  }
+
   /** While its batches are hidden, the walk that brings world matrices up to date stops here. */
   override updateMatrixWorld(force?: boolean): void {
     if (!this.pruned) {
+      if (this.settled && !force && !this.behind && this.current()) return;
       super.updateMatrixWorld(force);
+      this.settled = true;
       return;
     }
     if (this.matrixAutoUpdate) this.updateMatrix();
@@ -914,6 +986,15 @@ export function createInstancedPlacementLod(
       );
     }
     if (options.screenSpace) {
+      // Hash the unrebased position once. The same factor applies to all
+      // levels of a cell, including its hysteresis and conservative reach.
+      const seed =
+        Math.imul(Math.floor(center.x * 8), 73856093) ^
+        Math.imul(Math.floor(center.z * 8), 19349663);
+      const stagger =
+        1 +
+        Math.min(0.1, Math.max(0, options.stagger ?? 0)) *
+          ((Math.imul(seed ^ (seed >>> 16), 0x45d9f3b) | 0) / 2147483648);
       const geometries: (THREE.BufferGeometry | undefined)[] = [models[0].geometry];
       const materials = [levelMaterial(models[0].material, models[0].geometry)];
       const errors = [0];
@@ -944,7 +1025,9 @@ export function createInstancedPlacementLod(
         geometries.push(drawn(model) ? model.geometry : undefined);
         materials.push(levelMaterial(model.material, model.geometry));
         // Never sooner than the level before it: a level's handover is past its finer one's.
-        errors.push(Math.max(unit * largestScale * reach, errors[errors.length - 1] as number));
+        errors.push(
+          Math.max(unit * largestScale * reach * stagger, errors[errors.length - 1] as number),
+        );
         if (level >= 2 && distantFrom < 0) distantFrom = geometries.length - 1;
         if (level >= HORIZON_MODEL) horizonLevel = geometries.length - 1;
         if (!drawn(model)) break;
@@ -988,7 +1071,7 @@ export function createInstancedPlacementLod(
           ? detailParts(first, detail.size, detail.minInstances ?? DETAIL_CELL_MIN_INSTANCES)
           : undefined;
       if (parts !== undefined) {
-        const holder = new THREE.Group();
+        const holder = new DetailCells();
         holder.name = `${name}:${key}:parts`;
         parts.forEach((part, index) => {
           part.name = `${name}:${key}:${index}:near`;

@@ -524,6 +524,12 @@ How to turn any outline into a styled building: massing, roof grammar, facade rh
           "minimum": 0,
           "maximum": 1,
           "description": "Share of row frontages left open: a yard, a lane, a vacant plot."
+        },
+        "upper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Share of invented houses in yards with a second storey; a block leans one way by up to 0.15 either side. Default 0.3."
         }
       },
       "additionalProperties": false,

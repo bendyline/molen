@@ -93,6 +93,7 @@ vi.mock('@bendyline/molen-client', async (importOriginal) => {
         setShadowQuality: (quality: string) => {
           viewerState.shadowQuality = quality;
         },
+        lampField: new actual.LampField(),
         setCloudQuality: (quality: string) => {
           viewerState.cloudQuality = quality;
         },

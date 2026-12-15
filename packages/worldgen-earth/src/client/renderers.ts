@@ -20,6 +20,7 @@ import {
   setTerrainSurfacePassages,
   setTerrainWaterCutout,
   TERRAIN_COVERS_GROUND,
+  type TerrainBuildingWalls,
   type TerrainLandcoverGenerator,
   type TerrainPyramidTileLayerContext,
   type TerrainSemanticMeshOptions,
@@ -42,6 +43,7 @@ import {
   pointInPolygon,
   polygonBounds,
   renderedGroundSampler,
+  type TerrainBuildingFeature,
   terrainPyramidTileCount,
   terrainPyramidTileOrigin,
   transportKind,
@@ -75,7 +77,9 @@ import {
   type ModelLibrary,
   type NearPlacementModel,
   type NearPlacementOptions,
+  type NightShellWalls,
   nearPlacementReach,
+  nightShellShare,
   PlacementSetGroup,
   type PreparedModel,
   type ScreenSpaceLodPolicy,
@@ -85,18 +89,19 @@ import {
   type TurfOptions,
   type WorldgenMaterialSet,
 } from '@bendyline/molen-worldgen/client';
-import type {
-  DistantLook,
-  NearPlacements,
-  PlacementSet,
-  ResolvedStylePack,
-  ScatterDoc,
-  TurfCover,
-  WorldgenBudgets,
+import {
+  type DistantLook,
+  type NearPlacements,
+  NIGHT_ROWS,
+  type PlacementSet,
+  type ResolvedStylePack,
+  type ScatterDoc,
+  type TurfCover,
+  type WorldgenBudgets,
 } from '@bendyline/molen-worldgen/kernel';
 import * as THREE from 'three';
 import { prepareAgricultureTile } from '../kernel/agriculture';
-import { buildingUseOf } from '../kernel/building-use';
+import { buildingNightRow, buildingUseOf } from '../kernel/building-use';
 import { coarseBuildingTile } from '../kernel/coarse-buildings';
 import {
   type ContainerFence,
@@ -109,7 +114,7 @@ import {
 } from '../kernel/container-yards';
 import { distantBuildingLooks } from '../kernel/distant-looks';
 import { withDistrictLevels } from '../kernel/district-heights';
-import { isLandcoverDesignation } from '../kernel/labels';
+import { buildingLabels, isLandcoverDesignation } from '../kernel/labels';
 import { LAND_SITE_COLORS, prepareLandSites } from '../kernel/land-sites';
 import { isMapOverrideFeature, MAP_OVERRIDE_TAG } from '../kernel/map-override-tags';
 import type { PlacesContent } from '../kernel/places';
@@ -332,6 +337,43 @@ const DISTANT_BUILDING_COLORS: {
     ['#ae8b78', 1],
   ],
 };
+
+/**
+ * Glass share of a distant shell whose look names none (a building no style takes): about what
+ * a style of punched windows gives its upper floors.
+ */
+const SHELL_GLAZING = 0.2;
+
+/**
+ * Each distant shell's windows at night (worldgen's `NightWindowLighting.createShellGeometry`):
+ * lit by its look's glass share, in its style's bays and storeys, on the night row its use
+ * names, as the building that replaces it is.
+ */
+export function shellNightWalls(
+  walls: readonly TerrainBuildingWalls[],
+  lookOf: (feature: TerrainBuildingFeature, polygonIndex: number) => DistantLook | undefined,
+): NightShellWalls[] {
+  // A coarse feature is often hundreds of merged footprints, met one after another.
+  let last: TerrainBuildingFeature | undefined;
+  let row = 0;
+  return walls.map(({ feature, polygonIndex, start, count }) => {
+    if (feature !== last) {
+      last = feature;
+      row = Math.max(
+        0,
+        NIGHT_ROWS.indexOf(buildingNightRow(buildingUseOf(buildingLabels(feature)))),
+      );
+    }
+    const windows = lookOf(feature, polygonIndex)?.windows;
+    return {
+      start,
+      count,
+      row,
+      share: nightShellShare(windows?.glazing ?? SHELL_GLAZING),
+      ...(windows !== undefined ? { bay: windows.bay, floor: windows.floor } : {}),
+    };
+  });
+}
 
 export interface WorldgenRendererOptions {
   /** Bounded coarse building silhouettes below the detailed generation range. Opt-in. */
@@ -1188,6 +1230,7 @@ export function createWorldgenSemanticRenderers(
                   // crowns: within reach of leaf cards a batch chooses by smaller cells, and is
                   // one draw again beyond it.
                   detailCells: { size: PLANT_DETAIL_CELL_METERS / metersPerUnit },
+                  stagger: 0.06,
                   ...(options.lodPolicy ? { screenSpace: options.lodPolicy } : {}),
                   ...(vanishPixels !== undefined ? { vanishPixels } : {}),
                 },
@@ -1310,7 +1353,10 @@ export function createWorldgenSemanticRenderers(
       | undefined,
   ): Promise<THREE.Object3D | undefined> {
     if (models === undefined || options.turf === false) return undefined;
-    const reach: TurfOptions = options.turf ?? (quality === 'balanced' ? BALANCED_TURF : {});
+    const reach: TurfOptions = {
+      stagger: 0.14,
+      ...(options.turf ?? (quality === 'balanced' ? BALANCED_TURF : {})),
+    };
     let near: Awaited<ReturnType<ModelLibrary['prepare']>>;
     let middle: typeof near;
     let far: typeof near;
@@ -1937,6 +1983,12 @@ export function createWorldgenSemanticRenderers(
           placed.traverse((part) => {
             part.castShadow = true;
             part.receiveShadow = true;
+            // A model's still water (a pool, a pond): the walker's water sampler finds it by this
+            // tag and swims or wades there, as in the terrain's own water. Tagged here, for every
+            // level of detail a streamed landmark swaps in: tagged once at placement, the closeup
+            // that replaced the skyline as a walker came near was never water to them.
+            if ((part as THREE.Mesh).isMesh && part.userData.modelWater === true)
+              tagTerrainObject('water', part);
           });
           return placed;
         };
@@ -1990,10 +2042,6 @@ export function createWorldgenSemanticRenderers(
         object.traverse((part) => {
           part.castShadow = true;
           part.receiveShadow = true;
-          // A model's still water (a pool, a pond): the walker's water sampler finds it by this tag
-          // and swims or wades there, as in the terrain's own water.
-          if ((part as THREE.Mesh).isMesh && part.userData.modelWater === true)
-            tagTerrainObject('water', part);
         });
         group.add(object);
         // Beams and glows belong to the placement, once: in the tile that holds its anchor.
@@ -2438,6 +2486,18 @@ export function createWorldgenSemanticRenderers(
             ...(options.environment !== undefined ? { environment: options.environment } : {}),
             samples: distantLookSamples,
           });
+          const run = <T>(slice: () => T): Promise<T> =>
+            context.admission
+              ? context.admission.run(slice, {
+                  signal: context.signal,
+                  label: 'distant-buildings',
+                })
+              : Promise.resolve(slice());
+          // Lit windows on the shells after dark, from each one's look: without them a city's
+          // far districts stood dark until finer tiles replaced them, festooned with lights.
+          const nightWindows = materials.nightWindows;
+          const picked = new Map<TerrainBuildingFeature, (DistantLook | undefined)[]>();
+          let walled: { mesh: THREE.Mesh; walls: readonly TerrainBuildingWalls[] } | undefined;
           // A slice of footprints per admitted job: a coarse tile's thousands, built in one go,
           // held a frame 12-19 ms.
           const shells = await createTerrainSemanticObjectSliced(
@@ -2449,17 +2509,41 @@ export function createWorldgenSemanticRenderers(
               renderTransportation: false,
               defaultBuildingHeight: 6.4,
               defaultLevelHeight: 3.2,
-              buildingColors: { ...DISTANT_BUILDING_COLORS, pick: looks },
+              buildingColors: {
+                ...DISTANT_BUILDING_COLORS,
+                pick:
+                  nightWindows === undefined
+                    ? looks
+                    : (feature, polygonIndex) => {
+                        const look = looks(feature, polygonIndex);
+                        const list = picked.get(feature) ?? [];
+                        if (list.length === 0) picked.set(feature, list);
+                        list[polygonIndex] = look;
+                        return look;
+                      },
+              },
+              ...(nightWindows !== undefined
+                ? {
+                    onBuildingWalls: (mesh: THREE.Mesh, walls: readonly TerrainBuildingWalls[]) => {
+                      walled = { mesh, walls };
+                    },
+                  }
+                : {}),
             },
-            <T>(slice: () => T): Promise<T> =>
-              context.admission
-                ? context.admission.run(slice, {
-                    signal: context.signal,
-                    label: 'distant-buildings',
-                  })
-                : Promise.resolve(slice()),
+            run,
           );
           if (shells !== undefined) group.add(shells);
+          if (shells !== undefined && walled !== undefined && nightWindows !== undefined) {
+            const { mesh, walls } = walled;
+            const steps = nightWindows.shellGeometrySteps(
+              mesh.geometry,
+              shellNightWalls(walls, (feature, i) => picked.get(feature)?.[i]),
+            );
+            let step: IteratorResult<void, THREE.BufferGeometry | undefined>;
+            do step = await run(() => steps.next());
+            while (!step.done);
+            if (step.value !== undefined) mesh.add(nightWindows.mesh(step.value));
+          }
           // Runways must remain readable from aircraft altitude, where ordinary roads are omitted.
           if (options.roads?.surfaceRenderer && mapped.transportation.some(isAeroway)) {
             const airport = await options.roads.surfaceRenderer.createTileAsync(

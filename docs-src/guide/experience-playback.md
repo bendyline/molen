@@ -51,6 +51,11 @@ frames: each read waits for the page to draw a frame, and `stableMs` counts fram
 written from the render loop cannot pass while one slow frame keeps it stale, as happens under a
 software rasterizer on a busy machine.
 
+`wait-for`, `wait-for-stable`, `screenshot` and `navigate` take a `timeoutMs`. Under a software
+rasterizer one frame of a dense scene can take seconds, and a capture waits for a fresh frame
+just as a `navigate` waits for the running page to finish the frame it is drawing before the next
+page commits. Heavy scenarios raise both above the 30 s default.
+
 The same operation is exported as `playExperience()` from `@bendyline/molen-tooling` and as the
 `play_experience` MCP tool. MCP results include the captured frames as images so an agent can run
 the complete edit → play → look → improve loop without a manual browser.

@@ -117,6 +117,32 @@ describe('bounded landmark LOD streaming', () => {
     streamer.dispose();
   });
 
+  it('retires each level it drops: the one an upgrade replaces, and the shown one on release', async () => {
+    let now = 0;
+    const retired: THREE.Object3D[] = [];
+    const load = vi.fn(async (_ref, level) => model(level.name));
+    const streamer = new StructureLodStreamer(async () => manifest(), load, {
+      clock: () => now,
+      retireObject: (object) => retired.push(object),
+    });
+    const root = streamer.instantiate(await streamer.acquire('pool'), { position: [0, 0, 0] });
+    const skyline = root.children[0];
+    now = 2000;
+    streamer.update(view);
+    await flush();
+    streamer.update(view);
+    await flush();
+    expect(root.userData.landmarkLod).toBe('closeup');
+    // The skyline left the tile: its host lists must let it go, as the tile's retirement cannot.
+    expect(retired).toEqual([skyline]);
+    const closeup = root.children[0];
+    root.userData.disposeTerrainSurfaces();
+    expect(retired).toEqual([skyline, closeup]);
+    streamer.release('pool');
+    streamer.dispose();
+    expect(retired).toHaveLength(2);
+  });
+
   it('falls back to the skyline instead of dropping a placement over the draw-call budget', async () => {
     let now = 0;
     const doc = manifest();

@@ -7,7 +7,11 @@ import {
   type TerrainLandcoverWorker,
 } from '../src/landcover-worker';
 import type { TerrainPyramidTileLayerContext } from '../src/pyramid-stream';
-import { createLandcoverMesh, createLandcoverSurface } from '../src/semantic-client';
+import {
+  createLandcoverMesh,
+  createLandcoverRasterData,
+  createLandcoverSurface,
+} from '../src/semantic-client';
 import { createEmptyTerrainSemanticTile } from '../src/semantic-types';
 import { disposeTerrainSurfaceObject } from '../src/surface-client';
 import { expectSameAttribute } from './helpers/attributes';
@@ -122,6 +126,36 @@ function worker() {
 }
 
 describe('land-cover worker', () => {
+  it('carries mapped and palette-dependent grass in unused row channels', async () => {
+    for (const [label, green, mapped] of [
+      ['meadow', 0, 1],
+      ['village_green', 0, 0.58],
+      ['scrub', 0.78, 0],
+      ['parking', 0, 0],
+      ['water', 0, 0],
+      ['golf_green', 0, 0],
+    ] as const) {
+      const { tile, context } = fixture();
+      const source = tile.landcover[0];
+      if (!source) throw Error('missing test landcover');
+      const thread = worker();
+      const bridge = createTerrainLandcoverWorkerBridge(thread.bridge);
+      const result = bridge.generate(
+        { ...tile, landcover: [{ ...source, class: label }] },
+        context,
+        {},
+      );
+      thread.run();
+      const mesh = (await result) as THREE.Mesh;
+      const row = mesh.geometry.getAttribute('agricultureRows');
+      expect(row.itemSize).toBe(4);
+      expect(row.getY(0)).toBeCloseTo(green);
+      expect(row.getZ(0)).toBe(0);
+      expect(row.getW(0)).toBeCloseTo(mapped);
+      mesh.geometry.dispose();
+      bridge.dispose();
+    }
+  });
   it('transfers the same indexed mesh as in-thread draping without detaching resident heights', async () => {
     const { tile, context } = fixture();
     const thread = worker();
@@ -161,6 +195,47 @@ describe('land-cover worker', () => {
     mesh.geometry.dispose();
     direct.geometry.dispose();
     bridge.dispose();
+  });
+
+  it('keeps crowns and unresolved roofs on a distant classified town without painting the holes', () => {
+    const { tile, context } = fixture();
+    const forest = tile.landcover[0];
+    if (!forest) throw Error('Missing test forest');
+    forest.evidence = 'classified';
+    const grid = {
+      source: 'test',
+      year: 2025,
+      columns: 2,
+      rows: 1,
+      box: [0, 0, 1, 1] as [number, number, number, number],
+    };
+    tile.canopy = { ...grid, values: [1, 0] };
+    tile.builtUp = { ...grid, values: [0, 1] };
+    const far = { ...context, pyramid: { ...context.pyramid, maxLevel: 3 } };
+    const build = (features: boolean) =>
+      createLandcoverRasterData(
+        tile,
+        far,
+        {
+          landcoverColors: { forest: '#808080' },
+          landcoverRaster: {
+            size: 32,
+            canopy: { minDepth: 3, color: '#001100' },
+            roofColor: '#ff2200',
+            features,
+          },
+        },
+        32,
+      )?.pixels as Uint8Array;
+    const raster = build(true);
+    const roofsOff = build(false);
+    const crown = (16 * 32 + 3) * 4;
+    const roof = (16 * 32 + 29) * 4;
+    expect(raster[crown]).toBeLessThan(100);
+    expect(raster[crown]).toBe(roofsOff[crown]);
+    expect(raster[roof]).toBeGreaterThan(200);
+    expect(roofsOff[roof]).toBe(128);
+    expect(raster[(14 * 32 + 14) * 4 + 3]).toBe(0);
   });
 
   it('draws a distant tile as one texture on the terrain grid, the same from a worker', async () => {

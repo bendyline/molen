@@ -174,6 +174,37 @@ describe('weather rendering', () => {
     );
     weather.dispose();
   });
+  it('switches the volume and the bound shadow field together without losing signed distances', () => {
+    const textures = new CloudTextures(new CloudNoise());
+    const weather = new WeatherVisual(weatherProfile('partly-cloudy'), {
+      textures,
+      noiseBudgetMs: Infinity,
+      quality: 'high',
+    });
+    const camera = new THREE.PerspectiveCamera(60, 1, 1, 80000);
+    weather.update(0, camera, [0, 0, 0]);
+    const bound = textures.shadow;
+    const volume = deckOf(weather).material.uniforms.cloudVolumeMarch?.value as THREE.Vector4;
+    expect(volume.y).toBeGreaterThan(0);
+    expect(bound.type).toBe(THREE.HalfFloatType);
+    expect(bound.image.data).toBe(textures.cells.mipmaps?.[2]?.data);
+    expect(
+      Array.from(bound.image.data as Uint16Array).some(
+        (v, i) => i % 4 === 0 && THREE.DataUtils.fromHalfFloat(v) < 0,
+      ),
+    ).toBe(true);
+    const version = bound.version;
+    weather.update(1, camera, [10000, 0, 10000]);
+    expect(bound.version).toBe(version);
+    weather.setData(weatherProfile('overcast'));
+    weather.update(2, camera, [10000, 0, 10000]);
+    expect(volume.y).toBe(0);
+    expect(textures.shadow).toBe(bound);
+    expect(bound.version).toBeGreaterThan(version);
+    expect(bound.image.data).toBe(textures.cells.mipmaps?.[2]?.data);
+    weather.dispose();
+    textures.dispose();
+  });
   it('builds cloud noise in slices, tiled seamlessly, with coverage meaning sky fraction', () => {
     const noise = new CloudNoise();
     let slices = 0;
