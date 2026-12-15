@@ -28,6 +28,8 @@ const WEBGPU_LEAVES = [
   'webgpu-visibility.ts',
   'webgpu-cloud-sheets.ts',
   'webgpu-cloud-volume.ts',
+  // The display-space fog blend, shared by the haze node and both cloud shaders.
+  'webgpu-display-fog.ts',
 ];
 
 function hasStaticValueImport(text: string, specifier: string): boolean {

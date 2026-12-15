@@ -28,17 +28,19 @@ import {
   type CloudUniforms,
 } from '../weather/clouds';
 import { CLOUD_WEATHER_SIZE } from '../weather/noise';
+import { displayFogInclude, displayFogInput } from './webgpu-display-fog';
 
 const waves = CONVECTION_WAVES.map(
   ([period, x, z]) => `vec2f(${(x / period).toExponential(9)},${(z / period).toExponential(9)})`,
 );
-const march = wgslFn<Record<string, Node>>(/* wgsl */ `
+const march = wgslFn<Record<string, Node>>(
+  /* wgsl */ `
 fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
     cells:texture_2d<f32>, cellSampler:sampler, shape:texture_3d<f32>, volumeSampler:sampler, detail:texture_3d<f32>,
     slab:vec4f, mapUV:vec4f, body:vec4f, column:vec4f, displacement:vec4f, dome:vec4f,
     waves:vec4f, anvil:vec4f, scatter:vec4f, lighting:vec4f, billow:vec4f, iterations:vec4f,
     detailUV:vec4f, path:vec4f, sun:vec4f, sunColor:vec3f, ambientTop:vec3f, ambientBottom:vec3f,
-    phase:vec4f, fog:vec4f, fogColor:vec4f, haze:vec4f) -> vec4f {
+    phase:vec4f, fog:vec4f, fogColor:vec4f, haze:vec4f, display:vec2f) -> vec4f {
   let u = CloudField(slab, mapUV, body, column, displacement, dome, anvil, billow, detailUV);
   let t0 = length(proxy - ro);
   let rd = (proxy - ro) / max(t0, 0.00001);
@@ -233,7 +235,7 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
   let peak = max(radiance.r,max(radiance.g,radiance.b));
   let excess = max(0.0,peak-0.6);
   let scale = 1.0-(excess*excess)/((0.85+excess)*max(peak,0.001));
-  // WebGPU fog mixes scene-linear radiance at the first cloud, before tone mapping.
+  // Haze at the first cloud, blended as WebGL blends it, after tone mapping (webgpu-display-fog.ts).
   let distance = entry*mix(1.0,0.35,smoothstep(0.05,0.5,abs(rd.y)));
   var fogged = 0.0;
   if (fog.w>1.5) { fogged = 1.0-exp(-fog.z*fog.z*distance*distance); }
@@ -245,7 +247,7 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
     if (abs(end-start)>=1e-4) { integral = (integral-exp(-end))/(end-start); }
     fogged = max(fogged,1.0-exp(-haze.x*entry*integral));
   }
-  return vec4f(mix(radiance*scale,fogColor.xyz,fogged),alpha*(1.0-fogged*fogColor.w));
+  return vec4f(molenDisplayFog(radiance*scale,fogColor.xyz,fogged,vec3f(1.0),display),alpha*(1.0-fogged*fogColor.w));
 }
 
 struct CloudField {
@@ -299,7 +301,9 @@ fn cloudSurface(p:vec3f,q:vec4f,wide:f32,soften:f32,t:f32,wisps:bool,
   }
   return vec2f(surface,n);
 }
-`);
+`,
+  [displayFogInclude],
+);
 
 export function cloudVolume(u: CloudUniforms, t: CloudTextures): Node<'vec4'> {
   const cells = texture(t.cells);
@@ -336,5 +340,6 @@ export function cloudVolume(u: CloudUniforms, t: CloudTextures): Node<'vec4'> {
     fog: uniform(u.fog),
     fogColor: uniform(u.fogColor),
     haze: uniform(u.haze),
+    display: displayFogInput,
   }) as Node<'vec4'>;
 }

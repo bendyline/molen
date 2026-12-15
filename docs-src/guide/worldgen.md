@@ -209,6 +209,16 @@ known by from a distance, in the style's own wall and roof materials: a square t
 a `minaret` at a corner, or a stepped `shikhara`. A crown is sized from the footprint, stands
 inside it, and is omitted on one narrower than 3.5 m.
 
+A request's `stack` says where it stands among mapped parts stacked on one another, as a tower's
+stages are. A `capped` stage has another standing on it: it ends in a plain deck, with no roof of
+its own, parapet or rooftop. A `tower` stage has tiers of small plain openings (punched, at most
+1.1 m by 2.6 m) in place of a storey's windows, and no storefront. `spire` gives the top stage a
+pointed roof over its whole outline, rising the given share of the stage's height: a spire, a
+belfry's low pyramid or a minaret's cone, which takes the mapped top. A request's
+`materialIdentity` seeds its wall, roof, trim and window materials and their tints in place of its
+own identity and street, so buildings that give the same value are built of one brick and one
+roofing. A stage standing on another (a `minHeight` above zero) has no plinth band.
+
 `props` attach pack or builtin models: `roof-ridge` walks the ridge of the dominant wing
 (chimneys), `roof-flat` fills a flat roof with `margin` from every edge (rooftop units),
 `roof-edge` lines the outer edges at the parapet (canales), and `ground-any` sets models on the
@@ -452,6 +462,30 @@ ends no higher) leaves the ground they share to that part and is generated as wh
 it. Of two parts spanning the same heights, the same one keeps the shared ground in every tile.
 Parts and outlines without a mapped height are left as mapped.
 
+An outline whose ground is three quarters its parts (counting the parts lying mostly in it, adopted
+or reaching past it) is all parts. It leaves every one of them its ground, lower ones too, and what
+it keeps round them stands no taller than the lowest of them, under their labels when it has none
+of its own. The Westerkerk's outline (35.2 m, untyped) and its parts were drawn on different nodes:
+the 15 m hall reached a few meters past the outline, so the outline did not take it, and what the
+outline kept round the tall nave stood as a 35 m block of flats over the hall's aisles.
+
+Once every piece has its request, the pieces that are one building are joined (`building-stacks.ts`).
+A raised part rests on another when its base meets the other's top (within 1.5 m) and the two
+share at least half of the smaller one's plan. That holds for a stage set back inside the one
+below, and for one reaching past it: a water tower's tank on its shaft, or the Hawaii State
+Capitol's slab over its office block, chambers and columns. Each set of pieces resting on one
+another is one stack. Its stages share the materials and street of its largest piece on the lowest
+ground. A stage the stages resting on it cover by at least 30% is `capped`, and a stack slender
+enough to be a shaft (below) is a `tower`. Stages the map does not type take the type and style of
+the first stage that has one. A part typed only as what it is (`roof`, `balcony`, `column` and the
+like) never gives its type to the rest. Where no stage is typed, every stage takes the style of
+the largest by volume: the style rules choose by each stage's own size, and gave the Capitol's
+stages three styles and three wall materials. A tower the map does not type at all
+(`building:part=yes`) standing against a place of worship is that place's tower, in its labels and
+style. The Westertoren is five such stages against the Westerkerk. The Oude Kerk's tower is a square
+base to 30 m under two octagons, to 40 m and to 58 m. Generated one by one, each stage was a
+building of its own: its own roof, plinth band, brick and house windows.
+
 Stock Protomaps buildings should be extracted through zoom 15. At zoom 14 and below the
 basemap merges footprints and rounds heights; zoom 15 retains individual features and the
 available unrounded heights. The adapter consumes height, minimum height, and building parts.
@@ -553,7 +587,8 @@ tower style) standing 20 m or more and five and a half times its footprint's sid
 tower, a tower house, a minaret, a chimney or a lighthouse does. It is drawn with a tier of
 openings every 11 m in its region's masonry. Divided into storeys, the Torre del Mangia (102 m
 on 21 m²) was 29 floors of flats. A slender part of a larger tower is that tower's and keeps
-its storeys, and so does a building whose levels the map counts.
+its storeys, and so does a building whose levels the map counts. A stack of stages is tested as
+one shaft, from its top down to the base stage's plan.
 
 A place of worship takes its region's `worship` style and a crown from its religion, which the
 basemap carries as the POI's `kind_detail`: `worshipCrowns(religion, regionId, areaM2)` returns a
@@ -562,6 +597,18 @@ and a minaret for a mosque, a stepped tower for a Hindu or Jain temple, and noth
 traditions told by their roof and walls alone. A footprint from 25 m² is recognized when it
 carries the POI's id or holds its point alone; a hall up to 3,000 m² when the point is the only
 business in it. These are the commonest forms for a region, not a record of the building.
+
+The pieces of one place of worship are one building: those that touch, each labelled one by a POI
+or by the basemap's building kind (`church`, `mosque`, `temple` and the other `worship` classes),
+take the largest one's style, materials and street. A mapped tower among them carries the crown
+its use would have generated. That tower is a shaft, or a nearly square piece (no more oblong than
+about 2:1) rising higher than the largest one, at least two and a half times its plan's side.
+Its top stage gets a spire, a belfry's cap or a minaret's cone, by the same tradition and region
+as `worshipCrowns` (`towerSpireShare`), and no spire, belfry or minaret crown is generated beside
+it. A domed tradition's tower keeps its style's roof. A spire takes at most three fifths of a top
+stage and two fifths of a tower of one piece. The regional `worship` styles have no floors. A
+hall's storey is 9.5 to 11 m with one window to a bay, 5.5 to 7 m tall and 1.8 to 2.4 m up, so a
+church is a tier of tall lights, two where it rises to a clerestory, not four floors of flats.
 
 ### Inferred buildings where outlines are missing
 
@@ -1139,7 +1186,8 @@ changes and disposing when the entity goes away.
 - Party walls are found between separately mapped footprints. A terrace mapped as one long
   outline is still one building under one roof.
 - Crowns are five forms, placed by rule (a tower at one end, a dome over the middle), not where
-  the real building has them.
+  the real building has them, unless the map has the tower. A mapped tower's spire is one plain
+  pyramid over its top stage's outline, with no lantern, clock or openwork.
 - Tower tops are four forms chosen by seed and height, not the real building's crown, and
   setbacks follow the style, not the building's mapped stages. A cut piece at a tile edge gets
   neither, so a tower split by a tile seam keeps a plain roof.

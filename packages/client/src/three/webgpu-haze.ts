@@ -5,9 +5,9 @@ import {
   dot,
   exp,
   Fn,
-  fog,
   max,
   min,
+  output,
   positionView,
   renderGroup,
   select,
@@ -19,6 +19,7 @@ import {
 } from 'three/tsl';
 import type { Node } from 'three/webgpu';
 import type { HazeUniforms } from './haze';
+import { displayFogBlend, displayFogInput } from './webgpu-display-fog';
 
 type F = Node<'float'>;
 type V4 = Node<'vec4'>;
@@ -37,8 +38,9 @@ export function aerialExtinction(haze: V4, distance: F, rise: F): F {
   return exp(haze.x.mul(distance).mul(column).negate()).oneMinus();
 }
 
-/** Three applies scene fog before tone mapping on WebGPU. Keep the scene-linear horizon and
- * share render-group uniforms across materials, including objects in a replayed bundle. */
+/** Three applies scene fog before tone mapping on WebGPU: the haze blends display colors as
+ * WebGL's does (webgpu-display-fog.ts), from the scene-linear horizon. Render-group uniforms are
+ * shared across materials, including objects in a replayed bundle. */
 export function createWebGpuHaze(scene: THREE.Scene, u: HazeUniforms): () => void {
   const haze = uniform(u.molenHaze.value).setGroup(renderGroup);
   const sun = uniform(u.molenHazeSun.value).setGroup(renderGroup);
@@ -73,7 +75,14 @@ export function createWebGpuHaze(scene: THREE.Scene, u: HazeUniforms): () => voi
     const factor = max(base, aerialExtinction(haze, distance, ray.y));
     const toward = max(dot(ray.xz.div(max(ray.xz.length(), 1e-4)), sun.xz), 0);
     const warm = sun.w.mul(toward).mul(toward).mul(haze.w);
-    return fog(color.rgb.mul(vec3(1, 1, 1).add(vec3(0.1, 0.02, -0.14).mul(warm))), factor);
+    const blended = displayFogBlend({
+      surface: output.rgb,
+      fogColor: color.rgb,
+      factor,
+      tint: vec3(1, 1, 1).add(vec3(0.1, 0.02, -0.14).mul(warm)),
+      display: displayFogInput,
+    }) as Node<'vec3'>;
+    return vec4(blended, output.a);
   })();
   return () => {
     if (scene.fogNode && scene.fogNode !== node) return;

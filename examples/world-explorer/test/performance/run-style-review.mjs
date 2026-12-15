@@ -49,7 +49,16 @@ const frames = new Map();
 const browser = await chromium.launch({
   channel: 'chrome',
   headless: true,
-  args: ['--enable-unsafe-webgpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'],
+  // Hardware ANGLE for the platform: D3D11 on Windows, Metal on macOS, the default elsewhere.
+  args: [
+    '--enable-unsafe-webgpu',
+    '--ignore-gpu-blocklist',
+    ...(process.platform === 'win32'
+      ? ['--use-angle=d3d11']
+      : process.platform === 'darwin'
+        ? ['--use-angle=metal']
+        : []),
+  ],
 });
 try {
   await server.listen();
@@ -191,11 +200,24 @@ try {
         { name, y, pitch, quality },
       );
       if (backend === 'webgpu' && name === 'side' && process.argv.includes('--compute')) {
-        const { times, full, half } = await page.evaluate(compareCloudCompute);
-        await writeFile(resolve(output, 'full.png'), Buffer.from(full, 'base64'));
-        await writeFile(resolve(output, 'half.png'), Buffer.from(half, 'base64'));
-        await writeFile(resolve(output, 'times.json'), JSON.stringify(times));
-        console.log('Compute trial', times);
+        const trial = await page.evaluate(compareCloudCompute);
+        for (const name of ['reference', 'full', 'half'])
+          await writeFile(resolve(output, `${name}.png`), Buffer.from(trial[name], 'base64'));
+        const adapter = await page.evaluate(() => {
+          const info = window.r.three.backend.device.adapterInfo;
+          return info ? `${info.vendor} ${info.architecture} ${info.description}`.trim() : '';
+        });
+        const { times, quality } = trial;
+        await writeFile(
+          resolve(output, 'compute.json'),
+          JSON.stringify({ adapter, times, quality }, null, 2),
+        );
+        console.log('Compute trial', adapter, JSON.stringify(times));
+        for (const [flight, methods] of Object.entries(quality))
+          for (const [method, { sky, edges }] of Object.entries(methods))
+            console.log(
+              `  ${flight} ${method}: sky ${sky.mean.toFixed(2)} (${(sky.over8 * 100).toFixed(2)}% over 8), edges ${edges.mean.toFixed(2)} (${(edges.over8 * 100).toFixed(2)}% over 8)`,
+            );
       }
       const image = PNG.sync.read(
         await page.screenshot({ path: resolve(output, `${backend}-${name}.png`) }),

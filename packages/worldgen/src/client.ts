@@ -83,11 +83,13 @@ export {
   NIGHT_CELL_ATTRIBUTE,
   NIGHT_PANE_ATTRIBUTE,
   NIGHT_TINT_ATTRIBUTE,
+  type NightShellWalls,
   type NightWindowGeometryOptions,
   NightWindowLighting,
   type NightWindowRange,
   nightCellKey,
   nightPaneSeed,
+  nightShellShare,
   nightWindowHash,
 } from './client/night-windows';
 export { createPlantGeometry, createPlantModel, type PlantModel } from './client/plant-geometry';

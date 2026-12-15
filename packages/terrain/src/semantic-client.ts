@@ -766,6 +766,18 @@ export interface TerrainWaterFeatureStyle {
   hidePolygons?: boolean;
 }
 
+/**
+ * One footprint's walls in a tile's plain building mesh (`TerrainSemanticMeshOptions.onBuildingWalls`):
+ * the mesh's vertices from `start`, `count` of them, three a triangle and unindexed. Their UVs
+ * are meters along the footprint's rings (continuing round each corner) and up from its floor.
+ */
+export interface TerrainBuildingWalls {
+  feature: TerrainBuildingFeature;
+  polygonIndex: number;
+  start: number;
+  count: number;
+}
+
 export interface TerrainSemanticMeshOptions {
   /** Shared controller for live style changes across resident tiles. */
   surfaceRenderer?: TerrainSurfaceRenderer;
@@ -829,6 +841,13 @@ export interface TerrainSemanticMeshOptions {
       | { roof: readonly [number, number, number]; wall: readonly [number, number, number] }
       | undefined;
   };
+  /**
+   * Told of every footprint's walls once the plain building extrusions are built: the
+   * `semantic:buildings` mesh, before it joins the tile, and where in it each footprint's walls
+   * are (`TerrainBuildingWalls`). A host lays faces of its own over them: worldgen-earth lights
+   * the windows of distant shells at night.
+   */
+  onBuildingWalls?: (mesh: THREE.Mesh, walls: readonly TerrainBuildingWalls[]) => void;
   waterOffset?: number;
   /** Supply consistent water levels across tiles and control duplicate waterway ribbons. */
   waterFeatureStyle?: (
@@ -1680,6 +1699,7 @@ function* buildingMeshSteps(
 ): Generator<void, THREE.Mesh | undefined> {
   const palette = options.buildingColors;
   const size = context.tileSize;
+  const walls: TerrainBuildingWalls[] | undefined = options.onBuildingWalls ? [] : undefined;
   // Written straight into typed arrays, grown by doubling: number arrays, and their copies into
   // attributes, were most of the garbage a coarse tile's shells made. The working arrays are
   // scratch (scratch.ts), given back once the exact-size attributes are copied out: this runs on
@@ -1800,6 +1820,7 @@ function* buildingMeshSteps(
           for (const q of [pa, pb, pc]) vertex(q.x, y, q.y, 0, up ? 1 : -1, 0, q.x, -q.y, roof);
         }
       }
+      const wallStart = count;
       for (const [index, ring] of plan.entries()) {
         let area = 0;
         for (let i = 0; i < ring.length; i++) {
@@ -1834,6 +1855,8 @@ function* buildingMeshSteps(
           along += length;
         }
       }
+      if (walls !== undefined && count > wallStart)
+        walls.push({ feature, polygonIndex, start: wallStart, count: count - wallStart });
     }
   }
   const release = (): void => {
@@ -1862,6 +1885,7 @@ function* buildingMeshSteps(
   );
   mesh.name = 'semantic:buildings';
   mesh.userData.terrainOwnedGeometry = true;
+  if (walls !== undefined && walls.length > 0) options.onBuildingWalls?.(mesh, walls);
   return mesh;
 }
 

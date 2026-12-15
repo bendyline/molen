@@ -94,6 +94,23 @@ describe('distant building looks', () => {
     expect(covered('molen.worldgen.use.apartment_tower')).toBeLessThan(0.45);
   });
 
+  it("carries the recipe's glass, bays and storeys for a shell's windows at night", () => {
+    for (const id of ['molen.worldgen.use.office_block', 'molen.worldgen.use.apartment_tower']) {
+      const recipe = resolveBuildingRecipe(
+        style(id),
+        identity,
+        TOWER,
+        analyzeFootprint(TOWER.outline),
+        0,
+      );
+      expect(distantBuildingLook(style(id), identity, TOWER).windows).toEqual({
+        glazing: glazingFraction(recipe),
+        bay: recipe.bayWidth,
+        floor: recipe.floorHeight,
+      });
+    }
+  });
+
   it('draws a glass office block in its glass tint and darker than its pale concrete', () => {
     const office = style('molen.worldgen.use.office_block');
     const look = distantBuildingLook(office, identity, TOWER);

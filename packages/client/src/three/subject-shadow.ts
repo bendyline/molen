@@ -269,14 +269,18 @@ export class SubjectShadow {
   private draws = 0;
   private drawnRadius = 0;
 
-  constructor(renderer: THREE.WebGLRenderer) {
+  /** `renderer`: wrap its shadow pass now; without one, `install` does it later. */
+  constructor(renderer?: THREE.WebGLRenderer) {
     this.light.name = 'molen:subject-shadow';
     this.light.shadow.autoUpdate = false;
     this.light.shadow.mapSize.set(MAP_SIZE, MAP_SIZE);
-    this.install(renderer);
+    if (renderer) this.install(renderer);
   }
 
-  /** Three replaces the shadow pass when a WebGL context is restored. */
+  /**
+   * Wrap `renderer`'s shadow pass, letting go of any pass wrapped before: three makes a new one
+   * when a WebGL context is restored.
+   */
   install(renderer: THREE.WebGLRenderer): void {
     this.release();
     const shadowMap = renderer.shadowMap as unknown as {

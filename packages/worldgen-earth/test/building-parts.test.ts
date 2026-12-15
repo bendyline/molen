@@ -434,4 +434,30 @@ describe('parts mapped over other parts', () => {
     expect(shared(pieces)).toBeCloseTo(0, 12);
     expect(areaOf(pieces, 169)).toBeCloseTo(0.1 * 0.2, 9);
   });
+
+  it('settles an outline that is mostly its parts: low and under their labels round them', () => {
+    // The Westerkerk: an untyped outline at 35.2 m and its parts drawn on other nodes. The hall
+    // (15 m) reaches a little past the outline, so the outline did not adopt it, and what the
+    // outline kept round the nave alone stood as a 35 m block over the hall's aisles.
+    const outline: TerrainBuildingFeature = {
+      id: 180,
+      class: 'building',
+      height: 35.2,
+      polygons: [{ outer: rect(0.1, 0.1, 0.5, 0.3) }],
+    };
+    const hall = { ...part(181, rect(0.1, 0.09, 0.45, 0.3), 15), subclass: 'church' };
+    const nave = { ...part(182, rect(0.15, 0.15, 0.4, 0.25), 34), subclass: 'church' };
+    const pieces = buildingPieces([outline, hall, nave]);
+    const left = pieces.filter((piece) => piece.feature.id === 180);
+    expect(areaOf(pieces, 180)).toBeCloseTo(0.05 * 0.2, 9);
+    expect(left.map((piece) => [piece.ceiling, piece.labels])).toEqual([[15, ['church']]]);
+    expect(shared(pieces)).toBeCloseTo(0, 12);
+    // Parts that take less of it leave the outline its height, its labels and their ground.
+    const wing = { ...part(183, rect(0.1, 0.09, 0.3, 0.3), 15), subclass: 'church' };
+    const partly = buildingPieces([outline, wing]).filter((piece) => piece.feature.id === 180);
+    expect(partly.map((piece) => [piece.ceiling, piece.labels])).toEqual([
+      [undefined, ['building']],
+    ]);
+    expect(areaOf(buildingPieces([outline, wing]), 180)).toBeCloseTo(0.08, 9);
+  });
 });

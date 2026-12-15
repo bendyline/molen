@@ -102,16 +102,27 @@ export type RendererBackend = 'webgl' | 'webgpu';
 export type RendererBackendPreference = 'auto' | RendererBackend;
 export type ThreeRenderer = THREE.WebGLRenderer | WebGPURenderer;
 
-/** The backend's cloud deck material and lit-shader cloud shadows (WebGPU: webgpu-clouds.ts). */
-interface CloudBackend {
-  sheet?: SheetMaterialFactory;
-  material(uniforms: CloudUniforms, textures: CloudTextures): THREE.Material;
-  installShadows(uniforms: CloudShadowUniforms): void;
-  /** Lying snow on marked materials (WebGPU: webgpu-snow-cover.ts). */
+/**
+ * What WebGPU builds as node materials and nodes where WebGL hooks its GLSL programs: the cloud
+ * deck and sheets, and the effects every lit material takes. Loaded with the WebGPU backend only;
+ * WebGL's halves are clouds.ts, cloud-sheets.ts, cloud-shadows.ts, snow-cover.ts, lamp-field.ts,
+ * lod-fade.ts and haze.ts.
+ */
+interface WebGpuMaterialHooks {
+  /** The cloud deck (webgpu-clouds.ts). */
+  cloudMaterial(uniforms: CloudUniforms, textures: CloudTextures): THREE.Material;
+  /** The middle and high cloud sheets (webgpu-cloud-sheets.ts). */
+  sheetMaterial: SheetMaterialFactory;
+  /** Cloud shadows on every lit material (webgpu-clouds.ts). */
+  installCloudShadows(uniforms: CloudShadowUniforms): void;
+  /** Lying snow on marked materials (webgpu-snow-cover.ts). */
   installSnowCover(uniforms: SnowCoverUniforms): void;
-  /** Street lamps and beams on every lit material (WebGPU: webgpu-lamp-field.ts). */
-  installLampField?(field: LampField, scene: THREE.Scene): void;
-  lodMask?: LodMaskFactory;
+  /** Street lamps and beams on every lit material (webgpu-lamp-field.ts). */
+  installLampField(field: LampField, scene: THREE.Scene): void;
+  /** Aerial perspective as the scene's fog node; returns the per-frame update (webgpu-haze.ts). */
+  installHaze(scene: THREE.Scene, uniforms: HazeUniforms): () => void;
+  /** Screen-door masks for fading levels of detail (webgpu-driver.ts). */
+  lodMask: LodMaskFactory;
 }
 
 interface InitializedRenderer {
@@ -121,8 +132,7 @@ interface InitializedRenderer {
   reflectionFilter?: SkyReflectionFilter;
   /** Makes the reflection probe's backend half when a subject first needs it (WebGPU). */
   reflectionProbe?: () => ReflectionProbeDriver;
-  clouds?: CloudBackend;
-  createHaze?: (scene: THREE.Scene, uniforms: HazeUniforms) => () => void;
+  materialHooks?: WebGpuMaterialHooks;
   /** The WebGPU adapter is a fallback (software) adapter; see Renderer.softwareRasterizer. */
   softwareAdapter?: boolean;
 }
@@ -561,7 +571,7 @@ export class Renderer {
   private readonly snowCover: SnowCoverUniforms = createSnowCoverUniforms();
   /** Aerial perspective for both backends, off until `setHaze`. */
   private readonly hazeUniforms: HazeUniforms = createHazeUniforms();
-  private readonly updateWebGpuHaze?: () => void;
+  private readonly updateWebGpuHaze: (() => void) | undefined;
   private hazeSettings: Required<HazeSettings> | undefined;
   private readonly hazeSun = new THREE.Vector3();
   /** The camera lens (lens.ts): its settings, this frame's focus, and its GL objects. */
@@ -584,7 +594,8 @@ export class Renderer {
    * every night-lit material to share. A host writes it once a frame with `setNight`.
    */
   readonly night: NightUniforms = createNightUniforms();
-  private readonly cloudBackend: CloudBackend | undefined;
+  /** WebGPU's node-material halves of the effects WebGL hooks into its shaders. */
+  private readonly materialHooks: WebGpuMaterialHooks | undefined;
   private releaseCloudShadows: (() => void) | undefined;
   private cloudQualityLevel: CloudQuality = 'medium';
   private cloudShadowMapVersion = -1;
@@ -1103,8 +1114,12 @@ export class Renderer {
             textures: this.cloudTextures,
             quality: this.cloudQualityLevel,
             backend: this.backend,
-            ...(this.cloudBackend ? { createCloudMaterial: this.cloudBackend.material } : {}),
-            ...(this.cloudBackend?.sheet ? { createSheetMaterial: this.cloudBackend.sheet } : {}),
+            ...(this.materialHooks
+              ? {
+                  createCloudMaterial: this.materialHooks.cloudMaterial,
+                  createSheetMaterial: this.materialHooks.sheetMaterial,
+                }
+              : {}),
           })
         : undefined;
       this.activeWeather?.dispose();
@@ -1212,18 +1227,19 @@ export class Renderer {
         const clouds = await import('./webgpu-clouds');
         const snow = await import('./webgpu-snow-cover');
         const lamps = await import('./webgpu-lamp-field');
+        const haze = await import('./webgpu-haze');
         return new Renderer(opts, {
           three,
           backend: 'webgpu',
           softwareAdapter: softwareAdapter(adapter),
-          createHaze: (await import('./webgpu-haze')).createWebGpuHaze,
-          clouds: {
-            lodMask: createLodMask,
-            material: clouds.createWebGpuCloudMaterial,
-            sheet: clouds.createWebGpuSheetMaterial,
-            installShadows: (uniforms) => clouds.installWebGpuCloudShadows(three, uniforms),
+          materialHooks: {
+            cloudMaterial: clouds.createWebGpuCloudMaterial,
+            sheetMaterial: clouds.createWebGpuSheetMaterial,
+            installCloudShadows: (uniforms) => clouds.installWebGpuCloudShadows(three, uniforms),
             installSnowCover: (uniforms) => snow.installWebGpuSnowCover(three, uniforms),
             installLampField: (field, scene) => lamps.installWebGpuLampField(three, field, scene),
+            installHaze: haze.createWebGpuHaze,
+            lodMask: createLodMask,
           },
           ...(optimizer ? { optimizer } : {}),
           ...(opts.reflections === true
@@ -1280,7 +1296,7 @@ export class Renderer {
     this.backend = initialized?.backend ?? 'webgl';
     if (this.backend === 'webgpu') this.software = initialized?.softwareAdapter === true;
     this.optimizer = initialized?.optimizer;
-    this.cloudBackend = initialized?.clouds;
+    this.materialHooks = initialized?.materialHooks;
     if (initialized?.three !== undefined) this.three = initialized.three;
     else {
       const webgl = createWebGlRenderer({
@@ -1301,31 +1317,23 @@ export class Renderer {
     // arrives (setWeather), and until then pay for a uniform test.
     this.cullGroups = opts.cullRenderGroups !== false;
     this.holdShadows = opts.holdShadows !== false;
-    if (this.cloudBackend) {
-      this.cloudBackend.installShadows(this.cloudShadows);
-      this.cloudBackend.installSnowCover(this.snowCover);
+    if (this.materialHooks) {
+      this.materialHooks.installCloudShadows(this.cloudShadows);
+      this.materialHooks.installSnowCover(this.snowCover);
     } else {
-      // Innermost on the shadow pass: the subject's map is drawn from its own root, which the
-      // pruning of render groups has no part in.
-      const subject = new SubjectShadow(this.three as THREE.WebGLRenderer);
-      this.subjectShadow = subject;
-      // Before the far shadow wraps the same pass, so that its own drawing comes through here.
-      if (this.cullGroups) this.installShadowCulling(this.three as THREE.WebGLRenderer);
-      const far = new FarShadow(this.three as THREE.WebGLRenderer);
-      this.farShadow = far;
       const gl = this.three as THREE.WebGLRenderer;
-      let installed = gl.shadowMap;
+      const subject = new SubjectShadow();
+      const far = new FarShadow();
+      this.subjectShadow = subject;
+      this.farShadow = far;
+      this.wrapShadowPass(gl, subject, far);
+      let wrapped = gl.shadowMap;
       const restore = (): void => {
-        // Three creates a fresh pass on restoration. Wrap it in the same order as at
-        // startup. Cached render targets no longer contain the sky or shadow depths.
-        if (installed !== gl.shadowMap) {
-          installed = gl.shadowMap;
-          subject.install(gl);
-          if (this.cullGroups) {
-            this.releaseShadowCulling?.();
-            this.installShadowCulling(gl);
-          }
-          far.install(gl);
+        // Three makes a new shadow pass on restoration: wrap it as at startup. Cached render
+        // targets no longer hold the sky or the shadow depths.
+        if (wrapped !== gl.shadowMap) {
+          wrapped = gl.shadowMap;
+          this.wrapShadowPass(gl, subject, far);
         }
         for (const light of this.sunLights()) if (light.castShadow) light.shadow.needsUpdate = true;
         this.reflections?.invalidate();
@@ -1361,13 +1369,12 @@ export class Renderer {
     this.three.setClearColor(this.defaultClearColor, 1);
 
     this.scene = new THREE.Scene();
-    if (initialized?.createHaze)
-      this.updateWebGpuHaze = initialized.createHaze(this.scene, this.hazeUniforms);
+    this.updateWebGpuHaze = this.materialHooks?.installHaze(this.scene, this.hazeUniforms);
     // The scene never moves. Left to recompose each frame, it would mark itself dirty and force
     // every descendant's world matrix to recompute, static world included.
     this.scene.matrixAutoUpdate = false;
     // WebGPU: the lamp field's stand-in light (WebGL reads it through the lit-shader hook above).
-    this.cloudBackend?.installLampField?.(this.lampField, this.scene);
+    this.materialHooks?.installLampField(this.lampField, this.scene);
     this.reflections =
       opts.reflections === true
         ? new SkyReflections(
@@ -1533,11 +1540,19 @@ export class Renderer {
   }
 
   private applyWorldOrigin(origin: Vec3): void {
+    const previous = this.worldOrigin;
     this.worldOrigin = [...origin];
     this.worldRoot.position.set(-origin[0], -origin[1], -origin[2]);
     this.worldRoot.updateMatrix();
     // Every kept draw list places its draws by the old origin.
     this.drawLists?.reset();
+    // The subject's surroundings stand where they did: its reflection map stays good. Earth moves
+    // its origin a kilometre at a time, past the probe's range, which read it as a jump.
+    this.reflectionProbe?.shiftOrigin(this.worldRoot, [
+      previous[0] - origin[0],
+      previous[1] - origin[1],
+      previous[2] - origin[2],
+    ]);
   }
 
   /** Switch to a top-down orthographic camera looking straight down at a world point. */
@@ -1894,7 +1909,7 @@ export class Renderer {
    * change level, so a variant is built only once its mesh asks for it.
    */
   private prepareVariants(mesh: THREE.Mesh): void {
-    const factory = this.cloudBackend?.lodMask;
+    const factory = this.materialHooks?.lodMask;
     if (factory) {
       for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material])
         prepareLodMask(m, factory);
@@ -2801,6 +2816,21 @@ export class Renderer {
    * view tens of kilometers deep, and three walked every object of that view for it. Lights
    * other than directional ones keep every group, as before.
    */
+  /**
+   * Wrap a WebGL shadow pass none of these has wrapped yet (the renderer's first, or the one three
+   * makes when a context is restored), innermost first: the subject's map, drawn from its own
+   * root, which the pruning of render groups has no part in; then the pruning; then the far map,
+   * so that its own drawing comes through the pruning.
+   */
+  private wrapShadowPass(gl: THREE.WebGLRenderer, subject: SubjectShadow, far: FarShadow): void {
+    subject.install(gl);
+    if (this.cullGroups) {
+      this.releaseShadowCulling?.();
+      this.installShadowCulling(gl);
+    }
+    far.install(gl);
+  }
+
   private installShadowCulling(renderer: THREE.WebGLRenderer): void {
     const shadowMap = renderer.shadowMap as unknown as {
       render(lights: THREE.Light[], scene: THREE.Object3D, camera: THREE.Camera): void;

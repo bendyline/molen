@@ -746,6 +746,11 @@ export {
   type EarthVehiclesOptions,
 } from './client/vehicles';
 export {
+  EarthViewEffects,
+  type EarthViewEffectsOptions,
+  type EarthWakeTarget,
+} from './client/view-effects';
+export {
   type EarthViewInsets,
   type EarthViewInsetsOptions,
   viewInsetShift,

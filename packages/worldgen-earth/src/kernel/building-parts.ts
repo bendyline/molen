@@ -29,6 +29,12 @@
  * share to that part and keeps what lies outside it, as a `remainder` of its own
  * (`cutCoveredPieces`). So does an outline of unknown height, which would otherwise be drawn to a
  * guessed height through a part rising from its ground.
+ *
+ * An outline whose ground is mostly its parts (`PARTS_SHARE`, counting parts that reach past it)
+ * is all parts: it leaves every one of them its ground, a lower one's too, and what it keeps round
+ * them stands no taller than the lowest (`ceiling`), under their labels when it has none of its own
+ * (`settledOutlines`). Drawn at the outline's own height, that misfit stood as a block over the
+ * parts' low roofs.
  */
 import {
   pointInPolygon,
@@ -49,6 +55,11 @@ export interface BuildingPiece {
   remainder?: number;
   groundPolygon?: TerrainSemanticPolygon;
   labels: string[];
+  /**
+   * The most a remainder may be drawn to, in meters: what an outline mostly covered by its parts
+   * leaves round them stands no taller than the lowest of them (see the file comment).
+   */
+  ceiling?: number;
 }
 
 type Bounds = [number, number, number, number];
@@ -81,6 +92,14 @@ const GROUPING_SAMPLE_SHARE = 0.75;
  * hand's breadth in front of the covering part's, which is dropped rather than built.
  */
 const SLIVER_SHARE = 0.05;
+/**
+ * Share of an outline's ground its parts take for it to be all parts: the parts say what stands on
+ * it, and what they leave is the outline's misfit (an outline and its parts drawn from different
+ * sources) or a low annex.
+ */
+const PARTS_SHARE = 0.75;
+/** A part with this share of its plan in an outline is one of its parts, for its height. */
+const OWN_PART_SHARE = 0.5;
 
 function coordinates(polygon: TerrainSemanticPolygon): Polygon {
   return [polygon.outer, ...(polygon.holes ?? [])];
@@ -247,12 +266,15 @@ function covers(
   piece: BuildingPiece,
   order: ReadonlyMap<BuildingPiece, number>,
   sections: ReadonlySet<TerrainBuildingFeature>,
+  settled: Settled,
 ): boolean {
   const top = mappedTop(piece.feature);
   const coverTop = mappedTop(cover.feature);
   if (coverTop === undefined) return false;
   const bottom = piece.feature.minHeight ?? 0;
   const coverBottom = cover.feature.minHeight ?? 0;
+  // An outline that is all parts leaves every part its ground, a lower one's too.
+  if (!isPart(piece) && settlementOf(settled, piece) !== undefined) return coverBottom <= bottom;
   // An outline of unknown height would be drawn to a guessed one: a part rising from its ground
   // says what stands there. A part of unknown height that is no section is left as mapped.
   if (top === undefined)
@@ -286,6 +308,7 @@ function cutCoveredPieces(
   pieces: BuildingPiece[],
   order: ReadonlyMap<BuildingPiece, number>,
   sections: ReadonlySet<TerrainBuildingFeature>,
+  settled: Settled,
 ): BuildingPiece[] {
   const measured = (piece: BuildingPiece) =>
     !isMapOverrideFeature(piece.feature) && mappedTop(piece.feature) !== undefined;
@@ -309,7 +332,7 @@ function cutCoveredPieces(
       (other) =>
         other.piece !== item.piece &&
         boundsOverlapArea(other.bounds, item.bounds) > 0 &&
-        covers(other.piece, item.piece, order, sections),
+        covers(other.piece, item.piece, order, sections, settled),
     );
     if (covering.length === 0) continue;
     // A malformed polygon must not discard the piece.
@@ -353,6 +376,98 @@ function cutCoveredPieces(
     next.set(piece.polygonIndex, remainder + 1);
     return remainder === piece.remainder ? piece : { ...piece, remainder };
   });
+}
+
+/** What an outline that is all parts keeps: how tall it stands at most, and the parts' labels. */
+interface Settlement {
+  ceiling: number;
+  labels: string[];
+}
+
+/** Outlines that are all parts, by feature and polygon. */
+type Settled = ReadonlyMap<TerrainBuildingFeature, ReadonlyMap<number, Settlement>>;
+
+function settlementOf(settled: Settled, piece: BuildingPiece): Settlement | undefined {
+  return settled.get(piece.feature)?.get(piece.polygonIndex);
+}
+
+/**
+ * The outlines on the ground whose parts take `PARTS_SHARE` of their ground, by the parts lying
+ * mostly in them (adopted or reaching past them): what those leave stands no taller than the
+ * lowest of them, under their labels when the outline has none of its own. The Westerkerk's
+ * outline (35.2 m, untyped) and its parts (a 15 m hall reaching a few meters past it, the nave
+ * and transepts to 34 m) were drawn on different nodes: the hall was no part of it, and what the
+ * outline kept round the tall parts stood as a 35 m block over the hall's aisles.
+ */
+function settledOutlines(pieces: readonly BuildingPiece[]): Settled {
+  const parts = pieces
+    .filter(
+      (piece) =>
+        isPart(piece) &&
+        !isRaised(piece.feature) &&
+        !isMapOverrideFeature(piece.feature) &&
+        mappedTop(piece.feature) !== undefined,
+    )
+    .map(footprint);
+  const settled = new Map<TerrainBuildingFeature, Map<number, Settlement>>();
+  if (parts.length === 0) return settled;
+  const near = boundsGrid(parts);
+  for (const piece of pieces) {
+    const { feature } = piece;
+    if (
+      isPart(piece) ||
+      isRaised(feature) ||
+      isMapOverrideFeature(feature) ||
+      feature.tags?.['molen:inferred'] !== undefined
+    )
+      continue;
+    const outline = footprint(piece);
+    // Bounds first: they overstate what lies in the outline, so too little there is too little.
+    const candidates = near(outline.bounds).filter(
+      (part) => boundsOverlapArea(part.bounds, outline.bounds) >= part.area * OWN_PART_SHARE,
+    );
+    if (candidates.reduce((sum, part) => sum + part.area, 0) < outline.area * PARTS_SHARE) continue;
+    const own: { part: Footprint; overlap: number }[] = [];
+    for (const part of candidates) {
+      const overlap = overlapArea(part.piece.polygon, piece.polygon);
+      if (overlap !== undefined && overlap >= part.area * OWN_PART_SHARE)
+        own.push({ part, overlap });
+    }
+    if (own.reduce((sum, { overlap }) => sum + overlap, 0) < outline.area * PARTS_SHARE) continue;
+    // Parts overlap one another: what they take together is the share that counts.
+    let taken: number;
+    try {
+      taken = polygonClipping
+        .intersection(
+          coordinates(piece.polygon),
+          polygonClipping.union(
+            ...(own.map(({ part }) => coordinates(part.piece.polygon)) as [Polygon, ...Polygon[]]),
+          ),
+        )
+        .reduce((sum, polygon) => sum + polygonArea(semantic(polygon)), 0);
+    } catch {
+      continue;
+    }
+    if (taken < outline.area * PARTS_SHARE) continue;
+    let ceiling = Number.POSITIVE_INFINITY;
+    let widest = own[0];
+    for (const entry of own) {
+      ceiling = Math.min(ceiling, mappedTop(entry.part.piece.feature) ?? ceiling);
+      if (widest === undefined || entry.overlap > widest.overlap) widest = entry;
+    }
+    const top = mappedTop(feature);
+    const labels =
+      piece.labels.length === 1 && piece.labels[0] === 'building' && widest !== undefined
+        ? widest.part.piece.labels
+        : piece.labels;
+    const polygons = settled.get(feature) ?? new Map<number, Settlement>();
+    polygons.set(piece.polygonIndex, {
+      ceiling: top !== undefined ? Math.min(top, ceiling) : ceiling,
+      labels,
+    });
+    settled.set(feature, polygons);
+  }
+  return settled;
 }
 
 function difference(
@@ -611,5 +726,12 @@ export function buildingPieces(features: readonly TerrainBuildingFeature[]): Bui
   const sections = new Set(
     [...partsOf.keys()].filter((holder) => isPart(holder)).map((holder) => holder.feature),
   );
-  return cutCoveredPieces(reconciled, order, sections);
+  const settled = settledOutlines(pieces);
+  const cut = cutCoveredPieces(reconciled, order, sections, settled);
+  if (settled.size === 0) return cut;
+  return cut.map((piece) => {
+    const settlement = isPart(piece) ? undefined : settlementOf(settled, piece);
+    if (settlement === undefined) return piece;
+    return { ...piece, labels: settlement.labels, ceiling: settlement.ceiling };
+  });
 }

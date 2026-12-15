@@ -1,4 +1,5 @@
 import { NIGHT_SCHEDULE_CLASSES } from '@bendyline/molen-client';
+import { isUploadOnly } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { BuildingDetailBudget } from '../../src/client/building-detail';
@@ -8,9 +9,11 @@ import {
   NIGHT_CELL_ATTRIBUTE,
   NIGHT_PANE_ATTRIBUTE,
   NIGHT_TINT_ATTRIBUTE,
+  type NightShellWalls,
   NightWindowLighting,
   nightCellKey,
   nightPaneSeed,
+  nightShellShare,
   nightWindowHash,
 } from '../../src/client/night-windows';
 import { StructureModelLibrary } from '../../src/client/structure-models';
@@ -635,6 +638,186 @@ describe('night window layers', () => {
     disposeWorldgenObject(mesh);
     materials.dispose?.();
     night.dispose();
+  });
+
+  it("lights a plain shell's walls a building at a time, in cells a bay by a storey", () => {
+    // Walls laid out as terrain extrudes a footprint: six vertices a wall, unindexed, U meters
+    // round the ring and V meters up; a roof's triangles before them.
+    const positions: number[] = [];
+    const uvs: number[] = [];
+    const runs: { start: number; count: number }[] = [];
+    const roof = (x: number, z: number, y: number) => {
+      for (const [px, pz] of [
+        [x, z],
+        [x + 1, z],
+        [x, z + 1],
+      ] as const) {
+        positions.push(px, y, pz);
+        uvs.push(px, -pz);
+      }
+    };
+    const shell = (x: number, z: number, w: number, d: number, height: number) => {
+      roof(x, z, height);
+      const ring: [number, number][] = [
+        [x, z],
+        [x + w, z],
+        [x + w, z + d],
+        [x, z + d],
+      ];
+      const start = positions.length / 3;
+      let along = 0;
+      ring.forEach((a, i) => {
+        const b = ring[(i + 1) % ring.length] as [number, number];
+        const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const corners: [[number, number], number, number][] = [
+          [a, 0, along],
+          [b, 0, along + length],
+          [b, height, along + length],
+          [a, height, along],
+        ];
+        for (const k of [0, 2, 1, 0, 3, 2]) {
+          const [q, y, u] = corners[k] as [[number, number], number, number];
+          positions.push(q[0], y, q[1]);
+          uvs.push(u, y);
+        }
+        along += length;
+      });
+      runs.push({ start, count: positions.length / 3 - start });
+    };
+    shell(0, 0, 12, 6, 7.2);
+    shell(40, 0, 30, 30, 36);
+    const source = new THREE.BufferGeometry();
+    source.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    source.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    const [house, block] = runs as [(typeof runs)[number], (typeof runs)[number]];
+    const night = new NightWindowLighting();
+    // Nothing lit, nothing built.
+    expect(night.createShellGeometry(source, [])).toBeUndefined();
+    expect(night.createShellGeometry(source, [{ ...house, share: 0, row: 0 }])).toBeUndefined();
+    const late = NIGHT_ROWS.indexOf('late');
+    const geometry = night.createShellGeometry(source, [
+      { ...house, share: 0.2, row: 0, bay: 4, floor: 3.6 },
+      { ...block, share: 0.4, row: late },
+    ]);
+    if (geometry === undefined) throw new Error('no windows');
+    // Each ring's first wall keeps its four corners, and each wall after it the two it does not
+    // share with the wall before; the walls' own triangles through the index.
+    const position = geometry.getAttribute('position');
+    const index = geometry.getIndex();
+    expect(position.count).toBe(2 * (4 + 3 * 2));
+    expect(index?.count).toBe(house.count + block.count);
+    const cell = geometry.getAttribute(NIGHT_CELL_ATTRIBUTE);
+    const pane = geometry.getAttribute(NIGHT_PANE_ATTRIBUTE);
+    const tint = geometry.getAttribute(NIGHT_TINT_ATTRIBUTE);
+    const seeds = [new Set<number>(), new Set<number>()];
+    for (let i = 0; i < (index?.count ?? 0); i++) {
+      const v = index?.getX(i) as number;
+      const run = i < house.count ? 0 : 1;
+      const from = (run === 0 ? house.start : block.start) + (i - (run === 0 ? 0 : house.count));
+      const at = source.getAttribute('position');
+      expect([position.getX(v), position.getY(v), position.getZ(v)]).toEqual([
+        at.getX(from),
+        at.getY(from),
+        at.getZ(from),
+      ]);
+      // Cells: the house's own bay and storey, the block's the defaults (3 m by 3.6 m).
+      const [bay, floor] = run === 0 ? [4, 3.6] : [3, 3.6];
+      expect(cell.getX(v)).toBeCloseTo((uvs[from * 2] as number) / bay, 5);
+      expect(cell.getY(v)).toBeCloseTo((uvs[from * 2 + 1] as number) / floor, 5);
+      seeds[run]?.add(Math.round(pane.getX(v) * 255) + 256 * Math.round(pane.getY(v) * 255));
+      expect(Math.round(pane.getZ(v) * 255)).toBe(run === 0 ? 51 : 102);
+      expect(Math.round(pane.getW(v) * 255)).toBe(run === 0 ? 0 : late);
+      // No tint of their own: the windows' whites.
+      expect([tint.getX(v), tint.getY(v), tint.getZ(v), tint.getW(v)]).toEqual([0, 0, 0, 0]);
+    }
+    // One pane a building: its own seed on every wall.
+    expect(seeds[0]?.size).toBe(1);
+    expect(seeds[1]?.size).toBe(1);
+    expect([...(seeds[0] ?? [])][0]).not.toBe([...(seeds[1] ?? [])][0]);
+    // Only the shader reads the night attributes again; positions stay for bounds.
+    for (const name of [NIGHT_CELL_ATTRIBUTE, NIGHT_PANE_ATTRIBUTE, NIGHT_TINT_ATTRIBUTE])
+      expect(isUploadOnly(geometry.getAttribute(name))).toBe(true);
+    expect(isUploadOnly(position)).toBe(false);
+    expect(geometry.boundingSphere?.radius).toBeGreaterThan(0);
+    // Once a shell's UVs have been let go, it has nothing to cut cells from.
+    const released = source.clone();
+    released.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(0), 2));
+    (released.getAttribute('uv') as THREE.BufferAttribute).count = uvs.length / 2;
+    expect(night.createShellGeometry(released, [{ ...house, share: 0.2, row: 0 }])).toBeUndefined();
+    geometry.dispose();
+    night.dispose();
+  });
+
+  it("builds a city's shells a piece at a time, as it builds them in one go", () => {
+    // A thousand box shells, 24 wall vertices each: past a slice's worth.
+    const positions: number[] = [];
+    const uvs: number[] = [];
+    const walls: NightShellWalls[] = [];
+    for (let b = 0; b < 1000; b++) {
+      const x = (b % 40) * 20,
+        z = Math.floor(b / 40) * 20;
+      const ring: [number, number][] = [
+        [x, z],
+        [x + 10, z],
+        [x + 10, z + 8],
+        [x, z + 8],
+      ];
+      const start = positions.length / 3;
+      let along = 0;
+      ring.forEach((a, i) => {
+        const c = ring[(i + 1) % 4] as [number, number];
+        const length = Math.hypot(c[0] - a[0], c[1] - a[1]);
+        for (const [q, y, u] of [
+          [a, 0, along],
+          [c, 9, along + length],
+          [c, 0, along + length],
+          [a, 0, along],
+          [a, 9, along],
+          [c, 9, along + length],
+        ] as const) {
+          positions.push(q[0], y, q[1]);
+          uvs.push(u, y);
+        }
+        along += length;
+      });
+      walls.push({ start, count: 24, share: 0.1 + (b % 5) * 0.1, row: b % 3 });
+    }
+    const source = new THREE.BufferGeometry();
+    source.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    source.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    const night = new NightWindowLighting();
+    const steps = night.shellGeometrySteps(source, walls);
+    let pauses = 0;
+    let step = steps.next();
+    for (; !step.done; step = steps.next()) pauses++;
+    expect(pauses).toBeGreaterThan(1);
+    const stepped = step.value;
+    const whole = night.createShellGeometry(source, walls);
+    if (stepped === undefined || whole === undefined) throw new Error('no windows');
+    for (const name of [
+      'position',
+      NIGHT_CELL_ATTRIBUTE,
+      NIGHT_PANE_ATTRIBUTE,
+      NIGHT_TINT_ATTRIBUTE,
+    ])
+      expect([...stepped.getAttribute(name).array]).toEqual([...whole.getAttribute(name).array]);
+    expect([...(stepped.getIndex()?.array ?? [])]).toEqual([...(whole.getIndex()?.array ?? [])]);
+    // Ten vertices a box, under what a short index holds.
+    expect(stepped.getIndex()?.array).toBeInstanceOf(Uint16Array);
+    expect(stepped.getAttribute('position').count).toBe(1000 * 10);
+    stepped.dispose();
+    whole.dispose();
+    night.dispose();
+  });
+
+  it("lights a shell's glass share, so that far off it glows about as its buildings do", () => {
+    expect(nightShellShare(0)).toBe(0);
+    expect(nightShellShare(Number.NaN)).toBe(0);
+    // In proportion to the glass, below the windows' own occupancy, and never past all of it.
+    expect(nightShellShare(0.4)).toBeCloseTo(2 * nightShellShare(0.2), 10);
+    expect(nightShellShare(0.2)).toBeGreaterThan(0.05);
+    expect(nightShellShare(1)).toBeLessThan(0.55);
+    expect(nightShellShare(5)).toBe(nightShellShare(1));
   });
 
   it('builds a WebGL material that reads the night uniforms and dims in haze', () => {

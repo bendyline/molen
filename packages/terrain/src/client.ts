@@ -246,6 +246,7 @@ export {
   disposeTerrainSemanticObject,
   setTerrainWaterTime,
   type TerrainAirfieldGround,
+  type TerrainBuildingWalls,
   type TerrainSemanticMeshMaterials,
   type TerrainSemanticMeshOptions,
   type TerrainSemanticPyramidLayerOptions,

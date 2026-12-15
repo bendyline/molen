@@ -232,6 +232,53 @@ describe('graphics backends in Chromium', () => {
       });
     }
   }
+  it('blends haze over the ground as WebGL does on WebGPU', async (context) => {
+    if (!gpuAvailable) {
+      context.skip();
+      return;
+    }
+    // WebGL fogs after tone mapping, WebGPU before it: blended as radiance, dark ground a third
+    // hazed came out 30 to 50 levels brighter on WebGPU (webgpu-display-fog.ts).
+    const shades: Record<string, number[][]> = {};
+    for (const backend of ['webgl', 'webgpu'] as const) {
+      const { page, errors } = await open();
+      try {
+        const samples = await page.evaluate(
+          (backend) => window.__backendCapture.renderHazedPatches(backend),
+          backend,
+        );
+        const image = PNG.sync.read(
+          await page.locator('canvas').screenshot({ path: join(OUT, `${backend}-haze-blend.png`) }),
+        );
+        shades[backend] = samples.map(({ x, y }) => {
+          const mean = [0, 0, 0];
+          for (let dy = -1; dy <= 1; dy++)
+            for (let dx = -1; dx <= 1; dx++) {
+              const i = ((y + dy) * image.width + (x + dx)) * 4;
+              for (let c = 0; c < 3; c++) mean[c] = (mean[c] ?? 0) + (image.data[i + c] ?? 0) / 9;
+            }
+          return mean;
+        });
+        expect(errors).toEqual([]);
+      } finally {
+        await page.close();
+      }
+    }
+    const gl = shades.webgl ?? [];
+    const gpu = shades.webgpu ?? [];
+    await writeFile(join(OUT, 'haze-blend.json'), JSON.stringify({ gl, gpu }, null, 2));
+    for (const backend of [gl, gpu])
+      for (let i = 1; i < backend.length; i++)
+        expect(backend[i]?.[2], 'hazier ground is paler').toBeGreaterThan(
+          (backend[i - 1]?.[2] ?? 0) + 10,
+        );
+    for (let i = 0; i < gl.length; i++)
+      for (let c = 0; c < 3; c++)
+        expect(
+          Math.abs((gl[i]?.[c] ?? 0) - (gpu[i]?.[c] ?? 0)),
+          `patch ${i} channel ${c}: ${gl[i]?.map(Math.round)} vs ${gpu[i]?.map(Math.round)}`,
+        ).toBeLessThanOrEqual(6);
+  });
   it('preserves the atmospheric sky with reverse depth on both backends', async (context) => {
     if (!gpuAvailable) {
       context.skip();

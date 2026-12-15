@@ -245,6 +245,54 @@ describe('reflection probe', () => {
     expect(materials.metal.envMap).not.toBeNull();
   });
 
+  it('keeps its map, and the cube under way, across a floating-origin rebase', () => {
+    const { probe, renderer, scene, subject, view, materials } = setup();
+    // As the renderer's world root: a rebase moves everything in the world by moving this group.
+    const root = new THREE.Group();
+    scene.add(root);
+    root.add(subject);
+    scene.updateMatrixWorld(true);
+    const rebase = (meters: number): void => {
+      root.position.x -= meters;
+      root.updateMatrixWorld(true);
+      probe.shiftOrigin(root, [-meters, 0, 0]);
+    };
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    const map = materials.metal.envMap;
+    expect(map).not.toBeNull();
+    expect(probe.info.refreshes).toBe(1);
+    // Earth moves its origin a kilometre at a time, past the probe's 350 m range. The subject is
+    // still, so its map stands until the idle refresh: no restart, no faces drawn.
+    rebase(1000);
+    probe.capture(0.5, view);
+    expect(materials.metal.envMap).toBe(map);
+    expect(renderer.draws).toHaveLength(6);
+    // A rebase between faces of the next map: the cube carries on, in the still subject's order,
+    // and the map stays on the materials throughout.
+    probe.capture(3, view);
+    rebase(1000);
+    for (let frame = 1; frame <= 20; frame++) {
+      probe.capture(3 + frame / 60, view);
+      expect(materials.metal.envMap).toBe(map);
+    }
+    expect(renderer.draws.slice(-6).map((draw) => draw.face)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(probe.info.refreshes).toBe(2);
+  });
+
+  it('ignores a rebase of a root its subject is not under', () => {
+    const { probe, scene, subject, view, materials } = setup();
+    const elsewhere = new THREE.Group();
+    scene.add(elsewhere);
+    probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    const map = materials.metal.envMap;
+    // The subject stands in the scene itself, which the rebase did not move.
+    probe.shiftOrigin(elsewhere, [-1000, 0, 0]);
+    probe.capture(0.5, view);
+    expect(materials.metal.envMap).toBe(map);
+  });
+
   it('hands the materials back when the subject changes or goes', () => {
     const { probe, subject, view, materials } = setup();
     probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });

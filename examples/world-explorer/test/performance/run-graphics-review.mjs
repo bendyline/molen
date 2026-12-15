@@ -1,6 +1,6 @@
 /**
  * Compare the same streamed view on the two backends, then alternate shadow/group policy
- * inside one page. See GRAPHICS-REVIEW.md. Tests the built renderer.
+ * inside one page. See GRAPHICS.md and docs/graphics/. Tests the built renderer.
  *
  * node test/performance/run-graphics-review.mjs phone phoneGpu --stream
  * node test/performance/run-graphics-review.mjs gl gpu full

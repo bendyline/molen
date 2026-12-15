@@ -19,7 +19,8 @@
 // the warmth applied to it. The uniforms are one shared object: `writeHaze` once a frame updates
 // every program.
 //
-// WebGPU reads the same uniforms in webgpu-haze.ts, before tone mapping.
+// WebGPU reads the same uniforms in webgpu-haze.ts. Its fog runs before tone mapping, so it tone-maps
+// both colors, blends them as here and returns the radiance that shows the blend (webgpu-display-fog.ts).
 //
 // Related: renderer.ts (`setHaze`, the per-frame write), weather/clouds.ts (the cloud deck's own
 // copy of the same curve), packages/earth/src/client/atmosphere.ts (the Earth view's settings).

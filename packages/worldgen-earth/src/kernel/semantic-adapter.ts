@@ -45,6 +45,7 @@ import {
   inferBuildingFootprints,
 } from './building-infill';
 import { type BuildingPiece, buildingPieces } from './building-parts';
+import { joinBuildingStacks, type StackCandidate } from './building-stacks';
 import {
   applyBuildingUse,
   applyDeclaredBuildingUse,
@@ -630,6 +631,8 @@ export function semanticTileToBatch(
   const packRules = options.pack.root.defaults.rules;
   const packFallback = options.pack.root.defaults.style;
   const buildings: BuildingRequest[] = [];
+  // The mapped buildings that may be pieces of one (building-stacks.ts).
+  const stackCandidates: StackCandidate[] = [];
   let standIns: BoxPlacement[] = [];
   let skippedByOwnership = 0;
   let clippedPieces = 0;
@@ -695,6 +698,11 @@ export function semanticTileToBatch(
       const centroidUv = ringCentroid(polygon.outer);
       const context = contextLabelForPolygon(polygon, centroidUv, tile.landcover);
       const infill = infillById.get(feature.id);
+      // What an outline that is all parts leaves round them stands no taller than they do.
+      const lowered =
+        piece.ceiling !== undefined && (feature.height ?? Number.POSITIVE_INFINITY) > piece.ceiling;
+      const height = lowered ? piece.ceiling : feature.height;
+      const levels = lowered ? undefined : feature.levels;
       const request: BuildingRequest = {
         ...(feature.tags?.['molen:inferred'] !== undefined ? { priority: -1 } : {}),
         identity:
@@ -716,10 +724,8 @@ export function semanticTileToBatch(
           ? { groundOutline: toMeters(piece.groundPolygon, size).outline }
           : {}),
         ...(holes.length > 0 ? { holes } : {}),
-        ...(feature.height !== undefined && feature.height > (feature.minHeight ?? 0)
-          ? { height: feature.height }
-          : {}),
-        ...(feature.levels !== undefined && feature.levels > 0 ? { levels: feature.levels } : {}),
+        ...(height !== undefined && height > (feature.minHeight ?? 0) ? { height } : {}),
+        ...(levels !== undefined && levels > 0 ? { levels } : {}),
         ...(feature.minHeight !== undefined ? { minHeight: feature.minHeight } : {}),
         ...(decision.mode === 'clipped'
           ? {
@@ -730,12 +736,7 @@ export function semanticTileToBatch(
         ...(host ? hostBuildingChoices(feature, options.pack.archstyles) : {}),
       };
       // Neither the map nor a host says how tall: the style's guess stays within its town.
-      if (
-        !host &&
-        infill === undefined &&
-        feature.height === undefined &&
-        feature.levels === undefined
-      )
+      if (!host && infill === undefined && height === undefined && levels === undefined)
         request.fallbackLevelsMax = storeyCeiling;
       // Before any rule is consulted: the declared use is the same answer at every level.
       if (host && feature.subclass !== undefined)
@@ -845,7 +846,7 @@ export function semanticTileToBatch(
         applyBuildingUse(request, use, options.pack.archstyles, {
           area: areaM2,
           attached,
-          ...(feature.height !== undefined ? { height: feature.height } : {}),
+          ...(height !== undefined ? { height } : {}),
         });
         if (worship) {
           const crowns = worshipCrowns(
@@ -860,7 +861,26 @@ export function semanticTileToBatch(
       const row = buildingNightRow(use?.use);
       if (row !== 'home') request.night = { row };
       buildings.push(request);
+      if (!host && decision.mode !== 'clipped' && infill === undefined)
+        stackCandidates.push({
+          request,
+          area: areaM2,
+          ...(worship && use?.detail !== undefined ? { religion: use.detail } : {}),
+        });
     }
+    // A tower's stages and a church's parts are each one building (building-stacks.ts).
+    const regions = options.regions;
+    joinBuildingStacks(
+      stackCandidates,
+      regions !== undefined
+        ? {
+            regionOf: (request) => {
+              const [x, z] = ringCentroid(request.outline);
+              return regions.resolve(geom.originX + x, geom.originZ + z)?.id;
+            },
+          }
+        : {},
+    );
   }
   const scatterId =
     (atlas !== undefined ? regionScatterId(atlas, centreRegion) : undefined) ??

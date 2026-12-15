@@ -85,9 +85,27 @@ const SHAFT_TIER = 11;
  * standing on the ground: a slender part of a larger tower is that tower's.
  */
 export function shaftLevels(heightMeters: number, areaM2: number): number | undefined {
-  if (!(heightMeters >= SHAFT_HEIGHT) || !(areaM2 > 0) || areaM2 >= SHAFT_AREA) return undefined;
-  if (heightMeters / Math.sqrt(areaM2) < SHAFT_SLENDERNESS) return undefined;
+  if (!isShaft(heightMeters, areaM2)) return undefined;
   return Math.max(2, Math.round(heightMeters / SHAFT_TIER));
+}
+
+/**
+ * Whether a footprint of `areaM2` standing `heightMeters` from the ground is a shaft (see
+ * `shaftLevels`). A tower mapped as stages standing on one another is asked as a whole: its top
+ * over the plan of the stage it rises from.
+ */
+export function isShaft(heightMeters: number, areaM2: number): boolean {
+  return (
+    heightMeters >= SHAFT_HEIGHT &&
+    areaM2 > 0 &&
+    areaM2 < SHAFT_AREA &&
+    heightMeters / Math.sqrt(areaM2) >= SHAFT_SLENDERNESS
+  );
+}
+
+/** Tiers of openings on one stage of a shaft, `spanMeters` from its foot to its top. */
+export function shaftTiers(spanMeters: number): number {
+  return Math.max(1, Math.round(spanMeters / SHAFT_TIER));
 }
 
 /**

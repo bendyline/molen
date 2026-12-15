@@ -26,7 +26,14 @@ floating-origin shifts. Where a window is smaller than a pixel, the facade shows
 half the windows' mean instead, so a distant tower does not sparkle, in patches of four windows
 and then of sixteen lit more or less (as whole floors and wings are) until those too are under a
 pixel: an even glow at the full mean read as a lit slab. The same layer follows all three
-resident building detail levels. Silhouette boxes without windows stay unlit.
+resident building detail levels.
+
+Far off, where the Earth view draws buildings as plain shells until finer tiles replace them,
+each shell's walls carry the same layer, cut into windows a bay wide and a storey high. A shell
+lights the share of its walls its style glazes, at its building's hours (an office keeps office
+hours), a little dimmer than the panes themselves: they show as an even glow, which reads
+brighter than the same light in separate windows. So a far district glows about as it will once
+its buildings are generated, rather than standing dark until then. Box stand-ins stay unlit.
 
 The hour and the schedules come from the renderer's night uniforms, `Renderer.night`: call
 `renderer.setNight({ factor })` once a frame (it reads the Earth sky's `solarHour`, or takes

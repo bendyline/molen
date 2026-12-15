@@ -181,6 +181,24 @@ export class ReflectionProbe {
     this.setSubject(subject);
   }
 
+  /**
+   * The scene's frame moved everything under `root` by `shift` (a floating-origin rebase): none
+   * of it moved in the world. A subject under it keeps its map, and a map under way its faces
+   * drawn so far, which show the same surroundings from the same place. Only where the map was
+   * begun moves with it, so a change of coordinates is not taken for the subject moving, or for a
+   * jump that starts the cube again.
+   */
+  shiftOrigin(root: THREE.Object3D, shift: readonly [number, number, number]): void {
+    const subject = this.subject;
+    if (subject === undefined || this.disposed) return;
+    let cursor: THREE.Object3D | null = subject.object;
+    while (cursor !== null && cursor !== root) cursor = cursor.parent;
+    if (cursor === null) return;
+    this.begunAt.x += shift[0];
+    this.begunAt.y += shift[1];
+    this.begunAt.z += shift[2];
+  }
+
   /** Begin with a new subject, or carry on with the same one; `undefined` lets go. */
   setSubject(subject: ReflectionSubject | undefined): void {
     if (this.disposed) return;
@@ -211,7 +229,8 @@ export class ReflectionProbe {
     this.center.fromArray(subject.center).applyMatrix4(subject.object.matrixWorld);
     const displacement = this.center.distanceTo(this.begunAt);
     if (displacement > RANGE && (this.ready || this.face >= 0)) {
-      // A jump or rebase during capture must not splice two places into one cube.
+      // A jump during capture must not splice two places into one cube. A rebase is no jump: the
+      // renderer moves begunAt with the world (shiftOrigin).
       this.release();
       this.ready = false;
       this.face = -1;

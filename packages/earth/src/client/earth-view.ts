@@ -155,8 +155,6 @@ import {
   type TerrainWaterMaterial,
   type TerrainWaterStages,
   terrainPyramidBudgetForQuality,
-  updateTerrainTunnelFittings,
-  WaterWakeField,
 } from '@bendyline/molen-terrain/client';
 import {
   type TerrainPackageDescriptor,
@@ -406,6 +404,7 @@ import {
 } from './trains';
 import { earthTypeHasLivery, earthTypeLiveryRoles } from './type-catalog';
 import { type EarthSailStatus, EarthVehicles } from './vehicles';
+import { EarthViewEffects } from './view-effects';
 import {
   type EarthViewInsets,
   type EarthViewInsetsOptions,
@@ -2454,10 +2453,10 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     worldLevel = level;
     worldTier = tier;
   }
-  const setHighlights = (count: number) =>
-    renderer.lampField.setHighlights(lowMemory ? Math.min(1, count) : count);
-  setHighlights(tier.lampHighlights);
-  const disposers: Array<() => void> = [() => viewer.dispose()];
+  // Wakes, the lamp-highlight cap and deferred tunnel fittings, as World Explorer has them.
+  const effects = new EarthViewEffects({ renderer, lowMemory, level });
+  const wakes = effects.wakes;
+  const disposers: Array<() => void> = [() => viewer.dispose(), () => effects.dispose()];
   disposers.push(() => {
     sourceAbort.abort();
     signal?.removeEventListener('abort', forwardAbort);
@@ -2648,8 +2647,6 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         skyObserverAt(options.camera.latitude, options.camera.longitude, 0),
       );
     }
-    const wakes = !lowMemory && level >= 3 ? new WaterWakeField() : undefined;
-    if (wakes) disposers.push(() => wakes.dispose());
     const water: TerrainWaterMaterial = await createTerrainWaterMaterialAsync(
       {
         color: options.style?.water ?? EARTH_WATER_COLOR,
@@ -3122,7 +3119,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               ...profile.semanticCache,
               ...(decoderWorker !== undefined ? { decoderWorker } : {}),
               tunnels: {
-                deferFittings: lowMemory,
+                deferFittings: effects.deferTunnelFittings,
                 heights: {
                   load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
                 },
@@ -5617,9 +5614,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         });
         walkerFall = walker.water === 'dry' ? Math.max(0, -walker.velocity.y) : 0;
       }
-      if (wakes)
-        for (const s of subjects)
-          if (s.water !== 'dry') wakes.disturb(s.x, s.z, s.speed * 0.24 + (s.fall ?? 0) * 0.14);
+      for (const s of subjects)
+        if (s.water !== 'dry') effects.disturbSwimmer(s.x, s.z, s.speed, s.fall);
       swimEffects.update(subjects, dt);
     };
     const dioramaDirector = new EarthDioramaDirector(
@@ -6468,7 +6464,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           if (live()) {
             const next = earthPerformanceTier(level);
             renderer.setCloudQuality(next.clouds);
-            setHighlights(next.lampHighlights);
+            effects.setLevel(level);
           }
         },
         () => {
@@ -7486,8 +7482,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       // Screens change slides on the signals' clock (which playback and frozen views hold).
       renderer.setNight({ factor: night, seconds: signalSeconds });
       current.worldgen?.setNightFactor(night);
-      if (lowMemory)
-        updateTerrainTunnelFittings(current.stream, view.position, current.vehicles?.speed);
+      effects.updateTunnels(current.stream, view.position, current.vehicles?.speed);
       if (lodPolicy.buildings && current.worldgen)
         updateEarthDetail(
           lodPolicy.buildings,
@@ -7537,8 +7532,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const rain = weather?.precipitation;
       const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
       const seconds = current ? current.world.tick * current.world.dt : 0;
-      if (wakes) current?.vehicles?.disturbWater(wakes);
-      wakes?.update(seconds, pose.position[0], pose.position[2], [origin[0], origin[2]]);
+      effects.updateWater(seconds, pose.position, origin, current?.vehicles);
       setTerrainWaterTime(water, seconds, [origin[0], origin[2]], intensity);
       setTerrainPavementRain(pavementMaterial, intensity, seconds);
       for (const material of groundMaterials) {

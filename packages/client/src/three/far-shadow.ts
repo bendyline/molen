@@ -184,13 +184,17 @@ export class FarShadow {
   private draws = 0;
   private lastDrawMs = 0;
 
-  constructor(renderer: THREE.WebGLRenderer) {
+  /** `renderer`: wrap its shadow pass now; without one, `install` does it later. */
+  constructor(renderer?: THREE.WebGLRenderer) {
     this.light.name = 'molen:far-shadow';
     this.light.shadow.autoUpdate = false;
-    this.install(renderer);
+    if (renderer) this.install(renderer);
   }
 
-  /** Three replaces the shadow pass when a WebGL context is restored. */
+  /**
+   * Wrap `renderer`'s shadow pass, letting go of any pass wrapped before: three makes a new one
+   * when a WebGL context is restored.
+   */
   install(renderer: THREE.WebGLRenderer): void {
     this.release();
     this.drawn = false;

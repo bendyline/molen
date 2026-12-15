@@ -12,14 +12,17 @@ import {
 } from 'three/tsl';
 import { MeshBasicNodeMaterial, type Node } from 'three/webgpu';
 import { HALO_RADIUS, HALO_WIDTH, type SheetMaterialFactory } from '../weather/cloud-sheets';
+import { displayFogInclude, displayFogInput } from './webgpu-display-fog';
 
 // The same shared four-channel pattern and wind axes as weather/cloud-sheets.ts.
 // Explicit gradients allow a uniform quality change without recompiling or
 // forcing the extra two high-quality pattern samples on every device.
-const sheet = wgslFn<Record<string, Node>>(/* wgsl */ `
+const sheet = wgslFn<Record<string, Node>>(
+  /* wgsl */ `
 fn molenSheet(p:vec3f, camera:vec3f, pattern:texture_2d<f32>, s:sampler, tile:vec4f,
   axis:vec4f, weights:vec4f, form:vec4f, sun:vec4f, sunColor:vec3f, lit:vec3f,
-  shade:vec3f, extra:vec4f, strength:f32, closed:f32, fog:vec4f, fogColor:vec4f) -> vec4f {
+  shade:vec3f, extra:vec4f, strength:f32, closed:f32, fog:vec4f, fogColor:vec4f,
+  display:vec2f) -> vec4f {
   let distance = max(length(p-camera),0.001);
   let rd = (p-camera)/distance;
   let uv = vec2f(dot(p.xz,axis.xy),dot(p.xz,axis.zw))*tile.x + tile.yz;
@@ -54,12 +57,16 @@ fn molenSheet(p:vec3f, camera:vec3f, pattern:texture_2d<f32>, s:sampler, tile:ve
   var fogged = 0.0;
   if(fog.w>1.5){fogged=1.0-exp(-fog.z*fog.z*depth*depth);}
   else if(fog.w>0.5){fogged=smoothstep(fog.x,fog.y,depth);}
-  return vec4f(mix(color,fogColor.xyz,fogged),alpha*(1.0-fogged*fogColor.w*(1.0-closed)));
+  // Blended as WebGL blends it, after tone mapping (webgpu-display-fog.ts).
+  let hazed = molenDisplayFog(color,fogColor.xyz,fogged,vec3f(1.0),display);
+  return vec4f(hazed,alpha*(1.0-fogged*fogColor.w*(1.0-closed)));
 }
 fn sheetField(w:vec4f,weights:vec4f,rolls:f32) -> f32 {
   return dot(w,weights)*mix(1.0,0.4+0.9*w.b,rolls);
 }
-`);
+`,
+  [displayFogInclude],
+);
 
 export const createWebGpuSheetMaterial: SheetMaterialFactory = (name, u) => {
   const material = new MeshBasicNodeMaterial({
@@ -92,6 +99,7 @@ export const createWebGpuSheetMaterial: SheetMaterialFactory = (name, u) => {
     closed: uniform(0).onRenderUpdate(() => u.sheetClosed.value),
     fog: uniform(u.cloudFog.value),
     fogColor: uniform(u.cloudFogColor.value),
+    display: displayFogInput,
   }) as Node<'vec4'>;
   return material;
 };

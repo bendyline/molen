@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import type { WebGPURenderer } from 'three/webgpu';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyEnvironment } from '../src/three/environment';
+import { ReflectionProbe } from '../src/three/reflection-probe';
 import { Renderer, type RendererOptions } from '../src/three/renderer';
 
 const factories = vi.hoisted(() => ({
@@ -176,6 +177,30 @@ describe('renderer backend selection', () => {
     expect(filter.dispose).toHaveBeenCalledTimes(1);
     expect(renderer.scene.environment).toBeNull();
     host.dispose();
+  });
+
+  it.each([
+    'webgl',
+    'webgpu',
+  ] as const)('moves the %s reflection probe with the world origin', async (backend) => {
+    factories.reflections.mockReturnValue({
+      update: vi.fn(() => new THREE.Texture()),
+      dispose: vi.fn(),
+    });
+    const renderer = await Renderer.create({ backend, reflections: true, optimizeWebGpu: false });
+    const shift = vi.spyOn(ReflectionProbe.prototype, 'shiftOrigin');
+    try {
+      renderer.setWorldOrigin([1000, 0, 250]);
+      renderer.setWorldOrigin([1000, 10, 500]);
+      // In scene coordinates the world moves the other way.
+      expect(shift.mock.calls).toEqual([
+        [renderer.worldRoot, [-1000, 0, -250]],
+        [renderer.worldRoot, [0, -10, -250]],
+      ]);
+    } finally {
+      shift.mockRestore();
+      renderer.dispose();
+    }
   });
 
   it('keeps reflections opt-in for existing viewers', async () => {

@@ -1,6 +1,11 @@
 # Earth streaming, LOD transitions and ground cover
 
-Follow-up to the [graphics roadmap](GRAPHICS-ROADMAP.md). The control is
+> **History.** A dated journal of the December 2026 Earth graphics work, moved here from
+> `examples/world-explorer`. It records measurements and reasoning at the time and is not
+> kept up to date. For the current state see
+> [World Explorer graphics](../../examples/world-explorer/GRAPHICS.md).
+
+Follow-up to the [graphics roadmap](4-p3-p6.md). The control is
 `6aac668a3e`. Earth and World Explorer still default to WebGL. The tests keep the
 view distance, surface resolution and number of grass plants fixed.
 

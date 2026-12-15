@@ -64,6 +64,7 @@ import {
   type EarthRoadSigns,
   EarthVehicles,
   type EarthView,
+  EarthViewEffects,
   type EarthWalkerWater,
   EarthWildlife,
   type EarthWorldgen,
@@ -132,8 +133,6 @@ import {
   terrainPyramidBudgetForQuality,
   terrainStreamBudgetForQuality,
   terrainTunnelCeiling,
-  updateTerrainTunnelFittings,
-  WaterWakeField,
 } from '@bendyline/molen-terrain/client';
 import {
   encodePng16,
@@ -1084,10 +1083,14 @@ async function main(): Promise<void> {
   const occlusionWanted = selectedAmbientOcclusion(params);
   viewer.renderer.setAmbientOcclusion(occlusionWanted);
   let occlusionOn = occlusionWanted;
-  const setHighlights = (count: number) =>
-    viewer.renderer.lampField.setHighlights(lowMemory ? Math.min(1, count) : count);
-  setHighlights(earthPerformanceTier(performanceLevel).lampHighlights);
-  const wakes = !lowMemory && performanceLevel >= 3 ? new WaterWakeField() : undefined;
+  // Wakes, the lamp-highlight cap and deferred tunnel fittings, as Earth View has them.
+  const effects = new EarthViewEffects({
+    renderer: viewer.renderer,
+    lowMemory,
+    level: performanceLevel,
+    deferTunnelFittings: lowMemory && adaptive,
+  });
+  const wakes = effects.wakes;
   const waterMaterial = await createTerrainWaterMaterialAsync(
     {
       color: selectedRegion(params)?.water ?? EARTH_WATER_COLOR,
@@ -1350,7 +1353,7 @@ async function main(): Promise<void> {
           : {}),
         distantCoverage: worldgen !== undefined,
         tunnels: {
-          deferFittings: lowMemory && adaptive,
+          deferFittings: effects.deferTunnelFittings,
           heights: {
             load: async (address, signal) => (await tunnelHeightsReady).load(address, signal),
           },
@@ -1908,7 +1911,7 @@ async function main(): Promise<void> {
       () => {
         const next = earthPerformanceTier(level);
         viewer.renderer.setCloudQuality(next.clouds);
-        setHighlights(next.lampHighlights);
+        effects.setLevel(level);
       },
       () => {
         surfaceRenderer.setNightGlow(
@@ -2556,7 +2559,7 @@ async function main(): Promise<void> {
       wildlife?.dispose();
       harborTiles?.detach();
       harbors?.dispose();
-      wakes?.dispose();
+      effects.dispose();
       audioTerrain.clear();
       controllerControls.dispose();
       input.dispose();
@@ -3713,16 +3716,13 @@ async function main(): Promise<void> {
     const rain = weatherControls.weather().precipitation;
     const rainIntensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
     const waterTime = params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt;
-    if (wakes) {
-      vehicles.disturbWater(wakes);
-      if (onFoot && walker.water !== 'dry')
-        wakes.disturb(
-          walker.feet.x,
-          walker.feet.z,
-          Math.hypot(walker.velocity.x, walker.velocity.z) * 0.24,
-        );
-      wakes.update(waterTime, camera.pos[0], camera.pos[2], [waterOrigin[0], waterOrigin[2]]);
-    }
+    if (onFoot && walker.water !== 'dry')
+      effects.disturbSwimmer(
+        walker.feet.x,
+        walker.feet.z,
+        Math.hypot(walker.velocity.x, walker.velocity.z),
+      );
+    effects.updateWater(waterTime, camera.pos, waterOrigin, vehicles);
     setTerrainWaterTime(waterMaterial, waterTime, [waterOrigin[0], waterOrigin[2]], rainIntensity);
     // The pattern stays fixed to the ground across rebases, and the weather's lying snow (the
     // Snow level control) whitens it above the snow line, drawn in rendered height.
@@ -3759,8 +3759,7 @@ async function main(): Promise<void> {
       seconds: params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt,
     });
     worldgen?.setNightFactor(night);
-    if (lowMemory && pyramidEarth)
-      updateTerrainTunnelFittings(pyramidEarth.stream, camera.pos, vehicles.speed);
+    if (pyramidEarth) effects.updateTunnels(pyramidEarth.stream, camera.pos, vehicles.speed);
     if (lodPolicy.buildings && worldgen && pyramidEarth)
       updateEarthDetail(
         lodPolicy.buildings,

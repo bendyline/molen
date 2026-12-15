@@ -1,8 +1,13 @@
 # Earth graphics review
 
+> **History.** A dated journal of the December 2026 Earth graphics work, moved here from
+> `examples/world-explorer`. It records measurements and reasoning at the time and is not
+> kept up to date. For the current state see
+> [World Explorer graphics](../../examples/world-explorer/GRAPHICS.md).
+
 14 December 2026 · World Explorer and `mountEarthView` · Windows desktop measurements
 
-> **Follow-up** — [Implementation and measured results](GRAPHICS-IMPLEMENTATION.md).
+> **Follow-up** — [Implementation and measured results](2-p0-p1.md).
 > This review records the earlier baseline. The implementation fixes the brown water,
 > adopts shared scheduling and changes both constrained hosts.
 
@@ -63,7 +68,7 @@ frames. Work is elapsed time inside animation callbacks, in milliseconds per fra
 | WebGPU, default content | 50.1 | 19.0 | 33.1 | 19.1 / 30.9 | 50.1 | 26.1% | 411 | 3.16 | 387 |
 
 The generic [client](../../packages/client/src/three/renderer.ts) tries WebGPU in Auto.
-[Explorer](src/backend-options.ts) and [Earth](../../packages/earth/src/client/earth-view.ts)
+[Explorer](../../examples/world-explorer/src/backend-options.ts) and [Earth](../../packages/earth/src/client/earth-view.ts)
 choose WebGL explicitly. They also normally select compact content for WebGL. Merely changing
 `backend` changed settled scatter from 33,606 to 48,248 instances. Use `compact=1` to match
 content policy. This still leaves differences in fog, cloud model, shadow passes, materials,
@@ -81,13 +86,13 @@ A separate pass gave 50.8 FPS on GL, 33.6 on compact GPU and 46.6 on the trial. 
 in the table took 31 s to settle versus 17–20 s for the others. Scheduling and machine load
 varied. At flight end all six had complete coverage in the nearest 2 km and zero tile/layer
 failures, but two still had 23 layers in flight. Avoid ranking the two stock GPU content
-policies from these serial runs. The [earlier laptop measurements](test/performance/README.md#webgl-and-webgpu)
+policies from these serial runs. The [earlier laptop measurements](../../examples/world-explorer/test/performance/README.md#webgl-and-webgpu)
 also found WebGPU cost more main-thread time. The within-page test below is stronger evidence
 for *which work* to remove.
 
 ### One change at a time on WebGPU
 
-The [trial](test/performance/run-graphics-review.mjs) enables the client's existing
+The [trial](../../examples/world-explorer/test/performance/run-graphics-review.mjs) enables the client's existing
 [focused shadow schedule](../../packages/client/src/three/shadow-focus.ts) on WebGPU and skips
 off-camera groups only when no sun map needs drawing. This preserves off-camera casters on
 refresh frames. It leaves the ordinary WebGPU draw path in place. The independent switch
@@ -174,7 +179,7 @@ Textures are separate. Do not add these counters to terrain bytes, heap or proce
   select the constrained Earth profile. It limits Auto to Medium, scales worker caches, disables
   default prefetch and paces WebGL admission at 12% of frame time (2–6 ms). An arrival with the usual
   constrained ceiling was still at Low and already showed 135 MiB against the 128 MiB target. The memory
-  guard can lower scene detail, but runs out of levels at Minimum. [Explorer](src/main.ts)
+  guard can lower scene detail, but runs out of levels at Minimum. [Explorer](../../examples/world-explorer/src/main.ts)
   inherits the smaller cache, narrower periphery and night-only light preparation. It calls the
   regular admission governor, omits Earth’s upload-release default and does not pass the same
   ceiling into shadow reservation. A WebGPU reservation can therefore be High (estimated
@@ -248,7 +253,7 @@ Check the two paths in scene-linear space as well as after tone mapping.
   from Balanced, amortized over frames. Check clear coat, metal and glass under the corrected
   environment. Trial a compute prefilter or prioritize the most changed cube face on WebGPU
   before adding another pass across the city. Keep sky-only reflections on constrained views.
-  [Explorer's AO switch](src/backend-options.ts) documents a warm-up interaction that loses
+  [Explorer's AO switch](../../examples/world-explorer/src/backend-options.ts) documents a warm-up interaction that loses
   facade textures. Resolve that regression before considering wider use.
 
 ## Architecture and decision gates
@@ -312,7 +317,7 @@ The old omission and flipped-sky cases below the baseline tables were diagnostic
 The runner stores JSON and PNG locally in `.artifacts/graphics-review/<time>/`. It pins the
 pack index per invocation. Keep the referenced pack files available. Test-server substitutions
 target this build and assert their anchors. Recheck them after a build layout change. The
-[scoreboard](test/performance/README.md) remains the normal regression suite.
+[scoreboard](../../examples/world-explorer/test/performance/README.md) remains the normal regression suite.
 
 - Checkout base `e8e6fe6c99`, Three 0.184.0, Vite dev server, headless Chrome 158.0.8127.108,
   Windows, AMD Radeon AI PRO R9700 driver 32.0.32029.2010. The runner requests ANGLE D3D11,

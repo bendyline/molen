@@ -41,6 +41,14 @@ export const WHITE_REF: string = 'palette:#ffffff';
  */
 export const MAX_PARAPET_HEIGHT: number = 0.9;
 
+/**
+ * Largest opening in a tower's stage, meters: a bell tower is lit by a few small windows to a
+ * tier, where its style's hall would have lights as tall as the wall.
+ */
+const TOWER_OPENING = { width: 1.1, height: 2.6 };
+/** A spire's eaves: it stands on its stage's walls with little more than a drip edge, meters. */
+const SPIRE_OVERHANG = 0.15;
+
 export interface RecipeOptions {
   /** Replace every textured material by vertex colors (draw-call budgets). */
   collapseMaterials?: boolean;
@@ -423,23 +431,35 @@ export function resolveBuildingRecipe(
       (choice.type === 'flat' || pitchedAllowed || hippedFallback) &&
       matchesWhen(choice.when, roofMetrics),
   );
-  const choice =
+  // A stage another stands on keeps a plain deck under it, and a tower's top stage its spire,
+  // whatever roofs the style builds: neither is a choice among them.
+  const capped = request.stack?.capped === true;
+  const spire = capped ? undefined : request.stack?.spire;
+  const chosen =
     eligible[
       pickWeighted(
         unit01(roofSeed, 0),
         eligible.map((entry) => entry.weight),
       )
     ] ?? style.roof.choices.find((entry) => entry.type === 'flat');
-  const type: ArchRoofType = choice?.type ?? 'flat';
+  const choice = capped || spire !== undefined ? undefined : chosen;
+  const type: ArchRoofType = spire !== undefined ? 'pyramid' : (choice?.type ?? 'flat');
+  // A spire's tip is the stage's top: its rise is a share of the height over half the plan.
   const rise =
-    choice?.pitchDeg !== undefined
-      ? degreesToRise(sampleRange(choice.pitchDeg, unit01(roofSeed, 1)))
-      : 0;
+    spire !== undefined
+      ? (clamp(spire, 0, 0.9) * totalHeight) /
+        Math.max(0.5, Math.min(analysis.width, analysis.depth) / 2)
+      : choice?.pitchDeg !== undefined
+        ? degreesToRise(sampleRange(choice.pitchDeg, unit01(roofSeed, 1)))
+        : 0;
   const lowerRise =
     choice?.lowerPitchDeg !== undefined
       ? degreesToRise(sampleRange(choice.lowerPitchDeg, unit01(roofSeed, 2)))
       : Math.max(rise * 2.4, 1.2);
-  const overhang = sampleRange(choice?.overhang ?? style.roof.overhang, unit01(roofSeed, 3));
+  const overhang =
+    spire !== undefined
+      ? SPIRE_OVERHANG
+      : sampleRange(choice?.overhang ?? style.roof.overhang, unit01(roofSeed, 3));
   const parapet =
     choice?.parapet !== undefined
       ? {
@@ -492,20 +512,28 @@ export function resolveBuildingRecipe(
     unit01(construction === seed ? facadeSeed : aspectSeed(construction, 'facade'), 0),
   );
   const windowSpec = style.facade.windows;
+  // A tower's stage is lit by small punched openings, whatever its style glazes a hall or a block
+  // with, and has no shopfront.
+  const tower = request.stack?.tower === true;
+  const width = sampleRange(windowSpec.width, unit01(facadeSeed, 1));
+  const height = sampleRange(windowSpec.height, unit01(facadeSeed, 2));
   const windows: FacadeWindows | undefined =
-    windowSpec.style === 'none' && windowSpec.groundFloor !== 'storefront'
+    windowSpec.style === 'none' && (tower || windowSpec.groundFloor !== 'storefront')
       ? undefined
       : {
-          style: windowSpec.style,
-          width: sampleRange(windowSpec.width, unit01(facadeSeed, 1)),
-          height: sampleRange(windowSpec.height, unit01(facadeSeed, 2)),
+          style: tower ? 'punched' : windowSpec.style,
+          width: tower ? Math.min(width, TOWER_OPENING.width) : width,
+          height: tower ? Math.min(height, TOWER_OPENING.height) : height,
           sill: sampleRange(windowSpec.sill, unit01(facadeSeed, 3)),
           probabilityPerBay: windowSpec.probabilityPerBay,
-          groundFloor: windowSpec.groundFloor,
+          groundFloor:
+            tower && windowSpec.groundFloor === 'storefront' ? 'same' : windowSpec.groundFloor,
         };
   if (windows !== undefined) facadeRhythm(windows, bayWidth, floorHeight, facadeSeed);
   const bandSpec = style.facade.bands;
-  const baseHeight = sampleRange(bandSpec.base.height, unit01(facadeSeed, 4));
+  // A plinth is where a wall meets the ground: a part raised off it (a tower's stage on the one
+  // below, a bridge) starts without one.
+  const baseHeight = minHeight > 0 ? 0 : sampleRange(bandSpec.base.height, unit01(facadeSeed, 4));
   const corniceHeight = bandSpec.cornice?.height ?? 0;
   const bands: FacadeBands | undefined =
     baseHeight > 0 || bandSpec.floorLines || corniceHeight > 0
@@ -531,49 +559,48 @@ export function resolveBuildingRecipe(
     (slot: MaterialSlot) =>
     (ref: string): boolean =>
       collapse && keep?.has(materialKey(slot, ref)) !== true;
+  // Buildings of one material identity draw every material and tint from it: one brick for all
+  // of a tower's stages. Otherwise the street shares the choice and the building keeps its tint.
+  const finish =
+    request.materialIdentity === undefined
+      ? seed
+      : buildingSeedString(
+          pack,
+          { id: style.id, version: style.version },
+          request.materialIdentity,
+        );
+  const stock = request.materialIdentity === undefined ? construction : finish;
   const wall = resolvePart(
     style.materials.wall,
     style,
-    seed,
+    finish,
     'wall',
     flat('wall'),
     undefined,
-    construction,
+    stock,
   );
-  const glass = glassTone(windowSpec.style, wall.color, aspectSeed(seed, 'glass'));
+  const glass = glassTone(
+    windows?.style ?? windowSpec.style,
+    wall.color,
+    aspectSeed(finish, 'glass'),
+  );
   const parts: BuildingRecipe['parts'] = {
     wall,
     roof:
       flatRoof !== undefined
-        ? resolvePart(flatRoof, style, seed, 'flatRoof', flat('roof'), undefined, construction)
-        : resolvePart(
-            style.materials.roof,
-            style,
-            seed,
-            'roof',
-            flat('roof'),
-            undefined,
-            construction,
-          ),
-    trim: resolvePart(
-      style.materials.trim,
-      style,
-      seed,
-      'trim',
-      flat('trim'),
-      undefined,
-      construction,
-    ),
+        ? resolvePart(flatRoof, style, finish, 'flatRoof', flat('roof'), undefined, stock)
+        : resolvePart(style.materials.roof, style, finish, 'roof', flat('roof'), undefined, stock),
+    trim: resolvePart(style.materials.trim, style, finish, 'trim', flat('trim'), undefined, stock),
     foundation: resolvePart(
       style.materials.foundation,
       style,
-      seed,
+      finish,
       'foundation',
       flat('foundation'),
     ),
     window:
       style.materials.window !== undefined
-        ? resolvePart(style.materials.window, style, seed, 'window', flat('window'), glass)
+        ? resolvePart(style.materials.window, style, finish, 'window', flat('window'), glass)
         : { ...DEFAULT_WINDOW_PART, color: [glass[0], glass[1], glass[2]] },
   };
 
