@@ -297,6 +297,9 @@ export function mappedPropRequests(
         environment,
       );
       const needle = poi.leafType === 'needleleaved' || poi.subclass === 'conifer';
+      // With no mapped height, a palm is of any age, as a park's are (molen.ecology's PALM_SCALE,
+      // 0.4–1.15 of its preset), and another tree within a fifth of its preset.
+      const [low, span] = plant?.family === 'palm' ? [0.4, 0.75] : [0.8, 0.4];
       model =
         plant === undefined
           ? needle
@@ -312,7 +315,7 @@ export function mappedPropRequests(
         Math.min(
           80,
           poi.height ??
-            (plant?.height ?? (needle ? 12 : 8)) * (0.8 + unit01(hashString(identity), 0) * 0.4),
+            (plant?.height ?? (needle ? 12 : 8)) * (low + unit01(hashString(identity), 0) * span),
         ),
       );
       const diameter = Math.max(

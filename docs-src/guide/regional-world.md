@@ -124,6 +124,11 @@ mangrove, deadwood, shrub, thicket, forb, vine, mat, fallen-wood, clipped hedge,
 parks, yards, verges, orchards, and wetlands. Regional refinements keep American cacti out of Old World wild
 desert profiles and avoid applying Australian eucalyptus profiles to New Zealand.
 
+A scattered plant varies from 0.75 to 1.2 times its preset's size. Palms vary more, 0.4 to 1.15
+times: a park's or a yard's palms are of every age, so a coconut is drawn from about 6 to 22 m tall
+rather than never below 11 m. A mapped palm with no `height` tag gets the same spread. Plantation
+rows (`crop_*` rules) keep an even 0.85 to 1.05, as they were planted together.
+
 Three forms draw the Old World's dryland silhouettes. A broadleaf `bottle` swells its trunk a third
 of the way up and keeps it stout under a crown of a few thick limbs (baobabs, Australia's boab,
 Pachypodium). In the cactus family, `candelabra` holds a crown of upright candles on a short woody

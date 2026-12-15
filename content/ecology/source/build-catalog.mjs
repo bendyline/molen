@@ -560,6 +560,18 @@ plants.splice(0, plants.length, ...basePlants.flatMap(plantVariants));
 const refs = new Set(plants.map((entry) => entry.id));
 /** Crown width at scale 1, by plant id: a `crowns` rule fits each plant to its crown with it. */
 const plantWidths = new Map(plants.map((entry) => [entry.id, entry.width]));
+const plantFamilies = new Map(plants.map((entry) => [entry.id, entry.family]));
+/**
+ * Sizes of a palm outside a plantation, against the mature height its preset gives. A palm grows
+ * by adding trunk for decades, and a park's or a yard's palms are of every age: a young coconut
+ * stands under a two-storey eave and an old one rises past a five-storey roof. The usual
+ * 0.75–1.2 drew every coconut 11–23 m tall, 3½ storeys at the least. This range
+ * gives 6–22 m with the forms (a quarter under 10 m). A small palm is drawn as the whole palm
+ * scaled down, its fronds shorter too, which reads as a young or a smaller palm. Plantation rows
+ * (`crop_*`) keep their own even range: they were planted together.
+ * molen-worldgen-earth's mapped-props.ts gives a mapped palm with no `height` the same spread.
+ */
+const PALM_SCALE = { min: 0.4, max: 1.15 };
 const population = (name, weight = 1) => {
   const model = `molen.ecology.plant.${name}`;
   if (!refs.has(model)) throw new Error(`Unknown plant ${name}`);
@@ -570,7 +582,7 @@ const population = (name, weight = 1) => {
       weight: 1,
     })),
     weight,
-    scale: { min: 0.75, max: 1.2 },
+    scale: plantFamilies.get(model) === 'palm' ? PALM_SCALE : { min: 0.75, max: 1.2 },
     widthScale: { min: 0.85, max: 1.15 },
     // `align` is left at its default, upright: written out on every population it cost 36 KB of
     // the download. `yaw` stays, as the sampler turns a population without one to face north.
