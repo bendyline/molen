@@ -4626,6 +4626,52 @@ describe('budgeted terrain publication', () => {
     }
   });
 
+  it('goes idle when ground held for its cut outruns the budget, with no frame to finish it', async () => {
+    // A CI runner slow enough to spend the whole cut budget on the first tile's water left the
+    // other tiles held for theirs, and whenIdle pending until the test timed out. Each cut here
+    // reads 6 ms on a clock that otherwise keeps real time, past the 4 ms budget.
+    const realNow = performance.now.bind(performance);
+    let slowness = 0;
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => realNow() + slowness);
+    const cutGround = TerrainGroundCutoutController.prototype.update;
+    const slowCut = vi
+      .spyOn(TerrainGroundCutoutController.prototype, 'update')
+      .mockImplementation(function (this: TerrainGroundCutoutController, ...args) {
+        slowness += 6;
+        return cutGround.apply(this, args);
+      });
+    const d = descriptor({ maxLevel: 1 });
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 8,
+        maxResidentTiles: 16,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 4,
+        layers: [
+          { id: 'water', category: 'hydrology', minLevel: 1, createTile: () => new THREE.Group() },
+        ],
+      },
+    );
+    try {
+      const settled = await Promise.race([
+        stream.whenIdle().then(() => 'idle'),
+        new Promise((resolve) => setTimeout(() => resolve('still held'), 2_000)),
+      ]);
+      expect(settled).toBe('idle');
+      expect(slowCut.mock.calls.length).toBeGreaterThan(1);
+      expect(stream.displayedTiles().map(({ level }) => level)).toEqual([1, 1, 1, 1]);
+    } finally {
+      stream.dispose();
+      slowCut.mockRestore();
+      clock.mockRestore();
+    }
+  });
+
   it('recomputes ground cutouts only when visibility or a surface changes', async () => {
     // whenIdle waits for loading, not frame-budgeted cuts. Keep the clock fixed so setup
     // finishes cutting even on a busy runner; this test measures invalidation, not budgets.

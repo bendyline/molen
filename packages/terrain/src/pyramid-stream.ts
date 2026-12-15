@@ -1794,6 +1794,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   private cutAhead = new Map<string, number>();
   /** Of those, the tiles a cut pass has reached since they began to wait. */
   private readonly cutAheadReached = new Set<string>();
+  /** The pass a held tile's unfinished cut waits for when no frame comes (see `wakeForCut`). */
+  private cutWake: ReturnType<typeof setTimeout> | undefined;
   /**
    * A visibility pass requested by a publication. A fast flight publishes dozens of tiles and
    * layers in one admission flush, and each ran the whole pass (the selection against displayed
@@ -3130,6 +3132,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     this.disposed = true;
     for (const detach of this.detachLayers.splice(0)) detach();
     clearTimeout(this.trackSilence);
+    clearTimeout(this.cutWake);
     for (const request of this.pending.values()) request.controller.abort();
     for (const request of this.pendingLayers.values()) request.controller.abort();
     this.pending.clear();
@@ -4267,6 +4270,30 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.cutWindowSpent += performance.now() - now;
       if (ahead !== undefined) this.reachCutAhead();
     }
+    this.wakeForCut();
+  }
+
+  /**
+   * A tile held for its cut (see `holdForCut`) keeps the stream from going idle, and a cut that
+   * outran its budget waits for the next pass. Frames bring that pass; without them (a hidden page,
+   * a test awaiting `whenIdle`) nothing asked for one, and a CI runner slow enough to spend the
+   * budget on the first tile's cut left `whenIdle` pending forever. This asks for it once the budget
+   * renews (CUT_IDLE_WINDOW_MS) with no frame having renewed it first.
+   */
+  private wakeForCut(): void {
+    if (this.cutWake !== undefined || this.disposed) return;
+    if (!this.cutoutsDirty || this.cutAhead.size === 0) return;
+    const delay = Math.ceil(this.cutWindowStart + CUT_IDLE_WINDOW_MS - performance.now());
+    this.cutWake = setTimeout(
+      () => {
+        this.cutWake = undefined;
+        if (this.disposed) return;
+        // A frame renewed the budget meanwhile, so frames are coming: leave the cut to them.
+        if (performance.now() - this.cutWindowStart < CUT_IDLE_WINDOW_MS) this.wakeForCut();
+        else if (this.cutoutsDirty && this.cutAhead.size > 0) this.requestVisibility();
+      },
+      Math.max(1, delay),
+    );
   }
 
   /**
