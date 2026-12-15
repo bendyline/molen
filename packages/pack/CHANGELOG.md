@@ -1,3 +1,9 @@
+## @bendyline/molen-pack [0.0.18](https://github.com/bendyline/molen/compare/@bendyline/molen-pack@0.0.17...@bendyline/molen-pack@0.0.18) (2026-12-15)
+
+### Bug Fixes
+
+* Speed up stylepack loading and hashing ([64f2ae9](https://github.com/bendyline/molen/commit/64f2ae9a8db3e0eb14ab5f2fdf1ed1e33dc07634))
+
 ## @bendyline/molen-pack [0.0.17](https://github.com/bendyline/molen/compare/@bendyline/molen-pack@0.0.16...@bendyline/molen-pack@0.0.17) (2026-12-14)
 
 

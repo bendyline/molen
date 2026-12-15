@@ -1,3 +1,11 @@
+## @bendyline/molen-figures [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.23...@bendyline/molen-figures@0.0.24) (2026-12-15)
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.18
+* **@bendyline/molen-client:** upgraded to 0.0.24
+
 ## @bendyline/molen-figures [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-figures@0.0.22...@bendyline/molen-figures@0.0.23) (2026-12-14)
 
 ### Bug Fixes

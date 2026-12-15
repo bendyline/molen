@@ -1,3 +1,23 @@
+## @bendyline/molen-worldgen [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.23...@bendyline/molen-worldgen@0.0.24) (2026-12-15)
+
+### Bug Fixes
+
+* Add Earth graphics P3–P6 rendering upgrades ([6aac668](https://github.com/bendyline/molen/commit/6aac668a3e26b90b529f8e805f2d785286cc2786))
+* Bug fixes ([7f121c8](https://github.com/bendyline/molen/commit/7f121c84f70268239440eb9177e79edb58e5d770))
+* GFX improvement and streaming ([c9c9bf1](https://github.com/bendyline/molen/commit/c9c9bf183fe1c6307ec4e61db0ba3d56b544d8d3))
+* Graphics improvements ([4ba7639](https://github.com/bendyline/molen/commit/4ba7639f2777319d680f4e5e83dbabe89d7513ea))
+* Probe LOD flicker and tunnel perf hotspots ([4fea180](https://github.com/bendyline/molen/commit/4fea18091c1adfc32c2791dce22fbd0ed1f1775c))
+* Speed up stylepack loading and hashing ([64f2ae9](https://github.com/bendyline/molen/commit/64f2ae9a8db3e0eb14ab5f2fdf1ed1e33dc07634))
+* Test fixes ([2d3cf6e](https://github.com/bendyline/molen/commit/2d3cf6e2c37e1744def999de6b3bf4c0050c1b5a))
+* Unify Earth effects and improve tower generation ([541ec00](https://github.com/bendyline/molen/commit/541ec00a52ddb5db46a23cad78de28276be6ca39))
+* Updates for recordings ([6bbf317](https://github.com/bendyline/molen/commit/6bbf31793392170c39e5b76b32e34fac76f06f45))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.18
+* **@bendyline/molen-client:** upgraded to 0.0.24
+
 ## @bendyline/molen-worldgen [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.22...@bendyline/molen-worldgen@0.0.23) (2026-12-14)
 
 ### Bug Fixes

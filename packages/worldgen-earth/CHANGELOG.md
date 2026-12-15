@@ -1,3 +1,25 @@
+## @bendyline/molen-worldgen-earth [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.24...@bendyline/molen-worldgen-earth@0.0.25) (2026-12-15)
+
+### Bug Fixes
+
+* Add Earth graphics P3–P6 rendering upgrades ([6aac668](https://github.com/bendyline/molen/commit/6aac668a3e26b90b529f8e805f2d785286cc2786))
+* Bug fixes ([7f121c8](https://github.com/bendyline/molen/commit/7f121c84f70268239440eb9177e79edb58e5d770))
+* GFX improvement and streaming ([c9c9bf1](https://github.com/bendyline/molen/commit/c9c9bf183fe1c6307ec4e61db0ba3d56b544d8d3))
+* Terrain height semantics and MiG-29 joins ([0a8c4c1](https://github.com/bendyline/molen/commit/0a8c4c1ebd949deef8fad9ada904065c02da3e2c))
+* Test fixes ([2d3cf6e](https://github.com/bendyline/molen/commit/2d3cf6e2c37e1744def999de6b3bf4c0050c1b5a))
+* Unify Earth effects and improve tower generation ([541ec00](https://github.com/bendyline/molen/commit/541ec00a52ddb5db46a23cad78de28276be6ca39))
+* Update palm trees ([6639598](https://github.com/bendyline/molen/commit/66395989a890d45d320597c4412ab30d77e42875))
+* Update regional coverage expectations ([e8e6fe6](https://github.com/bendyline/molen/commit/e8e6fe6c99fc567a6363e39ee3cbac73e30f48ed))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.26
+* **@bendyline/molen-kernel:** upgraded to 0.0.18
+* **@bendyline/molen-terrain:** upgraded to 0.0.25
+* **@bendyline/molen-worldgen:** upgraded to 0.0.24
+* **@bendyline/molen-client:** upgraded to 0.0.24
+
 ## @bendyline/molen-worldgen-earth [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.23...@bendyline/molen-worldgen-earth@0.0.24) (2026-12-14)
 
 ### Bug Fixes

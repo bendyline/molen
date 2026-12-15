@@ -1,3 +1,32 @@
+## @bendyline/molen-earth [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.25...@bendyline/molen-earth@0.0.26) (2026-12-15)
+
+### Bug Fixes
+
+* Add Earth graphics P3–P6 rendering upgrades ([6aac668](https://github.com/bendyline/molen/commit/6aac668a3e26b90b529f8e805f2d785286cc2786))
+* Add electric canal launch and shore speedups ([0f38bbc](https://github.com/bendyline/molen/commit/0f38bbc580927d1e601a64bdd05030ad9037fe7d))
+* Bug fixes ([7f121c8](https://github.com/bendyline/molen/commit/7f121c84f70268239440eb9177e79edb58e5d770))
+* GFX improvement and streaming ([c9c9bf1](https://github.com/bendyline/molen/commit/c9c9bf183fe1c6307ec4e61db0ba3d56b544d8d3))
+* Graphics improvements ([4ba7639](https://github.com/bendyline/molen/commit/4ba7639f2777319d680f4e5e83dbabe89d7513ea))
+* Optimize terrain and aircraft collisions ([1e19375](https://github.com/bendyline/molen/commit/1e193755bfb35272ca034300bff31d111881b432))
+* Rendering updates ([73329b1](https://github.com/bendyline/molen/commit/73329b12cdc15ecb0cd40b3c70d0ddf29db2fb60))
+* Speed up stylepack loading and hashing ([64f2ae9](https://github.com/bendyline/molen/commit/64f2ae9a8db3e0eb14ab5f2fdf1ed1e33dc07634))
+* Test fixes ([2d3cf6e](https://github.com/bendyline/molen/commit/2d3cf6e2c37e1744def999de6b3bf4c0050c1b5a))
+* Unify Earth effects and improve tower generation ([541ec00](https://github.com/bendyline/molen/commit/541ec00a52ddb5db46a23cad78de28276be6ca39))
+* Update livery renders, bug fixes ([d97e171](https://github.com/bendyline/molen/commit/d97e1713cc69bb74ebbae82f5b31aa5087f795a0))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.26
+* **@bendyline/molen-figures:** upgraded to 0.0.24
+* **@bendyline/molen-kernel:** upgraded to 0.0.18
+* **@bendyline/molen-pack:** upgraded to 0.0.18
+* **@bendyline/molen-terrain:** upgraded to 0.0.25
+* **@bendyline/molen-worldgen:** upgraded to 0.0.24
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.25
+* **@bendyline/molen-dioramas:** upgraded to 0.0.17
+* **@bendyline/molen-client:** upgraded to 0.0.24
+
 ## @bendyline/molen-earth [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.24...@bendyline/molen-earth@0.0.25) (2026-12-14)
 
 ### Bug Fixes

@@ -1,3 +1,23 @@
+## @bendyline/molen-tooling [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.24...@bendyline/molen-tooling@0.0.25) (2026-12-15)
+
+### Bug Fixes
+
+* Bug fixes ([7f121c8](https://github.com/bendyline/molen/commit/7f121c84f70268239440eb9177e79edb58e5d770))
+* Unify Earth effects and improve tower generation ([541ec00](https://github.com/bendyline/molen/commit/541ec00a52ddb5db46a23cad78de28276be6ca39))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.26
+* **@bendyline/molen-client:** upgraded to 0.0.24
+* **@bendyline/molen-figures:** upgraded to 0.0.24
+* **@bendyline/molen-kernel:** upgraded to 0.0.18
+* **@bendyline/molen-pack:** upgraded to 0.0.18
+* **@bendyline/molen-physics-rapier:** upgraded to 0.0.18
+* **@bendyline/molen-terrain:** upgraded to 0.0.25
+* **@bendyline/molen-worldgen:** upgraded to 0.0.24
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.25
+
 ## @bendyline/molen-tooling [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.23...@bendyline/molen-tooling@0.0.24) (2026-12-14)
 
 ### Bug Fixes

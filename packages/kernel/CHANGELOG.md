@@ -1,3 +1,10 @@
+## @bendyline/molen-kernel [0.0.18](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.17...@bendyline/molen-kernel@0.0.18) (2026-12-15)
+
+### Bug Fixes
+
+* Optimize terrain and aircraft collisions ([1e19375](https://github.com/bendyline/molen/commit/1e193755bfb35272ca034300bff31d111881b432))
+* Rendering updates ([73329b1](https://github.com/bendyline/molen/commit/73329b12cdc15ecb0cd40b3c70d0ddf29db2fb60))
+
 ## @bendyline/molen-kernel [0.0.17](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.16...@bendyline/molen-kernel@0.0.17) (2026-12-14)
 
 ### Bug Fixes

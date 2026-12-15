@@ -1,3 +1,14 @@
+## @bendyline/molen-client [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.23...@bendyline/molen-client@0.0.24) (2026-12-15)
+
+### Bug Fixes
+
+* Add Earth graphics P3–P6 rendering upgrades ([6aac668](https://github.com/bendyline/molen/commit/6aac668a3e26b90b529f8e805f2d785286cc2786))
+* Graphics improvements ([4ba7639](https://github.com/bendyline/molen/commit/4ba7639f2777319d680f4e5e83dbabe89d7513ea))
+* Probe LOD flicker and tunnel perf hotspots ([4fea180](https://github.com/bendyline/molen/commit/4fea18091c1adfc32c2791dce22fbd0ed1f1775c))
+* Rendering updates ([73329b1](https://github.com/bendyline/molen/commit/73329b12cdc15ecb0cd40b3c70d0ddf29db2fb60))
+* Test fixes ([2d3cf6e](https://github.com/bendyline/molen/commit/2d3cf6e2c37e1744def999de6b3bf4c0050c1b5a))
+* Unify Earth effects and improve tower generation ([541ec00](https://github.com/bendyline/molen/commit/541ec00a52ddb5db46a23cad78de28276be6ca39))
+
 ## @bendyline/molen-client [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.22...@bendyline/molen-client@0.0.23) (2026-12-14)
 
 ### Bug Fixes

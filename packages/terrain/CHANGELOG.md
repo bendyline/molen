@@ -1,3 +1,28 @@
+## @bendyline/molen-terrain [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.24...@bendyline/molen-terrain@0.0.25) (2026-12-15)
+
+### Bug Fixes
+
+* Add Earth graphics P3–P6 rendering upgrades ([6aac668](https://github.com/bendyline/molen/commit/6aac668a3e26b90b529f8e805f2d785286cc2786))
+* Add electric canal launch and shore speedups ([0f38bbc](https://github.com/bendyline/molen/commit/0f38bbc580927d1e601a64bdd05030ad9037fe7d))
+* Bug fixes ([7f121c8](https://github.com/bendyline/molen/commit/7f121c84f70268239440eb9177e79edb58e5d770))
+* GFX improvement and streaming ([c9c9bf1](https://github.com/bendyline/molen/commit/c9c9bf183fe1c6307ec4e61db0ba3d56b544d8d3))
+* Graphics improvements ([4ba7639](https://github.com/bendyline/molen/commit/4ba7639f2777319d680f4e5e83dbabe89d7513ea))
+* More updates for water ([e76dea7](https://github.com/bendyline/molen/commit/e76dea7ba5749c948c2172f6cc62b2afde92cf5c))
+* Optimize terrain and aircraft collisions ([1e19375](https://github.com/bendyline/molen/commit/1e193755bfb35272ca034300bff31d111881b432))
+* Optimize terrain grading with cached water caps ([7348701](https://github.com/bendyline/molen/commit/7348701a88e57112d2899adc72f708b1695c51b2))
+* Pass ground-cap corrections to terrain worker ([7b96f5e](https://github.com/bendyline/molen/commit/7b96f5e28aca83510ff827fd49eef54ec1ff6b20))
+* Probe LOD flicker and tunnel perf hotspots ([4fea180](https://github.com/bendyline/molen/commit/4fea18091c1adfc32c2791dce22fbd0ed1f1775c))
+* Rendering updates ([73329b1](https://github.com/bendyline/molen/commit/73329b12cdc15ecb0cd40b3c70d0ddf29db2fb60))
+* Terrain height semantics and MiG-29 joins ([0a8c4c1](https://github.com/bendyline/molen/commit/0a8c4c1ebd949deef8fad9ada904065c02da3e2c))
+* Unify Earth effects and improve tower generation ([541ec00](https://github.com/bendyline/molen/commit/541ec00a52ddb5db46a23cad78de28276be6ca39))
+
+
+### Dependencies
+
+* **@bendyline/molen-pack:** upgraded to 0.0.18
+* **@bendyline/molen-client:** upgraded to 0.0.24
+* **@bendyline/molen-kernel:** upgraded to 0.0.18
+
 ## @bendyline/molen-terrain [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.23...@bendyline/molen-terrain@0.0.24) (2026-12-14)
 
 ### Bug Fixes

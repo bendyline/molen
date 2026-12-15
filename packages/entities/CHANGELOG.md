@@ -1,3 +1,18 @@
+## @bendyline/molen-entities [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.22...@bendyline/molen-entities@0.0.23) (2026-12-15)
+
+### Bug Fixes
+
+* Add electric canal launch and shore speedups ([0f38bbc](https://github.com/bendyline/molen/commit/0f38bbc580927d1e601a64bdd05030ad9037fe7d))
+* Rendering updates ([73329b1](https://github.com/bendyline/molen/commit/73329b12cdc15ecb0cd40b3c70d0ddf29db2fb60))
+* Terrain height semantics and MiG-29 joins ([0a8c4c1](https://github.com/bendyline/molen/commit/0a8c4c1ebd949deef8fad9ada904065c02da3e2c))
+* Updates for recordings ([6bbf317](https://github.com/bendyline/molen/commit/6bbf31793392170c39e5b76b32e34fac76f06f45))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.18
+* **@bendyline/molen-pack:** upgraded to 0.0.18
+
 ## @bendyline/molen-entities [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.21...@bendyline/molen-entities@0.0.22) (2026-12-14)
 
 ### Bug Fixes
