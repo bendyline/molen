@@ -369,8 +369,14 @@ async function readWorldgen(
       .readJson(stylepackPath)
       // Sidecars stay unread: the landmark streamer reads and checks one when it first draws its
       // landmark (worldgen.ts). Read here, ~5,900 of them were most of a first visit's requests.
+      // The pack's content hash names the documents for the view's caches (the resolved pack's
+      // `hash` keys generated tiles, in memory, for this session), so they are not hashed again
+      // here: about 200 ms of a desktop's page thread before the view could mount.
       .then((root) =>
-        resolveStylePackDocuments(root, (path) => styles.readJson(path), { assets: 'listed' }),
+        resolveStylePackDocuments(root, (path) => styles.readJson(path), {
+          assets: 'listed',
+          hash: styles.manifest.contentHash,
+        }),
       ),
     earth.readJson<RegionAtlasDoc>(earth.manifest.provides.atlas?.[0] ?? 'world.atlas.json'),
     styles.readJson<{ models: Record<string, string> }>(landmarkPath),

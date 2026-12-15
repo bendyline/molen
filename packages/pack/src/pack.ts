@@ -55,7 +55,10 @@ export interface OpenPackOptions {
   /** Aborts opening and every later read. */
   signal?: AbortSignal;
   retry?: PackRetryOptions;
-  /** Reads in flight at once (default 6). */
+  /**
+   * Reads in flight at once (default 6 for a zip's range reads; 24 for an unzipped pack, where
+   * each read is one file's request).
+   */
   concurrency?: number;
   /** 'crc' (default) checks each zip member; 'sha256' also checks every file's hash. */
   integrity?: 'crc' | 'sha256';
@@ -361,6 +364,16 @@ export function isDirectoryPackUrl(url: string | URL): boolean {
   return pathname.split('/').at(-1) === PACK_MANIFEST_ENTRY;
 }
 
+/**
+ * File reads an unzipped pack keeps in flight by default. Each is one small request that a zip
+ * would have served from a block it already holds, so the round trip, not the bandwidth, sets the
+ * pace, and the HTTP/2 and HTTP/3 hosts packs are served from multiplex far more. At 6, a style
+ * pack published unzipped took 48 s to read its ~1,060 load-time documents from a CDN edge that
+ * had not cached them (~270 ms each); an HTTP/1.1 host is held to its own per-host limit by the
+ * browser either way.
+ */
+const DIRECTORY_CONCURRENCY = 24;
+
 /** A pack whose files sit loose beside its manifest; each read fetches one file. */
 class DirectoryPack extends BasePack {
   private readonly flights = new Map<
@@ -403,7 +416,7 @@ class DirectoryPack extends BasePack {
             this.waiting.splice(next === -1 ? 0 : next, 1)[0]?.start();
           });
       };
-      if (this.active < (this.options.concurrency ?? 6)) start();
+      if (this.active < (this.options.concurrency ?? DIRECTORY_CONCURRENCY)) start();
       else this.waiting.push({ high, start });
     });
   }

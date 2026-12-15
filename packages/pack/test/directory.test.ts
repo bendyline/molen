@@ -179,6 +179,50 @@ describe('unzipped packs', () => {
     ).rejects.toThrow(/expected sha256:0000/);
   });
 
+  it('reads 24 files at once by default, or the concurrency asked for', async () => {
+    const out = await temp();
+    const docs = Array.from({ length: 60 }, (_, i) => ({
+      path: `docs/d${i}.json`,
+      bytes: encode(JSON.stringify({ i })),
+    }));
+    const hosted = await hostPacks(await builtPacks([...sampleFiles(), ...docs]), {
+      outDir: out,
+      zipBelow: 0,
+    });
+    const entry = hosted.index.packs['example.pack'] as { file: string };
+    /** The CDN with each file's response held a moment, counting requests in flight. */
+    const slow = (): typeof fetch & { peak: number } => {
+      const inner = cdn(out);
+      let active = 0;
+      const counted = Object.assign(
+        (async (input: RequestInfo | URL, init?: RequestInit) => {
+          if (String(input).endsWith('molen-pack.json')) return inner(input, init);
+          active++;
+          counted.peak = Math.max(counted.peak, active);
+          await new Promise((resolve) => setTimeout(resolve, 5));
+          try {
+            return await inner(input, init);
+          } finally {
+            active--;
+          }
+        }) as typeof fetch,
+        { peak: 0 },
+      );
+      return counted;
+    };
+    const readAll = async (pack: Awaited<ReturnType<typeof openDirectoryPack>>): Promise<void> => {
+      await Promise.all(docs.map((doc) => pack.readJson(doc.path)));
+    };
+    const byDefault = slow();
+    await readAll(await openDirectoryPack(new URL(entry.file, CDN), { fetch: byDefault }));
+    expect(byDefault.peak).toBe(24);
+    const asked = slow();
+    await readAll(
+      await openDirectoryPack(new URL(entry.file, CDN), { fetch: asked, concurrency: 4 }),
+    );
+    expect(asked.peak).toBe(4);
+  });
+
   it('reports a missing manifest as an HTTP error', async () => {
     const out = await temp();
     await expect(

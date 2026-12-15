@@ -407,6 +407,13 @@ sidecar when the asset is first used and check it then with `checkAssetSidecar(d
 The default pack lists ~5,900 sidecars (~25 MB), so this is most of what a first load fetches. The
 Earth view resolves this way, and its landmark streaming checks each sidecar as it loads.
 
+The resolved pack's `hash` is a canonical hash over every document, which costs about 200 ms of
+the ~340 ms the default pack takes to resolve on a desktop. A runtime that already has an identity
+for the documents can pass it: `resolveStylePackDocuments(root, readDoc, { hash:
+pack.manifest.contentHash })` validates as before and takes that as the `hash`. Use it where the hash
+keys something within one engine version (the Earth view's tile cache does); leave it out where the
+hash must be reproduced from the documents alone.
+
 ## 7. Earth binding: `molen/region-atlas@1`
 
 An atlas lists prioritized regions (a lon/lat bbox and/or polygons) with ordered style rules and a

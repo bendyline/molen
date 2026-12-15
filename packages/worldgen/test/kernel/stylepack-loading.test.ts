@@ -35,7 +35,7 @@ describe('style pack document loading', () => {
     expect(concurrent.assets).toEqual(concurrent.root.assets);
   }, 30_000); // Serial reads of the full pack can exceed 5 s under parallel test load.
 
-  it('reads documents concurrently, at most 16 at a time, and each only once', async () => {
+  it('reads documents concurrently, at most 64 at a time, and each only once', async () => {
     let inFlight = 0;
     let peak = 0;
     const reads = new Map<string, number>();
@@ -43,15 +43,17 @@ describe('style pack document loading', () => {
       reads.set(path, (reads.get(path) ?? 0) + 1);
       inFlight++;
       peak = Math.max(peak, inFlight);
-      // Hold the slot while the other readers start. A timer here cost a tick per 16 documents,
-      // over 5 s on Windows once the pack passed 5,000.
+      // Hold the slot while the other readers start. A timer here cost a tick per batch of
+      // documents (16 then), over 5 s on Windows once the pack passed 5,000.
       await turn();
       inFlight--;
       return readJson(path);
     };
     await resolveStylePackDocuments(await readJson('stylepack.json'), reader);
-    expect(peak).toBeGreaterThan(1);
-    expect(peak).toBeLessThanOrEqual(16);
+    // The bound is wide so the pack reader's own limit decides what reaches the network
+    // (stylepack.ts, READ_CONCURRENCY): an unzipped pack fetches 24 files at a time.
+    expect(peak).toBeGreaterThan(16);
+    expect(peak).toBeLessThanOrEqual(64);
     expect([...reads.values()].every((count) => count === 1)).toBe(true);
   }, 30_000); // ~5,200 documents since 2026-12-02: 3.6 s alone, over 5 s in a full run.
 
