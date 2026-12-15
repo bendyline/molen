@@ -3,6 +3,7 @@ import {
   createClassifiedCoverTileEnricher,
   prepareTerrainClassifiedCover,
   terrainClassifiedCoverFor,
+  terrainClassifiedFillFor,
   withTerrainClassifiedCover,
 } from '../src/classified-cover';
 import type { TerrainPyramidTileAddress } from '../src/pyramid-types';
@@ -133,6 +134,80 @@ describe('classified cover beneath unmapped ground', () => {
     const own = await source.load({ level: 7, x: 10, z: 20 }, signal);
     expect(own?.landcover.map((f) => f.class)).toEqual(['residential']);
     expect(loads).toEqual(['7/10/20']);
+  });
+
+  /** A zoom-7 tile whose classification stops short of the coast: forest to u 0.5, a town past it. */
+  function coastTile(): TerrainSemanticTile {
+    const tile = createEmptyTerrainSemanticTile();
+    tile.landcover = [
+      { class: 'forest', evidence: 'classified', polygons: [square(0, 0, 0.5, 1)] },
+      { class: 'urban_area', evidence: 'classified', polygons: [square(0.9, 0, 1, 0.2)] },
+    ];
+    return tile;
+  }
+  const maxU = (feature: TerrainLandcoverFeature | undefined): number =>
+    Math.max(...(feature?.polygons ?? []).flatMap((polygon) => polygon.outer.map((p) => p[0])));
+  const minU = (feature: TerrainLandcoverFeature | undefined): number =>
+    Math.min(...(feature?.polygons ?? []).flatMap((polygon) => polygon.outer.map((p) => p[0])));
+
+  it('names land the generalized classification leaves out by its nearest polygon', () => {
+    const prepared = must(prepareTerrainClassifiedCover(coastTile(), coarse));
+    expect(prepared.others).toHaveLength(1);
+    // Level 9, the column just east of the forest's edge (u 0.5 to 0.75 of the zoom-7 tile): the
+    // reach, 1/32 of that tile, is an eighth of this one, two of its sixteen columns.
+    const beside = { level: 9, x: 42, z: 82 };
+    const fill = terrainClassifiedFillFor(prepared, beside);
+    expect(fill.map((f) => [f.class, f.evidence])).toEqual([['forest', 'classified']]);
+    expect(minU(fill[0])).toBeCloseTo(-1 / 64);
+    expect(maxU(fill[0])).toBeCloseTo(2 / 16);
+    // The tile's own water stays unnamed: its first column is sea.
+    const sea = [{ class: 'ocean', polygons: [square(0, 0, 1 / 16, 1)] }];
+    const dry = terrainClassifiedFillFor(prepared, beside, sea);
+    expect(minU(dry[0])).toBeCloseTo(1 / 16);
+    expect(maxU(dry[0])).toBeCloseTo(2 / 16);
+    // A wider reach names more; out of reach (the next column east), nothing.
+    expect(maxU(terrainClassifiedFillFor(prepared, beside, [], { reach: 1 / 8 })[0])).toBeCloseTo(
+      8 / 16,
+    );
+    expect(terrainClassifiedFillFor(prepared, { level: 9, x: 43, z: 82 })).toEqual([]);
+    // Inside the forest everything is named already.
+    expect(terrainClassifiedFillFor(prepared, { level: 9, x: 40, z: 82 })).toEqual([]);
+  });
+
+  it('leaves land nearest a class that is not carried unnamed', () => {
+    const prepared = must(prepareTerrainClassifiedCover(coastTile(), coarse));
+    // Level 9's third column, top row (u 0.5 to 0.75): the forest's edge to the west, the
+    // classified town (from u 0.9) to the east. With reach to spare, cells west of u 0.7 are
+    // nearer the forest and take it; the rest are nearer the town and stay unnamed.
+    const fill = terrainClassifiedFillFor(prepared, { level: 9, x: 42, z: 80 }, [], {
+      reach: 1,
+    });
+    expect(fill.map((f) => f.class)).toEqual(['forest']);
+    expect(maxU(fill[0])).toBeCloseTo(13 / 16);
+    // In the last column every cell is nearer the town.
+    expect(terrainClassifiedFillFor(prepared, { level: 9, x: 43, z: 80 }, [], { reach: 1 })).toEqual(
+      [],
+    );
+  });
+
+  it('fills beneath the clipped cover in the enricher unless turned off', async () => {
+    const cover = { load: async () => coastTile() };
+    const base = { load: async () => createEmptyTerrainSemanticTile() };
+    const signal = new AbortController().signal;
+    // Level 13, a tile just east of the forest's edge (u 0.5 = column 32 of 64).
+    const address = { level: 13, x: 10 * 64 + 32, z: 20 * 64 + 10 };
+    const filled = await createClassifiedCoverTileEnricher<typeof base>(cover, { level: 7 })(
+      base,
+    ).load(address, signal);
+    expect(filled?.landcover.map((f) => [f.class, f.id])).toEqual([
+      ['forest', 'classified-fill:forest'],
+      ['forest', undefined],
+    ]);
+    const plain = await createClassifiedCoverTileEnricher<typeof base>(cover, {
+      level: 7,
+      fill: false,
+    })(base).load(address, signal);
+    expect(plain?.landcover.map((f) => f.class)).toEqual(['forest']);
   });
 
   it('leaves tiles as they are when the classified tile fails or is aborted', async () => {

@@ -657,13 +657,23 @@ export class Renderer {
     const far = focus?.far;
     if (far !== undefined && (!(far.radius > 0) || !Number.isFinite(far.radius)))
       throw new RangeError('Far shadow radius must be a positive number of meters');
+    if (far?.mapSize !== undefined && !(Number.isInteger(far.mapSize) && far.mapSize >= 256))
+      throw new RangeError('Far shadow map size must be a whole number of texels from 256');
     this.shadowFocus =
       focus === undefined
         ? undefined
         : {
             center: [...focus.center],
             radius: focus.radius,
-            ...(far !== undefined ? { far: { center: [...far.center], radius: far.radius } } : {}),
+            ...(far !== undefined
+              ? {
+                  far: {
+                    center: [...far.center],
+                    radius: far.radius,
+                    ...(far.mapSize !== undefined ? { mapSize: far.mapSize } : {}),
+                  },
+                }
+              : {}),
           };
   }
 
@@ -832,6 +842,15 @@ export class Renderer {
     );
   }
 
+  /** The largest texture this device draws (WebGL's own limit; 4096 when it does not say). */
+  private maxTextureSize(): number {
+    const capabilities = (this.three as THREE.WebGLRenderer).capabilities as
+      | { maxTextureSize?: number }
+      | undefined;
+    const size = capabilities?.maxTextureSize;
+    return typeof size === 'number' && size >= 256 ? size : 4096;
+  }
+
   /** The directional lights standing for the sun: the environment rig's, and the sky's. */
   private sunLights(): THREE.DirectionalLight[] {
     const lights: THREE.DirectionalLight[] = [];
@@ -906,7 +925,11 @@ export class Renderer {
             ),
             radius: focus.far.radius,
             // A quarter of the focused map's memory at 'high': the far map's texels are meters.
-            mapSize: Math.min(2048, light.shadow.mapSize.x),
+            // A host that asks for more (a frame drawn offline) gets it, up to the device's limit.
+            mapSize:
+              focus.far.mapSize !== undefined
+                ? Math.min(focus.far.mapSize, this.maxTextureSize())
+                : Math.min(2048, light.shadow.mapSize.x),
             biasAddsTowardLight: reversedPcf,
             worldOrigin: this.worldOrigin,
             now: performance.now(),

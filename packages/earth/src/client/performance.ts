@@ -784,6 +784,28 @@ export function earthFixedObjectPixelError(quality: EarthFixedQuality): number {
 }
 
 /**
+ * The sun's far shadow map for frames drawn without a frame rate to keep: 24 km round the camera
+ * at 8192 texels (about 6 m each). The view's own far map is 2 to 6 km across at 2048 texels:
+ * past it nothing casts, so in a film buildings, trees and ridges gained their shadows as the
+ * camera came within a few kilometers, a ring of shadow travelling with it. Drawn this wide, every
+ * shadow a viewer can make out is there from the first frame. The map takes about 256 MB of
+ * graphics memory, and each redraw draws all the scenery within 24 km.
+ */
+export const EARTH_WIDE_FAR_SHADOW = { radius: 24_000, mapSize: 8_192 } as const;
+
+/**
+ * The far shadow map a fixed quality draws with when it is wider than the view's own
+ * (`EARTH_WIDE_FAR_SHADOW`): always at `'cinema'`, and at `'ultra'` while an export draws frame by
+ * frame (`offline`). Undefined: the view's own.
+ */
+export function earthFixedFarShadow(
+  quality: EarthFixedQuality,
+  offline: boolean,
+): { radius: number; mapSize: number } | undefined {
+  return quality === 'cinema' || (offline && quality === 'ultra') ? EARTH_WIDE_FAR_SHADOW : undefined;
+}
+
+/**
  * Pixel ratio for a fixed quality, before the view's `maxPixelRatio`. The terrain presets draw at
  * the device's ratio. `'ultra'` supersamples by the Ultra tier's resolution scale (1.25×) as far as
  * the tier's pixel budget allows, and never draws below the device's ratio: a 1080p screen renders

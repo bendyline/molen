@@ -586,6 +586,17 @@ says forest (all of Seattle, downtown included), and drawn as forest it left a g
 between every sidewalk and building line. Classified scrub and grassland keep their class, since
 scatter's shrub crowns and the turf mask read a polygon's class alone.
 
+The zoom-7 classification is generalized too, and its polygons stop short of the coast: on Oʻahu
+the Waimānalo lowland and the Makapuʻu headland, up to 6 km of land, lay outside every polygon and
+were drawn as the region's bare open ground beside forest on a dead-straight line. So the enricher
+also names land no classified polygon covers by its nearest one (`terrainClassifiedFillFor`): a
+grid of 16 × 16 cells over the tile, each cell on dry land (outside the tile's own water) and
+outside every classified polygon takes the class of the nearest polygon within `fill.reach`
+(default 1/32 of the classified tile, about 10 km at the equator), when that class is carried down.
+Land nearest a classified town or farmland stays unnamed. The fill lies beneath the clipped
+classification, so every polygon still wins where it lies; `fill: false` in the enricher's options
+turns it off.
+
 A package whose features include `poi` also gets the map's place labels, in the tile's `places`
 (`TerrainPlaceFeature`): settlements (cities, towns, villages, hamlets) and their districts
 (suburbs, quarters, neighbourhoods), each a named point with its kind and, when the map knows it,

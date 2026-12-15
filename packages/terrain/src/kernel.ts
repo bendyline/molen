@@ -83,7 +83,9 @@ export {
   prepareTerrainClassifiedCover,
   type TerrainClassifiedCover,
   type TerrainClassifiedCoverOptions,
+  type TerrainClassifiedFillOptions,
   terrainClassifiedCoverFor,
+  terrainClassifiedFillFor,
   withTerrainClassifiedCover,
 } from './classified-cover';
 export {

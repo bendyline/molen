@@ -316,6 +316,7 @@ import {
   type EarthFixedQuality,
   earthAdmission,
   earthArrivalAdmission,
+  earthFixedFarShadow,
   earthFixedObjectPixelError,
   earthFixedPixelRatio,
   earthFixedPreset,
@@ -2042,6 +2043,8 @@ const RECOVER_ROAD_M = 80;
 const VERTICAL_FOV_DEGREES = 60;
 /** Degrees an interactive replay camera turns for a CSS pixel of drag. */
 const REPLAY_DRAG_DEGREES = 0.25;
+/** A playback camera lower than this over the ground, m, takes a driven car's shadow square. */
+const PLAYBACK_GROUND_CAMERA = 30;
 /** Radians, as terrain views take it; the landmark streamer takes degrees. */
 const VERTICAL_FOV = THREE.MathUtils.degToRad(VERTICAL_FOV_DEGREES);
 /** The entity that stands for the viewer in the shared world (seats, avatar). */
@@ -7343,14 +7346,30 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     }
 
     // The square the sun's shadow covers: around the orbit target and sized to the view, or a
-    // little ahead of the walker, car or aircraft, where most of the frame is.
-    const shadowFocus = (
+    // little ahead of the walker, car or aircraft, where most of the frame is. A playback's camera
+    // is a free camera wherever the view's own orbit stands: its shadow follows that camera, as a
+    // flown aircraft's does, in a driven car's square near the ground. (Centred on the orbit
+    // target, an exported film kept its shadows round wherever the view had been left, and a
+    // camera kilometers off drew only the far map's.)
+    const viewShadowFocus = (
       current: NavigationPose,
+      playback: boolean,
     ): {
       center: [number, number, number];
       radius: number;
       far: { center: [number, number, number]; radius: number };
     } => {
+      if (playback) {
+        const [x, y, z] = current.position;
+        const ground = groundHeight(x, z) ?? y;
+        return earthShadowFocus(
+          y - ground < PLAYBACK_GROUND_CAMERA ? 'drive' : 'fly',
+          current.position,
+          current.direction,
+          ground,
+          Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
+        );
+      }
       // A staged shot frames its subject, as a flown aircraft's camera does.
       const staged = stagePlayer.subjectDistance;
       if (staged !== undefined) {
@@ -7386,6 +7405,29 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         walking && walker.ready && walker.feet.y - ground > 20 ? walker.feet.y : ground,
         Math.hypot(current.lookAt[0] - x, current.lookAt[1] - y, current.lookAt[2] - z),
       );
+    };
+    // At a quality drawn without a frame rate to keep (`earthFixedFarShadow`: 'cinema', or
+    // 'ultra' while an export draws), the far map covers everything in view that casts a shadow
+    // anyone could make out, so none comes in as the camera nears it.
+    const shadowFocus = (
+      current: NavigationPose,
+      playback = false,
+    ): {
+      center: [number, number, number];
+      radius: number;
+      far: { center: [number, number, number]; radius: number; mapSize?: number };
+    } => {
+      const focus = viewShadowFocus(current, playback);
+      const wide = automatic ? undefined : earthFixedFarShadow(fixedQuality, exporting);
+      if (wide === undefined) return focus;
+      return {
+        ...focus,
+        far: {
+          center: focus.far.center,
+          radius: Math.max(focus.far.radius, wide.radius),
+          mapSize: wide.mapSize,
+        },
+      };
     };
 
     /** Units of a driven vehicle's speedometer (a boat's read knots). */
@@ -7781,7 +7823,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         clip.tickRate,
       );
       sceneryLight(current, pose, tick / clip.tickRate);
-      if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose));
+      if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose, true));
       renderer.setShadowSubject(undefined);
       renderer.setReflectionSubject(undefined);
       viewer.setCamera(

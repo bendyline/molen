@@ -223,7 +223,9 @@ const source = createClipVideoSource(replay, {
   width: 1920,
   height: 1080,
   // The view's quality while it is filmed; put back by dispose. 'cinema' keeps Ultra's detail much
-  // farther out (finer ground, models refined sooner), so fewer levels change on screen.
+  // farther out (finer ground, models refined sooner), so fewer levels change on screen. At
+  // 'ultra' and 'cinema' the sun's far shadow map covers 24 km round the camera at 8192 texels
+  // (EARTH_WIDE_FAR_SHADOW), so nothing in view gains its shadow as the camera nears it.
   quality: 'ultra',
   overlay: (context, frame) => context.fillText('Seattle', 24, frame.height - 24),
 });
