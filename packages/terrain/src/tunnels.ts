@@ -163,6 +163,8 @@ const CLAIM_OVERREACH = 0.5;
 const SECTION_TOLERANCE = 0.12;
 /** Side of the cells bore pieces are kept in for those questions, meters. */
 const CLAIM_CELL = 24;
+/** Cell size (meters) of the railway pieces `nearerBore` looks among. */
+const RAIL_CELL = 32;
 /** Meters past its own wall a railway bore looks for a platform beside its track. */
 const PLATFORM_REACH = 8;
 /** Meters across the tactile strip along a platform's edge beside a track. */
@@ -193,6 +195,14 @@ interface TunnelSegment extends TerrainTunnelClearance {
 /** How a stretch of bore is closed over: by its roof under cover, by a lid, or not at all. */
 type Over = 'covered' | 'lid' | 'open';
 /** One piece of a bore between two stations along it, as the builder keeps it. */
+/** A railway bore's piece as `nearerBore` finds it by cell; `seen` marks the last ask that did. */
+interface RailCandidate {
+  order: number;
+  bore: Bore;
+  piece: BorePiece;
+  seen: number;
+}
+
 interface BorePiece {
   bore: number;
   /** Meters along the bore at each end. */
@@ -1389,36 +1399,73 @@ export function createTerrainTunnelObject(
         });
       }
     }
+  // Railway bore pieces by cell, for `nearerBore`, numbered in the order the bores list them.
+  // Asked at every step across every platform section, a scan of every railway piece was most
+  // of a tile's build under a city's underground stations (190 ms in one frame over Sydney).
+  let railCells: Map<number, RailCandidate[]> | undefined;
+  const railCellsOf = (): Map<number, RailCandidate[]> => {
+    if (railCells) return railCells;
+    railCells = new Map();
+    let order = 0;
+    for (const bore of bores) {
+      if (bore.family !== 'rail') continue;
+      for (const piece of bore.pieces) {
+        const candidate: RailCandidate = { order: order++, bore, piece, seen: -1 };
+        const i0 = Math.floor(Math.min(piece.ax, piece.bx) / RAIL_CELL),
+          i1 = Math.floor(Math.max(piece.ax, piece.bx) / RAIL_CELL),
+          j0 = Math.floor(Math.min(piece.az, piece.bz) / RAIL_CELL),
+          j1 = Math.floor(Math.max(piece.az, piece.bz) / RAIL_CELL);
+        for (let i = i0; i <= i1; i++)
+          for (let j = j0; j <= j1; j++) {
+            const key = claimKey(i, j);
+            const list = railCells.get(key);
+            if (list) list.push(candidate);
+            else railCells.set(key, [candidate]);
+          }
+      }
+    }
+    return railCells;
+  };
+  const railFound: RailCandidate[] = [];
+  let railAsk = 0;
   /** The railway bore other than `self` whose centerline is nearer the point than `own`, there. */
   const nearerBore = (self: Bore, x: number, z: number, own: number): Claim | undefined => {
     let best: Claim | undefined;
     let nearest = own;
-    for (const other of bores) {
-      if (other === self || other.family !== 'rail') continue;
-      for (const piece of other.pieces) {
-        if (
-          x < Math.min(piece.ax, piece.bx) - nearest ||
-          x > Math.max(piece.ax, piece.bx) + nearest ||
-          z < Math.min(piece.az, piece.bz) - nearest ||
-          z > Math.max(piece.az, piece.bz) + nearest
-        )
-          continue;
-        const distance = segmentDistance(x, z, piece.ax, piece.az, piece.bx, piece.bz);
-        if (distance >= nearest) continue;
-        const dx = piece.bx - piece.ax,
-          dz = piece.bz - piece.az;
-        const span = dx * dx + dz * dz;
-        const t =
-          span > 0
-            ? Math.max(0, Math.min(1, ((x - piece.ax) * dx + (z - piece.az) * dz) / span))
-            : 0;
-        nearest = distance;
-        best = {
-          floor: piece.y0 + (piece.y1 - piece.y0) * t,
-          top: piece.c0 + (piece.c1 - piece.c0) * t,
-          open: piece.over === 'open',
-        };
-      }
+    // Every piece whose bounds come within `own` of the point shares a cell with the square
+    // `own` round it; taken in the bores' order, a tie keeps the piece a full scan kept.
+    const index = railCellsOf();
+    const ask = railAsk++;
+    railFound.length = 0;
+    for (let i = Math.floor((x - own) / RAIL_CELL); i <= Math.floor((x + own) / RAIL_CELL); i++)
+      for (let j = Math.floor((z - own) / RAIL_CELL); j <= Math.floor((z + own) / RAIL_CELL); j++)
+        for (const candidate of index.get(claimKey(i, j)) ?? []) {
+          if (candidate.seen === ask || candidate.bore === self) continue;
+          candidate.seen = ask;
+          railFound.push(candidate);
+        }
+    if (railFound.length > 1) railFound.sort((a, b) => a.order - b.order);
+    for (const { piece } of railFound) {
+      if (
+        x < Math.min(piece.ax, piece.bx) - nearest ||
+        x > Math.max(piece.ax, piece.bx) + nearest ||
+        z < Math.min(piece.az, piece.bz) - nearest ||
+        z > Math.max(piece.az, piece.bz) + nearest
+      )
+        continue;
+      const distance = segmentDistance(x, z, piece.ax, piece.az, piece.bx, piece.bz);
+      if (distance >= nearest) continue;
+      const dx = piece.bx - piece.ax,
+        dz = piece.bz - piece.az;
+      const span = dx * dx + dz * dz;
+      const t =
+        span > 0 ? Math.max(0, Math.min(1, ((x - piece.ax) * dx + (z - piece.az) * dz) / span)) : 0;
+      nearest = distance;
+      best = {
+        floor: piece.y0 + (piece.y1 - piece.y0) * t,
+        top: piece.c0 + (piece.c1 - piece.c0) * t,
+        open: piece.over === 'open',
+      };
     }
     return best;
   };

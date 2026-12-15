@@ -1,6 +1,7 @@
 /** Spatial batches keep instancing while giving the camera useful culling and detail bounds. */
 import {
   InstanceBatch,
+  keepsViewLevels,
   lodFadeOriginal,
   setLodFadeMaterial,
 } from '@bendyline/molen-client/instancing';
@@ -331,6 +332,8 @@ class InstancedDetailSwitch extends THREE.LOD {
   }
 
   override update(camera: THREE.Camera): void {
+    // A camera beside the view (a reflection probe's faces) draws what the view chose.
+    if (keepsViewLevels(camera)) return;
     const perspective = camera as THREE.PerspectiveCamera;
     // WebGPU renders sun shadows by projecting the scene again from the light's orthographic
     // camera, mid-frame. Selecting for it would swap the geometry the main pass then draws, so
@@ -611,6 +614,8 @@ class InstancedSetSwitch extends THREE.LOD {
    * calls this for its sets before three visits them, the set leaves the walk too.
    */
   settle(camera: THREE.Camera, host?: THREE.Object3D): void {
+    // A camera beside the view (a reflection probe's faces) draws what the view chose.
+    if (keepsViewLevels(camera)) return;
     if (host !== undefined) this.host = host;
     const perspective = camera as THREE.PerspectiveCamera;
     if (!perspective.isPerspectiveCamera) {

@@ -25,7 +25,7 @@
  * says so and no tuft stands there: they stood on the cut-away hillside's height, in the bore.
  */
 
-import { InstanceBatch } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, keepsViewLevels } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { readTurfRow } from '../kernel/turf';
 import type { TurfCover } from '../kernel/types';
@@ -302,7 +302,8 @@ export class TurfObject extends THREE.LOD {
   }
 
   override update(camera: THREE.Camera): void {
-    if (!(camera as THREE.PerspectiveCamera).isPerspectiveCamera) return;
+    // Not for a camera beside the view (a reflection probe's faces): it draws what the view chose.
+    if (!(camera as THREE.PerspectiveCamera).isPerspectiveCamera || keepsViewLevels(camera)) return;
     // The world matrix is current here, as THREE.LOD assumes.
     const local = cameraPosition
       .setFromMatrixPosition(camera.matrixWorld)

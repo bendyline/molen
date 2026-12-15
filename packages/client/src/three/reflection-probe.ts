@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { keepViewLevels } from './lod-fade';
 import type { ShadowSubject } from './subject-shadow';
 
 /**
@@ -143,8 +144,9 @@ export class ReflectionProbe {
   private target: THREE.RenderTarget | undefined;
   private filtered: THREE.Texture | undefined;
   // Match CubeCamera's projection as well as its quaternions. A positive
-  // FOV rotates each face by 180 degrees and breaks every edge of the cube.
-  private readonly camera = new THREE.PerspectiveCamera(-90, 1, 0.5, RANGE);
+  // FOV rotates each face by 180 degrees and breaks every edge of the cube. Levels of detail keep
+  // what the view chose: choosing for a face restarted the view's fades (see `keepViewLevels`).
+  private readonly camera = keepViewLevels(new THREE.PerspectiveCamera(-90, 1, 0.5, RANGE));
   private faces: THREE.Quaternion[] = [];
   private facesFor = Number.NaN;
   /** The face drawn next in the map under way, or -1 between maps. */

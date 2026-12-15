@@ -28,7 +28,8 @@
  *
  * Use: `lodFadeReady(roots)` before starting, then `new LodFade('in' | 'out')`, `attach(root)`
  * for each object, and `detach()` once `done()` (or to cut it short). Code that assigns a mesh's
- * material while it may be fading goes through `setLodFadeMaterial`.
+ * material while it may be fading goes through `setLodFadeMaterial`. A level of detail chooses
+ * nothing for a camera marked with `keepViewLevels` (reflection-probe.ts's faces).
  *
  * Related: three/renderer.ts (the hook and the variant preparation), worldgen's
  * screen-space-lod.ts (levels of a building cell), terrain's pyramid-stream.ts (tile layers).
@@ -43,6 +44,28 @@ export const LOD_FADE_UNIFORM = 'molenLodFade';
 export const LOD_FADE_DEFINE = 'MOLEN_LOD_FADE';
 /** How long a fade takes by default, milliseconds. */
 export const LOD_FADE_MILLISECONDS = 400;
+
+/** Marks a camera that draws the scene beside the view: see `keepViewLevels`. */
+const KEEPS_VIEW_LEVELS: unique symbol = Symbol.for('molen.lod.keepsViewLevels') as never;
+
+/**
+ * Mark `camera` as one that draws the scene beside the view rather than as it (a reflection
+ * probe's cube faces), and return it. Three updates each level of detail it walks for whatever
+ * camera it renders with; one that asks `keepsViewLevels` keeps the level, and the fade, the view
+ * chose. Choosing for a probe face (field of view -90, as three's CubeCamera has it, which put
+ * every building cell at its coarsest) ended the view's fades under way, and the view's next
+ * frame started each again from that coarsest level: every roof near a flown aircraft dissolved
+ * in and out together, once a face, until the probe was done.
+ */
+export function keepViewLevels<T extends THREE.Camera>(camera: T): T {
+  (camera as T & { [KEEPS_VIEW_LEVELS]?: true })[KEEPS_VIEW_LEVELS] = true;
+  return camera;
+}
+
+/** Whether a level of detail leaves its choice as the view made it for `camera`. */
+export function keepsViewLevels(camera: THREE.Camera): boolean {
+  return (camera as THREE.Camera & { [KEEPS_VIEW_LEVELS]?: true })[KEEPS_VIEW_LEVELS] === true;
+}
 
 /** Marks a material whose twin's program was built with the fade code (shared across bundles). */
 const CAPABLE: unique symbol = Symbol.for('molen.lodFade.capable') as never;

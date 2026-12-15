@@ -28,7 +28,7 @@
  * (`NearPlacements`), `./instanced-lod.ts` (the rest of the scatter, and `levelMaterial`).
  */
 
-import { InstanceBatch } from '@bendyline/molen-client/instancing';
+import { InstanceBatch, keepsViewLevels } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
 import { type NearPlacements, PLACEMENT_STRIDE } from '../kernel/types';
 import { type GroundOpenings, GroundOpeningsWatch } from './ground-openings';
@@ -272,7 +272,8 @@ export class NearPlacementObject extends THREE.LOD {
   }
 
   override update(camera: THREE.Camera): void {
-    if (!(camera as THREE.PerspectiveCamera).isPerspectiveCamera) return;
+    // Not for a camera beside the view (a reflection probe's faces): it draws what the view chose.
+    if (!(camera as THREE.PerspectiveCamera).isPerspectiveCamera || keepsViewLevels(camera)) return;
     // The world matrix is current here, as THREE.LOD assumes.
     const local = cameraPosition
       .setFromMatrixPosition(camera.matrixWorld)

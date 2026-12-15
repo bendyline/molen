@@ -73,6 +73,7 @@ import {
   isInferredTerrainTunnel,
   TERRAIN_TUNNEL_CUTTING_REACH,
   TERRAIN_TUNNEL_INWARD_REACH,
+  TERRAIN_TUNNEL_TROUGH_MAX,
   type TerrainTunnelCutting,
   type TerrainTunnelPortalSource,
   terrainTunnelCutting,
@@ -1204,7 +1205,17 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
           best = distance;
           ground = cutting.ground;
         }
-        // And where its trough begins: the bore that is the trough starts there.
+        // And where its trough begins: the bore that is the trough starts there. That end lies
+        // no farther from the approach's first point than the trough is long, so a cutting whose
+        // approach starts farther off cannot end its trough here. Reading the end works the
+        // approach's profile out of the ground (tens of reads through the bank caps), and a tile
+        // asks this at every portal it has: asked of every cutting around, it held a frame for
+        // 170 ms over Sydney's tunnels.
+        if (
+          Math.hypot((cutting.chain[0] ?? cutting.x) - x, (cutting.chain[1] ?? cutting.z) - z) >
+          TERRAIN_TUNNEL_TROUGH_MAX + bestEnd
+        )
+          continue;
         const outer = spacing === undefined ? undefined : terrainTunnelTroughEnd(cutting, spacing);
         if (outer && Math.hypot(outer.x - x, outer.z - z) < bestEnd) {
           bestEnd = Math.hypot(outer.x - x, outer.z - z);

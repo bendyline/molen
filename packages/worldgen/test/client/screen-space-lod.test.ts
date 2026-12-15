@@ -1,6 +1,7 @@
 import {
   injectLodFade,
   isLodFading,
+  keepViewLevels,
   markLodFadeVariants,
 } from '@bendyline/molen-client/instancing';
 import * as THREE from 'three';
@@ -199,6 +200,35 @@ describe('dissolving between levels', () => {
     now.mockReturnValue(100);
     expect(at(100)).toEqual([true, false]);
     expect(lod.fading).toBe(false);
+    expect(isLodFading(far)).toBe(false);
+    now.mockRestore();
+  });
+
+  it("keeps the view's level and fade for a camera that draws beside it", () => {
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    const { lod, near, far, at } = meshFixture();
+    at(100);
+    at(400);
+    now.mockReturnValue(400);
+    expect(at(400)).toEqual([false, true]);
+    // The view comes closer: the far level dissolves into the near one.
+    expect(at(100)).toEqual([true, true]);
+    // A reflection probe's face (fov -90, as three's CubeCamera has it) draws between two frames.
+    // Choosing for it picked the far level, and the view's next frame began the fade again.
+    const face = keepViewLevels(new THREE.PerspectiveCamera(-90, 1, 0.5, 350));
+    face.position.set(0, 0, 50);
+    face.updateMatrixWorld(true);
+    now.mockReturnValue(500);
+    lod.update(face);
+    expect(lod.levels.map((level) => level.object.visible)).toEqual([true, true]);
+    expect(lod.getCurrentLevel()).toBe(0);
+    now.mockReturnValue(600);
+    expect(at(100)).toEqual([true, true]);
+    // Done on time, 400 ms after it began.
+    now.mockReturnValue(800);
+    expect(at(100)).toEqual([true, false]);
+    expect(lod.fading).toBe(false);
+    expect(isLodFading(near)).toBe(false);
     expect(isLodFading(far)).toBe(false);
     now.mockRestore();
   });

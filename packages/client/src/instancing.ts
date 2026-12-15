@@ -18,6 +18,8 @@ export {
 export {
   injectLodFade,
   isLodFading,
+  keepsViewLevels,
+  keepViewLevels,
   LOD_FADE_DEFINE,
   LOD_FADE_MILLISECONDS,
   LOD_FADE_UNIFORM,
