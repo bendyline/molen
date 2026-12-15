@@ -183,8 +183,13 @@ smoothly between 210 and 300 m, so none switches on as the camera approaches; pa
 keep their batched glow and pavement pools. From the air the lit lamps reach farther: 300 m plus
 the camera's height above the ground, up to 900 m, fewer where a city has more lamps in that
 reach than the tier keeps (1,024, or 1,536 at High and Ultra). A mast arm's light is a near-white
-LED's, a post-top lantern's a warmer one. The light is diffuse only and casts no shadows; walls
-do not occlude it.
+LED's, a post-top lantern's a warmer one. The field casts no shadows. Walls do not occlude it.
+
+The field supplies diffuse light by default. On both backends, `renderer.lampField.setHighlights(2)`
+also lets the first two lamp slots per cell and the first two beams glint on smooth standard
+and physical materials. It uses their existing surface normals, roughness and specular color.
+The limit ranges from zero to six. Earth disables this at the two lowest levels and caps the
+low-memory profile at one. Wet pavement, metal, glazing and water can all use the same grid.
 
 Lit signs and boards light their surroundings too. Each lit sign carries one emitter
 (`SignMeshBuffers.emitters`: where its lit faces are, the way it faces, its lit area, colour and

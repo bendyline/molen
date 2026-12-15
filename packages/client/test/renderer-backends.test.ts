@@ -26,7 +26,10 @@ vi.mock('../src/three/log-depth', () => ({ centroidLogDepth: factories.centroidL
 vi.mock('../src/three/depth-target', () => ({
   FloatDepthTarget: { create: factories.depthTarget },
 }));
-vi.mock('../src/three/webgpu-driver', () => ({ createWebGpuDriver: factories.webgpu }));
+vi.mock('../src/three/webgpu-driver', () => ({
+  createWebGpuDriver: factories.webgpu,
+  createLodMask: vi.fn(),
+}));
 // The real one wraps the renderer's methods, which these tests replace with spies.
 vi.mock('../src/three/renderer-listeners', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/three/renderer-listeners')>()),

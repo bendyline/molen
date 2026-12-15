@@ -1098,10 +1098,13 @@ async function createTerrainGroundNodeMaterial(
   // elsewhere (paving, sand, rock), and the specks wherever they have faded.
   const greenNoise = Fn(() => {
     const result = vec3(0.5, 0.5, 0).toVar();
+    // r184 emits shared nodes at their first use. Hoist the world coordinates,
+    // derivatives and view distance before the branch, including on bare ground.
+    const footprintShare = specks.toVar();
     If(green.greaterThan(0), () => {
       result.x.assign(noise(p.add(vec2(311, 173)) as unknown as V2, PATCH));
       result.y.assign(noise(p.add(vec2(71, 29)) as unknown as V2, HUE));
-      If(specks.greaterThan(0), () => {
+      If(footprintShare.greaterThan(0), () => {
         result.z.assign(smoothstep(0.68, 0.82, noise(p.add(vec2(5, 143)) as unknown as V2, SPECK)));
       });
     });

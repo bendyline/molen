@@ -280,6 +280,8 @@ export interface TerrainPyramidStreamOptions
    * or until a material's twin is built, layers change at once as before.
    */
   fadeMilliseconds?: number;
+  /** Bound simultaneous incoming and outgoing layers. A handoff always stays together. */
+  maxFadingLayers?: number;
   /**
    * Layer categories built for ground outside the view as well (the peripheral band and the
    * surround) and shown as soon as each is ready, rather than together with the tile's other
@@ -1926,7 +1928,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const fadeMs = options.fadeMilliseconds ?? LOD_FADE_MILLISECONDS;
     if (!(fadeMs >= 0)) throw new RangeError('terrain fadeMilliseconds must be zero or positive');
     // Fades need twins built ahead, which only a preparing renderer does.
-    this.layerFades = new TerrainLayerFades(options.prepareObject === undefined ? 0 : fadeMs);
+    this.layerFades = new TerrainLayerFades(
+      options.prepareObject === undefined ? 0 : fadeMs,
+      options.maxFadingLayers,
+    );
     this.retryPolicy = resolveTerrainTileRetryPolicy(options);
     if (Number.isNaN(options.layerTimeoutMs) || (options.layerTimeoutMs ?? 0) < 0)
       throw new RangeError('terrain layerTimeoutMs must be zero, positive, or Infinity');

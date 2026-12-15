@@ -15,10 +15,12 @@
  * gentle relief, lit from a fixed sun, so a forest reads as a mass of crowns and not flat paint.
  */
 import * as THREE from 'three';
+import { compactAttribute } from './compact-attributes';
 import { cloneTerrainGroundMaterial } from './ground-material';
 import type { Heightfield } from './heightfield';
 import { hypot2 } from './hypot';
-import { rasterizeLandcoverFeatures } from './landcover-blend';
+import { crispLandcover, landcoverAppearance } from './landcover-appearance';
+import { nearBoundary, rasterizeLandcoverFeatures } from './landcover-blend';
 import { chunkNormalAt, terrainSurfaceTopology } from './mesh';
 import type {
   TerrainBuildingFeature,
@@ -73,8 +75,9 @@ export interface TerrainLandcoverRasterData {
   /** Grid vertices per edge, then the grid itself in tile-local X/Z and world Y. */
   verts: number;
   positions: Float32Array;
-  normals: Float32Array;
-  uvs: Float32Array;
+  /** snorm8x4 and unorm16x2, aligned on both graphics backends. */
+  normals: Int8Array;
+  uvs: Uint16Array;
   height: [min: number, max: number];
 }
 
@@ -225,8 +228,37 @@ export function paintLandcoverRaster(
   features: readonly TerrainLandcoverFeature[],
   size: number,
   colors: ReadonlyArray<THREE.Color | ((u: number, v: number) => THREE.Color)>,
+  frame?: { origin: readonly [number, number]; tileSize: number },
 ): { pixels: Uint8Array; opaque: boolean } {
-  const cells = rasterizeLandcoverFeatures(features, size, 0);
+  // Use the source's buffered polygons when available, without keeping a
+  // second texture or ever painting into an uncovered texel.
+  const texel = frame ? frame.tileSize / size : 0;
+  const radius = frame ? Math.min(4, Math.max(1, Math.ceil(16 / texel))) : 0;
+  const stride = size + radius * 2;
+  const cells = rasterizeLandcoverFeatures(features, stride, radius / size);
+  const natural = features.map(
+    (f) =>
+      !crispLandcover(f) &&
+      !['water', 'beach', 'wetland_water', 'runway', 'railway'].includes(landcoverAppearance(f)),
+  );
+  const boundary = frame && features.length > 1 ? nearBoundary(cells, stride, radius) : undefined;
+  const offsets: number[] = [];
+  const weights: number[] = [];
+  for (let dz = -radius; dz <= radius; dz++)
+    for (let dx = -radius; dx <= radius; dx++) {
+      const d = (dx * dx + dz * dz) / (radius + 0.5) ** 2;
+      if (d >= 1) continue;
+      offsets.push(dz * stride + dx);
+      weights.push((1 - d) ** 2);
+    }
+  const contributions = new Float64Array(features.length);
+  const touched: number[] = [];
+  const center = new THREE.Color();
+  const mixed = new THREE.Color();
+  const colorOf = (id: number, u: number, v: number) => {
+    const p = colors[id] as (typeof colors)[number];
+    return typeof p === 'function' ? p(u, v) : p;
+  };
   const pixels = new Uint8Array(size * size * 4);
   const fixed = colors.map((color) =>
     typeof color === 'function' ? undefined : [srgb(color.r), srgb(color.g), srgb(color.b)],
@@ -235,7 +267,8 @@ export function paintLandcoverRaster(
   for (let row = 0; row < size; row++)
     for (let col = 0; col < size; col++) {
       const index = row * size + col;
-      const feature = cells[index] as number;
+      const atCell = (row + radius) * stride + col + radius;
+      const feature = cells[atCell] as number;
       if (feature < 0) {
         opaque = false;
         continue;
@@ -256,6 +289,56 @@ export function paintLandcoverRaster(
         pixels[at + 2] = srgb(color.b);
       }
       pixels[at + 3] = 255;
+      if (!frame || !boundary?.[atCell] || !natural[feature]) continue;
+      const u = (col + 0.5) / size,
+        v = (row + 0.5) / size;
+      const x = frame.origin[0] + u * frame.tileSize,
+        z = frame.origin[1] + v * frame.tileSize;
+      // Broad variation can survive a change of level. Fade it to its mean
+      // when texels grow larger than the pattern.
+      const broad = (valueNoise(x / 114, z / 114) - 0.5) * 0.105 * Math.min(1, 64 / texel);
+      const fringe = (valueNoise(x / 18 + 9.2, z / 18 - 5.8) - 0.5) * Math.min(1, 12 / texel);
+      center.copy(colorOf(feature, u, v));
+      mixed.setRGB(0, 0, 0);
+      let others = 0,
+        own = 0;
+      for (let k = 0; k < offsets.length; k++) {
+        const id = cells[atCell + (offsets[k] as number)] as number;
+        const weight = weights[k] as number;
+        if (id === feature) {
+          own += weight;
+          continue;
+        }
+        if (id < 0 || !natural[id]) continue;
+        const previous = contributions[id] as number;
+        if (previous === 0) touched.push(id);
+        contributions[id] = previous + weight;
+        others += weight;
+      }
+      if (!others) continue;
+      for (const id of touched) {
+        const weight = contributions[id] as number;
+        contributions[id] = 0;
+        // Evaluate at this position, not the neighbour's, so cover evidence
+        // and canopy detail stay in place. A painter may reuse a scratch color.
+        const c = colorOf(id, u, v);
+        mixed.r += c.r * weight;
+        mixed.g += c.g * weight;
+        mixed.b += c.b * weight;
+      }
+      touched.length = 0;
+      {
+        const t = others / (own + others);
+        const sign = center.g - center.r > (mixed.g - mixed.r) / others ? 1 : -1;
+        const share = t * (1 + sign * 1.5 * fringe * (1 - t)) * Math.min(1, 24 / texel);
+        center.lerp(mixed.multiplyScalar(1 / others), share);
+      }
+      center.multiplyScalar(
+        1 + (broad + 0.036 * fringe) * Math.min(1, (4 * others) / (own + others)),
+      );
+      pixels[at] = srgb(center.r);
+      pixels[at + 1] = srgb(center.g);
+      pixels[at + 2] = srgb(center.b);
     }
   if (!opaque) bleed(pixels, size);
   return { pixels, opaque };
@@ -469,8 +552,8 @@ export function landcoverRasterGrid(
   offset: number,
 ): Pick<TerrainLandcoverRasterData, 'verts' | 'positions' | 'normals' | 'uvs' | 'height'> {
   const positions = new Float32Array(verts * verts * 3);
-  const normals = new Float32Array(verts * verts * 3);
-  const uvs = new Float32Array(verts * verts * 2);
+  const normals = new Int8Array(verts * verts * 4);
+  const uvs = new Uint16Array(verts * verts * 2);
   const cell = tileSize / (verts - 1);
   let min = Number.POSITIVE_INFINITY,
     max = Number.NEGATIVE_INFINITY;
@@ -480,9 +563,15 @@ export function landcoverRasterGrid(
       const x = col * cell,
         z = row * cell;
       const y = heightfield.sampleHeight(origin[0] + x, origin[1] + z) + offset;
-      positions.set([x, y, z], index * 3);
-      normals.set(chunkNormalAt(heightfield, origin[0] + x, origin[1] + z), index * 3);
-      uvs.set([col / (verts - 1), row / (verts - 1)], index * 2);
+      positions[index * 3] = x;
+      positions[index * 3 + 1] = y;
+      positions[index * 3 + 2] = z;
+      const n = chunkNormalAt(heightfield, origin[0] + x, origin[1] + z);
+      normals[index * 4] = Math.round(127 * n[0]);
+      normals[index * 4 + 1] = Math.round(127 * n[1]);
+      normals[index * 4 + 2] = Math.round(127 * n[2]);
+      uvs[index * 2] = Math.round((65535 * col) / (verts - 1));
+      uvs[index * 2 + 1] = Math.round((65535 * row) / (verts - 1));
       if (y < min) min = y;
       if (y > max) max = y;
     }
@@ -501,8 +590,8 @@ export function createLandcoverRasterMesh(
 ): THREE.Mesh {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(data.positions, 3));
-  geometry.setAttribute('normal', new THREE.BufferAttribute(data.normals, 3));
-  geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2));
+  geometry.setAttribute('normal', compactAttribute(data.normals));
+  geometry.setAttribute('uv', new THREE.BufferAttribute(data.uvs, 2, true));
   // Split cell by cell as the ground beneath is (its heights less one offset choose alike).
   geometry.setIndex(
     new THREE.BufferAttribute(terrainSurfaceTopology(data.verts, false, data.positions), 1),

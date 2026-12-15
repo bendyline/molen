@@ -505,8 +505,11 @@ runs both levels cast shadows.
   then wanted hidden goes at once.
 
 Fades need `prepareObject`, the renderer's preparation, which builds each material's twin ahead
-of time. Until a twin is built, a change is a cut, and `fadeMilliseconds: 0` turns fades off. The
-twins are WebGL shaders, so under WebGPU every change is a cut.
+of time. Until a twin is built, a change is a cut, and `fadeMilliseconds: 0` turns fades off.
+WebGPU uses an opaque standard or physical material's node mask. Custom fragment nodes
+and transparent materials switch immediately. Set `maxFadingLayers` to bound simultaneous
+incoming and outgoing layers. When a group exceeds the remaining budget, the whole group
+changes at once. Earth budgets 48 layers for 340 ms, or six for 180 ms in low-memory mode.
 
 With `shadows: true` every tile surface and layer mesh receives sun shadows, and layer meshes
 taller than `shadowCasterHeight` (default 1.5 m: buildings, trees, landmarks) cast them. A layer
@@ -987,6 +990,12 @@ detail it was 1.9 of a view's 4.8 million triangles and 208 of its 671 MiB of vi
 and its slowest layer to build. With the texture on tiles from two levels down, the same view
 draws 2.5 million triangles and holds 276 MiB, and a flight that had filled its 2 GiB cache and
 evicted 79 tiles stayed at 1.2 GiB and evicted none. The worker bridge builds either form.
+
+The raster painter mixes neighbouring natural classes within a band of about 16 m, up to
+four texels on each side. World-space variation breaks up the boundary. Crops, water and
+tracks keep their edges, and uncovered texels stay uncovered. Buffered source polygons
+let the painter see across tile borders. The grid keeps full-precision positions and
+packs its normal and UV into eight more bytes, for 20 bytes per vertex before indices.
 
 The texture is painted to match the nearer ground it hands over to, so the change of form does
 not show as a change of color:

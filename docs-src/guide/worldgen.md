@@ -1042,8 +1042,9 @@ screen-door twins of their materials. The twins draw complementary halves of a f
 pattern, so each pixel shows one level or the other, and nothing is sorted or blended. A level
 asks for its twins ahead, every half second until they are built, and a change before they are is
 a cut. A fade the camera turns back from ends at once on the level it wants. Instanced
-vegetation, which swaps its levels' geometry within one batch, still changes level at once, and
-under WebGPU every change is a cut.
+vegetation swaps geometry within one batch, so its individual changes remain cuts. Earth
+spreads those changes across cells with a deterministic 6% variation in the projected
+threshold. Prepared opaque standard materials can dissolve on WebGPU as well as WebGL.
 
 A shared `lodPolicy: ScreenSpaceLodPolicy` enables projected-screen-size LOD for vegetation and
 buildings. Instanced vegetation measures the camera's distance to each batch's bounds, not to its

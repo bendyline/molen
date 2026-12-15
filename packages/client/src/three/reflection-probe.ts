@@ -5,7 +5,10 @@ import type { ShadowSubject } from './subject-shadow';
  * The object whose metal, glass and glossy paint reflect its real surroundings, measured as for its
  * own sun shadow (`measureShadowSubject`): the root, and a sphere that holds it in the root's frame.
  */
-export type ReflectionSubject = ShadowSubject;
+export type ReflectionSubject = ShadowSubject & {
+  /** One nearby object that can borrow this capture. Use independently owned materials. */
+  companion?: ShadowSubject;
+};
 
 /** How the reflection probe is getting on; see `Renderer.reflectionSubjectInfo`. */
 export interface ReflectionProbeInfo {
@@ -182,7 +185,9 @@ export class ReflectionProbe {
   setSubject(subject: ReflectionSubject | undefined): void {
     if (this.disposed) return;
     if (subject !== undefined && subject.object === this.subject?.object) {
+      const changed = this.subject?.companion?.object !== subject.companion?.object;
       this.subject = subject;
+      if (changed) this.assign();
       return;
     }
     this.release();
@@ -297,6 +302,8 @@ export class ReflectionProbe {
     const previousLevel = renderer.getActiveMipmapLevel();
     const previousBackground = scene.background;
     const visible = subject.object.visible;
+    const companion = subject.companion?.object;
+    const companionVisible = companion?.visible;
     const autoUpdate = scene.matrixWorldAutoUpdate;
     const shadowMap = renderer.shadowMap;
     const mapAutoUpdate = shadowMap.autoUpdate;
@@ -311,6 +318,7 @@ export class ReflectionProbe {
       scene.matrixWorldAutoUpdate = false;
       scene.background = background;
       subject.object.visible = false;
+      if (companion) companion.visible = false;
       // The maps the frame drew stand: they are the light's, not the camera's.
       if (mapAutoUpdate !== undefined) shadowMap.autoUpdate = false;
       if (mapNeedsUpdate !== undefined) shadowMap.needsUpdate = false;
@@ -337,6 +345,7 @@ export class ReflectionProbe {
       if (mapAutoUpdate !== undefined) shadowMap.autoUpdate = mapAutoUpdate;
       if (mapNeedsUpdate !== undefined) shadowMap.needsUpdate = mapNeedsUpdate;
       subject.object.visible = visible;
+      if (companion && companionVisible !== undefined) companion.visible = companionVisible;
       scene.background = previousBackground;
       scene.matrixWorldAutoUpdate = autoUpdate;
       restore?.();
@@ -351,7 +360,7 @@ export class ReflectionProbe {
     const map = this.filtered;
     if (subject === undefined || map === undefined || !this.ready) return;
     const seen = new Set<THREE.Material>();
-    subject.object.traverse((object) => {
+    const assignObject = (object: THREE.Object3D) => {
       const mesh = object as THREE.Mesh;
       if (mesh.isMesh !== true) return;
       for (const material of materialsOf(mesh)) {
@@ -365,7 +374,9 @@ export class ReflectionProbe {
         standard.envMap = map;
         standard.needsUpdate = true;
       }
-    });
+    };
+    subject.object.traverse(assignObject);
+    subject.companion?.object.traverse(assignObject);
     // Materials the subject has let go of since (a livery changed, a part was replaced).
     for (const [material, previous] of this.assigned) {
       if (seen.has(material)) continue;

@@ -26,6 +26,8 @@ export interface EarthPerformanceTier {
    * through Balanced, then high and ultra, which also cast cloud shadows on the ground.
    */
   clouds: CloudQuality;
+  /** Maximum glossy contributions per lamp grid cell and per headlight loop. */
+  lampHighlights: number;
   /**
    * What the vehicle in hand reflects (`Renderer.setReflectionSubject`): its own surroundings from
    * Balanced up, where a face of a small cube map every fourth frame while it moves (3-7 ms of
@@ -377,6 +379,7 @@ export function earthPerformanceTier(level: number): EarthPerformanceTier {
     },
     shadows: index >= 3 ? 'high' : index === 2 ? 'medium' : 'off',
     clouds: index >= 5 ? 'ultra' : index === 4 ? 'high' : index >= 2 ? 'medium' : 'low',
+    lampHighlights: index < 2 ? 0 : index === 5 ? 6 : index,
     reflections: index >= 3 ? 'surroundings' : 'sky',
     lens: index >= 4,
     nightLights: index >= 4 ? 'full' : index >= 2 ? 'spill' : 'glow',

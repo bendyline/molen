@@ -67,6 +67,8 @@ export interface EarthHarborBoatType {
 }
 
 export interface EarthHarborsOptions {
+  /** Optional near-field water surface. */
+  wakes?: { disturb(x: number, z: number, strength: number): void };
   parent: THREE.Object3D;
   boats: readonly EarthHarborBoatType[];
   /** Hull paints of a type (its livery variants' body colors). */
@@ -967,6 +969,7 @@ export class EarthHarbors implements SemanticTileObserver {
       const fz = Math.cos(boat.yaw);
       const sx = boat.x - fx * kind.length * 0.45;
       const sz = boat.z - fz * kind.length * 0.45;
+      if (distance < 60) this.options.wakes?.disturb(sx, sz, pace);
       this.euler.set(0, boat.yaw, 0);
       this.quaternion.setFromEuler(this.euler);
       this.position.set(sx - this.anchor.x, boat.y + 0.05, sz - this.anchor.z);

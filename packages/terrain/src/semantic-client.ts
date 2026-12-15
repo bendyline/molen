@@ -109,6 +109,7 @@ import {
   type WaterSurfState,
   waterSurfNodes,
 } from './water-surf';
+import type { WaterWakeField } from './water-wakes';
 import { weldVertices } from './weld-vertices';
 
 export interface TerrainSemanticTileSource {
@@ -142,6 +143,8 @@ export interface TerrainSemanticPyramidLayerOptions {
 }
 
 export interface TerrainWaterMaterialOptions {
+  /** Optional view-owned field of local surface disturbances. */
+  wakes?: WaterWakeField;
   color?: THREE.ColorRepresentation;
   roughness?: number;
   clearcoat?: number;
@@ -261,6 +264,12 @@ export function createTerrainWaterMaterial(
     // Renderer-wide hooks (a Molen renderer's cloud shadows) live on the prototype.
     THREE.Material.prototype.onBeforeCompile.call(material, shader, renderer);
     Object.assign(shader.uniforms, {
+      ...(options.wakes
+        ? {
+            terrainWake: { value: options.wakes.texture },
+            terrainWakeFrame: { value: options.wakes.frame },
+          }
+        : {}),
       terrainWaterWaveScale: state.waveScale,
       terrainWaterWaveStrength: state.waveStrength,
       terrainWaterAreaOffset: state.areaOffset,
@@ -289,6 +298,7 @@ export function createTerrainWaterMaterial(
     // even when all its corners are beyond the ripple fade distance.
     shader.fragmentShader = `
       varying vec2 vTerrainWaterPosition;
+      ${options.wakes ? 'uniform sampler2D terrainWake; uniform vec4 terrainWakeFrame;' : ''}
       uniform float terrainWaterWaveScale;
       uniform float terrainWaterWaveStrength;
       ${swells.map((_, index) => `uniform float terrainWaterSwellPhase${index};`).join('\n')}
@@ -308,6 +318,14 @@ export function createTerrainWaterMaterial(
          ${slopes}
          slope += swellSlope * terrainWaterSwell();
          slope += terrainWaterShoreSurf.zw;
+         ${
+           options.wakes
+             ? `if(terrainWakeFrame.w > 0.0) {
+           vec2 uv=(vTerrainWaterPosition-terrainWakeFrame.xy)*terrainWakeFrame.z;
+           slope += (textureLod(terrainWake,uv,0.0).rg*255.0-128.0)/254.0;
+         }`
+             : ''
+}
          slope *= terrainWaterDistanceFade;
          vec3 terrainWaterNormal = normalize(vec3(-slope.x, 1.0, -slope.y));
          normal = normalize(mat3(viewMatrix) * terrainWaterNormal);
@@ -355,7 +373,8 @@ export function createTerrainWaterMaterial(
          );`,
       );
   };
-  material.customProgramCacheKey = (): string => `terrain-water@7:${JSON.stringify(swells)}`;
+  material.customProgramCacheKey = (): string =>
+    `terrain-water@7:${options.wakes ? 'wakes:' : ''}${JSON.stringify(swells)}`;
   terrainWaterShaderStates.set(material, state);
   return material;
 }
@@ -524,6 +543,19 @@ export async function createTerrainWaterMaterialAsync(
     slopeX = slopeX.add(slope.mul(dx));
     slopeZ = slopeZ.add(slope.mul(dz));
   });
+  if (options.wakes) {
+    const frame = uniform(options.wakes.frame);
+    const uv = position.sub(frame.xy).mul(frame.z);
+    const wake = (texture(options.wakes.texture, uv).level(float(0)) as unknown as Node<'vec4'>).rg
+      .mul(255)
+      .sub(128)
+      .div(254)
+      .mul(distanceFade)
+      .mul(frame.w)
+      .toVar();
+    slopeX = slopeX.add(wake.x);
+    slopeZ = slopeZ.add(wake.y);
+  }
   const normal = vec3(slopeX.negate(), 1, slopeZ.negate()).normalize().toVar();
   const dx = dFdx(normal);
   const dy = dFdy(normal);
@@ -1430,7 +1462,7 @@ export function createLandcoverRasterData(
       return scratch;
     };
   });
-  const { pixels, opaque } = paintLandcoverRaster(landcover, size, colors);
+  const { pixels, opaque } = paintLandcoverRaster(landcover, size, colors, context);
   if (options.landcoverRaster?.features !== false)
     paintLandcoverFeatures(
       pixels,

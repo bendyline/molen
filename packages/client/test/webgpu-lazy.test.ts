@@ -23,7 +23,12 @@ const WEBGPU_ENTRIES = [
 ];
 // Both cloud helpers are part of the lazy cloud chunk. Guard their imports
 // and re-exports too, including TSL, which itself loads three/webgpu.
-const WEBGPU_LEAVES = [...WEBGPU_ENTRIES, 'webgpu-cloud-sheets.ts', 'webgpu-cloud-volume.ts'];
+const WEBGPU_LEAVES = [
+  ...WEBGPU_ENTRIES,
+  'webgpu-visibility.ts',
+  'webgpu-cloud-sheets.ts',
+  'webgpu-cloud-volume.ts',
+];
 
 function hasStaticValueImport(text: string, specifier: string): boolean {
   return new RegExp(
@@ -86,6 +91,11 @@ describe('the WebGPU backend stays lazy', () => {
         `renderer.ts should reach ${leaf} with await import('./${specifier}')`,
       ).toBe(true);
     }
+  });
+
+  it('loads per-instance compute only in the optional visibility factory', () => {
+    const source = readFileSync(join(srcDir, 'three', 'static-visibility.ts'), 'utf8');
+    expect(source).toContain("await import('./webgpu-visibility')");
   });
 
   it('asks for an adapter before loading the driver, so a WebGL device never fetches it', () => {

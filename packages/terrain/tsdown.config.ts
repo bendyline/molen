@@ -11,6 +11,7 @@ export default defineConfig({
   outputOptions: {
     codeSplitting: {
       groups: [
+        { name: 'water-surface', test: /[/\\]water-(?:surf|ripples|wakes)\.ts$/ },
         { name: 'ground-material', test: /[/\\]ground-material\.ts$/ },
         { name: 'surface-renderer', test: /[/\\]surface-client\.ts$/ },
       ],

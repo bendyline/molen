@@ -1188,6 +1188,7 @@ export function createWorldgenSemanticRenderers(
                   // crowns: within reach of leaf cards a batch chooses by smaller cells, and is
                   // one draw again beyond it.
                   detailCells: { size: PLANT_DETAIL_CELL_METERS / metersPerUnit },
+                  stagger: 0.06,
                   ...(options.lodPolicy ? { screenSpace: options.lodPolicy } : {}),
                   ...(vanishPixels !== undefined ? { vanishPixels } : {}),
                 },

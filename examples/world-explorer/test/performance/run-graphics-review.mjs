@@ -3,6 +3,7 @@
  * inside one page. See GRAPHICS-REVIEW.md. Tests the built renderer.
  *
  * node test/performance/run-graphics-review.mjs gl gpu full
+ * node test/performance/run-graphics-review.mjs gl gpu --clouds
  * node test/performance/run-graphics-review.mjs gl gpu --sunny --sky
  * node test/performance/run-graphics-review.mjs gpu raw --sunny --alternate
  * node test/performance/run-graphics-review.mjs street keep
@@ -32,13 +33,18 @@ const cases = new Map([
 ]);
 const alternate = args.includes('--alternate');
 const sunny = args.includes('--sunny');
-const fair = args.includes('--fair');
+const clouds = args.includes('--clouds');
+const fair = clouds || args.includes('--fair');
 assert(!(sunny && fair), 'Select one weather preset');
 const census = args.includes('--census');
 const sky = args.includes('--sky');
 const streetCases = new Set(['street', 'keep']);
 const names = args.filter(
-  (a) => !['--alternate', '--sunny', '--fair', '--sky', '--census'].includes(a),
+  (a) => !['--alternate', '--sunny', '--fair', '--sky', '--census', '--clouds'].includes(a),
+);
+assert(
+  !clouds || names.every((name) => name === 'gl' || name === 'gpu'),
+  'Use gl or gpu with --clouds',
 );
 assert(!(alternate || sky) || sunny, 'Use --sunny for static pixel comparisons');
 assert(
@@ -297,7 +303,8 @@ async function run(name) {
           lon: -122.22,
           alt: 900,
           yaw: -Math.PI / 2,
-          dive: 0.12,
+          dive: clouds ? -0.16 : 0.12,
+          ...(clouds ? { freeze: 1 } : {}),
           date: '2026-09-15T19:00:00Z',
           radius: 4000,
           speed: 250,
@@ -415,6 +422,7 @@ async function run(name) {
       await page.waitForTimeout(450);
     }
     assert.equal(idle, 5, 'Unsettled view');
+    if (clouds) await page.evaluate(() => window.review.renderer.setCloudQuality('high'));
     const result = {
       name,
       params: String(params),
@@ -542,7 +550,7 @@ async function run(name) {
           'Unexpected shadow or culling difference',
         );
       }
-    } else if (!sky) {
+    } else if (!sky && !clouds) {
       result.flight = await sample(page, 18, true);
     }
     result.errors = [...errors];

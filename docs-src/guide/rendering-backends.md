@@ -131,7 +131,31 @@ specific to one backend, such as a WebGL context.
 before capturing in the same task, or use a render target and explicit readback. CLI reference
 captures stay on WebGL by pinning `backend: 'webgl'`.
 
+For nearby wakes, pass a view-owned `WaterWakeField` from `@bendyline/molen-terrain/client`
+as the water option `wakes`. Each frame, call `wakes.disturb(x, z, strength)` for moving
+sources before `wakes.update(seconds, eyeX, eyeZ, [originX, originZ])`. Supply absolute
+coordinates in metres and strength from 0 to 1. Use the same time and origin as
+`setTerrainWaterTime`. The field perturbs surface normals across tile boundaries and leaves
+simulation height unchanged. Call `wakes.dispose()` when the view closes. Omitting the
+field skips the extra sampler, grid and uploads.
+
+A reflection subject can lend its filtered map to one nearby `companion` with its own
+materials. Pass both in the object given to `renderer.setReflectionSubject`. Both objects
+stay out of the capture. Removing the companion returns its materials to the previous
+environment. Keep this local to avoid a distant surface reflecting the wrong street.
+
 ## WebGPU performance
+
+For an isolated, dense stand of identical objects in one view, the experimental
+`createStaticVisibility(renderer, source)` from `@bendyline/molen-client/instancing` can
+compact visible transforms on the GPU and issue an indirect draw. Await the result.
+On `undefined`, draw the source `InstanceBatch` normally. Otherwise put the returned
+`mesh` in the source's place, call `update(camera)` before each draw and `dispose()` it
+before the source. Keep the source for picking. Use only a fixed model and transforms
+with one opaque material, no per-instance colors, no shadow casting and no other cameras
+or probe captures. A different view needs its own visibility list. The extra GPU storage
+is about 80 bytes per instance and two dispatches per batch cost time even when every
+instance is visible. Ordinary Earth streaming keeps its CPU-selected batches.
 
 `backend: 'auto'` prefers WebGPU. WebGPU optimization is enabled by default too;
 pass `optimizeWebGpu: false` to disable the instance-upload and command-cache optimizations
@@ -266,6 +290,5 @@ world explorer's scenes, which leaves a blank canvas and "Instance dropped" erro
 therefore comes from local runs and from GPU runners with `MOLEN_REQUIRE_WEBGPU=1`. The two
 switches contradict each other; with both set, the suites fail.
 
-This backend integration does not add GPU-driven terrain selection, compute culling, indirect
-draws or a new lighting pipeline. Those are separate optimizations to evaluate after measuring
-the shared rendering path.
+Earth selects terrain on the CPU on both backends. Only the opt-in single-camera
+`createStaticVisibility` path uses compute culling and indirect draws.

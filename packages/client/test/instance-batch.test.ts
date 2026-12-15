@@ -9,10 +9,30 @@ import {
   isInstanceBatch,
   isInstanceBatchGeometry,
 } from '../src/three/instance-batch';
+import type { Renderer } from '../src/three/renderer';
+import { createStaticVisibility } from '../src/three/static-visibility';
 import { installWebGpuInstanceBatches } from '../src/three/webgpu-instance-batches';
 import { installWebGpuRenderObjectRelease } from '../src/three/webgpu-render-object-release';
 
 const material = new THREE.MeshStandardMaterial();
+
+it('keeps the original batch outside a single opaque WebGPU view', async () => {
+  const mesh = new InstanceBatch(new THREE.PlaneGeometry(), new THREE.MeshStandardMaterial(), 10);
+  const before = mesh.geometry;
+  const gpu = { backend: 'webgpu' } as Renderer;
+  expect(await createStaticVisibility({ backend: 'webgl' } as Renderer, mesh)).toBeUndefined();
+  mesh.castShadow = true;
+  expect(await createStaticVisibility(gpu, mesh)).toBeUndefined();
+  mesh.castShadow = false;
+  mesh.material.transparent = true;
+  expect(await createStaticVisibility(gpu, mesh)).toBeUndefined();
+  mesh.material.transparent = false;
+  mesh.setColorAt(0, new THREE.Color(1, 0, 0));
+  expect(await createStaticVisibility(gpu, mesh)).toBeUndefined();
+  expect(mesh.geometry).toBe(before);
+  expect(mesh.geometry.indirect).toBeNull();
+  mesh.dispose();
+});
 
 function placed(batch: THREE.InstancedMesh, positions: [number, number, number][]): void {
   const matrix = new THREE.Matrix4();

@@ -59,11 +59,14 @@ export class TerrainLayerFades {
   private readonly partners = new Map<LodFade, LodFade>();
   private pending: Change[] = [];
 
-  constructor(readonly durationMs: number) {}
+  constructor(
+    readonly durationMs: number,
+    readonly capacity: number = Infinity,
+  ) {}
 
   /** Whether fades are on at all. */
   get enabled(): boolean {
-    return this.durationMs > 0;
+    return this.durationMs > 0 && this.capacity > 0;
   }
 
   /** Layers drawn by a fade now. */
@@ -135,7 +138,11 @@ export class TerrainLayerFades {
     if (changes.length === 0) return false;
     this.pending = [];
     const objects = changes.map((change) => change.object);
-    if (!this.enabled || !lodFadeReady(objects, { skipUnfadeable: true })) {
+    if (
+      !this.enabled ||
+      this.size + changes.length > this.capacity ||
+      !lodFadeReady(objects, { skipUnfadeable: true })
+    ) {
       for (const { object, visible } of changes) object.visible = visible;
       return true;
     }

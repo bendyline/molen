@@ -57,7 +57,7 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
   let startCover = cloudThreshold((ro + rd*a).xz,body,waves);
   let endCover = cloudThreshold((ro + rd*b).xz,body,waves);
   let span = max(b-a,1.0);
-  let jitter = fract(52.9829189 * fract(dot(pixel,vec2f(0.06711056,0.00583715))));
+  let noise = fract(52.9829189 * fract(dot(pixel,vec2f(0.06711056,0.00583715))));
   let steps = max(2.0, floor(iterations.x * bounds.y + 0.5));
   let edge = column.w;
   let ease = select(${(FLOOR_EASE - 1).toFixed(1)}, 0.65, iterations.y > 0.0);
@@ -67,11 +67,17 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
   let lean = anvil.y + length(anvil.zw);
   let anvilY = mix(slab.x,slab.y,anvil.x);
   let texels = pix * 0.5 * mapUV.x * ${CLOUD_WEATHER_SIZE}.0;
+  let scatterWidth = mix(1.0, 0.38, smoothstep(12.0, 22.0, steps) *
+    (1.0 - smoothstep(3000.0, 9000.0, a)));
+  let jitter = 0.5 + (noise - 0.5) * scatterWidth;
   let c = dot(rd,sun.xyz);
   let phase0 = mix(cloudHG(c,phase.x), cloudHG(c,phase.y),phase.z);
   let phase1 = mix(cloudHG(c,phase.x*0.5), cloudHG(c,phase.y*0.5),phase.z);
   let density = path.w;
   var transmittance = 1.0;
+  var shadowAt = -1e6;
+  var shadowBody = 0.0;
+  var shadowDepth = 0.0;
   var color = vec3f(0);
   let initial = min(0.15 * (b - a) / steps, 1.5 * edge);
   var t = a + jitter * max(max(edge * 0.5, a * pix), initial);
@@ -99,6 +105,7 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
       var skip = max(-reachOut * ${RELAXATION.toFixed(2)},side);
       if (anvil.y>0.0 && p.y<anvilY && rd.y>0.0) { skip = min(skip,(anvilY-p.y)/rd.y+q.y); }
       prevT = t;
+      shadowAt = -1e6;
       prevD = reachOut;
       t += max(floorStep,skip);
       lit = false;
@@ -107,6 +114,7 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
     var sample = cloudSurface(p,q,wide,soften,t,true,shape,detail,volumeSampler,u);
     if (sample.x <= 0.0) {
       prevT = t;
+      shadowAt = -1e6;
       prevD = sample.x;
       t += max(floorStep,-sample.x * ${NEAR_MISS_STEP.toFixed(2)});
       lit = false;
@@ -151,6 +159,10 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
     var depth = density*water*max(q.x,inner)/max(sun.y,0.25);
     // High and Ultra march the incident light. Medium probes one stride toward it.
     if (lighting.w > 1.5) {
+      if (t >= shadowAt && t - shadowAt < min(200.0, 1.65 * wide) &&
+          abs(q.x - shadowBody) < 0.45 * wide && q.x > wide && shadowBody > wide) {
+        depth = shadowDepth;
+      }else{
       var reach = sun.w;
       if (abs(sun.y)>1e-4) { reach = min(reach,(select(slab.x,slab.y,sun.y>0.0)-p.y)/sun.y); }
       var len = reach/(exp2(lighting.w)-1.0);
@@ -165,6 +177,10 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
         len *= 2.0;
       }
       depth *= density;
+      shadowAt=t;
+      shadowBody=q.x;
+      shadowDepth=depth;
+      }
       if (q.y > 0.35*wide) {
         let stride = clamp(0.4*q.y,30.0,160.0);
         let ps = p + sun.xyz*stride;
@@ -197,8 +213,10 @@ fn molenVolume(ro:vec3f, proxy:vec3f, pixel:vec2f, bounds:vec2f,
     let ground = exp(-0.35*density*below)*(1.0-0.5*h)*scatter.w;
     let crease = mix(scatter.x,1.0,smoothstep(n0-0.2,n0+0.25,sample.y));
     let diffused = lighting.y*lighting.z / (1.0+0.075*density*0.8*overhead);
+    let base = (1.0 - smoothstep(0.0, 0.68, h)) * smoothstep(0.05, 0.55, lighting.z);
+    let tint = mix(vec3f(1.0), vec3f(0.68, 0.80, 1.02), base);
     let light = (sunColor*(sunlight*scatter.y*mix(1.0,crease,0.5)+diffused) +
-        ambientTop*sky*crease + ambientBottom*ground)*lighting.x;
+        ambientTop*(sky+0.14*(1.0-exp(-0.45*depth))*h)*crease + ambientBottom*ground)*tint*lighting.x;
     let transmission = exp(-clamp(surface/wide,0.0,1.0)*water*density*segment);
     color += transmittance*(1.0-transmission)*light;
     transmittance *= transmission;

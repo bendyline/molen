@@ -156,6 +156,7 @@ import {
   type TerrainWaterStages,
   terrainPyramidBudgetForQuality,
   updateTerrainTunnelFittings,
+  WaterWakeField,
 } from '@bendyline/molen-terrain/client';
 import {
   type TerrainPackageDescriptor,
@@ -2452,6 +2453,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     worldLevel = level;
     worldTier = tier;
   }
+  const setHighlights = (count: number) =>
+    renderer.lampField.setHighlights(lowMemory ? Math.min(1, count) : count);
+  setHighlights(tier.lampHighlights);
   const disposers: Array<() => void> = [() => viewer.dispose()];
   disposers.push(() => {
     sourceAbort.abort();
@@ -2643,10 +2647,13 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         skyObserverAt(options.camera.latitude, options.camera.longitude, 0),
       );
     }
+    const wakes = !lowMemory && level >= 3 ? new WaterWakeField() : undefined;
+    if (wakes) disposers.push(() => wakes.dispose());
     const water: TerrainWaterMaterial = await createTerrainWaterMaterialAsync(
       {
         color: options.style?.water ?? EARTH_WATER_COLOR,
         swells: (options.water ?? EARTH_WATER_CONDITIONS).waves ?? [],
+        ...(wakes ? { wakes } : {}),
         waveScale: 0.028,
         waveStrength: 0.045,
         waveSpeed: 0.5,
@@ -3370,6 +3377,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               renderer.prepareObject(object, prepareSignal, parent),
             createTileGroup: () => renderer.createRenderGroup(),
             morphMilliseconds: 180,
+            maxFadingLayers: lowMemory ? 6 : 48,
+            fadeMilliseconds: lowMemory ? 180 : 340,
             shadows: shadowsOn,
             shadowCasterHeight: EARTH_SHADOW_CASTER_HEIGHT,
             layers,
@@ -3634,6 +3643,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (harborTiles !== undefined && ambientContent !== undefined) {
           const types = content?.types;
           const created = new EarthHarbors({
+            ...(wakes ? { wakes } : {}),
             parent: stream.object,
             boats: ambientContent.types.boat ?? [],
             paints: (type) => {
@@ -4910,7 +4920,12 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const current = stack;
       if (!vehicleReflectionsOn || current === undefined || pending !== undefined) return undefined;
       if (earthPerformanceTier(level).reflections !== 'surroundings') return undefined;
-      if (mode === 'drive') return current.vehicles?.shadowSubject;
+      if (mode === 'drive') {
+        const vehicle = current.vehicles?.shadowSubject;
+        const companion =
+          vehicle && !lowMemory ? current.aircraft?.subjectNear(pose.position, 18) : undefined;
+        return vehicle && companion ? { ...vehicle, companion } : vehicle;
+      }
       if (mode === 'fly') return current.aircraft?.shadowSubject;
       if (mode === 'walk' && walker.ready)
         return current.aircraft?.subjectNear(walkerEye(), WALK_REFLECTION_REACH);
@@ -5602,6 +5617,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         });
         walkerFall = walker.water === 'dry' ? Math.max(0, -walker.velocity.y) : 0;
       }
+      if (wakes)
+        for (const s of subjects)
+          if (s.water !== 'dry') wakes.disturb(s.x, s.z, s.speed * 0.24 + (s.fall ?? 0) * 0.14);
       swimEffects.update(subjects, dt);
     };
     const dioramaDirector = new EarthDioramaDirector(
@@ -6447,7 +6465,11 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           if (live()) renderer.setShadowQuality(shadowQuality());
         },
         () => {
-          if (live()) renderer.setCloudQuality(earthPerformanceTier(level).clouds);
+          if (live()) {
+            const next = earthPerformanceTier(level);
+            renderer.setCloudQuality(next.clouds);
+            setHighlights(next.lampHighlights);
+          }
         },
         () => {
           if (live()) applyCameraLens();
@@ -7515,6 +7537,8 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const rain = weather?.precipitation;
       const intensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
       const seconds = current ? current.world.tick * current.world.dt : 0;
+      if (wakes) current?.vehicles?.disturbWater(wakes);
+      wakes?.update(seconds, pose.position[0], pose.position[2], [origin[0], origin[2]]);
       setTerrainWaterTime(water, seconds, [origin[0], origin[2]], intensity);
       setTerrainPavementRain(pavementMaterial, intensity, seconds);
       for (const material of groundMaterials) {

@@ -132,6 +132,7 @@ import {
   terrainStreamBudgetForQuality,
   terrainTunnelCeiling,
   updateTerrainTunnelFittings,
+  WaterWakeField,
 } from '@bendyline/molen-terrain/client';
 import {
   encodePng16,
@@ -1082,10 +1083,15 @@ async function main(): Promise<void> {
   const occlusionWanted = selectedAmbientOcclusion(params);
   viewer.renderer.setAmbientOcclusion(occlusionWanted);
   let occlusionOn = occlusionWanted;
+  const setHighlights = (count: number) =>
+    viewer.renderer.lampField.setHighlights(lowMemory ? Math.min(1, count) : count);
+  setHighlights(earthPerformanceTier(performanceLevel).lampHighlights);
+  const wakes = !lowMemory && performanceLevel >= 3 ? new WaterWakeField() : undefined;
   const waterMaterial = await createTerrainWaterMaterialAsync(
     {
       color: selectedRegion(params)?.water ?? EARTH_WATER_COLOR,
       swells: EARTH_WATER_CONDITIONS.waves ?? [],
+      ...(wakes ? { wakes } : {}),
       waveScale: 0.028,
       waveStrength: 0.045,
       waveSpeed: 0.5,
@@ -1683,6 +1689,8 @@ async function main(): Promise<void> {
           : {}),
         createTileGroup: () => viewer.renderer.createRenderGroup(),
         morphMilliseconds: params.has('freeze') ? 0 : 180,
+        maxFadingLayers: lowMemory ? 6 : 48,
+        fadeMilliseconds: params.has('freeze') ? 0 : lowMemory ? 180 : 340,
         ...(groundMaterial ? { material: groundMaterial } : {}),
         // Ground, roads and buildings receive sun shadows; tall layer parts cast them.
         shadows: shadowsWanted,
@@ -1897,7 +1905,11 @@ async function main(): Promise<void> {
         lodPolicy.distantShadows = shadowQuality === 'high' && params.get('treeShadows') === 'all';
       },
       // Uniform-driven like shadow parking: switching rebuilds no shader.
-      () => viewer.renderer.setCloudQuality(earthPerformanceTier(level).clouds),
+      () => {
+        const next = earthPerformanceTier(level);
+        viewer.renderer.setCloudQuality(next.clouds);
+        setHighlights(next.lampHighlights);
+      },
       () => {
         surfaceRenderer.setNightGlow(
           nightGlowMaterial,
@@ -2417,6 +2429,7 @@ async function main(): Promise<void> {
       }
     });
     harbors = new EarthHarbors({
+      ...(wakes ? { wakes } : {}),
       parent: stream.object,
       boats: boats.types.boat ?? [],
       // Hull paints: the body colors of each boat's livery variants.
@@ -2543,6 +2556,7 @@ async function main(): Promise<void> {
       wildlife?.dispose();
       harborTiles?.detach();
       harbors?.dispose();
+      wakes?.dispose();
       audioTerrain.clear();
       controllerControls.dispose();
       input.dispose();
@@ -3295,11 +3309,16 @@ async function main(): Promise<void> {
     );
     // The same subject reflects its own surroundings on its metal, glass and gloss, as does an
     // aircraft the walker stands beside.
+    const drivingSubject = vehicles.shadowSubject;
+    const companion =
+      surroundingReflections && !lowMemory && drivingSubject
+        ? flight.subjectNear(camera.pos, 18)
+        : undefined;
     viewer.renderer.setReflectionSubject(
       !surroundingReflections
         ? undefined
         : (flight.shadowSubject ??
-            vehicles.shadowSubject ??
+            (drivingSubject && companion ? { ...drivingSubject, companion } : drivingSubject) ??
             (navigation === 'walk' && walker.ready
               ? flight.subjectNear(
                   [walker.feet.x, walker.feet.y + WALK_EYE_HEIGHT, walker.feet.z],
@@ -3693,12 +3712,18 @@ async function main(): Promise<void> {
     waterTint?.update(worldgen?.environment, camera.pos[0], camera.pos[2], dt);
     const rain = weatherControls.weather().precipitation;
     const rainIntensity = rain?.kind === 'rain' ? (rain.intensity ?? 0) : 0;
-    setTerrainWaterTime(
-      waterMaterial,
-      params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt,
-      [waterOrigin[0], waterOrigin[2]],
-      rainIntensity,
-    );
+    const waterTime = params.has('freeze') ? 0 : vehicles.world.tick * vehicles.world.dt;
+    if (wakes) {
+      vehicles.disturbWater(wakes);
+      if (onFoot && walker.water !== 'dry')
+        wakes.disturb(
+          walker.feet.x,
+          walker.feet.z,
+          Math.hypot(walker.velocity.x, walker.velocity.z) * 0.24,
+        );
+      wakes.update(waterTime, camera.pos[0], camera.pos[2], [waterOrigin[0], waterOrigin[2]]);
+    }
+    setTerrainWaterTime(waterMaterial, waterTime, [waterOrigin[0], waterOrigin[2]], rainIntensity);
     // The pattern stays fixed to the ground across rebases, and the weather's lying snow (the
     // Snow level control) whitens it above the snow line, drawn in rendered height.
     const snowCover = weatherControls.snowCover();

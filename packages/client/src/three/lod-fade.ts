@@ -1,6 +1,6 @@
 /**
  * Screen-door fades: a level of detail changing hands, or streamed content arriving and leaving,
- * dissolves over a few hundred milliseconds instead of popping (WebGL).
+ * dissolves over a few hundred milliseconds instead of popping (WebGL and WebGPU).
  *
  * A fade draws a mesh with a twin of its material whose fragment shader drops a share of the
  * screen's pixels by a fixed per-pixel threshold (interleaved gradient noise of the pixel's
@@ -21,7 +21,7 @@
  * from three/renderer.ts) only where the twin's uniform is present, so materials that never fade
  * keep their programs exactly. A twin's program is built before its first fade through the
  * preparing renderer's `userData.materialReady` (see `markLodFadeVariants`); a mesh whose twin is
- * not built yet, or whose material never takes the hook (a node material on WebGPU, a material
+ * not built yet, or whose material never takes the hook (a custom fragment node, a material
  * whose own hook does not call the prototype's), changes level at once as before. Readiness is
  * also kept by program: a material made per tile shares its program with every other tile's copy,
  * so once one copy's twin is built the others are ready without a build of their own.
@@ -55,6 +55,38 @@ interface FadeUniform {
   value: number;
   /** The material the twin was made from. */
   base: THREE.Material;
+}
+
+// The lazy WebGPU driver supplies a mask for prepared opaque materials.
+// Keep the mask on the twin. Untouched materials need no extra uniform.
+export type LodMaskFactory = (
+  base: THREE.Material,
+  read: (material: THREE.Material | null) => number,
+) => unknown;
+const maskFactories = new WeakMap<THREE.Material, LodMaskFactory>();
+
+export function prepareLodMask(material: THREE.Material, factory: LodMaskFactory): void {
+  if (
+    material.transparent ||
+    (material as { fragmentNode?: unknown }).fragmentNode ||
+    (!(material as THREE.MeshStandardMaterial).isMeshStandardMaterial &&
+      !(material as { isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial)
+  )
+    return;
+  maskFactories.set(material, factory);
+}
+// Three can share the probe's compiled graph across all its twins. The current
+// draw's material, never the one that happened to compile it, owns the clock.
+function maskProgress(material: THREE.Material | null): number {
+  return material
+    ? (twinFades.get(material)?.value() ?? twinUniforms.get(material)?.value ?? 1)
+    : 1;
+}
+function maskTwin(base: THREE.Material, twin: THREE.Material): void {
+  const factory = maskFactories.get(base);
+  if (!factory) return;
+  (twin as THREE.Material & { maskNode?: unknown }).maskNode = factory(base, maskProgress);
+  (base as Marked)[CAPABLE] = true;
 }
 
 const GLSL = /* glsl */ `
@@ -144,6 +176,7 @@ function syncTwin(twin: THREE.Material, base: THREE.Material): void {
   const key = twin.customProgramCacheKey;
   const draw = twin.onBeforeRender;
   twin.copy(base);
+  maskTwin(base, twin);
   twin.onBeforeCompile = hook;
   twin.customProgramCacheKey = key;
   twin.onBeforeRender = draw;
@@ -179,6 +212,7 @@ function makeTwin(base: THREE.Material): THREE.Material {
     // Gone: a kept draw list skips it until the owner's next walk restores the material.
     if (uniform.value >= 3) twin.visible = false;
   };
+  maskTwin(base, twin);
   twinUniforms.set(twin, uniform);
   twinVersions.set(twin, base.version);
   return twin;
@@ -243,7 +277,8 @@ function materialsOf(mesh: THREE.Mesh): THREE.Material[] {
 
 function fadeable(material: THREE.Material): boolean {
   if ((material as Marked)[INCAPABLE] === true) return false;
-  // A node material has no shader hooks to add the test to.
+  if (maskFactories.has(material)) return true;
+  // Unprepared node materials do not have a GLSL build hook.
   return (material as { isNodeMaterial?: boolean }).isNodeMaterial !== true;
 }
 

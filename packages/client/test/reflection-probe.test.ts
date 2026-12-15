@@ -257,6 +257,24 @@ describe('reflection probe', () => {
     expect(probe.info.materials).toBe(0);
   });
 
+  it('shares one capture with a nearby subject and hands its materials back separately', () => {
+    const { probe, subject, view, materials } = setup();
+    const borrower = new THREE.Mesh(
+      new THREE.BoxGeometry(),
+      new THREE.MeshStandardMaterial({ metalness: 1 }),
+    );
+    const primary = { object: subject, center: [0, 1, 0] as [number, number, number], radius: 5 };
+    probe.setSubject({ ...primary, companion: { ...primary, object: borrower } });
+    for (let frame = 0; frame < 21; frame++) probe.capture(frame / 60, view);
+    expect(probe.info.faces).toBe(6);
+    expect(borrower.material.envMap).toBe(materials.metal.envMap);
+    expect(borrower.visible).toBe(true);
+    probe.setSubject(primary);
+    expect(borrower.material.envMap).toBeNull();
+    expect(materials.metal.envMap).not.toBeNull();
+    probe.dispose();
+  });
+
   it('lets go of a material its subject no longer has', () => {
     const { probe, subject, view, materials } = setup();
     probe.setSubject({ object: subject, center: [0, 1, 0], radius: 5 });

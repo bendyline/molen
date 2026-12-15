@@ -48,7 +48,7 @@ import {
 } from './haze';
 import { injectLampField, LampField } from './lamp-field';
 import { type LensFrame, LensPass, type LensSettings, lensIsNeutral, resolveLens } from './lens';
-import { injectLodFade } from './lod-fade';
+import { injectLodFade, type LodMaskFactory, prepareLodMask } from './lod-fade';
 import { centroidLogDepth } from './log-depth';
 import {
   createNightUniforms,
@@ -111,6 +111,7 @@ interface CloudBackend {
   installSnowCover(uniforms: SnowCoverUniforms): void;
   /** Street lamps and beams on every lit material (WebGPU: webgpu-lamp-field.ts). */
   installLampField?(field: LampField, scene: THREE.Scene): void;
+  lodMask?: LodMaskFactory;
 }
 
 interface InitializedRenderer {
@@ -1194,7 +1195,7 @@ export class Renderer {
         'adapter request',
       );
       if (adapter === null) throw new Error('WebGPU reported no adapter for this device');
-      const { createWebGpuDriver } = await import('./webgpu-driver');
+      const { createWebGpuDriver, createLodMask } = await import('./webgpu-driver');
       const three = await withProbeTimeout(
         createWebGpuDriver(opts),
         probeMs,
@@ -1217,6 +1218,7 @@ export class Renderer {
           softwareAdapter: softwareAdapter(adapter),
           createHaze: (await import('./webgpu-haze')).createWebGpuHaze,
           clouds: {
+            lodMask: createLodMask,
             material: clouds.createWebGpuCloudMaterial,
             sheet: clouds.createWebGpuSheetMaterial,
             installShadows: (uniforms) => clouds.installWebGpuCloudShadows(three, uniforms),
@@ -1892,6 +1894,11 @@ export class Renderer {
    * change level, so a variant is built only once its mesh asks for it.
    */
   private prepareVariants(mesh: THREE.Mesh): void {
+    const factory = this.cloudBackend?.lodMask;
+    if (factory) {
+      for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material])
+        prepareLodMask(m, factory);
+    }
     let builds = this.warmedVariants.get(mesh);
     if (builds === undefined) {
       builds = new Map();

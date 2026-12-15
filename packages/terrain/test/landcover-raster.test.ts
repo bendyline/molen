@@ -5,6 +5,7 @@ import {
   landcoverCanopyTint,
   landcoverRoofPick,
   paintLandcoverFeatures,
+  paintLandcoverRaster,
   rasterCover,
   TERRAIN_FAR_ROOF_COLORS,
 } from '../src/landcover-raster';
@@ -12,6 +13,37 @@ import type { TerrainBuildingFeature } from '../src/semantic-types';
 import { TERRAIN_SURFACE_STYLES } from '../src/surface-styles';
 
 const SIZE = 16;
+
+it('mixes natural cover in linear light across buffered tile edges but protects managed ground', () => {
+  const test = (x: number, kind: string) => {
+    const a = 0.5 - x / 64;
+    const features = ['grass', kind].map((name, i) => ({
+      class: name,
+      polygons: [
+        {
+          outer: [
+            [i ? a : -1, -1],
+            [i ? 2 : a, -1],
+            [i ? 2 : a, 2],
+            [i ? a : -1, 2],
+          ] as [number, number][],
+        },
+      ],
+    }));
+    return paintLandcoverRaster(
+      features,
+      32,
+      [new THREE.Color(0, 1, 0), new THREE.Color(1, 0, 0)],
+      { origin: [x, 0], tileSize: 64 },
+    ).pixels;
+  };
+  const pixels = test(0, 'barren');
+  expect(pixels[15 * 4]).toBeGreaterThan(0);
+  expect(pixels[3 * 4]).toBe(0);
+  expect(pixels[16 * 4 + 1]).toBeGreaterThan(0);
+  expect(test(0, 'farmland')[15 * 4]).toBe(0);
+  expect(test(-32, 'barren').slice(31 * 4, 32 * 4)).toEqual(pixels.slice(15 * 4, 16 * 4));
+});
 
 it('keeps crop passes in phase at tile seams and retires to the mean from high above', () => {
   const field = {

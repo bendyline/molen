@@ -92,7 +92,7 @@ export function rasterizeLandcoverFeatures(
  * Cells within `reach` cells (Chebyshev) of a class change. A vertex outside the mask sees only
  * its own class in every sample, so the per-vertex work can skip it outright.
  */
-function nearBoundary(cells: Int16Array, size: number, reach: number): Uint8Array {
+export function nearBoundary(cells: Int16Array, size: number, reach: number): Uint8Array {
   const edge = new Uint8Array(size * size);
   for (let row = 0; row < size; row++)
     for (let col = 0; col < size; col++) {

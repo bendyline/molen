@@ -124,6 +124,10 @@ export function sampleSkyReflection(
   const daylight = clamp(state.sunGlow / 0.22);
   const band =
     daylight * (1 - smooth(-y / 0.065)) * (1 - cloud) * (0.62 * rim + 0.85 * cloud * facing);
+  // The ground is brighter on its sunward side. Opposite azimuths
+  // cancel, keeping total fill unchanged. A muted warm lobe lights
+  // downward-facing eaves and gives curved paint a cool/warm turn.
+  const bounce = ground * facing * daylight * (1 - clamp(state.clouds)) * 0.32;
   const grey =
     (state.horizon[0] * 0.2126 + state.horizon[1] * 0.7152 + state.horizon[2] * 0.0722) *
     (0.8 + 0.2 * sky);
@@ -131,6 +135,7 @@ export function sampleSkyReflection(
     let v = state.horizon[i] + (state.zenith[i] - state.horizon[i]) * sky;
     v += (state.twilight[i] - v) * sunset;
     v += (state.ground[i] - v) * ground;
+    v += state.ground[i] * bounce * (i === 0 ? 1 : i === 1 ? 0.7 : 0.34);
     v += (state.sunColor[i] - v) * glow * (1 - ground);
     return Math.max(0, v + (grey - v) * cloud + state.horizon[i] * band);
   };

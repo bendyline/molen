@@ -339,6 +339,21 @@ describe('TerrainLayerFades', () => {
     expect(a.root.userData[RENDER_MATRICES_STALE]).toBe(true);
   });
 
+  it('never fades just one side of a handover over budget', () => {
+    const fades = new TerrainLayerFades(400, 1);
+    const a = layer(),
+      b = layer();
+    ready(a.object);
+    ready(b.object);
+    a.object.visible = false;
+    fades.request(a.object, true, 'a', a.root);
+    fades.request(b.object, false, 'b', b.root);
+    fades.commit(0);
+    expect(fades.size).toBe(0);
+    expect(a.object.visible).toBe(true);
+    expect(b.object.visible).toBe(false);
+  });
+
   it('cuts a fade the camera turns back from', () => {
     const fades = new TerrainLayerFades(400);
     const a = layer();

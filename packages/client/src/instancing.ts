@@ -6,6 +6,7 @@
  * screen-door fades for levels of detail and streamed content changing hands (`LodFade`), and
  * points of light at night (`createNightGlow`).
  */
+
 export {
   INSTANCE_BATCH_COLOR,
   INSTANCE_BATCH_MATRIX_COLUMNS,
@@ -46,6 +47,7 @@ export {
   RENDER_MATRICES_STALE,
   viewProjection,
 } from './three/render-bounds';
+export { createStaticVisibility, type StaticVisibility } from './three/static-visibility';
 export {
   geometryBufferBytes,
   isUploadOnly,

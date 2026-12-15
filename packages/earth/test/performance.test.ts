@@ -27,6 +27,11 @@ import {
 const MIB = 1024 * 1024;
 
 describe('earth device detail policy', () => {
+  it('starts with diffuse-only lamps and bounds the glossy slots at every tier', () => {
+    expect([0, 1, 2, 3, 4, 5].map((i) => earthPerformanceTier(i).lampHighlights)).toEqual([
+      0, 0, 2, 3, 4, 6,
+    ]);
+  });
   it('paces constrained frames and parks the smallest resizable shadow map', () => {
     expect(earthShadowReservation('webgl', true)).toBe('low');
     expect(earthShadowReservation('webgl', false)).toBe('high');

@@ -825,6 +825,21 @@ export class EarthVehicles {
     }
     return subject;
   }
+  /** Drive a local water surface from the mounted boat's simulation pose. */
+  disturbWater(wakes: { disturb(x: number, z: number, strength: number): void }): void {
+    const id = this.mountedId;
+    if (!id || !this.isBoat(id)) return;
+    const speed = Math.abs(this.speed);
+    const p = this.position,
+      heading = this.heading;
+    if (speed > 0.25 && p && heading !== undefined) {
+      wakes.disturb(
+        p[0] - Math.sin(heading) * 2,
+        p[2] + Math.cos(heading) * 2,
+        Math.min(1, speed / 5),
+      );
+    }
+  }
   get speed(): number {
     return this.mountedId ? (this.state(this.mountedId)?.speed ?? 0) : 0;
   }

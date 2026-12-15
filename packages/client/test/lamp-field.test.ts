@@ -117,6 +117,21 @@ const litShader = (
     uniforms: {},
   }) as unknown as THREE.WebGLProgramParametersWithUniforms;
 
+it('budgets highlights independently of the diffuse grid', () => {
+  const field = new LampField();
+  const fade = field.uniforms.molenLampFade.value;
+  expect(fade.w).toBe(0);
+  const diffuse = fade.toArray().slice(0, 3);
+  field.setHighlights(50);
+  expect(fade.w).toBe(6);
+  field.setHighlights(2.7);
+  expect(fade.w).toBe(2);
+  field.setHighlights(Number.NaN);
+  expect(fade.w).toBe(0);
+  expect(fade.toArray().slice(0, 3)).toEqual(diffuse);
+  field.dispose();
+});
+
 describe('lamp field', () => {
   it('lists every lamp that reaches a point in its cell, as summing all of them would', () => {
     const field = new LampField();
