@@ -120,7 +120,9 @@ options win over its defaults.
 | `memoryBudget` | 192 to 2,048 MiB by device | 128 MiB | Less ground kept out of sight |
 | `maxQualityLevel` | 3 (Balanced) | 2 (Medium) | — |
 | Tile and layer loads in flight | 12 and 24 | 4 and 6 | Slower arrival |
-| Queued and reserved bytes | No additional throttle | From one eighth of the budget, one new request per lane as existing work drains | A single job can exceed this threshold |
+| Queued and reserved bytes | No additional throttle | Layer starts taper to one per lane at the smaller of 4 MiB and one sixteenth of the budget | Running jobs can exceed this threshold |
+| Future terrain | Route and track predictions have separate limits | 4 to 16 tiles shared, route first. Hidden forecasts yield the last quarter of the resident byte limit to view changes | A turn can require fresh work |
+| LOD fades | 48 layers over 340 ms | Up to 18 layers sharing seven tiles over 180 ms | Families that cannot fit still switch immediately |
 | Building interiors | 65 m in, 90 m out, up to 12 | 25 m in, 40 m out, up to four | Rooms farther away wait |
 | Tunnel decoration | Arrives with the lining | Nearest cells first, one per update, with extra lead at speed | Track and lamps can appear later |
 | Ground past the view | 20°, at 0.4 of the view's detail, plus a 12 km surround | 10° at 0.25, no surround | A fast turn shows coarser ground first |

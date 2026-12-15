@@ -21,6 +21,7 @@ import {
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTerrainFades,
   earthWorldgenCacheBytes,
 } from '../src/client/performance';
 
@@ -349,6 +350,16 @@ describe('earth terrain cache budget', () => {
     }
   });
 
+  it('fits a five-tile replacement alongside two finishing tiles with the low-memory cap', () => {
+    expect(earthTerrainFades(true)).toEqual({
+      maxFadingLayers: 18,
+      maxFadingTiles: 7,
+      fadeMilliseconds: 180,
+    });
+    expect(earthTerrainFades()).toEqual({ maxFadingLayers: 48, fadeMilliseconds: 340 });
+    expect(earthTerrainFades(true, true).fadeMilliseconds).toBe(0);
+  });
+
   it('reserves room for incoming layers only on the low-memory profile', () => {
     const base = earthPerformanceTier(0).terrain;
     const constrained = earthTerrainBudget(base, 128 * MIB, true);
@@ -483,7 +494,8 @@ describe('earth low-memory admission', () => {
       expect(earthTerrainBudget(base, profile.memoryBudget, true)).toMatchObject({
         maxConcurrentLoads: 4,
         maxConcurrentLayerLoads: 6,
-        maxPendingBytes: 16 * MIB,
+        maxPendingBytes: 4 * MIB,
+        maxSpeculativeTiles: 16,
         maxSelectedTiles: tier.maxSelectedTiles,
       });
     }

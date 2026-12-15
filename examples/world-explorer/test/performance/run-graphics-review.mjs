@@ -2,13 +2,14 @@
  * Compare the same streamed view on the two backends, then alternate shadow/group policy
  * inside one page. See GRAPHICS-REVIEW.md. Tests the built renderer.
  *
+ * node test/performance/run-graphics-review.mjs phone phoneGpu --stream
  * node test/performance/run-graphics-review.mjs gl gpu full
  * node test/performance/run-graphics-review.mjs gl gpu --clouds
  * node test/performance/run-graphics-review.mjs gl gpu --sunny --sky
  * node test/performance/run-graphics-review.mjs gpu raw --sunny --alternate
  * node test/performance/run-graphics-review.mjs street keep
  * node test/performance/run-graphics-review.mjs restore --sunny
- * node test/performance/run-graphics-review.mjs street --census
+ * node test/performance/run-graphics-review.mjs street streetGpu --census
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -36,11 +37,13 @@ const sunny = args.includes('--sunny');
 const clouds = args.includes('--clouds');
 const fair = clouds || args.includes('--fair');
 assert(!(sunny && fair), 'Select one weather preset');
+const stream = args.includes('--stream');
 const census = args.includes('--census');
 const sky = args.includes('--sky');
-const streetCases = new Set(['street', 'keep']);
+const streetCases = new Set(['street', 'streetGpu', 'keep']);
 const names = args.filter(
-  (a) => !['--alternate', '--sunny', '--fair', '--sky', '--census', '--clouds'].includes(a),
+  (a) =>
+    !['--alternate', '--sunny', '--fair', '--sky', '--census', '--clouds', '--stream'].includes(a),
 );
 assert(
   !clouds || names.every((name) => name === 'gl' || name === 'gpu'),
@@ -82,6 +85,43 @@ function edit(code, anchor, replacement) {
 function instrument(code, id) {
   if (id.endsWith('/world-explorer/src/main.ts')) {
     const anchor = 'probe.molenFlightProbe =';
+    // The built stream keeps these as TypeScript private fields. Observe the real
+    // handoffs without an extra per-frame walk over the scene.
+    const monitor = stream
+      ? `
+      const terrain = pyramidEarth.stream;
+      const fades = terrain.layerFades;
+      const totals = { offered: 0, faded: 0, largestCut: 0, peakActive: 0, passes: 0 };
+      if (!fades?.pending || !fades.commit) throw Error('Check stream instrumentation');
+      const commit = fades.commit.bind(fades);
+      fades.commit = (...args) => {
+        const changed = fades.pending.length, previous = fades.size;
+        const result = commit(...args);
+        if (changed) {
+          totals.passes++;
+          totals.offered += changed;
+          totals.faded += fades.size - previous;
+          totals.largestCut = Math.max(totals.largestCut, changed - (fades.size - previous));
+          totals.peakActive = Math.max(totals.peakActive, fades.size);
+        }
+        return result;
+      };
+      globalThis.review.handoffs = () => ({...totals});
+      let sampleAt = 0;
+      globalThis.review.reset = () => {
+        sampleAt=0;
+        for(const key of Object.keys(totals)) totals[key]=0;
+      };
+      globalThis.review.streaming = () => {
+        const p = terrain.pressure(), q = viewer.renderer.admission;
+        const now = performance.now(), measure = now >= sampleAt;
+        if (measure) sampleAt = now + 200;
+        return { queue: q.pendingBytes + q.reservedBytes, resident: p.residentBytes,
+          displayed: p.displayedBytes, fading: fades.size,
+          ...(measure ? { near:terrain.viewCoverage([3000])[0] } : {}) };
+      };
+    `
+      : '';
     return edit(
       code,
       anchor,
@@ -93,6 +133,7 @@ function instrument(code, id) {
       structures: () => worldgen?.structureStats(),
       fly: () => { autopilotClock = performance.now(); autopilot.startSeconds = 0; }
     };
+    ${monitor}
     ${anchor}`,
     );
   }
@@ -106,12 +147,22 @@ function streetExperiment(code, id, name) {
       code,
       mount,
       `${mount}
+      backend: '${name === 'streetGpu' ? 'webgpu' : 'webgl'}',
       lowMemory: true, maxQualityLevel: 0, releaseUploadedGeometry: ${name !== 'keep'},`,
     );
   }
   if (!id.endsWith('/earth/dist/client.mjs')) return;
   const anchor = 'const renderer = viewer.renderer;';
-  return edit(code, anchor, `${anchor} globalThis.budgetForReview = terrainBudget;`);
+  return edit(
+    code,
+    anchor,
+    `${anchor}
+    globalThis.budgetForReview = terrainBudget;
+    globalThis.streetReview = () => ({
+      backend: renderer.backend, software: renderer.softwareRasterizer,
+      queuedBytes: renderer.admission.pendingBytes + renderer.admission.reservedBytes,
+    });`,
+  );
 }
 
 async function streetSample(page, start, name) {
@@ -141,6 +192,8 @@ async function streetSample(page, start, name) {
         triangles: s.triangles,
         loading: s.loadingTiles + (s.structures?.loading ?? 0) + (s.structures?.queued ?? 0),
         displayedBytes: s.terrainMemory?.displayedBytes,
+        residentBytes: s.terrainMemory?.residentBytes,
+        ...window.streetReview(),
         heap: performance.memory?.usedJSHeapSize,
         ...(sampleOwners ? { resources: s.resources } : {}),
       };
@@ -161,7 +214,10 @@ async function streetSample(page, start, name) {
   assert.equal(s.loadingTiles + s.failedTiles + (s.structures?.failed ?? 0), 0);
   assert.equal(budget.maxConcurrentLoads, 4);
   assert.equal(budget.maxConcurrentLayerLoads, 6);
-  assert.equal(budget.maxPendingBytes, 16 * 1048576);
+  assert.equal(budget.maxPendingBytes, 4 * 1048576);
+  assert.equal(budget.maxSpeculativeTiles, 16);
+  assert.equal(trace.at(-1).backend, name === 'streetGpu' ? 'webgpu' : 'webgl');
+  assert.equal(trace.at(-1).software, false);
   console.log(name, s.drawCalls, s.triangles, 'CPU buffers (MiB)', mib(s.resources.cpuBufferBytes));
   const image = PNG.sync.read(
     await page.screenshot({ path: resolve(output, `${name}.png`), scale: 'css' }),
@@ -208,6 +264,7 @@ async function sample(page, seconds, fly = false) {
   const samples = await page.evaluate(
     async ({ seconds, fly }) => {
       const { renderer: r, gpu } = window.review;
+      window.review.reset?.();
       if (fly) window.review.fly();
       const rows = [];
       const start = performance.now();
@@ -226,7 +283,13 @@ async function sample(page, seconds, fly = false) {
           original.call(window, (t) => {
             if (t !== previous) {
               if (previous !== undefined)
-                rows.push({ interval: t - previous, work, gpu: gpu(), ...r.stats() });
+                rows.push({
+                  interval: t - previous,
+                  work,
+                  gpu: gpu(),
+                  ...r.stats(),
+                  ...window.review.streaming?.(),
+                });
               work = 0;
               previous = t;
               if (performance.now() - start >= seconds * 1000) {
@@ -272,6 +335,30 @@ async function sample(page, seconds, fly = false) {
     cpuMiB: mib(resources.cpuBufferBytes),
     potentialGpuMiB: mib(resources.gpuBufferBytes),
   };
+  if (stream) {
+    summary.handoffs = await page.evaluate(() => window.review.handoffs());
+    const near = samples.filter((s) => s.near);
+    const sum = (key) => near.reduce((total, s) => total + s.near[key], 0);
+    const count = sum('tiles');
+    summary.near = {
+      samples: near.length,
+      tiles: count,
+      missing: sum('empty'),
+      bare: sum('bare'),
+      coarse: sum('stale'),
+      readyPct: count ? round((100 * sum('complete')) / count) : null,
+    };
+    const peaks = samples.map((s) => s.queue + s.resident);
+    summary.peakCombinedMiB = mib(Math.max(...peaks));
+    summary.p95CombinedMiB = mib(quantile(peaks, 0.95));
+    summary.peakResidentMiB = mib(Math.max(...samples.map((s) => s.resident)));
+    summary.queueP95MiB = mib(
+      quantile(
+        samples.map((s) => s.queue),
+        0.95,
+      ),
+    );
+  }
   console.log(summary);
   return { summary, state, resources, scene, stats, samples };
 }

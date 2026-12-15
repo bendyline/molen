@@ -253,6 +253,12 @@ the root and paler at the tip. Tufts draw at three levels: 22 narrow bent blades
 straight ones to 26 m, and 7 broad ones beyond. Short grass reaches less far than tall grass.
 They cast no shadows and take no part in walk collision.
 
+Earth varies the first two distances by up to about 14% between neighboring tufts.
+A whole ring of plants no longer changes shape at once. The same plants still stand
+in the same places. Set `stagger` on `createTurf` from 0 (the library default) to 0.2.
+The spread is stable across visits and preserves the mean area of each level.
+The blades spread outward at the base, joining short strokes on the ground between tufts.
+
 The nearest tuft has a tall center and broader outer blades that bend across one another.
 Its shoulder and tip share the same triangles at every bend, for 132, 28 and 14 triangles
 per tuft across the three levels. The ground material and `terrainGroundTurfColor` share

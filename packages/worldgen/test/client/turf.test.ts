@@ -128,6 +128,26 @@ const key = (tuft: Tuft): string => `${tuft.position.x.toFixed(3)},${tuft.positi
 describe('turf', () => {
   const options = { full: 30, radius: 60, shrink: 5, detail: 8, plain: 25, step: 2 };
 
+  it('stages level changes across a stable band without adding any tufts', () => {
+    const camera = new THREE.Vector3(100, ground(100) + 2, 68);
+    const choose = (stagger: number) => {
+      const obj = createTurf(field, source, { ...options, stagger });
+      obj.updateMatrixWorld(true);
+      obj.choose(camera);
+      const result = drawn(obj);
+      obj.dispose();
+      return result;
+    };
+    const regular = choose(0);
+    const varied = choose(0.14);
+    expect(varied.map(key).sort()).toEqual(regular.map(key).sort());
+    expect(varied.map(key)).toEqual(choose(0.14).map(key));
+    for (const d of [options.detail, options.plain]) {
+      const band = varied.filter((t) => Math.abs(t.position.distanceTo(camera) - d) < 0.1);
+      expect(new Set(band.map((t) => t.band)).size).toBe(2);
+    }
+  });
+
   it('stands tufts on the grass round the camera, on the ground, in its color', () => {
     const object = createTurf(field, source, options, 'turf-test');
     object.updateMatrixWorld(true);
@@ -413,7 +433,7 @@ describe('turf', () => {
 });
 
 describe('the tuft model', () => {
-  it('is blades fanned from one root, a unit tall and a unit across, plainer at each level', () => {
+  it('fans blades across a patch a unit tall, plainer at each level', () => {
     for (const level of [0, 1, 2] as const) {
       const geometry = createTuftGeometry(level);
       const position = geometry.getAttribute('position');
@@ -453,12 +473,15 @@ describe('the tuft model', () => {
     const position = geometry.getAttribute('position');
     const bends = new Set<number>();
     let bowed = 0;
+    let outerRoots = 0;
     for (let i = 0; i < position.count; i += 18) {
+      if (Math.hypot(position.getX(i), position.getZ(i)) > 0.32) outerRoots++;
       const shoulder = position.getY(i + 2);
       const tip = position.getY(i + 14);
       bends.add(Math.round(shoulder * 100));
       if (shoulder > tip) bowed++;
     }
+    expect(outerRoots).toBeGreaterThan(7);
     expect(bends.size).toBeGreaterThan(9);
     expect(bowed).toBeGreaterThan(0);
     expect(bowed).toBeLessThan(11);

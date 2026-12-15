@@ -354,6 +354,104 @@ describe('TerrainLayerFades', () => {
     expect(b.object.visible).toBe(false);
   });
 
+  it('reserves an intact parent and descendants when unrelated changes overflow', () => {
+    const fades = new TerrainLayerFades(180, 3);
+    const other = layer(),
+      parent = layer(),
+      child = layer(),
+      deep = layer();
+    for (const entry of [parent, child, deep, other]) ready(entry.object);
+    child.object.visible = deep.object.visible = false;
+    fades.request(other.object, false, '1/0/0', other.root, 'signs', { level: 1, x: 0, z: 0 });
+    fades.request(child.object, true, '2/0/0', child.root, 'cover', { level: 2, x: 0, z: 0 });
+    fades.request(deep.object, true, '3/3/2', deep.root, 'cover', { level: 3, x: 3, z: 2 });
+    fades.request(parent.object, false, '1/0/0', parent.root, 'cover', { level: 1, x: 0, z: 0 });
+    fades.commit(0);
+    expect(fades.size).toBe(3);
+    expect(other.object.visible).toBe(false);
+    for (const incoming of [child, deep])
+      expect(fades.leavingWith(incoming.object)).toEqual([{ key: '1/0/0', object: parent.object }]);
+    fades.step(181);
+    expect(parent.object.visible).toBe(false);
+    expect(fades.size).toBe(0);
+  });
+
+  it('allows layers to share a tile slot but never exceeds either cap', () => {
+    const fades = new TerrainLayerFades(180, 3, 2);
+    const advance = (key: string, x: number, id: string) => {
+      const { object, root } = layer();
+      ready(object);
+      object.visible = false;
+      fades.request(object, true, key, root, id, { level: 2, x, z: 0 });
+      return object;
+    };
+    const a = advance('2/0/0', 0, 'cover');
+    const b = advance('2/1/0', 1, 'cover');
+    fades.commit(0);
+    expect(fades.size).toBe(2);
+    const tooFar = advance('2/2/0', 2, 'cover');
+    const c = advance('2/1/0', 1, 'trees');
+    fades.commit(10);
+    expect(fades.fadingIn(tooFar)).toBe(false);
+    expect(tooFar.visible).toBe(true);
+    expect([a, b, c].every((o) => fades.fadingIn(o))).toBe(true);
+    const full = advance('2/0/0', 0, 'trees');
+    fades.commit(20);
+    expect(fades.fadingIn(full)).toBe(false);
+    expect(fades.size).toBe(3);
+    fades.step(200);
+    expect(fades.size).toBe(0);
+  });
+
+  it('fits a three-layer family while a two-tile flight handoff finishes', () => {
+    const fades = new TerrainLayerFades(180, 18, 7);
+    const request = (key: string, id: string, visible: boolean) => {
+      const { object, root } = layer();
+      ready(object);
+      object.visible = !visible;
+      const [level, x, z] = key.split('/').map(Number) as [number, number, number];
+      fades.request(object, visible, key, root, id, { level, x, z });
+    };
+    // Reproduce the overlapping groups seen on a flight round Bellevue.
+    request('13/1315/2861', 'land', false);
+    request('14/2630/5722', 'land', true);
+    request('14/2630/5722', 'human', true);
+    fades.commit(0);
+    expect(fades.size).toBe(3);
+    for (const id of ['water', 'land', 'human']) {
+      request('11/328/714', id, false);
+      for (const x of [656, 657]) for (const z of [1428, 1429]) request(`12/${x}/${z}`, id, true);
+    }
+    fades.commit(75);
+    expect(fades.size).toBe(18);
+    fades.step(190);
+    expect(fades.size).toBe(15);
+    expect(fades.lingers('11/328/714')).toBe(true);
+    expect(fades.lingers('13/1315/2861')).toBe(false);
+    fades.step(300);
+    expect(fades.size).toBe(0);
+  });
+
+  it('isolates a pending twin without splitting its own family', () => {
+    const fades = new TerrainLayerFades(180, 6);
+    const a = layer(),
+      b = layer(),
+      c = layer();
+    ready(a.object);
+    ready(c.object);
+    b.mesh.userData.materialReady = () => false;
+    b.object.visible = c.object.visible = false;
+    fades.request(a.object, false, '1/0/0', a.root, 'cover', { level: 1, x: 0, z: 0 });
+    fades.request(b.object, true, '2/0/0', b.root, 'cover', { level: 2, x: 0, z: 0 });
+    fades.request(c.object, true, '2/3/3', c.root, 'cover', { level: 2, x: 3, z: 3 });
+    fades.commit(0);
+    expect(a.object.visible).toBe(false);
+    expect(b.object.visible).toBe(true);
+    expect(fades.size).toBe(1);
+    expect(fades.fadingIn(c.object)).toBe(true);
+    fades.dispose();
+  });
+
   it('cuts a fade the camera turns back from', () => {
     const fades = new TerrainLayerFades(400);
     const a = layer();

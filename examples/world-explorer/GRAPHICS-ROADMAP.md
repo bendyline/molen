@@ -4,7 +4,8 @@
 [first implementation](GRAPHICS-IMPLEMENTATION.md) and [P2 review](GRAPHICS-P2.md).
 WebGL remains the default for Earth and World Explorer. The generic renderer's explicit
 `auto` option still prefers WebGPU. No resolution, geometry range or device ceiling
-was lowered to get these results.
+was lowered to get these results. The [streaming and ground cover follow-up](GRAPHICS-STREAMING.md)
+updates the low-memory fade limits and measures the new vegetation treatment.
 
 ## What changed
 

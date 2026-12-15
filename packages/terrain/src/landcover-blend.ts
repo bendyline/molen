@@ -7,6 +7,7 @@
  * noise to draw an organic, ragged transition in place of the polygon edge.
  */
 import type * as THREE from 'three';
+import { groundStrokes } from './agriculture-surface';
 import { crispLandcover } from './landcover-appearance';
 import type { TerrainLandcoverFeature } from './semantic-types';
 
@@ -161,6 +162,8 @@ export function applyLandcoverBlend(
   const near = nearBoundary(cells, size, Math.ceil((radius / tileSize) * scale) + 1);
   const xyz = position.array;
   const crisp = features.map(crispLandcover);
+  const rows = geometry.getAttribute('agricultureRows');
+  const strokes = rows && features.map(groundStrokes);
   const lookup = (x: number, z: number): number => {
     const col = Math.floor((x / tileSize + margin) * scale);
     const row = Math.floor((z / tileSize + margin) * scale);
@@ -233,7 +236,15 @@ export function applyLandcoverBlend(
       const a = colorAt(low, x, z);
       const b = colorAt(high, x, z);
       color.setXYZ(vertex, a.r, a.g, a.b);
-      blend[vertex * 4] = highWeight / (lowWeight + highWeight);
+      const share = highWeight / (lowWeight + highWeight);
+      blend[vertex * 4] = share;
+      // The same coverage on both copies keeps the seam weldable. Leave actual crop rows intact.
+      if (rows && strokes && rows.getZ(vertex) === 0) {
+        const left = strokes[low] as readonly number[];
+        const right = strokes[high] as readonly number[];
+        rows.setY(vertex, (1 - share) * (left[1] as number) + share * (right[1] as number));
+        rows.setW(vertex, (1 - share) * (left[3] as number) + share * (right[3] as number));
+      }
       blend[vertex * 4 + 1] = b.r;
       blend[vertex * 4 + 2] = b.g;
       blend[vertex * 4 + 3] = b.b;

@@ -100,6 +100,10 @@ describe('landcover class blending', () => {
       byPoint.set(key, [...(byPoint.get(key) ?? []), v]);
     }
     for (const copies of byPoint.values()) expect(copies).toHaveLength(1);
+    const rows = mesh.geometry.getAttribute('agricultureRows');
+    for (const v of edge) {
+      expect(rows.getW(all.indexOf(v))).toBeCloseTo(0.58 * (1 - (v.blend[0] as number)));
+    }
     const index = mesh.geometry.getIndex();
     if (!index) throw new Error('expected welded, indexed land cover');
     const welded = new Set(edge.map((v) => all.indexOf(v)).filter((i) => i >= 0));

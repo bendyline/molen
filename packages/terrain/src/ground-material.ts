@@ -14,6 +14,7 @@ import {
 import type { SnowCoverData } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import type { MeshStandardNodeMaterial, Node } from 'three/webgpu';
+import { BLADE_MAP_METRES, BLADE_MAP_SIZE, bladeMap } from './ground-blades';
 import {
   TERRAIN_GROUND_CROWN_FULL,
   TERRAIN_GROUND_CROWN_OFFSETS,
@@ -469,7 +470,7 @@ const GLSL = /* glsl */ `
     return mix(weight, organic, 1.0 - smoothstep(200.0, 700.0, distance));
   }
 
-  vec3 terrainGroundFactor(vec3 base, float distance, out float relief) {
+  vec3 terrainGroundFactor(vec3 base, float distance, out float relief, out float patchDensity) {
     vec2 p = vTerrainGround;
     // Each layer fades as its cells shrink toward two pixels (the ground's own footprint,
     // grazing angles included), so detail reaches as far as it can without ever shimmering.
@@ -517,6 +518,7 @@ const GLSL = /* glsl */ `
         }
       }
     }
+    patchDensity = nGrain*0.38 + nMicro*0.47 + nNano*0.15;
     // Only green ground dries out, grows lush, drifts in hue or shows soil; paving, sand and
     // rock keep their hue.
     float green = clamp((base.g - max(base.r, base.b)) * 10.0, 0.0, 1.0);
@@ -676,6 +678,7 @@ export function createTerrainGroundMaterial(
       terrainGroundOrigin: state.origin,
       terrainGroundStrength: state.strength,
       terrainGroundNoiseMap: { value: groundNoiseLattice() },
+      ...(options.agriculture ? { terrainGrass: { value: bladeMap() } } : {}),
       terrainGroundSnow: state.snow,
       terrainGroundCrownReach: crownReach,
     });
@@ -691,7 +694,7 @@ export function createTerrainGroundMaterial(
        ${options.agriculture ? 'vAgricultureRows = agricultureRows; vAgricultureSoil = agricultureSoil; vLandcoverBlend = landcoverBlend; vLandcoverDetail = landcoverDetail;' : ''}`,
     );
     shader.fragmentShader = `${GLSL}
-      ${options.agriculture ? 'varying vec4 vAgricultureRows; varying vec3 vAgricultureSoil; varying vec4 vLandcoverBlend; varying vec2 vLandcoverDetail;' : ''}
+      ${options.agriculture ? 'uniform sampler2D terrainGrass; varying vec4 vAgricultureRows; varying vec3 vAgricultureSoil; varying vec4 vLandcoverBlend; varying vec2 vLandcoverDetail;' : ''}
     ${shader.fragmentShader}`
       .replace(
         '#include <color_fragment>',
@@ -716,11 +719,33 @@ export function createTerrainGroundMaterial(
            : ''
 }
        float terrainGroundRelief = 0.0;
-       diffuseColor.rgb *= terrainGroundFactor(diffuseColor.rgb, terrainGroundDistance, terrainGroundRelief);
+       float patchDensity;
+       diffuseColor.rgb *= terrainGroundFactor(diffuseColor.rgb, terrainGroundDistance, terrainGroundRelief, patchDensity);
        terrainGroundRelief += terrainGroundCrownHeight;
        // Outside the branch: derivatives are undefined in divergent control flow.
        float terrainSnowFootprint =
          max(max(length(dFdx(vTerrainGround)), length(dFdy(vTerrainGround))), 0.0001);
+       ${
+         options.agriculture
+           ? `
+       float grassGreen=clamp((diffuseColor.g-max(diffuseColor.r,diffuseColor.b))*12.0,0.0,1.0);
+       float brush=clamp(vLandcoverDetail.x*1.6,0.0,1.0);
+       float grassShare = max(brush,vAgricultureRows.w+vAgricultureRows.y*grassGreen) *
+         (1.0-vAgricultureRows.z) * terrainGroundStrength *
+         (1.0-smoothstep(0.06,0.26,terrainSnowFootprint)) *
+         (1.0-smoothstep(32.0,76.0,terrainGroundDistance));
+       if(grassShare>0.0){
+         vec2 uv = vTerrainGround / ${BLADE_MAP_METRES.toFixed(1)};
+         float mip = log2(max(1.0,terrainSnowFootprint * ${(BLADE_MAP_SIZE / BLADE_MAP_METRES).toFixed(1)}));
+         float strokes=textureLod(terrainGrass,uv,mip).r;
+         float fans=textureLod(terrainGrass,vec2(uv.x-uv.y,uv.x+uv.y)*0.5+0.41,max(0.0,mip-0.5)).r;
+         float tips=(mix(strokes,fans,0.18+0.58*brush)-0.502)*min(1.0,grassShare);
+         float leaves=smoothstep(0.44,0.72,patchDensity+0.19*tips)*brush*min(1.0,grassShare);
+         diffuseColor.rgb*= (1.0+vec3(1.34,1.16,0.73)*tips)*(1.0-vec3(0.51,0.29,0.46)*leaves);
+         terrainGroundRelief+=tips*(0.016+0.012*brush)+0.025*leaves;
+       }`
+           : ''
+}
        float terrainSnow = terrainGroundSnowCover(terrainGroundDistance);
        if (terrainSnow > 0.0) {
          float terrainSnowTone = terrainGroundNoise(vTerrainGround + vec2(7.0, 61.0), 32.0);
@@ -740,7 +765,7 @@ export function createTerrainGroundMaterial(
       );
   };
   material.customProgramCacheKey = (): string =>
-    `terrain-ground@39:${options.agriculture === true}`;
+    `terrain-ground@40:${options.agriculture === true}`;
   states.set(material, state);
   return material;
 }
@@ -896,6 +921,7 @@ async function createTerrainGroundNodeMaterial(
   const speckle = fade(BLADE * 2).mul(underfoot) as unknown as F;
   // A painted shrub crown's dome, meters (landcover only): added to the relief below.
   let crownHeight = float(0) as unknown as F;
+  let grass: Node<'vec4'> | undefined;
   if (options.agriculture) {
     const blend = varying(attribute('landcoverBlend', 'vec4')) as unknown as Node<'vec4'>;
     // Up close, half-meter tufts and then blade-scale specks break the contour, so one class
@@ -954,6 +980,8 @@ async function createTerrainGroundNodeMaterial(
     base = planted;
     // Bare patches and shrub crowns, as terrainGroundDetail in the GLSL path.
     const detail = varying(attribute('landcoverDetail', 'vec2')) as unknown as Node<'vec2'>;
+    // Hold the per-feature values outside the conditional texture reads.
+    grass = vec4(rows.y, rows.z, rows.w, detail.x) as unknown as Node<'vec4'>;
     const resolved = smoothstep(BRUSH_RESOLVE[0], BRUSH_RESOLVE[1], footprint).oneMinus();
     const leafy = smoothstep(BRUSH_DETAIL_FADE[0], BRUSH_DETAIL_FADE[1], footprint).oneMinus();
     const domed = smoothstep(BRUSH_DOME_FADE[0], BRUSH_DOME_FADE[1], footprint).oneMinus();
@@ -1201,6 +1229,43 @@ async function createTerrainGroundNodeMaterial(
   const snowColor = vec3(...SNOW_COVER_COLOR)
     .mul(mix(vec3(...SNOW_HOLLOW), vec3(1), snowSurface.y))
     .mul(snowSurface.z.mul(SNOW_DRIFT).add(1 - SNOW_DRIFT / 2));
+  // Snow covers the grass strokes after they receive the same ground tint.
+  let grassHeight = float(0) as unknown as F;
+  if (grass) {
+    const tint = vertex.mul(factor);
+    const grassGreen = clamp(tint.g.sub(max(tint.r, tint.b)).mul(12), 0, 1);
+    const brush = clamp(grass.w.mul(1.6), 0, 1).toVar();
+    const share = max(brush, grass.z.add(grass.x.mul(grassGreen)))
+      .mul(grass.y.oneMinus())
+      .mul(amount)
+      .mul(smoothstep(0.06, 0.26, footprint).oneMinus())
+      .mul(smoothstep(32, 76, distance).oneMinus())
+      .toVar();
+    const tips = Fn(() => {
+      const tip = float(0).toVar();
+      If(share.greaterThan(0), () => {
+        const uv = p.div(BLADE_MAP_METRES);
+        const mip = tsl.log2(max(1, footprint.mul(BLADE_MAP_SIZE / BLADE_MAP_METRES)));
+        const strokes = (tsl.texture(bladeMap(), uv).level(mip) as unknown as Node<'vec4'>).r;
+        const fans = (
+          tsl
+            .texture(bladeMap(), vec2(uv.x.sub(uv.y), uv.x.add(uv.y)).mul(0.5).add(0.41))
+            .level(max(0, mip.sub(0.5))) as unknown as Node<'vec4'>
+        ).r;
+        tip.assign(mix(strokes, fans, brush.mul(0.58).add(0.18)).sub(0.502).mul(min(1, share)));
+      });
+      return tip;
+    })().toVar();
+    const density = nGrain.mul(0.38).add(nMicro.mul(0.47)).add(nNano.mul(0.15));
+    const leaves = smoothstep(0.44, 0.72, density.add(tips.mul(0.19)))
+      .mul(brush)
+      .mul(min(1, share))
+      .toVar();
+    grassHeight = tips.mul(brush.mul(0.012).add(0.016)).add(leaves.mul(0.025)) as unknown as F;
+    factor = factor
+      .mul(vec3(1.34, 1.16, 0.73).mul(tips).add(1))
+      .mul(vec3(0.51, 0.29, 0.46).mul(leaves).oneMinus()) as unknown as V3;
+  }
   factor = mix(factor, snowColor.div(max(vertex, vec3(0.001))), snowCover) as unknown as V3;
   const relief = nFine
     .sub(0.5)
@@ -1223,6 +1288,7 @@ async function createTerrainGroundNodeMaterial(
     .mul(amount)
     .mul(green.mul(0.6).add(0.4))
     .add(crownHeight)
+    .add(grassHeight)
     .mul(snowCover.mul(-SNOW_SMOOTH).add(1))
     .add(snowSurface.x.mul(snowCover))
     .toVar() as unknown as F;

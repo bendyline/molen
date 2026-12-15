@@ -24,7 +24,15 @@ it('plays the built Worker game under a hosting subpath and restarts cleanly', a
     ],
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    // As in lantern-dungeon: a software rasterizer cannot drive 1280x800 and keep the page
+    // responsive while this suite's other files run browsers of their own beside it. On 2026-12-14
+    // a Release run spent Playwright's whole 30s on the 'playing' screenshot, waiting for a frame,
+    // at 85% CPU pressure on a 4-core runner. The later resize still turns the view to portrait.
+    const page = await browser.newPage({ viewport: { width: 640, height: 400 } });
+    // Playwright's page waits default to 30s, independent of vitest's budget, and a passing CI run
+    // took 56s across this test's waits. This is a "definitely wedged" threshold, not an expected
+    // duration.
+    page.setDefaultTimeout(60_000);
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`http://127.0.0.1:${address.port}${base}`);

@@ -1311,7 +1311,10 @@ export function createWorldgenSemanticRenderers(
       | undefined,
   ): Promise<THREE.Object3D | undefined> {
     if (models === undefined || options.turf === false) return undefined;
-    const reach: TurfOptions = options.turf ?? (quality === 'balanced' ? BALANCED_TURF : {});
+    const reach: TurfOptions = {
+      stagger: 0.14,
+      ...(options.turf ?? (quality === 'balanced' ? BALANCED_TURF : {})),
+    };
     let near: Awaited<ReturnType<ModelLibrary['prepare']>>;
     let middle: typeof near;
     let far: typeof near;

@@ -1050,6 +1050,43 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('reserves room for a turn by releasing forecast tiles before the resident limit', async () => {
+    const d = descriptor({ rootSize: 512, minLevel: 4, maxLevel: 4 });
+    const stream = createTerrainPyramidStream(
+      d,
+      {
+        load: async (address) => flatTile(d, address),
+      },
+      {
+        maxScreenSpaceError: 1,
+        viewDistance: 12,
+        maxSelectedTiles: 4,
+        maxResidentTiles: 12,
+        maxConcurrentLoads: 1,
+        reserveForLoads: true,
+        maxSpeculativeTiles: 4,
+      },
+    );
+    const current = { ...VIEW, position: [80, 10, 80] as [number, number, number] };
+    const future = { ...VIEW, position: [304, 10, 80] as [number, number, number] };
+    try {
+      stream.update(current, [future]);
+      await stream.whenIdle();
+      expect(stream.stats().preloaded).toBe(4);
+      const cap = stream.pressure().residentBytes;
+      stream.setBudget({ maxResidentBytes: cap });
+      await stream.whenIdle();
+      expect(stream.pressure().residentBytes).toBeLessThanOrEqual(cap * 0.75);
+      expect(stream.stats().preloaded).toBeGreaterThan(0);
+      expect(stream.isAreaReady(80, 80, 1)).toBe(true);
+      stream.update(future);
+      await stream.whenIdle();
+      expect(stream.isAreaReady(304, 80, 1)).toBe(true);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('reclaims redundant ancestors before displacing prepared flight-route tiles', async () => {
     const d = descriptor({ rootSize: 4096, minLevel: 0, maxLevel: 7 });
     const current = { ...VIEW, position: [80, 10, 80] as [number, number, number] };
@@ -1681,6 +1718,55 @@ describe('screen-space terrain pyramid', () => {
       expect(tile.children.every((child) => !child.matrixAutoUpdate)).toBe(true);
     } finally {
       stream.dispose();
+    }
+  });
+
+  it('tapers layer starts before the queue is full and uses the released slots again', async () => {
+    const d = descriptor({ maxLevel: 1 });
+    const admission = {
+      pendingBytes: 3,
+      reservedBytes: 2,
+      run: async <T>(task: () => T) => task(),
+    };
+    const pending: (() => void)[] = [];
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (address) => flatTile(d, address) },
+      {
+        initialView: VIEW,
+        maxScreenSpaceError: 1,
+        viewDistance: 100,
+        maxSelectedTiles: 32,
+        maxResidentTiles: 64,
+        maxConcurrentLoads: 4,
+        maxConcurrentLayerLoads: 4,
+        maxPendingBytes: 10,
+        admission,
+        layers: [
+          {
+            id: 'human',
+            category: 'human-feature',
+            minLevel: 1,
+            createTile: () =>
+              new Promise<THREE.Object3D>((resolve) =>
+                pending.push(() => resolve(new THREE.Group())),
+              ),
+          },
+        ],
+      },
+    );
+    try {
+      await expect.poll(() => pending.length).toBe(2);
+      expect(stream.stats().loadingLayers).toBe(2);
+      admission.pendingBytes = admission.reservedBytes = 0;
+      pending.shift()?.();
+      await expect.poll(() => pending.length).toBe(3);
+      for (const finish of pending.splice(0)) finish();
+      await stream.whenIdle();
+      expect(stream.displayedTiles()).toHaveLength(4);
+    } finally {
+      stream.dispose();
+      for (const finish of pending) finish();
     }
   });
 
@@ -4659,6 +4745,25 @@ describe('building ahead of a moving camera', () => {
     };
   }
 
+  it('shares a forecast window with route targets and never charges the current view', async () => {
+    const { stream, fly } = rig({ maxSpeculativeTiles: 5 });
+    try {
+      await fly(100, 2);
+      expect(stream.stats().aheadTiles).toBe(5);
+      stream.update(view(2248), [view(3700), view(5000)]);
+      await stream.whenIdle();
+      const s = stream.stats();
+      expect(s.preloading).toBeGreaterThan(0);
+      expect(s.preloading + s.aheadTiles).toBeLessThanOrEqual(5);
+      expect(() => stream.setBudget({ maxSpeculativeTiles: -1 })).toThrow(/maxSpeculativeTiles/);
+      stream.setBudget({ maxSpeculativeTiles: 0 });
+      await stream.whenIdle();
+      expect(stream.stats()).toMatchObject({ aheadTiles: 0, preloading: 0, fallbackLeaves: 0 });
+      expect(stream.displayedTiles().length).toBeGreaterThan(0);
+    } finally {
+      stream.dispose();
+    }
+  });
   it('builds ground the track reaches before the camera selects it, then shows it finished', async () => {
     const { stream, built, fly } = rig();
     try {

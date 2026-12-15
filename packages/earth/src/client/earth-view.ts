@@ -332,6 +332,7 @@ import {
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTerrainFades,
   earthWorldgenCacheBytes,
 } from './performance';
 import { createEarthPlates } from './plates';
@@ -3377,8 +3378,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               renderer.prepareObject(object, prepareSignal, parent),
             createTileGroup: () => renderer.createRenderGroup(),
             morphMilliseconds: 180,
-            maxFadingLayers: lowMemory ? 6 : 48,
-            fadeMilliseconds: lowMemory ? 180 : 340,
+            ...earthTerrainFades(lowMemory),
             shadows: shadowsOn,
             shadowCasterHeight: EARTH_SHADOW_CASTER_HEIGHT,
             layers,

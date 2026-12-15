@@ -538,6 +538,26 @@ export const EARTH_INDEPENDENT_LAYERS: readonly ['hydrology', 'classification'] 
 const WARM_SHARE = 0.5;
 
 /**
+ * Fade limits shared by Earth hosts. A parent and four children often swap
+ * three layers just as a smaller two-tile change is finishing. Leave room
+ * for both without extending the time that outgoing tiles stay resident.
+ */
+export function earthTerrainFades(
+  lowMemory = false,
+  freeze = false,
+): {
+  fadeMilliseconds: number;
+  maxFadingLayers: number;
+  maxFadingTiles?: number;
+} {
+  return {
+    fadeMilliseconds: freeze ? 0 : lowMemory ? 180 : 340,
+    maxFadingLayers: lowMemory ? 18 : 48,
+    ...(lowMemory ? { maxFadingTiles: 7 } : {}),
+  };
+}
+
+/**
  * How firmly an Earth view's ground keeps the level it is drawn at (the stream's `hysteresis` and
  * `refinementReserve`). Every tier's view wants more tiles than it may select (Balanced over
  * Seattle from 300 m selects all 59 it has, at 4 to 8 pixels of error against the 3.5 it aims
@@ -581,7 +601,10 @@ export function earthTerrainBudget(
     ...(lowMemory
       ? {
           reserveForLoads: true,
-          maxPendingBytes: Math.max(1, Math.floor(memoryBudget / 8)),
+          // Bound both forecasts together. Usually two to four upcoming
+          // families, leaving space for the outgoing and incoming detail.
+          maxSpeculativeTiles: Math.max(4, Math.min(16, Math.floor(memoryBudget / (8 * MIB)))),
+          maxPendingBytes: Math.max(1, Math.min(4 * MIB, Math.floor(memoryBudget / 16))),
           // Keep street contact at Low's density. With 17 samples the ground can swallow
           // entrance steps even though the building and its interior are present.
           finestSurfaceTileResolution: Math.max(33, base.maxSurfaceTileResolution),

@@ -402,6 +402,7 @@ export {
   earthShadowReservation,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTerrainFades,
   earthWorldgenCacheBytes,
 } from './client/performance';
 export {

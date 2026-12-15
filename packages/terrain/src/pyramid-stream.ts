@@ -282,6 +282,8 @@ export interface TerrainPyramidStreamOptions
   fadeMilliseconds?: number;
   /** Bound simultaneous incoming and outgoing layers. A handoff always stays together. */
   maxFadingLayers?: number;
+  /** Limit the number of distinct tiles participating in those fades. */
+  maxFadingTiles?: number;
   /**
    * Layer categories built for ground outside the view as well (the peripheral band and the
    * surround) and shown as soon as each is ready, rather than together with the tile's other
@@ -344,6 +346,8 @@ export interface TerrainPyramidStreamOptions
   maxHiddenBytes?: number | undefined;
   /** Leave room for incoming geometry on constrained devices (see TerrainPyramidBudget). */
   reserveForLoads?: boolean;
+  /** See TerrainPyramidBudget.maxSpeculativeTiles. */
+  maxSpeculativeTiles?: number | undefined;
   /** See TerrainPyramidBudget.maxPendingBytes. */
   maxPendingBytes?: number | undefined;
   initialView?: TerrainPyramidView;
@@ -666,6 +670,10 @@ export interface TerrainPyramidBudget extends TerrainPyramidSelectionOptions {
   /** While loading, leave half the room above displayed buffers for incoming work.
    * Only stale ground can be evicted for this. Requires both byte caps. Default false. */
   reserveForLoads?: boolean;
+  /** Shared limit for the route and linear prediction outside the current selection.
+   * Route tiles take precedence. Zero leaves normal visible selection and handoffs intact.
+   * With reserveForLoads, forecasts leave a quarter of the byte budget for view changes. */
+  maxSpeculativeTiles?: number | undefined;
   /** Constrain simultaneous preparation. Count stale requests in the layer limit.
    * Above this many waiting and reserved bytes, start at most one load in each lane.
    * Existing loads can exceed the threshold. Completion always lets the next one start. */
@@ -869,6 +877,11 @@ function requireBudget(budget: TerrainPyramidBudget): void {
   ) {
     throw new Error('terrain pyramid maxResidentBytes must be a positive safe integer');
   }
+  if (
+    budget.maxSpeculativeTiles !== undefined &&
+    (!Number.isSafeInteger(budget.maxSpeculativeTiles) || budget.maxSpeculativeTiles < 0)
+  )
+    throw new Error('terrain pyramid maxSpeculativeTiles must be a nonnegative safe integer');
   if (
     budget.maxPendingBytes !== undefined &&
     (!Number.isSafeInteger(budget.maxPendingBytes) || budget.maxPendingBytes < 1)
@@ -1902,6 +1915,9 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
         ? {}
         : { maxResidentBytes: options.maxResidentBytes }),
       ...(options.maxHiddenBytes === undefined ? {} : { maxHiddenBytes: options.maxHiddenBytes }),
+      ...(options.maxSpeculativeTiles === undefined
+        ? {}
+        : { maxSpeculativeTiles: options.maxSpeculativeTiles }),
       ...(options.maxPendingBytes === undefined
         ? {}
         : { maxPendingBytes: options.maxPendingBytes }),
@@ -1931,6 +1947,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     this.layerFades = new TerrainLayerFades(
       options.prepareObject === undefined ? 0 : fadeMs,
       options.maxFadingLayers,
+      options.maxFadingTiles,
     );
     this.retryPolicy = resolveTerrainTileRetryPolicy(options);
     if (Number.isNaN(options.layerTimeoutMs) || (options.layerTimeoutMs ?? 0) < 0)
@@ -2133,10 +2150,13 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       return;
     }
     const now = this.clock();
-    if (now - this.aheadPlannedAt < LOOK_AHEAD_INTERVAL_MS) return;
+    const room = Math.max(0, (this.budget.maxSpeculativeTiles ?? Infinity) - this.preloading.size);
+    // A new route can consume the spare slots before the next prediction tick.
+    if (now - this.aheadPlannedAt < LOOK_AHEAD_INTERVAL_MS && this.ahead.size <= room) return;
     this.aheadPlannedAt = now;
     this.ahead.clear();
-    const limit = this.lookAhead.maxTiles ?? this.budget.maxSelectedTiles;
+    const limit = Math.min(room, this.lookAhead.maxTiles ?? this.budget.maxSelectedTiles);
+    if (!limit) return;
     for (const seconds of this.lookAhead.seconds) {
       const future = this.predictedView(view, seconds);
       if (future === undefined) return;
@@ -2161,7 +2181,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       for (const tile of tiles) {
         if (this.ahead.size >= limit) return;
         const key = terrainPyramidTileKey(tile.address);
-        if (!this.ahead.has(key) && !this.selected.has(key)) this.ahead.set(key, tile);
+        if (!this.ahead.has(key) && !this.selected.has(key) && !this.preloading.has(key))
+          this.ahead.set(key, tile);
       }
     }
   }
@@ -2258,8 +2279,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       tileHeight: this.tileHeight,
       refineScale: this.refineScale,
     };
-    const byteCap = this.budget.maxResidentBytes;
-    // A full hidden cache is reclaimable. Only displayed pressure should suspend the route;
+    const byteCap = this.forecastLimit();
+    // A full hidden cache is reclaimable. Only committed pressure should suspend the route;
     // otherwise a long flight would permanently stop preloading once its cache first fills.
     const committed = this.displayedBytes + this.reserveBytes();
     if (byteCap === undefined || committed < byteCap * 0.8) this.preloadMemoryHold = false;
@@ -2271,6 +2292,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           Math.min(
             // Keep all four approaching families possible even at the lowest render tier.
             // A four-tile limit discarded farther views just when preparation was slow.
+            this.budget.maxSpeculativeTiles ?? Infinity,
             Math.max(16, Math.floor(this.budget.maxSelectedTiles / 4)),
             this.budget.maxResidentTiles - this.wanted.size,
           ),
@@ -3144,7 +3166,12 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
   private layerRoom(): number {
     if (this.budget.maxPendingBytes === undefined)
       return this.budget.maxConcurrentLayerLoads * (1 + STALE_LAYER_ROOM);
-    return this.preparationFull() ? 1 : this.budget.maxConcurrentLayerLoads;
+    // Closing the entire window only once it is full lets several nearly
+    // finished layers send a burst of uploads together. Taper while it fills.
+    const queue = this.options.admission;
+    const used = (queue?.pendingBytes ?? 0) + (queue?.reservedBytes ?? 0);
+    const free = 1 - used / this.budget.maxPendingBytes;
+    return Math.max(1, Math.ceil(this.budget.maxConcurrentLayerLoads * free));
   }
 
   private startQueuedLoads(): void {
@@ -4133,6 +4160,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           this.displayedLayers.get(id)?.has(key) === true,
           key,
           tile.object,
+          id,
+          tile.address,
         );
     if (this.layerFades.commit()) this.cutoutsDirty = true;
     for (const [key, tile] of this.resident) this.settleTileDisplay(key, tile);
@@ -4846,6 +4875,15 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     );
   }
 
+  /** Predictions can use spare space only. Keep the last quarter available to
+   * turn the camera or replace a parent while its children are uploading. */
+  private forecastLimit(): number | undefined {
+    const { maxResidentBytes, maxSpeculativeTiles, reserveForLoads } = this.budget;
+    return reserveForLoads && maxSpeculativeTiles !== undefined && maxResidentBytes !== undefined
+      ? Math.floor(maxResidentBytes * 0.75)
+      : maxResidentBytes;
+  }
+
   private warmLimit(): number | undefined {
     const { maxResidentBytes, maxHiddenBytes, reserveForLoads } = this.budget;
     const reserve = this.reserveBytes();
@@ -4876,17 +4914,21 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       Math.min(this.queue.length, this.budget.maxConcurrentLoads - this.pending.size),
     );
     const targetResident = this.budget.maxResidentTiles - this.pending.size - availableLoadSlots;
-    const underBudget = (): boolean =>
+    const underBudget = (cap = this.budget.maxResidentBytes): boolean =>
       this.resident.size <= targetResident &&
-      (this.budget.maxResidentBytes === undefined ||
-        this.geometryBytes + this.decodedHeightBytes <= this.budget.maxResidentBytes);
+      (cap === undefined ||
+        this.geometryBytes +
+          this.decodedHeightBytes +
+          (this.budget.reserveForLoads ? this.reserveBytes() : 0) <=
+          cap);
+    const forecast = this.forecastLimit();
     // Ground the camera has left is held to its own share (maxHiddenBytes). Only it: tiles ahead,
     // wanted or replacing what is on screen stay under the total cap alone.
     const limit = this.warmLimit();
     const warmUnderCap = (): boolean =>
       limit === undefined ||
       this.geometryBytes + this.decodedHeightBytes - this.displayedBytes <= limit;
-    if (underBudget() && warmUnderCap()) {
+    if (underBudget(forecast) && warmUnderCap()) {
       this.aheadRoom = this.hasRoomAhead();
       return;
     }
@@ -4926,16 +4968,36 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           a.address.z - b.address.z,
       );
     for (const [key] of stale) {
-      if (underBudget() && warmUnderCap()) break;
+      if (underBudget(forecast) && warmUnderCap()) break;
       this.evict(key);
     }
     this.aheadRoom = this.hasRoomAhead();
 
+    // Reclaim linear predictions before explicit route targets on constrained profiles.
+    // The low-water mark in hasRoomAhead prevents immediate rebuilds.
+    const reclaimAhead = (cap: number | undefined): void => {
+      for (const key of [...this.ahead.keys()].reverse()) {
+        if (underBudget(cap)) break;
+        if (
+          this.resident.has(key) &&
+          !this.visiblyRetains(key) &&
+          !this.wanted.has(key) &&
+          !this.replacementTiles.has(key)
+        ) {
+          this.evict(key);
+          this.aheadMemoryHold = true;
+          this.aheadRoom = false;
+        }
+      }
+    };
+    if (forecast !== this.budget.maxResidentBytes && !underBudget(forecast)) reclaimAhead(forecast);
     // Speculation is reclaimable before any current-view parent. Drop its queue entry too,
     // otherwise a full cache would continually rebuild and evict the same speculative leaf.
     for (const key of [...this.preloading].reverse()) {
-      if (underBudget()) break;
-      if (this.visiblyRetains(key)) continue;
+      if (underBudget(forecast)) break;
+      if (this.visiblyRetains(key) || this.replacementTiles.has(key)) continue;
+      // Cancelling unstarted route work would not reclaim bytes for this soft limit.
+      if (!this.resident.has(key) && underBudget()) continue;
       this.preloading.delete(key);
       this.preparationTargets.delete(key);
       // An unusually large future tile may not fit even after reclaiming stale cache. Do not
@@ -4970,13 +5032,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
       this.evict(key);
     }
     // Tiles ahead are speculative: they go last, the farthest along the track first.
-    for (const key of [...this.ahead.keys()].reverse()) {
-      if (underBudget()) return;
-      if (this.resident.has(key) && !this.visiblyRetains(key) && !this.wanted.has(key)) {
-        this.evict(key);
-        this.aheadMemoryHold = true;
-      }
-    }
+    if (!underBudget()) reclaimAhead(this.budget.maxResidentBytes);
   }
 
   /**
@@ -4989,7 +5045,8 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
    * each judged against the same room overshoots it.
    */
   private hasRoomAhead(): boolean {
-    const { maxResidentBytes, maxResidentTiles } = this.budget;
+    const { maxResidentTiles } = this.budget;
+    const maxResidentBytes = this.forecastLimit();
     const total = this.geometryBytes + this.decodedHeightBytes;
     let tiles = this.pending.size;
     let kept = 0;
@@ -5000,7 +5057,10 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     }
     // Shared buffers count once in the total but once per tile in each tile's own bytes.
     const average = this.resident.size > 0 ? total / this.resident.size : 0;
-    const bytes = Math.min(kept, total) + this.pending.size * average;
+    const bytes =
+      Math.min(kept, total) +
+      this.pending.size * average +
+      (this.budget.reserveForLoads ? this.reserveBytes() : 0);
     const fraction = this.aheadMemoryHold ? AHEAD_RESUME_FRACTION : AHEAD_ROOM_FRACTION;
     const room =
       tiles < maxResidentTiles * AHEAD_ROOM_FRACTION &&

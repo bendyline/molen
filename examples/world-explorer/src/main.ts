@@ -84,6 +84,7 @@ import {
   earthStreamDistance,
   earthTerrainBudget,
   earthTerrainCacheBudget,
+  earthTerrainFades,
   earthTypicalWeather,
   earthWaterMeshOptions,
   earthWorldgenCacheBytes,
@@ -1689,8 +1690,7 @@ async function main(): Promise<void> {
           : {}),
         createTileGroup: () => viewer.renderer.createRenderGroup(),
         morphMilliseconds: params.has('freeze') ? 0 : 180,
-        maxFadingLayers: lowMemory ? 6 : 48,
-        fadeMilliseconds: params.has('freeze') ? 0 : lowMemory ? 180 : 340,
+        ...earthTerrainFades(lowMemory, params.has('freeze')),
         ...(groundMaterial ? { material: groundMaterial } : {}),
         // Ground, roads and buildings receive sun shadows; tall layer parts cast them.
         shadows: shadowsWanted,

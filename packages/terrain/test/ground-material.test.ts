@@ -55,7 +55,7 @@ describe('terrain ground variation', () => {
     const shader = compile(material);
     expect(shader.vertexShader).toContain('vTerrainGround =');
     expect(shader.fragmentShader).toContain(
-      'diffuseColor.rgb *= terrainGroundFactor(diffuseColor.rgb, terrainGroundDistance, terrainGroundRelief);',
+      'diffuseColor.rgb *= terrainGroundFactor(diffuseColor.rgb, terrainGroundDistance, terrainGroundRelief, patchDensity);',
     );
     // The relief perturbs the shading normal after three's own normal maps.
     expect(shader.fragmentShader).toContain(

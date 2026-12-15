@@ -126,6 +126,36 @@ function worker() {
 }
 
 describe('land-cover worker', () => {
+  it('carries mapped and palette-dependent grass in unused row channels', async () => {
+    for (const [label, green, mapped] of [
+      ['meadow', 0, 1],
+      ['village_green', 0, 0.58],
+      ['scrub', 0.78, 0],
+      ['parking', 0, 0],
+      ['water', 0, 0],
+      ['golf_green', 0, 0],
+    ] as const) {
+      const { tile, context } = fixture();
+      const source = tile.landcover[0];
+      if (!source) throw Error('missing test landcover');
+      const thread = worker();
+      const bridge = createTerrainLandcoverWorkerBridge(thread.bridge);
+      const result = bridge.generate(
+        { ...tile, landcover: [{ ...source, class: label }] },
+        context,
+        {},
+      );
+      thread.run();
+      const mesh = (await result) as THREE.Mesh;
+      const row = mesh.geometry.getAttribute('agricultureRows');
+      expect(row.itemSize).toBe(4);
+      expect(row.getY(0)).toBeCloseTo(green);
+      expect(row.getZ(0)).toBe(0);
+      expect(row.getW(0)).toBeCloseTo(mapped);
+      mesh.geometry.dispose();
+      bridge.dispose();
+    }
+  });
   it('transfers the same indexed mesh as in-thread draping without detaching resident heights', async () => {
     const { tile, context } = fixture();
     const thread = worker();

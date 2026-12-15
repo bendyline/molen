@@ -9,7 +9,8 @@
  * buildings of the four tiles replacing it share every pixel between them and never show both or
  * neither. A tile whose layer is fading out stays on screen (`lingers`) until the fade ends.
  *
- * All or nothing: a pass fades only when every object it changes can fade now (`lodFadeReady`,
+ * Independent changes can fade separately. A parent and its replacements in the same layer
+ * stay together. A family fades only when all its objects can fade now (`lodFadeReady`,
  * which starts building the twins it lacks; `warm` starts them as soon as a layer is prepared);
  * otherwise its changes apply at once, as without fades. Meshes that can never fade (added to a
  * layer after it was prepared, with a program no twin was built for) do not hold a pass back:
@@ -31,13 +32,47 @@ import {
   RENDER_MATRICES_STALE,
 } from '@bendyline/molen-client/instancing';
 import type * as THREE from 'three';
+import {
+  type TerrainPyramidTileAddress,
+  terrainPyramidAncestor,
+  terrainPyramidTileKey,
+} from './pyramid-types';
 
 interface Change {
+  layer: string | undefined;
+  address: TerrainPyramidTileAddress | undefined;
   object: THREE.Object3D;
   visible: boolean;
   key: string;
   /** The tile's root, a render group whose kept draw list must be walked again. */
   root: THREE.Object3D;
+}
+
+/**
+ * A layer replacing a parent shares its pixel mask with every changed descendant,
+ * including when the view skipped a level. Find the highest changed ancestor
+ * rather than splitting by the arriving tile or scanning every pair of changes.
+ */
+function families(changes: Change[]): Change[][] {
+  const index = new Map<string, Change>();
+  for (const c of changes) if (c.address) index.set(`${c.key}:${c.layer}`, c);
+  const groups = new Map<Change | undefined, Change[]>();
+  for (const c of changes) {
+    let root: Change | undefined;
+    if (c.address) {
+      root = c;
+      for (let level = c.address.level - 1; level >= 0; level--) {
+        const ancestor = terrainPyramidTileKey(terrainPyramidAncestor(c.address, level));
+        root = index.get(`${ancestor}:${c.layer}`) ?? root;
+      }
+    }
+    const family = groups.get(root);
+    if (family) family.push(c);
+    else groups.set(root, [c]);
+  }
+  // Spend limited slots on actual replacements, then arrivals, then departures.
+  const priority = (group: Change[]) => (group.length > 1 ? 2 : Number(group[0]?.visible));
+  return [...groups.values()].sort((a, b) => priority(b) - priority(a));
 }
 
 interface Active {
@@ -62,11 +97,12 @@ export class TerrainLayerFades {
   constructor(
     readonly durationMs: number,
     readonly capacity: number = Infinity,
+    readonly tileCapacity: number = Infinity,
   ) {}
 
   /** Whether fades are on at all. */
   get enabled(): boolean {
-    return this.durationMs > 0 && this.capacity > 0;
+    return this.durationMs > 0 && this.capacity > 0 && this.tileCapacity > 0;
   }
 
   /** Layers drawn by a fade now. */
@@ -114,7 +150,14 @@ export class TerrainLayerFades {
   }
 
   /** Ask for `object` (a layer of tile `key`, under `root`) to be shown or hidden by `commit`. */
-  request(object: THREE.Object3D, visible: boolean, key: string, root: THREE.Object3D): void {
+  request(
+    object: THREE.Object3D,
+    visible: boolean,
+    key: string,
+    root: THREE.Object3D,
+    layer?: string,
+    address?: TerrainPyramidTileAddress,
+  ): void {
     const running = this.active.get(object);
     if (running !== undefined) {
       if ((running.fade.direction === 'in') === visible) return;
@@ -126,26 +169,45 @@ export class TerrainLayerFades {
       return;
     }
     if (object.visible === visible) return;
-    this.pending.push({ object, visible, key, root });
+    this.pending.push({ object, visible, key, root, layer, address });
   }
 
   /**
-   * Apply the changes requested since the last commit: faded together when all of them can fade,
-   * else at once. Returns whether any object's visibility changed.
+   * Apply the changes since the last commit together when possible, then try independent
+   * families if needed. Returns whether any object's visibility changed.
    */
   commit(nowMs: number = performance.now()): boolean {
     const changes = this.pending;
     if (changes.length === 0) return false;
     this.pending = [];
-    const objects = changes.map((change) => change.object);
-    if (
-      !this.enabled ||
-      this.size + changes.length > this.capacity ||
-      !lodFadeReady(objects, { skipUnfadeable: true })
-    ) {
+    if (!this.enabled || this.size >= this.capacity) {
       for (const { object, visible } of changes) object.visible = visible;
-      return true;
+    } else if (!this.tryFade(changes, nowMs)) {
+      for (const group of families(changes)) {
+        if (group.length === changes.length || !this.tryFade(group, nowMs))
+          for (const { object, visible } of group) object.visible = visible;
+      }
     }
+    return true;
+  }
+
+  private tryFade(changes: Change[], nowMs: number): boolean {
+    // A parent and four children can swap roads, cover and vegetation in
+    // one pass. Bound how many distinct tile roots can be drawn twice,
+    // while allowing those layers to share the same transition clock.
+    if (Number.isFinite(this.tileCapacity) && this.size + changes.length > this.tileCapacity) {
+      const keys = new Set(changes.map((c) => c.key));
+      for (const entry of this.active.values()) keys.add(entry.key);
+      if (keys.size > this.tileCapacity) return false;
+    }
+    if (
+      this.size + changes.length > this.capacity ||
+      !lodFadeReady(
+        changes.map((c) => c.object),
+        { skipUnfadeable: true },
+      )
+    )
+      return false;
     let fadeIn: LodFade | undefined;
     let fadeOut: LodFade | undefined;
     for (const { object, visible, key, root } of changes) {
