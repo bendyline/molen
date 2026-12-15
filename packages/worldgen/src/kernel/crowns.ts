@@ -37,6 +37,13 @@ interface Placement {
   v: Vec2;
 }
 
+/**
+ * Most a tower under a spire or a belfry's cap rises over the building's base on the strength of
+ * its walls, meters: a campanile or a parish tower, not a cathedral's (which the map has). It
+ * still clears the roof by its own width.
+ */
+const TOWER_REACH = 45;
+
 function clamp(value: number, lo: number, hi: number): number {
   return value < lo ? lo : value > hi ? hi : value;
 }
@@ -227,8 +234,14 @@ export function buildCrowns(
         const place: Placement = { at: seated(end * (long / 2 - half - 0.15), 0), u, v };
         const top =
           crown === 'spire'
-            ? Math.max(input.roofTop + half * 1.6, input.base + wallHeight * 1.7)
-            : Math.max(input.roofTop + half * 2.2, input.base + wallHeight * 2.1);
+            ? Math.max(
+                input.roofTop + half * 1.6,
+                Math.min(input.base + wallHeight * 1.7, input.base + TOWER_REACH),
+              )
+            : Math.max(
+                input.roofTop + half * 2.2,
+                Math.min(input.base + wallHeight * 2.1, input.base + TOWER_REACH),
+              );
         prism(place, 4, half, sunk, half, top, input.wall, out);
         const open = Math.min(half * 1.5, 3);
         louvres(

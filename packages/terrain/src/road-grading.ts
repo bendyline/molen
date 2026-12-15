@@ -98,6 +98,16 @@ export type TerrainRoadGroundCorrection = (
   bounds: ReferenceBounds,
   read?: { readOnly?: boolean },
 ) => TerrainGroundCorrection | undefined;
+/**
+ * Work out ahead what `TerrainRoadGroundCorrection` would hand out for the same area, a slice of
+ * the thread at a time, so that asking for it holds no frame. Resolves once that is done (or
+ * `signal` aborts it, or there is nothing to work out).
+ */
+export type TerrainRoadGroundPreparation = (
+  pyramid: TerrainPyramidDescriptor,
+  bounds: ReferenceBounds,
+  signal?: AbortSignal,
+) => Promise<void>;
 /** For corrections read on this thread alone (see `TerrainRoadGroundCorrection`). */
 const READ_ONLY = { readOnly: true } as const;
 
@@ -119,6 +129,12 @@ export interface TerrainRoadGradingOptions {
   heights?: TerrainPyramidHeightSource;
   /** Authoritative changes to the natural ground, shared by the visible surface and road profiles. */
   correctReferenceGround?: TerrainRoadGroundCorrection;
+  /**
+   * Awaited before `correctReferenceGround` is asked for a whole area (see
+   * `TerrainRoadGroundPreparation`): a correction worked out when asked for (water staging's bank
+   * caps beside a harbour) held frames of 100 ms and more.
+   */
+  prepareReferenceGround?: TerrainRoadGroundPreparation;
   /** Coarsest tile level graded (default: every level the features source answers). */
   minLevel?: number;
   /** Level the ground for roads (default true); false keeps bridge grading only. */
@@ -740,6 +756,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
     if (!packer.bridges) return solved;
     const reach = SEPARATION_REACH + ROAD_PROFILE_WINDOW + 12;
     const bounds = referenceBounds(origin, tileSize, reach);
+    if (options.prepareReferenceGround) {
+      await options.prepareReferenceGround(pyramid, bounds, signal);
+      if (disposed || !wanted()) return undefined;
+    }
     const correction = options.correctReferenceGround?.(pyramid, bounds);
     const request = (): RoadSeparationRequest =>
       packer.request({
@@ -1300,6 +1320,10 @@ export function createTerrainRoadGrading(options: TerrainRoadGradingOptions): Te
       // the other carriageway of a divided road past that.
       const reach = 16 + spacing * 2.7 + ROAD_PROFILE_WINDOW + ROAD_CARRIAGEWAY_REACH + 12;
       const bounds = referenceBounds(origin, tileSize, reach);
+      if (options.prepareReferenceGround) {
+        await options.prepareReferenceGround(pyramid, bounds, signal);
+        if (signal.aborted) return heightfield;
+      }
       const correction = options.correctReferenceGround?.(pyramid, bounds);
       const lakes = (
         around.find((tile) => tile.dx === 0 && tile.dz === 0)?.roads.water ?? []

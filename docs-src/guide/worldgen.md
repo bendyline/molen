@@ -207,7 +207,9 @@ storefront or entrance, and no interior opening. A request's `crown` adds what a
 known by from a distance, in the style's own wall and roof materials: a square tower under a
 `spire` or a low-capped `belfry` at one end of the long axis, a `dome` on a drum over the middle,
 a `minaret` at a corner, or a stepped `shikhara`. A crown is sized from the footprint, stands
-inside it, and is omitted on one narrower than 3.5 m.
+inside it, and is omitted on one narrower than 3.5 m. A spire's or a belfry's tower rises about
+twice the wall, but no more than 45 m over the base unless that is needed to clear the roof by
+its own width: a tower taller than a parish church's is a mapped one.
 
 A request's `stack` says where it stands among mapped parts stacked on one another, as a tower's
 stages are. A `capped` stage has another standing on it: it ends in a plain deck, with no roof of
@@ -223,7 +225,9 @@ roofing. A stage standing on another (a `minHeight` above zero) has no plinth ba
 (chimneys), `roof-flat` fills a flat roof with `margin` from every edge (rooftop units),
 `roof-edge` lines the outer edges at the parapet (canales), and `ground-any` sets models on the
 ground just out from the outer walls, `spacing` apart and `margin` from the corners, spread
-evenly round the building and clear of its entrance (foundation shrubs on regional houses).
+evenly round the building and clear of its entrance (foundation shrubs on regional houses). A
+batch keeps them off its party walls and out of the other footprints it holds, and as far from a
+neighbour's wall as from the building's own, so a row of houses plants only its open sides.
 Prop models are pack assets
 (`assets` map, a `molen/asset@1` sidecar next to `model.glb`); the default pack generates its
 materials and prop models from `scripts/generate-pack.mjs` and the build checks they are current.
@@ -621,6 +625,9 @@ it. A domed tradition's tower keeps its style's roof. A spire takes at most thre
 stage and two fifths of a tower of one piece. The regional `worship` styles have no floors. A
 hall's storey is 9.5 to 11 m with one window to a bay, 5.5 to 7 m tall and 1.8 to 2.4 m up, so a
 church is a tier of tall lights, two where it rises to a clerestory, not four floors of flats.
+A storey count on a place of worship, the map's or a dense district's guess, counts ordinary
+storeys of 3.2 m, as a distant shell reads it: it becomes the hall's height (unless one is
+mapped), and the hall's storeys are fitted within that. A shaft's tiers are kept.
 
 ### Inferred buildings where outlines are missing
 

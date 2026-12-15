@@ -265,6 +265,20 @@ describe('crowns, porches and paint', () => {
     );
   });
 
+  it.each([
+    'spire',
+    'belfry',
+  ] as const)("keeps a tall hall's %s tower a parish tower, still clear of its roof", (crown) => {
+    // 40 m of wall: twice that would be a cathedral's, which the map would have drawn.
+    const { levels: _, ...walls } = hall;
+    const tall: BuildingRequest = { ...walls, height: 40 };
+    const bare = maxY(build(plain, tall).mesh);
+    const crowned = maxY(build(plain, { ...tall, crown: [crown] }).mesh);
+    expect(crowned).toBeGreaterThan(bare + 3);
+    // 45 m of tower under its cap: a belfry's low pyramid, or a spire 3.6 times its width.
+    expect(crowned).toBeLessThan(45 + (crown === 'spire' ? 13 : 3));
+  });
+
   it('leaves a footprint too small to carry one alone', () => {
     const hut: BuildingRequest = {
       ...hall,

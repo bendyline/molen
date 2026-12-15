@@ -127,6 +127,12 @@ export interface BuildingGenerateInput {
    * plant, crown). The batch generator sets it from the parts it holds (`coveredParts`).
    */
   roofCovered?: boolean;
+  /**
+   * Ground outside this building's outline that its ground props may not take: the other
+   * footprints round it (see `PropContext.blocked`). The batch generator sets it from the
+   * footprints it holds.
+   */
+  groundBlocked?: (x: number, z: number, clearance: number) => boolean;
 }
 
 export interface BuildingResult {
@@ -1252,7 +1258,14 @@ function generateBuildingGeometry(
           ...(site?.stoop
             ? [{ edge: site.stoop.edge, start: site.stoop.start, end: site.stoop.end }]
             : []),
+          // A party wall's far side is the neighbour's floor, a seam's the rest of this building.
+          ...[...(closed ?? [])].map((edge) => ({
+            edge,
+            start: Number.NEGATIVE_INFINITY,
+            end: Number.POSITIVE_INFINITY,
+          })),
         ],
+        ...(input.groundBlocked !== undefined ? { blocked: input.groundBlocked } : {}),
       },
       props,
     );

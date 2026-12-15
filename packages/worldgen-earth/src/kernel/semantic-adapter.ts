@@ -749,6 +749,7 @@ export function semanticTileToBatch(
       // and a tower's stages are still tiered by their height, as when the count was unknown.
       const recovered = feature.tags?.[TERRAIN_LEVELS_FROM_HEIGHT_TAG] !== undefined;
       let levelsFromHeight = recovered && request.levels !== undefined;
+      let tiered = false;
       // A mapped height on a sliver of ground is a tower: tiers of openings, not floors of flats.
       if (
         !host &&
@@ -763,6 +764,7 @@ export function semanticTileToBatch(
         if (tiers !== undefined) {
           request.levels = tiers;
           levelsFromHeight = false;
+          tiered = true;
         }
       }
       const attached = isAttached(walls, areaM2);
@@ -787,6 +789,15 @@ export function semanticTileToBatch(
           'place_of_worship',
           ...request.labels.filter((label) => label !== 'place_of_worship'),
         ];
+      // A storey count on a place of worship, the map's or a district's guess, counts ordinary
+      // storeys, as a distant shell reads it: it says how tall the hall stands, and the style's
+      // hall storeys are fitted within that height. Counted as hall storeys, a district's five
+      // made a Roman church 50 m high under a campanile of twice that.
+      if (worship && !tiered && request.levels !== undefined) {
+        request.height ??= (feature.minHeight ?? 0) + request.levels * STAND_IN_LEVEL_HEIGHT;
+        delete request.levels;
+        levelsFromHeight = false;
+      }
       const world: Vec2 = [
         geom.originX + centroidUv[0] * size,
         geom.originZ + centroidUv[1] * size,

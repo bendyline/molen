@@ -1,4 +1,5 @@
 /** Styled roads and paved areas, built on the reusable line-feature renderer. */
+import { disposeInstancedLater } from '@bendyline/molen-client/instancing';
 import { createParkedVehicleBatch } from '@bendyline/molen-client/vehicles';
 import type { VehiclePlacement } from '@bendyline/molen-schema';
 import * as THREE from 'three';
@@ -140,7 +141,8 @@ export function disposeTerrainSurfaceObject(object: THREE.Object3D): void {
       mesh.userData.terrainOwnedGeometry = false;
     }
     if (mesh.userData.terrainOwnedInstances) {
-      (mesh as THREE.InstancedMesh).dispose();
+      // No longer drawn: a few at a time, as three's dispose of each walks every geometry drawn.
+      disposeInstancedLater(mesh as THREE.InstancedMesh);
       mesh.userData.terrainOwnedInstances = false;
     }
     if (mesh.userData.terrainOwnedTexture) {

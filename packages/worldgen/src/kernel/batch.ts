@@ -12,6 +12,7 @@ import { normalizeBudgets } from './budgets';
 import { type BoxPlacement, type BuildingResult, generateBuilding } from './building';
 import { analyzeFootprint, DEFAULT_FOOTPRINT_OPTIONS, type FootprintAnalysis } from './footprint';
 import { distancePointToRing, pointInRing, ringBounds, ringCentroid } from './geometry2d';
+import { GroundFootprintIndex } from './ground-footprints';
 import { MeshBufferBuilder, materialKey } from './mesh-buffers';
 import type { PropPlacement } from './props';
 import { buildingMetrics, resolveBuildingRecipe, WHITE_REF } from './recipe';
@@ -515,6 +516,18 @@ export function* generateWorldgenBatchSteps(
   const interiors = catalog !== undefined ? { interiors: catalog } : {};
   // With a glyph atlas, storefronts that carry a name come back as sign placements.
   const named = input.glyphs !== undefined ? { namedSigns: true } : {};
+  // What a building sets out on the ground keeps off the other footprints (ground-footprints.ts),
+  // filed when the first one asks. A raised part (a skyway, a tower's upper stage) leaves the
+  // ground under it open.
+  let footprints: GroundFootprintIndex | undefined;
+  const groundBlocked =
+    (own: BuildingRequest) =>
+    (x: number, z: number, clearance: number): boolean => {
+      footprints ??= new GroundFootprintIndex(
+        input.buildings.filter((request) => !((request.minHeight ?? 0) > 0)),
+      );
+      return footprints.blocks(x, z, clearance, own);
+    };
   const signPlacements: SignPlacement[] = [];
   const stats = emptyWorldgenStats();
   stats.buildingsIn = input.buildings.length + (input.standIns?.length ?? 0);
@@ -799,6 +812,7 @@ export function* generateWorldgenBatchSteps(
             analysis: item.analysis,
             ...(drawn !== undefined ? { collapseMaterials: true, keepMaterials: drawn } : {}),
             ...interiors,
+            groundBlocked: groundBlocked(item.request),
           },
           candidate,
         );
@@ -823,6 +837,7 @@ export function* generateWorldgenBatchSteps(
               analysis: item.analysis,
               collapseMaterials: true,
               ...interiors,
+              groundBlocked: groundBlocked(item.request),
             },
             candidate,
           );

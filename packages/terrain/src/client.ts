@@ -463,6 +463,7 @@ export {
   type TerrainRoadGrading,
   type TerrainRoadGradingOptions,
   type TerrainRoadGroundCorrection,
+  type TerrainRoadGroundPreparation,
   withTerrainRoadGrading,
 } from './road-grading';
 export {

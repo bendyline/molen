@@ -341,6 +341,45 @@ describe('places of worship', () => {
     expect(mosque?.style).toMatch(/\.regional\.mediterranean\.worship/);
     expect(mosque?.crown).toEqual(['dome', 'minaret']);
   });
+
+  it('reads a storey count on a church as ordinary storeys, its height, under hall storeys', () => {
+    const recovered = { [TERRAIN_LEVELS_FROM_HEIGHT_TAG]: 'protomaps' };
+    // A dense district's guess for an unmeasured block, and a count the basemap wrote as 3L + 2
+    // m. Counted as ten-metre hall storeys, five made a Roman church 50 m high.
+    const cases: [Partial<TerrainBuildingFeature>, number][] = [
+      [{ levels: 5 }, 16],
+      [{ height: 17, levels: 5, tags: recovered }, 17],
+    ];
+    for (const [extra, height] of cases) {
+      const tile = createEmptyTerrainSemanticTile();
+      tile.buildings = [building(1, rect(100, 100, 30, 16), extra)];
+      tile.pois = [
+        {
+          id: 1,
+          class: 'place_of_worship',
+          subclass: 'christian',
+          point: [115 / SIZE, 108 / SIZE],
+        },
+      ];
+      const church = adapt(tile, 'library.italy')[0];
+      if (!church) throw new Error('no church');
+      expect(church).toMatchObject({ height, crown: ['belfry'] });
+      expect(church.levels).toBeUndefined();
+      const style = pack.archstyles[church.style as string];
+      if (!style) throw new Error(`no style ${church.style}`);
+      const result = generateBuilding(
+        {
+          request: church,
+          style,
+          pack: { name: 'test', version: '1' },
+          ground: FLAT_GROUND,
+          tier: 0,
+        },
+        new MeshBufferBuilder(),
+      );
+      expect(result.recipe?.floors).toBeLessThanOrEqual(2);
+    }
+  });
 });
 
 describe('invented streets follow the region', () => {

@@ -1,4 +1,4 @@
-import { markRenderBoundsChanged } from '@bendyline/molen-client/instancing';
+import { disposeInstancedLater, markRenderBoundsChanged } from '@bendyline/molen-client/instancing';
 import type { AssetBounds, AssetRuntimeLod, AssetRuntimeLods } from '@bendyline/molen-schema';
 import * as THREE from 'three';
 import type { ModelNight } from '../kernel/model-night';
@@ -171,7 +171,8 @@ function drawnInstances(slot: Slot): number {
 function disposeInstance(root: THREE.Object3D): void {
   root.traverse((object) => {
     const mesh = object as THREE.InstancedMesh;
-    if (mesh.isInstancedMesh) mesh.dispose();
+    // No longer drawn: a few at a time, as three's dispose of each walks every geometry drawn.
+    if (mesh.isInstancedMesh) disposeInstancedLater(mesh);
     if (mesh.isMesh && mesh.userData.worldgenOwnedGeometry === true) mesh.geometry.dispose();
   });
 }

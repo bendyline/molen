@@ -8,6 +8,7 @@
  */
 
 export {
+  disposeInstancedLater,
   INSTANCE_BATCH_COLOR,
   INSTANCE_BATCH_MATRIX_COLUMNS,
   InstanceBatch,
