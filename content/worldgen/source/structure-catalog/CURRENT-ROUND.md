@@ -1,6 +1,8 @@
 # Current structure round
 
-**1,000 of 1,000 release entries are ready.** Updated 2026-11-20.
+**979 of 1,000 release entries are ready.** Updated 2026-12-16.
+
+**Commercial imagery cleanup, 2026-12-15/16.** Every model and placement that relied on Google, Esri, Bing or Maxar imagery, Street View or sites that embed them was re-derived from open sources or given generic values. Twenty-one entries now need fresh reviews: dragon_river_bridge, yi_sun_sin_bridge, mameyand, la_constitucion_de_1812_bridge, wadi_araba_crossing, nhat_tan_bridge, pingtang_bridge, sheikh_jaber_al_ahmad_al_sabah_causeway, new_darnytskyi_bridge, kharkiv_metro_bridge, rembrandt_tower, guggenheim_museum_bilbao, yasnaya_polyana, mini_israel, summer_palace, victims_of_acts_of_terror_memorial, washington_monument_baltimore, georgia_guidestones, mazar_e_quaid, arch_of_reunification and forest_of_remembrance. The worklist for every bundle is [REVIEW-QUEUE.json](REVIEW-QUEUE.json). Some entries below describe placements checked against "archive panoramas", "the overhead image" or "aerial" views. That practice is no longer allowed: use only sources whose licence allows commercial reuse ([AGENTS.md](../AGENTS.md)).
 
 The release includes 1,228 distinct authored and imported assets across 1,000 entries. Mini Israel contributes 11 reviewed exhibits, seven with dated placements. Summer Palace contributes 49 independently reviewed structures. Each collection counts once. The Grove's wider inventory and Second Palace placement, the Catacombs' full underground route, and additional structures at Mini Israel and Summer Palace remain outside this release. [Current readiness ledger](../../../earth/structures/readiness.json) · [Collection scope](collections.json)
 

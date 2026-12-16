@@ -119,6 +119,33 @@ The MCP server exposes the same operations as tools (`molen mcp`); see llms.txt 
 - Reads are immutable: `world.get` / `molen.get` return the stored object (frozen in dev). Never
   mutate what you read; `set`/`patch` install a new object.
 
+## Sources for models, placements and reviews
+
+Every model, placement, terrain fit and review in this repository ships under an open licence, so
+everything it rests on must allow commercial reuse. The rules are in
+[content/ASSET-PACKS.md](content/ASSET-PACKS.md#source-licences); in short:
+
+- **Use** public-domain, CC0, CC BY and CC BY-SA sources. Also use OpenStreetMap (ODbL),
+  government open-data licences (OGL, Etalab, dl-de, OGDL) and orthophotos released under one of
+  these licences, such as USGS NAIP, ČÚZK, PNOA, PDOK, IGN and Copernicus. A plain fact stated in
+  published text, such as a height, span, date or count, may be cited from any reputable source.
+- **Never use** commercial map imagery or 3D, not even as a check. That means Google Maps, Google
+  Earth, Street View (including its panoramas on Google Arts & Culture), Esri World Imagery and its
+  Wayback archive, Bing, Apple, Maxar, Yandex, Baidu and Amap, and any site that embeds them, such
+  as Virtual Globetrotting. Never use all-rights-reserved, non-commercial (NC), no-derivatives (ND)
+  or "reference only" photos, plans and drawings, or anything whose licence you cannot establish.
+- When no open source settles a value, use a simple generic estimate and write down its rule. Being
+  approximate is fine. Copying a value from a restricted source is not.
+- Do not add reliance on the Sicily SITR "Ortofoto AGEA 2019" or the Hellenic Cadastre WMS. Their
+  licences await the owner. Ask before relying on any other source whose licence is unclear.
+- Older planning notes and logs, such as `WORLD-HERITAGE.json` targets and `CURRENT-ROUND.md`, can
+  say "aerial", "overhead" or "panorama". These were written before this rule. Read them as "an
+  open-licence orthophoto or OSM", or skip that step.
+
+Before any model, placement or review work, read
+[content/worldgen/source/AGENTS.md](content/worldgen/source/AGENTS.md). It covers the review loop,
+the review worklist and what counts as a finished review.
+
 ## Git is the owner's (hands off)
 
 Models and agents do **not** perform git operations in this repo. No `git commit`, `add`,

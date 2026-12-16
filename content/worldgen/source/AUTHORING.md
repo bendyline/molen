@@ -39,11 +39,15 @@ Use its registered command in `asset-build.json`; keep general mesh and material
 
 ## Edit, rebuild and review
 
-The current owner-authorized work is the fixed213 authored/incomplete candidates in
-[QA-BACKLOG.json](structure-catalog/QA-BACKLOG.json). New candidate generation is outside this round.
-Haapsalu haapsalu_castle is the first completed repair; its48 inspected frames, source/terrain/placement
-evidence and four browser LODs are recorded in its source-local QA bundle. The backlog tracker
-counts only current, verified completions and retains each candidate's original blockers.
+The current review work is every bundle in
+[REVIEW-QUEUE.json](structure-catalog/REVIEW-QUEUE.json): models and placements whose reviews are
+missing, not passed or bound to older inputs. Regenerate it with
+`node packages/worldgen-earth/scripts/build-review-queue.mjs`. The agent guide
+[AGENTS.md](AGENTS.md) gives the per-model loop and the source rules. Every source must carry a
+licence that allows commercial reuse. The earlier backlog of 213 authored and incomplete
+candidates is in [QA-BACKLOG.json](structure-catalog/QA-BACKLOG.json), and its first completed
+repair, haapsalu_castle, records its 48 inspected frames and four browser LODs in its own QA
+bundle.
 
 1. Find the model's recipe in the index or bundle README. Edit the recipe and its evidence
    together. For generated fields, edit the recipe rather than only its emitted `spec.json`.

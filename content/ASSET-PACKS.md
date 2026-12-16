@@ -130,23 +130,69 @@ A hash beside a source says which bytes were read. It is a note, not a promise t
 usable for research does not make a file ours to redistribute: never attach one to a release or
 commit it.
 
+### Source licences
+
+Models, placements and their reviews may rely only on sources whose licence allows commercial
+reuse. That rule covers every shape, position, orientation, size, colour and detail, and every check
+made during a review. These licences qualify:
+
+- public domain, CC0 and US federal works (USGS, NAIP, HABS/HAER, NPS);
+- CC BY and CC BY-SA. Record the credit and licence. A share-alike source makes the record built
+  from it share-alike, as SESC Pompeia already is;
+- OpenStreetMap (ODbL) and other open database licences;
+- government open-data licences, such as OGL (UK, Canada, British Columbia), Etalab 2.0, dl-de/by,
+  dl-de/zero and Taiwan's OGDL;
+- national orthophotos released under one of these licences, such as ČÚZK, PNOA, PDOK, IGN BD ORTHO
+  and NAIP. Copernicus Sentinel data also qualifies.
+
+These do not qualify:
+
+- non-commercial (NC) or no-derivatives (ND) licences;
+- all-rights-reserved photographs, drawings, plans and maps, including copies marked "reference
+  only" or "visual study only";
+- any source whose licence you cannot establish;
+- commercial map imagery (next section).
+
+A plain fact stated in text, such as a published height, span, date or count, may come from any
+reputable publication; cite it. Measuring, tracing or reading a position off a restricted image or
+drawing is not a fact stated in text, so it needs an open source.
+
+When no open source settles a value, use a generic estimate and write down the rule that produced
+it. Simple and approximate is acceptable. Never choose a rule because it reproduces a value taken
+from a restricted source.
+
+Two sources await the owner's decision. Leave existing reliance on them as it is, and add none:
+
+- the Sicily SITR "Ortofoto AGEA 2019" (© AGEA). SITR's CC BY 4.0 page does not say it covers this
+  layer;
+- the Hellenic Cadastre WMS (gis.ktimanet.gr), whose licence is unconfirmed.
+
+Records written before 2026-12-16 may still cite restricted references. Add no new reliance on them.
+When you rework or review a value that rests on one, re-derive it from an open source or a stated
+rule, and say so in the review.
+
 ### Commercial map imagery
 
 Do not fetch, trace, measure or cite commercial map imagery for a model or a placement, not even as
-a check. That covers Google Maps and Google Earth (Street View included), Esri World Imagery (and its
-Wayback archive), Bing, Apple and Maxar imagery or 3D. Their terms keep that content inside their
-own products. Esri's master agreement, for example, says "Customer may only use Data with the
-Products for which Esri has provided the Data" and "may not otherwise scrape, download, or store
-Data". Our models ship under open licences.
+a check. That covers:
+
+- Google Maps and Google Earth, including Street View and its panoramas on Google Arts & Culture;
+- Esri World Imagery and its Wayback archive;
+- Bing, Apple and Maxar imagery or 3D;
+- Yandex, Baidu, Amap, Tencent, Naver and Kakao maps;
+- sites that embed any of these, such as Virtual Globetrotting.
+
+Their terms keep that content inside their own products. Esri's master agreement, for example, says
+"Customer may only use Data with the Products for which Esri has provided the Data" and "may not
+otherwise scrape, download, or store Data". Our models ship under open licences.
 
 Place, orient and size models from these sources instead:
 
 - OpenStreetMap;
-- orthophotos that carry a named open licence (national mapping agencies, USGS NAIP);
-- published plans and dimensions;
-- CC or public-domain photographs.
+- orthophotos that carry a named open licence (see Source licences);
+- plans and drawings under such a licence, and dimensions stated in published text;
+- photographs whose licence allows commercial reuse.
 
-When none of them settles a value, use a generic estimate and write down the rule that produced it.
 OSM's own `source` tags that name such imagery stay as they are, because OSM has those providers'
 permission. On 2026-12-15 every bundle that had relied on commercial imagery was re-derived from
 open sources or given generic values.
