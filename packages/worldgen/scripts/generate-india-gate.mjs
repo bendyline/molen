@@ -95,7 +95,7 @@ await writeFile(
         scripts: [],
         textures: [],
         sounds: [],
-        documents: ['README.md', 'spec.json', 'review.md'],
+        documents: ['README.md', 'spec.json', 'review.md', 'preview.png'],
       },
     },
     null,
