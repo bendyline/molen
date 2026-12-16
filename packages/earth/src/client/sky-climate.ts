@@ -8,7 +8,8 @@
 // how often cirrus stand high above, and the usual visibility. A slow "sky index" (four sinusoids
 // of 3 to 14 days, their phases from the place and the seed) picks the kind of day; regimes last
 // days, as weather does. Through the day cumulus grow from late morning, storms build in the
-// afternoon, a marine layer burns off before noon and fog lifts after sunrise.
+// afternoon, a marine layer burns off before noon and fog lifts after sunrise. About a third of
+// broken days carry altocumulus above their cumulus.
 //
 // The figures are drafts from general climatology, to be checked against climate normals before
 // they are relied on; see CLOUDS-V2.md.
@@ -190,6 +191,13 @@ function normal(x: number): number {
     d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
   return x > 0 ? 1 - p : p;
 }
+
+/**
+ * Share of broken-cumulus days with an altocumulus layer above them. Altocumulus are common, but a
+ * sky strewn with their small puffs read as too frequent when every broken day had them (owner,
+ * 2026-12-16), so about a third of those days keep them.
+ */
+const ALTOCUMULUS_SHARE = 0.35;
 
 const DAY_MS = 86_400_000;
 const PERIODS = [3.1, 5.3, 8.7, 13.9] as const;
@@ -409,7 +417,7 @@ export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData
       });
       convection = 0.6;
       break;
-    case 'broken':
+    case 'broken': {
       main(
         'cumulus',
         (0.25 + 0.3 * buildup) * sunAfterMarine * smooth(7, 10, hour) * (1 - smooth(19, 22, hour)),
@@ -417,9 +425,16 @@ export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData
         500 + 1500 * buildup,
         { scale: 20000 },
       );
-      clouds.middle = { type: 'altocumulus', coverage: 0.3 * fade };
+      // Altocumulus on some broken days, by a slow index of their own. The layer fades through
+      // nothing as that index crosses the share, as the day's cloud does at a change of kind.
+      const index = skyIndex(days, cellX, cellY, seed, 2);
+      clouds.middle = {
+        type: 'altocumulus',
+        coverage: 0.3 * fade * smooth(0, 0.1, ALTOCUMULUS_SHARE - index),
+      };
       convection = 0.6;
       break;
+    }
     case 'overcast':
       main('stratocumulus', 0.97, ground + 700, 450, { density: 0.85 });
       visibility = Math.min(visibility, 14000);

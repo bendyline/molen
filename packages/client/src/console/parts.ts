@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import type { AircraftInstrumentView } from '../aircraft-instruments';
 import type { ModelSignals } from '../model-signals';
-import { type ConsoleView, fitCamera, sweptBounds } from './camera';
+import { type ConsoleView, fitCamera, pictureAspect, sweptBounds } from './camera';
 
 export interface ConsolePart {
   readonly id: string;
@@ -12,6 +12,11 @@ export interface ConsolePart {
   readonly camera: THREE.Camera;
   /** `circle` keeps only the disc inscribed in the part's rectangle (a dial cropped square). */
   readonly mask?: 'circle';
+  /**
+   * The shape of a control part's picture, every position of its travel included (width /
+   * height): a rectangle of this aspect holds it with no room to spare.
+   */
+  readonly aspect?: number;
   /**
    * Pose from the readings (`preview`, 0..1, is where a thumb is dragging the control). Returns
    * whether the picture changed since the last pose.
@@ -95,9 +100,11 @@ export function createControlPart(options: {
   };
   light();
   const changed = changeWatch(options.moving);
+  const aspect = pictureAspect(bounds, options.view);
   return {
     id: options.id,
     scene,
+    aspect,
     get camera() {
       return camera;
     },

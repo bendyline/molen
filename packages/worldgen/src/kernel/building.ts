@@ -16,6 +16,7 @@ import {
   recipeDistantLook,
   roofStandIn,
   standInTint,
+  withFlattenedMeans,
 } from './distant-look';
 import { buildFacade, buildOpeningFrames, type FacadeStats } from './facade';
 import {
@@ -376,16 +377,12 @@ function generateBuildingGeometry(
     );
   if (analysis.kind === 'degenerate') return { analysis, skipped: 'degenerate' };
   const collapse = input.collapseMaterials ?? input.simplified === true;
-  const recipe = resolveBuildingRecipe(
-    input.style,
-    input.pack,
-    input.request,
-    analysis,
-    input.tier,
-    {
+  // Parts drawn flat keep their textures' mean brightness.
+  const recipe = withFlattenedMeans(
+    resolveBuildingRecipe(input.style, input.pack, input.request, analysis, input.tier, {
       collapseMaterials: collapse,
       ...(input.keepMaterials !== undefined ? { keepMaterials: input.keepMaterials } : {}),
-    },
+    }),
   );
   const outline = analysis.rectilinear
     ? analysis.localOutline.map((point) => toWorld(analysis.frame, point))

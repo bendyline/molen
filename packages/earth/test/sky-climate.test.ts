@@ -56,6 +56,29 @@ describe('typical skies', () => {
     }
   });
 
+  it('puts altocumulus over some broken days, not all, and fades them in and out', () => {
+    // A field of small puffs on every broken day read as too common (2026-12-16).
+    const place = { latitude: 47.61, longitude: -122.33 };
+    const start = Date.UTC(2024, 3, 1);
+    let last = 0;
+    for (let step = 0; step < 12 * 24 * 60; step++) {
+      const utcMs = start + step * 300_000;
+      const cover = earthTypicalWeather({ ...place, utcMs }).clouds?.middle?.coverage ?? 0;
+      expect(Math.abs(cover - last), new Date(utcMs).toISOString()).toBeLessThan(0.08);
+      last = cover;
+    }
+    // Local mean solar 13:00 on a host's broken days, through four months.
+    const days = 120;
+    let altocumulus = 0;
+    for (let d = 0; d < days; d++) {
+      const utcMs = start + d * 86_400_000 + (13 - place.longitude / 15) * 3_600_000;
+      const sky = earthTypicalWeather({ ...place, utcMs, day: { kind: 'broken' } });
+      if ((sky.clouds?.middle?.coverage ?? 0) > 0.01) altocumulus++;
+    }
+    expect(altocumulus).toBeGreaterThan(0.15 * days);
+    expect(altocumulus).toBeLessThan(0.55 * days);
+  });
+
   it('blows the prevailing mean wind at every hour, so asking again moves no cloud', () => {
     // A host re-sends the sky every few seconds; a wind that veered with them moved every cloud
     // by the change of wind times all the time the view had been open.

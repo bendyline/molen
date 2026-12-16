@@ -177,6 +177,8 @@ export class VehicleDetail {
   private concurrentLimit = 2;
   private readonly missing = new Set<string>();
   private max = 8;
+  private near: number;
+  private far: number;
   private disposed = false;
   private night = 0;
   /** Each type's lamps, from the first of its models to load. */
@@ -185,10 +187,29 @@ export class VehicleDetail {
   constructor(private readonly options: DetailOptions) {
     this.group.name = 'ambient:detail';
     options.parent.add(this.group);
+    this.near = options.near ?? 45;
+    this.far = Math.max(this.near, options.far ?? 65);
   }
 
   setMax(max: number): void {
     this.max = Math.max(0, max);
+  }
+
+  /**
+   * Promote cars within `near` meters, and demote them beyond `far` (at least `near`), from the
+   * next `select` on. Farther reaches swap the proxy for the model where a car is smaller on
+   * screen, at the cost of more cars drawn in full: keep `setMax` in step.
+   */
+  setRange(near: number, far: number): void {
+    if (!Number.isFinite(near) || !Number.isFinite(far) || near < 0)
+      throw new RangeError('Vehicle detail range must be finite and nonnegative');
+    this.near = near;
+    this.far = Math.max(near, far);
+  }
+
+  /** The distance (m) past which a car drawn in full gives its model back. */
+  get reach(): number {
+    return this.far;
   }
 
   setCacheBudget(options: {
@@ -328,8 +349,7 @@ export class VehicleDetail {
 
   /** Choose which cars get full models (call a few times a second). */
   select(candidates: readonly DetailCandidate[], exists: (id: string) => boolean): void {
-    const near = this.options.near ?? 45;
-    const far = this.options.far ?? 65;
+    const { near, far } = this;
     const wanted = candidates
       .filter((c) => c.distance < (this.active.has(c.id) ? far : near) && !this.missing.has(c.type))
       .sort((a, b) => a.distance - b.distance || (a.id < b.id ? -1 : 1))

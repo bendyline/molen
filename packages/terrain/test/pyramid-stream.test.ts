@@ -136,6 +136,64 @@ describe('screen-space terrain pyramid', () => {
     }
   });
 
+  it('tells a tile layer how near the view is to refining its tile', async () => {
+    const d = descriptor();
+    const refinements = new Map<string, () => number>();
+    const stream = createTerrainPyramidStream(
+      d,
+      { load: async (a) => flatTile(d, a) },
+      {
+        initialView: VIEW,
+        // From (2, 10, 2) the level-1 tile across the diagonal projects 235 px of error, the
+        // other two 333: it stays coarse while they refine.
+        maxScreenSpaceError: 300,
+        viewDistance: 100,
+        maxSelectedTiles: 64,
+        maxResidentTiles: 128,
+        maxConcurrentLoads: 32,
+        maxConcurrentLayerLoads: 32,
+        layers: [
+          {
+            id: 'detail',
+            category: 'human-feature',
+            createTile({ address, refinement }) {
+              if (refinement) refinements.set(terrainPyramidTileKey(address), refinement);
+              return new THREE.Group();
+            },
+          },
+        ],
+      },
+    );
+    try {
+      await stream.whenIdle();
+      await expect
+        .poll(() => stream.displayedTiles().every((t) => refinements.has(terrainPyramidTileKey(t))))
+        .toBe(true);
+      const shown = stream.displayedTiles();
+      expect(shown).toContainEqual({ level: 1, x: 1, z: 1 });
+      expect(shown.some((tile) => tile.level === 2)).toBe(true);
+      const of = (key: string): number => refinements.get(key)?.() ?? Number.NaN;
+      // The finest level never refines; a coarser tile shown is short of it, by distance alone.
+      for (const tile of shown)
+        if (tile.level === d.maxLevel) expect(of(terrainPyramidTileKey(tile))).toBe(0);
+      expect(of('1/1/1')).toBeCloseTo(235.7 / 300, 2);
+      // Read again as the view moves: over the tile it is far past refining.
+      stream.update({ ...VIEW, position: [12, 10, 12] });
+      expect(of('1/1/1')).toBeGreaterThan(1);
+      // With no room in the tile budget the stream refines nothing, and every tile is short of
+      // the worst error it had to leave: what refining now needs.
+      stream.setBudget({ maxSelectedTiles: 4 });
+      stream.update(VIEW);
+      const needed = stream.stats().effectiveScreenSpaceError;
+      expect(needed).toBeGreaterThan(300);
+      expect(of('1/1/1')).toBeCloseTo(235.7 / needed, 2);
+      for (const key of ['1/0/0', '1/0/1', '1/1/0', '1/1/1'])
+        expect(of(key)).toBeLessThanOrEqual(1);
+    } finally {
+      stream.dispose();
+    }
+  });
+
   it('keeps independent detail workers moving while water requests are stalled', async () => {
     const d = descriptor({ minLevel: 2, maxLevel: 2 });
     const water = vi.fn(() => new Promise<THREE.Object3D>(() => {}));

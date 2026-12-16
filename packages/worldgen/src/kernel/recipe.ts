@@ -63,6 +63,11 @@ export interface RecipePart {
   /** Material reference; palette refs are baked into `color` and become WHITE_REF. */
   ref: string;
   color: RGB;
+  /**
+   * The textured reference a part drawn flat stands for (`collapseMaterials`): `ref` is then
+   * WHITE_REF, and `withFlattenedMeans` (distant-look.ts) gives `color` that texture's mean.
+   */
+  flattened?: string;
   tint: 'multiply' | 'none';
   uv: 'meters' | 'cell';
   uvScale: [number, number] | undefined;
@@ -277,12 +282,14 @@ function resolvePart(
   const parsed = parseMaterialRef(ref);
   let finalRef = ref;
   let finalColor = color;
+  let flattened: string | undefined;
   if (parsed?.kind === 'palette') {
     const hex = parseColor(parsed.ref);
     finalColor = [color[0] * hex[0], color[1] * hex[1], color[2] * hex[2]];
     finalRef = WHITE_REF;
   } else if (flat(ref)) {
     finalRef = WHITE_REF;
+    flattened = ref;
     // Untinted glass gets its color from the texture; white would look like filled-in windows.
     if (part === 'window')
       finalColor = [glass[0] * color[0], glass[1] * color[1], glass[2] * color[2]];
@@ -294,6 +301,7 @@ function resolvePart(
   return {
     ref: finalRef,
     color: finalColor,
+    ...(flattened !== undefined ? { flattened } : {}),
     tint: spec.tint,
     uv: spec.uv,
     uvScale: uvScale !== undefined ? [uvScale[0], uvScale[1]] : undefined,

@@ -18,6 +18,13 @@ export interface WorldgenMaterialSet {
    * building's glass tint (glass-tint.ts) shows up close. Authored models keep `materialFor`.
    */
   generatedMaterialFor?(slot: MaterialSlot, materialRef: string): THREE.Material;
+  /**
+   * Material for a group of generated geometry whose vertex colors carry each surface's mean
+   * already (prepared building cells, `surfaceMeanFactor`): the generated material with its
+   * texture divided by its mean, and anything drawn flat colored 1. Without it such geometry
+   * draws with `generatedMaterialFor`, which shows those surfaces at their mean twice over.
+   */
+  meanColoredMaterialFor?(slot: MaterialSlot, materialRef: string): THREE.Material;
   dispose?(): void;
 }
 

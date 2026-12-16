@@ -221,6 +221,16 @@ export interface TerrainPyramidTileLayerContext {
    * request order a jet's nearest ground queued behind ground it had already passed.
    */
   priority?: () => number;
+  /**
+   * How near the view is to replacing this tile with finer ones, read again each time it is asked:
+   * the tile's projected error at the latest view over what refining it needs, by distance alone
+   * (ground to the side counts as ground in view). What it needs is the budget's error, or more
+   * when the tile budget last held ground back: the selection refines the worst error first and
+   * leaves the rest. Past 1 the stream refines it once the finer tiles are ready; 0 where it does
+   * not refine (the finest level). A layer can ease what it draws toward what the finer tiles will
+   * draw as this nears 1.
+   */
+  refinement?: () => number;
 }
 
 /**
@@ -2124,6 +2134,29 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
     const reach = (parentError * focal) / budget.maxScreenSpaceError;
     return Math.max(1, reach / (share * Math.min(reach, budget.viewDistance)));
   };
+
+  /** See `TerrainPyramidTileLayerContext.refinement`. */
+  private refinement(tile: TerrainPyramidTileAddress): number {
+    const view = this.view;
+    const { descriptor, budget } = this;
+    const finest = Math.min(descriptor.maxLevel, budget.maxLevel ?? descriptor.maxLevel);
+    if (view === undefined || this.disposed || tile.level >= finest) return 0;
+    const distance = distanceToBounds(
+      view.position,
+      tileBounds(descriptor, tile),
+      this.tileHeight(tile) ?? descriptor.height,
+    );
+    const focal = view.viewportHeight / (2 * Math.tan(view.verticalFov / 2));
+    const error =
+      ((terrainPyramidTileSize(descriptor, tile.level) / (descriptor.tileResolution - 1)) * focal) /
+      Math.max(1, distance);
+    // As the selection weighs it (see `selectTerrainPyramidTiles`): a fast camera's coarser
+    // ground waits longer to refine, and a full tile budget leaves unrefined all error up to the
+    // worst it could not take.
+    const scale = this.refineScale(tile);
+    const needed = Math.max(budget.maxScreenSpaceError, this.selection.effectiveScreenSpaceError);
+    return error / (needed * (scale >= 1 ? scale : 1));
+  }
 
   /** Whether every child of `tile` is resident with its layers, ready to show. */
   private childrenBuilt(tile: TerrainPyramidTileAddress): boolean {
@@ -4459,6 +4492,7 @@ class ScreenSpaceTerrainPyramidStream implements TerrainPyramidStream {
           tileSize,
           signal,
           priority,
+          refinement: () => this.refinement(tile.address),
           ...(scoped ? { admission: scoped } : {}),
         });
         created = performance.now();

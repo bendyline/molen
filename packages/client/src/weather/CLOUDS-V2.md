@@ -159,7 +159,10 @@ index (four sinusoids of 3 to 14 days, phases from the place's 5° cell and the 
 kind of day; cover fades through nothing at each change of kind, so a genus changes only with no
 cover, and moves at most about 1.5% a minute. Cumulus base at the condensation level of the
 hour's air; storms build after 11:00 local; marine layers burn off between 09:30 and 16:00 and fog
-lifts from 07:00, both formed after 01:00, so a day's draw never pops at midnight. The explorer
+lifts from 07:00, both formed after 01:00, so a day's draw never pops at midnight. Altocumulus
+stand over about a third of broken days (`ALTOCUMULUS_SHARE`: a slow index of their own, faded
+at the edge). They had been on every broken day, about 13% of Seattle's daylight hours, and the
+field of puffs read as too common (owner, 2026-12-16); now about 4%. The explorer
 opens on "Typical here" (its region's airport, the sky's date and hour, `?skySeed=`), asked again
 each minute of sky time; `?weather=` and the menu override it. The sky-slider and controls goldens
 pin `weather=fair`.

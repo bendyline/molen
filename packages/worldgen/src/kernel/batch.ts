@@ -294,6 +294,8 @@ export function hashWorldgenOutput(
   for (const set of placements) {
     parts.push(new TextEncoder().encode(`${set.setId}|${set.modelRef}|${set.count}`));
     parts.push(new Uint8Array(set.data.buffer, set.data.byteOffset, set.data.byteLength));
+    if (set.finer !== undefined)
+      parts.push(new Uint8Array(set.finer.buffer, set.finer.byteOffset, set.finer.byteLength));
   }
   for (const [label, mesh] of [
     ['signs', signs],
@@ -1068,7 +1070,18 @@ export function* generateWorldgenBatchSteps(
       data.set(set.data);
       data.set(mapped.data, set.data.length);
       placements.splice(at, 1);
-      placements.push({ ...set, count: set.count + mapped.count, data });
+      // A mapped plant is never widened: it keeps its size at every tier.
+      let finer: Float32Array | undefined;
+      if (set.finer !== undefined) {
+        finer = new Float32Array(set.count + mapped.count).fill(1);
+        finer.set(set.finer);
+      }
+      placements.push({
+        ...set,
+        count: set.count + mapped.count,
+        data,
+        ...(finer !== undefined ? { finer } : {}),
+      });
     }
     near = scattered.near;
     turf = scattered.turf;
@@ -1079,7 +1092,7 @@ export function* generateWorldgenBatchSteps(
     stats.meshBytes = buildings.bytes;
   }
   for (const set of placements) {
-    stats.instanceBytes += set.data.byteLength;
+    stats.instanceBytes += set.data.byteLength + (set.finer?.byteLength ?? 0);
     stats.placementsByModel[set.modelRef] =
       (stats.placementsByModel[set.modelRef] ?? 0) + set.count;
   }
@@ -1137,6 +1150,7 @@ export function worldgenTransferables(output: WorldgenBatchOutput): ArrayBuffer[
   }
   for (const set of output.placements) {
     if (set.data.buffer instanceof ArrayBuffer) buffers.push(set.data.buffer);
+    if (set.finer?.buffer instanceof ArrayBuffer) buffers.push(set.finer.buffer);
   }
   if (output.near !== undefined)
     for (const array of [

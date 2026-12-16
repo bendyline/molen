@@ -132,6 +132,8 @@ interface Candidate {
   u: number;
   cx: number;
   cz: number;
+  /** Width at the next finer tier as a share of this one's, where less than 1 (`PlacementSet.finer`). */
+  finer?: number;
 }
 
 const weightsOf = new WeakMap<object, number[]>();
@@ -362,6 +364,8 @@ export function* sampleScatterSteps(
     /** The rule's kept share at this tier, and how far its crowns may widen to hold cover. */
     keep: number;
     growth: number;
+    /** The rule's kept share at the next finer tier (`keep` at the finest). */
+    finerKeep: number;
   }> = [];
   // The plants on the painted crowns, every `crowns` rule's together: kept whole (a crown left
   // without its plant fades to bare ground as it is reached), so only `maxNearInstances` bounds
@@ -716,8 +720,9 @@ export function* sampleScatterSteps(
       }
     }
     const growth = Math.max(1, rule.lod?.coverGrowth ?? doc.defaults.lod.coverGrowth ?? 1);
+    const finerKeep = input.tier > 0 ? keepFor(rule, doc, input.tier - 1) * request.keep : keep;
     for (const entry of ruleCandidates.result())
-      accepted.push({ ...entry, rule: ruleIndex, layer, keep, growth });
+      accepted.push({ ...entry, rule: ruleIndex, layer, keep, growth, finerKeep });
     yield { done: ruleIndex + 1, total: doc.rules.length };
   }
 
@@ -751,12 +756,20 @@ export function* sampleScatterSteps(
         );
         if (grow <= 1) continue;
         const lift = Math.sqrt(grow);
+        // The finer tier keeps more of the stand and widens what it keeps less: how much, as
+        // the rule's share there sets it (its instance budget is the finer request's own).
+        const finer =
+          input.tier > 0
+            ? Math.max(1, Math.min(entry.growth, 1 / Math.sqrt(Math.max(1e-6, entry.finerKeep)))) /
+              grow
+            : 1;
         entries[index] = {
           ...entry,
           candidate: {
             ...entry.candidate,
             scale: entry.candidate.scale * lift,
             widthScale: entry.candidate.widthScale * lift,
+            ...(finer < 1 ? { finer } : {}),
           },
         };
       }
@@ -877,10 +890,21 @@ export function* sampleScatterSteps(
   for (const { model, candidates } of models) {
     candidates.sort((p, q) => p.cz - q.cz || p.cx - q.cx || p.u - q.u);
     const data = new Float32Array(candidates.length * PLACEMENT_STRIDE);
-    candidates.forEach((candidate, index) => {
+    let finer: Float32Array | undefined;
+    for (let index = 0; index < candidates.length; index++) {
+      const candidate = candidates[index] as Candidate;
       writePlacement(data, index * PLACEMENT_STRIDE, candidate);
+      if (candidate.finer === undefined) continue;
+      finer ??= new Float32Array(candidates.length).fill(1);
+      finer[index] = candidate.finer;
+    }
+    sets.push({
+      setId: `scatter:${model}`,
+      modelRef: model,
+      count: candidates.length,
+      data,
+      ...(finer !== undefined ? { finer } : {}),
     });
-    sets.push({ setId: `scatter:${model}`, modelRef: model, count: candidates.length, data });
   }
   const crowned = near.result();
   return crowned.length > 0

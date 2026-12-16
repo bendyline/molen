@@ -45,6 +45,104 @@ export interface InstancedPlacementLodOptions {
    * wider than a cell.
    */
   detailCells?: { size: number; minInstances?: number };
+  /**
+   * With `screenSpace`: how near the host is to replacing these placements with a finer detail
+   * tier's, read as the view moves (1 where the finer batch takes over; a host that streams its
+   * ground in pieces measures it as it refines them). A set whose plants carry their size at the
+   * finer tier (`PlacementSet.finer`) eases each toward it over the last stretch before the
+   * handover (`HANDOVER_EASE`), so a crown the finer batch keeps changes hands at the size both
+   * draw it, rather than shrinking as it does.
+   */
+  handover?: () => number;
+}
+
+/**
+ * The span of a set's `handover` over which its widened plants ease to their size at the finer
+ * tier: from its start (about 1.8 times the distance of the handover) to its end, at a selection's
+ * usual hysteresis (15%), where a host that has refined goes back to the coarser batch. Narrow,
+ * since a coarser batch next to finer ground holds there, its stand thinned to the coarser share,
+ * for as long as the camera does.
+ */
+const HANDOVER_EASE: readonly [number, number] = [0.55, 0.85];
+/**
+ * Steps across that span, each rewriting the batch's instance matrices: under 5% of a crown's
+ * width in one step for the widest growth (2.2), a few times a second per batch in fast flight.
+ */
+const HANDOVER_STEPS = 24;
+/**
+ * Steps a batch moves in one update once drawn: what refining needs can jump as a full tile budget
+ * frees or takes up room, and the plants then cross the few steps over a few frames instead of in
+ * one. Its first update goes straight to its step, so a batch that appears already eased is not
+ * seen shrinking.
+ */
+const HANDOVER_STEPS_PER_UPDATE = 2;
+
+/**
+ * Eases a batch's widened plants toward their size at the finer tier as its host nears the
+ * handover (see `InstancedPlacementLodOptions.handover`), a step at a time: each step scales every
+ * plant's crown about its own base from the matrices as placed, and the batch's parts (its
+ * `detailCells`) with it. Widths ease by the plants' `finer` share and heights by its square root,
+ * as the widening grew them. The bounds stay those of the plants as placed, the largest they are.
+ */
+class HandoverEase {
+  /** The step last applied (0: as placed). */
+  private step = 0;
+  private updated = false;
+  /** Each plant's turn-and-scale columns as placed, nine floats a plant. */
+  private readonly placed: Float32Array;
+  constructor(
+    private readonly progress: () => number,
+    private readonly batch: InstanceBatch,
+    private readonly finer: Float32Array,
+    private readonly parts: readonly DetailPart[] = [],
+  ) {
+    const matrices = batch.instanceMatrix.array as Float32Array;
+    const count = batch.count;
+    this.placed = new Float32Array(count * 9);
+    for (let i = 0; i < count; i++)
+      for (let k = 0; k < 9; k++)
+        this.placed[i * 9 + k] = matrices[i * 16 + (LINEAR[k] as number)] as number;
+  }
+
+  update(): void {
+    const [from, to] = HANDOVER_EASE;
+    const t = Math.min(1, Math.max(0, (this.progress() - from) / (to - from)));
+    const target = Math.round(t * t * (3 - 2 * t) * HANDOVER_STEPS);
+    const reach = this.updated ? HANDOVER_STEPS_PER_UPDATE : HANDOVER_STEPS;
+    this.updated = true;
+    const step = this.step + Math.max(-reach, Math.min(reach, target - this.step));
+    if (step === this.step) return;
+    this.step = step;
+    const share = step / HANDOVER_STEPS;
+    const matrices = this.batch.instanceMatrix.array as Float32Array;
+    const count = this.batch.count;
+    for (let i = 0; i < count; i++) {
+      // Sizes ease in proportion: each step changes a crown by the same share of itself.
+      const width = (this.finer[i] as number) ** share;
+      const height = Math.sqrt(width);
+      for (let k = 0; k < 9; k++)
+        matrices[i * 16 + (LINEAR[k] as number)] =
+          (this.placed[i * 9 + k] as number) * (k >= 3 && k < 6 ? height : width);
+    }
+    this.batch.instanceMatrix.needsUpdate = true;
+    for (const { batch, source } of this.parts) {
+      const own = batch.instanceMatrix.array as Float32Array;
+      for (let i = 0; i < source.length; i++) {
+        const from = (source[i] as number) * 16;
+        for (let k = 0; k < 9; k++)
+          own[i * 16 + (LINEAR[k] as number)] = matrices[from + (LINEAR[k] as number)] as number;
+      }
+      batch.instanceMatrix.needsUpdate = true;
+    }
+  }
+}
+/** The elements of an instance matrix that hold its turn and scale: the first three columns. */
+const LINEAR = [0, 1, 2, 4, 5, 6, 8, 9, 10] as const;
+
+/** A batch's plants in one of its detail cells, and where each is in the batch. */
+interface DetailPart {
+  batch: InstanceBatch;
+  source: Uint32Array;
 }
 
 const cardFree = new WeakMap<THREE.BufferGeometry, boolean>();
@@ -267,6 +365,8 @@ class InstancedDetailSwitch extends THREE.LOD {
    */
   private parts: DetailCells | undefined;
   private partsBelow = 0;
+  /** Eases the batch's widened plants as its host nears the handover (`handover`). */
+  ease: HandoverEase | undefined;
   constructor(
     readonly policy: ScreenSpaceLodPolicy,
     readonly bounds: THREE.Box3,
@@ -339,8 +439,10 @@ class InstancedDetailSwitch extends THREE.LOD {
     // camera, mid-frame. Selecting for it would swap the geometry the main pass then draws, so
     // only the view camera chooses: an orthographic camera counts only when it is the view.
     const now = performance.now();
-    if (perspective.isPerspectiveCamera) this.perspectiveAt = now;
-    else if (now - this.perspectiveAt < 250) return;
+    if (perspective.isPerspectiveCamera) {
+      this.perspectiveAt = now;
+      this.ease?.update();
+    } else if (now - this.perspectiveAt < 250) return;
     const height = Math.max(1, this.policy.viewportHeight);
     const error = Math.max(0.1, this.policy.maxPixelError);
     const horizonError = Math.max(0.1, this.policy.horizonPixelError ?? this.policy.maxPixelError);
@@ -804,7 +906,7 @@ function detailParts(
   batch: InstanceBatch,
   size: number,
   minInstances: number,
-): InstanceBatch[] | undefined {
+): DetailPart[] | undefined {
   const count = batch.count;
   const box = batch.boundingBox;
   if (!(size > 0) || count < Math.max(2, minInstances) || box === null) return undefined;
@@ -835,24 +937,31 @@ function detailParts(
   const geometry = batch.sourceGeometry;
   if (geometry.boundingSphere === null) geometry.computeBoundingSphere();
   const model = geometry.boundingSphere as THREE.Sphere;
-  const parts: (InstanceBatch | undefined)[] = [];
+  const parts: (DetailPart | undefined)[] = [];
   const fill = new Uint32Array(columns * rows);
   // Each part's widest plant, for its bounds.
   const reach = new Float32Array(columns * rows);
   for (let i = 0; i < count; i++) {
     const cell = cellOf[i] as number;
-    let part = parts[cell];
-    if (part === undefined) {
-      part = new InstanceBatch(geometry, batch.material as THREE.Material, sizes[cell] as number);
+    let held = parts[cell];
+    if (held === undefined) {
+      const made = new InstanceBatch(
+        geometry,
+        batch.material as THREE.Material,
+        sizes[cell] as number,
+      );
       // A batch drawn without colors keeps that build: give it colors before its first draw.
-      if (colors !== undefined) part.setColorAt(0, partColor);
-      part.boundingBox = new THREE.Box3();
-      part.castShadow = batch.castShadow;
-      part.receiveShadow = batch.receiveShadow;
-      parts[cell] = part;
+      if (colors !== undefined) made.setColorAt(0, partColor);
+      made.boundingBox = new THREE.Box3();
+      made.castShadow = batch.castShadow;
+      made.receiveShadow = batch.receiveShadow;
+      held = { batch: made, source: new Uint32Array(sizes[cell] as number) };
+      parts[cell] = held;
     }
+    const part = held.batch;
     const at = fill[cell] as number;
     fill[cell] = at + 1;
+    held.source[at] = i;
     const from = i * 16;
     (part.instanceMatrix.array as Float32Array).set(matrices.subarray(from, from + 16), at * 16);
     if (colors !== undefined)
@@ -873,12 +982,12 @@ function detailParts(
     );
     reach[cell] = Math.max(reach[cell] as number, model.radius * scale);
   }
-  const made: InstanceBatch[] = [];
+  const made: DetailPart[] = [];
   parts.forEach((part, cell) => {
     if (part === undefined) return;
-    const bounds = part.boundingBox as THREE.Box3;
+    const bounds = part.batch.boundingBox as THREE.Box3;
     bounds.expandByScalar(reach[cell] as number);
-    part.boundingSphere = bounds.getBoundingSphere(new THREE.Sphere());
+    part.batch.boundingSphere = bounds.getBoundingSphere(new THREE.Sphere());
     made.push(part);
   });
   return made;
@@ -949,7 +1058,17 @@ export function createInstancedPlacementLod(
         i * PLACEMENT_STRIDE,
       );
     });
-    const subset = { ...set, count: indices.length, data };
+    // The cell's plants' sizes at the finer tier, where any of them is widened.
+    let finer: Float32Array | undefined;
+    if (set.finer !== undefined)
+      for (let i = 0; i < indices.length; i++) {
+        const share = set.finer[indices[i] as number] as number;
+        if (share >= 1) continue;
+        finer ??= new Float32Array(indices.length).fill(1);
+        finer[i] = share;
+      }
+    const { finer: _finer, ...whole } = set;
+    const subset = { ...whole, count: indices.length, data };
     const first = createInstancedPlacements(
       subset,
       models[0].geometry,
@@ -1073,7 +1192,7 @@ export function createInstancedPlacementLod(
       if (parts !== undefined) {
         const holder = new DetailCells();
         holder.name = `${name}:${key}:parts`;
-        parts.forEach((part, index) => {
+        parts.forEach(({ batch: part }, index) => {
           part.name = `${name}:${key}:${index}:near`;
           part.material = materials[0] as THREE.Material;
           Object.assign(part.userData, first.userData);
@@ -1095,6 +1214,8 @@ export function createInstancedPlacementLod(
         });
         lod.divide(holder, cardFreeFrom);
       }
+      if (options.handover !== undefined && finer !== undefined)
+        lod.ease = new HandoverEase(options.handover, first, finer, parts);
       if (switched !== undefined) switched.addCell(lod);
       else group.add(lod);
       lod.traverse((object) => {

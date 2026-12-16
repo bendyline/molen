@@ -76,6 +76,7 @@ export {
   setTerrainGroundCrownReach,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRailFootprint,
   setTerrainPavementRain,
   type TerrainGroundCrownReach,
   type TerrainGroundMaterial,

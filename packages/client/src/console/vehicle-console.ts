@@ -2,6 +2,8 @@
 // bottom edge shows its stick (or wheel, or handlebars), pedals, throttle, gear and flap handles
 // and dials in 3D through one small WebGL context; invisible zones over them work the controls
 // through the same navigation actions as keys and gamepads, and the vehicle's control session.
+// A host may have it draw a control of the host's own the same way (`setHostControl`): a kit part
+// in the host element's rectangle, lit, faded and outlined as the console's own.
 
 import type { InputMap } from '../input';
 import type { ModelSignals } from '../model-signals';
@@ -13,6 +15,7 @@ import {
   createTouchLeverZone,
   type TouchZone,
 } from '../navigation/touch-lever';
+import { DOOR_VIEW } from './camera';
 import {
   aircraftDeck,
   buttonTip,
@@ -29,8 +32,9 @@ import {
   subjectButtons,
   vehicleDeck,
 } from './deck';
+import { DOOR_HANDLE_SIGNAL, kitDoorHandle } from './kit';
 import { type ConsoleLayout, layoutConsole } from './layout';
-import type { ConsolePart } from './parts';
+import { type ConsolePart, createControlPart } from './parts';
 import { type ConsoleRect, createConsoleStrip, type StripPlacement } from './strip';
 import { actionKeys, createConsoleTooltips, type TipRect } from './tooltip';
 
@@ -73,6 +77,40 @@ export interface VehicleConsoleOptions {
 /** How long a `keys` console keeps a control on show once it is back at centre, ms. */
 export const CONSOLE_KEYS_LINGER_MS = 2000;
 
+/** The kit parts a host's own control can be drawn as (`VehicleConsole.setHostControl`). */
+export type ConsoleHostPart =
+  /**
+   * A door's lever handle: a round rose of dark trim, a chrome lever from its middle to the right
+   * with the `label` lettered along its grip, swinging down about the rose as it is `pressed`.
+   */
+  'door-handle';
+
+/** A host's own control, drawn by the console as one of its parts. */
+export interface ConsoleHostControl {
+  part: ConsoleHostPart;
+  /** Lettering on the part (a door handle's grip): a word or two, such as "Get out". */
+  label?: string;
+  /**
+   * The host's element for the control, over the console's container: the part is drawn fitted
+   * to its rectangle and centred, so give it the shape `setHostControl` returns. The host keeps
+   * its touches, focus and accessible name; the console only draws.
+   */
+  element: HTMLElement;
+  /** A thumb is on it: drawn solid, as a touched control is, else at the rest opacity. */
+  active?: boolean;
+  /** How far it is worked, 0..1 (a door handle pulled down): eased there, as a lever moves. */
+  pressed?: number;
+}
+
+/** What the console says back about a host's control it draws. */
+export interface ConsoleHostControlInfo {
+  /**
+   * The shape of the part's picture, all its travel included (width / height): an element of
+   * this shape holds it with no room to spare.
+   */
+  aspect: number;
+}
+
 export interface VehicleConsole {
   /** The console's layer: it fills the container and passes touches through between controls. */
   readonly element: HTMLElement;
@@ -101,6 +139,18 @@ export interface VehicleConsole {
    * only while that element has focus, and a click on the host's button moved it away.
    */
   tap(action: string): void;
+  /**
+   * Draw a host's own control as one of the console's parts (a door handle to leave by, say):
+   * lit and outlined like the console's controls, faded with them, solid while `active`, in the
+   * same pass. The host keeps the element and its touches. Call it again with the same `id` to
+   * update it (the part is kept while its `part` and `label` stay) and with `undefined` to take
+   * it away. It draws while the console is on show. Returns undefined, drawing nothing, while the
+   * console cannot draw (`drawing` false: no WebGL), so the host draws the control itself.
+   */
+  setHostControl(
+    id: string,
+    control: ConsoleHostControl | undefined,
+  ): ConsoleHostControlInfo | undefined;
   /**
    * What the viewer is in: an aircraft, a vehicle, on foot, or `undefined` for nothing (the
    * console hides). Call it whenever that may change; the same vehicle keeps its parts.
@@ -134,6 +184,45 @@ interface Slot {
   /** A `keys` console: the progressive axes this item shows, and until when it stays on show. */
   keyAxes?: readonly ProgressiveAxis[];
   keysUntil?: number;
+}
+
+/** A host's control the console draws. */
+interface HostSlot {
+  control: ConsoleHostControl;
+  /** What the part was built from: a new part when it changes. */
+  build: string;
+  part: ConsolePart;
+  ready: boolean;
+  rect?: ConsoleRect;
+  aspect?: number;
+  opacity: number;
+  pressed: number;
+}
+
+/** A kit part for a host's control (`setHostControl`). */
+function hostPart(id: string, control: ConsoleHostControl): ConsolePart {
+  const kit = kitDoorHandle(control.label);
+  return createControlPart({
+    id,
+    root: kit.root,
+    pose: kit.pose,
+    moving: kit.moving,
+    view: DOOR_VIEW,
+    samples: [{}, { [DOOR_HANDLE_SIGNAL]: 1 }],
+    dispose: kit.dispose,
+  });
+}
+
+/** The readings a host's part is posed with: it moves by `pressed` alone. */
+const NO_SIGNALS: ModelSignals = {};
+
+/** Whether two rectangles are the same to the pixel's hundredth (or both absent). */
+function sameRect(a: ConsoleRect | undefined, b: ConsoleRect | undefined): boolean {
+  if (a === undefined || b === undefined) return a === b;
+  const near = (x: number, y: number): boolean => Math.abs(x - y) < 0.01;
+  return (
+    near(a.left, b.left) && near(a.top, b.top) && near(a.width, b.width) && near(a.height, b.height)
+  );
 }
 
 /**
@@ -384,6 +473,10 @@ export function createVehicleConsole(
   let hoveredGauge: Slot | undefined;
   /** What progressive keys hold, from `showKeys`. */
   let keyState: ProgressiveKeyState | undefined;
+  /** Host controls drawn as parts (`setHostControl`), by id. */
+  const hosts = new Map<string, HostSlot>();
+  /** The strip canvas's height: the console's, or taller to reach a host control above it. */
+  let canvasHeight = -1;
 
   // The stick's zone is the touch stick's own element, kept for every subject.
   const stickSlot = (): Slot | undefined => slots.find((slot) => slot.item.zone?.kind === 'stick');
@@ -613,7 +706,6 @@ export function createVehicleConsole(
       .filter((item) => !item.gauge || gauges)
       .filter((item) => item.part === undefined || slots.find((s) => s.item === item)?.part);
     layout = layoutConsole({ width, height, items, insets, mirror, drawerOpen });
-    canvas.style.height = `${layout.height}px`;
     for (const slot of slots) {
       const rect = layout.rects.get(slot.item.id);
       slot.rect = rect;
@@ -748,6 +840,48 @@ export function createVehicleConsole(
       if (subject === undefined || !visible) return;
       tapAction(action);
     },
+    setHostControl(id, control) {
+      const existing = hosts.get(id);
+      if (control === undefined || !drawing) {
+        if (existing) {
+          existing.part.dispose();
+          hosts.delete(id);
+          dirty = true;
+        }
+        return undefined;
+      }
+      const build = `${control.part}\u0000${control.label ?? ''}`;
+      let host = existing;
+      if (host === undefined || host.build !== build) {
+        host?.part.dispose();
+        hosts.delete(id);
+        let part: ConsolePart;
+        try {
+          part = hostPart(`host:${id}`, control);
+        } catch (error) {
+          console.warn(`Vehicle console: no ${control.part} for ${id}:`, error);
+          dirty = true;
+          return undefined;
+        }
+        const made: HostSlot = {
+          control,
+          build,
+          part,
+          ready: false,
+          opacity: restOpacity,
+          pressed: Math.min(1, Math.max(0, control.pressed ?? 0)),
+        };
+        hosts.set(id, made);
+        host = made;
+        void strip.prepare([part]).then(() => {
+          if (hosts.get(id) !== made) return;
+          made.ready = true;
+          dirty = true;
+        });
+      } else host.control = control;
+      dirty = true;
+      return { aspect: host.part.aspect ?? 1 };
+    },
     setSubject(next) {
       // On foot the stick runs when pushed most of the way up; mounted, sprint is a handbrake or
       // an anchor, and a free camera flies.
@@ -817,7 +951,41 @@ export function createVehicleConsole(
       if (gaugeTime) lastGauges = nowMs;
       let changed = dirty || faded;
       const placements: StripPlacement[] = [];
-      const stripTop = size.height - layout.height;
+      // Host controls: where their elements stand now, and the strip tall enough to reach them.
+      let reach = layout.height;
+      if (hosts.size > 0) {
+        const layer = root.getBoundingClientRect();
+        for (const host of hosts.values()) {
+          const element = host.control.element;
+          const box = element.isConnected ? element.getBoundingClientRect() : undefined;
+          const rect =
+            box && box.width > 0 && box.height > 0
+              ? {
+                  left: box.left - layer.left,
+                  top: box.top - layer.top,
+                  width: box.width,
+                  height: box.height,
+                }
+              : undefined;
+          if (!sameRect(rect, host.rect)) {
+            host.rect = rect;
+            changed = true;
+          }
+          if (!rect) continue;
+          reach = Math.max(reach, Math.min(size.height, Math.ceil(size.height - rect.top)));
+          const aspect = rect.width / rect.height;
+          if (aspect !== host.aspect) {
+            host.part.fit(aspect);
+            host.aspect = aspect;
+          }
+        }
+      }
+      if (reach !== canvasHeight) {
+        canvasHeight = reach;
+        canvas.style.height = `${reach}px`;
+        changed = true;
+      }
+      const stripTop = size.height - canvasHeight;
       for (const slot of slots) {
         const { part, rect } = slot;
         if (!part || !rect) continue;
@@ -844,6 +1012,32 @@ export function createVehicleConsole(
           opacity: slot.opacity,
         });
       }
+      for (const host of hosts.values()) {
+        const { rect } = host;
+        if (!rect || !host.ready) continue;
+        // Faded and shown as a touched control is; worked as a lever moves, in about 0.1 s.
+        const target = host.control.active ? 1 : restOpacity;
+        const goal = Math.min(1, Math.max(0, host.control.pressed ?? 0));
+        if (host.opacity !== target) {
+          const tau = reducedMotion ? 0 : target > host.opacity ? 0.05 : 0.2;
+          host.opacity =
+            tau === 0 ? target : host.opacity + (target - host.opacity) * (1 - Math.exp(-dt / tau));
+          if (Math.abs(host.opacity - target) < 0.004) host.opacity = target;
+          changed = true;
+        }
+        if (host.pressed !== goal) {
+          const tau = reducedMotion ? 0 : 0.035;
+          host.pressed =
+            tau === 0 ? goal : host.pressed + (goal - host.pressed) * (1 - Math.exp(-dt / tau));
+          if (Math.abs(host.pressed - goal) < 0.004) host.pressed = goal;
+        }
+        if (host.part.pose(NO_SIGNALS, host.pressed)) changed = true;
+        placements.push({
+          part: host.part,
+          rect: { ...rect, top: rect.top - stripTop },
+          opacity: host.opacity,
+        });
+      }
       if (!changed || !ready) return;
       dirty = false;
       strip.draw(placements, options.maxPixelRatio ?? 2);
@@ -851,6 +1045,8 @@ export function createVehicleConsole(
     dispose() {
       generation++;
       clearSlots();
+      for (const host of hosts.values()) host.part.dispose();
+      hosts.clear();
       container.removeEventListener('pointermove', onGaugeMove, { capture: true });
       container.removeEventListener('pointerdown', onGaugeLeave, { capture: true });
       container.removeEventListener('pointerleave', onGaugeLeave);

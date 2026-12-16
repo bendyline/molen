@@ -128,7 +128,11 @@ export interface StreetTreeSite {
   /** Meters: the height to grow the tree to, and the widest crown the site has room for. */
   height: number;
   crown: number;
-  /** Stable across tiles, levels and frames: `street-tree:` and the projected position. */
+  /**
+   * Stable across tiles, levels and frames: `street-tree:` and the site's grid key (its index on
+   * the street's grid, the band across it its street runs in, its side and its street's name;
+   * see `STEP_FACTORS` and `CROSS_CELL`).
+   */
   identity: string;
   /** 0..1, shared along a street's block: pick the species with it, so a block matches. */
   species: number;
@@ -167,6 +171,23 @@ const MISSING = 12;
  */
 const CANOPY_TRACE = 0.005;
 const CANOPY_ROW = 0.03;
+/**
+ * What a street's grid step is rounded to, as its dominant axis's share of its direction (the
+ * cosine of its angle to the nearer axis, 1 down to 0.707). The grid is counted from the
+ * projection's origin, tens of thousands of steps away, so a step that followed a segment's exact
+ * angle put every site somewhere else when a coarser tile's simplified line turned that segment a
+ * fraction of a degree: a zoom-15 tile kept 2-5% of the street trees of the zoom-14 tile it
+ * replaced where they stood, and the rest seemed to move. Within 16 degrees of an axis the
+ * step is the spacing itself.
+ */
+const STEP_FACTORS: readonly number[] = [1, 0.92, 0.84, 0.77, Math.SQRT1_2];
+/**
+ * Projected meters of the bands across a street's grid that key its sites (with the grid index,
+ * the side and the street's name): a site keeps its seed, and with it its tree, wherever a coarser
+ * tile's line puts it within the band. Keyed by its exact position, a few centimeters' difference
+ * drew another tree.
+ */
+const CROSS_CELL = 48;
 /** A fixed world axis: which side of a street a site is on, whichever way its line runs. */
 const SIDE_AXIS: readonly [number, number] = [0.9396926, 0.3420201];
 
@@ -212,6 +233,14 @@ interface Segment {
 }
 
 /** A 32-bit integer hash of up to four numbers, as 0..1. */
+/** The `STEP_FACTORS` value nearest a street's dominant-axis share of its direction. */
+function stepFactor(share: number): number {
+  let best = 1;
+  for (const factor of STEP_FACTORS)
+    if (Math.abs(factor - share) < Math.abs(best - share)) best = factor;
+  return best;
+}
+
 function hash01(a: number, b: number, c = 0, d = 0): number {
   let h = 0x811c9dc5 ^ Math.imul(a | 0, 0x9e3779b1);
   h = Math.imul(h ^ (b | 0), 0x85ebca6b);
@@ -454,7 +483,7 @@ export function planStreetTrees(
       // Trees cross the grid along the segment's dominant axis, spaced so they stand `spacing`
       // apart along it; the grid is the same in every tile (projected units).
       const alongX = Math.abs(ux) >= Math.abs(uz);
-      const step = (spacing * Math.max(Math.abs(ux), Math.abs(uz))) / perUnit;
+      const step = (spacing * stepFactor(Math.max(Math.abs(ux), Math.abs(uz)))) / perUnit;
       const startQ = (alongX ? a[0] + originX : a[1] + originZ) / perUnit / step - phase;
       const endQ = (alongX ? b[0] + originX : b[1] + originZ) / perUnit / step - phase;
       const low = Math.ceil(Math.min(startQ, endQ));
@@ -465,6 +494,8 @@ export function planStreetTrees(
         const cx = a[0] + vx * t,
           cz = a[1] + vz * t;
         if (!frontage.builtUp(cx, cz, threshold)) continue;
+        // The band across the grid the centerline crosses in: with `k`, the site's key.
+        const band = Math.floor((alongX ? cz + originZ : cx + originX) / perUnit / CROSS_CELL);
         // What canopy was seen along the street here, where the tile carries any (canopy-grid.ts).
         const seenCanopy =
           tile.canopy !== undefined
@@ -488,28 +519,36 @@ export function planStreetTrees(
         for (const sign of [-1, 1]) {
           const nx = -uz * sign,
             nz = ux * sign;
+          const side = nx * SIDE_AXIS[0] + nz * SIDE_AXIS[1] >= 0 ? 1 : 2;
+          // The site's key, the same at every level that plants it: its index on the grid (and
+          // which axis that grid runs along), the band across it, and its side.
+          const gx = k * 2 + (alongX ? 1 : 0),
+            gz = band * 4 + side;
+          const identity = `street-tree:${gx}:${gz}:${(nameHash >>> 0).toString(36)}`;
           const pitOffset = street.width / 2 + CURB + PIT;
           /**
            * The tree `along` the street and `out` from its centerline, if it may stand there; else
            * why not. `building` means a wall within reach or a footprint around it: the frontage
-           * has no room there, which a pit at the curb may still have.
+           * has no room there, which a pit at the curb may still have. A `probe` asks only what
+           * stands there, inside the tile or not: each tile holding the street's crossing decides
+           * the same for it, and the one its tree stands in plants it. A probe that met the tile's
+           * edge as `outside` had the tile beside it plant a yard's tree where this one planted a
+           * row's.
            */
           const standing = (
             out: number,
             along: number,
             inStrip: boolean,
+            probe = false,
           ):
-            | { x: number; z: number; wall: number; identity: string; offset: number }
+            | { x: number; z: number; wall: number; offset: number }
             | 'outside'
             | 'taken'
             | 'clear'
             | 'building' => {
             const x = cx + ux * along + nx * out,
               z = cz + uz * along + nz * out;
-            if (!(x >= 0 && x < size && z >= 0 && z < size)) return 'outside';
-            const px = Math.round(((x + originX) / perUnit) * 10),
-              pz = Math.round(((z + originZ) / perUnit) * 10);
-            const identity = `street-tree:${px}:${pz}`;
+            if (!probe && !(x >= 0 && x < size && z >= 0 && z < size)) return 'outside';
             if (seen.has(identity)) return 'taken';
             // Room along the street itself, and from every other way.
             const blocked = segments.near(x, z, 24, (s) => {
@@ -548,7 +587,7 @@ export function planStreetTrees(
                 pointInPolygon([u, v], (footprints[index] as (typeof footprints)[number]).polygon)
               )
                 return 'building';
-            return { x, z, wall, identity, offset: out };
+            return { x, z, wall, offset: out };
           };
           // Where a sidewalk is mapped as its own way beside the street, a row stands in the
           // planting strip between it and the curb (or, when the surface draws its own sidewalk
@@ -560,7 +599,7 @@ export function planStreetTrees(
           if (seenCanopy !== undefined) {
             const yardFront =
               walk !== undefined ? Math.max(back, walk.distance + walk.half + VERGE) : back;
-            if (standing(yardFront, 0, false) === 'building') {
+            if (standing(yardFront, 0, false, true) === 'building') {
               row = canopyRow;
               if (!row) continue;
             }
@@ -578,23 +617,20 @@ export function planStreetTrees(
             strip = true;
           } else if (walk !== undefined) offset = Math.max(back, walk.distance + walk.half + VERGE);
           // The grid site, which a row plants and a yard tree strays from.
-          const gx = Math.round(((cx + nx * offset + originX) / perUnit) * 10),
-            gz = Math.round(((cz + nz * offset + originZ) / perUnit) * 10);
-          const seed = hash01(gx, gz, 3);
+          const seed = hash01(gx, gz, 3, nameHash);
           if (seed * MISSING < 1) continue;
           let along = 0;
           /** Where the verge (a row's place, a yard's front edge) is, before a yard's depth. */
           const verge = offset;
           if (row) {
             // Planted in patches, each side of the street its own.
-            const side = nx * SIDE_AXIS[0] + nz * SIDE_AXIS[1] >= 0 ? 1 : 2;
             const cellX = Math.floor((cx + nx * offset + originX) / perUnit / PATCH_CELL),
               cellZ = Math.floor((cz + nz * offset + originZ) / perUnit / PATCH_CELL);
             if (hash01(cellX, cellZ, side, nameHash) >= fill) continue;
           } else {
-            if (hash01(gx, gz, 11) >= yards) continue;
-            along = (hash01(gx, gz, 13) - 0.5) * YARD_STRAY * spacing;
-            offset += hash01(gx, gz, 19) * YARD_DEPTH;
+            if (hash01(gx, gz, 11, nameHash) >= yards) continue;
+            along = (hash01(gx, gz, 13, nameHash) - 0.5) * YARD_STRAY * spacing;
+            offset += hash01(gx, gz, 19, nameHash) * YARD_DEPTH;
           }
           // Where a building stands at the back of the walk (a town centre's frontage), the row's
           // verge and the yard are under it, and the only ground left is the sidewalk: the tree
@@ -605,16 +641,16 @@ export function planStreetTrees(
           const noYard =
             placed === 'building' &&
             !strip &&
-            (verge === offset || standing(verge, along, false) === 'building');
+            (verge === offset || standing(verge, along, false, true) === 'building');
           let pit = false;
           if (noYard) {
             placed = standing(pitOffset, along, false);
             pit = true;
           }
           if (typeof placed === 'string') continue;
-          const { x, z, wall, identity } = placed;
+          const { x, z, wall } = placed;
           // A row's trees were planted together; yard trees are of every age.
-          const grow = row ? 0.85 + seed * 0.3 : 0.7 + hash01(gx, gz, 23) * 0.55;
+          const grow = row ? 0.85 + seed * 0.3 : 0.7 + hash01(gx, gz, 23, nameHash) * 0.55;
           const fullCrown = arterial ? 8.5 : 7;
           seen.add(identity);
           sites.push({

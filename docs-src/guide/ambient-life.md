@@ -421,8 +421,8 @@ already gone. It is one-way; an actor never returns to the pool.
 
 Traffic cars carry people: always a driver, in about a third of cars someone beside them, and in
 one car in ten a third person in the back. They are drawn from the chest up behind the car's
-glass, and only in the cars that hold their full model: within 45 m of the camera, and no more
-cars than the tier's full-model count. A view from the air draws none.
+glass, and only in the cars that hold their full model: within 45 m of the camera (70 m at High,
+100 m at Ultra), and no more cars than the tier's full-model count. A view from the air draws none.
 
 Each is a husk: the top of a figure as one rigid mesh of 400 to 500 triangles, with no skeleton
 and no pose (`figureHusk` in `@bendyline/molen-figures/client`). The people who ride in cars are

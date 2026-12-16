@@ -125,6 +125,48 @@ for (const button of view.console?.buttons ?? []) {
 }
 ```
 
+### A control of your own
+
+A host may offer a control of its own beside the console's and have the console draw it as one of
+its parts, so it looks like them: lit, outlined and faded the same way, see-through at rest and
+solid under the thumb. The host keeps the element, its touches, focus and accessible name; the
+console only draws the part in the element's rectangle, in the same WebGL pass as everything else
+(its strip grows upward to reach it). Today's part is `'door-handle'`: a door's lever handle, a
+round rose with a chrome lever to the right, the `label` lettered along its grip, swinging down
+about the rose as it is `pressed` (0..1, eased there as a lever moves).
+
+`setHostControl(id, control)` returns the shape of the part's picture, its swing included
+(`aspect`, width / height): size the element to it, since the part is fitted to the rectangle and
+centred. Call it again with the same `id` as the control is pressed and let go (the part is kept
+while its `part` and `label` stay), and with `undefined` to take it away. It returns undefined while
+the console cannot draw (`drawing` is false: no WebGL), so draw the control yourself then.
+
+```ts
+const view = await mountEarthView({ canvas, console: { container: stage, cornerButtons: false } });
+const handle = document.createElement('button');
+handle.className = 'get-out'; // absolutely placed in `stage`, above the stick
+handle.setAttribute('aria-label', 'Get out');
+stage.append(handle);
+const draw = (pressed: boolean): void => {
+  const info = view.console?.setHostControl('get-out', {
+    part: 'door-handle',
+    label: 'Get out',
+    element: handle,
+    active: pressed,
+    pressed: pressed ? 1 : 0,
+  });
+  if (info) handle.style.width = `${handle.offsetHeight * info.aspect}px`;
+};
+draw(false);
+handle.addEventListener('pointerdown', () => draw(true));
+handle.addEventListener('pointerup', () => draw(false));
+handle.addEventListener('click', () => view.console?.tap('nav-interact'));
+```
+
+It is drawn while the console is on show, and only where the element is laid out (a hidden or
+zero-sized element draws nothing). Keep it off the console's own parts: each part's fade covers its
+whole rectangle.
+
 ## Controls
 
 - **Stick, wheel and handlebars** are the touch stick (`createTouchJoystick`, drawn invisible
@@ -232,8 +274,8 @@ The Earth view makes one for `console` on a device without touch.
 
 ## Drawing and cost
 
-All parts draw into one transparent canvas along the bottom edge through one small WebGL context of
-its own, not the main renderer. It draws only when something moved, faded or changed size, and
+All parts draw into one transparent canvas along the bottom edge (reaching up to a host's own
+control drawn as a part) through one small WebGL context of its own, not the main renderer. It draws only when something moved, faded or changed size, and
 the dials at most 20 times a second; a console nobody touches costs no draws. Each part is a small
 scene with its own camera: the throttle, handles and switches face you head-on from the
 operator's seat, a little from above so a lever's travel shows (the kit's panels slope back to

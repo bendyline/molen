@@ -240,7 +240,8 @@ Thunderstorms, Snow and Fog.
 The explorer opens on Typical here: the region's typical sky for the sky's date and hour, from a
 built-in climate table (`earthTypicalWeather` in `@bendyline/molen-earth/client`; no forecast
 service), asked again each minute of sky time, so the day moves through a marine layer burning off,
-afternoon cumulus or a storm building. `?skySeed=2` tries another run of days. Fair is the
+afternoon cumulus or a storm building. About a third of broken-cumulus days have altocumulus
+above them. `?skySeed=2` tries another run of days. Fair is the
 explorer's own preset: Sunny with two eighths of fair-weather cumulus based at the sunny air's
 condensation level. Weather details mixes cloud type, coverage, density, base, depth, a middle
 and a high layer, precipitation, intensity,

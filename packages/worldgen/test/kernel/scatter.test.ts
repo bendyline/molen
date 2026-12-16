@@ -89,6 +89,64 @@ describe('rasters', () => {
 });
 
 describe('scatter sampling', () => {
+  it('tells each widened plant its size at the finer tier, as that tier draws it', () => {
+    // Kept shares of 1, 0.5 and 0.2 widen the plants a coarser tier keeps 1.41 and 2.2 (capped)
+    // times; heights grow by the square root.
+    const grown: ScatterDoc = {
+      ...doc,
+      defaults: {
+        ...doc.defaults,
+        lod: { ...doc.defaults.lod, keepByTier: [1, 0.5, 0.2], coverGrowth: 2.2 },
+      },
+    };
+    const at = (tier: number): PlacementSet[] =>
+      samplePlacements({
+        request: request([0, 0, 400, 400]),
+        doc: grown,
+        pack: identity,
+        ground: FLAT_GROUND,
+        budget,
+        tier,
+      });
+    const plants = (sets: PlacementSet[]) => {
+      const found = new Map<string, { width: number; height: number; finer: number }>();
+      for (const set of sets)
+        for (let i = 0; i < set.count; i++) {
+          const offset = i * PLACEMENT_STRIDE;
+          found.set(
+            `${set.modelRef}:${(set.data[offset] as number).toFixed(3)},${(set.data[offset + 2] as number).toFixed(3)}`,
+            {
+              width: set.data[offset + 4] as number,
+              height: set.data[offset + 5] as number,
+              finer: set.finer?.[i] ?? 1,
+            },
+          );
+        }
+      return found;
+    };
+    const finest = at(0);
+    // Nothing is widened at the finest tier, and there is none finer.
+    expect(finest.every((set) => set.finer === undefined)).toBe(true);
+    const tiers = [plants(finest), plants(at(1)), plants(at(2))];
+    for (const [tier, growth] of [
+      [1, Math.SQRT2],
+      [2, 2.2 / Math.SQRT2],
+    ] as const) {
+      const coarser = tiers[tier] as ReturnType<typeof plants>;
+      const finer = tiers[tier - 1] as ReturnType<typeof plants>;
+      expect(coarser.size).toBeGreaterThan(100);
+      for (const [key, plant] of coarser) {
+        // The same plant at the finer tier (a coarser tier keeps a subset of its stand).
+        const there = finer.get(key);
+        if (there === undefined) throw new Error(`${key} is missing at tier ${tier - 1}`);
+        expect(plant.width / there.width).toBeCloseTo(growth, 4);
+        // Eased by its share, it is the size the finer tier draws it.
+        expect(plant.width * plant.finer).toBeCloseTo(there.width, 4);
+        expect(plant.height * Math.sqrt(plant.finer)).toBeCloseTo(there.height, 4);
+      }
+    }
+  });
+
   it('thins trees toward a tree line and plants none above it', () => {
     // A hillside rising 1 m for every meter north: heights 0 to 1,000 m across the request.
     const hillside = { ...FLAT_GROUND, sampleHeight: (_x: number, z: number): number => z };

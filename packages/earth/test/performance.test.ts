@@ -224,6 +224,10 @@ describe('earth device detail policy', () => {
         'posesPerFrame',
       ] as const)
         expect(tier.ambient[field], field).toBeGreaterThanOrEqual(previous.ambient[field]);
+      for (const field of ['detailedCarReach', 'curbCarReach'] as const)
+        expect(tier.ambient[field], field).toBeGreaterThanOrEqual(
+          previous.ambient[field] as number,
+        );
       expect(tier.objectPixelError).toBeLessThan(previous.objectPixelError);
       expect(tier.terrain.maxScreenSpaceError).toBeLessThan(
         previous.terrain.maxScreenSpaceError as number,

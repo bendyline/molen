@@ -10,6 +10,7 @@ import {
   GLASS_TINT_SCALE,
   TEXTURED_SURFACE_MEAN,
 } from '../../src/client/materials';
+import { surfaceMeanFactor } from '../../src/kernel/distant-look';
 import { WINDOW_GLASS } from '../../src/kernel/recipe';
 import { SRGB_TO_LINEAR_BYTE } from '../../src/kernel/schema-common';
 import { resolveStylePackDocuments, stylePackMaterialRefs } from '../../src/kernel/stylepack';
@@ -225,6 +226,65 @@ describe('resolved material set', () => {
     expect(set.generatedMaterialFor?.('window', 'palette:#ffffff')).toBe(
       set.materialFor('window', 'palette:#ffffff'),
     );
+    set.dispose();
+  });
+
+  it('draws mean-colored cells as the generated materials draw tinted ones, through the bake', async () => {
+    const finishes = new Map<string, (material: THREE.MeshStandardMaterial) => void>();
+    const resolver = {
+      acquire: vi.fn(
+        (ref: string) =>
+          new Promise<THREE.MeshStandardMaterial>((resolve) => {
+            finishes.set(ref, resolve);
+          }),
+      ),
+      release: vi.fn(),
+    };
+    const prepareChange = vi.fn(async () => {});
+    const set = createResolvedMaterialSet(resolver as unknown as MaterialResolver, {
+      progressive: true,
+      prepareChange,
+    });
+    const brick = 'matgraph:molen.worldgen.material.brick';
+    const grid = 'matgraph:molen.worldgen.material.window_grid';
+    const wall = set.meanColoredMaterialFor('wall', brick) as THREE.MeshStandardMaterial;
+    const pane = set.meanColoredMaterialFor('window', grid) as THREE.MeshPhysicalMaterial;
+    // Separate from the materials tinted vertices draw with, and kept.
+    expect(wall).not.toBe(set.generatedMaterialFor('wall', brick));
+    expect(set.meanColoredMaterialFor('wall', brick)).toBe(wall);
+    // Before the bake: the vertex color is the surface's mean, drawn as is.
+    expect(wall.map).toBeNull();
+    expect(wall.vertexColors).toBe(true);
+    expect(wall.color.toArray()).toEqual([1, 1, 1]);
+    expect(pane.isMeshPhysicalMaterial).toBe(true);
+    expect(pane.color.toArray()).toEqual([1, 1, 1]);
+    // Flat colors draw as is too, glass included (its vertex color carries the textured mean).
+    for (const slot of ['wall', 'window'] as const)
+      expect(
+        (set.meanColoredMaterialFor(slot, 'palette:#ffffff') as THREE.MeshStandardMaterial).color.r,
+      ).toBe(1);
+    const preparation = set.prepare([brick, grid]);
+    await vi.waitFor(() => expect(finishes.size).toBe(2));
+    for (const finish of finishes.values())
+      finish(new THREE.MeshStandardMaterial({ map: new THREE.Texture(), roughness: 0.5 }));
+    await preparation;
+    // After: the same objects, textured, each texture divided by the mean its vertices carry.
+    expect(set.meanColoredMaterialFor('wall', brick)).toBe(wall);
+    const tinted = set.generatedMaterialFor('wall', brick) as THREE.MeshStandardMaterial;
+    expect(wall.map).toBe(tinted.map);
+    expect(wall.roughness).toBe(0.5);
+    surfaceMeanFactor('wall', brick).forEach((mean, i) => {
+      expect(wall.color.toArray()[i]).toBeCloseTo((tinted.color.toArray()[i] as number) / mean, 6);
+    });
+    const glass = set.generatedMaterialFor('window', grid) as THREE.MeshPhysicalMaterial;
+    expect(pane.map).toBe(glass.map);
+    expect(pane.vertexColors).toBe(true);
+    surfaceMeanFactor('window', grid).forEach((mean, i) => {
+      expect(pane.color.toArray()[i]).toBeCloseTo((glass.color.toArray()[i] as number) / mean, 6);
+    });
+    // Each variant's upgrade was built before it changed on screen.
+    expect(prepareChange).toHaveBeenCalledWith(wall, expect.anything());
+    expect(prepareChange).toHaveBeenCalledWith(pane, expect.anything());
     set.dispose();
   });
 

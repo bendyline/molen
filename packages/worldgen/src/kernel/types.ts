@@ -80,6 +80,15 @@ export interface PlacementSet {
   count: number;
   /** `PLACEMENT_STRIDE` floats per instance; x/z local meters, y absolute, yaw in radians. */
   data: Float32Array;
+  /**
+   * Per instance, its width at the next finer detail tier as a share of its width here (at most
+   * 1; its height takes the square root): a coarser tier thins its stands and widens the crowns
+   * it keeps to hold their cover (`ScatterLod.coverGrowth`), and the finer tier that replaces it
+   * widens them less. A host can ease each plant to that size as the batch nears its handover,
+   * so a crown the finer batch keeps does not shrink as it changes hands. Absent when none
+   * widens.
+   */
+  finer?: Float32Array;
 }
 
 /**

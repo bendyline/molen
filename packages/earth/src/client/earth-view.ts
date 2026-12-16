@@ -141,6 +141,7 @@ import {
   sampleTerrainTunnel,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRailFootprint,
   setTerrainPavementRain,
   setTerrainWaterTime,
   type TerrainPyramidBudget,
@@ -2878,6 +2879,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         : undefined;
     const ambientBudget = () =>
       (automatic ? tier : earthPerformanceTier(earthQualityLevel(quality()))).ambient;
+    /** How near parked cars take their full model: as far as traffic does, and curbs nearer. */
+    const parkedModelReach = (): { parked?: number; crowd?: number } => {
+      const budget = ambientBudget();
+      return {
+        ...(budget.detailedCarReach !== undefined ? { parked: budget.detailedCarReach } : {}),
+        ...(budget.curbCarReach !== undefined ? { crowd: budget.curbCarReach } : {}),
+      };
+    };
     const environment = { groundHeight };
 
     const createStack = async (
@@ -3529,6 +3538,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
               })
             : undefined;
         if (vehicles !== undefined) parts.push(() => vehicles.dispose());
+        vehicles?.setModelReach(parkedModelReach());
         const trains =
           rail !== undefined && vehicles !== undefined && content?.types !== undefined
             ? new EarthTrains({ vehicles, rail, types: content.types })
@@ -6469,6 +6479,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
           current?.ambient?.setBudget(ambientBudget());
           current?.wildlife?.setBudget(ambientBudget());
           current?.harbors?.setBudget(ambientBudget());
+          current?.vehicles?.setModelReach(parkedModelReach());
+          // Rails in 3D as far as the level draws them (the shared material: every stack's).
+          setTerrainPavementRailFootprint(pavementMaterial, tier.railFootprint);
         },
         () => {
           if (live()) renderer.setShadowQuality(shadowQuality());

@@ -11,6 +11,7 @@ import {
   isTerrainGroundMaterial,
   setTerrainGroundOrigin,
   setTerrainGroundSnow,
+  setTerrainPavementRailFootprint,
   setTerrainPavementRain,
   terrainGroundTurfColor,
 } from '../src/ground-material';
@@ -44,6 +45,31 @@ describe('terrain ground variation', () => {
     expect(road.version).toBe(version);
     tile.dispose();
     road.dispose();
+  });
+
+  it('keeps 3D rails to the footprint a host sets, without rebuilding pavement', () => {
+    const road = createTerrainPavementMaterial();
+    const tile = cloneTerrainGroundMaterial(road);
+    const shader = compile(tile);
+    const footprint = shader.uniforms.terrainRailFootprint;
+    expect(footprint?.value).toBe(0.05);
+    expect(shader.fragmentShader).toContain('terrainRailFootprint - aaAcross');
+    const version = road.version;
+    setTerrainPavementRailFootprint(road, 0.08);
+    expect(footprint?.value).toBe(0.08);
+    expect(road.version).toBe(version);
+    expect(() => setTerrainPavementRailFootprint(road, 0)).toThrow(/positive/);
+    expect(() => setTerrainPavementRailFootprint(createTerrainGroundMaterial(), 0.08)).toThrow(
+      /pavement/,
+    );
+    tile.dispose();
+    road.dispose();
+  });
+
+  it('fades paint by the pixel across its stroke, not the pixel at its longest', () => {
+    const shader = compile(createTerrainPavementMaterial());
+    expect(shader.fragmentShader).toContain('length(vec2(dFdx(across), dFdy(across)))');
+    expect(shader.fragmentShader).toContain('width / max(strokePixel, 0.0001)');
   });
 
   it('adds world-space variation to the WebGL vertex-color ground', () => {

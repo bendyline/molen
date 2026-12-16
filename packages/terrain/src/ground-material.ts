@@ -283,6 +283,8 @@ interface TerrainGroundState {
   snow: { value: THREE.Vector4 };
   wetness?: { value: number };
   wetnessAt?: number;
+  /** Pavement only: meters a pixel may span across a rail in 3D (`setTerrainPavementRailFootprint`). */
+  railFootprint?: { value: number };
   /** The host's plant reach (full, radius, shrink, 1), or all zero: `setTerrainGroundCrownReach`. */
   crownReach?: { value: THREE.Vector4 };
 }
@@ -1337,7 +1339,8 @@ const STONE = 0.03125;
 const STONE_LIGHT = 0.28;
 const STONE_DARK = 0.22;
 /** Meters a pixel spans across a rail in 3D past which it drops out (its 72 mm head then under
- * about a pixel and a half), and a polished head's finish. */
+ * about a pixel and a half), by default (`setTerrainPavementRailFootprint`), and a polished
+ * head's finish. */
 const RAIL_FOOTPRINT = 0.05;
 const RAIL_SHEEN = { roughness: 0.3, metalness: 0.55 };
 /** `TERRAIN_PAINT_ON_PARKING` (linear-features.ts), kept here so the shaders stay standalone. */
@@ -1356,6 +1359,7 @@ const CREEP_TUFT = 0.35;
  */
 const PAVEMENT_GLSL = /* glsl */ `
   varying vec4 vSurfaceDetail;
+  uniform float terrainRailFootprint;
   ${TERRAIN_TRACK_GLSL}
 
   // A periodic line across a band coordinate, antialiased and faded once it is sub-pixel.
@@ -1433,6 +1437,12 @@ const PAVEMENT_GLSL = /* glsl */ `
     vec3 beneath = pow((beneathSrgb + 0.055) / 1.055, vec3(2.4));
     float aa = max(fwidth(along), 0.0001);
     float aaAcross = max(fwidth(across), 0.0001);
+    // How far a pixel reaches across a stroke of paint, for its fade below: lines drawn along a
+    // band (lane, edge and centre lines, bay lines) carry their across coordinate, whose screen
+    // gradient is that reach. Paint laid as polygons (arrows, symbols) carries none, and takes
+    // the pixel's footprint.
+    float acrossPixel = length(vec2(dFdx(across), dFdy(across)));
+    float strokePixel = acrossPixel > 0.0 ? acrossPixel : footprint;
     // Asphalt: aggregate and patchy wear, polished wheel tracks, an oil line down each lane and
     // the odd darker repaired section, all fading to the plain swatch with distance.
     float wear = isRoad * step(0.5, lane) * mid;
@@ -1489,9 +1499,12 @@ const PAVEMENT_GLSL = /* glsl */ `
       (0.97 + grain * 0.08);
     // A 12 cm line must not remain a bright pixel-wide stripe at airplane altitude. Narrower than
     // a pixel it fades into the surface it lies on, shaded as that asphalt is: rows of bays faded
-    // to one darker grey broke into dashes that beat into moiré across a parking lot.
+    // to one darker grey broke into dashes that beat into moiré across a parking lot. Narrower
+    // measured across the stroke: the footprint is the pixel's longest reach, which on a road
+    // seen from a driver's seat runs along it, ten and more times the reach across. Measured by
+    // it, the lane lines ahead of a car faded out 20 to 40 m away, while drawn some pixels wide.
     paint = mix(beneath / max(base, vec3(0.001)) * asphalt, paint,
-      smoothstep(0.25, 1.25, width / max(footprint, 0.0001)));
+      smoothstep(0.25, 1.25, width / max(strokePixel, 0.0001)));
     float loose = 1.0 + grain * 0.35 + blotch * 0.2;
     float plain = 1.0 + blotch * 0.08;
     float isPlain = 1.0 - clamp(isAsphalt + isConcrete + isPaint + isPlaza + isLoose, 0.0, 1.0);
@@ -1648,7 +1661,7 @@ const PAVEMENT_GLSL = /* glsl */ `
       mix(vec3(1.0), ${glslVec3(VERGE)}, grime), terrainGroundStrength);
     // A rail in 3D drops out where its 72 mm head would be under about a pixel and a half, measured
     // across its face (its band coordinate): the track's drawn rails lie beneath it.
-    return vec4(factor, mix(edge - fray, ${RAIL_FOOTPRINT.toFixed(3)} - aaAcross, isRail));
+    return vec4(factor, mix(edge - fray, terrainRailFootprint - aaAcross, isRail));
   }
 
   // Share of a band that snow lying on it covers, by kind (see SNOW_ROAD): ploughed carriageways
@@ -1689,6 +1702,7 @@ export function createTerrainPavementMaterial(
     snow: { value: noSnow() },
   };
   state.wetness = { value: 0 };
+  state.railFootprint = { value: RAIL_FOOTPRINT };
   const material = new THREE.MeshStandardMaterial(pavementParameters(options));
   material.name = 'terrain-pavement';
   material.onBeforeCompile = (shader, renderer): void => {
@@ -1700,6 +1714,7 @@ export function createTerrainPavementMaterial(
       terrainGroundNoiseMap: { value: groundNoiseLattice() },
       terrainGroundSnow: state.snow,
       terrainWetness: state.wetness,
+      terrainRailFootprint: state.railFootprint,
     });
     shader.vertexShader = `
       attribute vec4 surfaceDetail;
@@ -1813,6 +1828,7 @@ export async function createTerrainPavementMaterialAsync(
   const origin = uniform(new THREE.Vector2()).setName('terrainGroundOrigin');
   const amount = uniform(strength(options)).setName('terrainGroundStrength');
   const snow = uniform(noSnow()).setName('terrainGroundSnow');
+  const railFootprint = uniform(RAIL_FOOTPRINT).setName('terrainRailFootprint');
   const detail = varying(attribute('surfaceDetail', 'vec4')).toVar() as unknown as Node<'vec4'>;
   const p = positionWorld.xz.add(origin).toVar() as unknown as V2;
   const base = vertexColor().rgb;
@@ -1834,6 +1850,14 @@ export async function createTerrainPavementMaterialAsync(
     const footprint = max(max(dFdx(p).length(), dFdy(p).length()), 0.0001).toVar();
     const aa = max(fwidth(along), 0.0001).toVar() as unknown as F;
     const aaAcross = max(fwidth(across), 0.0001).toVar() as unknown as F;
+    // How far a pixel reaches across a stroke of paint, for its fade (see the GLSL above).
+    const bandCoordinates = detail.xy as unknown as V2;
+    const acrossPixel = vec2(dFdx(bandCoordinates).y, dFdy(bandCoordinates).y)
+      .length()
+      .toVar() as unknown as F;
+    const strokePixel = tsl
+      .select(acrossPixel.greaterThan(0), acrossPixel, footprint)
+      .toVar() as unknown as F;
     const close = smoothstep(0.25, 0.6, footprint.div(0.25)).oneMinus().toVar();
     const near = smoothstep(0.25, 0.6, footprint.div(1)).oneMinus().toVar();
     const mid = smoothstep(0.25, 0.6, footprint.div(4)).oneMinus().toVar();
@@ -2033,11 +2057,12 @@ export async function createTerrainPavementMaterialAsync(
     const wornPaint = mix(vec3(1), vec3(0.032, 0.036, 0.04).div(max(base, vec3(0.001))), worn).mul(
       grain.mul(0.08).add(0.97),
     );
-    // Narrower than a pixel, paint fades into the surface it lies on (see the GLSL above).
+    // Narrower than a pixel across its stroke, paint fades into the surface it lies on (see the
+    // GLSL above).
     const paint = mix(
       beneath.div(max(base, vec3(0.001))).mul(asphalt),
       wornPaint,
-      smoothstep(0.25, 1.25, width.div(max(footprint, 0.0001))),
+      smoothstep(0.25, 1.25, width.div(max(strokePixel, 0.0001))),
     );
     const loose = grain.mul(0.35).add(blotch.mul(0.2)).add(1);
     const plain = blotch.mul(0.08).add(1);
@@ -2331,7 +2356,7 @@ export async function createTerrainPavementMaterialAsync(
     // A rail in 3D drops out where it would be thinner than a pixel or two (see the GLSL).
     const margin = mix(
       edge.sub(fray),
-      aaAcross.negate().add(RAIL_FOOTPRINT),
+      aaAcross.negate().add(railFootprint),
       isRail,
     ).toVar() as unknown as F;
     return vec4(factor, margin.div(max(fwidth(margin), 0.0001)));
@@ -2393,7 +2418,7 @@ export async function createTerrainPavementMaterialAsync(
   const rough = mix(float(material.roughness), 0.16, uncovered.mul(uncovered));
   material.roughnessNode = mix(rough, RAIL_SHEEN.roughness, sheen);
   material.metalnessNode = mix(float(material.metalness), RAIL_SHEEN.metalness, sheen);
-  states.set(material, { origin, strength: amount, snow, wetness });
+  states.set(material, { origin, strength: amount, snow, wetness, railFootprint });
   return material;
 }
 
@@ -2505,6 +2530,21 @@ export function setTerrainPavementRain(
   const remaining = elapsed < 0 ? 0 : Math.exp(-elapsed / (target > before ? 2 : 24));
   const next = target + (before - target) * remaining;
   state.wetness.value = Math.abs(next - target) < 0.001 ? target : next;
+}
+
+/**
+ * Meters a pixel may span across a rail drawn in 3D (`TERRAIN_RAIL_MESHES.rails`) before it drops
+ * out, leaving the rails the track's ballast band draws (default 0.05: the 72 mm head about a
+ * pixel and a half wide). Larger keeps the 3D rails, with their polished heads, farther from the
+ * camera: at 0.08 the head is drawn to about nine tenths of a pixel, which multisampling holds
+ * steady. On a pavement material; clones share it. Changing it never rebuilds a shader.
+ */
+export function setTerrainPavementRailFootprint(material: THREE.Material, meters: number): void {
+  const state = states.get(material);
+  if (!state?.railFootprint) throw new Error('expected a terrain pavement material');
+  if (!Number.isFinite(meters) || meters <= 0)
+    throw new RangeError('Rail footprint must be finite and positive');
+  state.railFootprint.value = meters;
 }
 
 /** How far from the camera a host draws the plants on the painted crowns; see below. */

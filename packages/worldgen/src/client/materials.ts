@@ -3,7 +3,7 @@
 import type { MaterialResolver } from '@bendyline/molen-client';
 import { enableSnowCover } from '@bendyline/molen-client/snow';
 import * as THREE from 'three';
-import { TEXTURED_SURFACE_MEAN } from '../kernel/distant-look';
+import { surfaceMeanFactor, TEXTURED_SURFACE_MEAN } from '../kernel/distant-look';
 import { WINDOW_GLASS } from '../kernel/recipe';
 import { SRGB_TO_LINEAR_BYTE } from '../kernel/schema-common';
 import type { MaterialSlot } from '../kernel/types';
@@ -49,37 +49,54 @@ export function createVertexColorMaterialSet(
     /** Adds detail to each material it creates, e.g. `createBuildingWeatheringAsync`. */
     decorate?: BuildingMaterialDecorator;
   } = {},
-): WorldgenMaterialSet {
+): WorldgenMaterialSet & Required<Pick<WorldgenMaterialSet, 'meanColoredMaterialFor'>> {
   const materials = new Map<MaterialSlot, THREE.MeshStandardMaterial>();
+  // Colored 1: their vertex colors carry each surface's mean already (`meanColoredMaterialFor`).
+  const meanColored = new Map<MaterialSlot, THREE.MeshStandardMaterial>();
+  const create = (slot: MaterialSlot, mean: number | undefined, name: string) => {
+    const material = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: SLOT_ROUGHNESS[slot],
+      metalness: slot === 'window' ? 0.1 : 0,
+    });
+    if (mean !== undefined) material.color.setScalar(mean);
+    material.name = name;
+    options.decorate?.(material, slot);
+    // Lying snow settles on roofs, ledges and sills (whatever faces the sky), not on glass.
+    if (slot !== 'window') enableSnowCover(material);
+    return material;
+  };
   return {
     materialFor(slot: MaterialSlot): THREE.Material {
       let material = materials.get(slot);
       if (material === undefined) {
-        material = new THREE.MeshStandardMaterial({
-          vertexColors: true,
-          roughness: SLOT_ROUGHNESS[slot],
-          metalness: slot === 'window' ? 0.1 : 0,
-        });
         // Glass carries its tone for a surface this bright wherever it is drawn flat (see
         // `WINDOW_GLASS`), so a pane is the same at every level.
         const mean = slot === 'window' ? TEXTURED_SURFACE_MEAN : options.surfaceMean;
-        if (mean !== undefined) material.color.setScalar(mean);
-        material.name = `worldgen:${slot}`;
-        options.decorate?.(material, slot);
-        // Lying snow settles on roofs, ledges and sills (whatever faces the sky), not on glass.
-        if (slot !== 'window') enableSnowCover(material);
+        material = create(slot, mean, `worldgen:${slot}`);
         materials.set(slot, material);
       }
       return material;
     },
+    meanColoredMaterialFor(slot: MaterialSlot): THREE.Material {
+      let material = meanColored.get(slot);
+      if (material === undefined) {
+        material = create(slot, undefined, `worldgen:${slot}:mean`);
+        meanColored.set(slot, material);
+      }
+      return material;
+    },
     dispose(): void {
-      for (const material of materials.values()) material.dispose();
+      for (const material of [...materials.values(), ...meanColored.values()]) material.dispose();
       materials.clear();
+      meanColored.clear();
     },
   };
 }
 
 export interface ResolvedMaterialSet extends WorldgenMaterialSet {
+  generatedMaterialFor(slot: MaterialSlot, materialRef: string): THREE.Material;
+  meanColoredMaterialFor(slot: MaterialSlot, materialRef: string): THREE.Material;
   /**
    * Bake and cache doc-backed references (`matgraph:`/`pixelgrid:`) before rendering; a batch
    * rendered earlier keeps the flat slot material unless progressive materials are enabled.
@@ -174,6 +191,43 @@ export function createResolvedMaterialSet(
     target.color.multiply(new THREE.Color(...GLASS_TINT_SCALE));
     target.needsUpdate = true;
   };
+  // Geometry whose vertex colors carry each surface's mean (prepared building cells) draws these:
+  // its group's generated material, textures divided by their mean and anything drawn flat at
+  // 1 (see `meanColoredMaterialFor`). Kept in step with that material as its texture bakes.
+  const meanColored = new Map<
+    string,
+    { material: THREE.Material; slot: MaterialSlot; ref: string }
+  >();
+  /** Color `target` (a copy of its generated material) for mean-colored vertices. */
+  const byMean = (
+    target: THREE.Material,
+    slot: MaterialSlot,
+    ref: string,
+    textured: boolean,
+  ): void => {
+    const color = (target as THREE.MeshStandardMaterial).color;
+    if (color === undefined) return;
+    if (textured) {
+      const mean = surfaceMeanFactor(slot, ref);
+      color.setRGB(color.r / mean[0], color.g / mean[1], color.b / mean[2]);
+    } else color.setScalar(1);
+    target.needsUpdate = true;
+  };
+  const meanColoredCopy = (
+    base: THREE.Material,
+    slot: MaterialSlot,
+    ref: string,
+    textured: boolean,
+  ): THREE.Material => {
+    const material = new (base.constructor as new () => THREE.Material)();
+    material.copy(base);
+    material.name = `${base.name}:mean`;
+    // Its own hooks: copies carry userData but not shader hooks (glass takes none).
+    options.decorate?.(material as THREE.MeshStandardMaterial, slot);
+    if (slot !== 'window') enableSnowCover(material);
+    byMean(material, slot, ref, textured);
+    return material;
+  };
 
   async function prepareOne(ref: string): Promise<void> {
     if (baking >= limit) await new Promise<void>((resolve) => waiters.push(resolve));
@@ -262,11 +316,21 @@ export function createResolvedMaterialSet(
           upgrades.add(glassUpgrade);
           builds.push(options.prepareChange(window, glassUpgrade));
         }
+        let tintUpgrade: THREE.MeshPhysicalMaterial | undefined;
         if (tint !== undefined) {
-          const tintUpgrade = new THREE.MeshPhysicalMaterial();
+          tintUpgrade = new THREE.MeshPhysicalMaterial();
           tinted(tintUpgrade, upgrade);
           upgrades.add(tintUpgrade);
           builds.push(options.prepareChange(tint, tintUpgrade));
+        }
+        for (const entry of meanColored.values()) {
+          if (entry.ref !== ref) continue;
+          const upgraded = entry.slot === 'window' ? tintUpgrade : upgrade;
+          if (upgraded === undefined || upgraded.constructor !== entry.material.constructor)
+            continue;
+          const variant = meanColoredCopy(upgraded, entry.slot, ref, true);
+          upgrades.add(variant);
+          builds.push(options.prepareChange(entry.material, variant));
         }
         await Promise.all(builds);
         if (disposed) {
@@ -288,6 +352,18 @@ export function createResolvedMaterialSet(
       if (buildingGlass !== undefined) {
         tinted(buildingGlass, material);
         buildingGlass.name = `worldgen:${ref}:tinted-glass`;
+      }
+      for (const entry of meanColored.values()) {
+        if (entry.ref !== ref) continue;
+        const base = set.generatedMaterialFor(entry.slot, ref);
+        // A batch drawn before a set without progressive materials baked keeps its flat one.
+        if (base.constructor !== entry.material.constructor) continue;
+        const { material: variant } = entry;
+        const name = variant.name;
+        variant.copy(base);
+        variant.name = name;
+        if (entry.slot !== 'window') enableSnowCover(variant);
+        byMean(variant, entry.slot, ref, true);
       }
     } catch (error) {
       if (!disposed) failures.set(ref, (error as Error).message);
@@ -371,10 +447,22 @@ export function createResolvedMaterialSet(
       }
       return window;
     },
+    meanColoredMaterialFor(slot: MaterialSlot, ref: string): THREE.Material {
+      if (ref.startsWith('palette:') || disposed) return flat.meanColoredMaterialFor(slot, ref);
+      const key = `${slot}\n${ref}`;
+      let entry = meanColored.get(key);
+      if (entry === undefined) {
+        const base = set.generatedMaterialFor(slot, ref);
+        entry = { material: meanColoredCopy(base, slot, ref, prepared.has(ref)), slot, ref };
+        meanColored.set(key, entry);
+      }
+      return entry.material;
+    },
     dispose(): void {
       if (disposed) return;
       disposed = true;
       for (const material of new Set([
+        ...[...meanColored.values()].map((entry) => entry.material),
         ...prepared.values(),
         ...placeholders.values(),
         ...glass.values(),
@@ -383,6 +471,7 @@ export function createResolvedMaterialSet(
       ]))
         material.dispose();
       upgrades.clear();
+      meanColored.clear();
       prepared.clear();
       placeholders.clear();
       glass.clear();

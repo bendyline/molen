@@ -196,4 +196,35 @@ describe('vehicle detail residency', () => {
     expect(detail.cacheStats()).toMatchObject({ active: 1, idle: 1 });
     detail.dispose();
   });
+  it('takes models within the range it is given, and keeps them to its far edge', async () => {
+    const detail = new VehicleDetail({
+      parent: new THREE.Group(),
+      models: { vehicle: () => data, load: async () => model() },
+    });
+    const at = (distance: number) => [{ ...candidate(0), type: 'type0', distance }];
+    // 80 m is past the default 45 m: the car stays a proxy.
+    detail.select(at(80), () => true);
+    await flush();
+    detail.select(at(80), () => true);
+    await flush();
+    expect(detail.has('car0')).toBe(false);
+    expect(detail.reach).toBe(65);
+    detail.setRange(100, 145);
+    expect(detail.reach).toBe(145);
+    detail.select(at(80), () => true);
+    await flush();
+    detail.select(at(80), () => true);
+    await flush();
+    expect(detail.has('car0')).toBe(true);
+    // Held past `near` up to `far`, then given back.
+    detail.select(at(140), () => true);
+    expect(detail.has('car0')).toBe(true);
+    detail.select(at(150), () => true);
+    expect(detail.has('car0')).toBe(false);
+    // `far` is never nearer than `near`.
+    detail.setRange(50, 20);
+    expect(detail.reach).toBe(50);
+    expect(() => detail.setRange(Number.NaN, 10)).toThrow(/finite/);
+    detail.dispose();
+  });
 });
