@@ -98,7 +98,12 @@ describe('LaneFollower', () => {
       const sign = side === 'right' ? 1 : -1;
       expect((curb?.offset ?? 0) * sign).toBeGreaterThan((nearest?.offset ?? 0) * sign + 2);
       // The step says which way its lane runs at the aim.
-      const step = new LaneFollower(net, { class: 'road', lanes: 'curb' }).step(-200, 0, 1 / 30, [1, 0]);
+      const step = new LaneFollower(net, { class: 'road', lanes: 'curb' }).step(
+        -200,
+        0,
+        1 / 30,
+        [1, 0],
+      );
       expect(step?.tx).toBeCloseTo(1, 3);
       expect(step?.tz).toBeCloseTo(0, 3);
     }

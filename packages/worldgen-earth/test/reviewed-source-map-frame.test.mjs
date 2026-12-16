@@ -221,7 +221,10 @@ describe('reviewed source-local geographic frame', () => {
         uncertaintyDegrees: 20,
         basis:
           'North-northeast projecting canopy and parallel steps inspected in an open-licence orthophoto and operator photographs; image parallax limits precision.',
-        referencePages: ['https://apmf.mg/review-reference', 'https://www.openstreetmap.org/node/5316362054'],
+        referencePages: [
+          'https://apmf.mg/review-reference',
+          'https://www.openstreetmap.org/node/5316362054',
+        ],
       },
     };
     const check = (e) => {
