@@ -122,6 +122,23 @@ export interface DriveAutopilotCar {
   z: number;
   heading: number;
   speed: number;
+  /** Its width, meters (default a car's). */
+  width?: number;
+  /**
+   * A cycle (a bicycle, a scooter): it keeps to the curb lane and rides by the kerb inside it,
+   * aims farther ahead and eases its steering. A ridden cycle balances by steering, and the car's
+   * brisk steering at the lane's middle set its handlebar weaving and kept it in whatever lane it
+   * started beside, the overtaking lane included.
+   */
+  cycle?: boolean;
+}
+
+/** The body the autopilot drives, from a vehicle's spec: its width, and whether it is a cycle. */
+export function driveAutopilotBody(
+  spec: { width: number; cycle?: unknown } | undefined,
+): Pick<DriveAutopilotCar, 'width' | 'cycle'> {
+  if (spec === undefined) return {};
+  return spec.cycle !== undefined ? { width: spec.width, cycle: true } : { width: spec.width };
 }
 
 /** The speed a drive holds by default, m/s (about 40 km/h). */
@@ -139,10 +156,21 @@ export type DriveAutopilotTraffic = (near: number, far: number) => boolean;
 /** Meters ahead of its front the car stops for, slows to a crawl for, and eases off for. */
 const STOP_GAP = 7;
 const CRAWL_GAP = 14;
+/** A cycle's aim, meters ahead along its lane, at least. */
+const CYCLE_AIM_AHEAD = 16;
+/** A cycle's steering: the aim angle that is full steering, radians, and the easing, seconds. */
+const CYCLE_FULL_LOCK = 0.8;
+const CYCLE_STEER_EASE = 0.45;
+/** Room a cycle leaves between itself and the lane's kerb-side edge, meters. */
+const CYCLE_KERB_ROOM = 0.45;
 
 export class DriveAutopilot {
   private network: TransportNetwork | undefined;
   private follower: LaneFollower | undefined;
+  /** Whether the follower was made for a cycle. */
+  private cycle = false;
+  /** A cycle's eased steering. */
+  private steer = 0;
   /** The speed to hold, m/s. */
   speed: number = DRIVE_AUTOPILOT_SPEED;
 
@@ -150,6 +178,28 @@ export class DriveAutopilot {
   reset(): void {
     this.follower = undefined;
     this.network = undefined;
+    this.steer = 0;
+  }
+
+  /**
+   * Where a cycle aims: the point on its lane moved toward the kerb (right of travel where traffic
+   * keeps right), as far as the lane leaves room beside a body `width` wide.
+   */
+  private kerbside(
+    network: TransportNetwork,
+    step: { lane: string; x: number; z: number; tx: number; tz: number },
+    width: number,
+  ): [number, number] {
+    const lane = network.lane(step.lane);
+    const edge = lane !== undefined ? network.edge(lane.edge) : undefined;
+    if (lane === undefined || edge === undefined) return [step.x, step.z];
+    let roads = 0;
+    for (const id of edge.lanes) if (network.lane(id)?.class === lane.class) roads++;
+    const laneWidth = Math.max(2.6, Math.min(4, edge.width / Math.max(1, roads)));
+    const shift = Math.max(0, Math.min(1.4, laneWidth / 2 - width / 2 - CYCLE_KERB_ROOM));
+    const side = edge.drivingSide === 'left' ? -1 : 1;
+    // Right of travel (tx, tz) is (−tz, tx).
+    return [step.x - step.tz * shift * side, step.z + step.tx * shift * side];
   }
 
   /** One frame of driving: see the file comment. */
@@ -159,22 +209,38 @@ export class DriveAutopilot {
     dt: number,
     traffic?: DriveAutopilotTraffic,
   ): DriveAutopilotInput {
-    if (network !== this.network) {
+    const cycle = car.cycle === true;
+    if (network !== this.network || cycle !== this.cycle) {
       this.network = network;
+      this.cycle = cycle;
+      this.steer = 0;
       this.follower =
         network !== undefined
-          ? new LaneFollower(network, { class: 'road', prefer: 'straight', lookAhead: AIM_AHEAD })
+          ? new LaneFollower(network, {
+              class: 'road',
+              prefer: 'straight',
+              lookAhead: cycle ? CYCLE_AIM_AHEAD : AIM_AHEAD,
+              ...(cycle ? { lanes: 'curb' as const } : {}),
+            })
           : undefined;
     }
     const forward: [number, number] = [Math.sin(car.heading), -Math.cos(car.heading)];
     const step = this.follower?.step(car.x, car.z, dt, forward);
-    if (step === undefined) return { throttle: 0, steering: 0, brake: true, driving: false };
+    if (step === undefined || network === undefined)
+      return { throttle: 0, steering: 0, brake: true, driving: false };
     // The aim point, as seen from the car: ahead and to its right.
-    const ax = step.x - car.x;
-    const az = step.z - car.z;
+    const [aimX, aimZ] = cycle ? this.kerbside(network, step, car.width ?? 0.7) : [step.x, step.z];
+    const ax = aimX - car.x;
+    const az = aimZ - car.z;
     const right: [number, number] = [Math.cos(car.heading), Math.sin(car.heading)];
     const angle = Math.atan2(ax * right[0] + az * right[1], ax * forward[0] + az * forward[1]);
-    const steering = Math.max(-1, Math.min(1, angle / FULL_LOCK));
+    let steering = Math.max(-1, Math.min(1, angle / (cycle ? CYCLE_FULL_LOCK : FULL_LOCK)));
+    if (cycle) {
+      // Eased: a cycle turns by leaning, and a steering that answered every wobble of the aim
+      // made the rider weave.
+      this.steer += (steering - this.steer) * (1 - Math.exp(-Math.max(0, dt) / CYCLE_STEER_EASE));
+      steering = this.steer;
+    }
     // Slower through a turn: at full lock, about a third of the speed.
     let target = this.speed * Math.max(0.35, 1 - Math.abs(angle) * 1.2);
     // Behind traffic: stopped close up, at a crawl a little farther, easing off within the

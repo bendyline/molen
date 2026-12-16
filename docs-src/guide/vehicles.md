@@ -878,8 +878,10 @@ The driven vehicle casts its sun shadow from a map of its own, which travels wit
 on foot) to `renderer.setShadowSubject` each frame. The sun's main map is fixed to the ground, and
 a car at speed lands on different texels of it every frame, so its shadow on the road changed
 shape as it drove; from its own map the shadow holds still, in the chase view and in the cabin.
-See [the sky guide](sky.md) for the map itself. WebGL only: `setShadowSubject` returns false on
-WebGPU, and the rule below applies there instead.
+`EarthVehicles.subjectOf(id, riders)` is any vehicle's subject with bodies drawn elsewhere that
+sit on it (a cycle's rider), cast into its map too. See [the sky guide](sky.md) for the map
+itself. WebGL only: `setShadowSubject` returns false on WebGPU, and the rule below applies there
+instead.
 
 Without that map, while the view is from a vehicle's own seat (the cockpit view), hosts pass
 `renderer.shadowTexelSize` to that vehicle's `visual.updateShadows(texel)` each frame, and

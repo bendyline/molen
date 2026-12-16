@@ -1,9 +1,5 @@
 import type { AmbientOccupant } from '@bendyline/molen-ambient/kernel';
-import {
-  measureShadowSubject,
-  readModelSignals,
-  type ShadowSubject,
-} from '@bendyline/molen-client';
+import { readModelSignals, type ShadowSubject } from '@bendyline/molen-client';
 import type { ConsoleVehicleSubject } from '@bendyline/molen-client/console';
 import { WalkCollision } from '@bendyline/molen-client/navigation';
 import {
@@ -99,6 +95,7 @@ import { EarthMapScreen, type EarthMovingMap } from './moving-map';
 import { gradedSupport } from './pavement-edges';
 import type { EarthPlates } from './plates';
 import { type SailState, SailTrimmer, type SailTrimTarget, sailTrimTarget } from './sail-trim';
+import { ShadowSubjects } from './shadow-subjects';
 import type { StrikeOutline } from './strikes';
 import { EARTH_WATER_CONDITIONS, type EarthWalkerWater, EarthWater, shownUnder } from './water';
 
@@ -501,7 +498,7 @@ export class EarthVehicles {
    * vehicle casts from a map of its own ({@link shadowSubject}).
    */
   shadowTexel: number | undefined = undefined;
-  private readonly shadowSubjects = new WeakMap<VehicleVisual, ShadowSubject>();
+  private readonly shadowSubjects = new ShadowSubjects<VehicleVisual>();
   /** The driven vehicle's speedometer for a host canvas, kept while the vehicle and units stay. */
   private speedometer:
     | { visual: VehicleVisual; unit: SpeedometerUnit; views: SpeedometerView[] }
@@ -816,14 +813,19 @@ export class EarthVehicles {
    */
   get shadowSubject(): ShadowSubject | undefined {
     const id = this.mountedId;
-    const visual = id === undefined ? undefined : this.active.get(id);
-    if (visual === undefined) return undefined;
-    let subject = this.shadowSubjects.get(visual);
-    if (subject === undefined) {
-      subject = measureShadowSubject(visual.object);
-      this.shadowSubjects.set(visual, subject);
-    }
-    return subject;
+    return id === undefined ? undefined : this.subjectOf(id);
+  }
+  /**
+   * Vehicle `id`'s model as a shadow subject (see {@link shadowSubject}), with `riders`: bodies
+   * drawn elsewhere that sit on it, such as the figure riding a bicycle, measured with it and cast
+   * into its map too. `undefined` while it has no model. A playback gives the vehicle the player
+   * rides its map this way, as the live view gives the driven one.
+   */
+  subjectOf(id: string, riders?: readonly THREE.Object3D[]): ShadowSubject | undefined {
+    const visual = this.active.get(id);
+    return visual === undefined
+      ? undefined
+      : this.shadowSubjects.get(visual, visual.object, riders);
   }
   /** Drive a local water surface from the mounted boat's simulation pose. */
   disturbWater(wakes: { disturb(x: number, z: number, strength: number): void }): void {

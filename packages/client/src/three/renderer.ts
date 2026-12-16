@@ -703,9 +703,10 @@ export class Renderer {
    * went. The subject map travels with the subject and holds nothing else, at about 5 mm a texel
    * around a car and 13 mm around a helicopter (up to 2048 texels across for a larger subject,
    * where the main map has as many), so its shadow keeps its shape on the ground and on itself.
-   * Everything under `subject.object` that casts shadows casts into it instead of the main map,
-   * see-through glass excepted; measure the subject once with `measureShadowSubject`. Call when
-   * the subject changes, or every frame.
+   * Everything under `subject.object` and its `riders` (a figure on a bicycle, drawn by a figure
+   * renderer of its own) that casts shadows casts into it instead of the main map, see-through
+   * glass excepted; measure the subject once with `measureShadowSubject(object, riders)`. Call
+   * when the subject changes, or every frame.
    *
    * Returns whether the subject has its own map: WebGL. False on WebGPU, where it goes on
    * casting into the main map.

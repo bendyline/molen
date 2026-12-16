@@ -194,6 +194,17 @@ export class AmbientFigures {
     return this.active.size;
   }
 
+  /**
+   * Walker `id`'s body as drawn now: its root under `group`, or `undefined` while it has none on
+   * show (beyond the budget's radius, hidden, or its shaders still building). For a host that
+   * gives it a sun shadow map of its own, as a shadow subject's rider (`Renderer.setShadowSubject`).
+   * A change of detail or look swaps the root: read it each frame.
+   */
+  bodyOf(id: string): THREE.Object3D | undefined {
+    const root = this.active.get(id)?.mesh.root;
+    return root?.visible === true ? root : undefined;
+  }
+
   private tierFor(distance: number, current: FigureTier | undefined): FigureTier | undefined {
     const r = this.budget.radius;
     const h = current === undefined ? 1 : 1.1;

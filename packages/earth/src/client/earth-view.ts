@@ -47,6 +47,7 @@ import {
   type ReflectionSubject,
   type RendererBackendPreference,
   resolveLens,
+  type ShadowSubject,
 } from '@bendyline/molen-client';
 import {
   type AircraftCameraPose,
@@ -233,7 +234,7 @@ import {
 import { type EarthCredit, earthCredits, regionalEarthAttribution } from './attribution';
 import { createEarthAudio, type EarthAudio, type EarthAudioOptions } from './audio';
 import { EarthAudioTerrain, type EarthAudioTerrainSample } from './audio-terrain';
-import { BoatAutopilot, DriveAutopilot, WalkAutopilot } from './autopilot';
+import { BoatAutopilot, DriveAutopilot, driveAutopilotBody, WalkAutopilot } from './autopilot';
 import { type EarthAvatarFrame, figureSwimDepth, seatedPose } from './avatar';
 import { type EarthBuildingSearchSource, findEarthBuildings } from './building-search';
 import {
@@ -358,7 +359,7 @@ import {
   earthRegionalLook,
 } from './regional-ground';
 import { createRegionalWaterTint } from './regional-water';
-import { earthClipRidden } from './replay-subject';
+import { EARTH_CLIP_PLAYER, earthClipRidden } from './replay-subject';
 import {
   type EarthResourceReport,
   earthResourceReport,
@@ -374,6 +375,7 @@ import {
 import { createEarthRoadAlignments } from './road-alignments';
 import { createEarthRoadSigns } from './road-signs';
 import { earthPrevailingWind } from './sail-trim';
+import { ShadowSubjects } from './shadow-subjects';
 import { sharedEarthWorkers } from './shared-workers';
 import { createEarthSiteGradingStages } from './site-grades';
 import { EarthSiteSurvey, surveyEarth } from './site-survey';
@@ -4023,14 +4025,20 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     ): ((near: number, far: number) => boolean) | undefined => {
       const ambient = current.ambient;
       if (ambient === undefined) return undefined;
-      const half = (current.world.get(car, Vehicle)?.spec.length ?? 4.6) / 2;
+      const spec = current.world.get(car, Vehicle)?.spec;
+      const half = (spec?.length ?? 4.6) / 2;
+      // As wide as the vehicle with a margin: a car's is its lane (about 1.2 m each side), a
+      // bicycle's its own width. Lane-wide for a bicycle, which rides near the centre line, the box
+      // took in the oncoming lane where the road curves, and the rider stopped for every car
+      // coming the other way.
+      const side = Math.max(0.6, (spec?.width ?? 1.8) / 2 + 0.3);
       const fx = Math.sin(heading);
       const fz = -Math.cos(heading);
       return (near, far) => {
         const middle = half + (near + far) / 2;
         return ambient.handle.blocks({
           center: [(at[0] ?? 0) + fx * middle, (at[1] ?? 0) + 1, (at[2] ?? 0) + fz * middle],
-          halfSize: [1.2, 1.2, Math.max(0.5, (far - near) / 2)],
+          halfSize: [side, 1.2, Math.max(0.5, (far - near) / 2)],
           // Kernel yaw: 0 faces +Z (south); a compass heading 0 faces north.
           yaw: Math.PI - heading,
         });
@@ -7177,7 +7185,14 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
                 )
               : driveAutopilot.step(
                   current.ambient?.handle.network,
-                  { x: at[0], z: at[2], heading, speed: vehicles.speed },
+                  {
+                    x: at[0],
+                    z: at[2],
+                    heading,
+                    speed: vehicles.speed,
+                    // A cycle keeps to the kerb and steers gently (autopilot.ts).
+                    ...driveAutopilotBody(current.world.get(mounted, Vehicle)?.spec),
+                  },
                   dt,
                   trafficAhead(current, mounted, at, heading),
                 );
@@ -7189,8 +7204,15 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       const holding = drive.forward === 0 && Math.abs(vehicles.speed) < 0.6;
       if (frameInput.actuators) vehicles.toggleActuators(frameInput.actuators);
       // The driven car casts from a sun map of its own where there is one (WebGL). Without it,
-      // from the driver's seat the car leaves a map too coarse for its cabin: last frame's.
-      vehicles.shadowTexel = renderer.setShadowSubject(vehicles.shadowSubject)
+      // from the driver's seat the car leaves a map too coarse for its cabin: last frame's. The
+      // viewer's body casts into it too where it is drawn (a cycle's rider, seen from outside).
+      const drivenId = vehicles.mountedId;
+      const rider = actorDirector.avatarBody;
+      vehicles.shadowTexel = renderer.setShadowSubject(
+        drivenId === undefined
+          ? undefined
+          : vehicles.subjectOf(drivenId, rider === undefined ? undefined : [rider]),
+      )
         ? undefined
         : renderer.shadowTexelSize;
       // A mapped brake pedal brakes as hard as it is pressed; the brake key brakes fully.
@@ -7748,6 +7770,24 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       });
       return { figures: changed ? out : figures, unseated };
     };
+    /** Bodies on foot measured as shadow subjects, one per drawn body. */
+    const bodySubjects = new ShadowSubjects<THREE.Object3D>();
+    /**
+     * The player in a playback, casting from a sun map of its own as in the live view: the
+     * vehicle or aircraft they ride with their seated body, or their body on foot. In the main
+     * map, snapped to the ground, a rider's shadow changed outline every frame of an export (the
+     * focus 280 m around the camera draws 14 cm texels).
+     */
+    const playbackShadowSubject = (current: EarthStack): ShadowSubject | undefined => {
+      const body = playbackFigures?.bodyOf(EARTH_CLIP_PLAYER);
+      const riders = body === undefined ? undefined : [body];
+      const ridden = current.world.get(EARTH_CLIP_PLAYER, Mounted)?.vehicle;
+      if (ridden !== undefined)
+        return (
+          current.vehicles?.subjectOf(ridden, riders) ?? current.aircraft?.subjectOf(ridden, riders)
+        );
+      return body === undefined ? undefined : bodySubjects.get(body, body);
+    };
     const playbackFrame = (playing: ClipPlayer, now: number, dt: number): void => {
       // The pointer, read every frame so nothing piles up; acted on while interactive (a drag
       // turns the replay camera, the wheel or a pinch zooms it).
@@ -7824,7 +7864,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       );
       sceneryLight(current, pose, tick / clip.tickRate);
       if (shadowsOn) renderer.setShadowFocus(shadowFocus(pose, true));
-      renderer.setShadowSubject(undefined);
+      renderer.setShadowSubject(playbackShadowSubject(current));
       renderer.setReflectionSubject(undefined);
       viewer.setCamera(
         pose.rotation !== undefined

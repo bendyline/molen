@@ -19,6 +19,11 @@
 // the shadow on the road stays whole. Left out of the map, glass let the sun through a car whose
 // model is open underneath (in at the windscreen, between the seats, out below the trunk), a
 // bright patch in the shadow behind it that the coarser map had blurred away.
+//
+// A subject's `riders` cast into it too: bodies drawn elsewhere in the scene that travel with it,
+// such as the figure on a bicycle (a figure renderer keeps its bodies in a group of its own). Left
+// in the focused map, a cyclist's shadow kept its bicycle's crisp outline under a body that
+// changed shape every frame.
 
 import * as THREE from 'three';
 import { isGlass } from '../vehicle-glass';
@@ -31,6 +36,12 @@ export interface ShadowSubject {
   center: readonly [number, number, number];
   /** Radius of that sphere, meters. */
   radius: number;
+  /**
+   * Roots elsewhere in the scene that travel with `object` (the figure riding it): their meshes
+   * that cast shadows cast into the subject map too, while they are shown. Measure the subject
+   * with them (`measureShadowSubject(object, riders)`), so its sphere holds them.
+   */
+  riders?: readonly THREE.Object3D[];
 }
 
 export interface SubjectShadowInfo {
@@ -186,32 +197,79 @@ const partBox = new THREE.Box3();
 const toSubject = new THREE.Matrix4();
 const partMatrix = new THREE.Matrix4();
 const measuredSphere = new THREE.Sphere();
+const posedVertex = new THREE.Vector3();
 
 /**
- * A shadow subject from an object's own meshes: the sphere around their bounding boxes, a tenth
- * wider for parts that swing out (doors, a hood). Measure once per object: the subject is drawn
- * into the same texels only while its sphere stays the same.
+ * A skinned body's extent in its own frame: the vertices as its bones hold them now, and its
+ * culling sphere (a figure's covers whatever pose it takes). Its geometry's own box is the bind
+ * pose: a figure standing at its root, where one sitting on a saddle reaches below it.
  */
-export function measureShadowSubject(object: THREE.Object3D): ShadowSubject {
+function skinnedBounds(mesh: THREE.SkinnedMesh, into: THREE.Box3): THREE.Box3 {
+  into.makeEmpty();
+  const positions = mesh.geometry.getAttribute('position');
+  if (mesh.skeleton !== undefined && positions !== undefined)
+    for (let i = 0; i < positions.count; i++)
+      into.expandByPoint(mesh.getVertexPosition(i, posedVertex));
+  const sphere = mesh.boundingSphere;
+  if (sphere !== null && !sphere.isEmpty()) into.union(sphere.getBoundingBox(partBox));
+  return into;
+}
+
+const riderBox = new THREE.Box3();
+
+/**
+ * A shadow subject from an object's own meshes, and its `riders`' (see `ShadowSubject.riders`):
+ * the sphere around their bounding boxes, in `object`'s frame, a tenth wider for parts that swing
+ * out (doors, a hood, a rider's legs). Measure once per object and riders: the subject is drawn
+ * into the same texels only while its sphere stays the same. Riders are measured where they are
+ * now, so place them on the object first.
+ */
+export function measureShadowSubject(
+  object: THREE.Object3D,
+  riders?: readonly THREE.Object3D[],
+): ShadowSubject {
   object.updateWorldMatrix(true, true);
   toSubject.copy(object.matrixWorld).invert();
   measuredBox.makeEmpty();
-  object.traverse((child) => {
+  const measure = (child: THREE.Object3D): void => {
     const mesh = child as THREE.Mesh;
     if (!mesh.isMesh) return;
-    if (mesh.geometry.boundingBox === null) mesh.geometry.computeBoundingBox();
-    const bounds = mesh.geometry.boundingBox;
+    let bounds: THREE.Box3 | null;
+    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh)
+      bounds = skinnedBounds(mesh as THREE.SkinnedMesh, riderBox);
+    else {
+      if (mesh.geometry.boundingBox === null) mesh.geometry.computeBoundingBox();
+      bounds = mesh.geometry.boundingBox;
+    }
     if (bounds === null || bounds.isEmpty()) return;
     partMatrix.multiplyMatrices(toSubject, mesh.matrixWorld);
     measuredBox.union(partBox.copy(bounds).applyMatrix4(partMatrix));
-  });
-  if (measuredBox.isEmpty()) return { object, center: [0, 0, 0], radius: 1 };
+  };
+  object.traverse(measure);
+  const kept = riders?.filter((rider) => rider !== object) ?? [];
+  for (const rider of kept) {
+    rider.updateWorldMatrix(true, true);
+    rider.traverse(measure);
+  }
+  const withRiders = kept.length > 0 ? { riders: kept } : {};
+  if (measuredBox.isEmpty()) return { object, center: [0, 0, 0], radius: 1, ...withRiders };
   measuredBox.getBoundingSphere(measuredSphere);
   return {
     object,
     center: measuredSphere.center.toArray(),
     radius: Math.max(0.25, measuredSphere.radius * 1.1),
+    ...withRiders,
   };
+}
+
+/** Whether two subjects' riders are the same roots, in the same order. */
+function sameRiders(
+  a: readonly THREE.Object3D[] | undefined,
+  b: readonly THREE.Object3D[] | undefined,
+): boolean {
+  const left = a ?? [];
+  const right = b ?? [];
+  return left.length === right.length && left.every((rider, index) => rider === right[index]);
 }
 
 export interface SubjectShadowView {
@@ -262,6 +320,10 @@ export class SubjectShadow {
   /** The map is due this frame: a scene drawn twice in a frame draws it once. */
   private pending = false;
   private readonly casters: THREE.Mesh[] = [];
+  /** The subject's root and its shown riders, while the map is drawn. */
+  private readonly roots: THREE.Object3D[] = [];
+  /** Never in the scene: lists a subject's roots for three's shadow pass to walk. */
+  private readonly together = new THREE.Object3D();
   private readonly glass: DrawnGlass[] = [];
   private readonly glassDepth = glassDepthMaterial();
   private readonly middle = new THREE.Vector3();
@@ -314,21 +376,30 @@ export class SubjectShadow {
         render.call(shadowMap, lights, scene, camera);
         return;
       }
-      // Out of the sun's other maps: there it would cast the shadow this one replaces.
+      // Out of the sun's other maps: there it would cast the shadow this one replaces. Its riders
+      // with it, those the scene shows.
+      const roots = this.roots;
+      roots.length = 0;
+      roots.push(subject.object);
+      for (const rider of subject.riders ?? []) if (this.shown(rider, scene)) roots.push(rider);
       const casters = this.casters;
       casters.length = 0;
-      subject.object.traverse((object) => {
-        const mesh = object as THREE.Mesh;
-        if (!mesh.isMesh || !mesh.castShadow) return;
-        mesh.castShadow = false;
-        casters.push(mesh);
-      });
+      for (const root of roots)
+        root.traverse((object) => {
+          const mesh = object as THREE.Mesh;
+          if (!mesh.isMesh || !mesh.castShadow) return;
+          mesh.castShadow = false;
+          casters.push(mesh);
+        });
       try {
         render.call(shadowMap, lights, scene, camera);
       } finally {
         for (const mesh of casters) mesh.castShadow = true;
       }
-      if (!this.pending) return;
+      if (!this.pending) {
+        roots.length = 0;
+        return;
+      }
       this.pending = false;
       this.aim(subject, view);
       // Three's shadow pass draws a pane as solid, from the side turned away from the light.
@@ -346,10 +417,16 @@ export class SubjectShadow {
         mesh.customDepthMaterial = this.glassDepth;
         for (const material of materials) material.shadowSide = THREE.DoubleSide;
       }
+      // One root is drawn as it is; with riders, through a stand-in that lists them all without
+      // taking them from their parents (three's pass walks `children` and reads world matrices).
+      const drawn = roots.length === 1 ? subject.object : this.together;
+      if (drawn === this.together) this.together.children = roots;
       try {
         this.light.shadow.needsUpdate = true;
-        render.call(shadowMap, [this.light], subject.object, camera);
+        render.call(shadowMap, [this.light], drawn, camera);
       } finally {
+        this.together.children = [];
+        roots.length = 0;
         for (const { mesh, depth, sides } of glass) {
           mesh.customDepthMaterial = depth;
           const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
@@ -382,13 +459,21 @@ export class SubjectShadow {
       previous?.radius === subject?.radius &&
       previous?.center[0] === subject?.center[0] &&
       previous?.center[1] === subject?.center[1] &&
-      previous?.center[2] === subject?.center[2]
+      previous?.center[2] === subject?.center[2] &&
+      sameRiders(previous?.riders, subject?.riders)
     )
       return;
     this.subject =
       subject === undefined
         ? undefined
-        : { object: subject.object, center: [...subject.center], radius: subject.radius };
+        : {
+            object: subject.object,
+            center: [...subject.center],
+            radius: subject.radius,
+            ...(subject.riders !== undefined && subject.riders.length > 0
+              ? { riders: [...subject.riders] }
+              : {}),
+          };
     // Until the new subject is drawn, the map shows the last one.
     this.uniforms.molenSubjectShadow.value.x = 0;
   }

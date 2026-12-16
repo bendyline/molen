@@ -348,7 +348,9 @@ in front), `water` (`swim` 0..1 eases the figure from standing to swimming, its 
 its feet to the water's surface by the same share; `depth` holds a wader's hands clear of deep
 water) and `lookAt` (a world point the head turns toward). A seated, swimming or eye-anchored figure
 is drawn only at the animated detail tiers. The Earth view draws its actors and the walker's avatar
-this way.
+this way. `bodyOf(id)` is a walker's body as drawn now (its root under `group`), `undefined` while
+it has none on show; the Earth view passes the player's to `Renderer.setShadowSubject` as a rider of
+the vehicle they sit on. A change of detail or look swaps the root, so read it each frame.
 
 ## In the Earth view
 

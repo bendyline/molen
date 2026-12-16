@@ -85,6 +85,24 @@ describe('AmbientFigures for host characters', () => {
     expect(figures.count).toBe(6);
   });
 
+  it('names the body drawn for a walker, while it is on show', () => {
+    const figures = new AmbientFigures();
+    expect(figures.bodyOf('w')).toBeUndefined();
+    const body = draw(figures, [walker()]) as THREE.SkinnedMesh;
+    const root = figures.bodyOf('w');
+    expect(root?.parent).toBe(figures.group);
+    let under = false;
+    root?.traverse((object) => {
+      if (object === body) under = true;
+    });
+    expect(under).toBe(true);
+    expect(figures.bodyOf('someone else')).toBeUndefined();
+    // Hidden by its host, or gone out of range to the pool: none.
+    figures.update([walker({ hidden: true })], CAMERA, 30, 30);
+    expect(figures.bodyOf('w')).toBeUndefined();
+    figures.dispose();
+  });
+
   it('leaves a pooled, hidden body out of the world-matrix walk until it shows again', () => {
     const figures = new AmbientFigures();
     const body = draw(figures, [walker()]) as THREE.SkinnedMesh;

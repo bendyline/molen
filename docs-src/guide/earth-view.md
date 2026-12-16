@@ -189,7 +189,11 @@ host gets the far map from `earthShadowFocus` (its `far` square) and
 Also on WebGL, the car being driven and the aircraft being flown cast from a third, small map
 that travels with them (`renderer.setShadowSubject(vehicles.shadowSubject)`, and
 `aircraft.shadowSubject` in flight), so a shadow on the ground and in its own cabin holds still
-at any speed; see the [sky guide](sky.md).
+at any speed; see the [sky guide](sky.md). The viewer's body casts into it with the vehicle where
+it is drawn (a cyclist seen from outside: `vehicles.subjectOf(id, [body])`). A playback (a
+replay, an exported video) gives the player the same map: the vehicle or aircraft they ride with
+their seated body, or their body on foot. Before, a replay cast them into the focused map, and a
+cyclist's shadow changed outline every frame of an exported video.
 
 The same car or aircraft reflects its real surroundings on its metal, glass and clearcoated paint,
 as does the aircraft whose pilot's eye the walker is within 30 m of. A small cube map is drawn
