@@ -113,6 +113,8 @@ function roofSection(out, panel, level) {
         y2 = lift(q);
       if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.001) continue;
       if (level === 0 && Math.min(y, y2) < 12.8 && !atBoundary(p, q)) continue;
+      // The skyline drops the wall slivers under short eave jogs.
+      if (level === 0 && Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.5) continue;
       quad4(
         out,
         'plaster',
@@ -489,7 +491,8 @@ function chimney(out, s, level) {
       top,
       C.red,
     );
-    if (level === 1)
+    // District cornices stay on the stacks marked visible.
+    if (level === 1 && s.visible)
       fbox(
         out,
         'brick',
@@ -587,7 +590,7 @@ function garden(out, level) {
     r = a.radius,
     y = a.bedTop;
   cap(out, 'ground', ring(r + 0.36, n), [], y - 0.03, C.lawn);
-  cap(out, 'ground', ring(r + 0.22, n), [ring(r - 0.02, n)], y + 0.015, C.white);
+  if (level > 0) cap(out, 'ground', ring(r + 0.22, n), [ring(r - 0.02, n)], y + 0.015, C.white);
   cap(out, 'ground', a.ring, [], y + 0.035, C.flower);
   if (level >= 1) {
     for (const bed of site.garden.beds) {

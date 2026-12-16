@@ -350,7 +350,40 @@ function frontGrade(a, r) {
   return mix(bowl.floor, y + 0.038, t);
 }
 
-function court(out, arcs) {
+// Skyline apron: keep only the perimeter points that stand more than `tolerance` m off the chord
+// between their kept neighbours (Douglas-Peucker, the ring split at the first point and the point
+// farthest from it).
+function coarseRing(points, tolerance) {
+  const off = (p, a, b) => {
+    const d = b.map((v, i) => v - a[i]);
+    const length = d.reduce((sum, v) => sum + v * v, 0);
+    const t = length
+      ? Math.max(0, Math.min(1, d.reduce((sum, v, i) => sum + v * (p[i] - a[i]), 0) / length))
+      : 0;
+    return Math.hypot(...p.map((v, i) => v - a[i] - d[i] * t));
+  };
+  const at = (i) => points[i % points.length];
+  const reach = (p) => off(p, points[0], points[0]);
+  const far = points.reduce((best, p, i) => (reach(p) > reach(points[best]) ? i : best), 0);
+  const keep = new Set([0, far]);
+  const split = (i, j) => {
+    let worst = tolerance,
+      pick = -1;
+    for (let k = i + 1; k < j; k++) {
+      const d = off(at(k), at(i), at(j));
+      if (d > worst) [worst, pick] = [d, k];
+    }
+    if (pick < 0) return;
+    keep.add(pick);
+    split(i, pick);
+    split(pick, j);
+  };
+  split(0, far);
+  split(far, points.length);
+  return points.filter((_, i) => keep.has(i));
+}
+
+function court(out, arcs, tier) {
   const seats = arcs
     .map((u) => span(u, 0, bowl.floor))
     .map(([x, y, z]) => [x * 0.987, y, z * 0.987]);
@@ -380,7 +413,7 @@ function court(out, arcs) {
       tri(out, 'earth', tint(palette, 0.978 + 0.035 * Math.sin(i * 0.67) ** 2), poly);
     }
   };
-  render(ring, colors.apron);
+  render(tier === 0 ? coarseRing(ring, 0.2) : ring, colors.apron);
   render(basin, colors.floor);
   const ray = (a) => {
     const direction = [Math.sin(a), Math.cos(a)];
@@ -783,7 +816,7 @@ function stage(out, tier) {
 export function buildModel(out, name) {
   const tier = { skyline: 0, district: 1, street: 2, closeup: 3, master: 3 }[name];
   if (tier === undefined) throw Error('Unknown Xanthos theatre tier ' + name);
-  const count = [7, 25, 48, 77][tier];
+  const count = [6, 25, 48, 77][tier];
   const fan = Array.from({ length: count + 1 }, (_, i) => i / count);
   if (tier >= 2)
     for (const u of flightAngles)
@@ -796,7 +829,7 @@ export function buildModel(out, name) {
     auditorium(out, angles[i - 1], angles[i], tier);
     seatFan(out, angles[i - 1], angles[i], tier);
   }
-  court(out, angles);
+  court(out, angles, tier);
   endWall(out, 0, tier);
   endWall(out, 1, tier);
   stage(out, tier);

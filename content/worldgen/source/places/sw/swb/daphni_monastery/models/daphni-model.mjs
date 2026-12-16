@@ -407,8 +407,35 @@ function wing(out, mesh, w, index, level) {
   }
 }
 
+// The skyline joins wall runs whose plan and footing stay within `tolerance` of the chord.
+function straighten(points, tolerance) {
+  if (points.length < 3) return points;
+  const [x0, z0, y0] = points[0],
+    [x1, z1, y1] = points.at(-1);
+  const dx = x1 - x0,
+    dz = z1 - z0,
+    span = dx * dx + dz * dz;
+  let worst = 0,
+    split = 0;
+  for (let i = 1; i < points.length - 1; i++) {
+    const [x, z, y] = points[i];
+    const t = span > 1e-9 ? Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / span)) : 0;
+    const off = Math.max(
+      Math.hypot(x - x0 - t * dx, z - z0 - t * dz),
+      Math.abs(y - y0 - t * (y1 - y0)),
+    );
+    if (off > worst) [worst, split] = [off, i];
+  }
+  if (worst <= tolerance) return [points[0], points.at(-1)];
+  return [
+    ...straighten(points.slice(0, split + 1), tolerance).slice(0, -1),
+    ...straighten(points.slice(split), tolerance),
+  ];
+}
+
 function curtain(out, wall, index, level) {
-  const { points, width, height } = wall;
+  const { width, height } = wall;
+  const points = level === 0 ? straighten(wall.points, 0.3) : wall.points;
   for (let i = 1; i < points.length; i++) {
     const [x, z, a] = points[i - 1],
       [u, v, b] = points[i];

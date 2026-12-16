@@ -287,7 +287,8 @@ function windows(out, f, list, lod) {
       frameSlot: 'oak',
       glass: tone.windows,
       frame: tone.sage,
-      frameWidth: 0.091,
+      // The 9 cm surrounds and sills are below the district error; street and closer frame them.
+      frameWidth: lod > 1 ? 0.091 : 0,
       frameDepth: 0.13,
       d: 0.052,
       mullions: lod > 1 ? Math.max(1, Math.round(w / 0.96) - 1) : 0,

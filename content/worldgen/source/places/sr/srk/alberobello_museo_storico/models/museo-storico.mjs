@@ -450,7 +450,7 @@ function fitCone(out, x, z, layers, sides, color) {
 function cone(out, stage, { x, z, r, rz, top, stub = 0.105 }, i) {
   const base = wallHead - 0.11 + Math.max(-0.14, Math.min(0.23, -z * 0.009));
   const n = [i === 5 || i === 7 ? 2 : 1, 5, 15, 24][stage] + (i % 3 && stage >= 2 ? 3 : 0);
-  const sides = [6, 11, 20, 34][stage] + (i === 5 || i === 7 ? 2 : 0);
+  const sides = [6, 9, 20, 34][stage] + (i === 5 || i === 7 ? 2 : 0);
   const layers = [];
   const tip = stub > 0.2 ? stub : 0.123;
   for (let j = 0; j <= n; j++) {
@@ -475,7 +475,7 @@ function cone(out, stage, { x, z, r, rz, top, stub = 0.105 }, i) {
       [top - 0.085, 0.174, 0.174],
       [top, 0.156, 0.156],
     ],
-    stage === 0 ? 6 : stage >= 3 ? 12 : 8,
+    stage <= 1 ? 6 : stage >= 3 ? 12 : 8,
     tint(C.cap, 84 * i, 0.12),
   );
 }

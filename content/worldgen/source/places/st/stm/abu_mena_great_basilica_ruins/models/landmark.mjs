@@ -162,7 +162,7 @@ function wall(out, a, b, width, lod, seed) {
     }
     return;
   }
-  const count = Math.max(2, Math.ceil(length / (lod === 3 ? 0.96 : 1.41)));
+  const count = Math.max(2, Math.ceil(length / (lod === 3 ? 0.96 : 1.7)));
   const step = length / count;
   const split = (i, course) =>
     step * (i + (i > 0 && i < count ? (noise(seed + i, course + 7) - 0.5) * 0.42 : 0));

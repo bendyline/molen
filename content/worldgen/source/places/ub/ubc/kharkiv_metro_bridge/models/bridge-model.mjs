@@ -84,8 +84,33 @@ function sample(from, to, step) {
     .filter((x, i, a) => !i || x - a[i - 1] > 0.025)
     .map((x) => at(x));
 }
-function deck(out, d) {
+// The skyline deck and roof keep only the alignment rows that stand more than 0.1 m off the chord
+// between their kept neighbours; the skirt bays and piers still follow the full alignment.
+function deckRun(d) {
   const run = sample(roofFrom, roofTo, 0);
+  if (d > 0) return run;
+  const keep = new Set([0, run.length - 1]);
+  const split = (i, j) => {
+    let far = 0.1,
+      pick = -1;
+    for (let k = i + 1; k < j; k++) {
+      const t = (run[k][0] - run[i][0]) / (run[j][0] - run[i][0]);
+      const off = Math.hypot(
+        mix(run[i][1], run[j][1], t) - run[k][1],
+        mix(run[i][2], run[j][2], t) - run[k][2],
+      );
+      if (off > far) [far, pick] = [off, k];
+    }
+    if (pick < 0) return;
+    keep.add(pick);
+    split(i, pick);
+    split(pick, j);
+  };
+  split(0, run.length - 1);
+  return run.filter((_, i) => keep.has(i));
+}
+function deck(out, d) {
+  const run = deckRun(d);
   for (let i = 1; i < run.length; i++) {
     const a = run[i - 1],
       b = run[i];
@@ -165,7 +190,7 @@ function pier(out, d, index, { x, floor }) {
   }
 }
 function roof(out, d) {
-  const run = sample(roofFrom, roofTo, 0);
+  const run = deckRun(d);
   for (let i = 1; i < run.length; i++) {
     const a = run[i - 1],
       b = run[i];

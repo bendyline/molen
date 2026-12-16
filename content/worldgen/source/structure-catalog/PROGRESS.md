@@ -2,7 +2,7 @@
 
 Generated from source masters, imported sidecars, geographic placements and hash-bound reviews.
 The scope remains **all 1,000 candidates**. Collections require every declared independent member.
-There are 1228 authored assets, 1228 imported assets and 1190 active geographic asset previews.
+There are 1228 authored assets, 1228 imported assets and 1189 active geographic asset previews.
 There are 1 reviewed reusable map-category models; they have rule-based instances rather than a unique landmark anchor.
 A candidate is complete only after its current source/runtime,
 portable render, shared-material render, geographic fit and its declared fidelity standard pass.
@@ -13,12 +13,12 @@ approvals retain their original scope and are not automatically medium-fi approv
 | --- | ---: |
 | Source GLBs authored | 1000 |
 | Runtime GLBs imported | 1000 |
-| Portable visual reviews passed | 1000 |
-| Shared-material reviews passed | 1000 |
+| Portable visual reviews passed | 982 |
+| Shared-material reviews passed | 982 |
 | Active geographic previews | 971 |
 | Reviewed proposal placements | 2 |
-| Declared fidelity reviews passed | 1000 |
-| Complete | 999 |
+| Declared fidelity reviews passed | 982 |
+| Complete | 979 |
 | Source models still to author | 0 |
 
 ## Authored models
@@ -51,10 +51,10 @@ for exact blockers, identity issues and all 1,000 candidates.
 | pont_de_l_archeveche | [Pont de l'Archevêché](../places/u0/u09/pont_de_l_archeveche/README.md) | 432736 | Passed | Passed | Passed | Passed | Yes |
 | mahatma_gandhi_setu | [Mahatma Gandhi Setu](../places/tu/tus/mahatma_gandhi_setu/README.md) | 63836 | Passed | Passed | Passed | Passed | Yes |
 | sanjo_ohashi_bridge | [Sanjō Ōhashi Bridge](../places/xn/xn0/sanjo_ohashi_bridge/README.md) | 716504 | Passed | Passed | Passed | Passed | Yes |
-| dragon_river_bridge | [Dragon River Bridge](../places/w6/w6u/dragon_river_bridge/README.md) | 54172 | Passed | Passed | Passed | Passed | Yes |
+| dragon_river_bridge | [Dragon River Bridge](../places/w6/w6u/dragon_river_bridge/README.md) | 54172 | Passed | Passed | Pending | Passed | Pending |
 | jamuna_bridge | [Jamuna Bridge](../places/tu/tur/jamuna_bridge/README.md) | 60188 | Passed | Passed | Passed | Passed | Yes |
 | great_bridge_of_hrazdan | [Great Bridge of Hrazdan](../places/sz/szp/great_bridge_of_hrazdan/README.md) | 31722 | Passed | Passed | Passed | Passed | Yes |
-| yi_sun_sin_bridge | [Yi Sun-sin Bridge](../places/wy/wy4/yi_sun_sin_bridge/README.md) | 51996 | Passed | Passed | Passed | Passed | Yes |
+| yi_sun_sin_bridge | [Yi Sun-sin Bridge](../places/wy/wy4/yi_sun_sin_bridge/README.md) | 51996 | Passed | Passed | Pending | Passed | Pending |
 | pont_aval | [Pont Aval](../places/u0/u09/pont_aval/README.md) | 248848 | Passed | Passed | Passed | Passed | Yes |
 | blue_bridge | [Blue Bridge](../places/ud/udt/blue_bridge/README.md) | 24230 | Passed | Passed | Passed | Passed | Yes |
 | pont_de_tolbiac | [pont de Tolbiac](../places/u0/u09/pont_de_tolbiac/README.md) | 794646 | Passed | Passed | Passed | Passed | Yes |
@@ -95,10 +95,10 @@ for exact blockers, identity issues and all 1,000 candidates.
 | pont_du_garigliano | [Pont du Garigliano](../places/u0/u09/pont_du_garigliano/README.md) | 51836 | Passed | Passed | Passed | Passed | Yes |
 | jisr_ed_damiye | [Jisr ed Damiye](../places/sv/sv9/jisr_ed_damiye/README.md) | 22718 | Passed | Passed | Passed | Passed | Yes |
 | voroshilovsky_bridge | [Voroshilovsky Bridge](../places/ub/ubk/voroshilovsky_bridge/README.md) | 118352 | Passed | Passed | Passed | Passed | Yes |
-| mameyand | [Mameyand](../places/tn/tn8/mameyand/README.md) | 5132 | Passed | Passed | Passed | Passed | Yes |
+| mameyand | [Mameyand](../places/tn/tn8/mameyand/README.md) | 5132 | Pending | Pending | Pending | Pending | Pending |
 | uzunkopru_bridge | [Uzunköprü Bridge](../places/sx/sx6/uzunkopru_bridge/README.md) | 24256 | Passed | Passed | Passed | Passed | Yes |
 | bridge_over_saint_volodymyr_descent | [Bridge over Saint Volodymyr Descent](../places/u8/u8v/bridge_over_saint_volodymyr_descent/README.md) | 28028 | Passed | Passed | Passed | Passed | Yes |
-| la_constitucion_de_1812_bridge | [La Constitución de 1812 Bridge](../places/ey/ey7/la_constitucion_de_1812_bridge/README.md) | 40348 | Passed | Passed | Passed | Passed | Yes |
+| la_constitucion_de_1812_bridge | [La Constitución de 1812 Bridge](../places/ey/ey7/la_constitucion_de_1812_bridge/README.md) | 40348 | Pending | Pending | Pending | Pending | Pending |
 | grunwald_bridge | [Grunwald Bridge](../places/u3/u3h/grunwald_bridge/README.md) | 59512 | Passed | Passed | Passed | Passed | Yes |
 | alconetar_bridge | [Alconétar Bridge](../places/ez/ez5/alconetar_bridge/README.md) | 43758 | Passed | Passed | Passed | Passed | Yes |
 | kassuende_bridge | [Kassuende Bridge](../places/kt/ktp/kassuende_bridge/README.md) | 37240 | Passed | Passed | Passed | Passed | Yes |
@@ -106,16 +106,16 @@ for exact blockers, identity issues and all 1,000 candidates.
 | isabel_ii_bridge | [Isabel II Bridge](../places/ey/eye/isabel_ii_bridge/README.md) | 127296 | Passed | Passed | Passed | Passed | Yes |
 | plaka_bridge | [Plaka Bridge](../places/sr/srn/plaka_bridge/README.md) | 69888 | Passed | Passed | Passed | Passed | Yes |
 | greens_bridge | [Green's Bridge](../places/gc/gc6/greens_bridge/README.md) | 44676 | Passed | Passed | Passed | Passed | Yes |
-| wadi_araba_crossing | [Wadi Araba Crossing](../places/sv/sv2/wadi_araba_crossing/README.md) | 18142 | Passed | Passed | Passed | Passed | Yes |
+| wadi_araba_crossing | [Wadi Araba Crossing](../places/sv/sv2/wadi_araba_crossing/README.md) | 18222 | Pending | Pending | Pending | Pending | Pending |
 | baliqiao | [Baliqiao](../places/wx/wx4/baliqiao/README.md) | 135780 | Passed | Passed | Passed | Passed | Yes |
 | malo_kalinkin_bridge | [Malo-Kalinkin Bridge](../places/ud/udt/malo_kalinkin_bridge/README.md) | 70932 | Passed | Passed | Passed | Passed | Yes |
-| nhat_tan_bridge | [Nhật Tân Bridge](../places/w7/w7g/nhat_tan_bridge/README.md) | 57330 | Passed | Passed | Passed | Passed | Yes |
+| nhat_tan_bridge | [Nhật Tân Bridge](../places/w7/w7g/nhat_tan_bridge/README.md) | 57086 | Pending | Pending | Pending | Pending | Pending |
 | my_thuan_bridge | [Mỹ Thuận Bridge](../places/w3/w3g/my_thuan_bridge/README.md) | 33516 | Passed | Passed | Passed | Passed | Yes |
 | old_bridge | [Old Bridge](../places/sx/sx6/old_bridge/README.md) | 17192 | Passed | Passed | Passed | Passed | Yes |
 | arcual_bridge_in_zaporizhzhia | [Arcual bridge in Zaporizhzhia](../places/ub/ub8/arcual_bridge_in_zaporizhzhia/README.md) | 34464 | Passed | Passed | Passed | Passed | Yes |
 | giurgeni_vadu_oii_bridge | [Giurgeni – Vadu Oii Bridge](../places/sx/sxg/giurgeni_vadu_oii_bridge/README.md) | 37280 | Passed | Passed | Passed | Passed | Yes |
 | halic_bridge | [Haliç Bridge](collections.json) (3/3 members complete) | 50240 | Passed | Passed | Passed | Passed | Yes |
-| pingtang_bridge | [Pingtang Bridge](../places/wk/wks/pingtang_bridge/README.md) | 36498 | Passed | Passed | Passed | Passed | Yes |
+| pingtang_bridge | [Pingtang Bridge](../places/wk/wks/pingtang_bridge/README.md) | 36498 | Pending | Pending | Pending | Pending | Pending |
 | lyduvenai_bridge | [Lyduvėnai Bridge](../places/u9/u9b/lyduvenai_bridge/README.md) | 142680 | Passed | Passed | Passed | Passed | Yes |
 | wadi_el_kuf_bridge | [Wadi el Kuf Bridge](../places/sm/smz/wadi_el_kuf_bridge/README.md) | 21724 | Passed | Passed | Passed | Passed | Yes |
 | pont_neuf | [Pont-Neuf](../places/sp/spc/pont_neuf/README.md) | 20088 | Passed | Passed | Passed | Passed | Yes |
@@ -127,7 +127,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | ponte_alle_grazie | [Ponte alle Grazie](../places/sr/srb/ponte_alle_grazie/README.md) | 101180 | Passed | Passed | Passed | Passed | Yes |
 | jordan_river_crossing | [Jordan River Crossing](../places/sv/svc/jordan_river_crossing/README.md) | 16708 | Passed | Passed | Passed | Passed | Yes |
 | mumbai_trans_harbour_link | [Mumbai Trans Harbour Link](collections.json) (24/24 members complete) | 514678 | Passed | Passed | Passed | Passed | Yes |
-| sheikh_jaber_al_ahmad_al_sabah_causeway | [Sheikh Jaber al-Ahmad al-Sabah Causeway](collections.json) (50/50 members complete) | 741116 | Passed | Passed | Passed | Passed | Yes |
+| sheikh_jaber_al_ahmad_al_sabah_causeway | [Sheikh Jaber al-Ahmad al-Sabah Causeway](collections.json) (0/50 members complete) | 741176 | Pending | Pending | Pending | Pending | Pending |
 | podilskyi_bridge | [Podilskyi Bridge](../places/u8/u8v/podilskyi_bridge/README.md) | 40300 | Passed | Passed | Passed | Passed | Yes |
 | general_belgrano_bridge | [General Belgrano Bridge](../places/6e/6en/general_belgrano_bridge/README.md) | 27726 | Passed | Passed | Passed | Passed | Yes |
 | pont_vieux_of_beziers | [Pont Vieux of Béziers](../places/sp/spd/pont_vieux_of_beziers/README.md) | 17646 | Passed | Passed | Passed | Passed | Yes |
@@ -159,11 +159,11 @@ for exact blockers, identity issues and all 1,000 candidates.
 | pitkasilta | [Pitkäsilta](../places/ud/ud9/pitkasilta/README.md) | 14924 | Passed | Passed | Passed | Passed | Yes |
 | hermitage_bridge | [Hermitage Bridge](../places/ud/udt/hermitage_bridge/README.md) | 7292 | Passed | Passed | Passed | Passed | Yes |
 | ponte_dellindustria | [Ponte dell'Industria](../places/sr/sr2/ponte_dellindustria/README.md) | 20908 | Passed | Passed | Passed | Passed | Yes |
-| new_darnytskyi_bridge | [New Darnytskyi Bridge](../places/u8/u8v/new_darnytskyi_bridge/README.md) | 57044 | Passed | Passed | Passed | Passed | Yes |
+| new_darnytskyi_bridge | [New Darnytskyi Bridge](../places/u8/u8v/new_darnytskyi_bridge/README.md) | 57044 | Pending | Pending | Pending | Pending | Pending |
 | phu_my_bridge | [Phu My Bridge](../places/w3/w3g/phu_my_bridge/README.md) | 43640 | Passed | Passed | Passed | Passed | Yes |
 | kosinj_bridge | [Kosinj Bridge](../places/sr/srf/kosinj_bridge/README.md) | 3808 | Passed | Passed | Passed | Passed | Yes |
 | temernitsky_bridge | [Temernitsky Bridge](../places/ub/ubk/temernitsky_bridge/README.md) | 15938 | Passed | Passed | Passed | Passed | Yes |
-| kharkiv_metro_bridge | [Kharkiv Metro Bridge](../places/ub/ubc/kharkiv_metro_bridge/README.md) | 31772 | Passed | Passed | Passed | Passed | Yes |
+| kharkiv_metro_bridge | [Kharkiv Metro Bridge](../places/ub/ubc/kharkiv_metro_bridge/README.md) | 31988 | Pending | Pending | Pending | Pending | Pending |
 | southern_bridge | [Southern Bridge](../places/ud/ud1/southern_bridge/README.md) | 106744 | Passed | Passed | Passed | Passed | Yes |
 | willis_tower | [Willis Tower](../places/dp/dp3/willis_tower/README.md) | 726110 | Passed | Passed | Passed | Passed | Yes |
 | mode_gakuen_cocoon_tower | [Mode Gakuen Cocoon Tower](../places/xn/xn7/mode_gakuen_cocoon_tower/README.md) | 59070 | Passed | Passed | Passed | Passed | Yes |
@@ -650,7 +650,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | karnan | [Kärnan](../places/u3/u3c/karnan/README.md) | 76762 | Passed | Passed | Passed | Passed | Yes |
 | amazon_tall_tower_observatory | [Amazon Tall Tower Observatory](../places/6x/6xw/amazon_tall_tower_observatory/README.md) | 184412 | Passed | Passed | Passed | Passed | Yes |
 | montelbaanstoren | [Montelbaanstoren](../places/u1/u17/montelbaanstoren/README.md) | 107734 | Passed | Passed | Passed | Passed | Yes |
-| rembrandt_tower | [Rembrandt Tower](../places/u1/u17/rembrandt_tower/README.md) | 642002 | Passed | Passed | Passed | Passed | Yes |
+| rembrandt_tower | [Rembrandt Tower](../places/u1/u17/rembrandt_tower/README.md) | 641794 | Pending | Pending | Pending | Pending | Pending |
 | gregorian_tower | [Gregorian Tower](../places/sr/sr2/gregorian_tower/README.md) | 4514 | Passed | Passed | Passed | Passed | Yes |
 | aladdin_tower | [Aladdin Tower](../places/tn/tnk/aladdin_tower/README.md) | 3335 | Passed | Passed | Passed | Passed | Yes |
 | flag_tower_of_hanoi | [Flag Tower of Hanoi](../places/w7/w7e/flag_tower_of_hanoi/README.md) | 19760 | Passed | Passed | Passed | Passed | Yes |
@@ -770,7 +770,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | metropolitan_museum_of_art | [Metropolitan Museum of Art](../places/dr/dr5/metropolitan_museum_of_art/README.md) | 22509 | Passed | Passed | Passed | Passed | Yes |
 | hermitage_museum | [Hermitage Museum](collections.json) (5/5 members complete) | 200848 | Passed | Passed | Passed | Passed | Yes |
 | topkap_palace | [Topkapı Palace](collections.json) (18/18 members complete) | 322564 | Passed | Passed | Passed | Passed | Yes |
-| guggenheim_museum_bilbao | [Guggenheim Museum Bilbao](../places/ez/ezt/guggenheim_museum_bilbao/README.md) | 12703 | Passed | Passed | Passed | Passed | Yes |
+| guggenheim_museum_bilbao | [Guggenheim Museum Bilbao](../places/ez/ezt/guggenheim_museum_bilbao/README.md) | 12607 | Pending | Pending | Pending | Pending | Pending |
 | museum_of_modern_art | [Museum of Modern Art](../places/dr/dr5/museum_of_modern_art/README.md) | 8560 | Passed | Passed | Passed | Passed | Yes |
 | yad_vashem | [Yad Vashem](collections.json) (10/10 members complete) | 47029 | Passed | Passed | Passed | Passed | Yes |
 | centre_georges_pompidou | [Centre Georges Pompidou](../places/u0/u09/centre_georges_pompidou/README.md) | 46857 | Passed | Passed | Passed | Passed | Yes |
@@ -796,13 +796,13 @@ for exact blockers, identity issues and all 1,000 candidates.
 | basilica_of_santa_croce | [Basilica of Santa Croce](../places/sr/srb/basilica_of_santa_croce/README.md) | 2556 | Passed | Passed | Passed | Passed | Yes |
 | wurzburg_residence | [Würzburg Residence](../places/u0/u0z/wurzburg_residence/README.md) | 10080 | Passed | Passed | Passed | Passed | Yes |
 | capitoline_museums | [Capitoline Museums](collections.json) (3/3 members complete) | 15305 | Passed | Passed | Passed | Passed | Yes |
-| yasnaya_polyana | [Yasnaya Polyana](collections.json) (18/20 members complete) | 48397 | Passed | Passed | Pending | Passed | Pending |
+| yasnaya_polyana | [Yasnaya Polyana](collections.json) (17/20 members complete) | 48039 | Pending | Pending | Pending | Pending | Pending |
 | abbey_museum_of_art_and_archaeology | [Abbey Museum of Art and Archaeology](../places/r7/r7h/abbey_museum_of_art_and_archaeology/README.md) | 649 | Passed | Passed | Passed | Passed | Yes |
 | livadia_palace | [Livadia Palace](../places/sz/szb/livadia_palace/README.md) | 170573 | Passed | Passed | Passed | Passed | Yes |
 | royal_spanish_academy | [Royal Spanish Academy](../places/ez/ezj/royal_spanish_academy/README.md) | 25506 | Passed | Passed | Passed | Passed | Yes |
 | maulbronn_monastery | [Maulbronn Monastery](../places/u0/u0w/maulbronn_monastery/README.md) | 36816 | Passed | Passed | Passed | Passed | Yes |
 | royal_palace_of_madrid | [Royal Palace of Madrid](../places/ez/ezj/royal_palace_of_madrid/README.md) | 437360 | Passed | Passed | Passed | Passed | Yes |
-| mini_israel | [Mini Israel](collections.json) (11/11 members complete) | 176425 | Passed | Passed | Passed | Passed | Yes |
+| mini_israel | [Mini Israel](collections.json) (1/11 members complete) | 177678 | Pending | Pending | Pending | Pending | Pending |
 | brest_fortress | [Brest Fortress](../places/u9/u92/brest_fortress/README.md) | 20359 | Passed | Passed | Passed | Passed | Yes |
 | museum_of_fine_arts_boston | [Museum of Fine Arts Boston](../places/dr/drt/museum_of_fine_arts_boston/README.md) | 15704 | Passed | Passed | Passed | Passed | Yes |
 | abbey_and_altenmunster_of_lorsch | [Abbey and Altenmünster of Lorsch](collections.json) (2/2 members complete) | 22461 | Passed | Passed | Passed | Passed | Yes |
@@ -926,7 +926,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | winter_palace | [Winter Palace](../places/ud/udt/winter_palace/README.md) | 63729 | Passed | Passed | Passed | Passed | Yes |
 | uffizi_gallery | [Uffizi Gallery](../places/sr/srb/uffizi_gallery/README.md) | 111413 | Passed | Passed | Passed | Passed | Yes |
 | belvedere | [Belvedere](../places/u2/u2e/belvedere/README.md) | 82014 | Passed | Passed | Passed | Passed | Yes |
-| summer_palace | [Summer Palace](collections.json) (49/49 members complete) | 709035 | Passed | Passed | Passed | Passed | Yes |
+| summer_palace | [Summer Palace](collections.json) (41/49 members complete) | 711195 | Pending | Pending | Pending | Pending | Pending |
 | apostolic_palace | [Apostolic Palace](../places/sr/sr2/apostolic_palace/README.md) | 30375 | Passed | Passed | Passed | Passed | Yes |
 | doges_palace | [Doge's Palace](../places/u2/u20/doges_palace/README.md) | 240229 | Passed | Passed | Passed | Passed | Yes |
 | golestan_palace | [Golestan Palace](../places/tn/tnk/golestan_palace/README.md) | 27645 | Passed | Passed | Passed | Passed | Yes |
@@ -992,10 +992,10 @@ for exact blockers, identity issues and all 1,000 candidates.
 | worker_and_kolkhoz_woman | [Worker and Kolkhoz Woman](../places/uc/ucf/worker_and_kolkhoz_woman/README.md) | 24974 | Passed | Passed | Passed | Passed | Yes |
 | leon_cathedral | [León Cathedral](../places/ez/ezs/leon_cathedral/README.md) | 25378 | Passed | Passed | Passed | Passed | Yes |
 | mother_armenia | [Mother Armenia](../places/sz/szp/mother_armenia/README.md) | 18116 | Passed | Passed | Passed | Passed | Yes |
-| victims_of_acts_of_terror_memorial | [Victims of Acts of Terror Memorial](../places/sv/sv9/victims_of_acts_of_terror_memorial/README.md) | 5965 | Passed | Passed | Passed | Passed | Yes |
+| victims_of_acts_of_terror_memorial | [Victims of Acts of Terror Memorial](../places/sv/sv9/victims_of_acts_of_terror_memorial/README.md) | 6913 | Pending | Pending | Pending | Pending | Pending |
 | kumsusan_palace_of_the_sun | [Kumsusan Palace of the Sun](../places/wy/wyc/kumsusan_palace_of_the_sun/README.md) | 51639 | Passed | Passed | Passed | Passed | Yes |
 | ho_chi_minh_mausoleum | [Ho Chi Minh Mausoleum](../places/w7/w7e/ho_chi_minh_mausoleum/README.md) | 11752 | Passed | Passed | Passed | Passed | Yes |
-| washington_monument_baltimore | [Washington Monument (Baltimore)](../places/dq/dqc/washington_monument_baltimore/README.md) | 62548 | Passed | Passed | Passed | Passed | Yes |
+| washington_monument_baltimore | [Washington Monument (Baltimore)](../places/dq/dqc/washington_monument_baltimore/README.md) | 62548 | Pending | Pending | Pending | Pending | Pending |
 | chiang_kai_shek_memorial_hall | [Chiang Kai-shek Memorial Hall](../places/ws/wsq/chiang_kai_shek_memorial_hall/README.md) | 46362 | Passed | Passed | Passed | Passed | Yes |
 | basilica_of_candelaria | [Basilica of Candelaria](../places/et/eth/basilica_of_candelaria/README.md) | 50163 | Passed | Passed | Passed | Passed | Yes |
 | padrao_dos_descobrimentos | [Padrão dos Descobrimentos](../places/ey/eyc/padrao_dos_descobrimentos/README.md) | 66441 | Passed | Passed | Passed | Passed | Yes |
@@ -1004,16 +1004,16 @@ for exact blockers, identity issues and all 1,000 candidates.
 | albert_memorial | [Albert Memorial](../places/gc/gcp/albert_memorial/README.md) | 241595 | Passed | Passed | Passed | Passed | Yes |
 | segovia_cathedral | [Segovia Cathedral](../places/ez/ezm/segovia_cathedral/README.md) | 186147 | Passed | Passed | Passed | Passed | Yes |
 | metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo | [Metropolitan Cathedral Basilica of the Holy Saviour, Oviedo](../places/ez/eze/metropolitan_cathedral_basilica_of_the_holy_saviour_oviedo/README.md) | 28247 | Passed | Passed | Passed | Passed | Yes |
-| georgia_guidestones | [Georgia Guidestones](../places/dn/dnj/georgia_guidestones/README.md) | 23926 | Passed | Passed | Passed | Passed | Yes |
+| georgia_guidestones | [Georgia Guidestones](../places/dn/dnj/georgia_guidestones/README.md) | 23926 | Pending | Pending | Pending | Pending | Pending |
 | temple_of_literature | [Temple of Literature](../places/w7/w7e/temple_of_literature/README.md) | 45704 | Passed | Passed | Passed | Passed | Yes |
 | cathedral_basilica_of_the_virgin_of_incarnation | [Cathedral Basilica of the Virgin of Incarnation](../places/ey/eys/cathedral_basilica_of_the_virgin_of_incarnation/README.md) | 48110 | Passed | Passed | Passed | Passed | Yes |
 | teatro_real | [Teatro Real](../places/ez/ezj/teatro_real/README.md) | 18381 | Passed | Passed | Passed | Passed | Yes |
 | pamplona_cathedral | [Pamplona Cathedral](../places/ez/ezw/pamplona_cathedral/README.md) | 26126 | Passed | Passed | Passed | Passed | Yes |
 | millennium_of_russia | [Millennium of Russia](../places/ud/udq/millennium_of_russia/README.md) | 166252 | Passed | Passed | Passed | Passed | Yes |
-| mazar_e_quaid | [Mazar-e-Quaid](../places/tk/tkr/mazar_e_quaid/README.md) | 45863 | Passed | Passed | Passed | Passed | Yes |
+| mazar_e_quaid | [Mazar-e-Quaid](../places/tk/tkr/mazar_e_quaid/README.md) | 45863 | Pending | Pending | Pending | Pending | Pending |
 | roman_walls_of_lugo | [Roman Walls of Lugo](../places/ez/ezd/roman_walls_of_lugo/README.md) | 12706 | Passed | Passed | Passed | Passed | Yes |
 | bayterek | [Bayterek](../places/v9/v94/bayterek/README.md) | 18652 | Passed | Passed | Passed | Passed | Yes |
-| arch_of_reunification | [Arch of Reunification](../places/wy/wyc/arch_of_reunification/README.md) | 23300 | Passed | Passed | Passed | Passed | Yes |
+| arch_of_reunification | [Arch of Reunification](../places/wy/wyc/arch_of_reunification/README.md) | 23300 | Passed | Passed | Pending | Passed | Pending |
 | sigismunds_column | [Sigismund's Column](../places/u3/u3q/sigismunds_column/README.md) | 14165 | Passed | Passed | Passed | Passed | Yes |
 | einsiedeln_abbey | [Einsiedeln Abbey](../places/u0/u0q/einsiedeln_abbey/README.md) | 30903 | Passed | Passed | Passed | Passed | Yes |
 | tomb_of_the_unknown_soldier | [Tomb of the Unknown Soldier](../places/uc/ucf/tomb_of_the_unknown_soldier/README.md) | 13015 | Passed | Passed | Passed | Passed | Yes |
@@ -1029,6 +1029,6 @@ for exact blockers, identity issues and all 1,000 candidates.
 | monument_to_minin_and_pozharsky | [Monument to Minin and Pozharsky](../places/uc/ucf/monument_to_minin_and_pozharsky/README.md) | 14811 | Passed | Passed | Passed | Passed | Yes |
 | murcias_cathedral | [Murcia's Cathedral](../places/ey/eyz/murcias_cathedral/README.md) | 36544 | Passed | Passed | Passed | Passed | Yes |
 | pakistan_monument | [Pakistan Monument](../places/tt/ttg/pakistan_monument/README.md) | 27390 | Passed | Passed | Passed | Passed | Yes |
-| forest_of_remembrance | [Forest of Remembrance](../places/ez/ezj/forest_of_remembrance/README.md) | 19657 | Passed | Passed | Passed | Passed | Yes |
+| forest_of_remembrance | [Forest of Remembrance](../places/ez/ezj/forest_of_remembrance/README.md) | 19657 | Pending | Pending | Pending | Pending | Pending |
 
 Regenerate with `node packages/worldgen-earth/scripts/build-structure-readiness.mjs`.

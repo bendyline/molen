@@ -49,16 +49,25 @@ function rock(out, slot, x, v, y, h, width, length, seed, level, c) {
   const b = Math.min(width, length) * (level > 0 ? 0.11 + detail(seed) * 0.06 : 0.02);
   const a = width * 0.5,
     d = length * 0.5;
-  const plan = [
-    [-a + b, -d],
-    [a - b, -d],
-    [a, -d + b],
-    [a, d - b],
-    [a - b, d],
-    [-a + b, d],
-    [-a, d - b],
-    [-a, -d + b],
-  ];
+  // Skyline stones are plain blocks: their chamfer is far below that level's error.
+  const plan =
+    level > 0
+      ? [
+          [-a + b, -d],
+          [a - b, -d],
+          [a, -d + b],
+          [a, d - b],
+          [a - b, d],
+          [-a + b, d],
+          [-a, d - b],
+          [-a, -d + b],
+        ]
+      : [
+          [-a, -d],
+          [a, -d],
+          [a, d],
+          [-a, d],
+        ];
   const lean = (detail(seed + 3) - 0.46) * 0.08;
   const rings = plan.map(([x, z], i) => [x, z, i]);
   const low = rings.map(([u, v0]) => P(x + u, y, v + v0));

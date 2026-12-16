@@ -4,6 +4,7 @@ import {
   quad4,
   rgb,
   roundArch,
+  tri,
   wallFace,
 } from '../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { loft } from './surveyed-church-geometry.mjs';
@@ -370,6 +371,159 @@ function wallRun(out, F, wall, level) {
   }
 }
 
+/**
+ * Runtime-LOD economy for walls traced as many short OSM segments: consecutive wall records that
+ * share an end and their kind, width and height are drawn as one mitred run, simplified
+ * (Douglas-Peucker) within `tolerance` m. Open runs shorter than `minRun` m are left out; `ridge`
+ * draws a two-face ridge section instead of the battered flat-topped one. On street and closer
+ * levels edges are split every 5.7 m for the worn crown, as in wallRun.
+ */
+function wallRuns(out, F, walls, level, { tolerance, minRun = 0, ridge = false }) {
+  const same = (p, q) => Math.abs(p[0] - q[0]) < 1e-6 && Math.abs(p[1] - q[1]) < 1e-6;
+  const runs = [];
+  for (const wall of walls) {
+    const last = runs.at(-1)?.at(-1);
+    const joined =
+      last &&
+      same(last.b, wall.a) &&
+      last.kind === wall.kind &&
+      last.width === wall.width &&
+      last.height === wall.height;
+    if (joined) runs.at(-1).push(wall);
+    else runs.push([wall]);
+  }
+  const ground = ([u, v]) => {
+    const [x, , z] = F.P(u, 0, v);
+    return [x, z];
+  };
+  const gap = ([x, z], [ax, az], [bx, bz]) => {
+    const dx = bx - ax,
+      dz = bz - az,
+      span = dx * dx + dz * dz;
+    const t = span ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / span)) : 0;
+    return Math.hypot(x - ax - dx * t, z - az - dz * t);
+  };
+  for (const run of runs) {
+    const { kind, width, height } = run[0];
+    const closed = run.length > 2 && same(run[0].a, run.at(-1).b);
+    const corners = run.map((w) => ({ p: ground(w.a), base: w.bases[0] }));
+    if (!closed) corners.push({ p: ground(run.at(-1).b), base: run.at(-1).bases[1] });
+    const n = corners.length;
+    const span = (i, j) => Math.hypot(...corners[j % n].p.map((v, k) => v - corners[i % n].p[k]));
+    let length = 0;
+    for (let i = 1; i < (closed ? n + 1 : n); i++) length += span(i - 1, i);
+    if (!closed && length < minRun) continue;
+    const far = closed
+      ? corners.reduce((best, _, i) => (span(0, i) > span(0, best) ? i : best), 0)
+      : n - 1;
+    const keep = new Set([0, far]);
+    const split = (i, j) => {
+      let worst = tolerance,
+        pick = -1;
+      for (let k = i + 1; k < j; k++) {
+        const d = gap(corners[k % n].p, corners[i % n].p, corners[j % n].p);
+        if (d > worst) [worst, pick] = [d, k % n];
+      }
+      if (pick < 0) return;
+      keep.add(pick);
+      split(i, pick);
+      split(pick, j);
+    };
+    split(0, far);
+    if (closed) split(far, n);
+    const kept = [];
+    for (const [i, c] of corners.entries())
+      if (keep.has(i) && !(kept.length && same(kept.at(-1).p, c.p))) kept.push(c);
+    if (closed && kept.length > 1 && same(kept.at(-1).p, kept[0].p)) kept.pop();
+    if (closed && kept.length < 3) kept.splice(0, kept.length, ...corners);
+    const points = [];
+    for (let i = 0; i < kept.length; i++) {
+      points.push(kept[i]);
+      const next = kept[i + 1] ?? (closed ? kept[0] : undefined);
+      if (!next) break;
+      const edge = Math.hypot(next.p[0] - kept[i].p[0], next.p[1] - kept[i].p[1]);
+      const pieces = level < 2 ? 1 : Math.min(18, Math.ceil(edge / 5.7));
+      for (let k = 1; k < pieces; k++)
+        points.push({
+          p: kept[i].p.map((v, j) => lerp(v, next.p[j], k / pieces)),
+          base: lerp(kept[i].base, next.base, k / pieces),
+        });
+    }
+    const m = points.length,
+      segments = closed ? m : m - 1;
+    if (segments < 1) continue;
+    const normal = (i) => {
+      const a = points[i % m].p,
+        b = points[(i + 1) % m].p;
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d];
+    };
+    let along = 0;
+    const frames = points.map(({ p, base }, i) => {
+      if (i > 0) along += Math.hypot(p[0] - points[i - 1].p[0], p[1] - points[i - 1].p[1]);
+      const before = i > 0 || closed ? normal((i - 1 + m) % m) : normal(0);
+      const after = i < segments ? normal(i) : before;
+      const sum = [before[0] + after[0], before[1] + after[1]],
+        size = Math.hypot(...sum);
+      // The corner offset runs along the bisector, 1 / cos(half the turn) long, capped at 2.5.
+      const cos = (1 + before[0] * after[0] + before[1] * after[1]) / 2;
+      const scale = Math.min(2.5, 1 / Math.sqrt(Math.max(cos, 1e-9)));
+      const miter = size < 1e-9 ? before : sum.map((v) => (v / size) * scale);
+      const low = F.floor + base - 0.59,
+        crown = F.floor + base + height * (0.91 + 0.088 * Math.sin(along * 0.35 + height));
+      return { p, miter, low, crown };
+    });
+    const at = ({ p, miter }, offset, y) => [p[0] + miter[0] * offset, y, p[1] + miter[1] * offset];
+    const half = width / 2,
+      shoulder = ridge ? 0 : half * 0.78;
+    const tint = kind === 'earth' ? adobes : sandstone;
+    for (let i = 0; i < segments; i++) {
+      const a = frames[i],
+        b = frames[(i + 1) % m];
+      quad4(
+        out,
+        kind,
+        at(a, half, a.low),
+        at(b, half, b.low),
+        at(b, shoulder, b.crown),
+        at(a, shoulder, a.crown),
+        tint,
+      );
+      quad4(
+        out,
+        kind,
+        at(b, -half, b.low),
+        at(a, -half, a.low),
+        at(a, -shoulder, a.crown),
+        at(b, -shoulder, b.crown),
+        tint,
+      );
+      if (!ridge)
+        quad4(
+          out,
+          kind === 'earth' ? 'earth' : 'broken',
+          at(a, shoulder, a.crown),
+          at(b, shoulder, b.crown),
+          at(b, -shoulder, b.crown),
+          at(a, -shoulder, a.crown),
+          kind === 'earth' ? adobes : broken,
+        );
+    }
+    if (closed) continue;
+    for (const [frame, end] of [
+      [frames[0], false],
+      [frames[m - 1], true],
+    ]) {
+      const cap = [at(frame, half, frame.low), at(frame, -half, frame.low)];
+      if (ridge) cap.push(at(frame, 0, frame.crown));
+      else cap.push(at(frame, -shoulder, frame.crown), at(frame, shoulder, frame.crown));
+      if (!end) cap.reverse();
+      if (ridge) tri(out, kind, ...cap, tint);
+      else quad4(out, kind, ...cap, tint);
+    }
+  }
+}
+
 function ring(x, z, r, count) {
   return Array.from({ length: count }, (_, i) => {
     const t = (i * Math.PI * 2) / count;
@@ -377,7 +531,8 @@ function ring(x, z, r, count) {
   });
 }
 
-function osiride(out, F, item, level, mode) {
+// `figures`: false leaves the skyline statue off the pillar; 1 lofts torso and head in one band.
+function osiride(out, F, item, level, mode, figures) {
   const { u, v, h, r } = item;
   fbox(out, 'stone', F, u - r, u + r, -0.24, h, v - r, v + r, sandstone);
   const facing = -1;
@@ -386,6 +541,7 @@ function osiride(out, F, item, level, mode) {
     facade([sx, sz], mode === 'habu' ? F.along.map((n) => n * facing) : F.normal),
     F.floor,
   );
+  if (level === 0 && figures === false) return;
   if (level === 0) {
     fbox(
       out,
@@ -417,7 +573,12 @@ function osiride(out, F, item, level, mode) {
     [h * 0.96, 0.49],
     [h * 0.985, 0.35],
   ];
-  const bands = (rows) => (level === 1 ? rows.filter((_, i) => i % 2 === 0) : rows);
+  const bands = (rows) =>
+    figures === 1
+      ? [rows[0], rows.at(-1)]
+      : level === 1
+        ? rows.filter((_, i) => i % 2 === 0)
+        : rows;
   groundLoft(out, F, 'dressed', body, bands(torso), dressed);
   groundLoft(out, F, 'dressed', body, bands(head), dressed, true);
   const d = r * 0.57;
@@ -476,11 +637,13 @@ function osiride(out, F, item, level, mode) {
   }
 }
 
-function column(out, F, item, level, mode) {
+// `economy.columns` may set `sides` for round shafts and `profile`, the level whose shaft profile
+// a papyrus column takes (never finer than its own); `economy.figures` goes to the osirides.
+function column(out, F, item, level, mode, economy = {}) {
   const { u, v, h, r, kind } = item;
   if (level === 0 && h < 2.75) return;
   if (kind === 'osiride') {
-    osiride(out, F, item, level, mode);
+    osiride(out, F, item, level, mode, economy.figures);
     return;
   }
   if (kind === 'pillar') {
@@ -488,7 +651,8 @@ function column(out, F, item, level, mode) {
     return;
   }
   const [x, , z] = F.P(u, 0, v);
-  const perimeter = ring(x, z, r, [4, 6, 14, 20][level]);
+  const perimeter = ring(x, z, r, economy.columns?.sides ?? [4, 6, 14, 20][level]);
+  const shape = Math.min(level, economy.columns?.profile ?? level);
   if (kind === 'stump') {
     groundLoft(
       out,
@@ -520,8 +684,13 @@ function column(out, F, item, level, mode) {
     );
     return;
   }
+  // A shaft with the skyline profile still ends under the abacus block.
+  const plain = [
+    [-0.24, 0.99],
+    [h * 0.948, 1.18],
+  ];
   const shaft =
-    level === 1
+    shape === 1
       ? [
           [-0.24, 1.18],
           [h * 0.1, 0.94],
@@ -539,7 +708,7 @@ function column(out, F, item, level, mode) {
           [h * 0.935, 1.37],
           [h * 0.961, 1.37],
         ];
-  groundLoft(out, F, 'stone', perimeter, shaft, sandstone, true);
+  groundLoft(out, F, 'stone', perimeter, shape === 0 ? plain : shaft, sandstone, true);
   const box = r * 1.09;
   fbox(out, 'dressed', F, u - box, u + box, h * 0.948, h, v - box, v + box, dressed);
   if (level > 1)
@@ -556,10 +725,11 @@ function column(out, F, item, level, mode) {
     );
 }
 
-function magazine(out, F, s, level) {
+// Every `stride`th cross wall is drawn (every third on the skyline unless an economy says).
+function magazine(out, F, s, level, stride = level === 0 ? 3 : 1) {
   let index = 0;
   for (let u = s.from; u < s.to; u += s.step, index++) {
-    if (level === 0 && index % 3 !== 0) continue;
+    if (index % stride !== 0) continue;
     const fragments = level < 2 ? 1 : 3;
     for (let i = 0; i < fragments; i++) {
       const width = (s.right - s.left) / fragments;
@@ -636,7 +806,13 @@ function debris(out, F, fragment, level) {
   groundLoft(out, F, 'broken', ring, levels, broken, true);
 }
 
-export function buildTemple(out, site, level) {
+/**
+ * `economy` (optional, for runtime levels only) trims a level for sites with many traced walls
+ * and columns: `runs` joins walls (see wallRuns), `columns` ({ sides, profile, stride }: every
+ * `stride`th papyrus column), `figures` (see osiride) and `magazines` (every nth cross wall; 0
+ * for none). Without it every level is drawn as before.
+ */
+export function buildTemple(out, site, level, economy = {}) {
   const { origin, axis, meters } = site.frame;
   const f = facade(origin, axis);
   const F = {
@@ -647,13 +823,15 @@ export function buildTemple(out, site, level) {
   const atGrade = ({ grade }) =>
     grade === undefined ? F : { ...liftFrame(F, grade), floor: F.floor + grade };
   for (const item of site.gates) gateway(out, atGrade(item), item, level);
-  for (const item of site.walls) {
-    if (level === 0 && item.height < 1.92) continue;
-    wallRun(out, F, item, level);
-  }
+  const walls = site.walls.filter((item) => level > 0 || item.height >= 1.92);
+  if (economy.runs) wallRuns(out, F, walls, level, economy.runs);
+  else for (const item of walls) wallRun(out, F, item, level);
+  const stride = economy.columns?.stride ?? 1;
+  let papyrus = 0;
   for (const [i, item] of site.columns.entries()) {
+    if (item.kind === 'papyrus' && papyrus++ % stride !== 0) continue;
     if (level === 0 && item.h < 4.2 && i % 2 === 1) continue;
-    column(out, atGrade(item), item, level, site.mode);
+    column(out, atGrade(item), item, level, site.mode, economy);
   }
   for (const { u, v, y, h } of site.lintels)
     fbox(out, 'dressed', F, u[0], u[1], y, y + h, v[0], v[1], dressed);
@@ -663,7 +841,8 @@ export function buildTemple(out, site, level) {
       fbox(out, 'pavers', F, u[0], u[1], y0, y0 + h, v[0], v[1], ashlar);
     }
   }
-  for (const item of site.magazines) magazine(out, F, item, level);
+  if (economy.magazines !== 0)
+    for (const item of site.magazines) magazine(out, F, item, level, economy.magazines);
   for (const item of site.fragments) {
     if (level > 0 || item.h >= 2) debris(out, F, item, level);
   }

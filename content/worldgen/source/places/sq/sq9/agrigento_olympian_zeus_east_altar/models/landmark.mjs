@@ -91,24 +91,28 @@ function foundationBed(out, tier, section, seed) {
       last = points.at(-1);
     fragment(out, 'eroded', first, last, width, -0.34, tall ? lo * 0.7 : lo, 0, stone.low, seed);
     if (tall) {
-      for (let i = 1; i < points.length; i += 3) {
+      // Two double-length piers per row keep the skyline inside its triangle budget.
+      for (let i = 1; i < points.length; i += 6) {
         const a = points[i - 1],
-          b = points[i];
+          b = points[Math.min(i + 1, points.length - 1)];
         const h = mix(lo, hi, 0.35 + 0.56 * variance(seed * 23 + i));
         fragment(out, 'worked', a, b, width * 0.88, -0.06, h, 0, stone.buff, seed);
       }
     }
     return;
   }
-  for (let i = 1; i < points.length; i++) {
+  // District lower beds pair their blocks to stay inside the derivative ceiling.
+  const step = tier === 1 && kind === 'lower-bed' ? 2 : 1;
+  for (let i = 1; i < points.length; i += step) {
+    const last = Math.min(i + step - 1, points.length - 1);
     const a = points[i - 1],
-      b = points[i];
+      b = points[last];
     const m = (i * 3 + seed) % 19;
     const tone = variance(3 * seed + i);
     const along = (t) => a.map((v, k) => mix(v, b[k], t));
     const joint = [0.002, 0.022, 0.037, 0.046][tier];
     const start = along(i === 1 ? 0 : joint + tone * 0.015);
-    const end = along(i === points.length - 1 ? 1 : 1 - joint - (1 - tone) * 0.038);
+    const end = along(last === points.length - 1 ? 1 : 1 - joint - (1 - tone) * 0.038);
     const cutWidth = width * (0.86 + 0.25 * tone);
     const damage = tier === 1 ? 0 : tier === 2 ? 0.57 : 0.96;
     const worn = tall && (m > 4 || tone > 0.62);

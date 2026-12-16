@@ -101,27 +101,32 @@ function reach(p, dir) {
 }
 
 // Samples s0..s1 of a ray family, refined until the slope top and deck edge are straight between
-// neighbours to `tol` metres, and no step exceeds `step`.
-function sampleRays(s0, s1, ray, tol, step) {
-  const sample = (s) => {
+// neighbours to `tol` metres, and no step exceeds `step`. A distant level (`coarse` > 0) then keeps
+// only the samples whose slope top or deck edge stands more than `coarse` metres off the chord
+// between the samples kept round it, or whose height does by more than `coarse` × pitch
+// (Douglas-Peucker over the refined samples). The kept rays then run up to `coarse` metres (never
+// more than their own length) past the meeting line, so the chords of neighbouring slopes overlap
+// there instead of leaving slits.
+function sampleRays(s0, s1, ray, tol, step, coarse = 0) {
+  const sample = (s, past = 0) => {
     const { p, dir } = ray(s);
-    const far = reach(p, dir);
+    let far = reach(p, dir);
+    far += Math.min(past, far);
     const top = Math.min(far, roofRise / roofPitch);
     return {
+      s,
       p,
       top: [p[0] + dir[0] * top, p[1] + dir[1] * top],
       far: [p[0] + dir[0] * far, p[1] + dir[1] * far],
       y: eaveBase + top * roofPitch,
     };
   };
-  const off = (m, a, b, k) =>
-    ['top', 'far'].some(
-      (key) =>
-        Math.hypot(
-          m[key][0] - a[key][0] - (b[key][0] - a[key][0]) * k,
-          m[key][1] - a[key][1] - (b[key][1] - a[key][1]) * k,
-        ) > tol,
+  const miss = (m, a, b, k, key) =>
+    Math.hypot(
+      m[key][0] - a[key][0] - (b[key][0] - a[key][0]) * k,
+      m[key][1] - a[key][1] - (b[key][1] - a[key][1]) * k,
     );
+  const off = (m, a, b, k) => ['top', 'far'].some((key) => miss(m, a, b, k, key) > tol);
   const refine = (a, sa, b, sb) => {
     const ks = [0.25, 0.5, 0.75];
     const split =
@@ -133,7 +138,31 @@ function sampleRays(s0, s1, ray, tol, step) {
     return [...refine(a, sa, m, sm), ...refine(m, sm, b, sb)];
   };
   const last = sample(s1);
-  return [...refine(sample(s0), s0, last, s1), last];
+  const samples = [...refine(sample(s0), s0, last, s1), last];
+  if (!coarse) return samples;
+  const keep = new Set([0, samples.length - 1]);
+  const split = (i, j) => {
+    const a = samples[i],
+      b = samples[j];
+    let worst = coarse,
+      pick = -1;
+    for (let m = i + 1; m < j; m++) {
+      const c = samples[m],
+        k = (c.s - a.s) / (b.s - a.s);
+      const off = Math.max(
+        miss(c, a, b, k, 'top'),
+        miss(c, a, b, k, 'far'),
+        Math.abs(c.y - a.y - (b.y - a.y) * k) / roofPitch,
+      );
+      if (off > worst) [worst, pick] = [off, m];
+    }
+    if (pick < 0) return;
+    keep.add(pick);
+    split(i, pick);
+    split(pick, j);
+  };
+  split(0, samples.length - 1);
+  return samples.filter((_, i) => keep.has(i)).map(({ s }) => sample(s, coarse));
 }
 
 function roofTri(out, a, b, c, tint) {
@@ -148,6 +177,7 @@ function roofTri(out, a, b, c, tint) {
 function genericRoof(out, level) {
   const tol = [0.06, 0.04, 0.03, 0.02][level];
   const turn = [Math.PI / 8, Math.PI / 12, Math.PI / 16, Math.PI / 24][level];
+  const coarse = [0.8, 0.3, 0, 0][level];
   const strip = (samples, tint, apex) => {
     for (let i = 0; i + 1 < samples.length; i++) {
       const a = samples[i],
@@ -167,7 +197,14 @@ function genericRoof(out, level) {
   for (const [i, edge] of roofEdges.entries()) {
     const { a, d, n, length, tint } = edge;
     strip(
-      sampleRays(0, length, (s) => ({ p: [a[0] + d[0] * s, a[1] + d[1] * s], dir: n }), tol, 8),
+      sampleRays(
+        0,
+        length,
+        (s) => ({ p: [a[0] + d[0] * s, a[1] + d[1] * s], dir: n }),
+        tol,
+        8,
+        coarse,
+      ),
       tint,
       false,
     );
@@ -180,7 +217,7 @@ function genericRoof(out, level) {
       p: edge.b,
       dir: [n[0] * Math.cos(s) + n[1] * Math.sin(s), n[1] * Math.cos(s) - n[0] * Math.sin(s)],
     });
-    strip(sampleRays(0, angle, ray, tol, turn), tint, true);
+    strip(sampleRays(0, angle, ray, tol, turn, coarse), tint, true);
   }
 }
 
