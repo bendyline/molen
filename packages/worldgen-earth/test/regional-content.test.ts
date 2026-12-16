@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { ECOLOGY_ATLAS_EXAMPLE } from '../src/kernel/ecology-atlas-schema';
 import { projectWgs84 } from '../src/kernel/projection';
 import { createRegionResolver } from '../src/kernel/region';
-import { createRegionalLibrary, type RegionalCatalogDoc } from '../src/kernel/regional-content';
+import {
+  createRegionalLibrary,
+  type RegionalCatalogDoc,
+  regionalRepaintedScatterId,
+} from '../src/kernel/regional-content';
 import { regionalCatalogSchema } from '../src/kernel/regional-content-schema';
 import { createRegionalEnvironment } from '../src/kernel/regional-environment';
 
@@ -188,6 +192,61 @@ describe('composable regional content', () => {
     expect(() =>
       createRegionalLibrary([{ ...base, requires: [{ id: extension.id, version: 1 }] }, extension]),
     ).toThrow(/cycle/);
+  });
+
+  it("repaints a habitat's ground for part of its range without copying its rules", () => {
+    const doc = catalog();
+    const earth = {
+      default: '#6a574a',
+      colors: { residential: '#685c4a', urban_ground: '#6a574a' },
+      fixed: ['residential', 'urban_ground'],
+    };
+    const townsProfile: RegionalCatalogDoc['profiles'][number] = {
+      id: 'test.earth_towns',
+      title: 'Forest towns on bare earth',
+      priority: 20,
+      match: { ecoregions: [7] },
+      scatter: 'test.trees',
+      surface: earth,
+    };
+    doc.profiles.push(townsProfile);
+    const library = createRegionalLibrary([regionalCatalogSchema.parse(doc)]);
+    const forest = library.select({
+      ecoregion: { id: 1, biome: 4, name: 'Forest', realm: 'Palearctic' },
+    });
+    const towns = library.select({
+      ecoregion: { id: 7, biome: 4, name: 'Forest towns', realm: 'Palearctic' },
+    });
+    // The habitat elsewhere keeps its own ground.
+    expect(forest.scatter?.id).toBe('test.trees');
+    expect(forest.scatter?.surface.default).toBe('#808080');
+    // Its towns' region: the same rules under an id of their own, with the profile's ground.
+    expect(towns.ecologyProfile).toBe('test.earth_towns');
+    expect(towns.scatter?.id).toBe('test.trees.earth_towns');
+    expect(towns.scatter?.id).toBe(regionalRepaintedScatterId(townsProfile));
+    expect(towns.scatter?.surface).toEqual(earth);
+    expect(towns.scatter?.rules).toEqual(forest.scatter?.rules);
+    expect(library.scatters.get('test.trees.earth_towns')).toBe(towns.scatter);
+    // One document per profile, so a selection's identity holds from call to call.
+    expect(
+      library.select({ ecoregion: { id: 7, biome: 4, name: 'Forest towns', realm: 'Palearctic' } })
+        .scatter,
+    ).toBe(towns.scatter);
+    // A repaint needs the scatter it repaints.
+    townsProfile.scatter = 'test.missing';
+    expect(() => createRegionalLibrary([doc])).toThrow(/missing scatter/);
+    // And a schema-valid ground.
+    townsProfile.scatter = 'test.trees';
+    expect(() =>
+      regionalCatalogSchema.parse({
+        ...doc,
+        profiles: doc.profiles.map((profile) =>
+          profile.surface === undefined
+            ? profile
+            : { ...profile, surface: { ...profile.surface, default: 'brown' } },
+        ),
+      }),
+    ).toThrow();
   });
 
   it('rejects competing channels and missing scatter references before generation', () => {

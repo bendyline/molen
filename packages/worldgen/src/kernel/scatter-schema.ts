@@ -231,6 +231,59 @@ const rule = z.strictObject({
     .optional(),
 });
 
+/** A scatter's ground (`ScatterDoc.surface`), also a regional profile's repaint of it. */
+export const scatterSurfaceSchema: z.ZodType<ScatterDoc['surface']> = z.strictObject({
+  default: z
+    .string()
+    .regex(COLOR_RE, "must be '#rrggbb'")
+    .describe('Surface color for unlisted labels.'),
+  colors: z
+    .record(z.string(), z.string().regex(COLOR_RE, "must be '#rrggbb'"))
+    .describe("Label pattern to '#rrggbb' surface color (exact, then word match).")
+    .default({}),
+  detail: z
+    .record(z.string(), z.tuple([unit, unit]))
+    .optional()
+    .describe(
+      'Exact label to [brush, bare] ground detail, each 0..1: the share of dark shrub speckle the ground shows where single shrubs are too small or too many to place (from the air, scrubland is its sum), and how often lighter bare-soil patches (vacant lots, worn ground) break it up.',
+    ),
+  water: z
+    .string()
+    .regex(COLOR_RE, "must be '#rrggbb'")
+    .optional()
+    .describe(
+      "Open water's color seen from above where this rule set applies, from matched orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host tints its water with the color of the region under its camera; absent, its own or the default.",
+    ),
+  fixed: z
+    .array(z.string().min(1))
+    .optional()
+    .describe(
+      "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
+    ),
+  seasons: z
+    .array(
+      z.strictObject({
+        title: z.string().min(1).describe("What the season is, for people: 'dry summer'."),
+        months: z
+          .array(z.int().min(1).max(12))
+          .min(1)
+          .max(11)
+          .describe(
+            'Calendar months 1..12 north of the equator; south of it the same season falls six months later.',
+          ),
+        colors: z
+          .record(z.string().min(1), z.string().regex(COLOR_RE, "must be '#rrggbb'"))
+          .describe(
+            "Label to '#rrggbb' while the season lasts; open_ground is also the surface's default.",
+          ),
+      }),
+    )
+    .optional()
+    .describe(
+      "Colors some labels take for part of the year here, such as the straw of unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn only when the host names a month (the real-world view's vegetationMonth); without one the ground keeps `colors`. A season is what the ground is made of in those months, so like `fixed` a host's land palette does not repaint its labels while it lasts. Seasons may not share a month.",
+    ),
+});
+
 export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
   format: z.literal('molen/scatter@1').describe("Format envelope; always 'molen/scatter@1'."),
   id: z
@@ -240,57 +293,7 @@ export const scatterSchema: z.ZodType<ScatterDoc> = z.strictObject({
   title: z.string().min(1).describe('Human title.'),
   doc: z.string().optional(),
   version: z.int().min(1).describe('Bump to re-roll every placement.').default(1),
-  surface: z.strictObject({
-    default: z
-      .string()
-      .regex(COLOR_RE, "must be '#rrggbb'")
-      .describe('Surface color for unlisted labels.'),
-    colors: z
-      .record(z.string(), z.string().regex(COLOR_RE, "must be '#rrggbb'"))
-      .describe("Label pattern to '#rrggbb' surface color (exact, then word match).")
-      .default({}),
-    detail: z
-      .record(z.string(), z.tuple([unit, unit]))
-      .optional()
-      .describe(
-        'Exact label to [brush, bare] ground detail, each 0..1: the share of dark shrub speckle the ground shows where single shrubs are too small or too many to place (from the air, scrubland is its sum), and how often lighter bare-soil patches (vacant lots, worn ground) break it up.',
-      ),
-    water: z
-      .string()
-      .regex(COLOR_RE, "must be '#rrggbb'")
-      .optional()
-      .describe(
-        "Open water's color seen from above where this rule set applies, from matched orthophotos: deep, cold or turbid water reads far darker than the sky it reflects. A host tints its water with the color of the region under its camera; absent, its own or the default.",
-      ),
-    fixed: z
-      .array(z.string().min(1))
-      .optional()
-      .describe(
-        "Labels of `colors` that a host's land palette does not repaint here: what the ground is made of in this region, not a shade of the usual material (school grounds of bare soil, stone cemeteries, paved yards where the usual ones are lawn). A host palette restyles every other label.",
-      ),
-    seasons: z
-      .array(
-        z.strictObject({
-          title: z.string().min(1).describe("What the season is, for people: 'dry summer'."),
-          months: z
-            .array(z.int().min(1).max(12))
-            .min(1)
-            .max(11)
-            .describe(
-              'Calendar months 1..12 north of the equator; south of it the same season falls six months later.',
-            ),
-          colors: z
-            .record(z.string().min(1), z.string().regex(COLOR_RE, "must be '#rrggbb'"))
-            .describe(
-              "Label to '#rrggbb' while the season lasts; open_ground is also the surface's default.",
-            ),
-        }),
-      )
-      .optional()
-      .describe(
-        "Colors some labels take for part of the year here, such as the straw of unwatered grass in a dry summer (the Pacific Northwest's lowlands, the Mediterranean). Drawn only when the host names a month (the real-world view's vegetationMonth); without one the ground keeps `colors`. A season is what the ground is made of in those months, so like `fixed` a host's land palette does not repaint its labels while it lasts. Seasons may not share a month.",
-      ),
-  }),
+  surface: scatterSurfaceSchema,
   defaults: z.strictObject({
     avoid,
     slopeMax: unit.describe('Default slope limit.').default(0.75),

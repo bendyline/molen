@@ -408,7 +408,10 @@ drags at the wheels, and deep enough it holds the car fast (`vehicleState.snowDe
 40% of its drag and half of the drag its bumps add: the stock off-road truck does about 90 km/h
 on grass and 80 on a forest floor. Surface and weather multiply: wet grass is worse than either.
 The callback is asked once per step for each moving car; `vehicleState.surfaceGrip` reports the
-result. In an Earth view the ground drawn under the car answers it (see below).
+result, and `vehicleState.surfaceRoughness` the ground's unevenness (with lying snow blended in;
+absent on pavement). The sound pack's car voices read it: tires squeal and roar only on pavement
+(on grass a car held at full throttle spins its wheels at `skid` 1 the whole time), and rough
+ground rumbles instead. In an Earth view the ground drawn under the car answers it (see below).
 
 Top and reverse speeds, rolling resistance, mass, wheel geometry and terrain tolerances come
 from `vehicle.spec` as before, and `yawInertia` defaults from the body size.

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   BUILT_UP_LAND_FLOOR,
+  TERRAIN_BUILT_UP_CALIBRATION,
   terrainBuildingCoverage,
+  terrainBuiltUpFloor,
   terrainUrbanGroundCoverage,
 } from '../src/building-coverage';
 import { createBuiltUpTileEnricher } from '../src/built-up-client';
@@ -198,6 +200,52 @@ describe('built-up grid', () => {
     const carried = { ...tile, buildingCoverage: { size: 4, cells: Array(16).fill(0.05) } };
     terrainUrbanGroundCoverage(carried, 4);
     expect(carried.buildingCoverage.cells[0]).toBe(0.05);
+  });
+
+  it('reads the evidence against footprints that account for most of it', () => {
+    const { scale, missing, complete } = TERRAIN_BUILT_UP_CALIBRATION;
+    // A suburb whose footprints are complete (Cupertino: 28% under footprints, 35% evidence):
+    // three quarters of the evidence is less than the footprints, which stand.
+    expect(terrainBuiltUpFloor(0.28, 0.35)).toBe(0.28);
+    // A less complete one (Phoenix: 22% and 35%) keeps three quarters of the evidence.
+    expect(terrainBuiltUpFloor(0.22, 0.35)).toBeCloseTo(0.35 * scale, 6);
+    // Footprints accounting for little (a container yard, unmapped houses): all of it.
+    expect(terrainBuiltUpFloor(0, 0.4)).toBeCloseTo(0.4, 6);
+    expect(terrainBuiltUpFloor(0.4 * missing, 0.4)).toBeCloseTo(0.4, 6);
+    // Between, a straight blend.
+    const between = (missing + complete) / 2;
+    expect(terrainBuiltUpFloor(0.4 * between, 0.4)).toBeCloseTo(0.4 * (scale + (1 - scale) / 2), 6);
+    // Evidence below the footprints, or none, leaves them as they are.
+    expect(terrainBuiltUpFloor(0.5, 0.3)).toBe(0.5);
+    expect(terrainBuiltUpFloor(0.2, 0)).toBe(0.2);
+    expect(terrainBuiltUpFloor(0, 0)).toBe(0);
+    // Never below the footprints, anywhere on the blend.
+    for (let f = 0; f <= 1; f += 0.05)
+      for (let e = 0; e <= 1; e += 0.05)
+        expect(terrainBuiltUpFloor(f, e)).toBeGreaterThanOrEqual(f);
+  });
+
+  it('gives the evidence as measured when asked for it uncalibrated', () => {
+    const tile = createEmptyTerrainSemanticTile();
+    // A whole tile 30% under footprints (one big roof per cell would do; a carried grid is simpler)
+    // and 36% built in the evidence.
+    const carried = {
+      ...tile,
+      buildingCoverage: { size: 4, cells: Array(16).fill(0.3) },
+      builtUp: {
+        source: 'fixture',
+        year: 2020,
+        columns: 1,
+        rows: 1,
+        box: [0, 0, 1, 1] as [number, number, number, number],
+        values: [0.36],
+      },
+    };
+    expect(terrainUrbanGroundCoverage(carried, 4).cells[5]).toBeCloseTo(0.3, 6);
+    expect(terrainUrbanGroundCoverage(carried, 4, { calibrated: false }).cells[5]).toBeCloseTo(
+      0.36,
+      6,
+    );
   });
 
   it("reads a shore cell's evidence over its land, not its water", () => {

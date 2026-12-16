@@ -31,6 +31,13 @@ const TRAFFIC = { 'ambientAgent.state': ['move', 'wait'] };
 const LEAD = { 'ambientAgent.consist': { exists: false } };
 const speed = (points) => curve('self.speed', points);
 const rpm = (points) => curve('vehicleState.rpm', points);
+/**
+ * The unevenness of the ground under a car's wheels, 0–1 (stone 0.35, gravel 0.45, grass 0.6,
+ * scrub 0.85). The kernel leaves it out on pavement, and an absent signal reads as 0, so these
+ * curves say what pavement sounds like at their 0 end, and a kernel too old to report it plays
+ * pavement everywhere.
+ */
+const rough = (points) => curve('vehicleState.surfaceRoughness', points);
 const air = (points) => curve('aircraftState.rpm', points);
 const ahead = curve('self.listenerAngle', [
   [0, 1.15],
@@ -145,15 +152,24 @@ function car({
 /** Tires, skid, wind and road noise: every road vehicle on four wheels. */
 const ROLLING = [
   {
+    // The roar of tread on pavement. It fades as the ground gets rough, where the rumble below
+    // takes over: on dirt and grass it was a road's hiss under a car crossing a field. Boards and
+    // snow keep most of it, cobbles a little.
     name: 'tires',
     sound: 'vehicle.tire.asphalt',
     when: { 'listener.surface': { exists: true } },
-    gainFrom: speed([
-      [1, 0],
-      [8, 0.3],
-      [30, 0.85],
-      [50, 1],
-    ]),
+    gainFrom: [
+      speed([
+        [1, 0],
+        [8, 0.3],
+        [30, 0.85],
+        [50, 1],
+      ]),
+      rough([
+        [0.2, 1],
+        [0.45, 0],
+      ]),
+    ],
     pitchFrom: speed([
       [5, 0.85],
       [40, 1.25],
@@ -179,6 +195,9 @@ const ROLLING = [
     // keyboard) sits just under it, 0.4–0.47: the driver's hands stop short of the slide. Starting
     // at 0.2 squealed through every one. Slides run 0.55–1: a full-lock plough at city speeds, a
     // power slide, braking into a turn, the handbrake.
+    // Only pavement squeals. On grass, dirt or a field the tires slip all the time (a sedan held
+    // at full throttle on grass sits at skid 1, its wheels spinning), and sliding on loose ground
+    // makes no squeal: there the squeal played without a break. Cobbles keep a little of it.
     name: 'skid',
     sound: 'vehicle.skid',
     gainFrom: [
@@ -191,7 +210,59 @@ const ROLLING = [
         [2, 0],
         [6, 1],
       ]),
+      rough([
+        [0.25, 1],
+        [0.42, 0],
+      ]),
     ],
+  },
+  {
+    // Rough ground under the wheels: a low rumble and its bumps, rising as the kernel's shake
+    // does (the ground's roughness, full from 8 m/s), and kept small: it sits under the engine.
+    // Stone and boards rumble a little; snow (0.3) softly.
+    name: 'rough',
+    sound: 'vehicle.tire.rough',
+    gain: 0.55,
+    gainFrom: [
+      rough([
+        [0.05, 0],
+        [0.35, 0.45],
+        [0.85, 1],
+      ]),
+      speed([
+        [0.5, 0],
+        [8, 0.85],
+        [20, 1],
+      ]),
+    ],
+    pitchFrom: speed([
+      [2, 0.8],
+      [20, 1.15],
+    ]),
+  },
+  {
+    // Inside, the cabin's isolation would take the rumble away, but it comes up through the
+    // seat and the floor: heard there as the cabin's road noise is.
+    name: 'rough-cabin',
+    sound: 'vehicle.tire.rough',
+    perspective: 'interior',
+    gain: 0.35,
+    gainFrom: [
+      rough([
+        [0.05, 0],
+        [0.35, 0.45],
+        [0.85, 1],
+      ]),
+      speed([
+        [0.5, 0],
+        [8, 0.85],
+        [20, 1],
+      ]),
+    ],
+    pitchFrom: speed([
+      [2, 0.8],
+      [20, 1.15],
+    ]),
   },
   {
     name: 'wind',

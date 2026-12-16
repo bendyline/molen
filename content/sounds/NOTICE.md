@@ -232,6 +232,7 @@ loudness-normalized and re-encoded as MP3 by `tools/build.mjs`.
 | [Wind noise on a car body at speed](tools/synth.mjs) | Molen contributors | molen | `vehicle.wind` |
 | [Tire roar on asphalt](tools/synth.mjs) | Molen contributors | molen | `vehicle.tire.asphalt` |
 | [Runway roll: tire rumble and joint thumps](tools/synth.mjs) | Molen contributors | molen | `aircraft.ground.roll` |
+| [Rough ground: tire and suspension rumble, uneven bumps and a light scrub of soil](tools/synth.mjs) | Molen contributors | molen | `vehicle.tire.rough` |
 | [Stall warning horn](tools/synth.mjs) | Molen contributors | molen | `aircraft.warning.stall` |
 | [Landing gear warning horn](tools/synth.mjs) | Molen contributors | molen | `aircraft.warning.gear` |
 | [Electric car motor and inverter whine](tools/synth.mjs) | Molen contributors | molen | `vehicle.electric.motor` |

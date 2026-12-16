@@ -209,6 +209,12 @@ export interface VehicleStateData extends VehicleDamageState {
   assist?: number;
   /** Grip of the surface under the wheels relative to dry pavement, when the host reports one. */
   surfaceGrip?: number;
+  /**
+   * 0–1 unevenness of the ground under the wheels (`VehicleSurface.roughness`, with lying snow
+   * blended in): what shakes the body on its springs. Absent on pavement and smooth ground. Sound
+   * reads it: tires squeal on pavement, and rumble over rough ground instead.
+   */
+  surfaceRoughness?: number;
   /** Meters of lying snow under the vehicle; absent on bare ground. */
   snowDepth?: number;
   /** Deep snow is holding the vehicle against its own drive. */
@@ -2491,6 +2497,8 @@ export function stepVehicle(
   if (assist > 0 || state.assist !== undefined) next.assist = assist;
   if (surface || lying.coverage > 0) next.surfaceGrip = surfaceGrip;
   else delete next.surfaceGrip;
+  if (roughness > 0) next.surfaceRoughness = roughness;
+  else delete next.surfaceRoughness;
   if (snowDepth > 0) next.snowDepth = snowDepth;
   else delete next.snowDepth;
   if (stuck) next.stuck = true;

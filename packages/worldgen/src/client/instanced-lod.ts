@@ -70,9 +70,9 @@ const HANDOVER_EASE: readonly [number, number] = [0.55, 0.85];
  */
 const HANDOVER_STEPS = 24;
 /**
- * Steps a batch moves in one update once drawn: what refining needs can jump as a full tile budget
- * frees or takes up room, and the plants then cross the few steps over a few frames instead of in
- * one. Its first update goes straight to its step, so a batch that appears already eased is not
+ * Steps a batch moves in one update once drawn: what refining needs can jump as a host's full
+ * refinement budget frees or takes up room, and the plants then cross the few steps over a few
+ * frames instead of in one. Its first update goes straight to its step, so a batch that appears already eased is not
  * seen shrinking.
  */
 const HANDOVER_STEPS_PER_UPDATE = 2;

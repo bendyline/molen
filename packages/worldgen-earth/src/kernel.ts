@@ -185,7 +185,11 @@ export type {
   RegionalSelection,
   RegionalWildlifePopulation,
 } from './kernel/regional-content';
-export { createRegionalLibrary, matchesRegionalProfile } from './kernel/regional-content';
+export {
+  createRegionalLibrary,
+  matchesRegionalProfile,
+  regionalRepaintedScatterId,
+} from './kernel/regional-content';
 export {
   regionalCatalogSchema,
   registerRegionalCatalogSchema,

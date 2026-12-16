@@ -378,6 +378,10 @@ describe('road surfaces', () => {
     expect(coast(on('grass')).state.speed).toBeLessThan(coast(flat).state.speed - 1);
     expect(coast(on('grass')).state.surfaceGrip).toBeCloseTo(0.55, 6);
     expect(coast(flat).state.surfaceGrip).toBeUndefined();
+    // Sound reads the ground's unevenness: rough ground rumbles, pavement says nothing.
+    expect(coast(on('grass')).state.surfaceRoughness).toBeCloseTo(0.6, 6);
+    expect(coast(on('asphalt')).state.surfaceRoughness).toBeUndefined();
+    expect(coast(flat).state.surfaceRoughness).toBeUndefined();
     let shake = 0;
     drive(3, coasting, rolling(15), {
       env: on('grass'),

@@ -88,6 +88,16 @@ washes up and grows on beaches is much the same along most coasts, so it is kept
 in every habitat. The bundled ecology catalog has a temperate shore (seaweed wrack, shells,
 driftwood, dune grass) and a tropical one (shells, driftwood, beach vines), placed by distance from
 mapped water.
+A profile's `surface` repaints its `scatter`'s ground (`ScatterDoc.surface`) for the profile's
+region alone: the habitat's plants on ground that is not the habitat's, without a copy of its
+rules. The selection is the scatter with that surface under an id of its own
+(`regionalRepaintedScatterId`: the scatter's id and the profile's last segment), so it composes
+beside the habitat like a habitat of its own; its plants are the habitat's, placed on seeds of
+their own. The bundled ecology catalog paints the towns of sub-Saharan Africa this way: the
+rainforest's plants in Africa's moist forest ecoregions, the mangrove's on the Guinean, Central
+African, East African and Madagascar coasts and the African savanna's in the Sudanian and Sahelian
+savannas, each on the laterite earth Sentinel-2 shows round the houses, `fixed` against a host's
+lawn and grey paving (the African savanna's own scatter carries its earth palette directly).
 Architecture catalogs may name `stylePack`, matching the resolved style pack's `name` identity
 (the default is `molen-worldgen-default`, distinct from its content-pack ID).
 
@@ -537,7 +547,7 @@ also include high windows and larger service doors.
 
 ## Agricultural land use
 
-All 41 habitat profiles supply an independent `agriculture` channel, refined by eleven worldwide
+All 44 habitat profiles supply an independent `agriculture` channel, refined by eleven worldwide
 agricultural overrides (including the Corn Belt, Cerrado/Pampas, Indus/Gangetic plains and Japan's
 smallholdings). It activates only on
 mapped or retrieved farmland, cropland, orchards, vineyards, plantations and pasture. Climate

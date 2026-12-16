@@ -1,5 +1,5 @@
-import { writeFileSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync, writeFileSync } from 'node:fs';
+import { mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { sha256 } from '@bendyline/molen-pack';
@@ -55,6 +55,65 @@ describe('regional content build', () => {
         }),
       ).rejects.toThrow('Model changed during regional build: model/asset.json');
       expect(await readFile(join(outDir, 'index.json'), 'utf8')).toBe(repaired);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps the archives of the build it replaces and removes older ones', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'molen-regional-prune-'));
+    if (!resolve(root).startsWith(join(resolve(tmpdir()), 'molen-regional-prune-')))
+      throw new Error('Unexpected temporary directory');
+    try {
+      const source = join(root, 'source');
+      const outDir = join(root, 'out');
+      await mkdir(join(source, 'model'), { recursive: true });
+      await writeFile(
+        join(source, 'molen-pack.source.json'),
+        JSON.stringify({ format: 'molen/pack-source@1', id: 'example.styles', version: '1' }),
+      );
+      const build = async (fill: number) => {
+        const bytes = new Uint8Array(1000).fill(fill);
+        await writeFile(join(source, 'model/model.glb'), bytes);
+        await writeFile(
+          join(source, 'model/asset.json'),
+          JSON.stringify({
+            format: 'molen/asset@1',
+            kind: 'model',
+            id: 'example.model',
+            files: { main: 'model.glb' },
+            hash: await sha256(bytes),
+          }),
+        );
+        const built = await buildRegionalPacks(source, { outDir });
+        return { files: Object.values(built.shards).map((entry) => entry.file), built };
+      };
+      const present = (file: string) => existsSync(join(outDir, file));
+
+      const first = await build(17);
+      expect(first.files).toHaveLength(2);
+      expect(first.built.removed).toEqual([]);
+      const past = new Date(Date.now() - 3_600_000);
+      // An archive no index lists (a failed build's), another pack's, and one written but not
+      // yet listed by a build running alongside.
+      const orphan = 'example.styles.models.shared.p009-0123456789ab.zip';
+      const otherPack = 'example.stylesheet-0123456789ab.zip';
+      const concurrent = 'example.styles.models.g_c2.p001-ba9876543210.zip';
+      for (const file of [orphan, otherPack, concurrent])
+        await writeFile(join(outDir, file), 'zip');
+      for (const file of [orphan, otherPack]) await utimes(join(outDir, file), past, past);
+      const future = new Date(Date.now() + 3_600_000);
+      await utimes(join(outDir, concurrent), future, future);
+
+      const second = await build(23);
+      expect(second.built.removed).toEqual([orphan]);
+      for (const file of [...first.files, ...second.files, otherPack, concurrent])
+        expect(present(file)).toBe(true);
+
+      const third = await build(29);
+      expect(third.built.removed).toEqual([...first.files].sort());
+      for (const file of [...second.files, ...third.files, otherPack, concurrent])
+        expect(present(file)).toBe(true);
     } finally {
       await rm(root, { recursive: true, force: true });
     }

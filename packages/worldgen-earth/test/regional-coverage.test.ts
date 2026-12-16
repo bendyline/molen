@@ -397,6 +397,42 @@ describe('shipped global ecological coverage', () => {
     expect(library.select({}).scatter).toBeUndefined();
   });
 
+  it("paints Africa's towns on earth over their habitat's own plants, and nowhere else", () => {
+    const sites: Array<[string, number, number, string, string, string]> = [
+      // [place, lon, lat, profile, the habitat whose plants it keeps, its town ground]
+      ['Monrovia', -10.77, 6.29, 'african_moist_forest', 'rainforest', '#6a574a'],
+      ['Kinshasa', 15.31, -4.32, 'african_savanna', 'african_savanna', '#755e4f'],
+      ['Nairobi', 36.82, -1.29, 'african_savanna', 'african_savanna', '#755e4f'],
+      ['Lagos', 3.37, 6.5, 'african_mangrove', 'mangrove', '#6a574a'],
+      ['Bamako', -8, 12.64, 'sahelian_savanna', 'african_savanna', '#936b57'],
+    ];
+    for (const [name, lon, lat, profile, habitat, paved] of sites) {
+      const ecoregion = geography.at(lon, lat);
+      if (ecoregion === undefined) throw new Error(`No geography at ${name}`);
+      const selected = library.select({ ecoregion });
+      expect(selected.ecologyProfile, name).toBe(`molen.ecology.habitat.${profile}`);
+      const own = library.scatters.get(`molen.ecology.scatter.${habitat}`);
+      expect(selected.scatter?.rules, name).toEqual(own?.rules);
+      const surface = selected.scatter?.surface;
+      expect(surface?.colors.urban_ground, name).toBe(paved);
+      // A host's palette (written for lawns and grey paving) does not repaint the town's ground.
+      for (const label of ['open_ground', 'residential', 'urban_ground', 'urban_area'])
+        expect(surface?.fixed, `${name}: ${label}`).toContain(label);
+    }
+    // South Africa's coast and the rainforest elsewhere keep their own ground.
+    for (const [name, lon, lat] of [
+      ['Durban', 31.02, -29.86],
+      ['Amazon', -60.1, -3.1],
+      ['Borneo', 116, 0],
+    ] as const) {
+      const ecoregion = geography.at(lon, lat);
+      if (ecoregion === undefined) throw new Error(`No geography at ${name}`);
+      expect(library.select({ ecoregion }).scatter?.surface.fixed ?? [], name).not.toContain(
+        'urban_ground',
+      );
+    }
+  });
+
   it('grows no conifer in Sonoran towns, leads their planted trees with palms and plants streets sparsely', () => {
     for (const [name, lon, lat] of [
       ['Yuma', -114.62, 32.7],

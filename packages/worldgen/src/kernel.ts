@@ -152,7 +152,7 @@ export {
   sampleScatter,
   sampleScatterSteps,
 } from './kernel/scatter';
-export { scatterSchema, validateScatter } from './kernel/scatter-schema';
+export { scatterSchema, scatterSurfaceSchema, validateScatter } from './kernel/scatter-schema';
 export type {
   ScatterAltitude,
   ScatterAvoid,

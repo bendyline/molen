@@ -1172,10 +1172,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -1208,8 +1214,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -1327,10 +1376,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -1363,8 +1418,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -1482,10 +1580,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -1518,8 +1622,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -1637,10 +1784,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -1673,8 +1826,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -1792,10 +1988,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -1828,8 +2030,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -1910,10 +2155,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -1946,8 +2197,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -2105,10 +2399,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -2141,8 +2441,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -2260,10 +2603,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -2296,8 +2645,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -2415,10 +2807,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -2451,8 +2849,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",
@@ -2570,10 +3011,16 @@
               "exists": true
             }
           },
-          "gainFrom": {
-            "signal": "self.speed",
-            "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
-          },
+          "gainFrom": [
+            {
+              "signal": "self.speed",
+              "curve": [[1, 0], [8, 0.3], [30, 0.85], [50, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.2, 1], [0.45, 0]]
+            }
+          ],
           "pitchFrom": {
             "signal": "self.speed",
             "curve": [[5, 0.85], [40, 1.25]]
@@ -2606,8 +3053,51 @@
             {
               "signal": "self.speed",
               "curve": [[2, 0], [6, 1]]
+            },
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.25, 1], [0.42, 0]]
             }
           ]
+        },
+        {
+          "name": "rough",
+          "sound": "vehicle.tire.rough",
+          "gain": 0.55,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
+        },
+        {
+          "name": "rough-cabin",
+          "sound": "vehicle.tire.rough",
+          "perspective": "interior",
+          "gain": 0.35,
+          "gainFrom": [
+            {
+              "signal": "vehicleState.surfaceRoughness",
+              "curve": [[0.05, 0], [0.35, 0.45], [0.85, 1]]
+            },
+            {
+              "signal": "self.speed",
+              "curve": [[0.5, 0], [8, 0.85], [20, 1]]
+            }
+          ],
+          "pitchFrom": {
+            "signal": "self.speed",
+            "curve": [[2, 0.8], [20, 1.15]]
+          }
         },
         {
           "name": "wind",

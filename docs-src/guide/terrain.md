@@ -903,8 +903,17 @@ from the map's footprints: a container terminal mapped with a few sheds and no l
 (Shinagawa, Tokyo: 40-50% built, a tenth under footprints) was drawn as the region's lawn, and is
 now paving. A cell's share counts its water too, so each is read over its land, from the tile's
 mapped water polygons (a cell under a quarter land is read as a quarter: `BUILT_UP_LAND_FLOOR`);
-without that, a quayside cell a quarter water read 20-31% built against 41-51% behind it. Earth
-tiles' scatter agrees with the paint: the painted shrub crowns, the wild plants of unmapped ground
+without that, a quayside cell a quarter water read 20-31% built against 41-51% behind it. The
+evidence is then read against the footprints (`terrainBuiltUpFloor`, `TERRAIN_BUILT_UP_CALIBRATION`):
+a 10 m settlement layer reads a low-rise neighbourhood as more built than its footprints (a roof's
+edge pixels, sheds, carports, drives), 1.2-1.5 times them in suburbs whose footprints are complete
+(Cupertino, Phoenix, London's terraces). Raised to it in full, those suburbs paved 30-58% of their
+ground and drew a grey wash over their yards threaded with green where the evidence crossed the
+ramp. Where the footprints cover 60% or more of what the evidence says, three quarters of the
+evidence stands; at 40% or less, all of it, with a blend between. The suburbs now pave 6-38%, and
+ports, freight yards and unmapped settlements, whose footprints account for little, pave as before
+(Oakland's port 56%, Seattle's SoDo 52%). `terrainUrbanGroundCoverage(tile, size, { calibrated:
+false })` gives the evidence as measured. Earth tiles' scatter agrees with the paint: the painted shrub crowns, the wild plants of unmapped ground
 (scatter rules naming only `open_ground`) and the yard canopy guessed round a small building on
 unmapped ground all thin by the share paved. Evidence says how much is built, not how tall, so
 height priors stay on the footprints (`terrainBuildingCoverage`). Paved ground is drawn in the

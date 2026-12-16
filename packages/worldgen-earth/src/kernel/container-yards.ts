@@ -668,7 +668,9 @@ export function containerYards(
       return false;
     if (inside(ports, u, v)) return true;
     if (tile.builtUp === undefined) return false;
-    urban ??= terrainUrbanGroundCoverage(tile);
+    // The evidence as measured: its surplus over the footprints is what this reads, and the
+    // calibration the paint reads by trims part of a modest surplus away.
+    urban ??= terrainUrbanGroundCoverage(tile, undefined, { calibrated: false });
     mapped ??= terrainBuildingCoverage(tile);
     const evidence = sampleTerrainBuildingCoverage(urban, u, v);
     return (

@@ -294,6 +294,31 @@ const RECIPES = {
         [bursts(92, 22, 0.08, (f) => band(f, 30, 400)), 0.6],
       ),
   },
+  // A car's tires and springs over grass, dirt or a field. No CC0 recording has it without an
+  // engine in it (the ones that exist are cabins on bumpy roads, engine and all), and a second
+  // engine under the car's own voice would be wrong. Most of it lies between 60 and 300 Hz so
+  // that laptop and phone speakers, which give little under 100 Hz, still carry it.
+  'rough-ground': {
+    title: 'Rough ground: tire and suspension rumble, uneven bumps and a light scrub of soil',
+    make: () =>
+      mix(
+        // The tires and springs working over uneven ground.
+        [
+          swell(
+            noise(111, (f) => band(f, 45, 1400, 2) * peak(f, 110, 0.9, 6) * tilt(f, -2.5, 200)),
+            0.15,
+            4,
+            112,
+          ),
+          1,
+        ],
+        // Bumps: thuds at uneven times, some harder than others.
+        [bursts(113, 40, 0.14, (f) => band(f, 50, 360) * peak(f, 120, 1, 4)), 0.9],
+        // Clods and pebbles under the tread, grass brushing the underside: quiet and broad.
+        [bursts(114, 120, 0.025, (f) => band(f, 700, 5000, 1) * tilt(f, -3)), 0.16],
+        [noise(115, (f) => band(f, 400, 4000, 1) * tilt(f, -4)), 0.08],
+      ),
+  },
   'stall-horn': {
     title: 'Stall warning horn (reed horn near 1.7 kHz)',
     make: () =>

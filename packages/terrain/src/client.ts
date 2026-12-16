@@ -53,9 +53,11 @@ export {
   blurTerrainBuildingCoverage,
   sampleTerrainBuildingCoverage,
   TERRAIN_BUILDING_COVERAGE_SIZE,
+  TERRAIN_BUILT_UP_CALIBRATION,
   type TerrainBuildingCoverage,
   type TerrainUrbanGroundRamp,
   terrainBuildingCoverage,
+  terrainBuiltUpFloor,
   terrainUrbanGroundCoverage,
 } from './building-coverage';
 export {

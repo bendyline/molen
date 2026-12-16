@@ -13,7 +13,7 @@ each source. See the audio guide (`docs-src/guide/audio.md`) for how experiences
 | --- | --- |
 | `ambience.*` | rain, thunder, wind, birds (park, forest and eight regional recordings), crickets, river, city traffic, dungeon |
 | `world.*` | about 110 beds: regional birds, night insects and frogs, cicadas, wind (also in pines and grass), gusts, surf, lakes, harbors, rain, rivers, city and residential traffic, motorways, pedestrian and level-crossing signals, crowds |
-| `vehicle.*` | petrol, V8, diesel and heavy-diesel engines idling and under load; motorcycle, V-twin, scooter, tuk-tuk and snowmobile engines; electric drive whine and warning hum; tires on asphalt and gravel, skids, body wind, cabin road noise; car, truck and scooter horns; air brakes, doors, wipers; bicycle, skateboard and ski rolling |
+| `vehicle.*` | petrol, V8, diesel and heavy-diesel engines idling and under load; motorcycle, V-twin, scooter, tuk-tuk and snowmobile engines; electric drive whine and warning hum; tires on asphalt and gravel, a rough-ground rumble, skids (on pavement only), body wind, cabin road noise; car, truck and scooter horns; air brakes, doors, wipers; bicycle, skateboard and ski rolling |
 | `aircraft.*` | flat and radial pistons and their cabin, the P-51's Merlin, small and large turboprops and their cabin, airliner thrust and cabin, fighter idle and afterburner, generated turbine whine, jet roar and reheat, propeller buzz, airflow, runway roll, stall and gear horns; five kinds of helicopter and their cabin; piston and turbine starts; touchdown chirps, flap and gear motors |
 | `rail.*`, `boat.*` | a diesel locomotive, North American and European horns, bell, wheels, tram ride, bell and traction hum; outboard, inboard and ship engines, ship horn, hull wash, rigging, lapping |
 | `street.*` | horns, sirens (North America, Europe, Japan), a motorcycle and a bus going by, a dog, crows (North America, Japan) |
@@ -52,7 +52,7 @@ on top of a recording it made them sound like jets.
 ## Generated sounds
 
 `tools/synth.mjs` writes the loops no recording does well: turbine whine, jet roar and reheat,
-airflow and body wind, tire and runway rumble, stall and gear horns, electric
+airflow and body wind, tire, rough-ground and runway rumble, stall and gear horns, electric
 drive whine and warning hum, traction hum and bicycle tires. Each is computed from a fixed seed,
 is exactly 2^18 samples long and periodic by construction, so it loops with no crossfade
 (`"periodic": true`). Their origins in `sources.json` carry `"synth": "<recipe>"`; `fetch.mjs`

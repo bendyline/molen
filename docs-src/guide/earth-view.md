@@ -1499,8 +1499,9 @@ Existing monolithic packs work unchanged. Hosts opening cores from offline stora
 before `loadEarthContent`; its optional `maxOpenArchives` controls the idle cache. The wrapper's
 manifest describes the physical core, while `has`, `paths` and reads also expose explicitly
 routed model paths. Ordinary `pack:molen.worldgen.default/...` references continue to resolve.
-The builder publishes the index after all shards and keeps old hash-named archives for viewers
-already using them; deployment storage may retire those versions after its cache lifetime.
+The builder publishes the index after all shards and keeps the hash-named archives of the build it
+replaced for viewers already using them; it removes older ones from its output directory, and
+deployment storage may retire those versions after its cache lifetime.
 
 The terrain package can reference split archive families (`pmtiles-set` sources), or you can pass
 your own transports as `archives.elevation`, `archives.landcover` and `archives.features`. That is
