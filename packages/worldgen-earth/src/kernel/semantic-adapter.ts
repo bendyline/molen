@@ -71,6 +71,7 @@ import {
 } from './floating-homes';
 import { batchGroundCrowns, pavedOpenGroundGate } from './ground-crowns';
 import { corridor } from './infill-geometry';
+import { keepClearFor, roadsideIndex } from './keep-clear';
 import {
   contextLabelForPolygon,
   isCemeteryOutline,
@@ -460,6 +461,12 @@ function infillStyleLookup(geom: TileGeometry, options: SemanticAdapterOptions):
 const MIN_BUILDING_VERTICES = 24;
 /** Metres a storey adds to a stand-in whose map names its levels, as distant shells assume. */
 const STAND_IN_LEVEL_HEIGHT = 3.2;
+/**
+ * A building whose lowest floor stands more than this above the ground (a skybridge) keeps no
+ * road clear: nothing it carries stands at street level. molen-terrain's street-fit.ts draws the
+ * same line.
+ */
+const RAISED_OFF_THE_STREET = 2;
 /** A stand-in whose style is unknown: plain plaster under a grey roof. */
 const PLAIN_LOOK: DistantLook = { wall: [0.78, 0.76, 0.72], roof: [0.5, 0.48, 0.46] };
 /** Looks worked out per style, kept for a pack's lifetime (see distantBuildingLooks). */
@@ -683,6 +690,11 @@ export function semanticTileToBatch(
     const floatingHomes = associateFloatingHomes(tile, mapped, size, ground, options.water);
     const floatingStyle =
       options.pack.archstyles[FLOATING_HOME_STYLE] !== undefined ? FLOATING_HOME_STYLE : undefined;
+    // The roads near each footprint, which what its style builds out from the walls (verandas,
+    // awnings, porches, steps, balconies, eaves) stays out of (keep-clear.ts). Generalized
+    // footprints are merged blocks, not walls.
+    const roadside =
+      tile.buildingsGeneralized || pieces.length === 0 ? undefined : roadsideIndex(tile, size);
     for (const piece of pieces) {
       const { feature, labels, polygon: source, polygonIndex } = piece;
       const host = isMapOverrideFeature(feature);
@@ -736,6 +748,11 @@ export function semanticTileToBatch(
           : {}),
         ...(host ? hostBuildingChoices(feature, options.pack.archstyles) : {}),
       };
+      // A building raised off the ground (a skybridge) has nothing at street level to keep back.
+      if (roadside !== undefined && !((feature.minHeight ?? 0) > RAISED_OFF_THE_STREET)) {
+        const keepClear = keepClearFor(roadside, polygon);
+        if (keepClear !== undefined) request.keepClear = keepClear;
+      }
       // Neither the map nor a host says how tall: the style's guess stays within its town.
       if (!host && infill === undefined && height === undefined && levels === undefined)
         request.fallbackLevelsMax = storeyCeiling;

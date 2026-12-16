@@ -28,11 +28,34 @@ export interface FacadeDetailBudget {
   remaining: number;
 }
 
+/** A porch shallower than this, meters, is left off: a step and a canopy no deeper read as nothing. */
+const MIN_PORCH_DEPTH = 0.4;
+/** A veranda cut shallower than this, meters, is left off its wall. */
+const MIN_VERANDA_DEPTH = 0.45;
+/** A veranda cut shallower than this, meters, is a hood on the wall, with no posts under it. */
+const VERANDA_POST_DEPTH = 0.8;
+/** Awnings cut shallower than this, meters, are left off. */
+const MIN_AWNING_DEPTH = 0.2;
+/** A balcony cut shallower than this, meters, is left off. */
+const MIN_BALCONY_DEPTH = 0.45;
+
+/**
+ * Room in front of the wall with facade key `key`, meters: what `FacadeInput.wallRoom` says for an
+ * outer-ring wall a road passes close to, else `Infinity`.
+ */
+export function roomInFront(input: Pick<FacadeInput, 'wallRoom'>, key: number): number {
+  return key < 4096
+    ? (input.wallRoom?.get(key) ?? Number.POSITIVE_INFINITY)
+    : Number.POSITIVE_INFINITY;
+}
+
 /**
  * A step in front of a doorway under a small canopy on two posts: what makes a door in a flat
  * wall an entrance. About sixty vertices, so a style gives it to a share of its buildings. Over a
  * stoop, whose landing reaches `landing` out from the wall, the stoop is the step: the porch
- * draws none and keeps its posts on the landing.
+ * draws none and keeps its posts on the landing. Where a road passes close to the wall
+ * (`FacadeInput.wallRoom`) the porch, canopy and all, keeps within the room in front of it, or is
+ * left off.
  */
 export function buildPorch(
   edge: FacadeDetailEdge,
@@ -48,8 +71,10 @@ export function buildPorch(
   const side = 0.38;
   const s0 = Math.max(0.05, doorStart - side);
   const s1 = Math.min(edge.length - 0.05, doorEnd + side);
-  const depth = Math.min(porch.depth, landing ?? porch.depth, Math.max(0.4, (s1 - s0) * 0.8));
-  if (s1 - s0 < 0.9) return;
+  // The canopy reaches 0.12 m past the step: the room limits that.
+  const room = roomInFront(input, edge.key) - 0.12;
+  const depth = Math.min(porch.depth, landing ?? porch.depth, room, Math.max(0.4, (s1 - s0) * 0.8));
+  if (s1 - s0 < 0.9 || room < MIN_PORCH_DEPTH) return;
   const point = (s: number, y: number, d: number): Vec3 => [
     edge.a[0] + edge.dir[0] * s + edge.normal[0] * d,
     y,
@@ -200,6 +225,9 @@ export function buildFacadeDetails(
   if (!details || budget.remaining < 20) return;
   const trim = input.trim;
   const roof = input.roof ?? trim;
+  // Where a road passes close, what stands out from this wall keeps within the room in front of
+  // it; 0.03 m is what a canopy's fascia and a post reach past their nominal depth.
+  const room = roomInFront(input, edge.key) - 0.03;
   const point = (s: number, y: number, depth: number): Vec3 => [
     edge.a[0] + edge.dir[0] * s + edge.normal[0] * depth,
     y,
@@ -453,6 +481,7 @@ export function buildFacadeDetails(
       shutters(s0, s1, y0, y1);
     if (
       details.awnings &&
+      room >= MIN_AWNING_DEPTH &&
       y1 + 0.25 < edge.top &&
       !blocked(s0 - 0.13, s1 + 0.13, y1 + 0.12, y1 + 0.28)
     )
@@ -460,11 +489,14 @@ export function buildFacadeDetails(
         Math.max(corner, s0 - 0.16),
         Math.min(edge.length - corner, s1 + 0.16),
         y1 + 0.22,
-        Math.min(details.awnings.depth, (s1 - s0) * 0.8),
+        Math.min(details.awnings.depth, (s1 - s0) * 0.8, room),
       );
     const balcony = details.balconies;
+    // A balcony's floor slab reaches 0.05 m past its depth.
+    const balconyRoom = room - 0.02;
     if (
       !balcony ||
+      balconyRoom < MIN_BALCONY_DEPTH ||
       edge.key >= 4096 ||
       window.floor === 0 ||
       window.bay % balcony.every !== 0 ||
@@ -476,7 +508,7 @@ export function buildFacadeDetails(
       continue;
     const a = Math.max(corner, s0 - 0.22),
       b = Math.min(edge.length - corner, s1 + 0.22);
-    const depth = Math.min(balcony.depth, (b - a) * 0.7);
+    const depth = Math.min(balcony.depth, (b - a) * 0.7, balconyRoom);
     const floor = y0 - 0.16;
     if (floor <= input.base || floor + 0.95 >= edge.top || budget.remaining < 240) continue;
     balconies++;
@@ -496,18 +528,21 @@ export function buildFacadeDetails(
   const veranda = details.veranda;
   if (
     veranda &&
+    room >= MIN_VERANDA_DEPTH &&
     edge.key < 4096 &&
     !input.raised &&
     edge.top - input.base >= 2.7 &&
     edge.length >= 3
   ) {
-    const depth = Math.min(veranda.depth, edge.length / 3);
+    const wanted = Math.min(veranda.depth, edge.length / 3);
+    const depth = Math.min(wanted, room);
     const y =
       input.base + Math.min(input.groundFloorHeight - 0.12, 3.1, edge.top - input.base - 0.16);
     if (y - input.base < 2.45 || blocked(corner, edge.length - corner, y - 0.16, y + 0.1, false))
       return;
     canopy(corner, edge.length - corner, y, depth);
-    if (veranda.columns) {
+    // Cut by a road to less than a person's step, it is a hood on the wall: no posts under it.
+    if (veranda.columns && !(depth < wanted && depth < VERANDA_POST_DEPTH)) {
       const count = Math.max(
         1,
         Math.min(10, Math.round((edge.length - 2 * corner) / Math.max(2.5, input.bayWidth))),

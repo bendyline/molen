@@ -68,6 +68,7 @@ import type {
   Vec2,
 } from './types';
 import { NIGHT_ROWS } from './types';
+import { leastRoom, wallRooms } from './wall-room';
 import { buildFoundationSkirt, buildWalls, groundFit, type WallUv } from './walls';
 
 export interface BoxPlacement {
@@ -390,6 +391,11 @@ function generateBuildingGeometry(
   const holes = analysis.rectilinear
     ? analysis.localHoles.map((hole) => hole.map((point) => toWorld(analysis.frame, point)))
     : analysis.holes;
+  // Where a road passes close, how far what stands out from each wall may reach (wall-room.ts),
+  // measured on the outline as built. A roof has one overhang all round: its eaves keep within
+  // the least room of any wall.
+  const rooms = wallRooms(outline, input.request.keepClear);
+  const overhang = Math.min(recipe.roof.overhang, leastRoom(rooms));
   // A floating building's ground is its float's deck, wherever the map's ground under it lies (a
   // lake bed, or a bank its outline reaches over): it and all it carries stand level on that.
   const waterline = input.request.waterline;
@@ -605,7 +611,7 @@ function generateBuildingGeometry(
         eave,
         rise: mansard ? Math.max(recipe.roof.lowerRise, 1) : recipe.roof.rise,
         maxHeight: mansard ? MANSARD_DECK_HEIGHT : DECK_ROOF_HEIGHT,
-        overhang: Math.min(recipe.roof.overhang, 0.45),
+        overhang: Math.min(overhang, 0.45),
         span: Math.min(analysis.width, analysis.depth),
         tier: geometryTier,
       },
@@ -619,7 +625,7 @@ function generateBuildingGeometry(
         {
           eave,
           height: recipe.roof.rise * Math.max(0.5, Math.min(analysis.width, analysis.depth) / 2),
-          overhang: recipe.roof.overhang,
+          overhang,
           tier: geometryTier,
         },
         surfaces,
@@ -685,7 +691,7 @@ function generateBuildingGeometry(
           eave,
           rise,
           lowerRise: recipe.roof.lowerRise,
-          overhang: recipe.roof.overhang,
+          overhang,
           tier: geometryTier,
           surfaces,
           shedDirection,
@@ -705,7 +711,7 @@ function generateBuildingGeometry(
             eave,
             rise,
             lowerRise: recipe.roof.lowerRise,
-            overhang: recipe.roof.overhang,
+            overhang,
             tier: geometryTier,
             surfaces,
             shedDirection,
@@ -733,7 +739,7 @@ function generateBuildingGeometry(
             eave,
             rise,
             lowerRise: recipe.roof.lowerRise,
-            overhang: recipe.roof.overhang,
+            overhang,
             tier: geometryTier,
             surfaces,
             shedDirection,
@@ -1136,6 +1142,7 @@ function generateBuildingGeometry(
           : {}),
         ...(seams !== undefined ? { seamEdges: seams } : {}),
         ...(blind !== undefined ? { blindEdges: blind } : {}),
+        ...(rooms !== undefined ? { wallRoom: rooms } : {}),
         ...(recipe.facade.paint !== undefined ? { paint: recipe.facade.paint } : {}),
         // Walls on falling ground show the storeys the slope exposes, down toward the pavement.
         ...(recipe.minHeight === 0

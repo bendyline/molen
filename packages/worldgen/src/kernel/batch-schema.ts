@@ -156,6 +156,19 @@ const buildingRequest = z.strictObject({
       'Outline edge indices shared with a neighbouring building: walls with no openings or trim.',
     )
     .optional(),
+  keepClear: z
+    .array(
+      z.strictObject({
+        a: point,
+        b: point,
+        halfWidth: z.number().finite().nonnegative().max(40),
+      }),
+    )
+    .max(64)
+    .describe(
+      'Roads passing close, as centreline stretches with half their width in local meters: verandas, awnings, porches, steps, balconies and eaves stay out of them.',
+    )
+    .optional(),
   fallbackLevelsMax: z
     .int()
     .min(1)

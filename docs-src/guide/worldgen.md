@@ -211,6 +211,18 @@ inside it, and is omitted on one narrower than 3.5 m. A spire's or a belfry's to
 twice the wall, but no more than 45 m over the base unless that is needed to clear the roof by
 its own width: a tower taller than a parish church's is a mapped one.
 
+A request's `keepClear` lists the roads and tracks that pass close to the building, each a
+straight stretch of centreline (`a` to `b`, in the outline's local meters) with the half width
+that must stay clear of it (`KeepClearStretch`). Nothing the style builds out from the walls
+reaches into them. Each wall of the outline as built measures the room in front of it, out to
+the near edge of a stretch that passes in front of it, less 0.25 m (`KEEP_CLEAR_MARGIN`). On that
+wall a veranda, its posts and canopy, awnings, a porch, balconies and a door's steps keep within
+the room: a veranda cut shallower than 0.8 m is a hood with no posts and one shallower than
+0.45 m is left off, and steps that would run into the road turn to run along the wall. A roof
+has one overhang all round, so its eaves keep within the least room of any wall. The walls
+themselves stay where the outline puts them. `wallRooms(ring, keepClear)` gives the room per
+wall for other pipelines.
+
 A request's `stack` says where it stands among mapped parts stacked on one another, as a tower's
 stages are. A `capped` stage has another standing on it: it ends in a plain deck, with no roof of
 its own, parapet or rooftop. A `tower` stage has tiers of small plain openings (punched, at most
@@ -524,6 +536,17 @@ regional rules send to their row-house styles. A mapped part and what remains of
 are one building, not each other's neighbours; generalized footprints, a host's buildings and
 inferred ones take no part. `associatePartyWalls(pieces, tileSize)` and `isAttached` are
 exported for other pipelines.
+
+Streets are drawn close to the walls that line them: a fitted street's asphalt stops 0.6 m
+short of the nearer wall. So that a veranda's posts or a porch never stand in the carriageway,
+the adapter gives every ground-standing building with walls of its own (not generalized
+blocks, nor one raised more than 2 m off the ground) the stretches of road and track that come
+within 3 m of its footprint as the request's `keepClear`, at most 24, the nearest. Streets,
+service roads, motorways and aeroways count at the width they are drawn, railways and tramways at
+a train's half width (1.7 m); footpaths, tunnels, bridges and ways on another layer do not. The
+tile's segments are gridded once, where the tile is generated (a worker, given one), and each
+footprint reads a few cells: on a synthetic town tile of 5,400 houses and 15,000 road segments,
+about 9 ms in all.
 
 A recognized business gives its building a frontage and a sign. Whether it also replaces the
 building depends on the region. A regional profile with a style rule for the class `shop_shell`
