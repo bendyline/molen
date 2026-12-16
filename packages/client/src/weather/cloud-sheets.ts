@@ -287,15 +287,17 @@ export class CloudSheet {
 
   /**
    * Place and light the sheet for one frame. `camera` and `origin` give the rendered camera
-   * position and the floating origin; `wind` the mean wind; `fine` whether the quality allows the
-   * finer look (high, ultra); `hidden` hides it (a closed deck between it and the camera).
+   * position and the floating origin; `drift` how far the mean wind has carried the clouds (meters,
+   * world X and Z) and `axis` the unit heading the pattern lies along (CloudDrift); `fine` whether
+   * the quality allows the finer look (high, ultra); `hidden` hides it (a closed deck between it
+   * and the camera).
    */
   update(
     layer: ResolvedCloudSheet<SheetType> | undefined,
-    seconds: number,
     camera: THREE.Vector3,
     origin: readonly [number, number, number],
-    wind: readonly [number, number, number],
+    drift: readonly [number, number],
+    axis: readonly [number, number],
     far: number,
     light: SheetLight,
     fine: boolean,
@@ -312,16 +314,14 @@ export class CloudSheet {
     // Above the camera it lies behind every cloud below it; below the camera, in front.
     this.mesh.renderOrder = altitude > camera.y ? -0.5 : 0.5;
     // High layers ride the jet stream, faster than the wind below.
-    const drift = layer.type.startsWith('cirro') || layer.type === 'cirrus' ? 2.5 : 1.6;
-    const speed = Math.hypot(wind[0], wind[2]);
-    const ax = speed > 0.01 ? wind[0] / speed : 1;
-    const az = speed > 0.01 ? wind[2] / speed : 0;
+    const faster = layer.type.startsWith('cirro') || layer.type === 'cirrus' ? 2.5 : 1.6;
+    const [ax, az] = axis;
     const perMeter = genus.frequency / layer.scale;
-    // The pattern position of the rendered origin along and across the wind, wrapped in double.
-    const along =
-      (origin[0] - wind[0] * drift * seconds) * ax + (origin[2] - wind[2] * drift * seconds) * az;
-    const across =
-      -(origin[0] - wind[0] * drift * seconds) * az + (origin[2] - wind[2] * drift * seconds) * ax;
+    // The pattern position of the rendered origin along and across the heading, wrapped in double.
+    const px = origin[0] - drift[0] * faster;
+    const pz = origin[2] - drift[1] * faster;
+    const along = px * ax + pz * az;
+    const across = -px * az + pz * ax;
     const opticalDepth =
       layer.density * layer.thickness * CLOUD_OPTICAL_DEPTH_PER_METER[layer.type];
     // A sheet's opacity at full cover: 1 - e^-τ, a little less where the eye looks straight up.

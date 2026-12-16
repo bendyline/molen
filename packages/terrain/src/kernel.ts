@@ -41,10 +41,13 @@ export {
   TERRAIN_URBAN_GROUND_CLASSES,
   TERRAIN_URBAN_GROUND_CLASSIFIED_CLASSES,
   TERRAIN_URBAN_GROUND_COVERAGE,
+  TERRAIN_URBAN_GROUND_RAMPS,
   type TerrainBuildingCoverage,
+  type TerrainUrbanGroundRamp,
   terrainBuildingCoverage,
   terrainUrbanGroundCoverage,
   terrainUrbanGroundPaved,
+  terrainUrbanGroundRamp,
 } from './building-coverage';
 export {
   implausibleTerrainBuildingMeasures,

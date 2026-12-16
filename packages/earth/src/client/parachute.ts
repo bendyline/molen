@@ -1,4 +1,4 @@
-// The ride down after an ejection from a flown aircraft (EarthView.eject, Ctrl+R): a seat rocket
+// The ride down after an ejection from a flown aircraft (EarthView.eject, Ctrl+J): a seat rocket
 // clears the aircraft, the seat falls away, and a steerable ram-air canopy opens and glides to a
 // landing on terrain, a roof or water, where the view hands the viewer over to walking.
 //

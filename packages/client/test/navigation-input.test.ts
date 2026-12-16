@@ -612,7 +612,12 @@ describe('navigation input source', () => {
     // Ctrl+W closes the tab, so it must not also read as nose-down.
     surface.emit('keydown', { code: 'KeyW', ctrlKey: true });
     expect(source.read(0).move.forward).toBe(0);
-    // Ctrl+R is a host's to use (the World Explorer ejects on it): it is not the exit key.
+    // Ctrl+J is a host's to use (the Earth view and the World Explorer eject on it): it does not
+    // work the nozzles.
+    surface.emit('keydown', { code: 'KeyJ', ctrlKey: true });
+    expect(source.read(0).pilot?.vector ?? 0).toBe(0);
+    surface.emit('keyup', { code: 'KeyJ' });
+    // Ctrl+R is the browser's reload: it is not the exit key.
     surface.emit('keydown', { code: 'KeyR', ctrlKey: true });
     expect(source.read(0).interact).toBe(0);
     surface.emit('keyup', { code: 'KeyR' });

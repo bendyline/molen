@@ -77,8 +77,34 @@ describe('shrubs on the painted crowns', () => {
     });
     const crowns = batchGroundCrowns(tile, { originX: 0, originZ: 0, size: 500 });
     expect(crowns.open?.(60, 60, 'residential')).toBeLessThan(0.2);
+    expect(crowns.open?.(60, 60, 'open_ground')).toBeLessThan(0.2);
     expect(crowns.open?.(60, 60, 'scrub')).toBe(1);
     expect(crowns.open?.(450, 450, 'residential')).toBe(1);
+  });
+
+  it("keeps a suburb's brush where its houses cover a quarter of the ground, as it is painted", () => {
+    const tile = createEmptyTerrainSemanticTile();
+    // 15 m houses on 30 m lots: a quarter of the ground under roofs, as in suburban Cupertino.
+    tile.buildings = Array.from({ length: 256 }, (_, k) => {
+      const x = 0.01 + (k % 16) * 0.06,
+        z = 0.01 + Math.floor(k / 16) * 0.06;
+      return {
+        polygons: [
+          {
+            outer: [
+              [x, z],
+              [x + 0.03, z],
+              [x + 0.03, z + 0.03],
+              [x, z + 0.03],
+            ] as [number, number][],
+          },
+        ],
+      };
+    });
+    const crowns = batchGroundCrowns(tile, { originX: 0, originZ: 0, size: 500 });
+    expect(crowns.open?.(250, 250, 'residential')).toBe(1);
+    // Unmapped ground at the same coverage, on the shared ramp, loses about a sixth of its brush.
+    expect(crowns.open?.(250, 250, 'open_ground')).toBeLessThan(0.9);
   });
 
   /**

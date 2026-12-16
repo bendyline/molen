@@ -552,6 +552,8 @@ describe('earth aircraft', () => {
     expect(aircraft.board(id)).toBe(true);
     fly(0.5);
     expect(aircraft.ejectable).toBe(true);
+    // The HUD's status says so too, for a host's own eject control.
+    expect(aircraft.status()?.ejectable).toBe(true);
     // Not a wreck: nothing to climb out of.
     expect(aircraft.climbOut()).toBeUndefined();
     const seat = aircraft.eject();
@@ -587,6 +589,7 @@ describe('earth aircraft', () => {
     expect(aircraft.board(id)).toBe(true);
     vehicles.world.patch(id, AircraftState, { crashed: true, velocity: [0, 0, 0] });
     expect(aircraft.ejectable).toBe(false);
+    expect(aircraft.status()?.ejectable).toBe(false);
     expect(aircraft.eject()).toBeUndefined();
     expect(aircraft.climbOut()).toBeDefined();
     aircraft.dispose();

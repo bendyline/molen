@@ -10,6 +10,7 @@ import {
 import * as THREE from 'three';
 import { SLOW_FRAMES, slowFrameBudget } from '../frame-admission';
 import type { SkyFrame } from '../sky/visual';
+import { CloudDrift } from './cloud-drift';
 import { CloudFormations, type CloudPeak } from './cloud-formations';
 import type { CloudShadowUniforms } from './cloud-shadows';
 import { CloudSheet, type SheetLight, type SheetMaterialFactory } from './cloud-sheets';
@@ -92,6 +93,8 @@ export class WeatherVisual {
   private readonly frameLengths: number[] = [];
   private lastUpdateAt: number | undefined;
   private readonly uniforms = new CloudUniforms();
+  /** How far the wind has carried the clouds, carried on across changes of wind (cloud-drift.ts). */
+  private readonly drift = new CloudDrift();
   private quality: CloudQuality;
   private cloudMaterial: THREE.Material | undefined;
   private deck: THREE.Mesh | undefined;
@@ -133,6 +136,7 @@ export class WeatherVisual {
 
   constructor(data: WeatherData, options: WeatherVisualOptions = {}) {
     this.state = resolveWeather(weatherSchema.parse(data));
+    this.drift.set(this.state.atmosphere.windVelocity, this.state.seed, 0);
     this.object.name = 'molen:weather';
     this.object.add(this.formations.object);
     this.ownsTextures = options.textures === undefined;
@@ -150,10 +154,14 @@ export class WeatherVisual {
     return resolveWeather(this.state);
   }
 
-  /** Replace weather while retaining geometry, particles and cached noise. */
+  /**
+   * Replace weather while retaining geometry, particles and cached noise. A new wind carries the
+   * clouds on from where they stand at the last update's weather time; a new seed is a new sky.
+   */
   setData(data: WeatherData): void {
     if (this.disposed) throw new Error('WeatherVisual has been disposed');
     this.state = resolveWeather(weatherSchema.parse(data));
+    this.drift.set(this.state.atmosphere.windVelocity, this.state.seed, this.lastSeconds);
     this.layers = undefined;
   }
 
@@ -192,7 +200,13 @@ export class WeatherVisual {
       y > clouds.baseAltitude &&
       y < clouds.baseAltitude + clouds.thickness
     ) {
-      const column = convectionAt(this.state, x, z, this.lastSeconds);
+      const column = convectionAt(
+        this.state,
+        x,
+        z,
+        this.lastSeconds,
+        this.drift.at(this.lastSeconds),
+      );
       if (column) {
         if (y < column.top) depth = smooth(0, 150, column.inside);
       } else depth = smooth(0.5, 0.95, clouds.coverage);
@@ -420,7 +434,8 @@ export class WeatherVisual {
       camera instanceof THREE.PerspectiveCamera
         ? (2 * Math.tan((camera.fov * Math.PI) / 360)) / (camera.zoom * this.viewportHeight)
         : 0.0015;
-    this.uniforms.update(this.state, seconds, origin, far, this.quality, sky, pixelAngle);
+    const drift = this.drift.at(seconds);
+    this.uniforms.update(this.state, seconds, origin, far, this.quality, sky, pixelAngle, drift);
     if (deck && this.deckReady && !this.deck) this.buildDeck();
     const altitude = this.cameraPosition.y + origin[1];
     this.uniforms.lighting.x =
@@ -454,15 +469,9 @@ export class WeatherVisual {
       this.cameraPosition,
       origin,
       this.sheetLight(daylight, sky?.sunDirection ?? [0.3, 0.8, 0.2]).lit,
+      drift,
     );
-    this.updateSheets(
-      seconds,
-      origin,
-      far,
-      daylight,
-      sky?.sunDirection ?? [0.3, 0.8, 0.2],
-      altitude,
-    );
+    this.updateSheets(drift, origin, far, daylight, sky?.sunDirection ?? [0.3, 0.8, 0.2], altitude);
     this.updateVeil(far, altitude);
   }
 
@@ -471,14 +480,14 @@ export class WeatherVisual {
    * layer lies between it and the camera, or where the murk below it is too deep to see through.
    */
   private updateSheets(
-    seconds: number,
+    drift: readonly [number, number],
     origin: Vec3,
     far: number,
     daylight: number,
     sun: Vec3,
     altitude: number,
   ): void {
-    const { clouds, atmosphere } = this.state;
+    const { clouds } = this.state;
     const layers = [clouds.middle, clouds.high] as const;
     if (layers.every((layer) => (layer?.coverage ?? 0) <= 0)) {
       for (const sheet of this.sheets) if (sheet) sheet.mesh.visible = false;
@@ -518,10 +527,10 @@ export class WeatherVisual {
       const murk = this.murkHides(layer.baseAltitude, altitude);
       sheet.update(
         layer,
-        seconds,
         this.cameraPosition,
         origin,
-        atmosphere.windVelocity,
+        drift,
+        this.drift.axis,
         far,
         light,
         fine,
@@ -669,15 +678,13 @@ export class WeatherVisual {
     const width = 52,
       height = 34;
     const absolute = [c.x + origin[0], c.y + origin[1], c.z + origin[2]];
+    const [driftX, driftZ] = this.drift.at(seconds);
     for (let i = 0; i < count; i++) {
       const r = hash(i, 0, seed),
         s = hash(i, 1, seed),
         t = hash(i, 2, seed);
       const fall = rain ? 13 + r * 7 : 0.8 + r * 0.8;
-      const x =
-        c.x +
-        wrap(r * width + a.windVelocity[0] * seconds - (absolute[0] ?? 0) + width / 2, width) -
-        width / 2;
+      const x = c.x + wrap(r * width + driftX - (absolute[0] ?? 0) + width / 2, width) - width / 2;
       const y =
         c.y +
         wrap(
@@ -685,10 +692,7 @@ export class WeatherVisual {
           height,
         ) -
         height / 2;
-      const z =
-        c.z +
-        wrap(s * width + a.windVelocity[2] * seconds - (absolute[2] ?? 0) + width / 2, width) -
-        width / 2;
+      const z = c.z + wrap(s * width + driftZ - (absolute[2] ?? 0) + width / 2, width) - width / 2;
       const halfWidth = rain ? 0.009 + r * 0.009 : 0.035 + r * 0.055;
       const halfLength = rain ? 0.35 + r * 0.25 : halfWidth;
       const ux = rain ? -a.windVelocity[0] / fall : this.up.x;

@@ -890,7 +890,14 @@ street trees where no canopy was seen, and a town centre's streets planted as ro
 
 The ground reads it too. Urban ground (`urbanGround`: unmapped ground and the broad urban uses)
 paves over by `terrainUrbanGroundCoverage`, the footprints' coverage raised cell by cell to the
-evidence wherever that says more is built, on the same ramp (from 15% to 45% built). A port's or a
+evidence wherever that says more is built, on the same ramps: from 15% to 45% built, and
+residential land from 27% to 45% (`TERRAIN_URBAN_GROUND_RAMPS`, `terrainUrbanGroundRamp`; a host
+sets its own with `urbanGround.ramps`). The grid counts streets with the blocks, so a suburb of
+detached houses reads 21-26% in its median cell (Cupertino) and a row-house district 35-44% (San
+Francisco's Outer Sunset and Mission). On the shared ramp the suburb's yards were painted 16-30%
+paving; on residential land's own they are 4-8%, while the row houses still pave 42% and 82%. A
+later, wider ramp (30% to 60%) turned the row houses' blocks green as well. The paint, the plants
+and the wheels (molen-earth's ground surface) read the same ramp for each class. A port's or a
 freight yard's stacked containers, sheds and trailers are built in a settlement layer and missing
 from the map's footprints: a container terminal mapped with a few sheds and no land use
 (Shinagawa, Tokyo: 40-50% built, a tenth under footprints) was drawn as the region's lawn, and is

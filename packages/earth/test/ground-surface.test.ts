@@ -242,6 +242,11 @@ describe('the ground under a wheel', () => {
     // A suburb's coverage leaves its yards green.
     tile.buildingCoverage = { size: 16, cells: new Array<number>(16 * 16).fill(0.2) };
     expect(ground(tile).at(50, 50)).toBe('lawn');
+    // Residential land paves on its own, later ramp (`terrainUrbanGroundRamp`), as it is
+    // painted: at a third built its yards are still lawns where unmapped ground is paving.
+    tile.buildingCoverage = { size: 16, cells: new Array<number>(16 * 16).fill(0.33) };
+    expect(ground(tile).at(50, 50)).toBe('lawn');
+    expect(ground(tile).at(150, 50)).toBe('paved');
   });
 
   it('reads the finest tile shown at the point', () => {

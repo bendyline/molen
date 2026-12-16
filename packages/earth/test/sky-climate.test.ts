@@ -56,6 +56,21 @@ describe('typical skies', () => {
     }
   });
 
+  it('blows the prevailing mean wind at every hour, so asking again moves no cloud', () => {
+    // A host re-sends the sky every few seconds; a wind that veered with them moved every cloud
+    // by the change of wind times all the time the view had been open.
+    for (const [latitude, longitude] of Object.values(REGIONS)) {
+      const at = (utcMs: number) =>
+        earthTypicalWeather({ latitude, longitude, utcMs, seed: 3 }).atmosphere?.windVelocity;
+      const wind = at(Date.UTC(2024, 6, 3, 12));
+      for (let step = 1; step < 200; step++)
+        expect(at(Date.UTC(2024, 6, 3, 12) + step * 8_000), `${latitude},${longitude}`).toEqual(
+          wind,
+        );
+      expect(Math.hypot(wind?.[0] ?? 0, wind?.[2] ?? 0)).toBeGreaterThan(4);
+    }
+  });
+
   it('gives deserts mostly clear days and oceanic coasts mostly cloudy ones', () => {
     const cloudy = (latitude: number, longitude: number): number => {
       let sum = 0;

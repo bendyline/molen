@@ -218,6 +218,13 @@ export interface EarthFlightStatus {
   stalled: boolean;
   grounded: boolean;
   crashed: boolean;
+  /**
+   * Whether the ejection seat would fire now (`EarthAircraft.ejectable`, the Earth view's
+   * `eject()`): in flight, or in a wreck still moving. False on the ground intact and in a wreck
+   * at rest, which are left the normal way. For a host's own eject control (a button held to
+   * eject), shown only while it would fire.
+   */
+  ejectable: boolean;
   waitingForTerrain: boolean;
   /**
    * The camera: the pilot's seat, behind the aircraft, or (in the Earth view's `vehicleStatus`)
@@ -1902,6 +1909,7 @@ export class EarthAircraft {
       stalled: state.stalled,
       grounded: state.grounded,
       crashed: state.crashed,
+      ejectable: this.ejectable,
       waitingForTerrain: state.waitingForTerrain,
       view: this.view,
       instruments: (this.mountedInstruments() ?? []).map(({ kind, unit }) =>

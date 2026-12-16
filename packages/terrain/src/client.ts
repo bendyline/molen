@@ -54,6 +54,7 @@ export {
   sampleTerrainBuildingCoverage,
   TERRAIN_BUILDING_COVERAGE_SIZE,
   type TerrainBuildingCoverage,
+  type TerrainUrbanGroundRamp,
   terrainBuildingCoverage,
   terrainUrbanGroundCoverage,
 } from './building-coverage';

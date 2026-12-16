@@ -445,7 +445,7 @@ describe('world aircraft', () => {
     expect(flight.bailOut()).toBeUndefined();
     // Parked, the exit key's hint has nothing to say about the seat.
     flight.exitHint();
-    expect(flight.message).not.toContain('Ctrl+R');
+    expect(flight.message).not.toContain('Ctrl+J');
     flight.key('KeyI');
     const pos = vehicles.world.get('aircraft-p51d', Transform)?.pos;
     if (!pos) throw new Error('Aircraft transform disappeared');
@@ -465,7 +465,7 @@ describe('world aircraft', () => {
     expect(flight.bailOut(false)).toBeUndefined();
     expect(flight.mountedKind).toBe('p51d');
     flight.exitHint();
-    expect(flight.message).toContain('Ctrl+R ejects');
+    expect(flight.message).toContain('Ctrl+J ejects');
     const leaving = flight.bailOut();
     if (!leaving || !('ejection' in leaving)) throw new Error('Expected an ejection');
     expect(leaving.ejection.velocity).toEqual([0, 0, 90]);
@@ -497,7 +497,7 @@ describe('world aircraft', () => {
       velocity: [0, 0, 30],
     });
     expect(vehicles.exit()).toBeUndefined();
-    expect(flight.status()).toContain('Backspace recover · Ctrl+R eject');
+    expect(flight.status()).toContain('Backspace recover · Ctrl+J eject');
     // Come to rest on a roof, far above the terrain: climbed out of, not ejected from.
     vehicles.world.patch('aircraft-p51d', AircraftState, {
       grounded: false,

@@ -211,12 +211,22 @@ function seedHash(seed: number, salt: number): number {
 /**
  * The pattern position the weather's clouds are drawn at for world X/Z at `seconds`: the seed's
  * offset, less the mean wind's drift. The renderer's cloud textures use the same offsets.
+ *
+ * `drift` is how far the wind has carried the pattern by then, meters along world X and Z. Its
+ * default, the mean wind times `seconds`, holds while the wind does. A renderer whose weather's
+ * wind changes carries the pattern on from where it was (the client's `CloudDrift`) and passes
+ * that instead: the default would move every cloud by the change of wind times all the time
+ * elapsed, at once.
  */
-export function cloudPatternOffset(weather: ResolvedWeather, seconds: number): [number, number] {
+export function cloudPatternOffset(
+  weather: ResolvedWeather,
+  seconds: number,
+  drift?: readonly [number, number],
+): [number, number] {
   const wind = weather.atmosphere.windVelocity;
   return [
-    seedHash(weather.seed, 1) * 1e5 - wind[0] * seconds,
-    seedHash(weather.seed, 3) * 1e5 - wind[2] * seconds,
+    seedHash(weather.seed, 1) * 1e5 - (drift ? drift[0] : wind[0] * seconds),
+    seedHash(weather.seed, 3) * 1e5 - (drift ? drift[1] : wind[2] * seconds),
   ];
 }
 
@@ -249,7 +259,7 @@ export interface ConvectionCell {
 /**
  * The convective cells whose centres lie within `range` meters of world X/Z at `seconds`, for
  * effects that stand under clouds (rain shafts, virga). Empty when the main layer is not
- * convective.
+ * convective. `drift` as `cloudPatternOffset`'s.
  */
 export function convectionCellsNear(
   weather: ResolvedWeather,
@@ -257,12 +267,13 @@ export function convectionCellsNear(
   z: number,
   seconds: number,
   range: number,
+  drift?: readonly [number, number],
 ): ConvectionCell[] {
   const cells = convectionCells(weather.clouds.type);
   if (cells === 0) return [];
   const tile = weather.clouds.scale;
   const cell = tile / cells;
-  const [ox, oz] = cloudPatternOffset(weather, seconds);
+  const [ox, oz] = cloudPatternOffset(weather, seconds, drift);
   const cx = Math.floor(((x + ox) / tile) * cells);
   const cz = Math.floor(((z + oz) / tile) * cells);
   const reach = Math.ceil(range / cell) + 1;
@@ -296,20 +307,21 @@ export function convectionTopMin(type: CloudType): number {
 /**
  * The convective cloud column over world X/Z (meters, absolute) at `seconds` of weather time, or
  * undefined when the main layer is not convective or has no cover. The renderer draws its
- * cumulus and cumulonimbus from the same footprints and tops.
+ * cumulus and cumulonimbus from the same footprints and tops. `drift` as `cloudPatternOffset`'s.
  */
 export function convectionAt(
   weather: ResolvedWeather,
   x: number,
   z: number,
   seconds: number,
+  drift?: readonly [number, number],
 ): ConvectionColumn | undefined {
   const { clouds } = weather;
   const cells = convectionCells(clouds.type);
   if (cells === 0 || !(clouds.coverage > 0) || !(clouds.density > 0)) return undefined;
   const tile = clouds.scale;
   const cell = tile / cells;
-  const [ox, oz] = cloudPatternOffset(weather, seconds);
+  const [ox, oz] = cloudPatternOffset(weather, seconds, drift);
   const px = x + ox;
   const pz = z + oz;
   const sample = convectionField(cells, (px / tile) * cells, (pz / tile) * cells);

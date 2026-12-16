@@ -266,7 +266,7 @@ view.setViewInsets({ top: 70, bottom: Math.round(canvas.clientHeight * 0.6) });
   chooses meters above the ground and m/s, and `airborne: false` parks it on the ground with the
   engine off. The `pilot` input profile flies it (see [navigation](navigation.md)); V steps
   through the cockpit, chase and flyby views, Backspace recovers after an impact (`view.recover()`), and R leaves once it
-  has landed, stopped and shut down, or after a crash (see below). Ctrl+R ejects (see **Ejecting**).
+  has landed, stopped and shut down, or after a crash (see below). Ctrl+J ejects (see **Ejecting**).
   See [aircraft](aircraft.md) for the flight model.
 - **observe**: a camera the host moves from outside the view, for a connected flight or driving
   simulator, a phone's location or a recorded track. See **Observer** below.
@@ -334,7 +334,7 @@ the pilot on open ground beside it, cutting its engines and leaving it where it 
 reporting speed is climbed out of on a second press ("The wreck is still moving — try again to
 climb out"); a host mode switch with `force` climbs out of one at rest instead of removing it.
 
-**Ejecting.** Ctrl+R (`view.eject()`) leaves the flown aircraft by whatever way is open: the normal
+**Ejecting.** Ctrl+J (`view.eject()`) leaves the flown aircraft by whatever way is open: the normal
 exit when it is landed, stopped and shut down, climbing out of a wreck at rest, and otherwise, in
 flight or from a wreck still moving, the ejection seat. The seat fires the pilot clear with the
 airframe's velocity and the view switches to walk (`modechange`); a steerable ram-air parachute
@@ -351,10 +351,13 @@ phase, height above the landing surface, ground speed, sink rate, compass headin
 canopy is still opening or the ground below has not streamed) and is undefined once down; a
 `message` says "Landed" or "Hard landing". Any mode switch, or `walker.place`, takes the viewer out
 from under the canopy. While an aircraft is flown or its pilot is under the canopy, the view keeps
-Ctrl+R from reloading the page (Ctrl+Shift+R still does), and in flight R's refusal adds
-"· Ctrl+R ejects". The input profiles leave Ctrl to hosts for chords, so Ctrl+R is not a bindable
-action: `mountEarthView({ ejectKey: false })` leaves the chord to the host, which can still call
-`eject()` (a game whose passengers would ride the wreck down might offer neither). The pieces are
+Ctrl+J from the browser (its downloads list in Chrome, Edge and Firefox on Windows), and in flight
+R's refusal adds "· Ctrl+J ejects". The input profiles leave Ctrl to hosts for chords, so Ctrl+J is
+not a bindable action: `mountEarthView({ ejectKey: false })` leaves the chord to the host, which can still call
+`eject()` (a game whose passengers would ride the wreck down might offer neither).
+`vehicleStatus().ejectable` says whether the seat would fire now (in flight, or in a wreck still
+moving), so a host's own control (a touch button held to eject, say) shows only when it would. The
+chord was Ctrl+R until December 2026: wherever the view did not claim it, a slip reloaded the page. The pieces are
 exported for hosts with their own aircraft: `EarthAircraft.eject()`/`climbOut()`/`ejectable` and
 `EarthParachute` (`setFigure` gives it the pilot's body).
 

@@ -233,8 +233,65 @@ function landShare(
   return counted === 0 ? 1 : land / counted;
 }
 
-/** Building coverage at which urban ground starts to pave over, and is paved (the defaults). */
+/**
+ * Building coverage at which urban ground starts to pave over, and is paved: the default ramp,
+ * for every paving appearance without one of its own in `TERRAIN_URBAN_GROUND_RAMPS`.
+ */
 export const TERRAIN_URBAN_GROUND_COVERAGE = { from: 0.15, full: 0.45 } as const;
+
+/** Where a paving ramp starts and where it is fully paved, as shares of building coverage. */
+export interface TerrainUrbanGroundRamp {
+  from: number;
+  full: number;
+}
+
+/**
+ * Land-cover appearances that pave over on a ramp of their own rather than the default
+ * (`TERRAIN_URBAN_GROUND_COVERAGE`); the default of `TerrainUrbanGround.ramps`.
+ *
+ * Residential land paves later, so a street of detached houses keeps its yards and a street of
+ * row houses still paves over. The coverage grid counts the streets with the blocks, so the two
+ * lie close together. Measured on zoom-15 tiles (December 2026; the tile's mean paved share, on
+ * the default ramp, then this one):
+ *
+ * | Tile | Median cell | Default | Residential |
+ * | --- | --- | --- | --- |
+ * | Cupertino suburbs (4 tiles, houses ~230 m²) | 21-26% | 16-30% | 4-8% |
+ * | Seattle, Wallingford (older houses) | 25% | 35% | 15% |
+ * | San Francisco, Outer Sunset (row houses) | 35% | 63% | 42% |
+ * | San Francisco, Mission (row houses) | 44% | 90% | 82% |
+ *
+ * On the default ramp the suburbs drew a grey wash round every house. A later, wider ramp (30%
+ * to 60%) kept their yards but turned the row houses' blocks green too (Sunset 13%, Mission 47%).
+ * Downtowns are commercial, retail or unmapped ground, on the default ramp.
+ */
+export const TERRAIN_URBAN_GROUND_RAMPS: Readonly<Record<string, TerrainUrbanGroundRamp>> = {
+  residential: { from: 0.27, full: 0.45 },
+};
+
+/**
+ * The paving ramp of land-cover appearance `appearance` (as `landcoverAppearance` names it):
+ * its own in `options.ramps` (default `TERRAIN_URBAN_GROUND_RAMPS`), else `options.from` and
+ * `options.full` (default `TERRAIN_URBAN_GROUND_COVERAGE`). Undefined is unmapped ground. Every
+ * reader of the paved share asks here, so the paint, the plants and the wheels agree.
+ */
+export function terrainUrbanGroundRamp(
+  appearance: string | undefined,
+  options: {
+    from?: number;
+    full?: number;
+    ramps?: Readonly<Record<string, TerrainUrbanGroundRamp>>;
+  } = {},
+): TerrainUrbanGroundRamp {
+  const ramps = options.ramps ?? TERRAIN_URBAN_GROUND_RAMPS;
+  const own =
+    appearance !== undefined && Object.hasOwn(ramps, appearance) ? ramps[appearance] : undefined;
+  if (own !== undefined) return own;
+  return {
+    from: options.from ?? TERRAIN_URBAN_GROUND_COVERAGE.from,
+    full: options.full ?? TERRAIN_URBAN_GROUND_COVERAGE.full,
+  };
+}
 
 /** Paved share of urban ground at this building coverage: a smoothstep from `from` to `full`. */
 export function terrainUrbanGroundPaved(

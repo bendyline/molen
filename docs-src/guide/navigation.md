@@ -236,8 +236,8 @@ In the `drive` profile a held Q or E adds `lean` (-1..1, right positive) and Bac
 it in a car, and the Earth view passes it through. A mapped brake pedal adds `brakePedal` (0..1).
 
 A key pressed with Ctrl held is never read as its action, so chords stay the browser's and the
-host's: the World Explorer ejects from an aircraft on Ctrl+R, where R alone only leaves one that
-has stopped.
+host's: the World Explorer ejects from an aircraft on Ctrl+J, where J alone moves a powered-lift
+aircraft's nozzles.
 
 Call `input.setProfile(mode)` when navigation changes. The walk profile also turns on pointer lock
 for mouse-look, with drag-look as the fallback when pointer lock is declined. Replace any profile

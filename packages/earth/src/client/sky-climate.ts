@@ -26,7 +26,7 @@ import {
   type WeatherData,
 } from '@bendyline/molen-schema';
 import { climateTemperatureC } from './climate';
-import { earthPrevailingWind } from './sail-trim';
+import { earthPrevailingMeanWind } from './sail-trim';
 
 /** Climate classes, by their skies. */
 export type SkyClimateClass =
@@ -301,7 +301,9 @@ export function earthSkySeason(
 /**
  * A typical sky for a place and time: deterministic in place, time and seed, and smooth in time.
  * A cloud genus changes only while its cover is near zero; cover changes by at most about 1.5% a
- * minute of sky time.
+ * minute of sky time. The wind is the latitude's prevailing mean, the same at every hour, so a host
+ * that asks again as its clock runs moves no cloud. Cloud bases stand on `elevationM`: a host
+ * following a traveller should hand it a ground that changes slowly, not every hill beneath them.
  */
 export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData {
   const { latitude, longitude, utcMs } = options;
@@ -362,7 +364,9 @@ export function earthTypicalWeather(options: TypicalWeatherOptions): WeatherData
     temperatureK: 273.15 + temperatureC,
     relativeHumidity: humidity,
     referenceAltitude: ground,
-    windVelocity: earthPrevailingWind(latitude, utcMs / 1000),
+    // The prevailing wind's mean, steady: the clouds drift on it. (The breeze a view sails by
+    // veers by minutes; as a weather's wind, re-sent every few seconds, it moved the whole sky.)
+    windVelocity: earthPrevailingMeanWind(latitude),
   };
 
   // Cumulus grow from late morning to mid-afternoon and are gone after sunset.

@@ -875,11 +875,12 @@ export interface EarthViewOptions {
    */
   flyby?: boolean;
   /**
-   * Ctrl+R leaves the flown aircraft by whatever way is open, the ejection seat in flight (see
+   * Ctrl+J leaves the flown aircraft by whatever way is open, the ejection seat in flight (see
    * {@link EarthView.eject}). On by default; while an aircraft is flown or its pilot is under the
-   * canopy, the view keeps Ctrl+R from reloading the page (Ctrl+Shift+R still does). `false`
-   * leaves Ctrl+R to the host, which can still call `eject()`. The input profiles leave Ctrl free
-   * for chords like this one, so it is not a bindable action.
+   * canopy, the view keeps Ctrl+J from the browser (its downloads list in Chrome, Edge and
+   * Firefox on Windows). `false` leaves Ctrl+J to the host, which can still call `eject()`. The
+   * input profiles leave Ctrl free for chords like this one, so it is not a bindable action. (It
+   * was Ctrl+R until 2026-12: wherever the view did not claim it, a slip reloaded the page.)
    */
   ejectKey?: boolean;
   /** What the interact key (R) reaches on foot; change it later with {@link EarthView.setInteraction}. */
@@ -1788,7 +1789,7 @@ export interface EarthView {
    */
   recover(): boolean;
   /**
-   * Leave the flown aircraft by whatever way is open (Ctrl+R, see `ejectKey`): the normal exit
+   * Leave the flown aircraft by whatever way is open (Ctrl+J, see `ejectKey`): the normal exit
    * when it is landed, stopped and shut down, climbing out of a wreck at rest (as R does), and
    * otherwise the ejection seat, in flight or from a wreck still moving. The seat fires the viewer
    * clear and the view switches to walk (a `modechange`); a parachute opens and glides down,
@@ -4295,9 +4296,9 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     let chute: { parachute: EarthParachute; stack: EarthStack } | undefined;
     let chuteView: 'cockpit' | 'chase' = 'chase';
     const chuteLook = { yaw: 0, pitch: 0 };
-    /** Ctrl+R ejects (`options.ejectKey`). */
+    /** Ctrl+J ejects (`options.ejectKey`). */
     const ejectKey = options.ejectKey !== false;
-    /** The R of the Ctrl+R that ejected is still held: its repeats are not reloads either. */
+    /** The J of the Ctrl+J that ejected is still held: its repeats are not the browser's either. */
     let ejectKeyHeld = false;
     /** The viewer is under the canopy (or still in the seat), not yet on foot. */
     const underCanopy = (): boolean => mode === 'walk' && chute?.parachute.active === true;
@@ -4665,7 +4666,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         if (!force) {
           const why = aircraft.message || 'Cannot leave the aircraft here';
           emit('message', {
-            text: ejectKey && aircraft.ejectable ? `${why} · Ctrl+R ejects` : why,
+            text: ejectKey && aircraft.ejectable ? `${why} · Ctrl+J ejects` : why,
           });
           return false;
         }
@@ -5320,7 +5321,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
     };
 
     /**
-     * Ctrl+R and `eject()`: out of the flown aircraft by whatever way is open. On the ground, or in
+     * Ctrl+J and `eject()`: out of the flown aircraft by whatever way is open. On the ground, or in
      * a wreck at rest, that is R's way (the normal exit, or climbing out); otherwise the seat fires
      * and a parachute carries the viewer down in walk mode (see chuteFrame).
      */
@@ -5500,17 +5501,17 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
       follow.reset();
     };
 
-    // Ctrl+R ejects (options.ejectKey), wherever focus is, except while typing in a field. It is
-    // never a reload while an aircraft is flown, its pilot is under the canopy, or the R that fired
-    // the seat is still down (a held key repeats); Ctrl+Shift+R still reloads. The input profiles
-    // ignore keys pressed with Ctrl, so R alone stays the interact key.
+    // Ctrl+J ejects (options.ejectKey), wherever focus is, except while typing in a field. The
+    // browser never gets it (its downloads list) while an aircraft is flown, its pilot is under the
+    // canopy, or the J that fired the seat is still down (a held key repeats). The input profiles
+    // ignore keys pressed with Ctrl, so J alone stays the pilot's thrust-vectoring key.
     if (
       ejectKey &&
       typeof window !== 'undefined' &&
       typeof window.addEventListener === 'function'
     ) {
       const onEjectKeyDown = (event: KeyboardEvent): void => {
-        if (event.code !== 'KeyR' || !event.ctrlKey) return;
+        if (event.code !== 'KeyJ' || !event.ctrlKey) return;
         if (event.altKey || event.metaKey || event.shiftKey) return;
         const current = stack;
         const flying =
@@ -5528,7 +5529,7 @@ export async function mountEarthView(options: EarthViewOptions): Promise<EarthVi
         ejectFrom(current);
       };
       const onEjectKeyUp = (event: KeyboardEvent): void => {
-        if (event.code === 'KeyR') ejectKeyHeld = false;
+        if (event.code === 'KeyJ') ejectKeyHeld = false;
       };
       const onEjectBlur = (): void => {
         ejectKeyHeld = false;

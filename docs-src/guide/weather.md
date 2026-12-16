@@ -202,6 +202,10 @@ each middle or high layer one more, and precipitation one. The noise is generate
 few milliseconds per frame, and the clouds appear when it is ready (about a second); sunny startup
 generates no cloud noise and allocates no particle batch. Animation follows simulation time
 independently of a sky-time preview override, so pauses and captures remain repeatable.
+Clouds drift with `windVelocity`. When `setWeather` changes it, they carry on from where they
+stand at the new speed and heading. The middle and high sheets keep the heading their seed's first
+wind gave them, so a turning wind does not spin them into a different sky. A new `seed` is a new
+sky. The flight model's cumulus lift stays under the drawn clouds while the wind holds.
 Both backends draw the same volume and wind-aligned sheets. Scattered cumulus fade out after
 several cells, with a wider radius when viewed from well above or below. A storm keeps its long
 view. The layer remains in the simulation beyond that visual limit. WebGPU shadows sample a
@@ -253,7 +257,10 @@ mostly clear), and `earthTypicalWeather({ ..., day: { kind, previous, next } })`
 the local day `utcMs` falls in (numbered `Math.floor(utcMs / 86_400_000 + longitude / 360)`, local
 mean solar time): the afternoon cumulus or storm, a morning's fog, rain or snow by the air's
 temperature. When the day before or after is of another kind the sky changes over in the small
-hours, so midnight never pops.
+hours, so midnight never pops. Its wind is the latitude's prevailing mean at every hour, so asking
+again as the clock runs moves no cloud. Its cloud bases stand on `elevationM`. A host following a
+traveller should pass ground that changes slowly, such as a running average, not the height of
+every hill below.
 
 ```ts
 const { days } = earthSkySeason({ latitude, longitude, utcMs });

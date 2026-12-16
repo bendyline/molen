@@ -87,7 +87,8 @@ export class CloudFormations {
 
   /**
    * Place this frame's formations. `camera` is the rendered camera position, `origin` the floating
-   * origin; `light` scales their color with the daylight.
+   * origin; `light` scales their color with the daylight; `drift` is how far the wind has carried
+   * the clouds (CloudDrift; default the mean wind times `seconds`).
    */
   update(
     weather: ResolvedWeather,
@@ -95,8 +96,9 @@ export class CloudFormations {
     camera: THREE.Vector3,
     origin: Vec3,
     light: THREE.Color,
+    drift?: readonly [number, number],
   ): void {
-    this.updateShafts(weather, seconds, camera, origin, light);
+    this.updateShafts(weather, seconds, camera, origin, light, drift);
     this.updateCaps(weather, origin, light);
   }
 
@@ -106,6 +108,7 @@ export class CloudFormations {
     camera: THREE.Vector3,
     origin: Vec3,
     light: THREE.Color,
+    drift: readonly [number, number] | undefined,
   ): void {
     const { clouds, precipitation, atmosphere } = weather;
     const cells = cellsOf(clouds.type);
@@ -139,7 +142,7 @@ export class CloudFormations {
     const tile = clouds.scale;
     const cellMeters = tile / cells;
     const threshold = convectionThreshold(cells, clouds.coverage) * cellMeters;
-    const near = convectionCellsNear(weather, x, z, seconds, SHAFT_RANGE)
+    const near = convectionCellsNear(weather, x, z, seconds, SHAFT_RANGE, drift)
       // Mature cells rain; a disc the coverage shrinks to nothing has no cloud to fall from.
       .filter((cell) => cell.maturity > 0.45 && cell.radius - threshold > 150)
       .sort((a, b) => (a.x - x) ** 2 + (a.z - z) ** 2 - ((b.x - x) ** 2 + (b.z - z) ** 2))
