@@ -27,9 +27,11 @@ const panes = ['6c98b7', '729bb7', '82a6c4', '6894b5', '739cb9', '779fb8'].map(r
 
 function dome(out, detail) {
   const { domeSides: sides, domeRows: rows } = detail;
-  const base = 7.75;
-  const radius = 16.65;
-  const height = 16.65;
+  // Equivalent radius of the mapped dome part (OSM way 737537259); the base keeps the
+  // photographed 24.4 m crown.
+  const base = 7.4;
+  const radius = 17.0;
+  const height = 17.0;
   const center = [0, base, 0];
   const at = (row, col) => {
     if (row === rows) return [center[0], base + height, center[2]];
@@ -149,8 +151,10 @@ function plazaSteps(out, detail) {
   const arcPoints = (r, count) => Array.from({ length: count + 1 }, (_, i) => radial(r, -arc + (2 * arc * i) / count));
   const count = detail.stairs > 4 ? 12 : 6;
   // The white stair spans the fan between the two outer walls and the brick forecourt.
-  const stairToe = 41.9;
-  const stairHead = 28.2;
+  // Toe on the axis of the mapped steps area (OSM way 737539110); the flight takes the outer half
+  // of that area between the mapped drum (r 17.0) and the toe.
+  const stairToe = 38.7;
+  const stairHead = 27.85;
   const stairRun = stairToe - stairHead;
   for (let i = 0; i < detail.stairs; i++) {
     const outerRadius = stairToe - (i * stairRun) / detail.stairs;

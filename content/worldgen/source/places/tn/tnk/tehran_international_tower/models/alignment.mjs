@@ -1,4 +1,4 @@
-/** Chamfered wing and podium controls from the public mapped outline and aerial. */
+/** Chamfered wing and podium controls from the public mapped outline and ring road. */
 export const wingOutlines = [
   [
     [-12.381, -1.485],
@@ -22,7 +22,8 @@ export const wingOutlines = [
     [-12.381, -1.485],
   ],
 ];
-export const podiumRing = { center: [-2.159, -10.809], radius: 52.903 };
+// Least-squares circle through the mapped ring service road (OSM ways 703457094 and 703457096).
+export const podiumRing = { center: [-0.897, -9.105], radius: 52.548 };
 export const serviceSegments = [
   [
     [24.535, -93.409],

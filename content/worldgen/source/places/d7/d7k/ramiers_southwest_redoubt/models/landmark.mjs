@@ -35,6 +35,7 @@ const {
   axis: [U, V],
   cutoutArch,
   cellGrid,
+  shell,
 } = JSON.parse(readFileSync(new URL('../ramiers-plan.json', import.meta.url), 'utf8'));
 const world = ([x, y, z]) => [x * U[0] + z * V[0], y, x * U[1] + z * V[1]];
 const UP = [0, 1, 0];
@@ -63,10 +64,8 @@ export function ground(x, z) {
   );
 }
 function cutFloor([x, z]) {
-  const west = Math.max(0, Math.min(1, (-x - 2) / 7));
-  const north = Math.max(0, Math.min(1, (-z - 2) / 8));
-  const edge = Math.max(0, (x - 7.4) / 2.5, (z - 7.9) / 3.1);
-  const depth = 0.16 + west * 0.87 + north * 0.45 + edge * 0.52;
+  // Generic uniform trench depth, shared with the southeast redoubt of the same pair.
+  const depth = 1.49;
   return (
     ground(x, z) -
     depth -
@@ -114,13 +113,12 @@ function excavation(out, lod) {
       const p = lerp2(start, end, j / span),
         q = lerp2(start, end, (j + 1) / span);
       const clay = jitter(j, i);
-      const brokenEdge = i === 1 || i === 2;
       const borderP = extend(p, inside, -0.02),
         borderQ = extend(q, inside, -0.02);
       const ledgeP = extend(p, inside, rim),
         ledgeQ = extend(q, inside, rim);
-      const hp = contacts(borderP) + (brokenEdge ? 0.048 : 0.12) * clay,
-        hq = contacts(borderQ) + (brokenEdge ? 0.048 : 0.12) * jitter(j + 1, i);
+      const hp = contacts(borderP) + 0.12 * clay,
+        hq = contacts(borderQ) + 0.12 * jitter(j + 1, i);
       const innerP = extend(p, inside, 0.23 + clay * 0.1);
       const innerQ = extend(q, inside, 0.23 + jitter(j + 1, i) * 0.1);
       face(
@@ -250,50 +248,39 @@ function ruinWall(
   }
 }
 
-// The western and northern ranges survive beside a largely open grassed southern court.
+// Generic layout (2026-12-15): no open plan of this redoubt's surviving walls is available, so
+// the keep is a square on the central half of the mapped OSM quadrilateral (shell), split into
+// three equal bays by two evenly spaced cross walls, with a generic 2.4 m entry gap centred on
+// the west wall. Wall heights use one generic ruined profile for outer and one for inner walls.
+const [KX, KZ] = [0, 1].map((k) => shell.reduce((sum, p) => sum + p[k], 0) / 4);
+const HX = shell.reduce((sum, p) => sum + Math.abs(p[0] - KX), 0) / 8;
+const HZ = shell.reduce((sum, p) => sum + Math.abs(p[1] - KZ), 0) / 8;
+const [W, E, N, S] = [KX - HX, KX + HX, KZ - HZ, KZ + HZ];
+const BAY = (2 * HX) / 3;
+const outerWall = { outer: true, height: 1.3, width: 1.1, decay: 0.45 };
+const innerWall = { height: 0.9, width: 0.7, decay: 0.4 };
 const keep = [
-  { a: [-8.7, -8.25], b: [-8.65, 0.85], outer: true, height: 1.88, width: 1.22, decay: 0.42 },
-  { a: [-8.65, 0.85], b: [-8.55, 4.92], outer: true, height: 1.32, width: 1.07, decay: 0.48 },
-  { a: [-8.55, 4.92], b: [-8.28, 7.23], height: 0.56, width: 0.88, decay: 0.31 },
-  { a: [-8.7, -8.25], b: [-0.93, -8.13], outer: true, height: 1.42, width: 1.18, decay: 0.39 },
-  { a: [-0.93, -8.13], b: [5.68, -8.28], outer: true, height: 0.88, width: 0.96, decay: 0.36 },
-  { a: [5.68, -8.28], b: [7.28, -7.2], outer: true, height: 0.37, width: 0.76, decay: 0.17 },
-  { a: [-8.64, -3.32], b: [-4.13, -3.49], height: 1.02, width: 0.79, decay: 0.4 },
-  { a: [-4.37, -8.08], b: [-4.18, -3.36], height: 0.71, width: 0.74, decay: 0.26 },
-  { a: [-4.02, -3.3], b: [-3.99, -0.67], height: 0.33, width: 0.64, decay: 0.21 },
-  { a: [-8.59, 0.75], b: [-6.22, 0.67], height: 0.45, width: 0.78, decay: 0.23 },
-  { a: [0.68, -8.16], b: [0.59, -5.1], height: 0.54, width: 0.72, decay: 0.29 },
-  { a: [7.34, -6.34], b: [7.14, -1.71], height: 0.3, width: 0.66, decay: 0.22 },
-  { a: [7.17, -0.42], b: [7.31, 2.18], height: 0.18, width: 0.58, decay: 0.11 },
+  { a: [W, N], b: [E, N], ...outerWall },
+  { a: [E, N], b: [E, S], ...outerWall },
+  { a: [E, S], b: [W, S], ...outerWall },
+  { a: [W, N], b: [W, KZ - 1.2], ...outerWall },
+  { a: [W, KZ + 1.2], b: [W, S], ...outerWall },
+  { a: [W + BAY, N], b: [W + BAY, S], ...innerWall },
+  { a: [E - BAY, N], b: [E - BAY, S], ...innerWall },
 ];
 
 function survivingFloors(out) {
-  const outlines = [
-    [
-      [-7.86, -7.48],
-      [-5.08, -7.52],
-      [-4.93, -4.25],
-      [-7.76, -4.15],
-    ],
-    [
-      [-3.71, -7.53],
-      [-0.34, -7.47],
-      [-0.5, -5.31],
-      [-3.32, -4.87],
-    ],
-    [
-      [-7.81, -2.76],
-      [-4.64, -2.93],
-      [-4.7, -1.2],
-      [-7.59, -0.31],
-    ],
-    [
-      [6.32, -4.55],
-      [6.73, -6.34],
-      [6.92, -3.32],
-      [6.57, -1.8],
-    ],
-  ];
+  // One floor per generic bay, inset 0.6 m from the wall centrelines.
+  const outlines = [0, 1, 2].map((i) => {
+    const x0 = W + i * BAY + 0.6,
+      x1 = W + (i + 1) * BAY - 0.6;
+    return [
+      [x0, N + 0.6],
+      [x1, N + 0.6],
+      [x1, S - 0.6],
+      [x0, S - 0.6],
+    ];
+  });
   for (const [i, contour] of outlines.entries()) {
     const slab = contour.map((p) => pt(p, cutFloor(p) + 0.048));
     face(out, 'gravel', slab, UP, shade(C.soil, C.sage, 0.35 + jitter(i, 5) * 0.5));
@@ -341,26 +328,11 @@ function scatter(out, lod) {
 
 function plantedEdges(out, lod) {
   if (lod < 2) return;
-  const clusters = [
-    [-9.38, -8.97],
-    [-10.14, -5.3],
-    [-9.44, -2.21],
-    [-9.14, 5.17],
-    [-7.38, 8.33],
-    [-5.37, -2.95],
-    [-2.32, -6.67],
-    [-3.55, -0.95],
-    [-2.48, 4.9],
-    [-4.13, 8.12],
-    [0.66, 2.9],
-    [1.06, 7.42],
-    [3.22, 4.93],
-    [5.73, 7.12],
-    [5.15, -3.12],
-    [6.81, 1.42],
-    [8.33, -6.69],
-    [8.61, 8.77],
-  ];
+  // Generic plant tufts at deterministic pseudo-random points inside the trench ring.
+  const clusters = Array.from({ length: 18 }, (_, i) => [
+    mix(-9.9, 8.9, jitter(i, 71)),
+    mix(-10.1, 10.1, jitter(i, 83)),
+  ]);
   for (const [i, [x, z]] of clusters.entries()) {
     const y = cutFloor([x, z]) + 0.025;
     const n = lod === 3 ? 11 : 6;
@@ -386,13 +358,13 @@ function plantedEdges(out, lod) {
 }
 
 function connectedCorners(out) {
+  // Generic corner piers at the four keep corners.
   const junctions = [
-    [-8.7, -8.25, 1.44, 1.52],
-    [-8.64, -3.32, 1.37, 1.21],
-    [-8.65, 0.85, 1.3, 1.11],
-    [-4.37, -8.08, 0.91, 0.77],
-    [-0.93, -8.13, 1.11, 0.91],
-  ];
+    [W, N],
+    [E, N],
+    [E, S],
+    [W, S],
+  ].map(([x, z]) => [x, z, 1.3, 1.25]);
   for (const [i, [x, z, width, height]] of junctions.entries()) {
     const low = cutFloor([x, z]) - 0.11;
     const high = ground(x, z) + height;

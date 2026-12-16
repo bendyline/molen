@@ -25,11 +25,13 @@ const charcoal = [0.19, 0.21, 0.22];
 const coal = [0.054, 0.058, 0.056];
 const rust = [0.43, 0.19, 0.15];
 const base = 0.075;
+// Both main boiler houses are about twice as tall as the larger one is wide (1.22 m) in the
+// 2003 photograph of the miniature, with their roofs level.
+const boilerRoof = 2 * 1.22;
 
-// The canal-side rim recedes behind the chimney in the November 2011 view.
+// Generic rectangular plinth enclosing the modelled plant parts.
 export const plantApronOutline = [
-  [-3.04, -2.625],
-  [-3.91, 0.42],
+  [-3.91, -2.625],
   [-3.91, 1.445],
   [3.91, 1.445],
   [3.91, -2.625],
@@ -41,7 +43,7 @@ export const visitorApronOutline = [
   [3.89, 1.445],
 ];
 
-// The buried part extends below the mapped basin so the bank closes against its water surface.
+// The buried skirt keeps the plinth closed over uneven park terrain.
 const foundationBase = -1.35;
 
 function block(out, slot, x, y, z, width, height, depth, tint) {
@@ -73,14 +75,16 @@ function stack(out, detail) {
   const x = -2.48;
   const z = -0.26;
   const sides = [10, 16, 24, 36, 48][detail];
-  // The clear November 2011 view gives about 3.97 m from the shaft foot to the cap.
-  const rings = [
-    [base + 0.1, 0.31],
-    [0.69, 0.275],
-    [1.619, 0.226],
-    [2.632, 0.172],
-    [4.103, 0.124],
-  ];
+  // Stack 3 at Orot Rabin is 300 m tall on a 29.1 m base (Wikipedia; OSM way 91072562). The
+  // miniature keeps that slenderness on its 0.62 m foot and tapers linearly to the cap. Three
+  // bands sit at quarter heights, evenly spaced as in the 2003 photograph.
+  const foot = base + 0.1;
+  const cap = foot + (0.62 * 300) / 29.12;
+  const shaftTop = cap - 0.037;
+  const rings = [0, 0.25, 0.5, 0.75, 1].map((t) => [
+    foot + t * (shaftTop - foot),
+    0.31 - t * 0.186,
+  ]);
   const ring = (y, radius) => radialRing(y, radius, radius, sides, [x, z]);
   block(out, 'concrete', x, base, z, 0.86, 0.11, 0.78, zinc);
   loft(
@@ -89,7 +93,7 @@ function stack(out, detail) {
     rings.map(([y, r]) => ring(y, r)),
     ivory,
   );
-  loft(out, 'frame', [ring(4.095, 0.136), ring(4.14, 0.136)], zinc);
+  loft(out, 'frame', [ring(shaftTop - 0.008, 0.136), ring(cap, 0.136)], zinc);
   if (detail === 0) return;
   for (const [y, r] of rings.slice(1, -1)) {
     loft(out, 'frame', [ring(y - 0.015, r + 0.011), ring(y + 0.018, r + 0.011)], zinc);
@@ -236,14 +240,16 @@ function serviceBuildings(out, detail) {
 }
 
 function conveyor(out, detail) {
-  const transfer = [1.53, 1.795, -0.11];
+  // The enclosed belt leaves a gallery at the top of the boiler bracing and drops to the
+  // mid-height of the small quay headhouse.
+  const gallery = boilerRoof - 0.24;
+  const transfer = [1.53, gallery, -0.11];
   const quay = [3.73, 0.435, -0.67];
-  // The enclosed inclined belt connects the upper gallery to the small quay headhouse.
   beam(out, 'frame', transfer, quay, 0.19, 0.14, zinc);
   if (detail === 0) return;
-  const galleryStart = [-0.15, 1.795, -0.11];
+  const galleryStart = [-0.15, gallery, -0.11];
   beam(out, 'concrete', galleryStart, transfer, 0.165, 0.105, ivory);
-  beam(out, 'concrete', [1.53, 1.862, -0.11], [3.73, 0.502, -0.67], 0.211, 0.032, ivory);
+  beam(out, 'concrete', [1.53, gallery + 0.067, -0.11], [3.73, 0.502, -0.67], 0.211, 0.032, ivory);
   block(out, 'frame', 3.68, 0.37, -0.68, 0.32, 0.17, 0.33, steel);
   if (detail < 2) return;
   for (const x of [2.46, 3.21]) {
@@ -257,9 +263,25 @@ function conveyor(out, detail) {
   }
   for (let bay = 0; bay < 8; bay++) {
     const x = galleryStart[0] + (bay * (transfer[0] - galleryStart[0])) / 8;
-    beam(out, 'frame', [x, 1.65, 0.045], [x + 0.206, 1.746, 0.045], 0.016, 0.016, steel);
+    beam(
+      out,
+      'frame',
+      [x, gallery - 0.145, 0.045],
+      [x + 0.206, gallery - 0.049, 0.045],
+      0.016,
+      0.016,
+      steel,
+    );
   }
-  beam(out, 'frame', [-0.15, 1.65, 0.045], [1.53, 1.65, 0.045], 0.022, 0.024, zinc);
+  beam(
+    out,
+    'frame',
+    [-0.15, gallery - 0.145, 0.045],
+    [1.53, gallery - 0.145, 0.045],
+    0.022,
+    0.024,
+    zinc,
+  );
 }
 
 function coalWall(out, detail) {
@@ -416,9 +438,8 @@ export function buildPowerStation(out, tier) {
   const detail = tiers[tier];
   visitorArea(out, detail);
   stack(out, detail);
-  // Both main boiler roofs measure near 2.1 m from the two closest archive views.
-  boiler(out, detail, -0.32, -1.56, 0.94, 0.81, 2.07);
-  boiler(out, detail, 0.65, -0.33, 1.22, 1.08, 2.07);
+  boiler(out, detail, -0.32, -1.56, 0.94, 0.81, boilerRoof);
+  boiler(out, detail, 0.65, -0.33, 1.22, 1.08, boilerRoof);
   if (detail === 0) {
     block(out, 'frame', 1.29, base, 0.11, 0.42, 1.75, 0.6, steel);
   } else {

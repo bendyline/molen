@@ -804,11 +804,13 @@ function crown(out, lod) {
     color.bronze,
   );
   if (lod > 0) {
+    // Generic rule: one chimney on each roof diagonal at two thirds of the mean mapped half-width.
+    const c = (2 / 3) * (body.reduce((a, b) => a + b) / body.length);
     for (const [x, z] of [
-      [-8.8, -8.5],
-      [8.6, -8.5],
-      [8.3, 8.3],
-      [-8.4, 8.1],
+      [-c, -c],
+      [c, -c],
+      [c, c],
+      [-c, c],
     ]) {
       block(out, 'plaster', x - 0.29, 12.12, z - 0.29, 0.58, 0.94, 0.58, color.plaster);
       block(out, 'tile', x - 0.39, 13.06, z - 0.39, 0.78, 0.17, 0.78, color.ridge);

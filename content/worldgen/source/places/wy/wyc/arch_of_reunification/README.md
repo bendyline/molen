@@ -6,5 +6,5 @@ Run `node packages/worldgen/scripts/generate-arch-of-reunification.mjs` to regen
 
 Set the historical date to 2016-06-01 in the viewer. The historic arch crosses the mapped Pyongyang–Kaesong Highway. The two plinths use the pre-demolition plaza footprint. The surrounding terrain and roads use modern data.
 
-[Period dimensions and photos](https://koryogroup.com/blog/three-charters) · [Demolition imagery](https://www.dailynk.com/english/high-resolution-satellite-imagery-confirms-demolition-arch-unification/)
+[Period dimensions and photos](https://koryogroup.com/blog/three-charters) · [Pre-demolition OpenStreetMap outline](https://www.openstreetmap.org/way/363733993/history) · [Demolition report](https://www.reuters.com/world/asia-pacific/north-korea-tears-down-monument-symbolizing-union-with-south-report-2024-01-23/)
 

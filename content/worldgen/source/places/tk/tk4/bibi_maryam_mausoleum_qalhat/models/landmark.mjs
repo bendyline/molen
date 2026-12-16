@@ -418,7 +418,8 @@ function wall(out, side, level) {
   }
 }
 
-const drum = [-1.04, -0.22];
+// Generic: the drum is centred on the mapped square footprint.
+const drum = [0, 0];
 const V = (a, r, y) => [drum[0] + Math.cos(a) * r, y, drum[1] + Math.sin(a) * r];
 function drumSection(out, angles, radii, y, level, seed) {
   const [start, end] = angles.map((a) => (a * Math.PI) / 180);

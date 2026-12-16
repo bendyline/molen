@@ -1,4 +1,4 @@
-// Without VitePress's bundled Inter: the site sets Hanken Grotesk and PT Serif (custom.css).
+// Without VitePress's bundled Inter: the site sets Hanken Grotesk and Molen Serif (custom.css).
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import { h } from 'vue';
 import MolenHome from './MolenHome.vue';

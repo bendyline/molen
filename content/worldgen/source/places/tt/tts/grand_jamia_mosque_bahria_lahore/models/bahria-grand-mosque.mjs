@@ -174,14 +174,17 @@ function hall(out, tier) {
     shell.map(([y, r, k, t]) => [y, r, r, k, t]),
     n,
   );
-  dome(out, [-0.58, 0.15], 27.7, 15.63, 13.76, tier, true);
-  // The central octagon carries the satellite-visible inner row of small domes.
+  // Grand dome: 15.2 m spread and 12.1 m rise (Wikipedia), concentric with the hall.
+  dome(out, [0, 0], 27.7, 15.2, 12.1, tier, true);
+  // Sixteen roof domes (the published 20 smaller domes less the four minaret cupolas), evenly spaced
+  // midway between the grand dome rim and the upper roof edge, the first on the +X axis.
   const smallDomes = 16;
+  const ringRadius = (15.2 + 23.98) / 2;
   for (let i = 0; i < smallDomes; i++) {
-    const angle = 0.14 + (tau * i) / smallDomes;
+    const angle = (tau * i) / smallDomes;
     dome(
       out,
-      [19.97 * Math.cos(angle) - 0.52, 19.74 * Math.sin(angle) + 0.18],
+      [ringRadius * Math.cos(angle), ringRadius * Math.sin(angle)],
       27.34,
       3.01,
       4.24,
@@ -198,12 +201,15 @@ function hall(out, tier) {
       recess(out, point, 2.29, 8.36, 15.7, 19.88, tier === 2 ? 7 : 4, tier === 2 ? 0.16 : 0, [x, 0, z]);
     }
   const front = 41.78;
-  box(out, 'brick', [-18.2, 4.5, 34.3], [8.18, 23.7, front], matte);
-  box(out, 'brick', [-18.64, 23.69, 34.2], [8.7, 24.52, front + 0.19], rim);
-  box(out, 'stone', [-18.9, -0.68, 40.5], [8.82, 6.07, 45.56], stone);
+  // The porch, stair and entrance corridor are centred on the mapped entrance arm of the compound
+  // outline (OSM way 788417487), 5.92 m east of their earlier placement.
+  const px = 5.92;
+  box(out, 'brick', [px - 18.2, 4.5, 34.3], [px + 8.18, 23.7, front], matte);
+  box(out, 'brick', [px - 18.64, 23.69, 34.2], [px + 8.7, 24.52, front + 0.19], rim);
+  box(out, 'stone', [px - 18.9, -0.68, 40.5], [px + 8.82, 6.07, 45.56], stone);
   const doors = tier >= 1 ? 3 : 1;
   for (let i = 0; i < doors; i++) {
-    const x = doors === 1 ? -4.8 : -13.15 + i * 8.42;
+    const x = px + (doors === 1 ? -4.8 : -13.15 + i * 8.42);
     const center = i === 1 || doors === 1;
     const point = (u, y, v) => [x + u, y, front + 0.08 + v];
     recess(
@@ -223,12 +229,12 @@ function hall(out, tier) {
     const from = 44.8 + (16.3 * i) / steps,
       to = 44.8 + (16.3 * (i + 1)) / steps;
     const high = 6.1 - ((6.1 - courtyardY) * (i + 1)) / steps;
-    box(out, 'stone', [-17.0, -0.68, from], [7.85, high, to + 0.018], stone);
+    box(out, 'stone', [px - 17.0, -0.68, from], [px + 7.85, high, to + 0.018], stone);
   }
   // Red entrance corridor roof gives the garden-side gallery its visual termination.
-  box(out, 'brick', [-18.2, -0.68, 43.6], [-17.48, 13.03, 64.6], matte);
-  box(out, 'brick', [7.91, -0.68, 43.6], [8.62, 13.03, 65.21], matte);
-  box(out, 'roof', [-18.19, 12.38, 44], [8.59, 13.3, 64.96], roof);
+  box(out, 'brick', [px - 18.2, -0.68, 43.6], [px - 17.48, 13.03, 64.6], matte);
+  box(out, 'brick', [px + 7.91, -0.68, 43.6], [px + 8.62, 13.03, 65.21], matte);
+  box(out, 'roof', [px - 18.19, 12.38, 44], [px + 8.59, 13.3, 64.96], roof);
 }
 
 const towerCenters = [
@@ -489,21 +495,22 @@ function gate(out, [x, z], side, tier) {
 }
 
 function compound(out, tier) {
+  // Gallery corners: the mapped courtyard walls of the compound outline (OSM way 788417487) inset 3 m.
   const north = [
-      [-49.43, 159.22],
-      [19.62, 162.86],
+      [-51.02, 158.66],
+      [23.27, 161.69],
     ],
     south = [
-      [-49.23, 66.05],
-      [20.22, 69.39],
+      [-48.19, 66.26],
+      [24.7, 69.63],
     ];
   const short = tier === 2 ? 4 : 3;
   const long = tier === 2 ? 7 : 5;
   const galleries = [
-    [north[0], [-22.02, 160.66], [-11.90, 161.20], north[1], short, short],
-    [south[0], [-18.12, 67.55], [8.18, 68.82], south[1], short + 1, 2],
-    [south[0], [-49.32, 109.57], [-49.35, 119.75], north[0], long, long],
-    [south[1], [19.96, 109.0], [19.90, 119.28], north[1], long, long],
+    [north[0], [-22.02, 159.84], [-11.9, 160.26], north[1], short, short],
+    [south[0], [-12.2, 67.92], [14.1, 69.14], south[1], short + 1, 2],
+    [south[0], [-49.52, 109.57], [-49.83, 119.75], north[0], long, long],
+    [south[1], [24.09, 109.0], [23.93, 119.28], north[1], long, long],
   ];
   for (const [start, entryStart, entryEnd, end, before, after] of galleries) {
     arcade(out, start, entryStart, before, tier);

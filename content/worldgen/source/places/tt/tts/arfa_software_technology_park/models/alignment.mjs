@@ -1,4 +1,4 @@
-/** Plan points from the retained map ways and the corrected aerial reference. */
+/** Plan points from the retained map ways and a generic garage block between the mapped service roads. */
 export const towerOutline = [
   [-7.613, -15.593],
   [-14.566, -7.898],
@@ -29,23 +29,15 @@ export const podiumOutline = [
   [10.731, 11.307],
   [3.763, 17.003],
 ];
+// Generic garage block: the area bounded by the mapped OSM service roads (ways 725317126, 725317132
+// and 725317133) behind the tower, inset 4 m from their centrelines, closed along the line joining the
+// west and east roads through the tower.
 export const garageOutline = [
-  [24.645, -83.656],
-  [10.646, -84.545],
-  [-1.417, -85.561],
-  [-13.649, -86.096],
-  [-16.163, -80.502],
-  [-14.241, -66.052],
-  [-14.169, -51.715],
-  [-12.063, -38.55],
-  [-9.096, -28.592],
-  [-4.801, -20.866],
-  [-0.464, -15.555],
-  [3.618, -18.705],
-  [18.393, -20.783],
-  [29.905, -20.502],
-  [31.486, -28.045],
-  [32.035, -50.264],
-  [31.087, -69.771],
-  [30.479, -81.057],
+  [28.831, -11.765],
+  [32.972, -85.452],
+  [-24.135, -86.153],
+  [-24.984, -71.948],
+  [-22.078, -50.251],
+  [-15.377, -28.116],
+  [-15.723, -19.233],
 ];

@@ -197,8 +197,16 @@ Good sources:
   jingles.
 - **[OpenGameArt](https://opengameart.org/art-search-advanced)** — filter by license CC0; check
   each page, since many items carry CC-BY or GPL instead.
-- **Generated audio** (ElevenLabs sound effects, Stable Audio Open) — record the prompt and
-  generator in `source` and check the generator's license terms for your use.
+- **Generated audio** (sound-effect and music services, open audio models) — acceptable when the
+  tool that made it is documented: by us, when we generate it, or by the uploader's own page (for
+  example Freesound's `ai-generated` tag with the tool named in the description). The clip must
+  still be CC0, so the tool's terms, on the plan it was made with, must leave the person who made
+  it free to release it for any use, commercial included. Some free tiers keep the rights or
+  require credit, and some open model licences limit commercial use; read the terms. Record a
+  `generator` in the origin: the tool and model, the plan, the prompt if known, the terms URL and
+  the date checked. Leave out an upload whose page says it is generated but does not name the
+  tool. An upload that says it was recorded or composed by hand is taken at its word, as any
+  other upload is.
 
 Avoid the BBC Sound Effects archive (non-commercial RemArc licence) and bundles such as Sonniss
 GDC that forbid redistribution as a library. CC-BY material (for example Kevin MacLeod's music)

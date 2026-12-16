@@ -1,6 +1,6 @@
 # Jorge Chávez Airport new passenger terminal geometry review
 
-Reviewed December 11, 2026. The retained December 8 terminal outline and Esri aerial establish the built layout from the glazed main hall to the three attached concourses. The long northern wing, warm grey headhouse roof and pale concourse fascia remain legible across the authored tiers. See the [native placement review](native-placement-review.json) for the exact placement, public approaches and six settled World Explorer views.
+Reviewed December 11, 2026. The retained December 8 terminal outline establishes the built layout from the glazed main hall to the three attached concourses. The long northern wing, warm grey headhouse roof and pale concourse fascia remain legible across the authored tiers. See the [native placement review](native-placement-review.json) for the exact placement, public approaches and six settled World Explorer views. Commercial imagery references were removed on 2026-12-15.
 
 The lower arrival pavement follows the native curb. The intermediate pedestrian deck joins the retained boulevard and the terminal doors below the upper departures deck. The upper deck's guardrails open at all three terminal links, and the lower curb and roadway pass beneath it.
 

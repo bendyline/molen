@@ -25,5 +25,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   // three + its addons subpaths (GLTFLoader etc.) stay external — one pinned install.
-  external: [/^three(\/.*)?$/],
+  deps: { neverBundle: [/^three(\/.*)?$/] },
 });

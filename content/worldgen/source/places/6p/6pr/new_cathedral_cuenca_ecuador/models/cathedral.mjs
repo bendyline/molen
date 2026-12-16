@@ -58,14 +58,36 @@ const largerDomeProfiles = [
   [31.31, 5.2, 12.81, 6.01],
   [31.2, 4.14, 9.24, 4.71],
 ];
+// Roof plan rules (2026-12-15), from the OSM ring and dome parts only: the raised nave takes the
+// central half of the mapped width; transverse vaults fill the gaps between the rear wall, the
+// mapped dome drums and the tower block; the smaller cupolas sit on the mean dome-centre line,
+// midway between consecutive mapped dome centres and between the front dome and the facade; six
+// equal aisle bays run from the nave's rear end to the tower block; the rear cap sits one cap radius
+// inside the rear wall. Heights and radii keep their photo-based proportions.
+const naveInset = width / 4;
+const domeCenters = mapped.domeParts.map(({ localFacadeCenter: [, d] }) => d);
+const cupolaU =
+  mapped.domeParts.reduce((sum, { localFacadeCenter: [u] }) => sum + u, 0) /
+  mapped.domeParts.length;
+const vaultEdges = [
+  rear + 1.93,
+  ...mapped.domeParts.flatMap(({ localFacadeCenter: [, d], radius }) => [d - radius, d + radius]),
+  towerEnd,
+];
+const naveVaults = vaultEdges.flatMap((d, i) => (i % 2 ? [] : [[d, vaultEdges[i + 1]]]));
 const roofDomes = [
   ...mapped.domeParts.map(({ localFacadeCenter: [u, d], radius }, i) => {
     const [base, drum, curve, lantern] = largerDomeProfiles[i];
     return [u, d, base, radius, drum, curve, lantern, true];
   }),
-  [26.59, -70.91, 33.1, 2.57, 1.78, 2.99, 2.71, false],
-  [26.88, -44.0, 33.04, 2.83, 2.07, 3.24, 2.97, false],
-  [26.73, -13.14, 29.46, 2.61, 1.84, 3.12, 2.5, false],
+  ...[
+    [33.1, 2.57, 1.78, 2.99, 2.71],
+    [33.04, 2.83, 2.07, 3.24, 2.97],
+    [29.46, 2.61, 1.84, 3.12, 2.5],
+  ].map(([base, radius, drum, curve, lantern], i) => {
+    const d = (domeCenters[i] + (domeCenters[i + 1] ?? 0)) / 2;
+    return [cupolaU, d, base, radius, drum, curve, lantern, false];
+  }),
 ];
 
 function barrel(out, u0, u1, d0, d1, spring, rise, lod, slot = 'roof', color = ivory) {
@@ -136,15 +158,15 @@ function buttress(out, F, u, lod) {
 }
 
 function sideBays(out, lod) {
-  const start = rear + 4.9,
-    end = towerEnd - 1.18;
+  const start = rear + 1.93,
+    end = towerEnd;
   const bays = 6,
     pitch = (end - start) / bays;
   for (let i = 0; i < bays; i++) {
     const a = start + i * pitch,
       b = a + pitch;
-    barrel(out, 0.18, 13.15, a + 0.15, b - 0.15, 17.9, 4.5, lod);
-    barrel(out, width - 13.15, width - 0.18, a + 0.15, b - 0.15, 17.9, 4.5, lod);
+    barrel(out, 0.18, naveInset + 0.72, a + 0.15, b - 0.15, 17.9, 4.5, lod);
+    barrel(out, width - naveInset - 0.72, width - 0.18, a + 0.15, b - 0.15, 17.9, 4.5, lod);
     for (const F of [left, right]) {
       const d = F === left ? a - rear : towerEnd - b;
       if (lod === 0) continue;
@@ -522,14 +544,9 @@ function build(out, lod) {
     topSlot: 'roof',
     topColor: ivory,
   });
-  box(out, 'brick', 12.43, width - 12.43, 17.96, 29.44, rear + 1.93, towerEnd, brick);
-  for (const [a, b] of [
-    [-99.1, -88.5],
-    [-71.7, -65.1],
-    [-51.7, -38.7],
-    [-21.4, -15.6],
-  ])
-    barrel(out, 12.37, width - 12.37, a, b, 29.39, 4.38, lod);
+  box(out, 'brick', naveInset, width - naveInset, 17.96, 29.44, rear + 1.93, towerEnd, brick);
+  for (const [a, b] of naveVaults)
+    barrel(out, naveInset - 0.06, width - naveInset + 0.06, a, b, 29.39, 4.38, lod);
   if (lod > 0)
     for (const mid of [8.5, 23.4, 37.5]) archWindow(out, back, mid, 7.85, 2.73, 6.92, lod);
   sideBays(out, lod);
@@ -537,8 +554,8 @@ function build(out, lod) {
   for (const [u, d, b, r, h, v, l, major] of roofDomes) dome(out, u, d, b, r, h, v, l, lod, major);
   if (lod > 1) {
     for (const [u, a, b] of [
-      [12.43, rear + 2, towerEnd],
-      [width - 12.43, towerEnd, rear + 2],
+      [naveInset, rear + 2, towerEnd],
+      [width - naveInset, towerEnd, rear + 2],
     ]) {
       const F = wallFace(xz(u, a), xz(u, b));
       fbox(out, 'limestone', F, 0, F.length, 23.35, 23.68, -0.18, 0.17, limestone);
@@ -551,7 +568,7 @@ function build(out, lod) {
         });
       }
     }
-    const rearCap = xz(middle, -94.53);
+    const rearCap = xz(middle, rear + 6.43);
     lathe(
       out,
       'roof',
@@ -574,7 +591,7 @@ export function buildSkyline(out) {
     topSlot: 'roof',
     topColor: ivory,
   });
-  box(out, 'brick', 12.43, width - 12.43, 17.96, 31.73, rear + 1.93, towerEnd, brick);
+  box(out, 'brick', naveInset, width - naveInset, 17.96, 31.73, rear + 1.93, towerEnd, brick);
   box(out, 'brick', 11.36, 33.51, 17.96, 31.13, towerEnd, 0, brick);
   for (const [lo, hi] of [
     [0, 11.36],

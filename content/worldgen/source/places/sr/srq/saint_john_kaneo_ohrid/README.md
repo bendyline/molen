@@ -6,4 +6,4 @@ The church exterior includes the cruciform body, faceted east apse, patterned br
 
 Placement is pending. The recorded terrain clips the north masonry at the map footprint. Both rooftop-derived alternatives intersect an original approach, which remains in the map. [Draft review](reference-rights/draft-fit-review.json) · [Daylight references](reference-observations.json)
 
-Exterior masonry and the shared tile finish were reviewed in daylight. Stock terrain rises over six metres within the mapped footprint. Neither corroborated imagery shift preserves the adjacent route. The draft is inactive in normal geographic streaming. [Placement and source review](draft-review.json)
+Exterior masonry and the shared tile finish were reviewed in daylight. Stock terrain rises over six metres within the mapped footprint. No independent ground control yet reconciles the church with the adjacent route. The draft is inactive in normal geographic streaming. Commercial imagery references were removed on 2026-12-15. [Placement and source review](draft-review.json)

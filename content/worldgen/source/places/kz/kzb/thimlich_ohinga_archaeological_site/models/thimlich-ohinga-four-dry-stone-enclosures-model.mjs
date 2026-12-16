@@ -128,7 +128,7 @@ function wall(out, raw, width, letter, detail, gate, closed) {
 function build(mesh, detail) {
   const out = withFootprintCaps(mesh);
   for (const [i, g] of site.groups.entries()) {
-    wall(out, g.outer, g.width, i, detail, g.gate, true);
+    wall(out, g.outer, g.width, i, detail, g.gate, g.closed !== false);
     for (const [j, r] of g.rooms.entries()) {
       if (detail || j === 0)
         wall(out, r, Math.max(0.85, g.width * 0.63), i + j, detail, undefined, false);

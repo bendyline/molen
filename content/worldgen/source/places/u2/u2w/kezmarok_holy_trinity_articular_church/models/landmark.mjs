@@ -441,10 +441,13 @@ function hips(out, plan, inner, start, top, color, level) {
 function sacristy(out, level) {
   const base = outwardRing(annex);
   stockWalls(out, base, 2.98, masonry, 0.106);
-  const lower = rect(7.23, 15.85, 5.99, 20.34);
-  const frieze = rect(8.23, 14.41, 7.07, 18.87);
-  const upper = rect(8.08, 14.58, 6.91, 19.03);
-  const top = rect(11.22, 11.44, 9.38, 16.56);
+  // Roof tiers keep fixed offsets from the generic elbow envelope in site-controls annexUV.
+  const [[u0, v0], , [u1, v1]] = annex;
+  const mid = (u0 + u1) / 2;
+  const lower = rect(u0 - 0.43, u1 + 0.56, v0 - 0.44, v1 + 0.56);
+  const frieze = rect(u0 + 0.57, u1 - 0.88, v0 + 0.64, v1 - 0.91);
+  const upper = rect(u0 + 0.42, u1 - 0.71, v0 + 0.48, v1 - 0.75);
+  const top = rect(mid - 0.255, mid - 0.035, v0 + 2.95, v1 - 3.22);
   hips(out, lower, frieze, 2.96, 4.74, tint(shingle, 1.07), level);
   const r = outwardRing(frieze);
   for (const [i, a] of r.entries()) {
@@ -470,18 +473,19 @@ function sacristy(out, level) {
     beam(
       out,
       'shingle',
-      [11.33, 7.075, 9.35],
-      [11.33, 7.075, 16.59],
+      [mid - 0.145, 7.075, v0 + 2.92],
+      [mid - 0.145, 7.075, v1 - 3.19],
       0.28,
       0.12,
       tint(shingle, 0.88),
     );
 
   const long = wallFace(annex[2], annex[1]);
-  for (const u of [1.51, 4.82, 8.02, 11.18]) light(out, long, u, 1.21, 0.56, 0.71, level, 1, 0);
+  for (const k of [0.113, 0.361, 0.601, 0.837])
+    light(out, long, k * long.length, 1.21, 0.56, 0.71, level, 1, 0);
   const short = wallFace(annex[3], annex[2]);
-  door(out, short, 2.19, 0.9, 2.0, level);
-  light(out, short, 5.83, 1.31, 0.46, 0.59, level, 0, 0);
+  door(out, short, 0.287 * short.length, 0.9, 2.0, level);
+  light(out, short, 0.764 * short.length, 1.31, 0.46, 0.59, level, 0, 0);
 }
 
 function addLowerDoors(out, level) {

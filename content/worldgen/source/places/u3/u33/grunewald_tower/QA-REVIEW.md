@@ -16,7 +16,7 @@ Inspected all33 final browser frames with reflections: noon/late lighting, econo
 
 ## geographic
 
-Exact-Q833787 way23722446 supplies anchor[13.196730627,52.478193956] and actual27-point mapped terrace. Its signed model-local outline projects back to the source WGS84 perimeter. Inspected north-up satellite imagery locates the stair forecourt northeast; the Commons east photograph identifies the Koenig inscription/black eagle and three stair routes on that side. Native+Z therefore faces northeast at2.185851134577897rad; opposite red eagle faces southwest toward Havel/restaurant. Approximately3degree uncertainty follows the mapped edge, not a surveyed facade azimuth. Nominal east/west photograph captions are not due-east claims. Satellite acquisition date is unavailable. Terrain-contact placement retains the raised4m podium and requires locally fitted approach ground; flat capture ground is not real terrain verification. Footprint replacement is disabled.
+Exact-Q833787 way23722446 supplies anchor[13.196730627,52.478193956] and actual27-point mapped terrace. Its signed model-local outline projects back to the source WGS84 perimeter. The mapped OpenStreetMap stair parts (ways 1525010580, 1540043981, 1540043982, 1540043983, 1544079334) locate the stair forecourt northeast; the Commons east photograph identifies the Koenig inscription/black eagle and three stair routes on that side. Native+Z therefore faces northeast at2.185851134577897rad; opposite red eagle faces southwest toward Havel/restaurant. Approximately3degree uncertainty follows the mapped edge, not a surveyed facade azimuth. Nominal east/west photograph captions are not due-east claims. Terrain-contact placement retains the raised4m podium and requires locally fitted approach ground; flat capture ground is not real terrain verification. Footprint replacement is disabled.
 
 ## fidelity
 
@@ -45,3 +45,5 @@ Reviewed source335988triangles/28243240bytes and import28242500bytes are archiva
 - https://commons.wikimedia.org/wiki/File:Grunewaldturm-08-Kaiser-Wilhelm-I-Statue.jpg
 - https://commons.wikimedia.org/wiki/File:Grunewaldturm-06-Portal_Gedenkhalle.jpg
 - https://commons.wikimedia.org/wiki/File:Berlin_Grunewaldturm_Relief_Moltke.jpg
+
+Commercial imagery references were removed on 2026-12-15. The northeast stair side now cites the mapped OpenStreetMap stair parts.

@@ -84,8 +84,9 @@ writeFileSync(
   'dist/capture/THIRD-PARTY-NOTICES.md',
   `# Third-party code in the capture pages\n\n` +
     `harness.js and worldgen-preview.js bundle the following packages. basis/ holds the Basis ` +
-    `Universal transcoder (Binomial LLC, Apache License 2.0; see basis/LICENSE.txt), copied from ` +
-    `three.js.\n\n${sections.join('\n')}`,
+    `Universal transcoder (Binomial LLC, Apache License 2.0, with its NOTICE, and the Zstandard ` +
+    `decoder it includes, BSD License; see basis/LICENSE.txt), copied from three.js.\n\n` +
+    `${sections.join('\n')}`,
 );
 
 copyFileSync('capture/capture.html', 'dist/capture/capture.html');

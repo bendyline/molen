@@ -17,7 +17,7 @@ Guggenheim Bilbao’s titanium shells, limestone galleries, eastern fins, lanter
 
 ## Model and axes
 
-12,703 triangles; 32,851 vertices; 6 material groups; 1,339,008 bytes. Native bounds: -109.723, -5.691, -56.444 to 118.075, 36.719, 128.860. Source hash: `sha256:d59829d116f9a5064f0e346e6c12c8c097544ef5aad20b2a2cfad9646a043be8`.
+12,607 triangles; 32,613 vertices; 6 material groups; 1,329,272 bytes. Native bounds: -110.462, -5.691, -56.444 to 118.075, 36.719, 130.000. Source hash: `sha256:f6f7613c1838dd4a92ba6a8986822a6ad145736bd04caa3eba5fc8be37b13dee`.
 
 {"x":"east","y":"up","z":"south"}
 

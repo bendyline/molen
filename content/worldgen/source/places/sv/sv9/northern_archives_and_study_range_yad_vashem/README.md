@@ -11,7 +11,6 @@ Published dimensions and reconstructed details are separated in spec.json. Prima
 - [Reference](https://tafnit-eng.com/en/project/yad-vashem-archives-and-library-building/)
 - [Reference](https://tafnit-eng.com/en/project/international-school-for-holocaust-studies-yad-vashem/)
 - [Reference](https://www.ibtimes.co.uk/yad-vashem-new-building-holocaust-education-289787)
-- [Reference](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer)
 
 No third-party geometry, photograph or bitmap texture is embedded. Shared surface graphs come from the central library; vertex tints carry model colors. Glazing uses PBR materials; transparent surfaces are declared per model.
 
@@ -29,7 +28,7 @@ Run `node packages/worldgen/scripts/generate-additional-landmarks.mjs --ids=nort
 
 ## Pending work
 
-- Facade placement and visible height are inferred from the order of volumes in the exterior photographs and overhead view. Roof equipment, rear bays, and facade counts are approximate.
+- Facade placement and visible height are inferred from the order of volumes in the exterior photographs and the mapped footprint. Roof equipment, rear bays, and facade counts are approximate.
 - The separate study wing, detached retaining walls, bridge connections between buildings, and interior rooms remain outside this asset.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.

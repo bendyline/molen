@@ -64,7 +64,9 @@ function fragment(out, slot, a, b, width, lo, hi, rough, tint, seed) {
       [length - k * (0.67 + 0.59 * v), -h + t],
       [k * 0.87, -h + t],
     ];
-    const slope = recede >= 0.42 ? (variance(seed + 43) - 0.5) * 0.22 : 0;
+    // Keep the tilted crown above the ring below it (at most 0.35 k of tilt).
+    const tiltLimit = Math.min(1, (0.35 * k) / (0.11 * (length * 0.5 + h * 0.7)));
+    const slope = recede >= 0.42 ? (variance(seed + 43) - 0.5) * 0.22 * tiltLimit : 0;
     return edge
       .reverse()
       .map(([u, s]) => place(u, s, y, (u - length * 0.5) * slope + s * slope * 0.7));

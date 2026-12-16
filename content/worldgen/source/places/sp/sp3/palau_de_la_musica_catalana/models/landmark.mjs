@@ -1116,8 +1116,11 @@ function roofscape(out, lod) {
   cap(out, 'roof', outline, roofY, C.roof);
   const upstand = (left, right, a, b, foot, top, wall = C.chestnut) =>
     box(out, 'brick', [left, foot, a], [right, top, b], wall);
-  upstand(3.85, 12.94, -12.96, 11.84, roofY - 0.01, 18.46);
-  box(out, 'roof', [4, 18.443, -12.8], [12.79, 18.51, 11.63], C.roof);
+  // Generic roof layout (2026-12-15) in the hall box x 0.6..19.6, z -28.96..29.1 taken from the
+  // straight OSM outline edges: a central monitor at 40% of each dimension, two 2.5 m ridge
+  // skylights centred at 20% and 80% of the width over the middle 60% of the length, four vents.
+  upstand(6.3, 13.9, -11.54, 11.68, roofY - 0.01, 18.46);
+  box(out, 'roof', [6.45, 18.443, -11.38], [13.75, 18.51, 11.47], C.roof);
   const skylight = (a, b, z1, z2) => {
     const mid = (a + b) * 0.5,
       h = roofY + 0.53,
@@ -1156,17 +1159,14 @@ function roofscape(out, lod) {
         C.screen,
       );
   };
-  skylight(0.17, 2.95, -17.26, 14.82);
-  skylight(14.22, 17.23, -17.4, 14.92);
-  skylight(6.1, 11.68, -21.66, -15.53);
-  skylight(6.1, 12.45, 13.13, 20.1);
+  skylight(3.15, 5.65, -17.35, 17.49);
+  skylight(14.55, 17.05, -17.35, 17.49);
   if (lod > 0)
     for (const [x, z] of [
-      [15.9, -21.85],
-      [16.7, -22.13],
-      [15.4, 19.14],
-      [6.13, 18.63],
-      [1.2, -15.7],
+      [8.6, -20.25],
+      [11, -20.25],
+      [8.6, 19.47],
+      [11, 19.47],
     ]) {
       box(out, 'roof', [x, roofY, z], [x + 0.57, 18.1, z + 0.92], C.roof);
       box(out, 'iron', [x - 0.025, 18.077, z - 0.012], [x + 0.6, 18.2, z + 0.96], C.iron);

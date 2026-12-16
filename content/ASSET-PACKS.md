@@ -106,9 +106,10 @@ References are scratch. Read what a model needs, write down what you used, and l
 checkout has to hold them, no build, test or `pnpm source:check` needs them, and nothing pins, archives
 or publishes them. (The Qualla authoring checks still read local copies of some documents.) Git ignores reference photos and scans, plans, scanned books and other PDFs, and raw terrain downloads:
 every file with an extension under a `references/`, `reference-images/`, `reference-originals/` or
-`terrain-sources/` directory, except text records (JSON, Markdown, text, scripts, CSV, HTML, XML and
-the like), any PDF or TIFF under `content/`, and the verbatim text of a document
-(`reference-rights/original-*.txt`), which is a copy of it like its PDF. A name that starts with a year
+`terrain-sources/` directory, except text records (JSON, Markdown, text, scripts, CSV, XML and the
+like), any PDF or TIFF under `content/`, a saved web page (`.html`, `.htm`) in any of those
+directories or in `reference-rights/`, `primary-source/` or `map-sources/`, and the verbatim text of
+a document (`reference-rights/original-*.txt`), each of which is a copy like a PDF. A name that starts with a year
 (`original-1918-title-page.txt`) is a transcribed title page or credit of an old printed work, which is
 rights evidence and stays. [`scripts/reference-material.mjs`](../scripts/reference-material.mjs) defines
 the rule, the first block of `.gitignore` mirrors it, and `pnpm source:check` fails when one is tracked.
@@ -119,12 +120,36 @@ Keep the record of each reference in Git, because it is what a later review or e
   where one can be made, so it can be read again if the original goes away;
 - what was taken from it: the dimensions, dates and identities a model relies on;
 - what its license said at the time, as a small JSON record under `reference-rights/`. Pages and licenses
-  change, so this is the part that cannot be recreated;
+  change, so this is the part that cannot be recreated. Quote the page's own words on copyright and
+  reuse rather than saving the page: `reference-rights/source-pages.json` does this for the 239 pages
+  that were saved in bundles until 2026-12-15 (address, hash and size of the bytes read, the quoted
+  rights wording, and the files that record the facts taken from each);
 - the data derived from it that generators read, such as terrain grids and map controls.
 
 A hash beside a source says which bytes were read. It is a note, not a promise to keep them. Being
 usable for research does not make a file ours to redistribute: never attach one to a release or
 commit it.
+
+### Commercial map imagery
+
+Do not fetch, trace, measure or cite commercial map imagery for a model or a placement, not even as
+a check. That covers Google Maps and Google Earth (Street View included), Esri World Imagery (and its
+Wayback archive), Bing, Apple and Maxar imagery or 3D. Their terms keep that content inside their
+own products. Esri's master agreement, for example, says "Customer may only use Data with the
+Products for which Esri has provided the Data" and "may not otherwise scrape, download, or store
+Data". Our models ship under open licences.
+
+Place, orient and size models from these sources instead:
+
+- OpenStreetMap;
+- orthophotos that carry a named open licence (national mapping agencies, USGS NAIP);
+- published plans and dimensions;
+- CC or public-domain photographs.
+
+When none of them settles a value, use a generic estimate and write down the rule that produced it.
+OSM's own `source` tags that name such imagery stay as they are, because OSM has those providers'
+permission. On 2026-12-15 every bundle that had relied on commercial imagery was re-derived from
+open sources or given generic values.
 
 ### Restore model assets
 

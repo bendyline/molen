@@ -60,7 +60,6 @@ const stone = rgb('cec6b4'),
   seam = rgb('719a7c'),
   metal = rgb('68786c'),
   glass = rgb('526c70'),
-  roof = rgb('b9b5a0'),
   flat = rgb('76786f'),
   bronze = rgb('4d6253'),
   gold = rgb('c2a04c');
@@ -1153,20 +1152,9 @@ export function grandCentralTerminal(o, _frame, d = 3) {
     B(o, 'stone', sign * 34.45, 30.5, -9.0, 0.7, 4.8, 45.7, stone);
     B(o, 'stone', 0, 30.5, -9 + sign * 22.6, 69.5, 4.8, 0.65, stone);
   }
+  // One copper hip over the concourse attic (operator section; restoration architect's
+  // "copper and flat roofs"); no separate roof panels or roof equipment are modelled.
   hip(o, 'copper', 0, -9, 70, 46, 35.1, 41.5, 55.5, copper, d);
-  hip(o, 'roof', 0, -9, 57, 32.4, 39.3, 42.05, 51, roof, 0);
-  if (d > 0) {
-    for (const sign of [-1, 1])
-      for (let i = 0; i < 4; i++) {
-        const z = 17.7 + i * 1.9;
-        B(o, 'flat', sign * 22, 23.5, z, 9.5, 0.6, 1.2, flat);
-      }
-    for (const sign of [-1, 1]) {
-      B(o, 'flat', sign * 12, 24.0, 20, 7.5, 2.0, 4.2, flat);
-      for (const x of [-1.8, 1.8])
-        disc(facing(o, -Math.PI / 2, sign * 12, 20), 'metal', x, 25, 2.2, 0.73, metal, 12);
-    }
-  }
   // Own inner area-way stays open above its lower roof.
   B(o, 'flat', 0, 15.6, 20.2, 68, 0.25, 10.6, flat);
   for (const sign of [-1, 1]) B(o, 'stone', sign * 34.1, 15.6, 20.2, 0.6, 15.6, 10.6, shade);
@@ -1263,7 +1251,6 @@ export function grandCentralTerminalSkyline(o) {
   B(o, 'trim', 0.12, 30.2, 43.7, 87.1, 1.1, 1.5, trim);
   hip(o, 'copper', 0.12, 33.4, 86.5, 20.6, 34.2, 37.25, 70, copper, 0);
   hip(o, 'copper', 0, -9, 70, 46, 35.1, 41.5, 55.5, copper, 0);
-  hip(o, 'roof', 0, -9, 57, 32.4, 39.3, 42.05, 51, roof, 0);
   B(o, 'stone', -34.45, 29, -9, 0.6, 6.2, 46, stone);
   B(o, 'stone', 34.45, 29, -9, 0.6, 6.2, 46, stone);
   B(o, 'flat', 0, 29.8, -39.1, 90.5, 0.3, 8.6, flat);
@@ -1300,7 +1287,7 @@ export const grandCentralTerminalModel = {
   cell: 'dr/dr5',
   title: 'Grand Central Terminal',
   brief:
-    'Own Beaux-Arts limestone terminal: three great arched gridded south windows, ten fluted columns, oval windows/garlands, granite retail entrances, attic/dentilled cornice/cartouches, Tiffany-style coloured exterior clock, original simplified Mercury/eagle/Hercules/Minerva group and bronze Vanderbilt figure, green copper front/side hips, raised light main-concourse roof and open internal area-way. Surrounding viaduct, towers, platforms and interiors excluded.',
+    'Own Beaux-Arts limestone terminal: three great arched gridded south windows, ten fluted columns, oval windows/garlands, granite retail entrances, attic/dentilled cornice/cartouches, Tiffany-style coloured exterior clock, original simplified Mercury/eagle/Hercules/Minerva group and bronze Vanderbilt figure, green copper front/side hips, raised copper main-concourse roof and open internal area-way. Surrounding viaduct, towers, platforms and interiors excluded.',
   camera: [-130, 86, 170],
   lookAt: [0, 21, 0],
   qaCameras: [
@@ -1332,8 +1319,8 @@ export const grandCentralTerminalModel = {
   },
   limitations: [
     'New physical exterior clock is based only on exact native Highsmith2008photographer-public-domain detail after Qualla-first41paths. Blue field,12burgundy oval medallions,radial white Roman numerals,gold rings/spokes and raised hands built; exact craft,dial dimensions,ornament,time and current patina remain medium-fi estimates. Full fixed terminal exterior still awaits broader cleared public-domain coverage. Earlier image controls are historical and excluded.',
-    'Own envelope uses official NYC BIN1035381 polygon91.584x87.720m, south facade85.807m; this agrees historical301ft overall width and excludes broader mapped viaduct margins. Local2019/2012 photographs, primary operator2010 section and aerial control proportions. Facade/detail/roof heights, window profiles and original simplified sculptures remain estimates, not measured survey/scans.',
-    'Integral clock/sculpture group, bronze Vanderbilt, original monumental windows and own roof masses retained. Side/rear opening placements and hidden area-way equipment are approximate. Neighbouring MetLife/Hyatt/Graybar/One Vanderbilt, road viaduct/bridge, tracks/interiors, flags, shop signage/awnings and street furniture excluded. No reference photographic pixels or plan pages redistributed.',
+    'Own envelope uses official NYC BIN1035381 polygon91.584x87.720m, south facade85.807m; this agrees historical301ft overall width and excludes broader mapped viaduct margins. Local2019/2012 photographs, primary operator2010 section and the restoration architect copper/flat roof description control proportions. Facade/detail/roof heights, window profiles and original simplified sculptures remain estimates, not measured survey/scans.',
+    'Integral clock/sculpture group, bronze Vanderbilt, original monumental windows and own roof masses retained. Side/rear opening placements are approximate; roof and area-way equipment is not modelled. Neighbouring MetLife/Hyatt/Graybar/One Vanderbilt, road viaduct/bridge, tracks/interiors, flags, shop signage/awnings and street furniture excluded. No reference photographic pixels or plan pages redistributed.',
     'Native independent terrain retained unchanged; geographic activation requires current source contact review. Footprint replacement disabled.',
   ],
 };

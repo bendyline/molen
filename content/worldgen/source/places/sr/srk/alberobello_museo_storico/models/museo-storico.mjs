@@ -47,22 +47,27 @@ const y0 = Math.min(...cornerElevations) - 0.17;
 const wallHead = 2.76;
 const pt = ([x, y, z]) => [x * u[0] + z * v[0], y, x * u[1] + z * v[1]];
 
+// Generic cone layout on the OSM plan (way 409668377) for the published fifteen trulli: the widest
+// square grid (5.05 m) aligned to the plan's longest edge and centred on its vertex centroid that
+// fits fifteen cells at least 2.2 m inside the walls and clear of the mapped front part
+// (way 409661833). Cones have a base radius of 0.48 x the spacing and the median photo-based apex
+// height of the earlier model (6.27 m).
 const roofSeeds = [
-  { x: -16.63, z: 4.79, r: 3.05, rz: 2.68, top: 5.71, stub: 0.51 },
-  { x: -17.3, z: -0.87, r: 3.0, rz: 3.25, top: 5.44, stub: 0.72 },
-  { x: -12.84, z: 1.87, r: 3.2, rz: 3.35, top: 6.44 },
-  { x: -9.04, z: 3.98, r: 2.9, rz: 3.04, top: 6.27 },
-  { x: -7.04, z: -5.28, r: 2.71, rz: 2.63, top: 6.04 },
-  { x: -3.85, z: 12.03, r: 3.13, rz: 3.76, top: 7.87 },
-  { x: 0.59, z: 12.29, r: 2.66, rz: 3.14, top: 5.13, stub: 0.88 },
-  { x: -3.48, z: 6.24, r: 3.51, rz: 3.37, top: 8.23 },
-  { x: 0.73, z: 3.7, r: 3.21, rz: 3.42, top: 7.05 },
-  { x: 4.8, z: 5.58, r: 2.97, rz: 3.01, top: 6.37 },
-  { x: 9.21, z: 2.62, r: 2.95, rz: 2.82, top: 6.28 },
-  { x: 14.57, z: 1.46, r: 2.82, rz: 2.77, top: 5.99 },
-  { x: 17.39, z: -1.54, r: 2.78, rz: 2.49, top: 5.62, stub: 0.42 },
-  { x: 10.66, z: -13.29, r: 3.13, rz: 3.52, top: 6.17 },
-  { x: 11.18, z: -24.38, r: 2.8, rz: 3.5, top: 6.63 },
+  { x: 8.52, z: -16.83, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: 8.26, z: -11.79, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: 12.78, z: -1.44, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: 7.74, z: -1.7, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: -7.39, z: -2.48, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: 12.52, z: 3.6, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: 7.48, z: 3.34, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: 2.44, z: 3.08, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: -2.61, z: 2.82, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: -7.65, z: 2.56, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: -12.69, z: 2.31, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: 2.18, z: 8.13, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: -2.87, z: 7.87, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: -3.13, z: 12.91, r: 2.42, rz: 2.42, top: 6.27 },
+  { x: -18.26, z: 12.13, r: 2.42, rz: 2.42, top: 6.27 },
 ];
 const edgeOpenings = new Map([
   [89, [{ offset: 0.58, width: 1.19, sill: 0.15, head: 2.16, type: 'palace' }]],
@@ -522,9 +527,10 @@ function model(builder, stage) {
     cone(out, stage, r, i);
   });
   if (stage >= 1) {
-    chimney(out, stage, -5.89, 10.77, 3.12, 5.98);
-    chimney(out, stage, -2.45, 8.86, 3.15, 6.67);
-    chimney(out, stage, 10.77, 1.56, 3.12, 5.59);
+    // Chimneys midway between the three central adjacent cone pairs of the middle grid row.
+    chimney(out, stage, -5.13, 2.69, 3.12, 5.98);
+    chimney(out, stage, -0.09, 2.95, 3.15, 6.67);
+    chimney(out, stage, 4.96, 3.21, 3.12, 5.59);
   }
 }
 export const buildSkyline = (out) => model(out, 0);

@@ -2,25 +2,25 @@
 
 ![Molen preview](preview.png)
 
-Separate service-courtyard shed with two courses of white vertical boards, green single-slope sheet roof, stone sill and recessed high-end louver panel.
+Generic estate woodshed: weathered vertical-board walls on a low stone footing under a green sheet-metal lean-to roof, with a plank double door on the front and a slatted vent in each end wall.
 
 ## Evidence and reconstruction
 
 Published dimensions and reconstructed details are separated in spec.json. Primary references:
 
-- [Reference](https://ypmuseum.ru/object/lednik-belaya-kuhnya-drovyanoy-saray)
-- [Reference](https://artsandculture.google.com/streetview/state-memorial-and-natural-preserve-leo-tolstoy-museum-estate-yasnaya-polyana-exterior/QgE4EprFLI_giw)
-- [Reference](https://www.google.com/maps/@54.07631,37.52606,20z/data=!3m1!1e3)
+- [Reference](https://www.ypmuseum.ru/object/lednik-belaya-kuhnya-drovyanoy-saray)
+- [Reference](https://commons.wikimedia.org/wiki/File:%D0%91%D0%B5%D0%BB%D0%B0%D1%8F_%D0%9A%D1%83%D1%85%D0%BD%D1%8F,%D0%AF%D1%81%D0%BD%D0%B0%D1%8F_%D0%BF%D0%BE%D0%BB%D1%8F%D0%BD%D0%B0.jpg)
+- [Reference](https://commons.wikimedia.org/wiki/File:%D0%A5%D0%BE%D0%B7%D1%8F%D0%B9%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5_%D0%BF%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8_-_%D0%9A%D1%83%D1%85%D0%BD%D1%8F.jpg)
 
-Original mesh with shared standing-seam metal, painted timber and weathered stone surfaces. Reference photographs provide geometry and color guidance.
+Original mesh with shared standing-seam metal, vertical timber and weathered stone surfaces. The form is a generic estate woodshed; no photograph of the shed sets its geometry.
 
 ## Model and axes
 
-1,162 triangles; 2,324 vertices; 3 material groups; 100,124 bytes. Native bounds: -2.550, -0.530, -2.060 to 2.590, 3.161, 2.060. Source hash: `sha256:f98e9878c715deaf7e7d6b0ed7d62fe16fedce8aa40bdd5ed0663605873053e0`.
+804 triangles; 1,608 vertices; 3 material groups; 70,032 bytes. Native bounds: -3.300, -0.500, -2.300 to 3.300, 3.248, 2.300. Source hash: `sha256:e4741229395e8385586f365c369c86b6743b1a273d17591134f13578b3444a72`.
 
-{"x":"Low end northeast toward the high louvered end","y":"Up","z":"Boarded front southeast toward the courtyard"}
+{"x":"Long axis on the OSM Tolstoy House grid, toward bearing 51°","y":"Up","z":"Door front toward bearing 141° (a convention)"}
 
-Two views in the museum exterior tour place the boarded shed beside the white garden wall, west of the White Kitchen. The high louver end faces northeast. The photo rays use two White Kitchen eave corners and the rear of Tolstoy House to align the photos to the aerial view. The native PMTiles lacks the shed outline and supplies independent path and building context. The stone sill is raised 0.17 m from the terrain-relative center sample. The foundation reaches below the archived standard terrain at all four corners. The model leaves the native terrain, path and nearby buildings intact.
+The museum lists the woodshed with the White Kitchen and icehouse as one service group and says it held the firewood for the house. No open source maps or shows the shed, so its position is withdrawn to an approximate locality (rounded to 0.001°), as for the White Kitchen and icehouse; its long axis follows the estate grid of the mapped OSM Tolstoy House (way 99697450, 51°/231°), with the door side toward 141° by convention. The native PMTiles lacks the shed outline and supplies independent path and building context. The stone sill is raised 0.17 m from the terrain-relative center sample. The foundation reaches below the archived standard terrain at all four corners. The model leaves the native terrain, path and nearby buildings intact.
 
 ## Reproduce
 
@@ -28,7 +28,7 @@ Run `node content/worldgen/source/places/uc/ucd/woodshed_yasnaya_polyana/models/
 
 ## Pending work
 
-- Location and orientation come from an approximate photo reconstruction with partially obscured aerial context. The footprint, panels and heights are exterior estimates. The museum names the three courtyard buildings as a group. The assignment of this boarded building as the woodshed follows the contrasting kitchen and icehouse in the tour.
-- The interior, concealed rear details and exact terrain levels are approximate.
+- Location is an approximate locality and orientation follows the OSM house grid; neither is measured, and the door side is a convention. No open photograph or plan of the shed is known, so its form, footprint and heights are a generic estate woodshed (6 × 4 m board shed, 12° lean-to roof from a 2.2 m back eave, plank double door, slatted end vents), not the real building.
+- The interior, rear details and exact terrain levels are approximate.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.

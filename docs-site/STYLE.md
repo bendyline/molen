@@ -6,9 +6,9 @@ landing page. It is for whoever writes those pages or the scripts that generate 
 agent.
 
 The site is one family with Bendyline's other pages and with the samples gallery at
-[molen.dev/play](https://molen.dev/play/) (`examples/home/`): warm paper, one olive accent, PT Serif
-titles over Hanken Grotesk text. The rules come in two kinds. **Checked** rules are enforced by
-`scripts/check-style.mjs`, so CI fails on them. **Judgement** rules are for a reviewer to hold
+[molen.dev/play](https://molen.dev/play/) (`examples/home/`): warm paper, one olive accent, Molen
+Serif titles over Hanken Grotesk text. The rules come in two kinds. **Checked** rules are enforced
+by `scripts/check-style.mjs`, so CI fails on them. **Judgement** rules are for a reviewer to hold
 you to.
 
 ## The look
@@ -30,8 +30,8 @@ and the theme styles it. To change how something looks, change a token, and ever
   with a 1px rule around them, not a drop shadow. Only screenshots and floating menus cast one.
 - **One accent.** Olive marks what you can act on: links, the primary button, the current page.
   Clay (Bendyline's brown) marks inline code. Ochre and brick appear only in warnings.
-- **Serif for titles, grotesk for reading.** PT Serif at regular weight sets h1 to h3, the site
-  name and the landing page. Everything else is Hanken Grotesk. Titles are never bold.
+- **Serif for titles, grotesk for reading.** Molen Serif at regular weight sets h1 to h3, the
+  site name and the landing page. Everything else is Hanken Grotesk. Titles are never bold.
 - **Square-ish and flat.** 4px corners. No gradients, no glows, no emoji as decoration.
 - **Both schemes are first-class.** The site follows the reader's system setting, and every
   colour has a light and a dark value. Check both before you merge a visual change.
@@ -59,16 +59,20 @@ on.
 
 | Element | Face | Size |
 |---|---|---|
-| Page title (h1) | PT Serif 400 | 36px |
-| Section (h2) | PT Serif 400, rule above | 27px |
-| Subsection (h3) | PT Serif 400 | 21px |
+| Page title (h1) | Molen Serif 400 | 36px |
+| Section (h2) | Molen Serif 400, rule above | 27px |
+| Subsection (h3) | Molen Serif 400 | 21px |
 | h4 to h6 (labels such as TypeDoc's "Parameters") | Hanken Grotesk 600 | VitePress default |
 | Lede, the first paragraph after the title | Hanken Grotesk, `muted` | 18px |
 | Body | Hanken Grotesk 400 | 16px, 28px line height |
 | Code | System monospace | VitePress default |
 
-Hanken Grotesk is a variable font, so one file covers every weight. PT Serif ships at 400 only,
-and the theme turns off synthesised bold, so never ask for a bold serif.
+Hanken Grotesk is a variable font, so one file covers every weight. Molen Serif ships at 400 only,
+and the theme turns off synthesised bold, so never ask for a bold serif. Molen Serif is ParaType's
+PT Serif, cut to its Latin characters and renamed: the font's licence (SIL OFL 1.1) reserves the
+name "PT Serif" for the unmodified font, so a subset must not use it, in the file or in CSS. To
+add characters, cut a new subset from PT Serif and give it a name that is not reserved, as
+`.vitepress/theme/fonts/LICENSE-MolenSerif-OFL-1.1.txt` describes.
 
 ### Code colours
 

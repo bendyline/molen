@@ -6,7 +6,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { shells, fountainRing } from './footprint-controls.mjs';
+import { fountainOutlets, fountainRing, shells } from './footprint-controls.mjs';
 
 export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.21, roughness: 0.3 },
@@ -283,12 +283,7 @@ function fountain(out, detail) {
     );
   }
   if (detail > 0) {
-    for (const [x, z] of [
-      [-26, 127],
-      [48, 142],
-      [-10, 129],
-      [28, 136],
-    ]) {
+    for (const [x, z] of fountainOutlets) {
       loft(
         out,
         'water',

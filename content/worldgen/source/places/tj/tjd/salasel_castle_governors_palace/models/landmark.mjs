@@ -44,7 +44,7 @@ function grade(u, v) {
   );
 }
 
-// Ground and aerial references bound these tracts. The crests describe surviving breaks,
+// Ground photographs and the mapped outline bound these tracts. The crests describe surviving breaks,
 // including the projecting outer pier and the paired taller arched shell, not a former roof.
 // Aperture width and centre are model metres from the first end of each documented wall.
 const walls = [

@@ -10,7 +10,7 @@
     "longitude": 17.239949405193325,
     "latitude": 40.78328121332065
   },
-  "visualBrief": "Two adjoining Aia Piccola masonry groups between Via Galileo Galilei and Via Giuseppe Verdi show 17 stacked limestone cones, a pale terrace and a small muted red clay roof.",
+  "visualBrief": "Two adjoining Aia Piccola masonry groups between Via Galileo Galilei and Via Giuseppe Verdi, shown with 15 generic stacked limestone cones on the larger footprint and a flat terrace roof on the smaller one.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sr/srk/alberobello_aia_piccola_eastern_abruzzi_trulli/models/landmark.mjs",
     "export": "buildMaster"
@@ -20,8 +20,7 @@
     "https://whc.unesco.org/en/documents/101258",
     "https://webapps.sit.puglia.it/arcgis/rest/services/Operationals/VASVincoli/MapServer/5/5",
     "https://www.comune.alberobello.ba.it/vivere-il-comune/luoghi/rione-aia-piccola/",
-    "https://commons.wikimedia.org/wiki/File:Alberobello_-_Trulli_del_Rione_Aia_Piccola_-_02.jpg",
-    "https://www.google.com/maps/@40.7832812,17.2399494,153m/data=!3m1!1e3"
+    "https://commons.wikimedia.org/wiki/File:Alberobello_-_Trulli_del_Rione_Aia_Piccola_-_02.jpg"
   ],
   "geographicProposal": {
     "id": "alberobello-aia-piccola-eastern-abruzzi-trulli",
@@ -335,9 +334,9 @@
       "basis": "Replace 2 independent archive groups at their exact building boundaries. Preserve the original roads and all other building groups of the inscribed quarter."
     },
     "source": "https://webapps.sit.puglia.it/arcgis/rest/services/Operationals/VASVincoli/MapServer/5/5",
-    "note": "Two independently traced masonry groups replace their exact archived outlines between Via Galileo Galilei and Via Giuseppe Verdi, above the east end of Via Duca degli Abruzzi. Terrain, streets, gardens and other footprints remain independent.",
+    "note": "Two independently traced masonry groups replace their exact archived outlines between Via Galileo Galilei and Via Giuseppe Verdi, above the east end of Via Duca degli Abruzzi. Terrain, streets, gardens and other footprints remain independent. Roof cones re-derived on 2026-12-15 as a generic layout: cone centres sit on a 5 m grid aligned with each OpenStreetMap footprint's longest wall and centred on it, kept where they are at least 2 m inside the walls (generic 2.4 m radius and rise); footprints with no such point keep a flat terrace roof, the common form for small Alberobello annexes. No cone is lighter, tiled or hipped, since no open source shows these roofs.",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:74ccb0311330b79a3a5877e78d1e5fe1097f9491e5721c2609701a4711036a70"
+    "mapGeometryHash": "sha256:905f6a6611036465ec22db456bc82f8c4c6cb7a22af1f683f1fb8f846b270d8a"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -562,7 +561,7 @@
   ],
   "limitations": [
     "This placement covers two adjoining building groups above eastern Via Duca degli Abruzzi in component 787-005. The interior garden strip, independently mapped outbuildings and all lanes keep their existing representation.",
-    "Visible roof plans and cap locations follow the registered overhead frames. Wall and ridge heights, masonry details and doorway spacing are exterior estimates. The nearby daylight photograph grounds traditional surface contrast and does not individually identify these doors or finials."
+    "Roof cones are a generic grid inside the mapped footprints, not the actual cap locations; wall and ridge heights, masonry details and doorway spacing are exterior estimates. The nearby daylight photograph grounds traditional surface contrast and does not individually identify these doors or finials."
   ],
   "importOptions": {
     "optimize": false
@@ -575,21 +574,21 @@
     ],
     "max": [
       21.025630950927734,
-      6.072688579559326,
+      5.76331090927124,
       18.53873062133789
     ]
   },
   "size": [
     40.46868133544922,
-    7.536108613014221,
+    7.226730942726135,
     40.01652145385742
   ],
   "mesh": {
-    "triangles": 14802,
-    "vertices": 43090,
-    "materials": 6,
-    "bytes": 1732780,
-    "sha256": "sha256:d7274bb4f1f75d51a122663e18a8f782f8a3c8f6a53eac41ba191efd8889300d"
+    "triangles": 13028,
+    "vertices": 37904,
+    "materials": 5,
+    "bytes": 1524344,
+    "sha256": "sha256:d5f0b14c8293a5bad119814cc4bba66aa11df1ff710fab2c56ccda049de19713"
   },
   "sharedSurfaces": [
     {
@@ -599,11 +598,6 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.tile_flat",
       "slot": "roof",
       "uv": "repeats"
     },

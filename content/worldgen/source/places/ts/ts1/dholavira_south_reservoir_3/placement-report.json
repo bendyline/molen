@@ -5,13 +5,13 @@
   "placementId": "dholavira-south-reservoir-3",
   "placementHash": "sha256:6bf0a8252ece889bbb162860eba00ba95c4675aa26ebe39b6d436f6967fa8f3e",
   "anchor": [
-    70.21348357200623,
-    23.88607477355522
+    70.21341651678085,
+    23.88608785347047
   ],
   "heading": 0,
   "datum": "sea-level",
-  "elevation": 23.291,
-  "locationMethod": "imagery-refined-basin-within-mapped-reservoir-group",
+  "elevation": 23.344,
+  "locationMethod": "basin-centred-on-mapped-reservoir-group",
   "runtimeShard": "structures/placements/cells/ts.json",
   "archive": "https://build.protomaps.com/20261128.pmtiles",
   "tiles": [
@@ -40,30 +40,6 @@
       "hash": "sha256:e04eb571d7313324678b78035308086013363965057f94b9122c3a4b20b4bfcb"
     }
   ],
-  "imagery": {
-    "service": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
-    "attribution": "Esri World Imagery and imagery providers",
-    "use": "External overhead visual comparison only.",
-    "dateRead": "2026-11-29",
-    "tiles": [
-      {
-        "zoom": 18,
-        "x": 182199,
-        "y": 113151
-      },
-      {
-        "zoom": 18,
-        "x": 182200,
-        "y": 113151
-      }
-    ],
-    "controlPixel": [
-      690,
-      623
-    ],
-    "referencePixelScale": 3,
-    "estimatedHorizontalUncertaintyMeters": 3.9
-  },
   "primaryBasin": {
     "length": 33.4,
     "maxWidth": 9.45,
@@ -80,7 +56,7 @@
     70.21341651678085,
     23.88608785347047
   ],
-  "namedGroupOffsetMeters": 6.978816356532802,
+  "namedGroupOffsetMeters": 0,
   "reservoirAxisBearing": 83.67304623438042,
   "cutoutAreaMetersSquared": 511.0077998243629,
   "ratioWithinNamedGroup": 1,
@@ -195,5 +171,5 @@
     }
   },
   "rendererUnloadPassed": true,
-  "notes": "The imagery-selected anchor sits 6.98 metres from the group POI. The 511.01 square metre cutout falls entirely inside the independently mapped group and outside the two adjacent basins and Castle. The basin floor and narrow lower trough use published measurements and the approximate position has a 3.9-metre tolerance. Projected Terrarium height is 23.291 m at the imagery-selected SR3 anchor. Local grade around the rim is sampled from the same archive. The model exposes its approximately 6.2 m general floor and 7.9 m lower trough only within an independent ground opening."
+  "notes": "The anchor then sat 6.98 metres from the group POI. The 511.01 square metre cutout falls entirely inside the independently mapped group and outside the two adjacent basins and Castle. The basin floor and narrow lower trough use published measurements Projected Terrarium height was 23.291 m at that anchor. Local grade around the rim is sampled from the same archive. The model exposes its approximately 6.2 m general floor and 7.9 m lower trough only within an independent ground opening. Commercial imagery references were removed on 2026-12-15; SR3 is now centred on the group's named point (generic estimate, up to about 49 m along the group) at Terrarium 23.344 m, so the cutout and grade figures above describe the earlier placement."
 }

@@ -1,22 +1,22 @@
 {
   "anchor": [
-    116.66003784665386,
-    23.34386328125
+    116.66004492151917,
+    23.34379632632323
   ],
   "heading": -1.4740823875932068,
   "axis": "+X follows the road from the old city toward Nanbin Road; +Z faces west across the bay.",
-  "source": "Registered Esri aerial pylon marks and paired bridge lanes in Protomaps OpenStreetMap data.",
+  "source": "Published span sequence and paired bridge lanes in OpenStreetMap data (ways 116806832, 383102324, 52393474, 578158075).",
   "sourceUrl": "https://www.cbridge.com.cn/newsinfo/6071093.html",
   "geometry": {
     "point": [
-      116.66003784665386,
-      23.34386328125
+      116.66004492151917,
+      23.34379632632323
     ],
     "pointScope": "518 m main pylon midpoint",
-    "axisMethod": "The pylon marks determine the latitude controls and both carriageway centerlines determine the median axis.",
-    "pylonCheckMeters": 519.8912245121459
+    "axisMethod": "The south end of the 906 m main unit sits at the shared node where the named bridge ways meet G228; both carriageway centerlines determine the median axis.",
+    "publishedMainSpanMeters": 518
   },
-  "note": "Aerial pylon centers and the median of the two mapped road centerlines place the 906 m main unit and short south deck join. The outer approach viaducts, nearby park and docks stay mapped.",
+  "note": "The published 906 m main unit ends at the mapped junction of the named bridge ways with G228, and the median of the two mapped road centerlines sets the axis; a short south deck join follows. The outer approach viaducts, nearby park and docks stay mapped.",
   "format": "molen/source-map-frame@1",
   "candidateId": "queshi_bridge",
   "terrainEvidence": {
@@ -24,15 +24,14 @@
     "note": "World Explorer scene water datum and preserved native approach geometry."
   },
   "orientationControl": {
-    "status": "registered",
+    "status": "mapped",
     "reviewDate": "2026-12-11",
     "heading": -1.4740823875932068,
     "references": [
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
       "https://build.protomaps.com/20261208.pmtiles"
     ]
   },
   "origin": "Mean center of the two main pylons at the scene water datum.",
   "status": "preview",
-  "orientationPolicy": "registered-aerial-and-mapped-centerlines"
+  "orientationPolicy": "published-spans-and-mapped-centerlines"
 }

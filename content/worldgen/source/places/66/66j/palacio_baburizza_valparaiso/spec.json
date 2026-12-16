@@ -8,7 +8,10 @@
   "wikidataId": "Q6057588",
   "quality": "medium-fi-exterior",
   "fidelityTarget": "medium-fi",
-  "referenceCoordinate": { "longitude": -71.62892550230026, "latitude": -33.04028479233759 },
+  "referenceCoordinate": {
+    "longitude": -71.628844853,
+    "latitude": -33.040348372
+  },
   "visualBrief": "The Art Nouveau hilltop museum with a patinated copper spire, layered green roofs, checker tiling, projecting canted oriel and stepped street entrances.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/66/66j/palacio_baburizza_valparaiso/models/palace.mjs",
@@ -20,18 +23,28 @@
     "https://www.openstreetmap.org/way/386734914",
     "https://commons.wikimedia.org/wiki/File:Palacio_Baburizza_(49661543898).jpg",
     "https://commons.wikimedia.org/wiki/File:Palacio_Baburizza,_Cerro_Alegre,_Valpara%C3%ADso_20201102_90.jpg",
-    "https://www.openstreetmap.org/way/334756681"
+    "https://www.openstreetmap.org/way/334756681",
+    "https://www.archdaily.com/es/764404/palacio-baburizza",
+    "https://es.wikipedia.org/wiki/Palacio_Baburizza"
   ],
   "geographicProposal": {
     "id": "palacio-baburizza-valparaiso",
     "title": "Palacio Baburizza, Valparaíso",
     "asset": "molen.worldgen.structure.palacio_baburizza_valparaiso",
-    "anchor": [-71.62892550230026, -33.04028479233759],
+    "anchor": [
+      -71.628844853,
+      -33.040348372
+    ],
     "heading": 0,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 51.74,
-    "bounds": [-71.6291197924172, -33.04054524502223, -71.62861262194018, -33.040234311025195],
+    "elevation": 53.859,
+    "bounds": [
+      -71.629052638884,
+      -33.04048467585694,
+      -71.62863358671027,
+      -33.04021408051473
+    ],
     "minLevel": 14,
     "status": "source-map-preview",
     "replaceFootprint": true,
@@ -46,46 +59,125 @@
     },
     "buildingCutout": {
       "outline": [
-        [-2.79932, 12.37959],
-        [4.13419, 19.58197],
-        [24.23483, 2.90629],
-        [-4.91763, -26.70466],
-        [-19.15792, -13.50219],
-        [-20.80964, -3.02704],
-        [-23.27323, 11.7562],
-        [-16.50769, 21.55233]
+        [
+          -10.32531,
+          5.21758
+        ],
+        [
+          -3.3918,
+          12.41996
+        ],
+        [
+          16.70884,
+          -4.25572
+        ],
+        [
+          -12.44362,
+          -33.86667
+        ],
+        [
+          -26.68391,
+          -20.6642
+        ],
+        [
+          -28.33563,
+          -10.18905
+        ],
+        [
+          -30.79922,
+          4.59419
+        ],
+        [
+          -24.03368,
+          14.39032
+        ]
       ],
       "minimumCoverage": 0.84,
-      "basis": "Replace only the archived shell carrying the exact palace identity. Its polygon includes garden ground and stops short of the observed southern roof."
+      "basis": "Replace only the archived shell carrying the exact palace identity. Its polygon may include garden ground."
     },
     "groundCutout": {
       "outline": [
-        [-15.365516731231411, 16.471781476884864],
-        [-11.4367545197026, 13.06519557817877],
-        [-11.790253317960639, 12.657510945613202],
-        [-4.234941372712924, 6.106384217332248],
-        [-1.9048366179979537, 8.793657570017956],
-        [-13.38891077477448, 18.751370197005006]
+        [
+          16.70880729886667,
+          -4.171363958490742
+        ],
+        [
+          -3.391817052531355,
+          12.504295761844803
+        ],
+        [
+          -16.70877499173925,
+          -3.5477929428052097
+        ],
+        [
+          -5.912679933744549,
+          -12.504331025812286
+        ],
+        [
+          -2.023656818754631,
+          -7.816552908525114
+        ],
+        [
+          3.3388772396572097,
+          -12.265359653702973
+        ],
+        [
+          7.1100511693444,
+          -7.719635418757836
+        ],
+        [
+          11.052046404335883,
+          -10.989950310908448
+        ]
       ],
       "minHeight": 0.82,
       "preservePaving": true,
-      "basis": "Clip high ground only within the northwest foundation and its narrow masonry step. Keep lower grade, Montealegre, Paseo Yugoslavo and the funicular."
+      "basis": "Clip ground above the ground-floor cap only inside the building footprint, so the coarse elevation tiles never rise into it. Keep Montealegre, Paseo Yugoslavo, the garden and the funicular."
     },
     "source": "https://www.openstreetmap.org/way/334756681",
-    "note": "Fit the photographed northwest street face and southeast wings on the Cerro Alegre hillside. Preserve the archived terrain and the named public approaches except for the northwest masonry footing.",
+    "note": "Approximate placement (2026-12-16): the model is laid out on OpenStreetMap's palace outline (way/334756681 v8) by registering the two Montealegre corners of the published restoration plan to the outline's east and south corner nodes; the anchor is the centre of the resulting footprint. The outline also covers the garden. Preserve the archived terrain and the named public approaches outside the footprint.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:9d7fc05cfa6871422d6367e73b6cee672608565cc4ee7993d8bcd5c402b3ea24"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
     "surfaces": {
-      "wall": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.89 },
-      "base": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.94 },
-      "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.74, "metallic": 0.32 },
-      "slate": { "slot": "trim", "graph": "slate", "roughness": 0.91 },
-      "oak": { "slot": "trim", "graph": "wood_painted_lap", "roughness": 0.83 },
-      "tiles": { "slot": "trim", "graph": "tile_glazed", "roughness": 0.83 },
-      "dark": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.66 }
+      "wall": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.89
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.94
+      },
+      "copper": {
+        "slot": "roof",
+        "graph": "metal_copper",
+        "roughness": 0.74,
+        "metallic": 0.32
+      },
+      "slate": {
+        "slot": "trim",
+        "graph": "slate",
+        "roughness": 0.91
+      },
+      "oak": {
+        "slot": "trim",
+        "graph": "wood_painted_lap",
+        "roughness": 0.83
+      },
+      "tiles": {
+        "slot": "trim",
+        "graph": "tile_glazed",
+        "roughness": 0.83
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.66
+      }
     },
     "errorMeters": 1.1,
     "module": "content/worldgen/source/places/66/66j/palacio_baburizza_valparaiso/models/palace.mjs",
@@ -94,39 +186,126 @@
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.89 },
-          "base": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.94 },
-          "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.74, "metallic": 0.32 },
-          "slate": { "slot": "trim", "graph": "slate", "roughness": 0.91 },
-          "oak": { "slot": "trim", "graph": "wood_painted_lap", "roughness": 0.83 },
-          "tiles": { "slot": "trim", "graph": "tile_glazed", "roughness": 0.83 },
-          "dark": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.66 }
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.74,
+            "metallic": 0.32
+          },
+          "slate": {
+            "slot": "trim",
+            "graph": "slate",
+            "roughness": 0.91
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.83
+          },
+          "tiles": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.83
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.66
+          }
         },
         "errorMeters": 0.41
       },
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.89 },
-          "base": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.94 },
-          "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.74, "metallic": 0.32 },
-          "slate": { "slot": "trim", "graph": "slate", "roughness": 0.91 },
-          "oak": { "slot": "trim", "graph": "wood_painted_lap", "roughness": 0.83 },
-          "tiles": { "slot": "trim", "graph": "tile_glazed", "roughness": 0.83 },
-          "dark": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.66 }
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.74,
+            "metallic": 0.32
+          },
+          "slate": {
+            "slot": "trim",
+            "graph": "slate",
+            "roughness": 0.91
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.83
+          },
+          "tiles": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.83
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.66
+          }
         },
         "errorMeters": 0.12
       },
       "closeup": {
         "export": "buildCloseup",
         "surfaces": {
-          "wall": { "slot": "wall", "graph": "plaster_lime", "roughness": 0.89 },
-          "base": { "slot": "foundation", "graph": "stone_ashlar", "roughness": 0.94 },
-          "copper": { "slot": "roof", "graph": "metal_copper", "roughness": 0.74, "metallic": 0.32 },
-          "slate": { "slot": "trim", "graph": "slate", "roughness": 0.91 },
-          "oak": { "slot": "trim", "graph": "wood_painted_lap", "roughness": 0.83 },
-          "tiles": { "slot": "trim", "graph": "tile_glazed", "roughness": 0.83 },
-          "dark": { "slot": "window", "localRef": "palette:#ffffff", "roughness": 0.66 }
+          "wall": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.89
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.94
+          },
+          "copper": {
+            "slot": "roof",
+            "graph": "metal_copper",
+            "roughness": 0.74,
+            "metallic": 0.32
+          },
+          "slate": {
+            "slot": "trim",
+            "graph": "slate",
+            "roughness": 0.91
+          },
+          "oak": {
+            "slot": "trim",
+            "graph": "wood_painted_lap",
+            "roughness": 0.83
+          },
+          "tiles": {
+            "slot": "trim",
+            "graph": "tile_glazed",
+            "roughness": 0.83
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.66
+          }
         },
         "errorMeters": 0.035
       }
@@ -135,7 +314,13 @@
   "mediumFiContext": {
     "groundY": 52.81,
     "scale": 1,
-    "focus": { "center": [-1, 6.5, 10] },
+    "focus": {
+      "center": [
+        0,
+        6.5,
+        0
+      ]
+    },
     "terrain": {
       "descriptor": "terrain-review.terrain.json",
       "heightmap": "terrain-review.height.png"
@@ -144,52 +329,118 @@
   "qaCameras": [
     {
       "name": "from-paseo-yugoslavo",
-      "position": [-32.33119190955181, 4, 0.8743167090540727],
-      "lookAt": [-2.0611645054033527, 8, 9.834531045335375],
+      "position": [
+        -0.0162541144387518,
+        4,
+        -28.6677229127573
+      ],
+      "lookAt": [
+        4.665970298731946,
+        7,
+        -8.569875413417508
+      ],
       "fov": 54
     },
     {
       "name": "wings-and-towers",
-      "position": [12.22774307240823, 27, -34.74449451863089],
-      "lookAt": [1.9393260403929533, 8, 11.395324238873318],
+      "position": [
+        42.246763121494766,
+        27,
+        -10.968525107322822
+      ],
+      "lookAt": [
+        3.47160694623555,
+        8,
+        -2.7825681340086796
+      ],
       "fov": 50
     },
     {
       "name": "southeast-portico",
-      "position": [6.7267219088701395, 10, 50.498562478160956],
-      "lookAt": [4.66899426531365, 7, 16.0698628665732],
+      "position": [
+        35.112326005454705,
+        6,
+        9.339626363471776
+      ],
+      "lookAt": [
+        7.128105990513847,
+        7,
+        0.17953299802858336
+      ],
       "fov": 49
     },
     {
       "name": "sloping-streets-and-roof",
-      "position": [-1.5493102408993806, 30, 51.639128940924664],
-      "lookAt": [2.6948572349177247, 7, 10.740211566045222],
+      "position": [
+        5.281010713627245,
+        30,
+        34.08795527704396
+      ],
+      "lookAt": [
+        1.461822196301572,
+        7,
+        -2.31434569269161
+      ],
       "fov": 50
     }
   ],
   "limitations": [
-    "Native map and archived PMTiles show a mixed garden and partial building polygon. Public aerial views indicate a deeper roof, but their projected eaves cross the archived Montealegre centerline. Building depth is fitted to both preserved public approaches. Heights, some windows, veranda and balcony ornament, and slope transitions use exterior estimates.",
-    "Terrain comes from archived Terrarium. A local cap exposes the northwest footing; the surrounding hillside, rail and public walkways remain in the host."
+    "Native map and archived PMTiles show one palace polygon that also covers the garden. The footprint and wing arrangement follow the published first-floor plan of the museum's restoration (Mario Pérez de Arce Arquitectos, \"PLPRIMERA 1:200\", ArchDaily 764404), registered to the OpenStreetMap outline by its two Montealegre corners; the order of tower, pavilion, balconies and corner oriel follows the Commons photographs and Spanish Wikipedia. Heights, window rhythm, veranda and balcony ornament, and slope transitions use exterior estimates.",
+    "Terrain comes from archived Terrarium. A cap keeps the elevation tiles below the ground floor inside the building footprint; the surrounding hillside, rail and public walkways remain in the host."
   ],
-  "importOptions": { "optimize": false },
-  "actualBounds": {
-    "min": [-16.130712509155273, -9.65999984741211, -3.6195220947265625],
-    "max": [27.197284698486328, 20.739999771118164, 26.993295669555664]
+  "importOptions": {
+    "optimize": false
   },
-  "size": [43.3279972076416, 30.399999618530273, 30.612817764282227],
+  "actualBounds": {
+    "min": [
+      -17.390092849731445,
+      -9.65999984741211,
+      -12.949259757995605
+    ],
+    "max": [
+      17.714876174926758,
+      20.739999771118164,
+      13.1732759475708
+    ]
+  },
+  "size": [
+    35.1049690246582,
+    30.399999618530273,
+    26.122535705566406
+  ],
   "mesh": {
-    "triangles": 17928,
-    "vertices": 49006,
+    "triangles": 10522,
+    "vertices": 25712,
     "materials": 7,
-    "bytes": 1983564,
-    "sha256": "sha256:64c60f3e1dbba8be507e919d8a9d9e68b3879196c71ca582fef1b9700f1579fb"
+    "bytes": 1056100,
+    "sha256": "sha256:d31bf25ff80db8cc383c67650b67295ad5375e51ebdb0aaa1404c2d756219f9d"
   },
   "sharedSurfaces": [
-    { "ref": "matgraph:molen.worldgen.material.plaster_lime", "slot": "wall", "uv": "repeats" },
-    { "ref": "matgraph:molen.worldgen.material.metal_copper", "slot": "roof", "uv": "repeats" },
-    { "ref": "matgraph:molen.worldgen.material.slate", "slot": "trim", "uv": "repeats" },
-    { "ref": "matgraph:molen.worldgen.material.tile_glazed", "slot": "trim", "uv": "repeats" },
-    { "ref": "matgraph:molen.worldgen.material.wood_painted_lap", "slot": "trim", "uv": "repeats" },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_painted_lap",
+      "slot": "trim",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",

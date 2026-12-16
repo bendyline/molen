@@ -30,19 +30,29 @@ const red = rgb('a62e2b');
 const paleLanding = rgb('c6c6bd');
 const panes = ['516368', '64797c', '5d7478', '697f80'].map(rgb);
 const deckY = 9.5;
-const hallCenter = -12;
-const lightPositions = [
-  [5, -95, 11, 16],
-  [5, -38, 11, 16],
-  [5, 17, 11, 16],
-  [-29, -95, 11, 16],
-  [-28, -38, 11, 16],
-  [-28, 17, 11, 16],
-  [-11, -69, 15, 22],
-  [-11, -10, 15, 22],
-  [-12, -109, 11, 7.3],
-  [-11, 32, 9, 7],
-];
+// Plan controls from OSM way 1316907807 in the model frame (+X north, +Z east).
+// The main concourse block lies between the two corners of the mapped track-side recess.
+const deckSouth = -125.3;
+const deckNorth = 117.3;
+const hallCenter = (deckSouth + deckNorth) / 2;
+// Generic rule: the roof plan is the mapped outline's east-facade extent and its two long lines.
+const roofSouth = -157.7;
+const roofNorth = 169.7;
+const roofWest = -128.6;
+const roofEast = 129.2;
+const roofHalf = (roofNorth - roofSouth) / 2;
+// End walls stand 6 m inside the deck ends.
+const endSouth = deckSouth + 6;
+const endNorth = deckNorth - 6;
+// Generic rule: two rows of five 20 x 30 m roof lights, at the roof-width thirds and every sixth of the roof length.
+const lightPositions = [-2, -1, 0, 1, 2].flatMap((k) =>
+  [1, 2].map((row) => [
+    hallCenter + (k * roofHalf) / 3,
+    roofWest + (row * (roofEast - roofWest)) / 3,
+    10,
+    15,
+  ]),
+);
 
 function face(out, slot, points, tint) {
   const [a, b, c] = points;
@@ -66,19 +76,19 @@ function panel(out, slot, [a, b, c, d], tint) {
 }
 
 function roofY(x, z) {
-  const bow = Math.max(0, 1 - ((x - hallCenter) / 135) ** 2);
+  const bow = Math.max(0, 1 - ((x - hallCenter) / roofHalf) ** 2);
   return 28.85 + bow * (1.5 + 1.9 * Math.max(0, 1 - Math.abs(z - 52) / 68));
 }
 
 function cover(out, detail) {
-  const bands = [-117, -64, -13, 42, 64, 103, 118];
-  const south = [-135, -135, -135, -135, -144, -146, -139];
-  const north = [111, 111, 111, 112, 119, 120, 116];
+  // A plain rectangle on the mapped outline; the eave band is 15 m deep at its ends.
+  const bands = [roofWest, -64, -13, 42, 64, roofEast - 15, roofEast];
   const lengthwise = [8, 14, 22, 32][detail];
   const coordinates = (i, j) => {
-    const x = south[j] + ((north[j] - south[j]) * i) / lengthwise;
+    const x = roofSouth + ((roofNorth - roofSouth) * i) / lengthwise;
     const z =
-      bands[j] - (j === bands.length - 2 ? 23 * Math.max(0, 1 - ((x - hallCenter) / 132) ** 2) : 0);
+      bands[j] -
+      (j === bands.length - 2 ? 23 * Math.max(0, 1 - ((x - hallCenter) / roofHalf) ** 2) : 0);
     return [x, roofY(x, z), z];
   };
   const lower = ([x, y, z]) => [x, y - 1.6, z];
@@ -163,7 +173,8 @@ function glazing(out, detail, x0, x1, y0, y1, z, panesCount, direction) {
 }
 
 function tideColumns(out, detail) {
-  const positions = [-125, -104, -82, -60, -39, -17, 5, 27, 49, 71, 93];
+  // The published 22 supports: eleven per long side, evenly spaced between the end walls.
+  const positions = Array.from({ length: 11 }, (_, i) => endSouth + ((endNorth - endSouth) * i) / 10);
   const indices = detail ? positions.keys() : [0, 2, 4, 6, 8, 10];
   for (const index of indices) {
     const x = positions[index];
@@ -284,7 +295,7 @@ function sign(out, detail) {
     ],
   ];
   for (const [i, glyph] of glyphs.entries()) {
-    const x = -24.3 + i * 10.3;
+    const x = hallCenter - 12.3 + i * 10.3;
     const y = roofY(x, 116.5) - 0.03;
     for (const points of glyph)
       beamPath(
@@ -301,22 +312,24 @@ function sign(out, detail) {
 
 function station(out, detail) {
   // A station concourse spans the tracks at the drop-off level. The east exit is below it.
-  box(out, 'wall', [-132.8, deckY - 1.12, -106], [120.8, deckY, 121], concrete);
-  box(out, 'wall', [-134.3, deckY - 0.58, -19], [-132.8, deckY, 9], paleLanding);
-  box(out, 'wall', [120.8, deckY - 0.58, -17], [123.3, deckY, 11], paleLanding);
-  box(out, 'wall', [-137, -4.2, 76], [116, deckY - 0.1, 109], concrete);
-  box(out, 'wall', [-51, -2.4, 108.8], [27, 0.58, 129.1], concrete);
-  box(out, 'wall', [-51, 0.35, 127.9], [27, 0.94, 130.1], paleLanding);
-  glazing(out, detail, -49.5, 25.5, 0.72, 6.2, 109.45, 18, 1);
-  box(out, 'wall', [-49.6, 6.2, 108.7], [25.6, deckY - 0.19, 109.7], white);
-  glazing(out, detail, -50, 26, deckY + 0.5, 27.85, 103, 22, 1);
+  // The deck spans the mapped main block; the 78 m central entrance is centred on it.
+  const c = hallCenter;
+  box(out, 'wall', [deckSouth, deckY - 1.12, -106.1], [deckNorth, deckY, 121], concrete);
+  box(out, 'wall', [deckSouth - 1.5, deckY - 0.58, -19], [deckSouth, deckY, 9], paleLanding);
+  box(out, 'wall', [deckNorth, deckY - 0.58, -17], [deckNorth + 2.5, deckY, 11], paleLanding);
+  box(out, 'wall', [deckSouth, -4.2, 76], [deckNorth, deckY - 0.1, 109], concrete);
+  box(out, 'wall', [c - 39, -2.4, 108.8], [c + 39, 0.58, 129.1], concrete);
+  box(out, 'wall', [c - 39, 0.35, 127.9], [c + 39, 0.94, 130.1], paleLanding);
+  glazing(out, detail, c - 37.5, c + 37.5, 0.72, 6.2, 109.45, 18, 1);
+  box(out, 'wall', [c - 37.6, 6.2, 108.7], [c + 37.6, deckY - 0.19, 109.7], white);
+  glazing(out, detail, c - 38, c + 38, deckY + 0.5, 27.85, 103, 22, 1);
   for (const [lo, hi] of [
-    [-125, -50],
-    [26, 106],
+    [endSouth + 1, c - 38],
+    [c + 38, endNorth + 2],
   ])
     glazing(out, detail, lo, hi, deckY + 0.4, 27.6, 78, 15, 1);
-  glazing(out, detail, -124, 106, deckY + 0.65, 27.8, -87, 36, -1);
-  for (const end of [-126, 104]) {
+  glazing(out, detail, endSouth + 2, endNorth + 2, deckY + 0.65, 27.8, -87, 36, -1);
+  for (const end of [endSouth, endNorth]) {
     const wallTop = (z) => roofY(end, z) - 0.49;
     box(out, 'wall', [end - 1, deckY, -84], [end + 1, wallTop(-84), -21], white);
     box(out, 'wall', [end - 1, deckY, 60], [end + 1, wallTop(81), 81], white);
@@ -336,7 +349,8 @@ function station(out, detail) {
       beam(out, 'frame', [x, deckY + 4.75, -14], [x, deckY + 4.75, 13], 0.27, 0.29, white);
     }
   }
-  for (const x of [-126, -84, -45, 21, 67, 114]) {
+  const piers = Array.from({ length: 6 }, (_, i) => deckSouth + 2 + ((deckNorth - deckSouth - 4) * i) / 5);
+  for (const x of piers) {
     // These piers are wholly east of the active rail envelope.
     box(out, 'wall', [x - 2, -3.7, 110], [x + 2, deckY - 0.3, 113.5], white);
   }

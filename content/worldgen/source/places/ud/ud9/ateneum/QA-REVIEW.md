@@ -1,6 +1,6 @@
 # Ateneum review
 
-The Ateneum Art Museum in Helsinki with its stepped Kaivokatu entrance, three pediments, four caryatids, three artist busts, cream plaster, rusticated granite and three rooftop openings. [Overview](preview.png)
+The Ateneum Art Museum in Helsinki with its stepped Kaivokatu entrance, three pediments, four caryatids, three artist busts, cream plaster, rusticated granite and a central glazed roof lantern. Commercial imagery references were removed on 2026-12-15. The perimeter slope band, roof openings and roof stacks were replaced by stated generic rules. [Overview](preview.png)
 
 Six GLBs passed glTF validation with zero errors, warnings or embedded images. Skyline and district total 382,216 bytes. [QA record](qa.json)
 

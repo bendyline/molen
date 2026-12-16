@@ -353,8 +353,10 @@ function portico(out, tier) {
   box(out, 'base', [11, 1.98, 37.55], [12.3, 2.78, 44.6], stone);
 }
 
+// Generic rooflight: centred on the mapped west/back wing junction, midway along the back wing's
+// west edge.
 function atriumRoof(out, tier) {
-  const pos = [-31.69, 0.67],
+  const pos = [-32.5, -2.1],
     segments = tier === 'skyline' ? 8 : 16;
   const ring = (r, y) =>
     Array.from({ length: segments }, (_, i) => {
@@ -423,15 +425,14 @@ function hospital(out, tier) {
       const x = -25 + i * 2.35;
       box(out, 'trim', [x - 0.053, 2.78, 38.475], [x + 0.053, 8.83, 38.53], silver);
     }
-    for (const [x, z, width, depth] of [
-      [-60, 15, 13, 16],
-      [-27, -21, 17, 8],
-      [7, -17, 11, 10],
-      [37, -21, 17, 7],
-      [56, -7, 8, 9],
-      [-53, 39, 9, 8],
-    ])
-      box(out, 'wall', [x - 0.5, 28.2, z], [x + width, 31.1, z + depth], x < 0 ? white : grey);
+    // Generic rooftop plant: one 12 x 8 m enclosure centred on each mapped wing's bounding box.
+    for (const ring of [westWing, backWing]) {
+      const xs = ring.map(([x]) => x);
+      const zs = ring.map(([, z]) => z);
+      const x = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const z = (Math.min(...zs) + Math.max(...zs)) / 2;
+      box(out, 'wall', [x - 6, 28.2, z - 4], [x + 6, 31.1, z + 4], x < 0 ? white : grey);
+    }
   }
   if (tier === 'master') {
     for (let x = -59.4; x < -38.5; x += 0.78) {

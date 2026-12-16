@@ -1,4 +1,4 @@
-/** The nine area-registered wall courses of the northern enclosure at Agrigento. */
+/** The seven wall courses of the northern enclosure at Agrigento, after Marconi's dimensioned plan. */
 import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   mix,

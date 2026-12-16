@@ -169,8 +169,10 @@ function canopy(out, detail) {
     [29.4, 4.1],
   ];
   const levels = detail > 1 ? profile : profile.filter((_, i) => i % 2 === 0);
+  // The photographed profile is scaled so its rim matches OSM building:part 795990980 (r 20.33 m).
+  const scale = 20.33 / 21.05;
   const rim = levels.map(([y, r], i) =>
-    radialRing(y, r, r, divisions, [0, 0], i % 2 ? Math.PI / divisions : 0),
+    radialRing(y, r * scale, r * scale, divisions, [0, 0], i % 2 ? Math.PI / divisions : 0),
   );
   const tri = (pts, color) =>
     out.addTriangle(
@@ -361,7 +363,8 @@ function buildMuseum(out, detail) {
   );
   const steps = [3, 9, 18, 24][detail];
   for (let k = 0; k < steps; k++) {
-    const z = 51.6 - k * (15.8 / steps);
+    // The flight ends at the foot of OSM highway=steps way 1456119969 (z 49.2).
+    const z = 49.2 - k * (13.4 / steps);
     const half = 15.15 - k * 0.042;
     box(
       out,

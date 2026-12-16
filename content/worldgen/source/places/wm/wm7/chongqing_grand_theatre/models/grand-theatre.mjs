@@ -53,9 +53,10 @@ const sideWindowGroups = {
     { section: 5, along: 0.15, sill: 0.51, head: 0.71, count: 4 },
   ],
 };
-const northStair = { axis: 'x', x: 75.7, z: -12.9, width: 27.5, run: 22, low: 28.72, high: plaza };
+// Side stairs centred on the transverse line through the OSM theatre outline centroid (z -8.25).
+const northStair = { axis: 'x', x: 75.7, z: -8.25, width: 27.5, run: 22, low: 28.72, high: plaza };
 const southStair = {
-  axis: 'x', x: -68, z: 25.2, width: 28.01, run: 15.7, low: 26.65, high: plaza, sign: -1,
+  axis: 'x', x: -68, z: -8.25, width: 28.01, run: 15.7, low: 26.65, high: plaza, sign: -1,
 };
 
 const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -416,17 +417,18 @@ function build(out, detail) {
   for (const [i, shape] of folds.entries()) fold(out, shape, i, detail);
   flyTower(
     out,
-    { x: -7.5, z: 25.5, w: 50.1, d: 30.9, h: towerPeak, rise: 3.65, lean: 4.9 },
+    // Fly towers sit on the OSM outline mid-width; z and sizes follow the architect's section.
+    { x: -8.93, z: 25.5, w: 50.1, d: 30.9, h: towerPeak, rise: 3.65, lean: 4.9 },
     detail,
   );
-  flyTower(out, { x: -7.5, z: -48.2, w: 38.3, d: 25.4, h: 77.5, rise: 3.45, lean: 4.35 }, detail);
+  flyTower(out, { x: -8.93, z: -48.2, w: 38.3, d: 25.4, h: 77.5, rise: 3.45, lean: 4.35 }, detail);
   for (const side of [-1, 1]) entry(out, detail, side);
   stair(out, detail, northStair);
   stair(out, detail, southStair);
   stair(out, detail, {
     axis: 'z',
-    x: -12,
-    z: -130.0,
+    x: -8.93,
+    z: -133.7,
     width: 31.4,
     run: 12.0,
     low: 34.05,

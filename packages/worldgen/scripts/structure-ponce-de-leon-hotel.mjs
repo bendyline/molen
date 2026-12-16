@@ -1186,6 +1186,6 @@ export const ponceModel = {
     'Recessed white tower-core enclosures follow the visible native photograph;2.4m radius and hidden cylindrical section are estimates. Street uses closed triangular corner-column profiles and hexagonal cores.',
     'NPS 165-foot tower height governs overall skyline; inconsistent lower map height tags are retained as source evidence. Other vertical dimensions, roof joins and hidden elevations remain estimates.',
     'Main hotel, dining oval and connected original service block included. Separate boiler house/chimney, Artists Studios, later college facilities, interior decoration, fine sculpture and exact inscriptions excluded.',
-    'Dated local photographs govern finishes; temporary roof-restoration works visible in current satellite context are excluded. Independent terrain remains unflattened and host-dependent.',
+    'Dated local photographs govern finishes; any temporary roof-restoration works are excluded. Independent terrain remains unflattened and host-dependent.',
   ],
 };

@@ -8,149 +8,126 @@ import { box, quad } from '../../../../../../../../packages/worldgen/scripts/str
 const read = (name) => JSON.parse(readFileSync(new URL(`../${name}`, import.meta.url), 'utf8'));
 const frame = read('map-frame.json');
 const references = read('reference-observations.json');
-const board = [0.71, 0.71, 0.66];
-const trim = [0.61, 0.62, 0.57];
-const green = [0.12, 0.31, 0.2];
+// Generic estate woodshed, not a reconstruction of the real shed (no open photograph or plan of
+// it is known): a 6 x 4 m board shed on a low stone footing under a lean-to roof that rises at 12°
+// from a 2.2 m back eave to the front, with a 0.3 m overhang; a 1.6 x 1.9 m double plank door
+// centred on the front and a slatted vent in each end wall to air the firewood. Weathered timber
+// and a green sheet-metal roof follow the estate's photographed service buildings.
+const board = [0.5, 0.47, 0.42];
+const trim = [0.4, 0.37, 0.33];
+const green = [0.22, 0.38, 0.31];
 const plinth = [0.53, 0.51, 0.46];
-const recess = [0.25, 0.24, 0.21];
+const recess = [0.18, 0.17, 0.15];
 
-const x0 = -2.3;
-const x1 = 2.3;
-const z0 = -1.85;
-const z1 = 1.85;
-const wallBase = 0.14;
-const boardJoint = 1.43;
-const roofY = (x) => 1.86 + ((x - x0) * 1.09) / (x1 - x0);
-const vent = { left: 0.49, right: 1.58, sill: 0.41, head: 1.48 };
+const x0 = -3;
+const x1 = 3;
+const z0 = -2;
+const z1 = 2;
+const wallBase = 0.15;
+const overhang = 0.3;
+const roofY = (z) => 2.2 + (z - z0) * Math.tan((12 * Math.PI) / 180);
+const door = { half: 0.8, head: wallBase + 1.9 };
+const vent = { half: 0.5, sill: 1.3, head: 2.0 };
 
-function wall(out, points, color = board) {
-  quad(out, 'boards', points, normalFor(...points.slice(0, 3)), color);
+// Planar polygon facing `dir`.
+function panel(out, slot, points, dir, color = board) {
+  const n = normalFor(...points.slice(0, 3));
+  const p = n[0] * dir[0] + n[1] * dir[1] + n[2] * dir[2] >= 0 ? points : points.toReversed();
+  quad(out, slot, p, normalFor(...p.slice(0, 3)), color);
 }
 
-function longWall(out, z, detail) {
-  const emit = (a, b, lo, hiA, hiB, color) => {
-    const points = [
-      [a, lo, z],
-      [b, lo, z],
-      [b, hiB, z],
-      [a, hiA, z],
-    ];
-    wall(out, z > 0 ? points : points.toReversed(), color);
-  };
-  if (detail < 2) {
-    emit(x0, x1, wallBase, roofY(x0), roofY(x1), board);
-  } else {
-    const count = 30;
-    const step = (x1 - x0) / count;
-    for (let i = 0; i < count; i++) {
-      const a = x0 + step * i;
-      const b = a + step;
-      const tint = board.map((v) => v * (0.95 + ((i * 7) % 11) * 0.009));
-      emit(a, b, wallBase, boardJoint, boardJoint, tint);
-      emit(a, b, boardJoint, roofY(a), roofY(b), tint);
-      if (detail >= 3 && i > 0) {
-        const [c, d] = z > 0 ? [z, z + 0.01] : [z - 0.01, z];
-        box(out, 'boards', [a - 0.007, wallBase, c], [a + 0.007, roofY(a) - 0.03, d], trim);
-      }
-    }
+function frontAndBack(out, detail) {
+  const back = roofY(z0),
+    front = roofY(z1);
+  panel(out, 'boards', [[x0, wallBase, z0], [x1, wallBase, z0], [x1, back, z0], [x0, back, z0]], [0, 0, -1]);
+  const f = (a, b, y0, y1, color) =>
+    panel(out, 'boards', [[a, y0, z1], [b, y0, z1], [b, y1, z1], [a, y1, z1]], [0, 0, 1], color);
+  f(x0, -door.half, wallBase, front);
+  f(door.half, x1, wallBase, front);
+  f(-door.half, door.half, door.head, front);
+  // Door leaves set 0.1 m into the opening, with reveals.
+  const d = z1 - 0.1;
+  panel(out, 'boards', [[-door.half, wallBase, d], [door.half, wallBase, d], [door.half, door.head, d], [-door.half, door.head, d]], [0, 0, 1], recess.map((v) => v * 1.6));
+  for (const x of [-door.half, door.half])
+    panel(out, 'boards', [[x, wallBase, d], [x, wallBase, z1], [x, door.head, z1], [x, door.head, d]], [-Math.sign(x), 0, 0], trim);
+  panel(out, 'boards', [[-door.half, door.head, d], [door.half, door.head, d], [door.half, door.head, z1], [-door.half, door.head, z1]], [0, -1, 0], trim);
+  if (detail >= 1) {
+    box(out, 'boards', [-door.half - 0.1, wallBase, z1], [-door.half, door.head + 0.1, z1 + 0.03], trim);
+    box(out, 'boards', [door.half, wallBase, z1], [door.half + 0.1, door.head + 0.1, z1 + 0.03], trim);
+    box(out, 'boards', [-door.half - 0.1, door.head, z1], [door.half + 0.1, door.head + 0.1, z1 + 0.03], trim);
+    box(out, 'boards', [-0.015, wallBase, d], [0.015, door.head, d + 0.02], recess);
   }
-  if (detail > 0) {
-    const [c, d] = z > 0 ? [z, z + 0.023] : [z - 0.023, z];
-    box(out, 'boards', [x0, boardJoint - 0.014, c], [x1, boardJoint + 0.014, d], trim);
+  if (detail >= 2)
+    for (const side of [-1, 1])
+      for (const y of [0.55, door.head - 0.4])
+        box(out, 'boards', [side > 0 ? 0.05 : -door.half + 0.05, y, d], [side > 0 ? door.half - 0.05 : -0.05, y + 0.12, d + 0.03], trim);
+  if (detail < 3) return;
+  // Board battens every 0.25 m.
+  for (let x = x0 + 0.25; x < x1 - 0.01; x += 0.25) {
+    box(out, 'boards', [x - 0.012, wallBase, z0 - 0.012], [x + 0.012, back - 0.03, z0], trim);
+    if (Math.abs(x) > door.half + 0.12)
+      box(out, 'boards', [x - 0.012, wallBase, z1], [x + 0.012, front - 0.03, z1 + 0.012], trim);
   }
 }
 
-function highEnd(out, detail) {
-  const { left, right, sill, head } = vent;
-  const panel = (a, b, y0, y1) =>
-    wall(out, [
-      [x1, y0, b],
-      [x1, y0, a],
-      [x1, y1, a],
-      [x1, y1, b],
-    ]);
-  panel(z0, left, wallBase, roofY(x1));
-  panel(right, z1, wallBase, roofY(x1));
-  panel(left, right, wallBase, sill);
-  panel(left, right, head, roofY(x1));
-  box(out, 'boards', [x1 - 0.14, sill, left], [x1 - 0.1, head, right], recess);
-  for (const z of [left, right])
-    box(
-      out,
-      'boards',
-      [x1 - 0.12, sill - 0.04, z - 0.04],
-      [x1 + 0.04, head + 0.04, z + 0.04],
-      trim,
-    );
+function endWall(out, x, detail) {
+  const dir = [Math.sign(x), 0, 0];
+  const e = (a, b, lo, hiA, hiB, color) =>
+    panel(out, 'boards', [[x, lo, a], [x, lo, b], [x, hiB, b], [x, hiA, a]], dir, color);
+  const { half, sill, head } = vent;
+  e(z0, -half, wallBase, roofY(z0), roofY(-half));
+  e(half, z1, wallBase, roofY(half), roofY(z1));
+  e(-half, half, wallBase, sill, sill);
+  e(-half, half, head, roofY(-half), roofY(half));
+  const inner = x - Math.sign(x) * 0.12;
+  panel(out, 'boards', [[inner, sill, -half], [inner, sill, half], [inner, head, half], [inner, head, -half]], dir, recess);
+  for (const z of [-half, half])
+    panel(out, 'boards', [[inner, sill, z], [x, sill, z], [x, head, z], [inner, head, z]], [0, 0, -Math.sign(z)], trim);
   for (const y of [sill, head])
-    box(out, 'boards', [x1 - 0.12, y - 0.03, left], [x1 + 0.04, y + 0.03, right], trim);
-  const slats = [3, 6, 9, 12][detail];
+    panel(out, 'boards', [[inner, y, -half], [x, y, -half], [x, y, half], [inner, y, half]], [0, y === sill ? 1 : -1, 0], trim);
+  const slats = [2, 4, 6, 8][detail];
   const spacing = (head - sill) / slats;
   for (let i = 0; i < slats; i++) {
-    const y = sill + i * spacing + spacing / 2;
-    const top = [x1 - 0.085, y + spacing * 0.29];
-    const bottom = [x1 + 0.006, y - spacing * 0.29];
-    wall(
-      out,
-      [
-        [bottom[0], bottom[1], right],
-        [bottom[0], bottom[1], left],
-        [top[0], top[1], left],
-        [top[0], top[1], right],
-      ],
-      trim,
-    );
+    const y = sill + (i + 0.5) * spacing;
+    const outer = x - Math.sign(x) * 0.01,
+      deep = x - Math.sign(x) * 0.09;
+    panel(out, 'boards', [[outer, y - spacing * 0.3, -half], [outer, y - spacing * 0.3, half], [deep, y + spacing * 0.3, half], [deep, y + spacing * 0.3, -half]], [Math.sign(x), 1, 0], trim);
   }
 }
 
 function roof(out, detail) {
-  const a = x0 - 0.25;
-  const b = x1 + 0.29;
-  const c = z0 - 0.21;
-  const d = z1 + 0.21;
+  const a = x0 - overhang;
+  const b = x1 + overhang;
+  const c = z0 - overhang;
+  const d = z1 + overhang;
   const ring = (rise) => [
-    [a, roofY(a) + rise, c],
-    [a, roofY(a) + rise, d],
-    [b, roofY(b) + rise, d],
-    [b, roofY(b) + rise, c],
+    [a, roofY(c) + rise, c],
+    [b, roofY(c) + rise, c],
+    [b, roofY(d) + rise, d],
+    [a, roofY(d) + rise, d],
   ];
-  const top = ring(0.13);
-  const bottom = ring(0).toReversed();
-  quad(out, 'roof', top, normalFor(...top.slice(0, 3)), green);
-  quad(out, 'boards', bottom, normalFor(...bottom.slice(0, 3)), trim);
-  const fascia = ring(0);
-  for (const [i, p] of fascia.entries()) {
-    const j = (i + 1) % fascia.length;
-    const points = [p, fascia[j], top[j], top[i]];
-    quad(out, 'roof', points, normalFor(...points.slice(0, 3)), green);
+  const top = ring(0.12);
+  const bottom = ring(0);
+  panel(out, 'roof', top, [0, 1, 0], green);
+  panel(out, 'boards', bottom, [0, -1, 0], trim);
+  const outward = [[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0]];
+  for (const [i, p] of bottom.entries()) {
+    const j = (i + 1) % bottom.length;
+    panel(out, 'roof', [p, bottom[j], top[j], top[i]], outward[i], green);
   }
   if (detail < 2) return;
-  const seams = detail === 2 ? 5 : 8;
+  const seams = detail === 2 ? 6 : 12;
   for (let i = 1; i < seams; i++) {
-    const z = c + ((d - c) * i) / seams;
-    beam(
-      out,
-      'roof',
-      [a + 0.04, roofY(a + 0.04) + 0.138, z],
-      [b - 0.04, roofY(b - 0.04) + 0.138, z],
-      0.026,
-      0.029,
-      green,
-    );
+    const x = a + ((b - a) * i) / seams;
+    beam(out, 'roof', [x, roofY(c + 0.04) + 0.128, c + 0.04], [x, roofY(d - 0.04) + 0.128, d - 0.04], 0.026, 0.03, green);
   }
 }
 
 function build(out, detail) {
-  box(out, 'base', [x0 - 0.06, -0.53, z0 - 0.035], [x1 + 0.06, wallBase, z1 + 0.045], plinth);
-  longWall(out, z0, detail);
-  longWall(out, z1, detail);
-  wall(out, [
-    [x0, wallBase, z0],
-    [x0, wallBase, z1],
-    [x0, roofY(x0), z1],
-    [x0, roofY(x0), z0],
-  ]);
-  highEnd(out, detail);
+  box(out, 'base', [x0 - 0.06, -0.5, z0 - 0.06], [x1 + 0.06, wallBase, z1 + 0.06], plinth);
+  frontAndBack(out, detail);
+  endWall(out, x0, detail);
+  endWall(out, x1, detail);
   roof(out, detail);
 }
 
@@ -169,7 +146,7 @@ export const woodshedStudy = {
   build: buildCloseup,
   brief: references.appearance,
   sourceNotice:
-    'Original mesh with shared standing-seam metal, painted timber and weathered stone surfaces. Reference photographs provide geometry and color guidance.',
+    'Original mesh with shared standing-seam metal, vertical timber and weathered stone surfaces. The form is a generic estate woodshed; no photograph of the shed sets its geometry.',
   sourceFacts: {
     horizontalBasis: frame.identityStatus,
     architecturalHeights: references.dimensions,

@@ -298,6 +298,8 @@ const SNOW_VERTEX_GLSL = /* glsl */ `
 
 const states = new WeakMap<THREE.Material, TerrainGroundState>();
 
+// `terrainGroundHash` below is Dave Hoskins' "Hash without Sine", MIT, Copyright (c) 2014 David
+// Hoskins (package NOTICE.md).
 const GLSL = /* glsl */ `
   varying vec2 vTerrainGround;
   varying vec2 vTerrainSnow;
@@ -594,6 +596,7 @@ function tslNoise(tsl: Tsl): {
   type F = Node<'float'>;
   type V2 = Node<'vec2'>;
   const lattice = groundNoiseLattice();
+  // Dave Hoskins' "Hash without Sine", MIT, Copyright (c) 2014 David Hoskins (package NOTICE.md).
   const hash = (cell: V2, period: number): F => {
     const c = cell.sub(floor(cell.div(period)).mul(period));
     const p = fract(vec3(c.x, c.y, c.x).mul(0.1031));

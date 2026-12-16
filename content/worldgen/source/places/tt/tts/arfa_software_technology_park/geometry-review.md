@@ -2,9 +2,9 @@
 
 ## December 11, 2026
 
-The two named OpenStreetMap ways supply the pointed tower plan and the crescent facing Ferozepur Road. Both ways carry the same height tag. Exterior views show the crescent as a low glazed entry, with the 106 m figure applying to the highest end of the open roof screen. The northwestern tower point is the high end of this screen. An equipment deck sits beneath it. The integrated six-storey garage is fitted to its photographed curved outline behind the tower. [Arfa Karim Tower](https://www.openstreetmap.org/way/841016571), [road crescent](https://www.openstreetmap.org/way/841028808), [PITB project brief](https://pitb.gov.pk/system/files/Ad_EOI-PQ-ASTP-26-Jun-15.pdf#page=6).
+The two named OpenStreetMap ways supply the pointed tower plan and the crescent facing Ferozepur Road. Both ways carry the same height tag. Exterior views show the crescent as a low glazed entry, with the 106 m figure applying to the highest end of the open roof screen. The northwestern tower point is the high end of this screen. An equipment deck sits beneath it. The integrated six-storey garage is a generic block filling the area between the mapped service roads behind the tower, inset 4 m from their centrelines. [Arfa Karim Tower](https://www.openstreetmap.org/way/841016571), [road crescent](https://www.openstreetmap.org/way/841028808), [PITB project brief](https://pitb.gov.pk/system/files/Ad_EOI-PQ-ASTP-26-Jun-15.pdf#page=6).
 
-Daylight photographs show deep, muted teal curtain walls contrasted with silver-gray floor bands and a pale slit-window garage. The current model retains this contrast with vertex tints and the shared concrete, metal and roof materials. The open metal screen stays in all four detail levels. The garage trace corrects the height displacement visible in the Esri image using the tower's known ground footprint and upper-screen position. Garage and roof levels beyond the published overall height remain estimated. [Aerial and street exterior](https://www.thenews.com.pk/tns/detail/557558-park-and-rise-at-arfa-software-technology-park), [rear aerial](https://khaleejmag.com/news/10-stunning-aerial-pictures-of-lahore/).
+Daylight photographs show deep, muted teal curtain walls contrasted with silver-gray floor bands and a pale slit-window garage. The current model retains this contrast with vertex tints and the shared concrete, metal and roof materials. The open metal screen stays in all four detail levels. Garage and roof levels beyond the published overall height remain estimated. [Exterior photographs](https://www.thenews.com.pk/tns/detail/557558-park-and-rise-at-arfa-software-technology-park).
 
 The final street view shows framed glass doors at the road-facing crescent and a paved apron meeting the retained curve of the campus drive. The district render retains the low pavilion, open crown and separate garage mass. The exact cutout covers both native tower and podium IDs across three fragments. Skyline, district, street and close-up use 818, 1,746, 4,508 and 4,508 triangles. [Native placement review](native-placement-review.json).
 
@@ -27,6 +27,8 @@ Reviewed the master from four cameras and each runtime tier from the overall cam
 
 The shared surface references were verified on the imported master and the district, street and closeup tiers. The skyline uses vertex color.
 
-The named 17-level Arfa Karim Tower commercial way supplies the draft origin. The project study and aerial photograph show the road-facing podium. The road bearing is estimated from published Ferozepur Road station positions and the tower point. Exact tower and parking outlines and grade remain pending.
+The named 17-level Arfa Karim Tower commercial way supplies the draft origin. The project study shows the road-facing podium. The road bearing is estimated from published Ferozepur Road station positions and the tower point. Exact tower and parking outlines and grade remain pending.
 
 The native placement remains a draft. This session has no retained standard basemap footprint or terrain grid for the site.
+
+Commercial imagery references were removed on 2026-12-15. The imagery-traced garage outline and roof fittings were replaced by a generic block between the mapped service roads and a generic roof layout.

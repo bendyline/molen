@@ -145,7 +145,7 @@ function clip(ps, z, front) {
   }
   return out;
 }
-function envelope(o, d) {
+function envelope(o) {
   const p = frame.geometry.outline;
   poly(o, 'trim', p, -3, 0.4, trim);
   // The street wall is authored separately with real window/entrance recesses.
@@ -173,17 +173,7 @@ function envelope(o, d) {
   poly(o, 'roof', rear, 18.5, 18.7, roofgrey);
   poly(o, 'brick', high, 18.7, 19.8, brick);
   poly(o, 'roof', high, 19.8, 20, roofgrey);
-  if (d > 0) {
-    B(o, 'metal', -2, 15.8, -8, 3.2, 0.8, 4, dark);
-    B(o, 'metal', 1, 18.7, -28, 3.1, 0.7, 5, steel);
-    B(o, 'brick', 17, 20, -51, 6.4, 1.3, 6.7, brick);
-    B(o, 'roof', 17, 21.3, -51, 6.7, 0.18, 7, roofgrey);
-    if (d > 1)
-      for (let z = -10; z > -58; z -= 5.5) {
-        B(o, 'metal', -8.7, 15.8, z, 0.16, 0.38, 0.16, dark);
-        B(o, 'roof', -1.6, 15.82, z, 11, 0.025, 0.045, roofgrey);
-      }
-  }
+  // Roof equipment, bulkheads and rails are not modelled (no open plan or photograph shows them).
 }
 function wall(o, d) {
   const ops = [];
@@ -770,7 +760,7 @@ export const apolloTheaterModel = {
   },
   limitations: [
     ...frame.limitations,
-    'Cornice/parapet17.38m, blade25.2m and rear roof20m are photo/aerial-proportioned estimates, not measured elevation drawings. Shared concrete graph approximates glazed terracotta; original opaque palette glazing/sign colors and geometric typography; event content omitted. Fine shield/anthemion/neon profiles, hidden roof equipment/side/rear walls and exact marquee curves are simplified.',
+    'Cornice/parapet17.38m and blade25.2m are photo-proportioned estimates and the rear roof20m follows the mapped building height, not measured elevation drawings. Roof equipment, bulkheads and rails are not modelled. Shared concrete graph approximates glazed terracotta; original opaque palette glazing/sign colors and geometric typography; event content omitted. Fine shield/anthemion/neon profiles, hidden roof equipment/side/rear walls and exact marquee curves are simplified.',
   ],
 };
 export { blade, marquee, wall };

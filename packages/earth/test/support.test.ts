@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { earthCredits, formatEarthCredits } from '../src/client/attribution';
+import { drawEarthCredits, earthCredits, formatEarthCredits } from '../src/client/attribution';
 import { EARTH_PACK_IDS, loadEarthContent } from '../src/client/content';
 import {
   earthPerformanceTier,
@@ -24,6 +24,66 @@ describe('earth credits', () => {
     expect(credits[0]?.url).toBe('https://www.openstreetmap.org/copyright');
     expect(credits[1]?.url).toBe('https://example.test/joerd');
     expect(formatEarthCredits(credits)).toBe('© OpenStreetMap contributors · Mapzen Terrain Tiles');
+  });
+
+  it('keeps the copyright holder a product credit names after its first semicolon', () => {
+    const credits = earthCredits([
+      {
+        text: 'Daylight Landcover; © ESA WorldCover project, modified Copernicus Sentinel data',
+        license: 'CC-BY-4.0',
+      },
+      {
+        text: 'Geoscience Australia; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017',
+        license: 'CC-BY-4.0',
+      },
+      { text: 'Natural Earth; public domain', license: 'Public domain' },
+      { text: '© OpenStreetMap contributors; Protomaps Basemap © 2024', license: 'ODbL-1.0' },
+    ]);
+    expect(credits.map((credit) => credit.label)).toEqual([
+      '© OpenStreetMap contributors',
+      'Daylight Landcover, © ESA WorldCover project',
+      'Geoscience Australia, © Commonwealth of Australia (Geoscience Australia) 2017',
+      'Natural Earth',
+    ]);
+  });
+
+  it('draws credits in the corner of a frame, wrapping between them', () => {
+    const calls: { text: string; x: number; y: number }[] = [];
+    const boxes: number[][] = [];
+    const context = {
+      font: '',
+      textAlign: 'start',
+      textBaseline: 'alphabetic',
+      fillStyle: '',
+      save: () => {},
+      restore: () => {},
+      // 8 px a character, so the wrapping is predictable.
+      measureText: (text: string) => ({ width: text.length * 8 }),
+      fillRect: (...box: number[]) => boxes.push(box),
+      fillText: (text: string, x: number, y: number) => calls.push({ text, x, y }),
+    } as unknown as Parameters<typeof drawEarthCredits>[0];
+    const credits = earthCredits([
+      { text: '© OpenStreetMap contributors; Protomaps Basemap', license: 'ODbL-1.0' },
+      { text: 'Mapzen/USGS terrain tiles; Mapzen Terrain Tiles', license: 'Public domain' },
+      { text: 'Daylight Landcover; © ESA WorldCover project, Copernicus', license: 'CC-BY-4.0' },
+    ]);
+    drawEarthCredits(context, credits, 640, 360);
+    // 60% of 640 px fits 48 characters: each credit wraps onto its own line.
+    expect(calls.map((call) => call.text)).toEqual([
+      '© OpenStreetMap contributors',
+      'Mapzen/USGS terrain tiles',
+      'Daylight Landcover, © ESA WorldCover project',
+    ]);
+    for (const call of calls) expect(call.x).toBeLessThan(640);
+    expect(calls.every((call, index) => index === 0 || call.y > (calls[index - 1]?.y ?? 0))).toBe(
+      true,
+    );
+    expect(Math.max(...calls.map((call) => call.y))).toBeLessThanOrEqual(360);
+    const [box] = boxes;
+    expect((box?.[0] ?? 0) + (box?.[2] ?? 0)).toBe(640);
+    expect((box?.[1] ?? 0) + (box?.[3] ?? 0)).toBe(360);
+    drawEarthCredits(context, [], 640, 360);
+    expect(calls).toHaveLength(3);
   });
 });
 

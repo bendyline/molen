@@ -10,6 +10,35 @@ import {
 import { box, quad, tube as sourceTube } from './structure-mesh.mjs';
 import { structureSourcePath } from './structure-source-paths.mjs';
 
+// Generic entrance rule. CC photographs (Ceescamel 2019) show only that a glazed canopy on round
+// columns and a raised landing with steps exist; none of the sizes below is measured. Canopy: the
+// three 2.8 m revolving doors plus 1.5 m each side, projecting 4.5 m from the lobby facade (z 24),
+// top at the 5.1 m first-floor line, 0.3 m deep frame. 0.4 m columns stand 0.4 m behind the front
+// edge at both ends and midway between adjacent doors. Landing: two 0.15 m risers reaching 1.5 m
+// in front of the doors, then one 0.3 m tread, both across the canopy width.
+const entranceRule = (() => {
+  const doors = [-3.6, 0, 3.6],
+    doorZ = 24.05,
+    doorRadius = 1.4,
+    facade = 24,
+    riser = 0.15,
+    half = doors.at(-1) + doorRadius + 1.5,
+    front = facade + 4.5;
+  return {
+    half,
+    back: facade - 0.1,
+    front,
+    top: 5.1,
+    deck: 0.3,
+    columnZ: front - 0.4,
+    columnXs: [-(half - 0.3), (doors[0] + doors[1]) / 2, (doors[1] + doors[2]) / 2, half - 0.3],
+    columnRadius: 0.2,
+    riser,
+    landingTop: 2 * riser,
+    landingFront: doorZ + doorRadius + 1.5,
+    tread: 0.3,
+  };
+})();
 const heights = JSON.parse(
     readFileSync(structureSourcePath('rembrandt_tower', 'roof-envelope.json')),
   ),
@@ -486,7 +515,7 @@ function detail(out, mode) {
           baseOut.addQuad(
             s,
             r,
-            p.map(([x, y, z]) => [x, y + 0.45, z]),
+            p.map(([x, y, z]) => [x, y + entranceRule.landingTop, z]),
             n,
             u,
             c,
@@ -496,7 +525,7 @@ function detail(out, mode) {
           baseOut.addTriangle(
             s,
             r,
-            p.map(([x, y, z]) => [x, y + 0.45, z]),
+            p.map(([x, y, z]) => [x, y + entranceRule.landingTop, z]),
             n,
             u,
             c,
@@ -506,7 +535,7 @@ function detail(out, mode) {
           baseOut.addConvexPolygon(
             s,
             r,
-            p.map(([x, y, z]) => [x, y + 0.45, z]),
+            p.map(([x, y, z]) => [x, y + entranceRule.landingTop, z]),
             n,
             u,
             c,
@@ -562,36 +591,58 @@ function detail(out, mode) {
       );
     }
     const canopyOut = oriented(out);
-    // November2020 Amstelplein panorama: glazed steel canopy with five substantial columns.
-    for (const z of [23.5, 29.4])
-      box(canopyOut, 'metal', [-7.3, 5.08, z - 0.1], [7.3, 5.36, z + 0.1], metal);
-    for (const x of [-7.3, 7.3])
-      box(canopyOut, 'metal', [x - 0.1, 5.08, 23.5], [x + 0.1, 5.36, 29.4], metal);
-    for (let i = 0; i < 4; i++)
-      for (let j = 0; j < 3; j++) {
-        const x = -7.2 + i * 3.6,
-          z = 23.6 + j * 1.9;
+    // Glazed steel canopy on round columns, sized by the generic entrance rule (see entranceRule).
+    const { half, back, front, top, deck, columnZ, columnXs, columnRadius } = entranceRule,
+      soffit = top - deck;
+    for (const [z0, z1] of [
+      [back, back + 0.2],
+      [front - 0.2, front],
+    ])
+      box(canopyOut, 'metal', [-half, soffit, z0], [half, top, z1], metal);
+    for (const x0 of [-half, half - 0.2])
+      box(canopyOut, 'metal', [x0, soffit, back], [x0 + 0.2, top, front], metal);
+    const panelsX = 6,
+      panelsZ = 3,
+      panelW = (2 * half) / panelsX,
+      panelD = (front - back) / panelsZ;
+    for (let i = 0; i < panelsX; i++)
+      for (let j = 0; j < panelsZ; j++) {
+        const x = -half + i * panelW + 0.03,
+          z = back + j * panelD + 0.03;
         face(
           canopyOut,
           'clear_glass',
           [
-            [x, 5.27, z],
-            [x, 5.27, z + 1.85],
-            [x + 3.55, 5.27, z + 1.85],
-            [x + 3.55, 5.27, z],
+            [x, top - 0.1, z],
+            [x, top - 0.1, z + panelD - 0.06],
+            [x + panelW - 0.06, top - 0.1, z + panelD - 0.06],
+            [x + panelW - 0.06, top - 0.1, z],
           ],
           [0.72, 0.8, 0.81],
         );
       }
-    for (const z of [25.5, 27.4])
-      box(canopyOut, 'metal', [-7.2, 5.09, z - 0.07], [7.2, 5.25, z + 0.07], metal);
-    for (const x of [-7.1, -3.6, 0, 3.6, 7.1]) {
-      beam(canopyOut, 'metal', [x, 4.96, 23.8], [x, 4.96, 29.25], 0.09, 0.16, metal);
-      tube(canopyOut, 'metal', [x, 0, 28.9], [x, 5.08, 28.9], 0.23, [0.48, 0.5, 0.46], 24);
+    for (let j = 1; j < panelsZ; j++) {
+      const z = back + j * panelD;
+      box(canopyOut, 'metal', [-half, top - 0.18, z - 0.06], [half, top - 0.06, z + 0.06], metal);
+    }
+    for (const x of columnXs) {
+      box(canopyOut, 'metal', [x - 0.1, soffit - 0.16, back], [x + 0.1, soffit, front], metal);
+      tube(
+        canopyOut,
+        'metal',
+        [x, 0, columnZ],
+        [x, soffit - 0.16, columnZ],
+        columnRadius,
+        [0.48, 0.5, 0.46],
+        24,
+      );
       loft(
         canopyOut,
         'metal',
-        [radialRing(0, 0.34, 0.34, 24, [x, 28.9]), radialRing(0.16, 0.34, 0.34, 24, [x, 28.9])],
+        [
+          radialRing(0, columnRadius + 0.1, columnRadius + 0.1, 24, [x, columnZ]),
+          radialRing(0.12, columnRadius + 0.1, columnRadius + 0.1, 24, [x, columnZ]),
+        ],
         silver,
       );
     }
@@ -608,15 +659,15 @@ function detail(out, mode) {
           [0.4, 0.42, 0.4],
         );
       }
-    box(canopyOut, 'stone', [-7.3, 0, 23.5], [7.3, 0.45, 25.65], [0.4, 0.42, 0.4]);
-    for (let i = 0; i < 3; i++)
-      box(
-        canopyOut,
-        'stone',
-        [-5.2, 0, 25.65 + i * 0.32],
-        [5.2, 0.45 - i * 0.15, 25.97 + i * 0.32],
-        [0.4, 0.42, 0.4],
-      );
+    const { riser, landingTop, landingFront, tread } = entranceRule;
+    box(canopyOut, 'stone', [-half, 0, 23.5], [half, landingTop, landingFront], [0.4, 0.42, 0.4]);
+    box(
+      canopyOut,
+      'stone',
+      [-half, 0, landingFront],
+      [half, riser, landingFront + tread],
+      [0.4, 0.42, 0.4],
+    );
   }
 
   body(out);
@@ -841,38 +892,59 @@ function farModel(out, mode) {
   box(centered, 'metal', [3.7, cap, -2.8], [5, 136, -1.5], silver);
   box(centered, 'metal', [4.1, 135.6, -2.65], [14.3, 136.35, -1.65], silver);
   box(centered, 'metal', [13.2, 136.1, -3.05], [16, 136.35, -1.2], silver);
-  // Entrance canopy footprint and its five supporting columns remain visible at distance.
+  // Entrance canopy footprint and its supporting columns remain visible at distance.
+  const e = entranceRule,
+    soffit = e.top - e.deck;
   face(
     centered,
     'clear_glass',
     [
-      [-7.3, 5.27, 23.5],
-      [-7.3, 5.27, 29.4],
-      [7.3, 5.27, 29.4],
-      [7.3, 5.27, 23.5],
+      [-e.half, e.top - 0.1, e.back],
+      [-e.half, e.top - 0.1, e.front],
+      [e.half, e.top - 0.1, e.front],
+      [e.half, e.top - 0.1, e.back],
     ],
     [0.72, 0.8, 0.81],
   );
-  for (const z of [23.5, 29.4])
-    box(centered, 'metal', [-7.3, 5.08, z - 0.1], [7.3, 5.36, z + 0.1], metal);
-  for (const x of [-7.1, -3.6, 0, 3.6, 7.1])
-    sourceTube(centered, 'metal', [x, 0, 28.9], [x, 5.08, 28.9], 0.23, silver, 4);
+  for (const [z0, z1] of [
+    [e.back, e.back + 0.2],
+    [e.front - 0.2, e.front],
+  ])
+    box(centered, 'metal', [-e.half, soffit, z0], [e.half, e.top, z1], metal);
+  for (const x of e.columnXs)
+    sourceTube(
+      centered,
+      'metal',
+      [x, 0, e.columnZ],
+      [x, soffit, e.columnZ],
+      e.columnRadius,
+      silver,
+      4,
+    );
   for (const x of [-3.6, 0, 3.6])
     loft(
       centered,
       'glass',
-      [radialRing(0.52, 1.4, 1.4, 6, [x, 24.05]), radialRing(3.85, 1.4, 1.4, 6, [x, 24.05])],
+      [
+        radialRing(e.landingTop + 0.07, 1.4, 1.4, 6, [x, 24.05]),
+        radialRing(e.landingTop + 3.4, 1.4, 1.4, 6, [x, 24.05]),
+      ],
       glass,
     );
-  box(centered, 'stone', [-7.3, 0, 23.5], [7.3, 0.45, 25.65], [0.4, 0.42, 0.4]);
-  for (let i = 0; i < 3; i++)
-    box(
-      centered,
-      'stone',
-      [-5.2, 0, 25.65 + i * 0.32],
-      [5.2, 0.45 - i * 0.15, 25.97 + i * 0.32],
-      [0.4, 0.42, 0.4],
-    );
+  box(
+    centered,
+    'stone',
+    [-e.half, 0, 23.5],
+    [e.half, e.landingTop, e.landingFront],
+    [0.4, 0.42, 0.4],
+  );
+  box(
+    centered,
+    'stone',
+    [-e.half, 0, e.landingFront],
+    [e.half, e.riser, e.landingFront + e.tread],
+    [0.4, 0.42, 0.4],
+  );
 }
 export function buildRembrandtDistrict(o) {
   farModel(o, 'district');

@@ -11,7 +11,7 @@
     "longitude": 3.6745323505548186,
     "latitude": 32.488664834249235
   },
-  "visualBrief": "An ochre, square pyramidal minaret rises from the irregular prayer terraces at the highest point of old Ghardaïa. The small surviving older minaret, simple arcades and rough lime walls follow the austere Mozabite mosque.",
+  "visualBrief": "An ochre, square pyramidal minaret rises from the flat roof of the mosque at the highest point of old Ghardaïa. Simple arcades and rough lime walls follow the austere Mozabite mosque.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sj/sjf/great_mosque_of_ghardaia/models/landmark.mjs",
     "export": "buildMaster"
@@ -21,7 +21,6 @@
     "https://www.opvm.dz/10_Articles/15_Le_secteur_sauvegard%C3%A9/83_Ksar_de_GHARDAIA/92_La_grande_mosqu%C3%A9e_de_Ghardaia/d",
     "https://commons.wikimedia.org/wiki/File:Grand_Mosque_of_Gharda%C3%AFa_01.jpg",
     "https://commons.wikimedia.org/wiki/File:Grand_Mosque_of_Gharda%C3%AFa_04.jpg",
-    "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
     "https://www.openstreetmap.org/way/387428449"
   ],
   "geographicProposal": {
@@ -204,7 +203,7 @@
     "source": "https://www.openstreetmap.org/way/387428449",
     "note": "Great Mosque of Ghardaïa at the hilltop of Ksar Ghardaïa. Neighboring structures and the path network are independent.",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:5a6fa1aa306631aaf6b9e0f0bcde7d486c0293848013e1dde24217ad0cc2caf8"
+    "mapGeometryHash": "sha256:d67dd7a1512812a305414c1413e755679c265a30ede2ab44daba147c54955582"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -444,7 +443,7 @@
   ],
   "limitations": [
     "The UNESCO component is the Ksar of Ghardaïa. This model represents the named mosque on its independently mapped outline. The surrounding ksar houses, roofs, passages and nearby separate buildings remain map features.",
-    "The nineteen metre rise above the roof and approximately 23 metre tower from its base use the local conservation office’s height. The map records the outer shell but not minaret footprints. The tower positions, exact openings, rooftop circulation and court proportions are estimates from the two ground photos and aerial imagery.",
+    "The nineteen metre rise above the roof and approximately 23 metre tower from its base use the local conservation office’s height. The map records the outer shell but not minaret footprints. No open source locates the towers, court or roof ranges, so the main minaret stands at the outline centroid under a single generic flat roof without a court, and the small older minaret is omitted. Openings follow the two ground photos.",
     "The mosque is on a steep hill, and the standard Terrarium tile smooths its base. A deep stepped foundation supports the outline without changing adjacent terrain or paths. Included details describe the exterior and the immediate open court."
   ],
   "importOptions": {
@@ -468,11 +467,11 @@
     39.96019172668457
   ],
   "mesh": {
-    "triangles": 4429,
-    "vertices": 8773,
-    "materials": 6,
-    "bytes": 372816,
-    "sha256": "sha256:b8d762866ac8f52d2117e67a4a01c8b4c068bb576543a9cd311c10f30837deb4"
+    "triangles": 1602,
+    "vertices": 3170,
+    "materials": 4,
+    "bytes": 136236,
+    "sha256": "sha256:e5b98a3e5437013626c024254d1fa455b75cc6fbb68c9018f34b752667e41163"
   },
   "sharedSurfaces": [
     {
@@ -493,16 +492,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ]

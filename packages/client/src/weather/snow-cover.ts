@@ -87,7 +87,8 @@ export function writeSnowCover(
  * GLSL for the shared snow line. `molenSnowLine(p, height, snow)` is the share of ground covered
  * at world XZ `p` (reduced by the period) and rendered height, for a `snow` uniform as
  * `writeSnowCoverValue` fills it. Guarded, so a ground material that includes it and also takes
- * the renderer's hook defines it once.
+ * the renderer's hook defines it once. `molenSnowHash` is Dave Hoskins' "Hash without Sine"
+ * (MIT, Copyright (c) 2014 David Hoskins; see the package NOTICE.md).
  */
 export const SNOW_COVER_GLSL: string = /* glsl */ `
 #ifndef MOLEN_SNOW_LINE
@@ -235,6 +236,7 @@ type V2 = Node<'vec2'>;
 /** `molenSnowLine` as TSL nodes; `tsl` is the caller's lazily loaded `three/tsl`. */
 export function snowLineNode(tsl: Tsl, p: V2, height: F, snow: Node<'vec4'>): F {
   const { clamp, dot, float, floor, Fn, fract, If, max, mix, vec2, vec3 } = tsl;
+  // Dave Hoskins' "Hash without Sine", MIT, Copyright (c) 2014 David Hoskins (package NOTICE.md).
   const hash = (cell: V2, period: number): F => {
     const c = cell.sub(floor(cell.div(period)).mul(period));
     const a = fract(vec3(c.x, c.y, c.x).mul(0.1031));

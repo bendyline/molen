@@ -10,7 +10,7 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 New close-only18solid west frieze reliefs/two decorated piers and five physical west-window recesses use two exact native Highsmith public-domain exteriors after a cleared Qualla-first search. Original three lower levels and geometry outside bounded western replacements retained. Relief count follows inspected native2013frieze; .40mrecess, rods/serrations/profiles and frame craft are medium-fi interpretations. Earlier attribution/private guide/satellite imagery excluded as current controls. Full fixed house/court/eastbridge/roof/northgallery/attached terraces/pools retained; wider review pending.
 
-Original medium-fi exterior from individually inspected Qualla photographs, HABS CA-356 description, official 2024 museum floor plan and aerial roof context. Dimensions, hidden joins and relief are interpretations, not surveyed measurements.
+Original medium-fi exterior from individually inspected Qualla photographs, HABS CA-356 description, official 2024 museum floor plan and the OSM footprint. Dimensions, hidden joins and relief are interpretations, not surveyed measurements.
 
 Main house, north entrance gallery, attached terraces and basins included. Long northern pet pergola, other park buildings, interiors, vegetation, visitors, furniture, pool sculpture, temporary construction coverings and reference-photo pixels excluded.
 

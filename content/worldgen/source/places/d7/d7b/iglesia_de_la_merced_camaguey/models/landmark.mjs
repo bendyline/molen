@@ -551,43 +551,7 @@ function roofs(out, level) {
     9.766,
     adobe,
   );
-  const dome = X([14.817, -32.202]);
-  lathe(
-    out,
-    'plaster',
-    dome,
-    [
-      [9.799, 6.191, 6.191],
-      [11.655, 6.12, 6.12],
-    ],
-    8,
-    ivory,
-  );
-  lathe(
-    out,
-    'roof',
-    dome,
-    [
-      [11.622, 6.214, 6.214],
-      [13.81, 4.243, 4.243],
-      [14.67, 1.631, 1.631],
-      [14.729, 0.514, 0.514],
-    ],
-    8,
-    roofShadow,
-  );
-  lathe(
-    out,
-    'stone',
-    dome,
-    [
-      [14.69, 0.514, 0.514],
-      [15.129, 0.468, 0.468],
-      [15.38, 0.23, 0.23],
-    ],
-    8,
-    limestone,
-  );
+  // The rear mass keeps a generic flat roof; no open source documents a dome there.
   if (level > 0) {
     for (let i = 0; i < 5; i++) {
       const p = 8.367 + i * 2.733;

@@ -32,26 +32,80 @@ function top(out, slot, points, color) {
   out.addConvexPolygon(slot, 'palette:#ffffff', points, [0, 1, 0], (p) => [p[0], p[2]], color);
 }
 
+// Plan rule: OSM relation 20780702 in the model frame. +Z is the outward normal of the mapped
+// 76 m west wall (bearing 295.9 deg, toward City Hall); the origin is the centre of the main
+// outer's bounding box. The main mass, podium and portico fill that outer; the rounded wing is an
+// equal-area cylinder on the smaller outer.
+const mainOuter = [
+  [51.9, 57.9],
+  [50.6, -17.1],
+  [-7.9, -57.9],
+  [-51.9, 1.5],
+  [-31, 19.8],
+  [-24.7, 33],
+  [-24.4, 57.9],
+];
+const front = { left: -24.4, right: 51.5, line: 57.9, glass: 31, posts: 38.5, stepTop: 45.2 };
+const wing = { x: -56.25, z: 36.7, radius: 22.4 };
+const mainCentroid = [4.18, -4.69];
+
+/** Clip the mapped outer to z <= limit; each limit used crosses the outer exactly twice. */
+function clipOuter(limit) {
+  const ring = [];
+  for (let i = 0; i < mainOuter.length; i++) {
+    const a = mainOuter[i];
+    const b = mainOuter[(i + 1) % mainOuter.length];
+    if (a[1] <= limit) ring.push(a);
+    if ((a[1] - limit) * (b[1] - limit) < 0) {
+      const t = (limit - a[1]) / (b[1] - a[1]);
+      ring.push([a[0] + (b[0] - a[0]) * t, limit]);
+    }
+  }
+  return ring;
+}
+/** Split a clipped outer into convex pieces at its notch vertices. */
+function convexPieces(ring) {
+  const notch = ring.findIndex(([x, z]) => x === -31 && z === 19.8);
+  const pieces = [ring.slice(0, notch + 1)];
+  // The rest wraps the notch; fan it from the vertex after the notch corner.
+  const rest = [...ring.slice(notch), ring[0]];
+  for (let j = 2; j < rest.length; j++) pieces.push([rest[1], rest[j], rest[(j + 1) % rest.length]]);
+  return pieces;
+}
+function slab(out, slot, ring, y0, y1, wallColor, cap = true) {
+  const low = ring.map(([x, z]) => [x, y0, z]);
+  const high = ring.map(([x, z]) => [x, y1, z]);
+  quadRings(out, slot, low, high, wallColor);
+  if (!cap) return;
+  for (const piece of convexPieces(ring))
+    top(
+      out,
+      slot,
+      piece.map(([x, z]) => [x, y1, z]),
+      wallColor,
+    );
+}
+
 function redPortico(out, tier) {
+  const { left, right, glass, posts: postLine, stepTop, line } = front;
+  const mid = (left + right) / 2;
   const brow = [
-    [-60, 24],
-    [-52, 33],
-    [-7, 30],
-    [27, 23],
-    [28, -20],
-    [-61, -22],
+    [left, glass - 10],
+    [right, glass - 10],
+    [right, postLine + 4.5],
+    [left, postLine + 4.5],
   ];
-  const eave = brow.map(([x, z]) => [x, 24.38 + x * 0.026 - z * 0.036, z]);
-  const soffit = brow.map(([x, z]) => [x, 21.43 + x * 0.026 - z * 0.029, z]);
+  const eave = brow.map(([x, z]) => [x, 24.0 + (x - mid) * 0.026 - (z - glass) * 0.036, z]);
+  const soffit = brow.map(([x, z]) => [x, 21.4 + (x - mid) * 0.026 - (z - glass) * 0.029, z]);
   quadRings(out, 'wall', soffit, eave, bone);
   top(out, 'roof', eave, roof);
   out.addConvexPolygon('wall', 'palette:#ffffff', soffit, [0, -1, 0], (p) => [p[0], p[2]], gray);
 
-  const posts = [-51, -41, -31, -21, -11, -1, 9, 19];
+  const count = 8;
   const levels = [2.01, 8.37, 14.99, 21.15];
-  for (let i = 0; i < posts.length; i++) {
-    const x = posts[i],
-      z = 19.6 + 0.042 * Math.max(0, 8 - x);
+  for (let i = 0; i < count; i++) {
+    const x = left + 8 + ((right - left - 16) * i) / (count - 1),
+      z = postLine;
     const section = (xx, y, zz) => [
       [xx - 0.85, y, zz + 0.74],
       [xx + 0.85, y, zz + 0.74],
@@ -59,24 +113,30 @@ function redPortico(out, tier) {
       [xx - 0.85, y, zz - 0.74],
     ];
     const low = section(x, 2.01, z);
-    const hi = section(x + (i % 4 === 2 ? 1.18 : -0.46), 21.47 + 0.026 * x - 0.029 * z, z - 0.52);
+    const hi = section(
+      x + (i % 4 === 2 ? 1.18 : -0.46),
+      21.44 + 0.026 * (x - mid) - 0.029 * (z - 0.52 - glass),
+      z - 0.52,
+    );
     quadRings(out, 'metal', low, hi, tint(red, 0.85 + (i % 4) * 0.065));
     top(out, 'metal', hi, red);
     box(out, 'wall', [x - 1.07, 1.94, z - 0.96], [x + 1.07, 2.28, z + 0.96], gray);
   }
-  box(out, 'grade', [-60.7, 0, -38.3], [28.5, 2.01, 26.4], pavement);
-  box(out, 'wall', [-57.9, 2.01, -37.05], [25.52, 20.08, 11.65], gray);
-  box(out, 'roof', [-58, 19.96, -37.1], [25.61, 20.35, 11.78], roof);
-  box(out, 'wall', [-57.96, 2, -25.25], [-46.42, 20.5, 12.28], bone);
-  box(out, 'wall', [20.6, 2, -28.34], [25.28, 20.02, 14.28], bone);
+  slab(out, 'grade', clipOuter(stepTop), 0, 2.01, pavement);
+  slab(out, 'wall', clipOuter(glass), 2.01, 19.96, gray, false);
+  slab(out, 'roof', clipOuter(glass), 19.96, 20.35, roof);
+  const glassLeft = left + 10.2,
+    glassRight = right - 5;
+  box(out, 'wall', [left, 2, glass - 8], [glassLeft, 20.5, glass + 0.65], bone);
+  box(out, 'wall', [glassRight, 2, glass - 8], [right - 0.1, 20.02, glass + 0.65], bone);
   const spans = tier === 'master' ? 22 : tier === 'district' ? 13 : 6;
-  const faceZ = 12.05;
+  const faceZ = glass + 0.4;
   for (let row = 0; row < levels.length - 1; row++) {
     const y0 = levels[row],
       y1 = levels[row + 1] - 0.4;
     for (let i = 0; i < spans; i++) {
-      const x = -46.3 + (66.77 * i) / spans,
-        b = -46.3 + (66.77 * (i + 1)) / spans;
+      const x = glassLeft + ((glassRight - glassLeft) * i) / spans,
+        b = glassLeft + ((glassRight - glassLeft) * (i + 1)) / spans;
       face(
         out,
         'glass',
@@ -91,22 +151,23 @@ function redPortico(out, tier) {
       if (tier === 'skyline') continue;
       box(out, 'metal', [x - 0.085, y0, faceZ - 0.06], [x + 0.085, y1, faceZ + 0.08], steel);
     }
-    box(out, 'wall', [-46.45, y1, faceZ - 0.11], [20.55, y1 + 0.36, faceZ + 0.36], gray);
+    box(out, 'wall', [glassLeft - 0.15, y1, faceZ - 0.11], [glassRight + 0.08, y1 + 0.36, faceZ + 0.36], gray);
   }
 
   const steps = tier === 'master' ? 14 : tier === 'district' ? 8 : 4;
+  const run = line - stepTop;
   for (let i = 0; i < steps; i++) {
-    const z = 39 - (i * 12.7) / steps;
-    box(out, 'grade', [-47, 0, z - 12.7 / steps], [20.8, (2.01 * (i + 1)) / steps, z], pavement);
+    const z = line - (i * run) / steps;
+    box(out, 'grade', [left, 0, z - run / steps], [right, (2.01 * (i + 1)) / steps, z], pavement);
   }
 }
 
 function roundedWing(out, tier) {
   const n = tier === 'master' ? 52 : tier === 'district' ? 32 : 18;
   const point = (a, y, offset = 0) => [
-    40 + (29.5 + offset) * Math.sin(a),
+    wing.x + (wing.radius + offset) * Math.sin(a),
     y,
-    -6 + (29.2 + offset) * Math.cos(a),
+    wing.z + (wing.radius + offset) * Math.cos(a),
   ];
   for (let i = 0; i < n; i++) {
     const a = (tau * i) / n,
@@ -166,46 +227,14 @@ function roundedWing(out, tier) {
     Array.from({ length: n }, (_, i) => point((tau * i) / n, 19.44)),
     roof,
   );
-  for (const [x, z] of [
-    [28, -10],
-    [53, -16],
-  ])
-    box(out, 'wall', [x - 5, 19.39, z - 6.2], [x + 5, 20.37, z + 5.1], gray);
-}
-
-function forecourt(out, tier) {
-  box(out, 'grade', [-67, 0, -47], [72, 0.39, 49], pavement);
-  for (const [x, z] of [
-    [-58, 32],
-    [48, 39],
-    [62, 29],
-  ]) {
-    box(out, 'wall', [x - 3.6, 0.39, z - 1.58], [x + 3.6, 0.79, z + 1.58], gray);
-    box(out, 'roof', [x - 3.48, 0.8, z - 1.42], [x + 3.48, 0.84, z + 1.42], [0.314, 0.386, 0.232]);
-  }
-  const n = tier === 'skyline' ? 10 : tier === 'district' ? 18 : 28;
-  const ring = (r, y) =>
-    Array.from({ length: n }, (_, i) => {
-      const a = (i * tau) / n;
-      return [5 + r * Math.sin(a), y, 43 + r * Math.cos(a)];
-    });
-  quadRings(out, 'wall', ring(4.22, 0.39), ring(4.22, 1.19), bone);
-  top(out, 'glass', ring(3.95, 1.17), [0.244, 0.495, 0.504]);
-  if (tier === 'skyline') return;
-  const a = ring(4.22, 1.19),
-    b = ring(3.94, 1.19);
-  for (let i = 0; i < n; i++) {
-    const k = (i + 1) % n;
-    face(out, 'wall', [b[i], a[i], a[k], b[k]], bone);
-  }
+  box(out, 'wall', [wing.x - 5, 19.39, wing.z - 6.2], [wing.x + 5, 20.37, wing.z + 5.1], gray);
 }
 
 function memorial(out, tier) {
-  forecourt(out, tier);
   redPortico(out, tier);
   roundedWing(out, tier);
-  box(out, 'wall', [-60.1, 0, -46.13], [49.43, 8.06, -12.45], gray);
-  box(out, 'roof', [-60.2, 7.99, -46.22], [49.51, 8.23, -12.42], roof);
+  const [cx, cz] = mainCentroid;
+  box(out, 'wall', [cx - 5, 20.3, cz - 6.2], [cx + 5, 21.28, cz + 5.1], gray);
 }
 export const buildMaster = (out) => memorial(out, 'master');
 export const buildDistrict = (out) => memorial(out, 'district');

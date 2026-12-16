@@ -2,7 +2,7 @@
 
 Generated from source masters, imported sidecars, geographic placements and hash-bound reviews.
 The scope remains **all 1,000 candidates**. Collections require every declared independent member.
-There are 1228 authored assets, 1228 imported assets and 1192 active geographic asset previews.
+There are 1228 authored assets, 1228 imported assets and 1190 active geographic asset previews.
 There are 1 reviewed reusable map-category models; they have rule-based instances rather than a unique landmark anchor.
 A candidate is complete only after its current source/runtime,
 portable render, shared-material render, geographic fit and its declared fidelity standard pass.
@@ -15,10 +15,10 @@ approvals retain their original scope and are not automatically medium-fi approv
 | Runtime GLBs imported | 1000 |
 | Portable visual reviews passed | 1000 |
 | Shared-material reviews passed | 1000 |
-| Active geographic previews | 972 |
+| Active geographic previews | 971 |
 | Reviewed proposal placements | 2 |
 | Declared fidelity reviews passed | 1000 |
-| Complete | 1000 |
+| Complete | 999 |
 | Source models still to author | 0 |
 
 ## Authored models
@@ -796,7 +796,7 @@ for exact blockers, identity issues and all 1,000 candidates.
 | basilica_of_santa_croce | [Basilica of Santa Croce](../places/sr/srb/basilica_of_santa_croce/README.md) | 2556 | Passed | Passed | Passed | Passed | Yes |
 | wurzburg_residence | [Würzburg Residence](../places/u0/u0z/wurzburg_residence/README.md) | 10080 | Passed | Passed | Passed | Passed | Yes |
 | capitoline_museums | [Capitoline Museums](collections.json) (3/3 members complete) | 15305 | Passed | Passed | Passed | Passed | Yes |
-| yasnaya_polyana | [Yasnaya Polyana](collections.json) (20/20 members complete) | 48397 | Passed | Passed | Passed | Passed | Yes |
+| yasnaya_polyana | [Yasnaya Polyana](collections.json) (18/20 members complete) | 48397 | Passed | Passed | Pending | Passed | Pending |
 | abbey_museum_of_art_and_archaeology | [Abbey Museum of Art and Archaeology](../places/r7/r7h/abbey_museum_of_art_and_archaeology/README.md) | 649 | Passed | Passed | Passed | Passed | Yes |
 | livadia_palace | [Livadia Palace](../places/sz/szb/livadia_palace/README.md) | 170573 | Passed | Passed | Passed | Passed | Yes |
 | royal_spanish_academy | [Royal Spanish Academy](../places/ez/ezj/royal_spanish_academy/README.md) | 25506 | Passed | Passed | Passed | Passed | Yes |

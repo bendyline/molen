@@ -50,96 +50,52 @@ const tones = palette({
 });
 
 const outer = survey.map(([x, z]) => [x, z]);
+// Upper terraces (generic estimate): each storey above the first is the mapped footprint clipped to
+// step back one sixth of its depth from the south (plaza) side and one sixth of its width from the
+// east per storey, and 1.5 m per storey from the north and west, following the photographed rise
+// toward the western high terrace.
+const [x0, x1, z0, z1] = [0, 1].flatMap((axis) => [
+  Math.min(...outer.map((p) => p[axis])),
+  Math.max(...outer.map((p) => p[axis])),
+]);
+const southOf = (step) => z1 - (step * (z1 - z0)) / 6;
+const eastOf = (step) => x1 - (step * (x1 - x0)) / 6;
+function clipRing(poly, side) {
+  const out = [];
+  for (const [i, a] of poly.entries()) {
+    const b = poly[(i + 1) % poly.length];
+    const fa = side(a),
+      fb = side(b);
+    if (fa >= 0) out.push(a);
+    if (fa >= 0 !== fb >= 0) {
+      const t = fa / (fa - fb);
+      out.push([mix(a[0], b[0], t), mix(a[1], b[1], t)]);
+    }
+  }
+  return out;
+}
+function terrace(step) {
+  let ring = outer;
+  ring = clipRing(ring, ([, z]) => southOf(step) - z);
+  ring = clipRing(ring, ([x]) => eastOf(step) - x);
+  ring = clipRing(ring, ([, z]) => z - (z0 + step * 1.5));
+  ring = clipRing(ring, ([x]) => x - (x0 + step * 1.5));
+  ring = ring.map((p) => p.map((v) => Math.round(v * 100) / 100));
+  ring = ring.filter((p, i) => {
+    const a = ring[(i + ring.length - 1) % ring.length],
+      b = ring[(i + 1) % ring.length];
+    return Math.abs((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) > 1e-6;
+  });
+  return ring;
+}
 const levels = [
   { id: 1, ring: outer, low: 0, high: 2.38 },
-  {
-    id: 2,
-    ring: [
-      [-23.05, -12.34],
-      [-13.02, -12.2],
-      [-12.34, -15.62],
-      [-6.04, -15.38],
-      [-6.02, -14.03],
-      [6.33, -14.35],
-      [7.46, -15.46],
-      [12.2, -14.42],
-      [17.78, -13.59],
-      [17.68, -10.24],
-      [19.97, -9.64],
-      [20.32, -5.36],
-      [16.37, -4.68],
-      [16.32, 0.7],
-      [10.48, 1.0],
-      [9.59, 4.77],
-      [0.18, 4.48],
-      [-0.13, 3.06],
-      [-17.8, 3.51],
-      [-18.13, 2.07],
-      [-22.68, 1.75],
-    ],
-    low: 2.38,
-    high: 4.67,
-  },
-  {
-    id: 3,
-    ring: [
-      [-19.48, -10.79],
-      [-16.62, -10.76],
-      [-16.45, -11.86],
-      [-8.53, -11.46],
-      [-8.05, -10.92],
-      [1.64, -10.21],
-      [1.86, -8.64],
-      [10.43, -8.32],
-      [10.5, -4.37],
-      [5.67, -4.31],
-      [5.87, -1.4],
-      [-0.94, -1.38],
-      [-1.08, 0.14],
-      [-10.88, 0.3],
-      [-10.98, -0.32],
-      [-16.92, -0.42],
-      [-17.16, -2.15],
-      [-19.22, -2.19],
-    ],
-    low: 4.67,
-    high: 6.88,
-  },
-  {
-    id: 4,
-    ring: [
-      [-16.62, -9.84],
-      [-9.65, -9.62],
-      [-9.45, -9.13],
-      [0.98, -9.04],
-      [0.96, -7.46],
-      [3.29, -7.27],
-      [3.12, -3.83],
-      [-3.65, -3.97],
-      [-4.17, -2.74],
-      [-11.98, -2.94],
-      [-12.08, -3.39],
-      [-16.53, -3.7],
-    ],
-    low: 6.88,
-    high: 9.18,
-  },
-  {
-    id: 5,
-    ring: [
-      [-16.16, -9.41],
-      [-9.77, -9.36],
-      [-9.64, -8.48],
-      [-7.67, -8.41],
-      [-7.83, -5.43],
-      [-10.94, -5.4],
-      [-11.22, -4.9],
-      [-16.25, -5.21],
-    ],
-    low: 9.18,
-    high: 11.42,
-  },
+  { id: 2, ring: terrace(1), low: 2.38, high: 4.67 },
+  { id: 3, ring: terrace(2), low: 4.67, high: 6.88 },
+  { id: 4, ring: terrace(3), low: 6.88, high: 9.18 },
+  { id: 5, ring: terrace(4), low: 9.18, high: 11.42 },
 ];
+const ladderX = (step) => (x0 + step * 1.5 + eastOf(step)) / 2;
 const cyclic = (loop) => loop.map((a, i) => [a, loop[(i + 1) % loop.length]]);
 const coord = ([x, z], y) => [x, y, z];
 const unit = (v) => {
@@ -543,10 +499,16 @@ function make(out, tier) {
   const g = target(out);
   for (const story of levels) terracedStory(g, story, tier);
   if (tier > 1) {
-    ladder(g, -14.1, -0.35, levels[1].high, 2.21, tier);
-    ladder(g, -13.5, -3.46, levels[2].high, 2.3, tier);
-    ladder(g, -8.38, -5.38, levels[3].high, 2.24, tier);
-    ladder(g, 12.18, 0.955, levels[0].high, 2.29, tier);
+    // One ladder per terrace, centred on the south wall of the storey above.
+    for (const step of [1, 2, 3, 4])
+      ladder(
+        g,
+        ladderX(step),
+        southOf(step) + 0.03,
+        levels[step - 1].high,
+        levels[step].high - levels[step].low,
+        tier,
+      );
     stoneSteps(g, 5.41, 11.64, 2, 1.12, tier);
   }
 }

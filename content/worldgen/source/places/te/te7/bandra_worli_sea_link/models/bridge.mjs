@@ -1,4 +1,4 @@
-/** The original Sea Link carriageways and aerially measured pylon positions. */
+/** The original Sea Link carriageways, with pylon stations from the Wikipedia coordinate and published spans. */
 import { readFileSync } from 'node:fs';
 import { beam, cross, loft, normalize } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { bridgeSurfaces } from '../../../../../../../../packages/worldgen/scripts/city-cable-bridge-mesh.mjs';

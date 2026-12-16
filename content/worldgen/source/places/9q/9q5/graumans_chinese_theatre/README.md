@@ -16,8 +16,8 @@ Original abstract geometric dragon/mask/lion/foliage shapes approximate observed
 
 Independent terrain acquired before floor/foundation design; no flattening/model-fitted elevation.
 
-Native auditorium18.1m and nominal27.432mpagoda top; roof curvature/court wall11.15m/gateway and spire heights/fine relief are unmeasured proportional estimates. Roof services generalized from aerial, not architectural survey.
+Native auditorium18.1m and nominal27.432mpagoda top; roof curvature/court wall11.15m/gateway and spire heights/fine relief are unmeasured proportional estimates. Rooftop services are not modelled; no open source shows them.
 
 Court paving follows broad independent urban elevation; actual handprint panels and door threshold/interior floor relationships omitted or estimated. Guardian/mask/dragon/niche relief is original simplified geometric interpretation, not a replica of every sculptural detail. Opaque glazing and neutral display panels; no temporary ad content.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=graumans_chinese_theatre`. Add `--check` to verify exact regeneration. 35706 triangles; 7 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=graumans_chinese_theatre`. Add `--check` to verify exact regeneration. 35614 triangles; 7 materials; no embedded photographs.

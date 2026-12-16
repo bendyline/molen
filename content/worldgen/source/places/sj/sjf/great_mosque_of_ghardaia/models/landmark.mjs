@@ -1,5 +1,4 @@
 import {
-  facade,
   fan,
   fbox,
   outwardRing,
@@ -26,23 +25,13 @@ const main = rgb('c98e59'),
   light = rgb('d5a679'),
   roofColor = rgb('c0a385');
 const highRoof = rgb('caa783'),
-  plaster = rgb('e5cba9'),
-  stone = rgb('af9779');
-const wood = rgb('6c503b'),
-  muted = rgb('86684b'),
+  plaster = rgb('e5cba9');
+const muted = rgb('86684b'),
   metal = rgb('9a8d75'),
   dark = rgb('4e4030');
 const tint = (c, n) => c.map((v) => v * n);
 const shade = (i, k = 0) => ((((i * 233 + k * 137 + 39) % 127) + 127) % 127) / 126;
 const outline = outwardRing(plan.outline);
-const courtRing = outwardRing([
-  [-12.1, -2.4],
-  [-3.9, -6],
-  [-2.3, 0.3],
-  [-4.9, 5.9],
-  [-10.3, 7.1],
-]);
-const floorY = 0;
 const roofY = 4.72;
 const groundFoot = Math.min(...plan.cornerElevations) - 0.55;
 const P = ([x, z], y) => [x, y, z];
@@ -58,14 +47,6 @@ function cap(out, slot, rings, y, color, reversed = false) {
     const [u, v] = area > 0 !== reversed ? [c, b] : [b, c];
     tri(out, slot, P(a, y), P(u, y), P(v, y), color);
   }
-}
-function shell(out, slot, ring, y0, y1, c) {
-  const safe = outwardRing(ring);
-  for (const [i, a] of safe.entries()) {
-    const b = safe[(i + 1) % safe.length];
-    quad4(out, slot, P(a, y0), P(b, y0), P(b, y1), P(a, y1), c);
-  }
-  cap(out, slot, [safe], y1, c);
 }
 
 function niche(out, f, u, y, w, h, n, type, slot, color, shadow = dark) {
@@ -91,37 +72,6 @@ function niche(out, f, u, y, w, h, n, type, slot, color, shadow = dark) {
       f.P(u + c + offset, d + k, 0.085),
       f.P(u + a + offset, b + k, 0.085),
       color,
-    );
-  }
-}
-
-function pierArc(out, f, l, r, lower, spring, peak, y, depth, c, n) {
-  const x = (r + l) * 0.5,
-    t = (r - l) * 0.5 - 0.163;
-  const a = pointedArch(t, peak - spring, n).map(([du, dy]) => [x + du, spring + dy]);
-  fbox(out, 'render', f, l, x - t, lower, y, -depth, 0, c);
-  fbox(out, 'render', f, x + t, r, lower, y, -depth, 0, c);
-  for (let i = 0; i < a.length - 1; i++) {
-    const [u, h] = a[i],
-      [v, j] = a[i + 1];
-    quad4(out, 'render', f.P(u, h, 0), f.P(v, j, 0), f.P(v, y, 0), f.P(u, y, 0), c);
-    quad4(
-      out,
-      'render',
-      f.P(v, j, -depth),
-      f.P(u, h, -depth),
-      f.P(u, y, -depth),
-      f.P(v, y, -depth),
-      tint(c, 0.95),
-    );
-    quad4(
-      out,
-      'render',
-      f.P(v, j, 0),
-      f.P(u, h, 0),
-      f.P(u, h, -depth),
-      f.P(v, j, -depth),
-      tint(c, 0.88),
     );
   }
 }
@@ -208,99 +158,9 @@ function walls(out, cfg) {
       }
     }
   }
-  cap(out, 'roof', [outline, courtRing], roofY, roofColor);
-  cap(out, 'roof', [outline, courtRing], roofY - 0.25, roofColor, true);
-  cap(out, 'stone', [courtRing], floorY + 0.78, stone);
-}
-
-function terraces(out, cfg) {
-  const terrace = [
-    [-8.0, -10.3],
-    [0.15, -15.7],
-    [11.36, -12.25],
-    [13.36, -7.55],
-    [9.92, -1.18],
-    [1.9, -1.4],
-    [-4.09, -7.21],
-  ];
-  const eastHall = [
-    [3.52, -1.08],
-    [11.45, 1.53],
-    [10.1, 6.5],
-    [6.01, 9.15],
-    [7.13, 14.37],
-    [3.67, 15.33],
-    [0.02, 7.38],
-    [1.1, 3.64],
-  ];
-  const northRear = [
-    [-1.8, -14.35],
-    [2.8, -16.79],
-    [7.13, -15.54],
-    [7.24, -12.25],
-    [4.78, -10.67],
-    [0.17, -12.09],
-  ];
-  shell(out, 'render', terrace, roofY - 0.055, 6.23, warm);
-  cap(out, 'roof', [terrace], 6.236, highRoof);
-  shell(out, 'render', eastHall, roofY - 0.05, 5.24, tint(main, 0.98));
-  cap(out, 'roof', [eastHall], 5.247, roofColor);
-  shell(out, 'render', northRear, 6.18, 7.42, warm);
-  cap(out, 'roof', [northRear], 7.426, tint(highRoof, 1.2));
-  if (cfg.detail === 0) return;
-  const e = outwardRing(eastHall);
-  for (const [i, a] of e.entries()) {
-    const f = wallFace(a, e[(i + 1) % e.length]);
-    fbox(out, 'lime', f, 0, f.length, 5.185, 5.31, -0.13, 0.05, tint(light, 0.93));
-  }
-  const sides = outwardRing(terrace);
-  for (const [i, a] of sides.entries()) {
-    const b = sides[(i + 1) % sides.length];
-    const f = wallFace(a, b);
-    fbox(out, 'render', f, 0, f.length, 6.21, 6.42, -0.2, 0.04, warm);
-    if ((a[1] + b[1]) * 0.5 < -10 || f.length < 5.1) continue;
-    const bays = Math.max(2, Math.round(f.length / 1.72));
-    for (let j = 0; j < bays; j++) {
-      const x = ((j + 0.5) * f.length) / bays;
-      niche(out, f, x, 4.9, 0.61, 0.98, cfg.n, 'round', 'render', tint(light, 1.03), dark);
-    }
-  }
-  const court = courtRing.slice().reverse();
-  for (const [i, a] of court.entries()) {
-    const f = wallFace(a, court[(i + 1) % court.length]),
-      span = f.length / Math.max(1, Math.round(f.length / 2.62));
-    const bays = Math.round(f.length / span);
-    for (let j = 0; j < bays; j++) {
-      pierArc(
-        out,
-        f,
-        j * span,
-        (j + 1) * span,
-        0.78,
-        2.57,
-        3.58,
-        roofY + 0.12,
-        0.42,
-        tint(main, 0.95 + 0.07 * shade(i, j)),
-        cfg.n,
-      );
-      if (cfg.detail < 2) continue;
-      const x = (j + 0.52) * span;
-      fbox(out, 'timber', f, x - 0.063, x + 0.075, 4.36, 4.5, -1.7, -0.37, wood, { bottom: true });
-    }
-    fbox(
-      out,
-      'roof',
-      f,
-      0,
-      f.length,
-      roofY - 0.03,
-      roofY + 0.23,
-      -0.25,
-      0.045,
-      tint(roofColor, 0.96),
-    );
-  }
+  // One generic flat roof over the mapped outline; no open source locates the court or roof ranges.
+  cap(out, 'roof', [outline], roofY, roofColor);
+  cap(out, 'roof', [outline], roofY - 0.25, roofColor, true);
 }
 
 function minarets(out, cfg) {
@@ -439,62 +299,6 @@ function minarets(out, cfg) {
     }
   }
   cap(out, 'roof', [head], shoulder + 0.34, tint(roofColor, 0.81));
-  const [x0, z0] = plan.oldMinaret,
-    F = facade([x0, z0], [0.88, 0.48]),
-    y = roofY;
-  const ring = [
-    [-1.17, -0.97],
-    [1.17, -0.97],
-    [1.17, 0.97],
-    [-1.17, 0.97],
-  ].map(([u, v]) => {
-    const [x, , z] = F.P(u, 0, v);
-    return [x, z];
-  });
-  const oldTop = y + 2.73;
-  for (const [i, v] of outwardRing(ring).entries()) {
-    const points = outwardRing(ring);
-    const f = wallFace(v, next(points, i));
-    pierArc(out, f, 0, f.length, 0.18, 1.52, 2.39, oldTop - 0.68, 0.27, warm, cfg.n);
-    const capTop = i % 2 === 0 ? oldTop : oldTop + 0.13;
-    fbox(out, 'render', f, 0, f.length, oldTop - 0.69, capTop, -0.26, 0, light);
-  }
-  cap(out, 'roof', [ring], oldTop - 0.19, tint(roofColor, 0.82));
-  const hood = [
-    [-1.15, -0.95],
-    [1.15, -0.95],
-    [1.15, 0.95],
-    [-1.15, 0.95],
-  ];
-  const eave = hood.map(([u, d]) => F.P(u, oldTop - 0.03, d));
-  const rounded = hood.map(([u, d]) => F.P(u * 0.7, oldTop + 0.35, d * 0.68));
-  for (let i = 0; i < hood.length; i++) {
-    const j = (i + 1) % hood.length;
-    quad4(out, 'render', eave[j], eave[i], rounded[i], rounded[j], warm);
-  }
-  cap(
-    out,
-    'roof',
-    [
-      hood.map(([u, d]) => {
-        const [x, , z] = F.P(u * 0.7, 0, d * 0.68);
-        return [x, z];
-      }),
-    ],
-    oldTop + 0.35,
-    tint(highRoof, 0.96),
-  );
-}
-
-function accessories(out, cfg) {
-  if (cfg.detail < 2) return;
-  const roofAccess = wallFace([1.9, -11.83], [0.17, -12.09]);
-  fbox(out, 'timber', roofAccess, 0.31, 1.09, 6.23, 7.2, -0.11, 0.037, wood);
-  if (cfg.detail === 3)
-    for (let j = 0; j < 11; j++) {
-      const u = (j + 0.7) * 0.17;
-      fbox(out, 'timber', roofAccess, u - 0.036, u + 0.032, 7.14, 7.32, -0.066, 0.29, wood);
-    }
 }
 
 const levels = [
@@ -505,9 +309,7 @@ const levels = [
 ];
 function build(out, cfg) {
   walls(out, cfg);
-  terraces(out, cfg);
   minarets(out, cfg);
-  accessories(out, cfg);
 }
 export const buildSkyline = (out) => build(out, levels[0]);
 export const buildDistrict = (out) => build(out, levels[1]);

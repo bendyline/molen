@@ -87,19 +87,11 @@ function noise(a, b, c) {
   return ((bits ^ (bits >>> 16)) >>> 0) / 4294967296;
 }
 const blend = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
-const lights = [
-  [-5.21, -12.28],
-  [-1.4, -12.28],
-  [2.4, -12.28],
-  [-1.01, -6.62],
-  [2.84, -6.62],
-  [-1.12, -0.54],
-  [2.73, -0.54],
-  [-0.94, 5.61],
-  [2.81, 5.61],
-  [-0.92, 12.22],
-  [2.84, 12.22],
-].map(([x, z]) => rect(x - 0.61, x + 0.61, z - 0.37, z + 0.37));
+// Generic skylight layout: two lines at the thirds of the main roof width, in five evenly spaced
+// rows along the mapped roof length; 1.2 by 0.8 m panels.
+const lights = [0, 1, 2, 3, 4]
+  .flatMap((k) => [-1.46, 2.58].map((x) => [x, -16.7 + 7.04 * (k + 0.5)]))
+  .map(([x, z]) => rect(x - 0.6, x + 0.6, z - 0.4, z + 0.4));
 
 function cap(out, slot, loops, height, tone, normal = up) {
   const points = loops.flat(),

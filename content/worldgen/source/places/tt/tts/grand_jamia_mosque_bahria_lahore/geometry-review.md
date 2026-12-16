@@ -13,8 +13,10 @@ The retuned shared surfaces read as muted terracotta brick, pink-brown clay dome
 | street | 11,601 | `sha256:a37eba34f42d8a096dd94e85b6097e88677e9e9a9941c44e4570ed7527192eb3` |
 | closeup | 11,601 | `sha256:a37eba34f42d8a096dd94e85b6097e88677e9e9a9941c44e4570ed7527192eb3` |
 
-The fitted circular platform radius is 47.11 m and the mapped outer prayer hall radius is 39.29 m. The minarets use the contractor’s reported 165 ft height. Roof and dome proportions follow aerial and daylight visual controls. The exact mask replaces the two overlapping hall polygons, four minarets and three gates.
+The fitted circular platform radius is 47.11 m and the mapped outer prayer hall radius is 39.29 m. The minarets use the contractor’s reported 165 ft height. The grand dome uses the published 15.2 m spread and 12.1 m rise; roof proportions follow daylight visual controls. The exact mask replaces the two overlapping hall polygons, four minarets and three gates.
 
 The target generator, runtime integrity check, scene schema and 30 headless simulation ticks passed. See the [native placement review](native-placement-review.json) for view hashes and terrain contacts and the [source notes](reference-rights/sources.json) for evidence and attribution.
+
+Commercial imagery references were removed on 2026-12-15. The grand dome now uses the published dimensions, the sixteen roof domes a generic evenly spaced ring, the gallery corners the mapped compound walls inset 3 m, and the entrance corridor the mapped entrance arm.
 
 [World Explorer summary preview](preview.png) `sha256:9d13a8e148d8c2002753090f09de32e3d405413f70b6f51c0e449d9c2f294ba0`.

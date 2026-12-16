@@ -2,8 +2,8 @@
 
 The ordinary geographic model and its four detail levels retain the main building,
 four open courtyards, paired chamber roofs and own north entrance. The local Qualla
-front photograph, official museum description and aerial courtyard context guide
-the exterior. Temporary lawn flags, banners, detached garden structures and interiors
+front photograph, official museum description and the courts and height-tagged parts
+of the mapped OSM building guide the exterior. Temporary lawn flags, banners, detached garden structures and interiors
 are excluded. Photographic pixels are not distributed.
 
 The entrance stair originally consisted of thin tread boxes with unintended open
@@ -45,3 +45,5 @@ Run `terrain-sources/verify-derived-grid.py` with numpy 2.5.4, scipy 1.18.1 and
 pyproj 3.8.0 to reproduce the grid; these are verification-only dependencies.
 `verify-geometry.mjs` checks current source and imported meshes. Normal asset builds
 use the saved inputs offline. Bulk render evidence remains in ignored folders.
+
+Commercial imagery references were removed on 2026-12-15.

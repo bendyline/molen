@@ -77,7 +77,7 @@ const spec = {
   actualBounds,
   size: actualBounds.max.map((value, axis) => value - actualBounds.min[axis]),
   geometrySource:
-    'Original deterministic geometry from period photographs, published dimensions, pre-demolition aerial imagery and the mapped highway.',
+    'Original deterministic geometry from period photographs, published dimensions, the pre-demolition OpenStreetMap monument outline and the mapped highway.',
   materialMethod:
     'Shared granite, rough stone, cast bronze and paving use metric UVs and vertex colors.',
   sharedSurfaces: materials.flatMap((m) => (m.sharedSurface ? [m.sharedSurface] : [])),

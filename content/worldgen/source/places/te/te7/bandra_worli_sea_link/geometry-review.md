@@ -1,6 +1,6 @@
 # Bandra–Worli Sea Link geometry review
 
-Reviewed the two original Mahim Bay carriageways using retained Protomaps z15 road geometry, Mapzen terrain, current aerial photography and design and construction records on December 10, 2026. The 5.6 km project includes its land approaches. The authored southbound viaduct and old Worli ramp cover 4,013 m of the standing route. The parallel original viaduct covers 3,381 m to its existing Mumbai Coastal Road merge. The main draft previously ran more than 300 m off the mapped course toward Worli. [TYLin engineering](https://www.tylin.com/work/projects/bandra-worli-sea-link) · [HCC/VSL construction paper](https://structurae.net/en/literature/conference-paper/rajiv-gandhi-sealink-mumbai-design-and-construction-of-the-bandra-and-worli-twin-cable-stayed-bridges/preview-download)
+Reviewed the two original Mahim Bay carriageways using retained Protomaps z15 road geometry, Mapzen terrain and design and construction records on December 10, 2026. The 5.6 km project includes its land approaches. The authored southbound viaduct and old Worli ramp cover 4,013 m of the standing route. The parallel original viaduct covers 3,381 m to its existing Mumbai Coastal Road merge. The main draft previously ran more than 300 m off the mapped course toward Worli. [TYLin engineering](https://www.tylin.com/work/projects/bandra-worli-sea-link) · [HCC/VSL construction paper](https://structurae.net/en/literature/conference-paper/rajiv-gandhi-sealink-mumbai-design-and-construction-of-the-bandra-and-worli-twin-cable-stayed-bridges/preview-download)
 
 Two tall, four-legged Bandra pylons now flank the original northern navigation spans. Four lower Worli portals stand around the shorter southern span. Their plan measurements of 150.27 and 150.61 m agree with the documented 150 m design. The standard box sections are about 18.1 m wide and 3 m deep, and the stayed decks widen around their anchors. The revised surface uses subdued asphalt and white lane markings. See [map frame](map-frame.json) and [reference rights](reference-rights/sources.json).
 
@@ -11,3 +11,5 @@ The rendered deck grade is a medium-fi reconstruction based on the documented Ba
 The latest source and runtime reproduce and verify at 716, 3,864, 15,216 and 15,216 triangles in skyline-to-close-up order.
 
 [Native placement review](native-placement-review.json)
+
+Commercial imagery references were removed on 2026-12-15. The Bandra pylon now sits at the deck point nearest the Wikipedia article coordinate, about 82 m north of the earlier imagery position, and the Worli pylons follow 700 m and 850 m further along each deck from the published span arrangements.

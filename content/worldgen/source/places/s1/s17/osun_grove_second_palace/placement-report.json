@@ -12,7 +12,7 @@
       4.5491085,
       7.757122
     ],
-    "heading": 0.10995574287564297,
+    "heading": 1.554684,
     "datum": "terrain",
     "terrainReference": {
       "anchor": [
@@ -25,20 +25,20 @@
     "elevation": 0,
     "orientation": "fixed",
     "bounds": [
-      4.548980974520456,
-      7.7570606454887425,
-      4.549237898764371,
-      7.75718254815761
+      4.549058824095532,
+      7.756999329827933,
+      4.549159218774226,
+      7.757246410198962
     ],
     "replaceFootprint": false,
     "minLevel": 16,
     "status": "draft",
     "source": "https://openheritage3d.org/project.php?id=4qq4-8d77",
-    "note": "The draft centers on the published scan coverage and faces approximately south, 173.7° true, following the best exterior panorama fit. The panorama pin differs from the archive center by about 167 m, and the interior panorama supports a different direction. The model envelope clears the mapped road and river at this trial position. The actual footprint, ground datum and bearing remain unresolved."
+    "note": "The draft centers on the published scan coverage. No open source records its bearing, so the front faces the nearest mapped road, OSM way 425244613, about 49 m to the east (about 91° true). The model envelope clears the mapped road and river at this trial position. The actual footprint, ground datum and bearing remain unresolved."
   },
   "placementHash": "sha256:fc0c18befea753d1de90934116c930d96a3dadd54c858aade2c6f77ae2c41cf3",
   "status": "draft-south-facing-trial",
-  "notes": "The draft centers on the published scan coverage and faces approximately south, 173.7° true, following the best exterior panorama fit. The panorama pin differs from the archive center by about 167 m, and the interior panorama supports a different direction. The model envelope clears the mapped road and river at this trial position. The actual footprint, ground datum and bearing remain unresolved.",
+  "notes": "The draft centers on the published scan coverage. No open source records its bearing, so the front faces the nearest mapped road, OSM way 425244613, about 49 m to the east (about 91° true). The model envelope clears the mapped road and river at this trial position. The actual footprint, ground datum and bearing remain unresolved. Commercial imagery references were removed on 2026-12-15; the Street View panorama fits were dropped, the draft turned from about 174° to 91° true to face the nearest mapped road, and the panorama-only interior paint and posts were removed.",
   "mapSource": "https://build.protomaps.com/20261115.pmtiles",
   "attribution": "© OpenStreetMap contributors;Protomaps basemap",
   "license": "ODbL-1.0",
@@ -189,22 +189,6 @@
       ],
       "headingRadians": 1.5956051315746904,
       "terrainDatumMeters": 331.612,
-      "aerialTiles": [
-        {
-          "provider": "Google satellite imagery",
-          "x": 537537,
-          "y": 501624,
-          "z": 20,
-          "sha256": "sha256:348fbf9edd7349be83efc944cd6295511518f45027b61fc3b7eaf9e396243b0e"
-        },
-        {
-          "provider": "Google satellite imagery",
-          "x": 537538,
-          "y": 501624,
-          "z": 20,
-          "sha256": "sha256:1f69e2c0f7dac82f3b516328312f7d740872632bda4be8b9279c0c613be79d02"
-        }
-      ],
       "closeupHash": "sha256:5aba1fb11bb09c23264be6b73474535f17eea72a773b55d68cf130efaa112798",
       "roadsRetained": 6,
       "buildingsRetained": 8,
@@ -318,7 +302,7 @@
           "sha256": "sha256:fae570e3269e3e2552904656867bcd228d221a79a5392e9ee211c0e49f04129d"
         }
       ],
-      "notes": "The aerial scan bounds center 63 m northeast of the registered draft. The roof cannot be traced through adjoining canopy and shadows. With the draft bearing retained, raw terrain is 0.81 m above the model floor at the right-side probe. A signed roof axis and a measured foundation profile remain open.",
+      "notes": "The aerial scan bounds center 63 m northeast of the registered draft. With the draft bearing retained, raw terrain is 0.81 m above the model floor at the right-side probe. A signed roof axis and a measured foundation profile remain open.",
       "basis": "The bounds are publisher-supplied approximate rectangles. The data is cataloged without geographic registration. This trial uses the aerial bounds center and the existing provisional bearing."
     },
     "eastFacingDraft": {
@@ -716,29 +700,6 @@
       }
     }
   ],
-  "interiorPanorama": {
-    "reference": "https://artsandculture.google.com/streetview/IAHtJvQAPXqLVA?sv_pid=CAISFkFGc0NtLWNuY29JQUFBUkdrZWFyLUE",
-    "camera": [
-      4.548570846289832,
-      7.756446797189807
-    ],
-    "archiveCenter": [
-      4.5491085,
-      7.757122
-    ],
-    "separationMeters": 95.7,
-    "sightline": {
-      "viewHeadingDegrees": 107.74,
-      "horizontalFieldOfViewDegrees": 86,
-      "pixelX": 184,
-      "approximateAzimuthDegrees": 77.2,
-      "interpretation": "Camera-to-grille ray from the indoor view. Its easterly sightline supports investigating the east-facing trial. The viewing ray alone does not determine the forecourt axis. The station coordinates disagree with the scan coverage."
-    },
-    "localReviewFrame": {
-      "camera": "painted-inner-room",
-      "hash": "sha256:fdfbd442ea29748721fac01006c15968896d3723a72094401918bb3f1295d8a1"
-    }
-  },
   "elephantWing": {
     "source": "https://artsandculture.google.com/story/NQURHd6Wqbgz_A",
     "photos": [
@@ -1911,47 +1872,6 @@
         }
       }
     ]
-  },
-  "exteriorPanorama": {
-    "story": "https://artsandculture.google.com/story/ZAUBPwpovR_cfQ",
-    "reference": "https://artsandculture.google.com/streetview?sv_pid=CAoSF0NJSE0wb2dLRUlDQWdJRHFoYmZEOWdF&sv_h=4.88395049776828&sv_p=11.812893285272793",
-    "cameraCoordinate": [
-      4.5480716,
-      7.7560256
-    ],
-    "distanceFromArchiveCenterMeters": 167.3,
-    "roofTipSolves": [
-      {
-        "feature": "Left gable ridge under cap",
-        "headingDegrees": 0,
-        "pitchDegrees": 32,
-        "pixel": [
-          529,
-          235
-        ]
-      },
-      {
-        "feature": "Middle gable ridge under cap",
-        "headingDegrees": 68,
-        "pitchDegrees": 2,
-        "pixel": [
-          666,
-          144
-        ]
-      }
-    ],
-    "viewportPixels": [
-      1251,
-      657
-    ],
-    "interpretation": "On the panorama compass the left and middle roofs lie from north-northwest toward east-northeast. Their roof run and the photographed forecourt support a southerly direction. Earlier trials faced east and west.",
-    "estimatedForwardBearingDegrees": 173.7,
-    "sensitivityRangeDegrees": [
-      167.9,
-      179.4
-    ],
-    "sensitivityBasis": "Ray-to-roof-height estimate from two manually picked ridge tips. Varies reconstructed ridge heights, assumed camera height and effective field of view. The range describes the test parameters, with camera north registration and actual roof dimensions uncertain.",
-    "sculpture": "The upturned forearms converge on two stacked closed fists with weathered finger bands. The closely spaced hollow arms stand out in front of the left-gable relief."
   },
   "southFacingTrial": {
     "anchor": [

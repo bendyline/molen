@@ -18,6 +18,10 @@
 // larger ones unzipped; see `hostPacks` in @bendyline/molen-pack/node). The archives are gigabytes;
 // GitHub Pages publishes at most 1 GB. Publish `_a` for a release before deploying its site.
 //
+// Every build it stages carries THIRD-PARTY-NOTICES.txt, the licence texts of the packages its
+// scripts bundle (examples/shared/third-party-notices.mjs): the site's own at the root, and each
+// sample's beside its index.html. A build without one is not staged.
+//
 // VitePress never sees these directories: they are plain static files copied in after it finishes,
 // so it builds no route, search entry or page for them. `.vitepress/config.mts` keeps root-relative
 // links to them out of its client-side router.
@@ -29,6 +33,7 @@
 // fails the step instead of publishing a partial gallery.
 import { access, cp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
+import { NOTICES_FILE } from '../../examples/shared/third-party-notices.mjs';
 import { stageModelLibrary } from './model-library.mjs';
 import { repoRoot, siteDir } from './packages.mjs';
 import { stageContentPacks } from './stage-content-packs.mjs';
@@ -75,6 +80,11 @@ async function main() {
 
   if (!(await exists(join(outDir, 'index.html')))) {
     errors.push(`${rel(outDir)}/index.html is missing — run \`vitepress build\` first.`);
+  } else if (!(await exists(join(outDir, NOTICES_FILE)))) {
+    errors.push(
+      `${rel(outDir)}/${NOTICES_FILE} is missing — .vitepress/config.mts must keep ` +
+        `thirdPartyNotices() among its Vite plugins.`,
+    );
   }
   // A page or public file at /play, /packs or /models would be overwritten by the staged copy.
   for (const name of ['play', 'packs', 'models']) {
@@ -111,6 +121,14 @@ async function main() {
         `examples/${dir}/dist/index.html is missing — build it: pnpm --filter ${name} build`,
       );
       continue;
+    }
+    // The licence texts of the packages the sample bundles travel with it (see
+    // examples/shared/third-party-notices.mjs).
+    if (!(await exists(join(dist, NOTICES_FILE)))) {
+      errors.push(
+        `examples/${dir}/dist/${NOTICES_FILE} is missing — add thirdPartyNotices() to ` +
+          `examples/${dir}/vite.config (its page and worker plugins) and rebuild.`,
+      );
     }
     // Under /play/<id>/ a root-absolute asset URL resolves to molen.dev/assets/… and 404s.
     const entries = new Set();

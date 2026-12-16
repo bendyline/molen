@@ -5,5 +5,5 @@ export default defineConfig({
   format: 'esm',
   dts: true,
   clean: true,
-  external: ['three', '@bendyline/molen-client'],
+  deps: { neverBundle: ['three', '@bendyline/molen-client'] },
 });

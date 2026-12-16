@@ -1,5 +1,4 @@
 import {
-  beam,
   loft,
   normalFor,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
@@ -14,7 +13,7 @@ export const surfaces = {
   supports: { slot: 'trim', graph: 'metal_painted', roughness: 0.85 },
 };
 const paint = Object.fromEntries(
-  Object.entries({ stone: 'afa48b', top: 'a9a595', shelter: 'b7b9b0', supports: '646963' }).map(
+  Object.entries({ stone: 'b8b0a0', top: 'b0aa9c', shelter: 'b7b9b0', supports: '646963' }).map(
     ([k, v]) => [k, rgb(v)],
   ),
 );
@@ -43,27 +42,24 @@ function quad(out, slot, a, b, c, d, color, n) {
     out.addTriangle(slot, '', points, normalFor(...points), null, color);
   }
 }
-// Low wall traces in the registered aerial. Open wall ends and the eastern enclosure stay distinct.
+// Generic layout: no plan or open photograph records the rooms. Low walls follow the mapped
+// outline inset by 7% and split it into four rooms along and two across, with doorway gaps.
 const walls = [
-  [[0.075, 0.87], [0.89, 0.89], 0.64, 0.88],
-  [[0.062, 0.18], [0.08, 0.87], 0.59, 0.79],
-  [[0.091, 0.061], [0.91, 0.075], 0.65, 0.7],
-  [[0.92, 0.12], [0.92, 0.42], 0.54, 0.72],
-  [[0.92, 0.52], [0.92, 0.83], 0.57, 0.68],
-  [[0.25, 0.24], [0.26, 0.61], 0.46, 0.73],
-  [[0.26, 0.69], [0.26, 0.87], 0.43, 0.6],
-  [[0.445, 0.079], [0.45, 0.43], 0.52, 0.86],
-  [[0.45, 0.51], [0.45, 0.86], 0.5, 0.63],
-  [[0.605, 0.085], [0.6, 0.43], 0.59, 0.96],
-  [[0.6, 0.53], [0.59, 0.89], 0.58, 0.86],
-  [[0.775, 0.09], [0.77, 0.49], 0.5, 0.71],
-  [[0.77, 0.61], [0.77, 0.89], 0.47, 0.68],
-  [[0.095, 0.46], [0.35, 0.45], 0.48, 0.68],
-  [[0.39, 0.46], [0.59, 0.46], 0.5, 0.73],
-  [[0.61, 0.5], [0.76, 0.5], 0.46, 0.69],
-  [[0.78, 0.53], [0.91, 0.53], 0.49, 0.73],
-  [[0.49, 0.7], [0.59, 0.7], 0.44, 0.5],
-  [[0.12, 0.71], [0.25, 0.71], 0.46, 0.56],
+  [[0.07, 0.07], [0.93, 0.07], 0.6, 0.75],
+  [[0.93, 0.07], [0.93, 0.93], 0.6, 0.75],
+  [[0.93, 0.93], [0.07, 0.93], 0.6, 0.75],
+  [[0.07, 0.93], [0.07, 0.07], 0.6, 0.75],
+  [[0.285, 0.07], [0.285, 0.46], 0.5, 0.6],
+  [[0.5, 0.07], [0.5, 0.46], 0.5, 0.6],
+  [[0.715, 0.07], [0.715, 0.46], 0.5, 0.6],
+  [[0.285, 0.54], [0.285, 0.93], 0.5, 0.6],
+  [[0.5, 0.54], [0.5, 0.93], 0.5, 0.6],
+  [[0.715, 0.54], [0.715, 0.93], 0.5, 0.6],
+  [[0.07, 0.5], [0.15, 0.5], 0.5, 0.6],
+  [[0.22, 0.5], [0.365, 0.5], 0.5, 0.6],
+  [[0.435, 0.5], [0.58, 0.5], 0.5, 0.6],
+  [[0.65, 0.5], [0.795, 0.5], 0.5, 0.6],
+  [[0.865, 0.5], [0.93, 0.5], 0.5, 0.6],
 ];
 function wall(out, [a, b, width, height], tier, index) {
   const p = point(a),
@@ -148,64 +144,10 @@ function copingStone(out, [x, z], y, dx, dz, length, width, rise, color, index) 
   loft(out, 'blocks', [ring(0, 1), ring(rise, 0.79)], color);
 }
 
-function cover(out, [u0, v0, u1, v1], tier) {
-  const corners = [
-    [u0, v0],
-    [u1, v0],
-    [u1, v1],
-    [u0, v1],
-  ].map(point);
-  const high = Math.max(...corners.map(terrain)) + 1.96;
-  const ridgeA = point([(u0 + u1) / 2, v0]),
-    ridgeB = point([(u0 + u1) / 2, v1]);
-  const roof = (i) => atY(corners[i], high);
-  const a = atY(ridgeA, high + 0.24),
-    b = atY(ridgeB, high + 0.24);
-  quad(out, 'shelter', roof(0), a, b, roof(3), paint.shelter, true);
-  quad(out, 'shelter', a, roof(1), roof(2), b, paint.shelter, true);
-  if (tier > 0) {
-    const below = ([x, y, z]) => [x, y - 0.044, z];
-    const shadeRoof = shade(paint.shelter, 0.83);
-    quad(out, 'shelter', below(roof(3)), below(b), below(a), below(roof(0)), shadeRoof);
-    quad(out, 'shelter', below(b), below(roof(2)), below(roof(1)), below(a), shadeRoof);
-    const edge = [roof(0), a, roof(1), roof(2), b, roof(3)];
-    for (let i = 0; i < edge.length; i++) {
-      const next = edge[(i + 1) % edge.length];
-      quad(out, 'shelter', edge[i], below(edge[i]), below(next), next, shadeRoof);
-    }
-  }
-  if (tier > 0) {
-    for (const p of corners)
-      beam(
-        out,
-        'supports',
-        atY(p, terrain(p) - 0.07),
-        atY(p, high - 0.017),
-        0.085,
-        0.085,
-        paint.supports,
-      );
-  }
-  if (tier > 1) {
-    beam(out, 'supports', roof(0), roof(3), 0.085, 0.11, paint.supports);
-    beam(out, 'supports', roof(1), roof(2), 0.085, 0.11, paint.supports);
-    for (const [g, h, r] of [
-      [0, 1, a],
-      [3, 2, b],
-    ]) {
-      beam(out, 'supports', roof(g), r, 0.071, 0.085, paint.supports);
-      beam(out, 'supports', r, roof(h), 0.071, 0.085, paint.supports);
-      beam(out, 'supports', roof(g), roof(h), 0.071, 0.085, paint.supports);
-    }
-    beam(out, 'supports', a, b, 0.062, 0.077, paint.supports);
-  }
-}
 function model(out, tier) {
   walls.forEach((w, i) => {
     if (tier > 0 || i < 9) wall(out, w, tier, i);
   });
-  cover(out, [0.076, 0.072, 0.285, 0.24], tier);
-  cover(out, [0.75, 0.42, 0.966, 0.49], tier);
 }
 export const buildSkyline = (out) => model(out, 0);
 export const buildDistrict = (out) => model(out, 1);

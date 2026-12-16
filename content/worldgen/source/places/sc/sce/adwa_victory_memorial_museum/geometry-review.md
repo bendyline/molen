@@ -20,3 +20,5 @@ The shared surface references were verified on the imported master and the distr
 The published Adwa 00KM museum point is from Wikidata Q127326754. The municipal and architect accounts place the project on Churchill Avenue across from City Hall and near Menelik II Square. The draft heading uses the approximate bearing to the mapped municipal building. The exact footprint and photographed red portico angle are unresolved. Cross-check the point against the civic forecourt and nearby street context before activation.
 
 The Terrarium tile yields 2457.13 m at the provisional coordinate. This reading applies to the draft point. Exact parcel identity, grade contacts and native review remain open.
+
+Commercial imagery references were removed on 2026-12-15. The plan, anchor and heading were re-derived from OSM relation 20780702; the counts, hashes and preview above record the earlier layout.

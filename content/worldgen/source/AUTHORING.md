@@ -56,7 +56,8 @@ counts only current, verified completions and retains each candidate's original 
    roofs and distinctive accents against the daylight references at the same time. For older
    previews with a visible mismatch, use the
    [focused color comparison](../../ASSET-PACKS.md#fast-authoring-loop). Correct location, compass
-   orientation and elevation datum require their own evidence. A flat test terrain capture
+   orientation and elevation datum require their own evidence, from open sources only: never
+   commercial map imagery (see [Commercial map imagery](../../ASSET-PACKS.md#commercial-map-imagery)). A flat test terrain capture
    verifies transforms, not real terrain or tides.
 5. Regenerate the source and authoring indexes, readiness ledger and galleries. The commands are
    listed below. `pnpm source:check` checks the source bundles and authoring index. Refresh the

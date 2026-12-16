@@ -54,6 +54,10 @@ export const surfaces = {
     metallic: 0,
   },
 };
+// Roof edge: least-squares fit of the ring superellipse to the main outer ring of OSM relation
+// 2339171. The outer wall stands a generic 3 m inside it.
+const [CX, CZ] = [143.8, 118.6];
+const [WX, WZ] = [CX - 3, CZ - 3];
 const gray = [0.57, 0.56, 0.52];
 const dim = [0.36, 0.38, 0.38];
 const white = [0.81, 0.82, 0.76];
@@ -87,16 +91,21 @@ function face(out, slot, points, color) {
 function stadiumWalls(out, detail) {
   const n = { master: 76, district: 36, skyline: 12 }[detail];
   const R = (y, x, z) => ring(n, y, x, z);
-  loft(out, 'base', [R(-3.2, 130, 112.6), R(0.75, 130, 112.6), R(0.75, 126.1, 109.0)], dim, {
+  loft(out, 'base', [R(-3.2, WX, WZ), R(0.75, WX, WZ), R(0.75, WX - 3.9, WZ - 3.6)], dim, {
     cap: false,
   });
-  loft(out, 'concrete', [R(0.72, 126.6, 109), R(7.4, 127.9, 109.8), R(22.3, 126.3, 109)], gray, {
-    cap: false,
-  });
+  loft(
+    out,
+    'concrete',
+    [R(0.72, WX - 3.4, WZ - 3.6), R(7.4, WX - 2.1, WZ - 2.8), R(22.3, WX - 3.7, WZ - 3.6)],
+    gray,
+    { cap: false },
+  );
   if (detail === 'skyline') return;
+  const end = WX - 9;
   for (const sign of [-1, 1]) {
-    box(out, 'concrete', [sign * 121 - 8.2, 0.62, -41], [sign * 121 + 8.2, 16.2, 42.2], gray);
-    box(out, 'roof', [sign * 121 - 8.62, 16.14, -41.32], [sign * 121 + 8.62, 16.65, 42.52], white);
+    box(out, 'concrete', [sign * end - 8.2, 0.62, -41], [sign * end + 8.2, 16.2, 42.2], gray);
+    box(out, 'roof', [sign * end - 8.62, 16.14, -41.32], [sign * end + 8.62, 16.65, 42.52], white);
   }
   for (let i = 0; i < n; i++) {
     const a = (-2 * Math.PI * i) / n,
@@ -105,10 +114,10 @@ function stadiumWalls(out, detail) {
       out,
       'shade',
       [
-        p(a, 1.27, 127.1, 109.34),
-        p(a - d, 1.27, 127.1, 109.34),
-        p(a - d, 6.65, 128.02, 109.92),
-        p(a, 6.65, 128.02, 109.92),
+        p(a, 1.27, WX - 2.9, WZ - 3.26),
+        p(a - d, 1.27, WX - 2.9, WZ - 3.26),
+        p(a - d, 6.65, WX - 1.98, WZ - 2.68),
+        p(a, 6.65, WX - 1.98, WZ - 2.68),
       ],
       dim,
     );
@@ -117,10 +126,10 @@ function stadiumWalls(out, detail) {
         out,
         'shade',
         [
-          p(a, 9.1, 127.88, 109.84),
-          p(a - d, 9.1, 127.88, 109.84),
-          p(a - d, 13.7, 127.41, 109.66),
-          p(a, 13.7, 127.41, 109.66),
+          p(a, 9.1, WX - 2.12, WZ - 2.76),
+          p(a - d, 9.1, WX - 2.12, WZ - 2.76),
+          p(a - d, 13.7, WX - 2.59, WZ - 2.94),
+          p(a, 13.7, WX - 2.59, WZ - 2.94),
         ],
         dim,
       );
@@ -129,12 +138,14 @@ function stadiumWalls(out, detail) {
 
 function concourseRamps(out, detail) {
   const n = { master: 28, district: 14, skyline: 6 }[detail];
+  // Ellipses inscribed in the bounding boxes of OSM building:part relations 11385223, 11385221
+  // and 11385220. Each deck spans its part's mapped attachment chord at the bowl.
   const entries = [
-    [52.3, -132.2, 15.3, 13.9],
-    [-48.7, -131.1, 15.8, 14.5],
-    [1.9, 135.7, 29.7, 13.4],
+    [52.3, -132.5, 20.7, 18.4, 33.8, 65.1],
+    [-48.65, -131.45, 20.75, 17.15, -63.8, -30.8],
+    [1.65, 139.7, 33.65, 21.0, -31.8, 33.9],
   ];
-  for (const [x, z, rx, rz] of entries) {
+  for (const [x, z, rx, rz, x0, x1] of entries) {
     const edge = (y, f) => ring(n, y, rx * f, rz * f, 1).map(([u, v, w]) => [x + u, v, z + w]);
     loft(out, 'base', [edge(-2.0, 0.97), edge(0.125, 1), edge(13.8, 1)], gray, { cap: false });
     loft(out, 'roof', [edge(14.25, 1.01), edge(14.21, 0.44)], white, { cap: false });
@@ -145,8 +156,8 @@ function concourseRamps(out, detail) {
       box(
         out,
         'concrete',
-        [x - 8.4, 8.1, Math.min(z, side * 105)],
-        [x + 8.4, 13.4, Math.max(z, side * 105)],
+        [x0, 8.1, Math.min(z, side * 105)],
+        [x1, 13.4, Math.max(z, side * 105)],
         gray,
       );
     }
@@ -155,18 +166,23 @@ function concourseRamps(out, detail) {
 
 function westEntrance(out, detail) {
   if (detail !== 'master') return;
-  const steps = 21;
+  // Landing on OSM building:part relation 11385222 (half-width 15.2 m, outer edge z -143.6);
+  // a generic 20-tread stair of 0.6 m goings descends outward from it.
+  const half = 15.2;
+  const edge = -143.6;
+  const steps = 20;
   for (let i = 0; i < steps; i++) {
     const t = i / (steps - 1);
-    const halfWidth = 25.2 - 5.25 * t;
-    const z = -155.25 + i * 1.14;
-    box(out, 'base', [-halfWidth, 0.7, z], [halfWidth, 3.15 + 3.05 * t, z + 1.15], gray);
+    const z = edge - 0.6 * (steps - i);
+    box(out, 'base', [-half, 0.7, z], [half, 3.15 + 3.05 * t, z + 0.61], gray);
   }
-  box(out, 'base', [-19.95, 3.1, -131.3], [19.95, 6.2, -108.4], gray);
-  box(out, 'shade', [-19.25, 6.19, -113.2], [19.25, 11.65, -111.8], dim);
-  box(out, 'roof', [-22, 11.45, -120.4], [22, 12.08, -108.3], white);
-  for (const x of [-17.7, -13.25, -8.85, -4.45, 0, 4.45, 8.85, 13.25, 17.7]) {
-    box(out, 'steel', [x - 0.105, 6.21, -113.42], [x + 0.105, 11.48, -112.81], white);
+  box(out, 'base', [-half, 3.1, edge], [half, 6.2, -(WZ - 4.2)], gray);
+  box(out, 'shade', [-(half - 0.7), 6.19, -(WZ + 0.6)], [half - 0.7, 11.65, -(WZ - 0.8)], dim);
+  box(out, 'roof', [-(half + 2.05), 11.45, -(WZ + 7.8)], [half + 2.05, 12.08, -(WZ - 4.3)], white);
+  const mullions = half - 0.7 - 1.55;
+  for (let i = 0; i < 9; i++) {
+    const x = -mullions + (2 * mullions * i) / 8;
+    box(out, 'steel', [x - 0.105, 6.21, -(WZ + 0.82)], [x + 0.105, 11.48, -(WZ + 0.21)], white);
   }
 }
 
@@ -174,9 +190,10 @@ function canopy(out, detail) {
   const n = { master: 72, district: 36, skyline: 14 }[detail];
   const y = (a) => 29.5 + 9.15 * Math.abs(Math.sin(a));
   const profile = [
-    ring(n, (a) => y(a) - 4.65, 133.5, 114.6),
-    ring(n, y, 125.0, 106.2),
-    ring(n, (a) => y(a) - 1.39, 98.6, 67.4),
+    ring(n, (a) => y(a) - 4.65, CX, CZ),
+    ring(n, y, CX - 8, CZ - 8),
+    // Inner edge over the front row of the lower seating tier.
+    ring(n, (a) => y(a) - 1.39, 91.4, 51.4),
   ];
   loft(out, 'roof', profile, white, { cap: false });
   const bottom = profile.map((row) => row.map(([x, y, z]) => [x, y - 0.58, z])).reverse();
@@ -236,7 +253,8 @@ function seats(out, detail) {
   const upper = detail === 'master' ? 8 : detail === 'district' ? 4 : 1;
   for (const [rows, start, dx, dz, base, rise] of [
     [lower, [91.4, 51.4], 15.3, 21.6, 1.35, 13.65],
-    [upper, [109.3, 74.2], 15.45, 31.2, 16.8, 15.2],
+    // The upper tier runs out to the inner face of the outer wall.
+    [upper, [109.3, 74.2], WX - 3.9 - 109.3, WZ - 3.6 - 74.2, 16.8, 15.2],
   ]) {
     for (let i = 0; i < rows; i++) {
       const a = i / rows,

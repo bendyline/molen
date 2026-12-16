@@ -268,7 +268,11 @@ function exonarthex(out, mesh, level) {
     const f = wallFace(...edge.map((i) => narthex[i]));
     fbox(out, 'rubble', f, 0, f.length, floor - 0.33, y, -0.6, 0, rubble);
   }
-  const shift = ([x, z]) => [x - 2.3, z];
+  // The inner wall stands on the katholikon's mapped west arm face, inside the narthex's east edge.
+  const [ax, az] = site.axis;
+  const westFace = Math.min(...outline.map(([x, z]) => x * ax + z * az));
+  const inset = narthex[1][0] * ax + narthex[1][1] * az - westFace;
+  const shift = ([x, z]) => [x - inset * ax, z - inset * az];
   const back = wallFace(shift(narthex[1]), shift(narthex[2]));
   fbox(out, 'stone', back, 0, back.length, floor - 0.32, y, -0.52, 0, cloisonne);
   opening(out, back, back.length * 0.48, floor + 0.18, 2.45, 3.73, {
@@ -279,9 +283,16 @@ function exonarthex(out, mesh, level) {
     d: 0.051,
   });
   extrude(mesh, 'cut', narthex, floor - 0.32, floor + 0.12, limestone, { topColor: terrace });
-  const lid = narthex.map(([x, z]) => [-5.16 + (x + 5.16) * 0.977, 8.34 + (z - 8.34) * 0.977]);
+  const [mx, mz] = narthex.reduce((a, [x, z]) => [a[0] + x / 4, a[1] + z / 4], [0, 0]);
+  const lid = narthex.map(([x, z]) => [mx + (x - mx) * 0.977, mz + (z - mz) * 0.977]);
   extrude(mesh, 'cut', lid, y - 0.28, y, limestone, { topSlot: 'tile', topColor: tile });
-  roof(out, [-7.68, 2.05], [-8.15, 14.76], 6.77, y - 0.31, floor + 8.5);
+  // The open exonarthex is the outer half of the narthex depth west of the inner wall.
+  const porch = (narthex[1][0] * ax + narthex[1][1] * az - inset - narthex[0][0] * ax - narthex[0][1] * az) / 2;
+  const ridge = (p, end) => [
+    p[0] + (porch / 2) * ax - end * 0.5 * az,
+    p[1] + (porch / 2) * az + end * 0.5 * ax,
+  ];
+  roof(out, ridge(narthex[0], 1), ridge(narthex[3], -1), porch, y - 0.31, floor + 8.5);
   fbox(out, 'cut', west, -0.05, end + 0.05, y - 0.12, y + 0.06, -0.93, 0.1, limestone);
   for (const [a, b, h] of [
     [0, 1.51, 0.74],

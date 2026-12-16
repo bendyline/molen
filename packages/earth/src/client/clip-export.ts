@@ -25,8 +25,9 @@
  * pass of its own: the span heard frame by frame through the view's own sound rules from a little
  * before it (so engines already running are heard from the first sample), mixed offline.
  *
- * `overlay` draws over each frame after it is copied out (a credit line, a title), in the
- * output's pixels.
+ * `credits` burns the view's data credits (`EarthView.credits`) into a corner of every frame, so a
+ * published video carries the attribution the map data asks for; `overlay` then draws over each
+ * frame after it is copied out (a title, a watermark), in the output's pixels.
  *
  * Related: clip-playback.ts (the playback and its offline hooks), replay-camera.ts (cameras),
  * earth-view.ts (the hooks' view side), @bendyline/molen-client/video (the encoder).
@@ -34,6 +35,7 @@
 
 import { renderAudioTimeline } from '@bendyline/molen-client/audio';
 import type { VideoAudioSource, VideoFrameSource } from '@bendyline/molen-client/video';
+import { drawEarthCredits, type EarthCredit } from './attribution';
 import type {
   EarthPlayback,
   EarthPlaybackCamera,
@@ -96,7 +98,14 @@ export interface EarthClipVideoOptions {
   audio?: boolean;
   /** Seconds of sound before the span mixed in and cut, so what sounds at its start is heard (1.5). */
   audioLeadSeconds?: number;
-  /** Draw over each frame, in output pixels, after it is copied out. */
+  /**
+   * Burn the view's data credits (`EarthView.credits`: OpenStreetMap, the terrain and land-cover
+   * sources) into the bottom-right corner of every frame (default false). The licences behind
+   * them (ODbL, CC BY) ask for the credit to travel with the picture: turn it on for a video that
+   * is shared. Drawn before `overlay`.
+   */
+  credits?: boolean;
+  /** Draw over each frame, in output pixels, after it is copied out (after `credits`). */
   overlay?: (
     context: EarthClipFrameContext,
     frame: { index: number; time: number; width: number; height: number },
@@ -123,6 +132,8 @@ export interface EarthClipVideoSource extends VideoFrameSource {
 /** Whatever has a playback: an `EarthView` mounted with `playback`. */
 interface PlaybackHost {
   readonly playback: EarthPlayback | undefined;
+  /** The view's data credits, drawn into the frames with `credits: true`. */
+  readonly credits?: readonly EarthCredit[];
 }
 
 /** The readiness counters that are not yet zero, as a set's key. */
@@ -336,6 +347,7 @@ export function createClipVideoSource(
       // In the same task as the draw: the view's drawing buffer is not kept past it.
       context.clearRect(0, 0, width, height);
       context.drawImage(offline.canvas, 0, 0, width, height);
+      if (options.credits === true) drawEarthCredits(context, view.credits ?? [], width, height);
       options.overlay?.(context, { index, time: t, width, height });
       return output;
     },

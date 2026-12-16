@@ -156,8 +156,10 @@ function profile(z) {
     [b, hi] = ribbonSection[j];
   return mix(lo, hi, (z - a) / (b - a));
 }
-const leftAt = (z) => -179.4 + (z + 167) * 0.012;
-const rightAt = (z) => -85.25 + (z + 167) * 0.011;
+// The silver ribbon fills the gap between the two mapped roof gardens: its edges are straight-line
+// fits to the east edge of OSM way 582138512 and the west edge of OSM way 1016020304.
+const leftAt = (z) => -183.363 + (z + 167) * 0.03804;
+const rightAt = (z) => -98.094 + (z + 167) * 0.03791;
 function roofPoint(x, z) {
   const u = (x - leftAt(z)) / (rightAt(z) - leftAt(z));
   return [x, profile(z) + 8.15 * Math.sin(Math.PI * Math.max(0, Math.min(1, u))), z];
@@ -419,14 +421,16 @@ function grove(out, x, z, r, h, color) {
 function gardens(sink, detail) {
   const out = withFootprintCaps(sink);
   for (const [i, bed] of gardenBeds.entries()) {
-    extrude(out, 'grove', bed, terraceY - 0.05, terraceY + 0.26, i ? gardenMid : turf);
-    if (!detail.tier) continue;
     const xs = bed.map((p) => p[0]),
       zs = bed.map((p) => p[1]),
       x0 = Math.min(...xs),
       x1 = Math.max(...xs);
     const z0 = Math.min(...zs),
       z1 = Math.max(...zs);
+    // The skyline level uses each mapped garden's bounding rectangle to stay within budget.
+    const shape = detail.tier ? bed : rect(x0, z0, x1, z1);
+    extrude(out, 'grove', shape, terraceY - 0.05, terraceY + 0.26, i ? gardenMid : turf);
+    if (!detail.tier) continue;
     const shrubRows = detail.tier === 1 ? 3 : 6;
     for (let t = 0; t < shrubRows; t++) {
       for (const [i, [fraction, size]] of [
@@ -450,35 +454,19 @@ function gardens(sink, detail) {
     }
   }
   if (detail.tier > 0) {
-    const promenades = [
-      [
-        [-253, -117],
-        [-228, -106],
-        [-213, -95],
-        [-194, -82],
-        [-190, -66],
-        [-201, -50],
-        [-221, -37],
-        [-239, -21],
-        [-235, -2],
-        [-220, 16],
-        [-199, 28],
-        [-182, 24],
-      ],
-      [
-        [-65, -126],
-        [-43, -108],
-        [-16, -112],
-        [11, -101],
-        [25, -86],
-        [30, -66],
-        [44, -45],
-        [41, -19],
-        [24, -1],
-        [20, 22],
-        [35, 30],
-      ],
-    ];
+    // Generic garden layout: per mapped garden, one straight path along its length at 20% of its
+    // width east of centre, and one oval pond 15% of its width west of centre.
+    const promenades = gardenBeds.map((bed) => {
+      const xs = bed.map((p) => p[0]),
+        zs = bed.map((p) => p[1]);
+      const x = mix(Math.min(...xs), Math.max(...xs), 0.7),
+        z0 = Math.min(...zs),
+        z1 = Math.max(...zs);
+      return [
+        [x, mix(z0, z1, 0.1)],
+        [x, mix(z0, z1, 0.9)],
+      ];
+    });
     for (const route of promenades) {
       const edges = route.map(([x, z], i) => {
         const a = route[Math.max(0, i - 1)],
@@ -497,11 +485,18 @@ function gardens(sink, detail) {
         face(out, 'deck', [a, b, d, c], up, pathColor);
       }
     }
-    const feature = [
-      [-218, -31, 19, 11],
-      [-56, -49, 13, 10],
-      [22, -24, 18, 10],
-    ];
+    const feature = gardenBeds.map((bed) => {
+      const xs = bed.map((p) => p[0]),
+        zs = bed.map((p) => p[1]);
+      const w = Math.max(...xs) - Math.min(...xs),
+        l = Math.max(...zs) - Math.min(...zs);
+      return [
+        mix(Math.min(...xs), Math.max(...xs), 0.35),
+        mix(Math.min(...zs), Math.max(...zs), 0.5),
+        0.12 * w,
+        0.06 * l,
+      ];
+    });
     for (const [x, z, a, b] of feature) {
       const ring = Array.from({ length: 12 }, (_, i) => [
         x + a * Math.cos((i * Math.PI) / 6),

@@ -1,6 +1,6 @@
 # Estádio 11 de Novembro geometry review
 
-The retained national stadium has a continuous curved shell, red and pale gold side panels, dark steel ribs and horizontal pale slats at the two rounded ends. The public apron feeds the east and west entry bays. The open football pitch and running track sit below the apron and the two seating tiers. The reconstruction follows the completed rehabilitation photographs, the aerial and the outer and inner members of the OSM stadium relation.
+The retained national stadium has a continuous curved shell, red and pale gold side panels, dark steel ribs and horizontal pale slats at the two rounded ends. The public apron feeds the east and west entry bays. The open football pitch and running track sit below the apron and the two seating tiers. The reconstruction follows the completed rehabilitation photographs, the mapped OSM pitch axis and the outer and inner members of the OSM stadium relation. Commercial imagery references were removed on 2026-12-15; the heading turned 0.23 degrees to the long sides of the mapped OSM pitch.
 
 Five settled World Explorer views cover the stadium and district, eastern approach, southern slats, playing field and overhead alignment. The native mask removes the two existing stadium building fragments. The finished bowl and rooftop limits agree with the retained building ring. The new pavement fills the photographed lots and pedestrian routes within the existing venue circulation, with the ring road and independent neighboring structures visible.
 

@@ -78,21 +78,11 @@ const rect = (l, r, n, s) => [
   [r, s],
   [l, s],
 ];
-const skylights = [
-  [-2.7, -4.67],
-  [0, -4.67],
-  [2.7, -4.67],
-  [-2.7, -2.24],
-  [0, -2.24],
-  [2.7, -2.24],
-  [-2.7, 0.18],
-  [0, 0.18],
-  [2.7, 0.18],
-  [-1.35, 2.63],
-  [1.35, 2.63],
-  [-1.32, 5.0],
-  [1.32, 5.0],
-].map(([x, z]) => rect(x - 0.56, x + 0.56, z - 0.47, z + 0.47));
+// Generic skylight grid: three columns at the quarter points of the mapped roof width and four
+// evenly spaced rows over its rectangular part; 1.2 by 0.8 m panels.
+const skylights = [0, 1, 2, 3]
+  .flatMap((k) => [-3.09, 0, 3.09].map((x) => [x, -7.59 + 3.0 * (k + 0.5)]))
+  .map(([x, z]) => rect(x - 0.6, x + 0.6, z - 0.4, z + 0.4));
 
 function cap(out, slot, loops, heights, tone, normal = up) {
   const points = loops.flat();

@@ -8,7 +8,7 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Taipei Story House](https://qualla.com/taipei-story-house/)
 
-Current entrance construction uses exact native photographer PD-self2017original after Qualla-first44paths; first same-creator revision695073380/sole native upload/exacttimestamp/bytes bound. Four turned columns/low moulded bases/diagonal Ionic scroll capitals and curved porch/ceiling craft built. Earlier attribution/private/aerial controls excluded. Full fixed Tudor house/steep roofs/turret/verandas/rear brick return retained pending broader fidelity evidence. Dimensions, profiles, scroll pitch, ceiling geometry and present condition are medium-fi estimates, not measured elevations.
+Current entrance construction uses exact native photographer PD-self2017original after Qualla-first44paths; first same-creator revision695073380/sole native upload/exacttimestamp/bytes bound. Four turned columns/low moulded bases/diagonal Ionic scroll capitals and curved porch/ceiling craft built. Earlier attribution/private controls excluded. Full fixed Tudor house/steep roofs/turret/verandas/rear brick return retained pending broader fidelity evidence. Dimensions, profiles, scroll pitch, ceiling geometry and present condition are medium-fi estimates, not measured elevations.
 
 Only the historic villa and its own entrance balcony/steps and rear brick return are included. Detached cafe, park structures, modern glazed access enclosure, signage, interiors and trees excluded.
 

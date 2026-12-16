@@ -474,6 +474,7 @@ async function main(): Promise<void> {
           width: settings.width,
           height: settings.height,
           fps: 30,
+          credits: settings.credits,
         });
         try {
           const result = await exportVideo(source, {

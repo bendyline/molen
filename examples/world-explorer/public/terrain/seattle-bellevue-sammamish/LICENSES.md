@@ -6,6 +6,8 @@ The repository root [NOTICE](../../../../../NOTICE.md) carries the full inventor
 
 - **Elevation** (`elevation.pmtiles`): Mapzen Terrain Tiles. United States 3DEP, GMTED2010, and
   SRTM terrain data courtesy of the U.S. Geological Survey.
+- **Additional elevation source**: NOAA ETOPO1; Global ETOPO1 terrain data, U.S. National Oceanic and Atmospheric Administration. US public domain. [Source terms](https://github.com/tilezen/joerd/blob/master/docs/attribution.md#etopo1).
+- **Additional elevation source**: Natural Resources Canada CDEM; Canada terrain data contains information licensed under the Open Government Licence – Canada. Open Government Licence – Canada. [Source terms](https://open.canada.ca/en/open-government-licence-canada).
 - **Roads, buildings, water, land use, earth and boundaries** (`world.pmtiles`):
   © OpenStreetMap contributors, distributed in the Protomaps Basemap under ODbL 1.0. ODbL is a
   share-alike license; a Derivative Database of these tiles must itself be offered under ODbL 1.0.

@@ -4,6 +4,6 @@ The northern Yad Vashem range follows its bent PMTiles footprint. The western se
 
 All four detail levels preserve the terrain and replace the one matching PMTiles building. Seven nearby structures, including the detached wing, and 65 transportation records stay visible as native context. Failure preserves the original building. Unloading releases model geometry. Five roof control points pass in each detail level.
 
-The assignment of exterior bays uses relative position in the overhead and exterior photographs. Roof heights, opening counts, roof equipment and the uphill facade remain approximate. This model covers the connected range. The detached study wing still needs its own exterior model.
+The assignment of exterior bays uses relative position in the exterior photographs and the mapped footprint. Roof heights, opening counts, roof equipment and the uphill facade remain approximate. This model covers the connected range. The detached study wing still needs its own exterior model. Commercial imagery references were removed on 2026-12-15.
 
 Six GLBs validated and 63 images were inspected. Skyline and district total 193,692 bytes. [Site preview](site-preview.png) · [QA record](qa.json)

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-placement-report@1",
   "assetId": "molen.worldgen.structure.mini_israel_opera_tower",
-  "inputHash": "sha256:91a98d426dab0e5ecb56a8aafca2777cab26f9850b4bc5d4b7695629f20d1320",
+  "inputHash": "sha256:cbc875c88f463e9e70fec1f33a3662a3a7a61c338f2d26edd05e5c120105001b",
   "sourceHash": "sha256:a2ce957f47dbeef725d8a1d22e6f325965e6a63afc427a52ff873c4dd38bc1b4",
   "runtimeHash": "sha256:dabdbc12e743a9070f3fa54ac721d5850d649ac02f5e9857ecc0017427af0575",
   "entry": {
@@ -9,28 +9,57 @@
     "title": "Mini Israel · Opera Tower exhibit",
     "asset": "molen.worldgen.structure.mini_israel_opera_tower",
     "anchor": [
-      34.9681238,
-      31.84233475
+      34.968179317,
+      31.842352716
     ],
-    "heading": 0.111,
+    "heading": 0.5602,
     "bounds": [
-      34.96809582738601,
-      31.842316737748106,
-      34.968142548321254,
-      31.842350081099827
+      34.96814835787011,
+      31.84232758909248,
+      34.968203337470996,
+      31.84237202496997
     ],
     "datum": "sea-level",
-    "elevation": 169.64,
+    "elevation": 170.078,
     "orientation": "fixed",
     "status": "draft",
     "minLevel": 16,
     "replaceFootprint": false,
-    "source": "https://virtualglobetrotting.com/map/mini-israel-tel-aviv/view/google/",
-    "note": "The 2012 panorama locates the Opera Tower roof and shows the visitor-facing side. The reconstructed pad clears mapped buildings and water, and it intersects the approximate neighboring Dizengoff Center podium. The platform boundary and current display remain unresolved."
+    "source": "https://www.openstreetmap.org/way/101775598",
+    "note": "Rule-based draft position of the miniature seen in 2003, 2007 and 2011 visitor photographs. OpenStreetMap does not map the exhibit; it is centred on the largest circle free of mapped footways, water, buildings and other exhibits in the lawn west of footway 101775598, with the visitor side facing that footway. The platform boundary and current display remain unresolved."
   },
   "placementHash": "sha256:e011b2cd94ec2957fbcc683d3ddf6063a931867b8a3c9ed45c4c22130d6e96c1",
   "status": "draft-platform-overlap",
-  "notes": "The 2012 photographs show independent podiums with intervening landscaping. The combined World Explorer trial shows the current meshes intersect at the Opera Tower’s northeast corner. The exact historic footprint, local grade and present-day exhibit remain unresolved.",
+  "notes": "When reviewed, the earlier draft position intersected the earlier Dizengoff Center estimate at the Opera Tower’s northeast corner. The exact historic footprint, local grade and present-day exhibit remain unresolved. Commercial imagery references were removed on 2026-12-15; the exhibit moved 5.6 m and turned from 0.111 to 0.560 rad to the OpenStreetMap lawn rule and no longer touches another exhibit, so the overlap trial describes the earlier fit.",
+  "lawnFit": {
+    "rule": "Centre of the largest circle free of mapped OpenStreetMap footways (centreline distance), water, buildings and other Mini Israel exhibit footprints inside the lawn west of footway 101775598 that holds the earlier record, after placing the larger Orot Rabin exhibit; +X parallel to the nearest footway segment, +Z (visitor side) toward it.",
+    "osmWays": [
+      101775598,
+      292812184
+    ],
+    "sourceData": "OpenStreetMap ways around the Mini Israel park, retrieved 2026-12-15 (ODbL-1.0)",
+    "anchor": [
+      34.968179317,
+      31.842352716
+    ],
+    "heading": 0.5602,
+    "circleRadiusMeters": 12.156,
+    "limitedBy": "mini.israel.entrance",
+    "nearestFootway": 101775598,
+    "footprintEdgeClearanceMeters": 15.551,
+    "waterClearanceMeters": 9.724,
+    "nearestExhibit": {
+      "asset": "molen.worldgen.structure.mini_israel_azrieli_towers",
+      "clearanceMeters": 10.17
+    },
+    "previousAnchor": [
+      34.9681238,
+      31.84233475
+    ],
+    "previousHeading": 0.111,
+    "movedMeters": 5.62,
+    "elevationChangeMeters": 0.438
+  },
   "fit": {
     "mapSource": "https://build.protomaps.com/20261115.pmtiles",
     "tiles": [
@@ -89,24 +118,22 @@
         "hash": "sha256:a40ba2e567a2dc2d6e37d8396b77dbd73812620cbbccf5af383b18d2c878832d"
       }
     ],
-    "archiveDate": "2012-05-17",
     "anchor": [
-      34.9681238,
-      31.84233475
+      34.968179317,
+      31.842352716
     ],
-    "heading": 0.111,
+    "heading": 0.5602,
     "bounds": [
-      34.96809582738601,
-      31.842316737748106,
-      34.968142548321254,
-      31.842350081099827
+      34.96814835787011,
+      31.84232758909248,
+      34.968203337470996,
+      31.84237202496997
     ],
     "mappedConflicts": [],
     "neighbor": {
       "asset": "molen.worldgen.structure.mini_israel_dizengoff_center",
       "basis": "Horizontally project the convex apron cross-sections taken directly from the foundation vertices of the four runtime GLBs, rotate by their recorded headings, translate by their recorded WGS84 positions and intersect the polygons. The coping is measured separately.",
       "dizengoffPlacement": "mini.israel.dizengoff.center.2012",
-      "archiveDate": "2012-05-17",
       "originalEnvelopeOverlapSquareMeters": 2.1529,
       "foundationIntersectionElevationRangeMeters": [
         169.19,
@@ -174,31 +201,6 @@
           ]
         }
       ],
-      "archivalComparison": {
-        "notes": "The southwest and reverse views show separate podium facades with landscaping between them. Foreground vegetation obscures parts of the ground contact. Matching the front and rear edges of the highest roof at their modeled depths leaves cross-track errors up to 1.22 m, even with the photographed roof edge facing the path. The render confirms the overlap, while the image rays leave the exact correction and podium grade uncertain.",
-        "photographs": [
-          {
-            "source": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1024&h=768&panoid=_mgnNba7EI4ML1inN1uQAA&yaw=26.34&pitch=5.88&thumbfov=76",
-            "hash": "sha256:5fa870c42830ffc59d3cd5a68835fa8458d386f2619b78e728dadba2a55eaa73"
-          },
-          {
-            "source": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=maps_sv.tactile&w=760&h=540&panoid=7eBz0h1DyedJ_KepF6HxxQ&yaw=185&pitch=18&thumbfov=90",
-            "hash": "sha256:f5b65e91c370974e28878fab038029f4b7189bcad6c89e3d528813eeb0a3805c"
-          },
-          {
-            "source": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1024&h=768&panoid=LhHXkFQ79ik_HKx1B8cWYw&yaw=344.68&pitch=10.42&thumbfov=76",
-            "hash": "sha256:28ae3449f4aa6b2e91a34e2134e62adadfc8bdb94fba4e2481689a891298cc93"
-          }
-        ],
-        "currentPoseRoofEdgeResidualMeters": [
-          0.483,
-          0.53,
-          1.18,
-          1.223,
-          -0.045,
-          0.134
-        ]
-      },
       "viewerTrial": {
         "viewingDate": "2012-05-17",
         "operaPlacementMode": "local historical trial",
@@ -296,10 +298,11 @@
             ]
           }
         ]
-      }
+      },
+      "superseded": "Earlier trial against the earlier Dizengoff Center position. Both exhibits were re-placed by OpenStreetMap rules on 2026-12-15 and no longer overlap."
     },
     "elevationDatum": "sea-level",
-    "testElevationMeters": 169.64
+    "testElevationMeters": 170.078
   },
   "viewerChecks": [
     {
@@ -369,7 +372,7 @@
     }
   ],
   "approachSurface": {
-    "basis": "Current standard terrain samples for the isolated archive trial.",
+    "basis": "Current standard terrain samples for the isolated earlier trial.",
     "testFoundationDepthMeters": 0.45
   }
 }

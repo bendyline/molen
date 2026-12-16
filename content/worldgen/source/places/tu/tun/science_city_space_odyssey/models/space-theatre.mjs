@@ -88,7 +88,8 @@ function pavilion(out, detail) {
   prism(out, 'masonry', rim, 0.35, 3.97, cream, { top: false, bottom: false });
   prism(out, 'frame', rim, 3.97, 4.16, fascia, { top: false, bottom: false });
   prism(out, 'roof', rim, 4.16, spring, roof, { bottom: false });
-  box(out, 'roof', [-18.69, spring, -36.45], [22.41, spring + 0.04, -13.5], rearTerrace);
+  // The rear terrace runs to the seam where the mapped shared footprint widens (OSM way 221183316).
+  box(out, 'roof', [-18.69, spring, -47.09], [22.41, spring + 0.04, -13.5], rearTerrace);
   if (detail === 0) return;
   for (const z of [-30.5, -27.5, -24.5, -16, -12.9, -9.8, -6.7, -3.6]) {
     box(out, 'glass', [-19.2, 1.32, z - 0.34], [-19.07, 3.28, z + 0.34], glazing);

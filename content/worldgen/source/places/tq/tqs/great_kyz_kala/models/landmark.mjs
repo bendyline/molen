@@ -332,7 +332,7 @@ function approach(o, tier) {
 
 function court(o, tier) {
   const inner = rectify(-halfWidth + 3.5, -halfDepth + 3.19, halfWidth - 3.28, halfDepth - 3.25);
-  // This is the low protective surface visible in the aerial within the roofless court.
+  // A generic low protective fill surface covers the floor of the roofless court.
   extrude(o, 'rammed', inner, -1.52, courtY, courtTone, { topSlot: 'court', topColor: courtTone });
   if (tier < 2) return;
   for (let j = 0; j < 11; j++) {

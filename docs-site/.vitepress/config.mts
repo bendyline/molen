@@ -2,6 +2,7 @@ import { defineConfig, type HeadConfig } from 'vitepress';
 import liveryPreviews from '../../content/entities/livery-previews/manifest.json' with {
   type: 'json',
 };
+import { thirdPartyNotices } from '../../examples/shared/third-party-notices.mjs';
 import { molenDark, molenLight } from './code-theme.mts';
 import generated from './generated-nav.json' with { type: 'json' };
 
@@ -43,7 +44,7 @@ export default defineConfig({
   // the stylesheet is parsed.
   transformHead({ assets }) {
     return assets
-      .filter((file) => /\/(?:hanken-grotesk|pt-serif-400)\.[\w-]+\.woff2$/.test(file))
+      .filter((file) => /\/(?:hanken-grotesk|molen-serif-400)\.[\w-]+\.woff2$/.test(file))
       .map(
         (href): HeadConfig => [
           'link',
@@ -84,9 +85,16 @@ export default defineConfig({
       message:
         `${counts.guides} guides · ${counts.schemas} schema formats · ${counts.entryPoints} API entry points · ${counts.samples} samples. ` +
         'API, CLI and schema pages are generated from the shipped build.',
-      copyright: 'Molen / <a href="https://bendyline.com">Bendyline</a>',
+      // A plain file, not a page: `target` keeps the client router from rendering its 404.
+      copyright:
+        'Molen / <a href="https://bendyline.com">Bendyline</a> · ' +
+        '<a href="/THIRD-PARTY-NOTICES.txt" target="_self">Third-party notices</a>',
     },
   },
+
+  // /THIRD-PARTY-NOTICES.txt: the licences of the packages the site's own scripts bundle (Vue,
+  // VitePress, its search). Each sample under /play/ carries its own beside its index.html.
+  vite: { plugins: [thirdPartyNotices().page] },
 
   // The API reference is large and deeply cross-linked; surface real breakage but do not fail the
   // build on anchors TypeDoc generates into pages it did not emit.

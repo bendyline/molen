@@ -31,7 +31,6 @@ const {
   cavea,
   theaterHole,
   bastions,
-  courtyard,
   footwallHeights,
   entry,
   bridgeFloor,
@@ -861,55 +860,6 @@ function stageWings(out, level) {
   }
 }
 
-function courtRemnants(out, level) {
-  if (level === 0) return;
-  for (const [i, { path, height }] of courtyard.entries()) {
-    for (let j = 0; j + 1 < path.length; j++) {
-      const F = wallFace(XZ(path[j]), XZ(path[j + 1])),
-        y = 10.54;
-      const top = y + height + 0.18 * tone(i, j),
-        c = tint(basal, 1.07 + 0.06 * tone(i, j));
-      fbox(out, 'rubble', F, -0.12, F.length + 0.13, y, top, -1.1, 0.73, c);
-      if (level === 3) {
-        fbox(
-          out,
-          'seats',
-          F,
-          -0.12,
-          F.length + 0.13,
-          top - 0.21,
-          top + 0.045,
-          -1.2,
-          0.87,
-          tint(c, 1.2),
-        );
-        masonry(out, F, 0.032, F.length - 0.029, y + 0.75, top - 0.24, level, 601 + i * 4 + j, {
-          maxDepth: 0.048,
-          color: c,
-        });
-        const count = Math.ceil(F.length / 3.6);
-        for (let k = 0; k < count; k++) {
-          if ((i + j + k) % 4 === 2) continue;
-          const u = (F.length * (k + 0.33)) / count,
-            width = Math.min(1.24, F.length / (2 * count));
-          fbox(
-            out,
-            'cutStone',
-            F,
-            u,
-            u + width,
-            top + 0.035,
-            top + 0.24 + 0.29 * tone(j + i, k),
-            -0.91,
-            0.54,
-            tint(c, 1.12),
-          );
-        }
-      }
-    }
-  }
-}
-
 function fort(out, level) {
   const outerHeight = 10.8;
   planSurface(
@@ -1041,8 +991,9 @@ function fort(out, level) {
       }
     }
   }
+  // Tower plans are the mapped OSM projections (rule in site-controls frameBasis). Unsourced
+  // inner courtyard wall remnants were dropped on 2026-12-16.
   for (const [i, tower] of bastions.entries()) bastion(out, tower, level, i);
-  courtRemnants(out, level);
   const stubs = [
     [-37, 25, 1.32],
     [-25.4, 36.6, 3.86],

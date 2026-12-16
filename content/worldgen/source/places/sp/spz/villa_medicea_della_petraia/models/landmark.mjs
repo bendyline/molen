@@ -78,7 +78,7 @@ const localRing = (x, z, dx, dz) =>
     [x + dx, z + dz],
     [x - dx, z + dz],
   ].map(([u, v]) => world(u, v));
-const tower = localRing(...s.towerPlan, 4.78, 4.11);
+const tower = localRing(...s.towerPlan, s.towerHalfSize, s.towerHalfSize);
 const shade = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 
 function plane(out, slot, w, loops, depth, color) {

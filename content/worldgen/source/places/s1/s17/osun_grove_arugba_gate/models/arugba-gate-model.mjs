@@ -230,81 +230,6 @@ function clayPortal(out, stride, rows) {
   skin(out, (i, r) => jamb(sections[i], i / stride, r, false), rows, around, true, true);
 }
 
-// The low clay return grows out of the left jamb and stops short of the path
-// around its rounded end. Each station gives X, crest Z, height, and foot widths.
-const lipStations = [
-  [-1.68, 0.89, 0.71, 0.31, 0.36],
-  [-1.16, 1.29, 1.42, 0.52, 0.26],
-  [-0.94, 1.46, 1.19, 0.6, 0.24],
-  [-0.62, 1.62, 0.7, 0.63, 0.23],
-  [-0.24, 1.72, 0.59, 0.61, 0.21],
-  [0.31, 1.79, 0.57, 0.59, 0.23],
-  [0.86, 1.8, 0.55, 0.57, 0.24],
-  [1.32, 1.76, 0.47, 0.43, 0.21],
-  [1.61, 1.7, 0.33, 0.26, 0.15],
-  [1.73, 1.65, 0.16, 0.09, 0.08],
-];
-const lipProfile = [
-  [0, -1],
-  [0.42, -0.5],
-  [0.91, -0.19],
-  [1, 0],
-  [0.96, 0.13],
-  [0.7, 0.39],
-  [0.35, 0.73],
-  [0, 1],
-];
-
-function forecourtLip(out, detail) {
-  const controls = [lipStations[0], ...lipStations, lipStations.at(-1)];
-  const steps = [6, 9, 17, 26, 35][detail];
-  const profile =
-    detail === 0 ? [lipProfile[0], lipProfile[3], lipProfile[6], lipProfile[7]] : lipProfile;
-  const ring = (section) => {
-    const [x, z, height, outer, inner] = curve(
-      controls,
-      1 + (section * (lipStations.length - 1)) / steps,
-    );
-    return profile.map(([rise, side]) => [
-      x,
-      -0.16 + (height + 0.16) * rise,
-      z + side * (side < 0 ? inner : outer),
-    ]);
-  };
-  const paint = ([x, y, z]) => {
-    const weathering = shellColor([x + 1.25, y + 0.08, z], false);
-    const mottling =
-      0.72 + 0.15 * Math.sin(8.1 * x + 7.2 * z) + 0.09 * Math.cos(16.5 * x - 5.4 * y);
-    const streaks = mix(dampBase, [0.34, 0.38, 0.21], clamp(mottling));
-    return mix(weathering, streaks, clamp((0.58 - y) * 1.1));
-  };
-  let previous = ring(0);
-  for (let section = 1; section <= steps; section++) {
-    const current = ring(section);
-    for (let i = 0; i < profile.length; i++) {
-      const j = (i + 1) % profile.length;
-      const points = [previous[i], previous[j], current[j], current[i]];
-      out.addQuad(
-        'earth',
-        white,
-        points,
-        normalFor(...points),
-        [],
-        paint(mix(points[0], points[2], 0.5)),
-      );
-    }
-    previous = current;
-  }
-  for (const [section, reverse] of [
-    [0, true],
-    [steps, false],
-  ]) {
-    const points = ring(section);
-    if (reverse) points.reverse();
-    out.addConvexPolygon('earth', white, points, normalFor(...points), [], paint(points[3]));
-  }
-}
-
 // The roadside view shows the ridge falling between the two raised gable tips.
 // Each station joins a point on the ridge to the corresponding point on each eave.
 const roofStations = [
@@ -365,27 +290,23 @@ const reverseWinding = ([a, b, c, d]) => [a, d, c, b];
 
 function soffitReeds(out, [ridgeA, ridgeB, eaveB, eaveA], depth, detail) {
   const count = [0, 0, 2, 12, 17][detail];
-  // Reed courses change direction at the panel diagonal, as under the photographed gable.
-  for (const [pivot, left, right] of [
-    [eaveB, ridgeB, ridgeA],
-    [ridgeA, eaveA, eaveB],
-  ]) {
-    for (let i = 1; i <= count; i++) {
-      const t = (i - 0.28) / count;
-      const a = lowered(mix(pivot, left, t), depth + 0.022);
-      const b = lowered(mix(pivot, right, t), depth + 0.022);
-      const color = shade(wood, 0.91 + 0.19 * Math.cos(i * 1.79));
-      if (detail >= 3) {
-        beam(out, 'timber', a, b, 0.035, 0.03, color);
-      } else {
-        const strip = [
-          a,
-          b,
-          lowered(mix(pivot, right, t + 0.043), depth + 0.022),
-          lowered(mix(pivot, left, t + 0.043), depth + 0.022),
-        ];
-        roofFace(out, 'timber', normalFor(...strip)[1] > 0 ? reverseWinding(strip) : strip, color);
-      }
+  // Generic reed soffit: courses run parallel to the eave from eave to ridge.
+  const courses = count * 2;
+  for (let i = 1; i <= courses; i++) {
+    const t = (i - 0.28) / courses;
+    const a = lowered(mix(eaveA, ridgeA, t), depth + 0.022);
+    const b = lowered(mix(eaveB, ridgeB, t), depth + 0.022);
+    const color = shade(wood, 0.91 + 0.19 * Math.cos(i * 1.79));
+    if (detail >= 3) {
+      beam(out, 'timber', a, b, 0.035, 0.03, color);
+    } else {
+      const strip = [
+        a,
+        b,
+        lowered(mix(eaveB, ridgeB, t + 0.0215), depth + 0.022),
+        lowered(mix(eaveA, ridgeA, t + 0.0215), depth + 0.022),
+      ];
+      roofFace(out, 'timber', normalFor(...strip)[1] > 0 ? reverseWinding(strip) : strip, color);
     }
   }
 }
@@ -481,7 +402,6 @@ function shelter(out, rafters, detail) {
 
 function build(out, stride, rows, rafters, detail) {
   clayPortal(out, stride, rows);
-  forecourtLip(out, detail);
   shelter(out, rafters, detail);
   buildArugbaRoadside(out, detail);
 }

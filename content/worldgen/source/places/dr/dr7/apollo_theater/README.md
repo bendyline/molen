@@ -12,10 +12,10 @@ Dated2013–2019 facade/marquee/blade, with2007/2010sign details. Owner confirms
 
 Native L-shaped historic envelope retained. Database20mheight is an approximate rear mass control; front cornice/parapet, roof steps, sign height, recesses and fine relief are photo-proportioned, not measured drawings.
 
-2024LPCpresentation PDF was discovered but web read was too large and direct request403; not inspected or used.1983exterior description and local originals/aerial provide the actual inputs.
+2024LPCpresentation PDF was discovered but web read was too large and direct request403; not inspected or used.1983exterior description and local originals provide the actual inputs.
 
 No auditorium interior/pews/stage, adjacent newer Victoria spaces, Banana Republic/GameStop/Cinderella stores, street furniture/crowds/vehicles, event advertising, original pavement art or photo pixels. Independent original terrain remains unchanged.
 
-Cornice/parapet17.38m, blade25.2m and rear roof20m are photo/aerial-proportioned estimates, not measured elevation drawings. Shared concrete graph approximates glazed terracotta; original opaque palette glazing/sign colors and geometric typography; event content omitted. Fine shield/anthemion/neon profiles, hidden roof equipment/side/rear walls and exact marquee curves are simplified.
+Cornice/parapet17.38m and blade25.2m are photo-proportioned estimates and the rear roof20m follows the mapped building height, not measured elevation drawings. Roof equipment, bulkheads and rails are not modelled. Shared concrete graph approximates glazed terracotta; original opaque palette glazing/sign colors and geometric typography; event content omitted. Fine shield/anthemion/neon profiles, hidden roof equipment/side/rear walls and exact marquee curves are simplified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=apollo_theater`. Add `--check` to verify exact regeneration. 15818 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=apollo_theater`. Add `--check` to verify exact regeneration. 15554 triangles; 6 materials; no embedded photographs.

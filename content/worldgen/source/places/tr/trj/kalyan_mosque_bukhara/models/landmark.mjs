@@ -595,10 +595,11 @@ const smallCupolas = [];
 function addCupola(u, v, i) {
   const [du, dv] = fitted.dome.local;
   if (Math.hypot(u - du, v - dv) < 8.2) return;
-  if (u > 37.1 && Math.abs(v - 1.8) < 5.7) return;
-  if (u < -37.1 && u > -44 && Math.abs(v + 1.9) < 6.5) return;
-  if (Math.abs(u - 2.7) < 5.7 && v < -19 && v > -27.2) return;
-  if (Math.abs(u - 0.8) < 5.7 && v > 17 && v < 26.7) return;
+  // Keep the roof clear over each mapped iwan portal (OSM building parts).
+  if (u > 37.1 && Math.abs(v - fitted.eastInnerIwan.local[1]) < 5.7) return;
+  if (u < -37.1 && u > -44 && Math.abs(v - fitted.westInnerIwan.local[1]) < 6.5) return;
+  if (Math.abs(u - fitted.northInnerIwan.local[0]) < 5.7 && v < -19 && v > -27.2) return;
+  if (Math.abs(u - fitted.southInnerIwan.local[0]) < 5.7 && v > 17 && v < 26.7) return;
   smallCupolas.push({ u, v, i });
 }
 for (const side of [-1, 1]) {

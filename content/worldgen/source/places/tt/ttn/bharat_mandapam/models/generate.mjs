@@ -97,7 +97,7 @@ await emit('spec.json', {
   nativeAxes: {
     up: '+Y',
     front: '+Z southwest toward the fountain approach',
-    origin: 'Aerial main roof center at the common local grade',
+    origin: 'Mapped main hall part (OSM way 1248079204) centroid at the common local grade',
   },
   sourceFacts: {
     publishedDesignHeightMeters: 32.4,
@@ -115,14 +115,14 @@ await emit('spec.json', {
     heading: frame.heading,
     groundModelY: 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'aerial-and-mapped-building-parts',
-    note: 'The paired building parts and georeferenced aerial control the occupied contour and southwest fountain approach. The common datum and localized support elevations use the retained Delhi terrain. The Earth placement and signed review govern runtime status.',
+    orientationPolicy: 'mapped-building-parts',
+    note: 'The paired mapped building parts set the anchor, the southwest axis from the rear part centroid through the main part centroid, the occupied contour and the outer roof extents. The approach stairs and forecourt are generic estimates from the mapped roof front. The common datum and localized support elevations use the retained Delhi terrain. The Earth placement and signed review govern runtime status.',
   },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'reviewed-medium-fi',
   limitations: [
     'The scope covers the convention hall and integral approach structures. The reflecting pools, statue, campus landscaping and neighboring exhibition halls lie outside the asset.',
-    'The early published design height sets the model roof scale. Approximate exterior proportions, plate offsets and panel spacing follow operator and architect pictures.',
+    'The early published design height sets the model roof scale. Approximate exterior proportions, plate offsets and panel spacing follow operator and architect pictures. The roof deck colour is a generic warm white, and rooftop plant is omitted.',
   ],
   qaCameras: cameras,
   runtimeLodOverlay: {

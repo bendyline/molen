@@ -151,14 +151,15 @@ function galleries(out, arcSteps, detail) {
   for (let i = 0; i < 6; i++) {
     const a = from + i * width + 0.035;
     const b = from + (i + 1) * width - 0.035;
-    curvedWall(out, 'stone', 39.48, 0.52, court, -0.22, a, b, arcSteps, darkerClay);
-    band(out, 'lawn', [33.25, 40], [-0.25, -0.19], a, b, arcSteps, plantedRoof);
+    // Gallery roof from OSM: memorial way 839844477 (r 31.7) to grass ring way 1024422181 (r 39.7).
+    curvedWall(out, 'stone', 39.18, 0.52, court, -0.22, a, b, arcSteps, darkerClay);
+    band(out, 'lawn', [31.7, 39.7], [-0.25, -0.19], a, b, arcSteps, plantedRoof);
     if (!detail) continue;
     const midpoint = (a + b) / 2;
     curvedWall(
       out,
       'bronze',
-      39.38,
+      39.08,
       0.1,
       court + 0.52,
       court + 2.18,
@@ -168,7 +169,7 @@ function galleries(out, arcSteps, detail) {
       bronze,
     );
     for (const angle of [a + 0.06, midpoint, b - 0.06]) {
-      const [x, , z] = point(33.65, angle, 0);
+      const [x, , z] = point(32.1, angle, 0);
       box(out, 'stone', [x - 0.22, court, z - 0.22], [x + 0.22, -0.23, z + 0.22], clay);
     }
   }
@@ -233,7 +234,7 @@ function sentinelTrees(out, detail) {
 }
 
 function westApproach(out) {
-  const stations = [[86.9, 0.025, 8.3], [104, 0.02, 7.9], [126, -0.19, 5.9], [139.25, -0.32, 5.7]];
+  const stations = [[86.55, 0.025, 8.3], [104, 0.02, 7.9], [126, -0.19, 5.9], [139.25, -0.32, 5.7]];
   for (let i = 1; i < stations.length; i++) {
     const [from, low, a] = stations[i - 1];
     const [to, high, b] = stations[i];
@@ -253,9 +254,9 @@ export function buildMemorial(out, detail = 'street') {
     ],
     segments,
   );
-  band(out, 'paving', [19.5, 33.25], [court, court], 0, TAU, segments, clay);
-  band(out, 'paving', [33.25, 40], [court, -2.82], 0, TAU, segments, joint);
-  band(out, 'paving', [40, 49.25], [-2.82, -2.03], 0, TAU, segments, path);
+  band(out, 'paving', [19.5, 31.7], [court, court], 0, TAU, segments, clay);
+  band(out, 'paving', [31.7, 39.7], [court, -2.82], 0, TAU, segments, joint);
+  band(out, 'paving', [39.7, 49.25], [-2.82, -2.03], 0, TAU, segments, path);
   band(out, 'paving', [49.25, 59.4], [-2.03, -1.30], 0, TAU, segments, joint);
   band(out, 'paving', [59.4, 69.5], [-1.30, -0.065], 0, TAU, segments, path);
   const quarter = Math.PI / 2;
@@ -263,12 +264,13 @@ export function buildMemorial(out, detail = 'street') {
     const direction = i * quarter;
     const gap = i === 1 ? 0.11 : 0.036;
     const nextGap = (i+1) % 4 === 1 ? 0.11 : 0.036;
-    band(out, 'lawn', [69.5, 83.5], [-0.065, -0.04], direction+gap,
+    band(out, 'lawn', [69.5, 83.15], [-0.065, -0.04], direction+gap,
       direction+quarter-nextGap, Math.ceil(segments/4), lawn);
-    band(out, 'paving', [69.5, 83.5], [-0.065, -0.04], direction-gap, direction+gap, 2, path);
+    band(out, 'paving', [69.5, 83.15], [-0.065, -0.04], direction-gap, direction+gap, 2, path);
   }
-  band(out, 'paving', [83.5, 87], [-0.04, -0.01], 0, TAU, segments, path);
-  band(out, 'lawn', [87, 105], [-0.01, -0.04], 0, TAU, segments, lawn);
+  // Promenade: OSM footway ring way 1024424765 (mean r 84.9) with a generic 3.5 m width.
+  band(out, 'paving', [83.15, 86.65], [-0.04, -0.01], 0, TAU, segments, path);
+  band(out, 'lawn', [86.65, 105], [-0.01, -0.04], 0, TAU, segments, lawn);
   westApproach(out);
   obelisk(out, segments, close);
   galleries(out, skyline ? 3 : close ? 9 : 5, close);

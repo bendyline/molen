@@ -31,6 +31,30 @@ const red = rgb('a6443b');
 const lightRed = rgb('b75749');
 const shade = ['ccd0ca', 'c1c8c6', 'cbd0cb', 'd0d3cc', 'c6ceca', 'bfc8c7'].map(rgb);
 const tau = Math.PI * 2;
+// Plan half-axes of the widest ring follow OpenStreetMap way 1209626565 (135.1 m north–south,
+// 234.2 m east–west) about the outline's bounding-rectangle centre. One section profile, a visual
+// height estimate from the cited photographs, scales both axes, so the shell, roof plate, medallion
+// and solar rings are symmetric about that centre (generic estimate).
+const planX = 67.53;
+const planZ = 117.1;
+const section = [
+  [6.1, 0.74, 0.83],
+  [13.9, 0.88, 0.83],
+  [22.2, 0.97, 0.83],
+  [30.45, 1, 0.86],
+  [36.6, 0.955, 0.9],
+  [42.8, 0.845, 0.94],
+  [45.45, 0.72, 0.97],
+];
+const profiles = section.map(([y, r, curve]) => [y, planX * r, planZ * r, 0, 0, curve]);
+const plateX = profiles.at(-1)[1] + 0.05;
+const plateZ = profiles.at(-1)[2] + 0.05;
+// Generic estimates: medallion radius 45% of the roof plate's shorter half-axis.
+const medallion = 0.45 * plateX;
+// The operator venue map puts the open lobby on the northwest; it is modeled as the
+// west-to-northwest octant, open through the three lower rings (generic estimate).
+const lobbyStart = tau - Math.PI / 4;
+const edgeOf = (value, curve) => Math.sign(value) * Math.pow(Math.abs(value), curve);
 
 function face(out, slot, points, tint) {
   for (const order of [
@@ -54,17 +78,8 @@ function face(out, slot, points, tint) {
 }
 
 function envelope(out, detail, n) {
-  const profiles = [
-    [6.1, 55.3, 95.2, 1.4, 1.0, 0.83],
-    [13.9, 65.7, 109.5, 1.7, 0.8, 0.83],
-    [22.2, 72.4, 116.55, 1.9, 0, 0.83],
-    [30.45, 74.65, 116.1, 0.4, -1.7, 0.86],
-    [36.6, 71.3, 108.4, -0.45, -4.9, 0.9],
-    [42.8, 63.1, 88.0, -1.3, -8.8, 0.94],
-    [45.45, 53.6, 63.35, -2.2, -12.18, 0.97],
-  ];
   const steps = tau / n;
-  const edge = (value, curve) => Math.sign(value) * Math.pow(Math.abs(value), curve);
+  const edge = edgeOf;
   const at = (row, theta, lift = 0) => {
     const [y, x, z, cx, cz, curve] = profiles[row];
     return [
@@ -82,8 +97,8 @@ function envelope(out, detail, n) {
       const c = (i + 1 + upperShift) * steps,
         d = (i + upperShift) * steps;
       const center = ((i + shift + 0.5) % n) * steps;
-      const front = center > tau - 0.81 || center < 0.055;
-      const open = front && (row < 3 || (row === 3 && center > tau - 0.57 && center < tau - 0.11));
+      const front = center > lobbyStart;
+      const open = front && row < 3;
       const tint = shade[(i + Math.floor(row / 2) * 3) % shade.length];
       if (!open) {
         face(out, 'membrane', [at(row, a), at(row, b), at(row + 1, c), at(row + 1, d)], tint);
@@ -116,7 +131,7 @@ function envelope(out, detail, n) {
     return [x * factor, y, z * factor];
   };
   if (detail) {
-    const start = Math.ceil(-0.81 / steps);
+    const start = Math.ceil((lobbyStart - tau) / steps);
     for (let i = start; i < 0; i++) {
       const a = at(0, i * steps);
       const b = at(0, (i + 1) * steps);
@@ -130,7 +145,7 @@ function envelope(out, detail, n) {
   for (let i = 0; i < n; i++) {
     const a = i * steps;
     const b = (i + 1) * steps;
-    if (a + 0.5 * steps > tau - 0.79 || a + 0.5 * steps < 0.08) continue;
+    if (a + 0.5 * steps > lobbyStart) continue;
     face(
       out,
       'wall',
@@ -144,78 +159,91 @@ function envelope(out, detail, n) {
     );
   }
   const plateSegments = detail === 0 ? 16 : n;
-  const plate = (y, rx, rz) =>
-    radialRing(y, rx, rz, plateSegments).map(([x, h, z]) => [x - 2.2, h, z - 12.18]);
-  loft(out, 'membrane', [plate(45.44, 53.65, 63.41), plate(45.57, 53.65, 63.41)], roof);
-  loft(out, 'wall', [plate(45.565, 23.8, 23.8), plate(45.63, 23.8, 23.8)], pale);
-  loft(out, 'glass', [plate(45.629, 22.7, 22.7), plate(45.73, 22.7, 22.7)], blue);
+  const plate = (y, rx, rz) => radialRing(y, rx, rz, plateSegments);
+  loft(out, 'membrane', [plate(45.44, plateX, plateZ), plate(45.57, plateX, plateZ)], roof);
+  loft(out, 'wall', [plate(45.565, medallion, medallion), plate(45.63, medallion, medallion)], pale);
+  const disc = medallion - 1.1;
+  loft(out, 'glass', [plate(45.629, disc, disc), plate(45.73, disc, disc)], blue);
 }
 
+// Recessed glazing: a straight wall across the open octant with its ends 4 m inside the base ring
+// (generic estimate). The plaza slab, canopy and bays are laid out along it.
+const baseAt = (theta) => [
+  profiles[0][1] * edgeOf(Math.sin(theta), profiles[0][5]),
+  profiles[0][2] * edgeOf(Math.cos(theta), profiles[0][5]),
+];
+const inset = (p, d) => {
+  const r = Math.hypot(...p);
+  return p.map((v) => v * (1 - d / r));
+};
+const glazeA = inset(baseAt(lobbyStart - tau), 4);
+const glazeB = inset(baseAt(0), 4);
+
 function plaza(out, detail) {
-  const dz = (x) => 83.7 + (x + 44) * 0.23;
-  const point = (x, y, offset = 0) => [x, y, dz(x) + offset];
-  const facade = (x0, x1, y0, y1, offset) => [
-    point(x0, y0, offset),
-    point(x1, y0, offset),
-    point(x1, y1, offset),
-    point(x0, y1, offset),
+  const length = Math.hypot(glazeB[0] - glazeA[0], glazeB[1] - glazeA[1]);
+  const u = [(glazeB[0] - glazeA[0]) / length, (glazeB[1] - glazeA[1]) / length];
+  const normal = [-u[1], u[0]];
+  const point = (s, y, offset = 0) => [
+    glazeA[0] + u[0] * s + normal[0] * offset,
+    y,
+    glazeA[1] + u[1] * s + normal[1] * offset,
   ];
-  face(out, 'glass', facade(-47, 1, 0.29, 14.94, 0), dark);
-  face(out, 'wall', facade(-47, 1, 14.94, 18.5, -0.04), gray);
+  const facade = (s0, s1, y0, y1, offset) => [
+    point(s0, y0, offset),
+    point(s1, y0, offset),
+    point(s1, y1, offset),
+    point(s0, y1, offset),
+  ];
+  const end = length;
+  face(out, 'glass', facade(0, end, 0.29, 14.94, 0), dark);
+  face(out, 'wall', facade(0, end, 14.94, 18.5, -0.04), gray);
   face(
     out,
     'wall',
-    [point(-48, 0.21, -2), point(-48, 0.21, 12), point(3, 0.21, 12), point(3, 0.21, -2)],
+    [point(-1, 0.21, -2), point(-1, 0.21, 12), point(end + 2, 0.21, 12), point(end + 2, 0.21, -2)],
     pale,
   );
-  face(out, 'wall', facade(-48, 3, -0.63, 0.21, 12), gray);
+  face(out, 'wall', facade(-1, end + 2, -0.63, 0.21, 12), gray);
   face(
     out,
     'wall',
-    [point(-48, -0.63, 12), point(-48, 0.21, 12), point(-48, 0.21, -2), point(-48, -0.63, -2)],
+    [point(-1, -0.63, 12), point(-1, 0.21, 12), point(-1, 0.21, -2), point(-1, -0.63, -2)],
     gray,
   );
   face(
-    out,
-    'wall',
-    [point(3, -0.63, -2), point(3, 0.21, -2), point(3, 0.21, 12), point(3, -0.63, 12)],
-    gray,
-  );
-  for (const y of [3.2, 7.3, 11.36, 14.97]) {
-    beam(out, 'steel', point(-47, y, 0.17), point(1, y, 0.17), 0.19, 0.22, y === 3.2 ? pale : gray);
-  }
-  for (let x = -46; x <= 1; x += detail ? 3.6 : 9) {
-    beam(out, 'steel', point(x, 0.27, 0.16), point(x, 14.94, 0.16), 0.14, 0.17, pale);
-  }
-  loft(
     out,
     'wall',
     [
-      [
-        [-45, 3.27, 82.6],
-        [-5, 3.27, 91.8],
-        [-4.3, 3.27, 97.6],
-        [-46.2, 3.27, 88.2],
-      ],
-      [
-        [-45, 3.64, 82.6],
-        [-5, 3.64, 91.8],
-        [-4.3, 3.64, 97.6],
-        [-46.2, 3.64, 88.2],
-      ],
+      point(end + 2, -0.63, -2),
+      point(end + 2, 0.21, -2),
+      point(end + 2, 0.21, 12),
+      point(end + 2, -0.63, 12),
     ],
-    pale,
+    gray,
   );
+  for (const y of [3.2, 7.3, 11.36, 14.97]) {
+    beam(out, 'steel', point(0, y, 0.17), point(end, y, 0.17), 0.19, 0.22, y === 3.2 ? pale : gray);
+  }
+  for (let s = 1; s <= end; s += detail ? 3.6 : 9) {
+    beam(out, 'steel', point(s, 0.27, 0.16), point(s, 14.94, 0.16), 0.14, 0.17, pale);
+  }
+  const canopy = (y) => [
+    point(2, y, -0.9),
+    point(end - 6, y, -0.9),
+    point(end - 5.3, y, 5),
+    point(0.8, y, 5),
+  ];
+  loft(out, 'wall', [canopy(3.27), canopy(3.64)], pale);
   if (detail) {
-    for (const x of [-40, -34, -28, -22, -16, -10]) {
-      face(out, 'glass', facade(x - 2.3, x + 2.3, 0.25, 3.11, 0.19), black);
-      beam(out, 'steel', point(x, 0.27, 0.26), point(x, 3.18, 0.26), 0.09, 0.12, pale);
+    for (let k = 0; k < 6; k++) {
+      const s = 7 + (k * (end - 18)) / 5;
+      face(out, 'glass', facade(s - 2.3, s + 2.3, 0.25, 3.11, 0.19), black);
+      beam(out, 'steel', point(s, 0.27, 0.26), point(s, 3.18, 0.26), 0.09, 0.12, pale);
     }
   }
-  for (const x of [-47, 1]) {
-    const sign = x < -20 ? -1 : 1;
-    const side = [point(x, -0.75, -11), point(x, -0.75, 0), point(x, 18.5, 0), point(x, 18.5, -11)];
-    face(out, 'wall', sign < 0 ? side.slice().reverse() : side, gray);
+  for (const s of [0, end]) {
+    const side = [point(s, -0.75, -11), point(s, -0.75, 0), point(s, 18.5, 0), point(s, 18.5, -11)];
+    face(out, 'wall', s === 0 ? side.slice().reverse() : side, gray);
   }
 }
 
@@ -223,9 +251,9 @@ function solar(out, detail) {
   const rings = [1, 3, 5, 7][detail];
   const azimuths = [13, 23, 32, 38][detail];
   const top = (t, r) => [
-    -2.2 + Math.sin(t) * (23.8 + r * 28.3),
+    Math.sin(t) * (medallion + r * (plateX - medallion - 1.5)),
     45.66,
-    -12.18 + Math.cos(t) * (23.8 + r * 37.4),
+    Math.cos(t) * (medallion + r * (plateZ - medallion - 1.5)),
   ];
   for (let ring = 0; ring < rings; ring++) {
     const inner = (ring + 0.2) / rings;

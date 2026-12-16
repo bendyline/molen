@@ -48,62 +48,139 @@ const project = (p, basis) =>
 const at = (p, y) => [p[0], y, p[1]];
 const ref = 'palette:#ffffff';
 const eaveBase = 10.54;
+const { pitch: roofPitch, maxRise: roofRise } = site.roof;
 const rings = [
   outwardRing(site.outline),
   ...site.courtyards.map((c) => outwardRing(c.ring).reverse()),
 ];
-const boundary = rings.flatMap((ring) => ring.map((p, i) => [p, ring[(i + 1) % ring.length]]));
+// Generic roof (site.roof): one uniform slope rises from every eave line of the OSM multipolygon,
+// street and courtyard walls alike, until the slope from another wall is higher; so the roof at
+// any point stands pitch × (distance to the nearest wall) above the eave, capped at maxRise as a
+// level deck. Ridges, hips and valleys fall wherever that distance peaks, not where the real ones
+// are. Each wall's slope is meshed out to where another wall becomes nearer, and each inside
+// corner gets a cone.
+const roofRings = [site.outline, ...site.courtyards.map((c) => c.ring)].map((ring, i) => {
+  const r = ring.slice();
+  if (r[0][0] === r.at(-1)[0] && r[0][1] === r.at(-1)[1]) r.pop();
+  const area = r.reduce((s, p, j) => {
+    const q = r[(j + 1) % r.length];
+    return s + p[0] * q[1] - q[0] * p[1];
+  }, 0);
+  // The solid lies to the left of every edge: outline counterclockwise, courtyards clockwise.
+  return (i === 0) === area > 0 ? r : r.reverse();
+});
+const roofEdges = roofRings.flatMap((ring) =>
+  ring.map((a, j) => {
+    const b = ring[(j + 1) % ring.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const d = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+    return { a, b, d, n: [-d[1], d[0]], length };
+  }),
+);
+roofEdges.forEach((edge, i) => (edge.tint = clay[i % 3]));
 
-function onBoundary(a, b) {
-  const x = (a[0] + b[0]) / 2;
-  const z = (a[1] + b[1]) / 2;
-  return boundary.some(([p, q]) => {
-    const dx = q[0] - p[0];
-    const dz = q[1] - p[1];
-    const s = x - p[0];
-    const t = z - p[1];
-    const along = s * dx + t * dz;
-    return (
-      along >= -0.003 &&
-      along <= dx * dx + dz * dz + 0.003 &&
-      Math.abs(s * dz - t * dx) <= Math.hypot(dx, dz) * 0.003
-    );
-  });
+function wallDistance(p) {
+  let best = Infinity;
+  for (const { a, d, length } of roofEdges) {
+    const t = Math.max(0, Math.min(length, (p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]));
+    best = Math.min(best, Math.hypot(p[0] - a[0] - t * d[0], p[1] - a[1] - t * d[1]));
+  }
+  return best;
 }
 
-function roofSection(out, panel, level) {
-  const loops = panel.loops.map((loop) => loop.map((p) => p.slice(0, 2)));
-  const heights = new Map(panel.loops.flat().map(([x, z, y]) => [[x, z].join(','), y]));
-  const height = (p) => heights.get(p.join(','));
-  if (
-    !out.addCap(
-      'roof',
-      ref,
-      loops[0],
-      loops.slice(1),
-      height,
-      [0, 1, 0],
-      (p) => p,
-      clay[panel.tint],
-    )
-  )
-    throw Error('Accademia roof triangulation failed: ' + panel.name);
-  for (const [i, loop] of loops.entries()) {
-    const edge = outwardRing(loop);
-    if (i > 0) edge.reverse();
-    for (const [j, a] of edge.entries()) {
-      const b = edge[(j + 1) % edge.length];
-      if (level === 0 && !onBoundary(a, b)) continue;
-      quad4(
-        out,
-        'plaster',
-        at(a, eaveBase),
-        at(b, eaveBase),
-        at(b, height(b)),
-        at(a, height(a)),
-        color.lime,
-      );
+// How far the ray p + r·dir stays nearest to the wall it starts from (distance r).
+function reach(p, dir) {
+  let lo = 0,
+    hi = 80;
+  for (let i = 0; i < 34; i++) {
+    const r = (lo + hi) / 2;
+    if (wallDistance([p[0] + dir[0] * r, p[1] + dir[1] * r]) >= r - 1e-6) lo = r;
+    else hi = r;
+  }
+  return lo;
+}
+
+// Samples s0..s1 of a ray family, refined until the slope top and deck edge are straight between
+// neighbours to `tol` metres, and no step exceeds `step`.
+function sampleRays(s0, s1, ray, tol, step) {
+  const sample = (s) => {
+    const { p, dir } = ray(s);
+    const far = reach(p, dir);
+    const top = Math.min(far, roofRise / roofPitch);
+    return {
+      p,
+      top: [p[0] + dir[0] * top, p[1] + dir[1] * top],
+      far: [p[0] + dir[0] * far, p[1] + dir[1] * far],
+      y: eaveBase + top * roofPitch,
+    };
+  };
+  const off = (m, a, b, k) =>
+    ['top', 'far'].some(
+      (key) =>
+        Math.hypot(
+          m[key][0] - a[key][0] - (b[key][0] - a[key][0]) * k,
+          m[key][1] - a[key][1] - (b[key][1] - a[key][1]) * k,
+        ) > tol,
+    );
+  const refine = (a, sa, b, sb) => {
+    const ks = [0.25, 0.5, 0.75];
+    const split =
+      sb - sa > step ||
+      (sb - sa > 1e-3 && ks.some((k) => off(sample(sa + (sb - sa) * k), a, b, k)));
+    if (!split) return [a];
+    const sm = (sa + sb) / 2,
+      m = sample(sm);
+    return [...refine(a, sa, m, sm), ...refine(m, sm, b, sb)];
+  };
+  const last = sample(s1);
+  return [...refine(sample(s0), s0, last, s1), last];
+}
+
+function roofTri(out, a, b, c, tint) {
+  const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const up = ab[2] * ac[0] - ab[0] * ac[2];
+  if (Math.abs(up) < 1e-4) return;
+  if (up > 0) tri(out, 'roof', a, b, c, tint);
+  else tri(out, 'roof', a, c, b, tint);
+}
+
+function genericRoof(out, level) {
+  const tol = [0.06, 0.04, 0.03, 0.02][level];
+  const turn = [Math.PI / 8, Math.PI / 12, Math.PI / 16, Math.PI / 24][level];
+  const strip = (samples, tint, apex) => {
+    for (let i = 0; i + 1 < samples.length; i++) {
+      const a = samples[i],
+        b = samples[i + 1];
+      const base = (s) => at(s.p, eaveBase);
+      const top = (s) => at(s.top, s.y);
+      const far = (s) => at(s.far, s.y);
+      if (apex) roofTri(out, base(a), top(b), top(a), tint);
+      else {
+        roofTri(out, base(a), base(b), top(b), tint);
+        roofTri(out, base(a), top(b), top(a), tint);
+      }
+      roofTri(out, top(a), top(b), far(b), color.clay);
+      roofTri(out, top(a), far(b), far(a), color.clay);
     }
+  };
+  for (const [i, edge] of roofEdges.entries()) {
+    const { a, d, n, length, tint } = edge;
+    strip(
+      sampleRays(0, length, (s) => ({ p: [a[0] + d[0] * s, a[1] + d[1] * s], dir: n }), tol, 8),
+      tint,
+      false,
+    );
+    // Inside corner at the edge's end: the slope turns round it as a cone.
+    const next = roofEdges[i + 1]?.a === edge.b ? roofEdges[i + 1] : roofEdges.find((e) => e.a === edge.b);
+    const cross = d[0] * next.d[1] - d[1] * next.d[0];
+    if (cross >= -1e-9) continue;
+    const angle = Math.atan2(-cross, d[0] * next.d[0] + d[1] * next.d[1]);
+    const ray = (s) => ({
+      p: edge.b,
+      dir: [n[0] * Math.cos(s) + n[1] * Math.sin(s), n[1] * Math.cos(s) - n[0] * Math.sin(s)],
+    });
+    strip(sampleRays(0, angle, ray, tol, turn), tint, true);
   }
 }
 
@@ -518,7 +595,7 @@ function build(builder, level) {
   for (const [i, ring] of rings.entries())
     for (const [j, a] of ring.entries())
       facadeShell(out, wallFace(a, ring[(j + 1) % ring.length]), level, i !== 0);
-  for (const panel of site.panels) roofSection(out, panel, level);
+  genericRoof(out, level);
   tribuna(out, level);
   roofDetails(out, level);
 }

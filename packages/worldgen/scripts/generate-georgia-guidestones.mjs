@@ -76,7 +76,7 @@ const spec = {
   actualBounds,
   size: actualBounds.max.map((value, axis) => value - actualBounds.min[axis]),
   geometrySource:
-    'Original deterministic geometry from standing and erection photographs, the original tablet, fabricator dimensions and pre-demolition imagery.',
+    'Original deterministic geometry from standing and erection photographs, the original tablet, fabricator dimensions and the OSM node of the razed monument.',
   materialMethod: 'Shared granite and compacted gravel use metric UVs and vertex colors.',
   sharedSurfaces: materials.flatMap((m) => (m.sharedSurface ? [m.sharedSurface] : [])),
   referencePages: brief.references.map((r) => r.url),

@@ -20,15 +20,13 @@ const lichen = [0.285, 0.326, 0.134];
 const iron = [0.112, 0.123, 0.115];
 const ironRelief = [0.172, 0.177, 0.15];
 const paint = [0.235, 0.241, 0.21];
-// The back of the ironwork and the sheltered gable are visible from the same tour camera.
-const c = Math.cos(0.304);
-const s = Math.sin(0.304);
-export const frontagePoint = ([x, y, z]) => [
-  -2.044 + c * x - s * z,
-  0.507 + y,
-  4.561 + s * x + c * z,
-];
-const frontageNormal = ([x, y, z]) => [c * x - s * z, y, s * x + c * z];
+// Generic composition: the 2019 roadside photograph shows the arch and iron leaves in front of
+// the shelter along the road. The frontage stands parallel to the shelter front, centred on its
+// axis and level with it, moved forward by the apron's deepest grove-side edge (4.29 m) so that
+// edge reaches the shelter's centre plane.
+const frontageOffset = 4.29;
+export const frontagePoint = ([x, y, z]) => [x, y, frontageOffset + z];
+const frontageNormal = (normal) => normal;
 
 function frontageCoordinates(builder) {
   const surface = (method) => (slot, material, points, normal, uv, color) =>
@@ -1398,25 +1396,24 @@ function metalGates(out, detail) {
   }
 }
 
-// The concrete apron joins the arch and iron leaves to the sheltered portal.
-// Its grove-side edge narrows at the wall ends and drops toward the clay sill.
+// The concrete apron joins the arch and iron leaves to the sheltered portal. Generic plan: it
+// runs the length of the frontage and, across the shelter width, reaches back to the shelter's
+// centre plane. Each station gives X, back Z, front Z and back-edge height.
 const apronStations = [
   [-7.9, -0.72, 0.16, -0.06],
-  [-6.4, -1.26, 0.17, -0.1],
-  [-4.1, -2.04, 0.17, -0.13],
-  [-1.8, -2.91, 0.13, -0.2],
-  [-0.51, -3.68, 0.15, -0.22],
-  [0.82, -4.18, 0.18, -0.27],
-  [2.51, -4.29, 0.17, -0.27],
-  [4.14, -3.87, 0.15, -0.21],
-  [6.22, -3.43, 0.16, -0.18],
-  [7.75, -2.36, 0.17, -0.16],
-  [9.36, -1.11, 0.2, -0.1],
+  [-6.2, -1.6, 0.16, -0.1],
+  [-4.6, -4.29, 0.16, -0.2],
+  [-2.3, -4.29, 0.16, -0.2],
+  [0, -4.29, 0.16, -0.2],
+  [2.3, -4.29, 0.16, -0.2],
+  [4.6, -4.29, 0.16, -0.2],
+  [7, -1.6, 0.16, -0.1],
+  [9.36, -0.72, 0.16, -0.06],
 ];
 
 function forecourtPaving(out, detail) {
   const controls =
-    detail === 0 ? apronStations.filter((_, i) => [0, 3, 5, 6, 8, 10].includes(i)) : apronStations;
+    detail === 0 ? apronStations.filter((_, i) => [0, 2, 4, 6, 8].includes(i)) : apronStations;
   const bands = [2, 3, 6, 9, 12][detail];
   const point = ([x, back, front, backHeight], j) => {
     const t = j / bands;

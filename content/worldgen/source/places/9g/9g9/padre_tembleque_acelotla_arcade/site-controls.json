@@ -2,10 +2,10 @@
   "format": "molen/landmark-site-controls@1",
   "id": "padre_tembleque_acelotla_arcade",
   "title": "Padre Tembleque Aqueduct — Acelotla",
-  "anchor": [-98.64599774, 19.8698868],
+  "anchor": [-98.646, 19.87],
   "wikidataId": "Q2840764",
   "heading": 0,
-  "terrainDatum": 2501.318945,
+  "terrainDatum": 2499.4,
   "mapArchive": "https://build.protomaps.com/20261121.pmtiles",
   "mapTiles": [
     {
@@ -55,45 +55,29 @@
       "sha256": "sha256:72f35dc5fb8d929bf807aca4beafed70508050b0cd7b93621658d28114ec0c07"
     }
   ],
-  "terrainBasis": "The masonry axis follows the aerial trace at the documented site. Terrarium sets the local placement datum, and the neighboring ground and water layers remain the viewer’s map context.",
+  "terrainBasis": "Withdrawn on 2026-12-15: OpenStreetMap does not map this arcade, and its earlier position and axis came from commercial imagery. The anchor is an approximate locality (rounded to 0.001°) at the documented site, the arcade is drawn on a generic north-south axis, and the placement is a draft until it is re-sourced from open data. Terrarium sets the local placement datum, and the neighboring ground and water layers remain the viewer’s map context.",
   "featureIds": [],
-  "outline": [
-    [9.395103, -25.670668],
-    [-0.713935, 7.464514],
-    [-2.885139, 6.802113],
-    [7.223899, -26.33307]
-  ],
-  "boundsOutline": [
-    [9.395103, -25.670668],
-    [-0.713935, 7.464514],
-    [-2.885139, 6.802113],
-    [7.223899, -26.33307]
-  ],
+  "outline": [[1, -8], [1, 8], [-1, 8], [-1, -8]],
+  "boundsOutline": [[1, -8], [1, 8], [-1, 8], [-1, -8]],
   "buildingIds": [],
-  "north": [8.309501, -26.001869],
-  "south": [-1.799537, 7.133313],
-  "span": 34.642935,
-  "axis": [-0.291807, 0.956477],
-  "deckStart": 4.55,
-  "deckSlope": -0.017896866994670052,
-  "deckWidth": 2.27,
+  "north": [0, -8],
+  "south": [0, 8],
+  "span": 16,
+  "axis": [0, 1],
+  "deckStart": 4.424985,
+  "deckSlope": -0.02,
+  "deckWidth": 2,
   "channelWidth": 0,
   "bays": [
-    {
-      "index": 0,
-      "center": 18.7,
-      "grade": -2.611646,
-      "clearWidth": 10.8,
-      "rise": 3.18,
-      "spring": 0.435329
-    }
+    { "index": 0, "center": 8, "grade": 0.000296, "clearWidth": 4, "rise": 2, "spring": 1.364985 }
   ],
   "mainArch": 0,
-  "pierBases": [-2.38508, -2.929003],
-  "pierHeads": [0.235329, 0.235329],
+  "pierBases": [0.864985, -1.145049],
+  "pierHeads": [1.164985, -0.345049],
   "crossings": [],
+  "layoutBasis": "One small round arch (Spanish Wikipedia: \"un pequeño arco en Acelotla\"). Generic layout, not measured: 4 m clear openings with semicircular heads, 1.7 m piers, 6 m solid abutments at each end (16 m overall), a 2 m deck over a covered channel. Terrarium z15 ground is sampled along the generic north-south axis; the deck follows the least-squares line through those samples (its gradient limited to 2%, pivoting on the arcade's midpoint), the arches spring 1.0 m above that line and the crowns sit 0.9 m below the deck top.",
   "positionReference": {
     "source": "https://whc.unesco.org/en/list/1463/",
-    "basis": "Documented site location checked against the visible crossing in World Imagery."
+    "basis": "Documented site locality only, rounded to 0.001°; the earlier imagery-registered position was withdrawn on 2026-12-15."
   }
 }

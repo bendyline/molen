@@ -14,8 +14,15 @@ export const surfaces = {
   moss: { slot: 'foundation', graph: 'stone_sandstone', roughness: 0.96 },
   wood: { slot: 'trim', graph: 'wood_plain', roughness: 0.95 },
 };
-const { axis, front, traces, grade } = site;
-const P = (u, y, v) => [u * axis[0] + v * front[0], y, u * axis[1] + v * front[1]];
+const { axis, front, grade, church, designOrigin } = site;
+// Generic church plan (site.church): u runs across the church along `axis`, v runs from the
+// facade line (v = 0) toward the chancel along `front`. designOrigin is the plan point that sits
+// on the mapped church node.
+const P = (u, y, v) => {
+  const a = u - designOrigin[0],
+    b = v - designOrigin[1];
+  return [a * axis[0] + b * front[0], y, a * axis[1] + b * front[1]];
+};
 const xz = ([u, v]) => {
   const [x, , z] = P(u, 0, v);
   return [x, z];
@@ -32,6 +39,17 @@ const green = rgb('7c8057'),
   rust = rgb('7e6554');
 const frame = rgb('806954'),
   wood = rgb('665947');
+const { length: L, width: W, wall: T, bay, chancel } = church;
+const side = W / 2 - T / 2,
+  row = W / 4,
+  chancelLine = L - chancel;
+// The photographed standing wall (with its conservation brace) is put on the east side wall over
+// the first two bays behind the facade; the photographed detached pier on the east nave row.
+const standingWall = [
+  [side, bay],
+  [side, 3 * bay],
+];
+const detachedPier = [row - 0.43, 2 * bay];
 
 function ground(u, v) {
   const x = (u - grade.origin[0]) / grade.spacing,
@@ -140,7 +158,7 @@ function ruin(out, a, b, h, width, level, seed) {
 }
 
 function pier(out, level) {
-  const [a, v] = traces.detachedPier,
+  const [a, v] = detachedPier,
     u = a + 0.43,
     y = ground(u, v);
   const f = F([u + 0.55, v], [u - 0.55, v]);
@@ -194,7 +212,7 @@ function pier(out, level) {
 
 function brace(out, level) {
   if (!level) return;
-  const [a, b] = traces.mainWall;
+  const [a, b] = standingWall;
   const t = 0.81,
     u = lerp(a[0], b[0], t),
     v = lerp(a[1], b[1], t);
@@ -245,12 +263,10 @@ function brace(out, level) {
 
 function fallen(out, level) {
   if (!level) return;
-  const n = level === 1 ? 9 : level === 2 ? 21 : 34;
+  const n = level === 1 ? 14 : level === 2 ? 30 : 46;
   for (let i = 0; i < n; i++) {
-    const [u, v] =
-      i % 3 === 0
-        ? [-14.7 + 3.88 * q(i * 12 + 32), 5.6 + q(i * 11 + 2) * 8.42]
-        : [-13.5 + q(i * 8 + 17) * 6.45, 16.01 + q(i * 11 + 3) * 7.62];
+    const lane = [-side + 1.2, -row, row, side - 1.2][i % 4];
+    const [u, v] = [lane + (q(i * 8 + 17) - 0.5) * 2.4, 1 + q(i * 11 + 3) * (L - 2)];
     const d = 0.21 + q(i + 13) * 0.47,
       y = ground(u, v);
     const h = 0.2 + q(i * 3 + 7) * 0.42;
@@ -269,8 +285,38 @@ function fallen(out, level) {
   }
 }
 
+// Outer walls and partitions as broken runs: each ~bay-long stretch survives or not by a fixed hash.
+function brokenRuns(out, level) {
+  const stretch = (p0, p1, seed, low = 0.4) => {
+    const alongU = p0[1] === p1[1];
+    const span = alongU ? p1[0] - p0[0] : p1[1] - p0[1];
+    const n = Math.max(1, Math.round(Math.abs(span) / (bay * 0.75)));
+    for (let i = 0; i < n; i++) {
+      if (q(seed * 5 + i * 3) < 0.36) continue;
+      const s0 = (i + 0.06) / n,
+        s1 = (i + 0.94) / n;
+      const a = alongU ? [p0[0] + span * s0, p0[1]] : [p0[0], p0[1] + span * s0];
+      const b = alongU ? [p0[0] + span * s1, p0[1]] : [p0[0], p0[1] + span * s1];
+      const top = low + q(seed + i * 7) * 0.7;
+      ruin(out, a, b, [top, top * 0.72], T * 0.85, level, seed * 11 + i);
+    }
+  };
+  stretch([-side, T / 2 + 0.4], [-side, L - T / 2], 2);
+  stretch([side, 3 * bay + 0.3], [side, L - T / 2], 3);
+  stretch([-side + T / 2, L - T / 2], [side - T / 2, L - T / 2], 4);
+  stretch([2, T / 2], [side + T / 2, T / 2], 5, 0.3);
+  // Pillar bases on both nave rows, one per bay from the facade to the chancel.
+  for (const [r, u] of [-row, row].entries())
+    for (let v = bay, i = 0; v < chancelLine - 1; v += bay, i++) {
+      if (u === row && v === 2 * bay) continue; // the detached pier
+      if (q(r * 23 + i * 5 + 2) < 0.3) continue;
+      const h = 0.25 + q(r * 7 + i * 11) * 0.45;
+      ruin(out, [u - 0.5, v], [u + 0.5, v], [h, h * 0.9], 1, level, 70 + r * 13 + i);
+    }
+}
+
 function build(out, level) {
-  const [a, b] = traces.mainWall;
+  const [a, b] = standingWall;
   const height = [3.64, 3.27, 3.15, 2.06];
   for (let i = 0; i < 3; i++) {
     const from = i / 3,
@@ -285,13 +331,16 @@ function build(out, level) {
       18 + i * 7,
     );
   }
-  const [n, c, w] = traces.westReturns;
-  ruin(out, n, c, [2.88, 1.68], 0.92, level, 24);
-  ruin(out, [c[0] - 0.23, c[1] + 0.24], w, [1.37, 0.62], 0.95, level, 34);
-  const [d, s, e] = traces.brokenInterior;
-  ruin(out, d, s, [1.56, 1.08], 1.12, level, 49);
-  ruin(out, s, e, [0.94, 0.46], 0.91, level, 59);
-  ruin(out, traces.foreFooting[0], traces.foreFooting[1], [0.55, 0.4], 0.94, level, 64);
+  // Photographed lower returns and interior courses, set as the sacristy and side-chapel
+  // partitions at the chancel line; the photographed footing as the facade footing.
+  const mid = (row + side) / 2;
+  ruin(out, [side - T / 2, chancelLine], [mid, chancelLine], [2.88, 1.68], 0.92, level, 24);
+  ruin(out, [mid, chancelLine], [row, chancelLine], [1.37, 0.62], 0.95, level, 34);
+  ruin(out, [-side + T / 2, chancelLine], [-mid, chancelLine], [1.56, 1.08], 1.12, level, 49);
+  ruin(out, [-mid, chancelLine], [-row, chancelLine], [0.94, 0.46], 0.91, level, 59);
+  ruin(out, [-side - T / 2 + 0.3, T / 2], [-2, T / 2], [0.55, 0.4], 0.94, level, 64);
+  ruin(out, [-row + 0.6, chancelLine], [row - 0.6, chancelLine], [0.4, 0.35], 0.9, level, 66);
+  brokenRuns(out, level);
   pier(out, level);
   brace(out, level);
   fallen(out, level);

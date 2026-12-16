@@ -4,4 +4,4 @@ Four curved beds surround the original fountain, leaving crossing grass walks op
 
 The daylight views show pale stone margins against mown lawn, dark planting strips and green citrus leaves. Brown-orange clay, yellow fruit and small pink and cream flowers are visible closer to the beds. Flower varieties, pot positions and seasonal display are representative. The shared stone and earth textures retain the same contrast at district distance.
 
-Aligned the four bed outlines to the native garden and circular basin, with the southeast curvature approximated from coarser imagery and the paired beds. The planted rims meet the sampled terrain and the separately modeled raised shoulder at the two southern beds. The original basin, crossing lawn, road lines and six placed landmarks stay intact.
+Laid out the four beds generically on the mapped basin and garden axes. The planted rims meet the sampled terrain and the separately modeled raised shoulder at the two southern beds. The original basin, crossing lawn, road lines and six placed landmarks stay intact. Commercial imagery references were removed on 2026-12-15; the beds, pots and anchor now follow open map data.

@@ -1,4 +1,4 @@
-/** Visible collapsed platform and stone fabric of Agrigento Temple B. */
+/** Published five-step basement of the Temple of Olympian Zeus at Agrigento, with generic fallen stone. */
 import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   floorSampler,
@@ -6,6 +6,8 @@ import {
   palette,
   surface,
 } from '../../../../../../../../packages/worldgen/scripts/montreal-museum-pavilion-geometry.mjs';
+import { tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import controls from '../site-controls.json' with { type: 'json' };
 
 export const surfaces = {
@@ -32,6 +34,193 @@ const value = (seed, lane) => {
   return ((Math.imul(a ^ (a >>> 14), 95132643) ^ (a >>> 8)) >>> 0) / 4294967295;
 };
 const blend = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+
+// Platform frame: a runs along the long axis (east-north-east), b across it (south-south-east).
+const platform = controls.platform;
+const bearing = (platform.axisDegrees * Math.PI) / 180;
+const U = [Math.cos(bearing), Math.sin(bearing)],
+  V = [-U[1], U[0]];
+const halfL = platform.lengthMeters / 2,
+  halfW = platform.widthMeters / 2;
+const at = (a, b) => [
+  platform.centre[0] + a * U[0] + b * V[0],
+  platform.centre[1] + a * U[1] + b * V[1],
+];
+const toFrame = ([x, z]) => {
+  const dx = x - platform.centre[0],
+    dz = z - platform.centre[1];
+  return [dx * U[0] + dz * U[1], dx * V[0] + dz * V[1]];
+};
+const rise = platform.stepRiseMeters,
+  tread = platform.stepTreadMeters,
+  steps = platform.steps;
+const band = (steps - 1) * tread + platform.stylobateMeters;
+const footing = -0.25;
+// Cross-section from the outer foot over the five steps to the inner face: [inset, height].
+const profile = [[0, footing]];
+for (let k = 0; k < steps; k++) {
+  profile.push([k * tread, (k + 1) * rise]);
+  profile.push([k < steps - 1 ? (k + 1) * tread : band, (k + 1) * rise]);
+}
+profile.push([band, footing]);
+
+const corners = [
+  [-1, -1],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+];
+const inset = ([sa, sb], d) => [sa * (halfL - d), sb * (halfW - d)];
+const edges = corners.map((start, i) => {
+  const end = corners[(i + 1) % 4];
+  const [a0, b0] = inset(start, 0),
+    [a1, b1] = inset(end, 0);
+  const length = Math.hypot(a1 - a0, b1 - b0);
+  const along = [(a1 - a0) / length, (b1 - b0) / length];
+  // Inward normal in the platform frame, then in model x/z.
+  const inwardFrame = [-along[1], along[0]];
+  const inward = [
+    inwardFrame[0] * U[0] + inwardFrame[1] * V[0],
+    inwardFrame[0] * U[1] + inwardFrame[1] * V[1],
+  ];
+  const tangent = [along[0] * U[0] + along[1] * V[0], along[0] * U[1] + along[1] * V[1]];
+  return { start, end, length, along, inward, tangent };
+});
+
+// Mapped paths stay open: rim intervals and stones are omitted where a path crosses.
+const routePoints = controls.routes.flatMap(({ points }) =>
+  points.slice(1).flatMap((q, i) => {
+    const p = points[i];
+    const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.5));
+    return Array.from({ length: n + 1 }, (_, k) => [
+      mix(p[0], q[0], k / n),
+      mix(p[1], q[1], k / n),
+    ]);
+  }),
+);
+const clearance = platform.routeClearanceMeters;
+const nearRoute = ([x, z], radius) =>
+  routePoints.some(([px, pz]) => Math.hypot(px - x, pz - z) < radius);
+
+// Where a path runs across the rim, the rim is broken along the crossing. A path that follows
+// the band for a long way breaks it only where it enters and leaves.
+const insetOf = ([a, b]) => Math.min(halfL - Math.abs(a), halfW - Math.abs(b));
+const edgeOf = ([a, b]) =>
+  halfL - Math.abs(a) < halfW - Math.abs(b)
+    ? a > 0
+      ? [1, b + halfW]
+      : [3, halfW - b]
+    : b < 0
+      ? [0, a + halfL]
+      : [2, halfL - a];
+const gaps = [[], [], [], []];
+for (const { points } of controls.routes) {
+  const dense = points.slice(1).flatMap((q, i) => {
+    const p = points[i];
+    const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.25));
+    return Array.from({ length: n }, (_, k) =>
+      toFrame([mix(p[0], q[0], k / n), mix(p[1], q[1], k / n)]),
+    );
+  });
+  dense.push(toFrame(points.at(-1)));
+  const inBand = dense.map((p) => {
+    const d = insetOf(p);
+    return d >= -clearance && d <= band + clearance;
+  });
+  for (let i = 0; i < dense.length; ) {
+    if (!inBand[i]) {
+      i++;
+      continue;
+    }
+    let j = i;
+    while (j + 1 < dense.length && inBand[j + 1]) j++;
+    const run = dense.slice(i, j + 1).map(edgeOf);
+    const byEdge = [0, 1, 2, 3].map((e) => run.filter(([k]) => k === e).map(([, s]) => s));
+    for (const [e, list] of byEdge.entries()) {
+      if (!list.length) continue;
+      const lo = Math.min(...list),
+        hi = Math.max(...list);
+      if (hi - lo <= 12) gaps[e].push([lo - clearance, hi + clearance]);
+      else {
+        const ends = [list[0], list.at(-1)];
+        for (const s of ends) gaps[e].push([s - clearance, s + clearance]);
+      }
+    }
+    i = j + 1;
+  }
+}
+
+function oriented(out, slot, a, b, c, want, color) {
+  const n = [
+    (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]),
+    (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]),
+    (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]),
+  ];
+  if (n[0] * want[0] + n[1] * want[1] + n[2] * want[2] < 0) tri(out, slot, a, c, b, color);
+  else tri(out, slot, a, b, c, color);
+}
+
+function rim(out, tier) {
+  const spacing = [8, 4, 2, 2][tier];
+  const counts = edges.map((edge) => Math.max(1, Math.ceil(edge.length / spacing)));
+  // Interval j of an edge is kept unless it overlaps a path crossing.
+  const keptByEdge = edges.map((edge, e) =>
+    Array.from({ length: counts[e] }, (_, j) => {
+      const s0 = (edge.length * j) / counts[e],
+        s1 = (edge.length * (j + 1)) / counts[e];
+      return !gaps[e].some(([lo, hi]) => hi > s0 && lo < s1);
+    }),
+  );
+  for (const [e, edge] of edges.entries()) {
+    const n = counts[e],
+      kept = keptByEdge[e];
+    const before = keptByEdge[(e + 3) % 4].at(-1),
+      after = keptByEdge[(e + 1) % 4][0];
+    const station = (j) =>
+      profile.map(([d, h]) => {
+        const p = inset(edge.start, d),
+          q = inset(edge.end, d);
+        const xz = at(mix(p[0], q[0], j / n), mix(p[1], q[1], j / n));
+        return [xz[0], grade(xz) + h, xz[1]];
+      });
+    const rings = Array.from({ length: n + 1 }, (_, j) => station(j));
+    for (let j = 0; j < n; j++) {
+      if (!kept[j]) continue;
+      const shade = blend(tone.coarse, tone.pale, value(e * 131 + j, 4) * 0.55);
+      for (let i = 0; i < profile.length - 1; i++) {
+        const [d0, h0] = profile[i],
+          [d1, h1] = profile[i + 1];
+        const od = -(h1 - h0),
+          oh = d1 - d0;
+        const len = Math.hypot(od, oh) || 1;
+        const want = [(od * edge.inward[0]) / len, oh / len, (od * edge.inward[1]) / len];
+        const slot = oh > 0 && (i === profile.length - 3 || (tier >= 2 && (i + j) % 5 === 2))
+          ? 'dressed'
+          : 'exposed';
+        const color = oh > 0 ? blend(shade, tone.honey, 0.18 + 0.1 * value(j, i)) : shade;
+        const a = rings[j][i],
+          b = rings[j][i + 1],
+          c = rings[j + 1][i + 1],
+          d = rings[j + 1][i];
+        oriented(out, slot, a, b, c, want, color);
+        oriented(out, slot, a, c, d, want, color);
+      }
+      // Close the cross-section where the rim is interrupted.
+      for (const [boundary, sign] of [
+        [j, -1],
+        [j + 1, 1],
+      ]) {
+        const neighbour = sign < 0 ? j - 1 : j + 1;
+        if (neighbour < 0 ? before : neighbour >= n ? after : kept[neighbour]) continue;
+        const ring = rings[boundary];
+        const want = [sign * edge.tangent[0], 0, sign * edge.tangent[1]];
+        const ids = earcut(profile.flat());
+        for (let t = 0; t < ids.length; t += 3)
+          oriented(out, 'exposed', ring[ids[t]], ring[ids[t + 1]], ring[ids[t + 2]], want, tone.dark);
+      }
+    }
+  }
+}
 
 function block(out, tier, slot, center, sizes, base, height, angle, seed, color, loose = false) {
   const [cx, cz] = center,
@@ -70,148 +259,16 @@ function block(out, tier, slot, center, sizes, base, height, angle, seed, color,
     });
   const taper =
     tier === 0 ? 1 : loose ? mix(0.72, 0.96, value(seed, 18)) : mix(0.94, 1, value(seed, 18));
-  const rings = [ring(base, 1, false), ring(base + height, taper, true)];
-  loft(out, slot, rings, color);
+  loft(out, slot, [ring(base, 1, false), ring(base + height, taper, true)], color);
 }
 
-function course(out, tier, s, index) {
-  const [ax, az] = s.start,
-    [bx, bz] = s.end;
-  const width = s.width;
-  const dx = bx - ax,
-    dz = bz - az,
-    length = Math.hypot(dx, dz);
-  const normal = [-dz / length, dx / length];
-  const angle = Math.atan2(dz, dx);
-  const rows = tier === 0 ? Math.min(s.steps, 2) : s.steps;
-  const span = [11, 4.8, 2.35, 1.72][tier];
-  for (let row = 0; row < rows; row++) {
-    const rowWidth = width * (1 - 0.2 * row);
-    const y = (s.height * row) / rows - 0.15;
-    const rowHeight = s.height / rows + 0.16;
-    const count = Math.ceil(length / span);
-    const shift = row * 0.045;
-    for (let i = 0; i < count; i++) {
-      const seed = 321 + row * 49 + index * 83 + i * 7;
-      const t = (i + 0.5) / count;
-      const offset = shift * width;
-      const center = [mix(ax, bx, t) + offset * normal[0], mix(az, bz, t) + offset * normal[1]];
-      const joint = tier === 0 ? 0.025 : 0.015 + value(seed, 20) * 0.045;
-      const stepWidth = length / count - joint;
-      const shade = blend(row === 0 ? tone.coarse : tone.honey, tone.pale, value(seed, 24) * 0.64);
-      const exposed = tier >= 2 && (i + row + index) % 4 === 1;
-      block(
-        out,
-        tier,
-        exposed ? 'dressed' : 'exposed',
-        center,
-        [stepWidth, rowWidth],
-        y,
-        rowHeight * (0.9 + value(seed, 21) * 0.14),
-        angle + 0.048 * (value(seed, 22) - 0.5),
-        seed,
-        shade,
-      );
-    }
-  }
-}
-
-function scatter(out, tier, patch) {
-  const count =
-    tier === 0
-      ? Math.min(2, patch.count)
-      : tier === 1
-        ? Math.ceil(0.76 * patch.count)
-        : Math.ceil((tier === 2 ? 1.42 : 1.96) * patch.count);
-  for (let i = 0; i < count; i++) {
-    const seed = 4187 + patch.patch * 231 + i * 17;
-    const a = (i * 0.381966 + value(seed, 3) * 0.21) * Math.PI * 2;
-    const weight = 0.1 + 0.54 * Math.sqrt(value(seed, 7));
-    const at = [
-      patch.center[0] + Math.cos(a) * weight * patch.radii[0],
-      patch.center[1] + Math.sin(a) * weight * patch.radii[1],
-    ];
-    const space = Math.min(...patch.radii);
-    const cap = Math.min(1.9, space * 0.7);
-    const width = mix(cap * 0.42, cap, value(seed, 8));
-    const depth = width * mix(0.58, 1.08, value(seed, 9));
-    const h = patch.height * (0.35 + value(seed, 10) * 0.72);
-    const angle = value(seed, 11) * Math.PI * 2;
-    const tint = blend(tone.dark, tone.pale, value(seed, 12));
-    block(out, tier, 'exposed', at, [width, depth], -0.18, h, angle, seed, tint, true);
-  }
-  if (patch.patch === 5 || patch.patch === 7 || patch.patch === 13) {
-    const [x, z] = patch.center;
-    const cap = Math.min(...patch.radii);
-    const extent = Math.min(2.65, cap * 1.55);
-    const seed = 829 + patch.patch * 197;
-    block(
-      out,
-      tier,
-      'exposed',
-      [x, z],
-      [extent, extent * 0.83],
-      -0.18,
-      1.38,
-      0.25,
-      seed,
-      tone.coarse,
-      true,
-    );
-    if (tier >= 1)
-      block(
-        out,
-        tier,
-        'exposed',
-        [x + 0.48, z - 0.25],
-        [extent * 0.76, extent * 0.69],
-        0.62,
-        1.36,
-        -0.34,
-        seed + 13,
-        tone.buff,
-        true,
-      );
-    if (tier >= 2) {
-      block(
-        out,
-        tier,
-        'exposed',
-        [x - 0.41, z + 0.34],
-        [extent * 0.81, extent * 0.68],
-        0.42,
-        1.04,
-        0.91,
-        seed + 19,
-        tone.coarse,
-        true,
-      );
-      block(
-        out,
-        tier,
-        'dressed',
-        [x + 0.18, z - 0.09],
-        [extent * 0.62, extent * 0.53],
-        1.57,
-        1.22,
-        0.75,
-        seed + 21,
-        tone.warm,
-        true,
-      );
-    }
-  }
-}
-
-function overturnedDrum(out, tier, model, index) {
-  const [x, z] = model.center;
-  const seed = 633 + index * 19;
+function overturnedDrum(out, tier, center, radius, depth, bearing, seed) {
+  const [x, z] = center;
   const n = [6, 10, 16, 24][tier];
-  const A = Math.cos(model.bearing),
-    B = Math.sin(model.bearing);
+  const A = Math.cos(bearing),
+    B = Math.sin(bearing);
   const tilt = 0.18 + 0.3 * value(seed, 5);
-  const radius = model.radius;
-  const ring = (depth, scale, rough) =>
+  const ring = (along, scale, rough) =>
     Array.from({ length: n }, (_, i) => {
       const a = (i / n) * Math.PI * 2;
       const serration = rough
@@ -220,38 +277,96 @@ function overturnedDrum(out, tier, model, index) {
       const u = Math.sin(a) * radius * scale * serration,
         w = Math.cos(a) * radius * scale * serration;
       return [
-        x + u * A - w * B + depth * B * tilt,
-        grade([x, z]) + radius * tilt - 0.12 + depth + tilt * u,
-        z + u * B + w * A - depth * A * tilt,
+        x + u * A - w * B + along * B * tilt,
+        grade([x, z]) + radius * tilt - 0.12 + along + tilt * u,
+        z + u * B + w * A - along * A * tilt,
       ];
     });
-  const h = model.depth;
-  const profile =
+  const steps =
     tier < 2
       ? [
           [0, 1],
-          [h, 0.89],
+          [depth, 0.89],
         ]
       : [
           [0, 1],
-          [h * 0.14, 0.984],
-          [h * 0.21, 0.95],
-          [h * 0.28, 0.984],
-          [h * 0.71, 0.91],
-          [h, 0.89],
+          [depth * 0.14, 0.984],
+          [depth * 0.21, 0.95],
+          [depth * 0.28, 0.984],
+          [depth * 0.71, 0.91],
+          [depth, 0.89],
         ];
   loft(
     out,
     'dressed',
-    profile.map(([d, r], i) => ring(d, r, i > 0 && tier >= 2)),
+    steps.map(([d, r], i) => ring(d, r, i > 0 && tier >= 2)),
     tone.honey,
   );
 }
 
+// Generic fallen stone just inside the rim. Seeded positions, not a record of individual blocks.
+const perimeter = (d) => 4 * (halfL - d) + 4 * (halfW - d);
+function alongInset(distance, d) {
+  const a = halfL - d,
+    b = halfW - d;
+  const legs = [
+    [[-a, -b], [a, -b]],
+    [[a, -b], [a, b]],
+    [[a, b], [-a, b]],
+    [[-a, b], [-a, -b]],
+  ];
+  let left = ((distance % perimeter(d)) + perimeter(d)) % perimeter(d);
+  for (const [p, q] of legs) {
+    const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (left <= length) return at(mix(p[0], q[0], left / length), mix(p[1], q[1], left / length));
+    left -= length;
+  }
+  return at(-a, -b);
+}
+
+function rubble(out, tier) {
+  if (tier === 0) return;
+  const { clusters, drums, seed: base } = controls.rubble;
+  for (let k = 0; k < clusters; k++) {
+    if (tier === 1 && k % 2) continue;
+    const seed = base + k * 231;
+    const d = band + 1.2 + 5.6 * value(seed, 2);
+    const centre = alongInset(((k + 0.5 + 0.6 * (value(seed, 1) - 0.5)) / clusters) * perimeter(d), d);
+    if (nearRoute(centre, clearance + 1.6)) continue;
+    const count = [0, 3, 6, 8][tier];
+    for (let i = 0; i < count; i++) {
+      const s = seed + i * 17;
+      const angle = (i * 0.381966 + value(s, 3) * 0.21) * Math.PI * 2;
+      const reach = 0.3 + 1.9 * Math.sqrt(value(s, 7));
+      const p = [centre[0] + Math.cos(angle) * reach, centre[1] + Math.sin(angle) * reach * 0.7];
+      if (nearRoute(p, clearance)) continue;
+      const width = mix(0.7, 1.8, value(s, 8));
+      const depth = width * mix(0.58, 1.08, value(s, 9));
+      const height = 0.45 + value(s, 10) * 0.8;
+      const tint = blend(tone.dark, tone.pale, value(s, 12));
+      block(out, tier, 'exposed', p, [width, depth], -0.18, height, value(s, 11) * Math.PI * 2, s, tint, true);
+    }
+  }
+  for (let k = 0; k < drums; k++) {
+    const seed = base + 977 + k * 53;
+    const d = band + 2 + 4 * value(seed, 2);
+    const centre = alongInset(((k + 0.3 + 0.4 * value(seed, 1)) / drums) * perimeter(d), d);
+    if (nearRoute(centre, clearance + 1.8)) continue;
+    overturnedDrum(
+      out,
+      tier,
+      centre,
+      1.25 + 0.4 * value(seed, 3),
+      0.7 + 0.18 * value(seed, 4),
+      (value(seed, 6) - 0.5) * 1.2,
+      seed,
+    );
+  }
+}
+
 function build(out, tier) {
-  for (const [i, row] of controls.sections.entries()) course(out, tier, row, i);
-  for (const patch of controls.patches) scatter(out, tier, patch);
-  for (const [i, fragment] of controls.fallen.entries()) overturnedDrum(out, tier, fragment, i);
+  rim(out, tier);
+  rubble(out, tier);
 }
 
 export const buildSkyline = (out) => build(out, 0);

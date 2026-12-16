@@ -254,10 +254,12 @@ function garage(out, tier) {
       facade(out, 'glass', openingA, openingB, sill, sill, top, top, dark);
     }
   }
-  roofDeck(out, shell, 22.81, [8, -53], roof);
-  box(out, 'stone', [0, 22.81, -62.8], [12.4, 26.7, -52.6], pale);
+  // Generic roof fittings: a stair core at the deck centre (5.3, -52.4); plant and screen rows inset
+  // from the deck's back-east corner (33, -85.5).
+  roofDeck(out, shell, 22.81, [5.3, -52.4], roof);
+  box(out, 'stone', [-0.9, 22.81, -57.5], [11.5, 26.7, -47.3], pale);
   if (!skyline) {
-    box(out, 'stone', [19.6, 22.81, -80], [28.4, 27.12, -72.8], pale);
+    box(out, 'stone', [20.6, 22.81, -79.5], [29.4, 27.12, -72.3], pale);
     for (let j = 0; j < (master ? 5 : 2); j++) {
       const z = -76 + j * (master ? 8.2 : 27);
       box(out, 'aluminum', [16.5, 22.83, z], [26.7, 24.62, z + 5.6], screen);

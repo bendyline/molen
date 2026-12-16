@@ -16,7 +16,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-19,657 triangles; 58,971 vertices; 7 material groups; 2,362,828 bytes. Native bounds: -26.190, -0.500, -41.358 to 26.273, 16.093, 42.086. Source hash: `sha256:733833c7c2912e59eb8c10cd6c0efebb04359fb93f0f122bd34cc513bf8a7905`.
+19,657 triangles; 58,971 vertices; 7 material groups; 2,362,828 bytes. Native bounds: -26.190, -0.500, -41.358 to 26.273, 16.093, 42.086. Source hash: `sha256:657ade7f7cfcb65f592b1445aaa081393695196516a9b9ec037c90da0c01048f`.
 
 {"x":"east","y":"up","z":"south"}
 
@@ -28,7 +28,7 @@ Run `node content/worldgen/source/places/ez/ezj/forest_of_remembrance/models/gen
 
 ## Pending work
 
-- The summit rises approximately 5.75 m above the entrance path in the model. Terraces, current tree heights, individual species assignment and unmapped planting positions are photo-led.
+- The summit rises approximately 5.75 m above the entrance path in the model. Terraces, current tree heights and individual species assignment are photo-led; the 56 unmapped planting positions follow a generic farthest-point fill of a 1 m grid inside the planted hill (at least 1.5 m from its edge and 1 m clear of paths), with olives nearest the mapped olives.
 - The plaque is represented by its dark face. Inscription text and park furniture outside the memorial parcel remain outside the modeled scope.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.

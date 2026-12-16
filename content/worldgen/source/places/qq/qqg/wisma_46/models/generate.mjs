@@ -149,7 +149,7 @@ await json('spec.json', {
   limitations: [
     'The architectural tip is 261.9 m. The mapped shaft parts fix the lower and upper plates. Podium heights, window spacing and the finer crown details remain visual approximations.',
     'The model covers the Wisma 46 tower, podium and attached parking wing. Independent BNI buildings and landscaped grounds use the map.',
-    'Aerial imagery and the documented South Lobby informed the placement and entrance geometry.',
+    'The mapped building outline and its shaft parts fix the placement; the documented South Lobby informs the entrance geometry.',
   ],
   qaCameras: cameras,
   importOptions: { optimize: false },

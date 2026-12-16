@@ -44,10 +44,8 @@ const soffit = rgb('858074');
 const shop = rgb('505c61');
 const pool = rgb('759db1');
 const grayRoof = rgb('92958d');
-const roofWalk = rgb('c8c0ac');
 const roofBeds = [rgb('687a52'), rgb('768762')];
 const poolStone = rgb('778984');
-const planterGreen = rgb('5e7457');
 const pavilionGlass = rgb('99adb5');
 // Local-metre outlines from the exact named podium and its four tower ways.
 const plot = [
@@ -304,53 +302,7 @@ function ridgeStrip(out, route, width, color, spacing, slot = 'wall') {
 }
 
 function roofLandscape(out, detail) {
-  const routes = [
-    [
-      [37.2, -88.6],
-      [23.3, -65.5],
-      [39.4, -43.5],
-      [69.6, -11.2],
-      [96.1, 8],
-      [121.4, 13.3],
-    ],
-    [
-      [51.3, 18.7],
-      [66.7, 45],
-      [64.7, 78.3],
-      [49.8, 100.6],
-      [29.7, 96.7],
-    ],
-    [
-      [-47, -56],
-      [-60, -31],
-      [-64.7, -6],
-      [-64.4, 18],
-      [-66.7, 53.3],
-      [-68.5, 94],
-      [-54.7, 115.3],
-      [-30, 138.3],
-      [-0.6, 166.6],
-      [24.5, 187.1],
-      [52.5, 190.9],
-      [71.5, 181.8],
-    ],
-    [
-      [-48.5, 88.9],
-      [-35.4, 111.7],
-      [-21.1, 125],
-      [-3.9, 122],
-      [11.8, 113.5],
-    ],
-    [
-      [16.1, 155.3],
-      [27, 165.7],
-      [51.3, 176.4],
-    ],
-  ];
-  for (const [index, route] of routes.entries()) {
-    if (!detail && index % 2) continue;
-    ridgeStrip(out, route, index === 2 ? 3.35 : 2.35, roofWalk, detail > 1 ? 6 : 15);
-  }
+  // Generic planted-bed stripes on the mapped six-level roof part (OSM way 1251733110).
   if (detail > 1) {
     for (let k = 0; k < 10; k++) {
       ridgeStrip(
@@ -417,30 +369,26 @@ function retainingBands(out, detail, ring) {
   }
 }
 
+// Paved open court: the OSM outline 340966116 notch between nodes 3481797583 and 11632513971,
+// closed across its southern mouth.
 const courts = [
   [
-    [-27, -94],
-    [-15, -100],
-    [5, -87],
-    [15.5, -69],
-    [7.3, -64],
-    [-4.4, -60],
-    [-15, -70],
-  ],
-  [
-    [-2.5, 7.8],
-    [9.1, -18.0],
-    [25.6, -20],
-    [42, 6],
-    [59.5, 24.3],
-    [66, 41],
-    [53.6, 81],
-    [46, 104],
-    [35.4, 99.2],
-    [13.0, 79.3],
-    [6.9, 65.9],
-    [10.6, 39.3],
-    [-3, 30.6],
+    [-23.04, -84.26],
+    [-4.49, -57.23],
+    [2.06, 10.89],
+    [-1.49, 18.79],
+    [-0.84, 37.05],
+    [2.49, 80.28],
+    [40.89, 116.26],
+    [52.79, 110.87],
+    [67.55, 95.26],
+    [66.29, 73.99],
+    [63.92, 37.05],
+    [51.74, 18.74],
+    [26.05, -20.51],
+    [5.08, -64.01],
+    [-3.62, -86.83],
+    [2.46, -92.87],
   ],
 ];
 function courtHeight(x, z) {
@@ -449,46 +397,6 @@ function courtHeight(x, z) {
     Math.min(2.8, 0.39 - 0.0174 * x - 0.0128 * z - 0.008 * Math.max(0, z - 44)),
   );
 }
-const terracePools = [
-  [
-    [-26.8, 98.5],
-    [-7.9, 101.4],
-    [-9.2, 114.6],
-    [-29.1, 111.5],
-  ],
-  [
-    [21, 147],
-    [49, 150],
-    [47.5, 164],
-    [19.2, 161.1],
-  ],
-];
-const gardens = [
-  [
-    [-10, -82],
-    [-6, -81],
-    [2, -70],
-    [-2.6, -69],
-  ],
-  [
-    [24, 32],
-    [35, 33.5],
-    [34.1, 37.4],
-    [24, 35.7],
-  ],
-  [
-    [45.4, 50.9],
-    [51.1, 52],
-    [49.5, 60.4],
-    [44.3, 58.2],
-  ],
-  [
-    [35.7, 80.6],
-    [39.8, 82],
-    [38.8, 90],
-    [34.4, 89.3],
-  ],
-];
 function hotelArrival(out, detail) {
   const front = [
     [141.95, 87.9],
@@ -520,11 +428,8 @@ function hotelArrival(out, detail) {
   }
 }
 function landscapedCourts(out, detail) {
-  for (const p of gardens) {
-    sides(out, 'wall', p, courtHeight, (x, z) => courtHeight(x, z) + 0.43, ivory);
-    triangles(out, 'planted', [p], (x, z) => courtHeight(x, z) + 0.55, planterGreen);
-  }
-  const [x, z] = [19.6, 72.8];
+  // Glass pavilion and shallow pool on the OSM Apple Store node 5832837190.
+  const [x, z] = [19.5, 72.8];
   const y = courtHeight(x, z);
   const box = (w, d) => [
     [x - w, z - d],
@@ -563,49 +468,9 @@ function plaza(out, detail) {
   roofLandscape(out, detail);
   for (const p of courts) triangles(out, 'wall', [p], courtHeight, pale);
   landscapedCourts(out, detail);
-  for (const p of terracePools) {
-    const y = Math.max(...p.map(([x, z]) => roofProfile(x, z))) + 0.1;
-    triangles(out, 'wall', [p], () => y + 0.15, ivory);
-    const center = p.reduce(([sx, sz], [x, z]) => [sx + x / p.length, sz + z / p.length], [0, 0]);
-    const inner = p.map(([x, z]) => [
-      center[0] + (x - center[0]) * 0.89,
-      center[1] + (z - center[1]) * 0.82,
-    ]);
-    triangles(out, 'water', [inner], () => y + 0.18, pool);
-  }
   if (detail) {
     retainingBands(out, detail, ring);
     hotelArrival(out, detail);
-    for (let i = 0; i < 8; i++) {
-      const x = 11.2 + i * 0.69,
-        z = -30.5 + i * 1.25,
-        y = 0.85 + i * 0.23;
-      triangles(
-        out,
-        'wall',
-        [
-          [
-            [x - 3, z],
-            [x + 22, z],
-            [x + 21.6, z + 1.18],
-            [x - 3.2, z + 1.18],
-          ],
-        ],
-        () => y,
-        ivory,
-      );
-      polyFace(
-        out,
-        'wall',
-        [
-          [x - 3, y - 0.23, z],
-          [x - 3, y, z],
-          [x + 22, y, z],
-          [x + 22, y - 0.23, z],
-        ],
-        pale,
-      );
-    }
   }
 }
 

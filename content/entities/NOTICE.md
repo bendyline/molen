@@ -1,7 +1,8 @@
 # molen.entities notice
 
 This pack (nature, aircraft, road vehicles, motorhomes, cycles, transit, watercraft and rail) is Molen's
-own work, licensed under the MIT License with the rest of the Molen repository.
+own work, licensed under the MIT License with the rest of the Molen repository, except the
+aircraft lettering and cockpit glyph atlases, which derive from OFL-licensed fonts (see "Fonts").
 
 Interior research photographs retain their individual licenses. The citation and attribution
 ledger is [source/INTERIORS.md](source/INTERIORS.md), with machine-readable records in
@@ -38,8 +39,7 @@ or mascots, and no claim to be an official replica). Civil liveries (airlines, c
 air ambulance, corporate) reproduce only the operator's colors, cheatlines and tail pattern. They
 carry no operator name, logo, emblem or wordmark, and use fictional registrations in the national
 format. No livery carries a manufacturer's logo. Lettering is outlined from Overpass, Overpass
-Mono and Jost (SIL OFL 1.1; the license texts are in the Molen repository's
-`content/entities/fonts/` and `content/earth/fonts/`). A paint scheme can be an operator's trade dress: these
+Mono and Jost (SIL OFL 1.1; see "Fonts" below). A paint scheme can be an operator's trade dress: these
 schemes identify a period or operator for simulation only, and a host can replace a type's
 `livery` component with its own.
 
@@ -86,6 +86,23 @@ generic two-tone and commuter schemes; the only lettering is the fictional repor
 (locomotives) or `MLNX` (cars) with plain numbers, unbranded containers and lumber wrap, and
 generic stencils such as the DOT-117 class marking. The monorail cars carry a plain car number
 and no operator name or emblem; their colour below the windows is the host's `vehicle.color`.
+
+## Fonts
+
+Aircraft stencils, registrations, serials, titles and cockpit legends are drawn from three
+typefaces licensed under the SIL Open Font License 1.1, independently of this pack's MIT license
+(rail lettering uses Molen's own block glyphs):
+
+- **Jost** Medium: Copyright 2020 The Jost Project Authors
+  (https://github.com/indestructible-type/Jost). License: `licenses/Jost-OFL.txt`.
+- **Overpass** Regular and SemiBold, and **Overpass Mono** SemiBold: Copyright 2021 The Overpass
+  Project Authors (https://github.com/RedHatOfficial/Overpass). License:
+  `licenses/Overpass-OFL.txt`.
+
+Exterior lettering is outlined into model geometry and livery polygons. Cockpit legends use four
+full-ASCII bitmap glyph atlases rasterized from these fonts (`period` from Jost Medium, `technical`
+from Overpass SemiBold, `display` from Overpass Mono SemiBold, `modern` from Overpass Regular),
+embedded as textures in the aircraft GLBs that use them. No font file is included.
 
 ## Statement
 

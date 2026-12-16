@@ -354,17 +354,14 @@ function court(out, arcs) {
   const seats = arcs
     .map((u) => span(u, 0, bowl.floor))
     .map(([x, y, z]) => [x * 0.987, y, z * 0.987]);
+  // The stage court is the stage footprint widened 2.5 m to the sides and back.
+  const { frontZ, backZ, run } = site.stage;
   const north = [
-    [16.2, -2.76, -2.2],
-    [16.9, -2.59, -6.5],
-    [15.3, -2.52, -10.3],
-    [9.2, -2.56, -12.3],
-    [-0.05, -2.71, -12.4],
-    [-11.9, -2.97, -11.0],
-    [-16.55, -3.12, -8.9],
-    [-17.4, -3.08, -4.4],
-    [-16.4, -2.84, -1.4],
-  ];
+    [run[1] + 2.5, frontZ + 1],
+    [run[1] + 2.5, backZ - 2.5],
+    [run[0] - 2.5, backZ - 2.5],
+    [run[0] - 2.5, frontZ + 1],
+  ].map(([x, z]) => [x, bowl.floor, z]);
   const basin = [...seats, ...north];
   const ring = site.perimeter.map(({ point: [x, z], height }) => [
     x,

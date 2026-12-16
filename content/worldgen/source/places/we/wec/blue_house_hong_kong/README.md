@@ -8,7 +8,7 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Blue House (Hong Kong)](https://qualla.com/blue-house-hong-kong/)
 
-Current construction uses exact native named-photographer CC0 2020 front/corner after Qualla-first111records. Twelve front paired-door pockets and closed ornamental railings built from inspected native detail. Earlier attribution/private/aerial controls are historical and excluded; full original four-unit house/white74A/roof/rear access/shopfront scope retained, broader rear/hidden roof fidelity pending. Dimensions, recesses, iron profiles and current condition remain estimates.
+Current construction uses exact native named-photographer CC0 2020 front/corner after Qualla-first111records. Twelve front paired-door pockets and closed ornamental railings built from inspected native detail. Earlier attribution/private controls are historical and excluded; full original four-unit house/white74A/roof/rear access/shopfront scope retained, broader rear/hidden roof fidelity pending. Dimensions, recesses, iron profiles and current condition remain estimates.
 
 Four contiguous72–74A Stone Nullah Lane units only, including white-painted74A. Separate Yellow/Orange Houses, courtyard landscaping, neighboring bridges, interiors, signs lettering and street furniture excluded.
 

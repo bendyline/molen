@@ -34,6 +34,17 @@ const noise = (i, j, k = 0) => ((((i * 317 + j * 191 + k * 643 + 97) % 1069) + 1
 const ring = outwardRing(plan.outer);
 const box = (out, slot, x0, x1, z0, z1, y0, y1, color, bottom = false) =>
   fbox(out, slot, F, x0, x1, y0, y1, z0, z1, color, { bottom });
+// Plan extents from the 1910-11 survey plate, in court axes (+u east, +v south).
+const span = (points, axis) => [
+  Math.min(...points.map((p) => p[axis])),
+  Math.max(...points.map((p) => p[axis])),
+];
+const [outerWest, outerEast] = span(plan.outer, 0),
+  [outerNorth] = span(plan.outer, 1);
+const [innerWest, innerEast] = span(plan.inner, 0),
+  [innerNorth, innerSouth] = span(plan.inner, 1);
+const [stairWest, stairEast] = span(plan.stair, 0),
+  [stairFoot] = span(plan.stair, 1);
 
 function cap(out, slot, ring, Y, c) {
   const ids = earcut(ring.flat());
@@ -204,28 +215,29 @@ function drum(out, center, low, high, radius, rim, cfg, key) {
 
 function chapels(out, cfg) {
   // Faces toward the court. The lower open cells and the two western ring chambers are distinct.
+  const [westDepth, eastDepth, southDepth] = plan.chapelDepth;
   const sides = [
     {
-      a: [-6.4, 8.02],
-      b: [-6.34, -8.22],
+      a: [innerWest, innerSouth],
+      b: [innerWest, innerNorth],
       tops: [1.65, 1.79, 2.31, 2.48, 2.63, 2.22, 1.82],
-      depth: 1.8,
+      depth: westDepth,
       arches: [0, 1, 2, 5],
       key: 1,
     },
     {
-      a: [6.31, -8.2],
-      b: [6.13, 7.92],
+      a: [innerEast, innerNorth],
+      b: [innerEast, innerSouth],
       tops: [2.42, 2.68, 2.45, 2.14, 2.85, 2.71, 1.93],
-      depth: 1.79,
+      depth: eastDepth,
       arches: [0, 2, 4, 5],
       key: 2,
     },
     {
-      a: [6.08, 7.94],
-      b: [-6.4, 7.96],
+      a: [innerEast, innerSouth],
+      b: [innerWest, innerSouth],
       tops: [2.46, 2.74, 2.98, 2.31, 2.51],
-      depth: 1.83,
+      depth: southDepth,
       arches: [0, 1, 3],
       key: 3,
     },
@@ -294,11 +306,15 @@ function chapels(out, cfg) {
 
 function simpleCamp(out, cfg) {
   const [x, z] = plan.stupaCentre;
+  // The photo-based moulding profile is scaled so its foot matches the plate's base outline.
+  const [hx, hz] = plan.stupaHalfSize;
+  const sx = hx / 2.87,
+    sz = hz / 2.78;
   const rim = [
-    [x - 2.84, z - 2.77],
-    [x + 2.65, z - 2.8],
-    [x + 2.68, z + 2.65],
-    [x - 2.82, z + 2.69],
+    [x - 2.75 * sx, z - 2.73 * sz],
+    [x + 2.75 * sx, z - 2.73 * sz],
+    [x + 2.75 * sx, z + 2.73 * sz],
+    [x - 2.75 * sx, z + 2.73 * sz],
   ];
   const mouldings = [
     [-0.02, 0.19, 2.87, 2.78, 'rubble', schist],
@@ -308,7 +324,7 @@ function simpleCamp(out, cfg) {
     [0.78, 0.92, 2.63, 2.52, 'slabs', top],
   ];
   for (const [a, b, w, d, slot, c] of mouldings)
-    box(out, slot, x - w, x + w, z - d, z + d, a, b, c);
+    box(out, slot, x - w * sx, x + w * sx, z - d * sz, z + d * sz, a, b, c);
   cap(
     out,
     'court',
@@ -316,16 +332,22 @@ function simpleCamp(out, cfg) {
     0.929,
     tint(courtColor, 1.055),
   );
-  const num = 7;
+  // The stupa's own north steps, within the projection drawn on the plate.
+  const [stepWest, stepEast] = span(plan.stupaStair, 0),
+    [stepFront, baseFace] = span(plan.stupaStair, 1);
+  const su = (stepWest + stepEast) / 2,
+    half = (stepEast - stepWest) / 2;
+  const num = 7,
+    back = baseFace + 0.34;
   for (let i = 0; i < num; i++) {
-    const v = z - 4.72 + i * (1.94 / num);
+    const v = stepFront + i * ((baseFace - stepFront - 0.01) / num);
     box(
       out,
       i % 3 === 2 ? 'ashlar' : 'slabs',
-      x - 0.86,
-      x + 0.87,
+      su - half + 0.12,
+      su + half - 0.12,
       v,
-      z - 2.43,
+      back,
       0.003,
       (i + 1) * 0.129,
       tint(tread, 0.93 + noise(i, 23) * 0.13),
@@ -336,10 +358,10 @@ function simpleCamp(out, cfg) {
       box(
         out,
         'rubble',
-        x + side * 0.84 - 0.14,
-        x + side * 0.84 + 0.14,
-        z - 4.0,
-        z - 2.43,
+        su + side * (half - 0.14) - 0.14,
+        su + side * (half - 0.14) + 0.14,
+        stepFront + 0.72,
+        back,
         0.01,
         0.39,
         schist,
@@ -350,7 +372,8 @@ function simpleCamp(out, cfg) {
     const a = rim[j],
       b = rim[(j + 1) % 4],
       f = wallFace(map(b), map(a));
-    for (let i = 0; i < 11; i++) {
+    const stones = Math.floor((f.length - 0.15) / 0.477);
+    for (let i = 0; i < stones; i++) {
       const u = 0.1 + i * 0.477;
       fbox(
         out,
@@ -369,21 +392,24 @@ function simpleCamp(out, cfg) {
 }
 
 function approach(out, cfg) {
+  // The flight of 15 steps up from the Court of Many Stupas, inside the plate's stair opening.
   const t = plan.entryHeight,
-    n = 11;
-  const x = 0.73,
-    z0 = -12.24,
-    dz = 2.48 / n;
+    n = 15;
+  const x = (stairWest + stairEast) / 2,
+    half = (stairEast - stairWest) / 2 - 0.27;
+  const z0 = stairFoot,
+    end = outerNorth + 0.43,
+    dz = (end - z0 - 0.24) / n;
   for (let j = 0; j < n; j++) {
     const y = t + (-t * (j + 1)) / n,
       z = z0 + j * dz;
     box(
       out,
       'slabs',
-      x - 0.72,
-      x + 0.72,
+      x - half,
+      x + half,
       z,
-      -9.52,
+      end,
       t - 0.32,
       y,
       tint(tread, 0.88 + 0.24 * noise(j, 23)),
@@ -392,8 +418,8 @@ function approach(out, cfg) {
       box(
         out,
         'ashlar',
-        x - 0.72,
-        x + 0.72,
+        x - half,
+        x + half,
         z - 0.005,
         z + 0.077,
         y - 0.046,
@@ -402,27 +428,39 @@ function approach(out, cfg) {
       );
     }
   }
-  for (const u of [-0.14, 1.58]) {
-    const a = [u - 0.135, -12.22],
-      b = [u + 0.135, -12.22],
-      c = [u + 0.135, -9.66],
-      d = [u - 0.135, -9.66];
+  for (const u of [x - half - 0.135, x + half + 0.135]) {
+    const a = [u - 0.135, stairFoot + 0.02],
+      b = [u + 0.135, stairFoot + 0.02],
+      c = [u + 0.135, outerNorth + 0.29],
+      d = [u - 0.135, outerNorth + 0.29];
     quad4(out, 'slabs', P(a, t + 0.22), P(d, 0.25), P(c, 0.25), P(b, t + 0.22), grey);
     quad4(out, 'rubble', P(d, 0.25), P(a, t + 0.22), P(a, t - 0.48), P(d, t - 0.48), schist);
     quad4(out, 'rubble', P(b, t + 0.22), P(c, 0.25), P(c, t - 0.48), P(b, t - 0.48), schist);
   }
-  const f = wallFace(map([8.33, -9.76]), map([-8.25, -9.74]));
-  const u = 8.33 - 0.73;
-  weatheredWall(out, f, 0, u - 0.83, -0.14, 1.1, 0.54, cfg, 77);
-  weatheredWall(out, f, u + 0.83, f.length, -0.14, 0.92, 0.56, cfg, 78);
+  // The court's north wall, standing between the north cell range and the open court.
+  const east = outerEast - 0.47,
+    west = outerWest + 0.5;
+  const f = wallFace(map([east, outerNorth]), map([west, outerNorth]));
+  const u = east - x,
+    gap = half + 0.38;
+  const thickness = innerNorth - outerNorth;
+  weatheredWall(out, f, 0, u - gap, -0.14, 1.1, thickness, cfg, 77);
+  weatheredWall(out, f, u + gap, f.length, -0.14, 0.92, thickness, cfg, 78);
 }
 function apronDetail(out, cfg) {
   if (cfg.detail < 2) return;
   const n = cfg.detail === 3 ? 94 : 48;
+  const [sx, sz] = plan.stupaCentre,
+    [hx, hz] = plan.stupaHalfSize;
+  const [stepFront] = span(plan.stupaStair, 1);
+  const x0 = innerWest + 0.56,
+    x1 = innerEast - 0.64,
+    z0 = innerNorth + 0.88,
+    z1 = innerSouth - 0.35;
   for (let i = 0; i < n; i++) {
-    const x = -5.72 + noise(i, 48) * 11.4,
-      z = -7.3 + noise(i, 47) * 14.8;
-    if (Math.abs(x - 0.72) < 2.9 && z > -3.47 && z < 4.5) continue;
+    const x = x0 + noise(i, 48) * (x1 - x0),
+      z = z0 + noise(i, 47) * (z1 - z0);
+    if (Math.abs(x - sx) < hx + 0.03 && z > stepFront - 0.25 && z < sz + hz + 0.2) continue;
     const d = 0.03 + 0.12 * noise(i, 27),
       h = 0.005 + 0.017 * noise(i, 29);
     tri(

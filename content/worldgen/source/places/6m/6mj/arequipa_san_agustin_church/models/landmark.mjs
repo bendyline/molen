@@ -16,7 +16,8 @@ export const surfaces = {
   sillar: surface('wall', 'stone_limestone_weathered', 0.97),
   carve: surface('trim', 'stone_limestone_raw', 0.92),
   joint: surface('foundation', 'stone_ashlar', 0.93),
-  roof: surface('roof', 'metal_standing_seam', 0.9, 0.12),
+  // Generic regional choice: no open source shows the roof finish, so the barrel nave reads as a sillar vault.
+  roof: surface('roof', 'stone_limestone_raw', 0.9),
   paint: surface('wall', 'stucco', 0.95),
   wood: surface('door', 'wood_plain', 0.91),
   metal: surface('trim', 'metal_painted', 0.83, 0.22),
@@ -34,7 +35,7 @@ const c = palette({
   deeper: 'a99c89',
   crown: 'd9cbbb',
   cold: 'ada497',
-  roof: 'aaa49c',
+  roof: 'c4bcae',
   sandstone: 'c5b9a8',
   shade: '343946',
   grille: '35342d',

@@ -2,17 +2,16 @@
 
 ![Molen preview](preview.png)
 
-Complete independent medium-fi White Kitchen exterior: low log shell, closed green hipped standing-seam roof, pale capped chimney seated through the roof, one real recessed wooden door, two real recessed white-framed divided windows, log corner ends, modest plinth and supported low threshold. Photo/aerial interpretation, with explicit positional and hidden-detail uncertainty. No adjacent icehouse/woodshed, planting, sign lettering, people or copied photo pixels are baked in.
+Complete independent medium-fi White Kitchen exterior: low log shell, closed green hipped standing-seam roof, pale capped chimney seated through the roof, one real recessed wooden door, two real recessed white-framed divided windows, log corner ends, modest plinth and supported low threshold. Photo interpretation, with explicit positional and hidden-detail uncertainty. No adjacent icehouse/woodshed, planting, sign lettering, people or copied photo pixels are baked in.
 
 ## Evidence and reconstruction
 
 Published dimensions and reconstructed details are separated in spec.json. Primary references:
 
 - [Reference](https://www.ypmuseum.ru/object/lednik-belaya-kuhnya-drovyanoy-saray)
-- [Reference](https://www.google.com/maps/@54.076364,37.526021,20z/data=!3m1!1e3)
 - [Reference](https://commons.wikimedia.org/wiki/File:Хозяйственные_постройки_-_Кухня.jpg)
 
-Complete independent medium-fi White Kitchen exterior: low log shell, closed green hipped standing-seam roof, pale capped chimney seated through the roof, one real recessed wooden door, two real recessed white-framed divided windows, log corner ends, modest plinth and supported low threshold. Photo/aerial interpretation, with explicit positional and hidden-detail uncertainty. No adjacent icehouse/woodshed, planting, sign lettering, people or copied photo pixels are baked in.
+Complete independent medium-fi White Kitchen exterior: low log shell, closed green hipped standing-seam roof, pale capped chimney seated through the roof, one real recessed wooden door, two real recessed white-framed divided windows, log corner ends, modest plinth and supported low threshold. Photo interpretation, with explicit positional and hidden-detail uncertainty. No adjacent icehouse/woodshed, planting, sign lettering, people or copied photo pixels are baked in.
 
 ## Model and axes
 
@@ -28,8 +27,8 @@ Run `node content/worldgen/source/places/uc/ucd/white_kitchen_yasnaya_polyana/mo
 
 ## Pending work
 
-- Complete independent medium-fi White Kitchen exterior: low log shell, closed green hipped standing-seam roof, pale capped chimney seated through the roof, one real recessed wooden door, two real recessed white-framed divided windows, log corner ends, modest plinth and supported low threshold. Photo/aerial interpretation, with explicit positional and hidden-detail uncertainty. No adjacent icehouse/woodshed, planting, sign lettering, people or copied photo pixels are baked in.
-- The museum group photograph identifies the central low log White Kitchen, green hip, pale chimney, left wooden door and two divided white windows. Ordinary aerial imagery shows the matching separate green roof in the service courtyard behind Tolstoy House, with the southwest flower bed matching the ground photo. The retained PMTiles and current OSM neighborhood map omit this footprint; reject toilet way167382259 as unrelated. Photo-derived roof center[37.526028,54.076367] and9.6x7m plan are author estimates, about5m positional/15degree facing uncertainty, not an OSM or surveyed footprint. X southeast follows the visible roof; front+Z southwest faces the flower bed. Existing mapped buildings stay independent.
+- Complete independent medium-fi White Kitchen exterior: low log shell, closed green hipped standing-seam roof, pale capped chimney seated through the roof, one real recessed wooden door, two real recessed white-framed divided windows, log corner ends, modest plinth and supported low threshold. Photo interpretation, with explicit positional and hidden-detail uncertainty. No adjacent icehouse/woodshed, planting, sign lettering, people or copied photo pixels are baked in.
+- The museum group photograph identifies the central low log White Kitchen, green hip, pale chimney, left wooden door and two divided white windows. The museum presents it in one service group with the icehouse and woodshed. The retained PMTiles and current OSM neighborhood map omit this footprint; reject toilet way167382259 as unrelated. No open source maps it, so the position is withdrawn to an approximate locality; the 9.6x7m plan is a photo-led estimate and the axes follow the estate grid of the mapped OSM Tolstoy House (way 99697450, 51°/141°), with the front toward the photographed flower bed. X southeast; front+Z southwest. Existing mapped buildings stay independent.
 - Photo-led2.45m log walls, green hip ridge4.05m and pale chimney cap5.2m above one level floor. Door/window dimensions, hidden rear, roof pitch, chimney offset and course count are reconstructed. Standard native ground varies0.86m; floor0.4673049077492806m above the outside provider and supported low treads approximate contact. No sloped roof/floor or surveyed historical level claim.
 - Retained Protomaps20261020 and Mapzen201x201/6m terrain. Outside southwest garden control[0,6] gives224.73946974947046m datum. There is no mapped kitchen footprint to own or replace. Preserve all243resident/295wider independent buildings, original roads, DEM samples and ponds. Cut only the reconstructed occupied kitchen footprint; low threshold treads seat into original soil, leaving the surrounding courtyard open.
 

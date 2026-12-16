@@ -1,8 +1,8 @@
 // Local build hints only. Release/download integrity checks always hash the actual bytes.
-import { randomUUID } from 'node:crypto';
 import { statSync } from 'node:fs';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { replaceFile } from './replace-file.mjs';
 
 const FORMAT = 'molen/asset-file-cache@1';
 // Hashing reads whole files, and callers hand over thousands at once (every output of the
@@ -84,9 +84,7 @@ export async function createAssetFileCache(root, { force = false } = {}) {
     },
     async save() {
       await mkdir(dirname(file), { recursive: true });
-      const temporary = `${file}.${randomUUID()}.tmp`;
-      await writeFile(temporary, `${JSON.stringify({ format: FORMAT, entries: [...entries] })}\n`);
-      await rename(temporary, file);
+      await replaceFile(file, `${JSON.stringify({ format: FORMAT, entries: [...entries] })}\n`);
     },
   };
 }

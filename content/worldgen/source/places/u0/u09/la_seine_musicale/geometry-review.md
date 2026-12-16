@@ -14,3 +14,5 @@ The placement suppresses nine fragments of five venue records at detailed zoom. 
 | Closeup | 30,326 |
 
 The source `sha256:da94415f43acad294e5b677a60dd3c6545d45a207f57a717318b682f9a5c2794` and runtime `sha256:6c21cda9db91600c29e24d22086895fdf9ffa5577e3141ac4e42ad569830d697` passed exact model verification. The portable scene validated and produced `sha256:b1d5016153d8989f2a72b641b1c7eafc4be9e2166d8612e3bb1f600e3524856d` after 30 ticks. [Signed native evidence](native-placement-review.json)
+
+Commercial imagery references were removed on 2026-12-15. The deck edges now follow the mapped venue outline at each station, the auditorium centre the mapped auditorium part, and the entrance stairs the mapped west steps (the unmapped east stair mirrors it about the deck centreline).

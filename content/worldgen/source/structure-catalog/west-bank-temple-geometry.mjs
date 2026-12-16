@@ -71,9 +71,12 @@ function portico(out, f, definition, level) {
       fbox(out, 'broken', f, u - 1.04, u + 1.06, -0.13, 0.18, v - 1.15, v + 1.11, ashlar);
     }
   }
+  // Generic rule: the architrave overhangs the end columns of the row by 1.96 m.
+  const rowStart = Math.min(...across) - 1.96,
+    rowEnd = Math.max(...across) + 1.96;
   for (const [a, b, y] of [
-    [-21.75, brokenStart - 0.21, 7.23],
-    [brokenEnd + 0.1, 22.47, 7.12],
+    [rowStart, brokenStart - 0.21, 7.23],
+    [brokenEnd + 0.1, rowEnd, 7.12],
   ]) {
     fbox(out, 'dressed', f, u - 1.63, u + 1.51, 6.87, y, a, b, sillStone, { bottom: true });
     if (level > 1) fbox(out, 'broken', f, u - 1.72, u - 1.58, 7.02, 7.13, a, b, ashlar);

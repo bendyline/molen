@@ -401,14 +401,17 @@ function plazaEave(out) {
 }
 
 function roofRanges(out, level) {
-  // Aerially separated ridge runs. The exact court edges remain open under each ring.
-  const insetWall = { u: -22.9, v0: -47.0, v1: -33.92, y: 17.11 };
-  const insetEave = { u: -23.31, v0: -47.4, v1: -33.58, y: 17.1 };
+  // One hipped ridge run per rectangular wing of the OSM outline; the native court edges remain
+  // open under each ring. Generic church rule on the OSM church range (u -23.12 to 51.39,
+  // v -55.08 to -26.14): the raised nave is its middle half, centred on its axis, and runs from
+  // the west front to the centre line of the east block, which takes the eastern third.
+  const insetWall = { u: -22.9, v0: -47.85, v1: -33.38, y: 17.11 };
+  const insetEave = { u: -23.31, v0: -48.25, v1: -32.98, y: 17.1 };
   eaveWall(out, -23.12, -55.07, 51.37, -26.08, 11.33, 13.55, warmMasonry);
-  eaveWall(out, insetWall.u, insetWall.v0, 31.7, insetWall.v1, 14.21, insetWall.y, warmMasonry);
-  eaveWall(out, 26.27, -54.32, 50.73, -16.24, 12.98, 15.67, warmMasonry);
+  eaveWall(out, insetWall.u, insetWall.v0, 38.44, insetWall.v1, 14.21, insetWall.y, warmMasonry);
+  eaveWall(out, 26.77, -54.32, 50.73, -16.24, 12.98, 15.67, warmMasonry);
   hip(out, -23.35, -55.3, 51.62, -26.05, 13.53, 6.02, grayTile);
-  hip(out, insetEave.u, insetEave.v0, 32.0, insetEave.v1, insetEave.y, 3.72, redTile);
+  hip(out, insetEave.u, insetEave.v0, 38.74, insetEave.v1, insetEave.y, 3.72, redTile);
   // Close the plaza-facing underside of the high church inset at its existing wall and tile edges.
   quad4(
     out,
@@ -419,7 +422,7 @@ function roofRanges(out, level) {
     P(insetEave.u, insetEave.y, insetEave.v0),
     carved,
   );
-  hip(out, 26.05, -54.65, 50.92, -16.0, 15.64, 5.72, redTile);
+  hip(out, 26.55, -54.65, 50.92, -16.0, 15.64, 5.72, redTile);
   hip(out, -23.72, -26.26, 37.9, -13.75, 11.45, 3.8, redTile);
   hip(out, 19.34, -16.0, 38.21, 59.43, 10.73, 5.1, redTile);
   hip(out, -23.82, -13.98, -5.68, 59.43, 10.83, 4.9, redTile);

@@ -1,9 +1,14 @@
 import { molenScripts } from '@bendyline/molen-client/vite';
 import { defineConfig } from 'vite';
+import { thirdPartyNotices } from '../shared/third-party-notices.mjs';
+
+// THIRD-PARTY-NOTICES.txt in the build: the licences of the packages the page and Worker bundle.
+const notices = thirdPartyNotices();
 
 export default defineConfig({
   base: './',
-  plugins: [molenScripts()],
+  plugins: [molenScripts(), notices.page],
+  worker: { plugins: () => [notices.worker] },
   build: {
     target: 'es2022',
     // main.ts mounts with a top-level `await`, and both the client's WebGPU driver and the

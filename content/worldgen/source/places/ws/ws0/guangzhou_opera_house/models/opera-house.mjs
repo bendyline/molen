@@ -21,7 +21,9 @@ const mainFooting = tint('777a76');
 const annexFooting = tint('a5a79e');
 const paletteRef = 'palette:#ffffff';
 
-// The aerial reference distinguishes the two envelopes within the connected OSM relation.
+// The connected OSM relation 10061850 splits at its south passage notch and north junction vertex.
+// Each hall base vertex sits 5 m inside the matching principal OSM vertex, toward the hall
+// centroid, as a generic allowance for the outward shell flare.
 // Site controls retain +X east and +Z south toward the Pearl River.
 const originalSitePoint = [113.317, 23.1175];
 const siteOffset = [11, -33];
@@ -38,12 +40,12 @@ export const operaHouseSite = {
 };
 const hallFootprints = {
   main: [
-    [-76, -90], [-76, -28], [-50, 8], [-6, 32],
-    [12, -14], [30, -31], [32, -67], [-23, -92],
+    [-76.4, -94], [-78.7, -27.2], [-52, 8.2], [-6.6, 32.9],
+    [12.3, -18.7], [31.3, -33.7], [33.6, -64.9], [-26.8, -95.3],
   ],
   annex: [
-    [43, -65], [43, -31], [36, -14], [48, 0],
-    [85, -10], [101, -36], [94, -64], [72, -80],
+    [41.8, -63.4], [41.2, -34.1], [34, -12.7], [46.3, 0.5],
+    [86.3, -10.5], [101.5, -37], [96, -61.3], [75.1, -82.5],
   ],
 };
 

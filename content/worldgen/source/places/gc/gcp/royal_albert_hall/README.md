@@ -8,7 +8,7 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Royal Albert Hall](https://qualla.com/royal-albert-hall/)
 
-Surviving2012–14 exterior plus current aerial controls form;1986 roof used only as historical comparison and2018temporary scaffolds excluded. Source photographs and primary descriptions inform exterior rather than a surveyed mesh.
+Surviving2012–14 exterior controls form;1986 roof used only as historical comparison and2018temporary scaffolds excluded. Source photographs and primary descriptions inform exterior rather than a surveyed mesh.
 
 Native smooth-ellipse approximation of core73.314m by83.845m and roof58.394m by68.863m with four separately bounded porches; all native vertices retained as controls. Primary MOLA nominal dimensions/street-relative roof36.6m guide vertical hierarchy; database part height43.8/46.6m not treated as same surveyed datum.
 

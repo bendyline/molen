@@ -1,33 +1,31 @@
 {
   "format": "molen/structure-map-frame@1",
-  "source": "OpenStreetMap contributors and Protomaps PMTiles",
-  "sourceUrl": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/19/203537/281927",
+  "source": "OpenStreetMap contributors, Protomaps PMTiles and the Regione Siciliana Valle dei Templi guide",
+  "sourceUrl": "https://www.openstreetmap.org/node/918323935",
   "coordinateSpace": "model-local-xz",
   "mappedIdentity": {
     "name": "Temple of Olympian Zeus, Agrigento",
     "wikidataId": "Q2000309",
     "featureIds": ["node/918323935"]
   },
-  "identityStatus": "aerial-traced-component-of-mapped-site",
+  "identityStatus": "published-dimension-platform-at-mapped-point",
   "anchor": [13.584213, 37.290828],
   "heading": 0,
   "axis": "+X east, +Z south.",
-  "positionReference": {
-    "source": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/19/203537/281927",
-    "mapContext": "https://www.openstreetmap.org/node/918323935",
-    "method": "Register exposed stone courses and open gaps from ordinary overhead imagery at the exact named archaeological point."
-  },
+  "positionReference": {"source":"https://www.openstreetmap.org/node/918323935","basis":"Position: the anchor is OpenStreetMap node 918323935 (\"Tempio di Giove Olimpico\"). The model is the published 113.45 x 56.30 m five-step basement, not a trace of the surviving stones. Its long axis is square to the long sides of the mapped altar (way 1093202753 v1). Its centre is the middle of the positions where it stays clear of the mapped carob tree (node 1506501737 v3) and the loop of visitor paths around the ruins. Both are approximate: the centre may be 15 to 20 m off and the bearing a few degrees."},
   "geometry": {
     "outline": [
-      [-47.16113, -39.93533],
-      [77.20373, -39.93533],
-      [77.20373, 33.67623],
-      [-47.16113, 33.67623],
-      [-47.16113, -39.93533]
+      [-54.266, -14.179],
+      [56.952, -36.574],
+      [68.066, 18.619],
+      [-43.152, 41.014],
+      [-54.266, -14.179]
     ],
     "historicPlatformM": [113.45, 56.3],
-    "tracedCourseGroups": 17,
-    "registeredScatterAreas": 16
+    "platformSteps": 5,
+    "platformCentre": [6.9, 2.22],
+    "platformAxisDegrees": -11.385,
+    "platformSource": "https://www2.regione.sicilia.it/beniculturali/dirbenicult/musei/cartedelleareearcheologiche/ValleDeiTempliAgrigento.pdf#page=12"
   },
   "elements": [
     {
@@ -47,6 +45,40 @@
         "wikipedia": "it:Tempio di Zeus Olimpio (Agrigento)"
       },
       "coordinates": [13.584213, 37.290828]
+    },
+    {
+      "type": "way",
+      "id": 1093202753,
+      "version": 1,
+      "role": "platform bearing",
+      "tags": {
+        "historic": "archaeological_site",
+        "historic:civilization": "ancient_greek",
+        "name": "Altare del Tempio die Zeus Olympios",
+        "name:en": "The altar of the Temple of Zeus Olympios"
+      },
+      "coordinates": [[13.5856214, 37.2912607], [13.5857406, 37.2908143], [13.5855765, 37.2907894], [13.5854689, 37.2912391], [13.5856214, 37.2912607]]
+    },
+    {
+      "type": "node",
+      "id": 1506501737,
+      "version": 3,
+      "role": "platform clearance",
+      "tags": {
+        "name": "Carrubo di Giove",
+        "natural": "tree",
+        "species": "Ceratonia siliqua"
+      },
+      "coordinates": [13.5835833, 37.2909167]
     }
+  ],
+  "clearancePaths": [
+    { "type": "way", "id": 78180188, "version": 18 },
+    { "type": "way", "id": 1246015352, "version": 1 },
+    { "type": "way", "id": 484588997, "version": 4 },
+    { "type": "way", "id": 616593275, "version": 5 },
+    { "type": "way", "id": 358895084, "version": 8 },
+    { "type": "way", "id": 358895093, "version": 3 },
+    { "type": "way", "id": 305761866, "version": 4 }
   ]
 }

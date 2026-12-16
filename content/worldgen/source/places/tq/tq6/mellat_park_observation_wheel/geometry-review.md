@@ -11,4 +11,6 @@ Inspected the complete wheel silhouette, paired footings, axle and boarding plat
 | Portable scene | Bundle and scene validation passed. Preview ran for 30 headless ticks. |
 | [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `4487d2b34960c370853f11e43ed9e6e46ac588c18fcc3a680384f692fc8d83e0`. |
 
-The ride-specific published coordinate is inside the mapped Mellat amusement area. A public satellite listing shows a second candidate about 43 m north. +Z south is a provisional viewing heading while the surveyed wheel plane and boarding side remain unresolved. Exact retained terrain z15 21802/12831 is absent. Wheel location, actual plane and footings need native visual confirmation.
+The ride-specific published coordinate is inside the mapped Mellat amusement area. OSM does not map the wheel itself. +Z south is a provisional viewing heading while the surveyed wheel plane and boarding side remain unresolved. Exact retained terrain z15 21802/12831 is absent. Wheel location, actual plane and footings need native visual confirmation.
+
+Commercial imagery references were removed on 2026-12-15. No placement value depended on them.

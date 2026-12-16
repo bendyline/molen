@@ -4,7 +4,7 @@ Reviewed 2026-10-09. All 64 final images actually inspected. Historical detailed
 
 ## visual
 
-Actually inspected all 16 current portable images: complete offset brick and pale tower masses, lower circular windows, upper glazed loggias, stepped linking terraces, braced open quay cantilever, terracotta panel underside, roof tank sculpture, open lattice M and parked maintenance crane. Compared with six actual architect photographs, north-up site imagery and retained Bouwen met Staal 186 printed pages 29–30 showing two floor plans and structural photographs. Corrected gray cantilever panels to the terracotta color visible in the architect photograph. Original facade, exact window schedules and mobile equipment poses remain proportional reconstructions.
+Actually inspected all 16 current portable images: complete offset brick and pale tower masses, lower circular windows, upper glazed loggias, stepped linking terraces, braced open quay cantilever, terracotta panel underside, roof tank sculpture, open lattice M and parked maintenance crane. Compared with six actual architect photographs and retained Bouwen met Staal 186 printed pages 29–30 showing two floor plans and structural photographs. Corrected gray cantilever panels to the terracotta color visible in the architect photograph. Original facade, exact window schedules and mobile equipment poses remain proportional reconstructions.
 
 ## shared
 
@@ -16,7 +16,7 @@ Actually inspected all 32 final viewer frames after forced tests, including noon
 
 ## geographic
 
-Exact Q176278, OSM way 26545811 and BAG 0599100000750601 identify the 21-point closed projected perimeter. Anchor [4.485968451200256,51.90414663724574], heading 0.6504653523699316 rad and model-local X/Z reproduce the attributed mapped layout. Actual north-up Google satellite and architect river/underside photographs establish native +X northeast along Antoine Platekade, native +Z southeast toward Rijnhaven, tall tower southwest and projecting low wing northeast. The BAG outline projects upper overhangs and is not a solid ground slab; the viewer geometry leaves the pedestrian quay open. Coordinate operation accuracy is 1 m, azimuth uncertainty approximately 3 degrees and ground NAP 3.279 m approximate. Terrain-contact preview disables footprint replacement and requires host pavement/quay fitting; flat fixture does not certify actual terrain.
+Exact Q176278, OSM way 26545811 and BAG 0599100000750601 identify the 21-point closed projected perimeter. Anchor [4.485968451200256,51.90414663724574], heading 0.6504653523699316 rad and model-local X/Z reproduce the attributed mapped layout. The architect river and underside photographs establish native +X northeast along Antoine Platekade, native +Z southeast toward Rijnhaven, tall tower southwest and projecting low wing northeast. The BAG outline projects upper overhangs and is not a solid ground slab; the viewer geometry leaves the pedestrian quay open. Coordinate operation accuracy is 1 m, azimuth uncertainty approximately 3 degrees and ground NAP 3.279 m approximate. Terrain-contact preview disables footprint replacement and requires host pavement/quay fitting; flat fixture does not certify actual terrain.
 
 ## fidelity
 
@@ -41,3 +41,5 @@ Reviewed and historical masters both contain 493066 triangles and 41285012 bytes
 - https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0599100000750601
 - https://docs.3dbag.nl/en/copyright/
 - https://www.openstreetmap.org/way/26545811
+
+Commercial imagery references were removed on 2026-12-15. The signed orientation rests on the mapped OSM/BAG perimeter and the architect photographs.

@@ -2,6 +2,7 @@ import { readdir, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { molenScripts } from '@bendyline/molen-client/vite';
 import { defineConfig, type Plugin } from 'vite';
+import { thirdPartyNotices } from '../shared/third-party-notices.mjs';
 import { EARTH_VIEW_TERRAIN } from './src/terrain-regions';
 
 /**
@@ -30,8 +31,12 @@ function earthViewTerrainOnly(): Plugin {
   };
 }
 
+// THIRD-PARTY-NOTICES.txt in the build: the licences of the packages the page and Worker bundle.
+const notices = thirdPartyNotices();
+
 export default defineConfig({
-  plugins: [molenScripts(), earthViewTerrainOnly()],
+  plugins: [molenScripts(), earthViewTerrainOnly(), notices.page],
+  worker: { plugins: () => [notices.worker] },
   // Relative asset URLs, so one production build plays from any directory (molen.dev/play).
   base: './',
   // Reuse the World Explorer's Seattle and Sammamish terrain packages and content packs rather

@@ -24,7 +24,9 @@ const asphalt = rgb('4e5354');
 const stripe = rgb('d2cfc1');
 const tollRoof = rgb('aaaeb0');
 
-// Midpoints of the two mapped carriageways, in the aerial pylon's local metre frame.
+// Midpoints of the two mapped carriageways, in metres from the frame origin on their midline.
+// The pylon stands at the midpoint of the straight mapped main-bridge run (x -323.4 to 318.45).
+const pylonX = -2.5;
 // Stations store native x, native z and deck half-width normal to the centerline.
 const stations = [
   [-323.4, 0, 10.52],
@@ -80,7 +82,7 @@ const tollExtent = [
   [772.6, 232.09],
   [760.66, 221.73],
 ];
-const westSupports = [-286, -224, -112, 112, 224, 316];
+const westSupports = [-286, ...[-224, -112, 112, 224].map((x) => x + pylonX), 316];
 const approachSupports = [
   343, 368, 392, 417, 441, 465, 489, 513, 537, 560, 582, 604, 624, 644, 664, 683, 702, 720, 738,
   756, 773, 791, 809, 827, 844, 860, 875, 888,
@@ -256,7 +258,7 @@ function tower(out, detail) {
     [88.9, 2.15],
   ];
   for (const side of [-1, 1]) {
-    B(out, 'tower', 0, -6.3, side * 12.6, 13.2, 8.0, 9.9, foundation);
+    B(out, 'tower', pylonX, -6.3, side * 12.6, 13.2, 8.0, 9.9, foundation);
     loft(
       out,
       'concrete',
@@ -265,17 +267,17 @@ function tower(out, detail) {
         const xWidth = i < 2 ? 2.79 : i < 4 ? 2.37 : 1.86;
         const zWidth = i < 2 ? 2.52 : i < 4 ? 1.86 : 1.44;
         return [
-          [-xWidth, y, center - zWidth],
-          [-xWidth, y, center + zWidth],
-          [xWidth, y, center + zWidth],
-          [xWidth, y, center - zWidth],
+          [pylonX - xWidth, y, center - zWidth],
+          [pylonX - xWidth, y, center + zWidth],
+          [pylonX + xWidth, y, center + zWidth],
+          [pylonX + xWidth, y, center - zWidth],
         ];
       }),
       concrete,
     );
   }
-  B(out, 'concrete', 0, 60.85, 0, 4.1, 2.23, 7.08, concrete);
-  B(out, 'concrete', 0, 88.95, 0, 4.04, 1.05, 7.3, concrete);
+  B(out, 'concrete', pylonX, 60.85, 0, 4.1, 2.23, 7.08, concrete);
+  B(out, 'concrete', pylonX, 88.95, 0, 4.04, 1.05, 7.3, concrete);
   const cableStations =
     detail === 2
       ? [24.5, 36, 47.5, 59, 70.5, 82, 93.5]
@@ -287,11 +289,11 @@ function tower(out, detail) {
     for (const side of [-1, 1]) {
       for (const distance of cableStations) {
         const t = (distance - 24.5) / 69;
-        const x = direction * distance;
+        const x = pylonX + direction * distance;
         beam(
           out,
           'stays',
-          [direction * 1.8, 64.25 + t * 22.15, side * 2.17],
+          [pylonX + direction * 1.8, 64.25 + t * 22.15, side * 2.17],
           deckPoint(x, side * 8.27, 0.79),
           w,
           w,

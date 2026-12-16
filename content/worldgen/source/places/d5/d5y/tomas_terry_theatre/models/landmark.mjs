@@ -45,7 +45,8 @@ const color = {
   timber: rgb('6c4536'),
   glass: rgb('4b4944'),
   rose: rgb('a36d5c'),
-  roof: rgb('a5b2b3'),
+  // Generic painted-metal grey for a large-span auditorium roof.
+  roof: rgb('9c9fa0'),
   red: rgb('a77055'),
   gold: rgb('c6a16a'),
 };
@@ -212,33 +213,6 @@ function roof(out, tier) {
     P(a.lo, eave, a.front),
     color.roof,
   );
-  if (tier > 0) {
-    for (const [lo, hi, z0, z1] of [
-      [a.hi + 0.41, b.hi - 0.49, -17.91, -7.31],
-      [a.hi + 0.4, b.hi - 0.44, 3.16, 12.04],
-      [b.lo + 0.52, a.lo - 0.31, -4.26, 1.11],
-    ]) {
-      prism(
-        out,
-        'shell',
-        rect(lo, hi, z0, z1),
-        eave - 0.014,
-        eave + 0.51,
-        dColor(color.shell, -0.052),
-        { topSlot: 'clay', topColor: color.red },
-      );
-      if (tier > 1)
-        prism(
-          out,
-          'trim',
-          rect(lo - 0.028, hi + 0.027, z0 - 0.028, z1 + 0.033),
-          eave + 0.44,
-          eave + 0.57,
-          color.cream,
-          { topSlot: 'clay', topColor: color.red },
-        );
-    }
-  }
 }
 
 function body(out, tier) {

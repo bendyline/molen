@@ -34,23 +34,25 @@ const standColors = [
   [0.366, 0.55, 0.391],
 ];
 const tint = (color, k) => color.map((v) => v * k);
+// Mapped OpenStreetMap lighting-tower nodes and numbered gate pairs in the model frame, whose +Z
+// follows the short edges of the mapped cricket square (way 1039582505).
 const lights = [
-  [-132.318, -2.833, 1.755],
-  [-68.714, 112.978, 2.241],
-  [65.948, 113.323, 3.112],
-  [133.125, 3.768, 2.097],
-  [-65.67, -112.775, 1.978],
-  [71.856, -110.494, 2.639],
+  [-132.33, 2.237, 1.755],
+  [-64.336, 115.527, 2.241],
+  [70.24, 110.714, 3.112],
+  [133.172, -1.333, 2.097],
+  [-69.941, -110.177, 1.978],
+  [67.571, -113.165, 2.639],
 ];
 const gateLandings = [
-  [-127.17, 39.44, 1.55],
-  [-50.47, 124.19, 2.15],
-  [-126.65, -49.18, 2.45],
-  [-40.13, -131.49, 1.95],
-  [48.53, -126.37, 2.51],
-  [128.46, -46.42, 2.64],
-  [127.07, 46.6, 1.54],
-  [50.81, 122.63, 3.58],
+  [-121.244, 42.451, 1.55],
+  [-41.895, 122.991, 2.15],
+  [-120.725, -42.554, 2.45],
+  [-42.996, -123.739, 1.95],
+  [42.449, -124.796, 2.51],
+  [121.871, -49.017, 2.64],
+  [123.83, 39.935, 1.54],
+  [53.585, 116.402, 3.58],
 ].map(([x, z, grade]) => {
   const angle = Math.atan2(z, x);
   return { angle: angle > 0 ? angle - tau : angle, grade };
@@ -60,8 +62,10 @@ function panel(out, slot, points, color) {
   quad(out, slot, points, normalFor(points[0], points[1], points[2]), color);
 }
 
+// East-west field semi-axis: mean distance to the inner edges of the mapped east and west grandstands
+// along the transverse axis (88.0 m) less the 9 m moat and apron.
 function bowlPoint(t, y, r) {
-  return [(80.45 + r) * Math.cos(t), y, (75 + 1.11 * r) * Math.sin(t)];
+  return [(79 + r) * Math.cos(t), y, (75 + 1.11 * r) * Math.sin(t)];
 }
 
 function field(out, sides, tier) {
@@ -70,7 +74,7 @@ function field(out, sides, tier) {
   if (tier !== 'skyline') {
     for (let x = -69; x <= 61; x += 20) {
       const right = x + 9.85;
-      const reach = (at) => 73.9 * Math.sqrt(1 - (at * at) / (80 * 80));
+      const reach = (at) => 73.9 * Math.sqrt(1 - (at * at) / (78.5 * 78.5));
       panel(
         out,
         'turf',
@@ -184,7 +188,8 @@ function grandstands(out, tier) {
 function pavilion(out, sideSign, tier) {
   const detail = tier !== 'skyline';
   const main = sideSign === 1;
-  const center = main ? 0 : 4.4;
+  // Centred on the mapped Main Pavilion (way 1530864410) and Far End media centre (way 1530881947).
+  const center = main ? 2.56 : 0.21;
   const half = main ? 29.7 : 32.2;
   const front = main ? 100.2 : 107.4;
   const width = main ? 17.9 : 27.15;

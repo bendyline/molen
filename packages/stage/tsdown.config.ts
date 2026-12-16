@@ -6,5 +6,7 @@ export default defineConfig({
   dts: true,
   clean: true,
   // The client half draws with the host's one three.js and molen client.
-  external: [/^three(\/.*)?$/, '@bendyline/molen-client', /^@bendyline\/molen-client\//],
+  deps: {
+    neverBundle: [/^three(\/.*)?$/, '@bendyline/molen-client', /^@bendyline\/molen-client\//],
+  },
 });

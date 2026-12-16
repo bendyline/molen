@@ -122,11 +122,12 @@ function spirals(out, tier) {
     }
   }
 }
+// The published 60 x 70 m aperture is centred on the mapped footprint (OSM way 614458026).
 function roofPoint(a, r, yBias = 0) {
   const c = Math.cos(a),
     s = Math.sin(a);
-  const inner = [4.0 + Math.sign(c) * Math.sqrt(Math.abs(c)) * 30.5,
-    -6.85 + Math.sign(s) * Math.sqrt(Math.abs(s)) * 35.1];
+  const inner = [Math.sign(c) * Math.sqrt(Math.abs(c)) * 30.5,
+    Math.sign(s) * Math.sqrt(Math.abs(s)) * 35.1];
   const y = 40.2 - 5.85 * r + 10.4 * r * (1 - r) + 0.96 * s * r + yBias;
   return [mix(inner[0], 77.55 * c, r), y, mix(inner[1], 78.9 * s - 1.9, r)];
 }
@@ -175,10 +176,11 @@ function crown(out, segments, rows, tier) {
       surface(out,'lattice',[edge(r,-1),edge(r,1),edge(s,1),edge(s,-1)],[0,1,0],white);
     }
   }
+  // Generic rule: four equal closed panels, symmetric about the footprint centre.
   for (let panel = 0; panel < 4; panel++) {
-    const edges = [-43.25,-25.5,4.0,29.0,50.65];
+    const edges = [-46.95,-23.475,0,23.475,46.95];
     const start = edges[panel] + 0.14, end = edges[panel + 1] - 0.14;
-    const point = (x, f) => [x, 45.7 - 2.62 * f * f, -6.9 + 38.45 * f];
+    const point = (x, f) => [x, 45.7 - 2.62 * f * f, 38.45 * f];
     const n = [2, 6, 10][tier];
     for (let i = 0; i < n; i++) {
       const a = -1 + 2 * i / n, b = -1 + 2 * (i + 1) / n;
@@ -236,24 +238,25 @@ function lines(out, tier) {
   box(out, 'lattice', [-6.1, 2.67, -0.03], [6.1, 3.57, 0.03], steel);
 }
 
+// The east and south stairs are centred on the footprint axes; the west landing meets OSM footbridge 1214533539.
 function publicApproaches(out, tier) {
   box(out,'base',[-76.16,4.89,-4.9],[-69.2,5.415,13.45],concrete);
-  box(out,'base',[69.08,0,-13.6],[82.8,2.6,18.0],concrete);
+  box(out,'base',[69.08,0,-15.8],[82.8,2.6,15.8],concrete);
   box(out,'base',[-17.6,0,69.08],[17.6,2.58,80.15],concrete);
   if (tier>0) {
     box(out,'lattice',[-73.95,10.48,-4.5],[-69.2,10.83,16.5],white);
-    box(out,'lattice',[69.2,8.04,-9.6],[73.6,8.33,11.65],white);
+    box(out,'lattice',[69.2,8.04,-10.6],[73.6,8.33,10.6],white);
     box(out,'lattice',[-12.7,7.75,69.95],[12.7,8.04,74.4],white);
   }
   const steps = [2,5,11][tier];
   for (let i=0; i<steps; i++) {
     const a = i/steps, b = (i+1)/steps;
     box(out,'base',[-18.8,-0.18,80.15+13.0*a],[18.8,mix(2.58,-0.13,a),80.15+13.0*b],concrete);
-    box(out,'base',[82.8+9.8*a,-0.47,-13.6],[82.8+9.8*b,mix(2.60,-0.39,a),18.0],concrete);
+    box(out,'base',[82.8+9.8*a,-0.47,-15.8],[82.8+9.8*b,mix(2.60,-0.39,a),15.8],concrete);
   }
   for (const port of [
     { z0:71.6, x0:-12.5, x1:12.5, sill:2.58, top:7.78, side:0 },
-    { z0:-9.4, x0:70.6, x1:70.6, sill:2.6, top:8.07, side:1 },
+    { z0:-10.45, x0:70.6, x1:70.6, sill:2.6, top:8.07, side:1 },
     { z0:-4.4, x0:-70.7, x1:-70.7, sill:5.415, top:10.515, side:-1 },
   ]) {
     const dir=port.side===0?[0,0,1]:[port.side,0,0];

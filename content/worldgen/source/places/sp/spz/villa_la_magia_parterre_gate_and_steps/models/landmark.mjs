@@ -19,6 +19,9 @@ import { box } from '../../../../../../../../packages/worldgen/scripts/structure
 const site = JSON.parse(readFileSync(new URL('../site-controls.json', import.meta.url), 'utf8'));
 const { east, south } = site.axes;
 const [center, gateZ] = site.gateAxisPlan;
+// Generic plan dimensions (see site-controls layout.rule); the pier, scroll, urn and trough forms follow
+// the CC photograph by Sailko.
+const L = site.layout;
 const limestone = 'limestone',
   worn = 'worn',
   clay = 'clay';
@@ -56,7 +59,7 @@ const lipY = ([x, z]) => 0.055 + (x - center) * 0.029 - 0.039 * z;
 const upperY = ([x, z]) =>
   0.776 +
   (x - center) * 0.034 +
-  Math.max(0, (-5.42 - z) / (-5.42 - site.pavingJoin.z)) *
+  Math.max(0, (gateZ - z) / (gateZ - site.pavingJoin.z)) *
     (site.pavingJoin.height - 0.776 - (0 - center) * 0.034);
 const rimBottom = () => site.base;
 const pt = (x, z) => [center + x, z];
@@ -84,19 +87,21 @@ function shapedPlatform(out, polygon, bottom, top, topColor, wallColor) {
   triangulated(out, limestone, polygon, top, up, topColor);
 }
 
-const apron = site.plan.slice(11, 27);
-const apronInset = apron.map(([x, z]) => [mix(center, x, 0.928), mix(-2.1, z, 0.879)]);
+const apron = Array.from({ length: 17 }, (_, i) => {
+  const t = (Math.PI * i) / 16;
+  return pt(L.apronHalf * Math.cos(t), L.flightFoot + L.apronDepth * Math.sin(t));
+});
+const apronInset = apron.map(([x, z]) => [mix(center, x, 0.928), mix(L.flightFoot, z, 0.879)]);
 
 function stoneApron(out, lod) {
   shapedPlatform(out, apron, rimBottom, lipY, c.coping, c.riser);
   shapedPlatform(out, apronInset, (p) => lipY(p) - 0.028, apronY, c.tread, c.riser);
   if (lod > 1) {
-    const stripes = [
-      [-2.75, -0.42, 2.78],
-      [-1.91, 0.09, 1.91],
-      [-3.14, -0.87, 3.09],
-      [-0.9, 0.55, 1.04],
-    ];
+    // Generic joint lines at 30, 55 and 80 % of the inset apron depth.
+    const stripes = [0.3, 0.55, 0.8].map((f) => {
+      const half = 0.85 * 0.928 * L.apronHalf * Math.sqrt(1 - f * f);
+      return [-half, L.flightFoot + 0.879 * L.apronDepth * f, half];
+    });
     for (const [x, z, X] of stripes) {
       const a = pt(x, z),
         b = pt(X, z + 0.013);
@@ -117,11 +122,9 @@ function stoneApron(out, lod) {
 }
 
 function flight(s, t) {
-  const inX = mix(2.18, 2.63, t) + 0.1 * Math.sin(t * Math.PI);
-  const exX = mix(3.91, 5.17, t) + 0.15 * Math.sin(t * Math.PI);
-  const inZ = mix(-2.14, -5.32, t);
-  const exZ = mix(-2.25, -5.42, t);
-  return [pt(s * inX, inZ), pt(s * exX, exZ)];
+  const inX = mix(L.flightInner[0], L.flightInner[1], t);
+  const z = mix(L.flightFoot, L.flightTop, t);
+  return [pt(s * inX, z), pt(s * L.flightOuter, z)];
 }
 
 function stepHeight(point, fraction) {
@@ -200,26 +203,19 @@ function flightGeometry(out, s, lod) {
 function landing(out, lod) {
   const inner = [
     ...Array.from({ length: 7 }, (_, i) => flight(-1, 1 - i / 6)[0]),
-    ...[
-      [-1.63, -2.11],
-      [-0.85, -2.05],
-      [0, -2.03],
-      [0.85, -2.05],
-      [1.6, -2.11],
-    ].map(([x, z]) => pt(x, z)),
+    ...[-0.75, -0.38, 0, 0.38, 0.75].map((f) =>
+      pt(f * L.flightInner[0], L.flightFoot + L.landingBulge * (1 - f * f)),
+    ),
     ...Array.from({ length: 7 }, (_, i) => flight(1, i / 6)[0]),
   ];
+  const [o, back] = [L.flightOuter, L.landingBack];
   const behind = [
-    pt(5.17, -5.42),
-    pt(4.86, -6.06),
-    pt(4.42, -6.46),
-    pt(2.81, -6.96),
-    pt(1.32, -6.91),
-    pt(-1.35, -6.94),
-    pt(-2.85, -6.96),
-    pt(-4.58, -6.46),
-    pt(-5.22, -5.93),
-    pt(-5.17, -5.42),
+    pt(o, L.flightTop),
+    pt(o, back + 0.4),
+    pt(o - 0.4, back),
+    pt(-(o - 0.4), back),
+    pt(-o, back + 0.4),
+    pt(-o, L.flightTop),
   ];
   const ring = [...inner, ...behind];
   shapedPlatform(out, ring, rimBottom, upperY, c.coping, c.aged);
@@ -253,8 +249,8 @@ function landing(out, lod) {
         );
       }
     }
-    const x = center - 0.012,
-      z = -2.014;
+    const x = center,
+      z = L.flightFoot + L.landingBulge + 0.016;
     face(
       out,
       worn,
@@ -271,7 +267,7 @@ function landing(out, lod) {
 }
 
 function silhouetteTrough(out, lod) {
-  const centerZ = 0.61;
+  const centerZ = L.troughZ;
   const n = lod > 1 ? 22 : 12;
   const axis = (y, rx, rz) =>
     Array.from({ length: n }, (_, i) => {
@@ -488,8 +484,8 @@ function build(out, lod) {
   landing(local, lod);
   for (const s of [-1, 1]) flightGeometry(local, s, lod);
   silhouetteTrough(local, lod);
-  pier(local, center - 2.65, -1, lod);
-  pier(local, center + 2.65, 1, lod);
+  pier(local, center - L.pierCentre, -1, lod);
+  pier(local, center + L.pierCentre, 1, lod);
 }
 export const buildSkyline = (out) => build(out, 0);
 export const buildDistrict = (out) => build(out, 1);

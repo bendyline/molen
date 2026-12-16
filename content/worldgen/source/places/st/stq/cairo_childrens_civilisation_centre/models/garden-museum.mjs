@@ -1,5 +1,6 @@
 /** Heliopolis museum's pale drum, glazed dome and diagonal garden stair. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { withFootprintCaps } from '../../../../../../../../packages/worldgen/scripts/place-footprint-caps.mjs';
 import {
   box,
   prism,
@@ -28,7 +29,10 @@ const glass = [0.089, 0.19, 0.26],
   frame = [0.49, 0.56, 0.56],
   wood = [0.28, 0.106, 0.047];
 const tint = (color, f) => color.map((x) => x * f);
-const at = (a, y, r) => [r * Math.sin(a), y, r * Math.cos(a)];
+// Plan radii scale so the widest drum ring (19.14 in the photo-based profile) equals the largest
+// circle about the OSM museum-way centroid that stays inside the mapped outline (17.5 m).
+const DRUM = 17.5 / 19.14;
+const at = (a, y, r) => [r * DRUM * Math.sin(a), y, r * DRUM * Math.cos(a)];
 function face(out, name, points, dir, color) {
   const n = normalFor(...points.slice(0, 3));
   const p = n.reduce((n0, x, i) => n0 + x * dir[i], 0) >= 0 ? points : [...points].reverse();
@@ -57,8 +61,10 @@ function belt(out, key, a, b, y0, r0, y1, r1, color) {
   );
 }
 function stair(out, steps, rails) {
-  const point = (t, v, y) => [-11.5 + 0.45 * t + v, y, 38.7 - 13.65 * t];
-  const width = 5.05;
+  // Axis midway between the two mapped step flights (OSM ways 1232615468 and 1232615469), from the
+  // courtyard end to the terrace end; each flight 2.4 m wide either side of the channel between them.
+  const point = (t, v, y) => [-8.005 + 0.015 * t + v, y, 38.18 - 16.835 * t];
+  const width = 3.0;
   for (let i = 0; i < steps; i++) {
     const a = i / steps,
       b = (i + 1) / steps,
@@ -107,11 +113,7 @@ function stair(out, steps, rails) {
       }
     }
   }
-  const p0 = point(1, -width, 4.86),
-    p1 = point(1, width, 4.86),
-    p2 = point(1.16, width, 4.86),
-    p3 = point(1.16, -width, 4.86);
-  face(out, 'paving', [p0, p1, p2, p3], [0, 1, 0], pale);
+  // The podium terrace (forecourtFacade) is the landing at the top step.
   deckChannel(out, point);
 }
 function deckChannel(out, point) {
@@ -119,45 +121,83 @@ function deckChannel(out, point) {
     const a = row / 5;
     const b = (row + 1) / 5 - 0.018;
     const height = (t) => 0.62 + 4.55 * t;
-    face(out, 'glazing', [point(a, -1.38, height(a)), point(b, -1.38, height(b)),
+    face(out, 'glazing', [point(a, -0.6, height(a)), point(b, -0.6, height(b)),
       point(b, 1.38, height(b)), point(a, 1.38, height(a))], [0, 1, 0], dome);
   }
 }
 
+// OSM way 822643170 (tourism=museum) in the model frame (+X south, +Z west), walls outward to the
+// left of each edge. Generic rule for everything round the drum: the mapped outline is one podium
+// with a flat terrace at the stair landing height; the lower foyer glazing runs along the mapped
+// west frontage that holds entrance node 13597799024, from the outline's notch corner to the stair;
+// every other wall longer than 6 m carries two horizontal glazing bands; a timber pergola stands
+// over the straight run of the mapped terrace footway (way 1232615467) north of the stair. The
+// glazing heights and the pergola's form are read from the project photographs; positions follow
+// the rule, not the real wings.
+const podium = [
+  [20.8, -20.75], [21.34, 16.25], [8.42, 16.07], [8.46, 21.12], [-0.96, 21.43], [-6.12, 21.37],
+  [-9.86, 21.32], [-22.31, 21.17], [-22.1, 3.35], [-20.21, 3.37], [-20.09, -6.77], [-16.15, -6.73],
+  [-15.97, -22.2],
+];
+const terrace = 4.86;
+const foyerEdges = new Set([3, 4]);
+function wallBand(out, key, a, b, s0, s1, y0, y1, color, offset = 0.03) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const t = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+  const n = [t[1], -t[0]];
+  const p = (s, y) => [a[0] + t[0] * s + n[0] * offset, y, a[1] + t[1] * s + n[1] * offset];
+  face(out, key, [p(s0, y0), p(s1, y0), p(s1, y1), p(s0, y1)], [n[0], 0, n[1]], color);
+}
 function forecourtFacade(out, detail) {
-  // The independent stair opens onto the west terrace above the recessed lower entry.
-  box(out, 'stone', [-25.3, -2.2, -0.8], [-16.7, 4.85, 28.2], cream);
-  box(out, 'stone', [11.6, -2.2, -16.7], [21.6, 4.3, 24.8], cream);
-  box(out, 'stone', [-13.4, -2.2, -19.9], [21.6, 4.56, 1.2], cream);
-  box(out, 'paving', [-25.4, 4.54, 5], [22.2, 4.86, 28.5], pale);
-  box(out, 'paving', [-3.9, -0.35, 18.55], [12.3, 0.34, 31.0], pale);
-  box(out, 'glazing', [-3.2, 0.34, 20.25], [11.7, 4.23, 24.25], glass);
-  box(out, 'glazing', [11.94, 1.12, 24.51], [21.45, 2.01, 24.91], glass);
-  box(out, 'glazing', [11.94, 3.0, 24.51], [21.45, 3.91, 24.91], glass);
-  box(out, 'glazing', [21.48, 1.12, -10.0], [21.66, 2.01, 24.55], glass);
-  box(out, 'glazing', [21.48, 3.0, -10.0], [21.66, 3.91, 24.55], glass);
-  box(out, 'glazing', [-13.9, 4.86, 18.23], [4.95, 7.3, 22.18], glass);
+  for (const [i, a] of podium.entries()) {
+    const b = podium[(i + 1) % podium.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    wallBand(out, 'stone', a, b, 0, length, -2.2, terrace, cream, 0);
+    if (foyerEdges.has(i)) {
+      // Stop the foyer glass at the south side of the stair (axis x -7.99, half-width 3 m).
+      const end = i === 4 ? (a[0] + 4.49) / (a[0] - b[0]) * length : length;
+      wallBand(out, 'glazing', a, b, 0, end, 0.34, 4.23, glass);
+      if (detail)
+        for (let s = 3.7; s < end - 0.5; s += 3.7)
+          wallBand(out, 'rim', a, b, s - 0.045, s + 0.045, 0.34, 4.23, frame, 0.06);
+    } else if (length > 6) {
+      wallBand(out, 'glazing', a, b, 1, length - 1, 1.12, 2.01, glass);
+      wallBand(out, 'glazing', a, b, 1, length - 1, 3.0, 3.91, glass);
+    }
+  }
+  if (
+    !withFootprintCaps(out).addCap(
+      'paving',
+      'palette:#ffffff',
+      podium,
+      [],
+      () => terrace,
+      [0, 1, 0],
+      (p) => p,
+      pale,
+    )
+  )
+    throw Error('Children’s museum terrace triangulation failed');
   if (!detail) return;
-  for (const x of [-3.1, 0.55, 4.3, 8.05, 11.7]) {
-    box(out, 'stone', [x - 0.15, 0.34, 26.65], [x + 0.15, 4.56, 27.02], pale);
-    box(out, 'rim', [x - 0.045, 0.34, 24.26], [x + 0.045, 4.23, 24.35], frame);
+  // Pergola: a 2.6 m walk centred on the mapped footway (z 19.75), x -21.0 to -10.3, posts in
+  // three equal bays and slats every 1.2 m.
+  const [x0, x1, zc] = [-21.0, -10.3, 19.75];
+  for (const z of [zc - 1.3, zc + 1.3]) {
+    for (let i = 0; i <= 3; i++) {
+      const x = x0 + ((x1 - x0) * i) / 3;
+      box(out, 'rim', [x - 0.08, terrace, z - 0.08], [x + 0.08, 7.06, z + 0.08], wood);
+    }
+    box(out, 'rim', [x0 - 0.3, 7.04, z - 0.09], [x1 + 0.3, 7.27, z + 0.09], wood);
   }
-  for (const x of [-25.1, -20.5, -16.7]) {
-    for (const z of [14.5, 21.3, 27.0])
-      box(out, 'rim', [x, 4.86, z], [x + 0.16, 7.06, z + 0.16], wood);
-    box(out, 'rim', [x, 7.04, 14.14], [x + 0.18, 7.27, 27.5], wood);
-  }
-  for (let i = 0; i < 9; i++) {
-    const z = 14.35 + 1.58*i;
-    box(out, 'rim', [-25.47, 7.22, z], [-16.1, 7.39, z + 0.14], wood);
-  }
+  for (let x = x0; x <= x1 + 1e-6; x += (x1 - x0) / 9)
+    box(out, 'rim', [x - 0.07, 7.22, zc - 1.6], [x + 0.07, 7.39, zc + 1.6], wood);
 }
 function build(out, sides, rows, mode) {
   const details = mode !== 'skyline';
   forecourtFacade(out, details);
   const support = Array.from({length: sides}, (_, i) => {
     const a = (i * tau) / sides;
-    return [17.5*Math.sin(a),17.5*Math.cos(a)];
+    return [17.5*DRUM*Math.sin(a),17.5*DRUM*Math.cos(a)];
   });
   prism(out,'stone',support,-4,0.35,sand);
   const domePoint = (a, p, lift = 0) =>

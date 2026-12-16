@@ -84,7 +84,8 @@ const width = right - left,
 const streetFloor = streetGroundM - 0.11,
   base = -0.61,
   garden = 5.22,
-  rearWall = -5.63,
+  // Mean plan depth of the shared edge between OSM building:parts 679019170 and 679019193.
+  rearWall = -6.36,
   roofHeight = 24.08;
 const front = [0, 0, 1],
   rear = [0, 0, -1];

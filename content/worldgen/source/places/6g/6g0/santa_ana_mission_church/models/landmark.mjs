@@ -15,8 +15,13 @@ export const surfaces = {
   slab: { slot: 'foundation', graph: 'stone_sandstone', roughness: 0.95 },
   timber: { slot: 'trim', graph: 'wood_plain', roughness: 0.96 },
 };
-const { axis, front, traces, grade } = site;
-const W = (u, y, v) => [u * axis[0] + v * front[0], y, u * axis[1] + v * front[1]];
+const { axis, front, traces, grade, designOrigin } = site;
+// Design u/v are offset so designOrigin (the plan centre) sits on the mapped church node.
+const W = (u, y, v) => {
+  const a = u - designOrigin[0],
+    b = v - designOrigin[1];
+  return [a * axis[0] + b * front[0], y, a * axis[1] + b * front[1]];
+};
 const xz = ([u, v]) => {
   const [x, , z] = W(u, 0, v);
   return [x, z];
@@ -157,7 +162,10 @@ function supports(out, f, band, level) {
   const { x, y, top, sign, width } = band;
   const foot = ([x, , z]) => [
     x,
-    ground(x * axis[0] + z * axis[1], x * front[0] + z * front[1]) - 0.04,
+    ground(
+      x * axis[0] + z * axis[1] + designOrigin[0],
+      x * front[0] + z * front[1] + designOrigin[1],
+    ) - 0.04,
     z,
   ];
   const entry = foot(f.P(x, y, sign * 1.94)),

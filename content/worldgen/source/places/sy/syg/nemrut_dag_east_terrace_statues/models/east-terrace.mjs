@@ -421,8 +421,9 @@ function terrace(out, lod) {
   if (lod === 0) return;
   const tally = [0, 7, 36, 92][lod];
   for (let i = 0; i < tally; i++) {
-    const x = -7.16 + phase(i + 12, 3) * 16.82,
-      z = 0.6 + phase(i + 28, 11) * 9.21;
+    // Rubble spread over the shelf interior, which follows the OSM artwork-pin row.
+    const x = -4.34 + phase(i + 12, 3) * 22.91,
+      z = 3.07 + phase(i + 28, 11) * 9.21;
     const interval = Math.max(
       1,
       s.rows.findIndex((row) => row[0][2] > z),

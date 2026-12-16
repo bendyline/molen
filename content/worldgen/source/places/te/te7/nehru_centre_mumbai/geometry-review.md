@@ -4,7 +4,7 @@
 
 The named Nehru Centre podium fixes the west-southwest approach. The fitted tower and auditorium roof leave the neighboring 15-storey apartments and the planetarium outside the model and its native mask. The mask covers 99.82% of the named retained footprint. [Named podium](https://www.openstreetmap.org/way/42441497) · [Separate apartments](https://www.openstreetmap.org/way/42441357)
 
-The revised model narrows the podium and jaali drum, restores the long red stair beside the garden, and shows three horizontal podium bands. The 77.4 m working height follows the reported approximate 260-foot tower height and the architect's daylight proportions. The garden climbs to 12.8 m. The drum diameter is a visual estimate because the high roof is displaced in the aerial imagery. [Architect's daylight views](https://www.architectmagazine.com/project-gallery/nehru-centre-1985/) · [I. M. Kadri interview](https://indianexpress.com/article/express-sunday-eye/building-blocks-tall-order-5093246/)
+The revised model narrows the podium and jaali drum, restores the long red stair beside the garden, and shows three horizontal podium bands. The 77.4 m working height follows the reported approximate 260-foot tower height and the architect's daylight proportions. The garden climbs to 12.8 m. The drum diameter is a visual estimate from the architect's daylight views. [Architect's daylight views](https://www.architectmagazine.com/project-gallery/nehru-centre-1985/) · [I. M. Kadri interview](https://indianexpress.com/article/express-sunday-eye/building-blocks-tall-order-5093246/)
 
 The revised deterministic source has 6,746 triangles, with source hash `sha256:53dfb77a406a8e371c78fb24f9dd1dff30b9b859f68b90921655ac4c69e7b11f` and imported hash `sha256:9392b7891a3975dc032bf7c23407f6850fef1b0a91c47e20c01b7a7e6518251d`. The skyline and district use 988 and 3,314 triangles. Native grade under the east footing was lower than the raw provider sample. The follow-up extends the footing, lowers the west stair toe, and adds a compact stair at the gallery entrance.
 
@@ -24,3 +24,5 @@ Inspected the whole exterior, west approach, three-band garden and close-up jaal
 | [Geometry preview](preview.png) | Whole-exterior CPU view. SHA-256 `2e9a933ecb850549a55e5a88d1513158fbb28fa8315c835dc788a8feff542a5a`. |
 
 The original draft used a floor-11 geotag and an onsite library pin. Its initial due-west approach and terrain fit were provisional.
+
+Commercial imagery references were removed on 2026-12-15.

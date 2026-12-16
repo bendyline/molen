@@ -5,12 +5,12 @@
   "placementId": "hattusha-lions-gate",
   "placementHash": "sha256:2f66ead5ad4e49fb3fb11f7265ae843fe078e965d2102bc7fa99bc8ec1044041",
   "anchor": [
-    34.609950358266445,
-    40.01005212108581
+    34.610049599999996,
+    40.010030549999996
   ],
   "heading": 0,
   "datum": "sea-level",
-  "elevation": 1205.868,
+  "elevation": 1206,
   "identity": "Q96760008",
   "mapFeatureId": "relation/16174053",
   "runtimeShard": "structures/placements/cells/sz.json",
@@ -32,8 +32,8 @@
   "selectedBuildingFeatures": [],
   "mapCoverage": {
     "anchor": [
-      34.609950358266445,
-      40.01005212108581
+      34.610049599999996,
+      40.010030549999996
     ],
     "rawAnchor": [
       34.610049599999996,
@@ -44,25 +44,9 @@
       40.0100669
     ],
     "alignmentMeters": [
-      -8.461660060565919,
-      -2.4012819067575037
+      0,
+      0
     ],
-    "aerialAlignment": {
-      "zoom": 20,
-      "anchorPixel": [
-        230,
-        195
-      ],
-      "photoThresholdPixel": [
-        156,
-        174
-      ],
-      "imageShift": [
-        -74,
-        -21
-      ],
-      "centeringUncertaintyMeters": 1.3
-    },
     "outwardBearing": 253.7194211450961,
     "nativeCorridorDepth": 14.434057705363022,
     "reliefThroatApproximateWidth": 3.463,
@@ -81,84 +65,49 @@
         "kind": "unclassified",
         "segment": [
           [
-            67.86364276647784,
-            -38.85305500233572
+            59.40198270591192,
+            -41.254336909093226
           ],
           [
-            -14.005477838363685,
-            -22.02288032605508
+            -22.467137898929604,
+            -24.424162232812584
           ]
         ],
-        "distance": 24.39196663505928
+        "distance": 28.447929945934263
       },
       {
         "id": 35184486659553,
         "kind": "unclassified",
         "segment": [
           [
-            -14.005477838363685,
-            -22.02288032605508
+            -22.467137898929604,
+            -24.424162232812584
           ],
           [
-            -25.953050872575492,
-            -20.270762527307532
+            -34.41471093314141,
+            -22.672044434065036
           ]
         ],
-        "distance": 26.099054912709775
+        "distance": 33.18602094473315
       },
       {
         "id": 35184486659553,
         "kind": "unclassified",
         "segment": [
           [
-            -25.953050872575492,
-            -20.270762527307532
+            -34.41471093314141,
+            -22.672044434065036
           ],
           [
-            -33.90254430319445,
-            -19.971713875752005
+            -42.36420436376037,
+            -22.37299578250951
           ]
         ],
-        "distance": 32.93121107753231
+        "distance": 41.21157516319781
       }
     ],
     "nativeRoutesRetained": true,
-    "aerial": {
-      "source": "Google public aerial tiles for placement comparison",
-      "observedOn": "2026-11-29",
-      "tiles": [
-        {
-          "x": 625096,
-          "y": 396930,
-          "z": 20,
-          "url": "https://mt1.google.com/vt?lyrs=s&x=625096&y=396930&z=20",
-          "hash": "sha256:cb83403c1f0764263cfab2f33dee5828c05fc3d1bc000a19196340796d70aae2"
-        },
-        {
-          "x": 625096,
-          "y": 396931,
-          "z": 20,
-          "url": "https://mt1.google.com/vt?lyrs=s&x=625096&y=396931&z=20",
-          "hash": "sha256:8776feca6736d4897f636f97759a193f63bc0a34771d41f4067e6a104c1f46b9"
-        },
-        {
-          "x": 625097,
-          "y": 396930,
-          "z": 20,
-          "url": "https://mt1.google.com/vt?lyrs=s&x=625097&y=396930&z=20",
-          "hash": "sha256:6378a998b8f503467f70674e758599a1b392cdb0e299a7473eda87002f5fc300"
-        },
-        {
-          "x": 625097,
-          "y": 396931,
-          "z": 20,
-          "url": "https://mt1.google.com/vt?lyrs=s&x=625097&y=396931&z=20",
-          "hash": "sha256:805bd8efb022bff24eba087e6a9591dfb2fd7f2598dd0105cb6325a8b2388f21"
-        }
-      ],
-      "observation": "The archived approach road aligns with the aerial road centerline, while the two OSM wall rectangles drift east of their matching stone forms. Translating the paired outline 74 pixels west and 21 pixels north at zoom 20 brings the relief threshold and wall shoulders onto the visible masonry."
-    },
-    "footprintRule": "The four native ways identify two independent ruined shoulders. Their relative plan is preserved and moved to the road-registered photo threshold. The roofless central passage, nearby road and native terrain remain open and unchanged."
+    "footprintRule": "The four native ways identify two independent ruined shoulders. Their relative plan is preserved at the mapped relation position. The roofless central passage, nearby road and native terrain remain open and unchanged."
   },
   "terrain": [
     {
@@ -177,5 +126,5 @@
   },
   "visualFixture": "geographic-flat-terrain",
   "rendererUnloadPassed": true,
-  "notes": "The valid zoom-14 Terrarium tile gives a 1205.868 m rendering datum at the aerial-aligned portal. Foundations follow the sampled hillside and no terrain surface is replaced."
+  "notes": "The valid zoom-14 Terrarium tile gives a 1206 m rendering datum at the OSM-positioned portal. Commercial imagery references were removed on 2026-12-15; the model moved 8.8 m back onto the mapped relation, so the checks below were made at the earlier position. Foundations follow the sampled hillside and no terrain surface is replaced."
 }

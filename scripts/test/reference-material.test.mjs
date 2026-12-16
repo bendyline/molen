@@ -24,6 +24,11 @@ const REFERENCES = [
   `${chicago}/reference-rights/license-page.pdf`,
   `${chicago}/reference-rights/original-operator-report-20110817.txt`,
   `${chicago}/reference-rights/original-tower-spec.txt`,
+  `${chicago}/reference-rights/license-page.html`,
+  `${chicago}/reference-rights/photo-record.htm`,
+  `${chicago}/primary-source/operator-page.html`,
+  `${chicago}/map-sources/survey-sheet.html`,
+  `${seattle}/references/gallery.html`,
 ];
 const RECORDS = [
   notes,
@@ -32,7 +37,7 @@ const RECORDS = [
   `${seattle}/terrain-sources/fetch.py`,
   `${seattle}/textures/brick.png`,
   `${seattle}/preview.png`,
-  `${chicago}/reference-rights/license-page.html`,
+  `${chicago}/reference-rights/source-pages.json`,
   `${chicago}/reference-rights/original-1918-title-page.txt`,
   `${chicago}/reference-rights/primary-building.txt`,
   `${chicago}/reference-rights/original-commons.json`,
@@ -70,11 +75,14 @@ async function bundle(root, documents) {
   );
 }
 
-test('selects binary references, scans, terrain downloads and copied text, never their records', () => {
+test('selects binary references, scans, terrain downloads, saved pages and copied text, never their records', () => {
   for (const path of REFERENCES) assert.equal(isReferenceMaterial(path), true, path);
   for (const path of [
     ...RECORDS,
     `${seattle}/references/no-extension`,
+    // Molen's own generated pages are not copies of anyone's.
+    'content/worldgen/source/places/gallery.html',
+    'content/worldgen/source/structure-catalog/gallery.html',
     'docs/plans/brief.pdf',
     'examples/game/references/photo.jpg',
   ])

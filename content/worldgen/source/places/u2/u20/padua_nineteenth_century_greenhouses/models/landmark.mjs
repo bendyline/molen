@@ -152,7 +152,7 @@ function greenhouse(out, tier) {
       0.105,
       evergreen,
     );
-    strip(out, 'tile', from, to, ridgeY, ridgeZ, 3.51, back, index === 1 ? flashing : terracotta);
+    strip(out, 'tile', from, to, ridgeY, ridgeZ, 3.51, back, terracotta);
     if (tier >= 1) planting(out, from, to, floor, index, tier);
   }
   for (const [a, b] of dividers) {
@@ -358,7 +358,7 @@ function build(sink, tier) {
   extrude(out, 'stone', outline, floor, baseTop, stone, { top: false });
   greenhouse(out, tier);
   returnRoof(out, tier);
-  extrude(out, 'plaster', sideShed, baseTop, 2.98, pale, { topSlot: 'tile', topColor: flashing });
+  extrude(out, 'plaster', sideShed, baseTop, 2.98, pale, { topSlot: 'tile', topColor: terracotta });
   const entrance = wallFace([farEnd - 3.5, 0], [farEnd, 0]);
   const threshold = grade(farEnd - 1.9, 0) + 0.049;
   fbox(out, 'metal', entrance, 0.72, 2.37, threshold, threshold + 2.28, 0.015, 0.065, door);

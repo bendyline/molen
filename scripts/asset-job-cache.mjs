@@ -2,11 +2,12 @@
 // successful job, and validate both the inputs it read and the outputs it produced.
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream, existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
-import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { INPUT_HASH_KIND, inputDigest } from './asset-inputs.mjs';
+import { replaceFile } from './replace-file.mjs';
 
 const FORMAT = 'molen/asset-job-cache@1';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -130,12 +131,8 @@ export async function createJobCache(
   const records = new Map();
   const completed = new Map();
   const recordPath = (job) => join(directory, `${job.id}.json`);
-  const writeRecord = async (id, record) => {
-    const file = recordPath({ id });
-    const temporary = `${file}.${randomUUID()}.tmp`;
-    await writeFile(temporary, `${JSON.stringify(record)}\n`);
-    await rename(temporary, file);
-  };
+  const writeRecord = (id, record) =>
+    replaceFile(recordPath({ id }), `${JSON.stringify(record)}\n`);
   // Non-Node generators declare their output trees; their scripts and authored files in those
   // trees are conservative dependencies. Node jobs record their actual reads via the preload.
   const externalInputs = (job) =>
@@ -200,8 +197,7 @@ export async function createJobCache(
     async restore(job) {
       for (const { path, bytes } of records.get(job.id)?.replay ?? []) {
         const built = Buffer.from(bytes, 'base64');
-        const file = join(root, path),
-          temporary = `${file}.${randomUUID()}.tmp`;
+        const file = join(root, path);
         const current = await readFile(file).catch((error) => {
           if (error.code !== 'ENOENT') throw error;
         });
@@ -214,8 +210,7 @@ export async function createJobCache(
           }
         }
         beforeWrite(file);
-        await writeFile(temporary, built);
-        await rename(temporary, file);
+        await replaceFile(file, built);
       }
     },
     record(job, paths, outputs, metadata = []) {

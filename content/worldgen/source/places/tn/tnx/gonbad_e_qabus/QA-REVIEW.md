@@ -16,7 +16,7 @@ Actually inspected all 28 final viewer frames after the last entrance repair and
 
 ## geographic
 
-Published nomination pages 66–67 identify the east entrance, giving heading pi/2 for native +Z east and +X north. Actual north-up Google satellite pixels show the tower centrally on its mound with eastward park approaches; a missing eastern tile and roof/shadow prevent a finer door survey. Retained Q606763 and OSM way 328041889 identify approximate center [55.169013207,37.258093443]. The closed 65-point map frame is an original measured-envelope base circle, not a fresh OSM geometry download. Cardinal orientation has approximately ten degrees reconstruction uncertainty. Ground0 is the mound summit and requires real host terrain to provide that summit; no arbitrary ten-metre elevation offset is added. The flat fixture verifies the signed transform and disables footprint replacement, while exact mound/DEM fitting remains unmeasured.
+Published nomination pages 66–67 identify the east entrance, giving heading pi/2 for native +Z east and +X north. Retained Q606763 and OSM way 328041889 identify approximate center [55.169013207,37.258093443]. The closed 65-point map frame is an original measured-envelope base circle, not a fresh OSM geometry download. Cardinal orientation has approximately ten degrees reconstruction uncertainty. Ground0 is the mound summit and requires real host terrain to provide that summit; no arbitrary ten-metre elevation offset is added. The flat fixture verifies the signed transform and disables footprint replacement, while exact mound/DEM fitting remains unmeasured.
 
 ## fidelity
 
@@ -34,6 +34,6 @@ Reviewed source has 12469 triangles and 1039616 bytes; its runtime import has 10
 
 - [Official UNESCO monument entry](https://whc.unesco.org/en/list/1398/).
 - [Official nomination dossier](https://whc.unesco.org/uploads/nominations/1398.pdf): plans, laser-scan dimensions and original entrance/inscription photos. Printed 59, 66–67, 71, 75, 79–85 actually inspected; measurement/construction text read separately.
-- [North-up satellite context](https://www.google.com/maps/@37.258093443,55.169013207,20z/data=!3m1!1e3), viewed 2026-10-09; acquisition date unknown.
+- [OpenStreetMap way 328041889](https://www.openstreetmap.org/way/328041889): retained exact-QID identity and approximate centre.
 
-Reference images are neither embedded nor redistributed. This is a documented medium-fi exterior approval; the historical maximum-fidelity record remains pending.
+Reference images are neither embedded nor redistributed. Commercial imagery references were removed on 2026-12-15. This is a documented medium-fi exterior approval; the historical maximum-fidelity record remains pending.

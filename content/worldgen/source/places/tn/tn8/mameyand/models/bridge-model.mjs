@@ -40,8 +40,8 @@ export function deckY(x) {
 // Photo-based landward approaches terminate at the two mapped ends of the eastern span.
 // The central 23 m of the asset remain the original three-vault masonry crossing.
 export const approachEndpoints = [
-  [-22.348, 2.98, -4.48],
-  [22.386, 7.2, 1.161],
+  [-22.544, 2.987, 0],
+  [22.544, 7.207, 0],
 ];
 
 function archY(arch, x) {

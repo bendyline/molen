@@ -454,6 +454,7 @@ function entryGates(o) {
 export function ennis(o, frame, d = 3) {
   if (!frame) frame = JSON.parse(fs.readFileSync(new URL('map-frame.json', base)));
   // Structural foundations and slabs only. The bare-earth review remains independent.
+  // Outer platform edges are rounded vertices of the OSM compound polygon (within 0.4 m).
   prism(
     o,
     [
@@ -494,7 +495,7 @@ export function ennis(o, frame, d = 3) {
     'wall',
     buff,
   );
-  // Court parapets and strong horizontal retaining courses follow the visible south edge.
+  // Court parapets and strong horizontal retaining courses follow the mapped OSM south edge.
   wallRun(o, [-32.7, 12.15], [-5.4, 12.8], -10, 1.3, d);
   wallRun(o, [4.7, 11.1], [35.8, 10.65], -10, 4.38, d);
   wallRun(o, [35.8, 10.65], [35.8, 6.8], -10, 4.38, d);
@@ -659,11 +660,19 @@ export function ennis(o, frame, d = 3) {
     B(living, 'wall', 0, 7.1, 0.12, 4.65, 0.4, 0.38, light);
     for (const x of [-1.88, 1.88]) B(living, 'wall', x, 6.7, 0.13, 0.45, 0.4, 0.4, light);
   }
-  // North pool terrace: modern pool footprint within the historic terrace, rim and still surface.
-  B(o, 'wall', 14, 2.95, -4.85, 25, 0.3, 5.5, paving);
+  // North pool terrace (1940 pool), generic rule: paving fills the mapped north terrace from
+  // 0.25 m inside the OSM north-edge corners [-1.64,-8.32]/[28.42,-8.65] and the parapet's inner
+  // face (mean mapped edge -8.485 + 0.25) to the loggia's north face. The pool takes the narrower
+  // published size, 18 x 44 ft, centred on that paving with a generic 0.3 m coping.
+  const terrace = { w: -1.39, e: 28.17, n: -8.235, s: 0.15 - 3.1 / 2 },
+    tx = (terrace.w + terrace.e) / 2,
+    tz = (terrace.n + terrace.s) / 2,
+    poolLength = 44 * 0.3048,
+    poolWidth = 18 * 0.3048;
+  B(o, 'wall', tx, 2.95, tz, terrace.e - terrace.w, 0.3, terrace.s - terrace.n, paving);
   if (d > 0) {
-    B(o, 'wall', 15.1, 3.26, -4.95, 16.2, 0.1, 3.7, light);
-    B(o, 'pool', 15.1, 3.365, -4.95, 15.6, 0.025, 3.1, rgb('538b91'));
+    B(o, 'wall', tx, 3.26, tz, poolLength + 0.6, 0.1, poolWidth + 0.6, light);
+    B(o, 'pool', tx, 3.365, tz, poolLength, 0.025, poolWidth, rgb('538b91'));
   }
   wallRun(o, [-9.7, -9.65], [-1.7, -9.8], -0.4, 4.36, d);
   wallRun(o, [-1.7, -8.4], [28.4, -8.65], -2, 4.36, d);

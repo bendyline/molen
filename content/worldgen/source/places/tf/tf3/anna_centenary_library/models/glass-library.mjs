@@ -421,20 +421,25 @@ function auditorium(out, detail) {
     B(out, 'wall', -54.85, 6.39, -69.7, 7.2, 2.37, 4.15, color.frame);
     B(out, 'wall', -16.38, 6.65, -65.05, 8.0, 2.41, 5.5, color.wall);
   }
-  B(out, 'floor', -29.4, 7.03, -48.89, 9.1, 0.31, 16.23, color.shadow);
-  if (detail) B(out, 'frame', -24.75, 7.05, -49.05, 0.34, 0.77, 16.0, color.frame);
+  // Roof amphitheatre: rows concentric with the circle fitted to the mapped curved west wall of
+  // OSM way 1128434720 (centre [-43.79, -46.81], radius 43.97 m in this frame). Rows run from 12 m
+  // out to 3 m inside that wall, over the mapped arc's 0.644 rad half-span less 0.1 rad. The stage
+  // keeps its earlier offsets from the rows' centre.
+  const center = [-43.79, -46.81];
+  B(out, 'floor', center[0] - 7.75, 7.03, center[1] - 0.69, 9.1, 0.31, 16.23, color.shadow);
+  if (detail)
+    B(out, 'frame', center[0] - 3.1, 7.05, center[1] - 0.85, 0.34, 0.77, 16.0, color.frame);
   if (detail) {
     screens(out, [-77.56, -19.99], [-44.2, -19.99], 1.15, 5.87, 10, 1, detail, color.glassDeep);
     screens(out, [-71.7, 2.55], [-49.5, 2.55], 0.79, 4.9, 9, 1, detail, color.glassDeep);
   }
 
-  const center = [-21.65, -48.2];
   const arc = (r, a) => [center[0] - r * Math.cos(a), center[1] + r * Math.sin(a)];
   const segments = detail === 2 ? 14 : detail === 1 ? 7 : 4,
     rows = detail === 2 ? 13 : detail === 1 ? 8 : 4;
-  const inner = 11.8,
-    outer = 52,
-    angle = 0.54;
+  const inner = 12,
+    outer = 41,
+    angle = 0.544;
   const radial = (row) => along(inner, outer, row / rows);
   for (let row = 0; row < rows; row++) {
     const r0 = radial(row),
@@ -474,17 +479,17 @@ function auditorium(out, detail) {
   }
   if (!detail) return;
   for (let i = 0; i < segments; i++) {
-    const a = arc(52.5, along(-angle, angle, i / segments)),
-      b = arc(52.5, along(-angle, angle, (i + 1) / segments));
+    const a = arc(outer + 0.5, along(-angle, angle, i / segments)),
+      b = arc(outer + 0.5, along(-angle, angle, (i + 1) / segments));
     bar(out, 'frame', a, b, 9.9, 0.66, 0.38, color.frame);
   }
   if (detail === 2) {
     for (const sign of [-1, 1]) {
       for (let i = 0; i < 12; i++) {
-        const r = 12.1 + i * 3.22,
+        const r = inner + 0.3 + (i * (outer - inner - 2.4)) / 12,
           level = 7.08 + (i + 1) * 0.235;
-        const a = arc(r, sign * 0.5),
-          b = arc(r + 2.13, sign * 0.525);
+        const a = arc(r, sign * (angle - 0.04)),
+          b = arc(r + 2.13, sign * (angle - 0.015));
         bar(out, 'floor', a, b, level, 0.13, 0.7, color.tread);
       }
     }

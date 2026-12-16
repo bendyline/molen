@@ -8,4 +8,6 @@ All four runtime levels contain 252 triangles with shared exposed concrete and b
 - Imported master SHA-256 `f9ded0880440c45ed1b0395986131c29c4b1eed9b4f8326739f0766003560500`
 - Preview camera: `three-quarter-folds` in [spec.json](spec.json)
 
-The geographic pose follows the named OSM footprint and the reflecting-pool axis. Three settled World Explorer views verify the warm-gray concrete, russet brick, and central stair contact. The retained DEM gives approximately 25.99 m at the first tread toe and 23.82 m at the rear wall. The base embeds to 23.2 m. The surrounding plaza retains its standard native rendering, including the separate pool and planted areas. [Native placement review](native-placement-review.json)
+The geographic pose follows the named OSM footprint and its axis. Three settled World Explorer views verify the warm-gray concrete, russet brick, and central stair contact. The retained DEM gives approximately 25.99 m at the first tread toe and 23.82 m at the rear wall. The base embeds to 23.2 m. The surrounding plaza retains its standard native rendering, including the separate pool and planted areas. [Native placement review](native-placement-review.json)
+
+Commercial imagery references were removed on 2026-12-15. The brick plinth, previously sized to the terrace seen in imagery, is now a generic stepped octagon around the OSM footprint (64.3 × 38.0 m instead of 54.6 × 38.8 m); the new geometry has not been re-reviewed in World Explorer.
