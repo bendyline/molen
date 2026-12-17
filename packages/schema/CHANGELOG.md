@@ -1,3 +1,10 @@
+## @bendyline/molen-schema [0.0.17](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.16...@bendyline/molen-schema@0.0.17) (2026-12-17)
+
+### Bug Fixes
+
+* Aircraft updates ([e82393b](https://github.com/bendyline/molen/commit/e82393b35ef58e47adee3792af244003dcde336d))
+* Vis and terrain improvements ([a04f0f3](https://github.com/bendyline/molen/commit/a04f0f317d7d21c4a74c4f401e083cdcd057090c))
+
 ## @bendyline/molen-schema [0.0.16](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.15...@bendyline/molen-schema@0.0.16) (2026-12-14)
 
 ### Bug Fixes

@@ -1,3 +1,21 @@
+## @bendyline/molen-ambient [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.26...@bendyline/molen-ambient@0.0.27) (2026-12-17)
+
+### Bug Fixes
+
+* Placement updates ([a8c228c](https://github.com/bendyline/molen/commit/a8c228c466b7deefe1df0ed14e278cfbbbfe3058))
+* Small fixes for rendering ([8a8d13e](https://github.com/bendyline/molen/commit/8a8d13e3fc7b153173baa27b80df645c2c546bb6))
+* Source map formatting ([210201b](https://github.com/bendyline/molen/commit/210201b486ec7689ac792f193f140ef103e94c52))
+* Visualization fixes ([a6d8000](https://github.com/bendyline/molen/commit/a6d8000c9d2d252a71b69ba83347ac2603a74325))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.25
+* **@bendyline/molen-kernel:** upgraded to 0.0.19
+* **@bendyline/molen-schema:** upgraded to 0.0.17
+* **@bendyline/molen-terrain:** upgraded to 0.0.26
+* **@bendyline/molen-client:** upgraded to 0.0.25
+
 ## @bendyline/molen-ambient [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.25...@bendyline/molen-ambient@0.0.26) (2026-12-15)
 
 

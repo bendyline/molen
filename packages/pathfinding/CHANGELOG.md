@@ -1,3 +1,10 @@
+## @bendyline/molen-pathfinding [0.0.19](https://github.com/bendyline/molen/compare/@bendyline/molen-pathfinding@0.0.18...@bendyline/molen-pathfinding@0.0.19) (2026-12-17)
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.19
+
 ## @bendyline/molen-pathfinding [0.0.18](https://github.com/bendyline/molen/compare/@bendyline/molen-pathfinding@0.0.17...@bendyline/molen-pathfinding@0.0.18) (2026-12-15)
 
 

@@ -1,3 +1,20 @@
+## @bendyline/molen-client [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.24...@bendyline/molen-client@0.0.25) (2026-12-17)
+
+### Bug Fixes
+
+* Aircraft updates ([e82393b](https://github.com/bendyline/molen/commit/e82393b35ef58e47adee3792af244003dcde336d))
+* Edits for video ([51355ec](https://github.com/bendyline/molen/commit/51355ec6db565e5dd56290d31470dab281371d8a))
+* Improve worldgen and terrain rendering ([b04e82c](https://github.com/bendyline/molen/commit/b04e82c3cc6a9db520d7ee1b78a98200c4d1215b))
+* Placement updates ([a8c228c](https://github.com/bendyline/molen/commit/a8c228c466b7deefe1df0ed14e278cfbbbfe3058))
+* Small fixes for rendering ([8a8d13e](https://github.com/bendyline/molen/commit/8a8d13e3fc7b153173baa27b80df645c2c546bb6))
+* Visualization fixes ([a6d8000](https://github.com/bendyline/molen/commit/a6d8000c9d2d252a71b69ba83347ac2603a74325))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.18
+* **@bendyline/molen-schema:** upgraded to 0.0.17
+
 ## @bendyline/molen-client [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.23...@bendyline/molen-client@0.0.24) (2026-12-15)
 
 ### Bug Fixes

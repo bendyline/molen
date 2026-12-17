@@ -1,3 +1,14 @@
+## @bendyline/molen-figures-react [0.0.8](https://github.com/bendyline/molen/compare/@bendyline/molen-figures-react@0.0.7...@bendyline/molen-figures-react@0.0.8) (2026-12-17)
+
+### Bug Fixes
+
+* Placement updates ([a8c228c](https://github.com/bendyline/molen/commit/a8c228c466b7deefe1df0ed14e278cfbbbfe3058))
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.25
+
 ## @bendyline/molen-figures-react [0.0.7](https://github.com/bendyline/molen/compare/@bendyline/molen-figures-react@0.0.6...@bendyline/molen-figures-react@0.0.7) (2026-12-15)
 
 
