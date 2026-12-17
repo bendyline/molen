@@ -285,7 +285,9 @@ describe('marker occlusion', () => {
     const log: string[] = [];
     const samples = new Map<object, number>();
     const queries: object[] = [];
+    const canvas = new EventTarget();
     const gl = {
+      canvas,
       ANY_SAMPLES_PASSED: 0x8c2f,
       QUERY_RESULT: 0x8866,
       QUERY_RESULT_AVAILABLE: 0x8867,
@@ -300,8 +302,44 @@ describe('marker occlusion', () => {
       getQueryParameter: (query: object, name: number) =>
         name === gl.QUERY_RESULT_AVAILABLE ? samples.has(query) : samples.get(query),
     };
-    return { renderer: { isWebGLRenderer: true, getContext: () => gl }, log, samples, queries };
+    return {
+      renderer: { isWebGLRenderer: true, getContext: () => gl },
+      log,
+      samples,
+      queries,
+      /** The context comes back: its queries died with the loss and never answer. */
+      restore: () => canvas.dispatchEvent(new Event('webglcontextrestored')),
+    };
   }
+
+  it('measures with new queries once a lost context is restored', () => {
+    const view = host();
+    view.look([0, 0, 100], [0, 0, 0]);
+    const layer = createMarkerLayer(view, { fadeMs: 0 });
+    layer.set([marker('pin', 0, 0, { y: 0, size: 60 })]);
+    layer.update([0, 0, 100]);
+    const sprite = layer.object.children[0] as THREE.Sprite;
+    const { renderer, log, samples, queries, restore } = webgl2Renderer();
+    draw(sprite, renderer, view.camera);
+    samples.set(queries[0] as object, 0);
+    layer.update([0, 0, 100]);
+    expect(layer.screenPosition('pin')?.occluded).toBe(true);
+
+    // Lost with its result still out, the first query never answers.
+    samples.clear();
+    draw(sprite, renderer, view.camera);
+    restore();
+    draw(sprite, renderer, view.camera);
+    expect(log).toEqual(['begin 1', 'end', 'begin 1', 'end', 'begin 2', 'end']);
+    samples.set(queries[1] as object, 1);
+    layer.update([0, 0, 100]);
+    expect(layer.screenPosition('pin')?.occluded).toBe(false);
+
+    // Disposed, the layer no longer hears the canvas.
+    layer.dispose();
+    restore();
+    expect(log.at(-1)).toBe('delete 2');
+  });
 
   it('reports WebGL2 query results as occluded and leaves taps to what hides a marker', () => {
     const view = host();

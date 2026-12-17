@@ -32,6 +32,13 @@
 // The camera lens (lens.ts) runs inside the target between the world and `present`, which is why
 // a canvas that has float depth of its own still draws through one while a lens is on.
 //
+// A lost context takes every object of the target with it, the copy's program and vertex array
+// too: a restored context has none of them, and one from before is refused (INVALID_OPERATION).
+// So a restore forgets them all and `begin` builds them again. Kept across a restore, the copy
+// drew nothing, and its draw ran with whatever program and vertex array three had bound last: the
+// canvas stayed empty while the world went on drawing into the target, but for one triangle of
+// the last sprite drawn, showing the frame in miniature (an iPad's World, December 2026).
+//
 // Related: renderer.ts (`createWebGlRenderer` decides, `Renderer.render` begins and presents),
 // canvas-depth.ts (which canvases need this), lens.ts, docs-src/guide/terrain.md.
 
@@ -72,8 +79,9 @@ type ExternalFramebuffers = THREE.WebGLRenderer & {
 export class FloatDepthTarget {
   private sampleCount = 0;
   private readonly target: OutputTarget;
-  private readonly program: WebGLProgram;
-  private readonly vertexArray: WebGLVertexArrayObject;
+  /** The copy's program and vertex array: null after a restore, until `begin` builds them. */
+  private program: WebGLProgram | null;
+  private vertexArray: WebGLVertexArrayObject | null;
   /** What the frame is drawn into: multisampled renderbuffers, or the color texture itself. */
   private framebuffer: WebGLFramebuffer | null = null;
   private colorBuffer: WebGLRenderbuffer | null = null;
@@ -88,6 +96,8 @@ export class FloatDepthTarget {
   private disposed = false;
   private readonly onRestored = (): void => {
     // Every object of the lost context is gone with it: forget them and build again.
+    this.program = null;
+    this.vertexArray = null;
     this.framebuffer = null;
     this.colorBuffer = null;
     this.depthBuffer = null;
@@ -152,6 +162,7 @@ export class FloatDepthTarget {
     const gl = renderer.getContext() as WebGL2RenderingContext;
     this.drawing = false;
     if (gl.isContextLost()) return false;
+    if (!this.buildCopy(gl)) return false;
     renderer.getDrawingBufferSize(size);
     const width = Math.max(1, size.x);
     const height = Math.max(1, size.y);
@@ -173,7 +184,10 @@ export class FloatDepthTarget {
    */
   present(): boolean {
     const colorTexture = this.colorTexture;
-    if (!this.drawing || colorTexture === null) return false;
+    const program = this.program;
+    const vertexArray = this.vertexArray;
+    if (!this.drawing || colorTexture === null || program === null || vertexArray === null)
+      return false;
     this.drawing = false;
     const renderer = this.renderer;
     const gl = renderer.getContext() as WebGL2RenderingContext;
@@ -211,9 +225,9 @@ export class FloatDepthTarget {
     state.setBlending(THREE.NoBlending);
     state.setCullFace(THREE.CullFaceNone);
     state.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
-    state.useProgram(this.program);
+    state.useProgram(program);
     state.bindTexture(gl.TEXTURE_2D, colorTexture, gl.TEXTURE0);
-    gl.bindVertexArray(this.vertexArray);
+    gl.bindVertexArray(vertexArray);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     // Three keeps the default vertex array bound between its renders.
     gl.bindVertexArray(null);
@@ -251,12 +265,31 @@ export class FloatDepthTarget {
     this.release();
     try {
       const gl = renderer.getContext() as WebGL2RenderingContext;
-      gl.deleteProgram(this.program);
-      gl.deleteVertexArray(this.vertexArray);
+      if (this.program !== null) gl.deleteProgram(this.program);
+      if (this.vertexArray !== null) gl.deleteVertexArray(this.vertexArray);
     } catch {
       // A lost context: nothing to release.
     }
+    this.program = null;
+    this.vertexArray = null;
     this.target.dispose();
+  }
+
+  /**
+   * The copy's program and vertex array, built again after a restore. False, with neither kept,
+   * where the context will not build them: the frame then goes to the canvas.
+   */
+  private buildCopy(gl: WebGL2RenderingContext): boolean {
+    if (this.program !== null && this.vertexArray !== null) return true;
+    const program = copyProgram(gl);
+    const vertexArray = program === undefined ? null : gl.createVertexArray();
+    if (program === undefined || vertexArray === null) {
+      if (program !== undefined) gl.deleteProgram(program);
+      return false;
+    }
+    this.program = program;
+    this.vertexArray = vertexArray;
+    return true;
   }
 
   /** Build the buffers at a size. False, with nothing kept, where the context refuses them. */

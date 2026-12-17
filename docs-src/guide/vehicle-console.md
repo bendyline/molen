@@ -139,7 +139,8 @@ about the rose as it is `pressed` (0..1, eased there as a lever moves).
 (`aspect`, width / height): size the element to it, since the part is fitted to the rectangle and
 centred. Call it again with the same `id` as the control is pressed and let go (the part is kept
 while its `part` and `label` stay), and with `undefined` to take it away. It returns undefined while
-the console cannot draw (`drawing` is false: no WebGL), so draw the control yourself then.
+the console cannot draw (`drawing` is false: no WebGL, or its context lost), so draw the control
+yourself then, and hand it back once `drawing` is true again (a lost context comes back).
 
 ```ts
 const view = await mountEarthView({ canvas, console: { container: stage, cornerButtons: false } });
@@ -284,7 +285,9 @@ seat behind it; pedals from the seat, their pads facing you and their tops leani
 dark outline keeps parts readable over bright sky and snow. `prefers-reduced-motion` turns off the
 fades.
 
-Without WebGL the controls still work, drawn as labelled outlines, with the two-circle stick.
+Without WebGL the controls still work, drawn as labelled outlines, with the two-circle stick. A lost
+context shows them that way only until the browser restores it; then the console builds its parts
+again and draws as before.
 
 ## Gotchas
 

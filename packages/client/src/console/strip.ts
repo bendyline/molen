@@ -2,6 +2,12 @@
 // rectangle of one transparent canvas, through one small WebGL context. Not the main renderer:
 // that may be WebGPU, runs at a render scale Auto quality lowers, and passes through
 // post-processing; the parts' geometry and materials are shared with it all the same.
+//
+// A lost context makes the strip unavailable (`onUnavailable`: the console outlines its controls)
+// until the context comes back (`onRestored`: three rebuilds its state and the console draws
+// again). WebKit loses every context of a page at once, as it did on an iPad in flight (December
+// 2026); without the way back, the console stayed as outlines for the rest of the session. A strip
+// whose renderer could not be made at all stays unavailable.
 
 import * as THREE from 'three';
 import { installRendererListenerRelease } from '../three/renderer-listeners';
@@ -25,7 +31,7 @@ export interface StripPlacement {
 
 export interface ConsoleStrip {
   readonly canvas: HTMLCanvasElement;
-  /** False once WebGL is unavailable or its context is lost. */
+  /** False while WebGL is unavailable or its context is lost. */
   readonly available: boolean;
   /** Build the parts' programs ahead of their first draw (so showing them does not hitch). */
   prepare(parts: readonly ConsolePart[]): Promise<void>;
@@ -39,10 +45,13 @@ export interface ConsoleStrip {
 export function createConsoleStrip(
   canvas: HTMLCanvasElement,
   onUnavailable: () => void,
+  onRestored?: () => void,
 ): ConsoleStrip {
   let renderer: THREE.WebGLRenderer | undefined;
   let available = true;
   let disposed = false;
+  /** Unavailable for a lost context, which may come back; not for a renderer never made. */
+  let contextLost = false;
   // Ghosting: after a part draws, its rectangle's premultiplied color and alpha are scaled, so
   // parts fade one by one while the materials they share with the vehicle are never touched. The
   // same pass clears a dial's square crop outside its disc.
@@ -80,8 +89,19 @@ export function createConsoleStrip(
   ghostScene.add(quad);
   const ghostCamera = new THREE.OrthographicCamera();
   const lost = (event: Event): void => {
+    // Asks the browser to restore the context.
     event.preventDefault();
+    if (!available) return;
+    contextLost = true;
     fail();
+  };
+  const restored = (): void => {
+    if (disposed || !contextLost || renderer === undefined) return;
+    // Three has rebuilt its state on the same event; the parts' programs compile at their next
+    // `prepare` or draw.
+    contextLost = false;
+    available = true;
+    onRestored?.();
   };
   const fail = (): void => {
     if (!available) return;
@@ -98,6 +118,7 @@ export function createConsoleStrip(
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
       canvas.addEventListener('webglcontextlost', lost);
+      canvas.addEventListener('webglcontextrestored', restored);
     } catch (error) {
       console.warn('Vehicle console unavailable:', error);
       fail();
@@ -158,6 +179,7 @@ export function createConsoleStrip(
       if (disposed) return;
       disposed = true;
       canvas.removeEventListener('webglcontextlost', lost);
+      canvas.removeEventListener('webglcontextrestored', restored);
       ghost.dispose();
       quad.geometry.dispose();
       renderer?.dispose();
