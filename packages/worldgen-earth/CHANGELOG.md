@@ -1,3 +1,26 @@
+## @bendyline/molen-worldgen-earth [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.25...@bendyline/molen-worldgen-earth@0.0.26) (2026-12-17)
+
+### Bug Fixes
+
+* Aircraft updates ([e82393b](https://github.com/bendyline/molen/commit/e82393b35ef58e47adee3792af244003dcde336d))
+* Authoring notes updated ([9b2a59a](https://github.com/bendyline/molen/commit/9b2a59a782fcc7cd4c0cbc0231ad28899b200d28))
+* Improve worldgen and terrain rendering ([b04e82c](https://github.com/bendyline/molen/commit/b04e82c3cc6a9db520d7ee1b78a98200c4d1215b))
+* Keep building additions clear of roads ([de5bac0](https://github.com/bendyline/molen/commit/de5bac01f1381a658b144a74b3f92741a71ebfc8))
+* Placement updates ([a8c228c](https://github.com/bendyline/molen/commit/a8c228c466b7deefe1df0ed14e278cfbbbfe3058))
+* Source map formatting ([210201b](https://github.com/bendyline/molen/commit/210201b486ec7689ac792f193f140ef103e94c52))
+* Vis and terrain improvements ([a04f0f3](https://github.com/bendyline/molen/commit/a04f0f317d7d21c4a74c4f401e083cdcd057090c))
+* Visualization fixes ([a6d8000](https://github.com/bendyline/molen/commit/a6d8000c9d2d252a71b69ba83347ac2603a74325))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.27
+* **@bendyline/molen-kernel:** upgraded to 0.0.19
+* **@bendyline/molen-schema:** upgraded to 0.0.17
+* **@bendyline/molen-terrain:** upgraded to 0.0.26
+* **@bendyline/molen-worldgen:** upgraded to 0.0.25
+* **@bendyline/molen-client:** upgraded to 0.0.25
+
 ## @bendyline/molen-worldgen-earth [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.24...@bendyline/molen-worldgen-earth@0.0.25) (2026-12-15)
 
 ### Bug Fixes

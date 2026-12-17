@@ -1,3 +1,14 @@
+## @bendyline/molen-kernel [0.0.19](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.18...@bendyline/molen-kernel@0.0.19) (2026-12-17)
+
+### Bug Fixes
+
+* Vis and terrain improvements ([a04f0f3](https://github.com/bendyline/molen/commit/a04f0f317d7d21c4a74c4f401e083cdcd057090c))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.17
+
 ## @bendyline/molen-kernel [0.0.18](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.17...@bendyline/molen-kernel@0.0.18) (2026-12-15)
 
 ### Bug Fixes

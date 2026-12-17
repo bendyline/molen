@@ -1,3 +1,25 @@
+## @bendyline/molen-terrain [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.25...@bendyline/molen-terrain@0.0.26) (2026-12-17)
+
+### Bug Fixes
+
+* Add traced content pipeline and refresh assets ([34a05e9](https://github.com/bendyline/molen/commit/34a05e9a6ffaa0760bb01cd15b1fb3e3fb6ea44f))
+* Aircraft updates ([e82393b](https://github.com/bendyline/molen/commit/e82393b35ef58e47adee3792af244003dcde336d))
+* Cut-budget idle hang and lock flaky test ([f8823d0](https://github.com/bendyline/molen/commit/f8823d0bc6c98b8b20ccfaa64b421350b15e1aad))
+* Edits for video ([51355ec](https://github.com/bendyline/molen/commit/51355ec6db565e5dd56290d31470dab281371d8a))
+* Improve worldgen and terrain rendering ([b04e82c](https://github.com/bendyline/molen/commit/b04e82c3cc6a9db520d7ee1b78a98200c4d1215b))
+* Placement updates ([a8c228c](https://github.com/bendyline/molen/commit/a8c228c466b7deefe1df0ed14e278cfbbbfe3058))
+* Vis and terrain improvements ([a04f0f3](https://github.com/bendyline/molen/commit/a04f0f317d7d21c4a74c4f401e083cdcd057090c))
+* Visualization fixes ([a6d8000](https://github.com/bendyline/molen/commit/a6d8000c9d2d252a71b69ba83347ac2603a74325))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.18
+* **@bendyline/molen-pack:** upgraded to 0.0.19
+* **@bendyline/molen-schema:** upgraded to 0.0.17
+* **@bendyline/molen-client:** upgraded to 0.0.25
+* **@bendyline/molen-kernel:** upgraded to 0.0.19
+
 ## @bendyline/molen-terrain [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.24...@bendyline/molen-terrain@0.0.25) (2026-12-15)
 
 ### Bug Fixes

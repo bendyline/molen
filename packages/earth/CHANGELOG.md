@@ -1,3 +1,30 @@
+## @bendyline/molen-earth [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.26...@bendyline/molen-earth@0.0.27) (2026-12-17)
+
+### Bug Fixes
+
+* Add traced content pipeline and refresh assets ([34a05e9](https://github.com/bendyline/molen/commit/34a05e9a6ffaa0760bb01cd15b1fb3e3fb6ea44f))
+* Aircraft updates ([e82393b](https://github.com/bendyline/molen/commit/e82393b35ef58e47adee3792af244003dcde336d))
+* Edits for video ([51355ec](https://github.com/bendyline/molen/commit/51355ec6db565e5dd56290d31470dab281371d8a))
+* Placement updates ([a8c228c](https://github.com/bendyline/molen/commit/a8c228c466b7deefe1df0ed14e278cfbbbfe3058))
+* Small fixes for rendering ([8a8d13e](https://github.com/bendyline/molen/commit/8a8d13e3fc7b153173baa27b80df645c2c546bb6))
+* Vis and terrain improvements ([a04f0f3](https://github.com/bendyline/molen/commit/a04f0f317d7d21c4a74c4f401e083cdcd057090c))
+* Visualization fixes ([a6d8000](https://github.com/bendyline/molen/commit/a6d8000c9d2d252a71b69ba83347ac2603a74325))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.27
+* **@bendyline/molen-figures:** upgraded to 0.0.25
+* **@bendyline/molen-kernel:** upgraded to 0.0.19
+* **@bendyline/molen-materials:** upgraded to 0.0.18
+* **@bendyline/molen-pack:** upgraded to 0.0.19
+* **@bendyline/molen-schema:** upgraded to 0.0.17
+* **@bendyline/molen-terrain:** upgraded to 0.0.26
+* **@bendyline/molen-worldgen:** upgraded to 0.0.25
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.26
+* **@bendyline/molen-dioramas:** upgraded to 0.0.18
+* **@bendyline/molen-client:** upgraded to 0.0.25
+
 ## @bendyline/molen-earth [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.25...@bendyline/molen-earth@0.0.26) (2026-12-15)
 
 ### Bug Fixes
