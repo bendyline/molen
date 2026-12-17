@@ -1,3 +1,14 @@
+## @bendyline/molen-terrain [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.26...@bendyline/molen-terrain@0.0.27) (2026-12-17)
+
+### Bug Fixes
+
+* Worker loss and terrain readiness ([3266aaf](https://github.com/bendyline/molen/commit/3266aaf9541fd45410a2396b3ecb575bb6b70e03))
+
+
+### Dependencies
+
+* **@bendyline/molen-client:** upgraded to 0.0.26
+
 ## @bendyline/molen-terrain [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.25...@bendyline/molen-terrain@0.0.26) (2026-12-17)
 
 ### Bug Fixes

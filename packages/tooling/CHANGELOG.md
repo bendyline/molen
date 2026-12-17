@@ -1,3 +1,19 @@
+## @bendyline/molen-tooling [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.26...@bendyline/molen-tooling@0.0.27) (2026-12-17)
+
+### Bug Fixes
+
+* Handle WebGL context restore in client renderers ([d833294](https://github.com/bendyline/molen/commit/d8332949c9e0a9737271eb1d8fd276e3705c89d9))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.28
+* **@bendyline/molen-client:** upgraded to 0.0.26
+* **@bendyline/molen-figures:** upgraded to 0.0.26
+* **@bendyline/molen-terrain:** upgraded to 0.0.27
+* **@bendyline/molen-worldgen:** upgraded to 0.0.26
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.27
+
 ## @bendyline/molen-tooling [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-tooling@0.0.25...@bendyline/molen-tooling@0.0.26) (2026-12-17)
 
 ### Bug Fixes

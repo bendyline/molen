@@ -1,3 +1,10 @@
+## @bendyline/molen-client [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.25...@bendyline/molen-client@0.0.26) (2026-12-17)
+
+### Bug Fixes
+
+* Handle WebGL context restore in client renderers ([d833294](https://github.com/bendyline/molen/commit/d8332949c9e0a9737271eb1d8fd276e3705c89d9))
+* Stabilize night lighting and airport stand checks ([4912e8b](https://github.com/bendyline/molen/commit/4912e8b722691a89cf00f72979468f21f29bb9c9))
+
 ## @bendyline/molen-client [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.24...@bendyline/molen-client@0.0.25) (2026-12-17)
 
 ### Bug Fixes

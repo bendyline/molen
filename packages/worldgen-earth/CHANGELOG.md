@@ -1,3 +1,13 @@
+## @bendyline/molen-worldgen-earth [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.26...@bendyline/molen-worldgen-earth@0.0.27) (2026-12-17)
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.28
+* **@bendyline/molen-terrain:** upgraded to 0.0.27
+* **@bendyline/molen-worldgen:** upgraded to 0.0.26
+* **@bendyline/molen-client:** upgraded to 0.0.26
+
 ## @bendyline/molen-worldgen-earth [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen-earth@0.0.25...@bendyline/molen-worldgen-earth@0.0.26) (2026-12-17)
 
 ### Bug Fixes

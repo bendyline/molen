@@ -1,3 +1,12 @@
+## @bendyline/molen-ambient [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.27...@bendyline/molen-ambient@0.0.28) (2026-12-17)
+
+
+### Dependencies
+
+* **@bendyline/molen-figures:** upgraded to 0.0.26
+* **@bendyline/molen-terrain:** upgraded to 0.0.27
+* **@bendyline/molen-client:** upgraded to 0.0.26
+
 ## @bendyline/molen-ambient [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-ambient@0.0.26...@bendyline/molen-ambient@0.0.27) (2026-12-17)
 
 ### Bug Fixes

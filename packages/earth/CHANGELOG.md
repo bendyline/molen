@@ -1,3 +1,21 @@
+## @bendyline/molen-earth [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.27...@bendyline/molen-earth@0.0.28) (2026-12-17)
+
+### Bug Fixes
+
+* Stabilize night lighting and airport stand checks ([4912e8b](https://github.com/bendyline/molen/commit/4912e8b722691a89cf00f72979468f21f29bb9c9))
+* Worker loss and terrain readiness ([3266aaf](https://github.com/bendyline/molen/commit/3266aaf9541fd45410a2396b3ecb575bb6b70e03))
+
+
+### Dependencies
+
+* **@bendyline/molen-ambient:** upgraded to 0.0.28
+* **@bendyline/molen-figures:** upgraded to 0.0.26
+* **@bendyline/molen-terrain:** upgraded to 0.0.27
+* **@bendyline/molen-worldgen:** upgraded to 0.0.26
+* **@bendyline/molen-worldgen-earth:** upgraded to 0.0.27
+* **@bendyline/molen-dioramas:** upgraded to 0.0.19
+* **@bendyline/molen-client:** upgraded to 0.0.26
+
 ## @bendyline/molen-earth [0.0.27](https://github.com/bendyline/molen/compare/@bendyline/molen-earth@0.0.26...@bendyline/molen-earth@0.0.27) (2026-12-17)
 
 ### Bug Fixes

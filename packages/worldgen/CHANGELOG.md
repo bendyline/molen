@@ -1,3 +1,14 @@
+## @bendyline/molen-worldgen [0.0.26](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.25...@bendyline/molen-worldgen@0.0.26) (2026-12-17)
+
+### Bug Fixes
+
+* Stabilize night lighting and airport stand checks ([4912e8b](https://github.com/bendyline/molen/commit/4912e8b722691a89cf00f72979468f21f29bb9c9))
+
+
+### Dependencies
+
+* **@bendyline/molen-client:** upgraded to 0.0.26
+
 ## @bendyline/molen-worldgen [0.0.25](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.24...@bendyline/molen-worldgen@0.0.25) (2026-12-17)
 
 ### Bug Fixes
